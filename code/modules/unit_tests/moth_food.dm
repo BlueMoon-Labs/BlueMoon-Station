@@ -190,6 +190,20 @@
 	TEST_ASSERT_NOTNULL(bread, "The oven did not finish baking after power returned")
 	allocated += bread
 
+	var/obj/item/storage/bag/tray/serving_tray = allocate(/obj/item/storage/bag/tray)
+	chef.put_in_hands(serving_tray)
+	oven.altattackby(serving_tray, chef)
+	TEST_ASSERT_EQUAL(bread.loc, tray, "The serving tray took food through the closed oven door")
+
+	allocate(/obj/item/reagent_containers/food/snacks/breadslice/plain, tray)
+	var/datum/component/storage/serving_storage = serving_tray.GetComponent(/datum/component/storage)
+	serving_storage.max_items = 1
+	oven.on_attack_hand(chef)
+	TEST_ASSERT(oven.altattackby(serving_tray, chef), "The open oven did not accept the serving tray for pickup")
+	TEST_ASSERT_EQUAL(length(serving_tray.contents), 1, "The serving tray did not collect exactly as much food as it could hold")
+	TEST_ASSERT_EQUAL(length(tray.contents), 1, "Food that did not fit on the serving tray did not stay in the oven")
+	TEST_ASSERT_EQUAL(oven.used_tray, tray, "Picking up food removed the baking tray from the oven")
+
 /// Onion smoke retains its old chemistry while the slices keep equal full shares.
 /datum/unit_test/onion_slicing_smoke/Run()
 	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)

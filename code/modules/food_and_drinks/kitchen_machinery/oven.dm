@@ -48,7 +48,7 @@
 
 /obj/machinery/oven/examine(mob/user)
 	. = ..()
-	. += span_notice("ЛКМ открывает и закрывает дверцу. Загрузите противень через открытую дверцу. Второе действие пустой рукой достаёт противень.")
+	. += span_notice("ЛКМ открывает и закрывает дверцу. Загрузите противень через открытую дверцу. ПКМ по открытой духовке пустой рукой достаёт противень, а с подносом — перекладывает на него блюда.")
 	if(used_tray)
 		. += span_notice("На противне: [length(used_tray.contents)] шт.")
 	if(has_burner)
@@ -168,10 +168,12 @@
 	return ..()
 
 /obj/machinery/oven/secondary_attackby_hint(obj/item/held_item, mob/living/user)
-	var/hint = pot?.secondary_attackby_hint(held_item, user)
-	return hint || ..()
+	var/tray_hint = door_open ? used_tray?.secondary_attackby_hint(held_item, user) : null
+	return tray_hint || pot?.secondary_attackby_hint(held_item, user) || ..()
 
 /obj/machinery/oven/altattackby(obj/item/item, mob/user, params)
+	if(door_open && used_tray?.altattackby(item, user, params))
+		return TRUE
 	if(pot?.altattackby(item, user, params))
 		return TRUE
 	return ..()
@@ -186,3 +188,17 @@
 	. = ..()
 	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
 	storage.can_hold = typecacheof(list(/obj/item/reagent_containers/food/snacks, /obj/item/cooking_preparation))
+
+/obj/item/storage/bag/tray/oven/secondary_attackby_hint(obj/item/held_item, mob/living/user)
+	if(istype(held_item, /obj/item/storage/bag/tray) && length(contents))
+		return "Снять блюда на поднос"
+	return ..()
+
+/obj/item/storage/bag/tray/oven/altattackby(obj/item/item, mob/user, params)
+	if(!istype(item, /obj/item/storage/bag/tray) || item == src)
+		return ..()
+	if(SEND_SIGNAL(src, COMSIG_IS_STORAGE_LOCKED))
+		return TRUE
+	for(var/obj/item/food in contents.Copy())
+		SEND_SIGNAL(item, COMSIG_TRY_STORAGE_INSERT, food, user, TRUE)
+	return TRUE
