@@ -1822,6 +1822,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Замедление не защищает от нитей: притянутый на нить враг получает и её удар.",
 	)
 	role = HERETIC_ROLE_GRASP
+	gain_text = "Всякое тело падает к другому. Я лишь решаю, к которому."
 	cost = 1
 	route = PATH_COSMIC
 
@@ -1852,6 +1853,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Наручники, щит разума, зоны без телепортации и занятый выход закрывают дорогу.",
 	)
 	role = HERETIC_ROLE_ESCAPE
+	gain_text = "Звёзды далеки друг от друга лишь для того, кто не знает дороги между ними."
 	cost = 1
 	route = PATH_COSMIC
 	spell_to_add = /obj/effect/proc_holder/spell/self/cosmic/step
@@ -1866,6 +1868,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Метка держится 15 секунд: уходите вдоль созвездия и возвращайтесь к отмеченным.",
 	)
 	role = HERETIC_ROLE_MARK
+	gain_text = "Я поставил на нём точку, и небо запомнило, где она."
 	cost = 2
 	route = PATH_COSMIC
 
@@ -1890,6 +1893,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Разбитая вершина гасит поле; звёзды в одну линию поля не дают. Путеводные звёзды в лимит не входят.",
 	)
 	role = HERETIC_ROLE_PASSIVE
+	gain_text = "Две точки дают линию. Третья превращает её в ловушку."
 	cost = 1
 	route = PATH_COSMIC
 
@@ -1906,6 +1910,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"После Орбиты цель до минуты к ней невосприимчива и 15 секунд - к любому захвату. Перезарядка 40 секунд.",
 	)
 	role = HERETIC_ROLE_CAPTURE
+	gain_text = "Ничто не падает, пока кружит. Он будет кружить, пока я позволю."
 	cost = 2
 	route = PATH_COSMIC
 	spell_to_add = /obj/effect/proc_holder/spell/self/cosmic/orbit
@@ -1927,6 +1932,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Перезарядка 22 секунды.",
 	)
 	role = HERETIC_ROLE_CONTROL
+	gain_text = "Звёзды вздохнули разом, и всё рядом потянулось к ним."
 	cost = 1
 	route = PATH_COSMIC
 	spell_to_add = /obj/effect/proc_holder/spell/self/cosmic/pulse
@@ -1944,6 +1950,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Перезарядка вспышки 25 секунд; астролябия одна.",
 	)
 	role = HERETIC_ROLE_RELIC
+	gain_text = "Небосвод не дрожит от ударов. Он отвечает на них."
 	cost = 2
 	route = PATH_COSMIC
 	required_atoms = list(/obj/item/stack/sheet/glass, /obj/item/stack/sheet/mineral/gold)
@@ -1968,6 +1975,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Перезарядка 35 секунд.",
 	)
 	role = HERETIC_ROLE_ATTACK
+	gain_text = "Сжатая в кулак звезда горит ярче всего за миг до конца."
 	cost = 2
 	sacs_needed = HERETIC_PENULTIMATE_SACRIFICES
 	route = PATH_COSMIC

@@ -973,7 +973,7 @@
 	heretic.gain_knowledge(/datum/eldritch_knowledge/base_moon)
 	return heretic
 
-/// Игрок в теле, согласный на антаг-события: только его волю Луна забирает целиком.
+/// Игрок в теле: только его волю Луна забирает целиком.
 /datum/unit_test/proc/moon_willing(mob/living/victim, opt_in = ANTAG_OPT_IN_TEMPORARY)
 	if(!victim.mind)
 		victim.mind_initialize()
@@ -1508,7 +1508,7 @@
 	var/obj/effect/proc_holder/spell/madness_spell = /obj/effect/proc_holder/spell/pointed/heretic_moon/madness
 	var/datum/eldritch_knowledge/spell/moon_madness/madness_probe = allocate(/datum/eldritch_knowledge/spell/moon_madness)
 	for(var/text in list(initial(madness_spell.desc), madness_probe.desc))
-		for(var/number_text in list("[HERETIC_MOON_MADNESS_DURATION / (1 SECONDS)] секунд", "[HERETIC_MOON_MADNESS_RANGE] клет", "в [HERETIC_MOON_MADNESS_REACH] клетках", "раз в [HERETIC_MOON_MADNESS_STRIKE_DELAY / (1 SECONDS)] секунды", "[HERETIC_MOON_LUNATIC_DURATION / (1 SECONDS)] секунд стреляют", "[HERETIC_MOON_FLASH_RANGE] клетках", "[HERETIC_MOON_MADNESS_IMMUNITY / (1 MINUTES)] минуты", "[HERETIC_MOON_MADNESS_COOLDOWN / (1 SECONDS)] секунд", "согласных на антаг-события"))
+		for(var/number_text in list("[HERETIC_MOON_MADNESS_DURATION / (1 SECONDS)] секунд", "[HERETIC_MOON_MADNESS_RANGE] клет", "в [HERETIC_MOON_MADNESS_REACH] клетках", "раз в [HERETIC_MOON_MADNESS_STRIKE_DELAY / (1 SECONDS)] секунды", "[HERETIC_MOON_LUNATIC_DURATION / (1 SECONDS)] секунд стреляет", "[HERETIC_MOON_FLASH_RANGE] клетках", "[HERETIC_MOON_MADNESS_IMMUNITY / (1 MINUTES)] минуты", "[HERETIC_MOON_MADNESS_COOLDOWN / (1 SECONDS)] секунд", "Тело без игрока"))
 			TEST_ASSERT(findtext(text, number_text), "Текст Лунного безумия называет «[number_text]»: [text]")
 	var/datum/eldritch_knowledge/moon_shroud/shroud_probe = allocate(/datum/eldritch_knowledge/moon_shroud)
 	var/datum/eldritch_knowledge/spell/moon_exchange/exchange_probe = allocate(/datum/eldritch_knowledge/spell/moon_exchange)
@@ -1998,7 +1998,7 @@
 /datum/unit_test/proc/moon_madness_victim(turf/location, opt_in)
 	return moon_willing(allocate(/mob/living/carbon/human, location), opt_in)
 
-/// Лунное безумие берёт только помутнённую цель; согласная на антаг-события хохочет, идёт к ближайшему и бьёт его кулаком не чаще раза в 2 секунды, безумная одна за раз.
+/// Лунное безумие берёт только помутнённую цель; игрок в теле хохочет, идёт к ближайшему и бьёт его кулаком не чаще раза в 2 секунды, безумная одна за раз.
 /datum/unit_test/heretic_moon_madness
 	var/mob/living/last_struck
 
@@ -2054,7 +2054,7 @@
 	TEST_ASSERT_NULL(moon.madness_block_reason(user, second), "После конца безумия можно наслать новое.")
 	UnregisterSignal(victim, COMSIG_HUMAN_MELEE_UNARMED_ATTACK)
 
-/// Несогласный на антаг-события не теряет волю: только 12 секунд промахов и смеха, без ударов; нулевой жезл и смерть еретика обрывают безумие.
+/// Отказ от антаг-событий от безумия не спасает; тело без игрока лишь 12 секунд промахивается и смеётся, без ударов; нулевой жезл и смерть еретика обрывают безумие.
 /datum/unit_test/heretic_moon_madness_consent
 	var/mob/living/last_struck
 
@@ -2069,24 +2069,25 @@
 	var/datum/eldritch_knowledge/base_moon/moon = heretic.get_knowledge(/datum/eldritch_knowledge/base_moon)
 	var/turf/origin = get_turf(user)
 	var/mob/living/carbon/human/refuser = moon_madness_victim(locate(origin.x + 2, origin.y, origin.z), ANTAG_OPT_IN_NOT_TARGET)
-	allocate(/mob/living/carbon/human, locate(origin.x + 3, origin.y, origin.z))
 	refuser.apply_status_effect(/datum/status_effect/heretic_moon_daze)
-	TEST_ASSERT(moon.madden(user, refuser), "Чары ложатся и на несогласного: [moon.moon_failure]")
-	var/datum/status_effect/heretic_lunatic/lunatic = refuser.has_status_effect(/datum/status_effect/heretic_lunatic)
-	TEST_ASSERT(lunatic && !lunatic.frenzy, "Несогласный становится лишь лунатиком.")
-	TEST_ASSERT(abs(lunatic.duration - world.time - HERETIC_MOON_LUNATIC_DURATION) < 1, "Лунатик длится [HERETIC_MOON_LUNATIC_DURATION / (1 SECONDS)] секунд.")
-	TEST_ASSERT(HAS_TRAIT(refuser, TRAIT_HERETIC_LUNATIC), "Лунатик стреляет мимо.")
-	RegisterSignal(refuser, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, PROC_REF(record_strike))
-	lunatic.tick()
-	lunatic.tick()
-	TEST_ASSERT_NULL(last_struck, "Несогласный не бьёт никого по чужой воле.")
-	TEST_ASSERT_NULL(moon.active_madness(), "Промахи не занимают место безумной.")
-	UnregisterSignal(refuser, COMSIG_HUMAN_MELEE_UNARMED_ATTACK)
+	TEST_ASSERT(moon.madden(user, refuser), "Чары ложатся на отказавшегося от антаг-событий: [moon.moon_failure]")
+	var/datum/status_effect/heretic_lunatic/refuser_madness = refuser.has_status_effect(/datum/status_effect/heretic_lunatic)
+	TEST_ASSERT(refuser_madness?.frenzy, "Игрок в теле впадает в безумие и без согласия на антаг-события.")
+	refuser.remove_status_effect(/datum/status_effect/heretic_lunatic)
 	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, locate(origin.x, origin.y + 2, origin.z))
+	allocate(/mob/living/carbon/human, locate(origin.x, origin.y + 3, origin.z))
 	mindless.apply_status_effect(/datum/status_effect/heretic_moon_daze)
-	TEST_ASSERT(moon.madden(user, mindless), "Тело без разума тоже под чарами.")
-	var/datum/status_effect/heretic_lunatic/mindless_lunatic = mindless.has_status_effect(/datum/status_effect/heretic_lunatic)
-	TEST_ASSERT(!mindless_lunatic.frenzy, "Без разума и согласия безумия нет.")
+	TEST_ASSERT(moon.madden(user, mindless), "Тело без игрока тоже под чарами: [moon.moon_failure]")
+	var/datum/status_effect/heretic_lunatic/lunatic = mindless.has_status_effect(/datum/status_effect/heretic_lunatic)
+	TEST_ASSERT(lunatic && !lunatic.frenzy, "Тело без игрока становится лишь лунатиком.")
+	TEST_ASSERT(abs(lunatic.duration - world.time - HERETIC_MOON_LUNATIC_DURATION) < 1, "Лунатик длится [HERETIC_MOON_LUNATIC_DURATION / (1 SECONDS)] секунд.")
+	TEST_ASSERT(HAS_TRAIT(mindless, TRAIT_HERETIC_LUNATIC), "Лунатик стреляет мимо.")
+	RegisterSignal(mindless, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, PROC_REF(record_strike))
+	lunatic.tick()
+	lunatic.tick()
+	TEST_ASSERT_NULL(last_struck, "Тело без игрока не бьёт никого по чужой воле.")
+	TEST_ASSERT_NULL(moon.active_madness(), "Промахи не занимают место безумной.")
+	UnregisterSignal(mindless, COMSIG_HUMAN_MELEE_UNARMED_ATTACK)
 	var/mob/living/carbon/human/willing = moon_madness_victim(locate(origin.x + 2, origin.y + 2, origin.z), ANTAG_OPT_IN_KILL)
 	willing.apply_status_effect(/datum/status_effect/heretic_moon_daze)
 	TEST_ASSERT(moon.madden(user, willing), "Согласный впадает в безумие: [moon.moon_failure]")
@@ -2139,7 +2140,7 @@
 	TEST_ASSERT(wait_for_qdeleted(madness), "Игрок ушёл из тела - Луна отпускает его.")
 	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_MOBILITY_NOMOVE) && (victim.mobility_flags & MOBILITY_MOVE), "После безумия ноги снова свои.")
 
-/// Огонёк ведёт и Сомнамбула усыпляет только согласного игрока в теле; остальных они лишь заново помутняют.
+/// Огонёк ведёт и Сомнамбула усыпляет любого игрока в теле, согласие на антаг-события не спрашивают; тело без игрока они лишь заново помутняют.
 /datum/unit_test/heretic_moon_will_consent/Run()
 	var/datum/antagonist/heretic/heretic = make_moon_path_heretic()
 	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/moon_sleepwalk)
@@ -2153,18 +2154,35 @@
 	sleeper.mind.antag_opt_in_level = ANTAG_OPT_IN_KILL
 	for(var/mob/living/carbon/human/body as anything in list(refuser, sleeper))
 		body.apply_status_effect(/datum/status_effect/heretic_moon_daze)
-	var/atom/movable/screen/alert/daze_alert = refuser.alerts["heretic_moon_daze"]
-	TEST_ASSERT(findtext(daze_alert?.desc, "не заберёт"), "Подсказка помутнения не пугает несогласного шествием: [daze_alert?.desc]")
+	var/atom/movable/screen/alert/refuser_alert = refuser.alerts["heretic_moon_daze"]
+	TEST_ASSERT(!findtext(refuser_alert?.desc, "не заберёт"), "Игроку в теле подсказка помутнения не обещает, что Луна не заберёт волю: [refuser_alert?.desc]")
+	var/atom/movable/screen/alert/sleeper_alert = sleeper.alerts["heretic_moon_daze"]
+	TEST_ASSERT(findtext(sleeper_alert?.desc, "не заберёт"), "Тело без игрока Луна не поведёт: [sleeper_alert?.desc]")
 	var/obj/effect/heretic_moon_wisp/wisp = moon.launch_wisp(user, locate(origin.x + 3, origin.y, origin.z))
 	wisp.advance()
 	wisp.advance()
-	for(var/mob/living/carbon/human/body as anything in list(refuser, sleeper))
-		TEST_ASSERT_NULL(body.has_status_effect(/datum/status_effect/heretic_moon_parade), "Огонёк не ведёт [body == refuser ? "несогласного" : "тело без игрока"].")
-		TEST_ASSERT_NOTNULL(body.has_status_effect(/datum/status_effect/heretic_moon_daze), "Огонёк лишь заново помутняет.")
-		TEST_ASSERT(moon.sleepwalk(user, body), "Сомнамбула наводится: [moon.moon_failure]")
-		TEST_ASSERT_NULL(body.has_status_effect(/datum/status_effect/heretic_moon_sleepwalk), "Сомнамбула не усыпляет [body == refuser ? "несогласного" : "тело без игрока"].")
-		TEST_ASSERT_NOTNULL(body.has_status_effect(/datum/status_effect/heretic_moon_daze), "Сомнамбула лишь заново помутняет.")
+	TEST_ASSERT_NOTNULL(refuser.has_status_effect(/datum/status_effect/heretic_moon_parade), "Огонёк ведёт игрока в теле и без согласия на антаг-события.")
+	TEST_ASSERT_NULL(sleeper.has_status_effect(/datum/status_effect/heretic_moon_parade), "Огонёк не ведёт тело без игрока.")
+	TEST_ASSERT_NOTNULL(sleeper.has_status_effect(/datum/status_effect/heretic_moon_daze), "Тело без игрока огонёк лишь заново помутняет.")
 	qdel(wisp)
+	for(var/mob/living/carbon/human/body as anything in list(refuser, sleeper))
+		body.apply_status_effect(/datum/status_effect/heretic_moon_daze)
+		TEST_ASSERT(moon.sleepwalk(user, body), "Сомнамбула наводится: [moon.moon_failure]")
+	TEST_ASSERT_NOTNULL(refuser.has_status_effect(/datum/status_effect/heretic_moon_sleepwalk), "Сомнамбула усыпляет игрока в теле и без согласия на антаг-события.")
+	TEST_ASSERT_NULL(sleeper.has_status_effect(/datum/status_effect/heretic_moon_sleepwalk), "Сомнамбула не усыпляет тело без игрока.")
+	TEST_ASSERT_NOTNULL(sleeper.has_status_effect(/datum/status_effect/heretic_moon_daze), "Тело без игрока Сомнамбула лишь заново помутняет.")
+	var/obj/effect/proc_holder/spell/madness_spell = /obj/effect/proc_holder/spell/pointed/heretic_moon/madness
+	var/obj/effect/proc_holder/spell/sleepwalk_spell = /obj/effect/proc_holder/spell/pointed/heretic_moon/sleepwalk
+	var/obj/effect/proc_holder/spell/wisp_spell = /obj/effect/proc_holder/spell/pointed/heretic_moon/wisp
+	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_MOON]
+	var/list/texts = list(initial(madness_spell.desc), initial(sleepwalk_spell.desc), initial(wisp_spell.desc), path.combat_practice)
+	for(var/knowledge_type in list(/datum/eldritch_knowledge/spell/moon_sleepwalk, /datum/eldritch_knowledge/spell/moon_madness, /datum/eldritch_knowledge/spell/moon_eclipse))
+		var/datum/eldritch_knowledge/probe = allocate(knowledge_type)
+		texts += probe.desc
+		texts += probe.summary
+		texts += probe.details
+	for(var/text in texts)
+		TEST_ASSERT(!findtext(text, "соглас"), "Тексты Луны больше не ссылаются на согласие: [text]")
 
 /// Игрок ушёл из тела - Луна теряет его волю: огонёк отпускает, Сомнамбула срывается во время телеграфа и будит спящего.
 /datum/unit_test/heretic_moon_will_lost/Run()
@@ -2240,13 +2258,31 @@
 	TEST_ASSERT(findtext(initial(madness_spell.desc), "рядом [idle] секунды нет никого") && findtext(knowledge.desc, "никого рядом [idle] секунды"), "Описания безумия называют срок без людей рядом.")
 	TEST_ASSERT(findtext(path.combat_practice, "ближайшую в [HERETIC_MOON_MADNESS_REACH] клетках") && findtext(path.combat_practice, "через [idle] секунды придёт в себя"), "Полигон называет дальность безумия и срок без соседей.")
 
-/// Вознесение поднимает Лунное зеркало на руне; вспышки и оружие разбивают его, и копии теряют силу вознесения.
+/// Лунное зеркало встаёт только в общем отсеке станции: руна в техтоннелях ставит его в ближайшем коридоре, и станции называют этот коридор.
+/datum/unit_test/heretic_moon_mirror_public/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/list/fixture = ascend_moon_fixture()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/final_eldritch/moon_final/finale = fixture["finale"]
+	var/turf/ritual = locate(user.x + 4, user.y + 4, user.z)
+	var/turf/hall = locate(user.x + 1, user.y + 4, user.z)
+	heretic_test_area(ritual, /area/maintenance/fore)
+	heretic_test_area(hall, /area/hallway/primary/fore)
+	var/obj/structure/heretic_moon_mirror/mirror = finale.raise_moon_mirror(ritual, user)
+	TEST_ASSERT_NOTNULL(mirror, "Зеркало встаёт и без общей руны.")
+	TEST_ASSERT_EQUAL(get_turf(mirror), hall, "Руна в техтоннелях ставит зеркало в ближайшем общем коридоре.")
+	TEST_ASSERT(heretic_station_public_area(get_area(mirror)), "Зеркало стоит в общем отсеке.")
+	qdel(mirror)
+
+/// Вознесение поднимает Лунное зеркало на руне в общем отсеке; вспышки и оружие разбивают его, и копии теряют силу вознесения.
 /datum/unit_test/heretic_moon_ascension_mirror/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/list/fixture = ascend_moon_fixture()
 	var/mob/living/carbon/human/user = fixture["user"]
 	var/datum/eldritch_knowledge/base_moon/knowledge = fixture["knowledge"]
 	var/datum/eldritch_knowledge/final_eldritch/moon_final/finale = fixture["finale"]
 	var/turf/ritual = locate(user.x + 4, user.y + 4, user.z)
+	heretic_test_area(ritual, /area/hallway/primary/fore)
 	var/obj/structure/heretic_moon_mirror/mirror = finale.raise_moon_mirror(ritual, user)
 	TEST_ASSERT_NOTNULL(mirror, "Вознесение поднимает Лунное зеркало.")
 	TEST_ASSERT_EQUAL(get_turf(mirror), ritual, "Зеркало встаёт на месте обряда.")

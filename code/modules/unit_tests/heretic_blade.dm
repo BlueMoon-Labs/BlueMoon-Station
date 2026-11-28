@@ -1901,13 +1901,13 @@
 	for(var/fragment in list("[HERETIC_BLADE_DISARM_DISTANCE] клетки", "[HERETIC_BLADE_DISARM_COOLDOWN / (1 SECONDS)] секунд", "[HERETIC_BLADE_THROAT_WINDOW / (1 SECONDS)] секунды"))
 		TEST_ASSERT(findtext(disarm.desc, fragment), "Описание Обезоруживания называет «[fragment]».")
 	var/obj/effect/proc_holder/spell/pointed/heretic_blade_challenge/challenge = /obj/effect/proc_holder/spell/pointed/heretic_blade_challenge
-	for(var/fragment in list("не дальше [HERETIC_BLADE_CHALLENGE_RANGE] клеток", "[HERETIC_BLADE_CHALLENGE_CALM / (1 SECONDS)] секунд должны быть без урона", "ответ у него [HERETIC_BLADE_CHALLENGE_TIMEOUT / (1 SECONDS)] секунд", "изнанку на [HERETIC_BLADE_DUEL_DURATION / (1 SECONDS)] секунд", "клятвой на [HERETIC_BLADE_OATH_HOLD / (1 SECONDS)] секунд", "на [HERETIC_BLADE_BRAND_DURATION / (1 MINUTES)] минут оставляет на шее", "закрывает вызовы на [HERETIC_BLADE_DUEL_LOCKOUT / (1 MINUTES)] минут", "вызвать его можно через [HERETIC_BLADE_CHALLENGE_REPEAT / (1 MINUTES)] минут", "согласного на антаг-события сбивают с ног на [HERETIC_BLADE_REFUSAL_KNOCKDOWN / (1 SECONDS)] секунды", "призыв сердца или кодекса разрешены", "только там, где может открыться изнанка", "вырвавшийся из изнанки, проиграл", "сразу примет его целью охоты"))
+	for(var/fragment in list("не дальше [HERETIC_BLADE_CHALLENGE_RANGE] клеток", "[HERETIC_BLADE_CHALLENGE_CALM / (1 SECONDS)] секунд должны быть без урона", "ответ у него [HERETIC_BLADE_CHALLENGE_TIMEOUT / (1 SECONDS)] секунд", "изнанку на [HERETIC_BLADE_DUEL_DURATION / (1 SECONDS)] секунд", "клятвой на [HERETIC_BLADE_OATH_HOLD / (1 SECONDS)] секунд", "на [HERETIC_BLADE_BRAND_DURATION / (1 MINUTES)] минут оставляет на шее", "закрывает вызовы на [HERETIC_BLADE_DUEL_LOCKOUT / (1 MINUTES)] минут", "вызвать его можно через [HERETIC_BLADE_CHALLENGE_REPEAT / (1 MINUTES)] минут", "сбивают его с ног на [HERETIC_BLADE_REFUSAL_KNOCKDOWN / (1 SECONDS)] секунды", "призыв сердца или кодекса разрешены", "только там, где может открыться изнанка", "вырвавшийся из изнанки, проиграл", "сразу примет его целью охоты"))
 		TEST_ASSERT(findtext(initial(challenge.desc), fragment), "Кнопка Вызова называет «[fragment]».")
 	var/obj/effect/proc_holder/spell/pointed/heretic_blade_throat/throat_spell = /obj/effect/proc_holder/spell/pointed/heretic_blade_throat
 	for(var/fragment in list("за [door_time] секунды", "растолкать за [HERETIC_CAPTURE_SHAKE_TIME / (1 SECONDS)] секунды", "Перезарядка [HERETIC_BLADE_THROAT_COOLDOWN / (1 SECONDS)] секунд", "обряд сердцем над ней работает"))
 		TEST_ASSERT(findtext(initial(throat_spell.desc), fragment), "Кнопка Клинка у горла называет «[fragment]».")
 	TEST_ASSERT(findtext(base.desc, "закрывает вызовы на [HERETIC_BLADE_DUEL_LOCKOUT / (1 MINUTES)] минут"), "База называет срок запрета после поражения.")
-	TEST_ASSERT(findtext(base.desc, "снова - через [HERETIC_BLADE_CHALLENGE_REPEAT / (1 MINUTES)] минут") && findtext(base.desc, "согласного на антаг-события валят на [HERETIC_BLADE_REFUSAL_KNOCKDOWN / (1 SECONDS)] секунды"), "База называет наказание за отказ, кого оно валит, и срок до повторного вызова того же человека.")
+	TEST_ASSERT(findtext(base.desc, "снова - через [HERETIC_BLADE_CHALLENGE_REPEAT / (1 MINUTES)] минут") && findtext(base.desc, "валят с ног на [HERETIC_BLADE_REFUSAL_KNOCKDOWN / (1 SECONDS)] секунды") && !findtext(base.desc, "соглас") && !findtext(initial(challenge.desc), "соглас"), "База называет наказание за отказ без оговорок о согласии и срок до повторного вызова того же человека.")
 	var/datum/action/innate/heretic_blade_surrender/surrender = /datum/action/innate/heretic_blade_surrender
 	TEST_ASSERT(findtext(initial(surrender.desc), "[HERETIC_BLADE_OATH_HOLD / (1 SECONDS)] секунд"), "Кнопка «Сдаться» называет срок клятвы.")
 	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_BLADE]
@@ -2411,24 +2411,26 @@
 	TEST_ASSERT_EQUAL(landed, locate(start.x + HERETIC_BLADE_THRUST_LENGTH - 1, start.y, start.z), "Над космосом рывок проносит, но встаёт еретик на последнем полу.")
 	release_view_cache()
 
-/// Отказ рядом от несогласного на антаг-события не валит его с ног, но идёт в дело; дело, не принявшее шаг, вызов не засчитывает.
+/// Отказ рядом валит с ног любого игрока в теле, согласие на антаг-события не спрашивают, и идёт в дело; дело, не принявшее шаг, вызов не засчитывает.
 /datum/unit_test/heretic_blade_refusal_consent/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_BLADE)
 	var/mob/living/carbon/human/user = heretic.owner.current
 	var/datum/eldritch_knowledge/base_blade/blade = heretic.get_knowledge(/datum/eldritch_knowledge/base_blade)
 	var/mob/living/carbon/human/refuser = blade_test_crew(get_step(get_step(user, NORTH), NORTH), ANTAG_OPT_IN_NOT_TARGET)
+	refuser.mock_client = new /datum/client_interface()
 	blade.open_challenge(user, refuser)
 	TEST_ASSERT(blade.decline_duel(refuser, "отказ"), "Отказ принят.")
-	TEST_ASSERT(!refuser.IsKnockdown() && !refuser.IsStun(), "Несогласного на антаг-события клинок не валит.")
-	TEST_ASSERT("challenge:[blade.challenge_key(refuser)]" in heretic.deed.counted_keys, "Трусость несогласного всё равно идёт в дело.")
+	TEST_ASSERT(refuser.IsKnockdown() && refuser.IsStun(), "Клинок валит отказавшегося игрока и без согласия на антаг-события.")
+	TEST_ASSERT("challenge:[blade.challenge_key(refuser)]" in heretic.deed.counted_keys, "Трусость отказавшегося идёт в дело.")
+	refuser.mock_client = null
 	var/mob/living/carbon/human/second = blade_test_crew(get_step(get_step(user, EAST), EAST), ANTAG_OPT_IN_NOT_TARGET)
 	TEST_ASSERT(!COOLDOWN_FINISHED(heretic.deed, progress_cooldown), "Дело ждёт перед следующим шагом.")
 	TEST_ASSERT(!blade.count_challenge(user, second, FALSE), "Пока дело ждёт, вызов не засчитан.")
 	TEST_ASSERT(!("challenge:[blade.challenge_key(second)]" in heretic.deed.counted_keys), "Незасчитанный вызов не записан.")
 	release_view_cache()
 
-/// Согласный на антаг-события, ушедший из тела, пока вызов ждал ответа, за молчание с ног не падает.
+/// Игрок, ушедший из тела, пока вызов ждал ответа, за молчание с ног не падает.
 /datum/unit_test/heretic_blade_refusal_left_body/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_BLADE)

@@ -220,7 +220,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	if(!keep_temporary)
 		temporary_reflections.Cut()
 
-/// Сила вознесения держится, пока цело Лунное зеркало на месте обряда.
+/// Сила вознесения держится, пока цело Лунное зеркало.
 /datum/eldritch_knowledge/base_moon/proc/ascended_power()
 	return ascension_active && !mirror_broken
 
@@ -391,7 +391,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		victim.apply_status_effect(/datum/status_effect/heretic_moon_daze)
 		to_chat(victim, span_warning("Веки на миг тяжелеют, но вы стряхиваете дрёму."))
 		to_chat(user, span_eldritch("Луна не взяла [victim] целиком: цель лишь клюёт носом и остаётся под помутнением."))
-		log_combat(user, victim, "насылает Сомнамбулу без согласия цели или без игрока в теле: только помутнение")
+		log_combat(user, victim, "насылает Сомнамбулу на тело без игрока: только помутнение")
 		return TRUE
 	var/datum/status_effect/heretic_moon_sleepwalk/walk = victim.apply_status_effect(/datum/status_effect/heretic_moon_sleepwalk, src)
 	if(!walk || QDELETED(walk))
@@ -438,13 +438,13 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 /proc/heretic_moon_training_ground(atom/thing)
 	return istype(get_area(thing), /area/antag_training)
 
-/// Волю тела Луна забирает только у игрока в теле, согласного на антаг-события: безумие, шествие за огоньком, Сомнамбула.
+/// Волю тела Луна забирает только у игрока в теле: безумие, шествие за огоньком, Сомнамбула. Ушедших из тела не трогает.
 /proc/heretic_moon_takes_will(mob/living/victim)
 	if(heretic_moon_training_ground(victim))
 		return TRUE
-	return !!GET_CLIENT(victim) && antag_opt_in_allows(victim.mind, HERETIC_MOON_MADNESS_OPT_IN)
+	return !!GET_CLIENT(victim)
 
-/// Согласный на антаг-события бросается на ближайшего, остальным достаются промахи и смех.
+/// Игрок в теле бросается на ближайшего, телу без игрока достаются промахи и смех.
 /datum/eldritch_knowledge/base_moon/proc/madden(mob/living/user, mob/living/victim)
 	moon_failure = madness_block_reason(user, victim)
 	if(moon_failure)
@@ -462,7 +462,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	playsound(victim, 'modular_bluemoon/sound/heretic/moon_masquerade.ogg', 35, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	if(!frenzy)
 		to_chat(user, span_eldritch("Луна не взяла [victim] целиком: [HERETIC_MOON_LUNATIC_DURATION / (1 SECONDS)] секунд цель будет стрелять мимо и смеяться невпопад."))
-		log_combat(user, victim, "насылает Лунное безумие без согласия цели или без игрока в теле: только промахи")
+		log_combat(user, victim, "насылает Лунное безумие на тело без игрока: только промахи")
 		return TRUE
 	madness_ref = WEAKREF(madness)
 	to_chat(user, span_eldritch("[victim] хохочет вашим смехом и ищет, кого ударить."))
@@ -1355,7 +1355,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/sleepwalk
 	name = "Сомнамбула"
-	desc = "Укажите цель под лунным помутнением не дальше пяти клеток. Секунду её веки тяжелеют, затем 10 секунд она спит стоя с закрытыми глазами: не владеет телом и готова к обряду, а рядом с ней тихо играет музыкальная шкатулка. Раз в секунду цель шагает к вашей копии, оставленной ждать серебряным зеркалом, а цель охоты ещё и к двойнику на посту не дальше 10 клеток; если их нет, то к вам; обходит преграды, проходит сквозь людей и двери, к которым у неё есть доступ, и не ступает в космос, пропасть или лаву, а дойдя, стоит и спит ещё не меньше 3 секунд. Цель охоты, дошедшая до копии или двойника, даёт вам значок «Увести в отражение»: за 1 секунду он уводит её в изнанку, где бы на этом уровне вы ни стояли. Спящую можно растолкать за 2 секунды, а удар нулевым жезлом или вспышка в трёх клетках будят её сразу. Потеря сознания или смерть обрывают сон. Антимагия защищает; после пробуждения цель до минуты невосприимчива к Сомнамбуле. Сомнамбула берёт только согласных на антаг-события, чей игрок сейчас в теле; остальных лишь заново помутняет. Перезарядка 40 секунд."
+	desc = "Укажите цель под лунным помутнением не дальше пяти клеток. Секунду её веки тяжелеют, затем 10 секунд она спит стоя с закрытыми глазами: не владеет телом и готова к обряду, а рядом с ней тихо играет музыкальная шкатулка. Раз в секунду цель шагает к вашей копии, оставленной ждать серебряным зеркалом, а цель охоты ещё и к двойнику на посту не дальше 10 клеток; если их нет, то к вам; обходит преграды, проходит сквозь людей и двери, к которым у неё есть доступ, и не ступает в космос, пропасть или лаву, а дойдя, стоит и спит ещё не меньше 3 секунд. Цель охоты, дошедшая до копии или двойника, даёт вам значок «Увести в отражение»: за 1 секунду он уводит её в изнанку, где бы на этом уровне вы ни стояли. Спящую можно растолкать за 2 секунды, а удар нулевым жезлом или вспышка в трёх клетках будят её сразу. Потеря сознания или смерть обрывают сон. Антимагия защищает; после пробуждения цель до минуты невосприимчива к Сомнамбуле. Тело без игрока в нём Сомнамбула не уводит, а лишь заново помутняет. Перезарядка 40 секунд."
 	summary = "Цель под помутнением 10 секунд спит на ходу и идёт к копии или к вам, а цель охоты ещё и к двойнику."
 	active_msg = "Укажите цель под лунным помутнением."
 	deactive_msg = "Лунный сон рассеивается в вашей ладони."
@@ -1379,8 +1379,8 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/madness
 	name = "Лунное безумие"
-	desc = "Укажите цель под лунным помутнением не дальше 5 клеток. 15 секунд она хохочет, ноги сами несут её к ближайшему человеку в 4 клетках, а кулак бьёт его раз в 2 секунды; если рядом 3 секунды нет никого, безумие гаснет. Оружие она в ход не пускает, вас, ваших слуг и упавших не трогает. Безумие берёт только согласных на антаг-события, чей игрок сейчас в теле; остальные 12 секунд стреляют мимо и смеются невпопад. Вспышка в 3 клетках, нулевой жезл или обморок приводят безумную в чувство, фольга на голове защищает. Безумная у вас одна за раз, после безумия цель 3 минуты к нему невосприимчива. Перезарядка 60 секунд."
-	summary = "Помутнённая цель 15 секунд бросается с кулаками на ближайшего; несогласные лишь стреляют мимо."
+	desc = "Укажите цель под лунным помутнением не дальше 5 клеток. 15 секунд она хохочет, ноги сами несут её к ближайшему человеку в 4 клетках, а кулак бьёт его раз в 2 секунды; если рядом 3 секунды нет никого, безумие гаснет. Оружие она в ход не пускает, вас, ваших слуг и упавших не трогает. Тело без игрока в нём безумием не взять: оно лишь 12 секунд стреляет мимо и смеётся невпопад. Вспышка в 3 клетках, нулевой жезл или обморок приводят безумную в чувство, фольга на голове защищает. Безумная у вас одна за раз, после безумия цель 3 минуты к нему невосприимчива. Перезарядка 60 секунд."
+	summary = "Помутнённая цель 15 секунд хохочет и бросается с кулаками на ближайшего."
 	active_msg = "Укажите цель под лунным помутнением."
 	deactive_msg = "Смех Луны стихает в вашей ладони."
 	charge_max = HERETIC_MOON_MADNESS_COOLDOWN
@@ -1403,7 +1403,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/wisp
 	name = "Блуждающий огонёк"
-	desc = "Пустите медленный лунный огонёк в сторону цели: он летит по прямой до девяти клеток и гаснет у стены, закрытой двери или окна. Всех врагов в клетке от себя огонёк помутняет, а уже помутнённых 4 секунды ведёт за собой: сами они не ходят, но руки их слушаются. Ведёт он только согласных на антаг-события, чей игрок в теле, остальных лишь помутняет снова. Удар от 10 урона или обморок отпускают ведомого, чужая хватка держит его на месте. Когда огонёк гаснет, ведомые остаются под лунным помутнением. Перезарядка 30 секунд."
+	desc = "Пустите медленный лунный огонёк в сторону цели: он летит по прямой до девяти клеток и гаснет у стены, закрытой двери или окна. Всех врагов в клетке от себя огонёк помутняет, а уже помутнённых 4 секунды ведёт за собой: сами они не ходят, но руки их слушаются. Тело без игрока в нём огонёк не ведёт, а лишь помутняет снова. Удар от 10 урона или обморок отпускают ведомого, чужая хватка держит его на месте. Когда огонёк гаснет, ведомые остаются под лунным помутнением. Перезарядка 30 секунд."
 	summary = "Огонёк летит до 9 клеток: помутнённых рядом 4 секунды ведёт за собой, остальных помутняет."
 	active_msg = "Укажите, куда пустить огонёк."
 	deactive_msg = "Огонёк гаснет в ладони."
@@ -1503,6 +1503,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Первая же атака снимает покров.",
 	)
 	role = HERETIC_ROLE_GRASP
+	gain_text = "Я коснулся его, и в его глазах поднялось моё отражение."
 	cost = 1
 	route = PATH_MOON
 
@@ -1532,6 +1533,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Из изнанки можно выйти к ждущей копии, на соседнюю с ней клетку.",
 	)
 	role = HERETIC_ROLE_SUPPORT
+	gain_text = "Между мной и отражением больше нет стекла. Кто из нас где стоит, решаю я."
 	cost = 1
 	route = PATH_MOON
 	required_atoms = list(/obj/item/shard, /obj/item/stack/sheet/mineral/silver)
@@ -1567,6 +1569,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Двойники устремляются к цели клинка.",
 	)
 	role = HERETIC_ROLE_MARK
+	gain_text = "Серебряный серп лёг на кожу и ждёт клинка, как прилив ждёт полной луны."
 	cost = 2
 	route = PATH_MOON
 
@@ -1622,6 +1625,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Сразу и без кнопки: держится 3 отражения, новые выдерживают 40 урона и живут 60 / 75 / 90 секунд по уровню покрова.",
 	)
 	role = HERETIC_ROLE_ESCAPE
+	gain_text = "В сумерках у каждой тени есть дверь. Моя открывается туда, где ждёт двойник."
 	cost = 1
 	route = PATH_MOON
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_moon/return_post
@@ -1661,7 +1665,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Цель в 5 клетках под помутнением на 6 секунд: от Хватки, удара копии, Метки Луны, Затмения, Осколков или огонька.",
 		"Секунду веки цели тяжелеют, затем 10 секунд она спит стоя под тихую шкатулку и готова к обряду.",
 		"Раз в секунду она шагает к копии, оставленной ждать зеркалом, а цель охоты ещё и к двойнику в 10 клетках; иначе к вам.",
-		"Обходит преграды, свои двери и людей, в космос и лаву не ступает; несогласных на антаг-события лишь помутняет.",
+		"Обходит преграды, свои двери и людей, в космос и лаву не ступает; тело без игрока лишь помутняет.",
 		"Дойдя до копии, она спит ещё хотя бы 3 секунды; цель охоты там вы уводите значком «Увести в отражение» за 1 секунду.",
 		"Спящую можно растолкать за 2 секунды, а жезл или вспышка в 3 клетках будят её; обморок обрывает сон, антимагия защищает.",
 		"После сна цель до минуты невосприимчива к Сомнамбуле, к любому захвату - 15 секунд. Перезарядка 40 секунд.",
@@ -1679,7 +1683,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Цель под лунным помутнением в 5 клетках; безумная у вас одна за раз, перезарядка 60 секунд.",
 		"Ноги несут её к ближайшему человеку в 4 клетках, кулак бьёт раз в 2 секунды; никого рядом 3 секунды - безумие гаснет.",
 		"Оружие она в ход не пускает, вас, ваших слуг и упавших не трогает.",
-		"Безумие берёт только согласных на антаг-события и с игроком в теле; остальные 12 секунд стреляют мимо и смеются.",
+		"Тело без игрока в нём безумием не взять: оно лишь 12 секунд стреляет мимо и смеётся.",
 		"Вспышка в 3 клетках, нулевой жезл или обморок приводят её в чувство; фольга на голове защищает.",
 		"После безумия цель 3 минуты к нему невосприимчива.",
 	)
@@ -1699,6 +1703,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Истёкшие и заменённые копии не вспыхивают, двойник на посту - тоже.",
 	)
 	role = HERETIC_ROLE_CONTROL
+	gain_text = "Разбитое зеркало не умирает сразу. Каждый осколок ещё успевает ослепить."
 	cost = 2
 	route = PATH_MOON
 	combat_resource_action = /obj/effect/proc_holder/spell/pointed/heretic_moon/shatter
@@ -1722,11 +1727,12 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Затмение: 2 клетки вокруг вас и каждой копии в 5 клетках - 30 выносливости, спутанность и замедление на 3 с.",
 		"Задетые 6 секунд под помутнением; на вашем месте копия, вы почти исчезаете на 4 с. Перезарядка 45 с.",
 		"Блуждающий огонёк летит по прямой до 9 клеток и гаснет у стены, закрытой двери или окна.",
-		"Помутнённых согласных на антаг-события в клетке от себя огонёк 4 с ведёт за собой, прочих лишь помутняет.",
+		"Помутнённых в клетке от себя огонёк 4 с ведёт за собой, прочих и тела без игрока лишь помутняет.",
 		"Ведомые не ходят сами, но руки им служат; удар от 10 урона или обморок отпускают, хватка держит.",
 		"Угасший огонёк оставляет ведомых под помутнением - их берёт Сомнамбула. Перезарядка 30 секунд.",
 	)
 	role = HERETIC_ROLE_CONTROL
+	gain_text = "Луна закрыла лицо, и в темноте за мной пошёл лишь тихий огонёк. И те, кто смотрел на него."
 	cost = 2
 	sacs_needed = HERETIC_PENULTIMATE_SACRIFICES
 	route = PATH_MOON
@@ -1743,14 +1749,14 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /datum/eldritch_knowledge/final_eldritch/moon_final
 	name = "Обратная сторона Луны"
-	summary = "Лунное зеркало на руне даёт пять прочных копий и перехват без задержки; Лунный маскарад."
+	summary = "Лунное зеркало в общем отсеке даёт пять прочных копий и перехват без задержки; Лунный маскарад."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место и 30 секунд может помешать.",
-		"На руне встаёт Лунное зеркало: пока оно цело, до 5 копий бьют на 10 ушибов и 30 выносливости, держат 50 урона.",
-		"Пока зеркало цело, любая копия в 2 клетках на открытой линии ловит снаряд без задержки.",
+		"Зеркало встаёт на руне в общем отсеке, иначе в ближайшем коридоре или зале; экипаж знает, где оно.",
+		"Пока оно цело, до 5 копий бьют на 10 ушибов и 30 выносливости, держат 50 урона и в 2 клетках ловят снаряды.",
 		"Лунный маскарад: до 5 ближайших врагов в 7 клетках теряют 30 выносливости, путаются и под помутнением.",
 		"Задетые 12 секунд стреляют мимо и смеются невпопад, рядом с каждым 10 секунд бьётся копия. Перезарядка 40 с.",
-		"Слабость: экипаж знает о зеркале; разбитое оружием или вспышками, оно возвращает копиям обычную силу.",
+		"Слабость: разбитое оружием или вспышками, зеркало возвращает копиям обычную силу.",
 		"Чужая вспышка в 3 клетках разбивает копии рядом и ослепляет вас на 2 секунды.",
 	)
 	role = HERETIC_ROLE_ASCENSION
@@ -1768,14 +1774,18 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	if(!.)
 		return
 	raise_moon_mirror(loc, user)
-	to_chat(user, span_eldritch("За каждым плечом теперь скрывается ещё одна ваша тень. Пока цело Лунное зеркало на месте обряда, предел отражений - пять, копии сильнее и в двух клетках на открытой линии без устали ловят выстрелы. Экипаж узнает о зеркале и придёт его разбить. «Лунный маскарад» натравит тени на врагов вокруг и собьёт им прицел. Берегитесь чужих вспышек: свет разбивает отражения рядом, слепит вас и трескает зеркало."))
+	to_chat(user, span_eldritch("За каждым плечом теперь скрывается ещё одна ваша тень. Пока цело Лунное зеркало, предел отражений - пять, копии сильнее и в двух клетках на открытой линии без устали ловят выстрелы. Экипаж узнает о зеркале и придёт его разбить. «Лунный маскарад» натравит тени на врагов вокруг и собьёт им прицел. Берегитесь чужих вспышек: свет разбивает отражения рядом, слепит вас и трескает зеркало."))
 
 /datum/eldritch_knowledge/final_eldritch/moon_final/proc/raise_moon_mirror(atom/ritual_loc, mob/living/user)
-	var/turf/place = get_turf(ritual_loc)
-	if(!isopenturf(place) || isgroundlessturf(place))
-		place = get_turf(user)
 	var/datum/eldritch_knowledge/base_moon/knowledge = get_heretic_moon(user)
-	if(!place || !knowledge || moon_mirror)
+	if(!knowledge || moon_mirror)
+		return null
+	var/turf/place = mirror_landing(get_turf(ritual_loc) || get_turf(user))
+	if(!place)
+		knowledge.mirror_broken = TRUE
+		knowledge.notify_resource_changed()
+		log_game("[key_name(user)]: Лунному зеркалу вознесения не нашлось места в общих отсеках.")
+		to_chat(user, span_warning("Лунному зеркалу не нашлось места в общих отсеках станции: отражения остаются обычными."))
 		return null
 	knowledge.mirror_broken = FALSE
 	mirror_owner_ref = WEAKREF(knowledge)
@@ -1785,6 +1795,40 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	if(!simulated)
 		minor_announce("Над сектором «[get_area_name(place, TRUE)]» встало Лунное зеркало. Пока оно цело, отражения вознёсшегося еретика Луны сильнее. Разбейте его оружием или вспышками.", "Разрыв завесы - Лунное зеркало")
 	return moon_mirror
+
+/// Зеркало встаёт на руне в общем отсеке станции, иначе в ближайшем коридоре или зале, а без них - в любом коридоре; на полигоне - на руне или рядом.
+/datum/eldritch_knowledge/final_eldritch/moon_final/proc/mirror_landing(turf/origin)
+	if(!origin)
+		return null
+	var/training = istype(get_area(origin), /area/antag_training)
+	if(mirror_spot_valid(origin, training))
+		return origin
+	if(training)
+		for(var/direction in GLOB.alldirs)
+			var/turf/nearby = get_step(origin, direction)
+			if(mirror_spot_valid(nearby, training))
+				return nearby
+		return null
+	var/turf/best
+	var/best_distance
+	for(var/turf/open/place in range(HERETIC_MOON_MIRROR_SEARCH_RANGE, origin))
+		var/distance = get_dist_euclidian(place, origin)
+		if((!best || distance < best_distance) && mirror_spot_valid(place, training))
+			best = place
+			best_distance = distance
+	if(best)
+		return best
+	for(var/attempt in 1 to HERETIC_MOON_MIRROR_HALLWAY_ATTEMPTS)
+		var/turf/place = find_heretic_hallway_turf()
+		if(mirror_spot_valid(place, training))
+			return place
+	return null
+
+/datum/eldritch_knowledge/final_eldritch/moon_final/proc/mirror_spot_valid(turf/place, training)
+	var/area/place_area = get_area(place)
+	if(!isopenturf(place) || isgroundlessturf(place) || !place_area || (place_area.area_flags & NOTELEPORT) || place.is_blocked_turf(exclude_mobs = TRUE))
+		return FALSE
+	return training ? istype(place_area, /area/antag_training) : (is_station_level(place.z) && heretic_station_public_area(place_area))
 
 /datum/eldritch_knowledge/final_eldritch/moon_final/proc/on_mirror_destroyed(datum/source)
 	SIGNAL_HANDLER
@@ -1876,7 +1920,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	if(knowledge?.mirror_broken)
 		examine_list += span_notice("Отражения тусклые и хрупкие: Лунное зеркало разбито.")
 	else
-		examine_list += span_warning("Силу отражениям даёт Лунное зеркало на месте обряда: разбейте его, и копии ослабнут.")
+		examine_list += span_warning("Силу отражениям даёт Лунное зеркало, о котором объявили станции: разбейте его, и копии ослабнут.")
 
 /// Цель рейда экипажа: пока зеркало цело, отражения вознёсшейся Луны прочнее, многочисленнее и ловят выстрелы без задержки.
 /obj/structure/heretic_moon_mirror
@@ -1938,7 +1982,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	return ..()
 
 /// Лунатик: оружие в руках бьёт мимо. Над головой качается треснувший лунный серп, тело в серебряном ореоле иногда двоится.
-/// В безумии (frenzy) ноги несут его к ближайшему, а кулак бьёт; это только для согласных на антаг-события.
+/// В безумии (frenzy) ноги несут его к ближайшему, а кулак бьёт; это только для игрока в теле.
 /datum/status_effect/heretic_lunatic
 	id = "heretic_lunatic"
 	duration = HERETIC_MOON_LUNATIC_DURATION
