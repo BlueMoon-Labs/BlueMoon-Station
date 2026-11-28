@@ -141,10 +141,12 @@
 
 #define HERETIC_PLAGUE_MASK_SIGHT 9
 /// Рамка рисунка значка стадии от центра клетки, в пикселях: центр и половины ширины и высоты.
-#define HERETIC_PLAGUE_BEACON_ICON_X 2
+#define HERETIC_PLAGUE_BEACON_ICON_X 0
 #define HERETIC_PLAGUE_BEACON_ICON_Y 9
 #define HERETIC_PLAGUE_BEACON_ICON_HALF_W 10
 #define HERETIC_PLAGUE_BEACON_ICON_HALF_H 7
+/// На сколько пикселей значок стадии поднят над клеткой носителя, чтобы не закрывать голову.
+#define HERETIC_PLAGUE_BEACON_RAISE 14
 
 #define HERETIC_PLAGUE_MUTATION_COST 3
 #define HERETIC_PLAGUE_MUTATION_COOLDOWN (150 SECONDS)

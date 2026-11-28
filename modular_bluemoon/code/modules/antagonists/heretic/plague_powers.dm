@@ -211,7 +211,7 @@
 		qdel(beak_beacons[host])
 	beak_beacons.Cut()
 
-/// Значок стадии носителя в той клетке экрана еретика, где носитель стоит; виден сквозь стены. За краем экрана - у края со стрелкой к носителю.
+/// Значок стадии над клеткой носителя на экране еретика; виден сквозь стены. За краем экрана - у края со стрелкой к носителю.
 /atom/movable/screen/heretic_plague_beacon
 	name = "plague host"
 	icon = HERETIC_PLAGUE_FX_ICON
@@ -242,6 +242,7 @@
 	var/list/view_size = getviewsize(viewer?.client ? viewer.client.view : world.view)
 	var/half_x = round((view_size[1] - 1) / 2)
 	var/half_y = round((view_size[2] - 1) / 2)
+	var/raise = 0
 	if(arrow)
 		cut_overlay(arrow)
 		arrow = null
@@ -258,7 +259,9 @@
 		add_overlay(arrow)
 		dx = clamp(dx, -half_x + (offset[3] < -HERETIC_PLAGUE_BEACON_ARROW_EDGE), half_x - (offset[3] > HERETIC_PLAGUE_BEACON_ARROW_EDGE))
 		dy = clamp(dy, -half_y + (offset[4] < -HERETIC_PLAGUE_BEACON_ARROW_EDGE), half_y - (offset[4] > HERETIC_PLAGUE_BEACON_ARROW_EDGE))
-	screen_loc = "CENTER[dx >= 0 ? "+[dx]" : "[dx]"],CENTER[dy >= 0 ? "+[dy]" : "[dy]"]"
+	else if(dy < half_y)
+		raise = HERETIC_PLAGUE_BEACON_RAISE
+	screen_loc = "CENTER[dx >= 0 ? "+[dx]" : "[dx]"],CENTER[dy >= 0 ? "+[dy]" : "[dy]"][raise ? ":[raise]" : ""]"
 	deltimer(expire_timer)
 	expire_timer = QDEL_IN_STOPPABLE(src, HERETIC_PLAGUE_BEACON_TIME)
 
