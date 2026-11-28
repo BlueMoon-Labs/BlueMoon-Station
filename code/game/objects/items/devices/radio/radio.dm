@@ -538,6 +538,12 @@
 	var/jammed_until = 0
 	var/obj/item/organ/synthetic_radio/organ
 
+// BLUEMOON ADD - серверная проверка права на громкоговоритель
+/obj/item/radio/internal/synthetic/ui_act(action, params, datum/tgui/ui)
+	if(action == "command" && !command)
+		return FALSE
+	return ..()
+
 /obj/item/radio/internal/synthetic/recalculateChannels()
 	channels = list()
 	translate_binary = FALSE
