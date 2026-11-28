@@ -165,7 +165,7 @@
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "eQ" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush/flowers_br/style_random,
 /obj/machinery/door/poddoor/ancient_milsim{
 	id = "engagement_control"
 	},
@@ -221,7 +221,7 @@
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
 "hj" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush/flowers_br/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "ho" = (
@@ -288,7 +288,7 @@
 /turf/open/floor/plasteel/white,
 /area/virtual_domain/ancient_milsim/medbay)
 "iI" = (
-/obj/machinery/washing_machine{
+/obj/machinery/dryer{
 	pixel_y = -26
 	},
 /turf/open/floor/plasteel,
@@ -318,7 +318,7 @@
 /turf/closed/wall/r_wall,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "jo" = (
-/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/miecz,
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "jE" = (
@@ -619,7 +619,7 @@
 /turf/closed/wall/r_wall,
 /area/virtual_domain/ancient_milsim/maintenance)
 "qC" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush/ferny/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "qD" = (
@@ -667,7 +667,7 @@
 /area/virtual_domain/ancient_milsim/snpc_cafe)
 "rO" = (
 /obj/structure/rack/shelf,
-/obj/item/gun/ballistic/revolver,
+/obj/item/gun/ballistic/revolver/shotgun_revolver,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
 "rP" = (
@@ -686,8 +686,8 @@
 "ss" = (
 /obj/machinery/light/floor,
 /obj/structure/table,
-/obj/item/ammo_box/a357,
-/obj/item/ammo_box/a357,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "sG" = (
@@ -773,7 +773,7 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/carrier)
 "uj" = (
-/obj/structure/flora/tree/mushroom,
+/obj/structure/flora/tree/mushroom/blue/reverse,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "ul" = (
@@ -927,7 +927,7 @@
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
 "wz" = (
-/obj/structure/flora/stump,
+/obj/structure/flora/tree/stump,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "wQ" = (
@@ -1029,11 +1029,11 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "Am" = (
-/obj/structure/flora,
+/obj/structure/flora/mushroom/blue,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "An" = (
-/obj/structure/flora,
+/obj/structure/flora/mushroom,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "Aw" = (
@@ -1205,7 +1205,7 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/carrier)
 "DT" = (
-/obj/structure/flora/tree/jungle,
+/obj/structure/flora/tree/jungle/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
 "DW" = (
@@ -1261,7 +1261,7 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_reward)
 "EQ" = (
-/obj/item/grenade/plastic/c4,
+/obj/item/grenade/c4,
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "EW" = (
@@ -1368,7 +1368,7 @@
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "Hk" = (
-/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/miecz,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "Hn" = (
@@ -1378,7 +1378,7 @@
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
 "Hq" = (
-/obj/structure/flora/tree/jungle/small,
+/obj/structure/flora/tree/jungle/small/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
 "HG" = (
@@ -1517,7 +1517,7 @@
 /turf/open/floor/plasteel/white,
 /area/virtual_domain/ancient_milsim/medbay)
 "LD" = (
-/obj/structure/flora/tree/jungle/small,
+/obj/structure/flora/tree/jungle/small/style_random,
 /obj/machinery/door/poddoor/ancient_milsim{
 	id = "engagement_control"
 	},
@@ -1725,7 +1725,7 @@
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
 "QI" = (
-/obj/structure/flora,
+/obj/structure/flora/mushroom/green,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "QP" = (
@@ -1821,7 +1821,7 @@
 /turf/closed/indestructible/reinforced,
 /area/virtual_domain/ancient_milsim/snpc_exit)
 "Sv" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush/flowers_br/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
 "SB" = (
@@ -1908,7 +1908,7 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
 "UX" = (
-/obj/structure/flora/tree/mushroom,
+/obj/structure/flora/tree/mushroom/green,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
 "Vi" = (
@@ -1936,7 +1936,7 @@
 	},
 /area/virtual_domain/ancient_milsim/atrium)
 "VC" = (
-/obj/machinery/washing_machine{
+/obj/machinery/dryer{
 	pixel_y = -26
 	},
 /obj/item/keycard,
@@ -1965,7 +1965,7 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_toilet)
 "Wr" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush/ferny/style_random,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
 "Wv" = (
@@ -1991,7 +1991,7 @@
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
 "Xh" = (
-/obj/item/ammo_box/a357,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
 "XK" = (
@@ -2067,6 +2067,28 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/turf/open/floor/plating,
+/area/virtual_domain/ancient_milsim/snpc_garage)
+"ab" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/toilet,
+/obj/machinery/light/small/dim/directional/north,
+/turf/open/floor/plasteel,
+/area/virtual_domain/ancient_milsim/snpc_toilet)
+"ac" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/chair{
+	dir = 1
+	},
+/turf/open/floor/plasteel,
+/area/virtual_domain/ancient_milsim/snpc_cafe)
+"ad" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/chair/stool/bar/directional/south,
+/turf/open/floor/carpet/red,
+/area/virtual_domain/ancient_milsim/snpc_bar)
 (1,1,1) = {"
 nu
 nu
@@ -2737,7 +2759,7 @@ qn
 qn
 aG
 Gd
-eJ
+aa
 FG
 Gd
 FG
@@ -3200,7 +3222,7 @@ Cd
 Cd
 Cd
 oJ
-Ib
+ab
 Wq
 AH
 AH
@@ -3275,7 +3297,7 @@ XK
 yt
 yt
 hH
-Fq
+ac
 hH
 Yd
 IS
@@ -3324,7 +3346,7 @@ PM
 oJ
 AB
 Kx
-et
+ad
 wy
 TE
 HM

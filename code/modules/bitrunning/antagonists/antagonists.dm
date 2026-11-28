@@ -54,8 +54,14 @@
 	return ..()
 
 /datum/objective/bitrunning_glitch_fluff/check_completion()
+	var/mob/living/carbon/owner_mob = owner.current
+	if(isnull(owner_mob) || !is_virtual_domain(owner_mob))
+		return FALSE
+
 	for(var/mob/living/carbon/other in GLOB.alive_mob_list)
-		if(other != owner.current && other.client)
+		if(other == owner_mob || !other.client || other.z != owner_mob.z)
+			continue
+		if(is_virtual_domain(other))
 			return FALSE
 
 	return TRUE

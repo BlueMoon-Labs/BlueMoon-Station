@@ -3,7 +3,7 @@
 	cost = BITRUNNER_COST_MEDIUM
 	desc = "Проникните на корабль абдукторов и заберите их добро."
 	difficulty = BITRUNNER_DIFFICULTY_MEDIUM
-	completion_loot = list(/obj/item/toy/plush/nukeplushie = 1)
+	completion_loot = list(/obj/item/toy/plush/abductor = 1)
 	help_text = "Материнский корабль абдукторов по незнанию вошёл во враждебную среду. Сейчас они готовятся покинуть район вместе со своим снаряжением и добычей, включая ящик. Осторожно: они известны своим продвинутым вооружением."
 	is_modular = TRUE
 	key = "abductor_ship"
@@ -160,8 +160,21 @@
 	loot = list(
 		/obj/item/coin/silver = 25,
 		/obj/item/coin/gold = 15,
-		/obj/item/ammo_box/magazine/m10mm = 10,
-		/obj/item/ammo_box/magazine/uzim9mm = 10,
+		/obj/item/ammo_box/c9mm = 10,
+		/obj/item/ammo_box/magazine/miecz = 10,
+		/obj/item/gun/ballistic/automatic/miecz = 3,
+		/obj/item/grenade/empgrenade = 5,
+		/obj/item/reagent_containers/hypospray/medipen = 5,
+		/obj/item/storage/box/survival = 4,
+	)
+
+/obj/effect/spawner/lootdrop/ancient_milsim/shotgun
+	loot = list(
+		/obj/item/coin/silver = 25,
+		/obj/item/coin/gold = 15,
+		/obj/item/storage/box/lethalshot = 12,
+		/obj/item/ammo_box/shotgun/loaded/buckshot = 10,
+		/obj/item/gun/ballistic/revolver/shotgun_revolver = 2,
 		/obj/item/grenade/empgrenade = 5,
 		/obj/item/reagent_containers/hypospray/medipen = 5,
 		/obj/item/storage/box/survival = 4,
@@ -173,6 +186,8 @@
 		/obj/item/coin/gold = 15,
 		/obj/item/kitchen/knife/combat = 10,
 		/obj/item/melee/classic_baton = 10,
+		/obj/item/melee/transforming/energy/sword = 5,
+		/obj/item/shield/energy = 5,
 		/obj/item/shield/riot = 5,
 		/obj/item/reagent_containers/hypospray/medipen = 5,
 		/obj/item/storage/box/survival = 4,
@@ -181,21 +196,35 @@
 // Солдаты CIN
 
 /mob/living/simple_animal/hostile/cin_soldier
-	parent_type = /mob/living/simple_animal/hostile/syndicate/ranged
+	parent_type = /mob/living/simple_animal/hostile/syndicate/ranged/smg/space
 	name = "Coalition Operative"
 	desc = "Смерть SolFed!"
 	faction = list(ROLE_SYNDICATE)
 	maxHealth = 100
 	health = 100
+	casingtype = /obj/item/ammo_casing/c9mm
 	loot = list(/obj/effect/spawner/lootdrop/ancient_milsim)
 
-/mob/living/simple_animal/hostile/cin_soldier/melee
-	parent_type = /mob/living/simple_animal/hostile/syndicate/melee
-	name = "Coalition Operative"
+/mob/living/simple_animal/hostile/cin_soldier/shotgun
+	parent_type = /mob/living/simple_animal/hostile/syndicate/ranged/shotgun/space
+	name = "Coalition Shotgunner"
 	desc = "Смерть SolFed!"
 	faction = list(ROLE_SYNDICATE)
 	maxHealth = 100
 	health = 100
+	rapid = 1
+	rapid_fire_delay = 12
+	loot = list(/obj/effect/spawner/lootdrop/ancient_milsim/shotgun)
+
+/mob/living/simple_animal/hostile/cin_soldier/melee
+	parent_type = /mob/living/simple_animal/hostile/syndicate/melee/sword/space
+	name = "Coalition Swordsman"
+	desc = "Смерть SolFed!"
+	faction = list(ROLE_SYNDICATE)
+	maxHealth = 100
+	health = 100
+	melee_damage_lower = 15
+	melee_damage_upper = 20
 	loot = list(/obj/effect/spawner/lootdrop/ancient_milsim/melee)
 
 /obj/effect/mob_spawn/human/virtual_domain/ancient_milsim
@@ -211,20 +240,25 @@
 
 /datum/outfit/cin_soldier_player
 	name = "Coalition Operative SNPC"
-	uniform = /obj/item/clothing/under/syndicate
-	suit = /obj/item/clothing/suit/armor/vest
+	uniform = /obj/item/clothing/under/syndicate/rus_army
+	suit = /obj/item/clothing/suit/armor/vest/russian
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/combat
 	ears = /obj/item/radio/headset/syndicate
 	mask = /obj/item/clothing/mask/balaclava
-	head = /obj/item/clothing/head/helmet/swat
+	head = /obj/item/clothing/head/helmet/russian_green_helmet
 	back = /obj/item/storage/backpack/security
+	backpack_contents = list(
+		/obj/item/gun/ballistic/automatic/miecz = 1,
+		/obj/item/ammo_box/magazine/miecz = 2,
+	)
 	id = /obj/item/card/id/advanced
 
 /datum/modular_mob_segment/cin_mobs
 	max = 3
 	mobs = list(
 		/mob/living/simple_animal/hostile/cin_soldier,
+		/mob/living/simple_animal/hostile/cin_soldier/shotgun,
 		/mob/living/simple_animal/hostile/cin_soldier/melee,
 	)
 
@@ -563,7 +597,7 @@
 			target.faction = list("vdom_fake_crew")
 			RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_crew_death))
 
-	var/obj/effect/heretic_rune/big/rune = locate() in created_atoms
+	var/obj/effect/heretic_rune/big/rune = locate(/obj/effect/heretic_rune/big) in created_atoms
 	if(rune)
 		rune.set_greyscale("#b04a4a")
 
@@ -753,17 +787,6 @@
 		/obj/item/stack/spacecash/c500 = 2,
 	)
 
-/datum/lazy_template/virtual_domain/island_brawl/setup_domain(list/created_atoms)
-	for(var/obj/effect/mob_spawn/human/virtual_domain/islander/spawner in created_atoms)
-		custom_spawns += spawner
-		RegisterSignal(spawner, COMSIG_QDELETING, PROC_REF(on_spawner_qdeleted))
-
-/datum/lazy_template/virtual_domain/island_brawl/proc/on_spawner_qdeleted(obj/effect/mob_spawn/human/virtual_domain/islander/source)
-	SIGNAL_HANDLER
-
-	custom_spawns -= source
-	UnregisterSignal(source, COMSIG_QDELETING)
-
 /obj/effect/mob_spawn/human/virtual_domain/islander
 	name = "Islander"
 	outfit = /datum/outfit/beachbum_combat
@@ -830,16 +853,17 @@
 
 /obj/item/card/id/advanced/factory
 	name = "factory worker ID"
+	access = list(ACCESS_AWAY_SUPPLY)
 
 /obj/item/card/id/advanced/factory/qm
 	name = "factory quartermaster ID"
+	access = list(ACCESS_AWAY_SUPPLY, ACCESS_AWAY_COMMAND)
 
 // Экипировка
 /datum/outfit/factory
 	name = "Factory Worker"
 
-	id_
-	id = /obj/item/card/id/advanced/
+	id = /obj/item/card/id/advanced/factory
 	uniform = /obj/item/clothing/under/rank/cargo/tech
 	suit = /obj/item/clothing/suit/hazardvest
 	belt = /obj/item/radio
@@ -863,8 +887,7 @@
 /datum/outfit/factory/qm
 	name = "Factory Quartermaster"
 
-	id_
-	id = /obj/item/card/id/advanced
+	id = /obj/item/card/id/advanced/factory/qm
 	uniform = /obj/item/clothing/under/rank/cargo/qm
 	belt = /obj/item/radio
 	gloves = /obj/item/clothing/gloves/color/black
@@ -1013,11 +1036,13 @@
 /datum/outfit/solfed_bitrun
 	name = "Bitrunning SolFed Marine"
 
-	uniform = /obj/item/clothing/under/syndicate
+	uniform = /obj/item/clothing/under/rank/security/officer/solfed_military
+	suit = /obj/item/clothing/suit/armor/solfed_coat
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/combat
 	back = /obj/item/storage/backpack/security
 	mask = /obj/item/clothing/mask/balaclava
+	head = /obj/item/clothing/head/HoS/beret/sol
 	id = /obj/item/card/id/advanced
 
 /datum/outfit/solfed_bitrun/post_equip(mob/living/carbon/human/user, visuals_only)

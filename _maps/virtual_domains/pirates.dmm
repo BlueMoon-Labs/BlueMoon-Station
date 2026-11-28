@@ -196,7 +196,7 @@
 /area/virtual_domain/fullbright)
 "lF" = (
 /obj/structure/table/wood,
-/obj/item/melee{
+/obj/item/melee/energy/sword/pirate{
 	pixel_y = 10
 	},
 /obj/item/clothing/mask/cigarette/cigar{
@@ -1031,6 +1031,19 @@
 /turf/open/floor/wood,
 /area/virtual_domain/fullbright)
 
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/pirate,
+/obj/structure/reagent_dispensers/blackpowder{
+	pixel_x = 6;
+	pixel_y = 11
+	},
+/obj/effect/turf_decal/weather/sand{
+	dir = 9
+	},
+/turf/open/floor/wood{
+	icon_state = "wood_large"
+	},
+/area/virtual_domain/fullbright)
 (1,1,1) = {"
 xg
 xg
@@ -1788,7 +1801,7 @@ BU
 td
 Ul
 Ci
-nb
+aa
 Mf
 gx
 tQ

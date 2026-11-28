@@ -27,7 +27,7 @@
 
 // Мобы модульных сегментов спавнятся по кругу на свободных клетках.
 /datum/modular_mob_segment/proc/spawn_mobs(turf/origin)
-	if(!prob(probability))
+	if(!prob(probability) || !length(mobs))
 		return
 
 	var/list/mob/living/spawned_mobs = list()
@@ -49,6 +49,8 @@
 	if(!length(nearby))
 		stack_trace("Не удалось найти подходящие клетки для спавна")
 		return
+
+	total_amount = min(total_amount, length(nearby))
 
 	for(var/index in 1 to total_amount)
 		var/turf/destination = pick(nearby)
@@ -242,20 +244,15 @@
 
 	var/list/completion_loot
 	var/list/secondary_loot = list()
-	var/secondary_loot_generated
+	var/secondary_loot_generated = 0
 	var/disk_reward_spawned = FALSE
 
 	var/is_modular = FALSE
 	var/list/datum/modular_mob_segment/mob_modules = list()
 	var/modular_unique_mobs = FALSE
 
-	var/list/custom_spawns = list()
-	var/keep_custom_spawns = FALSE
-	var/mission_min_candidates = 0
-	var/mission_max_candidates = 0
 	var/list/obj/effect/mob_spawn/human/virtual_domain/ghost_spawners = list()
-	var/list/mob/living/ghost_mobs = list()
-	var/spawner_role = "Antagonist"
+	var/list/turf/ghost_spawn_anchors = list()
 	var/ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain
 	var/ghost_spawn_limit = 0
 	var/death_points = FALSE
@@ -268,22 +265,11 @@
 
 /datum/lazy_template/virtual_domain/Destroy(force)
 	QDEL_LIST(ghost_spawners)
-	QDEL_LIST(ghost_mobs)
+	ghost_spawn_anchors.Cut()
 	. = ..()
 
 /datum/lazy_template/virtual_domain/proc/add_points(points_to_add = 1)
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_GOAL_POINT, points_to_add)
-
-/datum/lazy_template/virtual_domain/proc/load_advanced_npcs(list/mob/lucky_ghosts)
-	for(var/mob/lucky_ghost as anything in lucky_ghosts)
-		var/obj/effect/mob_spawn/human/virtual_domain/ghost_spawner = pick(ghost_spawners)
-		LAZYREMOVE(ghost_spawners, ghost_spawner)
-
-		var/mob/new_mob = ghost_spawner.create(lucky_ghost.ckey)
-		LAZYADD(ghost_mobs, new_mob)
-
-		var/ghostname = lucky_ghost.name
-		notify_ghosts("[ghostname] выбран на роль [ghost_spawner.mob_name]!", source = new_mob, header = "001010110")
 
 /datum/lazy_template/virtual_domain/proc/setup_domain(list/created_atoms)
 	return

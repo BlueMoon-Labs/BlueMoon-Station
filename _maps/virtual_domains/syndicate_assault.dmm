@@ -114,7 +114,7 @@
 "cZ" = (
 /obj/structure/table/reinforced,
 /obj/item/gun/ballistic/automatic/l6_saw/unrestricted,
-/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/mm712x82,
 /obj/structure/sign/departments/cargo/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/virtual_domain/protected_space)
@@ -226,7 +226,7 @@
 /obj/structure/closet/crate/secure/gear{
 	req_access = list(150)
 	},
-/obj/item/melee,
+/obj/item/melee/energy/sword/saber/red,
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/pod/dark,
 /area/virtual_domain/protected_space)
@@ -490,7 +490,7 @@
 	req_access = list(150);
 	secure = 1
 	},
-/obj/item/ammo_box/c9mm,
+/obj/item/ammo_box/c10mm,
 /obj/item/gun/ballistic/automatic/pistol,
 /turf/open/floor/mineral/plastitanium/red,
 /area/virtual_domain)
@@ -584,7 +584,7 @@
 	req_access = list(150);
 	secure = 1
 	},
-/obj/item/ammo_box/c9mm,
+/obj/item/ammo_box/c10mm,
 /turf/open/floor/mineral/plastitanium/red,
 /area/virtual_domain)
 "xS" = (
@@ -673,9 +673,9 @@
 	secure = 1
 	},
 /obj/item/crowbar/red,
-/obj/item/ammo_box/magazine/uzim9mm,
-/obj/item/ammo_box/magazine/uzim9mm,
-/obj/item/gun/ballistic/automatic/pistol,
+/obj/item/ammo_box/magazine/pistolm9mm,
+/obj/item/ammo_box/magazine/pistolm9mm,
+/obj/item/gun/ballistic/automatic/pistol/APS,
 /turf/open/floor/carpet/royalblack,
 /area/virtual_domain)
 "Cn" = (
@@ -821,7 +821,7 @@
 /area/virtual_domain)
 "Im" = (
 /obj/structure/table/reinforced,
-/obj/item/ammo_box/c9mm,
+/obj/item/ammo_box/c10mm,
 /turf/open/floor/mineral/plastitanium,
 /area/virtual_domain)
 "Io" = (
@@ -910,8 +910,8 @@
 	secure = 1
 	},
 /obj/item/crowbar/red,
-/obj/item/ammo_box/magazine/m9mm,
-/obj/item/ammo_box/magazine/m9mm,
+/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/m10mm,
 /obj/item/gun/ballistic/automatic/pistol,
 /turf/open/floor/mineral/plastitanium,
 /area/virtual_domain)
@@ -1062,8 +1062,8 @@
 	secure = 1
 	},
 /obj/item/crowbar/red,
-/obj/item/ammo_box/magazine/m9mm,
-/obj/item/ammo_box/magazine/m9mm,
+/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/m10mm,
 /obj/machinery/light/small/directional/north,
 /obj/item/gun/ballistic/automatic/pistol,
 /turf/open/floor/mineral/plastitanium,
@@ -1199,6 +1199,19 @@
 /turf/open/space/basic,
 /area/virtual_domain)
 
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/syndie,
+/turf/open/floor/carpet/royalblack,
+/area/virtual_domain)
+"ab" = (
+/obj/effect/mob_spawn/human/virtual_domain/syndie,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/mineral/plastitanium,
+/area/virtual_domain)
+"ac" = (
+/obj/effect/mob_spawn/human/virtual_domain/syndie,
+/turf/open/floor/mineral/plastitanium,
+/area/virtual_domain)
 (1,1,1) = {"
 Hq
 Hq
@@ -2141,7 +2154,7 @@ ru
 ru
 vp
 ru
-Ia
+aa
 Ci
 ru
 Sq
@@ -2210,7 +2223,7 @@ Mc
 uP
 uP
 uP
-rP
+ab
 ru
 qx
 qx
@@ -2384,7 +2397,7 @@ Sd
 uP
 uP
 uP
-gD
+ac
 ru
 qx
 qx

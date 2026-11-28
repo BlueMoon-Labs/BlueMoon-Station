@@ -160,9 +160,10 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 	var/list/turf/queue = list(start)
 	var/list/turf/seen = list(start)
-	while(length(queue))
-		var/turf/current = queue[1]
-		queue.Cut(1, 2)
+	var/queue_index = 1
+	while(queue_index <= length(queue))
+		var/turf/current = queue[queue_index]
+		queue_index += 1
 		var/area/current_area = get_area(current)
 		if(isnull(current_area) || !(current_area.area_flags & VIRTUAL_AREA))
 			continue
@@ -221,6 +222,8 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(isnull(icon_file))
 		return list()
 	var/icon/icon_datum = icon(icon_file)
+	if(isnull(icon_datum))
+		return list()
 	var/width = icon_datum.Width()
 	var/height = icon_datum.Height()
 	if(!width || !height)
@@ -319,7 +322,10 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /datum/round_event_control/bitrunning_glitch/proc/validate_servers()
 	active_servers.Cut()
 	for(var/obj/machinery/quantum_server/server in SSmachines.get_machines_by_type(/obj/machinery/quantum_server))
-		if(server.validate_mutation_candidates() && server.generated_domain.difficulty != BITRUNNER_DIFFICULTY_NONE)
+		var/datum/lazy_template/virtual_domain/domain = server.generated_domain
+		if(isnull(domain) || domain.difficulty == BITRUNNER_DIFFICULTY_NONE)
+			continue
+		if(server.validate_mutation_candidates())
 			active_servers.Add(WEAKREF(server))
 
 	return length(active_servers) > 0
@@ -435,15 +441,17 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 	var/choice = rand(1, length(ranged_weaps))
 	var/weapon = ranged_weaps[choice]
-	bum.put_in_active_hand(new weapon)
+	var/obj/item/weapon_item = new weapon
+	if(!bum.put_in_active_hand(weapon_item))
+		bum.put_in_hands(weapon_item)
 
 	var/ammo = corresponding_ammo[choice]
 	var/obj/item/ammo1 = new ammo
 	var/obj/item/ammo2 = new ammo
 
-	if(!bum.equip_to_slot_if_possible(new ammo, ITEM_SLOT_LPOCKET))
+	if(!bum.equip_to_slot_if_possible(ammo1, ITEM_SLOT_LPOCKET))
 		ammo1.forceMove(get_turf(bum))
-	if(!bum.equip_to_slot_if_possible(new ammo, ITEM_SLOT_RPOCKET))
+	if(!bum.equip_to_slot_if_possible(ammo2, ITEM_SLOT_RPOCKET))
 		ammo2.forceMove(get_turf(bum))
 
 	if(prob(50))
@@ -480,7 +488,12 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		return
 	if(!(player.client.prefs?.toggles & SOUND_AMBIENCE))
 		return
-	addtimer(CALLBACK(player.client, TYPE_PROC_REF(/client, update_ambience)), 2)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(update_virtual_ambience), player), 2)
+
+/proc/update_virtual_ambience(mob/living/player)
+	if(QDELETED(player) || isnull(player.client))
+		return
+	player.client.update_ambience()
 
 // Ghost-роли виртуальных доменов на старой базе используют mob_spawn.
 /obj/effect/mob_spawn/human/virtual_domain
@@ -498,6 +511,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	roundstart = FALSE
 	instant = FALSE
 	ghost_usable = TRUE
+	skip_reentry_check = TRUE
 	invisibility = INVISIBILITY_ABSTRACT
 	density = FALSE
 	permanent = FALSE
@@ -544,6 +558,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		if(!QDELETED(spawned))
 			if(chosen_turf && get_turf(spawned) != chosen_turf)
 				spawned.forceMove(chosen_turf)
+			dynamic_server?.sync_hostile_ghost_spawner_uses()
 			dynamic_server?.hostile_ghost_spawns_exhausted()
 		else if(reserved)
 			dynamic_server?.release_hostile_ghost_spawn_slot()
@@ -571,16 +586,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		return FALSE
 	if(QDELETED(user) || !user.ckey)
 		return FALSE
-
-	var/mob/dead/observer/observer
-	if(istype(user, /mob/camera/hostile_domain_spawn))
-		var/mob/camera/hostile_domain_spawn/camera = user
-		observer = camera.original_ghost
-	else if(isobserver(user))
-		observer = user
-
-	if(observer && !skip_reentry_check && !observer.can_reenter_round(TRUE))
-		to_chat(user, span_warning("Вы не можете вернуться в раунд: действует чёрный список гост-ролей."))
+	if(QDELETED(src) || !dynamic_server || QDELETED(dynamic_server) || !dynamic_server.generated_domain)
 		return FALSE
 
 	if(!dynamic_server.take_hostile_ghost_spawn_slot())
@@ -594,6 +600,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		return FALSE
 	if(get_turf(spawned) != T)
 		spawned.forceMove(T)
+	dynamic_server.materialize_hostile_ghost(spawned)
 	return TRUE
 
 /obj/effect/mob_spawn/human/virtual_domain/special(mob/living/spawned_mob)
@@ -623,9 +630,6 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 			id_card.update_label()
 
 	SEND_SIGNAL(src, COMSIG_GHOSTROLE_SPAWNED, spawned_mob)
-
-/obj/effect/mob_spawn/human/virtual_domain/proc/artificial_spawn(mob/living/runner)
-	SEND_SIGNAL(src, COMSIG_BITRUNNER_SPAWNED, runner)
 
 /obj/effect/mob_spawn/human/virtual_domain/beach
 	name = "virtual beach bum sleeper"
@@ -803,7 +807,10 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	original_ghost = null
 	if(ckey)
 		if(!G || QDELETED(G))
-			var/turf/return_turf = server ? get_turf(server) : get_turf(src)
+			var/turf/return_turf
+			if(!QDELETED(server))
+				return_turf = get_turf(server)
+			return_turf = return_turf || get_turf(src)
 			G = new /mob/dead/observer(return_turf)
 		transfer_ckey(G)
 		qdel(src)
@@ -889,7 +896,7 @@ SUBSYSTEM_DEF(bitrunning)
 		domain.secondary_loot[choice] -= 1
 	else
 		choice = /obj/item/paper/paperslip/bitrunning_error
-		CRASH("Виртуальный домен [domain.name] попытался выбрать добычу за дополнительную цель, но список secondary_loot пуст.")
+		stack_trace("Виртуальный домен [domain.name] попытался выбрать добычу за дополнительную цель, но список secondary_loot пуст.")
 	return choice
 
 /obj/item/paper/paperslip/bitrunning_error

@@ -71,13 +71,18 @@
 	if(is_operational)
 		add_overlay(byteforge_particles)
 
-/obj/machinery/byteforge/proc/spawn_cache(obj/cache)
+/obj/machinery/byteforge/proc/spawn_cache(obj/cache, turf/fallback_turf)
 	if(QDELETED(cache))
+		return
+
+	if(QDELETED(src))
+		if(fallback_turf)
+			cache.forceMove(fallback_turf)
 		return
 
 	flash()
 
-	var/turf/drop_turf = get_turf(src)
+	var/turf/drop_turf = get_turf(src) || fallback_turf
 	if(drop_turf?.is_blocked_turf(exclude_mobs = TRUE))
 		for(var/direction in GLOB.alldirs)
 			var/turf/adjacent = get_step(drop_turf, direction)
@@ -89,7 +94,7 @@
 /obj/machinery/byteforge/proc/start_to_spawn(obj/cache)
 	flicker()
 
-	addtimer(CALLBACK(src, PROC_REF(spawn_cache), cache), 1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(spawn_cache), cache, get_turf(src)), 1 SECONDS)
 
 /obj/item/circuitboard/machine/netpod
 	name = "Netpod (Machine Board)"
@@ -176,7 +181,7 @@
 /obj/item/bitrunning_debug/attack_self(mob/user, modifiers)
 	. = ..()
 
-	var/obj/machinery/quantum_server/server = locate() in range(4, user)
+	var/obj/machinery/quantum_server/server = locate(/obj/machinery/quantum_server) in range(4, user)
 	if(isnull(server))
 		balloon_alert(user, "нужен квантовый сервер рядом")
 		return
@@ -322,6 +327,9 @@
 	for(var/obj/thing as anything in selectable_items)
 		if(initial(thing.name) == choice)
 			granted_item = thing
+
+	if(isnull(granted_item))
+		return
 
 	balloon_alert(user, "выбрано")
 	playsound(user, 'sound/machines/click.ogg', 50, TRUE)
@@ -477,10 +485,13 @@
 	if(do_after(user, travel_time, src))
 		SEND_SIGNAL(user, COMSIG_BITRUNNER_LADDER_SEVER)
 
-/obj/structure/hololadder/proc/on_enter(datum/source, atom/movable/arrived, turf/old_loc)
+/obj/structure/hololadder/proc/on_enter(datum/source, atom/movable/arrived, atom/old_loc)
 	SIGNAL_HANDLER
 
 	if(!isliving(arrived))
+		return
+
+	if(isnull(old_loc))
 		return
 
 	var/mob/living/user = arrived
@@ -521,6 +532,14 @@
 		return
 
 	to_chat(user, span_notice("Здоровье текущего хоста: [pilot.health / pilot.maxHealth * 100]%"))
+
+/obj/item/toy/plush/abductor
+	name = "abductor plushie"
+	desc = "Мягкая игрушка, изображающая загадочного абдуктора. Бирка настойчиво утверждает, что это не устройство слежки."
+	icon_state = "plushie_abductor"
+	attack_verb = list("прощупал", "абдуктировал", "просканировал")
+	squeak_override = list('sound/effects/phasein.ogg' = 1)
+	can_random_spawn = FALSE
 
 GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
@@ -575,6 +594,8 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	var/list/crate_list = list()
 	var/obj/structure/closet/crate/secure/bitrunning/encrypted/encrypted_crate
 	var/area/my_area = get_area(src)
+	if(isnull(my_area))
+		return
 
 	for (var/turf/area_turf as anything in my_area.contents)
 		for(var/obj/structure/closet/crate/crate_to_check in area_turf)
@@ -911,7 +932,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	data["randomized"] = server.domain_randomized
 	data["ready"] = server.is_ready && server.is_operational
 	data["scanner_tier"] = server.scanner_tier
-	data["retries_left"] = length(server.exit_turfs) - server.retries_spent
+	data["retries_left"] = max(0, length(server.exit_turfs) - server.retries_spent)
 	data["broadcasting"] = server.broadcasting
 	data["broadcasting_on_cd"] = !COOLDOWN_FINISHED(server, broadcast_toggle_cd)
 
@@ -1162,17 +1183,21 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	switch(action)
 		if("add_one")
 			change_amount(find_orderable(params["target"]), 1)
+			return TRUE
 		if("remove_one")
 			change_amount(find_orderable(params["target"]), -1)
+			return TRUE
 		if("cart_set")
 			set_amount(find_orderable(params["target"]), text2num(params["amt"]))
+			return TRUE
 		if("purchase")
 			try_purchase(usr, express = FALSE)
+			return TRUE
 		if("express")
 			try_purchase(usr, express = TRUE)
-		else
-			return FALSE
-	return TRUE
+			return TRUE
+
+	return FALSE
 
 /obj/machinery/computer/order_console/bitrunning/proc/change_amount(item_path, delta)
 	if(!item_path)
@@ -1295,6 +1320,9 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		if(initial(loadout.name) == choice)
 			granted_loadout = new loadout()
 
+	if(isnull(granted_loadout))
+		return
+
 	balloon_alert(user, "выбрано")
 	playsound(user, 'sound/machines/click.ogg', 50, TRUE)
 	choice_made = choice
@@ -1340,10 +1368,20 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	var/return_flags = NONE
 
 	for(var/obj/effect/proc_holder/spell/granted_spell as anything in granted_spells)
-		for(var/obj/effect/proc_holder/spell/existing as anything in avatar.mind?.spell_list)
+		var/already_known = FALSE
+		for(var/obj/effect/proc_holder/spell/existing as anything in avatar.mob_spell_list)
 			if(existing.type == granted_spell)
-				return_flags |= BITRUNNER_GEAR_LOAD_FAILED
-				continue
+				already_known = TRUE
+				break
+		if(!already_known && avatar.mind)
+			for(var/obj/effect/proc_holder/spell/existing as anything in avatar.mind.spell_list)
+				if(existing.type == granted_spell)
+					already_known = TRUE
+					break
+
+		if(already_known)
+			return_flags |= BITRUNNER_GEAR_LOAD_FAILED
+			continue
 
 		avatar.AddSpell(new granted_spell)
 

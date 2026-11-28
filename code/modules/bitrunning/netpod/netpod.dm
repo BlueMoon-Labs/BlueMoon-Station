@@ -302,8 +302,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	if(isnull(occupant) || !connected)
 		return
 
-	var/total = max_integrity - damage_amount
-	var/integrity = (obj_integrity / total) * 100
+	var/projected_integrity = max(0, obj_integrity - damage_amount)
+	var/integrity = (projected_integrity / max_integrity) * 100
 	if(integrity > 50)
 		return
 
@@ -328,6 +328,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	SIGNAL_HANDLER
 
 	var/mob/avatar = avatar_ref?.resolve()
+	avatar_ref = null
+	connected = FALSE
 	if(isnull(avatar))
 		return
 
@@ -418,7 +420,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	use_power = ACTIVE_POWER_USE
 
 /obj/machinery/netpod/proc/auto_disconnect()
-	if(isnull(occupant) || state_open || connected)
+	if(QDELETED(src) || isnull(occupant) || state_open || connected)
 		return
 
 	var/mob/player = occupant
@@ -473,7 +475,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		return
 
 	var/datum/lazy_template/virtual_domain/generated_domain = server.generated_domain
-	if(isnull(generated_domain) || !server.is_ready)
+	if(isnull(generated_domain) || !server.is_ready || !server.is_operational)
 		balloon_alert(neo, "ничего не загружено!")
 		open_machine()
 		return
@@ -490,22 +492,29 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		open_machine()
 		return
 
+	generated_domain = server.generated_domain
+	if(isnull(generated_domain) || !server.is_ready || !server.is_operational)
+		balloon_alert(neo, "ничего не загружено!")
+		open_machine()
+		return
+
 	var/mob/living/carbon/current_avatar = avatar_ref?.resolve()
+	var/created_avatar = FALSE
 	if(isnull(current_avatar) || current_avatar.stat != CONSCIOUS)
 		current_avatar = server.start_new_connection(neo, netsuit)
 		if(isnull(current_avatar))
 			balloon_alert(neo, "недостаточно пропускной способности!")
 			open_machine()
 			return
-
-	neo.set_blurriness(4)
-	add_healing(occupant)
+		created_avatar = TRUE
 
 	if(!validate_entry(neo, current_avatar))
+		if(created_avatar && !QDELETED(current_avatar))
+			qdel(current_avatar)
 		open_machine()
 		return
 
-	current_avatar.AddComponent( \
+	var/datum/component/avatar_connection/connection = current_avatar.AddComponent( \
 		/datum/component/avatar_connection, \
 		old_mind = neo.mind, \
 		old_body = neo, \
@@ -515,6 +524,14 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		copy_body = copy_body, \
 	)
 
+	if(isnull(connection))
+		if(created_avatar && !QDELETED(current_avatar))
+			qdel(current_avatar)
+		open_machine()
+		return
+
+	neo.set_blurriness(4)
+	add_healing(occupant)
 	server.stock_gear(current_avatar, neo, generated_domain)
 
 	stored_uniform_ref = null

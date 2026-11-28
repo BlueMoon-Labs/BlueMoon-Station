@@ -141,7 +141,7 @@
 /area/virtual_domain/fullbright)
 "F" = (
 /obj/structure/table/greyscale,
-/obj/item/gun/energy/laser,
+/obj/item/gun/energy/laser/xray,
 /obj/item/gun/energy/laser{
 	pixel_x = 4;
 	pixel_y = -6
@@ -207,7 +207,7 @@
 /obj/effect/decal/cleanable/blood/gibs,
 /obj/item/clothing/under/rank/security/officer,
 /obj/item/clothing/suit/armor/vest,
-/obj/item/melee/baton,
+/obj/item/melee/baton/security/loaded,
 /obj/item/clothing/head/helmet,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/virtual_domain)
