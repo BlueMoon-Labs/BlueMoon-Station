@@ -678,7 +678,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	heretic_vfx_quake(target, HERETIC_SAND_NOON_QUAKE_RADIUS, HERETIC_SAND_NOON_QUAKE, HERETIC_SAND_NOON_QUAKE_TIME)
 	heretic_sand_sound(target, "noon", 70)
 
-/// Вознесение поднимает Полуденные часы: сначала на засечках, остальные - в случайных отсеках станции.
+/// Вознесение поднимает Полуденные часы: сначала на засечках в общих отсеках, остальные - в случайных общих отсеках станции.
 /datum/eldritch_knowledge/base_sand/proc/raise_noon(mob/living/user)
 	if(noon_raised || !can_use(user))
 		return FALSE
@@ -703,7 +703,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 		priority_announce("Еретик Песка поднял Полуденные часы: [english_list(area_names)]. Раз в минуту они бьют полдень и затягивают его раны, а пока стоят хоть одни, он уходит к ним сквозь этажи. Разбейте их любым оружием; нулевой жезл раскалывает часы за два удара.", "Полуденные часы", 'sound/misc/notice1.ogg')
 	return TRUE
 
-/// Клетки для Полуденных часов: засечки на станции, затем случайный пол общих отсеков станции; на полигоне - пол рядом с еретиком.
+/// Клетки для Полуденных часов: засечки в общих отсеках станции, затем случайный пол общих отсеков; на полигоне - пол рядом с еретиком.
 /datum/eldritch_knowledge/base_sand/proc/noon_spots(mob/living/user)
 	. = list()
 	var/turf/origin = get_turf(user)
@@ -744,7 +744,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 				. += place
 			CHECK_TICK
 
-/// Часы ростом в две клетки: над их клеткой нужен свободный пол, иначе верх упрётся в стену.
+/// Часы ростом в две клетки: над их клеткой нужен свободный пол, иначе верх упрётся в стену; на станции - только общий отсек.
 /datum/eldritch_knowledge/base_sand/proc/noon_spot_valid(turf/place, training)
 	var/area/place_area = get_area(place)
 	if(!isopenturf(place) || isgroundlessturf(place) || !place_area || (place_area.area_flags & NOTELEPORT) || istype(place_area, /area/shuttle) || place.is_blocked_turf(exclude_mobs = TRUE))
@@ -752,7 +752,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	var/turf/head = get_step(place, NORTH)
 	if(!isopenturf(head) || head.is_blocked_turf(exclude_mobs = TRUE) || !heretic_sand_noon_keeps_passage(place))
 		return FALSE
-	return training ? istype(place_area, /area/antag_training) : is_station_level(place.z)
+	return training ? istype(place_area, /area/antag_training) : is_station_level(place.z) && heretic_station_public_area(place_area)
 
 /// По клетке можно пройти: пол без плотного; двери и люди проходу не мешают.
 /proc/heretic_sand_noon_walkable(turf/place)
@@ -2126,7 +2126,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место обряда, он длится 30 секунд.",
 		"Общая стойкость вознесения: станы не глушат приёмы пути; запас песка 8, единица каждые 4 секунды.",
-		"Встают 3 Полуденных часа: на засечках, если не перекроют проход, остальные в общих отсеках; станции объявят где.",
+		"Встают 3 Полуденных часа в общих отсеках - на ваших засечках там, если не перекроют проход; станции объявят где.",
 		"Раз в 60 секунд бьёт полдень: каждые стоящие часы лечат вам 15 урона и дают единицу песка.",
 		"Последний полдень: за 3 секунды Откат к ближайшим часам, хоть на другом этаже; перезарядка 45 секунд.",
 		"Часы (120 прочности) разбивают оружием, нулевой жезл - за два удара; со смертью они рассыпаются.",

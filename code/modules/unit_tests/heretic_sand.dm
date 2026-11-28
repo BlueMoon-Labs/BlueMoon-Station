@@ -2017,6 +2017,7 @@
 	var/turf/corner = run_loc_floor_top_right
 	var/list/spots = list(locate(corner.x, corner.y - 1, corner.z), locate(corner.x - 2, corner.y - 1, corner.z), locate(corner.x, corner.y - 3, corner.z))
 	for(var/turf/spot as anything in spots)
+		heretic_test_area(spot, /area/hallway/primary/central)
 		TEST_ASSERT(sand.place_anchor(user, spot), "Засечка стоит на [spot].")
 	TEST_ASSERT(sand.raise_noon(user), "Вознесение поднимает Полуденные часы.")
 	TEST_ASSERT_EQUAL(length(sand.noon_clocks), HERETIC_SAND_NOON_CLOCKS, "Встают три часа.")
@@ -2080,6 +2081,29 @@
 	for(var/obj/structure/heretic_sand_noon/clock as anything in clocks)
 		TEST_ASSERT(QDELETED(clock), "Снятие роли убирает часы.")
 
+/// Засечка вне общего отсека часы не принимает: они встают в общих отсеках станции, а засечка остаётся.
+/datum/unit_test/heretic_sand_noon_public_only/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/list/fixture = ascend_sand_fixture()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/antagonist/heretic/heretic = fixture["heretic"]
+	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
+	heretic.simulated = TRUE
+	var/turf/corner = run_loc_floor_top_right
+	var/turf/spot = locate(corner.x, corner.y - 1, corner.z)
+	TEST_ASSERT(!heretic_station_public_area(get_area(spot)), "Комната теста не общий отсек: [get_area(spot)].")
+	TEST_ASSERT(!sand.noon_spot_valid(spot, FALSE), "Вне общего отсека часы не встают даже на открытом полу.")
+	TEST_ASSERT(sand.place_anchor(user, spot), "Засечка стоит: [sand.grasp_failure_reason]")
+	var/obj/structure/heretic_sand_anchor/craft/anchor = locate() in spot
+	TEST_ASSERT(sand.raise_noon(user), "Часы встают.")
+	TEST_ASSERT_EQUAL(length(sand.noon_clocks), HERETIC_SAND_NOON_CLOCKS, "Встают три часа.")
+	for(var/obj/structure/heretic_sand_noon/clock as anything in sand.noon_clocks.Copy())
+		TEST_ASSERT(get_turf(clock) != spot, "Засечка вне общего отсека часы не принимает.")
+		TEST_ASSERT(heretic_station_public_area(get_area(clock)), "Часы стоят в общем отсеке, а не в [get_area(clock)].")
+	TEST_ASSERT(!QDELETED(anchor), "Неподошедшая засечка остаётся.")
+	heretic_test_area(spot, /area/hallway/primary/central)
+	TEST_ASSERT(sand.noon_spot_valid(spot, FALSE), "Та же клетка в коридоре часы принимает.")
+
 /// Полуденные часы не встают в коридор в одну клетку: проход вдоль него остаётся открытым.
 /datum/unit_test/heretic_sand_noon_keeps_passage/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
@@ -2088,6 +2112,7 @@
 	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/turf/spot = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 1, run_loc_floor_bottom_left.z)
+	heretic_test_area(spot, /area/hallway/primary/central)
 	TEST_ASSERT(sand.noon_spot_valid(spot, FALSE), "Посреди открытого пола часы встают.")
 	var/obj/structure/east_wall = allocate(/obj/structure/closet/crate, get_step(spot, EAST))
 	allocate(/obj/structure/closet/crate, get_step(spot, WEST))
@@ -2106,6 +2131,7 @@
 	heretic.simulated = TRUE
 	var/turf/corner = run_loc_floor_top_right
 	var/turf/spot = locate(corner.x, corner.y - 1, corner.z)
+	heretic_test_area(spot, /area/hallway/primary/central)
 	TEST_ASSERT(sand.noon_spot_valid(spot, FALSE), "Под открытым полом часы встают.")
 	var/obj/structure/closet/crate/blocker = allocate(/obj/structure/closet/crate, corner)
 	TEST_ASSERT(!sand.noon_spot_valid(spot, FALSE), "Часы в две клетки не встают, если их верх упрётся в занятую клетку.")
