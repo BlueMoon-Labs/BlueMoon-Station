@@ -197,6 +197,7 @@
 	var/heli_critical = FALSE
 	var/heli_crit_channel
 	var/heli_crit_beep_next = 0
+	var/heli_sound_tick = 0
 	var/heli_theme_channel
 	var/list/heli_theme_listeners = list()
 
@@ -456,8 +457,12 @@
 /mob/living/simple_animal/hostile/megafauna/helicopter/proc/heli_tick()
 	if(QDELETED(src))
 		return
-	heli_update_rotor_sound()
-	heli_update_theme_sound()
+	// Звуковые каналы (rotor/theme) обновляем через тик: каждый из них
+	// сканирует viewers()/player_list, а точность в 1с не критична.
+	heli_sound_tick++
+	if(heli_sound_tick % 2 == 0)
+		heli_update_rotor_sound()
+		heli_update_theme_sound()
 	if(stat != CONSCIOUS || heli_busy || heli_cutscene)
 		return
 
@@ -672,6 +677,8 @@
 		heli_busy = FALSE
 		return
 
+	var/next_target_scan = 0
+	var/list/strafe_targets = list()
 	while(TRUE)
 		var/coord = horizontal ? x : y
 		if(coord == end_coord)
@@ -686,9 +693,13 @@
 		if(!next_turf || !istype(next_turf, /turf/open) || !forceMove(next_turf))
 			break
 		setDir(horizontal ? (step_dir > 0 ? EAST : WEST) : (step_dir > 0 ? NORTH : SOUTH))
-		var/list/targets = get_mesa_targets()
-		if(targets.len)
-			var/atom/T = nearest_target(targets)
+		// get_mesa_targets() ходит по всему player_list - на каждом шаге
+		// (5 раз в секунду) это лишний скан. Обновляем цели раз в секунду.
+		if(world.time >= next_target_scan || !strafe_targets.len)
+			strafe_targets = get_mesa_targets()
+			next_target_scan = world.time + 10
+		if(strafe_targets.len)
+			var/atom/T = nearest_target(strafe_targets)
 			if(T)
 				heli_fire(T)
 		sleep(HELI_STRAFE_STEP_DS)

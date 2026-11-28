@@ -644,6 +644,16 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 	var/max_mobs_per_wave = 5
 	var/spawn_radius = 5
 
+	// Очередь отложенного спавна волны: до max_mobs_per_wave*2 мобов
+	// создавались в одном тике process() - заметный фриз. Спавним
+	// батчами по WAVE_SPAWN_BATCH за вызов spawn_wave_batch().
+	var/list/wave_spawn_pending = list()
+	var/wave_spawn_index = 0
+	var/wave_spawned_count = 0
+	var/wave_spawn_requested = 0
+	#define WAVE_SPAWN_BATCH 4
+	#define WAVE_SPAWN_STEP_DS 5
+
 	var/reward_type = null
 	var/blastdoor_id = null
 	var/required_item_type = null
@@ -888,34 +898,65 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 		next_mob_spawn_time = world.time + mob_spawn_interval
 		return
 
-	var/spawned_count = 0
+	// Пары (турф, тип) считаем сразу, а сам спавн размазываем по тикам -
+	// раньше вся волна создавалась синхронно в одном process().
+	wave_spawn_pending = list()
 	for(var/i = 1; i <= mobs_to_spawn && spawn_turfs.len; i++)
 		var/turf/spawn_turf = pick(spawn_turfs)
 		spawn_turfs -= spawn_turf
 		var/mob_type = pick(mob_types)
 		if(!mob_type)
 			continue
+		wave_spawn_pending += list(spawn_turf, mob_type)
 
-		var/mob/living/M = new mob_type(spawn_turf)
-		if(!M)
-			continue
-
-		if(istype(M, /mob/living/simple_animal/hostile/infected) && GLOB.zombie_director)
-			var/datum/ai_director/zombie_mission/D = GLOB.zombie_director
-			if(D)
-				if(D.zombie_hp_multiplier > 1.0)
-					M.maxHealth = round(M.maxHealth * D.zombie_hp_multiplier)
-					M.health = M.maxHealth
-				D.active_zombies += M
-
-		new /obj/effect/temp_visual/dir_setting/ninja/phase(spawn_turf)
-		playsound(spawn_turf, 'sound/magic/Teleport_app.ogg', 50, TRUE)
-		spawned_count++
-
-	if(spawned_count < mobs_to_spawn)
-		log_world("[src] Generator wave incomplete: requested=[mobs_to_spawn], spawned=[spawned_count]")
-
+	wave_spawn_index = 0
+	wave_spawned_count = 0
+	wave_spawn_requested = mobs_to_spawn
 	next_mob_spawn_time = world.time + mob_spawn_interval
+
+	if(!wave_spawn_pending.len)
+		log_world("[src] Generator wave incomplete: requested=[mobs_to_spawn], spawned=0")
+		return
+	spawn_wave_batch()
+
+/obj/structure/urbanism_generator/proc/spawn_wave_batch()
+	if(QDELETED(src))
+		return
+	// Прерванный/выключенный генератор не должен доигрывать очередь.
+	if(!active && !activating)
+		wave_spawn_pending = null
+		return
+	var/batch_end = min(wave_spawn_index + WAVE_SPAWN_BATCH, wave_spawn_pending.len)
+	for(var/i = wave_spawn_index; i < batch_end; i++)
+		var/entry = wave_spawn_pending[i]
+		if(spawn_wave_mob(entry[1], entry[2]))
+			wave_spawned_count++
+	wave_spawn_index = batch_end
+	if(wave_spawn_index < wave_spawn_pending.len)
+		addtimer(CALLBACK(src, PROC_REF(spawn_wave_batch)), WAVE_SPAWN_STEP_DS)
+		return
+	if(wave_spawned_count < wave_spawn_requested)
+		log_world("[src] Generator wave incomplete: requested=[wave_spawn_requested], spawned=[wave_spawned_count]")
+	wave_spawn_pending = null
+
+/obj/structure/urbanism_generator/proc/spawn_wave_mob(turf/spawn_turf, mob_type) as anything
+	if(QDELETED(spawn_turf))
+		return FALSE
+	var/mob/living/M = new mob_type(spawn_turf)
+	if(!M)
+		return FALSE
+
+	if(istype(M, /mob/living/simple_animal/hostile/infected) && GLOB.zombie_director)
+		var/datum/ai_director/zombie_mission/D = GLOB.zombie_director
+		if(D)
+			if(D.zombie_hp_multiplier > 1.0)
+				M.maxHealth = round(M.maxHealth * D.zombie_hp_multiplier)
+				M.health = M.maxHealth
+			D.active_zombies += M
+
+	new /obj/effect/temp_visual/dir_setting/ninja/phase(spawn_turf)
+	playsound(spawn_turf, 'sound/magic/Teleport_app.ogg', 50, TRUE)
+	return TRUE
 
 /obj/structure/urbanism_generator/proc/spawn_zombie_horde()
 	if(!src)
@@ -945,7 +986,8 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 			if(dist >= 4 && dist <= 8)
 				spawn_offsets += list(list(x, y))
 
-	var/spawned_count = 0
+	// Как и в spawn_mob_wave: пары (турф, тип) считаем сразу, спавн - батчами.
+	wave_spawn_pending = list()
 	for(var/i = 1; i <= horde_size && i <= spawn_offsets.len; i++)
 		var/list/offset = spawn_offsets[i]
 		if(!offset || offset.len < 2)
@@ -962,24 +1004,15 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 		if(!mob_type)
 			continue
 
-		var/mob/living/M = new mob_type(spawn_turf)
-		if(!M)
-			continue
+		wave_spawn_pending += list(spawn_turf, mob_type)
 
-		if(istype(M, /mob/living/simple_animal/hostile/infected) && GLOB.zombie_director)
-			var/datum/ai_director/zombie_mission/D = GLOB.zombie_director
-			if(D)
-				if(D.zombie_hp_multiplier > 1.0)
-					M.maxHealth = round(M.maxHealth * D.zombie_hp_multiplier)
-					M.health = M.maxHealth
-				D.active_zombies += M
+	wave_spawn_index = 0
+	wave_spawned_count = 0
+	wave_spawn_requested = wave_spawn_pending.len
 
-		new /obj/effect/temp_visual/dir_setting/ninja/phase(spawn_turf)
-		playsound(spawn_turf, 'sound/magic/Teleport_app.ogg', 50, TRUE)
-		spawned_count++
-
-	if(spawned_count > 0)
+	if(wave_spawn_pending.len)
 		visible_message(span_danger("Орда зомби появляется вокруг генератора!"))
+		spawn_wave_batch()
 
 /obj/structure/urbanism_generator/bullet_act(obj/item/projectile/P, def_zone, piercing_hit = FALSE)
 	if(P && istype(P.firer, /obj/machinery/porta_turret/hecu/infected))

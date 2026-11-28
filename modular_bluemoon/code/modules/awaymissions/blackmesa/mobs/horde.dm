@@ -49,7 +49,12 @@
 		START_PROCESSING(SSobj, src)
 
 /obj/effect/decal/cleanable/acid_ooze/process()
-	burn_stuff()
+	// do_burn() жжёт только живых - если на турфе пусто, выключаем
+	// обработку до следующего Entered(), иначе лужа крутила SSobj
+	// весь duration впустую.
+	if(!burn_stuff())
+		processing = FALSE
+		STOP_PROCESSING(SSobj, src)
 
 /obj/effect/decal/cleanable/acid_ooze/proc/can_burn(atom/movable/target)
 	if(!target)
@@ -69,7 +74,9 @@
 /obj/effect/decal/cleanable/acid_ooze/proc/burn_stuff()
 	var/something_burning = FALSE
 	for(var/atom/movable/AM in get_turf(src))
-		if(!can_burn(AM))
+		// do_burn() работает только с живыми - предметы на лужe не должны
+		// держать процессор живым, ничего не сжигая.
+		if(!isliving(AM) || !can_burn(AM))
 			continue
 		do_burn(AM)
 		something_burning = TRUE
@@ -958,6 +965,10 @@
 	var/tank_theme_until = 0
 	var/tank_theme_grace = 100
 	var/tank_theme_range = 20
+	// update_theme_listeners() сканирует player_list и tank_mobs - на
+	// BiologicalLife (2с) это лишняя работа; grace-окно 10с позволяет
+	// обновлять реже. Aggro() по-прежнему зовёт её мгновенно.
+	var/next_theme_update = 0
 	// listener -> tank, владеющий темой игрока прямо сейчас. Без этого два
 	// агрировавшихся танка играли один трек на двух каналах одновременно.
 	var/static/theme_listener_owners = alist()
@@ -977,7 +988,9 @@
 	if(!(. = ..()))
 		return
 
-	update_theme_listeners()
+	if(world.time >= next_theme_update)
+		next_theme_update = world.time + 40
+		update_theme_listeners()
 	if(target || stat == DEAD || world.time < next_idle_sound)
 		return
 	playsound(src, sound(pick(tank_idle_sounds), channel = tank_idle_channel), 65, TRUE, channel = tank_idle_channel)
@@ -1045,6 +1058,15 @@
 	ranged_telegraph_timer_id = addtimer(CALLBACK(src, PROC_REF(finish_telegraphed_open_fire), fire_target), ranged_telegraph_duration, TIMER_STOPPABLE)
 	playsound(src, pick(tank_aggro_sounds), 80, TRUE)
 	return TRUE
+
+/mob/living/simple_animal/hostile/infected/tank/finish_telegraphed_open_fire(atom/fire_target)
+	. = ..()
+	// После броска камня танк "перезаряжается" 3 секунды: без этого он
+	// мгновенно переходил в melee и бил на 40 BRUTE без окна на отход.
+	// Тот же attack_recovery_until, что и после удара, только длиннее.
+	if(.)
+		attack_recovery_until = world.time + (3 SECONDS)
+	return .
 
 /mob/living/simple_animal/hostile/infected/tank/Aggro()
 	. = ..()

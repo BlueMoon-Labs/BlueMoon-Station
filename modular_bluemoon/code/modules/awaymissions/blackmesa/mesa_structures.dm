@@ -577,6 +577,56 @@ GLOBAL_VAR_INIT(nihilanth_barriers, list())
 	// Барьер держит игроков снаружи, но собственные атаки Нихиланта
 	// (nihilanth_blast / xen_shock с PASSNIHILANTH) проходят насквозь.
 	pass_flags_self = PASSNIHILANTH
+	/// Фракция владельца барьера - для проверки союзников в CanAllowThrough.
+	var/list/owner_faction = list(FACTION_XEN)
+	/// Кулдаун подсказки "не поддаётся!" - без него каждый выстрел спамил баббл.
+	var/next_hint_time = 0
+
+// Ксено-фауна и миньоны Нихиланта проходят сквозь собственный барьер -
+// иначе призванные снаружи мобы и дикая фауна замирали у щита. Проверка
+// повторяет логику ксено-креста: isxenmob по типу + faction_check по фракции
+// (миньоны типа headcrab/mesa под /blackmesa/xen не подпадают).
+/obj/structure/emergency_shield/nihilanth/CanAllowThrough(atom/movable/mover, turf/target)
+	if(istype(mover, /mob/living))
+	{
+		var/mob/living/L = mover
+		if(isxenmob(L) || faction_check(owner_faction, L.faction))
+			return TRUE
+	}
+	return ..()
+
+// Подсказка при попадании по барьеру: баббл над головой атаковавшего.
+// Хуки покрывают все пути урона - melee игрока (attacked_by), NPC (attack_generic),
+// снаряды (bullet_act) и броски (hitby). У мобов без client баббл просто не рисуется.
+/obj/structure/emergency_shield/nihilanth/proc/hit_hint(atom/attacker)
+	if(QDELETED(src) || world.time < next_hint_time || !isliving(attacker) || QDELETED(attacker))
+		return
+	var/mob/living/L = attacker
+	// Кулдаун ставим только если баббл реально кому-то покажется - выстрелы
+	// ксено-мобов без client не должны глушить подсказку для игроков.
+	if(!L.client)
+		return
+	next_hint_time = world.time + 10
+	L.balloon_alert(L, "Не поддаётся! Нужно сломать 4 кристалла рядом!")
+
+/obj/structure/emergency_shield/nihilanth/attacked_by(obj/item/I, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1)
+	. = ..()
+	hit_hint(user)
+
+/obj/structure/emergency_shield/nihilanth/attack_generic(mob/user, damage_amount = 0, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, armor_penetration = 0)
+	. = ..()
+	hit_hint(user)
+
+/obj/structure/emergency_shield/nihilanth/bullet_act(obj/item/projectile/P)
+	. = ..()
+	// Стрелок снаряда: firer у большинства, original - запасной вариант
+	// (он atom и может быть турфом - hit_hint отфильтрует не-живых).
+	hit_hint(isliving(P.firer) ? P.firer : P.original)
+
+/obj/structure/emergency_shield/nihilanth/hitby(atom/movable/hit_by, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
+	. = ..()
+	// У броска атаковавший - либо сам брошенный моб, либо метатель.
+	hit_hint(ismob(hit_by) ? hit_by : throwingdatum?.thrower)
 
 /obj/structure/emergency_shield/nihilanth/Initialize(mapload)
 	. = ..()

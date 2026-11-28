@@ -3,8 +3,8 @@
 // Летающий ксено-босс-турель: циклом чередует атаки - залп метеоритов
 // (benrey slug x3), разряд по линии (как shock plant), спиральный ксеновый
 // шторм и веерные залпы (как spiral_shoot/blast колосса), кардинально-
-// диагональную канонаду и вращающийся ксеновый крест ~15 тайлов (по мотивам
-// zweispin гладиатора: бьёт только не-ксено мобов, щиты и кристаллы Mesa не
+// диагональную канонаду и вращающуюся ксено-плеть (по мотивам zweispin
+// гладиатора: бьёт только не-ксено мобов, щиты и кристаллы Mesa не
 // задевает). По HP-порогам 75/50/30% уходит в неуязвимое испытание -
 // портал на арене переносит игроков к особому aegis-пилону, после его
 // разрушения открывается обратный разлом. Периодически призывает фауну зена
@@ -61,21 +61,48 @@
 	wander = FALSE
 	robust_searching = TRUE
 	loot = list(/obj/effect/gibspawner/xeno, /obj/item/stack/sheet/bluespace_crystal/fifty, /obj/item/key/gateway, /obj/item/uber_teleporter)
+	// var'ы alert_cooldown/alert_cooldown_time унаследованы от
+	// /mob/living/simple_animal/hostile/blackmesa - здесь только переопределение.
 	alert_cooldown = 60 SECONDS
 	death_sound = 'modular_bluemoon/sound/creatures/mesa/nihilanth/nihilanth_death01.ogg'
 
 	// --- Бой ---
 	/// Цикл атак: "meteor" - залп метеоритов, "tesla" - разряд по ряду,
 	/// "spiral" - спиральный ксеновый шторм, "dir" - канонада по 4 направлениям,
-	/// "fan" - дробовый веер в цель, "cross" - вращающийся ксеновый крест.
-	var/list/attack_cycle = list("meteor", "tesla", "spiral", "dir", "fan", "cross")
-	var/attack_cycle_pos = 0
-	/// Идёт ли сейчас атака-крест (длится ~10 секунд, OpenFire молчит).
-	var/cross_active = FALSE
-	/// Кулдаун креста: реже остальных атак, иначе он выпадал бы каждый цикл.
-	var/next_cross_time = 0
-	/// Активный эффект креста - снимается при старте испытания.
-	var/obj/effect/nihilanth_cross/cross_effect
+	/// "fan" - дробовый веер в цель, "whip" - вращающаяся ксено-плеть.
+	// Взвешенный цикл: bullet-hell паттерны (spiral/dir/fan) и плеть
+	// встречаются чаще за счёт дублей - DM-список не умеет веса,
+	// поэтому частота задаётся повторением записей.
+	var/list/attack_cycle = list("meteor", "tesla", "spiral", "spiral", "dir", "dir", "fan", "fan", "whip", "whip")
+	/// DM-списки 1-индексированы: pos всегда в диапазоне 1..attack_cycle.len.
+	var/attack_cycle_pos = 1
+	/// Идёт ли сейчас ксено-плеть (затяжная атака, OpenFire молчит).
+	var/whip_active = FALSE
+	/// Кулдаун плети: реже остальных атак, иначе она выпадала бы каждый цикл.
+	var/next_whip_time = 0
+	/// Таймер плети: один на фазу раскрутки и на все кадры вращения.
+	var/whip_timer
+	var/whip_frames_done = 0
+	var/whip_dir_index = 0
+	/// Полуразмах плети в тайлах от босса.
+	var/whip_reach = 7
+	/// Тиков между кадрами поворота: 8 направлений * 4 тика = оборот ~16с.
+	var/whip_frame_interval = 4
+	var/whip_max_frames = 8
+	/// Каденс повторного урона по одному мобу (~10с - примерно один
+	/// проход плети по кругу).
+	var/whip_hit_cooldown = 20
+	var/alist/whip_last_hits = alist()
+	var/whip_damage = 35
+	/// Поворот по часовой: N -> NE -> E -> ... - гарантированный порядок,
+	/// не зависящий от раскладки GLOB.alldirs.
+	var/static/list/whip_dirs = list(NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST)
+
+	// --- Состояние спирального шторма (таймерная серия выстрелов) ---
+	var/spiral_timer
+	var/spiral_shots_left = 0
+	var/spiral_angle = 0
+	var/spiral_angle_step = 22.5
 
 	// --- Фазовые испытания (пороги HP) ---
 	var/trial_active = FALSE
@@ -92,10 +119,13 @@
 	var/list/trial_done = list(FALSE, FALSE, FALSE)
 
 	// --- Призыв фауны / пилонов ---
+	// Только заражённая фауна Mesa: ксено-мобы (houndeye, vortigaunt)
+	// убраны по запросу - вместо них инфицированные люди. modular идёт
+	// чаще как основная масса, bruiser - реже как тяжёлый юнит.
 	var/list/minion_types = list(
-		/mob/living/simple_animal/hostile/blackmesa/xen/houndeye,
-		/mob/living/simple_animal/hostile/headcrab/mesa,
-		/mob/living/simple_animal/hostile/blackmesa/xen/vortigaunt,
+		/mob/living/simple_animal/hostile/infected/modular,
+		/mob/living/simple_animal/hostile/infected/modular,
+		/mob/living/simple_animal/hostile/infected/bruiser,
 	)
 	var/list/alive_minions = list()
 	var/max_minions = 8
@@ -127,16 +157,25 @@
 
 // Шесть атак по кругу: "meteor" - залп xen blast (копия benrey-метеорита),
 // "tesla" - разряд xen shock, который на попадании бьёт током несколько целей,
-// "spiral"/"dir"/"fan" - ксеновые болты паттернами колосса, "cross" - вращающийся
-// ксеновый крест (длительная атака, OpenFire на её время замолкает).
+// "spiral"/"dir"/"fan" - ксеновые болты паттернами колосса, "whip" -
+// вращающаяся ксено-плеть (длительная атака, OpenFire на её время замолкает).
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/OpenFire(atom/A)
-	if(trial_active || stat == DEAD || QDELETED(A) || cross_active)
+	if(trial_active || stat == DEAD || QDELETED(A) || whip_active)
 		return FALSE
+	// Страховка от рассинхрона attack_cycle/attack_cycle_pos: списки в DM
+	// 1-индексированы, поэтому pos обязан быть целым в 1..len - иначе
+	// attack_cycle[pos] падал с "list index out of bounds" и глушил боссу
+	// весь огонь. Проверка != round() отсекает и дробные, и NaN значения.
+	if(!islist(attack_cycle) || !attack_cycle.len)
+		attack_cycle = list("meteor", "tesla", "spiral", "dir", "fan", "whip")
+	if(!isnum(attack_cycle_pos) || attack_cycle_pos != round(attack_cycle_pos))
+		attack_cycle_pos = 1
+	attack_cycle_pos = clamp(attack_cycle_pos, 1, attack_cycle.len)
 	var/style = attack_cycle[attack_cycle_pos]
-	attack_cycle_pos = (attack_cycle_pos + 1) % attack_cycle.len
-	// Крест - редкая затяжная атака: на кулдауне цикл идёт обычным залпом,
+	attack_cycle_pos = attack_cycle_pos % attack_cycle.len + 1
+	// Плеть - редкая затяжная атака: на кулдауне цикл идёт обычным залпом,
 	// не срывая ритм боя и не пропуская ход.
-	if(style == "cross" && world.time < next_cross_time)
+	if(style == "whip" && world.time < next_whip_time)
 		style = "meteor"
 	switch(style)
 		if("tesla")
@@ -157,18 +196,18 @@
 			ranged_cooldown = world.time + 70
 			INVOKE_ASYNC(src, PROC_REF(fan_barrage), A)
 			return TRUE
-		if("cross")
-			if(start_cross())
+		if("whip")
+			if(start_whip())
 				return TRUE
-			style = "meteor" // крест не встал - обычный залп
-	// "meteor" (и fallback с "cross")
+			style = "meteor" // плеть не встала - обычный залп
+	// "meteor" (и fallback с "whip")
 	projectiletype = /obj/item/projectile/bullet/shotgun_meteorslug/nihilanth_blast
 	projectilesound = 'modular_bluemoon/sound/weapons/mesa/sweetvoice.ogg'
 	ranged_message = "hurls nihilanth blasts"
 	rapid = 3
 	return ..()
 
-// Босс может стрелять, только пока жив, не в испытании и не занят крестом.
+// Босс может стрелять, только пока жив, не в испытании и не занят плетью.
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/can_attack_now()
 	return !QDELETED(src) && stat != DEAD && !trial_active && istype(get_turf(src), /turf)
 
@@ -214,23 +253,49 @@
 
 // Спиральный шторм (spiral_shoot колосса): болты разлетаются по спирали
 // во все стороны - угрозой становится всё пространство вокруг босса.
+// Серия идёт через addtimer, а не sleep в async-проке: бой длится
+// ~28с, и живой спящий прок столько держать не нужно - таймер
+// останавливается сам по can_attack_now() и через stop_spiral().
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/spiral_volley(negative = FALSE)
 	var/turf/startloc = get_turf(src)
-	if(!istype(startloc) || !can_attack_now())
+	if(!istype(startloc) || !can_attack_now() || spiral_timer)
 		return
 	telegraph()
 	visible_message("<span class='boldwarning'>[src] начинает ксено-вихрь!</span>")
-	var/angle = rand(0, 359)
-	var/angle_step = negative ? -22.5 : 22.5
-	for(var/i in 1 to 56)
+	spiral_shots_left = 56
+	spiral_angle = rand(0, 359)
+	spiral_angle_step = negative ? -22.5 : 22.5
+	spiral_shot()
+
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/schedule_spiral_shot(delay = 3)
+	if(spiral_timer)
+		deltimer(spiral_timer)
+	// Пауза ~0.6с между болтами (2 -> 2.6 -> 3 тика): спираль остаётся
+	// самой плотной bullet-hell атакой, но с читаемым ритмом.
+	spiral_timer = addtimer(CALLBACK(src, PROC_REF(spiral_shot)), delay, TIMER_STOPPABLE)
+
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/spiral_shot()
+	spiral_timer = null
+	var/turf/startloc = get_turf(src)
+	if(!can_attack_now() || !spiral_shots_left)
 	{
-		if(!can_attack_now())
-			return
-		shoot_bolt(null, angle)
-		angle += angle_step
-		playsound(startloc, 'sound/magic/lightningbolt.ogg', 25, 1)
-		sleep(2)
+		spiral_shots_left = 0
+		return
 	}
+	shoot_bolt(null, spiral_angle)
+	spiral_angle += spiral_angle_step
+	spiral_shots_left--
+	playsound(startloc, 'sound/magic/lightningbolt.ogg', 25, 1)
+	if(spiral_shots_left > 0)
+		schedule_spiral_shot()
+	else
+		spiral_shots_left = 0
+
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/stop_spiral()
+	if(spiral_timer)
+		deltimer(spiral_timer)
+		spiral_timer = null
+	spiral_shots_left = 0
 
 // Канонада по четырём диагоналям, затем по кардиналам (alternating_dir_shots
 // колосса) - закрывает прямые лучи по линии арен.
@@ -287,40 +352,99 @@
 		sleep(1)
 	}
 
-// Вращающийся ксеновый крест - "раскрутка" гладиатора, но ксеновая и
-// дальнобойная: лучи не врут мобам Mesa и не задевают щиты/кристаллы -
-// это чисто анти-пехотная атака (см. /obj/effect/nihilanth_cross).
-/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/start_cross()
-	if(cross_active || world.time < next_cross_time)
+// Ксено-плеть - «раскрутка» zweispin гладиатора, но ксеновая и
+// дальнобойная: один луч-«хлыст» медленно вращается по часовой вокруг
+// босса и прошивает всё живое на своём пути. Урон получают ТОЛЬКО мобы
+// вне фракции Нихиланта и не из ксено-фауны Mesa; объекты не задеваются
+// вовсе - apply_damage зовётся исключительно на /mob/living.
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/start_whip()
+	if(whip_active || world.time < next_whip_time || !can_attack_now())
 		return FALSE
-	var/turf/CT = get_turf(src)
-	if(!istype(CT))
-		return FALSE
-	cross_active = TRUE
-	next_cross_time = world.time + 150
-	// Кулдаун покрывает всю длительность креста - после него цикл продолжает
-	// обычные атаки без немедленного повтора креста.
-	ranged_cooldown = world.time + 100
-	var/obj/effect/nihilanth_cross/C = new /obj/effect/nihilanth_cross(CT)
-	if(QDELETED(C))
-	{
-		cross_active = FALSE
-		return FALSE
-	}
-	C.boss = src
-	C.faction = faction.Copy()
-	cross_effect = C
-	visible_message("<span class='boldwarning'>[src] разрывает реальность - ксено-крест начинает вращаться!</span>")
+	whip_active = TRUE
+	// Плеть идёт ~19с (3с раскрутка + 8 кадров по 2с) - кулдаун 45 тиков
+	// (~22с) даёт ей выпадать примерно раз в два захода цикла.
+	next_whip_time = world.time + 45
+	ranged_cooldown = world.time + 35
+	visible_message("<span class='boldwarning'>[src] взмахивает ксено-плетью - реальность рассекается по часовой!</span>")
 	telegraph()
+	// «Раскрутка» как у zweispin гладиатора: красная вспышка и пауза,
+	// потом плеть начинает оборот. Таймер вместо sleep - whip_begin
+	// сам проверит, что бой ещё идёт.
+	animate(src, color = "#ff6666", 10)
+	whip_timer = addtimer(CALLBACK(src, PROC_REF(whip_begin)), 6, TIMER_STOPPABLE)
 	return TRUE
 
-// Снять активный крест (испытание/смерть босса): сам эффект тоже гаснет
-// сам по проверке boss в cross_tick, но здесь он уходит мгновенно.
-/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/stop_cross()
-	if(istype(cross_effect) && !QDELETED(cross_effect))
-		qdel(cross_effect)
-	cross_effect = null
-	cross_active = FALSE
+// Конец раскрутки: плеть начинает вращение первым же кадром.
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/whip_begin()
+	whip_timer = null
+	if(!whip_active || !can_attack_now())
+	{
+		stop_whip()
+		return
+	}
+	animate(src, color = initial(color), 3)
+	whip_frames_done = 0
+	whip_dir_index = rand(1, whip_dirs.len)
+	whip_frame()
+
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/schedule_whip_frame()
+	whip_timer = addtimer(CALLBACK(src, PROC_REF(whip_frame)), whip_frame_interval, TIMER_STOPPABLE)
+
+// Один кадр плети: следующий угол по часовой, визуал и удар.
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/whip_frame()
+	// Следующий кадр планируем ДО работы: рантайм внутри не должен
+	// замораживать плеть - иначе whip_active остался бы TRUE навсегда
+	// и босс потерял бы весь огонь до конца боя.
+	schedule_whip_frame()
+	whip_frames_done++
+	if(whip_frames_done > whip_max_frames || !whip_active || !can_attack_now())
+	{
+		stop_whip()
+		return
+	}
+	whip_dir_index = whip_dir_index % whip_dirs.len + 1
+	var/dir = whip_dirs[whip_dir_index]
+	var/turf/CT = get_turf(src)
+	if(!istype(CT))
+		return
+	// Луч от босса наружу: центр + шаги по направлению до whip_reach.
+	var/list/beam = list(CT)
+	var/turf/T = CT
+	for(var/i in 1 to whip_reach)
+	{
+		var/atom/step = get_step(T, dir)
+		if(!istype(step, /turf))
+			break
+		T = step
+		beam += T
+	}
+	for(var/turf/BT in beam)
+	{
+		// Шлейф плети: короткие дымки на каждом кадре сливаются в дугу.
+		new /obj/effect/temp_visual/small_smoke/halfsecond(BT)
+		for(var/mob/living/M in BT)
+		{
+			if(QDELETED(M) || M.stat == DEAD || M == src)
+				continue
+			if(isxenmob(M) || faction_check(faction, M.faction))
+				continue
+			if(world.time - (whip_last_hits[M] || 0) < whip_hit_cooldown)
+				continue
+			whip_last_hits[M] = world.time
+			if(M.apply_damage(whip_damage, BRUTE, BODY_ZONE_CHEST, M.run_armor_check(BODY_ZONE_CHEST)))
+				M.visible_message("<span class='danger'>Ксено-плеть [src] прошивает [M]!</span>", "<span class='userdanger'>Ксено-плеть [src] прошивает тебя!</span>")
+		}
+	}
+
+// Снять плеть (испытание/смерть босса/конец оборота): таймер гаснет,
+// флаг снимается, красная вспышка раскрутки возвращается в норму.
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/stop_whip()
+	if(whip_timer)
+		deltimer(whip_timer)
+		whip_timer = null
+	whip_active = FALSE
+	if(!QDELETED(src) && istype(loc))
+		animate(src, color = initial(color), 3)
 
 // Во время испытания босс не атакует - ни в ближнем, ни в дальнем бою.
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/AttackingTarget()
@@ -365,19 +489,27 @@
 	// игроки выходили бы прямо под ним и подставлялись под следующий залп.
 	var/turf/home = rift_turf_near(src, 8)
 	// Свободных турфов в радиусе может не оказаться - тогда обычный поиск.
+	// free_turf_near не проверяет порталы и турф под боссом: разлом на них
+	// встанет «фантомом» (Move() портала вернёт FALSE) или под ногами босса.
 	if(!istype(home))
 		home = free_turf_near(src, 8)
+	if(istype(home) && (home == get_turf(src) || turf_has_portal(home)))
+		home = null
 	if(!istype(home) || !isopenturf(home) || home.density)
 		return FALSE
 	// Сначала ищем площадку - без неё испытание не начинаем,
 	// иначе босс застрял бы в неуязвимости навсегда.
 	var/list/site_and_pylon = pick_trial_site()
 	if(!islist(site_and_pylon) || length(site_and_pylon) < 2)
+	{
 		visible_message("<span class='warning'>Пространство вокруг [src] искажается, но разлом не стабилизируется...</span>")
 		return FALSE
+	}
 	if(!istype(site_and_pylon[1], /turf) || !istype(site_and_pylon[2], /obj/structure/xen_pylon/nihilanth))
+	{
 		visible_message("<span class='warning'>Пространство вокруг [src] искажается, но разлом не стабилизируется...</span>")
 		return FALSE
+	}
 	var/site_landmark_raw = length(site_and_pylon) >= 3 ? site_and_pylon[3] : null
 	var/turf/site = site_and_pylon[1]
 	var/obj/structure/xen_pylon/nihilanth/pylon = site_and_pylon[2]
@@ -385,8 +517,10 @@
 	// остался бы в trial_active без единого пути к пилону - softlock.
 	var/obj/effect/portal/P = new /obj/effect/portal/mesa_rift/nihilanth_rift(home)
 	if(!istype(P))
+	{
 		visible_message("<span class='warning'>Пространство вокруг [src] искажается, но разлом не стабилизируется...</span>")
 		return FALSE
+	}
 	P.hard_target = site
 	P.hardlinked = FALSE
 	trial_portal = P
@@ -407,8 +541,10 @@
 	boss_home = home
 	cancel_rapid_fire_sequence()
 	cancel_rapid_melee_sequence()
-	// Крест - боевая атака: на время испытания босс не атакует, эффект гасим.
-	stop_cross()
+	// Плеть и спираль - боевые атаки: на время испытания босс не
+	// атакует, эффекты гасим.
+	stop_whip()
+	stop_spiral()
 
 	playsound(home, 'sound/effects/space_wind.ogg', 90, FALSE, -4)
 	visible_message("<span class='boldannounce'>[src] вспыхивает невыносимым светом! Оно неуязвимо - разлом на арене ведёт к источнику его силы!</span>")
@@ -465,8 +601,10 @@
 				continue
 			var/obj/structure/xen_pylon/nihilanth/P = new /obj/structure/xen_pylon/nihilanth(PT)
 			if(istype(P) && !QDELETED(P))
+			{
 				options += list(list(T, P, L))
 				break
+			}
 	if(!options.len)
 		// Совсем без лендмарков - пилон рядом с самим боссом.
 		branch = "near-boss"
@@ -584,14 +722,16 @@
 		var/mob/living/simple_animal/hostile/M = new minion_type(T)
 		if(QDELETED(M))
 			continue
-		M.faction = faction
+		// Copy(): общий list с боссом - любая правка фракции миньона
+		// (мозг, скрипты) портила бы faction босса и проверки плети/барьера.
+		M.faction = faction.Copy()
 		if(isliving(target))
 			M.GiveTarget(target)
 		alive_minions += M
 		RegisterSignal(M, COMSIG_PARENT_QDELETING, PROC_REF(remove_minion), override = TRUE)
 		spawned++
 	if(spawned)
-		visible_message("<span class='danger'>[src] рвёт пространство - из разломов выходят ксено-мутанты!</span>")
+		visible_message("<span class='danger'>[src] рвёт пространство - из разломов выходят заражённые!</span>")
 		playsound(get_turf(src), 'sound/magic/blink.ogg', 80, FALSE)
 
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/spawn_aegis_pylon()
@@ -655,7 +795,7 @@
 		return null
 	var/list/turfs = list()
 	for(var/turf/T in view(range, CT))
-		if(T.z != CT.z)
+		if(T == CT || T.z != CT.z)
 			continue
 		if(!istype(T, /turf/open) || istype(T, /turf/open/chasm) || istype(T, /turf/open/space))
 			continue
@@ -678,7 +818,10 @@
 
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/Aggro()
 	. = ..()
-	if(alert_cooldown_time <= world.time)
+	// alert_cooldown_time унаследован и изначально null: прямое
+	// "alert_cooldown_time <= world.time" на null даёт FALSE и голосовые
+	// реплики не играли бы никогда. Отрицание как у родителя blackmesa.
+	if(!(world.time <= alert_cooldown_time))
 		alert_cooldown_time = world.time + alert_cooldown
 		playsound(src, pick(voice_lines()), 80, FALSE)
 
@@ -694,9 +837,10 @@
 	if(istype(trial_portal) && !QDELETED(trial_portal))
 		qdel(trial_portal)
 	trial_portal = null
-	// Активный крест не должен бить послемортально - эффект сам гаснет
-	// по проверке boss.stat == DEAD, но гасим его сразу.
-	stop_cross()
+	// Активная плеть не должна бить послемортально - whip_frame сам
+	// гаснет по can_attack_now(), но останавливаем её сразу.
+	stop_whip()
+	stop_spiral()
 	. = ..()
 	spawn_death_portals(death_turf)
 	// Босс не оставляет труп: добиваем гибом (gib() сам вызовет death(1)
@@ -708,6 +852,10 @@
 	if(istype(trial_portal) && !QDELETED(trial_portal))
 		qdel(trial_portal)
 	trial_portal = null
+	// Плеть гасим сразу: whip_frame сам заметит смерть/удаление босса
+	// на ближайшем тике, но до тех пор он продолжал бы бить мобов.
+	stop_whip()
+	stop_spiral()
 	// Босс удалён посреди испытания без death() (рестарт/админка): игроки
 	// на точке испытания иначе останутся без обратного разлома - end_trial()
 	// уже не вызовется. Ставим разлом у турфа пилона обратно на арену.
@@ -723,6 +871,13 @@
 			if(istype(R))
 				R.hard_target = hm
 				R.hardlinked = FALSE
+				// Разлом поставлен: помечаем испытание пилона отработанным,
+				// иначе его Destroy() позже увидит was_trial и наставит
+				// второй такой же обратный разлом на том же турфе. Если
+				// портал не встал - не трогаем: fallback пилона ещё может
+				// спасти игроков.
+				if(istype(trial_pylon) && !QDELETED(trial_pylon))
+					trial_pylon.trial_active = FALSE
 	return ..()
 
 // Два односторонних разлома под трупом: один к выходу из комплекса
@@ -827,154 +982,3 @@
 	pass_flags = PASSTABLE | PASSNIHILANTH
 	zap_range = 6
 	zap_flags = ZAP_MOB_DAMAGE | ZAP_OBJ_DAMAGE | ZAP_MOB_STUN
-
-// =============================================================================
-// КРЕСТ НИХИЛАНТА - "раскрутка" как у гладиатора, но ксеновая
-// =============================================================================
-
-// Гигантский ксеновый крест (~15 тайлов в размахе): два перпендикулярных
-// луча медленно вращаются вокруг босса. Урон получают ТОЛЬКО живые мобы вне
-// фракции Нихиланта: ксено-фауна Mesa (isxenmob) и союзники по фракции не
-// страдают, а объекты - щитовые/aegis-пилоны и ксено-кристаллы - не трогаются
-// вовсе, потому что apply_damage зовётся исключительно на /mob/living.
-// Сам объект невидим: каждый кадр на турфах лучей остаются ксеновые брызги,
-// поворачивающиеся вместе с крестом.
-/obj/effect/nihilanth_cross
-	name = "xen cross"
-	desc = "Сырой ксеновый крест, медленно вращающийся вокруг Нихиланта."
-	anchored = TRUE
-	density = FALSE
-	invisibility = INVISIBILITY_ABSTRACT
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/boss
-	var/list/faction = list()
-	/// Полуразмах луча в тайлах: концы в 7 клетках от центра, крест ~15 тайлов.
-	var/arm_reach = 7
-	/// Тиков между кадрами поворота: 8 направлений * 1.2с = оборот ~10 секунд.
-	var/frame_interval = 12
-	var/frame_timer
-	var/frames_done = 0
-	var/max_frames = 8
-	/// Каденс повторного урона по одному и тому же мобу (~2 секунды).
-	var/hit_cooldown = 20
-	var/alist/last_hits = alist()
-	var/damage = 35
-	/// Поворот по часовой: N -> NE -> E -> ... - гарантированный порядок,
-	/// не зависящий от раскладки GLOB.alldirs.
-	var/static/list/spin_dirs = list(NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST)
-	var/spin_index = 0
-	/// Текущие лучи креста: list(направление_луча, направление_перпендикуляра).
-	var/list/cross_dirs = list()
-	/// Турфы креста текущего кадра: list(list(турф, направление_луча)).
-	var/list/cross_tiles = list()
-
-/obj/effect/nihilanth_cross/Initialize(mapload)
-	. = ..()
-	spin_index = rand(0, spin_dirs.len - 1)
-	// Первый кадр - на ближайшем cross_tick: босс и фракция присваиваются
-	// сразу после new(), до срабатывания таймера.
-	schedule_frame(2)
-
-/obj/effect/nihilanth_cross/proc/schedule_frame(delay = frame_interval)
-	frame_timer = addtimer(CALLBACK(src, PROC_REF(cross_tick)), delay, TIMER_STOPPABLE)
-
-/obj/effect/nihilanth_cross/proc/cross_tick()
-	frame_timer = null
-	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/B = boss
-	if(!istype(B) || QDELETED(B) || B.stat == DEAD || B.trial_active)
-	{
-		qdel(src)
-		return
-	}
-	frames_done++
-	if(frames_done > max_frames)
-	{
-		qdel(src)
-		return
-	}
-	advance_frame()
-	schedule_frame()
-
-// Один кадр креста: следующий угол поворота, пересчёт турфов, визуал и удар.
-/obj/effect/nihilanth_cross/proc/advance_frame()
-	spin_index = (spin_index + 1) % spin_dirs.len
-	var/dir = spin_dirs[spin_index]
-	cross_dirs = list(dir, turn(dir, 90))
-	recompute_tiles()
-	spawn_arm_visuals()
-	strike()
-
-// Два перпендикулярных луча от центра до arm_reach тайлов в каждую сторону.
-/obj/effect/nihilanth_cross/proc/recompute_tiles()
-	cross_tiles.Cut()
-	var/turf/CT = loc
-	if(!istype(CT))
-		CT = get_turf(boss)
-	if(!istype(CT))
-		return
-	cross_tiles += list(CT, pick(cross_dirs))
-	for(var/d in cross_dirs)
-	{
-		var/turf/T = CT
-		for(var/i in 1 to arm_reach)
-		{
-			var/atom/step_result = get_step(T, d)
-			if(!istype(step_result, /turf))
-				break
-			T = step_result
-			cross_tiles += list(T, d)
-		}
-	}
-
-// Ксеновые брызги на каждом турфе луча: живут ~1.5с, кадры пересекаются -
-// крест выглядит сплошным вращающимся символом.
-/obj/effect/nihilanth_cross/proc/spawn_arm_visuals()
-	for(var/entry as anything in cross_tiles)
-	{
-		var/turf/T = entry[1]
-		var/dir = entry[2]
-		new /obj/effect/temp_visual/dir_setting/bloodsplatter/xenosplatter/nihilanth_arm(T, dir)
-	}
-
-// Урон по живым мобам в турфах креста. Союзники Нихиланта и вся ксено-фауна
-// Mesa пропускаются по фракции/рода; объекты не задеваются в принципе.
-/obj/effect/nihilanth_cross/proc/strike()
-	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/B = boss
-	if(!istype(B) || !length(faction))
-		return
-	for(var/entry as anything in cross_tiles)
-	{
-		var/turf/T = entry[1]
-		for(var/mob/living/M in T)
-		{
-			if(QDELETED(M) || M.stat == DEAD || M == B)
-				continue
-			if(isxenmob(M) || faction_check(faction, M.faction))
-				continue
-			if(world.time - (last_hits[M] || 0) < hit_cooldown)
-				continue
-			last_hits[M] = world.time
-			if(M.apply_damage(damage, BRUTE, BODY_ZONE_CHEST, M.run_armor_check(BODY_ZONE_CHEST)))
-				M.visible_message("<span class='danger'>Ксено-крест [B] прошивает [M]!</span>", "<span class='userdanger'>Ксено-крест [B] прошивает тебя!</span>")
-		}
-	}
-
-/obj/effect/nihilanth_cross/Destroy()
-	if(frame_timer)
-		deltimer(frame_timer)
-	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/B = boss
-	if(istype(B) && !QDELETED(B) && B.cross_effect == src)
-	{
-		B.cross_effect = null
-		B.cross_active = FALSE
-	}
-	boss = null
-	faction = null
-	cross_tiles = null
-	last_hits = null
-	return ..()
-
-// След ксено-энергии на турфах луча: живёт ~1.5с, чтобы кадры креста
-// (раз в 1.2с) перекрывали друг друга и крест читался сплошным.
-/obj/effect/temp_visual/dir_setting/bloodsplatter/xenosplatter/nihilanth_arm
-	duration = 15

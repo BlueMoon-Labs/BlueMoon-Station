@@ -37,6 +37,10 @@
 	var/wave_failed_spawns = 0
 	var/wave_batch_size = 0
 	var/list/wave_special_types = null
+	// Снимок живых спец-инфицированных на старте волны: pick_wave_mob_type
+	// вызывался на каждого моба и каждый раз копировал active_zombies.
+	// Новые спецы волны дописываем в список, чтобы кап не расходился.
+	var/list/wave_alive_specials = null
 
 	// Generator horde state is rescanned at most every 5 seconds instead of
 	// iterating all generators in world on every 1s process() tick.
@@ -356,6 +360,7 @@
 	wave_failed_spawns = 0
 	wave_batch_size = rand(5, 8)
 	wave_special_types = list()
+	wave_alive_specials = get_alive_special_infected()
 	spawn_wave_step()
 	return TRUE
 
@@ -376,11 +381,14 @@
 		return null
 	return pick(allowed)
 
-/datum/ai_director/zombie_mission/proc/pick_wave_mob_type(list/already_specials = list())
+/datum/ai_director/zombie_mission/proc/pick_wave_mob_type(list/already_specials = list(), list/alive_specials = null)
 	var/mob_type
 	// Specials spawn inside waves again, but at most one of each type per wave
 	// and only while the global special-infected cap has room.
-	var/list/alive_specials = get_alive_special_infected()
+	// alive_specials можно передать готовым снимком (волна/пульс), чтобы не
+	// копировать active_zombies на каждого моба.
+	if(!alive_specials)
+		alive_specials = get_alive_special_infected()
 	var/can_spawn_specials = alive_specials.len < max_special_infected
 	var/spawn_roll = rand(1, 100)
 	if(difficulty_level >= 5)
@@ -448,6 +456,7 @@
 		wave_failed_spawns = 0
 		wave_batch_size = 0
 		wave_special_types = null
+		wave_alive_specials = null
 		return
 
 	var/wave_intended = wave_zombies_remaining + wave_spawned_zombies.len
@@ -468,7 +477,7 @@
 			wave_failed_spawns++
 			continue
 
-		var/mob_type = pick_wave_mob_type(wave_special_types)
+		var/mob_type = pick_wave_mob_type(wave_special_types, wave_alive_specials)
 		if(!mob_type)
 			wave_failed_spawns++
 			continue
@@ -477,6 +486,7 @@
 		if(Z)
 			if(is_special_mob_type(mob_type))
 				wave_special_types += mob_type
+				wave_alive_specials += Z
 			if(zombie_hp_multiplier > 1.0)
 				Z.maxHealth = round(Z.maxHealth * zombie_hp_multiplier)
 				Z.health = Z.maxHealth
@@ -506,6 +516,7 @@
 	wave_failed_spawns = 0
 	wave_batch_size = 0
 	wave_special_types = null
+	wave_alive_specials = null
 
 	if(wave_size > 0 && difficulty_level > 0)
 		start_horde_music()
@@ -611,65 +622,6 @@
 						cached_turfs += T
 
 	return cached_turfs
-
-/datum/ai_director/zombie_mission/proc/can_reach_player(turf/start_turf, turf/target_turf)
-	if(!src)
-		return FALSE
-	if(!start_turf || !target_turf)
-		return FALSE
-
-	var/list/visited = list()
-	var/list/queue = list(start_turf)
-	visited[start_turf] = TRUE
-	var/steps = 0
-	var/max_steps = 50
-
-	while(queue.len && steps < max_steps)
-		var/turf/current = queue[1]
-		queue.Cut(1, 2)
-		steps++
-
-		if(current == target_turf)
-			return TRUE
-
-		for(var/dir in GLOB.cardinals)
-			var/turf/next_turf = get_step(current, dir)
-			if(!next_turf || visited[next_turf])
-				continue
-			if(next_turf.density)
-				continue
-			var/blocked = FALSE
-			for(var/atom/movable/AM in next_turf)
-				if(AM.density && !istype(AM, /mob/living))
-					if(istype(AM, /obj/structure/window) || istype(AM, /obj/structure/grille) || istype(AM, /obj/structure/fence))
-						continue
-					blocked = TRUE
-					break
-			if(blocked)
-				continue
-			visited[next_turf] = TRUE
-			queue += next_turf
-
-	return FALSE
-
-/datum/ai_director/zombie_mission/proc/has_line_of_sight(turf/start_turf, turf/target_turf)
-	if(!src)
-		return FALSE
-	if(!start_turf || !target_turf)
-		return FALSE
-
-	for(var/turf/T in getline(start_turf, target_turf))
-		if(T == start_turf || T == target_turf)
-			continue
-		if(T.opacity)
-			return FALSE
-		if(T.density)
-			return FALSE
-		for(var/atom/movable/AM in T)
-			if(AM.opacity || (AM.density && !istype(AM, /mob/living)))
-				return FALSE
-
-	return TRUE
 
 /datum/ai_director/zombie_mission/proc/announce_wave(zombie_count)
 	if(!src)
@@ -827,17 +779,6 @@
 
 	return count
 
-/datum/ai_director/zombie_mission/proc/count_active_zombies()
-	if(!src)
-		return 0
-	var/count = 0
-	for(var/mob/living/simple_animal/hostile/infected/Z in active_zombies.Copy())
-		if(!Z || QDELETED(Z) || Z.stat == DEAD)
-			active_zombies -= Z
-			continue
-		count++
-	return count
-
 // Пульс alarm-радио: отряд заражённых появляется кольцом вокруг источника
 // (радио), как орда у топливного генератора - без привязки к игрокам и без
 // проверок "ферменных" зон. Мобы регистрируются в active_zombies, получают
@@ -862,11 +803,14 @@
 	if(!spawn_turfs.len)
 		return FALSE
 
+	// Один снимок спец-инфицированных на весь пульс - pick_wave_mob_type
+	// иначе копировал active_zombies на каждого моба.
+	var/list/alive_specials = get_alive_special_infected()
 	var/spawned = 0
 	for(var/i = 1; i <= pulse_size && spawn_turfs.len; i++)
 		var/turf/spawn_turf = pick(spawn_turfs)
 		spawn_turfs -= spawn_turf
-		var/mob_type = pick_wave_mob_type()
+		var/mob_type = pick_wave_mob_type(list(), alive_specials)
 		if(!mob_type)
 			continue
 		var/mob/living/simple_animal/hostile/infected/Z = new mob_type(spawn_turf)
@@ -875,6 +819,8 @@
 		if(zombie_hp_multiplier > 1.0)
 			Z.maxHealth = round(Z.maxHealth * zombie_hp_multiplier)
 			Z.health = Z.maxHealth
+		if(is_special_mob_type(mob_type))
+			alive_specials += Z
 		active_zombies += Z
 		new /obj/effect/temp_visual/dir_setting/ninja/phase(spawn_turf)
 		playsound(spawn_turf, 'sound/magic/Teleport_app.ogg', 50, TRUE)

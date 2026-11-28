@@ -15,11 +15,20 @@
 	layer = TURF_LAYER // Changed from FLY_LAYER to TURF_LAYER for better collision detection
 	var/trigger_id = 1 // 1-8 for progressive difficulty
 	var/triggered = FALSE
+	// Реестр всех триггеров этого типа: иначе remove_all_* сканировал
+	// for(... in world) - полный обход всех атомов сервера на каждый
+	// сработавший триггер.
+	var/static/list/all_triggers = list()
 
 /obj/effect/awaymission/blackmesa/difficulty_trigger/Initialize(mapload)
 	. = ..()
 	if(trigger_id < 1 || trigger_id > 8)
 		trigger_id = 1
+	all_triggers += src
+
+/obj/effect/awaymission/blackmesa/difficulty_trigger/Destroy()
+	all_triggers -= src
+	. = ..()
 
 /obj/effect/awaymission/blackmesa/difficulty_trigger/Crossed(atom/movable/AM)
 	. = ..()
@@ -99,9 +108,12 @@
 /obj/effect/awaymission/blackmesa/difficulty_trigger/proc/remove_all_triggers_of_level(trigger_level)
 	if(!trigger_level)
 		return
-	// Find and delete all triggers with the same trigger_id in single loop
-	for(var/obj/effect/awaymission/blackmesa/difficulty_trigger/T in world)
-		if(T && istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
+	// Find and delete all triggers with the same trigger_id
+	for(var/obj/effect/awaymission/blackmesa/difficulty_trigger/T in all_triggers.Copy())
+		if(QDELETED(T))
+			all_triggers -= T
+			continue
+		if(istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
 			qdel(T)
 
 // Define 8 trigger zones
@@ -157,11 +169,17 @@
 	var/shake_duration = 2 SECONDS
 	var/shake_strength = 3
 	var/sound_volume = 75
+	var/static/list/all_triggers = list()
 
 /obj/effect/awaymission/blackmesa/shake_trigger/Initialize(mapload)
 	. = ..()
 	if(trigger_id < 1)
 		trigger_id = 1
+	all_triggers += src
+
+/obj/effect/awaymission/blackmesa/shake_trigger/Destroy()
+	all_triggers -= src
+	. = ..()
 
 /obj/effect/awaymission/blackmesa/shake_trigger/Crossed(atom/movable/AM)
 	. = ..()
@@ -225,8 +243,11 @@
 	if(!trigger_level)
 		return
 	// Find and delete all triggers with the same trigger_id
-	for(var/obj/effect/awaymission/blackmesa/shake_trigger/T in world)
-		if(T && istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
+	for(var/obj/effect/awaymission/blackmesa/shake_trigger/T in all_triggers.Copy())
+		if(QDELETED(T))
+			all_triggers -= T
+			continue
+		if(istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
 			qdel(T)
 
 // =============================================================================
@@ -238,6 +259,10 @@
 
 // Bombardment mode tracker - stores which trigger IDs are active
 GLOBAL_VAR_INIT(active_bombardment_modes, list())
+// Реестр strike-триггеров: var/static нельзя дотянуться по typepath
+// из другого типа, поэтому список живёт в GLOB (QDELETED-записи
+// вычищаются при обходах).
+GLOBAL_VAR_INIT(mesa_bombardment_strikes, list())
 
 // Initiator trigger - activates bombardment mode for a trigger_id
 /obj/effect/awaymission/blackmesa/bombardment_initiator
@@ -250,11 +275,17 @@ GLOBAL_VAR_INIT(active_bombardment_modes, list())
 	layer = TURF_LAYER
 	var/trigger_id = 1 // Set in map editor to match wave number
 	var/triggered = FALSE
+	var/static/list/all_triggers = list()
 
 /obj/effect/awaymission/blackmesa/bombardment_initiator/Initialize(mapload)
 	. = ..()
 	if(trigger_id < 1)
 		trigger_id = 1
+	all_triggers += src
+
+/obj/effect/awaymission/blackmesa/bombardment_initiator/Destroy()
+	all_triggers -= src
+	. = ..()
 
 /obj/effect/awaymission/blackmesa/bombardment_initiator/Crossed(atom/movable/AM)
 	. = ..()
@@ -277,7 +308,13 @@ GLOBAL_VAR_INIT(active_bombardment_modes, list())
 	if(!GLOB.active_bombardment_modes)
 		GLOB.active_bombardment_modes = list()
 	GLOB.active_bombardment_modes["[trigger_id]"] = TRUE
-	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/strike in world)
+	var/list/all_strikes = GLOB.mesa_bombardment_strikes
+	if(!all_strikes)
+		all_strikes = list()
+	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/strike in all_strikes.Copy())
+		if(QDELETED(strike))
+			all_strikes -= strike
+			continue
 		if(istype(get_area(strike), /area/awaymission/ihategordon) && strike.trigger_id == trigger_id)
 			strike.trigger_bombardment()
 	remove_all_strikes_of_level(trigger_id)
@@ -287,15 +324,24 @@ GLOBAL_VAR_INIT(active_bombardment_modes, list())
 /obj/effect/awaymission/blackmesa/bombardment_initiator/proc/remove_all_initiators_of_level(trigger_level)
 	if(!trigger_level)
 		return
-	for(var/obj/effect/awaymission/blackmesa/bombardment_initiator/T in world)
-		if(T && istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
+	for(var/obj/effect/awaymission/blackmesa/bombardment_initiator/T in all_triggers.Copy())
+		if(QDELETED(T))
+			all_triggers -= T
+			continue
+		if(istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
 			qdel(T)
 
 /obj/effect/awaymission/blackmesa/bombardment_initiator/proc/remove_all_strikes_of_level(trigger_level)
 	if(!trigger_level)
 		return
-	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/T in world)
-		if(T && istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
+	var/list/all_strikes = GLOB.mesa_bombardment_strikes
+	if(!all_strikes)
+		return
+	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/T in all_strikes.Copy())
+		if(QDELETED(T))
+			all_strikes -= T
+			continue
+		if(istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
 			qdel(T)
 
 // Strike trigger - when crossed, drops missile on its location if mode is active
@@ -314,6 +360,11 @@ GLOBAL_VAR_INIT(active_bombardment_modes, list())
 	. = ..()
 	if(trigger_id < 1)
 		trigger_id = 1
+	GLOB.mesa_bombardment_strikes += src
+
+/obj/effect/awaymission/blackmesa/bombardment_strike/Destroy()
+	GLOB.mesa_bombardment_strikes -= src
+	. = ..()
 
 /obj/effect/awaymission/blackmesa/bombardment_strike/Crossed(atom/movable/AM)
 	. = ..()
@@ -368,6 +419,12 @@ GLOBAL_VAR_INIT(active_bombardment_modes, list())
 /obj/effect/awaymission/blackmesa/bombardment_strike/proc/remove_all_strikes_of_level(trigger_level)
 	if(!trigger_level)
 		return
-	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/T in world)
-		if(T && istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
+	var/list/all_strikes = GLOB.mesa_bombardment_strikes
+	if(!all_strikes)
+		return
+	for(var/obj/effect/awaymission/blackmesa/bombardment_strike/T in all_strikes.Copy())
+		if(QDELETED(T))
+			all_strikes -= T
+			continue
+		if(istype(get_area(T), /area/awaymission/ihategordon) && T.trigger_id == trigger_level)
 			qdel(T)

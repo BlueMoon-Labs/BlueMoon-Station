@@ -1731,6 +1731,11 @@ var/mob/living/bipod_signal_user
 	return ..()
 
 /obj/item/gun/ballistic/automatic/m249/process()
+	// Лежащее на земле оружие без нагрева и сошек обрабатывать нечего -
+	// PROCESSING крутится с Initialize, поэтому холодные стволы жгли
+	// SSobj-тик впустую. Нагрев и bipod на земле по-прежнему обрабатываются.
+	if(!ismob(loc) && !bipod_deployed && !overheated && heat_accumulated <= 0)
+		return
 	process_heat_cooldown()
 	check_bipod_stability()
 	update_overheat_smoke()
