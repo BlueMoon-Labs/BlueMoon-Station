@@ -71,6 +71,7 @@
 		"echo" = 'modular_bluemoon/icons/mob/heretic_evolution/echo.dmi',
 		"flesh" = 'modular_bluemoon/icons/mob/heretic_evolution/flesh.dmi',
 		"glass" = 'modular_bluemoon/icons/mob/heretic_evolution/glass.dmi',
+		"hammer" = 'modular_bluemoon/icons/mob/heretic_evolution/hammer.dmi',
 		"lead" = 'modular_bluemoon/icons/mob/heretic_evolution/lead.dmi',
 		"lock" = 'modular_bluemoon/icons/mob/heretic_evolution/lock.dmi',
 		"moon" = 'modular_bluemoon/icons/mob/heretic_evolution/moon.dmi',
