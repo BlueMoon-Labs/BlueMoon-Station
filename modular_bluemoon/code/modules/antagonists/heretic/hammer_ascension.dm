@@ -7,24 +7,26 @@
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final
 	name = "Последняя ковка"
-	summary = "Великий Молот и 3 Раскалённые наковальни: пока стоят, вы лечитесь, а раз в 90 секунд станцию бьёт Набат."
+	summary = "Великий Молот и 3 Раскалённые наковальни: пока стоят, вы лечитесь и зовёте их, а раз в 90 секунд бьёт Набат."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место обряда.",
 		"Молот становится Великим: в двух руках удар бьёт соседей цели на 12 и отбрасывает их, мехи и борги - вчетверо.",
-		"Пока Великий Молот в двух руках, снаряды ранят вас на 50% слабее, со стойкой - на 60%; Накал копится до 12 и не стынет.",
-		"В 3 общих отсеках падают Раскалённые наковальни; станции объявят, где они. Со смертью вознёсшегося они гаснут.",
-		"Пока стоит хоть одна наковальня, с Молотом в двух руках вы лечите 2 ушиба в секунду.",
-		"Раз в 90 секунд Набат: экипаж на этаже наковальни чувствует удар молота по станции.",
+		"Пока Великий Молот в двух руках, снаряды ранят на 35% слабее, пули и лучи со стойкой - на 45%; Накал до 12 не стынет.",
+		"В 3 общих отсеках падают Раскалённые наковальни, станции объявят где; со смертью вознёсшегося они гаснут.",
+		"Пока стоит хоть одна, Молот в двух руках лечит 2 ушиба в секунду, а «Зов наковальни» переносит к горячей.",
+		"Раз в 90 секунд Набат: этаж наковальни слышит удар, а стоящие в 2 клетках от горячей падают на секунду.",
 		"Горячую наковальню не разбить, касание обжигает; 3 струи воды или пены или ведро воды её остужают, затем 200 прочности.",
 	)
 	role = HERETIC_ROLE_ASCENSION
 	gain_text = "Я поднял Молот, и станция подо мной зазвенела, как заготовка. Теперь я знаю, что из неё выкую."
 	route = PATH_HAMMER
 	required_atoms = list(/mob/living/carbon/human, /mob/living/carbon/human, /mob/living/carbon/human)
+	ascension_spells = list(/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call)
 	var/list/obj/structure/heretic_hammer_hot_anvil/hot_anvils = list()
 	var/anvils_raised = FALSE
 	var/anvils_spent = FALSE
 	var/toll_timer
+	var/call_failure
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final/proc/hammer_of(mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -145,10 +147,10 @@
 	update_anvil_alert()
 	var/where = english_list(area_names)
 	log_game("[key_name(user)] роняет Раскалённые наковальни Молота: [where].")
-	to_chat(user, span_eldritch("Раскалённые наковальни упали: [where]. Пока стоит хоть одна, вы лечитесь с Молотом в двух руках, а станцию раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд бьёт Набат."))
+	to_chat(user, span_eldritch("Раскалённые наковальни упали: [where]. Пока стоит хоть одна, вы лечитесь с Молотом в двух руках и переноситесь к горячей «Зовом наковальни», а станцию раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд бьёт Набат."))
 	if(!simulated)
 		message_admins("[key_name_admin(user)] роняет Раскалённые наковальни Молота: [where].")
-		priority_announce("Вознёсшийся еретик Молота обрушил на станцию Раскалённые наковальни: [where]. Пока стоит хоть одна, его раны затягиваются, а раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд станцию сотрясает Набат. Горячую наковальню не разбить, а касание обжигает: остудите каждую [HERETIC_HAMMER_HOT_ANVIL_DOUSES] струями воды или пены из огнетушителя или ведром воды, затем разбейте.", "Раскалённые наковальни", 'sound/misc/notice1.ogg')
+		priority_announce("Вознёсшийся еретик Молота обрушил на станцию Раскалённые наковальни: [where]. Пока стоит хоть одна, его раны затягиваются и он может явиться к ней, а раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд станцию сотрясает Набат и сбивает с ног всех рядом с наковальнями. Горячую наковальню не разбить, а касание обжигает: остудите каждую [HERETIC_HAMMER_HOT_ANVIL_DOUSES] струями воды или пены из огнетушителя или ведром воды, затем разбейте.", "Раскалённые наковальни", 'sound/misc/notice1.ogg')
 	return TRUE
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_spots(mob/living/user)
@@ -207,8 +209,24 @@
 		shake_camera(listener, 2, 1)
 		listener.playsound_local(get_turf(listener), sound_file, 40, FALSE)
 		to_chat(listener, span_warning("Пол вздрагивает: станцию бьёт молот. Где-то рядом гудит Раскалённая наковальня."))
-	log_game("Набат Молота: этажей [length(levels)], наковален [length(hot_anvils)].")
+	var/felled = toll_knockdown()
+	log_game("Набат Молота: этажей [length(levels)], наковален [length(hot_anvils)], сбито у наковален [felled].")
 	toll_timer = addtimer(CALLBACK(src, PROC_REF(toll)), HERETIC_HAMMER_TOLL_PERIOD, TIMER_STOPPABLE)
+
+/// Набат у горячей наковальни валит людей рядом; вознёсшегося и слуг пути не трогает.
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/toll_knockdown()
+	var/list/mob/living/felled = list()
+	for(var/obj/structure/heretic_hammer_hot_anvil/anvil as anything in hot_anvils)
+		if(!anvil.hot)
+			continue
+		for(var/mob/living/carbon/human/victim in range(HERETIC_HAMMER_TOLL_RANGE, anvil))
+			if((victim in felled) || victim.stat == DEAD || !heretic_hammer_reaches(anvil, victim) || !heretic_can_affect(applied_body, victim, chargecost = 0, notify = FALSE))
+				continue
+			felled += victim
+			victim.Knockdown(HERETIC_HAMMER_TOLL_KNOCKDOWN)
+			shake_camera(victim, 3, 2)
+			to_chat(victim, span_userdanger("Набат бьёт прямо в наковальню рядом: пол уходит из-под ног!"))
+	return length(felled)
 
 /// Наковальня остыла или разбита; how = null - тихо.
 /datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_changed(obj/structure/heretic_hammer_hot_anvil/anvil, how)
@@ -265,7 +283,130 @@
 		body.clear_alert(HERETIC_HAMMER_ANVIL_ALERT)
 		return
 	var/atom/movable/screen/alert/heretic_hammer_anvils/alert = body.throw_alert(HERETIC_HAMMER_ANVIL_ALERT, /atom/movable/screen/alert/heretic_hammer_anvils)
-	alert?.desc = "Раскалённых наковален стоит: [standing]. Пока стоит хоть одна, вы лечите ушибы по [HERETIC_HAMMER_HOT_ANVIL_HEAL] в секунду с Молотом в двух руках, а раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд станцию бьёт Набат. Экипаж остужает их водой и пеной и разбивает."
+	alert?.desc = "Раскалённых наковален стоит: [standing]. Пока стоит хоть одна, вы лечите ушибы по [HERETIC_HAMMER_HOT_ANVIL_HEAL] в секунду с Молотом в двух руках и переноситесь к горячей «Зовом наковальни», а раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд станцию бьёт Набат. Экипаж остужает их водой и пеной и разбивает."
+
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/hot_anvils_left()
+	. = list()
+	if(anvils_spent)
+		return
+	for(var/obj/structure/heretic_hammer_hot_anvil/anvil as anything in hot_anvils)
+		if(!QDELETED(anvil) && anvil.hot)
+			. += anvil
+
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_call_reason(mob/living/user, obj/structure/heretic_hammer_hot_anvil/anvil)
+	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
+	if(!finished || applied_body != user || !hammer?.can_use(user))
+		return "Зов наковальни - сила вознёсшегося Кузнеца в его теле."
+	var/list/left = hot_anvils_left()
+	if(!length(left))
+		return "Горячих наковален нет: все остужены или разбиты, звать некуда."
+	if(anvil && !(anvil in left))
+		return "Эта наковальня остыла или разбита."
+	if(anvil && !anvil_call_landing(user, anvil))
+		return "У наковальни нет свободного пола: встать некуда."
+	return null
+
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_call_holds(mob/living/user, obj/structure/heretic_hammer_hot_anvil/anvil)
+	return !anvil_call_reason(user, anvil)
+
+/// Свободная клетка пола вплотную к наковальне: сначала по сторонам, потом по углам.
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_call_landing(mob/living/user, obj/structure/heretic_hammer_hot_anvil/anvil)
+	var/turf/user_turf = get_turf(user)
+	for(var/direction in GLOB.cardinals + GLOB.diagonals)
+		var/turf/spot = get_step(anvil, direction)
+		if(spot == user_turf)
+			return spot
+		if(isopenturf(spot) && !isgroundlessturf(spot) && !spot.is_blocked_turf(source_atom = user))
+			return spot
+	return null
+
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/pick_call_anvil(mob/living/user)
+	var/list/left = hot_anvils_left()
+	if(length(left) == 1)
+		return left[1]
+	var/list/choices = list()
+	var/list/by_label = list()
+	for(var/obj/structure/heretic_hammer_hot_anvil/anvil as anything in left)
+		var/label = "[get_area_name(anvil, TRUE)] ([length(by_label) + 1])"
+		choices[label] = image(icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi', icon_state = "hammer_anvil_call")
+		by_label[label] = anvil
+	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
+	return choice ? by_label[choice] : null
+
+/// Зов наковальни: канал с жаром и звоном, перенос к горячей наковальне и удар по округе.
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_call(mob/living/user, obj/structure/heretic_hammer_hot_anvil/anvil)
+	call_failure = anvil_call_reason(user)
+	if(call_failure)
+		return FALSE
+	anvil = anvil || pick_call_anvil(user)
+	if(!anvil)
+		call_failure = "Наковальня не выбрана."
+		return FALSE
+	call_failure = anvil_call_reason(user, anvil)
+	if(call_failure)
+		return FALSE
+	var/turf/origin = get_turf(user)
+	heretic_hammer_sound(origin, "toll", 60, TRUE, 2)
+	heretic_hammer_sound(anvil, "toll", 60, TRUE, 2)
+	heretic_vfx_burst(user, /particles/heretic_ascension/hammer)
+	heretic_vfx_flash(anvil, LIGHT_COLOR_FIRE, 3, 2)
+	new /obj/effect/temp_visual/heretic_hammer/rage(origin)
+	user.add_filter("heretic_hammer_anvil_call", 2, list("type" = "outline", "color" = LIGHT_COLOR_FIRE, "size" = 1))
+	user.visible_message(span_danger("От [user] пышет жаром горна, и где-то вдали звенит наковальня!"), span_notice("Наковальня зовёт: 1,5 секунды стойте на месте."))
+	var/held = do_after(user, HERETIC_HAMMER_ANVIL_CALL_CHANNEL, target = user, timed_action_flags = IGNORE_HELD_ITEM, extra_checks = CALLBACK(src, PROC_REF(anvil_call_holds), user, anvil))
+	if(!QDELETED(user))
+		user.remove_filter("heretic_hammer_anvil_call")
+	call_failure = anvil_call_reason(user, anvil)
+	if(!held && !call_failure)
+		call_failure = "Зов прерван: 1,5 секунды стойте на месте."
+	if(call_failure)
+		return FALSE
+	var/turf/landing = anvil_call_landing(user, anvil)
+	if(!do_teleport(user, landing, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(user) != landing)
+		call_failure = "Кузня не пропустила: что-то мешает переходу."
+		return FALSE
+	anvil_call_strike(user, landing)
+	log_game("[key_name(user)] уходит Зовом наковальни из [AREACOORD(origin)] к наковальне в [AREACOORD(landing)].")
+	return TRUE
+
+/datum/eldritch_knowledge/final_eldritch/hammer_final/proc/anvil_call_strike(mob/living/user, turf/landing)
+	heretic_hammer_sound(landing, "hot_anvil_land", 80, TRUE, 3)
+	new /obj/effect/temp_visual/heretic_hammer/great_shockwave(landing)
+	shake_camera(user, 2, 1)
+	user.visible_message(span_danger("[user] вырастает из жара у наковальни и обрушивает молот в пол!"))
+	for(var/mob/living/victim in range(HERETIC_HAMMER_ANVIL_CALL_RANGE, landing))
+		if(victim == user || victim.stat == DEAD || !heretic_hammer_reaches(landing, victim) || !heretic_can_affect(user, victim, chargecost = 0, notify = FALSE))
+			continue
+		victim.apply_damage(HERETIC_HAMMER_ANVIL_CALL_DAMAGE, BRUTE)
+		victim.Knockdown(HERETIC_HAMMER_ANVIL_CALL_KNOCKDOWN)
+		shake_camera(victim, 3, 2)
+		log_combat(user, victim, "бьёт Зовом наковальни")
+	for(var/obj/vehicle/sealed/mecha/mech in range(HERETIC_HAMMER_ANVIL_CALL_RANGE, landing))
+		if(heretic_hammer_reaches(landing, mech))
+			mech.take_damage(HERETIC_HAMMER_ANVIL_CALL_MECH_DAMAGE, BRUTE, MELEE, TRUE, null, 100)
+
+/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call
+	name = "Зов наковальни"
+	desc = "Сила вознёсшегося Кузнеца. Выберите горячую Раскалённую наковальню, если их несколько: 1,5 секунды вокруг вас пышет жар и звенит наковальня, стойте на месте. Затем вы встаёте рядом с ней и бьёте в пол: все в 2 клетках падают на 1,5 секунды и получают 15 урона, мехи - 40. Остуженные и разбитые наковальни не зовут. Перезарядка 60 секунд."
+	summary = "Через 1,5 секунды вы у горячей наковальни: в 2 клетках падение и 15 урона, мехам 40."
+	charge_max = HERETIC_HAMMER_ANVIL_CALL_COOLDOWN
+	action_icon_state = "hammer_anvil_call"
+
+/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call/proc/finale_of(mob/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	return heretic?.get_knowledge(/datum/eldritch_knowledge/final_eldritch/hammer_final)
+
+/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call/can_cast(mob/user, skipcharge, silent)
+	if(!..())
+		return FALSE
+	var/datum/eldritch_knowledge/final_eldritch/hammer_final/finale = finale_of(user)
+	var/reason = finale ? finale.anvil_call_reason(user) : "Зов наковальни - сила вознёсшегося Кузнеца в его теле."
+	return heretic_check(user, !reason, silent, reason)
+
+/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call/cast(list/targets, mob/living/user)
+	var/datum/eldritch_knowledge/final_eldritch/hammer_final/finale = finale_of(user)
+	if(!finale?.anvil_call(user))
+		heretic_revert_cast(user, finale?.call_failure)
 
 /datum/eldritch_knowledge/base_hammer/on_finished_recipe(mob/living/user, list/atoms, loc)
 	if(!ascension_active)
@@ -288,7 +429,7 @@
 
 /atom/movable/screen/alert/heretic_hammer_anvils
 	name = "Раскалённые наковальни"
-	desc = "Пока стоит хоть одна Раскалённая наковальня, вы лечитесь с Молотом в двух руках, а станцию раз в 90 секунд бьёт Набат."
+	desc = "Пока стоит хоть одна Раскалённая наковальня, вы лечитесь с Молотом в двух руках и переноситесь к горячей «Зовом наковальни», а станцию раз в 90 секунд бьёт Набат."
 	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
 	icon_state = "hammer_anvils"
 
@@ -301,7 +442,7 @@
 /// Раскалённая наковальня вознесения: горячую не разбить, вода и пена остужают, затем её разбивают.
 /obj/structure/heretic_hammer_hot_anvil
 	name = "white-hot anvil"
-	desc = "Огромная наковальня, раскалённая докрасна, вросла в палубу. Воздух над ней дрожит от жара, а изнутри доносится далёкий звон. Пока стоит хоть одна такая, вознёсшийся еретик Молота залечивает раны, а станцию раз в 90 секунд бьёт Набат. Горячую её не разбить, а касание обжигает: остудите тремя струями воды или пены из огнетушителя или ведром воды, затем разбейте."
+	desc = "Огромная наковальня, раскалённая докрасна, вросла в палубу. Воздух над ней дрожит от жара, а изнутри доносится далёкий звон. Пока стоит хоть одна такая, вознёсшийся еретик Молота залечивает раны и может явиться к ней, а станцию раз в 90 секунд бьёт Набат и валит с ног всех рядом. Горячую её не разбить, а касание обжигает: остудите тремя струями воды или пены из огнетушителя или ведром воды, затем разбейте."
 	icon = HERETIC_HAMMER_LARGE_ICON
 	icon_state = "hot_anvil"
 	pixel_x = -16
@@ -348,7 +489,7 @@
 	icon_state = hot ? "hot_anvil" : "hot_anvil_quenched"
 	if(hot)
 		name = initial(name)
-		desc = "Огромная наковальня, раскалённая докрасна, вросла в палубу. Воздух над ней дрожит от жара, а изнутри доносится далёкий звон. Пока стоит хоть одна такая, вознёсшийся еретик Молота залечивает раны, а станцию раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд бьёт Набат. Горячую её не разбить, а касание обжигает: остудите [HERETIC_HAMMER_HOT_ANVIL_DOUSES] струями воды или пены из огнетушителя или ведром воды, затем разбейте."
+		desc = "Огромная наковальня, раскалённая докрасна, вросла в палубу. Воздух над ней дрожит от жара, а изнутри доносится далёкий звон. Пока стоит хоть одна такая, вознёсшийся еретик Молота залечивает раны и может явиться к ней, а станцию раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд бьёт Набат и валит с ног всех в [HERETIC_HAMMER_TOLL_RANGE] клетках. Горячую её не разбить, а касание обжигает: остудите [HERETIC_HAMMER_HOT_ANVIL_DOUSES] струями воды или пены из огнетушителя или ведром воды, затем разбейте."
 		set_light(HERETIC_HAMMER_ANVIL_LIGHT_RANGE, HERETIC_HAMMER_ANVIL_LIGHT_POWER * (HERETIC_HAMMER_HOT_ANVIL_DOUSES - douses) / HERETIC_HAMMER_HOT_ANVIL_DOUSES, LIGHT_COLOR_FIRE)
 		return
 	name = "cooled anvil"

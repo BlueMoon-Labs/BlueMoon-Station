@@ -914,7 +914,7 @@
 		/datum/eldritch_knowledge/hammer_mark = list("[HERETIC_HAMMER_SHATTER_TIME / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_SHATTER_ARMOR] хуже", "за [HERETIC_HAMMER_TONGS_COST] Накала", "в [HERETIC_HAMMER_TONGS_RANGE] клетках", "на [HERETIC_HAMMER_TONGS_MECH_PULL] клетки", "на [HERETIC_HAMMER_FORGE_PROJECTILE_CUT]% слабее"),
 		/datum/eldritch_knowledge/hammer_unbroken = list("на [HERETIC_HAMMER_STAMINA_CUT]%", "дают [HERETIC_HAMMER_RAGE_HEAT] Накала", "не на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а на [HERETIC_HAMMER_UNBROKEN_STUN_CUT]%"),
 		/datum/eldritch_knowledge/spell/hammer_fissure = list("За [HERETIC_HAMMER_FISSURE_COST] Накала", "на [HERETIC_HAMMER_FISSURE_LENGTH] клеток", "[HERETIC_HAMMER_FISSURE_DAMAGE] урона", "[HERETIC_HAMMER_FISSURE_COOLDOWN / (1 SECONDS)] секунд"),
-		/datum/eldritch_knowledge/final_eldritch/hammer_final = list("[HERETIC_HAMMER_HOT_ANVILS] Раскалённые наковальни", "раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее", "[HERETIC_HAMMER_HOT_ANVIL_INTEGRITY] прочности", "соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE]"),
+		/datum/eldritch_knowledge/final_eldritch/hammer_final = list("[HERETIC_HAMMER_HOT_ANVILS] Раскалённые наковальни", "раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее", "[HERETIC_HAMMER_HOT_ANVIL_INTEGRITY] прочности", "соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE]", "со стойкой - на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]%", "в [HERETIC_HAMMER_TOLL_RANGE] клетках от горячей"),
 	)
 	for(var/knowledge_type in expected)
 		var/datum/eldritch_knowledge/knowledge = new knowledge_type
@@ -930,6 +930,7 @@
 		/obj/effect/proc_holder/spell/self/heretic_hammer/bellows = list("За [HERETIC_HAMMER_BELLOWS_COST] Накала", "[HERETIC_HAMMER_BELLOWS_BURN] ожогов", "[HERETIC_HAMMER_BELLOWS_COOLDOWN / (1 SECONDS)] секунд"),
 		/obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs = list("За [HERETIC_HAMMER_TONGS_COST] Накала", "дальше [HERETIC_HAMMER_TONGS_RANGE] клеток", "на [HERETIC_HAMMER_TONGS_MECH_PULL] клетки", "[HERETIC_HAMMER_TONGS_COOLDOWN / (1 SECONDS)] секунд"),
 		/obj/effect/proc_holder/spell/self/heretic_hammer/bulwark = list("За [HERETIC_HAMMER_BULWARK_COST] Накала", "на [HERETIC_HAMMER_BULWARK_TIME / (1 SECONDS)] секунды", "[HERETIC_HAMMER_BULWARK_COOLDOWN / (1 SECONDS)] секунд"),
+		/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call = list("в [HERETIC_HAMMER_ANVIL_CALL_RANGE] клетках", "[HERETIC_HAMMER_ANVIL_CALL_DAMAGE] урона", "мехи - [HERETIC_HAMMER_ANVIL_CALL_MECH_DAMAGE]", "[HERETIC_HAMMER_ANVIL_CALL_COOLDOWN / (1 SECONDS)] секунд"),
 	)
 	for(var/spell_type in spell_fragments)
 		var/obj/effect/proc_holder/spell/spell = spell_type
@@ -1376,6 +1377,14 @@
 /proc/heretic_hammer_test_adjacent(atom/first, atom/second)
 	return get_dist(first, second) <= 1
 
+/// Горячая наковальня вознесения на клетке spot.
+/datum/unit_test/proc/hammer_test_hot_anvil(datum/eldritch_knowledge/final_eldritch/hammer_final/finale, turf/spot)
+	var/obj/structure/heretic_hammer_hot_anvil/anvil = new(spot, finale)
+	allocated += anvil
+	finale.hot_anvils += anvil
+	finale.anvils_raised = TRUE
+	return anvil
+
 /// Кузня: кнопка с шестой ступени, выбор раз и до сброса пути, приём кузни на клавише кнопки выбора и в новом теле, значок запаса называет кузню.
 /datum/unit_test/heretic_hammer_forge_choice/Run()
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
@@ -1556,3 +1565,73 @@
 	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark), "Опущенный Молот снимает заслон.")
 	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
 	TEST_ASSERT(findtext(hammer_k.bulwark_block_reason(user), "двух руках"), "Заслон - только Молотом в двух руках.")
+
+/// Великий Молот в двух руках: пули и лучи со стойкой слабее на 45%, снаряды выносливости - на 35%.
+/datum/unit_test/heretic_hammer_great_projectile_cut/Run()
+	var/list/fixture = hammer_test_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/obj/item/melee/sickly_blade/hammer/great = hammer_test_hammer(user, FALSE, /obj/item/melee/sickly_blade/hammer/great)
+	var/mob/living/carbon/human/gunner = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	var/list/open = list()
+	var/list/braced = list()
+	for(var/wielded in list(FALSE, TRUE))
+		if(wielded)
+			great.attack_self(user)
+		var/list/result = wielded ? braced : open
+		var/obj/item/projectile/bullet = blade_test_shot(gunner, user, /obj/item/projectile)
+		bullet.damage = 20
+		user.bullet_act(bullet, BODY_ZONE_CHEST)
+		result["bullet"] = user.getBruteLoss()
+		user.adjustBruteLoss(-user.getBruteLoss())
+		var/obj/item/projectile/numbing = blade_test_shot(gunner, user, /obj/item/projectile)
+		numbing.damage = 20
+		numbing.damage_type = STAMINA
+		user.adjustStaminaLoss(-user.getStaminaLoss())
+		user.bullet_act(numbing, BODY_ZONE_CHEST)
+		result["stamina"] = user.getStaminaLoss()
+		user.adjustStaminaLoss(-user.getStaminaLoss())
+	TEST_ASSERT(open["bullet"] > 0 && abs(braced["bullet"] - open["bullet"] * (1 - HERETIC_HAMMER_PROJECTILE_CUT_CAP / 100)) < 0.1, "Пуля в Великий Молот со стойкой слабее на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]%: [braced["bullet"]] против [open["bullet"]].")
+	TEST_ASSERT(open["stamina"] > 0 && abs(braced["stamina"] - open["stamina"] * (1 - HERETIC_HAMMER_GREAT_PROJECTILE_CUT / 100)) < 0.1, "Снаряд выносливости в Великий Молот слабее на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]%: [braced["stamina"]] против [open["stamina"]].")
+
+/// Зов наковальни: кнопка вознесения; канал 1,5 секунды, перенос к горячей наковальне, удар в 2 клетках и по меху; без горячих наковален - отказ с причиной.
+/datum/unit_test/heretic_hammer_anvil_call/Run()
+	var/list/fixture = hammer_test_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/final_eldritch/hammer_final/finale = fixture["finale"]
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call) in user.mind.spell_list, "Вознесение даёт кнопку «Зов наковальни».")
+	TEST_ASSERT(findtext(finale.anvil_call_reason(user), "Горячих наковален нет"), "Без наковален звать некуда.")
+	var/obj/structure/heretic_hammer_hot_anvil/anvil = hammer_test_hot_anvil(finale, heretic_lead_test_spot(4, 2))
+	var/turf/landing = heretic_lead_test_spot(4, 3)
+	TEST_ASSERT_EQUAL(finale.anvil_call_landing(user, anvil), landing, "Зов ставит на свободный пол у наковальни.")
+	var/mob/living/carbon/human/near = heretic_lead_test_crew(heretic_lead_test_spot(4, 5))
+	var/mob/living/carbon/human/far = heretic_lead_test_crew(heretic_lead_test_spot(0, 5))
+	var/obj/vehicle/sealed/mecha/working/ripley/mech = allocate(/obj/vehicle/sealed/mecha/working/ripley, heretic_lead_test_spot(2, 4))
+	mech.deflect_chance = 0
+	var/mech_integrity = mech.obj_integrity
+	var/started = world.time
+	TEST_ASSERT(finale.anvil_call(user, anvil), "Зов наковальни: [finale.call_failure]")
+	TEST_ASSERT(world.time - started >= HERETIC_HAMMER_ANVIL_CALL_CHANNEL - 1, "Канал длится [HERETIC_HAMMER_ANVIL_CALL_CHANNEL / (1 SECONDS)] секунды: [world.time - started] дс.")
+	TEST_ASSERT_EQUAL(get_turf(user), landing, "Вознёсшийся встаёт у наковальни.")
+	TEST_ASSERT(near.getBruteLoss() >= HERETIC_HAMMER_ANVIL_CALL_DAMAGE && near.IsKnockdown(), "В [HERETIC_HAMMER_ANVIL_CALL_RANGE] клетках удар валит и ранит на [HERETIC_HAMMER_ANVIL_CALL_DAMAGE]: [near.getBruteLoss()].")
+	TEST_ASSERT(!far.getBruteLoss() && !far.IsKnockdown(), "Дальше [HERETIC_HAMMER_ANVIL_CALL_RANGE] клеток удар не достаёт.")
+	TEST_ASSERT_EQUAL(mech_integrity - mech.obj_integrity, HERETIC_HAMMER_ANVIL_CALL_MECH_DAMAGE, "Мех получает [HERETIC_HAMMER_ANVIL_CALL_MECH_DAMAGE] урона.")
+	anvil.quench("остужена")
+	TEST_ASSERT(!finale.anvil_call(user) && findtext(finale.call_failure, "Горячих наковален нет"), "Остуженная наковальня не зовёт: [finale.call_failure]")
+
+/// Набат валит людей в 2 клетках от горячей наковальни, но не вознёсшегося; остуженная наковальня никого не валит.
+/datum/unit_test/heretic_hammer_toll_knockdown/Run()
+	var/list/fixture = hammer_test_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/final_eldritch/hammer_final/finale = fixture["finale"]
+	var/obj/structure/heretic_hammer_hot_anvil/anvil = hammer_test_hot_anvil(finale, heretic_lead_test_spot(4, 2))
+	user.forceMove(heretic_lead_test_spot(4, 3))
+	var/mob/living/carbon/human/near = heretic_lead_test_crew(heretic_lead_test_spot(4, 0))
+	var/mob/living/carbon/human/far = heretic_lead_test_crew(heretic_lead_test_spot(0, 2))
+	finale.toll()
+	TEST_ASSERT(near.IsKnockdown(), "Набат валит стоящего в [HERETIC_HAMMER_TOLL_RANGE] клетках от горячей наковальни.")
+	TEST_ASSERT(!far.IsKnockdown(), "Дальше [HERETIC_HAMMER_TOLL_RANGE] клеток Набат не валит.")
+	TEST_ASSERT(!user.IsKnockdown(), "Вознёсшегося Набат не валит.")
+	near.SetKnockdown(0)
+	anvil.quench(null)
+	finale.toll_knockdown()
+	TEST_ASSERT(!near.IsKnockdown(), "Остуженная наковальня никого не валит.")
