@@ -104,6 +104,9 @@
 
 #define HERETIC_PLAGUE_GRASP_STAGE 2
 #define HERETIC_PLAGUE_GRASP_RAISE_CAP 4
+/// С этой стадии Касание лекаря не поднимает стадию, а вскрывает бубон: ушибы носителю, брызги заражают соседей.
+#define HERETIC_PLAGUE_LANCE_STAGE 3
+#define HERETIC_PLAGUE_LANCE_BRUTE 10
 
 #define HERETIC_PLAGUE_PIPES_COST 1
 #define HERETIC_PLAGUE_PIPES_FREE_COOLDOWN (45 SECONDS)

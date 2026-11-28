@@ -43,7 +43,7 @@
 	user.stamina_buffer = 100
 	lancet.attack(target, user)
 
-/// Хватка заражает человека на стадии 1 скрытно, с Касанием лекаря - на стадии 2, а носителю поднимает стадию до 4.
+/// Хватка заражает человека на стадии 1 скрытно, с Касанием лекаря - на стадии 2, а носителю поднимает стадию до 3.
 /datum/unit_test/heretic_plague_grasp/Run()
 	var/datum/antagonist/heretic/heretic = plague_test_heretic()
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -59,13 +59,46 @@
 	plague_test_grasp(user, crew)
 	TEST_ASSERT_EQUAL(sick.stage, 1, "Без Касания лекаря Хватка стадию не поднимает.")
 	heretic.gain_knowledge(/datum/eldritch_knowledge/plague_grasp)
-	for(var/expected in list(2, 3, HERETIC_PLAGUE_GRASP_RAISE_CAP, HERETIC_PLAGUE_GRASP_RAISE_CAP))
+	for(var/expected in list(2, HERETIC_PLAGUE_LANCE_STAGE, HERETIC_PLAGUE_LANCE_STAGE))
 		plague_test_grasp(user, crew)
-		TEST_ASSERT_EQUAL(sick.stage, expected, "Касание лекаря поднимает стадию на 1, но не выше [HERETIC_PLAGUE_GRASP_RAISE_CAP].")
+		TEST_ASSERT_EQUAL(sick.stage, expected, "Касание лекаря поднимает стадию на 1, а со стадии [HERETIC_PLAGUE_LANCE_STAGE] вскрывает бубон без роста стадии.")
 	var/mob/living/carbon/human/fresh = heretic_lead_test_crew(heretic_lead_test_spot(2, 1))
 	plague_test_grasp(user, fresh)
 	TEST_ASSERT_EQUAL(plague.strain_of(fresh)?.stage, HERETIC_PLAGUE_GRASP_STAGE, "С Касанием лекаря здоровый заражается сразу на стадии [HERETIC_PLAGUE_GRASP_STAGE], и то же касание стадию ему не поднимает.")
 	TEST_ASSERT(!(plague.strain_of(fresh).visibility_flags & HIDDEN_SCANNER), "Со стадии 2 штамм виден анализатору.")
+
+/// Касание лекаря со стадии 3 вскрывает бубон: стадия не растёт, носитель ранен, брызги заражают соседей и поднимают им стадию до 4.
+/datum/unit_test/heretic_plague_lance/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/plague_grasp))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/mob/living/carbon/human/host = heretic_lead_test_crew(heretic_lead_test_spot(2, 2))
+	var/datum/disease/heretic_plague/sick = plague.infect_host(host, HERETIC_PLAGUE_LANCE_STAGE - 1)
+	sick.carrier = TRUE
+	var/before = host.getBruteLoss()
+	plague_test_grasp(user, host)
+	var/grasp_hit = host.getBruteLoss() - before
+	TEST_ASSERT_EQUAL(sick.stage, HERETIC_PLAGUE_LANCE_STAGE, "Ниже стадии [HERETIC_PLAGUE_LANCE_STAGE] Касание поднимает стадию, как раньше.")
+	TEST_ASSERT_NULL(locate(/obj/effect/temp_visual/heretic_plague/burst) in get_turf(host), "Ниже стадии [HERETIC_PLAGUE_LANCE_STAGE] бубон не вскрывается.")
+	var/mob/living/carbon/human/clean = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	clean.equip_to_slot_or_del(new /obj/item/clothing/mask/gas(clean), ITEM_SLOT_MASK)
+	var/mob/living/carbon/human/sickly = heretic_lead_test_crew(heretic_lead_test_spot(2, 3))
+	var/mob/living/carbon/human/grave = heretic_lead_test_crew(heretic_lead_test_spot(3, 3))
+	var/mob/living/carbon/human/far = heretic_lead_test_crew(heretic_lead_test_spot(4, 2))
+	var/datum/disease/heretic_plague/sickly_sick = plague.infect_host(sickly, 2)
+	var/datum/disease/heretic_plague/grave_sick = plague.infect_host(grave, HERETIC_PLAGUE_GRASP_RAISE_CAP)
+	for(var/datum/disease/heretic_plague/quiet as anything in list(sickly_sick, grave_sick))
+		quiet.carrier = TRUE
+	before = host.getBruteLoss()
+	plague_test_grasp(user, host)
+	TEST_ASSERT_EQUAL(sick.stage, HERETIC_PLAGUE_LANCE_STAGE, "Вскрытый бубон стадию не поднимает.")
+	TEST_ASSERT(abs(host.getBruteLoss() - before - grasp_hit - HERETIC_PLAGUE_LANCE_BRUTE) < 0.5, "Вскрытый бубон - [HERETIC_PLAGUE_LANCE_BRUTE] ушибов сверх Хватки: [host.getBruteLoss() - before - grasp_hit].")
+	TEST_ASSERT_EQUAL(plague.strain_of(clean)?.stage, 1, "Брызги заражают соседа на стадии 1, маска не спасает.")
+	TEST_ASSERT_EQUAL(sickly_sick.stage, 3, "Больному соседу брызги поднимают стадию на 1.")
+	TEST_ASSERT_EQUAL(grave_sick.stage, HERETIC_PLAGUE_GRASP_RAISE_CAP, "Брызги не поднимают стадию выше [HERETIC_PLAGUE_GRASP_RAISE_CAP].")
+	TEST_ASSERT_NULL(plague.strain_of(far), "Брызги не долетают дальше соседней клетки.")
+	TEST_ASSERT_NULL(plague.strain_of(user), "Сам еретик брызгами не болеет.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_plague/burst) in get_turf(host), "Бубон лопается видно.")
 
 /// Иммунных, синтетиков по признаку, слуг и других еретиков мор не берёт; предел носителей растёт с жертвами.
 /datum/unit_test/heretic_plague_hosts/Run()
@@ -614,7 +647,7 @@
 /datum/unit_test/heretic_plague_texts/Run()
 	var/list/expected = list(
 		/datum/eldritch_knowledge/base_plague = list("на [HERETIC_PLAGUE_LANCET_HOST_BONUS] сильнее", "с шансом [HERETIC_PLAGUE_LANCET_INFECT_CHANCE]%", "не больше [HERETIC_PLAGUE_HOSTS_BASE], +[HERETIC_PLAGUE_HOSTS_PER_SACRIFICE] за каждую жертву, до [HERETIC_PLAGUE_HOSTS_MAX]", "на [HERETIC_PLAGUE_CONTAMINATE_TIME / (1 MINUTES)] минут, до [HERETIC_PLAGUE_CONTAMINATE_LIMIT] вещей", "за [HERETIC_PLAGUE_BREATH_COST] Миазму: конус в [HERETIC_PLAGUE_BREATH_RANGE] клетки, [HERETIC_PLAGUE_BREATH_STAMINA] выносливости", "ниже [HERETIC_PLAGUE_DAMAGE_FLOOR] здоровья", "запас [HERETIC_PLAGUE_START] из [HERETIC_PLAGUE_CAPACITY]", "раза в [HERETIC_PLAGUE_BLADE_GAIN_GAP / (1 SECONDS)] секунды", "в [HERETIC_PLAGUE_FIT_RANGE] клетках", "раза в [HERETIC_PLAGUE_FIT_GAIN_GAP / (1 SECONDS)] секунд", "раза в [HERETIC_PLAGUE_HOST_GAIN_GAP / (1 SECONDS)] секунд", "сжигают [HERETIC_PLAGUE_STERILE_DRAIN] Миазмы и [HERETIC_PLAGUE_STERILE_TIME / (1 SECONDS)] секунд", "до [HERETIC_PLAGUE_ASCENDED_CAPACITY] и сами прибывают раз в [HERETIC_PLAGUE_ASCENDED_REGEN / (1 SECONDS)] секунд", "Выдох [HERETIC_PLAGUE_BREATH_COST], Сквозь трубы [HERETIC_PLAGUE_PIPES_COST] или даром раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд, Бред [HERETIC_PLAGUE_FEVER_COST], Мутация [HERETIC_PLAGUE_MUTATION_COST], Поветрие [HERETIC_PLAGUE_MIASMA_COST]", "не больше [HERETIC_PLAGUE_HOSTS_CREW_SHARE * 100]% живых игроков станции и не меньше [HERETIC_PLAGUE_HOSTS_MIN]", "по [replacetext("[HERETIC_PLAGUE_SPACEACILLIN_DRAIN]", ".", ",")] ед. за [SSmobs.wait / (1 SECONDS)] секунды", "пропускает её в [100 - HERETIC_PLAGUE_MASK_BLOCK]%"),
-		/datum/eldritch_knowledge/plague_grasp = list("на 1, до [HERETIC_PLAGUE_GRASP_RAISE_CAP]", "на стадии [HERETIC_PLAGUE_GRASP_STAGE]"),
+		/datum/eldritch_knowledge/plague_grasp = list("на 1, до [HERETIC_PLAGUE_GRASP_RAISE_CAP]", "на стадии [HERETIC_PLAGUE_GRASP_STAGE]", "Со стадии [HERETIC_PLAGUE_LANCE_STAGE]", "[HERETIC_PLAGUE_LANCE_BRUTE] ушибов"),
 		/datum/eldritch_knowledge/spell/plague_pipes = list("в [HERETIC_PLAGUE_PIPES_RANGE] клетках", "даром раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд", "перезарядка [HERETIC_PLAGUE_PIPES_COOLDOWN / (1 SECONDS)] секунд", "с шансом [HERETIC_PLAGUE_PIPES_INFECT_CHANCE]%"),
 		/datum/eldritch_knowledge/spell/plague_fever = list("За [HERETIC_PLAGUE_FEVER_COST] Миазмы", "стадии [HERETIC_PLAGUE_FEVER_MIN_STAGE]+ в [HERETIC_PLAGUE_FEVER_RANGE] клетках", "на [HERETIC_PLAGUE_FEVER_TIME / (1 SECONDS)] секунд", "Каждые [HERETIC_PLAGUE_FEVER_COUGH_PERIOD / (1 SECONDS)] секунды", "Перезарядка [HERETIC_PLAGUE_FEVER_COOLDOWN / (1 SECONDS)] секунд", "встряска за [HERETIC_PLAGUE_FEVER_SHAKE_TIME / (1 SECONDS)] секунды", "дальше [HERETIC_PLAGUE_FEVER_BREAK_RANGE] клеток"),
 		/datum/eldritch_knowledge/plague_mark = list("на [HERETIC_PLAGUE_MARK_TIME / (1 SECONDS)] секунд", "в [HERETIC_PLAGUE_MARK_RANGE] клетках", "[HERETIC_PLAGUE_MARK_TOX] токсинов и [HERETIC_PLAGUE_MARK_STAMINA] выносливости", "Вскрытие - [HERETIC_PLAGUE_VIVISECT_DAMAGE] урона и падение на [HERETIC_PLAGUE_VIVISECT_KNOCKDOWN / (1 SECONDS)] секунды", "держится [HERETIC_PLAGUE_MARK_HUNT_TIME / (1 SECONDS)] секунд", "Ланцет по носителю +[HERETIC_PLAGUE_BUBONIC_LANCET_BONUS], Вскрытие [HERETIC_PLAGUE_BUBONIC_VIVISECT_DAMAGE]", "Бред [HERETIC_PLAGUE_SEPTIC_FEVER_TIME / (1 SECONDS)] секунд", "до стадии [HERETIC_PLAGUE_SEPTIC_VISIBLE_STAGE]", "раз в [HERETIC_PLAGUE_PNEUMONIC_FIT_GAIN_GAP / (1 SECONDS)] секунды"),
