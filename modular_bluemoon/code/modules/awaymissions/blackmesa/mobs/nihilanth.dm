@@ -80,23 +80,10 @@
 	var/whip_active = FALSE
 	/// Кулдаун плети: реже остальных атак, иначе она выпадала бы каждый цикл.
 	var/next_whip_time = 0
-	/// Таймер плети: один на фазу раскрутки и на все кадры вращения.
-	var/whip_timer
-	var/whip_frames_done = 0
-	var/whip_dir_index = 0
-	/// Полуразмах плети в тайлах от босса.
-	var/whip_reach = 7
-	/// Тиков между кадрами поворота: 8 направлений * 4 тика = оборот ~16с.
-	var/whip_frame_interval = 4
-	var/whip_max_frames = 8
-	/// Каденс повторного урона по одному мобу (~10с - примерно один
-	/// проход плети по кругу).
-	var/whip_hit_cooldown = 20
-	var/alist/whip_last_hits = alist()
+	/// Радиус плети в тайлах: у zweispin гладиатора speenrange = 4,
+	/// у Нихиланте радиус заметно больше - 6.
+	var/whip_reach = 6
 	var/whip_damage = 35
-	/// Поворот по часовой: N -> NE -> E -> ... - гарантированный порядок,
-	/// не зависящий от раскладки GLOB.alldirs.
-	var/static/list/whip_dirs = list(NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST)
 
 	// --- Состояние спирального шторма (таймерная серия выстрелов) ---
 	var/spiral_timer
@@ -352,96 +339,121 @@
 		sleep(1)
 	}
 
-// Ксено-плеть - «раскрутка» zweispin гладиатора, но ксеновая и
-// дальнобойная: один луч-«хлыст» медленно вращается по часовой вокруг
-// босса и прошивает всё живое на своём пути. Урон получают ТОЛЬКО мобы
-// вне фракции Нихиланта и не из ксено-фауны Mesa; объекты не задеваются
-// вовсе - apply_damage зовётся исключительно на /mob/living.
+// Ксено-плеть - точный порт zweispin гладиатора, но ксеновая и с бо́льшим
+// радиусом (whip_reach = 6 против speenrange = 4): телеграф, раскрутка
+// ~2.5с, затем луч-плеть проходит по спирали вокруг босса, на каждом шаге
+// бьёт getline до кольца радиуса. Урон получают ТОЛЬКО мобы вне фракции
+// Нихиланта и не из ксено-фауны Mesa; объекты не задеваются вовсе -
+// apply_damage зовётся исключительно на /mob/living.
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/start_whip()
 	if(whip_active || world.time < next_whip_time || !can_attack_now())
 		return FALSE
 	whip_active = TRUE
-	// Плеть идёт ~19с (3с раскрутка + 8 кадров по 2с) - кулдаун 45 тиков
-	// (~22с) даёт ей выпадать примерно раз в два захода цикла.
-	next_whip_time = world.time + 45
-	ranged_cooldown = world.time + 35
+	// Оборот по кольцу радиуса 6 - ~30с; кулдаун 65 тиков (~32с) даёт
+	// плети выпадать не чаще, чем раз в полтора цикла атак.
+	next_whip_time = world.time + 65
+	ranged_cooldown = world.time + 40
 	visible_message("<span class='boldwarning'>[src] взмахивает ксено-плетью - реальность рассекается по часовой!</span>")
-	telegraph()
-	// «Раскрутка» как у zweispin гладиатора: красная вспышка и пауза,
-	// потом плеть начинает оборот. Таймер вместо sleep - whip_begin
-	// сам проверит, что бой ещё идёт.
-	animate(src, color = "#ff6666", 10)
-	whip_timer = addtimer(CALLBACK(src, PROC_REF(whip_begin)), 6, TIMER_STOPPABLE)
+	INVOKE_ASYNC(src, PROC_REF(whip_spin))
 	return TRUE
 
-// Конец раскрутки: плеть начинает вращение первым же кадром.
-/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/whip_begin()
-	whip_timer = null
+/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/whip_spin()
+	// Раскрутка - один в один как у zweispin: красная вспышка и пауза.
+	animate(src, color = "#ff6666", 10)
+	sleep(5)
 	if(!whip_active || !can_attack_now())
 	{
-		stop_whip()
+		whip_active = FALSE
+		if(!QDELETED(src) && istype(loc))
+			animate(src, color = initial(color), 3)
 		return
 	}
-	animate(src, color = initial(color), 3)
-	whip_frames_done = 0
-	whip_dir_index = rand(1, whip_dirs.len)
-	whip_frame()
-
-/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/schedule_whip_frame()
-	whip_timer = addtimer(CALLBACK(src, PROC_REF(whip_frame)), whip_frame_interval, TIMER_STOPPABLE)
-
-// Один кадр плети: следующий угол по часовой, визуал и удар.
-/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/whip_frame()
-	// Следующий кадр планируем ДО работы: рантайм внутри не должен
-	// замораживать плеть - иначе whip_active остался бы TRUE навсегда
-	// и босс потерял бы весь огонь до конца боя.
-	schedule_whip_frame()
-	whip_frames_done++
-	if(whip_frames_done > whip_max_frames || !whip_active || !can_attack_now())
-	{
-		stop_whip()
-		return
-	}
-	whip_dir_index = whip_dir_index % whip_dirs.len + 1
-	var/dir = whip_dirs[whip_dir_index]
 	var/turf/CT = get_turf(src)
 	if(!istype(CT))
+	{
+		stop_whip()
 		return
-	// Луч от босса наружу: центр + шаги по направлению до whip_reach.
-	var/list/beam = list(CT)
-	var/turf/T = CT
-	for(var/i in 1 to whip_reach)
+	}
+	var/list/whipturfs = list()
+	var/list/temp = (view(whip_reach, src) - view(whip_reach - 1, src))
+	whipturfs.len = temp.len
+	var/woop = FALSE
+	var/start = 0
+	// Спиральная раскладка турфов кольца - копия speenturfs гладиатора,
+	// но координаты берём с турфа босса (он летающий, x/y - пиксели).
+	if(whipturfs.len > (start + whip_reach))
+		for(var/i in 0 to whip_reach)
+			whipturfs[1 + i] = locate(CT.x - i, CT.y - whip_reach, CT.z)
+			start = i
+	if(whipturfs.len > (start + (whip_reach * 2)))
+		for(var/i in 1 to (whip_reach * 2))
+			var/turf/T = whipturfs[start]
+			if(!istype(T))
+				break
+			whipturfs[start + i] = locate(T.x, T.y + i, T.z)
+			if(i == (whip_reach * 2))
+				start = (start + i)
+	if(whipturfs.len > (start + (whip_reach * 2)))
+		for(var/i in 1 to (whip_reach * 2))
+			var/turf/T = whipturfs[start]
+			if(!istype(T))
+				break
+			whipturfs[start + i] = locate(T.x + i, T.y, T.z)
+			if(i == (whip_reach * 2))
+				start = (start + i)
+	if(whipturfs.len > (start + (whip_reach * 2)))
+		for(var/i in 1 to (whip_reach * 2))
+			var/turf/T = whipturfs[start]
+			if(!istype(T))
+				break
+			whipturfs[start + i] = locate(T.x, T.y - i, T.z)
+			if(i == (whip_reach * 2))
+				start = (start + i)
+	if(whipturfs.len > (start + whip_reach))
+		for(var/i in 1 to whip_reach)
+			var/turf/T = whipturfs[start]
+			if(!istype(T))
+				break
+			whipturfs[start + i] = locate(T.x - i, T.y, T.z)
+	var/list/hit_things = list()
+	for(var/turf/T in whipturfs)
 	{
-		var/atom/step = get_step(T, dir)
-		if(!istype(step, /turf))
+		if(!whip_active || !can_attack_now())
 			break
-		T = step
-		beam += T
-	}
-	for(var/turf/BT in beam)
-	{
-		// Шлейф плети: короткие дымки на каждом кадре сливаются в дугу.
-		new /obj/effect/temp_visual/small_smoke/halfsecond(BT)
-		for(var/mob/living/M in BT)
+		// Босс «смотрит» на текущий луч - спрайт крутится вместе с плетью.
+		src.dir = get_dir(src, T)
+		for(var/turf/U in (getline(src, T) - get_turf(src)))
 		{
-			if(QDELETED(M) || M.stat == DEAD || M == src)
-				continue
-			if(isxenmob(M) || faction_check(faction, M.faction))
-				continue
-			if(world.time - (whip_last_hits[M] || 0) < whip_hit_cooldown)
-				continue
-			whip_last_hits[M] = world.time
-			if(M.apply_damage(whip_damage, BRUTE, BODY_ZONE_CHEST, M.run_armor_check(BODY_ZONE_CHEST)))
-				M.visible_message("<span class='danger'>Ксено-плеть [src] прошивает [M]!</span>", "<span class='userdanger'>Ксено-плеть [src] прошивает тебя!</span>")
+			var/obj/effect/temp_visual/small_smoke/S = new /obj/effect/temp_visual/small_smoke(U)
+			QDEL_IN(S, 1.25)
+			for(var/mob/living/M in U)
+			{
+				if(M == src || QDELETED(M) || M.stat == DEAD || isxenmob(M))
+					continue
+				if(faction_check(faction, M.faction) || (M in hit_things))
+					continue
+				playsound(src, 'sound/weapons/slash.ogg', 75, 0)
+				if(M.apply_damage(whip_damage, BRUTE, BODY_ZONE_CHEST, M.run_armor_check(BODY_ZONE_CHEST), null, null, CANT_WOUND))
+					M.visible_message("<span class='danger'>Ксено-плеть [src] прошивает [M]!</span>", "<span class='userdanger'>Ксено-плеть [src] прошивает тебя!</span>")
+				else
+				{
+					M.visible_message("<span class='danger'>Плеть [src] отскакивает от [M]!</span>", "<span class='userdanger'>Плеть [src] отскакивает от тебя!</span>")
+					woop = TRUE
+				}
+				hit_things += M
+			}
 		}
+		if(woop)
+			break
+		sleep(1.25)
 	}
+	animate(src, color = initial(color), 3)
+	sleep(3)
+	whip_active = FALSE
 
-// Снять плеть (испытание/смерть босса/конец оборота): таймер гаснет,
-// флаг снимается, красная вспышка раскрутки возвращается в норму.
+// Снять плеть (испытание/смерть босса): whip_spin сам выйдет на ближайшей
+// проверке в цикле, но флаг и цвет сбрасываем сразу.
 /mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/proc/stop_whip()
-	if(whip_timer)
-		deltimer(whip_timer)
-		whip_timer = null
 	whip_active = FALSE
 	if(!QDELETED(src) && istype(loc))
 		animate(src, color = initial(color), 3)
@@ -837,8 +849,8 @@
 	if(istype(trial_portal) && !QDELETED(trial_portal))
 		qdel(trial_portal)
 	trial_portal = null
-	// Активная плеть не должна бить послемортально - whip_frame сам
-	// гаснет по can_attack_now(), но останавливаем её сразу.
+	// Активная плеть не должна бить послемортально - whip_spin сам
+	// выходит по can_attack_now(), но останавливаем её сразу.
 	stop_whip()
 	stop_spiral()
 	. = ..()
@@ -852,8 +864,8 @@
 	if(istype(trial_portal) && !QDELETED(trial_portal))
 		qdel(trial_portal)
 	trial_portal = null
-	// Плеть гасим сразу: whip_frame сам заметит смерть/удаление босса
-	// на ближайшем тике, но до тех пор он продолжал бы бить мобов.
+	// Плеть гасим сразу: whip_spin сам заметит смерть/удаление босса
+	// на ближайшей проверке в цикле, но до тех пор он бил бы мобов.
 	stop_whip()
 	stop_spiral()
 	// Босс удалён посреди испытания без death() (рестарт/админка): игроки

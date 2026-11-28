@@ -16290,6 +16290,12 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/big_offices)
+"ezF" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxcart"
+	},
+/turf/open/floor/plating/cobblestone/sidewalk,
+/area/awaymission/ihategordon/science_tunnel)
 "ezI" = (
 /mob/living/simple_animal/hostile/infected/modular,
 /turf/open/floor/plasteel/rivets,
@@ -45916,6 +45922,16 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
+"mOb" = (
+/obj/effect/turf_decal/siding/wideplating_new,
+/obj/effect/festive/street/streetlinesouth,
+/obj/structure/table/reinforced,
+/obj/item/stack/medical/mesa_tactical{
+	pixel_x = 0;
+	pixel_y = 4
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/bombardment)
 "mOh" = (
 /obj/structure/rockpilemesa{
 	icon_state = "stonealt2"
@@ -59042,6 +59058,15 @@
 /obj/structure/rack/shelf,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"qxq" = (
+/obj/structure/rack/shelf,
+/obj/item/fireaxe/strange_axe{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/machinery/light/floor,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/awaymission/ihategordon/rocks)
 "qxy" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 8
@@ -65048,16 +65073,6 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/ihategordon/big_offices)
-"slC" = (
-/obj/effect/turf_decal/siding/wideplating_new,
-/obj/effect/festive/street/streetlinesouth,
-/obj/structure/table/reinforced,
-/obj/item/stack/medical/mesa_tactical{
-	pixel_x = 0;
-	pixel_y = 4
-	},
-/turf/open/floor/plating/cobblestone,
-/area/awaymission/ihategordon/outsideofmesa/bombardment)
 "slN" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark,
 /obj/structure/urbanismbigcrate{
@@ -66477,15 +66492,6 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
-"sHp" = (
-/obj/structure/rack/shelf,
-/obj/item/fireaxe/strange_axe{
-	pixel_x = -5;
-	pixel_y = 0
-	},
-/obj/machinery/light/floor,
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/awaymission/ihategordon/rocks)
 "sHu" = (
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/effect/turf_decal/trimline/dark/filled/line,
@@ -76793,7 +76799,7 @@
 	icon_state = "boxalt7"
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
-/area/awaymission/ihategordon/outsideofmesa)
+/area/awaymission/ihategordon/science_tunnel)
 "vJQ" = (
 /obj/effect/turf_decal/stripes{
 	dir = 1
@@ -184962,7 +184968,7 @@ fCm
 fCm
 vpZ
 fCm
-vPV
+fCm
 wxf
 vvq
 vvq
@@ -185219,7 +185225,7 @@ fCm
 fCm
 kGx
 fCm
-vPV
+fCm
 fuW
 rPh
 vPV
@@ -185235,7 +185241,7 @@ mtX
 dAN
 dAN
 dAN
-slC
+mOb
 cbt
 kiT
 jZw
@@ -185476,7 +185482,7 @@ fCm
 fCm
 kGx
 fCm
-vPV
+fCm
 fuW
 vPV
 odL
@@ -185733,7 +185739,7 @@ fCm
 fCm
 kGx
 fCm
-vPV
+fCm
 fuW
 vPV
 qfr
@@ -185990,7 +185996,7 @@ fCm
 fCm
 kGx
 fCm
-vPV
+fCm
 wxf
 vPV
 qfr
@@ -186247,7 +186253,7 @@ fCm
 fCm
 kGx
 fCm
-sap
+ezF
 wxf
 vPV
 qfr
@@ -186761,7 +186767,7 @@ mMh
 fCm
 kGx
 fCm
-sap
+ezF
 wxf
 vPV
 qfr
@@ -187018,7 +187024,7 @@ mMh
 fCm
 kGx
 fCm
-vPV
+fCm
 wxf
 vPV
 vPV
@@ -187275,7 +187281,7 @@ fCm
 fCm
 kGx
 fCm
-vPV
+fCm
 fuW
 vPV
 gct
@@ -198837,7 +198843,7 @@ oaR
 pCf
 dyR
 dyR
-sHp
+qxq
 tZn
 lXb
 dyR
