@@ -2066,7 +2066,6 @@
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-
 "aa" = (
 /obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
 /turf/open/floor/plating,
@@ -2089,6 +2088,7 @@
 /obj/structure/chair/stool/bar/directional/south,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
+
 (1,1,1) = {"
 nu
 nu

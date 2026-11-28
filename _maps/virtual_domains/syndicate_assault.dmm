@@ -1198,7 +1198,6 @@
 	},
 /turf/open/space/basic,
 /area/virtual_domain)
-
 "aa" = (
 /obj/effect/mob_spawn/human/virtual_domain/syndie,
 /turf/open/floor/carpet/royalblack,
@@ -1212,6 +1211,7 @@
 /obj/effect/mob_spawn/human/virtual_domain/syndie,
 /turf/open/floor/mineral/plastitanium,
 /area/virtual_domain)
+
 (1,1,1) = {"
 Hq
 Hq

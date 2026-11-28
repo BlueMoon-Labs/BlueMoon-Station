@@ -197,15 +197,17 @@
 	if(isnull(old_body) || damage_type == STAMINA || damage_type == OXYLOSS)
 		return
 
-	damage *= linked_damage_multiplier
-
 	if(domain_has_no_linked_damage())
 		nohit = FALSE
 		return
 
+	// Смертельный хит проверяем до снижения передаваемого урона, чтобы
+	// отключение произошло сразу, а не после асинхронного apply_damage.
 	if(damage >= (old_body.health + old_body.maxHealth))
 		full_avatar_disconnect(cause_damage = TRUE)
 		return
+
+	damage *= linked_damage_multiplier
 
 	if(damage > 30 && prob(30))
 		INVOKE_ASYNC(old_body, TYPE_PROC_REF(/mob/living, emote), "scream")

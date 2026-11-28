@@ -6187,7 +6187,6 @@
 /obj/effect/mine/explosive,
 /turf/open/floor/plating,
 /area/virtual_domain)
-
 "ag" = (
 /obj/effect/mob_spawn/human/virtual_domain/pirate,
 /turf/open/floor/plating,
@@ -6196,6 +6195,7 @@
 /obj/effect/mob_spawn/human/virtual_domain/pirate,
 /turf/open/floor/plating,
 /area/virtual_domain)
+
 (1,1,1) = {"
 uz
 uz

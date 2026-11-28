@@ -4250,7 +4250,6 @@
 	},
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
-
 "aa" = (
 /obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/carpet,
@@ -4527,6 +4526,7 @@
 /obj/effect/baseturf_helper/virtual_domain,
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
+
 (1,1,1) = {"
 SR
 SR
