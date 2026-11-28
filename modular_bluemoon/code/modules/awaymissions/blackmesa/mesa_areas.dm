@@ -240,6 +240,8 @@ GLOBAL_VAR_INIT(mesa_boss_zone_rewards, list(
 	/mob/living/simple_animal/hostile/boss/benrey = list(/area/awaymission/ihategordon/outsideofmesa/restricted_zone/benrey, 5),
 ))
 
+GLOBAL_VAR_INIT(mesa_boss_rewards_paid, list())
+
 /proc/mesa_boss_zone_reward(mob/living/boss)
 	if(QDELETED(boss))
 		return
@@ -250,6 +252,11 @@ GLOBAL_VAR_INIT(mesa_boss_zone_rewards, list(
 			break
 	if(!reward)
 		return
+	// death() у части боссов может вызваться повторно (dust() зовёт
+	// death(TRUE) безусловно) - награда платится один раз на босса.
+	if(boss in GLOB.mesa_boss_rewards_paid)
+		return
+	GLOB.mesa_boss_rewards_paid += boss
 	var/zone_type = reward[1]
 	var/reward_amount = reward[2]
 	var/paid = 0

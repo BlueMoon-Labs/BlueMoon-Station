@@ -24,7 +24,12 @@
 	bound_width = 64
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST|MOB_EPIC
 	faction = list(FACTION_XEN)
-	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
+	// Босс-профиль: boss_legacy_ranged стреляет на любой дистанции (max_range
+	// = INFINITY), иначе ranged_skirmisher резал огонь до 7 тайлов, а босс
+	// стоять на месте не может сместиться ближе. Снос окружения глушится
+	// ENVIRONMENT_SMASH_NONE - сабтри destroy_surroundings смотрит на флаг.
+	ai_profile_type = /datum/ai_controller/hostile_adapter/boss
+	environment_smash = ENVIRONMENT_SMASH_NONE
 	footstep_type = FOOTSTEP_MOB_HEAVY
 	speed = 3
 	turns_per_move = 1

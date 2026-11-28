@@ -54,6 +54,9 @@
 	charge_distance = 8
 	var/thebaby = /mob/living/simple_animal/hostile/headcrab/mesa
 	var/image/rage_tint = null
+	/// Защита от повторного входа в rage: два наложившихся баффа - первый
+	/// reset_rage снимал ускорение раньше времени.
+	var/rage_active = FALSE
 	/// Varspeed/move delay to restore after rage. Boss variant runs faster,
 	/// so it overrides these instead of hardcoding the base values.
 	var/normal_varspeed = 2
@@ -236,6 +239,9 @@
 	if(QDELETED(src))
 		return
 	charging = FALSE
+	// Легаси enter_charge мог выставить charge_state до throw_impact -
+	// без сброса can_use_ai_ability навсегда вернёт FALSE.
+	charge_state = FALSE
 	update_icons()
 	update_mobility()
 
@@ -370,8 +376,9 @@
 	))
 
 /mob/living/simple_animal/hostile/asteroid/elite/gonarch/proc/rage()
-	if(QDELETED(src) || stat == DEAD)
+	if(QDELETED(src) || stat == DEAD || rage_active)
 		return
+	rage_active = TRUE
 	playsound(src, 'modular_bluemoon/sound/creatures/mesa/gonarch/gonarchroar.ogg', 75, FALSE)
 	visible_message(span_warning("[src] starts picking up speed!"))
 	if(!rage_tint)
@@ -385,7 +392,10 @@
 	addtimer(CALLBACK(src, PROC_REF(reset_rage)), 5 SECONDS)
 
 /mob/living/simple_animal/hostile/asteroid/elite/gonarch/proc/reset_rage()
-	if(QDELETED(src) || stat == DEAD)
+	if(QDELETED(src))
+		return
+	rage_active = FALSE
+	if(stat == DEAD)
 		return
 	if(rage_tint)
 		overlays -= rage_tint
@@ -404,7 +414,14 @@
 			continue
 		var/spawndir = pick_n_take(directions)
 		var/turf/T = get_step(src, spawndir)
+		// Без проверки density ребёнок мог оказаться внутри стен/объектов.
+		var/blocked = FALSE
 		if(T)
+			for(var/atom/movable/A in T.contents)
+				if(A.density && A != child)
+					blocked = TRUE
+					break
+		if(T && !blocked)
 			child.forceMove(T)
 			summoned = TRUE
 	if(summoned)

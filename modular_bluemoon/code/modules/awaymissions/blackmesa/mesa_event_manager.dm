@@ -29,7 +29,7 @@ SUBSYSTEM_DEF(blackmesa_events)
 		/obj/effect/landmark/awaymission/blackmesa/hecu_role_spawn/engineer,
 		/obj/effect/landmark/awaymission/blackmesa/hecu_role_spawn/leader,
 	)
-	var/list/cached_mission_areas = null
+	var/list/area/cached_mission_areas = null
 	// ckey -> world.time последней смерти игрока (в любой роли). Нужен для
 	// кулдауна входа в боевые sleeper-роли HECU/Black Ops: недавно погибший
 	// не может сразу переродиться sleeper'ом.

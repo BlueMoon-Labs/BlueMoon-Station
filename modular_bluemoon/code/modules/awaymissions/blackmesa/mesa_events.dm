@@ -140,8 +140,8 @@
 	)
 	// Состав ihategordon-area статичен на раунд. get_areas() сканирует все
 	// area станции и вызывался на каждый ивент - давал ~50мс на старте.
-	var/static/list/cached_source_areas = null
-	var/static/list/cached_valid_areas = null
+	var/static/list/area/cached_source_areas = null
+	var/static/list/area/cached_valid_areas = null
 
 /datum/round_event/blackmesa/proc/get_source_areas() as /list
 	// Z-level миссии пересоздаётся при рестарте раунда, а static-кэш переживает

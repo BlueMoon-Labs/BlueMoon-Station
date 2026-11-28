@@ -446,15 +446,12 @@ GLOBAL_VAR_INIT(nihilanth_site_used, list())
 GLOBAL_VAR_INIT(nihilanth_crystals, list())
 GLOBAL_VAR_INIT(nihilanth_barriers, list())
 
-// Особый подвид ксено-пилона: aegis-щит для ЛЮБОГО живого существа в радиусе
-// (игроки получают xen_aegis, блокирующий apply_damage), а не только для ксеномобов.
-// Используется в испытаниях Нихиланта: пока пилон жив - щит держится, как у
-// medbeam, и слетает при потере дистанции/линии видимости.
+// Особый подвид ксено-пилона: цель фазового испытания Нихиланта. Сам по себе
+// ничего не щитит - испытание это просто сломать пилон. Подвид /nihilanth_add
+// (у Nihilanth'а) остаётся обычным щитовым пилоном для ксеномобов.
 /obj/structure/xen_pylon/nihilanth
 	name = "xen aegis pylon"
 	desc = "Ксено-пилон особого типа: его поле окутывает щитом любого существа рядом."
-	var/list/aegis_mobs = list()
-	var/next_aegis_check = 0
 	/// Босс, для которого этот пилон - цель испытания.
 	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/nihilanth_boss
 	/// Турф арены босса на момент старта испытания - нужен для обратного
@@ -465,8 +462,6 @@ GLOBAL_VAR_INIT(nihilanth_barriers, list())
 	/// удалён без death() - end_trial() тогда не вызовется, а портал
 	/// обязан быть снят, иначе он продолжит телепортировать на старую точку.
 	var/obj/effect/portal/trial_portal
-	/// Каденс повторного скана радиуса для aegis-щита (см. parent process).
-	var/next_aegis_scan = 0
 	/// Пилон уже отработал в испытании - повторно не выбирается.
 	var/used = FALSE
 	/// ID испытания, с которым связан этот пилон. Совпадает с site_id
@@ -482,88 +477,14 @@ GLOBAL_VAR_INIT(nihilanth_barriers, list())
 /obj/structure/xen_pylon/nihilanth/Initialize(mapload)
 	. = ..()
 	GLOB.nihilanth_pylons += src
-	// Родительский цикл регистрирует только ксеномобов через register_mob -
-	// для остальных живых существ в радиусе делаем свой проход.
-	for(var/mob/living/M in range(shield_range, src))
-		if(isxenmob(M))
-			continue
-		register_aegis(M)
 
+// Щита нет: ни aegis для всех живых, ни родительский щит для ксеномобов -
+// пилон существует только как разрушаемая цель испытания.
 /obj/structure/xen_pylon/nihilanth/mob_entered_range(datum/source, atom/movable/entered_atom)
-	// SIGNAL_HANDLER наследуется от родителя - повторный set линтер запрещает.
-	if(!isliving(entered_atom))
-		return
-	var/mob/living/entered_mob = entered_atom
-	if(entered_mob.stat == DEAD)
-		return
-	register_aegis(entered_mob)
+	return
 
 /obj/structure/xen_pylon/nihilanth/register_mob(mob/living/mob_to_register)
-	// Родительский Initialize зовёт этот прок для ксеномобов в радиусе -
-	// подвид переводит всех на aegis-систему.
-	register_aegis(mob_to_register)
-
-/obj/structure/xen_pylon/nihilanth/proc/register_aegis(mob/living/M)
-	if(QDELETED(M) || M.stat == DEAD || (M in aegis_mobs))
-		return
-	M.xen_aegis++
-	// Луч живёт пока get_dist < maxdistance, а щит удерживается до
-	// get_dist <= shield_range: даём +1, иначе на границе beam умирал,
-	// aegis_beam_died снимал щит, а ре-скан выдавал его обратно - мерцание.
-	var/datum/beam/created_beam = src.Beam(M, icon_state = "red_lightning", time = 10 MINUTES, maxdistance = (shield_range + 1), beam_sleep_time = 10)
-	aegis_mobs[M] = created_beam
-	RegisterSignal(created_beam, COMSIG_QDELETING, PROC_REF(aegis_beam_died), override = TRUE)
-	RegisterSignal(M, COMSIG_QDELETING, PROC_REF(aegis_mob_died), override = TRUE)
-
-/obj/structure/xen_pylon/nihilanth/proc/remove_aegis(mob/living/M)
-	if(!(M in aegis_mobs))
-		return
-	var/datum/beam/beam = aegis_mobs[M]
-	aegis_mobs[M] = null
-	aegis_mobs -= M
-	// Снимаем свои подписки: signal_procs пилона иначе держит сильные
-	// ссылки на каждого моба/луч, что когда-либо входил в радиус.
-	UnregisterSignal(M, COMSIG_PARENT_QDELETING)
-	if(istype(beam))
-		UnregisterSignal(beam, COMSIG_QDELETING)
-	// Запись из assoc убираем ДО qdel луча: beam шлёт COMSIG_QDELETING,
-	// aegis_beam_died находил моба всё ещё в списке и рекурсивно звал
-	// remove_aegis -> qdel уже умирающего beam ("destroy proc was called
-	// multiple times") и двойной декремент xen_aegis.
-	if(!QDELETED(beam))
-		QDEL_NULL(beam)
-	if(istype(M) && !QDELETED(M))
-		M.xen_aegis = max(M.xen_aegis - 1, 0)
-
-/obj/structure/xen_pylon/nihilanth/proc/aegis_mob_died(atom/movable/source, force)
-	SIGNAL_HANDLER
-	remove_aegis(source)
-
-/obj/structure/xen_pylon/nihilanth/proc/aegis_beam_died(datum/beam/beam_to_kill)
-	SIGNAL_HANDLER
-	for(var/mob/living/iterating_mob as anything in aegis_mobs.Copy())
-		if(aegis_mobs[iterating_mob] == beam_to_kill)
-			// Не зовём remove_aegis: он QDEL'ит луч, а луч уже умирает -
-			// этот обработчик и есть его COMSIG_QDELETING.
-			aegis_mobs[iterating_mob] = null
-			aegis_mobs -= iterating_mob
-			UnregisterSignal(iterating_mob, COMSIG_PARENT_QDELETING)
-			if(!QDELETED(iterating_mob))
-				iterating_mob.xen_aegis = max(iterating_mob.xen_aegis - 1, 0)
-
-/obj/structure/xen_pylon/nihilanth/process(seconds_per_tick)
-	if(aegis_mobs && aegis_mobs.len && world.time >= next_aegis_check)
-		next_aegis_check = world.time + 10
-		for(var/mob/living/iterating_mob as anything in aegis_mobs.Copy())
-			if(QDELETED(iterating_mob) || iterating_mob.stat == DEAD || get_dist(src, iterating_mob) > shield_range || !shield_los(iterating_mob))
-				remove_aegis(iterating_mob)
-	// Ре-скан радиуса: beam aegis-щита живёт 10 минут и самоудаляется -
-	// без повторной регистрации моб терял xen_aegis, оставаясь в радиусе.
-	if(world.time >= next_aegis_scan)
-		next_aegis_scan = world.time + 50
-		for(var/mob/living/M in range(shield_range, src))
-			if(M.stat != DEAD && !(M in aegis_mobs) && shield_los(M))
-				register_aegis(M)
+	return
 
 /obj/structure/xen_pylon/nihilanth/Destroy()
 	GLOB.nihilanth_pylons -= src
@@ -573,9 +494,6 @@ GLOBAL_VAR_INIT(nihilanth_barriers, list())
 		qdel(trial_portal)
 	trial_portal = null
 	var/turf/self_turf = get_turf(src)
-	for(var/mob/living/iterating_mob as anything in aegis_mobs.Copy())
-		remove_aegis(iterating_mob)
-	aegis_mobs = null
 	var/mob/living/simple_animal/hostile/blackmesa/xen/nihilanth/boss = nihilanth_boss
 	nihilanth_boss = null
 	var/was_trial = trial_active
