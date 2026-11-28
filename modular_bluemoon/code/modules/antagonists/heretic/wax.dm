@@ -2,6 +2,7 @@
 #define HERETIC_WAX_RELEASE_RANGE 3
 #define HERETIC_WAX_RECOVERY (10 SECONDS)
 #define HERETIC_WAX_HARVEST (6 SECONDS)
+#define HERETIC_WAX_ASCENDED_CAPACITY 10
 #define HERETIC_WAX_SHELL_COST 2
 #define HERETIC_WAX_SHELL_CAPACITY 45
 #define HERETIC_WAX_HEAL_LIMIT 25
@@ -130,7 +131,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	combat_resource_max = 5
 	combat_resource_name = "Воск"
 	resource_rules = list(
-		"Запас 3 из 5; пока воска меньше 2, единица возвращается каждые 10 секунд.",
+		"Запас 3 из 5, после вознесения до 10; пока воска меньше 2, единица возвращается каждые 10 секунд.",
 		"Единицу даёт попадание по живому разумному врагу клинком, хваткой, волной, оттиском, процессией или взрывом метки, не чаще раза в 6 секунд.",
 		"Животные и союзники воск не дают; новое дело пути даёт единицу.",
 		"Волна, оттиск и отливка свечи стоят 1, оболочка и процессия - 2.",
@@ -367,7 +368,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 /datum/eldritch_knowledge/base_wax/proc/update_temper(ignore_temper = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(wax_body)
 	var/datum/eldritch_knowledge/wax_temper/temper = heretic?.get_knowledge(/datum/eldritch_knowledge/wax_temper)
-	combat_resource_max = ascension_active ? 8 : !ignore_temper && !QDELETED(temper) ? temper.passive_values[temper.passive_level] : initial(combat_resource_max)
+	combat_resource_max = ascension_active ? HERETIC_WAX_ASCENDED_CAPACITY : !ignore_temper && !QDELETED(temper) ? temper.passive_values[temper.passive_level] : initial(combat_resource_max)
 	combat_resource = min(combat_resource, combat_resource_max)
 	notify_resource_changed()
 
@@ -2210,10 +2211,10 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/final_eldritch/wax_final
 	name = "Последний плакальщик"
-	summary = "Стойкость вознесения, запас воска 8, Бессмертная процессия, а свечи держат вашу жизнь."
+	summary = "Стойкость вознесения, запас воска 10, Бессмертная процессия, а свечи держат вашу жизнь."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; обряд длится 30 секунд.",
-		"Запас вмещает 8 и возвращается по единице каждые 4 секунды; оглушение и стамкрит не глушат приёмы пути.",
+		"Запас вмещает 10 - больше любого фитиля - и растёт по единице за 4 секунды; оглушение и стамкрит не глушат приёмы пути.",
 		"Бессмертная процессия бесплатна: 5 свечей по 18 ушибов и 15 выносливости в 2 клетках, перезарядка 45 секунд.",
 		"Раз в 5 минут в крите или при смерти вы встаёте у ближайшей из 3 последних бумажных свечей с половиной здоровья.",
 		"Свеча держит жизнь, только если стоит на полу или столе внутри станции на вашем уровне; тело должно лежать на полу.",
@@ -2538,6 +2539,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 #undef HERETIC_WAX_RELEASE_RANGE
 #undef HERETIC_WAX_RECOVERY
 #undef HERETIC_WAX_HARVEST
+#undef HERETIC_WAX_ASCENDED_CAPACITY
 #undef HERETIC_WAX_SHELL_COST
 #undef HERETIC_WAX_SHELL_CAPACITY
 #undef HERETIC_WAX_HEAL_LIMIT

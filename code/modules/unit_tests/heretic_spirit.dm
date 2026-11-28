@@ -636,7 +636,9 @@
 	final_knowledge.finished = TRUE
 	heretic.ascended = TRUE
 	final_knowledge.on_body_gain(user)
-	TEST_ASSERT_EQUAL(spirit.combat_resource_max, 8, "Вознесение расширяет кошель.")
+	var/datum/eldritch_knowledge/spirit_relic/purse = allocate(/datum/eldritch_knowledge/spirit_relic)
+	TEST_ASSERT(spirit.combat_resource_max > purse.passive_values[length(purse.passive_values)], "Вознесение поднимает кошель выше лучшего улучшения: [spirit.combat_resource_max].")
+	TEST_ASSERT(findtext(jointext(final_knowledge.details, " "), "[spirit.combat_resource_max] оболов в кошеле"), "Кодекс вознесения называет кошель.")
 	spirit.combat_resource = 3
 	COOLDOWN_RESET(spirit, spirit_recovery)
 	spirit.on_life(user)

@@ -597,7 +597,9 @@
 	final_knowledge.finished = TRUE
 	heretic.ascended = TRUE
 	final_knowledge.on_body_gain(user)
-	TEST_ASSERT_EQUAL(wax.combat_resource_max, 8, "Вознесение расширяет вместимость.")
+	var/datum/eldritch_knowledge/wax_temper/temper = allocate(/datum/eldritch_knowledge/wax_temper)
+	TEST_ASSERT(wax.combat_resource_max > temper.passive_values[length(temper.passive_values)], "Вознесение поднимает запас выше лучшего фитиля: [wax.combat_resource_max].")
+	TEST_ASSERT(findtext(final_knowledge.summary, "запас воска [wax.combat_resource_max]"), "Кодекс вознесения называет запас: [final_knowledge.summary]")
 	wax.combat_resource = 2
 	COOLDOWN_RESET(wax, wax_recovery)
 	wax.on_life(user)

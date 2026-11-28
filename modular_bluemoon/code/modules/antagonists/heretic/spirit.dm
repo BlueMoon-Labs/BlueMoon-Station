@@ -5,6 +5,7 @@
 #define HERETIC_SPIRIT_REAP_AFTERGLOW (4 SECONDS)
 #define HERETIC_SPIRIT_RECOVERY (10 SECONDS)
 #define HERETIC_SPIRIT_HARVEST (6 SECONDS)
+#define HERETIC_SPIRIT_ASCENDED_OBOLS 10
 #define HERETIC_SPIRIT_STEP_RANGE 3
 #define HERETIC_SPIRIT_DRAIN_PER_TICK 2.5
 #define HERETIC_SPIRIT_STAMINA_RESTORE 15
@@ -170,7 +171,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"Удар крюком по врагу, чью душу вы отделили, даёт обол раз в 6 секунд; взрыв Метки Духа даёт ещё один.",
 		"Собрав рукой отделённую душу разумного врага, вы получаете обол и 15 выносливости, не чаще раза в 6 секунд.",
 		"Новый шаг дела даёт обол.",
-		"Кошель утонувших из знания Фонаря поднимает вместимость до 6, улучшения - до 8, и платит обол за истощённую до дна связь.",
+		"Кошель утонувших из знания Фонаря поднимает вместимость до 6, улучшения - до 8, вознесение - до 10; истощённая до дна связь платит обол.",
 		"Разлучение, Переправа и отделение души кнопкой «Притянуть душу» стоят 1 обол, Заупокойный звон - 2.",
 		"Одновременно держатся 3 души; смерть и смена тела гасят их и обнуляют запас.",
 	)
@@ -385,7 +386,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 /datum/eldritch_knowledge/base_spirit/proc/update_capacity(ignore_purse = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(spirit_body)
 	var/datum/eldritch_knowledge/spirit_relic/purse = heretic?.get_knowledge(/datum/eldritch_knowledge/spirit_relic)
-	combat_resource_max = ascension_active ? 8 : !ignore_purse && !QDELETED(purse) ? purse.passive_values[purse.passive_level] : initial(combat_resource_max)
+	combat_resource_max = ascension_active ? HERETIC_SPIRIT_ASCENDED_OBOLS : !ignore_purse && !QDELETED(purse) ? purse.passive_values[purse.passive_level] : initial(combat_resource_max)
 	combat_resource = min(combat_resource, combat_resource_max)
 	notify_resource_changed()
 
@@ -2324,7 +2325,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	summary = "Люди и столы вас не держат, у руны встаёт Причал мёртвых, открывается Последний рейс."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; обряд длится 30 секунд.",
-		"Общая стойкость вознесения, проход сквозь людей и столы, 8 оболов в кошеле и до 6 душ одновременно.",
+		"Общая стойкость вознесения, проход сквозь людей и столы, 10 оболов в кошеле и до 6 душ одновременно.",
 		"У руны встаёт Причал: станция узнаёт, где он, а мёртвые могут проявиться среди живых.",
 		"Пока Причал горит: обол каждые 4 секунды, смерть экипажа в 7 клетках даёт 2 обола и лечит 20 урона.",
 		"До 4 призраков, умерших больше 2 минут назад, служат вам шёпотом; у берега призраки помогают ломать Причал.",
@@ -3521,6 +3522,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 #undef HERETIC_SPIRIT_REAP_AFTERGLOW
 #undef HERETIC_SPIRIT_RECOVERY
 #undef HERETIC_SPIRIT_HARVEST
+#undef HERETIC_SPIRIT_ASCENDED_OBOLS
 #undef HERETIC_SPIRIT_STEP_RANGE
 #undef HERETIC_SPIRIT_DRAIN_PER_TICK
 #undef HERETIC_SPIRIT_STAMINA_RESTORE
