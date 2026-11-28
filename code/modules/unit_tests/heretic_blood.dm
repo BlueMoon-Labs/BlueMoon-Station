@@ -283,7 +283,7 @@
 	user.adjustBruteLoss(5)
 	TEST_ASSERT_EQUAL(blood.combat_resource, 16, "Внешний урон не увеличивает долг.")
 
-/// Метка Крови: при занятой связи Хватка по новому врагу даёт вторую связь на 15 секунд; клинок копит на ней долг, но срок не продлевает и метку не взрывает; одна метка за раз.
+/// Метка Крови: при занятой связи Хватка по новому врагу даёт вторую связь на 15 секунд; клинок копит на ней долг, но срок не продлевает и метку не взрывает; срабатывает она взысканием; одна метка за раз.
 /datum/unit_test/heretic_blood_mark_link/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	heretic.selected_path = PATH_BLOOD
@@ -323,7 +323,9 @@
 	var/brute_before = second.getBruteLoss()
 	TEST_ASSERT(blood.release(user, second), "С Метки можно взыскать.")
 	mark_seal.collection_ready_at = world.time
+	TEST_ASSERT_NULL(locate(/obj/effect/temp_visual/heretic_blood/reckoning) in get_turf(second), "До взыскания метка не вспыхивает.")
 	TEST_ASSERT(mark_seal.detonate() && QDELETED(mark_seal), "Взыскание закрывает Метку.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_blood/reckoning) in get_turf(second), "Взыскание Метки - её срабатывание: на помеченном вспыхивает рисунок метки.")
 	TEST_ASSERT(abs(second.getBruteLoss() - brute_before - 32) < 0.1, "Метка бьёт как обычная связь.")
 	TEST_ASSERT_NULL(blood.mark_seal, "Место Метки освободилось.")
 	TEST_ASSERT_NULL(second.has_status_effect(/datum/status_effect/eldritch/blood), "Метка сошла с тела.")
