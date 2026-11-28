@@ -1787,3 +1787,13 @@
 	qdel(zone)
 	var/obj/structure/heretic_dusk_black_sun/orphan = new(run_loc_floor_bottom_left)
 	TEST_ASSERT(QDELETED(orphan), "Солнце без вознесения не встаёт.")
+
+/// Клик Шагом в тень по себе ведёт к выбору лампы, а не упирается в общий запрет каста на себя.
+/datum/unit_test/heretic_dusk_step_self_click/Run()
+	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk(1, 2)
+	var/mob/living/carbon/human/user = dusk.dusk_body
+	var/datum/eldritch_knowledge/spell/step_knowledge = dusk_learn(dusk, /datum/eldritch_knowledge/spell/dusk_step)
+	dusk.set_form(HERETIC_DUSK_FORM_WING)
+	var/obj/effect/proc_holder/spell/pointed/step = step_knowledge.granted_spell
+	TEST_ASSERT(!step.intercept_check(user, user, TRUE), "Без заговорённых ламп на этаже уйти некуда.")
+	TEST_ASSERT(findtext(step.heretic_failure_reason, "ламп"), "Клик по себе доходит до ламп: [step.heretic_failure_reason]")

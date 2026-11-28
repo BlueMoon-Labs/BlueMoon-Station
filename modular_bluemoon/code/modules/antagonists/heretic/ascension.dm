@@ -244,13 +244,23 @@
 	heretic.announce_threat()
 	if(world.time < heretic.ascension_ready_at)
 		return FALSE
-	COOLDOWN_START(src, ascension_warning, HERETIC_ASCENSION_WARNING_COOLDOWN)
+	// Пауза между попытками бережёт станцию от повторных объявлений; учебному обряду объявлять некому.
+	if(!heretic.simulated)
+		COOLDOWN_START(src, ascension_warning, HERETIC_ASCENSION_WARNING_COOLDOWN)
 	GLOB.heretic_sky.begin(src, get_turf(rune), ritual_time * user.cached_multiplicative_actions_slowdown)
 	if(heretic.simulated)
 		to_chat(user, span_notice("Учебный обряд вознесения начался. Удерживайте позицию до его завершения."))
 		return TRUE
 	priority_announce("В секторе «[get_area(rune)]» начался обряд пути [path.name]. До разрыва завесы — [DisplayTimeText(ritual_time * user.cached_multiplicative_actions_slowdown)]. Обряд можно прервать: не дайте заклинателю закончить или унесите тела с руны.", "Разрыв завесы — начало обряда", 'sound/misc/notice1.ogg')
 	return TRUE
+
+/// Почему обряд вознесения сейчас не начать: предупреждение станции или пауза после прошлой попытки, с остатком ожидания.
+/datum/eldritch_knowledge/final_eldritch/proc/ascension_retry_reason(datum/antagonist/heretic/heretic)
+	if(heretic && world.time < heretic.ascension_ready_at)
+		return "Завеса ещё укреплена после предупреждения станции. До начала вознесения: [DisplayTimeText(heretic.ascension_ready_at - world.time)]."
+	if(!COOLDOWN_FINISHED(src, ascension_warning))
+		return "Завеса ещё не успокоилась после прошлой попытки. До новой: [DisplayTimeText(COOLDOWN_TIMELEFT(src, ascension_warning))]."
+	return "Обряд вознесения сейчас не начать."
 
 /datum/eldritch_knowledge/final_eldritch/proc/abort_ascension_ritual(area/ritual_area, ritual_elapsed)
 	GLOB.heretic_sky.abort(src)

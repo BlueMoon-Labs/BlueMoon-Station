@@ -391,10 +391,7 @@
 	var/ascension_announced = istype(ascension_ritual) && ascension_ritual.begin_ascension_ritual(user, src)
 	if(istype(ascension_ritual) && !ascension_announced)
 		release_atoms()
-		if(world.time < heretic.ascension_ready_at)
-			return reject_ritual(user, ritual, "Завеса ещё укреплена после предупреждения станции. До начала вознесения: [DisplayTimeText(heretic.ascension_ready_at - world.time)].")
-		else
-			return reject_ritual(user, ritual, "Завеса ещё не успокоилась. Между попытками начать вознесение должно пройти три минуты.")
+		return reject_ritual(user, ritual, ascension_ritual.ascension_retry_reason(heretic))
 	var/ascension_started_at = world.time
 	if(ascension_announced)
 		show_ascension_body_preview(user)

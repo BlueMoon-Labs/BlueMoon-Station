@@ -408,8 +408,20 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	var/obj/item/heretic_path_relic/echo_fork/lyre = recipe?.new_path_relic_ref?.resolve()
 	lyre?.update_hold_button()
 
+/datum/eldritch_knowledge/base_echo/proc/release_block_reason(mob/living/user)
+	if(!can_use(user))
+		return "Способность недоступна вашему пути или текущему телу."
+	if(combat_resource < 1)
+		return "Нужна единица резонанса, сейчас 0: попадите клинком или волной, коснитесь Хваткой или подождите - пустой запас восстанавливается сам."
+	if(length(attacks) >= HERETIC_ECHO_ATTACK_LIMIT)
+		return "Уже звучат [HERETIC_ECHO_ATTACK_LIMIT] ваших волны: дождитесь, пока одна затихнет."
+	if(!tile_open(get_turf(user)))
+		return "Под вами закрытая клетка: волне не от чего разойтись."
+	return null
+
 /datum/eldritch_knowledge/base_echo/proc/release(mob/living/user)
-	if(!can_use(user) || combat_resource < 1 || length(attacks) >= HERETIC_ECHO_ATTACK_LIMIT || !tile_open(get_turf(user)))
+	echo_failure = release_block_reason(user)
+	if(echo_failure)
 		return FALSE
 	var/list/opening = make_pattern(get_turf(user), HERETIC_ECHO_OPENING_RADIUS, HERETIC_ECHO_WAVE, HERETIC_ECHO_OPENING_DAMAGE, HERETIC_ECHO_OPENING_STAMINA)
 	var/list/repeat = make_pattern(get_turf(user), HERETIC_ECHO_RELEASE_RADIUS, diagonal_echo ? HERETIC_ECHO_DIAGONALS : HERETIC_ECHO_CROSS, HERETIC_ECHO_RELEASE_DAMAGE, HERETIC_ECHO_RELEASE_STAMINA, TRUE)
@@ -634,7 +646,9 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	if(victim.has_status_effect(/datum/status_effect/heretic_echo_lullaby))
 		return "Цель уже засыпает."
 	if(!rung_by_me(victim))
-		return "Колыбельная берёт только цель с вашим Остаточным звоном: коснитесь её Хваткой, заденьте волной или назовите цель охоты по имени через прослушку."
+		if(heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_voice))
+			return "Колыбельная берёт только цель с вашим Остаточным звоном: коснитесь её Хваткой, заденьте волной или назовите цель охоты по имени Чужим голосом из прослушки рядом с ней."
+		return "Колыбельная берёт только цель с вашим Остаточным звоном: коснитесь её Хваткой или заденьте волной."
 	if(combat_resource < HERETIC_ECHO_LULLABY_COST)
 		return "Нужно [HERETIC_ECHO_LULLABY_COST] резонанса."
 	return null
@@ -2356,11 +2370,19 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	charge_max = 12 SECONDS
 	action_icon_state = "echo_release"
 
+/obj/effect/proc_holder/spell/self/heretic_echo/release/can_cast(mob/user, skipcharge, silent)
+	if(!..())
+		return FALSE
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/reason = echo?.release_block_reason(user)
+	return heretic_check(user, !reason, silent, reason)
+
 /obj/effect/proc_holder/spell/self/heretic_echo/release/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
 	if(!echo?.release(user))
-		heretic_revert_cast(user)
+		heretic_revert_cast(user, echo?.echo_failure)
 
 /obj/effect/proc_holder/spell/self/heretic_echo/listen
 	name = "Прислушаться"

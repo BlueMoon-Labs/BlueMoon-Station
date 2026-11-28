@@ -741,7 +741,7 @@
 	finale.on_body_gain(user)
 	return list("heretic" = heretic, "user" = user, "hammer" = hammer_test_knowledge(heretic), "finale" = finale)
 
-/// Последний удар перековывает Молот в Великий и роняет Раскалённые наковальни: горячую не разбить и касание обжигает, струи или ведро воды остужают, остывшую разбивают; пока стоит хоть одна, вознёсшийся лечится, последняя разбитая гасит силу.
+/// Последняя ковка перековывает Молот в Великий и роняет Раскалённые наковальни: горячую не разбить и касание обжигает, струи или ведро воды остужают, остывшую разбивают; пока стоит хоть одна, вознёсшийся лечится, последняя разбитая гасит силу.
 /datum/unit_test/heretic_hammer_ascension/Run()
 	var/list/fixture = hammer_test_ascended()
 	var/mob/living/carbon/human/user = fixture["user"]
@@ -1146,7 +1146,7 @@
 	allocate(/obj/machinery/door/firedoor, heretic_lead_test_spot(0, 1))
 	TEST_ASSERT(!finale.anvil_spot_valid(heretic_lead_test_spot(1, 1), TRUE, list()), "У двери наковальня не встаёт.")
 
-/// Обряд Последнего удара на станции: Великий Молот остаётся в руке, Раскалённые наковальни падают в общие отсеки и не вплотную друг к другу.
+/// Обряд Последней ковки на станции: Великий Молот остаётся в руке, Раскалённые наковальни падают в общие отсеки и не вплотную друг к другу.
 /datum/unit_test/heretic_hammer_ascension_ritual/Run()
 	allocate(/datum/heretic_test_station_level, run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
@@ -1163,7 +1163,7 @@
 		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, get_turf(user))
 		body.last_mind = allocate_mind()
 		body.stat = DEAD
-	TEST_ASSERT(rune.do_ritual(user, finale), "Обряд Последнего удара завершается вознесением.")
+	TEST_ASSERT(rune.do_ritual(user, finale), "Обряд Последней ковки завершается вознесением.")
 	var/obj/item/melee/sickly_blade/hammer/held = locate() in user.held_items
 	TEST_ASSERT(held?.great, "Обряд перековывает Молот в руке в Великий.")
 	TEST_ASSERT(finale.anvils_raised && length(finale.hot_anvils), "Обряд роняет Раскалённые наковальни.")
@@ -1312,3 +1312,46 @@
 	TEST_ASSERT(open.getBruteLoss() >= HERETIC_HAMMER_SHOCKWAVE_DAMAGE, "Ударная волна бьёт открытого соседа.")
 	TEST_ASSERT(!behind_door.getBruteLoss(), "Ударная волна не проходит сквозь закрытый винтдор.")
 	TEST_ASSERT(!behind_walls.getBruteLoss(), "Ударная волна не проходит между двумя стенами.")
+
+/// Нажатие способности Молота само берёт Молот в обе руки, если вторая рука свободна; проверка кнопки без нажатия хват не меняет, занятая рука - отказ с причиной.
+/datum/unit_test/heretic_hammer_auto_wield/Run()
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic(list(/datum/eldritch_knowledge/spell/hammer_quake))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/quake_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_quake)
+	var/obj/effect/proc_holder/spell/quake_spell = quake_k.granted_spell
+	var/obj/item/melee/sickly_blade/hammer/hammer = hammer_test_hammer(user, FALSE)
+	hammer_k.combat_resource = HERETIC_HAMMER_QUAKE_COST
+	TEST_ASSERT(!quake_spell.can_cast(user, FALSE, TRUE), "Проверка кнопки без нажатия не проходит с Молотом в одной руке.")
+	TEST_ASSERT(!ISWIELDED(hammer), "Проверка кнопки хват не меняет.")
+	TEST_ASSERT(quake_spell.can_cast(user, FALSE), "Нажатие берёт Молот в обе руки: [quake_spell.heretic_failure_reason]")
+	TEST_ASSERT(ISWIELDED(hammer), "Молот в двух руках после нажатия.")
+	hammer.attack_self(user)
+	TEST_ASSERT(!ISWIELDED(hammer), "Молот снова в одной руке.")
+	var/obj/item/screwdriver/busy = allocate(/obj/item/screwdriver)
+	user.put_in_inactive_hand(busy)
+	TEST_ASSERT(!quake_spell.can_cast(user, FALSE), "Со занятой второй рукой Молот в обе руки не взять.")
+	TEST_ASSERT(findtext(quake_spell.heretic_failure_reason, "вторая рука"), "Отказ называет занятую руку: [quake_spell.heretic_failure_reason]")
+	TEST_ASSERT(!ISWIELDED(hammer), "Хват не изменился.")
+
+/// Вознесение пути не носит имя способности другого пути: в логах и кодексе их не спутать.
+/datum/unit_test/heretic_final_names_unique/Run()
+	var/list/spell_routes = list()
+	for(var/datum/eldritch_knowledge/knowledge_type as anything in subtypesof(/datum/eldritch_knowledge))
+		var/route = initial(knowledge_type.route)
+		var/list/spell_paths = list(initial(knowledge_type.combat_resource_action))
+		if(ispath(knowledge_type, /datum/eldritch_knowledge/spell))
+			var/datum/eldritch_knowledge/spell/spell_knowledge = knowledge_type
+			spell_paths += initial(spell_knowledge.spell_to_add)
+		for(var/spell_path in spell_paths)
+			if(!ispath(spell_path, /obj/effect/proc_holder/spell) || !route)
+				continue
+			var/obj/effect/proc_holder/spell/spell_type = spell_path
+			var/spell_name = initial(spell_type.name)
+			if(!spell_routes[spell_name])
+				spell_routes[spell_name] = list()
+			spell_routes[spell_name] |= route
+	for(var/datum/eldritch_knowledge/final_eldritch/final_type as anything in subtypesof(/datum/eldritch_knowledge/final_eldritch))
+		var/final_name = initial(final_type.name)
+		for(var/route in spell_routes[final_name])
+			TEST_ASSERT(route == initial(final_type.route), "Вознесение «[final_name]» ([final_type]) совпадает по имени со способностью пути [route].")

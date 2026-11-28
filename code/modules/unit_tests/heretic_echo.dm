@@ -2144,3 +2144,35 @@
 		stacks[text2num(level)] = saved_stacks[level]
 	saved_stacks = null
 	return ..()
+
+/// Последний удар без резонанса не нажимается и называет причину, а не пересказывает всё описание.
+/datum/unit_test/heretic_echo_release_reason/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_ECHO
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/obj/effect/proc_holder/spell/release = echo.combat_power
+	TEST_ASSERT(istype(release, /obj/effect/proc_holder/spell/self/heretic_echo/release), "Кнопка резонанса - Последний удар.")
+	echo.combat_resource = 0
+	TEST_ASSERT(!release.can_cast(user, FALSE, TRUE), "Без резонанса Последний удар не нажимается.")
+	TEST_ASSERT(findtext(release.heretic_failure_reason, "резонанс") && !findtext(release.heretic_failure_reason, "Условия способности"), "Отказ называет резонанс: [release.heretic_failure_reason]")
+	echo.combat_resource = 1
+	TEST_ASSERT(release.can_cast(user, FALSE, TRUE), "С единицей резонанса Последний удар доступен: [release.heretic_failure_reason]")
+
+/// Отказ Колыбельной без звона советует зов по имени только тому, кто знает Чужой голос, и называет его.
+/datum/unit_test/heretic_echo_lullaby_hint/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_ECHO
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_echo)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_lullaby)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/turf/origin = get_turf(user)
+	var/mob/living/carbon/human/prey = allocate_hunt_victim(heretic, locate(origin.x + 4, origin.y + 1, origin.z))
+	echo.combat_resource = 2
+	var/reason = echo.lullaby_block_reason(user, prey)
+	TEST_ASSERT(findtext(reason, "Остаточным звоном") && !findtext(reason, "по имени"), "Без Чужого голоса зов по имени не советуется: [reason]")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_voice)
+	reason = echo.lullaby_block_reason(user, prey)
+	TEST_ASSERT(findtext(reason, "Чужим голосом"), "С Чужим голосом отказ называет зов по имени через него: [reason]")

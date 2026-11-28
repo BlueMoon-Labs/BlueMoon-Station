@@ -1028,21 +1028,34 @@
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "smoke"
 
+/// Горящие враги в 4 клетках, из которых можно вытянуть жар, не больше четырёх.
+/obj/effect/proc_holder/spell/targeted/fiery_rebirth/proc/drainable_victims(mob/user, notify = TRUE)
+	. = list()
+	for(var/mob/living/victim in view(4, user))
+		if(!victim.on_fire || victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+			continue
+		if(!heretic_can_affect(user, victim, chargecost = 0, notify = notify))
+			continue
+		. += victim
+		if(length(.) >= 4)
+			return
+
+/// Без огня шёпот заклинания не звучит впустую.
+/obj/effect/proc_holder/spell/targeted/fiery_rebirth/can_cast(mob/user, skipcharge, silent)
+	if(!..())
+		return FALSE
+	var/mob/living/living_user = user
+	return heretic_check(user, living_user.on_fire || length(drainable_victims(user, notify = FALSE)), silent, "Рядом нет доступного пламени, из которого можно вытянуть жар.")
+
 /obj/effect/proc_holder/spell/targeted/fiery_rebirth/cast(list/targets, mob/user)
 	var/mob/living/living_user = user
 	var/was_on_fire = living_user.on_fire
 	living_user.ExtinguishMob()
 	var/victims_drained = 0
-	for(var/mob/living/victim in view(4, user))
-		if(!victim.on_fire || victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
-			continue
-		if(!heretic_can_affect(user, victim, chargecost = 0))
-			continue
+	for(var/mob/living/victim as anything in drainable_victims(user))
 		victim.adjustFireLoss(15)
 		heretic_ash_drain(victim, living_user)
 		victims_drained++
-		if(victims_drained >= 4)
-			break
 	if(!was_on_fire && !victims_drained)
 		heretic_revert_cast(user, "Рядом нет доступного пламени, из которого можно вытянуть жар.")
 		return

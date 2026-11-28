@@ -670,6 +670,7 @@
 	charge_max = HERETIC_DUSK_STEP_GAP
 	range = HERETIC_DUSK_STEP_SHADOW_RANGE
 	aim_assist_radius = 1
+	self_castable = TRUE
 	usable_while_grabbed = TRUE
 	required_form = HERETIC_DUSK_FORM_WING
 	action_icon_state = "dusk_step"

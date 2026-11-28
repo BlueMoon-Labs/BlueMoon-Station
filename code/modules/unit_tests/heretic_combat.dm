@@ -1367,3 +1367,22 @@
 /datum/heretic_feast_probe/Destroy()
 	worm = null
 	return ..()
+
+/// Без огня Возрождение не нажимается: шёпот заклинания не звучит впустую; горящий враг рядом открывает его.
+/datum/unit_test/heretic_ash_rebirth_silent_without_fire/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/flame_birth)
+	var/datum/eldritch_knowledge/spell/flame_birth/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/flame_birth)
+	var/obj/effect/proc_holder/spell/targeted/fiery_rebirth/rebirth = knowledge.granted_spell
+	TEST_ASSERT_NOTNULL(rebirth, "Знание даёт Возрождение.")
+	TEST_ASSERT(!rebirth.can_cast(user, FALSE, TRUE), "Без огня Возрождение не начинается.")
+	TEST_ASSERT(findtext(rebirth.heretic_failure_reason, "пламени"), "Отказ называет огонь: [rebirth.heretic_failure_reason]")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	var/datum/component/anti_magic/protection = victim.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	victim.adjust_fire_stacks(2)
+	victim.IgniteMob()
+	TEST_ASSERT(!rebirth.can_cast(user, FALSE, TRUE), "Горящий враг под защитой от магии жара не даёт.")
+	TEST_ASSERT_EQUAL(protection.charges, 5, "Проверка кнопки не тратит защиту цели.")
+	qdel(protection)
+	TEST_ASSERT(rebirth.can_cast(user, FALSE, TRUE), "Горящий враг рядом открывает Возрождение: [rebirth.heretic_failure_reason]")

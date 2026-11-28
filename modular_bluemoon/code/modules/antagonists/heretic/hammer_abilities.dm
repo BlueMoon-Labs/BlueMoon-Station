@@ -23,6 +23,8 @@
 /obj/effect/proc_holder/spell/self/heretic_hammer/swing/can_cast(mob/user, skipcharge, silent)
 	if(!..())
 		return FALSE
+	if(!silent)
+		heretic_hammer_auto_wield(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	var/reason = hammer.swing_block_reason(user)
 	return heretic_check(user, !reason, silent, reason)
@@ -42,6 +44,8 @@
 /obj/effect/proc_holder/spell/self/heretic_hammer/quake/can_cast(mob/user, skipcharge, silent)
 	if(!..())
 		return FALSE
+	if(!silent)
+		heretic_hammer_auto_wield(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	var/reason = hammer.wielded_cost_reason(user, HERETIC_HAMMER_QUAKE_COST, "Сотрясение")
 	return heretic_check(user, !reason, silent, reason)
@@ -120,6 +124,8 @@
 	action_icon_state = "hammer_fissure"
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/fissure/can_target(atom/target, mob/user, silent)
+	if(!silent)
+		heretic_hammer_auto_wield(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	var/reason = hammer ? hammer.wielded_cost_reason(user, HERETIC_HAMMER_FISSURE_COST, "Раскол") : "Способность недоступна вашему пути или текущему телу."
 	if(!reason && !heretic_hammer_aim_dir(user, target))
@@ -138,7 +144,7 @@
 	if(!can_use(user))
 		return "Способность недоступна вашему пути или текущему телу."
 	if(!heretic_hammer_held(user, TRUE))
-		return "[what] - только Молотом изнанки в двух руках: возьмите его и активируйте в руке."
+		return heretic_hammer_wield_reason(user, what)
 	if(combat_resource < cost)
 		return "Нужно [cost] Накала, сейчас [combat_resource]."
 	return null

@@ -467,3 +467,22 @@
 	TEST_ASSERT(!findtext(rune.recipe_failure_reason(finale, user), "уже вознеслись"), "До вознесения руна называет подношения.")
 	heretic.ascended = TRUE
 	TEST_ASSERT(findtext(rune.recipe_failure_reason(finale, user), "уже вознеслись"), "После вознесения руна прямо отказывает во втором.")
+
+/// Учебный обряд вознесения не запирает завесу на три минуты, а станционный повтор называет остаток ожидания.
+/datum/unit_test/heretic_ascension_retry_wait/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.ascension_notice_sent = TRUE
+	var/mob/living/user = heretic.owner.current
+	var/obj/effect/eldritch/rune = allocate(/obj/effect/eldritch/big, run_loc_floor_bottom_left)
+	var/datum/eldritch_knowledge/final_eldritch/blade_final/final_knowledge = allocate(/datum/eldritch_knowledge/final_eldritch/blade_final)
+	heretic.simulated = TRUE
+	TEST_ASSERT(final_knowledge.begin_ascension_ritual(user, rune), "Учебная попытка начинается.")
+	GLOB.heretic_sky.abort(final_knowledge)
+	TEST_ASSERT(COOLDOWN_FINISHED(final_knowledge, ascension_warning), "Учебная попытка не запирает завесу.")
+	TEST_ASSERT(final_knowledge.begin_ascension_ritual(user, rune), "После срыва учебный обряд можно начать сразу.")
+	GLOB.heretic_sky.abort(final_knowledge)
+	heretic.simulated = FALSE
+	COOLDOWN_START(final_knowledge, ascension_warning, 2 MINUTES)
+	var/reason = final_knowledge.ascension_retry_reason(heretic)
+	TEST_ASSERT(findtext(reason, "Завеса") && findtext(reason, "минут"), "Отказ называет остаток ожидания: [reason]")
+	COOLDOWN_RESET(final_knowledge, ascension_warning)

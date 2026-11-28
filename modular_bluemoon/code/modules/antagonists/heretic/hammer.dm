@@ -60,6 +60,28 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 			return hammer
 	return null
 
+/// Нажатие способности в двух руках само берёт Молот в обе руки, если он в руке, а вторая рука свободна.
+/proc/heretic_hammer_auto_wield(mob/living/carbon/user)
+	if(!iscarbon(user) || heretic_hammer_held(user, TRUE))
+		return
+	var/obj/item/melee/sickly_blade/hammer/hammer = heretic_hammer_held(user)
+	if(!hammer)
+		return
+	if(user.get_active_held_item() != hammer)
+		if(user.get_active_held_item())
+			return
+		user.swap_hand()
+	if(user.get_inactive_held_item() || user.get_active_held_item() != hammer)
+		return
+	var/datum/component/two_handed/grip = hammer.GetComponent(/datum/component/two_handed)
+	grip?.wield(user)
+
+/// Отказ способности в двух руках: Молота нет в руках или вторая рука занята.
+/proc/heretic_hammer_wield_reason(mob/living/user, what)
+	if(heretic_hammer_held(user))
+		return "[what] - только Молотом изнанки в двух руках: вторая рука занята, освободите её, и способность сама возьмёт Молот в обе."
+	return "[what] - только Молотом изнанки в двух руках: возьмите Молот в руку."
+
 /datum/heretic_path/hammer
 	id = PATH_HAMMER
 	deed_type = /datum/heretic_deed/hammer
@@ -174,7 +196,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	summary = "Молот в двух руках копит Накал и отбрасывает; Замах готовит Сокрушающий удар; клеймо на стене - дело пути."
 	details = list(
 		"Ящик с инструментами и лист железа дают Молот изнанки; кнопка «Расколоть молот» - побег, как у клинка.",
-		"Молот в руке активируйте, чтобы взять в две руки: 33 урона, пробой брони, отброс на клетку, постройки - втрое.",
+		"В две руки Молот берут активацией в руке, способности - сами: 33 урона, пробой брони, отброс, постройки втрое.",
 		"Одной рукой Молот бьёт на 18 без отброса и вдвое слабее пробивает броню; в двух руках удар на четверть медленнее.",
 		"«Замах»: секунда с поднятым Молотом, затем 4 секунды удар - Сокрушающий: +20 урона и полёт на 3 клетки.",
 		"Сокрушённый, врезавшись в стену, преграду или другого, падает на 1,5 секунды и получает ещё 12 урона.",
@@ -729,7 +751,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	if(!can_use(user))
 		return "Способность недоступна вашему пути или текущему телу."
 	if(!heretic_hammer_held(user, TRUE))
-		return "Замах - только Молотом изнанки в двух руках: возьмите его и активируйте в руке."
+		return heretic_hammer_wield_reason(user, "Замах")
 	if(user.has_status_effect(/datum/status_effect/heretic_hammer_swing))
 		return "Молот уже занесён."
 	return null

@@ -6,7 +6,7 @@
 #define HERETIC_HAMMER_ANVIL_LIGHT_POWER 1.2
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final
-	name = "Последний удар"
+	name = "Последняя ковка"
 	summary = "Великий Молот и 3 Раскалённые наковальни: пока стоят, вы лечитесь, а раз в 90 секунд станцию бьёт Набат."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место обряда.",
@@ -278,7 +278,7 @@
 	return TRUE
 
 /obj/item/melee/sickly_blade/hammer/great
-	name = "great hammer of the last blow"
+	name = "great hammer of the last forging"
 	desc = "Огромный молот, раскалённый добела: по бойку бегут огненные швы, от рукояти пышет жаром горна. Каждый удар им отдаётся гулом в стенах."
 	icon_state = "hammer_great"
 	item_state = "hammer_great"
