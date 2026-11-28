@@ -242,24 +242,32 @@
 		harvest_failure = "Жатва доступна только вознёсшемуся в своём теле."
 		return 0
 	var/list/reaped = list()
-	for(var/mob/living/carbon/human/victim in heretic_field_view(HERETIC_PLAGUE_HARVEST_RANGE, user))
+	var/list/candidates = list()
+	var/clogged = 0
+	for(var/turf/spot in heretic_field_view(HERETIC_PLAGUE_HARVEST_RANGE, user))
+		candidates += heretic_plague_breathers_on(spot)
+		for(var/obj/vehicle/sealed/mecha/mech in spot)
+			if(heretic_plague_clog_mech(mech, user, HERETIC_PLAGUE_HARVEST_CLOG_TIME))
+				clogged++
+	for(var/mob/living/carbon/human/victim as anything in candidates)
 		var/datum/disease/heretic_plague/sick = plague.strain_of(victim)
 		if(!sick || sick.stage < HERETIC_PLAGUE_HARVEST_STAGE || victim.stat == DEAD || !heretic_can_affect(user, victim, chargecost = 0, notify = FALSE))
 			continue
 		reaped[victim] = sick.stage
-	if(!length(reaped))
-		harvest_failure = "Рядом нет носителей стадии [HERETIC_PLAGUE_HARVEST_STAGE] и выше."
+	if(!length(reaped) && !clogged)
+		harvest_failure = "Рядом нет носителей стадии [HERETIC_PLAGUE_HARVEST_STAGE] и выше, и мехов тоже."
 		return 0
 	for(var/mob/living/carbon/human/victim as anything in reaped)
 		victim.apply_damage(HERETIC_PLAGUE_HARVEST_DAMAGE * reaped[victim], BRUTE, BODY_ZONE_CHEST)
-		victim.Beam(user, icon_state = "harvest", icon = HERETIC_PLAGUE_FX_ICON, time = HERETIC_PLAGUE_HARVEST_BEAM_TIME, maxdistance = HERETIC_PLAGUE_HARVEST_RANGE + 1)
+		var/atom/beam_from = isturf(victim.loc) ? victim : victim.loc
+		beam_from.Beam(user, icon_state = "harvest", icon = HERETIC_PLAGUE_FX_ICON, time = HERETIC_PLAGUE_HARVEST_BEAM_TIME, maxdistance = HERETIC_PLAGUE_HARVEST_RANGE + 1)
 		victim.visible_message(span_danger("Бубоны [victim] разом лопаются, и из ран вырывается рой мух!"), span_userdanger("Все бубоны разом рвутся изнутри: мор собирает урожай!"))
 		log_combat(user, victim, "собирает Жатвой Мора", addition = "стадия [reaped[victim]]")
 	heretic_heal_pool(user, min(length(reaped) * HERETIC_PLAGUE_HARVEST_HEAL, HERETIC_PLAGUE_HARVEST_HEAL_CAP))
 	heretic_plague_sound(user, "harvest", 70, FALSE, 4)
 	GLOB.heretic_sky.event(src)
-	to_chat(user, span_notice("Жатва собрана: носителей [length(reaped)]."))
-	return length(reaped)
+	to_chat(user, span_notice("Жатва собрана: носителей [length(reaped)][clogged ? ", мехов с забитыми фильтрами [clogged]" : ""]."))
+	return length(reaped) + clogged
 
 /obj/effect/proc_holder/spell/self/heretic_plague/harvest/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -350,12 +358,17 @@
 		return 0
 	plague.ensure_strain()
 	. = 0
+	var/list/victims = list()
 	for(var/turf/open/spot in range(radius, center))
-		if(disease_air_spread_walk(center, spot))
-			new /obj/effect/temp_visual/heretic_plague/growth_cloud(spot)
+		if(!disease_air_spread_walk(center, spot))
+			continue
+		new /obj/effect/temp_visual/heretic_plague/growth_cloud(spot)
+		victims += heretic_plague_breathers_on(spot)
+		for(var/obj/vehicle/sealed/mecha/mech in spot)
+			heretic_plague_clog_mech(mech, plague.plague_body)
 	heretic_plague_sound(src, "growth_pulse", 50, TRUE, 3)
-	for(var/mob/living/carbon/human/victim in range(radius, center))
-		if(victim.stat == DEAD || !heretic_plague_breathes_open(victim) || !disease_air_spread_walk(center, get_turf(victim)))
+	for(var/mob/living/carbon/human/victim as anything in victims)
+		if(victim.stat == DEAD || !heretic_plague_breathes_open(victim))
 			continue
 		var/datum/disease/heretic_plague/sick = plague.strain_of(victim)
 		if(sick)
@@ -451,7 +464,7 @@
 	. = ..()
 	if(withered)
 		return
-	. += span_warning("Раз в [HERETIC_PLAGUE_GROWTH_PULSE / (1 SECONDS)] секунд нарост выбрасывает облако заразы на [HERETIC_PLAGUE_GROWTH_RADIUS] клетки, а удар вплотную выдавливает облако на [HERETIC_PLAGUE_GROWTH_SPURT_RADIUS] клетку: подходите в противогазе или стерильной маске, с включённым баллоном или в биокапюшоне.")
+	. += span_warning("Раз в [HERETIC_PLAGUE_GROWTH_PULSE / (1 SECONDS)] секунд нарост выбрасывает облако заразы на [HERETIC_PLAGUE_GROWTH_RADIUS] клетки, а удар вплотную выдавливает облако на [HERETIC_PLAGUE_GROWTH_SPURT_RADIUS] клетку: подходите в противогазе или стерильной маске, с включённым баллоном или в биокапюшоне. Мехам облако забивает фильтры, а пилота в открытой кабине или без воздуха меха берёт, как пешего.")
 	. += span_notice("Огонь и сварка жгут его вдвое сильнее, лазер - как обычно, удары и пули - вдвое слабее. Космоочиститель и стерилизин копятся на нём: каждые [HERETIC_PLAGUE_GROWTH_SPLASH] единиц снимают [HERETIC_PLAGUE_GROWTH_SPLASH_DAMAGE]. Прочность: [round(obj_integrity / max_integrity * 100)]%.")
 
 #undef HERETIC_PLAGUE_GROWTH_ATTEMPTS

@@ -385,6 +385,32 @@
 	TEST_ASSERT_EQUAL(finale.harvest(user), 1, "С вознесением Жатва берёт только живого носителя в поле зрения.")
 	LAZYREMOVE(servant_body.mind.antag_datums, servant)
 
+/// Жатва забивает фильтры мехам в поле зрения и берёт пилота кабины без воздуха меха, как пешего.
+/datum/unit_test/heretic_plague_harvest_mech/Run()
+	var/list/fixture = plague_test_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/base_plague/plague = fixture["plague"]
+	var/datum/eldritch_knowledge/final_eldritch/plague_final/finale = fixture["finale"]
+	var/mob/living/carbon/human/open_pilot = plague_test_no_wounds(heretic_lead_test_crew(heretic_lead_test_spot(3, 2)))
+	var/mob/living/carbon/human/sealed_pilot = plague_test_no_wounds(heretic_lead_test_crew(heretic_lead_test_spot(3, 4)))
+	for(var/mob/living/carbon/human/pilot as anything in list(open_pilot, sealed_pilot))
+		var/datum/disease/heretic_plague/sick = plague.infect_host(pilot, HERETIC_PLAGUE_HARVEST_STAGE)
+		sick.carrier = TRUE
+	var/obj/vehicle/sealed/mecha/open_mech = plague_test_mech(heretic_lead_test_spot(3, 2), open_pilot)
+	var/obj/vehicle/sealed/mecha/sealed_mech = plague_test_mech(heretic_lead_test_spot(3, 4), sealed_pilot)
+	open_mech.use_internal_tank = FALSE
+	sealed_mech.use_internal_tank = TRUE
+	var/list/before = list(open_pilot.getBruteLoss(), sealed_pilot.getBruteLoss())
+	TEST_ASSERT_EQUAL(finale.harvest(user), 3, "Жатва берёт пилота открытой кабины и забивает фильтры обоим мехам: [finale.harvest_failure].")
+	TEST_ASSERT_EQUAL(round(open_pilot.getBruteLoss() - before[1], 0.1), HERETIC_PLAGUE_HARVEST_DAMAGE * HERETIC_PLAGUE_HARVEST_STAGE, "Пилот кабины без воздуха меха ранен Жатвой, как пеший.")
+	TEST_ASSERT_EQUAL(sealed_pilot.getBruteLoss(), before[2], "Кабина на воздухе меха бережёт пилота от Жатвы.")
+	var/datum/component/heretic_plague_clog/clog = sealed_mech.GetComponent(/datum/component/heretic_plague_clog)
+	TEST_ASSERT(clog && abs(clog.clogged_until - world.time - HERETIC_PLAGUE_HARVEST_CLOG_TIME) <= world.tick_lag, "Рой Жатвы забивает фильтры на [HERETIC_PLAGUE_HARVEST_CLOG_TIME / (1 SECONDS)] секунд.")
+	TEST_ASSERT_NOTNULL(open_mech.GetComponent(/datum/component/heretic_plague_clog), "Фильтры забиты и у открытого меха.")
+	for(var/mob/living/carbon/human/pilot as anything in list(open_pilot, sealed_pilot))
+		plague.strain_of(pilot).cure(FALSE)
+	TEST_ASSERT_EQUAL(finale.harvest(user), 2, "Без носителей Жатва всё равно забивает фильтры мехам: [finale.harvest_failure].")
+
 /// Сестринский случай Молота: Раскалённые наковальни лечат и протез вознёсшегося.
 /datum/unit_test/heretic_hammer_anvil_heals_robotic/Run()
 	var/list/fixture = hammer_test_ascended()

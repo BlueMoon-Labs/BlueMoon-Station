@@ -175,6 +175,9 @@
 #define HERETIC_PLAGUE_MIASMA_RAISE_CHANCE 20
 #define HERETIC_PLAGUE_MIASMA_HEAL 3
 #define HERETIC_PLAGUE_MIASMA_COOLDOWN (40 SECONDS)
+/// Мех в облаке Мора: ход и перезарядка оборудования во столько раз дольше, пока он в облаке и ещё LINGER после.
+#define HERETIC_PLAGUE_MECH_CLOG_MULT 2
+#define HERETIC_PLAGUE_MECH_CLOG_LINGER (4 SECONDS)
 
 #define HERETIC_PLAGUE_GROWTHS 3
 #define HERETIC_PLAGUE_GROWTH_INTEGRITY 250
@@ -206,6 +209,8 @@
 #define HERETIC_PLAGUE_HARVEST_HEAL_CAP 40
 #define HERETIC_PLAGUE_HARVEST_RANGE 9
 #define HERETIC_PLAGUE_HARVEST_COOLDOWN (45 SECONDS)
+/// Рой Жатвы забивает фильтры мехов в поле зрения на столько.
+#define HERETIC_PLAGUE_HARVEST_CLOG_TIME (8 SECONDS)
 
 #define HERETIC_PLAGUE_HIT_SFX "heretic_plague_hit"
 #define HERETIC_PLAGUE_GRASP_SFX "heretic_plague_grasp"

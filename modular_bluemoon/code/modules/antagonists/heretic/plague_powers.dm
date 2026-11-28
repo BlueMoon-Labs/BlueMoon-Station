@@ -517,6 +517,7 @@
 			continue
 		cells[spot] = new /obj/effect/heretic_plague_miasma_cell(spot)
 		RegisterSignal(spot, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(on_cell_exposed))
+		RegisterSignal(spot, COMSIG_ATOM_ENTERED, PROC_REF(on_cell_entered))
 	pulses_left = round(HERETIC_PLAGUE_MIASMA_TIME / HERETIC_PLAGUE_MIASMA_PULSE)
 	heretic_plague_sound(center, "miasma_burst", 60, TRUE, 2)
 	var/reason = douse_reason()
@@ -528,7 +529,7 @@
 /obj/effect/heretic_plague_miasma/Destroy()
 	deltimer(timer_id)
 	for(var/turf/spot as anything in cells)
-		UnregisterSignal(spot, COMSIG_ATOM_EXPOSE_REAGENTS)
+		UnregisterSignal(spot, list(COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_ATOM_ENTERED))
 		qdel(cells[spot])
 	cells.Cut()
 	return ..()
@@ -552,8 +553,19 @@
 /obj/effect/heretic_plague_miasma/proc/victims()
 	. = list()
 	for(var/turf/spot as anything in cells)
-		for(var/mob/living/carbon/human/victim in spot)
-			. += victim
+		. += heretic_plague_breathers_on(spot)
+
+/// Мехи в облаке забивают фильтры, пока стоят в нём, и ещё HERETIC_PLAGUE_MECH_CLOG_LINGER после.
+/obj/effect/heretic_plague_miasma/proc/clog_mechs()
+	var/mob/living/user = user_ref?.resolve()
+	for(var/turf/spot as anything in cells)
+		for(var/obj/vehicle/sealed/mecha/mech in spot)
+			heretic_plague_clog_mech(mech, user)
+
+/obj/effect/heretic_plague_miasma/proc/on_cell_entered(turf/source, atom/movable/arrived)
+	SIGNAL_HANDLER
+	if(istype(arrived, /obj/vehicle/sealed/mecha))
+		heretic_plague_clog_mech(arrived, user_ref?.resolve())
 
 /// Миг удара: носителя рвёт по стадии мимо порога болезни, здоровый травится и вдыхает мор.
 /obj/effect/heretic_plague_miasma/proc/strike()
@@ -561,6 +573,7 @@
 	var/mob/living/user = user_ref?.resolve()
 	if(!plague)
 		return
+	clog_mechs()
 	for(var/mob/living/carbon/human/victim as anything in victims())
 		if(!affects(victim, user))
 			continue
@@ -594,6 +607,7 @@
 	if(!plague)
 		qdel(src)
 		return
+	clog_mechs()
 	for(var/mob/living/carbon/human/victim as anything in victims())
 		if(victim == user)
 			if(victim.stat != DEAD)
@@ -662,6 +676,107 @@
 	density = FALSE
 	layer = ABOVE_MOB_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/// Кабина меха дышит воздухом отсека, если она открыта или без воздуха из баллона меха.
+/proc/heretic_plague_open_cabin(obj/vehicle/sealed/mecha/mech)
+	return !(mech.mecha_flags & IS_ENCLOSED) || !mech.use_internal_tank
+
+/// Люди на клетке и пилоты мехов с открытой кабиной: зараза по воздуху берёт их как пеших.
+/proc/heretic_plague_breathers_on(turf/spot)
+	. = list()
+	for(var/mob/living/carbon/human/walker in spot)
+		. += walker
+	for(var/obj/vehicle/sealed/mecha/mech in spot)
+		if(!heretic_plague_open_cabin(mech))
+			continue
+		for(var/mob/living/carbon/human/pilot in mech.occupants)
+			if(pilot.loc == mech)
+				. += pilot
+
+/// Мор забивает фильтры меха с экипажем, если за рычагами не сам еретик; duration - сколько держится засор без нового облака.
+/proc/heretic_plague_clog_mech(obj/vehicle/sealed/mecha/mech, mob/living/user, duration = HERETIC_PLAGUE_MECH_CLOG_LINGER)
+	if(QDELETED(mech) || !length(mech.occupants) || (user && (user in mech.occupants)))
+		return FALSE
+	mech.AddComponent(/datum/component/heretic_plague_clog, duration)
+	return TRUE
+
+/// Засор фильтров: шаг меха и перезарядка оборудования в HERETIC_PLAGUE_MECH_CLOG_MULT раза дольше.
+/datum/component/heretic_plague_clog
+	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
+	var/clogged_until = 0
+	var/expire_timer
+	/// Когда засорённый мех пустил оборудование: по концу его перезарядки засор добавляет столько же.
+	var/fired_at
+	var/equipment_ready_at = 0
+	COOLDOWN_DECLARE(warn_gap)
+
+/datum/component/heretic_plague_clog/Initialize(duration = HERETIC_PLAGUE_MECH_CLOG_LINGER)
+	if(!istype(parent, /obj/vehicle/sealed/mecha))
+		return COMPONENT_INCOMPATIBLE
+	var/obj/vehicle/sealed/mecha/mech = parent
+	to_chat(mech.occupants, span_userdanger("Фильтры меха забивает гнилая взвесь и мухи: ход и перезарядка оборудования вдвое медленнее!"))
+	refresh(duration)
+
+/datum/component/heretic_plague_clog/InheritComponent(datum/component/new_component, i_am_original, duration = HERETIC_PLAGUE_MECH_CLOG_LINGER)
+	refresh(duration)
+
+/datum/component/heretic_plague_clog/RegisterWithParent()
+	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
+	RegisterSignal(parent, COMSIG_MECHA_EQUIPMENT_CLICK, PROC_REF(on_equipment_click))
+	RegisterSignal(parent, COMSIG_CD_STOP(COOLDOWN_MECHA_EQUIPMENT), PROC_REF(on_equipment_ready))
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+
+/datum/component/heretic_plague_clog/UnregisterFromParent()
+	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MECHA_EQUIPMENT_CLICK, COMSIG_CD_STOP(COOLDOWN_MECHA_EQUIPMENT), COMSIG_PARENT_EXAMINE))
+
+/datum/component/heretic_plague_clog/Destroy()
+	deltimer(expire_timer)
+	expire_timer = null
+	return ..()
+
+/datum/component/heretic_plague_clog/proc/refresh(duration)
+	if(world.time + duration <= clogged_until)
+		return
+	clogged_until = world.time + duration
+	deltimer(expire_timer)
+	expire_timer = addtimer(CALLBACK(src, PROC_REF(expire)), duration, TIMER_STOPPABLE)
+
+/datum/component/heretic_plague_clog/proc/expire()
+	expire_timer = null
+	var/obj/vehicle/sealed/mecha/mech = parent
+	to_chat(mech.occupants, span_notice("Фильтры меха прочистились: ход и оборудование снова в норме."))
+	qdel(src)
+
+/// Шаг меха уже взял штатную перезарядку хода: засор растягивает её и скольжение спрайта.
+/datum/component/heretic_plague_clog/proc/on_moved(obj/vehicle/sealed/mecha/source, atom/old_loc, direction, forced)
+	SIGNAL_HANDLER
+	if(forced || COOLDOWN_FINISHED(source, cooldown_vehicle_move))
+		return
+	var/step_cost = movement_quantize_delay(source.movedelay, world.tick_lag) * HERETIC_PLAGUE_MECH_CLOG_MULT
+	COOLDOWN_START(source, cooldown_vehicle_move, step_cost)
+	source.set_glide_size(DELAY_TO_GLIDE_SIZE(step_cost))
+
+/datum/component/heretic_plague_clog/proc/on_equipment_click(obj/vehicle/sealed/mecha/source, mob/living/user, atom/target)
+	SIGNAL_HANDLER
+	if(world.time < equipment_ready_at)
+		if(COOLDOWN_FINISHED(src, warn_gap))
+			COOLDOWN_START(src, warn_gap, 1 SECONDS)
+			to_chat(user, span_warning("Фильтры забиты мором: оборудование ещё перезаряжается, [DisplayTimeText(equipment_ready_at - world.time)]."))
+		return COMPONENT_CANCEL_EQUIPMENT_CLICK
+	if(!TIMER_COOLDOWN_CHECK(source, COOLDOWN_MECHA_EQUIPMENT))
+		fired_at = world.time
+	return NONE
+
+/datum/component/heretic_plague_clog/proc/on_equipment_ready(obj/vehicle/sealed/mecha/source)
+	SIGNAL_HANDLER
+	if(isnull(fired_at))
+		return
+	equipment_ready_at = world.time + (world.time - fired_at) * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1)
+	fired_at = null
+
+/datum/component/heretic_plague_clog/proc/on_examine(atom/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	examine_list += span_warning("Решётки фильтров забиты жирными мухами и зелёной слизью, мех двигается рывками.")
 
 #undef HERETIC_PLAGUE_BEAK_REFRESH
 #undef HERETIC_PLAGUE_BEAK_MOVE_REFRESH

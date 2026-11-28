@@ -287,3 +287,69 @@
 	TEST_ASSERT_EQUAL(length(cloud?.cells), expected, "Темнота не съедает клетки облака.")
 	TEST_ASSERT(victim.getToxLoss() >= HERETIC_PLAGUE_MIASMA_CLEAN_TOX, "Облако в темноте травит здорового.")
 	qdel(cloud)
+
+/proc/plague_test_equipment_ready(obj/vehicle/sealed/mecha/mech)
+	return !TIMER_COOLDOWN_CHECK(mech, COOLDOWN_MECHA_EQUIPMENT)
+
+/proc/plague_test_gone(datum/thing)
+	return QDELETED(thing)
+
+/datum/unit_test/proc/plague_test_mech(turf/spot, mob/living/carbon/human/pilot)
+	var/obj/vehicle/sealed/mecha/combat/gygax/mech = allocate(/obj/vehicle/sealed/mecha/combat/gygax, spot)
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	return mech
+
+/// Поветрие забивает фильтры меха: шаг и перезарядка вдвое дольше, пока мех в облаке и ещё 4 секунды; пилота кабины без воздуха меха облако берёт, как пешего.
+/datum/unit_test/heretic_plague_mech_clog
+	var/area/test_area
+	var/saved_gravity
+
+/datum/unit_test/heretic_plague_mech_clog/Destroy()
+	if(test_area)
+		test_area.has_gravity = saved_gravity
+		test_area = null
+	return ..()
+
+/datum/unit_test/heretic_plague_mech_clog/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_miasma))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	test_area = get_area(run_loc_floor_bottom_left)
+	saved_gravity = test_area.has_gravity
+	test_area.has_gravity = STANDARD_GRAVITY
+	var/mob/living/carbon/human/open_pilot = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	var/mob/living/carbon/human/sealed_pilot = heretic_lead_test_crew(heretic_lead_test_spot(3, 4))
+	var/obj/vehicle/sealed/mecha/open_mech = plague_test_mech(heretic_lead_test_spot(3, 2), open_pilot)
+	var/obj/vehicle/sealed/mecha/sealed_mech = plague_test_mech(heretic_lead_test_spot(3, 4), sealed_pilot)
+	open_mech.use_internal_tank = FALSE
+	sealed_mech.use_internal_tank = TRUE
+	var/obj/effect/heretic_plague_miasma/cloud = plague.miasma_burst(WEAKREF(user), heretic_lead_test_spot(3, 3))
+	TEST_ASSERT(!QDELETED(cloud) && (get_turf(open_mech) in cloud.cells) && (get_turf(sealed_mech) in cloud.cells), "Оба меха стоят в облаке.")
+	TEST_ASSERT_NOTNULL(plague.strain_of(open_pilot), "Пилот кабины без воздуха меха вдыхает облако, как пеший.")
+	TEST_ASSERT(open_pilot.getToxLoss() >= HERETIC_PLAGUE_MIASMA_CLEAN_TOX, "Пилот кабины без воздуха меха травится, как пеший: [open_pilot.getToxLoss()].")
+	TEST_ASSERT_NULL(plague.strain_of(sealed_pilot), "Кабина на воздухе меха бережёт пилота.")
+	var/datum/component/heretic_plague_clog/clog = open_mech.GetComponent(/datum/component/heretic_plague_clog)
+	TEST_ASSERT_NOTNULL(clog, "Облако забивает фильтры меха.")
+	TEST_ASSERT_NOTNULL(sealed_mech.GetComponent(/datum/component/heretic_plague_clog), "Фильтры забивает и загерметизированному меху.")
+	var/step_cost = movement_quantize_delay(open_mech.movedelay, world.tick_lag)
+	open_mech.cell.charge = open_mech.cell.maxcharge
+	open_mech.setDir(EAST)
+	COOLDOWN_RESET(open_mech, cooldown_vehicle_move)
+	TEST_ASSERT(open_mech.vehicle_move(EAST), "Засорённый мех шагает.")
+	TEST_ASSERT_EQUAL(get_turf(open_mech), heretic_lead_test_spot(4, 2), "Мех сдвинулся на восток.")
+	TEST_ASSERT(COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move) >= step_cost * HERETIC_PLAGUE_MECH_CLOG_MULT - world.tick_lag, "Шаг засорённого меха вдвое дольше: [COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move)] при штатных [step_cost].")
+	TEST_ASSERT(!(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK), "Первый выстрел засорённого меха проходит.")
+	TIMER_COOLDOWN_START(open_mech, COOLDOWN_MECHA_EQUIPMENT, 1 SECONDS)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_equipment_ready), open_mech), 3 SECONDS, "перезарядка оборудования"), "Штатная перезарядка оборудования кончается.")
+	TEST_ASSERT(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK, "Засорённый мех перезаряжает оборудование вдвое дольше.")
+	qdel(cloud)
+	var/clear_at = clog.clogged_until
+	TEST_ASSERT(clear_at > world.time && clear_at <= world.time + HERETIC_PLAGUE_MECH_CLOG_LINGER, "Засор держится не дольше [HERETIC_PLAGUE_MECH_CLOG_LINGER / (1 SECONDS)] секунд после облака: [clear_at - world.time].")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_gone), clog), HERETIC_PLAGUE_MECH_CLOG_LINGER + 2 SECONDS, "прочистка фильтров"), "Без облака фильтры прочищаются.")
+	TEST_ASSERT(world.time >= clear_at - world.tick_lag, "Засор не уходит раньше срока.")
+	COOLDOWN_RESET(open_mech, cooldown_vehicle_move)
+	open_mech.setDir(WEST)
+	TEST_ASSERT(open_mech.vehicle_move(WEST), "Прочищенный мех шагает.")
+	TEST_ASSERT(COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move) <= step_cost, "Прочищенный мех шагает штатно: [COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move)] при [step_cost].")
+	TEST_ASSERT(!(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK), "Прочищенный мех пускает оборудование без задержки.")
