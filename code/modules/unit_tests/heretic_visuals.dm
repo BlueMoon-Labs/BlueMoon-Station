@@ -57,7 +57,7 @@
 		if(blade.route == PATH_ECHO)
 			expected_x = 0
 			expected_y = -4
-		else if(blade.route == PATH_BLOOD)
+		else if(blade.route == PATH_BLOOD || blade.route == PATH_PLAGUE)
 			expected_x = -8
 			expected_y = -2
 		else if(blade.route == PATH_HAMMER)
