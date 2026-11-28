@@ -19,9 +19,6 @@
 	var/obj/item/radio/internal/synthetic/synth_radio
 	var/synth_outfit_equipping = FALSE
 
-	var/obj/item/modular_computer/pda/synth_pda
-	var/datum/action/item_action/synth_pda/synth_pda_action
-
 	blocks_emissive = EMISSIVE_BLOCK_UNIQUE
 
 	block_parry_data = /datum/block_parry_data/unarmed/human

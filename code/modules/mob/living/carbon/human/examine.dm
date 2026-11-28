@@ -416,7 +416,14 @@ BLUEMOON - mechanical_erp_verbs_examine - REMOVAL END*/
 			if(length(synth_radio.keyslots))
 				var/list/key_names = list()
 				for(var/obj/item/encryptionkey/K in synth_radio.keyslots)
-					key_names += K.name
+					var/list/tokens = list()
+					for(var/ch in K.channels)
+						var/token = GLOB.channel_tokens[ch]
+						if(token)
+							tokens += token
+					if(K.translate_binary && GLOB.channel_tokens[MODE_BINARY])
+						tokens += GLOB.channel_tokens[MODE_BINARY]
+					key_names += "[K.name][length(tokens) ? " ([tokens.Join(", ")])" : ""]"
 				msg += span_info("Ключи шифрования ([length(synth_radio.keyslots)]): [key_names.Join(", ")].\n")
 			else
 				msg += span_info("Ключи шифрования не установлены.\n")

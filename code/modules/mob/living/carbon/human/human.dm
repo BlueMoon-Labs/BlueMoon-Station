@@ -84,8 +84,6 @@
 	r_store = null
 	l_store = null
 	s_store = null
-	synth_pda = null
-	synth_pda_action = null
 
 /mob/living/carbon/human/prepare_data_huds()
 	//Update med hud images...
@@ -1468,8 +1466,6 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 /mob/living/carbon/human/get_access_locations()
 	. = ..()
 	. |= list(wear_id, w_uniform)
-	if(synth_pda)
-		. |= list(synth_pda)
 
 /mob/living/carbon/human/chestonly
 	bodyparts = list(/obj/item/bodypart/chest)
@@ -1671,16 +1667,19 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		return FALSE
 
 	if(I.tool_behaviour == TOOL_SCREWDRIVER)
-		var/open_head
-		if(synth_head_panel_open)
-			open_head = TRUE
-		else if(battery_panel_open)
-			open_head = FALSE
-		else
-			open_head = user.zone_selected == BODY_ZONE_HEAD
-		if(open_head && !synth_radio)
-			to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
-			return TRUE
+		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
+		if(!target_open)
+			if(open_head)
+				if(!synth_radio)
+					to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
+					return TRUE
+				if(head)
+					to_chat(user, span_warning("Сначала снимите головной убор."))
+					return TRUE
+			else if(w_uniform || wear_suit)
+				to_chat(user, span_warning("Снимите униформу и внешний костюм, чтобы открыть панель батареи."))
+				return TRUE
 		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
 			return TRUE
 		if(open_head)

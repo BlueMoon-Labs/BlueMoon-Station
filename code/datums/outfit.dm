@@ -269,8 +269,6 @@
 	H.synth_outfit_equipping = FALSE
 	if(isrobotic(H))
 		H.dna.species.migrate_synth_headset_keys(H)
-		if(!visualsOnly)
-			H.dna.species.take_synth_pda(H)
 
 	if(!visualsOnly)
 		apply_fingerprints(H)

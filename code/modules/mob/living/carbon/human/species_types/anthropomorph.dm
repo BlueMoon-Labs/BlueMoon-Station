@@ -73,12 +73,10 @@
 	. = ..()
 	give_synth_battery(C)
 	give_synth_radio(C)
-	take_synth_pda(C)
 
 /datum/species/mammal/synthetic/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
 	clear_synth_battery(C)
 	clear_synth_radio(C)
-	clear_synth_pda(C)
 	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
 	interface?.RemoveSource("SPECIES")
 	. = ..()
