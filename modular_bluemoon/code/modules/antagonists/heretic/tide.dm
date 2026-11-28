@@ -87,7 +87,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		"Своя вода - прорыв, метка, Течение, море, изнанка: Захлёб в ней кладёт цель на дно до беспамятства.",
 		"Уйти в слив можно с первой ступени, в том числе на другой этаж станции.",
 		"С Тысячей саженей вы лечитесь на глубине своей воды и бьёте оттуда Сбросом бесплатно.",
-		"Вознесение открывает родники в общих отсеках станции: пока они бьют, вы залечиваете раны в своей воде.",
+		"Вознесение открывает родники в общих отсеках станции: пока они бьют, вас лечит вода прорывов, родников и моря.",
 	)
 	weakness_points = list(
 		"Прорыв виден: вода не уходит в слив; ключ, сварка, швабра или нулевой жезл по источнику его закрывают.",
@@ -300,7 +300,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 /datum/eldritch_knowledge/base_tide/combat_resource_state()
 	. = "Сброс сейчас [inward_tide ? "притягивает" : "отталкивает"]. Прорывов: [length(breaches)] из [HERETIC_TIDE_BREACH_LIMIT]."
 	if(spring_tide_active())
-		. += " Половодье: открыто источников - [open_sources()], они лечат вас в своей воде."
+		. += " Половодье: открыто источников - [open_sources()], они лечат вас в воде прорывов, родников и моря; след у ног не лечит."
 
 /datum/eldritch_knowledge/base_tide/on_eldritch_blade(atom/target, mob/user, proximity_flag, click_parameters)
 	if(!can_use(user) || !proximity_flag || !COOLDOWN_FINISHED(src, resource_harvest) || !heretic_can_affect(user, target, chargecost = 0))
@@ -328,7 +328,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 				keep_soaked(victim)
 	if(submerged)
 		heretic_heal_pool(user, HERETIC_TIDE_DEPTH_HEAL)
-	if(ascension_active && spring_tide_active() && (on_own_water(user) || in_own_flood(user)))
+	if(ascension_active && spring_tide_active() && in_source_water(user))
 		heretic_heal_pool(user, open_sources() * HERETIC_TIDE_SPRING_HEAL)
 	var/in_own_sea = in_sea(user) || submerged
 	if(in_own_sea && COOLDOWN_TIMELEFT(src, ascended_pressure) > HERETIC_TIDE_SEA_PRESSURE_INTERVAL)
@@ -475,7 +475,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(!open_sources())
 		spring_tide_receded = TRUE
 	else
-		priority_announce("Из раковин, душевых и других источников воды на станции бьёт чёрная вода: [where]. Пока источники открыты, вознёсшийся еретик Пучины залечивает раны в своей воде. Перекройте их гаечным ключом, заварите сваркой, уберите шваброй или коснитесь нулевым жезлом.", "Половодье", 'sound/misc/notice1.ogg')
+		priority_announce("Из раковин, душевых и других источников воды на станции бьёт чёрная вода: [where]. Пока источники открыты, вознёсшийся еретик Пучины залечивает раны, стоя в чёрной воде у прорывов и родников. Перекройте их гаечным ключом, заварите сваркой, уберите шваброй или коснитесь нулевым жезлом.", "Половодье", 'sound/misc/notice1.ogg')
 	notify_resource_changed()
 	return length(springs)
 
@@ -489,7 +489,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	spring_tide_receded = TRUE
 	log_game("Половодье Пучины ([key_name(tide_body)]) отступает: экипаж перекрыл все источники.")
 	message_admins("Половодье Пучины ([key_name_admin(tide_body)]) отступает: экипаж перекрыл все источники.")
-	priority_announce("Последний источник чёрной воды перекрыт. Половодье отступило: вознёсшийся еретик Пучины больше не залечивает раны в своей воде.", "Половодье отступило", 'sound/misc/notice2.ogg')
+	priority_announce("Последний источник чёрной воды перекрыт. Половодье отступило: вознёсшийся еретик Пучины больше не залечивает раны в чёрной воде.", "Половодье отступило", 'sound/misc/notice2.ogg')
 	if(tide_body)
 		to_chat(tide_body, span_userdanger("Последний родник перекрыт: половодье отступило, вода больше не лечит вас."))
 	notify_resource_changed()
@@ -523,6 +523,17 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(in_own_pocket(thing) || on_own_current(thing))
 		return TRUE
 	for(var/obj/effect/heretic_tide_puddle/puddle in thing.loc)
+		if(!QDELETED(puddle) && puddle.tide_ref?.resolve() == src)
+			return TRUE
+	return FALSE
+
+/// Вода, что лечит в половодье: лужи своих прорывов и родников и своё море; след вознесения у ног не в счёт.
+/datum/eldritch_knowledge/base_tide/proc/in_source_water(atom/movable/thing)
+	if(in_sea(thing))
+		return TRUE
+	if(!isturf(thing?.loc))
+		return FALSE
+	for(var/obj/effect/heretic_tide_puddle/breach/puddle in thing.loc)
 		if(!QDELETED(puddle) && puddle.tide_ref?.resolve() == src)
 			return TRUE
 	return FALSE
@@ -1769,7 +1780,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место обряда, он длится 30 секунд.",
 		"Общая стойкость вознесения, запас давления 8, единица за 4 секунды; пол в 2 клетках вокруг вас залит водой.",
 		"Половодье: прорывы не иссякают, в 6 источниках воды общих отсеков - коридоров, уборных, бара - бьют родники.",
-		"Каждый открытый прорыв или родник лечит вас на 0,5 в секунду, пока вы стоите в воде; станция узнаёт об этом.",
+		"Каждый открытый прорыв или родник лечит вас на 0,5 в секунду в воде прорывов, родников и моря; след у ног - нет.",
 		"Экипаж закрывает источники ключом, сваркой, шваброй или нулевым жезлом; последний закрытый кончает половодье.",
 		"Голос Пучины раз в 30 секунд: 30 ушибов, 40 выносливости, падение на 3 секунды и снос на 3 клетки.",
 		"Враги в вашей воде мокнут и вязнут; её держат стены, двери, окна и машины. Смерть снимает усиления.",
@@ -1807,7 +1818,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	. = ..()
 	var/datum/eldritch_knowledge/base_tide/tide = tide_knowledge_ref?.resolve()
 	if(tide?.spring_tide_active() && tide.open_sources())
-		examine_list += span_warning("Раны на нём затягиваются чёрной водой: пока из источников воды на станции бьют родники и открыты его прорывы, он лечится в своей воде. Источников открыто: [tide.open_sources()]. Перекройте их ключом, сваркой, шваброй или нулевым жезлом.")
+		examine_list += span_warning("Раны на нём затягиваются чёрной водой: пока из источников воды на станции бьют родники и открыты его прорывы, он лечится, стоя в их воде или в обрушенном море. Источников открыто: [tide.open_sources()]. Перекройте их ключом, сваркой, шваброй или нулевым жезлом.")
 
 /datum/eldritch_knowledge/final_eldritch/tide_final/on_body_lose(mob/living/user)
 	var/mob/living/body = applied_body || user
