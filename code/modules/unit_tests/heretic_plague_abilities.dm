@@ -292,13 +292,14 @@
 	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, exit), "станции"), "Вне станции трубы рой не пускают: [pipes_k.pipes_block_reason(user, exit)]")
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	user.forceMove(heretic_lead_test_spot(0, 4))
-	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, exit), "Встаньте"), "Без решётки рядом уходить некуда.")
+	TEST_ASSERT_NULL(pipes_k.pipes_block_reason(user, exit), "Без решётки рядом рой рвётся по прямой: [pipes_k.pipes_block_reason(user, exit)]")
 	user.forceMove(heretic_lead_test_spot(1, 2))
 	TEST_ASSERT_NULL(pipes_k.pipes_block_reason(user, exit), "У решётки рой уходит к другой.")
 	TEST_ASSERT_EQUAL(pipes_k.exit_vent(user, get_step(exit_spot, WEST), entry), exit, "Клик рядом с решёткой выбирает её.")
 	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, heretic_lead_test_spot(0, 5)), "Укажите"), "Без решётки у клика лететь некуда.")
 	entry.welded = TRUE
-	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, exit), "заварена"), "Заваренная решётка не пускает.")
+	TEST_ASSERT_NULL(pipes_k.entry_vent(user), "Заваренная решётка не пускает в трубы.")
+	TEST_ASSERT(pipes_k.dash_landing(user, exit), "У заваренной решётки остаётся рывок роя.")
 	entry.welded = FALSE
 	exit.welded = TRUE
 	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, exit), "заварена"), "Заваренная решётка не принимает.")
@@ -352,6 +353,40 @@
 	TEST_ASSERT(pipes_k.diving, "Клик по решётке за стеной уводит рой: по трубам стены не мешают.")
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_at), user, exit_spot), 4 SECONDS, "вылет за стеной"), "Рой вылетает за шлюзами.")
 
+/// Без решётки рядом рой за свою цену рвётся на 3 клетки по прямой: сквозь людей, но не сквозь двери и стены, и рвёт крепкую хватку.
+/datum/unit_test/heretic_plague_pipes_dash/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_pipes))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_pipes/pipes_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_pipes)
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/turf/aim = heretic_lead_test_spot(5, 2)
+	var/mob/living/carbon/human/bystander = heretic_lead_test_crew(heretic_lead_test_spot(2, 2))
+	allocate(/obj/machinery/door/airlock, heretic_lead_test_spot(4, 2))
+	TEST_ASSERT_EQUAL(pipes_k.dash_landing(user, aim), heretic_lead_test_spot(3, 2), "Рой летит сквозь людей и встаёт перед закрытой дверью.")
+	plague.combat_resource = HERETIC_PLAGUE_PIPES_DASH_COST - 1
+	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, aim), "стоит"), "Рывок без решётки не даром: [pipes_k.pipes_block_reason(user, aim)]")
+	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, user), "сторону"), "Без стороны рою лететь некуда.")
+	plague.combat_resource = HERETIC_PLAGUE_PIPES_DASH_COST
+	var/mob/living/carbon/human/grabber = heretic_lead_test_crew(heretic_lead_test_spot(1, 1))
+	grabber.start_pulling(user, GRAB_NECK, supress_message = TRUE)
+	grabber.setGrabState(GRAB_NECK)
+	TEST_ASSERT(user.pulledby == grabber && grabber.grab_state >= GRAB_NECK, "Еретика держат крепкой хваткой.")
+	TEST_ASSERT_NULL(pipes_k.start_pipes(user, aim), "Рывок роя начат.")
+	TEST_ASSERT(!user.pulledby && !grabber.pulling, "Рывок роя сразу рвёт крепкую хватку.")
+	TEST_ASSERT(plague_test_in_pipes(user), "В рывке еретик - рой, его не достать.")
+	TEST_ASSERT_EQUAL(plague.combat_resource, 0, "Рывок стоит [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы.")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_at), user, heretic_lead_test_spot(3, 2)), 2 SECONDS, "посадка роя"), "Рой собирается перед дверью.")
+	TEST_ASSERT(!pipes_k.swarm, "Рой больше не держит еретика.")
+	TEST_ASSERT_EQUAL(get_turf(bystander), heretic_lead_test_spot(2, 2), "Человек на пути остался на месте.")
+	TEST_ASSERT_EQUAL(pipes_k.dash_landing(user, heretic_lead_test_spot(5, 4)), heretic_lead_test_spot(5, 4), "Рой летит по диагонали.")
+	user.forceMove(heretic_lead_test_spot(3, 3))
+	TEST_ASSERT_EQUAL(pipes_k.dash_landing(user, heretic_lead_test_spot(5, 3)), heretic_lead_test_spot(5, 3), "Стена держит рой: он садится у неё.")
+	allocate(/obj/structure/window/fulltile, heretic_lead_test_spot(3, 4))
+	plague.combat_resource = HERETIC_PLAGUE_PIPES_DASH_COST
+	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, heretic_lead_test_spot(3, 5)), "некуда"), "Окно вплотную не пускает рой: [pipes_k.pipes_block_reason(user, heretic_lead_test_spot(3, 5))]")
+	TEST_ASSERT(findtext(pipes_k.start_pipes(user, heretic_lead_test_spot(3, 5)), "некуда") && plague.combat_resource == HERETIC_PLAGUE_PIPES_DASH_COST, "Отказ рывка Миазмы не берёт.")
+
 /// Прицел способности как после нажатия кнопки: следующий клик уходит в неё.
 /datum/unit_test/proc/plague_test_aim(obj/effect/proc_holder/spell/pointed/spell, mob/living/user)
 	user.ranged_ability = spell
@@ -368,7 +403,7 @@
 	qdel(swarm)
 	TEST_ASSERT(QDELETED(swarm), "Хранилище роя удаляется.")
 	TEST_ASSERT_EQUAL(rider.loc, spot, "Удалённое хранилище выпускает еретика на клетку.")
-	for(var/atom_type in list(/obj/effect/temp_visual/heretic_plague/fever_flies, /obj/effect/temp_visual/heretic_plague/pipes_swarm, /obj/effect/temp_visual/heretic_plague/pipes_puff))
+	for(var/atom_type in list(/obj/effect/temp_visual/heretic_plague/fever_flies, /obj/effect/temp_visual/heretic_plague/pipes_swarm, /obj/effect/temp_visual/heretic_plague/pipes_puff, /obj/effect/temp_visual/heretic_plague/pipes_dash))
 		var/atom/movable/thing = new atom_type(spot)
 		TEST_ASSERT(!QDELETED(thing), "[atom_type] создаётся.")
 		qdel(thing)

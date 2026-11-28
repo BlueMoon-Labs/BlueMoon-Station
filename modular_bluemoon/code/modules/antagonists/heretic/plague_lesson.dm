@@ -53,7 +53,7 @@
 		if(PLAGUE_LESSON_MEDIC)
 			return "Рядом встал учебный медик со шприцем. Посмотрите, как экипаж срывает бред: укол спейсацилина или лекарства от мора, нулевой жезл или встряска за [HERETIC_CAPTURE_SHAKE_TIME / (1 SECONDS)] секунды."
 		if(PLAGUE_LESSON_PIPES)
-			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» и укажите вторую: рой мух уходит в трубы и вылетает из решётки до [HERETIC_PLAGUE_PIPES_RANGE] клеток. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку."
+			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» и укажите вторую: рой мух уходит в трубы и вылетает из решётки до [HERETIC_PLAGUE_PIPES_RANGE] клеток. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку. Без решётки рядом рой за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы рвётся лишь на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки по прямой."
 		if(PLAGUE_LESSON_STERILIZE)
 			return "Учебный медик брызнет на вас космоочистителем. Посмотрите, что чистящая химия делает с Миазмами."
 		if(PLAGUE_LESSON_CONTAMINATE)
@@ -207,6 +207,8 @@
 		if(PLAGUE_LESSON_PIPES)
 			if(event == "pipes")
 				advance("рой вылетел из решётки и может заразить стоящих рядом. Заваренную решётку мухам не пройти.")
+			else if(event == "pipes_dash")
+				say("без решётки рой рванул всего на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы. Встаньте у решётки и укажите вторую: так дальше и даром раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд.")
 		if(PLAGUE_LESSON_STERILIZE)
 			if(event == "sterilize")
 				advance("Миазмы сгорели: было [value], стало [plague?.combat_resource], и [HERETIC_PLAGUE_STERILE_TIME / (1 SECONDS)] секунд новые не копятся. Огонь делает то же самое.")

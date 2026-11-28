@@ -560,7 +560,7 @@
 		return "Здесь трубы рою не служат: только на станции и не там, где запрещены телепорты."
 	var/atom/entry = entry_vent(user)
 	if(!entry)
-		return heretic_plague_nearest_vent(here, 1, with_welded = TRUE) ? "Решётка рядом заварена: мухам не пролезть." : "Встаньте у незаваренной вентиляции или скруббера."
+		return dash_block_reason(user, target, check_cost)
 	var/atom/exit = exit_vent(user, target, entry)
 	if(!exit)
 		return exit_vent(user, target, entry, TRUE) ? "Та решётка заварена: мухам из неё не вылететь." : "Укажите другую решётку того же этажа не дальше [HERETIC_PLAGUE_PIPES_RANGE] клеток или клетку рядом с ней."
@@ -579,6 +579,8 @@
 		return reason
 	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
 	var/atom/entry = entry_vent(user)
+	if(!entry)
+		return start_dash(user, target)
 	var/atom/exit = exit_vent(user, target, entry)
 	var/free = COOLDOWN_FINISHED(src, free_pipes)
 	if(free)
@@ -655,6 +657,86 @@
 	plague.lesson_event("pipes", user)
 	return TRUE
 
+/datum/eldritch_knowledge/spell/plague_pipes/proc/dash_dir(mob/living/user, atom/target)
+	var/turf/here = get_turf(user)
+	var/turf/aim = get_turf(target)
+	if(!here || !aim || aim == here || aim.z != here.z)
+		return NONE
+	return angle2dir(Get_Angle(here, aim))
+
+/// Куда долетит рой без решётки: до HERETIC_PLAGUE_PIPES_DASH_RANGE клеток по прямой сквозь людей и столы, но не сквозь стены, двери и окна.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/dash_landing(mob/living/user, atom/target)
+	var/direction = dash_dir(user, target)
+	if(!direction)
+		return null
+	var/turf/current = get_turf(user)
+	var/turf/crowded
+	for(var/step in 1 to HERETIC_PLAGUE_PIPES_DASH_RANGE)
+		var/turf/next = get_step(current, direction)
+		if(!next || isgroundlessturf(next) || !heretic_tile_passable(next) || !heretic_step_open(current, next))
+			break
+		current = next
+		if(!heretic_pocket_landable(next) || !heretic_pocket_exit_allowed(next))
+			continue
+		if(heretic_plague_tile_crowded(next))
+			crowded = next
+		else
+			. = next
+	return . || crowded
+
+/proc/heretic_plague_tile_crowded(turf/spot)
+	for(var/mob/living/other in spot)
+		if(other.density)
+			return TRUE
+	return FALSE
+
+/datum/eldritch_knowledge/spell/plague_pipes/proc/dash_block_reason(mob/living/user, atom/target, check_cost = TRUE)
+	if(!dash_dir(user, target))
+		return "Решётки рядом нет: укажите, в какую сторону рою рвануть на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки."
+	if(!dash_landing(user, target))
+		return "Рою некуда рвануть: в ту сторону стена, дверь или окно."
+	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
+	if(check_cost && plague.combat_resource < HERETIC_PLAGUE_PIPES_DASH_COST)
+		return "Решётки рядом нет: рывок роя на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки стоит [HERETIC_PLAGUE_PIPES_DASH_COST] [heretic_plague_miasma_word(HERETIC_PLAGUE_PIPES_DASH_COST)], сейчас [plague.combat_resource]."
+	return null
+
+/// Без решётки рой рвётся по прямой: хватка рвётся сразу, через HERETIC_PLAGUE_PIPES_DASH_TIME еретик собирается на месте посадки.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/start_dash(mob/living/user, atom/target)
+	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
+	var/turf/origin = get_turf(user)
+	var/turf/landing = dash_landing(user, target)
+	if(!landing)
+		return "Рою некуда рвануть: в ту сторону стена, дверь или окно."
+	if(!plague.spend_combat_resource(HERETIC_PLAGUE_PIPES_DASH_COST))
+		return "Нужно [HERETIC_PLAGUE_PIPES_DASH_COST] [heretic_plague_miasma_word(HERETIC_PLAGUE_PIPES_DASH_COST)]."
+	heretic_plague_unhand(user)
+	new /obj/effect/temp_visual/heretic_plague/pipes_swarm(origin)
+	var/obj/effect/temp_visual/heretic_plague/pipes_dash/flight = new(origin)
+	animate(flight, pixel_x = (landing.x - origin.x) * world.icon_size, pixel_y = (landing.y - origin.y) * world.icon_size, time = HERETIC_PLAGUE_PIPES_DASH_TIME)
+	heretic_plague_sound(user, "pipes_enter", 50, TRUE)
+	user.visible_message(span_danger("[user] рассыпается гудящим роем мух, и рой рывком уносится прочь!"), span_notice("Решётки рядом нет: вы рассыпаетесь роем и рвётесь прочь."))
+	swarm = new(landing)
+	user.forceMove(swarm)
+	log_game("[key_name(user)] рвётся роем Мора из [AREACOORD(origin)] к [AREACOORD(landing)].")
+	addtimer(CALLBACK(src, PROC_REF(dash_emerge), WEAKREF(user), landing, origin), HERETIC_PLAGUE_PIPES_DASH_TIME)
+	return null
+
+/// Рой собирается на месте посадки; если её загородили, пока он летел, - там, откуда рванул.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/dash_emerge(datum/weakref/user_ref, turf/landing, turf/origin)
+	var/mob/living/user = user_ref?.resolve()
+	var/turf/spot = heretic_pocket_landable(landing) ? landing : origin
+	if(!QDELETED(user) && swarm && user.loc == swarm)
+		user.forceMove(spot || get_turf(swarm))
+	QDEL_NULL(swarm)
+	if(QDELETED(user) || !isturf(user.loc))
+		return FALSE
+	new /obj/effect/temp_visual/heretic_plague/pipes_puff(user.loc)
+	heretic_plague_sound(user, "pipes_exit", 50, TRUE)
+	user.visible_message(span_danger("Рой мух с гулом собирается в [user]!"), span_notice("Рой собирается обратно в вас."))
+	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
+	plague?.lesson_event("pipes_dash", user)
+	return TRUE
+
 /datum/eldritch_knowledge/spell/plague_pipes/pocket_exits(mob/living/user)
 	if(!last_exit)
 		return null
@@ -718,6 +800,10 @@
 /obj/effect/temp_visual/heretic_plague/pipes_puff
 	icon_state = "pipes_puff"
 	duration = 0.9 SECONDS
+
+/obj/effect/temp_visual/heretic_plague/pipes_dash
+	icon_state = "pipes_swarm"
+	duration = HERETIC_PLAGUE_PIPES_DASH_TIME
 
 /proc/heretic_plague_vent_trail(obj/machinery/atmospherics/components/unary/vent)
 	if(QDELETED(vent) || !isturf(vent.loc))

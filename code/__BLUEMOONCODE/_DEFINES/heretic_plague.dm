@@ -118,6 +118,10 @@
 /// Мухи и запах гнили у решёток входа и выхода держатся случайно от MIN до MAX.
 #define HERETIC_PLAGUE_PIPES_TRAIL_MIN (30 SECONDS)
 #define HERETIC_PLAGUE_PIPES_TRAIL_MAX (60 SECONDS)
+/// Без решётки рядом рой рвётся на столько клеток по прямой за свою цену.
+#define HERETIC_PLAGUE_PIPES_DASH_COST 2
+#define HERETIC_PLAGUE_PIPES_DASH_RANGE 3
+#define HERETIC_PLAGUE_PIPES_DASH_TIME (0.6 SECONDS)
 
 #define HERETIC_PLAGUE_FEVER_COST 2
 #define HERETIC_PLAGUE_FEVER_RANGE 7
