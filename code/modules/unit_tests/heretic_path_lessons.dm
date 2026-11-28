@@ -269,6 +269,9 @@
 /datum/unit_test/antag_training_plague_lesson/Run()
 	check_training_path_lesson(PATH_PLAGUE, "plague", 8)
 
+/datum/unit_test/antag_training_echo_lesson/Run()
+	check_training_path_lesson(PATH_ECHO, "echo", 7)
+
 /// После урока подготовка пути доводит его до девятой ступени: ступени, выданные уроком, не запирают следующие.
 /datum/unit_test/proc/check_lesson_path_stage(path_id, lesson_id)
 	var/datum/antag_training_session/session = allocate_training_session()
@@ -303,6 +306,9 @@
 /datum/unit_test/antag_training_hammer_lesson_stage/Run()
 	check_lesson_path_stage(PATH_HAMMER, "hammer")
 
+/datum/unit_test/antag_training_echo_lesson_stage/Run()
+	check_lesson_path_stage(PATH_ECHO, "echo")
+
 /datum/unit_test/antag_training_plague_lesson_stage/Run()
 	check_lesson_path_stage(PATH_PLAGUE, "plague")
 
@@ -320,7 +326,7 @@
 
 /// Боевой совет пути с уроком называет кнопку урока.
 /datum/unit_test/heretic_path_lesson_practice_texts/Run()
-	var/list/lessons = list(PATH_GLASS = "glass", PATH_TIDE = "tide", PATH_WAX = "wax", PATH_BLOOD = "blood", PATH_HAMMER = "hammer", PATH_PLAGUE = "plague", PATH_DUSK = "dusk")
+	var/list/lessons = list(PATH_GLASS = "glass", PATH_TIDE = "tide", PATH_WAX = "wax", PATH_BLOOD = "blood", PATH_HAMMER = "hammer", PATH_PLAGUE = "plague", PATH_DUSK = "dusk", PATH_ECHO = "echo")
 	var/list/titles = list(PATH_SAND = "Урок Песка", PATH_SPIRIT = "Урок Духа", PATH_DANCE = "Урок Пляски", PATH_LEAD = "Урок Свинца")
 	for(var/path_id in lessons)
 		var/datum/heretic_path_lesson/lesson_type = GLOB.heretic_path_lessons[lessons[path_id]]
@@ -350,3 +356,46 @@
 			TEST_ASSERT(findtext(text, "за [shake] секунды"), "Совет пути [path_id]: растолкать за [shake] секунды.")
 		for(var/fragment in fragments[path_id])
 			TEST_ASSERT(findtext(text, fragment), "Совет пути [path_id] расходится с дефайном: нет «[fragment]».")
+
+/// Урок Эха проходит семь шагов настоящими действиями: Последний удар, прослушка, Прислушаться, звон Хваткой, Колыбельная до сна, зов по имени Чужим голосом и уход в эфир.
+/datum/unit_test/heretic_echo_lesson/Run()
+	allocate(/datum/heretic_test_station_level, run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = path_lesson_heretic(PATH_ECHO, /datum/eldritch_knowledge/base_echo)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/mob/living/carbon/human/target = heretic_lead_test_crew(heretic_lead_test_spot(2, 2))
+	var/datum/heretic_path_lesson/echo/lesson = new(null, echo, user, target)
+	allocated += lesson
+	TEST_ASSERT(heretic.get_knowledge(/datum/eldritch_knowledge/echo_grasp) && heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_lullaby) && heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_voice) && heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_ether), "Урок открывает звон, Колыбельную, Чужой голос и эфир.")
+	TEST_ASSERT_EQUAL(heretic.hunt_target, target.mind, "Мишень урока - цель охоты.")
+	TEST_ASSERT(echo.release(user), "Последний удар: [echo.echo_failure]")
+	TEST_ASSERT_EQUAL(lesson.stage, 2, "Последний удар открывает прослушку.")
+	var/obj/item/radio/intercom/first = lesson.intercom_ref?.resolve()
+	TEST_ASSERT_NOTNULL(first, "Урок ставит интерком.")
+	path_lesson_grasp(user, first)
+	TEST_ASSERT(first in echo.taps, "Хватка ставит прослушку на интерком урока.")
+	TEST_ASSERT_EQUAL(lesson.stage, 3, "Прослушка открывает Прислушаться.")
+	TEST_ASSERT(get_dist(target, first) <= HERETIC_ECHO_LISTEN_RANGE, "Мишень встала у интеркома.")
+	TEST_ASSERT(!isnull(echo.listen(user)), "Прислушаться: [echo.echo_failure]")
+	TEST_ASSERT_EQUAL(lesson.stage, 4, "Прислушаться открывает звон.")
+	target.forceMove(get_step(user, EAST))
+	path_lesson_grasp(user, target)
+	TEST_ASSERT(echo.rung_by_me(target), "Хватка оставляет звон на мишени.")
+	TEST_ASSERT_EQUAL(lesson.stage, 5, "Звон открывает Колыбельную.")
+	TEST_ASSERT(echo.lullaby(user, target), "Колыбельная: [echo.echo_failure]")
+	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 6, HERETIC_ECHO_LULLABY_DROWSE + 2 SECONDS), "Мишень уснула под Колыбельную, урок открывает зов по имени.")
+	TEST_ASSERT(target.stat == CONSCIOUS && !echo.rung_by_me(target), "К зову мишень проснулась и не звенит.")
+	TEST_ASSERT(get_dist(target, first) <= HERETIC_ECHO_LISTEN_RANGE, "К зову мишень снова у интеркома.")
+	TEST_ASSERT(echo.fake_voice(user, first, "Капитан", "[target.real_name], подойди к интеркому."), "Чужой голос: [echo.echo_failure]")
+	TEST_ASSERT_EQUAL(lesson.stage, 7, "Зов по имени открывает эфир.")
+	var/obj/item/radio/intercom/exit = lesson.exit_ref?.resolve()
+	TEST_ASSERT_NOTNULL(exit, "Урок ставит второй интерком.")
+	path_lesson_grasp(user, exit)
+	user.forceMove(get_turf(first))
+	INVOKE_ASYNC(echo, TYPE_PROC_REF(/datum/eldritch_knowledge/base_echo, ether), user, first, exit)
+	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 8, HERETIC_ECHO_ETHER_TIME + 2 SECONDS), "Эфир у второго интеркома завершает урок: [echo.echo_failure]")
+	TEST_ASSERT(get_dist(user, exit) <= HERETIC_ECHO_ETHER_REACH, "Еретик вышел у второго интеркома.")
+	TEST_ASSERT(lesson.finished(), "Урок пройден.")
+	TEST_ASSERT_EQUAL(length(lesson.steps()), 7, "В уроке семь шагов.")
+	qdel(lesson)
+	TEST_ASSERT(QDELETED(first) && QDELETED(exit), "Интеркомы урока убираются вместе с ним.")

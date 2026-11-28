@@ -333,7 +333,9 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/set_ringing(mob/living/victim)
-	return victim.apply_status_effect(/datum/status_effect/heretic_echo_ringing, src)
+	. = victim.apply_status_effect(/datum/status_effect/heretic_echo_ringing, src)
+	if(.)
+		lesson_event("ring", victim)
 
 /datum/eldritch_knowledge/base_echo/proc/pattern_turfs(turf/center, radius, shape)
 	var/list/tiles = list()
@@ -430,6 +432,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	if(!start_attack(user, list(opening, repeat), src, immediate_first = TRUE))
 		gain_combat_resource()
 		return FALSE
+	lesson_event("release", user)
 	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/tap(obj/item/radio/intercom/intercom, mob/living/user)
@@ -455,6 +458,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	log_game("[key_name(user)] ставит прослушку Эха на [intercom] ([intercom.type]) в [AREACOORD(intercom)].")
 	heretic.advance_deed(heretic.deed_key_for(intercom), intercom)
 	notify_resource_changed()
+	lesson_event("tap", intercom)
 	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/untap(obj/item/radio/intercom/intercom)
@@ -565,6 +569,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	var/turf/viewpoint = get_turf(user)
 	var/list/shown = list()
 	var/list/report = list()
+	var/heard_total = 0
 	for(var/obj/item/radio/intercom/intercom as anything in taps)
 		var/turf/place = get_turf(intercom)
 		if(!place)
@@ -587,10 +592,12 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		if(!isnull(prey_distance))
 			line += prey_distance <= HERETIC_ECHO_TAP_DOOR_RANGE ? "; цель охоты у самого динамика, обезвреженную здесь можно увести в изнанку" : "; цель охоты в [prey_distance] клетках от динамика"
 		report += "[line]."
+		heard_total += heard_count
 	user.playsound_local(viewpoint, GLOB.heretic_echo_sounds["listen"], HERETIC_ECHO_LISTEN_VOLUME, FALSE)
 	user.show_message(span_eldritch("Вы прислушиваетесь к своим интеркомам.<br>[jointext(report, "<br>")]"), MSG_AUDIBLE)
 	if(user.client && length(shown))
 		flick_overlay(shown, list(user.client), HERETIC_ECHO_LISTEN_TIME)
+	lesson_event("listen", user, heard_total)
 	return shown
 
 /// Силуэт держится на клетке еретика со сдвигом до места живого: эта клетка видна всегда, даже когда сам живой за стеной.
@@ -742,6 +749,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	to_chat(prey, span_warning("Динамик [intercom] называет ваше имя, и в ушах застревает чужая нота."))
 	to_chat(user, span_eldritch("[prey] слышит своё имя: на цели ваш Остаточный звон, Колыбельную можно петь издали."))
 	log_combat(user, prey, "зовёт по имени через интерком Эха")
+	lesson_event("call", prey)
 	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/fake_noise(mob/living/user, obj/item/radio/intercom/intercom, noise)
@@ -906,6 +914,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	playsound(to_tap, GLOB.heretic_echo_sounds["ether_out"], 60, TRUE)
 	to_tap.audible_message(span_warning("[to_tap] хрипит помехами."))
 	log_game("[key_name(user)] уходит в эфир Эха из [AREACOORD(origin)] к [to_tap] в [AREACOORD(exit)][origin.z == exit.z ? "" : " на другую палубу"].")
+	lesson_event("ether", to_tap)
 	return TRUE
 
 /// У входа облик рассыпается звуковой рябью, у выхода вспыхивают помехи и облик собирается из шума.
@@ -1678,6 +1687,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 			heretic_capture_knock_out(owner, echo, HERETIC_ECHO_CAPTURE, HERETIC_ECHO_LULLABY_SLEEP)
 			playsound(owner, GLOB.heretic_echo_sounds["sleep"], HERETIC_ECHO_LULLABY_SLEEP_VOLUME, FALSE)
 			owner.visible_message(span_warning("[owner] засыпает под колыбельную, которой никто не пел."), span_userdanger("Колыбельная дотягивает последнюю ноту, и вы засыпаете."))
+			echo.lesson_event("lullaby_sleep", owner)
 		// Сон берёт захват раньше, чем напев его отпускает: иначе метка гаснет и защёлкивается второй раз.
 		heretic_capture_unhold(owner, HERETIC_ECHO_CAPTURE)
 		heretic_capture_release(owner, HERETIC_ECHO_CAPTURE, fell_asleep ? HERETIC_ECHO_LULLABY_SLEEP : 0, fell_asleep ? INFINITY : heretic_capture_held_for(held_since))

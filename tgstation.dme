@@ -5109,6 +5109,7 @@
 #include "modular_bluemoon\code\modules\antagonists\heretic\dusk_effects.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\dusk_lesson.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\echo.dm"
+#include "modular_bluemoon\code\modules\antagonists\heretic\echo_lesson.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\equipment_visuals.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\evolution.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\flesh.dm"
