@@ -63,8 +63,7 @@
 	var/mob/living/body = user
 	if(!finished || applied_body != body || body.stat == DEAD || !standing_anvils() || !heretic_hammer_held(body, TRUE))
 		return
-	if(body.getBruteLoss() > 0)
-		body.adjustBruteLoss(-HERETIC_HAMMER_HOT_ANVIL_HEAL * SSprocessing.wait / (1 SECONDS))
+	heretic_heal_damage(body, HERETIC_HAMMER_HOT_ANVIL_HEAL * SSprocessing.wait / (1 SECONDS))
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final/on_death(mob/user)
 	. = ..()
@@ -88,7 +87,7 @@
 	. = ..()
 	var/standing = standing_anvils()
 	if(standing)
-		examine_list += span_warning("Где-то на станции стоят Раскалённые наковальни ([standing]): пока стоит хоть одна, его раны затягиваются окалиной. Остудите их водой или пеной и разбейте.")
+		examine_list += span_warning("Где-то на станции стоят Раскалённые наковальни ([standing]): пока стоит хоть одна, [source.ru_ego()] раны затягиваются окалиной. Остудите их водой или пеной и разбейте.")
 
 /datum/eldritch_knowledge/final_eldritch/hammer_final/proc/standing_anvils()
 	return anvils_spent ? 0 : length(hot_anvils)
