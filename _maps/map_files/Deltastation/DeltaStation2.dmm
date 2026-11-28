@@ -6237,6 +6237,9 @@
 /area/maintenance/disposal/incinerator)
 "aMx" = (
 /obj/structure/table/reinforced,
+/obj/item/storage/backpack/duffelbag/sec{
+	pixel_y = 7
+	},
 /turf/open/floor/glass/reinforced,
 /area/security/brig_briefing)
 "aMy" = (
@@ -21150,6 +21153,11 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/item/storage/box/deputy,
+/obj/item/radio/off{
+	pixel_x = -3;
+	pixel_y = 7
+	},
 /turf/open/floor/glass/reinforced,
 /area/security/brig_briefing)
 "cTV" = (
@@ -85831,6 +85839,10 @@
 "oZY" = (
 /obj/structure/table/reinforced,
 /obj/structure/disposalpipe/segment,
+/obj/machinery/recharger{
+	pixel_x = -4;
+	pixel_y = -1
+	},
 /turf/open/floor/glass/reinforced,
 /area/security/brig_briefing)
 "pad" = (
