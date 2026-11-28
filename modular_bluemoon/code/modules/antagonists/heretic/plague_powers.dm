@@ -435,6 +435,135 @@
 		. = list()
 	. += plague.strain.Copy()
 
+/// Гнилая плоть: труп носителя, умершего со штаммом, становится рассадником.
+/datum/eldritch_knowledge/base_plague/proc/on_host_died(mob/living/carbon/human/host, datum/disease/heretic_plague/sick)
+	if(ishuman(host) && knows(/datum/eldritch_knowledge/plague_flesh))
+		host.AddComponent(/datum/component/heretic_plague_corpse, src)
+
+/// Труп носителя через HERETIC_PLAGUE_CORPSE_DELAY вздувается и раз в HERETIC_PLAGUE_CORPSE_PULSE заражает живых рядом, пока его не сожгут, не освятят, не отмоют или он не догниёт.
+/datum/component/heretic_plague_corpse
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+	var/datum/weakref/plague_ref
+	var/strain_serial
+	var/bloated = FALSE
+	var/rotten_at = 0
+	var/pulse_timer
+
+/datum/component/heretic_plague_corpse/Initialize(datum/eldritch_knowledge/base_plague/plague)
+	if(!ishuman(parent) || QDELETED(plague) || !plague.strain)
+		return COMPONENT_INCOMPATIBLE
+	plague_ref = WEAKREF(plague)
+	strain_serial = plague.strain.strain_serial
+	pulse_timer = addtimer(CALLBACK(src, PROC_REF(bloat)), HERETIC_PLAGUE_CORPSE_DELAY, TIMER_STOPPABLE)
+
+/datum/component/heretic_plague_corpse/RegisterWithParent()
+	RegisterSignal(parent, COMSIG_LIVING_REVIVE, PROC_REF(on_revived))
+	RegisterSignal(parent, COMSIG_LIVING_IGNITED, PROC_REF(on_ignited))
+	RegisterSignal(parent, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(on_exposed))
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+
+/datum/component/heretic_plague_corpse/UnregisterFromParent()
+	UnregisterSignal(parent, list(COMSIG_LIVING_REVIVE, COMSIG_LIVING_IGNITED, COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_PARENT_EXAMINE))
+
+/datum/component/heretic_plague_corpse/Destroy()
+	deltimer(pulse_timer)
+	pulse_timer = null
+	return ..()
+
+/datum/component/heretic_plague_corpse/proc/plague()
+	RETURN_TYPE(/datum/eldritch_knowledge/base_plague)
+	var/datum/eldritch_knowledge/base_plague/plague = plague_ref?.resolve()
+	return QDELETED(plague) ? null : plague
+
+/// Почему труп больше не рассадник, или null.
+/datum/component/heretic_plague_corpse/proc/spent_reason()
+	var/mob/living/carbon/human/body = parent
+	var/datum/eldritch_knowledge/base_plague/plague = plague()
+	if(body.stat != DEAD)
+		return "ожил"
+	if(plague?.strain?.strain_serial != strain_serial || !heretic_plague_of_serial(body, strain_serial) || !plague.knows(/datum/eldritch_knowledge/plague_flesh))
+		return "мор ушёл"
+	if(body.on_fire || HAS_TRAIT(body, TRAIT_HUSK))
+		return "выжжен"
+	if(!(body.mob_biotypes & MOB_ORGANIC) || (bloated && world.time >= rotten_at))
+		return "догнил"
+	return null
+
+/// Как у штатного гниения: в мешке, ящике морга или другом ящике, с бальзамом в крови или промёрзший труп мор не выпускает.
+/datum/component/heretic_plague_corpse/proc/contained()
+	var/mob/living/carbon/human/body = parent
+	return !isturf(body.loc) || body.reagents?.has_reagent(/datum/reagent/toxin/formaldehyde, 1) || body.reagents?.has_reagent(/datum/reagent/preservahyde, 1) || body.bodytemperature <= T0C - 10
+
+/datum/component/heretic_plague_corpse/proc/bloat()
+	pulse_timer = null
+	if(spent_reason())
+		qdel(src)
+		return
+	bloated = TRUE
+	rotten_at = world.time + HERETIC_PLAGUE_CORPSE_LIFETIME
+	var/mob/living/carbon/human/body = parent
+	var/turf/place = get_turf(body)
+	log_game("Труп [key_name(body)] стал рассадником штамма мора [strain_serial] в [AREACOORD(place)].")
+	var/mob/living/heretic_body = plague().plague_body
+	if(heretic_body && heretic_body.stat != DEAD)
+		to_chat(heretic_body, span_notice("Труп носителя вздулся и сам разносит мор - [place ? get_area_name(place, TRUE) : "неизвестно где"]."))
+	pulse()
+
+/datum/component/heretic_plague_corpse/proc/pulse()
+	pulse_timer = null
+	if(spent_reason())
+		qdel(src)
+		return
+	if(!contained())
+		emit()
+	pulse_timer = addtimer(CALLBACK(src, PROC_REF(pulse)), HERETIC_PLAGUE_CORPSE_PULSE, TIMER_STOPPABLE)
+
+/// Мор из трупа заражает живых в соседних клетках на стадии 1; возвращает, скольких.
+/datum/component/heretic_plague_corpse/proc/emit()
+	var/mob/living/carbon/human/body = parent
+	var/datum/eldritch_knowledge/base_plague/plague = plague()
+	var/datum/disease/heretic_plague/strain = plague.ensure_strain()
+	var/turf/center = body.loc
+	new /obj/effect/temp_visual/heretic_plague/cough(center)
+	. = 0
+	for(var/turf/open/spot in range(1, center))
+		if(!disease_air_spread_walk(center, spot))
+			continue
+		for(var/mob/living/carbon/human/neighbor as anything in heretic_plague_breathers_on(spot))
+			if(neighbor != body && neighbor.stat != DEAD && !plague.infection_block_reason(neighbor) && heretic_plague_breathe_in(neighbor, strain))
+				.++
+
+/datum/component/heretic_plague_corpse/proc/spend(what)
+	var/mob/living/body = parent
+	if(bloated)
+		body.visible_message(span_notice("[what] - и вздутый труп [body] опадает, мухи разлетаются."))
+	qdel(src)
+
+/datum/component/heretic_plague_corpse/proc/on_revived(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/component/heretic_plague_corpse/proc/on_ignited(datum/source)
+	SIGNAL_HANDLER
+	spend("Огонь выжигает гной")
+
+/datum/component/heretic_plague_corpse/proc/on_exposed(atom/source, list/reagents, datum/reagents/holder, method, volume_modifier, show_message, from_gas)
+	SIGNAL_HANDLER
+	if(from_gas || (method != TOUCH && method != VAPOR))
+		return
+	for(var/datum/reagent/reagent as anything in reagents)
+		if(istype(reagent, /datum/reagent/water/holywater))
+			spend("Святая вода шипит на язвах")
+			return
+		if(istype(reagent, /datum/reagent/space_cleaner))
+			spend("Чистящая химия смывает гной")
+			return
+
+/datum/component/heretic_plague_corpse/proc/on_examine(atom/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	if(bloated)
+		examine_list += span_warning("Тело вздулось и сочится гноем, над ним вьются мухи: от него тянет мором.")
+
 /obj/effect/proc_holder/spell/pointed/heretic_plague/miasma
 	aim_assist_turf = TRUE
 	self_castable = TRUE

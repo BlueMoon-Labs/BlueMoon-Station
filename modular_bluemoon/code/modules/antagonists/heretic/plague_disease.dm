@@ -139,10 +139,16 @@ GLOBAL_LIST_INIT(heretic_plague_cure_pool, list(
 /datum/disease/heretic_plague/proc/register_host_signals()
 	RegisterSignal(affected_mob, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_host_overlays), override = TRUE)
 	RegisterSignal(affected_mob, COMSIG_PARENT_EXAMINE, PROC_REF(on_host_examine), override = TRUE)
+	RegisterSignal(affected_mob, COMSIG_LIVING_DEATH, PROC_REF(on_host_death), override = TRUE)
+
+/datum/disease/heretic_plague/proc/on_host_death(mob/living/source, gibbed)
+	SIGNAL_HANDLER
+	if(!gibbed)
+		owner_knowledge()?.on_host_died(source, src)
 
 /datum/disease/heretic_plague/remove_disease()
 	var/mob/living/host = affected_mob
-	UnregisterSignal(host, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE))
+	UnregisterSignal(host, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE, COMSIG_LIVING_DEATH))
 	. = ..()
 	if(!QDELETED(host))
 		heretic_plague_update_slowdown(host)
