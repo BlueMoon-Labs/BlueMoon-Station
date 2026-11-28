@@ -907,7 +907,9 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 		var/mob_type = pick(mob_types)
 		if(!mob_type)
 			continue
-		wave_spawn_pending += list(spawn_turf, mob_type)
+		// += разворачивает список-аргумент: без лишней обёртки в очередь
+		// попадают турф и тип отдельными элементами, а не парой.
+		wave_spawn_pending += list(list(spawn_turf, mob_type))
 
 	wave_spawn_index = 0
 	wave_spawned_count = 0
@@ -925,6 +927,9 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 	// Прерванный/выключенный генератор не должен доигрывать очередь.
 	if(!active && !activating)
 		wave_spawn_pending = null
+		return
+	// Запоздавший таймер от уже завершённой/прерванной волны.
+	if(!wave_spawn_pending)
 		return
 	var/batch_end = min(wave_spawn_index + WAVE_SPAWN_BATCH, wave_spawn_pending.len)
 	for(var/i = wave_spawn_index; i < batch_end; i++)
@@ -1004,7 +1009,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 		if(!mob_type)
 			continue
 
-		wave_spawn_pending += list(spawn_turf, mob_type)
+		wave_spawn_pending += list(list(spawn_turf, mob_type))
 
 	wave_spawn_index = 0
 	wave_spawned_count = 0

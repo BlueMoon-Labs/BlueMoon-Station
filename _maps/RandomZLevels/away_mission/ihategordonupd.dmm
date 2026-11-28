@@ -1099,6 +1099,7 @@
 /obj/machinery/light/urbanism_tube{
 	dir = 1
 	},
+/obj/structure/frame/machine,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
 "aqD" = (
@@ -2787,6 +2788,14 @@
 	},
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/custom_walking)
+"aNy" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/item/gun/ballistic/automatic/mp5,
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "aNC" = (
 /obj/structure/rack/shelf{
 	color = "#556B2F"
@@ -6539,6 +6548,14 @@
 	color = "#FFBF00"
 	},
 /area/awaymission/ihategordon/custom_walking)
+"bQu" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/structure/urbanismbigcrate{
+	pixel_x = 0;
+	pixel_y = 2
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "bQJ" = (
 /obj/structure/flora/ausbushes/sparsegrass,
 /turf/open/floor/plating/smooth/grass/urbanism,
@@ -7558,6 +7575,25 @@
 	},
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
+"cfE" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = 12;
+	pixel_y = 4
+	},
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = 3;
+	pixel_y = -5
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "cfQ" = (
 /obj/structure/fence/corner{
 	dir = 10
@@ -7642,6 +7678,14 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/rocks)
+"chg" = (
+/obj/machinery/light/urbanism_tube{
+	dir = 4;
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "chh" = (
 /obj/item/gun/ballistic/shotgun/spas{
 	pixel_x = -13;
@@ -7871,6 +7915,14 @@
 	color = "#4cfbfb"
 	},
 /area/awaymission/ihategordon/custom_space)
+"cjP" = (
+/obj/structure/urbanismmachines{
+	icon_state = "machine";
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "cjR" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 1
@@ -9213,6 +9265,14 @@
 	icon_state = "platingdmg3"
 	},
 /area/awaymission/ihategordon/outsideofmesa)
+"cCY" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxalt4";
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "cDq" = (
 /obj/effect/turf_decal/tile/dark/half{
 	dir = 8;
@@ -9567,6 +9627,16 @@
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/outsideofmesa)
+"cHF" = (
+/obj/effect/turf_decal/siding/wideplating_new,
+/obj/effect/festive/street/streetlinesouth,
+/obj/structure/table/reinforced,
+/obj/item/stack/medical/mesa_tactical{
+	pixel_x = 0;
+	pixel_y = 4
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/bombardment)
 "cHL" = (
 /obj/effect/festive/street/streetlinenorth,
 /obj/structure/urbanismeffect{
@@ -10281,6 +10351,11 @@
 	},
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
+"cSq" = (
+/obj/machinery/light/urbanism_tube,
+/mob/living/simple_animal/hostile/infected/modular,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "cSu" = (
 /obj/effect/decal/cleanable/blood{
 	icon_state = "xgiblarvatorso"
@@ -14420,6 +14495,13 @@
 	dir = 2
 	},
 /area/awaymission/ihategordon/dorm_rooms)
+"dWK" = (
+/obj/machinery/light/urbanism_tube{
+	dir = 8
+	},
+/obj/structure/frame/machine,
+/turf/open/floor/plasteel/sepia,
+/area/awaymission/ihategordon/dorm_rooms)
 "dWS" = (
 /obj/machinery/light/urbanism_tube{
 	dir = 1
@@ -14631,6 +14713,14 @@
 	},
 /turf/open/indestructible,
 /area/awaymission/ihategordon/secret_rooms)
+"dZs" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxalt2";
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "dZw" = (
 /obj/machinery/light/urbanism_tube,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
@@ -15451,6 +15541,14 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"ekn" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxalt6";
+	pixel_x = 0;
+	pixel_y = -1
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "ekq" = (
 /obj/effect/decal/cleanable/glass,
 /turf/open/floor/plating/ironsand,
@@ -16290,12 +16388,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/big_offices)
-"ezF" = (
-/obj/structure/urbanismbigcrate/alt{
-	icon_state = "boxcart"
-	},
-/turf/open/floor/plating/cobblestone/sidewalk,
-/area/awaymission/ihategordon/science_tunnel)
 "ezI" = (
 /mob/living/simple_animal/hostile/infected/modular,
 /turf/open/floor/plasteel/rivets,
@@ -20267,6 +20359,24 @@
 	color = "#f79668"
 	},
 /area/awaymission/ihategordon/outsideofmesa)
+"fBN" = (
+/obj/effect/festive/street/streetlinenorth,
+/obj/structure/urbanismmachines{
+	pixel_x = 5;
+	pixel_y = 3;
+	icon_state = "bodyblood";
+	desc = "what the fuck...";
+	name = "bloody bodybag"
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = 0;
+	pixel_y = 22;
+	icon_state = "bodyblood";
+	desc = "what the fuck...";
+	name = "bloody bodybag"
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/dorm_rooms)
 "fBT" = (
 /obj/structure/railing{
 	dir = 4
@@ -21562,6 +21672,10 @@
 /obj/structure/barricade/wooden,
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"fUq" = (
+/obj/machinery/door/airlock/security/glass,
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/science_tunnel)
 "fUL" = (
 /obj/structure/window/reinforced/spawner/west,
 /obj/structure/closet/crate/bin,
@@ -22008,6 +22122,14 @@
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/outsideofmesa)
+"gbO" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/reagent_containers/hypospray/medipen/mesa_healing{
+	pixel_x = 9;
+	pixel_y = -5
+	},
+/turf/open/floor/plasteel/white,
+/area/awaymission/ihategordon/dorm_rooms)
 "gbU" = (
 /obj/structure/table/reinforced{
 	pixel_x = 0;
@@ -22920,6 +23042,14 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/dorm_rooms)
+"gqt" = (
+/obj/structure/chair/office/dark{
+	dir = 8;
+	pixel_x = 4;
+	pixel_y = 17
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "gqz" = (
 /obj/machinery/door/poddoor,
 /turf/open/floor/plating/ironsand,
@@ -23727,6 +23857,27 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
+"gCx" = (
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = -7;
+	pixel_y = -7;
+	anchored = 0
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = 10;
+	pixel_y = -8;
+	anchored = 0
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = 1;
+	pixel_y = 9;
+	anchored = 0
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/dorm_rooms)
 "gCG" = (
 /obj/machinery/door/poddoor/shutters/preopen,
 /turf/open/floor/catwalk_floor/iron_dark,
@@ -30852,6 +31003,14 @@
 "iBZ" = (
 /obj/machinery/door/poddoor/shutters/old,
 /turf/closed/indestructible/fakeglass,
+/area/awaymission/ihategordon/dorm_rooms)
+"iCu" = (
+/obj/machinery/light/urbanism_tube{
+	dir = 8;
+	pixel_x = 0;
+	pixel_y = 2
+	},
+/turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "iCv" = (
 /obj/effect/turf_decal/tile/dark/half{
@@ -38852,6 +39011,16 @@
 	},
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
+"kOD" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/light/urbanism_tube{
+	pixel_x = 16;
+	pixel_y = 0
+	},
+/turf/open/floor/catwalk_floor,
+/area/awaymission/ihategordon/rocks)
 "kOK" = (
 /turf/closed/indestructible/fakeglass{
 	opacity = 1
@@ -39610,6 +39779,16 @@
 /turf/open/floor/plating{
 	icon_state = "platingdmg3"
 	},
+/area/awaymission/ihategordon/dorm_rooms)
+"kZv" = (
+/obj/structure/urbanismmachines{
+	pixel_x = 0;
+	pixel_y = 7;
+	icon_state = "bodyblood";
+	desc = "what the fuck...";
+	name = "bloody bodybag"
+	},
+/turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/dorm_rooms)
 "kZB" = (
 /obj/effect/festive/street/streetlinesouth,
@@ -41409,6 +41588,13 @@
 /obj/structure/tank_holder/anesthetic,
 /turf/open/floor/plasteel/rivets/large,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"lBh" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "lBi" = (
 /obj/structure/table,
 /obj/effect/turf_decal/tile/green/fourcorners,
@@ -41475,6 +41661,18 @@
 /obj/structure/flora/biolumi/lamp,
 /turf/open/floor/grass/fakebasalt,
 /area/awaymission/ihategordon/custom_walking)
+"lBR" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "boxcart";
+	name = "Boxes";
+	pixel_x = 0;
+	pixel_y = -5
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "lCb" = (
 /obj/structure/urbanismmachines/server{
 	icon_state = "server4";
@@ -42826,6 +43024,16 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"lXx" = (
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/hypospray/medipen/mesa_healing{
+	pixel_x = 9;
+	pixel_y = -5
+	},
+/turf/open/indestructible/cobble/side{
+	dir = 4
+	},
+/area/awaymission/ihategordon/rocks)
 "lXy" = (
 /obj/structure/urbanismbigcrate/alt{
 	icon_state = "boxalt2";
@@ -45560,6 +45768,12 @@
 /obj/structure/urbanismbigcrate/alt,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/awaymission/ihategordon/rocks)
+"mIt" = (
+/obj/machinery/light/urbanism_flicker,
+/turf/open/floor/plating/ironsand{
+	color = "#f7caa6"
+	},
+/area/awaymission/ihategordon/rocks)
 "mIx" = (
 /obj/machinery/door/airlock/grunge,
 /turf/open/floor/plasteel/sepia,
@@ -45922,16 +46136,6 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
-"mOb" = (
-/obj/effect/turf_decal/siding/wideplating_new,
-/obj/effect/festive/street/streetlinesouth,
-/obj/structure/table/reinforced,
-/obj/item/stack/medical/mesa_tactical{
-	pixel_x = 0;
-	pixel_y = 4
-	},
-/turf/open/floor/plating/cobblestone,
-/area/awaymission/ihategordon/outsideofmesa/bombardment)
 "mOh" = (
 /obj/structure/rockpilemesa{
 	icon_state = "stonealt2"
@@ -49454,6 +49658,15 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"nKd" = (
+/obj/structure/urbanismmachines{
+	icon_state = "boxcart";
+	name = "Boxes";
+	pixel_x = -6;
+	pixel_y = 7
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "nKe" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 8
@@ -51137,6 +51350,10 @@
 	dir = 6
 	},
 /turf/open/floor/plasteel/showroomfloor/shower,
+/area/awaymission/ihategordon/dorm_rooms)
+"ojf" = (
+/obj/structure/frame/machine,
+/turf/open/floor/plasteel/sepia,
 /area/awaymission/ihategordon/dorm_rooms)
 "ojl" = (
 /obj/effect/turf_decal/siding/wideplating_new{
@@ -53216,6 +53433,12 @@
 	color = "#FFBF00"
 	},
 /area/awaymission/ihategordon/custom_walking)
+"oNv" = (
+/obj/structure/frame/machine,
+/turf/open/indestructible/cobble/side{
+	dir = 4
+	},
+/area/awaymission/ihategordon/rocks)
 "oNw" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/urbanismeffect{
@@ -53923,6 +54146,15 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"oYQ" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "pipes2";
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "oYS" = (
 /obj/structure/urbanismeffect{
 	icon_state = "fire";
@@ -55159,6 +55391,7 @@
 	pixel_x = 25;
 	pixel_y = 1
 	},
+/obj/structure/frame/machine,
 /turf/open/floor/plasteel/sepia,
 /area/awaymission/ihategordon/dorm_rooms)
 "prd" = (
@@ -58248,13 +58481,10 @@
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
 "qmM" = (
-/obj/structure/barricade/urbanism/roadblock{
-	resistance_flags = 115;
-	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
-	icon_state = "sand";
-	layer = 5.1
+/obj/item/kirbyplants{
+	icon_state = "plant-21"
 	},
-/turf/open/space/basic,
+/turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "qmR" = (
 /obj/effect/decal/cleanable/blood,
@@ -59058,15 +59288,6 @@
 /obj/structure/rack/shelf,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
-"qxq" = (
-/obj/structure/rack/shelf,
-/obj/item/fireaxe/strange_axe{
-	pixel_x = -5;
-	pixel_y = 0
-	},
-/obj/machinery/light/floor,
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/awaymission/ihategordon/rocks)
 "qxy" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 8
@@ -60011,6 +60232,10 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/big_offices)
+"qNA" = (
+/obj/structure/closet/crate/bin,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "qND" = (
 /obj/structure/urbanismbigcrate/alt{
 	icon_state = "boxalt4";
@@ -61049,6 +61274,11 @@
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/outsideofmesa)
+"rdQ" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/wrench/power,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "red" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 10
@@ -63390,6 +63620,12 @@
 	},
 /turf/open/floor/plating/beach/sand,
 /area/awaymission/ihategordon/rocks)
+"rMm" = (
+/obj/machinery/light/urbanism_tube{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white,
+/area/awaymission/ihategordon/dorm_rooms)
 "rMq" = (
 /mob/living/simple_animal/hostile/infected/modular,
 /turf/open/floor/plating/cobblestone,
@@ -63495,6 +63731,15 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/rocks)
+"rOn" = (
+/obj/structure/table/reinforced,
+/obj/item/paper_bin{
+	pixel_x = 3;
+	pixel_y = 2
+	},
+/obj/item/pen,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "rOt" = (
 /obj/structure/railing/unbreakable{
 	dir = 8
@@ -63703,6 +63948,13 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/ihategordon/big_offices)
+"rRs" = (
+/obj/machinery/light/urbanism_tube{
+	pixel_x = 16;
+	pixel_y = 0
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "rRv" = (
 /obj/machinery/door/airlock/science,
 /turf/open/floor/plasteel/rivets,
@@ -64020,6 +64272,13 @@
 	icon_state = "pile"
 	},
 /turf/open/floor/plating/smooth/grass/urbanism,
+/area/awaymission/ihategordon/rocks)
+"rVL" = (
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/hypospray/medipen/mesa_healing,
+/turf/open/indestructible/cobble/side{
+	dir = 4
+	},
 /area/awaymission/ihategordon/rocks)
 "rWb" = (
 /obj/structure/mesaflora{
@@ -65404,6 +65663,15 @@
 	},
 /turf/open/floor/plasteel/rivets/large,
 /area/awaymission/ihategordon/big_offices)
+"sre" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/machinery/light/urbanism_tube{
+	dir = 1
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "srl" = (
 /obj/structure/railing{
 	dir = 1
@@ -65869,6 +66137,20 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/rocks)
+"swv" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
+	},
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/item/ammo_box/shotgun/loaded/buckshot{
+	pixel_x = 5;
+	pixel_y = 18
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "swB" = (
 /obj/item/kirbyplants/hedge{
 	anchored = 1;
@@ -67074,6 +67356,17 @@
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/rocks)
+"sPw" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "machine";
+	pixel_x = 8;
+	pixel_y = 1
+	},
+/turf/open/floor/catwalk_floor,
+/area/awaymission/ihategordon/dorm_rooms)
 "sPB" = (
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner{
@@ -69074,6 +69367,27 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"tsM" = (
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = 6;
+	pixel_y = -5;
+	anchored = 0
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = -12;
+	pixel_y = -7;
+	anchored = 0
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "packedmachine";
+	pixel_x = 0;
+	pixel_y = 6;
+	anchored = 0
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "tsS" = (
 /obj/structure/window/reinforced/spawner{
 	dir = 4
@@ -69690,6 +70004,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
+/obj/item/crowbar/freeman,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
 "tzT" = (
@@ -71207,7 +71522,12 @@
 /area/awaymission/ihategordon/big_offices)
 "tZn" = (
 /obj/structure/rack/shelf,
-/turf/open/floor/plasteel/sepia,
+/obj/item/fireaxe/strange_axe{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/machinery/light/floor,
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/awaymission/ihategordon/rocks)
 "tZp" = (
 /obj/effect/turf_decal/siding/wideplating/light{
@@ -72729,6 +73049,22 @@
 	name = "concrete"
 	},
 /area/awaymission/ihategordon/outsideofmesa)
+"uxa" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = -1;
+	pixel_y = -3
+	},
+/obj/item/ammo_box/magazine/mp5{
+	pixel_x = 12;
+	pixel_y = 3
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "uxd" = (
 /obj/structure/railing{
 	dir = 4
@@ -73319,6 +73655,12 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"uGV" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxcart"
+	},
+/turf/open/floor/plating/cobblestone/sidewalk,
+/area/awaymission/ihategordon/science_tunnel)
 "uGX" = (
 /obj/effect/turf_decal/siding/wideplating_new/terracotta,
 /obj/structure/fluff/paper/stack{
@@ -74390,6 +74732,18 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/rocks)
+"uWH" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/urbanismmachines{
+	icon_state = "machine";
+	pixel_x = -2;
+	pixel_y = 1
+	},
+/obj/structure/tubes,
+/turf/open/floor/catwalk_floor,
+/area/awaymission/ihategordon/dorm_rooms)
 "uWM" = (
 /obj/structure/urbanismmachines/server{
 	icon_state = "server5";
@@ -75357,6 +75711,13 @@
 	color = "#f79668"
 	},
 /area/awaymission/ihategordon/tram_tunnel)
+"vnr" = (
+/obj/structure/urbanismbigcrate{
+	pixel_x = 0;
+	pixel_y = -3
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "vny" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 1
@@ -80354,6 +80715,10 @@
 /obj/structure/girder,
 /turf/open/floor/plating/smooth/dirt,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"wJt" = (
+/obj/machinery/photocopier,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "wJA" = (
 /obj/effect/turf_decal/siding/wideplating_new,
 /obj/effect/festive/street/streetlinesouth,
@@ -81152,6 +81517,12 @@
 /obj/structure/window/reinforced/spawner,
 /obj/structure/chair/sofa/corp/right{
 	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
+"wUR" = (
+/obj/machinery/light/urbanism_tube{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
@@ -82451,6 +82822,24 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/big_offices)
+"xqX" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
+	},
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/item/ammo_box/shotgun/loaded/buckshot{
+	pixel_x = 5;
+	pixel_y = 18
+	},
+/obj/item/ammo_box/shotgun/loaded/buckshot{
+	pixel_x = 5;
+	pixel_y = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "xqZ" = (
 /obj/structure/railing/unbreakable{
 	dir = 8
@@ -82661,6 +83050,7 @@
 	dir = 8
 	},
 /obj/structure/table/reinforced,
+/obj/item/gun/ballistic/automatic/mp7,
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/rocks)
 "xuY" = (
@@ -83334,6 +83724,17 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"xCV" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "pipes2";
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel/rivets,
+/area/awaymission/ihategordon/dorm_rooms)
 "xCW" = (
 /obj/effect/turf_decal/siding/wideplating/light{
 	dir = 8
@@ -83683,6 +84084,14 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"xIm" = (
+/obj/machinery/computer{
+	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	dir = 4;
+	name = "Broken Computer"
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "xIz" = (
 /obj/structure/urbanismbigcrate/alt{
 	icon_state = "boxalt2";
@@ -83853,6 +84262,37 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark,
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"xMu" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 8
+	},
+/obj/structure/table/reinforced,
+/obj/item/ammo_box/magazine/mp7{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/obj/item/ammo_box/magazine/mp7{
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/obj/item/ammo_box/magazine/mp7{
+	pixel_x = -10;
+	pixel_y = 2
+	},
+/obj/item/gun/ballistic/shotgun/m500{
+	pixel_x = 0;
+	pixel_y = 14
+	},
+/obj/item/ammo_box/shotgun/loaded/buckshot{
+	pixel_x = 0;
+	pixel_y = 21
+	},
+/obj/item/ammo_box/shotgun/loaded/buckshot{
+	pixel_x = 5;
+	pixel_y = 18
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/rocks)
 "xMG" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 1
@@ -84651,6 +85091,14 @@
 	},
 /obj/effect/turf_decal/trimline/dark/filled/line{
 	dir = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
+"yaG" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "boxalt3";
+	pixel_x = -5;
+	pixel_y = -1
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
@@ -104259,7 +104707,7 @@ jAi
 ghC
 jCt
 lFv
-lFv
+diy
 iRL
 jFK
 fZF
@@ -105275,7 +105723,7 @@ sim
 sFP
 lFv
 lFv
-lFv
+wUR
 lFv
 lFv
 lFv
@@ -105800,7 +106248,7 @@ ily
 jYq
 iRL
 iyH
-cBz
+vyt
 iyH
 iRL
 jFK
@@ -107092,7 +107540,7 @@ jFK
 fZF
 pYN
 qjb
-qmM
+ctJ
 cVM
 avP
 hRt
@@ -108623,11 +109071,11 @@ cfe
 lFv
 lFv
 kXI
-kXI
+jso
 kXI
 iRL
 iyH
-cBz
+wIR
 iyH
 iRL
 jFK
@@ -108887,7 +109335,7 @@ gLy
 iRL
 gLy
 iRL
-jFK
+lBh
 fZF
 pYN
 qjb
@@ -109141,10 +109589,10 @@ qPu
 gIb
 eyS
 eyS
-eyS
+rMm
 eyS
 iRL
-jFK
+aNy
 fZF
 pYN
 qjb
@@ -109394,14 +109842,14 @@ epN
 vuJ
 rUY
 rUY
-rUY
-rUY
+swv
+xqX
 epN
 epN
 epN
 epN
 iRL
-jFK
+cfE
 fZF
 pYN
 qjb
@@ -110679,7 +111127,7 @@ ffQ
 lFv
 juh
 lFv
-cfe
+rdQ
 lFv
 cBz
 ttD
@@ -111193,7 +111641,7 @@ vKI
 eyS
 nPT
 lFv
-cfe
+uxa
 lFv
 lFv
 ttD
@@ -111704,7 +112152,7 @@ iyH
 bZp
 kpb
 bZp
-bYX
+gbO
 nPT
 lFv
 lFv
@@ -111971,16 +112419,16 @@ ttD
 iRL
 nUr
 sFP
-jFK
-fZF
-pYN
-qjb
+lBR
+kZv
+fBN
+gCx
 qjb
 qjb
 qjb
 xGM
 fZF
-jil
+bQu
 feO
 gJw
 xyR
@@ -112228,7 +112676,7 @@ wIz
 iRL
 nUr
 sFP
-jFK
+xCV
 fZF
 pYN
 qjb
@@ -112236,8 +112684,8 @@ qjb
 qjb
 qjb
 xGM
-fZF
-jil
+tAp
+oYQ
 feO
 iAM
 bPA
@@ -114269,10 +114717,10 @@ drY
 sim
 iRL
 iRL
-lFv
-lFv
-lFv
-lFv
+xIm
+xIm
+eSS
+iRL
 lFv
 lFv
 lFv
@@ -114525,11 +114973,11 @@ xDK
 drY
 sim
 iRL
+qmM
 lFv
 lFv
 lFv
-lFv
-lFv
+kaI
 lFv
 lFv
 lFv
@@ -114786,10 +115234,10 @@ lFv
 lFv
 lFv
 lFv
+kaI
 lFv
 lFv
-lFv
-lFv
+rYB
 lFv
 iRL
 nUr
@@ -115039,11 +115487,11 @@ lVg
 sFP
 sim
 iRL
+eSS
 lFv
 lFv
 lFv
-lFv
-lFv
+kaI
 lFv
 lFv
 lFv
@@ -115296,11 +115744,11 @@ oaR
 jCL
 sim
 iRL
+eSS
 lFv
 lFv
 lFv
-lFv
-lFv
+iRL
 lFv
 lFv
 lFv
@@ -115553,11 +116001,11 @@ oaR
 jCL
 sim
 iRL
+eSS
 lFv
 lFv
 lFv
-lFv
-lFv
+iRL
 lFv
 lFv
 lFv
@@ -115812,9 +116260,9 @@ sim
 iRL
 lFv
 lFv
+rYB
 lFv
-lFv
-lFv
+nfp
 lFv
 lFv
 lFv
@@ -116070,20 +116518,20 @@ iRL
 lFv
 lFv
 lFv
+diy
+iRL
+dlT
 lFv
+lFv
+cSq
+iRL
 lFv
 lFv
 lFv
 lFv
 diy
 iRL
-lFv
-lFv
-lFv
-lFv
-lFv
-iRL
-jFK
+sre
 fZF
 pYN
 qjb
@@ -116328,7 +116776,7 @@ lFv
 lFv
 lFv
 lFv
-lFv
+nfp
 lFv
 lFv
 lFv
@@ -116585,7 +117033,7 @@ lFv
 lFv
 lFv
 lFv
-lFv
+iRL
 lFv
 lFv
 lFv
@@ -116838,11 +117286,11 @@ wtm
 drY
 sim
 iRL
+qmM
 lFv
 lFv
-lFv
-lFv
-lFv
+qmM
+iRL
 lFv
 lFv
 lFv
@@ -117352,13 +117800,13 @@ wtm
 drY
 sim
 iWS
-lFv
+qmM
 lFv
 iRL
 jcM
 ugR
 ttM
-lFv
+iCu
 jcM
 ugR
 wAs
@@ -117609,7 +118057,7 @@ wtm
 drY
 sim
 iWS
-lFv
+eSS
 lFv
 iRL
 lFv
@@ -117866,8 +118314,8 @@ wtm
 drY
 sim
 iWS
-lFv
-lFv
+rOn
+rYB
 iRL
 jcM
 ugR
@@ -118121,10 +118569,10 @@ wtm
 drY
 wtm
 drY
-kwY
+kOD
 iRL
-lFv
-lFv
+gXs
+rRs
 iRL
 lFv
 lFv
@@ -118358,17 +118806,17 @@ lFv
 iRL
 nUr
 iRL
+ekn
 lFv
 lFv
 lFv
 lFv
-lFv
-rYB
-lFv
-lFv
-lFv
-lFv
-lFv
+vnr
+yaG
+cCY
+dZs
+eSS
+eSS
 lFv
 lFv
 nfp
@@ -118380,8 +118828,8 @@ hiT
 drY
 sim
 iRL
-lFv
-lFv
+gXs
+gqt
 iRL
 uSU
 tzK
@@ -118637,7 +119085,7 @@ wtm
 drY
 sim
 iWS
-lFv
+wJt
 lFv
 iRL
 iRL
@@ -118894,16 +119342,16 @@ wtm
 drY
 sim
 iWS
+eSS
 lFv
-lFv
-lFv
-lFv
+gGC
+gGC
 iRL
 lFv
 lFv
+rYB
 lFv
-lFv
-lFv
+tsM
 sFP
 nUr
 nUr
@@ -119151,7 +119599,7 @@ wtm
 fGC
 sim
 iWS
-lFv
+qNA
 lFv
 lFv
 lFv
@@ -119408,16 +119856,16 @@ wtm
 drY
 sim
 iRL
+qmM
 lFv
-lFv
-lFv
+rYB
 lFv
 iRL
 lFv
+chg
+cjP
 lFv
-lFv
-lFv
-lFv
+nKd
 sFP
 sFP
 sFP
@@ -119925,9 +120373,9 @@ iRL
 lFv
 lFv
 iRL
-rBU
+iyH
 vyt
-rBU
+iyH
 iRL
 iRL
 rBU
@@ -119947,7 +120395,7 @@ lIQ
 lIQ
 lIQ
 lIQ
-lIQ
+ojf
 iRL
 feO
 pCO
@@ -120182,11 +120630,11 @@ iRL
 iRL
 pUs
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
-fqc
+dWK
 rBU
 aXf
 rBU
@@ -120439,9 +120887,9 @@ iRL
 iRL
 iyH
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -120696,9 +121144,9 @@ iRL
 qlz
 iyH
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -120953,9 +121401,9 @@ iRL
 gGC
 iyH
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -121207,12 +121655,12 @@ wtm
 drY
 kwY
 iRL
-lIQ
+ojf
 iyH
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -121467,9 +121915,9 @@ gLy
 lIQ
 iyH
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -121724,9 +122172,9 @@ iRL
 lIQ
 qYu
 iRL
-rBU
+iyH
 cBz
-rBU
+iyH
 iRL
 lIQ
 rBU
@@ -121981,9 +122429,9 @@ gLy
 lIQ
 iyH
 iRL
-rBU
+sPw
 cBz
-rBU
+iyH
 lIQ
 lIQ
 rBU
@@ -122238,9 +122686,9 @@ iRL
 giD
 iyH
 iRL
-rBU
+uWH
 wIR
-rBU
+iyH
 rBU
 rBU
 rBU
@@ -126120,7 +126568,7 @@ cuI
 msY
 cuI
 xuE
-xuE
+xMu
 cuI
 sBx
 cuI
@@ -128176,13 +128624,13 @@ ceG
 ceG
 alH
 kTj
-wBY
-wBY
+lXx
+rVL
 wBY
 cWJ
 alH
 kTj
-ceG
+oNv
 sFP
 sFP
 nUr
@@ -185241,7 +185689,7 @@ mtX
 dAN
 dAN
 dAN
-mOb
+cHF
 cbt
 kiT
 jZw
@@ -186253,7 +186701,7 @@ fCm
 fCm
 kGx
 fCm
-ezF
+uGV
 wxf
 vPV
 qfr
@@ -186767,7 +187215,7 @@ mMh
 fCm
 kGx
 fCm
-ezF
+uGV
 wxf
 vPV
 qfr
@@ -196515,7 +196963,7 @@ rSz
 rSz
 rSz
 rSz
-iiC
+fUq
 rSz
 iiC
 rSz
@@ -197545,7 +197993,7 @@ drY
 pJC
 pJC
 pJC
-pJC
+mIt
 sFP
 sFP
 sFP
@@ -198843,8 +199291,8 @@ oaR
 pCf
 dyR
 dyR
-qxq
 tZn
+nVP
 lXb
 dyR
 iyT
