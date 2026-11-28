@@ -28,6 +28,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	"learn" = list('modular_bluemoon/sound/heretic/hammer_learn.ogg'),
 	"toll" = list('modular_bluemoon/sound/heretic/hammer_toll.ogg'),
 	"hot_anvil_land" = list('modular_bluemoon/sound/heretic/hammer_hot_anvil_land.ogg'),
+	"chain" = list('modular_bluemoon/sound/heretic/mansus/hammer_pickup.ogg'),
 ))
 
 /// Играет звук события Молота из его набора и возвращает выбранный файл.
@@ -94,18 +95,18 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	strength_points = list(
 		"Молот в двух руках бьёт на 33, отбрасывает и лечит вас; постройки, шлюзы и мехи - втрое сильнее.",
 		"Замах готовит Сокрушающий удар: +20 урона и полёт на 3 клетки, удар о стену валит с ног.",
-		"Таран проламывает шлюз, окно или стену и уводит даже из крепкой хватки.",
+		"Таран проламывает шлюз, окно или стену и рвёт хватку; Наковальня с неба бьёт на 35 в 7 клетках.",
 		"Звон наковальни раскалывает броню: третий удар по меченому снимает 40 защиты на 10 секунд.",
 		"В двух руках удары и снаряды ранят на 20% слабее, оглушение на 30% короче; Несокрушимого не валит толчок.",
-		"Наковальня с неба - единственный дальний удар: 35 урона по клетке в 7 клетках после тени.",
+		"Кузня на выбор: Горн поджигает ударами, Клещи тянут стрелка или мех, Наковальня гасит пули спереди.",
 	)
 	weakness_points = list(
 		"Вода и пена гасят Накал в ноль: огнетушитель, ведро, шланг или душ на 4 секунды не дают копить и лечиться.",
 		"Одной рукой он бьёт слабее, не отбрасывает и не лечится, а для Хватки Молот надо отпустить.",
 		"Удар медленный, Замах и Сотрясение видны заранее: отходите, когда Молот поднят над головой.",
 		"Вбитого в пол выдёргивает ломом другой член экипажа за 3 секунды, растолкать его можно за 2.",
-		"Без удара по живым Накал стынет: каждые 12 секунд передышки - минус единица.",
-		"До вознесения оглушение глушит его приёмы, а дальше 7 клеток он почти ничего не может.",
+		"Без ударов по живым Накал стынет на единицу за 12 секунд; до вознесения оглушение глушит его приёмы.",
+		"Кузня выдаёт себя: Горн гасит вода, Клещи рвёт защита от магии, Кованый заслон не держит сбоку и сзади.",
 	)
 	knowledge = list(
 		/datum/eldritch_knowledge/base_hammer,
@@ -165,9 +166,9 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	evolution_examine = list(
 		list(HERETIC_EVOLUTION_HANDS = "Ладони в жёстких мозолях, а под ногтями чернеет окалина, будто их не отмыть от кузни."),
 		list(HERETIC_EVOLUTION_HANDS = "Кисти потемнели, как прокалённое железо, по костяшкам бегут тлеющие трещины.", HERETIC_EVOLUTION_FACE = "От кожи тянет жаром горна, на шее проступает сажа."),
-		list(HERETIC_EVOLUTION_ANY = "Кожа местами окалилась чёрной коркой, сквозь трещины светится жар, а каждый шаг отдаётся звоном: Молот перековывает это тело."),
+		list(HERETIC_EVOLUTION_ANY = "Кожа местами окалилась чёрной коркой, сквозь трещины светится жар, а воздух вокруг дрожит, как над горном: Молот перековывает это тело."),
 	)
-	combat_practice = "Возьмите Молот изнанки в руку и активируйте его, чтобы взять в две руки: только так удар бьёт на 33, быстро копит Накал и отбрасывает мишень, а на станции каждый удар по врагу ещё и лечит вас. Одной рукой Молот бьёт слабее и без отброса. Нажмите «Замах»: секунду Молот поднят над головой, затем 4 секунды следующий удар - Сокрушающий, мишень отлетает на 3 клетки, а врезавшись в стену, падает. Свалите мишень и в намерении «Схватить» ударьте её Молотом в двух руках: за 2 Накала она вбита в пол на 12 секунд, напарник выдернет её ломом за 3 секунды или растолкает за 2 секунды. «Таран» рвёт хватку напарника и проламывает окно или шлюз полигона. Пусть напарник окатит вас из огнетушителя: Накал гаснет в ноль, а удары перестают лечить. Пошагово главные приёмы ведёт кнопка «Урок Молота» среди упражнений полигона."
+	combat_practice = "Возьмите Молот изнанки в руку и активируйте его, чтобы взять в две руки: только так удар бьёт на 33, быстро копит Накал и отбрасывает мишень, а на станции каждый удар по врагу ещё и лечит вас. Одной рукой Молот бьёт слабее и без отброса. Нажмите «Замах»: секунду Молот поднят над головой, затем 4 секунды следующий удар - Сокрушающий, мишень отлетает на 3 клетки, а врезавшись в стену, падает. Свалите мишень и в намерении «Схватить» ударьте её Молотом в двух руках: за 2 Накала она вбита в пол на 12 секунд, напарник выдернет её ломом за 3 секунды или растолкает за 2 секунды. «Таран» рвёт хватку напарника и проламывает окно или шлюз полигона. Пусть напарник окатит вас из огнетушителя: Накал гаснет в ноль, а удары перестают лечить. С шестой ступени кнопка «Выбрать кузню» даёт Горн, Клещи или Наковальню, выбор один до сброса пути. Пошагово главные приёмы ведёт кнопка «Урок Молота» среди упражнений полигона."
 
 /datum/heretic_path
 	/// Звук изучения знания в кодексе, если у пути он свой.
@@ -218,6 +219,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		"Без удара по живому врагу Накал стынет: минус единица за каждые 12 секунд.",
 		"Вода и пена на теле - огнетушитель, ведро, шланг, душ - гасят Накал в ноль и 4 секунды не дают копить.",
 		"Цены: Таран 2 или даром раз в 30 секунд, Вбить в пол 2, Сотрясение и Наковальня с неба 3, Раскол 4.",
+		"Кузни: Раздуть горн 2, Клещи и Кованый заслон 3; Горн у огня и снаряд, погашенный заслоном, дают единицу.",
 		"После вознесения Накал копится до 12 и не стынет.",
 	)
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_hammer/swing
@@ -253,6 +255,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	if(hammer_body)
 		on_body_lose(hammer_body)
 	hammer_body = user
+	apply_forge_passives()
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_body_deleted))
 	RegisterSignal(user, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(on_body_exposed))
 	RegisterSignal(user, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_body_washed))
@@ -274,7 +277,9 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		UnregisterSignal(hammer_body, list(COMSIG_PARENT_QDELETING, COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_COMPONENT_CLEAN_ACT, COMSIG_LIVING_EXTINGUISHED, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_RESTING, COMSIG_LIVING_RUN_BLOCK))
 		hammer_body.remove_status_effect(/datum/status_effect/heretic_hammer_swing)
 		hammer_body.remove_status_effect(/datum/status_effect/heretic_hammer_catch)
+		hammer_body.remove_status_effect(/datum/status_effect/heretic_hammer_bulwark)
 	unbrace()
+	drop_forge_passives()
 	hammer_body = null
 	ascension_active = FALSE
 	remove_combat_power()
@@ -338,6 +343,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		. += " Таран сейчас даром."
 	if(anvils_hot)
 		. += " Раскалённые наковальни стоят."
+	. += forge_state()
 
 /datum/eldritch_knowledge/base_hammer/gain_combat_resource(amount = 1)
 	if(amount > 0 && quenched_until > world.time)
@@ -353,6 +359,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		return
 	if(locate(/obj/effect/particle_effect/foam/firefighting) in get_turf(user))
 		quench("пена")
+	forge_fire_tick(user)
 	if(ascension_active || world.time < cool_at)
 		return
 	cool_at = world.time + HERETIC_HAMMER_COOL_TIME
@@ -509,6 +516,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	var/zone = check_zone(user.zone_selected)
 	target.apply_damage(HERETIC_HAMMER_CRUSH_DAMAGE, BRUTE, zone, target.run_armor_check(zone, MELEE, armour_penetration = hammer.armour_penetration, silent = TRUE))
 	gain_combat_resource()
+	forge_ignite(target)
 	heretic_hammer_sound(target, "crush", 70, TRUE, 2)
 	new /obj/effect/temp_visual/heretic_hammer/crush_ring(get_turf(target))
 	shake_camera(user, 2, 1)
@@ -594,6 +602,8 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	var/datum/status_effect/heretic_hammer_swing/swing = user.has_status_effect(/datum/status_effect/heretic_hammer_swing)
 	if(swing && !swing.ready)
 		swing.cancel("Молот опущен: замах сорван.")
+	var/datum/status_effect/heretic_hammer_bulwark/shield = user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark)
+	shield?.lower("Молот опущен: заслон снят.")
 	if(braced_hammer == hammer)
 		unbrace()
 	if(user.is_holding(hammer) && (!CHECK_MOBILITY(user, MOBILITY_HOLD) || user.restrained(ignore_grab = TRUE)))
@@ -708,14 +718,21 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 
 /datum/eldritch_knowledge/base_hammer/proc/on_body_block(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
-	if(!real_attack || !return_list || return_list[HERETIC_BLOCK_ABSORBED] || damage <= 0 || source.stat == DEAD || !heretic_hammer_held(source, TRUE))
+	if(!real_attack || !return_list || return_list[HERETIC_BLOCK_ABSORBED] || source.stat == DEAD || !heretic_hammer_held(source, TRUE))
+		return BLOCK_NONE
+	if((attack_type & ATTACK_TYPE_PROJECTILE) && bulwark_catch(source, object, return_list))
+		return BLOCK_SUCCESS
+	if(damage <= 0)
 		return BLOCK_NONE
 	var/cut = 0
 	var/damage_type = return_list[BLOCK_CONTEXT_DAMAGE_TYPE] || heretic_hammer_hit_damage_type(object)
-	if((attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED | ATTACK_TYPE_PROJECTILE)) && (damage_type == BRUTE || damage_type == BURN))
+	var/wounding = damage_type == BRUTE || damage_type == BURN
+	if((attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED | ATTACK_TYPE_PROJECTILE)) && wounding)
 		cut = HERETIC_HAMMER_STANCE_CUT
 	if(ascension_active && (attack_type & ATTACK_TYPE_PROJECTILE))
 		cut = min(HERETIC_HAMMER_PROJECTILE_CUT_CAP, 100 - (100 - cut) * (100 - HERETIC_HAMMER_GREAT_PROJECTILE_CUT) / 100)
+	if(forge == HERETIC_HAMMER_FORGE_BULWARK && (attack_type & ATTACK_TYPE_PROJECTILE) && wounding)
+		cut = 100 - (100 - cut) * (100 - HERETIC_HAMMER_FORGE_PROJECTILE_CUT) / 100
 	if(!cut)
 		return BLOCK_NONE
 	var/final_damage = block_calculate_resultant_damage(damage, return_list) * (1 - cut / 100)
@@ -906,6 +923,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	. *= (great && istype(target, /obj/vehicle/sealed/mecha)) ? HERETIC_HAMMER_GREAT_MACHINE_MULT : HERETIC_HAMMER_OBJECT_MULT
 
 /obj/item/melee/sickly_blade/hammer/attack(mob/living/target, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1)
+	drop_bulwark(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer_knowledge = base_of(user)
 	if(hammer_knowledge && user.a_intent == INTENT_GRAB && ISWIELDED(src))
 		var/datum/eldritch_knowledge/hammer_nail/nail = hammer_knowledge.owner_heretic()?.get_knowledge(/datum/eldritch_knowledge/hammer_nail)
@@ -916,6 +934,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	return ..()
 
 /obj/item/melee/sickly_blade/hammer/pre_attack(atom/target, mob/living/user, params, attackchain_flags, damage_multiplier)
+	drop_bulwark(user)
 	var/atom/wall = istype(target, /obj/effect/heretic_hammer_brand) ? target.loc : target
 	if(user.a_intent == INTENT_HELP && iswallturf(wall))
 		var/datum/eldritch_knowledge/base_hammer/hammer_knowledge = base_of(user)
@@ -949,7 +968,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	. += span_notice("Одной рукой Молот бьёт на [HERETIC_HAMMER_FORCE] без отброса, в двух руках - на [HERETIC_HAMMER_WIELDED_FORCE], отбрасывает цель и бьёт постройки в [HERETIC_HAMMER_OBJECT_MULT] раза сильнее.")
 	. += span_notice("Стойка кузнеца: пока Молот в двух руках, ушибы и ожоги от ударов и снарядов по вам слабее на [HERETIC_HAMMER_STANCE_CUT]%, оглушение короче на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а удар по врагу лечит вас на [HERETIC_HAMMER_FORGE_HEAL], пока Молот не остужен.")
 	if(great)
-		. += span_notice("Великий Молот: в двух руках каждый удар бьёт соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE] урона и отбрасывает их, снаряды ранят вас на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее, мехи и борги получают в [HERETIC_HAMMER_GREAT_MACHINE_MULT] раза больше.")
+		. += span_notice("Великий Молот: в двух руках каждый удар бьёт соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE] урона и отбрасывает их, снаряды ранят вас на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее, а пули и лучи со стойкой - на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]%, мехи и борги получают в [HERETIC_HAMMER_GREAT_MACHINE_MULT] раза больше.")
 
 /datum/action/item_action/heretic_escape/hammer
 	name = "Расколоть молот"

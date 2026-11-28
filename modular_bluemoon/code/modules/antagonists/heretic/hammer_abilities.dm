@@ -357,6 +357,7 @@
 		if(get_dist(center, victim) <= 1)
 			victim.apply_damage(HERETIC_HAMMER_QUAKE_NEAR_DAMAGE, BRUTE)
 			victim.Knockdown(HERETIC_HAMMER_QUAKE_NEAR_KNOCKDOWN)
+			forge_ignite(victim)
 		else
 			victim.adjustStaminaLoss(HERETIC_HAMMER_QUAKE_STAMINA)
 			victim.apply_status_effect(/datum/status_effect/heretic_hammer_dazed)
@@ -471,6 +472,7 @@
 			continue
 		victim.apply_damage(HERETIC_HAMMER_FISSURE_DAMAGE, BRUTE)
 		victim.Knockdown(HERETIC_HAMMER_FISSURE_KNOCKDOWN)
+		forge_ignite(victim)
 		shake_camera(victim, 3, 2)
 		log_combat(user, victim, "бьёт Расколом")
 		lesson_event("fissure_hit", victim)
@@ -630,12 +632,15 @@
 
 /datum/eldritch_knowledge/hammer_mark
 	name = "Звон наковальни"
-	summary = "Хватка вешает Звон на 15 секунд; удары Молотом в двух руках дают трещины, третья раскалывает броню."
+	summary = "Хватка вешает Звон: третья трещина от Молота раскалывает броню. Здесь же выбирается кузня пути."
 	details = list(
 		"Хватка метку не взрывает: каждый удар Молотом в двух руках по меченому - трещина, до трёх.",
 		"Третья трещина: 10 секунд броня цели против ударов, пуль и лазеров на 40 хуже, падение на секунду.",
-		"Трещины видны на цели; удар одной рукой метку не трогает.",
-		"Ответ на бронированную охрану: сначала Хватка, затем три удара.",
+		"Трещины видны на цели, удар одной рукой их не добавляет: против брони - Хватка и три удара.",
+		"Кнопка «Выбрать кузню» даёт одну из трёх; сменить кузню можно только сбросом пути.",
+		"Горн: Сокрушение, Сотрясение рядом и Раскол поджигают, огонь ранит вас вдвое слабее и у огня копит Накал.",
+		"Клещи: за 3 Накала цепь тянет цель в 5 клетках к вам и держит секунду, мех - на 2 клетки.",
+		"Наковальня: в двух руках снаряды на 20% слабее, а Кованый заслон гасит летящие спереди.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Броня - это тоже металл. А металл я слышу: он звенит перед тем, как треснуть."

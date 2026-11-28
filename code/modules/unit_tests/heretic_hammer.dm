@@ -911,7 +911,7 @@
 		/datum/eldritch_knowledge/spell/hammer_ram = list("на [HERETIC_HAMMER_RAM_RANGE] клеток", "[HERETIC_HAMMER_RAM_COST] Накала", "раз в [HERETIC_HAMMER_RAM_FREE_COOLDOWN / (1 SECONDS)] секунд"),
 		/datum/eldritch_knowledge/hammer_nail = list("[HERETIC_HAMMER_NAIL_COST] Накала", "на [HERETIC_HAMMER_NAIL_TIME / (1 SECONDS)] секунд", "за [HERETIC_HAMMER_NAIL_PRY_TIME / (1 SECONDS)] секунды"),
 		/datum/eldritch_knowledge/hammer_grasp = list("на [HERETIC_HAMMER_GRASP_THROW] клетки", "за [HERETIC_HAMMER_CATCH_TIME / (1 SECONDS)] секунды", "[HERETIC_HAMMER_GRASP_HEAT] Накала"),
-		/datum/eldritch_knowledge/hammer_mark = list("[HERETIC_HAMMER_SHATTER_TIME / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_SHATTER_ARMOR] хуже"),
+		/datum/eldritch_knowledge/hammer_mark = list("[HERETIC_HAMMER_SHATTER_TIME / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_SHATTER_ARMOR] хуже", "за [HERETIC_HAMMER_TONGS_COST] Накала", "в [HERETIC_HAMMER_TONGS_RANGE] клетках", "на [HERETIC_HAMMER_TONGS_MECH_PULL] клетки", "на [HERETIC_HAMMER_FORGE_PROJECTILE_CUT]% слабее"),
 		/datum/eldritch_knowledge/hammer_unbroken = list("на [HERETIC_HAMMER_STAMINA_CUT]%", "дают [HERETIC_HAMMER_RAGE_HEAT] Накала", "не на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а на [HERETIC_HAMMER_UNBROKEN_STUN_CUT]%"),
 		/datum/eldritch_knowledge/spell/hammer_fissure = list("За [HERETIC_HAMMER_FISSURE_COST] Накала", "на [HERETIC_HAMMER_FISSURE_LENGTH] клеток", "[HERETIC_HAMMER_FISSURE_DAMAGE] урона", "[HERETIC_HAMMER_FISSURE_COOLDOWN / (1 SECONDS)] секунд"),
 		/datum/eldritch_knowledge/final_eldritch/hammer_final = list("[HERETIC_HAMMER_HOT_ANVILS] Раскалённые наковальни", "раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд", "на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее", "[HERETIC_HAMMER_HOT_ANVIL_INTEGRITY] прочности", "соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE]"),
@@ -926,6 +926,15 @@
 	TEST_ASSERT(findtext(initial(swing.desc), "Затем [HERETIC_HAMMER_SWING_WINDOW / (1 SECONDS)] секунды"), "Описание Замаха называет окно удара.")
 	var/atom/movable/screen/alert/heretic_hammer_anvils/alert = /atom/movable/screen/alert/heretic_hammer_anvils
 	TEST_ASSERT(findtext(initial(alert.desc), "раз в [HERETIC_HAMMER_TOLL_PERIOD / (1 SECONDS)] секунд"), "Значок наковален называет период Набата.")
+	var/list/spell_fragments = list(
+		/obj/effect/proc_holder/spell/self/heretic_hammer/bellows = list("За [HERETIC_HAMMER_BELLOWS_COST] Накала", "[HERETIC_HAMMER_BELLOWS_BURN] ожогов", "[HERETIC_HAMMER_BELLOWS_COOLDOWN / (1 SECONDS)] секунд"),
+		/obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs = list("За [HERETIC_HAMMER_TONGS_COST] Накала", "дальше [HERETIC_HAMMER_TONGS_RANGE] клеток", "на [HERETIC_HAMMER_TONGS_MECH_PULL] клетки", "[HERETIC_HAMMER_TONGS_COOLDOWN / (1 SECONDS)] секунд"),
+		/obj/effect/proc_holder/spell/self/heretic_hammer/bulwark = list("За [HERETIC_HAMMER_BULWARK_COST] Накала", "на [HERETIC_HAMMER_BULWARK_TIME / (1 SECONDS)] секунды", "[HERETIC_HAMMER_BULWARK_COOLDOWN / (1 SECONDS)] секунд"),
+	)
+	for(var/spell_type in spell_fragments)
+		var/obj/effect/proc_holder/spell/spell = spell_type
+		for(var/fragment in spell_fragments[spell_type])
+			TEST_ASSERT(findtext(initial(spell.desc), fragment), "[spell_type]: в описании есть «[fragment]».")
 
 /// Удар, Сокрушение и одна стена ровно.
 /proc/heretic_hammer_test_slam_once(brute)
@@ -1355,3 +1364,195 @@
 		var/final_name = initial(final_type.name)
 		for(var/route in spell_routes[final_name])
 			TEST_ASSERT(route == initial(final_type.route), "Вознесение «[final_name]» ([final_type]) совпадает по имени со способностью пути [route].")
+
+/// Еретик Молота на шестой ступени; с forge_id кузня уже выбрана.
+/datum/unit_test/proc/hammer_test_forge(forge_id)
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic(list(/datum/eldritch_knowledge/hammer_mark))
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_knowledge(heretic)
+	if(forge_id && !hammer_k.choose_forge(heretic.owner.current, forge_id))
+		TEST_FAIL("Кузня [forge_id] не выбрана: [hammer_k.hammer_failure]")
+	return hammer_k
+
+/proc/heretic_hammer_test_adjacent(atom/first, atom/second)
+	return get_dist(first, second) <= 1
+
+/// Кузня: кнопка с шестой ступени, выбор раз и до сброса пути, приём кузни на клавише кнопки выбора и в новом теле, значок запаса называет кузню.
+/datum/unit_test/heretic_hammer_forge_choice/Run()
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_knowledge(heretic)
+	TEST_ASSERT(findtext(hammer_k.forge_block_reason(user), "шестой"), "До шестой ступени кузни нет.")
+	TEST_ASSERT(!hammer_k.choose_forge(user, HERETIC_HAMMER_FORGE_BELLOWS), "Без Звона наковальни кузню не выбрать.")
+	TEST_ASSERT(!findtextEx(hammer_k.combat_resource_state(), "Кузня"), "До шестой ступени значок запаса о кузне молчит.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/hammer_mark)
+	var/datum/eldritch_knowledge/hammer_mark/mark = heretic.get_knowledge(/datum/eldritch_knowledge/hammer_mark)
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/proc_holder/spell/self/heretic_hammer/forge) in user.mind.spell_list, "Звон наковальни даёт кнопку «Выбрать кузню».")
+	TEST_ASSERT(findtext(hammer_k.combat_resource_state(), "ещё не выбрана"), "Значок запаса напоминает о выборе кузни.")
+	var/list/spells = list()
+	heretic.collect_combat_spells(spells)
+	TEST_ASSERT(mark.choice_power in spells, "Кнопка выбора среди способностей кодекса.")
+	var/slot = heretic.ability_hotkey_types.Find(mark.choice_power.type)
+	TEST_ASSERT(slot > 0, "Кнопка выбора кузни на горячей клавише.")
+	TEST_ASSERT(!hammer_k.choose_forge(user, "none"), "Неизвестную кузню не выбрать.")
+	TEST_ASSERT(hammer_k.choose_forge(user, HERETIC_HAMMER_FORGE_BELLOWS), "Кузня Горна: [hammer_k.hammer_failure]")
+	TEST_ASSERT_EQUAL(hammer_k.forge, HERETIC_HAMMER_FORGE_BELLOWS, "Кузня выбрана.")
+	TEST_ASSERT_NULL(locate(/obj/effect/proc_holder/spell/self/heretic_hammer/forge) in user.mind.spell_list, "Кнопка выбора уходит после выбора.")
+	var/obj/effect/proc_holder/spell/bellows = locate(/obj/effect/proc_holder/spell/self/heretic_hammer/bellows) in user.mind.spell_list
+	TEST_ASSERT_NOTNULL(bellows, "Горн даёт кнопку «Раздуть горн».")
+	spells = list()
+	heretic.collect_combat_spells(spells)
+	TEST_ASSERT(bellows in spells, "Приём кузни среди способностей кодекса.")
+	TEST_ASSERT_EQUAL(heretic.ability_hotkey_types.Find(bellows.type), slot, "Приём кузни встаёт на клавишу кнопки выбора.")
+	TEST_ASSERT(findtextEx(hammer_k.combat_resource_state(), "Кузня: Горн"), "Значок запаса называет кузню.")
+	TEST_ASSERT(!hammer_k.choose_forge(user, HERETIC_HAMMER_FORGE_BULWARK) && findtext(hammer_k.hammer_failure, "сбросом пути"), "Кузня необратима до сброса пути.")
+	TEST_ASSERT(findtext(hammer_k.forge_cost_reason(user, HERETIC_HAMMER_FORGE_TONGS, 0, "Клещи"), "приём кузни"), "Приёмы чужой кузни недоступны.")
+	TEST_ASSERT_EQUAL(user.physiology.heat_mod, 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100, "Горн ослабляет огонь по телу.")
+	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, heretic_lead_test_spot(4, 4))
+	heretic.owner.transfer_to(new_body)
+	TEST_ASSERT_EQUAL(user.physiology.heat_mod, 1, "Прежнее тело Горн больше не бережёт.")
+	TEST_ASSERT_EQUAL(new_body.physiology.heat_mod, 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100, "Новое тело Горн бережёт.")
+	TEST_ASSERT(bellows in new_body.mind.spell_list, "Приём кузни переходит в новое тело.")
+	TEST_ASSERT_NULL(locate(/obj/effect/proc_holder/spell/self/heretic_hammer/forge) in new_body.mind.spell_list, "Кнопка выбора не возвращается.")
+	heretic.release_path(new_body)
+	TEST_ASSERT(QDELETED(hammer_k) && QDELETED(bellows), "Сброс пути снимает кузню и её приём.")
+	TEST_ASSERT_EQUAL(new_body.physiology.heat_mod, 1, "Сброс пути снимает защиту Горна от огня.")
+	TEST_ASSERT(heretic.research_knowledge(/datum/eldritch_knowledge/base_hammer, new_body), "Путь выбирается заново.")
+	var/datum/eldritch_knowledge/base_hammer/fresh = hammer_test_knowledge(heretic)
+	TEST_ASSERT(fresh && isnull(fresh.forge), "После сброса кузни нет.")
+
+/// Горн: Сотрясение рядом, Раскол и Сокрушающий удар поджигают, у огня Накал растёт без ударов, вода гасит; «Раздуть горн» за 2 Накала обжигает и поджигает соседей.
+/datum/unit_test/heretic_hammer_forge_bellows/Run()
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_forge(HERETIC_HAMMER_FORGE_BELLOWS)
+	var/mob/living/carbon/human/user = hammer_k.hammer_body
+	var/obj/item/melee/sickly_blade/hammer/hammer = hammer_test_hammer(user)
+	var/mob/living/carbon/human/crew = heretic_lead_test_crew(heretic_lead_test_spot(2, 2))
+	TEST_ASSERT(hammer_k.quake_strike(WEAKREF(user)), "Сотрясение бьёт.")
+	TEST_ASSERT(crew.on_fire, "Сотрясение Горна поджигает соседа.")
+	crew.ExtinguishMob()
+	hammer_test_heal(crew)
+	crew.forceMove(heretic_lead_test_spot(2, 2))
+	hammer_k.fissure_step(WEAKREF(user), get_turf(user), EAST, HERETIC_HAMMER_FISSURE_LENGTH)
+	TEST_ASSERT(crew.on_fire, "Раскол Горна поджигает.")
+	crew.ExtinguishMob()
+	hammer_k.combat_resource = 0
+	COOLDOWN_RESET(hammer_k, forge_heat)
+	hammer_k.on_life(user)
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 0, "Без огня рядом Накал сам не растёт.")
+	crew.adjust_fire_stacks(5)
+	crew.IgniteMob()
+	hammer_k.on_life(user)
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 1, "Горящий рядом копит Накал без ударов.")
+	hammer_k.on_life(user)
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 1, "У огня Накал растёт не чаще раза в [HERETIC_HAMMER_FORGE_HEAT_GAP / (1 SECONDS)] секунды.")
+	COOLDOWN_RESET(hammer_k, forge_heat)
+	hammer_test_douse(user, 10)
+	hammer_k.on_life(user)
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 0, "Вода гасит Накал Горна и у огня.")
+	hammer_k.quenched_until = 0
+	crew.ExtinguishMob()
+	hammer_k.combat_resource = HERETIC_HAMMER_BELLOWS_COST - 1
+	TEST_ASSERT(!hammer_k.bellows(user) && findtext(hammer_k.hammer_failure, "Нужно [HERETIC_HAMMER_BELLOWS_COST]"), "Без [HERETIC_HAMMER_BELLOWS_COST] Накала горн не раздуть.")
+	hammer_k.combat_resource = HERETIC_HAMMER_BELLOWS_COST
+	var/mob/living/carbon/human/far = heretic_lead_test_crew(heretic_lead_test_spot(4, 2))
+	var/burn = crew.getFireLoss()
+	TEST_ASSERT(hammer_k.bellows(user), "Раздуть горн: [hammer_k.hammer_failure]")
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 0, "Горн тратит [HERETIC_HAMMER_BELLOWS_COST] Накала.")
+	TEST_ASSERT(crew.on_fire && crew.getFireLoss() - burn >= HERETIC_HAMMER_BELLOWS_BURN, "Искры поджигают соседа и жгут на [HERETIC_HAMMER_BELLOWS_BURN]: [crew.getFireLoss() - burn].")
+	TEST_ASSERT(!far.on_fire && !far.getFireLoss(), "Дальше соседней клетки искры не долетают.")
+	crew.ExtinguishMob()
+	var/mob/living/carbon/human/target = heretic_lead_test_crew(heretic_lead_test_spot(2, 1))
+	hammer_k.crush(user, target, hammer)
+	TEST_ASSERT(target.on_fire, "Сокрушающий удар Горна поджигает.")
+	target.ExtinguishMob()
+
+/// Клещи: нужен Молот в руке и 3 Накала; цепь через 0,4 секунды подтягивает стрелка на клетку перед еретиком и держит, мех - на 2 клетки с пилотом внутри; защита от магии рвёт цепь и в полёте.
+/datum/unit_test/heretic_hammer_forge_tongs/Run()
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_forge(HERETIC_HAMMER_FORGE_TONGS)
+	var/mob/living/carbon/human/user = hammer_k.hammer_body
+	user.forceMove(heretic_lead_test_spot(0, 2))
+	TEST_ASSERT_EQUAL(user.physiology.heat_mod, 1, "Огонь ранит Клещей как прежде.")
+	var/mob/living/carbon/human/gunner = heretic_lead_test_crew(heretic_lead_test_spot(4, 2))
+	hammer_k.combat_resource = HERETIC_HAMMER_TONGS_COST
+	TEST_ASSERT(findtext(hammer_k.tongs_block_reason(user, gunner), "Молотом"), "Без Молота в руке цепи нет.")
+	hammer_test_hammer(user, FALSE)
+	hammer_k.combat_resource = HERETIC_HAMMER_TONGS_COST - 1
+	TEST_ASSERT(!hammer_k.tongs(user, gunner) && findtext(hammer_k.hammer_failure, "Нужно [HERETIC_HAMMER_TONGS_COST]"), "Без [HERETIC_HAMMER_TONGS_COST] Накала Клещей нет.")
+	hammer_k.combat_resource = HERETIC_HAMMER_TONGS_COST
+	TEST_ASSERT(hammer_k.tongs(user, gunner), "Клещи: [hammer_k.hammer_failure]")
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 0, "Клещи тратят [HERETIC_HAMMER_TONGS_COST] Накала.")
+	TEST_ASSERT(get_dist(user, gunner) > 1, "Пока цепь летит, стрелок на месте.")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_hammer_test_adjacent), user, gunner), 2 SECONDS, "Клещи"), "Цепь подтягивает стрелка вплотную.")
+	TEST_ASSERT_EQUAL(get_turf(gunner), heretic_lead_test_spot(1, 2), "Стрелок встаёт на клетку перед еретиком.")
+	TEST_ASSERT(gunner.IsImmobilized(), "Подтянутый на секунду не сходит с места.")
+	hammer_k.combat_resource = HERETIC_HAMMER_TONGS_COST
+	TEST_ASSERT(findtext(hammer_k.tongs_block_reason(user, gunner), "рядом"), "Соседа тянуть незачем.")
+	var/mob/living/carbon/human/warded = heretic_lead_test_crew(heretic_lead_test_spot(4, 4))
+	var/datum/component/anti_magic/protection = warded.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	TEST_ASSERT(findtext(hammer_k.tongs_block_reason(user, warded), "защитой от магии"), "Защита от магии не даёт зацепить.")
+	qdel(protection)
+	TEST_ASSERT(hammer_k.tongs(user, warded), "Клещи по снявшему защиту: [hammer_k.hammer_failure]")
+	protection = warded.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	sleep(HERETIC_HAMMER_TONGS_DELAY + 0.6 SECONDS)
+	TEST_ASSERT_EQUAL(get_turf(warded), heretic_lead_test_spot(4, 4), "Защита, надетая, пока цепь летела, рвёт цепь.")
+	qdel(protection)
+	var/turf/mech_spot = heretic_lead_test_spot(5, 2)
+	var/obj/vehicle/sealed/mecha/working/ripley/mech = allocate(/obj/vehicle/sealed/mecha/working/ripley, mech_spot)
+	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human, mech_spot)
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	hammer_k.combat_resource = HERETIC_HAMMER_TONGS_COST
+	TEST_ASSERT(hammer_k.tongs(user, mech), "Клещи по меху: [hammer_k.hammer_failure]")
+	sleep(HERETIC_HAMMER_TONGS_DELAY + 0.6 SECONDS)
+	TEST_ASSERT_EQUAL(get_turf(mech), heretic_lead_test_spot(5 - HERETIC_HAMMER_TONGS_MECH_PULL, 2), "Мех цепь тянет на [HERETIC_HAMMER_TONGS_MECH_PULL] клетки.")
+	TEST_ASSERT(pilot.loc == mech && (pilot in mech.occupants), "Пилот остаётся в мехе.")
+	mech.remove_occupant(pilot)
+	pilot.forceMove(mech_spot)
+
+/// Наковальня: в двух руках пуля слабее ещё на 20%; Кованый заслон за 3 Накала гасит снаряды спереди и даёт за них Накал, сбоку и сзади не держит, удар Молотом и опущенный Молот снимают его.
+/datum/unit_test/heretic_hammer_forge_bulwark/Run()
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_forge(HERETIC_HAMMER_FORGE_BULWARK)
+	var/mob/living/carbon/human/user = hammer_k.hammer_body
+	var/obj/item/melee/sickly_blade/hammer/hammer = hammer_test_hammer(user, FALSE)
+	var/mob/living/carbon/human/crew = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	var/obj/item/storage/toolbox/toolbox = allocate(/obj/item/storage/toolbox, get_turf(crew))
+	crew.put_in_hands(toolbox)
+	var/list/open = hammer_test_take_hits(user, crew, toolbox)
+	hammer.attack_self(user)
+	var/list/braced = hammer_test_take_hits(user, crew, toolbox)
+	var/expected = open["bullet"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100) * (1 - HERETIC_HAMMER_FORGE_PROJECTILE_CUT / 100)
+	TEST_ASSERT(open["bullet"] > 0 && abs(braced["bullet"] - expected) < 0.1, "Наковальня в двух руках режет пулю ещё на [HERETIC_HAMMER_FORGE_PROJECTILE_CUT]%: [braced["bullet"]] против [open["bullet"]].")
+	TEST_ASSERT(abs(braced["melee"] - open["melee"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100)) < 0.1, "Удар вблизи Наковальня сверх стойки не режет: [braced["melee"]] против [open["melee"]].")
+	TEST_ASSERT_EQUAL(braced["stamina"], open["stamina"], "Урон выносливости Наковальня не режет.")
+	user.setDir(EAST)
+	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST - 1
+	TEST_ASSERT(!hammer_k.bulwark(user) && findtext(hammer_k.hammer_failure, "Нужно [HERETIC_HAMMER_BULWARK_COST]"), "Без [HERETIC_HAMMER_BULWARK_COST] Накала заслона нет.")
+	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
+	TEST_ASSERT(hammer_k.bulwark(user), "Кованый заслон: [hammer_k.hammer_failure]")
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, 0, "Заслон тратит [HERETIC_HAMMER_BULWARK_COST] Накала.")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	var/obj/item/projectile/front = blade_test_shot(crew, user, /obj/item/projectile)
+	front.damage = 10
+	user.bullet_act(front, BODY_ZONE_CHEST)
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), 0, "Снаряд спереди гаснет о заслон.")
+	TEST_ASSERT_EQUAL(hammer_k.combat_resource, HERETIC_HAMMER_BULWARK_HEAT, "Погашенный снаряд даёт Накал.")
+	var/mob/living/carbon/human/flanker = heretic_lead_test_crew(heretic_lead_test_spot(1, 4))
+	var/obj/item/projectile/side = blade_test_shot(flanker, user, /obj/item/projectile)
+	side.damage = 10
+	user.bullet_act(side, BODY_ZONE_CHEST)
+	TEST_ASSERT(user.getBruteLoss() > 0, "Сбоку заслон не держит.")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	var/mob/living/carbon/human/behind = heretic_lead_test_crew(heretic_lead_test_spot(0, 2))
+	var/obj/item/projectile/back = blade_test_shot(behind, user, /obj/item/projectile)
+	back.damage = 10
+	user.bullet_act(back, BODY_ZONE_CHEST)
+	TEST_ASSERT(user.getBruteLoss() > 0, "Сзади заслон не держит.")
+	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
+	TEST_ASSERT(findtext(hammer_k.bulwark_block_reason(user), "уже поднят"), "Второй заслон поверх первого не поднять.")
+	hammer_test_hit(user, hammer, crew)
+	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark), "Удар Молотом опускает заслон.")
+	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
+	TEST_ASSERT(hammer_k.bulwark(user), "Заслон снова: [hammer_k.hammer_failure]")
+	hammer.attack_self(user)
+	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark), "Опущенный Молот снимает заслон.")
+	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
+	TEST_ASSERT(findtext(hammer_k.bulwark_block_reason(user), "двух руках"), "Заслон - только Молотом в двух руках.")

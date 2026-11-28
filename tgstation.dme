@@ -5120,6 +5120,7 @@
 #include "modular_bluemoon\code\modules\antagonists\heretic\hammer_abilities.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\hammer_ascension.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\hammer_effects.dm"
+#include "modular_bluemoon\code\modules\antagonists\heretic\hammer_forges.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\hammer_lesson.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\hunt.dm"
 #include "modular_bluemoon\code\modules\antagonists\heretic\innate_passives.dm"
