@@ -223,6 +223,8 @@
 	righthand_file = 'modular_bluemoon/icons/obj/heretic_blades_plague_righthand.dmi'
 	inhand_x_dimension = 48
 	inhand_y_dimension = 36
+	held_offset_x = 0
+	held_offset_y = 0
 
 /obj/item/clothing/suit/hooded/cultrobes/eldritch/equipped(mob/user, slot)
 	. = ..()

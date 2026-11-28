@@ -50,3 +50,11 @@
 	TEST_ASSERT(doctor.equip_to_slot_if_possible(station_beak, ITEM_SLOT_MASK), "Еретик надевает станционную чумную маску.")
 	robe.ToggleHood()
 	TEST_ASSERT(!plague_hood_has_beak(doctor), "Станционная маска под капюшоном Мора остаётся скрытой.")
+
+/// Лист Ланцета 48x36 нарисован по телу: в руке только центровка листа, без поправки старых клинков 64x64.
+/datum/unit_test/heretic_plague_lancet_inhand/Run()
+	var/obj/item/melee/sickly_blade/plague/lancet = allocate(/obj/item/melee/sickly_blade/plague)
+	for(var/hand_file in list(lancet.righthand_file, lancet.lefthand_file))
+		var/mutable_appearance/held = lancet.build_worn_icon(default_icon_file = hand_file, isinhands = TRUE)
+		TEST_ASSERT_EQUAL(held.pixel_x, -8, "Ланцет в руке по горизонтали стоит как на листе: [hand_file].")
+		TEST_ASSERT_EQUAL(held.pixel_y, -2, "Ланцет в руке по высоте стоит как на листе, не ниже: [hand_file].")
