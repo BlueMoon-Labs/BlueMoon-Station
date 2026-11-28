@@ -5,7 +5,10 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	88
+#define SAVEFILE_VERSION_MAX	90
+
+/datum/preferences
+	var/tmp/pending_savefile_version
 
 /// Обычная запись идёт прямо в документ; экспорт и миграции сохраняют путь через savefile.
 
@@ -174,6 +177,14 @@
 
 	if(current_version < 88)
 		dynamic_window_size = initial(dynamic_window_size)
+
+	if(current_version < 89 && path)
+		pending_savefile_version = null
+		var/account_key = player_save_ckey()
+		if(!migrate_personal_album_to_pda_cloud(account_key))
+			// Остальные настройки сохраняются штатно, а перенос повторится при следующей загрузке.
+			pending_savefile_version = 88
+			log_game("Не завершён перенос личного фотоальбома в облако ПДА для [account_key].")
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -535,6 +546,10 @@
 		all_quirks -= "Echolocation"
 		all_quirks |= /datum/quirk/echolocation::name
 
+	if(current_version < 90 && !syndimatic_character_id && path)
+		// Повторное чтение старого слота до пересохранения даёт тот же идентификатор.
+		syndimatic_character_id = rustg_hash_string(RUSTG_HASH_SHA256, "syndimatic/[path]/[default_slot]")
+
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
 		return
@@ -627,6 +642,9 @@
 	READ_PLAYER_SAVE(S, document, "adminhelp_windowflash", adminhelp_windowflash)
 	READ_PLAYER_SAVE(S, document, "windownoise", windownoise)
 	READ_PLAYER_SAVE(S, document, "examine_headshots", examine_headshots)
+	READ_PLAYER_SAVE(S, document, "syndimatic_notifications", syndimatic_notifications)
+	READ_PLAYER_SAVE(S, document, "syndimatic_follow_notifications", syndimatic_follow_notifications)
+	READ_PLAYER_SAVE(S, document, "syndimatic_photo_limit", syndimatic_photo_limit)
 	READ_PLAYER_SAVE(S, document, "mood_vignette", mood_vignette)
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
@@ -699,6 +717,8 @@
 	READ_PLAYER_SAVE(S, document, "widescreenpref", widescreenpref)
 	READ_PLAYER_SAVE(S, document, "fullscreen", fullscreen)
 	READ_PLAYER_SAVE(S, document, "long_strip_menu", long_strip_menu)
+	READ_PLAYER_SAVE(S, document, "amplify_department_radio", amplify_department_radio)
+	READ_PLAYER_SAVE(S, document, "alt_click_turf_mode", alt_click_turf_mode)
 	// не right_click_menu: под ним тест-мерж записал «сразу действие» всем, кто не выбирал
 	READ_PLAYER_SAVE(S, document, "right_click_mode", right_click_choice)
 	READ_PLAYER_SAVE(S, document, "right_click_notice_seen", right_click_notice_seen)
@@ -837,6 +857,9 @@
 	adminhelp_windowflash = sanitize_integer(adminhelp_windowflash, 0, 1, initial(adminhelp_windowflash))
 	windownoise = sanitize_integer(windownoise, 0, 1, initial(windownoise))
 	examine_headshots = sanitize_integer(examine_headshots, 0, 1, initial(examine_headshots))
+	syndimatic_notifications = sanitize_integer(syndimatic_notifications, FALSE, TRUE, initial(syndimatic_notifications))
+	syndimatic_follow_notifications = sanitize_integer(syndimatic_follow_notifications, FALSE, TRUE, initial(syndimatic_follow_notifications))
+	syndimatic_photo_limit = sanitize_integer(syndimatic_photo_limit, 0, SYNDIMATIC_TIER_2_LIMIT, initial(syndimatic_photo_limit))
 	mood_vignette = sanitize_integer(mood_vignette, 0, 1, initial(mood_vignette))
 	action_buttons_hide_on_spawn = sanitize_integer(action_buttons_hide_on_spawn, 0, 1, initial(action_buttons_hide_on_spawn))
 	default_slot = sanitize_integer(default_slot, 1, max_save_slots, initial(default_slot))
@@ -875,6 +898,8 @@
 	widescreenpref = sanitize_integer(widescreenpref, 0, 1, initial(widescreenpref))
 	fullscreen = sanitize_integer(fullscreen, 0, 1, initial(fullscreen))
 	long_strip_menu = sanitize_integer(long_strip_menu, 0, 1, initial(long_strip_menu))
+	amplify_department_radio = sanitize_integer(amplify_department_radio, FALSE, TRUE, initial(amplify_department_radio))
+	alt_click_turf_mode = sanitize_integer(alt_click_turf_mode, ALT_CLICK_TURF_ALWAYS, ALT_CLICK_TURF_NEVER, initial(alt_click_turf_mode))
 	// не sanitize_integer: переданный null включает его дефолт 0, и невыбравший получает «сразу действие»
 	if(!(right_click_choice in list(RIGHT_CLICK_MODE_ACTION, RIGHT_CLICK_MODE_MENU, RIGHT_CLICK_MODE_NATIVE)))
 		right_click_choice = null
@@ -1295,7 +1320,7 @@ GLOBAL_VAR(player_save_migration_timer)
 		S.cd = "/"
 	write_pending_single_prefs(S, document)
 
-	WRITE_PLAYER_SAVE(S, document, "version" , SAVEFILE_VERSION_MAX)		//updates (or failing that the sanity checks) will ensure data is not invalid at load. Assume up-to-date
+	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
@@ -1414,6 +1439,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "widescreenpref", widescreenpref)
 	WRITE_PLAYER_SAVE(S, document, "fullscreen", fullscreen)
 	WRITE_PLAYER_SAVE(S, document, "long_strip_menu", long_strip_menu)
+	WRITE_PLAYER_SAVE(S, document, "amplify_department_radio", amplify_department_radio)
+	WRITE_PLAYER_SAVE(S, document, "alt_click_turf_mode", alt_click_turf_mode)
 	WRITE_PLAYER_SAVE(S, document, "right_click_mode", right_click_choice)
 	WRITE_PLAYER_SAVE(S, document, "right_click_notice_seen", right_click_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "shift_right_click_mode", shift_right_click_choice)
@@ -1452,6 +1479,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "new_character_creator", new_character_creator)
 	WRITE_PLAYER_SAVE(S, document, "view_pixelshift", view_pixelshift)
 	WRITE_PLAYER_SAVE(S, document, "examine_headshots", examine_headshots)
+	WRITE_PLAYER_SAVE(S, document, "syndimatic_notifications", syndimatic_notifications)
+	WRITE_PLAYER_SAVE(S, document, "syndimatic_follow_notifications", syndimatic_follow_notifications)
+	WRITE_PLAYER_SAVE(S, document, "syndimatic_photo_limit", syndimatic_photo_limit)
 
 	//SKYRAT CHANGES BEGIN
 	WRITE_PLAYER_SAVE(S, document, "see_chat_emotes", see_chat_emotes)
@@ -1710,6 +1740,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	//Character
 	READ_PLAYER_SAVE(S, document, "real_name", real_name)
 	READ_PLAYER_SAVE(S, document, "character_slot_name", character_slot_name)
+	READ_PLAYER_SAVE(S, document, "syndimatic_character_id", syndimatic_character_id)
 	READ_PLAYER_SAVE(S, document, "nameless", nameless)
 	READ_PLAYER_SAVE(S, document, "custom_species", custom_species)
 	READ_PLAYER_SAVE(S, document, "name_is_always_random", be_random_name)
@@ -1776,13 +1807,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "scars3", scars_list["3"])
 	READ_PLAYER_SAVE(S, document, "scars4", scars_list["4"])
 	READ_PLAYER_SAVE(S, document, "scars5", scars_list["5"])
-	var/nif_persistent_data_json
-	READ_PLAYER_SAVE(S, document, "nif_persistent_data", nif_persistent_data_json)
-	if(length(nif_persistent_data_json))
-		var/list/loaded_nif_persistent_data = safe_json_decode(nif_persistent_data_json)
-		nif_persistent_data = islist(loaded_nif_persistent_data) ? loaded_nif_persistent_data : list()
-	else
-		nif_persistent_data = list()
+	var/nif_data
+	READ_PLAYER_SAVE(S, document, "nif_persistent_data", nif_data)
+	nif_persistent_data = istext(nif_data) ? nif_data : null
 	var/limbmodstr
 	READ_PLAYER_SAVE(S, document, "modified_limbs", limbmodstr)
 	if(length(limbmodstr))
@@ -1858,10 +1885,14 @@ GLOBAL_VAR(player_save_migration_timer)
 	job_preferences = SANITIZE_LIST(job_preferences)
 	READ_PLAYER_SAVE(S, document, "pda_theme", pda_theme)
 
-	// Панель эмоций
+	// Избранные эмоции
 	READ_PLAYER_SAVE(S, document, "custom_emote_panel", custom_emote_panel)
 	READ_PLAYER_SAVE(S, document, "custom_emote_groups", custom_emote_groups)
 	READ_PLAYER_SAVE(S, document, "custom_emote_chat_order", custom_emote_chat_order)
+	custom_emote_chat_panel = null
+	custom_emote_sync = FALSE
+	READ_PLAYER_SAVE(S, document, "custom_emote_chat_panel", custom_emote_chat_panel)
+	READ_PLAYER_SAVE(S, document, "custom_emote_sync", custom_emote_sync)
 
 	//Quirks
 	READ_PLAYER_SAVE(S, document, "all_quirks", all_quirks)
@@ -2394,7 +2425,14 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Очищаем старые названия эмоций, чтобы их снова можно было переименовать и удалить.
 	custom_emote_panel = sanitize_custom_emote_panel(custom_emote_panel)
 	custom_emote_groups = sanitize_custom_emote_groups(custom_emote_groups)
-	custom_emote_chat_order = sanitize_custom_emote_chat_order(custom_emote_chat_order, custom_emote_panel)
+	if(isnull(custom_emote_chat_panel))
+		// В старых сохранениях обе панели использовали один список.
+		custom_emote_chat_panel = list()
+		copy_missing_custom_emotes(custom_emote_chat_panel, custom_emote_panel)
+	else
+		custom_emote_chat_panel = sanitize_custom_emote_panel(custom_emote_chat_panel)
+	custom_emote_chat_order = sanitize_custom_emote_chat_order(custom_emote_chat_order, custom_emote_chat_panel)
+	custom_emote_sync = sanitize_integer(custom_emote_sync, FALSE, TRUE, FALSE)
 	for(var/emote_name in custom_emote_panel)
 		var/list/entry = custom_emote_panel[emote_name]
 		if(islist(entry) && (entry["group"] == EMOTE_PANEL_UNGROUPED_COLOR_KEY || !(entry["group"] in custom_emote_groups)))
@@ -2573,6 +2611,9 @@ GLOBAL_VAR(player_save_migration_timer)
 		if(!commit_player_save(S))
 			return FALSE
 		deleted_name = check_name
+	if(slots_joined_as && ("[slot]" in slots_joined_as))
+		// Слот по-прежнему учитывается при респавне, но больше не связан с телом удалённого персонажа.
+		slots_joined_as["[slot]"] = null
 	log_game("Сохранения: [player_save_ckey()] удалил слот [slot] «[deleted_name]».")
 	if(char_queue)
 		deltimer(char_queue)
@@ -2602,6 +2643,35 @@ GLOBAL_VAR(player_save_migration_timer)
 	save_preferences(bypass_cooldown = TRUE, silent = TRUE)
 	return TRUE
 
+// Открываем нужный слот для записи через JSON или адаптер старого сейва.
+/datum/preferences/proc/open_character_save(slot, list/patch_context, existing_only = FALSE)
+	var/key = "character[slot]"
+	if(patch_context)
+		var/datum/player_save_document/root = open_player_document()
+		if(!root)
+			return null
+		if(islist(root.directories))
+			var/datum/player_save_json/account/storage = root.storage
+			var/datum/player_save_character_transaction/transaction = storage.character_transaction(key)
+			if(!transaction)
+				player_save_error(storage.error)
+				return null
+			if(existing_only && !(key in transaction.root.directories))
+				return null
+			if(length(transaction.character.tree) && player_save_version_status(transaction.character.read("version")) == -2)
+				player_save_error("Неподдерживаемая версия слота [slot]; запись заблокирована")
+				return null
+			patch_context["transaction"] = transaction
+			return transaction.character
+	var/savefile/S = open_player_save("/[key]")
+	if(!S || (existing_only && !(key in S.dir)))
+		return null
+	S.cd = "/[key]"
+	if(length(S.dir) && savefile_needs_update(S) == -2)
+		player_save_error("Неподдерживаемая версия слота [slot]; запись заблокирована")
+		return null
+	return S
+
 /datum/preferences/proc/write_character(bypass_cooldown = FALSE, silent = FALSE, export = FALSE, list/patch_context, update_active_preset = TRUE)
 	if(!path && !export)
 		return FALSE
@@ -2620,33 +2690,14 @@ GLOBAL_VAR(player_save_migration_timer)
 	var/datum/player_save_document/document
 	if(export)
 		S = new
-	else if(patch_context)
-		var/datum/player_save_document/root = open_player_document()
-		if(!root)
-			return FALSE
-		if(islist(root.directories))
-			var/datum/player_save_json/account/storage = get_player_save_storage()
-			var/datum/player_save_character_transaction/transaction = storage.character_transaction("character[default_slot]")
-			if(!transaction)
-				player_save_error(storage.error)
-				return FALSE
-			if(length(transaction.character.tree) && player_save_version_status(transaction.character.read("version")) == -2)
-				player_save_error("Неподдерживаемая версия слота [default_slot]; запись заблокирована")
-				return FALSE
-			patch_context["transaction"] = transaction
-			document = transaction.character
-		else
-			S = open_player_save("/character[default_slot]")
 	else
-		S = open_player_save("/character[default_slot]")
-	if(!S && !document)
-		return FALSE
-	if(!export)
-		if(S)
-			S.cd = "/character[default_slot]"
-			if(length(S.dir) && savefile_needs_update(S) == -2)
-				player_save_error("Неподдерживаемая версия слота [default_slot]; запись заблокирована")
-				return FALSE
+		var/target = open_character_save(default_slot, patch_context)
+		if(!target)
+			return FALSE
+		if(istype(target, /datum/player_save_document))
+			document = target
+		else
+			S = target
 		// Обновляем только активный пресет при реальном сохранении, без смены выбранного лодаута.
 		if(update_active_preset && character_setup_preset_autosave && istext(active_character_preset) && islist(character_presets[active_character_preset]))
 			character_presets[active_character_preset] = capture_character_preset()
@@ -2656,6 +2707,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	//Character
 	WRITE_PLAYER_SAVE(S, document, "real_name", real_name)
 	WRITE_PLAYER_SAVE(S, document, "character_slot_name", character_slot_name)
+	if(!export && !syndimatic_character_id)
+		syndimatic_character_id = rustg_generate_uuid_v4()
+	WRITE_PLAYER_SAVE(S, document, "syndimatic_character_id", syndimatic_character_id)
 	WRITE_PLAYER_SAVE(S, document, "nameless", nameless)
 	WRITE_PLAYER_SAVE(S, document, "custom_species", custom_species)
 	WRITE_PLAYER_SAVE(S, document, "name_is_always_random", be_random_name)
@@ -2873,10 +2927,12 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "job_preferences" , job_preferences)
 	WRITE_PLAYER_SAVE(S, document, "hide_ckey"		, hide_ckey)
 
-	// Панель эмоций
+	// Избранные эмоции
 	WRITE_PLAYER_SAVE(S, document, "custom_emote_panel"	, custom_emote_panel)
 	WRITE_PLAYER_SAVE(S, document, "custom_emote_groups"	, custom_emote_groups)
 	WRITE_PLAYER_SAVE(S, document, "custom_emote_chat_order"	, custom_emote_chat_order)
+	WRITE_PLAYER_SAVE(S, document, "custom_emote_chat_panel", custom_emote_chat_panel)
+	WRITE_PLAYER_SAVE(S, document, "custom_emote_sync", custom_emote_sync)
 
 	//Quirks
 	WRITE_PLAYER_SAVE(S, document, "all_quirks"			, all_quirks)
@@ -2896,7 +2952,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "scars3"						, scars_list["3"])
 	WRITE_PLAYER_SAVE(S, document, "scars4"						, scars_list["4"])
 	WRITE_PLAYER_SAVE(S, document, "scars5"						, scars_list["5"])
-	WRITE_PLAYER_SAVE(S, document, "nif_persistent_data", safe_json_encode(islist(nif_persistent_data) ? nif_persistent_data : list()))
+	WRITE_PLAYER_SAVE(S, document, "nif_persistent_data", nif_persistent_data)
 	if(islist(modified_limbs))
 		WRITE_PLAYER_SAVE(S, document, "modified_limbs", safe_json_encode(modified_limbs))
 	if(islist(organ_mods))
@@ -2980,6 +3036,61 @@ GLOBAL_VAR(player_save_migration_timer)
 	scars_list[scar_key] = valid_scars
 	save_character()
 	return TRUE
+
+// Пишем только данные смены, чтобы не сохранять за игрока остальные правки анкеты.
+/datum/preferences/proc/save_roundend_character(slot, scar_index, mob/living/carbon/human/ending_human, survived)
+	var/nif_data
+	if(survived)
+		var/obj/item/organ/cyberimp/brain/nif/implant = ending_human.getorganslot(ORGAN_SLOT_BRAIN_NIF)
+		if(istype(implant) && implant.nif_persistence)
+			nif_data = safe_json_encode(implant.get_persistent_data())
+	var/is_selected_slot = slot == "[default_slot]"
+	var/save_scars = ending_human && ending_human == parent?.mob && (!is_selected_slot || persistent_scars)
+	if(!save_scars && is_selected_slot && nif_data == nif_persistent_data)
+		return
+
+	var/list/patch_context = list()
+	var/target = open_character_save(slot, patch_context, existing_only = TRUE)
+	if(!target)
+		return
+	var/datum/player_save_document/document = istype(target, /datum/player_save_document) ? target : null
+	var/savefile/S = document ? null : target
+
+	if(save_scars && !is_selected_slot)
+		var/saved_option
+		READ_PLAYER_SAVE(S, document, "persistent_scars", saved_option)
+		save_scars = sanitize_integer(saved_option)
+	var/scar_data
+	var/scar_key = "scars[scar_index]"
+	var/previous_nif_data
+	READ_PLAYER_SAVE(S, document, "nif_persistent_data", previous_nif_data)
+	var/changed = previous_nif_data != nif_data
+	if(changed)
+		WRITE_PLAYER_SAVE(S, document, "nif_persistent_data", nif_data)
+	if(save_scars)
+		scar_data = ""
+		if(survived && ending_human.all_scars)
+			// Закрываем раны, чтобы учесть их шрамы.
+			for(var/datum/wound/wound as anything in ending_human.all_wounds)
+				wound.remove_wound()
+			scar_data = ending_human.format_scars() || ""
+		var/previous_scars
+		READ_PLAYER_SAVE(S, document, scar_key, previous_scars)
+		if(previous_scars != scar_data)
+			WRITE_PLAYER_SAVE(S, document, scar_key, scar_data)
+			changed = TRUE
+	if(changed)
+		var/datum/player_save_character_transaction/transaction = patch_context["transaction"]
+		if(!commit_character_save(S, slot, transaction))
+			return
+	if(is_selected_slot)
+		nif_persistent_data = nif_data
+		if(save_scars && scars_list["[scar_index]"] != scar_data)
+			var/datum/character_setup/setup = character_setup_ui
+			var/setup_was_saved = setup && setup.saved_character_state == setup.character_state()
+			scars_list["[scar_index]"] = scar_data
+			if(setup_was_saved)
+				setup.record_saved_state()
 
 /datum/preferences/proc/queue_save_char(save_in, silent)
 	if(parent && !silent)
