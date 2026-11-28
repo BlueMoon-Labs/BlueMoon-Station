@@ -86,6 +86,23 @@
 	TEST_ASSERT_EQUAL(dead.getBruteLoss(), 0, "Волна не атакует трупы.")
 
 /// Сервер отвергает неизученные способности, чужое тело и расход отсутствующего резонанса.
+/// Значок резонанса не говорит о лире и Крещендо раньше, чем они изучены.
+/datum/unit_test/heretic_echo_resource_state_follows_knowledge/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_ECHO
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/state = echo.combat_resource_state()
+	TEST_ASSERT(findtext(state, "Прослушек: 0 из [HERETIC_ECHO_TAP_LIMIT]"), "С начала пути значок считает прослушки: [state]")
+	TEST_ASSERT(!findtext(state, "Рисунок повторов") && !findtext(state, "Резонаторов") && !findtext(state, "лиры"), "Без лиры значок молчит о рисунке и резонаторах: [state]")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/echo_fork)
+	state = echo.combat_resource_state()
+	TEST_ASSERT(findtext(state, "Рисунок повторов: крест") && findtext(state, "Резонаторов: 0 из"), "С лирой значок называет рисунок и резонаторы: [state]")
+	TEST_ASSERT(!findtext(state, "Выберите свой резонатор"), "Без Крещендо выбирать резонатор незачем: [state]")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_crescendo)
+	state = echo.combat_resource_state()
+	TEST_ASSERT(findtext(state, "Выберите свой резонатор"), "С Крещендо значок подсказывает выбор резонатора: [state]")
+
 /datum/unit_test/heretic_echo_authority/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	heretic.selected_path = PATH_ECHO

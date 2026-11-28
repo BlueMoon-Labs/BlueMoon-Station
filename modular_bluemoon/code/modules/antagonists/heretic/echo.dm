@@ -266,10 +266,17 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	combat_resource = min(combat_resource, combat_resource_max)
 	notify_resource_changed()
 
+/// Рисунок и резонаторы - только с лирой, выбор резонатора - когда есть что повторять: Крещендо или Последняя служба.
 /datum/eldritch_knowledge/base_echo/combat_resource_state()
-	. = "Рисунок повторов: [diagonal_echo ? "диагонали" : "крест"]. Резонаторов: [length(resonators)] из [HERETIC_ECHO_RESONATOR_LIMIT]. Прослушек: [length(taps)] из [HERETIC_ECHO_TAP_LIMIT]."
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(echo_body)
+	var/has_lyre = !!heretic?.get_knowledge(/datum/eldritch_knowledge/echo_fork)
+	. = has_lyre ? "Рисунок повторов: [diagonal_echo ? "диагонали" : "крест"]. Резонаторов: [length(resonators)] из [HERETIC_ECHO_RESONATOR_LIMIT]. " : ""
+	. += "Прослушек: [length(taps)] из [HERETIC_ECHO_TAP_LIMIT]."
 	var/obj/structure/heretic_echo_resonator/conductor = conductor_ref?.resolve()
-	. += conductor ? " Лира направляет поздние отзвуки через выбранный резонатор. Связь требует открытой линии в семи клетках." : " Выберите свой резонатор щелчком лиры: он повторит Крещендо и Последнюю службу."
+	if(conductor)
+		. += " Лира направляет поздние отзвуки через выбранный резонатор. Связь требует открытой линии в семи клетках."
+	else if(has_lyre && (heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_crescendo) || heretic.get_knowledge(/datum/eldritch_knowledge/final_eldritch/echo_final)))
+		. += " Выберите свой резонатор щелчком лиры: он повторит Крещендо и Последнюю службу."
 
 /datum/eldritch_knowledge/base_echo/proc/harvest(mob/living/user)
 	if(!can_use(user) || !COOLDOWN_FINISHED(src, resource_harvest))
