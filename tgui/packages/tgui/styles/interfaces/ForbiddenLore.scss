@@ -392,6 +392,7 @@
     &--Dusk { --oath-color: #b8913f; }
     &--Lead { --oath-color: #66717f; }
     &--Hammer { --oath-color: #a8582e; }
+    &--Plague { --oath-color: #7a8c2e; }
   }
   &__oathName { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 260ms ease, color 160ms ease; }
   &__pathCard:hover &__oathName, &__pathCard[aria-pressed='true'] &__oathName { color: var(--accent); background-size: 100% 1px; }
@@ -688,6 +689,7 @@
 @keyframes heretic-reveal-dance { 0% { opacity: 0; transform: translateX(-6px) rotate(-.6deg); } 60% { transform: translateX(2px); } 100% { opacity: 1; transform: none; } }
 @keyframes heretic-reveal-lead { 0% { opacity: 0; transform: translateX(3px); } 12% { opacity: 1; transform: translateX(-2px); } 30% { transform: translateX(1px); } 100% { transform: none; } }
 @keyframes heretic-reveal-hammer { 0% { opacity: 0; transform: translateY(-3px); } 14% { opacity: 1; transform: translateY(1px); } 28% { transform: translateY(-.5px); } 100% { transform: none; } }
+@keyframes heretic-reveal-plague { 0% { opacity: 0; transform: scaleY(1.04); filter: blur(1.5px) sepia(.7); } 55% { opacity: .85; transform: scaleY(.995); filter: blur(.4px) sepia(.3); } 100% { opacity: 1; transform: none; filter: none; } }
 @keyframes heretic-reveal-blade { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes heretic-reveal-lock { 0% { opacity: 0; clip-path: inset(0 50% 0 50%); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
 

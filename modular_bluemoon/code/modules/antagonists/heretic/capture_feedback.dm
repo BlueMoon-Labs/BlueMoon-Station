@@ -91,6 +91,7 @@ GLOBAL_LIST_INIT(heretic_capture_latch_sounds, list(
 	"dusk_grip" = 'modular_bluemoon/sound/heretic/capture/dusk_latch.ogg',
 	"hammer_nail" = 'modular_bluemoon/sound/heretic/capture/hammer_latch.ogg',
 	"lead_named" = 'modular_bluemoon/sound/heretic/capture/lead_latch.ogg',
+	"plague_fever" = 'modular_bluemoon/sound/heretic/capture/plague_latch.ogg',
 ))
 
 /// Метка захвата по источнику удержания: у сна-захвата это метка усыпившего захвата.

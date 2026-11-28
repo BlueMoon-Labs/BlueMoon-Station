@@ -11,6 +11,7 @@ const makeData = (overrides: Partial<ForbiddenLoreData> = {}): ForbiddenLoreData
     ['Lock', 'Замок'], ['Tide', 'Пучина'], ['Glass', 'Стекло'], ['Blood', 'Кровь'],
     ['Echo', 'Эхо'], ['Sand', 'Песок'], ['Wax', 'Воск'], ['Spirit', 'Дух'],
     ['Dance', 'Пляска'], ['Lead', 'Свинец'], ['Dusk', 'Сумрак'], ['Hammer', 'Молот'],
+    ['Plague', 'Мор'],
   ].map(([id, name]) => ({
     id, name, desc: `Учение: ${name}.`, strengths: ['Своя тактика.'], weaknesses: ['Своя уязвимость.'],
     innate_name: `Черта: ${name}`, innate_desc: `Врождённое свойство: ${name}.`,
@@ -380,7 +381,7 @@ describe('Гримуар еретика', () => {
     }
   });
 
-  test.each([['Lock', 'key'], ['Void', 'frost'], ['Lead', 'smoke'], ['Hammer', 'glow'], ['Hammer', 'sparks'], ['Ash', 'flame'], ['Ash', 'ember'], ['Rust', 'gear'], ['Rust', 'drop'], ['Flesh', 'flap'], ['Flesh', 'veins'], ['Blade', 'glint'], ['Moon', 'smile'], ['Cosmic', 'pricks'], ['Tide', 'flood'], ['Blood', 'drop'], ['Echo', 'staff'], ['Echo', 'answer'], ['Sand', 'trickle'], ['Sand', 'gust'], ['Wax', 'drip'], ['Wax', 'face'], ['Spirit', 'name'], ['Spirit', 'damp'], ['Dance', 'steps'], ['Dance', 'notes']])('%s: книга мастерской - свой правый лист, слой события и без старой рамки', async (path, sheet) => {
+  test.each([['Lock', 'key'], ['Void', 'frost'], ['Lead', 'smoke'], ['Hammer', 'glow'], ['Hammer', 'sparks'], ['Plague', 'flies'], ['Plague', 'drip'], ['Ash', 'flame'], ['Ash', 'ember'], ['Rust', 'gear'], ['Rust', 'drop'], ['Flesh', 'flap'], ['Flesh', 'veins'], ['Blade', 'glint'], ['Moon', 'smile'], ['Cosmic', 'pricks'], ['Tide', 'flood'], ['Blood', 'drop'], ['Echo', 'staff'], ['Echo', 'answer'], ['Sand', 'trickle'], ['Sand', 'gust'], ['Wax', 'drip'], ['Wax', 'face'], ['Spirit', 'name'], ['Spirit', 'damp'], ['Dance', 'steps'], ['Dance', 'notes']])('%s: книга мастерской - свой правый лист, слой события и без старой рамки', async (path, sheet) => {
     setupStore(makeData({ selected_path: path }));
     const view = await renderBook();
     const root = view.container.querySelector(`[data-book-path="${path}"]`) as HTMLElement;
@@ -564,12 +565,13 @@ describe('Гримуар еретика', () => {
     ['Cosmic', 'Космос'], ['Glass', 'Стекло'], ['Blood', 'Кровь'],
     ['Echo', 'Эхо'], ['Sand', 'Песок'], ['Wax', 'Воск'], ['Spirit', 'Дух'],
     ['Dance', 'Пляска'], ['Lead', 'Свинец'], ['Dusk', 'Сумрак'], ['Hammer', 'Молот'],
+    ['Plague', 'Мор'],
   ])('%s: показывает все пути, подтверждает обет и отправляет только идентификатор знания', async (path, name) => {
     const data = makeData();
     const { topic } = setupStore(data);
     await renderBook();
     const index = screen.getByRole('navigation', { name: 'Пути Мансуса' });
-    expect(within(index).getAllByRole('button')).toHaveLength(19);
+    expect(within(index).getAllByRole('button')).toHaveLength(20);
     expect(screen.getByRole('heading', { name: 'Как выбрать путь' })).toBeTruthy();
     fireEvent.click(within(index).getByRole('button', { name }));
     expect(screen.getByRole('heading', { name })).toBeTruthy();
@@ -1069,7 +1071,7 @@ describe('Структурированный кодекс', () => {
     expect(card.querySelector('.HereticBook__cardLine')?.textContent).toBe('Бьёт светом из-за угла.');
     expect(card.querySelector('.HereticBook__difficulty')?.getAttribute('aria-label')).toBe('Сложность 1 из 3');
     expect(within(within(index).getByRole('region', { name: 'Для опытных' })).getAllByRole('button').map((entry) => entry.getAttribute('aria-label'))).toEqual(['Пляска']);
-    expect(within(index).getAllByRole('button')).toHaveLength(19);
+    expect(within(index).getAllByRole('button')).toHaveLength(20);
     fireEvent.click(card);
     expect(screen.getByRole('heading', { name: 'Стекло' })).toBeTruthy();
     expect(card.getAttribute('aria-pressed')).toBe('true');
@@ -1091,7 +1093,7 @@ describe('Структурированный кодекс', () => {
     expect(rhythm.getAttribute('aria-pressed')).toBe('false');
     expect(within(index).getAllByRole('button').map((card) => card.getAttribute('aria-label'))).toEqual(['Стекло']);
     fireEvent.click(filter.getByRole('button', { name: 'дальний бой' }));
-    expect(within(index).getAllByRole('button')).toHaveLength(19);
+    expect(within(index).getAllByRole('button')).toHaveLength(20);
     expect(readActions(topic)).toHaveLength(0);
   });
 

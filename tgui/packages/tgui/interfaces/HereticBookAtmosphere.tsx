@@ -16,6 +16,7 @@ export const bookWorkshopSheets: Record<string, readonly string[]> = {
   Void: ['frost'],
   Lead: ['smoke'],
   Hammer: ['glow', 'sparks'],
+  Plague: ['flies', 'drip'],
   Ash: ['flame', 'ember'],
   Rust: ['gear', 'drop'],
   Flesh: ['flap', 'veins'],
@@ -53,6 +54,7 @@ const interactions: Record<string, string> = {
   Dusk: 'Повернуть треснувший нимб на застёжке',
   Lead: 'Качнуть стреляную гильзу на цепочке',
   Hammer: 'Качнуть кованый молоточек на цепи',
+  Plague: 'Качнуть склянку с мухой на грязном бинте',
 };
 
 // Частицы закреплены за переплётом: нажатия не создают новых элементов.
@@ -80,6 +82,7 @@ const moteKinds: Record<string, { style: MoteStyle; shape: 'dot' | 'flake' | 'sp
   Dusk: { style: 'fall', shape: 'feather' },
   Lead: { style: 'fall', shape: 'spark' },
   Hammer: { style: 'rise', shape: 'spark' },
+  Plague: { style: 'drift', shape: 'dot' },
 };
 
 // Кромки: внешние поля и корешок, текст страниц не перекрывается.

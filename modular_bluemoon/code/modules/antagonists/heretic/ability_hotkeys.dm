@@ -119,6 +119,9 @@
 /obj/effect/proc_holder/spell/pointed/heretic_feint
 	aim_assist_radius = 1
 
+/obj/effect/proc_holder/spell/pointed/heretic_plague/fever
+	aim_assist_radius = 1
+
 /obj/effect/proc_holder/spell/pointed/heretic_blood
 	aim_assist_radius = 1
 

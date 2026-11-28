@@ -29,6 +29,7 @@ describe('Живой переплёт гримуара', () => {
     ['Dusk', 'Повернуть треснувший нимб на застёжке'],
     ['Lead', 'Качнуть стреляную гильзу на цепочке'],
     ['Hammer', 'Качнуть кованый молоточек на цепи'],
+    ['Plague', 'Качнуть склянку с мухой на грязном бинте'],
   ])('%s: отдельная доступная игрушка откликается и возвращается в покой', (path, label) => {
     render(<HereticBookAtmosphere path={path} presentation="living" reducedMotion={false} />);
     const toy = screen.getByRole('button', { name: label });

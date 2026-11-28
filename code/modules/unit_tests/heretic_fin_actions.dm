@@ -131,6 +131,11 @@
 		PATH_HAMMER = list(
 			/obj/effect/proc_holder/spell/self/heretic_hammer/swing,
 		),
+		PATH_PLAGUE = list(
+			/obj/effect/proc_holder/spell/self/heretic_plague/breath,
+			/obj/effect/proc_holder/spell/self/heretic_plague/strain,
+			/obj/effect/proc_holder/spell/self/heretic_plague/harvest,
+		),
 	)
 	for(var/knowledge_type in subtypesof(/datum/eldritch_knowledge/spell))
 		var/datum/eldritch_knowledge/spell/knowledge = knowledge_type

@@ -218,6 +218,12 @@
 	lefthand_file = 'modular_bluemoon/icons/obj/heretic_blades_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/obj/heretic_blades_righthand.dmi'
 
+/obj/item/melee/sickly_blade/plague
+	lefthand_file = 'modular_bluemoon/icons/obj/heretic_blades_plague_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/obj/heretic_blades_plague_righthand.dmi'
+	inhand_x_dimension = 48
+	inhand_y_dimension = 36
+
 /obj/item/clothing/suit/hooded/cultrobes/eldritch/equipped(mob/user, slot)
 	. = ..()
 	attune_robes(user)

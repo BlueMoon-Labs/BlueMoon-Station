@@ -518,6 +518,16 @@
 	fire = 20
 	acid = 20
 
+/datum/armor/heretic_plague
+	melee = 50
+	bullet = 40
+	laser = 50
+	energy = 60
+	bomb = 35
+	bio = 100
+	fire = 20
+	acid = 20
+
 /datum/armor/heretic_rust
 	melee = 60
 	bullet = 55

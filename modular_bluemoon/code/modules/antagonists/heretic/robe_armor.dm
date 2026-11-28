@@ -12,6 +12,7 @@ GLOBAL_LIST_INIT(heretic_robe_armor, list(
 	PATH_LEAD = /datum/armor/heretic_lead,
 	PATH_LOCK = /datum/armor/heretic_lock,
 	PATH_MOON = /datum/armor/heretic_moon,
+	PATH_PLAGUE = /datum/armor/heretic_plague,
 	PATH_RUST = /datum/armor/heretic_rust,
 	PATH_SAND = /datum/armor/heretic_sand,
 	PATH_SPIRIT = /datum/armor/heretic_spirit,

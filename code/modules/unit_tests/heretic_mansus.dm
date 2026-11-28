@@ -745,7 +745,7 @@ GLOBAL_LIST_INIT(heretic_mansus_test_rows, list(
 		for(var/event in list("ambience", "pickup", "deposit", "warning", "hit", "escape", "step"))
 			TEST_ASSERT(isfile(theme[event]), "Звук [theme_id]/[event] включён в ресурсы.")
 	var/list/rule_states = icon_states('modular_bluemoon/icons/obj/heretic_mansus_rules.dmi')
-	for(var/state in list("ash_ember", "rust_plate", "rust_plate_broken", "flesh_sphincter", "flesh_sphincter_closed", "void_ice", "blade_strip", "blade_strike", "cosmic_portal", "lock_key", "lock_door", "sand_hourglass", "sand_hourglass_spent", "spirit_cage", "spirit_cage_open", "spirit_soul", "blood_step", "dance_beat_tile", "dance_beat_tile_rest", "lead_lane_warn", "lead_lane_shot", "lead_target", "lead_target_hit", "dusk_lamp", "dusk_lamp_off", "dusk_grasp", "hammer_shadow", "hammer_strike"))
+	for(var/state in list("ash_ember", "rust_plate", "rust_plate_broken", "flesh_sphincter", "flesh_sphincter_closed", "void_ice", "blade_strip", "blade_strike", "cosmic_portal", "lock_key", "lock_door", "sand_hourglass", "sand_hourglass_spent", "spirit_cage", "spirit_cage_open", "spirit_soul", "blood_step", "dance_beat_tile", "dance_beat_tile_rest", "lead_lane_warn", "lead_lane_shot", "lead_target", "lead_target_hit", "dusk_lamp", "dusk_lamp_off", "dusk_grasp", "hammer_shadow", "hammer_strike", "plague_fog_warn", "plague_fog"))
 		TEST_ASSERT(state in rule_states, "Спрайт правила [state] существует.")
 	var/list/guidance_states = icon_states('modular_bluemoon/icons/obj/heretic_mansus_guidance.dmi')
 	for(var/state in list("trail", "sanctuary", "niche", "name"))
@@ -1345,6 +1345,27 @@ GLOBAL_LIST_INIT(heretic_mansus_test_rows, list(
 	TEST_ASSERT(!(get_turf(victim) in rule.shadowed), "Жертва сошла с тени.")
 	TEST_ASSERT(!rule.strike(), "Сошедшего с тени молот не задевает.")
 	TEST_ASSERT_EQUAL(visit.hits_taken, 1, "Мимо тени ударов нет.")
+
+/// Чумной лазарет: туман вспухает под жертвой и рядом, через секунду травит; сошедшего с тумана не задевает.
+/datum/unit_test/heretic_mansus_rule_plague/Run()
+	var/list/fixture = make_mansus_fixture(path_id = PATH_PLAGUE)
+	var/mob/living/carbon/human/victim = fixture["victim"]
+	var/datum/heretic_mansus_visit/visit = fixture["visit"]
+	var/datum/heretic_mansus_rule/plague/rule = visit.rule
+	victim.forceMove(mansus_tile(visit, 5, 13))
+	TEST_ASSERT(rule.swell(), "Туман вспухает.")
+	TEST_ASSERT(get_turf(victim) in rule.fogged, "Туман ложится под жертву.")
+	TEST_ASSERT(length(rule.fogged) > 1, "Туман ложится и рядом.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_mansus_plague_fog_warn) in get_turf(victim), "Туман виден заранее.")
+	TEST_ASSERT_EQUAL(visit.hits_taken, 0, "До яда жертва цела.")
+	TEST_ASSERT(rule.poison(), "Туман становится ядовитым.")
+	TEST_ASSERT_EQUAL(visit.hits_taken, 1, "Стоявшую в тумане жертву травит.")
+	visit.next_hazard_hit = 0
+	TEST_ASSERT(rule.swell(), "Туман вспухает снова.")
+	victim.forceMove(mansus_tile(visit, 2, 2))
+	TEST_ASSERT(!(get_turf(victim) in rule.fogged), "Жертва сошла с тумана.")
+	TEST_ASSERT(!rule.poison(), "Сошедшего с тумана не травит.")
+	TEST_ASSERT_EQUAL(visit.hits_taken, 1, "Мимо тумана яда нет.")
 
 /// Клетка фикстурной раскладки: столбец и строка от 1 до 33, строки с севера.
 /datum/unit_test/proc/mansus_tile(datum/heretic_mansus_visit/visit, column, row)

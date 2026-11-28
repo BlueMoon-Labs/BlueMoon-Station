@@ -150,7 +150,7 @@ const useLoreBackend = () => {
 
 const chapters = ['Путь', 'Знания', 'Ритуалы', 'Охота', 'Помощь'] as const;
 type Chapter = typeof chapters[number];
-const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX'];
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 const bookTitles: Record<string, string> = {
   Unbound: 'Кодекс Рубцов', Ash: 'Псалтирь последнего огня', Rust: 'Железный завет',
   Flesh: 'Анатомия голода', Void: 'Палимпсест зимы', Blade: 'Трактат о последнем ударе',
@@ -163,6 +163,7 @@ const bookTitles: Record<string, string> = {
   Dusk: 'Часослов падшего света',
   Lead: 'Устав последнего выстрела',
   Hammer: 'Наковальня без дна',
+  Plague: 'Чёрный лазарет',
 };
 
 /** Пути со своей правой страницей: assets/heretic-<путь>-recto.webp. */

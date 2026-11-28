@@ -87,6 +87,7 @@
   &--Dusk &__corner::after { left: 27%; top: 27%; background: radial-gradient(circle, #fbfaf0 0 1.2px, #dcdbc099 2.4px, transparent 7px); filter: none; }
   &--Lead { --band-1: #3a4048; --band-2: #d7b56a; --mote: #e0c27a; --mote-glow: #ff5a4a33; }
   &--Hammer { --band-1: #2a2220; --band-2: #c0662f; --mote: #f0a050; --mote-glow: #ff7a2a66; }
+  &--Plague { --band-1: #3d4a1a; --band-2: #c9b458; --mote: #c9b458; --mote-glow: #7a8c2e66; }
 
   &__burst { position: absolute; right: -5px; top: calc(50% + 70px); width: 0; height: 0; }
   &__burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--mote); box-shadow: 0 0 6px var(--mote-glow); opacity: 0; }

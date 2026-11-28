@@ -132,6 +132,14 @@
 	heft.unbind()
 	TEST_ASSERT(smith.has_movespeed_modifier(/datum/movespeed_modifier/equipment_speedmod), "Без черты громоздкое в руках снова замедляет.")
 	TEST_ASSERT(!LAZYACCESS(smith.movespeed_mod_immunities, "[/datum/movespeed_modifier/pull_slowdown]"), "Без черты тащить снова тяжело.")
+	var/datum/heretic_innate/plague/carrier = create_path(PATH_PLAGUE)
+	var/mob/living/carbon/human/doctor = carrier.body
+	var/tox_before = doctor.physiology.tox_mod
+	TEST_ASSERT(HAS_TRAIT(doctor, TRAIT_VIRUSIMMUNE), "Носитель Мора не болеет.")
+	TEST_ASSERT(findtext(jointext(doctor.examine(doctor), " "), "лазаретом"), "От носителя пахнет лазаретом.")
+	carrier.unbind()
+	TEST_ASSERT(!HAS_TRAIT(doctor, TRAIT_VIRUSIMMUNE), "Без черты болезни снова берут.")
+	TEST_ASSERT_EQUAL(doctor.physiology.tox_mod, tox_before * 2, "Без черты токсины снова ранят в полную силу.")
 
 /// Ответные черты получают заряд только от фактических ранений.
 /datum/unit_test/heretic_innates/damage/Run()
