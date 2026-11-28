@@ -187,6 +187,11 @@
 		download_completion = 0
 		download_error = "Встроенный радиомодуль недоступен - загрузка прервана."
 		return
+	if(!has_ntnet())
+		QDEL_NULL(downloading_app)
+		download_completion = 0
+		download_error = "Нет подключения к NTNet - загрузка прервана."
+		return
 	download_completion = min(downloading_app.size, (world.time - download_start_time) / 10 * download_speed)
 	if(download_completion < downloading_app.size)
 		return
@@ -365,6 +370,8 @@
 			if(P && !P.undeletable)
 				if(virtual_computer && virtual_computer.active_program == P)
 					virtual_computer.active_program = null
+				if(virtual_computer && !QDELETED(virtual_computer))
+					virtual_computer.remove_file(P)
 				installed_apps -= P
 				qdel(P)
 			return TRUE
@@ -417,8 +424,25 @@
 	if(owner_mob)
 		forceMove(owner_mob)
 
+/obj/item/modular_computer/synth_internal/Destroy()
+	synth_owner = null
+	return ..()
+
 /obj/item/modular_computer/synth_internal/install_default_programs()
 	return
+
+/// Питается внутренним запасом синтетика, поэтому не отключается на первом тике.
+/obj/item/modular_computer/synth_internal/use_power(amount = 0)
+	if(!synth_owner || synth_owner.stat == DEAD)
+		return FALSE
+	if(synth_owner.nutrition > 0.1)
+		synth_owner.nutrition -= 0.1
+		return TRUE
+	var/obj/item/stock_parts/cell/cell = synth_owner.synth_battery
+	if(cell && cell.charge > 0)
+		cell.use(1)
+		return TRUE
+	return FALSE
 
 /obj/item/modular_computer/synth_internal/get_ntnet_status(specific_action = 0)
 	if(synth_owner)

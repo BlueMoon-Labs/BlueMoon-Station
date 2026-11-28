@@ -747,11 +747,12 @@ GENETICS SCANNER
 			missing_organs += list(list("name" = organ_name, "icon" = organ_icon))
 			missing_organ_report += "<b style='white-space:nowrap'><img src='data:image/png;base64,[organ_icon]' width='24' height='24' style='vertical-align:middle'> [html_encode(organ_name)]</b>"
 		if(ishuman(M) && isrobotic(M))
-			var/charge_percent = clamp(round(H.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
 			var/battery_present = !!H.synth_battery
+			var/charge_percent = battery_present ? clamp(round(H.synth_battery.percent(), 1), 0, 100) : 0
+			var/internal_supply = clamp(round(H.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
 			var/battery_icon = icon2base64html(battery_present ? H.synth_battery : /obj/item/stock_parts/cell, sourceonly = TRUE)
 			var/battery_name = battery_present ? capitalize(H.synth_battery.name) : "Батарея"
-			var/battery_status = battery_present ? "Заряд: [charge_percent]%." : "Батарея не установлена."
+			var/battery_status = battery_present ? "Заряд ячейки: [charge_percent]%. Внутренний запас питания: [internal_supply]%." : "Батарея не установлена. Внутренний запас питания: [internal_supply]%."
 			organ_data += list(list(
 				"name" = battery_name,
 				"icon" = battery_icon,

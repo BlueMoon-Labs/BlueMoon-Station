@@ -1684,12 +1684,17 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 			return TRUE
 		if(open_head)
 			synth_head_panel_open = !synth_head_panel_open
+			// Панели взаимоисключающи: открытие одной закрывает другую.
+			if(synth_head_panel_open)
+				battery_panel_open = FALSE
 			visible_message(
 				span_notice("[user] [synth_head_panel_open ? "открывает" : "закрывает"] панель ключей на голове [src]."),
 				span_notice("Вы [synth_head_panel_open ? "открываете" : "закрываете"] панель ключей в голове."),
 			)
 		else
 			battery_panel_open = !battery_panel_open
+			if(battery_panel_open)
+				synth_head_panel_open = FALSE
 			visible_message(
 				span_notice("[user] [battery_panel_open ? "открывает" : "закрывает"] панель батареи на [src]."),
 				span_notice("Вы [battery_panel_open ? "открываете" : "закрываете"] панель батареи."),

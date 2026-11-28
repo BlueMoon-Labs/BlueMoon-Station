@@ -335,7 +335,7 @@ const RadioPanel = props => {
               maxValue={maxFrequency / 10}
               value={frequency / 10}
               format={value => toFixed(value, 1)}
-              onDrag={(event, value) => act('frequency', { adjust: value - frequency / 10 })}
+              onDrag={(event, value) => act('frequency', { tune: value })}
             />
           )}
           {!!tunedChannel && (

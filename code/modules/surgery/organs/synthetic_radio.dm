@@ -57,6 +57,12 @@
 		radio.recalculateChannels()
 	to_chat(owner, span_warning("Встроенная радиосистема повреждена ЭМИ!"))
 
+/// Полное восстановление органа сбрасывает и накопленное ЭМИ-повреждение.
+/obj/item/organ/synthetic_radio/setOrganDamage(d)
+	if(d <= 0)
+		emp_damage = 0
+	return ..()
+
 /obj/item/organ/synthetic_radio/clear_emp_damage()
 	if(QDELETED(src))
 		return
