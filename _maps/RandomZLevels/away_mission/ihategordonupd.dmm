@@ -12728,6 +12728,14 @@
 	pixel_x = 0;
 	pixel_y = 31
 	},
+/obj/item/storage/part_replacer/bluespace/tier5,
+/obj/structure/window/reinforced/spawner/north{
+	dir = 4
+	},
+/obj/structure/window/reinforced/spawner/north{
+	dir = 8
+	},
+/obj/machinery/door/window/brigdoor/southleft,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "dzr" = (
@@ -13225,14 +13233,6 @@
 /obj/effect/turf_decal/stripes/yellow/line,
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/big_offices)
-"dDK" = (
-/obj/structure/urbanismbigcrate/alt{
-	icon_state = "pipes2";
-	pixel_x = -4;
-	pixel_y = 1
-	},
-/turf/open/floor/plasteel/dark,
-/area/awaymission/ihategordon/dorm_rooms)
 "dDW" = (
 /obj/machinery/light/urbanism_tube{
 	dir = 1
@@ -30011,7 +30011,6 @@
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/rocks)
 "inh" = (
-/obj/structure/table/reinforced,
 /obj/machinery/light/cold{
 	dir = 8
 	},
@@ -64677,6 +64676,11 @@
 /mob/living/simple_animal/hostile/blackmesa/xen/bullsquid/alt1,
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
+"rZI" = (
+/obj/item/fireaxe/strange_axe,
+/obj/structure/table/reinforced,
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "rZK" = (
 /obj/effect/awaymission/blackmesa/bombardment_initiator{
 	trigger_id = 3
@@ -70371,6 +70375,14 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"tDP" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "pipes2";
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "tDW" = (
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 1
@@ -82346,8 +82358,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "xfG" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/part_replacer/bluespace/tier5,
+/obj/machinery/modular_computer/console/preset,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "xfQ" = (
@@ -102206,7 +102217,7 @@ pJR
 pJR
 nUr
 iRL
-lFv
+eSS
 lFv
 lFv
 iRL
@@ -102463,7 +102474,7 @@ pJR
 pJR
 nUr
 iRL
-lFv
+rZI
 lFv
 lFv
 iRL
@@ -102720,7 +102731,7 @@ pJR
 pJR
 nUr
 iRL
-lFv
+eSS
 lFv
 lFv
 iRL
@@ -117405,7 +117416,7 @@ iRL
 lFv
 lFv
 lFv
-dDK
+tDP
 iRL
 nUr
 nUr
@@ -172446,7 +172457,7 @@ nUr
 sFP
 sFP
 sFP
-qFD
+fXg
 qFD
 qFD
 sFP
