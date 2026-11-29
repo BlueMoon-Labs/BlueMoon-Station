@@ -348,6 +348,7 @@
 #include "heretic_plague_lesson.dm"
 #include "heretic_plague_powers.dm"
 #include "heretic_plague_visuals.dm"
+#include "heretic_rite_reservation.dm"
 #include "heretic_robe_armor.dm"
 #include "heretic_role_exit.dm"
 #include "heretic_side_lore.dm"

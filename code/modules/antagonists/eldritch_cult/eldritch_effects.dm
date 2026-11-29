@@ -39,7 +39,7 @@
 /obj/effect/eldritch/examine(mob/user)
 	. = ..()
 	if(IS_HERETIC(user))
-		. += span_notice("Положите компоненты на руну или рядом с ней и коснитесь круга, чтобы выбрать изученный ритуал. Перемещение компонентов прервёт обряд.")
+		. += span_notice("Положите компоненты на руну или рядом с ней и коснитесь круга, чтобы выбрать изученный ритуал. Перемещение компонентов прервёт обряд; тела, которые вы тащили, на старте отпускаются.")
 		. += span_notice("Поверженную цель охоты на своей руне или рядом можно увести в изнанку, подальше от свидетелей: коснитесь руны с намерением «Помощь» и выберите «[HERETIC_POCKET_RUNE_CHOICE]».")
 		var/preparation = preparation_hint(user)
 		if(preparation)
@@ -201,6 +201,11 @@
 		if(isstack(ingredient))
 			var/obj/item/stack/stack = ingredient
 			reserved_stack_amounts[stack] = stack.amount
+		// Тело, которое не отпустили, уехало бы за шагнувшим исполнителем и сорвало обряд.
+		ingredient.pulledby?.stop_pulling()
+		if(isliving(ingredient))
+			var/mob/living/body = ingredient
+			body.buckled?.pulledby?.stop_pulling()
 		RegisterSignal(ingredient, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING), PROC_REF(on_ingredient_changed))
 	return TRUE
 
@@ -209,10 +214,26 @@
 	ritual_interrupted = TRUE
 	if(source && (source == ritual_user || source == ascension_preview_mind))
 		ritual_interrupt_reason ||= "Исполнитель вышел из игры, пропал или сменил тело."
-	else
-		ritual_interrupt_reason ||= "Компонент обряда перемещён или удалён."
+	else if(!ritual_interrupt_reason)
+		ritual_interrupt_reason = ingredient_change_reason(source)
 	clear_hunt_stasis()
 	clear_ascension_body_preview()
+
+/obj/effect/eldritch/proc/ingredient_change_reason(atom/movable/ingredient)
+	if(!istype(ingredient))
+		return "Компонент обряда исчез."
+	if(QDELETED(ingredient))
+		return "Компонент «[ingredient.name]» исчез."
+	var/mob/living/body = ingredient
+	var/atom/movable/puller = ingredient.pulledby || (isliving(body) && body.buckled?.pulledby)
+	if(puller)
+		log_game("Компонент обряда «[ingredient.name]» у руны в [AREACOORD(src)] сдвинут: его тащит [key_name(puller)].")
+		return "Компонент «[ingredient.name]» сдвинут: его тащит [puller]."
+	if(ismob(ingredient.loc))
+		return "Компонент «[ingredient.name]» поднят: его взял [ingredient.loc]."
+	if(!isturf(ingredient.loc))
+		return "Компонент «[ingredient.name]» убран в [ingredient.loc]."
+	return "Компонент «[ingredient.name]» сдвинут с места."
 
 /// Moved приходит раньше COMSIG_MOB_CLIENT_MOVE, поэтому решение о сдвиге принимает ritual_valid на следующем тике.
 /obj/effect/eldritch/proc/on_ritual_user_moved(datum/source)
@@ -337,7 +358,7 @@
 		return FALSE
 	for(var/atom/movable/ingredient in reserved_atoms)
 		if(QDELETED(ingredient) || ingredient.loc != reserved_locations[ingredient] || !isturf(ingredient.loc) || get_dist(ingredient, src) > 1)
-			ritual_interrupt_reason ||= "Компонент обряда перемещён или удалён."
+			ritual_interrupt_reason ||= ingredient_change_reason(ingredient)
 			return FALSE
 		if(GLOB.heretic_ritual_reservations[ingredient] != src)
 			ritual_interrupt_reason ||= "Компонент больше не закреплён за этой руной."
@@ -403,7 +424,7 @@
 	if(ascension_announced)
 		ascension_crescendo = new(get_turf(src), heretic.selected_path, ritual_duration, src, user)
 	protect_ritual_user(user)
-	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны и не трогайте компоненты на ней; руки свободны, предметы в них можно менять. Пока идёт обряд, с вами нельзя поменяться местами."))
+	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны и не трогайте компоненты на ней, тела-компоненты отпущены, не берите их снова; руки свободны, предметы в них можно менять. Пока идёт обряд, с вами нельзя поменяться местами."))
 	log_game("[key_name(user)] начинает ритуал «[ritual.name]» в [AREACOORD(src)].")
 	flick("[icon_state]_active", src)
 	playsound(src, 'modular_bluemoon/sound/heretic/ritual_begin.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_exponent = 10, ignore_walls = FALSE)
@@ -469,6 +490,7 @@
 		if(finale.finished || heretic?.ascended)
 			return "Вы уже вознеслись: второго вознесения не бывает."
 	var/list/missing = list()
+	var/list/missing_types = list()
 	var/list/requirements = list()
 	for(var/required_type in ritual.required_atoms)
 		requirements[required_type]++
@@ -497,6 +519,7 @@
 					near_miss = " ([heretic_ritual_ingredient_name(candidate.type)] не подходит)"
 					break
 			missing += "[heretic_ritual_ingredient_name(required_type)] ×[shortfall][near_miss]"
+			missing_types += required_type
 	if(length(missing))
 		var/summon_hint = ""
 		if(ritual.type == /datum/eldritch_knowledge/living_heart)
@@ -507,8 +530,9 @@
 		else if(ritual.type == /datum/eldritch_knowledge/codex_cicatrix)
 			summon_hint = " Это изготовление запасной книги. Уже выданный кодекс можно получить способностью «Призвать кодекс»."
 		else if(istype(ritual, /datum/eldritch_knowledge/final_eldritch))
-			summon_hint = " [heretic_ascension_body_hint(available_atoms, user)]"
-		return "Не хватает свободных компонентов: [jointext(missing, ", ")]. Компоненты другого незавершённого обряда недоступны.[summon_hint]"
+			summon_hint = " [heretic_ascension_body_hint(available_atoms, user)][distant_ascension_body_hint(available_atoms, user)]"
+		var/foreign_note = foreign_reserved_candidate(missing_types) ? " Компоненты другого незавершённого обряда недоступны." : ""
+		return "Не хватает свободных компонентов: [jointext(missing, ", ")].[foreign_note][summon_hint]"
 	var/block_reason = ritual.recipe_block_reason(user)
 	if(block_reason)
 		return block_reason
@@ -524,6 +548,40 @@
 			return place_reason
 		return "Нужны [HERETIC_ASCENSION_SACRIFICES] назначенных душ и [HERETIC_ASCENSION_BODIES] трупа на руне или рядом. [heretic_ascension_body_hint(available_atoms, user)]"
 	return "Особые условия обряда не выполнены. Проверьте требования выбранного ритуала в кодексе."
+
+/obj/effect/eldritch/proc/foreign_reserved_candidate(list/required_types)
+	for(var/atom/movable/nearby in range(1, src))
+		var/owner = GLOB.heretic_ritual_reservations[nearby]
+		if(!owner || owner == src)
+			continue
+		for(var/required_type in required_types)
+			if(istype(nearby, required_type))
+				return TRUE
+	return FALSE
+
+#define HERETIC_ASCENSION_BODY_SEARCH_RANGE 5
+
+/// Учебному еретику руна подсказывает ближайшее подходящее тело, лежащее чуть дальше круга.
+/obj/effect/eldritch/proc/distant_ascension_body_hint(list/available_atoms, mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	if(!heretic?.simulated)
+		return ""
+	var/valid = 0
+	for(var/mob/living/carbon/human/body in available_atoms)
+		if(heretic_ascension_body_valid(body, user))
+			valid++
+	if(valid >= HERETIC_ASCENSION_BODIES)
+		return ""
+	var/nearest
+	for(var/mob/living/carbon/human/body in range(HERETIC_ASCENSION_BODY_SEARCH_RANGE, src))
+		var/distance = get_dist(body, src)
+		if(distance <= 1 || !isturf(body.loc) || GLOB.heretic_ritual_reservations[body] || !heretic_ascension_body_valid(body, user))
+			continue
+		if(!nearest || distance < nearest)
+			nearest = distance
+	return nearest ? " Ещё одно подходящее тело лежит в [nearest] клетках: положите его на руну или вплотную." : ""
+
+#undef HERETIC_ASCENSION_BODY_SEARCH_RANGE
 
 /obj/effect/eldritch/big
 	icon = 'modular_bluemoon/icons/obj/heretic_rune.dmi'

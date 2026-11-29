@@ -148,8 +148,10 @@
 	if(!rune.ritual_valid(user, src))
 		return rune.ritual_interrupt_reason || "Обряд прерван."
 	for(var/atom/ingredient as anything in atoms)
-		if(GLOB.heretic_ritual_reservations[ingredient] != rune || QDELETED(ingredient) || !isturf(ingredient.loc) || get_dist(ingredient, ritual_turf) > 1 || ingredient.z != ritual_turf.z)
-			return "Компонент обряда перемещён или удалён."
+		if(GLOB.heretic_ritual_reservations[ingredient] != rune)
+			return "Компонент больше не закреплён за этой руной."
+		if(QDELETED(ingredient) || !isturf(ingredient.loc) || get_dist(ingredient, ritual_turf) > 1 || ingredient.z != ritual_turf.z)
+			return rune.ingredient_change_reason(ingredient)
 	return null
 
 /datum/eldritch_knowledge/proc/on_finished_recipe(mob/living/user, list/atoms, loc)
