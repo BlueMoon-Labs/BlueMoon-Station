@@ -386,6 +386,10 @@
 	plague.combat_resource = HERETIC_PLAGUE_PIPES_DASH_COST
 	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, heretic_lead_test_spot(3, 5)), "некуда"), "Окно вплотную не пускает рой: [pipes_k.pipes_block_reason(user, heretic_lead_test_spot(3, 5))]")
 	TEST_ASSERT(findtext(pipes_k.start_pipes(user, heretic_lead_test_spot(3, 5)), "некуда") && plague.combat_resource == HERETIC_PLAGUE_PIPES_DASH_COST, "Отказ рывка Миазмы не берёт.")
+	TEST_ASSERT_NULL(pipes_k.start_pipes(user, heretic_lead_test_spot(5, 3)), "Рывок к стене начат.")
+	allocate(/obj/structure/closet, heretic_lead_test_spot(5, 3))
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_at), user, heretic_lead_test_spot(3, 3)), 2 SECONDS, "возврат роя"), "Посадку загородили в полёте: рой вернулся туда, откуда рванул.")
+	TEST_ASSERT(!pipes_k.swarm, "Вернувшийся рой больше не держит еретика.")
 
 /// Прицел способности как после нажатия кнопки: следующий клик уходит в неё.
 /datum/unit_test/proc/plague_test_aim(obj/effect/proc_holder/spell/pointed/spell, mob/living/user)

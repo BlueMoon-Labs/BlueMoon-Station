@@ -435,19 +435,41 @@
 		. = list()
 	. += plague.strain.Copy()
 
-/// Гнилая плоть: труп носителя, умершего со штаммом, становится рассадником.
+/// Гнилая плоть: труп носителя, умершего со штаммом, становится рассадником; у каждого штамма свой.
 /datum/eldritch_knowledge/base_plague/proc/on_host_died(mob/living/carbon/human/host, datum/disease/heretic_plague/sick)
-	if(ishuman(host) && knows(/datum/eldritch_knowledge/plague_flesh))
-		host.AddComponent(/datum/component/heretic_plague_corpse, src)
+	if(!ishuman(host) || !knows(/datum/eldritch_knowledge/plague_flesh))
+		return
+	for(var/datum/component/heretic_plague_corpse/corpse in host.GetComponents(/datum/component/heretic_plague_corpse))
+		if(corpse.strain_serial == strain?.strain_serial)
+			return
+	host.AddComponent(/datum/component/heretic_plague_corpse, src)
+
+/datum/eldritch_knowledge/base_plague
+	COOLDOWN_DECLARE(corpse_report_gap)
+
+/// Биомонитор сообщает медбею отсек трупа, заразившего живого: без имён, не чаще раза в HERETIC_PLAGUE_CORPSE_REPORT_GAP.
+/datum/eldritch_knowledge/base_plague/proc/report_corpse(turf/place)
+	if(!place || !is_station_level(place.z) || !COOLDOWN_FINISHED(src, corpse_report_gap) || !heretic_plague_medical_ears())
+		return FALSE
+	var/area_name = get_area_name(place, TRUE)
+	if(!paperwork_radio("Биомонитор: в отсеке «[area_name]» от тела умершего заражаются живые. Тело - в мешок, морг или огонь.", RADIO_CHANNEL_MEDICAL))
+		return FALSE
+	COOLDOWN_START(src, corpse_report_gap, HERETIC_PLAGUE_CORPSE_REPORT_GAP)
+	log_game("Биомонитор сообщает медбею о трупе-рассаднике штамма мора [strain?.strain_serial] в [AREACOORD(place)].")
+	return TRUE
 
 /// Труп носителя через HERETIC_PLAGUE_CORPSE_DELAY вздувается и раз в HERETIC_PLAGUE_CORPSE_PULSE заражает живых рядом, пока его не сожгут, не освятят, не отмоют или он не догниёт.
 /datum/component/heretic_plague_corpse
-	dupe_mode = COMPONENT_DUPE_UNIQUE
+	dupe_mode = COMPONENT_DUPE_ALLOWED
 	var/datum/weakref/plague_ref
 	var/strain_serial
 	var/bloated = FALSE
+	/// Вздутый труп хоть раз выпустил мор наружу: мешок и морг держат его взаперти.
+	var/released = FALSE
+	var/reported = FALSE
 	var/rotten_at = 0
 	var/pulse_timer
+	var/turf/watched_floor
 
 /datum/component/heretic_plague_corpse/Initialize(datum/eldritch_knowledge/base_plague/plague)
 	if(!ishuman(parent) || QDELETED(plague) || !plague.strain)
@@ -460,10 +482,21 @@
 	RegisterSignal(parent, COMSIG_LIVING_REVIVE, PROC_REF(on_revived))
 	RegisterSignal(parent, COMSIG_LIVING_IGNITED, PROC_REF(on_ignited))
 	RegisterSignal(parent, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(on_exposed))
+	RegisterSignal(parent, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_cleaned))
+	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
+	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(watch_floor))
+	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_overlays))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	watch_floor()
 
 /datum/component/heretic_plague_corpse/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_REVIVE, COMSIG_LIVING_IGNITED, COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_PARENT_EXAMINE))
+	UnregisterSignal(parent, list(COMSIG_LIVING_REVIVE, COMSIG_LIVING_IGNITED, COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_COMPONENT_CLEAN_ACT, COMSIG_PARENT_ATTACKBY, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE))
+	if(watched_floor)
+		UnregisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT)
+		watched_floor = null
+	var/atom/body = parent
+	if(bloated && !QDELETED(body))
+		body.update_icon()
 
 /datum/component/heretic_plague_corpse/Destroy()
 	deltimer(pulse_timer)
@@ -502,12 +535,17 @@
 	bloated = TRUE
 	rotten_at = world.time + HERETIC_PLAGUE_CORPSE_LIFETIME
 	var/mob/living/carbon/human/body = parent
-	var/turf/place = get_turf(body)
-	log_game("Труп [key_name(body)] стал рассадником штамма мора [strain_serial] в [AREACOORD(place)].")
-	var/mob/living/heretic_body = plague().plague_body
-	if(heretic_body && heretic_body.stat != DEAD)
-		to_chat(heretic_body, span_notice("Труп носителя вздулся и сам разносит мор - [place ? get_area_name(place, TRUE) : "неизвестно где"]."))
+	body.update_icon()
+	if(contained())
+		var/turf/place = get_turf(body)
+		log_game("Труп [key_name(body)] вздулся рассадником штамма мора [strain_serial], но заперт в [AREACOORD(place)].")
+		tell_heretic("Труп носителя вздулся, но мешок, морг, бальзам или холод держат мор внутри - [place ? get_area_name(place, TRUE) : "неизвестно где"].")
 	pulse()
+
+/datum/component/heretic_plague_corpse/proc/tell_heretic(message)
+	var/mob/living/heretic_body = plague()?.plague_body
+	if(heretic_body && heretic_body.stat != DEAD)
+		to_chat(heretic_body, span_notice(message))
 
 /datum/component/heretic_plague_corpse/proc/pulse()
 	pulse_timer = null
@@ -515,7 +553,13 @@
 		qdel(src)
 		return
 	if(!contained())
-		emit()
+		if(!released)
+			released = TRUE
+			var/turf/place = get_turf(parent)
+			log_game("Труп [key_name(parent)] выпускает мор штамма [strain_serial] в [AREACOORD(place)].")
+			tell_heretic("Труп носителя вздулся и сам разносит мор - [place ? get_area_name(place, TRUE) : "неизвестно где"].")
+		if(emit() && !reported)
+			reported = plague().report_corpse(get_turf(parent))
 	pulse_timer = addtimer(CALLBACK(src, PROC_REF(pulse)), HERETIC_PLAGUE_CORPSE_PULSE, TIMER_STOPPABLE)
 
 /// Мор из трупа заражает живых в соседних клетках на стадии 1; возвращает, скольких.
@@ -533,10 +577,11 @@
 			if(neighbor != body && neighbor.stat != DEAD && !plague.infection_block_reason(neighbor) && heretic_plague_breathe_in(neighbor, strain))
 				.++
 
-/datum/component/heretic_plague_corpse/proc/spend(what)
+/datum/component/heretic_plague_corpse/proc/spend(what, mob/cleaner)
 	var/mob/living/body = parent
 	if(bloated)
 		body.visible_message(span_notice("[what] - и вздутый труп [body] опадает, мухи разлетаются."))
+	log_game("Рассадник штамма мора [strain_serial] на трупе [key_name(body)] погашен: [what][cleaner ? ", [key_name(cleaner)]" : ""] в [AREACOORD(body)].")
 	qdel(src)
 
 /datum/component/heretic_plague_corpse/proc/on_revived(datum/source)
@@ -553,11 +598,44 @@
 		return
 	for(var/datum/reagent/reagent as anything in reagents)
 		if(istype(reagent, /datum/reagent/water/holywater))
-			spend("Святая вода шипит на язвах")
+			spend("Святая вода шипит на язвах", ismob(usr) ? usr : null)
 			return
 		if(istype(reagent, /datum/reagent/space_cleaner))
-			spend("Чистящая химия смывает гной")
+			spend("Чистящая химия смывает гной", ismob(usr) ? usr : null)
 			return
+
+/// Мыло, швабра, душ и уборщик моют тело или пол под ним.
+/datum/component/heretic_plague_corpse/proc/on_cleaned(datum/source, strength)
+	SIGNAL_HANDLER
+	spend("Вода и мыло смывают гной", ismob(usr) ? usr : null)
+
+/datum/component/heretic_plague_corpse/proc/on_attackby(datum/source, obj/item/item, mob/living/user, params)
+	SIGNAL_HANDLER
+	if(istype(item, /obj/item/nullrod))
+		spend("Нулевой жезл гасит мор", user)
+		return COMPONENT_NO_AFTERATTACK
+	if(istype(item, /obj/item/storage/book/bible))
+		spend("Молитва над телом гасит мор", user)
+		return COMPONENT_NO_AFTERATTACK
+	return NONE
+
+/datum/component/heretic_plague_corpse/proc/watch_floor(datum/source)
+	SIGNAL_HANDLER
+	if(watched_floor)
+		UnregisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT)
+	var/atom/movable/body = parent
+	watched_floor = isturf(body.loc) ? body.loc : null
+	if(watched_floor)
+		RegisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_cleaned))
+
+/datum/component/heretic_plague_corpse/proc/on_overlays(atom/source, list/overlays)
+	SIGNAL_HANDLER
+	var/static/mutable_appearance/flies
+	if(!bloated)
+		return
+	if(!flies)
+		flies = mutable_appearance(HERETIC_PLAGUE_FX_ICON, "host_flies", ABOVE_MOB_LAYER)
+	overlays += flies
 
 /datum/component/heretic_plague_corpse/proc/on_examine(atom/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -829,21 +907,28 @@
 	mech.AddComponent(/datum/component/heretic_plague_clog, duration)
 	return TRUE
 
-/// Засор фильтров: шаг меха и перезарядка оборудования в HERETIC_PLAGUE_MECH_CLOG_MULT раза дольше.
+/// Засор фильтров: шаг меха, перезарядка оборудования и удары манипуляторами в HERETIC_PLAGUE_MECH_CLOG_MULT раза дольше.
 /datum/component/heretic_plague_clog
 	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
 	var/clogged_until = 0
 	var/expire_timer
-	/// Когда засорённый мех пустил оборудование: по концу его перезарядки засор добавляет столько же.
+	/// Когда засорённый мех пустил оборудование: по концу его перезарядки засор добавляет столько же, но не больше самой долгой перезарядки оборудования.
 	var/fired_at
 	var/equipment_ready_at = 0
+	var/melee_at
+	var/melee_ready_at = 0
 	COOLDOWN_DECLARE(warn_gap)
 
 /datum/component/heretic_plague_clog/Initialize(duration = HERETIC_PLAGUE_MECH_CLOG_LINGER)
 	if(!istype(parent, /obj/vehicle/sealed/mecha))
 		return COMPONENT_INCOMPATIBLE
 	var/obj/vehicle/sealed/mecha/mech = parent
-	to_chat(mech.occupants, span_userdanger("Фильтры меха забивает гнилая взвесь и мухи: ход и перезарядка оборудования вдвое медленнее!"))
+	var/air_hint = ""
+	if(!(mech.mecha_flags & IS_ENCLOSED))
+		air_hint = " Кабина открыта: вы дышите облаком."
+	else if(!mech.use_internal_tank)
+		air_hint = " Включите воздух меха, иначе дышите облаком."
+	to_chat(mech.occupants, span_userdanger("Фильтры меха забивает гнилая взвесь и мухи: ход, оборудование и манипуляторы вдвое медленнее![air_hint]"))
 	refresh(duration)
 
 /datum/component/heretic_plague_clog/InheritComponent(datum/component/new_component, i_am_original, duration = HERETIC_PLAGUE_MECH_CLOG_LINGER)
@@ -853,10 +938,12 @@
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	RegisterSignal(parent, COMSIG_MECHA_EQUIPMENT_CLICK, PROC_REF(on_equipment_click))
 	RegisterSignal(parent, COMSIG_CD_STOP(COOLDOWN_MECHA_EQUIPMENT), PROC_REF(on_equipment_ready))
+	RegisterSignal(parent, COMSIG_MECHA_MELEE_CLICK, PROC_REF(on_melee_click))
+	RegisterSignal(parent, COMSIG_CD_STOP(COOLDOWN_MECHA_MELEE_ATTACK), PROC_REF(on_melee_ready))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
 
 /datum/component/heretic_plague_clog/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MECHA_EQUIPMENT_CLICK, COMSIG_CD_STOP(COOLDOWN_MECHA_EQUIPMENT), COMSIG_PARENT_EXAMINE))
+	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MECHA_EQUIPMENT_CLICK, COMSIG_CD_STOP(COOLDOWN_MECHA_EQUIPMENT), COMSIG_MECHA_MELEE_CLICK, COMSIG_CD_STOP(COOLDOWN_MECHA_MELEE_ATTACK), COMSIG_PARENT_EXAMINE))
 
 /datum/component/heretic_plague_clog/Destroy()
 	deltimer(expire_timer)
@@ -873,7 +960,7 @@
 /datum/component/heretic_plague_clog/proc/expire()
 	expire_timer = null
 	var/obj/vehicle/sealed/mecha/mech = parent
-	to_chat(mech.occupants, span_notice("Фильтры меха прочистились: ход и оборудование снова в норме."))
+	to_chat(mech.occupants, span_notice("Фильтры меха прочистились: ход, оборудование и манипуляторы снова в норме."))
 	qdel(src)
 
 /// Шаг меха уже взял штатную перезарядку хода: засор растягивает её и скольжение спрайта.
@@ -885,23 +972,46 @@
 	COOLDOWN_START(source, cooldown_vehicle_move, step_cost)
 	source.set_glide_size(DELAY_TO_GLIDE_SIZE(step_cost))
 
+/datum/component/heretic_plague_clog/proc/refuse(mob/user, ready_at, what)
+	if(COOLDOWN_FINISHED(src, warn_gap))
+		COOLDOWN_START(src, warn_gap, 1 SECONDS)
+		to_chat(user, span_warning("Фильтры забиты мором: [what] ещё [DisplayTimeText(ready_at - world.time)]."))
+
 /datum/component/heretic_plague_clog/proc/on_equipment_click(obj/vehicle/sealed/mecha/source, mob/living/user, atom/target)
 	SIGNAL_HANDLER
 	if(world.time < equipment_ready_at)
-		if(COOLDOWN_FINISHED(src, warn_gap))
-			COOLDOWN_START(src, warn_gap, 1 SECONDS)
-			to_chat(user, span_warning("Фильтры забиты мором: оборудование ещё перезаряжается, [DisplayTimeText(equipment_ready_at - world.time)]."))
+		refuse(user, equipment_ready_at, "оборудование перезаряжается")
 		return COMPONENT_CANCEL_EQUIPMENT_CLICK
 	if(!TIMER_COOLDOWN_CHECK(source, COOLDOWN_MECHA_EQUIPMENT))
 		fired_at = world.time
 	return NONE
 
+/// Бур берёт перезарядку только после бурения: добавка не длиннее самой долгой перезарядки оборудования меха.
 /datum/component/heretic_plague_clog/proc/on_equipment_ready(obj/vehicle/sealed/mecha/source)
 	SIGNAL_HANDLER
 	if(isnull(fired_at))
 		return
-	equipment_ready_at = world.time + (world.time - fired_at) * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1)
+	var/longest = 0
+	for(var/obj/item/mecha_parts/mecha_equipment/gear as anything in source.equipment)
+		longest = max(longest, gear.equip_cooldown)
+	equipment_ready_at = world.time + min(world.time - fired_at, longest) * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1)
 	fired_at = null
+
+/datum/component/heretic_plague_clog/proc/on_melee_click(obj/vehicle/sealed/mecha/source, mob/living/user, atom/target, on_cooldown, adjacent)
+	SIGNAL_HANDLER
+	if(adjacent && world.time < melee_ready_at)
+		refuse(user, melee_ready_at, "манипуляторы замахиваются")
+		return COMPONENT_CANCEL_MELEE_CLICK
+	if(!on_cooldown && adjacent)
+		melee_at = world.time
+	return NONE
+
+/datum/component/heretic_plague_clog/proc/on_melee_ready(obj/vehicle/sealed/mecha/source)
+	SIGNAL_HANDLER
+	if(isnull(melee_at))
+		return
+	melee_ready_at = world.time + min(world.time - melee_at, source.melee_cooldown) * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1)
+	melee_at = null
 
 /datum/component/heretic_plague_clog/proc/on_examine(atom/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER

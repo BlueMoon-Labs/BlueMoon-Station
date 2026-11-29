@@ -165,6 +165,8 @@
 #define HERETIC_PLAGUE_CORPSE_DELAY (60 SECONDS)
 #define HERETIC_PLAGUE_CORPSE_PULSE (20 SECONDS)
 #define HERETIC_PLAGUE_CORPSE_LIFETIME (5 MINUTES)
+/// Не чаще раза в этот срок биомонитор сообщает медбею о трупе, заразившем живого.
+#define HERETIC_PLAGUE_CORPSE_REPORT_GAP (1 MINUTES)
 
 #define HERETIC_PLAGUE_MIASMA_COST 4
 #define HERETIC_PLAGUE_MIASMA_RANGE 7

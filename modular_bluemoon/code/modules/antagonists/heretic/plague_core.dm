@@ -637,7 +637,7 @@
 	plague.lesson_event("grasp_raise", victim, sick.stage)
 	return TRUE
 
-/// Вскрытый бубон: стадия не растёт, носитель ранен, брызги заражают живых рядом или поднимают им стадию. Возвращает, скольких задело.
+/// Вскрытый бубон: стадия не растёт, носитель ранен, брызги касанием заражают живых рядом или поднимают им стадию. Возвращает, скольких задело.
 /datum/eldritch_knowledge/base_plague/proc/lance_bubo(mob/living/user, mob/living/carbon/human/victim, datum/disease/heretic_plague/sick)
 	var/turf/center = get_turf(victim)
 	victim.visible_message(span_danger("[user] вскрывает бубон на теле [victim], гной брызжет во все стороны!"), span_userdanger("Чужие пальцы вскрывают ваш бубон, горячий гной брызжет во все стороны!"))
@@ -645,13 +645,17 @@
 	sick.fit(HERETIC_PLAGUE_FIT_BURST)
 	. = 0
 	for(var/mob/living/carbon/human/neighbor in range(1, center))
-		if(neighbor == victim || neighbor.stat == DEAD || !disease_air_spread_walk(center, get_turf(neighbor)))
+		if(neighbor == victim || !disease_air_spread_walk(center, get_turf(neighbor)) || !heretic_can_affect(user, neighbor, chargecost = 0, notify = FALSE))
 			continue
 		var/datum/disease/heretic_plague/splashed = strain_of(neighbor)
 		if(splashed)
 			if(splashed.raise_stage(1, HERETIC_PLAGUE_GRASP_RAISE_CAP))
 				.++
-		else if(!infection_block_reason(neighbor) && infect_host(neighbor, 1))
+			continue
+		if(infection_block_reason(neighbor))
+			continue
+		neighbor.ContactContractDisease(strain, BODY_ZONE_CHEST)
+		if(strain_of(neighbor))
 			.++
 	log_combat(user, victim, "вскрывает бубон Касанием лекаря", addition = "стадия [sick.stage], брызги задели [.]")
 	lesson_event("grasp_lance", victim, .)

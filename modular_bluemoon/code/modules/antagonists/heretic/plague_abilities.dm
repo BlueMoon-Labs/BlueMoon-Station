@@ -692,12 +692,12 @@
 
 /datum/eldritch_knowledge/spell/plague_pipes/proc/dash_block_reason(mob/living/user, atom/target, check_cost = TRUE)
 	if(!dash_dir(user, target))
-		return "Решётки рядом нет: укажите, в какую сторону рою рвануть на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки."
+		return "Решётки рядом нет: укажите, в какую сторону рою рвануть, до [HERETIC_PLAGUE_PIPES_DASH_RANGE] клеток."
 	if(!dash_landing(user, target))
-		return "Рою некуда рвануть: в ту сторону стена, дверь или окно."
+		return "Рою некуда рвануть: в ту сторону до [HERETIC_PLAGUE_PIPES_DASH_RANGE] клеток нет свободного пола - мешают стена, дверь, окно, пропасть или загороженные клетки."
 	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
 	if(check_cost && plague.combat_resource < HERETIC_PLAGUE_PIPES_DASH_COST)
-		return "Решётки рядом нет: рывок роя на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки стоит [HERETIC_PLAGUE_PIPES_DASH_COST] [heretic_plague_miasma_word(HERETIC_PLAGUE_PIPES_DASH_COST)], сейчас [plague.combat_resource]."
+		return "Решётки рядом нет: рывок роя до [HERETIC_PLAGUE_PIPES_DASH_RANGE] клеток стоит [HERETIC_PLAGUE_PIPES_DASH_COST] [heretic_plague_miasma_word(HERETIC_PLAGUE_PIPES_DASH_COST)], сейчас [plague.combat_resource]."
 	return null
 
 /// Без решётки рой рвётся по прямой: хватка рвётся сразу, через HERETIC_PLAGUE_PIPES_DASH_TIME еретик собирается на месте посадки.
@@ -706,7 +706,7 @@
 	var/turf/origin = get_turf(user)
 	var/turf/landing = dash_landing(user, target)
 	if(!landing)
-		return "Рою некуда рвануть: в ту сторону стена, дверь или окно."
+		return "Рою некуда рвануть: в ту сторону до [HERETIC_PLAGUE_PIPES_DASH_RANGE] клеток нет свободного пола - мешают стена, дверь, окно, пропасть или загороженные клетки."
 	if(!plague.spend_combat_resource(HERETIC_PLAGUE_PIPES_DASH_COST))
 		return "Нужно [HERETIC_PLAGUE_PIPES_DASH_COST] [heretic_plague_miasma_word(HERETIC_PLAGUE_PIPES_DASH_COST)]."
 	heretic_plague_unhand(user)
@@ -732,7 +732,7 @@
 		return FALSE
 	new /obj/effect/temp_visual/heretic_plague/pipes_puff(user.loc)
 	heretic_plague_sound(user, "pipes_exit", 50, TRUE)
-	user.visible_message(span_danger("Рой мух с гулом собирается в [user]!"), span_notice("Рой собирается обратно в вас."))
+	user.visible_message(span_danger("Рой мух с гулом собирается в [user]!"), span_notice(spot == landing ? "Рой собирается обратно в вас." : "Посадку загородили, пока рой летел: он вернулся туда, откуда рванул."))
 	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
 	plague?.lesson_event("pipes_dash", user)
 	return TRUE

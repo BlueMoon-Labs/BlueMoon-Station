@@ -300,7 +300,7 @@
 	mech.add_occupant(pilot)
 	return mech
 
-/// Поветрие забивает фильтры меха: шаг и перезарядка вдвое дольше, пока мех в облаке и ещё 4 секунды; пилота кабины без воздуха меха облако берёт, как пешего.
+/// Поветрие забивает фильтры меха: шаг и перезарядка вдвое дольше, пока мех в облаке и ещё до 4 секунд; пилота кабины без воздуха меха облако берёт, как пешего.
 /datum/unit_test/heretic_plague_mech_clog
 	var/area/test_area
 	var/saved_gravity
@@ -339,8 +339,10 @@
 	TEST_ASSERT(open_mech.vehicle_move(EAST), "Засорённый мех шагает.")
 	TEST_ASSERT_EQUAL(get_turf(open_mech), heretic_lead_test_spot(4, 2), "Мех сдвинулся на восток.")
 	TEST_ASSERT(COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move) >= step_cost * HERETIC_PLAGUE_MECH_CLOG_MULT - world.tick_lag, "Шаг засорённого меха вдвое дольше: [COOLDOWN_TIMELEFT(open_mech, cooldown_vehicle_move)] при штатных [step_cost].")
+	var/obj/item/mecha_parts/mecha_equipment/drill/drill = allocate(/obj/item/mecha_parts/mecha_equipment/drill)
+	drill.attach(open_mech)
 	TEST_ASSERT(!(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK), "Первый выстрел засорённого меха проходит.")
-	TIMER_COOLDOWN_START(open_mech, COOLDOWN_MECHA_EQUIPMENT, 1 SECONDS)
+	TIMER_COOLDOWN_START(open_mech, COOLDOWN_MECHA_EQUIPMENT, drill.equip_cooldown)
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_equipment_ready), open_mech), 3 SECONDS, "перезарядка оборудования"), "Штатная перезарядка оборудования кончается.")
 	TEST_ASSERT(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK, "Засорённый мех перезаряжает оборудование вдвое дольше.")
 	qdel(cloud)
@@ -355,7 +357,8 @@
 	TEST_ASSERT(!(SEND_SIGNAL(open_mech, COMSIG_MECHA_EQUIPMENT_CLICK, open_pilot, user) & COMPONENT_CANCEL_EQUIPMENT_CLICK), "Прочищенный мех пускает оборудование без задержки.")
 
 /proc/plague_test_corpse(mob/living/carbon/human/body)
-	return body.GetComponent(/datum/component/heretic_plague_corpse)
+	var/list/corpses = plague_test_corpses(body)
+	return length(corpses) ? corpses[1] : null
 
 /// Гнилая плоть: труп носителя через 60 секунд вздувается и раз в 20 секунд заражает соседей; мешок и морг держат мор, святая вода, огонь и догнивание гасят рассадник.
 /datum/unit_test/heretic_plague_corpse/Run()
@@ -427,3 +430,173 @@
 	plague.strain_of(cured).cure()
 	cured.death()
 	TEST_ASSERT_NULL(plague_test_corpse(cured), "Вылеченный до смерти рассадником не станет.")
+
+/proc/plague_test_melee_ready(obj/vehicle/sealed/mecha/mech)
+	return !TIMER_COOLDOWN_CHECK(mech, COOLDOWN_MECHA_MELEE_ATTACK)
+
+/proc/plague_test_clog_equipment_timed(datum/component/heretic_plague_clog/clog)
+	return clog.equipment_ready_at > 0
+
+/proc/plague_test_time_reached(time)
+	return world.time >= time
+
+/// Бур не запирает засорённый мех на время бурения, удары манипуляторами вдвое реже, мех, въехавший в стоящее облако, вязнет.
+/datum/unit_test/heretic_plague_mech_clog_tools
+	var/area/test_area
+	var/saved_gravity
+
+/datum/unit_test/heretic_plague_mech_clog_tools/Destroy()
+	if(test_area)
+		test_area.has_gravity = saved_gravity
+		test_area = null
+	return ..()
+
+/datum/unit_test/heretic_plague_mech_clog_tools/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_miasma))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	test_area = get_area(run_loc_floor_bottom_left)
+	saved_gravity = test_area.has_gravity
+	test_area.has_gravity = STANDARD_GRAVITY
+	var/mob/living/carbon/human/pilot = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	var/obj/vehicle/sealed/mecha/mech = plague_test_mech(heretic_lead_test_spot(3, 2), pilot)
+	mech.cell.charge = mech.cell.maxcharge
+	var/obj/item/mecha_parts/mecha_equipment/drill/drill = allocate(/obj/item/mecha_parts/mecha_equipment/drill)
+	drill.attach(mech)
+	mech.selected = drill
+	TEST_ASSERT(heretic_plague_clog_mech(mech, user, 30 SECONDS), "Фильтры меха забиты.")
+	var/datum/component/heretic_plague_clog/clog = mech.GetComponent(/datum/component/heretic_plague_clog)
+	var/obj/structure/closet/crate/rock = allocate(/obj/structure/closet/crate, heretic_lead_test_spot(4, 2))
+	rock.max_integrity = 100000
+	rock.obj_integrity = 100000
+	mech.setDir(EAST)
+	mech.on_mouseclick(pilot, rock, "")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_time_reached), world.time + drill.equip_cooldown + 2 SECONDS), drill.equip_cooldown + 3 SECONDS, "бурение"), "Мех бурит.")
+	TEST_ASSERT(drill.is_drilling, "Бур всё ещё бурит.")
+	qdel(rock)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_clog_equipment_timed), clog), drill.equip_cooldown + 2 SECONDS, "перезарядка бура"), "После бурения бур перезаряжается.")
+	TEST_ASSERT(clog.equipment_ready_at - world.time <= drill.equip_cooldown * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1) + world.tick_lag, "Засор добавляет не больше штатной перезарядки бура, а не время бурения: [clog.equipment_ready_at - world.time] при [drill.equip_cooldown].")
+	mech.selected = null
+	var/turf/front = heretic_lead_test_spot(3, 3)
+	mech.setDir(NORTH)
+	mech.on_mouseclick(pilot, front, "")
+	TEST_ASSERT(TIMER_COOLDOWN_CHECK(mech, COOLDOWN_MECHA_MELEE_ATTACK), "Первый удар манипулятором проходит.")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_melee_ready), mech), mech.melee_cooldown + 2 SECONDS, "замах манипулятора"), "Штатный замах манипулятора кончается.")
+	TEST_ASSERT(clog.melee_ready_at > world.time && clog.melee_ready_at - world.time <= mech.melee_cooldown * (HERETIC_PLAGUE_MECH_CLOG_MULT - 1) + world.tick_lag, "Засор добавляет к замаху ещё столько же: [clog.melee_ready_at - world.time] при [mech.melee_cooldown].")
+	mech.on_mouseclick(pilot, front, "")
+	TEST_ASSERT(!TIMER_COOLDOWN_CHECK(mech, COOLDOWN_MECHA_MELEE_ATTACK), "Засорённый мех бьёт манипулятором вдвое реже.")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(plague_test_time_reached), clog.melee_ready_at), mech.melee_cooldown + 2 SECONDS, "засорный замах"), "Засорный замах кончается.")
+	mech.on_mouseclick(pilot, front, "")
+	TEST_ASSERT(TIMER_COOLDOWN_CHECK(mech, COOLDOWN_MECHA_MELEE_ATTACK), "После засорного замаха удар проходит.")
+	var/mob/living/carbon/human/late_pilot = heretic_lead_test_crew(heretic_lead_test_spot(4, 5))
+	var/obj/vehicle/sealed/mecha/late_mech = plague_test_mech(heretic_lead_test_spot(4, 5), late_pilot)
+	late_mech.cell.charge = late_mech.cell.maxcharge
+	var/obj/effect/heretic_plague_miasma/cloud = plague.miasma_burst(WEAKREF(user), heretic_lead_test_spot(1, 5))
+	TEST_ASSERT(!QDELETED(cloud) && !(get_turf(late_mech) in cloud.cells) && (heretic_lead_test_spot(3, 5) in cloud.cells) && !(get_turf(mech) in cloud.cells), "Мех стоит у края облака.")
+	TEST_ASSERT_NULL(late_mech.GetComponent(/datum/component/heretic_plague_clog), "Мех вне облака не засорён.")
+	late_mech.setDir(WEST)
+	COOLDOWN_RESET(late_mech, cooldown_vehicle_move)
+	TEST_ASSERT(late_mech.vehicle_move(WEST), "Мех въезжает в облако.")
+	TEST_ASSERT_EQUAL(get_turf(late_mech), heretic_lead_test_spot(3, 5), "Мех в облаке.")
+	TEST_ASSERT_NOTNULL(late_mech.GetComponent(/datum/component/heretic_plague_clog), "Мех, въехавший в стоящее облако, засорён.")
+	qdel(cloud)
+
+/proc/plague_test_corpses(mob/living/carbon/human/body)
+	. = list()
+	for(var/datum/component/heretic_plague_corpse/corpse in body.GetComponents(/datum/component/heretic_plague_corpse))
+		. += corpse
+
+/datum/unit_test/proc/plague_test_dead_host(datum/eldritch_knowledge/base_plague/plague, turf/spot)
+	var/mob/living/carbon/human/body = heretic_lead_test_crew(spot)
+	plague.infect_host(body, 3)
+	body.death()
+	return body
+
+/proc/plague_test_reports(obj/item/radio/headset/plague_test_spy/spy)
+	. = list()
+	for(var/line in spy.heard)
+		if(findtext(line, "тела умершего"))
+			. += line
+
+/// У каждого штамма свой рассадник, мешок не выдаёт запертый труп за разносчика, мухи видны без осмотра, медбей узнаёт отсек, мыло, швабра, душ, нулевой жезл и библия гасят рассадник.
+/datum/unit_test/heretic_plague_corpse_care/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/plague_flesh))
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/antagonist/heretic/rival = plague_test_heretic(list(/datum/eldritch_knowledge/plague_flesh))
+	var/datum/eldritch_knowledge/base_plague/rival_plague = plague_test_knowledge(rival)
+	var/obj/machinery/announcement_system/announcer = allocate(/obj/machinery/announcement_system, heretic_lead_test_spot(6, 6))
+	announcer.machine_stat = NONE
+	qdel(announcer.radio)
+	var/obj/item/radio/headset/plague_test_spy/spy = new(announcer)
+	announcer.radio = spy
+	GLOB.announcement_systems -= announcer
+	GLOB.announcement_systems.Insert(1, announcer)
+	var/mob/living/carbon/human/medic = allocate(/mob/living/carbon/human, heretic_lead_test_spot(0, 5))
+	TEST_ASSERT(medic.equip_to_slot_if_possible(allocate(/obj/item/radio/headset/headset_med), ITEM_SLOT_EARS_LEFT), "Медик надевает гарнитуру медбея.")
+	medic.mock_client = new /datum/client_interface
+	var/turf/grave = heretic_lead_test_spot(3, 2)
+	var/mob/living/carbon/human/body = heretic_lead_test_crew(grave)
+	plague.infect_host(body, 3)
+	rival_plague.infect_host(body, 3)
+	body.death()
+	var/list/corpses = plague_test_corpses(body)
+	TEST_ASSERT_EQUAL(length(corpses), 2, "Труп с двумя штаммами - рассадник каждого.")
+	plague.on_host_died(body)
+	TEST_ASSERT_EQUAL(length(plague_test_corpses(body)), 2, "Тот же штамм второго рассадника на трупе не заводит.")
+	var/datum/component/heretic_plague_corpse/corpse
+	for(var/datum/component/heretic_plague_corpse/each as anything in corpses)
+		if(each.strain_serial == plague.strain.strain_serial)
+			corpse = each
+	TEST_ASSERT_NOTNULL(corpse, "Рассадник своего штамма найден.")
+	var/list/shown = list()
+	corpse.on_overlays(body, shown)
+	TEST_ASSERT_EQUAL(length(shown), 0, "Свежий труп мух не показывает.")
+	var/obj/structure/closet/body_bag/bag = allocate(/obj/structure/closet/body_bag, grave)
+	body.forceMove(bag)
+	deltimer(corpse.pulse_timer)
+	corpse.bloat()
+	TEST_ASSERT(corpse.bloated && !corpse.released, "Вздутый труп в мешке заперт и мор не выпускает.")
+	shown = list()
+	corpse.on_overlays(body, shown)
+	var/mutable_appearance/flies = length(shown) ? shown[1] : null
+	TEST_ASSERT(flies?.icon_state == "host_flies", "Над вздутым трупом видны мухи без осмотра.")
+	body.forceMove(grave)
+	var/mob/living/carbon/human/neighbor = heretic_lead_test_crew(heretic_lead_test_spot(4, 2))
+	corpse.pulse()
+	TEST_ASSERT(corpse.released && plague.strain_of(neighbor), "Из мешка труп выпускает мор и заражает соседа.")
+	var/list/reports = plague_test_reports(spy)
+	TEST_ASSERT_EQUAL(length(reports), 1, "Медбей узнаёт о трупе, заразившем живого.")
+	var/report = length(reports) ? reports[1] : ""
+	TEST_ASSERT(findtext(report, "[RADIO_CHANNEL_MEDICAL]: ") == 1 && findtext(report, get_area_name(grave, TRUE)), "Сводка на медканал называет отсек: [report]")
+	TEST_ASSERT(!findtext(report, body.real_name) && !findtext(report, neighbor.real_name) && !findtext(report, "еретик"), "Сводка без имён: [report]")
+	heretic_lead_test_crew(heretic_lead_test_spot(2, 2))
+	corpse.pulse()
+	TEST_ASSERT_EQUAL(length(plague_test_reports(spy)), 1, "Тот же труп второй раз медбею не сообщает.")
+	TEST_ASSERT(!plague.report_corpse(grave), "Сводки о трупах не чаще раза в [HERETIC_PLAGUE_CORPSE_REPORT_GAP / (1 SECONDS)] секунд.")
+	SEND_SIGNAL(body, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+	TEST_ASSERT(!length(plague_test_corpses(body)), "Мыло гасит рассадники всех штаммов.")
+	medic.mock_client = null
+	var/mob/living/carbon/human/cleaner = heretic_lead_test_crew(heretic_lead_test_spot(5, 4))
+	var/mob/living/carbon/human/mopped = plague_test_dead_host(plague, heretic_lead_test_spot(5, 5))
+	TEST_ASSERT_EQUAL(length(plague_test_corpses(mopped)), 1, "Труп носителя - будущий рассадник.")
+	var/obj/item/mop/mop = allocate(/obj/item/mop)
+	mop.reagents.add_reagent(/datum/reagent/water, 5)
+	mop.clean(get_turf(mopped), cleaner)
+	TEST_ASSERT(!length(plague_test_corpses(mopped)), "Швабра по полу под трупом гасит рассадник.")
+	var/mob/living/carbon/human/showered = plague_test_dead_host(plague, heretic_lead_test_spot(5, 3))
+	var/obj/machinery/shower/shower = allocate(/obj/machinery/shower, get_turf(showered))
+	shower.wash_mob(showered)
+	TEST_ASSERT(!length(plague_test_corpses(showered)), "Душ гасит рассадник.")
+	var/mob/living/carbon/human/blessed = plague_test_dead_host(plague, heretic_lead_test_spot(4, 4))
+	var/obj/item/nullrod/rod = allocate(/obj/item/nullrod)
+	TEST_ASSERT(cleaner.put_in_active_hand(rod), "Уборщик берёт нулевой жезл.")
+	rod.melee_attack_chain(cleaner, blessed)
+	TEST_ASSERT(!length(plague_test_corpses(blessed)), "Нулевой жезл гасит рассадник.")
+	TEST_ASSERT_EQUAL(blessed.getBruteLoss(), 0, "Жезл не бьёт труп, а гасит мор.")
+	cleaner.dropItemToGround(rod)
+	var/mob/living/carbon/human/prayed = plague_test_dead_host(plague, heretic_lead_test_spot(4, 5))
+	var/obj/item/storage/book/bible/bible = allocate(/obj/item/storage/book/bible)
+	TEST_ASSERT(cleaner.put_in_active_hand(bible), "Уборщик берёт библию.")
+	bible.melee_attack_chain(cleaner, prayed)
+	TEST_ASSERT(!length(plague_test_corpses(prayed)), "Библия гасит рассадник.")
