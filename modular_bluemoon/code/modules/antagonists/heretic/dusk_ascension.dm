@@ -338,9 +338,18 @@
 		return "Способность доступна только вознёсшемуся в своём теле."
 	return dusk.cast_block_reason(user)
 
-/// Сбор Полдня идёт на ходу и под оглушением; рвут его только путы, сон и стазис.
-/datum/eldritch_knowledge/final_eldritch/dusk_final/proc/noon_holds(mob/living/user)
-	return user == applied_body && isturf(user.loc) && !heretic_incapacitated(user)
+/// Сбор Полдня идёт на ходу и под оглушением; рвут его путы, сон, стазис, святая земля и уход от места сбора.
+/datum/eldritch_knowledge/final_eldritch/dusk_final/proc/noon_holds(mob/living/user, turf/start)
+	var/turf/spot = get_turf(user)
+	if(user != applied_body || !isturf(user.loc) || heretic_incapacitated(user))
+		noon_failure = "Полдень сорвался: вас сковали, усыпили или заперли."
+	else if(heretic_dusk_holy_ground(spot))
+		noon_failure = "Полдень сорвался: святая земля гасит собранный свет."
+	else if(spot.z != start.z || get_dist(spot, start) > HERETIC_DUSK_NOON_LEASH)
+		noon_failure = "Полдень сорвался: вы ушли от собранного света."
+	else
+		return TRUE
+	return FALSE
 
 /// Полдень в полночь: свет собирается в вознёсшемся 1,5 секунды и слепит смотрящих, гася их фонарики.
 /datum/eldritch_knowledge/final_eldritch/dusk_final/proc/noon(mob/living/user)
@@ -351,8 +360,8 @@
 	heretic_vfx_gather(center, HERETIC_DUSK_SUN_COLOR, HERETIC_DUSK_NOON_RADIUS, HERETIC_DUSK_NOON_TELEGRAPH)
 	heretic_dusk_sound(center, "noon_charge", 80, FALSE)
 	user.visible_message(span_danger("Свет со всех сторон стекается к [user], нимб разгорается добела - отвернитесь!"), span_notice("Вы собираете полдень."))
-	if(!do_after(user, HERETIC_DUSK_NOON_TELEGRAPH, target = user, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM | IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(noon_holds), user)))
-		noon_failure = "Полдень сорвался: вас сковали, усыпили или заперли."
+	if(!do_after(user, HERETIC_DUSK_NOON_TELEGRAPH, target = user, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM | IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(noon_holds), user, center)) || !noon_holds(user, center))
+		noon_failure ||= "Полдень сорвался: вас сковали, усыпили или заперли."
 		return 0
 	center = get_turf(user)
 	. = 0
@@ -469,7 +478,7 @@
 
 /obj/effect/proc_holder/spell/self/heretic_dusk/noon
 	name = "Полдень в полночь"
-	desc = "Ангел раскрывает лик. Свет 1,5 секунды стекается к вам - на ходу и под оглушением, сорвать сбор могут только путы, сон и стазис. Затем каждый, кто стоит в 5 клетках и смотрит на вас, слепнет на 6 секунд; тёмные очки и сварочные маски защищают. У всех людей вокруг на 15 секунд гаснут фонарики и переносные огни. Перезарядка 45 секунд."
+	desc = "Ангел раскрывает лик. Свет 1,5 секунды стекается к вам - на ходу и под оглушением, но не дальше 2 клеток от места сбора; путы, сон, стазис и святая земля срывают сбор. Затем каждый, кто стоит в 5 клетках и смотрит на вас, слепнет на 6 секунд; тёмные очки и сварочные маски защищают. У всех людей вокруг на 15 секунд гаснут фонарики и переносные огни. Перезарядка 45 секунд."
 	summary = "Через 1,5 секунды смотрящие на вас в 5 клетках слепнут на 6 секунд, их фонарики гаснут на 15."
 	charge_max = HERETIC_DUSK_NOON_COOLDOWN
 	action_icon_state = "dusk_noon"

@@ -957,6 +957,9 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(protected)
 			continue
 		for(var/atom/movable/content as anything in entity.GetAllContents())
+			if(GLOB.heretic_ritual_reservations[content])
+				protected = TRUE
+				break
 			var/datum/antag_training_session/creator = content.training_owner?.resolve()
 			if(creator && content.training_owner != owner_ref)
 				if(!active_owner)

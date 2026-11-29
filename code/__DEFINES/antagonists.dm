@@ -787,6 +787,8 @@ GLOBAL_LIST_EMPTY(living_heart_cache)	//A list of all living hearts in existance
 #define HERETIC_DUSK_FREE_STEP_COOLDOWN (10 SECONDS)
 #define HERETIC_DUSK_NOON_RADIUS 5
 #define HERETIC_DUSK_NOON_TELEGRAPH (1.5 SECONDS)
+/// Дальше этого от места сбора Полдень срывается: волна встала бы не там, где горел телеграф.
+#define HERETIC_DUSK_NOON_LEASH 2
 #define HERETIC_DUSK_NOON_BLIND (6 SECONDS)
 #define HERETIC_DUSK_NOON_DOUSE (15 SECONDS)
 #define HERETIC_DUSK_NOON_COOLDOWN (45 SECONDS)

@@ -130,7 +130,7 @@
 	var/target_name = GLOB.antag_training_creatures["armed"]["name"]
 	TEST_ASSERT(findtext(path.combat_practice, "«[target_name]»") && HERETIC_LEAD_STANDOFF_SHOOTERS == 3, "Совет Свинца ведёт к цели с пистолетом и называет троих для Мгновения.")
 
-/// Тело в идущем обряде пульт не удаляет и объясняет почему; тело у руны не уходит под чистку залежавшихся.
+/// Тело в идущем обряде пульт не удаляет ни по одному, ни «Очистить своё» и объясняет почему; тело у руны не уходит под чистку залежавшихся.
 /datum/unit_test/antag_training_target_ritual_guard/Run()
 	var/datum/antag_training_session/session = allocate_training_session()
 	TEST_ASSERT(session.prepare(), "Полигон должен подготовиться.")
@@ -142,6 +142,8 @@
 	training_squad_act(session, "target_delete", list("id" = REF(offered)))
 	TEST_ASSERT(!QDELETED(offered), "Тело в обряде не удаляется.")
 	TEST_ASSERT(findtext(session.last_feedback, "обряд"), "Отказ называет обряд: [session.last_feedback].")
+	session.clear_personal_entities()
+	TEST_ASSERT(!QDELETED(offered), "«Очистить своё» не трогает тело в обряде.")
 	rune.release_atoms()
 
 	var/mob/living/carbon/human/laid = training_target_of(session, "corpse")

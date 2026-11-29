@@ -393,10 +393,10 @@
 	var/obj/machinery/light/small/elsewhere = allocate(/obj/machinery/light/small, other_floor)
 	TEST_ASSERT(dusk.hex_lamp(user, elsewhere), "Лампа заговорена: [dusk.grasp_failure_reason]")
 	reason = dusk.step_block_reason(user, user)
-	TEST_ASSERT(findtext(reason, "на других этажах") && findtext(reason, "1 из [HERETIC_DUSK_LAMP_LIMIT]"), "Шаг говорит, что лампы на других этажах: [reason]")
+	TEST_ASSERT(findtext(reason, "единственная заговорённая лампа на другом этаже") && !findtext(reason, "все 1"), "Шаг говорит, что единственная лампа на другом этаже: [reason]")
 	dusk.set_form(HERETIC_DUSK_FORM_FACE)
 	reason = dusk.beam_block_reason(user, victim, FALSE)
-	TEST_ASSERT(findtext(reason, "на других этажах"), "Луч говорит, что лампы на других этажах: [reason]")
+	TEST_ASSERT(findtext(reason, "на другом этаже"), "Луч говорит, что лампа на другом этаже: [reason]")
 
 /// Кнопки приёмов с обликом называют облик, а отказ говорит, в каком облике вы сейчас и какую кнопку нажать.
 /datum/unit_test/heretic_dusk_form_labels/Run()
@@ -1007,6 +1007,33 @@
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_test_noon_over), finale, start), HERETIC_DUSK_NOON_TELEGRAPH * 3, "Полдень"), "Сбор без сознания закончился.")
 	TEST_ASSERT(findtext(finale.noon_failure, "сорвался"), "Без сознания Полдень срывается: [finale.noon_failure]")
 	user.SetUnconscious(0)
+
+/// Полдень срывается, если вознёсшийся ушёл от места сбора дальше 2 клеток или ступил на святую землю: вспышка не уходит от телеграфа.
+/datum/unit_test/heretic_dusk_ascended_base/heretic_dusk_noon_breaks/Run()
+	var/list/fixture = dusk_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/final_eldritch/dusk_final/finale = fixture["finale"]
+	sky_source = finale
+	var/turf/start = run_loc_floor_bottom_left
+	var/turf/far = locate(start.x + HERETIC_DUSK_NOON_LEASH + 1, start.y, start.z)
+	user.forceMove(start)
+	INVOKE_ASYNC(finale, TYPE_PROC_REF(/datum/eldritch_knowledge/final_eldritch/dusk_final, noon), user)
+	user.forceMove(far)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_test_noon_over), finale, far), HERETIC_DUSK_NOON_TELEGRAPH * 3, "Полдень"), "Сбор вдали от места закончился.")
+	TEST_ASSERT(findtext(finale.noon_failure, "ушли от собранного света"), "Уход от места сбора срывает Полдень: [finale.noon_failure]")
+	TEST_ASSERT_NULL(locate(/obj/effect/temp_visual/heretic_dusk_wave) in far, "Вдали от телеграфа волна не встаёт.")
+
+	dusk_env()
+	GLOB.heretic_dusk_chapel_desecrated = FALSE
+	var/turf/chapel = get_step(start, NORTH)
+	heretic_test_area(chapel, /area/service/chapel/main)
+	user.forceMove(start)
+	INVOKE_ASYNC(finale, TYPE_PROC_REF(/datum/eldritch_knowledge/final_eldritch/dusk_final, noon), user)
+	TEST_ASSERT_NULL(finale.noon_failure, "Вне часовни сбор начался: [finale.noon_failure]")
+	user.forceMove(chapel)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_test_noon_over), finale, chapel), HERETIC_DUSK_NOON_TELEGRAPH * 3, "Полдень"), "Сбор в часовне закончился.")
+	TEST_ASSERT(findtext(finale.noon_failure, "святая земля"), "Святая земля срывает собранный Полдень: [finale.noon_failure]")
+	TEST_ASSERT_NULL(locate(/obj/effect/temp_visual/heretic_dusk_wave) in chapel, "В часовне волна не встаёт.")
 
 /// Вознёсшийся виден и в своей ночи: в тени облик не тускнеет, Лик светится, как на свету.
 /datum/unit_test/heretic_dusk_ascended_base/heretic_dusk_ascended_visible/Run()

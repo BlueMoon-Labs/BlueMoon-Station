@@ -188,7 +188,7 @@
 			stack_usage[ingredient] = usage[ingredient]
 	return TRUE
 
-/obj/effect/eldritch/proc/reserve_atoms(list/selected_atoms)
+/obj/effect/eldritch/proc/reserve_atoms(list/selected_atoms, mob/living/user)
 	for(var/atom/movable/ingredient in selected_atoms)
 		if(QDELETED(ingredient) || GLOB.heretic_ritual_reservations[ingredient])
 			return FALSE
@@ -201,11 +201,10 @@
 		if(isstack(ingredient))
 			var/obj/item/stack/stack = ingredient
 			reserved_stack_amounts[stack] = stack.amount
-		// Тело, которое не отпустили, уехало бы за шагнувшим исполнителем и сорвало обряд.
-		ingredient.pulledby?.stop_pulling()
-		if(isliving(ingredient))
-			var/mob/living/body = ingredient
-			body.buckled?.pulledby?.stop_pulling()
+		// Тело на буксире у исполнителя уехало бы за его шагом и сорвало обряд; чужой буксир не трогаем.
+		var/mob/living/body = ingredient
+		if(user && (ingredient.pulledby == user || (isliving(body) && body.buckled?.pulledby == user)))
+			user.stop_pulling()
 		RegisterSignal(ingredient, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING), PROC_REF(on_ingredient_changed))
 	return TRUE
 
@@ -228,12 +227,18 @@
 	var/atom/movable/puller = ingredient.pulledby || (isliving(body) && body.buckled?.pulledby)
 	if(puller)
 		log_game("Компонент обряда «[ingredient.name]» у руны в [AREACOORD(src)] сдвинут: его тащит [key_name(puller)].")
-		return "Компонент «[ingredient.name]» сдвинут: его тащит [puller]."
+		return "Компонент «[ingredient.name]» сдвинут: его тащит [ritual_user_sees(puller) ? puller : "кто-то"]."
 	if(ismob(ingredient.loc))
-		return "Компонент «[ingredient.name]» поднят: его взял [ingredient.loc]."
+		log_game("Компонент обряда «[ingredient.name]» у руны в [AREACOORD(src)] поднят: его взял [key_name(ingredient.loc)].")
+		return "Компонент «[ingredient.name]» поднят: его взял [ritual_user_sees(ingredient.loc) ? ingredient.loc : "кто-то"]."
+	if(!ingredient.loc)
+		return "Компонент «[ingredient.name]» исчез."
 	if(!isturf(ingredient.loc))
 		return "Компонент «[ingredient.name]» убран в [ingredient.loc]."
 	return "Компонент «[ingredient.name]» сдвинут с места."
+
+/obj/effect/eldritch/proc/ritual_user_sees(atom/movable/someone)
+	return ritual_user && !ritual_user.is_blind() && can_see(ritual_user, someone, 7)
 
 /// Moved приходит раньше COMSIG_MOB_CLIENT_MOVE, поэтому решение о сдвиге принимает ritual_valid на следующем тике.
 /obj/effect/eldritch/proc/on_ritual_user_moved(datum/source)
@@ -402,7 +407,7 @@
 		var/start_reason = ritual.ritual_start_reason(user, get_turf(src), ritual.ritual_time * heretic_ritual_speed_multiplier(user, src) * user.cached_multiplicative_actions_slowdown)
 		if(start_reason)
 			return reject_ritual(user, ritual, start_reason)
-	if(!reserve_atoms(selected_atoms))
+	if(!reserve_atoms(selected_atoms, user))
 		return reject_ritual(user, ritual, "Компоненты уже заняты другим обрядом или исчезли. Дождитесь его окончания либо принесите другие.")
 	ritual_user = user
 	apply_hunt_stasis(ritual, user)
@@ -424,7 +429,8 @@
 	if(ascension_announced)
 		ascension_crescendo = new(get_turf(src), heretic.selected_path, ritual_duration, src, user)
 	protect_ritual_user(user)
-	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны и не трогайте компоненты на ней, тела-компоненты отпущены, не берите их снова; руки свободны, предметы в них можно менять. Пока идёт обряд, с вами нельзя поменяться местами."))
+	var/bodies_note = (locate(/mob/living) in reserved_atoms) ? ", тела-компоненты отпущены, не берите их снова" : ""
+	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны и не трогайте компоненты на ней[bodies_note]; руки свободны, предметы в них можно менять. Пока идёт обряд, с вами нельзя поменяться местами."))
 	log_game("[key_name(user)] начинает ритуал «[ritual.name]» в [AREACOORD(src)].")
 	flick("[icon_state]_active", src)
 	playsound(src, 'modular_bluemoon/sound/heretic/ritual_begin.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_exponent = 10, ignore_walls = FALSE)

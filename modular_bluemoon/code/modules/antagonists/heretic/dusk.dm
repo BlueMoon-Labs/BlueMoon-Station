@@ -761,7 +761,8 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 /datum/eldritch_knowledge/base_dusk/proc/no_lamps_here_reason()
 	if(!length(lamps))
 		return "У вас нет заговорённых ламп: заговорите целую лампу Хваткой Мансуса в намерении «Помощь»."
-	return "На этом этаже нет ваших заговорённых ламп: все [length(lamps)] из [HERETIC_DUSK_LAMP_LIMIT] на других этажах. Здесь лампу заговаривают Хваткой Мансуса в намерении «Помощь»."
+	var/where = length(lamps) == 1 ? "единственная заговорённая лампа на другом этаже" : "все [length(lamps)] из [HERETIC_DUSK_LAMP_LIMIT] на других этажах"
+	return "На этом этаже нет ваших заговорённых ламп: [where]. Здесь лампу заговаривают Хваткой Мансуса в намерении «Помощь»."
 
 /datum/eldritch_knowledge/base_dusk/on_eldritch_blade_damage(mob/living/target, mob/living/user, strike_damage)
 	if(!can_use(user) || !heretic_can_affect(user, target, chargecost = 0, notify = FALSE))

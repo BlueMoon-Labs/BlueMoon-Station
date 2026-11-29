@@ -1,4 +1,4 @@
-/// Резерв отпускает тело, которое тащили на руну: шаг отпустившего его не сдвигает.
+/// Резерв отпускает тело, которое тащил сам исполнитель: его шаг тело не сдвигает. Чужой буксир резерв не трогает.
 /datum/unit_test/heretic_rite_drag_release/Run()
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
 	var/obj/effect/eldritch/rune = allocate(/obj/effect/eldritch/big, center)
@@ -7,7 +7,7 @@
 	body.stat = DEAD
 	dragger.start_pulling(body, supress_message = TRUE)
 	TEST_ASSERT(body.pulledby == dragger, "Тело можно взять на буксир.")
-	TEST_ASSERT(rune.reserve_atoms(list(body)), "Руна резервирует тело.")
+	TEST_ASSERT(rune.reserve_atoms(list(body), dragger), "Руна резервирует тело.")
 	TEST_ASSERT_NULL(body.pulledby, "Резерв отпускает тащимое тело.")
 	TEST_ASSERT_NULL(dragger.pulling, "У тащившего больше ничего нет на буксире.")
 	var/turf/step_to = get_step(dragger, EAST)
@@ -16,12 +16,24 @@
 	TEST_ASSERT(!rune.ritual_interrupted, "Шаг отпустившего не двигает тело и не срывает обряд.")
 	rune.release_atoms()
 
-/// Срыв обряда называет сдвинутый компонент и того, кто его тащил или поднял.
+	var/mob/living/carbon/human/officer = allocate(/mob/living/carbon/human, get_step(center, WEST))
+	var/mob/living/carbon/human/guarded = allocate(/mob/living/carbon/human, center)
+	guarded.stat = DEAD
+	officer.start_pulling(guarded, supress_message = TRUE)
+	TEST_ASSERT(guarded.pulledby == officer, "Офицер тащит тело.")
+	TEST_ASSERT(rune.reserve_atoms(list(guarded), dragger), "Руна резервирует тело в чужих руках.")
+	TEST_ASSERT(guarded.pulledby == officer, "Резерв не выбивает тело из рук чужого.")
+	officer.stop_pulling()
+	rune.release_atoms()
+
+/// Срыв обряда называет сдвинутый компонент и того, кто его тащил или поднял, если исполнитель его видит.
 /datum/unit_test/heretic_rite_interrupt_names_cause/Run()
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
 	var/obj/effect/eldritch/rune = allocate(/obj/effect/eldritch/big, center)
 	var/mob/living/carbon/human/mover = allocate(/mob/living/carbon/human, get_step(center, EAST))
 	mover.name = "Таскун"
+	var/mob/living/carbon/human/performer = allocate(/mob/living/carbon/human, get_step(center, WEST))
+	rune.ritual_user = performer
 	var/obj/item/pen/dragged = allocate(/obj/item/pen, center)
 	TEST_ASSERT(rune.reserve_atoms(list(dragged)), "Руна резервирует ручку.")
 	mover.start_pulling(dragged, supress_message = TRUE)
@@ -36,11 +48,29 @@
 	mover.stop_pulling()
 	rune.release_atoms()
 
+	rune.ritual_user = performer
 	var/obj/item/pen/taken = allocate(/obj/item/pen, center)
 	TEST_ASSERT(rune.reserve_atoms(list(taken)), "Руна резервирует вторую ручку.")
 	mover.put_in_hands(taken)
 	reason = rune.ritual_interrupt_reason
 	TEST_ASSERT(findtext(reason, "Таскун") && findtext(reason, "поднят"), "Срыв называет, кто поднял компонент: [reason]")
+	rune.release_atoms()
+
+	rune.ritual_user = performer
+	performer.become_blind("heretic_rite_test")
+	var/obj/item/pen/unseen = allocate(/obj/item/pen, center)
+	TEST_ASSERT(rune.reserve_atoms(list(unseen)), "Руна резервирует третью ручку.")
+	mover.put_in_hands(unseen)
+	reason = rune.ritual_interrupt_reason
+	TEST_ASSERT(findtext(reason, "кто-то") && !findtext(reason, "Таскун"), "Невидимого исполнителю виновника срыв не называет: [reason]")
+	performer.cure_blind("heretic_rite_test")
+	rune.release_atoms()
+
+	var/obj/item/pen/vanished = allocate(/obj/item/pen, center)
+	TEST_ASSERT(rune.reserve_atoms(list(vanished)), "Руна резервирует четвёртую ручку.")
+	vanished.moveToNullspace()
+	reason = rune.ingredient_change_reason(vanished)
+	TEST_ASSERT(findtext(reason, "исчез") && !findtext(reason, "убран"), "Компонент вне мира исчез, а не убран: [reason]")
 	rune.release_atoms()
 
 /// Фраза о чужом обряде звучит, только если подходящий компонент рядом действительно занят другой руной.
