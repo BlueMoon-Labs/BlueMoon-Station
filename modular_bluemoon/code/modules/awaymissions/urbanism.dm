@@ -913,7 +913,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 	wave_spawn_index = 0
 	wave_spawned_count = 0
-	wave_spawn_requested = mobs_to_spawn
+	wave_spawn_requested = wave_spawn_pending.len
 	next_mob_spawn_time = world.time + mob_spawn_interval
 
 	if(!wave_spawn_pending.len)
@@ -932,8 +932,10 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 	if(!wave_spawn_pending)
 		return
 	var/batch_end = min(wave_spawn_index + WAVE_SPAWN_BATCH, wave_spawn_pending.len)
+	// Списки в DM 1-индексированы: wave_spawn_index хранит число уже
+	// обработанных элементов, поэтому элемент очереди - [i + 1].
 	for(var/i = wave_spawn_index; i < batch_end; i++)
-		var/entry = wave_spawn_pending[i]
+		var/entry = wave_spawn_pending[i + 1]
 		if(spawn_wave_mob(entry[1], entry[2]))
 			wave_spawned_count++
 	wave_spawn_index = batch_end
@@ -946,6 +948,9 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/proc/spawn_wave_mob(turf/spawn_turf, mob_type) as anything
 	if(QDELETED(spawn_turf))
+		return FALSE
+	// Турф мог занять игрок/моб, пока элемент ждал своей партии в очереди.
+	if(spawn_turf.density || spawn_turf.is_blocked_turf())
 		return FALSE
 	var/mob/living/M = new mob_type(spawn_turf)
 	if(!M)

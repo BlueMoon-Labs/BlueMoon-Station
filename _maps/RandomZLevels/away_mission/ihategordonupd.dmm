@@ -29115,6 +29115,7 @@
 	pixel_x = 0;
 	pixel_y = 9
 	},
+/obj/item/hecusentry/infected,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
 "ibd" = (
@@ -73063,6 +73064,7 @@
 	pixel_x = 12;
 	pixel_y = 3
 	},
+/obj/item/gun/ballistic/automatic/mp5,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "uxd" = (
