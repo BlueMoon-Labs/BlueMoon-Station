@@ -479,8 +479,8 @@
 	acid = 20
 
 /datum/armor/heretic_hammer
-	melee = 65
-	bullet = 40
+	melee = 60
+	bullet = 45
 	laser = 45
 	energy = 50
 	bomb = 45
