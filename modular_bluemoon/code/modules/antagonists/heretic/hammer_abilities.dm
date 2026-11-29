@@ -84,6 +84,8 @@
 	action_icon_state = "hammer_ram"
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/ram/can_target(atom/target, mob/user, silent)
+	if(!silent)
+		heretic_hammer_draw(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	var/reason = hammer ? hammer.ram_block_reason(user, target) : "Способность недоступна вашему пути или текущему телу."
 	return heretic_check(user, !reason, silent, reason)
@@ -146,18 +148,23 @@
 	if(!heretic_hammer_held(user, TRUE))
 		return heretic_hammer_wield_reason(user, what)
 	if(combat_resource < cost)
-		return "Нужно [cost] Накала, сейчас [combat_resource]."
+		return heat_short_reason(cost)
 	return null
+
+/// Отказ по Накалу: сколько не хватает и откуда его взять.
+/datum/eldritch_knowledge/base_hammer/proc/heat_short_reason(cost, extra = "")
+	var/source = quenched_until > world.time ? "Молот остужен: Накал не копится ещё [heretic_capture_seconds_left(quenched_until)] с" : "Накал дают удары Молотом по живым врагам и Хватка"
+	return "Нужно [cost] Накала, сейчас [combat_resource][extra]. [source]."
 
 /datum/eldritch_knowledge/base_hammer/proc/ram_block_reason(mob/living/user, atom/target)
 	if(!can_use(user, TRUE))
 		return "Способность недоступна вашему пути или текущему телу."
 	if(!heretic_hammer_held(user))
-		return "Таран - только с Молотом изнанки в руке."
+		return heretic_hammer_wield_reason(user, "Таран", FALSE)
 	if(!heretic_hammer_aim_dir(user, target))
 		return "Укажите направление рывка."
 	if(!COOLDOWN_FINISHED(src, free_ram) && combat_resource < HERETIC_HAMMER_RAM_COST)
-		return "Нужно [HERETIC_HAMMER_RAM_COST] Накала, сейчас [combat_resource]; даром Таран будет через [DisplayTimeText(COOLDOWN_TIMELEFT(src, free_ram), 1)]."
+		return heat_short_reason(HERETIC_HAMMER_RAM_COST, "; даром Таран будет через [DisplayTimeText(COOLDOWN_TIMELEFT(src, free_ram), 1)]")
 	return null
 
 #define HERETIC_HAMMER_RAM_CLEAR 1
@@ -384,7 +391,7 @@
 	if(locate(/obj/structure/heretic_hammer_anvil) in place)
 		return "Там уже стоит наковальня."
 	if(combat_resource < HERETIC_HAMMER_ANVIL_COST)
-		return "Нужно [HERETIC_HAMMER_ANVIL_COST] Накала, сейчас [combat_resource]."
+		return heat_short_reason(HERETIC_HAMMER_ANVIL_COST)
 	return null
 
 /datum/eldritch_knowledge/base_hammer/proc/drop_anvil(mob/living/user, atom/target)
@@ -538,7 +545,7 @@
 	if(!heretic_can_affect(user, victim, chargecost = 0, notify = FALSE))
 		return "[victim] под защитой от магии."
 	if(hammer.combat_resource < HERETIC_HAMMER_NAIL_COST)
-		return "Нужно [HERETIC_HAMMER_NAIL_COST] Накала, сейчас [hammer.combat_resource]."
+		return hammer.heat_short_reason(HERETIC_HAMMER_NAIL_COST)
 	return null
 
 /// Удар в «Схватить» по лежащему: вбить в пол. FALSE - цель стоит, удар обычный.

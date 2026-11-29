@@ -164,7 +164,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		var/datum/heretic_hammer_forge/needed = GLOB.heretic_hammer_forges[forge_id]
 		return "[what] - приём кузни «[needed.name]»."
 	if(combat_resource < cost)
-		return "Нужно [cost] Накала, сейчас [combat_resource]."
+		return heat_short_reason(cost)
 	return null
 
 /datum/eldritch_knowledge/base_hammer/proc/bellows(mob/living/user)
@@ -231,7 +231,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	if(reason)
 		return reason
 	if(!heretic_hammer_held(user))
-		return "Клещи - только с Молотом изнанки в руке: цепь намотана на его рукоять."
+		return heretic_hammer_wield_reason(user, "Клещи", FALSE)
 	reason = tongs_target_reason(user, target)
 	if(reason)
 		return reason
@@ -499,6 +499,8 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	action_icon_state = "hammer_tongs"
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs/can_target(atom/target, mob/user, silent)
+	if(!silent)
+		heretic_hammer_draw(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	var/reason = hammer ? hammer.tongs_block_reason(user, target) : "Способность недоступна вашему пути или текущему телу."
 	return heretic_check(user, !reason, silent, reason, target)

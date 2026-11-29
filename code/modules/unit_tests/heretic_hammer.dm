@@ -1345,6 +1345,60 @@
 	TEST_ASSERT(findtext(quake_spell.heretic_failure_reason, "вторая рука"), "Отказ называет занятую руку: [quake_spell.heretic_failure_reason]")
 	TEST_ASSERT(!ISWIELDED(hammer), "Хват не изменился.")
 
+/// Кнопки Молота сами достают его из сумки и с пояса; без Молота при себе отказ говорит, где его взять.
+/datum/unit_test/heretic_hammer_auto_draw/Run()
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic(list(/datum/eldritch_knowledge/spell/hammer_quake, /datum/eldritch_knowledge/spell/hammer_ram))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/quake_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_quake)
+	var/datum/eldritch_knowledge/spell/ram_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_ram)
+	var/obj/effect/proc_holder/spell/quake_spell = quake_k.granted_spell
+	var/obj/effect/proc_holder/spell/ram_spell = ram_k.granted_spell
+	var/obj/item/storage/backpack/holding/bag = allocate(/obj/item/storage/backpack/holding)
+	user.equip_to_slot(bag, ITEM_SLOT_BACK)
+	var/obj/item/melee/sickly_blade/hammer/hammer = hammer_test_hammer(user, FALSE)
+	user.temporarilyRemoveItemFromInventory(hammer)
+	hammer.forceMove(bag)
+	hammer_k.combat_resource = HERETIC_HAMMER_QUAKE_COST
+	TEST_ASSERT(!quake_spell.can_cast(user, FALSE, TRUE) && hammer.loc == bag, "Проверка кнопки без нажатия Молот из сумки не достаёт.")
+	TEST_ASSERT(quake_spell.can_cast(user, FALSE), "Нажатие достаёт Молот из сумки в обе руки: [quake_spell.heretic_failure_reason]")
+	TEST_ASSERT(ISWIELDED(hammer) && hammer.loc == user, "Молот из сумки в двух руках.")
+	hammer.attack_self(user)
+	user.temporarilyRemoveItemFromInventory(hammer)
+	user.equip_to_slot(hammer, ITEM_SLOT_BELT)
+	TEST_ASSERT(!heretic_hammer_held(user) && user.belt == hammer, "Молот на поясе, руки пусты.")
+	TEST_ASSERT(ram_spell.can_target(heretic_lead_test_spot(4, 2), user, FALSE), "Таран по клику достаёт Молот с пояса: [ram_spell.heretic_failure_reason]")
+	TEST_ASSERT(heretic_hammer_held(user) == hammer && !user.belt, "Молот с пояса в руке.")
+	user.temporarilyRemoveItemFromInventory(hammer)
+	hammer.forceMove(bag)
+	user.put_in_active_hand(allocate(/obj/item/screwdriver))
+	user.put_in_inactive_hand(allocate(/obj/item/screwdriver))
+	TEST_ASSERT(!quake_spell.can_cast(user, FALSE) && hammer.loc == bag, "С занятыми руками Молот остаётся в сумке.")
+	TEST_ASSERT(findtext(quake_spell.heretic_failure_reason, "освободите"), "Отказ с занятыми руками велит их освободить: [quake_spell.heretic_failure_reason]")
+	hammer.forceMove(heretic_lead_test_spot(0, 0))
+	TEST_ASSERT(findtext(hammer_k.swing_block_reason(user), "при вас его нет"), "Без Молота при себе отказ говорит, где его взять: [hammer_k.swing_block_reason(user)]")
+
+/// Отказ по Накалу говорит, откуда Накал берётся, а у остуженного Молота - сколько ждать.
+/datum/unit_test/heretic_hammer_heat_hint/Run()
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_knowledge(heretic)
+	hammer_test_hammer(user)
+	hammer_k.combat_resource = 0
+	COOLDOWN_START(hammer_k, free_ram, 10 SECONDS)
+	var/list/reasons = list(
+		"Сотрясение" = hammer_k.wielded_cost_reason(user, HERETIC_HAMMER_QUAKE_COST, "Сотрясение"),
+		"Наковальня" = hammer_k.anvil_block_reason(user, heretic_lead_test_spot(3, 2)),
+		"Таран" = hammer_k.ram_block_reason(user, heretic_lead_test_spot(4, 2)),
+	)
+	for(var/what in reasons)
+		var/reason = reasons[what]
+		TEST_ASSERT(findtext(reason, "Нужно") && findtext(reason, "удары Молотом по живым"), "[what]: отказ по Накалу говорит, как его получить: [reason]")
+	TEST_ASSERT(findtext(reasons["Таран"], "даром Таран будет через"), "Таран по-прежнему называет даровой рывок: [reasons["Таран"]]")
+	hammer_k.quenched_until = world.time + HERETIC_HAMMER_QUENCH_TIME
+	var/quenched = hammer_k.anvil_block_reason(user, heretic_lead_test_spot(3, 2))
+	TEST_ASSERT(findtext(quenched, "остужен") && !findtext(quenched, "удары Молотом"), "Остуженный Молот говорит, что Накал сейчас не копится: [quenched]")
+
 /// Вознесение пути не носит имя способности другого пути: в логах и кодексе их не спутать.
 /datum/unit_test/heretic_final_names_unique/Run()
 	var/list/spell_routes = list()

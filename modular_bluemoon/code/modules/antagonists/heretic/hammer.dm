@@ -61,11 +61,28 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 			return hammer
 	return null
 
-/// Нажатие способности в двух руках само берёт Молот в обе руки, если он в руке, а вторая рука свободна.
+/// Молот пути при владельце: в руках, на теле или в сумке.
+/proc/heretic_hammer_carried(mob/living/user)
+	. = heretic_hammer_held(user)
+	if(. || !user)
+		return
+	for(var/obj/item/melee/sickly_blade/hammer/hammer in user.GetAllContents(/obj/item/melee/sickly_blade/hammer))
+		return hammer
+
+/// Нажатие способности само достаёт Молот с пояса или из сумки в свободную руку.
+/proc/heretic_hammer_draw(mob/living/carbon/user)
+	. = heretic_hammer_held(user)
+	if(. || !iscarbon(user) || user.incapacitated(ignore_grab = TRUE))
+		return
+	var/obj/item/melee/sickly_blade/hammer/hammer = heretic_hammer_carried(user)
+	if(hammer && (user.putItemFromInventoryInHandIfPossible(hammer, user.active_hand_index) || user.putItemFromInventoryInHandIfPossible(hammer, user.get_inactive_hand_index())))
+		return hammer
+
+/// Нажатие способности в двух руках само берёт Молот в обе руки, если вторая рука свободна.
 /proc/heretic_hammer_auto_wield(mob/living/carbon/user)
 	if(!iscarbon(user) || heretic_hammer_held(user, TRUE))
 		return
-	var/obj/item/melee/sickly_blade/hammer/hammer = heretic_hammer_held(user)
+	var/obj/item/melee/sickly_blade/hammer/hammer = heretic_hammer_draw(user)
 	if(!hammer)
 		return
 	if(user.get_active_held_item() != hammer)
@@ -77,11 +94,14 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	var/datum/component/two_handed/grip = hammer.GetComponent(/datum/component/two_handed)
 	grip?.wield(user)
 
-/// Отказ способности в двух руках: Молота нет в руках или вторая рука занята.
-/proc/heretic_hammer_wield_reason(mob/living/user, what)
+/// Отказ способности, которой нужен Молот в руке или в двух руках: что сделать, чтобы кнопка взяла его сама.
+/proc/heretic_hammer_wield_reason(mob/living/user, what, wielded = TRUE)
+	var/need = wielded ? "только Молотом изнанки в двух руках" : "только с Молотом изнанки в руке"
+	if(!heretic_hammer_carried(user))
+		return "[what] - [need]: при вас его нет, поднимите Молот или скуйте новый."
 	if(heretic_hammer_held(user))
-		return "[what] - только Молотом изнанки в двух руках: вторая рука занята, освободите её, и способность сама возьмёт Молот в обе."
-	return "[what] - только Молотом изнанки в двух руках: возьмите Молот в руку."
+		return "[what] - [need]: вторая рука занята, освободите её, и способность сама возьмёт Молот в обе."
+	return "[what] - [need]: руки заняты, освободите [wielded ? "обе" : "одну"], и способность сама достанет Молот."
 
 /datum/heretic_path/hammer
 	id = PATH_HAMMER
@@ -159,7 +179,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	difficulty = 1
 	playstyle = list("melee")
 	first_steps = list(
-		"Возьмите Молот в две руки: удары по живым копят Накал, а «Замах» готовит Сокрушающий удар.",
+		"Берите Молот в две руки: удары по живым копят Накал, без них он стынет; «Замах» - Сокрушающий удар.",
 		"Молотом в «Помощи» выбейте клеймо на стене: экипаж, прошедший мимо, засчитает в дело отдел клейма.",
 		"Свалите цель и в «Схватить» вбейте её Молотом в пол: на 12 секунд она ваша, сердце уводит её.",
 	)
