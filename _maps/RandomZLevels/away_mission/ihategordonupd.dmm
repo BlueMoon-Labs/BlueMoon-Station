@@ -16160,7 +16160,7 @@
 /area/awaymission/ihategordon/big_offices)
 "eul" = (
 /obj/machinery/door/airlock/science,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "euw" = (
@@ -29451,7 +29451,7 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 1
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa)
 "ifk" = (
@@ -42147,7 +42147,7 @@
 /area/awaymission/ihategordon/rocks)
 "lIE" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/rocks)
 "lIN" = (
@@ -43907,7 +43907,6 @@
 /area/awaymission/ihategordon/rocks)
 "miO" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/barricade/wooden,
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/rocks)
@@ -49628,7 +49627,6 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "nIX" = (
 /obj/machinery/door/airlock/security,
-/obj/structure/barricade/wooden,
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -56024,7 +56022,6 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "pxH" = (
 /obj/machinery/door/airlock/grunge,
-/obj/structure/barricade/wooden,
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
@@ -57610,6 +57607,17 @@
 /obj/structure/lattice,
 /turf/open/indestructible/cobble,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"pXk" = (
+/obj/structure/rack/shelf,
+/obj/effect/turf_decal/siding/wideplating_new/dark/end,
+/obj/structure/window/reinforced/spawner/north{
+	dir = 2
+	},
+/obj/item/stock_parts/capacitor/giga,
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/item/stock_parts/cell/vortex,
+/turf/open/floor/plasteel/white,
+/area/awaymission/ihategordon/rocks)
 "pXn" = (
 /obj/machinery/light/urbanism_tube{
 	dir = 1
@@ -60398,7 +60406,7 @@
 "qPp" = (
 /obj/machinery/door/poddoor/shutters/old/preopen,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa)
 "qPu" = (
@@ -64944,7 +64952,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "ser" = (
 /obj/machinery/door/airlock/security,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "ses" = (
@@ -68181,7 +68189,6 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "sYz" = (
 /obj/machinery/door/airlock/science/glass,
-/obj/structure/barricade/wooden,
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
@@ -78724,7 +78731,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/door/poddoor/shutters/old/preopen,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa)
 "weR" = (
@@ -82336,8 +82343,8 @@
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "xfG" = (
-/obj/item/storage/part_replacer/bluespace/tier6,
 /obj/structure/table/reinforced,
+/obj/item/storage/part_replacer/bluespace/tier6,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "xfQ" = (
@@ -105719,7 +105726,7 @@ dGq
 gWH
 kvQ
 nIB
-oQq
+pXk
 sFP
 ttp
 ttp
