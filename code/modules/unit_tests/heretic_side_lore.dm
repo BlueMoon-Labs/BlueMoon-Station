@@ -134,6 +134,22 @@
 	TEST_ASSERT_EQUAL(greaves.slowdown, HERETIC_GREAVES_HEATHEN_SLOWDOWN, "Неверного поножи замедляют.")
 	TEST_ASSERT(!HAS_TRAIT(heathen, TRAIT_NOSLIPALL) && !heathen.is_shove_knockdown_blocked(), "Неверному поножи не помогают.")
 
+/// Обутый из рук, как игрок, еретик проходит по мылу и стоит.
+/datum/unit_test/heretic_side_greaves_soap/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/obj/item/clothing/shoes/heretic_greaves/greaves = heretic_side_craft(heretic, /datum/eldritch_knowledge/prophet_greaves)
+	if(!greaves)
+		return
+	user.forceMove(heretic_side_spot(1, 1))
+	TEST_ASSERT(user.put_in_active_hand(greaves), "Еретик берёт поножи в руку.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(greaves, ITEM_SLOT_FEET, disable_warning = TRUE), "Еретик обувает поножи из руки.")
+	var/turf/soap_turf = heretic_side_spot(2, 1)
+	allocate(/obj/item/soap, soap_turf)
+	user.Move(soap_turf, EAST)
+	TEST_ASSERT_EQUAL(user.loc, soap_turf, "Еретик дошёл до мыла.")
+	TEST_ASSERT(!user.IsKnockdown() && !user.IsParalyzed() && user.body_position == STANDING_UP, "Мыло не роняет еретика в поножах.")
+
 /// Янтарь на шее еретика гасит вспышку; неверному мутит взгляд и не бережёт.
 /datum/unit_test/heretic_side_focus/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
