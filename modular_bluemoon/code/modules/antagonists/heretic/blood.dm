@@ -1939,8 +1939,9 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	blood.blood_body.log_message("Начато взыскание с [key_name(owner)]: долг [round(debt, 0.1)].", LOG_ATTACK)
 	return TRUE
 
-/datum/status_effect/heretic_blood_seal/proc/collect_feedback(datum/eldritch_knowledge/base_blood/blood, verdict)
-	playsound(owner, blood.collect_sound(verdict), verdict ? HERETIC_BLOOD_VERDICT_VOLUME : HERETIC_BLOOD_COLLECT_VOLUME, TRUE)
+/// Смертельное взыскание успевает снять связь и обнулить owner, поэтому цель приходит параметром.
+/datum/status_effect/heretic_blood_seal/proc/collect_feedback(datum/eldritch_knowledge/base_blood/blood, mob/living/victim, verdict)
+	playsound(victim, blood.collect_sound(verdict), verdict ? HERETIC_BLOOD_VERDICT_VOLUME : HERETIC_BLOOD_COLLECT_VOLUME, TRUE)
 
 /datum/status_effect/heretic_blood_seal/proc/detonate()
 	if(QDELETED(src) || !collecting || world.time < collection_ready_at || !validate_link())
@@ -1975,7 +1976,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 			blood.verdict_strike_fx(victim)
 		if(istype(required, /datum/eldritch_knowledge/spell/blood_reckoning) && victim.stat != DEAD)
 			victim.apply_status_effect(/datum/status_effect/heretic_blood_exsanguinated)
-		collect_feedback(blood, istype(required, /datum/eldritch_knowledge/final_eldritch/blood_final))
+		collect_feedback(blood, victim, istype(required, /datum/eldritch_knowledge/final_eldritch/blood_final))
 		if(!QDELETED(user))
 			log_combat(user, victim, "взыскивает кровный долг с", addition = "заданный урон: [damage]; полученные ушибы: [round(victim.getBruteLoss() - damage_before, 0.1)]")
 	blood.lesson_event("collect", victim, debt)
@@ -2030,12 +2031,13 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	renewable = FALSE
 
 /// Взыскание - момент срабатывания Метки: звучит и вспыхивает сама метка, приговор вознесения звучит своим ударом.
-/datum/status_effect/heretic_blood_seal/mark/collect_feedback(datum/eldritch_knowledge/base_blood/blood, verdict)
-	var/datum/status_effect/eldritch/blood/mark = owner.has_status_effect(/datum/status_effect/eldritch/blood)
-	if(verdict || !mark)
+/datum/status_effect/heretic_blood_seal/mark/collect_feedback(datum/eldritch_knowledge/base_blood/blood, mob/living/victim, verdict)
+	if(verdict)
 		return ..()
-	playsound(owner, mark.detonation_sound, HERETIC_BLOOD_COLLECT_VOLUME, TRUE)
-	new mark.detonation_visual(get_turf(owner), blood)
+	var/datum/status_effect/eldritch/blood/mark = /datum/status_effect/eldritch/blood
+	playsound(victim, initial(mark.detonation_sound), HERETIC_BLOOD_COLLECT_VOLUME, TRUE)
+	var/visual = initial(mark.detonation_visual)
+	new visual(get_turf(victim), blood)
 
 /datum/status_effect/heretic_blood_seal/mark/claim_slot(datum/eldritch_knowledge/base_blood/blood)
 	if(blood.mark_seal)

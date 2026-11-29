@@ -339,6 +339,41 @@
 	var/datum/status_effect/heretic_blood_seal/first_seal = first.has_status_effect(/datum/status_effect/heretic_blood_seal)
 	TEST_ASSERT(first_seal && !QDELETED(first_seal), "Обычная связь всё это время держится.")
 
+/// Добивающее взыскание снимает связь посреди удара, но удар доигрывается: рисунок у тела и запись в журнале боя - и у обычной связи, и у Метки.
+/datum/unit_test/heretic_blood_lethal_collection/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_BLOOD
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_blood)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/blood_grasp)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/blood_mark)
+	var/mob/living/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
+	var/mob/living/first = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	var/mob/living/second = allocate(/mob/living/carbon/human, get_step(user, NORTH))
+	var/obj/item/melee/touch_attack/mansus_fist/hand = allocate(/obj/item/melee/touch_attack/mansus_fist, user)
+	TEST_ASSERT(blood.release(user, first), "Обычная связь на первом.")
+	TEST_ASSERT(hand.try_grasp(second, user, TRUE, null), "Метка Крови на втором.")
+	var/list/visuals = list("связь" = /obj/effect/temp_visual/heretic_blood/burst, "Метка" = /obj/effect/temp_visual/heretic_blood/reckoning)
+	for(var/mob/living/victim as anything in list(first, second))
+		var/datum/status_effect/heretic_blood_seal/seal = victim.has_status_effect(/datum/status_effect/heretic_blood_seal)
+		var/label = istype(seal, /datum/status_effect/heretic_blood_seal/mark) ? "Метка" : "связь"
+		blood.add_debt(seal, 10)
+		victim.setToxLoss(victim.getToxLoss() + victim.health - (HEALTH_THRESHOLD_DEAD + 5), forced = TRUE)
+		TEST_ASSERT(victim.stat != DEAD, "[label]: цель жива до взыскания.")
+		user.logging[num2text(LOG_ATTACK)] = list()
+		TEST_ASSERT(blood.release(user, victim), "[label]: взыскание начато.")
+		seal.collection_ready_at = world.time
+		TEST_ASSERT(seal.detonate(), "[label]: добивающее взыскание доходит до конца.")
+		TEST_ASSERT_EQUAL(victim.stat, DEAD, "[label]: взыскание добило цель.")
+		TEST_ASSERT(QDELETED(seal), "[label]: смерть должника снимает связь.")
+		var/visual_type = visuals[label]
+		TEST_ASSERT_NOTNULL(locate(visual_type) in get_turf(victim), "[label]: у тела вспыхивает рисунок взыскания.")
+		var/logged = FALSE
+		for(var/list/entry in user.logging[num2text(LOG_ATTACK)])
+			if(findtext(entry["what"], "взыскивает кровный долг"))
+				logged = TRUE
+		TEST_ASSERT(logged, "[label]: смертельное взыскание записано в журнал боя.")
+
 /// Антимагия, стены, дистанция и истечение срока уничтожают долг без автоматического удара.
 /datum/unit_test/heretic_blood_counterplay/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
