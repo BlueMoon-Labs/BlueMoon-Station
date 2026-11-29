@@ -527,14 +527,14 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			return TRUE
 	return FALSE
 
-/// Вода, что лечит в половодье: лужи своих прорывов и родников и своё море; след вознесения у ног не в счёт.
+/// Вода, что лечит в половодье: лужи своих прорывов и родников и своё море; след вознесения у ног и вода метки не в счёт.
 /datum/eldritch_knowledge/base_tide/proc/in_source_water(atom/movable/thing)
-	if(in_sea(thing))
-		return TRUE
 	if(!isturf(thing?.loc))
 		return FALSE
-	for(var/obj/effect/heretic_tide_puddle/breach/puddle in thing.loc)
-		if(!QDELETED(puddle) && puddle.tide_ref?.resolve() == src)
+	for(var/obj/effect/heretic_tide_puddle/puddle in thing.loc)
+		if(QDELETED(puddle) || puddle.tide_ref?.resolve() != src || istype(puddle, /obj/effect/heretic_tide_puddle/sea/mark))
+			continue
+		if(istype(puddle, /obj/effect/heretic_tide_puddle/breach) || istype(puddle, /obj/effect/heretic_tide_puddle/sea))
 			return TRUE
 	return FALSE
 
