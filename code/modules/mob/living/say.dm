@@ -782,7 +782,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		message = CLOCK_CULT_SLUR(message)
 
 	if(custom_say_prefix)
-		message = "[custom_say_prefix][message]"
+		message = "[custom_say_prefix][capitalize(message)]"
 	else
 		message = capitalize(message)
 
