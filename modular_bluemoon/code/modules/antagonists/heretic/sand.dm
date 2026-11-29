@@ -2227,7 +2227,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	if(!projectile.fired || projectile.hitscan || owner.stat == DEAD || HAS_TRAIT(projectile, TRAIT_HERETIC_SAND_SLOWED))
 		return
 	var/mob/firer = projectile.firer
-	if(firer == owner || (ismob(firer) && (IS_HERETIC(firer) || IS_HERETIC_MONSTER(firer))))
+	if(firer == owner || (ismob(firer) && heretic_mansus_ally(owner, firer)))
 		return
 	if(get_dist_euclidian(get_turf(owner), source) > HERETIC_SAND_FIELD_REACH)
 		return

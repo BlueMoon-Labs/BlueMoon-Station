@@ -86,7 +86,7 @@
 	SIGNAL_HANDLER
 	if(!real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || !(attack_type & ATTACK_TYPE_PROJECTILE) || !istype(object, /obj/item/projectile))
 		return BLOCK_NONE
-	if(ismob(attacker) && (attacker == source || IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker)))
+	if(ismob(attacker) && (attacker == source || heretic_mansus_ally(source, attacker)))
 		return BLOCK_NONE
 	var/obj/item/projectile/shot = object
 	// Дробины одного выстрела долетают до цели в соседние тики.

@@ -352,7 +352,7 @@
 
 /// Навязчивый такт на человеке: сам по себе безвреден, но открывает его Приглашению, Колоколу и барабану.
 /datum/eldritch_knowledge/base_dance/proc/infect(mob/living/user, mob/living/carbon/human/victim, by_hand = FALSE)
-	if(!istype(victim) || QDELETED(victim) || victim.stat == DEAD || !victim.mind || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(!istype(victim) || QDELETED(victim) || victim.stat == DEAD || !victim.mind || heretic_mansus_ally(user, victim))
 		if(by_hand)
 			grasp_failure_reason = "Навязчивый такт подхватывают только живые люди с разумом."
 		return FALSE

@@ -659,7 +659,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/datum/eldritch_knowledge/spirit_grasp/grasp = heretic?.get_knowledge(/datum/eldritch_knowledge/spirit_grasp)
 	if(!can_use(user) || QDELETED(grasp))
 		return "Способность недоступна вашему пути или текущему телу."
-	if(victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(victim == user || heretic_mansus_ally(user, victim))
 		return "Это союзник Мансуса: душу отделяют только у живого противника."
 	if(victim.stat == DEAD || !isturf(victim.loc))
 		return "Нужно живое тело вне шкафа или другого контейнера."
@@ -2392,7 +2392,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	if(!isliving(target) || target == user)
 		return heretic_check(user, FALSE, silent, wrong_target_reason(target, user))
 	var/mob/living/victim = target
-	if(!heretic_check(user, !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim), silent, "Это союзник Мансуса: еретики и их слуги защищены от этой способности.", target = victim))
+	if(!heretic_check(user, !heretic_mansus_ally(user, victim), silent, "Это союзник Мансуса: еретики и их слуги защищены от этой способности.", target = victim))
 		return FALSE
 	if(!heretic_check(user, victim.stat != DEAD && isturf(victim.loc), silent, "Нужно живое тело вне шкафа или другого контейнера."))
 		return FALSE

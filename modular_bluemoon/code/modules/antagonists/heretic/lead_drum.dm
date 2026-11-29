@@ -543,7 +543,7 @@
 	var/mob/living/best
 	var/best_distance
 	for(var/mob/living/candidate in range(HERETIC_LEAD_RING_RANGE, origin))
-		if(candidate == struck || candidate == firer || candidate.stat == DEAD || !isturf(candidate.loc) || IS_HERETIC(candidate) || IS_HERETIC_MONSTER(candidate))
+		if(candidate == struck || candidate == firer || candidate.stat == DEAD || !isturf(candidate.loc) || heretic_mansus_ally(firer, candidate))
 			continue
 		var/distance = get_dist_euclidian(origin, candidate)
 		if(best && distance >= best_distance)

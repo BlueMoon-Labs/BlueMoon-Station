@@ -176,7 +176,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/ascended = ascended_power()
 	if(!ascended && world.time < next_interception)
 		return BLOCK_NONE
-	if(ismob(attacker) && (attacker == source || IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker)))
+	if(ismob(attacker) && (attacker == source || heretic_mansus_ally(source, attacker)))
 		return BLOCK_NONE
 	for(var/mob/living/simple_animal/hostile/illusion/heretic_moon/reflection as anything in reflections)
 		if(QDELETED(reflection) || reflection.stat == DEAD || !isturf(reflection.loc))
@@ -416,7 +416,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/mob/living/carbon/victim = target
 	if(!iscarbon(victim) || victim == user)
 		return "Безумие берёт только людей и им подобных."
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		return "Это союзник Мансуса: Луна не смеётся над своими."
 	if(victim.stat != CONSCIOUS)
 		return "Цель должна стоять на ногах и быть в сознании."

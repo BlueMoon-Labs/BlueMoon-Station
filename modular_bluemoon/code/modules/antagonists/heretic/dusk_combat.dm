@@ -289,7 +289,7 @@
 
 /// Попадание по еретику во время добивания: второе или одно от HERETIC_DUSK_DRAG_BREAK_DAMAGE урона срывает его; союзники Мансуса не в счёт.
 /datum/eldritch_knowledge/base_dusk/proc/drag_hit(mob/living/attacker, damage, attack_type)
-	if(drag_broken || !drag_ref?.resolve() || (isliving(attacker) && (IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker))))
+	if(drag_broken || !drag_ref?.resolve() || (isliving(attacker) && heretic_mansus_ally(dusk_body, attacker)))
 		return FALSE
 	var/punch = (attack_type & ATTACK_TYPE_UNARMED) && isliving(attacker) && attacker.a_intent == INTENT_HARM
 	if(damage <= 0 && !punch)

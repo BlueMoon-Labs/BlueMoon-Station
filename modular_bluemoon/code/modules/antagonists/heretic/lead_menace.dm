@@ -77,7 +77,7 @@
 /// Последний патрон бережётся для человека: по зверю, слизи или роботу уходит обычная пуля.
 /proc/heretic_lead_last_round_target(atom/target, mob/living/user)
 	var/mob/living/victim = target
-	return ishuman(victim) && victim != user && victim.stat != DEAD && isturf(victim.loc) && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim)
+	return ishuman(victim) && victim != user && victim.stat != DEAD && isturf(victim.loc) && !heretic_mansus_ally(user, victim)
 
 /obj/item/heretic_path_relic/lead_revolver
 	var/datum/weakref/aim_ref
@@ -304,7 +304,7 @@
 	var/mob/living/best
 	var/best_score
 	for(var/mob/living/victim in heretic_field_view(LEAD_PHANTOM_RANGE, src))
-		if(victim.stat == DEAD || !isturf(victim.loc) || victim == lead.lead_body || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(victim.stat == DEAD || !isturf(victim.loc) || victim == lead.lead_body || heretic_mansus_ally(lead.lead_body, victim))
 			continue
 		var/score = get_dist(src, victim) + (victim.mind ? 0 : LEAD_PHANTOM_RANGE + 1)
 		if(!best || score < best_score)
@@ -384,7 +384,7 @@
 		mark_combat()
 	if(school == HERETIC_LEAD_SCHOOL_GUNSLINGER && heretic_lead_harmful_shot(fired) && shot_toward_body(shooter, target))
 		note_duel_shooter(shooter)
-	if(QDELETED(lead_body) || shooter == lead_body || (ismob(shooter) && (IS_HERETIC(shooter) || IS_HERETIC_MONSTER(shooter))) || !heretic_lead_gunshot(gun, fired))
+	if(QDELETED(lead_body) || shooter == lead_body || (ismob(shooter) && heretic_mansus_ally(lead_body, shooter)) || !heretic_lead_gunshot(gun, fired))
 		return
 	under_fire(shooter, target)
 	var/turf/place = get_turf(shooter || gun)

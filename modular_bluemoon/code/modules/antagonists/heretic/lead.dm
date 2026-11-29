@@ -132,7 +132,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	if(!heretic_lead_ballistic(projectile))
 		return FALSE
 	var/mob/firer = projectile.firer
-	return firer != heretic && !(ismob(firer) && (IS_HERETIC(firer) || IS_HERETIC_MONSTER(firer)))
+	return firer != heretic && !(ismob(firer) && heretic_mansus_ally(heretic, firer))
 
 /datum/heretic_path/lead
 	id = PATH_LEAD
@@ -636,7 +636,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	var/mob/living/victim = target
 	if(!istype(victim) || victim == user || victim.stat == DEAD)
 		return "Укажите живого человека с огнестрелом в руках."
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		return "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
 	if(!isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_LEAD_HEX_RANGE)
 		return "Стрелок должен стоять не дальше [HERETIC_LEAD_HEX_RANGE] клеток на вашем этаже."
@@ -1758,7 +1758,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	if(!istype(projectile) || !projectile.fired || HAS_TRAIT(projectile, TRAIT_HERETIC_LEAD_BENT) || !heretic_lead_ballistic(projectile) || owner.stat == DEAD)
 		return
 	var/mob/firer = projectile.firer
-	if(firer == owner || (ismob(firer) && (IS_HERETIC(firer) || IS_HERETIC_MONSTER(firer))) || projectile.homing_target == owner)
+	if(firer == owner || (ismob(firer) && heretic_mansus_ally(owner, firer)) || projectile.homing_target == owner)
 		return
 	ADD_TRAIT(projectile, TRAIT_HERETIC_LEAD_BENT, REF(src))
 	projectile.setAngle(get_projectile_angle(projectile, owner))

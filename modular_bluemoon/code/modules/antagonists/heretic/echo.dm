@@ -2332,7 +2332,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	SIGNAL_HANDLER
 	hit_time = -1
 	hit_landed = FALSE
-	if(!real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || (ismob(attacker) && (attacker == source || IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker))))
+	if(!real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || (ismob(attacker) && (attacker == source || heretic_mansus_ally(source, attacker))))
 		return BLOCK_NONE
 	hit_time = world.time
 	loss_before_hit = source.getBruteLoss() + source.getFireLoss()

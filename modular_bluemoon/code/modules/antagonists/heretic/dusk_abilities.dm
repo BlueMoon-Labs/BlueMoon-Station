@@ -65,7 +65,7 @@
 	var/mob/living/victim = target
 	if(!istype(victim) || victim == user || victim.stat == DEAD)
 		return "Укажите живую цель."
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		return "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
 	if(turn && victim.z == user.z)
 		user.face_atom(victim)
@@ -224,7 +224,7 @@
 	if(!istype(victim) || victim == user || victim.stat == DEAD)
 		return "Укажите живую цель."
 	if(!heretic_can_affect(user, victim, chargecost = 0, notify = FALSE))
-		return (IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim)) ? "Это союзник Мансуса: еретики и их слуги защищены от этой способности." : "Цель защищена от магии."
+		return heretic_mansus_ally(user, victim) ? "Это союзник Мансуса: еретики и их слуги защищены от этой способности." : "Цель защищена от магии."
 	if(!isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_DUSK_DESCENT_RANGE)
 		return "Цель должна стоять не дальше [HERETIC_DUSK_DESCENT_RANGE] клеток на вашем этаже."
 	if(get_dist(user, victim) <= 1)
@@ -310,7 +310,7 @@
 	if(dusk_failure)
 		return FALSE
 	var/mob/living/carbon/human/bearer = overload_target(user, target)
-	if(bearer && (IS_HERETIC(bearer) || IS_HERETIC_MONSTER(bearer)))
+	if(bearer && heretic_mansus_ally(user, bearer))
 		dusk_failure = "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
 		return FALSE
 	if(!spend_combat_resource(dusk_cost(1)))
@@ -348,7 +348,7 @@
 	var/reach = glare_range()
 	var/blind = glare_blind()
 	for(var/mob/living/victim in heretic_field_view(reach, user))
-		if(victim == user || victim.stat == DEAD || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim) || get_dist(user, victim) > reach)
+		if(victim == user || victim.stat == DEAD || heretic_mansus_ally(user, victim) || get_dist(user, victim) > reach)
 			continue
 		if(!(get_dir(user, victim) in directions) || !is_A_facing_B(victim, user))
 			continue
@@ -407,7 +407,7 @@
 	if(!heretic_dusk_landable(behind))
 		return "За [victim] с дальней от вас стороны стена, преграда или другой человек: шагнуть некуда."
 	if(!shadowed && heretic_dusk_light(behind) >= HERETIC_DUSK_BRIGHT_LUM)
-		return "За [victim] с дальней от вас стороны слишком ярко: тень там не держится."
+		return "За [victim] с дальней от вас стороны слишком ярко: тень там не держится.[antag_training_dark_hint(user)]"
 	if(heretic_dusk_holy_ground(behind))
 		return "За [victim] с дальней от вас стороны святая земля: тень туда не ведёт."
 	var/area/landing_area = get_area(behind)

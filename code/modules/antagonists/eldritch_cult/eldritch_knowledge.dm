@@ -258,7 +258,7 @@
 	return TRUE
 
 /datum/eldritch_knowledge/curse/proc/can_target(mob/living/user, mob/living/carbon/human/victim)
-	return !QDELETED(victim) && victim.dna && victim != user && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim) && user.training_origin == victim.training_origin
+	return !QDELETED(victim) && victim.dna && victim != user && !heretic_mansus_ally(user, victim) && user.training_origin == victim.training_origin
 
 /datum/eldritch_knowledge/curse/proc/end_curse(mob/living/victim)
 	if(!(victim in active_curses))

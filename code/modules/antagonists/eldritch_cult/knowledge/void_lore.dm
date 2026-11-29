@@ -338,7 +338,7 @@
 		return reject_blink(user, "Цель должна быть на вашем уровне, не дальше 5 клеток.")
 	if(!(victim in view(5, user)))
 		return reject_blink(user, "Цель должна быть в поле зрения.")
-	if(victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(victim.stat == DEAD || victim == user || heretic_mansus_ally(user, victim))
 		return reject_blink(user, "Выберите живого противника.")
 	if(!victim.has_status_effect(/datum/status_effect/eldritch/void))
 		return reject_blink(user, "На цели нет Метки Пустоты. Наложите её хваткой или доменом.")

@@ -118,7 +118,7 @@
 			to_chat(user, span_notice("Цель в безопасном центре: урон и оглушение отключены. Перейдите на боевую площадку. Заряд хватки сохранён."))
 			reject_grasp(victim, user, "Безопасный центр полигона; заряд сохранён.")
 			return FALSE
-		if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(heretic_mansus_ally(user, victim))
 			reject_grasp(victim, user, "Союзник Мансуса; заряд сохранён.")
 			return
 		var/datum/protection = heretic_magic_ward(user, victim)
@@ -633,7 +633,7 @@
 		return FALSE
 	var/attempted_hit = FALSE
 	for(var/mob/living/victim in view(1, targets[1]))
-		if(victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(victim.stat == DEAD || victim == user || heretic_mansus_ally(user, victim))
 			continue
 		attempted_hit = TRUE
 		if(!heretic_can_affect(user, victim))
@@ -741,7 +741,7 @@
 			to_chat(user, span_warning("Распад берёт только людей и других существ из плоти и крови. Хватка сохранена."))
 		return
 	var/mob/living/carbon/victim = target
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		to_chat(user, span_warning("Распад не тронет своих. Хватка сохранена."))
 		return
 	if(victim.alerts["antag_training_safe"])
@@ -1032,7 +1032,7 @@
 /obj/effect/proc_holder/spell/targeted/fiery_rebirth/proc/drainable_victims(mob/user, notify = TRUE)
 	. = list()
 	for(var/mob/living/victim in view(4, user))
-		if(!victim.on_fire || victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(!victim.on_fire || victim.stat == DEAD || victim == user || heretic_mansus_ally(user, victim))
 			continue
 		if(!heretic_can_affect(user, victim, chargecost = 0, notify = notify))
 			continue

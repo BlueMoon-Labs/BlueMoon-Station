@@ -327,7 +327,7 @@
 	. = list()
 	var/list/candidates = list()
 	for(var/mob/living/victim in heretic_field_view(HERETIC_LEAD_VOLLEY_RANGE, user))
-		if(victim == user || victim.stat == DEAD || !isturf(victim.loc) || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(victim == user || victim.stat == DEAD || !isturf(victim.loc) || heretic_mansus_ally(user, victim))
 			continue
 		candidates[victim] = get_dist(user, victim) + (victim.mind ? 0 : HERETIC_LEAD_VOLLEY_RANGE + 1)
 	sortTim(candidates, GLOBAL_PROC_REF(cmp_numeric_asc), TRUE)

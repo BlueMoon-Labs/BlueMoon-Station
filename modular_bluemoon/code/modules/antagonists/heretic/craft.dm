@@ -81,7 +81,7 @@
 		return containment
 	if(victim == user)
 		return "Себя не захватить."
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		return "Мансус не держит своих: еретика и его созданий захватить нельзя."
 	if(!heretic_can_affect(user, victim, chargecost = 0))
 		return "Цель защищена от магии."

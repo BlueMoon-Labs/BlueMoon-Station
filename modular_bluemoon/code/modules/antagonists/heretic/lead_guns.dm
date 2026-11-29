@@ -301,7 +301,7 @@
 	lead.mark_combat()
 	user.visible_message(span_danger("[user] бьёт [target] рукоятью [src]!"), span_notice("Вы бьёте [target] тяжёлой рукоятью."), null, COMBAT_MESSAGE_RANGE)
 	log_combat(user, target, "бьёт рукоятью Шестизарядника", src)
-	if(QDELETED(target) || !was_alive || IS_HERETIC(target) || IS_HERETIC_MONSTER(target))
+	if(QDELETED(target) || !was_alive || heretic_mansus_ally(user, target))
 		return TRUE
 	target.apply_status_effect(/datum/status_effect/heretic_lead_slowed/butt)
 	lead.gain_combat_resource()

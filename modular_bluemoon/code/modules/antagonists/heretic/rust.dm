@@ -370,7 +370,7 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 			to_chat(user, span_warning("Цепь хватает только людей и других существ из плоти и крови. Хватка сохранена."))
 		return FALSE
 	var/mob/living/carbon/victim = target
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		to_chat(user, span_warning("Цепь не тронет своих. Хватка сохранена."))
 		return FALSE
 	var/reason = heretic_rust_chain_block_reason(user, victim)

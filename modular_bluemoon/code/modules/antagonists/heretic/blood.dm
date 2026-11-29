@@ -297,7 +297,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	var/mob/living/victim = target
 	if(victim.stat == DEAD)
 		return "Мёртвую цель нельзя связать кровью."
-	if(victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(victim == user || heretic_mansus_ally(user, victim))
 		return "Кровную связь нельзя направить на себя или другого служителя Мансуса."
 	if(!isturf(victim.loc))
 		return "Цель внутри контейнера или укрытия: дождитесь, пока она выйдет на пол."

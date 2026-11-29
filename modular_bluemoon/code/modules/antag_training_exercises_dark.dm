@@ -15,6 +15,13 @@
 	sector = "dark"
 	human_only = FALSE
 
+/// Хвост к отказу из-за света: телу полигона - где на полигоне темно.
+/proc/antag_training_dark_hint(mob/user)
+	if(!antag_training_body_session(user))
+		return ""
+	var/datum/antag_training_sector/dark/dark_sector = /datum/antag_training_sector/dark
+	return " Темно на полигоне в секторе «[initial(dark_sector.name)]»: пульт, вкладка «Зоны», «Перейти»; учебную цель туда ставит вкладка «Цели»."
+
 /// Связные участки пола сектора между стенами, дверями и окнами; первым идёт участок точки входа.
 /datum/antag_training_exercise/drill/dark/proc/rooms(datum/antag_training_sector/dark_sector)
 	. = list()

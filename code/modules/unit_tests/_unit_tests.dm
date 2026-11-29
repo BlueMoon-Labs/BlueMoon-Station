@@ -108,6 +108,7 @@
 #include "antag_training_ghost_chats.dm"
 #include "antag_training_hardening.dm"
 #include "antag_training_hatred.dm"
+#include "antag_training_heretic_duel.dm"
 #include "antag_training_hk47.dm"
 #include "airalarm_mode_cutoff.dm"
 #include "airalarm_thresholds.dm"

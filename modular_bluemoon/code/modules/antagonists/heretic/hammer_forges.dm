@@ -205,7 +205,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		var/mob/living/victim = target
 		if(victim.stat == DEAD)
 			return "Мёртвого тянуть незачем."
-		if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(heretic_mansus_ally(user, victim))
 			return "Своих Клещи не тянут."
 		if(!heretic_hammer_movable(victim) || victim.has_status_effect(/datum/status_effect/heretic_hammer_nailed))
 			return "[victim] не сдвинуть: пристёгнут, вбит в пол или слишком тяжёл."
@@ -330,7 +330,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	cool_at = world.time + HERETIC_HAMMER_COOL_TIME
 	var/obj/item/projectile/shot = object
 	var/mob/shooter = ismob(shot.firer) ? shot.firer : null
-	var/friendly = shooter && (IS_HERETIC(shooter) || IS_HERETIC_MONSTER(shooter))
+	var/friendly = shooter && heretic_mansus_ally(source, shooter)
 	var/heat_before = combat_resource
 	if((shot.damage > 0 || shot.stamina > 0) && !friendly && shield.heat_given < HERETIC_HAMMER_BULWARK_HEAT_LIMIT)
 		shield.heat_given += HERETIC_HAMMER_BULWARK_HEAT

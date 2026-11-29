@@ -352,7 +352,7 @@
 		return 0
 	. = 0
 	for(var/mob/living/victim in heretic_field_view(HERETIC_DUSK_NOON_RADIUS, user))
-		if(victim == user || victim.stat == DEAD || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim) || !heretic_can_affect(user, victim))
+		if(victim == user || victim.stat == DEAD || heretic_mansus_ally(user, victim) || !heretic_can_affect(user, victim))
 			continue
 		if(ishuman(victim))
 			heretic_dusk_douse(victim, HERETIC_DUSK_NOON_DOUSE, REF(src))

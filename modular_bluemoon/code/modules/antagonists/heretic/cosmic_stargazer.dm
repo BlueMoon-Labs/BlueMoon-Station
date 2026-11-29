@@ -234,7 +234,7 @@
 	if(!isliving(target))
 		return ..()
 	var/mob/living/victim = target
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(firer, victim))
 		return PROJECTILE_PIERCE_PHASE
 	if(heretic_magic_ward(firer, victim))
 		victim.visible_message(span_warning("Звёздный луч гаснет, едва коснувшись [victim]."))

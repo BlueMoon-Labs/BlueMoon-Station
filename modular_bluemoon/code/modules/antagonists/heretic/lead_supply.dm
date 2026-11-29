@@ -216,12 +216,12 @@
 	if(istype(victim))
 		if(victim.alerts["antag_training_safe"])
 			return "Цель в безопасном центре полигона: стрельба отключена. Перейдите на боевую площадку."
-		if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+		if(heretic_mansus_ally(user, victim))
 			return "Это союзник Мансуса: в него Палец-ствол не стреляет."
 	if(istype(target, /obj/vehicle/sealed/mecha))
 		var/obj/vehicle/sealed/mecha/mech = target
 		for(var/mob/living/pilot in mech.occupants)
-			if(IS_HERETIC(pilot) || IS_HERETIC_MONSTER(pilot))
+			if(heretic_mansus_ally(user, pilot))
 				return "В мехе сидит союзник Мансуса: в него Палец-ствол не стреляет."
 	return null
 
@@ -254,7 +254,7 @@
 /// Попадание Шестизарядника в живого врага возвращает единицу Свинца, убитый им человек - ещё три.
 /datum/eldritch_knowledge/base_lead/proc/revolver_hit(mob/living/victim, was_alive = TRUE)
 	mark_combat()
-	if(!was_alive || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim) || QDELETED(lead_body) || lead_body.stat == DEAD)
+	if(!was_alive || heretic_mansus_ally(lead_body, victim) || QDELETED(lead_body) || lead_body.stat == DEAD)
 		return 0
 	. = 1
 	note_spree(victim)
@@ -266,7 +266,7 @@
 
 /// Последний патрон не возвращает Свинец за попадание, но убитый им человек отдаёт те же три.
 /datum/eldritch_knowledge/base_lead/proc/last_round_kill(mob/living/victim, was_alive)
-	if(!was_alive || QDELETED(victim) || victim.stat != DEAD || !ishuman(victim) || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim) || QDELETED(lead_body) || lead_body.stat == DEAD)
+	if(!was_alive || QDELETED(victim) || victim.stat != DEAD || !ishuman(victim) || heretic_mansus_ally(lead_body, victim) || QDELETED(lead_body) || lead_body.stat == DEAD)
 		return 0
 	gain_combat_resource(HERETIC_LEAD_KILL_LEAD)
 	to_chat(lead_body, span_eldritch("Последний патрон оборвал жизнь [victim.name]: +[HERETIC_LEAD_KILL_LEAD] Свинца, барабан снова наполняется."))

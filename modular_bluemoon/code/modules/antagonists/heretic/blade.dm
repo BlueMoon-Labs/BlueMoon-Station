@@ -409,7 +409,7 @@
 	if(!isliving(target) || target == user)
 		return "Укажите противника: выпад пройдёт по прямой сквозь него."
 	var/mob/living/victim = target
-	if(victim.stat == DEAD || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(victim.stat == DEAD || heretic_mansus_ally(user, victim))
 		return "Выпад направляют на живого противника, не на служителя Мансуса."
 	if(!isturf(user.loc) || !isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_BLADE_THRUST_RANGE || !(victim in view(HERETIC_BLADE_THRUST_RANGE, user)))
 		return "Противник должен быть на виду не дальше [HERETIC_BLADE_THRUST_RANGE] клеток."
@@ -478,7 +478,7 @@
 			break
 		var/stopped = FALSE
 		for(var/mob/living/body in tile)
-			if(body == user || body.stat == DEAD || (body in struck) || IS_HERETIC(body) || IS_HERETIC_MONSTER(body) || !heretic_blade_thrust_foe(body))
+			if(body == user || body.stat == DEAD || (body in struck) || heretic_mansus_ally(user, body) || !heretic_blade_thrust_foe(body))
 				continue
 			if(length(struck) >= HERETIC_BLADE_THRUST_TARGETS)
 				stopped = TRUE
@@ -737,7 +737,7 @@
 /datum/status_effect/heretic_parry/proc/would_parry(mob/living/source, attack_type, mob/attacker)
 	if(world.time >= expires_at || blocks_left <= 0 || !update_stance_feedback())
 		return FALSE
-	if(ismob(attacker) && (attacker == source || IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker)))
+	if(ismob(attacker) && (attacker == source || heretic_mansus_ally(source, attacker)))
 		return FALSE
 	return (attack_type & (ATTACK_TYPE_PROJECTILE | ATTACK_TYPE_THROWN)) || source.Adjacent(attacker)
 
@@ -960,7 +960,7 @@
 		return TRUE
 	if(body_ref?.resolve() != source || world.time < reflex_ready_at || source.stat != CONSCIOUS || !(attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED)) || (attack_type & (ATTACK_TYPE_PROJECTILE | ATTACK_TYPE_THROWN)))
 		return FALSE
-	if(!ismob(aggressor) || aggressor == source || IS_HERETIC(aggressor) || IS_HERETIC_MONSTER(aggressor) || !source.Adjacent(aggressor))
+	if(!ismob(aggressor) || aggressor == source || heretic_mansus_ally(source, aggressor) || !source.Adjacent(aggressor))
 		return FALSE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(source)
 	var/datum/eldritch_knowledge/base_blade/blade = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
@@ -1142,7 +1142,7 @@
 	if(!length(orbit_blades) || source.stat == DEAD || return_list?[HERETIC_BLOCK_ABSORBED] || !heretic_blade_blockable(real_attack, damage, attack_type, return_list))
 		return BLOCK_NONE
 	var/mob/aggressor = heretic_blade_aggressor(object, attacker)
-	if(ismob(aggressor) && (aggressor == source || IS_HERETIC(aggressor) || IS_HERETIC_MONSTER(aggressor)))
+	if(ismob(aggressor) && (aggressor == source || heretic_mansus_ally(source, aggressor)))
 		return BLOCK_NONE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(source)
 	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
@@ -1352,7 +1352,7 @@
 	var/mob/living/victim = target
 	if(!heretic_check(user, victim.stat != DEAD, silent, "Выпад нельзя направить на мёртвую цель."))
 		return FALSE
-	if(!heretic_check(user, victim != user && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim), silent, "Выпад нельзя направить на себя или другого служителя Мансуса.", target = victim))
+	if(!heretic_check(user, victim != user && !heretic_mansus_ally(user, victim), silent, "Выпад нельзя направить на себя или другого служителя Мансуса.", target = victim))
 		return FALSE
 	return heretic_check(user, heretic_can_affect(user, victim, chargecost = 0), silent, "Цель защищена от магии. Выпад её не достанет.", target = victim)
 
@@ -1520,7 +1520,7 @@
 	var/mob/living/carbon/human/rival = target
 	if(!rival.mind)
 		return "В этом теле нет того, кто примет вызов."
-	if(IS_HERETIC(rival) || IS_HERETIC_MONSTER(rival))
+	if(heretic_mansus_ally(user, rival))
 		return "Мансус не стравливает своих."
 	if(rival.stat != CONSCIOUS)
 		return "Вызов принимают только в сознании."

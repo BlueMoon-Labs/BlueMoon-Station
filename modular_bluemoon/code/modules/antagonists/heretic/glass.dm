@@ -2869,7 +2869,7 @@ GLOBAL_VAR(heretic_glass_public_panes)
 	var/mob/living/owner = parent
 	if(!weapon || weapon.damtype != BRUTE || owner.stat == DEAD)
 		return 0
-	if(attacker && (attacker == owner || IS_HERETIC(attacker) || IS_HERETIC_MONSTER(attacker)))
+	if(attacker && (attacker == owner || heretic_mansus_ally(owner, attacker)))
 		return 0
 	crack_armed_at = world.time
 	crack_brute_before = owner.getBruteLoss()

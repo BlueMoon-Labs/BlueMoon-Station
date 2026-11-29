@@ -1998,7 +1998,7 @@
 	if(!isliving(target))
 		return heretic_check(user, knowledge.can_open_lock(target, user), silent, "Выберите противника, запертый шлюз, шкаф или свою печать на прямой линии.")
 	var/mob/living/victim = target
-	if(!heretic_check(user, victim != user && victim.stat != DEAD && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim), silent, "Выберите противника, запертый шлюз, шкаф или свою печать на прямой линии.", target = victim))
+	if(!heretic_check(user, victim != user && victim.stat != DEAD && !heretic_mansus_ally(user, victim), silent, "Выберите противника, запертый шлюз, шкаф или свою печать на прямой линии.", target = victim))
 		return FALSE
 	return heretic_check(user, heretic_can_affect(user, victim, chargecost = 0), silent, "Цель защищена от магии: удар её не достанет.", target = victim)
 

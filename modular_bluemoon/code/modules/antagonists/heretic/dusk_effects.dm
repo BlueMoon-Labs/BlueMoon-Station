@@ -1225,7 +1225,7 @@
 	for(var/mob/living/carbon/human/bearer as anything in GLOB.human_list)
 		if(bearer == dusk_body || bearer.z != here.z || bearer.stat != CONSCIOUS || !GET_CLIENT(bearer) || get_dist(bearer, here) > HERETIC_DUSK_SIGHT_FLASH_RANGE)
 			continue
-		if(IS_HERETIC(bearer) || IS_HERETIC_MONSTER(bearer) || !is_A_facing_B(bearer, dusk_body) || !is_A_facing_B(dusk_body, bearer))
+		if(heretic_mansus_ally(dusk_body, bearer) || !is_A_facing_B(bearer, dusk_body) || !is_A_facing_B(dusk_body, bearer))
 			continue
 		if(!heretic_dusk_aimed_light(bearer) || !(here in heretic_field_view(HERETIC_DUSK_SIGHT_FLASH_RANGE, bearer)))
 			continue

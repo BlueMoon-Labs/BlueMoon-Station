@@ -50,11 +50,10 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 		reason = "Вы не можете действовать: дождитесь окончания оглушения или освободитесь."
 	else if(user && !isturf(user.loc))
 		reason = "Сначала выйдите из контейнера или укрытия на пол."
-	else if(isliving(target) && target != user && (IS_HERETIC(target) || IS_HERETIC_MONSTER(target)))
+	else if(isliving(target) && target != user && heretic_mansus_ally(user, target))
 		reason = "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
-		var/datum/antag_training_session/training = GLOB.antag_training_sessions[user?.ckey]
-		if(training && training.current_body == user)
-			reason += " Для проверки урона на полигоне соперник должен выбрать роль «Снаряжение и бой»; дуэль сохраняет иммунитеты."
+		if(antag_training_body_session(user))
+			reason += " На полигоне защиту снимает дуэль: вызовите соперника во вкладке «Участники» пульта."
 	heretic_failure_reason = reason
 	if(!silent && user)
 		to_chat(user, span_warning("[name]: [reason]"))
@@ -232,12 +231,16 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	release_flesh_servants()
 	return ..()
 
+/// Еретик или слуга, которого магия Мансуса не трогает; соперник по идущей дуэли полигона - не союзник.
+/proc/heretic_mansus_ally(atom/source, mob/target)
+	return ismob(target) && (IS_HERETIC(target) || IS_HERETIC_MONSTER(target)) && !antag_training_duel_rivals(source, target)
+
 /// Единая проверка боевых эффектов: союзники и защита от магии остаются полезны на всех путях. tinfoil - только для ментальных эффектов, не для захватов.
 /proc/heretic_can_affect(mob/user, atom/target, chargecost = 1, tinfoil = FALSE, notify = TRUE)
 	if(!isliving(target) || target == user || QDELETED(target))
 		return FALSE
 	var/mob/living/victim = target
-	return victim.stat != DEAD && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim) && !heretic_magic_ward(user, victim, chargecost, tinfoil, notify)
+	return victim.stat != DEAD && !heretic_mansus_ally(user, victim) && !heretic_magic_ward(user, victim, chargecost, tinfoil, notify)
 
 /// Источник защиты цели от чар еретика или null; о сработавшей защите узнают и цель, и еретик.
 /proc/heretic_magic_ward(mob/user, mob/living/victim, chargecost = 1, tinfoil = FALSE, notify = TRUE)

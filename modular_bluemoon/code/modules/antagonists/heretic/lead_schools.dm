@@ -243,7 +243,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 /datum/eldritch_knowledge/base_lead/proc/note_duel_shooter(mob/living/shooter)
 	if(school != HERETIC_LEAD_SCHOOL_GUNSLINGER || QDELETED(lead_body) || lead_body.stat == DEAD)
 		return FALSE
-	if(!isliving(shooter) || shooter == lead_body || IS_HERETIC(shooter) || IS_HERETIC_MONSTER(shooter))
+	if(!isliving(shooter) || shooter == lead_body || heretic_mansus_ally(lead_body, shooter))
 		return FALSE
 	var/list/fresh = list()
 	for(var/key in duel_shooters)
@@ -443,7 +443,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 	heretic_lead_sound(center, "pop", 60, TRUE)
 	var/mob/living/shooter = lead?.lead_body
 	for(var/mob/living/victim in range(1, center))
-		if(victim.stat == DEAD || victim == shooter || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim) || !heretic_edge_line_clear(center, victim))
+		if(victim.stat == DEAD || victim == shooter || heretic_mansus_ally(shooter, victim) || !heretic_edge_line_clear(center, victim))
 			continue
 		if(!victim.has_status_effect(/datum/status_effect/heretic_lead_staggered))
 			victim.apply_status_effect(/datum/status_effect/heretic_lead_staggered)
@@ -654,7 +654,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 	if(!istype(projectile) || !projectile.fired || HAS_TRAIT(projectile, TRAIT_HERETIC_LEAD_SLOWED))
 		return
 	var/mob/firer = projectile.firer
-	if(firer == owner || (ismob(firer) && (IS_HERETIC(firer) || IS_HERETIC_MONSTER(firer))))
+	if(firer == owner || (ismob(firer) && heretic_mansus_ally(owner, firer)))
 		return
 	ADD_TRAIT(projectile, TRAIT_HERETIC_LEAD_SLOWED, REF(src))
 	projectile.pixels_per_second *= HERETIC_LEAD_STANDOFF_SLOW / 100

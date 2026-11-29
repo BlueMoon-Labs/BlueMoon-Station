@@ -174,7 +174,7 @@ GLOBAL_LIST_INIT(heretic_dusk_covenants, list(
 /// Лик Нимба на свету слепит тех, кто светит на него фонарём, если на них нет защиты глаз.
 /datum/eldritch_knowledge/base_dusk/proc/dazzle_bearers()
 	for(var/mob/living/carbon/human/bearer in range(HERETIC_DUSK_SERAPH_DAZZLE_RANGE, dusk_body))
-		if(bearer == dusk_body || bearer.stat == DEAD || IS_HERETIC(bearer) || IS_HERETIC_MONSTER(bearer) || bearer.get_eye_protection() > 0)
+		if(bearer == dusk_body || bearer.stat == DEAD || heretic_mansus_ally(dusk_body, bearer) || bearer.get_eye_protection() > 0)
 			continue
 		if(length(heretic_dusk_carried_lights(bearer)) && is_A_facing_B(bearer, dusk_body))
 			bearer.apply_status_effect(/datum/status_effect/heretic_dusk_dazzled)
