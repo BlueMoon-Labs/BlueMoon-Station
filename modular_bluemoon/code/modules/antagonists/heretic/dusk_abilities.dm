@@ -57,6 +57,23 @@
 			best = lamp
 	return best
 
+/// Почему лампы не достают клетку: ближайшая целая своя лампа слишком далеко или заслонена.
+/datum/eldritch_knowledge/base_dusk/proc/beam_lamp_reason(turf/target_turf)
+	var/list/obj/machinery/light/here = lamps_on_z(target_turf?.z)
+	if(!length(here))
+		return no_lamps_here_reason()
+	var/obj/machinery/light/nearest
+	for(var/obj/machinery/light/lamp as anything in here)
+		if(lamp.status == LIGHT_OK && (!nearest || get_dist(lamp, target_turf) < get_dist(nearest, target_turf)))
+			nearest = lamp
+	if(!nearest)
+		return "Ваши лампы на этом этаже разбиты или пусты: заговорите целую лампу Хваткой Мансуса в намерении «Помощь»."
+	var/distance = get_dist(nearest, target_turf)
+	var/cells = (distance % 10 == 1 && distance % 100 != 11) ? "клетке" : "клетках"
+	if(distance > HERETIC_DUSK_BEAM_RANGE)
+		return "Ближайшая - в [distance] [cells] от цели, а луч бьёт не дальше [HERETIC_DUSK_BEAM_RANGE]."
+	return "Ближайшая - в [distance] [cells] от цели, но между ними стена, окно или дверь."
+
 /// Лик поворачивается к указанной цели (turn), как Лик ангела; не повернувшийся смотрит только вперёд.
 /datum/eldritch_knowledge/base_dusk/proc/beam_block_reason(mob/living/user, atom/target, check_cost = TRUE, turn = FALSE)
 	var/reason = cast_block_reason(user, HERETIC_DUSK_FORM_FACE)
@@ -72,7 +89,7 @@
 	if(victim.z != user.z || !is_A_facing_B(user, victim))
 		return "Цель должна стоять перед вами: приёмы Лика бьют только вперёд."
 	if(!beam_lamp(victim))
-		return "Цель не видит ни одна ваша лампа: нужна заговорённая лампа не дальше [HERETIC_DUSK_BEAM_RANGE] клеток от неё без стен между ними."
+		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))]"
 	return check_cost ? cost_reason(1) : null
 
 /datum/eldritch_knowledge/base_dusk/proc/lamp_beam(mob/living/user, mob/living/victim)
@@ -390,7 +407,7 @@
 	if(origin_area.area_flags & NOTELEPORT)
 		return "Зона закрыта для переноса."
 	if(lamp_target(user, target))
-		return length(lamps_on_z(user.z)) ? null : "На этом этаже нет ваших заговорённых ламп."
+		return length(lamps_on_z(user.z)) ? null : no_lamps_here_reason()
 	var/mob/living/victim = target
 	if(!istype(victim) || victim.stat == DEAD)
 		return "Шаг в тень ведёт только в чужую тень: укажите человека в поле зрения, свою лампу или себя, чтобы выбрать лампу."
@@ -582,7 +599,7 @@
 	return heretic_check(user, !reason, silent, reason)
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/beam
-	name = "Луч лампы"
+	name = "Луч лампы (Лик)"
 	desc = "В облике Лика за единицу Сумрака укажите цель: ваша заговорённая лампа не дальше 7 клеток от неё бьёт лучом на 12 ожогов, если между ними нет стен, окон и дверей. У Завета Нимба свет идёт цепью: до 2 других ваших ламп добавляют по 4 ожога, а тёмные очки и сварочная маска ослабляют луч вдвое. Перезарядка 8 секунд."
 	summary = "В Лике за единицу Сумрака вы поворачиваетесь к цели, и своя лампа в 7 клетках бьёт её лучом на 12 ожогов."
 	charge_max = HERETIC_DUSK_BEAM_COOLDOWN
@@ -602,7 +619,7 @@
 		heretic_revert_cast(user, dusk?.dusk_failure)
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/grip
-	name = "Хватка тени"
+	name = "Хватка тени (Крыло)"
 	desc = "В облике Крыла за 2 Сумрака тень цели в 7 клетках через 0,8 секунды прибивает её к полу: в тени, в затмении и по отнятой тени - на 10 секунд, на свету - на 5. Святая вода, нулевой жезл и Библия капеллана рвут Хватку сразу, растолкать её можно за 2 секунды, фонарик укорачивает вдвое. Прибитую цель охоты сердце уводит в изнанку; Перо в «Схватить» утягивает в тень любую прибитую. У Завета Крыла Хватка держит на 3 секунды дольше. Перезарядка 25 секунд."
 	summary = "В Крыле за 2 Сумрака цель в 7 клетках через 0,8 секунды прибита к полу: в тени на 10 секунд, на свету на 5."
 	charge_max = HERETIC_DUSK_GRIP_COOLDOWN
@@ -622,7 +639,7 @@
 		heretic_revert_cast(user, dusk?.dusk_failure)
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/descent
-	name = "Нисхождение"
+	name = "Нисхождение (Лик)"
 	desc = "В облике Лика за единицу Сумрака прыгните к цели на освещённой клетке не дальше 4 клеток: через полсекунды там встаёт столб света, задетая цель получает 12 ушибов и падает. Стены и двери не пускают, в часовню прыжок не ведёт. У Завета Нимба приземление выжигает пол светом на 6 секунд: экипаж на нём подсвечен и вязнет. Заряд возвращается за 12 секунд."
 	summary = "В Лике за единицу Сумрака прыжок к цели на свету в 4 клетках: столб света, затем 12 ушибов и падение."
 	charge_max = HERETIC_DUSK_STEP_GAP
@@ -642,7 +659,7 @@
 		heretic_revert_cast(user, dusk?.dusk_failure)
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/glare
-	name = "Лик ангела"
+	name = "Лик ангела (Лик)"
 	desc = "В облике Лика за единицу Сумрака раскройте лик: смотрящие на вас в 3 клетках перед вами слепнут на 4 секунды, у Завета Нимба - в 4 клетках на 6 секунд. Тёмные очки и сварочные маски защищают. Указав на человека с горящим фонариком в 7 клетках, вы даёте ему вспышку в лицо и 10 секунд без фонарика. Перезарядка 20 секунд, на свету вдвое быстрее."
 	summary = "В Лике за единицу Сумрака слепнут смотрящие на вас в конусе 3 клеток; или вспышка чужого фонарика в 7 клетках."
 	charge_max = HERETIC_DUSK_GLARE_COOLDOWN
@@ -664,7 +681,7 @@
 		charge_counter = charge_max / 2
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/step
-	name = "Шаг в тень"
+	name = "Шаг в тень (Крыло)"
 	desc = "В облике Крыла шагните за человека не дальше 9 клеток - на клетку за ним с дальней от вас стороны, если она свободна и не на ярком свету; к отнятой тени и носителю скверны - до 14 клеток и на свет. Укажите себя или лампу, чтобы за 2 секунды уйти к заговорённой лампе. 2 заряда по 6 секунд, у Завета Крыла - 3, но фонарь в лицо сбивает Шаг на 3 секунды. После Шага первый удар Пером - Удар из тени."
 	summary = "В Крыле за заряд - за человека в 9 клетках, на дальнюю от вас сторону, или к лампе; 2 заряда по 6 секунд."
 	charge_max = HERETIC_DUSK_STEP_GAP

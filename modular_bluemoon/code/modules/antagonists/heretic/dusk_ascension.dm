@@ -338,6 +338,10 @@
 		return "Способность доступна только вознёсшемуся в своём теле."
 	return dusk.cast_block_reason(user)
 
+/// Сбор Полдня идёт на ходу и под оглушением; рвут его только путы, сон и стазис.
+/datum/eldritch_knowledge/final_eldritch/dusk_final/proc/noon_holds(mob/living/user)
+	return user == applied_body && isturf(user.loc) && !heretic_incapacitated(user)
+
 /// Полдень в полночь: свет собирается в вознёсшемся 1,5 секунды и слепит смотрящих, гася их фонарики.
 /datum/eldritch_knowledge/final_eldritch/dusk_final/proc/noon(mob/living/user)
 	noon_failure = noon_block_reason(user)
@@ -347,9 +351,10 @@
 	heretic_vfx_gather(center, HERETIC_DUSK_SUN_COLOR, HERETIC_DUSK_NOON_RADIUS, HERETIC_DUSK_NOON_TELEGRAPH)
 	heretic_dusk_sound(center, "noon_charge", 80, FALSE)
 	user.visible_message(span_danger("Свет со всех сторон стекается к [user], нимб разгорается добела - отвернитесь!"), span_notice("Вы собираете полдень."))
-	if(!do_after(user, HERETIC_DUSK_NOON_TELEGRAPH, target = user, timed_action_flags = IGNORE_HELD_ITEM))
-		noon_failure = "Полдень сорвался: вас прервали."
+	if(!do_after(user, HERETIC_DUSK_NOON_TELEGRAPH, target = user, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM | IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(noon_holds), user)))
+		noon_failure = "Полдень сорвался: вас сковали, усыпили или заперли."
 		return 0
+	center = get_turf(user)
 	. = 0
 	for(var/mob/living/victim in heretic_field_view(HERETIC_DUSK_NOON_RADIUS, user))
 		if(victim == user || victim.stat == DEAD || heretic_mansus_ally(user, victim) || !heretic_can_affect(user, victim))
@@ -464,7 +469,7 @@
 
 /obj/effect/proc_holder/spell/self/heretic_dusk/noon
 	name = "Полдень в полночь"
-	desc = "Ангел раскрывает лик. Свет 1,5 секунды стекается к вам, затем каждый, кто стоит в 5 клетках и смотрит на вас, слепнет на 6 секунд; тёмные очки и сварочные маски защищают. У всех людей вокруг на 15 секунд гаснут фонарики и переносные огни. Перезарядка 45 секунд."
+	desc = "Ангел раскрывает лик. Свет 1,5 секунды стекается к вам - на ходу и под оглушением, сорвать сбор могут только путы, сон и стазис. Затем каждый, кто стоит в 5 клетках и смотрит на вас, слепнет на 6 секунд; тёмные очки и сварочные маски защищают. У всех людей вокруг на 15 секунд гаснут фонарики и переносные огни. Перезарядка 45 секунд."
 	summary = "Через 1,5 секунды смотрящие на вас в 5 клетках слепнут на 6 секунд, их фонарики гаснут на 15."
 	charge_max = HERETIC_DUSK_NOON_COOLDOWN
 	action_icon_state = "dusk_noon"

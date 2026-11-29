@@ -364,6 +364,59 @@
 	TEST_ASSERT_EQUAL(dusk.charges["step"], 0, "Святая вода в крови держит заряды.")
 	TEST_ASSERT(findtext(dusk.step_block_reason(user, victim), "святое"), "Отказ называет святое.")
 
+/// Отказ Луча называет ближайшую свою лампу у цели - сколько до неё клеток или что её заслоняет; без ламп на этаже Луч и Шаг говорят, где лампы и как их заговорить.
+/datum/unit_test/heretic_dusk_lamp_reasons/Run()
+	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk(1, 2)
+	var/mob/living/carbon/human/user = dusk.dusk_body
+	dusk_learn(dusk, /datum/eldritch_knowledge/spell/dusk_step)
+	user.setDir(EAST)
+	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(6, 2))
+	var/reason = dusk.beam_block_reason(user, victim, FALSE)
+	TEST_ASSERT(findtext(reason, "нет заговорённых ламп") && findtext(reason, "«Помощь»"), "Без ламп отказ говорит, как их заговорить: [reason]")
+	var/obj/machinery/light/small/far = allocate(/obj/machinery/light/small, heretic_lead_test_spot(-2, 2))
+	TEST_ASSERT(dusk.hex_lamp(user, far), "Лампа заговорена: [dusk.grasp_failure_reason]")
+	reason = dusk.beam_block_reason(user, victim, FALSE)
+	TEST_ASSERT(findtext(reason, "в 8 клетках") && findtext(reason, "не дальше [HERETIC_DUSK_BEAM_RANGE]"), "Отказ называет расстояние до ближайшей лампы и предел: [reason]")
+	dusk.clear_lamps()
+	victim.forceMove(heretic_lead_test_spot(3, 2))
+	var/obj/machinery/light/small/near = allocate(/obj/machinery/light/small, heretic_lead_test_spot(5, 2))
+	TEST_ASSERT(dusk.hex_lamp(user, near), "Лампа заговорена: [dusk.grasp_failure_reason]")
+	allocate(/obj/structure/window/fulltile, heretic_lead_test_spot(4, 2))
+	reason = dusk.beam_block_reason(user, victim, FALSE)
+	TEST_ASSERT(findtext(reason, "в 2 клетках") && findtext(reason, "между ними"), "Отказ называет преграду между лампой и целью: [reason]")
+	dusk.set_form(HERETIC_DUSK_FORM_WING)
+	TEST_ASSERT_NULL(dusk.step_block_reason(user, user), "К лампе на этаже Шаг ведёт.")
+	dusk.clear_lamps()
+	reason = dusk.step_block_reason(user, user)
+	TEST_ASSERT(findtext(reason, "нет заговорённых ламп") && findtext(reason, "«Помощь»"), "Шаг без ламп говорит, как их заговорить: [reason]")
+	var/turf/other_floor = locate(user.x, user.y, user.z == 1 ? 2 : 1)
+	var/obj/machinery/light/small/elsewhere = allocate(/obj/machinery/light/small, other_floor)
+	TEST_ASSERT(dusk.hex_lamp(user, elsewhere), "Лампа заговорена: [dusk.grasp_failure_reason]")
+	reason = dusk.step_block_reason(user, user)
+	TEST_ASSERT(findtext(reason, "на других этажах") && findtext(reason, "1 из [HERETIC_DUSK_LAMP_LIMIT]"), "Шаг говорит, что лампы на других этажах: [reason]")
+	dusk.set_form(HERETIC_DUSK_FORM_FACE)
+	reason = dusk.beam_block_reason(user, victim, FALSE)
+	TEST_ASSERT(findtext(reason, "на других этажах"), "Луч говорит, что лампы на других этажах: [reason]")
+
+/// Кнопки приёмов с обликом называют облик, а отказ говорит, в каком облике вы сейчас и какую кнопку нажать.
+/datum/unit_test/heretic_dusk_form_labels/Run()
+	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk(1, 2)
+	var/mob/living/carbon/human/user = dusk.dusk_body
+	var/tagged = 0
+	for(var/obj/effect/proc_holder/spell/pointed/heretic_dusk/spell_type as anything in subtypesof(/obj/effect/proc_holder/spell/pointed/heretic_dusk))
+		var/required = initial(spell_type.required_form)
+		if(!required)
+			continue
+		tagged++
+		var/form_tag = required == HERETIC_DUSK_FORM_FACE ? "(Лик)" : "(Крыло)"
+		TEST_ASSERT(findtext(initial(spell_type.name), form_tag), "Кнопка [spell_type] называет облик [form_tag]: [initial(spell_type.name)]")
+	TEST_ASSERT(tagged >= 5, "Проверены все приёмы с обликом: [tagged].")
+	var/reason = dusk.cast_block_reason(user, HERETIC_DUSK_FORM_WING)
+	TEST_ASSERT(findtext(reason, "сейчас вы в Лике") && findtext(reason, "«Смена облика»"), "Отказ называет нынешний облик и кнопку: [reason]")
+	dusk.set_form(HERETIC_DUSK_FORM_WING)
+	reason = dusk.cast_block_reason(user, HERETIC_DUSK_FORM_FACE)
+	TEST_ASSERT(findtext(reason, "Нужен облик Лика, сейчас вы в Крыле"), "Отказ из Крыла называет Крыло: [reason]")
+
 /// Нисхождение падает к цели на свету с телеграфом, ранит и сбивает её; в тень не ведёт.
 /datum/unit_test/heretic_dusk_descent/Run()
 	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk(0, 2)
@@ -930,6 +983,30 @@
 	TEST_ASSERT(!turned.eye_blind, "Отвернувшийся не слепнет.")
 	TEST_ASSERT(!torch.on && HAS_TRAIT(torch, TRAIT_MOD_DISRUPTED), "Фонарики вокруг гаснут.")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_dusk_wave) in get_turf(user), "Полдень расходится пиксельным кольцом перьев, а не мыльным пузырём.")
+
+/proc/heretic_dusk_test_noon_over(datum/eldritch_knowledge/final_eldritch/dusk_final/finale, turf/spot)
+	return finale.noon_failure || (locate(/obj/effect/temp_visual/heretic_dusk_wave) in spot)
+
+/// Полдень собирается на ходу и под оглушением, волна встаёт там, где вознёсшийся стоит к концу сбора; без сознания сбор срывается.
+/datum/unit_test/heretic_dusk_ascended_base/heretic_dusk_noon_moving/Run()
+	var/list/fixture = dusk_ascended()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/eldritch_knowledge/final_eldritch/dusk_final/finale = fixture["finale"]
+	sky_source = finale
+	var/turf/start = get_turf(user)
+	var/turf/moved = get_step(start, EAST)
+	INVOKE_ASYNC(finale, TYPE_PROC_REF(/datum/eldritch_knowledge/final_eldritch/dusk_final, noon), user)
+	user.forceMove(moved)
+	user.Paralyze(HERETIC_DUSK_NOON_TELEGRAPH * 2)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_test_noon_over), finale, moved), HERETIC_DUSK_NOON_TELEGRAPH * 3, "Полдень"), "Полдень дошёл до конца: [finale.noon_failure]")
+	TEST_ASSERT_NULL(finale.noon_failure, "Шаг и оглушение не срывают Полдень.")
+	TEST_ASSERT_NULL(locate(/obj/effect/temp_visual/heretic_dusk_wave) in start, "Волна встаёт у вознёсшегося, а не там, где начался сбор.")
+	user.SetParalyzed(0)
+	INVOKE_ASYNC(finale, TYPE_PROC_REF(/datum/eldritch_knowledge/final_eldritch/dusk_final, noon), user)
+	user.Unconscious(HERETIC_DUSK_NOON_TELEGRAPH * 2)
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_test_noon_over), finale, start), HERETIC_DUSK_NOON_TELEGRAPH * 3, "Полдень"), "Сбор без сознания закончился.")
+	TEST_ASSERT(findtext(finale.noon_failure, "сорвался"), "Без сознания Полдень срывается: [finale.noon_failure]")
+	user.SetUnconscious(0)
 
 /// Вознёсшийся виден и в своей ночи: в тени облик не тускнеет, Лик светится, как на свету.
 /datum/unit_test/heretic_dusk_ascended_base/heretic_dusk_ascended_visible/Run()

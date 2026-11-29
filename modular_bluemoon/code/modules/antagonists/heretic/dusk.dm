@@ -469,7 +469,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	if(!can_use(user, ignore_grab))
 		return "Способность недоступна вашему пути или текущему телу."
 	if(required_form && form != required_form)
-		return required_form == HERETIC_DUSK_FORM_FACE ? "Нужен облик Лика: смените облик." : "Нужен облик Крыла: смените облик."
+		return required_form == HERETIC_DUSK_FORM_FACE ? "Нужен облик Лика, сейчас вы в Крыле: нажмите «Смена облика»." : "Нужен облик Крыла, сейчас вы в Лике: нажмите «Смена облика»."
 	if(ascension_active && heretic_dusk_holy_ground(user))
 		return "Святая земля держит вашу силу: здесь работают только Перо и смена облика."
 	return null
@@ -757,6 +757,11 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		var/atom/lamp = hex.parent
 		if(lamp?.z == z_level)
 			. += lamp
+
+/datum/eldritch_knowledge/base_dusk/proc/no_lamps_here_reason()
+	if(!length(lamps))
+		return "У вас нет заговорённых ламп: заговорите целую лампу Хваткой Мансуса в намерении «Помощь»."
+	return "На этом этаже нет ваших заговорённых ламп: все [length(lamps)] из [HERETIC_DUSK_LAMP_LIMIT] на других этажах. Здесь лампу заговаривают Хваткой Мансуса в намерении «Помощь»."
 
 /datum/eldritch_knowledge/base_dusk/on_eldritch_blade_damage(mob/living/target, mob/living/user, strike_damage)
 	if(!can_use(user) || !heretic_can_affect(user, target, chargecost = 0, notify = FALSE))
@@ -1508,7 +1513,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		"Солнце лечит вас от отнятых теней, даёт Шаг без заряда раз в 10 секунд и полную Хватку в полутени.",
 		"Солнце - 200 прочности, нулевой жезл раскалывает его за 2 удара; у Скверны вокруг солнц растёт заразный налёт.",
 		"Крылья над столами, тьма как день, смена облика без перезарядки; святая земля жжёт вас 3 ожогами раз в 2 секунды.",
-		"Полдень в полночь: свет собирается 1,5 секунды и слепит смотрящих в 5 клетках на 6 секунд, гася их фонарики на 15.",
+		"Полдень в полночь: свет копится 1,5 секунды на ходу, слепит смотрящих в 5 клетках на 6 секунд и гасит фонарики на 15.",
 	)
 	role = HERETIC_ROLE_ASCENSION
 	gain_text = "Я перестал выбирать между днём и ночью. Теперь они выбирают, кому из них стоять у меня за спиной."
