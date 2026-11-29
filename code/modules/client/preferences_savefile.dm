@@ -550,7 +550,7 @@
 		// Повторное чтение старого слота до пересохранения даёт тот же идентификатор.
 		syndimatic_character_id = rustg_hash_string(RUSTG_HASH_SHA256, "syndimatic/[path]/[default_slot]")
 
-	// Миграция старых human-хвостов в общую категорию mam_tail.
+	// Миграция human хвостов в mam_tail.
 	if(current_version < 91)
 		if(islist(features))
 			var/old_tail = features["tail_human"]
