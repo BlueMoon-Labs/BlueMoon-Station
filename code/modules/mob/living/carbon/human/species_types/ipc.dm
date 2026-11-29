@@ -4,7 +4,11 @@
 	var/mob/living/carbon/human/H = C
 	if(!isrobotic(H) || H.synth_battery)
 		return
-	H.install_synth_battery(new /obj/item/stock_parts/cell/super(H), null, TRUE)
+	var/cell_type = /obj/item/stock_parts/cell/super
+	var/area/spawn_area = get_area(H)
+	if(istype(spawn_area, /area/centcom/holding/shootingrange))
+		cell_type = /obj/item/stock_parts/cell/infinite
+	H.install_synth_battery(new cell_type(H), null, TRUE)
 
 /datum/species/proc/clear_synth_battery(mob/living/carbon/C)
 	if(!ishuman(C))
