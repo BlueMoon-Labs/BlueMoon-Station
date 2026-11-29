@@ -237,7 +237,12 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	else if(language)
 		var/atom/movable/AM = speaker.GetSource()
 		var/datum/language/D = GLOB.language_datum_instances[language]
-		raw_message = D.scramble(raw_message)
+		var/custom_say_prefix = ""
+		var/custom_say_delimiter = findtext_char(raw_message, "*")
+		if(custom_say_delimiter)
+			custom_say_prefix = copytext_char(raw_message, 1, custom_say_delimiter + 1)
+			raw_message = copytext_char(raw_message, custom_say_delimiter + 1)
+		raw_message = "[custom_say_prefix][D.scramble(raw_message)]"
 		if(AM)
 			return no_quote ? AM.quoteless_say_quote(raw_message, spans, message_mode) : AM.say_quote(raw_message, spans, message_mode)
 		else
