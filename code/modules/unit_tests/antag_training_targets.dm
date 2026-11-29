@@ -155,3 +155,80 @@
 	TEST_ASSERT(laid in arena.stale_dead_targets(), "Без руны рядом залежавшееся тело уступает место.")
 	training_squad_act(session, "target_delete", list("id" = REF(offered)))
 	TEST_ASSERT(QDELETED(offered), "После обряда тело удаляется.")
+
+/datum/unit_test/proc/training_shooter_spot(mob/living/gunman, dx, dy = 0)
+	return locate(gunman.x + dx, gunman.y + dy, gunman.z)
+
+/// Без галочки «Человек с пистолетом» молчит, с ней бьёт только по видимым создателю и его отряду, живой и не через стену.
+/datum/unit_test/antag_training_armed_shooter/Run()
+	var/list/sessions = training_squad_sessions(2)
+	TEST_ASSERT(length(sessions) == 2, "Два участника на полигоне.")
+	var/datum/antag_training_session/owner = sessions[1]
+	var/datum/antag_training_session/stranger = sessions[2]
+	var/datum/antag_training_arena/arena = owner.arena
+	var/mob/living/carbon/human/quiet = arena.spawn_creature("armed", "range", FALSE, owner)
+	TEST_ASSERT_NOTNULL(quiet, "Цель с пистолетом создана.")
+	TEST_ASSERT_NULL(quiet.GetComponent(/datum/component/antag_training_shooter), "Без галочки цель не стреляет.")
+	TEST_ASSERT(owner.delete_target(quiet), "Тихая цель убрана.")
+	training_squad_act(owner, "spawn", list("id" = "armed", "zone" = "range", "active" = TRUE))
+	var/mob/living/carbon/human/gunman
+	for(var/mob/living/carbon/human/body in arena.targets)
+		if(body.GetComponent(/datum/component/antag_training_shooter))
+			gunman = body
+	TEST_ASSERT_NOTNULL(gunman, "Пульт создаёт стреляющую цель.")
+	var/datum/component/antag_training_shooter/shooter = gunman.GetComponent(/datum/component/antag_training_shooter)
+	var/mob/living/own = owner.current_body
+	var/mob/living/other = stranger.current_body
+	var/turf/near = training_shooter_spot(gunman, -3)
+	other.forceMove(arena.entry_turf)
+	own.forceMove(near)
+	TEST_ASSERT(can_see(gunman, own, ANTAG_TRAINING_SHOOTER_RANGE), "Линия огня открыта.")
+	TEST_ASSERT_EQUAL(shooter.volley(), own, "Стреляет по создателю на виду.")
+	var/obj/structure/falsewall/wall = allocate(/obj/structure/falsewall, training_shooter_spot(gunman, -1))
+	TEST_ASSERT_NULL(shooter.volley(), "Через стену не стреляет.")
+	qdel(wall)
+	own.forceMove(arena.entry_turf)
+	TEST_ASSERT_NULL(shooter.volley(), "В центр полигона не стреляет.")
+	other.forceMove(near)
+	TEST_ASSERT_NULL(shooter.volley(), "Чужого участника не трогает.")
+	var/datum/antag_training_squad/team = arena.create_squad(owner, "Альфа")
+	team.add_member(stranger)
+	TEST_ASSERT_EQUAL(shooter.volley(), other, "По отряду создателя стреляет.")
+	stranger.connected = TRUE
+	var/ssd_shot = shooter.volley()
+	stranger.connected = FALSE
+	TEST_ASSERT_NULL(ssd_shot, "По SSD не стреляет.")
+	gunman.death()
+	TEST_ASSERT_NULL(shooter.volley(), "Мёртвая цель не стреляет.")
+
+/// Учебная пуля для Свинца - чужая боевая: под огнём даёт патронташ, попадание и Ловля дают Свинец, а ран нет.
+/datum/unit_test/antag_training_shooter_feeds_lead/Run()
+	var/datum/antag_training_session/session = allocate_training_session()
+	TEST_ASSERT(session.prepare(), "Полигон должен подготовиться.")
+	TEST_ASSERT(session.prepare_path(PATH_LEAD, 1), "Подготовлен путь Свинца.")
+	var/mob/living/carbon/human/gunman = session.arena.spawn_creature("armed", "range", TRUE, session)
+	var/datum/component/antag_training_shooter/shooter = gunman?.GetComponent(/datum/component/antag_training_shooter)
+	TEST_ASSERT_NOTNULL(shooter, "Стреляющая цель создана.")
+	var/mob/living/carbon/human/body = session.current_body
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(body)
+	var/datum/eldritch_knowledge/base_lead/lead = heretic.get_knowledge(/datum/eldritch_knowledge/base_lead)
+	body.forceMove(training_shooter_spot(gunman, -1))
+	lead.bandolier = 0
+	lead.fire_heard = list()
+	lead.combat_resource = 1
+	COOLDOWN_RESET(lead, whiz_harvest)
+	TEST_ASSERT_EQUAL(shooter.volley(), body, "Цель стреляет в еретика.")
+	TEST_ASSERT_EQUAL(lead.bandolier, 1, "Выстрел цели в сторону еретика кладёт Свинец в патронташ.")
+	var/list/budget = new_wait_budget(3 SECONDS, "учебная пуля долетела")
+	while(lead.combat_resource < 2 && wait_budget_tick(budget))
+		continue
+	TEST_ASSERT_EQUAL(lead.combat_resource, 2, "Попавшая учебная пуля даёт Свинец, как пуля врага.")
+	TEST_ASSERT(body.getBruteLoss() == 0 && body.getFireLoss() == 0 && !length(body.all_wounds), "Учебная пуля не ранит.")
+	TEST_ASSERT(body.getStaminaLoss() <= 3 * ANTAG_TRAINING_SHOT_STAMINA, "Учебная пуля лишь чуть сбивает дыхание.")
+	COOLDOWN_RESET(lead, whiz_harvest)
+	var/datum/status_effect/heretic_lead_catch/window = body.apply_status_effect(/datum/status_effect/heretic_lead_catch, lead)
+	TEST_ASSERT_EQUAL(shooter.volley(), body, "Цель стреляет в ловящего.")
+	budget = new_wait_budget(3 SECONDS, "учебная пуля поймана")
+	while(!window.caught && wait_budget_tick(budget))
+		continue
+	TEST_ASSERT(window.caught >= 1, "Ловля пули берёт учебную пулю.")

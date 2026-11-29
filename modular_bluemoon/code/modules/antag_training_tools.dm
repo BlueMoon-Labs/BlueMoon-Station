@@ -176,7 +176,7 @@ GLOBAL_LIST_INIT(antag_training_creatures, list(
 	"human" = list("name" = "Человек без брони", "type" = /mob/living/carbon/human),
 	"runner" = list("name" = "Бегущий человек", "type" = /mob/living/carbon/human, "runner" = TRUE),
 	"armored" = list("name" = "Человек в бронежилете", "type" = /mob/living/carbon/human, "armored" = TRUE),
-	"armed" = list("name" = "Человек с пистолетом", "type" = /mob/living/carbon/human, "armed" = /obj/item/gun/ballistic/automatic/pistol),
+	"armed" = list("name" = "Человек с пистолетом", "type" = /mob/living/carbon/human, "armed" = /obj/item/gun/ballistic/automatic/pistol/antag_training, "shooter" = TRUE),
 	"corpse" = list("name" = "Тело для ритуала", "type" = /mob/living/carbon/human, "dead" = TRUE),
 	"carp" = list("name" = "Космический карп", "type" = /mob/living/simple_animal/hostile/carp),
 	"bear" = list("name" = "Медведь", "type" = /mob/living/simple_animal/hostile/bear),
@@ -484,6 +484,8 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(template["armed"])
 			var/gun_type = template["armed"]
 			human.put_in_hands(new gun_type(location))
+			if(active && template["shooter"])
+				human.AddComponent(/datum/component/antag_training_shooter, src)
 		if(template["dead"])
 			human.death()
 		if(template["runner"])
@@ -621,6 +623,95 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	runner = null
 	arena = null
 	return ..()
+
+/// Стреляющий «Человек с пистолетом»: учебными пулями по создателю цели и его отряду, пока видит их на полигоне.
+/datum/component/antag_training_shooter
+	var/datum/weakref/arena_ref
+	var/shot_timer
+
+/datum/component/antag_training_shooter/Initialize(datum/antag_training_arena/arena)
+	if(!ishuman(parent) || !istype(arena))
+		return COMPONENT_INCOMPATIBLE
+	arena_ref = WEAKREF(arena)
+	shot_timer = addtimer(CALLBACK(src, PROC_REF(volley)), ANTAG_TRAINING_SHOOTER_DELAY, TIMER_STOPPABLE | TIMER_LOOP)
+
+/datum/component/antag_training_shooter/Destroy(force, silent)
+	deltimer(shot_timer)
+	shot_timer = null
+	return ..()
+
+/// Ближайшее видимое тело создателя или его отряда: живое, в сознании, не SSD, на полигоне вне центра.
+/datum/component/antag_training_shooter/proc/pick_target(datum/antag_training_arena/arena)
+	var/mob/living/carbon/human/shooter = parent
+	var/datum/antag_training_session/creator = shooter.training_owner?.resolve()
+	if(!creator || creator.finished)
+		return null
+	var/turf/from = get_turf(shooter)
+	var/mob/living/best
+	for(var/datum/antag_training_session/member as anything in arena.members)
+		var/mob/living/body = member.current_body
+		if(member.finished || !creator.same_squad(member) || !isliving(body) || body.stat != CONSCIOUS || (member.connected && !body.client))
+			continue
+		var/turf/spot = get_turf(body)
+		if(spot?.z != from.z || !arena.owns_area(get_area(spot)) || arena.match_zone(spot) == "hub")
+			continue
+		var/distance = get_dist(from, spot)
+		if(distance > ANTAG_TRAINING_SHOOTER_RANGE || (best && distance >= get_dist(from, best)) || !can_see(shooter, body, ANTAG_TRAINING_SHOOTER_RANGE))
+			continue
+		best = body
+	return best
+
+/// Один выстрел; возвращает тело, в которое ушла пуля, или null.
+/datum/component/antag_training_shooter/proc/volley()
+	var/mob/living/carbon/human/shooter = parent
+	var/datum/antag_training_arena/arena = arena_ref?.resolve()
+	if(!arena || arena.finished || arena.resetting || shooter.client || shooter.stat != CONSCIOUS || shooter.handcuffed || !isturf(shooter.loc) || !arena.owns_area(get_area(shooter)))
+		return null
+	var/obj/item/gun/ballistic/automatic/pistol/antag_training/gun = locate() in shooter.held_items
+	var/mob/living/target = gun && pick_target(arena)
+	if(!target)
+		return null
+	shooter.face_atom(target)
+	return gun.process_fire(target, shooter) ? target : null
+
+/obj/item/gun/ballistic/automatic/pistol/antag_training
+	name = "training pistol"
+	desc = "Пистолет полигона на учебных патронах: пуля не ранит, только чуть сбивает дыхание. Пустой магазин сам пополняется, а чужие патроны и магазины в него не лезут."
+	mag_type = /obj/item/ammo_box/magazine/m10mm/antag_training
+
+/obj/item/gun/ballistic/automatic/pistol/antag_training/process_chamber(mob/living/user, empty_chamber = 1)
+	if(istype(chambered, /obj/item/ammo_casing/c10mm/antag_training) && !chambered.BB)
+		QDEL_NULL(chambered)
+	if(istype(magazine, /obj/item/ammo_box/magazine/m10mm/antag_training) && !magazine.ammo_count())
+		for(var/round in 1 to magazine.max_ammo)
+			magazine.give_round(new /obj/item/ammo_casing/c10mm/antag_training(magazine))
+	return ..()
+
+/obj/item/ammo_box/magazine/m10mm/antag_training
+	name = "training pistol magazine"
+	desc = "Магазин учебного пистолета полигона с безвредными патронами."
+	ammo_type = /obj/item/ammo_casing/c10mm/antag_training
+	caliber = "antag_training"
+
+/obj/item/ammo_casing/c10mm/antag_training
+	name = "training bullet casing"
+	desc = "Учебный патрон полигона: пуля без ран."
+	caliber = "antag_training"
+	projectile_type = /obj/item/projectile/bullet/antag_training
+	can_be_printed = FALSE
+
+/// Для Свинца и Ловли это обычная пуля врага, но вместо раны она едва сбивает дыхание; в лог боя идут только попадания.
+/obj/item/projectile/bullet/antag_training
+	name = "training bullet"
+	damage = ANTAG_TRAINING_SHOT_STAMINA
+	damage_type = STAMINA
+	sharpness = SHARP_NONE
+	shrapnel_type = null
+	embedding = null
+	wound_bonus = CANT_WOUND
+	bare_wound_bonus = 0
+	candink = FALSE
+	log_override = TRUE
 
 /// once_per_tick - для окон пульта: все пульты в одном проходе SStgui видят один и тот же счёт.
 /datum/antag_training_arena/proc/prune_supplies(once_per_tick = FALSE)

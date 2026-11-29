@@ -375,6 +375,19 @@ test('у человеческой цели нельзя включить ИИ', 
   expect(JSON.parse(call[0].payload).active).toBe(false);
 });
 
+test('у человека с пистолетом галочка включает стрельбу учебными пулями', () => {
+  const ui = setup({ creatures: [...fixture.creatures, { id: 'armed', name: 'Человек с пистолетом' }] });
+  fireEvent.click(ui.getByText('Цели'));
+  fireEvent.click(ui.container.querySelector('.Dropdown__control'));
+  fireEvent.click(ui.getByText('Человек с пистолетом'));
+  expect(ui.queryByText('Активный ИИ')).toBeNull();
+  fireEvent.click(ui.getByText('Стреляет'));
+  fireEvent.click(ui.getByText('Создать'));
+  const call = ui.topic.mock.calls.find(([message]) => message.type === 'act/spawn');
+  expect(JSON.parse(call[0].payload)).toEqual({ id: 'armed', zone: 'pve', active: true });
+  expect(ui.container.textContent).toContain('учебными пулями');
+});
+
 test('поиск фильтрует выдачу сразу при вводе', () => {
   const ui = setup();
   fireEvent.click(ui.getByText('Снаряжение'));
