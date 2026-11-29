@@ -121,6 +121,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 					if(nextch != " " && nextch != "." && nextch != "!" && nextch != "?" && nextch != "\t" && nextch != "\n")
 						if(!isnum(text2num(nextch)))
 							result += " "
+			else
+				next_cap = FALSE
 		if(ch == "-" || ch == "%" || ch == "*" || ch == ":" || ch == ";" || ch == "'" || ch == ")" || ch == "]" || ch == "°")
 			next_cap = FALSE
 		if(ch == "\"" || ch == "«" || ch == "“")
