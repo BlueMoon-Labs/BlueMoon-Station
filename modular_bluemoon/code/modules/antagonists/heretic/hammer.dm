@@ -97,7 +97,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		"Замах готовит Сокрушающий удар: +20 урона и полёт на 3 клетки, удар о стену валит с ног.",
 		"Таран проламывает шлюз, окно или стену и рвёт хватку; Наковальня с неба бьёт на 35 в 7 клетках.",
 		"Звон наковальни раскалывает броню: третий удар по меченому снимает 40 защиты на 10 секунд.",
-		"В двух руках удары и снаряды ранят на 20% слабее, оглушение на 30% короче; Несокрушимого не валит толчок.",
+		"В двух руках удары, пули и выносливость на 20% слабее, оглушение на 30% короче; Несокрушимого не валит толчок.",
 		"Кузня на выбор: Горн поджигает ударами, Клещи тянут стрелка или мех, Наковальня гасит пули спереди.",
 	)
 	weakness_points = list(
@@ -202,7 +202,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		"«Замах»: секунда с поднятым Молотом, затем 4 секунды удар - Сокрушающий: +20 урона и полёт на 3 клетки.",
 		"Сокрушённый, врезавшись в стену, преграду или другого, падает на 1,5 секунды и получает ещё 12 урона.",
 		"Молот в «Помощи» по стене выбивает Клеймо кузни, до 6; мимо идёт экипаж - клеймо гудит, отдел в деле.",
-		"Стойка в двух руках: удары и снаряды ранят на 20% слабее, оглушение на 30% короче, удар по врагу лечит на 4.",
+		"Стойка в двух руках: удары, снаряды и урон выносливости на 20% слабее, оглушение на 30% короче, удар лечит на 4.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Я поднял его, и руки сами вспомнили вес. Где-то внизу, под полом мира, ударили по наковальне - в ответ."
@@ -238,6 +238,8 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	/// Молот, который сейчас в двух руках у тела: от него держится Несокрушимый.
 	var/obj/item/melee/sickly_blade/hammer/braced_hammer
 	var/braced = FALSE
+	/// Множитель урона выносливости, который сейчас наложен на тело стойкой или Несокрушимым.
+	var/stamina_guard = 1
 	/// Стойка сама заново накладывает укороченное оглушение и не должна укорачивать его второй раз.
 	var/shortening = FALSE
 	COOLDOWN_DECLARE(hit_gain)
@@ -615,13 +617,14 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	if(braced_hammer && braced_hammer != hammer)
 		unbrace()
 	braced_hammer = hammer
+	refresh_stamina_guard()
 	if(braced || !knows(/datum/eldritch_knowledge/hammer_unbroken) || !ishuman(hammer_body))
 		return
 	braced = TRUE
 	var/mob/living/carbon/human/body = hammer_body
 	ADD_TRAIT(body, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, REF(src))
 	ADD_TRAIT(hammer, TRAIT_NODROP, REF(src))
-	body.physiology.heretic_stamina_mod *= 1 - HERETIC_HAMMER_STAMINA_CUT / 100
+	refresh_stamina_guard()
 
 /datum/eldritch_knowledge/base_hammer/proc/unbrace()
 	if(braced)
@@ -629,10 +632,26 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		if(ishuman(hammer_body))
 			var/mob/living/carbon/human/body = hammer_body
 			REMOVE_TRAIT(body, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, REF(src))
-			body.physiology.heretic_stamina_mod /= 1 - HERETIC_HAMMER_STAMINA_CUT / 100
 		if(braced_hammer)
 			REMOVE_TRAIT(braced_hammer, TRAIT_NODROP, REF(src))
 	braced_hammer = null
+	refresh_stamina_guard()
+
+/// Стойка режет урон выносливости, Несокрушимый - сильнее; вознёсшемуся стойка не добавляет.
+/datum/eldritch_knowledge/base_hammer/proc/refresh_stamina_guard()
+	var/want = 1
+	if(ishuman(hammer_body))
+		if(braced)
+			want = 1 - HERETIC_HAMMER_STAMINA_CUT / 100
+		else if(braced_hammer && !ascension_active)
+			want = 1 - HERETIC_HAMMER_STANCE_STAMINA_CUT / 100
+	if(want == stamina_guard)
+		return
+	if(ishuman(hammer_body))
+		var/mob/living/carbon/human/body = hammer_body
+		body.physiology.heretic_stamina_mod /= stamina_guard
+		body.physiology.heretic_stamina_mod *= want
+	stamina_guard = want
 
 /// Во сколько раз стойка укорачивает оглушение; вознёсшемуся хватает своего.
 /datum/eldritch_knowledge/base_hammer/proc/stance_stun_mod(mob/living/source)
@@ -967,7 +986,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	if(!(IS_HERETIC(user) || IS_HERETIC_MONSTER(user)))
 		return
 	. += span_notice("Одной рукой Молот бьёт на [HERETIC_HAMMER_FORCE] без отброса, в двух руках - на [HERETIC_HAMMER_WIELDED_FORCE], отбрасывает цель и бьёт постройки в [HERETIC_HAMMER_OBJECT_MULT] раза сильнее.")
-	. += span_notice("Стойка кузнеца: пока Молот в двух руках, ушибы и ожоги от ударов и снарядов по вам слабее на [HERETIC_HAMMER_STANCE_CUT]%, оглушение короче на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а удар по врагу лечит вас на [HERETIC_HAMMER_FORGE_HEAL], пока Молот не остужен.")
+	. += span_notice("Стойка кузнеца: пока Молот в двух руках, ушибы и ожоги от ударов и снарядов по вам слабее на [HERETIC_HAMMER_STANCE_CUT]%, урон выносливости - на [HERETIC_HAMMER_STANCE_STAMINA_CUT]% (с Несокрушимым - на [HERETIC_HAMMER_STAMINA_CUT]%), оглушение короче на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а удар по врагу лечит вас на [HERETIC_HAMMER_FORGE_HEAL], пока Молот не остужен.")
 	if(great)
 		. += span_notice("Великий Молот: в двух руках каждый удар бьёт соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE] урона и отбрасывает их, пули и лучи ранят вас на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]% слабее, прочие снаряды - на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]%, мехи и борги получают в [HERETIC_HAMMER_GREAT_MACHINE_MULT] раза больше.")
 

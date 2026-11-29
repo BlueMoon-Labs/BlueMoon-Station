@@ -480,8 +480,8 @@
 
 /datum/armor/heretic_hammer
 	melee = 65
-	bullet = 45
-	laser = 40
+	bullet = 40
+	laser = 45
 	energy = 50
 	bomb = 45
 	bio = 20

@@ -48,6 +48,7 @@
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	if(hammer)
 		hammer.ascension_active = TRUE
+		hammer.refresh_stamina_guard()
 		hammer.anvils_hot = standing_anvils() > 0
 		hammer.gain_combat_resource(0)
 	update_anvil_alert()
@@ -57,6 +58,7 @@
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(body)
 	if(hammer)
 		hammer.ascension_active = FALSE
+		hammer.refresh_stamina_guard()
 		hammer.anvils_hot = FALSE
 		hammer.gain_combat_resource(0)
 	body?.clear_alert(HERETIC_HAMMER_ANVIL_ALERT)

@@ -20,6 +20,8 @@
 /// Оглушение и падение в стойке короче на столько процентов, с Несокрушимым - на HERETIC_HAMMER_UNBROKEN_STUN_CUT.
 #define HERETIC_HAMMER_STANCE_STUN_CUT 30
 #define HERETIC_HAMMER_UNBROKEN_STUN_CUT 50
+/// Урон выносливости в стойке слабее на столько процентов, с Несокрушимым - на HERETIC_HAMMER_STAMINA_CUT; вознёсшемуся хватает своего.
+#define HERETIC_HAMMER_STANCE_STAMINA_CUT 20
 /// Жар горна: удар в двух руках по живому врагу с разумом лечит столько ушибов и ожогов.
 #define HERETIC_HAMMER_FORGE_HEAL 4
 /// Во сколько раз Молот в двух руках сильнее бьёт постройки, машины, окна, шлюзы и мехи.

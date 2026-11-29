@@ -150,7 +150,7 @@
 	hammer.attack_self(user)
 	TEST_ASSERT_EQUAL(hammer.bare_wound_bonus, initial(hammer.bare_wound_bonus), "Отпущенный Молот ранит как прежде.")
 
-/// Стойка кузнеца: в двух руках ушибы от ударов и снарядов слабее, выносливость - нет, удар по врагу лечит; одной рукой и остуженным Молотом - ничего.
+/// Стойка кузнеца: в двух руках ушибы от ударов и снарядов и урон выносливости слабее, удар по врагу лечит; одной рукой и остуженным Молотом - ничего.
 /datum/unit_test/heretic_hammer_stance/Run()
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -165,7 +165,7 @@
 	var/list/braced = hammer_test_take_hits(user, crew, toolbox)
 	TEST_ASSERT(open["melee"] > 0 && abs(braced["melee"] - open["melee"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100)) < 0.1, "В стойке удар ящиком слабее на [HERETIC_HAMMER_STANCE_CUT]%: [braced["melee"]] против [open["melee"]].")
 	TEST_ASSERT(abs(braced["bullet"] - open["bullet"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100)) < 0.1, "В стойке пуля слабее на [HERETIC_HAMMER_STANCE_CUT]%: [braced["bullet"]] против [open["bullet"]].")
-	TEST_ASSERT_EQUAL(braced["stamina"], open["stamina"], "Урон выносливости стойка не режет.")
+	TEST_ASSERT(open["stamina"] > 0 && abs(braced["stamina"] - open["stamina"] * (1 - HERETIC_HAMMER_STANCE_STAMINA_CUT / 100)) < 0.1, "В стойке урон выносливости слабее на [HERETIC_HAMMER_STANCE_STAMINA_CUT]%: [braced["stamina"]] против [open["stamina"]].")
 	user.adjustBruteLoss(10)
 	user.adjustFireLoss(10)
 	COOLDOWN_RESET(hammer_k, hit_gain)
@@ -184,6 +184,7 @@
 	hammer_test_heal(crew)
 	hammer_test_hit(user, hammer, crew)
 	TEST_ASSERT(abs(user.getBruteLoss() + user.getFireLoss() - (20 - HERETIC_HAMMER_FORGE_HEAL)) < 0.1, "Одной рукой удар не лечит.")
+	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - 1) < 0.001, "Отпущенный Молот возвращает прежний урон выносливости: [user.physiology.heretic_stamina_mod].")
 
 /// Стойка укорачивает падение и оглушение, Несокрушимый - сильнее; одной рукой срок полный.
 /datum/unit_test/heretic_hammer_stance_stun/Run()
@@ -1586,7 +1587,7 @@
 	var/expected = open["bullet"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100) * (1 - HERETIC_HAMMER_FORGE_PROJECTILE_CUT / 100)
 	TEST_ASSERT(open["bullet"] > 0 && abs(braced["bullet"] - expected) < 0.1, "Наковальня в двух руках режет пулю ещё на [HERETIC_HAMMER_FORGE_PROJECTILE_CUT]%: [braced["bullet"]] против [open["bullet"]].")
 	TEST_ASSERT(abs(braced["melee"] - open["melee"] * (1 - HERETIC_HAMMER_STANCE_CUT / 100)) < 0.1, "Удар вблизи Наковальня сверх стойки не режет: [braced["melee"]] против [open["melee"]].")
-	TEST_ASSERT_EQUAL(braced["stamina"], open["stamina"], "Урон выносливости Наковальня не режет.")
+	TEST_ASSERT(abs(braced["stamina"] - open["stamina"] * (1 - HERETIC_HAMMER_STANCE_STAMINA_CUT / 100)) < 0.1, "Урон выносливости Наковальня сверх стойки не режет: [braced["stamina"]] против [open["stamina"]].")
 	user.setDir(EAST)
 	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST - 1
 	TEST_ASSERT(!hammer_k.bulwark(user) && findtext(hammer_k.hammer_failure, "Нужно [HERETIC_HAMMER_BULWARK_COST]"), "Без [HERETIC_HAMMER_BULWARK_COST] Накала заслона нет.")
