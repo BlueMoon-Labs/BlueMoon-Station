@@ -69,8 +69,8 @@
 	var/busy = FALSE
 	COOLDOWN_DECLARE(relic_cooldown)
 
-/obj/item/heretic_path_relic/proc/authorized(mob/living/user, ignore_grab = FALSE)
-	if(QDELETED(src) || !isliving(user) || !user.mind || user.mind != creator?.resolve() || heretic_incapacitated(user, ignore_grab) || !user.is_holding(src))
+/obj/item/heretic_path_relic/proc/authorized(mob/living/user, ignore_grab = FALSE, require_held = TRUE)
+	if(QDELETED(src) || !isliving(user) || !user.mind || user.mind != creator?.resolve() || heretic_incapacitated(user, ignore_grab) || (require_held && !user.is_holding(src)))
 		return FALSE
 	var/datum/eldritch_knowledge/knowledge = knowledge_ref?.resolve()
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)

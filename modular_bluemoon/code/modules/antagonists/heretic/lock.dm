@@ -74,7 +74,7 @@
 	tagline = "Отпирает шлюзы и шкафы, запирает врагов печатями и шагает от порога к порогу."
 	craft_summary = "Хватка в «Помощи» делает шлюз вашим порогом, всего до 4; порог в новом отделе продвигает дело пути."
 	capture_summary = "Замок на руках: наручники на 12 секунд цели охоты и на 3 любому другому; у порога или шкафа - в изнанку."
-	escape_summary = "Постояв секунду у порога с ключом, вы за 1 ключ выходите у другого порога в 30 клетках, даже из хватки."
+	escape_summary = "У порога выберите другой в 30 клетках и постойте секунду: за 1 ключ вы выходите там, даже из хватки."
 	strength_points = list(
 		"Печати режут коридоры: враги упираются в них, а вы, слуги и Открывающий удар проходите насквозь.",
 		"Ладонь отпирает шлюзы, шкафы, консоли и турели, выкидывает пилота из меха и тащит вещи из рюкзаков.",
@@ -87,7 +87,7 @@
 		"Печати разбиваются, а нулевой жезл снимает и печати, и пометки шлюзов касанием.",
 		"Наручники снимают кусачки и нулевой жезл, товарищ растолкает за 2 секунды, а скованный вырвется за 8 секунд.",
 		"Кроме цели охоты, наручники держат лишь 3 секунды: выбитое оружие тут же можно поднять.",
-		"Переходу нужен ключ и свободный выход в 30 клетках; в крепкой хватке путь молчит, кроме кнопки ключа.",
+		"Переходу нужен ключ и свободный выход в 30 клетках; в крепкой хватке путь молчит, кроме «Шагнуть в порог».",
 		"Осмотрев помеченный шлюз, экипаж может заметить, что его замок щёлкает сам по себе.",
 		"Против запертых комнат работает инженерия: болты Метки и вознёсшегося поднимают ИИ, пульт или мультитул.",
 	)
@@ -1408,7 +1408,7 @@
 		"В намерении вреда нажмите ключом на свой помеченный шлюз вплотную и выберите другой порог на уровне.",
 		"Секунда на месте, и вы выходите в проёме выбранного шлюза. 1 ключ, перезарядка 15 секунд.",
 		"Перехода нет, если выход дальше 30 клеток или на другом уровне, заварен, на болтах, проём занят или телепорт запрещён.",
-		"Кнопка «Шагнуть в порог» начинает переход от порога вплотную и в крепкой чужой хватке; сдвиг с места его срывает.",
+		"Кнопка «Шагнуть в порог» ведёт и из крепкой хватки, если ключ при вас или у ног; сдвиг с места срывает переход.",
 		"При пустом запасе ключ в руке даёт 1 ключ за 2 секунды и 8 ушибов, раз в 30 секунд.",
 	)
 	role = HERETIC_ROLE_RELIC
@@ -1417,6 +1417,7 @@
 	route = PATH_LOCK
 	required_atoms = list(/obj/item/crowbar, /obj/item/stack/sheet/mineral/gold)
 	result_atoms = list(/obj/item/heretic_path_relic/lock_key)
+	var/datum/action/heretic_lock_passage/passage_button
 
 /datum/eldritch_knowledge/lock_key/recipe_snowflake_check(list/atoms, loc, list/selected_atoms, mob/living/user)
 	return new_path_relic_available()
@@ -1424,12 +1425,23 @@
 /datum/eldritch_knowledge/lock_key/on_finished_recipe(mob/living/user, list/atoms, loc)
 	return make_new_path_relic(user, get_turf(loc), /obj/item/heretic_path_relic/lock_key)
 
+/datum/eldritch_knowledge/lock_key/on_body_gain(mob/living/user)
+	if(!passage_button)
+		passage_button = new(src)
+	passage_button.Grant(user)
+
+/datum/eldritch_knowledge/lock_key/on_body_lose(mob/living/user)
+	passage_button?.Remove(passage_button.owner)
+
+/datum/eldritch_knowledge/lock_key/Destroy()
+	QDEL_NULL(passage_button)
+	return ..()
+
 /obj/item/heretic_path_relic/lock_key
 	name = "steward's key"
 	desc = "Ритуальный ключ водит между помеченными шлюзами-порогами. Переход стоит 1 ключ из запаса пути; сам предмет не расходуется."
 	icon_state = "lock_key"
 	item_flags = NOBLUDGEON
-	actions_types = list(/datum/action/item_action/heretic_lock_passage)
 	var/cutting_time = 2 SECONDS
 	var/door_passage_time = HERETIC_LOCK_DOOR_PASSAGE_TIME
 	var/passage_failure
@@ -1438,7 +1450,7 @@
 /obj/item/heretic_path_relic/lock_key/examine(mob/user)
 	. = ..()
 	. += span_notice("<b>Переход между порогами:</b> помеченные Хваткой шлюзы - ваши пороги. Встаньте вплотную к одному, включите намерение вреда и нажмите на него ключом, затем выберите другой порог на этом уровне не дальше [HERETIC_LOCK_DOOR_PASSAGE_RANGE] клеток. Секунду стойте на месте: вы выйдете в проёме выбранного шлюза. Переход стоит 1 ключ из запаса пути, перезарядка 15 секунд.")
-	. += span_notice("<b>Из чужой хватки:</b> кнопка «Шагнуть в порог» начинает тот же переход от вашего порога вплотную, даже когда вас крепко держат. Сдвиг с места срывает переход.")
+	. += span_notice("<b>Из чужой хватки:</b> кнопка «Шагнуть в порог» начинает тот же переход от вашего порога вплотную, даже когда вас крепко держат и ключ выпал из рук. Ключ годится в руке, на поясе, в кармане или на полу под вами и уходит с вами. Выберите выход, затем секунду стойте на месте: сдвиг срывает переход.")
 	. += span_notice("<b>Получить ключ при пустом запасе:</b> активируйте предмет в руке (по умолчанию Z) и подождите 2 секунды. Цена — 8 ушибов, перезарядка 30 секунд.")
 	if(user.mind == creator?.resolve() && !COOLDOWN_FINISHED(src, passage_cooldown))
 		. += span_notice("До следующего перехода: [CEILING(COOLDOWN_TIMELEFT(src, passage_cooldown) / (1 SECONDS), 1)] с.")
@@ -1450,11 +1462,9 @@
 	if(proximity_flag && user.a_intent == INTENT_HARM && istype(target, /obj/machinery/door/airlock))
 		door_passage(user, target)
 
-/obj/item/heretic_path_relic/lock_key/ui_action_click(mob/user, actiontype)
-	if(istype(actiontype, /datum/action/item_action/heretic_lock_passage))
-		INVOKE_ASYNC(src, PROC_REF(door_passage), user, nearest_threshold(user))
-		return TRUE
-	return ..()
+/// Кнопка перехода: ключ при еретике или на его клетке, ведь агрессивный захват выбивает вещи из рук.
+/obj/item/heretic_path_relic/lock_key/proc/carried_by(mob/living/user)
+	return loc == user || (isturf(loc) && loc == user.loc)
 
 /// Свой порог под ногами или вплотную, ближайший первым.
 /obj/item/heretic_path_relic/lock_key/proc/nearest_threshold(mob/living/user)
@@ -1466,26 +1476,38 @@
 		if(!. && user.Adjacent(door))
 			. = door
 
-/datum/action/item_action/heretic_lock_passage
+/datum/action/heretic_lock_passage
 	name = "Шагнуть в порог"
-	desc = "Начинает переход ключом от вашего порога вплотную - и в крепкой чужой хватке. Секунду стойте на месте, затем выберите выход; цена и перезарядка как у перехода ключом."
+	desc = "Переход ключом от вашего порога вплотную, даже в крепкой чужой хватке и с выбитым из рук ключом: он годится в руке, на поясе, в кармане или на полу под вами. Выберите выход, затем секунду стойте на месте; цена и перезарядка как у перехода ключом."
+	icon_icon = 'modular_bluemoon/icons/obj/heretic_relics.dmi'
+	button_icon_state = "lock_key"
+	background_icon_state = "bg_ecult"
 	check_flags = AB_CHECK_CONSCIOUS
 	required_mobility_flags = NONE
 
-/datum/action/item_action/heretic_lock_passage/Grant(mob/user)
-	if(IS_HERETIC(user))
-		return ..()
-	Remove(owner)
+/datum/action/heretic_lock_passage/Trigger(trigger_flags)
+	. = ..()
+	if(!.)
+		return
+	var/datum/eldritch_knowledge/lock_key/recipe = target
+	var/obj/item/heretic_path_relic/lock_key/key = recipe?.new_path_relic_ref?.resolve()
+	if(QDELETED(key))
+		to_chat(owner, span_warning("Ритуального ключа нет: соберите его обрядом Ключницы из лома и листа золота."))
+		return FALSE
+	INVOKE_ASYNC(key, TYPE_PROC_REF(/obj/item/heretic_path_relic/lock_key, door_passage), owner, key.nearest_threshold(owner), null, TRUE)
+	return TRUE
 
 /// Причины отказа, не зависящие от выбранного выхода: их видно до меню выбора.
-/obj/item/heretic_path_relic/lock_key/proc/door_passage_start_failure(mob/living/user, obj/machinery/door/airlock/entry)
+/obj/item/heretic_path_relic/lock_key/proc/door_passage_start_failure(mob/living/user, obj/machinery/door/airlock/entry, from_button = FALSE)
 	var/containment = heretic_containment_reason(user)
 	if(containment)
 		return containment
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
-	if(!authorized(user, ignore_grab = TRUE) || !knowledge?.valid_user(user, ignore_grab = TRUE) || heretic.role_removed || heretic.selected_path != PATH_LOCK)
-		return "Держите ритуальный ключ в руке и стойте на полу: переход открыт только его владельцу на пути Замка."
+	if(from_button && !carried_by(user))
+		return "Ключ должен быть при вас: в руке, на поясе, в кармане или на полу под вами."
+	if(!authorized(user, ignore_grab = TRUE, require_held = !from_button) || !knowledge?.valid_user(user, ignore_grab = TRUE) || heretic.role_removed || heretic.selected_path != PATH_LOCK)
+		return "[from_button ? "Стойте на полу" : "Держите ритуальный ключ в руке и стойте на полу"]: переход открыт только владельцу ключа на пути Замка."
 	if(user.buckled || user.anchored || HAS_TRAIT(user, TRAIT_NO_TELEPORT))
 		return "Вас удерживает крепление или запрет телепортации."
 	var/area/origin_area = get_area(user)
@@ -1501,8 +1523,8 @@
 		return "Встаньте вплотную к своему порогу."
 	return null
 
-/obj/item/heretic_path_relic/lock_key/proc/door_passage_failure(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit)
-	. = door_passage_start_failure(user, entry)
+/obj/item/heretic_path_relic/lock_key/proc/door_passage_failure(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit, from_button = FALSE)
+	. = door_passage_start_failure(user, entry, from_button)
 	if(.)
 		return
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -1527,8 +1549,8 @@
 		return "В проёме выходного шлюза кто-то стоит: выйти некуда."
 	return null
 
-/obj/item/heretic_path_relic/lock_key/proc/door_passage_ready(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit)
-	return !door_passage_failure(user, entry, exit)
+/obj/item/heretic_path_relic/lock_key/proc/door_passage_ready(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit, from_button = FALSE)
+	return !door_passage_failure(user, entry, exit, from_button)
 
 /obj/item/heretic_path_relic/lock_key/proc/choose_door_exit(mob/living/user, list/exits)
 	if(length(exits) <= 1)
@@ -1547,10 +1569,10 @@
 	busy = FALSE
 	return choice ? choices[choice] : null
 
-/obj/item/heretic_path_relic/lock_key/proc/door_passage(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit)
+/obj/item/heretic_path_relic/lock_key/proc/door_passage(mob/living/user, obj/machinery/door/airlock/entry, obj/machinery/door/airlock/exit, from_button = FALSE)
 	if(busy)
 		return FALSE
-	passage_failure = door_passage_start_failure(user, entry)
+	passage_failure = door_passage_start_failure(user, entry, from_button)
 	if(passage_failure)
 		to_chat(user, span_warning(passage_failure))
 		return FALSE
@@ -1565,7 +1587,7 @@
 		exit = choose_door_exit(user, exits)
 		if(!exit)
 			return FALSE
-	passage_failure = door_passage_failure(user, entry, exit)
+	passage_failure = door_passage_failure(user, entry, exit, from_button)
 	if(passage_failure)
 		to_chat(user, span_warning(passage_failure))
 		return FALSE
@@ -1578,9 +1600,9 @@
 	thread?.grow(max(door_passage_time, HERETIC_LOCK_PORTAL_OPEN))
 	playsound(exit, heretic_lock_sound("turn"), 50, TRUE)
 	user.visible_message(span_warning("[user] поворачивает золотой ключ у [entry]. В другом шлюзе вспыхивает скважина!"), span_notice("Ключ поворачивается: секунду стойте на месте."))
-	var/completed = !door_passage_time || do_after(user, door_passage_time, target = user, timed_action_flags = IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(door_passage_ready), user, entry, exit))
+	var/completed = !door_passage_time || do_after(user, door_passage_time, target = user, timed_action_flags = IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(door_passage_ready), user, entry, exit, from_button))
 	busy = FALSE
-	passage_failure = door_passage_failure(user, entry, exit) || (completed ? null : "Переход прерван: секунду стойте на месте с ключом в руке. Ключ из запаса не потрачен.")
+	passage_failure = door_passage_failure(user, entry, exit, from_button) || (completed ? null : "Переход прерван: секунду стойте на месте[from_button ? "" : " с ключом в руке"]. Ключ из запаса не потрачен.")
 	var/travelled = FALSE
 	if(!passage_failure && knowledge.spend_combat_resource())
 		travelled = do_teleport(user, landing, channel = TELEPORT_CHANNEL_MAGIC) && get_turf(user) == landing
@@ -1595,6 +1617,9 @@
 			to_chat(user, span_warning(passage_failure))
 		return FALSE
 	thread?.snap(HERETIC_LOCK_THREAD_SNAP)
+	if(loc == origin)
+		forceMove(landing)
+		user.put_in_hands(src)
 	COOLDOWN_START(src, passage_cooldown, HERETIC_LOCK_THRESHOLD_COOLDOWN)
 	knowledge.keeper_passage_fx(user, origin, landing)
 	log_game("[key_name(user)] проходит ключом между порогами Замка из [AREACOORD(origin)] в [AREACOORD(landing)].")

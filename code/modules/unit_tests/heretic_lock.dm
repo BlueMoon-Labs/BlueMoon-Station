@@ -815,41 +815,58 @@
 	TEST_ASSERT(key.door_passage(user, entry, exit), "После перезарядки переход снова открыт.")
 	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Прямой вызов тоже выводит к выбранному порогу.")
 
-/// В крепкой чужой хватке путь Замка молчит, но кнопка ключа уводит к другому порогу за секунду на месте и рвёт хватку.
+/// Агрессивный захват выбивает ключ из рук и глушит путь Замка, но кнопка знания Ключницы за секунду на месте уводит к другому порогу, рвёт хватку и уносит ключ с пола; ключ из кармана тоже годится, ключ в стороне - нет.
 /datum/unit_test/heretic_lock_door_passage_grabbed/Run()
 	var/list/fixture = allocate_lock_door_passage()
 	var/datum/antagonist/heretic/heretic = fixture["heretic"]
 	var/mob/living/carbon/human/user = heretic.owner.current
 	var/datum/eldritch_knowledge/base_lock/knowledge = fixture["knowledge"]
 	var/obj/item/heretic_path_relic/lock_key/key = fixture["key"]
+	var/obj/machinery/door/airlock/entry = fixture["entry"]
 	var/obj/machinery/door/airlock/exit = fixture["exit"]
 	var/turf/origin = fixture["origin"]
 	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human, get_step(origin, NORTH))
-	grabber.start_pulling(user)
-	grabber.setGrabState(GRAB_AGGRESSIVE)
-	TEST_ASSERT(user.incapacitated(), "Агрессивный захват сковывает еретика.")
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.pulling == user && grabber.grab_state == GRAB_AGGRESSIVE, "Напарник держит еретика агрессивным захватом.")
+	TEST_ASSERT(!user.is_holding(key) && key.loc == origin, "Агрессивный захват выбивает ключ на пол: [key.loc].")
 	TEST_ASSERT(!knowledge.valid_user(user), "Остальной путь в хватке закрыт.")
-	var/datum/action/item_action/heretic_lock_passage/button = locate() in key.actions
-	TEST_ASSERT_NOTNULL(button, "У ключа есть кнопка перехода.")
-	TEST_ASSERT(button.owner == user && button.IsAvailable(TRUE), "Кнопка перехода доступна в хватке.")
+	var/datum/action/heretic_lock_passage/button = locate() in user.actions
+	TEST_ASSERT_NOTNULL(button, "Кнопку перехода даёт знание Ключницы, а не ключ в руке.")
+	TEST_ASSERT(button.IsAvailable(TRUE), "Кнопка перехода доступна в хватке.")
 	var/keys_before = knowledge.combat_resource
 	var/started = world.time
 	button.Trigger()
 	TEST_ASSERT_EQUAL(get_turf(user), origin, "Во время поворота ключа еретик на месте.")
-	var/list/budget = new_wait_budget(3 SECONDS, "переход ключом из хватки")
+	var/list/budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом на полу")
 	while(get_turf(user) != get_turf(exit))
 		if(!wait_budget_tick(budget))
 			break
-	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Ключ выводит из хватки в проём другого порога: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Кнопка выводит из хватки в проём другого порога: [key.passage_failure]")
 	TEST_ASSERT(world.time - started >= HERETIC_LOCK_DOOR_PASSAGE_TIME - 1, "Поворот ключа длится секунду: [world.time - started] дс.")
 	TEST_ASSERT_EQUAL(knowledge.combat_resource, keys_before - 1, "Переход стоит 1 ключ.")
 	TEST_ASSERT_NULL(user.pulledby, "Переход рвёт хватку.")
+	TEST_ASSERT_EQUAL(get_turf(key), get_turf(exit), "Ключ с пола уходит вместе с еретиком.")
+	if(key.loc == user)
+		user.temporarilyRemoveItemFromInventory(key, TRUE)
 	user.forceMove(origin)
 	COOLDOWN_RESET(key, passage_cooldown)
-	grabber.forceMove(get_step(origin, NORTH))
-	grabber.start_pulling(user)
-	grabber.setGrabState(GRAB_AGGRESSIVE)
-	INVOKE_ASYNC(key, TYPE_PROC_REF(/obj/item/heretic_path_relic/lock_key, door_passage), user, fixture["entry"], exit)
+	var/obj/item/clothing/under/color/grey/uniform = allocate(/obj/item/clothing/under/color/grey)
+	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING), "Надета форма с карманами.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(key, ITEM_SLOT_LPOCKET), "Ключ убран в карман.")
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.grab_state == GRAB_AGGRESSIVE && key.loc == user, "Ключ в кармане хватка не выбивает.")
+	button.Trigger()
+	budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом в кармане")
+	while(get_turf(user) != get_turf(exit))
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Ключ в кармане тоже ведёт из хватки: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(key.loc, user, "Ключ остаётся при еретике.")
+	user.forceMove(origin)
+	COOLDOWN_RESET(key, passage_cooldown)
+	knowledge.combat_resource = knowledge.combat_resource_max
+	grip(grabber, user, origin)
+	INVOKE_ASYNC(key, TYPE_PROC_REF(/obj/item/heretic_path_relic/lock_key, door_passage), user, entry, exit, TRUE)
 	user.forceMove(get_step(origin, SOUTH))
 	budget = new_wait_budget(3 SECONDS, "сорванный переход из хватки")
 	while(key.busy)
@@ -857,9 +874,25 @@
 			break
 	TEST_ASSERT(findtext(key.passage_failure, "прерван"), "Сдвиг с места срывает переход из хватки: [key.passage_failure]")
 	TEST_ASSERT(get_turf(user) != get_turf(exit), "Сорванный переход не переносит.")
+	user.forceMove(origin)
+	user.transferItemToLoc(key, get_step(origin, SOUTH), TRUE)
+	TEST_ASSERT(!key.door_passage(user, entry, exit, TRUE), "Ключ в стороне от еретика не ведёт.")
+	TEST_ASSERT(findtext(key.passage_failure, "при вас"), "Отказ говорит, где должен быть ключ: [key.passage_failure]")
+	var/datum/eldritch_knowledge/lock_key/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/lock_key)
+	recipe.on_body_lose(user)
+	TEST_ASSERT(!(button in user.actions), "С телом уходит и кнопка.")
+	recipe.on_body_gain(user)
+	TEST_ASSERT(button in user.actions, "Новое тело получает ту же кнопку.")
 	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_LOCK]
 	TEST_ASSERT(findtext(path.escape_summary, "хватк"), "Модель пути говорит, что переход работает из хватки.")
 	TEST_ASSERT(findtext(path.weaknesses, "хватке"), "Слабые стороны называют хватку.")
+
+/// Настоящий захват через тягу и grippedby: так он роняет вещи из рук, как в игре.
+/datum/unit_test/heretic_lock_door_passage_grabbed/proc/grip(mob/living/carbon/human/grabber, mob/living/carbon/human/user, turf/origin)
+	grabber.stop_pulling()
+	grabber.forceMove(get_step(origin, NORTH))
+	grabber.start_pulling(user)
+	user.grippedby(grabber)
 
 /// Наручники, щит разума, пустой запас, чужой или далёкий вход, порог на другом уровне или дальше 30 клеток, заваренный, запертый на болты или занятый выход, шаг во время поворота и запрет телепортации на входе или выходе срывают переход без траты ключа; отказы до поворота приходят сразу.
 /datum/unit_test/heretic_lock_door_passage_refusals/Run()
