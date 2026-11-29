@@ -90,9 +90,8 @@
 	if(victim.z != user.z || !is_A_facing_B(user, victim))
 		return "Цель должна стоять перед вами: приёмы Лика бьют только вперёд."
 	if(!beam_lamp(victim))
-		if(turn)
-			hint_lamp(nearest_lamp(get_turf(victim)) || nearest_lamp(get_turf(victim), FALSE))
-		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))]"
+		var/far_lamp = turn ? hint_lamp(nearest_lamp(get_turf(victim)) || nearest_lamp(get_turf(victim), FALSE)) : null
+		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))][far_lamp]"
 	return check_cost ? cost_reason(1) : null
 
 /datum/eldritch_knowledge/base_dusk/proc/lamp_beam(mob/living/user, mob/living/victim)

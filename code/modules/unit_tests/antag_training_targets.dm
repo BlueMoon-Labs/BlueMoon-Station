@@ -109,7 +109,7 @@
 	training_squad_act(owner, "spawn", list("id" = "human", "zone" = "pve"))
 	TEST_ASSERT(findtext(owner.last_feedback, "[ANTAG_TRAINING_TARGET_LIMIT]"), "Отказ при полном лимите называет предел: [owner.last_feedback].")
 
-/// «Человек с пистолетом» держит боевой пистолет полигона: его берёт Сглаз ствола, он считается для Мгновения и уходит вместе с целью.
+/// «Человек с пистолетом» держит учебный пистолет полигона: его берёт Сглаз ствола, он считается для Мгновения и уходит вместе с целью.
 /datum/unit_test/antag_training_armed_target/Run()
 	var/datum/antag_training_session/session = allocate_training_session()
 	TEST_ASSERT(session.prepare(), "Полигон должен подготовиться.")
@@ -168,7 +168,8 @@
 	var/datum/antag_training_arena/arena = owner.arena
 	var/mob/living/carbon/human/quiet = arena.spawn_creature("armed", "range", FALSE, owner)
 	TEST_ASSERT_NOTNULL(quiet, "Цель с пистолетом создана.")
-	TEST_ASSERT_NULL(quiet.GetComponent(/datum/component/antag_training_shooter), "Без галочки цель не стреляет.")
+	var/datum/component/antag_training_shooter/quiet_arms = quiet.GetComponent(/datum/component/antag_training_shooter)
+	TEST_ASSERT(quiet_arms && !quiet_arms.shot_timer && isnull(quiet_arms.volley()), "Без галочки цель не стреляет.")
 	TEST_ASSERT(owner.delete_target(quiet), "Тихая цель убрана.")
 	training_squad_act(owner, "spawn", list("id" = "armed", "zone" = "range", "active" = TRUE))
 	var/mob/living/carbon/human/gunman
@@ -198,8 +199,31 @@
 	var/ssd_shot = shooter.volley()
 	stranger.connected = FALSE
 	TEST_ASSERT_NULL(ssd_shot, "По SSD не стреляет.")
+	var/obj/item/gun/first = locate() in gunman.held_items
+	gunman.Paralyze(1 SECONDS)
+	TEST_ASSERT(!(first in gunman.held_items) && isturf(first.loc), "Сбитая с ног цель роняет пистолет.")
+	TEST_ASSERT_NULL(shooter.volley(), "Лёжа без пистолета не стреляет.")
+	var/list/budget = new_wait_budget(2 SECONDS, "цель встала")
+	while(gunman.IsParalyzed() && wait_budget_tick(budget))
+		continue
+	TEST_ASSERT_EQUAL(shooter.volley(), other, "Вставшая цель подбирает пистолет и снова стреляет.")
+	TEST_ASSERT(first in gunman.held_items, "Пистолет снова в руке.")
 	gunman.death()
 	TEST_ASSERT_NULL(shooter.volley(), "Мёртвая цель не стреляет.")
+	gunman.dropItemToGround(first)
+	first.forceMove(arena.entry_turf)
+	training_squad_act(owner, "target_heal", list("id" = REF(gunman)))
+	TEST_ASSERT(gunman.stat == CONSCIOUS && (first in gunman.held_items), "«Исцелить» возвращает отброшенный пистолет в руку.")
+	gunman.dropItemToGround(first)
+	other.put_in_hands(first)
+	training_squad_act(owner, "target_heal", list("id" = REF(gunman)))
+	var/obj/item/gun/second = locate() in gunman.held_items
+	TEST_ASSERT(second && second != first && (first in other.held_items), "Пистолет унёс игрок: «Исцелить» выдаёт новый, чужой не отбирает.")
+	other.dropItemToGround(first)
+	qdel(first)
+	gunman.dropItemToGround(second)
+	TEST_ASSERT(owner.delete_target(gunman), "Цель удаляется.")
+	TEST_ASSERT(QDELETED(second), "Пистолет на полу уходит вместе с целью.")
 
 /// Учебная пуля для Свинца - чужая боевая: под огнём даёт патронташ, попадание и Ловля дают Свинец, а ран нет.
 /datum/unit_test/antag_training_shooter_feeds_lead/Run()
@@ -232,3 +256,10 @@
 	while(!window.caught && wait_budget_tick(budget))
 		continue
 	TEST_ASSERT(window.caught >= 1, "Ловля пули берёт учебную пулю.")
+	body.remove_status_effect(window)
+	lead.bandolier = 0
+	lead.fire_heard = list()
+	budget = new_wait_budget(ANTAG_TRAINING_SHOOTER_DELAY + 1 SECONDS, "цель стреляет сама")
+	while(!lead.bandolier && wait_budget_tick(budget))
+		continue
+	TEST_ASSERT(lead.bandolier >= 1, "Цель с галочкой стреляет сама по таймеру, без ручного выстрела.")

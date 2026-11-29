@@ -483,9 +483,9 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 			human.equip_to_slot_or_del(new /obj/item/clothing/head/helmet, ITEM_SLOT_HEAD)
 		if(template["armed"])
 			var/gun_type = template["armed"]
-			human.put_in_hands(new gun_type(location))
-			if(active && template["shooter"])
-				human.AddComponent(/datum/component/antag_training_shooter, src)
+			var/obj/item/gun/gun = new gun_type(location)
+			human.put_in_hands(gun)
+			human.AddComponent(/datum/component/antag_training_shooter, src, gun, active && template["shooter"])
 		if(template["dead"])
 			human.death()
 		if(template["runner"])
@@ -624,21 +624,62 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	arena = null
 	return ..()
 
-/// Стреляющий «Человек с пистолетом»: учебными пулями по создателю цели и его отряду, пока видит их на полигоне.
+/// «Человек с пистолетом»: помнит выданный пистолет и подбирает его с пола; с галочкой «Стреляет» бьёт учебными пулями по создателю цели и его отряду, пока видит их на полигоне.
 /datum/component/antag_training_shooter
 	var/datum/weakref/arena_ref
+	var/datum/weakref/gun_ref
+	var/gun_type
 	var/shot_timer
 
-/datum/component/antag_training_shooter/Initialize(datum/antag_training_arena/arena)
-	if(!ishuman(parent) || !istype(arena))
+/datum/component/antag_training_shooter/Initialize(datum/antag_training_arena/arena, obj/item/gun/gun, firing = TRUE)
+	if(!ishuman(parent) || !istype(arena) || !istype(gun))
 		return COMPONENT_INCOMPATIBLE
 	arena_ref = WEAKREF(arena)
-	shot_timer = addtimer(CALLBACK(src, PROC_REF(volley)), ANTAG_TRAINING_SHOOTER_DELAY, TIMER_STOPPABLE | TIMER_LOOP)
+	gun_ref = WEAKREF(gun)
+	gun_type = gun.type
+	if(firing)
+		shot_timer = addtimer(CALLBACK(src, PROC_REF(volley)), ANTAG_TRAINING_SHOOTER_DELAY, TIMER_STOPPABLE | TIMER_LOOP)
 
 /datum/component/antag_training_shooter/Destroy(force, silent)
 	deltimer(shot_timer)
 	shot_timer = null
+	var/obj/item/gun/gun = gun_ref?.resolve()
+	if(gun && !get(gun.loc, /mob))
+		qdel(gun)
+	gun_ref = null
 	return ..()
+
+/// Выданный пистолет, если он ещё есть и его не унёс кто-то другой.
+/datum/component/antag_training_shooter/proc/own_gun()
+	var/obj/item/gun/gun = gun_ref?.resolve()
+	if(QDELETED(gun))
+		return null
+	var/mob/holder = get(gun.loc, /mob)
+	return (!holder || holder == parent) ? gun : null
+
+/// «Исцелить» в пульте: пистолет снова в руке - свой, если его не унесли, иначе новый.
+/datum/component/antag_training_shooter/proc/rearm()
+	var/mob/living/carbon/human/shooter = parent
+	var/obj/item/gun/gun = own_gun()
+	if(gun && (gun in shooter.held_items))
+		return gun
+	if(gun)
+		if(gun.loc == shooter)
+			shooter.temporarilyRemoveItemFromInventory(gun, TRUE)
+		gun.forceMove(shooter.drop_location())
+	else
+		gun = new gun_type(shooter.drop_location())
+		gun_ref = WEAKREF(gun)
+	shooter.put_in_hands(gun)
+	return gun
+
+/// Сбитая с ног цель роняет пистолет: вставшая подбирает его, если он лежит рядом.
+/datum/component/antag_training_shooter/proc/pick_up_gun()
+	var/mob/living/carbon/human/shooter = parent
+	var/obj/item/gun/gun = own_gun()
+	if(!gun || !isturf(gun.loc) || !CHECK_MOBILITY(shooter, MOBILITY_PICKUP) || !shooter.Adjacent(gun) || !shooter.put_in_hands(gun))
+		return null
+	return gun
 
 /// Ближайшее видимое тело создателя или его отряда: живое, в сознании, не SSD, на полигоне вне центра.
 /datum/component/antag_training_shooter/proc/pick_target(datum/antag_training_arena/arena)
@@ -665,9 +706,9 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 /datum/component/antag_training_shooter/proc/volley()
 	var/mob/living/carbon/human/shooter = parent
 	var/datum/antag_training_arena/arena = arena_ref?.resolve()
-	if(!arena || arena.finished || arena.resetting || shooter.client || shooter.stat != CONSCIOUS || shooter.handcuffed || !isturf(shooter.loc) || !arena.owns_area(get_area(shooter)))
+	if(!shot_timer || !arena || arena.finished || arena.resetting || shooter.client || shooter.stat != CONSCIOUS || shooter.handcuffed || !isturf(shooter.loc) || !arena.owns_area(get_area(shooter)))
 		return null
-	var/obj/item/gun/ballistic/automatic/pistol/antag_training/gun = locate() in shooter.held_items
+	var/obj/item/gun/ballistic/automatic/pistol/antag_training/gun = (locate() in shooter.held_items) || pick_up_gun()
 	var/mob/living/target = gun && pick_target(arena)
 	if(!target)
 		return null

@@ -343,12 +343,12 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	UnregisterSignal(SSdcs, COMSIG_GLOB_BRIGHT_FLASH)
 	combat_body_lose(body)
 	sight_snuffed_until = 0
+	clear_beacons()
 	dusk_body = null
 	ascension_active = FALSE
 	remove_combat_power()
 	QDEL_NULL(beam_power)
 	forget_stray_quill()
-	clear_beacons()
 	clear_dusk()
 
 /datum/eldritch_knowledge/base_dusk/proc/on_body_deleted(datum/source)
@@ -1291,13 +1291,17 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	dusk_body.client.screen += beacon
 	return beacon
 
-/// Отказ Луча: ближайшая своя лампа у цели ненадолго проступает на экране еретика.
+/// Отказ Луча: ближайшая своя лампа у цели ненадолго проступает на экране еретика; лампа за краем экрана - текст с направлением к ней.
 /datum/eldritch_knowledge/base_dusk/proc/hint_lamp(obj/machinery/light/lamp)
 	QDEL_NULL(lamp_hint)
 	if(!lamp || !dusk_body || lamp.z != dusk_body.z)
-		return
+		return null
+	var/list/view_size = getviewsize(dusk_body.client?.view || world.view)
+	if(abs(lamp.x - dusk_body.x) > (view_size[1] - 1) / 2 || abs(lamp.y - dusk_body.y) > (view_size[2] - 1) / 2)
+		return " Лампа за краем экрана: ищите её на [dir2text_ru(get_dir(dusk_body, lamp))]е."
 	lamp_hint = new(null, src, lamp, dusk_body, HERETIC_DUSK_INK)
 	dusk_body.client?.screen += lamp_hint
+	return null
 
 /datum/eldritch_knowledge/base_dusk/proc/clear_beacons()
 	QDEL_LIST(beacons)

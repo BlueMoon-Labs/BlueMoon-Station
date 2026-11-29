@@ -346,6 +346,11 @@
 	TEST_ASSERT(hint?.lamp == empty, "Без целых ламп подсвечен пустой заговорённый плафон.")
 	dusk.clear_beacons()
 	TEST_ASSERT(QDELETED(hint) && isnull(dusk.lamp_hint), "Подсветка снимается вместе с отблесками.")
+	var/turf/far_spot = locate(user.x + (user.x + 20 <= world.maxx ? 20 : -20), user.y, user.z)
+	var/obj/machinery/light/small/far = allocate(/obj/machinery/light/small, far_spot)
+	var/far_text = dusk.hint_lamp(far)
+	TEST_ASSERT(isnull(dusk.lamp_hint) && findtext(far_text, "на [dir2text_ru(get_dir(user, far))]е"), "Лампу за краем экрана не подсвечивает, а называет сторону: [far_text]")
+	TEST_ASSERT(isnull(dusk.hint_lamp(empty)) && dusk.lamp_hint?.lamp == empty, "Лампу на экране подсвечивает без лишнего текста.")
 
 /datum/unit_test/heretic_dusk_beam_lamp_hint/proc/lamp_hint_gone(datum/eldritch_knowledge/base_dusk/dusk)
 	return isnull(dusk.lamp_hint)

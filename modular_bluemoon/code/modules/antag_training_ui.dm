@@ -273,6 +273,8 @@
 				if(practice_target?.resolve() == target)
 					stop_practice()
 				target.revive(full_heal = TRUE, admin_revive = TRUE)
+				var/datum/component/antag_training_shooter/arms = target.GetComponent(/datum/component/antag_training_shooter)
+				arms?.rearm()
 			else if(action == "target_injure")
 				injure_target(target, params["injury"])
 			else if(action == "target_condition")
