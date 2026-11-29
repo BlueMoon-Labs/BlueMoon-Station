@@ -839,7 +839,7 @@
 
 /datum/character_setup/proc/mutant_part_needs_species_filter(part)
 	switch(part)
-		if("ipc_antenna", "tail_human", "mam_tail", "snout", "mam_snouts", "taur", "ears", "mam_ears")
+		if("ipc_antenna", "mam_tail", "snout", "mam_snouts", "taur", "ears", "mam_ears")
 			return TRUE
 	return FALSE
 
@@ -2256,7 +2256,7 @@
 
 		var/emissive_key = part
 		switch(part)
-			if("mam_tail", "tail_lizard", "tail_human")
+			if("mam_tail", "tail_lizard")
 				emissive_key = "tail"
 			if("mam_ears")
 				emissive_key = "ears"
@@ -2402,25 +2402,17 @@
 	switch(part)
 		if("tail_lizard")
 			features["taur"] = "None"
-			features["tail_human"] = "None"
-			features["mam_tail"] = "None"
-		if("tail_human")
-			features["taur"] = "None"
-			features["tail_lizard"] = "None"
 			features["mam_tail"] = "None"
 		if("mam_tail")
 			features["taur"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 		if("xenotail")
 			features["mam_tail"] = "None"
 			features["taur"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 		if("taur")
 			features["mam_tail"] = "None"
 			features["xenotail"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 			features["arachnid_spinneret"] = "None"
 		if("snout")

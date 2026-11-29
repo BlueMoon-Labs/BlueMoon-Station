@@ -390,7 +390,7 @@
 	// BLUEMOON CHANGE учитываем хвосты наг и features вместа species
 	var/list/F = dna.features // Фичурсы в которых хранятся настоящие хвосты персонажа
 	var/list/M = dna.species.mutant_bodyparts // Мутант_бодипарты в которых хранится какой хвост из фичурсов мы используем
-	for(var/tail in list("mam_tail", "tail_human", "tail_lizard", "taur", "xenotail"))
+	for(var/tail in list("mam_tail", "tail_lizard", "taur", "xenotail"))
 		if(M[tail] && F[tail] && (F[tail] != "None")) // простите, я специально
 			return TRUE
 	return	FALSE

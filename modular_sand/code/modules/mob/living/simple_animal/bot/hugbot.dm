@@ -367,7 +367,7 @@
 						target_message = "<span class='notice'>[src] gives you a pat on the head to make you feel better!</span>")
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "headpat", /datum/mood_event/headpat)
 			if(S?.can_wag_tail(src) && !H.dna.species.is_wagging_tail())
-				var/static/list/many_tails = list("tail_human", "tail_lizard", "mam_tail")
+				var/static/list/many_tails = list("tail_lizard", "mam_tail")
 				for(var/T in many_tails)
 					if(S.mutant_bodyparts[T] && H.dna.features[T] != "None")
 						H.emote("wag")
