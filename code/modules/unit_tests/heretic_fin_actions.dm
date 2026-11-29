@@ -130,6 +130,11 @@
 		),
 		PATH_HAMMER = list(
 			/obj/effect/proc_holder/spell/self/heretic_hammer/swing,
+			/obj/effect/proc_holder/spell/self/heretic_hammer/forge,
+			/obj/effect/proc_holder/spell/self/heretic_hammer/bellows,
+			/obj/effect/proc_holder/spell/self/heretic_hammer/bulwark,
+			/obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs,
+			/obj/effect/proc_holder/spell/self/heretic_hammer/anvil_call,
 		),
 		PATH_PLAGUE = list(
 			/obj/effect/proc_holder/spell/self/heretic_plague/breath,

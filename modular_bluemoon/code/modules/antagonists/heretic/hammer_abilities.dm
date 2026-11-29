@@ -169,6 +169,7 @@
 	hammer_failure = ram_block_reason(user, target)
 	if(hammer_failure)
 		return FALSE
+	heretic_hammer_drop_bulwark(user)
 	var/direction = heretic_hammer_aim_dir(user, target)
 	var/free = COOLDOWN_FINISHED(src, free_ram)
 	var/broke_free = FALSE
@@ -333,6 +334,7 @@
 /datum/eldritch_knowledge/base_hammer/proc/quake(mob/living/user)
 	if(wielded_cost_reason(user, HERETIC_HAMMER_QUAKE_COST, "Сотрясение") || !spend_combat_resource(HERETIC_HAMMER_QUAKE_COST))
 		return FALSE
+	heretic_hammer_drop_bulwark(user)
 	user.visible_message(span_warning("[user] вскидывает молот, чтобы ударить в пол!"), span_notice("Вы вскидываете Молот."))
 	heretic_hammer_sound(user, "windup", 50, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(quake_strike), WEAKREF(user)), HERETIC_HAMMER_QUAKE_WINDUP)
@@ -389,6 +391,7 @@
 	hammer_failure = anvil_block_reason(user, target)
 	if(hammer_failure || !spend_combat_resource(HERETIC_HAMMER_ANVIL_COST))
 		return FALSE
+	heretic_hammer_drop_bulwark(user)
 	var/turf/place = get_turf(target)
 	new /obj/effect/temp_visual/heretic_hammer/anvil_shadow(place)
 	heretic_hammer_sound(place, "anvil_fall", 60, TRUE, 2)
@@ -426,6 +429,7 @@
 		hammer_failure = "Укажите направление: трещина бежит от вас."
 	if(hammer_failure || !spend_combat_resource(HERETIC_HAMMER_FISSURE_COST))
 		return FALSE
+	heretic_hammer_drop_bulwark(user)
 	user.visible_message(span_warning("[user] заносит молот, целясь в пол!"), span_notice("Вы заносите Молот."))
 	heretic_hammer_sound(user, "windup", 50, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(fissure_strike), WEAKREF(user), direction), HERETIC_HAMMER_FISSURE_WINDUP)
@@ -638,9 +642,9 @@
 		"Третья трещина: 10 секунд броня цели против ударов, пуль и лазеров на 40 хуже, падение на секунду.",
 		"Трещины видны на цели, удар одной рукой их не добавляет: против брони - Хватка и три удара.",
 		"Кнопка «Выбрать кузню» даёт одну из трёх; сменить кузню можно только сбросом пути.",
-		"Горн: Сокрушение, Сотрясение рядом и Раскол поджигают, огонь ранит вас вдвое слабее и у огня копит Накал.",
+		"Горн: Сокрушение, Сотрясение рядом и Раскол поджигают, огонь ранит вдвое слабее, у огня Накал растёт до половины.",
 		"Клещи: за 3 Накала цепь тянет цель в 5 клетках к вам и держит секунду, мех - на 2 клетки.",
-		"Наковальня: в двух руках снаряды на 20% слабее, а Кованый заслон гасит летящие спереди.",
+		"Наковальня: пули и лучи ещё на 20% слабее (со стойкой 36%), выносливость - нет; заслон гасит летящее спереди.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Броня - это тоже металл. А металл я слышу: он звенит перед тем, как треснуть."

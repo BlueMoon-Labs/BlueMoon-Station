@@ -219,7 +219,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		"Без удара по живому врагу Накал стынет: минус единица за каждые 12 секунд.",
 		"Вода и пена на теле - огнетушитель, ведро, шланг, душ - гасят Накал в ноль и 4 секунды не дают копить.",
 		"Цены: Таран 2 или даром раз в 30 секунд, Вбить в пол 2, Сотрясение и Наковальня с неба 3, Раскол 4.",
-		"Кузни: Раздуть горн 2, Клещи и Кованый заслон 3; Горн у огня и снаряд, погашенный заслоном, дают единицу.",
+		"Кузни: Раздуть горн 2, Клещи и Кованый заслон 3; Горн у огня копит до половины, заслон - до 3 за подъём.",
 		"После вознесения Накал копится до 12 и не стынет.",
 	)
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_hammer/swing
@@ -729,10 +729,10 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	var/wounding = damage_type == BRUTE || damage_type == BURN
 	if((attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED | ATTACK_TYPE_PROJECTILE)) && wounding)
 		cut = HERETIC_HAMMER_STANCE_CUT
-	if(ascension_active && (attack_type & ATTACK_TYPE_PROJECTILE))
-		cut = min(HERETIC_HAMMER_PROJECTILE_CUT_CAP, 100 - (100 - cut) * (100 - HERETIC_HAMMER_GREAT_PROJECTILE_CUT) / 100)
 	if(forge == HERETIC_HAMMER_FORGE_BULWARK && (attack_type & ATTACK_TYPE_PROJECTILE) && wounding)
 		cut = 100 - (100 - cut) * (100 - HERETIC_HAMMER_FORGE_PROJECTILE_CUT) / 100
+	if(ascension_active && (attack_type & ATTACK_TYPE_PROJECTILE))
+		cut = min(HERETIC_HAMMER_PROJECTILE_CUT_CAP, 100 - (100 - cut) * (100 - HERETIC_HAMMER_GREAT_PROJECTILE_CUT) / 100)
 	if(!cut)
 		return BLOCK_NONE
 	var/final_damage = block_calculate_resultant_damage(damage, return_list) * (1 - cut / 100)
@@ -776,6 +776,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 /datum/eldritch_knowledge/base_hammer/proc/swing(mob/living/user)
 	if(swing_block_reason(user))
 		return FALSE
+	heretic_hammer_drop_bulwark(user)
 	user.apply_status_effect(/datum/status_effect/heretic_hammer_swing, src)
 	lesson_event("swing", user)
 	return TRUE
@@ -923,7 +924,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	. *= (great && istype(target, /obj/vehicle/sealed/mecha)) ? HERETIC_HAMMER_GREAT_MACHINE_MULT : HERETIC_HAMMER_OBJECT_MULT
 
 /obj/item/melee/sickly_blade/hammer/attack(mob/living/target, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1)
-	drop_bulwark(user)
+	heretic_hammer_drop_bulwark(user)
 	var/datum/eldritch_knowledge/base_hammer/hammer_knowledge = base_of(user)
 	if(hammer_knowledge && user.a_intent == INTENT_GRAB && ISWIELDED(src))
 		var/datum/eldritch_knowledge/hammer_nail/nail = hammer_knowledge.owner_heretic()?.get_knowledge(/datum/eldritch_knowledge/hammer_nail)
@@ -934,7 +935,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	return ..()
 
 /obj/item/melee/sickly_blade/hammer/pre_attack(atom/target, mob/living/user, params, attackchain_flags, damage_multiplier)
-	drop_bulwark(user)
+	heretic_hammer_drop_bulwark(user)
 	var/atom/wall = istype(target, /obj/effect/heretic_hammer_brand) ? target.loc : target
 	if(user.a_intent == INTENT_HELP && iswallturf(wall))
 		var/datum/eldritch_knowledge/base_hammer/hammer_knowledge = base_of(user)
@@ -968,7 +969,7 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 	. += span_notice("Одной рукой Молот бьёт на [HERETIC_HAMMER_FORCE] без отброса, в двух руках - на [HERETIC_HAMMER_WIELDED_FORCE], отбрасывает цель и бьёт постройки в [HERETIC_HAMMER_OBJECT_MULT] раза сильнее.")
 	. += span_notice("Стойка кузнеца: пока Молот в двух руках, ушибы и ожоги от ударов и снарядов по вам слабее на [HERETIC_HAMMER_STANCE_CUT]%, оглушение короче на [HERETIC_HAMMER_STANCE_STUN_CUT]%, а удар по врагу лечит вас на [HERETIC_HAMMER_FORGE_HEAL], пока Молот не остужен.")
 	if(great)
-		. += span_notice("Великий Молот: в двух руках каждый удар бьёт соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE] урона и отбрасывает их, снаряды ранят вас на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]% слабее, а пули и лучи со стойкой - на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]%, мехи и борги получают в [HERETIC_HAMMER_GREAT_MACHINE_MULT] раза больше.")
+		. += span_notice("Великий Молот: в двух руках каждый удар бьёт соседей цели на [HERETIC_HAMMER_SHOCKWAVE_DAMAGE] урона и отбрасывает их, пули и лучи ранят вас на [HERETIC_HAMMER_PROJECTILE_CUT_CAP]% слабее, прочие снаряды - на [HERETIC_HAMMER_GREAT_PROJECTILE_CUT]%, мехи и борги получают в [HERETIC_HAMMER_GREAT_MACHINE_MULT] раза больше.")
 
 /datum/action/item_action/heretic_escape/hammer
 	name = "Расколоть молот"

@@ -129,7 +129,7 @@
 				advance("Молот в двух руках. Для Хватки Мансуса его придётся отпустить: свободная рука нужна ей.")
 		if(HAMMER_LESSON_HIT)
 			if(event == "hit" && subject == target)
-				advance("Накал растёт. Он копится только от ударов в двух руках и от Хватки - по [HERETIC_HAMMER_GRASP_HEAT] за каждую.")
+				advance("Накал растёт. Он копится от ударов в двух руках и от Хватки - по [HERETIC_HAMMER_GRASP_HEAT] за каждую.")
 		if(HAMMER_LESSON_CRUSH)
 			if(event == "crush" && subject == target)
 				advance("Сокрушающий удар! Врезавшись в стену, преграду или другого, цель падает на [HERETIC_HAMMER_SLAM_KNOCKDOWN / (1 SECONDS)] секунды.")

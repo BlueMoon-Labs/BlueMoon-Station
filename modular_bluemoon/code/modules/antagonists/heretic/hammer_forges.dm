@@ -20,10 +20,10 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 /datum/heretic_hammer_forge/bellows
 	id = HERETIC_HAMMER_FORGE_BELLOWS
 	name = "Горн"
-	choice_text = "Горн: Сокрушающий удар, Сотрясение и Раскол поджигают, огонь рядом копит Накал, а вас ранит вдвое слабее"
+	choice_text = "Горн: Сокрушающий удар, Сотрясение и Раскол поджигают, огонь рядом копит Накал до половины запаса, а вас ранит вдвое слабее"
 	choice_state = "hammer_forge_bellows"
 	spell_type = /obj/effect/proc_holder/spell/self/heretic_hammer/bellows
-	chosen_text = "Вы выбираете Горн. Сокрушающий удар, Сотрясение рядом с вами и Раскол поджигают задетых, огонь ранит вас вдвое слабее, а пока вы горите или стоите у огня, Накал растёт сам. Кнопка «Раздуть горн» осыпает соседей искрами."
+	chosen_text = "Вы выбираете Горн. Сокрушающий удар, Сотрясение рядом с вами и Раскол поджигают задетых, огонь ранит вас вдвое слабее, а пока вы горите или стоите у огня, пламени, горящего живого или горячей наковальни вознесения, Накал растёт сам до половины запаса. Кнопка «Раздуть горн» осыпает соседей искрами."
 	choose_sound = "heat"
 
 /datum/heretic_hammer_forge/tongs
@@ -38,10 +38,10 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 /datum/heretic_hammer_forge/bulwark
 	id = HERETIC_HAMMER_FORGE_BULWARK
 	name = "Наковальня"
-	choice_text = "Наковальня: в двух руках снаряды ранят на 20% слабее, Кованый заслон гасит пули спереди и даёт за них Накал"
+	choice_text = "Наковальня: в двух руках пули и лучи ранят ещё на 20% слабее (со стойкой 36%), урон выносливости - нет; Кованый заслон гасит пули спереди и даёт за них Накал"
 	choice_state = "hammer_forge_bulwark"
 	spell_type = /obj/effect/proc_holder/spell/self/heretic_hammer/bulwark
-	chosen_text = "Вы выбираете Наковальню. Пока Молот в двух руках, пули и лучи ранят вас слабее, а кнопка «Кованый заслон» на 3 секунды поднимает Молот щитом: всё, что летит спереди, гаснет о боёк и даёт Накал. Сбоку и сзади заслон не держит."
+	chosen_text = "Вы выбираете Наковальню. Пока Молот в двух руках, пули и лучи ранят вас ещё на 20% слабее (со стойкой 36%), урон выносливости - нет, а кнопка «Кованый заслон» на 3 секунды поднимает Молот щитом: всё, что летит спереди, гаснет о боёк, выстрелы врагов дают Накал. Сбоку и сзади заслон не держит, удар или приём Молота его опускает."
 	choose_sound = "mark_ring"
 
 /datum/eldritch_knowledge/base_hammer
@@ -122,22 +122,27 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		var/mob/living/carbon/human/body = hammer_body
 		body.physiology.heat_mod /= 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100
 
-/// Еретик горит или рядом огонь: пламя, горящий человек.
+/// Еретик горит или рядом огонь: пламя, живой горящий, горячая наковальня вознесения.
 /proc/heretic_hammer_fire_near(mob/living/user)
 	if(user.on_fire)
 		return TRUE
 	for(var/atom/movable/thing in range(1, user))
 		if(istype(thing, /obj/effect/hotspot))
 			return TRUE
+		if(istype(thing, /obj/structure/heretic_hammer_hot_anvil))
+			var/obj/structure/heretic_hammer_hot_anvil/anvil = thing
+			if(anvil.hot)
+				return TRUE
 		if(isliving(thing))
 			var/mob/living/other = thing
-			if(other.on_fire)
+			if(other.on_fire && other.stat != DEAD)
 				return TRUE
 	return FALSE
 
-/// Горн: у огня Накал растёт сам, единица раз в HERETIC_HAMMER_FORGE_HEAT_GAP.
+/// Горн: у огня Накал растёт сам, единица раз в HERETIC_HAMMER_FORGE_HEAT_GAP, но не выше половины запаса.
 /datum/eldritch_knowledge/base_hammer/proc/forge_fire_tick(mob/living/user)
-	if(forge != HERETIC_HAMMER_FORGE_BELLOWS || user.stat == DEAD || quenched_until > world.time || !COOLDOWN_FINISHED(src, forge_heat) || !heretic_hammer_fire_near(user))
+	var/half = (ascension_active ? HERETIC_HAMMER_ASCENDED_CAPACITY : HERETIC_HAMMER_CAPACITY) / 2
+	if(forge != HERETIC_HAMMER_FORGE_BELLOWS || user.stat == DEAD || combat_resource >= half || quenched_until > world.time || !COOLDOWN_FINISHED(src, forge_heat) || !heretic_hammer_fire_near(user))
 		return FALSE
 	COOLDOWN_START(src, forge_heat, HERETIC_HAMMER_FORGE_HEAT_GAP)
 	cool_at = world.time + HERETIC_HAMMER_COOL_TIME
@@ -210,10 +215,16 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	var/obj/vehicle/sealed/mecha/mech = target
 	if(mech.resistance_flags & INDESTRUCTIBLE)
 		return "Этот мех не сдвинуть."
+	if(heretic_hammer_mech_allied(mech))
+		return "Своих Клещи не тянут."
+	return null
+
+/// В мехе сидит еретик или слуга пути.
+/proc/heretic_hammer_mech_allied(obj/vehicle/sealed/mecha/mech)
 	for(var/mob/living/pilot in mech.occupants)
 		if(IS_HERETIC(pilot) || IS_HERETIC_MONSTER(pilot))
-			return "Своих Клещи не тянут."
-	return null
+			return TRUE
+	return FALSE
 
 /datum/eldritch_knowledge/base_hammer/proc/tongs_block_reason(mob/living/user, atom/target)
 	var/reason = forge_cost_reason(user, HERETIC_HAMMER_FORGE_TONGS, HERETIC_HAMMER_TONGS_COST, "Клещи")
@@ -247,6 +258,8 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	if(!user || QDELETED(src))
 		return FALSE
 	var/reason = can_use(user) ? tongs_target_reason(user, target, 1, TRUE) : "Сила пути недоступна этому телу."
+	if(!reason && !heretic_hammer_held(user))
+		reason = "Молот выпал из рук."
 	if(reason)
 		to_chat(user, span_warning("Клещи сорвались. [reason]"))
 		return FALSE
@@ -263,7 +276,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 			if(!target.Move(next, get_dir(current, next)) || get_turf(target) != next)
 				break
 		else
-			if(next.is_blocked_turf(source_atom = target))
+			if(next.is_blocked_turf(source_atom = target) || !current.Adjacent(next))
 				break
 			target.forceMove(next)
 	heretic_hammer_sound(target, "catch", 60, TRUE)
@@ -315,15 +328,20 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	return_list[HERETIC_BLOCK_ABSORBED] = TRUE
 	shield.blocked++
 	cool_at = world.time + HERETIC_HAMMER_COOL_TIME
-	gain_combat_resource(HERETIC_HAMMER_BULWARK_HEAT)
+	var/obj/item/projectile/shot = object
+	var/mob/shooter = ismob(shot.firer) ? shot.firer : null
+	var/friendly = shooter && (IS_HERETIC(shooter) || IS_HERETIC_MONSTER(shooter))
+	if((shot.damage > 0 || shot.stamina > 0) && !friendly && shield.heat_given < HERETIC_HAMMER_BULWARK_HEAT_LIMIT)
+		shield.heat_given += HERETIC_HAMMER_BULWARK_HEAT
+		gain_combat_resource(HERETIC_HAMMER_BULWARK_HEAT)
 	heretic_hammer_sound(source, "brand_strike", 50, TRUE)
 	new /obj/effect/temp_visual/heretic_hammer/wall_impact(get_turf(source))
 	if(shield.blocked == 1)
 		source.visible_message(span_danger("[object] гаснет о боёк поднятого молота!"), span_notice("Заслон держит: снаряд погас, Накал растёт."))
 	return TRUE
 
-/// Удар Молотом опускает заслон.
-/obj/item/melee/sickly_blade/hammer/proc/drop_bulwark(mob/living/user)
+/// Удар Молотом и любой приём Молота опускают заслон.
+/proc/heretic_hammer_drop_bulwark(mob/living/user)
 	var/datum/status_effect/heretic_hammer_bulwark/shield = user?.has_status_effect(/datum/status_effect/heretic_hammer_bulwark)
 	shield?.lower("Вы опускаете заслон для удара.")
 
@@ -337,6 +355,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	examine_text = span_warning("SUBJECTPRONOUN держит молот перед собой щитом: пули спереди гаснут о боёк, заходите сбоку или сзади.")
 	var/datum/weakref/hammer_ref
 	var/blocked = 0
+	var/heat_given = 0
 
 /datum/status_effect/heretic_hammer_bulwark/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_hammer/hammer)
 	hammer_ref = WEAKREF(hammer)
@@ -348,7 +367,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		return FALSE
 	owner.add_filter("heretic_hammer_bulwark", 2, list("type" = "outline", "color" = "#e8742a", "size" = 1))
 	heretic_hammer_sound(owner, "wield", 60, TRUE)
-	owner.visible_message(span_warning("[owner] поднимает молот перед собой, как щит!"), span_notice("Кованый заслон поднят на [HERETIC_HAMMER_BULWARK_TIME / (1 SECONDS)] секунды: снаряды спереди гаснут, удар Молотом опустит заслон."))
+	owner.visible_message(span_warning("[owner] поднимает молот перед собой, как щит!"), span_notice("Кованый заслон поднят на [HERETIC_HAMMER_BULWARK_TIME / (1 SECONDS)] секунды: снаряды спереди гаснут, удар или приём Молота опустит заслон."))
 	return TRUE
 
 /datum/status_effect/heretic_hammer_bulwark/proc/lower(reason)
@@ -365,7 +384,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /atom/movable/screen/alert/status_effect/heretic_hammer_bulwark
 	name = "Кованый заслон"
-	desc = "Молот поднят щитом: снаряды спереди гаснут и дают Накал. Удар Молотом или опущенный Молот снимают заслон."
+	desc = "Молот поднят щитом: снаряды спереди гаснут, выстрелы врагов дают Накал, до 3 за заслон. Удар Молотом, любой приём Молота или опущенный Молот снимают заслон."
 	icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	icon_state = "hammer_bulwark"
 
@@ -408,7 +427,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/forge
 	name = "Выбрать кузню"
-	desc = "Выберите одну из трёх кузен Молота. Выбор один: сменить кузню можно только сбросом пути. Горн: Сокрушающий удар, Сотрясение по соседним клеткам и Раскол поджигают задетых, огонь ранит вас вдвое слабее, пока вы горите или стоите у огня, Накал растёт на единицу раз в 3 секунды, а «Раздуть горн» за 2 Накала поджигает соседей. Клещи: за 3 Накала цепь подтягивает цель в 5 клетках к вам и на секунду держит, мех - на 2 клетки. Наковальня: пока Молот в двух руках, снаряды ранят на 20% слабее, а «Кованый заслон» за 3 Накала на 3 секунды гасит снаряды спереди."
+	desc = "Выберите одну из трёх кузен Молота. Выбор один: сменить кузню можно только сбросом пути. Горн: Сокрушающий удар, Сотрясение по соседним клеткам и Раскол поджигают задетых, огонь ранит вас вдвое слабее, пока вы горите или стоите у огня, Накал растёт на единицу раз в 3 секунды до половины запаса, а «Раздуть горн» за 2 Накала поджигает соседей. Клещи: за 3 Накала цепь подтягивает цель в 5 клетках к вам и на секунду держит, мех - на 2 клетки. Наковальня: пока Молот в двух руках, пули и лучи ранят ещё на 20% слабее (со стойкой 36%), урон выносливости - нет, а «Кованый заслон» за 3 Накала на 3 секунды гасит снаряды спереди."
 	summary = "Один раз и до сброса пути: Горн поджигает, Клещи подтягивают стрелка, Наковальня гасит пули."
 	charge_max = 1 SECONDS
 	usable_while_grabbed = TRUE
@@ -428,7 +447,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/bellows
 	name = "Раздуть горн"
-	desc = "Приём Горна. За 2 Накала вокруг вас вспыхивают искры горна: враги на соседних клетках получают 8 ожогов и загораются, если их не прикрыла стена или закрытая дверь. Молот в руках не нужен. Пока вы горите или стоите у огня, Накал растёт на единицу раз в 3 секунды, а вода и пена по-прежнему гасят его в ноль. Перезарядка 20 секунд."
+	desc = "Приём Горна. За 2 Накала вокруг вас вспыхивают искры горна: враги на соседних клетках получают 8 ожогов и загораются, если их не прикрыла стена или закрытая дверь. Молот в руках не нужен. Пока вы горите или рядом пламя, горящий живой или горячая наковальня вознесения, Накал растёт на единицу раз в 3 секунды, но сам не выше половины запаса, а вода и пена по-прежнему гасят его в ноль. Перезарядка 20 секунд."
 	summary = "За 2 Накала искры вокруг: соседи загораются и получают 8 ожогов."
 	charge_max = HERETIC_HAMMER_BELLOWS_COOLDOWN
 	action_icon_state = "hammer_bellows"
@@ -447,7 +466,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/bulwark
 	name = "Кованый заслон"
-	desc = "Приём Наковальни, только Молотом в двух руках. За 3 Накала на 3 секунды Молот поднят щитом: пули, лучи и прочие снаряды, летящие спереди, гаснут без урона, и каждый погашенный даёт единицу Накала. Сбоку и сзади заслон не держит. Бить в заслоне нельзя: удар Молотом или опущенный Молот снимают его. Пассивно, пока Молот в двух руках, пули и лучи ранят вас на 20% слабее. Перезарядка 25 секунд."
+	desc = "Приём Наковальни, только Молотом в двух руках. За 3 Накала на 3 секунды Молот поднят щитом: пули, лучи и прочие снаряды, летящие спереди, гаснут: урон и оглушение не проходят. Каждый погашенный выстрел врага даёт единицу Накала, но не больше 3 за заслон; пустые снаряды и выстрелы своих Накала не дают. Сбоку и сзади заслон не держит. Бить в заслоне нельзя: удар Молотом, любой приём Молота или опущенный Молот снимают его. Пассивно, пока Молот в двух руках, пули и лучи ранят вас ещё на 20% слабее (со стойкой 36%), урон выносливости - нет. Перезарядка 25 секунд."
 	summary = "За 3 Накала Молот щитом на 3 секунды: снаряды спереди гаснут и дают Накал."
 	charge_max = HERETIC_HAMMER_BULWARK_COOLDOWN
 	action_icon_state = "hammer_bulwark"
@@ -468,7 +487,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs
 	name = "Клещи"
-	desc = "Приём Клещей, нужен Молот изнанки в руке, можно одной. За 3 Накала укажите живую цель или мех на виду не дальше 5 клеток: цепь с рукояти летит 0,4 секунды, затем подтягивает человека на клетку перед вами и на секунду не даёт ему сойти с места. Мех цепь тянет на 2 клетки, пилот остаётся внутри. Стены, столы и другие люди на пути останавливают рывок. Защита от магии рвёт цепь, своих Клещи не тянут. Перезарядка 15 секунд."
+	desc = "Приём Клещей, нужен Молот изнанки в руке, можно одной. За 3 Накала укажите живую цель или мех на виду не дальше 5 клеток: цепь с рукояти летит 0,4 секунды, затем подтягивает человека на клетку перед вами и на секунду не даёт ему сойти с места. Мех цепь тянет на 2 клетки, пилот остаётся внутри. Стены, окна, столы и другие люди на пути останавливают рывок. Пристёгнутых, вбитых в пол, слишком крупных и неразрушимые мехи цепь не берёт, своих Клещи не тянут. Защита от магии рвёт цепь, и выпавший из рук Молот тоже. Перезарядка 15 секунд."
 	summary = "За 3 Накала цепь подтягивает цель в 5 клетках к вам и держит секунду; мех - на 2 клетки."
 	charge_max = HERETIC_HAMMER_TONGS_COOLDOWN
 	range = HERETIC_HAMMER_TONGS_RANGE
