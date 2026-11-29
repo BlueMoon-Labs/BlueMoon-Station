@@ -340,7 +340,7 @@
 	selectable_items = list(
 		/obj/item/pizzabox/infinite,
 		/obj/item/gun/medbeam,
-		/obj/item/grenade/plastic/c4,
+		/obj/item/grenade/c4,
 	)
 
 /obj/item/disk/bitrunning/item/tier2
@@ -401,6 +401,7 @@
 		/obj/item/crusher_trophy/watcher_wing,
 		/obj/item/crusher_trophy/blaster_tubes/magma_wing,
 		/obj/item/crusher_trophy/legion_skull,
+		/obj/item/crusher_trophy/wolf_ear,
 	)
 
 /obj/item/disk/bitrunning/item/pkc_mods/premium
@@ -412,6 +413,7 @@
 		/obj/item/crusher_trophy/tail_spike,
 		/obj/item/crusher_trophy/demon_claws,
 		/obj/item/crusher_trophy/vortex_talisman,
+		/obj/item/crusher_trophy/ice_demon_cube,
 	)
 
 /obj/item/disk/bitrunning/item/mini_uzi
@@ -1039,6 +1041,22 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	for(var/i in 1 to 6)
 		new /obj/item/reagent_containers/food/drinks/soda_cans/cola(src)
 
+/obj/item/storage/cans/sixenergydrink
+	name = "six-pack of energy drinks"
+	desc = "Вмещает шесть банок энергетика. Для тех, кто ещё не понял, что сон — это тоже часть игры."
+
+/obj/item/storage/cans/sixenergydrink/PopulateContents()
+	for(var/i in 1 to 6)
+		new /obj/item/reagent_containers/food/drinks/soda_cans/pwr_game(src)
+
+/obj/item/storage/cans/sixgamerdrink
+	name = "six-pack of gamer fuel"
+	desc = "Вмещает шесть банок газировки. Комплект настоящего киберспортсмена."
+
+/obj/item/storage/cans/sixgamerdrink/PopulateContents()
+	for(var/i in 1 to 6)
+		new /obj/item/reagent_containers/food/drinks/soda_cans/grey_bull(src)
+
 /obj/item/reagent_containers/food/drinks/soda_cans/beer
 	name = "space beer"
 	desc = "Пиво в банке. В космосе."
@@ -1401,7 +1419,12 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	granted_items = list(
 		/obj/item/clothing/suit/bio_suit/plaguedoctorsuit,
+		/obj/item/clothing/head/bio_hood/general,
 		/obj/item/clothing/mask/gas/plaguedoctor,
+		/obj/item/storage/box/alchemist_basic_chems,
+		/obj/item/storage/box/alchemist_basic_chems,
+		/obj/item/storage/box/alchemist_random_chems,
+		/obj/item/storage/box/alchemist_chemistry_kit,
 	)
 
 /obj/item/reagent_containers/glass/bottle/alchemist_basic
@@ -1480,26 +1503,47 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	var/our_amount = rand(20, 50)
 	reagents.add_reagent(our_reagent, our_amount)
 
+/obj/item/storage/box/alchemist_basic_chems
+	name = "alchemist's basic chemicals"
+	desc = "Коробка с простыми реагентами для начинающего алхимика."
+
+/obj/item/storage/box/alchemist_basic_chems/PopulateContents()
+	for(var/i in 1 to 4)
+		new /obj/item/reagent_containers/glass/bottle/alchemist_basic(src)
+
+/obj/item/storage/box/alchemist_random_chems
+	name = "alchemist's strange chemicals"
+	desc = "Коробка с флаконами, содержимое которых лучше не нюхать."
+
+/obj/item/storage/box/alchemist_random_chems/PopulateContents()
+	for(var/i in 1 to 3)
+		new /obj/item/reagent_containers/glass/bottle/alchemist_random(src)
+
+/obj/item/storage/box/alchemist_chemistry_kit
+	name = "alchemist's chemistry kit"
+	desc = "Набор посуды для смешивания всего, что плохо лежит."
+
+/obj/item/storage/box/alchemist_chemistry_kit/PopulateContents()
+	new /obj/item/reagent_containers/glass/beaker(src)
+	new /obj/item/reagent_containers/glass/beaker/large(src)
+	new /obj/item/reagent_containers/dropper(src)
+	new /obj/item/reagent_containers/syringe(src)
+
 /datum/bitrunning_gimmick/rogue
 	name = "Rogue"
 
 	granted_items = list(
 		/obj/item/clothing/under/color/black,
 		/obj/item/clothing/shoes/sneakers/black/rogue,
-		/obj/item/clothing/mask/facescarf/rogue,
-		/obj/item/clothing/glasses/eyepatch/rogue,
+		/obj/item/clothing/mask/bandana/black,
+		/obj/item/clothing/glasses/cover/eyepatch,
 		/obj/item/bedsheet/black/rogue_cape,
+		/obj/item/storage/belt/fannypack/black,
+		/obj/item/kitchen/knife/combat/survival,
 	)
 
 /obj/item/clothing/shoes/sneakers/black/rogue
 	name = "sneaker of SNEAKING"
-
-/obj/item/clothing/mask/facescarf/rogue
-	name = "cloth of DOOM"
-	icon_state = "/obj/item/clothing/mask/facescarf/rogue"
-
-/obj/item/clothing/glasses/eyepatch/rogue
-	name = "eyepatch of SEALING"
 
 /obj/item/bedsheet/black/rogue_cape
 	name = "cape of DARKNESS"
@@ -1511,8 +1555,22 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		/obj/item/clothing/under/costume/singer/yellow,
 		/obj/item/clothing/shoes/singery,
 		/obj/item/rod_of_asclepius,
+		/obj/item/storage/firstaid/surgery,
+		/obj/item/roller,
+		/obj/item/reagent_containers/food/snacks/cannedpeaches,
 		/obj/item/reagent_containers/dropper,
 	)
+
+/obj/item/storage/firstaid/surgery
+	name = "surgery kit"
+	desc = "Набор для тех, кто предпочитает лечить не молитвой, а скальпелем."
+
+/obj/item/storage/firstaid/surgery/PopulateContents()
+	new /obj/item/scalpel(src)
+	new /obj/item/cautery(src)
+	new /obj/item/hemostat(src)
+	new /obj/item/retractor(src)
+	new /obj/item/surgical_drapes(src)
 
 /datum/bitrunning_gimmick/wizard
 	name = "Wizard"
@@ -1520,6 +1578,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/head/wizard/fake,
 		/obj/item/clothing/suit/wizrobe/fake,
+		/obj/item/clothing/glasses/cover/eyepatch,
 		/obj/item/staff,
 		/obj/item/toy/eightball,
 		/obj/item/storage/fancy/cigarettes/cigpack_cannabis,
@@ -1568,13 +1627,31 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	name = "Boxer"
 
 	granted_items = list(
-		/obj/item/clothing/gloves/boxing,
+		/obj/item/clothing/gloves/boxing/modern,
 		/obj/item/clothing/under/shorts/red,
+		/obj/item/reagent_containers/food/condiment/protein,
+		/obj/item/reagent_containers/food/drinks/drinkingglass/filled/protein_blend,
 	)
+
+/obj/item/reagent_containers/food/condiment/protein
+	name = "protein powder"
+	desc = "Порошок для тех, кто качает не только навыки."
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 30)
+
+/obj/item/reagent_containers/food/condiment/protein/on_reagent_change(changetype)
+	. = ..()
+	name = "protein powder"
+	desc = "Порошок для тех, кто качает не только навыки."
+	icon_state = "emptycondiment"
 
 /obj/item/reagent_containers/food/drinks/drinkingglass/filled/protein_blend
 	name = "Protein Blend"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 50)
+
+/obj/item/reagent_containers/food/drinks/drinkingglass/filled/protein_blend/on_reagent_change(changetype)
+	. = ..()
+	name = "Protein Blend"
+	desc = "Стакан протеинового коктейля. Пахнет решимостью и немного бананом."
 
 /datum/bitrunning_gimmick/skater
 	name = "Skater"
@@ -1582,8 +1659,10 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/shoes/wheelys,
 		/obj/item/melee/skateboard,
+		/obj/item/clothing/under/misc/poly_shirt,
 		/obj/item/clothing/head/soft/black,
 		/obj/item/clothing/shoes/sneakers/black,
+		/obj/item/storage/cans/sixenergydrink,
 	)
 
 /datum/bitrunning_gimmick/archer
@@ -1595,6 +1674,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		/obj/item/clothing/shoes/sandal,
 		/obj/item/gun/ballistic/bow,
 		/obj/item/storage/belt/quiver/full,
+		/obj/item/ammo_casing/caseless/arrow/ash,
 	)
 
 /obj/item/storage/belt/quiver/full/PopulateContents()
@@ -1607,10 +1687,15 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	granted_items = list(
 		/obj/item/clothing/under/misc/overalls,
+		/obj/item/clothing/suit/jacket/miljacket,
 		/obj/item/clothing/head/fishing_hat,
 		/obj/item/fishing_rod,
 		/obj/item/bait_can/worm,
 		/obj/item/clothing/shoes/jackboots,
+		/obj/item/storage/toolbox/mechanical,
+		/obj/item/grenade/iedcasing,
+		/obj/item/stock_parts/cell/lead,
+		/obj/item/reagent_containers/food/drinks/beer/light,
 	)
 
 /datum/bitrunning_gimmick/gamer
@@ -1622,6 +1707,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		/obj/item/clothing/gloves/color/black,
 		/obj/item/clothing/glasses/sunglasses,
 		/obj/item/modular_computer/laptop/preset/gamer,
+		/obj/item/storage/cans/sixgamerdrink,
 	)
 
 /obj/item/modular_computer/laptop/preset/gamer
