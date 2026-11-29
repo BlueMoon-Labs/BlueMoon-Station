@@ -331,13 +331,16 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	var/obj/item/projectile/shot = object
 	var/mob/shooter = ismob(shot.firer) ? shot.firer : null
 	var/friendly = shooter && (IS_HERETIC(shooter) || IS_HERETIC_MONSTER(shooter))
+	var/heat_before = combat_resource
 	if((shot.damage > 0 || shot.stamina > 0) && !friendly && shield.heat_given < HERETIC_HAMMER_BULWARK_HEAT_LIMIT)
 		shield.heat_given += HERETIC_HAMMER_BULWARK_HEAT
 		gain_combat_resource(HERETIC_HAMMER_BULWARK_HEAT)
 	heretic_hammer_sound(source, "brand_strike", 50, TRUE)
 	new /obj/effect/temp_visual/heretic_hammer/wall_impact(get_turf(source))
 	if(shield.blocked == 1)
-		source.visible_message(span_danger("[object] гаснет о боёк поднятого молота!"), span_notice("Заслон держит: снаряд погас, Накал растёт."))
+		var/self_text = combat_resource > heat_before ? "Заслон держит: снаряд погас, Накал растёт." : "Заслон держит: снаряд погас."
+		source.visible_message(span_danger("[object] гаснет о боёк поднятого молота!"), ignored_mobs = source)
+		to_chat(source, span_notice(self_text))
 	return TRUE
 
 /// Удар Молотом и любой приём Молота опускают заслон.

@@ -140,15 +140,22 @@ GLOBAL_LIST_INIT(heretic_plague_cure_pool, list(
 	RegisterSignal(affected_mob, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_host_overlays), override = TRUE)
 	RegisterSignal(affected_mob, COMSIG_PARENT_EXAMINE, PROC_REF(on_host_examine), override = TRUE)
 	RegisterSignal(affected_mob, COMSIG_LIVING_DEATH, PROC_REF(on_host_death), override = TRUE)
+	RegisterSignal(affected_mob, COMSIG_LIVING_REVIVE, PROC_REF(on_host_revived), override = TRUE)
 
 /datum/disease/heretic_plague/proc/on_host_death(mob/living/source, gibbed)
 	SIGNAL_HANDLER
-	if(!gibbed)
-		owner_knowledge()?.on_host_died(source, src)
+	if(gibbed)
+		return
+	source.update_icon()
+	owner_knowledge()?.on_host_died(source, src)
+
+/datum/disease/heretic_plague/proc/on_host_revived(mob/living/source)
+	SIGNAL_HANDLER
+	source.update_icon()
 
 /datum/disease/heretic_plague/remove_disease()
 	var/mob/living/host = affected_mob
-	UnregisterSignal(host, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE, COMSIG_LIVING_DEATH))
+	UnregisterSignal(host, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE, COMSIG_LIVING_DEATH, COMSIG_LIVING_REVIVE))
 	. = ..()
 	if(!QDELETED(host))
 		heretic_plague_update_slowdown(host)
@@ -416,13 +423,20 @@ GLOBAL_LIST_INIT(heretic_plague_cure_pool, list(
 	if(stage < 3)
 		return
 	overlays += visuals[stage >= 5 ? "bubo_2" : "bubo_1"]
+	// Мух над трупом показывает рассадник, когда тело вздуется.
+	if(affected_mob.stat == DEAD)
+		return
 	overlays += visuals["host_flies"]
 	if(stage >= 5)
 		overlays += visuals["host_haze"]
 
 /datum/disease/heretic_plague/proc/on_host_examine(atom/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
+	var/dead = affected_mob.stat == DEAD
+	var/text
 	if(stage >= 5)
-		examine_list += span_warning("Кожа в тёмных пятнах, над телом вьются мухи, тянет гнилью.")
+		text = dead ? "Кожа в тёмных пятнах, тянет гнилью." : "Кожа в тёмных пятнах, над телом вьются мухи, тянет гнилью."
 	else if(stage >= 3)
-		examine_list += span_warning("На шее и под мышками набухли чёрные вздутия, рядом кружит муха.")
+		text = dead ? "На шее и под мышками набухли чёрные вздутия." : "На шее и под мышками набухли чёрные вздутия, рядом кружит муха."
+	if(text)
+		examine_list += span_warning(text)

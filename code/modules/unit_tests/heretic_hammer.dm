@@ -1564,6 +1564,14 @@
 	sleep(HERETIC_HAMMER_TONGS_DELAY + 0.6 SECONDS)
 	TEST_ASSERT_EQUAL(get_turf(mech), mech_now, "Окно на краю клетки меха держит рывок цепи.")
 
+/// Всё, что ушло в чат mob с начала захвата; захват закрывается.
+/proc/hammer_test_chat_of(mob/target)
+	. = ""
+	for(var/list/entry as anything in GLOB.unit_test_chat_capture)
+		if(entry[1] == target)
+			. += entry[2]
+	GLOB.unit_test_chat_capture = null
+
 /// Наковальня: в двух руках пуля слабее ещё на 20%; Кованый заслон за 3 Накала гасит снаряды спереди и даёт за них Накал, сбоку и сзади не держит, удар Молотом и опущенный Молот снимают его.
 /datum/unit_test/heretic_hammer_forge_bulwark/Run()
 	var/datum/eldritch_knowledge/base_hammer/hammer_k = hammer_test_forge(HERETIC_HAMMER_FORGE_BULWARK)
@@ -1590,7 +1598,10 @@
 	user.adjustBruteLoss(-user.getBruteLoss())
 	var/obj/item/projectile/front = blade_test_shot(crew, user, /obj/item/projectile)
 	front.damage = 10
+	GLOB.unit_test_chat_capture = list()
 	user.bullet_act(front, BODY_ZONE_CHEST)
+	var/block_text = hammer_test_chat_of(user)
+	TEST_ASSERT(findtext(block_text, "Накал растёт"), "Первый погашенный снаряд говорит о Накале: [block_text]")
 	TEST_ASSERT_EQUAL(user.getBruteLoss(), 0, "Снаряд спереди гаснет о заслон.")
 	TEST_ASSERT_EQUAL(hammer_k.combat_resource, HERETIC_HAMMER_BULWARK_HEAT, "Погашенный снаряд даёт Накал.")
 	var/obj/item/projectile/blank = blade_test_shot(crew, user, /obj/item/projectile)
@@ -1626,6 +1637,13 @@
 	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark), "Удар Молотом опускает заслон.")
 	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST
 	TEST_ASSERT(hammer_k.bulwark(user), "Заслон снова: [hammer_k.hammer_failure]")
+	var/obj/item/projectile/quiet = blade_test_shot(crew, user, /obj/item/projectile)
+	quiet.damage = 0
+	quiet.stamina = 0
+	GLOB.unit_test_chat_capture = list()
+	user.bullet_act(quiet, BODY_ZONE_CHEST)
+	block_text = hammer_test_chat_of(user)
+	TEST_ASSERT(findtext(block_text, "снаряд погас") && !findtext(block_text, "Накал"), "Пустой снаряд гаснет без обещания Накала: [block_text]")
 	hammer.attack_self(user)
 	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_hammer_bulwark), "Опущенный Молот снимает заслон.")
 	hammer_k.combat_resource = HERETIC_HAMMER_BULWARK_COST

@@ -815,7 +815,7 @@
 	TEST_ASSERT(key.door_passage(user, entry, exit), "После перезарядки переход снова открыт.")
 	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Прямой вызов тоже выводит к выбранному порогу.")
 
-/// Агрессивный захват выбивает ключ из рук и глушит путь Замка, но кнопка знания Ключницы за секунду на месте уводит к другому порогу, рвёт хватку и уносит ключ с пола; ключ из кармана тоже годится, ключ в стороне - нет.
+/// Агрессивный захват выбивает ключ из рук и глушит путь Замка, но кнопка знания Ключницы за секунду на месте уводит к другому порогу, рвёт хватку и уносит ключ с пола; ключ из кармана и рюкзака тоже годится, ключ в стороне - нет.
 /datum/unit_test/heretic_lock_door_passage_grabbed/Run()
 	var/list/fixture = allocate_lock_door_passage()
 	var/datum/antagonist/heretic/heretic = fixture["heretic"]
@@ -878,6 +878,20 @@
 	user.transferItemToLoc(key, get_step(origin, SOUTH), TRUE)
 	TEST_ASSERT(!key.door_passage(user, entry, exit, TRUE), "Ключ в стороне от еретика не ведёт.")
 	TEST_ASSERT(findtext(key.passage_failure, "при вас"), "Отказ говорит, где должен быть ключ: [key.passage_failure]")
+	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
+	TEST_ASSERT(user.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK), "Рюкзак надет.")
+	TEST_ASSERT(SEND_SIGNAL(bag, COMSIG_TRY_STORAGE_INSERT, key, null, TRUE, TRUE), "Ключ убран в рюкзак.")
+	COOLDOWN_RESET(key, passage_cooldown)
+	knowledge.combat_resource = knowledge.combat_resource_max
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.grab_state == GRAB_AGGRESSIVE && key.loc == bag, "Ключ в рюкзаке хватка не выбивает.")
+	button.Trigger()
+	budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом в рюкзаке")
+	while(get_turf(user) != get_turf(exit))
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Ключ в рюкзаке тоже ведёт из хватки: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(key.loc, bag, "Ключ из рюкзака не перекладывается в руку.")
 	var/datum/eldritch_knowledge/lock_key/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/lock_key)
 	recipe.on_body_lose(user)
 	TEST_ASSERT(!(button in user.actions), "С телом уходит и кнопка.")

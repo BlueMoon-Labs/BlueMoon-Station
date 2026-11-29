@@ -1450,7 +1450,7 @@
 /obj/item/heretic_path_relic/lock_key/examine(mob/user)
 	. = ..()
 	. += span_notice("<b>Переход между порогами:</b> помеченные Хваткой шлюзы - ваши пороги. Встаньте вплотную к одному, включите намерение вреда и нажмите на него ключом, затем выберите другой порог на этом уровне не дальше [HERETIC_LOCK_DOOR_PASSAGE_RANGE] клеток. Секунду стойте на месте: вы выйдете в проёме выбранного шлюза. Переход стоит 1 ключ из запаса пути, перезарядка 15 секунд.")
-	. += span_notice("<b>Из чужой хватки:</b> кнопка «Шагнуть в порог» начинает тот же переход от вашего порога вплотную, даже когда вас крепко держат и ключ выпал из рук. Ключ годится в руке, на поясе, в кармане или на полу под вами и уходит с вами. Выберите выход, затем секунду стойте на месте: сдвиг срывает переход.")
+	. += span_notice("<b>Из чужой хватки:</b> кнопка «Шагнуть в порог» начинает тот же переход от вашего порога вплотную, даже когда вас крепко держат и ключ выпал из рук. Ключ годится в руке, в кармане, в сумке или на полу под вами и уходит с вами. Выберите выход, затем секунду стойте на месте: сдвиг срывает переход.")
 	. += span_notice("<b>Получить ключ при пустом запасе:</b> активируйте предмет в руке (по умолчанию Z) и подождите 2 секунды. Цена — 8 ушибов, перезарядка 30 секунд.")
 	if(user.mind == creator?.resolve() && !COOLDOWN_FINISHED(src, passage_cooldown))
 		. += span_notice("До следующего перехода: [CEILING(COOLDOWN_TIMELEFT(src, passage_cooldown) / (1 SECONDS), 1)] с.")
@@ -1462,9 +1462,14 @@
 	if(proximity_flag && user.a_intent == INTENT_HARM && istype(target, /obj/machinery/door/airlock))
 		door_passage(user, target)
 
-/// Кнопка перехода: ключ при еретике или на его клетке, ведь агрессивный захват выбивает вещи из рук.
+/// Кнопка перехода: ключ на теле еретика на любой глубине или на его клетке, ведь агрессивный захват выбивает вещи из рук.
 /obj/item/heretic_path_relic/lock_key/proc/carried_by(mob/living/user)
-	return loc == user || (isturf(loc) && loc == user.loc)
+	if(isturf(loc))
+		return loc == user.loc
+	for(var/atom/holder = loc; holder && !isturf(holder); holder = holder.loc)
+		if(holder == user)
+			return TRUE
+	return FALSE
 
 /// Свой порог под ногами или вплотную, ближайший первым.
 /obj/item/heretic_path_relic/lock_key/proc/nearest_threshold(mob/living/user)
@@ -1478,7 +1483,7 @@
 
 /datum/action/heretic_lock_passage
 	name = "Шагнуть в порог"
-	desc = "Переход ключом от вашего порога вплотную, даже в крепкой чужой хватке и с выбитым из рук ключом: он годится в руке, на поясе, в кармане или на полу под вами. Выберите выход, затем секунду стойте на месте; цена и перезарядка как у перехода ключом."
+	desc = "Переход ключом от вашего порога вплотную, даже в крепкой чужой хватке и с выбитым из рук ключом: он годится в руке, в кармане, в сумке или на полу под вами. Выберите выход, затем секунду стойте на месте; цена и перезарядка как у перехода ключом."
 	icon_icon = 'modular_bluemoon/icons/obj/heretic_relics.dmi'
 	button_icon_state = "lock_key"
 	background_icon_state = "bg_ecult"
@@ -1505,7 +1510,7 @@
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
 	if(from_button && !carried_by(user))
-		return "Ключ должен быть при вас: в руке, на поясе, в кармане или на полу под вами."
+		return "Ключ должен быть при вас: в руке, в кармане, в сумке или на полу под вами."
 	if(!authorized(user, ignore_grab = TRUE, require_held = !from_button) || !knowledge?.valid_user(user, ignore_grab = TRUE) || heretic.role_removed || heretic.selected_path != PATH_LOCK)
 		return "[from_button ? "Стойте на полу" : "Держите ритуальный ключ в руке и стойте на полу"]: переход открыт только владельцу ключа на пути Замка."
 	if(user.buckled || user.anchored || HAS_TRAIT(user, TRAIT_NO_TELEPORT))

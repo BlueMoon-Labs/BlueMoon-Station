@@ -518,6 +518,48 @@
 		if(findtext(line, "тела умершего"))
 			. += line
 
+/// Сколько оверлеев state телу дал последний update_icon.
+/proc/plague_test_shown(atom/body, state)
+	. = 0
+	var/list/shown = islist(body.managed_overlays) ? body.managed_overlays : list(body.managed_overlays)
+	for(var/mutable_appearance/overlay as anything in shown)
+		if(overlay?.icon_state == state)
+			.++
+
+/// Над трупом носителя мухи только у вздутого рассадника, а пол под трупом гасит рассадник и после перестройки клетки.
+/datum/unit_test/heretic_plague_corpse_flies_floor/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/plague_flesh))
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/mob/living/carbon/human/body = heretic_lead_test_crew(heretic_lead_test_spot(3, 3))
+	plague.infect_host(body, 3)
+	body.update_icon()
+	TEST_ASSERT_EQUAL(plague_test_shown(body, "host_flies"), 1, "Над живым носителем стадии 3 кружит муха.")
+	body.death()
+	TEST_ASSERT_EQUAL(plague_test_shown(body, "host_flies"), 0, "Свежий труп носителя без мух болезни.")
+	TEST_ASSERT_EQUAL(plague_test_shown(body, "bubo_1"), 1, "Бубоны на трупе остаются.")
+	var/list/seen = list()
+	SEND_SIGNAL(body, COMSIG_PARENT_EXAMINE, body, seen)
+	var/seen_text = jointext(seen, " ")
+	TEST_ASSERT(findtext(seen_text, "вздутия") && !findtext(seen_text, "мух"), "Осмотр свежего трупа не говорит о мухах: [seen_text]")
+	var/list/corpses = plague_test_corpses(body)
+	TEST_ASSERT_EQUAL(length(corpses), 1, "Труп носителя - будущий рассадник.")
+	var/datum/component/heretic_plague_corpse/corpse = corpses[1]
+	deltimer(corpse.pulse_timer)
+	corpse.bloat()
+	TEST_ASSERT_EQUAL(plague_test_shown(body, "host_flies"), 1, "Над вздутым трупом мухи рассадника, одни.")
+	var/turf/floor = get_turf(body)
+	var/floor_type = floor.type
+	floor = floor.ChangeTurf(floor_type == /turf/open/floor/plating ? /turf/open/floor/plasteel : /turf/open/floor/plating)
+	var/list/budget = new_wait_budget(1 SECONDS, "подписка рассадника на новый пол")
+	while(!QDELETED(corpse))
+		SEND_SIGNAL(floor, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+		if(QDELETED(corpse) || !wait_budget_tick(budget))
+			break
+	TEST_ASSERT(QDELETED(corpse), "Мытьё перестроенного пола под трупом гасит рассадник.")
+	TEST_ASSERT_EQUAL(plague_test_shown(body, "host_flies"), 0, "Погашенный рассадник уносит мух.")
+	floor.ChangeTurf(floor_type)
+
 /// У каждого штамма свой рассадник, мешок не выдаёт запертый труп за разносчика, мухи видны без осмотра, медбей узнаёт отсек, мыло, швабра, душ, нулевой жезл и библия гасят рассадник.
 /datum/unit_test/heretic_plague_corpse_care/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)

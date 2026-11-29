@@ -492,7 +492,7 @@
 /datum/component/heretic_plague_corpse/UnregisterFromParent()
 	UnregisterSignal(parent, list(COMSIG_LIVING_REVIVE, COMSIG_LIVING_IGNITED, COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_COMPONENT_CLEAN_ACT, COMSIG_PARENT_ATTACKBY, COMSIG_MOVABLE_MOVED, COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_EXAMINE))
 	if(watched_floor)
-		UnregisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT)
+		UnregisterSignal(watched_floor, list(COMSIG_COMPONENT_CLEAN_ACT, COMSIG_TURF_CHANGE))
 		watched_floor = null
 	var/atom/body = parent
 	if(bloated && !QDELETED(body))
@@ -622,11 +622,17 @@
 /datum/component/heretic_plague_corpse/proc/watch_floor(datum/source)
 	SIGNAL_HANDLER
 	if(watched_floor)
-		UnregisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT)
+		UnregisterSignal(watched_floor, list(COMSIG_COMPONENT_CLEAN_ACT, COMSIG_TURF_CHANGE))
 	var/atom/movable/body = parent
 	watched_floor = isturf(body.loc) ? body.loc : null
 	if(watched_floor)
 		RegisterSignal(watched_floor, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_cleaned))
+		RegisterSignal(watched_floor, COMSIG_TURF_CHANGE, PROC_REF(on_floor_changed))
+
+/// ChangeTurf стирает подписки старого пола: подписываемся на новый, когда он встанет.
+/datum/component/heretic_plague_corpse/proc/on_floor_changed(turf/source)
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(watch_floor)), 0)
 
 /datum/component/heretic_plague_corpse/proc/on_overlays(atom/source, list/overlays)
 	SIGNAL_HANDLER
