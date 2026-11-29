@@ -9,7 +9,7 @@
 
 /datum/eldritch_knowledge/rust_regen
 	passive_values = list(1, 1.25, 1.5)
-	passive_desc = "Лечение Ржавой поступи 100 / 125 / 150%. Второй уровень на ржавчине останавливает кровотечение и раз в 10 секунд закрывает рану, третий заживляет органы и раз в 30 секунд отращивает конечность. Работает только на ржавом полу."
+	passive_desc = "Лечение Ржавой поступи 100 / 125 / 150%; второй уровень закрывает раны, третий заживляет органы и отращивает конечности. Только на ржавом полу."
 
 /datum/eldritch_knowledge/flesh_blade_upgrade
 	passive_values = list(2, 3, 4)
@@ -29,7 +29,7 @@
 
 /datum/eldritch_knowledge/cosmic_resonance
 	passive_values = list(70, 85, 100)
-	passive_desc = "Прочность звёзд составляет 70 / 85 / 100. Улучшение усиливает и существующие звёзды, сохраняя полученный ими урон."
+	passive_desc = "Прочность звёзд 70 / 85 / 100; улучшение крепит и уже горящие звёзды."
 
 /datum/eldritch_knowledge/proc/on_passive_upgrade(mob/living/user)
 	return
