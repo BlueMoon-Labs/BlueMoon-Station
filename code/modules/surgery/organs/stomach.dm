@@ -197,6 +197,9 @@
 
 /obj/item/organ/stomach/ipc/on_life(seconds, times_fired)
 	. = ..()
+	var/mob/living/carbon/human/H = owner
+	if(ishuman(H) && H.synth_battery?.self_recharge)
+		H.sync_synth_nutrition()
 	update_battery_state()
 	if(!.)
 		return

@@ -174,6 +174,7 @@
 // Nutrition levels for humans
 #define NUTRITION_LEVEL_FAT		 600
 #define NUTRITION_LEVEL_FULL	 550
+#define SYNTH_GQ_PER_NUTRITION	 154 // фиксированный расход синтетика: 1 nutrition = 154 GQ, независимо от ёмкости батареи
 #define NUTRITION_LEVEL_WELL_FED 450
 #define NUTRITION_LEVEL_FED		 350
 #define NUTRITION_LEVEL_HUNGRY	 250

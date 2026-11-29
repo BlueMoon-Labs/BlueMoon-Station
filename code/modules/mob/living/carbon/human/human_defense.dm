@@ -414,10 +414,12 @@
 		if(synth_radio)
 			synth_radio.start_jamming()
 			to_chat(src, span_danger("ВНИМАНИЕ: радиопомехи! Встроенная радиосистема искажает сигнал."))
-		adjust_nutrition(-NUTRITION_LEVEL_FULL * 0.4)
 		if(synth_battery)
 			synth_battery.use(synth_battery.charge * 0.4)
 			synth_battery.update_icon()
+			sync_synth_nutrition()
+		else
+			adjust_nutrition(-NUTRITION_LEVEL_FULL * 0.4)
 		refresh_synth_battery_state()
 		start_synth_emp_drain()
 		Stun(4 SECONDS, TRUE, TRUE)
@@ -448,10 +450,12 @@
 /mob/living/carbon/human/proc/synth_emp_drain_tick(percent, ticks_left)
 	if(QDELETED(src) || stat == DEAD || ticks_left <= 0)
 		return
-	adjust_nutrition(-NUTRITION_LEVEL_FULL * percent / 100)
 	if(synth_battery)
 		synth_battery.use(synth_battery.charge * percent / 100)
 		synth_battery.update_icon()
+		sync_synth_nutrition()
+	else
+		adjust_nutrition(-NUTRITION_LEVEL_FULL * percent / 100)
 	refresh_synth_battery_state()
 	addtimer(CALLBACK(src, PROC_REF(synth_emp_drain_tick), percent, ticks_left - 1), 1 SECONDS)
 

@@ -4,13 +4,14 @@
 	var/mob/living/carbon/human/H = C
 	if(!isrobotic(H) || H.synth_battery)
 		return
-	H.install_synth_battery(new /obj/item/stock_parts/cell/hyper(H), null, TRUE)
+	H.install_synth_battery(new /obj/item/stock_parts/cell/super(H), null, TRUE)
 
 /datum/species/proc/clear_synth_battery(mob/living/carbon/C)
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
 	QDEL_NULL(H.synth_battery)
+	H.set_nutrition(0)
 	H.battery_panel_open = FALSE
 
 /datum/species/proc/give_synth_radio(mob/living/carbon/C)

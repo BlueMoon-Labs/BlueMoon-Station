@@ -1772,6 +1772,30 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		span_notice("Вы извлекаете ключи шифрования из панели на голове [src]."),
 	)
 
+/// Энергия синтетика хранится в установленной ячейке, а nutrition лишь зеркало её процента.
+/mob/living/carbon/human/proc/sync_synth_nutrition()
+	if(synth_battery && !QDELETED(synth_battery))
+		nutrition = clamp(round(synth_battery.percent() / 100 * NUTRITION_LEVEL_FULL, 1), 0, NUTRITION_LEVEL_FULL)
+	else
+		nutrition = 0
+
+/mob/living/carbon/human/adjust_nutrition(change, max = INFINITY)
+	if(!isrobotic(src) || !synth_battery || QDELETED(synth_battery))
+		return ..()
+
+	var/old_level = get_nutrition_hud_level(nutrition)
+	var/cell_change = change * SYNTH_GQ_PER_NUTRITION
+	if(change > 0)
+		synth_battery.give(cell_change)
+	else if(change < 0)
+		synth_battery.use(-cell_change)
+	synth_battery.update_icon()
+	sync_synth_nutrition()
+	var/new_level = get_nutrition_hud_level(nutrition)
+	if(new_level != old_level)
+		update_hunger_and_thirst_hud(update_hunger = TRUE, nutrition_level = new_level)
+	return change
+
 /mob/living/carbon/human/proc/install_synth_battery(obj/item/stock_parts/cell/new_cell, mob/user, silent = FALSE)
 	if(!new_cell || QDELETED(new_cell))
 		return FALSE
@@ -1785,11 +1809,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	else
 		new_cell.forceMove(src)
 	synth_battery = new_cell
-
-	var/transfer = min(new_cell.charge, max(0, NUTRITION_LEVEL_FULL - nutrition))
-	if(transfer > 0)
-		new_cell.use(transfer)
-		adjust_nutrition(transfer)
+	sync_synth_nutrition()
 	new_cell.update_icon()
 	refresh_synth_battery_state()
 	if(!silent)
@@ -1810,7 +1830,6 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 			to_chat(user, span_warning("В панели [src] нет батареи."))
 		return FALSE
 
-	cell.give(nutrition)
 	set_nutrition(0)
 	synth_battery = null
 	cell.update_icon()
