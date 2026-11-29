@@ -237,6 +237,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	else if(language)
 		var/atom/movable/AM = speaker.GetSource()
 		var/datum/language/D = GLOB.language_datum_instances[language]
+		raw_message = D.scramble(raw_message)
 		if(AM)
 			return no_quote ? AM.quoteless_say_quote(raw_message, spans, message_mode) : AM.say_quote(raw_message, spans, message_mode)
 		else
