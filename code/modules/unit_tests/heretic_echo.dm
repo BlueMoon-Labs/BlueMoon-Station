@@ -1492,7 +1492,7 @@
 	TEST_ASSERT(lullaby.interrupted && world.time - sung_at < HERETIC_ECHO_LULLABY_DROWSE, "Колыбельная оборвана раньше конца дремоты: [world.time - sung_at] дс.")
 	TEST_ASSERT(!victim.IsSleeping(), "Унесённая цель не засыпает.")
 	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_ECHO]
-	TEST_ASSERT(findtext(path.combat_practice, "в шкафу"), "Полигон предупреждает, что шкаф не спасает унесённую мишень от срыва.")
+	TEST_ASSERT(findtext(path.combat_practice, "не дальше пяти клеток"), "Полигон предупреждает держать мишень в пяти клетках.")
 
 /// Дверь Эха: уснувшую от своей Колыбельной цель клик «Помощи» не будит, изнанка принимает её, хоть общая передышка захватов идёт, а 2 секунды растолкать будят; готовая цель - только у своего интеркома; выходы - свои интеркомы, снятые не в счёт.
 /datum/unit_test/heretic_echo_pocket_door/Run()
