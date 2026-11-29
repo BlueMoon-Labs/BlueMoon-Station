@@ -311,3 +311,41 @@
 	var/obj/effect/proc_holder/spell/self/heretic_dusk/quill_call/button = allocate(/obj/effect/proc_holder/spell/self/heretic_dusk/quill_call)
 	qdel(button)
 	TEST_ASSERT(QDELETED(button), "Кнопка «Позвать Перо» удаляется.")
+
+/// Отказ Луча из-за лампы ненадолго подсвечивает еретику ближайшую свою лампу у цели; подсветка гаснет по таймеру и вместе с лампой.
+/datum/unit_test/heretic_dusk_beam_lamp_hint/Run()
+	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk(1, 2)
+	var/mob/living/carbon/human/user = dusk.dusk_body
+	user.setDir(EAST)
+	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
+	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Без ламп Луч не бьёт.")
+	TEST_ASSERT_NULL(dusk.lamp_hint, "Без ламп подсвечивать нечего.")
+	var/obj/machinery/light/small/near = allocate(/obj/machinery/light/small, heretic_lead_test_spot(5, 2))
+	TEST_ASSERT(dusk.hex_lamp(user, near), "Лампа заговорена: [dusk.grasp_failure_reason]")
+	allocate(/obj/structure/window/fulltile, heretic_lead_test_spot(4, 2))
+	TEST_ASSERT(dusk.beam_block_reason(user, victim, FALSE), "Окно заслоняет лампу.")
+	TEST_ASSERT_NULL(dusk.lamp_hint, "Проверка без каста лампу не подсвечивает.")
+	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Луч сквозь окно не бьёт.")
+	var/atom/movable/screen/heretic_dusk_beacon/lamp/hint = dusk.lamp_hint
+	TEST_ASSERT(istype(hint) && hint.lamp == near, "Отказ подсвечивает заслонённую лампу.")
+	TEST_ASSERT_EQUAL(hint.screen_loc, "CENTER+[near.x - user.x],CENTER+[near.y - user.y]", "Подсветка стоит на клетке лампы.")
+	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(src, PROC_REF(lamp_hint_gone), dusk), 4 SECONDS, "подсветка лампы"), "Подсветка гаснет сама.")
+	TEST_ASSERT(QDELETED(hint), "Погасшая подсветка удалена.")
+	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Луч сквозь окно не бьёт.")
+	hint = dusk.lamp_hint
+	TEST_ASSERT_NOTNULL(hint, "Новый отказ подсвечивает лампу снова.")
+	qdel(near)
+	TEST_ASSERT(QDELETED(hint) && isnull(dusk.lamp_hint), "Подсветка уходит вместе с лампой.")
+	var/obj/machinery/light/small/empty = allocate(/obj/machinery/light/small, heretic_lead_test_spot(5, 1))
+	TEST_ASSERT(dusk.hex_lamp(user, empty), "Лампа заговорена: [dusk.grasp_failure_reason]")
+	empty.status = LIGHT_EMPTY
+	var/reason = dusk.beam_block_reason(user, victim, FALSE)
+	TEST_ASSERT(findtext(reason, "держится на плафоне"), "Отказ говорит, что хватит вкрутить новую лампу: [reason]")
+	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Пустой плафон не бьёт.")
+	hint = dusk.lamp_hint
+	TEST_ASSERT(hint?.lamp == empty, "Без целых ламп подсвечен пустой заговорённый плафон.")
+	dusk.clear_beacons()
+	TEST_ASSERT(QDELETED(hint) && isnull(dusk.lamp_hint), "Подсветка снимается вместе с отблесками.")
+
+/datum/unit_test/heretic_dusk_beam_lamp_hint/proc/lamp_hint_gone(datum/eldritch_knowledge/base_dusk/dusk)
+	return isnull(dusk.lamp_hint)

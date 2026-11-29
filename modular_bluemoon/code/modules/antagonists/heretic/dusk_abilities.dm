@@ -59,20 +59,21 @@
 
 /// Почему лампы не достают клетку: ближайшая целая своя лампа слишком далеко или заслонена.
 /datum/eldritch_knowledge/base_dusk/proc/beam_lamp_reason(turf/target_turf)
-	var/list/obj/machinery/light/here = lamps_on_z(target_turf?.z)
-	if(!length(here))
+	if(!length(lamps_on_z(target_turf?.z)))
 		return no_lamps_here_reason()
-	var/obj/machinery/light/nearest
-	for(var/obj/machinery/light/lamp as anything in here)
-		if(lamp.status == LIGHT_OK && (!nearest || get_dist(lamp, target_turf) < get_dist(nearest, target_turf)))
-			nearest = lamp
+	var/obj/machinery/light/nearest = nearest_lamp(target_turf)
 	if(!nearest)
-		return "Ваши лампы на этом этаже разбиты или пусты: заговорите целую лампу Хваткой Мансуса в намерении «Помощь»."
+		return "Ваши лампы на этом этаже разбиты или пусты. Заговор держится на плафоне: вкрутите в него новую лампу или заговорите целую Хваткой Мансуса в намерении «Помощь»."
 	var/distance = get_dist(nearest, target_turf)
 	var/cells = (distance % 10 == 1 && distance % 100 != 11) ? "клетке" : "клетках"
 	if(distance > HERETIC_DUSK_BEAM_RANGE)
 		return "Ближайшая - в [distance] [cells] от цели, а луч бьёт не дальше [HERETIC_DUSK_BEAM_RANGE]."
 	return "Ближайшая - в [distance] [cells] от цели, но между ними стена, окно или дверь."
+
+/datum/eldritch_knowledge/base_dusk/proc/nearest_lamp(turf/target_turf, whole_only = TRUE)
+	for(var/obj/machinery/light/lamp as anything in lamps_on_z(target_turf?.z))
+		if((!whole_only || lamp.status == LIGHT_OK) && (!. || get_dist(lamp, target_turf) < get_dist(., target_turf)))
+			. = lamp
 
 /// Лик поворачивается к указанной цели (turn), как Лик ангела; не повернувшийся смотрит только вперёд.
 /datum/eldritch_knowledge/base_dusk/proc/beam_block_reason(mob/living/user, atom/target, check_cost = TRUE, turn = FALSE)
@@ -89,6 +90,8 @@
 	if(victim.z != user.z || !is_A_facing_B(user, victim))
 		return "Цель должна стоять перед вами: приёмы Лика бьют только вперёд."
 	if(!beam_lamp(victim))
+		if(turn)
+			hint_lamp(nearest_lamp(get_turf(victim)) || nearest_lamp(get_turf(victim), FALSE))
 		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))]"
 	return check_cost ? cost_reason(1) : null
 
@@ -600,7 +603,7 @@
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/beam
 	name = "Луч лампы (Лик)"
-	desc = "В облике Лика за единицу Сумрака укажите цель: ваша заговорённая лампа не дальше 7 клеток от неё бьёт лучом на 12 ожогов, если между ними нет стен, окон и дверей. У Завета Нимба свет идёт цепью: до 2 других ваших ламп добавляют по 4 ожога, а тёмные очки и сварочная маска ослабляют луч вдвое. Перезарядка 8 секунд."
+	desc = "В облике Лика за единицу Сумрака укажите цель: ваша заговорённая лампа не дальше 7 клеток от неё бьёт лучом на 12 ожогов, если между ними нет стен, окон и дверей; не достающая лампа на миг проступает у вас на экране. У Завета Нимба свет идёт цепью: до 2 других ваших ламп добавляют по 4 ожога, а тёмные очки и сварочная маска ослабляют луч вдвое. Перезарядка 8 секунд."
 	summary = "В Лике за единицу Сумрака вы поворачиваетесь к цели, и своя лампа в 7 клетках бьёт её лучом на 12 ожогов."
 	charge_max = HERETIC_DUSK_BEAM_COOLDOWN
 	range = HERETIC_DUSK_SIGHT_RANGE

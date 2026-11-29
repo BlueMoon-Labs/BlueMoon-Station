@@ -200,7 +200,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	sky_texture_angle = 0
 	sky_loop = 'modular_bluemoon/sound/heretic/sky/dusk_loop.ogg'
 	sky_event_sound = 'modular_bluemoon/sound/heretic/sky/dusk_event.ogg'
-	combat_practice = "Смените облик кнопкой «Смена облика»: Лик копит Сумрак на свету, Крыло - в тени, а первый удар Пером падшего после смены - Удар из тени. Хваткой в «Помощи» заговорите лампу полигона и в Лике ударьте ею мишень «Лучом лампы». Пусть напарник постреляет в Крыло спереди и сзади: спереди урон слабее. В Крыле «Шаг в тень» ставит вас за мишень для нового Удара из тени. Изучив Хватку тени, прибейте мишень к полу и утяните её в тень Пером в «Схватить»; напарник растолкает её за 2 секунды. На четвёртой ступени кнопка «Завет» выбирает Нимб, Крыло или Скверну, а путь на полигоне можно подготовить заново. Пошагово приёмы ведёт кнопка «Урок Сумрака»."
+	combat_practice = "Смените облик кнопкой «Смена облика»: Лик копит Сумрак на свету, Крыло - в тени, а первый удар Пером падшего после смены - Удар из тени. Хваткой в «Помощи» заговорите лампу полигона и ударьте ею мишень кнопкой «Луч лампы (Лик)». Пусть напарник постреляет в Крыло спереди и сзади: спереди урон слабее. Кнопка «Шаг в тень (Крыло)» ставит вас за мишень для нового Удара из тени. Изучив Хватку тени, прибейте мишень к полу и утяните её в тень Пером в «Схватить»; напарник растолкает её за 2 секунды. На четвёртой ступени кнопка «Завет» выбирает Нимб, Крыло или Скверну, а путь на полигоне можно подготовить заново. Пошагово приёмы ведёт кнопка «Урок Сумрака»."
 
 /obj/item/forbidden_book/dusk
 	book_path = PATH_DUSK
@@ -229,7 +229,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		"«Смена облика» раз в 3 секунды; первый удар Пером в 2 секунды после неё или Шага - Удар из тени: 15 ушибов и замедление.",
 		"Каждый третий удар Пером по цели - разрез: Лик жжёт и подсвечивает её на 5 секунд, Крыло пришивает её тень.",
 		"Крылья закрывают Крыло спереди: в лицо урон слабее на 50%, но свет в лицо гасит ему зрение во тьме на 5 секунд.",
-		"Хватка в «Помощи» заговаривает до 6 ламп; «Луч лампы» в Лике бьёт ею на 12 ожогов, Лик в спину выжигает тень.",
+		"Хватка в «Помощи» заговаривает до 6 ламп; «Луч лампы (Лик)» бьёт ею на 12 ожогов, Лик в спину выжигает тень.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Я стоял в дверях, и свет падал на меня с обеих сторон. Одна сторона обжигала, другая - помнила."
@@ -271,6 +271,8 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	var/list/datum/status_effect/heretic_dusk_burnt/burnt = list()
 	var/list/datum/status_effect/eldritch/dusk/marks = list()
 	var/list/atom/movable/screen/heretic_dusk_beacon/beacons = list()
+	/// Подсветка ближайшей своей лампы после отказа Луча.
+	var/atom/movable/screen/heretic_dusk_beacon/lamp/lamp_hint
 	var/obj/effect/proc_holder/spell/pointed/heretic_dusk/beam/beam_power
 	var/mutation_level = 0
 	var/mutation_hidden = FALSE
@@ -1289,8 +1291,17 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	dusk_body.client.screen += beacon
 	return beacon
 
+/// Отказ Луча: ближайшая своя лампа у цели ненадолго проступает на экране еретика.
+/datum/eldritch_knowledge/base_dusk/proc/hint_lamp(obj/machinery/light/lamp)
+	QDEL_NULL(lamp_hint)
+	if(!lamp || !dusk_body || lamp.z != dusk_body.z)
+		return
+	lamp_hint = new(null, src, lamp, dusk_body, HERETIC_DUSK_INK)
+	dusk_body.client?.screen += lamp_hint
+
 /datum/eldritch_knowledge/base_dusk/proc/clear_beacons()
 	QDEL_LIST(beacons)
+	QDEL_NULL(lamp_hint)
 
 /datum/eldritch_knowledge/base_dusk/proc/suns_state()
 	var/datum/antagonist/heretic/heretic = owner_heretic()

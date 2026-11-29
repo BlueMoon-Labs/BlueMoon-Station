@@ -1084,7 +1084,7 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	var/datum/eldritch_knowledge/base_dusk/dusk
 
-/atom/movable/screen/heretic_dusk_beacon/Initialize(mapload, datum/eldritch_knowledge/base_dusk/dusk, mob/living/target, mob/living/viewer, tint)
+/atom/movable/screen/heretic_dusk_beacon/Initialize(mapload, datum/eldritch_knowledge/base_dusk/dusk, atom/target, mob/living/viewer, tint)
 	. = ..(mapload)
 	src.dusk = dusk
 	if(target)
@@ -1107,6 +1107,28 @@
 		dusk.dusk_body?.client?.screen -= src
 		dusk.beacons -= src
 		dusk = null
+	return ..()
+
+/// Своя лампа после отказа Луча: её облик с контуром цвета пути проступает сквозь стены, пока лампа цела.
+/atom/movable/screen/heretic_dusk_beacon/lamp
+	var/obj/machinery/light/lamp
+
+/atom/movable/screen/heretic_dusk_beacon/lamp/Initialize(mapload, datum/eldritch_knowledge/base_dusk/dusk, atom/target, mob/living/viewer, tint)
+	. = ..(mapload, dusk, target, viewer, null)
+	lamp = target
+	add_filter("dusk_lamp_hint", 1, outline_filter(size = 1, color = tint))
+	RegisterSignal(lamp, COMSIG_PARENT_QDELETING, PROC_REF(on_lamp_deleted))
+
+/atom/movable/screen/heretic_dusk_beacon/lamp/proc/on_lamp_deleted(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
+
+/atom/movable/screen/heretic_dusk_beacon/lamp/Destroy()
+	if(dusk?.lamp_hint == src)
+		dusk.lamp_hint = null
+	if(lamp)
+		UnregisterSignal(lamp, COMSIG_PARENT_QDELETING)
+		lamp = null
 	return ..()
 
 /obj/effect/temp_visual/heretic_dusk
