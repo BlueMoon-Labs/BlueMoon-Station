@@ -75,6 +75,7 @@
 		"lead" = 'modular_bluemoon/icons/mob/heretic_evolution/lead.dmi',
 		"lock" = 'modular_bluemoon/icons/mob/heretic_evolution/lock.dmi',
 		"moon" = 'modular_bluemoon/icons/mob/heretic_evolution/moon.dmi',
+		"plague" = 'modular_bluemoon/icons/mob/heretic_evolution/plague.dmi',
 		"rust" = 'modular_bluemoon/icons/mob/heretic_evolution/rust.dmi',
 		"sand" = 'modular_bluemoon/icons/mob/heretic_evolution/sand.dmi',
 		"spirit" = 'modular_bluemoon/icons/mob/heretic_evolution/spirit.dmi',
