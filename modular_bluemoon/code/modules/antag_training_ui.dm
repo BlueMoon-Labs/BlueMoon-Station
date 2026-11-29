@@ -13,7 +13,7 @@
 		ui.open()
 
 /datum/antag_training_session/ui_static_data(mob/user)
-	var/list/data = list("target_limit" = ANTAG_TRAINING_TARGET_LIMIT, "supply_limit" = ANTAG_TRAINING_SUPPLY_LIMIT, "structure_limit" = ANTAG_TRAINING_STRUCTURE_LIMIT, "sector_idle_minutes" = ANTAG_TRAINING_SECTOR_IDLE / (1 MINUTES))
+	var/list/data = list("target_limit" = ANTAG_TRAINING_TARGET_LIMIT, "supply_limit" = ANTAG_TRAINING_SUPPLY_LIMIT, "structure_limit" = ANTAG_TRAINING_STRUCTURE_LIMIT, "sector_idle_minutes" = ANTAG_TRAINING_SECTOR_IDLE / (1 MINUTES), "dead_target_grace" = ANTAG_TRAINING_DEAD_TARGET_GRACE / (1 MINUTES))
 	data["equipment"] = list()
 	for(var/equipment_id in GLOB.antag_training_equipment)
 		var/list/equipment = GLOB.antag_training_equipment[equipment_id]
@@ -75,11 +75,13 @@
 				approved++
 		data["reset_vote"] = list("zone" = arena.pending_reset_zone == "all" ? "Весь полигон" : arena.zones[arena.pending_reset_zone]["name"], "approved" = approved, "total" = length(voters), "remaining" = max(0, round((arena.reset_vote_deadline - world.time) / (1 SECONDS))), "voted" = arena.reset_votes[src], "can_vote" = (src in arena.reset_votes), "can_cancel" = arena.may_cancel_reset(src))
 	data["targets"] = list()
+	data["target_room"] = arena.has_target_room(1, src, FALSE)
+	data["dead_mine"] = length(own_dead_targets())
 	for(var/atom/movable/entity as anything in arena.targets)
 		var/zone_id = arena.match_zone(entity)
 		target_counts[zone_id]++
 		var/datum/antag_training_session/creator = entity.training_owner?.resolve()
-		var/list/entry = list("id" = REF(entity), "name" = entity.name, "zone" = arena.zones[zone_id]?["name"] || "Переход", "owner" = creator?.current_body?.real_name || "Общая цель", "can_manage" = can_manage_target(entity), "human" = ishuman(entity), "living" = isliving(entity))
+		var/list/entry = list("id" = REF(entity), "name" = entity.name, "zone" = arena.zones[zone_id]?["name"] || "Переход", "where" = antag_training_target_where(user, entity), "owner" = creator?.current_body?.real_name || "Общая цель", "can_manage" = can_manage_target(entity), "human" = ishuman(entity), "living" = isliving(entity))
 		if(isliving(entity))
 			var/mob/living/target = entity
 			entry += list("health" = target.health, "max_health" = target.maxHealth, "dead" = target.stat == DEAD, "brute" = target.getBruteLoss(), "burn" = target.getFireLoss(), "toxin" = target.getToxLoss(), "oxygen" = target.getOxyLoss(), "stamina" = ishuman(target) ? target.getStaminaLoss() : null, "states" = antag_training_target_states(target))
@@ -235,6 +237,14 @@
 			var/mob/living/target = arena.spawn_creature(params["id"], params["zone"], params["active"] == TRUE, src)
 			if(ishuman(target))
 				program.target_created(src, target)
+			else if(!target && !arena.has_target_room(1, src, FALSE))
+				practice_message(arena.target_limit_refusal())
+		if("target_clear_dead")
+			var/removed = 0
+			for(var/mob/living/body as anything in own_dead_targets())
+				if(delete_target(body))
+					removed++
+			practice_message(removed ? "Убрано ваших мёртвых целей: [removed]." : "Убирать нечего: ваших мёртвых целей нет, или их держат руки, руна, упражнение.")
 		if("auto_recover")
 			auto_recover = !auto_recover
 			deltimer(recovery_timer)
@@ -248,11 +258,14 @@
 			heal_self()
 		if("target_heal", "target_delete", "target_hunt", "target_injure", "target_condition")
 			var/mob/living/target = locate(params["id"]) in arena.targets
-			if(!can_manage_target(target) || !arena.owns_area(get_area(heretic_pocket_anchor(get_turf(target)))))
+			if(!can_manage_target(target))
+				return FALSE
+			if(action == "target_delete")
+				delete_target(target)
+				return TRUE
+			if(!arena.owns_area(get_area(heretic_pocket_anchor(get_turf(target)))))
 				return FALSE
 			if(!isliving(target))
-				if(action == "target_delete")
-					qdel(target)
 				return TRUE
 			if(action == "target_heal")
 				if(exercise_holds_target(target))
@@ -266,9 +279,6 @@
 				condition_target(target, params["condition"])
 			else if(action == "target_hunt" && ishuman(target))
 				program.target_created(src, target)
-			else if(action == "target_delete")
-				QDEL_NULL(target.mind)
-				qdel(target)
 		if("program_option")
 			if(params["option"] in program.options)
 				program.handle_choice(src, current_body, params["option"])
@@ -283,6 +293,19 @@
 		if("exit")
 			INVOKE_ASYNC(src, PROC_REF(request_exit), usr)
 	return TRUE
+
+/// Где цель относительно участника, чтобы найти её на полигоне.
+/proc/antag_training_target_where(mob/viewer, atom/movable/target)
+	var/turf/here = get_turf(viewer)
+	var/turf/there = get_turf(target)
+	if(!there)
+		return "неизвестно где"
+	if(istype(there.loc, /area/heretic_pocket))
+		return "в изнанке"
+	if(here?.z != there.z)
+		return "на другом уровне"
+	var/distance = get_dist(here, there)
+	return distance ? "[distance] кл. на [dir2text_ru(get_dir(here, there))]" : "рядом с вами"
 
 /// Учебные цели ролей участника с отметкой выполнения: брифинг в чате уходит вверх, а пульт держит их под рукой.
 /datum/antag_training_session/proc/role_objectives()

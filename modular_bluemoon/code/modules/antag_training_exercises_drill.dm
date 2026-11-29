@@ -44,7 +44,7 @@
 
 /datum/antag_training_exercise/drill/proc/target_slot_free(datum/antag_training_session/session)
 	session.arena.prune_targets()
-	return length(session.arena.targets) < ANTAG_TRAINING_TARGET_LIMIT
+	return session.arena.has_target_room(1, reclaim = FALSE)
 
 /datum/antag_training_exercise/drill/proc/prepare_target(datum/antag_training_session/session, template_id, turf/near)
 	session.preparing = TRUE

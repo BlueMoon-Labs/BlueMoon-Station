@@ -122,7 +122,7 @@ GLOBAL_LIST_INIT(antag_training_kits, list(
 		return FALSE
 	arena.prune_supplies()
 	arena.prune_targets()
-	if(item_count + body_count > ANTAG_TRAINING_BATCH_LIMIT || arena.supply_count + item_count > arena.limit_for(ANTAG_TRAINING_SUPPLY_LIMIT, src) || length(arena.targets) + body_count > arena.limit_for(ANTAG_TRAINING_TARGET_LIMIT, src))
+	if(item_count + body_count > ANTAG_TRAINING_BATCH_LIMIT || arena.supply_count + item_count > arena.limit_for(ANTAG_TRAINING_SUPPLY_LIMIT, src) || (body_count && !arena.has_target_room(body_count, src)))
 		practice_message("Не хватает места в общих лимитах предметов или целей. Освободите место перед выдачей рецепта.")
 		return FALSE
 	if(body_count && world.time < arena.next_spawn_at)
@@ -258,7 +258,7 @@ GLOBAL_LIST_INIT(antag_training_kits, list(
 		practice_message("Прежняя цель занята другим участником. Завершите упражнение и выберите новую цель.")
 		return FALSE
 	arena.prune_targets()
-	if(length(arena.targets) >= arena.limit_for(ANTAG_TRAINING_TARGET_LIMIT, src) && !previous)
+	if(!previous && !arena.has_target_room(1, src))
 		practice_message("Достигнут общий предел целей. Удалите свою ненужную цель.")
 		return FALSE
 	arena.next_spawn_at = world.time + ANTAG_TRAINING_PRACTICE_DELAY

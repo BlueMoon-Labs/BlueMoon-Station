@@ -142,6 +142,7 @@
 #include "antag_training_station_leaks.dm"
 #include "antag_training_style.dm"
 #include "antag_training_swarmer.dm"
+#include "antag_training_targets.dm"
 #include "antag_training_terror_spider.dm"
 #include "antag_training_traitor.dm"
 #include "antag_training_wizard.dm"

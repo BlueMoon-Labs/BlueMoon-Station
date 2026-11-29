@@ -7,6 +7,8 @@
 #define ANTAG_TRAINING_EXIT_CAFE "В Гост-Кафе"
 #define ANTAG_TRAINING_EXIT_STAY "Остаться"
 #define ANTAG_TRAINING_TARGET_LIMIT 12
+/// Мёртвая цель, пролежавшая столько и никем не занятая, уступает место в лимите новой.
+#define ANTAG_TRAINING_DEAD_TARGET_GRACE (2 MINUTES)
 #define ANTAG_TRAINING_SUPPLY_LIMIT 100
 #define ANTAG_TRAINING_STRUCTURE_LIMIT 16
 #define ANTAG_TRAINING_STAND_NONE 0

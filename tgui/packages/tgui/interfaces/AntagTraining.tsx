@@ -30,6 +30,7 @@ type Target = Choice & {
   stamina?: number | null;
   states?: string[];
   zone: string;
+  where?: string;
   owner: string;
   can_manage: BooleanLike;
 };
@@ -78,6 +79,9 @@ export type AntagTrainingData = SquadData & ScenarioData & PadsData & {
   health: number | null;
   max_health: number | null;
   target_limit: number;
+  target_room?: BooleanLike;
+  dead_mine?: number;
+  dead_target_grace?: number;
   supply_count: number;
   supply_limit: number;
   structure_count: number;
@@ -586,6 +590,7 @@ const TrainingTargets = () => {
   const [template, setTemplate] = useState('human');
   const [active, setActive] = useState(false);
   const canUseAi = !['human', 'runner', 'armored', 'corpse'].includes(template);
+  const noRoom = data.target_room === undefined ? limitReached(data.targets.length, data.target_limit, data.stand) : !data.target_room;
   return (
     <>
       <Section title="Создать цель" buttons={<Box color="label">{limitLabel(data.targets.length, data.target_limit, data.stand)}</Box>}>
@@ -593,8 +598,10 @@ const TrainingTargets = () => {
           <Stack.Item><Box color="label" mb={0.5}>Противник</Box><Dropdown width={19} selected={template} options={data.creatures.map((item) => ({ value: item.id, displayText: item.name }))} onSelected={setTemplate} /></Stack.Item>
           <Stack.Item><Box color="label" mb={0.5}>Сектор</Box><Dropdown width={17} selected={zone} options={data.zones.filter((item) => item.id !== 'hub' && !sectorClosed(data, item.id)).map((item) => ({ value: item.id, displayText: item.name }))} onSelected={setZone} /></Stack.Item>
           <Stack.Item><Button.Checkbox disabled={!canUseAi} checked={canUseAi && active} onClick={() => setActive(!active)}>Активный ИИ</Button.Checkbox></Stack.Item>
-          <Stack.Item><Button icon="plus" disabled={!!data.busy || limitReached(data.targets.length, data.target_limit, data.stand)} onClick={() => act('spawn', { id: template, zone, active: canUseAi && active })}>Создать</Button></Stack.Item>
+          <Stack.Item><Button icon="plus" disabled={!!data.busy || noRoom} onClick={() => act('spawn', { id: template, zone, active: canUseAi && active })}>Создать</Button></Stack.Item>
+          {!!data.dead_mine && <Stack.Item><Button icon="broom" disabled={!!data.busy} onClick={() => act('target_clear_dead')}>Убрать моих мёртвых ({data.dead_mine})</Button></Stack.Item>}
         </Stack>
+        {noRoom && <NoticeBox mt={1}>Целей на полигоне {data.targets.length} из {data.target_limit}, новую не создать. Мёртвая цель сама уступает место через {data.dead_target_grace ?? 2} мин после смерти, если её не держат руки, руна, упражнение или охота. Уберите свои цели корзиной или кнопкой «Убрать моих мёртвых».</NoticeBox>}
         <Box mt={1} color="label">Человек стоит на месте: подходит для ритуалов, оружия, выносливости и медицины. Бегущий человек ходит челноком поперёк сектора и замирает, пока его держат, сковали или сбили с ног. Для боя с человеком пригласите второго игрока в дуэль и выберите ему роль «Снаряжение и бой».</Box>
         <NoticeBox mt={1}>Животные и оперативники с ИИ не получают урон выносливости. На них нельзя оценить истощение души Духа и давление отражений Луны; используйте человеческую цель.</NoticeBox>
       </Section>
@@ -602,7 +609,7 @@ const TrainingTargets = () => {
       <div className="AntagTraining__catalog">
         {data.targets.map((target) => (
           <div key={target.id} className="AntagTraining__target">
-            <Stack justify="space-between"><Stack.Item bold>{target.name}</Stack.Item><Stack.Item color="label">{target.zone}</Stack.Item></Stack>
+            <Stack justify="space-between"><Stack.Item bold>{target.name}</Stack.Item><Stack.Item color="label">{target.where ? `${target.zone}, ${target.where}` : target.zone}</Stack.Item></Stack>
             <Box color="label" mt={0.5}>Создатель: {target.owner}</Box>
             {!target.living && <Box mt={1}><ProgressBar value={healthFraction(target.health, target.max_health)} color="average">{`Прочность ${Math.round(target.health)} / ${target.max_health}`}</ProgressBar></Box>}
             {!!target.living && (
@@ -626,7 +633,7 @@ const TrainingTargets = () => {
             <Box>
               {!!target.human && !!data.target_action && <Button icon="crosshairs" disabled={!!data.busy || !target.can_manage} onClick={() => act('target_hunt', { id: target.id })}>{data.target_action}</Button>}
               {!!target.living && <Button icon="heart" disabled={!!data.busy || !target.can_manage} onClick={() => act('target_heal', { id: target.id })}>Исцелить</Button>}
-              <Button icon="trash" color="transparent" disabled={!!data.busy || !target.can_manage} tooltip="Удалить цель" onClick={() => act('target_delete', { id: target.id })} />
+              <Button icon="trash" disabled={!!data.busy || !target.can_manage} tooltip={target.can_manage ? 'Удалить цель, где бы она ни была' : 'Чужая цель: удалить может её создатель'} onClick={() => act('target_delete', { id: target.id })}>Удалить</Button>
             </Box>
           </div>
         ))}

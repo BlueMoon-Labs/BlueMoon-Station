@@ -96,7 +96,7 @@
 /datum/antag_training_program/hk47/proc/hunt_lineup(datum/antag_training_session/session, mob/living/user, zone_id)
 	var/datum/antag_training_arena/arena = session.arena
 	arena.prune_targets()
-	if(length(arena.targets) + ANTAG_TRAINING_HK47_SUSPECTS > ANTAG_TRAINING_TARGET_LIMIT)
+	if(!arena.has_target_room(ANTAG_TRAINING_HK47_SUSPECTS))
 		to_chat(user, span_warning("Для охоты нужно [ANTAG_TRAINING_HK47_SUSPECTS] свободных места под цели. Удалите лишние в разделе «Цели»."))
 		return null
 	var/list/lineup = list()

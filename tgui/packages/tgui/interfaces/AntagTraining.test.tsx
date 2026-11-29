@@ -540,6 +540,25 @@ test('цель-предмет показывает прочность без у�
   expect(sent).toEqual(['act/target_delete']);
 });
 
+test('полный лимит называет причину, а кнопка убирает свои мёртвые цели', () => {
+  const ui = setup({ targets: [{ ...patient, dead: 1 }], target_limit: 1, target_room: 0, dead_mine: 1, dead_target_grace: 2 });
+  fireEvent.click(ui.getByText('Цели'));
+  expect(ui.getByText(/новую не создать/).textContent).toContain('через 2 мин');
+  expect(ui.getByText('Создать').closest('.Button')?.className).toContain('Button--disabled');
+  fireEvent.click(ui.getByText('Убрать моих мёртвых (1)'));
+  expect(ui.topic.mock.calls.some(([message]) => message.type === 'act/target_clear_dead')).toBe(true);
+});
+
+test('место уступают залежавшиеся трупы: создать можно и при полном списке', () => {
+  const ui = setup({ targets: [{ ...patient, dead: 1, where: '5 кл. на север' }], target_limit: 1, target_room: 1, dead_mine: 0 });
+  fireEvent.click(ui.getByText('Цели'));
+  expect(ui.getByText('Лаборатория, 5 кл. на север')).toBeTruthy();
+  expect(ui.queryByText(/новую не создать/)).toBeNull();
+  expect(ui.queryByText(/Убрать моих мёртвых/)).toBeNull();
+  fireEvent.click(ui.getByText('Создать'));
+  expect(ui.topic.mock.calls.some(([message]) => message.type === 'act/spawn')).toBe(true);
+});
+
 test('без кнопки цели у программы карточка цели её не показывает', () => {
   const ui = setup({ heretic: 0, target_action: null, options: [], targets: [patient] });
   fireEvent.click(ui.getByText('Цели'));

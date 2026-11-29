@@ -456,14 +456,15 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		return null
 	var/list/template = GLOB.antag_training_creatures[template_id]
 	var/list/zone = zones[zone_id] || hub?.pad_zone(zone_id, creator)
-	prune_targets()
-	if(!template || !zone || zone_id == "hub" || finished || resetting || length(targets) >= limit_for(ANTAG_TRAINING_TARGET_LIMIT, creator))
+	if(!template || !zone || zone_id == "hub" || finished || resetting)
 		return null
 	if(zone_id == "melee" && duel && duel.phase != "invite")
 		return null
 	var/booked_refusal = booked_zone_refusal(zone_id, creator)
 	if(booked_refusal)
 		creator.practice_message(booked_refusal)
+		return null
+	if(!has_target_room(1, creator))
 		return null
 	var/turf/location = free_spot(near, zone["bounds"]) || free_spot(zone["target"], zone["bounds"]) || zone["target"]
 	var/mob_type = template["type"]
@@ -514,12 +515,60 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	RegisterSignal(thing, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
 	return TRUE
 
-/datum/antag_training_arena/proc/has_target_room(count = 1, datum/antag_training_session/session)
+/// reclaim: освободить место, убрав залежавшиеся мёртвые цели; без него только ответ, нашлось бы место или нет.
+/datum/antag_training_arena/proc/has_target_room(count = 1, datum/antag_training_session/session, reclaim = TRUE)
 	prune_targets()
-	return length(targets) + count <= limit_for(ANTAG_TRAINING_TARGET_LIMIT, session)
+	var/excess = length(targets) + count - limit_for(ANTAG_TRAINING_TARGET_LIMIT, session)
+	if(excess <= 0)
+		return TRUE
+	var/list/stale = stale_dead_targets()
+	if(length(stale) < excess)
+		return FALSE
+	if(reclaim)
+		for(var/index in 1 to excess)
+			reclaim_target(stale[index])
+	return TRUE
+
+/// Мёртвые цели, пролежавшие ANTAG_TRAINING_DEAD_TARGET_GRACE и ничем не занятые, от старых к новым.
+/datum/antag_training_arena/proc/stale_dead_targets()
+	var/list/stale = list()
+	for(var/mob/living/body in targets)
+		if(body.stat != DEAD || world.time - body.timeofdeath < ANTAG_TRAINING_DEAD_TARGET_GRACE || target_in_use(body, TRUE))
+			continue
+		var/position = 1
+		while(position <= length(stale))
+			var/mob/living/older = stale[position]
+			if(older.timeofdeath > body.timeofdeath)
+				break
+			position++
+		stale.Insert(position, body)
+	return stale
+
+/// Тело ещё нужно: его держат руки, руна, упражнение, практика или сценарий; при reclaiming ещё охота еретика и контейнер.
+/datum/antag_training_arena/proc/target_in_use(mob/living/body, reclaiming = FALSE)
+	if(GLOB.heretic_ritual_reservations[body] || body.pulledby || body.buckled || length(body.buckled_mobs) || session_of(body))
+		return TRUE
+	if(reclaiming && !isturf(body.loc))
+		return TRUE
+	for(var/datum/antag_training_session/member as anything in members)
+		var/datum/antag_training_exercise_run/run = member.exercise_run
+		if((run && !run.ended && (body in run.props)) || member.practice_target?.resolve() == body || member.squad?.scenario?.has_prop(body))
+			return TRUE
+		var/datum/antagonist/heretic/heretic = reclaiming && body.mind ? IS_HERETIC(member.current_body) : null
+		if(heretic?.hunt_target == body.mind && !(body.mind in heretic.sacrificed_minds))
+			return TRUE
+	return FALSE
+
+/datum/antag_training_arena/proc/reclaim_target(mob/living/body)
+	var/datum/antag_training_session/owner = body.training_owner?.resolve()
+	if(owner?.current_body)
+		to_chat(owner.current_body, span_notice("[body.name] пролежала мёртвой дольше [DisplayTimeText(ANTAG_TRAINING_DEAD_TARGET_GRACE)] и убрана: на полигоне понадобилось место под новую цель."))
+	log_game("Полигон: мёртвая цель [key_name(body)] пролежала [DisplayTimeText(world.time - body.timeofdeath)] и убрана под новую цель.")
+	QDEL_NULL(body.mind)
+	qdel(body)
 
 /datum/antag_training_arena/proc/target_limit_refusal()
-	return "На полигоне уже [ANTAG_TRAINING_TARGET_LIMIT] целей - это предел. Удалите лишние в разделе «Цели» пульта или очистите свои объекты."
+	return "На полигоне уже [ANTAG_TRAINING_TARGET_LIMIT] целей - это предел. Мёртвая цель сама уступает место через [DisplayTimeText(ANTAG_TRAINING_DEAD_TARGET_GRACE)] после смерти, если её не держат руки, руна, упражнение или охота. Уберите свои в разделе «Цели» пульта: кнопкой «Убрать моих мёртвых» или корзиной у цели."
 
 /datum/antag_training_arena/proc/on_target_deleted(atom/movable/source)
 	SIGNAL_HANDLER
@@ -848,6 +897,26 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		return FALSE
 	var/datum/antag_training_session/creator = target.training_owner?.resolve()
 	return !creator || same_squad(creator)
+
+/// Свои мёртвые цели, которые можно убрать разом: тела в руках, на руне, в упражнении, практике и сценарии остаются.
+/datum/antag_training_session/proc/own_dead_targets()
+	. = list()
+	for(var/mob/living/body in arena.targets)
+		if(body.stat == DEAD && can_manage_target(body) && !arena.target_in_use(body))
+			. += body
+
+/// Удаление своей цели где угодно, кроме случая, когда внутри неё игрок или участник.
+/datum/antag_training_session/proc/delete_target(atom/movable/target)
+	for(var/mob/living/inside in target.GetAllContents())
+		if(inside != target && (inside.key || arena.session_of(inside)))
+			practice_message("Внутри [target.name] - [inside.name]. Сначала выпустите его, потом удаляйте цель.")
+			return FALSE
+	log_game("Полигон: [key_name(current_body)] удаляет учебную цель [target.name].")
+	if(isliving(target))
+		var/mob/living/body = target
+		QDEL_NULL(body.mind)
+	qdel(target)
+	return TRUE
 
 /datum/antag_training_session/proc/clear_personal_entities()
 	if(finished || cleaning_personal || arena.finished || arena.resetting)
