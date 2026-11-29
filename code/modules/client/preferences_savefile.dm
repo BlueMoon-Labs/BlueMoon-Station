@@ -552,14 +552,22 @@
 
 	// Миграция human хвостов в mam_tail.
 	if(current_version < 91)
-		if(islist(features))
-			var/old_tail = features["tail_human"]
-			if(!isnull(old_tail) && old_tail != "None")
-				if(isnull(features["mam_tail"]) || features["mam_tail"] == "None")
-					features["mam_tail"] = old_tail
-			features -= "tail_human"
-			if(!features["mam_tail"])
-				features["mam_tail"] = "None"
+		var/old_tail
+		if(S)
+			S["feature_human_tail"] >> old_tail
+		if(istext(old_tail) && length(old_tail) && old_tail != "None")
+			var/existing
+			if(S)
+				S["feature_mam_tail"] >> existing
+			if(isnull(existing) || existing == "None")
+				if(S)
+					S["feature_mam_tail"] << old_tail
+				features["mam_tail"] = old_tail
+		if(S)
+			S["feature_human_tail"] = null
+		features -= "tail_human"
+		if(!features["mam_tail"])
+			features["mam_tail"] = "None"
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
