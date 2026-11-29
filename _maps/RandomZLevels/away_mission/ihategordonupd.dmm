@@ -13225,6 +13225,14 @@
 /obj/effect/turf_decal/stripes/yellow/line,
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/big_offices)
+"dDK" = (
+/obj/structure/urbanismbigcrate/alt{
+	icon_state = "pipes2";
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/awaymission/ihategordon/dorm_rooms)
 "dDW" = (
 /obj/machinery/light/urbanism_tube{
 	dir = 1
@@ -42145,11 +42153,6 @@
 /obj/machinery/door/poddoor,
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/rocks)
-"lIE" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/plating,
-/area/awaymission/ihategordon/rocks)
 "lIN" = (
 /obj/effect/turf_decal/siding/wideplating/light,
 /obj/structure/fluff/paper/stack{
@@ -43089,6 +43092,11 @@
 	pixel_x = 9;
 	pixel_y = -5
 	},
+/obj/item/hecusentry/infected{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/obj/item/wrench/power,
 /turf/open/indestructible/cobble/side{
 	dir = 4
 	},
@@ -64950,11 +64958,6 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
-"ser" = (
-/obj/machinery/door/airlock/security,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/plasteel/dark,
-/area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "ses" = (
 /obj/structure/rockpilemesa{
 	icon_state = "stone2";
@@ -82344,7 +82347,7 @@
 /area/awaymission/ihategordon/rocks)
 "xfG" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/part_replacer/bluespace/tier6,
+/obj/item/storage/part_replacer/bluespace/tier5,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/rocks)
 "xfQ" = (
@@ -83797,11 +83800,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
-"xCA" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/plating,
-/area/awaymission/ihategordon/rocks)
 "xCB" = (
 /obj/effect/turf_decal/siding/wideplating_new,
 /obj/effect/turf_decal/stripes/asteroid{
@@ -115102,7 +115100,7 @@ nUr
 nUr
 nUr
 sFP
-jFK
+lBR
 fZF
 pYN
 qjb
@@ -117407,7 +117405,7 @@ iRL
 lFv
 lFv
 lFv
-lFv
+dDK
 iRL
 nUr
 nUr
@@ -117415,7 +117413,7 @@ nUr
 nUr
 nUr
 sFP
-jFK
+xCV
 fZF
 pYN
 qjb
@@ -155677,7 +155675,7 @@ eBd
 leu
 leu
 leu
-ser
+nIX
 leu
 leu
 owu
@@ -189331,7 +189329,7 @@ qFD
 syN
 aDz
 aDz
-xCA
+miO
 knP
 ssa
 buv
@@ -189588,7 +189586,7 @@ rcr
 syN
 skh
 aDz
-xCA
+miO
 buv
 mXk
 xbe
@@ -189845,7 +189843,7 @@ tvu
 aDz
 aDz
 aDz
-lIE
+miO
 xbe
 aEu
 hUZ
@@ -190616,7 +190614,7 @@ gCw
 syN
 wYR
 jQC
-lIE
+miO
 qtn
 bVK
 eqa
@@ -190873,7 +190871,7 @@ rcr
 syN
 aDz
 toJ
-xCA
+miO
 ioM
 wop
 dYO
@@ -191387,7 +191385,7 @@ cHT
 gne
 aDz
 sEP
-lIE
+miO
 bVK
 buv
 ssa

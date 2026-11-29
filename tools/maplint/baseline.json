@@ -414,9 +414,6 @@
 		}
 	},
 	"_maps/RandomZLevels/away_mission/ihategordonupd.dmm": {
-		"barricade_stacking": {
-			"/obj/structure/barricade/wooden": 11
-		},
 		"multiple_tables": {
 			"/obj/structure/table/reinforced": 2
 		},
