@@ -43,7 +43,7 @@
 	icon = 'modular_bluemoon/icons/obj/weapons/guns/projectiles.dmi'
 	icon_state = "smartgun"
 	damage = 10
-	pixels_per_second = TILES_TO_PIXELS(12)
+	pixels_per_second = TILES_TO_PIXELS(8)
 	homing_turn_speed = 200
 	homing_inaccuracy_min = 4
 	homing_inaccuracy_max = 10
