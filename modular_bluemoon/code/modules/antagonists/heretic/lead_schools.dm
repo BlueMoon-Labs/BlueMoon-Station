@@ -352,7 +352,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 	if(locate(/obj/structure/heretic_lead_charge) in spot)
 		return "Здесь уже лежит закладка."
 	if(lead_total() < HERETIC_LEAD_TRAP_COST)
-		return "Нужна единица Свинца."
+		return lead_short_reason(HERETIC_LEAD_TRAP_COST)
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/tripwire_block_reason(mob/living/user, atom/target)

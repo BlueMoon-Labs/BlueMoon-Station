@@ -47,6 +47,18 @@
 /datum/eldritch_knowledge/base_lead/proc/lead_count_text()
 	return "Свинец: [combat_resource] из [combat_resource_max], в патронташе [bandolier] из [HERETIC_LEAD_BANDOLIER]."
 
+/// Отказ по нехватке Свинца: сколько есть, когда придёт Тлеющий запас и откуда ещё его взять.
+/datum/eldritch_knowledge/base_lead/proc/lead_short_reason(cost)
+	var/reserve = ""
+	if(combat_resource < HERETIC_LEAD_RESERVE_CAP)
+		var/calm = calm_left()
+		var/wait = max(calm, reserve_timer ? timeleft(reserve_timer) : 0)
+		if(calm > 0)
+			reserve = " Сам Свинец копится только без боя, ещё [heretic_capture_seconds_left(world.time + wait)] с."
+		else if(reserve_timer)
+			reserve = " Сам Свинец копится: единица через [heretic_capture_seconds_left(world.time + wait)] с."
+	return "Нужно [cost] Свинца, сейчас [lead_total()].[reserve] Ещё его дают Хватка и клинок по врагу, гильзы и листы железа под Хваткой, чужие пули рядом."
+
 /// Барабан полон - лишний Свинец ложится в патронташ.
 /datum/eldritch_knowledge/base_lead/gain_combat_resource(amount = 1)
 	var/overflow = clamp(combat_resource + amount - combat_resource_max, 0, max(amount, 0))

@@ -647,7 +647,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 				return "Оружие в руках цели уже заговорено Хваткой: осечка и так будет."
 		return "В руках у цели нет боевого огнестрела: лазеры, энергия и игрушки заговору не поддаются."
 	if(lead_total() < 1)
-		return "Нужна единица Свинца."
+		return lead_short_reason(1)
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/hex_guns(mob/living/victim)
@@ -735,7 +735,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	if(origin_area.area_flags & NOTELEPORT)
 		return "Зона закрыта для телепортации: Рикошет не унесёт."
 	if(check_cost && lead_total() < 1)
-		return "Нужна единица Свинца."
+		return lead_short_reason(1)
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/ricochet(mob/living/user)
@@ -839,7 +839,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	if(victim.has_status_effect(/datum/status_effect/heretic_lead_heavy))
 		return "Цель уже тяжелеет от свинца."
 	if(check_cost && lead_total() < HERETIC_LEAD_NAMED_COST)
-		return "Нужно [HERETIC_LEAD_NAMED_COST] Свинца; сейчас [lead_total()]."
+		return lead_short_reason(HERETIC_LEAD_NAMED_COST)
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/fire_named(mob/living/user, mob/living/victim)
@@ -917,7 +917,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 	if(!isopenturf(center) || center.z != user.z || get_dist(user, center) > HERETIC_LEAD_RAIN_RANGE)
 		return "Выберите видимый пол не дальше [HERETIC_LEAD_RAIN_RANGE] клеток."
 	if(check_cost && lead_total() < rain_cost())
-		return "Нужно [rain_cost()] Свинца; сейчас [lead_total()]."
+		return lead_short_reason(rain_cost())
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/rain(mob/living/user, atom/target)

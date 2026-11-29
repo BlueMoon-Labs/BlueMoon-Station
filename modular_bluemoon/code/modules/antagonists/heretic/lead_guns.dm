@@ -485,6 +485,12 @@
 	var/obj/item/heretic_path_relic/lead_revolver/revolver = recipe?.new_path_relic_ref?.resolve()
 	return QDELETED(revolver) ? null : revolver
 
+/// Ссылка на реликвию появляется при сборке и остаётся после уничтожения револьвера.
+/datum/eldritch_knowledge/base_lead/proc/revolver_made()
+	var/datum/antagonist/heretic/heretic = owner_heretic()
+	var/datum/eldritch_knowledge/lead_relic/recipe = heretic?.get_knowledge(/datum/eldritch_knowledge/lead_relic)
+	return !isnull(recipe?.new_path_relic_ref)
+
 /// Первый живой, в чьих вещах лежит предмет: в руке, в кармане или в сумке.
 /proc/heretic_lead_holder(obj/item/item)
 	for(var/atom/place = item.loc, place && !isturf(place), place = place.loc)
@@ -494,6 +500,8 @@
 
 /datum/eldritch_knowledge/base_lead/proc/recall_block_reason(mob/living/user, obj/item/heretic_path_relic/lead_revolver/revolver, cost)
 	if(!revolver)
+		if(!revolver_made())
+			return "Шестизарядник ещё не собран: положите гильзу и лист железа на руну."
 		return "Шестизарядника больше нет: соберите новый на руне из гильзы и листа железа."
 	if(user.is_holding(revolver))
 		return "Шестизарядник уже у вас в руке."
@@ -512,7 +520,7 @@
 	if(place_area.area_flags & NOTELEPORT)
 		return "Шестизарядник в зоне, закрытой для телепортации: оттуда его не вырвать."
 	if(lead_total() < cost)
-		return "Для призыва издалека нужен Свинец ([cost]), а барабан и патронташ пусты. Вне боя Свинец копится сам."
+		return "Шестизарядник не при вас, призыв издалека стоит Свинца. [lead_short_reason(cost)]"
 	return null
 
 /// Нулевой жезл в руке держащего или свежая святая вода на револьвере срывают призыв издалека.

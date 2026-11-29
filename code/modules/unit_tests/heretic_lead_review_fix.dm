@@ -203,3 +203,44 @@
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_lead_test_patina_unseen), hud, convert), 1 SECONDS, "патина у бывшего еретика"), "Потерявший роль патину больше не видит.")
 	qdel(curse)
 	TEST_ASSERT(!LAZYLEN(gun.update_on_z), "Снятый заговор не оставляет патину в списке этажа ствола.")
+
+/// Призыв до сборки Шестизарядника говорит собрать его, а не «больше нет»; после уничтожения - «больше нет».
+/datum/unit_test/heretic_lead_recall_unbuilt/Run()
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_LEAD)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lead/lead = heretic.get_knowledge(/datum/eldritch_knowledge/base_lead)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/lead_relic)
+	var/reason = lead.recall_block_reason(user, lead.own_revolver(), 1)
+	TEST_ASSERT(findtext(reason, "ещё не собран") && !findtext(reason, "больше нет"), "До сборки призыв зовёт собрать револьвер: [reason]")
+	var/obj/item/heretic_path_relic/lead_revolver/revolver = heretic_lead_test_revolver(heretic, user)
+	qdel(revolver)
+	reason = lead.recall_block_reason(user, lead.own_revolver(), 1)
+	TEST_ASSERT(findtext(reason, "больше нет"), "Уничтоженный револьвер - «больше нет»: [reason]")
+
+/// Отказ по Свинцу говорит, когда накопится Тлеющий запас и откуда ещё взять Свинец.
+/datum/unit_test/heretic_lead_short_reason/Run()
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_LEAD)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	user.forceMove(heretic_lead_test_spot(1, 1))
+	var/datum/eldritch_knowledge/base_lead/lead = heretic.get_knowledge(/datum/eldritch_knowledge/base_lead)
+	lead.combat_resource = 0
+	lead.bandolier = 0
+	lead.mark_combat()
+	var/reason = lead.trap_block_reason(user, user)
+	TEST_ASSERT(findtext(reason, "Нужно [HERETIC_LEAD_TRAP_COST] Свинца, сейчас 0."), "Отказ ловушки называет цену и запас: [reason]")
+	TEST_ASSERT(findtext(reason, "только без боя, ещё [HERETIC_LEAD_RESERVE_CALM / (1 SECONDS)] с"), "В бою отказ говорит, что запас копится без боя: [reason]")
+	TEST_ASSERT(findtext(reason, "гильзы") && findtext(reason, "клинок"), "Отказ называет другие источники Свинца: [reason]")
+	lead.last_combat_at = -INFINITY
+	lead.stop_reserve()
+	lead.schedule_reserve()
+	reason = lead.trap_block_reason(user, user)
+	TEST_ASSERT(findtext(reason, "единица через [HERETIC_LEAD_RESERVE_PERIOD / (1 SECONDS)] с"), "Вне боя отказ называет срок следующей единицы: [reason]")
+	var/obj/item/heretic_path_relic/lead_revolver/revolver = heretic_lead_test_revolver(heretic, user)
+	user.dropItemToGround(revolver)
+	revolver.forceMove(heretic_lead_test_spot(3, 3))
+	lead.combat_resource = 0
+	reason = lead.recall_block_reason(user, revolver, 1)
+	TEST_ASSERT(findtext(reason, "Нужно 1 Свинца, сейчас 0.") && findtext(reason, "единица через"), "Призыв издалека без Свинца объясняет так же: [reason]")
+	lead.combat_resource = HERETIC_LEAD_RESERVE_CAP
+	reason = lead.trap_block_reason(user, user)
+	TEST_ASSERT_NULL(reason, "Со Свинцом ловушка доступна.")

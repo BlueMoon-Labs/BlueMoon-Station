@@ -96,7 +96,7 @@
 	user.dropItemToGround(revolver)
 	revolver.forceMove(closet)
 	recall.charge_counter = recall.charge_max
-	TEST_ASSERT(!recall.can_cast(user, FALSE, TRUE) && findtext(recall.heretic_failure_reason, "нужен Свинец"), "Без Свинца призыв издалека называет цену: [recall.heretic_failure_reason]")
+	TEST_ASSERT(!recall.can_cast(user, FALSE, TRUE) && findtext(recall.heretic_failure_reason, "издалека стоит Свинца. Нужно 1 Свинца"), "Без Свинца призыв издалека называет цену: [recall.heretic_failure_reason]")
 	lead.combat_resource = 2
 	lead.mark_combat()
 	TEST_ASSERT(recall.cast_check(FALSE, user), "Призыв из шкафа доступен: [recall.heretic_failure_reason]")
