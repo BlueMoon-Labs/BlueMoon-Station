@@ -191,7 +191,7 @@
 						assignment = "blobbernaut"
 
 				serialized["assignment"] = assignment
-
+				serialized["mind_job"] = "[mind.assigned_role]"
 				if (!was_special)
 					alive += list(serialized)
 		else if(!compact_mode)
