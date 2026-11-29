@@ -214,7 +214,7 @@
 	if(downloading_app || !has_ntnet())
 		return FALSE
 	var/datum/computer_file/program/P = SSnetworks.station_network?.find_ntnet_file_by_name(filename)
-	if(!istype(P) || !P.available_on_ntnet || P.available_on_syndinet)
+	if(!istype(P) || !P.available_on_ntnet || P.available_on_syndinet || istype(P, /datum/computer_file/program/messenger))
 		return FALSE
 	if(find_installed_app(P.filename))
 		return FALSE
@@ -262,7 +262,7 @@
 	data["categories"] = list(PROGRAM_CATEGORY_CREW, PROGRAM_CATEGORY_ENGI, PROGRAM_CATEGORY_ROBO, PROGRAM_CATEGORY_SUPL, PROGRAM_CATEGORY_MISC, PROGRAM_CATEGORY_SCIENCE, PROGRAM_CATEGORY_SECURITY, PROGRAM_CATEGORY_GAMES)
 	data["programs"] = list()
 	for(var/datum/computer_file/program/P in SSnetworks.station_network?.available_station_software)
-		if(!istype(P) || !P.available_on_ntnet || P.available_on_syndinet)
+		if(!istype(P) || !P.available_on_ntnet || P.available_on_syndinet || istype(P, /datum/computer_file/program/messenger))
 			continue
 		data["programs"] += list(list(
 			"filename" = P.filename,
