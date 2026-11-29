@@ -589,7 +589,7 @@ const TrainingTargets = () => {
   const [zone, setZone] = useState('pve');
   const [template, setTemplate] = useState('human');
   const [active, setActive] = useState(false);
-  const canUseAi = !['human', 'runner', 'armored', 'corpse'].includes(template);
+  const canUseAi = !['human', 'runner', 'armored', 'armed', 'corpse'].includes(template);
   const noRoom = data.target_room === undefined ? limitReached(data.targets.length, data.target_limit, data.stand) : !data.target_room;
   return (
     <>

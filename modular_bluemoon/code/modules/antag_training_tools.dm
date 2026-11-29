@@ -176,6 +176,7 @@ GLOBAL_LIST_INIT(antag_training_creatures, list(
 	"human" = list("name" = "Человек без брони", "type" = /mob/living/carbon/human),
 	"runner" = list("name" = "Бегущий человек", "type" = /mob/living/carbon/human, "runner" = TRUE),
 	"armored" = list("name" = "Человек в бронежилете", "type" = /mob/living/carbon/human, "armored" = TRUE),
+	"armed" = list("name" = "Человек с пистолетом", "type" = /mob/living/carbon/human, "armed" = /obj/item/gun/ballistic/automatic/pistol),
 	"corpse" = list("name" = "Тело для ритуала", "type" = /mob/living/carbon/human, "dead" = TRUE),
 	"carp" = list("name" = "Космический карп", "type" = /mob/living/simple_animal/hostile/carp),
 	"bear" = list("name" = "Медведь", "type" = /mob/living/simple_animal/hostile/bear),
@@ -480,6 +481,9 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(template["armored"])
 			human.equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest, ITEM_SLOT_OCLOTHING)
 			human.equip_to_slot_or_del(new /obj/item/clothing/head/helmet, ITEM_SLOT_HEAD)
+		if(template["armed"])
+			var/gun_type = template["armed"]
+			human.put_in_hands(new gun_type(location))
 		if(template["dead"])
 			human.death()
 		if(template["runner"])
@@ -544,9 +548,11 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		stale.Insert(position, body)
 	return stale
 
-/// Тело ещё нужно: его держат руки, руна, упражнение, практика или сценарий; при reclaiming ещё охота еретика и контейнер.
+/// Тело ещё нужно: его держат руки, руна (в обряде или в клетке от неё), упражнение, практика или сценарий; при reclaiming ещё охота еретика и контейнер.
 /datum/antag_training_arena/proc/target_in_use(mob/living/body, reclaiming = FALSE)
 	if(GLOB.heretic_ritual_reservations[body] || body.pulledby || body.buckled || length(body.buckled_mobs) || session_of(body))
+		return TRUE
+	if(isturf(body.loc) && (locate(/obj/effect/eldritch) in range(1, body)))
 		return TRUE
 	if(reclaiming && !isturf(body.loc))
 		return TRUE
@@ -905,11 +911,15 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(body.stat == DEAD && can_manage_target(body) && !arena.target_in_use(body))
 			. += body
 
-/// Удаление своей цели где угодно, кроме случая, когда внутри неё игрок или участник.
+/// Удаление своей цели где угодно, кроме случаев, когда внутри неё игрок или участник или она идёт в обряд еретика.
 /datum/antag_training_session/proc/delete_target(atom/movable/target)
-	for(var/mob/living/inside in target.GetAllContents())
-		if(inside != target && (inside.key || arena.session_of(inside)))
-			practice_message("Внутри [target.name] - [inside.name]. Сначала выпустите его, потом удаляйте цель.")
+	for(var/atom/movable/inside as anything in target.GetAllContents())
+		if(GLOB.heretic_ritual_reservations[inside])
+			practice_message("[target.name] сейчас лежит в обряде на руне еретика. Дождитесь конца обряда или прервите его, потом удаляйте цель.")
+			return FALSE
+		var/mob/living/held = inside
+		if(inside != target && isliving(held) && (held.key || arena.session_of(held)))
+			practice_message("Внутри [target.name] - [held.name]. Сначала выпустите его, потом удаляйте цель.")
 			return FALSE
 	log_game("Полигон: [key_name(current_body)] удаляет учебную цель [target.name].")
 	if(isliving(target))

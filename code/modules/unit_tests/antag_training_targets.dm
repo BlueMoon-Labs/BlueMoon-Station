@@ -90,6 +90,7 @@
 	var/mob/living/carbon/human/second_dead = training_target_of(owner)
 	second_dead.death()
 	var/mob/living/carbon/human/on_rune = training_target_of(owner, "corpse")
+	on_rune.forceMove(owner.arena.zones["laboratory"]["target"])
 	var/obj/effect/eldritch/big/rune = new(get_turf(on_rune))
 	TEST_ASSERT(rune.reserve_atoms(list(on_rune)), "Руна держит тело.")
 	var/mob/living/carbon/human/foreign = training_target_of(stranger, "corpse")
@@ -107,3 +108,48 @@
 	owner.last_feedback = null
 	training_squad_act(owner, "spawn", list("id" = "human", "zone" = "pve"))
 	TEST_ASSERT(findtext(owner.last_feedback, "[ANTAG_TRAINING_TARGET_LIMIT]"), "Отказ при полном лимите называет предел: [owner.last_feedback].")
+
+/// «Человек с пистолетом» держит боевой пистолет полигона: его берёт Сглаз ствола, он считается для Мгновения и уходит вместе с целью.
+/datum/unit_test/antag_training_armed_target/Run()
+	var/datum/antag_training_session/session = allocate_training_session()
+	TEST_ASSERT(session.prepare(), "Полигон должен подготовиться.")
+	TEST_ASSERT(session.prepare_path(PATH_LEAD, 1), "Подготовлен путь Свинца.")
+	var/datum/antag_training_arena/arena = session.arena
+	var/mob/living/carbon/human/gunman = training_target_of(session, "armed", "range")
+	TEST_ASSERT_NOTNULL(gunman, "Цель с пистолетом создана.")
+	var/obj/item/gun/ballistic/gun = locate() in gunman.held_items
+	TEST_ASSERT_NOTNULL(gun, "Пистолет в руке цели.")
+	TEST_ASSERT(heretic_lead_armed(gunman), "Цель вооружена для Мгновения.")
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(session.current_body)
+	var/datum/eldritch_knowledge/base_lead/lead = heretic.get_knowledge(/datum/eldritch_knowledge/base_lead)
+	TEST_ASSERT_EQUAL(length(lead.hex_guns(gunman)), 1, "Сглаз ствола берёт пистолет цели.")
+	TEST_ASSERT(gun.training_origin?.resolve() == arena, "Пистолет принадлежит полигону и не уйдёт с него.")
+	TEST_ASSERT(session.delete_target(gunman), "Цель удаляется.")
+	TEST_ASSERT(QDELETED(gun), "Пистолет удаляется вместе с целью.")
+	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_LEAD]
+	var/target_name = GLOB.antag_training_creatures["armed"]["name"]
+	TEST_ASSERT(findtext(path.combat_practice, "«[target_name]»") && HERETIC_LEAD_STANDOFF_SHOOTERS == 3, "Совет Свинца ведёт к цели с пистолетом и называет троих для Мгновения.")
+
+/// Тело в идущем обряде пульт не удаляет и объясняет почему; тело у руны не уходит под чистку залежавшихся.
+/datum/unit_test/antag_training_target_ritual_guard/Run()
+	var/datum/antag_training_session/session = allocate_training_session()
+	TEST_ASSERT(session.prepare(), "Полигон должен подготовиться.")
+	var/datum/antag_training_arena/arena = session.arena
+	var/mob/living/carbon/human/offered = training_target_of(session, "corpse")
+	var/obj/effect/eldritch/big/rune = new(get_turf(offered))
+	TEST_ASSERT(rune.reserve_atoms(list(offered)), "Руна держит тело.")
+	session.last_feedback = null
+	training_squad_act(session, "target_delete", list("id" = REF(offered)))
+	TEST_ASSERT(!QDELETED(offered), "Тело в обряде не удаляется.")
+	TEST_ASSERT(findtext(session.last_feedback, "обряд"), "Отказ называет обряд: [session.last_feedback].")
+	rune.release_atoms()
+
+	var/mob/living/carbon/human/laid = training_target_of(session, "corpse")
+	laid.forceMove(get_step(rune, EAST))
+	training_age_corpse(laid)
+	TEST_ASSERT(!(laid in arena.stale_dead_targets()), "Тело у руны не залежалось.")
+	TEST_ASSERT(!(laid in session.own_dead_targets()), "Кнопка «Убрать моих мёртвых» тело у руны не трогает.")
+	qdel(rune)
+	TEST_ASSERT(laid in arena.stale_dead_targets(), "Без руны рядом залежавшееся тело уступает место.")
+	training_squad_act(session, "target_delete", list("id" = REF(offered)))
+	TEST_ASSERT(QDELETED(offered), "После обряда тело удаляется.")
