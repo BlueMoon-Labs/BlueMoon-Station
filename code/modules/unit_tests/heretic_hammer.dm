@@ -919,7 +919,7 @@
 	)
 	for(var/knowledge_type in expected)
 		var/datum/eldritch_knowledge/knowledge = new knowledge_type
-		var/text = "[knowledge.summary] [jointext(knowledge.details || list(), " ")] [jointext(knowledge.resource_rules || list(), " ")]"
+		var/text = "[knowledge.summary] [jointext(knowledge.details || list(), " ")] [jointext(knowledge.resource_rules || list(), " ")] [knowledge.passive_desc]"
 		for(var/fragment in expected[knowledge_type])
 			TEST_ASSERT(findtext(text, fragment), "[knowledge_type]: в кодексе есть «[fragment]».")
 		qdel(knowledge)
