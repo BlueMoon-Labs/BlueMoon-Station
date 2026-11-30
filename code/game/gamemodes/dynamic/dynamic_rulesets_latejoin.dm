@@ -169,7 +169,7 @@
 	restricted_roles = list("AI", "Cyborg", "Positronic Brain")  //BLUEMOON CHANGES
 	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM)
 	required_candidates = 1
-	weight = 8
+	weight = 10
 	// Тот же медленный еретик, что и мидраунд-пробуждение (см. crew_conversion/heretic),
 	// только с латеджойна: до первых жертв полчаса-час тихого фарма влияний,
 	// поэтому цена и вес в нагрузке директора ниже агента.
