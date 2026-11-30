@@ -83,6 +83,7 @@
 #include "ai_boss_tactics.dm"
 #include "ai_controller_gc.dm"
 #include "ai_hazard_avoidance.dm"
+#include "ai_hit_and_run.dm"
 #include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
 #include "ai_target_threat.dm"

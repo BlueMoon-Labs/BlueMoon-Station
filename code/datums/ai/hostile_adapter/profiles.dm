@@ -88,6 +88,7 @@
 		/datum/ai_planning_subtree/take_cover_when_pinned,
 		/datum/ai_planning_subtree/pack_encircle,
 		/datum/ai_planning_subtree/tactical_approach,
+		/datum/ai_planning_subtree/melee_hit_and_run,
 		/datum/ai_planning_subtree/hostile_melee/melee_only,
 	)
 	idle_behavior = /datum/idle_behavior/idle_random_walk/hostile_ambience
@@ -148,6 +149,7 @@
 		// скопировавшим дальнобойность мимикам их ranged-ветку.
 		/datum/ai_planning_subtree/take_cover_when_pinned,
 		/datum/ai_planning_subtree/tactical_approach,
+		/datum/ai_planning_subtree/melee_hit_and_run,
 		/datum/ai_planning_subtree/hostile_melee/melee_only,
 	)
 	idle_behavior = /datum/idle_behavior/idle_random_walk/hostile_ambience

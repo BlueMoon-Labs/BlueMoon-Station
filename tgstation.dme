@@ -826,6 +826,7 @@
 #include "code\datums\ai\subtrees\hostile_fsm.dm"
 #include "code\datums\ai\subtrees\maintain_distance.dm"
 #include "code\datums\ai\subtrees\mecha_pilot_operate.dm"
+#include "code\datums\ai\subtrees\melee_hit_and_run.dm"
 #include "code\datums\ai\subtrees\opportunistic_ventcrawler.dm"
 #include "code\datums\ai\subtrees\pack_encircle.dm"
 #include "code\datums\ai\subtrees\ranged_skirmish.dm"
