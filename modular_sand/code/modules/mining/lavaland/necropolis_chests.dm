@@ -771,12 +771,6 @@
 	w_class = WEIGHT_CLASS_SMALL //why the fuck are they large anyways
 
 //legion
-/obj/structure/closet/crate/necropolis/tendril/legion_loot
-	name = "screeching legion crate"
-
-/obj/structure/closet/crate/necropolis/tendril/legion_loot/PopulateContents(spawn_cell)
-	. = ..(spawn_cell = FALSE) // I hate the previous guy who wrote a lot of bad code instead of this 1 line
-
 /obj/structure/closet/crate/necropolis/legion
 	name = "echoing legion crate"
 

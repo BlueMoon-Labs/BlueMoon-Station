@@ -43,7 +43,7 @@ Removes slaughterlings (because they are bullshit), instead replacing them with 
 		else
 			INVOKE_ASYNC(src, PROC_REF(triple_charge))
 
-/mob/living/simple_animal/hostile/megafauna/bubblegum/charge()
+/mob/living/simple_animal/hostile/megafauna/bubblegum/proc/charge()
 	bloodsmacks()
 	var/turf/T = get_turf(target)
 	if(!T || T == loc || T.z != z)
@@ -85,7 +85,7 @@ Removes slaughterlings (because they are bullshit), instead replacing them with 
 			L.apply_damage(40, BRUTE, limb_to_hit, L.run_armor_check(limb_to_hit, "melee"), 0, 0, CANT_WOUND) // You really, really, really better not stand in blood!
 	sleep(3)
 
-/mob/living/simple_animal/hostile/megafauna/bubblegum/blood_warp()
+/mob/living/simple_animal/hostile/megafauna/bubblegum/proc/blood_warp()
 	var/turf/target_turf = get_turf(target)
 	if(!target_turf || target_turf.z != z)
 		return
