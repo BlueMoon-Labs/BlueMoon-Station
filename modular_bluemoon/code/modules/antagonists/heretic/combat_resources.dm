@@ -69,7 +69,7 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 /obj/effect/proc_holder/spell/proc/heretic_require_knowledge(mob/user, silent, knowledge_type, resource_cost = 0)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/knowledge = heretic?.get_knowledge(knowledge_type)
-	if(!heretic_check(user, isliving(user) && knowledge && !heretic.role_removed && heretic.owner?.current == user && !heretic_incapacitated(user), silent, "Нужно изучить соответствующее знание своего пути."))
+	if(!heretic_check(user, isliving(user) && knowledge && !heretic.role_removed && heretic.owner?.current == user && !heretic_incapacitated(user, usable_while_grabbed), silent, "Нужно изучить соответствующее знание своего пути."))
 		return FALSE
 	return heretic_check(user, knowledge.combat_resource >= resource_cost, silent, "Нужно [resource_cost] ед. ресурса «[knowledge.combat_resource_name]»; сейчас [knowledge.combat_resource].")
 

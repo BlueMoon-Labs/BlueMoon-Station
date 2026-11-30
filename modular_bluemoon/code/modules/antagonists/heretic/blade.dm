@@ -33,6 +33,27 @@
 	route = PATH_BLADE
 	block_chance = 0
 	var/datum/mind/bound_mind
+	/// Клинок лежит в сумке, на поясе или в кармане - вынутый, он бьёт из ножен.
+	var/sheathed = FALSE
+	var/drawn_at = -1
+
+/obj/item/melee/sickly_blade/duelist/on_enter_storage(datum/component/storage/concrete/master)
+	. = ..()
+	sheathed = TRUE
+
+/obj/item/melee/sickly_blade/duelist/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(slot & ITEM_SLOT_HANDS)
+		drawn_at = sheathed ? world.time : -1
+		sheathed = FALSE
+	else if(slot & (ITEM_SLOT_BELT | ITEM_SLOT_POCKETS | ITEM_SLOT_SUITSTORE | ITEM_SLOT_BACK))
+		sheathed = TRUE
+
+/obj/item/melee/sickly_blade/duelist/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	. = ..()
+	if(isturf(loc))
+		sheathed = FALSE
+		drawn_at = -1
 
 /datum/eldritch_knowledge/base_blade
 	name = "Принцип поединка"
@@ -99,6 +120,13 @@
 	var/thrust_timer
 	var/thrust_failure
 	var/datum/weakref/thrust_line_ref
+	/// Гарда: меченый, чей следующий удар вплотную клинок отобьёт сам.
+	var/datum/weakref/guard_target
+	var/guard_until = 0
+	/// Остриё: стрелок, чью пулю отбил клинок.
+	var/datum/weakref/point_target
+	var/point_until = 0
+	COOLDOWN_DECLARE(sheath_cooldown)
 
 /datum/eldritch_knowledge/base_blade/New()
 	var/list/lines = details.Copy()
@@ -115,13 +143,16 @@
 	if(isliving(user))
 		body_ref = WEAKREF(user)
 		RegisterSignal(user, COMSIG_MOB_ITEM_ATTACK, PROC_REF(on_item_attack))
+		RegisterSignal(user, COMSIG_LIVING_RUN_BLOCK, PROC_REF(guard_block))
 
 /datum/eldritch_knowledge/base_blade/proc/unwatch_body()
 	var/mob/living/body = body_ref?.resolve()
 	if(body)
-		UnregisterSignal(body, COMSIG_MOB_ITEM_ATTACK)
+		UnregisterSignal(body, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_LIVING_RUN_BLOCK))
 	body_ref = null
 	backstab_ref = null
+	guard_target = null
+	point_target = null
 
 /datum/eldritch_knowledge/base_blade/on_life(mob/user)
 	if(combat_resource >= HERETIC_BLADE_IDLE_TEMPO_CAP || !COOLDOWN_FINISHED(src, idle_tempo) || user.stat != CONSCIOUS)
@@ -257,8 +288,8 @@
 	if(istype(duelist))
 		duelist.bound_mind = user?.mind
 
-/datum/eldritch_knowledge/base_blade/proc/held_blade(mob/living/user)
-	if(!user?.mind || heretic_incapacitated(user))
+/datum/eldritch_knowledge/base_blade/proc/held_blade(mob/living/user, ignore_grab = FALSE)
+	if(!user?.mind || heretic_incapacitated(user, ignore_grab))
 		return null
 	var/datum/antagonist/heretic/heretic = user.mind.has_antag_datum(/datum/antagonist/heretic)
 	if(heretic?.get_knowledge(type) != src)
@@ -320,6 +351,10 @@
 	var/datum/eldritch_knowledge/blade_guard/guard = heretic?.get_knowledge(/datum/eldritch_knowledge/blade_guard)
 	if(guard)
 		user.adjustStaminaLoss(-guard.passive_values[guard.passive_level])
+	open_riposte(user, attacker)
+
+/// Окно ответного удара по attacker на 5 секунд.
+/datum/eldritch_knowledge/base_blade/proc/open_riposte(mob/living/user, mob/living/attacker)
 	if(!heretic_can_affect(user, attacker, chargecost = 0))
 		return
 	riposte_target = WEAKREF(attacker)
@@ -516,6 +551,7 @@
 	if(!proximity_flag || !held_blade(user) || !heretic_can_affect(user, target, chargecost = 0))
 		return
 	COOLDOWN_START(src, idle_tempo, HERETIC_BLADE_IDLE_TEMPO_DELAY)
+	sheath_strike(user, target)
 	if(world.time >= next_strike_tempo || user.has_status_effect(/datum/status_effect/heretic_blade_dance))
 		gain_combat_resource()
 		next_strike_tempo = world.time + 4 SECONDS
@@ -778,6 +814,9 @@
 	projectile.ignore_source_check = TRUE
 	projectile.setAngle(SIMPLIFY_DEGREES(projectile.Angle + pick(-HERETIC_BLADE_DEFLECT_TURN, HERETIC_BLADE_DEFLECT_TURN)))
 	source.visible_message(span_warning("[source] отбивает [projectile] тёмным клинком в сторону!"), span_notice("Вы отбиваете [projectile] в сторону."))
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(source)
+	var/datum/eldritch_knowledge/base_blade/blade = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	blade?.mark_shooter(source, projectile.firer)
 
 /datum/eldritch_knowledge/blade_disarm
 	name = "Обезоруживание"
@@ -786,6 +825,7 @@
 		"Оружие, щит или дубинка отлетают на 2 клетки в сторону от вас; стена остановит их раньше.",
 		"Одну цель можно обезоружить раз в 6 секунд, приросший к руке предмет не выпадет.",
 		"Цель с пустой активной рукой после вашего ответного удара 3 секунды годится для Клинка у горла.",
+		"Здесь выбирается школа клинка - Гарда, Остриё или Ножны; сменить её можно только сбросом пути.",
 	)
 	role = HERETIC_ROLE_CONTROL
 	gain_text = "Я различаю в толпе лишь одно движение."
@@ -796,6 +836,109 @@
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_blade/blade = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
 	blade?.disarm(user, target)
+	blade?.arm_guard(user, target)
+
+/datum/eldritch_knowledge/base_blade/proc/school_is(mob/living/user, id)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	return heretic?.get_knowledge(type) == src && heretic.subpath_is(id)
+
+/// Держит только чужая хватка: без неё еретик мог бы действовать.
+/datum/eldritch_knowledge/base_blade/proc/held_only_by_grab(mob/living/user)
+	return heretic_incapacitated(user) && !heretic_incapacitated(user, TRUE)
+
+/datum/eldritch_knowledge/base_blade/proc/guard_escape_reason(mob/living/user)
+	if(!school_is(user, HERETIC_SUBPATH_BLADE_GUARD))
+		return "Вас крепко держат: из хватки Выжидание вырывает только Гарда."
+	if(!held_blade(user, TRUE))
+		return "Возьмите собственный тёмный клинок в руку."
+	if(combat_resource < HERETIC_BLADE_GUARD_ESCAPE_COST)
+		return "Чтобы вырваться из хватки, нужен [HERETIC_BLADE_GUARD_ESCAPE_COST] Темп, сейчас [combat_resource]."
+	return null
+
+/// Гарда: Выжидание в крепкой хватке за Темп вырывает еретика и открывает ответ держащему.
+/datum/eldritch_knowledge/base_blade/proc/guard_escape(mob/living/user)
+	var/mob/living/holder = user.pulledby
+	if(!holder || guard_escape_reason(user) || !spend_combat_resource(HERETIC_BLADE_GUARD_ESCAPE_COST))
+		return FALSE
+	holder.stop_pulling()
+	COOLDOWN_START(src, idle_tempo, HERETIC_BLADE_IDLE_TEMPO_DELAY)
+	open_riposte(user, holder)
+	heretic_blade_reflex_fx(user, holder)
+	playsound(user, 'modular_bluemoon/sound/heretic/parry.ogg', 60, TRUE)
+	user.visible_message(span_danger("[user] выворачивается из хватки [holder], и тёмный клинок уже смотрит ему в лицо!"), span_notice("Гарда: вы вырвались из хватки, ответ по [holder] открыт."))
+	log_combat(user, holder, "вырывается из хватки Гардой")
+	if(offhand_free(user))
+		begin_parry(user)
+	return TRUE
+
+/// Гарда: после взрыва Метки Клинка следующий удар меченого вплотную клинок отбивает сам.
+/datum/eldritch_knowledge/base_blade/proc/arm_guard(mob/living/user, mob/living/target)
+	if(!isliving(target) || !school_is(user, HERETIC_SUBPATH_BLADE_GUARD))
+		return FALSE
+	guard_target = WEAKREF(target)
+	guard_until = world.time + HERETIC_BLADE_GUARD_MARK_WINDOW
+	return TRUE
+
+/datum/eldritch_knowledge/base_blade/proc/guard_block(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
+	SIGNAL_HANDLER
+	if(return_list?[HERETIC_BLOCK_ABSORBED] || world.time >= guard_until || (attack_type & (ATTACK_TYPE_PROJECTILE | ATTACK_TYPE_THROWN)) || !heretic_blade_blockable(real_attack, damage, attack_type, return_list))
+		return BLOCK_NONE
+	var/mob/living/aggressor = heretic_blade_aggressor(object, attacker)
+	if(!isliving(aggressor) || aggressor != guard_target?.resolve() || !source.Adjacent(aggressor) || !held_blade(source) || !school_is(source, HERETIC_SUBPATH_BLADE_GUARD))
+		return BLOCK_NONE
+	guard_target = null
+	guard_until = 0
+	record_parry(source, aggressor)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(source)
+	heretic?.advance_combat_deed(aggressor, PATH_BLADE)
+	heretic_blade_reflex_fx(source, aggressor)
+	playsound(source, 'modular_bluemoon/sound/heretic/parry.ogg', 60, TRUE)
+	source.visible_message(span_warning("Тёмный клинок в руке [source] сам встречает [attack_text]!"), span_notice("Гарда: клинок отбил [attack_text] меченого."))
+	return_list?[HERETIC_BLOCK_ABSORBED] = TRUE
+	return BLOCK_SUCCESS
+
+/// Остриё: стрелок, чью пулю отбил клинок, на HERETIC_BLADE_POINT_MARK_DURATION становится мишенью Выпада.
+/datum/eldritch_knowledge/base_blade/proc/mark_shooter(mob/living/user, mob/living/shooter)
+	if(!isliving(shooter) || shooter == user || shooter.stat == DEAD || heretic_mansus_ally(user, shooter) || !school_is(user, HERETIC_SUBPATH_BLADE_POINT))
+		return FALSE
+	point_target = WEAKREF(shooter)
+	point_until = world.time + HERETIC_BLADE_POINT_MARK_DURATION
+	shooter.balloon_alert(user, "мишень острия!")
+	return TRUE
+
+/datum/eldritch_knowledge/base_blade/proc/point_marked(mob/living/user, mob/living/victim)
+	return victim && world.time < point_until && point_target?.resolve() == victim && school_is(user, HERETIC_SUBPATH_BLADE_POINT)
+
+/datum/eldritch_knowledge/base_blade/proc/lunge_cooldown(mob/living/user)
+	return school_is(user, HERETIC_SUBPATH_BLADE_POINT) ? HERETIC_BLADE_POINT_LUNGE_COOLDOWN : HERETIC_BLADE_LUNGE_COOLDOWN
+
+/datum/eldritch_knowledge/base_blade/proc/throat_cooldown(mob/living/user)
+	return school_is(user, HERETIC_SUBPATH_BLADE_SHEATH) ? HERETIC_BLADE_SHEATH_THROAT_COOLDOWN : HERETIC_BLADE_THROAT_COOLDOWN
+
+/// Ножны: первый удар в HERETIC_BLADE_SHEATH_WINDOW после того, как клинок вынут из сумки, кармана или с пояса, валит как Хватка со спины.
+/datum/eldritch_knowledge/base_blade/proc/sheath_strike(mob/living/user, mob/living/victim)
+	var/obj/item/melee/sickly_blade/duelist/blade = user.get_active_held_item()
+	if(!istype(blade) || blade.bound_mind != user.mind || blade.drawn_at < 0)
+		return FALSE
+	var/drawn_at = blade.drawn_at
+	blade.drawn_at = -1
+	if(world.time > drawn_at + HERETIC_BLADE_SHEATH_WINDOW || !isliving(victim) || victim.stat == DEAD || !school_is(user, HERETIC_SUBPATH_BLADE_SHEATH) || !COOLDOWN_FINISHED(src, sheath_cooldown))
+		return FALSE
+	COOLDOWN_START(src, sheath_cooldown, HERETIC_BLADE_SHEATH_COOLDOWN)
+	victim.Paralyze(HERETIC_BLADE_BACKSTAB_PARALYZE)
+	victim.apply_damage(HERETIC_BLADE_BACKSTAB_BRUTE, BRUTE, BODY_ZONE_CHEST)
+	heretic_blade_backstab_fx(user, victim)
+	victim.balloon_alert(user, "удар из ножен!")
+	to_chat(victim, span_userdanger("Клинок бьёт прямо из ножен! Тело не слушается."))
+	log_combat(user, victim, "бьёт клинком из ножен")
+	hint_throat(user, victim)
+	return TRUE
+
+/datum/heretic_subpath/blade/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_blade/blade = heretic.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	if(blade)
+		blade.guard_target = null
+		blade.point_target = null
 
 /datum/eldritch_knowledge/spell/blade_lunge
 	name = "Шаг между ударами"
@@ -804,7 +947,7 @@
 		"Удар выпада: 20 ушибов, 20 урона выносливости и падение на 1,5 секунды.",
 		"По только что парированному врагу выпад проводит ещё и ответный удар.",
 		"Стены, столы и закрытые двери на пути отменяют выпад, Темп и перезарядка остаются.",
-		"Промах по полу рядом с врагом наводит выпад на него. Перезарядка 10 секунд.",
+		"Промах по полу рядом с врагом наводит выпад на него. Перезарядка 10 секунд, с Остриём 6.",
 	)
 	role = HERETIC_ROLE_ATTACK
 	gain_text = "Расстояние - лишь пауза между двумя ударами. Я её сокращаю."
@@ -889,7 +1032,7 @@
 		"Заложник не двигается сам и идёт за вами шагом, обряд сердцем над ним работает; его можно растолкать за 2 секунды.",
 		"Цель охоты у горла сердце уводит разрезом в изнанку за 1,5 секунды; нулевой жезл по любому из вас снимает захват.",
 		"Захват срывается, если вы отойдёте дальше клетки, упадёте, вас оглушат, ударят на 15+ урона или клинок выпадет из руки.",
-		"После захвата цель до минуты невосприимчива к нему и 15 секунд - к любому захвату. Перезарядка 45 секунд.",
+		"После захвата цель до минуты невосприимчива к нему и 15 секунд - к любому захвату. Перезарядка 45 секунд, с Ножнами 35.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Остриё замерло у самой кожи. Теперь он слушает каждое моё слово."
@@ -1176,15 +1319,20 @@
 
 /obj/effect/proc_holder/spell/self/heretic_blade/parry
 	name = "Выжидание"
-	desc = "За 2 секунды отбейте три удара или выстрела своим клинком; улучшенное Выжидание длится 3 секунды и даёт четыре блока. Каждый выстрел тратит блок, а пули и лазеры спереди в секторе 90 градусов отлетают в сторону. Вторая рука должна быть свободна или держать хватку Мансуса, после вознесения это не нужно. Парирование даёт бесплатный ответный удар. Без клинка в руке кнопка зовёт ваш клинок с пола не дальше 7 клеток, раз в 10 секунд."
+	desc = "За 2 секунды отбейте три удара или выстрела своим клинком; улучшенное Выжидание длится 3 секунды и даёт четыре блока. Каждый выстрел тратит блок, а пули и лазеры спереди в секторе 90 градусов отлетают в сторону. Вторая рука должна быть свободна или держать хватку Мансуса, после вознесения это не нужно. Парирование даёт бесплатный ответный удар. Без клинка в руке кнопка зовёт ваш клинок с пола не дальше 7 клеток, раз в 10 секунд. С Гардой в крепкой хватке кнопка за 1 Темп вырывает вас и открывает ответный удар по держащему."
 	summary = "На 2 секунды: 3 блока, бесплатный ответ, пули вбок; без клинка в руке зовёт его с пола."
 	charge_max = 8 SECONDS
 	action_icon_state = "furious_steel"
 	requires_blade = FALSE
+	usable_while_grabbed = TRUE
 
 /obj/effect/proc_holder/spell/self/heretic_blade/parry/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	if(knowledge?.held_only_by_grab(user))
+		if(!knowledge.guard_escape(user))
+			heretic_revert_cast(user, knowledge.guard_escape_reason(user))
+		return
 	if(knowledge && !knowledge.held_blade(user))
 		if(knowledge.recall_blade(user))
 			revert_cast(user)
@@ -1199,6 +1347,9 @@
 		return FALSE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_blade/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	if(knowledge.held_only_by_grab(user))
+		var/escape_reason = knowledge.guard_escape_reason(user)
+		return heretic_check(user, !escape_reason, silent, escape_reason)
 	if(!knowledge.held_blade(user))
 		var/reason = knowledge.recall_block_reason(user)
 		return heretic_check(user, !reason, silent, reason)
@@ -1337,11 +1488,11 @@
 
 /obj/effect/proc_holder/spell/pointed/heretic_lunge
 	name = "Выпад"
-	desc = "За 1 Темп сблизьтесь с противником до пяти клеток по свободному пути: 20 ушибов, 20 урона выносливости и падение на 1,5 секунды. По только что парированному противнику выпад сразу проводит и ответный удар. Требуется собственный тёмный клинок в руке."
+	desc = "За 1 Темп сблизьтесь с противником до пяти клеток по свободному пути: 20 ушибов, 20 урона выносливости и падение на 1,5 секунды. По только что парированному противнику выпад сразу проводит и ответный удар. Требуется собственный тёмный клинок в руке. Перезарядка 10 секунд. С Остриём перезарядка 6 секунд, а к стрелку, чью пулю отбил клинок, выпад 4 секунды бесплатен и достаёт на 7 клеток."
 	summary = "Рывок к врагу до 5 клеток за 1 Темп: 20 ушибов, 20 выносливости, падение на 1,5 секунды."
 	clothes_req = FALSE
-	charge_max = 10 SECONDS
-	range = 5
+	charge_max = HERETIC_BLADE_LUNGE_COOLDOWN
+	range = HERETIC_BLADE_LUNGE_RANGE
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "blade_lunge"
 	action_background_icon_state = "bg_ecult"
@@ -1357,16 +1508,28 @@
 	return heretic_check(user, heretic_can_affect(user, victim, chargecost = 0), silent, "Цель защищена от магии. Выпад её не достанет.", target = victim)
 
 /obj/effect/proc_holder/spell/pointed/heretic_lunge/can_cast(mob/user, skipcharge, silent)
-	if(!..() || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/spell/blade_lunge) || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/base_blade, 1))
-		return FALSE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	charge_max = knowledge ? knowledge.lunge_cooldown(user) : HERETIC_BLADE_LUNGE_COOLDOWN
+	var/tempo_cost = knowledge?.point_marked(user, knowledge.point_target?.resolve()) ? 0 : 1
+	if(!..() || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/spell/blade_lunge) || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/base_blade, tempo_cost))
+		return FALSE
 	return heretic_check(user, knowledge.held_blade(user), silent, "Возьмите собственный тёмный клинок в руку.")
+
+/// Мишень Острия видна выпаду дальше обычного.
+/obj/effect/proc_holder/spell/pointed/heretic_lunge/intercept_check(mob/user, atom/target, silent = FALSE)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	range = knowledge?.point_marked(user, target) ? HERETIC_BLADE_POINT_LUNGE_RANGE : HERETIC_BLADE_LUNGE_RANGE
+	. = ..()
+	range = HERETIC_BLADE_LUNGE_RANGE
 
 /obj/effect/proc_holder/spell/pointed/heretic_lunge/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
 	var/mob/living/victim = length(targets) ? targets[1] : null
+	var/free = isliving(victim) && knowledge?.point_marked(user, victim)
+	var/reach = free ? HERETIC_BLADE_POINT_LUNGE_RANGE : HERETIC_BLADE_LUNGE_RANGE
 	var/failure_reason
 	if(!knowledge?.held_blade(user))
 		failure_reason = "Возьмите собственный тёмный клинок в руку."
@@ -1374,17 +1537,17 @@
 		failure_reason = "Сначала изучите Выпад."
 	else if(!isliving(victim))
 		failure_reason = "Цель исчезла. Выберите самого противника."
-	else if(!(victim in view(range, user)))
-		failure_reason = "Цель вышла из поля зрения или дальше пяти клеток."
-	else if(knowledge.combat_resource < 1)
+	else if(!(victim in view(reach, user)))
+		failure_reason = "Цель вышла из поля зрения или дальше [reach] клеток."
+	else if(!free && knowledge.combat_resource < 1)
 		failure_reason = "Для выпада нужен 1 Темп."
 	if(failure_reason)
-		user.log_message("Выпад отменён: [failure_reason] Клинок [!!knowledge?.held_blade(user)], знание [!!heretic?.get_knowledge(/datum/eldritch_knowledge/spell/blade_lunge)], цель [key_name(victim)], в поле зрения [victim in view(range, user)], Темп [knowledge?.combat_resource].", LOG_ATTACK)
+		user.log_message("Выпад отменён: [failure_reason] Клинок [!!knowledge?.held_blade(user)], знание [!!heretic?.get_knowledge(/datum/eldritch_knowledge/spell/blade_lunge)], цель [key_name(victim)], в поле зрения [victim in view(reach, user)], Темп [knowledge?.combat_resource].", LOG_ATTACK)
 		heretic_revert_cast(user, failure_reason)
 		return
 	var/turf/start = get_turf(user)
 	var/turf/route_step = start
-	for(var/steps in 1 to range)
+	for(var/steps in 1 to reach)
 		if(get_dist(route_step, victim) <= 1)
 			break
 		route_step = get_step_towards(route_step, victim)
@@ -1394,13 +1557,15 @@
 			return
 	if(!heretic_can_affect(user, victim))
 		failure_reason = "Цель мертва или защищена от магии. Темп и перезарядка сохранены."
-	else if(!knowledge.spend_combat_resource())
+	else if(!free && !knowledge.spend_combat_resource())
 		failure_reason = "Для выпада нужен 1 Темп. Перезарядка сохранена."
 	if(failure_reason)
 		user.log_message("Выпад к [key_name(victim)] отменён: [failure_reason] Темп [knowledge.combat_resource].", LOG_ATTACK)
 		heretic_revert_cast(user, failure_reason)
 		return
-	for(var/steps in 1 to range)
+	if(free)
+		knowledge.point_target = null
+	for(var/steps in 1 to reach)
 		if(user.Adjacent(victim))
 			break
 		new /obj/effect/temp_visual/heretic_afterimage(get_turf(user), user, "#a99aca")
@@ -1408,7 +1573,10 @@
 			break
 	if(!user.Adjacent(victim))
 		if(user.loc == start)
-			knowledge.gain_combat_resource()
+			if(free)
+				knowledge.point_target = WEAKREF(victim)
+			else
+				knowledge.gain_combat_resource()
 			heretic_revert_cast(user, "Сближение не удалось. Темп и перезарядка сохранены.")
 		else
 			heretic_check(user, FALSE, FALSE, "Вы не достали цель. Темп потрачен на сближение.")
@@ -2364,7 +2532,7 @@
 
 /obj/effect/proc_holder/spell/pointed/heretic_blade_throat
 	name = "Клинок у горла"
-	desc = "Сбейте соседа Хваткой или Выпадом и сразу приставьте тёмный клинок к его горлу: готовая цель подсвечивается надписью «клинок к горлу!». Цель с пустой активной рукой годится и 3 секунды после ответного удара Выжидания. Через полсекунды цель замирает до 12 секунд и идёт за вами шагом, обряд сердцем над ней работает; цель охоты сердце уводит разрезом в изнанку за 1,5 секунды. Захват срывается, если вы шагнёте дальше клетки, упадёте, вас оглушат, ударят на 15+ урона или клинок выпадет из руки; заложника освобождает и нулевой жезл, а ещё его можно растолкать за 2 секунды. В поединке клинок к горлу не приставляют. Перезарядка 45 секунд."
+	desc = "Сбейте соседа Хваткой или Выпадом и сразу приставьте тёмный клинок к его горлу: готовая цель подсвечивается надписью «клинок к горлу!». Цель с пустой активной рукой годится и 3 секунды после ответного удара Выжидания. Через полсекунды цель замирает до 12 секунд и идёт за вами шагом, обряд сердцем над ней работает; цель охоты сердце уводит разрезом в изнанку за 1,5 секунды. Захват срывается, если вы шагнёте дальше клетки, упадёте, вас оглушат, ударят на 15+ урона или клинок выпадет из руки; заложника освобождает и нулевой жезл, а ещё его можно растолкать за 2 секунды. В поединке клинок к горлу не приставляют. Перезарядка 45 секунд, с Ножнами 35."
 	summary = "Заложник: сбитый Хваткой или Выпадом сосед замирает до 12 секунд."
 	clothes_req = FALSE
 	range = 1
@@ -2377,10 +2545,11 @@
 	deactive_msg = "Вы опускаете клинок."
 
 /obj/effect/proc_holder/spell/pointed/heretic_blade_throat/can_cast(mob/user, skipcharge, silent)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_blade/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_blade)
+	charge_max = knowledge ? knowledge.throat_cooldown(user) : HERETIC_BLADE_THROAT_COOLDOWN
 	if(!..() || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/spell/blade_throat) || !heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/base_blade))
 		return FALSE
-	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	var/datum/eldritch_knowledge/base_blade/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_blade)
 	return heretic_check(user, knowledge.held_blade(user), silent, "Возьмите собственный тёмный клинок в руку.") && heretic_check(user, QDELETED(knowledge.throat_hold), silent, "Вы уже держите заложника.")
 
 /obj/effect/proc_holder/spell/pointed/heretic_blade_throat/can_target(atom/target, mob/user, silent)
