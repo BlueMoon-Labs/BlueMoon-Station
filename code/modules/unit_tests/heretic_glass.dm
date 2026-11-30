@@ -2509,3 +2509,143 @@
 	TEST_ASSERT_EQUAL(glass.shatter_now(victim), fracture, "Взрыв метки раскалывает ту же трещину.")
 	TEST_ASSERT(victim.IsKnockdown(), "Цель падает.")
 	TEST_ASSERT(fracture.duration >= world.time + initial(fracture.duration), "Трещина после раскола держится полный срок: [fracture.duration - world.time] дс.")
+
+/// Витражист: 8 стёкол, переход 8 секунд, кража 60; из крепкой хватки шаг в своё окно вплотную за 2 грани, державший трескается; без варианта хватка держит.
+/datum/unit_test/heretic_glass_subpath_stainer/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_heretic(start)
+	heretic.selected_path = PATH_GLASS
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_glass)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/glass_passage)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_glass/glass = heretic.get_knowledge(/datum/eldritch_knowledge/base_glass)
+	var/obj/structure/window/fulltile/near_pane = allocate(/obj/structure/window/fulltile, locate(start.x + 1, start.y, start.z))
+	TEST_ASSERT(glass.attune(near_pane, user), "Окно настроено.")
+	var/mob/living/carbon/human/guard = allocate(/mob/living/carbon/human, locate(start.x, start.y + 1, start.z))
+	guard.start_pulling(user, supress_message = TRUE)
+	guard.setGrabState(GRAB_AGGRESSIVE)
+	glass.combat_resource = 3
+	TEST_ASSERT(findtext(glass.passage_failure(user, near_pane), "крепким захватом"), "Без Витражиста крепкая хватка не пускает в стекло.")
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/glass_temper, HERETIC_SUBPATH_GLASS_STAINER), "Витражист выбирается.")
+	TEST_ASSERT_EQUAL(glass.travel_cooldown_time(), HERETIC_GLASS_STAINER_TRAVEL_COOLDOWN, "Переход Витражиста раз в [HERETIC_GLASS_STAINER_TRAVEL_COOLDOWN / (1 SECONDS)] секунд.")
+	TEST_ASSERT_EQUAL(glass.theft_cooldown_time(), HERETIC_GLASS_STAINER_THEFT_COOLDOWN, "Кража Витражиста раз в [HERETIC_GLASS_STAINER_THEFT_COOLDOWN / (1 SECONDS)] секунд.")
+	glass.combat_resource = HERETIC_GLASS_STAINER_GRAB_COST - 1
+	TEST_ASSERT(findtext(glass.passage_failure(user, near_pane), "[HERETIC_GLASS_STAINER_GRAB_COST] грани"), "Шаг из хватки стоит [HERETIC_GLASS_STAINER_GRAB_COST] грани: [glass.passage_failure(user, near_pane)]")
+	glass.combat_resource = HERETIC_GLASS_STAINER_GRAB_COST
+	TEST_ASSERT_NULL(glass.passage_failure(user, near_pane), "Витражист шагает в своё окно из крепкой хватки.")
+	TEST_ASSERT(glass.step_through(user, near_pane), "Шаг из хватки удался: [glass.glass_failure]")
+	TEST_ASSERT_EQUAL(get_turf(user), locate(start.x + 2, start.y, start.z), "Еретик по ту сторону окна.")
+	TEST_ASSERT_EQUAL(glass.combat_resource, 0, "Шаг из хватки съел 2 грани.")
+	TEST_ASSERT(guard.pulling != user, "Хватка разорвана.")
+	TEST_ASSERT(glass.fractured_by_me(guard), "Державший получает трещину.")
+
+	user.forceMove(start)
+	user.handcuffed = new /obj/item/restraints/handcuffs(user)
+	user.update_handcuffed()
+	glass.combat_resource = 3
+	TEST_ASSERT(findtext(glass.passage_failure(user, near_pane), "наручник"), "Наручники держат и Витражиста.")
+	QDEL_NULL(user.handcuffed)
+	user.update_handcuffed()
+
+	for(var/offset in list(list(3, 2), list(4, 4), list(0, 3), list(2, 4), list(4, 1), list(1, 3)))
+		var/obj/structure/window/fulltile/extra = allocate(/obj/structure/window/fulltile, locate(start.x + offset[1], start.y + offset[2], start.z))
+		TEST_ASSERT(glass.attune(extra, user), "Стекло настроено: [extra].")
+	TEST_ASSERT_EQUAL(length(glass.attuned_panes), 7, "Седьмое стекло не вытесняет первое.")
+	TEST_ASSERT(near_pane in glass.attuned_panes, "Первое стекло на месте.")
+	TEST_ASSERT_EQUAL(glass.attune_limit(), HERETIC_GLASS_STAINER_ATTUNE_LIMIT, "У Витражиста до [HERETIC_GLASS_STAINER_ATTUNE_LIMIT] стёкол.")
+
+/// Огранщик: 4 призмы по 3 минуты; луч по цели со взорванной меткой бьёт ещё врага рядом на 15, но не того, кто за преградой; без варианта луч не расщепляется.
+/datum/unit_test/heretic_glass_subpath_facet/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_heretic(start)
+	heretic.selected_path = PATH_GLASS
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_glass)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/glass_mark)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/glass_shards)
+	var/mob/living/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_glass/glass = heretic.get_knowledge(/datum/eldritch_knowledge/base_glass)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(start.x + 2, start.y, start.z))
+	var/mob/living/carbon/human/neighbour = allocate(/mob/living/carbon/human, locate(start.x + 2, start.y + 2, start.z))
+	var/mob/living/carbon/human/sheltered = allocate(/mob/living/carbon/human, locate(start.x + 4, start.y, start.z))
+	var/obj/blocker = allocate(/obj, locate(start.x + 3, start.y, start.z))
+	blocker.density = TRUE
+
+	var/datum/status_effect/eldritch/glass/mark = victim.apply_status_effect(/datum/status_effect/eldritch/glass, glass)
+	mark.on_effect()
+	TEST_ASSERT(!glass.is_living_prism(victim), "Без Огранщика взрыв метки не делает живой призмы.")
+	glass.release(user, victim)
+	var/datum/heretic_glass_attack/attack = glass.attacks[1]
+	attack.resolve()
+	TEST_ASSERT_EQUAL(neighbour.getBruteLoss(), 0, "Без Огранщика луч не расщепляется.")
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/glass_temper, HERETIC_SUBPATH_GLASS_FACET), "Огранщик выбирается.")
+	TEST_ASSERT_EQUAL(glass.prism_limit(), HERETIC_GLASS_FACET_PRISM_LIMIT, "У Огранщика до [HERETIC_GLASS_FACET_PRISM_LIMIT] призм.")
+	var/obj/structure/heretic_glass_prism/prism = allocate(/obj/structure/heretic_glass_prism, locate(start.x, start.y + 4, start.z), glass)
+	TEST_ASSERT(abs(prism.expires_at - world.time - HERETIC_GLASS_FACET_PRISM_LIFETIME) < 1, "Призма Огранщика стоит [HERETIC_GLASS_FACET_PRISM_LIFETIME / (1 SECONDS)] секунд.")
+	qdel(prism)
+	victim.fully_heal()
+	mark = victim.apply_status_effect(/datum/status_effect/eldritch/glass, glass)
+	mark.on_effect()
+	TEST_ASSERT(glass.is_living_prism(victim), "Взрыв метки делает цель живой призмой.")
+	var/victim_before = victim.getBruteLoss()
+	glass.release(user, victim)
+	attack = glass.attacks[1]
+	attack.resolve()
+	TEST_ASSERT(victim.getBruteLoss() > victim_before, "Луч бьёт саму живую призму.")
+	TEST_ASSERT_EQUAL(neighbour.getBruteLoss(), HERETIC_GLASS_FACET_SPLIT_DAMAGE, "Расщеплённый луч бьёт врага рядом на [HERETIC_GLASS_FACET_SPLIT_DAMAGE].")
+	TEST_ASSERT_EQUAL(sheltered.getBruteLoss(), 0, "Врага за преградой расщеплённый луч не достаёт.")
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), 0, "Себя расщеплённый луч не бьёт.")
+	glass.living_prisms[WEAKREF(victim)] = world.time - 1
+	TEST_ASSERT(!glass.is_living_prism(victim), "Через [HERETIC_GLASS_FACET_LIVING_TIME / (1 SECONDS)] секунд живая призма гаснет.")
+	TEST_ASSERT_EQUAL(length(glass.living_prisms), 0, "Погасшая призма не копится в списке.")
+
+/// Зерцало: 3 преграды по 16 секунд, каждая возвращает 3 пули, отражение даёт грань не чаще раза в 2 секунды; без варианта закалённая преграда возвращает одну пулю и граней не даёт.
+/datum/unit_test/heretic_glass_subpath_mirror/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_GLASS
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_glass)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/glass_shards)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/glass_temper)
+	var/mob/living/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_glass/glass = heretic.get_knowledge(/datum/eldritch_knowledge/base_glass)
+	glass.combat_resource = 4
+	var/obj/structure/heretic_glass_barrier/plain = glass.create_barrier(user, get_step(user, EAST))
+	TEST_ASSERT_EQUAL(plain.bullet_reflections_left, 1, "Без Зерцала закалённая преграда возвращает одну пулю.")
+	glass.combat_resource = 0
+	var/obj/item/projectile/bullet/shot = allocate(/obj/item/projectile/bullet, get_turf(plain))
+	shot.damage = 0
+	TEST_ASSERT_EQUAL(plain.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Первая пуля отражается.")
+	TEST_ASSERT_EQUAL(glass.combat_resource, 0, "Без Зерцала отражение граней не даёт.")
+	qdel(plain)
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/glass_temper, HERETIC_SUBPATH_GLASS_MIRROR), "Зерцало выбирается.")
+	glass.combat_resource = 4
+	var/turf/origin = get_turf(user)
+	var/obj/structure/heretic_glass_barrier/first = glass.create_barrier(user, locate(origin.x + 3, origin.y, origin.z))
+	TEST_ASSERT_NOTNULL(first, "Первая преграда.")
+	TEST_ASSERT_NOTNULL(glass.create_barrier(user, locate(origin.x + 3, origin.y + 2, origin.z)), "Вторая преграда.")
+	TEST_ASSERT_NOTNULL(glass.create_barrier(user, locate(origin.x, origin.y + 3, origin.z)), "Третья преграда.")
+	TEST_ASSERT_EQUAL(length(glass.barriers), HERETIC_GLASS_MIRROR_BARRIER_LIMIT, "У Зерцала до [HERETIC_GLASS_MIRROR_BARRIER_LIMIT] преград.")
+	glass.combat_resource = 4
+	var/turf/fourth = locate(origin.x + 2, origin.y + 4, origin.z)
+	TEST_ASSERT(glass.line_clear(user, fourth), "До четвёртой клетки линия свободна.")
+	TEST_ASSERT_NULL(glass.create_barrier(user, fourth), "Четвёртой преграды нет.")
+	TEST_ASSERT(abs(first.expires_at - world.time - HERETIC_GLASS_MIRROR_BARRIER_LIFETIME) < 2, "Преграда Зерцала стоит [HERETIC_GLASS_MIRROR_BARRIER_LIFETIME / (1 SECONDS)] секунд.")
+	TEST_ASSERT_EQUAL(first.bullet_reflections_left, HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS, "Преграда Зерцала возвращает [HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS] пули.")
+	glass.combat_resource = 0
+	for(var/index in 1 to HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS)
+		shot = allocate(/obj/item/projectile/bullet, get_turf(first))
+		shot.damage = 0
+		TEST_ASSERT_EQUAL(first.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Пуля [index] отражается.")
+		if(index == 1)
+			TEST_ASSERT_EQUAL(glass.combat_resource, 1, "Отражённая пуля даёт грань.")
+		else
+			TEST_ASSERT_EQUAL(glass.combat_resource, 1, "Следующее отражение в течение 2 секунд грани не даёт.")
+	shot = allocate(/obj/item/projectile/bullet, get_turf(first))
+	shot.damage = 0
+	TEST_ASSERT_NOTEQUAL(first.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Четвёртая пуля проходит обычным попаданием.")
+	COOLDOWN_RESET(glass, mirror_facet)
+	var/obj/item/projectile/energy/beam = allocate(/obj/item/projectile/energy, get_turf(first))
+	TEST_ASSERT_EQUAL(first.bullet_act(beam), BULLET_ACT_FORCE_PIERCE, "Лазер тоже отражается.")
+	TEST_ASSERT_EQUAL(glass.combat_resource, 2, "Отражённый лазер после перерыва даёт грань.")

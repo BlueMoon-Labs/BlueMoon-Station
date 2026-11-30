@@ -118,7 +118,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	deed_type = /datum/heretic_deed/glass
 	name = "Стекло"
 	tagline = "Смотрит сквозь окна станции, бьёт светом из-за угла и запирает жертву в витраж."
-	craft_summary = "Хваткой настройте окно или зеркало: до 6 стёкол смотрят, стреляют и связаны переходами."
+	craft_summary = "Хваткой настройте окно или зеркало: до 6 стёкол (Витражист - 8) смотрят, стреляют и связаны переходами."
 	capture_summary = "Три трещины валят с ног, Витраж держит цель 10 секунд; сердце уводит её прямо сквозь саркофаг."
 	escape_summary = "Шаг сквозь своё окно или касание своего стекла - и вы у другого своего стекла; из изнанки - к ним же."
 	strength_points = list(
@@ -133,8 +133,8 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		"Нулевой жезл снимает настройку, а вставленное заново окно уже не ваше.",
 		"Прицел луча виден заранее: за углом цель цела, а перебежавшая поперёк луча получает вдвое меньше.",
 		"Саркофаг отражает лазеры, но удары и броски бьют его в полтора раза сильнее.",
-		"Призмы и преграды разбиваются; пули отражает лишь закалённая преграда, и только первую.",
-		"Крепкий захват, наручники и щит разума не пускают сквозь стекло; переход ждёт 15 с и оставляет трещины.",
+		"Призмы и преграды разбиваются; пули отражает лишь закалённая преграда, и только первую (Зерцало - три).",
+		"Крепкий захват (кроме шага Витражиста), наручники и щит разума не пускают сквозь стекло; переход ждёт 15 с.",
 		"Кражу видно 2 секунды: стекло рябит, цель предупреждена; схватите её или уведите от стекла.",
 	)
 	knowledge = list(
@@ -159,7 +159,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		"Луч по живому через 0,5 секунды бьёт туда, где цель стоит: 30 ушибов; укрытие спасает, бег поперёк - вдвое.",
 		"Луч по клетке бьёт ровно в неё. Бесплатно, перезарядка 5 секунд; ваши призмы стреляют вместе с лучом.",
 		"Экипаж видит в настроенном стекле чужую комнату, нулевой жезл снимает настройку.",
-		"«Помощь» по своему стеклу утянет в изнанку цель охоты у другого стекла, если она одна или в трещинах: 2 с, раз в 90 с.",
+		"«Помощь» по своему стеклу утянет цель охоты у другого стекла, одну или в трещинах: 2 с, раз в 90 с (Витражист - 60).",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Я смотрел сквозь стекло, пока не заметил трещину на той стороне неба."
@@ -200,6 +200,9 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	COOLDOWN_DECLARE(barrier_cooldown)
 	COOLDOWN_DECLARE(theft_cooldown)
 	COOLDOWN_DECLARE(travel_cooldown)
+	COOLDOWN_DECLARE(mirror_facet)
+	/// Огранщик: weakref цели -> до какого времени она живая призма.
+	var/list/living_prisms = list()
 
 /datum/eldritch_knowledge/base_glass/on_body_gain(mob/living/user)
 	if(!user?.mind || glass_body == user)
@@ -252,6 +255,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	QDEL_LIST(fractures)
 	QDEL_LIST(marks)
 	QDEL_LIST(visuals)
+	living_prisms.Cut()
 
 /datum/eldritch_knowledge/base_glass/proc/clear_knowledge_effects(datum/eldritch_knowledge/knowledge)
 	for(var/datum/heretic_glass_attack/attack as anything in attacks.Copy())
@@ -267,9 +271,9 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		if(casket.knowledge_ref?.resolve() == knowledge)
 			qdel(casket)
 
-/datum/eldritch_knowledge/base_glass/proc/can_use(mob/living/user)
+/datum/eldritch_knowledge/base_glass/proc/can_use(mob/living/user, ignore_grab = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	return !QDELETED(src) && isliving(user) && user == glass_body && !heretic_incapacitated(user) && isturf(user.loc) && heretic?.selected_path == PATH_GLASS && !heretic.role_removed && heretic.get_knowledge(type) == src
+	return !QDELETED(src) && isliving(user) && user == glass_body && !heretic_incapacitated(user, ignore_grab) && isturf(user.loc) && heretic?.selected_path == PATH_GLASS && !heretic.role_removed && heretic.get_knowledge(type) == src
 
 /// Почему Стекло не отзывается этому телу: крепкий захват и оглушение называются прямо.
 /proc/heretic_glass_unusable_reason(mob/living/user)
@@ -277,7 +281,8 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		if(heretic_incapacitated(user, TRUE))
 			return "Вы оглушены или скованы: стекло не отзывается."
 		if(heretic_incapacitated(user))
-			return "Вас держат крепким захватом: стекло не отзывается, пока не вырветесь."
+			var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+			return "Вас держат крепким захватом: стекло не отзывается, пока не вырветесь.[heretic.subpath_is(HERETIC_SUBPATH_GLASS_STAINER) ? " Витражист шагает из хватки только в своё окно вплотную." : ""]"
 		if(!isturf(user.loc))
 			return "Стекло отзывается, только когда вы стоите на полу."
 	return "Способность недоступна вашему пути или текущему телу."
@@ -298,7 +303,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	notify_resource_changed()
 
 /datum/eldritch_knowledge/base_glass/combat_resource_state()
-	. = "Призм: [length(prisms)] из [prism_limit()]. Настроено стёкол: [length(attuned_panes)] из [HERETIC_GLASS_ATTUNE_LIMIT]."
+	. = "Призм: [length(prisms)] из [prism_limit()]. Настроено стёкол: [length(attuned_panes)] из [attune_limit()]."
 	if(!barrier_mode_known())
 		return
 	. += barrier_mode() ? " Сейчас «Поставить преграду» ставит преграду от лазеров. Чтобы ставить призмы, смените намерение «Разоружить»." : " Сейчас «Поставить призму» ставит призму. В намерении «Разоружить» вместо неё встаёт преграда."
@@ -399,7 +404,83 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	return abs(delta_x * (position.y - axis_start.y) - delta_y * (position.x - axis_start.x)) / axis_length
 
 /datum/eldritch_knowledge/base_glass/proc/prism_limit()
-	return ascension_active ? HERETIC_GLASS_PRISM_LIMIT_ASCENDED : HERETIC_GLASS_PRISM_LIMIT
+	if(ascension_active)
+		return HERETIC_GLASS_PRISM_LIMIT_ASCENDED
+	return subpath_is(HERETIC_SUBPATH_GLASS_FACET) ? HERETIC_GLASS_FACET_PRISM_LIMIT : HERETIC_GLASS_PRISM_LIMIT
+
+/datum/eldritch_knowledge/base_glass/proc/prism_lifetime()
+	return subpath_is(HERETIC_SUBPATH_GLASS_FACET) ? HERETIC_GLASS_FACET_PRISM_LIFETIME : HERETIC_GLASS_PRISM_LIFETIME
+
+/datum/eldritch_knowledge/base_glass/proc/attune_limit()
+	return subpath_is(HERETIC_SUBPATH_GLASS_STAINER) ? HERETIC_GLASS_STAINER_ATTUNE_LIMIT : HERETIC_GLASS_ATTUNE_LIMIT
+
+/datum/eldritch_knowledge/base_glass/proc/travel_cooldown_time()
+	return subpath_is(HERETIC_SUBPATH_GLASS_STAINER) ? HERETIC_GLASS_STAINER_TRAVEL_COOLDOWN : HERETIC_GLASS_TRAVEL_COOLDOWN
+
+/datum/eldritch_knowledge/base_glass/proc/theft_cooldown_time()
+	return subpath_is(HERETIC_SUBPATH_GLASS_STAINER) ? HERETIC_GLASS_STAINER_THEFT_COOLDOWN : HERETIC_GLASS_THEFT_COOLDOWN
+
+/datum/eldritch_knowledge/base_glass/proc/barrier_limit()
+	return subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) ? HERETIC_GLASS_MIRROR_BARRIER_LIMIT : HERETIC_GLASS_BARRIER_LIMIT
+
+/datum/eldritch_knowledge/base_glass/proc/barrier_lifetime()
+	return subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) ? HERETIC_GLASS_MIRROR_BARRIER_LIFETIME : HERETIC_GLASS_BARRIER_LIFETIME
+
+/// Витражист: из крепкой хватки шаг в своё окно вплотную.
+/datum/eldritch_knowledge/base_glass/proc/grab_step(mob/living/user)
+	return user && user == glass_body && user.pulledby?.grab_state >= GRAB_AGGRESSIVE && subpath_is(HERETIC_SUBPATH_GLASS_STAINER)
+
+/datum/eldritch_knowledge/base_glass/proc/passage_cost(mob/living/user)
+	return grab_step(user) ? HERETIC_GLASS_STAINER_GRAB_COST : 1
+
+/// Огранщик: взорванная метка на 6 секунд делает цель живой призмой.
+/datum/eldritch_knowledge/base_glass/proc/make_living_prism(mob/living/victim)
+	if(!subpath_is(HERETIC_SUBPATH_GLASS_FACET))
+		return FALSE
+	living_prisms[WEAKREF(victim)] = world.time + HERETIC_GLASS_FACET_LIVING_TIME
+	return TRUE
+
+/datum/eldritch_knowledge/base_glass/proc/is_living_prism(mob/living/victim)
+	var/datum/weakref/key = WEAKREF(victim)
+	var/expires = living_prisms[key]
+	if(expires && expires > world.time && subpath_is(HERETIC_SUBPATH_GLASS_FACET))
+		return TRUE
+	living_prisms -= key
+	return FALSE
+
+/// Луч по живой призме расщепляется в других врагов рядом по открытой линии; расщеплённый свет дальше не делится.
+/datum/eldritch_knowledge/base_glass/proc/split_living_prism(mob/living/user, mob/living/prism, list/spared)
+	if(!is_living_prism(prism))
+		return 0
+	. = 0
+	for(var/mob/living/other in range(HERETIC_GLASS_FACET_SPLIT_RANGE, prism))
+		if(. >= HERETIC_GLASS_FACET_SPLIT_TARGETS)
+			break
+		if(other == prism || other == user || (other in spared) || other.stat == DEAD || !isturf(other.loc) || !line_clear(prism, other, HERETIC_GLASS_FACET_SPLIT_RANGE) || !heretic_can_affect(user, other))
+			continue
+		spared += other
+		other.adjustBruteLoss(HERETIC_GLASS_FACET_SPLIT_DAMAGE)
+		new /obj/effect/temp_visual/heretic_glass/burst(get_turf(other), src)
+		log_combat(user, other, "поражает расщеплённым лучом живой призмы")
+		.++
+
+/// Зерцало: выстрел, отражённый своей преградой, даёт грань не чаще раза в 2 секунды.
+/datum/eldritch_knowledge/base_glass/proc/mirror_reflected()
+	if(!subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) || !COOLDOWN_FINISHED(src, mirror_facet))
+		return FALSE
+	COOLDOWN_START(src, mirror_facet, HERETIC_GLASS_MIRROR_FACET_COOLDOWN)
+	gain_combat_resource()
+	return TRUE
+
+/datum/heretic_subpath/glass/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_glass/glass = heretic.get_knowledge(/datum/eldritch_knowledge/base_glass)
+	glass?.notify_resource_changed()
+
+/datum/heretic_subpath/glass/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_glass/glass = heretic.get_knowledge(/datum/eldritch_knowledge/base_glass)
+	if(!QDELETED(glass))
+		glass.living_prisms.Cut()
+		glass.notify_resource_changed()
 
 /datum/eldritch_knowledge/base_glass/proc/fractured_by_me(mob/living/victim)
 	var/datum/status_effect/heretic_glass_fracture/fracture = victim?.has_status_effect(/datum/status_effect/heretic_glass_fracture)
@@ -441,7 +522,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	grasp_failure_reason = heretic.deed_wait_reason(heretic.deed_key_for(pane))
 	if(grasp_failure_reason)
 		return FALSE
-	while(length(attuned_panes) >= HERETIC_GLASS_ATTUNE_LIMIT)
+	while(length(attuned_panes) >= attune_limit())
 		var/atom/oldest = attuned_panes[1]
 		log_game("[key_name(user)] теряет настройку Стекла на [oldest] ([oldest.type]) в [AREACOORD(oldest)]: её вытеснило новое стекло.")
 		attuned_panes -= oldest
@@ -451,7 +532,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	attuned_panes += pane
 	RegisterSignal(pane, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_pane_hand))
 	heretic_glass_sound(pane, "attune", 40)
-	to_chat(user, span_eldritch("[pane] теперь ваш глазок. Настроено стёкол: [length(attuned_panes)] из [HERETIC_GLASS_ATTUNE_LIMIT]."))
+	to_chat(user, span_eldritch("[pane] теперь ваш глазок. Настроено стёкол: [length(attuned_panes)] из [attune_limit()]."))
 	log_game("[key_name(user)] настраивает стекло [pane] ([pane.type]) под ремесло Стекла в [AREACOORD(pane)].")
 	heretic.advance_deed(heretic.deed_key_for(pane), get_turf(user))
 	notify_resource_changed()
@@ -592,7 +673,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		gain_combat_resource(cost)
 		glass_failure = "Стекло не пропустило: здесь что-то мешает переходу."
 		return FALSE
-	COOLDOWN_START(src, travel_cooldown, HERETIC_GLASS_TRAVEL_COOLDOWN)
+	COOLDOWN_START(src, travel_cooldown, travel_cooldown_time())
 	through.AddComponent(/datum/component/heretic_glass_passage_trace)
 	destination.AddComponent(/datum/component/heretic_glass_passage_trace)
 	new /obj/effect/temp_visual/heretic_glass/burst(exit, src)
@@ -645,7 +726,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	log_game("[key_name(user)] тянет [key_name(victim)] сквозь стекло [pane] в [AREACOORD(pane)] от стекла в [AREACOORD(through)].")
 	if(!heretic.pocket_pull(user, victim, entry, HERETIC_GLASS_THEFT_TIME, check, "Стекло рядом идёт рябью, из него тянется рука.", hold_on_entry = FALSE, victim_text = "Стекло рядом с вами идёт рябью - из него тянется рука!", grip = FALSE))
 		return FALSE
-	COOLDOWN_START(src, theft_cooldown, HERETIC_GLASS_THEFT_COOLDOWN)
+	COOLDOWN_START(src, theft_cooldown, theft_cooldown_time())
 	lesson_event("theft", victim)
 	return TRUE
 
@@ -903,7 +984,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	return TRUE
 
 /datum/eldritch_knowledge/base_glass/proc/valid_barrier_turf(mob/living/user, turf/place)
-	if(!can_use(user) || !isopenturf(place) || isspaceturf(place) || istype(place, /turf/open/lava) || !line_clear(user, place) || length(barriers) >= HERETIC_GLASS_BARRIER_LIMIT)
+	if(!can_use(user) || !isopenturf(place) || isspaceturf(place) || istype(place, /turf/open/lava) || !line_clear(user, place) || length(barriers) >= barrier_limit())
 		return FALSE
 	for(var/mob/living/occupant in place)
 		return FALSE
@@ -917,7 +998,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	var/obj/structure/heretic_glass_barrier/barrier = new(place, src)
 	var/datum/eldritch_knowledge/glass_temper/temper = heretic.get_knowledge(/datum/eldritch_knowledge/glass_temper)
 	if(!QDELETED(temper))
-		barrier.bullet_reflections_left = HERETIC_GLASS_TEMPER_BULLET_REFLECTIONS
+		barrier.bullet_reflections_left = subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) ? HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS : HERETIC_GLASS_TEMPER_BULLET_REFLECTIONS
 	update_temper()
 	heretic_glass_sound(place, "prism", 45)
 	lesson_event("barrier", barrier)
@@ -1028,7 +1109,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		return containment
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/required = heretic?.get_knowledge(/datum/eldritch_knowledge/glass_passage)
-	if(!can_use(user) || QDELETED(required))
+	if(!can_use(user, grab_step(user)) || QDELETED(required))
 		return heretic_glass_unusable_reason(user)
 	if(istype(pane, /obj/structure/mirror))
 		return "Сквозь зеркало не шагнуть: шаг ведёт только сквозь окно. К другим своим стёклам ведёт «Помощь» по зеркалу."
@@ -1041,8 +1122,9 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		return "Встаньте вплотную к окну: к полноклеточному - сбоку, не по диагонали, к направленному - по одну из его сторон."
 	if(exit.is_blocked_turf(FALSE, null, list(pane)))
 		return "За окном стена или плотный предмет: выйти некуда."
-	if(combat_resource < 1)
-		return "Для шага сквозь стекло нужна 1 грань."
+	var/cost = passage_cost(user)
+	if(combat_resource < cost)
+		return cost > 1 ? "Шаг из крепкой хватки сквозь стекло стоит [cost] грани." : "Для шага сквозь стекло нужна 1 грань."
 	return null
 
 /datum/eldritch_knowledge/base_glass/proc/passage_ready(mob/living/user, obj/structure/window/pane)
@@ -1056,18 +1138,27 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	user.visible_message(span_warning("[user] прижимается к [window], и стекло подаётся, как вода."), span_notice("Стекло принимает вас."))
 	new /obj/effect/temp_visual/heretic_glass/grasp(get_turf(window), src)
 	heretic_glass_sound(window, "passage_in", 40)
-	if(!do_after(user, HERETIC_GLASS_PASSAGE_TIME, target = window, extra_checks = CALLBACK(src, PROC_REF(passage_ready), user, window)))
+	if(!do_after(user, HERETIC_GLASS_PASSAGE_TIME, target = window, timed_action_flags = grab_step(user) ? IGNORE_INCAPACITATED : NONE, extra_checks = CALLBACK(src, PROC_REF(passage_ready), user, window)))
 		glass_failure = passage_failure(user, window) || "Шаг прерван: полсекунды стойте у окна неподвижно."
 		return FALSE
 	glass_failure = passage_failure(user, window)
-	if(glass_failure || !spend_combat_resource())
+	var/cost = passage_cost(user)
+	if(glass_failure || !spend_combat_resource(cost))
 		return FALSE
 	var/turf/origin = get_turf(user)
 	var/turf/exit = passage_exit(user, window)
+	var/mob/living/holder = grab_step(user) ? user.pulledby : null
 	if(!do_teleport(user, exit, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(user) != exit)
-		gain_combat_resource()
+		gain_combat_resource(cost)
 		glass_failure = "Стекло не пропустило: здесь что-то мешает переходу."
 		return FALSE
+	if(holder)
+		if(holder.pulling == user)
+			holder.stop_pulling()
+		if(heretic_can_affect(user, holder, chargecost = 0))
+			fracture(holder)
+		to_chat(holder, span_warning("[user] уходит в стекло прямо из ваших рук, и по вам бежит трещина!"))
+		log_combat(user, holder, "уходит сквозь стекло из крепкой хватки")
 	window.AddComponent(/datum/component/heretic_glass_passage_trace)
 	new /obj/effect/temp_visual/heretic_glass/burst(exit, src)
 	heretic_glass_sound(exit, "passage_out", 40)
@@ -1266,6 +1357,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	var/list/mob/living/blinded = list()
 	var/list/rendered = list()
 	var/list/refracted_targets = list()
+	var/list/mob/living/struck = list()
 	for(var/list/cell as anything in cells)
 		if(!glass.route_valid(cell))
 			continue
@@ -1306,6 +1398,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 			to_chat(user, span_warning("Цель ушла с линии луча: свет лишь задел её."))
 		var/damage_before = victim.getBruteLoss()
 		victim.adjustBruteLoss(damage)
+		struck += victim
 		glass.lesson_event("beam", victim, victim == dodger)
 		if((victim in refracted_targets) && victim.getBruteLoss() > damage_before)
 			heretic.advance_combat_deed(victim, PATH_GLASS)
@@ -1316,6 +1409,9 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		log_combat(user, victim, "поражает преломлённым лучом")
 		if(beams)
 			heretic_vfx_burst(victim, /particles/heretic_ascension/glass)
+	var/list/spared = hit_damage.Copy()
+	for(var/mob/living/victim as anything in struck)
+		glass.split_living_prism(user, victim, spared)
 	if(beams)
 		fire_beams(rendered)
 	playsound(origin, release_sound(), 55, TRUE)
@@ -1588,6 +1684,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	if(glass?.can_use(glass.glass_body) && heretic_can_affect(glass.glass_body, owner, chargecost = 0))
 		owner.adjustBruteLoss(HERETIC_GLASS_MARK_DAMAGE)
 		glass.shatter_now(owner)
+		glass.make_living_prism(owner)
 		new /obj/effect/temp_visual/heretic_glass/burst(get_turf(owner), glass)
 		glass.lesson_event("mark", owner)
 	return ..()
@@ -1617,7 +1714,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		return INITIALIZE_HINT_QDEL
 	knowledge_ref = WEAKREF(required)
 	RegisterSignal(required, COMSIG_PARENT_QDELETING, PROC_REF(on_knowledge_deleted))
-	expires_at = world.time + HERETIC_GLASS_PRISM_LIFETIME
+	expires_at = world.time + glass.prism_lifetime()
 	START_PROCESSING(SSobj, src)
 
 /obj/structure/heretic_glass_prism/proc/on_knowledge_deleted(datum/source)
@@ -1687,7 +1784,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 
 /obj/structure/heretic_glass_barrier
 	name = "refracted pane"
-	desc = "Острое стекло застыло поперёк прохода. Оно держит всех, включая создателя, но пропускает его лучи, а первые два энергетических выстрела отражает назад; закалённая преграда отражает и первую пулю. Разбейте её или коснитесь нулевым жезлом."
+	desc = "Острое стекло застыло поперёк прохода. Оно держит всех, включая создателя, но пропускает его лучи, а первые два энергетических выстрела отражает назад; закалённая преграда отражает и первую пулю, у Зерцала - первые три. Разбейте её или коснитесь нулевым жезлом."
 	icon = 'modular_bluemoon/icons/obj/heretic_glass_effects.dmi'
 	icon_state = "glass_barrier"
 	anchored = TRUE
@@ -1713,7 +1810,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		return INITIALIZE_HINT_QDEL
 	knowledge_ref = WEAKREF(required)
 	RegisterSignal(required, COMSIG_PARENT_QDELETING, PROC_REF(on_knowledge_deleted))
-	expires_at = world.time + HERETIC_GLASS_BARRIER_LIFETIME
+	expires_at = world.time + glass.barrier_lifetime()
 	START_PROCESSING(SSobj, src)
 
 /obj/structure/heretic_glass_barrier/proc/on_knowledge_deleted(datum/source)
@@ -1737,6 +1834,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	else
 		return ..()
 	heretic_glass_reflect(src, projectile, glass)
+	glass.mirror_reflected()
 	take_damage(max(HERETIC_GLASS_REFLECTION_WEAR, projectile.damage), BRUTE, sound_effect = FALSE)
 	return BULLET_ACT_FORCE_PIERCE
 
@@ -2335,10 +2433,10 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	name = "Оправа для света"
 	summary = "Ставит призмы, которые стреляют вместе с вами, и прозрачные преграды от лазеров."
 	details = list(
-		"За грань ставит призму в 5 клетках: 75 прочности, живёт 2 минуты; четвёртая сменяет самую старую.",
+		"За грань ставит призму в 5 клетках: 75 прочности, живёт 2 минуты, четвёртая сменяет старую; у Огранщика 3 и пятая.",
 		"Призмы на линии до 5 клеток стреляют в вашу цель, а выстрел в свою призму пускает залп из-за угла по стрелкам.",
 		"Повторный выбор поворачивает стрелку, касание рукой переключает один луч или два.",
-		"В «Разоружении» вместо призмы встаёт преграда на 12 с, не больше двух, перезарядка 8 с.",
+		"В «Разоружении» вместо призмы встаёт преграда на 12 с, не больше двух (Зерцало: 16 с, три), перезарядка 8 с.",
 		"Преграда держит всех, пропускает ваши лучи и возвращает до 2 лазеров; пули - только после Закалки.",
 		"Нулевой жезл сразу разрушает призму и преграду.",
 	)
@@ -2434,9 +2532,9 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	details = list(
 		"Шаг: вплотную к своему окну (к полноклеточному - сбоку), полсекунды - и вы по ту сторону. Перезарядка 2 с.",
 		"Переход: «Помощь» по своему стеклу открывает список других ваших стёкол; полсекунды - и вы у выбранного.",
-		"Переход ждёт 15 секунд, шаг и переход стоят по грани; на другой этаж станции - 2 секунды и 2 грани.",
+		"Переход ждёт 15 секунд (Витражист - 8), шаг и переход стоят по грани; на другой этаж - 2 секунды и 2 грани.",
 		"Чужое или ненастроенное стекло не пускает, как и стена или плотный предмет за окном.",
-		"Крепкий захват, наручники и щит разума закрывают проход; окна остаются целыми.",
+		"Крепкий захват, наручники и щит разума закрывают проход; Витражист шагает из хватки за 2 грани, держащий трескается.",
 		"30 секунд на стёклах видна свежая трещина.",
 	)
 	role = HERETIC_ROLE_ESCAPE
@@ -2457,6 +2555,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	details = list(
 		"Новая вместимость не заполняет запас: грани набираются как обычно.",
 		"Преграда, поставленная после Закалки, возвращает первую пулю, как лазер, и так же изнашивается.",
+		"Развилка: Витражист - больше стёкол и шаг из хватки, Огранщик - живая призма, Зерцало - три пули и грань за отражение.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Огонь не расплавил стекло. Он выжег из него право гнуться."
@@ -2923,7 +3022,10 @@ GLOBAL_VAR(heretic_glass_public_panes)
 /obj/effect/proc_holder/spell/pointed/heretic_glass/can_cast(mob/user, skipcharge, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_glass/glass = heretic?.get_knowledge(/datum/eldritch_knowledge/base_glass)
-	return ..() && heretic_check(user, glass?.can_use(user), silent, heretic_glass_unusable_reason(user))
+	return ..() && heretic_check(user, glass?.can_use(user, ignores_grab(glass, user)), silent, heretic_glass_unusable_reason(user))
+
+/obj/effect/proc_holder/spell/pointed/heretic_glass/proc/ignores_grab(datum/eldritch_knowledge/base_glass/glass, mob/living/user)
+	return FALSE
 
 /obj/effect/proc_holder/spell/pointed/heretic_glass/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -2955,7 +3057,7 @@ GLOBAL_VAR(heretic_glass_public_panes)
 
 /obj/effect/proc_holder/spell/pointed/heretic_glass/shards
 	name = "Поставить призму"
-	desc = "За грань ставит призму на свободный пол в 5 клетках, повторный выбор поворачивает её стрелку, четвёртая призма сменяет самую старую. В намерении «Разоружить» вместо призмы встаёт преграда на 12 секунд, и кнопка называется «Поставить преграду»."
+	desc = "За грань ставит призму на свободный пол в 5 клетках, повторный выбор поворачивает её стрелку, четвёртая призма сменяет самую старую (у Огранщика призм 4 и живут они 3 минуты). В намерении «Разоружить» вместо призмы встаёт преграда на 12 секунд (у Зерцала - 16, их до трёх), и кнопка называется «Поставить преграду»."
 	summary = "Призма за грань; в намерении разоружения - преграда от лазеров."
 	action_icon_state = "glass_shards"
 	charge_max = 2 SECONDS
@@ -2991,7 +3093,7 @@ GLOBAL_VAR(heretic_glass_public_panes)
 		return FALSE
 	if(!heretic_check(user, glass.combat_resource >= 1, silent, "Для преграды нужна 1 грань. Дождитесь восстановления запаса."))
 		return FALSE
-	if(!heretic_check(user, length(glass.barriers) < HERETIC_GLASS_BARRIER_LIMIT, silent, "Уже стоят две преграды. Уберите одну рукой или дождитесь, пока она исчезнет."))
+	if(!heretic_check(user, length(glass.barriers) < glass.barrier_limit(), silent, "Уже стоят все преграды: [glass.barrier_limit()]. Уберите одну рукой или дождитесь, пока она исчезнет."))
 		return FALSE
 	return heretic_check(user, isturf(target) && glass.valid_barrier_turf(user, target), silent, "Укажите свободный пол без существ не дальше пяти клеток по прямой линии; космос и лава не подходят.")
 
@@ -3035,17 +3137,20 @@ GLOBAL_VAR(heretic_glass_public_panes)
 
 /obj/effect/proc_holder/spell/pointed/heretic_glass/passage
 	name = "Сквозь стекло"
-	desc = "Укажите своё настроенное окно вплотную к себе: через полсекунды вы выйдете по ту сторону стекла. Стоит 1 грань, перезарядка 2 секунды. К другим своим стёклам ведёт «Помощь» по своему стеклу."
+	desc = "Укажите своё настроенное окно вплотную к себе: через полсекунды вы выйдете по ту сторону стекла. Стоит 1 грань, перезарядка 2 секунды. К другим своим стёклам ведёт «Помощь» по своему стеклу. Витражист шагает так и из крепкой хватки за 2 грани, а державший получает трещину."
 	summary = "Шаг сквозь своё окно вплотную к вам за полсекунды, стоит 1 грань."
 	action_icon = 'modular_bluemoon/icons/obj/heretic_glass_effects.dmi'
 	action_icon_state = "glass_passage"
 	range = 1
 	charge_max = HERETIC_GLASS_PASSAGE_COOLDOWN
 
+/obj/effect/proc_holder/spell/pointed/heretic_glass/passage/ignores_grab(datum/eldritch_knowledge/base_glass/glass, mob/living/user)
+	return glass?.grab_step(user)
+
 /obj/effect/proc_holder/spell/pointed/heretic_glass/passage/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_glass/glass = heretic?.get_knowledge(/datum/eldritch_knowledge/base_glass)
-	if(!heretic_check(user, glass?.can_use(user), silent, heretic_glass_unusable_reason(user)))
+	if(!heretic_check(user, glass?.can_use(user, glass.grab_step(user)), silent, heretic_glass_unusable_reason(user)))
 		return FALSE
 	var/reason = glass.passage_failure(user, target)
 	return heretic_check(user, !reason, silent, reason)
