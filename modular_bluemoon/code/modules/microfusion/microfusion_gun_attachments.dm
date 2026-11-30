@@ -31,6 +31,15 @@
 	var/variance_to_add = 0
 	var/suppresses = FALSE
 
+/obj/item/microfusion_gun_attachment/barrel/disabler
+	name = "microfusion disabler module"
+	desc = "A barrel module that converts a microfusion rifle's laser into a non-lethal disabler beam."
+	icon_state = "attachment_disabler"
+	overlay_state = "attachment_disabler"
+	delay_to_add = 0.3 SECONDS
+	projectile_override = /obj/item/projectile/beam/microfusion_disabler
+	new_fire_sound = 'sound/weapons/taser2.ogg'
+
 /obj/item/microfusion_gun_attachment/barrel/scatter
 	name = "diffuser microfusion lens upgrade"
 	desc = "A diffusing lens system that splits one beam into three."

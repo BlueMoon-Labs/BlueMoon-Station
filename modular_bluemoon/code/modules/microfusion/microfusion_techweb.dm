@@ -21,6 +21,7 @@
 	design_ids = list(
 		"enhanced_microfusion_cell",
 		"enhanced_microfusion_phase_emitter",
+		"microfusion_gun_attachment_disabler",
 		"microfusion_gun_attachment_black_camo",
 		"microfusion_gun_attachment_nt_camo",
 		"microfusion_gun_attachment_heatsink",

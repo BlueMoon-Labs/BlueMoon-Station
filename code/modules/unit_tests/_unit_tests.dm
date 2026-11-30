@@ -497,6 +497,7 @@
 #include "megafauna_multiz.dm"
 #include "merge_type.dm"
 // #include "metabolizing.dm"
+#include "microfusion_disabler.dm"
 #include "militech_optics_node.dm"
 #include "minimap_feature_cache.dm"
 #include "minor_incidents_crew.dm"

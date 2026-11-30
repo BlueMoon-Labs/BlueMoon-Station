@@ -250,6 +250,17 @@
 		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT + RND_MICROFUSION_ATTACHMENT_BARREL,
 	)
 
+/datum/design/microfusion/attachment/barrel/disabler
+	name = "Microfusion Disabler Module"
+	desc = "A barrel module that converts the MCR-01 laser into a non-lethal disabler beam."
+	id = "microfusion_gun_attachment_disabler"
+	materials = list(
+		/datum/material/iron = MICROFUSION_HALF_SHEET,
+		/datum/material/glass = MICROFUSION_HALF_SHEET,
+		/datum/material/silver = MICROFUSION_HALF_SHEET,
+	)
+	build_path = /obj/item/microfusion_gun_attachment/barrel/disabler
+
 /datum/design/microfusion/attachment/barrel/suppressor
 	name = "Suppressor Lens Attachment"
 	desc = "An experimental barrel attachment that dampens the soundwave of the emitter, suppressing the report. Does not make the lasers themselves more stealthy, as they are lasers."

@@ -7,7 +7,7 @@
 	item_state = "mcr01"
 	lefthand_file = 'modular_bluemoon/code/modules/microfusion/icons/guns_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/code/modules/microfusion/icons/guns_righthand.dmi'
-	mob_overlay_icon = 'modular_bluemoon/code/modules/microfusion/icons/guns_lefthand.dmi'
+	mob_overlay_icon = 'modular_bluemoon/code/modules/microfusion/icons/guns_worn.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_HEAVY
 	obj_flags = UNIQUE_RENAME
@@ -36,6 +36,20 @@
 /obj/item/gun/microfusion/mcr01/syndicate
 	name = "MCR-01 (Syndicate)"
 	starting_attachments = list(/obj/item/microfusion_gun_attachment/camo/syndicate)
+
+/obj/item/gun/microfusion/mcr01/disabler
+	name = "MCR-01 Disabler"
+	desc = "A brig physician's service rifle with a fitted disabler module. Its phase controller only authorizes non-lethal configurations."
+	starting_attachments = list(/obj/item/microfusion_gun_attachment/barrel/disabler)
+
+/obj/item/gun/microfusion/mcr01/disabler/can_shoot()
+	return ..() && !lens.harmful
+
+/obj/item/gun/microfusion/mcr01/disabler/shoot_with_empty_chamber(mob/living/user)
+	if(lens?.harmful && user)
+		balloon_alert(user, "non-lethal module required!")
+		return
+	return ..()
 
 /obj/item/gun/microfusion/mcr01/advanced
 	name = "advanced MCR-01"
@@ -196,6 +210,11 @@
 	for(var/obj/item/microfusion_gun_attachment/attachment as anything in attachments)
 		. += "[icon_state]_[attachment.overlay_state]"
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
+
+/obj/item/gun/microfusion/worn_overlays(isinhands, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(isinhands && used_state == "mcr01" && lens?.projectile_type == /obj/item/projectile/beam/microfusion_disabler)
+		. += mutable_appearance(icon_file, "mcr01_attachment_disabler")
 
 /obj/item/gun/microfusion/get_gunlight_overlay()
 	if(gun_light)

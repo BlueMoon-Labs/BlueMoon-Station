@@ -29,6 +29,16 @@
 	)
 	crate_name = "Microfusion Upgrade Crate"
 
+/datum/supply_pack/security/mcr01_disabler_modules
+	name = "MCR-01 Disabler Modules Crate"
+	desc = "Два стволовых модуля для MCR-01, заменяющих лазерный луч на нелетальный луч дизейблера. Требуется доступ СБ."
+	cost = CARGO_CRATE_VALUE * 5
+	contains = list(
+		/obj/item/microfusion_gun_attachment/barrel/disabler,
+		/obj/item/microfusion_gun_attachment/barrel/disabler,
+	)
+	crate_name = "MCR-01 disabler modules crate"
+
 /datum/supply_pack/security/mcr01_attachments_a
 	name = "MCR-01 Military Attachments Crate Type A"
 	desc = "Два комплекта модулей для MCR-01. Каждый включает рукоять, планку крепления и модуль стрельбы очередями. Требуется доступ СБ."

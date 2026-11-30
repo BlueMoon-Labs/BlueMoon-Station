@@ -28,7 +28,7 @@
 	if(!spectrograph)
 		return
 	BB.icon = 'modular_bluemoon/code/modules/microfusion/icons/projectiles.dmi'
-	BB.icon_state = "laser_greyscale"
+	BB.icon_state = istype(BB, /obj/item/projectile/beam/microfusion_disabler) ? "disabler_greyscale" : "laser_greyscale"
 	BB.glow_icon = BB.icon
 	BB.glow_icon_state = BB.icon_state
 	BB.color = spectrograph.beam_color
