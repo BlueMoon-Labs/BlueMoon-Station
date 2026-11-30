@@ -64,8 +64,9 @@
 	TEST_ASSERT(spray && charge && triple, "Bubblegum's table must hold spray, charge and triple charge")
 	TEST_ASSERT_EQUAL(charge.min_health_frac, 0.5, "A single charge belongs to the upper half of health")
 	TEST_ASSERT_EQUAL(triple.max_health_frac, 0.5, "A triple charge belongs to the lower half of health")
-	TEST_ASSERT_EQUAL(charge.score(boss_mob, null), spray.score(boss_mob, null) * 3, "Charges must win three picks out of four, as in the sand OpenFire")
-	TEST_ASSERT_EQUAL(triple.score(boss_mob, null), spray.score(boss_mob, null) * 3, "Triple charges must win three picks out of four, as in the sand OpenFire")
+	//цель вплотную: бонус рывка за дистанцию не в счёт
+	TEST_ASSERT_EQUAL(charge.score(boss_mob, boss_mob), spray.score(boss_mob, boss_mob) * 3, "Charges must win three picks out of four, as in the sand OpenFire")
+	TEST_ASSERT_EQUAL(triple.score(boss_mob, boss_mob), spray.score(boss_mob, boss_mob) * 3, "Triple charges must win three picks out of four, as in the sand OpenFire")
 
 ///Прелюдия способности бьёт руками из крови под целью, как шапка sand OpenFire
 /datum/unit_test/ai_boss_table_bubblegum_prelude_bloodsmacks/Run()

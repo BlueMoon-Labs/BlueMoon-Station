@@ -97,12 +97,12 @@ Difficulty: Medium
 ///Летать не может, поэтому свупы дрейка у него пустые: основа боя - струя огня
 ///с темпом легаси-OpenFire, огненный дождь и стены остаются от дрейка.
 /mob/living/simple_animal/hostile/megafauna/dragon/glaurung/build_ai_attack_table()
-	var/datum/boss_attack/stream = new("fire stream", PROC_REF(fire_stream), ranged_cooldown_time, 24)
+	var/datum/boss_attack/stream = new("fire stream", PROC_REF(fire_stream), ranged_cooldown_time, 24, attack_flags = BOSS_ATTACK_NEEDS_LANE)
 	stream.pass_target = TRUE
 	return list(
 		stream,
-		new /datum/boss_attack("fire rain", PROC_REF(fire_rain), 6 SECONDS, 10, 0, INFINITY, 0.5),
-		new /datum/boss_attack("fire walls", PROC_REF(fire_walls), 5 SECONDS, 8),
+		new /datum/boss_attack("fire rain", PROC_REF(fire_rain), 6 SECONDS, 10, 0, INFINITY, 0.5, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack/axis/fire_walls("fire walls", PROC_REF(fire_walls), 5 SECONDS, 8),
 	)
 
 /mob/living/simple_animal/hostile/megafauna/dragon/glaurung/triple_swoop()

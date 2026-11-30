@@ -78,6 +78,7 @@
 #include "advanced_locator.dm"
 #include "ai_aim_prediction.dm"
 #include "ai_boss_cleanup.dm"
+#include "ai_boss_flags.dm"
 #include "ai_boss_sand.dm"
 #include "ai_boss_tables.dm"
 #include "ai_boss_tactics.dm"
