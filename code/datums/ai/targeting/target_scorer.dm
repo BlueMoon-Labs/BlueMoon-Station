@@ -69,12 +69,13 @@
 ///меньшая дистанция; случайность только между свежими кандидатами в пределах
 ///TARGET_SCORE_PICK_GAP от лидера. Вызывающий обходит список по порядку и
 ///платит за дорогие проверки (LOS) только до первого прошедшего.
-/datum/target_scorer/proc/rank(datum/ai_controller/controller, list/candidates, atom/current_target)
+/datum/target_scorer/proc/rank(datum/ai_controller/controller, list/candidates, atom/current_target, list/threat_flags)
 	if(length(candidates) <= 1)
 		return candidates.Copy()
 
 	var/mob/living/pawn = controller.pawn
-	var/list/threat_flags = collect_threat_flags(controller, candidates, current_target)
+	if(isnull(threat_flags))
+		threat_flags = collect_threat_flags(controller, candidates, current_target)
 	var/list/ordering = list()
 	for(var/atom/candidate as anything in candidates)
 		var/candidate_dist = get_dist(pawn, candidate)
@@ -109,14 +110,15 @@
 ///Выбрать одну цель за ОДИН проход без сортировки (частый открытый случай,
 ///где лидер сразу видим и полное ранжирование не нужно). null при пустом
 ///списке. Семантика совпадает с головой rank().
-/datum/target_scorer/proc/select(datum/ai_controller/controller, list/candidates, atom/current_target)
+/datum/target_scorer/proc/select(datum/ai_controller/controller, list/candidates, atom/current_target, list/threat_flags)
 	if(!length(candidates))
 		return null
 	if(length(candidates) == 1)
 		return candidates[1]
 
 	var/mob/living/pawn = controller.pawn
-	var/list/threat_flags = collect_threat_flags(controller, candidates, current_target)
+	if(isnull(threat_flags))
+		threat_flags = collect_threat_flags(controller, candidates, current_target)
 	var/list/scores = list()
 	var/atom/best
 	var/best_score
