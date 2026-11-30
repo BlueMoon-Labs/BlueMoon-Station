@@ -46,11 +46,13 @@
 	aim_error_mult = 0.7
 
 ///Трекер шагов одной цели. Ссылок на контроллер и пауна не держит: снимается
-///сам по удалению контроллера или цели.
+///по удалению контроллера или цели, потере цели и сам, если по ней давно не стреляли.
 /datum/ai_aim_tracker
 	var/atom/movable/tracked
 	///Плоский список сэмплов по 4 числа: x, y, z, world.time; старые в начале
 	var/list/samples
+	///Когда по цели в последний раз целились
+	var/last_aim_at = 0
 
 /datum/ai_aim_tracker/New(datum/ai_controller/owner)
 	. = ..()
@@ -83,6 +85,9 @@
 
 /datum/ai_aim_tracker/proc/on_tracked_moved(atom/movable/source)
 	SIGNAL_HANDLER
+	if(world.time - last_aim_at > AI_AIM_TRACK_IDLE_TIMEOUT)
+		stop_tracking()
+		return
 	record(get_turf(source), world.time)
 
 /datum/ai_aim_tracker/proc/on_tracked_deleted(datum/source)
@@ -136,6 +141,7 @@
 	if(!aim_tracker)
 		aim_tracker = new(src)
 	aim_tracker.track(target)
+	aim_tracker.last_aim_at = world.time
 	return aim_tracker
 
 ///Можно ли этому стрелку брать упреждение. Игрок в теле моба, мегафауна,
@@ -161,7 +167,11 @@
 ///Множитель выноса: случайная ошибка, раздутая или сжатая характером
 /mob/living/simple_animal/hostile/proc/ai_roll_aim_error()
 	var/datum/ai_temperament/temperament = ai_controller.get_temperament()
-	var/error = (rand() * 2 - 1) * AI_AIM_LEAD_JITTER * temperament.aim_error_mult
+	var/error_mult = temperament.aim_error_mult
+	//под огнём рука дрожит
+	if(ai_controller.blackboard[BB_AI_UNDER_FIRE_UNTIL] > world.time)
+		error_mult *= AI_AIM_SUPPRESSED_ERROR_MULT
+	var/error = (rand() * 2 - 1) * AI_AIM_LEAD_JITTER * error_mult
 	return clamp(1 + error, AI_AIM_LEAD_FACTOR_MIN, AI_AIM_LEAD_FACTOR_MAX)
 
 ///Тайл, где будет цель к прилёту снаряда, или null, если упреждать нечего
@@ -198,7 +208,7 @@
 ///Куда стрелять: в точку упреждения, если трасса к ней безопасна, иначе в саму цель.
 ///Ошибка выноса роллится на каждый снаряд, так что очередь пересчитывает упреждение.
 /mob/living/simple_animal/hostile/proc/ai_choose_aim(atom/target, projectile_type, error_factor)
-	if(!ai_aim_allowed(target))
+	if(!ai_aim_allowed(target) || ai_aim_projectile_speed(projectile_type) <= 0)
 		return target
 	var/datum/ai_aim_tracker/tracker = ai_controller.ai_aim_track(target)
 	var/turf/target_turf = get_turf(target)
@@ -209,10 +219,13 @@
 	var/turf/aim_turf = ai_predict_aim_turf(target, projectile_type, error_factor)
 	if(!aim_turf)
 		return target
-	if(CheckRangedFireLane(aim_turf))
+	//союзник или преграда на самой клетке упреждения тоже закрывают выстрел
+	if(ranged_fire_lane_state(aim_turf, targets_from || src, !ranged_ignores_vision, !attack_same, TRUE) == AI_FIRE_LANE_BLOCKED)
 		AI_TRACE_THROTTLED(ai_controller, "aim", "упреждение по [target] закрыто - стреляю в упор по цели")
 		return target
 	AI_TRACE_THROTTLED(ai_controller, "aim", "упреждение по [target]: ([aim_turf.x],[aim_turf.y]) вместо ([target_turf.x],[target_turf.y])")
+	//ствол смотрит в точку выноса: внимательный игрок видит, куда метят
+	face_atom(aim_turf)
 	return aim_turf
 
 ///Гильза наводит снаряд по переданному атому и пишет его в original. При

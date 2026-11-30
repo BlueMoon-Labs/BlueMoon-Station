@@ -13,3 +13,7 @@
 ///Границы множителя выноса после ошибки и характера
 #define AI_AIM_LEAD_FACTOR_MIN 0.4
 #define AI_AIM_LEAD_FACTOR_MAX 1.6
+///Во сколько раз разлетается ошибка упреждения, пока стрелок сам под огнём
+#define AI_AIM_SUPPRESSED_ERROR_MULT 1.5
+///Сколько трекер слушает шаги цели после последнего выстрела по ней
+#define AI_AIM_TRACK_IDLE_TIMEOUT (10 SECONDS)

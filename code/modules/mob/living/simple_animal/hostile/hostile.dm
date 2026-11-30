@@ -736,7 +736,7 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 ///classify it. When one pixel step enters a diagonal turf, movable.Move() visits
 ///the vertical cardinal turf first and the horizontal turf second; inspecting both
 ///fixes the corner-wall and diagonal-friendly gaps left by getline()/can_see().
-/mob/living/simple_animal/hostile/proc/ranged_fire_lane_state(atom/A, atom/origin, check_obstacles, protect_allies)
+/mob/living/simple_animal/hostile/proc/ranged_fire_lane_state(atom/A, atom/origin, check_obstacles, protect_allies, check_end_turf = FALSE)
 	var/turf/start_turf = get_turf(origin)
 	var/turf/target_turf = get_turf(A)
 	if(!start_turf || !target_turf || start_turf.z != target_turf.z)
@@ -805,6 +805,13 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 		if(turf_state == AI_FIRE_LANE_BLOCKED)
 			return AI_FIRE_LANE_BLOCKED
 		if(turf_state == AI_FIRE_LANE_COVER)
+			. = AI_FIRE_LANE_COVER
+	//точка упреждения - пустая клетка: снаряд приходит и в неё, а не в цель
+	if(check_end_turf)
+		var/end_state = ranged_fire_turf_state(target_turf, A, start_turf, traversal_flags, no_hit_flags, projectile_path, check_obstacles, protect_allies)
+		if(end_state == AI_FIRE_LANE_BLOCKED)
+			return AI_FIRE_LANE_BLOCKED
+		if(end_state == AI_FIRE_LANE_COVER)
 			. = AI_FIRE_LANE_COVER
 
 ///Classify one lane turf: BLOCKED (static geometry, a protected ally, or a seated

@@ -1,7 +1,8 @@
 // ===== Упреждение AI-стрелков =====
 //
 // Стрелок стоит у западного края пола, цель - у восточного и идёт на север.
-// Шаги цели пишутся в трекер вручную с явным world.time: в тестах время не идёт.
+// Шаги цели для расчёта скорости пишутся в трекер вручную с явным world.time: в тестах
+// время не идёт. Путь сигнала перемещения проверяют отдельные тесты настоящими шагами.
 
 /datum/unit_test/ai_aim_prediction
 	abstract_type = /datum/unit_test/ai_aim_prediction
@@ -121,5 +122,124 @@
 	teardown_shooter()
 	TEST_ASSERT(QDELETED(held), "The tracker must be deleted with its controller")
 	TEST_ASSERT_NULL(held.tracked, "A deleted tracker must drop the target")
-	var/listeners = watched.comp_lookup?[COMSIG_MOVABLE_MOVED]
-	TEST_ASSERT(listeners != held && !(islist(listeners) && (held in listeners)), "A deleted tracker must stop listening to the target")
+	TEST_ASSERT(!ai_aim_test_listens(watched, held), "A deleted tracker must stop listening to the target")
+
+/proc/ai_aim_test_listens(datum/target, datum/listener)
+	var/listeners = target.comp_lookup?[COMSIG_MOVABLE_MOVED]
+	return listeners == listener || (islist(listeners) && (listener in listeners))
+
+///Союзник или плотный предмет на самой клетке упреждения: стреляем в цель
+/datum/unit_test/ai_aim_prediction/blocked_lead_turf/Run()
+	setup_shooter()
+	walk_prey(list(list(0, 4), list(1, 2), list(2, 0)))
+	var/turf/predicted = pawn.ai_predict_aim_turf(prey, pawn.projectiletype, 1)
+	TEST_ASSERT_NOTNULL(predicted, "Setup: the runner must get a lead point")
+	var/mob/living/simple_animal/hostile/ally = allocate(/mob/living/simple_animal/hostile, predicted)
+	TEST_ASSERT(pawn.faction_check_mob(ally), "Setup: the mob on the lead point must be an ally")
+	TEST_ASSERT_EQUAL(pawn.ai_choose_aim(prey, pawn.projectiletype, 1), prey, "An ally standing on the lead point must not be shot at")
+	qdel(ally)
+	var/obj/effect/ai_unit_test_dense_blocker/door = allocate(/obj/effect/ai_unit_test_dense_blocker, predicted)
+	TEST_ASSERT_EQUAL(pawn.ai_choose_aim(prey, pawn.projectiletype, 1), prey, "A solid object on the lead point must fall back to a direct shot")
+	qdel(door)
+	TEST_ASSERT_EQUAL(pawn.ai_choose_aim(prey, pawn.projectiletype, 1), predicted, "A free lead point must be used again")
+	teardown_shooter()
+
+///Шаги приходят сигналом перемещения; смена и удаление цели снимают подписку
+/datum/unit_test/ai_aim_prediction/tracker_follows_real_steps/Run()
+	setup_shooter()
+	TEST_ASSERT_EQUAL(length(tracker.samples), 4, "Setup: tracking must start from the target's turf")
+	prey.forceMove(floor_turf(4, 3))
+	prey.forceMove(floor_turf(4, 4))
+	TEST_ASSERT_EQUAL(length(tracker.samples), 12, "Real steps of the target must reach the tracker")
+	TEST_ASSERT(tracker.last_sample_is(floor_turf(4, 4)), "The last real step must be the newest sample")
+
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human, floor_turf(3, 0))
+	controller.ai_aim_track(other)
+	TEST_ASSERT_EQUAL(tracker.tracked, other, "Retargeting must follow the new target")
+	TEST_ASSERT(!ai_aim_test_listens(prey, tracker), "Retargeting must stop listening to the old target")
+	prey.forceMove(floor_turf(4, 3))
+	TEST_ASSERT(tracker.last_sample_is(floor_turf(3, 0)), "Steps of the old target must not reach the new history")
+
+	qdel(other)
+	TEST_ASSERT_NULL(tracker.tracked, "A deleted target must be dropped")
+	TEST_ASSERT_NULL(tracker.samples, "A deleted target must leave no history")
+	teardown_shooter()
+
+///Давно не стрелявший трекер бросает цель на её следующем шаге
+/datum/unit_test/ai_aim_prediction/idle_tracker_lets_go/Run()
+	setup_shooter()
+	tracker.last_aim_at = world.time - AI_AIM_TRACK_IDLE_TIMEOUT - 1
+	prey.forceMove(floor_turf(4, 3))
+	TEST_ASSERT_NULL(tracker.tracked, "A tracker nobody aims with must drop the target")
+	TEST_ASSERT(!ai_aim_test_listens(prey, tracker), "A dropped target must not be listened to")
+	teardown_shooter()
+
+///Хитскан трекер не заводит вовсе
+/datum/unit_test/ai_aim_prediction/hitscan_no_tracker/Run()
+	pawn = allocate(/mob/living/simple_animal/hostile, floor_turf(0, 2))
+	prey = allocate(/mob/living/carbon/human, floor_turf(4, 2))
+	controller = new(pawn)
+	controller.ai_aim_lead = TRUE
+	TEST_ASSERT_EQUAL(pawn.ai_choose_aim(prey, /obj/item/projectile/beam/emitter/hitscan, 1), prey, "Hitscan must be aimed at the target")
+	TEST_ASSERT_NULL(controller.aim_tracker, "Hitscan must not start watching the target")
+	teardown_shooter()
+
+///Потеря цели и смерть стрелка снимают трекер у настоящего адаптера
+/datum/unit_test/ai_aim_prediction/adapter_releases_tracker/Run()
+	var/mob/living/simple_animal/hostile/shooter = allocate(/mob/living/simple_animal/hostile, floor_turf(0, 2))
+	var/mob/living/carbon/human/runner = allocate(/mob/living/carbon/human, floor_turf(4, 2))
+	var/datum/ai_controller/hostile_adapter/adapter = new(shooter)
+	adapter.set_blackboard_key(BB_AI_CURRENT_TARGET, runner)
+	var/datum/ai_aim_tracker/watcher = adapter.ai_aim_track(runner)
+	adapter.clear_blackboard_key(BB_AI_CURRENT_TARGET)
+	TEST_ASSERT_NULL(watcher.tracked, "Losing the target must stop watching it")
+	TEST_ASSERT(!ai_aim_test_listens(runner, watcher), "A lost target must not be listened to")
+
+	adapter.set_blackboard_key(BB_AI_CURRENT_TARGET, runner)
+	adapter.ai_aim_track(runner)
+	TEST_ASSERT_EQUAL(watcher.tracked, runner, "Setup: the tracker must follow the target again")
+	shooter.death()
+	TEST_ASSERT_NULL(watcher.tracked, "A dead shooter must stop watching its target")
+	TEST_ASSERT(!ai_aim_test_listens(runner, watcher), "A dead shooter must not listen to the target")
+	qdel(adapter)
+
+///Под огнём ошибка выноса шире, но в тех же границах
+/datum/unit_test/ai_aim_prediction/suppression_spoils_lead/Run()
+	setup_shooter()
+	var/datum/ai_temperament/temperament = controller.get_temperament()
+	var/calm_bound = AI_AIM_LEAD_JITTER * temperament.aim_error_mult
+	var/calm_worst = 0
+	for(var/i in 1 to 200)
+		calm_worst = max(calm_worst, abs(pawn.ai_roll_aim_error() - 1))
+	TEST_ASSERT(calm_worst <= calm_bound + 0.001, "A calm shooter must stay within its jitter, got [calm_worst]")
+	controller.blackboard[BB_AI_UNDER_FIRE_UNTIL] = world.time + 5 SECONDS
+	var/suppressed_worst = 0
+	for(var/i in 1 to 200)
+		var/factor = pawn.ai_roll_aim_error()
+		TEST_ASSERT(factor >= AI_AIM_LEAD_FACTOR_MIN && factor <= AI_AIM_LEAD_FACTOR_MAX, "Suppression must keep the factor caps, got [factor]")
+		suppressed_worst = max(suppressed_worst, abs(factor - 1))
+	TEST_ASSERT(suppressed_worst > calm_bound, "A shooter under fire must miss the lead wider, worst [suppressed_worst]")
+	TEST_ASSERT(suppressed_worst <= calm_bound * AI_AIM_SUPPRESSED_ERROR_MULT + 0.001, "Suppression must widen the jitter only by its multiplier, worst [suppressed_worst]")
+	teardown_shooter()
+
+///Перед выстрелом с упреждением стрелок поворачивается к точке выноса
+/datum/unit_test/ai_aim_prediction/faces_lead_point/Run()
+	setup_shooter()
+	pawn.forceMove(floor_turf(2, 0))
+	walk_prey(list(list(0, 4), list(1, 2), list(2, 0)))
+	var/turf/predicted = pawn.ai_predict_aim_turf(prey, pawn.projectiletype, 1)
+	TEST_ASSERT_NOTNULL(predicted, "Setup: the runner must get a lead point")
+	var/lead_dir = ai_aim_test_facing(pawn, predicted)
+	TEST_ASSERT(lead_dir != ai_aim_test_facing(pawn, prey), "Setup: facing the lead point must differ from facing the target")
+	pawn.setDir(SOUTH)
+	TEST_ASSERT_EQUAL(pawn.ai_choose_aim(prey, pawn.projectiletype, 1), predicted, "Setup: the lead point must be used")
+	TEST_ASSERT_EQUAL(pawn.dir, lead_dir, "A leading shooter must face the lead point")
+	teardown_shooter()
+
+///Направление, которое даёт face_atom
+/proc/ai_aim_test_facing(atom/viewer, atom/seen)
+	var/dx = seen.x - viewer.x
+	var/dy = seen.y - viewer.y
+	if(abs(dx) < abs(dy))
+		return dy > 0 ? NORTH : SOUTH
+	return dx > 0 ? EAST : WEST
