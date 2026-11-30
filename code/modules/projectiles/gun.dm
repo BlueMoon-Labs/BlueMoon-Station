@@ -24,6 +24,8 @@
 
 	var/gun_flags = NONE
 	var/fire_sound = "gunshot"
+	var/fire_sound_volume = 50
+	var/empty_chamber_sound = "gun_dry_fire"
 	var/suppressed = null					//whether or not a message is displayed when fired
 	var/can_suppress = FALSE
 	var/can_unsuppress = TRUE
@@ -283,7 +285,7 @@
 
 /obj/item/gun/proc/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	to_chat(user, "<span class='danger'>*щёлк*</span>")
-	playsound(src, "gun_dry_fire", 30, 1)
+	playsound(src, empty_chamber_sound, 30, TRUE)
 	balloon_alert(user, "Щёлк!")
 
 /obj/item/gun/proc/shoot_live_shot(mob/living/user, pointblank = FALSE, mob/pbtarget, message = 1, stam_cost = 0)
@@ -297,7 +299,7 @@
 	if(suppressed)
 		playsound(user, fire_sound, 10, TRUE, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(user, fire_sound, 50, 1)
+		playsound(user, fire_sound, fire_sound_volume, TRUE)
 		//громкий выстрел игрока поднимает AI-мобов поблизости на разведку точки;
 		//глушитель честно скрывает, пальба самих мобов шум не рассылает
 		if(user?.client)
