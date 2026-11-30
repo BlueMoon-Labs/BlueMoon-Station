@@ -83,7 +83,6 @@
 						/mob/living/simple_animal/hostile/retaliate/clown/banana = 5,\
 						/mob/living/simple_animal/hostile/retaliate/clown/fleshclown = 4)
 	triggersound = 'modular_bluemoon/sound/ambience/storm/clown_storm.ogg'
-	space_protected_invaders = TRUE
 
 /datum/round_event_control/portal_storm_necros
 	name = "Portal Storm: Necromorphs"
@@ -103,7 +102,6 @@
 						/mob/living/simple_animal/hostile/brute/leaper = 5,\
 						/mob/living/simple_animal/hostile/brute/uber = 5)
 	triggersound = 'modular_bluemoon/sound/ambience/storm/necros_storm.ogg'
-	space_protected_invaders = TRUE
 
 /datum/round_event_control/portal_storm_funclaws
 	name = "Portal Storm: Funclaws"
@@ -191,7 +189,6 @@
 	var/mutable_appearance/storm
 	var/triggersound
 	var/turf/anchor_turf
-	var/space_protected_invaders = FALSE
 
 /datum/round_event/portal_storm/setup()
 	storm = mutable_appearance('icons/obj/tesla_engine/energy_ball.dmi', "energy_ball_fast", FLY_LAYER)
@@ -260,12 +257,6 @@
 	if(!T)
 		return
 	var/mob/living/spawned = new type(T)
-	if(space_protected_invaders && isanimal(spawned))
-		var/mob/living/simple_animal/invader = spawned
-		invader.atmos_requirements = invader.atmos_requirements.Copy()
-		invader.atmos_requirements["min_oxy"] = 0
-		invader.minbodytemp = 0
-		invader.refresh_atmos_pathing_sensitivity()
 	make_invader_aggressive(spawned)
 	spawn_effects(T)
 

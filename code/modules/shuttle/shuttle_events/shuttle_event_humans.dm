@@ -5,9 +5,9 @@
 	head = /obj/item/clothing/head/helmet/space/eva
 	suit_store = /obj/item/tank/internals/emergency_oxygen
 	r_hand = /obj/item/spear/grey_tide
-	internals_slot = ITEM_SLOT_SUITSTORE
 
-/datum/shuttle_event/simple_spawner/hitchhiker
+/// Single ghost-possessed hitchhiker in EVA.
+/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker
 	name = "Автостопом по гиперпространству"
 	admin_forceable = TRUE
 	spawning_list = list(/mob/living/carbon/human = 1)
@@ -15,10 +15,13 @@
 	event_probability = 50
 	spawn_probability_per_process = 5
 	activation_fraction = 0.2
+	spawn_anyway_if_no_player = TRUE
+	ghost_alert_string = "Хотите сыграть за пассажира, приближающегося к шаттлу?"
 	remove_from_list_when_spawned = TRUE
 	self_destruct_when_empty = TRUE
+	role_type = ROLE_SENTIENCE
 
-/datum/shuttle_event/simple_spawner/hitchhiker/post_spawn(atom/movable/spawnee)
+/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker/post_spawn(atom/movable/spawnee)
 	. = ..()
 	if(ishuman(spawnee))
 		var/mob/living/carbon/human/H = spawnee

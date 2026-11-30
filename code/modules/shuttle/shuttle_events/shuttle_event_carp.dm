@@ -69,24 +69,3 @@
 	spawn_probability_per_process = 18
 	remove_from_list_when_spawned = TRUE
 	self_destruct_when_empty = TRUE
-
-/datum/shuttle_event/simple_spawner/carp/boarding
-	name = "Космические карпы (игроки)"
-	spawning_flags = SHUTTLE_EVENT_HIT_SHUTTLE
-	event_probability = 20
-	spawn_probability_per_process = 10
-	activation_fraction = 0.4
-	spawns_per_spawn = 9
-
-/datum/shuttle_event/simple_spawner/carp/boarding/New(obj/docking_port/mobile/port)
-	. = ..()
-	var/static/list/carp_weights = list(
-		/mob/living/simple_animal/hostile/carp = 10,
-		/mob/living/simple_animal/hostile/carp/megacarp = 2,
-		/mob/living/simple_animal/hostile/carp/ranged = 2,
-		/mob/living/simple_animal/hostile/carp/ranged/chaos = 1,
-	)
-	spawning_list = list()
-	for(var/i in 1 to spawns_per_spawn)
-		var/spawn_type = pickweight(carp_weights)
-		spawning_list[spawn_type] = (spawning_list[spawn_type] || 0) + 1

@@ -39,13 +39,3 @@
 	)
 	remove_from_list_when_spawned = FALSE
 	self_destruct_when_empty = FALSE
-
-/datum/shuttle_event/simple_spawner/alien_queen
-	name = "Королева ксеноморфов"
-	spawning_list = list(/mob/living/simple_animal/hostile/alien/queen = 1)
-	spawning_flags = SHUTTLE_EVENT_HIT_SHUTTLE
-	event_probability = 10
-	spawn_probability_per_process = 10
-	activation_fraction = 0.5
-	remove_from_list_when_spawned = TRUE
-	self_destruct_when_empty = TRUE
