@@ -177,7 +177,7 @@
 /datum/eldritch_knowledge/base_flesh/proc/latch_landing(mob/living/servant, mob/living/victim)
 	var/best_distance = INFINITY
 	for(var/turf/open/spot in orange(1, victim))
-		if(!heretic_tile_passable(spot) || !heretic_step_open(spot, get_turf(victim)))
+		if(isgroundlessturf(spot) || !heretic_tile_passable(spot) || !heretic_step_open(spot, get_turf(victim)))
 			continue
 		var/occupied = FALSE
 		for(var/mob/living/other in spot)
@@ -1167,7 +1167,7 @@
 			break
 		var/turf/origin = get_turf(owner)
 		var/turf/next = get_step_towards(owner, destination)
-		if(!next || !heretic_tile_passable(next) || !heretic_step_open(origin, next) || (locate(/mob/living) in next))
+		if(!next || isgroundlessturf(next) || !heretic_tile_passable(next) || !heretic_step_open(origin, next) || (locate(/mob/living) in next))
 			break
 		owner.forceMove(next)
 		if(get_dist(servant, owner) > 1 && !servant.anchored && !servant.buckled)

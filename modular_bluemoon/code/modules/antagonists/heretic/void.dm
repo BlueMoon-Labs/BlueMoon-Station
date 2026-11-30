@@ -617,8 +617,9 @@
 			waltz_disarm_ready -= ready_key
 	waltz_disarm_ready[key] = world.time + HERETIC_VOID_WALTZ_DISARM_COOLDOWN
 	var/list/landings = list()
+	var/turf/origin = get_turf(target)
 	for(var/turf/open/spot in orange(1, target))
-		if(!spot.is_blocked_turf(TRUE))
+		if(!spot.is_blocked_turf(TRUE) && !isgroundlessturf(spot) && heretic_step_open(origin, spot))
 			landings += spot
 	if(length(landings) && !QDELETED(held) && isturf(held.loc))
 		held.forceMove(pick(landings))
@@ -693,11 +694,42 @@
 		to_chat(owner, span_warning("Рация шипит инеем и не берёт голос. Кричите или пишите с КПК."))
 	return COMPONENT_CANNOT_USE_RADIO
 
-/// Вальс: нажатие на себя переключает обмен двух других; первый указанный ждёт второго.
+/obj/effect/proc_holder/spell/pointed/boogie_woogie
+	/// Вальс: переключение и выбор первого не снимают прицел, второй указывается следующим кликом.
+	var/waltz_keep_aim = FALSE
+	var/waltz_pair_timer
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/InterceptClickOn(mob/living/caller, params, atom/target)
+	. = ..()
+	waltz_keep_aim = FALSE
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/remove_ranged_ability(msg)
+	if(waltz_keep_aim)
+		return
+	return ..()
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_set_first(mob/living/partner, mob/living/user)
+	deltimer(waltz_pair_timer)
+	waltz_pair_timer = null
+	first_partner = partner ? WEAKREF(partner) : null
+	if(partner)
+		waltz_pair_timer = addtimer(CALLBACK(src, PROC_REF(waltz_forget_first), WEAKREF(user)), HERETIC_VOID_WALTZ_PAIR_TIME, TIMER_STOPPABLE)
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_forget_first(datum/weakref/user_ref)
+	waltz_pair_timer = null
+	if(!first_partner)
+		return
+	first_partner = null
+	var/mob/living/user = user_ref?.resolve()
+	if(user)
+		to_chat(user, span_warning("Пара для Аплодисментов распалась: укажите первого заново."))
+
+/// Вальс: нажатие на себя переключает обмен двух других; первый указанный ждёт второго HERETIC_VOID_WALTZ_PAIR_TIME и должен остаться в поле зрения.
 /obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_cast(mob/living/target, mob/living/user)
 	if(target == user)
 		swap_others = !swap_others
-		first_partner = null
+		waltz_set_first(null)
+		waltz_keep_aim = ranged_ability_user == user
 		if(action)
 			action.name = swap_others ? "[initial(name)]: двое других" : initial(name)
 			action.UpdateButtons()
@@ -707,12 +739,15 @@
 	if(!swap_others)
 		return FALSE
 	var/mob/living/first = first_partner?.resolve()
-	if(QDELETED(first) || first == target || !can_target(first, user, TRUE))
-		first_partner = WEAKREF(target)
+	if(QDELETED(first) || first == target || !(first in view_or_range(range, user, selection_type)) || !can_target(first, user, TRUE))
+		if(first && first != target)
+			to_chat(user, span_warning("[first] больше не годится в пару: первым становится [target]."))
+		waltz_set_first(target, user)
+		waltz_keep_aim = ranged_ability_user == user
 		revert_cast(user)
-		to_chat(user, span_notice("[target] - первый в паре. Укажите второго."))
+		to_chat(user, span_notice("[target] - первый в паре. Укажите второго за [DisplayTimeText(HERETIC_VOID_WALTZ_PAIR_TIME)]."))
 		return TRUE
-	first_partner = null
+	waltz_set_first(null)
 	var/turf/first_turf = get_turf(first)
 	var/turf/second_turf = get_turf(target)
 	var/lock = heretic_void_teleport_lock(first, second_turf, user) || heretic_void_teleport_lock(target, first_turf, user)

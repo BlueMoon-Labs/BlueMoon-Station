@@ -125,7 +125,7 @@
 	var/heretic_patron_jam_ready_at = 0
 
 /// Заряд Длани забивает приводы закрытого меха: он не ходит, не поворачивается и не стреляет.
-/obj/vehicle/sealed/mecha/proc/heretic_patron_jam(mob/firer)
+/obj/vehicle/sealed/mecha/proc/heretic_patron_jam(mob/firer, source_name = "Дланью покровителя")
 	if(QDELETED(src) || completely_disabled || world.time < heretic_patron_jam_ready_at)
 		return FALSE
 	for(var/mob/occupant as anything in occupants)
@@ -140,9 +140,9 @@
 	for(var/mob/occupant as anything in occupants)
 		to_chat(occupant, span_userdanger("Ржавчина забила приводы: [HERETIC_PATRON_MECH_JAM_TIME / (1 SECONDS)] секунды мех не ходит, не поворачивается и не стреляет!"))
 		SEND_SOUND(occupant, sound('sound/machines/buzz-two.ogg', volume = 50))
-	log_message("Приводы забиты Дланью покровителя: [key_name(firer)].", LOG_MECHA, color = "red")
+	log_message("Приводы забиты [source_name]: [key_name(firer)].", LOG_MECHA, color = "red")
 	if(firer)
-		log_combat(firer, src, "обездвижил Дланью покровителя")
+		log_combat(firer, src, "обездвижил [source_name]")
 	addtimer(CALLBACK(src, PROC_REF(heretic_patron_unjam)), HERETIC_PATRON_MECH_JAM_TIME, TIMER_UNIQUE | TIMER_OVERRIDE)
 	return TRUE
 

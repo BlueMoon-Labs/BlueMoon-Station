@@ -743,3 +743,30 @@
 	var/datum/heretic_subpath/flesh/hunter/option = heretic_subpath_datum(HERETIC_SUBPATH_FLESH_HUNTER)
 	option.on_lost(heretic, user)
 	TEST_ASSERT_EQUAL(madness.granted_spell.charge_max, HERETIC_FLESH_MADNESS_COOLDOWN, "Снятый Ловчий возвращает перезарядку Касания.")
+
+/// Живой шов Ловчего по клику не тащит пойманного в провал: пойманный стоит у края, хватка цела.
+/datum/unit_test/heretic_flesh_subpath_hunter_hazard/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_HUNTER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/datum/eldritch_knowledge/spell/touch_of_madness/madness = heretic.get_knowledge(/datum/eldritch_knowledge/spell/touch_of_madness)
+	var/turf/home = get_turf(user)
+	var/turf/spot = locate(home.x, home.y + 1, home.z)
+	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, spot)
+	oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, locate(spot.x + HERETIC_FLESH_HUNTER_LATCH_REACH, spot.y, spot.z))
+	flesh_touch(madness.granted_spell, user, victim)
+	var/datum/status_effect/heretic_flesh_latch/latch = await_flesh_latch(victim)
+	TEST_ASSERT_NOTNULL(latch, "Слуга вцепляется в цель Ловчего.")
+	user.forceMove(locate(spot.x, spot.y + 3, spot.z))
+	var/turf/gap = locate(spot.x, spot.y + 1, spot.z)
+	var/original_type = gap.type
+	gap = gap.ChangeTurf(/turf/open/openspace/unit_test_survives_no_bottom, flags = CHANGETURF_INHERIT_AIR)
+	var/obj/effect/proc_holder/spell/pointed/heretic_flesh_stitch/stitch = grasp.granted_spell
+	plague_test_aim(stitch, user)
+	stitch.InterceptClickOn(user, "", victim)
+	var/turf/victim_turf = get_turf(victim)
+	var/latch_kept = !QDELETED(latch) && victim.has_status_effect(/datum/status_effect/heretic_flesh_latch) == latch
+	gap.ChangeTurf(original_type, flags = CHANGETURF_INHERIT_AIR)
+	TEST_ASSERT_EQUAL(victim_turf, spot, "Живой шов не тащит пойманного в провал.")
+	TEST_ASSERT(latch_kept, "Хватка у края провала держится.")

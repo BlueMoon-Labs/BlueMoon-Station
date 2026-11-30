@@ -674,6 +674,62 @@
 	spell.cast(list(user), user)
 	TEST_ASSERT(!spell.swap_others, "Второе нажатие на себя возвращает обычный обмен.")
 
+/// Вальс кликами: переключение и выбор первого оставляют прицел, первый за 15 клетками не меняется, а следующий клик назначает нового первого.
+/datum/unit_test/heretic_void_subpath_waltz_click/Run()
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_WALTZ)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/datum/eldritch_knowledge/spell/boogiewoogie/applause = heretic.get_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/obj/effect/proc_holder/spell/pointed/boogie_woogie/spell = applause.granted_spell
+	var/turf/home = get_turf(user)
+	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y, home.z))
+	var/turf/second_start = locate(home.x, home.y + 2, home.z)
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human, second_start)
+	plague_test_aim(spell, user)
+	spell.InterceptClickOn(user, "", user)
+	TEST_ASSERT(spell.swap_others, "Клик по себе переключает Аплодисменты на двух других.")
+	TEST_ASSERT(user.ranged_ability == spell, "После переключения прицел остаётся.")
+	spell.InterceptClickOn(user, "", first)
+	TEST_ASSERT(user.ranged_ability == spell, "После первого прицел остаётся: второй - следующим кликом.")
+	var/turf/far = locate(home.x + HERETIC_VOID_APPLAUSE_RANGE + 2, home.y, home.z)
+	first.forceMove(far)
+	spell.InterceptClickOn(user, "", second)
+	TEST_ASSERT_EQUAL(get_turf(first), far, "Первый за 15 клетками обменом не возвращается.")
+	TEST_ASSERT_EQUAL(get_turf(second), second_start, "Второй не улетает к далёкому первому.")
+	TEST_ASSERT_EQUAL(spell.first_partner?.resolve(), second, "Клик назначает нового первого.")
+	TEST_ASSERT(abs(timeleft(spell.waltz_pair_timer) - HERETIC_VOID_WALTZ_PAIR_TIME) < 1 SECONDS, "Первый ждёт пару 20 секунд.")
+	spell.waltz_forget_first(WEAKREF(user))
+	TEST_ASSERT_NULL(spell.first_partner, "Через 20 секунд пара распадается.")
+
+/// Выбитая Вальсом вещь не падает в провал: удар клинком по метке, вокруг цели провалы, а с одной стороны еретик.
+/datum/unit_test/heretic_void_subpath_waltz_disarm_edge/Run()
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_WALTZ)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/turf/center = heretic_lead_test_spot(4, 4)
+	user.forceMove(locate(center.x - 1, center.y, center.z))
+	var/list/restore = list()
+	for(var/turf/spot as anything in RANGE_TURFS(1, center))
+		if(spot == center || spot == get_turf(user))
+			continue
+		var/original_type = spot.type
+		restore[spot.ChangeTurf(/turf/open/openspace/unit_test_survives_no_bottom, flags = CHANGETURF_INHERIT_AIR)] = original_type
+	var/obj/item/melee/sickly_blade/void/blade = allocate(/obj/item/melee/sickly_blade/void)
+	user.put_in_active_hand(blade)
+	user.a_intent = INTENT_HARM
+	var/list/landed = list()
+	for(var/attempt in 1 to 3)
+		var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, center)
+		var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
+		victim.put_in_active_hand(knife)
+		victim.apply_status_effect(/datum/status_effect/eldritch/void)
+		user.next_action = 0
+		blade.melee_attack_chain(user, victim)
+		landed += victim.is_holding(knife) ? "в руке" : (isgroundlessturf(knife.loc) ? "в провале" : "на полу")
+		victim.forceMove(heretic_lead_test_spot(attempt, 0))
+	for(var/turf/spot as anything in restore)
+		spot.ChangeTurf(restore[spot], flags = CHANGETURF_INHERIT_AIR)
+	TEST_ASSERT_EQUAL(jointext(landed, ", "), "на полу, на полу, на полу", "Нож выбит и не улетает в провал.")
+
 /// Буран: Зимний предел 7x7 на 12 секунд, взрыв метки вмораживает ноги на 2 секунды, горящую цель - нет; Притяжение достаёт с 4 клеток.
 /datum/unit_test/heretic_void_subpath_blizzard/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)

@@ -867,6 +867,84 @@
 	TEST_ASSERT_EQUAL(victim.physiology.armor.melee, armor_before, "Броня возвращается точно.")
 	TEST_ASSERT_EQUAL(victim.physiology.armor.bullet, bullet_before, "Защита от пуль возвращается точно.")
 
+/// Хватка Окалины по кожуху опущенной турели гасит турель, сварка по кожуху счищает; защищённую от ЭМИ камеру Окалина не берёт, ржавая камера через 15 секунд зовёт ИИ тревогой до счистки.
+/datum/unit_test/heretic_rust_subpath_scale_machines/Run()
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_SCALE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/obj/item/melee/touch_attack/mansus_fist/fist = allocate(/obj/item/melee/touch_attack/mansus_fist)
+	var/obj/machinery/camera/emp_proof/shielded = allocate(/obj/machinery/camera/emp_proof, heretic_lead_test_spot(0, 2))
+	fist.afterattack(shielded, user, TRUE)
+	TEST_ASSERT(!HAS_TRAIT(shielded, TRAIT_MOD_DISRUPTED) && shielded.can_use(), "Защищённая от ЭМИ камера Окалине не поддаётся.")
+	var/obj/machinery/porta_turret/turret = allocate(/obj/machinery/porta_turret, heretic_lead_test_spot(2, 2))
+	var/obj/machinery/porta_turret_cover/cover = turret.cover
+	TEST_ASSERT(cover && !turret.raised, "Турель опущена под кожух.")
+	fist = allocate(/obj/item/melee/touch_attack/mansus_fist)
+	fist.afterattack(cover, user, TRUE)
+	TEST_ASSERT(HAS_TRAIT(turret, TRAIT_MOD_DISRUPTED), "Хватка по кожуху ржавит турель.")
+	var/datum/component/mod_disruption/heretic_rust/scale = turret.GetComponent(/datum/component/mod_disruption/heretic_rust)
+	var/mob/living/carbon/human/engineer = allocate(/mob/living/carbon/human, get_step(turret, NORTH))
+	var/list/examine_lines = cover.examine(engineer)
+	TEST_ASSERT(findtext(jointext(examine_lines, " "), "короста"), "Осмотр кожуха показывает коросту.")
+	var/obj/item/weldingtool/welder = allocate(/obj/item/weldingtool)
+	engineer.put_in_hands(welder)
+	welder.welding = TRUE
+	welder.melee_attack_chain(engineer, cover)
+	TEST_ASSERT(wait_for_qdeleted(scale, HERETIC_RUST_SCALE_REPAIR_TIME + 1 SECONDS), "Сварка по кожуху счищает коросту.")
+	welder.welding = FALSE
+	TEST_ASSERT(!HAS_TRAIT(turret, TRAIT_MOD_DISRUPTED), "Счищенная турель снова работает.")
+	var/obj/machinery/camera/camera = allocate(/obj/machinery/camera, heretic_lead_test_spot(4, 2))
+	fist = allocate(/obj/item/melee/touch_attack/mansus_fist)
+	fist.afterattack(camera, user, TRUE)
+	var/datum/component/mod_disruption/heretic_rust/rusted = camera.GetComponent(/datum/component/mod_disruption/heretic_rust)
+	TEST_ASSERT(rusted && !camera.alarm_on, "Ржавая камера гаснет без тревоги сразу.")
+	TEST_ASSERT(abs(timeleft(rusted.alarm_timer) - HERETIC_RUST_SCALE_ALARM_DELAY) < 1 SECONDS, "Тревога ржавой камеры через 15 секунд.")
+	rusted.raise_alarm()
+	TEST_ASSERT(camera.alarm_on, "Ржавая камера зовёт ИИ тревогой.")
+	var/obj/item/screwdriver/driver = allocate(/obj/item/screwdriver)
+	engineer.forceMove(get_step(camera, NORTH))
+	engineer.dropItemToGround(welder)
+	engineer.put_in_hands(driver)
+	driver.melee_attack_chain(engineer, camera)
+	TEST_ASSERT(wait_for_qdeleted(rusted, HERETIC_RUST_SCALE_REPAIR_TIME + 1 SECONDS), "Отвёртка счищает коросту с камеры.")
+	TEST_ASSERT(!camera.alarm_on && camera.can_use(), "Счищенная камера снова видит, тревога снята.")
+
+/// Окалина и наниты брони меняют броню тела заменой датума: после трещины Молота у тела общий нулевой датум, и он не портится.
+/datum/unit_test/heretic_rust_scale_shared_armor/Run()
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_SCALE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	var/mob/living/carbon/human/host = allocate(/mob/living/carbon/human, get_step(user, NORTH))
+	for(var/mob/living/carbon/human/body as anything in list(victim, host))
+		body.apply_status_effect(/datum/status_effect/heretic_hammer_shattered)
+		body.remove_status_effect(/datum/status_effect/heretic_hammer_shattered)
+		TEST_ASSERT(body.physiology.armor == getArmor(), "После трещины Молота у тела общий нулевой датум брони.")
+	var/obj/item/melee/sickly_blade/rust/blade = allocate(/obj/item/melee/sickly_blade/rust)
+	user.put_in_active_hand(blade)
+	user.a_intent = INTENT_HARM
+	victim.apply_status_effect(/datum/status_effect/eldritch/rust)
+	blade.melee_attack_chain(user, victim)
+	var/scaled = !!victim.has_status_effect(/datum/status_effect/heretic_rust_scale)
+	var/victim_melee = victim.physiology.armor.melee
+	var/list/broken = list()
+	var/datum/armor/zero = getArmor()
+	if(zero.melee || zero.bullet || zero.laser || zero.energy)
+		broken += "Окалина"
+	victim.remove_status_effect(/datum/status_effect/heretic_rust_scale)
+	for(var/program_type in list(/datum/nanite_program/hardening, /datum/nanite_program/refractive))
+		var/datum/nanite_program/program = new program_type
+		program.host_mob = host
+		program.enable_passive_effect()
+		zero = getArmor()
+		if(zero.melee || zero.bullet || zero.laser || zero.energy)
+			broken += "[program_type]"
+		program.disable_passive_effect()
+		program.host_mob = null
+		qdel(program)
+	TEST_ASSERT(scaled, "Удар клинком по метке Окалины разъедает броню.")
+	TEST_ASSERT_EQUAL(victim_melee, -HERETIC_RUST_SCALE_ARMOR, "Броня цели ниже на 15.")
+	TEST_ASSERT_EQUAL(victim.physiology.armor.melee, 0, "Броня цели вернулась.")
+	TEST_ASSERT(!length(broken), "Общий нулевой датум брони испорчен: [jointext(broken, ", ")].")
+
 /// Подкова: Ржавая поступь держится 4 секунды после схода с ржавчины, цепь бросается вплотную к ней, формация встаёт из хватки и отрывает держащего.
 /datum/unit_test/heretic_rust_subpath_shoe/Run()
 	var/datum/antagonist/heretic/plain = allocate_deed_heretic(PATH_RUST)

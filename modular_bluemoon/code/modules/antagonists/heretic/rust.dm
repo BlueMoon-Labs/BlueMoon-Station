@@ -1235,9 +1235,16 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 /datum/eldritch_knowledge/base_rust/proc/scale_machine(mob/living/user, atom/target)
 	if(istype(target, /obj/vehicle/sealed/mecha))
 		var/obj/vehicle/sealed/mecha/mech = target
-		return mech.heretic_patron_jam(user)
+		return mech.heretic_patron_jam(user, "Хваткой Окалины")
+	if(istype(target, /obj/machinery/porta_turret_cover))
+		var/obj/machinery/porta_turret_cover/cover = target
+		target = cover.parent_turret
 	var/time
 	if(istype(target, /obj/machinery/camera))
+		var/obj/machinery/camera/camera = target
+		if(camera.isEmpProof())
+			to_chat(user, span_warning("[camera] под защитным кожухом: ржавчина его не берёт."))
+			return FALSE
 		time = HERETIC_RUST_SCALE_CAMERA_TIME
 	else if(istype(target, /obj/machinery/porta_turret))
 		time = HERETIC_RUST_SCALE_TURRET_TIME
@@ -1252,20 +1259,53 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	log_game("[key_name(user)] выводит из строя [target] ([target.type]) Хваткой на [DisplayTimeText(time)] в [AREACOORD(target)].")
 	return TRUE
 
-/// Ржавая короста на камере или турели: держится свой срок, сварка или отвёртка счищают её раньше.
+/// Ржавая короста на камере или турели: держится свой срок, сварка или отвёртка счищают её раньше, ржавая камера зовёт ИИ тревогой.
 /datum/component/mod_disruption/heretic_rust
 	var/repairing = FALSE
+	var/alarm_raised = FALSE
+	var/alarm_timer
+	/// Кожух турели: по нему кликают, пока турель опущена.
+	var/datum/weakref/cover_ref
 
 /datum/component/mod_disruption/heretic_rust/Initialize(duration)
 	. = ..()
 	if(. == COMPONENT_INCOMPATIBLE)
 		return
-	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
-	RegisterSignals(parent, list(COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)), PROC_REF(on_tool))
+	var/list/surfaces = list(parent)
+	if(istype(parent, /obj/machinery/porta_turret))
+		var/obj/machinery/porta_turret/turret = parent
+		if(turret.cover)
+			cover_ref = WEAKREF(turret.cover)
+			surfaces += turret.cover
+	for(var/atom/surface as anything in surfaces)
+		RegisterSignal(surface, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+		RegisterSignals(surface, list(COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)), PROC_REF(on_tool))
+	if(istype(parent, /obj/machinery/camera))
+		alarm_timer = addtimer(CALLBACK(src, PROC_REF(raise_alarm)), HERETIC_RUST_SCALE_ALARM_DELAY, TIMER_STOPPABLE)
 
 /datum/component/mod_disruption/heretic_rust/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_PARENT_EXAMINE, COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)))
+	var/list/surfaces = list(parent)
+	var/atom/cover = cover_ref?.resolve()
+	if(cover)
+		surfaces += cover
+	cover_ref = null
+	for(var/atom/surface as anything in surfaces)
+		UnregisterSignal(surface, list(COMSIG_PARENT_EXAMINE, COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)))
+	deltimer(alarm_timer)
+	alarm_timer = null
+	if(alarm_raised && !QDELETED(parent))
+		var/obj/machinery/camera/camera = parent
+		camera.cancelCameraAlarm()
+	alarm_raised = FALSE
 	return ..()
+
+/datum/component/mod_disruption/heretic_rust/proc/raise_alarm()
+	alarm_timer = null
+	var/obj/machinery/camera/camera = parent
+	if(QDELETED(camera) || camera.alarm_on)
+		return
+	alarm_raised = TRUE
+	camera.triggerCameraAlarm()
 
 /datum/component/mod_disruption/heretic_rust/proc/on_examine(atom/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -1315,11 +1355,9 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 		shift_armor(physiology, HERETIC_RUST_SCALE_ARMOR)
 	return ..()
 
+/// Датум брони общий из кэша getArmor(): меняем ссылку, а не поля.
 /datum/status_effect/heretic_rust_scale/proc/shift_armor(datum/physiology/physiology, amount)
-	physiology.armor.melee += amount
-	physiology.armor.bullet += amount
-	physiology.armor.laser += amount
-	physiology.armor.energy += amount
+	physiology.armor = physiology.armor.modifyRating(melee = amount, bullet = amount, laser = amount, energy = amount)
 
 #undef HERETIC_RUST_HINT_COLOR
 #undef HERETIC_RUST_HINT_ALPHA

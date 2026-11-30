@@ -706,7 +706,7 @@
 		qdel(locate(/obj/effect/particle_effect/smoke/heretic_ash) in place)
 	QDEL_NULL(ash.combat_zone)
 
-/// Пал: поле Угасания 5x5 на 8 секунд, искра Метки Пепла поджигает того, на кого перескочила, Огненное возрождение тянет жар из пяти горящих.
+/// Пал: поле Угасания 5x5 на 8 секунд, искра Метки Пепла поджигает того, на кого перескочила, Возрождение ночного дозорного тянет жар из пяти горящих.
 /datum/unit_test/heretic_ash_subpath_pyre/Run()
 	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_ASH, HERETIC_SUBPATH_ASH_PYRE)
 	var/mob/living/carbon/human/user = heretic.owner.current
