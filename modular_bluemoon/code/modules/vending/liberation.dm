@@ -245,6 +245,16 @@
 			)
 		),
 		list(
+			"name" = "Ghost Cafe",
+			"icon" = "ghost",
+			"products" = list(
+				/obj/item/gun/ballistic/automatic/smartgun = 4,
+				/obj/item/ammo_box/magazine/smartgun = 3,
+				/obj/item/ammo_casing/caseless/smartgun = 2,
+				/obj/item/gun/energy/laser/chameleon/practice = 3,
+			)
+		),
+		list(
 			"name" = "Боевые искусства",
 			"icon" = "fist",
 			"products" = list(
