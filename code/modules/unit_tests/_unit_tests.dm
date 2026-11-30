@@ -80,6 +80,7 @@
 #include "ai_boss_tables.dm"
 #include "ai_controller_gc.dm"
 #include "ai_path_savings.dm"
+#include "ai_target_threat.dm"
 #include "ambition_objectives.dm"
 #include "anchored_mobs.dm"
 #include "antag_frame_objective.dm"

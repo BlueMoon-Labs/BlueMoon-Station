@@ -1,0 +1,31 @@
+// Приоритет целей hostile AI по опасности (code/datums/ai/targeting/threat_priority.dm)
+
+///Сколько удар или попадание держит обидчика активной угрозой
+#define AI_THREAT_ACTIVE_WINDOW (10 SECONDS)
+///Радиус, в котором удар по союзнику делает обидчика заметнее
+#define AI_THREAT_ALLY_ASSIST_RANGE 4
+///Потолок союзников, чьи обиды читаются за проход скоринга
+#define AI_THREAT_ALLY_SCAN_MAX 6
+
+///Бил или стрелял по мобу за последние AI_THREAT_ACTIVE_WINDOW
+#define AI_THREAT_FLAG_ACTIVE (1<<0)
+///Пушка в руках или дальнобойный моб
+#define AI_THREAT_FLAG_ARMED (1<<1)
+///Бил союзника рядом
+#define AI_THREAT_FLAG_ALLY_ATTACKER (1<<2)
+///Тащит или лечит выведенного из строя
+#define AI_THREAT_FLAG_RESCUER (1<<3)
+///Лежит или без сознания
+#define AI_THREAT_FLAG_DOWN (1<<4)
+///Без сознания или в крите
+#define AI_THREAT_FLAG_HELPLESS (1<<5)
+///Рядом стоит вооружённый или активная угроза: лежачий не приоритетен
+#define AI_THREAT_FLAG_GUARDED (1<<6)
+///Рядом стоит активная угроза или его уносят: беспомощного отложить
+#define AI_THREAT_FLAG_CONTESTED (1<<7)
+
+#define TARGET_SCORE_ACTIVE_THREAT_BONUS 20
+#define TARGET_SCORE_ARMED_BONUS 12
+#define TARGET_SCORE_ALLY_ATTACKER_BONUS 12
+#define TARGET_SCORE_RESCUER_BONUS 25
+#define TARGET_SCORE_CONTESTED_HELPLESS_PENALTY 20
