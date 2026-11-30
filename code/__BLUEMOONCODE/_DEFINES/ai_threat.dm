@@ -2,6 +2,8 @@
 
 ///Сколько удар или попадание держит обидчика активной угрозой
 #define AI_THREAT_ACTIVE_WINDOW (10 SECONDS)
+///Когда моб в последний раз бил жертву из BB_AI_TARGET_HEALTH_REF: по ней решается, свежа ли она для спасателя
+#define BB_AI_TARGET_HEALTH_AT "BB_ai_target_health_at"
 ///Радиус, в котором удар по союзнику делает обидчика заметнее
 #define AI_THREAT_ALLY_ASSIST_RANGE 4
 ///Потолок союзников, чьи обиды читаются за проход скоринга

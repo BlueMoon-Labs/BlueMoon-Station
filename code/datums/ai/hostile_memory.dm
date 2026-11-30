@@ -72,6 +72,7 @@
 	var/datum/weakref/previous_ref = blackboard[BB_AI_TARGET_HEALTH_REF]
 	blackboard[BB_AI_TARGET_HEALTH] = target.health
 	blackboard[BB_AI_TARGET_HEALTH_REF] = target_ref
+	blackboard[BB_AI_TARGET_HEALTH_AT] = world.time
 	//сменилась цель или это первый удар по ней - сравнивать не с чем
 	if(previous_ref?.resolve() != target || isnull(previous_health))
 		blackboard[BB_AI_FUTILE_HITS] = 0

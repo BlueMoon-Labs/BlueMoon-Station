@@ -147,10 +147,10 @@
 ///Шаги приходят сигналом перемещения; смена и удаление цели снимают подписку
 /datum/unit_test/ai_aim_prediction/tracker_follows_real_steps/Run()
 	setup_shooter()
-	TEST_ASSERT_EQUAL(length(tracker.samples), 4, "Setup: tracking must start from the target's turf")
+	TEST_ASSERT_EQUAL(length(tracker.samples), AI_AIM_SAMPLE_SIZE, "Setup: tracking must start from the target's turf")
 	prey.forceMove(floor_turf(4, 3))
 	prey.forceMove(floor_turf(4, 4))
-	TEST_ASSERT_EQUAL(length(tracker.samples), 12, "Real steps of the target must reach the tracker")
+	TEST_ASSERT_EQUAL(length(tracker.samples), 3 * AI_AIM_SAMPLE_SIZE, "Real steps of the target must reach the tracker")
 	TEST_ASSERT(tracker.last_sample_is(floor_turf(4, 4)), "The last real step must be the newest sample")
 
 	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human, floor_turf(3, 0))

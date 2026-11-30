@@ -103,6 +103,57 @@
 	qdel(grenade)
 	qdel(controller)
 
+///Две гранаты: моб уходит от ближней не в радиус второй - ни свежим выбором,
+///ни старым тайлом ухода
+/datum/unit_test/ai_hazard_avoidance_two_grenades/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/pawn = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y + 2, origin.z))
+	var/datum/ai_controller/unit_test_hunter/controller = new(pawn)
+	var/datum/ai_planning_subtree/hazard_avoidance/dodger = GLOB.ai_subtrees[/datum/ai_planning_subtree/hazard_avoidance]
+	var/list/noticed = list()
+	controller.blackboard[BB_AI_HAZARD_NOTICED] = noticed
+	var/obj/item/grenade/near_grenade = allocate(/obj/item/grenade)
+	near_grenade.ex_light = 1
+	near_grenade.det_time = 30 SECONDS
+	ai_hazard_test_arm(near_grenade, thrower)
+	noticed[REF(near_grenade)] = world.time
+	var/near_radius = near_grenade.ai_hazard_radius() + AI_HAZARD_MARGIN
+	dodger.SelectBehaviors(controller, 0.5)
+	var/turf/first_escape = controller.blackboard[BB_AI_HAZARD_TILE]
+	TEST_ASSERT_NOTNULL(first_escape, "Sanity: the pawn must run from the near grenade")
+
+	var/turf/far_turf = locate(origin.x + 5, origin.y + 2, origin.z)
+	thrower.forceMove(far_turf)
+	var/obj/item/grenade/far_grenade = allocate(/obj/item/grenade)
+	far_grenade.ex_light = 1
+	far_grenade.det_time = 40 SECONDS
+	ai_hazard_test_arm(far_grenade, thrower)
+	thrower.forceMove(locate(origin.x - 1, origin.y - 1, origin.z))
+	noticed = controller.blackboard[BB_AI_HAZARD_NOTICED]
+	noticed[REF(far_grenade)] = world.time
+	var/far_radius = far_grenade.ai_hazard_radius() + AI_HAZARD_MARGIN
+	TEST_ASSERT(get_dist(pawn, far_turf) > far_radius, "Sanity: the pawn stands outside the far grenade's blast")
+	TEST_ASSERT(get_dist(first_escape, far_turf) <= far_radius, "Sanity: the old escape tile lies in the far grenade's blast")
+
+	controller.CancelActions()
+	dodger.SelectBehaviors(controller, 0.5)
+	var/turf/escape = controller.blackboard[BB_AI_HAZARD_TILE]
+	TEST_ASSERT_NOTNULL(escape, "The pawn must still run from the near grenade")
+	TEST_ASSERT(get_dist(escape, near_grenade) > near_radius && get_dist(escape, far_turf) > far_radius, "A stored escape tile inside another blast must be replaced")
+
+	controller.CancelActions()
+	controller.clear_blackboard_key(BB_AI_HAZARD_TILE)
+	dodger.SelectBehaviors(controller, 0.5)
+	escape = controller.blackboard[BB_AI_HAZARD_TILE]
+	TEST_ASSERT_NOTNULL(escape, "A fresh pick must find a way out")
+	TEST_ASSERT(get_dist(escape, near_grenade) > near_radius && get_dist(escape, far_turf) > far_radius, "A fresh escape tile must lie outside every noticed blast")
+
+	controller.CancelActions()
+	qdel(near_grenade)
+	qdel(far_grenade)
+	qdel(controller)
+
 /datum/ai_controller/unit_test_hunter/hazard
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/hazard_avoidance,
@@ -266,12 +317,19 @@
 	TEST_ASSERT(hidden_noticed && !isnull(hidden_noticed[REF(grenade)]), "An ally near the shouter learns of the grenade without its own sight")
 	TEST_ASSERT_EQUAL(hidden_controller.blackboard[BB_AI_HAZARD_SHOUT_AT], world.time, "Those who heard the shout do not shout again")
 
-	GLOB.ai_hazards.shouted -= grenade
 	dodger.SelectBehaviors(talker_controller, 0.5)
-	TEST_ASSERT_EQUAL(talker.emotes, 1, "A talking humanoid shouts the warning out loud")
+	TEST_ASSERT_EQUAL(talker.emotes, 0, "A grenade already shouted about must not be shouted about again")
 
 	qdel(grenade)
 	TEST_ASSERT(!GLOB.ai_hazards.shouted[grenade], "A deleted grenade leaves the shout list")
+	var/obj/item/grenade/second_grenade = allocate(/obj/item/grenade)
+	second_grenade.ex_light = 1
+	second_grenade.det_time = 30 SECONDS
+	ai_hazard_test_arm(second_grenade, thrower)
+	dodger.SelectBehaviors(talker_controller, 0.5)
+	TEST_ASSERT_EQUAL(talker.emotes, 1, "A talking humanoid shouts the warning out loud")
+
+	qdel(second_grenade)
 	qdel(beast_controller)
 	qdel(trooper_controller)
 	qdel(hidden_controller)

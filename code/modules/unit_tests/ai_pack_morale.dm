@@ -136,6 +136,21 @@
 
 	TEST_ASSERT(controller.in_death_zone(zone_tile), "Sanity: the restored zone is live again")
 
+///Свежая зона смерти на закэшированной огневой позиции сразу сбивает её
+/datum/unit_test/ai_pack_morale_death_zone_resets_fire_tile/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/shooter = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	shooter.ranged = TRUE
+	shooter.projectiletype = /obj/item/projectile/beam/laser
+	var/datum/ai_controller/controller = shooter.ai_controller
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 3, origin.z))
+	var/list/threats = list(prey)
+	var/turf/chosen = controller.best_reposition_tile(prey, threats, TRUE, 2, 6)
+	TEST_ASSERT_NOTNULL(chosen, "Sanity: the shooter must have a fire tile")
+	TEST_ASSERT_EQUAL(controller.best_reposition_tile(prey, threats, TRUE, 2, 6), chosen, "Sanity: an unchanged fight reuses the cached tile")
+	controller.remember_death_zone(chosen)
+	TEST_ASSERT(controller.best_reposition_tile(prey, threats, TRUE, 2, 6) != chosen, "A fresh death zone on the cached fire tile must move the shooter off it")
+
 ///Запись о гибели не держит ни убитого, ни убийцу: удалённый убийца снимается с
 ///блэкборда, а убитый в нём не появляется вовсе
 /datum/unit_test/ai_pack_morale_no_dangling_refs/Run()
@@ -342,6 +357,26 @@
 	brain.SelectBehaviors(controller, 0.5)
 	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "An ally on the far side of the killer must not be a rally point")
 	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)], "The broken mob runs away from the killer instead")
+	controller.CancelActions()
+
+///Свой, к которому уже бежит сломленный, ушёл в сторону убийцы - точку сбора бросают
+/datum/unit_test/ai_pack_morale_rally_drops_ally_past_threat/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/ally = allocate(/mob/living/simple_animal/hostile, origin)
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 4, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/datum/ai_planning_subtree/hostile_fsm/brain = GLOB.ai_subtrees[/datum/ai_planning_subtree/hostile_fsm]
+	TEST_ASSERT(ai_morale_test_break(survivor, killer), "Sanity: morale must break")
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_MORALE_RALLY], ally, "Sanity: the visible ally is the rally point")
+	controller.CancelActions()
+
+	ally.forceMove(locate(origin.x + 4, origin.y, origin.z))
+	TEST_ASSERT(get_dist(ally, killer) > AI_MORALE_RALLY_PANIC_RANGE, "Sanity: the ally does not stand next to the killer")
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "Running to an ally that moved towards the killer means running past the killer")
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)], "The broken mob runs away instead")
 	controller.CancelActions()
 
 ///Путь к своему закрыт (окно, решётка): исчерпанный маршрут или топтание на месте

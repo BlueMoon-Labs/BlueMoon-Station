@@ -263,8 +263,17 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 	return TRUE
 
 ///Выбранная точка сбора ещё годится: свой жив и держится, якорь не под угрозой
+///и не оказался по ту сторону от неё
 /datum/ai_controller/proc/morale_rally_holds(atom/rally, atom/threat)
 	if(QDELETED(rally) || get_dist(rally, threat) <= AI_MORALE_RALLY_PANIC_RANGE)
+		return FALSE
+	var/turf/pawn_turf = get_turf(pawn)
+	var/turf/rally_turf = get_turf(rally)
+	var/turf/threat_turf = get_turf(threat)
+	if(!pawn_turf || !rally_turf || !threat_turf)
+		return FALSE
+	//добежавшему за спину своего бежать уже некуда - мимо угрозы он не идёт
+	if(get_dist(pawn_turf, rally_turf) > 1 && ai_morale_toward_threat(pawn_turf, rally_turf, threat_turf))
 		return FALSE
 	if(!isliving(rally))
 		return isturf(rally)
@@ -357,6 +366,8 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 		if(length(zones) >= AI_DEATH_ZONE_MAX)
 			zones.Cut(1, 2)
 		zones[lane_turf] = world.time + AI_DEATH_ZONE_TIME
+	//огневая позиция, выбранная до новой зоны, могла лечь прямо в неё
+	blackboard[BB_AI_COVER_CACHE_KEY] = null
 
 ///Простреливается ли клетка по свежей памяти о гибели своих
 /datum/ai_controller/proc/in_death_zone(turf/tile)

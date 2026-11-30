@@ -49,7 +49,7 @@
 ///по удалению контроллера или цели, потере цели и сам, если по ней давно не стреляли.
 /datum/ai_aim_tracker
 	var/atom/movable/tracked
-	///Плоский список сэмплов по 4 числа: x, y, z, world.time; старые в начале
+	///Плоский список записей по AI_AIM_SAMPLE_SIZE чисел (поля AI_AIM_SAMPLE_*); старые в начале
 	var/list/samples
 	///Когда по цели в последний раз целились
 	var/last_aim_at = 0
@@ -99,42 +99,41 @@
 	if(!where)
 		samples = null
 		return
-	var/count = length(samples)
-	if(count)
-		var/last_x = samples[count - 3]
-		var/last_y = samples[count - 2]
-		if(samples[count - 1] != where.z || max(abs(where.x - last_x), abs(where.y - last_y)) > AI_AIM_MAX_SAMPLE_STEP)
+	var/last = length(samples) - AI_AIM_SAMPLE_SIZE
+	if(last >= 0)
+		var/last_x = samples[last + AI_AIM_SAMPLE_X]
+		var/last_y = samples[last + AI_AIM_SAMPLE_Y]
+		if(samples[last + AI_AIM_SAMPLE_Z] != where.z || max(abs(where.x - last_x), abs(where.y - last_y)) > AI_AIM_MAX_SAMPLE_STEP)
 			samples = null
 		else if(last_x == where.x && last_y == where.y)
 			return
 	LAZYINITLIST(samples)
 	samples += list(where.x, where.y, where.z, when)
-	if(length(samples) > AI_AIM_HISTORY_SIZE * 4)
-		samples.Cut(1, 5)
+	if(length(samples) > AI_AIM_HISTORY_SIZE * AI_AIM_SAMPLE_SIZE)
+		samples.Cut(1, AI_AIM_SAMPLE_SIZE + 1)
 
 ///Совпадает ли последняя запись с этим тайлом
 /datum/ai_aim_tracker/proc/last_sample_is(turf/where)
-	var/count = length(samples)
-	return count && where && samples[count - 3] == where.x && samples[count - 2] == where.y && samples[count - 1] == where.z
+	var/last = length(samples) - AI_AIM_SAMPLE_SIZE
+	return last >= 0 && where && samples[last + AI_AIM_SAMPLE_X] == where.x && samples[last + AI_AIM_SAMPLE_Y] == where.y && samples[last + AI_AIM_SAMPLE_Z] == where.z
 
 ///Скорость цели в тайлах за децисекунду по свежей непрерывной цепочке шагов:
 ///list(vx, vy) или null, если цель стоит или история протухла.
 /datum/ai_aim_tracker/proc/estimate_velocity(now)
-	var/count = length(samples) / 4
+	var/count = length(samples) / AI_AIM_SAMPLE_SIZE
 	if(count < 2)
 		return null
-	var/last_time = samples[count * 4]
+	var/tip = (count - 1) * AI_AIM_SAMPLE_SIZE
+	var/last_time = samples[tip + AI_AIM_SAMPLE_TIME]
 	if(now - last_time > AI_AIM_STALE_TIME)
 		return null
-	var/first = count
-	while(first > 1 && samples[first * 4] - samples[(first - 1) * 4] <= AI_AIM_STALE_TIME)
-		first--
-	var/elapsed = last_time - samples[first * 4]
-	if(first == count || elapsed <= 0)
+	var/base = tip
+	while(base > 0 && samples[base + AI_AIM_SAMPLE_TIME] - samples[base - AI_AIM_SAMPLE_SIZE + AI_AIM_SAMPLE_TIME] <= AI_AIM_STALE_TIME)
+		base -= AI_AIM_SAMPLE_SIZE
+	var/elapsed = last_time - samples[base + AI_AIM_SAMPLE_TIME]
+	if(base == tip || elapsed <= 0)
 		return null
-	var/base = (first - 1) * 4
-	var/tip = (count - 1) * 4
-	return list((samples[tip + 1] - samples[base + 1]) / elapsed, (samples[tip + 2] - samples[base + 2]) / elapsed)
+	return list((samples[tip + AI_AIM_SAMPLE_X] - samples[base + AI_AIM_SAMPLE_X]) / elapsed, (samples[tip + AI_AIM_SAMPLE_Y] - samples[base + AI_AIM_SAMPLE_Y]) / elapsed)
 
 ///Трекер для этой цели; заводится лениво при первом выстреле
 /datum/ai_controller/proc/ai_aim_track(atom/movable/target)

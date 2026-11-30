@@ -102,7 +102,7 @@
 	var/mob/living/carbon/human/doctor = allocate(/mob/living/carbon/human, locate(pawn_turf.x + 1, pawn_turf.y + 1, pawn_turf.z))
 	var/obj/item/stack/medical/bruise_pack/kit = allocate(/obj/item/stack/medical/bruise_pack)
 	TEST_ASSERT(doctor.put_in_hands(kit), "Doctor must hold the kit")
-	var/list/threat_flags = scorer.collect_threat_flags(controller, list(victim, doctor, bystander), victim)
+	var/list/threat_flags = scorer.collect_threat_flags(controller, list(victim, doctor, medic, bystander), victim)
 	TEST_ASSERT(threat_flags[doctor] & AI_THREAT_FLAG_RESCUER, "A medic with a kit next to our victim must count as a rescuer")
 	TEST_ASSERT(!(threat_flags[medic] & AI_THREAT_FLAG_RESCUER), "Empty hands next to the victim without a pull are not a rescue")
 
@@ -216,11 +216,15 @@
 	var/mob/living/carbon/human/doctor = allocate(/mob/living/carbon/human, locate(pawn_turf.x + 1, pawn_turf.y + 3, pawn_turf.z))
 	TEST_ASSERT(doctor.put_in_hands(allocate(/obj/item/stack/medical/bruise_pack)), "Setup: the doctor must hold a kit")
 	wounded.Paralyze(20 SECONDS)
-	controller.blackboard[BB_AI_TARGET_HEALTH_REF] = WEAKREF(wounded)
-	controller.blackboard[BB_AI_LAST_EXCHANGE_AT] = world.time - AI_THREAT_ACTIVE_WINDOW - 1
+	controller.note_melee_attempt(wounded)
+	controller.blackboard[BB_AI_TARGET_HEALTH_AT] = world.time - AI_THREAT_ACTIVE_WINDOW - 1
 	threat_flags = scorer.collect_threat_flags(controller, list(doctor, bystander), null)
 	TEST_ASSERT(!(threat_flags[doctor] & AI_THREAT_FLAG_RESCUER), "A victim from a long-finished fight must not make its medic a rescuer")
-	controller.blackboard[BB_AI_LAST_EXCHANGE_AT] = world.time
+	//новая цель или полученный удар - это обмен уроном, но не свежий удар по давней жертве
+	controller.note_combat_exchange()
+	threat_flags = scorer.collect_threat_flags(controller, list(doctor, bystander), null)
+	TEST_ASSERT(!(threat_flags[doctor] & AI_THREAT_FLAG_RESCUER), "Taking a hit or a new target must not refresh an old victim")
+	controller.note_melee_attempt(wounded)
 	threat_flags = scorer.collect_threat_flags(controller, list(doctor, bystander), null)
 	TEST_ASSERT(threat_flags[doctor] & AI_THREAT_FLAG_RESCUER, "A fresh victim's medic must be a rescuer")
 

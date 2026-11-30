@@ -126,8 +126,8 @@ GLOBAL_LIST_INIT(ai_rescue_tools, typecacheof(list(
 	var/list/victims
 	if(isliving(current_target) && ai_mob_is_rescuable(current_target))
 		victims = list(current_target)
-	var/last_exchange = controller.blackboard[BB_AI_LAST_EXCHANGE_AT]
-	if(!isnull(last_exchange) && world.time - last_exchange <= AI_THREAT_ACTIVE_WINDOW)
+	var/bitten_at = controller.blackboard[BB_AI_TARGET_HEALTH_AT]
+	if(!isnull(bitten_at) && world.time - bitten_at <= AI_THREAT_ACTIVE_WINDOW)
 		var/datum/weakref/bitten_ref = controller.blackboard[BB_AI_TARGET_HEALTH_REF]
 		var/mob/living/bitten = bitten_ref?.resolve()
 		if(isliving(bitten) && bitten != current_target && ai_mob_is_rescuable(bitten))

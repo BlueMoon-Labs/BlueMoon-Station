@@ -135,7 +135,6 @@ GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
 	//гранаты, на которые моб уже реагирует: турф -> радиус с запасом
 	var/list/live_zones
 	var/turf/threat_turf
-	var/threat_radius
 	var/threat_time_left = INFINITY
 	for(var/atom/movable/hazard as anything in registry.detonate_at)
 		var/time_left = registry.detonate_at[hazard] - world.time
@@ -166,7 +165,6 @@ GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
 		if(distance > danger_radius || time_left >= threat_time_left)
 			continue
 		threat_turf = hazard_turf
-		threat_radius = danger_radius
 		threat_time_left = time_left
 	if(still_noticed)
 		controller.blackboard[BB_AI_HAZARD_NOTICED] = still_noticed
@@ -177,8 +175,8 @@ GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
 		clear_escape_tile(controller)
 		return plan_outside_blast(controller, pawn, live_zones)
 	var/turf/escape = controller.blackboard[BB_AI_HAZARD_TILE]
-	if(isnull(escape) || get_dist(escape, threat_turf) <= threat_radius)
-		escape = pick_escape_tile(controller, pawn, pawn_turf, threat_turf, threat_radius)
+	if(isnull(escape) || in_blast(escape, live_zones))
+		escape = pick_escape_tile(controller, pawn, pawn_turf, threat_turf, live_zones)
 	if(isnull(escape) || get_dist(pawn_turf, escape) * max(controller.movement_delay, world.tick_lag) > threat_time_left)
 		clear_escape_tile(controller)
 		return
@@ -267,13 +265,15 @@ GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
 			ally_controller.blackboard[BB_AI_HAZARD_NOTICED] = ally_noticed
 		ally_noticed[hazard_ref] = world.time + reaction_delay(ally_controller)
 
-///Ближайший проходимый тайл за радиусом поражения по одному из восьми лучей.
-///Луч, ведущий ближе к гранате, отбрасывается: мимо неё не бегут.
-/datum/ai_planning_subtree/hazard_avoidance/proc/pick_escape_tile(datum/ai_controller/controller, mob/living/pawn, turf/pawn_turf, turf/threat_turf, threat_radius)
+///Ближайший проходимый тайл вне радиусов всех замеченных гранат по одному из восьми
+///лучей. Луч, ведущий ближе к главной гранате, отбрасывается: мимо неё не бегут.
+/datum/ai_planning_subtree/hazard_avoidance/proc/pick_escape_tile(datum/ai_controller/controller, mob/living/pawn, turf/pawn_turf, turf/threat_turf, list/live_zones)
 	var/turf/best
 	var/best_steps = INFINITY
 	var/best_distance = 0
-	var/max_steps = threat_radius + 1
+	var/max_steps = 0
+	for(var/turf/zone_turf as anything in live_zones)
+		max_steps = max(max_steps, live_zones[zone_turf] + 1)
 	for(var/direction in GLOB.alldirs)
 		var/turf/current = pawn_turf
 		var/current_distance = get_dist(pawn_turf, threat_turf)
@@ -288,7 +288,7 @@ GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
 				break
 			current = next
 			current_distance = next_distance
-			if(current_distance <= threat_radius)
+			if(in_blast(current, live_zones))
 				continue
 			if(steps < best_steps || current_distance > best_distance)
 				best = current
