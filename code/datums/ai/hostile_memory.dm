@@ -296,6 +296,10 @@
 ///   минуты у стеклянного стола), не давая мобу ни стоять осмысленно, ни бить
 ///   преграду. Осаду разыгрывает hostile_fsm/plan_siege.
 /datum/ai_controller/hostile_adapter/on_pathing_attempts_exhausted()
+	//не дошёл до своих - сорван отход (pack_morale.dm), а не цель
+	if(pack_morale_broken() && blackboard_key_exists(BB_AI_MORALE_RALLY))
+		abandon_morale_rally("маршрут исчерпан")
+		return
 	if(!blackboard_key_exists(BB_AI_CURRENT_TARGET))
 		return
 	if(!isnull(blackboard[BB_AI_FLANK_TILE]))

@@ -196,17 +196,55 @@
 	qdel(grenade)
 	qdel(controller)
 
-///Гуманоид, заметив гранату, кричит, и свой рядом за углом узнаёт о ней без своей
-///LOS; зверь не кричит, а одна граната - один крик
+///Цель за радиусом по ту сторону гранаты: прямая к ней идёт сквозь взрыв - мили
+///ждёт за радиусом, а не идёт напролом
+/datum/unit_test/ai_hazard_avoidance_no_path_through_blast/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/mob/living/simple_animal/hostile/pawn = allocate(/mob/living/simple_animal/hostile, locate(origin.x - 1, origin.y + 2, origin.z))
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(origin.x + 5, origin.y + 2, origin.z))
+	var/datum/ai_controller/unit_test_hunter/hazard/controller = new(pawn)
+	var/obj/item/grenade/grenade = ai_hazard_test_live_grenade(thrower, controller)
+	var/danger_radius = grenade.ai_hazard_radius() + AI_HAZARD_MARGIN
+	TEST_ASSERT(get_dist(pawn, grenade) == danger_radius + 1 && get_dist(prey, grenade) == danger_radius + 1, "Sanity: both stand just outside the blast on opposite sides")
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, prey)
+	controller.SelectBehaviors(0.5)
+	TEST_ASSERT(!controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/hostile_melee_attack)], "The pawn must not walk to its target through the blast")
+	controller.CancelActions()
+
+	prey.forceMove(locate(origin.x - 1, origin.y - 1, origin.z))
+	controller.SelectBehaviors(0.5)
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/hostile_melee_attack)], "Sanity: a target on a clear side is chased as usual")
+	controller.CancelActions()
+	qdel(grenade)
+	qdel(controller)
+
+/mob/living/simple_animal/hostile/unit_test_hazard_mute
+	mob_biotypes = MOB_ORGANIC|MOB_HUMANOID
+	var/emotes = 0
+
+/mob/living/simple_animal/hostile/unit_test_hazard_mute/emote(act, m_type, message, intentional, message_override)
+	emotes++
+
+/mob/living/simple_animal/hostile/syndicate/unit_test_hazard_talker
+	var/emotes = 0
+
+/mob/living/simple_animal/hostile/syndicate/unit_test_hazard_talker/emote(act, m_type, message, intentional, message_override)
+	emotes++
+
+///Гуманоид, заметив гранату, предупреждает своих, и свой рядом за углом узнаёт о ней
+///без своей LOS; вслух кричат только говорящие, зверь не предупреждает, одна граната -
+///одно предупреждение
 /datum/unit_test/ai_hazard_avoidance_shout/Run()
 	var/turf/origin = run_loc_floor_bottom_left
 	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, origin)
 	var/mob/living/simple_animal/hostile/beast = allocate(/mob/living/simple_animal/hostile, locate(origin.x, origin.y + 1, origin.z))
-	var/mob/living/simple_animal/hostile/trooper = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/unit_test_hazard_mute/trooper = allocate(/mob/living/simple_animal/hostile/unit_test_hazard_mute, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/syndicate/unit_test_hazard_talker/talker = allocate(/mob/living/simple_animal/hostile/syndicate/unit_test_hazard_talker, locate(origin.x + 1, origin.y + 2, origin.z))
 	var/mob/living/simple_animal/hostile/hidden = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y, origin.z))
 	allocate(/obj/effect/ai_unit_test_opaque_blocker, locate(origin.x + 1, origin.y, origin.z))
 	beast.mob_biotypes &= ~MOB_HUMANOID
-	trooper.mob_biotypes |= MOB_HUMANOID
+	var/datum/ai_controller/unit_test_hunter/hazard/talker_controller = new(talker)
 	var/datum/ai_controller/unit_test_hunter/hazard/beast_controller = new(beast)
 	var/datum/ai_controller/unit_test_hunter/hazard/trooper_controller = new(trooper)
 	var/datum/ai_controller/unit_test_hunter/hazard/hidden_controller = new(hidden)
@@ -222,13 +260,19 @@
 	TEST_ASSERT_NULL(hidden_controller.blackboard[BB_AI_HAZARD_NOTICED], "Without a shout the hidden ally knows nothing")
 
 	dodger.SelectBehaviors(trooper_controller, 0.5)
-	TEST_ASSERT(GLOB.ai_hazards.shouted[grenade], "A humanoid that spots a grenade shouts")
+	TEST_ASSERT(GLOB.ai_hazards.shouted[grenade], "A humanoid that spots a grenade warns its pack")
+	TEST_ASSERT_EQUAL(trooper.emotes, 0, "A humanoid that cannot talk warns its pack without words")
 	var/list/hidden_noticed = hidden_controller.blackboard[BB_AI_HAZARD_NOTICED]
 	TEST_ASSERT(hidden_noticed && !isnull(hidden_noticed[REF(grenade)]), "An ally near the shouter learns of the grenade without its own sight")
 	TEST_ASSERT_EQUAL(hidden_controller.blackboard[BB_AI_HAZARD_SHOUT_AT], world.time, "Those who heard the shout do not shout again")
+
+	GLOB.ai_hazards.shouted -= grenade
+	dodger.SelectBehaviors(talker_controller, 0.5)
+	TEST_ASSERT_EQUAL(talker.emotes, 1, "A talking humanoid shouts the warning out loud")
 
 	qdel(grenade)
 	TEST_ASSERT(!GLOB.ai_hazards.shouted[grenade], "A deleted grenade leaves the shout list")
 	qdel(beast_controller)
 	qdel(trooper_controller)
 	qdel(hidden_controller)
+	qdel(talker_controller)

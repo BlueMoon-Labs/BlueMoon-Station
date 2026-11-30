@@ -181,6 +181,16 @@
 	TEST_ASSERT(!controller.pack_morale_broken(), "Expiring broods must not break their hivelord")
 	TEST_ASSERT_NULL(controller.morale_losses, "Expendable summons must not even count as losses")
 
+///Карп заряженного разлома космодракона - призыв, а не стая: мораль ему чужая
+/datum/unit_test/ai_pack_morale_rift_carp/Run()
+	var/obj/structure/carp_rift/rift = allocate(/obj/structure/carp_rift, run_loc_floor_bottom_left)
+	var/mob/living/simple_animal/hostile/carp/wild = allocate(/mob/living/simple_animal/hostile/carp, run_loc_floor_top_right)
+	TEST_ASSERT(wild.ai_controller?.pack_morale_capable(), "Sanity: a wild carp feels pack morale")
+	var/mob/living/simple_animal/hostile/carp/rift_carp = rift.spawn_charged_carp()
+	TEST_ASSERT_NOTNULL(rift_carp.ai_controller, "Sanity: a rift carp has its AI")
+	TEST_ASSERT(!rift_carp.ai_controller.pack_morale_capable(), "A carp from a charged rift must opt out of pack morale")
+	qdel(rift_carp)
+
 ///Смерть за стеной не видна: спрятанные не ломаются и не раздувают стаю тем, кто
 ///видел; эмоут показывает только тот, кто реально отходит от цели
 /datum/unit_test/ai_pack_morale_needs_sight/Run()
@@ -295,6 +305,78 @@
 	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "Recovery must release the rally point")
 	controller.CancelActions()
 	ally_controller.CancelActions()
+
+///Сломить мораль выжившего: две потери на глазах, убийца в цели
+/proc/ai_morale_test_break(mob/living/survivor, mob/living/killer)
+	var/datum/ai_controller/controller = survivor.ai_controller
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, killer)
+	controller.blackboard[BB_AI_STATE] = AI_STATE_ENGAGE
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	return controller.pack_morale_broken()
+
+///Своего за стеной сломленный не видит и к нему не бежит
+/datum/unit_test/ai_pack_morale_rally_needs_sight/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y, origin.z))
+	allocate(/mob/living/simple_animal/hostile, origin)
+	allocate(/obj/effect/ai_unit_test_opaque_blocker, locate(origin.x + 1, origin.y, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 3, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/datum/ai_planning_subtree/hostile_fsm/brain = GLOB.ai_subtrees[/datum/ai_planning_subtree/hostile_fsm]
+	TEST_ASSERT(ai_morale_test_break(survivor, killer), "Sanity: morale must break")
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "An ally behind a wall must not be a rally point")
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)], "Without a visible ally the broken mob runs away")
+	controller.CancelActions()
+
+///Свой за спиной убийцы - не точка сбора: бежать к нему значит бежать мимо убийцы
+/datum/unit_test/ai_pack_morale_rally_not_past_threat/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, origin)
+	allocate(/mob/living/simple_animal/hostile, locate(origin.x + 4, origin.y + 4, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 3, origin.y, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/datum/ai_planning_subtree/hostile_fsm/brain = GLOB.ai_subtrees[/datum/ai_planning_subtree/hostile_fsm]
+	TEST_ASSERT(ai_morale_test_break(survivor, killer), "Sanity: morale must break")
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "An ally on the far side of the killer must not be a rally point")
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)], "The broken mob runs away from the killer instead")
+	controller.CancelActions()
+
+///Путь к своему закрыт (окно, решётка): исчерпанный маршрут или топтание на месте
+///снимают точку сбора до конца слома, а цель не трогают
+/datum/unit_test/ai_pack_morale_rally_blocked_path/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/ally = allocate(/mob/living/simple_animal/hostile, origin)
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 4, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/datum/ai_planning_subtree/hostile_fsm/brain = GLOB.ai_subtrees[/datum/ai_planning_subtree/hostile_fsm]
+	var/datum/ai_behavior/flee = GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)
+	TEST_ASSERT(ai_morale_test_break(survivor, killer), "Sanity: morale must break")
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_MORALE_RALLY], ally, "Sanity: the visible ally is the rally point")
+
+	controller.on_pathing_attempts_exhausted()
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "An unreachable rally point must be dropped")
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], killer, "A failed run to the ally must not demote the target")
+	controller.CancelActions()
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "A dropped rally is not retried until the break ends")
+	TEST_ASSERT(controller.current_behaviors[flee], "After a failed rally the mob runs away")
+	controller.CancelActions()
+
+	controller.blackboard[BB_AI_MORALE_RALLY_BANNED_UNTIL] = null
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_MORALE_RALLY], ally, "Sanity: the rally point is picked again")
+	for(var/plan in 1 to AI_MORALE_RALLY_STALL_PLANS)
+		controller.CancelActions()
+		brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "A mob stuck on its way to the ally must drop the rally point")
+	TEST_ASSERT(controller.current_behaviors[flee], "A mob stuck on its way to the ally runs away instead")
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], killer, "Being stuck must not cost the mob its target")
+	controller.CancelActions()
 
 ///Свита игрока-антага не бежит: крысы короля, а рядом с игроком своей фракции - любая стая
 /datum/unit_test/ai_pack_morale_player_retinue/Run()

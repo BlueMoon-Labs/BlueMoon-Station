@@ -195,6 +195,8 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 	clear_blackboard_key(BB_AI_MORALE_THREAT)
 	clear_blackboard_key(BB_AI_MORALE_RALLY)
 	blackboard[BB_AI_MORALE_RALLIED] = null
+	blackboard[BB_AI_MORALE_RALLY_POS] = null
+	blackboard[BB_AI_MORALE_RALLY_BANNED_UNTIL] = null
 
 ///Ключ, от кого бежать: от живого убийцы, пока мораль сломлена и он рядом, иначе от цели
 /datum/ai_controller/proc/morale_flee_key()
@@ -239,13 +241,20 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 		return FALSE
 	var/atom/rally = blackboard[BB_AI_MORALE_RALLY]
 	if(!morale_rally_holds(rally, threat))
+		//сорванный сбор до конца слома не повторяем
+		if(world.time < (blackboard[BB_AI_MORALE_RALLY_BANNED_UNTIL] || 0))
+			return FALSE
 		rally = find_morale_rally(threat)
 		if(!rally)
 			clear_blackboard_key(BB_AI_MORALE_RALLY)
 			return FALSE
 		set_blackboard_key(BB_AI_MORALE_RALLY, rally)
 		blackboard[BB_AI_MORALE_RALLIED] = null
+		blackboard[BB_AI_MORALE_RALLY_POS] = null
 		AI_TRACE(src, "morale", "отход к своим: [rally]")
+	if(morale_rally_stalled(rally))
+		abandon_morale_rally("не сдвинулся")
+		return FALSE
 	if(isliving(rally) && !blackboard[BB_AI_MORALE_RALLIED] && get_dist(pawn, rally) <= 1)
 		blackboard[BB_AI_MORALE_RALLIED] = TRUE
 		var/mob/living/ally = rally
@@ -262,10 +271,36 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 	var/mob/living/ally = rally
 	return ally.stat != DEAD && !ally.client && get_dist(pawn, ally) <= AI_MORALE_RALLY_RANGE && ally.ai_controller && !ally.ai_controller.pack_morale_broken()
 
-///Ближайший несломленный свой дальше от угрозы, чем мы; нет такого - якорь патруля
+///Не сдвинулся несколько планов подряд, не дойдя до точки сбора: путь к ней закрыт
+/datum/ai_controller/proc/morale_rally_stalled(atom/rally)
+	var/turf/pawn_turf = get_turf(pawn)
+	if(get_dist(pawn_turf, rally) <= 1 || blackboard[BB_AI_MORALE_RALLY_POS] != pawn_turf)
+		blackboard[BB_AI_MORALE_RALLY_POS] = pawn_turf
+		blackboard[BB_AI_MORALE_RALLY_STALLS] = 0
+		return FALSE
+	var/stalls = (blackboard[BB_AI_MORALE_RALLY_STALLS] || 0) + 1
+	blackboard[BB_AI_MORALE_RALLY_STALLS] = stalls
+	return stalls >= AI_MORALE_RALLY_STALL_PLANS
+
+///Бросить точку сбора до конца слома и бежать прочь по-старому
+/datum/ai_controller/proc/abandon_morale_rally(reason)
+	blackboard[BB_AI_MORALE_RALLY_BANNED_UNTIL] = blackboard[BB_AI_MORALE_BROKEN_UNTIL]
+	clear_blackboard_key(BB_AI_MORALE_RALLY)
+	blackboard[BB_AI_MORALE_RALLIED] = null
+	blackboard[BB_AI_MORALE_RALLY_POS] = null
+	AI_TRACE(src, "morale", "отход к своим сорван ([reason]) - бегу прочь")
+
+///Лежит ли место в полуплоскости угрозы: бежать туда - значит бежать мимо неё
+/proc/ai_morale_toward_threat(turf/from, atom/spot, turf/threat_turf)
+	return (spot.x - from.x) * (threat_turf.x - from.x) + (spot.y - from.y) * (threat_turf.y - from.y) > 0
+
+///Ближайший видимый несломленный свой дальше от угрозы, чем мы, и не за её спиной;
+///нет такого - якорь патруля
 /datum/ai_controller/proc/find_morale_rally(atom/threat)
 	var/mob/living/living_pawn = pawn
-	if(!isliving(living_pawn))
+	var/turf/pawn_turf = get_turf(living_pawn)
+	var/turf/threat_turf = get_turf(threat)
+	if(!isliving(living_pawn) || !pawn_turf || !threat_turf)
 		return null
 	var/threat_distance = get_dist(living_pawn, threat)
 	var/mob/living/best
@@ -280,12 +315,15 @@ GLOBAL_LIST_INIT(ai_morale_retinue_types, typecacheof(list(
 			continue
 		if(!ally.ai_controller || ally.ai_controller.pack_morale_broken())
 			continue
+		if(ai_morale_toward_threat(pawn_turf, ally, threat_turf) || !can_see(living_pawn, ally, AI_MORALE_RALLY_RANGE))
+			continue
 		best = ally
 		best_distance = ally_distance
 	if(best)
 		return best
 	var/turf/anchor = blackboard[BB_AI_PATROL_ANCHOR]
-	if(isturf(anchor) && anchor.z == living_pawn.z && get_dist(living_pawn, anchor) <= AI_MORALE_RALLY_ANCHOR_RANGE && get_dist(anchor, threat) > threat_distance)
+	if(isturf(anchor) && anchor.z == living_pawn.z && get_dist(living_pawn, anchor) <= AI_MORALE_RALLY_ANCHOR_RANGE && get_dist(anchor, threat) > threat_distance \
+		&& !ai_morale_toward_threat(pawn_turf, anchor, threat_turf) && can_see(living_pawn, anchor, AI_MORALE_RALLY_ANCHOR_RANGE))
 		return anchor
 	return null
 

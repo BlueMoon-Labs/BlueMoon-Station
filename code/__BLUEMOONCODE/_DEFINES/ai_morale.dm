@@ -30,6 +30,8 @@
 #define AI_MORALE_RALLY_PANIC_RANGE 2
 ///Дальше этого к якорю патруля не отходят
 #define AI_MORALE_RALLY_ANCHOR_RANGE 12
+///Столько планов подряд на месте, не дойдя до точки сбора, - путь к ней закрыт
+#define AI_MORALE_RALLY_STALL_PLANS 3
 
 ///Сколько клетка, где своего убили дальним огнём, считается простреливаемой
 #define AI_DEATH_ZONE_TIME (30 SECONDS)
@@ -54,6 +56,12 @@
 #define BB_AI_MORALE_RALLY "BB_ai_morale_rally"
 ///Сломленный добежал до своего и передал ему угрозу
 #define BB_AI_MORALE_RALLIED "BB_ai_morale_rallied"
+///Где сломленный стоял на прошлом плане отхода к своим
+#define BB_AI_MORALE_RALLY_POS "BB_ai_morale_rally_pos"
+///Сколько планов подряд сломленный не сдвинулся по пути к своим
+#define BB_AI_MORALE_RALLY_STALLS "BB_ai_morale_rally_stalls"
+///До какого момента к своим не отходят: путь к ним был закрыт
+#define BB_AI_MORALE_RALLY_BANNED_UNTIL "BB_ai_morale_rally_banned_until"
 
 ///tick_pack_morale(): мораль цела / сломлена / только что вернулась
 #define AI_MORALE_STEADY 0

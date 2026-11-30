@@ -15,6 +15,23 @@ GLOBAL_LIST_INIT(ai_hazard_chem_reagents, typecacheof(list(
 	/datum/reagent/toxin/acid,
 )))
 
+///Кто кричит «Граната!» вслух: люди и прочие говорящие. Остальные гуманоиды
+///(гориллы, нежить, мутанты) предупреждают своих молча
+GLOBAL_LIST_INIT(ai_hazard_shouter_types, typecacheof(list(
+	/mob/living/simple_animal/hostile/blackmesa/blackops,
+	/mob/living/simple_animal/hostile/blackmesa/hecu,
+	/mob/living/simple_animal/hostile/blackmesa/sec,
+	/mob/living/simple_animal/hostile/hk50,
+	/mob/living/simple_animal/hostile/inteq,
+	/mob/living/simple_animal/hostile/looter,
+	/mob/living/simple_animal/hostile/nanotrasen,
+	/mob/living/simple_animal/hostile/pirate,
+	/mob/living/simple_animal/hostile/retaliate/spaceman,
+	/mob/living/simple_animal/hostile/russian,
+	/mob/living/simple_animal/hostile/syndicate,
+	/mob/living/simple_animal/hostile/wizard,
+)))
+
 /datum/ai_hazard_registry
 	///опасность -> world.time детонации
 	var/list/detonate_at = list()
@@ -187,12 +204,8 @@ GLOBAL_LIST_INIT(ai_hazard_chem_reagents, typecacheof(list(
 	var/atom/target = controller.blackboard[BB_AI_CURRENT_TARGET]
 	if(QDELETED(target))
 		return SUBTREE_RETURN_FINISH_PLANNING
-	var/target_in_blast = FALSE
-	for(var/turf/zone_turf as anything in live_zones)
-		if(get_dist(target, zone_turf) <= live_zones[zone_turf])
-			target_in_blast = TRUE
-			break
-	if(!target_in_blast)
+	//к цели за радиусом можно идти, только если прямая к ней не ведёт сквозь взрыв
+	if(!in_blast(target, live_zones) && !path_enters_blast(get_turf(pawn), get_turf(target), live_zones))
 		return
 	var/target_distance = get_dist(pawn, target)
 	if(target_distance <= 1)
@@ -203,17 +216,38 @@ GLOBAL_LIST_INIT(ai_hazard_chem_reagents, typecacheof(list(
 		controller.queue_behavior(/datum/ai_behavior/ranged_skirmish, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION, AI_RANGED_MAX_FIRE_RANGE, 0)
 	return SUBTREE_RETURN_FINISH_PLANNING
 
-///Гуманоид, первым заметивший гранату, кричит, и свои рядом узнают о ней без своей LOS
+///Задевает ли место радиус взведённой гранаты
+/datum/ai_planning_subtree/hazard_avoidance/proc/in_blast(atom/spot, list/live_zones)
+	for(var/turf/zone_turf as anything in live_zones)
+		if(get_dist(spot, zone_turf) <= live_zones[zone_turf])
+			return TRUE
+	return FALSE
+
+///Ведут ли первые клетки прямой к цели в радиус взрыва
+/datum/ai_planning_subtree/hazard_avoidance/proc/path_enters_blast(turf/from, turf/target_turf, list/live_zones)
+	var/turf/step_turf = from
+	for(var/lookahead in 1 to AI_HAZARD_PATH_LOOKAHEAD)
+		step_turf = get_step_towards(step_turf, target_turf)
+		if(!step_turf || step_turf == target_turf)
+			return FALSE
+		if(in_blast(step_turf, live_zones))
+			return TRUE
+	return FALSE
+
+///Гуманоид, первым заметивший гранату, предупреждает своих рядом - они узнают о ней
+///без своей LOS; вслух кричат только говорящие
 /datum/ai_planning_subtree/hazard_avoidance/proc/shout_warning(datum/ai_controller/controller, mob/living/pawn, atom/movable/hazard)
 	var/datum/ai_hazard_registry/registry = GLOB.ai_hazards
-	if(!(pawn.mob_biotypes & MOB_HUMANOID) || pawn.stat != CONSCIOUS || registry.shouted[hazard])
+	var/speaks = is_type_in_typecache(pawn, GLOB.ai_hazard_shouter_types)
+	if(!(speaks || (pawn.mob_biotypes & MOB_HUMANOID)) || pawn.stat != CONSCIOUS || registry.shouted[hazard])
 		return
 	if(world.time < (controller.blackboard[BB_AI_HAZARD_SHOUT_AT] || -INFINITY) + AI_HAZARD_SHOUT_COOLDOWN)
 		return
 	registry.shouted[hazard] = TRUE
 	controller.blackboard[BB_AI_HAZARD_SHOUT_AT] = world.time
-	INVOKE_ASYNC(pawn, TYPE_PROC_REF(/mob, emote), "me", EMOTE_VISIBLE, pick("кричит: «Граната!»", "орёт: «Ложись!»"))
-	AI_TRACE(controller, "hazard", "крик о гранате [hazard]")
+	if(speaks)
+		INVOKE_ASYNC(pawn, TYPE_PROC_REF(/mob, emote), "me", EMOTE_VISIBLE, pick("кричит: «Граната!»", "орёт: «Ложись!»"))
+	AI_TRACE(controller, "hazard", "[speaks ? "крик" : "молча предупредил"] о гранате [hazard]")
 	var/hazard_ref = REF(hazard)
 	for(var/mob/living/ally as anything in SSspatial_grid.orthogonal_range_search(pawn, SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS, AI_HAZARD_SHOUT_RANGE))
 		if(QDELETED(ally) || ally == pawn || ally.stat == DEAD || ally.client)
