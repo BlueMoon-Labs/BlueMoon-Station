@@ -20459,9 +20459,6 @@
 	pixel_y = -27
 	},
 /obj/machinery/light/small/directional/south,
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 5
 	},
@@ -22647,12 +22644,6 @@
 /obj/machinery/firealarm/directional/west{
 	pixel_x = -35
 	},
-/obj/machinery/button/door/directional/west{
-	pixel_x = -22;
-	id = "xenobio10";
-	name = "Xenobio Pen 10 Blast Doors";
-	req_access_txt = "55"
-	},
 /turf/open/floor/plasteel/white,
 /area/science/xenobiology)
 "eXP" = (
@@ -22908,10 +22899,10 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-1"
 	},
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
 /obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating,
 /area/ai_monitored/turret_protected/aisat/maint)
 "fay" = (
@@ -33152,9 +33143,6 @@
 /area/security/prison/mess)
 "hoY" = (
 /obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
 	icon_state = "1-4"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer4{
@@ -36526,12 +36514,12 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
 /obj/machinery/power/apc/auto_name/south,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating,
 /area/maintenance/department/medical/morgue)
 "iac" = (
@@ -41864,9 +41852,6 @@
 "jjW" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 10
@@ -81401,14 +81386,11 @@
 /turf/open/floor/plasteel,
 /area/hallway/primary/central)
 "rTb" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 10
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
 	},
 /turf/open/floor/plating,
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -82853,12 +82835,6 @@
 /turf/open/floor/plasteel/dark,
 /area/security/prison/rec)
 "skN" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 4
 	},
@@ -82866,6 +82842,9 @@
 	dir = 4
 	},
 /obj/structure/grille/broken,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating,
 /area/maintenance/department/medical/central)
 "skO" = (
@@ -108858,10 +108837,7 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
+	icon_state = "4-8"
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/medical/morgue)
