@@ -1,5 +1,6 @@
-// Скорер целей боссов: падальщик (stat_attack != CONSCIOUS), но труп и тело
-// без игрока ждут, пока рядом есть живой враг. После боя доесть их можно.
+// Скорер целей боссов: падальщик (stat_attack != CONSCIOUS), но беспомощные
+// (труп, без сознания, тело без игрока) ждут, пока рядом есть живой враг.
+// После боя доесть их можно.
 
 ///Тело игрока без клиента (вышел, отошёл в госты): за себя не постоит
 /proc/ai_boss_target_unattended(mob/living/target)
@@ -11,10 +12,10 @@
 
 ///Жив ли рядом кто-то, кто ещё дерётся: угрозы в тактическом радиусе или
 ///записанные обидчики в радиусе обнаружения (стрелок бьёт из-за края радиуса угроз).
-///Тела без игрока не в счёт.
+///Беспомощные (без сознания, тела без игрока) не в счёт.
 /datum/ai_controller/proc/boss_live_enemy_near(atom/exclude)
 	for(var/mob/living/threat as anything in get_nearby_threats())
-		if(threat != exclude && threat.stat != DEAD && !ai_boss_target_unattended(threat))
+		if(threat != exclude && !ai_boss_target_helpless(threat))
 			return TRUE
 	var/mob/living/simple_animal/hostile/hostile_pawn = pawn
 	if(!istype(hostile_pawn) || !length(hostile_pawn.enemies))
@@ -24,7 +25,7 @@
 		return FALSE
 	var/aggro_range = blackboard[BB_AI_AGGRO_RANGE] || hostile_pawn.vision_range
 	for(var/mob/living/enemy in hostile_pawn.enemies)
-		if(enemy == exclude || enemy.stat == DEAD || QDELETED(enemy) || ai_boss_target_unattended(enemy))
+		if(enemy == exclude || QDELETED(enemy) || ai_boss_target_helpless(enemy))
 			continue
 		var/turf/enemy_turf = get_turf(enemy)
 		if(enemy_turf?.z == pawn_turf.z && get_dist(pawn_turf, enemy_turf) <= aggro_range)
@@ -34,15 +35,24 @@
 /datum/target_scorer/boss
 	prefer_vulnerable = TRUE
 
-///Труп и тело без игрока при живом враге уходят ниже любой живой цели: ни
-///уязвимость, ни бонус текущей цели, ни старая обида не держат над ними босса
+///Беспомощная цель (труп, без сознания, тело без игрока) при живом враге уходит
+///ниже любой живой цели: ни уязвимость, ни бонус текущей цели, ни старая обида
+///не держат над ней босса
 /datum/target_scorer/boss/score(datum/ai_controller/controller, atom/candidate, atom/current_target, candidate_distance, list/threat_flags)
 	. = ..()
 	var/mob/living/living_candidate = candidate
-	if(!isliving(living_candidate) || (living_candidate.stat != DEAD && !ai_boss_target_unattended(living_candidate)))
+	if(!isliving(living_candidate) || !ai_boss_target_helpless(living_candidate))
 		return
 	if(controller.boss_live_enemy_near(living_candidate))
 		. -= AI_BOSS_ABANDONED_CORPSE_PENALTY
+
+///Беспомощная цель при живом враге пересчитывается каждый план, а не ждёт каданса
+/datum/ai_controller/proc/target_needs_rescore(atom/target)
+	return FALSE
+
+/datum/ai_controller/hostile_adapter/boss/target_needs_rescore(atom/target)
+	var/mob/living/living_target = target
+	return isliving(living_target) && ai_boss_target_helpless(living_target) && boss_live_enemy_near(living_target)
 
 /datum/ai_controller/hostile_adapter/boss
 	///Прошлая цель: по ней видно, что босс бросил тело ради живого

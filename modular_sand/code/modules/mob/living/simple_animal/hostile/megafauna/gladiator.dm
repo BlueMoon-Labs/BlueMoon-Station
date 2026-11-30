@@ -52,9 +52,9 @@ They deal 35 brute (armor is considered).
 	var/stunned = FALSE
 	var/stunduration = 15
 	var/move_to_charge = 1.5
-	///REF и дистанция цели на прошлом выборе дальнего приёма: растёт - цель уходит
+	///REF цели и её турф на прошлом выборе дальнего приёма: ушла дальше от гладиатора - уходит
 	var/watched_target_ref
-	var/watched_target_dist = 0
+	var/turf/watched_target_turf
 	loot = list(/obj/structure/closet/crate/necropolis/gladiator)
 	crusher_loot = list(/obj/structure/closet/crate/necropolis/gladiator/crusher)
 	sharpness = SHARP_EDGED
@@ -349,6 +349,8 @@ They deal 35 brute (armor is considered).
 	sleep(4)
 	if(QDELETED(src) || !isturf(loc) || QDELETED(target) || !get_turf(target))
 		return FALSE
+	//за дым цель могла уйти или развернуться: спина - там, где она сейчас
+	T = get_step(target, REVERSE_DIR(target.dir))
 	if(T == loc)
 		return TRUE
 	if(teleport_spot_free(T))
@@ -385,7 +387,7 @@ They deal 35 brute (armor is considered).
 	. = ..()
 	if(charging && target)
 		Bump(target)
-	if(. && target && prob(5 * phase))
+	if(. && target && prob(GLADIATOR_HIT_TELEPORT_CHANCE_PER_PHASE * phase))
 		teleport(target)
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/boneappletea(atom/target)
@@ -422,42 +424,43 @@ They deal 35 brute (armor is considered).
 	var/leaving = target_leaving(target)
 	switch(phase)
 		if(1)
-			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(25))
+			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(GLADIATOR_SPIN_CHANCE_PHASE_ONE))
 				return GLADIATOR_ATTACK_SPIN
-			if(far && prob(66))
+			if(far && prob(GLADIATOR_CHARGE_CHANCE_PHASE_ONE))
 				return GLADIATOR_ATTACK_CHARGE
 		if(2)
-			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(40))
+			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(GLADIATOR_SPIN_CHANCE_PHASE_TWO))
 				return GLADIATOR_ATTACK_SPIN
-			if(prob(40) && far && leaving)
+			if(prob(GLADIATOR_KNIVES_CHANCE_PHASE_TWO) && far && leaving)
 				return GLADIATOR_ATTACK_KNIVES
 		if(3)
-			if(prob(35) && far && leaving)
+			if(prob(GLADIATOR_KNIVES_CHANCE_PHASE_THREE) && far && leaving)
 				return GLADIATOR_ATTACK_KNIVES
 	return GLADIATOR_ATTACK_TELEPORT
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/ranged_attack_cooldown(attack)
 	switch(attack)
 		if(GLADIATOR_ATTACK_SPIN)
-			return phase == 1 ? 70 : 55
+			return phase == 1 ? GLADIATOR_SPIN_COOLDOWN_PHASE_ONE : GLADIATOR_SPIN_COOLDOWN
 		if(GLADIATOR_ATTACK_CHARGE)
-			return 40
+			return GLADIATOR_CHARGE_COOLDOWN
 		if(GLADIATOR_ATTACK_KNIVES)
-			return phase == 2 ? 35 : 30
+			return phase == 2 ? GLADIATOR_KNIVES_COOLDOWN_PHASE_TWO : GLADIATOR_KNIVES_COOLDOWN
 	switch(phase)
 		if(1)
-			return 35
+			return GLADIATOR_TELEPORT_COOLDOWN_PHASE_ONE
 		if(2)
-			return 30
-	return 20
+			return GLADIATOR_TELEPORT_COOLDOWN_PHASE_TWO
+	return GLADIATOR_TELEPORT_COOLDOWN_PHASE_THREE
 
-///Дистанция до той же цели выросла с прошлого выбора приёма
+///Та же цель с прошлого выбора приёма отошла от гладиатора: обе её позиции
+///меряются от того места, где он стоит сейчас, - его собственный отход не в счёт
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/target_leaving(atom/target)
 	var/target_ref = REF(target)
-	var/dist = get_dist(src, target)
-	. = (target_ref == watched_target_ref && dist > watched_target_dist)
+	var/turf/target_turf = get_turf(target)
+	. = (target_turf && target_ref == watched_target_ref && watched_target_turf?.z == target_turf.z && get_dist(src, target_turf) > get_dist(src, watched_target_turf))
 	watched_target_ref = target_ref
-	watched_target_dist = dist
+	watched_target_turf = target_turf
 
 //Aggression helpers
 /obj/effect/step_trigger/gladiator

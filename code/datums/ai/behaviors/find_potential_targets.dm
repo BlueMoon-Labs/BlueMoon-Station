@@ -52,7 +52,7 @@
 	//Видимую валидную цель не пересравниваем с альтернативами каждый план -
 	//только по refresh-каденсу. Фрустрация или подтверждённая очередь из
 	//мобов форсирует сравнение немедленно.
-	if(current_target_eligible && !current_target_congested && !(controller.blackboard[BB_AI_FRUSTRATION] || 0) && world.time < (controller.blackboard[BB_AI_TARGET_REFRESH_AT] || 0) && !ai_target_being_rescued(current_target))
+	if(current_target_eligible && !current_target_congested && !(controller.blackboard[BB_AI_FRUSTRATION] || 0) && world.time < (controller.blackboard[BB_AI_TARGET_REFRESH_AT] || 0) && !ai_target_being_rescued(current_target) && !controller.target_needs_rescore(current_target))
 		remember_target_position(controller, current_target)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	var/current_target_valid = current_target_eligible //видимость уже подтверждена выше

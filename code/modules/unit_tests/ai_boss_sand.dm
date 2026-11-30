@@ -4,73 +4,84 @@
 // обездвиживания гасят мувер хуком без роста провалов пути, приёмы
 // выбираются по дистанции до цели.
 
-///Гоняет мувер контроллера steps шагов к goal; возвращает прирост провалов пути или -1 без лупа
-/proc/ai_boss_sand_failed_steps(mob/living/simple_animal/hostile/boss, atom/goal, steps = 3)
-	var/datum/ai_controller/controller = boss.ai_controller
-	if(!controller)
-		return -1
-	controller.set_ai_status(AI_STATUS_ON)
-	controller.ai_movement.start_moving_towards(controller, goal, 0)
-	var/datum/move_loop/loop = boss.move_packet?.existing_loops[SSai_movement]
-	if(!loop)
-		controller.set_ai_status(AI_STATUS_OFF)
-		return -1
-	controller.pathing_attempts = 0
-	for(var/i in 1 to steps)
-		if(QDELETED(loop))
-			break
-		loop.process()
-	. = controller.pathing_attempts
-	controller.ai_movement.stop_moving_towards(controller)
-	controller.set_ai_status(AI_STATUS_OFF)
+///Тест с ходьбой: резервный z без гравитации. Гравитацию и свой контроллер-мувер
+///Destroy возвращает при любом исходе Run()
+/datum/unit_test/ai_boss_walk
+	abstract_type = /datum/unit_test/ai_boss_walk
+	var/area/gravity_area
+	var/saved_gravity
+	var/datum/ai_controller/test_controller
 
-/datum/unit_test/ai_boss_sand_frozen_phases_hold_mover
+/datum/unit_test/ai_boss_walk/proc/force_gravity()
+	gravity_area = get_area(run_loc_floor_bottom_left)
+	saved_gravity = gravity_area.has_gravity
+	gravity_area.has_gravity = TRUE
 
-/datum/unit_test/ai_boss_sand_frozen_phases_hold_mover/Run()
+/datum/unit_test/ai_boss_walk/Destroy()
+	if(!QDELETED(test_controller))
+		qdel(test_controller)
+	test_controller = null
+	if(gravity_area)
+		gravity_area.has_gravity = saved_gravity
+		gravity_area = null
+	return ..()
+
+/datum/unit_test/ai_boss_walk/sand_frozen_phases_hold_mover/Run()
+	force_gravity()
 	var/turf/goal = locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z)
 
 	var/mob/living/simple_animal/hostile/megafauna/sif/sif = allocate(/mob/living/simple_animal/hostile/megafauna/sif)
-	sif.charging = TRUE
-	check_frozen(sif, goal, "Sif mid-rush")
+	check_frozen(sif, goal, "Sif mid-rush", "charging")
 	qdel(sif)
 
 	var/mob/living/simple_animal/hostile/megafauna/gladiator/gladiator = allocate(/mob/living/simple_animal/hostile/megafauna/gladiator)
-	gladiator.stunned = TRUE
-	check_frozen(gladiator, goal, "A stunned gladiator")
-	gladiator.stunned = FALSE
-	gladiator.speen = TRUE
-	check_frozen(gladiator, goal, "A spinning gladiator")
+	check_frozen(gladiator, goal, "A stunned gladiator", "stunned")
+	check_frozen(gladiator, goal, "A spinning gladiator", "speen")
 	qdel(gladiator)
 
 	var/mob/living/simple_animal/hostile/megafauna/rogueprocess/rogue = allocate(/mob/living/simple_animal/hostile/megafauna/rogueprocess)
-	rogue.special = TRUE
-	check_frozen(rogue, goal, "Rogue Process mid-special")
+	check_frozen(rogue, goal, "Rogue Process mid-special", "special")
 	qdel(rogue)
 
 	var/mob/living/simple_animal/hostile/megafauna/wendigo/wendigo = allocate(/mob/living/simple_animal/hostile/megafauna/wendigo)
-	wendigo.can_move = FALSE
-	check_frozen(wendigo, goal, "A stomping wendigo")
+	check_frozen(wendigo, goal, "A stomping wendigo", "can_move", FALSE, TRUE)
 	qdel(wendigo)
 
 	var/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/miner = allocate(/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner)
-	miner.dashing = TRUE
-	check_frozen(miner, goal, "A dashing blood-drunk miner")
+	check_frozen(miner, goal, "A dashing blood-drunk miner", "dashing")
 	qdel(miner)
 
 	var/mob/living/simple_animal/hostile/megafauna/king/king = allocate(/mob/living/simple_animal/hostile/megafauna/king)
-	king.stop_automated_movement = TRUE
-	check_frozen(king, goal, "The king casting an earthquake")
-	king.stop_automated_movement = FALSE
-	TEST_ASSERT(king.can_ai_controller_move(), "The king must walk again once the cast is over")
+	check_frozen(king, goal, "The king casting an earthquake", "stop_automated_movement")
 	qdel(king)
 
-/datum/unit_test/ai_boss_sand_frozen_phases_hold_mover/proc/check_frozen(mob/living/simple_animal/hostile/boss, turf/goal, label)
-	boss.forceMove(run_loc_floor_bottom_left)
-	var/failures = ai_boss_sand_failed_steps(boss, goal)
-	TEST_ASSERT(failures != -1, "Sanity: [label] must get a controller move loop")
-	TEST_ASSERT_EQUAL(get_turf(boss), run_loc_floor_bottom_left, "[label] must not be walked by the controller")
-	TEST_ASSERT_EQUAL(failures, 0, "[label]: a frozen phase must not count as pathing failures")
+///Замороженная фаза держит луп мувера живым и не копит провалов пути; после
+///фазы босс идёт по тому же лупу
+/datum/unit_test/ai_boss_walk/sand_frozen_phases_hold_mover/proc/check_frozen(mob/living/simple_animal/hostile/boss, turf/goal, label, freeze_var, frozen_value = TRUE, free_value = FALSE)
+	var/turf/start = run_loc_floor_bottom_left
+	boss.forceMove(start)
+	boss.vars[freeze_var] = frozen_value
+	var/datum/ai_controller/controller = boss.ai_controller
+	TEST_ASSERT_NOTNULL(controller, "Sanity: [label] must have an AI controller")
+	controller.set_ai_status(AI_STATUS_ON)
+	controller.ai_movement.start_moving_towards(controller, goal, 0)
+	var/datum/move_loop/loop = boss.move_packet?.existing_loops[SSai_movement]
+	TEST_ASSERT_NOTNULL(loop, "Sanity: [label] must get a controller move loop")
+	controller.pathing_attempts = 0
+	for(var/i in 1 to 3)
+		loop.process()
+		TEST_ASSERT(!QDELETED(loop), "[label]: a frozen phase must pause the mover loop, not drop it (step [i])")
+	TEST_ASSERT_EQUAL(get_turf(boss), start, "[label] must not be walked by the controller")
+	TEST_ASSERT_EQUAL(controller.pathing_attempts, 0, "[label]: a frozen phase must not count as pathing failures")
 	TEST_ASSERT(!boss.can_ai_controller_move(), "[label] must refuse controller movement")
+
+	boss.vars[freeze_var] = free_value
+	TEST_ASSERT(boss.can_ai_controller_move(), "[label] must walk again once the phase is over")
+	loop.process()
+	TEST_ASSERT_EQUAL(boss.move_packet?.existing_loops[SSai_movement], loop, "[label] must go on with the same mover loop")
+	TEST_ASSERT(get_turf(boss) != start, "[label] must step toward the goal once the phase is over")
+	controller.ai_movement.stop_moving_towards(controller)
+	controller.set_ai_status(AI_STATUS_OFF)
 
 ///Рывок Sif из Move уходит в async: Move не спит
 /datum/unit_test/ai_boss_sand_sif_special_does_not_sleep_move
@@ -140,6 +151,34 @@
 	gladiator.teleport(prey)
 	TEST_ASSERT_EQUAL(get_turf(gladiator), behind, "A gladiator already behind the target must not count himself as a blocker and jump away")
 
+///Прыжок за спину целится туда, где цель стоит после дыма, а не до него
+/datum/unit_test/ai_boss_sand_gladiator_teleport_follows_target
+
+/datum/unit_test/ai_boss_sand_gladiator_teleport_follows_target/Run()
+	var/mob/living/simple_animal/hostile/megafauna/gladiator/gladiator = allocate(/mob/living/simple_animal/hostile/megafauna/gladiator)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 4, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	prey.setDir(EAST)
+	gladiator.toggle_ai(AI_OFF)
+	INVOKE_ASYNC(gladiator, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/gladiator, teleport), prey)
+	prey.forceMove(locate(prey.x, prey.y + 3, prey.z))
+	prey.setDir(NORTH)
+	sleep(5)
+	TEST_ASSERT_EQUAL(get_turf(gladiator), get_step(prey, SOUTH), "The gladiator must land behind the target where it stands after the smoke")
+
+///Отход самого гладиатора от стоящей цели - не уход цели
+/datum/unit_test/ai_boss_sand_gladiator_own_retreat_not_leaving
+
+/datum/unit_test/ai_boss_sand_gladiator_own_retreat_not_leaving/Run()
+	var/mob/living/simple_animal/hostile/megafauna/gladiator/gladiator = allocate(/mob/living/simple_animal/hostile/megafauna/gladiator, locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	gladiator.toggle_ai(AI_OFF)
+	gladiator.target_leaving(prey)
+	gladiator.forceMove(run_loc_floor_bottom_left)
+	TEST_ASSERT(!gladiator.target_leaving(prey), "A gladiator stepping back from a standing target must not see it leaving")
+	prey.forceMove(get_step(prey, EAST))
+	TEST_ASSERT(gladiator.target_leaving(prey), "A target stepping away must count as leaving")
+	TEST_ASSERT(!gladiator.target_leaving(prey), "A target that stopped must not count as leaving")
+
 ///Оглушённый после рывка гладиатор не бьёт: это окно уязвимости
 /datum/unit_test/ai_boss_sand_gladiator_stunned_does_not_strike
 
@@ -156,6 +195,8 @@
 	gladiator.speen = TRUE
 	gladiator.AttackingTarget()
 	TEST_ASSERT_EQUAL(prey.getBruteLoss(), 0, "A spinning gladiator must not land an extra melee hit")
+
+#define GLADIATOR_LEAVING_PICKS 400
 
 ///Гладиатор: шансы легаси-OpenFire, а рывок вплотную и ножи по стоящей или
 ///близкой цели заменяет прыжок за спину
@@ -180,21 +221,29 @@
 	TEST_ASSERT(!(GLADIATOR_ATTACK_SPIN in far_picks), "The spin must not be wasted on a target out of its reach")
 
 	gladiator.phase = 3
-	TEST_ASSERT(!(GLADIATOR_ATTACK_KNIVES in leaving_picks(gladiator, prey, 0)), "A target holding its distance must not draw the knives")
+	var/list/holding_picks = leaving_picks(gladiator, prey, 0)
+	TEST_ASSERT(!holding_picks[GLADIATOR_ATTACK_KNIVES], "A target holding its distance must not draw the knives")
 	var/list/fleeing_picks = leaving_picks(gladiator, prey, 1)
-	TEST_ASSERT(GLADIATOR_ATTACK_KNIVES in fleeing_picks, "A distant target moving away must draw the knives")
-	TEST_ASSERT(GLADIATOR_ATTACK_TELEPORT in fleeing_picks, "The knives keep their legacy 35% chance, not every pick")
+	var/knives_share = fleeing_picks[GLADIATOR_ATTACK_KNIVES] / GLADIATOR_LEAVING_PICKS
+	TEST_ASSERT(knives_share >= 0.25 && knives_share <= 0.45, "The knives must keep their legacy [GLADIATOR_KNIVES_CHANCE_PHASE_THREE]% chance on a fleeing target, got [knives_share * 100]%")
+	TEST_ASSERT_EQUAL(fleeing_picks[GLADIATOR_ATTACK_KNIVES] + fleeing_picks[GLADIATOR_ATTACK_TELEPORT], GLADIATOR_LEAVING_PICKS, "In the third phase a fleeing target draws only the knives or the teleport")
 
 	gladiator.forceMove(locate(prey.x - 2, prey.y, prey.z))
-	TEST_ASSERT(!(GLADIATOR_ATTACK_KNIVES in leaving_picks(gladiator, prey, 1)), "A close target must not draw the knives even when backing off")
+	var/list/close_leaving_picks = leaving_picks(gladiator, prey, 1)
+	TEST_ASSERT(!close_leaving_picks[GLADIATOR_ATTACK_KNIVES], "A close target must not draw the knives even when backing off")
 
-///Выборы по цели, которая с прошлого выбора отошла на step клеток
+///Сколько раз выпал каждый приём по цели, которая с прошлого выбора отошла на step клеток
 /datum/unit_test/ai_boss_sand_gladiator_picks_attack_by_distance/proc/leaving_picks(mob/living/simple_animal/hostile/megafauna/gladiator/gladiator, atom/prey, step)
 	. = list()
-	for(var/i in 1 to 40)
+	var/turf/prey_turf = get_turf(prey)
+	var/turf/previous_turf = locate(prey_turf.x - step, prey_turf.y, prey_turf.z)
+	for(var/i in 1 to GLADIATOR_LEAVING_PICKS)
 		gladiator.watched_target_ref = REF(prey)
-		gladiator.watched_target_dist = get_dist(gladiator, prey) - step
-		. |= gladiator.pick_ranged_attack(prey)
+		gladiator.watched_target_turf = previous_turf
+		var/attack = gladiator.pick_ranged_attack(prey)
+		.[attack] += 1
+
+#undef GLADIATOR_LEAVING_PICKS
 
 ///Rogue Process: вплотную не выбирает плазму, волна бьёт в сторону цели
 /datum/unit_test/ai_boss_sand_rogue_picks_attack_by_distance
@@ -223,8 +272,31 @@
 	prey.forceMove(locate(rogue.x, rogue.y + 3, rogue.z))
 	TEST_ASSERT_EQUAL(rogue.shockwave_dir(prey), NORTH, "The shockwave must go toward the target, not where the boss faces")
 
+///Красный отлив волны уходит и после волны, и после сорванного приёма
+/datum/unit_test/ai_boss_sand_rogue_shockwave_tint_fades
+
+/datum/unit_test/ai_boss_sand_rogue_shockwave_tint_fades/Run()
+	var/mob/living/simple_animal/hostile/megafauna/rogueprocess/rogue = allocate(/mob/living/simple_animal/hostile/megafauna/rogueprocess)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + ROGUE_PLASMA_MIN_DIST, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	rogue.toggle_ai(AI_OFF)
+	rogue.anger_modifier = 0
+	TEST_ASSERT_EQUAL(rogue.pick_ranged_attack(prey), ROGUE_ATTACK_AIMED_SHOCKWAVE, "Sanity: a close target at low anger draws the aimed shockwave")
+
+	INVOKE_ASYNC(rogue, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/rogueprocess, OpenFire), prey)
+	TEST_ASSERT(rogue.color != initial(rogue.color), "Sanity: the shockwave must be telegraphed with a tint")
+	prey.moveToNullspace()
+	sleep(5)
+	TEST_ASSERT_EQUAL(rogue.color, initial(rogue.color), "A shockwave cut short must not leave Rogue Process tinted")
+
+	prey.forceMove(locate(run_loc_floor_bottom_left.x + ROGUE_PLASMA_MIN_DIST, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	INVOKE_ASYNC(rogue, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/rogueprocess, OpenFire), prey)
+	sleep(5)
+	TEST_ASSERT_EQUAL(rogue.color, initial(rogue.color), "The tint must fade once the shockwave is launched")
+
 ///BDM: рывок к дальней цели кончается выстрелом с места приземления
 /datum/unit_test/ai_boss_sand_miner_dash_ends_with_shot
+	var/turf/shot_from
+	var/turf/landing_turf
 
 /datum/unit_test/ai_boss_sand_miner_dash_ends_with_shot/Run()
 	var/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/miner = allocate(/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner, locate(run_loc_floor_bottom_left.x - 1, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
@@ -236,22 +308,29 @@
 	var/start_dist = get_dist(miner, prey)
 	TEST_ASSERT(start_dist > 4, "Sanity: the target must start beyond kinetic accelerator range (MINER_DASH_RANGE)")
 
+	var/turf/start_turf = get_turf(miner)
+	RegisterSignal(miner, COMSIG_PROJECTILE_BEFORE_FIRE, PROC_REF(on_miner_fire))
 	miner.dash_attack()
 	sleep(5)
+	UnregisterSignal(miner, COMSIG_PROJECTILE_BEFORE_FIRE)
 	TEST_ASSERT(get_dist(miner, prey) < start_dist, "The dash must bring the miner closer to the target")
-	TEST_ASSERT(miner.ranged_cooldown > start_time, "The miner must fire the kinetic accelerator after landing the dash")
+	TEST_ASSERT_NOTNULL(shot_from, "The miner must fire the kinetic accelerator after landing the dash")
+	TEST_ASSERT(shot_from != start_turf, "The shot must not leave from the tile the dash started on")
+	TEST_ASSERT_EQUAL(shot_from, landing_turf, "The shot must leave from the tile the miner landed on")
+
+/datum/unit_test/ai_boss_sand_miner_dash_ends_with_shot/proc/on_miner_fire(mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/miner, obj/item/projectile/shot)
+	SIGNAL_HANDLER
+	shot_from = shot.starting
+	landing_turf = get_turf(miner)
 
 ///Рывок, начатый шагом мувера контроллера, вытесняет его луп; конец рывка
 ///возвращает луп в очередь ровно один раз - иначе Sif ходил бы вдвое быстрее
-/datum/unit_test/ai_boss_sand_sif_rush_keeps_single_mover_loop
-
-/datum/unit_test/ai_boss_sand_sif_rush_keeps_single_mover_loop/Run()
-	var/area/test_area = get_area(run_loc_floor_bottom_left)
-	var/saved_gravity = test_area.has_gravity
-	test_area.has_gravity = TRUE
+/datum/unit_test/ai_boss_walk/sand_sif_rush_keeps_single_mover_loop/Run()
+	force_gravity()
 	var/mob/living/simple_animal/hostile/megafauna/sif/sif = allocate(/mob/living/simple_animal/hostile/megafauna/sif, run_loc_floor_bottom_left)
 	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 4, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
 	var/datum/ai_controller/unit_test_mover/controller = new(sif)
+	test_controller = controller
 	var/datum/ai_movement/hybrid/mover = SSai_movement.movement_types[/datum/ai_movement/hybrid]
 	mover.start_moving_towards(controller, prey, 1)
 	var/datum/move_loop/loop = SSmove_manager.processing_on(sif, SSai_movement)
@@ -273,7 +352,6 @@
 			if(queued == loop)
 				entries++
 	TEST_ASSERT_EQUAL(entries, 1, "After the rush the mover loop must be queued exactly once")
-	test_area.has_gravity = saved_gravity
 
 ///Перед вращением Sif рычит и краснеет: есть окно отскочить
 /datum/unit_test/ai_boss_sand_sif_spin_telegraph
@@ -287,6 +365,22 @@
 	TEST_ASSERT(sif.color != initial(sif.color), "The growl must tint Sif")
 	sleep(SIF_SPIN_TELEGRAPH_TIME + 1)
 	TEST_ASSERT(sif.spinning, "After the growl Sif must spin")
+	TEST_ASSERT_EQUAL(sif.color, initial(sif.color), "The growl tint must fade once Sif spins")
+
+///Цель потеряна за рык: вращения нет, отлив уходит
+/datum/unit_test/ai_boss_sand_sif_spin_cancelled_on_lost_target
+
+/datum/unit_test/ai_boss_sand_sif_spin_cancelled_on_lost_target/Run()
+	var/mob/living/simple_animal/hostile/megafauna/sif/sif = allocate(/mob/living/simple_animal/hostile/megafauna/sif)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	sif.toggle_ai(AI_OFF)
+	sif.target = prey
+	INVOKE_ASYNC(sif, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/sif, special))
+	TEST_ASSERT(sif.color != initial(sif.color), "Sanity: the growl must tint Sif")
+	sif.LoseTarget()
+	sleep(SIF_SPIN_TELEGRAPH_TIME + 1)
+	TEST_ASSERT(!sif.spinning, "Sif must not spin once the target of the growl is lost")
+	TEST_ASSERT_EQUAL(sif.color, initial(sif.color), "A cancelled growl must not leave Sif tinted")
 
 ///Бабблгам под ИИ ныряет в кровь только к дальней цели и выходит из неё целиком
 /datum/unit_test/ai_boss_sand_bubblegum_warps_only_far
@@ -327,3 +421,29 @@
 		var/dy = mark.y - center.y
 		TEST_ASSERT_EQUAL(round(sqrt(dx * dx + dy * dy)), KING_EARTHQUAKE_RING_RADIUS, "Every mark must sit on the edge of the earthquake")
 	QDEL_LIST(ring)
+
+///Второе землетрясение поверх ждущего не начинается и не снимает стойку раньше времени
+/datum/unit_test/ai_boss_sand_king_single_earthquake
+
+/datum/unit_test/ai_boss_sand_king_single_earthquake/Run()
+	var/mob/living/simple_animal/hostile/megafauna/king/phase2/king = allocate(/mob/living/simple_animal/hostile/megafauna/king/phase2)
+	king.toggle_ai(AI_OFF)
+	INVOKE_ASYNC(king, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/king/phase2, cast_earthquake))
+	TEST_ASSERT(king.stop_automated_movement, "Sanity: the king must stand still while casting")
+	var/marks = count_marks(king)
+	TEST_ASSERT(marks > 0, "Sanity: the cast must outline the earthquake")
+	INVOKE_ASYNC(king, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/king/phase2, cast_earthquake))
+	TEST_ASSERT_EQUAL(count_marks(king), marks, "A second earthquake must not start over a pending one")
+	sleep(3)
+	TEST_ASSERT(king.stop_automated_movement, "The pending earthquake must keep the king in place")
+
+	king.forceMove(get_step(king, NORTH))
+	sleep(3)
+	TEST_ASSERT(!king.stop_automated_movement, "A broken cast must let the king walk again")
+	TEST_ASSERT(!king.earthquake_casting, "A broken cast must allow the next one")
+	TEST_ASSERT_EQUAL(count_marks(king), 0, "A broken cast must clear its ring")
+
+/datum/unit_test/ai_boss_sand_king_single_earthquake/proc/count_marks(atom/center)
+	. = 0
+	for(var/obj/effect/temp_visual/telegraphing/boss_area/mark in range(KING_EARTHQUAKE_RING_RADIUS + 1, center))
+		.++

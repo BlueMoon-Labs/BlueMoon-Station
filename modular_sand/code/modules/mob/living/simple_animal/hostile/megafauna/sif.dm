@@ -193,8 +193,7 @@ Difficulty: Medium
 		if(src.angered == TRUE || src.enraged == TRUE)
 			DestroySurroundings()
 
-		//Normally Sif will do a special when he has 100 currentPower, 50 when angered, 30 when enraged.
-		var/power_needed = enraged ? 30 : (angered ? 50 : 100)
+		var/power_needed = enraged ? SIF_SPECIAL_POWER_ENRAGED : (angered ? SIF_SPECIAL_POWER_ANGERED : SIF_SPECIAL_POWER_CALM)
 		if(src.currentPower >= power_needed && !charging && !spinning)
 			//рывок спит, а Move зовёт мувер контроллера
 			INVOKE_ASYNC(src, PROC_REF(special))
@@ -269,11 +268,15 @@ Difficulty: Medium
 		return
 	//рык и красный отлив перед вращением - окно, чтобы отскочить
 	visible_message("<span class='boldwarning'>[src] припадает к земле и глухо рычит!</span>")
+	var/atom/spin_target = target
 	animate(src, color = "#ff6666", time = SIF_SPIN_TELEGRAPH_TIME * 0.5)
 	sleep(SIF_SPIN_TELEGRAPH_TIME)
-	if(QDELETED(src) || stat == DEAD)
+	if(QDELETED(src))
 		return
 	animate(src, color = initial(color), time = 2)
+	//рык был на цель: потерял её за это время - вращения нет
+	if(stat == DEAD || (spin_target && QDELETED(target)))
+		return
 	spinAttack()
 
 ///Рывок догоняет дальнюю цель, вблизи вращение бьёт всех вокруг

@@ -69,6 +69,8 @@
 		return TRUE
 	if(!QDELETED(src))
 		special = FALSE
+		//сорванный приём не оставляет красный отлив телеграфа
+		animate(src, color = initial(color), time = 3)
 	return FALSE
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/OpenFire(target)
@@ -93,7 +95,8 @@
 			sleep(4)
 			if(!can_continue_open_fire(target))
 				return FALSE
-			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), 7, 2.5)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), ROGUE_AIMED_SHOCKWAVE_RANGE, ROGUE_AIMED_SHOCKWAVE_STEP_TIME)
+			animate(src, color = initial(color), time = 3)
 		if(ROGUE_ATTACK_PLASMA_BURST)
 			special = TRUE
 			INVOKE_ASYNC(src, PROC_REF(plasmaburst), target, FALSE)
@@ -118,13 +121,13 @@
 			sleep(4)
 			if(!can_continue_open_fire(target))
 				return FALSE
-			INVOKE_ASYNC(src, PROC_REF(shockwave), WEST, 10, TRUE)
-			INVOKE_ASYNC(src, PROC_REF(shockwave), EAST, 10, TRUE)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), WEST, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), EAST, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
 			sleep(7)
 			if(!can_continue_open_fire(target))
 				return FALSE
-			INVOKE_ASYNC(src, PROC_REF(shockwave), NORTH, 10, TRUE)
-			INVOKE_ASYNC(src, PROC_REF(shockwave), SOUTH, 10, TRUE)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), NORTH, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), SOUTH, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
 			animate(src, color = initial(color), time = 5)
 			special = FALSE
 		if(ROGUE_ATTACK_BURST_CHAIN)
@@ -134,7 +137,7 @@
 			sleep(5)
 			if(!can_continue_open_fire(target))
 				return FALSE
-			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), 15)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), ROGUE_CHAIN_SHOCKWAVE_RANGE)
 			if(prob(60))
 				sleep(5)
 				if(!can_continue_open_fire(target))
@@ -180,7 +183,7 @@
 					return FALSE
 				special = TRUE
 				for(var/dire in GLOB.cardinals)
-					INVOKE_ASYNC(src, PROC_REF(shockwave), dire, 7, TRUE, 3)
+					INVOKE_ASYNC(src, PROC_REF(shockwave), dire, ROGUE_CARDINAL_SHOCKWAVE_RANGE, ROGUE_CARDINAL_SHOCKWAVE_STEP_TIME)
 					sleep(6)
 					if(!can_continue_open_fire(target))
 						return FALSE
@@ -188,7 +191,7 @@
 				special = FALSE
 		if(ROGUE_ATTACK_ULTI_SHOCKWAVE)
 			special = TRUE
-			INVOKE_ASYNC(src, PROC_REF(ultishockwave), 7, 5)
+			INVOKE_ASYNC(src, PROC_REF(ultishockwave), ROGUE_ULTI_SHOCKWAVE_RANGE, ROGUE_ULTI_SHOCKWAVE_RING_TIME)
 			sleep(10)
 			if(!can_continue_open_fire(target))
 				return FALSE
@@ -297,7 +300,7 @@
 					hit_things += L
 	sleep(3)
 
-/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/shockwave(direction, range, wave_duration = 1.5)
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/shockwave(direction, range, wave_duration = ROGUE_SHOCKWAVE_STEP_TIME)
 	visible_message("<span class='boldwarning'>[src] smashes the ground in a general direction!!</span>")
 	playsound(src,'sound/misc/crunch.ogg', 200, 1)
 	sleep(7)
@@ -344,7 +347,7 @@
 		if(QDELETED(src) || !loc)
 			return
 
-/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/ultishockwave(range, iteration_duration = 5)
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/ultishockwave(range, iteration_duration = ROGUE_ULTI_SHOCKWAVE_RING_TIME)
 	visible_message("<span class='boldwarning'>[src] smashes the ground around them!!</span>")
 	playsound(src,'sound/misc/crunch.ogg', 200, 1)
 	sleep(10)

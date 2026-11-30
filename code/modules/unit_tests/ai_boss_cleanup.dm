@@ -63,15 +63,21 @@
 ///Виртуальный легион отдаёт ящик-цель домена последним осколком, а не ящик легиона
 /datum/unit_test/ai_boss_cleanup_legion_virtual_loot/Run()
 	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)
-	var/turf/boss_turf = get_turf(boss_mob)
+	var/list/legions_before = list()
+	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in GLOB.mob_living_list)
+		legions_before += other
 	boss_mob.make_virtual_megafauna()
 	boss_mob.size = 2
 	boss_mob.health = 0
 	boss_mob.death()
-	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in boss_turf)
-		if(other != boss_mob)
-			TEST_ASSERT(other.last_legion_loot?.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "A split of a virtual legion must carry the domain crate on")
-			qdel(other)
+	var/mob/living/simple_animal/hostile/megafauna/legion/split
+	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in GLOB.mob_living_list)
+		if(!(other in legions_before))
+			split = other
+	legions_before.Cut()
+	TEST_ASSERT_NOTNULL(split, "Sanity: the virtual legion must split")
+	TEST_ASSERT(split.last_legion_loot?.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "A split of a virtual legion must carry the domain crate on")
+	qdel(split)
 
 	boss_mob.health = 0
 	boss_mob.death()

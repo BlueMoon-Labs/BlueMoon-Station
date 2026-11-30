@@ -80,14 +80,13 @@
 	sleep(1 SECONDS)
 
 ///Во время варпа бабблгам стоит, а мувер ИИ не копит провалы пути
-/datum/unit_test/ai_boss_bubblegum_warp_holds_still/Run()
-	var/area/test_area = get_area(run_loc_floor_bottom_left)
-	var/saved_gravity = test_area.has_gravity
-	test_area.has_gravity = TRUE
+/datum/unit_test/ai_boss_walk/bubblegum_warp_holds_still/Run()
+	force_gravity()
 	var/turf/start = run_loc_floor_bottom_left
 	var/mob/living/simple_animal/hostile/megafauna/bubblegum/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/bubblegum, start)
 	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(start.x + 4, start.y, start.z))
 	var/datum/ai_controller/unit_test_mover/controller = new(boss_mob)
+	test_controller = controller
 	var/datum/ai_movement/hybrid/mover = SSai_movement.movement_types[/datum/ai_movement/hybrid]
 	mover.start_moving_towards(controller, prey, 1)
 	var/datum/move_loop/has_target/loop = SSmove_manager.processing_on(boss_mob, SSai_movement)
@@ -109,8 +108,6 @@
 	TEST_ASSERT_EQUAL(controller.pathing_attempts, attempts_before, "A successful step must not count as a pathing failure")
 
 	mover.stop_moving_towards(controller)
-	qdel(controller)
-	test_area.has_gravity = saved_gravity
 
 ///Сам варп держит флаг ровно на время погружения в кровь
 /datum/unit_test/ai_boss_bubblegum_warp_flag/Run()

@@ -199,3 +199,42 @@
 	controller.blackboard[BB_AI_TARGET_REFRESH_AT] = 0
 	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
 	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], attacker, "The boss must leave a body without a player for a live enemy")
+
+///Враг без сознания - не живой враг: способность не бережётся ради него
+/datum/unit_test/ai_boss_unconscious_enemy_not_live/Run()
+	var/mob/living/simple_animal/hostile/megafauna/legion/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	var/mob/living/carbon/human/fighter = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
+	var/datum/ai_controller/hostile_adapter/boss/controller = boss_mob.ai_controller
+	boss_mob.add_enemy(fighter)
+	fighter.set_stat(UNCONSCIOUS)
+	prey.death()
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, prey)
+	boss_mob.ranged_cooldown = 0
+	TEST_ASSERT(!controller.boss_live_enemy_near(prey), "An unconscious enemy must not count as a live one")
+
+	var/datum/ai_planning_subtree/boss_ability_selection/selector = GLOB.ai_subtrees[/datum/ai_planning_subtree/boss_ability_selection]
+	selector.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NOTNULL(controller.blackboard[BB_AI_BOSS_CHOSEN_ATTACK], "An unconscious enemy must not hold the boss's abilities back")
+	controller.CancelActions()
+
+///Цель без сознания уступает живому врагу и в скорере, и до каданса пересчёта
+/datum/unit_test/ai_boss_rescores_unconscious_target/Run()
+	var/mob/living/simple_animal/hostile/megafauna/legion/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/sleeper = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	var/mob/living/carbon/human/attacker = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
+	var/datum/ai_controller/hostile_adapter/boss/controller = boss_mob.ai_controller
+	boss_mob.add_enemy(sleeper)
+	boss_mob.add_enemy(attacker)
+	sleeper.set_stat(UNCONSCIOUS)
+	var/datum/ai_behavior/find_potential_targets/finder = GET_AI_BEHAVIOR(/datum/ai_behavior/find_potential_targets)
+
+	controller.blackboard[BB_AI_TARGET_REFRESH_AT] = 0
+	controller.blackboard[BB_AI_ROUTE_RETRY_AT] = null
+	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], attacker, "The scorer must put an unconscious body below a live enemy")
+
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, sleeper)
+	controller.blackboard[BB_AI_TARGET_REFRESH_AT] = world.time + 1 MINUTES
+	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], attacker, "An unconscious target must not hold the boss until the next refresh while a live enemy is near")
