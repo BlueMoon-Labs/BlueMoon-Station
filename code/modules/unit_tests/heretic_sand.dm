@@ -1114,7 +1114,7 @@
 		observed_visual_lifetime = ritual_visual?.duration
 	return ..()
 
-/// Течение часа: у своей засечки обряд, черчение руны и обряд сердцем идут вдвое быстрее; вдали, без знания и у чужого - как обычно.
+/// Течение часа Часовщика: у своей засечки обряд, черчение руны и обряд сердцем идут вдвое быстрее; вдали, без Часовщика и у чужого - как обычно.
 /datum/unit_test/heretic_sand_haste/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
@@ -1127,7 +1127,9 @@
 	var/turf/far_spot = locate(anchor_spot.x + HERETIC_SAND_HASTE_RANGE + 1, anchor_spot.y, anchor_spot.z)
 	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, get_turf(user)), 1, "Без Течения часа засечка не ускоряет.")
 	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_haste)
-	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, get_turf(user)), 0.5, "У засечки обряды вдвое быстрее.")
+	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, get_turf(user)), 1, "Течение часа без Часовщика обряды не ускоряет.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_SAND_CLOCKMAKER), "Часовщик выбирается.")
+	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, get_turf(user)), 0.5, "У засечки Часовщика обряды вдвое быстрее.")
 	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, far_spot), 1, "Дальше пяти клеток ускорения нет.")
 	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human, get_step(user, EAST))
 	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(stranger, get_turf(user)), 1, "Чужому засечка не помогает.")
@@ -1508,7 +1510,7 @@
 	TEST_ASSERT_EQUAL(crew.pulling, victim, "После Стазиса экипаж снова может тянуть цель.")
 	crew.stop_pulling()
 
-/// Течение часа в изнанке: обряд внутри идёт как у входа - вход у своей засечки ускоряет вдвое, засечка дальше пяти клеток от входа - нет.
+/// Течение часа Часовщика в изнанке: обряд внутри идёт как у входа - вход у своей засечки ускоряет вдвое, засечка дальше пяти клеток от входа - нет.
 /datum/unit_test/heretic_sand_haste_pocket/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
@@ -1516,6 +1518,7 @@
 	heretic.gain_knowledge(/datum/eldritch_knowledge/base_sand)
 	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_haste)
 	var/mob/living/carbon/human/user = heretic.owner.current
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_SAND_CLOCKMAKER), "Часовщик выбирается.")
 	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
 	var/turf/spot = get_step(user, EAST)
 	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, spot)
@@ -2216,3 +2219,150 @@
 	TEST_ASSERT(findtext(stasis_texts, "Зыбун") && !findtext(stasis_texts, "обессилен"), "Стазис описан как захват цели под Засухой или на Зыбуне, без требования сбить её.")
 	var/obj/effect/proc_holder/spell/self/heretic_sand/release/release_spell = /obj/effect/proc_holder/spell/self/heretic_sand/release
 	TEST_ASSERT(findtext(initial(release_spell.desc), "Засух") && findtext(initial(release_spell.summary), "Засух"), "Осыпь называет Засуху на поражённых.")
+
+/// Самум: кнопка с выбором, стена в 3 клетки поперёк взгляда за 2 песка; враг в ней сохнет, чужая пуля вязнет, луч и своя - нет; осев, стена оставляет Зыбун.
+/datum/unit_test/heretic_sand_subpath_simoom/Run()
+	var/turf/center = get_step(get_step(run_loc_floor_bottom_left, NORTHEAST), NORTHEAST)
+	var/turf/start = locate(center.x - 2, center.y, center.z)
+	var/datum/antagonist/heretic/heretic = allocate_heretic(start)
+	heretic.selected_path = PATH_SAND
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_sand)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_haste)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
+	var/datum/eldritch_knowledge/sand_haste/haste = heretic.get_knowledge(/datum/eldritch_knowledge/sand_haste)
+	var/turf/target = locate(start.x + 3, start.y, start.z)
+	sand.combat_resource = HERETIC_SAND_SIMOOM_COST
+	TEST_ASSERT(!sand.simoom(user, target), "Без Самума стены нет.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_SAND_SIMOOM), "Самум выбирается.")
+	var/obj/effect/proc_holder/spell/pointed/heretic_sand/simoom/spell = haste.subpath_spell
+	TEST_ASSERT(istype(spell) && (spell in heretic.owner.spell_list), "Выбор даёт кнопку Самума.")
+	TEST_ASSERT(!sand.simoom(user, locate(start.x + 4, start.y, start.z)), "Дальше 3 клеток стена не встаёт.")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, target)
+	TEST_ASSERT(sand.simoom(user, target), "Самум поднимается: [sand.sand_failure]")
+	TEST_ASSERT_EQUAL(sand.combat_resource, 0, "Самум стоит [HERETIC_SAND_SIMOOM_COST] песка.")
+	TEST_ASSERT_EQUAL(length(sand.curtains), 3, "Стена в три клетки.")
+	var/obj/effect/heretic_sand_curtain/curtain = locate() in target
+	TEST_ASSERT(curtain?.opacity && !curtain.density, "Стена непрозрачная, но проходимая.")
+	TEST_ASSERT((locate(/obj/effect/heretic_sand_curtain) in get_step(target, NORTH)) && (locate(/obj/effect/heretic_sand_curtain) in get_step(target, SOUTH)), "Стена стоит поперёк взгляда.")
+	TEST_ASSERT_NOTNULL(victim.has_status_effect(/datum/status_effect/heretic_sand_drought), "Враг в стене сохнет.")
+	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_sand_drought), "Еретик своей стеной не сохнет.")
+	var/turf/side = get_step(target, NORTH)
+	var/mob/living/carbon/human/shooter = allocate(/mob/living/carbon/human, get_step(start, NORTH))
+	var/obj/item/projectile/bullet = sand_test_projectile(shooter, get_turf(shooter))
+	var/speed = bullet.pixels_per_second
+	bullet.forceMove(side)
+	TEST_ASSERT(HAS_TRAIT(bullet, TRAIT_HERETIC_SAND_SLOWED) && abs(bullet.pixels_per_second - speed / HERETIC_SAND_SLOW_FACTOR) < 0.01, "Пуля врага вязнет в стене втрое.")
+	var/obj/item/projectile/beam = sand_test_projectile(shooter, get_turf(shooter))
+	beam.hitscan = TRUE
+	beam.forceMove(side)
+	TEST_ASSERT_EQUAL(beam.pixels_per_second, speed, "Луч стена не держит.")
+	var/obj/item/projectile/own = sand_test_projectile(user, get_turf(shooter))
+	own.forceMove(side)
+	TEST_ASSERT_EQUAL(own.pixels_per_second, speed, "Свою пулю стена не держит.")
+	var/left = round(timeleft(curtain.settle_timer), 0.1)
+	TEST_ASSERT(left > 0 && left <= HERETIC_SAND_SIMOOM_TIME, "Стена держится [HERETIC_SAND_SIMOOM_TIME / (1 SECONDS)] секунд: осталось [left] дс.")
+	curtain.settle()
+	TEST_ASSERT(QDELETED(curtain), "Стена оседает.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/heretic_sand_mire) in target, "Осев, стена оставляет Зыбун.")
+	TEST_ASSERT_EQUAL(length(sand.curtains), 2, "Осевшая стена уходит из списка.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT(QDELETED(spell) && !haste.subpath_spell, "Сброс снимает кнопку Самума.")
+	QDEL_LIST(sand.curtains)
+
+/datum/unit_test/heretic_sand_subpath_clockmaker
+	var/list/turf/floor_turfs = list()
+
+/datum/unit_test/heretic_sand_subpath_clockmaker/Destroy()
+	for(var/turf/spot as anything in floor_turfs)
+		spot.ChangeTurf(/turf/open/space/basic)
+	floor_turfs.Cut()
+	return ..()
+
+/// Часовщик: 5 засечек, шестая вытесняет первую; Откат к засечке в 40 клетках на этаже за 5 секунд; обряды ускоряет только он.
+/datum/unit_test/heretic_sand_subpath_clockmaker/Run()
+	var/list/levels = multiz_ai_floor_test_levels()
+	for(var/spot_x in list(120, 122, 123, 124, 125, 126, 160))
+		var/turf/spot = locate(spot_x, 120, levels[1])
+		floor_turfs += spot.ChangeTurf(/turf/open/floor/plasteel)
+	var/turf/start = locate(120, 120, levels[1])
+	var/turf/far = locate(160, 120, levels[1])
+	var/datum/antagonist/heretic/heretic = allocate_heretic(start)
+	heretic.selected_path = PATH_SAND
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_sand)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_relic)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_haste)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
+	TEST_ASSERT(sand.place_anchor(user, far), "Дальняя засечка стоит: [sand.grasp_failure_reason]")
+	var/obj/structure/heretic_sand_anchor/craft/far_anchor = locate() in far
+	TEST_ASSERT_NULL(sand.nearest_anchor(user), "Без Часовщика засечка в 40 клетках не годится.")
+	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, far), 1, "Без Часовщика обряды у засечки не ускоряются.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_SAND_CLOCKMAKER), "Часовщик выбирается.")
+	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, far), 0.5, "У засечки Часовщика обряды вдвое быстрее.")
+	TEST_ASSERT(far_anchor in sand.rewind_choices(user), "Часовщику доступна засечка в 40 клетках на этаже.")
+	var/datum/eldritch_knowledge/sand_relic/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/sand_relic)
+	TEST_ASSERT(recipe.on_finished_recipe(user, list(), start), "Обряд создаёт часы.")
+	var/obj/item/heretic_path_relic/sand_relic/relic = recipe.new_path_relic_ref.resolve()
+	allocated += relic
+	user.put_in_hands(relic)
+	TEST_ASSERT(relic.begin_rewind(user, sand, far_anchor), "Откат к дальней засечке начинается: [sand.sand_failure]")
+	var/datum/status_effect/heretic_sand_rewind/rewind = user.has_status_effect(/datum/status_effect/heretic_sand_rewind)
+	TEST_ASSERT_EQUAL(rewind?.rewind_time, HERETIC_SAND_REWIND_FLOOR_TIME, "Дальний Откат длится [HERETIC_SAND_REWIND_FLOOR_TIME / (1 SECONDS)] секунд.")
+	TEST_ASSERT(rewind.complete(), "Дальний Откат завершается.")
+	TEST_ASSERT_EQUAL(get_turf(user), far, "Откат уносит к дальней засечке.")
+	user.forceMove(start)
+	for(var/spot_x in 122 to 126)
+		TEST_ASSERT(sand.place_anchor(user, locate(spot_x, 120, levels[1])), "Засечка встаёт на [spot_x].")
+	TEST_ASSERT(QDELETED(far_anchor), "Шестая засечка вытесняет первую.")
+	TEST_ASSERT_EQUAL(length(sand.anchors), HERETIC_SAND_CLOCKMAKER_ANCHORS, "У Часовщика пять засечек.")
+	TEST_ASSERT_EQUAL(sand.combat_resource_state(), "Засечек: [HERETIC_SAND_CLOCKMAKER_ANCHORS] из [HERETIC_SAND_CLOCKMAKER_ANCHORS].", "Счётчик знает предел Часовщика.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT_EQUAL(length(sand.anchors), HERETIC_SAND_ANCHOR_LIMIT, "Сброс Часовщика оставляет обычный предел засечек.")
+	TEST_ASSERT_EQUAL(heretic_ritual_speed_multiplier(user, start), 1, "Без Часовщика ускорения нет.")
+
+/// Перевёрнутая колба: из крепкой хватки через секунду на клетку 5-секундной давности, рвёт хватку, откатывает не больше 40 ран, оставляет часы; в наручниках - отказ.
+/datum/unit_test/heretic_sand_subpath_flip/Run()
+	var/turf/back = locate(run_loc_floor_bottom_left.x, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	var/turf/away = locate(back.x + 3, back.y, back.z)
+	var/datum/antagonist/heretic/heretic = allocate_heretic(back)
+	heretic.selected_path = PATH_SAND
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_sand)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/sand_haste)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_sand/sand = heretic.get_knowledge(/datum/eldritch_knowledge/base_sand)
+	var/datum/eldritch_knowledge/sand_haste/haste = heretic.get_knowledge(/datum/eldritch_knowledge/sand_haste)
+	TEST_ASSERT(!sand.flip(user), "Без Перевёрнутой колбы она не переворачивается.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_SAND_FLIP), "Перевёрнутая колба выбирается.")
+	var/obj/effect/proc_holder/spell/self/heretic_sand/flip/spell = haste.subpath_spell
+	TEST_ASSERT(istype(spell) && spell.usable_while_grabbed, "Выбор даёт кнопку колбы, годную в хватке.")
+	TEST_ASSERT(sand.flip_record_timer, "Колба запоминает, где вы были.")
+	sand.flip_trail.Cut()
+	sand.record_flip_trail()
+	user.forceMove(away)
+	user.adjustBruteLoss(60)
+	for(var/i in 1 to HERETIC_SAND_FLIP_BACK / (1 SECONDS))
+		sand.record_flip_trail()
+	TEST_ASSERT_EQUAL(length(sand.flip_trail), HERETIC_SAND_FLIP_BACK / (1 SECONDS) + 1, "Колба помнит последние 5 секунд.")
+	var/list/oldest = sand.flip_trail[1]
+	TEST_ASSERT_EQUAL(oldest[1], back, "Старейшая запись - 5 секунд назад.")
+	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human, get_step(away, EAST))
+	grabber.start_pulling(user, GRAB_AGGRESSIVE, supress_message = TRUE)
+	grabber.setGrabState(GRAB_AGGRESSIVE)
+	TEST_ASSERT(user.pulledby == grabber && !sand.can_use(user), "Крепкая хватка держит остальной Песок.")
+	TEST_ASSERT(sand.flip(user), "Колба переворачивается из хватки: [sand.sand_failure]")
+	TEST_ASSERT_NOTNULL(sand.flip_vortex, "Вихрь колбы виден.")
+	TEST_ASSERT(wait_for_var(sand, NAMEOF(sand, flip_land_timer), null, HERETIC_SAND_FLIP_TIME + 1 SECONDS), "Колба переворачивается за [HERETIC_SAND_FLIP_TIME / (1 SECONDS)] секунду.")
+	TEST_ASSERT_EQUAL(get_turf(user), back, "Колба возвращает туда, где были 5 секунд назад.")
+	TEST_ASSERT_NULL(user.pulledby, "Хватка рвётся.")
+	TEST_ASSERT(abs(user.getBruteLoss() - (60 - HERETIC_SAND_FLIP_HEAL)) <= DAMAGE_PRECISION, "Откатывается не больше [HERETIC_SAND_FLIP_HEAL] ран: [user.getBruteLoss()].")
+	TEST_ASSERT_NOTNULL(sand.hourglass_on(away), "На месте ухода остаются часы.")
+	QDEL_LIST(sand.hourglasses)
+	user.handcuffed = allocate(/obj/item/restraints/handcuffs, user)
+	user.update_handcuffed()
+	TEST_ASSERT(!sand.flip(user), "В наручниках колба не переворачивается.")
+	TEST_ASSERT(findtext(sand.sand_failure, "наручниках"), "Отказ называет наручники: [sand.sand_failure]")
+	user.handcuffed = null
+	user.update_handcuffed()
+	heretic.drop_subpath(user)
+	TEST_ASSERT(QDELETED(spell) && !sand.flip_record_timer && !length(sand.flip_trail), "Сброс снимает кнопку и запись пути.")

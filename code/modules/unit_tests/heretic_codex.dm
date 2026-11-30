@@ -475,7 +475,7 @@
 	var/glass = heretic_codex_text(/datum/eldritch_knowledge/base_glass)
 	TEST_ASSERT(findtext(glass, "[heretic_codex_seconds(HERETIC_GLASS_THEFT_TIME)] с, раз в [heretic_codex_seconds(HERETIC_GLASS_THEFT_COOLDOWN)] с"), "Кража сквозь стекло называет свои числа.")
 	var/haste = heretic_codex_text(/datum/eldritch_knowledge/sand_haste)
-	TEST_ASSERT(findtext(haste, "не дальше [HERETIC_SAND_HASTE_RANGE] клеток") && findtext(haste, "вход в [HERETIC_SAND_HASTE_RANGE] клетках"), "Течение часа называет радиус засечки и в изнанке.")
+	TEST_ASSERT(findtext(haste, "не дальше [HERETIC_SAND_HASTE_RANGE] клеток") && findtext(haste, "вход в [HERETIC_SAND_HASTE_RANGE] клетках"), "Течение часа называет радиус засечки Часовщика и в изнанке.")
 	var/datum/eldritch_knowledge/base_tide/tide = allocate(/datum/eldritch_knowledge/base_tide)
 	TEST_ASSERT(findtext(tide.desc, "Уйти в слив доступен сразу: [HERETIC_TIDE_DIVE_COST] давления, перезарядка [heretic_codex_seconds(HERETIC_TIDE_DIVE_COOLDOWN)] секунд"), "Ранний уход в слив называет цену и перезарядку.")
 	TEST_ASSERT(findtext(tide.combat_resource_desc, "Уйти в слив - [HERETIC_TIDE_DIVE_COST], с Течением [HERETIC_TIDE_DIVE_FLOW_COST]"), "Правила давления называют обе цены ухода.")
