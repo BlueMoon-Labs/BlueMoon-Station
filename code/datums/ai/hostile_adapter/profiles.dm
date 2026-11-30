@@ -8,6 +8,7 @@
 /datum/ai_controller/hostile_adapter/melee_chaser
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/hostile_dodge,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -30,6 +31,7 @@
 	ai_pack_role = AI_ROLE_TANK
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/hostile_charge,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -44,6 +46,7 @@
 	ai_pack_role = AI_ROLE_SKIRMISHER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/maintain_distance,
 		/datum/ai_planning_subtree/ranged_skirmish,
@@ -57,6 +60,7 @@
 	ai_pack_role = AI_ROLE_SKIRMISHER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/ranged_skirmish,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -74,6 +78,7 @@
 	ai_pack_role = AI_ROLE_HUNTER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/call_reinforcements,
 		/datum/ai_planning_subtree/maintain_distance,
@@ -131,6 +136,7 @@
 	ai_pack_role = AI_ROLE_AMBUSHER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/maintain_distance,
 		/datum/ai_planning_subtree/ranged_skirmish,
@@ -152,6 +158,7 @@
 	ai_pack_role = AI_ROLE_SCAVENGER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/take_cover_when_pinned,
@@ -175,6 +182,7 @@
 /datum/ai_controller/hostile_adapter/coward_scavenger/goldgrub
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/flee_target/goldgrub,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -214,6 +222,7 @@
 	ai_pack_role = AI_ROLE_GUARD
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/take_cover_when_pinned,
@@ -242,6 +251,7 @@
 	ai_pack_role = AI_ROLE_SUPPORT
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/targeted_mob_ability,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -256,6 +266,7 @@
 	ai_pack_role = AI_ROLE_HUNTER
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/opportunistic_ventcrawler,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -284,6 +295,7 @@
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/support_repair_construct,
 		/datum/ai_planning_subtree/find_hostile_targets,
+		/datum/ai_planning_subtree/hazard_avoidance,
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/flee_target,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
