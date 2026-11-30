@@ -509,6 +509,7 @@
 		new /obj/item/ammo_box/magazine/e45/e45_extended/ap(src)
 
 /obj/item/storage/belt/military/deathmatch_deagle
+	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_deagle/PopulateContents()
 	for(var/magazine in 1 to 2)
 		new /obj/item/ammo_box/magazine/m50(src)
@@ -516,7 +517,8 @@
 /obj/item/storage/belt/military/deathmatch_sniper
 	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_sniper/PopulateContents()
-	new /obj/item/ammo_box/magazine/sniper_rounds(src)
+	for(var/magazine in 1 to 2)
+		new /obj/item/ammo_box/magazine/sniper_rounds(src)
 
 /obj/item/storage/belt/military/deathmatch_m4oa1
 /obj/item/storage/belt/military/deathmatch_m4oa1/PopulateContents()
@@ -527,6 +529,12 @@
 /obj/item/storage/belt/military/deathmatch_buckshot/PopulateContents()
 	for(var/shell in 1 to 12)
 		new /obj/item/ammo_casing/shotgun/buckshot(src)
+
+/obj/item/storage/belt/military/deathmatch_m16
+	color = "#121212"
+/obj/item/storage/belt/military/deathmatch_m16/PopulateContents()
+	for(var/magazine in 1 to 3)
+		new /obj/item/ammo_box/magazine/m16(src)
 
 /// Terrorist belts keep the ammunition of the rig they replaced, but on the
 /// requested woodland belt sprite. A knife round has no ammunition to carry.
@@ -542,7 +550,18 @@
 
 /obj/item/storage/belt/military/green/deathmatch_m4oa1
 /obj/item/storage/belt/military/green/deathmatch_m4oa1/PopulateContents()
-	new /obj/item/ammo_box/magazine/sniper_rounds/m4oa1(src)
+	for(var/magazine in 1 to 2)
+		new /obj/item/ammo_box/magazine/sniper_rounds/m4oa1(src)
+
+/obj/item/storage/belt/military/green/deathmatch_deagle
+/obj/item/storage/belt/military/green/deathmatch_deagle/PopulateContents()
+	for(var/magazine in 1 to 2)
+		new /obj/item/ammo_box/magazine/m50(src)
+
+/obj/item/storage/belt/military/green/deathmatch_ak47
+/obj/item/storage/belt/military/green/deathmatch_ak47/PopulateContents()
+	for(var/magazine in 1 to 3)
+		new /obj/item/ammo_box/magazine/ak47(src)
 
 /// The knife round's weapon.
 ///
@@ -686,24 +705,46 @@
 	belt = /obj/item/storage/belt/military/deathmatch_enforcer
 	r_pocket = /obj/item/kitchen/knife/combat
 
-/// The Desert Eagle kit. Both teams get it; a .50 hand cannon is the same
-/// answer to "what beats a pistol" on either side.
+/// Shared Desert Eagle base. The sides get different finishes, so the usable
+/// kits are the Terrorist and Counter-Terrorist children below.
 /datum/outfit/vr/deathmatch_loadout/tdm_deagle
 	name = "TDM Desert Eagle"
-	display_name = "Desert Eagle"
-	desc = "A .50 AE Desert Eagle, a chest rig with two spare magazines and a combat knife."
 	tdm_only = TRUE
-	uniform = /obj/item/clothing/under/color/random
-	shoes = /obj/item/clothing/shoes/sneakers/black
-	r_hand = /obj/item/gun/ballistic/automatic/pistol/deagle
-	belt = /obj/item/storage/belt/military/deathmatch_deagle
+
+/// The Terrorist Desert Eagle kit: the gold finish on the team's standard kit.
+/datum/outfit/vr/deathmatch_loadout/tdm_deagle_terror
+	name = "TDM Desert Eagles (Terrorist)"
+	display_name = "Terrorist Desert Eagles"
+	desc = "A gold Desert Eagle, a green belt with two spare magazines and a combat knife."
+	uniform = /obj/item/clothing/under/pants/camo
+	shirt = /obj/item/clothing/underwear/shirt/deathmatch_terror
+	belt = /obj/item/storage/belt/military/green/deathmatch_deagle
+	gloves = /obj/item/clothing/gloves/fingerless
+	mask = /obj/item/clothing/mask/balaclava/breath/hijab/deathmatch_terror
+	shoes = /obj/item/clothing/shoes/workboots
+	glasses = /obj/item/clothing/glasses/hud/spacecop
+	r_hand = /obj/item/gun/ballistic/automatic/pistol/deagle/gold
 	r_pocket = /obj/item/kitchen/knife/combat
 
-/// The Terrorist sniper kit: the m40a1 and one spare magazine.
+/// The Counter-Terrorist Desert Eagle kit: the camo finish on the team's
+/// standard kit.
+/datum/outfit/vr/deathmatch_loadout/tdm_deagle_counter
+	name = "TDM Desert Eagles (Counter-Terrorist)"
+	display_name = "Counter-Terrorist Desert Eagles"
+	desc = "A camo Desert Eagle, a black belt with two spare magazines and a combat knife."
+	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
+	belt = /obj/item/storage/belt/military/deathmatch_deagle
+	gloves = /obj/item/clothing/gloves/combat
+	mask = /obj/item/clothing/mask/gas/hecu
+	shoes = /obj/item/clothing/shoes/combat/swat
+	r_hand = /obj/item/gun/ballistic/automatic/pistol/deagle/camo
+	r_pocket = /obj/item/kitchen/knife/combat
+
+/// The Terrorist sniper kit: the m40a1 and two spare magazines.
 /datum/outfit/vr/deathmatch_loadout/tdm_sniper_terror
 	name = "TDM Snipers (Terrorist)"
 	display_name = "Terrorist Snipers"
-	desc = "An m40a1 sniper rifle, one spare magazine in a belt and a combat knife. One shot, one kill, if you can place it."
+	desc = "An m40a1 sniper rifle, two spare magazines in a belt and a combat knife. One shot, one kill, if you can place it."
 	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/pants/camo
 	shirt = /obj/item/clothing/underwear/shirt/deathmatch_terror
@@ -715,12 +756,12 @@
 	r_hand = /obj/item/gun/ballistic/automatic/sniper_rifle/m4oa1
 	r_pocket = /obj/item/kitchen/knife/combat
 
-/// The Counter-Terrorist sniper kit: the standard sniper rifle and one spare
-/// magazine.
+/// The Counter-Terrorist sniper kit: the standard sniper rifle and two spare
+/// magazines.
 /datum/outfit/vr/deathmatch_loadout/tdm_sniper_counter
 	name = "TDM Snipers (Counter-Terrorist)"
 	display_name = "Counter-Terrorist Snipers"
-	desc = "A sniper rifle, one spare magazine in a chest rig and a combat knife. One shot, one kill, if you can place it."
+	desc = "A sniper rifle, two spare magazines in a chest rig and a combat knife. One shot, one kill, if you can place it."
 	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
 	gloves = /obj/item/clothing/gloves/combat
@@ -760,34 +801,33 @@
 	shoes = /obj/item/clothing/shoes/combat/swat
 	r_hand = /obj/item/kitchen/knife/combat/deathmatch
 
-/// Assault rifle preset, Terrorist side. Weapon, ammunition and any additional
-/// equipment are intentionally left for the loadout author to fill in.
+/// The Terrorist assault rifle kit: an AK-47, three spare magazines and a knife.
 /datum/outfit/vr/deathmatch_loadout/tdm_assault_terror
 	name = "TDM Assault Rifles (Terrorist)"
 	display_name = "Terrorist Assault Rifles"
-	desc = "The Terrorist assault rifle kit."
+	desc = "An AK-47, a belt with three spare magazines and a combat knife."
 	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/pants/camo
 	shirt = /obj/item/clothing/underwear/shirt/deathmatch_terror
-	belt = /obj/item/storage/belt/military/green
+	belt = /obj/item/storage/belt/military/green/deathmatch_ak47
 	gloves = /obj/item/clothing/gloves/fingerless
 	mask = /obj/item/clothing/mask/balaclava/breath/hijab/deathmatch_terror
 	shoes = /obj/item/clothing/shoes/workboots
 	glasses = /obj/item/clothing/glasses/hud/spacecop
-	// r_hand = Terrorist assault rifle goes here.
-	// belt = Swap to a populated green belt once that rifle and its magazine are chosen.
+	r_hand = /obj/item/gun/ballistic/automatic/ak47
+	r_pocket = /obj/item/kitchen/knife/combat
 
-/// Assault rifle preset, Counter-Terrorist side. Its equipment is independent
-/// of the Terrorist kit above and is intentionally left to the loadout author.
+/// The Counter-Terrorist assault rifle kit: an M16A4, three spare magazines and
+/// a knife.
 /datum/outfit/vr/deathmatch_loadout/tdm_assault_counter
 	name = "TDM Assault Rifles (Counter-Terrorist)"
 	display_name = "Counter-Terrorist Assault Rifles"
-	desc = "The Counter-Terrorist assault rifle kit."
+	desc = "An M16A4, a belt with three spare magazines and a combat knife."
 	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
-	belt = /obj/item/storage/belt/military/deathmatch_ct
+	belt = /obj/item/storage/belt/military/deathmatch_m16
 	gloves = /obj/item/clothing/gloves/combat
 	mask = /obj/item/clothing/mask/gas/hecu
 	shoes = /obj/item/clothing/shoes/combat/swat
-	// r_hand = Counter-Terrorist assault rifle goes here.
-	// Replace the empty belt with a populated ammunition rig when adding the rifle.
+	r_hand = /obj/item/gun/ballistic/automatic/m16a4
+	r_pocket = /obj/item/kitchen/knife/combat

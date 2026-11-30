@@ -53,7 +53,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	/// is enough for a duel, but a team with nobody on it is not a match, so a
 	/// lone player waiting in the lobby cannot start it alone.
 	var/min_team_size = 1
-	/// The five round presets. Each pair contains the Terrorist kit first and the
+	/// The six round presets. Each pair contains the Terrorist kit first and the
 	/// Counter-Terrorist kit second, so the two sides can be equipped separately.
 	var/list/loadout_presets = list(
 		"Knives" = list(
@@ -72,6 +72,10 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 			/datum/outfit/vr/deathmatch_loadout/tdm_pistol_terror,
 			/datum/outfit/vr/deathmatch_loadout/tdm_pistol_counter,
 		),
+		"Desert Eagles" = list(
+			/datum/outfit/vr/deathmatch_loadout/tdm_deagle_terror,
+			/datum/outfit/vr/deathmatch_loadout/tdm_deagle_counter,
+		),
 		"Assault rifles" = list(
 			/datum/outfit/vr/deathmatch_loadout/tdm_assault_terror,
 			/datum/outfit/vr/deathmatch_loadout/tdm_assault_counter,
@@ -84,10 +88,14 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	var/current_loadout_preset
 	var/next_loadout_preset
 
-	/// The single C4 issued to a random Terrorist each round.
-	var/obj/item/deathmatch_c4/round_bomb
-	var/bomb_planted = FALSE
-	var/bomb_site
+	/// Damage dealt to enemy avatars during the current round. When the clock
+	/// runs out with both sides still standing, the higher total wins the round.
+	var/team_one_round_damage = 0
+	var/team_two_round_damage = 0
+	/// Last known enemy attacker for each avatar, keyed by REF(body). Each entry
+	/// is list(attacker player, world.time) and expires quickly, so damage from
+	/// the environment is never credited to an old attacker.
+	var/list/pending_damage_attacker = list()
 
 	/// Private radio frequencies for this match only. Allocated at lobby creation
 	/// so simultaneous games cannot listen in on each other.
@@ -290,6 +298,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		var/datum/martial_art/deathmatch_reflex/reflexes = new
 		reflexes.teach(body)
 	body.apply_status_effect(/datum/status_effect/deathmatch_stamina)
+	register_round_damage_tracking(player)
 
 	// One radio implant per round body, on this match's frequency for its team.
 	// The loadout cannot carry it: the Desert Eagle preset is shared by both
@@ -385,7 +394,9 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 			finish_match()
 		return FALSE
 
-	clear_round_bomb()
+	team_one_round_damage = 0
+	team_two_round_damage = 0
+	pending_damage_attacker = list()
 	current_loadout_preset = next_loadout_preset
 	played_loadout_presets += current_loadout_preset
 	// Draw the following round now, so the intermission roster shows a stable
@@ -419,7 +430,6 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 			log_game("Deathmatch: [to_string()] could not seat its host for round 1.")
 			return FALSE
 
-	give_round_bomb()
 	announce_to_players(span_boldnotice("Round [round_number] begins. First to [rounds_to_win] round wins takes the match. Kits: [round_kits_label()]."))
 	announce_to_players(span_notice("Both teams can slip bullets mid-jump and recover stamina quickly."))
 	announce_to_players(span_notice("[team_one_name] [team_one_score] - [team_two_score] [team_two_name]"))
@@ -448,111 +458,104 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	var/datum/component/virtual_reality/VR = vr_body.GetComponent(/datum/component/virtual_reality)
 	if(!isnull(VR))
 		VR.quit(FALSE, FALSE)
+	unregister_round_damage_tracking(vr_body)
 	qdel(vr_body)
 	return TRUE
 
 //
-// C4.
+// Round damage tracking.
 //
 
-/// Removes the previous round's bomb, including a planted one and its timer.
-/datum/deathmatch_lobby/team_deathmatch/proc/clear_round_bomb()
-	bomb_planted = FALSE
-	bomb_site = null
-	if(isnull(round_bomb))
-		return
-	var/obj/item/deathmatch_c4/bomb = round_bomb
-	round_bomb = null
-	if(!QDELETED(bomb))
-		qdel(bomb)
-
-/// Gives the round's only C4 to one living Terrorist, chosen independently of
-/// the kit preset. If both hands are occupied it is dropped at their feet.
-/datum/deathmatch_lobby/team_deathmatch/proc/give_round_bomb()
-	var/list/possible_carriers = list()
-	for(var/datum/deathmatch_player/player as anything in players)
-		if(isnull(player) || player.is_observer || player.is_eliminated)
-			continue
-		if(player.team != TDM_TEAM_ALPHA)
-			continue
-		if(isnull(player.vr_body) || QDELETED(player.vr_body) || player.vr_body.stat == DEAD)
-			continue
-		possible_carriers += player
-	if(!length(possible_carriers))
+/// Watches one round body for the enemy attacker behind each damage event.
+/// Projectiles do not set lastattacker, so both the projectile hit and the
+/// attacker signal are needed; melee calls set_last_attacker() before damage.
+/datum/deathmatch_lobby/team_deathmatch/proc/register_round_damage_tracking(datum/deathmatch_player/player)
+	var/mob/living/body = player?.vr_body
+	if(isnull(body))
 		return FALSE
-
-	var/datum/deathmatch_player/carrier = pick(possible_carriers)
-	var/mob/living/body = carrier.vr_body
-	var/obj/item/deathmatch_c4/bomb = new(get_turf(body))
-	bomb.lobby = src
-	round_bomb = bomb
-	if(body.put_in_hands(bomb))
-		to_chat(body, span_boldnotice("Вам выдана C4. Используйте её в руке на точке plant_a или plant_b, чтобы начать закладку."))
-	else
-		to_chat(body, span_boldnotice("Вам выдана C4, но руки заняты: она лежит у ваших ног."))
-	log_game("Deathmatch: [to_string()] gave C4 to [carrier.ckey || "unknown"] for round [round_number].")
+	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_MOB_APPLY_DAMAGE))
+	RegisterSignal(body, COMSIG_LIVING_HIT_BY_PROJECTILE, PROC_REF(on_round_projectile_hit))
+	RegisterSignal(body, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_round_attacker_set))
+	RegisterSignal(body, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_round_damage))
 	return TRUE
 
-/// Only a living Terrorist avatar from this lobby may plant the round's bomb.
-/datum/deathmatch_lobby/team_deathmatch/proc/can_plant_bomb(mob/living/user)
-	if(is_finished() || !round_live || bomb_planted || isnull(user))
-		return FALSE
-	var/datum/deathmatch_player/player = player_of(user.ckey)
-	if(isnull(player) || player.is_observer || player.is_eliminated || player.team != TDM_TEAM_ALPHA)
-		return FALSE
-	return player.vr_body == user && user.stat != DEAD && !user.incapacitated()
+/// Stops tracking a body before it is deleted between rounds.
+/datum/deathmatch_lobby/team_deathmatch/proc/unregister_round_damage_tracking(mob/living/body)
+	if(isnull(body))
+		return
+	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_MOB_APPLY_DAMAGE))
+	pending_damage_attacker -= REF(body)
 
-/// Only a living Counter-Terrorist avatar may defuse an active planted bomb.
+/// Remembers who to credit for the next damage event on a body. Only an enemy
+/// avatar in this same lobby counts; everything else is ignored.
+/datum/deathmatch_lobby/team_deathmatch/proc/note_round_attacker(mob/living/victim, mob/attacker)
+	if(!round_live || !istype(victim) || !istype(attacker))
+		return
+	var/datum/deathmatch_player/victim_player = player_of(victim.ckey)
+	var/datum/deathmatch_player/attacker_player = player_of(attacker.ckey)
+	if(isnull(victim_player) || isnull(attacker_player))
+		return
+	if(victim_player.vr_body != victim || attacker_player.vr_body != attacker)
+		return
+	if(victim_player.team == attacker_player.team)
+		return
+	pending_damage_attacker[REF(victim)] = list(attacker_player, world.time)
+
+/datum/deathmatch_lobby/team_deathmatch/proc/on_round_projectile_hit(mob/living/victim, obj/item/projectile/projectile, def_zone)
+	SIGNAL_HANDLER
+	note_round_attacker(victim, projectile?.firer)
+
+/datum/deathmatch_lobby/team_deathmatch/proc/on_round_attacker_set(mob/living/victim, mob/attacker)
+	SIGNAL_HANDLER
+	note_round_attacker(victim, attacker)
+
+/// Credits the pending enemy attacker with the raw damage about to be applied.
+/// Stamina is deliberately excluded: it is a knockdown meter, not damage that
+/// should decide a round on the clock.
+/datum/deathmatch_lobby/team_deathmatch/proc/on_round_damage(mob/living/victim, damage, damage_type, def_zone, ...)
+	SIGNAL_HANDLER
+	if(!round_live || damage <= 0 || damage_type == STAMINA)
+		return
+	var/victim_key = REF(victim)
+	var/list/pending = pending_damage_attacker[victim_key]
+	if(!islist(pending) || (world.time - pending[2]) > 1 SECONDS)
+		return
+	var/datum/deathmatch_player/attacker_player = pending[1]
+	pending_damage_attacker -= victim_key
+	var/datum/deathmatch_player/victim_player = player_of(victim?.ckey)
+	if(isnull(victim_player) || isnull(attacker_player) || victim_player.vr_body != victim)
+		return
+	if(attacker_player.team == victim_player.team)
+		return
+	if(attacker_player.team == TDM_TEAM_ALPHA)
+		team_one_round_damage += damage
+	else if(attacker_player.team == TDM_TEAM_BRAVO)
+		team_two_round_damage += damage
+
+//
+// C4 compatibility.
+//
+// TDM no longer spawns or resolves C4. The item stays available for a separate
+// demolition VR mode; these hooks keep a stray bomb inert in a TDM arena.
+//
+
+/datum/deathmatch_lobby/team_deathmatch/proc/can_plant_bomb(mob/living/user)
+	return FALSE
+
 /datum/deathmatch_lobby/team_deathmatch/proc/can_defuse_bomb(mob/living/user)
-	if(is_finished() || !round_live || !bomb_planted || isnull(user))
-		return FALSE
-	var/datum/deathmatch_player/player = player_of(user.ckey)
-	if(isnull(player) || player.is_observer || player.is_eliminated || player.team != TDM_TEAM_BRAVO)
-		return FALSE
-	return player.vr_body == user && user.stat != DEAD && !user.incapacitated()
+	return FALSE
 
 /datum/deathmatch_lobby/team_deathmatch/proc/on_bomb_planted(obj/item/deathmatch_c4/bomb, site)
-	if(is_finished() || !round_live || bomb != round_bomb)
-		return FALSE
-	bomb_planted = TRUE
-	bomb_site = site
-	to_chat(world, span_userdanger("<big>C4 УСТАНОВЛЕНА НА ТОЧКЕ [site]! До взрыва [DisplayTimeText(bomb.fuse_time)]!</big>"))
-	announce_to_players(span_boldnotice("Counter-Terrorists: подойдите к C4 и нажмите по ней пустой рукой, чтобы обезвредить её."))
-	log_game("Deathmatch: [to_string()] planted C4 at site [site] in round [round_number].")
-	return TRUE
+	return FALSE
 
 /datum/deathmatch_lobby/team_deathmatch/proc/on_bomb_defused(obj/item/deathmatch_c4/bomb, mob/living/user)
-	if(is_finished() || !round_live || bomb != round_bomb || !bomb_planted)
-		return FALSE
-	bomb_planted = FALSE
-	to_chat(world, span_boldnotice("<big>[user.name] обезвредил C4. Counter-Terrorists выигрывают раунд!</big>"))
-	end_round(TDM_TEAM_BRAVO, "[team_two_name] defused the bomb")
-	return TRUE
+	return FALSE
 
 /datum/deathmatch_lobby/team_deathmatch/proc/on_bomb_detonated(obj/item/deathmatch_c4/bomb)
-	if(is_finished() || !round_live || bomb != round_bomb || !bomb_planted)
-		return FALSE
-	bomb_planted = FALSE
-	end_round(TDM_TEAM_ALPHA, "the bomb exploded")
-	return TRUE
+	return FALSE
 
-/// Last-resort cleanup for an active bomb deleted outside defusal/detonation.
-/// C4 is indestructible, so this is mainly for admin deletion and future code.
 /datum/deathmatch_lobby/team_deathmatch/proc/on_bomb_deleted(obj/item/deathmatch_c4/bomb)
-	if(bomb != round_bomb)
-		return
-	round_bomb = null
-	var/was_planted = bomb_planted
-	bomb_planted = FALSE
-	bomb_site = null
-	if(!was_planted || is_finished() || !round_live)
-		return
-	if(check_round_end())
-		return
-	// If the ordinary clock already expired while the bomb was active, its timer
-	// deliberately did nothing. Re-run that decision now that resolution is back.
-	if(world.time >= round_started_at + round_time)
-		round_timer_callback(round_token)
+	return
 
 /datum/deathmatch_lobby/team_deathmatch/get_player_spawn_point(datum/deathmatch_player/player)
 	// Each team spawns on its own side of the map. A map with only untyped
@@ -571,18 +574,19 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 /datum/deathmatch_lobby/team_deathmatch/proc/round_timer_callback(token)
 	if(is_finished() || !round_live || token != round_token)
 		return
-	// Once C4 is planted its own fuse decides the round. The normal round clock
-	// must not award a survivors win while that countdown is still running.
-	if(bomb_planted)
+	// Eliminating the other side is the only direct round win. check_round_end()
+	// takes care of that; if it does not end the round, survivors remain on both
+	// sides and the clock decides on damage dealt to the opposing team.
+	if(check_round_end())
 		return
-	var/alpha_alive = team_alive_count(TDM_TEAM_ALPHA)
-	var/bravo_alive = team_alive_count(TDM_TEAM_BRAVO)
-	if(alpha_alive > bravo_alive)
-		end_round(TDM_TEAM_ALPHA, "[team_one_name] had more players left")
-	else if(bravo_alive > alpha_alive)
-		end_round(TDM_TEAM_BRAVO, "[team_two_name] had more players left")
+	var/alpha_damage = team_one_round_damage
+	var/bravo_damage = team_two_round_damage
+	if(alpha_damage > bravo_damage)
+		end_round(TDM_TEAM_ALPHA, "[team_one_name] dealt more damage ([alpha_damage]-[bravo_damage])")
+	else if(bravo_damage > alpha_damage)
+		end_round(TDM_TEAM_BRAVO, "[team_two_name] dealt more damage ([bravo_damage]-[alpha_damage])")
 	else
-		end_round(0, "both teams were dead even")
+		end_round(0, "damage was even ([alpha_damage]-[bravo_damage])")
 
 /// Called from reap_bodies() every few seconds and by start_round().
 /datum/deathmatch_lobby/team_deathmatch/proc/check_round_end()
@@ -596,13 +600,6 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	if(!alpha_total && !bravo_total)
 		end_round(0, "nobody was left to fight")
 		return TRUE
-	// Eliminating the Terrorists does not end a round after they have planted:
-	// the Counter-Terrorists still have to defuse C4 or let it explode.
-	if(bomb_planted)
-		if(bravo_alive <= 0)
-			end_round(TDM_TEAM_ALPHA, "[team_one_name] eliminated [team_two_name]")
-			return TRUE
-		return FALSE
 	if(alpha_alive <= 0 && bravo_alive <= 0)
 		end_round(0, "both teams were wiped out")
 		return TRUE
@@ -624,9 +621,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	round_live = FALSE
 	// Invalidates the round timer that is still sitting on the timer queue.
 	round_token++
-	if(!isnull(round_bomb) && !QDELETED(round_bomb))
-		round_bomb.deactivate()
-	bomb_planted = FALSE
+	pending_damage_attacker = list()
 
 	if(winner_team == TDM_TEAM_ALPHA)
 		team_one_score++
@@ -650,7 +645,6 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	return TRUE
 
 /datum/deathmatch_lobby/team_deathmatch/end_lobby(delete_arena = TRUE, reason = "")
-	clear_round_bomb()
 	return ..()
 
 /// The match is over: announce the winner, pay the pot to their team, tear the
