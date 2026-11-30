@@ -642,7 +642,7 @@
 /area/virtual_domain)
 "uv" = (
 /obj/structure/disposalpipe/segment{
-	dir = 4
+	dir = 1
 	},
 /turf/open/floor/plating,
 /area/virtual_domain)
@@ -964,7 +964,9 @@
 	},
 /area/virtual_domain)
 "CA" = (
-/obj/structure/disposalpipe/segment,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
 /turf/open/floor/plating,
 /area/virtual_domain)
 "CQ" = (
@@ -1561,7 +1563,7 @@
 /turf/open/floor/plating,
 /area/virtual_domain)
 "TH" = (
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/plating,
 /area/virtual_domain)
 "Ue" = (

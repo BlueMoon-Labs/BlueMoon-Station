@@ -111,7 +111,6 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "aT" = (
-/obj/effect/mob_spawn/human/virtual_domain/pirate,
 /turf/open/floor/plating,
 /area/virtual_domain)
 "aV" = (
@@ -1312,7 +1311,7 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain)
 "lk" = (
-/obj/item/grenade/plastic/c4,
+/obj/item/grenade/c4/x4,
 /turf/open/floor/plating,
 /area/virtual_domain)
 "lt" = (
@@ -1392,7 +1391,7 @@
 	pixel_x = 8;
 	pixel_y = 32
 	},
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/wood,
 /area/virtual_domain)
 "lL" = (
@@ -1559,7 +1558,7 @@
 /turf/open/floor/grass,
 /area/virtual_domain)
 "mP" = (
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/carpet,
 /area/virtual_domain)
 "mQ" = (
@@ -1861,7 +1860,7 @@
 /area/virtual_domain)
 "pK" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/wood,
 /area/virtual_domain)
 "pL" = (
@@ -3104,7 +3103,7 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "Ar" = (
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/plating,
 /area/virtual_domain)
 "Ax" = (
@@ -3313,10 +3312,10 @@
 /turf/open/indestructible/meat,
 /area/virtual_domain)
 "Ca" = (
-/obj/item/gun/ballistic/shotgun/lethal{
+/obj/item/gun/ballistic/shotgun/riot{
 	pixel_y = 6
 	},
-/obj/item/gun/ballistic/shotgun/lethal,
+/obj/item/gun/ballistic/shotgun/riot,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
 /turf/template_noop,
@@ -4389,7 +4388,7 @@
 /area/virtual_domain)
 "LB" = (
 /obj/structure/lattice,
-/obj/item/gun/ballistic/shotgun/boltaction,
+/obj/item/gun/ballistic/rifle/boltaction/surplus,
 /turf/open/space/basic,
 /area/virtual_domain)
 "LD" = (
@@ -5059,7 +5058,7 @@
 /turf/open/floor/carpet,
 /area/virtual_domain)
 "QQ" = (
-/obj/item/ammo_casing/shotgun/buckshot,
+/obj/item/ammo_casing/shotgun/buckshot/spent,
 /turf/open/floor/carpet,
 /area/virtual_domain)
 "Ra" = (
@@ -6186,6 +6185,14 @@
 /area/virtual_domain)
 "af" = (
 /obj/effect/mine/explosive,
+/turf/open/floor/plating,
+/area/virtual_domain)
+"ag" = (
+/obj/effect/mob_spawn/human/virtual_domain/pirate,
+/turf/open/floor/plating,
+/area/virtual_domain)
+"ah" = (
+/obj/effect/mob_spawn/human/virtual_domain/pirate,
 /turf/open/floor/plating,
 /area/virtual_domain)
 
@@ -7546,7 +7553,7 @@ kp
 Mo
 Kn
 Ss
-at
+ag
 yy
 HC
 ps
@@ -7984,7 +7991,7 @@ qS
 Sr
 fh
 fh
-aT
+ah
 SH
 uS
 Fh
