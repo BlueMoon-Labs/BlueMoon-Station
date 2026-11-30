@@ -13,7 +13,7 @@
 		"Любой удар копит Такт, а удар в долю копит больше: скилл заметно усиливает путь, но не обязателен.",
 		"Пять стилей со своими пассивками, акцентами в сильную долю и фигурами из шагов.",
 		"Приглашение тянет заражённого из толпы к вам, пока вы ждёте за углом.",
-		"Маскарад делает вас и до 4 заражённых одинаковыми танцорами в масках.",
+		"Амплуа на 8-й ступени: Солист бьёт сильнее один на один, Маскарадник прячется в толпе, Балетмейстер - схемами.",
 		"Пляска смерти заставляет толпу зеркалить ваши шаги и выматывает её.",
 		"Номер - две фигуры через связку - захватывает, решает дуэль, держит толпу или уводит от погони; раз в 30 с.",
 	)
@@ -238,7 +238,7 @@
 	var/datum/heretic_dance_style/style = current_style()
 	. = list("Стиль: [style.name][passive_active ? " (пассивка работает)" : ""]")
 	if(!hud || length(diagrams) || length(earworms))
-		. += "Схем шагов: [length(diagrams)] из [HERETIC_DANCE_DIAGRAM_LIMIT], заражённых: [length(earworms)] из [HERETIC_DANCE_EARWORM_LIMIT]"
+		. += "Схем шагов: [length(diagrams)] из [diagram_limit()], заражённых: [length(earworms)] из [HERETIC_DANCE_EARWORM_LIMIT]"
 	if(link_bonus)
 		. += "Следующий акцент удвоен связкой"
 	if(humming)
@@ -398,13 +398,13 @@
 	var/counts_for_deed = is_station_level(place.z)
 	var/deed_key = heretic.deed_key_for(place)
 	var/wait = counts_for_deed ? heretic.deed_wait_reason(deed_key) : "Это вне станции: схема заражает, но в дело не идёт."
-	while(length(diagrams) >= HERETIC_DANCE_DIAGRAM_LIMIT)
+	while(length(diagrams) >= diagram_limit())
 		var/obj/effect/heretic_dance_diagram/oldest = diagrams[1]
 		log_game("[key_name(user)] теряет схему шагов в [AREACOORD(oldest)]: её вытеснила новая.")
 		diagrams -= oldest
 		qdel(oldest)
 	var/obj/effect/heretic_dance_diagram/diagram = new(place, src, style_id)
-	to_chat(user, span_eldritch("Схема «[diagram.style_name]» расчерчена. Схем: [length(diagrams)] из [HERETIC_DANCE_DIAGRAM_LIMIT].[wait ? " [wait]" : ""]"))
+	to_chat(user, span_eldritch("Схема «[diagram.style_name]» расчерчена. Схем: [length(diagrams)] из [diagram_limit()].[wait ? " [wait]" : ""]"))
 	log_game("[key_name(user)] рисует схему шагов Пляски в [AREACOORD(place)].")
 	if(!wait)
 		heretic.advance_deed(deed_key, place)
@@ -448,6 +448,7 @@
 	plane = FLOOR_PLANE
 	var/datum/weakref/dance_ref
 	var/style_name = "Вальс"
+	var/style_id = HERETIC_DANCE_STYLE_WALTZ
 	var/charges = HERETIC_DANCE_DIAGRAM_CHARGES
 
 /obj/effect/heretic_dance_diagram/Initialize(mapload, datum/eldritch_knowledge/base_dance/dance, style_id)
@@ -456,9 +457,11 @@
 	if(style)
 		icon_state = "dance_diagram_[style.id]"
 		style_name = style.name
+		src.style_id = style.id
 	if(!dance)
 		return
 	dance_ref = WEAKREF(dance)
+	charges = dance.diagram_charges()
 	dance.diagrams += src
 	AddComponent(/datum/component/heretic_craft, dance, HERETIC_DANCE_DIAGRAM_CRAFT, HERETIC_DANCE_DIAGRAM_CLUE)
 	RegisterSignal(src, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_cleaned))
@@ -482,6 +485,9 @@
 	if(QDELETED(src))
 		return
 	var/datum/eldritch_knowledge/base_dance/dance = dance_ref?.resolve()
+	if(dance && arrived == dance.dance_body)
+		INVOKE_ASYNC(dance, TYPE_PROC_REF(/datum/eldritch_knowledge/base_dance, diagram_figure), arrived, src)
+		return
 	var/mob/living/carbon/human/walker = arrived
 	if(!dance || !istype(walker) || walker.stat != CONSCIOUS || !walker.mind || IS_HERETIC(walker) || IS_HERETIC_MONSTER(walker))
 		return
@@ -573,6 +579,20 @@
 	flick("dance_relic_beat", src)
 	dance.drum_pulse(user)
 	return TRUE
+
+/datum/heretic_subpath/dance/choreographer/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_dance/dance = heretic.get_knowledge(/datum/eldritch_knowledge/base_dance)
+	dance?.notify_resource_changed()
+
+/datum/heretic_subpath/dance/choreographer/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_dance/dance = heretic.get_knowledge(/datum/eldritch_knowledge/base_dance)
+	if(!dance)
+		return
+	while(length(dance.diagrams) > HERETIC_DANCE_DIAGRAM_LIMIT)
+		var/obj/effect/heretic_dance_diagram/oldest = dance.diagrams[1]
+		dance.diagrams -= oldest
+		qdel(oldest)
+	dance.notify_resource_changed()
 
 #undef HERETIC_DANCE_DIAGRAM_CRAFT
 #undef HERETIC_DANCE_DIAGRAM_CLUE

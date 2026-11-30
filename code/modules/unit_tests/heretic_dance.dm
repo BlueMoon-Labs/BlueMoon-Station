@@ -1504,3 +1504,125 @@
 	shot.firer = shooter
 	user.bullet_act(shot)
 	TEST_ASSERT(user.getFireLoss() > 0, "Вне Болеро маска пулю не принимает.")
+
+/// Солист: один на один удар шпилькой в долю на 3 сильнее, второй враг в 5 клетках это снимает; серия из 3 ударов в долю в Канкане - финт: падение и пинок на 2 клетки вместо метки.
+/datum/unit_test/heretic_dance_subpath_soloist
+	/// Без гравитации брошенное тело летит до стены, а не на дальность броска.
+	var/area/gravity_area
+	var/saved_gravity
+
+/datum/unit_test/heretic_dance_subpath_soloist/Destroy()
+	if(gravity_area)
+		gravity_area.has_gravity = saved_gravity
+		gravity_area = null
+	return ..()
+
+/datum/unit_test/heretic_dance_subpath_soloist/Run()
+	var/datum/antagonist/heretic/heretic = allocate_dance_heretic(locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
+	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_blade_upgrade)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_heart)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_dance/dance = heretic.get_knowledge(/datum/eldritch_knowledge/base_dance)
+	var/mob/living/carbon/human/victim = allocate_dance_victim(get_step(user, EAST))
+	start_dance_music(dance)
+	dance.combat_resource = 0
+	var/before = victim.getBruteLoss()
+	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
+	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), 0, "Без Солиста удар в долю без надбавки.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_DANCE_SOLOIST), "Солист выбирается.")
+	dance.combat_resource = 0
+	before = victim.getBruteLoss()
+	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
+	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), HERETIC_DANCE_SOLO_BONUS, "Один на один удар в долю сильнее на [HERETIC_DANCE_SOLO_BONUS].")
+	dance.combat_resource = 0
+	before = victim.getBruteLoss()
+	dance.register_strike(user, victim, HERETIC_DANCE_MISS, FALSE, TRUE)
+	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), 0, "Удар мимо доли без надбавки.")
+	var/mob/living/carbon/human/second = allocate_dance_victim(locate(user.x, user.y + 2, user.z))
+	dance.combat_resource = 0
+	before = victim.getBruteLoss()
+	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
+	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), 0, "Второй враг в [HERETIC_DANCE_SOLO_RANGE] клетках снимает надбавку.")
+	qdel(second)
+	gravity_area = get_area(user)
+	saved_gravity = gravity_area.has_gravity
+	gravity_area.has_gravity = STANDARD_GRAVITY
+	dance.style_id = HERETIC_DANCE_STYLE_CANCAN
+	var/datum/eldritch_knowledge/dance_blade_upgrade/upgrade = heretic.get_knowledge(/datum/eldritch_knowledge/dance_blade_upgrade)
+	upgrade.chain = 0
+	for(var/hit in 1 to 3)
+		dance.pending_at = world.time
+		dance.pending_accuracy = HERETIC_DANCE_ON_BEAT
+		upgrade.on_eldritch_blade_damage(victim, user, 0)
+	TEST_ASSERT(victim.IsKnockdown(), "Финт Канкана валит с ног.")
+	TEST_ASSERT_NULL(victim.has_status_effect(/datum/status_effect/eldritch/dance), "Солист делает финт вместо метки.")
+	TEST_ASSERT(wait_for_var(victim, NAMEOF(victim, throwing), null, 2 SECONDS), "Пинок долетает.")
+	TEST_ASSERT_EQUAL(get_dist(user, victim), 1 + HERETIC_DANCE_SOLO_KICK, "Финт Канкана отбрасывает на [HERETIC_DANCE_SOLO_KICK] клетки.")
+
+/// Маскарадник: маска ловит выстрел и без Болеро, сперва маска заражённого, его она не ранит; Маскарад на 5 танцоров, перезарядка 45 секунд.
+/datum/unit_test/heretic_dance_subpath_masker/Run()
+	var/datum/antagonist/heretic/heretic = allocate_dance_heretic(get_step(run_loc_floor_bottom_left, NORTHEAST))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_dance/dance = heretic.get_knowledge(/datum/eldritch_knowledge/base_dance)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/dance_masquerade)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_heart)
+	var/mob/living/carbon/human/dancer = allocate_dance_victim(get_step(user, EAST))
+	var/mob/living/carbon/human/shooter = allocate_dance_victim(get_step(user, WEST))
+	dance.infect(user, dancer)
+	TEST_ASSERT_EQUAL(dance.masquerade_dancers(), HERETIC_DANCE_MASQUERADE_DANCERS, "Без Маскарадника танцоров [HERETIC_DANCE_MASQUERADE_DANCERS].")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_DANCE_MASKER), "Маскарадник выбирается.")
+	TEST_ASSERT_EQUAL(dance.masquerade_dancers(), HERETIC_DANCE_MASKER_DANCERS, "У Маскарадника танцоров [HERETIC_DANCE_MASKER_DANCERS].")
+	var/datum/eldritch_knowledge/spell/dance_masquerade/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/dance_masquerade)
+	var/obj/effect/proc_holder/spell/self/heretic_dance/masquerade/spell = knowledge.granted_spell
+	spell.cast(list(user), user)
+	TEST_ASSERT(user.has_status_effect(/datum/status_effect/heretic_dance/masquerade), "Маскарад начинается.")
+	TEST_ASSERT_EQUAL(spell.charge_max, HERETIC_DANCE_MASKER_COOLDOWN, "Маскарад Маскарадника остывает [HERETIC_DANCE_MASKER_COOLDOWN / (1 SECONDS)] секунд.")
+	TEST_ASSERT(!dance.bolero_on, "Болеро не играет.")
+	var/obj/item/projectile/beam/laser/shot = allocate(/obj/item/projectile/beam/laser, get_turf(shooter))
+	shot.firer = shooter
+	user.bullet_act(shot)
+	TEST_ASSERT_EQUAL(user.getFireLoss(), 0, "Без Болеро выстрел приняла маска.")
+	TEST_ASSERT(!dancer.has_status_effect(/datum/status_effect/heretic_dance/masked), "Первой снята маска заражённого.")
+	TEST_ASSERT_EQUAL(dancer.getFireLoss(), 0, "Заражённого маска не ранит.")
+	TEST_ASSERT_EQUAL(user.name_override, "танцор в маске", "Своя маска ещё цела.")
+	user.remove_status_effect(/datum/status_effect/heretic_dance/masquerade)
+	heretic.drop_subpath(user)
+	spell.cast(list(user), user)
+	TEST_ASSERT_EQUAL(spell.charge_max, HERETIC_DANCE_MASQUERADE_COOLDOWN, "Без Маскарадника перезарядка прежняя.")
+	user.remove_status_effect(/datum/status_effect/heretic_dance/masquerade)
+
+/// Балетмейстер: 7 схем по 2 заражения; в бою шаг на свою схему при готовой фигуре исполняет фигуру стиля схемы и тратит схему; вне боя и без варианта - нет.
+/datum/unit_test/heretic_dance_subpath_choreographer/Run()
+	var/datum/antagonist/heretic/heretic = allocate_dance_heretic(get_step(run_loc_floor_bottom_left, NORTHEAST))
+	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_heart)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_dance/dance = heretic.get_knowledge(/datum/eldritch_knowledge/base_dance)
+	var/turf/home = get_turf(user)
+	var/turf/spot = get_step(user, EAST)
+	dance.style_id = HERETIC_DANCE_STYLE_TANGO
+	TEST_ASSERT(dance.draw_diagram(user, spot), "Схема рисуется: [dance.grasp_failure_reason]")
+	var/obj/effect/heretic_dance_diagram/diagram = locate() in spot
+	TEST_ASSERT_EQUAL(diagram?.charges, HERETIC_DANCE_DIAGRAM_CHARGES, "Обычная схема на [HERETIC_DANCE_DIAGRAM_CHARGES] заражения.")
+	start_dance_music(dance)
+	dance.figure_ready_beat = 0
+	user.forceMove(spot)
+	TEST_ASSERT(!QDELETED(diagram), "Без Балетмейстера своя схема под ногами не срабатывает.")
+	user.forceMove(home)
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_DANCE_CHOREOGRAPHER), "Балетмейстер выбирается.")
+	TEST_ASSERT_EQUAL(dance.diagram_limit(), HERETIC_DANCE_CHOREO_DIAGRAMS, "У Балетмейстера [HERETIC_DANCE_CHOREO_DIAGRAMS] схем.")
+	qdel(diagram)
+	TEST_ASSERT(dance.draw_diagram(user, spot), "Схема Балетмейстера рисуется.")
+	diagram = locate() in spot
+	TEST_ASSERT_EQUAL(diagram?.charges, HERETIC_DANCE_CHOREO_CHARGES, "Схема Балетмейстера на [HERETIC_DANCE_CHOREO_CHARGES] заражения.")
+	dance.last_combat_at = -INFINITY
+	user.forceMove(spot)
+	TEST_ASSERT(!QDELETED(diagram), "Вне боя схема под ногами не срабатывает.")
+	user.forceMove(home)
+	start_dance_music(dance)
+	dance.lunge_until = 0
+	user.forceMove(spot)
+	TEST_ASSERT(QDELETED(diagram), "В бою шаг на свою схему тратит её.")
+	TEST_ASSERT(dance.lunge_until > world.time, "Сработала фигура Танго - стиля схемы.")
+	TEST_ASSERT(dance.figure_ready_beat > dance.beat_total, "Фигура со схемы остывает, как обычная.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT_EQUAL(dance.diagram_limit(), HERETIC_DANCE_DIAGRAM_LIMIT, "Сброс возвращает обычный предел схем.")

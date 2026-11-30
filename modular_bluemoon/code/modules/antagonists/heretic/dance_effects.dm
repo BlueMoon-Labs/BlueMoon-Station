@@ -751,7 +751,7 @@
 	put_mask(owner)
 	var/count = 0
 	for(var/datum/status_effect/heretic_dance_earworm/earworm as anything in dance.earworms)
-		if(count >= HERETIC_DANCE_MASQUERADE_DANCERS)
+		if(count >= dance.masquerade_dancers())
 			break
 		var/mob/living/carbon/human/dancer = earworm.owner
 		if(!istype(dancer) || dancer.stat != CONSCIOUS || dancer.z != owner.z || get_dist(dancer, owner) > HERETIC_DANCE_INVITE_RANGE)
@@ -804,14 +804,14 @@
 			return
 	take_mask(source, TRUE)
 
-/// В Болеро выстрел в еретика разбивает одну маску бала вместо него: сперва маски заражённых, последней - его собственную.
+/// В Болеро и у Маскарадника выстрел в еретика разбивает одну маску бала вместо него: сперва маски заражённых, последней - его собственную.
 /datum/status_effect/heretic_dance/masquerade/proc/mask_takes_shot(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
 	if(QDELETED(src) || !real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || !(attack_type & ATTACK_TYPE_PROJECTILE) || !istype(object, /obj/item/projectile))
 		return BLOCK_NONE
 	var/obj/item/projectile/shot = object
 	var/datum/eldritch_knowledge/base_dance/dance = dance()
-	if(!dance?.bolero_on || shot.firer == owner || owner.stat == DEAD)
+	if(!(dance?.bolero_on || dance?.subpath_is(HERETIC_SUBPATH_DANCE_MASKER)) || shot.firer == owner || owner.stat == DEAD)
 		return BLOCK_NONE
 	var/mob/living/shield
 	for(var/mob/living/wearer as anything in masked)
@@ -825,7 +825,7 @@
 	return_list?[HERETIC_BLOCK_ABSORBED] = TRUE
 	if(isturf(owner.loc))
 		new /obj/effect/temp_visual/heretic_dance_mask_shards(owner.loc)
-	owner.visible_message(span_warning("[shot] разбивает фарфоровую маску на лету: Болеро заслоняет танцора!"), span_eldritch("Маска бала приняла выстрел на себя. Масок осталось: [length(masked) - 1]."))
+	owner.visible_message(span_warning("[shot] разбивает фарфоровую маску на лету: бал заслоняет танцора!"), span_eldritch("Маска бала приняла выстрел на себя. Масок осталось: [length(masked) - 1]."))
 	if(shot.firer)
 		log_combat(shot.firer, owner, "попадает в маску Болеро вместо", shot)
 	if(shield == owner)

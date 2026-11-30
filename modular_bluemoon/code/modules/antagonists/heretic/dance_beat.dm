@@ -332,6 +332,88 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 /datum/heretic_dance_style/macabre/flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
 	return dance.start_horovod(user, 3 SECONDS, 3, HERETIC_DANCE_FIGURE_HOROVOD_RANGE)
 
+/// Финт Солиста: третий подряд удар шпилькой в долю по одной цели.
+/datum/heretic_dance_style/proc/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	return
+
+/// Фигура схемы Балетмейстера: стиль схемы, а не текущий.
+/datum/heretic_dance_style/proc/diagram_flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
+	return flourish(dance, user)
+
+/datum/heretic_dance_style/waltz/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	heretic_dance_turn_partner(user, victim)
+	victim.confused = max(victim.confused, HERETIC_DANCE_SOLO_CONFUSION)
+
+/datum/heretic_dance_style/tango/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	var/obj/item/held = victim.get_active_held_item()
+	if(held && victim.dropItemToGround(held))
+		victim.visible_message(span_warning("[user] выбивает [held] из руки [victim]!"), span_userdanger("Резкий выпад выбивает [held] у вас из руки!"))
+
+/datum/heretic_dance_style/tarantella/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	for(var/bite in 1 to HERETIC_DANCE_SOLO_VENOM)
+		if(QDELETED(victim))
+			return
+		victim.apply_status_effect(/datum/status_effect/heretic_dance/tarantism, dance)
+
+/datum/heretic_dance_style/tarantella/diagram_flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
+	var/mob/living/victim = dance.nearest_enemy(user)
+	if(!victim)
+		return FALSE
+	victim.apply_status_effect(/datum/status_effect/heretic_dance/frenzy, dance, 3 SECONDS)
+	return TRUE
+
+/datum/heretic_dance_style/cancan/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	heretic_dance_kick(user, victim)
+	victim.Knockdown(HERETIC_DANCE_SOLO_KNOCKDOWN)
+	if(victim.anchored || victim.buckled || !isturf(victim.loc))
+		return
+	victim.throw_at(get_ranged_target_turf(victim, get_dir(user, victim) || user.dir, HERETIC_DANCE_SOLO_KICK), HERETIC_DANCE_SOLO_KICK, 1, user, spin = FALSE)
+
+/datum/heretic_dance_style/macabre/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	victim.Immobilize(dance.beat_ds * 2)
+	victim.apply_status_effect(/datum/status_effect/heretic_dance_dread)
+
+/datum/eldritch_knowledge/base_dance/proc/diagram_limit()
+	return subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) ? HERETIC_DANCE_CHOREO_DIAGRAMS : HERETIC_DANCE_DIAGRAM_LIMIT
+
+/datum/eldritch_knowledge/base_dance/proc/diagram_charges()
+	return subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) ? HERETIC_DANCE_CHOREO_CHARGES : HERETIC_DANCE_DIAGRAM_CHARGES
+
+/datum/eldritch_knowledge/base_dance/proc/masquerade_dancers()
+	return subpath_is(HERETIC_SUBPATH_DANCE_MASKER) ? HERETIC_DANCE_MASKER_DANCERS : HERETIC_DANCE_MASQUERADE_DANCERS
+
+/// Солист один на один: рядом с целью нет других врагов в сознании.
+/datum/eldritch_knowledge/base_dance/proc/solo_against(mob/living/user, mob/living/victim)
+	if(!subpath_is(HERETIC_SUBPATH_DANCE_SOLOIST))
+		return FALSE
+	for(var/mob/living/other in range(HERETIC_DANCE_SOLO_RANGE, user))
+		if(other == user || other == victim || other.stat != CONSCIOUS || !(iscarbon(other) || issilicon(other)))
+			continue
+		if(heretic_can_affect(user, other, chargecost = 0, notify = FALSE))
+			return FALSE
+	return TRUE
+
+/datum/eldritch_knowledge/base_dance/proc/solo_finisher(mob/living/user, mob/living/victim)
+	if(QDELETED(victim) || !can_use(user))
+		return FALSE
+	var/datum/heretic_dance_style/style = current_style()
+	style.solo_finisher(src, user, victim)
+	accent_fx(user, victim, style)
+	user.balloon_alert(user, "финт")
+	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "solo", victim)
+	return TRUE
+
+/// Балетмейстер в бою, ступив на свою схему, сразу исполняет её фигуру; схема тратится.
+/datum/eldritch_knowledge/base_dance/proc/diagram_figure(mob/living/user, obj/effect/heretic_dance_diagram/diagram)
+	if(QDELETED(diagram) || !subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) || !in_combat() || !can_use(user) || beat_total < figure_ready_beat)
+		return FALSE
+	var/datum/heretic_dance_style/style = GLOB.heretic_dance_styles[diagram.style_id]
+	if(!style?.diagram_flourish(src, user) || QDELETED(diagram))
+		return FALSE
+	finish_figure(user, style)
+	diagram.fade()
+	return TRUE
+
 /datum/movespeed_modifier/heretic_dance_waltz
 	multiplicative_slowdown = -0.25
 
@@ -874,6 +956,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/crescendo = blade && accuracy != HERETIC_DANCE_MISS ? max(0, combat_resource - HERETIC_DANCE_PASSIVE_TAKT) : 0
 	if(crescendo)
 		victim.adjustBruteLoss(crescendo)
+	if(blade && accuracy != HERETIC_DANCE_MISS && solo_against(user, victim))
+		victim.adjustBruteLoss(HERETIC_DANCE_SOLO_BONUS)
 	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "strike", victim, accuracy)
 	if(accuracy == HERETIC_DANCE_MISS)
 		user.balloon_alert(user, last_timing_early ? "раньше доли" : "позже доли")
