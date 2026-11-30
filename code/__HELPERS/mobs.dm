@@ -65,8 +65,6 @@
 	return length(candidates) ? pick(candidates) : "None"
 
 /proc/random_features(intendedspecies, intended_gender)
-	if(!GLOB.tails_list_human.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/tails/human, GLOB.tails_list_human)
 	if(!GLOB.tails_list_lizard.len)
 		init_sprite_accessory_subtypes(/datum/sprite_accessory/tails/lizard, GLOB.tails_list_lizard)
 	if(!GLOB.snouts_list.len)
@@ -179,7 +177,6 @@
 		"mcolor2"			= color2,
 		"mcolor3"			= color3,
 		"tail_lizard"		= pick_public_accessory(GLOB.tails_list_lizard),
-		"tail_human"		= "None",
 		"wings"				= "None",
 		"wings_color"		= "FFF",
 		"deco_wings"		= "None",

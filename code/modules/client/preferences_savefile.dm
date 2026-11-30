@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	91
+#define SAVEFILE_VERSION_MAX	92
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -553,6 +553,25 @@
 	if(current_version < 91)
 		security_records = normalize_character_record(security_records)
 		medical_records = normalize_character_record(medical_records)
+
+	// Миграция human хвостов в mam_tail.
+	if(current_version < 92)
+		var/old_tail
+		if(S)
+			S["feature_human_tail"] >> old_tail
+		if(istext(old_tail) && length(old_tail) && old_tail != "None")
+			var/existing
+			if(S)
+				S["feature_mam_tail"] >> existing
+			if(isnull(existing) || existing == "None")
+				if(S)
+					S["feature_mam_tail"] << old_tail
+				features["mam_tail"] = old_tail
+		if(S)
+			S["feature_human_tail"] = null
+		features -= "tail_human"
+		if(!features["mam_tail"])
+			features["mam_tail"] = "None"
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -1602,7 +1621,6 @@ GLOBAL_VAR(player_save_migration_timer)
 "mcolor2" = "FFFFFF",
 "mcolor3" = "FFFFFF",
 "tail_lizard" = "Smooth",
-"tail_human" = "None",
 "snout" = "Round",
 "horns" = "None",
 "horns_color" = "85615a",
@@ -1785,7 +1803,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_lizard_frills", features["frills"])
 	READ_PLAYER_SAVE(S, document, "feature_lizard_spines", features["spines"])
 	READ_PLAYER_SAVE(S, document, "feature_lizard_legs", features["legs"])
-	READ_PLAYER_SAVE(S, document, "feature_human_tail", features["tail_human"])
 	READ_PLAYER_SAVE(S, document, "feature_human_ears", features["ears"])
 	READ_PLAYER_SAVE(S, document, "feature_deco_wings", features["deco_wings"])
 	READ_PLAYER_SAVE(S, document, "feature_insect_wings", features["insect_wings"])
@@ -2245,7 +2262,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	uplink_spawn_loc = sanitize_inlist(uplink_spawn_loc, GLOB.uplink_spawn_loc_list, initial(uplink_spawn_loc))
 	features["mcolor"] = sanitize_hexcolor(features["mcolor"], 6, FALSE)
 	features["tail_lizard"] = sanitize_inlist(features["tail_lizard"], GLOB.tails_list_lizard)
-	features["tail_human"] = sanitize_inlist(features["tail_human"], GLOB.tails_list_human)
+	features["mam_tail"] = sanitize_inlist(features["mam_tail"], GLOB.mam_tails_list, "None")
 	features["snout"] = sanitize_inlist(features["snout"], GLOB.snouts_list)
 	features["horns"] = sanitize_inlist(features["horns"], GLOB.horns_list)
 	features["ears"] = sanitize_inlist(features["ears"], GLOB.ears_list)
@@ -2769,7 +2786,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_custom_deathsound"			, features["custom_deathsound"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	WRITE_PLAYER_SAVE(S, document, "feature_mcolor"						, features["mcolor"])
 	WRITE_PLAYER_SAVE(S, document, "feature_lizard_tail"					, features["tail_lizard"])
-	WRITE_PLAYER_SAVE(S, document, "feature_human_tail"					, features["tail_human"])
 	WRITE_PLAYER_SAVE(S, document, "feature_lizard_snout"				, features["snout"])
 	WRITE_PLAYER_SAVE(S, document, "feature_lizard_horns"				, features["horns"])
 	WRITE_PLAYER_SAVE(S, document, "feature_human_ears"					, features["ears"])
