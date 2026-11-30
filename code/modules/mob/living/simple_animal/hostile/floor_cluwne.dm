@@ -5,6 +5,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 #define STAGE_TORMENT 3
 #define STAGE_ATTACK 4
 #define MANIFEST_DELAY 9
+#define CLUWNE_THROW_RANGE 4
 
 /mob/living/simple_animal/hostile/floor_cluwne
 	name = "???"
@@ -33,6 +34,10 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	minbodytemp = 0
 	maxbodytemp = 1500
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
+	move_resist = INFINITY
+	hud_type = /datum/hud/ghost
+	hud_possible = list(ANTAG_HUD)
+
 	var/mob/living/carbon/human/current_victim
 	var/manifested = FALSE
 	var/switch_stage = 60
@@ -44,9 +49,14 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	var/dontkill = FALSE //for if we just wanna curse a fucker
 	var/obj/effect/dummy/floorcluwne_orbit/poi
 	var/obj/effect/temp_visual/fcluwne_manifest/cluwnehole
-	move_resist = INFINITY
-	hud_type = /datum/hud/ghost
-	hud_possible = list(ANTAG_HUD)
+	var/exposed = FALSE
+	var/datum/weakref/dragged_victim
+	var/dragged_victim_layer
+	var/dragged_victim_invisibility
+	var/dragged_victim_anchored
+	var/datum/weakref/feast_client
+	var/feast_client_color
+	var/feast_timer
 
 
 /mob/living/simple_animal/hostile/floor_cluwne/Initialize(mapload)
@@ -60,6 +70,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 		Acquire_Victim()
 		if(QDELETED(src))
 			return INITIALIZE_HINT_QDEL
+	expose_on_uncovered_floor(loc)
 	poi = new(src)
 	notify_ghosts("Появился подплиточный клоун!!", source = src, action = NOTIFY_ATTACK, flashwindow = FALSE)
 
@@ -70,6 +81,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	return //we use a different hud
 
 /mob/living/simple_animal/hostile/floor_cluwne/Destroy()
+	release_dragged_victim()
 	QDEL_NULL(poi)
 	QDEL_NULL(cluwnehole)
 	current_victim = null
@@ -85,6 +97,19 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	return TRUE
 
 
+/mob/living/simple_animal/hostile/floor_cluwne/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	. = ..()
+	if(!exposed && loc != OldLoc)
+		expose_on_uncovered_floor(loc)
+
+/mob/living/simple_animal/hostile/floor_cluwne/proc/expose_on_uncovered_floor(turf/floor_turf)
+	if(exposed || !current_victim || QDELETED(src) || !isopenturf(floor_turf) || (floor_turf.turf_flags & TURF_INTACT))
+		return
+	exposed = TRUE
+	if(!dontkill)
+		stage = STAGE_ATTACK
+	Appear()
+
 /mob/living/simple_animal/hostile/floor_cluwne/Life()
 	do_jitter_animation(1000)
 	pixel_y = 8
@@ -97,8 +122,10 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 
 	if(!current_victim)
 		Acquire_Victim()
+		if(QDELETED(src))
+			return
 
-	if(stage && !manifested)
+	if(stage && !manifested && !eating)
 		INVOKE_ASYNC(src, PROC_REF(On_Stage))
 
 	if(stage == STAGE_ATTACK)
@@ -113,12 +140,14 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 		if(current_victim.stat == DEAD || current_victim.dna.check_mutation(CLUWNEMUT) || is_type_in_typecache(A, invalid_area_typecache) || !is_station_level(current_victim.z))
 			if(!Found_You())
 				Acquire_Victim()
+				if(QDELETED(src))
+					return
 
-	if(get_dist(src, current_victim) > 9 && !manifested &&  !is_type_in_typecache(A, invalid_area_typecache))//if cluwne gets stuck he just teleports
+	if(!exposed && get_dist(src, current_victim) > 9 && !manifested && !is_type_in_typecache(A, invalid_area_typecache))
 		do_teleport(src, T)
 
 	interest++
-	if(interest >= switch_stage * 4 && !dontkill)
+	if((exposed || interest >= switch_stage * 4) && !dontkill)
 		stage = STAGE_ATTACK
 
 	else if(interest >= switch_stage * 2)
@@ -169,7 +198,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 		if(H.stat != DEAD && H.has_dna() && !H.dna.check_mutation(CLUWNEMUT) && !is_type_in_typecache(A, invalid_area_typecache) && is_station_level(H.z))
 			current_victim = H
 			interest = 0
-			stage = STAGE_HAUNT
+			stage = exposed && !dontkill ? STAGE_ATTACK : STAGE_HAUNT
 			return target = current_victim
 		else
 			message_admins("Floor cluwne's target: [specific] has failed the check and the floor cluwne will be deleted.")
@@ -179,31 +208,36 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	if(length(GLOB.player_list))
 		for(var/I in 1 to 10)
 			H = pick(GLOB.player_list)//so the check is fair
-			A = get_area(H.loc)
+			A = get_area(H)
 			if(H && ishuman(H) && H.stat != DEAD && H != current_victim && H.has_dna() && !H.dna.check_mutation(CLUWNEMUT) && !is_type_in_typecache(A, invalid_area_typecache) && is_station_level(H.z))
 				current_victim = H
 				interest = 0
-				stage = STAGE_HAUNT
+				stage = exposed && !dontkill ? STAGE_ATTACK : STAGE_HAUNT
 				return target = current_victim
 
 	message_admins("Floor Cluwne was deleted due to a lack of valid targets, if this was a manually targeted instance please re-evaluate your choice.")
 	qdel(src)
 
-/mob/living/simple_animal/hostile/floor_cluwne/proc/Manifest()//handles disappearing and appearance anim
+/mob/living/simple_animal/hostile/floor_cluwne/proc/Manifest()
 	if(manifested)
 		mobility_flags &= ~MOBILITY_MOVE
 		update_mobility()
-		cluwnehole = new(src.loc)
-		addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile/floor_cluwne, Appear)), MANIFEST_DELAY)
+		if(!exposed)
+			cluwnehole = new(src.loc)
+			addtimer(CALLBACK(src, PROC_REF(Appear)), MANIFEST_DELAY, TIMER_DELETE_ME)
 	else
-		layer = GAME_PLANE
-		invisibility = INVISIBILITY_OBSERVER
-		density = FALSE
 		mobility_flags |= MOBILITY_MOVE
 		update_mobility()
-		if(cluwnehole)
-			qdel(cluwnehole)
+		QDEL_NULL(cluwnehole)
+		if(!exposed)
+			layer = GAME_PLANE
+			invisibility = INVISIBILITY_OBSERVER
+			density = FALSE
 
+
+/mob/living/simple_animal/hostile/floor_cluwne/proc/end_brief_appearance()
+	if(!manifested && !exposed)
+		Manifest()
 
 /mob/living/simple_animal/hostile/floor_cluwne/proc/Appear()//handled in a seperate proc so floor cluwne doesn't appear before the animation finishes
 	layer = LYING_MOB_LAYER
@@ -217,9 +251,30 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	if(colour && H)
 		H.client.color = colour
 
+/mob/living/simple_animal/hostile/floor_cluwne/proc/throw_items_at_victim(mob/living/carbon/human/victim, multiple = FALSE)
+	var/turf/cluwne_turf = loc
+	if(!istype(cluwne_turf) || cluwne_turf.opacity || !isturf(victim.loc) || victim.z != z || get_dist(src, victim) > vision_range)
+		return FALSE
+
+	var/list/visible_atoms = view(vision_range, cluwne_turf)
+	if(!(victim in visible_atoms))
+		return FALSE
+
+	// Предмет должен быть виден и клоуну, и жертве, в пределах дальности броска.
+	. = FALSE
+	for(var/obj/item/item in oview(CLUWNE_THROW_RANGE, victim))
+		if(item.anchored || item.throwing || !isturf(item.loc) || !(item in visible_atoms))
+			continue
+		if(item.throw_at(victim, CLUWNE_THROW_RANGE, 3))
+			. = TRUE
+			if(!multiple)
+				break
+
 
 /mob/living/simple_animal/hostile/floor_cluwne/proc/On_Stage()
 	var/mob/living/carbon/human/H = current_victim
+	if(manifested || eating || QDELETED(H))
+		return
 	switch(stage)
 
 		if(STAGE_HAUNT)
@@ -233,11 +288,8 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 			if(prob(5))
 				H.playsound_local(src,'sound/misc/bikehorn_creepy.ogg', 5)
 
-			if(prob(3))
-				var/obj/item/I = locate() in orange(H, 8)
-				if(I && !I.anchored)
-					I.throw_at(H, 4, 3)
-					to_chat(H, "<span class='warning'>What threw that?</span>")
+			if(prob(3) && throw_items_at_victim(H))
+				to_chat(H, span_warning("Кто это бросил?"))
 
 		if(STAGE_SPOOK)
 
@@ -256,17 +308,13 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				H.playsound_local(src,'sound/misc/bikehorn_creepy.ogg', 10)
 				to_chat(H, "<i>knoh</i>")
 
-			if(prob(5))
-				var/obj/item/I = locate() in orange(H, 8)
-				if(I && !I.anchored)
-					I.throw_at(H, 4, 3)
-					to_chat(H, "<span class='warning'>What threw that?</span>")
+			if(prob(5) && throw_items_at_victim(H))
+				to_chat(H, span_warning("Кто это бросил?"))
 
 			if(prob(2))
 				to_chat(H, "<i>yalp ot tnaw I</i>")
 				Appear()
-				manifested = FALSE
-				addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile/floor_cluwne, Manifest)), 1)
+				addtimer(CALLBACK(src, PROC_REF(end_brief_appearance)), 1, TIMER_DELETE_ME)
 
 		if(STAGE_TORMENT)
 
@@ -287,11 +335,8 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 			if(prob(5))
 				playsound(src,'sound/misc/bikehorn_creepy.ogg', 30, 1)
 
-			if(prob(4))
-				for(var/obj/item/I in orange(8, H))
-					if(!I.anchored)
-						I.throw_at(H, 4, 3)
-				to_chat(H, "<span class='warning'>What the hell?!</span>")
+			if(prob(4) && throw_items_at_victim(H, multiple = TRUE))
+				to_chat(H, span_warning("Какого чёрта?!"))
 
 			if(prob(2))
 				to_chat(H, "<span class='warning'>Something feels very wrong...</span>")
@@ -318,8 +363,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				H.reagents.add_reagent(/datum/reagent/consumable/laughter, 5)
 				H.reagents.add_reagent(/datum/reagent/mercury, 3)
 				Appear()
-				manifested = FALSE
-				addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile/floor_cluwne, Manifest)), 2)
+				addtimer(CALLBACK(src, PROC_REF(end_brief_appearance)), 2, TIMER_DELETE_ME)
 				for(var/obj/machinery/light/L in range(8, H))
 					L.flicker()
 
@@ -328,8 +372,11 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 			if(dontkill)
 				stage = STAGE_TORMENT
 				return
-			if(!eating)
-				Found_You()
+			// Вскрытого клоуна можно перехватить: к жертве он добирается пешком.
+			if(exposed && (H.z != z || get_dist(src, H) > vision_range || !(get_turf(H) in view(vision_range, src))))
+				return
+			Found_You()
+			if(!exposed)
 				for(var/I in getline(src,H))
 					var/turf/T = I
 					if(T.density)
@@ -337,72 +384,113 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 					for(var/obj/structure/O in T)
 						if(O.density || istype(O, /obj/machinery/door/airlock))
 							forceMove(H.loc)
-				to_chat(H, "<span class='userdanger'>You feel the floor closing in on your feet!</span>")
-				H.Paralyze(300)
-				INVOKE_ASYNC(H, TYPE_PROC_REF(/mob, emote), "realagony")
-				H.adjustBruteLoss(60)
-				manifested = TRUE
-				Manifest()
-				if(!eating)
-					addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile/floor_cluwne, Grab), H), 50, TIMER_OVERRIDE|TIMER_UNIQUE)
-					for(var/turf/open/O in RANGE_TURFS(6, src))
-						O.MakeSlippery(TURF_WET_LUBE, 20)
-						playsound(src, 'sound/effects/meteorimpact.ogg', 30, 1)
-				eating = TRUE
+			eating = TRUE
+			to_chat(H, span_userdanger("Вы чувствуете, как пол смыкается вокруг ваших ног!"))
+			H.Paralyze(300)
+			INVOKE_ASYNC(H, TYPE_PROC_REF(/mob, emote), "realagony")
+			H.adjustBruteLoss(60)
+			manifested = TRUE
+			Manifest()
+			addtimer(CALLBACK(src, PROC_REF(Grab), H), 50, TIMER_DELETE_ME)
+			for(var/turf/open/O in RANGE_TURFS(6, src))
+				O.MakeSlippery(TURF_WET_LUBE, 20)
+			playsound(src, 'sound/effects/meteorimpact.ogg', 30, 1)
 
 
 /mob/living/simple_animal/hostile/floor_cluwne/proc/Grab(mob/living/carbon/human/H)
-	if (H != current_victim)
-		message_admins("Cluwne tried to grab someone who's not the target. Returning to life stage.")
-		return
-	to_chat(H, "<span class='userdanger'>You feel a cold, gloved hand clamp down on your ankle!</span>")
-	for(var/I in 1 to get_dist(src, H))
-		if(do_after(src, 5, target = H))
+	if(!QDELETED(H) && H == current_victim && H.z == z)
+		to_chat(H, span_userdanger("Холодная рука в перчатке хватает вас за лодыжку!"))
+		for(var/I in 1 to get_dist(src, H))
+			if(!do_after(src, 5, target = H) || H != current_victim)
+				break
 			step_towards(H, src)
 			playsound(H, pick('sound/effects/bodyscrape-01.ogg', 'sound/effects/bodyscrape-02.ogg'), 20, 1, -4)
 			if(prob(40))
 				H.emote("realagony")
 			else if(prob(25))
-				H.say(pick("HELP ME!!","IT'S GOT ME!!","DON'T LET IT TAKE ME!!",";SOMETHING'S KILLING ME!!","HOLY FUCK!!"))
+				H.say(pick("ПОМОГИТЕ!!", "ОНО МЕНЯ СХВАТИЛО!!", "НЕ ДАЙТЕ ЕМУ МЕНЯ УТАЩИТЬ!!", ";МЕНЯ УБИВАЮТ!!", "ЧЁРТ ВОЗЬМИ!!"))
 				playsound(src, pick('sound/voice/cluwnelaugh1.ogg', 'sound/voice/cluwnelaugh2.ogg', 'sound/voice/cluwnelaugh3.ogg'), 50, 1)
 
-	if(get_dist(src,H) <= 1)
-		visible_message("<span class='danger'>[src] begins dragging [H] under the floor!</span>")
-		if(do_after(src, 50, target = H) && eating)
-			H.become_blind()
-			H.layer = GAME_PLANE
-			H.invisibility = INVISIBILITY_OBSERVER
-			H.density = FALSE
-			H.anchored = TRUE
-			addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile/floor_cluwne, Kill), H), 100, TIMER_OVERRIDE|TIMER_UNIQUE)
-			visible_message("<span class='danger'>[src] pulls [H] under!</span>")
-			to_chat(H, "<span class='userdanger'>[src] drags you underneath the floor!</span>")
-		else
-			eating = FALSE
-	else
-		eating = FALSE
+		if(!QDELETED(src) && !QDELETED(H) && H == current_victim && H.z == z && get_dist(src, H) <= 1)
+			visible_message(span_danger("[src] пытается утащить [H] под пол!"))
+			if(do_after(src, 50, target = H) && eating && H == current_victim)
+				drag_victim_under_floor(H)
+
+	if(QDELETED(src))
+		return
+	eating = !!dragged_victim
 	manifested = FALSE
 	Manifest()
 
-
-/mob/living/simple_animal/hostile/floor_cluwne/proc/Kill(mob/living/carbon/human/H)
-	if (H != current_victim)
-		message_admins("Cluwne tried to kill someone who's not the target. Returning to life stage.")
-		H.invisibility = initial(H.invisibility)
+/mob/living/simple_animal/hostile/floor_cluwne/proc/drag_victim_under_floor(mob/living/carbon/human/victim)
+	if(victim.invisibility >= INVISIBILITY_OBSERVER)
 		return
-	if(!istype(H) || !H.client)
-		H.invisibility = initial(H.invisibility)
+	dragged_victim = WEAKREF(victim)
+	dragged_victim_layer = victim.layer
+	dragged_victim_invisibility = victim.invisibility
+	dragged_victim_anchored = victim.anchored
+	RegisterSignal(victim, COMSIG_MOB_LOGOUT, PROC_REF(on_dragged_victim_logout))
+
+	victim.become_blind(REF(src))
+	ADD_TRAIT(victim, TRAIT_LIVING_NO_DENSITY, REF(src))
+	victim.layer = GAME_PLANE
+	victim.invisibility = INVISIBILITY_OBSERVER
+	victim.anchored = TRUE
+	feast_timer = addtimer(CALLBACK(src, PROC_REF(Kill)), 100, TIMER_STOPPABLE | TIMER_DELETE_ME)
+	visible_message(span_danger("[src] утаскивает [victim] под пол!"))
+	to_chat(victim, span_userdanger("[src] утаскивает вас под пол!"))
+
+/mob/living/simple_animal/hostile/floor_cluwne/proc/on_dragged_victim_logout(datum/source)
+	SIGNAL_HANDLER
+	release_dragged_victim()
+	if(current_victim == source)
+		current_victim = null
+		target = null
+
+/mob/living/simple_animal/hostile/floor_cluwne/proc/release_dragged_victim()
+	deltimer(feast_timer)
+	feast_timer = null
+	var/mob/living/carbon/human/victim = dragged_victim?.resolve()
+	dragged_victim = null
+	eating = FALSE
+	if(victim)
+		UnregisterSignal(victim, COMSIG_MOB_LOGOUT)
+		victim.cure_blind(REF(src))
+		REMOVE_TRAIT(victim, TRAIT_LIVING_NO_DENSITY, REF(src))
+		victim.layer = dragged_victim_layer
+		victim.invisibility = dragged_victim_invisibility
+		victim.anchored = dragged_victim_anchored
+
+	var/client/affected_client = feast_client?.resolve()
+	if(affected_client)
+		animate(affected_client, color = feast_client_color, time = 20)
+	feast_client = null
+	feast_client_color = null
+
+/mob/living/simple_animal/hostile/floor_cluwne/proc/Kill()
+	feast_timer = null
+	var/datum/weakref/victim_ref = dragged_victim
+	var/mob/living/carbon/human/H = victim_ref?.resolve()
+	if(!H || H != current_victim)
+		release_dragged_victim()
+		return
+	if(!H.client)
+		release_dragged_victim()
 		Acquire_Victim()
 		return
 	playsound(H, 'sound/effects/cluwne_feast.ogg', 100, 0, -4)
-	var/old_color = H.client.color
+	feast_client = WEAKREF(H.client)
+	feast_client_color = H.client.color
 	var/red_splash = list(1,0,0,0.8,0.2,0, 0.8,0,0.2,0.1,0,0)
 	var/pure_red = list(0,0,0,0,0,0,0,0,0,1,0,0)
 	H.client.color = pure_red
 	animate(H.client,color = red_splash, time = 10, easing = SINE_EASING|EASE_OUT)
 	for(var/turf/T in orange(H, 4))
 		H.add_splatter_floor(T)
-	if(do_after(src, 50, target = H))
+	var/finished = do_after(src, 50, target = H)
+	if(QDELETED(src) || dragged_victim != victim_ref)
+		return
+	if(finished && H == current_victim)
 		H.unequip_everything()//more runtime prevention
 		if(prob(50))
 			H.death()
@@ -412,12 +500,6 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 			H.adjustOrganLoss(ORGAN_SLOT_BRAIN, 100, 100)
 			H.blur_eyes(10)
 
-	H.cure_blind()
-	H.layer = initial(H.layer)
-	H.invisibility = initial(H.invisibility)
-	H.density = initial(H.density)
-	H.anchored = initial(H.anchored)
-	animate(H.client,color = old_color, time = 20)
 	qdel(src)
 
 //manifestation animation
@@ -452,3 +534,4 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 #undef STAGE_TORMENT
 #undef STAGE_ATTACK
 #undef MANIFEST_DELAY
+#undef CLUWNE_THROW_RANGE

@@ -96,7 +96,7 @@
 			H.dropItemToGround(src)
 			H.cluwneify()
 			qdel(src)
-		else if(is_very_cursed && can_cluwne)
+		else if(is_very_cursed && can_cluwne && GLOB.round_type != ROUNDTYPE_EXTENDED && GLOB.round_type != ROUNDTYPE_DYNAMIC_LIGHT)
 			var/turf/T = get_turf(src)
 			var/mob/living/simple_animal/hostile/floor_cluwne/S = new(T)
 			S.Acquire_Victim(user)
