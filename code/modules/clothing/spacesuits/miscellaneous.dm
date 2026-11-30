@@ -538,7 +538,7 @@ Contains:
 	desc = "Spaceworthy and it looks like a space carp's head, smells like one too."
 	icon_state = "carp_helm"
 	item_state = "syndicate"
-	armor_type = /datum/armor/carp_and_syndicate_elite // same as elite InteQ / syndi elite
+	armor_type = /datum/armor/hardsuit_syndi
 	brightness_on = 0 //luminosity when on
 	actions_types = list()
 	heat_protection = HEAD
@@ -575,7 +575,7 @@ Contains:
 	item_state = "space_suit_syndicate"
 	tail_state = "carp"
 	slowdown = 0	//Space carp magic, never stop believing
-	armor_type = /datum/armor/carp_and_syndicate_elite // same as elite InteQ / syndi elite
+	armor_type = /datum/armor/hardsuit_syndi
 	brc_mitigation_bonus = 20  // BLUEMOON ADD
 	allowed = list(/obj/item/tank/internals, /obj/item/gun/ballistic/automatic/speargun)	//I'm giving you a hint here
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/carp

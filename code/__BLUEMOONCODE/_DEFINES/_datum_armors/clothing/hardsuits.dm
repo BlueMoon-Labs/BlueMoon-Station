@@ -24,8 +24,8 @@
 
 /datum/armor/mining_suit
 	melee = 50
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 25
 	bio = 100
@@ -37,8 +37,8 @@
 
 /datum/armor/praetor
 	melee = 70
-	bullet = 60
-	laser = 30
+	bullet = 50
+	laser = 20
 	energy = 50
 	bomb = 75
 	bio = 100
@@ -50,8 +50,8 @@
 
 /datum/armor/paranormal_damaged
 	melee = 70
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 50
 	bio = 100
@@ -63,8 +63,8 @@
 
 /datum/armor/clown
 	melee = 30
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 25
 	bio = 100
@@ -76,8 +76,8 @@
 
 /datum/armor/engine // ИНЖЕНЕР
 	melee = 30
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 25
 	bio = 100
@@ -92,7 +92,7 @@
 	bullet = 30
 	laser = 45
 	energy = 50
-	bomb = 50
+	bomb = 75
 	bio = 100
 	rad = 100
 	fire = 100
@@ -102,8 +102,8 @@
 
 /datum/armor/hardsuit_atmos  // АТМОСФЕРНЫЙ ИНЖЕНЕР
 	melee = 30
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 25
 	bio = 100
@@ -118,7 +118,7 @@
 	bullet = 30
 	laser = 30
 	energy = 25
-	bomb = 75
+	bomb = 5
 	bio = 100
 	rad = 100
 	fire = 100
@@ -131,7 +131,7 @@
 	bullet = 45
 	laser = 45
 	energy = 50
-	bomb = 100
+	bomb = 75
 	bio = 100
 	rad = 100
 	fire = 100
@@ -141,8 +141,8 @@
 
 /datum/armor/hardsuit_medical
 	melee = 30
-	bullet = 30
-	laser = 30
+	bullet = 20
+	laser = 20
 	energy = 25
 	bomb = 10
 	bio = 100
@@ -150,12 +150,12 @@
 	fire = 60
 	acid = 75
 	magic = 0
-	wound = 15
+	wound = 25
 
 /datum/armor/hardsuit_rd // ГЛАВНЫЙ УЧЁНЫЙ
 	melee = 30
 	bullet = 30
-	laser = 30
+	laser = 45
 	energy = 50
 	bomb = 100
 	bio = 100
@@ -163,7 +163,7 @@
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 15
+	wound = 50
 
 /datum/armor/hev_suit // УЧЁНЫЕ
 	melee = 30
@@ -176,14 +176,14 @@
 	fire = 75
 	acid = 100
 	magic = 0
-	wound = 50
+	wound = 25
 
 // STATION COMBAT //
 
 /datum/armor/hardsuit_security
 	melee = 40
-	bullet = 45
-	laser = 55
+	bullet = 40
+	laser = 60
 	energy = 25
 	bomb = 50
 	bio = 100
@@ -195,8 +195,8 @@
 
 /datum/armor/hardsuit_ert_and_hos
 	melee = 50
-	bullet = 55
-	laser = 65
+	bullet = 50
+	laser = 70
 	energy = 50
 	bomb = 75
 	bio = 100
@@ -208,36 +208,36 @@
 
 /datum/armor/hardsuit_blueshield_and_captain
 	melee = 50
-	bullet = 65
-	laser = 65
+	bullet = 50
+	laser = 70
 	energy = 75
-	bomb = 50
+	bomb = 75
 	bio = 100
-	rad = 50
+	rad = 75
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 50
+	wound = 75
 
 // ANTAGS //
 
 /datum/armor/hardsuit_syndi
-	melee = 30
-	bullet = 75
-	laser = 45
+	melee = 50
+	bullet = 70
+	laser = 40
 	energy = 50
 	bomb = 50
 	bio = 100
-	rad = 50
-	fire = 50
+	rad = 75
+	fire = 75
 	acid = 100
 	magic = 0
-	wound = 25
+	wound = 50
 
 /datum/armor/carp_and_syndicate_elite
 	melee = 60
-	bullet = 85
-	laser = 55
+	bullet = 80
+	laser = 50
 	energy = 75
 	bomb = 75
 	bio = 100
@@ -258,7 +258,7 @@
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 75
+	wound = 50
 
 /datum/armor/cybersun
 	melee = 50
@@ -271,7 +271,7 @@
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 75
+	wound = 50
 
 /datum/armor/wizard
 	melee = 40
