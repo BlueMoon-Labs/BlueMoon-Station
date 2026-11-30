@@ -171,6 +171,10 @@
 				/obj/item/ammo_box/magazine/mp5/mp10_drum = 3,
 				/obj/item/ammo_box/magazine/mp7 = 5,
 				/obj/item/ammo_box/magazine/p90 = 5,
+				/obj/item/gun/ballistic/automatic/smartgun = 4,
+				/obj/item/ammo_box/magazine/smartgun = 3,
+				/obj/item/ammo_casing/caseless/smartgun = 2,
+				/obj/item/gun/energy/laser/chameleon/practice = 3,
 			)
 		),
 		list(
@@ -242,16 +246,6 @@
 				/obj/item/storage/belt/sabre/karakurt = 2,
 				/obj/item/melee/powerfist = 2,
 				/obj/item/clothing/gloves/fingerless/pugilist/mauler = 2,
-			)
-		),
-		list(
-			"name" = "Ghost Cafe",
-			"icon" = "ghost",
-			"products" = list(
-				/obj/item/gun/ballistic/automatic/smartgun = 4,
-				/obj/item/ammo_box/magazine/smartgun = 3,
-				/obj/item/ammo_casing/caseless/smartgun = 2,
-				/obj/item/gun/energy/laser/chameleon/practice = 3,
 			)
 		),
 		list(
