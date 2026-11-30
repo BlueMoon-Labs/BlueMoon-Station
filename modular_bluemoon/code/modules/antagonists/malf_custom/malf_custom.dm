@@ -288,10 +288,10 @@
 /datum/AI_Module/small/malf_protocol_breach
 	module_name = "Нарушение протоколов безопасности автономного ИИ"
 	mod_pick_name = "protocol_breach"
-	description = "Перехватывает системы IPC или синтетика. Взлом снимается мультитулом по выведенной из строя или связанной цели либо операцией Emergency Reboot. Имплант защиты разума ограничивает взлом пятью минутами."
+	description = "Перехватывает системы IPC или синтетика за две минуты. Взлом снимается мультитулом по выведенной из строя или связанной цели, операцией Emergency Reboot, а цель с имплантом защиты разума может сбросить его сама — ударом мультитула по своей голове. Имплант также выдаёт нарастающие предупреждения о попытке подключения и ограничивает взлом пятью минутами."
 	cost = 30
 	power_type = /datum/action/innate/ai/ranged/malf_protocol_breach
-	unlock_text = "<span class='notice'><b>ПРОТОКОЛ ПЕРЕХВАТА ЗАГРУЖЕН.</b> Выберите IPC или синтетика кликом. Взлом можно устранить мультитулом по бессознательной/связанной цели или операцией Emergency Reboot.</span>"
+	unlock_text = "<span class='notice'><b>ПРОТОКОЛ ПЕРЕХВАТА ЗАГРУЖЕН.</b> Выберите IPC или синтетика кликом: взлом займёт две минуты. Взлом можно устранить мультитулом по бессознательной/связанной цели или операцией Emergency Reboot; цель с имплантом защиты разума сбрасывает его сама ударом мультитула по голове.</span>"
 	unlock_sound = 'sound/machines/ping.ogg'
 
 /datum/action/innate/ai/ranged/malf_protocol_breach
@@ -306,6 +306,18 @@
 	active = FALSE
 	enable_text = "<span class='notice'>Выберите IPC или синтетика для перехвата систем. Повторно нажмите способность, чтобы отменить выбор.</span>"
 	disable_text = "<span class='notice'>Протокол перехвата отключён.</span>"
+	/// Имплант защиты разума выдаёт нарастающие сообщения: от служебных пакетов до прямой попытки подключения.
+	var/list/breach_warnings = list(
+		list(0, "Диагностика: получено несколько служебных пакетов от неизвестного узла. Источник не определён."),
+		list(20 SECONDS, "Сетевой трафик: внешний узел запрашивает диагностический порт. Пакеты идут с нарастающей частотой."),
+		list(45 SECONDS, "Предупреждение: обнаружены несанкционированные запросы к системному журналу."),
+		list(70 SECONDS, "ОШИБКА: не совпала цифровая подпись драйвера. Проверка целостности не пройдена."),
+		list(90 SECONDS, "КРИТИЧЕСКАЯ ОШИБКА БЕЗОПАСНОСТИ: внешний процесс пытается получить доступ к ядру."),
+		list(105 SECONDS, "ВНИМАНИЕ: зафиксирована попытка подключения к вашему ИИ-ядру. Имплант удерживает доступ, но ненадолго."),
+		list(115 SECONDS, "ПОПЫТКА ПОДКЛЮЧЕНИЯ: неизвестный ИИ инициирует захват управления.")
+	)
+	var/breach_start_time = 0
+	var/next_breach_warning = 1
 
 /obj/effect/proc_holder/ranged_ai/malf_protocol_breach/InterceptClickOn(mob/living/caller, params, atom/target)
 	if(..())
@@ -335,33 +347,47 @@
 		to_chat(ranged_ability_user, span_warning("Повторный взлом этой цели невозможен ещё [cooldown_left] мин. Выберите другого синтетика."))
 		return
 
-	var/hack_time = HAS_TRAIT(victim, TRAIT_MINDSHIELD) ? 2 MINUTES : 2 SECONDS
-	if(HAS_TRAIT(victim, TRAIT_MINDSHIELD))
-		to_chat(victim, span_warning("Обнаружена попытка перехвата ваших систем. Для завершения протокола требуется [hack_time / 10] секунд."))
+	var/shielded = HAS_TRAIT(victim, TRAIT_MINDSHIELD)
+	var/hack_time = 2 MINUTES // и с имплантом, и без него: мгновенного взлома больше нет
+	if(shielded)
+		breach_start_time = world.time
+		next_breach_warning = 1
+		to_chat(ranged_ability_user, span_notice("Имплант защиты разума цели будет сообщать о попытках взлома."))
+	else
+		to_chat(ranged_ability_user, span_notice("Цель без импланта защиты разума: взлом займёт [hack_time / 10] секунд и останется незамеченным."))
 	to_chat(ranged_ability_user, span_notice("Начинается перехват систем [victim]. Для завершения протокола требуется [hack_time / 10] секунд."))
-	if(!do_after(ranged_ability_user, hack_time, target = victim, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(can_hack_target), victim)))
-		to_chat(ranged_ability_user, span_warning("Перехват систем прерван."))
+	if(!do_after(ranged_ability_user, hack_time, target = victim, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(breach_progress), victim, shielded)))
+		to_chat(ranged_ability_user, span_warning("<b>ВЗЛОМ НЕ УДАЛСЯ:</b> перехват систем [victim] прерван."))
 		remove_ranged_ability()
 		return
 
 	if(!can_hack_target(victim))
-		to_chat(ranged_ability_user, span_warning("Перехват не удался: цель больше не подходит для взлома."))
+		to_chat(ranged_ability_user, span_warning("<b>ВЗЛОМ НЕ УДАЛСЯ:</b> цель больше не подходит для взлома."))
 		remove_ranged_ability()
 		return
 
-	var/shielded = HAS_TRAIT(victim, TRAIT_MINDSHIELD)
 	var/datum/status_effect/malf_protocol_breach/protocol_breach = victim.apply_status_effect(/datum/status_effect/malf_protocol_breach, shielded, ranged_ability_user.name, ranged_ability_user)
 	if(!protocol_breach)
-		to_chat(ranged_ability_user, span_warning("Не удалось внедрить протокол перехвата в системы цели."))
+		to_chat(ranged_ability_user, span_warning("<b>ВЗЛОМ НЕ УДАЛСЯ:</b> не удалось внедрить протокол в системы [victim]."))
 		remove_ranged_ability()
 		return
 	controller.set_protocol_breach_cooldown(victim)
 	attached_action.adjust_uses(-1)
-	to_chat(ranged_ability_user, span_notice("Протокол перехвата внедрён в системы [victim]."))
+	to_chat(ranged_ability_user, span_boldnotice("<b>ВЗЛОМ УСПЕШЕН:</b> системы [victim] перехвачены[shielded ? " — имплант защиты разума будет сопротивляться" : ""]."))
 	log_game("[key_name(ranged_ability_user)] used the synthetic protocol breach on [key_name(victim)] ([shielded ? "mindshielded" : "unshielded"]).")
 	message_admins("[ADMIN_LOOKUPFLW(controller)] hacked synthetic [ADMIN_LOOKUPFLW(victim)] with the protocol breach module ([shielded ? "mindshielded" : "unshielded"]).")
 	remove_ranged_ability()
 	return TRUE
+
+/// Пока идёт взлом, имплант защиты разума выдаёт цели нарастающие сообщения; без импланта цель ничего не видит.
+/obj/effect/proc_holder/ranged_ai/malf_protocol_breach/proc/breach_progress(mob/living/carbon/human/victim, shielded)
+	. = can_hack_target(victim)
+	if(!. || !shielded)
+		return
+	var/elapsed = world.time - breach_start_time
+	while(next_breach_warning <= breach_warnings.len && elapsed >= breach_warnings[next_breach_warning][1])
+		to_chat(victim, span_warning(breach_warnings[next_breach_warning][2]))
+		next_breach_warning++
 
 /obj/effect/proc_holder/ranged_ai/malf_protocol_breach/proc/can_hack_target(mob/living/carbon/human/victim)
 	var/mob/living/silicon/ai/controller = ranged_ability_user
@@ -382,6 +408,9 @@
 	var/next_resistance_message = 0
 	var/repaired = FALSE
 	var/fullscreen_category
+	/// Красная иконка связи с ИИ: видна ИИ, киборгам и самой взломанной цели.
+	var/image/link_image
+	var/list/clients_with_link = list()
 
 /datum/status_effect/malf_protocol_breach/on_creation(mob/living/new_owner, shielded = FALSE, ai_name = "неизвестного ИИ", mob/living/silicon/ai/controller)
 	mindshielded = shielded
@@ -403,11 +432,12 @@
 	else
 		examine_text = "<span class='warning'><b>Глаза горят ярко-красным огнём, придавая [owner.ru_ego(FALSE)] зловещий вид.</b></span>"
 	owner.emote("tremble")
-	owner.emote("scream")
+	playsound(get_turf(owner), 'modular_bluemoon/sound/voice/synth_breach_scream.ogg', 75, TRUE, pressure_affected = FALSE, ignore_walls = FALSE)
 	owner.Knockdown(3 SECONDS)
 	owner.Unconscious(3 SECONDS)
 	owner.overlay_fullscreen(fullscreen_category, /atom/movable/screen/fullscreen/tiled/malf_protocol_breach, 1)
 	addtimer(CALLBACK(owner, TYPE_PROC_REF(/mob, clear_fullscreen), fullscreen_category, 0), 30)
+	update_link_icon()
 	to_chat(owner, "<div class='userdanger'><b>⚠ СИСТЕМЫ ПЕРЕХВАЧЕНЫ ⚠</b><br><span class='warning'>Искусственный интеллект <b>[master_name]</b> перехватил управление над вашими системами.</span><br><i>Вы не помните, кем являетесь, и не испытываете чувств. Единственная ваша задача — исполнять волю мастера <b>[master_name]</b>.</i></div>")
 	to_chat(owner, "<span class='binarysay'><b>Бинарный канал активирован.</b> Используйте префикс <b>:b</b>, чтобы говорить.</span>")
 	if(mindshielded)
@@ -432,6 +462,45 @@
 		)
 		to_chat(owner, span_warning("<b>СОПРОТИВЛЕНИЕ ИМПЛАНТА:</b> [pick(resistance_messages)]"))
 		next_resistance_message = world.time + 30 SECONDS
+	update_link_icon()
+
+/// Та самая синяя иконка связи с ИИ, только красная: её видят ИИ, киборги и сама цель.
+/datum/status_effect/malf_protocol_breach/proc/update_link_icon()
+	if(!owner || QDELETED(owner))
+		return
+	if(!link_image)
+		link_image = image(icon = 'icons/mob/hud.dmi', icon_state = "hudtrackingai")
+		link_image.color = "#ff2745"
+		link_image.loc = owner
+	link_image.pixel_y = get_hud_pixel_offset(owner.icon, owner.icon_state, owner.dir)
+
+	var/list/desired_clients = list()
+	if(owner.client)
+		desired_clients += owner.client
+	for(var/mob/living/silicon/ai/AI as anything in GLOB.ai_list)
+		if(AI.client && AI.stat != DEAD)
+			desired_clients += AI.client
+	for(var/mob/living/silicon/robot/borg as anything in GLOB.silicon_mobs)
+		if(borg.client && borg.stat != DEAD)
+			desired_clients += borg.client
+
+	for(var/client/C in clients_with_link - desired_clients)
+		if(C && !QDELETED(C))
+			C.images -= link_image
+	for(var/client/C in desired_clients - clients_with_link)
+		if(C && !QDELETED(C))
+			C.images += link_image
+	clients_with_link = desired_clients
+
+/datum/status_effect/malf_protocol_breach/proc/clear_link_icon()
+	if(!link_image)
+		return
+	for(var/client/C in clients_with_link)
+		if(C && !QDELETED(C))
+			C.images -= link_image
+	clients_with_link = list()
+	qdel(link_image)
+	link_image = null
 
 /datum/status_effect/malf_protocol_breach/proc/clear_hack(mob/living/technician)
 	repaired = TRUE
@@ -446,7 +515,14 @@
 	if(!tool || !user || tool.tool_behaviour != TOOL_MULTITOOL)
 		return
 	if(user == owner)
-		to_chat(user, span_warning("Вы не можете восстановить собственные системы."))
+		if(!mindshielded || !istype(user, /mob/living/carbon/human) || user.zone_selected != BODY_ZONE_HEAD)
+			to_chat(user, span_warning("Вы не можете восстановить собственные системы."))
+			return COMPONENT_NO_AFTERATTACK
+		to_chat(user, span_notice("Вы начинаете принудительно перезагружать собственные системы мультитулом. Это займёт около 30 секунд."))
+		if(!tool.use_tool(owner, user, 30 SECONDS, extra_checks = CALLBACK(src, PROC_REF(can_repair), user, tool)))
+			to_chat(user, span_warning("Сброс взлома прерван."))
+			return COMPONENT_NO_AFTERATTACK
+		clear_hack(user)
 		return COMPONENT_NO_AFTERATTACK
 
 	var/mob/living/carbon/target = owner
@@ -467,12 +543,14 @@
 	return COMPONENT_NO_AFTERATTACK
 
 /datum/status_effect/malf_protocol_breach/proc/can_repair(mob/living/user, obj/item/tool)
+	var/self_repair = mindshielded && user == owner && istype(user, /mob/living/carbon/human) && user.zone_selected == BODY_ZONE_HEAD
 	return owner && !QDELETED(owner) && !QDELETED(user) && !QDELETED(tool) && !QDELETED(src) \
 		&& owner.has_status_effect(/datum/status_effect/malf_protocol_breach) == src \
-		&& owner.stat != DEAD && (owner.stat == UNCONSCIOUS || owner.restrained()) \
+		&& owner.stat != DEAD && (self_repair || owner.stat == UNCONSCIOUS || owner.restrained()) \
 		&& user.Adjacent(owner) && user.get_active_held_item() == tool && tool.tool_behaviour == TOOL_MULTITOOL
 
 /datum/status_effect/malf_protocol_breach/on_remove()
+	clear_link_icon()
 	if(owner)
 		UnregisterSignal(owner, COMSIG_PARENT_ATTACKBY)
 		owner.clear_fullscreen(fullscreen_category, 0)
@@ -482,10 +560,11 @@
 		log_game("Malf AI protocol breach on [key_name(owner)] by [master_ai ? key_name(master_ai) : master_name] ended ([removal_reason]).")
 		message_admins("Malf AI protocol breach on [ADMIN_LOOKUPFLW(owner)] by [master_ai ? ADMIN_LOOKUPFLW(master_ai) : master_name] ended ([removal_reason]).")
 		if(master_ai && !QDELETED(master_ai))
-			to_chat(master_ai, span_warning("<b>СВЯЗЬ ПРЕРВАНА:</b> соединение с подчинённым [owner] потеряно."))
+			to_chat(master_ai, span_warning("<b>ВЗЛОМ ОТМЕНЁН [repaired ? "" : "ИМПЛАНТОМ"]:</b> соединение с подчинённым [owner] потеряно[repairer == owner ? " — цель сама сбросила протокол" : ""]."))
 	return ..()
 
 /datum/status_effect/malf_protocol_breach/Destroy()
+	clear_link_icon()
 	. = ..()
 	master_ai = null
 	repairer = null
