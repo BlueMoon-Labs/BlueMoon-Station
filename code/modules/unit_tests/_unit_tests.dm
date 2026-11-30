@@ -77,6 +77,7 @@
 #include "action_button_positions.dm"
 #include "advanced_locator.dm"
 #include "ai_aim_prediction.dm"
+#include "ai_boss_cleanup.dm"
 #include "ai_boss_tables.dm"
 #include "ai_boss_tactics.dm"
 #include "ai_controller_gc.dm"

@@ -69,26 +69,6 @@ Difficulty: Hard
 		return
 	move_to_delay = clamp(round((health/maxHealth) * 10), 3, 10)
 
-/mob/living/simple_animal/hostile/megafauna/bubblegum/OpenFire()
-	anger_modifier = clamp(((maxHealth - health)/50),0,20)
-	if(charging)
-		return
-	ranged_cooldown = world.time + ranged_cooldown_time
-
-	blood_warp()
-
-	if(prob(25))
-		INVOKE_ASYNC(src, PROC_REF(blood_spray))
-
-	else if(prob(5+anger_modifier/2))
-		slaughterlings()
-	else
-		if(health > maxHealth/2 && !client)
-			INVOKE_ASYNC(src, PROC_REF(charge))
-		else
-			INVOKE_ASYNC(src, PROC_REF(triple_charge))
-
-
 /mob/living/simple_animal/hostile/megafauna/bubblegum/Initialize()
 	. = ..()
 	/*

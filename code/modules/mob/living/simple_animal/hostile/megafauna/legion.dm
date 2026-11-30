@@ -10,8 +10,8 @@ Spawn Skull. Most of the time it will use this attack. Spawns a single legion sk
 Spawn Sentinel. The legion will spawn up to three sentinels, depending on its size.
 CHARGE! The legion starts spinning and tries to melee the player. It will try to flick itself towards the player, dealing some damage if it hits.
 
-When Legion dies, it will split into three smaller skulls up to three times.
-If you kill all of the smaller ones it drops a staff of storms, which allows its wielder to call and disperse ash storms at will and functions as a powerful melee weapon.
+When Legion dies, it splits in two smaller skulls until they reach size 1.
+If you kill all of the smaller ones it drops a crate with a staff of storms, which allows its wielder to call and disperse ash storms at will and functions as a powerful melee weapon.
 
 Difficulty: Medium
 
@@ -65,45 +65,17 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	. = ..()
 	internal = new/obj/item/gps/internal/legion(src)
 
-/mob/living/simple_animal/hostile/megafauna/legion/GiveTarget(new_target)
-	. = ..()
-	if(target)
-		wander = TRUE
-
-/mob/living/simple_animal/hostile/megafauna/legion/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
-	if(GLOB.necropolis_gate)
-		GLOB.necropolis_gate.toggle_the_gate(null, TRUE) //very clever.
-	return ..()
-
-/mob/living/simple_animal/hostile/megafauna/legion/AttackingTarget()
-	. = ..()
-	if(. && ishuman(target))
-		var/mob/living/L = target
-		if(L.stat == UNCONSCIOUS)
-			var/mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion/A = new(loc)
-			A.infest(L)
-
+// Выбор атаки без игрока делает таблица boss-профиля (build_ai_attack_table), сюда приходит игрок.
 /mob/living/simple_animal/hostile/megafauna/legion/OpenFire(the_target)
 	if(charging)
 		return
 	ranged_cooldown = world.time + ranged_cooldown_time
-
-	if(client)
-		switch(chosen_attack)
-			if(1)
-				create_legion_skull()
-			if(2)
-				charge_target()
-			if(3)
-				create_legion_turrets()
-		return
-
-	switch(rand(4)) //Larger skulls use more attacks.
-		if(0 to 2)
+	switch(chosen_attack)
+		if(1)
 			create_legion_skull()
-		if(3)
+		if(2)
 			charge_target()
-		if(4)
+		if(3)
 			create_legion_turrets()
 
 //SKULLS
@@ -190,14 +162,13 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	set_varspeed(2)
 	charging = FALSE
 
-///Special snowflake death() here. Can only die if size is 1 or lower and HP is 0 or below.
+///Пока size > 1, легион делится надвое с 60% здоровья; умирает только size 1.
 /mob/living/simple_animal/hostile/megafauna/legion/death()
-	//Make sure we didn't get cheesed
 	if(health > 0)
 		return
-	if(Split())
+	if(size > 1)
+		split_in_twain()
 		return
-	//We check what loot we should drop.
 	var/last_legion = TRUE
 	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in GLOB.mob_living_list)
 		if(other != src)
@@ -206,51 +177,31 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	if(last_legion)
 		loot = list(/obj/structure/closet/crate/necropolis/legion/hard)
 		elimination = FALSE
-	else if(prob(20)) //20% chance for sick lootz.
-		loot = list(/obj/structure/closet/crate/necropolis/tendril/all)
-		if(!true_spawn)
-			loot = null
+	// Два броска подряд - распределение прежней пары death(), где второй перезаписывал первый.
+	else if(prob(20))
+		loot = true_spawn ? list(/obj/structure/closet/crate/necropolis/tendril/all) : null
+	else if(prob(20))
+		loot = list(/obj/structure/closet/crate/necropolis/tendril)
 	return ..()
 
-///Splits legion into smaller skulls.
-/mob/living/simple_animal/hostile/megafauna/legion/proc/Split()
-	size--
-	if(size < 1)
-		return FALSE
-	adjustHealth(-maxHealth) //We heal in preparation of the split
-	switch(size) //Yay, switches
-		if(3 to INFINITY)
-			icon = initial(icon)
-			pixel_x = initial(pixel_x)
-			pixel_y = initial(pixel_y)
-			maxHealth = initial(maxHealth)
-		if(2)
-			icon = 'icons/mob/lavaland/64x64megafauna.dmi'
-			pixel_x = -16
-			pixel_y = -8
-			maxHealth = 350
-		if(1)
-			icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
-			pixel_x = 0
-			pixel_y = 0
-			maxHealth = 200
-	adjustHealth(0) //Make the health HUD look correct.
-	visible_message("<span class='boldannounce'>This is getting out of hands. Now there are three of them!</span>")
-	for(var/i in 1 to 2) //Create three skulls in total
-		var/mob/living/simple_animal/hostile/megafauna/legion/L = new(loc)
-		L.setVarsAfterSplit(src)
-	return TRUE
-
-///Sets the variables for new legion skulls. Usually called after splitting.
-/mob/living/simple_animal/hostile/megafauna/legion/proc/setVarsAfterSplit(var/mob/living/simple_animal/hostile/megafauna/legion/L)
+/mob/living/simple_animal/hostile/megafauna/legion/proc/split_in_twain()
+	adjustHealth(-maxHealth)
+	var/mob/living/simple_animal/hostile/megafauna/legion/L = new(loc)
+	L.true_spawn = true_spawn
+	L.maxHealth = round(maxHealth * 0.6, DAMAGE_PRECISION)
 	maxHealth = L.maxHealth
-	updatehealth()
-	size = L.size
-	icon = L.icon
-	pixel_x = L.pixel_x
-	pixel_y = L.pixel_y
-	faction = L.faction.Copy()
-	GiveTarget(L.target)
+	L.health = L.maxHealth
+	health = maxHealth
+	size--
+	L.size = size
+	L.resize = L.size * 0.2
+	transform = initial(transform)
+	resize = size * 0.2
+	L.update_transform()
+	update_transform()
+	L.faction = faction.Copy()
+	L.GiveTarget(target)
+	visible_message("<span class='boldannounce'>[src] splits in twain!</span>")
 
 /obj/item/gps/internal/legion
 	icon_state = null
