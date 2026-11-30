@@ -475,6 +475,8 @@
 	heretic_dusk_sound(origin, "step", 50, TRUE)
 	heretic_dusk_sound(destination, "step", 50, TRUE)
 	strike_until = world.time + HERETIC_DUSK_STRIKE_WINDOW
+	stance_until = world.time + HERETIC_DUSK_STANCE_REVEAL
+	refresh_mutation()
 	destination.visible_message(span_warning("Из чернильной лужи поднимается [user], отряхивая с крыльев тень."))
 	log_game("[key_name(user)] шагает в тень Сумраком из [AREACOORD(origin)] в [AREACOORD(destination)].")
 

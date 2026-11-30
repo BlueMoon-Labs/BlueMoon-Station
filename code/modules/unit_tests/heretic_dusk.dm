@@ -502,6 +502,14 @@
 	SEND_SIGNAL(user, COMSIG_ATOM_UPDATE_OVERLAYS, overlays)
 	TEST_ASSERT(length(overlays) >= 2, "На свету трещины видны и светятся.")
 	TEST_ASSERT(findtext(jointext(user.examine(witness), " "), "трещины"), "Осмотр описывает трещины.")
+	TEST_ASSERT(!heretic_dusk_test_overlay(dusk, "dusk_stance_face"), "На первой ступени нимб Лика не висит на теле постоянно.")
+	TEST_ASSERT(dusk.set_form(HERETIC_DUSK_FORM_WING), "Облик сменён.")
+	TEST_ASSERT_NOTNULL(heretic_dusk_test_overlay(dusk, "dusk_stance_wing"), "Смена облика на миг раскрывает крылья.")
+	dusk.stance_until = world.time - 1
+	dusk_tick(dusk)
+	TEST_ASSERT(!heretic_dusk_test_overlay(dusk, "dusk_stance_wing"), "Через [HERETIC_DUSK_STANCE_REVEAL / (1 SECONDS)] секунд крылья снова спрятаны.")
+	TEST_ASSERT_NOTNULL(heretic_dusk_test_overlay(dusk, "dusk_mut_cracks_body"), "Трещины тела остаются.")
+	dusk.set_form(HERETIC_DUSK_FORM_FACE, TRUE)
 	heretic.path_stage = 4
 	dusk_tick(dusk)
 	TEST_ASSERT_EQUAL(dusk.mutation_level, 2, "С четвёртой ступени - культи крыльев.")
@@ -585,6 +593,7 @@
 	var/atom/movable/screen/fullscreen/scaled/heretic_dusk/glare/glare = new
 	for(var/atom/movable/part as anything in list(glare) + dusk_screen_layers(glare))
 		TEST_ASSERT_EQUAL(part.blend_mode, BLEND_ADD, "Засвет Лика ложится светом поверх мира: [part.icon_state].")
+	TEST_ASSERT(glare.shown_alpha <= 160, "Засвет Лика висит постоянно и не бьёт в глаза в полную силу: [glare.shown_alpha].")
 	qdel(glare)
 	var/atom/movable/screen/fullscreen/scaled/heretic_dusk/eclipse/eclipse = new
 	var/atom/movable/ring_flash

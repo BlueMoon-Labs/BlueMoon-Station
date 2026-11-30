@@ -704,11 +704,11 @@
 
 /// Лик на свету: мир выбелен и чуть приглушён, тени тянутся к тёплому белёсому; цвета узнаются, но с Ликом что-то не так.
 /datum/client_colour/heretic_dusk_face
-	colour = list(0.735,0.082,0.076, 0.165,0.806,0.149, 0.031,0.03,0.663, 0.065,0.06,0.045)
+	colour = list(0.815,0.057,0.053, 0.116,0.864,0.104, 0.022,0.021,0.764, 0.046,0.042,0.032)
 
 /// Крыло в тени: мир холодеет и выцветает к лиловому, но красное остаётся красным.
 /datum/client_colour/heretic_dusk_wing
-	colour = list(0.75,0.24,0.275, 0.18,0.7,0.23, 0.07,0.07,0.62, 0,0,0.015)
+	colour = list(0.825,0.168,0.193, 0.126,0.79,0.161, 0.049,0.049,0.734, 0,0,0.011)
 
 /datum/client_colour/heretic_dusk_faded
 	colour = list(0.7,0.18,0.18, 0.18,0.7,0.18, 0.12,0.12,0.64, 0,0,0)
@@ -725,6 +725,8 @@
 	size_y = 7.5
 	/// Плавное появление; у ударных эффектов ноль, они начинаются вспышкой.
 	var/fade_in = 0.5 SECONDS
+	/// Прозрачность, до которой кадр проявляется: постоянные экраны облика не должны резать глаз.
+	var/shown_alpha = 255
 	/// Не null - весь кадр держит пропорции и прижат к этому краю (0 - по центру), а не растягивается.
 	var/fit_anchor
 	var/list/atom/movable/screen/heretic_dusk_part/parts
@@ -734,7 +736,7 @@
 	build()
 	if(fade_in)
 		alpha = 0
-		animate(src, alpha = 255, time = fade_in, easing = SINE_EASING | EASE_OUT)
+		animate(src, alpha = shown_alpha, time = fade_in, easing = SINE_EASING | EASE_OUT)
 
 /atom/movable/screen/fullscreen/scaled/heretic_dusk/Destroy()
 	QDEL_LIST(parts)
@@ -811,6 +813,7 @@
 	icon_state = "dusk_fs_glare"
 	blend_mode = BLEND_ADD
 	fade_in = 0.6 SECONDS
+	shown_alpha = 150
 
 /atom/movable/screen/fullscreen/scaled/heretic_dusk/glare/build()
 	var/atom/movable/screen/heretic_dusk_part/part = add_part("dusk_fs_glare_rays1")

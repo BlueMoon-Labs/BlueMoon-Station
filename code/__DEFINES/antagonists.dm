@@ -705,6 +705,8 @@ GLOBAL_LIST_EMPTY(living_heart_cache)	//A list of all living hearts in existance
 #define HERETIC_DUSK_STEP_LAMP_TIME (2 SECONDS)
 #define HERETIC_DUSK_PUDDLE_TIME (2 SECONDS)
 #define HERETIC_DUSK_STRIKE_WINDOW (2 SECONDS)
+/// До культей крыльев облик Сумрака на теле виден столько после смены облика или Шага в тень.
+#define HERETIC_DUSK_STANCE_REVEAL (5 SECONDS)
 #define HERETIC_DUSK_STRIKE_DAMAGE 15
 #define HERETIC_DUSK_STRIKE_SLOW (1.5 SECONDS)
 /// Смена облика в бою: Лик -> Крыло пускает веер перьев, Крыло -> Лик после знака бьёт вспышкой нимба вплотную.

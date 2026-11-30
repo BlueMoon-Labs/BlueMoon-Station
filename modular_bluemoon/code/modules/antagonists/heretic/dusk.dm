@@ -229,6 +229,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		"«Смена облика» раз в 3 секунды; первый удар Пером в 2 секунды после неё или Шага - Удар из тени: 15 ушибов и замедление.",
 		"Каждый третий удар Пером по цели - разрез: Лик жжёт и подсвечивает её на 5 секунд, Крыло пришивает её тень.",
 		"Крылья закрывают Крыло спереди: в лицо урон слабее на 50%, но свет в лицо гасит ему зрение во тьме на 5 секунд.",
+		"До 4-й ступени нимб и крылья видны лишь 5 секунд после смены облика и Шага; трещины на коже видны всегда.",
 		"Хватка в «Помощи» заговаривает до 6 ламп; «Луч лампы (Лик)» бьёт ею на 12 ожогов, Лик в спину выжигает тень.",
 	)
 	role = HERETIC_ROLE_CRAFT
@@ -263,6 +264,10 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	/// Стоит хоть одно Чёрное солнце вознесения.
 	var/suns_standing = FALSE
 	var/strike_until = 0
+	/// До второй ступени мутации нимб или крылья облика видны на теле только до этого времени.
+	var/stance_until = 0
+	/// Облик сейчас нарисован на теле: тик сверяет его с stance_visible().
+	var/stance_drawn = FALSE
 	var/list/datum/component/heretic_dusk_lamp/lamps = list()
 	var/list/charges = list("step" = 0, "descent" = 0)
 	var/list/charge_progress = list("step" = 0, "descent" = 0)
@@ -513,7 +518,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		if(rising)
 			heretic_dusk_screen_glitch(dusk_body)
 			heretic_dusk_sound(dusk_body, "mutate", 40, TRUE, SILENCED_SOUND_EXTRARANGE)
-	else if(was_lit != lit || was_hidden != mutation_hidden)
+	else if(was_lit != lit || was_hidden != mutation_hidden || stance_drawn != stance_visible())
 		refresh_mutation()
 	var/gathering = can_gather()
 	if(was_lit != lit || gathering != hud_gathering)
@@ -591,6 +596,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	form = new_form
 	if(!forced)
 		strike_until = world.time + HERETIC_DUSK_STRIKE_WINDOW
+		stance_until = world.time + HERETIC_DUSK_STANCE_REVEAL
 	update_speed()
 	update_form_screen()
 	refresh_shade_blur()
@@ -980,7 +986,12 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 			. += "dusk_mut_wing_stumps"
 		if(level >= 3)
 			. += "dusk_mut_halo_cracked"
-	. += face ? "dusk_stance_face" : "dusk_stance_wing"
+	if(stance_visible())
+		. += face ? "dusk_stance_face" : "dusk_stance_wing"
+
+/// На первой ступени облик не выдаёт еретика: нимб или крылья проступают лишь на миг после смены облика и Шага в тень.
+/datum/eldritch_knowledge/base_dusk/proc/stance_visible()
+	return mutation_level >= 2 || ascension_active || world.time < stance_until
 
 /// Слой мутации на теле: трещины тела под одеждой, крылья за телом, остальное поверх; облик ложится последним.
 /datum/eldritch_knowledge/base_dusk/proc/mutation_layer(state)
@@ -1010,8 +1021,10 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	mutation_overlays = list()
 	if(!dusk_body)
 		return
+	stance_drawn = FALSE
 	if(!mutation_hidden)
 		mutation_level = mutation_level || mutation_level_now()
+		stance_drawn = stance_visible()
 		var/face = form == HERETIC_DUSK_FORM_FACE
 		var/shown_lit = mutation_lit()
 		for(var/state in mutation_states())
