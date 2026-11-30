@@ -927,22 +927,24 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	var/turf/startloc = get_turf(targets_from)
 	if(!client)
 		params = null
+	//Упреждение по бегущей цели; трасса к точке уже проверена, иначе это сама цель
+	var/atom/aim_atom = ai_choose_aim(targeted_atom, projectile_type)
 	if(casingtype)
 		var/obj/item/ammo_casing/casing = new casingtype(startloc)
 		playsound(src, projectilesound, 100, 1)
-		casing.fire_casing(targeted_atom, src, params, null, null, ran_zone(), 0, src)
+		ai_fire_casing(casing, targeted_atom, aim_atom, params)
 	else if(projectile_type)
 		var/obj/item/projectile/P = new projectile_type(startloc)
 		playsound(src, projectilesound, 100, 1)
 		P.starting = startloc
 		P.firer = src
 		P.fired_from = src
-		P.yo = targeted_atom.y - startloc.y
-		P.xo = targeted_atom.x - startloc.x
+		P.yo = aim_atom.y - startloc.y
+		P.xo = aim_atom.x - startloc.x
 		if(get_effective_ai_status() != AI_ON)//Don't want mindless mobs to have their movement screwed up firing in space
 			newtonian_move(get_dir(targeted_atom, targets_from))
+		P.preparePixelProjectile(aim_atom, src, params)
 		P.original = targeted_atom
-		P.preparePixelProjectile(targeted_atom, src, params)
 		P.fire()
 		return P
 

@@ -76,6 +76,7 @@
 
 #include "action_button_positions.dm"
 #include "advanced_locator.dm"
+#include "ai_aim_prediction.dm"
 #include "ai_controller_gc.dm"
 #include "ai_path_savings.dm"
 #include "ambition_objectives.dm"
