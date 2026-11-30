@@ -78,6 +78,7 @@
 #include "advanced_locator.dm"
 #include "ai_aim_prediction.dm"
 #include "ai_boss_tables.dm"
+#include "ai_boss_tactics.dm"
 #include "ai_controller_gc.dm"
 #include "ai_path_savings.dm"
 #include "ai_target_threat.dm"

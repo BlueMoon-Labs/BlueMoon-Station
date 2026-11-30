@@ -27,8 +27,10 @@
 	var/pass_target = FALSE
 	///world.time следующего допустимого использования
 	var/next_use_time = 0
+	///BOSS_ATTACK_* - ситуативные гейты и бонусы; без флагов запись ведёт себя по-старому
+	var/attack_flags = NONE
 
-/datum/boss_attack/New(name, attack_proc, cooldown_time, weight, min_range, max_range, min_health_frac, max_health_frac, list/attack_args)
+/datum/boss_attack/New(name, attack_proc, cooldown_time, weight, min_range, max_range, min_health_frac, max_health_frac, list/attack_args, attack_flags)
 	if(name)
 		src.name = name
 	src.attack_proc = attack_proc
@@ -45,6 +47,8 @@
 	if(!isnull(max_health_frac))
 		src.max_health_frac = max_health_frac
 	src.attack_args = attack_args
+	if(!isnull(attack_flags))
+		src.attack_flags = attack_flags
 
 ///Доступна ли запись прямо сейчас против цели
 /datum/boss_attack/proc/is_available(mob/living/boss, atom/target)
@@ -62,6 +66,25 @@
 		return FALSE
 	var/distance = get_dist(boss, target)
 	if(distance < min_range || distance > max_range)
+		return FALSE
+	if(!attack_flags)
+		return TRUE
+	if((attack_flags & BOSS_ATTACK_POINT_BLANK) && distance > AI_BOSS_POINT_BLANK_RANGE)
+		return FALSE
+	if(attack_flags & (BOSS_ATTACK_AOE|BOSS_ATTACK_NEEDS_LANE))
+		var/mob/living/living_target = target
+		if(isliving(living_target) && living_target.stat == DEAD)
+			return FALSE
+	if((attack_flags & BOSS_ATTACK_NEEDS_LANE) && !has_lane(boss, target, distance))
+		return FALSE
+	return TRUE
+
+///Открытая линия: видимость и, у боссов со снарядом, трасса без стен и союзников
+/datum/boss_attack/proc/has_lane(mob/living/boss, atom/target, distance)
+	if(!can_see(boss, target, distance))
+		return FALSE
+	var/mob/living/simple_animal/hostile/hostile_boss = boss
+	if(istype(hostile_boss) && hostile_boss.CheckRangedFireLane(target))
 		return FALSE
 	return TRUE
 
@@ -88,6 +111,21 @@
 	//фазовые атаки срочнее универсальных: окно может закрыться
 	if(max_health_frac < 1 || min_health_frac > 0)
 		. += 5
+	if(!attack_flags)
+		return
+	var/datum/ai_controller/controller = boss.ai_controller
+	var/distance = get_dist(boss, target)
+	if((attack_flags & BOSS_ATTACK_AOE) && controller)
+		var/live_threats = 0
+		for(var/mob/living/threat as anything in controller.get_nearby_threats())
+			if(threat.stat != DEAD)
+				live_threats++
+		. += AI_BOSS_AOE_BONUS_PER_ENEMY * clamp(live_threats - 1, 0, AI_BOSS_AOE_MAX_COUNTED)
+	if(attack_flags & BOSS_ATTACK_GAP_CLOSER)
+		if(distance >= AI_BOSS_GAP_FAR_DIST || (controller && controller.blackboard[BB_AI_BOSS_GAP_TARGET_REF] == REF(target) && controller.blackboard[BB_AI_BOSS_TARGET_RETREATING]))
+			. += AI_BOSS_GAP_CLOSER_BONUS
+	if((attack_flags & BOSS_ATTACK_POINT_BLANK) && distance <= 1)
+		. += AI_BOSS_POINT_BLANK_BONUS
 
 // ===== Выбор и исполнение =====
 
@@ -105,12 +143,18 @@
 	if(!length(attack_table))
 		return
 	var/mob/living/simple_animal/hostile/boss = controller.pawn
-	if(!istype(boss) || boss.ranged_cooldown > world.time) //общий темп способностей босса
-		return
 	var/atom/target = controller.blackboard[BB_AI_CURRENT_TARGET]
-	if(QDELETED(target))
+	if(!istype(boss) || QDELETED(target))
+		return
+	track_target_motion(controller, boss, target)
+	if(boss.ranged_cooldown > world.time) //общий темп способностей босса
 		return
 	if(!boss.can_use_ai_ability(target))
+		return
+	//беспомощная цель подождёт: способность нужнее против того, кто ещё дерётся
+	var/mob/living/living_target = target
+	if(isliving(living_target) && living_target.stat != CONSCIOUS && controller.boss_live_enemy_near(living_target))
+		AI_TRACE_THROTTLED(controller, "boss", "не трачу способность на беспомощного [living_target]: рядом живой враг")
 		return
 
 	//взвешенная колода вместо детерминированного максимума: паттерн боя
@@ -131,6 +175,19 @@
 	var/datum/boss_attack/chosen = pickweight(deck)
 	controller.set_blackboard_key(BB_AI_BOSS_CHOSEN_ATTACK, chosen)
 	controller.queue_behavior(/datum/ai_behavior/boss_use_attack, BB_AI_BOSS_CHOSEN_ATTACK, BB_AI_CURRENT_TARGET)
+
+///Память движения цели для рывков: отошла ли она от босса с прошлого плана.
+///Сравнение от текущей позиции босса - собственный отход босса не в счёт.
+/datum/ai_planning_subtree/boss_ability_selection/proc/track_target_motion(datum/ai_controller/controller, mob/living/boss, atom/target)
+	var/turf/target_turf = get_turf(target)
+	var/turf/last_turf = controller.blackboard[BB_AI_BOSS_GAP_LAST_TURF]
+	var/target_ref = REF(target)
+	var/retreating = FALSE
+	if(target_turf && last_turf && target_turf != last_turf && target_turf.z == last_turf.z && controller.blackboard[BB_AI_BOSS_GAP_TARGET_REF] == target_ref)
+		retreating = get_dist(boss, target_turf) > get_dist(boss, last_turf)
+	controller.blackboard[BB_AI_BOSS_GAP_TARGET_REF] = target_ref
+	controller.blackboard[BB_AI_BOSS_GAP_LAST_TURF] = target_turf
+	controller.blackboard[BB_AI_BOSS_TARGET_RETREATING] = retreating
 
 ///Боссы без новой таблицы сохраняют легаси-ветку MoveToTarget -> OpenFire.
 ///Вплотную стрелять не надо: там hostile_melee вызовет их AttackingTarget().

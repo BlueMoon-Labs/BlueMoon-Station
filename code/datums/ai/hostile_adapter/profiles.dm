@@ -373,7 +373,8 @@
 ///Боссовый профиль: мегафауна и элитки. Без таблицы способностей дальний
 ///OpenFire сохраняется отдельным legacy-сабтри; снос окружения -
 ///каденсом destroy_surroundings; peaceful/enemies-механика через
-///megafauna-стратегию; лава не преграда.
+///megafauna-стратегию; лава не преграда. Босс с легаси retreat_distance
+///(легион) держит полосу дистанции и вплотную не лезет.
 /datum/ai_controller/hostile_adapter/boss
 	ai_pack_role = AI_ROLE_TANK
 	can_idle = FALSE //боссы не спят: их арены и так далеко от рутинного трафика
@@ -387,9 +388,11 @@
 		/datum/ai_planning_subtree/hostile_fsm,
 		/datum/ai_planning_subtree/boss_ability_selection,
 		/datum/ai_planning_subtree/boss_legacy_ranged,
+		/datum/ai_planning_subtree/maintain_distance/boss,
 		/datum/ai_planning_subtree/destroy_surroundings,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
-		/datum/ai_planning_subtree/hostile_melee,
+		/datum/ai_planning_subtree/hostile_break_away/boss,
+		/datum/ai_planning_subtree/hostile_melee/boss,
 	)
 
 /datum/ai_controller/hostile_adapter/boss/TryPossessPawn(atom/new_pawn)
@@ -399,6 +402,9 @@
 	//peaceful/enemies-гейт modular_sand действует на всю мегафауну
 	if(istype(new_pawn, /mob/living/simple_animal/hostile/megafauna))
 		blackboard[BB_AI_TARGETING_STRATEGY] = /datum/targeting_strategy/hostile_legacy/ignore_sight/megafauna
+	//падальщик бросает труп, пока рядом живой враг
+	if(blackboard[BB_AI_TARGET_SCORER] == /datum/target_scorer/prefer_vulnerable)
+		blackboard[BB_AI_TARGET_SCORER] = /datum/target_scorer/boss
 	//таблица способностей: ситуативный селектор вместо rand()-цепочек OpenFire;
 	//без таблицы босс стреляет по-старому из AttackingTarget
 	var/mob/living/simple_animal/hostile/boss_pawn = new_pawn
