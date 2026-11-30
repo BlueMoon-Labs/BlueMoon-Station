@@ -712,6 +712,8 @@
 	detonation_visual = /obj/effect/temp_visual/heretic_mark_burst/ash
 	///Dictates how much damage and stamina loss this mark will cause.
 	var/repetitions = 1
+	/// Разум поставившего метку: с Палом искра поджигает того, на кого перескочила.
+	var/datum/weakref/caster
 
 /datum/status_effect/eldritch/ash/on_creation(mob/living/new_owner, _repetition = 5)
 	repetitions = clamp(_repetition, 1, 5)
@@ -726,8 +728,11 @@
 			for(var/mob/living/carbon/victim in shuffle(view(1, carbon_owner)))
 				if(victim.mob_size < MOB_SIZE_HUMAN || victim.has_status_effect(type) || !heretic_can_affect(carbon_owner, victim, chargecost = 0))
 					continue
-				victim.apply_status_effect(type, repetitions - 1)
+				var/datum/status_effect/eldritch/ash/jumped = victim.apply_status_effect(type, repetitions - 1)
 				heretic_ash_mark_arc(carbon_owner, victim)
+				if(jumped)
+					jumped.caster = caster
+					heretic_ash_pyre_spark(caster, victim)
 				break
 	return ..()
 

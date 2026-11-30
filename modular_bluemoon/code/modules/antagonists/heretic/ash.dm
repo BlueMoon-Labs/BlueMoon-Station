@@ -65,6 +65,7 @@
 	var/wet_until = 0
 	var/burning = FALSE
 	var/datum/weakref/knowledge_ref
+	COOLDOWN_DECLARE(smoke_answer)
 
 /datum/component/heretic_ash_lord/Initialize(datum/eldritch_knowledge/final_eldritch/ash_final/knowledge)
 	if(!isliving(parent))
@@ -80,9 +81,18 @@
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	RegisterSignal(parent, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_shot))
 
 /datum/component/heretic_ash_lord/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE))
+	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_ATOM_BULLET_ACT))
+
+/// Чад: владыка при горящем фонаре отвечает на пулю дымом не чаще раза в HERETIC_ASH_SMOKE_LORD_COOLDOWN.
+/datum/component/heretic_ash_lord/proc/on_shot(mob/living/source, obj/item/projectile/shot)
+	SIGNAL_HANDLER
+	if(!COOLDOWN_FINISHED(src, smoke_answer) || heretic_subpath_of(source) != HERETIC_SUBPATH_ASH_SMOKE || !lantern_lit())
+		return
+	COOLDOWN_START(src, smoke_answer, HERETIC_ASH_SMOKE_LORD_COOLDOWN)
+	heretic_ash_smoke(source)
 
 /datum/component/heretic_ash_lord/Destroy()
 	var/mob/living/owner = parent
@@ -437,6 +447,41 @@
 	else
 		animate(src, alpha = 0, time = fade, easing = SINE_EASING | EASE_IN)
 	QDEL_IN(src, fade)
+
+/// Чад: безвредный непрозрачный дым 3x3 вокруг еретика.
+/proc/heretic_ash_smoke(atom/center)
+	var/turf/middle = get_turf(center)
+	if(!middle)
+		return
+	for(var/turf/open/place in RANGE_TURFS(1, middle))
+		if(!(locate(/obj/effect/particle_effect/smoke/heretic_ash) in place))
+			new /obj/effect/particle_effect/smoke/heretic_ash(place)
+
+/obj/effect/particle_effect/smoke/heretic_ash
+	name = "ash smoke"
+	color = "#6b625c"
+	amount = 0
+
+/obj/effect/particle_effect/smoke/heretic_ash/Initialize(mapload)
+	. = ..()
+	STOP_PROCESSING(SSobj, src)
+	set_opacity(TRUE)
+	addtimer(CALLBACK(src, PROC_REF(kill_smoke)), HERETIC_ASH_SMOKE_DURATION)
+
+/// Пал: поле Угасания шире и горит дольше.
+/obj/effect/heretic_combat_zone/ash/pyre
+	radius = HERETIC_ASH_PYRE_RADIUS
+	duration = HERETIC_ASH_PYRE_DURATION
+
+/// Пал: искра Метки Пепла поджигает того, на кого перескочила.
+/proc/heretic_ash_pyre_spark(datum/weakref/caster, mob/living/victim)
+	var/datum/mind/mind = caster?.resolve()
+	var/datum/antagonist/heretic/heretic = mind?.has_antag_datum(/datum/antagonist/heretic)
+	if(!heretic?.subpath_is(HERETIC_SUBPATH_ASH_PYRE) || QDELETED(victim))
+		return FALSE
+	victim.adjust_fire_stacks(1)
+	victim.IgniteMob()
+	return victim.on_fire
 
 /// Искра Метки перескакивает дугой на соседа; на нём вспыхивают угли.
 /proc/heretic_ash_mark_arc(atom/source, atom/target)

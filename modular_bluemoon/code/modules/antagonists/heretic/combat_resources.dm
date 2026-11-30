@@ -448,6 +448,8 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	if(!heretic || !proximity_flag)
 		return FALSE
+	if(istype(target, /obj/machinery/firealarm) && subpath_is(HERETIC_SUBPATH_ASH_POST))
+		return light_post(user, target)
 	var/held = target.loc == user
 	if(!held && !isturf(target) && !isturf(target.loc))
 		return FALSE
@@ -561,9 +563,12 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	user.ExtinguishMob()
 	heretic_heal_damage(user, 10, 15)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/ash(get_turf(user), user.mind)
+	var/zone_type = knowledge.subpath_is(HERETIC_SUBPATH_ASH_PYRE) ? /obj/effect/heretic_combat_zone/ash/pyre : /obj/effect/heretic_combat_zone/ash
+	knowledge.combat_zone = new zone_type(get_turf(user), user.mind)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/ash/trail(get_turf(user))
+	if(knowledge.subpath_is(HERETIC_SUBPATH_ASH_SMOKE))
+		heretic_ash_smoke(user)
 	playsound(user, HERETIC_ASH_REKINDLE_SOUND, 60, TRUE)
 
 /obj/effect/proc_holder/spell/self/heretic_power/rust

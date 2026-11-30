@@ -112,7 +112,8 @@
 	. = ..()
 	if(heretic_can_affect(user, target))
 		var/mob/living/living_target = target
-		living_target.apply_status_effect(/datum/status_effect/eldritch/ash,5)
+		var/datum/status_effect/eldritch/ash/mark = living_target.apply_status_effect(/datum/status_effect/eldritch/ash, 5)
+		mark?.caster = WEAKREF(user.mind)
 		return TRUE
 
 /datum/eldritch_knowledge/mad_mask
@@ -124,6 +125,7 @@
 		"Надетую на неверного маску тот 60 секунд не снимет сам; сорвать её раньше может другой человек.",
 		"Так маска держит только тех, кто согласен быть целью антагонистов.",
 		"Маска горючая и сгорает в огне.",
+		"Ступень открывает выбор пепелища: Чад, Пал или Дозор - кнопка «Выбрать пепелище».",
 	)
 	role = HERETIC_ROLE_RELIC
 	gain_text = "Ночной Страж пропал. Так подумала Стража. Но он всё ещё блуждал по миру, незримый для всех."

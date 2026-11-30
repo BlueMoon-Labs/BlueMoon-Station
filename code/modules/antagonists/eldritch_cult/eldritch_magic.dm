@@ -24,6 +24,15 @@
 /obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/ash/play_sound(type, mob/living/target)
 	playsound(target, type == "enter" ? 'modular_bluemoon/sound/heretic/ash_shift_in.ogg' : 'modular_bluemoon/sound/heretic/ash_shift_out.ogg', 55, TRUE)
 	new /obj/effect/temp_visual/heretic_oldpath/ash/trail(get_turf(target))
+	if(type != "enter" && heretic_subpath_of(target) == HERETIC_SUBPATH_ASH_SMOKE)
+		heretic_ash_smoke(target)
+
+/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/ash/cast(list/targets, mob/user)
+	charge_max = shift_cooldown(user)
+	return ..()
+
+/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/ash/proc/shift_cooldown(mob/user)
+	return heretic_subpath_of(user) == HERETIC_SUBPATH_ASH_SMOKE ? HERETIC_ASH_SMOKE_SHIFT_COOLDOWN : initial(charge_max)
 
 /obj/effect/temp_visual/dir_setting/ash_shift
 	name = "ash trail"
@@ -1016,7 +1025,7 @@
 /obj/effect/proc_holder/spell/targeted/fiery_rebirth
 	heretic_stun_check = TRUE
 	name = "Возрождение ночного дозорного"
-	desc = "Погасите огонь на себе и вытяните жар из горящих врагов в пределах 4 клеток, но не больше чем из четырёх. Каждый получает 15 ожогов и восстанавливает вам по 10 ушибов и ожогов."
+	desc = "Погасите огонь на себе и вытяните жар из горящих врагов в пределах 4 клеток, но не больше чем из четырёх (с Палом - из пяти). Каждый получает 15 ожогов и восстанавливает вам по 10 ушибов и ожогов."
 	summary = "Гасит огонь на вас и лечит, вытягивая жар из горящих врагов в 4 клетках, до 4 врагов за раз."
 	invocation = "PETHRO'MINO'IGNI"
 	invocation_type = "whisper"
@@ -1037,7 +1046,7 @@
 		if(!heretic_can_affect(user, victim, chargecost = 0, notify = notify))
 			continue
 		. += victim
-		if(length(.) >= 4)
+		if(length(.) >= (heretic_subpath_of(user) == HERETIC_SUBPATH_ASH_PYRE ? HERETIC_ASH_PYRE_REBIRTH_TARGETS : 4))
 			return
 
 /// Без огня шёпот заклинания не звучит впустую.
