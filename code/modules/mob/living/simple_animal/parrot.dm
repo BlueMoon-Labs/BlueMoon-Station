@@ -25,6 +25,23 @@
 #define PARROT_RETURN	(1<<5)	//Flying towards its perch
 #define PARROT_FLEE		(1<<6)	//Flying away from its attacker
 
+// Poly's memory, hoarding and haunting behaviour.
+/// Maximum number of player phrases Poly can remember.
+#define MAX_SPEECH_BUFFER_SIZE 500
+/// Chance to ignore radio chatter while memorising phrases.
+#define RADIO_IGNORE_CHANCE 10
+/// Cooldown between forced phrases (pet / injury).
+#define FORCED_SPEECH_COOLDOWN_DURATION 5 SECONDS
+/// How far from the nest Poly looks for loot and a place to stash it.
+#define POLY_HOARD_RANGE 9
+
+#define POLY_DEFAULT "default"
+#define POLY_LONGEST_SURVIVAL "longest_survival"
+#define POLY_BEATING_DEATHSTREAK "longest_deathstreak"
+#define POLY_CONSECUTIVE_ROUND "consecutive_round"
+#define POLY_POSSESS_FILTER "poly_possess_filter"
+#define POLY_POSSESS_GLOW "#522059"
+
 
 /mob/living/simple_animal/parrot
 	name = "parrot"
@@ -107,6 +124,15 @@
 	//Parrots are kleptomaniacs. This variable ... stores the item a parrot is holding.
 	var/obj/item/held_item = null
 
+	/// Items a parrot will never bother picking up. Radios just cause trouble.
+	var/static/list/ignore_items = typecacheof(list(/obj/item/radio))
+
+	/// Mobs that befriended us with crackers - friends don't get robbed.
+	var/list/poly_allies = list()
+
+	/// Prevents petting/injury speech from being abused to flood chat.
+	COOLDOWN_DECLARE(forced_speech_cooldown)
+
 
 /mob/living/simple_animal/parrot/Initialize(mapload)
 	. = ..()
@@ -165,13 +191,18 @@
 
 /mob/living/simple_animal/parrot/Hear(message, atom/movable/speaker, message_langs, raw_message, radio_freq, list/spans, message_mode, atom/movable/source)
 	. = ..()
-	if(speaker != src && prob(50)) //Dont imitate ourselves
-		if(!radio_freq || prob(10))
-			if(speech_buffer.len >= 500)
-				speech_buffer -= pick(speech_buffer)
-			speech_buffer |= html_decode(raw_message)
-	if(speaker == src && !client) //If a parrot squawks in the woods and no one is around to hear it, does it make a sound? This code says yes!
-		return message
+	if(speaker == src) //If a parrot squawks in the woods and no one is around to hear it, does it make a sound? This code says yes!
+		if(!client)
+			return message
+		return
+
+	if(radio_freq && prob(RADIO_IGNORE_CHANCE)) // Skip a small slice of radio chatter.
+		return
+
+	if(prob(50))
+		if(speech_buffer.len >= MAX_SPEECH_BUFFER_SIZE)
+			speech_buffer -= pick(speech_buffer)
+		speech_buffer |= html_decode(raw_message)
 
 /mob/living/simple_animal/parrot/radio(message, message_mode, list/spans, language) //literally copied from human/radio(), but there's no other way to do this. at least it's better than it used to be.
 	. = ..()
@@ -242,32 +273,43 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 	to_chat(user, "<span class='notice'>You fit [radio] onto [source].</span>")
 
-	parrot_source.available_channels.Cut()
+	parrot_source.update_available_channels()
 
-	for (var/channel in radio.channels)
+
+/mob/living/simple_animal/parrot/proc/update_available_channels()
+	available_channels.Cut()
+
+	if(!ears)
+		return
+
+	for(var/channel in ears.channels)
 		var/channel_to_add
 
-		switch (channel)
-			if (RADIO_CHANNEL_ENGINEERING)
+		switch(channel)
+			if(RADIO_CHANNEL_ENGINEERING)
 				channel_to_add = RADIO_TOKEN_ENGINEERING
-			if (RADIO_CHANNEL_COMMAND)
+			if(RADIO_CHANNEL_COMMAND)
 				channel_to_add = RADIO_TOKEN_COMMAND
-			if (RADIO_CHANNEL_SECURITY)
+			if(RADIO_CHANNEL_SECURITY)
 				channel_to_add = RADIO_TOKEN_SECURITY
-			if (RADIO_CHANNEL_SCIENCE)
+			if(RADIO_CHANNEL_SCIENCE)
 				channel_to_add = RADIO_TOKEN_SCIENCE
-			if (RADIO_CHANNEL_MEDICAL)
+			if(RADIO_CHANNEL_MEDICAL)
 				channel_to_add = RADIO_TOKEN_MEDICAL
-			if (RADIO_CHANNEL_SUPPLY)
+			if(RADIO_CHANNEL_SUPPLY)
 				channel_to_add = RADIO_TOKEN_SUPPLY
-			if (RADIO_CHANNEL_SERVICE)
+			if(RADIO_CHANNEL_SERVICE)
 				channel_to_add = RADIO_TOKEN_SERVICE
 
-		if (channel_to_add)
-			parrot_source.available_channels += channel_to_add
+		if(channel_to_add)
+			available_channels += channel_to_add
 
-	if (radio.translate_binary)
-		parrot_source.available_channels.Add(MODE_TOKEN_BINARY)
+	if(ears.translate_binary)
+		available_channels.Add(MODE_TOKEN_BINARY)
+
+
+/mob/living/simple_animal/parrot/proc/get_available_channels()
+	return available_channels
 
 /datum/strippable_item/parrot_headset/start_unequip(atom/source, mob/user)
 	. = ..()
@@ -291,6 +333,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 	finish_unequip_mob(parrot_source.ears, parrot_source, user)
 	parrot_source.ears = null
+	parrot_source.update_available_channels()
 
 /*
  * Attack responces
@@ -315,8 +358,11 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		else
 			parrot_state |= PARROT_FLEE		//Otherwise, fly like a bat out of hell!
 			drop_held_item(0)
+			speak_on_injury()
 	if(stat != DEAD && M.a_intent == INTENT_HELP)
-		handle_automated_speech(1) //assured speak/emote
+		var/phrase = get_phrase() // assured, freshly remembered phrase
+		if(!isnull(phrase))
+			say(phrase, forced = "parrot oneliner on pet")
 	return
 
 /mob/living/simple_animal/parrot/attack_paw(mob/living/carbon/monkey/M)
@@ -355,13 +401,11 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 				parrot_state |= PARROT_FLEE
 			icon_state = icon_living
 			drop_held_item(0)
+			if(health <= 30)
+				speak_on_injury()
 	else if(istype(O, /obj/item/reagent_containers/food/snacks/cracker)) //Polly wants a cracker.
 		qdel(O)
-		if(health < maxHealth)
-			adjustBruteLoss(-10)
-		speak_chance *= 1.27 // 20 crackers to go from 1% to 100%
-		speech_shuffle_rate += 10
-		to_chat(user, "<span class='notice'>[src] eagerly devours the cracker.</span>")
+		consume_cracker(user)
 		return // the cracker was deleted
 	return ..()
 
@@ -379,6 +423,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		//parrot_been_shot += 5
 		icon_state = icon_living
 		drop_held_item(0)
+		speak_on_injury()
 
 
 /*
@@ -404,10 +449,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/handle_automated_speech()
 	..()
 	if(speech_buffer.len && prob(speech_shuffle_rate)) //shuffle out a phrase and add in a new one
-		if(speak.len)
-			speak.Remove(pick(speak))
-
-		speak.Add(pick(speech_buffer))
+		shuffle_in_memory_phrase()
 
 
 /mob/living/simple_animal/parrot/handle_automated_movement()
@@ -439,28 +481,16 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 			//Cycle through message modes for the headset
 			if(speak.len)
+				var/list/channels = get_available_channels()
 				var/list/newspeak = list()
-
-				if(available_channels.len && src.ears)
-					for(var/possible_phrase in speak)
-
-						//50/50 chance to not use the radio at all
-						var/useradio = 0
-						if(prob(50))
-							useradio = 1
-
-						if((possible_phrase[1] in GLOB.department_radio_prefixes) && (copytext_char(possible_phrase, 2, 3) in GLOB.department_radio_keys))
-							possible_phrase = "[useradio?pick(available_channels):""][copytext_char(possible_phrase, 3)]" //crop out the channel prefix
-						else
-							possible_phrase = "[useradio?pick(available_channels):""][possible_phrase]"
-
-						newspeak.Add(possible_phrase)
-
-				else //If we have no headset or channels to use, dont try to use any!
-					for(var/possible_phrase in speak)
-						if((possible_phrase[1] in GLOB.department_radio_prefixes) && (copytext_char(possible_phrase, 2, 3) in GLOB.department_radio_keys))
-							possible_phrase = copytext_char(possible_phrase, 3) //crop out the channel prefix
-						newspeak.Add(possible_phrase)
+				for(var/possible_phrase in speak)
+					//50/50 chance to not use the radio at all
+					var/useradio = prob(50) && channels.len
+					if((possible_phrase[1] in GLOB.department_radio_prefixes) && (copytext_char(possible_phrase, 2, 3) in GLOB.department_radio_keys))
+						possible_phrase = "[useradio ? pick(channels) : ""][copytext_char(possible_phrase, 3)]" //crop out the channel prefix
+					else
+						possible_phrase = "[useradio ? pick(channels) : ""][possible_phrase]"
+					newspeak.Add(possible_phrase)
 				speak = newspeak
 
 			INVOKE_ASYNC(src, PROC_REF(attempt_item_theft))
@@ -519,7 +549,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		if(Adjacent(parrot_interest))
 
 			if(isliving(parrot_interest))
-				steal_from_mob()
+				steal_from_mob(parrot_interest)
 
 			else //This should ensure that we only grab the item we want, and make sure it's not already collected on our perch
 				if(!parrot_perch || parrot_interest.loc != parrot_perch.loc)
@@ -642,6 +672,57 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		parrot_lastmove = src.loc
 	return FALSE
 
+/// Swaps one of the phrases we currently use for a phrase heard from a player.
+/mob/living/simple_animal/parrot/proc/shuffle_in_memory_phrase()
+	if(!speech_buffer.len || !speak.len)
+		return FALSE
+
+	speak.Remove(pick(speak))
+	speak.Add(pick(speech_buffer))
+	return TRUE
+
+/// Returns a phrase to say on pet/injury, or null while on cooldown.
+/mob/living/simple_animal/parrot/proc/get_phrase()
+	if(client || stat || !speak.len)
+		return null
+	if(!COOLDOWN_FINISHED(src, forced_speech_cooldown))
+		return null
+
+	shuffle_in_memory_phrase() // prefer a freshly remembered player phrase
+	COOLDOWN_START(src, forced_speech_cooldown, FORCED_SPEECH_COOLDOWN_DURATION)
+	return pick(speak)
+
+/// Squawks a remembered phrase when badly hurt, with the same flood protection as petting.
+/mob/living/simple_animal/parrot/proc/speak_on_injury()
+	if(stat == DEAD)
+		return
+	var/phrase = get_phrase()
+	if(!isnull(phrase))
+		say(phrase, forced = "parrot oneliner on attack")
+
+/// Eats a cracker, heals a bit and makes the bird chattier. The giver becomes an ally.
+/mob/living/simple_animal/parrot/proc/consume_cracker(mob/living/user)
+	if(health < maxHealth)
+		adjustBruteLoss(-10)
+	speak_chance *= 1.27 // 20 crackers to go from 1% to 100%
+	speech_shuffle_rate += 10
+	if(iscarbon(user))
+		poly_allies |= "[REF(user)]"
+	if(user)
+		to_chat(user, "<span class='notice'>[src] eagerly devours the cracker.</span>")
+
+/// Hoard spot: an open, unblocked, non-space tile close to the parrot.
+/mob/living/simple_animal/parrot/proc/is_valid_hoard_turf(turf/candidate, list/ignore_atoms)
+	if(!istype(candidate, /turf/open) || isspaceturf(candidate))
+		return FALSE
+	if(candidate.is_blocked_turf(source_atom = src, ignore_atoms = ignore_atoms))
+		return FALSE
+	return get_dist(src, candidate) <= POLY_HOARD_RANGE
+
+/// True when the target befriended us - friends don't get robbed.
+/mob/living/simple_animal/parrot/proc/parrot_is_ally(mob/living/carbon/target)
+	return "[REF(target)]" in poly_allies
+
 /mob/living/simple_animal/parrot/proc/attempt_item_theft()
 	//Search for item to steal
 	search_for_item()
@@ -650,26 +731,33 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		parrot_state = PARROT_SWOOP | PARROT_STEAL
 		icon_state = icon_living
 
+/// Loot filter: small, useful, not ours, not a radio and not already on the nest.
+/mob/living/simple_animal/parrot/proc/is_stealable_item(obj/item/I)
+	if(!istype(I) || I.w_class > WEIGHT_CLASS_SMALL)
+		return FALSE
+	if(is_type_in_typecache(I, ignore_items))
+		return FALSE
+	if(I.loc == src || (parrot_perch && I.loc == parrot_perch.loc))
+		return FALSE
+	return TRUE
+
+/// Finds a small item on the floor or in someone's hands. Friends are left alone.
+/mob/living/simple_animal/parrot/proc/get_stealable_from_carbon(mob/living/carbon/C)
+	if(!parrot_is_ally(C))
+		for(var/obj/item/I in C.held_items)
+			if(is_stealable_item(I))
+				return I
+	return null
+
 /mob/living/simple_animal/parrot/proc/search_for_item()
-	var/item
 	for(var/atom/movable/AM in view(src))
-		//Skip items we already stole or are wearing or are too big
-		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
-			continue
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class < WEIGHT_CLASS_SMALL)
-				item = I
+		var/obj/item/item = null
+		if(is_stealable_item(AM))
+			item = AM
 		else if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			for(var/obj/item/I in C.held_items)
-				if(I.w_class <= WEIGHT_CLASS_SMALL)
-					item = I
-					break
-		if(item)
-			if(!get_path_to(src, item))
-				item = null
-				continue
+			item = get_stealable_from_carbon(AM)
+
+		if(item && get_path_to(src, item))
 			return item
 
 	return null
@@ -677,7 +765,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/search_for_perch()
 	for(var/obj/O in view(src))
 		for(var/path in desired_perches)
-			if(istype(O, path))
+			if(istype(O, path) && is_valid_hoard_turf(get_turf(O), list(O)))
 				return O
 	return null
 
@@ -685,23 +773,14 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/search_for_perch_and_item()
 	for(var/atom/movable/AM in view(src))
 		for(var/perch_path in desired_perches)
-			if(istype(AM, perch_path))
+			if(istype(AM, perch_path) && is_valid_hoard_turf(get_turf(AM), list(AM)))
 				return AM
 
-		//Skip items we already stole or are wearing or are too big
-		if(parrot_perch && AM.loc == parrot_perch.loc || AM.loc == src)
-			continue
+		if(is_stealable_item(AM))
+			return AM
 
-		if(istype(AM, /obj/item))
-			var/obj/item/I = AM
-			if(I.w_class <= WEIGHT_CLASS_SMALL)
-				return I
-
-		if(iscarbon(AM))
-			var/mob/living/carbon/C = AM
-			for(var/obj/item/I in C.held_items)
-				if(I.w_class <= WEIGHT_CLASS_SMALL)
-					return C
+		if(iscarbon(AM) && get_stealable_from_carbon(AM))
+			return AM
 	return null
 
 
@@ -722,7 +801,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 	for(var/obj/item/I in view(1,src))
 		//Make sure we're not already holding it and it's small enough
-		if(I.loc != src && I.w_class <= WEIGHT_CLASS_SMALL)
+		if(is_stealable_item(I))
 
 			//If we have a perch and the item is sitting on it, continue
 			if(!client && parrot_perch && I.loc == parrot_perch.loc)
@@ -736,7 +815,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	to_chat(src, "<span class='warning'>There is nothing of interest to take!</span>")
 	return FALSE
 
-/mob/living/simple_animal/parrot/proc/steal_from_mob()
+/mob/living/simple_animal/parrot/proc/steal_from_mob(mob/living/carbon/target = null)
 	set name = "Steal from mob"
 	set category = "Parrot"
 	set desc = "Steals an item right out of a person's hand!"
@@ -749,10 +828,13 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		return TRUE
 
 	var/obj/item/stolen_item = null
+	var/list/candidates = target ? list(target) : view(1, src)
 
-	for(var/mob/living/carbon/C in view(1,src))
+	for(var/mob/living/carbon/C in candidates)
+		if(parrot_is_ally(C))
+			continue
 		for(var/obj/item/I in C.held_items)
-			if(I.w_class <= WEIGHT_CLASS_SMALL)
+			if(is_stealable_item(I))
 				stolen_item = I
 				break
 
@@ -905,10 +987,11 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/Polly
 	name = "Polly"
 	desc = "Polly the Parrot. An expert on quantum cracker theory."
-	speak = list("Polly wanna cracker!", ":e Check the crystal, you chucklefucks!",":e Wire the solars, you lazy bums!",":e WHO TOOK THE DAMN HARDSUITS?",":e OH GOD ITS ABOUT TO DELAMINATE CALL THE SHUTTLE")
 	gold_core_spawnable = NO_SPAWN
 	speak_chance = 3
 	spawns_with_headset = TRUE
+	/// Callback to save our memory at the end of the round.
+	var/datum/callback/roundend_callback = null
 	var/memory_saved = FALSE
 	var/rounds_survived = 0
 	var/longest_survival = 0
@@ -918,41 +1001,84 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	ears = new /obj/item/radio/headset/headset_eng(src)
 	available_channels = list(":e")
 	Read_Memory()
-	if(rounds_survived == longest_survival)
-		speak += pick("...[longest_survival].", "The things I've seen!", "I have lived many lives!", "What are you before me?")
-		desc += " Old as sin, and just as loud. Claimed to be [rounds_survived]."
-		speak_chance = 20 //His hubris has made him more annoying/easier to justify killing
-		if(!color)
-			add_atom_colour("#EEEE22", FIXED_COLOUR_PRIORITY)
-	else if(rounds_survived == longest_deathstreak)
-		speak += pick("What are you waiting for!", "Violence breeds violence!", "Blood! Blood!", "Strike me down if you dare!")
-		desc += " The squawks of [-rounds_survived] dead parrots ring out in your ears..."
-		if(!color)
-			add_atom_colour("#BB7777", FIXED_COLOUR_PRIORITY)
-	else if(rounds_survived > 0)
-		speak += pick("...again?", "No, It was over!", "Let me out!", "It never ends!")
-		desc += " Over [rounds_survived] shifts without a \"terrible\" \"accident\"!"
-	else
-		speak += pick("...alive?", "This isn't parrot heaven!", "I live, I die, I live again!", "The void fades!")
+	speak = get_static_list_of_phrases()
+	apply_special_poly_status()
+
+	if(!memory_saved)
+		roundend_callback = CALLBACK(src, PROC_REF(Write_Memory))
+		SSticker.OnRoundend(roundend_callback)
 
 	. = ..()
+
+/mob/living/simple_animal/parrot/Polly/Destroy()
+	if(roundend_callback)
+		SSticker.round_end_events -= roundend_callback
+		roundend_callback = null
+	return ..()
+
+/// Built-in lines plus everything Polly remembered from players.
+/// Voice/pitch metadata is intentionally skipped: this codebase has no TTS subsystem.
+/mob/living/simple_animal/parrot/Polly/proc/get_static_list_of_phrases()
+	var/static/list/phrases_to_return = list()
+	if(length(phrases_to_return))
+		return phrases_to_return.Copy()
+
+	phrases_to_return += speech_buffer.Copy() // must come first!!!
+	phrases_to_return += list(
+		":e Проверьте кристалл, долбоёбы!",
+		":e О БОЖЕ, ОН ВОТ-ВОТ РАССЛОИТСЯ, ВЫЗЫВАЙТЕ ШАТТЛ!",
+		":e КТО ЗАБРАЛ ЭТИ ЧЕРТОВЫ МОДСЬЮТЫ?",
+		":e Подключите соляры, бездельники!",
+		"Поли хочет крекер!",
+	)
+	switch(determine_special_poly())
+		if(POLY_DEFAULT)
+			phrases_to_return += pick("...живой?", "Это не рай для попугаев!", "Я живу, я умираю, я снова живу!", "Пустота отступает!")
+		if(POLY_LONGEST_SURVIVAL)
+			phrases_to_return += pick("...[longest_survival].", "Вещи, которые я видел...!", "Я прожил множество жизней!", "Да кто вы по сравнению со мной?!")
+		if(POLY_BEATING_DEATHSTREAK)
+			phrases_to_return += pick("Чего вы ждёте?!", "Насилие порождает насилие!", "Кровь! Кровь!!!", "Ну попробуйте меня трахнуть, да я вас сам трахну, ублюдки, онанисты чертовы, будь вы прокляты!")
+		if(POLY_CONSECUTIVE_ROUND)
+			phrases_to_return += pick("...опять?", "Нет, это же был конец!", "Выпустите меня!!!", "Это никогда не закончится!!!")
+
+	return phrases_to_return.Copy()
+
+/// Which flavour of Poly we have, based on the statistics from memory.
+/mob/living/simple_animal/parrot/Polly/proc/determine_special_poly()
+	if(rounds_survived == longest_survival)
+		return POLY_LONGEST_SURVIVAL
+	else if(rounds_survived == longest_deathstreak)
+		return POLY_BEATING_DEATHSTREAK
+	else if(rounds_survived > 0)
+		return POLY_CONSECUTIVE_ROUND
+	return POLY_DEFAULT
+
+/// Description, colour and chattiness for the current Poly incarnation.
+/mob/living/simple_animal/parrot/Polly/proc/apply_special_poly_status()
+	switch(determine_special_poly())
+		if(POLY_LONGEST_SURVIVAL)
+			desc += " Стар, как грех, но такой же крикливый, как и всегда. Утверждается, что он прожил [rounds_survived] смен(-ы)."
+			speak_chance = 20 //His hubris has made him more annoying/easier to justify killing
+			if(!color)
+				add_atom_colour("#EEEE22", FIXED_COLOUR_PRIORITY)
+		if(POLY_BEATING_DEATHSTREAK)
+			desc += " Визги [-rounds_survived] мёртвых попугаев раздаются звоном в ваших ушах..."
+			if(!color)
+				add_atom_colour("#BB7777", FIXED_COLOUR_PRIORITY)
+		if(POLY_CONSECUTIVE_ROUND)
+			desc += " Более [rounds_survived] смен(-ы) без \"ужасающих\" \"инцидентов\"!"
 
 /mob/living/simple_animal/parrot/Polly/say(message, bubble_type,var/list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	. = ..()
 	if(. && !client && prob(5) && prob(5) && CONFIG_GET(string/chat_squawk_tag)) //Only the one true bird may speak across dimensions.
 		send2chat(new /datum/tgs_message_content("Поли опять что-то кричит... \"[message]\""), CONFIG_GET(string/chat_squawk_tag))
 
-/mob/living/simple_animal/parrot/Polly/BiologicalLife(delta_time, times_fired)
-	if(!(. = ..()))
-		return
-	if(!stat && SSticker.current_state == GAME_STATE_FINISHED && !memory_saved)
-		Write_Memory(FALSE)
-		memory_saved = TRUE
-
 /mob/living/simple_animal/parrot/Polly/death(gibbed)
 	if(!memory_saved)
 		Write_Memory(TRUE)
-	if(rounds_survived == longest_survival || rounds_survived == longest_deathstreak || prob(0.666))
+	memory_saved = TRUE
+	var/special_status = determine_special_poly()
+	if(special_status == POLY_LONGEST_SURVIVAL || special_status == POLY_BEATING_DEATHSTREAK || prob(0.666))
 		var/mob/living/simple_animal/parrot/Polly/ghost/G = new(loc)
 		if(mind)
 			mind.transfer_to(G)
@@ -960,6 +1086,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 			transfer_ckey(G)
 	..(gibbed)
 
+/// Reads the memory of the parrot and updates the necessary variables.
 /mob/living/simple_animal/parrot/Polly/proc/Read_Memory()
 	var/saved_color
 	if(fexists("data/npc_saves/Poly.sav")) //legacy compatability to convert old format to new
@@ -973,7 +1100,10 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		var/json_file = file("data/npc_saves/Poly.json")
 		if(!fexists(json_file))
 			return
-		var/list/json = json_decode(file2text(json_file))
+		var/json_text = file2text(json_file)
+		if(!rustg_json_is_valid(json_text)) // don't crash on a truncated/tampered save
+			return
+		var/list/json = json_decode(json_text)
 		speech_buffer = json["phrases"]
 		rounds_survived = json["roundssurvived"]
 		longest_survival = json["longestsurvival"]
@@ -984,7 +1114,11 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	if(!isnull(saved_color))
 		add_atom_colour(json_decode(saved_color), FIXED_COLOUR_PRIORITY)
 
+/// Writes remembered phrases and survival statistics to disk exactly once.
 /mob/living/simple_animal/parrot/Polly/proc/Write_Memory(dead)
+	if(memory_saved) // no second write after death or a round-end callback
+		return FALSE
+
 	var/json_file = file("data/npc_saves/Poly.json")
 	var/list/file_data = list()
 	if(islist(speech_buffer))
@@ -1008,8 +1142,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 			file_data["color"] = json_encode(color)
 		else
 			file_data["color"] = null
-	fdel(json_file)
-	WRITE_FILE(json_file, json_encode(file_data))
+	rustg_file_write(json_encode(file_data), json_file)
+	memory_saved = TRUE
+	return TRUE
 
 /mob/living/simple_animal/parrot/Polly/ratvar_act()
 	playsound(src, 'sound/magic/clockwork/fellowship_armory.ogg', 75, TRUE)
@@ -1023,6 +1158,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	color = "#FFFFFF"
 	alpha = 77
 	speak_chance = 20
+	sentience_type = SENTIENCE_BOSS // players must not mindswap into a literal god-bird
 	status_flags = GODMODE
 	incorporeal_move = INCORPOREAL_MOVE_BASIC
 	butcher_results = list(/obj/item/ectoplasm = 1)
@@ -1046,14 +1182,24 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	..()
 
 /mob/living/simple_animal/parrot/Polly/ghost/proc/Possess(mob/living/carbon/human/H)
-	if(!ishuman(H))
+	if(!ishuman(H) || H.stat == DEAD || LAZYLEN(H.buckled_mobs) >= H.max_buckled_mobs)
 		return
 	var/datum/disease/parrot_possession/P = new
 	P.parrot = src
 	forceMove(H)
 	H.ForceContractDisease(P)
 	parrot_interest = null
+	H.add_filter(POLY_POSSESS_FILTER, 2, list("type" = "outline", "color" = POLY_POSSESS_GLOW, "size" = 2))
+	var/filter = H.get_filter(POLY_POSSESS_FILTER)
+	if(filter)
+		animate(filter, alpha = 200, time = 2 SECONDS, loop = -1)
+		animate(alpha = 60, time = 2 SECONDS)
 	H.visible_message("<span class='danger'>[src] dive bombs into [H]'s chest and vanishes!</span>", "<span class='userdanger'>[src] dive bombs into your chest, vanishing! This can't be good!</span>")
+
+/// Removes the possession outline when the ghost leaves its host.
+/mob/living/simple_animal/parrot/Polly/ghost/proc/cleanup_possession_filter(mob/living/carbon/human/host)
+	if(host)
+		host.remove_filter(POLY_POSSESS_FILTER)
 
 
 /mob/living/simple_animal/parrot/clock_hawk
