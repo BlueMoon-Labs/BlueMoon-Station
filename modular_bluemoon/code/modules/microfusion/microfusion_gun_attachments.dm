@@ -109,6 +109,21 @@
 	new_fire_sound = 'sound/weapons/heavy_shot_suppressed.ogg'
 	suppresses = TRUE
 
+/obj/item/microfusion_gun_attachment/barrel/suppressor/emag_act(mob/user)
+	if(obj_flags & EMAGGED)
+		return FALSE
+	..()
+	obj_flags |= EMAGGED
+	icon_state = "attachment_suppressor_cat"
+	overlay_state = icon_state
+	new_fire_sound = 'modular_bluemoon/code/modules/microfusion/sound/suppressor_cat.ogg'
+	update_appearance()
+	var/obj/item/gun/microfusion/rifle = loc
+	if(istype(rifle) && rifle.attachments.Find(src))
+		rifle.update_attachments()
+	balloon_alert(user, "мяу!")
+	return TRUE
+
 /obj/item/microfusion_gun_attachment/barrel/honk
 	name = "bananium phase emitter upgrade"
 	desc = "A honksperimental barrel attachment that makes your lasers funnier."
