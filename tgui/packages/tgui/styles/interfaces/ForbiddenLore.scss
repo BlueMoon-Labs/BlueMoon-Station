@@ -246,6 +246,7 @@
   }
   &__traits--plus li::before { content: '+'; left: 2px; opacity: 1; }
   &__traits--minus li::before { content: '\2212'; left: 2px; color: var(--faded); opacity: 1; }
+  &__facts li.HereticBook__forkChosen::before { content: '\2713'; opacity: 1; }
   &__steps {
     counter-reset: heretic-step;
     list-style: none;

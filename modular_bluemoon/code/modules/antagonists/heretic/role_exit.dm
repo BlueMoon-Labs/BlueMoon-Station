@@ -96,6 +96,7 @@
 /// Снимает знания пути и возвращает за них очки. Общие и побочные знания остаются. Возвращает list(очки, побочные, рассыпано клинков).
 /datum/antagonist/heretic/proc/release_path(mob/living/body)
 	var/datum/heretic_path/old_path = GLOB.heretic_paths[selected_path]
+	drop_subpath(body)
 	var/crumbled = 0
 	for(var/knowledge_type in old_path?.knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]

@@ -130,6 +130,33 @@ describe('Гримуар еретика', () => {
     expect(screen.getByText('Действует с выбора пути, без затрат знаний.')).toBeTruthy();
   });
 
+  test('развилка пути видна до выбора, а выбранный вариант отмечен и назван в состоянии', async () => {
+    const subpath = {
+      title: 'Пепелище', button: 'Выбрать пепелище', stage_id: '/datum/eldritch_knowledge/mad_mask', stage_name: 'Маска безумия', stage: 5,
+      options: [
+        { id: 'ash_smoke', name: 'Чад', text: 'Дым после Угасания.' },
+        { id: 'ash_pyre', name: 'Пал', text: 'Огонь Угасания шире.' },
+        { id: 'ash_post', name: 'Дозор', text: 'Пост в извещателе.' },
+      ],
+    };
+    const withFork = (data: ForbiddenLoreData) => ({ ...data, paths: data.paths.map((path) => (path.id === 'Ash' ? { ...path, subpath } : path)) });
+    const { store } = setupStore(withFork(makeData()));
+    const view = await renderBook();
+    fireEvent.click(screen.getByRole('button', { name: 'Пепел' }));
+    const fork = await screen.findByRole('region', { name: 'Развилка: Пепелище' });
+    expect(within(fork).getByText(/ступени V, «Маска безумия»/)).toBeTruthy();
+    expect(within(fork).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Чад. Дым после Угасания.', 'Пал. Огонь Угасания шире.', 'Дозор. Пост в извещателе.']);
+    expect(within(fork).queryByText(/выбрано/)).toBeNull();
+    act(() => store.dispatch(backendUpdate({ data: withFork(makeData({ selected_path: 'Ash', path_stage: 5, subpath: 'ash_pyre', subpath_state: 'Пепелище: Пал.' })) })));
+    view.rerender(<ForbiddenLoreContent />);
+    const chosenFork = await screen.findByRole('region', { name: 'Развилка: Пепелище' });
+    expect(within(chosenFork).getByText('Пепелище: Пал.')).toBeTruthy();
+    const chosen = within(chosenFork).getAllByRole('listitem').filter((item) => item.getAttribute('aria-current') === 'true');
+    expect(chosen.map((item) => item.textContent)).toEqual(['Пал, выбрано. Огонь Угасания шире.']);
+    fireEvent.click(screen.getByRole('button', { name: 'Ржавчина' }));
+    expect(screen.queryByRole('region', { name: /^Развилка/ })).toBeNull();
+  });
+
   test.each(makeData().paths)('$name: дело и прогресс видны под разворотом и в охоте', async (path) => {
     const deed = { name: `Дело: ${path.name}`, desc: `Действие пути ${path.name}.`, hint: '', next_step: `Шаг пути ${path.name}.`, tier: 0, max_tier: 3, progress: 1, goal: 2, counted: 1 };
     const { store } = setupStore(makeData({ selected_path: path.id, path_stage: 1, deed }));

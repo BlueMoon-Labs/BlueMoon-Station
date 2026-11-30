@@ -354,6 +354,7 @@
 #include "heretic_side_lore.dm"
 #include "heretic_side_ranged.dm"
 #include "heretic_sounds.dm"
+#include "heretic_subpaths.dm"
 #include "hilbert_room_slices.dm"
 #include "hitscan_beam_effects.dm"
 #include "hitscan_substep_skip.dm"

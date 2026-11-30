@@ -88,6 +88,7 @@
 			GLOB.reality_smash_track.RemoveMind(owner)
 		if(owner.special_role == ROLE_HERETIC)
 			owner.special_role = null
+	drop_subpath(owner?.current)
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_lose(owner?.current)
@@ -111,11 +112,14 @@
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_body_lose(old_body)
 		knowledge.innate?.unbind()
+	var/datum/heretic_subpath/chosen = subpath_datum()
+	chosen?.on_body_lose(src, old_body)
 	. = ..()
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_body_gain(new_body)
 		knowledge.bind_innate(new_body)
+	chosen?.on_body_gain(src, new_body)
 	update_combat_resource_alert(FALSE, new_body)
 
 /datum/antagonist/heretic/proc/equip_cultist()
@@ -347,6 +351,7 @@
 	researched_knowledge[initialized_knowledge.type] = initialized_knowledge
 	initialized_knowledge.combat_resource_owner = WEAKREF(src)
 	initialized_knowledge.on_gain(owner?.current)
+	refresh_subpath_power()
 	update_combat_resource_alert()
 	return TRUE
 
@@ -367,6 +372,9 @@
 /datum/antagonist/heretic/antag_panel()
 	var/list/parts = list()
 	parts += ..()
+	var/datum/heretic_path/path = GLOB.heretic_paths[selected_path]
+	var/datum/heretic_subpath/chosen = subpath_datum()
+	parts += "<b>Путь:</b> [path ? path.name : "не выбран"][chosen ? ", [path.subpath_title]: [chosen.name]" : ""]"
 	parts += "<b>Текущие цели живого сердца:</b>"
 	if(!hunt_target)
 		parts += "Отсутствует."

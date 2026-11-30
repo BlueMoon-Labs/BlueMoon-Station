@@ -207,6 +207,7 @@
 			"innate_desc" = initial(innate.desc),
 			"strengths" = list(path.strengths),
 			"weaknesses" = list(path.weaknesses),
+			"subpath" = path.subpath_codex_data(),
 		))
 		for(var/index in 1 to length(path.knowledge))
 			entries += list(list(path.knowledge[index], index, "path", path.id))
@@ -254,6 +255,8 @@
 		"ascended" = heretic.ascended,
 		"selected_path" = heretic.selected_path,
 		"path_stage" = heretic.path_stage,
+		"subpath" = heretic.subpath,
+		"subpath_state" = heretic.subpath_state(),
 		"knowledge_state" = knowledge_state(heretic),
 		"passive_upgrades" = heretic.passive_upgrade_data(),
 		"combat_resource" = null,

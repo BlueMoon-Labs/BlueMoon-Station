@@ -38,6 +38,8 @@
 	return list(recall_power)
 
 /datum/antagonist/heretic/proc/collect_combat_spells(list/spells)
+	if(!QDELETED(subpath_power))
+		spells |= subpath_power
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		if(!QDELETED(knowledge.combat_power))

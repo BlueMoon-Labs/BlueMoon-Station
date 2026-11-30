@@ -29,6 +29,16 @@ type HereticPath = {
   weaknesses: string[];
   innate_name?: string;
   innate_desc?: string;
+  subpath?: SubpathFork | null;
+};
+
+type SubpathFork = {
+  title: string;
+  button: string;
+  stage_id: string;
+  stage_name: string;
+  stage: number;
+  options: { id: string; name: string; text: string }[];
 };
 
 type Knowledge = {
@@ -90,6 +100,8 @@ export type ForbiddenLoreData = {
   ascended: BooleanLike;
   selected_path: string | null;
   path_stage: number;
+  subpath?: string | null;
+  subpath_state?: string;
   paths: HereticPath[];
   knowledge: Knowledge[];
   rituals: Ritual[];
@@ -557,6 +569,28 @@ const PathTraits = ({ title, lines, tone }: { title: string; lines: string[]; to
   );
 };
 
+const PathFork = ({ path }: { path: HereticPath }) => {
+  const { data } = useLoreBackend();
+  const fork = path.subpath;
+  if (!fork?.options.length) return null;
+  const own = data.selected_path === path.id;
+  const chosen = own ? data.subpath : null;
+  return (
+    <section className="HereticBook__section" aria-label={`Развилка: ${fork.title}`}>
+      <h3>Развилка: {fork.title}</h3>
+      <p className="HereticBook__note">Открывается на ступени {numeral(fork.stage)}, «{fork.stage_name}». Кнопка «{fork.button}» даёт один из трёх вариантов; сменить его можно только сбросом пути.</p>
+      {own && !!data.subpath_state && <p className="HereticBook__lead">{plainText(data.subpath_state)}</p>}
+      <ul className="HereticBook__facts">
+        {fork.options.map((option) => (
+          <li key={option.id} className={chosen === option.id ? 'HereticBook__forkChosen' : undefined} aria-current={chosen === option.id ? 'true' : undefined}>
+            <b className="HereticBook__runIn">{option.name}{chosen === option.id ? ', выбрано' : ''}.</b> {plainText(option.text)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
 const PathEntry = ({ path, openKnowledge }: { path: HereticPath; openKnowledge: () => void }) => {
   const { data, act } = useLoreBackend();
   const exit = data.role_exit;
@@ -599,6 +633,7 @@ const PathEntry = ({ path, openKnowledge }: { path: HereticPath; openKnowledge: 
           <p className="HereticBook__note">Действует с выбора пути, без затрат знаний.</p>
         </section>
       )}
+      <PathFork path={path} />
       {choosing && (moreTraits || (!!steps && (!!path.craft || !!path.capture || !!path.escape))) && (
         <details className="HereticBook__fold">
           <summary>Ещё о пути</summary>
