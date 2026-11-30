@@ -155,6 +155,10 @@ Difficulty: Insanely Hard
 	move_to_delay = 3
 	loot = list(/obj/item/clothing/head/goatpope)
 
+///Землетрясение стоит на месте: do_after срывается от любого шага
+/mob/living/simple_animal/hostile/megafauna/king/can_ai_controller_move()
+	return !stop_automated_movement
+
 /mob/living/simple_animal/hostile/megafauna/king/Retaliate()
 	..()
 	if(stat == CONSCIOUS && prob(5))

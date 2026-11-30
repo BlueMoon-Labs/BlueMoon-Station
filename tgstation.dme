@@ -25,6 +25,7 @@
 #include "code\__BLUEMOONCODE\plug13.dm"
 #include "code\__BLUEMOONCODE\_DEFINES\ai_aim.dm"
 #include "code\__BLUEMOONCODE\_DEFINES\ai_boss.dm"
+#include "code\__BLUEMOONCODE\_DEFINES\ai_boss_sand.dm"
 #include "code\__BLUEMOONCODE\_DEFINES\ai_morale.dm"
 #include "code\__BLUEMOONCODE\_DEFINES\ai_threat.dm"
 #include "code\__BLUEMOONCODE\_DEFINES\antag_opt_in.dm"
