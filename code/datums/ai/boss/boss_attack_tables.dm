@@ -121,13 +121,16 @@
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/ai_ability_prelude()
 	anger_modifier = clamp(((maxHealth - health) / 50), 0, 20)
-	blood_warp() //легаси: безусловный варп перед каждым залпом
+	//sand OpenFire: варп и шлепки по крови перед каждым залпом
+	blood_warp()
+	bloodsmacks()
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/can_use_ai_ability(atom/target)
 	return !charging
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/ai_blood_spray()
 	INVOKE_ASYNC(src, PROC_REF(blood_spray))
+	INVOKE_ASYNC(src, PROC_REF(bloodsmacks))
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/ai_charge()
 	INVOKE_ASYNC(src, PROC_REF(charge))
@@ -136,11 +139,12 @@
 	INVOKE_ASYNC(src, PROC_REF(triple_charge))
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/build_ai_attack_table()
+	//sand OpenFire без слотерлингов: брызги 25%, иначе рывок, ниже половины здоровья тройной.
+	//Счёт рывка 13 + 5 фазовых против 6 у брызг - те же 3:1.
 	return list(
-		new /datum/boss_attack("blood spray", PROC_REF(ai_blood_spray), 5 SECONDS, 9),
-		new /datum/boss_attack("slaughterlings", PROC_REF(slaughterlings), 8 SECONDS, 6),
-		new /datum/boss_attack("charge", PROC_REF(ai_charge), 6 SECONDS, 12, 2, INFINITY, 0.5),
-		new /datum/boss_attack("triple charge", PROC_REF(ai_triple_charge), 8 SECONDS, 12, 2, INFINITY, 0, 0.5),
+		new /datum/boss_attack("blood spray", PROC_REF(ai_blood_spray), 5 SECONDS, 6),
+		new /datum/boss_attack("charge", PROC_REF(ai_charge), 6 SECONDS, 13, 2, INFINITY, 0.5),
+		new /datum/boss_attack("triple charge", PROC_REF(ai_triple_charge), 8 SECONDS, 13, 2, INFINITY, 0, 0.5),
 	)
 
 // ===== Легион =====

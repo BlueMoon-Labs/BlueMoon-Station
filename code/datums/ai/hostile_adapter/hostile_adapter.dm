@@ -156,7 +156,7 @@
 	return !swooping
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/can_ai_controller_move()
-	return !charging
+	return !charging && !warping
 
 /mob/living/simple_animal/hostile/megafauna/legion/can_ai_controller_move()
 	return !charging
