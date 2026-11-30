@@ -631,14 +631,14 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/void
 	name = "Зимний предел"
-	desc = "Потратьте осколок зимы: создайте поле 5×5 на 15 секунд, новое заменяет прежнее. Враги в нём замедляются, охлаждаются и теряют голос."
+	desc = "Потратьте осколок зимы: создайте поле 5×5 на 15 секунд, новое заменяет прежнее. Враги в нём замедляются, охлаждаются и теряют голос. Буран ставит поле 7×7 на 12 секунд. Белая тишина поднимает поле под ближайшей своей лампой в инее на виду в 7 клетках, и лампы в поле гаснут до его конца."
 	summary = "За осколок поле 5×5 на 15 секунд сковывает, холодит и глушит врагов."
 	action_icon_state = "void_boundary"
 	knowledge_type = /datum/eldritch_knowledge/base_void
 
 /obj/effect/proc_holder/spell/self/heretic_power/void/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/void(get_turf(user), user.mind)
+	knowledge.combat_zone = heretic_void_combat_zone(knowledge, user)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/void(get_turf(user))
 	playsound(user, HERETIC_VOID_EDGE_SOUND, 60, TRUE)

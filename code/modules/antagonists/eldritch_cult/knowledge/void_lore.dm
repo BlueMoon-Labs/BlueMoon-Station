@@ -218,6 +218,7 @@
 		"Взрыв: 15 холодовых ожогов, замедление на 4 секунды, охлаждение и молчание.",
 		"Взрыв даёт осколок зимы.",
 		"Замедление от хватки и метки обновляется, но не складывается.",
+		"Ступень открывает стужу: Вальс - дуэль вплотную, Буран - контроль поля, Белая тишина - засада в темноте.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Я научился отмечать людей, которым суждено услышать снег."
@@ -297,7 +298,7 @@
 	details = list(
 		"Каждый удар: 8 холодовых ожогов и замедление на 4 секунды.",
 		"ЛКМ клинком по отмеченному врагу в поле зрения до 5 клеток: вы встаёте рядом и бьёте.",
-		"Сдвиг восстанавливается 8 секунд, к цели в своей Бесконечной пустоте - 2 секунды.",
+		"Сдвиг восстанавливается 8 секунд (у Вальса 6), к цели в своей Бесконечной пустоте - 2 секунды.",
 		"Готовность видна при осмотре клинка; рядом с целью нужна свободная клетка.",
 		"Защита от магии спасает от холода и сдвига.",
 	)
@@ -362,9 +363,14 @@
 	playsound(destination, HERETIC_VOID_BLINK_IN_SFX, 50, TRUE)
 	new /obj/effect/temp_visual/voidin(departure)
 	new /obj/effect/temp_visual/voidout(destination)
-	COOLDOWN_START(src, blink_cooldown, in_own_domain(user, victim) ? HERETIC_VOID_DOMAIN_BLINK_COOLDOWN : HERETIC_VOID_BLINK_COOLDOWN)
+	COOLDOWN_START(src, blink_cooldown, blink_cooldown_for(user, victim))
 	blade.melee_attack_chain(user, victim, attackchain_flags = ATTACK_IGNORE_CLICKDELAY)
 	return TRUE
+
+/datum/eldritch_knowledge/void_blade_upgrade/proc/blink_cooldown_for(mob/living/user, mob/living/victim)
+	if(in_own_domain(user, victim))
+		return HERETIC_VOID_DOMAIN_BLINK_COOLDOWN
+	return subpath_is(HERETIC_SUBPATH_VOID_WALTZ) ? HERETIC_VOID_WALTZ_BLINK_COOLDOWN : HERETIC_VOID_BLINK_COOLDOWN
 
 /datum/eldritch_knowledge/void_blade_upgrade/proc/in_own_domain(mob/living/user, mob/living/victim)
 	var/datum/status_effect/heretic_domain/presence = victim.has_status_effect(/datum/status_effect/heretic_domain)
@@ -387,7 +393,7 @@
 	name = "Притяжение пустоты"
 	summary = "Тянет видимых врагов в 3 клетках на 2 шага к вам, а стоящих вплотную валит на 2 секунды."
 	details = list(
-		"Враги в 3 клетках сдвигаются к вам на 2 шага и замедляются на 4 секунды.",
+		"Враги в 3 клетках (у Бурана в 4) сдвигаются к вам на 2 шага и замедляются на 4 секунды.",
 		"Кто уже стоял вплотную, получает 20 ушибов и падает на 2 секунды.",
 		"Препятствия останавливают притяжение; пристёгнутых и закреплённых не тянет.",
 		"Защита от магии спасает. Перезарядка 40 секунд.",
@@ -403,6 +409,7 @@
 	summary = "Меняет вас местами с живым существом на открытом полу в поле зрения."
 	details = list(
 		"Укажите живое существо в 15 клетках: вы меняетесь местами.",
+		"Вальс: нажатие на себя включает обмен двух других - укажите первого, затем второго.",
 		"Враждебная цель после обмена замедляется на 4 секунды.",
 		"Пристёгнутых, закреплённых и защищённых от магии не поменять; в зонах без телепортации обмен не работает.",
 		"Перезарядка 30 секунд.",

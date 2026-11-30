@@ -1433,7 +1433,7 @@
 /obj/effect/proc_holder/spell/targeted/void_pull
 	heretic_stun_check = TRUE
 	name = "Притяжение пустоты"
-	desc = "Притяните видимых врагов в пределах трёх клеток на два шага к себе и замедлите на 4 секунды. Те, кто уже стоит вплотную, получают 20 ушибов и падают на 2 секунды."
+	desc = "Притяните видимых врагов в пределах трёх клеток на два шага к себе и замедлите на 4 секунды. Те, кто уже стоит вплотную, получают 20 ушибов и падают на 2 секунды. Буран тянет с четырёх клеток."
 	summary = "Тянет к вам врагов в 3 клетках, а тех, кто стоит вплотную, валит с ног."
 	invocation_type = "whisper"
 	invocation = "VISA'GALIS TRAUK'IMAS"
@@ -1448,7 +1448,8 @@
 /obj/effect/proc_holder/spell/targeted/void_pull/cast(list/targets, mob/user)
 	playsound(user, HERETIC_VOID_PULL_SOUND, 55, TRUE)
 	new /obj/effect/temp_visual/voidin(user.drop_location())
-	for(var/mob/living/victim in view(3, user))
+	var/reach = heretic_subpath_of(user) == HERETIC_SUBPATH_VOID_BLIZZARD ? HERETIC_VOID_BLIZZARD_PULL_RANGE : 3
+	for(var/mob/living/victim in view(reach, user))
 		if(!isturf(victim.loc) || victim.anchored || victim.buckled || !heretic_can_affect(user, victim))
 			continue
 		victim.apply_status_effect(/datum/status_effect/heretic_void_chill)
@@ -1467,7 +1468,7 @@
 /obj/effect/proc_holder/spell/pointed/boogie_woogie
 	heretic_stun_check = TRUE
 	name = "Аплодисменты пустоты"
-	desc = "Хлопните в ладоши и поменяйтесь местами с выбранной целью в 15 клетках. После успешного обмена враждебная цель замедляется на 4 секунды. Перезарядка 30 секунд. На ЦентКоме и в других зонах без телепортации не работает."
+	desc = "Хлопните в ладоши и поменяйтесь местами с выбранной целью в 15 клетках. После успешного обмена враждебная цель замедляется на 4 секунды. Перезарядка 30 секунд. На ЦентКоме и в других зонах без телепортации не работает. Вальс: нажмите на себя, чтобы менять местами двух других - укажите первого, затем второго."
 	summary = "Обмен местами с живым существом в поле зрения раз в 30 секунд."
 	school = "transmutation"
 	charge_max = HERETIC_VOID_APPLAUSE_COOLDOWN
@@ -1478,10 +1479,16 @@
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "void_applause"
 	action_background_icon_state = "bg_ecult"
+	self_castable = TRUE
+	/// Вальс: обмен двух других вместо себя с целью.
+	var/swap_others = FALSE
+	var/datum/weakref/first_partner
 
 /obj/effect/proc_holder/spell/pointed/boogie_woogie/cast(list/targets, mob/user)
 	if(!length(targets) || !can_target(targets[1], user, TRUE))
 		heretic_revert_cast(user)
+		return
+	if(heretic_subpath_of(user) == HERETIC_SUBPATH_VOID_WALTZ && waltz_cast(targets[1], user))
 		return
 	var/mob/living/victim = targets[1]
 	var/turf/victim_turf = get_turf(victim)
@@ -1504,6 +1511,8 @@
 /obj/effect/proc_holder/spell/pointed/boogie_woogie/can_target(atom/target, mob/user, silent)
 	if(!..())
 		return FALSE
+	if(target == user && heretic_subpath_of(user) == HERETIC_SUBPATH_VOID_WALTZ)
+		return TRUE
 	if(!heretic_check(user, isliving(target) && target != user, silent, "Выберите другое живое существо."))
 		return FALSE
 	var/mob/living/victim = target
