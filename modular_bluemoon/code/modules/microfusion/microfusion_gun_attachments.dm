@@ -68,7 +68,7 @@
 	overlay_state = "attachment_superheat"
 	heat_addition = 90
 	projectile_override = /obj/item/projectile/beam/laser/microfusion/superheated
-	new_fire_sound = 'modular_bluemoon/code/modules/microfusion/sound/vaporize.ogg'
+	new_fire_sound = 'modular_bluemoon/code/modules/modular_laser_rifle/sounds/vaporize.ogg'
 
 /obj/item/microfusion_gun_attachment/barrel/hellfire
 	name = "hellfire emitter upgrade"
@@ -78,7 +78,7 @@
 	heat_addition = 50
 	power_usage = 20
 	projectile_override = /obj/item/projectile/beam/laser/microfusion/hellfire
-	new_fire_sound = 'modular_bluemoon/code/modules/microfusion/sound/melt.ogg'
+	new_fire_sound = 'modular_bluemoon/code/modules/modular_laser_rifle/sounds/melt.ogg'
 
 /obj/item/microfusion_gun_attachment/barrel/repeater
 	name = "repeating phase emitter upgrade"

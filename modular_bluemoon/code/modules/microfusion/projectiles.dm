@@ -3,7 +3,7 @@
 	projectile_type = /obj/item/projectile/beam/laser/microfusion
 	e_cost = 100
 	select_name = "laser"
-	fire_sound = 'modular_bluemoon/code/modules/microfusion/sound/laser_1.ogg'
+	fire_sound = 'modular_bluemoon/code/modules/modular_laser_rifle/sounds/laser.ogg'
 
 /obj/item/ammo_casing/energy/laser/microfusion/Initialize(mapload, obj/item/ammo_casing/energy/laser/microfusion/previous_lens)
 	if(previous_lens)

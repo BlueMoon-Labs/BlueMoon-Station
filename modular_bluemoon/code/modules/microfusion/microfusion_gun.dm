@@ -11,7 +11,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_HEAVY
 	obj_flags = UNIQUE_RENAME
-	fire_sound = 'modular_bluemoon/code/modules/microfusion/sound/laser_1.ogg'
+	fire_sound = 'modular_bluemoon/code/modules/modular_laser_rifle/sounds/laser.ogg'
 	fire_sound_volume = 100
 	empty_chamber_sound = 'modular_bluemoon/code/modules/microfusion/sound/dry_fire.ogg'
 	var/cell_type = /obj/item/stock_parts/cell/microfusion

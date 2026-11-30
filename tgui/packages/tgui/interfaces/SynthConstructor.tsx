@@ -1,4 +1,5 @@
 import { toArray } from 'common/collections';
+import { BooleanLike } from 'common/react';
 import { ReactNode, useState } from 'react';
 
 import { useBackend, useSharedState } from '../backend';
@@ -33,19 +34,19 @@ type Tab = 'build' | 'chassis' | 'modules' | 'body' | 'resources';
 type Slot = {
   id: string;
   label: string;
-  occupied: boolean;
+  occupied: BooleanLike;
   name: string;
   type?: string;
   style?: string | null;
-  style_changeable?: boolean;
-  styles?: string[];
+  style_changeable?: BooleanLike;
+  styles?: string[] | null;
 };
 
 type GenitalOption = {
   id: string;
   label: string;
-  enabled: boolean;
-  disabled?: boolean;
+  enabled: BooleanLike;
+  disabled?: BooleanLike;
 };
 
 type GenitalValue = {
@@ -56,7 +57,55 @@ type GenitalValue = {
   options?: string[];
   min?: number;
   max?: number;
-  enabled: boolean;
+  enabled: BooleanLike;
+};
+
+type SynthConstructorData = {
+  screens: string[];
+  limb_styles: string[];
+  size_min: number;
+  size_max: number;
+  hair_styles: string[];
+  facial_styles: string[];
+  gender_options: { value: string; displayText: string }[];
+  busy: BooleanLike;
+  suggested_first: string;
+  suggested_last: string;
+  selected_size: number;
+  selected_screen: string;
+  selected_hair: string;
+  selected_facial: string;
+  selected_gender: string;
+  assemblies_built: number;
+  assembly_id: string;
+  assembly_serial: string;
+  cell_occupied: BooleanLike;
+  cell_name: string;
+  cell_percent: number;
+  mind_source: string;
+  stored_metal: number;
+  stored_glass: number;
+  stored_plastic: number;
+  material_capacity: number;
+  required_metal: number;
+  required_glass: number;
+  required_plastic: number;
+  estimated_time_seconds: number;
+  assembly_progress: number;
+  assembly_remaining_seconds: number;
+  assembly_status_text: string;
+  assembly_part_tier: number;
+  preinstalled_software: string;
+  preview_icon: string | null;
+  implants: { id: string; name: string }[];
+  genitals_enabled: BooleanLike;
+  genital_options: GenitalOption[];
+  genital_size_options: GenitalValue[];
+  genital_color_options: { id: string; label: string; value: string; enabled: BooleanLike }[];
+  missing_optional_parts: string[];
+  bodyparts: Slot[];
+  organs: Slot[];
+  issues: string[];
 };
 
 const HELP = [
@@ -114,10 +163,8 @@ const SERIES_CODES: Record<string, string> = {
   Mixed: 'MIX',
 };
 
-const getSeriesCode = (data: any): string => {
-  const styles = toArray(data.bodyparts)
-    .filter((slot: Slot) => slot.occupied && slot.style)
-    .map((slot: Slot) => slot.style as string);
+const getSeriesCode = (bodyparts: Slot[]): string => {
+  const styles = bodyparts.flatMap((slot) => (slot.occupied && slot.style ? [slot.style] : []));
   const series = styles.length && styles.every((style) => style === styles[0]) ? styles[0] : 'Mixed';
   return SERIES_CODES[series] || series.slice(0, 4).toUpperCase();
 };
@@ -168,7 +215,7 @@ const PartTable = (props: { slots: Slot[]; busy: boolean; limbStyles: string[] }
   </Table>
 );
 
-const PreviewPanel = (props: { icon?: string; name: string; assemblyId: string }) => (
+const PreviewPanel = (props: { icon: string | null; name: string; assemblyId: string }) => (
   <div
     style={{
       minHeight: 260,
@@ -189,7 +236,7 @@ const PreviewPanel = (props: { icon?: string; name: string; assemblyId: string }
 );
 
 const OrderTab = () => {
-  const { act, data } = useBackend();
+  const { act, data } = useBackend<SynthConstructorData>();
   const [firstName, setFirstName] = useSharedState<string>('synth_first_name', data.suggested_first || '');
   const [lastName, setLastName] = useSharedState<string>('synth_last_name', data.suggested_last || '');
   const busy = !!data.busy;
@@ -296,7 +343,7 @@ const OrderTab = () => {
                 <Dropdown
                   width="100%"
                   options={genderOptions}
-                  selected={Number(data.selected_gender)}
+                  selected={data.selected_gender}
                   disabled={busy}
                   onSelected={(value) => act('set_gender', { gender: value })}
                 />
@@ -348,10 +395,10 @@ const OrderTab = () => {
 };
 
 const ChassisTab = () => {
-  const { act, data } = useBackend();
+  const { act, data } = useBackend<SynthConstructorData>();
   const busy = !!data.busy;
   const bodyparts: Slot[] = toArray(data.bodyparts);
-  const implants = toArray(data.implants);
+  const implants: SynthConstructorData['implants'] = toArray(data.implants);
   const missing: string[] = toArray(data.missing_optional_parts);
   return (
     <>
@@ -388,7 +435,7 @@ const ChassisTab = () => {
 };
 
 const ModulesTab = () => {
-  const { act, data } = useBackend();
+  const { act, data } = useBackend<SynthConstructorData>();
   const busy = !!data.busy;
   const organs: Slot[] = toArray(data.organs);
   return (
@@ -472,80 +519,78 @@ const GenitalValueRow = (props: { option: GenitalValue }) => {
 };
 
 const BodyTab = () => {
-  const { act, data } = useBackend();
+  const { act, data } = useBackend<SynthConstructorData>();
   const enabled = !!data.genitals_enabled;
   const options: GenitalOption[] = toArray(data.genital_options);
   const values: GenitalValue[] = toArray(data.genital_size_options);
-  const colors = toArray(data.genital_color_options);
+  const colors: SynthConstructorData['genital_color_options'] = toArray(data.genital_color_options);
   return (
-    <>
-      <NtFrame
-        title="Половые системы"
-        help={
-          <NtHelpTopics
-            topics={[
-              {
-                title: 'Взаимосвязи',
-                icon: 'venus-mars',
-                lines: [
-                  'Семенники требуют половой член, матка - вагину, анус - ягодицы.',
-                  'Все системы могут быть установлены одновременно.',
-                ],
-              },
-            ]}
-          />
-        }
-        buttons={
-          <Button.Checkbox
-            checked={enabled}
-            content={enabled ? 'Модуль включён' : 'Модуль выключен'}
-            onClick={() => act('toggle_genitals', { enabled: enabled ? 0 : 1 })}
-          />
-        }>
-        {!enabled ? (
-          <NoticeBox info>Половые системы не будут установлены. Пластик для них не расходуется.</NoticeBox>
-        ) : (
-          <>
-            <NoticeBox info>Выберите органы, типы, размеры и цвета. Изменения сразу видны в предпросмотре.</NoticeBox>
-            <LabeledList>
-              {options.map((option) => (
-                <GenitalOptionRow key={option.id} option={option} />
-              ))}
-            </LabeledList>
-            <Box mt={1} bold>
-              Типы и размеры
-            </Box>
-            <LabeledList>
-              {values.map((option) => (
-                <GenitalValueRow key={option.id} option={option} />
-              ))}
-            </LabeledList>
-            <Box mt={1} bold>
-              Цвета
-            </Box>
-            <LabeledList>
-              {colors.map((color) => (
-                <LabeledList.Item
-                  key={color.id}
-                  label={color.label}
-                  buttons={
-                    <>
-                      <ColorBox color={`#${color.value || 'FFFFFF'}`} width="2rem" height="1.7rem" />
-                      <Button
-                        icon="palette"
-                        content="Выбрать"
-                        disabled={!color.enabled}
-                        onClick={() => act('set_genital_color', { color_id: color.id })}
-                      />
-                    </>
-                  }
-                />
-              ))}
-            </LabeledList>
-          </>
-        )}
-      </NtFrame>
-    </>
+    <NtFrame
+      title="Половые системы"
+      help={
+        <NtHelpTopics
+          topics={[
+            {
+              title: 'Взаимосвязи',
+              icon: 'venus-mars',
+              lines: [
+                'Семенники требуют половой член, матка - вагину, анус - ягодицы.',
+                'Все системы могут быть установлены одновременно.',
+              ],
+            },
+          ]}
+        />
+      }
+      buttons={
+        <Button.Checkbox
+          checked={enabled}
+          content={enabled ? 'Модуль включён' : 'Модуль выключен'}
+          onClick={() => act('toggle_genitals', { enabled: enabled ? 0 : 1 })}
+        />
+      }>
+      {!enabled ? (
+        <NoticeBox info>Половые системы не будут установлены. Пластик для них не расходуется.</NoticeBox>
+      ) : (
+        <>
+          <NoticeBox info>Выберите органы, типы, размеры и цвета. Изменения сразу видны в предпросмотре.</NoticeBox>
+          <LabeledList>
+            {options.map((option) => (
+              <GenitalOptionRow key={option.id} option={option} />
+            ))}
+          </LabeledList>
+          <Box mt={1} bold>
+            Типы и размеры
+          </Box>
+          <LabeledList>
+            {values.map((option) => (
+              <GenitalValueRow key={option.id} option={option} />
+            ))}
+          </LabeledList>
+          <Box mt={1} bold>
+            Цвета
+          </Box>
+          <LabeledList>
+            {colors.map((color) => (
+              <LabeledList.Item
+                key={color.id}
+                label={color.label}
+                buttons={
+                  <>
+                    <ColorBox color={`#${color.value || 'FFFFFF'}`} width="2rem" height="1.7rem" />
+                    <Button
+                      icon="palette"
+                      content="Выбрать"
+                      disabled={!color.enabled}
+                      onClick={() => act('set_genital_color', { color_id: color.id })}
+                    />
+                  </>
+                }
+              />
+            ))}
+          </LabeledList>
+        </>
+      )}
+    </NtFrame>
   );
 };
 
@@ -575,7 +620,7 @@ const MaterialBar = (props: { label: string; have: number; need: number; capacit
 };
 
 const ResourcesTab = () => {
-  const { data } = useBackend();
+  const { data } = useBackend<SynthConstructorData>();
   const issues: string[] = toArray(data.issues);
   return (
     <>
@@ -593,7 +638,7 @@ const ResourcesTab = () => {
       </NtFrame>
       <NtFrame title="Техническое состояние" minor>
         <NtLine label="ID сборки">{data.assembly_id}</NtLine>
-        <NtLine label="Маркировка">Серия {getSeriesCode(data)} · ID {data.assembly_serial}</NtLine>
+        <NtLine label="Маркировка">Серия {getSeriesCode(toArray(data.bodyparts))} · ID {data.assembly_serial}</NtLine>
         <NtLine label="Собрано синтетиков">{data.assemblies_built || 0}</NtLine>
         <NtLine label="Уровень деталей">T{data.assembly_part_tier}</NtLine>
         <NtLine label="Время сборки">{data.estimated_time_seconds} с</NtLine>
@@ -616,7 +661,7 @@ const ResourcesTab = () => {
 };
 
 export const SynthConstructor = (props) => {
-  const { data } = useBackend();
+  const { data } = useBackend<SynthConstructorData>();
   const [tab, setTab] = useState<Tab>('build');
   const issues: string[] = toArray(data.issues);
   const modules: Slot[] = toArray(data.organs);
@@ -659,7 +704,7 @@ export const SynthConstructor = (props) => {
               </NtReadout>
             </>
           }
-          menu={<NtMenu items={tabs} selected={tab} onSelect={setTab} />}>
+          menu={<NtMenu<Tab> items={tabs} selected={tab} onSelect={setTab} />}>
           {views[tab]}
         </NtScreen>
       </Window.Content>

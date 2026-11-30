@@ -378,7 +378,7 @@
 			return TRUE
 
 		if("set_gender")
-			var/new_gender = text2num(params["gender"])
+			var/new_gender = params["gender"]
 			selected_gender = (new_gender == FEMALE) ? FEMALE : MALE
 			return TRUE
 
@@ -1902,11 +1902,11 @@
 	UnregisterSignal(parent, COMSIG_ATOM_ATTACK_GHOST)
 	return ..()
 
-/datum/component/synth_shell_activator/proc/on_attack_ghost(mob/dead/observer/user)
+/datum/component/synth_shell_activator/proc/on_attack_ghost(datum/source, mob/dead/observer/user)
 	SIGNAL_HANDLER
 	if(QDELETED(spawner))
 		return
-	spawner.attack_ghost(user, FALSE)
+	INVOKE_ASYNC(spawner, TYPE_PROC_REF(/atom, attack_ghost), user, FALSE)
 	return COMPONENT_NO_ATTACK_HAND
 
 /obj/effect/mob_spawn/human/synth_shell
