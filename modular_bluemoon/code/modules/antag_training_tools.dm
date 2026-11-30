@@ -624,6 +624,14 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	arena = null
 	return ..()
 
+/// Хвост к отказу Свинца без стрелков: телу полигона - где взять стреляющую цель.
+/proc/antag_training_shooter_hint(mob/user, count = 1)
+	if(!antag_training_body_session(user))
+		return ""
+	var/target_name = GLOB.antag_training_creatures["armed"]["name"]
+	var/how_many = count > 1 ? "[count] цели «[target_name]»" : "цель «[target_name]»"
+	return " На полигоне стреляет [how_many] с галочкой «Стреляет»: пульт, вкладка «Цели»."
+
 /// «Человек с пистолетом»: помнит выданный пистолет и подбирает его с пола; с галочкой «Стреляет» бьёт учебными пулями по создателю цели и его отряду, пока видит их на полигоне.
 /datum/component/antag_training_shooter
 	var/datum/weakref/arena_ref

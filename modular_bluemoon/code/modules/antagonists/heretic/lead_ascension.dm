@@ -282,7 +282,7 @@
 	if(!lit_crucibles())
 		return "Все Литейные тигли погасли: выстрелы станции больше не зовут вас."
 	if(!last_shot_turf || world.time > last_shot_at + HERETIC_LEAD_SHOT_MEMORY)
-		return "За последние [HERETIC_LEAD_SHOT_MEMORY / (1 SECONDS)] секунд на станции никто не стрелял из огнестрела."
+		return "За последние [HERETIC_LEAD_SHOT_MEMORY / (1 SECONDS)] секунд [simulated ? "на полигоне" : "на станции"] никто не стрелял из огнестрела.[antag_training_shooter_hint(user)]"
 	if(user.buckled || user.anchored || HAS_TRAIT(user, TRAIT_NO_TELEPORT))
 		return "Что-то держит вас на месте: на выстрел не уйти."
 	var/turf/destination = shot_landing()

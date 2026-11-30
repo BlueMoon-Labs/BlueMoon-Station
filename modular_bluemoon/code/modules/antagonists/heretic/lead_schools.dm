@@ -269,7 +269,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 	if(user.has_status_effect(/datum/status_effect/heretic_lead_standoff))
 		return "Мгновение уже идёт."
 	if(manual && count_crowd() < HERETIC_LEAD_STANDOFF_SHOOTERS)
-		return "Мексиканской дуэли нет: на вас должны смотреть стволы хотя бы [HERETIC_LEAD_STANDOFF_SHOOTERS] вооружённых врагов. Само Мгновение начнётся, когда за [HERETIC_LEAD_STANDOFF_WINDOW / (1 SECONDS)] секунды в вас выстрелят [HERETIC_LEAD_STANDOFF_SHOOTERS] разных стрелка в [HERETIC_LEAD_UNDER_FIRE_RANGE] клетках."
+		return "Мексиканской дуэли нет: на вас должны смотреть стволы хотя бы [HERETIC_LEAD_STANDOFF_SHOOTERS] вооружённых врагов. Само Мгновение начнётся, когда за [HERETIC_LEAD_STANDOFF_WINDOW / (1 SECONDS)] секунды в вас выстрелят [HERETIC_LEAD_STANDOFF_SHOOTERS] разных стрелка в [HERETIC_LEAD_UNDER_FIRE_RANGE] клетках.[antag_training_shooter_hint(user, HERETIC_LEAD_STANDOFF_SHOOTERS)]"
 	return null
 
 /// Мгновение: щелчки курков и кольцо под ногами, чужие пули рядом вязнут, следующие выстрелы Шестизарядника мгновенные и прицельные.

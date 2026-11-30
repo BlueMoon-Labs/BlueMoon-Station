@@ -123,6 +123,11 @@
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(session.current_body)
 	var/datum/eldritch_knowledge/base_lead/lead = heretic.get_knowledge(/datum/eldritch_knowledge/base_lead)
 	TEST_ASSERT_EQUAL(length(lead.hex_guns(gunman)), 1, "Сглаз ствола берёт пистолет цели.")
+	lead.school = HERETIC_LEAD_SCHOOL_GUNSLINGER
+	var/standoff_reason = lead.standoff_block_reason(session.current_body)
+	TEST_ASSERT(findtext(standoff_reason, "«[GLOB.antag_training_creatures["armed"]["name"]]»") && findtext(standoff_reason, "«Стреляет»"), "Отказ Мгновения на полигоне ведёт к стреляющим целям: [standoff_reason]")
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human)
+	TEST_ASSERT_EQUAL(antag_training_shooter_hint(crew), "", "Вне полигона подсказки о стрелках нет.")
 	TEST_ASSERT(gun.training_origin?.resolve() == arena, "Пистолет принадлежит полигону и не уйдёт с него.")
 	TEST_ASSERT(session.delete_target(gunman), "Цель удаляется.")
 	TEST_ASSERT(QDELETED(gun), "Пистолет удаляется вместе с целью.")
