@@ -175,6 +175,8 @@
 		qdel(query_add_ban)
 		return "Failed to add ban"
 	qdel(query_add_ban)
+	if(appearance_paint_ban_role(job) && (bantype == BANTYPE_JOB_PERMA || (bantype == BANTYPE_JOB_TEMP && duration > 0)))
+		refresh_appearance_paint_bans(ckey, job, duration, reason)
 	var/datum/admin_help/AH = null
 	if(!suppress_feedback)
 		to_chat(usr, "<span class='adminnotice'>Ban saved to database.</span>")
@@ -288,7 +290,7 @@
 		to_chat(usr, "Cancelled")
 		return
 
-	var/datum/db_query/query_edit_ban_get_details = SSdbcore.NewQuery("SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), duration, reason FROM [format_table_name("ban")] WHERE id = [banid]")
+	var/datum/db_query/query_edit_ban_get_details = SSdbcore.NewQuery("SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), duration, reason, job FROM [format_table_name("ban")] WHERE id = [banid]")
 	if(!query_edit_ban_get_details.warn_execute())
 		qdel(query_edit_ban_get_details)
 		return
@@ -297,11 +299,13 @@
 	var/p_key				//(banned) Player key
 	var/duration			//Old duration
 	var/reason				//Old reason
+	var/job
 
 	if(query_edit_ban_get_details.NextRow())
 		p_key = query_edit_ban_get_details.item[1]
 		duration = query_edit_ban_get_details.item[2]
 		reason = query_edit_ban_get_details.item[3]
+		job = query_edit_ban_get_details.item[4]
 	else
 		to_chat(usr, "Invalid ban id. Contact the database admin")
 		qdel(query_edit_ban_get_details)
@@ -347,13 +351,15 @@
 		else
 			to_chat(usr, "Cancelled")
 			return
+	if(appearance_paint_ban_role(job))
+		refresh_appearance_paint_bans(ckey(p_key))
 
 /datum/admins/proc/DB_ban_unban_by_id(id)
 
 	if(!check_rights(R_BAN))
 		return
 
-	var/sql = "SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey) FROM [format_table_name("ban")] WHERE id = [id]"
+	var/sql = "SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), job FROM [format_table_name("ban")] WHERE id = [id]"
 
 	if(!SSdbcore.Connect())
 		return
@@ -361,12 +367,14 @@
 	var/ban_number = 0 //failsafe
 
 	var/p_key
+	var/job
 	var/datum/db_query/query_unban_get_ckey = SSdbcore.NewQuery(sql)
 	if(!query_unban_get_ckey.warn_execute())
 		qdel(query_unban_get_ckey)
 		return
 	while(query_unban_get_ckey.NextRow())
 		p_key = query_unban_get_ckey.item[1]
+		job = query_unban_get_ckey.item[2]
 		ban_number++;
 	qdel(query_unban_get_ckey)
 
@@ -391,6 +399,8 @@
 		qdel(query_unban)
 		return
 	qdel(query_unban)
+	if(appearance_paint_ban_role(job))
+		refresh_appearance_paint_bans(ckey(p_key))
 	message_admins("[key_name_admin(usr)] has lifted [p_key]'s ban.")
 
 	GLOB.bot_event_sending_que += list(list(

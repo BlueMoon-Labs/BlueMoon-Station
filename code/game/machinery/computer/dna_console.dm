@@ -378,7 +378,7 @@
 		//data["diskMutations"] = tgui_diskette_mutations
 		data["storage"]["disk"] = tgui_diskette_mutations
 		data["diskHasMakeup"] = (LAZYLEN(diskette.genetic_makeup_buffer) > 0)
-		data["diskMakeupBuffer"] = diskette.genetic_makeup_buffer.Copy()
+		data["diskMakeupBuffer"] = diskette.genetic_makeup_buffer - list("hair_paint", "facial_hair_paint")
 	else
 		data["hasDisk"] = FALSE
 		data["diskCapacity"] = 0
@@ -1223,6 +1223,7 @@
 				"UE"=scanner_occupant.dna.unique_enzymes,
 				"name"=scanner_occupant.real_name,
 				"blood_type"=scanner_occupant.dna.blood_type)
+			hair_paint_capture(scanner_occupant, genetic_makeup_buffer[buffer_index])
 
 			return
 
@@ -1327,6 +1328,8 @@
 			// If we successfully created an injector, don't forget to set the new
 			//  ready timer.
 			if(I)
+				if(I.fields["UI"])
+					hair_paint_copy_features(buffer_slot, I.fields)
 				injectorready = world.time + INJECTOR_TIMEOUT
 
 			return
@@ -1643,7 +1646,8 @@
 				to_chat(usr,"<span class='warning'>Генетическая информация повреждена, невозможно применить данные.</span>")
 				return FALSE
 			scanner_occupant.dna.uni_identity = buffer_slot["UI"]
-			scanner_occupant.updateappearance(mutations_overlay_update=1)
+			hair_paint_copy_features(buffer_slot, scanner_occupant.dna.features)
+			scanner_occupant.updateappearance(mutations_overlay_update=1, restore_hair_paint = TRUE)
 			scanner_occupant.radiation += rad_increase
 			scanner_occupant.domutcheck()
 			return TRUE
@@ -1669,7 +1673,8 @@
 				to_chat(usr,"<span class='warning'>Генетическая информация повреждена, невозможно применить данные.</span>")
 				return FALSE
 			scanner_occupant.dna.uni_identity = buffer_slot["UI"]
-			scanner_occupant.updateappearance(mutations_overlay_update=1)
+			hair_paint_copy_features(buffer_slot, scanner_occupant.dna.features)
+			scanner_occupant.updateappearance(mutations_overlay_update=1, restore_hair_paint = TRUE)
 			scanner_occupant.real_name = buffer_slot["name"]
 			scanner_occupant.name = buffer_slot["name"]
 			scanner_occupant.dna.unique_enzymes = buffer_slot["UE"]
@@ -1805,7 +1810,7 @@
 
 	for(var/i=1, i <= NUMBER_OF_BUFFERS, i++)
 		if(genetic_makeup_buffer[i])
-			tgui_genetic_makeup["[i]"] = genetic_makeup_buffer[i].Copy()
+			tgui_genetic_makeup["[i]"] = genetic_makeup_buffer[i] - list("hair_paint", "facial_hair_paint")
 		else
 			tgui_genetic_makeup["[i]"] = null
 

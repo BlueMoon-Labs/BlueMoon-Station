@@ -2779,7 +2779,7 @@
 		var/datum/dna/new_dna = data["desired_dna"]
 		new_dna.transfer_identity(C, TRUE)
 		C.real_name = new_dna.real_name
-		C.updateappearance(mutcolor_update = TRUE)
+		C.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 		C.domutcheck()
 	..()
 
@@ -2787,7 +2787,7 @@
 	if(original_dna)
 		original_dna.transfer_identity(C, TRUE)
 		C.real_name = original_dna.real_name
-		C.updateappearance(mutcolor_update = TRUE)
+		C.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 		C.domutcheck()
 	..()
 

@@ -65,7 +65,8 @@
 		var/mob/living/carbon/human/human_avatar = avatar
 		var/mob/living/carbon/human/human_old_body = old_body
 		human_avatar.real_name = human_old_body.real_name
-		human_avatar.updateappearance(mutcolor_update = TRUE)
+		human_avatar.copy_painted_hair_from(human_old_body)
+		human_avatar.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 
 	update_avatar_id()
 	avatar.mind.assigned_role = "Bit Avatar"

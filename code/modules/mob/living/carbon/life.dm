@@ -520,8 +520,16 @@
 				if(mut == UI_CHANGED)
 					if(dna.previous["UI"])
 						dna.uni_identity = merge_text(dna.uni_identity,dna.previous["UI"])
+						var/list/snapshot = dna.previous["hair_paint_snapshot"]
+						if(snapshot)
+							hair_paint_copy_features(snapshot, dna.features)
+							if(ishuman(src) && ("grad_style" in snapshot))
+								var/mob/living/carbon/human/human = src
+								human.grad_style = snapshot["grad_style"]
+								human.grad_color = snapshot["grad_color"]
 						updateappearance(mutations_overlay_update=1)
 						dna.previous.Remove("UI")
+					dna.previous.Remove("hair_paint_snapshot")
 					dna.temporary_mutations.Remove(mut)
 					continue
 				if(mut == UE_CHANGED)
