@@ -2000,3 +2000,184 @@
 	var/final_text = heretic_codex_text(/datum/eldritch_knowledge/final_eldritch/tide_final)
 	TEST_ASSERT(findtext(final_text, "в [HERETIC_TIDE_SPRING_COUNT] источниках воды") && findtext(final_text, "на 0,5 в секунду"), "Кодекс называет число родников и лечение.")
 	TEST_ASSERT_EQUAL(HERETIC_TIDE_SPRING_HEAL, 0.5, "Текст лечения совпадает с дефайном.")
+
+/// Колесо таймеров проходит срок отката Прибоя: sleep отмеряет только мировое время.
+/datum/unit_test/proc/await_tide_backwash()
+	var/deadline = world.time + HERETIC_TIDE_SURF_BACKWASH_DELAY + 1
+	var/list/budget = new_wait_budget(HERETIC_TIDE_SURF_BACKWASH_DELAY + 1 SECONDS, "откат Прибоя")
+	while(timer_wheel_time() <= deadline)
+		if(!wait_budget_tick(budget))
+			return FALSE
+	return TRUE
+
+/datum/unit_test/proc/choose_test_subpath(datum/antagonist/heretic/heretic, stage_type, id)
+	heretic.gain_knowledge(stage_type)
+	return heretic.choose_subpath(heretic.owner.current, id)
+
+/// Омут: Захлёб в своей воде 7 секунд, в простой луже 5, перезарядка 30; помощь по своему прорыву утягивает в изнанку тонущую у другого прорыва цель охоты, раз в 90 секунд; без варианта такой двери нет.
+/datum/unit_test/heretic_tide_subpath_maelstrom/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	allocated += new /datum/heretic_test_station_level(start.z)
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_TIDE)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/tide_drown)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	var/datum/eldritch_knowledge/spell/tide_drown/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/tide_drown)
+	var/turf/origin = get_turf(user)
+	var/obj/structure/sink/near_sink = allocate(/obj/structure/sink, get_step(origin, EAST))
+	var/obj/structure/sink/far_sink = allocate(/obj/structure/sink, locate(origin.x + 4, origin.y + 4, origin.z))
+	TEST_ASSERT(tide.open_breach(near_sink, user), "Ближний прорыв открыт.")
+	TEST_ASSERT(tide.open_breach(far_sink, user), "Дальний прорыв открыт.")
+	var/turf/drowning_spot = locate(origin.x + 4, origin.y + 3, origin.z)
+	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, drowning_spot)
+	var/datum/status_effect/heretic_tide_drowning/drowning = victim.apply_status_effect(/datum/status_effect/heretic_tide_drowning, tide)
+	TEST_ASSERT_NOTNULL(drowning, "Цель тонет у дальнего прорыва.")
+	TEST_ASSERT(abs(drowning.duration - world.time - HERETIC_TIDE_DROWN_DURATION) < 1, "Без варианта захлёб в своей воде длится [HERETIC_TIDE_DROWN_DURATION / (1 SECONDS)] секунд.")
+	TEST_ASSERT_EQUAL(length(tide.drain_pull_doors(user, near_sink)), 0, "Без Омута тонущую у другого прорыва цель не утянуть.")
+	TEST_ASSERT_EQUAL(tide.on_drain_hand(near_sink, user), NONE, "Без Омута рука по прорыву работает как обычно.")
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/tide_bell, HERETIC_SUBPATH_TIDE_MAELSTROM), "Омут выбирается.")
+	TEST_ASSERT_EQUAL(knowledge.granted_spell.charge_max, HERETIC_TIDE_MAELSTROM_DROWN_COOLDOWN, "С Омутом Захлёб перезаряжается [HERETIC_TIDE_MAELSTROM_DROWN_COOLDOWN / (1 SECONDS)] секунд.")
+	var/mob/living/carbon/human/bystander = allocate(/mob/living/carbon/human, locate(origin.x, origin.y + 4, origin.z))
+	tide.wet_floor(get_turf(bystander))
+	TEST_ASSERT(!tide.on_own_water(bystander) && tide.on_wet_floor(bystander), "Посторонний стоит в простой луже.")
+	var/datum/status_effect/heretic_tide_drowning/puddle_drowning = bystander.apply_status_effect(/datum/status_effect/heretic_tide_drowning, tide)
+	TEST_ASSERT(abs(puddle_drowning.duration - world.time - HERETIC_TIDE_DROWN_DURATION) < 1, "В простой луже захлёб и с Омутом длится [HERETIC_TIDE_DROWN_DURATION / (1 SECONDS)] секунд.")
+	var/mob/living/carbon/human/swimmer = allocate(/mob/living/carbon/human, locate(origin.x + 3, origin.y + 4, origin.z))
+	TEST_ASSERT(tide.on_own_water(swimmer), "Второй посторонний стоит в воде дальнего прорыва.")
+	var/datum/status_effect/heretic_tide_drowning/deep_drowning = swimmer.apply_status_effect(/datum/status_effect/heretic_tide_drowning, tide)
+	TEST_ASSERT(abs(deep_drowning.duration - world.time - HERETIC_TIDE_MAELSTROM_DROWN_DURATION) < 1, "С Омутом захлёб в своей воде длится [HERETIC_TIDE_MAELSTROM_DROWN_DURATION / (1 SECONDS)] секунд.")
+
+	var/list/doors = tide.drain_pull_doors(user, near_sink)
+	TEST_ASSERT_EQUAL(length(doors), 1, "У ближнего прорыва видна только цель охоты у дальнего.")
+	var/label = doors[1]
+	TEST_ASSERT(findtext(label, "Прорыв - ") && findtext(label, victim.real_name), "Выбор назван прорывом и целью: [label]")
+	TEST_ASSERT_EQUAL(length(tide.drain_pull_doors(user, far_sink)), 0, "Не стоя у прорыва, через него никого не утянуть.")
+	TEST_ASSERT(tide.drain_pull(user, near_sink, label), "Тонущую цель охоты утягивает через слив.")
+	TEST_ASSERT(heretic.pocket_holds(victim), "Цель в изнанке.")
+	TEST_ASSERT(heretic.pocket.contains(user), "Еретик в изнанке с целью.")
+	TEST_ASSERT_EQUAL(heretic.pocket.entry_turf, drowning_spot, "Вход изнанки - у дальнего прорыва.")
+	TEST_ASSERT(abs(tide.drain_pull_cooldown - world.time - HERETIC_TIDE_MAELSTROM_PULL_COOLDOWN) < 1, "Перезарядка слива [HERETIC_TIDE_MAELSTROM_PULL_COOLDOWN / (1 SECONDS)] секунд.")
+	heretic.pocket.collapse("проверка")
+	heretic.drop_subpath(user)
+	TEST_ASSERT_EQUAL(knowledge.granted_spell.charge_max, 40 SECONDS, "Без Омута Захлёб снова перезаряжается 40 секунд.")
+
+/// Сток: до 5 прорывов, уход в слив на давление дешевле и раз в 40 секунд; в своей воде - и из крепкой хватки за давление сверху, на сухом и в наручниках - нет.
+/datum/unit_test/heretic_tide_subpath_drain/Run()
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_TIDE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	var/turf/origin = get_turf(user)
+	var/obj/structure/sink/near_sink = allocate(/obj/structure/sink, get_step(origin, EAST))
+	var/obj/structure/sink/far_sink = allocate(/obj/structure/sink, locate(origin.x + 4, origin.y + 4, origin.z))
+	TEST_ASSERT(tide.open_breach(near_sink, user), "Ближний прорыв открыт.")
+	TEST_ASSERT(tide.open_breach(far_sink, user), "Дальний прорыв открыт.")
+	TEST_ASSERT(tide.on_own_water(user), "Еретик стоит в воде ближнего прорыва.")
+	var/mob/living/carbon/human/guard = allocate(/mob/living/carbon/human, get_step(origin, WEST))
+	guard.start_pulling(user, supress_message = TRUE)
+	guard.setGrabState(GRAB_AGGRESSIVE)
+	tide.combat_resource = 4
+	TEST_ASSERT(findtext(tide.dive_failure(user, near_sink, far_sink), "крепко держат"), "Без Стока из крепкой хватки в слив не уйти.")
+	guard.stop_pulling()
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/tide_bell, HERETIC_SUBPATH_TIDE_DRAIN), "Сток выбирается.")
+	TEST_ASSERT_EQUAL(tide.dive_cost(near_sink, far_sink), HERETIC_TIDE_DIVE_COST - 1, "Со Стоком уход дешевле на 1.")
+	TEST_ASSERT_EQUAL(tide.dive_power.charge_max, HERETIC_TIDE_DRAIN_DIVE_COOLDOWN, "Со Стоком уход перезаряжается [HERETIC_TIDE_DRAIN_DIVE_COOLDOWN / (1 SECONDS)] секунд.")
+	var/list/resource = tide.get_combat_resource_data()
+	TEST_ASSERT(findtext(resource["state"], "Прорывов: 2 из [HERETIC_TIDE_DRAIN_BREACH_LIMIT]"), "Запас силы считает до [HERETIC_TIDE_DRAIN_BREACH_LIMIT] прорывов.")
+	guard.start_pulling(user, supress_message = TRUE)
+	guard.setGrabState(GRAB_AGGRESSIVE)
+	tide.combat_resource = HERETIC_TIDE_DIVE_COST - 1
+	TEST_ASSERT(findtext(tide.dive_failure(user, near_sink, far_sink), "крепкой хватки"), "Рывок из хватки стоит давление сверху.")
+	tide.combat_resource = HERETIC_TIDE_DIVE_COST - 1 + HERETIC_TIDE_DRAIN_GRAB_COST
+	TEST_ASSERT_NULL(tide.dive_failure(user, near_sink, far_sink), "Со Стоком в своей воде из крепкой хватки уйти можно.")
+	var/obj/effect/proc_holder/spell/self/heretic_tide/dive/spell = tide.dive_power
+	TEST_ASSERT(spell.can_cast(user, TRUE, TRUE), "Кнопка ухода доступна в крепкой хватке.")
+	TEST_ASSERT(tide.dive(user, near_sink, far_sink), "Еретик уходит в слив из крепкой хватки: [tide.tide_failure]")
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(far_sink), "Еретик вышел у дальнего прорыва.")
+	TEST_ASSERT_EQUAL(tide.combat_resource, 0, "Рывок съел всё давление.")
+	TEST_ASSERT(guard.pulling != user, "Хватка разорвана.")
+
+	var/turf/dry = locate(origin.x, origin.y + 4, origin.z)
+	user.forceMove(dry)
+	guard.forceMove(get_step(dry, EAST))
+	guard.start_pulling(user, supress_message = TRUE)
+	guard.setGrabState(GRAB_AGGRESSIVE)
+	tide.combat_resource = 4
+	TEST_ASSERT(!tide.on_own_water(user), "Еретик на сухом.")
+	TEST_ASSERT(findtext(tide.dive_failure(user, near_sink, far_sink), "крепко держат"), "На сухом крепкая хватка держит и со Стоком.")
+	TEST_ASSERT(!spell.can_cast(user, TRUE, TRUE), "На сухом кнопка ухода в крепкой хватке недоступна.")
+	guard.stop_pulling()
+	user.forceMove(get_step(near_sink, NORTH))
+	user.handcuffed = new /obj/item/restraints/handcuffs(user)
+	user.update_handcuffed()
+	TEST_ASSERT(findtext(tide.dive_failure(user, near_sink, far_sink), "наручник"), "Наручники держат и со Стоком.")
+	QDEL_NULL(user.handcuffed)
+	user.update_handcuffed()
+
+	var/list/sinks = list()
+	for(var/offset in list(list(2, 2), list(3, 1), list(0, 2), list(2, 4)))
+		var/obj/structure/sink/extra = allocate(/obj/structure/sink, locate(origin.x + offset[1], origin.y + offset[2], origin.z))
+		sinks += extra
+		TEST_ASSERT(tide.open_breach(extra, user), "Прорыв открывается: [extra].")
+	TEST_ASSERT_EQUAL(length(tide.breaches), HERETIC_TIDE_DRAIN_BREACH_LIMIT, "Со Стоком держатся [HERETIC_TIDE_DRAIN_BREACH_LIMIT] прорывов.")
+	TEST_ASSERT(!(near_sink in tide.breaches), "Шестой прорыв вытесняет старейший.")
+	TEST_ASSERT(far_sink in tide.breaches, "Второй прорыв на месте.")
+
+/// Прибой: через секунду после Сброса задетые откатываются на клетку назад и бьются о преграду; после сброса воды отката нет; колокол - 3 секунды, воронка - 16.
+/datum/unit_test/heretic_tide_subpath_surf/Run()
+	var/turf/center = get_step(run_loc_floor_bottom_left, NORTH)
+	var/datum/antagonist/heretic/heretic = allocate_heretic(center)
+	heretic.selected_path = PATH_TIDE
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_tide)
+	var/mob/living/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	var/turf/far = locate(center.x + 2, center.y, center.z)
+	var/turf/near = get_step(center, EAST)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, far)
+	ADD_TRAIT(victim, TRAIT_NOSLIPWATER, REF(src))
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Сброс без варианта.")
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Волна притягивает цель вплотную.")
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Без Прибоя отката нет.")
+
+	TEST_ASSERT_NULL(choose_test_subpath(heretic, /datum/eldritch_knowledge/tide_bell, HERETIC_SUBPATH_TIDE_SURF), "Прибой выбирается.")
+	victim.forceMove(far)
+	victim.SetKnockdown(0)
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Сброс с Прибоем.")
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Первая волна притягивает цель.")
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(get_turf(victim), far, "Через секунду волна откатывает цель на клетку назад.")
+
+	victim.forceMove(far)
+	victim.SetKnockdown(0)
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Второй Сброс с Прибоем.")
+	var/obj/blocker = allocate(/obj, far)
+	blocker.density = TRUE
+	victim.SetKnockdown(0)
+	var/brute_before = victim.getBruteLoss()
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Преграда держит откат.")
+	TEST_ASSERT(abs(victim.getBruteLoss() - brute_before - 8) < 0.001, "Откат о преграду - 8 ушибов: [victim.getBruteLoss() - brute_before].")
+	TEST_ASSERT(victim.IsKnockdown(), "Откат о преграду сбивает с ног.")
+	qdel(blocker)
+
+	victim.forceMove(far)
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Третий Сброс с Прибоем.")
+	tide.clear_tide()
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "После сброса воды пути отката нет.")
+
+	var/datum/eldritch_knowledge/tide_bell/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/tide_bell)
+	TEST_ASSERT(recipe.on_finished_recipe(user, list(), get_turf(user)), "Обряд создаёт колокол.")
+	var/obj/item/heretic_path_relic/tide_bell/bell = recipe.new_path_relic_ref.resolve()
+	allocated += bell
+	user.put_in_hands(bell)
+	TEST_ASSERT(bell.ring(user), "Колокол звонит.")
+	TEST_ASSERT(abs(bell.relic_cooldown - world.time - HERETIC_TIDE_SURF_BELL_COOLDOWN) < 1, "С Прибоем колокол готов через [HERETIC_TIDE_SURF_BELL_COOLDOWN / (1 SECONDS)] секунды.")
+	var/obj/structure/heretic_tide_well/well = allocate(/obj/structure/heretic_tide_well, locate(center.x + 3, center.y + 3, center.z), tide)
+	TEST_ASSERT(abs(well.expires_at - world.time - HERETIC_TIDE_SURF_WELL_LIFETIME) < 1, "С Прибоем воронка держится [HERETIC_TIDE_SURF_WELL_LIFETIME / (1 SECONDS)] секунд.")
