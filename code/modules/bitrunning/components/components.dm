@@ -7,6 +7,7 @@
 	var/datum/avatar_help_text/help_datum
 	var/nohit = TRUE
 	var/disconnecting = FALSE
+	var/linked_damage_multiplier = 0.5
 
 /datum/component/avatar_connection/Initialize(
 	datum/mind/old_mind,
@@ -17,7 +18,7 @@
 	copy_body,
 	)
 
-	if(!isliving(parent) || !isliving(old_body) || !old_mind || !server.is_operational || !pod.is_operational)
+	if(!isliving(parent) || !isliving(old_body) || !old_mind || isnull(server) || isnull(pod) || !server.is_operational || !pod.is_operational)
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/avatar = parent
@@ -28,6 +29,20 @@
 	pod.avatar_ref = WEAKREF(avatar)
 	server_ref = WEAKREF(server)
 	server.avatar_connection_refs.Add(WEAKREF(src))
+
+	if(copy_body && ishuman(avatar) && ishuman(old_body))
+		var/mob/living/carbon/human/human_avatar = avatar
+		var/mob/living/carbon/human/human_old_body = old_body
+		if(!isnull(human_old_body.dna))
+			human_old_body.dna.transfer_identity(human_avatar, transfer_SE = TRUE, copy_clothing = TRUE)
+		human_avatar.real_name = human_old_body.real_name
+		human_avatar.name = human_old_body.real_name
+		human_avatar.updateappearance(mutcolor_update = TRUE)
+		human_avatar.update_body()
+		human_avatar.update_hair()
+		var/datum/component/simple_bodycam/bodycam = human_avatar.GetComponent(/datum/component/simple_bodycam)
+		if(bodycam?.bodycam)
+			bodycam.bodycam.c_tag = "Avatar [human_avatar.real_name]"
 
 	avatar.PossessByPlayer(old_body.key)
 	start_virtual_ambience(avatar)
@@ -47,7 +62,7 @@
 	RegisterSignal(avatar.mind, COMSIG_MIND_TRANSFERRED, PROC_REF(on_mind_transfer))
 #endif
 
-	var/datum/action/avatar_domain_info/help_action = locate() in avatar.actions
+	var/datum/action/avatar_domain_info/help_action = locate(/datum/action/avatar_domain_info) in avatar.actions
 	if(isnull(help_action))
 		help_datum = new(help_text)
 		help_action = new(help_datum)
@@ -60,12 +75,6 @@
 	if(!locate(/datum/action/bitrunning_emergency_disconnect) in avatar.actions)
 		var/datum/action/bitrunning_emergency_disconnect/emergency_action = new()
 		emergency_action.Grant(avatar)
-
-	if(copy_body && ishuman(avatar) && ishuman(old_body))
-		var/mob/living/carbon/human/human_avatar = avatar
-		var/mob/living/carbon/human/human_old_body = old_body
-		human_avatar.real_name = human_old_body.real_name
-		human_avatar.updateappearance(mutcolor_update = TRUE)
 
 	update_avatar_id()
 	avatar.mind.assigned_role = "Bit Avatar"
@@ -100,6 +109,10 @@
 
 /datum/component/avatar_connection/UnregisterFromParent()
 	REMOVE_TRAIT(parent, TRAIT_TEMPORARY_BODY, REF(src))
+	REMOVE_TRAIT(parent, TRAIT_NO_MINDSWAP, REF(src))
+	var/mob/living/old_body = old_body_ref?.resolve()
+	if(!QDELETED(old_body))
+		REMOVE_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 	UnregisterSignal(parent, list(
 		COMSIG_BITRUNNER_ALERT_SEVER,
 		COMSIG_BITRUNNER_CACHE_SEVER,
@@ -121,7 +134,7 @@
 
 /datum/component/avatar_connection/proc/update_avatar_id()
 	var/mob/living/avatar = parent
-	var/obj/item/card/id/our_id = locate() in avatar.GetAllContents()
+	var/obj/item/card/id/our_id = locate(/obj/item/card/id) in avatar.GetAllContents()
 	if(isnull(our_id))
 		return
 
@@ -188,9 +201,13 @@
 		nohit = FALSE
 		return
 
+	// Смертельный хит проверяем до снижения передаваемого урона, чтобы
+	// отключение произошло сразу, а не после асинхронного apply_damage.
 	if(damage >= (old_body.health + old_body.maxHealth))
 		full_avatar_disconnect(cause_damage = TRUE)
 		return
+
+	damage *= linked_damage_multiplier
 
 	if(damage > 30 && prob(30))
 		INVOKE_ASYNC(old_body, TYPE_PROC_REF(/mob/living, emote), "scream")
@@ -211,18 +228,24 @@
 /datum/component/avatar_connection/proc/on_mind_transfer(datum/mind/source, mob/living/previous_body)
 	SIGNAL_HANDLER
 
-	var/datum/action/avatar_domain_info/action = locate() in previous_body.actions
-	if(action)
-		action.Grant(source.current)
+	if(disconnecting || QDELETED(src) || QDELETED(parent))
+		return
 
 	var/mob/living/new_body = source.current
-	var/area/new_area = isliving(new_body) ? get_area(new_body) : null
+	if(QDELETED(new_body) || !isliving(new_body) || locate(/obj/shapeshift_holder) in new_body)
+		return
+
+	var/datum/action/avatar_domain_info/action = locate(/datum/action/avatar_domain_info) in previous_body.actions
+	if(action)
+		action.Grant(new_body)
+
+	var/area/new_area = get_area(new_body)
 	if((new_area?.area_flags & VIRTUAL_AREA) && !HAS_TRAIT(new_body, TRAIT_MIND_TEMPORARILY_GONE))
-		var/datum/action/bitrunning_emergency_disconnect/emergency_action = locate() in previous_body.actions
+		var/datum/action/bitrunning_emergency_disconnect/emergency_action = locate(/datum/action/bitrunning_emergency_disconnect) in previous_body.actions
 		if(emergency_action)
 			emergency_action.Grant(new_body)
 
-	source.current.TakeComponent(src)
+	new_body.TakeComponent(src)
 
 /datum/component/avatar_connection/proc/on_netpod_crowbar(datum/source, mob/living/intruder)
 	SIGNAL_HANDLER
@@ -335,7 +358,10 @@
 		ghost = avatar.get_ghost()
 
 	if(isnull(ghost))
-		CRASH("[src], принадлежащий [parent], не смог найти призрака для возвращения в тело!")
+		stack_trace("[src], принадлежащий [parent], не смог найти призрака для возвращения в тело!")
+		if(!QDELETED(avatar))
+			qdel(avatar)
+		return
 
 	ghost.mind = old_mind
 	if(old_body.stat != DEAD)
@@ -346,72 +372,13 @@
 
 	REMOVE_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 
-// Снаряжение берётся у верхнего человека, несущего предмет.
-/datum/component/loads_avatar_gear
-	var/datum/callback/load_callback
-	var/datum/weakref/tracked_human_ref
-
-/datum/component/loads_avatar_gear/Initialize(datum/callback/load_callback)
-	if(!isitem(parent))
-		return COMPONENT_INCOMPATIBLE
-
-	src.load_callback = load_callback
-
-/datum/component/loads_avatar_gear/RegisterWithParent()
-	// Ловим перемещение самого диска: Entered() отправляет COMSIG_ATOM_ENTERING
-	// предмету, который только что оказался в чьих-то руках/сумке.
-	RegisterSignal(parent, COMSIG_ATOM_ENTERING, PROC_REF(on_entered_loc))
-	refresh_tracking()
-
-/datum/component/loads_avatar_gear/UnregisterFromParent()
-	UnregisterSignal(parent, COMSIG_ATOM_ENTERING)
-	switch_tracking(null)
-
-/datum/component/loads_avatar_gear/Destroy(force)
-	load_callback = null
-	tracked_human_ref = null
-	return ..()
-
-/datum/component/loads_avatar_gear/proc/refresh_tracking()
-	var/list/nested_locs = get_nested_locs(parent)
-	for(var/i in length(nested_locs) to 1 step -1)
-		var/atom/container = nested_locs[i]
-		if(ishuman(container))
-			switch_tracking(container)
-			return
-	switch_tracking(null)
-
-/datum/component/loads_avatar_gear/proc/on_entered_loc(datum/source, atom/destination, atom/old_loc, list/atom/old_locs)
-	SIGNAL_HANDLER
-
-	if(isturf(destination) && isturf(old_loc))
-		return
-
-	refresh_tracking()
-
-/datum/component/loads_avatar_gear/proc/switch_tracking(mob/living/carbon/human/to_track)
-	var/mob/living/carbon/human/tracked_human = tracked_human_ref?.resolve()
-	if(tracked_human == to_track)
-		return
-
-	if(tracked_human)
-		UnregisterSignal(tracked_human, COMSIG_BITRUNNER_STOCKING_GEAR)
-	tracked_human_ref = WEAKREF(to_track)
-	if(isnull(to_track))
-		return
-	RegisterSignal(to_track, COMSIG_BITRUNNER_STOCKING_GEAR, PROC_REF(load_onto_avatar))
-
-/datum/component/loads_avatar_gear/proc/load_onto_avatar(mob/living/carbon/human/neo, mob/living/carbon/human/avatar, domain_flags)
-	SIGNAL_HANDLER
-	return load_callback?.Invoke(neo, avatar, domain_flags)
-
 // Копит очки и открывает крэйт при достижении порога.
 /datum/component/bitrunning_points
 	var/points_goal = 10
 	var/points_received = 0
 
 /datum/component/bitrunning_points/Initialize(datum/lazy_template/virtual_domain/domain)
-	if(!isturf(parent))
+	if(!isturf(parent) || isnull(domain))
 		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignal(domain, COMSIG_BITRUNNER_GOAL_POINT, PROC_REF(on_add_points))
@@ -440,7 +407,7 @@
 	var/datum/weakref/distort_component
 
 /datum/component/glitch/Initialize(obj/machinery/quantum_server/server, obj/machinery/byteforge/forge)
-	if(!isliving(parent))
+	if(!isliving(parent) || isnull(server))
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/owner = parent
@@ -518,7 +485,7 @@
 /datum/component/netpod_healing
 
 /datum/component/netpod_healing/Initialize(obj/machinery/netpod/pod)
-	if(!iscarbon(parent))
+	if(!iscarbon(parent) || isnull(pod))
 		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignals(
@@ -538,13 +505,14 @@
 	STOP_PROCESSING(SSprocessing, src)
 
 	var/mob/living/carbon/player = parent
-	REMOVE_TRAIT(player, TRAIT_STASIS, REF(src))
+	if(!QDELETED(player))
+		REMOVE_TRAIT(player, TRAIT_STASIS, REF(src))
 
 	return ..()
 
 /datum/component/netpod_healing/process(seconds_per_tick)
 	var/mob/living/carbon/owner = parent
-	if(isnull(owner))
+	if(QDELETED(owner))
 		qdel(src)
 		return
 
@@ -594,7 +562,7 @@
 
 /datum/component/npc_friendly/Destroy(force)
 	var/mob/living/player = parent
-	if(!QDELETED(parent))
+	if(!QDELETED(player) && !isnull(previous_factions))
 		player.set_faction(previous_factions)
 	return ..()
 
@@ -614,7 +582,7 @@
 	SIGNAL_HANDLER
 
 	var/mob/living/carbon/human/body = parent
-	var/obj/effect/heretic_rune/big/rune = locate() in body.loc
+	var/obj/effect/heretic_rune/big/rune = locate(/obj/effect/heretic_rune/big) in body.loc
 	if(isnull(rune))
 		return
 
@@ -633,6 +601,9 @@
 	COOLDOWN_DECLARE(OOB_cooldown)
 
 /datum/component/virtual_entity/Initialize(obj/machinery/quantum_server)
+	if(isnull(quantum_server))
+		return COMPONENT_INCOMPATIBLE
+
 	if(quantum_server.obj_flags & EMAGGED)
 		jailbreak_mobs()
 		qdel(src)
@@ -666,7 +637,7 @@
 	var/area/location_area = get_area(new_location)
 	if(!location_area)
 		stack_trace("Виртуальная сущность попала в локацию без зоны!")
-		return
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
 	if(location_area.area_flags & VIRTUAL_SAFE_AREA)
 		source.balloon_alert(source, "за границами домена!")

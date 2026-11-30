@@ -183,7 +183,7 @@ export const EmotePanel = () => {
             aria-pressed={syncEnabled}
             tooltip={syncEnabled ? 'Отключить синхронизацию эмоций' : 'Включить синхронизацию эмоций'}
             selected={syncEnabled}
-            disabled={slot == null}
+            disabled={slot === null || slot === undefined}
             onClick={() => sendAct('emotes/setSync', { slot, enabled: !syncEnabled })}
           />
         </Flex.Item>
