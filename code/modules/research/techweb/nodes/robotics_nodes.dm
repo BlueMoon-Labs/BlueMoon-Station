@@ -50,7 +50,7 @@
 	description = "Практическое применение нейротехнологий, позволяющее создавать автономные блоки ИИ на основе особых металлических кубов с проводящими и вычислительными схемами."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("neural_programming")
-	design_ids = list("mmi_posi", "ipc_constructor", "ipc_head_chassis", "ipc_torso_chassis")
+	design_ids = list("mmi_posi", "synth_constructor", "ipc_head_chassis", "ipc_torso_chassis")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 
 /datum/techweb_node/cyborg_upg_util

@@ -170,6 +170,14 @@
 	category = list("Production Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE | DEPARTMENTAL_FLAG_ENGINEERING
 
+/datum/design/board/synth_constructor
+	name = "Machine Design (Synthetic Constructor Board)"
+	desc = "The circuit board for a synthetic constructor."
+	id = "synth_constructor"
+	build_path = /obj/item/circuitboard/machine/synth_constructor
+	category = list("Research Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
+
 /datum/design/board/explosive_compressor
 	name = "Explosive Compressor (Machine Board)"
 	desc = "The circuit board for an explosive compressor, used to compress raw into finished anomaly cores."
@@ -178,10 +186,3 @@
 	category = list("Research Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE | DEPARTMENTAL_FLAG_ENGINEERING
 
-/datum/design/board/ipc_constructor
-	name = "Machine Design (Synthetic Constructor Board)"
-	desc = "The circuit board for a synthetic constructor."
-	id = "ipc_constructor"
-	build_path = /obj/item/circuitboard/machine/ipc_constructor
-	category = list("Research Machinery")
-	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
