@@ -23,6 +23,25 @@
 	new /obj/item/ammo_box/magazine/sig(src)
 	new /obj/item/ammo_box/magazine/sig(src)
 
+/obj/item/storage/secure/briefcase/vanguard/sniper
+	name = "\improper MCR-01 Lance kit"
+	desc = "Оружейный кейс с винтовкой Vanguard MCR-01 Lance и запасной ячейкой Advanced. Ячейка заряжается в установленном виде."
+
+/obj/item/storage/secure/briefcase/vanguard/sniper/ComponentInitialize()
+	. = ..()
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	storage.max_w_class = WEIGHT_CLASS_BULKY
+	storage.max_combined_w_class = WEIGHT_CLASS_BULKY + WEIGHT_CLASS_NORMAL
+	storage.max_items = 2
+	storage.can_hold = typecacheof(list(
+		/obj/item/gun/microfusion/mcr01/advanced/vanguard_sniper,
+		/obj/item/stock_parts/cell/microfusion,
+	))
+
+/obj/item/storage/secure/briefcase/vanguard/sniper/PopulateContents()
+	new /obj/item/gun/microfusion/mcr01/advanced/vanguard_sniper(src)
+	new /obj/item/stock_parts/cell/microfusion/advanced(src)
+
 //наборы экипировки классов
 /obj/item/storage/box/demolition
 	name = "Breaching & Reinforcment"
