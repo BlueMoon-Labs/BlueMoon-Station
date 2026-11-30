@@ -285,6 +285,11 @@
 ///Спланировать бегство. FALSE = моб зажат (не сдвинулся несколько планов
 ///подряд): взводится backoff, вызывающий переводит его в ENGAGE - драться.
 /datum/ai_planning_subtree/hostile_fsm/proc/plan_retreat(datum/ai_controller/controller)
+	//сломленный отходит к своим, а не просто прочь (pack_morale.dm)
+	if(controller.plan_morale_rally())
+		controller.clear_blackboard_key(BB_AI_RETREAT_LAST_POS)
+		set_state(controller, AI_STATE_RETREAT)
+		return TRUE
 	var/turf/pawn_turf = get_turf(controller.pawn)
 	if(controller.blackboard[BB_AI_STATE] == AI_STATE_RETREAT && controller.blackboard[BB_AI_RETREAT_LAST_POS] == pawn_turf)
 		var/fails = (controller.blackboard[BB_AI_RETREAT_FAILS] || 0) + 1

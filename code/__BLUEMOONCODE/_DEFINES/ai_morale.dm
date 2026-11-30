@@ -18,11 +18,25 @@
 #define AI_MORALE_EMOTE_COOLDOWN (30 SECONDS)
 ///Бесстрашные по природе: нежить, машины, духи
 #define AI_MORALE_FEARLESS_BIOTYPES (MOB_UNDEAD|MOB_ROBOTIC|MOB_SPIRIT)
+///Вожак - тот, кто крепче самого крепкого из выживших хотя бы во столько раз
+#define AI_MORALE_LEADER_HEALTH_MULT 1.5
+///Вожак считается только в стае не меньше такой (живых рядом)
+#define AI_MORALE_LEADER_MIN_PACK 3
+///Сколько потерь весит гибель вожака
+#define AI_MORALE_LEADER_LOSS_WEIGHT 2
+///В каком радиусе сломленный ищет своего, к кому отойти
+#define AI_MORALE_RALLY_RANGE 7
+///Угроза ближе этого - сначала оторваться, к своим потом
+#define AI_MORALE_RALLY_PANIC_RANGE 2
+///Дальше этого к якорю патруля не отходят
+#define AI_MORALE_RALLY_ANCHOR_RANGE 12
 
 ///Сколько клетка, где своего убили дальним огнём, считается простреливаемой
 #define AI_DEATH_ZONE_TIME (30 SECONDS)
 ///Больше стольких зон особь не помнит
 #define AI_DEATH_ZONE_MAX 8
+///Сколько клеток створа убийца -> жертва помечает одна гибель
+#define AI_DEATH_ZONE_LANE_TILES 3
 ///Штраф огневому тайлу в зоне смерти: больше бонуса укрытия от стрелка, меньше бонуса линии огня
 #define AI_DEATH_ZONE_FIRE_PENALTY 200
 ///Штраф тайлу подхода мили в зоне смерти: перевешивает любой крюк вокруг цели
@@ -36,6 +50,10 @@
 #define BB_AI_MORALE_THREAT "BB_ai_morale_threat"
 ///Когда особь последний раз показывала слом
 #define BB_AI_MORALE_EMOTE_AT "BB_ai_morale_emote_at"
+///К кому (или к какому якорю) отходит сломленный
+#define BB_AI_MORALE_RALLY "BB_ai_morale_rally"
+///Сломленный добежал до своего и передал ему угрозу
+#define BB_AI_MORALE_RALLIED "BB_ai_morale_rallied"
 
 ///tick_pack_morale(): мораль цела / сломлена / только что вернулась
 #define AI_MORALE_STEADY 0

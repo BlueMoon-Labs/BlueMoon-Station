@@ -164,3 +164,154 @@
 		if(islist(value))
 			var/list/value_list = value
 			TEST_ASSERT(!(killer in value_list), "Blackboard list [key] must not hold the deleted killer")
+
+///Расходные призывы - не потери: хайвлорд, на глазах которого истекли шесть его брудов,
+///не дрогнет, и сами бруды друг за друга не пугаются
+/datum/unit_test/ai_pack_morale_expendable_brood/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/asteroid/hivelord/hivelord = allocate(/mob/living/simple_animal/hostile/asteroid/hivelord, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/datum/ai_controller/controller = hivelord.ai_controller
+	TEST_ASSERT(controller?.pack_morale_capable(), "Sanity: a hivelord itself feels pack morale")
+	var/list/broods = list()
+	for(var/offset_x in 1 to 3)
+		broods += allocate(/mob/living/simple_animal/hostile/asteroid/hivelordbrood, locate(origin.x + offset_x, origin.y + 1, origin.z))
+		broods += allocate(/mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion, locate(origin.x + offset_x, origin.y + 3, origin.z))
+	for(var/mob/living/brood as anything in broods)
+		brood.death()
+	TEST_ASSERT(!controller.pack_morale_broken(), "Expiring broods must not break their hivelord")
+	TEST_ASSERT_NULL(controller.morale_losses, "Expendable summons must not even count as losses")
+
+///Смерть за стеной не видна: спрятанные не ломаются и не раздувают стаю тем, кто
+///видел; эмоут показывает только тот, кто реально отходит от цели
+/datum/unit_test/ai_pack_morale_needs_sight/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/first = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/second = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 2, origin.z))
+	var/mob/living/simple_animal/hostile/watcher = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/idle_watcher = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 2, origin.z))
+	for(var/offset_y in 0 to 4)
+		allocate(/obj/effect/ai_unit_test_opaque_blocker, locate(origin.x + 3, origin.y + offset_y, origin.z))
+	var/list/hidden = list()
+	hidden += allocate(/mob/living/simple_animal/hostile, locate(origin.x + 4, origin.y, origin.z))
+	hidden += allocate(/mob/living/simple_animal/hostile, locate(origin.x + 4, origin.y + 2, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x, origin.y + 4, origin.z))
+	var/datum/ai_controller/watcher_controller = watcher.ai_controller
+	var/datum/ai_controller/idle_controller = idle_watcher.ai_controller
+	watcher_controller.set_blackboard_key(BB_AI_CURRENT_TARGET, killer)
+	for(var/mob/living/hider as anything in hidden)
+		TEST_ASSERT(!can_see(hider, get_turf(first), AI_MORALE_ALERT_RANGE) && !can_see(hider, get_turf(second), AI_MORALE_ALERT_RANGE), "Sanity: [hider] must not see the deaths")
+
+	ai_morale_test_mark_shot(first, killer)
+	first.death()
+	ai_morale_test_mark_shot(second, killer)
+	second.death()
+	for(var/mob/living/hider as anything in hidden)
+		TEST_ASSERT_NULL(hider.ai_controller.morale_losses, "A death behind a wall must stay unknown")
+	TEST_ASSERT(watcher_controller.pack_morale_broken(), "Allies behind a wall must not count as the living pack of those who saw")
+	TEST_ASSERT(idle_controller.pack_morale_broken(), "Sanity: the idle watcher breaks too")
+	TEST_ASSERT_NOTNULL(watcher_controller.blackboard[BB_AI_MORALE_EMOTE_AT], "The mob that actually retreats from its target shows the break")
+	TEST_ASSERT_NULL(idle_controller.blackboard[BB_AI_MORALE_EMOTE_AT], "A mob without a target does not retreat and must not show the break")
+
+///Убийца умер - бежать от его трупа незачем, отход идёт от своей цели
+/datum/unit_test/ai_pack_morale_dead_killer/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 4, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	TEST_ASSERT(controller.pack_morale_broken(), "Sanity: morale must break")
+	TEST_ASSERT_EQUAL(controller.morale_flee_key(), BB_AI_MORALE_THREAT, "Sanity: a living killer is the threat")
+	killer.death()
+	TEST_ASSERT_EQUAL(controller.morale_flee_key(), BB_AI_CURRENT_TARGET, "A dead killer is no longer worth fleeing from")
+
+///Настоящий выстрел: снаряд убийцы через bullet_act помечает обидчика и обстрел, и
+///зона смерти ложится створом от жертвы к стрелку, не доходя до него
+/datum/unit_test/ai_pack_morale_projectile_lane/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/victim = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 3, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 1, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/obj/item/projectile/bullet/shot = allocate(/obj/item/projectile/bullet, get_turf(killer))
+	shot.firer = killer
+	shot.damage = victim.maxHealth * 10
+	victim.bullet_act(shot)
+	TEST_ASSERT_EQUAL(victim.stat, DEAD, "Sanity: the shot must kill")
+	TEST_ASSERT(controller.in_death_zone(locate(origin.x + 1, origin.y + 1, origin.z)), "A ranged kill must mark the death tile")
+	TEST_ASSERT(controller.in_death_zone(locate(origin.x + 2, origin.y + 1, origin.z)), "The zone must extend along the line of fire")
+	TEST_ASSERT(controller.in_death_zone(locate(origin.x + 3, origin.y + 1, origin.z)), "The zone must cover the lane up to the shooter")
+	TEST_ASSERT(!controller.in_death_zone(get_turf(killer)), "The shooter's own tile is not part of the lane")
+	TEST_ASSERT(!controller.in_death_zone(locate(origin.x + 1, origin.y + 2, origin.z)), "Tiles off the line of fire stay clean")
+
+///Пал вожак - заметно крепче всех в стае - и это две потери; рядовой - одна
+/datum/unit_test/ai_pack_morale_leader_weighs_double/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/leader = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/mob/living/simple_animal/hostile/grunt = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 3, origin.z))
+	var/mob/living/simple_animal/hostile/watcher = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	allocate(/mob/living/simple_animal/hostile, locate(origin.x + 3, origin.y + 1, origin.z))
+	leader.maxHealth = watcher.maxHealth * AI_MORALE_LEADER_HEALTH_MULT * 2
+	leader.health = leader.maxHealth
+	var/datum/ai_controller/controller = watcher.ai_controller
+
+	grunt.death()
+	TEST_ASSERT_EQUAL(length(controller.morale_losses), 1, "A rank-and-file death is one loss")
+	controller.morale_losses = null
+	leader.death()
+	TEST_ASSERT_EQUAL(length(controller.morale_losses), AI_MORALE_LEADER_LOSS_WEIGHT, "The death of the clearly strongest weighs as two losses")
+
+///Сломленный бежит к ближайшему несломленному своему подальше от убийцы, добежав -
+///передаёт ему убийцу, а по концу слома возвращается в бой
+/datum/unit_test/ai_pack_morale_rally_to_ally/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/ally = allocate(/mob/living/simple_animal/hostile, origin)
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 4, origin.z))
+	var/datum/ai_controller/controller = survivor.ai_controller
+	var/datum/ai_controller/ally_controller = ally.ai_controller
+	var/datum/ai_planning_subtree/hostile_fsm/brain = GLOB.ai_subtrees[/datum/ai_planning_subtree/hostile_fsm]
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, killer)
+	controller.blackboard[BB_AI_STATE] = AI_STATE_ENGAGE
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	controller.note_ally_death(get_turf(survivor), killer, FALSE, 1)
+	TEST_ASSERT(controller.pack_morale_broken(), "Sanity: morale must break")
+
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_STATE], AI_STATE_RETREAT, "A broken mob retreats")
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_MORALE_RALLY], ally, "A broken mob must fall back to the nearest steady ally")
+	TEST_ASSERT(!controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/run_away_from_target/retreat)], "With an ally to fall back to the mob does not run blindly")
+	controller.CancelActions()
+
+	survivor.forceMove(get_step(ally, NORTHEAST))
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(ally_controller.blackboard[BB_AI_CONTACT_TARGET], killer, "Reaching the ally must hand it the killer")
+	controller.CancelActions()
+
+	controller.blackboard[BB_AI_MORALE_BROKEN_UNTIL] = world.time - 1
+	brain.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_STATE], AI_STATE_ENGAGE, "After the break the mob returns to the fight")
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_MORALE_RALLY], "Recovery must release the rally point")
+	controller.CancelActions()
+	ally_controller.CancelActions()
+
+///Свита игрока-антага не бежит: крысы короля, а рядом с игроком своей фракции - любая стая
+/datum/unit_test/ai_pack_morale_player_retinue/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/rat/rat = allocate(/mob/living/simple_animal/hostile/rat, locate(origin.x + 1, origin.y + 1, origin.z))
+	TEST_ASSERT(!rat.ai_controller?.pack_morale_capable(), "The rat king's rats must opt out of pack morale")
+
+	var/mob/living/simple_animal/hostile/first = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/second = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 3, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/survivor = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/mob/living/simple_animal/hostile/leader = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 3, origin.y + 3, origin.z))
+	var/mob/living/carbon/human/killer = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y + 4, origin.z))
+	leader.mock_client = new /datum/client_interface()
+	ai_morale_test_mark_shot(first, killer)
+	first.death()
+	ai_morale_test_mark_shot(second, killer)
+	second.death()
+	leader.mock_client = null
+	TEST_ASSERT(!survivor.ai_controller.pack_morale_broken(), "A pack led by a player of its faction must not break")
+	TEST_ASSERT_NULL(survivor.ai_controller.morale_losses, "Deaths in a player-led pack must not be counted")
