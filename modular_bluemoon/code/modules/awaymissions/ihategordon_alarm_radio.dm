@@ -11,8 +11,8 @@
 
 	var/alarm_wave_count = 3
 	var/alarm_wave_duration = 30 SECONDS
-	var/alarm_spawn_interval = 5 SECONDS
-	var/alarm_spawn_count = 6
+	var/alarm_spawn_interval = 10 SECONDS
+	var/alarm_spawn_count = 4
 	var/alarm_pulse_base = 5
 	var/alarm_pulse_growth = 3
 	var/alarm_breath_delay = 5 SECONDS
@@ -96,8 +96,9 @@
 	alarm_wave_index = wave_index
 	// Сигнализация играет один раз на 30-секундную волну, без loop.
 	playsound(src, 'modular_bluemoon/sound/creatures/mesa/madsci/alarm.ogg', 80, FALSE, 10)
-	// Заражённые прибегают каждые 5 секунд с самого старта волны; орды растут
+	// Заражённые прибегают каждые 10 секунд с самого старта волны; орды растут
 	// от волны к волне (5/8/11 за пульс при текущих настройках).
+	// За 30-секундную волну успевают пульсы на 0/10/20 секундах — 3 пульса на волну.
 	var/pulse_size = alarm_pulse_base + (wave_index - 1) * alarm_pulse_growth
 	for(var/pulse in 0 to alarm_spawn_count - 1)
 		schedule_alarm_callback(CALLBACK(src, PROC_REF(alarm_spawn_pulse), wave_index, pulse_size), pulse * alarm_spawn_interval)
