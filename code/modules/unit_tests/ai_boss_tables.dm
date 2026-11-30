@@ -128,3 +128,24 @@
 	sleep(1 SECONDS)
 	TEST_ASSERT(!boss_mob.warping, "The warp flag must clear once Bubblegum springs back out")
 	TEST_ASSERT(boss_mob.loc != start, "Sanity: the warp must have moved Bubblegum")
+
+///Колосс отвечает «You can't dodge» на любой из двух отражающих стилей, а не только на оба сразу
+/datum/unit_test/ai_boss_table_colossus_enrage_martial/Run()
+	var/mob/living/simple_animal/hostile/megafauna/colossus/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/colossus, run_loc_floor_bottom_left)
+	var/datum/boss_attack/enrage_entry
+	for(var/datum/boss_attack/entry as anything in boss_mob.ai_controller.blackboard[BB_AI_BOSS_ATTACKS])
+		if(istype(entry, /datum/boss_attack/colossus_enrage))
+			enrage_entry = entry
+	TEST_ASSERT_NOTNULL(enrage_entry, "Sanity: the colossus table must hold the enrage entry")
+
+	var/turf/prey_turf = locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z)
+	for(var/style_type in list(/datum/martial_art/the_sleeping_carp, /datum/martial_art/the_rising_bass))
+		var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, prey_turf)
+		prey.mind_initialize()
+		TEST_ASSERT(!boss_mob.enrage(prey), "A plain human must not enrage the colossus")
+		var/datum/martial_art/style = new style_type()
+		TEST_ASSERT(style.teach(prey), "Sanity: [style_type] must be taught")
+		TEST_ASSERT(boss_mob.enrage(prey), "[style_type] alone must enrage the colossus")
+		TEST_ASSERT(enrage_entry.is_available(boss_mob, prey), "The enrage entry must open against [style_type]")
+		style.remove(prey)
+		qdel(prey)
