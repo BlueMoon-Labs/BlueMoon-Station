@@ -113,6 +113,7 @@ Removes slaughterlings (because they are bullshit), instead replacing them with 
 		forceMove(get_turf(found_bloodpool))
 		playsound(get_turf(src), 'sound/magic/exit_blood.ogg', 100, 1, -1)
 		alpha = 100
+		animate(src, alpha = initial(alpha), time = BUBBLEGUM_WARP_EMERGE_TIME)
 		warping = FALSE
 		visible_message("<span class='danger'>And springs back out!</span>")
 

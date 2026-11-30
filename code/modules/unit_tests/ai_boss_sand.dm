@@ -137,8 +137,28 @@
 	gladiator.forceMove(run_loc_floor_bottom_left)
 	gladiator.teleport(prey)
 	TEST_ASSERT_EQUAL(get_turf(gladiator), behind, "With the way clear the gladiator must appear right behind the target")
+	gladiator.teleport(prey)
+	TEST_ASSERT_EQUAL(get_turf(gladiator), behind, "A gladiator already behind the target must not count himself as a blocker and jump away")
 
-///Гладиатор: рывок только по дальней цели, ножи - когда она уходит
+///Оглушённый после рывка гладиатор не бьёт: это окно уязвимости
+/datum/unit_test/ai_boss_sand_gladiator_stunned_does_not_strike
+
+/datum/unit_test/ai_boss_sand_gladiator_stunned_does_not_strike/Run()
+	var/mob/living/simple_animal/hostile/megafauna/gladiator/gladiator = allocate(/mob/living/simple_animal/hostile/megafauna/gladiator)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	gladiator.target = prey
+	gladiator.recovery_time = 0
+	gladiator.ranged_cooldown = world.time + 1 MINUTES
+	gladiator.stunned = TRUE
+	gladiator.AttackingTarget()
+	TEST_ASSERT_EQUAL(prey.getBruteLoss(), 0, "A gladiator stunned by his own charge must not strike")
+	gladiator.stunned = FALSE
+	gladiator.speen = TRUE
+	gladiator.AttackingTarget()
+	TEST_ASSERT_EQUAL(prey.getBruteLoss(), 0, "A spinning gladiator must not land an extra melee hit")
+
+///Гладиатор: шансы легаси-OpenFire, а рывок вплотную и ножи по стоящей или
+///близкой цели заменяет прыжок за спину
 /datum/unit_test/ai_boss_sand_gladiator_picks_attack_by_distance
 
 /datum/unit_test/ai_boss_sand_gladiator_picks_attack_by_distance/Run()
@@ -160,15 +180,21 @@
 	TEST_ASSERT(!(GLADIATOR_ATTACK_SPIN in far_picks), "The spin must not be wasted on a target out of its reach")
 
 	gladiator.phase = 3
-	gladiator.pick_ranged_attack(prey)
-	TEST_ASSERT_EQUAL(gladiator.pick_ranged_attack(prey), GLADIATOR_ATTACK_TELEPORT, "A target holding its distance must not draw the knives")
-	gladiator.forceMove(get_step(gladiator, WEST))
-	TEST_ASSERT_EQUAL(gladiator.pick_ranged_attack(prey), GLADIATOR_ATTACK_KNIVES, "A distant target moving away must draw the knives")
+	TEST_ASSERT(!(GLADIATOR_ATTACK_KNIVES in leaving_picks(gladiator, prey, 0)), "A target holding its distance must not draw the knives")
+	var/list/fleeing_picks = leaving_picks(gladiator, prey, 1)
+	TEST_ASSERT(GLADIATOR_ATTACK_KNIVES in fleeing_picks, "A distant target moving away must draw the knives")
+	TEST_ASSERT(GLADIATOR_ATTACK_TELEPORT in fleeing_picks, "The knives keep their legacy 35% chance, not every pick")
 
-	gladiator.forceMove(locate(prey.x - 1, prey.y, prey.z))
-	gladiator.pick_ranged_attack(prey)
 	gladiator.forceMove(locate(prey.x - 2, prey.y, prey.z))
-	TEST_ASSERT_EQUAL(gladiator.pick_ranged_attack(prey), GLADIATOR_ATTACK_TELEPORT, "A close target must not draw the knives even when backing off")
+	TEST_ASSERT(!(GLADIATOR_ATTACK_KNIVES in leaving_picks(gladiator, prey, 1)), "A close target must not draw the knives even when backing off")
+
+///Выборы по цели, которая с прошлого выбора отошла на step клеток
+/datum/unit_test/ai_boss_sand_gladiator_picks_attack_by_distance/proc/leaving_picks(mob/living/simple_animal/hostile/megafauna/gladiator/gladiator, atom/prey, step)
+	. = list()
+	for(var/i in 1 to 40)
+		gladiator.watched_target_ref = REF(prey)
+		gladiator.watched_target_dist = get_dist(gladiator, prey) - step
+		. |= gladiator.pick_ranged_attack(prey)
 
 ///Rogue Process: вплотную не выбирает плазму, волна бьёт в сторону цели
 /datum/unit_test/ai_boss_sand_rogue_picks_attack_by_distance
@@ -214,3 +240,90 @@
 	sleep(5)
 	TEST_ASSERT(get_dist(miner, prey) < start_dist, "The dash must bring the miner closer to the target")
 	TEST_ASSERT(miner.ranged_cooldown > start_time, "The miner must fire the kinetic accelerator after landing the dash")
+
+///Рывок, начатый шагом мувера контроллера, вытесняет его луп; конец рывка
+///возвращает луп в очередь ровно один раз - иначе Sif ходил бы вдвое быстрее
+/datum/unit_test/ai_boss_sand_sif_rush_keeps_single_mover_loop
+
+/datum/unit_test/ai_boss_sand_sif_rush_keeps_single_mover_loop/Run()
+	var/area/test_area = get_area(run_loc_floor_bottom_left)
+	var/saved_gravity = test_area.has_gravity
+	test_area.has_gravity = TRUE
+	var/mob/living/simple_animal/hostile/megafauna/sif/sif = allocate(/mob/living/simple_animal/hostile/megafauna/sif, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 4, run_loc_floor_bottom_left.y, run_loc_floor_bottom_left.z))
+	var/datum/ai_controller/unit_test_mover/controller = new(sif)
+	var/datum/ai_movement/hybrid/mover = SSai_movement.movement_types[/datum/ai_movement/hybrid]
+	mover.start_moving_towards(controller, prey, 1)
+	var/datum/move_loop/loop = SSmove_manager.processing_on(sif, SSai_movement)
+	TEST_ASSERT_NOTNULL(loop, "Sanity: the mover must start a loop")
+	SSai_movement.dequeue_loop(loop)
+	sif.target = prey
+	sif.currentPower = 100
+
+	//шаг через сам сабсистем: возврат в очередь делает pour_bucket, а не process()
+	SSai_movement.pour_bucket(list(-1, list(loop)))
+	TEST_ASSERT(sif.charging, "Sanity: the mover step must start the rush")
+	var/datum/move_loop/charge_loop = SSmove_manager.processing_on(sif, SSmovement)
+	TEST_ASSERT_NOTNULL(charge_loop, "Sanity: the rush must run its own loop")
+	qdel(charge_loop)
+
+	var/entries = 0
+	for(var/bucket_time in SSai_movement.buckets)
+		for(var/datum/move_loop/queued as anything in SSai_movement.buckets[bucket_time])
+			if(queued == loop)
+				entries++
+	TEST_ASSERT_EQUAL(entries, 1, "After the rush the mover loop must be queued exactly once")
+	test_area.has_gravity = saved_gravity
+
+///Перед вращением Sif рычит и краснеет: есть окно отскочить
+/datum/unit_test/ai_boss_sand_sif_spin_telegraph
+
+/datum/unit_test/ai_boss_sand_sif_spin_telegraph/Run()
+	var/mob/living/simple_animal/hostile/megafauna/sif/sif = allocate(/mob/living/simple_animal/hostile/megafauna/sif)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	sif.target = prey
+	INVOKE_ASYNC(sif, TYPE_PROC_REF(/mob/living/simple_animal/hostile/megafauna/sif, special))
+	TEST_ASSERT(!sif.spinning, "Sif must not spin before the growl")
+	TEST_ASSERT(sif.color != initial(sif.color), "The growl must tint Sif")
+	sleep(SIF_SPIN_TELEGRAPH_TIME + 1)
+	TEST_ASSERT(sif.spinning, "After the growl Sif must spin")
+
+///Бабблгам под ИИ ныряет в кровь только к дальней цели и выходит из неё целиком
+/datum/unit_test/ai_boss_sand_bubblegum_warps_only_far
+
+/datum/unit_test/ai_boss_sand_bubblegum_warps_only_far/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	var/turf/close_turf = locate(start.x + BUBBLEGUM_AI_WARP_MIN_DIST - 1, start.y, start.z)
+	var/turf/far_turf = locate(start.x + BUBBLEGUM_AI_WARP_MIN_DIST + 1, start.y, start.z)
+	var/mob/living/simple_animal/hostile/megafauna/bubblegum/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/bubblegum, start)
+	boss_mob.toggle_ai(AI_OFF)
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, close_turf)
+	var/obj/effect/decal/cleanable/blood/home_pool = allocate(/obj/effect/decal/cleanable/blood, start)
+	var/obj/effect/decal/cleanable/blood/prey_pool = allocate(/obj/effect/decal/cleanable/blood, close_turf)
+	home_pool.bloodiness = 50
+	prey_pool.bloodiness = 50
+	boss_mob.target = prey
+
+	boss_mob.ai_ability_prelude()
+	TEST_ASSERT_EQUAL(boss_mob.loc, start, "A close target must not draw the blood warp")
+
+	prey.forceMove(far_turf)
+	prey_pool.forceMove(far_turf)
+	boss_mob.ai_ability_prelude()
+	TEST_ASSERT_EQUAL(boss_mob.loc, far_turf, "A distant target must draw the blood warp")
+	TEST_ASSERT_EQUAL(boss_mob.alpha, initial(boss_mob.alpha), "Bubblegum must come out of the blood fully visible")
+	sleep(1 SECONDS)
+
+///Каст землетрясения короля коз очерчен кольцом по краю поражения
+/datum/unit_test/ai_boss_sand_king_earthquake_ring
+
+/datum/unit_test/ai_boss_sand_king_earthquake_ring/Run()
+	var/mob/living/simple_animal/hostile/megafauna/king/king = allocate(/mob/living/simple_animal/hostile/megafauna/king)
+	var/turf/center = get_turf(king)
+	var/list/ring = king.mark_earthquake_ring()
+	TEST_ASSERT(length(ring) >= 8, "The earthquake must outline its reach, got [length(ring)] marks")
+	for(var/obj/effect/temp_visual/telegraphing/boss_area/mark as anything in ring)
+		var/dx = mark.x - center.x
+		var/dy = mark.y - center.y
+		TEST_ASSERT_EQUAL(round(sqrt(dx * dx + dy * dy)), KING_EARTHQUAKE_RING_RADIUS, "Every mark must sit on the edge of the earthquake")
+	QDEL_LIST(ring)

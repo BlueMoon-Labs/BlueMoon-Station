@@ -34,6 +34,51 @@
 	TEST_ASSERT_EQUAL(gate.toggles, 1, "Damage to a true legion must toggle the gate exactly once")
 	GLOB.necropolis_gate = previous_gate
 
+///Админский легион не открывает ворота Некрополя, и его осколки тоже
+/datum/unit_test/ai_boss_cleanup_legion_gate_admin_spawn/Run()
+	var/obj/structure/necropolis_gate/legion_gate/previous_gate = GLOB.necropolis_gate
+	var/obj/structure/necropolis_gate/legion_gate/unit_test/gate = allocate(/obj/structure/necropolis_gate/legion_gate/unit_test, run_loc_floor_top_right)
+	var/mob/living/simple_animal/hostile/megafauna/legion/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion)
+	var/turf/boss_turf = get_turf(boss_mob)
+	boss_mob.flags_1 |= ADMIN_SPAWNED_1
+	TEST_ASSERT(boss_mob.true_spawn, "Sanity: an admin legion keeps true_spawn")
+
+	boss_mob.adjustHealth(10)
+	TEST_ASSERT_EQUAL(gate.toggles, 0, "Damage to an admin-spawned legion must not touch the necropolis gate")
+
+	boss_mob.size = 2
+	boss_mob.health = 0
+	boss_mob.death()
+	var/mob/living/simple_animal/hostile/megafauna/legion/child
+	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in boss_turf)
+		if(other != boss_mob)
+			child = other
+	TEST_ASSERT_NOTNULL(child, "Sanity: the admin legion must split")
+	TEST_ASSERT(child.flags_1 & ADMIN_SPAWNED_1, "A split of an admin legion must stay admin-spawned")
+	child.adjustHealth(10)
+	TEST_ASSERT_EQUAL(gate.toggles, 0, "Damage to a split of an admin legion must not touch the necropolis gate")
+	qdel(child)
+	GLOB.necropolis_gate = previous_gate
+
+///Виртуальный легион отдаёт ящик-цель домена последним осколком, а не ящик легиона
+/datum/unit_test/ai_boss_cleanup_legion_virtual_loot/Run()
+	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)
+	var/turf/boss_turf = get_turf(boss_mob)
+	boss_mob.make_virtual_megafauna()
+	boss_mob.size = 2
+	boss_mob.health = 0
+	boss_mob.death()
+	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in boss_turf)
+		if(other != boss_mob)
+			TEST_ASSERT(other.last_legion_loot?.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "A split of a virtual legion must carry the domain crate on")
+			qdel(other)
+
+	boss_mob.health = 0
+	boss_mob.death()
+	TEST_ASSERT(islist(boss_mob.dropped_loot), "Sanity: the last legion must reach drop_loot")
+	TEST_ASSERT(boss_mob.dropped_loot.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "The last virtual legion must drop the domain crate, got [english_list(boss_mob.dropped_loot)]")
+	TEST_ASSERT(!boss_mob.dropped_loot.Find(/obj/structure/closet/crate/necropolis/legion/hard), "A virtual legion must not drop the real legion crate")
+
 ///Легион делится надвое до size 1, дети наследуют true_spawn; последний роняет ящик легиона
 /datum/unit_test/ai_boss_cleanup_legion_split_and_loot/Run()
 	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)

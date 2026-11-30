@@ -203,7 +203,10 @@ Difficulty: Insanely Hard
 		else if(prob(5)) //earthquake spell
 			visible_message("<B><span class='danger'>\The [src]' eyes begin to glow ominously as dust and debris in the area is kicked up in a light breeze!!</span></B>")
 			stop_automated_movement = TRUE
-			if(do_after(src, 6 SECONDS, src))
+			var/list/quake_ring = mark_earthquake_ring()
+			var/cast_done = do_after(src, KING_EARTHQUAKE_CAST_TIME, src)
+			QDEL_LIST(quake_ring)
+			if(cast_done)
 				var/health_holder = getBruteLoss()
 				visible_message("<B><span class='cult'>\The [src] raises its fore-hooves and stomps them into the ground with incredible force!!</span></B>")
 				explosion(get_step(src,pick(GLOB.cardinals)), -1, 2, 2, 3, 6)
@@ -218,6 +221,17 @@ Difficulty: Insanely Hard
 				stop_automated_movement = FALSE
 
 		else return
+
+///Кольцо по краю землетрясения на время каста: видно, куда отступать
+/mob/living/simple_animal/hostile/megafauna/king/proc/mark_earthquake_ring()
+	. = list()
+	var/turf/center = get_turf(src)
+	if(!center)
+		return
+	for(var/turf/ring_turf as anything in RANGE_TURFS(KING_EARTHQUAKE_RING_RADIUS, center))
+		if(round(sqrt((ring_turf.x - center.x) ** 2 + (ring_turf.y - center.y) ** 2)) != KING_EARTHQUAKE_RING_RADIUS)
+			continue
+		. += new /obj/effect/temp_visual/telegraphing/boss_area(ring_turf, KING_EARTHQUAKE_CAST_TIME)
 
 /mob/living/simple_animal/hostile/megafauna/king/phase2/proc/phase3_transition()
 	phase3 = TRUE

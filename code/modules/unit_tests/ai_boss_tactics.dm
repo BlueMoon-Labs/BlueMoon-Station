@@ -23,11 +23,13 @@
 	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_MIN_DISTANCE], boss_mob.retreat_distance, "The band must come from the live retreat_distance")
 	controller.CancelActions()
 
+	//рывок: полоса снята, но мувер стоит - легион крутится, бросается и кусает только рядом
 	boss_mob.target = prey
 	boss_mob.charge_target()
 	controller.SelectBehaviors(0.5)
-	TEST_ASSERT(controller.planned_behaviors[melee], "A charging legion (retreat_distance zeroed) must go into melee")
 	TEST_ASSERT(!controller.planned_behaviors[backstep], "A charging legion must not back off")
+	TEST_ASSERT(controller.planned_behaviors[melee], "A charging legion bites whoever ends up next to it")
+	TEST_ASSERT(!boss_mob.can_ai_controller_move(), "A charging legion must not walk: the spin and throw are its vulnerable window")
 	controller.CancelActions()
 
 ///Зажатый вплотную босс с полосой бьёт в упор и прорывается, а легаси-OpenFire
@@ -144,6 +146,7 @@
 	controller.blackboard[BB_AI_TARGET_REFRESH_AT] = 0
 	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
 	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], attacker, "The boss must leave a corpse for a live enemy")
+	TEST_ASSERT(!COOLDOWN_FINISHED(controller, boss_corpse_shun_emote), "Turning from the corpse to the living must be announced")
 
 	qdel(attacker)
 	controller.blackboard[BB_AI_THREAT_CACHE_AT] = null
@@ -151,3 +154,26 @@
 	controller.blackboard[BB_AI_ROUTE_RETRY_AT] = null
 	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
 	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], corpse, "After the fight the corpse must be a valid target again")
+
+///Тело игрока без клиента - беспомощная цель: способность не тратится,
+///скорер уводит босса к тому, кто дерётся
+/datum/unit_test/ai_boss_skips_unattended_body/Run()
+	var/mob/living/simple_animal/hostile/megafauna/legion/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/sleeper = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	var/mob/living/carbon/human/attacker = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
+	sleeper.mind_initialize()
+	var/datum/ai_controller/hostile_adapter/boss/controller = boss_mob.ai_controller
+	boss_mob.add_enemy(sleeper)
+	boss_mob.add_enemy(attacker)
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, sleeper)
+	boss_mob.ranged_cooldown = 0
+
+	var/datum/ai_planning_subtree/boss_ability_selection/selector = GLOB.ai_subtrees[/datum/ai_planning_subtree/boss_ability_selection]
+	selector.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_BOSS_CHOSEN_ATTACK], "A body without a player must not draw an ability while a live enemy stands nearby")
+	controller.CancelActions()
+
+	var/datum/ai_behavior/find_potential_targets/finder = GET_AI_BEHAVIOR(/datum/ai_behavior/find_potential_targets)
+	controller.blackboard[BB_AI_TARGET_REFRESH_AT] = 0
+	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
+	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], attacker, "The boss must leave a body without a player for a live enemy")

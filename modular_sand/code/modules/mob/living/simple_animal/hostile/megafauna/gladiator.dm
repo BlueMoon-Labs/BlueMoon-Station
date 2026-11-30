@@ -343,11 +343,15 @@ They deal 35 brute (armor is considered).
 	if(QDELETED(src) || !isturf(loc) || QDELETED(target) || !get_turf(target))
 		return FALSE
 	var/turf/T = get_step(target, REVERSE_DIR(target.dir))
+	if(T == loc) //уже за спиной: прыжок наугад только порвал бы контакт
+		return TRUE
 	new /obj/effect/temp_visual/small_smoke/halfsecond(get_turf(src))
 	sleep(4)
 	if(QDELETED(src) || !isturf(loc) || QDELETED(target) || !get_turf(target))
 		return FALSE
-	if(!ischasm(T) && !(locate(/mob/living) in T))
+	if(T == loc)
+		return TRUE
+	if(teleport_spot_free(T))
 		new /obj/effect/temp_visual/small_smoke/halfsecond(T)
 		forceMove(T)
 		return TRUE
@@ -356,9 +360,8 @@ They deal 35 brute (armor is considered).
 		for(var/atom/A in possiblelocs)
 			if(!isturf(A))
 				possiblelocs -= A
-			else
-				if(ischasm(A) || istype(A, /turf/closed) || (locate(/mob/living) in A))
-					possiblelocs -= A
+			else if(!teleport_spot_free(A))
+				possiblelocs -= A
 		if(possiblelocs.len)
 			T = pick(possiblelocs)
 			new /obj/effect/temp_visual/small_smoke/halfsecond(T)
@@ -366,10 +369,20 @@ They deal 35 brute (armor is considered).
 			return TRUE
 	return FALSE
 
+///Пропасть, стена и чужое тело закрывают точку прыжка; сам гладиатор - нет
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/teleport_spot_free(turf/spot)
+	if(!isturf(spot) || ischasm(spot) || isclosedturf(spot))
+		return FALSE
+	for(var/mob/living/occupant in spot)
+		if(occupant != src)
+			return FALSE
+	return TRUE
+
 /mob/living/simple_animal/hostile/megafauna/gladiator/AttackingTarget()
-	. = ..()
+	//вращение и оглушение после рывка - окно уязвимости, удара в нём нет
 	if(speen || stunned)
 		return FALSE
+	. = ..()
 	if(charging && target)
 		Bump(target)
 	if(. && target && prob(5 * phase))
@@ -401,7 +414,8 @@ They deal 35 brute (armor is considered).
 		else
 			teleport(target)
 
-///Рывок щитом и ножи - только по дальней цели, ножи - когда она уходит
+///Шансы легаси-OpenFire; рывок и ножи, которые вплотную или по стоящей цели
+///ушли бы впустую, заменяет прыжок за спину
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/pick_ranged_attack(atom/target)
 	var/dist = get_dist(src, target)
 	var/far = dist >= GLADIATOR_CHARGE_MIN_DIST
@@ -415,10 +429,10 @@ They deal 35 brute (armor is considered).
 		if(2)
 			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(40))
 				return GLADIATOR_ATTACK_SPIN
-			if(far && leaving)
+			if(prob(40) && far && leaving)
 				return GLADIATOR_ATTACK_KNIVES
 		if(3)
-			if(far && leaving)
+			if(prob(35) && far && leaving)
 				return GLADIATOR_ATTACK_KNIVES
 	return GLADIATOR_ATTACK_TELEPORT
 

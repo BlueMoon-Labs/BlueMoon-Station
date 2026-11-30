@@ -60,10 +60,21 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	bare_wound_bonus = 2
 	var/size = 3
 	var/charging = FALSE
+	///Лут последнего осколка, заданный извне (ящик-цель виртуального домена); null - ящик легиона
+	var/list/last_legion_loot
 
 /mob/living/simple_animal/hostile/megafauna/legion/Initialize(mapload)
 	. = ..()
 	internal = new/obj/item/gps/internal/legion(src)
+
+///Настоящий страж Некрополя: не виртуальный и не вызванный админом
+/mob/living/simple_animal/hostile/megafauna/legion/proc/is_true_legion()
+	return true_spawn && !(flags_1 & ADMIN_SPAWNED_1)
+
+/mob/living/simple_animal/hostile/megafauna/legion/make_virtual_megafauna()
+	. = ..()
+	last_legion_loot = loot
+	loot = null
 
 // Выбор атаки без игрока делает таблица boss-профиля (build_ai_attack_table), сюда приходит игрок.
 /mob/living/simple_animal/hostile/megafauna/legion/OpenFire(the_target)
@@ -141,7 +152,7 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 
 ///This makes sure that the legion door opens on taking damage, so you can't cheese this boss.
 /mob/living/simple_animal/hostile/megafauna/legion/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
-	if(GLOB.necropolis_gate && true_spawn)
+	if(GLOB.necropolis_gate && is_true_legion())
 		GLOB.necropolis_gate.toggle_the_gate(null, TRUE) //very clever.
 	return ..()
 
@@ -175,11 +186,11 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 			last_legion = FALSE
 			break
 	if(last_legion)
-		loot = list(/obj/structure/closet/crate/necropolis/legion/hard)
+		loot = last_legion_loot ? last_legion_loot.Copy() : list(/obj/structure/closet/crate/necropolis/legion/hard)
 		elimination = FALSE
 	// Два броска подряд - распределение прежней пары death(), где второй перезаписывал первый.
 	else if(prob(20))
-		loot = true_spawn ? list(/obj/structure/closet/crate/necropolis/tendril/all) : null
+		loot = is_true_legion() ? list(/obj/structure/closet/crate/necropolis/tendril/all) : null
 	else if(prob(20))
 		loot = list(/obj/structure/closet/crate/necropolis/tendril)
 	return ..()
@@ -188,6 +199,8 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	adjustHealth(-maxHealth)
 	var/mob/living/simple_animal/hostile/megafauna/legion/L = new(loc)
 	L.true_spawn = true_spawn
+	L.flags_1 |= flags_1 & ADMIN_SPAWNED_1
+	L.last_legion_loot = last_legion_loot
 	L.maxHealth = round(maxHealth * 0.6, DAMAGE_PRECISION)
 	maxHealth = L.maxHealth
 	L.health = L.maxHealth

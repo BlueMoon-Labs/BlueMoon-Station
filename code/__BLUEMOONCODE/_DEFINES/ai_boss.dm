@@ -26,6 +26,8 @@
 #define AI_BOSS_SIGHT_RANGE 10
 ///Штраф трупу в скорере, пока рядом живой враг: ниже любой живой цели
 #define AI_BOSS_ABANDONED_CORPSE_PENALTY 1000
+///Как часто мегафауна объявляет, что бросила тело ради живого
+#define AI_BOSS_CORPSE_SHUN_EMOTE_COOLDOWN (30 SECONDS)
 
 ///REF цели, за движением которой следит селектор
 #define BB_AI_BOSS_GAP_TARGET_REF "BB_ai_boss_gap_target_ref"

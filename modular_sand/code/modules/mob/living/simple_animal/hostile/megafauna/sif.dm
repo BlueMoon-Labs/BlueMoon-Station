@@ -266,8 +266,15 @@ Difficulty: Medium
 	src.currentPower = 0
 	if(pick_special() == SIF_SPECIAL_RUSH)
 		rush()
-	else
-		spinAttack()
+		return
+	//рык и красный отлив перед вращением - окно, чтобы отскочить
+	visible_message("<span class='boldwarning'>[src] припадает к земле и глухо рычит!</span>")
+	animate(src, color = "#ff6666", time = SIF_SPIN_TELEGRAPH_TIME * 0.5)
+	sleep(SIF_SPIN_TELEGRAPH_TIME)
+	if(QDELETED(src) || stat == DEAD)
+		return
+	animate(src, color = initial(color), time = 2)
+	spinAttack()
 
 ///Рывок догоняет дальнюю цель, вблизи вращение бьёт всех вокруг
 /mob/living/simple_animal/hostile/megafauna/sif/proc/pick_special()

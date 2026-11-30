@@ -165,8 +165,11 @@
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/ai_ability_prelude()
 	anger_modifier = clamp(((maxHealth - health) / 50), 0, 20)
-	//sand OpenFire: варп и шлепки по крови перед каждым залпом
-	blood_warp()
+	//sand OpenFire: варп и шлепки по крови перед каждым залпом. Варп - только
+	//к дальней цели: вплотную прыжок в чужую лужу рвал бы ближний бой
+	var/turf/target_turf = get_turf(target)
+	if(target_turf?.z == z && get_dist(src, target_turf) >= BUBBLEGUM_AI_WARP_MIN_DIST)
+		blood_warp()
 	bloodsmacks()
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/can_use_ai_ability(atom/target)

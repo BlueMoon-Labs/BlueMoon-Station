@@ -151,9 +151,9 @@
 		return
 	if(!boss.can_use_ai_ability(target))
 		return
-	//беспомощная цель подождёт: способность нужнее против того, кто ещё дерётся
+	//беспомощная цель (и тело без игрока) подождёт: способность нужнее против того, кто ещё дерётся
 	var/mob/living/living_target = target
-	if(isliving(living_target) && living_target.stat != CONSCIOUS && controller.boss_live_enemy_near(living_target))
+	if(isliving(living_target) && ai_boss_target_helpless(living_target) && controller.boss_live_enemy_near(living_target))
 		AI_TRACE_THROTTLED(controller, "boss", "не трачу способность на беспомощного [living_target]: рядом живой враг")
 		return
 
