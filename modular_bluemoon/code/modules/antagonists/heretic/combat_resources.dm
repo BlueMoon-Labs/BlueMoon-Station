@@ -600,14 +600,18 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/flesh
 	name = "Сшивание"
-	desc = "Потратьте биомассу: восстановите себе 10 ушибов, а своим слугам в поле зрения на расстоянии до 5 клеток - по 25 ушибов и ожогов. Кровотечение из ран ослабеет вдвое."
+	desc = "Потратьте биомассу: восстановите себе 10 ушибов, а своим слугам в поле зрения на расстоянии до 5 клеток - по 25 ушибов и ожогов. Кровотечение из ран ослабеет вдвое. Мясник лечит себе 20 ушибов и закрывает свою худшую рану."
 	summary = "За биомассу лечит вас и своих слуг в 5 клетках."
 	action_icon_state = "flesh_mend"
 	knowledge_type = /datum/eldritch_knowledge/base_flesh
 	charge_max = 150
 
 /obj/effect/proc_holder/spell/self/heretic_power/flesh/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
-	heretic_heal_damage(user, 10)
+	if(knowledge.subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+		heretic_heal_damage(user, HERETIC_FLESH_BUTCHER_MEND_HEAL)
+		heretic_flesh_close_worst_wound(user)
+	else
+		heretic_heal_damage(user, 10)
 	new /obj/effect/temp_visual/heretic_oldpath/flesh/mend(get_turf(user))
 	for(var/mob/living/servant in view(5, user))
 		var/datum/antagonist/heretic_monster/monster = servant.mind?.has_antag_datum(/datum/antagonist/heretic_monster)

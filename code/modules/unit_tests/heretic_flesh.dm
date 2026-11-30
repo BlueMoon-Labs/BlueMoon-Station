@@ -639,3 +639,107 @@
 		if(!wait_budget_tick(budget))
 			break
 	TEST_ASSERT_NULL(user.alerts[HERETIC_FLESH_RETINUE_ALERT], "Без живых слуг значок свиты пропадает.")
+
+/datum/unit_test/proc/flesh_subpath_heretic(id)
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	heretic.gain_knowledge(/datum/eldritch_knowledge/summon/raw_prophet)
+	var/reason = heretic.choose_subpath(heretic.owner.current, id)
+	TEST_ASSERT(!reason, "Процессия [id] не выбрана: [reason]")
+	return heretic
+
+/// Свора: свита до 5, ползун живёт 150 секунд и отходит на 12 клеток, взрыв Метки Плоти бросает ползуна на цель; без Своры взрыв слуг не трогает.
+/datum/unit_test/heretic_flesh_subpath_pack/Run()
+	var/datum/antagonist/heretic/plain = flesh_latch_heretic()
+	var/mob/living/carbon/human/plain_user = plain.owner.current
+	var/datum/eldritch_knowledge/base_flesh/plain_flesh = plain.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/turf/spot = locate(plain_user.x + 2, plain_user.y, plain_user.z)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(plain_user.x, plain_user.y + 2, plain_user.z))
+	var/mob/living/simple_animal/heretic_fleshling/plain_crawler = allocate(/mob/living/simple_animal/heretic_fleshling, spot, plain, plain.get_knowledge(/datum/eldritch_knowledge/flesh_grasp))
+	plain_flesh.fleshling = plain_crawler
+	TEST_ASSERT_EQUAL(plain.servant_limit(), 4, "Без процессии свита до 4.")
+	TEST_ASSERT_EQUAL(plain_crawler.lifetime, 90 SECONDS, "Без Своры ползун живёт 90 секунд.")
+	plain_flesh.on_mark_detonated(plain_user, victim)
+	TEST_ASSERT_NULL(plain_crawler.prey_ref?.resolve(), "Без Своры взрыв метки не натравливает ползуна.")
+	plain_flesh.fleshling = null
+	qdel(plain_crawler)
+
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_PACK)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), HERETIC_FLESH_PACK_SERVANT_LIMIT, "Свора держит до 5 слуг.")
+	var/mob/living/simple_animal/heretic_fleshling/crawler = allocate(/mob/living/simple_animal/heretic_fleshling, spot, heretic, heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp))
+	flesh.fleshling = crawler
+	TEST_ASSERT_EQUAL(crawler.lifetime, HERETIC_FLESH_PACK_FLESHLING_LIFETIME, "Ползун Своры живёт 150 секунд.")
+	TEST_ASSERT_EQUAL(crawler.leash, HERETIC_FLESH_PACK_FLESHLING_LEASH, "Ползун Своры отходит до 12 клеток.")
+	TEST_ASSERT(findtext(crawler.desc, "[HERETIC_FLESH_PACK_FLESHLING_LEASH] клеток"), "Описание ползуна называет поводок: [crawler.desc]")
+	TEST_ASSERT(crawler.expires_at - world.time > 120 SECONDS, "Срок ползуна считается от 150 секунд.")
+	flesh.combat_resource = 0
+	flesh.on_mark_detonated(user, victim)
+	TEST_ASSERT_EQUAL(crawler.prey_ref?.resolve(), victim, "Взрыв Метки Плоти бросает ползуна на цель.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, 1, "Взрыв по-прежнему даёт биомассу.")
+	flesh.fleshling = null
+
+/// Мясник: свита до 2, биомассы до 6, Сшивание лечит 20 и закрывает рану, кожа уходит в чужой труп в 5 клетках - еретик там, труп на его месте.
+/datum/unit_test/heretic_flesh_subpath_butcher/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/turf/origin = get_turf(user)
+	var/turf/corpse_spot = locate(origin.x + 5, origin.y, origin.z)
+	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, corpse_spot)
+	corpse.death()
+	flesh.combat_resource = HERETIC_FLESH_SHED_COST
+	TEST_ASSERT_NULL(flesh.shed_target(user, corpse), "Без Мясника в чужой труп не уйти.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/summon/raw_prophet)
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_FLESH_BUTCHER), "Мясник выбирается.")
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), HERETIC_FLESH_BUTCHER_SERVANT_LIMIT, "Мясник держит до 2 слуг.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource_max, HERETIC_FLESH_BUTCHER_RESOURCE_MAX, "Биомассы до 6.")
+	var/datum/wound/slash/moderate/wound = new
+	wound.apply_wound(user.get_bodypart(BODY_ZONE_CHEST), silent = TRUE)
+	TEST_ASSERT(length(user.all_wounds), "Еретик ранен.")
+	user.adjustBruteLoss(30)
+	var/brute_before = user.getBruteLoss()
+	var/obj/effect/proc_holder/spell/self/heretic_power/flesh/mend = flesh.combat_power || allocate(/obj/effect/proc_holder/spell/self/heretic_power/flesh)
+	mend.activate_power(user, flesh)
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), brute_before - HERETIC_FLESH_BUTCHER_MEND_HEAL, "Сшивание Мясника лечит 20 ушибов.")
+	TEST_ASSERT(!length(user.all_wounds), "Сшивание Мясника закрывает худшую рану.")
+	TEST_ASSERT_EQUAL(flesh.shed_target(user, corpse), corpse, "Мясник уходит в чужой труп в 5 клетках.")
+	TEST_ASSERT_EQUAL(flesh.shed_target(user, user), corpse, "Указав на себя, Мясник уходит в дальний труп.")
+	TEST_ASSERT(flesh.shed_skin(user, corpse), "Кожа сброшена в труп.")
+	TEST_ASSERT_EQUAL(get_turf(user), corpse_spot, "Еретик вылезает из трупа.")
+	TEST_ASSERT_EQUAL(get_turf(corpse), origin, "Труп лежит на месте еретика.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/decal/cleanable/heretic_flesh_skin) in origin, "Кожа-улика остаётся.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, 0, "Уход стоит биомассу.")
+	heretic.release_path(user)
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), 4, "Сброс пути возвращает свиту до 4.")
+
+/// Ловчий: Касание перезаряжается 35 секунд, слуга в 5 клетках вцепляется и держит 14 секунд, Живой шов подтаскивает пойманного со слугой на 2 клетки, хватка держится.
+/datum/unit_test/heretic_flesh_subpath_hunter/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_HUNTER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/datum/eldritch_knowledge/spell/touch_of_madness/madness = heretic.get_knowledge(/datum/eldritch_knowledge/spell/touch_of_madness)
+	TEST_ASSERT_EQUAL(madness.granted_spell.charge_max, HERETIC_FLESH_HUNTER_MADNESS_COOLDOWN, "Касание Ловчего перезаряжается 35 секунд.")
+	TEST_ASSERT_EQUAL(flesh.door_range(), HERETIC_FLESH_HUNTER_DOOR_RANGE, "Ловчий уводит из 9 клеток.")
+	var/turf/home = get_turf(user)
+	var/turf/spot = locate(home.x, home.y + 1, home.z)
+	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, spot)
+	var/mob/living/carbon/human/ghoul = oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, locate(spot.x + HERETIC_FLESH_HUNTER_LATCH_REACH, spot.y, spot.z))
+	flesh_touch(madness.granted_spell, user, victim)
+	var/datum/status_effect/heretic_flesh_latch/latch = await_flesh_latch(victim)
+	TEST_ASSERT_NOTNULL(latch, "Слуга в 5 клетках вцепляется в цель Ловчего.")
+	TEST_ASSERT_EQUAL(latch?.servant, ghoul, "Держит именно гуль.")
+	var/remaining = latch.duration - world.time
+	TEST_ASSERT(remaining > HERETIC_FLESH_HUNTER_LATCH_DURATION - 1 SECONDS && remaining <= HERETIC_FLESH_HUNTER_LATCH_DURATION, "Хватка Ловчего держит 14 секунд: осталось [remaining] дс.")
+	user.forceMove(locate(spot.x, spot.y + 4, spot.z))
+	var/distance_before = get_dist(user, victim)
+	var/obj/effect/proc_holder/spell/pointed/heretic_flesh_stitch/stitch = grasp.granted_spell
+	stitch.cast(list(victim), user)
+	TEST_ASSERT_EQUAL(get_dist(user, victim), distance_before - HERETIC_FLESH_HUNTER_DRAG_STEPS, "Живой шов подтаскивает пойманного на 2 клетки.")
+	TEST_ASSERT(!QDELETED(latch) && victim.has_status_effect(/datum/status_effect/heretic_flesh_latch) == latch, "Хватка после подтягивания держится.")
+	TEST_ASSERT(get_dist(ghoul, victim) <= 1, "Слуга идёт за пойманным.")
+	var/datum/heretic_subpath/flesh/hunter/option = heretic_subpath_datum(HERETIC_SUBPATH_FLESH_HUNTER)
+	option.on_lost(heretic, user)
+	TEST_ASSERT_EQUAL(madness.granted_spell.charge_max, HERETIC_FLESH_MADNESS_COOLDOWN, "Снятый Ловчий возвращает перезарядку Касания.")

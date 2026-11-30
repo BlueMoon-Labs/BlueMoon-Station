@@ -17,7 +17,13 @@
 	return flesh_ascension_active() ? HERETIC_ASCENDED_FLESH_KIND_LIMIT : HERETIC_FLESH_KIND_LIMIT
 
 /datum/antagonist/heretic/proc/servant_limit()
-	return flesh_ascension_active() ? HERETIC_ASCENDED_FLESH_SERVANT_LIMIT : HERETIC_SERVANT_LIMIT
+	if(flesh_ascension_active())
+		return HERETIC_ASCENDED_FLESH_SERVANT_LIMIT
+	if(subpath_is(HERETIC_SUBPATH_FLESH_PACK))
+		return HERETIC_FLESH_PACK_SERVANT_LIMIT
+	if(subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+		return HERETIC_FLESH_BUTCHER_SERVANT_LIMIT
+	return HERETIC_SERVANT_LIMIT
 
 /datum/antagonist/heretic/proc/all_flesh_servants()
 	. = list()
@@ -365,7 +371,7 @@
 	details = list(
 		"Улучшения: 2 / 3 / 4 ушиба и столько же тиков кровотечения за удар.",
 		"Кровь течёт дольше, но не быстрее; бескровные тела получают прямой урон.",
-		"Удар по сбитой или удержанной слугой цели срезает лоскут: +1 биомасса, не чаще раза в 20 секунд.",
+		"Удар по сбитой или удержанной слугой цели срезает лоскут: +1 биомасса, не чаще раза в 20 секунд, у Мясника - в 10.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Маршал показал мне разницу между раной и разрезом."
@@ -394,7 +400,7 @@
 		return FALSE
 	if(!heretic_capture_downed(victim) && !victim.has_status_effect(/datum/status_effect/heretic_flesh_latch))
 		return FALSE
-	COOLDOWN_START(src, flay_cooldown, HERETIC_FLESH_FLAY_COOLDOWN)
+	COOLDOWN_START(src, flay_cooldown, subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER) ? HERETIC_FLESH_BUTCHER_FLAY_COOLDOWN : HERETIC_FLESH_FLAY_COOLDOWN)
 	path.gain_combat_resource()
 	heretic_vfx_stream(victim, user, /particles/heretic_ascension/flesh/flay)
 	playsound(victim, 'modular_bluemoon/sound/heretic/flesh_excise.ogg', HERETIC_FLESH_FLAY_VOLUME, TRUE)
@@ -409,6 +415,7 @@
 		"Связь Мансуса подключает к мысленной речи живых без щита разума и защиты от магии.",
 		"Пророк умеет ослеплять врагов и говорить мысленно.",
 		"Без призрака-добровольца пророк встаёт пустым и вдвое слабее: идёт за вами и бьёт цель шва; таких до 2.",
+		"Ступень открывает процессию: Свора - большая свита, Мясник - путь одиночки, Ловчий - дальняя хватка слуг.",
 	)
 	ritual_hints = list(
 		"После обряда Мансус зовёт игрока-призрака стать вашим слугой.",
@@ -565,11 +572,11 @@
 	summary = "Касание валит на 3 секунды, а ваш слуга рядом вцепляется в цель и держит её до 10 секунд."
 	details = list(
 		"Коснитесь врага: он падает на 3 секунды, 20 секунд путается в шагах и 5 минут страдает фобией.",
-		"Свой гуль, мертвец или ползун в 3 клетках от цели бросается на неё и держит в сухожилиях до 10 секунд.",
+		"Свой гуль, мертвец или ползун в 3 клетках от цели бросается на неё и держит до 10 секунд; у Ловчего - с 5 клеток, до 14.",
 		"Удержанная цель не двигается, тянуть её может только слуга; готовую цель уводите в изнанку из 7 клеток.",
 		"Хватку рвут: сбитый, скованный или оттащенный слуга, нулевой жезл, острое на «Помощи» и «растолкать» за 2 секунды.",
 		"Фобию раньше снимают лекарства от травм мозга.",
-		"Защита от магии отражает касание. Перезарядка 45 секунд, сорванная хватка вернёт касание через 10 секунд.",
+		"Защита от магии отражает касание. Перезарядка 45 секунд (у Ловчего 35), сорванная хватка вернёт его через 10 секунд.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Мой голод смотрит на них изнутри."

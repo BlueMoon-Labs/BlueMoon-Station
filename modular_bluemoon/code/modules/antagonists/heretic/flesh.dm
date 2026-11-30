@@ -131,7 +131,7 @@
 
 /// Слуга в сознании, не скованный и не оглушённый, рядом с готовой целью; еретик не дальше HERETIC_FLESH_DOOR_RANGE клеток на том же уровне.
 /datum/eldritch_knowledge/base_flesh/proc/door_servant(mob/living/user, mob/living/victim)
-	if(!door_user_ready(user) || QDELETED(victim) || !isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_FLESH_DOOR_RANGE)
+	if(!door_user_ready(user) || QDELETED(victim) || !isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > door_range())
 		return null
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	if(!heretic.hunt_target_ready(victim))
@@ -171,7 +171,7 @@
 	if(QDELETED(servant) || QDELETED(victim) || servant.stat != CONSCIOUS || servant.incapacitated() || HAS_TRAIT(servant, TRAIT_HERETIC_FLESH_LATCHING) || !isturf(servant.loc) || !isturf(victim.loc) || servant.z != victim.z)
 		return FALSE
 	var/distance = get_dist(servant, victim)
-	return distance <= 1 || (distance <= HERETIC_FLESH_LATCH_REACH && heretic_edge_line_clear(servant, victim) && !!latch_landing(servant, victim))
+	return distance <= 1 || (distance <= latch_reach() && heretic_edge_line_clear(servant, victim) && !!latch_landing(servant, victim))
 
 /// Свободная клетка рядом с целью, ближайшая к слуге: туда он прыгает, чтобы вцепиться.
 /datum/eldritch_knowledge/base_flesh/proc/latch_landing(mob/living/servant, mob/living/victim)
@@ -203,11 +203,11 @@
 		return FALSE
 	var/mob/living/servant = latch_servant(user, victim)
 	if(!servant)
-		to_chat(user, span_warning("В [HERETIC_FLESH_LATCH_REACH] клетках от [victim] нет вашего свободного слуги: держать цель некому."))
+		to_chat(user, span_warning("В [latch_reach()] клетках от [victim] нет вашего свободного слуги: держать цель некому."))
 		return FALSE
 	ADD_TRAIT(servant, TRAIT_HERETIC_FLESH_LATCHING, REF(victim))
 	servant.face_atom(victim)
-	servant.Beam(victim, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = HERETIC_FLESH_LATCH_TELEGRAPH, maxdistance = HERETIC_FLESH_LATCH_REACH + 2)
+	servant.Beam(victim, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = HERETIC_FLESH_LATCH_TELEGRAPH, maxdistance = latch_reach() + 2)
 	servant.visible_message(span_danger("[servant] выбрасывает к [victim] пучок сухожилий!"))
 	playsound(servant, HERETIC_FLESH_REACH_SOUND, HERETIC_FLESH_QUIET_VOLUME, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(seal_latch), user, victim, servant), HERETIC_FLESH_LATCH_TELEGRAPH)
@@ -263,6 +263,15 @@
 	servant.pixel_x = servant.base_pixel_x + (origin.x - landing.x) * world.icon_size
 	servant.pixel_y = servant.base_pixel_y + (origin.y - landing.y) * world.icon_size
 	animate(servant, pixel_x = servant.base_pixel_x, pixel_y = servant.base_pixel_y, time = HERETIC_FLESH_LUNGE_TIME, easing = QUAD_EASING | EASE_IN)
+
+/datum/eldritch_knowledge/base_flesh/proc/latch_reach()
+	return subpath_is(HERETIC_SUBPATH_FLESH_HUNTER) ? HERETIC_FLESH_HUNTER_LATCH_REACH : HERETIC_FLESH_LATCH_REACH
+
+/datum/eldritch_knowledge/base_flesh/proc/latch_duration()
+	return subpath_is(HERETIC_SUBPATH_FLESH_HUNTER) ? HERETIC_FLESH_HUNTER_LATCH_DURATION : HERETIC_FLESH_LATCH_DURATION
+
+/datum/eldritch_knowledge/base_flesh/proc/door_range()
+	return subpath_is(HERETIC_SUBPATH_FLESH_HUNTER) ? HERETIC_FLESH_HUNTER_DOOR_RANGE : HERETIC_FLESH_DOOR_RANGE
 
 /datum/eldritch_knowledge/base_flesh/proc/holds_latch(mob/living/victim)
 	var/datum/status_effect/heretic_flesh_latch/latch = victim?.has_status_effect(/datum/status_effect/heretic_flesh_latch)
@@ -693,6 +702,8 @@
 	var/list/movement_path = list()
 	var/pathfinding = FALSE
 	var/expires_at
+	var/lifetime = HERETIC_FLESHLING_LIFETIME
+	var/leash = HERETIC_FLESHLING_LEASH
 	var/holding_position = FALSE
 	COOLDOWN_DECLARE(attack_cooldown)
 	COOLDOWN_DECLARE(step_cooldown)
@@ -705,7 +716,11 @@
 	master_ref = WEAKREF(master)
 	knowledge_ref = WEAKREF(required)
 	RegisterSignal(required, COMSIG_PARENT_QDELETING, PROC_REF(on_knowledge_deleted))
-	expires_at = world.time + HERETIC_FLESHLING_LIFETIME
+	if(master.subpath_is(HERETIC_SUBPATH_FLESH_PACK))
+		lifetime = HERETIC_FLESH_PACK_FLESHLING_LIFETIME
+		leash = HERETIC_FLESH_PACK_FLESHLING_LEASH
+		desc = "Паук из сшитых органов на тонких сухожильных лапах. Живёт [DisplayTimeText(lifetime)] и слушается указаний хозяина через Живой шов. Хозяин может коснуться его на помощи, чтобы вернуть к себе, или на разоружении, чтобы оставить ждать. Живой шов за биомассу обновляет срок жизни. Дальше [leash] клеток от хозяина распадается."
+	expires_at = world.time + lifetime
 
 /mob/living/simple_animal/heretic_fleshling/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
@@ -756,7 +771,7 @@
 	var/datum/eldritch_knowledge/required = knowledge_ref?.resolve()
 	var/turf/master_turf = get_turf(user)
 	var/turf/crawler_turf = get_turf(src)
-	if(QDELETED(user) || QDELETED(required) || !master_turf || !crawler_turf || master.role_removed || master.get_knowledge(required.type) != required || user.stat == DEAD || stat == DEAD || servant?.master != master || world.time >= expires_at || master_turf.z != crawler_turf.z || get_dist(master_turf, crawler_turf) > HERETIC_FLESHLING_LEASH)
+	if(QDELETED(user) || QDELETED(required) || !master_turf || !crawler_turf || master.role_removed || master.get_knowledge(required.type) != required || user.stat == DEAD || stat == DEAD || servant?.master != master || world.time >= expires_at || master_turf.z != crawler_turf.z || get_dist(master_turf, crawler_turf) > leash)
 		qdel(src)
 		return
 	if(client || !isturf(loc) || !isturf(user.loc) || incapacitated() || heretic_incapacitated(user) || !CHECK_MOBILITY(src, MOBILITY_USE) || HAS_TRAIT(src, TRAIT_HERETIC_FLESH_LATCHING))
@@ -851,7 +866,7 @@
 		var/mob/living/simple_animal/heretic_fleshling/crawler = victim
 		if(istype(crawler) && world.time >= crawler.expires_at)
 			return heretic_check(user, FALSE, silent, "Ползун уже распадается: срок его жизни истёк.")
-		if(istype(crawler) && crawler.expires_at < world.time + HERETIC_FLESHLING_LIFETIME - 30 SECONDS)
+		if(istype(crawler) && crawler.expires_at < world.time + crawler.lifetime - 30 SECONDS)
 			needs_healing = TRUE
 		var/can_reposition = get_dist(user, victim) > 1 && !victim.anchored && !victim.buckled
 		return heretic_check(user, path?.combat_resource > 0 && (needs_healing || can_reposition) && !victim.check_magic_resistance(chargecost = 0), silent, "Нужна видимая живая цель без защиты от магии. Слуге шов поможет, если есть биомасса и слуга ранен, стоит дальше клетки от вас или это ползун старше 30 секунд.")
@@ -872,7 +887,7 @@
 		heretic_heal_damage(victim, HERETIC_FLESH_STITCH_HEALING, HERETIC_FLESH_STITCH_HEALING)
 		var/mob/living/simple_animal/heretic_fleshling/crawler = victim
 		if(istype(crawler))
-			crawler.expires_at = world.time + HERETIC_FLESHLING_LIFETIME
+			crawler.expires_at = world.time + crawler.lifetime
 			crawler.holding_position = FALSE
 			crawler.prey_ref = null
 			crawler.movement_path.Cut()
@@ -890,6 +905,9 @@
 		victim.apply_status_effect(/datum/status_effect/heretic_flesh_stitch)
 		var/datum/eldritch_knowledge/base_flesh/path = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
 		path?.command_servants(user, victim)
+		if(path?.subpath_is(HERETIC_SUBPATH_FLESH_HUNTER) && path.holds_latch(victim))
+			var/datum/status_effect/heretic_flesh_latch/latch = victim.has_status_effect(/datum/status_effect/heretic_flesh_latch)
+			latch.drag_towards(user, HERETIC_FLESH_HUNTER_DRAG_STEPS)
 		new /obj/effect/temp_visual/heretic_oldpath/flesh(get_turf(victim))
 		to_chat(victim, span_warning("Сухожилие впивается в вас и стягивает движения!"))
 	user.Beam(victim, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = HERETIC_FLESH_BEAM_TIME)
@@ -902,14 +920,27 @@
 	var/area/servant_area = get_area(servant)
 	return !(servant_area.area_flags & NOTELEPORT) && !HAS_TRAIT(servant, TRAIT_NO_TELEPORT)
 
-/// Указанный слуга, а при указании на себя - самый дальний из готовых.
+/// Мясник уходит и в чужой человеческий труп на полу: не в мешке и не в шкафу, не пристёгнутый.
+/datum/eldritch_knowledge/base_flesh/proc/shed_corpse_ready(mob/living/user, mob/living/carbon/human/corpse)
+	if(!subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER) || !ishuman(corpse) || QDELETED(corpse) || corpse.stat != DEAD || IS_HERETIC(corpse) || corpse.buckled || corpse.anchored || !isturf(corpse.loc) || corpse.z != user.z || get_dist(user, corpse) > HERETIC_FLESH_SHED_RANGE)
+		return FALSE
+	var/area/corpse_area = get_area(corpse)
+	return !(corpse_area.area_flags & NOTELEPORT) && !HAS_TRAIT(corpse, TRAIT_NO_TELEPORT)
+
+/datum/eldritch_knowledge/base_flesh/proc/shed_anchor_ready(mob/living/user, mob/living/anchor)
+	return shed_servant_ready(user, anchor) || shed_corpse_ready(user, anchor)
+
+/// Указанный слуга (у Мясника и труп), а при указании на себя - самый дальний из готовых.
 /datum/eldritch_knowledge/base_flesh/proc/shed_target(mob/living/user, atom/target)
 	var/list/servants = door_servants(user)
 	if(target != user)
-		return (target in servants) && shed_servant_ready(user, target) ? target : null
+		return ((target in servants) && shed_servant_ready(user, target)) || shed_corpse_ready(user, target) ? target : null
+	if(subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+		for(var/mob/living/carbon/human/corpse in range(HERETIC_FLESH_SHED_RANGE, user))
+			servants |= corpse
 	var/best_distance = -1
 	for(var/mob/living/servant as anything in servants)
-		if(!shed_servant_ready(user, servant))
+		if(!shed_anchor_ready(user, servant))
 			continue
 		var/distance = get_dist(user, servant)
 		if(distance > best_distance)
@@ -929,11 +960,13 @@
 	if(HAS_TRAIT(user, TRAIT_NO_TELEPORT) || (origin_area.area_flags & NOTELEPORT))
 		return "Здесь Мансус не пропускает плоть сквозь пространство."
 	if(!servant)
+		if(subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+			return "В [HERETIC_FLESH_SHED_RANGE] клетках нет ни вашего слуги на свободе, ни чужого трупа на полу."
 		return "В [HERETIC_FLESH_SHED_RANGE] клетках нет вашего гуля, мертвеца или ползуна в сознании и на свободе."
 	return null
 
 /datum/eldritch_knowledge/base_flesh/proc/shed_holds(mob/living/user, mob/living/servant)
-	return !QDELETED(src) && !shed_block_reason(user, shed_servant_ready(user, servant) ? servant : null)
+	return !QDELETED(src) && !shed_block_reason(user, shed_anchor_ready(user, servant) ? servant : null)
 
 /// Сбросить кожу: секунда неподвижности, и вы меняетесь местами со слугой, оставив на старом месте пустую кожу.
 /datum/eldritch_knowledge/base_flesh/proc/shed_skin(mob/living/user, mob/living/servant)
@@ -941,7 +974,7 @@
 	playsound(user, HERETIC_FLESH_SHIFT_UNRAVEL_SOUND, HERETIC_FLESH_SHIFT_VOLUME, TRUE)
 	new /obj/effect/temp_visual/heretic_flesh_shed(get_turf(user))
 	if(!do_after(user, HERETIC_FLESH_SHED_CHANNEL, user, IGNORE_INCAPACITATED | IGNORE_HELD_ITEM, extra_checks = CALLBACK(src, PROC_REF(shed_holds), user, servant)))
-		shed_failure = shed_block_reason(user, shed_servant_ready(user, servant) ? servant : null) || "Уход сорван: вас сдвинули с места."
+		shed_failure = shed_block_reason(user, shed_anchor_ready(user, servant) ? servant : null) || "Уход сорван: вас сдвинули с места."
 		return FALSE
 	var/turf/origin = get_turf(user)
 	var/turf/landing = get_turf(servant)
@@ -956,14 +989,17 @@
 	servant.Beam(user, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = HERETIC_FLESH_BEAM_TIME)
 	new /obj/effect/temp_visual/heretic_flesh_knit(landing)
 	playsound(landing, HERETIC_FLESH_SHIFT_KNIT_SOUND, HERETIC_FLESH_SHIFT_VOLUME, TRUE)
-	user.visible_message(span_danger("[servant] расходится клубком жил, и из него вылезает [user], мокрый и без единого шва!"), span_notice("Вы сшиваетесь заново на месте [servant]. Старая кожа осталась позади."))
-	servant.visible_message(span_danger("Из лопнувшей кожи выползает [servant]!"))
-	log_game("[key_name(user)] сбрасывает кожу: из [AREACOORD(origin)] на место слуги [key_name(servant)] в [AREACOORD(landing)].")
+	if(servant.stat == DEAD)
+		user.visible_message(span_danger("Труп [servant] вздувается и лопается, и из него вылезает [user], мокрый и без единого шва!"), span_notice("Вы сшиваетесь заново внутри [servant]. Старая кожа осталась позади, а труп лежит на её месте."))
+	else
+		user.visible_message(span_danger("[servant] расходится клубком жил, и из него вылезает [user], мокрый и без единого шва!"), span_notice("Вы сшиваетесь заново на месте [servant]. Старая кожа осталась позади."))
+		servant.visible_message(span_danger("Из лопнувшей кожи выползает [servant]!"))
+	log_game("[key_name(user)] сбрасывает кожу: из [AREACOORD(origin)] на место [servant.stat == DEAD ? "трупа" : "слуги"] [key_name(servant)] в [AREACOORD(landing)].")
 	return TRUE
 
 /obj/effect/proc_holder/spell/pointed/heretic_flesh_shed
 	name = "Сбросить кожу"
-	desc = "Укажите своего гуля, мертвеца или ползуна в 7 клетках, а на себя - уйдёте в самого дальнего. За 1 биомассу и секунду на месте вы выскальзываете из кожи и меняетесь со слугой местами, даже из чужой хватки. Оглушение, оковы, рывок с места и связанный слуга срывают уход. На старом месте остаются слуга и пустая кожа с вашей кровью. Перезарядка 60 секунд."
+	desc = "Укажите своего гуля, мертвеца или ползуна в 7 клетках, а на себя - уйдёте в самого дальнего. За 1 биомассу и секунду на месте вы выскальзываете из кожи и меняетесь со слугой местами, даже из чужой хватки. Оглушение, оковы, рывок с места и связанный слуга срывают уход. На старом месте остаются слуга и пустая кожа с вашей кровью. Мясник уходит и в чужой человеческий труп на полу. Перезарядка 60 секунд."
 	summary = "За биомассу и секунду меняет вас местами со своим слугой в 7 клетках, даже из хватки."
 	clothes_req = FALSE
 	charge_max = HERETIC_FLESH_SHED_COOLDOWN
@@ -1060,6 +1096,8 @@
 	alert_type = /atom/movable/screen/alert/status_effect/heretic_flesh_latch
 	examine_text = span_warning("SUBJECTPRONOUN опутан сухожилиями чужого слуги: острое на «Помощи» срежет жилы за 2 секунды, нулевой жезл порвёт их сразу, а ещё можно растолкать за 2 секунды или сбить и оттащить слугу.")
 	var/held_since = 0
+	var/hold_time = HERETIC_FLESH_LATCH_DURATION
+	var/dragging = FALSE
 	var/datum/weakref/knowledge_ref
 	var/datum/weakref/master_ref
 	var/mob/living/servant
@@ -1071,6 +1109,9 @@
 	knowledge_ref = WEAKREF(flesh)
 	master_ref = WEAKREF(master)
 	servant = holder
+	if(flesh)
+		hold_time = flesh.latch_duration()
+		duration = hold_time
 	return ..()
 
 /datum/status_effect/heretic_flesh_latch/on_apply()
@@ -1083,11 +1124,11 @@
 		return FALSE
 	flesh.latches += src
 	held_since = world.time
-	restraint = new(list(owner, HERETIC_FLESH_LATCH_DURATION, TRUE))
+	restraint = new(list(owner, hold_time, TRUE))
 	ADD_TRAIT(servant, TRAIT_HERETIC_FLESH_LATCHING, REF(src))
 	heretic_capture_hold(owner, HERETIC_FLESH_CAPTURE)
 	heretic_capture_lock_pull(owner, servant, REF(src))
-	sinew = servant.Beam(owner, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = HERETIC_FLESH_LATCH_DURATION + HERETIC_FLESH_LATCH_FADE, maxdistance = HERETIC_FLESH_LATCH_REACH)
+	sinew = servant.Beam(owner, icon_state = "tendon", icon = HERETIC_FLESH_FX_ICON, time = hold_time + HERETIC_FLESH_LATCH_FADE, maxdistance = flesh.latch_reach())
 	binding = heretic_vfx_attach(owner, HERETIC_FLESH_FX_ICON, "latch_bind", fade_in = HERETIC_FLESH_LATCH_FADE, glow = FALSE, upright = FALSE)
 	binding?.vis_flags |= VIS_INHERIT_DIR
 	RegisterSignal(owner, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
@@ -1113,7 +1154,26 @@
 
 /datum/status_effect/heretic_flesh_latch/proc/on_moved(datum/source)
 	SIGNAL_HANDLER
+	if(dragging)
+		return
 	if(!isturf(owner.loc) || QDELETED(servant) || !isturf(servant.loc) || servant.z != owner.z || get_dist(servant, owner) > 1)
+		qdel(src)
+
+/// Живой шов Ловчего подтаскивает пойманного вместе со слугой; хватка не рвётся.
+/datum/status_effect/heretic_flesh_latch/proc/drag_towards(atom/destination, steps)
+	dragging = TRUE
+	for(var/step_index in 1 to steps)
+		if(QDELETED(src) || QDELETED(servant) || get_dist(owner, destination) <= 1)
+			break
+		var/turf/origin = get_turf(owner)
+		var/turf/next = get_step_towards(owner, destination)
+		if(!next || !heretic_tile_passable(next) || !heretic_step_open(origin, next) || (locate(/mob/living) in next))
+			break
+		owner.forceMove(next)
+		if(get_dist(servant, owner) > 1 && !servant.anchored && !servant.buckled)
+			servant.forceMove(origin)
+	dragging = FALSE
+	if(!QDELETED(src) && !servant_holds())
 		qdel(src)
 
 /datum/status_effect/heretic_flesh_latch/proc/on_attackby(mob/living/source, obj/item/item, mob/living/user, params)
@@ -1375,6 +1435,58 @@
 	. = ..()
 	animate(src, alpha = 255, time = duration - HERETIC_FLESH_LATCH_FADE)
 	animate(alpha = 0, time = HERETIC_FLESH_LATCH_FADE, easing = SINE_EASING | EASE_IN)
+
+/// Свора: взрыв Метки Плоти бросает на цель ползуна и пустых слуг, а слугам-игрокам рядом показывает её.
+/datum/eldritch_knowledge/base_flesh/on_mark_detonated(mob/living/user, mob/living/target)
+	. = ..()
+	if(!subpath_is(HERETIC_SUBPATH_FLESH_PACK) || QDELETED(target) || target.stat == DEAD)
+		return
+	command_servants(user, target)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	for(var/datum/antagonist/heretic_monster/monster as anything in heretic?.all_flesh_servants())
+		var/mob/living/body = monster.owner?.current
+		if(body?.client && body.stat == CONSCIOUS && body.z == target.z && get_dist(body, target) <= HERETIC_FLESH_PUPPET_REACH)
+			to_chat(body, span_userdanger("Метка Плоти лопается на [target]: хозяин велит рвать эту плоть!"))
+
+/// Мясник: Сшивание закрывает самую тяжёлую рану.
+/proc/heretic_flesh_close_worst_wound(mob/living/carbon/patient)
+	if(!iscarbon(patient))
+		return FALSE
+	var/datum/wound/worst
+	for(var/datum/wound/wound as anything in patient.all_wounds)
+		if(!worst || wound.severity > worst.severity)
+			worst = wound
+	if(!worst)
+		return FALSE
+	worst.remove_wound()
+	return TRUE
+
+/datum/heretic_subpath/flesh/butcher/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	if(!flesh)
+		return
+	flesh.combat_resource_max = HERETIC_FLESH_BUTCHER_RESOURCE_MAX
+	flesh.notify_resource_changed()
+
+/datum/heretic_subpath/flesh/butcher/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	if(QDELETED(flesh))
+		return
+	flesh.combat_resource_max = initial(flesh.combat_resource_max)
+	flesh.combat_resource = min(flesh.combat_resource, flesh.combat_resource_max)
+	flesh.notify_resource_changed()
+
+/datum/heretic_subpath/flesh/hunter/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	set_madness_cooldown(heretic, HERETIC_FLESH_HUNTER_MADNESS_COOLDOWN)
+
+/datum/heretic_subpath/flesh/hunter/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	set_madness_cooldown(heretic, HERETIC_FLESH_MADNESS_COOLDOWN)
+
+/datum/heretic_subpath/flesh/hunter/proc/set_madness_cooldown(datum/antagonist/heretic/heretic, cooldown)
+	for(var/obj/effect/proc_holder/spell/targeted/touch/mad_touch/madness in heretic.owner?.spell_list)
+		madness.charge_max = cooldown
+		madness.charge_counter = min(madness.charge_counter, cooldown)
+		madness.action?.UpdateButtons()
 
 #undef HERETIC_FLESH_STITCH_DAMAGE
 #undef HERETIC_FLESH_STITCH_HEALING
