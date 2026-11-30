@@ -418,6 +418,15 @@
 		H.hair_style = hair_style
 		H.facial_hair_color = facial_hair_color
 		H.facial_hair_style = facial_hair_style
+		if(!special && H.dna)
+			hair_paint_copy_features(detached_hair_paint, H.dna.features)
+			if(detached_hair_paint)
+				H.restore_hair_paint_appearance(check_identity_color = FALSE)
+				if(hair_paint_get(H))
+					H.update_hair_paint_identity(FALSE)
+				if(hair_paint_get(H, TRUE))
+					H.update_hair_paint_identity(TRUE)
+		detached_hair_paint = null
 		H.update_lips(lip_style, lip_color, stored_lipstick_trait)
 	if(real_name)
 		C.real_name = real_name

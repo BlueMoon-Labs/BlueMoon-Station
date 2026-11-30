@@ -56,6 +56,7 @@
 #define ROLE_GHOSTROLE				"ghostrole"
 #define ROLE_MINOR_ANTAG			"minorantag"
 #define ROLE_RESPAWN				"respawnsystem"
+#define ROLE_APPEARANCE_PAINT		"Appearance Paint"
 #define ROLE_SYNDICATE				"Syndicate"
 #define ROLE_GHOSTROLE_INTEQ		"Space InteQ"
 //Define for disabling individual antagonists for dynamic
