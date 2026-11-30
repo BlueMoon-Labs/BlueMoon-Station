@@ -62620,7 +62620,7 @@
 /obj/item/reagent_containers/blood/BMinus,
 /obj/item/reagent_containers/blood/APlus,
 /obj/item/reagent_containers/blood/AMinus,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABPlus,
 /obj/item/reagent_containers/blood{
 	name = "blood pack - LE";
 	labelled = 1;

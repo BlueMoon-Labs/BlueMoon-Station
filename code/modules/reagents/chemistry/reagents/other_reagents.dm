@@ -49,8 +49,8 @@
 		var/mob/living/carbon/C = L
 		var/blood_id = C.get_blood_id()
 		if((HAS_TRAIT(C, TRAIT_NOMARROW) || blood_id == /datum/reagent/blood || blood_id == /datum/reagent/blood/jellyblood) && (method == INJECT || (method == INGEST && C.dna && C.dna.species && (DRINKSBLOOD in C.dna.species.species_traits))))
-			C.adjust_integration_blood(round(reac_volume, 0.1))
-			// we don't care about bloodtype here, we're just refilling the mob
+			if(method != INJECT || can_integrate_transfused_blood(data?["blood_type"], C.dna?.blood_type))
+				C.adjust_integration_blood(round(reac_volume, 0.1))
 
 	if(reac_volume >= 10 && istype(L) && (method != INJECT && method != INGEST))
 		L.add_blood_DNA(list(data["blood_DNA"] = data["blood_type"]))
@@ -115,11 +115,6 @@
 			name = "Insect Blood"
 			taste_description = "grease"
 			pH = 7.25
-
-		if(data["blood_type"] == "L")
-			name = "Lizard Blood"
-			taste_description = "something spicy"
-			pH = 6.85
 
 /datum/reagent/blood/on_merge(list/mix_data)
 	if(data && mix_data)

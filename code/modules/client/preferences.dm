@@ -138,6 +138,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/hardsuit_tail_style = null // Пока не используется. Вскоре нужно будет бахнуть новых спрайтов.
 	var/custom_blood_color = FALSE
 	var/blood_color = BLOOD_COLOR_UNIVERSAL
+	var/blood_type = BLOOD_TYPE_RANDOM
 
 	var/uses_glasses_colour = 0
 	var/surgical_disable_radial = FALSE 		// BLUEMOON ADD
@@ -1447,6 +1448,8 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.dna.features["innate_features"] = valid_innate_features()
 
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = TRUE)
+	if(character.dna.species.can_choose_blood_type() && (blood_type in GLOB.regular_bloods))
+		character.dna.set_blood_type(blood_type)
 	if(can_draw)
 		if(hair_paint)
 			character.dna.features["hair_paint"] = hair_paint

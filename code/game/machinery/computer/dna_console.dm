@@ -1661,7 +1661,7 @@
 			scanner_occupant.real_name = buffer_slot["name"]
 			scanner_occupant.name = buffer_slot["name"]
 			scanner_occupant.dna.unique_enzymes = buffer_slot["UE"]
-			scanner_occupant.dna.blood_type = buffer_slot["blood_type"]
+			scanner_occupant.dna.set_blood_type(buffer_slot["blood_type"])
 			scanner_occupant.radiation += rad_increase
 			scanner_occupant.domutcheck()
 			return TRUE
@@ -1678,7 +1678,7 @@
 			scanner_occupant.real_name = buffer_slot["name"]
 			scanner_occupant.name = buffer_slot["name"]
 			scanner_occupant.dna.unique_enzymes = buffer_slot["UE"]
-			scanner_occupant.dna.blood_type = buffer_slot["blood_type"]
+			scanner_occupant.dna.set_blood_type(buffer_slot["blood_type"])
 			scanner_occupant.radiation += rad_increase
 			scanner_occupant.domutcheck()
 			return TRUE

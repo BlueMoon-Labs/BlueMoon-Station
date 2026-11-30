@@ -417,9 +417,13 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	uni_identity = generate_uni_identity()
 	unique_enzymes = generate_unique_enzymes()
 
+/// Old genetic records can still contain the discontinued lizard group.
+/datum/dna/proc/set_blood_type(new_blood_type)
+	blood_type = new_blood_type == "L" ? (species?.exotic_bloodtype || random_blood_type()) : new_blood_type
+
 /datum/dna/proc/initialize_dna(newblood_type, skip_index = FALSE)
 	if(newblood_type)
-		blood_type = newblood_type
+		set_blood_type(newblood_type)
 	unique_enzymes = generate_unique_enzymes()
 	uni_identity = generate_uni_identity()
 	if(!skip_index) //I hate this
@@ -514,7 +518,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		dna.unique_enzymes = dna.generate_unique_enzymes()
 
 	if(newblood_type)
-		dna.blood_type = newblood_type
+		dna.set_blood_type(newblood_type)
 
 	if(ui)
 		dna.uni_identity = ui

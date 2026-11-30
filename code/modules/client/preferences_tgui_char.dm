@@ -79,7 +79,7 @@
 /datum/character_setup/proc/character_state()
 	var/static/list/keys = list(
 		"real_name", "character_slot_name", "nameless", "age", "gender", "custom_species", "custom_names", "be_random_name",
-		"hide_ckey", "custom_blood_color", "blood_color", "prefered_security_department", "preferred_ai_core_display",
+		"hide_ckey", "custom_blood_color", "blood_color", "blood_type", "prefered_security_department", "preferred_ai_core_display",
 		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style",
 		"features", "skin_tone", "use_custom_skin_tone", "eye_type", "split_eye_colors", "left_eye_color", "right_eye_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
@@ -2964,7 +2964,20 @@
 	for(var/lawset_name in config_laws)
 		lawset_options += lawset_name
 
+	var/list/blood_type_options = list(list("label" = "Рандом", "value" = BLOOD_TYPE_RANDOM, "description" = "Случайная группа при создании персонажа."))
+	for(var/blood_type in GLOB.regular_bloods)
+		var/description = "Без дополнительных бонусов."
+		switch(blood_type)
+			if("O-", "O+")
+				description = "Донорская кровь [blood_type] подходит только той же группе и резусу."
+			if("A-", "A+")
+				description = "+[BLOOD_TYPE_A_VIRUS_RESISTANCE] п. п. к сопротивлению заражению вирусами при контакте или через воздух."
+			if("B-", "B+")
+				description = "+[BLOOD_TYPE_B_STAMINA_BONUS] к максимальному запасу выносливости."
+		blood_type_options += list(list("label" = blood_type, "value" = blood_type, "description" = description))
+
 	options_cache = list(
+		"bloodTypes" = blood_type_options,
 		"securityDepts" = GLOB.security_depts_prefs,
 		"aiCoreScreens" = GLOB.ai_core_display_screens,
 		"pdaStyles" = GLOB.pda_styles,
@@ -3089,6 +3102,8 @@
 	data["hideCkey"] = prefs.hide_ckey
 	data["customBloodColor"] = prefs.custom_blood_color
 	data["bloodColor"] = prefs.blood_color
+	data["bloodType"] = prefs.blood_type
+	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
 	data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
 
 	data["secDept"] = prefs.prefered_security_department
@@ -3971,6 +3986,13 @@
 		if("toggle_hide_ckey")
 			prefs.hide_ckey = !prefs.hide_ckey
 			usr.mind?.hide_ckey = prefs.hide_ckey
+			return TRUE
+
+		if("set_blood_type")
+			var/new_blood_type = params["value"]
+			if(!prefs.pref_species.can_choose_blood_type() || (new_blood_type != BLOOD_TYPE_RANDOM && !(new_blood_type in GLOB.regular_bloods)))
+				return FALSE
+			prefs.blood_type = new_blood_type
 			return TRUE
 
 		if("toggle_custom_blood_color")

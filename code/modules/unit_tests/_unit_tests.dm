@@ -211,6 +211,7 @@
 #include "blood_brothers_oaths_c.dm"
 #include "blood_brothers_training.dm"
 #include "blood_brothers_ui.dm"
+#include "blood_groups.dm"
 #include "blood_mind_reference.dm"
 #include "bodybag_open_sprite.dm"
 // #include "bloody_footprints.dm"

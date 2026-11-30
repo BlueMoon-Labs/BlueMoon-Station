@@ -22,6 +22,11 @@
 #define BLOOD_VOLUME_BAD			336
 #define BLOOD_VOLUME_SURVIVE		183
 
+/// Leave the blood group to the usual random roll when creating the character.
+#define BLOOD_TYPE_RANDOM "Random"
+#define BLOOD_TYPE_A_VIRUS_RESISTANCE 2
+#define BLOOD_TYPE_B_STAMINA_BONUS 5
+
 // Sizes of mobs, used by mob/living/var/mob_size
 #define MOB_SIZE_TINY 0
 #define MOB_SIZE_SMALL 1

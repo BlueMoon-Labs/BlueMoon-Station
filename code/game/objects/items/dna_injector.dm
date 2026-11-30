@@ -56,7 +56,7 @@
 				M.real_name = fields["name"]
 				M.dna.unique_enzymes = fields["UE"]
 				M.name = M.real_name
-				M.dna.blood_type = fields["blood_type"]
+				M.dna.set_blood_type(fields["blood_type"])
 			if(fields["UI"])	//UI+UE
 				M.dna.uni_identity = merge_text(M.dna.uni_identity, fields["UI"])
 				hair_paint_copy_features(fields, M.dna.features)
@@ -528,7 +528,7 @@
 				M.real_name = fields["name"]
 				M.dna.unique_enzymes = fields["UE"]
 				M.name = M.real_name
-				M.dna.blood_type = fields["blood_type"]
+				M.dna.set_blood_type(fields["blood_type"])
 				M.dna.temporary_mutations[UE_CHANGED] = endtime
 			if(fields["UI"])	//UI+UE
 				var/list/snapshot = M.dna.previous["hair_paint_snapshot"]

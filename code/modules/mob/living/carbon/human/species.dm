@@ -65,7 +65,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/use_skintones = FALSE
 	///If your race bleeds something other than bog standard blood, change this to reagent id. For example, ethereals bleed liquid electricity.
 	var/exotic_blood = ""
-	///If your race uses a non standard bloodtype (A+, O-, AB-, etc). For example, lizards have L type blood.
+	/// Fixed blood type for species that do not use the regular ABO groups.
 	var/exotic_bloodtype = ""
 	/// Assume human as the default blood colour, override this default by species subtypes
 	var/exotic_blood_color = BLOOD_COLOR_HUMAN
@@ -492,6 +492,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	for(var/path in mutant_organs)
 		var/obj/item/organ/I = new path()
 		I.Insert(C)
+
+/// Only species with regular blood can use a blood group chosen in character setup.
+/datum/species/proc/can_choose_blood_type()
+	return !exotic_bloodtype && (!exotic_blood || exotic_blood == /datum/reagent/blood) \
+		&& !(NOBLOOD in species_traits) && !(TRAIT_NOBLOOD in inherent_traits) && !(TRAIT_NOCLONE in inherent_traits) \
+		&& !(inherent_biotypes & MOB_ROBOTIC) && !(TRAIT_ROBOTIC_ORGANISM in inherent_traits)
 
 /**
  * Proc called when a carbon becomes this species.

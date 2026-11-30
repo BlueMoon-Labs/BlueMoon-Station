@@ -18,6 +18,7 @@
 		"bark_variance" = "scalar",
 		"bgstate" = "scalar",
 		"blood_color" = "scalar",
+		"blood_type" = "scalar",
 		"body_is_always_random" = "scalar",
 		"body_model" = "scalar",
 		"body_size" = "scalar",
