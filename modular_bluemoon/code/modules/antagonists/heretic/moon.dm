@@ -96,7 +96,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Хватка в «Помощи» по полу ставит двойника в людном отделе: экипаж увидит его, и отдел пойдёт в Алиби, обман не нужен.",
 		"Копии повторяют речь, гонятся за целью клинка и ловят за вас выстрелы; удары и пули их разбивают.",
 		"Двойник один, бродит в 2 клетках и выглядит как вы; «Голос двойника» повторяет им вашу речь.",
-		"Двойник не моргает; 30 урона, нулевой жезл или вспышка в 3 клетках его рассеивают. Из изнанки выходите к нему.",
+		"Двойник не моргает; 30 урона (с Новолунием 50), жезл или вспышка в 3 клетках его рассеивают. Из изнанки выходите к нему.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Отражение подняло голову раньше меня."
@@ -105,10 +105,10 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	required_atoms = list(/obj/item/kitchen/knife, /obj/item/shard)
 	result_atoms = list(/obj/item/melee/sickly_blade/moon)
 	resource_rules = list(
-		"Держится 2 отражения, с Сумеречным покровом 3, при целом зеркале вознесения 5; новое вытесняет старейшее.",
+		"Держится 2 отражения, с Сумеречным покровом 3, с Полнолунием 4, при целом зеркале вознесения 5.",
 		"Копия живёт 45 секунд, с покровом 60 / 75 / 90; прочность 30, с покровом 40, при целом зеркале вознесения 50.",
-		"Копия бьёт раз в секунду: 5 ушибов и 18 выносливости, при целом зеркале вознесения 10 и 30, и вешает помутнение.",
-		"Соседняя копия ловит снаряд раз в 4 секунды; при целом зеркале вознесения - любая в 2 клетках, без задержки.",
+		"Копия бьёт раз в секунду: 5 ушибов (с Полнолунием 8) и 18 выносливости, при целом зеркале 10 и 30, и помутняет.",
+		"Соседняя копия ловит снаряд раз в 4 секунды; с Полнолунием любая в 2 клетках раз в 2,5, при целом зеркале - без задержки.",
 		"Двойник на посту не входит в предел, не дерётся и держится 10 минут.",
 	)
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_moon/post_voice
@@ -174,6 +174,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	if(!real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || damage <= 0 || !(attack_type & ATTACK_TYPE_PROJECTILE) || source != moon_body || heretic_incapacitated(source))
 		return BLOCK_NONE
 	var/ascended = ascended_power()
+	var/full = !ascended && phase_is(HERETIC_SUBPATH_MOON_FULL)
 	if(!ascended && world.time < next_interception)
 		return BLOCK_NONE
 	if(ismob(attacker) && (attacker == source || heretic_mansus_ally(source, attacker)))
@@ -181,13 +182,13 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	for(var/mob/living/simple_animal/hostile/illusion/heretic_moon/reflection as anything in reflections)
 		if(QDELETED(reflection) || reflection.stat == DEAD || !isturf(reflection.loc))
 			continue
-		if(ascended)
-			if(reflection.z != source.z || get_dist(source, reflection) > HERETIC_MOON_ASCENDED_INTERCEPT_RANGE || !heretic_edge_line_clear(source, reflection))
+		if(ascended || full)
+			if(reflection.z != source.z || get_dist(source, reflection) > (ascended ? HERETIC_MOON_ASCENDED_INTERCEPT_RANGE : HERETIC_MOON_FULL_INTERCEPT_RANGE) || !heretic_edge_line_clear(source, reflection))
 				continue
 		else if(!source.Adjacent(reflection))
 			continue
 		if(!ascended)
-			next_interception = world.time + 4 SECONDS
+			next_interception = world.time + (full ? HERETIC_MOON_FULL_INTERCEPT_INTERVAL : HERETIC_MOON_INTERCEPT_INTERVAL)
 		new /obj/effect/temp_visual/heretic_afterimage(get_turf(source), source, "#becfee")
 		source.visible_message(span_warning("Снаряд попадает в отражение [source], рассыпая его серебристой пылью!"))
 		reflection.death()
@@ -224,7 +225,84 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	return ascension_active && !mirror_broken
 
 /datum/eldritch_knowledge/base_moon/proc/reflection_limit()
-	return ascended_power() ? HERETIC_MOON_ASCENDED_LIMIT : shrouded ? HERETIC_MOON_SHROUD_LIMIT : HERETIC_MOON_BASE_LIMIT
+	if(ascended_power())
+		return HERETIC_MOON_ASCENDED_LIMIT
+	if(!shrouded)
+		return HERETIC_MOON_BASE_LIMIT
+	return phase_is(HERETIC_SUBPATH_MOON_FULL) ? HERETIC_MOON_FULL_LIMIT : HERETIC_MOON_SHROUD_LIMIT
+
+/datum/eldritch_knowledge/base_moon/proc/phase_is(id)
+	var/datum/antagonist/heretic/heretic = moon_heretic()
+	return heretic?.subpath_is(id)
+
+/datum/eldritch_knowledge/base_moon/proc/reflection_damage()
+	if(ascended_power())
+		return HERETIC_MOON_ASCENDED_DAMAGE
+	return phase_is(HERETIC_SUBPATH_MOON_FULL) ? HERETIC_MOON_FULL_DAMAGE : HERETIC_MOON_DAMAGE
+
+/datum/eldritch_knowledge/base_moon/proc/post_health()
+	return phase_is(HERETIC_SUBPATH_MOON_NEW) ? HERETIC_MOON_NEW_POST_HEALTH : HERETIC_MOON_POST_HEALTH
+
+/// Двойник на посту получает прочность текущей фазы, сохраняя уже полученный урон.
+/datum/eldritch_knowledge/base_moon/proc/sync_post_health()
+	if(QDELETED(post_double) || post_double.stat == DEAD)
+		return
+	var/missing = post_double.maxHealth - post_double.health
+	post_double.maxHealth = post_health()
+	post_double.health = max(1, post_double.maxHealth - missing)
+
+/datum/eldritch_knowledge/base_moon/proc/return_cooldown()
+	return phase_is(HERETIC_SUBPATH_MOON_NEW) ? HERETIC_MOON_NEW_RETURN_COOLDOWN : HERETIC_MOON_RETURN_COOLDOWN
+
+/datum/eldritch_knowledge/base_moon/proc/sleepwalk_duration()
+	return phase_is(HERETIC_SUBPATH_MOON_WANE) ? HERETIC_MOON_WANE_SLEEPWALK_DURATION : HERETIC_MOON_SLEEPWALK_DURATION
+
+/datum/eldritch_knowledge/base_moon/proc/sleepwalk_cooldown()
+	return phase_is(HERETIC_SUBPATH_MOON_WANE) ? HERETIC_MOON_WANE_SLEEPWALK_COOLDOWN : HERETIC_MOON_SLEEPWALK_COOLDOWN
+
+/// Куда ведёт Возвращение: двойник на посту, а с Новолунием без него - ближайшая копия, оставленная ждать, на этом же уровне.
+/datum/eldritch_knowledge/base_moon/proc/return_anchor(mob/living/user)
+	if(!QDELETED(post_double) && isturf(post_double.loc) && post_double.z == user.z)
+		return post_double
+	if(!phase_is(HERETIC_SUBPATH_MOON_NEW))
+		return null
+	var/mob/living/nearest
+	for(var/mob/living/simple_animal/hostile/illusion/heretic_moon/reflection as anything in reflections)
+		if(reflection.z == user.z && door_anchor_valid(reflection) && (!nearest || get_dist(user, reflection) < get_dist(user, nearest)))
+			nearest = reflection
+	return nearest
+
+/datum/eldritch_knowledge/base_moon/on_mark_detonated(mob/living/user, mob/living/target)
+	. = ..()
+	wane_swap(user, target)
+
+/// Ущерб: взорванная метка меняет цель местами с ближайшей к ней копией в HERETIC_MOON_WANE_SWAP_RANGE клетках.
+/datum/eldritch_knowledge/base_moon/proc/wane_swap(mob/living/user, mob/living/victim)
+	if(!phase_is(HERETIC_SUBPATH_MOON_WANE) || !isliving(victim) || victim.stat == DEAD || !isturf(victim.loc) || victim.buckled || victim.anchored || victim.has_buckled_mobs() || HAS_TRAIT(victim, TRAIT_NO_TELEPORT) || GLOB.heretic_ritual_reservations[victim])
+		return FALSE
+	var/turf/origin = get_turf(victim)
+	var/mob/living/simple_animal/hostile/illusion/heretic_moon/nearest
+	for(var/mob/living/simple_animal/hostile/illusion/heretic_moon/reflection as anything in reflections)
+		if(QDELETED(reflection) || reflection.stat == DEAD || !isturf(reflection.loc) || reflection.z != origin.z || reflection.loc == origin || get_dist(origin, reflection) > HERETIC_MOON_WANE_SWAP_RANGE)
+			continue
+		if(!nearest || get_dist(origin, reflection) < get_dist(origin, nearest))
+			nearest = reflection
+	if(!nearest)
+		return FALSE
+	var/turf/destination = get_turf(nearest)
+	var/area/origin_area = get_area(origin)
+	var/area/destination_area = get_area(destination)
+	if((origin_area.area_flags & NOTELEPORT) || (destination_area.area_flags & NOTELEPORT))
+		return FALSE
+	if(!do_teleport(victim, destination, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(victim) != destination)
+		return FALSE
+	nearest.forceMove(origin)
+	new /obj/effect/temp_visual/heretic_afterimage(origin, victim, "#becfee")
+	new /obj/effect/temp_visual/heretic_moon_fx/rise(origin)
+	playsound(destination, 'modular_bluemoon/sound/heretic/moon_step.ogg', 35, TRUE)
+	victim.visible_message(span_warning("Силуэт [victim] дрожит, как отражение в воде, и оказывается в другом месте!"), span_userdanger("Мир на миг переворачивается: вы стоите там, где только что было чьё-то отражение!"))
+	log_combat(user, victim, "меняет местами с лунной копией взрывом Метки Луны", addition = "из [AREACOORD(origin)] в [AREACOORD(destination)]")
+	return TRUE
 
 /datum/eldritch_knowledge/base_moon/proc/reflection_health()
 	return ascended_power() ? HERETIC_MOON_ASCENDED_HEALTH : shrouded ? HERETIC_MOON_SHROUD_HEALTH : HERETIC_MOON_HEALTH
@@ -537,13 +615,14 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		return "Вы не можете действовать: дождитесь конца оглушения и выйдите на пол."
 	if(user.buckled || user.anchored)
 		return "Вы пристёгнуты или закреплены: отражение вас не заберёт."
-	var/mob/living/simple_animal/hostile/illusion/heretic_moon/post/post = post_double
-	if(QDELETED(post) || !isturf(post.loc))
-		return "Двойника на посту нет: поставьте его Хваткой в намерении «Помощь» по полу."
-	if(post.z != user.z)
+	var/mob/living/anchor = return_anchor(user)
+	if(!anchor)
+		var/new_moon = phase_is(HERETIC_SUBPATH_MOON_NEW)
+		if(QDELETED(post_double) || !isturf(post_double.loc))
+			return new_moon ? "Ни двойника на посту, ни копии, оставленной ждать, на этом уровне нет: поставьте двойника Хваткой в «Помощи» по полу или оставьте копию ждать зеркалом." : "Двойника на посту нет: поставьте его Хваткой в намерении «Помощь» по полу."
 		return "Двойник стоит на другом уровне: вернуться можно только к двойнику на этом же уровне."
 	var/area/origin_area = get_area(user)
-	var/area/post_area = get_area(post)
+	var/area/post_area = get_area(anchor)
 	if(HAS_TRAIT(user, TRAIT_NO_TELEPORT) || (origin_area.area_flags & NOTELEPORT) || (post_area.area_flags & NOTELEPORT))
 		return "Отражения здесь не пускают: место закрыто для телепортации."
 	return null
@@ -555,10 +634,10 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	moon_failure = return_block_reason(user)
 	if(moon_failure)
 		return FALSE
-	var/mob/living/simple_animal/hostile/illusion/heretic_moon/post/post = post_double
-	user.visible_message(span_warning("Силуэт [user] бледнеет и запаздывает, как отражение в тёмной воде."), span_notice("Вы тянетесь к двойнику на посту: две секунды стойте на месте."))
+	var/mob/living/anchor = return_anchor(user)
+	user.visible_message(span_warning("Силуэт [user] бледнеет и запаздывает, как отражение в тёмной воде."), span_notice("Вы тянетесь к [anchor == post_double ? "двойнику на посту" : "ждущей копии"]: две секунды стойте на месте."))
 	new /obj/effect/temp_visual/heretic_moon_fx/pool(get_turf(user), HERETIC_MOON_RETURN_CHANNEL)
-	new /obj/effect/temp_visual/heretic_moon_fx/pool(get_turf(post), HERETIC_MOON_RETURN_CHANNEL)
+	new /obj/effect/temp_visual/heretic_moon_fx/pool(get_turf(anchor), HERETIC_MOON_RETURN_CHANNEL)
 	playsound(user, heretic_moon_reflection_sound(), 35, TRUE)
 	if(!do_after(user, HERETIC_MOON_RETURN_CHANNEL, target = user, timed_action_flags = IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(return_ready), user)))
 		moon_failure = return_block_reason(user) || "Возвращение прервано: две секунды стойте на месте."
@@ -566,18 +645,20 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	moon_failure = return_block_reason(user)
 	if(moon_failure)
 		return FALSE
-	post = post_double
+	anchor = return_anchor(user)
 	var/turf/origin = get_turf(user)
-	var/turf/destination = get_turf(post)
+	var/turf/destination = get_turf(anchor)
 	user.pulledby?.stop_pulling()
 	if(!do_teleport(user, destination, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(user) != destination)
 		moon_failure = "Отражение не пустило: у двойника что-то мешает переходу."
 		return FALSE
-	post.forceMove(origin)
-	post.anchor_turf = origin
+	anchor.forceMove(origin)
+	var/mob/living/simple_animal/hostile/illusion/heretic_moon/post/post = anchor
+	if(istype(post))
+		post.anchor_turf = origin
 	new /obj/effect/temp_visual/heretic_afterimage(origin, user, "#becfee")
 	playsound(destination, 'modular_bluemoon/sound/heretic/moon_step.ogg', 35, TRUE)
-	log_game("[key_name(user)] возвращается в отражение: из [AREACOORD(origin)] на место двойника в [AREACOORD(destination)].")
+	log_game("[key_name(user)] возвращается в отражение: из [AREACOORD(origin)] на место [istype(post) ? "двойника" : "копии"] в [AREACOORD(destination)].")
 	return TRUE
 
 /// Оба конца обмена остаются на открытом полу: нельзя выбрать шкаф, стену или космос.
@@ -984,7 +1065,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		var/datum/eldritch_knowledge/base_moon/knowledge = knowledge_ref?.resolve()
 		var/ascended = knowledge?.ascended_power()
 		var/pressure = ascended ? HERETIC_MOON_ASCENDED_PRESSURE : HERETIC_MOON_PRESSURE
-		var/damage = ascended ? HERETIC_MOON_ASCENDED_DAMAGE : HERETIC_MOON_DAMAGE
+		var/damage = knowledge ? knowledge.reflection_damage() : HERETIC_MOON_DAMAGE
 		victim.apply_status_effect(/datum/status_effect/heretic_moon_pressure)
 		victim.apply_status_effect(/datum/status_effect/heretic_moon_daze)
 		var/stamina_before = victim.getStaminaLoss()
@@ -1064,7 +1145,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	. = ..()
 	if(. == INITIALIZE_HINT_QDEL)
 		return
-	maxHealth = HERETIC_MOON_POST_HEALTH
+	maxHealth = knowledge.post_health()
 	health = maxHealth
 	anchor_turf = get_turf(src)
 	hold_position(TRUE)
@@ -1179,7 +1260,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/create
 	name = "Лунное отражение"
-	desc = "Создайте копию на видимом полу в пяти клетках и ещё одну возле себя, если позволяет предел; новая вытесняет старейшую. Копии повторяют вашу речь, бьют врага и вешают лунное помутнение, ловят снаряды рядом с вами и разбиваются от 30 урона. До двух копий на 45 секунд, с Сумеречным покровом до трёх; перезарядка 8 секунд."
+	desc = "Создайте копию на видимом полу в пяти клетках и ещё одну возле себя, если позволяет предел; новая вытесняет старейшую. Копии повторяют вашу речь, бьют врага и вешают лунное помутнение, ловят снаряды рядом с вами и разбиваются от 30 урона. До двух копий на 45 секунд, с Сумеречным покровом до трёх; перезарядка 8 секунд. С Полнолунием копий до четырёх, они бьют на 8 ушибов и раз в 2,5 секунды ловят пулю в двух клетках от вас."
 	summary = "Копия на полу в 5 клетках и вторая рядом с вами; при полном пределе заменяет старейшую."
 	active_msg = "Выберите открытый пол для отражения."
 	deactive_msg = "Лунный свет гаснет в вашей ладони."
@@ -1341,11 +1422,16 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/self/heretic_moon/return_post
 	name = "Возвращение в отражение"
-	desc = "Две секунды стойте на месте: вы и двойник на посту меняетесь местами, даже если вас держат. Только к двойнику на этом же уровне; наручники, щит разума, запрет телепортации и зоны без телепортации не пускают. Перезарядка 60 секунд."
+	desc = "Две секунды стойте на месте: вы и двойник на посту меняетесь местами, даже если вас держат. Только к двойнику на этом же уровне; наручники, щит разума, запрет телепортации и зоны без телепортации не пускают. Перезарядка 60 секунд. С Новолунием перезарядка 40 секунд, а без двойника на уровне кнопка ведёт к ближайшей копии, оставленной ждать зеркалом."
 	summary = "2 секунды - и вы меняетесь местами с двойником на посту, даже из чужой хватки."
 	charge_max = HERETIC_MOON_RETURN_COOLDOWN
 	action_icon_state = "moon_return"
 	usable_while_grabbed = TRUE
+
+/obj/effect/proc_holder/spell/self/heretic_moon/return_post/can_cast(mob/user, skipcharge, silent)
+	var/datum/eldritch_knowledge/base_moon/knowledge = get_heretic_moon(user)
+	charge_max = knowledge ? knowledge.return_cooldown() : HERETIC_MOON_RETURN_COOLDOWN
+	return ..()
 
 /obj/effect/proc_holder/spell/self/heretic_moon/return_post/cast(list/targets, mob/living/user)
 	var/datum/eldritch_knowledge/base_moon/knowledge = get_heretic_moon(user)
@@ -1354,7 +1440,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/sleepwalk
 	name = "Сомнамбула"
-	desc = "Укажите цель под лунным помутнением не дальше пяти клеток. Секунду её веки тяжелеют, затем 10 секунд она спит стоя под тихую шкатулку и раз в секунду шагает к вашей копии, оставленной ждать зеркалом, цель охоты - ещё и к двойнику на посту не дальше 10 клеток; иначе к вам. Дошедшую цель охоты значок «Увести в отражение» за секунду уводит в изнанку. Спящую можно растолкать за 2 секунды, нулевой жезл или вспышка в трёх клетках будят её, антимагия защищает. Тело без игрока Сомнамбула лишь помутняет. Перезарядка 40 секунд."
+	desc = "Укажите цель под лунным помутнением не дальше пяти клеток. Секунду её веки тяжелеют, затем 10 секунд она спит стоя под тихую шкатулку и раз в секунду шагает к вашей копии, оставленной ждать зеркалом, цель охоты - ещё и к двойнику на посту не дальше 10 клеток; иначе к вам. Дошедшую цель охоты значок «Увести в отражение» за секунду уводит в изнанку. Спящую можно растолкать за 2 секунды, нулевой жезл или вспышка в трёх клетках будят её, антимагия защищает. Тело без игрока Сомнамбула лишь помутняет. Перезарядка 40 секунд. С Ущербом сон длится 12 секунд, а перезарядка 30."
 	summary = "Цель под помутнением 10 секунд спит на ходу и идёт к копии или к вам, а цель охоты ещё и к двойнику."
 	active_msg = "Укажите цель под лунным помутнением."
 	deactive_msg = "Лунный сон рассеивается в вашей ладони."
@@ -1363,6 +1449,11 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	aim_assist = TRUE
 	aim_assist_radius = 1
 	action_icon_state = "moon_sleepwalk"
+
+/obj/effect/proc_holder/spell/pointed/heretic_moon/sleepwalk/can_cast(mob/user, skipcharge, silent)
+	var/datum/eldritch_knowledge/base_moon/knowledge = get_heretic_moon(user)
+	charge_max = knowledge ? knowledge.sleepwalk_cooldown() : HERETIC_MOON_SLEEPWALK_COOLDOWN
+	return ..()
 
 /obj/effect/proc_holder/spell/pointed/heretic_moon/sleepwalk/can_target(atom/target, mob/user, silent)
 	var/datum/eldritch_knowledge/base_moon/knowledge = get_heretic_moon(user)
@@ -1566,6 +1657,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Взрыв: 20 урона выносливости, размытое зрение, спутанность и замедление на 3 секунды.",
 		"После взрыва цель 6 секунд под лунным помутнением: её берёт Сомнамбула.",
 		"Двойники устремляются к цели клинка.",
+		"С Ущербом взрыв меняет цель местами с ближайшей к ней копией в 5 клетках.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Серебряный серп лёг на кожу и ждёт клинка, как прилив ждёт полной луны."
@@ -1621,6 +1713,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	details = list(
 		"Кнопка: 2 секунды стойте на месте - и вы меняетесь местами с двойником на посту.",
 		"Работает и в чужой хватке, но только на своём уровне; наручники и зоны без телепортации не пускают. Перезарядка 60 с.",
+		"Здесь выбирается фаза - Новолуние, Полнолуние или Ущерб; сменить её можно только сбросом пути.",
 	)
 	role = HERETIC_ROLE_ESCAPE
 	gain_text = "В сумерках у каждой тени есть дверь. Моя открывается туда, где ждёт двойник."
@@ -1656,16 +1749,29 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	on_body_lose(null)
 	return ..()
 
+/datum/heretic_subpath/moon/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_moon/moon = heretic.get_knowledge(/datum/eldritch_knowledge/base_moon)
+	moon?.sync_post_health()
+	moon?.notify_resource_changed()
+
+/datum/heretic_subpath/moon/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_moon/moon = heretic.get_knowledge(/datum/eldritch_knowledge/base_moon)
+	if(!moon)
+		return
+	moon.sync_post_health()
+	moon.trim_reflections()
+	moon.notify_resource_changed()
+
 /datum/eldritch_knowledge/spell/moon_sleepwalk
 	name = "Сомнамбула"
 	summary = "Цель под помутнением 10 секунд спит на ходу и идёт к копии или к вам, а цель охоты ещё и к двойнику."
 	details = list(
 		"Цель в 5 клетках под помутнением на 6 секунд: от Хватки, удара копии, Метки Луны, Затмения, Осколков или огонька.",
-		"Секунду веки цели тяжелеют, затем 10 секунд она спит стоя под тихую шкатулку и готова к обряду.",
+		"Секунду веки цели тяжелеют, затем 10 секунд (с Ущербом 12) она спит стоя под тихую шкатулку и готова к обряду.",
 		"Раз в секунду она шагает к копии, оставленной ждать зеркалом, а цель охоты ещё и к двойнику в 10 клетках; иначе к вам.",
 		"Дойдя до копии, она спит ещё хотя бы 3 секунды; цель охоты там вы уводите значком «Увести в отражение» за 1 секунду.",
 		"Спящую можно растолкать за 2 секунды, а жезл или вспышка в 3 клетках будят её; обморок обрывает сон, антимагия защищает.",
-		"После сна цель минуту невосприимчива к Сомнамбуле. Перезарядка 40 секунд.",
+		"После сна цель минуту невосприимчива к Сомнамбуле. Перезарядка 40 секунд, с Ущербом 30.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Она шла ко мне с закрытыми глазами. Луна светила ей вместо взгляда."
@@ -2232,9 +2338,13 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/datum/weakref/door_viewer
 	var/datum/weakref/watched_anchor
 	var/datum/looping_sound/heretic_moon_lullaby/lullaby
+	var/sleep_length = HERETIC_MOON_SLEEPWALK_DURATION
 
 /datum/status_effect/heretic_moon_sleepwalk/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_moon/moon)
 	moon_ref = WEAKREF(moon)
+	if(moon)
+		sleep_length = moon.sleepwalk_duration()
+		duration = HERETIC_MOON_SLEEPWALK_TELEGRAPH + sleep_length
 	return ..()
 
 /datum/status_effect/heretic_moon_sleepwalk/on_apply()
@@ -2274,14 +2384,14 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		return
 	asleep = TRUE
 	held_since = world.time
-	asleep_until = world.time + HERETIC_MOON_SLEEPWALK_DURATION
+	asleep_until = world.time + sleep_length
 	duration = asleep_until
 	next_tick = world.time + HERETIC_MOON_SLEEPWALK_STEP
 	// Без этого признака паралич удержания уложил бы спящего на пол.
 	ADD_TRAIT(owner, TRAIT_MOBILITY_NOREST, id)
 	owner.become_blind(id)
 	heretic_spirit_passmob_on(owner, id)
-	restraint = new(list(owner, HERETIC_MOON_SLEEPWALK_DURATION, TRUE))
+	restraint = new(list(owner, sleep_length, TRUE))
 	owner.add_filter(HERETIC_MOON_SLEEPWALK_FILTER, 2, drop_shadow_filter(x = 0, y = 0, size = HERETIC_MOON_HALO_SIZE, color = HERETIC_MOON_HALO_COLOR))
 	owner.remove_status_effect(/datum/status_effect/heretic_moon_parade)
 	lullaby = new(owner, TRUE)

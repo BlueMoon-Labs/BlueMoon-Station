@@ -25,7 +25,7 @@
 
 /datum/eldritch_knowledge/moon_shroud
 	passive_values = list(60 SECONDS, 75 SECONDS, 90 SECONDS)
-	passive_desc = "Новые отражения живут 60 / 75 / 90 секунд, уже созданные копии сохраняют прежний срок. Держится до трёх отражений, новые копии выдерживают 40 урона."
+	passive_desc = "Новые отражения живут 60 / 75 / 90 секунд, уже созданные копии сохраняют прежний срок. Держится до трёх отражений (с Полнолунием до четырёх), новые копии выдерживают 40 урона."
 
 /datum/eldritch_knowledge/cosmic_resonance
 	passive_values = list(70, 85, 100)
