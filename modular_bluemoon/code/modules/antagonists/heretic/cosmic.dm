@@ -99,13 +99,34 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	var/datum/antagonist/heretic/heretic = astronomer?.has_antag_datum(/datum/antagonist/heretic)
 	return heretic?.get_knowledge(/datum/eldritch_knowledge/cosmic_expansion) ? HERETIC_STAR_EXPANDED_LIMIT : HERETIC_STAR_BASE_LIMIT
 
+/datum/eldritch_knowledge/base_cosmic/proc/guide_limit()
+	return subpath_is(HERETIC_SUBPATH_COSMIC_BEACON) ? HERETIC_COSMIC_BEACON_GUIDE_LIMIT : HERETIC_COSMIC_GUIDE_LIMIT
+
+/datum/eldritch_knowledge/base_cosmic/proc/road_cooldown()
+	return subpath_is(HERETIC_SUBPATH_COSMIC_BEACON) ? HERETIC_COSMIC_BEACON_ROAD_COOLDOWN : HERETIC_COSMIC_ROAD_COOLDOWN
+
+/datum/eldritch_knowledge/base_cosmic/proc/orbit_cooldown()
+	return subpath_is(HERETIC_SUBPATH_COSMIC_NET) ? HERETIC_COSMIC_NET_ORBIT_COOLDOWN : HERETIC_COSMIC_ORBIT_COOLDOWN
+
+/datum/eldritch_knowledge/base_cosmic/proc/orbit_duration()
+	return subpath_is(HERETIC_SUBPATH_COSMIC_NET) ? HERETIC_COSMIC_NET_ORBIT_DURATION : HERETIC_COSMIC_ORBIT_DURATION
+
+/datum/eldritch_knowledge/base_cosmic/proc/arrival_radius()
+	return subpath_is(HERETIC_SUBPATH_COSMIC_COMET) ? HERETIC_COSMIC_COMET_ARRIVAL_RADIUS : HERETIC_STAR_ARRIVAL_RADIUS
+
+/// Маяк ведёт Звёздную дорогу и на другой этаж станции, без него - только в пределах уровня.
+/datum/eldritch_knowledge/base_cosmic/proc/guide_road_reaches(turf/origin, turf/landing)
+	if(!origin || !landing)
+		return FALSE
+	return origin.z == landing.z || (subpath_is(HERETIC_SUBPATH_COSMIC_BEACON) && is_station_level(origin.z) && is_station_level(landing.z))
+
 /datum/eldritch_knowledge/base_cosmic/get_combat_resource_data()
 	var/list/mode = grasp_mode()
 	return combat_resource_payload("Звёзды: [mode[1]]", length(stars), star_limit())
 
 /datum/eldritch_knowledge/base_cosmic/combat_resource_state()
 	var/list/mode = grasp_mode()
-	return "Путеводных звёзд: [length(guide_stars)] из [HERETIC_COSMIC_GUIDE_LIMIT]. [mode[2]]"
+	return "Путеводных звёзд: [length(guide_stars)] из [guide_limit()]. [mode[2]]"
 
 /// Что сделает Хватка в текущем намерении: короткая подпись значка и полная строка.
 /datum/eldritch_knowledge/base_cosmic/proc/grasp_mode()
@@ -157,20 +178,21 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		if(holds_captive(guide))
 			grasp_failure_reason = "Путеводная звезда этого отдела держит пленника на Орбите."
 			return FALSE
-	if(length(guide_stars) - length(replaced) >= HERETIC_COSMIC_GUIDE_LIMIT && !oldest)
+	var/limit = guide_limit()
+	if(length(guide_stars) - length(replaced) >= limit && !oldest)
 		grasp_failure_reason = "Все путеводные звёзды держат пленников."
 		return FALSE
 	for(var/obj/structure/heretic_guide_star/guide as anything in replaced)
 		log_game("[key_name(user)] гасит путеводную звезду Космоса в [AREACOORD(guide)]: в том же отделе зажжена новая.")
 		guide_stars -= guide
 		qdel(guide)
-	if(length(guide_stars) >= HERETIC_COSMIC_GUIDE_LIMIT)
+	if(length(guide_stars) >= limit)
 		log_game("[key_name(user)] теряет путеводную звезду Космоса в [AREACOORD(oldest)]: её вытеснила новая.")
 		guide_stars -= oldest
 		qdel(oldest)
 	guide_stars += new /obj/structure/heretic_guide_star(place, src)
 	playsound(place, 'modular_bluemoon/sound/heretic/cosmic_guide.ogg', 30, TRUE, SILENCED_SOUND_EXTRARANGE)
-	to_chat(user, span_eldritch("Путеводная звезда зажглась: [get_area_name(place, TRUE)]. Путеводных звёзд: [length(guide_stars)] из [HERETIC_COSMIC_GUIDE_LIMIT]."))
+	to_chat(user, span_eldritch("Путеводная звезда зажглась: [get_area_name(place, TRUE)]. Путеводных звёзд: [length(guide_stars)] из [limit]."))
 	log_game("[key_name(user)] зажигает путеводную звезду Космоса в [AREACOORD(place)].")
 	if(counts_for_deed)
 		heretic.advance_deed(key, place)
@@ -221,13 +243,13 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	. = list()
 	var/turf/origin_turf = get_turf(origin)
 	for(var/obj/structure/heretic_guide_star/guide as anything in guide_stars)
-		if(guide.z == origin_turf?.z)
+		if(guide_road_reaches(origin_turf, get_turf(guide)))
 			. += guide
 
 /datum/eldritch_knowledge/base_cosmic/proc/choose_guide_star(mob/living/user)
 	var/list/choices = list()
 	for(var/obj/structure/heretic_guide_star/guide as anything in guide_stars_on_level(user))
-		choices["[get_area_name(guide, TRUE)] ([get_dist(user, guide)] кл.)"] = guide
+		choices["[get_area_name(guide, TRUE)] ([guide.z == user.z ? "[get_dist(user, guide)] кл." : "другой этаж"])"] = guide
 	if(length(choices) <= 1)
 		return length(choices) ? choices[choices[1]] : null
 	var/choice = tgui_input_list(user, "К какой путеводной звезде ведёт дорога?", "Звёздная дорога", choices)
@@ -261,7 +283,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		return "Дорога ведёт только к вашей путеводной звезде."
 	var/turf/origin = get_turf(user)
 	var/turf/landing = get_turf(guide)
-	if(landing.z != origin.z)
+	if(!guide_road_reaches(origin, landing))
 		return "Путеводная звезда на другом уровне: звёздная дорога не выходит за пределы уровня."
 	if(landing == origin)
 		return "Вы уже у этой путеводной звезды."
@@ -297,7 +319,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	if(!do_teleport(user, landing, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(user) != landing)
 		cosmic_failure = "Звёздная дорога не пропустила: что-то мешает переходу."
 		return FALSE
-	COOLDOWN_START(src, guide_road_cooldown, HERETIC_COSMIC_ROAD_COOLDOWN)
+	COOLDOWN_START(src, guide_road_cooldown, road_cooldown())
 	new /obj/effect/temp_visual/heretic_spell/star_step(origin)
 	new /obj/effect/temp_visual/heretic_spell/star_step(landing)
 	playsound(origin, 'modular_bluemoon/sound/heretic/cosmic_step.ogg', HERETIC_COSMIC_STEP_VOLUME, TRUE)
@@ -423,17 +445,38 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	if(!leash_holds(holder, victim) || !can_affect(victim, chargecost = 1))
 		return FALSE
 	var/turf/from = get_turf(victim)
-	drag_toward(victim, holder, get_dist(holder, victim) - 1)
+	var/turf/net = net_landing(victim)
+	if(net)
+		drag_toward(victim, net, get_dist(victim, net))
+	else
+		drag_toward(victim, holder, get_dist(holder, victim) - 1)
 	victim.Knockdown(HERETIC_COSMIC_LEASH_KNOCKDOWN)
 	tether(victim)
 	if(get_turf(victim) != from)
-		var/obj/effect/temp_visual/heretic_vfx/thread/pull = heretic_vfx_thread(from, holder, heretic_path_ink(PATH_COSMIC), HERETIC_COSMIC_PULL_FLASH)
+		var/obj/effect/temp_visual/heretic_vfx/thread/pull = heretic_vfx_thread(from, net || holder, heretic_path_ink(PATH_COSMIC), HERETIC_COSMIC_PULL_FLASH)
 		pull?.reel(HERETIC_COSMIC_PULL_FLASH)
 	new /obj/effect/temp_visual/heretic_path_feedback(get_turf(victim), "cosmic_ring", HERETIC_COSMIC_INK, 6)
 	playsound(victim, 'modular_bluemoon/sound/heretic/cosmic_leash.ogg', 50, TRUE)
-	victim.visible_message(span_danger("Звёздная привязь натягивается и швыряет [victim] к ногам [holder]!"), span_userdanger("Привязь натягивается и швыряет вас к ногам [holder]!"))
-	log_combat(holder, victim, "подтягивает звёздной привязью")
+	if(net)
+		victim.visible_message(span_danger("Звёздная привязь натягивается и швыряет [victim] в звёздное поле!"), span_userdanger("Привязь натягивается и швыряет вас в звёздное поле!"))
+	else
+		victim.visible_message(span_danger("Звёздная привязь натягивается и швыряет [victim] к ногам [holder]!"), span_userdanger("Привязь натягивается и швыряет вас к ногам [holder]!"))
+	log_combat(holder, victim, net ? "бросает звёздной привязью в поле созвездия" : "подтягивает звёздной привязью")
 	return TRUE
+
+/// Сеть: клетка своего поля, ближайшая к цели в HERETIC_COSMIC_LEASH_RANGE клетках по свободной прямой.
+/datum/eldritch_knowledge/base_cosmic/proc/net_landing(mob/living/victim)
+	if(!subpath_is(HERETIC_SUBPATH_COSMIC_NET) || !length(fields))
+		return null
+	if(in_star_field(victim))
+		return get_turf(victim)
+	var/best_distance = HERETIC_COSMIC_LEASH_RANGE + 1
+	for(var/obj/effect/heretic_star_field/field as anything in fields)
+		var/turf/place = get_turf(field)
+		var/distance = get_dist(victim, place)
+		if(place?.z == victim.z && distance < best_distance && star_line_clear(victim, place))
+			best_distance = distance
+			. = place
 
 /datum/eldritch_knowledge/base_cosmic/proc/orbit_block_reason(mob/living/user, atom/target, check_ready = TRUE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -971,22 +1014,41 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	if(user.z != destination.z || !safe_star_turf(landing) || landing.is_blocked_turf(source_atom = user))
 		return FALSE
 	var/turf/origin = get_turf(user)
+	var/list/struck = subpath_is(HERETIC_SUBPATH_COSMIC_COMET) ? comet_tail(origin, landing) : null
 	if(!do_teleport(user, landing, channel = TELEPORT_CHANNEL_MAGIC))
 		return FALSE
 	new /obj/effect/temp_visual/heretic_spell/star_step(origin)
 	new /obj/effect/temp_visual/heretic_spell/star_step(landing)
 	playsound(origin, 'modular_bluemoon/sound/heretic/cosmic_step.ogg', HERETIC_COSMIC_STEP_VOLUME, TRUE)
 	playsound(landing, 'modular_bluemoon/sound/heretic/cosmic_step.ogg', HERETIC_COSMIC_STEP_VOLUME, TRUE)
-	if(get_turf(user) == landing)
-		discharge_arrival(user, destination)
+	if(get_turf(user) != landing)
+		return TRUE
+	if(struck)
+		var/obj/effect/temp_visual/heretic_vfx/thread/tail = heretic_vfx_thread(origin, landing, heretic_path_ink(PATH_COSMIC), HERETIC_COSMIC_PULL_FLASH)
+		tail?.snap(HERETIC_COSMIC_PULL_FLASH)
+		for(var/mob/living/victim as anything in struck)
+			if(victim != user && cross_thread(victim))
+				log_combat(user, victim, "бьёт хвостом кометы при переносе между звёздами")
+	discharge_arrival(user, destination)
 	return TRUE
+
+/// Комета: живые на прямой между звёздами до первой преграды.
+/datum/eldritch_knowledge/base_cosmic/proc/comet_tail(turf/origin, turf/landing)
+	. = list()
+	var/list/line = get_line(origin, landing)
+	for(var/index in 2 to length(line) - 1)
+		var/turf/tile = line[index]
+		if(!safe_star_turf(tile))
+			break
+		for(var/mob/living/victim in tile)
+			. += victim
 
 /datum/eldritch_knowledge/base_cosmic/proc/discharge_arrival(mob/living/user, obj/structure/heretic_star/destination)
 	if(QDELETED(destination) || !(destination in stars) || user?.mind != astronomer || heretic_incapacitated(user) || get_turf(user) != get_turf(destination))
 		return FALSE
 	var/discharged = FALSE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	for(var/mob/living/victim in range(HERETIC_STAR_ARRIVAL_RADIUS, destination))
+	for(var/mob/living/victim in range(arrival_radius(), destination))
 		var/datum/status_effect/eldritch/cosmic/mark = victim.has_status_effect(/datum/status_effect/eldritch/cosmic)
 		if(mark?.constellation_ref?.resolve() != src || !isturf(victim.loc) || !star_line_clear(destination, victim) || !can_affect(victim, chargecost = 1))
 			continue
@@ -1395,6 +1457,8 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 
 /datum/status_effect/heretic_cosmic_orbit/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_cosmic/cosmic, atom/movable/held_by)
 	cosmic_ref = WEAKREF(cosmic)
+	if(cosmic)
+		duration = cosmic.orbit_duration()
 	star = held_by
 	return ..()
 
@@ -1413,7 +1477,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	was_anchored = owner.anchored
 	owner.set_anchored(TRUE)
 	// Свой экземпляр не продлевает и не снимает чужой паралич.
-	restraint = new(list(owner, HERETIC_COSMIC_ORBIT_DURATION, TRUE))
+	restraint = new(list(owner, duration, TRUE))
 	base_pixel_w = owner.pixel_w
 	base_pixel_z = owner.pixel_z
 	applied = TRUE
@@ -1470,7 +1534,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 
 /atom/movable/screen/alert/status_effect/heretic_cosmic_orbit
 	name = "Орбита"
-	desc = "Звезда держит вас на орбите до 10 секунд. Товарищ может разбить звезду, коснуться нулевым жезлом звезды или вас или растолкать вас за 2 секунды."
+	desc = "Звезда держит вас на орбите до 12 секунд. Товарищ может разбить звезду, коснуться нулевым жезлом звезды или вас или растолкать вас за 2 секунды."
 	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
 	icon_state = "cosmic_orbiting"
 
@@ -1568,7 +1632,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 /obj/effect/proc_holder/spell/self/cosmic/step
 	parent_type = /obj/effect/proc_holder/spell/pointed
 	name = "Звёздная дорога"
-	desc = "Стоя вплотную к своей звезде, укажите другую звезду созвездия. Щелчок по себе ведёт к путеводной звезде на этом уровне: 2 секунды на месте, даже в чужой хватке."
+	desc = "Стоя вплотную к своей звезде, укажите другую звезду созвездия. Щелчок по себе ведёт к путеводной звезде на этом уровне: 2 секунды на месте, даже в чужой хватке. Комета бьёт нитью всех на линии переноса, Маяк ведёт дорогу и на другой этаж станции."
 	summary = "Перенос к звезде созвездия, а щелчком по себе - к путеводной звезде на уровне."
 	clothes_req = FALSE
 	range = HERETIC_STAR_RANGE
@@ -1610,6 +1674,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		heretic_revert_cast(user)
 		return
 	var/atom/target = targets[1]
+	charge_max = (istype(target, /obj/structure/heretic_star) && knowledge.subpath_is(HERETIC_SUBPATH_COSMIC_COMET)) ? HERETIC_COSMIC_COMET_STEP_COOLDOWN : initial(charge_max)
 	if(istype(target, /obj/structure/heretic_star))
 		if(!knowledge.travel(user, target))
 			heretic_revert_cast(user, heretic_incapacitated(user) ? "Из чужой хватки дорога ведёт только к путеводной звезде: щёлкните по себе." : null)
@@ -1775,7 +1840,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 /obj/effect/proc_holder/spell/self/cosmic/orbit
 	parent_type = /obj/effect/proc_holder/spell/pointed
 	name = "Орбита"
-	desc = "Укажите сбитую или скованную звёздами цель в двух клетках от своей звезды: через секунду она 10 секунд кружит у звезды. Живое сердце за секунду уводит цель охоты с орбиты к звёздам в изнанку. Товарищ растолкает пленника за 2 секунды."
+	desc = "Укажите сбитую или скованную звёздами цель в двух клетках от своей звезды: через секунду она 10 секунд кружит у звезды. Живое сердце за секунду уводит цель охоты с орбиты к звёздам в изнанку. Товарищ растолкает пленника за 2 секунды. С Сетью Орбита держит 12 секунд и готова через 30."
 	summary = "10 секунд держит поверженную цель на орбите вашей звезды."
 	clothes_req = FALSE
 	range = HERETIC_STAR_RANGE
@@ -1806,6 +1871,8 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	var/datum/eldritch_knowledge/base_cosmic/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_cosmic)
 	if(!length(targets) || !knowledge?.orbit(user, targets[1]))
 		heretic_revert_cast(user, knowledge?.cosmic_failure)
+		return
+	charge_max = knowledge.orbit_cooldown()
 
 /datum/eldritch_knowledge/cosmic_grasp
 	name = "Притяжение"
@@ -1885,6 +1952,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Внутри треугольника - звёздное поле: враг в нём замедлен и годится для Орбиты.",
 		"В поле Орбита берёт цель от любой звезды треугольника, даже дальше 2 клеток от неё.",
 		"Разбитая вершина гасит поле; звёзды в одну линию поля не дают.",
+		"Здесь же кнопка «Выбрать созвездие»: Сеть, Комета или Маяк, сменить выбор можно только сбросом пути.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Две точки дают линию. Третья превращает её в ловушку."

@@ -1893,3 +1893,125 @@
 	var/datum/eldritch_knowledge/base_cosmic/cosmic = heretic.get_knowledge(/datum/eldritch_knowledge/base_cosmic)
 	TEST_ASSERT_EQUAL(length(uniqueList(GLOB.heretic_cosmic_thread_sounds)), 3, "У удара нити три разных варианта звука.")
 	TEST_ASSERT(cosmic.thread_sound() in GLOB.heretic_cosmic_thread_sounds, "Удар нити берёт звук из набора.")
+
+/// Свободный пол на станции: случайная клетка бывает занята питомцем или мебелью.
+/datum/unit_test/proc/free_station_deck()
+	var/list/station_levels = SSmapping.levels_by_trait(ZTRAIT_STATION)
+	for(var/attempt in 1 to 30)
+		var/turf/deck = find_safe_turf(zlevels = station_levels)
+		var/area/deck_area = get_area(deck)
+		if(deck && !deck.is_blocked_turf() && !(locate(/mob/living) in deck) && !(locate(/obj/machinery/door) in deck) && !(deck_area.area_flags & NOTELEPORT))
+			return deck
+
+/datum/unit_test/proc/allocate_cosmic_subpath(turf/location)
+	var/datum/antagonist/heretic/heretic = allocate_heretic(location)
+	heretic.selected_path = PATH_COSMIC
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_cosmic)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/cosmic_expansion)
+	return heretic
+
+/// Сеть: натянутая привязь бросает цель в поле созвездия, а не к ногам; Орбита держит 12 секунд и готова через 30.
+/datum/unit_test/heretic_cosmic_subpath_net/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/turf/corner = locate(origin.x - 1, origin.y - 1, origin.z)
+	var/datum/antagonist/heretic/heretic = allocate_cosmic_subpath(corner)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/cosmic_grasp)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/cosmic_orbit)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_cosmic/cosmic = heretic.get_knowledge(/datum/eldritch_knowledge/base_cosmic)
+	TEST_ASSERT(cosmic.add_star(corner, user), "Первая вершина зажглась.")
+	TEST_ASSERT(cosmic.add_star(locate(origin.x + 5, origin.y - 1, origin.z), user), "Вторая вершина зажглась.")
+	TEST_ASSERT(cosmic.add_star(locate(origin.x - 1, origin.y + 5, origin.z), user), "Третья вершина зажглась.")
+	TEST_ASSERT(length(cosmic.fields), "Треугольник дал поле.")
+	var/turf/outside = locate(origin.x + 4, origin.y + 4, origin.z)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, outside)
+	TEST_ASSERT(!cosmic.in_star_field(victim), "Цель стоит вне поля.")
+	TEST_ASSERT_NULL(cosmic.net_landing(victim), "Без Сети привязь не ищет поле.")
+	TEST_ASSERT_EQUAL(cosmic.orbit_duration(), HERETIC_COSMIC_ORBIT_DURATION, "Без Сети Орбита держит 10 секунд.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_COSMIC_NET), "Сеть выбрана.")
+	TEST_ASSERT(cosmic.leash_snap(user, victim), "Привязь натягивается.")
+	TEST_ASSERT(get_turf(victim) != outside, "Привязь сдвинула цель.")
+	TEST_ASSERT(cosmic.in_star_field(victim), "С Сетью привязь бросает цель в поле: [AREACOORD(victim)].")
+	TEST_ASSERT(get_dist(user, victim) > 1, "С Сетью цель летит не к ногам еретика.")
+	TEST_ASSERT(victim.IsKnockdown(), "Брошенная в поле цель на полу.")
+	TEST_ASSERT_EQUAL(cosmic.orbit_cooldown(), 30 SECONDS, "С Сетью Орбита готова через 30 секунд.")
+	var/datum/status_effect/heretic_cosmic_orbit/orbit = victim.apply_status_effect(/datum/status_effect/heretic_cosmic_orbit, cosmic, cosmic.stars[1])
+	TEST_ASSERT_NOTNULL(orbit, "Орбита держит цель.")
+	TEST_ASSERT(abs(orbit.duration - world.time - 12 SECONDS) <= world.tick_lag, "С Сетью Орбита держит 12 секунд: [orbit.duration - world.time] дс.")
+	TEST_ASSERT(abs(orbit.restraint.duration - world.time - 12 SECONDS) <= world.tick_lag, "Паралич Орбиты тоже 12 секунд.")
+	qdel(orbit)
+
+/// Комета: перенос между звёздами бьёт нитью всех на линии и готов через 10 секунд; без Кометы линия пуста; прибытие взрывает метки в 2 клетках.
+/datum/unit_test/heretic_cosmic_subpath_comet/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_cosmic_subpath(origin)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/cosmic_step)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_cosmic/cosmic = heretic.get_knowledge(/datum/eldritch_knowledge/base_cosmic)
+	var/obj/effect/proc_holder/spell/self/cosmic/step/step = locate() in user.mind.spell_list
+	TEST_ASSERT_NOTNULL(step, "Звёздная дорога выдана.")
+	var/turf/west_spot = locate(origin.x + 1, origin.y, origin.z)
+	var/turf/east_spot = locate(origin.x + 5, origin.y, origin.z)
+	TEST_ASSERT(cosmic.add_star(west_spot, user), "Западная звезда зажглась.")
+	TEST_ASSERT(cosmic.add_star(east_spot, user), "Восточная звезда зажглась.")
+	var/obj/structure/heretic_star/west_star = locate() in west_spot
+	var/obj/structure/heretic_star/east_star = locate() in east_spot
+	var/turf/middle = locate(origin.x + 3, origin.y + 1, origin.z)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, middle)
+	// Шаг на нить созвездия жжёт сам по себе: перенос меряется с чистого листа.
+	victim.forceMove(locate(origin.x + 3, origin.y, origin.z))
+	victim.remove_status_effect(/datum/status_effect/cosmic_thread_cooldown)
+	victim.adjustFireLoss(-victim.getFireLoss())
+	victim.adjustStaminaLoss(-victim.getStaminaLoss())
+	victim.SetKnockdown(0)
+	user.forceMove(locate(origin.x + 4, origin.y, origin.z))
+	TEST_ASSERT(cosmic.travel(user, west_star), "Без Кометы перенос работает.")
+	TEST_ASSERT_EQUAL(get_turf(user), west_spot, "Еретик у западной звезды.")
+	TEST_ASSERT_EQUAL(victim.getFireLoss(), 0, "Без Кометы перенос никого не жжёт.")
+	TEST_ASSERT_EQUAL(cosmic.arrival_radius(), 1, "Без Кометы прибытие взрывает метки в клетке.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_COSMIC_COMET), "Комета выбрана.")
+	TEST_ASSERT_EQUAL(cosmic.arrival_radius(), 2, "С Кометой прибытие взрывает метки в 2 клетках.")
+	var/mob/living/carbon/human/marked = allocate(/mob/living/carbon/human, locate(origin.x + 5, origin.y + 2, origin.z))
+	marked.apply_status_effect(/datum/status_effect/eldritch/cosmic, cosmic)
+	var/datum/antagonist/heretic/ally = allocate_heretic(locate(origin.x + 2, origin.y, origin.z))
+	step.cast(list(east_star), user)
+	TEST_ASSERT_EQUAL(get_turf(user), east_spot, "Комета перенесла к восточной звезде.")
+	TEST_ASSERT(abs(victim.getFireLoss() - 10) < DAMAGE_PRECISION, "Хвост кометы жжёт на 10: [victim.getFireLoss()].")
+	TEST_ASSERT(abs(victim.getStaminaLoss() - 25) < DAMAGE_PRECISION, "Хвост кометы бьёт по выносливости на 25: [victim.getStaminaLoss()].")
+	TEST_ASSERT(victim.IsKnockdown(), "Хвост кометы роняет.")
+	TEST_ASSERT_EQUAL(ally.owner.current.getFireLoss(), 0, "Союзника хвост не трогает.")
+	TEST_ASSERT(!marked.has_status_effect(/datum/status_effect/eldritch/cosmic), "Метка в 2 клетках от прибытия взорвалась.")
+	TEST_ASSERT_EQUAL(step.charge_max, HERETIC_COSMIC_COMET_STEP_COOLDOWN, "С Кометой перенос между звёздами готов через 10 секунд.")
+
+/// Маяк: 6 путеводных звёзд, дорога раз в 20 секунд ведёт и к звезде на другом этаже станции; ловушка звезды между уровнями не переносит.
+/datum/unit_test/heretic_cosmic_subpath_beacon/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_cosmic_subpath(start)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/cosmic_step)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_cosmic/cosmic = heretic.get_knowledge(/datum/eldritch_knowledge/base_cosmic)
+	var/turf/deck = free_station_deck()
+	TEST_ASSERT_NOTNULL(deck, "На станции есть свободный пол.")
+	TEST_ASSERT(deck.z != start.z, "Станция на другом уровне.")
+	var/datum/heretic_test_station_level/station_mark = new(start.z)
+	allocated += station_mark
+	var/obj/structure/heretic_guide_star/far_guide = allocate(/obj/structure/heretic_guide_star, deck, cosmic)
+	cosmic.guide_stars += far_guide
+	var/obj/structure/heretic_guide_star/near_guide = allocate(/obj/structure/heretic_guide_star, locate(start.x + 2, start.y + 2, start.z), cosmic)
+	cosmic.guide_stars += near_guide
+	TEST_ASSERT_EQUAL(cosmic.guide_limit(), HERETIC_COSMIC_GUIDE_LIMIT, "Без Маяка путеводных звёзд до 4.")
+	TEST_ASSERT(!(far_guide in cosmic.guide_stars_on_level(user)), "Без Маяка звезда на другом этаже не в списке дороги.")
+	TEST_ASSERT(findtext(cosmic.guide_road_failure(user, far_guide), "другом уровне"), "Без Маяка дорога не выходит за уровень.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_COSMIC_BEACON), "Маяк выбран.")
+	TEST_ASSERT_EQUAL(cosmic.guide_limit(), 6, "С Маяком путеводных звёзд до 6.")
+	TEST_ASSERT(findtext(cosmic.combat_resource_state(), "из 6"), "Значок называет предел 6: [cosmic.combat_resource_state()]")
+	TEST_ASSERT(far_guide in cosmic.guide_stars_on_level(user), "С Маяком звезда на другом этаже станции в списке дороги.")
+	TEST_ASSERT_NULL(cosmic.guide_trap_destination(near_guide), "Ловушка не переносит на другой уровень.")
+	TEST_ASSERT(cosmic.guide_road(user, far_guide), "Дорога ведёт на другой этаж: [cosmic.cosmic_failure]")
+	TEST_ASSERT_EQUAL(get_turf(user), deck, "Еретик вышел у звезды на другом этаже.")
+	TEST_ASSERT(abs(COOLDOWN_TIMELEFT(cosmic, guide_road_cooldown) - 20 SECONDS) <= world.tick_lag, "С Маяком дорога раз в 20 секунд.")
+	user.forceMove(start)
+	allocated -= station_mark
+	qdel(station_mark)
+	COOLDOWN_RESET(cosmic, guide_road_cooldown)
+	TEST_ASSERT(findtext(cosmic.guide_road_failure(user, far_guide), "другом уровне"), "С уровня вне станции Маяк на станцию не ведёт.")
