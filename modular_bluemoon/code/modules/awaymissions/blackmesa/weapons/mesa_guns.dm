@@ -514,9 +514,44 @@
 	projectile_simple_mob_damage_multiplier = 2
 	automatic_burst_overlay = FALSE
 	actions_types = list()
+	pin = /obj/item/firing_pin/mesa
 
 /obj/item/gun/ballistic/automatic/shotgun/aa12/hl/update_icon_state()
 	icon_state = magazine ? "aa12" : "aa12_mag"
+
+// Версия без привязки к комплексу: стандартный съёмный боёк, стреляет где угодно.
+/obj/item/gun/ballistic/automatic/shotgun/aa12/hl/unrestricted
+	name = "unrestricted AA-12"
+	desc = "A 20-round automatic combat shotgun. This one isn't bound to any facility - it will fire anywhere."
+	pin = /obj/item/firing_pin
+
+// Боёк с аппаратной привязкой к комплексу Сектора H: впаян навсегда и
+// авторизует выстрелы только внутри /area/awaymission/ihategordon
+// (все дочерние зоны - xen, stillalive, opposing и т.д. - наследуют её).
+/obj/item/firing_pin/mesa
+	name = "Sector H firing pin"
+	desc = "A firing pin hard-locked to the Sector H complex. It authorizes shots only while the shooter is inside the facility."
+	fail_message = "<span class='warning'>SECTOR H AUTH CHECK FAILED.</span>"
+	permanent = TRUE
+
+/obj/item/firing_pin/mesa/pin_auth(mob/living/user)
+	// mesa_actor_in_zone: area/ihategordon (со всеми дочерними зонами) ПЛЮС
+	// фолбэк по границам карты миссии для тайлов вне area (тамбур, скалы).
+	var/allowed = FALSE
+	var/area/A = get_area(user)
+	if(A && istype(A, /area/awaymission/ihategordon))
+		allowed = TRUE
+	else if(SSblackmesa_events && SSblackmesa_events.mesa_actor_in_zone(user))
+		allowed = TRUE
+	if(!allowed && user)
+		to_chat(user, span_warning("Боёк воспрепятствовал выстрелу!"))
+	return allowed
+
+// EMAGGED-флаг в gun.dm обходит pin_auth - закрываем и этот путь.
+/obj/item/firing_pin/mesa/emag_act(mob/living/user)
+	if(user)
+		to_chat(user, span_warning("[src] не поддаётся взлому - авторизация привязана к комплексу."))
+	return FALSE
 
 /obj/item/gun/ballistic/automatic/shotgun/pancor
 	name = "\improper Pancor Jackhammer"

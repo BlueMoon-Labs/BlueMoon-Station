@@ -17837,6 +17837,12 @@
 	name = "concrete"
 	},
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"eTM" = (
+/obj/item/defibrillator/compact/combat/mesa,
+/turf/open/floor/grass/fakebasalt{
+	color = "#FFBF00"
+	},
+/area/awaymission/ihategordon/custom_walking/gonarch)
 "eTT" = (
 /obj/structure/rockpilemesa,
 /turf/open/floor/plating/ironsand,
@@ -49313,12 +49319,6 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
-"nEV" = (
-/obj/item/defibrillator/compact/combat/mesa,
-/turf/open/floor/grass/fakebasalt{
-	color = "#FFBF00"
-	},
-/area/awaymission/ihategordon/custom_walking/gonarch)
 "nFa" = (
 /obj/structure/window/reinforced/spawner/north,
 /obj/structure/filingcabinet/chestdrawer,
@@ -59520,10 +59520,6 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/ihategordon/big_offices)
-"qyT" = (
-/obj/item/defibrillator/compact/combat/mesa,
-/turf/open/floor/plating/cobblestone,
-/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "qzd" = (
 /obj/machinery/door/airlock/security,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
@@ -70427,9 +70423,7 @@
 /turf/open/floor/plasteel/white,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "tEE" = (
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
-	},
+/obj/machinery/door/poddoor/shutters,
 /turf/open/floor/plating/smooth/grass/urbanism,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "tEU" = (
@@ -74679,6 +74673,10 @@
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa)
+"uUd" = (
+/obj/item/defibrillator/compact/combat/mesa,
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "uUq" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 8
@@ -77295,9 +77293,7 @@
 /turf/open/floor/plating,
 /area/awaymission/ihategordon/big_offices)
 "vKd" = (
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
-	},
+/obj/machinery/door/poddoor/shutters,
 /turf/open/floor/plating/smooth/dirt,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "vKn" = (
@@ -109149,7 +109145,7 @@ knq
 knq
 knq
 ptE
-nEV
+eTM
 aHS
 knq
 knq
@@ -168148,7 +168144,7 @@ udz
 fHi
 phb
 oaF
-qyT
+uUd
 rCC
 eag
 pwc
