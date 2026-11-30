@@ -57,6 +57,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	var/datum/weakref/feast_client
 	var/feast_client_color
 	var/feast_timer
+	var/attack_triggered_by_exposure = FALSE
 
 
 /mob/living/simple_animal/hostile/floor_cluwne/Initialize(mapload)
@@ -106,6 +107,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	if(exposed || !current_victim || QDELETED(src) || !isopenturf(floor_turf) || (floor_turf.turf_flags & TURF_INTACT))
 		return
 	exposed = TRUE
+	attack_triggered_by_exposure = stage != STAGE_ATTACK
 	if(!dontkill)
 		stage = STAGE_ATTACK
 	Appear()
@@ -183,7 +185,8 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	for(var/obj/structure/closet/hiding_spot in orange(7,src))
 		if(current_victim.loc == hiding_spot)
 			hiding_spot.bust_open()
-			current_victim.Paralyze(40)
+			if(!attack_triggered_by_exposure)
+				current_victim.Paralyze(40)
 			to_chat(current_victim, "<span class='warning'>...edih t'nac uoY</span>")
 			return TRUE
 	return FALSE
@@ -198,6 +201,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 		if(H.stat != DEAD && H.has_dna() && !H.dna.check_mutation(CLUWNEMUT) && !is_type_in_typecache(A, invalid_area_typecache) && is_station_level(H.z))
 			current_victim = H
 			interest = 0
+			attack_triggered_by_exposure = exposed
 			stage = exposed && !dontkill ? STAGE_ATTACK : STAGE_HAUNT
 			return target = current_victim
 		else
@@ -212,6 +216,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 			if(H && ishuman(H) && H.stat != DEAD && H != current_victim && H.has_dna() && !H.dna.check_mutation(CLUWNEMUT) && !is_type_in_typecache(A, invalid_area_typecache) && is_station_level(H.z))
 				current_victim = H
 				interest = 0
+				attack_triggered_by_exposure = exposed
 				stage = exposed && !dontkill ? STAGE_ATTACK : STAGE_HAUNT
 				return target = current_victim
 
@@ -386,14 +391,16 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 							forceMove(H.loc)
 			eating = TRUE
 			to_chat(H, span_userdanger("Вы чувствуете, как пол смыкается вокруг ваших ног!"))
-			H.Paralyze(300)
+			if(!attack_triggered_by_exposure)
+				H.Paralyze(300)
 			INVOKE_ASYNC(H, TYPE_PROC_REF(/mob, emote), "realagony")
 			H.adjustBruteLoss(60)
 			manifested = TRUE
 			Manifest()
 			addtimer(CALLBACK(src, PROC_REF(Grab), H), 50, TIMER_DELETE_ME)
-			for(var/turf/open/O in RANGE_TURFS(6, src))
-				O.MakeSlippery(TURF_WET_LUBE, 20)
+			if(!attack_triggered_by_exposure)
+				for(var/turf/open/O in RANGE_TURFS(6, src))
+					O.MakeSlippery(TURF_WET_LUBE, 20)
 			playsound(src, 'sound/effects/meteorimpact.ogg', 30, 1)
 
 
@@ -492,13 +499,14 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 		return
 	if(finished && H == current_victim)
 		H.unequip_everything()//more runtime prevention
-		if(prob(50))
-			H.death()
-		else
+		if(prob(20))
 			H.cluwneify()
 			H.adjustBruteLoss(30)
 			H.adjustOrganLoss(ORGAN_SLOT_BRAIN, 100, 100)
 			H.blur_eyes(10)
+		else
+			H.adjustBruteLoss(200)
+			H.death()
 
 	qdel(src)
 
