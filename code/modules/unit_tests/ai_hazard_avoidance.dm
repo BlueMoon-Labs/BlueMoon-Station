@@ -1,9 +1,10 @@
 // ===== Уход от взведённых гранат =====
 
-///Взвод через attack_self держащего гранату: так её взводит игрок
+///Взвод через attack_self держащего гранату и бросок под ноги: так её взводит игрок
 /proc/ai_hazard_test_arm(obj/item/grenade/grenade, mob/living/carbon/human/thrower)
 	thrower.put_in_hands(grenade)
 	grenade.attack_self(thrower)
+	thrower.dropItemToGround(grenade)
 
 ///Моб в радиусе видит гранату, выжидает реакцию, уходит за радиус и пережидает там;
 ///после удаления гранаты ключи блэкборда и реестр чистятся
@@ -101,3 +102,133 @@
 
 	qdel(grenade)
 	qdel(controller)
+
+/datum/ai_controller/unit_test_hunter/hazard
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/hazard_avoidance,
+		/datum/ai_planning_subtree/ranged_skirmish,
+		/datum/ai_planning_subtree/hostile_melee/melee_only,
+	)
+
+///Взведённая граната лежит у ног бросившего, моб уже отреагировал на неё
+/proc/ai_hazard_test_live_grenade(mob/living/carbon/human/thrower, datum/ai_controller/controller)
+	var/obj/item/grenade/grenade = new(get_turf(thrower))
+	grenade.ex_light = 1
+	grenade.det_time = 30 SECONDS
+	ai_hazard_test_arm(grenade, thrower)
+	var/list/noticed = list()
+	noticed[REF(grenade)] = world.time
+	controller.blackboard[BB_AI_HAZARD_NOTICED] = noticed
+	return grenade
+
+///Реестр знает только гранаты, которые ранят мобов: флешка, дым и уборка - нет
+/datum/unit_test/ai_hazard_avoidance_only_harmful/Run()
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/grenade/flashbang/flashbang = allocate(/obj/item/grenade/flashbang)
+	var/obj/item/grenade/smokebomb/smoke = allocate(/obj/item/grenade/smokebomb)
+	var/obj/item/grenade/chem_grenade/cleaner/cleaner = allocate(/obj/item/grenade/chem_grenade/cleaner)
+	var/obj/item/grenade/chem_grenade/facid/acid = allocate(/obj/item/grenade/chem_grenade/facid)
+	var/obj/item/grenade/frag/frag = allocate(/obj/item/grenade/frag)
+	var/obj/item/grenade/stingbang/shred/shredbang = allocate(/obj/item/grenade/stingbang/shred)
+	TEST_ASSERT_EQUAL(flashbang.ai_hazard_radius(), 0, "Rubber stingballs of a flashbang do not hurt mobs")
+	TEST_ASSERT_EQUAL(smoke.ai_hazard_radius(), 0, "Smoke does not hurt mobs")
+	TEST_ASSERT_EQUAL(cleaner.ai_hazard_radius(), 0, "Cleaning foam does not hurt mobs")
+	TEST_ASSERT(acid.ai_hazard_radius() > 0, "Acid foam hurts mobs")
+	TEST_ASSERT(frag.ai_hazard_radius() >= frag.shrapnel_radius, "Real shrapnel hurts within its radius")
+	TEST_ASSERT(shredbang.ai_hazard_radius() > 0, "Shredding pellets hurt mobs")
+	flashbang.det_time = 30 SECONDS
+	ai_hazard_test_arm(flashbang, thrower)
+	TEST_ASSERT(flashbang.active, "Sanity: the flashbang is armed")
+	TEST_ASSERT(isnull(GLOB.ai_hazards.detonate_at[flashbang]), "A harmless grenade must stay out of the registry")
+
+///Граната в руке не видна: игрок с взведённой гранатой в кулаке стаю не расталкивает
+/datum/unit_test/ai_hazard_avoidance_ignores_held/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/pawn = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, origin)
+	var/datum/ai_controller/unit_test_hunter/controller = new(pawn)
+	var/obj/item/grenade/grenade = allocate(/obj/item/grenade)
+	grenade.ex_light = 1
+	grenade.det_time = 30 SECONDS
+	thrower.put_in_hands(grenade)
+	grenade.attack_self(thrower)
+	TEST_ASSERT(GLOB.ai_hazards.detonate_at[grenade], "Sanity: the armed grenade is registered")
+	var/datum/ai_planning_subtree/hazard_avoidance/dodger = GLOB.ai_subtrees[/datum/ai_planning_subtree/hazard_avoidance]
+	dodger.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NULL(controller.blackboard[BB_AI_HAZARD_NOTICED], "A grenade in a hand must not be noticed")
+	thrower.dropItemToGround(grenade)
+	dodger.SelectBehaviors(controller, 0.5)
+	TEST_ASSERT_NOTNULL(controller.blackboard[BB_AI_HAZARD_NOTICED], "A dropped grenade is noticed")
+	qdel(grenade)
+	qdel(controller)
+
+///За радиусом бой не стоит: цель тоже за радиусом - мили бьёт как обычно, цель
+///внутри вплотную - бьёт с места, стрелок стреляет из-за радиуса
+/datum/unit_test/ai_hazard_avoidance_fights_outside/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, origin)
+	var/mob/living/simple_animal/hostile/pawn = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 3, origin.y + 1, origin.z))
+	var/mob/living/carbon/human/prey = allocate(/mob/living/carbon/human, locate(origin.x + 3, origin.y + 2, origin.z))
+	var/datum/ai_controller/unit_test_hunter/hazard/controller = new(pawn)
+	var/obj/item/grenade/grenade = ai_hazard_test_live_grenade(thrower, controller)
+	var/danger_radius = grenade.ai_hazard_radius() + AI_HAZARD_MARGIN
+	TEST_ASSERT(get_dist(pawn, grenade) > danger_radius && get_dist(prey, grenade) > danger_radius, "Sanity: both stand outside the blast")
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, prey)
+	controller.SelectBehaviors(0.5)
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/hostile_melee_attack)], "Outside the blast the pawn must keep hitting its target")
+	controller.CancelActions()
+
+	prey.forceMove(locate(origin.x + 2, origin.y + 1, origin.z))
+	TEST_ASSERT(get_dist(prey, grenade) <= danger_radius, "Sanity: the prey stands inside the blast")
+	controller.SelectBehaviors(0.5)
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/hostile_melee_attack/stationary)], "A target inside the blast is hit from where the pawn stands")
+	TEST_ASSERT(!controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/hostile_melee_attack)], "The pawn must not step into the blast after its target")
+	controller.CancelActions()
+
+	pawn.ranged = TRUE
+	pawn.projectiletype = /obj/item/projectile/beam/laser
+	pawn.forceMove(locate(origin.x + 3, origin.y + 3, origin.z))
+	prey.forceMove(locate(origin.x + 1, origin.y + 1, origin.z))
+	controller.SelectBehaviors(0.5)
+	TEST_ASSERT(controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/ranged_skirmish)], "A shooter outside the blast fires at a target inside it")
+	TEST_ASSERT(!controller.current_behaviors[GET_AI_BEHAVIOR(/datum/ai_behavior/reposition_for_shot)], "The shooter must not reposition into the blast")
+	controller.CancelActions()
+	qdel(grenade)
+	qdel(controller)
+
+///Гуманоид, заметив гранату, кричит, и свой рядом за углом узнаёт о ней без своей
+///LOS; зверь не кричит, а одна граната - один крик
+/datum/unit_test/ai_hazard_avoidance_shout/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/thrower = allocate(/mob/living/carbon/human, origin)
+	var/mob/living/simple_animal/hostile/beast = allocate(/mob/living/simple_animal/hostile, locate(origin.x, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/trooper = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/simple_animal/hostile/hidden = allocate(/mob/living/simple_animal/hostile, locate(origin.x + 2, origin.y, origin.z))
+	allocate(/obj/effect/ai_unit_test_opaque_blocker, locate(origin.x + 1, origin.y, origin.z))
+	beast.mob_biotypes &= ~MOB_HUMANOID
+	trooper.mob_biotypes |= MOB_HUMANOID
+	var/datum/ai_controller/unit_test_hunter/hazard/beast_controller = new(beast)
+	var/datum/ai_controller/unit_test_hunter/hazard/trooper_controller = new(trooper)
+	var/datum/ai_controller/unit_test_hunter/hazard/hidden_controller = new(hidden)
+	var/obj/item/grenade/grenade = allocate(/obj/item/grenade)
+	grenade.ex_light = 1
+	grenade.det_time = 30 SECONDS
+	ai_hazard_test_arm(grenade, thrower)
+	TEST_ASSERT(!can_see(hidden, get_turf(grenade), 7), "Sanity: the hidden ally cannot see the grenade")
+	var/datum/ai_planning_subtree/hazard_avoidance/dodger = GLOB.ai_subtrees[/datum/ai_planning_subtree/hazard_avoidance]
+
+	dodger.SelectBehaviors(beast_controller, 0.5)
+	TEST_ASSERT(!GLOB.ai_hazards.shouted[grenade], "A beast does not shout")
+	TEST_ASSERT_NULL(hidden_controller.blackboard[BB_AI_HAZARD_NOTICED], "Without a shout the hidden ally knows nothing")
+
+	dodger.SelectBehaviors(trooper_controller, 0.5)
+	TEST_ASSERT(GLOB.ai_hazards.shouted[grenade], "A humanoid that spots a grenade shouts")
+	var/list/hidden_noticed = hidden_controller.blackboard[BB_AI_HAZARD_NOTICED]
+	TEST_ASSERT(hidden_noticed && !isnull(hidden_noticed[REF(grenade)]), "An ally near the shouter learns of the grenade without its own sight")
+	TEST_ASSERT_EQUAL(hidden_controller.blackboard[BB_AI_HAZARD_SHOUT_AT], world.time, "Those who heard the shout do not shout again")
+
+	qdel(grenade)
+	TEST_ASSERT(!GLOB.ai_hazards.shouted[grenade], "A deleted grenade leaves the shout list")
+	qdel(beast_controller)
+	qdel(trooper_controller)
+	qdel(hidden_controller)
