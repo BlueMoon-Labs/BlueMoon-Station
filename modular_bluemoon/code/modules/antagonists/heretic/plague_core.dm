@@ -233,6 +233,7 @@
 
 /datum/eldritch_knowledge/base_plague/proc/on_host_added(mob/living/carbon/human/host, datum/disease/heretic_plague/sick)
 	register_host(host)
+	log_virus("[key_name(host)] заражается мором штамма [sick.strain_serial] (стадия [sick.stage], носителей [length(hosts)]) в [AREACOORD(host)].")
 	SEND_SIGNAL(src, COMSIG_HERETIC_PLAGUE_HOST_ADDED, host, sick)
 	lesson_event("host", host)
 	check_outbreak()
@@ -268,6 +269,7 @@
 		return
 	hosts -= host
 	UnregisterSignal(host, COMSIG_PARENT_QDELETING)
+	log_virus("[key_name(host)] избавляется от мора штамма [sick?.strain_serial] (носителей [length(hosts)]).")
 	notify_resource_changed()
 
 /datum/eldritch_knowledge/base_plague/proc/on_host_deleted(mob/living/carbon/human/host)
