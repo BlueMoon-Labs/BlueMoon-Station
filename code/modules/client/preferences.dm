@@ -7,6 +7,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/default_slot = 1				//Holder so it doesn't default to slot 1, rather the last one used
 	var/max_save_slots = 40
 	var/character_slot_name = ""
+	var/syndimatic_character_id
 	var/last_ip
 	/// Last CID the person was seen on
 	var/last_id
@@ -14,7 +15,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/log_clicks = FALSE
 	/// Characters they have joined the round under - Lazylist of names
 	var/list/characters_joined_as
-	/// Slots they have joined the round under - Lazylist of numbers
+	// Слоты, которыми игрок вошёл в смену. Ключ — номер слота строкой, значение — данные для сохранения в конце смены.
 	var/list/slots_joined_as
 	/// Are we currently subject to respawn restrictions? Usually set by us using the "respawn" verb, but can be lifted by admins.
 	var/respawn_restrictions_active = FALSE
@@ -100,6 +101,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/adminhelp_windowflash = TRUE
 	var/windownoise = TRUE
 	var/examine_headshots = TRUE
+	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
 	var/sound_toggles = SOUND_BUTTONS
@@ -508,6 +510,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/scars_list = list("1" = "", "2" = "", "3" = "", "4" = "", "5" = "")
 	/// Which of the 5 persistent scar slots we randomly roll to load for this round, if enabled. Actually rolled in [/datum/preferences/proc/load_character(slot)]
 	var/scars_index = 1
+	// Сохранённая модель NIF и список установленных программ в JSON.
+	var/nif_persistent_data
 
 	var/hide_ckey = FALSE //pref for hiding if your ckey shows round-end or not
 
@@ -545,9 +549,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/single_pref_queue
 	/// world.time, позже которого сброс буфера одиночных записей больше не переносят.
 	var/single_pref_queue_deadline = 0
-	/// Префы живой сессии: savefile держится открытым на время пачки обращений, одиночные ключи
-	/// уходят в журнал (см. open_savefile). null - решать по наличию клиента.
-	var/tmp/session_savefile = null
 
 	var/silicon_lawset
 
@@ -601,6 +602,15 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/podlauncher_presets = list()
 	// Формат отчётов всех медицинских анализаторов пользователя; по умолчанию TGUI.
 	var/health_analyzer_chat = FALSE
+	var/list/custom_emote_groups = list()
+	var/list/custom_emote_chat_order = list()
+	var/amplify_department_radio = FALSE
+	// Ноль означает максимальный лимит фотографий для текущего уровня подписки.
+	var/syndimatic_photo_limit = 0
+	var/syndimatic_follow_notifications = TRUE
+	var/list/custom_emote_chat_panel = list()
+	var/custom_emote_sync = FALSE
+	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
@@ -662,7 +672,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	// в буфере что-то есть. Полную запись (pref_queue/char_queue) НЕ форсируем -
 	// она стоит сотню WRITE_FILE, а её данные и так лежат в переменных датума.
 	flush_single_prefs()
-	release_savefile()
+	GLOB.player_save_migration_queue -= src
+	// Перенос без буфера никому не нужен до следующей правки; копия .sav закрывается.
+	player_save_storage?.abort_migration()
 	if(pref_queue)
 		deltimer(pref_queue)
 		pref_queue = null
@@ -683,6 +695,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			continue
 		GLOB.preferences_datums -= registered_ckey
 		break
+	slots_joined_as = null
 	// Датум вида принадлежит только префам (все присвоения pref_species - new, мобу уходит
 	// тип, а не экземпляр), ссылок со стороны нет - хватает отпустить, рефкаунт освободит.
 	pref_species = null
@@ -944,7 +957,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	list("id" = "reinforced_tendons", "label" = "Усиленные сухожилия", "desc" = "Синтетические сухожилия обеих ног с микросерво: позволяют совершить второй прыжок в воздухе.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/tendons, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "fortified_ankles", "label" = "Усиленные лодыжки", "desc" = "Гидравлические поршни в лодыжках: рывок вперёд по направлению взгляда.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/ankles, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "corp_blood_pump", "label" = "Корпоративная кровяная помпа", "desc" = "Насос перекачивает кровь и ускоряет заживление, а при активации мгновенно восстанавливает синтетическую плоть.", "cost" = 4, "path" = /obj/item/organ/cyberimp/chest/blood_pump/sec_level, "organ" = TRUE),
-	list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Выдвижные когти из лёгкого сплава. Занимают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "organ" = TRUE, "group" = "arm_augments"),
+	list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Пара выдвижных когтей из лёгкого сплава: при выборе в редакторе имплант получают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "offhand_path" = /obj/item/organ/cyberimp/arm/razor_claws/left, "organ" = TRUE, "group" = "arm_augments"),
 	list("id" = "subdermal_armor", "label" = "Подкожная броня", "desc" = "Композитные пластины под кожей: снижают урон от ближнего боя, пуль и лазеров.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/subdermal_armor, "organ" = TRUE),
 	list("id" = "reinforced_skeleton", "label" = "Усиленный скелет", "desc" = "Углеродный эндоскелет: увеличивает запас здоровья.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/reinforced_skeleton, "organ" = TRUE),
 	list("id" = "nutriment_pump", "label" = "Питательный насос", "desc" = "Синтезирует небольшую порцию питательных веществ в кровь при голоде.", "cost" = 1, "path" = /obj/item/organ/cyberimp/chest/nutriment, "organ" = TRUE),
@@ -1226,11 +1239,18 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 			continue
 		var/new_path = option["path"]
 		if(option["organ"])
-			if(locate(new_path) in character.internal_organs)
-				continue
-			var/obj/item/organ/new_organ = new new_path
-			// drop_if_replaced = FALSE: заменённый орган удаляется, а не падает на пол при спавне.
-			new_organ.Insert(character, FALSE, FALSE)
+			// Некоторые импланты (когти) в редакторе ставятся парой: отдельный однорукий
+			// имплант на каждую руку. Сам тип при этом не занимает оба слота принудительно.
+			var/list/organ_paths = list(new_path)
+			var/offhand_path = option["offhand_path"]
+			if(offhand_path)
+				organ_paths += offhand_path
+			for(var/organ_path in organ_paths)
+				if(locate(organ_path) in character.internal_organs)
+					continue
+				var/obj/item/organ/new_organ = new organ_path
+				// drop_if_replaced = FALSE: заменённый орган удаляется, а не падает на пол при спавне.
+				new_organ.Insert(character, FALSE, FALSE)
 			continue
 		if(locate(new_path) in character.implants)
 			continue
@@ -1506,6 +1526,19 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		character.update_body()
 		character.update_hair()
 
+/datum/preferences/proc/copy_appearance_to(mob/living/carbon/human/character, icon_updates = 1)
+	var/list/original_features = features
+	var/list/appearance_features = features.Copy()
+	appearance_features["body_size"] = RESIZE_DEFAULT_SIZE
+	features = appearance_features
+	copy_to(character, icon_updates, roundstart_checks = FALSE)
+	features = original_features
+
+	character.mob_weight = MOB_WEIGHT_NORMAL
+	character.update_weight(MOB_WEIGHT_NORMAL)
+	character.dna.features["body_size"] = RESIZE_DEFAULT_SIZE
+	character.update_size(RESIZE_DEFAULT_SIZE)
+
 /// Применяет к character сохранённые в префах модификации конечностей (протезы/ампутации).
 /// Сбрасывает все робо-конечности до плотских, регенерирует отсутствующие и затем
 /// накатывает modified_limbs из префов. Вызывается из copy_to() при initial_spawn,
@@ -1716,18 +1749,23 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
  * здесь остаётся только проверка формата и длины.
  */
 /datum/preferences/proc/validate_headshot_link(user, usr_input)
-	var/static/link_regex = regex("^https?://.*\\.(jpg|png|jpeg|gif|webm|mp4)(\[?#].*)?$", "i")
-
 	if (length(usr_input) > HEADSHOT_LINK_MAX_LENGTH)
 		to_chat(user, span_warning("The link is too long! Max length: [HEADSHOT_LINK_MAX_LENGTH] characters!"))
 		return ACTION_HEADSHOT_LINK_NOOP
 
-	if(!findtext(usr_input, link_regex))
+	var/link = sanitize_headshot_link(usr_input)
+	if(!link)
 		to_chat(user, span_warning("The link must be a direct http(s):// image/video URL ending with .png, .jpg, .jpeg, .gif, .webm, or .mp4!"))
 		return ACTION_HEADSHOT_LINK_NOOP
+	return link
 
+/// Ссылка в том виде, в каком её сохраняет редактор, или null, если редактор бы её не принял.
+/proc/sanitize_headshot_link(link)
+	var/static/link_regex = regex("^https?://.*\\.(jpg|png|jpeg|gif|webm|mp4)(\[?#].*)?$", "i")
+	if(!istext(link) || length(link) > HEADSHOT_LINK_MAX_LENGTH || !findtext(link, link_regex))
+		return null
 	var/static/list/repl_chars = list("\n"="#","\t"="#","'"="","\""=""," "="")
-	return sanitize(usr_input, repl_chars)
+	return sanitize(link, repl_chars)
 
 /proc/headshot_preview_html(link, width = 140, height = 140)
 	if(!link)

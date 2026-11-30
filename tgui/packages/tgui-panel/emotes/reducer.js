@@ -1,6 +1,10 @@
 const initialState = {
   visible: false,
+  syncEnabled: false,
   list: {},
+  order: [],
+  slot: null,
+  revision: null,
 };
 
 export const emotesReducer = (state = initialState, action) => {
@@ -14,7 +18,11 @@ export const emotesReducer = (state = initialState, action) => {
   if (type === 'emotes/setList') {
     return {
       ...state,
-      list: payload,
+      syncEnabled: !!payload.syncEnabled,
+      list: payload.list,
+      order: payload.order,
+      slot: payload.slot,
+      revision: payload.revision,
     };
   }
   return state;

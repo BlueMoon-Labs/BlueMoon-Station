@@ -217,7 +217,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		nuke_chat()
 	if(href_list["statbrowser_pick_color"])
 		var/color_key = href_list["statbrowser_pick_color"]
-		var/static/list/color_keys = list("--bg-primary", "--bg-secondary", "--text-primary", "--text-secondary", "--text-muted", "--accent", "--border", "--health-good", "--health-warn", "--health-bad")
+		var/static/list/color_keys = list(
+			"--bg-primary", "--bg-secondary", "--text-primary", "--text-secondary", "--text-muted", "--accent", "--border", "--health-good", "--health-warn", "--health-bad",
+			"--emote-button-bg", "--emote-button-hover", "--emote-button-text", "--emote-button-border", "--emote-button-custom-bg", "--emote-button-me-bg", "--emote-accent",
+		)
 		if(!(color_key in color_keys))
 			return
 		var/new_color = tgui_input_color(src, "Выберите цвет оформления панели.", "Цвет панели", href_list["color"])
@@ -236,6 +239,13 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
 
 	last_activity = world.time
+
+	var/emote_action = href_list["statpanel_emotes"]
+	if(emote_action)
+		if(statbrowser_ready && prefs)
+			if(emote_action == "emotes/resetOrder" || (text2num(href_list["slot"]) == prefs.default_slot && (stat_tab == STATPANEL_EMOTES_TAB || emote_action == "emotes/setSync")))
+				tgui_panel?.emotes_handle_stat_action(href_list)
+		return
 
 	//byond bug ID:2256651
 	if (asset_cache_job && (asset_cache_job in completed_asset_jobs))
@@ -394,7 +404,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		update_listed_turf_watch(T)
 		mark_listed_turf_dirty()
 		return
-	if(old_listed)
+	if(old_listed && old_listed.name != T?.name)
 		panel_tabs -= old_listed.name
 	mob.listed_turf = T
 	update_listed_turf_watch(T)
@@ -406,13 +416,24 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	listed_turf_dirty = !!T
 	listed_turf_icon_refresh_pending = FALSE
 
-/client/proc/open_listed_turf(turf/T)
+/client/proc/list_turf_from_alt_click(turf/target, atom/clicked)
+	var/mode = prefs ? prefs.alt_click_turf_mode : ALT_CLICK_TURF_ALWAYS
+	var/switch_tab = mode == ALT_CLICK_TURF_ALWAYS || (mode == ALT_CLICK_TURF_ONLY && clicked == target)
+	open_listed_turf(target, switch_tab)
+
+/client/proc/open_listed_turf(turf/T, switch_tab = TRUE)
 	if(!mob || !T)
+		return
+	var/turf/current_turf = mob.listed_turf
+	// Фоновый просмотр не заменяет тайл, вкладка которого открыта у игрока.
+	if(!switch_tab && current_turf && current_turf != T && stat_tab == current_turf.name)
 		return
 	set_listed_turf(T)
 	if(!statbrowser_ready)
+		listed_turf_switch_pending = switch_tab
 		return
-	src << output("[url_encode(json_encode(T.name))];", "statbrowser:create_listedturf")
+	listed_turf_switch_pending = FALSE
+	src << output("[url_encode(json_encode(T.name))];[switch_tab ? 1 : 0]", "statbrowser:create_listedturf")
 	SSstatpanels.refresh_listed_turf(src, force_send = TRUE)
 
 /client/proc/clear_listed_turf(send_output = TRUE)
@@ -430,6 +451,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	listed_turf_dirty = FALSE
 	listed_turf_dirty_at = 0
 	listed_turf_icon_refresh_pending = FALSE
+	listed_turf_switch_pending = FALSE
 	if(send_output && statbrowser_ready)
 		src << output("", "statbrowser:remove_listedturf")
 
@@ -612,7 +634,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
 
-	if(fexists(roundend_report_file()))
+	// tgui-снимок может существовать без старого HTML-отчёта (и наоборот).
+	if(fexists(roundend_report_file()) || fexists(roundend_report_tgui_file()))
 		add_verb(src, /client/proc/show_previous_roundend_report)
 
 	var/full_version = "[byond_version].[byond_build ? byond_build : "xxx"]"
@@ -1187,9 +1210,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	// Отложенные одиночные записи префов ждут таймера склейки. Игрок уходит - дописываем
 	// их сейчас: датум префов переживёт логаут и таймер бы отработал, но настройка,
 	// изменённая в последние секунды, иначе доедет до диска только если сервер доживёт до
-	// срабатывания. Буфер уходит в журнал без открытия savefile, открытый savefile закрываем.
-	prefs?.flush_single_prefs()
-	prefs?.release_savefile()
+	// срабатывания.
+	prefs?.flush_single_prefs(TRUE)
 	// Tear down listed-turf signals and any queued icon work so we don't leak refs through the signal subsystem.
 	if(listed_turf_watched || mob?.listed_turf)
 		clear_listed_turf(send_output = FALSE)
@@ -1991,8 +2013,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	// Fallback for clients where Panel-Ready bridge callback is delayed/missing.
 	statbrowser_ready = TRUE
 	init_verbs()
+	tgui_panel?.emotes_send_sync_state()
 	if(mob?.listed_turf)
-		open_listed_turf(mob.listed_turf)
+		open_listed_turf(mob.listed_turf, switch_tab = listed_turf_switch_pending)
 
 //increment progress for an unlockable loadout item
 /client/proc/increment_progress(key, amount)
