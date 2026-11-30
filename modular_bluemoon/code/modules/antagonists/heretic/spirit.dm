@@ -121,16 +121,16 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"Разлучение за обол сразу ранит врага в 5 клетках, а взрыв Метки бросает его душу вам за спину.",
 		"Жатва и Заупокойный звон бьют второй раз, пока связь с душой цела.",
 		"«Притянуть душу» по телу сама отделяет душу за обол и тянет, с «Удержать душу» вплотную - берёт в руку.",
-		"Переправа переносит вас к душе и берёт с собой лежащую жертву.",
+		"Переправа переносит вас к душе и берёт с собой лежащую жертву; Весло копит 2 заряда и несёт её на 4 клетки.",
 		"Бесплотность пропускает пули и удары и уводит сквозь толпу и столы.",
-		"Оболы называют убийцу, а призраки шепчут вам и указывают, где нужный человек.",
+		"Оболы называют убийцу, а призраки шепчут и указывают живых; Монета ведёт к убийце по следу.",
 	)
 	weakness_points = list(
 		"Хозяин гасит душу касанием, её можно разбить, а связь рвётся за стеной или дальше 5 клеток.",
 		"Душа вернётся, если ударить вас на 15+, оглушить, тронуть нулевым жезлом или тело растолкать за 2 секунды.",
 		"Бесплотным нельзя атаковать: удар, даже предметом по двери или стене, выстрел или заклинание вернут плоть.",
 		"Антимагия и нулевой жезл гасят связи, а наручники закрывают Бесплотность.",
-		"Монеты на глазах трупов видны всем, нулевой жезл их снимает.",
+		"Монеты на глазах трупов видны всем, нулевой жезл их снимает; Маяк фонаря разбивают или гасят жезлом.",
 		"Причал вознесения ломают оружием, а нулевой жезл бьёт по нему втрое.",
 	)
 	knowledge = list(
@@ -198,6 +198,9 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/list/death_times = list()
 	var/obj/structure/heretic_spirit_mooring/mooring
 	var/mooring_broken = FALSE
+	var/obj/structure/heretic_spirit_beacon/beacon
+	/// Весло: когда вернётся второй заряд Переправы.
+	var/oar_spare_at = 0
 	var/datum/status_effect/heretic_spirit_hold/soul_hold
 	var/ascension_active = FALSE
 	var/crossing_failure
@@ -272,6 +275,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	QDEL_LIST(souls)
 	QDEL_LIST(marks)
 	QDEL_LIST(visuals)
+	QDEL_NULL(beacon)
 
 /datum/eldritch_knowledge/base_spirit/proc/clear_knowledge_effects(datum/eldritch_knowledge/required)
 	for(var/datum/status_effect/heretic_spirit/separated/soul as anything in souls.Copy())
@@ -350,7 +354,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	pull?.action?.UpdateButtons()
 
 /datum/eldritch_knowledge/base_spirit/combat_resource_state()
-	. = "Душ: [length(souls)] из [ascension_active ? HERETIC_SPIRIT_ASCENDED_SOUL_LIMIT : HERETIC_SPIRIT_SOUL_LIMIT]. Оболов на глазах: [length(obols)] из [HERETIC_SPIRIT_OBOL_LIMIT]."
+	. = "Душ: [length(souls)] из [ascension_active ? HERETIC_SPIRIT_ASCENDED_SOUL_LIMIT : HERETIC_SPIRIT_SOUL_LIMIT]. Оболов на глазах: [length(obols)] из [obol_limit()]."
 	if(ascension_active)
 		. += moored() ? " Причал горит в «[get_area_name(mooring, TRUE)]»." : " Причала нет."
 
@@ -449,7 +453,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		return crossing_fail("Выберите клетку на своём уровне.")
 	var/obj/structure/heretic_spirit_soul/anchor = own_soul_at(target)
 	var/datum/status_effect/heretic_spirit/separated/soul = anchor?.effect_ref?.resolve()
-	var/step_range = soul?.validate_link() ? HERETIC_SPIRIT_RANGE : HERETIC_SPIRIT_STEP_RANGE
+	var/step_range = soul?.validate_link() ? HERETIC_SPIRIT_RANGE : (crossing_passenger(user) ? passenger_step_range() : HERETIC_SPIRIT_STEP_RANGE)
 	var/distance = get_dist(origin, aim)
 	if(distance > HERETIC_SPIRIT_RANGE)
 		return crossing_fail("Слишком далеко: Переправа ведёт на [HERETIC_SPIRIT_STEP_RANGE] клетки, к своей душе — на [HERETIC_SPIRIT_RANGE].")
@@ -539,6 +543,8 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		to_chat(user, span_notice("Душа остаётся на берегу: связь, её срок и накопленное истощение сохраняются."))
 	user.adjustStaminaLoss(-HERETIC_SPIRIT_STAMINA_RESTORE)
 	playsound(user, 'modular_bluemoon/sound/heretic/spirit_step.ogg', 55, TRUE)
+	if(subpath_is(HERETIC_SUBPATH_SPIRIT_OAR))
+		user.apply_status_effect(/datum/status_effect/heretic_spirit_shoal)
 	return TRUE
 
 /datum/eldritch_knowledge/base_spirit/proc/can_shift_soul(mob/living/user, obj/structure/heretic_spirit_soul/anchor, turf/origin)
@@ -844,7 +850,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		grasp_failure_reason = heretic.deed_wait_reason(deed_key)
 		if(grasp_failure_reason)
 			return FALSE
-	while(length(obols) >= HERETIC_SPIRIT_OBOL_LIMIT)
+	while(length(obols) >= obol_limit())
 		var/mob/living/oldest = obols[1]
 		log_game("[key_name(user)] теряет обол Духа на [key_name(oldest)] в [AREACOORD(oldest)]: его вытеснил новый.")
 		remove_obol(oldest)
@@ -854,9 +860,9 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/mob/dead/observer/ghost = corpse.get_ghost(TRUE)
 	if(ghost?.client)
 		open_whisper(corpse, ghost)
-		to_chat(user, span_notice("Призрак [corpse.real_name] [HERETIC_SPIRIT_WHISPER_TIME / (1 MINUTES)] минут может шептать вам и указывать живых рядом с собой. Держится оболов: [length(obols)] из [HERETIC_SPIRIT_OBOL_LIMIT]."))
+		to_chat(user, span_notice("Призрак [corpse.real_name] [HERETIC_SPIRIT_WHISPER_TIME / (1 MINUTES)] минут может шептать вам и указывать живых рядом с собой. Держится оболов: [length(obols)] из [obol_limit()]."))
 	else
-		to_chat(user, span_notice("Призрака у этого тела нет: шептать и указывать вам некому. Держится оболов: [length(obols)] из [HERETIC_SPIRIT_OBOL_LIMIT]."))
+		to_chat(user, span_notice("Призрака у этого тела нет: шептать и указывать вам некому. Держится оболов: [length(obols)] из [obol_limit()]."))
 	playsound(corpse, pick('modular_bluemoon/sound/heretic/spirit_obol_1.ogg', 'modular_bluemoon/sound/heretic/spirit_obol_2.ogg'), 40, TRUE, SILENCED_SOUND_EXTRARANGE)
 	log_game("[key_name(user)] кладёт обол Духа на глаза [key_name(corpse)] в [AREACOORD(corpse)].")
 	if(paid)
@@ -867,6 +873,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 			to_chat(user, span_notice("Это тело вне станции: обол держит шёпот, но в дело пути не идёт."))
 	else if(heretic.advance_deed(deed_key, get_turf(corpse)))
 		deed_bodies += WEAKREF(corpse)
+	coin_lead(user, killer_ref(corpse))
 	notify_resource_changed()
 	SEND_SIGNAL(src, COMSIG_HERETIC_SPIRIT_EVENT, "obol", corpse)
 	return TRUE
@@ -908,11 +915,11 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	trail.alpha = HERETIC_SPIRIT_DEATH_MARK_ALPHA
 	trail.color = HERETIC_SPIRIT_SILVER_INK
 	trail.appearance_flags = RESET_COLOR | KEEP_APART
-	death_marks[place] = list("until" = world.time + HERETIC_SPIRIT_DEATH_MARK_TIME, "body" = WEAKREF(died), "image" = trail)
+	death_marks[place] = list("until" = world.time + death_mark_time(), "body" = WEAKREF(died), "image" = trail, "killer" = killer_ref(died))
 	show_death_marks(spirit_body)
-	addtimer(CALLBACK(src, PROC_REF(expire_death_mark), place), HERETIC_SPIRIT_DEATH_MARK_TIME)
+	addtimer(CALLBACK(src, PROC_REF(expire_death_mark), place), death_mark_time())
 	if(ishuman(died) && died.mind && spirit_body.stat != DEAD && heretic.deed && !heretic.deed_error(heretic.deed_key_for(place), TRUE))
-		to_chat(spirit_body, span_notice("В отделе «[get_area_name(place, TRUE)]» оборвалась жизнь. Холодный след продержится [HERETIC_SPIRIT_DEATH_MARK_TIME / (1 MINUTES)] минут: Хватка в «Помощи» по тому полу продвинет дело."))
+		to_chat(spirit_body, span_notice("В отделе «[get_area_name(place, TRUE)]» оборвалась жизнь. Холодный след продержится [death_mark_time() / (1 MINUTES)] минут: Хватка в «Помощи» по тому полу продвинет дело."))
 
 /datum/eldritch_knowledge/base_spirit/proc/read_death_mark(mob/living/user, turf/place)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -921,7 +928,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		return FALSE
 	if(world.time >= mark["until"])
 		drop_death_mark(place)
-		grasp_failure_reason = "След смерти здесь уже остыл: он держится [HERETIC_SPIRIT_DEATH_MARK_TIME / (1 MINUTES)] минут."
+		grasp_failure_reason = "След смерти здесь уже остыл: он держится [death_mark_time() / (1 MINUTES)] минут."
 		return FALSE
 	var/datum/weakref/body_ref = mark["body"]
 	if(body_ref && (body_ref in deed_bodies))
@@ -937,6 +944,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		deed_bodies += body_ref
 	var/mob/living/body = body_ref?.resolve()
 	to_chat(user, span_eldritch(body ? "Холодный след. [last_moment(body)]" : "Холодный след: здесь недавно оборвалась жизнь, но тела уже нет."))
+	coin_lead(user, mark["killer"])
 	log_game("[key_name(user)] читает холодный след Духа[body ? " [key_name(body)]" : ""] в [AREACOORD(place)].")
 	SEND_SIGNAL(src, COMSIG_HERETIC_SPIRIT_EVENT, "death_mark", place)
 	return TRUE
@@ -1281,7 +1289,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		point_failure = "Этого человека уже нет рядом с вами."
 	if(point_failure)
 		return FALSE
-	point_ready[informant] = world.time + HERETIC_SPIRIT_POINT_COOLDOWN
+	point_ready[informant] = world.time + point_cooldown()
 	var/informant_name = informant_name(ghost, informant)
 	log_game("Призрак [key_name(ghost)] указывает перевозчику [key_name(spirit_body)] на [key_name(person)] в [AREACOORD(person)].")
 	SEND_SOUND(spirit_body, sound('modular_bluemoon/sound/heretic/spirit_point.ogg', volume = 40))
@@ -1292,33 +1300,38 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(spirit_body)
 	var/hunted = heretic?.hunt_target && person.mind == heretic.hunt_target
 	var/lead_time = hunted ? HERETIC_SPIRIT_LEAD_HUNT_TIME : HERETIC_SPIRIT_LEAD_TIME
-	spirit_body.apply_status_effect(/datum/status_effect/heretic_spirit_lead, person, informant_name, lead_time)
+	spirit_body.apply_status_effect(/datum/status_effect/heretic_lead, person, lead_time, "Указание призрака", "Призрак [informant_name] указал на [person.name]")
 	to_chat(spirit_body, span_eldritch("Призрак [informant_name] указывает: [person.name].[hunted ? " Это ваша цель охоты!" : ""] [DisplayTimeText(lead_time)] вы чуете, в какой стороне этот человек."))
 	to_chat(ghost, span_deadsay("Вы указали перевозчику: [person.name]."))
 	return TRUE
 
-/datum/status_effect/heretic_spirit_lead
-	id = "heretic_spirit_lead"
+/// След к живому человеку: стрелка и расстояние в значке, раз в 2 секунды, только на своём уровне; антимагия цели его обрывает.
+/datum/status_effect/heretic_lead
+	id = "heretic_lead"
 	duration = HERETIC_SPIRIT_LEAD_TIME
 	tick_interval = HERETIC_SPIRIT_LEAD_INTERVAL
 	status_type = STATUS_EFFECT_REPLACE
-	alert_type = /atom/movable/screen/alert/status_effect/heretic_spirit_lead
+	alert_type = /atom/movable/screen/alert/status_effect/heretic_lead
 	var/datum/weakref/quarry_ref
 	var/quarry_name
-	var/informant
+	var/lead_title = "След"
+	/// Откуда след, начало подсказки значка.
+	var/lead_source
 	var/lead_text
 
-/datum/status_effect/heretic_spirit_lead/on_creation(mob/living/new_owner, mob/living/quarry, informant_name, time)
+/datum/status_effect/heretic_lead/on_creation(mob/living/new_owner, mob/living/quarry, time, title, source)
 	quarry_ref = WEAKREF(quarry)
 	quarry_name = quarry?.name
-	informant = informant_name
+	if(title)
+		lead_title = title
+	lead_source = source || "Вы чуете [quarry_name]"
 	if(time)
 		duration = time
 	. = ..()
 	if(!QDELETED(src))
 		update_lead()
 
-/datum/status_effect/heretic_spirit_lead/tick()
+/datum/status_effect/heretic_lead/tick()
 	var/mob/living/quarry = quarry_ref?.resolve()
 	if(quarry && heretic_magic_ward(owner, quarry, chargecost = 0, notify = FALSE))
 		to_chat(owner, span_warning("След [quarry_name] обрывается: его укрыла защита от магии."))
@@ -1326,7 +1339,10 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		return
 	update_lead()
 
-/datum/status_effect/heretic_spirit_lead/proc/update_lead()
+/datum/status_effect/heretic_lead/proc/quarry()
+	return quarry_ref?.resolve()
+
+/datum/status_effect/heretic_lead/proc/update_lead()
 	var/mob/living/quarry = quarry_ref?.resolve()
 	var/turf/here = get_turf(owner)
 	var/turf/there = get_turf(quarry)
@@ -1355,14 +1371,14 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 				state = "spirit_lead_far"
 	if(!linked_alert)
 		return
-	linked_alert.name = "Указание призрака: [quarry_name]"
-	linked_alert.desc = "Призрак [informant] указал на [quarry_name]: [lead_text]. Обновляется раз в [HERETIC_SPIRIT_LEAD_INTERVAL / (1 SECONDS)] секунды, только на вашем уровне."
+	linked_alert.name = "[lead_title]: [quarry_name]"
+	linked_alert.desc = "[lead_source]: [lead_text]. Обновляется раз в [HERETIC_SPIRIT_LEAD_INTERVAL / (1 SECONDS)] секунды, только на вашем уровне."
 	linked_alert.icon_state = state
 	linked_alert.setDir(direction)
 
-/atom/movable/screen/alert/status_effect/heretic_spirit_lead
-	name = "Указание призрака"
-	desc = "Призрак под вашим оболом указал на живого человека."
+/atom/movable/screen/alert/status_effect/heretic_lead
+	name = "След"
+	desc = "Вы чуете, в какой стороне живой человек и далеко ли он."
 	icon = 'modular_bluemoon/icons/obj/heretic_spirit_effects.dmi'
 	icon_state = "spirit_lead_null"
 
@@ -1796,7 +1812,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 
 /obj/item/heretic_path_relic/spirit
 	name = "ferryman's lantern"
-	desc = "Фонарь перевозчика. Подтягивает ваши отделённые души из трёх клеток на одну клетку ближе, а ближайшие собирает. Полученный при сборе обол лечит 12 ушибов и ожогов суммарно. Не перемещает тела и не действует через стены. Перезарядка 20 секунд."
+	desc = "Фонарь перевозчика. Подтягивает ваши отделённые души из трёх клеток на одну клетку ближе, а ближайшие собирает. Полученный при сборе обол лечит 12 ушибов и ожогов суммарно. С Фонарём - из пяти клеток и на 20, а в «Разоружить» фонарь ставит на пол Маяк: 20 секунд он тянет ваши души к себе, прочь от тел. Не перемещает тела и не действует через стены. Перезарядка 20 секунд."
 	icon = 'modular_bluemoon/icons/obj/heretic_spirit.dmi'
 	icon_state = "spirit_lantern"
 	item_state = "spirit_lantern"
@@ -1804,6 +1820,8 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	righthand_file = 'modular_bluemoon/icons/obj/heretic_relics_spirit_righthand.dmi'
 
 /obj/item/heretic_path_relic/spirit/attack_self(mob/living/user)
+	if(user?.a_intent == INTENT_DISARM && heretic_subpath_of(user) == HERETIC_SUBPATH_SPIRIT_LANTERN)
+		return place_beacon(user)
 	return beckon(user)
 
 /obj/item/heretic_path_relic/spirit/proc/beckon(mob/living/user)
@@ -1817,7 +1835,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/collected = FALSE
 	var/healing = 0
 	for(var/datum/status_effect/heretic_spirit/separated/soul as anything in spirit.souls.Copy())
-		if(!soul.validate_link() || !spirit.line_clear(user, soul.anchor, 3))
+		if(!soul.validate_link() || !spirit.line_clear(user, soul.anchor, spirit.lantern_reach()))
 			continue
 		acted = TRUE
 		if(!user.Adjacent(soul.anchor))
@@ -1829,7 +1847,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		if(user.Adjacent(soul.anchor))
 			collected = TRUE
 			if(spirit.collect(user, soul))
-				healing = HERETIC_SPIRIT_LANTERN_HEAL
+				healing = spirit.lantern_heal()
 	if(!acted)
 		return FALSE
 	heretic_heal_pool(user, healing)
@@ -2177,6 +2195,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"Фонарь в руке подтягивает ваши души в 3 клетках на клетку ближе и собирает соседние.",
 		"Обол за сбор фонарём лечит 12 ушибов и ожогов; тела и души за стеной фонарь не тянет.",
 		"Перезарядка фонаря 20 секунд, фонарь может быть только один.",
+		"Здесь же развилка «Снасть перевозчика»: Фонарь, Весло или Монета, выбор один до сброса пути.",
 		"Кошель утонувших: вместимость 6 оболов, предел истощения новых связей 30.",
 		"Связь разумного врага, истощившая предел до дна, роняет в Кошель обол, один раз на душу.",
 	)
@@ -2418,7 +2437,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 /obj/effect/proc_holder/spell/pointed/heretic_spirit/step
 	name = "Переправа"
 	active_msg = "Выберите место по открытой линии: до трёх клеток, к своей душе — до пяти. Стены и окна не пропускают. На разоружении душа сохраняется для Жатвы; в остальных намерениях собирается."
-	desc = "За обол переместитесь по открытой линии до трёх клеток и восстановите 15 выносливости; к своей душе - до пяти, и душа собирается по прибытии. На занятое место вы встаёте рядом. Лежащего или обездвиженного, которого вы тащите, Переправа берёт с собой. В «Разоружить» душа остаётся для Жатвы."
+	desc = "За обол переместитесь по открытой линии до трёх клеток и восстановите 15 выносливости; к своей душе - до пяти, и душа собирается по прибытии. На занятое место вы встаёте рядом. Лежащего или обездвиженного, которого вы тащите, Переправа берёт с собой. В «Разоружить» душа остаётся для Жатвы. С Веслом у Переправы 2 заряда, с пленником она идёт на 4 клетки, и секунду после неё пули проходят сквозь вас."
 	summary = "За обол переход на 3 клетки, к своей душе на 5; тащимую лежащую жертву берёт с собой."
 	action_icon_state = "spirit_step"
 	charge_max = 12 SECONDS
@@ -2438,6 +2457,10 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/datum/eldritch_knowledge/base_spirit/spirit = heretic?.get_knowledge(/datum/eldritch_knowledge/base_spirit)
 	if(!length(targets) || !spirit?.cross(user, targets[1], preserve_soul = user.a_intent == INTENT_DISARM))
 		heretic_revert_cast(user, spirit?.crossing_failure)
+		return
+	if(spirit.use_oar_spare())
+		revert_cast(user)
+		to_chat(user, span_notice("Весло ещё в руке: вторая Переправа готова, а этот заряд вернётся через [HERETIC_SPIRIT_OAR_CHARGE / (1 SECONDS)] секунд."))
 
 /// Притянуть душу: дальнюю тянет к себе; со знанием «Удержать душу» зовётся «Притянуть или взять душу» и соседнюю берёт в руку.
 /obj/effect/proc_holder/spell/pointed/heretic_spirit/hold
@@ -3510,6 +3533,162 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	count = 12
 	spawning = 1
 	grow = -0.01
+
+/datum/eldritch_knowledge/base_spirit/proc/obol_limit()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) ? HERETIC_SPIRIT_COIN_OBOL_LIMIT : HERETIC_SPIRIT_OBOL_LIMIT
+
+/datum/eldritch_knowledge/base_spirit/proc/point_cooldown()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) ? HERETIC_SPIRIT_COIN_POINT_COOLDOWN : HERETIC_SPIRIT_POINT_COOLDOWN
+
+/datum/eldritch_knowledge/base_spirit/proc/death_mark_time()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) ? HERETIC_SPIRIT_COIN_DEATH_MARK_TIME : HERETIC_SPIRIT_DEATH_MARK_TIME
+
+/datum/eldritch_knowledge/base_spirit/proc/lantern_reach()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_LANTERN) ? HERETIC_SPIRIT_LANTERN_SUB_REACH : HERETIC_SPIRIT_LANTERN_REACH
+
+/datum/eldritch_knowledge/base_spirit/proc/lantern_heal()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_LANTERN) ? HERETIC_SPIRIT_LANTERN_SUB_HEAL : HERETIC_SPIRIT_LANTERN_HEAL
+
+/datum/eldritch_knowledge/base_spirit/proc/passenger_step_range()
+	return subpath_is(HERETIC_SUBPATH_SPIRIT_OAR) ? HERETIC_SPIRIT_OAR_STEP_RANGE : HERETIC_SPIRIT_STEP_RANGE
+
+/// Весло: второй заряд Переправы; TRUE - потрачен он, и кнопка сразу готова снова.
+/datum/eldritch_knowledge/base_spirit/proc/use_oar_spare()
+	if(!subpath_is(HERETIC_SUBPATH_SPIRIT_OAR) || world.time < oar_spare_at)
+		return FALSE
+	oar_spare_at = world.time + HERETIC_SPIRIT_OAR_CHARGE
+	return TRUE
+
+/// Монета: тот, кто последним ранил умершего, пока его разум в живом теле.
+/datum/eldritch_knowledge/base_spirit/proc/killer_ref(mob/living/died)
+	if(!subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) || !died?.lastattackerckey)
+		return null
+	var/mob/living/killer = get_mob_by_ckey(died.lastattackerckey)
+	if(!isliving(killer) || killer == died || !killer.mind)
+		return null
+	return WEAKREF(killer.mind)
+
+/datum/eldritch_knowledge/base_spirit/proc/coin_lead(mob/living/user, datum/weakref/killer_mind_ref)
+	if(!subpath_is(HERETIC_SUBPATH_SPIRIT_COIN))
+		return FALSE
+	var/datum/mind/killer_mind = killer_mind_ref?.resolve()
+	var/mob/living/killer = killer_mind?.current
+	var/turf/here = get_turf(user)
+	var/turf/there = get_turf(killer)
+	if(!isliving(killer) || killer.stat == DEAD || killer == user || !here || !there || here.z != there.z)
+		return FALSE
+	if(heretic_magic_ward(user, killer, chargecost = 0, notify = FALSE))
+		to_chat(user, span_eldritch("Монета холодеет и молчит: того, кто бил последним, укрывает защита от магии."))
+		return FALSE
+	user.apply_status_effect(/datum/status_effect/heretic_lead, killer, HERETIC_SPIRIT_COIN_LEAD_TIME, "След убийцы", "Холодный след ведёт к [killer.name]")
+	to_chat(user, span_eldritch("Монета тянет к тому, кто бил последним: [killer.name]. [DisplayTimeText(HERETIC_SPIRIT_COIN_LEAD_TIME)] вы чуете, в какой он стороне."))
+	log_game("[key_name(user)] берёт след Монеты к [key_name(killer)].")
+	return TRUE
+
+/datum/heretic_subpath/spirit/lantern/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_spirit/spirit = heretic.get_knowledge(/datum/eldritch_knowledge/base_spirit)
+	if(spirit)
+		QDEL_NULL(spirit.beacon)
+
+/datum/heretic_subpath/spirit/coin/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_spirit/spirit = heretic.get_knowledge(/datum/eldritch_knowledge/base_spirit)
+	if(!spirit)
+		return
+	while(length(spirit.obols) > spirit.obol_limit())
+		spirit.remove_obol(spirit.obols[1])
+	spirit.notify_resource_changed()
+
+/obj/item/heretic_path_relic/spirit/proc/place_beacon(mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_spirit/spirit = heretic?.get_knowledge(/datum/eldritch_knowledge/base_spirit)
+	if(!authorized(user) || !spirit?.can_use(user) || !spirit.subpath_is(HERETIC_SUBPATH_SPIRIT_LANTERN) || !isturf(user.loc))
+		return FALSE
+	if(!COOLDOWN_FINISHED(src, relic_cooldown))
+		to_chat(user, span_warning("Фонарь ещё не разгорелся: [heretic_capture_seconds_left(relic_cooldown)] с."))
+		return FALSE
+	QDEL_NULL(spirit.beacon)
+	spirit.beacon = new(get_turf(user), spirit)
+	COOLDOWN_START(src, relic_cooldown, 20 SECONDS)
+	playsound(user, 'modular_bluemoon/sound/heretic/spirit_collect.ogg', 45, TRUE)
+	user.visible_message(span_warning("[user] ставит на пол бледный огонь, и тот разгорается сам по себе."), span_eldritch("Маяк горит [HERETIC_SPIRIT_BEACON_TIME / (1 SECONDS)] секунд и тянет ваши души в [HERETIC_SPIRIT_RANGE] клетках к себе, прочь от их тел."))
+	log_game("[key_name(user)] ставит Маяк перевозчика в [AREACOORD(user)].")
+	return TRUE
+
+/obj/structure/heretic_spirit_beacon
+	name = "pale beacon"
+	desc = "Тусклый огонь горит прямо на полу без фитиля и масла, а его холодный свет будто что-то к себе тянет. Его можно разбить, а нулевой жезл гасит его сразу."
+	icon = 'modular_bluemoon/icons/obj/heretic_spirit.dmi'
+	icon_state = "spirit_lantern"
+	anchored = TRUE
+	density = FALSE
+	max_integrity = HERETIC_SPIRIT_BEACON_INTEGRITY
+	var/datum/weakref/spirit_ref
+
+/obj/structure/heretic_spirit_beacon/Initialize(mapload, datum/eldritch_knowledge/base_spirit/spirit)
+	. = ..()
+	if(QDELETED(spirit))
+		return INITIALIZE_HINT_QDEL
+	spirit_ref = WEAKREF(spirit)
+	set_light(2, 0.8, HERETIC_SPIRIT_SILVER_INK)
+	addtimer(CALLBACK(src, PROC_REF(pull_souls)), HERETIC_SPIRIT_BEACON_PULL, TIMER_LOOP | TIMER_DELETE_ME)
+	QDEL_IN(src, HERETIC_SPIRIT_BEACON_TIME)
+
+/// Каждая своя душа в 5 клетках делает шаг к Маяку, если связь с телом при этом не рвётся.
+/obj/structure/heretic_spirit_beacon/proc/pull_souls()
+	var/datum/eldritch_knowledge/base_spirit/spirit = spirit_ref?.resolve()
+	if(!spirit?.can_use(spirit.spirit_body, TRUE))
+		return 0
+	. = 0
+	for(var/datum/status_effect/heretic_spirit/separated/soul as anything in spirit.souls.Copy())
+		var/obj/structure/heretic_spirit_soul/anchor = soul.anchor
+		if(soul.shifting || !soul.validate_link() || anchor.z != z || get_dist(anchor, src) <= 1 || !spirit.line_clear(src, anchor))
+			continue
+		var/turf/origin = get_turf(anchor)
+		var/turf/destination = get_step(origin, get_dir(origin, src))
+		if(!spirit.line_clear(origin, destination, 1) || !spirit.line_clear(destination, soul.owner))
+			continue
+		soul.shifted = TRUE
+		anchor.forceMove(destination)
+		heretic_spirit_afterimage(anchor, origin, destination)
+		.++
+
+/obj/structure/heretic_spirit_beacon/attackby(obj/item/weapon, mob/living/user, params, attackchain_flags = NONE, damage_multiplier = 1)
+	if(istype(weapon, /obj/item/nullrod))
+		visible_message(span_warning("[user] касается бледного огня нулевым жезлом, и тот гаснет."))
+		qdel(src)
+		return STOP_ATTACK_PROC_CHAIN
+	return ..()
+
+/obj/structure/heretic_spirit_beacon/Destroy()
+	var/datum/eldritch_knowledge/base_spirit/spirit = spirit_ref?.resolve()
+	if(spirit?.beacon == src)
+		spirit.beacon = null
+	spirit_ref = null
+	return ..()
+
+/// Весло: секунду после Переправы пули проходят насквозь, удары - нет.
+/datum/status_effect/heretic_spirit_shoal
+	id = "heretic_spirit_shoal"
+	duration = HERETIC_SPIRIT_SHOAL_TIME
+	tick_interval = -1
+	status_type = STATUS_EFFECT_REPLACE
+	alert_type = null
+
+/datum/status_effect/heretic_spirit_shoal/on_apply()
+	RegisterSignal(owner, COMSIG_LIVING_RUN_BLOCK, PROC_REF(pass_bullet))
+	return ..()
+
+/datum/status_effect/heretic_spirit_shoal/on_remove()
+	UnregisterSignal(owner, COMSIG_LIVING_RUN_BLOCK)
+	return ..()
+
+/datum/status_effect/heretic_spirit_shoal/proc/pass_bullet(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/attacker, def_zone, list/return_list)
+	SIGNAL_HANDLER
+	if(return_list?[HERETIC_BLOCK_ABSORBED] || !(attack_type & ATTACK_TYPE_PROJECTILE))
+		return BLOCK_NONE
+	return_list[BLOCK_RETURN_REDIRECT_METHOD] = REDIRECT_METHOD_PASSTHROUGH
+	return_list[HERETIC_BLOCK_ABSORBED] = TRUE
+	return BLOCK_SUCCESS | BLOCK_SHOULD_REDIRECT | BLOCK_TARGET_DODGED
 
 #undef HERETIC_SPIRIT_RANGE
 #undef HERETIC_SPIRIT_SOUL_LIMIT
