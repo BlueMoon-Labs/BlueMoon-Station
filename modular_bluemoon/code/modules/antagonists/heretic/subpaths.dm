@@ -116,7 +116,7 @@ GLOBAL_LIST_INIT(heretic_subpaths, init_heretic_subpaths())
 		return "У вашего пути нет такой развилки."
 	var/datum/heretic_subpath/chosen = subpath_datum()
 	if(chosen)
-		return "[path.subpath_title]: уже выбрано «[chosen.name]», сменить можно только сбросом пути."
+		return "Развилка «[path.subpath_title]»: уже выбрано «[chosen.name]», выбор держится до конца раунда."
 	if(!get_knowledge(path.subpath_knowledge))
 		var/datum/eldritch_knowledge/stage = path.subpath_knowledge
 		return "[path.subpath_title] открывается со ступенью «[initial(stage.name)]»."
@@ -137,8 +137,8 @@ GLOBAL_LIST_INIT(heretic_subpaths, init_heretic_subpaths())
 		ids[option.choice_text] = option.id
 	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
 	var/datum/heretic_subpath/picked = choice ? heretic_subpath_datum(ids[choice]) : null
-	if(!picked || tgui_alert(user, "«[picked.name]» выбирается один раз: сменить выбор можно только сбросом пути. Выбрать?", path.subpath_title, list("Выбрать", "Подумать")) != "Выбрать")
-		return "[path.subpath_title] не выбрано: кнопка «[path.subpath_button]» подождёт."
+	if(!picked || tgui_alert(user, "«[picked.name]» выбирается один раз и до конца раунда. Выбрать?", path.subpath_title, list("Выбрать", "Подумать")) != "Выбрать")
+		return "Развилка «[path.subpath_title]» не выбрана: кнопка «[path.subpath_button]» подождёт."
 	return choose_subpath(user, picked.id)
 
 /// Один выбор на раунд; null - выбрано, иначе причина отказа.
@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT(heretic_subpaths, init_heretic_subpaths())
 	refresh_subpath_power()
 	chosen.on_chosen(src, user)
 	if(chosen.choose_sound)
-		playsound(user, chosen.choose_sound, 50, TRUE, SILENCED_SOUND_EXTRARANGE)
+		user.playsound_local(get_turf(user), chosen.choose_sound, 50, TRUE)
 	user.visible_message(span_notice("[user] на миг замирает, будто к чему-то прислушивается."), span_eldritch(chosen.chosen_text), vision_distance = COMBAT_MESSAGE_RANGE)
 	log_game("[key_name(user)] выбирает «[chosen.name]» ([chosen.id]) на развилке пути [path.id] в [AREACOORD(user)].")
 	var/datum/eldritch_knowledge/base_knowledge = get_knowledge(path.knowledge[1])
@@ -194,7 +194,7 @@ GLOBAL_LIST_INIT(heretic_subpaths, init_heretic_subpaths())
 		return "[path.subpath_title]: [chosen.name]."
 	if(!get_knowledge(path.subpath_knowledge))
 		return ""
-	return "[path.subpath_title] ещё не выбрано: кнопка «[path.subpath_button]»."
+	return "Развилка «[path.subpath_title]» ещё не выбрана: кнопка «[path.subpath_button]»."
 
 /datum/eldritch_knowledge/proc/subpath_is(id)
 	var/datum/antagonist/heretic/heretic = combat_resource_owner?.resolve()
@@ -220,8 +220,8 @@ GLOBAL_LIST_INIT(heretic_subpaths, init_heretic_subpaths())
 		for(var/datum/heretic_subpath/option as anything in path.subpath_options())
 			names += option.name
 			texts += option.choice_text + "."
-		desc = "[path.subpath_title]: выбор один на раунд, сменить его можно только сбросом пути. [jointext(texts, " ")]"
-		summary = "Один раз и до сброса пути: [english_list(names, and_text = " или ")]."
+		desc = "[path.subpath_title]: выбор один раз и до конца раунда. [jointext(texts, " ")]"
+		summary = "Один раз и до конца раунда: [english_list(names, and_text = " или ")]."
 	return ..()
 
 /obj/effect/proc_holder/spell/self/heretic_subpath_choice/can_cast(mob/user, skipcharge, silent)

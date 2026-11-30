@@ -4,6 +4,7 @@
 	choice_text = "Проба: вариант для теста"
 	choice_state = "ash_sub_choose"
 	chosen_text = "Вы выбираете пробу."
+	choose_sound = 'modular_bluemoon/sound/heretic/ash_rekindle.ogg'
 	codex_text = "Проба."
 	var/chosen_calls = 0
 	var/lost_calls = 0
@@ -81,16 +82,18 @@
 	heretic.collect_combat_spells(spells)
 	TEST_ASSERT(power in spells, "Кнопка выбора среди способностей кодекса.")
 	TEST_ASSERT(heretic.ability_hotkey_types.Find(power.type), "Кнопка выбора на горячей клавише.")
-	TEST_ASSERT(findtext(heretic.subpath_state(), "ещё не выбрано"), "Кодекс напоминает о выборе.")
+	TEST_ASSERT(findtext(heretic.subpath_state(), "ещё не выбрана"), "Кодекс напоминает о выборе.")
 	TEST_ASSERT(findtext(heretic.choose_subpath(user, HERETIC_SUBPATH_RUST_GARDEN), "нет"), "Вариант чужого пути не выбрать.")
+	var/mob/living/heretic_sound_listener/ear = allocate_sound_listener(get_step(user, EAST))
 	TEST_ASSERT_NULL(heretic.choose_subpath(user, probe.id), "Вариант своего пути выбирается.")
+	TEST_ASSERT(!("[probe.choose_sound]" in ear.heard), "Звук выбора развилки слышит только сам еретик.")
 	TEST_ASSERT(heretic.subpath_is(probe.id) && !heretic.subpath_is(HERETIC_SUBPATH_ASH_PYRE), "subpath_is узнаёт выбранный вариант.")
 	TEST_ASSERT_EQUAL(heretic_subpath_of(user), probe.id, "heretic_subpath_of читает выбор по телу.")
 	var/datum/eldritch_knowledge/base = heretic.get_knowledge(path.knowledge[1])
 	TEST_ASSERT(base.subpath_is(probe.id), "Знание пути видит выбор владельца.")
 	TEST_ASSERT_EQUAL(probe.chosen_calls, 1, "Выбор вызывает on_chosen один раз.")
 	TEST_ASSERT(QDELETED(power) && !(power in user.mind.spell_list), "Кнопка уходит после выбора.")
-	TEST_ASSERT(findtext(heretic.choose_subpath(user, HERETIC_SUBPATH_ASH_PYRE), "сбросом пути"), "Второй выбор отклонён.")
+	TEST_ASSERT(findtext(heretic.choose_subpath(user, HERETIC_SUBPATH_ASH_PYRE), "до конца раунда"), "Второй выбор отклонён.")
 	TEST_ASSERT(heretic.subpath_is(probe.id), "Выбор не сменился.")
 	TEST_ASSERT_EQUAL(heretic.subpath_state(), "[path.subpath_title]: [probe.name].", "Кодекс называет выбранный вариант.")
 	TEST_ASSERT(findtext(heretic.antag_panel(), probe.name), "Панель антага показывает вариант.")

@@ -578,7 +578,7 @@ const PathFork = ({ path }: { path: HereticPath }) => {
   return (
     <section className="HereticBook__section" aria-label={`Развилка: ${fork.title}`}>
       <h3>Развилка: {fork.title}</h3>
-      <p className="HereticBook__note">Открывается на ступени {numeral(fork.stage)}, «{fork.stage_name}». Кнопка «{fork.button}» даёт один из трёх вариантов; сменить его можно только сбросом пути.</p>
+      <p className="HereticBook__note">Открывается на ступени {numeral(fork.stage)}, «{fork.stage_name}». Кнопка «{fork.button}» даёт один из трёх вариантов, выбор держится до конца раунда.</p>
       {own && !!data.subpath_state && <p className="HereticBook__lead">{plainText(data.subpath_state)}</p>}
       <ul className="HereticBook__facts">
         {fork.options.map((option) => (
