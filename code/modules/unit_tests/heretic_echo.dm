@@ -2193,3 +2193,109 @@
 	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_voice)
 	reason = echo.lullaby_block_reason(user, prey)
 	TEST_ASSERT(findtext(reason, "Чужим голосом"), "С Чужим голосом отказ называет зов по имени через него: [reason]")
+
+/datum/unit_test/proc/echo_subpath_heretic(id)
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_ECHO)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_voice)
+	TEST_ASSERT_NULL(heretic.choose_subpath(heretic.owner.current, id), "Партия [id] выбирается на Чужом голосе.")
+	return heretic
+
+/// Хор: шесть прослушек, Прислушаться раз в 10 секунд, поющие прослушки рядом ослабляют пули на 15% каждая, до 30%.
+/datum/unit_test/heretic_echo_subpath_choir/Run()
+	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_CHOIR)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	TEST_ASSERT_EQUAL(echo.tap_limit(), HERETIC_ECHO_CHOIR_TAP_LIMIT, "У Хора шесть прослушек.")
+	echo.listen_spell.cast(list(), user)
+	TEST_ASSERT_EQUAL(echo.listen_spell.charge_max, HERETIC_ECHO_CHOIR_LISTEN_COOLDOWN, "Прислушаться у Хора раз в 10 секунд.")
+	var/turf/origin = get_turf(user)
+	var/list/obj/item/radio/intercom/choir = list()
+	for(var/offset in 1 to 3)
+		var/obj/item/radio/intercom/intercom = allocate(/obj/item/radio/intercom, locate(origin.x + offset, origin.y + 2, origin.z))
+		intercom.on = TRUE
+		intercom.listening = TRUE
+		TEST_ASSERT(echo.tap(intercom, user), "Прослушка [offset] ставится.")
+		choir += intercom
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y, origin.z))
+	user.bullet_act(echo_test_bullet(crew, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT(abs(user.getBruteLoss() - 7) < 0.01, "У трёх поющих прослушек пуля слабее не больше чем на 30%: [user.getBruteLoss()].")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	var/obj/item/radio/intercom/muted = choir[1]
+	var/obj/item/radio/intercom/unpowered = choir[2]
+	var/obj/item/radio/intercom/last = choir[3]
+	muted.listening = FALSE
+	unpowered.on = FALSE
+	user.bullet_act(echo_test_bullet(crew, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT(abs(user.getBruteLoss() - 8.5) < 0.01, "Заглушённый и обесточенный интерком не поёт: одна прослушка - 15%, [user.getBruteLoss()].")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	last.listening = FALSE
+	user.bullet_act(echo_test_bullet(crew, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), 10, "Без поющих прослушек пуля в полную силу.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT_EQUAL(echo.tap_limit(), HERETIC_ECHO_TAP_LIMIT, "Без Хора четыре прослушки.")
+
+/// Колокол: метка звенит отложенно - через 2 секунды бьёт оставшуюся рядом цель и сбивает ей стрельбу, ушедшую на 3 клетки не трогает; Последний удар раз в 9 секунд.
+/datum/unit_test/heretic_echo_subpath_bell/Run()
+	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_BELL)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/echo_mark)
+	var/obj/effect/proc_holder/spell/self/heretic_echo/release/release = locate() in user.mind.spell_list
+	TEST_ASSERT_NOTNULL(release, "Последний удар выдан.")
+	echo.combat_resource = 0
+	release.cast(list(), user)
+	TEST_ASSERT_EQUAL(release.charge_max, HERETIC_ECHO_BELL_RELEASE_COOLDOWN, "Последний удар у Колокола раз в 9 секунд.")
+	var/turf/origin = get_turf(user)
+	var/mob/living/carbon/human/stayer = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y, origin.z))
+	var/mob/living/carbon/human/runner = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y + 2, origin.z))
+	for(var/mob/living/carbon/human/victim as anything in list(stayer, runner))
+		var/datum/status_effect/eldritch/echo/mark = victim.apply_status_effect(/datum/status_effect/eldritch/echo, echo)
+		TEST_ASSERT_NOTNULL(mark, "Метка Эха легла.")
+		mark.on_effect()
+	TEST_ASSERT_EQUAL(length(echo.attacks), 0, "Колокол не ставит креста.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_echo/warning/bell) in get_turf(stayer), "Место звона отмечено кольцом.")
+	TEST_ASSERT_EQUAL(stayer.getBruteLoss(), 0, "Звон отложен.")
+	var/turf/runner_place = get_turf(runner)
+	runner.forceMove(locate(origin.x + 5, origin.y + 2, origin.z))
+	TEST_ASSERT(echo.bell_strike(WEAKREF(stayer), get_turf(stayer), echo.echo_generation), "Звон бьёт оставшуюся цель.")
+	TEST_ASSERT_EQUAL(stayer.getBruteLoss(), HERETIC_ECHO_BELL_DAMAGE, "Звон - 26 ушибов.")
+	TEST_ASSERT(stayer.getStaminaLoss() >= HERETIC_ECHO_BELL_STAMINA, "Звон - 26 выносливости.")
+	TEST_ASSERT_NOTNULL(stayer.has_status_effect(/datum/status_effect/heretic_echo_dissonance), "Звон сбивает стрельбу диссонансом.")
+	TEST_ASSERT(!echo.bell_strike(WEAKREF(runner), runner_place, echo.echo_generation), "Ушедшую на 3 клетки цель звон не достаёт.")
+	TEST_ASSERT_EQUAL(runner.getBruteLoss(), 0, "Ушедшая цель цела.")
+
+/// Колыбель: Колыбельная за 1 резонанс раз в 30 секунд; звенящей цели охоты у прослушки поёт через интерком без линии, постороннему нет; снятая прослушка будит.
+/datum/unit_test/heretic_echo_subpath_cradle/Run()
+	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_CRADLE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/echo_lullaby)
+	var/datum/eldritch_knowledge/spell/echo_lullaby/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_lullaby)
+	var/obj/effect/proc_holder/spell/pointed/heretic_echo/lullaby/spell = knowledge.granted_spell
+	spell.cast(list(), user)
+	TEST_ASSERT_EQUAL(spell.charge_max, HERETIC_ECHO_CRADLE_LULLABY_COOLDOWN, "Колыбельная у Колыбели раз в 30 секунд.")
+	var/turf/origin = run_loc_floor_bottom_left
+	user.forceMove(locate(origin.x - 1, origin.y - 1, origin.z))
+	var/obj/item/radio/intercom/intercom = allocate(/obj/item/radio/intercom, locate(origin.x + 5, origin.y + 3, origin.z))
+	intercom.on = TRUE
+	intercom.listening = TRUE
+	TEST_ASSERT(echo.tap(intercom, user), "Прослушка стоит.")
+	var/mob/living/carbon/human/prey = blood_minded_victim(locate(origin.x + 5, origin.y + 5, origin.z))
+	var/mob/living/carbon/human/stranger = blood_minded_victim(locate(origin.x + 5, origin.y + 4, origin.z))
+	heretic.hunt_target = prey.mind
+	echo.set_ringing(prey)
+	echo.set_ringing(stranger)
+	echo.combat_resource = 2
+	TEST_ASSERT(!echo.lullaby(user, stranger), "Постороннему через интерком не поют.")
+	TEST_ASSERT(findtext(echo.echo_failure, "пяти клеток"), "Отказ называет дистанцию: [echo.echo_failure]")
+	TEST_ASSERT_EQUAL(echo.cradle_prey(user), prey, "Кнопка найдёт цель охоты у прослушки.")
+	TEST_ASSERT(echo.lullaby(user, prey), "Цель охоты у прослушки засыпает без линии.")
+	TEST_ASSERT_EQUAL(echo.combat_resource, 1, "Колыбельная стоит 1 резонанс.")
+	var/datum/status_effect/heretic_echo_lullaby/lullaby = prey.has_status_effect(/datum/status_effect/heretic_echo_lullaby)
+	TEST_ASSERT_EQUAL(lullaby?.cradle, intercom, "Напев звучит из прослушки.")
+	lullaby.tick()
+	TEST_ASSERT(!QDELETED(lullaby), "Пока прослушка поёт, дремота идёт.")
+	echo.untap(intercom)
+	lullaby.tick()
+	TEST_ASSERT(QDELETED(lullaby), "Снятая прослушка будит цель.")
+	TEST_ASSERT(!prey.IsSleeping(), "Разбуженная цель не спит.")

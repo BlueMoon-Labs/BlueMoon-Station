@@ -103,7 +103,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	capture_summary = "Звон дают Хватка и имя цели из прослушки; Колыбельная за 3 с усыпляет на 10 с, спящую уводите в изнанку."
 	escape_summary = "Эфир ведёт от интеркома к интеркому, на другую палубу за 2 резонанса; Тишина выскальзывает из хватки."
 	strength_points = list(
-		"До 4 интеркомов передают вам речь, а Прислушаться показывает живых у них и цель охоты рядом.",
+		"До 4 интеркомов (у Хора 6) передают вам речь, а Прислушаться показывает живых у них и цель охоты рядом.",
 		"Хватка глушит рацию цели звоном; цель охоты звенит и от своего имени, сказанного чужим голосом из прослушки.",
 		"Колыбельная усыпляет на 10 секунд, а 3 секунды напева цель идёт на 40% медленнее.",
 		"Засыпающую будит только чужой удар от 10 урона; её удары по себе и урон выносливости не в счёт.",
@@ -112,7 +112,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	)
 	weakness_points = list(
 		"Прослушанный динамик глухо повторяет последние слова: отвёртка или нулевой жезл снимают прослушку.",
-		"Колыбельную слышно рядом; её срывают сильный удар, «растолкать» за 2 секунды и уход дальше 5 клеток.",
+		"Колыбельную слышно рядом; её срывают сильный удар, «растолкать» за 2 секунды и уход дальше 5 клеток от певца.",
 		"Из крепкой хватки эфир не уводит, а Тишина стоит 2 резонанса; наручники и щит разума держат всё.",
 		"Тишина длится 4 секунды, её начало и конец видны кольцом звона; рвётся от атаки, заклинания и урона.",
 		"Сильный повтор бьёт по отмеченным клеткам: из них можно уйти, преграды гасят волну.",
@@ -194,6 +194,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		on_body_lose(echo_body)
 	echo_body = user
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_body_deleted))
+	RegisterSignal(user, COMSIG_LIVING_RUN_BLOCK, PROC_REF(on_body_block))
 	grant_combat_power(user)
 	if(QDELETED(listen_spell))
 		listen_spell = new
@@ -203,7 +204,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 
 /datum/eldritch_knowledge/base_echo/on_body_lose(mob/living/user)
 	if(echo_body)
-		UnregisterSignal(echo_body, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(echo_body, list(COMSIG_PARENT_QDELETING, COMSIG_LIVING_RUN_BLOCK))
 	echo_body = null
 	ascension_active = FALSE
 	stop_choir()
@@ -269,12 +270,89 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(echo_body)
 	var/has_lyre = !!heretic?.get_knowledge(/datum/eldritch_knowledge/echo_fork)
 	. = has_lyre ? "Рисунок повторов: [diagonal_echo ? "диагонали" : "крест"]. Резонаторов: [length(resonators)] из [HERETIC_ECHO_RESONATOR_LIMIT]. " : ""
-	. += "Прослушек: [length(taps)] из [HERETIC_ECHO_TAP_LIMIT]."
+	. += "Прослушек: [length(taps)] из [tap_limit()]."
 	var/obj/structure/heretic_echo_resonator/conductor = conductor_ref?.resolve()
 	if(conductor)
 		. += " Лира направляет поздние отзвуки через выбранный резонатор. Связь требует открытой линии в семи клетках."
 	else if(has_lyre && (heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_crescendo) || heretic.get_knowledge(/datum/eldritch_knowledge/final_eldritch/echo_final)))
 		. += " Выберите свой резонатор щелчком лиры: он повторит Крещендо и Последнюю службу."
+
+/datum/eldritch_knowledge/base_echo/proc/tap_limit()
+	return subpath_is(HERETIC_SUBPATH_ECHO_CHOIR) ? HERETIC_ECHO_CHOIR_TAP_LIMIT : HERETIC_ECHO_TAP_LIMIT
+
+/datum/eldritch_knowledge/base_echo/proc/listen_cooldown()
+	return subpath_is(HERETIC_SUBPATH_ECHO_CHOIR) ? HERETIC_ECHO_CHOIR_LISTEN_COOLDOWN : HERETIC_ECHO_LISTEN_COOLDOWN
+
+/datum/eldritch_knowledge/base_echo/proc/release_cooldown()
+	var/obj/effect/proc_holder/spell/self/heretic_echo/release/spell_type = /obj/effect/proc_holder/spell/self/heretic_echo/release
+	return subpath_is(HERETIC_SUBPATH_ECHO_BELL) ? HERETIC_ECHO_BELL_RELEASE_COOLDOWN : initial(spell_type.charge_max)
+
+/datum/eldritch_knowledge/base_echo/proc/lullaby_cost()
+	return subpath_is(HERETIC_SUBPATH_ECHO_CRADLE) ? HERETIC_ECHO_CRADLE_LULLABY_COST : HERETIC_ECHO_LULLABY_COST
+
+/datum/eldritch_knowledge/base_echo/proc/lullaby_cooldown()
+	return subpath_is(HERETIC_SUBPATH_ECHO_CRADLE) ? HERETIC_ECHO_CRADLE_LULLABY_COOLDOWN : HERETIC_ECHO_LULLABY_COOLDOWN
+
+/// Хор: каждый поющий интерком-прослушка в открытой линии рядом ослабляет снаряды по еретику.
+/datum/eldritch_knowledge/base_echo/proc/choir_cover(mob/living/user)
+	. = 0
+	for(var/obj/item/radio/intercom/intercom as anything in taps)
+		if(heretic_echo_choir_sings(intercom) && line_clear(user, intercom, HERETIC_ECHO_LINK_RANGE))
+			. += HERETIC_ECHO_CHOIR_SHOT_CUT
+	return min(., HERETIC_ECHO_CHOIR_SHOT_CUT_MAX)
+
+/datum/eldritch_knowledge/base_echo/proc/on_body_block(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
+	SIGNAL_HANDLER
+	if(!real_attack || !return_list || return_list[HERETIC_BLOCK_ABSORBED] || damage <= 0 || !(attack_type & ATTACK_TYPE_PROJECTILE) || attacker == source || source.stat == DEAD)
+		return BLOCK_NONE
+	if(!subpath_is(HERETIC_SUBPATH_ECHO_CHOIR))
+		return BLOCK_NONE
+	var/cut = choir_cover(source)
+	if(!cut)
+		return BLOCK_NONE
+	var/final_damage = block_calculate_resultant_damage(damage, return_list) * (1 - cut / 100)
+	return_list[BLOCK_RETURN_SET_DAMAGE_TO] = final_damage
+	return_list[BLOCK_RETURN_MITIGATION_PERCENT] = max(0, 100 * (1 - final_damage / damage))
+	return BLOCK_SHOULD_CHANGE_DAMAGE
+
+/// Колокол: через HERETIC_ECHO_BELL_DELAY звон бьёт цель, если она не ушла от места метки за стену или дальше HERETIC_ECHO_BELL_REACH клеток.
+/datum/eldritch_knowledge/base_echo/proc/bell_toll(mob/living/victim)
+	var/turf/place = get_turf(victim)
+	new /obj/effect/temp_visual/heretic_echo/warning/bell(place)
+	addtimer(CALLBACK(src, PROC_REF(bell_strike), WEAKREF(victim), place, echo_generation), HERETIC_ECHO_BELL_DELAY)
+
+/datum/eldritch_knowledge/base_echo/proc/bell_strike(datum/weakref/victim_ref, turf/place, generation)
+	if(generation != echo_generation || !can_use(echo_body))
+		return FALSE
+	playsound(place, GLOB.heretic_echo_sounds["toll"], HERETIC_ECHO_TOLL_VOLUME, TRUE)
+	sound_rings(place)
+	var/mob/living/victim = victim_ref?.resolve()
+	if(QDELETED(victim) || victim.stat == DEAD || !isturf(victim.loc) || get_dist(victim, place) > HERETIC_ECHO_BELL_REACH || !line_clear(place, victim, HERETIC_ECHO_BELL_REACH) || !heretic_can_affect(echo_body, victim))
+		return FALSE
+	victim.adjustBruteLoss(HERETIC_ECHO_BELL_DAMAGE)
+	victim.adjustStaminaLoss(HERETIC_ECHO_BELL_STAMINA)
+	victim.apply_status_effect(/datum/status_effect/heretic_echo_dissonance, src)
+	log_combat(echo_body, victim, "бьёт отложенным звоном Колокола")
+	return TRUE
+
+/// Колыбель: поющая прослушка рядом со звенящей целью охоты, через которую можно петь Колыбельную.
+/datum/eldritch_knowledge/base_echo/proc/cradle_tap(mob/living/victim)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(echo_body)
+	if(!subpath_is(HERETIC_SUBPATH_ECHO_CRADLE) || !victim?.mind || heretic?.hunt_target != victim.mind || !rung_by_me(victim))
+		return null
+	var/turf/place = get_turf(victim)
+	for(var/obj/item/radio/intercom/intercom as anything in taps)
+		if(heretic_echo_choir_sings(intercom) && intercom.z == place?.z && get_dist(intercom, place) <= HERETIC_ECHO_CRADLE_TAP_RANGE)
+			return intercom
+	return null
+
+/// Цель охоты, которой Колыбель поёт издали: у прослушки и вне прямой линии от еретика.
+/datum/eldritch_knowledge/base_echo/proc/cradle_prey(mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/mob/living/prey = heretic?.hunt_target?.current
+	if(!istype(prey) || !cradle_tap(prey) || line_clear(user, prey, HERETIC_ECHO_LULLABY_RANGE))
+		return null
+	return prey
 
 /datum/eldritch_knowledge/base_echo/proc/harvest(mob/living/user)
 	if(!can_use(user) || !COOLDOWN_FINISHED(src, resource_harvest))
@@ -451,7 +529,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	grasp_failure_reason = heretic.deed_wait_reason(heretic.deed_key_for(intercom))
 	if(grasp_failure_reason)
 		return FALSE
-	while(length(taps) >= HERETIC_ECHO_TAP_LIMIT)
+	while(length(taps) >= tap_limit())
 		var/obj/item/radio/intercom/oldest = taps[1]
 		log_game("[key_name(user)] теряет прослушку Эха на [oldest] ([oldest.type]) в [AREACOORD(oldest)]: её вытеснила новая.")
 		untap(oldest)
@@ -459,7 +537,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	taps += intercom
 	RegisterSignal(intercom, COMSIG_MOVABLE_HEAR, PROC_REF(on_tap_hear))
 	RegisterSignal(intercom, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_tap_tool))
-	to_chat(user, span_eldritch("[intercom] теперь передаёт вам речь рядом с собой: [get_area_name(intercom, TRUE)]. Прослушек: [length(taps)] из [HERETIC_ECHO_TAP_LIMIT]."))
+	to_chat(user, span_eldritch("[intercom] теперь передаёт вам речь рядом с собой: [get_area_name(intercom, TRUE)]. Прослушек: [length(taps)] из [tap_limit()]."))
 	log_game("[key_name(user)] ставит прослушку Эха на [intercom] ([intercom.type]) в [AREACOORD(intercom)].")
 	heretic.advance_deed(heretic.deed_key_for(intercom), intercom)
 	notify_resource_changed()
@@ -653,7 +731,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	if(reason)
 		return reason
 	var/mob/living/victim = target
-	if(!isturf(victim.loc) || !line_clear(user, victim, HERETIC_ECHO_LULLABY_RANGE))
+	if(!isturf(victim.loc) || (!line_clear(user, victim, HERETIC_ECHO_LULLABY_RANGE) && !cradle_tap(victim)))
 		return "Цель должна стоять не дальше пяти клеток по открытой линии."
 	if(victim.has_status_effect(/datum/status_effect/heretic_echo_lullaby))
 		return "Цель уже засыпает."
@@ -661,21 +739,25 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		if(heretic.get_knowledge(/datum/eldritch_knowledge/spell/echo_voice))
 			return "Колыбельная берёт только цель с вашим Остаточным звоном: коснитесь её Хваткой, заденьте волной или назовите цель охоты по имени Чужим голосом из прослушки рядом с ней."
 		return "Колыбельная берёт только цель с вашим Остаточным звоном: коснитесь её Хваткой или заденьте волной."
-	if(combat_resource < HERETIC_ECHO_LULLABY_COST)
-		return "Нужно [HERETIC_ECHO_LULLABY_COST] резонанса."
+	if(combat_resource < lullaby_cost())
+		return "Нужно [lullaby_cost()] резонанса."
 	return null
 
 /datum/eldritch_knowledge/base_echo/proc/lullaby(mob/living/user, mob/living/victim)
 	echo_failure = lullaby_block_reason(user, victim)
-	if(echo_failure || !spend_combat_resource(HERETIC_ECHO_LULLABY_COST))
+	var/cost = lullaby_cost()
+	if(echo_failure || !spend_combat_resource(cost))
 		return FALSE
-	if(!victim.apply_status_effect(/datum/status_effect/heretic_echo_lullaby, src))
-		gain_combat_resource(HERETIC_ECHO_LULLABY_COST)
+	var/obj/item/radio/intercom/cradle = line_clear(user, victim, HERETIC_ECHO_LULLABY_RANGE) ? null : cradle_tap(victim)
+	if(!victim.apply_status_effect(/datum/status_effect/heretic_echo_lullaby, src, cradle))
+		gain_combat_resource(cost)
 		echo_failure = "Колыбельная не удержала цель."
 		return FALSE
 	playsound(victim, GLOB.heretic_echo_sounds["lullaby"], HERETIC_ECHO_LULLABY_VOLUME, FALSE)
-	heretic_vfx_stream(user, victim, /particles/heretic_ascension/echo/lullaby, HERETIC_ECHO_LULLABY_STREAM)
-	log_combat(user, victim, "убаюкивает Колыбельной Эха")
+	heretic_vfx_stream(cradle || user, victim, /particles/heretic_ascension/echo/lullaby, HERETIC_ECHO_LULLABY_STREAM)
+	if(cradle)
+		to_chat(user, span_eldritch("Колыбельная звучит из [cradle]: пока прослушка поёт, а [victim] в [HERETIC_ECHO_LULLABY_RANGE] клетках от неё, дремота не прервётся."))
+	log_combat(user, victim, "убаюкивает Колыбельной Эха[cradle ? " через интерком в [AREACOORD(cradle)]" : ""]")
 	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/voice_block_reason(mob/living/user, obj/item/radio/intercom/intercom)
@@ -1581,10 +1663,13 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	var/applied = FALSE
 	var/interrupted = FALSE
 	var/foreign_hit_at = -1
+	/// Колыбель: поющая прослушка, из которой звучит напев вместо самого еретика.
+	var/obj/item/radio/intercom/cradle
 
-/datum/status_effect/heretic_echo_lullaby/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_echo/echo)
+/datum/status_effect/heretic_echo_lullaby/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_echo/echo, obj/item/radio/intercom/cradle)
 	echo_ref = WEAKREF(echo)
 	singer = echo?.echo_body
+	src.cradle = cradle
 	return ..()
 
 /datum/status_effect/heretic_echo_lullaby/on_apply()
@@ -1602,6 +1687,8 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(check_distance))
 	RegisterSignal(singer, COMSIG_MOVABLE_MOVED, PROC_REF(check_distance))
 	RegisterSignal(singer, COMSIG_PARENT_QDELETING, PROC_REF(wake))
+	if(cradle)
+		RegisterSignal(cradle, COMSIG_PARENT_QDELETING, PROC_REF(wake))
 	RegisterSignal(owner, COMSIG_LIVING_HERETIC_SACRIFICE_STARTING, PROC_REF(on_sacrifice_starting))
 	RegisterSignal(owner, COMSIG_LIVING_HERETIC_CAPTURE_SHAKEN, PROC_REF(wake))
 	RegisterSignal(owner, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_attacker_set))
@@ -1660,6 +1747,9 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 /datum/status_effect/heretic_echo_lullaby/proc/singer_near()
 	var/turf/singer_turf = get_turf(singer)
 	var/turf/owner_turf = get_turf(owner)
+	if(cradle)
+		var/datum/eldritch_knowledge/base_echo/echo = echo_ref?.resolve()
+		singer_turf = (cradle in echo?.taps) && heretic_echo_choir_sings(cradle) ? get_turf(cradle) : null
 	return singer_turf && owner_turf && singer_turf.z == owner_turf.z && get_dist(singer_turf, owner_turf) <= HERETIC_ECHO_LULLABY_RANGE
 
 /datum/status_effect/heretic_echo_lullaby/proc/wake()
@@ -1682,6 +1772,8 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 		owner.remove_movespeed_modifier(/datum/movespeed_modifier/heretic_echo_lullaby)
 		if(singer)
 			UnregisterSignal(singer, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING))
+		if(cradle)
+			UnregisterSignal(cradle, COMSIG_PARENT_QDELETING)
 		owner.update_icon()
 		var/datum/eldritch_knowledge/base_echo/echo = echo_ref?.resolve()
 		echo?.lullabies -= src
@@ -1697,6 +1789,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 		heretic_capture_unhold(owner, HERETIC_ECHO_CAPTURE)
 		heretic_capture_release(owner, HERETIC_ECHO_CAPTURE, fell_asleep ? HERETIC_ECHO_LULLABY_SLEEP : 0, fell_asleep ? INFINITY : heretic_capture_held_for(held_since))
 	singer = null
+	cradle = null
 	note = null
 	echo_ref = null
 	return ..()
@@ -1831,8 +1924,11 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	var/datum/eldritch_knowledge/required = heretic?.get_knowledge(/datum/eldritch_knowledge/echo_mark)
 	if(echo?.can_use(user) && isturf(owner.loc) && echo.line_clear(user, owner) && heretic_can_affect(user, owner, chargecost = 0))
 		echo.set_ringing(owner)
-		var/list/pattern = echo.make_pattern(get_turf(owner), 1, HERETIC_ECHO_CROSS, 20, 20)
-		echo.start_attack(user, list(pattern), required)
+		if(echo.subpath_is(HERETIC_SUBPATH_ECHO_BELL))
+			echo.bell_toll(owner)
+		else
+			var/list/pattern = echo.make_pattern(get_turf(owner), 1, HERETIC_ECHO_CROSS, 20, 20)
+			echo.start_attack(user, list(pattern), required)
 	return ..()
 
 /obj/item/melee/sickly_blade/echo
@@ -1985,6 +2081,10 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	icon_state = "echo_held"
 	duration = HERETIC_ECHO_HOLD_TIME
 
+/obj/effect/temp_visual/heretic_echo/warning/bell
+	icon_state = "echo_held"
+	duration = HERETIC_ECHO_BELL_DELAY
+
 /// Облик у интеркома рассыпается полосами звука, они расходятся рябью и гаснут.
 /obj/effect/temp_visual/heretic_echo/ether_out
 	icon_state = "echo_ether_out"
@@ -2089,6 +2189,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 		"Взрыв возвращает единицу резонанса и отмечает крест вокруг цели.",
 		"Через 0,8 секунды повтор: 20 ушибов и 20 выносливости; из креста можно выйти.",
 		"Метка оставляет Остаточный звон на 12 секунд.",
+		"У Колокола вместо креста отложенный звон: через 2 секунды 26 ушибов, если цель не отошла на 3 клетки.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "В партитуре было написано моё имя. Следующая нота принадлежала уже не мне."
@@ -2171,12 +2272,26 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 		"Зов по имени стоит единицу резонанса и открывает Колыбельную без касания; глухих и защищённых от магии не берёт.",
 		"«Крик» и «Звон стекла» поднимают громкий шум у динамика.",
 		"Перезарядка 20 секунд; без зова по имени бесплатно.",
+		"Здесь выбирается партия: Хор, Колокол или Колыбель - кнопка «Выбрать партию».",
 	)
 	role = HERETIC_ROLE_SUPPORT
 	gain_text = "Я заговорил, и динамик ответил голосом, которого у меня никогда не было."
 	cost = 2
 	route = PATH_ECHO
 	spell_to_add = /obj/effect/proc_holder/spell/self/heretic_echo/voice
+
+/datum/heretic_subpath/echo/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	echo?.notify_resource_changed()
+
+/// Без Хора лишние прослушки снимаются, старейшие первыми.
+/datum/heretic_subpath/echo/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_echo/echo = heretic.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	if(!echo)
+		return
+	while(length(echo.taps) > echo.tap_limit())
+		echo.untap(echo.taps[1])
+	echo.notify_resource_changed()
 
 /datum/eldritch_knowledge/spell/echo_ether
 	name = "Уйти в эфир"
@@ -2375,7 +2490,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_echo/release
 	name = "Последний удар"
-	desc = "За единицу резонанса сразу бьёт область 5×5: 12 ушибов и 10 выносливости; через 0,8 секунды отмеченный крест в 3 клетки - 24 ушиба и 25 выносливости. С Долгим послезвучием прослушанные интеркомы в 7 клетках по открытой линии повторяют крест вокруг себя. Из креста можно уйти, два попадания на 1,5 секунды блокируют стрельбу и удары предметами."
+	desc = "За единицу резонанса сразу бьёт область 5×5: 12 ушибов и 10 выносливости; через 0,8 секунды отмеченный крест в 3 клетки - 24 ушиба и 25 выносливости. С Долгим послезвучием прослушанные интеркомы в 7 клетках по открытой линии повторяют крест вокруг себя. Из креста можно уйти, два попадания на 1,5 секунды блокируют стрельбу и удары предметами. Перезарядка 12 секунд, у Колокола 9."
 	summary = "Сразу 12 ушибов по области 5×5, через 0,8 секунды крест: 24 ушиба и 25 выносливости."
 	charge_max = 12 SECONDS
 	action_icon_state = "echo_release"
@@ -2391,12 +2506,14 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 /obj/effect/proc_holder/spell/self/heretic_echo/release/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	if(echo)
+		charge_max = echo.release_cooldown()
 	if(!echo?.release(user))
 		heretic_revert_cast(user, echo?.echo_failure)
 
 /obj/effect/proc_holder/spell/self/heretic_echo/listen
 	name = "Прислушаться"
-	desc = "Бесплатно прислушивается ко всем вашим интеркомам: 3 секунды вы видите силуэты живых в 5 клетках от каждого, даже за стенами. В чат приходит, сколько живых у каждого и нет ли рядом цели охоты; обезвреженную цель в 3 клетках от прослушки сердце уводит в изнанку."
+	desc = "Бесплатно прислушивается ко всем вашим интеркомам: 3 секунды вы видите силуэты живых в 5 клетках от каждого, даже за стенами. В чат приходит, сколько живых у каждого и нет ли рядом цели охоты; обезвреженную цель в 3 клетках от прослушки сердце уводит в изнанку. Перезарядка 15 секунд, у Хора 10."
 	summary = "Силуэты живых у ваших интеркомов на 3 секунды и сводка в чат: где цель охоты."
 	charge_max = HERETIC_ECHO_LISTEN_COOLDOWN
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
@@ -2405,6 +2522,8 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 /obj/effect/proc_holder/spell/self/heretic_echo/listen/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	if(echo)
+		charge_max = echo.listen_cooldown()
 	if(isnull(echo?.listen(user)))
 		heretic_revert_cast(user, echo?.echo_failure)
 
@@ -2444,7 +2563,7 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_echo/lullaby
 	name = "Колыбельная"
-	desc = "Цель с вашим Остаточным звоном в 5 клетках 3 секунды клюёт носом под напев, слышный рядом, и идёт на 40% медленнее, затем засыпает на 10 секунд. Её будит чужой удар от 10 урона; ещё её можно растолкать за 2 секунды, увести дальше 5 клеток или дать ей защиту от магии. Стоит 2 резонанса."
+	desc = "Цель с вашим Остаточным звоном в 5 клетках 3 секунды клюёт носом под напев, слышный рядом, и идёт на 40% медленнее, затем засыпает на 10 секунд. Её будит чужой удар от 10 урона; ещё её можно растолкать за 2 секунды, увести дальше 5 клеток или дать ей защиту от магии. Стоит 2 резонанса. Колыбель платит 1 резонанс раз в 30 секунд и поёт звенящей цели охоты в 3 клетках от прослушки прямо через интерком, если её не видно: напев слышен из динамика, а открученная или заглушённая прослушка будит."
 	summary = "Звенящая цель в 5 клетках через 3 секунды засыпает на 10 секунд; 2 резонанса."
 	charge_max = HERETIC_ECHO_LULLABY_COOLDOWN
 	range = HERETIC_ECHO_LULLABY_RANGE
@@ -2460,9 +2579,22 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 	var/reason = echo.lullaby_block_reason(user, target)
 	return heretic_check(user, !reason, silent, reason)
 
+/// Колыбель: если цель охоты звенит у прослушки вне прямой линии, кнопка поёт ей сразу, без выбора цели.
+/obj/effect/proc_holder/spell/pointed/heretic_echo/lullaby/Trigger(mob/user, skip_can_cast = TRUE)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	var/mob/living/prey = echo?.cradle_prey(user)
+	if(!prey || active)
+		return ..()
+	if(can_cast(user) && can_target(prey, user, FALSE) && cast_check(FALSE, user))
+		perform(list(prey), user = user)
+	return TRUE
+
 /obj/effect/proc_holder/spell/pointed/heretic_echo/lullaby/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_echo/echo = heretic?.get_knowledge(/datum/eldritch_knowledge/base_echo)
+	if(echo)
+		charge_max = echo.lullaby_cooldown()
 	if(!length(targets) || !echo?.lullaby(user, targets[1]))
 		heretic_revert_cast(user, echo?.echo_failure)
 
