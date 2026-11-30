@@ -156,7 +156,7 @@
 	return !swooping
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/can_ai_controller_move()
-	return !charging
+	return !charging && !warping
 
 /mob/living/simple_animal/hostile/megafauna/legion/can_ai_controller_move()
 	return !charging
@@ -185,6 +185,8 @@
 
 /datum/ai_controller/hostile_adapter/proc/on_target_key_cleared(mob/source)
 	SIGNAL_HANDLER
+	//цель потеряна или стрелок умер (death() сбрасывает цель): шаги больше не нужны
+	aim_tracker?.stop_tracking()
 	if(syncing_target_from_legacy)
 		return
 	var/mob/living/simple_animal/hostile/hostile_pawn = pawn

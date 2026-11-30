@@ -80,71 +80,65 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		var/prefix = copytext_char(text, 1, 2)
 		var/body = copytext_char(text, 3)
 		return prefix + auto_capitalize(body)
-
 	var/result = ""
+	var/custom_say_delimiter = findtext_char(text, "*")
+	if(custom_say_delimiter)
+		result = copytext_char(text, 1, custom_say_delimiter + 1)
+		text = copytext_char(text, custom_say_delimiter + 1)
 	var/next_cap = TRUE
 	var/i = 1
 	var/len = length_char(text)
-
+	var/is_ellipsis = FALSE
+	var/dot_start
+	var/dot_end
 	while(i <= len)
 		var/ch = copytext_char(text, i, i+1)
 		var/nextch = (i < len) ? copytext_char(text, i+1, i+2) : ""
 		var/nextnext = (i+1 < len) ? copytext_char(text, i+2, i+3) : ""
 		var/prevch = (i > 1) ? copytext_char(text, i-1, i) : ""
-
-		// Если ожидается заглавная и это буква — делаем кап
+		is_ellipsis = FALSE
+		if(ch == ".")
+			if(nextch == "." && nextnext == ".")
+				is_ellipsis = TRUE
+			else if(prevch == ".")
+				dot_start = i
+				while(dot_start > 1 && copytext_char(text, dot_start - 1, dot_start) == ".")
+					dot_start--
+				dot_end = i
+				while(dot_end < len && copytext_char(text, dot_end + 1, dot_end + 2) == ".")
+					dot_end++
+				is_ellipsis = dot_end - dot_start >= 2
 		if(next_cap && lowertext(ch) != uppertext(ch))
-			// проверяем контекст — не капаем, если предыдущий символ не разделитель
 			if(i > 1 && !(prevch == " " || prevch == "\t" || prevch == "\n" || prevch == "." || prevch == "!" || prevch == "?" || prevch == "\"" || prevch == "«" || prevch == "“" || prevch == "," || prevch == ";"))
 				result += ch
 				next_cap = FALSE
 				i += 1
 				continue
-
 			result += uppertext(ch)
 			next_cap = FALSE
 		else
 			result += ch
-
-		// Проверяем на конец предложения, но игнорируем ...
 		if(ch == "." || ch == "!" || ch == "?")
-			// Если три точки подряд — не конец предложения
-			if(!(ch == "." && nextch == "." && nextnext == "."))
+			if(!is_ellipsis)
 				next_cap = TRUE
-
-				// Если после .!? нет пробела — добавляем
 				if(i < len)
 					if(nextch != " " && nextch != "." && nextch != "!" && nextch != "?" && nextch != "\t" && nextch != "\n")
-						// если после идёт цифра (3.14), то не вставляем пробел
 						if(!isnum(text2num(nextch)))
 							result += " "
-
-		// Не включаем капитализацию после - или % или других "связующих" знаков
+			else
+				next_cap = FALSE
 		if(ch == "-" || ch == "%" || ch == "*" || ch == ":" || ch == ";" || ch == "'" || ch == ")" || ch == "]" || ch == "°")
 			next_cap = FALSE
-
-		// Если встретили кавычку — ожидаем заглавную после неё
 		if(ch == "\"" || ch == "«" || ch == "“")
 			next_cap = TRUE
-			// Убираем лишний пробел сразу после кавычки
 			if(i < len)
 				var/nextch2 = copytext_char(text, i+1, i+2)
 				if(nextch2 == " ")
-					i += 1 // пропускаем его
-
-		// Теперь сбрасываем next_cap ТОЛЬКО если текущий символ не является
-		// разделителем/пунктуацией/кавычкой/пробелом — тогда следующая буква не должна капитализироваться.
+					i += 1
 		if(ch != " " && ch != "\t" && ch != "\n" && ch != "." && ch != "!" && ch != "?" && ch != "\"" && ch != "«" && ch != "“")
 			next_cap = FALSE
-
 		i += 1
-
 	return result
-
-
-
-
-
 
 /mob/living/proc/Ellipsis(original_msg, chance = 50, keep_words)
 	if(chance <= 0)
@@ -317,6 +311,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		spans |= SPAN_SINGING
 		message = "[randomnote] [message] [randomnote]"
 // End of Skyrat edits
+	if(src?.client?.prefs.auto_capitalize_enabled)
+		message = auto_capitalize(message)
 
 	// По рации жестами не поговорить, и передача всё равно отбивается ниже по цепочке. Но
 	// гарнитура при этом возвращала ITALICS | REDUCE_RANGE, и сообщение молча ужималось до
@@ -337,8 +333,6 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	if(pressure < SPEECH_THIN_AIR_PRESSURE)
 		spans |= SPAN_ITALICS
-	if(src?.client?.prefs.auto_capitalize_enabled)
-		message=auto_capitalize(message)
 	send_speech(message, message_range, src, bubble_type, spans, language, message_mode)
 
 	if(succumbed)
@@ -445,7 +439,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	return environment ? environment.return_pressure() : 0
 
 /mob/living/proc/show_speech_bubble(message, bubble_type, list/recipient_clients)
-	var/image/bubble = image('icons/mob/talk.dmi', src, "[bubble_type][say_test(message)]", FLY_LAYER)
+	var/image/bubble = image(SPEECH_BUBBLE_ICON, src, "[bubble_type][say_test(message)]", FLY_LAYER)
 	bubble.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), bubble, recipient_clients, 30)
 
@@ -738,6 +732,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	return null
 
 /mob/living/proc/treat_message(message, datum/language/speaking = null)
+	var/custom_say_prefix = ""
+	var/custom_say_delimiter = findtext_char(message, "*")
+	if(custom_say_delimiter)
+		custom_say_prefix = copytext_char(message, 1, custom_say_delimiter + 1)
+		message = copytext_char(message, custom_say_delimiter + 1)
 
 	if(HAS_TRAIT(src, TRAIT_UNINTELLIGIBLE_SPEECH))
 		message = unintelligize(message)
@@ -786,7 +785,10 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(clockcultslurring)
 		message = CLOCK_CULT_SLUR(message)
 
-	message = capitalize(message)
+	if(custom_say_prefix)
+		message = "[custom_say_prefix][capitalize(message)]"
+	else
+		message = capitalize(message)
 
 	return message
 

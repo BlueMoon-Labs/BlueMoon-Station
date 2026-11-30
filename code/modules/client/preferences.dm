@@ -7,6 +7,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/default_slot = 1				//Holder so it doesn't default to slot 1, rather the last one used
 	var/max_save_slots = 40
 	var/character_slot_name = ""
+	var/syndimatic_character_id
 	var/last_ip
 	/// Last CID the person was seen on
 	var/last_id
@@ -100,6 +101,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/adminhelp_windowflash = TRUE
 	var/windownoise = TRUE
 	var/examine_headshots = TRUE
+	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
 	var/sound_toggles = SOUND_BUTTONS
@@ -208,7 +210,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "mcolor2" = "FFFFFF",
 "mcolor3" = "FFFFFF",
 "tail_lizard" = "Smooth",
-"tail_human" = "None",
 "snout" = "Round",
 "horns" = "None",
 "horns_color" = "85615a",
@@ -605,6 +606,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_emote_groups = list()
 	var/list/custom_emote_chat_order = list()
 	var/amplify_department_radio = FALSE
+	// Ноль означает максимальный лимит фотографий для текущего уровня подписки.
+	var/syndimatic_photo_limit = 0
+	var/syndimatic_follow_notifications = TRUE
+	var/list/custom_emote_chat_panel = list()
+	var/custom_emote_sync = FALSE
+	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
@@ -1534,7 +1541,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	var/list/appearance_features = features.Copy()
 	appearance_features["body_size"] = RESIZE_DEFAULT_SIZE
 	features = appearance_features
-	copy_to(character, icon_updates, roundstart_checks = FALSE)
+	copy_to(character, icon_updates, roundstart_checks = FALSE, initial_spawn = TRUE)
 	features = original_features
 
 	character.mob_weight = MOB_WEIGHT_NORMAL

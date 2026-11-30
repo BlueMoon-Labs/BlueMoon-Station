@@ -85,15 +85,16 @@
 	if(!dna?.species || dna.species.type != source.dna?.species?.type)
 		return
 	for(var/facial in list(FALSE, TRUE))
+		var/paint_key = facial ? "facial_hair_paint" : "hair_paint"
 		var/list/paint = hair_paint_get(source, facial)
 		if(!paint)
+			dna.features -= paint_key
 			continue
+		dna.features[paint_key] = paint
 		if(facial)
 			facial_hair_style = paint["style"]
 			facial_hair_color = paint["base_color"]
-			dna.features["facial_hair_paint"] = paint
 		else
 			hair_style = paint["style"]
 			hair_color = paint["base_color"]
-			dna.features["hair_paint"] = paint
 		update_hair_paint_identity(facial)
