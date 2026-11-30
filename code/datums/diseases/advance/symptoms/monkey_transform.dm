@@ -28,7 +28,7 @@ Bonus
 	symptom_delay_min = 30
 	symptom_delay_max = 80
 	threshold_desc = list(
-		"Скорость стадии 8" = "Превращение происходит раньше.",
+		"Скорость стадий 8" = "Превращение происходит раньше.",
 	)
 
 /datum/symptom/monkey_transform/Activate(datum/disease/advance/A)

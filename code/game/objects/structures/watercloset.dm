@@ -907,6 +907,7 @@
 	opacity = 0
 	density = FALSE
 	var/open = FALSE
+	var/interact_side = NONE
 
 /obj/structure/curtain/Initialize()
 	. = ..()
@@ -956,6 +957,10 @@
 	return TRUE
 
 /obj/structure/curtain/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
+	if(interact_side != NONE && isliving(user))
+		if(!(get_dir(loc, user) & interact_side))
+			to_chat(user, span_notice("Шторку с этой стороны не дёрнуть."))
+			return
 	playsound(loc, 'sound/effects/curtain.ogg', 50, 1)
 	toggle()
 

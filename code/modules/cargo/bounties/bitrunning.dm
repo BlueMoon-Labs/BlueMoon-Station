@@ -3,7 +3,7 @@
 	description = "Rear Admiral Raynes' child won't stop bothering him for one of those little plush aliens. You can get one from the Abductor Ship domain."
 	reward = CARGO_CRATE_VALUE * 6
 	required_count = 1
-	wanted_types = list(/obj/item/toy/plush/nukeplushie = TRUE)
+	wanted_types = list(/obj/item/toy/plush/abductor = TRUE)
 
 /datum/bounty/item/bitrunning/bubblegum
 	name = "Bubblegum Plush"

@@ -518,7 +518,7 @@
 
 			if(!(client?.prefs.cit_toggles & NO_AUTO_WAG) && friendly_check)
 				if(S?.can_wag_tail(src) && !dna.species.is_wagging_tail())
-					var/static/list/many_tails = list("tail_human", "tail_lizard", "mam_tail")
+					var/static/list/many_tails = list("tail_lizard", "mam_tail")
 					for(var/T in many_tails)
 						if(S.mutant_bodyparts[T] && dna.features[T] != "None")
 							nextsoundemote = world.time - 10

@@ -25,8 +25,10 @@
 		"chosen_limb_id" = "scalar",
 		"custom_blood_color" = "scalar",
 		"custom_emote_chat_order" = "list",
+		"custom_emote_chat_panel" = "list",
 		"custom_emote_groups" = "list",
 		"custom_emote_panel" = "list",
+		"custom_emote_sync" = "scalar",
 		"custom_interactions" = "interactions",
 		"custom_laugh" = "scalar",
 		"custom_moan_sounds" = "list",
@@ -327,6 +329,8 @@
 		if("name")
 			return reject_bad_name(value, TRUE)
 		if("encoded")
+			if(key == "medical_records" || key == "security_records")
+				return normalize_character_record(value)
 			return html_encode_readable(html_decode(value))
 		if("emote")
 			return strip_html_simple(value, MAX_DEATHGASP_LEN)
@@ -346,7 +350,7 @@
 		if("list", "interactions")
 			if(!islist(value))
 				throw EXCEPTION("Поле [key] должно быть списком")
-			if(key == "custom_emote_panel" || key == "custom_emote_groups" || key == "custom_emote_chat_order")
+			if(key == "custom_emote_panel" || key == "custom_emote_chat_panel" || key == "custom_emote_groups" || key == "custom_emote_chat_order")
 				value = player_transfer_escape_list(value)
 		if("json", "loadout", "limbs")
 			if(!istext(value))

@@ -243,40 +243,6 @@
 	matrixed_sections = MATRIX_RED_BLUE
 	icon = 'modular_bluemoon/kovac_shitcode/icons/tails.dmi'
 
-/////////////////////////////////////////////////////////////////////////////////////////
-
-/datum/sprite_accessory/tails/human/xeno
-	name = "Xenomorph Tail"
-	icon_state = "xeno"
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_ALL
-	icon = 'modular_citadel/icons/mob/xeno_parts_greyscale.dmi'
-	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
-
-/datum/sprite_accessory/tails/human/scolo
-	name = "Centipede Tail"
-	icon_state = "scolo"
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_ALL
-	icon = 'modular_bluemoon/kovac_shitcode/icons/tails.dmi'
-	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
-
-/datum/sprite_accessory/tails/human/leopard
-	name = "Leopard Tail"
-	icon_state = "leopard"
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_RED_BLUE
-	icon = 'modular_bluemoon/kovac_shitcode/icons/tails.dmi'
-	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
-
-/datum/sprite_accessory/tails_animated/human/leopard
-	name = "Leopard Tail"
-	icon_state = "leopard"
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_RED_BLUE
-	icon = 'modular_bluemoon/kovac_shitcode/icons/tails.dmi'
-	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
-
 /////////////////////////////
 
 /datum/sprite_accessory/insect_fluff/mantis
