@@ -181,8 +181,9 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 		split_in_twain()
 		return
 	var/last_legion = TRUE
+	//осколки - только свои: виртуальный, админский и страж Некрополя друг другу не родня
 	for(var/mob/living/simple_animal/hostile/megafauna/legion/other in GLOB.mob_living_list)
-		if(other != src)
+		if(other != src && other.stat != DEAD && other.z == z && other.true_spawn == true_spawn && other.is_true_legion() == is_true_legion())
 			last_legion = FALSE
 			break
 	if(last_legion)

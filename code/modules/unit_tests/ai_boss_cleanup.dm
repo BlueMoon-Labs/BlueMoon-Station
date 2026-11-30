@@ -79,6 +79,27 @@
 	TEST_ASSERT(boss_mob.dropped_loot.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "The last virtual legion must drop the domain crate, got [english_list(boss_mob.dropped_loot)]")
 	TEST_ASSERT(!boss_mob.dropped_loot.Find(/obj/structure/closet/crate/necropolis/legion/hard), "A virtual legion must not drop the real legion crate")
 
+///Чужой живой легион не отнимает ящик у последнего осколка: страж Некрополя не мешает
+///виртуальному, виртуальный - стражу
+/datum/unit_test/ai_boss_cleanup_legion_last_ignores_strangers/Run()
+	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/virtual_legion = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)
+	var/mob/living/simple_animal/hostile/megafauna/legion/guardian = allocate(/mob/living/simple_animal/hostile/megafauna/legion, run_loc_floor_top_right)
+	TEST_ASSERT(guardian.is_true_legion(), "Sanity: the other legion is the necropolis guardian")
+	virtual_legion.make_virtual_megafauna()
+	virtual_legion.size = 1
+	virtual_legion.health = 0
+	virtual_legion.death()
+	TEST_ASSERT(islist(virtual_legion.dropped_loot), "Sanity: the virtual legion must reach drop_loot")
+	TEST_ASSERT(virtual_legion.dropped_loot.Find(/obj/structure/closet/crate/secure/bitrunning/encrypted), "A live guardian elsewhere must not take the domain crate from the last virtual legion, got [english_list(virtual_legion.dropped_loot)]")
+
+	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/true_legion = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)
+	guardian.make_virtual_megafauna()
+	true_legion.size = 1
+	true_legion.health = 0
+	true_legion.death()
+	TEST_ASSERT(islist(true_legion.dropped_loot), "Sanity: the true legion must reach drop_loot")
+	TEST_ASSERT(true_legion.dropped_loot.Find(/obj/structure/closet/crate/necropolis/legion/hard), "A live virtual legion must not take the legion crate from the true one, got [english_list(true_legion.dropped_loot)]")
+
 ///Легион делится надвое до size 1, дети наследуют true_spawn; последний роняет ящик легиона
 /datum/unit_test/ai_boss_cleanup_legion_split_and_loot/Run()
 	var/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion/unit_test_loot)

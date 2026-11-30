@@ -155,6 +155,28 @@
 	finder.perform(0.5, controller, BB_AI_CURRENT_TARGET, BB_AI_TARGETING_STRATEGY, BB_AI_TARGET_HIDING_LOCATION)
 	TEST_ASSERT_EQUAL(controller.blackboard[BB_AI_CURRENT_TARGET], corpse, "After the fight the corpse must be a valid target again")
 
+///Эмоут «бросает тело» - только про тело рядом: цель снята, тело далеко, новая
+///живая цель эмоута не даёт
+/datum/unit_test/ai_boss_corpse_shun_needs_body_near/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/simple_animal/hostile/megafauna/legion/boss_mob = allocate(/mob/living/simple_animal/hostile/megafauna/legion, origin)
+	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, get_step(origin, EAST))
+	var/mob/living/carbon/human/fresh = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y + 2, origin.z))
+	var/datum/ai_controller/hostile_adapter/boss/controller = boss_mob.ai_controller
+	corpse.death()
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, corpse)
+	controller.clear_blackboard_key(BB_AI_CURRENT_TARGET)
+	controller.blackboard[BB_AI_AGGRO_RANGE] = 2
+	corpse.forceMove(locate(origin.x + 4, origin.y + 4, origin.z))
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, fresh)
+	TEST_ASSERT(COOLDOWN_FINISHED(controller, boss_corpse_shun_emote), "A boss must not announce leaving a body that lies out of its sight")
+
+	controller.clear_blackboard_key(BB_AI_CURRENT_TARGET)
+	corpse.forceMove(get_step(origin, EAST))
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, corpse)
+	controller.set_blackboard_key(BB_AI_CURRENT_TARGET, fresh)
+	TEST_ASSERT(!COOLDOWN_FINISHED(controller, boss_corpse_shun_emote), "Sanity: leaving a body at its feet is announced")
+
 ///Тело игрока без клиента - беспомощная цель: способность не тратится,
 ///скорер уводит босса к тому, кто дерётся
 /datum/unit_test/ai_boss_skips_unattended_body/Run()

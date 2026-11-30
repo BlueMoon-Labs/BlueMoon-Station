@@ -65,6 +65,11 @@
 		return
 	if(!isliving(previous_target) || !isliving(new_target) || previous_target.stat != DEAD || new_target.stat == DEAD)
 		return
+	//прошлая цель могла давно уйти из виду: бросать можно только тело рядом
+	var/turf/boss_turf = get_turf(boss_pawn)
+	var/turf/body_turf = get_turf(previous_target)
+	if(!boss_turf || body_turf?.z != boss_turf.z || get_dist(boss_turf, body_turf) > (blackboard[BB_AI_AGGRO_RANGE] || boss_pawn.vision_range))
+		return
 	if(!COOLDOWN_FINISHED(src, boss_corpse_shun_emote))
 		return
 	COOLDOWN_START(src, boss_corpse_shun_emote, AI_BOSS_CORPSE_SHUN_EMOTE_COOLDOWN)
