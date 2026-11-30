@@ -1,0 +1,5 @@
+author: Pingvas
+delete-after: true
+changes:
+  - balance: Потроган баланс домейнов в сторону упрощения.
+  - bugfix: Фикс некоторых карт.
