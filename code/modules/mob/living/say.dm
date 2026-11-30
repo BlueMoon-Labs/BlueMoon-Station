@@ -87,9 +87,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/is_ellipsis = FALSE
 	var/dot_start
 	var/dot_end
-	var/custom_say = findtext_char(message, "*")
+	//custom say: "эмоут* речь" - глагол до звёздочки не капитализируем, но сохраняем
+	var/custom_say = findtext_char(text, "*")
 	if(custom_say != 0)
-		i = custom_say+1
+		result = copytext_char(text, 1, custom_say + 1)
+		i = custom_say + 1
 	while(i <= len)
 		var/ch = copytext_char(text, i, i+1)
 		var/nextch = (i < len) ? copytext_char(text, i+1, i+2) : ""
