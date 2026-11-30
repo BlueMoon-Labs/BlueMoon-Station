@@ -187,8 +187,8 @@
 
 /obj/item/card/id/away/mesadirector
 	name = "Black mesa sector H director id card"
-	assignment = "Black mesa security guard"
-	desc = "An access card designated for \"the science team leaders\". You are forgotten basically immediately when it comes to the lab."
+	assignment = "Black mesa sector H director"
+	desc = "An access card designated for \"the sector H director\". The whole facility answers to you. Or at least it did."
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_SEC_DOORS, ACCESS_SECURITY, ACCESS_BRIG, ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS, ACCESS_RD)
 
 

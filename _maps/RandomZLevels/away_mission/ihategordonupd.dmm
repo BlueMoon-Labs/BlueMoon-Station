@@ -14355,8 +14355,8 @@
 /area/awaymission/ihategordon/rocks)
 "dVb" = (
 /obj/effect/festive/street/streetlinesouth,
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
+/obj/machinery/door/poddoor/shutters/window{
+	resistance_flags = 115
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -20956,8 +20956,8 @@
 /area/awaymission/ihategordon/dorm_rooms)
 "fJM" = (
 /obj/effect/festive/street/streetlinenorth,
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
+/obj/machinery/door/poddoor/shutters/window{
+	resistance_flags = 115
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -22613,8 +22613,8 @@
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 1
 	},
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
+/obj/machinery/door/poddoor/shutters/window{
+	resistance_flags = 115
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -29182,7 +29182,6 @@
 	pixel_x = 0;
 	pixel_y = 9
 	},
-/obj/item/hecusentry/infected,
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/dorm_rooms)
 "ibd" = (
@@ -44263,8 +44262,8 @@
 "mmV" = (
 /obj/effect/festive/street/streetlinesouth,
 /obj/effect/turf_decal/siding/wideplating_new,
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
+/obj/machinery/door/poddoor/shutters/window{
+	resistance_flags = 115
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -49314,6 +49313,12 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"nEV" = (
+/obj/item/defibrillator/compact/combat/mesa,
+/turf/open/floor/grass/fakebasalt{
+	color = "#FFBF00"
+	},
+/area/awaymission/ihategordon/custom_walking/gonarch)
 "nFa" = (
 /obj/structure/window/reinforced/spawner/north,
 /obj/structure/filingcabinet/chestdrawer,
@@ -59515,6 +59520,10 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/ihategordon/big_offices)
+"qyT" = (
+/obj/item/defibrillator/compact/combat/mesa,
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "qzd" = (
 /obj/machinery/door/airlock/security,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
@@ -81604,8 +81613,8 @@
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
 "wUf" = (
-/obj/machinery/door/poddoor/shutters{
-	id = "stillalive"
+/obj/machinery/door/poddoor/shutters/window{
+	resistance_flags = 115
 	},
 /turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
@@ -109140,7 +109149,7 @@ knq
 knq
 knq
 ptE
-knq
+nEV
 aHS
 knq
 knq
@@ -168139,7 +168148,7 @@ udz
 fHi
 phb
 oaF
-rCC
+qyT
 rCC
 eag
 pwc
