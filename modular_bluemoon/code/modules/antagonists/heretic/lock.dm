@@ -87,7 +87,7 @@
 		"Печати разбиваются, а нулевой жезл снимает и печати, и пометки шлюзов касанием.",
 		"Наручники снимают кусачки и нулевой жезл, товарищ растолкает за 2 секунды, а скованный вырвется за 8 секунд.",
 		"Кроме цели охоты, наручники держат лишь 3 секунды: выбитое оружие тут же можно поднять.",
-		"Переходу нужен ключ и свободный выход в 30 клетках; в крепкой хватке путь молчит, кроме «Шагнуть в порог».",
+		"Переходу нужен ключ и выход в 30 клетках; в крепкой хватке путь молчит, кроме «Шагнуть в порог» и Створа.",
 		"Осмотрев помеченный шлюз, экипаж может заметить, что его замок щёлкает сам по себе.",
 		"Против запертых комнат работает инженерия: болты Метки и вознёсшегося поднимают ИИ, пульт или мультитул.",
 	)
@@ -159,12 +159,13 @@
 		on_body_lose(lock_body)
 	lock_body = user
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_body_deleted))
+	RegisterSignal(user, COMSIG_MOVABLE_BUMP, PROC_REF(on_body_bump))
 	seal_spell = new
 	user.mind.AddSpell(seal_spell)
 
 /datum/eldritch_knowledge/base_lock/on_body_lose(mob/living/user)
 	if(lock_body)
-		UnregisterSignal(lock_body, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(lock_body, list(COMSIG_PARENT_QDELETING, COMSIG_MOVABLE_BUMP))
 	lock_body = null
 	QDEL_NULL(seal_spell)
 	clear_lock_effects()
@@ -206,7 +207,38 @@
 
 /datum/eldritch_knowledge/base_lock/combat_resource_state()
 	var/list/mode = grasp_mode()
-	return "Порогов: [length(marked_doors)] из [HERETIC_LOCK_DOOR_LIMIT]. [mode[2]]"
+	return "Порогов: [length(marked_doors)] из [door_limit()]. [mode[2]]"
+
+/datum/eldritch_knowledge/base_lock/proc/door_limit()
+	return subpath_is(HERETIC_SUBPATH_LOCK_PICK) ? HERETIC_LOCK_PICK_DOOR_LIMIT : HERETIC_LOCK_DOOR_LIMIT
+
+/datum/eldritch_knowledge/base_lock/proc/harvest_cooldown()
+	return subpath_is(HERETIC_SUBPATH_LOCK_PICK) ? HERETIC_LOCK_PICK_HARVEST_COOLDOWN : HERETIC_LOCK_HARVEST_COOLDOWN
+
+/datum/eldritch_knowledge/base_lock/proc/console_time()
+	return subpath_is(HERETIC_SUBPATH_LOCK_PICK) ? HERETIC_LOCK_PICK_CONSOLE_TIME : HERETIC_LOCK_CONSOLE_TIME
+
+/datum/eldritch_knowledge/base_lock/proc/room_bolt_time()
+	return subpath_is(HERETIC_SUBPATH_LOCK_BOLT) ? HERETIC_LOCK_BOLT_ROOM_TIME : HERETIC_LOCK_ROOM_BOLT_TIME
+
+/datum/eldritch_knowledge/base_lock/proc/shackles_cooldown()
+	return subpath_is(HERETIC_SUBPATH_LOCK_BOLT) ? HERETIC_LOCK_BOLT_SHACKLES_COOLDOWN : HERETIC_LOCK_SHACKLES_COOLDOWN
+
+/datum/eldritch_knowledge/base_lock/proc/seal_cooldown()
+	return subpath_is(HERETIC_SUBPATH_LOCK_GATE) ? HERETIC_LOCK_GATE_SEAL_COOLDOWN : 8 SECONDS
+
+/datum/eldritch_knowledge/base_lock/proc/release_damage()
+	if(ascension_active)
+		return 45
+	return subpath_is(HERETIC_SUBPATH_LOCK_GATE) ? HERETIC_LOCK_GATE_RELEASE_DAMAGE : 30
+
+/// Отмычка водит ключ и к порогу на другом этаже станции; иначе порог на том же уровне в HERETIC_LOCK_DOOR_PASSAGE_RANGE клетках.
+/datum/eldritch_knowledge/base_lock/proc/threshold_reaches(turf/origin, turf/landing)
+	if(!origin || !landing)
+		return FALSE
+	if(origin.z == landing.z)
+		return get_dist(origin, landing) <= HERETIC_LOCK_DOOR_PASSAGE_RANGE
+	return subpath_is(HERETIC_SUBPATH_LOCK_PICK) && is_station_level(origin.z) && is_station_level(landing.z)
 
 /// Что сделает Хватка в текущем намерении: короткая подпись значка и полная строка.
 /datum/eldritch_knowledge/base_lock/proc/grasp_mode()
@@ -254,7 +286,8 @@
 		grasp_failure_reason = heretic.deed_wait_reason(key)
 		if(grasp_failure_reason)
 			return FALSE
-	while(length(marked_doors) >= HERETIC_LOCK_DOOR_LIMIT)
+	var/limit = door_limit()
+	while(length(marked_doors) >= limit)
 		var/obj/machinery/door/airlock/oldest = marked_doors[1]
 		log_game("[key_name(user)] теряет порог Замка на [oldest] в [AREACOORD(oldest)]: его вытеснил новый.")
 		unmark_door(oldest)
@@ -263,7 +296,7 @@
 	RegisterSignal(door, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_door_tool))
 	heretic_lock_click_fx(door)
 	playsound(door, heretic_lock_sound("threshold"), 35, TRUE, SILENCED_SOUND_EXTRARANGE)
-	to_chat(user, span_eldritch("[door] теперь ваш порог: [get_area_name(door, TRUE)]. Порогов: [length(marked_doors)] из [HERETIC_LOCK_DOOR_LIMIT]."))
+	to_chat(user, span_eldritch("[door] теперь ваш порог: [get_area_name(door, TRUE)]. Порогов: [length(marked_doors)] из [limit]."))
 	log_game("[key_name(user)] помечает [door] порогом Замка в [AREACOORD(door)].")
 	if(counts_for_deed)
 		heretic.advance_deed(key, door)
@@ -295,7 +328,7 @@
 	. = list()
 	var/turf/origin = get_turf(user)
 	for(var/obj/machinery/door/airlock/door as anything in marked_doors)
-		if(door != entry && door.z == origin?.z && get_dist(door, origin) <= HERETIC_LOCK_DOOR_PASSAGE_RANGE && !door.welded && !door.locked)
+		if(door != entry && threshold_reaches(origin, get_turf(door)) && !door.welded && !door.locked)
 			. += door
 
 /datum/eldritch_knowledge/base_lock/pocket_exits(mob/living/user)
@@ -858,7 +891,7 @@
 	if(!COOLDOWN_FINISHED(src, resource_harvest))
 		return FALSE
 	gain_combat_resource()
-	COOLDOWN_START(src, resource_harvest, HERETIC_LOCK_HARVEST_COOLDOWN)
+	COOLDOWN_START(src, resource_harvest, harvest_cooldown())
 	return TRUE
 
 /datum/eldritch_knowledge/base_lock/proc/can_bolt_door(obj/machinery/door/airlock/door, mob/living/user)
@@ -916,7 +949,7 @@
 		return FALSE
 	if(QDELETED(src) || QDELETED(door) || !door.density || door.locked)
 		return FALSE
-	return hold_bolts(door, HERETIC_LOCK_ROOM_BOLT_TIME)
+	return hold_bolts(door, room_bolt_time())
 
 /datum/eldritch_knowledge/base_lock/proc/release_grasp_bolt(obj/machinery/door/airlock/door)
 	if(!(door in grasp_bolts))
@@ -924,6 +957,34 @@
 	forget_grasp_bolt(door)
 	if(!QDELETED(door) && door.locked)
 		door.unbolt()
+
+/// Засов: свой шлюз на болтах пропускает еретика на клетку за собой и остаётся запертым.
+/datum/eldritch_knowledge/base_lock/proc/on_body_bump(mob/living/source, atom/bumped)
+	SIGNAL_HANDLER
+	if(istype(bumped, /obj/machinery/door/airlock) && (bumped in grasp_bolts))
+		pass_bolted_door(source, bumped)
+
+/datum/eldritch_knowledge/base_lock/proc/bolt_pass_landing(mob/living/user, obj/machinery/door/airlock/door)
+	if(!subpath_is(HERETIC_SUBPATH_LOCK_BOLT) || !valid_user(user) || !(door in grasp_bolts) || !door.locked || !isturf(door.loc) || get_dist(user, door) != 1)
+		return null
+	var/direction = get_dir(user, door)
+	if(!(direction in GLOB.cardinals))
+		return null
+	var/turf/beyond = get_step(door, direction)
+	if(!isopenturf(beyond) || isgroundlessturf(beyond) || beyond.is_blocked_turf(source_atom = user))
+		return null
+	return beyond
+
+/datum/eldritch_knowledge/base_lock/proc/pass_bolted_door(mob/living/user, obj/machinery/door/airlock/door)
+	var/turf/beyond = bolt_pass_landing(user, door)
+	if(!beyond)
+		return FALSE
+	var/turf/origin = get_turf(user)
+	user.forceMove(beyond)
+	heretic_lock_click_fx(door)
+	playsound(door, heretic_lock_sound("turn"), 40, TRUE)
+	log_game("[key_name(user)] проходит сквозь свой запертый [door] (Засов) из [AREACOORD(origin)] в [AREACOORD(beyond)].")
+	return TRUE
 
 /// Болты, поднятые кем-то раньше срока, больше не свои: таймер Хватки их не трогает.
 /datum/eldritch_knowledge/base_lock/proc/forget_grasp_bolt(obj/machinery/door/airlock/source)
@@ -938,6 +999,7 @@
 	if(only_seal && (QDELETED(only_seal) || !(only_seal in seals) || only_seal.knowledge_ref?.resolve() != src))
 		return FALSE
 	var/list/selected = list()
+	// Цель -> клетка печати, от которой её отбросит Створ.
 	var/list/victims = list()
 	var/list/visible = view(HERETIC_LOCK_RANGE, user)
 	for(var/obj/structure/heretic_lock_seal/seal as anything in seals)
@@ -947,23 +1009,71 @@
 			continue
 		selected += seal
 		for(var/mob/living/victim in view(1, seal))
-			if(isturf(victim.loc) && seal.Adjacent(victim))
-				victims |= victim
+			if(isturf(victim.loc) && seal.Adjacent(victim) && !victims[victim])
+				victims[victim] = get_turf(seal)
 	if(!length(selected))
 		return FALSE
 	for(var/obj/structure/heretic_lock_seal/seal as anything in selected)
 		new /obj/effect/temp_visual/heretic_lock/release(get_turf(seal))
 		qdel(seal)
+	var/knockback = subpath_is(HERETIC_SUBPATH_LOCK_GATE)
 	for(var/mob/living/victim as anything in victims)
 		if(!heretic_can_affect(user, victim))
 			continue
 		var/damage_before = victim.getBruteLoss()
-		victim.adjustBruteLoss(ascension_active ? 45 : 30)
+		victim.adjustBruteLoss(release_damage())
 		if(victim.getBruteLoss() > damage_before)
 			var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 			heretic?.advance_combat_deed(victim, PATH_LOCK)
+		if(knockback)
+			gate_push(victim, victims[victim])
 		log_combat(user, victim, "разомкнул печати вокруг")
 	playsound(user, 'modular_bluemoon/sound/heretic/lock_release.ogg', 55, TRUE)
+	return TRUE
+
+/// Створ: цель отлетает на клетку прочь от печати, если за ней пол.
+/datum/eldritch_knowledge/base_lock/proc/gate_push(mob/living/victim, turf/from)
+	var/direction = get_dir(from, victim)
+	var/turf/here = get_turf(victim)
+	var/turf/beyond = direction && get_step(here, direction)
+	if(!beyond || isgroundlessturf(beyond) || !heretic_diagonal_step_safe(here, direction) || !victim.Move(beyond, direction))
+		return FALSE
+	to_chat(victim, span_userdanger("Разомкнутая печать отбрасывает вас!"))
+	return TRUE
+
+/// Створ: держащий еретика в крепкой хватке, под которым встанет печать.
+/datum/eldritch_knowledge/base_lock/proc/gate_grabber(mob/living/user)
+	if(!subpath_is(HERETIC_SUBPATH_LOCK_GATE) || !valid_user(user, ignore_grab = TRUE))
+		return null
+	var/mob/living/holder = user.pulledby
+	if(!isliving(holder) || holder.grab_state < GRAB_AGGRESSIVE || !isturf(holder.loc) || holder.z != user.z)
+		return null
+	return holder
+
+/datum/eldritch_knowledge/base_lock/proc/gate_seal(mob/living/user)
+	lock_failure = null
+	var/mob/living/holder = gate_grabber(user)
+	if(!holder)
+		lock_failure = "Печать под держащим встаёт только в крепкой хватке."
+		return FALSE
+	var/turf/place = get_turf(holder)
+	if(!heretic_can_affect(user, holder, chargecost = 0, notify = FALSE))
+		lock_failure = "Печать не держит того, кто вас схватил."
+	else if(length(seals) >= seal_limit())
+		lock_failure = "Достигнут предел печатей: [length(seals)]/[seal_limit()]."
+	else if(combat_resource < 1)
+		lock_failure = "В запасе пути нет ключей."
+	else if(!istype(place, /turf/open/floor) || place.is_blocked_turf(exclude_mobs = TRUE) || (locate(/obj/structure/heretic_lock_seal) in place))
+		lock_failure = "Под держащим нет свободного пола для печати."
+	if(lock_failure || !spend_combat_resource(1))
+		return FALSE
+	holder.stop_pulling()
+	gate_push(holder, get_turf(user))
+	var/obj/structure/heretic_lock_seal/seal = new(place, src)
+	seal.reclaimable_key = TRUE
+	seals += seal
+	holder.visible_message(span_danger("Из пола под [holder] вырастает золотая печать и вырывает [user] из хватки!"), span_userdanger("Из пола под вами вырастает золотая печать и вырывает [user] из ваших рук!"))
+	log_combat(user, holder, "рвёт хватку печатью Створа")
 	return TRUE
 
 /datum/eldritch_knowledge/base_lock/proc/court_turfs(turf/center, mob/living/user, radius = HERETIC_LOCK_COURT_RADIUS)
@@ -1193,6 +1303,7 @@
 		"В любом намерении консоль и пульт турелей минуту пускают без доступа, а пилот без антимагии выпадает из меха.",
 		"В «Обезоружить» по человеку с игроком в теле вынимает вещь из рюкзака вам в руку: щелчок видят и слышат все рядом.",
 		"Настоящий замок даёт 1 ключ раз в 20 секунд; вскрытый в новом отделе шлюз или шкаф двигает дело.",
+		"С Отмычкой ключ идёт раз в 10 секунд, а консоль открыта 2 минуты.",
 	)
 	role = HERETIC_ROLE_GRASP
 	gain_text = "Привратник показал мне пустую ладонь. По ту сторону стены кто-то отодвинул засов."
@@ -1219,11 +1330,12 @@
 /datum/eldritch_knowledge/base_lock/proc/unlock_console(obj/machinery/machine, mob/living/user)
 	if(QDELETED(machine))
 		return FALSE
-	machine.AddComponent(/datum/component/heretic_lock_unlocked, HERETIC_LOCK_CONSOLE_TIME)
+	var/open_time = console_time()
+	machine.AddComponent(/datum/component/heretic_lock_unlocked, open_time)
 	harvest_key()
 	heretic_lock_click_fx(machine)
 	playsound(machine, heretic_lock_sound("unlock"), 40, TRUE)
-	machine.balloon_alert(user, "отперто на минуту")
+	machine.balloon_alert(user, open_time > 1 MINUTES ? "отперто на [open_time / (1 MINUTES)] минуты" : "отперто на минуту")
 	log_game("[key_name(user)] отпирает [machine] силой Замка в [AREACOORD(machine)].")
 	return TRUE
 
@@ -1342,7 +1454,7 @@
 	details = list(
 		"Взрыв клинком: 15 урона выносливости и 1 ключ.",
 		"За спиной врага встаёт бесплатная печать на 8 секунд, если там свободный пол и есть место в пределе.",
-		"Шлюзы комнаты цели в 7 клетках захлопываются и на 6 секунд опускают болты; проём с человеком не трогается.",
+		"Шлюзы комнаты цели в 7 клетках захлопываются и на 6 секунд (с Засовом 10) опускают болты; проём с людьми не трогается.",
 		"Болты поднимают ИИ, пульт шлюзов или мультитул; сварку и неразрушимые шлюзы метка не трогает.",
 	)
 	role = HERETIC_ROLE_MARK
@@ -1408,6 +1520,7 @@
 		"Перехода нет, если выход дальше 30 клеток или на другом уровне, заварен, на болтах, проём занят или телепорт запрещён.",
 		"Кнопка «Шагнуть в порог» ведёт и из крепкой хватки, если ключ при вас или у ног; сдвиг с места срывает переход.",
 		"При пустом запасе ключ в руке даёт 1 ключ за 2 секунды и 8 ушибов, раз в 30 секунд.",
+		"С Отмычкой ключ ведёт и к порогу на другом этаже станции, без предела в 30 клеток.",
 	)
 	role = HERETIC_ROLE_RELIC
 	gain_text = "На поясе привратника не осталось места. Последний ключ он носил под кожей."
@@ -1535,9 +1648,9 @@
 	if(QDELETED(exit) || exit == entry || !(exit in knowledge.marked_doors))
 		return "Выйти можно только из другого вашего помеченного шлюза."
 	var/turf/landing = get_turf(exit)
-	if(landing?.z != user.z)
-		return "Этот порог на другом уровне: переход не выходит за пределы уровня."
-	if(get_dist(user, landing) > HERETIC_LOCK_DOOR_PASSAGE_RANGE)
+	if(!knowledge.threshold_reaches(get_turf(user), landing))
+		if(landing?.z != user.z)
+			return "Этот порог на другом уровне: переход не выходит за пределы уровня."
 		return "Этот порог дальше [HERETIC_LOCK_DOOR_PASSAGE_RANGE] клеток: ключ до него не достаёт."
 	if(landing == get_turf(user))
 		return "Вы уже в проёме этого порога."
@@ -1560,7 +1673,7 @@
 		return length(exits) ? exits[1] : null
 	var/list/choices = list()
 	for(var/obj/machinery/door/airlock/door as anything in exits)
-		var/label = "[get_area_name(door, TRUE)] - [dir2text_ru(get_dir(user, door))], [get_dist(user, door)] кл."
+		var/label = door.z == user.z ? "[get_area_name(door, TRUE)] - [dir2text_ru(get_dir(user, door))], [get_dist(user, door)] кл." : "[get_area_name(door, TRUE)] - другой этаж"
 		var/unique_label = label
 		var/copy = 1
 		while(choices[unique_label])
@@ -1779,7 +1892,7 @@
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "lock_shackles"
 	name = "Замок на руках"
-	desc = "Наведите на сбитую с ног или обессиленную цель в 3 клетках либо на цель в своей печати или в середине Замкнутого двора: через полсекунды смыкаются призрачные наручники, и всё из рук падает. Цели охоты наручники на 12 секунд, любому другому на 3 секунды. Кусачки и нулевой жезл снимают замок, товарищ растолкает за 2 секунды, вырваться можно за 8 секунд. Цель охоты у порога или открытого Ладонью шкафа сердце уводит в изнанку. Перезарядка 40 секунд."
+	desc = "Наведите на сбитую с ног или обессиленную цель в 3 клетках либо на цель в своей печати или в середине Замкнутого двора: через полсекунды смыкаются призрачные наручники, и всё из рук падает. Цели охоты наручники на 12 секунд, любому другому на 3 секунды. Кусачки и нулевой жезл снимают замок, товарищ растолкает за 2 секунды, вырваться можно за 8 секунд. Цель охоты у порога или открытого Ладонью шкафа сердце уводит в изнанку. Перезарядка 40 секунд, с Засовом 30."
 	summary = "Наручники: цели охоты на 12 секунд, любому другому на 3; цель сбита или стоит в вашей печати."
 	active_msg = "Выберите цель для призрачного замка."
 	deactive_msg = "Замок гаснет в ладони."
@@ -1798,6 +1911,8 @@
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
 	if(!length(targets) || !knowledge?.shackle(user, targets[1], src))
 		heretic_revert_cast(user, knowledge?.lock_failure)
+		return
+	charge_max = knowledge.shackles_cooldown()
 
 /// Шлюз, консоль и мех забирают щелчок предметом себе, поэтому Хватка Замка идёт к ним мимо attackby.
 /obj/item/melee/touch_attack/mansus_fist/pre_attack(atom/target, mob/living/user, params, attackchain_flags, damage_multiplier)
@@ -1820,6 +1935,7 @@
 		"Урон приходит один раз за применение, сколько бы печатей ни стояло рядом.",
 		"Стены закрывают от взрыва; союзники и защищённые от магии не страдают. Перезарядка 25 секунд.",
 		"Одну печать, не трогая остальных, взрывает Открывающий удар по ней: секунда на месте, тот же урон.",
+		"Здесь же кнопка «Выбрать ключ»: Засов, Отмычка или Створ, сменить выбор можно только сбросом пути.",
 	)
 	role = HERETIC_ROLE_ATTACK
 	gain_text = "Однажды все засовы отодвинулись разом. Только тогда я услышал, сколько людей стояло у дверей."
@@ -1930,19 +2046,30 @@
 /obj/effect/proc_holder/spell/pointed/heretic_lock/can_cast(mob/user, skipcharge, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
-	return ..() && heretic_check(user, knowledge?.valid_user(user), silent, "Способность недоступна вашему пути или текущему телу.")
+	return ..() && heretic_check(user, knowledge?.valid_user(user, grab_cast_allowed(user, knowledge)), silent, "Способность недоступна вашему пути или текущему телу.")
+
+/obj/effect/proc_holder/spell/pointed/heretic_lock/proc/grab_cast_allowed(mob/living/user, datum/eldritch_knowledge/base_lock/knowledge)
+	return FALSE
 
 /obj/effect/proc_holder/spell/pointed/heretic_lock/seal
 	name = "Запечатать проход"
 	summary = "За 1 ключ печать на полу в 5 клетках на 30 секунд."
-	desc = "За 1 ключ создайте печать на свободном полу в пяти клетках на 30 секунд, даже под человеком - тогда он в клетке вашей печати. Одновременно до 4 печатей, с «Петлями лабиринта» - до 10, после вознесения - до 16. Еретики, слуги и антимагия проходят свободно. Снятая рукой в «Помощи» печать возвращает ключ. Перезарядка 8 секунд."
+	desc = "За 1 ключ создайте печать на свободном полу в пяти клетках на 30 секунд, даже под человеком - тогда он в клетке вашей печати. Одновременно до 4 печатей, с «Петлями лабиринта» - до 10, после вознесения - до 16. Еретики, слуги и антимагия проходят свободно. Снятая рукой в «Помощи» печать возвращает ключ. Перезарядка 8 секунд. Створ: раз в 5 секунд, а в крепкой хватке печать встаёт под держащим, рвёт хватку и отталкивает его."
 	active_msg = "Укажите пол для печати: без преград, можно под человеком."
 	deactive_msg = "Ключ возвращается в ладонь."
 	charge_max = 8 SECONDS
 
+/obj/effect/proc_holder/spell/pointed/heretic_lock/seal/grab_cast_allowed(mob/living/user, datum/eldritch_knowledge/base_lock/knowledge)
+	return !isnull(knowledge?.gate_grabber(user))
+
 /obj/effect/proc_holder/spell/pointed/heretic_lock/seal/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/mob/living/holder = knowledge?.gate_grabber(user)
+	if(holder)
+		if(!heretic_check(user, knowledge.combat_resource >= 1, silent, "Нужен 1 ключ; сейчас [knowledge.combat_resource]."))
+			return FALSE
+		return heretic_check(user, get_turf(target) == get_turf(holder), silent, "В хватке печать встаёт только под тем, кто вас держит.")
 	if(!heretic_require_knowledge(user, silent, /datum/eldritch_knowledge/base_lock, 1))
 		return FALSE
 	if(!heretic_check(user, length(knowledge.seals) < knowledge.seal_limit(), silent, "Достигнут предел печатей: [length(knowledge.seals)]/[knowledge.seal_limit()]. Снимите свою печать пустой рукой на намерении помощи или дождитесь её исчезновения."))
@@ -1952,8 +2079,14 @@
 /obj/effect/proc_holder/spell/pointed/heretic_lock/seal/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_lock)
-	if(!knowledge?.create_seal(targets[1], user))
+	if(knowledge?.gate_grabber(user))
+		if(!knowledge.gate_seal(user))
+			heretic_revert_cast(user, knowledge.lock_failure)
+			return
+	else if(!knowledge?.create_seal(targets[1], user))
 		heretic_revert_cast(user)
+		return
+	charge_max = knowledge.seal_cooldown()
 
 /obj/effect/proc_holder/spell/pointed/heretic_lock/bolt
 	action_icon_state = "lock_bolt"
@@ -2104,7 +2237,7 @@
 /obj/effect/proc_holder/spell/self/heretic_lock/release
 	name = "Размыкание"
 	summary = "Ваши видимые печати взрываются: 30 ушибов врагам рядом с ними."
-	desc = "Разрушьте собственные видимые печати в пяти клетках. Враги рядом с ними получают 30 ушибов, один раз за применение. Перезарядка 25 секунд."
+	desc = "Разрушьте собственные видимые печати в пяти клетках. Враги рядом с ними получают 30 ушибов, один раз за применение. Со Створом - 40 ушибов и отброс на клетку от печати. Перезарядка 25 секунд."
 	charge_max = 25 SECONDS
 
 /obj/effect/proc_holder/spell/self/heretic_lock/release/cast(list/targets, mob/living/user)
