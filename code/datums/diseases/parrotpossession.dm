@@ -25,6 +25,7 @@
 
 /datum/disease/parrot_possession/cure()
 	if(parrot && parrot.loc == affected_mob)
+		parrot.cleanup_possession_filter(affected_mob)
 		parrot.forceMove(affected_mob.drop_location())
 		affected_mob.visible_message("<span class='danger'>[parrot] насильно изгоняется из [affected_mob]!</span>", "<span class='userdanger'>[parrot] вырывается из вашей груди!</span>")
 	..()
