@@ -681,6 +681,7 @@
 #include "bugreports_2026_08.dm"
 #include "camera_photo_probe.dm"
 #include "can_inject_clothing.dm"
+#include "cluwne_masks.dm"
 #include "director_beat_cost.dm"
 #include "director_crew_relief.dm"
 #include "director_vacancies.dm"

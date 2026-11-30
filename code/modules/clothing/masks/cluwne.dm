@@ -13,7 +13,9 @@
 	var/delay = 15
 
 /obj/item/clothing/mask/gas/cluwne/Initialize(mapload)
-	.=..()
+	. = ..()
+	if(GLOB.round_type == ROUNDTYPE_EXTENDED)
+		return INITIALIZE_HINT_QDEL
 	ADD_TRAIT(src, TRAIT_NODROP, CLOTHING_TRAIT)
 	ADD_TRAIT(src, CURSED_ITEM_TRAIT, CLOTHING_TRAIT)
 
@@ -69,7 +71,9 @@
 	var/is_very_cursed = FALSE
 
 /obj/item/clothing/mask/gas/cluwne/happy_cluwne/Initialize(mapload)
-	.=..()
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return .
 	if(prob(1)) //this function pre-determines the logic of the cluwne mask. applying and reapplying the mask does not alter or change anything
 		is_cursed = TRUE
 		is_very_cursed = FALSE

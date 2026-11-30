@@ -14,7 +14,7 @@
 
 	var/mob/living/carbon/human/H = owner
 
-	if(!istype(H.wear_mask, /obj/item/clothing/mask/gas/cluwne))
+	if(GLOB.round_type != ROUNDTYPE_EXTENDED && !istype(H.wear_mask, /obj/item/clothing/mask/gas/cluwne))
 		if(!H.dropItemToGround(H.wear_mask))
 			qdel(H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/cluwne(H), ITEM_SLOT_MASK)

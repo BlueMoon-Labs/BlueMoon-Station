@@ -76,7 +76,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 	return ..()
 
 
-/mob/living/simple_animal/hostile/floor_cluwne/attack_hand(mob/living/carbon/human/M)
+	/attack_hand(mob/living/carbon/human/M)
 	..()
 	playsound(src.loc, 'sound/items/bikehorn.ogg', 50, 1)
 
