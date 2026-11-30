@@ -2508,3 +2508,107 @@
 	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
 	TEST_ASSERT(blood.collect_sound() in GLOB.heretic_blood_collect_sounds, "Обычное взыскание бьёт ударом из набора.")
 	TEST_ASSERT_EQUAL(blood.collect_sound(verdict = TRUE), GLOB.heretic_blood_cue_sounds["verdict"], "Кровный приговор бьёт своим ударом.")
+
+/datum/unit_test/proc/blood_subpath_heretic(id)
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_BLOOD)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/blood_vigor)
+	TEST_ASSERT_NULL(heretic.choose_subpath(heretic.owner.current, id), "Договор [id] выбирается на Книге обязательств.")
+	return heretic
+
+/// Ростовщик: на связь больше, долг связи сам растёт на 1 раз в 3 секунды без продления срока, Взыскать долги раз в 15 секунд.
+/datum/unit_test/heretic_blood_subpath_usurer/Run()
+	var/datum/antagonist/heretic/heretic = blood_subpath_heretic(HERETIC_SUBPATH_BLOOD_USURER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
+	TEST_ASSERT_EQUAL(blood.link_limit, 3, "Ростовщику на первой ступени Книги три связи вместо двух.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_reckoning)
+	var/obj/effect/proc_holder/spell/self/heretic_blood/reckoning/reckoning = locate() in user.mind.spell_list
+	TEST_ASSERT_NOTNULL(reckoning, "Знание даёт Взыскать долги.")
+	reckoning.cast(list(), user)
+	TEST_ASSERT_EQUAL(reckoning.charge_max, HERETIC_BLOOD_USURER_RECKONING_COOLDOWN, "Взыскать долги у Ростовщика перезаряжается 15 секунд.")
+	var/mob/living/carbon/human/victim = blood_minded_victim(get_step(user, EAST))
+	TEST_ASSERT(blood.release(user, victim), "Должник связан.")
+	var/datum/status_effect/heretic_blood_seal/seal = victim.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	var/expires = seal.expires_at
+	var/debt = seal.debt
+	seal.tick()
+	TEST_ASSERT_EQUAL(seal.debt, debt, "До срока процентов долг не растёт.")
+	seal.interest_at = world.time
+	seal.tick()
+	TEST_ASSERT_EQUAL(seal.debt, debt + 1, "Через 3 секунды долг вырос на 1.")
+	TEST_ASSERT_EQUAL(seal.expires_at, expires, "Проценты не продлевают связь.")
+	TEST_ASSERT_EQUAL(seal.interest_at, world.time + HERETIC_BLOOD_USURER_INTEREST_TIME, "Следующие проценты через 3 секунды.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT_EQUAL(blood.link_limit, 2, "Сброс договора возвращает две связи.")
+	seal.interest_at = world.time
+	seal.tick()
+	TEST_ASSERT_EQUAL(seal.debt, debt + 1, "Без Ростовщика долг сам не растёт.")
+
+/// Палач: одна связь с двойным долгом, удар клыком с 20 долга сразу взыскивает 20 раз в 20 секунд, Кровопускание с 12 долга.
+/datum/unit_test/heretic_blood_subpath_executioner/Run()
+	var/datum/antagonist/heretic/heretic = blood_subpath_heretic(HERETIC_SUBPATH_BLOOD_EXECUTIONER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
+	TEST_ASSERT_EQUAL(blood.link_limit, 1, "У Палача одна связь.")
+	TEST_ASSERT_EQUAL(blood.debt_cap, 40, "Долг связи Палача до 40.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_drain)
+	var/mob/living/carbon/human/victim = blood_minded_victim(get_step(user, EAST))
+	TEST_ASSERT(blood.release(user, victim), "Должник связан.")
+	var/datum/status_effect/heretic_blood_seal/seal = victim.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	seal.debt = HERETIC_BLOOD_EXECUTIONER_DRAIN_DEBT
+	blood.update_debt()
+	TEST_ASSERT_NULL(blood.drain_block_reason(user, victim), "Кровопускание Палача берёт с 12 долга.")
+	seal.debt = 14
+	blood.update_debt()
+	blood.on_eldritch_blade(victim, user, TRUE, null)
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), HERETIC_BLOOD_EXECUTIONER_STRIKE_DEBT * 2, "Удар клыком с 20 долга сразу взыскивает 20 долга.")
+	TEST_ASSERT_EQUAL(seal.debt, 0, "Взыскано ровно 20 из 20.")
+	TEST_ASSERT(QDELETED(seal), "Выплаченная связь закрыта.")
+	TEST_ASSERT(blood.release(user, victim), "Должник связан снова.")
+	seal = victim.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	seal.debt = 30
+	blood.update_debt()
+	COOLDOWN_RESET(blood, resource_harvest)
+	var/brute_before = victim.getBruteLoss()
+	blood.on_eldritch_blade(victim, user, TRUE, null)
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), brute_before, "Казнь раз в 20 секунд.")
+	TEST_ASSERT_EQUAL(seal.debt, 36, "Без казни удар просто копит долг.")
+
+/// Залог: удары и выстрелы должника по еретику на 30% слабее и уходят ему в долг, связь держится дальше пяти клеток и берёт пилота меха.
+/datum/unit_test/heretic_blood_subpath_bail/Run()
+	var/datum/antagonist/heretic/heretic = blood_subpath_heretic(HERETIC_SUBPATH_BLOOD_BAIL)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_drain)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_lance)
+	var/turf/origin = run_loc_floor_bottom_left
+	user.forceMove(locate(origin.x - 1, origin.y, origin.z))
+	var/mob/living/carbon/human/debtor = blood_minded_victim(locate(origin.x + 5, origin.y, origin.z))
+	TEST_ASSERT(blood.release(user, debtor), "Залог связывает цель в шести клетках.")
+	var/datum/status_effect/heretic_blood_seal/seal = debtor.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	TEST_ASSERT(seal.validate_link(), "Связь держится в шести клетках.")
+	var/debt = seal.debt
+	user.bullet_act(echo_test_bullet(debtor, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT(abs(user.getBruteLoss() - 7) < 0.01, "Пуля должника на 30% слабее: [user.getBruteLoss()].")
+	TEST_ASSERT(abs(seal.debt - debt - 1.5) < 0.01, "Половина сбережённого урона уходит в долг: [seal.debt].")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y + 2, origin.z))
+	user.bullet_act(echo_test_bullet(stranger, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), 10, "Пуля постороннего бьёт в полную силу.")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	var/turf/mech_turf = locate(origin.x + 2, origin.y + 2, origin.z)
+	var/obj/vehicle/sealed/mecha/combat/gygax/mech = allocate(/obj/vehicle/sealed/mecha/combat/gygax, mech_turf)
+	var/mob/living/carbon/human/pilot = blood_minded_victim(mech_turf)
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot, VEHICLE_CONTROL_DRIVE)
+	TEST_ASSERT_EQUAL(blood.bail_target(mech), pilot, "Щелчок по меху переводится на пилота.")
+	qdel(seal)
+	TEST_ASSERT(blood.release(user, blood.bail_target(mech)), "Залог связывает пилота меха: [blood.victim_error(user, pilot)]")
+	var/datum/status_effect/heretic_blood_seal/pilot_seal = pilot.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	TEST_ASSERT(pilot_seal?.validate_link(), "Связь с пилотом держится.")
+	pilot_seal.debt = HERETIC_BLOOD_DRAIN_DEBT
+	TEST_ASSERT(findtext(blood.drain_block_reason(user, pilot), "мехе"), "Кровопускание пилота меха не берёт.")
+	TEST_ASSERT(!blood.lance(user, pilot), "Жила пилота из меха не тянет.")
+	heretic.drop_subpath(user)
+	TEST_ASSERT(QDELETED(pilot_seal) || !pilot_seal.validate_link(), "Без Залога связь с пилотом рвётся.")
+	TEST_ASSERT(findtext(blood.victim_error(user, pilot), "контейнер"), "Без Залога пилот в мехе недоступен.")
