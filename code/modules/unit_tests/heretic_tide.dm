@@ -2149,7 +2149,7 @@
 	TEST_ASSERT(tide.release(user), "Сброс с Прибоем.")
 	TEST_ASSERT_EQUAL(get_turf(victim), near, "Первая волна притягивает цель.")
 	await_tide_backwash()
-	TEST_ASSERT_EQUAL(get_turf(victim), far, "Через секунду волна откатывает цель на клетку назад.")
+	TEST_ASSERT(victim.z == far.z && victim.x >= far.x && victim.y == far.y, "Через секунду волна откатывает цель назад, от еретика: [victim.x],[victim.y], ждали [far.x],[far.y] или дальше по невесомости.")
 
 	victim.forceMove(far)
 	victim.SetKnockdown(0)
