@@ -784,3 +784,133 @@
 		for(var/index in 2 to length(fact_line))
 			TEST_ASSERT(findtext(fact_line[1], fact_line[index]), "Текст называет «[fact_line[index]]»: [fact_line[1]]")
 	TEST_ASSERT(initial(bolt.damage) <= 30, "Длань бьёт не сильнее 30 отравления.")
+
+/// Сад: очаг Укоренения живёт 45 секунд и раз в 20 секунд даёт нарост еретику в нём, корни бьют на 6 клеток и держат 13 секунд; без Сада всё прежнее.
+/datum/unit_test/heretic_rust_subpath_garden/Run()
+	var/datum/antagonist/heretic/plain = allocate_deed_heretic(PATH_RUST)
+	var/datum/eldritch_knowledge/base_rust/plain_rust = plain.get_knowledge(/datum/eldritch_knowledge/base_rust)
+	TEST_ASSERT(plain_rust.roots_range() == HERETIC_RUST_ROOTS_RANGE && plain_rust.roots_duration() == HERETIC_RUST_ROOTS_DURATION, "Без Сада корни прежние.")
+
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_GARDEN)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_rust/rust = heretic.get_knowledge(/datum/eldritch_knowledge/base_rust)
+	var/turf/center = heretic_lead_test_spot(2, 2)
+	center = center.ChangeTurf(/turf/open/floor/plating/rust)
+	user.forceMove(center)
+	var/obj/effect/proc_holder/spell/self/heretic_power/rust/power = allocate(/obj/effect/proc_holder/spell/self/heretic_power/rust)
+	power.activate_power(user, rust)
+	var/obj/effect/heretic_combat_zone/rust/garden/zone = rust.combat_zone
+	TEST_ASSERT(istype(zone), "С Садом Укоренение ставит очаг Сада.")
+	STOP_PROCESSING(SSprocessing, zone)
+	TEST_ASSERT(abs(zone.expires_at - world.time - HERETIC_RUST_GARDEN_HEARTH_DURATION) < 1, "Очаг Сада живёт 45 секунд.")
+	rust.combat_resource = 0
+	zone.next_growth = world.time
+	zone.tick_zone(user, null)
+	TEST_ASSERT_EQUAL(rust.combat_resource, 1, "Еретик в очаге Сада получает нарост.")
+	zone.tick_zone(user, null)
+	TEST_ASSERT_EQUAL(rust.combat_resource, 1, "Нарост не чаще раза в 20 секунд.")
+	TEST_ASSERT(zone.next_growth - world.time > HERETIC_RUST_GARDEN_GROWTH - 1, "Следующий нарост через 20 секунд.")
+
+	TEST_ASSERT_EQUAL(rust.roots_range(), HERETIC_RUST_GARDEN_ROOTS_RANGE, "Корни Сада бьют на 6 клеток.")
+	var/turf/victim_spot
+	for(var/turf/place as anything in zone.field_turfs)
+		if(place != center)
+			victim_spot = place
+			break
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, victim_spot)
+	var/datum/status_effect/heretic_rust_roots/roots = victim.apply_status_effect(/datum/status_effect/heretic_rust_roots, rust, zone)
+	TEST_ASSERT_NOTNULL(roots, "Корни Сада держат цель.")
+	TEST_ASSERT(abs(roots?.duration - world.time - HERETIC_RUST_GARDEN_ROOTS_DURATION) < 1 SECONDS, "Корни Сада держат 13 секунд.")
+	victim.remove_status_effect(/datum/status_effect/heretic_rust_roots)
+	var/obj/effect/proc_holder/spell/pointed/rust_roots/roots_spell = allocate(/obj/effect/proc_holder/spell/pointed/rust_roots)
+	roots_spell.intercept_check(user, victim, TRUE)
+	TEST_ASSERT_EQUAL(roots_spell.range, HERETIC_RUST_GARDEN_ROOTS_RANGE, "Прицел корней Сада - 6 клеток.")
+	QDEL_NULL(rust.combat_zone)
+
+/// Окалина: Хватка гасит камеру до починки отвёрткой, взрыв метки на 20 секунд снимает 15 брони и возвращает её точно; без Окалины всё прежнее.
+/datum/unit_test/heretic_rust_subpath_scale/Run()
+	var/obj/machinery/camera/camera = allocate(/obj/machinery/camera, heretic_lead_test_spot(1, 0))
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, heretic_lead_test_spot(3, 3))
+	var/armor_before = victim.physiology.armor.melee
+	var/bullet_before = victim.physiology.armor.bullet
+	var/datum/antagonist/heretic/plain = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_GARDEN)
+	var/datum/eldritch_knowledge/base_rust/plain_rust = plain.get_knowledge(/datum/eldritch_knowledge/base_rust)
+	plain_rust.on_mansus_grasp(camera, plain.owner.current, TRUE, null)
+	TEST_ASSERT(camera.can_use(), "Без Окалины Хватка камеру не трогает.")
+	var/datum/eldritch_knowledge/rust_mark/plain_mark = plain.get_knowledge(/datum/eldritch_knowledge/rust_mark)
+	plain_mark.on_mark_detonated(plain.owner.current, victim)
+	TEST_ASSERT_NULL(victim.has_status_effect(/datum/status_effect/heretic_rust_scale), "Без Окалины метка броню не снимает.")
+
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_SCALE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_rust/rust = heretic.get_knowledge(/datum/eldritch_knowledge/base_rust)
+	TEST_ASSERT(rust.on_mansus_grasp(camera, user, TRUE, null), "Хватка Окалины ржавит камеру.")
+	TEST_ASSERT(!camera.can_use(), "Ржавая камера не видит.")
+	var/datum/component/mod_disruption/heretic_rust/scale = camera.GetComponent(/datum/component/mod_disruption/heretic_rust)
+	TEST_ASSERT_NOTNULL(scale, "На камере ржавая короста.")
+	TEST_ASSERT(!rust.on_mansus_grasp(camera, user, TRUE, null), "Ржавую камеру второй раз не заржавить.")
+	var/mob/living/carbon/human/engineer = allocate(/mob/living/carbon/human, heretic_lead_test_spot(1, 1))
+	var/obj/item/screwdriver/driver = allocate(/obj/item/screwdriver)
+	engineer.put_in_hands(driver)
+	TEST_ASSERT(scale.repair(engineer, driver), "Отвёртка счищает коросту.")
+	TEST_ASSERT(QDELETED(scale) && camera.can_use(), "Очищенная камера снова видит.")
+
+	var/datum/eldritch_knowledge/rust_mark/mark = heretic.get_knowledge(/datum/eldritch_knowledge/rust_mark)
+	mark.on_mark_detonated(user, victim)
+	var/datum/status_effect/heretic_rust_scale/effect = victim.has_status_effect(/datum/status_effect/heretic_rust_scale)
+	TEST_ASSERT_NOTNULL(effect, "Взрыв метки с Окалиной разъедает броню.")
+	TEST_ASSERT_EQUAL(victim.physiology.armor.melee, armor_before - HERETIC_RUST_SCALE_ARMOR, "Брони на 15 меньше.")
+	TEST_ASSERT(abs(effect?.duration - world.time - HERETIC_RUST_SCALE_ARMOR_TIME) < 1 SECONDS, "Броня ослаблена на 20 секунд.")
+	mark.on_mark_detonated(user, victim)
+	TEST_ASSERT_EQUAL(victim.physiology.armor.bullet, bullet_before - HERETIC_RUST_SCALE_ARMOR, "Повторный взрыв продлевает, а не складывает.")
+	victim.remove_status_effect(/datum/status_effect/heretic_rust_scale)
+	TEST_ASSERT_EQUAL(victim.physiology.armor.melee, armor_before, "Броня возвращается точно.")
+	TEST_ASSERT_EQUAL(victim.physiology.armor.bullet, bullet_before, "Защита от пуль возвращается точно.")
+
+/// Подкова: Ржавая поступь держится 4 секунды после схода с ржавчины, цепь бросается вплотную к ней, формация встаёт из хватки и отрывает держащего.
+/datum/unit_test/heretic_rust_subpath_shoe/Run()
+	var/datum/antagonist/heretic/plain = allocate_deed_heretic(PATH_RUST)
+	var/obj/effect/proc_holder/spell/pointed/rust_formation/plain_spell = allocate(/obj/effect/proc_holder/spell/pointed/rust_formation)
+	plain_spell.can_cast(plain.owner.current, FALSE, TRUE)
+	TEST_ASSERT(!plain_spell.usable_while_grabbed, "Без Подковы формация в хватке не встаёт.")
+
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_RUST, HERETIC_SUBPATH_RUST_SHOE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/rust_regen)
+	var/datum/eldritch_knowledge/rust_regen/regen = heretic.get_knowledge(/datum/eldritch_knowledge/rust_regen)
+	var/original_mod = user.physiology.heretic_stamina_mod
+	var/turf/plain_floor = heretic_lead_test_spot(0, 0)
+	var/turf/rust = heretic_lead_test_spot(1, 0)
+	rust = rust.ChangeTurf(/turf/open/floor/plating/rust)
+	user.forceMove(rust)
+	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "На ржавчине урон выносливости слабее.")
+	user.forceMove(plain_floor)
+	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "С Подковой стойкость держится после схода.")
+	TEST_ASSERT(abs(timeleft(regen.grace_timer) - HERETIC_RUST_SHOE_GRACE) < 1, "Запас Подковы - 4 секунды.")
+	user.adjustBruteLoss(20)
+	regen.on_life(user)
+	TEST_ASSERT(user.getBruteLoss() < 20, "С Подковой лечение держится после схода.")
+	deltimer(regen.grace_timer)
+	regen.grace_timer = null
+	regen.grace_until = world.time
+	regen.update_footing(user)
+	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod) < 0.001, "После запаса стойкость уходит.")
+
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, heretic_lead_test_spot(4, 0))
+	TEST_ASSERT(!findtext(heretic_rust_chain_block_reason(user, victim), "ржавого пола"), "С Подковой цепь бросается вплотную к ржавчине.")
+	user.forceMove(heretic_lead_test_spot(0, 3))
+	TEST_ASSERT(findtext(heretic_rust_chain_block_reason(user, victim), "вплотную"), "Вдали от ржавчины цепь не бросить.")
+
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/rust_formation)
+	var/datum/eldritch_knowledge/spell/rust_formation/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/rust_formation)
+	var/obj/effect/proc_holder/spell/pointed/rust_formation/spell = knowledge.granted_spell
+	user.forceMove(rust)
+	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human, plain_floor)
+	grabber.start_pulling(user, GRAB_AGGRESSIVE, supress_message = TRUE)
+	grabber.setGrabState(GRAB_AGGRESSIVE)
+	TEST_ASSERT(user.pulledby == grabber, "Еретика держат.")
+	TEST_ASSERT(spell.can_cast(user, FALSE, TRUE), "С Подковой формация встаёт из хватки.")
+	var/obj/structure/heretic_rust_formation/wall = heretic_rust_raise_formation(user, plain_floor)
+	TEST_ASSERT(istype(wall), "Формация встаёт на клетке держащего.")
+	TEST_ASSERT(!user.pulledby && grabber.loc != plain_floor, "Формация отрывает держащего.")
+	qdel(wall)

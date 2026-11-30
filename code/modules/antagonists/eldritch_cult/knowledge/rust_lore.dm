@@ -53,6 +53,10 @@
 	grasp_sound = pick(GLOB.heretic_rust_grasp_sounds)
 	if(!proximity_flag)
 		return FALSE
+	if(subpath_is(HERETIC_SUBPATH_RUST_SCALE))
+		var/scaled = scale_machine(user, target)
+		if(!isnull(scaled))
+			return scaled
 	if(istype(target, /obj/machinery/door))
 		var/obj/machinery/door/door = target
 		var/old_integrity = door.obj_integrity
@@ -103,6 +107,9 @@
 	cost = 1
 	route = PATH_RUST
 	var/datum/weakref/footing_body
+	/// Подкова: до этого времени сила ржавчины держится и вне её.
+	var/grace_until = 0
+	var/grace_timer
 	COOLDOWN_DECLARE(wound_mend)
 	COOLDOWN_DECLARE(limb_mend)
 
@@ -114,21 +121,46 @@
 /datum/eldritch_knowledge/rust_regen/on_body_lose(mob/living/user)
 	if(user)
 		UnregisterSignal(user, COMSIG_MOVABLE_MOVED)
+	clear_grace()
 	set_footing(null)
 
 /datum/eldritch_knowledge/rust_regen/on_death(mob/user)
+	clear_grace()
 	set_footing(null)
 
 /datum/eldritch_knowledge/rust_regen/Destroy()
+	clear_grace()
 	set_footing(null)
 	return ..()
+
+/datum/eldritch_knowledge/rust_regen/proc/clear_grace()
+	deltimer(grace_timer)
+	grace_timer = null
+	grace_until = 0
+
+/// Сила ржавчины на клетке place; с Подковой она держится HERETIC_RUST_SHOE_GRACE после схода с ржавчины.
+/datum/eldritch_knowledge/rust_regen/proc/rust_strength(mob/living/user, turf/place)
+	if(istype(place, /turf/open/floor/plating/rust))
+		grace_until = subpath_is(HERETIC_SUBPATH_RUST_SHOE) ? world.time + HERETIC_RUST_SHOE_GRACE : 0
+		return TRUE
+	if(world.time >= grace_until)
+		return FALSE
+	if(!grace_timer)
+		grace_timer = addtimer(CALLBACK(src, PROC_REF(grace_over), WEAKREF(user)), grace_until - world.time, TIMER_STOPPABLE)
+	return TRUE
+
+/datum/eldritch_knowledge/rust_regen/proc/grace_over(datum/weakref/user_ref)
+	grace_timer = null
+	var/mob/living/user = user_ref.resolve()
+	if(user)
+		update_footing(user)
 
 /datum/eldritch_knowledge/rust_regen/proc/on_body_moved(mob/living/source)
 	SIGNAL_HANDLER
 	update_footing(source)
 
 /datum/eldritch_knowledge/rust_regen/proc/update_footing(mob/living/user)
-	set_footing(user.stat != DEAD && istype(user.loc, /turf/open/floor/plating/rust) ? user : null)
+	set_footing(user.stat != DEAD && rust_strength(user, user.loc) ? user : null)
 
 /// Сниженный урон выносливости держится ровно на одном теле и только пока оно стоит на ржавчине.
 /datum/eldritch_knowledge/rust_regen/proc/set_footing(mob/living/carbon/human/body)
@@ -148,7 +180,7 @@
 		return
 	var/mob/living/living_user = user
 	update_footing(living_user)
-	if(user.stat == DEAD || !istype(get_turf(user), /turf/open/floor/plating/rust))
+	if(user.stat == DEAD || !rust_strength(living_user, get_turf(user)))
 		return
 	var/healing_multiplier = passive_values[passive_level]
 	heretic_heal_damage(living_user, 2 * healing_multiplier, 2 * healing_multiplier)
@@ -221,6 +253,7 @@
 		"Взрыв: 15 урона коррозией - 5 ожогов и 10 отравления, у синтетика вместо отравления повреждение систем.",
 		"Вещи в руках и верхняя одежда ржавеют, но не разрушаются. Взрыв даёт нарост для Укоренения.",
 		"Каждый удар ржавым клинком добавляет 5 урона коррозией: треть ожогами, остальное отравлением.",
+		"Ступень открывает выбор ржи: Сад, Окалина или Подкова - кнопка «Выбрать ржу».",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Плоть, как и металл, можно научить распаду. На острие моего клинка созревает ещё одна жизнь."
@@ -233,6 +266,10 @@
 	var/mob/living/victim = target
 	victim.apply_status_effect(/datum/status_effect/eldritch/rust)
 	return TRUE
+
+/datum/eldritch_knowledge/rust_mark/on_mark_detonated(mob/living/user, mob/living/target)
+	if(subpath_is(HERETIC_SUBPATH_RUST_SCALE) && ishuman(target) && heretic_can_affect(user, target, chargecost = 0))
+		target.apply_status_effect(/datum/status_effect/heretic_rust_scale)
 
 /datum/eldritch_knowledge/rust_mark/on_eldritch_blade(atom/target, mob/user, proximity_flag, click_parameters)
 	if(proximity_flag && isliving(target) && target != user)

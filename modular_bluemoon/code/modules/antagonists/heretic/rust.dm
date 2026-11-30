@@ -291,8 +291,8 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	if(reason)
 		return reason
 	var/mob/living/victim = target
-	if(!isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_RUST_ROOTS_RANGE)
-		return "Цель должна лежать на полу не дальше [HERETIC_RUST_ROOTS_RANGE] клеток."
+	if(!isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > roots_range())
+		return "Цель должна лежать на полу не дальше [roots_range()] клеток."
 	if(rooted_hold(victim))
 		return "Цель уже в корнях."
 	if(QDELETED(combat_zone) && QDELETED(relic_zone))
@@ -340,8 +340,24 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 /proc/heretic_rust_pry_sound(obj/item/tool)
 	return tool.tool_behaviour == TOOL_CROWBAR ? 'sound/items/crowbar.ogg' : 'sound/items/welder.ogg'
 
+/datum/eldritch_knowledge/base_rust/proc/roots_range()
+	return subpath_is(HERETIC_SUBPATH_RUST_GARDEN) ? HERETIC_RUST_GARDEN_ROOTS_RANGE : HERETIC_RUST_ROOTS_RANGE
+
+/datum/eldritch_knowledge/base_rust/proc/roots_duration()
+	return subpath_is(HERETIC_SUBPATH_RUST_GARDEN) ? HERETIC_RUST_GARDEN_ROOTS_DURATION : HERETIC_RUST_ROOTS_DURATION
+
+/// Подкова: цепь бросается и с клетки вплотную к ржавчине.
+/proc/heretic_rust_chain_ground(mob/living/user)
+	if(istype(user.loc, /turf/open/floor/plating/rust))
+		return TRUE
+	if(!isturf(user.loc) || heretic_subpath_of(user) != HERETIC_SUBPATH_RUST_SHOE)
+		return FALSE
+	return !!(locate(/turf/open/floor/plating/rust) in RANGE_TURFS(1, user.loc))
+
 /proc/heretic_rust_chain_block_reason(mob/living/user, mob/living/carbon/victim)
-	if(!istype(user.loc, /turf/open/floor/plating/rust))
+	if(!heretic_rust_chain_ground(user))
+		if(heretic_subpath_of(user) == HERETIC_SUBPATH_RUST_SHOE)
+			return "Цепь растёт из ржавого пола: встаньте на ржавчину или вплотную к ней."
 		return "Цепь растёт из ржавого пола: встаньте на ржавчину."
 	if(victim.stat == DEAD)
 		return "Цепь не тащит мёртвых."
@@ -467,10 +483,14 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	var/held_since = 0
 	var/was_anchored = FALSE
 	var/applied = FALSE
+	var/hold_time = HERETIC_RUST_ROOTS_DURATION
 
 /datum/status_effect/heretic_rust_roots/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_rust/rust, obj/effect/heretic_combat_zone/rust/hold_zone)
 	rust_ref = WEAKREF(rust)
 	hearth = hold_zone
+	if(rust)
+		hold_time = rust.roots_duration()
+		duration = hold_time
 	return ..()
 
 /datum/status_effect/heretic_rust_roots/on_apply()
@@ -488,7 +508,7 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	was_anchored = owner.anchored
 	owner.set_anchored(TRUE)
 	// Свой экземпляр не продлевает и не снимает чужой паралич.
-	restraint = new(list(owner, HERETIC_RUST_ROOTS_DURATION, TRUE))
+	restraint = new(list(owner, hold_time, TRUE))
 	roots_visual = heretic_vfx_attach(owner, HERETIC_RUST_FX_ICON, "rust_roots_grow", fade_in = 0, glow = FALSE, upright = FALSE)
 	if(roots_visual)
 		roots_visual.vis_flags |= VIS_INHERIT_DIR
@@ -585,7 +605,7 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/rust_roots
 	name = "Ржавые корни"
-	desc = "Сбитый или обессиленный враг в 5 клетках на ржавчине вашего очага через секунду врастает в пол на 10 секунд, и сердце уводит его из любой клетки очага. Корни рвут нулевой жезл, лом или сварка за 2 секунды, пленника можно растолкать. Перезарядка 40 секунд."
+	desc = "Сбитый или обессиленный враг в 5 клетках на ржавчине вашего очага через секунду врастает в пол на 10 секунд, и сердце уводит его из любой клетки очага. Корни рвут нулевой жезл, лом или сварка за 2 секунды, пленника можно растолкать. Перезарядка 40 секунд. С Садом корни бьют на 6 клеток и держат 13 секунд."
 	summary = "Сбитый враг на ржавчине очага на 10 секунд врастает в пол; увод из любой клетки очага."
 	school = "transmutation"
 	charge_max = HERETIC_RUST_ROOTS_COOLDOWN
@@ -602,6 +622,10 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	active_msg = "Вы слушаете корни под ржавым полом. Укажите сбитого врага."
 	deactive_msg = "Корни затихают."
 
+/obj/effect/proc_holder/spell/pointed/rust_roots/intercept_check(mob/user, atom/target, silent = FALSE)
+	range = heretic_subpath_of(user) == HERETIC_SUBPATH_RUST_GARDEN ? HERETIC_RUST_GARDEN_ROOTS_RANGE : initial(range)
+	return ..()
+
 /obj/effect/proc_holder/spell/pointed/rust_roots/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_rust/rust = heretic?.get_knowledge(/datum/eldritch_knowledge/base_rust)
@@ -616,7 +640,7 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/rust_formation
 	name = "Ржавая формация"
-	desc = "Стена в 4 клетках из ржавого пола или клетки вплотную к нему на 20 секунд: держит пули и закрывает обзор, вы и слуги проходите сквозь неё, а врага на клетке отбрасывает с 10 ушибами. Разбивают её оружием, ломом или сваркой - за 2 секунды. Перезарядка 15 секунд."
+	desc = "Стена в 4 клетках из ржавого пола или клетки вплотную к нему на 20 секунд: держит пули и закрывает обзор, вы и слуги проходите сквозь неё, а врага на клетке отбрасывает с 10 ушибами. Разбивают её оружием, ломом или сваркой - за 2 секунды. Перезарядка 15 секунд. С Подковой формация встаёт и из чужой хватки, а держащего на клетке отрывает от вас."
 	summary = "Стена из ржавого пола или рядом с ним на 20 секунд: держит пули, пропускает своих, врага отбрасывает."
 	school = "transmutation"
 	charge_max = HERETIC_RUST_FORMATION_COOLDOWN
@@ -689,6 +713,10 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	else
 		clear_hints()
 
+/obj/effect/proc_holder/spell/pointed/rust_formation/can_cast(mob/user, skipcharge, silent)
+	usable_while_grabbed = heretic_subpath_of(user) == HERETIC_SUBPATH_RUST_SHOE
+	return ..()
+
 /obj/effect/proc_holder/spell/pointed/rust_formation/can_target(atom/target, mob/user, silent)
 	var/reason = heretic_rust_formation_block_reason(user, target)
 	return heretic_check(user, !reason, silent, reason)
@@ -745,6 +773,8 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	for(var/mob/living/stander in place)
 		if(heretic_rust_formation_spares(stander))
 			continue
+		if(user.pulledby == stander)
+			stander.stop_pulling()
 		stander.forceMove(heretic_rust_formation_aside(user, place))
 		if(!heretic_can_affect(user, stander))
 			continue
@@ -1180,6 +1210,117 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 #undef HERETIC_RUST_PRY_VOLUME
 #undef HERETIC_RUST_FORMATION_VOLUME
 #undef HERETIC_RUST_FORMATION_FALL
+/// Сад: очаг живёт дольше и растит нарост, пока еретик в нём.
+/obj/effect/heretic_combat_zone/rust/garden
+	duration = HERETIC_RUST_GARDEN_HEARTH_DURATION
+	var/next_growth = 0
+
+/obj/effect/heretic_combat_zone/rust/garden/Initialize(mapload, datum/mind/master)
+	next_growth = world.time + HERETIC_RUST_GARDEN_GROWTH
+	return ..()
+
+/obj/effect/heretic_combat_zone/rust/garden/tick_zone(mob/living/user, list/visible)
+	. = ..()
+	if(world.time < next_growth || !(user.loc in field_turfs))
+		return
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_rust/rust = heretic?.get_knowledge(/datum/eldritch_knowledge/base_rust)
+	if(!rust || rust.combat_zone != src)
+		return
+	next_growth = world.time + HERETIC_RUST_GARDEN_GROWTH
+	rust.gain_combat_resource()
+	new /obj/effect/temp_visual/heretic_rust_creep(get_turf(src))
+
+/// Окалина: Хватка выводит из строя камеру, турель или мех; null - цель не техника.
+/datum/eldritch_knowledge/base_rust/proc/scale_machine(mob/living/user, atom/target)
+	if(istype(target, /obj/vehicle/sealed/mecha))
+		var/obj/vehicle/sealed/mecha/mech = target
+		return mech.heretic_patron_jam(user)
+	var/time
+	if(istype(target, /obj/machinery/camera))
+		time = HERETIC_RUST_SCALE_CAMERA_TIME
+	else if(istype(target, /obj/machinery/porta_turret))
+		time = HERETIC_RUST_SCALE_TURRET_TIME
+	else
+		return null
+	if(HAS_TRAIT(target, TRAIT_MOD_DISRUPTED))
+		to_chat(user, span_warning("[target] уже не работает."))
+		return FALSE
+	target.AddComponent(/datum/component/mod_disruption/heretic_rust, time)
+	new /obj/effect/temp_visual/heretic_mark_burst/rust(get_turf(target))
+	target.visible_message(span_warning("Рыжая короста стягивает [target]: механизм скрежещет и замирает."))
+	log_game("[key_name(user)] выводит из строя [target] ([target.type]) Хваткой на [DisplayTimeText(time)] в [AREACOORD(target)].")
+	return TRUE
+
+/// Ржавая короста на камере или турели: держится свой срок, сварка или отвёртка счищают её раньше.
+/datum/component/mod_disruption/heretic_rust
+	var/repairing = FALSE
+
+/datum/component/mod_disruption/heretic_rust/Initialize(duration)
+	. = ..()
+	if(. == COMPONENT_INCOMPATIBLE)
+		return
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignals(parent, list(COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)), PROC_REF(on_tool))
+
+/datum/component/mod_disruption/heretic_rust/UnregisterFromParent()
+	UnregisterSignal(parent, list(COMSIG_PARENT_EXAMINE, COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_TOOL_ACT(TOOL_SCREWDRIVER)))
+	return ..()
+
+/datum/component/mod_disruption/heretic_rust/proc/on_examine(atom/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	examine_list += span_warning("Шарниры и линзу стянула рыжая короста: механизм не работает. Сварка или отвёртка счистят её за [HERETIC_RUST_SCALE_REPAIR_TIME / (1 SECONDS)] секунды.")
+
+/datum/component/mod_disruption/heretic_rust/proc/on_tool(atom/source, mob/living/user, obj/item/tool)
+	SIGNAL_HANDLER
+	if(!repairing)
+		INVOKE_ASYNC(src, PROC_REF(repair), user, tool)
+	return TOOL_ACT_SIGNAL_BLOCKING
+
+/datum/component/mod_disruption/heretic_rust/proc/repair(mob/living/user, obj/item/tool)
+	var/atom/machine = parent
+	repairing = TRUE
+	to_chat(user, span_notice("Вы счищаете ржавую коросту с [machine]."))
+	var/done = tool.use_tool(machine, user, HERETIC_RUST_SCALE_REPAIR_TIME, volume = 50)
+	repairing = FALSE
+	if(!done || QDELETED(src))
+		return FALSE
+	machine.visible_message(span_notice("[user] счищает ржавчину с [machine], и механизм оживает."))
+	log_game("[key_name(user)] счищает ржавчину Окалины с [machine] ([machine.type]) в [AREACOORD(machine)].")
+	qdel(src)
+	return TRUE
+
+/// Окалина: взрыв Метки Ржавчины разъедает броню.
+/datum/status_effect/heretic_rust_scale
+	id = "heretic_rust_scale"
+	duration = HERETIC_RUST_SCALE_ARMOR_TIME
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = null
+	examine_text = span_warning("Броня и одежда в рыжих пятнах ржавчины: удары держат хуже.")
+	var/datum/weakref/physiology_ref
+
+/datum/status_effect/heretic_rust_scale/on_apply()
+	. = ..()
+	var/mob/living/carbon/human/victim = owner
+	if(!. || !istype(victim) || !victim.physiology?.armor)
+		return FALSE
+	physiology_ref = WEAKREF(victim.physiology)
+	shift_armor(victim.physiology, -HERETIC_RUST_SCALE_ARMOR)
+	return TRUE
+
+/datum/status_effect/heretic_rust_scale/on_remove()
+	var/datum/physiology/physiology = physiology_ref?.resolve()
+	physiology_ref = null
+	if(physiology?.armor)
+		shift_armor(physiology, HERETIC_RUST_SCALE_ARMOR)
+	return ..()
+
+/datum/status_effect/heretic_rust_scale/proc/shift_armor(datum/physiology/physiology, amount)
+	physiology.armor.melee += amount
+	physiology.armor.bullet += amount
+	physiology.armor.laser += amount
+	physiology.armor.energy += amount
+
 #undef HERETIC_RUST_HINT_COLOR
 #undef HERETIC_RUST_HINT_ALPHA
 #undef HERETIC_RUST_CHAIN_VOLUME

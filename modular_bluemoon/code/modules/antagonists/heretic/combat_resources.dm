@@ -573,7 +573,7 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/rust
 	name = "Укоренение"
-	desc = "Потратьте нарост: создайте очаг ржавчины на 30 секунд, новый заменяет прежний. Он ржавит пол 5×5 и лечит вас и ваших слуг на ржавом полу внутри границы."
+	desc = "Потратьте нарост: создайте очаг ржавчины на 30 секунд, новый заменяет прежний. Он ржавит пол 5×5 и лечит вас и ваших слуг на ржавом полу внутри границы. С Садом очаг живёт 45 секунд и раз в 20 секунд даёт нарост, пока вы в нём."
 	summary = "За нарост очаг на 30 секунд лечит вас и свиту на ржавчине."
 	action_icon_state = "rust_root"
 	knowledge_type = /datum/eldritch_knowledge/base_rust
@@ -592,7 +592,8 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/rust/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/rust(get_turf(user), user.mind)
+	var/zone_type = knowledge.subpath_is(HERETIC_SUBPATH_RUST_GARDEN) ? /obj/effect/heretic_combat_zone/rust/garden : /obj/effect/heretic_combat_zone/rust
+	knowledge.combat_zone = new zone_type(get_turf(user), user.mind)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/rust(get_turf(user))
 	playsound(user, pick(GLOB.heretic_rust_root_sounds), 65, TRUE)
