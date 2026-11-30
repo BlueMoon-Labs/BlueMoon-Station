@@ -2415,14 +2415,14 @@
 	description = "BEAR — символы 446-й специальной разведывательной группы Charlie-отряда USCM."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/bear_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/usec_patch
 	name = "USEC Patch"
 	description = "USEC — стандартная символика солдат-контрактников PCCMG. Как говорят: всегда настороже, всегда под наблюдением."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/usec_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/transparent_gloves
 	name = "Transparent Gloves"
