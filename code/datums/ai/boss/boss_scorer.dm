@@ -27,7 +27,7 @@
 
 ///Труп при живом враге уходит ниже любой живой цели: ни уязвимость, ни бонус
 ///текущей цели, ни старая обида не держат босса над телом, пока его бьют
-/datum/target_scorer/boss/score(datum/ai_controller/controller, atom/candidate, atom/current_target, candidate_distance)
+/datum/target_scorer/boss/score(datum/ai_controller/controller, atom/candidate, atom/current_target, candidate_distance, list/threat_flags)
 	. = ..()
 	var/mob/living/living_candidate = candidate
 	if(isliving(living_candidate) && living_candidate.stat == DEAD && controller.boss_live_enemy_near(living_candidate))
