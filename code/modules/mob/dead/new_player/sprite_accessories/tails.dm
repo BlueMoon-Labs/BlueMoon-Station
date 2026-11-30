@@ -200,12 +200,12 @@
 	icon_state = "twocat"
 	matrixed_sections = MATRIX_RED
 
-/datum/sprite_accessory/tails/mam_tails/twocat // BlueMoon addition
+/datum/sprite_accessory/tails/mam_tails/twocatalt // BlueMoon addition
 	name = "Cat, Double, Alt"
 	icon_state = "twocatalt"
 	matrixed_sections = MATRIX_RED_BLUE
 
-/datum/sprite_accessory/tails_animated/mam_tails_animated/twocat // BlueMoon addition
+/datum/sprite_accessory/tails_animated/mam_tails_animated/twocatalt // BlueMoon addition
 	name = "Cat, Double, Alt"
 	icon_state = "twocatalt"
 	matrixed_sections = MATRIX_RED_BLUE
@@ -621,13 +621,3 @@
 	name = "Wolf"
 	icon_state = "wolf"
 	matrixed_sections = MATRIX_RED
-
-/datum/sprite_accessory/tails/mam_tail/takahiro_kitsune
-	name = "Takahiro Kitsune Tails"
-	icon_state = "7sune"
-	matrixed_sections = MATRIX_RED_GREEN
-
-/datum/sprite_accessory/tails_animated/mam_tails_animated/takahiro_kitsune
-	name = "Takahiro Kitsune Tails"
-	icon_state = "7sune"
-	matrixed_sections = MATRIX_RED_GREEN
