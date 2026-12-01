@@ -28,7 +28,7 @@
 	. = ..()
 	name = "Open Domain Information"
 
-/datum/action/avatar_domain_info/Trigger(mob/clicker, trigger_flags)
+/datum/action/avatar_domain_info/Trigger(trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -42,7 +42,7 @@
 	required_mobility_flags = NONE
 	check_flags = AB_CHECK_ALIVE
 
-/datum/action/bitrunning_emergency_disconnect/Trigger(mob/clicker, trigger_flags)
+/datum/action/bitrunning_emergency_disconnect/Trigger(trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -120,23 +120,31 @@
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	outdoors = FALSE
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 	luminosity = 1
 
 /area/icemoon/underground/explored/virtual_domain
 	name = "Virtual Domain Ice Ruins"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 	luminosity = 1
 
 /area/ruin/space/virtual_domain
 	name = "Virtual Domain Unexplored Location"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 
 /area/space/virtual_domain
 	name = "Virtual Domain Space"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 
 /area/virtual_domain/protected_space
 	name = "Virtual Domain Safe Zone"
@@ -236,15 +244,32 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /obj/machinery/conveyor/auto
 	var/inverted = FALSE
 
+/obj/machinery/conveyor/auto/inverted
+	verted = -1
+	icon_state = "conveyor_map_inverted"
+
 /obj/effect/mapping_helpers/atom_injector/obj_flag
 	var/inject_flags = NONE
 	var/target_type = null
+
+/obj/effect/mapping_helpers/atom_injector/obj_flag/Initialize(mapload)
+	. = ..()
+	if(target_type && inject_flags && loc)
+		for(var/obj/target as anything in loc)
+			if(target != src && istype(target, target_type))
+				target.obj_flags |= inject_flags
+	return INITIALIZE_HINT_QDEL
 
 /mob/living/basic/alien/queen/large
 	var/can_plant_weeds = FALSE
 
 /obj/machinery/biogenerator/food_replicator
 	var/biomass = 0
+
+/obj/machinery/biogenerator/food_replicator/Initialize(mapload)
+	. = ..()
+	if(biomass > 0)
+		points += biomass
 
 /turf/closed/indestructible/rock/snow/ice/ore
 	icon = 'icons/turf/walls.dmi'
@@ -272,7 +297,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	animate(src, alpha = 0, time = fade_time, flags = ANIMATION_PARALLEL)
 
 /mob/proc/get_faction()
-	return faction
+	return faction?.Copy()
 
 /mob/proc/add_faction(factions)
 	if(isnull(factions))
@@ -322,6 +347,8 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /datum/round_event_control/bitrunning_glitch/proc/validate_servers()
 	active_servers.Cut()
 	for(var/obj/machinery/quantum_server/server in SSmachines.get_machines_by_type(/obj/machinery/quantum_server))
+		if(QDELETED(server) || !server.is_ready || !server.is_operational || server.domain_completed)
+			continue
 		var/datum/lazy_template/virtual_domain/domain = server.generated_domain
 		if(isnull(domain) || domain.difficulty == BITRUNNER_DIFFICULTY_NONE)
 			continue
@@ -374,22 +401,23 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(!length(cyber_control.active_servers))
 		return WAITING_FOR_SOMETHING
 
-	var/datum/weakref/server_ref = pick(cyber_control.active_servers)
-	var/obj/machinery/quantum_server/unlucky_server = server_ref?.resolve()
-	if(isnull(unlucky_server))
-		return WAITING_FOR_SOMETHING
+	var/list/datum/weakref/candidates = cyber_control.active_servers.Copy()
+	while(length(candidates))
+		var/datum/weakref/server_ref = pick_n_take(candidates)
+		var/obj/machinery/quantum_server/unlucky_server = server_ref?.resolve()
+		if(isnull(unlucky_server) || QDELETED(unlucky_server) || !unlucky_server.is_ready || !unlucky_server.is_operational || unlucky_server.domain_completed)
+			continue
+		if(!unlucky_server.validate_mutation_candidates())
+			continue
 
-	cyber_control.active_servers.Cut()
-	if(!unlucky_server.validate_mutation_candidates())
-		return WAITING_FOR_SOMETHING
+		var/mob/spawned = unlucky_server.setup_glitch(forced_role)
+		if(isnull(spawned))
+			continue
 
-	var/mob/spawned = unlucky_server.setup_glitch(forced_role)
-	if(isnull(spawned))
-		return  WAITING_FOR_SOMETHING
+		spawned_mobs += spawned
+		return SUCCESSFUL_SPAWN
 
-	spawned_mobs += spawned
-
-	return SUCCESSFUL_SPAWN
+	return WAITING_FOR_SOMETHING
 
 /datum/outfit/echolocator
 	name = "Bitrunning Echolocator"
@@ -552,17 +580,19 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 			if(reserved)
 				dynamic_server.release_hostile_ghost_spawn_slot()
 			return
+	var/obj/machinery/quantum_server/server = dynamic_server
 	var/turf/chosen_turf = dynamic_spawn_turf
 	var/mob/living/spawned = ..()
 	if(dynamic_domain_spawn)
-		if(!QDELETED(spawned))
-			if(chosen_turf && get_turf(spawned) != chosen_turf)
-				spawned.forceMove(chosen_turf)
-			dynamic_server?.sync_hostile_ghost_spawner_uses()
-			dynamic_server?.hostile_ghost_spawns_exhausted()
-		else if(reserved)
-			dynamic_server?.release_hostile_ghost_spawn_slot()
 		dynamic_spawn_turf = null
+		if(!QDELETED(server))
+			if(!QDELETED(spawned))
+				if(chosen_turf && get_turf(spawned) != chosen_turf)
+					spawned.forceMove(chosen_turf)
+				server.sync_hostile_ghost_spawner_uses()
+				server.hostile_ghost_spawns_exhausted()
+			else if(reserved)
+				server.release_hostile_ghost_spawn_slot()
 	return spawned
 
 /obj/effect/mob_spawn/human/virtual_domain/proc/spawn_ghost_at(mob/user, turf/T)
@@ -594,13 +624,17 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		return FALSE
 
 	dynamic_spawn_turf = T
+	var/obj/machinery/quantum_server/server = dynamic_server
 	var/mob/living/spawned = create(ckey = user.ckey, load_character = can_load_appearance, reserved = TRUE)
 	if(QDELETED(spawned))
 		to_chat(user, span_warning("Не удалось создать роль. Попробуйте другое место или сообщите кодору."))
 		return FALSE
+	if(QDELETED(server))
+		qdel(spawned)
+		return FALSE
 	if(get_turf(spawned) != T)
 		spawned.forceMove(T)
-	dynamic_server.materialize_hostile_ghost(spawned)
+	server.materialize_hostile_ghost(spawned)
 	return TRUE
 
 /obj/effect/mob_spawn/human/virtual_domain/special(mob/living/spawned_mob)
@@ -738,6 +772,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	gloves = /obj/item/clothing/gloves/combat
 	shoes = /obj/item/clothing/shoes/combat
 	mask = /obj/item/clothing/mask/balaclava
+	implants = list(/obj/item/implant/weapons_auth)
 
 /datum/outfit/virtual_syndicate/post_equip(mob/living/carbon/human/user, visuals_only)
 	user.add_faction(ROLE_SYNDICATE)
@@ -774,6 +809,10 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		return FALSE
 	if(!server || QDELETED(server) || !server.is_turf_in_domain(T))
 		return FALSE
+	if(server.generated_domain && server.generated_domain.ghost_spawn_zone_restricted)
+		var/area/turf_area = get_area(T)
+		if(!turf_area || !(turf_area.area_flags & VIRTUAL_GHOST_SPAWN_ALLOWED))
+			return FALSE
 	forceMove(T)
 	return TRUE
 
@@ -802,7 +841,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	selection_finished = TRUE
 	if(server && !QDELETED(server))
 		server.hostile_spawn_cameras -= src
-	clear_alert("hostile_spawn_cancel")
+	clear_alert("hostile_spawn_cancel", TRUE)
 	var/mob/dead/observer/G = original_ghost
 	original_ghost = null
 	if(ckey)
@@ -825,7 +864,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	selection_finished = TRUE
 	if(server && !QDELETED(server))
 		server.hostile_spawn_cameras -= src
-	clear_alert("hostile_spawn_cancel")
+	clear_alert("hostile_spawn_cancel", TRUE)
 	if(original_ghost && !QDELETED(original_ghost))
 		qdel(original_ghost)
 	original_ghost = null
@@ -834,8 +873,16 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /mob/camera/hostile_domain_spawn/Destroy()
 	if(server && !QDELETED(server))
 		server.hostile_spawn_cameras -= src
-	if(!selection_finished && original_ghost && !QDELETED(original_ghost))
-		qdel(original_ghost)
+	if(!selection_finished)
+		clear_alert("hostile_spawn_cancel", TRUE)
+		if(ckey)
+			var/mob/dead/observer/G = original_ghost
+			original_ghost = null
+			if(!G || QDELETED(G))
+				G = new /mob/dead/observer(get_turf(src) || get_turf(server))
+			transfer_ckey(G)
+		else if(original_ghost && !QDELETED(original_ghost))
+			qdel(original_ghost)
 	original_ghost = null
 	server = null
 	spawner = null
@@ -889,6 +936,8 @@ SUBSYSTEM_DEF(bitrunning)
 
 /datum/controller/subsystem/bitrunning/proc/pick_secondary_loot(completed_domain)
 	var/datum/lazy_template/virtual_domain/domain = completed_domain
+	if(!domain || QDELETED(domain))
+		return /obj/item/paper/paperslip/bitrunning_error
 	var/choice
 
 	if(counterlist_sum(domain.secondary_loot))

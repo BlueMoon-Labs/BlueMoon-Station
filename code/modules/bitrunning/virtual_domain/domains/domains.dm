@@ -9,6 +9,7 @@
 	key = "abductor_ship"
 	ambient_sounds = SPACE
 	map_name = "abductor_ship"
+	mob_modules = list(/datum/modular_mob_segment/abductor_agents)
 	reward_points = BITRUNNER_REWARD_MEDIUM
 	forced_outfit = /datum/outfit/bitductor
 
@@ -115,10 +116,12 @@
 	return
 
 /obj/machinery/button/door/indestructible/ancient_milsim/on_attack_hand(mob/user)
+	if(panel_open || (machine_stat & (NOPOWER|BROKEN)) || (device && device.next_activate > world.time) || !allowed(user))
+		return ..()
+
 	. = ..()
-	if(.)
-		return
-	qdel(src)
+	if(!.)
+		qdel(src)
 
 /obj/machinery/door/poddoor/ancient_milsim
 	name = "fog of war"
@@ -397,6 +400,13 @@
 
 	add_points(gulp_amount / 20)
 
+/datum/lazy_template/virtual_domain/beach_bar/Destroy(force)
+	for(var/obj/item/reagent_containers/food/drinks/drink as anything in bar_drinks)
+		if(!QDELETED(drink))
+			UnregisterSignal(drink, COMSIG_GLASS_DRANK)
+	bar_drinks.Cut()
+	return ..(force)
+
 /datum/lazy_template/virtual_domain/blood_drunk_miner
 	name = "Sanguine Excavation"
 	cost = BITRUNNER_COST_MEDIUM
@@ -418,14 +428,18 @@
 	reward_points = BITRUNNER_REWARD_LOW
 	domain_flags = DOMAIN_NO_NOHIT_BONUS
 
+	var/list/obj/item/fishing_rod/fishing_rods = list()
+
 /datum/lazy_template/virtual_domain/breeze_bay/setup_domain(list/created_atoms)
 	. = ..()
 
+	fishing_rods = list()
 	for(var/obj/item/fishing_rod/rod in created_atoms)
+		fishing_rods += rod
 		RegisterSignal(rod, COMSIG_FISHING_ROD_CAUGHT_FISH, PROC_REF(on_fish_caught))
 
 	// Добавляем перила вдоль деревянного пирса, чтобы он выглядел как нормальный док.
-	var/datum/turf_reservation/current_reservation = reservations[length(reservations)]
+	var/datum/turf_reservation/current_reservation = length(reservations) ? reservations[length(reservations)] : null
 	if(current_reservation)
 		for(var/turf/pier as anything in current_reservation.reserved_turfs)
 			if(!istype(pier, /turf/open/floor/wood/large))
@@ -437,7 +451,7 @@
 				if(!istype(adjacent, /turf/open/water/beach))
 					continue
 				var/obj/structure/railing/railing = new(pier)
-				railing.dir = direction
+				railing.setDir(direction)
 				railing.ini_dir = direction
 				break
 
@@ -448,6 +462,13 @@
 		return
 
 	add_points(10)
+
+/datum/lazy_template/virtual_domain/breeze_bay/Destroy(force)
+	for(var/obj/item/fishing_rod/rod as anything in fishing_rods)
+		if(!QDELETED(rod))
+			UnregisterSignal(rod, COMSIG_FISHING_ROD_CAUGHT_FISH)
+	fishing_rods.Cut()
+	return ..(force)
 
 /datum/lazy_template/virtual_domain/bubblegum
 	name = "Blood-Soaked Lair"
@@ -592,6 +613,7 @@
 			istype(target, /mob/living/simple_animal/hostile/syndicate))
 			target.maxHealth = min(target.maxHealth, 60)
 			target.health = target.maxHealth
+			target.updatehealth()
 			target.melee_damage_lower = min(target.melee_damage_lower, 5)
 			target.melee_damage_upper = min(target.melee_damage_upper, 8)
 			target.faction = list("vdom_fake_crew")
@@ -1007,6 +1029,9 @@
 	announce_to_ghosts = TRUE
 	ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain/ancient_milsim
 	ghost_spawn_limit = 4
+	// Карта разделена fog of war: гост-роли через камеру спавнятся только в левой
+	// зоне обороны (area с VIRTUAL_GHOST_SPAWN_ALLOWED), правая — зона атаки.
+	ghost_spawn_zone_restricted = TRUE
 	cost = BITRUNNER_COST_HIGH
 	desc = "Воссоздайте события давно минувшей «горячей» части Пограничной войны в роли ударной группы Солариан, зачищающей базы CIN; при поддержке энтузиастов-реконструкторов SolFed. Многопользовательское прохождение и тщательная подготовка настоятельно рекомендуются."
 	completion_loot = list(
@@ -1022,6 +1047,7 @@
 	ambient_sounds = AWAY_MISSION
 	map_name = "skyrat_ancientmilsim"
 	reward_points = BITRUNNER_REWARD_HIGH
+	is_modular = TRUE
 	mob_modules = list(/datum/modular_mob_segment/cin_mobs)
 	secondary_loot = list(
 		/obj/item/stack/spacecash/c500 = 3,
@@ -1054,34 +1080,42 @@
 /area/virtual_domain/ancient_milsim
 	name = "intro_2"
 	icon_state = "unknown"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS | VIRTUAL_GHOST_SPAWN_ALLOWED
 
 /area/virtual_domain/ancient_milsim/entrance
 	name = "'Time Of Valor 2' Entrance Area"
 	icon_state = "awaycontent1"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/janitor
 	name = "'Time Of Valor 2' Janitor's Closet"
 	icon_state = "awaycontent2"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/medbay
 	name = "'Time Of Valor 2' Medbay"
 	icon_state = "awaycontent3"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/atrium
 	name = "'Time Of Valor 2' Atrium"
 	icon_state = "awaycontent4"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/hallway
 	name = "'Time Of Valor 2' Hallway"
 	icon_state = "awaycontent5"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/maintenance
 	name = "'Time Of Valor 2' Maintenance Tunnel"
 	icon_state = "awaycontent7"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/loot_camp
 	name = "'Time Of Valor 2' CIN Encampment"
 	icon_state = "awaycontent7"
+	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 
 /area/virtual_domain/ancient_milsim/snpc_ground
 	name = "'Time Of Valor 2' SNPC Fighting Ground"

@@ -6,7 +6,9 @@
 /obj/effect/landmark/bitrunning/mob_segment/proc/spawn_mobs(turf/origin, datum/modular_mob_segment/segment)
 	var/list/mob/living/spawned_mobs = list()
 
-	spawned_mobs += segment.spawn_mobs(origin)
+	var/list/spawned_result = segment.spawn_mobs(origin)
+	if(length(spawned_result))
+		spawned_mobs += spawned_result
 
 	SEND_SIGNAL(src, COMSIG_BITRUNNING_MOB_SEGMENT_SPAWNED, spawned_mobs)
 
@@ -39,7 +41,7 @@
 	var/list/turf/nearby = list()
 	var/datum/turf_reservation/origin_reservation = SSmapping.used_turfs[origin]
 	for(var/turf/tile as anything in RANGE_TURFS(2, origin))
-		if(isspaceturf(tile))
+		if(isspaceturf(tile) || islava(tile) || ischasm(tile) || isopenspaceturf(tile) || istype(tile, /turf/open/water))
 			continue
 		if(origin_reservation && SSmapping.used_turfs[tile] != origin_reservation)
 			continue
@@ -93,6 +95,12 @@
 	mobs = list(
 		/mob/living/simple_animal/hostile/syndicate/melee/sword/space/stormtrooper,
 		/mob/living/simple_animal/hostile/syndicate/ranged/space/stormtrooper,
+	)
+
+/datum/modular_mob_segment/abductor_agents
+	mobs = list(
+		/mob/living/simple_animal/hostile/abductor/melee,
+		/mob/living/simple_animal/hostile/abductor/ranged,
 	)
 
 /datum/modular_mob_segment/bears
@@ -229,6 +237,7 @@
 	key = "Virtual Domain"
 	place_on_top = FALSE
 	var/announce_to_ghosts = FALSE
+	var/ghost_spawn_zone_restricted = FALSE
 	var/start_time
 
 	var/cost = BITRUNNER_COST_NONE
@@ -263,10 +272,20 @@
 /datum/lazy_template/virtual_domain/proc/can_view_reward(scanner_tier, server_points)
 	return difficulty < (scanner_tier + 1) && cost <= server_points + 3
 
+/datum/lazy_template/virtual_domain/New()
+	. = ..()
+	ghost_spawners = ghost_spawners?.Copy()
+	ghost_spawn_anchors = ghost_spawn_anchors?.Copy()
+	secondary_loot = secondary_loot?.Copy()
+	mob_modules = mob_modules?.Copy()
+	completion_loot = completion_loot?.Copy()
+	ambient_sounds = ambient_sounds?.Copy()
+
 /datum/lazy_template/virtual_domain/Destroy(force)
 	QDEL_LIST(ghost_spawners)
 	ghost_spawn_anchors.Cut()
-	. = ..()
+	secondary_loot.Cut()
+	. = ..(TRUE)
 
 /datum/lazy_template/virtual_domain/proc/add_points(points_to_add = 1)
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_GOAL_POINT, points_to_add)

@@ -4,6 +4,7 @@
 	obj_damage = 40
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES //Bitflags. Set to ENVIRONMENT_SMASH_STRUCTURES to break closets,tables,racks, etc; ENVIRONMENT_SMASH_WALLS for walls; ENVIRONMENT_SMASH_RWALLS for rwalls
 	var/atom/target
+	var/datum/weakref/virtual_domain_server
 	var/ranged = FALSE
 	var/rapid = 0 //How many shots per volley.
 	var/rapid_fire_delay = 2 //Time between rapid fire shots
@@ -451,11 +452,21 @@
 			if(can_see(targets_from, hostile_machine, vision_range) && CanAttack(hostile_machine))
 				. += hostile_machine
 
+/mob/living/simple_animal/hostile/proc/turf_allowed_by_virtual_domain(turf/candidate)
+	if(!virtual_domain_server)
+		return TRUE
+	var/obj/machinery/quantum_server/domain_server = virtual_domain_server.resolve()
+	if(QDELETED(domain_server))
+		return FALSE
+	return domain_server.is_turf_in_domain(candidate)
+
 // Please do not add one-off mob AIs here, but override this function for your mob
 /mob/living/simple_animal/hostile/CanAttack(atom/the_target)//Can we actually attack a possible target?
 	if(isturf(the_target) || !the_target) // bail out on invalids
 		return FALSE
 	if(!src.loc || QDELETED(src)) // we're being destroyed or already removed from world
+		return FALSE
+	if(!turf_allowed_by_virtual_domain(get_turf(the_target)))
 		return FALSE
 	if(!can_damage_objects && isobj(the_target))
 		return FALSE

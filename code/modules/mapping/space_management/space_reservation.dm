@@ -93,11 +93,17 @@
 	return ..()
 
 /datum/turf_reservation/proc/free_turf(turf/reserved)
-	LAZYINITLIST(SSmapping.unused_turfs["[reserved.z]"])
-	SSmapping.unused_turfs["[reserved.z]"] += reserved
-	reserved.flags_1 |= UNUSED_RESERVATION_TURF_1
-	GLOB.areas_by_type[world.area].contents += reserved
-	reserved.ChangeTurf(turf_type, turf_type, changeturf_flags)
+	if(QDELETED(reserved))
+		return
+	reserved.empty(null)
+	var/turf/freed = reserved.ChangeTurf(turf_type, turf_type, CHANGETURF_DEFER_CHANGE)
+	if(QDELETED(freed))
+		return
+	LAZYINITLIST(SSmapping.unused_turfs["[freed.z]"])
+	SSmapping.unused_turfs["[freed.z]"] += freed
+	freed.flags_1 |= UNUSED_RESERVATION_TURF_1
+	GLOB.areas_by_type[world.area].contents += freed
+	CALCULATE_ADJACENT_TURFS(freed)
 
 /// Освобождает клетки по частям между тиками и удаляет резервацию, когда отдаст последнюю.
 /datum/turf_reservation/proc/release_gradually()
