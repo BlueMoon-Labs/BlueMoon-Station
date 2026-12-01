@@ -287,14 +287,10 @@ GLOBAL_LIST_EMPTY(explosions)
 	SSlighting.postpone(postponeCycles)
 	SSmachines.postpone(postponeCycles)
 
-	if(heavy_impact_range > 1)
-		var/datum/effect_system/explosion/E
-		if(smoke)
-			E = new /datum/effect_system/explosion/smoke
-		else
-			E = new
-		E.set_up(epicenter)
-		E.start()
+	if(devastation_range > 0 || heavy_impact_range > 0 || light_impact_range > 0)
+		new /obj/effect/temp_visual/explosion/particle_blast(epicenter, max_range, devastation_range, heavy_impact_range)
+	if(smoke && heavy_impact_range > 1)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(do_smoke), 2, epicenter), 0.5 SECONDS)
 
 	EX_PREPROCESS_CHECK_TICK
 

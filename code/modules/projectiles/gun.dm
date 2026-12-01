@@ -24,6 +24,8 @@
 
 	var/gun_flags = NONE
 	var/fire_sound = "gunshot"
+	/// Whether live shots emit smoke from the barrel.
+	var/barrel_smoke_on_shoot = FALSE
 	var/suppressed = null					//whether or not a message is displayed when fired
 	var/can_suppress = FALSE
 	var/can_unsuppress = TRUE
@@ -307,6 +309,9 @@
 				user.visible_message("<span class='danger'>[user] стреляет из [src] в упор по [pbtarget]!</span>", null, null, COMBAT_MESSAGE_RANGE)
 			else
 				user.visible_message("<span class='danger'>[user] стреляет из [src]!</span>", null, null, COMBAT_MESSAGE_RANGE)
+
+	if(barrel_smoke_on_shoot)
+		emit_barrel_smoke(user, pbtarget)
 
 /obj/item/gun/emp_act(severity)
 	. = ..()

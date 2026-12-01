@@ -281,6 +281,9 @@
 		hitx = target.pixel_x + rand(-8, 8)
 		hity = target.pixel_y + rand(-8, 8)
 
+	if(target_loca && target.projectile_debris_icon_state && !nodamage && damage > 0 && (damage_type == BRUTE || damage_type == BURN))
+		emit_impact_particles(target_loca, target, hitx, hity)
+
 	if(!nodamage && (damage_type == BRUTE || damage_type == BURN) && iswallturf(target_loca) && prob(75))
 		var/turf/closed/wall/W = target_loca
 		if(impact_effect_type && !hitscan)
