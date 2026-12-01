@@ -42,6 +42,11 @@
 
 /datum/metadollar_shop_item/item
 	var/obj/item/spawn_type
+	/// Optional override for items that update their icon state during initialization.
+	var/preview_icon_state
+
+/datum/metadollar_shop_item/item/proc/get_preview_type()
+	return spawn_type
 
 /datum/metadollar_shop_item/item/queue_delivery(client/C)
 	if(!ispath(spawn_type, /obj/item))
@@ -56,6 +61,9 @@
 	var/round_limit_key = null
 	var/list/disallowed_modes = null
 	var/disallowed_mode_message = "Этот жетон недоступен в текущем режиме игры."
+
+/datum/metadollar_shop_item/item/antag_token/get_preview_type()
+	return token_spawn_type
 
 /datum/metadollar_shop_item/item/antag_token/try_purchase(client/C)
 	if(!C?.ckey)
@@ -91,6 +99,7 @@
 	cost = 50
 	catalog = METADOLLAR_CATALOG_LEGIT
 	spawn_type = /obj/item/stack/metadollar/fifty
+	preview_icon_state = "metadollar50"
 
 /datum/metadollar_shop_item/item/insulated_gloves
 	name = "Изолированные перчатки"

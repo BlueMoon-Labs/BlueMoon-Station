@@ -14,7 +14,11 @@
 		ui = new(user, src, "MetadollarShop")
 		ui.open()
 
+/datum/metadollar_shop/ui_assets(mob/user)
+	return list(get_asset_datum(/datum/asset/spritesheet_batched/metadollar_shop))
+
 /datum/metadollar_shop/proc/build_catalog_list(catalog_key)
+	var/datum/asset/spritesheet_batched/metadollar_shop/sprites = get_asset_datum(/datum/asset/spritesheet_batched/metadollar_shop)
 	var/list/out = list()
 	for(var/T in subtypesof(/datum/metadollar_shop_item/item))
 		if(T == /datum/metadollar_shop_item/item)
@@ -32,6 +36,7 @@
 			"desc" = I.desc,
 			"cost" = I.cost,
 			"minPlayers" = I.minimum_players,
+			"sprite" = sprites.icon_class_name(sprites.sprite_id(T)),
 		))
 		qdel(I)
 	return out
@@ -64,7 +69,8 @@
 			tgui_alert_async(topupper, "Для пополнения счёта напишите \"SmiLeY\"/\"5mi1ey_owo\". Спасибо!", "Пополнение счёта")
 			return TRUE
 		if("toggle_smuggle")
-			inteq_mode = !inteq_mode
+			var/enabled = islist(params) ? params["enabled"] : null
+			inteq_mode = isnull(enabled) ? !inteq_mode : enabled == TRUE
 			return TRUE
 		if("buy")
 			var/id = params["id"]
@@ -85,3 +91,23 @@
 			qdel(entry)
 			return TRUE
 	return FALSE
+
+/datum/asset/spritesheet_batched/metadollar_shop
+	name = "metadollar_shop"
+
+/datum/asset/spritesheet_batched/metadollar_shop/proc/sprite_id(entry_type)
+	return replacetext(copytext("[entry_type]", 2), "/", "-")
+
+/datum/asset/spritesheet_batched/metadollar_shop/create_spritesheets()
+	for(var/entry_type in subtypesof(/datum/metadollar_shop_item/item))
+		var/datum/metadollar_shop_item/item/entry = new entry_type()
+		var/obj/item/preview_type = entry.get_preview_type()
+		var/preview_icon_state = entry.preview_icon_state
+		qdel(entry)
+		if(!preview_type)
+			continue
+		var/icon_file = initial(preview_type.icon)
+		var/icon_state = preview_icon_state || initial(preview_type.icon_state)
+		if(!icon_file || copytext("[icon_file]", -4) != ".dmi" || !length(icon_state) || !icon_exists(icon_file, icon_state))
+			continue
+		insert_icon(sprite_id(entry_type), uni_icon(icon_file, icon_state, SOUTH, color = initial(preview_type.color)))

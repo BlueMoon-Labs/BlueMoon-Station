@@ -1,0 +1,68 @@
+import { fireEvent, render } from '@testing-library/react';
+import { combineReducers, createStore, setGlobalStore } from 'common/redux';
+
+import { backendReducer, backendUpdate } from '../backend';
+import { debugReducer } from '../debug';
+import { MetadollarShop } from './MetadollarShop';
+
+const gloves = { id: 'gloves', name: 'Перчатки', desc: 'Жёлтые перчатки.', cost: 10 };
+const token = { id: 'token', name: 'Жетон', desc: 'Подпольный заказ.', cost: 250, minPlayers: 50 };
+
+const setup = (data = {}) => {
+  let now = Date.now();
+  jest.spyOn(Date, 'now').mockImplementation(() => (now += 100));
+  const topic = jest.fn();
+  global.Byond = { winset: () => {}, topic };
+  const store = createStore(combineReducers({ backend: backendReducer, debug: debugReducer }));
+  setGlobalStore(store);
+  store.dispatch(backendUpdate({
+    config: { interface: 'MetadollarShop' },
+    data: { balance: 100, onlinePlayers: 20, legit: [gloves], smuggle: [token], ...data },
+  }));
+  const ui = render(<MetadollarShop />);
+  const update = (data) => {
+    store.dispatch(backendUpdate({ data }));
+    ui.rerender(<MetadollarShop />);
+  };
+  return { ...ui, topic, update };
+};
+
+afterEach(() => jest.restoreAllMocks());
+
+test('поиск учитывает описание и сбрасывается при переключении каталога', () => {
+  const ui = setup();
+  const search = ui.getByRole('searchbox');
+  fireEvent.change(search, { target: { value: 'ЖЕЛТЫЕ' } });
+  expect(ui.getByText(gloves.name)).toBeTruthy();
+  fireEvent.change(search, { target: { value: 'Жетон' } });
+  expect(ui.getByText(/Ничего не найдено/)).toBeTruthy();
+
+  fireEvent.click(ui.getByRole('button', { name: 'Подпольный каталог' }));
+  expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
+    type: 'act/toggle_smuggle',
+    payload: JSON.stringify({ enabled: 1 }),
+  }));
+  ui.update({ inteqMode: 1 });
+
+  expect(search.value).toBe('');
+  expect(ui.getByText(token.name)).toBeTruthy();
+  expect(ui.queryByText(gloves.name)).toBeNull();
+});
+
+test('покупка недоступна, пока не выполнены оба условия', () => {
+  const ui = setup({ inteqMode: 1 });
+  const buy = ui.getByRole('button', { name: /Купить: Жетон/ });
+  expect(ui.getByText(/Онлайн: 20 · нужно: 50/)).toBeTruthy();
+  expect(ui.getByText(/Не хватает 150 М\$/)).toBeTruthy();
+  fireEvent.click(buy);
+  ui.update({ balance: 250 });
+  fireEvent.click(buy);
+  expect(ui.topic).not.toHaveBeenCalled();
+
+  ui.update({ onlinePlayers: 50 });
+  fireEvent.click(buy);
+  expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
+    type: 'act/buy',
+    payload: JSON.stringify({ id: token.id }),
+  }));
+});

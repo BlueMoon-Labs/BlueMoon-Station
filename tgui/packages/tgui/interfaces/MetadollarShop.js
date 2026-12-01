@@ -1,8 +1,57 @@
+import { useRef, useState } from 'react';
+
 import { useBackend } from '../backend';
-import { Box, Button, Section, Stack } from '../components';
+import { Button, Icon, Modal, Section } from '../components';
 import { Window } from '../layouts';
 
-export const MetadollarShop = (props) => {
+const amountFormat = new Intl.NumberFormat('ru-RU');
+const formatAmount = (amount) => `${amountFormat.format(amount)} М$`;
+const normalizeSearch = (text) => text.toLowerCase().replace(/ё/g, 'е');
+
+const ShopCard = ({ entry, balance, onlinePlayers, inteqMode, onBuy }) => {
+  const minPlayers = entry.minPlayers || 0;
+  const lowPop = onlinePlayers < minPlayers;
+  const cantAfford = balance < entry.cost;
+
+  return (
+    <article className="MetadollarShop__card">
+      <div className="MetadollarShop__product">
+        <div className="MetadollarShop__preview" aria-hidden="true">
+          {entry.sprite ? <span className={entry.sprite} /> : <Icon name="box-open" />}
+        </div>
+        <div>
+          <h3>{entry.name}</h3>
+          <p>{entry.desc}</p>
+          {minPlayers > 0 && (
+            <div className={lowPop ? 'MetadollarShop__blocked' : 'MetadollarShop__requirement'}>
+              <Icon name="users" /> Онлайн: {onlinePlayers} · нужно: {minPlayers}
+            </div>
+          )}
+          {cantAfford && (
+            <div className="MetadollarShop__blocked">
+              <Icon name="wallet" /> Не хватает {formatAmount(entry.cost - balance)}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="MetadollarShop__cardFooter">
+        <span className="MetadollarShop__price">{formatAmount(entry.cost)}</span>
+        <Button
+          role="button"
+          aria-label={`Купить: ${entry.name} за ${formatAmount(entry.cost)}`}
+          aria-disabled={cantAfford || lowPop}
+          icon="shopping-cart"
+          color={inteqMode ? 'caution' : undefined}
+          disabled={cantAfford || lowPop}
+          onClick={onBuy}>
+          Купить
+        </Button>
+      </div>
+    </article>
+  );
+};
+
+export const MetadollarShop = () => {
   const { act, data } = useBackend();
   const {
     balance = 0,
@@ -12,113 +61,120 @@ export const MetadollarShop = (props) => {
     onlinePlayers = 0,
     leaderboard = [],
   } = data;
-  const theme = inteqMode ? 'inteq' : 'ntos';
+  const [query, setQuery] = useState('');
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const resultsRef = useRef(null);
   const catalog = inteqMode ? smuggle : legit;
-  const leaderboardTip = leaderboard.length
-    ? leaderboard.map((entry, index) => (
-      `${index + 1}. ${entry.name} — ${entry.amount} M$`
-    )).join('\n')
-    : 'Пока нет данных';
+  const search = normalizeSearch(query.trim());
+  const results = catalog.filter((entry) =>
+    normalizeSearch(`${entry.name} ${entry.desc}`).includes(search));
+
+  const updateQuery = (value) => {
+    setQuery(value);
+    if (resultsRef.current) {
+      resultsRef.current.scrollTop = 0;
+    }
+  };
+
+  const switchCatalog = (enabled) => {
+    updateQuery('');
+    act('toggle_smuggle', { enabled });
+  };
+
   return (
-    <Window
-      width={520}
-      height={480}
-      theme={theme}
-      title="Метамагазин">
-      <Window.Content scrollable fitted>
-        <Box m={1}>
-          <Section
-            title="Баланс"
-            buttons={(
-              <Stack direction="row" align="center">
-                <Stack.Item>
-                  <Box color="label">
-                    {balance} M$
-                  </Box>
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    icon="trophy"
-                    tooltip={leaderboardTip}
-                    content="ТОП-5" />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    icon="wallet"
-                    onClick={() => act('topup')}>
-                    ПОПОЛНИТЬ СЧЁТ
-                  </Button>
-                </Stack.Item>
-              </Stack>
-            )}>
-            {inteqMode ? (
-              <Box>
-                Подпольный каталог: особые заказы для следующей смены.
-              </Box>
-            ) : (
-              <Box>
-                Официальный каталог: снаряжение в рюкзак при появлении на станции.
-              </Box>
-            )}
-          </Section>
-          <Section title="Товары">
-            <Stack vertical>
-              {catalog.map(entry => {
-                const minP = entry.minPlayers || 0;
-                const lowPop = minP > 0 && onlinePlayers < minP;
-                const cantAfford = balance < entry.cost;
-                return (
-                  <Stack.Item key={entry.id}>
-                    <Box
-                      p={1.2}
-                      mb={1}
-                      className="MetadollarShop__card"
-                      style={{
-                        border: '1px solid rgba(120, 180, 255, 0.35)',
-                        borderRadius: '4px',
-                        backgroundColor: 'rgba(15, 25, 45, 0.55)',
-                        boxShadow: 'inset 0 0 0 1px rgba(0, 0, 0, 0.35)',
-                      }}>
-                      <Box mb={1}>
-                        <Box bold>{entry.name}</Box>
-                        <Box color="label" fontSize={0.9}>
-                          {entry.desc}
-                        </Box>
-                        {minP > 0 && (
-                          <Box color={lowPop ? 'bad' : 'label'} fontSize={0.85} mt={0.5}>
-                            Игроков онлайн: {onlinePlayers} / нужно ≥{minP}
-                          </Box>
-                        )}
-                      </Box>
-                      <Button
-                        fluid
-                        icon="cart-plus"
-                        color={inteqMode ? 'bad' : 'good'}
-                        disabled={cantAfford || lowPop}
-                        tooltip={lowPop
-                          ? `Нужно минимум ${minP} игроков на сервере (сейчас ${onlinePlayers})`
-                          : cantAfford
-                            ? 'Недостаточно метадолларов'
-                            : null}
-                        content={`Купить за ${entry.cost} M$`}
-                        onClick={() => act('buy', { id: entry.id })} />
-                    </Box>
-                  </Stack.Item>
-                );
-              })}
-            </Stack>
-          </Section>
-          <Box mt={1}>
-            <Button
-              compact
-              tooltip={inteqMode
-                ? 'Вернуться к официальному каталогу'
-                : 'Подпольный вход (другой каталог)'}
-              icon={inteqMode ? 'building' : 'skull'}
-              color={inteqMode ? 'average' : 'bad'}
-              onClick={() => act('toggle_smuggle')} />
-          </Box>
-        </Box>
+    <Window width={660} height={600} theme={inteqMode ? 'inteq' : 'ntos'} title="Метамагазин">
+      <Window.Content fitted className="MetadollarShop">
+        <header className="MetadollarShop__header">
+          <div className="MetadollarShop__balanceBar">
+            <div className="MetadollarShop__balance">
+              <span>Ваш баланс</span>
+              <strong>{formatAmount(balance)}</strong>
+            </div>
+            <div className="MetadollarShop__actions">
+              <Button role="button" icon="trophy" onClick={() => setShowLeaderboard(true)}>
+                Топ-5
+              </Button>
+              <Button role="button" icon="wallet" onClick={() => act('topup')}>
+                Пополнить счёт
+              </Button>
+            </div>
+          </div>
+          <div className="MetadollarShop__catalogBar">
+            <div className="MetadollarShop__tabs" role="group" aria-label="Каталоги">
+              <Button
+                role="button"
+                icon="building"
+                selected={!inteqMode}
+                aria-pressed={!inteqMode}
+                onClick={inteqMode ? () => switchCatalog(0) : undefined}>
+                Официальный каталог
+              </Button>
+              <Button
+                role="button"
+                icon="skull"
+                selected={!!inteqMode}
+                aria-pressed={!!inteqMode}
+                onClick={inteqMode ? undefined : () => switchCatalog(1)}>
+                Подпольный каталог
+              </Button>
+            </div>
+            <p className="MetadollarShop__delivery">
+              <Icon name={inteqMode ? 'box' : 'briefcase'} />
+              {inteqMode
+                ? 'Особые заказы для следующей смены.'
+                : 'Заказы появятся в рюкзаке при следующем появлении на станции.'}
+            </p>
+          </div>
+          <div className="MetadollarShop__toolbar">
+            <label className="MetadollarShop__search">
+              <Icon name="search" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Поиск по каталогу"
+                placeholder="Поиск по каталогу…"
+                value={query}
+                onChange={(event) => updateQuery(event.target.value)} />
+            </label>
+            <span className="MetadollarShop__count">
+              {search ? `Найдено: ${results.length} из ${catalog.length}` : `Товаров: ${catalog.length}`}
+            </span>
+          </div>
+        </header>
+        <Section className="MetadollarShop__results" fill fitted scrollable scrollableRef={resultsRef}>
+          {results.length > 0 ? (
+            <div className="MetadollarShop__grid">
+              {results.map((entry) => (
+                <ShopCard
+                  key={entry.id}
+                  entry={entry}
+                  balance={balance}
+                  onlinePlayers={onlinePlayers}
+                  inteqMode={inteqMode}
+                  onBuy={() => act('buy', { id: entry.id })} />
+              ))}
+            </div>
+          ) : (
+            <div className="MetadollarShop__empty">
+              {search ? 'Ничего не найдено. Попробуйте другой запрос.' : 'В этом каталоге пока нет товаров.'}
+            </div>
+          )}
+        </Section>
+        {showLeaderboard && (
+          <Modal className="MetadollarShop__leaderboard" role="dialog" aria-label="Топ-5 по метадолларам">
+            <h2><Icon name="trophy" /> Топ-5 по метадолларам</h2>
+            {leaderboard.length > 0 ? (
+              <ol>
+                {leaderboard.map((entry) => (
+                  <li key={entry.name}>
+                    <span>{entry.name}</span>
+                    <strong>{formatAmount(entry.amount)}</strong>
+                  </li>
+                ))}
+              </ol>
+            ) : <p>Пока нет данных.</p>}
+            <Button role="button" onClick={() => setShowLeaderboard(false)}>Закрыть</Button>
+          </Modal>
+        )}
       </Window.Content>
     </Window>
   );
