@@ -1387,6 +1387,39 @@
 	hammer.forceMove(heretic_lead_test_spot(0, 0))
 	TEST_ASSERT(findtext(hammer_k.swing_block_reason(user), "при вас его нет"), "Без Молота при себе отказ говорит, где его взять: [hammer_k.swing_block_reason(user)]")
 
+/// Кнопки приёмов, которым нужен Молот в руке, видны, только пока Молот при вас; горячая клавиша работает и без кнопки.
+/datum/unit_test/heretic_hammer_buttons_follow_hammer/Run()
+	var/datum/antagonist/heretic/heretic = hammer_test_heretic(list(/datum/eldritch_knowledge/spell/hammer_quake, /datum/eldritch_knowledge/spell/hammer_ram, /datum/eldritch_knowledge/spell/hammer_anvil))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	user.set_hud_used(new /datum/hud/human(user))
+	var/datum/hud/hud = user.hud_used
+	var/datum/eldritch_knowledge/spell/quake_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_quake)
+	var/datum/eldritch_knowledge/spell/ram_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_ram)
+	var/datum/eldritch_knowledge/spell/anvil_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/hammer_anvil)
+	var/obj/effect/proc_holder/spell/quake = quake_k.granted_spell
+	var/obj/effect/proc_holder/spell/ram = ram_k.granted_spell
+	var/obj/effect/proc_holder/spell/anvil = anvil_k.granted_spell
+	TEST_ASSERT(!quake.action.viewers[hud] && !ram.action.viewers[hud], "Без Молота при себе кнопок Сотрясения и Тарана нет.")
+	TEST_ASSERT((quake.action in user.actions) && (ram.action in user.actions), "Скрытые кнопки остаются за еретиком.")
+	TEST_ASSERT(anvil.action.viewers[hud], "Наковальне Молот не нужен: её кнопка на месте.")
+	heretic.collect_combat_spells(list())
+	var/slot = heretic.ability_hotkey_types.Find(quake.type)
+	TEST_ASSERT(slot && heretic.activate_ability_hotkey(user, slot), "Горячая клавиша Сотрясения доходит до приёма без кнопки.")
+	TEST_ASSERT(findtext(quake.heretic_failure_reason, "при вас его нет"), "Клавиша без Молота объясняет отказ: [quake.heretic_failure_reason]")
+	var/obj/item/melee/sickly_blade/hammer/hammer = hammer_test_hammer(user, FALSE)
+	TEST_ASSERT(quake.action.viewers[hud] && ram.action.viewers[hud], "Молот в руке возвращает кнопки.")
+	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
+	user.equip_to_slot(bag, ITEM_SLOT_BACK)
+	user.transferItemToLoc(hammer, bag)
+	TEST_ASSERT(hammer.loc == bag && quake.action.viewers[hud], "Молот в сумке: кнопка видна, нажатие само его достанет.")
+	user.dropItemToGround(bag)
+	TEST_ASSERT(!quake.action.viewers[hud] && !ram.action.viewers[hud], "Сумку с Молотом сбросили - кнопок нет.")
+	TEST_ASSERT(anvil.action.viewers[hud], "Кнопка Наковальни не пропадает вместе с Молотом.")
+	user.put_in_hands(hammer)
+	TEST_ASSERT(quake.action.viewers[hud], "Поднятый Молот возвращает кнопку.")
+	qdel(hammer)
+	TEST_ASSERT(!quake.action.viewers[hud], "Разбитый Молот убирает кнопку.")
+
 /// Отказ по Накалу говорит, откуда Накал берётся, а у остуженного Молота - сколько ждать.
 /datum/unit_test/heretic_hammer_heat_hint/Run()
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic()

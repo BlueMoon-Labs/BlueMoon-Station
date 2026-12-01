@@ -471,6 +471,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/bulwark
 	name = "Кованый заслон"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "Приём Наковальни, только Молотом в двух руках. За 3 Накала на 3 секунды Молот поднят щитом: пули, лучи и снаряды спереди гаснут. Погашенный выстрел врага даёт единицу Накала, не больше 3 за заслон. Сбоку и сзади заслон не держит, удар или опущенный Молот снимают его. Пассивно пули и лучи ранят вас ещё на 20% слабее. Перезарядка 25 секунд."
 	summary = "За 3 Накала Молот щитом на 3 секунды: снаряды спереди гаснут и дают Накал."
 	charge_max = HERETIC_HAMMER_BULWARK_COOLDOWN
@@ -492,6 +493,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/tongs
 	name = "Клещи"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "Приём Клещей, нужен Молот изнанки в руке, можно одной. За 3 Накала укажите живую цель или мех не дальше 5 клеток: цепь подтягивает человека к вам и на секунду держит, мех - на 2 клетки. Стены, окна и люди на пути останавливают рывок, пристёгнутых и вбитых цепь не берёт. Защита от магии рвёт цепь. Перезарядка 15 секунд."
 	summary = "За 3 Накала цепь подтягивает цель в 5 клетках к вам и держит секунду; мех - на 2 клетки."
 	charge_max = HERETIC_HAMMER_TONGS_COOLDOWN

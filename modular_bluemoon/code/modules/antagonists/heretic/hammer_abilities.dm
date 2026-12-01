@@ -15,6 +15,7 @@
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/swing
 	name = "Замах"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "Только Молотом изнанки в двух руках. Секунду Молот поднят над головой: идти можно, но медленнее, а опустив Молот, вы сорвёте замах. Затем 4 секунды следующий удар - Сокрушающий: +20 урона и полёт цели на 3 клетки, о стену или преграду она падает. Сокрушающий удар даёт Накал. Перезарядка 4 секунды."
 	summary = "Секунда замаха, затем удар в двух руках - Сокрушающий: +20 урона, полёт на 3 клетки."
 	charge_max = HERETIC_HAMMER_SWING_COOLDOWN
@@ -36,6 +37,7 @@
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/quake
 	name = "Сотрясение"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "За 3 Накала, только Молотом в двух руках: 0,6 секунды замаха, затем удар в пол. Враги рядом падают на секунду и получают 15 урона, в 2-3 клетках теряют 25 выносливости и отлетают на клетку. Стены и закрытые двери держат волну. Опущенный Молот срывает замах, Накал не вернётся. Перезарядка 12 секунд."
 	summary = "За 3 Накала удар в пол: рядом падение и 15 урона, в 3 клетках выносливость и отброс."
 	charge_max = HERETIC_HAMMER_QUAKE_COOLDOWN
@@ -74,8 +76,52 @@
 	var/datum/eldritch_knowledge/base_hammer/hammer = hammer_of(user)
 	return ..() && heretic_check(user, hammer?.can_use(user, usable_while_grabbed), silent, "Способность недоступна вашему пути или текущему телу.")
 
+/// Кнопка приёма, которому нужен Молот в руке: без Молота при себе её нет на экране, с Молотом в руке, на поясе или в сумке она возвращается. Горячая клавиша работает всегда.
+/datum/action/spell_action/spell/heretic_hammer
+
+/datum/action/spell_action/spell/heretic_hammer/Grant(mob/grant_to)
+	. = ..()
+	if(owner)
+		RegisterSignal(owner, list(COMSIG_MOB_EQUIPPED_ITEM, COMSIG_MOB_UNEQUIPPED_ITEM), PROC_REF(on_inventory_change), override = TRUE)
+
+/datum/action/spell_action/spell/heretic_hammer/Remove(mob/remove_from)
+	if(owner)
+		UnregisterSignal(owner, list(COMSIG_MOB_EQUIPPED_ITEM, COMSIG_MOB_UNEQUIPPED_ITEM))
+	return ..()
+
+/datum/action/spell_action/spell/heretic_hammer/ShowTo(mob/viewer)
+	if(viewer == owner && !hammer_button_shown())
+		return
+	return ..()
+
+/datum/action/spell_action/spell/heretic_hammer/proc/hammer_button_shown()
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(owner)
+	if(!heretic?.get_knowledge(/datum/eldritch_knowledge/base_hammer))
+		return TRUE
+	for(var/obj/item/melee/sickly_blade/hammer/hammer in owner.GetAllContents(/obj/item/melee/sickly_blade/hammer))
+		if(!QDELETED(hammer))
+			return TRUE
+	return FALSE
+
+/datum/action/spell_action/spell/heretic_hammer/proc/on_inventory_change(mob/source, obj/item/item)
+	SIGNAL_HANDLER
+	if(istype(item, /obj/item/melee/sickly_blade/hammer) || length(item?.contents))
+		refresh_hammer_button()
+
+/datum/action/spell_action/spell/heretic_hammer/proc/refresh_hammer_button()
+	var/datum/hud/hud = owner?.hud_used
+	if(!hud)
+		return
+	var/atom/movable/screen/movable/action_button/button = viewers[hud]
+	if(hammer_button_shown())
+		if(!button)
+			ShowTo(owner)
+	else if(button)
+		qdel(button)
+
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/ram
 	name = "Таран"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "За 2 Накала, а раз в 30 секунд даром, рывок с Молотом изнанки в руке до 5 клеток в сторону клика. Срывает с вас любую хватку, но не наручники. Окна, решётки и столы сносит, обычную стену рушит до балки, шлюз без сварки и болтов распахивает. Укреплённая стена, корпус шаттла и космос останавливают; упёрлись сразу - Накал цел. Первого врага валит на 1,5 секунды. Перезарядка 6 секунд."
 	summary = "За 2 Накала или даром раз в 30 секунд рывок на 5 клеток сквозь шлюз, окно или стену; рвёт хватку."
 	charge_max = HERETIC_HAMMER_RAM_COOLDOWN
@@ -117,6 +163,7 @@
 
 /obj/effect/proc_holder/spell/pointed/heretic_hammer/fissure
 	name = "Раскол"
+	base_action = /datum/action/spell_action/spell/heretic_hammer
 	desc = "За 4 Накала, только Молотом в двух руках: 0,8 секунды замаха, затем трещина бежит от вас по прямой на 6 клеток в сторону клика. Каждый враг на линии падает на 1,5 секунды и получает 20 урона. Стена или плотная преграда останавливает трещину; плитка ломается, дыр в космос нет. Опущенный Молот срывает замах. Перезарядка 25 секунд."
 	summary = "За 4 Накала трещина на 6 клеток: каждый на линии падает на 1,5 секунды и получает 20 урона."
 	charge_max = HERETIC_HAMMER_FISSURE_COOLDOWN
