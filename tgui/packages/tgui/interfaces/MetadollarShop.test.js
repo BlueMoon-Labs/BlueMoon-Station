@@ -39,10 +39,10 @@ test('поиск учитывает описание и сбрасывается
 
   fireEvent.click(ui.getByRole('button', { name: 'Подпольный каталог' }));
   expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
-    type: 'act/toggle_smuggle',
-    payload: JSON.stringify({ enabled: 1 }),
+    type: 'act/select_catalog',
+    payload: JSON.stringify({ catalog: 'smuggle' }),
   }));
-  ui.update({ inteqMode: 1 });
+  ui.update({ activeCatalog: 'smuggle' });
 
   expect(search.value).toBe('');
   expect(ui.getByText(token.name)).toBeTruthy();
@@ -50,7 +50,7 @@ test('поиск учитывает описание и сбрасывается
 });
 
 test('покупка недоступна, пока не выполнены оба условия', () => {
-  const ui = setup({ inteqMode: 1 });
+  const ui = setup({ activeCatalog: 'smuggle' });
   const buy = ui.getByRole('button', { name: /Купить: Жетон/ });
   expect(ui.getByText(/Онлайн: 20 · нужно: 50/)).toBeTruthy();
   expect(ui.getByText(/Не хватает 150 М\$/)).toBeTruthy();
@@ -65,6 +65,44 @@ test('покупка недоступна, пока не выполнены об
     type: 'act/buy',
     payload: JSON.stringify({ id: token.id }),
   }));
+});
+
+test('во вкладке аспектов можно купить выбранный аспект только в открытом лобби', () => {
+  const aspect = {
+    id: '/datum/station_trait/strong_supply_lines',
+    name: 'Сильные линии снабжения',
+    desc: 'Цены на поставки ниже.',
+    cost: 50,
+  };
+  const ui = setup({ balance: 50 });
+  const tab = ui.getByRole('button', { name: 'Аспекты' });
+  expect(ui.queryByText(aspect.name)).toBeNull();
+  fireEvent.click(tab);
+  expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
+    type: 'act/select_catalog',
+    payload: JSON.stringify({ catalog: 'aspects' }),
+  }));
+  ui.update({ activeCatalog: 'aspects', aspects: [aspect] });
+  expect(tab.getAttribute('aria-pressed')).toBe('true');
+  expect(ui.queryByText(gloves.name)).toBeNull();
+  expect(ui.getByText(aspect.desc)).toBeTruthy();
+  const buy = ui.getByRole('button', { name: 'Купить: Сильные линии снабжения за 50 М$' });
+
+  expect(ui.getByText('Доступно только до начала раунда')).toBeTruthy();
+  ui.topic.mockClear();
+  fireEvent.click(buy);
+  expect(ui.topic).not.toHaveBeenCalled();
+
+  ui.update({ lobbyPurchasesOpen: 1 });
+  fireEvent.click(buy);
+  expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
+    type: 'act/buy_aspect',
+    payload: JSON.stringify({ id: aspect.id }),
+  }));
+
+  ui.update({ balance: 0, aspects: [] });
+  expect(ui.queryByText(aspect.name)).toBeNull();
+  expect(ui.getByText('Нет доступных аспектов.')).toBeTruthy();
 });
 
 test('Топ-5 удерживает фокус внутри диалога и возвращает его при закрытии', () => {

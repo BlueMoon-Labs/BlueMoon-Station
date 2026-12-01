@@ -1,6 +1,8 @@
 // С днем рождения милли коч!!
 /datum/station_trait/birthday
 	name = "День Рождения Сотрудника"
+	metashop_name = "День рождения сотрудника"
+	metashop_description = "Пакт поздравит случайного члена экипажа с днём рождения. Сотрудники получат праздничные головные уборы и шарики."
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 2
 	show_in_report = TRUE

@@ -9,20 +9,27 @@ const amountFormat = new Intl.NumberFormat('ru-RU');
 const formatAmount = (amount) => `${amountFormat.format(amount)} М$`;
 const normalizeSearch = (text) => text.toLowerCase().replace(/ё/g, 'е');
 
-const ShopCard = ({ entry, balance, onlinePlayers, inteqMode, onBuy }) => {
+const catalogTabs = [
+  { id: 'legit', icon: 'building', label: 'Официальный каталог' },
+  { id: 'smuggle', icon: 'skull', label: 'Подпольный каталог' },
+  { id: 'aspects', icon: 'sliders-h', label: 'Аспекты' },
+];
+
+const ShopCard = ({ entry, balance, onlinePlayers, lobbyClosed, inteqMode, fallbackIcon, onBuy }) => {
   const minPlayers = entry.minPlayers || 0;
   const lowPop = onlinePlayers < minPlayers;
   const cantAfford = balance < entry.cost;
+  const purchaseDisabled = cantAfford || lowPop || lobbyClosed;
 
   return (
     <article className="MetadollarShop__card">
       <div className="MetadollarShop__product">
         <div className="MetadollarShop__preview" aria-hidden="true">
-          {entry.sprite ? <span className={entry.sprite} /> : <Icon name="box-open" />}
+          {entry.sprite ? <span className={entry.sprite} /> : <Icon name={fallbackIcon} />}
         </div>
         <div>
           <h3>{entry.name}</h3>
-          <p>{entry.desc}</p>
+          {entry.desc && <p>{entry.desc}</p>}
           {minPlayers > 0 && (
             <div className={lowPop ? 'MetadollarShop__blocked' : 'MetadollarShop__requirement'}>
               <Icon name="users" /> Онлайн: {onlinePlayers} · нужно: {minPlayers}
@@ -33,6 +40,11 @@ const ShopCard = ({ entry, balance, onlinePlayers, inteqMode, onBuy }) => {
               <Icon name="wallet" /> Не хватает {formatAmount(entry.cost - balance)}
             </div>
           )}
+          {lobbyClosed && (
+            <div className="MetadollarShop__blocked">
+              <Icon name="clock" /> Доступно только до начала раунда
+            </div>
+          )}
         </div>
       </div>
       <div className="MetadollarShop__cardFooter">
@@ -40,10 +52,10 @@ const ShopCard = ({ entry, balance, onlinePlayers, inteqMode, onBuy }) => {
         <Button
           role="button"
           aria-label={`Купить: ${entry.name} за ${formatAmount(entry.cost)}`}
-          aria-disabled={cantAfford || lowPop}
+          aria-disabled={purchaseDisabled}
           icon="shopping-cart"
           color={inteqMode ? 'caution' : undefined}
-          disabled={cantAfford || lowPop}
+          disabled={purchaseDisabled}
           onClick={onBuy}>
           Купить
         </Button>
@@ -56,10 +68,9 @@ export const MetadollarShop = () => {
   const { act, data } = useBackend();
   const {
     balance = 0,
-    inteqMode = false,
-    legit = [],
-    smuggle = [],
+    activeCatalog = 'legit',
     onlinePlayers = 0,
+    lobbyPurchasesOpen = false,
     leaderboard = [],
   } = data;
   const [query, setQuery] = useState('');
@@ -67,10 +78,15 @@ export const MetadollarShop = () => {
   const resultsRef = useRef(null);
   const leaderboardTriggerRef = useRef(null);
   const closeLeaderboardRef = useRef(null);
-  const catalog = inteqMode ? smuggle : legit;
+  const inteqMode = activeCatalog === 'smuggle';
+  const aspectsSelected = activeCatalog === 'aspects';
+  const catalog = data[activeCatalog] || [];
   const search = normalizeSearch(query.trim());
   const results = catalog.filter((entry) =>
     normalizeSearch(`${entry.name} ${entry.desc}`).includes(search));
+  const searchLabel = aspectsSelected ? 'Поиск по аспектам' : 'Поиск по каталогу';
+  const countLabel = aspectsSelected ? 'Аспектов' : 'Товаров';
+  const emptyMessage = aspectsSelected ? 'Нет доступных аспектов.' : 'В этом каталоге пока нет товаров.';
 
   useLayoutEffect(() => {
     if (showLeaderboard) {
@@ -88,9 +104,9 @@ export const MetadollarShop = () => {
     }
   };
 
-  const switchCatalog = (enabled) => {
+  const switchCatalog = (catalog) => {
     updateQuery('');
-    act('toggle_smuggle', { enabled });
+    act('select_catalog', { catalog });
   };
 
   return (
@@ -120,42 +136,44 @@ export const MetadollarShop = () => {
           </div>
           <div className="MetadollarShop__catalogBar">
             <div className="MetadollarShop__tabs" role="group" aria-label="Каталоги">
-              <Button
-                role="button"
-                icon="building"
-                selected={!inteqMode}
-                aria-pressed={!inteqMode}
-                onClick={inteqMode ? () => switchCatalog(0) : undefined}>
-                Официальный каталог
-              </Button>
-              <Button
-                role="button"
-                icon="skull"
-                selected={!!inteqMode}
-                aria-pressed={!!inteqMode}
-                onClick={inteqMode ? undefined : () => switchCatalog(1)}>
-                Подпольный каталог
-              </Button>
+              {catalogTabs.map(({ id, icon, label }) => (
+                <Button
+                  key={id}
+                  role="button"
+                  icon={icon}
+                  selected={id === activeCatalog}
+                  aria-pressed={id === activeCatalog}
+                  onClick={id === activeCatalog ? undefined : () => switchCatalog(id)}>
+                  {label}
+                </Button>
+              ))}
             </div>
-            <p className="MetadollarShop__delivery">
-              <Icon name={inteqMode ? 'box' : 'briefcase'} />
-              {inteqMode
-                ? 'Особые заказы для следующей смены.'
-                : 'Заказы появятся в рюкзаке при следующем появлении на станции.'}
-            </p>
+            {aspectsSelected ? (
+              <p className="MetadollarShop__delivery">
+                <Icon name="clock" />
+                Аспекты меняют условия предстоящего раунда. Купить их можно только в лобби до начала раунда.
+              </p>
+            ) : (
+              <p className="MetadollarShop__delivery">
+                <Icon name={inteqMode ? 'box' : 'briefcase'} />
+                {inteqMode
+                  ? 'Особые заказы для следующей смены.'
+                  : 'Заказы появятся в рюкзаке при следующем появлении на станции.'}
+              </p>
+            )}
           </div>
           <div className="MetadollarShop__toolbar">
             <label className="MetadollarShop__search">
               <Icon name="search" aria-hidden="true" />
               <input
                 type="search"
-                aria-label="Поиск по каталогу"
-                placeholder="Поиск по каталогу…"
+                aria-label={searchLabel}
+                placeholder={`${searchLabel}…`}
                 value={query}
                 onChange={(event) => updateQuery(event.target.value)} />
             </label>
             <span className="MetadollarShop__count">
-              {search ? `Найдено: ${results.length} из ${catalog.length}` : `Товаров: ${catalog.length}`}
+              {search ? `Найдено: ${results.length} из ${catalog.length}` : `${countLabel}: ${catalog.length}`}
             </span>
           </div>
         </header>
@@ -174,13 +192,15 @@ export const MetadollarShop = () => {
                   entry={entry}
                   balance={balance}
                   onlinePlayers={onlinePlayers}
+                  lobbyClosed={aspectsSelected && !lobbyPurchasesOpen}
                   inteqMode={inteqMode}
-                  onBuy={() => act('buy', { id: entry.id })} />
+                  fallbackIcon={aspectsSelected ? 'sliders-h' : 'box-open'}
+                  onBuy={() => act(aspectsSelected ? 'buy_aspect' : 'buy', { id: entry.id })} />
               ))}
             </div>
           ) : (
             <div className="MetadollarShop__empty">
-              {search ? 'Ничего не найдено. Попробуйте другой запрос.' : 'В этом каталоге пока нет товаров.'}
+              {search ? 'Ничего не найдено. Попробуйте другой запрос.' : emptyMessage}
             </div>
           )}
         </Section>

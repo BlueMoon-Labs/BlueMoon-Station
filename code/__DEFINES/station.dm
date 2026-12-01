@@ -4,6 +4,8 @@
 
 
 #define STATION_TRAIT_ABSTRACT (1<<0)
+/// This trait cannot be added through the metashop once the lobby has opened.
+#define STATION_TRAIT_NO_LOBBY_PURCHASE (1<<1)
 
 /// The data file that future station traits are stored in
 #define FUTURE_STATION_TRAITS_FILE "data/future_station_traits.json"

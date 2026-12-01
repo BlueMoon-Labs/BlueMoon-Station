@@ -1,6 +1,8 @@
 /// Area contamination + mandatory CBRN / MOPP response gear.
 /datum/station_trait/radiation_contamination
 	name = "Reactor cargo contamination"
+	metashop_name = "Утечка из реакторного груза"
+	metashop_description = "На станции появляются очаги радиоактивного загрязнения. Экипаж получает средства защиты и локализации загрязнения."
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 4
 	show_in_report = TRUE

@@ -378,6 +378,7 @@
 #include "heretic_knowledge.dm"
 #include "antag_training.dm"
 #include "heretic_metashop.dm"
+#include "metashop_station_trait.dm"
 #include "heretic_passives.dm"
 #include "heretic_innates.dm"
 #include "heretic_rituals.dm"

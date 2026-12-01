@@ -84,3 +84,21 @@ PROCESSING_SUBSYSTEM_DEF(station)
 		var/datum/station_trait/trait_to_remove = i
 		selectable_traits_by_types[initial(trait_to_remove.trait_type)] -= trait_to_remove
 
+/// Lobby purchases apply to this round, so close them if the lobby is waiting for a reboot.
+/datum/controller/subsystem/processing/station/proc/trait_purchases_open()
+	return SSticker?.current_state == GAME_STATE_PREGAME && !SSticker.mapvote_restarter_in_progress
+
+/// A lobby purchase must work on the loaded map and coexist with every active trait.
+/datum/controller/subsystem/processing/station/proc/can_purchase_trait(datum/station_trait/trait_path)
+	if(!ispath(trait_path, /datum/station_trait) || trait_path == /datum/station_trait)
+		return FALSE
+	if(initial(trait_path.trait_flags) & (STATION_TRAIT_ABSTRACT | STATION_TRAIT_NO_LOBBY_PURCHASE))
+		return FALSE
+	if(initial(trait_path.weight) <= 0 || initial(trait_path.force) || !initial(trait_path.can_revert))
+		return FALSE
+	var/list/trait_blacklist = initial(trait_path.blacklist)
+	for(var/datum/station_trait/active_trait as anything in station_traits)
+		if(active_trait.type == trait_path || (active_trait.type in trait_blacklist) || (trait_path in active_trait.blacklist))
+			return FALSE
+	return TRUE
+

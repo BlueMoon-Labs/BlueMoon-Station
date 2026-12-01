@@ -2,6 +2,10 @@
 /datum/station_trait
 	///Name of the trait
 	var/name = "unnamed station trait"
+	/// Optional display name in the metadollar shop.
+	var/metashop_name
+	/// Optional static description of the effect for buyers.
+	var/metashop_description
 	///The type of this trait. Used to classify how this trait influences the station
 	var/trait_type = STATION_TRAIT_NEUTRAL
 	///Whether or not this trait uses process()
