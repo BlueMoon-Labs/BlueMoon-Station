@@ -109,6 +109,9 @@ Difficulty: Hard
 	stored_move_dirs |= direct
 	return ..()
 
+/mob/living/simple_animal/hostile/megafauna/wendigo/can_ai_controller_move()
+	return can_move
+
 /mob/living/simple_animal/hostile/megafauna/wendigo/Moved(atom/oldloc, direct)
 	. = ..()
 	stored_move_dirs &= ~direct

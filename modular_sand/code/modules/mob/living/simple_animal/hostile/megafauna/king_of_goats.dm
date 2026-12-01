@@ -101,6 +101,8 @@ Difficulty: Insanely Hard
 	var/special_attacks = 0
 	var/list/rangers = list()
 	stun_chance = 7
+	///Идёт каст землетрясения: второй поверх него не начинается
+	var/earthquake_casting = FALSE
 
 /mob/living/simple_animal/hostile/megafauna/king/phase2/Initialize(mapload)
 	. = ..()
@@ -155,6 +157,10 @@ Difficulty: Insanely Hard
 	move_to_delay = 3
 	loot = list(/obj/item/clothing/head/goatpope)
 
+///Землетрясение стоит на месте: do_after срывается от любого шага
+/mob/living/simple_animal/hostile/megafauna/king/can_ai_controller_move()
+	return !stop_automated_movement
+
 /mob/living/simple_animal/hostile/megafauna/king/Retaliate()
 	..()
 	if(stat == CONSCIOUS && prob(5))
@@ -196,24 +202,49 @@ Difficulty: Insanely Hard
 			visible_message("<span class='cult'>\The [src]' horns flicker with holy white flames!</span>")
 			melee_damage_type = BURN
 
-		else if(prob(5)) //earthquake spell
-			visible_message("<B><span class='danger'>\The [src]' eyes begin to glow ominously as dust and debris in the area is kicked up in a light breeze!!</span></B>")
-			stop_automated_movement = TRUE
-			if(do_after(src, 6 SECONDS, src))
-				var/health_holder = getBruteLoss()
-				visible_message("<B><span class='cult'>\The [src] raises its fore-hooves and stomps them into the ground with incredible force!!</span></B>")
-				explosion(get_step(src,pick(GLOB.cardinals)), -1, 2, 2, 3, 6)
-				explosion(get_step(src,pick(GLOB.cardinals)), -1, 1, 4, 4, 6)
-				explosion(get_step(src,pick(GLOB.cardinals)), -1, 3, 4, 3, 6)
-				stop_automated_movement = FALSE
-				spellscast++
-				if(!(getBruteLoss() > health_holder))
-					adjustBruteLoss(health_holder - getBruteLoss()) //our own magicks cannot harm us
-			else
-				visible_message("<span class='notice'>\The [src] loses concentration and huffs haughtily.</span>")
-				stop_automated_movement = FALSE
+		else if(!earthquake_casting && prob(5)) //earthquake spell
+			cast_earthquake()
 
 		else return
+
+///Землетрясение: каст стоит на месте, кольцо очерчивает край от точки каста
+/mob/living/simple_animal/hostile/megafauna/king/phase2/proc/cast_earthquake()
+	if(earthquake_casting)
+		return FALSE
+	earthquake_casting = TRUE
+	visible_message("<B><span class='danger'>\The [src]' eyes begin to glow ominously as dust and debris in the area is kicked up in a light breeze!!</span></B>")
+	stop_automated_movement = TRUE
+	var/list/quake_ring = mark_earthquake_ring()
+	var/cast_done = do_after(src, KING_EARTHQUAKE_CAST_TIME, src)
+	QDEL_LIST(quake_ring)
+	if(QDELETED(src))
+		return FALSE
+	earthquake_casting = FALSE
+	if(!cast_done)
+		visible_message("<span class='notice'>\The [src] loses concentration and huffs haughtily.</span>")
+		stop_automated_movement = FALSE
+		return FALSE
+	var/health_holder = getBruteLoss()
+	visible_message("<B><span class='cult'>\The [src] raises its fore-hooves and stomps them into the ground with incredible force!!</span></B>")
+	explosion(get_step(src,pick(GLOB.cardinals)), -1, 2, 2, 3, 6)
+	explosion(get_step(src,pick(GLOB.cardinals)), -1, 1, 4, 4, 6)
+	explosion(get_step(src,pick(GLOB.cardinals)), -1, 3, 4, 3, 6)
+	stop_automated_movement = FALSE
+	spellscast++
+	if(!(getBruteLoss() > health_holder))
+		adjustBruteLoss(health_holder - getBruteLoss()) //our own magicks cannot harm us
+	return TRUE
+
+///Кольцо по краю землетрясения на время каста: видно, куда отступать
+/mob/living/simple_animal/hostile/megafauna/king/proc/mark_earthquake_ring()
+	. = list()
+	var/turf/center = get_turf(src)
+	if(!center)
+		return
+	for(var/turf/ring_turf as anything in RANGE_TURFS(KING_EARTHQUAKE_RING_RADIUS, center))
+		if(round(sqrt((ring_turf.x - center.x) ** 2 + (ring_turf.y - center.y) ** 2)) != KING_EARTHQUAKE_RING_RADIUS)
+			continue
+		. += new /obj/effect/temp_visual/telegraphing/boss_area(ring_turf, KING_EARTHQUAKE_CAST_TIME)
 
 /mob/living/simple_animal/hostile/megafauna/king/phase2/proc/phase3_transition()
 	phase3 = TRUE
