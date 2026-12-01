@@ -740,7 +740,7 @@
 	to_chat(owner, span_notice("Ваш [get_display_name_lower()] впитывает тело [M.name] и делает частью вас."))
 
 	if(absorbedrename_enabled && !M.vore_absorbed_old_name)
-		M.vore_absorbed_old_name = M.name
+		M.vore_absorbed_old_name = M.real_name ? M.real_name : M.name
 		M.real_name = replacetext(replacetext(absorbedrename_name, "%pred", owner), "%belly", get_display_name_lower())
 		M.name = M.real_name
 
