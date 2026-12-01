@@ -200,7 +200,7 @@
 		"emissive_parts" = list(),
 		"mam_ears" 			= length(snowflake_ears_list) ? pick(snowflake_ears_list) : "None",
 		"mam_snouts"		= length(snowflake_mam_snouts_list) ? pick(snowflake_mam_snouts_list) : "None",
-		"mam_tail"          = intendedspecies in list(SPECIES_HUMAN, SPECIES_VAMPIRE_WEAK) ? "None" : (length(snowflake_mam_tails_list) ? pick(snowflake_mam_tails_list) : "None"),
+		"mam_tail"			= intendedspecies in list(SPECIES_HUMAN, SPECIES_VAMPIRE_WEAK) ? "None" : (length(snowflake_mam_tails_list) ? pick(snowflake_mam_tails_list) : "None"),
 		"mam_tail_animated" = "None",
 		"xenodorsal"		= "None",
 		"xenohead"			= "None",
