@@ -725,7 +725,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/proc/attempt_item_theft()
 	//Search for item to steal
-	search_for_item()
+	parrot_interest = search_for_item()
 	if(parrot_interest)
 		emote("me", EMOTE_VISIBLE, "looks in [parrot_interest]'s direction and takes flight.")
 		parrot_state = PARROT_SWOOP | PARROT_STEAL
@@ -751,14 +751,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/proc/search_for_item()
 	for(var/atom/movable/AM in view(src))
-		var/obj/item/item = null
-		if(is_stealable_item(AM))
-			item = AM
-		else if(iscarbon(AM))
-			item = get_stealable_from_carbon(AM)
-
-		if(item && get_path_to(src, item))
-			return item
+		if(is_stealable_item(AM) || (iscarbon(AM) && get_stealable_from_carbon(AM)))
+			if(get_path_to(src, AM))
+				return AM
 
 	return null
 
@@ -990,6 +985,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	gold_core_spawnable = NO_SPAWN
 	speak_chance = 3
 	spawns_with_headset = TRUE
+	playable_by_ghost = TRUE // как у станционных питомцев: призрак может вселиться через контекстное меню
 	/// Callback to save our memory at the end of the round.
 	var/datum/callback/roundend_callback = null
 	var/memory_saved = FALSE
@@ -998,6 +994,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	var/longest_deathstreak = 0
 
 /mob/living/simple_animal/parrot/Polly/Initialize(mapload)
+	. = ..() // сначала регистрация в GLOB.simple_animals и выдача вербов, иначе Поли не получает AI
 	ears = new /obj/item/radio/headset/headset_eng(src)
 	available_channels = list(":e")
 	Read_Memory()
@@ -1005,10 +1002,8 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	apply_special_poly_status()
 
 	if(!memory_saved)
-		roundend_callback = CALLBACK(src, PROC_REF(Write_Memory))
+		roundend_callback = CALLBACK(src, PROC_REF(Write_Memory), FALSE)
 		SSticker.OnRoundend(roundend_callback)
-
-	. = ..()
 
 /mob/living/simple_animal/parrot/Polly/Destroy()
 	if(roundend_callback)
@@ -1019,9 +1014,8 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /// Built-in lines plus everything Polly remembered from players.
 /// Voice/pitch metadata is intentionally skipped: this codebase has no TTS subsystem.
 /mob/living/simple_animal/parrot/Polly/proc/get_static_list_of_phrases()
-	var/static/list/phrases_to_return = list()
-	if(length(phrases_to_return))
-		return phrases_to_return.Copy()
+	// Не static: память Поли перечитывается каждый раунд, кэш первого раунда её перезаписывал бы.
+	var/list/phrases_to_return = list()
 
 	phrases_to_return += speech_buffer.Copy() // must come first!!!
 	phrases_to_return += list(
@@ -1041,7 +1035,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		if(POLY_CONSECUTIVE_ROUND)
 			phrases_to_return += pick("...опять?", "Нет, это же был конец!", "Выпустите меня!!!", "Это никогда не закончится!!!")
 
-	return phrases_to_return.Copy()
+	return phrases_to_return
 
 /// Which flavour of Poly we have, based on the statistics from memory.
 /mob/living/simple_animal/parrot/Polly/proc/determine_special_poly()
@@ -1097,7 +1091,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		S["longestdeathstreak"] >> longest_deathstreak
 		fdel("data/npc_saves/Poly.sav")
 	else
-		var/json_file = file("data/npc_saves/Poly.json")
+		var/json_file = "data/npc_saves/Poly.json"
 		if(!fexists(json_file))
 			return
 		var/json_text = file2text(json_file)
@@ -1119,12 +1113,12 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	if(memory_saved) // no second write after death or a round-end callback
 		return FALSE
 
-	var/json_file = file("data/npc_saves/Poly.json")
+	var/json_file = "data/npc_saves/Poly.json"
 	var/list/file_data = list()
 	if(islist(speech_buffer))
 		file_data["phrases"] = speech_buffer
 	if(dead)
-		file_data["roundssurvived"] = min(rounds_survived - 1, 0)
+		file_data["roundssurvived"] = max(rounds_survived - 1, 0)
 		file_data["longestsurvival"] = longest_survival
 		if(rounds_survived - 1 < longest_deathstreak)
 			file_data["longestdeathstreak"] = rounds_survived - 1
