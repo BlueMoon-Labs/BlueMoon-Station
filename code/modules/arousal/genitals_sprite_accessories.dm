@@ -72,12 +72,16 @@
 
 	icon_state = "barbknot"
 	name = "Barbed, Knotted"
+	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
+	taur_dimension_x = 64
 	ru_name = "узловатый и немного колючий"
 
 /datum/sprite_accessory/penis/barbknot_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "barbknot"
 	name = "Barbed, Knotted (New Tg)"
+	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
+	taur_dimension_x = 64
 	ru_name = "узловатый и немного колючий"
 
 /datum/sprite_accessory/penis/tapered

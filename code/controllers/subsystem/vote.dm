@@ -468,8 +468,10 @@ SUBSYSTEM_DEF(vote)
 
 				if(roundtype_hard_team_runoff_ballot)
 					// Второй тур Хард/Тим-База всегда завершается Медиум-Динамиком.
+					var/runoff_winner = .
 					var/winner_pick = ROUNDTYPE_DYNAMIC_MEDIUM
 					roundtype_hard_team_runoff_ballot = FALSE
+					log_vote("Roundtype runoff (Hard vs TeamBased) завершён: победил [runoff_winner], следующий режим принудительно [winner_pick].")
 					SSpersistence.RecordDynamicType(winner_pick)
 					GLOB.round_type = winner_pick
 					GLOB.master_mode = winner_pick
@@ -493,34 +495,20 @@ SUBSYSTEM_DEF(vote)
 					return .
 
 // BLUEMOON ADD: второй тур Хард-Динамик vs Тим-База
-				if(. == ROUNDTYPE_DYNAMIC_HARD || . == ROUNDTYPE_DYNAMIC_TEAMBASED)
-					var/first_pick = .
-					if((ROUNDTYPE_DYNAMIC_TEAMBASED in SSpersistence.saved_round_types) || (ROUNDTYPE_DYNAMIC_TEAMBASED in SSpersistence.saved_modes))
-						// Тим-База не предлагается, если она была в предыдущих режимах
-						if(first_pick == ROUNDTYPE_DYNAMIC_TEAMBASED)
-							. = ROUNDTYPE_DYNAMIC_MEDIUM
-						else
-							. = ROUNDTYPE_DYNAMIC_HARD
-						SSpersistence.RecordDynamicType(.)
-						GLOB.round_type = .
-						GLOB.master_mode = .
-						reset()
-						return .
+				if(should_run_hard_team_runoff(.))
 					var/runoff_vote_ds = prepare_prime_roundtype_runoff_lobby_time()
-					var/prior_initiator = initiator
-					log_vote("Roundtype runoff: второй тур Хард-Динамик vs Тим-База. До конца — [DisplayTimeText(runoff_vote_ds)].")
+					log_vote("Roundtype runoff: второй тур Хард-Динамик vs Тим-База. Онлайн: [get_total_player_count()]. До конца — [DisplayTimeText(runoff_vote_ds)].")
 					roundtype_hard_team_runoff_pending = TRUE
-					if(initiate_vote("roundtype", prior_initiator ? prior_initiator : "server", display = SHOW_RESULTS|SHOW_WINNER, votesystem = PLURALITY_VOTING, forced = TRUE, vote_time = runoff_vote_ds, replacing_active_vote = TRUE))
+					// Инициатор — сервер: кулдаун первого голосования не должен блокировать автоматический второй тур.
+					if(initiate_vote("roundtype", "server", display = SHOW_RESULTS|SHOW_WINNER, votesystem = PLURALITY_VOTING, forced = TRUE, vote_time = runoff_vote_ds, replacing_active_vote = TRUE))
 						return .
 					roundtype_hard_team_runoff_pending = FALSE
-					message_admins("Roundtype runoff (Hard vs TeamBased) failed to start; finalizing [first_pick] for this round.")
-					if(first_pick == ROUNDTYPE_DYNAMIC_TEAMBASED)
-						. = ROUNDTYPE_DYNAMIC_MEDIUM
-					else
-						. = first_pick
-					SSpersistence.RecordDynamicType(.)
-					GLOB.round_type = .
-					GLOB.master_mode = .
+					// Второй тур не запустился — не даём pick_dynamic_type_by_chaos() выбрать Тим-Базу/Хард в обход правила.
+					message_admins("Roundtype runoff (Hard vs TeamBased) failed to start; forcing [ROUNDTYPE_DYNAMIC_MEDIUM] for this round.")
+					roundtype_hard_team_runoff_ballot = FALSE
+					SSpersistence.RecordDynamicType(ROUNDTYPE_DYNAMIC_MEDIUM)
+					GLOB.round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+					GLOB.master_mode = ROUNDTYPE_DYNAMIC_MEDIUM
 					reset()
 					return .
 
@@ -607,6 +595,16 @@ SUBSYSTEM_DEF(vote)
 	else if(mode == "roundtype")
 		// SSvote/fire repeatedly calls result() while timeLeft <= ROUNDTYPE_VOTE_END_PENALTY; without a winner, we never reset and spam announce_result().
 		if(SSticker.current_state > GAME_STATE_PREGAME)
+			reset()
+			return .
+		// Второй тур Хард/Тим-База без голосов всё равно должен дать Медиум-Динамик.
+		if(roundtype_hard_team_runoff_ballot)
+			roundtype_hard_team_runoff_ballot = FALSE
+			SSpersistence.RecordDynamicType(ROUNDTYPE_DYNAMIC_MEDIUM)
+			GLOB.round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+			GLOB.master_mode = ROUNDTYPE_DYNAMIC_MEDIUM
+			log_vote("Roundtype runoff (Hard vs TeamBased) без голосов: принудительно [ROUNDTYPE_DYNAMIC_MEDIUM].")
+			message_admins("Roundtype runoff (Hard vs TeamBased) had no valid votes; forcing [ROUNDTYPE_DYNAMIC_MEDIUM].")
 			reset()
 			return .
 		var/fallback = pick_roundtype_without_votes()
@@ -938,6 +936,13 @@ SUBSYSTEM_DEF(vote)
 
 /datum/controller/subsystem/vote/proc/get_roundtype_vote_secondary_choice()
 	return use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_DYNAMIC_LIGHT : ROUNDTYPE_EXTENDED
+
+/// Нужен ли второй тур Хард/Тим-База после выбора «Динамика».
+/datum/controller/subsystem/vote/proc/should_run_hard_team_runoff(roundtype)
+	if(roundtype != ROUNDTYPE_DYNAMIC && roundtype != ROUNDTYPE_DYNAMIC_HARD && roundtype != ROUNDTYPE_DYNAMIC_TEAMBASED)
+		return FALSE
+	// Тот же порог, с которого pick_dynamic_type_by_chaos() выбирает Хард/Тим-Базу.
+	return get_total_player_count() >= 30
 
 /datum/controller/subsystem/vote/proc/prepare_prime_roundtype_runoff_lobby_time()
 	var/remaining = SSticker.GetTimeLeft() - ROUNDTYPE_VOTE_END_PENALTY

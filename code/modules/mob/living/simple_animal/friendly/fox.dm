@@ -31,6 +31,7 @@
 
 /mob/living/simple_animal/pet/fox/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/pet_bonus, "довольно тявкает!", EMOTE_AUDIBLE)
 	AddElement(/datum/element/mob_holder, held_icon, inv_slots = mob_size <= MOB_SIZE_SMALL ? (ITEM_SLOT_HEAD | ITEM_SLOT_NECK) : NONE)
 
 //Captain fox

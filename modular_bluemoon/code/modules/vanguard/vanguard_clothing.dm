@@ -53,7 +53,7 @@
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/exploration
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
-	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
+	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/suit_digi.dmi'
 
 /obj/item/clothing/suit/space/hardsuit/exploration/ComponentInitialize()
 	. = ..()

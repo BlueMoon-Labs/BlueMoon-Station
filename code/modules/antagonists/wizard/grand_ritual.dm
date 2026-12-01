@@ -25,6 +25,12 @@
 /proc/wizard_ritual_departments_available()
 	return length(get_wizard_ritual_departments()) >= WIZARD_RITUAL_RUNES
 
+/proc/get_active_wizard_grand_ritual()
+	for(var/datum/objective/wizard_grand_ritual/ritual in GLOB.objectives)
+		if(!ritual.completed)
+			return ritual
+	return null
+
 /datum/team/wizard/ritual_coven
 	name = "Ковен Великого ритуала"
 	member_name = "wizard"
@@ -37,6 +43,8 @@
 		return FALSE
 	ritual.team = src
 	objectives += ritual
+	for(var/datum/antagonist/wizard/wizard in GLOB.antagonists)
+		wizard.try_grant_grand_ritual_spell()
 	return TRUE
 
 /datum/team/wizard/ritual_coven/remove_member(datum/mind/member)
@@ -51,10 +59,8 @@
 /datum/antagonist/wizard/ritualist
 	name = "Маг-ритуалист"
 	outfit_type = /datum/outfit/wizard/ritual_coven
-	var/role_brief = "Чертите руны по маршруту. Любой маг ковена может активировать готовую руну."
-	var/can_scribe = TRUE
+	var/role_brief = "Чертите руны по маршруту. Любой маг может активировать готовую руну."
 	var/list/starting_spells = list(/obj/effect/proc_holder/spell/targeted/turf_teleport/blink)
-	var/datum/objective/wizard_grand_ritual/ritual
 
 /datum/antagonist/wizard/ritualist/on_gain()
 	set waitfor = FALSE
@@ -76,8 +82,8 @@
 			QDEL_NULL(ritual)
 			return ..()
 	objectives += ritual
-	if(can_scribe)
-		owner.AddSpell(new /obj/effect/proc_holder/spell/self/wizard_grand_ritual)
+	for(var/datum/antagonist/wizard/wizard in GLOB.antagonists)
+		wizard.try_grant_grand_ritual_spell()
 	to_chat(owner, span_arcane("<b>Ваша роль в ковене — [name].</b> [role_brief]"))
 	owner.announce_objectives()
 
@@ -90,8 +96,7 @@
 /datum/antagonist/wizard/ritualist/battle_mage
 	name = "Боевой маг"
 	outfit_type = /datum/outfit/wizard/ritual_coven/battle
-	role_brief = "Прикрывайте ковен в бою и защищайте руны. У вас есть огненный шар и магические снаряды."
-	can_scribe = FALSE
+	role_brief = "Прикрывайте ковен в бою и защищайте руны. Вы тоже можете чертить руны. У вас есть огненный шар и магические снаряды."
 	starting_spells = list(
 		/obj/effect/proc_holder/spell/aimed/fireball,
 		/obj/effect/proc_holder/spell/targeted/projectile/magic_missile,
@@ -100,8 +105,7 @@
 /datum/antagonist/wizard/ritualist/support_mage
 	name = "Маг поддержки"
 	outfit_type = /datum/outfit/wizard/ritual_coven/support
-	role_brief = "Лечите союзников палочкой исцеления. Закрывайте подходы силовой стеной и активируйте руны, пока вас прикрывают."
-	can_scribe = FALSE
+	role_brief = "Лечите союзников палочкой исцеления. Закрывайте подходы силовой стеной и чертите руны, пока вас прикрывают."
 	starting_spells = list(
 		/obj/effect/proc_holder/spell/targeted/forcewall,
 		/obj/effect/proc_holder/spell/targeted/charge,
@@ -158,11 +162,24 @@
 /datum/objective/wizard_grand_ritual/proc/clear_rune()
 	QDEL_NULL(active_rune)
 
+/datum/objective/wizard_grand_ritual/proc/remove_spell_from_wizards()
+	for(var/datum/antagonist/wizard/wizard in GLOB.antagonists)
+		if(!wizard.owner)
+			continue
+		wizard.owner.RemoveSpell(/obj/effect/proc_holder/spell/self/wizard_grand_ritual)
+
+/datum/objective/wizard_grand_ritual/proc/get_ritual_participants()
+	var/list/participants = get_owners()
+	for(var/datum/antagonist/wizard/wizard in GLOB.antagonists)
+		if(wizard.owner && (wizard.ritual == src || (src in wizard.objectives)))
+			participants |= wizard.owner
+	return participants
+
 /datum/objective/wizard_grand_ritual/proc/get_ritual_wizard(mob/living/user)
 	if(QDELETED(user) || user.mind?.current != user)
 		return null
-	var/datum/antagonist/wizard/ritualist/wizard = user.mind.has_antag_datum(/datum/antagonist/wizard/ritualist)
-	if(wizard?.ritual == src && (!team || (user.mind in team.members)))
+	var/datum/antagonist/wizard/wizard = user.mind.has_antag_datum(/datum/antagonist/wizard)
+	if(wizard?.can_scribe)
 		return wizard
 	return null
 
@@ -175,8 +192,7 @@
 	return istype(room, departments[runes_completed + 1]) && !room.outdoors
 
 /datum/objective/wizard_grand_ritual/proc/draw_rune(mob/living/user)
-	var/datum/antagonist/wizard/ritualist/wizard = get_ritual_wizard(user)
-	if(!wizard?.can_scribe)
+	if(!get_ritual_wizard(user))
 		return FALSE
 	if(completed)
 		to_chat(user, span_notice("Великий ритуал уже завершён."))
@@ -198,7 +214,7 @@
 	if(!finished_drawing || QDELETED(src) || !can_channel(user, tile) || (locate(/obj/effect/wizard_grand_rune) in tile))
 		return FALSE
 	active_rune = new(tile, src)
-	to_chat(user, span_notice("Любой маг ковена может встать на руну и нажать на неё пустой рукой, чтобы активировать."))
+	to_chat(user, span_notice("Любой маг может встать на руну и нажать на неё пустой рукой, чтобы активировать."))
 	if(runes_completed >= WIZARD_RITUAL_RUNES - 2)
 		priority_announce("Обнаружено [runes_completed == WIZARD_RITUAL_RUNES - 1 ? "критическое" : "сильное"] магическое возмущение в районе [get_area_name(tile)]. Найдите и уничтожьте его источник.", "Магическая аномалия")
 	return TRUE
@@ -210,9 +226,10 @@
 	completed = runes_completed == WIZARD_RITUAL_RUNES
 	clear_rune()
 	update_explanation_text()
-	for(var/datum/mind/member as anything in get_owners())
+	for(var/datum/mind/member as anything in get_ritual_participants())
 		to_chat(member, span_notice(explanation_text))
 	if(completed)
+		remove_spell_from_wizards()
 		trigger_finale(user, meteor_direction)
 	else
 		next_rune_at = world.time + 1 MINUTES
@@ -227,8 +244,8 @@
 	action_icon_state = "draw"
 
 /obj/effect/proc_holder/spell/self/wizard_grand_ritual/cast(mob/living/user)
-	var/datum/antagonist/wizard/ritualist/wizard = user.mind?.has_antag_datum(/datum/antagonist/wizard/ritualist)
-	var/datum/objective/wizard_grand_ritual/ritual = wizard?.ritual
+	var/datum/antagonist/wizard/wizard = user.mind?.has_antag_datum(/datum/antagonist/wizard)
+	var/datum/objective/wizard_grand_ritual/ritual = wizard?.get_grand_ritual()
 	if(QDELETED(ritual) || !ritual.draw_rune(user))
 		if(!QDELETED(src))
 			revert_cast(user)
@@ -319,7 +336,7 @@
 		wave.direction = meteor_direction
 		return
 	priority_announce("Великий ритуал превратил станцию в арену Великого ликования.", "Великое ликование")
-	var/list/immune_minds = get_owners()
+	var/list/immune_minds = get_ritual_participants()
 	for(var/mob/living/carbon/human/victim as anything in GLOB.human_list.Copy())
 		var/turf/tile = get_turf(victim)
 		if(QDELETED(victim) || !victim.mind || (victim.mind in immune_minds) || victim.stat == DEAD || !tile || !is_station_level(tile.z))
