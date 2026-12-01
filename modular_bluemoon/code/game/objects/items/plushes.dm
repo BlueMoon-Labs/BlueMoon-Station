@@ -1163,12 +1163,12 @@ GLOBAL_VAR_INIT(plush_hit_active, 0)
 		if(QDELETED(src) || QDELETED(glass))
 			GLOB.plush_hit_active--
 			return
-		animate(src, pixel_x = glass.pixel_x-16, pixel_y = glass.pixel_y, time = 6)
+		animate(src, pixel_x = glass.pixel_x-12, pixel_y = glass.pixel_y, time = 6)
 		sleep(6)
 		playsound(src.loc, drink_sound, 90, TRUE, -1)
 		src.say(say_hit)
 	else
-		animate(src, pixel_x = glass.pixel_x-16, pixel_y = glass.pixel_y, time = 6)
+		animate(src, pixel_x = glass.pixel_x-12, pixel_y = glass.pixel_y, time = 6)
 		sleep(6)
 		playsound(src.loc, drink_sound, 90, TRUE, -1)
 		src.say(say_hit)
