@@ -3,7 +3,6 @@
 	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match. This one seems to have a strange look in its eyes.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
-	var/voremode = FALSE // Fixes runtime when grabbing victim
 	stat_attack = UNCONSCIOUS
 	robust_searching = TRUE
 	gold_core_spawnable = NO_SPAWN // Admin only

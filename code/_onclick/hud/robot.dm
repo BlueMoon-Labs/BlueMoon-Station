@@ -82,6 +82,11 @@
 	using.screen_loc = ui_borg_language_menu
 	static_inventory += using
 
+//Vore
+	using = new /atom/movable/screen/voretoggle(null, src)
+	using.screen_loc = ui_borg_vore
+	static_inventory += using
+
 //Radio
 	using = new /atom/movable/screen/robot/radio(null, src)
 	using.screen_loc = ui_borg_radio

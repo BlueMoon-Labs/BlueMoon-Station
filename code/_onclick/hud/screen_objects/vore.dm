@@ -8,7 +8,7 @@
 	. = ..()
 	register_context()
 
-/atom/movable/screen/voretoggle/add_context(atom/source, list/context, obj/item/held_item, mob/living/carbon/human/user)
+/atom/movable/screen/voretoggle/add_context(atom/source, list/context, obj/item/held_item, mob/living/user)
 	. = ..()
 	. = CONTEXTUAL_SCREENTIP_SET
 	LAZYSET(context[SCREENTIP_CONTEXT_CTRL_LMB], INTENT_ANY, user.voremode ? "Выключить режим Vore" : "Включить режим Vore")
@@ -32,7 +32,7 @@
 	C.vorePanel.ui_interact(C)
 
 /atom/movable/screen/voretoggle/update_icon_state()
-	var/mob/living/carbon/user = hud?.mymob
+	var/mob/living/user = hud?.mymob
 	if(!istype(user))
 		return
 	if(user.voremode)
