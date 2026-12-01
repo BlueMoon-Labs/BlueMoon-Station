@@ -2962,10 +2962,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "language"			, language)
 	//
 
-	WRITE_PLAYER_SAVE(S["vore_flags"]				, vore_flags)
-	WRITE_PLAYER_SAVE(S["vore_taste"]				, vore_taste)
-	WRITE_PLAYER_SAVE(S["vore_smell"]				, vore_smell)
-	WRITE_PLAYER_SAVE(S["eating_privacy_global"]	, eating_privacy_global)
+	WRITE_PLAYER_SAVE(S, document, "vore_flags"				, vore_flags)
+	WRITE_PLAYER_SAVE(S, document, "vore_taste"				, vore_taste)
+	WRITE_PLAYER_SAVE(S, document, "vore_smell"				, vore_smell)
+	WRITE_PLAYER_SAVE(S, document, "belly_prefs"			, belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "eating_privacy_global"	, eating_privacy_global)
 	var/char_vr_path = "[vr_path]/character_[default_slot]_v2.json"
 	var/belly_prefs_json = safe_json_encode(list("belly_prefs" = belly_prefs))
 	if(fexists(char_vr_path))
