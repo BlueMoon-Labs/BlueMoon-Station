@@ -97,8 +97,6 @@ GLOBAL_LIST_INIT(bsm_medium_threat_pool, list(
 	qdel(simulated)
 
 /datum/bsm_instability_effect/medium/floor_cluwne/trigger(obj/machinery/mineral/bluespace_miner/machine)
-	if(GLOB.round_type == ROUNDTYPE_EXTENDED || GLOB.round_type == ROUNDTYPE_DYNAMIC_LIGHT)
-		return
 	var/turf/center = get_turf(machine)
 	if(!center)
 		return
