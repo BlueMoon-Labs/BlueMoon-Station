@@ -1,12 +1,5 @@
-#define RND_CATEGORY_MICROFUSION_WEAPONS "Microfusion"
-#define RND_MICROFUSION_CELLS ": Cells"
-#define RND_MICROFUSION_CELL_ATTACHMENTS ": Cell Attachments"
-#define RND_MICROFUSION_EMITTERS ": Phase Emitters"
-#define RND_MICROFUSION_ATTACHMENT ": Attachments"
-#define RND_MICROFUSION_ATTACHMENT_BARREL " (Barrel)"
-#define RND_MICROFUSION_ATTACHMENT_UNDERBARREL " (Underbarrel)"
-#define RND_MICROFUSION_ATTACHMENT_RAIL " (Rail)"
-#define RND_MICROFUSION_ATTACHMENT_UNIQUE " (Cosmetic)"
+// Все чертежи МКР лежат в общей категории "Weapons", чтобы отображаться
+// в протолате и техфабе Службы Безопасности без отдельных категорий.
 
 // Fabricator costs use CatcringeAss's units per sheet.
 #define MICROFUSION_HALF_SHEET (MINERAL_MATERIAL_AMOUNT / 2)
@@ -18,18 +11,14 @@
 	build_type = PROTOLATHE
 	departmental_flags = DEPARTMENTAL_FLAG_SECURITY
 	construction_time = 10 SECONDS
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS,
-	)
+	category = list("Weapons")
 
 // EMITTERS
 
 /datum/design/microfusion/phase_emitter
 	name = "Microfusion Phase Emitter"
 	desc = "The core of a microfusion rifle and the source of its laser beam."
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_EMITTERS,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/phase_emitter/enhanced
 	name = "Enhanced Microfusion Phase Emitter"
@@ -69,9 +58,7 @@
 
 /datum/design/microfusion/cell
 	name = "Microfusion Cell"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_CELLS,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/cell/basic
 	name = "Basic Microfusion Cell"
@@ -86,7 +73,7 @@
 	category = list(
 		"initial",
 		"Security",
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_CELLS,
+		"Weapons",
 	)
 
 /datum/design/microfusion/cell/enhanced
@@ -132,9 +119,7 @@
 
 /datum/design/microfusion/cell_attachment
 	name = "Microfusion Cell Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_CELL_ATTACHMENTS,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/cell_attachment/stabilising
 	name = "Stabilising Microfusion Cell Attachment"
@@ -176,17 +161,13 @@
 
 /datum/design/microfusion/attachment
 	name = "Microfusion Rifle Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT,
-	)
+	category = list("Weapons")
 
 // RAIL MODS
 
 /datum/design/microfusion/attachment/rail_slot
 	name = "Microfusion Rail Slot Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT + RND_MICROFUSION_ATTACHMENT_RAIL,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/attachment/rail_slot/rail
 	name = "Microfusion Weapon Rail"
@@ -215,9 +196,7 @@
 
 /datum/design/microfusion/attachment/underbarrel
 	name = "Microfusion Underbarrel Slot Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT + RND_MICROFUSION_ATTACHMENT_UNDERBARREL,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/attachment/underbarrel/grip
 	name = "Microfusion Weapon Grip"
@@ -246,9 +225,7 @@
 
 /datum/design/microfusion/attachment/barrel
 	name = "Microfusion Barrel Slot Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT + RND_MICROFUSION_ATTACHMENT_BARREL,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/attachment/barrel/disabler
 	name = "Microfusion Disabler Module"
@@ -387,9 +364,7 @@
 
 /datum/design/microfusion/attachment/unique
 	name = "Microfusion Cosmetic Attachment"
-	category = list(
-		RND_CATEGORY_MICROFUSION_WEAPONS + RND_MICROFUSION_ATTACHMENT + RND_MICROFUSION_ATTACHMENT_UNIQUE,
-	)
+	category = list("Weapons")
 
 /datum/design/microfusion/attachment/unique/rgb
 	name = "Phase Emitter Spectrograph"
@@ -447,14 +422,5 @@
 	)
 	build_path = /obj/item/microfusion_gun_attachment/camo/honk
 
-#undef RND_CATEGORY_MICROFUSION_WEAPONS
-#undef RND_MICROFUSION_CELLS
-#undef RND_MICROFUSION_CELL_ATTACHMENTS
-#undef RND_MICROFUSION_EMITTERS
-#undef RND_MICROFUSION_ATTACHMENT
-#undef RND_MICROFUSION_ATTACHMENT_BARREL
-#undef RND_MICROFUSION_ATTACHMENT_UNDERBARREL
-#undef RND_MICROFUSION_ATTACHMENT_RAIL
-#undef RND_MICROFUSION_ATTACHMENT_UNIQUE
 #undef MICROFUSION_HALF_SHEET
 #undef MICROFUSION_SMALL_AMOUNT
