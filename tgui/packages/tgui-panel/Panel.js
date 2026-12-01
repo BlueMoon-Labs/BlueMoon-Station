@@ -53,7 +53,7 @@ export const Panel = (props) => {
                   tooltipPosition="bottom-start"
                   onClick={() => setSearchOpen(!searchOpen)} />
               </Stack.Item>
-              <Stack.Item>
+              <Stack.Item shrink={0}>
                 <Button
                   color="grey"
                   selected={emotes.visible}

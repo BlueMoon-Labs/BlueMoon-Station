@@ -145,6 +145,118 @@
 	for(var/datum/econ_contract/orphan as anything in orphans)
 		TEST_ASSERT(QDELETED(orphan), "Личный заказ пережил счёт владельца")
 
+/datum/unit_test/economy_contract_machines/board/head_reset
+	var/saved_per_department
+	var/mob/living/carbon/human/present
+
+/// Глава сбрасывает доску отдела: неначатые контракты сменяются новыми без штрафа взявшим; начатые, заказы ЦК, свой контракт главы и недавно взятые игроком в игре остаются; не чаще паузы и только главой.
+/datum/unit_test/economy_contract_machines/board/head_reset/Run()
+	setup()
+	saved_per_department = SSeconomy.settings.contracts_per_department
+	SSeconomy.settings.contracts_per_department = 5
+	var/datum/econ_contract/delivery/free = post_scooter_contract()
+	var/datum/econ_contract/delivery/taken = post_contract(/datum/bounty/item/assistant/soap)
+	var/datum/econ_contract/delivery/started = post_contract(/datum/bounty/item/assistant/toolbox)
+	var/datum/econ_contract/delivery/special = post_contract(/datum/bounty/item/assistant/cheesiehonkers)
+	var/datum/econ_contract/delivery/own = post_contract(/datum/bounty/item/assistant/skateboard)
+	var/datum/econ_contract/delivery/recent = post_contract(/datum/bounty/item/assistant/briefcase)
+	var/datum/econ_contract/delivery/old = post_contract(/datum/bounty/item/assistant/soap)
+	special.pinned = TRUE
+	special.takeable = FALSE
+	taker_account.contract_rep = 5
+	taker_account.bind_owner(user)
+	TEST_ASSERT(taken.take(taker_account), "Контракт не взят")
+	TEST_ASSERT(started.take(helper_account), "Начатый контракт не взят")
+	var/datum/bounty/item/started_bounty = started.bounty
+	started_bounty.shipped_count = 1
+	TEST_ASSERT(started.has_progress(), "Поставка не начата")
+	present = allocate(/mob/living/carbon/human)
+	var/datum/bank_account/present_account = new("econ_test_present")
+	allocated += present_account
+	present.account_id = present_account.account_id
+	present_account.bind_owner(present)
+	present.mock_client = new /datum/client_interface()
+	present_account.contract_rep = 3
+	TEST_ASSERT(recent.take(present_account), "Недавний контракт не взят")
+	TEST_ASSERT(old.take(present_account), "Давний контракт не взят")
+	old.taken_at = world.time - ECON_CONTRACT_BOARD_RESET_GRACE - 1
+
+	var/list/result = civilian.reset_contracts(user)
+	TEST_ASSERT(!result[1], "Доску сбросил не глава")
+	TEST_ASSERT(!QDELETED(free) && !QDELETED(taken), "Попытка не главы сняла контракты")
+	TEST_ASSERT_EQUAL(length(econ_contracts_ui_data(user)["board_resets"]), 0, "Не главе показана кнопка сброса")
+
+	var/mob/living/carbon/human/head = allocate(/mob/living/carbon/human)
+	var/obj/item/card/id/card = allocate(/obj/item/card/id)
+	card.access = list(ACCESS_HOP)
+	head.put_in_hands(card)
+	head.mind_initialize()
+	var/datum/job/hop/hop_job = /datum/job/hop
+	head.mind.assigned_role = initial(hop_job.title)
+	TEST_ASSERT(civilian.can_manage(head), "ГП не управляет гражданскими")
+	var/datum/bank_account/head_account = new("econ_test_head")
+	allocated += head_account
+	head.account_id = head_account.account_id
+	TEST_ASSERT(own.take(head_account), "Глава не взял свой контракт")
+	var/list/preview
+	for(var/list/entry as anything in econ_contracts_ui_data(head)["board_resets"])
+		if(entry["id"] == ACCOUNT_CIV)
+			preview = entry
+	TEST_ASSERT(preview, "Главе не показана кнопка сброса")
+	TEST_ASSERT_EQUAL(preview["remove"], 3, "Подтверждение сброса считает не те контракты")
+	TEST_ASSERT_EQUAL(preview["remove_taken"], 2, "Подтверждение сброса считает не те взятые")
+
+	result = civilian.reset_contracts(head)
+	TEST_ASSERT(result[1], "Глава не сбросил доску: [result[2]]")
+	TEST_ASSERT(QDELETED(free), "Невзятый контракт пережил сброс")
+	TEST_ASSERT(QDELETED(taken), "Контракт взявшего без клиента пережил сброс")
+	TEST_ASSERT(QDELETED(old), "Давно взятый контракт пережил сброс")
+	TEST_ASSERT((own in civilian.contracts) && own.taker == head_account, "Сброс снял свой контракт главы")
+	TEST_ASSERT((recent in civilian.contracts) && recent.taker == present_account, "Сброс снял недавно взятый контракт игрока в игре")
+	TEST_ASSERT(started in civilian.contracts, "Начатый контракт снят сбросом")
+	TEST_ASSERT(started.taker == helper_account, "Начатый контракт потерял исполнителя")
+	TEST_ASSERT(special in civilian.contracts, "Заказ ЦК снят сбросом")
+	TEST_ASSERT_EQUAL(present_account.contract_rep, 3, "Сброс снизил репутацию взявшего в игре")
+	TEST_ASSERT_EQUAL(taker_account.contract_rep, 5, "Сброс снизил репутацию взявшего")
+	TEST_ASSERT(COOLDOWN_FINISHED(taker_account, contract_drop_cooldown), "Сброс поставил взявшему паузу на взятие")
+	TEST_ASSERT_EQUAL(length(SSeconomy.contracts_taken_by(taker_account)), 0, "Слот взявшего не освободился")
+	var/regular = 0
+	var/datum/econ_contract/fresh
+	for(var/datum/econ_contract/contract as anything in civilian.contracts)
+		if(contract.pinned)
+			continue
+		regular++
+		var/datum/econ_contract/delivery/delivery = contract
+		if(contract != started && istype(delivery))
+			TEST_ASSERT(!(delivery.bounty.type in list(/datum/bounty/item/assistant/scooter, /datum/bounty/item/assistant/soap)), "Сброс вернул снятый заказ [delivery.bounty.type]")
+		if(!contract.taker && contract.takeable)
+			fresh = contract
+	TEST_ASSERT_EQUAL(regular, SSeconomy.settings.contracts_per_department, "Доска не добрана новыми контрактами")
+	TEST_ASSERT(fresh?.take(taker_account), "Освобождённый не взял новый контракт сразу")
+
+	result = civilian.reset_contracts(head)
+	TEST_ASSERT(!result[1], "Доска сброшена второй раз без паузы")
+	var/list/shown
+	for(var/list/entry as anything in econ_contracts_ui_data(head)["board_resets"])
+		if(entry["id"] == ACCOUNT_CIV)
+			shown = entry
+	TEST_ASSERT(shown, "Главе не показана кнопка сброса")
+	TEST_ASSERT(shown["left"] > 0, "Окно не показывает паузу сброса")
+	COOLDOWN_RESET(civilian, contract_reset_cooldown)
+	result = econ_contract_act(head, "board_reset", list("department" = ACCOUNT_CIV))
+	TEST_ASSERT(result[1], "Сброс с доски после паузы не прошёл: [result[2]]")
+	TEST_ASSERT(QDELETED(fresh), "Повторный сброс не снял взятый неначатый контракт")
+
+/datum/unit_test/economy_contract_machines/board/head_reset/Destroy()
+	if(civilian)
+		COOLDOWN_RESET(civilian, contract_reset_cooldown)
+	if(!isnull(saved_per_department))
+		SSeconomy.settings.contracts_per_department = saved_per_department
+	if(present)
+		present.mock_client = null
+		present = null
+	return ..()
+
 /// Серия: этап платит сразу и сменяет заказ, последний платит с премией, генерация без запаса заказов даёт обычную поставку.
 /datum/unit_test/economy_contract_machines/board/chain/Run()
 	setup()
@@ -172,7 +284,7 @@
 	TEST_ASSERT(series.has_progress(), "Начатая серия считается неначатой")
 	TEST_ASSERT_EQUAL(series.ui_entry()["stage"], 3, "Этап в данных окна")
 	var/obj/last = single_item(series)
-	var/last_stage = round(series.reward * SSeconomy.bounty_modifier * settings.contract_delivery_mult)
+	var/last_stage = round(series.reward * SSeconomy.bounty_modifier * settings.contract_delivery_mult * settings.contract_civilian_mult)
 	var/final_total = last_stage + round((stages_sum + last_stage) * settings.contract_chain_bonus / 100)
 	TEST_ASSERT_EQUAL(series.payout(), final_total, "Последний этап без премии серии")
 	TEST_ASSERT(econ_contracts_ship(last, user), "Последний этап: предмет не засчитан")
@@ -187,6 +299,100 @@
 	TEST_ASSERT(istype(full), "Серия не собрана")
 	TEST_ASSERT_EQUAL(full.stages_total, ECON_CONTRACT_CHAIN_STAGES, "Длина собранной серии")
 	qdel(full)
+
+/datum/unit_test/economy_contract_machines/board/chain_cap
+	var/saved_cap
+
+/datum/unit_test/economy_contract_machines/board/chain_cap/Destroy()
+	if(!isnull(saved_cap))
+		SSeconomy.settings.contract_chain_reward_cap = saved_cap
+	return ..()
+
+/// Серия платит за все этапы вместе с премией не больше contract_chain_reward_cap: этап на потолке получает остаток, после него этапы закрываются без денег.
+/datum/unit_test/economy_contract_machines/board/chain_cap/Run()
+	setup()
+	var/datum/economy_settings/settings = SSeconomy.settings
+	saved_cap = settings.contract_chain_reward_cap
+	var/datum/econ_contract/delivery/chain/series = new(ACCOUNT_CIV, new /datum/bounty/item/assistant/scooter, list(/datum/bounty/item/assistant/scooter, /datum/bounty/item/assistant/scooter))
+	civilian.contracts.Insert(1, series)
+	settings.contract_chain_reward_cap = 0
+	var/cap = round(series.payout() * 1.5)
+	var/paid = 0
+	for(var/stage in 1 to 3)
+		settings.contract_chain_reward_cap = 0
+		var/uncapped = series.payout()
+		settings.contract_chain_reward_cap = cap
+		var/expected = clamp(cap - paid, 0, uncapped)
+		TEST_ASSERT_EQUAL(series.payout(), expected, "Этап [stage]: награда сверх потолка серии")
+		var/budget_before = civilian.account.account_balance
+		TEST_ASSERT(econ_contracts_ship(single_item(series)), "Этап [stage]: предмет не засчитан")
+		TEST_ASSERT_EQUAL(civilian.account.account_balance - budget_before, expected, "Этап [stage] заплатил не по потолку")
+		paid += expected
+	TEST_ASSERT(series.completed, "Серия не закрылась после потолка")
+	TEST_ASSERT_EQUAL(paid, cap, "Вся серия заплатила не ровно потолок")
+
+/// Один и тот же заказ человек выполняет не больше contract_repeat_per_person раз за смену: дальше его не взять и не получить личным заказом, окно это помечает, другой человек берёт как обычно.
+/datum/unit_test/economy_contract_machines/board/repeat_limit/Run()
+	setup()
+	SSeconomy.settings.contract_repeat_per_person = 2
+	taker_account.adjust_contract_rep(15)
+	for(var/attempt in 1 to 2)
+		var/datum/econ_contract/delivery/done = post_scooter_contract()
+		TEST_ASSERT(done.take(taker_account), "Самокат [attempt] не взят: [done.take_refusal(taker_account)]")
+		TEST_ASSERT(econ_contracts_ship(single_item(done), user), "Самокат [attempt] не засчитан")
+		TEST_ASSERT(done.completed, "Самокат [attempt] не выполнен")
+	var/datum/econ_contract/delivery/third = post_scooter_contract()
+	TEST_ASSERT(findtext(third.take_refusal(taker_account), "столько раз, сколько можно"), "Третий такой же заказ тому же человеку: [third.take_refusal(taker_account) || "взят"]")
+	var/capped_for_taker = FALSE
+	for(var/list/entry as anything in econ_contracts_ui_data(user, taker_account)["contracts"])
+		if(entry["uid"] == third.uid)
+			capped_for_taker = entry["repeat_capped"]
+	TEST_ASSERT(capped_for_taker, "Окно не помечает исчерпанный заказ")
+	for(var/list/entry as anything in econ_contracts_ui_data(helper, helper_account)["contracts"])
+		if(entry["uid"] == third.uid)
+			TEST_ASSERT(!entry["repeat_capped"], "Исчерпанный заказ помечен для другого человека")
+	TEST_ASSERT(third.take(helper_account), "Другой человек не взял заказ: [third.take_refusal(helper_account)]")
+	var/list/by_department = econ_bounty_types_by_department()
+	var/list/pool = by_department[ACCOUNT_CIV]
+	var/kept = pool[1] == /datum/bounty/item/assistant/scooter ? pool[2] : pool[1]
+	for(var/bounty_type in pool)
+		if(bounty_type != kept)
+			taker_account.contract_repeats[bounty_type] = 2
+	for(var/datum/econ_contract/opened as anything in SSeconomy.personal_contracts_of(taker_account))
+		qdel(opened)
+	var/datum/econ_contract/delivery/offer = SSeconomy.generate_personal_contract(taker_account)
+	TEST_ASSERT_EQUAL(offer?.bounty.type, kept, "Личный заказ из исчерпанных")
+	TEST_ASSERT_NULL(SSeconomy.generate_personal_contract(taker_account), "Личный заказ сверх неисчерпанных")
+
+/// Лимит повторов касается и участия без взятия: каждая закрытая сдача пишется участнику, а сверх лимита его поставки и работа в свободный заказ не идут. Работу всего отдела лимит не трогает.
+/datum/unit_test/economy_contract_machines/board/repeat_contributions/Run()
+	setup()
+	SSeconomy.settings.contract_repeat_per_person = 2
+	econ_test_set_balance(helper_account, 0)
+	for(var/attempt in 1 to 2)
+		var/datum/econ_contract/delivery/done = post_scooter_contract()
+		TEST_ASSERT(econ_contracts_ship(single_item(done), helper), "Самокат [attempt] без взятия не засчитан")
+		TEST_ASSERT(done.completed, "Самокат [attempt] не выполнен")
+	TEST_ASSERT_EQUAL(helper_account.contract_repeats?[/datum/bounty/item/assistant/scooter], 2, "Сдачи без взятия не записаны в повторы")
+	var/paid = helper_account.account_balance
+	var/datum/econ_contract/delivery/third = post_scooter_contract()
+	var/obj/item = single_item(third)
+	TEST_ASSERT(!econ_contracts_ship(item, helper), "Третья сдача сверх лимита засчитана")
+	TEST_ASSERT(!third.completed && !QDELETED(item), "Третья сдача сверх лимита закрыла заказ")
+	TEST_ASSERT_EQUAL(helper_account.account_balance, paid, "Третья сдача сверх лимита заплатила")
+	TEST_ASSERT(econ_contracts_ship(item, user), "Другой человек не сдал тот же заказ")
+	var/datum/economy_department/service = SSeconomy.get_department(ACCOUNT_SRV)
+	var/datum/econ_contract/activity/service_cleaning/cleaning = new(ACCOUNT_SRV)
+	service.contracts += cleaning
+	LAZYSET(helper_account.contract_repeats, cleaning.type, 2)
+	var/saved_service = service.account.account_balance
+	SSeconomy.record_work(ACCOUNT_SRV, WORK_SRV_CLEANING, 1, helper)
+	TEST_ASSERT_EQUAL(cleaning.progress, 0, "Работа сверх лимита засчитана в свободный заказ")
+	var/datum/econ_contract/activity/engineering_export/shared = new(ACCOUNT_ENG)
+	LAZYSET(helper_account.contract_repeats, shared.type, 2)
+	TEST_ASSERT(!shared.repeats_exhausted(helper_account), "Лимит повторов закрыл работу всего отдела")
+	qdel(shared)
+	econ_test_set_balance(service.account, saved_service)
 
 /// Контракт без исполнителя делит долю участников по вкладу, остальное получает отдел.
 /datum/unit_test/economy_contract_machines/board/team_share/Run()

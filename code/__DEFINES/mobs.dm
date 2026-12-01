@@ -174,6 +174,7 @@
 // Nutrition levels for humans
 #define NUTRITION_LEVEL_FAT		 600
 #define NUTRITION_LEVEL_FULL	 550
+#define SYNTH_GQ_PER_NUTRITION	 154 // фиксированный расход синтетика: 1 nutrition = 154 GQ, независимо от ёмкости батареи
 #define NUTRITION_LEVEL_WELL_FED 450
 #define NUTRITION_LEVEL_FED		 350
 #define NUTRITION_LEVEL_HUNGRY	 250
@@ -336,6 +337,7 @@
 // Roundstart trait system
 
 #define MAX_QUIRKS 6 // The maximum amount of quirks one character can have at roundstart
+#define BASE_QUIRK_BALANCE 3 // Базовый минимум очков выдаваемый без каких-либо условий
 
 #define MAX_REVIVE_FIRE_DAMAGE  180
 #define MAX_REVIVE_BRUTE_DAMAGE 180

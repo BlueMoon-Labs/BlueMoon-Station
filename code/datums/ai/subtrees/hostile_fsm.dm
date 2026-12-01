@@ -22,6 +22,10 @@
 	update_combat_signals(controller)
 	var/state = controller.blackboard[BB_AI_STATE] || AI_STATE_IDLE
 	var/atom/target = controller.blackboard[BB_AI_CURRENT_TARGET]
+	//отход по сломленной морали кончился: обратно в бой, а не держаться гистерезиса здоровья
+	if(controller.tick_pack_morale() == AI_MORALE_RECOVERED && state == AI_STATE_RETREAT && !QDELETED(target))
+		set_state(controller, AI_STATE_ENGAGE)
+		state = AI_STATE_ENGAGE
 
 	//есть цель - бой; сам бой планируют сабтри дальше по списку
 	if(!QDELETED(target))
@@ -255,9 +259,12 @@
 ///Нужно ли отступать: профильный порог здоровья с гистерезисом выхода
 /datum/ai_planning_subtree/hostile_fsm/proc/should_retreat(datum/ai_controller/controller)
 	var/retreat_frac = controller.blackboard[BB_AI_RETREAT_HEALTH_FRAC]
-	if(!retreat_frac)
-		return FALSE
 	if(world.time < (controller.blackboard[BB_AI_RETREAT_BACKOFF_UNTIL] || 0))
+		return FALSE
+	//на глазах легла заметная доля стаи (pack_morale.dm) - отход при любом здоровье
+	if(controller.pack_morale_broken())
+		return TRUE
+	if(!retreat_frac)
 		return FALSE
 	var/mob/living/living_pawn = controller.pawn
 	if(!isliving(living_pawn) || living_pawn.maxHealth <= 0)
@@ -278,6 +285,11 @@
 ///Спланировать бегство. FALSE = моб зажат (не сдвинулся несколько планов
 ///подряд): взводится backoff, вызывающий переводит его в ENGAGE - драться.
 /datum/ai_planning_subtree/hostile_fsm/proc/plan_retreat(datum/ai_controller/controller)
+	//сломленный отходит к своим, а не просто прочь (pack_morale.dm)
+	if(controller.plan_morale_rally())
+		controller.clear_blackboard_key(BB_AI_RETREAT_LAST_POS)
+		set_state(controller, AI_STATE_RETREAT)
+		return TRUE
 	var/turf/pawn_turf = get_turf(controller.pawn)
 	if(controller.blackboard[BB_AI_STATE] == AI_STATE_RETREAT && controller.blackboard[BB_AI_RETREAT_LAST_POS] == pawn_turf)
 		var/fails = (controller.blackboard[BB_AI_RETREAT_FAILS] || 0) + 1
@@ -291,7 +303,7 @@
 		controller.set_blackboard_key(BB_AI_RETREAT_LAST_POS, pawn_turf)
 		controller.blackboard[BB_AI_RETREAT_FAILS] = 0
 	set_state(controller, AI_STATE_RETREAT)
-	controller.queue_behavior(/datum/ai_behavior/run_away_from_target/retreat, BB_AI_CURRENT_TARGET, BB_AI_TARGET_HIDING_LOCATION)
+	controller.queue_behavior(/datum/ai_behavior/run_away_from_target/retreat, controller.morale_flee_key(), BB_AI_TARGET_HIDING_LOCATION)
 	return TRUE
 
 // ===== SEARCH =====

@@ -27,11 +27,14 @@
 /datum/target_scorer
 	///Учитывать ли уязвимость (не-CONSCIOUS stat) как бонус
 	var/prefer_vulnerable = FALSE
+	///Учитывать опасность кандидатов (threat_priority.dm); контроллер может отказаться сам
+	var/threat_priority = TRUE
 
 ///Численная ценность кандидата; больше - приоритетнее
-/datum/target_scorer/proc/score(datum/ai_controller/controller, atom/candidate, atom/current_target, candidate_distance)
+/datum/target_scorer/proc/score(datum/ai_controller/controller, atom/candidate, atom/current_target, candidate_distance, list/threat_flags)
 	var/mob/living/pawn = controller.pawn
-	. = 0
+	var/threat = threat_flags?[candidate]
+	. = threat ? threat_score(threat) : 0
 
 	//гистерезис: не бросать валидную цель ради соседней
 	if(candidate == current_target)
@@ -50,8 +53,8 @@
 	//дистанция: ближе - лучше
 	. -= (isnull(candidate_distance) ? get_dist(pawn, candidate) : candidate_distance) * TARGET_SCORE_DISTANCE_PENALTY
 
-	//уязвимость: только для профилей, которым это интересно
-	if(prefer_vulnerable && isliving(candidate))
+	//уязвимость: только для профилей, которым это интересно, и пока рядом никто не опасен
+	if(prefer_vulnerable && isliving(candidate) && !(threat & AI_THREAT_FLAG_GUARDED))
 		var/mob/living/living_candidate = candidate
 		if(living_candidate.stat != CONSCIOUS || !(living_candidate.mobility_flags & MOBILITY_STAND))
 			. += TARGET_SCORE_VULNERABLE_BONUS
@@ -66,15 +69,17 @@
 ///меньшая дистанция; случайность только между свежими кандидатами в пределах
 ///TARGET_SCORE_PICK_GAP от лидера. Вызывающий обходит список по порядку и
 ///платит за дорогие проверки (LOS) только до первого прошедшего.
-/datum/target_scorer/proc/rank(datum/ai_controller/controller, list/candidates, atom/current_target)
+/datum/target_scorer/proc/rank(datum/ai_controller/controller, list/candidates, atom/current_target, list/threat_flags)
 	if(length(candidates) <= 1)
 		return candidates.Copy()
 
 	var/mob/living/pawn = controller.pawn
+	if(isnull(threat_flags))
+		threat_flags = collect_threat_flags(controller, candidates, current_target)
 	var/list/ordering = list()
 	for(var/atom/candidate as anything in candidates)
 		var/candidate_dist = get_dist(pawn, candidate)
-		ordering[candidate] = TARGET_ORDERING(score(controller, candidate, current_target, candidate_dist), candidate_dist)
+		ordering[candidate] = TARGET_ORDERING(score(controller, candidate, current_target, candidate_dist, threat_flags), candidate_dist)
 	sortTim(ordering, GLOBAL_PROC_REF(cmp_numeric_dsc), associative = TRUE)
 
 	var/list/ranked = ordering.Copy()
@@ -105,20 +110,22 @@
 ///Выбрать одну цель за ОДИН проход без сортировки (частый открытый случай,
 ///где лидер сразу видим и полное ранжирование не нужно). null при пустом
 ///списке. Семантика совпадает с головой rank().
-/datum/target_scorer/proc/select(datum/ai_controller/controller, list/candidates, atom/current_target)
+/datum/target_scorer/proc/select(datum/ai_controller/controller, list/candidates, atom/current_target, list/threat_flags)
 	if(!length(candidates))
 		return null
 	if(length(candidates) == 1)
 		return candidates[1]
 
 	var/mob/living/pawn = controller.pawn
+	if(isnull(threat_flags))
+		threat_flags = collect_threat_flags(controller, candidates, current_target)
 	var/list/scores = list()
 	var/atom/best
 	var/best_score
 	var/best_dist
 	for(var/atom/candidate as anything in candidates)
 		var/candidate_dist = get_dist(pawn, candidate)
-		var/candidate_score = score(controller, candidate, current_target, candidate_dist)
+		var/candidate_score = score(controller, candidate, current_target, candidate_dist, threat_flags)
 		scores[candidate] = candidate_score
 		if(isnull(best) \
 			|| candidate_score > best_score \
@@ -128,8 +135,11 @@
 			best_dist = candidate_dist
 
 	//гистерезис: текущая цель держится, пока не проигрывает лидеру ощутимо
-	if(current_target && (current_target in scores) && scores[current_target] >= best_score - TARGET_SCORE_STICKINESS)
-		return current_target
+	if(current_target && (current_target in scores))
+		if(scores[current_target] >= best_score - TARGET_SCORE_STICKINESS)
+			return current_target
+		if(threat_flags?[best] || threat_flags?[current_target])
+			AI_TRACE(controller, "target", "опасность: [best] ([threat_flags[best] || 0]) важнее [current_target] ([threat_flags[current_target] || 0])")
 
 	//свежий выбор: непредсказуемость только среди почти равных лидеров
 	if(isnull(current_target))

@@ -71,12 +71,24 @@
 /// A trait source when adding traits through unit tests
 #define TRAIT_SOURCE_UNIT_TESTS "unit_tests"
 
-/// Карты, перенесённые из tg и его форков: на них идут проверки снаряжения BlueMoon
+/// РљР°СЂС‚С‹, РїРµСЂРµРЅРµСЃС‘РЅРЅС‹Рµ РёР· tg Рё РµРіРѕ С„РѕСЂРєРѕРІ: РЅР° РЅРёС… РёРґСѓС‚ РїСЂРѕРІРµСЂРєРё СЃРЅР°СЂСЏР¶РµРЅРёСЏ BlueMoon
 #define PORTED_STATION_MAPS list("Tramstation", "NorthStar", "Void Raptor", "Ice Box Station", "Blueshift", "NebulaStation", "Catwalk Station", "Wawastation", "Biodome", "Ouroboros", "Kilo Station")
 
 #include "action_button_positions.dm"
 #include "advanced_locator.dm"
+#include "ai_aim_prediction.dm"
+#include "ai_boss_cleanup.dm"
+#include "ai_boss_flags.dm"
+#include "ai_boss_sand.dm"
+#include "ai_boss_tables.dm"
+#include "ai_boss_tactics.dm"
+#include "ai_controller_gc.dm"
+#include "ai_hazard_avoidance.dm"
+#include "ai_hit_and_run.dm"
+#include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
+#include "ai_target_threat.dm"
+#include "ambition_objectives.dm"
 #include "anchored_mobs.dm"
 #include "antag_frame_objective.dm"
 #include "antag_hud_double_antag.dm"
@@ -181,12 +193,15 @@
 #include "atmos_pipenet_rebuild.dm"
 #include "atmos_gas_balance.dm"
 #include "atmos_handbook.dm"
+#include "atom_colour_matrix_alpha.dm"
 #include "atoms_initialize_overlap.dm"
 #include "firelock_alarm.dm"
 #include "rpd_fixes.dm"
 #include "window_airbag.dm"
 #include "bespoke_id.dm"
 #include "binary_insert.dm"
+#include "bitrunning.dm"
+#include "bitrunning_avatar_disconnect.dm"
 #include "blob_multiz.dm"
 #include "blood_brothers.dm"
 #include "blood_brothers_bond.dm"
@@ -236,18 +251,24 @@
 // #include "confusion.dm"
 // #include "crayons.dm"
 #include "context_menu.dm"
+#include "context_menu_ghost.dm"
 #include "create_and_destroy.dm"
 #include "crew_manifest_heads.dm"
 #include "cryo_objective_reselect.dm"
 #include "custom_emote_panel.dm"
 #include "custom_portal_station.dm"
+#include "cybernetic_implants_balance.dm"
 // #include "designs.dm"
 #include "director.dm"
 #include "director_role_guards.dm"
 #include "door_timer_airlock.dm"
+#include "dual_arm_implant.dm"
+#include "dual_leg_implant.dm"
+#include "gorilla_mauler_stack.dm"
 #include "dynamic_ruleset_sanity.dm"
 #include "echolocation.dm"
 // #include "egg_glands.dm"
+#include "organ_manipulation_replacement.dm"
 // #include "dynamic_ruleset_sanity.dm"
 #include "economy_admin.dm"
 #include "economy_audit.dm"
@@ -256,6 +277,7 @@
 #include "economy_conservation.dm"
 #include "economy_contraband.dm"
 #include "economy_contracts.dm"
+#include "economy_contracts_audit.dm"
 #include "economy_contracts_board.dm"
 #include "economy_debt_quirk.dm"
 #include "economy_departments.dm"
@@ -277,9 +299,12 @@
 #include "economy_partners.dm"
 #include "economy_payroll.dm"
 #include "economy_perf.dm"
+#include "economy_procurement.dm"
 #include "economy_persistence.dm"
 #include "economy_personal.dm"
 #include "economy_register.dm"
+#include "economy_relay.dm"
+#include "economy_roomservice.dm"
 #include "economy_science.dm"
 #include "economy_security.dm"
 #include "economy_service.dm"
@@ -303,9 +328,12 @@
 #include "emergency_shuttle_registration.dm"
 #include "emissive_offset.dm"
 // #include "emoting.dm"
+#include "estrous_quirk_heat_tick.dm"
 #include "event_ports.dm"
 #include "eye_blur_filters.dm"
+#include "eye_blur_ticks.dm"
 #include "families.dm"
+#include "fishing_throwbonus_windup.dm"
 #include "flamethrower_fuel.dm"
 #include "flat_icon_static.dm"
 #include "foam_performance.dm"
@@ -378,6 +406,7 @@
 #include "hud_sparse_images.dm"
 #include "human_life_perf.dm"
 #include "immovable_rod_cleanup.dm"
+#include "implant_emp.dm"
 // #include "greyscale_config.dm"
 #include "heretic_knowledge.dm"
 #include "antag_training.dm"
@@ -437,6 +466,7 @@
 #include "heretic_onboarding.dm"
 #include "inducer_magazine.dm"
 #include "integrated_circuit_list_refs.dm"
+#include "interaction_contained_mobs.dm"
 #include "interaction_menu_payload.dm"
 #include "necropolis_curse.dm"
 #include "heretic_visuals.dm"
@@ -495,9 +525,12 @@
 #include "mapping.dm"						// BLUEMOON EDIT: Invalid Space Turfs
 #include "mc_state.dm"
 #include "medical_wounds.dm"
+#include "megafauna_drake_mech.dm"
 #include "megafauna_multiz.dm"
 #include "merge_type.dm"
 // #include "metabolizing.dm"
+#include "militech_optics_node.dm"
+#include "minimap_feature_cache.dm"
 #include "minor_incidents_crew.dm"
 #include "minor_incidents_engineering.dm"
 #include "minor_incidents_outside.dm"
@@ -526,7 +559,10 @@
 #include "multiz_station_transparent_space.dm"
 #include "multiz_ventcrawl.dm"
 #include "mod_suit_fixes.dm"
+#include "nail_polish.dm"
 #include "modular_map_loader.dm" //SPLURT EDIT
+#include "monowire_garrote.dm"
+#include "monowire_shield.dm"
 #include "nightshift.dm"
 #include "northstar.dm"
 #include "ntnet_responses.dm"
@@ -545,10 +581,11 @@
 #include "player_report_regressions.dm"
 #include "plumbing_ducts.dm"
 #include "pool_tile_placement.dm"
+#include "pool_water_hazards.dm"
 #include "portal_toys_cleanup.dm"
+#include "preferences_persistent_scars.dm"
 #include "preferences_preview_yield.dm"
 #include "preferences_savefile_cost.dm"
-#include "preferences_savefile_session.dm"
 #include "process_memory.dm"
 #include "progressbar_deleted_target.dm"
 #include "projectiles.dm"
@@ -589,7 +626,9 @@
 #include "runtime_floods_2026_11.dm"
 #include "runtime_null_guards.dm"
 // #include "say.dm"
+#include "runtimes_2026_11_22_misc.dm"
 #include "say_input_encoding.dm"
+#include "sandevistan.dm"
 #include "sealed_vehicle_occupants.dm"
 #include "secret_satchel_pool_cap.dm"
 // #include "security_officer_distribution.dm"
@@ -633,6 +672,7 @@
 #include "synthcorrupt_emitter.dm"
 #include "tank_idle_sleep.dm"
 #include "teleporters.dm"
+#include "terror_spider_venom.dm"
 #include "tgui_create_message.dm"
 #include "tgui_dev_asset_url.dm"
 #include "tgui_input_open_failure.dm"
@@ -642,6 +682,8 @@
 #include "tgui_preview_caches.dm"
 #include "tick_spike_sched_probe.dm"
 #include "timer_sanity.dm"
+#include "timestop_hud_restore.dm"
+#include "turf_change_before_init.dm"
 #include "turf_flags.dm"
 #include "turf_reservation_flag.dm"
 #include "ui_numeric_exploits.dm"
@@ -776,6 +818,7 @@
 #include "sound_echo_cache.dm"
 #include "phobia_preference.dm"
 #include "psychosis_pools.dm"
+#include "player_save_json.dm"
 #include "preferences_preview_performance.dm"
 #include "preferences_render_caches.dm"
 #include "preferences_test_fixture.dm"
@@ -903,6 +946,36 @@ TEST_FOCUS(/datum/unit_test/cleanbot_failed_path_search_has_cooldown)
 TEST_FOCUS(/datum/unit_test/floorbot_failed_path_search_has_cooldown)
 #endif
 
+#ifdef PLAYER_SAVE_TESTS
+TEST_FOCUS(/datum/unit_test/preferences_save_deferral)
+TEST_FOCUS(/datum/unit_test/species_prefs_load_reuses_matching_datum)
+TEST_FOCUS(/datum/unit_test/player_save_json)
+TEST_FOCUS(/datum/unit_test/preferences_save_character_flushes_single_prefs)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_lazy_waits_for_flush)
+TEST_FOCUS(/datum/unit_test/preferences_persistent_scars_save_only_on_change)
+TEST_FOCUS(/datum/unit_test/character_saving)
+TEST_FOCUS(/datum/unit_test/metadollar_refresh_recovers_legacy_balance)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_absorb)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_defer_decision)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_deferral)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_reuses_full_save_queue)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_flush)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_var_matches_full_save)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_flush_migrates_stale_file)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_var_reads_variable)
+TEST_FOCUS(/datum/unit_test/preferences_single_pref_keys_match_full_save)
+TEST_FOCUS(/datum/unit_test/preferences_slot_names_cache)
+TEST_FOCUS(/datum/unit_test/shift_invites_pref_round_trip)
+TEST_FOCUS(/datum/unit_test/antag_opt_in_pref_saving)
+TEST_FOCUS(/datum/unit_test/echolocation_saved_name_migration)
+TEST_FOCUS(/datum/unit_test/hk47_savefile_migration_enables_role)
+TEST_FOCUS(/datum/unit_test/blood_brothers_savefile_migration_enables_role)
+TEST_FOCUS(/datum/unit_test/insect_accessory_colors)
+TEST_FOCUS(/datum/unit_test/preferences_version_migration_preserves_modular_settings)
+TEST_FOCUS(/datum/unit_test/context_menu_mode_saving)
+TEST_FOCUS(/datum/unit_test/context_menu_style_saving)
+TEST_FOCUS(/datum/unit_test/supporting_tail/preferences_save)
+#endif
 
 #undef PORTED_STATION_MAPS
 #undef TEST_ASSERT

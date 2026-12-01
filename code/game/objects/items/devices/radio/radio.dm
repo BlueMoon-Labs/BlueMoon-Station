@@ -3,7 +3,7 @@
 	name = "station bounced radio"
 	icon_state = "walkietalkie"
 	item_state = "walkietalkie"
-	desc = "A basic handheld radio that communicates with local telecommunication networks."
+	desc = "Простая портативная рация, связывающаяся с локальными телекоммуникационными сетями."
 	dog_fashion = /datum/dog_fashion/back
 	var/list/extra_channels = list() //Allows indivudal channels, used for borgs
 
@@ -222,6 +222,10 @@
 			else
 				channels[channel] |= FREQ_LISTENING
 			. = TRUE
+		if("amplify")
+			var/obj/item/radio/headset/headset = src
+			if(istype(headset))
+				return headset.toggle_receive_amplification(params)
 		if("command")
 			use_command = !use_command
 			. = TRUE
@@ -251,7 +255,7 @@
 	if(!on)
 		return // the device has to be on
 	var/area/radio_area = get_area(src)
-	if(radio_area?.area_flags & RADIO_BLACKOUT)
+	if(radio_area?.area_flags & RADIO_BLACKOUT || is_virtual_domain(src))
 		return
 	if(!M || !message)
 		return
@@ -261,15 +265,6 @@
 		return
 	if(language && initial(language.visual_language))
 		return
-
-	if(use_command)
-		// BLUEMOON ADD START - чтобы работал большой текст у больших и маленький персонажей
-		if(spans & SPAN_BIG)
-			spans &= ~SPAN_BIG
-		if(spans & SPAN_SMALL)
-			spans &= ~SPAN_SMALL
-		// BLUEMOON ADD END
-		spans |= commandspan
 
 	/*
 	Roughly speaking, radios attempt to make a subspace transmission (which
@@ -303,6 +298,9 @@
 
 	// Determine the identity information which will be attached to the signal.
 	var/atom/movable/virtualspeaker/speaker = new(null, M, src)
+	if(use_command)
+		amplify_radio_spans(spans, commandspan)
+		speaker.radio_loudspeaker = TRUE
 
 	// Construct the signal
 	var/datum/signal/subspace/vocal/signal = new(src, freq, speaker, language, message, spans)
@@ -329,7 +327,7 @@
 
 /obj/item/radio/proc/backup_transmission(datum/signal/subspace/vocal/signal)
 	var/area/radio_area = get_area(src)
-	if(radio_area?.area_flags & RADIO_BLACKOUT)
+	if(radio_area?.area_flags & RADIO_BLACKOUT || is_virtual_domain(src))
 		return
 	var/turf/T = get_turf(src)
 	if (signal.data["done"] && T && (T.z in signal.levels))
@@ -363,7 +361,7 @@
 // Checks if this radio can receive on the given frequency.
 /obj/item/radio/proc/can_receive(freq, level)
 	var/area/radio_area = get_area(src)
-	if(radio_area?.area_flags & RADIO_BLACKOUT)
+	if(radio_area?.area_flags & RADIO_BLACKOUT || is_virtual_domain(src))
 		return FALSE
 	// deny checks
 	if (!on || !listening || wires.is_cut(WIRE_RX))
@@ -529,3 +527,81 @@
 		qdel(implant)
 	else
 		return ..()
+
+/obj/item/radio/internal/synthetic
+	name = "встроенная радиосистема"
+	desc = "Радио, смонтированное прямо в корпусе синтетика."
+	icon_state = "walkietalkie"
+	canhear_range = 0
+	subspace_transmission = TRUE
+	var/list/obj/item/encryptionkey/keyslots = list()
+	var/jammed_until = 0
+	var/obj/item/organ/synthetic_radio/organ
+
+// BLUEMOON ADD - серверная проверка права на громкоговоритель
+/obj/item/radio/internal/synthetic/ui_act(action, params, datum/tgui/ui)
+	if(action == "command" && !command)
+		return FALSE
+	return ..()
+
+/obj/item/radio/internal/synthetic/recalculateChannels()
+	channels = list()
+	translate_binary = FALSE
+	syndie = FALSE
+	syndie_freq = 0
+	independent = FALSE
+	clearChannelConnections()
+
+	for(var/obj/item/encryptionkey/K in keyslots)
+		if(!K)
+			continue
+		for(var/ch_name in K.channels)
+			if(!(ch_name in channels))
+				channels[ch_name] = K.channels[ch_name]
+		if(K.translate_binary)
+			translate_binary = TRUE
+		if(K.syndie && !syndie)
+			syndie = TRUE
+			syndie_freq = K.syndie_freq
+		if(K.independent)
+			independent = TRUE
+
+	for(var/ch_name in channels)
+		secure_radio_connections[ch_name] = add_radio(src, GLOB.radiochannels[ch_name])
+
+/obj/item/radio/internal/synthetic/emp_act(severity)
+	start_jamming()
+	return EMP_PROTECT_SELF
+
+/obj/item/radio/internal/synthetic/proc/get_damage_ratio()
+	if(!organ || QDELETED(organ) || !organ.maxHealth)
+		return 0
+	return clamp(organ.damage / organ.maxHealth, 0, 1)
+
+/obj/item/radio/internal/synthetic/proc/corrupt_message(message)
+	var/damage = get_damage_ratio()
+	if(damage > 0)
+		message = Gibberish(message, FALSE, damage * 100)
+	if(is_jammed())
+		message = Gibberish(message, 100, 100)
+	return message
+
+/obj/item/radio/internal/synthetic/proc/has_interference()
+	return is_jammed() || get_damage_ratio() > 0
+
+/obj/item/radio/internal/synthetic/proc/start_jamming()
+	jammed_until = world.time + 1 MINUTES + get_damage_ratio() * 3 MINUTES
+
+/obj/item/radio/internal/synthetic/proc/is_jammed()
+	return world.time < jammed_until
+
+/obj/item/radio/internal/synthetic/talk_into(atom/movable/M, message, channel, list/spans, datum/language/language)
+	if(has_interference())
+		message = corrupt_message(message)
+		spans = spans ? spans.Copy() : list()
+		spans |= SPAN_RADIO_STATIC
+	return ..(M, message, channel, spans, language)
+
+/obj/item/radio/internal/synthetic/Destroy()
+	keyslots = null
+	return ..()
