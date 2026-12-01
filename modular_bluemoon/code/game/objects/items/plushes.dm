@@ -942,6 +942,7 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 		var/say_mick = pick(word_mick)
 		animate(src, pixel_x = -8, pixel_y = 0, time = 6)
 		animate(partner, pixel_x = 8, pixel_y = 0, time = 6)
+		sleep(6)
 		src.say(say_rey)
 		partner.say(say_mick)
 		if(say_rey == "Никуда тебя не отпущу~" || say_rey == "Тепло~" || say_rey == "Заглажу~")
@@ -1107,8 +1108,9 @@ GLOBAL_VAR_INIT(plush_hit_active, 0)
 	name = "Hit plushie"
 	desc = "Плюшевый вульп с крутыми очками, от него так и веет успехом... или это перегар?"
 	icon_state = "hit"
-	squeak_override = list('modular_splurt/sound/voice/woof.ogg' = 1)
+	squeak_override = list('modular_splurt/sound/voice/woof.ogg' = 70, 'modular_bluemoon/fluffs/sound/music-is-your-american-shit-cut-cut.ogg' = 5, 'modular_bluemoon/fluffs/sound/give-as-much-as-you-can-cut.ogg' = 5, 'modular_bluemoon/fluffs/sound/where-is-the-money-cut.ogg' = 5, 'modular_bluemoon/fluffs/sound/give-me-money-cut-cut.ogg' = 5, 'modular_bluemoon/fluffs/sound/we-were-attacked-cut.ogg' = 5, 'modular_bluemoon/fluffs/sound/come-on-new-bear-cut.ogg' = 5,)
 	var/last_hit_interaction = 0
+	var/drink_sound = 'modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(1)-cut.ogg'
 
 /obj/item/toy/plush/bm/hit/Moved()
 	. = ..()
@@ -1161,10 +1163,26 @@ GLOBAL_VAR_INIT(plush_hit_active, 0)
 		if(QDELETED(src) || QDELETED(glass))
 			GLOB.plush_hit_active--
 			return
-		animate(src, pixel_x = glass.pixel_x-8, pixel_y = glass.pixel_y, time = 6)
+		animate(src, pixel_x = glass.pixel_x-16, pixel_y = glass.pixel_y, time = 6)
 		sleep(6)
+		playsound(src.loc, drink_sound, 90, TRUE, -1)
 		src.say(say_hit)
 	else
-		animate(src, pixel_x = glass.pixel_x-8, pixel_y = glass.pixel_y, time = 6)
+		animate(src, pixel_x = glass.pixel_x-16, pixel_y = glass.pixel_y, time = 6)
+		sleep(6)
+		playsound(src.loc, drink_sound, 90, TRUE, -1)
 		src.say(say_hit)
+	switch(drink_sound)
+		if('modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(1)-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/well-for-understanding-cut.ogg'
+		if('modular_bluemoon/fluffs/sound/well-for-understanding-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(2)-cut.ogg'
+		if('modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(2)-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/well-for-a-solid-male-silence-cut.ogg'
+		if('modular_bluemoon/fluffs/sound/well-for-a-solid-male-silence-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(3)-cut.ogg'
+		if('modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(3)-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/well-for-unity-cut.ogg'
+		if('modular_bluemoon/fluffs/sound/well-for-unity-cut.ogg')
+			drink_sound = 'modular_bluemoon/fluffs/sound/caricz9-cut(1)-cut(1)-cut.ogg'
 	GLOB.plush_hit_active--
