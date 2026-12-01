@@ -387,8 +387,8 @@
 	return TRUE
 
 /datum/status_effect/heretic_hammer_shattered/on_remove()
-	if(armored && ishuman(owner))
-		var/mob/living/carbon/human/human_owner = owner
+	var/mob/living/carbon/human/human_owner = owner
+	if(armored && ishuman(human_owner) && human_owner.physiology)
 		human_owner.physiology.armor = human_owner.physiology.armor.modifyRating(melee = HERETIC_HAMMER_SHATTER_ARMOR, bullet = HERETIC_HAMMER_SHATTER_ARMOR, laser = HERETIC_HAMMER_SHATTER_ARMOR, energy = HERETIC_HAMMER_SHATTER_ARMOR)
 	armored = FALSE
 	return ..()

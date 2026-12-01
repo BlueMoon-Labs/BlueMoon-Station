@@ -665,8 +665,8 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 			want = 1 - HERETIC_HAMMER_STANCE_STAMINA_CUT / 100
 	if(want == stamina_guard)
 		return
-	if(ishuman(hammer_body))
-		var/mob/living/carbon/human/body = hammer_body
+	var/mob/living/carbon/human/body = hammer_body
+	if(ishuman(body) && body.physiology)
 		body.physiology.heretic_stamina_mod /= stamina_guard
 		body.physiology.heretic_stamina_mod *= want
 	stamina_guard = want

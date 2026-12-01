@@ -563,7 +563,7 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if((run && !run.ended && (body in run.props)) || member.practice_target?.resolve() == body || member.squad?.scenario?.has_prop(body))
 			return TRUE
 		var/datum/antagonist/heretic/heretic = reclaiming && body.mind ? IS_HERETIC(member.current_body) : null
-		if(heretic?.hunt_target == body.mind && !(body.mind in heretic.sacrificed_minds))
+		if(heretic && heretic.hunt_target == body.mind && !(body.mind in heretic.sacrificed_minds))
 			return TRUE
 	return FALSE
 

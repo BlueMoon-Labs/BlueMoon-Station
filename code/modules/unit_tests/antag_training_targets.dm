@@ -79,6 +79,22 @@
 	for(var/mob/living/carbon/human/corpse as anything in corpses - list(oldest, hunted, dragged))
 		TEST_ASSERT(!QDELETED(corpse), "Лишние трупы не удаляются.")
 
+/// Труп без разума при уборке проверяется по всем участникам, даже если среди них нет еретика.
+/datum/unit_test/antag_training_mindless_corpse_reclaim/Run()
+	var/list/sessions = training_squad_sessions(2)
+	TEST_ASSERT(length(sessions) == 2, "Два участника на полигоне.")
+	var/datum/antag_training_session/first = sessions[1]
+	var/datum/antag_training_arena/arena = first.arena
+	var/mob/living/carbon/human/corpse = training_target_of(first)
+	TEST_ASSERT_NOTNULL(corpse, "Цель создана.")
+	QDEL_NULL(corpse.mind)
+	training_age_corpse(corpse)
+	TEST_ASSERT(!arena.target_in_use(corpse, TRUE), "Ничей труп без разума можно убрать.")
+	var/datum/antag_training_session/last = arena.members[length(arena.members)]
+	last.practice_target = WEAKREF(corpse)
+	TEST_ASSERT(arena.target_in_use(corpse, TRUE), "Мишень последнего участника не убирается.")
+	last.practice_target = null
+
 /// Кнопка «Убрать моих мёртвых» снимает только свои незанятые трупы, а при полном лимите пульт объясняет причину.
 /datum/unit_test/antag_training_clear_own_dead_targets/Run()
 	var/list/sessions = training_squad_sessions(2)

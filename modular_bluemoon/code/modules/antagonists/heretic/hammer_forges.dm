@@ -111,6 +111,8 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	if(forge != HERETIC_HAMMER_FORGE_BELLOWS || fire_guarded || !ishuman(hammer_body))
 		return
 	var/mob/living/carbon/human/body = hammer_body
+	if(!body.physiology)
+		return
 	body.physiology.heat_mod *= 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100
 	fire_guarded = TRUE
 
@@ -118,8 +120,8 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	if(!fire_guarded)
 		return
 	fire_guarded = FALSE
-	if(ishuman(hammer_body))
-		var/mob/living/carbon/human/body = hammer_body
+	var/mob/living/carbon/human/body = hammer_body
+	if(ishuman(body) && body.physiology)
 		body.physiology.heat_mod /= 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100
 
 /// Еретик горит или рядом огонь: пламя, живой горящий, горячая наковальня вознесения.

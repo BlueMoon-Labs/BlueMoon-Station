@@ -373,6 +373,15 @@
 	target.remove_status_effect(/datum/status_effect/heretic_hammer_shattered)
 	TEST_ASSERT_EQUAL(target.physiology.armor.getRating(MELEE), armor_before, "Броня возвращается.")
 
+/// Разбитая броня снимается с удаляемого тела без ошибки: физиология к этому моменту уже удалена.
+/datum/unit_test/heretic_hammer_shattered_body_deleted/Run()
+	var/mob/living/carbon/human/target = new(run_loc_floor_bottom_left)
+	var/datum/status_effect/heretic_hammer_shattered/shattered = target.apply_status_effect(/datum/status_effect/heretic_hammer_shattered)
+	TEST_ASSERT(shattered?.armored, "Броня разбита.")
+	qdel(target)
+	TEST_ASSERT(QDELETED(target), "Тело удалено.")
+	TEST_ASSERT(!shattered.armored, "Эффект снят до конца.")
+
 /// Молот в «Схватить» бьёт стоящего как обычно, а лежащего за Накал вбивает в пол: не встать, не уйти, экипажу не утащить; член экипажа с ломом выдёргивает его.
 /datum/unit_test/heretic_hammer_nail/Run()
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic(list(/datum/eldritch_knowledge/hammer_nail))
