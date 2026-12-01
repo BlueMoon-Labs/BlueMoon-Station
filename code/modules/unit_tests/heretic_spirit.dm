@@ -2638,6 +2638,7 @@
 	soul = spirit.separate(victim, spirit)
 	var/before = get_dist(soul.anchor, beacon)
 	TEST_ASSERT_EQUAL(beacon.pull_souls(), 1, "Маяк тянет одну душу.")
+	TEST_ASSERT(!soul.shifted && soul.beckoned, "Маяк не отнимает «Притянуть душу».")
 	TEST_ASSERT_EQUAL(get_dist(soul.anchor, beacon), before - 1, "Душа шагнула к Маяку.")
 	TEST_ASSERT(get_dist(soul.anchor, victim) > 0 && !QDELETED(soul), "Душа отходит от тела, связь цела.")
 	var/obj/item/nullrod/rod = allocate(/obj/item/nullrod)
@@ -2695,7 +2696,7 @@
 	TEST_ASSERT(!plain.use_oar_spare(), "Без Весла второго заряда нет.")
 	TEST_ASSERT_EQUAL(plain.passenger_step_range(), HERETIC_SPIRIT_OAR_STEP_RANGE - 1, "Без Весла пленник едет на 3 клетки.")
 
-/// Монета: пять оболов, призраки чаще, след смерти 15 минут хранит последнего бившего, а обол и след ведут к нему; антимагия прячет, без Монеты следа нет.
+/// Монета: пять оболов, призраки чаще, след смерти 15 минут; обол и след ведут к тому, кто ранил последним, - ножом или пулей, по записи обола, не к новому телу игрока, не к союзнику и не по ране старше 5 минут; след охоты цел.
 /datum/unit_test/heretic_spirit_subpath_coin/Run()
 	var/datum/antagonist/heretic/plain_heretic = allocate_spirit_subpath(null)
 	var/datum/eldritch_knowledge/base_spirit/plain = plain_heretic.get_knowledge(/datum/eldritch_knowledge/base_spirit)
@@ -2711,37 +2712,76 @@
 	killer.ckey = "unit_test_spirit_coin_killer"
 	user.a_intent = INTENT_HELP
 	var/list/corpses = list()
-	for(var/index in 1 to HERETIC_SPIRIT_COIN_OBOL_LIMIT + 1)
+	for(var/index in 1 to HERETIC_SPIRIT_COIN_OBOL_LIMIT)
 		corpses += spirit_corpse(get_step(user, EAST))
 	for(var/index in 1 to HERETIC_SPIRIT_COIN_OBOL_LIMIT)
 		TEST_ASSERT(spirit.on_mansus_grasp(corpses[index], user, TRUE), "Обол [index] лёг.")
 	TEST_ASSERT_EQUAL(length(spirit.obols), HERETIC_SPIRIT_COIN_OBOL_LIMIT, "Держатся пять оболов.")
 	TEST_ASSERT(corpses[1] in spirit.obols, "Пятый обол не вытесняет первый.")
-	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_lead), "Без последнего бившего следа нет.")
-	var/mob/living/carbon/human/victim = corpses[HERETIC_SPIRIT_COIN_OBOL_LIMIT + 1]
-	victim.lastattackerckey = killer.ckey
+	TEST_ASSERT_NULL(user.has_status_effect(/datum/status_effect/heretic_lead/coin), "Без раны следа нет.")
+	var/mob/living/carbon/human/prey = spirit_ferry_victim(locate(origin.x + 1, origin.y + 3, origin.z))
+	user.apply_status_effect(/datum/status_effect/heretic_lead, prey, HERETIC_SPIRIT_LEAD_HUNT_TIME, "Указание призрака", "Призрак указал на [prey.name]")
+	var/mob/living/carbon/human/victim = spirit_ferry_victim(get_step(user, EAST), FALSE)
+	var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
+	var/turf/killer_spot = get_turf(killer)
+	killer.forceMove(get_step(victim, EAST))
+	killer.put_in_hands(knife)
+	killer.a_intent = INTENT_HARM
+	knife.melee_attack_chain(killer, victim)
+	TEST_ASSERT(victim.getBruteLoss() > 0, "Нож ранил жертву.")
+	killer.forceMove(killer_spot)
+	victim.death()
 	TEST_ASSERT(spirit.on_mansus_grasp(victim, user, TRUE), "Шестой обол лёг.")
 	TEST_ASSERT(!(corpses[1] in spirit.obols), "Шестой обол вытесняет первый.")
-	var/datum/status_effect/heretic_lead/lead = user.has_status_effect(/datum/status_effect/heretic_lead)
-	TEST_ASSERT_NOTNULL(lead, "Обол Монеты вешает след к последнему бившему.")
-	TEST_ASSERT_EQUAL(lead.quarry(), killer, "След ведёт к убийце.")
+	var/datum/status_effect/heretic_lead/lead = user.has_status_effect(/datum/status_effect/heretic_lead/coin)
+	TEST_ASSERT_NOTNULL(lead, "Обол Монеты вешает след к ранившему ножом.")
+	TEST_ASSERT_EQUAL(lead.quarry(), killer, "След ведёт к тому, кто ранил последним.")
 	TEST_ASSERT(abs(lead.duration - world.time - HERETIC_SPIRIT_COIN_LEAD_TIME) < 1, "След держится 60 секунд.")
-	user.remove_status_effect(/datum/status_effect/heretic_lead)
+	var/datum/status_effect/heretic_lead/hunt_lead = user.has_status_effect(/datum/status_effect/heretic_lead)
+	TEST_ASSERT_EQUAL(hunt_lead?.quarry(), prey, "След Монеты не затирает след призрака к цели охоты.")
+	user.remove_status_effect(/datum/status_effect/heretic_lead/coin)
+	var/mob/living/carbon/human/new_body = spirit_ferry_victim(locate(origin.x + 3, origin.y + 3, origin.z))
+	new_body.real_name = "Другое тело"
+	var/killer_key = killer.ckey
+	killer.ckey = null
+	new_body.ckey = killer_key
+	var/datum/weakref/body_ref = spirit.killer_ref(victim)
+	TEST_ASSERT_EQUAL(body_ref?.resolve(), killer.mind, "Монета помнит ранившее тело, а не новое тело того же игрока.")
+	new_body.ckey = null
+	killer.ckey = killer_key
+	for(var/list/entry as anything in victim.logging[num2text(LOG_VICTIM)])
+		entry["timestamp"] -= HERETIC_SPIRIT_COIN_BLOW_AGE + 1 SECONDS
+	TEST_ASSERT_NULL(spirit.killer_ref(victim), "Рана старше 5 минут до смерти следа не даёт.")
+	var/mob/living/carbon/human/ally = plain_heretic.owner.current
+	var/mob/living/carbon/human/ally_victim = spirit_ferry_victim(locate(origin.x + 3, origin.y + 1, origin.z), FALSE)
+	var/obj/item/kitchen/knife/ally_knife = allocate(/obj/item/kitchen/knife)
+	ally.forceMove(get_step(ally_victim, EAST))
+	ally.put_in_hands(ally_knife)
+	ally.a_intent = INTENT_HARM
+	ally_knife.melee_attack_chain(ally, ally_victim)
+	ally_victim.death()
+	var/datum/weakref/ally_ref = spirit.killer_ref(ally_victim)
+	TEST_ASSERT_EQUAL(ally_ref?.resolve(), ally.mind, "Обол знает и союзника.")
+	TEST_ASSERT(!spirit.coin_lead(user, ally_ref), "К союзнику по Мансусу Монета не ведёт.")
 	if(!(locate(/datum/heretic_test_station_level) in allocated))
 		allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
-	var/mob/living/carbon/human/fresh = spirit_ferry_victim(locate(origin.x + 2, origin.y + 2, origin.z))
-	fresh.lastattackerckey = killer.ckey
+	var/mob/living/carbon/human/fresh = spirit_ferry_victim(locate(origin.x + 2, origin.y + 2, origin.z), FALSE)
+	var/mob/living/carbon/human/shooter = spirit_ferry_victim(locate(origin.x + 2, origin.y + 4, origin.z))
+	var/obj/item/projectile/bullet/bullet = blade_test_shot(shooter, fresh)
+	bullet.damage = 20
+	fresh.bullet_act(bullet, BODY_ZONE_CHEST)
+	TEST_ASSERT(fresh.getBruteLoss() > 0, "Пуля ранила жертву.")
 	var/turf/place = get_turf(fresh)
 	spirit.on_any_death(null, fresh, FALSE)
 	var/list/mark = spirit.death_marks[place]
 	TEST_ASSERT_NOTNULL(mark, "Смерть на станции оставляет холодный след.")
 	TEST_ASSERT(abs(mark["until"] - world.time - HERETIC_SPIRIT_COIN_DEATH_MARK_TIME) < 1, "След Монеты держится 15 минут.")
 	var/datum/weakref/killer_ref = mark["killer"]
-	TEST_ASSERT_EQUAL(killer_ref?.resolve(), killer.mind, "След помнит разум последнего бившего.")
-	TEST_ASSERT(spirit.coin_lead(user, killer_ref), "След ведёт к убийце.")
-	user.remove_status_effect(/datum/status_effect/heretic_lead)
-	var/datum/component/anti_magic/ward = killer.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
-	TEST_ASSERT(!spirit.coin_lead(user, killer_ref), "Защита от магии прячет убийцу.")
+	TEST_ASSERT_EQUAL(killer_ref?.resolve(), shooter.mind, "След помнит стрелка.")
+	TEST_ASSERT(spirit.coin_lead(user, killer_ref), "След ведёт к стрелку.")
+	user.remove_status_effect(/datum/status_effect/heretic_lead/coin)
+	var/datum/component/anti_magic/ward = shooter.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	TEST_ASSERT(!spirit.coin_lead(user, killer_ref), "Защита от магии прячет стрелка.")
 	TEST_ASSERT_EQUAL(ward.charges, 5, "Проверка защиты не тратит заряды.")
 	qdel(ward)
 	TEST_ASSERT_NULL(plain.killer_ref(fresh), "Без Монеты убийца не запоминается.")

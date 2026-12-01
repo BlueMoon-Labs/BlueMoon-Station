@@ -1517,6 +1517,13 @@
 		gravity_area = null
 	return ..()
 
+/// Прибавка к урону удара в долю сверх обычного.
+/datum/unit_test/heretic_dance_subpath_soloist/proc/solo_bonus_strike(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	dance.combat_resource = 0
+	var/before = victim.getBruteLoss()
+	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
+	return round(victim.getBruteLoss() - before, 0.01)
+
 /datum/unit_test/heretic_dance_subpath_soloist/Run()
 	var/datum/antagonist/heretic/heretic = allocate_dance_heretic(locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
 	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_blade_upgrade)
@@ -1538,11 +1545,17 @@
 	before = victim.getBruteLoss()
 	dance.register_strike(user, victim, HERETIC_DANCE_MISS, FALSE, TRUE)
 	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), 0, "Удар мимо доли без надбавки.")
+	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, locate(user.x, user.y + 2, user.z))
+	TEST_ASSERT_EQUAL(solo_bonus_strike(dance, user, victim), HERETIC_DANCE_SOLO_BONUS, "Тело без разума не враг.")
+	qdel(mindless)
 	var/mob/living/carbon/human/second = allocate_dance_victim(locate(user.x, user.y + 2, user.z))
-	dance.combat_resource = 0
-	before = victim.getBruteLoss()
-	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
-	TEST_ASSERT_EQUAL(round(victim.getBruteLoss() - before, 0.01), 0, "Второй враг в [HERETIC_DANCE_SOLO_RANGE] клетках снимает надбавку.")
+	TEST_ASSERT_EQUAL(solo_bonus_strike(dance, user, victim), 0, "Второй враг в [HERETIC_DANCE_SOLO_RANGE] клетках снимает надбавку.")
+	var/datum/component/anti_magic/ward = second.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	TEST_ASSERT_EQUAL(solo_bonus_strike(dance, user, victim), 0, "Защита от магии второго врага не прячет.")
+	qdel(ward)
+	var/obj/structure/closet/closet = allocate(/obj/structure/closet, get_turf(second))
+	second.forceMove(closet)
+	TEST_ASSERT_EQUAL(solo_bonus_strike(dance, user, victim), HERETIC_DANCE_SOLO_BONUS, "Враг не на виду надбавку не снимает.")
 	qdel(second)
 	gravity_area = get_area(user)
 	saved_gravity = gravity_area.has_gravity

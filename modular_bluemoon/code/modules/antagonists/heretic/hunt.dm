@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT(heretic_heart_sounds, list(
 	else
 		to_chat(user, span_boldnotice("Цель охоты [source.real_name] повержена. Коснитесь её живым сердцем: круг проступит прямо под телом, обряд займёт [DisplayTimeText(heart_rite_time(source), 1)]. Можно и перенести её на руну. Если у пути есть дверь, сердце предложит увести цель в изнанку. Живая жертва даёт 2 очка знаний и 1 побочное.[hunt_live_only ? " Не добивайте: труп этой цели не примут." : ""]"))
 
-/// Длина обряда сердцем на месте цели: с Течением часа и скоростью действий еретика.
+/// Длина обряда сердцем на месте цели: у засечки Часовщика и со скоростью действий еретика.
 /datum/antagonist/heretic/proc/heart_rite_time(atom/place)
 	var/datum/eldritch_knowledge/spell/basic/ritual = get_knowledge(/datum/eldritch_knowledge/spell/basic)
 	var/mob/living/user = owner?.current

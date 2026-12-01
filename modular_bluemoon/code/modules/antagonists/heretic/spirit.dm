@@ -123,7 +123,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"«Притянуть душу» по телу сама отделяет душу за обол и тянет, с «Удержать душу» вплотную - берёт в руку.",
 		"Переправа переносит вас к душе и берёт с собой лежащую жертву; Весло копит 2 заряда и несёт её на 4 клетки.",
 		"Бесплотность пропускает пули и удары и уводит сквозь толпу и столы.",
-		"Оболы называют убийцу, а призраки шепчут и указывают живых; Монета ведёт к убийце по следу.",
+		"Оболы называют убийцу, а призраки шепчут и указывают живых; Монета ведёт к тому, кто ранил последним.",
 	)
 	weakness_points = list(
 		"Хозяин гасит душу касанием, её можно разбить, а связь рвётся за стеной или дальше 5 клеток.",
@@ -154,8 +154,8 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"Разлучение за 1 обол: 20 ушибов и 15 выносливости цели в 5 клетках, её душа 10 секунд стоит на месте.",
 		"Дальше клетки от души цель теряет выносливость, до 25 за связь; коснувшись души или вернувшись на неё, цель рвёт связь.",
 		"Обол на глаза: Хватка в «Помощи» по мёртвому, и в морге, показывает, кто, чем, когда и где ранил его последним.",
-		"Призрак под оболом 5 минут шепчет вам и раз в минуту указывает живых: вы чуете их 30 секунд, цель охоты - минуту.",
-		"Держатся 3 обола, новый вытесняет старый; нулевой жезл снимает монеты, из изнанки выходите к телу с оболом.",
+		"Призрак под оболом 5 минут шепчет и раз в минуту (у Монеты - в 30 с) указывает живых: чуете их 30 с, цель - минуту.",
+		"Держатся 3 обола (у Монеты 5), новый вытесняет старый; нулевой жезл снимает монеты, из изнанки выходите к телу с оболом.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Я положил монету под язык. На другом берегу назвали моё имя."
@@ -1385,9 +1385,9 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 /datum/heretic_deed/spirit
 	next_step = "В намерении «Помощь» коснитесь Хваткой Мансуса мёртвого человека или животного, тела в морге или пола, где недавно кто-то умер, в ещё не зачтённом отделе."
 	name = "Оболы на глазах"
-	desc = "Кладите Хваткой Мансуса в «Помощи» обол на глаза мёртвых в разных отделах - человека или животного, хоть в морге или в мешке. Пол станции, где кто-то умер, 10 минут хранит холодный след - бледный отпечаток ладьи: Хватка в «Помощи» по нему тоже засчитает отдел. Каждый отдел засчитывается один раз, каждое тело - тоже."
+	desc = "Кладите Хваткой Мансуса в «Помощи» обол на глаза мёртвых в разных отделах - человека или животного, хоть в морге или в мешке. Пол станции, где кто-то умер, 10 минут (у Монеты 15) хранит холодный след - бледный отпечаток ладьи: Хватка в «Помощи» по нему тоже засчитает отдел. Каждый отдел засчитывается один раз, каждое тело - тоже."
 	craft_wait = "обол не кладётся"
-	hint = "Морг, кухня, генетика и места недавних драк. О смерти человека в ещё не зачтённом отделе Мансус шепчет вам, где она. Обол называет, кто последним ранил умершего, а его призрак 5 минут шепчет вам и указывает живых рядом. Держатся три обола; монеты на глазах людей видны всем, нулевой жезл их снимает."
+	hint = "Морг, кухня, генетика и места недавних драк. О смерти человека в ещё не зачтённом отделе Мансус шепчет вам, где она. Обол называет, кто последним ранил умершего, а его призрак 5 минут шепчет вам и указывает живых рядом. Держатся три обола (у Монеты пять); монеты на глазах людей видны всем, нулевой жезл их снимает."
 	trace_name = "ferry trail"
 	trace_desc = "Серебристый отпечаток пустой ладьи. Из него тянет холодом."
 	trace_state = "trace_spirit"
@@ -1409,6 +1409,8 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/mutable_appearance/spirit_overlay
 	var/moved_away = FALSE
 	var/shifted = FALSE
+	/// Душу уводил Маяк Фонаря: притянуть её кнопкой ещё можно.
+	var/beckoned = FALSE
 	var/shifting = FALSE
 	/// Леска перевозчика к душе, пока он её тянет.
 	var/datum/beam/pull_line
@@ -1549,7 +1551,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		var/stamina_before = owner.getStaminaLoss()
 		owner.adjustStaminaLoss(damage)
 		var/datum/eldritch_knowledge/base_spirit/spirit = spirit_ref?.resolve()
-		if(shifted && owner.getStaminaLoss() > stamina_before)
+		if((shifted || beckoned) && owner.getStaminaLoss() > stamina_before)
 			var/datum/antagonist/heretic/heretic = IS_HERETIC(spirit?.spirit_body)
 			heretic?.advance_combat_deed(owner, PATH_SPIRIT)
 		if(drained >= drain_limit && !purse_paid && !QDELETED(src))
@@ -2195,7 +2197,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		"Фонарь в руке подтягивает ваши души в 3 клетках на клетку ближе и собирает соседние.",
 		"Обол за сбор фонарём лечит 12 ушибов и ожогов; тела и души за стеной фонарь не тянет.",
 		"Перезарядка фонаря 20 секунд, фонарь может быть только один.",
-		"Здесь же развилка «Снасть перевозчика»: Фонарь, Весло или Монета, выбор один до сброса пути.",
+		"Здесь же развилка «Снасть перевозчика»: Фонарь, Весло или Монета, выбор один до конца раунда.",
 		"Кошель утонувших: вместимость 6 оболов, предел истощения новых связей 30.",
 		"Связь разумного врага, истощившая предел до дна, роняет в Кошель обол, один раз на душу.",
 	)
@@ -3559,12 +3561,23 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	oar_spare_at = world.time + HERETIC_SPIRIT_OAR_CHARGE
 	return TRUE
 
-/// Монета: тот, кто последним ранил умершего, пока его разум в живом теле.
+/// Монета: тот, кто ранил умершего последним, по той же записи, что читает обол; запись старше 5 минут до смерти или другое тело игрока не годятся.
 /datum/eldritch_knowledge/base_spirit/proc/killer_ref(mob/living/died)
-	if(!subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) || !died?.lastattackerckey)
+	if(!subpath_is(HERETIC_SUBPATH_SPIRIT_COIN) || !died)
 		return null
-	var/mob/living/killer = get_mob_by_ckey(died.lastattackerckey)
-	if(!isliving(killer) || killer == died || !killer.mind)
+	var/list/entry = last_blow(died)
+	if(!entry)
+		return null
+	var/died_at = (died.stat == DEAD && died.timeofdeath) ? died.timeofdeath : world.time
+	if(died_at - entry["timestamp"] > HERETIC_SPIRIT_COIN_BLOW_AGE)
+		return null
+	var/killer_name = entry["target_name"]
+	var/mob/living/killer = entry["target_ref"] ? locate(entry["target_ref"]) : null
+	if(!isliving(killer) || QDELETED(killer) || (killer.name != killer_name && killer.real_name != killer_name))
+		killer = entry["target_key"] ? get_mob_by_ckey(entry["target_key"]) : null
+		if(!isliving(killer) || QDELETED(killer) || (killer.real_name != killer_name && killer.mind?.name != killer_name))
+			return null
+	if(killer == died || !killer.mind)
 		return null
 	return WEAKREF(killer.mind)
 
@@ -3575,15 +3588,20 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 	var/mob/living/killer = killer_mind?.current
 	var/turf/here = get_turf(user)
 	var/turf/there = get_turf(killer)
-	if(!isliving(killer) || killer.stat == DEAD || killer == user || !here || !there || here.z != there.z)
+	if(!isliving(killer) || killer.stat == DEAD || killer == user || heretic_mansus_ally(user, killer) || !here || !there || here.z != there.z)
+		to_chat(user, span_notice("Монета молчит: след того, кто ранил последним, оборвался."))
 		return FALSE
 	if(heretic_magic_ward(user, killer, chargecost = 0, notify = FALSE))
-		to_chat(user, span_eldritch("Монета холодеет и молчит: того, кто бил последним, укрывает защита от магии."))
+		to_chat(user, span_eldritch("Монета холодеет и молчит: того, кто ранил последним, укрывает защита от магии."))
 		return FALSE
-	user.apply_status_effect(/datum/status_effect/heretic_lead, killer, HERETIC_SPIRIT_COIN_LEAD_TIME, "След убийцы", "Холодный след ведёт к [killer.name]")
-	to_chat(user, span_eldritch("Монета тянет к тому, кто бил последним: [killer.name]. [DisplayTimeText(HERETIC_SPIRIT_COIN_LEAD_TIME)] вы чуете, в какой он стороне."))
+	user.apply_status_effect(/datum/status_effect/heretic_lead/coin, killer, HERETIC_SPIRIT_COIN_LEAD_TIME, "След убийцы", "Холодный след ведёт к [killer.name]")
+	to_chat(user, span_eldritch("Монета тянет к тому, кто ранил последним: [killer.name]. [DisplayTimeText(HERETIC_SPIRIT_COIN_LEAD_TIME)] вы чуете, в какой он стороне."))
 	log_game("[key_name(user)] берёт след Монеты к [key_name(killer)].")
 	return TRUE
+
+/// След Монеты живёт рядом со следом призрака или цели охоты и не затирает его.
+/datum/status_effect/heretic_lead/coin
+	id = "heretic_lead_coin"
 
 /datum/heretic_subpath/spirit/lantern/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
 	var/datum/eldritch_knowledge/base_spirit/spirit = heretic.get_knowledge(/datum/eldritch_knowledge/base_spirit)
@@ -3647,7 +3665,7 @@ GLOBAL_LIST_EMPTY(heretic_spirit_moorings)
 		var/turf/destination = get_step(origin, get_dir(origin, src))
 		if(!spirit.line_clear(origin, destination, 1) || !spirit.line_clear(destination, soul.owner))
 			continue
-		soul.shifted = TRUE
+		soul.beckoned = TRUE
 		anchor.forceMove(destination)
 		heretic_spirit_afterimage(anchor, origin, destination)
 		.++

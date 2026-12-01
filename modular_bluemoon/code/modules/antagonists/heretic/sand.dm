@@ -105,7 +105,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	capture_summary = "Осыпь вплотную или Хватка - Засуха, Стазис держит цель 10 с, хоть стоящую; сердце уводит её в изнанку."
 	escape_summary = "Откат реликвией за 3 с к засечке в 25 клетках, на соседний этаж за 5 с; из изнанки - к засечке."
 	strength_points = list(
-		"Колба на 6-й ступени: Самум гасит пули стеной песка, Часовщик ускоряет обряды, Перевёрнутая колба лечит.",
+		"Колба на 6-й ступени: в стене Самума пули вязнут втрое, Часовщик ускоряет обряды, Перевёрнутая колба лечит.",
 		"Осыпь и Хватка насылают Засуху: шаг медленнее, наручники и лечение дольше, удар часов валит с ног.",
 		"Часы метки и Погребения отматывают цель на свою клетку из 9 клеток, хоть из-за угла.",
 		"Клетка удара часов на 4,5 секунды становится Зыбуном: вошедший враг вязнет на полторы секунды.",
@@ -555,6 +555,15 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 		if(!place || !(place.z in floors) || place == center || !anchor_usable(craft_anchor))
 			continue
 		if(max(abs(place.x - center.x), abs(place.y - center.y)) <= range)
+			. += craft_anchor
+
+/// Засечки Часовщика дальше 25 клеток: к ним ведёт только меню часов.
+/datum/eldritch_knowledge/base_sand/proc/far_rewind_choices(atom/origin)
+	. = list()
+	var/turf/center = get_turf(origin)
+	for(var/obj/structure/heretic_sand_anchor/craft_anchor as anything in rewind_choices(origin))
+		var/turf/place = get_turf(craft_anchor)
+		if(max(abs(place.x - center.x), abs(place.y - center.y)) > HERETIC_SAND_REWIND_RANGE)
 			. += craft_anchor
 
 /// Почему Откат не начнётся отсюда; перезарядку проверяет сам источник.
@@ -1375,7 +1384,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 
 /obj/item/heretic_path_relic/sand_relic
 	name = "unturned hourglass"
-	desc = "Песочные часы, которые удобно держать в ладони. Если в 25 клетках на вашем этаже стоит ваша засечка, применение начинает Откат: 3 секунды вас кружит песок, затем вы у ближайшей засечки; засечка этажом выше или ниже - за 5 секунд. Смерть, наручники и щит разума срывают перенос, крепкая чужая хватка не даёт его начать; перезарядка 30 секунд. Без засечек рядом первое применение ставит на 5 секунд точку возврата, повторное возвращает к ней из 5 клеток. Часовщик выбирает любую свою засечку на этом и соседнем этаже, дальше 25 клеток - за 5 секунд. Щелчок по своим часам в 5 клетках за единицу песка продлевает их отсчёт на 1,5 секунды."
+	desc = "Песочные часы, которые удобно держать в ладони. Если в 25 клетках на вашем этаже стоит ваша засечка, применение начинает Откат: 3 секунды вас кружит песок, затем вы у ближайшей засечки; засечка этажом выше или ниже - за 5 секунд. Смерть, наручники и щит разума срывают перенос, крепкая чужая хватка не даёт его начать; перезарядка 30 секунд. Без засечек рядом первое применение ставит на 5 секунд точку возврата, повторное возвращает к ней из 5 клеток. Если у Часовщика есть засечки дальше 25 клеток, часы открывают меню: любая засечка этого или соседнего этажа (дальняя - за 5 секунд) или точка возврата. Щелчок по своим часам в 5 клетках за единицу песка продлевает их отсчёт на 1,5 секунды."
 	icon = 'modular_bluemoon/icons/obj/heretic_sand.dmi'
 	icon_state = "sand_relic"
 	item_state = "sand_relic"
@@ -1400,11 +1409,12 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	var/datum/eldritch_knowledge/base_sand/sand = heretic?.get_knowledge(/datum/eldritch_knowledge/base_sand)
 	if(!authorized(user) || !sand?.can_use(user))
 		return FALSE
-	var/obj/structure/heretic_sand_anchor/target = sand.anchor ? null : sand.nearest_anchor(user)
-	if(target && sand.subpath_is(HERETIC_SUBPATH_SAND_CLOCKMAKER))
-		target = pick_anchor(user, sand, target)
-		if(!target)
+	var/obj/structure/heretic_sand_anchor/target = sand.anchor ? null : sand.nearest_anchor(user, HERETIC_SAND_REWIND_RANGE)
+	if(sand.subpath_is(HERETIC_SUBPATH_SAND_CLOCKMAKER) && length(sand.far_rewind_choices(user)))
+		var/picked = pick_anchor(user, sand)
+		if(!picked)
 			return FALSE
+		target = istype(picked, /obj/structure/heretic_sand_anchor) ? picked : null
 	if(target)
 		return begin_rewind(user, sand, target)
 	sand.sand_failure = sand.anchor ? point_return_block_reason(user, sand) : point_block_reason(user, sand)
@@ -1427,24 +1437,35 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	heretic_sand_sound(user, "point", 45)
 	return TRUE
 
-/// Часовщик выбирает засечку радиальным меню; после выбора всё перепроверяется.
-/obj/item/heretic_path_relic/sand_relic/proc/pick_anchor(mob/living/user, datum/eldritch_knowledge/base_sand/sand, obj/structure/heretic_sand_anchor/fallback)
-	var/list/obj/structure/heretic_sand_anchor/reachable = sand.rewind_choices(user)
-	if(length(reachable) < 2)
-		return fallback
+/// Меню Часовщика: все засечки в досягаемости и точка возврата; by_label заполняется засечками по подписи.
+/obj/item/heretic_path_relic/sand_relic/proc/anchor_menu(mob/living/user, datum/eldritch_knowledge/base_sand/sand, list/by_label = list())
 	var/list/choices = list()
-	var/list/by_label = list()
 	var/turf/here = get_turf(user)
-	for(var/obj/structure/heretic_sand_anchor/craft_anchor as anything in reachable)
+	for(var/obj/structure/heretic_sand_anchor/craft_anchor as anything in sand.rewind_choices(user))
 		var/label = "[length(by_label) + 1]. [get_area_name(craft_anchor, TRUE)][craft_anchor.z == here.z ? "" : " (другой этаж)"]"
 		choices[label] = image(icon = craft_anchor.icon, icon_state = craft_anchor.icon_state)
 		by_label[label] = craft_anchor
-	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
-	var/obj/structure/heretic_sand_anchor/picked = choice ? by_label[choice] : null
-	if(!picked || !authorized(user) || !sand.can_use(user) || !(picked in sand.rewind_choices(user)))
-		to_chat(user, span_warning((picked ? "Засечка уже недоступна: выберите снова." : "Откат не выбран.")))
+	choices[HERETIC_SAND_POINT_CHOICE] = image(icon = icon, icon_state = icon_state)
+	return choices
+
+/// Часовщик выбирает засечку или точку возврата; после выбора всё перепроверяется. Засечка, HERETIC_SAND_POINT_CHOICE или null.
+/obj/item/heretic_path_relic/sand_relic/proc/pick_anchor(mob/living/user, datum/eldritch_knowledge/base_sand/sand)
+	var/list/by_label = list()
+	var/list/choices = anchor_menu(user, sand, by_label)
+	var/choice = show_radial_menu(user, user, choices, uniqueid = "heretic_sand_rewind_[REF(user)]", custom_check = CALLBACK(src, PROC_REF(menu_holds), user, sand), tooltips = TRUE)
+	if(!choice || !menu_holds(user, sand))
+		to_chat(user, span_warning("Откат не выбран."))
+		return null
+	if(choice == HERETIC_SAND_POINT_CHOICE)
+		return choice
+	var/obj/structure/heretic_sand_anchor/picked = by_label[choice]
+	if(!(picked in sand.rewind_choices(user)))
+		to_chat(user, span_warning("Засечка уже недоступна: выберите снова."))
 		return null
 	return picked
+
+/obj/item/heretic_path_relic/sand_relic/proc/menu_holds(mob/living/user, datum/eldritch_knowledge/base_sand/sand)
+	return !QDELETED(src) && user.is_holding(src) && authorized(user) && sand.can_use(user)
 
 /obj/item/heretic_path_relic/sand_relic/proc/point_block_reason(mob/living/user, datum/eldritch_knowledge/base_sand/sand)
 	if(!COOLDOWN_FINISHED(src, relic_cooldown))
@@ -1476,7 +1497,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	sand.sand_failure = COOLDOWN_FINISHED(src, relic_cooldown) ? sand.rewind_block_reason(user) : "Песок в часах ещё не осел: до Отката осталось [DisplayTimeText(COOLDOWN_TIMELEFT(src, relic_cooldown))]."
 	target = target || sand.nearest_anchor(user)
 	if(!sand.sand_failure && !target)
-		sand.sand_failure = "Рядом нет свободной засечки: на своём этаже или этажом выше и ниже[sand.subpath_is(HERETIC_SUBPATH_SAND_CLOCKMAKER) ? "" : " - в [HERETIC_SAND_REWIND_RANGE] клетках"]."
+		sand.sand_failure = "Рядом нет свободной засечки: на своём этаже или этажом выше и ниже - в [HERETIC_SAND_REWIND_RANGE] клетках."
 	if(!sand.sand_failure && !user.apply_status_effect(/datum/status_effect/heretic_sand_rewind, sand, target))
 		sand.sand_failure = "Откат уже идёт."
 	if(sand.sand_failure)
@@ -1968,7 +1989,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	name = "Засечки"
 	desc = "Ставьте Хваткой Мансуса в намерении «Помощь» засечки - песочные часы на свободном полу станции - в разных отделах. Каждый отдел засчитывается один раз."
 	craft_wait = "засечка встаёт, но в дело не идёт"
-	hint = "Держатся три засечки, новая вытесняет самую старую. Песок в них течёт вверх, и экипаж это заметит; засечка ломается обычными ударами (30 прочности), нулевой жезл снимает её сразу. У засечки реликвия принимает вас при Откате, а Течение часа ускоряет обряды."
+	hint = "Держатся три засечки (у Часовщика пять), новая вытесняет самую старую. Песок в них течёт вверх, и экипаж это заметит; засечка ломается обычными ударами (30 прочности), нулевой жезл снимает её сразу. У засечки реликвия принимает вас при Откате, а у Часовщика рядом с ней обряды идут вдвое быстрее."
 	trace_name = "sand of the spent hour"
 	trace_desc = "Мелкий золотой песок лежит кольцом, будто высыпался из перевёрнутых часов."
 	trace_state = "trace_sand"
@@ -2092,10 +2113,10 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 
 /datum/eldritch_knowledge/sand_haste
 	name = "Течение часа"
-	summary = "Открывает Колбу: кнопка «Выбрать колбу» даёт Самум, Часовщика или Перевёрнутую колбу до сброса пути."
+	summary = "Открывает Колбу: кнопка «Выбрать колбу» даёт Самум, Часовщика или Перевёрнутую колбу до конца раунда."
 	details = list(
-		"Самум: стена песка в 3 клетки на 6 секунд за 2 песка гасит обзор и пули, сушит врагов, оседает Зыбуном.",
-		"Часовщик: 5 засечек, Откат к любой из них на своём или соседнем этаже, дальше 25 клеток - за 5 секунд.",
+		"Самум: стена песка в 3 клетки на 6 секунд за 2 песка: не видно, пули вязнут втрое, враги сохнут, оседает Зыбуном.",
+		"Часовщик: 5 засечек; ближнюю в 25 клетках часы находят сами, дальнюю на своём или соседнем этаже - из меню за 5 секунд.",
 		"Часовщик: у засечки не дальше 5 клеток ритуалы, руна и обряд сердцем вдвое быстрее; вознесение - нет.",
 		"Часовщик в изнанке: место обряда - её вход, вход в 5 клетках от засечки ускоряет обряд внутри.",
 		"Перевёрнутая колба: раз в 90 секунд назад на место 5 секунд назад и до 40 ран долой, даже из хватки.",
@@ -2568,12 +2589,17 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 		sand_failure = "Для Самума нужно [HERETIC_SAND_SIMOOM_COST] единицы песка."
 	else if(!istype(target) || target == origin || !line_clear(user, target, HERETIC_SAND_SIMOOM_RANGE))
 		sand_failure = "Нужна клетка не дальше [HERETIC_SAND_SIMOOM_RANGE] клеток по открытой линии, не ваша."
+	var/list/turf/tiles = list()
+	if(!sand_failure)
+		var/facing = get_dir(origin, target)
+		for(var/turf/tile as anything in list(target, get_step(target, turn(facing, 90)), get_step(target, turn(facing, -90))))
+			if(heretic_line_tile_open(tile))
+				tiles += tile
+		if(!length(tiles))
+			sand_failure = "Песку негде подняться: там стены или машины."
 	if(sand_failure || !spend_combat_resource(HERETIC_SAND_SIMOOM_COST))
 		return FALSE
-	var/facing = get_dir(origin, target)
-	for(var/turf/tile as anything in list(target, get_step(target, turn(facing, 90)), get_step(target, turn(facing, -90))))
-		if(!tile_open(tile))
-			continue
+	for(var/turf/tile as anything in tiles)
 		for(var/obj/effect/heretic_sand_curtain/older in tile)
 			qdel(older)
 		new /obj/effect/heretic_sand_curtain(tile, src)
@@ -2597,11 +2623,23 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	cancel_flip()
 
 /datum/eldritch_knowledge/base_sand/proc/record_flip_trail()
+	while(length(flip_trail))
+		var/list/oldest = flip_trail[1]
+		if(world.time - oldest[4] <= HERETIC_SAND_FLIP_BACK + 1 SECONDS)
+			break
+		flip_trail.Cut(1, 2)
 	if(QDELETED(sand_body) || sand_body.stat == DEAD || !isturf(sand_body.loc))
 		return
-	flip_trail += list(list(get_turf(sand_body), sand_body.getBruteLoss(), sand_body.getFireLoss()))
+	flip_trail += list(list(get_turf(sand_body), sand_body.getBruteLoss(), sand_body.getFireLoss(), world.time))
 	while(length(flip_trail) > HERETIC_SAND_FLIP_BACK / (1 SECONDS) + 1)
 		flip_trail.Cut(1, 2)
+
+/// Самая давняя запись колбы не старше 5 секунд: после шкафа или меха старые места не годятся.
+/datum/eldritch_knowledge/base_sand/proc/fresh_flip_record()
+	for(var/list/record as anything in flip_trail)
+		if(world.time - record[4] <= HERETIC_SAND_FLIP_BACK + 1 SECONDS)
+			return record
+	return null
 
 /datum/eldritch_knowledge/base_sand/proc/cancel_flip()
 	deltimer(flip_land_timer)
@@ -2636,7 +2674,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	return null
 
 /datum/eldritch_knowledge/base_sand/proc/flip(mob/living/user)
-	var/list/record = length(flip_trail) ? flip_trail[1] : null
+	var/list/record = fresh_flip_record()
 	sand_failure = flip_land_timer ? "Колба уже перевёрнута." : flip_block_reason(user, record)
 	if(sand_failure)
 		return FALSE
@@ -2669,8 +2707,9 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 		to_chat(user, span_warning(sand_failure))
 		return FALSE
 	var/healed = heretic_heal_pool(user, min(HERETIC_SAND_FLIP_HEAL, user.getBruteLoss() + user.getFireLoss() - record[2] - record[3]))
-	if(destination != origin)
-		create_hourglass(origin, src, distance = HERETIC_SAND_RECALL_RANGE + 1)
+	if(destination != origin && !hourglass_on(origin))
+		make_room_for_hourglasses(1, list())
+		new /obj/structure/heretic_sand_hourglass(origin, src, src, HERETIC_SAND_CLOCK_DAMAGE)
 		new /obj/effect/temp_visual/heretic_sand/cast(origin)
 	new /obj/effect/temp_visual/heretic_sand/cast(destination)
 	heretic_sand_sound(destination, "arrive", 55)
@@ -2688,6 +2727,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	density = FALSE
 	opacity = TRUE
 	layer = ABOVE_MOB_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	color = "#b08850"
 	var/datum/weakref/sand_ref
 	var/settle_timer
@@ -2748,7 +2788,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 /obj/effect/proc_holder/spell/pointed/heretic_sand/simoom
 	name = "Самум"
 	desc = "За 2 песка поднимите стену песка в 3 клетки поперёк взгляда на клетке не дальше 3 клеток. 6 секунд сквозь неё не видно, пули и заряды врагов в ней летят втрое медленнее, а вошедший враг получает Засуху. Осев, стена оставляет Зыбун. Лучи она не держит. Перезарядка 30 секунд."
-	summary = "Стена песка в 3 клетки на 6 секунд: закрывает обзор, гасит пули, сушит врагов; 2 песка."
+	summary = "Стена песка в 3 клетки на 6 секунд: закрывает обзор, пули вязнут втрое, сушит врагов; 2 песка."
 	charge_max = HERETIC_SAND_SIMOOM_COOLDOWN
 	range = HERETIC_SAND_SIMOOM_RANGE
 	action_icon = HERETIC_SUBPATH_ICON

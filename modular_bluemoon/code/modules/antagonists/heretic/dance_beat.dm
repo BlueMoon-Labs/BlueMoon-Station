@@ -382,14 +382,14 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 /datum/eldritch_knowledge/base_dance/proc/masquerade_dancers()
 	return subpath_is(HERETIC_SUBPATH_DANCE_MASKER) ? HERETIC_DANCE_MASKER_DANCERS : HERETIC_DANCE_MASQUERADE_DANCERS
 
-/// Солист один на один: рядом с целью нет других врагов в сознании.
+/// Солист один на один: на виду нет никого другого враждебного в сознании; защита от магии врага не прячет.
 /datum/eldritch_knowledge/base_dance/proc/solo_against(mob/living/user, mob/living/victim)
 	if(!subpath_is(HERETIC_SUBPATH_DANCE_SOLOIST))
 		return FALSE
-	for(var/mob/living/other in range(HERETIC_DANCE_SOLO_RANGE, user))
-		if(other == user || other == victim || other.stat != CONSCIOUS || !(iscarbon(other) || issilicon(other)))
+	for(var/mob/living/other in view(HERETIC_DANCE_SOLO_RANGE, user))
+		if(other == user || other == victim || other.stat != CONSCIOUS || !(other.mind || other.client))
 			continue
-		if(heretic_can_affect(user, other, chargecost = 0, notify = FALSE))
+		if(!heretic_mansus_ally(user, other))
 			return FALSE
 	return TRUE
 

@@ -78,7 +78,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	deed_type = /datum/heretic_deed/wax
 	name = "Воск"
 	tagline = "Лепит куклу по отпечаткам, колет её издали и усыпляет жертву, растопив воск."
-	craft_summary = "Хватка в «Помощи» по вещи с отпечатками, ID-карте или КПК лепит куклу, цель охоты первой; держатся 2 куклы."
+	craft_summary = "Хватка в «Помощи» по вещи с отпечатками, ID или КПК лепит куклу; держатся 2 куклы (у Кукольника 3)."
 	capture_summary = "Растопите куклу 5 секунд - цель охоты в 9 клетках уснёт на 8 секунд, и кукла утянет её в изнанку."
 	escape_summary = "Протечь: 4 секунды вы неуязвимой лужицей ползёте под дверями и шлюзами; из изнанки выходите к своей свече."
 	strength_points = list(
@@ -326,10 +326,20 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/turf/center = get_turf(origin)
 	var/best_distance = INFINITY
 	for(var/obj/item/candle/candle as anything in phylactery_candles())
-		if(!anchor_holds(candle, center) || get_dist(center, candle) >= best_distance)
+		if(!anchor_holds(candle, center) || get_dist(center, candle) >= best_distance || teleport_blocked(origin, center, candle))
 			continue
 		best_distance = get_dist(center, candle)
 		. = candle
+
+/// Протечь и возвращение к свече не идут из зон, закрытых для телепортации, и в них, и не уносят того, кого держит на месте.
+/datum/eldritch_knowledge/base_wax/proc/teleport_blocked(atom/mover, atom/origin, atom/destination)
+	if(HAS_TRAIT(mover, TRAIT_NO_TELEPORT))
+		return TRUE
+	for(var/atom/place as anything in list(origin, destination))
+		var/area/place_area = get_area(place)
+		if(!place_area || (place_area.area_flags & NOTELEPORT))
+			return TRUE
+	return FALSE
 
 /datum/eldritch_knowledge/base_wax/proc/count_anchors(atom/origin)
 	. = 0
@@ -1013,7 +1023,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	desc = "Лепите Хваткой Мансуса в намерении «Помощь» кукол по чужим отпечаткам пальцев на предметах или по ID-карте и КПК с именем владельца. Каждый человек засчитывается один раз."
 	craft_wait_place = "куклу нового человека"
 	craft_wait = "не слепить"
-	hint = "Кружки, инструменты, ручки и оружие хранят отпечатки тех, кто их держал, а ID-карта и КПК - имя владельца; бумага идёт на свечи. Держатся 2 куклы, новая вытесняет самую старую. Потерянную куклу экипаж узнает по бирке, огонь или нулевой жезл её уничтожают."
+	hint = "Кружки, инструменты, ручки и оружие хранят отпечатки тех, кто их держал, а ID-карта и КПК - имя владельца; бумага идёт на свечи. Держатся 2 куклы (у Кукольника 3), новая вытесняет самую старую. Потерянную куклу экипаж узнает по бирке, огонь или нулевой жезл её уничтожают."
 	trace_name = "wax seal"
 	trace_desc = "Бледный воск застыл в форме ладони с шестью пальцами."
 	trace_state = "trace_wax"
@@ -1887,7 +1897,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(wax)
 		duration = wax.leak_duration()
 	. = ..()
-	if(. && linked_alert && duration - world.time != HERETIC_WAX_LEAK_DURATION)
+	if(. && linked_alert && wax && wax.leak_duration() != HERETIC_WAX_LEAK_DURATION)
 		linked_alert.desc = replacetext(linked_alert.desc, "на [HERETIC_WAX_LEAK_DURATION / (1 SECONDS)] секунды", "на [round((duration - world.time) / (1 SECONDS))] секунд")
 
 /datum/status_effect/heretic_wax_leak/on_apply()
@@ -1951,7 +1961,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(!wax || !entry_turf)
 		return
 	for(var/obj/item/candle/candle as anything in wax.anchor_candles)
-		if(candle != entry && get_turf(candle) != entry_turf && wax.anchor_holds(candle, entry_turf))
+		if(candle != entry && get_turf(candle) != entry_turf && wax.anchor_holds(candle, entry_turf) && !wax.teleport_blocked(owner, entry_turf, candle))
 			. += candle
 
 /datum/status_effect/heretic_wax_leak/proc/offer_ferry(obj/item/candle/entry)
@@ -1964,12 +1974,15 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 			label = "Свеча - [get_area_name(exit, TRUE)] ([++index])"
 		choices[label] = image(icon = exit.icon, icon_state = exit.icon_state)
 		exits_by_label[label] = exit
-	var/choice = show_radial_menu(owner, owner, choices, tooltips = TRUE)
+	var/choice = show_radial_menu(owner, owner, choices, uniqueid = "heretic_wax_ferry_[REF(owner)]", custom_check = CALLBACK(src, PROC_REF(ferry_menu_holds), entry), tooltips = TRUE)
 	// Меню ждёт игрока: лужица могла собраться, уползти, а свеча - погаснуть.
 	var/obj/item/candle/exit = choice ? exits_by_label[choice] : null
 	if(QDELETED(src) || QDELETED(exit) || ferrying || ferry_entry() != entry || !(exit in ferry_exits(entry)))
 		return
 	start_ferry(entry, exit)
+
+/datum/status_effect/heretic_wax_leak/proc/ferry_menu_holds(obj/item/candle/entry)
+	return !QDELETED(src) && !ferrying && ferry_entry() == entry
 
 /datum/status_effect/heretic_wax_leak/proc/start_ferry(obj/item/candle/entry, obj/item/candle/exit)
 	if(ferrying || QDELETED(exit))
@@ -1992,6 +2005,9 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/obj/item/candle/exit = exit_ref?.resolve()
 	if(!wax || QDELETED(exit) || !(exit in wax.anchor_candles) || !wax.anchor_holds(exit, get_turf(owner)))
 		to_chat(owner, span_warning("Свеча-выход погасла, и лужица остаётся на месте."))
+		return FALSE
+	if(wax.teleport_blocked(owner, owner, exit))
+		to_chat(owner, span_warning("Что-то держит лужицу на месте: в фитиль она не уходит."))
 		return FALSE
 	var/turf/from = get_turf(owner)
 	var/turf/destination = get_turf(exit)
@@ -2267,7 +2283,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	summary = "Запас воска до 6, оболочка на 55 урона, а разбитая ударами оболочка облепляет врагов вплотную."
 	details = list(
 		"Когда удары разбивают оболочку до нуля, осколки ставят печать и замедляют на 2 секунды всех врагов вплотную.",
-		"Здесь же развилка «Фитиль»: Кукольник, Свечник или Слепок, выбор один до сброса пути.",
+		"Здесь же развилка «Фитиль»: Кукольник, Свечник или Слепок, выбор один до конца раунда.",
 		"Выброс оболочки, канделябр и истёкший срок осколков не дают; оглушённого фитиль не спасает.",
 		"Улучшение не заполняет запас и не чинит уже созданную оболочку.",
 	)

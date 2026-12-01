@@ -2567,9 +2567,23 @@
 	var/datum/status_effect/heretic_wax_leak/leak = wax.leak
 	TEST_ASSERT(abs(leak.duration - world.time - HERETIC_WAX_CHANDLER_LEAK_DURATION) < 1, "Протечь Свечника держится 5 секунд.")
 	TEST_ASSERT_NULL(leak.ferry_entry(), "Вне свечи переход не предлагается.")
-	user.forceMove(get_turf(entry))
+	user.forceMove(get_step(entry, WEST))
+	TEST_ASSERT(user.Move(get_turf(entry), EAST), "Лужица вползает на свечу обычным шагом.")
 	TEST_ASSERT_EQUAL(leak.ferry_entry(), entry, "Лужица на своей свече находит вход.")
 	TEST_ASSERT(exit in leak.ferry_exits(entry), "Другая свеча этажа - выход.")
+	var/area/candle_area = get_area(exit)
+	var/saved_flags = candle_area.area_flags
+	candle_area.area_flags |= NOTELEPORT
+	var/list/closed_exits = leak.ferry_exits(entry)
+	var/obj/item/candle/closed_anchor = wax.nearest_anchor(user)
+	candle_area.area_flags = saved_flags
+	TEST_ASSERT(!length(closed_exits), "В зоне без телепортации лужица в фитиль не уходит.")
+	TEST_ASSERT_NULL(closed_anchor, "Свеча в зоне без телепортации не поднимает вознёсшегося.")
+	TEST_ASSERT_NOTNULL(wax.nearest_anchor(user), "Без запрета свеча держит жизнь.")
+	ADD_TRAIT(user, TRAIT_NO_TELEPORT, "unit_test")
+	var/list/held_exits = leak.ferry_exits(entry)
+	REMOVE_TRAIT(user, TRAIT_NO_TELEPORT, "unit_test")
+	TEST_ASSERT(!length(held_exits), "Запрет телепортации держит лужицу.")
 	TEST_ASSERT(!(entry in leak.ferry_exits(entry)), "Свеча-вход не выход.")
 	TEST_ASSERT(leak.start_ferry(entry, exit), "Переход начинается.")
 	TEST_ASSERT(HAS_TRAIT(user, TRAIT_MOBILITY_NOMOVE), "Уходя в фитиль, лужица стоит.")
