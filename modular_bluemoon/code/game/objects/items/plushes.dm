@@ -829,13 +829,13 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 	love_target = partner
 	partner.love_target = src
 
-	var/static/list/hug_emotes_src = list(
+	var/list/hug_emotes_src = list(
 		"[src] тихонько урчит, прижавшись к [partner]",
 		"[src] прячет нос в меху [partner]",
 		"[src] крепче обхватывает [partner] лапками",
 		"[src] тихо вздыхает рядом с [partner]"
 	)
-	var/static/list/hug_emotes_partner = list(
+	var/list/hug_emotes_partner = list(
 		"[partner] щекочет ухо [src] носиком",
 		"[partner] прижимается к [src] поплотнее",
 		"[partner] довольно тяфкает, уткнувшись в [src]",
