@@ -48448,10 +48448,14 @@
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 4
 	},
-/obj/effect/spawner/lootdrop{
-	lootcount = 3;
-	fan_out_items = 1;
-	loot = list(/obj/item/gun/energy/laser = 1)
+/obj/item/gun/microfusion/mcr01{
+	pixel_y = 6;
+	pixel_x = -6
+	},
+/obj/item/gun/microfusion/mcr01,
+/obj/item/gun/microfusion/mcr01{
+	pixel_x = 6;
+	pixel_y = -6
 	},
 /turf/open/floor/plasteel/dark/textured,
 /area/ai_monitored/security/armory)
@@ -69652,11 +69656,16 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/security/prison/workout)
 "pqk" = (
-/obj/machinery/recharger,
+/obj/machinery/recharger{
+	pixel_x = 6
+	},
 /obj/structure/table,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /obj/item/radio/intercom{
 	pixel_y = 27
+	},
+/obj/machinery/recharger{
+	pixel_x = -6
 	},
 /turf/open/floor/plasteel/dark/textured,
 /area/ai_monitored/security/armory)
@@ -100146,6 +100155,10 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/command/storage/eva)
+"vZF" = (
+/obj/machinery/flasher/portable,
+/turf/open/floor/glass/reinforced,
+/area/ai_monitored/security/armory/upper)
 "vZG" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 1
@@ -100557,11 +100570,30 @@
 /turf/open/floor/plating,
 /area/maintenance/starboard/lesser)
 "wej" = (
+/obj/structure/closet/secure_closet{
+	name = "nonlethal ammunition";
+	req_access = "list(1)"
+	},
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
 /obj/machinery/power/apc/auto_name/east,
-/obj/structure/closet/secure_closet/contraband/armory,
 /obj/machinery/firealarm/directional/north,
-/obj/effect/spawner/lootdrop/maintenance/three,
-/obj/effect/spawner/lootdrop/armory_contraband,
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
@@ -267579,7 +267611,7 @@ usZ
 ruc
 hLQ
 mMs
-sBq
+vZF
 myT
 nME
 ykP
@@ -307338,4 +307370,3 @@ hzU
 hzU
 hzU
 "}
-

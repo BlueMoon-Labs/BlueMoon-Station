@@ -45865,6 +45865,9 @@
 /obj/item/ammo_box/magazine/e45/lethal,
 /obj/item/ammo_box/magazine/e45/lethal,
 /obj/item/ammo_box/magazine/e45/lethal,
+/obj/item/microfusion_gun_attachment/barrel/repeater,
+/obj/item/microfusion_gun_attachment/barrel/scatter,
+/obj/item/microfusion_gun_attachment/barrel/lance,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "mLt" = (
@@ -49684,10 +49687,14 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/effect/spawner/lootdrop{
-	lootcount = 3;
-	fan_out_items = 1;
-	loot = list(/obj/item/gun/energy/laser = 1)
+/obj/item/gun/microfusion/mcr01{
+	pixel_y = 6;
+	pixel_x = -6
+	},
+/obj/item/gun/microfusion/mcr01,
+/obj/item/gun/microfusion/mcr01{
+	pixel_x = 6;
+	pixel_y = -6
 	},
 /turf/open/floor/plasteel,
 /area/ai_monitored/security/armory)
@@ -53450,6 +53457,32 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/security/brig/brig_medical)
+"oTi" = (
+/obj/structure/closet/secure_closet{
+	name = "nonlethal ammunition";
+	req_access = "list(1)"
+	},
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "oTl" = (
 /obj/machinery/camera{
 	c_tag = "Civilian - Chapel North"
@@ -172893,7 +172926,7 @@ dSW
 vdU
 sbv
 mMK
-nIA
+oTi
 fiO
 xwL
 oCy
@@ -219830,4 +219863,3 @@ uBU
 uBU
 uBU
 "}
-

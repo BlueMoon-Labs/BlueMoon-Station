@@ -1,7 +1,7 @@
 /obj/item/ammo_casing/energy/laser/microfusion
 	name = "microfusion energy lens"
 	projectile_type = /obj/item/projectile/beam/laser/microfusion
-	e_cost = 100
+	e_cost = 50
 	select_name = "laser"
 	fire_sound = 'modular_bluemoon/code/modules/modular_laser_rifle/sounds/laser.ogg'
 
@@ -49,7 +49,7 @@
 	icon_state = "disabler"
 	glow_icon_state = null
 	fired_light_color = LIGHT_COLOR_LIGHTBLUE
-	damage = 41
+	damage = 30
 
 /obj/item/projectile/beam/laser/microfusion/superheated
 	name = "superheated microfusion laser"
