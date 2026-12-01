@@ -2072,11 +2072,20 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(PLAYER_SAVE_VALUE(S, document, "features_butt_min_size"))
 		READ_PLAYER_SAVE(S, document, "features_butt_min_size", features["butt_min_size"])
 
-	var/char_vr_path = "[vr_path]/character_[default_slot]_v2.json"
-	if(fexists(char_vr_path))
-		var/list/json_from_file = json_decode(file2text(char_vr_path))
-		if(json_from_file)
-			belly_prefs = json_from_file["belly_prefs"]
+	if("belly_prefs" in (document ? document.tree : S.dir))
+		READ_PLAYER_SAVE(S, document, "belly_prefs", belly_prefs)
+	else if(!provided)
+		// Старый отдельный JSON читается один раз; последующие записи входят в снимок слота.
+		var/char_vr_path = "[vr_path]/character_[default_slot]_v2.json"
+		if(fexists(char_vr_path))
+			try
+				var/list/json_from_file = json_decode(file2text(char_vr_path))
+				if(!islist(json_from_file) || !("belly_prefs" in json_from_file))
+					throw EXCEPTION("Неполный отдельный JSON персонажа")
+				belly_prefs = json_from_file["belly_prefs"]
+			catch(var/exception/failure)
+				player_save_error("Не удалось прочитать отдельный JSON персонажа: [failure.name]")
+				return FALSE
 
 	READ_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 	// Загружаем комплект заново, чтобы отсутствующая запись не наследовалась от другого персонажа.
