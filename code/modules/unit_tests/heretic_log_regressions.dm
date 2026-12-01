@@ -513,3 +513,30 @@
 	ritual_floor.air.set_temperature(T0C - 10)
 	winter.expires_at = world.time + 1 SECONDS
 	TEST_ASSERT_NULL(recipe.ritual_start_reason(user, ritual_floor, recipe.ritual_time), "Холодному воздуху поле не нужно.")
+
+/// Клавиатурный обработчик читает только user.mob.
+/datum/heretic_log_fake_client
+	var/mob/mob
+
+/// Раунд 10906: рвота, книга и роба у человека без роли еретика сыпали рантаймами 0.get_knowledge и 0.selected_path.
+/datum/unit_test/heretic_log_non_heretic_hooks/Run()
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	crew.mind_initialize()
+	allocated += crew.mind
+	var/raw = IS_HERETIC(crew)
+	TEST_ASSERT(!raw, "Человек без роли не еретик (IS_HERETIC = [isnull(raw) ? "null" : raw]).")
+	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/raw_mindless = IS_HERETIC(mindless)
+	TEST_ASSERT(!raw_mindless, "Тело без разума не еретик (IS_HERETIC = [isnull(raw_mindless) ? "null" : raw_mindless]).")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(mindless), "Рвота тела без разума не ищет Гнилую плоть.")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(crew), "Рвота не еретика не ищет Гнилую плоть.")
+	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book, run_loc_floor_bottom_left)
+	TEST_ASSERT(!book.attune_book(crew), "Книга в руках не еретика не меняет облик.")
+	var/obj/item/clothing/suit/hooded/cultrobes/eldritch/robes = allocate(/obj/item/clothing/suit/hooded/cultrobes/eldritch, run_loc_floor_bottom_left)
+	TEST_ASSERT(!robes.attune_robes(crew), "Роба на не еретике не меняет облик.")
+	var/datum/keybinding/living/heretic_dance_style/macabre/key = new
+	var/datum/heretic_log_fake_client/fake = new
+	fake.mob = crew
+	TEST_ASSERT(!key.down(fake), "Клавиша стиля Пляски у не еретика ничего не делает.")
+	qdel(key)
+	qdel(fake)
