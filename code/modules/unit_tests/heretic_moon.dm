@@ -2380,7 +2380,7 @@
 	TEST_ASSERT_EQUAL(length(moon.reflections), 3, "Сброс фазы срезает лишнюю копию.")
 	TEST_ASSERT_EQUAL(moon.reflection_damage(), 5, "Сброс фазы возвращает удар копии 5.")
 
-/// Ущерб: взрыв Метки Луны меняет цель местами с ближайшей копией в 5 клетках, но не в зоне без телепортации; Сомнамбула спит 12 секунд, перезарядка 30.
+/// Ущерб: взрыв Метки Луны меняет цель местами с ближайшей копией на виду в 5 клетках, но не в зоне без телепортации; Сомнамбула спит 12 секунд, перезарядка 30.
 /datum/unit_test/heretic_moon_phase_wane/Run()
 	var/datum/antagonist/heretic/heretic = make_moon_path_heretic()
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -2402,6 +2402,11 @@
 	moon.on_mark_detonated(user, victim)
 	TEST_ASSERT_EQUAL(get_turf(victim), copy_spot, "С Ущербом цель встаёт на место копии.")
 	TEST_ASSERT_EQUAL(get_turf(copy), victim_spot, "Копия встаёт на место цели.")
+	var/obj/structure/window/reinforced/fulltile/glass = allocate(/obj/structure/window/reinforced/fulltile, locate(user.x + 3, user.y + 2, user.z))
+	moon.on_mark_detonated(user, victim)
+	TEST_ASSERT_EQUAL(get_turf(victim), copy_spot, "Копия за стеклом не на виду: обмена нет.")
+	TEST_ASSERT_EQUAL(get_turf(copy), victim_spot, "Копия за стеклом остаётся на месте.")
+	qdel(glass)
 	heretic_test_area(copy_spot, /area/unit_test_moon_noteleport)
 	moon.on_mark_detonated(user, victim)
 	TEST_ASSERT_EQUAL(get_turf(victim), copy_spot, "Из зоны без телепортации обмена нет.")

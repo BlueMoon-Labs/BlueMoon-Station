@@ -36,7 +36,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Начните с «Зажечь звезду»: укажите пол до 7 клеток, звёзды загорятся там и под вами, между ними - нить.",
 		"Нить жжёт и валит врага. Нож и стекло на руне дают космический клинок.",
 		"Держатся 2 звезды по 3 минуты; новая при полном созвездии заменяет самую старую.",
-		"Путеводную звезду зажигает Хватка в «Помощи» по полу: до 4, по одной на отдел, без срока, прочность 40.",
+		"Путеводную звезду зажигает Хватка в «Помощи» по полу: до 4 (с Маяком 6), по одной на отдел, без срока, прочность 40.",
 		"Звезда в новом отделе - шаг дела; к путеводным ведут Звёздная дорога и выходы из изнанки.",
 		"Экипаж видит холодную точку без тени; тронувшего её рукой уносит к самой дальней путеводной звезде.",
 		"Готовую цель охоты в 2 клетках от своей путеводной звезды сердце за секунду уводит в изнанку.",
@@ -284,6 +284,8 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	var/turf/origin = get_turf(user)
 	var/turf/landing = get_turf(guide)
 	if(!guide_road_reaches(origin, landing))
+		if(subpath_is(HERETIC_SUBPATH_COSMIC_BEACON))
+			return "Путеводная звезда на другом уровне: Маяк ведёт только между этажами станции."
 		return "Путеводная звезда на другом уровне: звёздная дорога не выходит за пределы уровня."
 	if(landing == origin)
 		return "Вы уже у этой путеводной звезды."
@@ -1014,6 +1016,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	if(user.z != destination.z || !safe_star_turf(landing) || landing.is_blocked_turf(source_atom = user))
 		return FALSE
 	var/turf/origin = get_turf(user)
+	var/list/premarked = marked_around(destination)
 	var/list/struck = subpath_is(HERETIC_SUBPATH_COSMIC_COMET) ? comet_tail(origin, landing) : null
 	if(!do_teleport(user, landing, channel = TELEPORT_CHANNEL_MAGIC))
 		return FALSE
@@ -1029,7 +1032,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		for(var/mob/living/victim as anything in struck)
 			if(victim != user && cross_thread(victim))
 				log_combat(user, victim, "бьёт хвостом кометы при переносе между звёздами")
-	discharge_arrival(user, destination)
+	discharge_arrival(user, destination, premarked)
 	return TRUE
 
 /// Комета: живые на прямой между звёздами до первой преграды.
@@ -1043,14 +1046,22 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		for(var/mob/living/victim in tile)
 			. += victim
 
-/datum/eldritch_knowledge/base_cosmic/proc/discharge_arrival(mob/living/user, obj/structure/heretic_star/destination)
+/// Прибытие взрывает только метки, висевшие до переноса: хвост кометы не складывается со взрывом за одно нажатие.
+/datum/eldritch_knowledge/base_cosmic/proc/marked_around(obj/structure/heretic_star/destination)
+	. = list()
+	for(var/mob/living/victim in range(arrival_radius(), destination))
+		var/datum/status_effect/eldritch/cosmic/mark = victim.has_status_effect(/datum/status_effect/eldritch/cosmic)
+		if(mark?.constellation_ref?.resolve() == src)
+			. += victim
+
+/datum/eldritch_knowledge/base_cosmic/proc/discharge_arrival(mob/living/user, obj/structure/heretic_star/destination, list/premarked)
 	if(QDELETED(destination) || !(destination in stars) || user?.mind != astronomer || heretic_incapacitated(user) || get_turf(user) != get_turf(destination))
 		return FALSE
 	var/discharged = FALSE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	for(var/mob/living/victim in range(arrival_radius(), destination))
 		var/datum/status_effect/eldritch/cosmic/mark = victim.has_status_effect(/datum/status_effect/eldritch/cosmic)
-		if(mark?.constellation_ref?.resolve() != src || !isturf(victim.loc) || !star_line_clear(destination, victim) || !can_affect(victim, chargecost = 1))
+		if(mark?.constellation_ref?.resolve() != src || (premarked && !(victim in premarked)) || !isturf(victim.loc) || !star_line_clear(destination, victim) || !can_affect(victim, chargecost = 1))
 			continue
 		mark.on_effect()
 		var/list/knowledge = heretic.get_all_knowledge()
@@ -1330,7 +1341,8 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	RegisterSignal(holder, COMSIG_MOVABLE_MOVED, PROC_REF(check_leash))
 	RegisterSignals(holder, list(COMSIG_PARENT_QDELETING, COMSIG_LIVING_DEATH), PROC_REF(break_leash))
 	snap_timer = addtimer(CALLBACK(src, PROC_REF(snap)), HERETIC_COSMIC_LEASH_TIME, TIMER_STOPPABLE)
-	to_chat(owner, span_userdanger("От [holder] к вам тянется звёздная привязь! Через [HERETIC_COSMIC_LEASH_TIME / (1 SECONDS)] секунды она швырнёт вас к нему: уйдите дальше [HERETIC_COSMIC_LEASH_RANGE] клеток или за стену, дверь или окно."))
+	var/snap_place = cosmic.subpath_is(HERETIC_SUBPATH_COSMIC_NET) ? "в поле созвездия" : "к нему"
+	to_chat(owner, span_userdanger("От [holder] к вам тянется звёздная привязь! Через [HERETIC_COSMIC_LEASH_TIME / (1 SECONDS)] секунды она швырнёт вас [snap_place]: уйдите дальше [HERETIC_COSMIC_LEASH_RANGE] клеток или за стену, дверь или окно."))
 	return TRUE
 
 /datum/status_effect/heretic_cosmic_leash/proc/check_leash(datum/source)
@@ -1632,7 +1644,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 /obj/effect/proc_holder/spell/self/cosmic/step
 	parent_type = /obj/effect/proc_holder/spell/pointed
 	name = "Звёздная дорога"
-	desc = "Стоя вплотную к своей звезде, укажите другую звезду созвездия. Щелчок по себе ведёт к путеводной звезде на этом уровне: 2 секунды на месте, даже в чужой хватке. Комета бьёт нитью всех на линии переноса, Маяк ведёт дорогу и на другой этаж станции."
+	desc = "Стоя вплотную к своей звезде, укажите другую звезду созвездия. Щелчок по себе ведёт к путеводной звезде на этом уровне: 2 секунды на месте, даже в чужой хватке. Перезарядка 18 секунд, к путеводной звезде - 30. Комета бьёт нитью всех на линии переноса и готова снова через 10 секунд, Маяк ведёт дорогу и на другой этаж станции, раз в 20 секунд."
 	summary = "Перенос к звезде созвездия, а щелчком по себе - к путеводной звезде на уровне."
 	clothes_req = FALSE
 	range = HERETIC_STAR_RANGE
@@ -1881,7 +1893,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Своя звезда не дальше 4 клеток по свободной линии подтягивает врага на клетку; преграды останавливают.",
 		"Замедлённый Притяжением враг 3 секунды годится для Орбиты.",
 		"Хватка вешает на врага звёздную привязь: все видят луч от вас к нему.",
-		"Через 4 секунды привязь швыряет врага к вашим ногам и валит на 1,5 секунды: он снова годится для Орбиты.",
+		"Через 4 секунды привязь швыряет врага к ногам (с Сетью - в поле созвездия) и валит на 1,5 секунды: он годен для Орбиты.",
 		"Привязь рвут отход дальше 5 клеток, стена, дверь или окно на линии, нулевой жезл и ваше оглушение.",
 	)
 	role = HERETIC_ROLE_GRASP
@@ -1911,7 +1923,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Щелчок по себе ведёт к путеводной звезде на этом уровне, видимую звезду можно указать сразу.",
 		"Путь к путеводной звезде - 2 секунды на месте с хвостом кометы; работает и в чужой хватке, но сдвиг его срывает.",
 		"Прибытие к звезде созвездия взрывает ваши метки Космоса в клетке от выхода: 10 ожогов, 15 выносливости.",
-		"Перезарядка 18 секунд, дорога к путеводной звезде - раз в 30 секунд.",
+		"Перезарядка 18 секунд (с Кометой между звёздами 10), дорога к путеводной звезде - раз в 30 секунд (с Маяком 20).",
 		"Наручники, щит разума, зоны без телепортации и занятый выход закрывают дорогу.",
 	)
 	role = HERETIC_ROLE_ESCAPE
@@ -1952,7 +1964,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Внутри треугольника - звёздное поле: враг в нём замедлен и годится для Орбиты.",
 		"В поле Орбита берёт цель от любой звезды треугольника, даже дальше 2 клеток от неё.",
 		"Разбитая вершина гасит поле; звёзды в одну линию поля не дают.",
-		"Здесь же кнопка «Выбрать созвездие»: Сеть, Комета или Маяк, сменить выбор можно только сбросом пути.",
+		"Здесь же кнопка «Выбрать созвездие»: Сеть, Комета или Маяк, выбор до конца раунда.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Две точки дают линию. Третья превращает её в ловушку."
@@ -1966,10 +1978,10 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		"Цель не дальше 2 клеток от своей звезды, обычной или путеводной, по открытой линии, или в поле созвездия.",
 		"Годится сбитая или обессиленная цель либо скованная звёздами: нитью, полем, привязью, пульсом, меткой.",
 		"Секунду вокруг цели горит кольцо: если она сошла с клетки или вас оглушили, Орбита рассыпается.",
-		"Цель 10 секунд беспомощно кружит у звезды, её не утащить; клик «Помощи» не спасёт, но можно растолкать за 2 секунды.",
+		"Цель 10 секунд (с Сетью 12) кружит у звезды, её не утащить; «Помощь» не спасёт, можно лишь растолкать за 2 секунды.",
 		"Коснитесь живым сердцем цели охоты на Орбите или её звезды - за секунду она уйдёт к звёздам в изнанку.",
 		"Пленника освобождает разбитая звезда или касание нулевым жезлом звезды или пленника. Защита от магии спасает от Орбиты.",
-		"После Орбиты цель до минуты к ней невосприимчива и 15 секунд - к любому захвату. Перезарядка 40 секунд.",
+		"После Орбиты цель до минуты к ней невосприимчива и 15 секунд - к любому захвату. Перезарядка 40 секунд, с Сетью 30.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Ничто не падает, пока кружит. Он будет кружить, пока я позволю."

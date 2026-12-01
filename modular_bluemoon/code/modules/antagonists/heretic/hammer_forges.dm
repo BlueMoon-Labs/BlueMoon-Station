@@ -61,7 +61,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		return "Кузня открывается на шестой ступени пути, вместе со Звоном наковальни."
 	var/datum/heretic_hammer_forge/chosen = forge_datum()
 	if(chosen)
-		return "Кузня «[chosen.name]» уже выбрана: сменить её можно только сбросом пути."
+		return "Кузня «[chosen.name]» уже выбрана: выбор до конца раунда."
 	return null
 
 /datum/eldritch_knowledge/base_hammer/proc/open_forge_menu(mob/living/user)
@@ -76,12 +76,12 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 		ids[option.choice_text] = forge_id
 	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
 	var/datum/heretic_hammer_forge/picked = choice ? GLOB.heretic_hammer_forges[ids[choice]] : null
-	if(!picked || tgui_alert(user, "Кузня «[picked.name]» выбирается один раз: сменить её можно только сбросом пути. Выбрать?", "Кузня Молота", list("Выбрать", "Подумать")) != "Выбрать")
+	if(!picked || tgui_alert(user, "Кузня «[picked.name]» выбирается один раз и до конца раунда. Выбрать?", "Кузня Молота", list("Выбрать", "Подумать")) != "Выбрать")
 		hammer_failure = "Кузня не выбрана: кнопка «Выбрать кузню» подождёт."
 		return FALSE
 	return choose_forge(user, picked.id)
 
-/// Кузня выбирается один раз и держится до сброса пути.
+/// Кузня выбирается один раз и держится до конца раунда.
 /datum/eldritch_knowledge/base_hammer/proc/choose_forge(mob/living/user, forge_id)
 	hammer_failure = forge_block_reason(user)
 	if(hammer_failure)
@@ -432,8 +432,8 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 
 /obj/effect/proc_holder/spell/self/heretic_hammer/forge
 	name = "Выбрать кузню"
-	desc = "Выберите одну из трёх кузен Молота; сменить кузню можно только сбросом пути. Горн: Сокрушение, Сотрясение и Раскол поджигают, огонь ранит вас вдвое слабее, у огня копится Накал. Клещи: за 3 Накала цепь тянет цель в 5 клетках к вам. Наковальня: пули и лучи ранят ещё на 20% слабее, а «Кованый заслон» гасит снаряды спереди."
-	summary = "Один раз и до сброса пути: Горн поджигает, Клещи подтягивают стрелка, Наковальня гасит пули."
+	desc = "Выберите одну из трёх кузен Молота, выбор до конца раунда. Горн: Сокрушение, Сотрясение и Раскол поджигают, огонь ранит вас вдвое слабее, у огня копится Накал. Клещи: за 3 Накала цепь тянет цель в 5 клетках к вам. Наковальня: пули и лучи ранят ещё на 20% слабее, а «Кованый заслон» гасит снаряды спереди."
+	summary = "Один раз и до конца раунда: Горн поджигает, Клещи подтягивают стрелка, Наковальня гасит пули."
 	charge_max = 1 SECONDS
 	usable_while_grabbed = TRUE
 	action_icon_state = "hammer_forge_choose"

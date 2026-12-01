@@ -87,7 +87,7 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 		return "Школа стрельбы открывается на четвёртой ступени пути, вместе с Мишенью."
 	var/datum/heretic_lead_school/chosen = school_datum()
 	if(chosen)
-		return "Школа «[chosen.name]» уже выбрана: сменить её можно только сбросом пути."
+		return "Школа «[chosen.name]» уже выбрана: выбор до конца раунда."
 	return null
 
 /datum/eldritch_knowledge/base_lead/proc/open_school_menu(mob/living/user)
@@ -102,12 +102,12 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 		ids[option.choice_text] = school_id
 	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
 	var/datum/heretic_lead_school/picked = choice ? GLOB.heretic_lead_schools[ids[choice]] : null
-	if(!picked || tgui_alert(user, "Школа «[picked.name]» выбирается один раз: сменить её можно только сбросом пути. Выбрать?", "Школа стрельбы", list("Выбрать", "Подумать")) != "Выбрать")
+	if(!picked || tgui_alert(user, "Школа «[picked.name]» выбирается один раз и до конца раунда. Выбрать?", "Школа стрельбы", list("Выбрать", "Подумать")) != "Выбрать")
 		lead_failure = "Школа не выбрана: кнопка «Школа стрельбы» подождёт."
 		return FALSE
 	return choose_school(user, picked.id)
 
-/// Школа выбирается один раз и держится до сброса пути.
+/// Школа выбирается один раз и держится до конца раунда.
 /datum/eldritch_knowledge/base_lead/proc/choose_school(mob/living/user, school_id)
 	lead_failure = school_block_reason(user)
 	if(lead_failure)
@@ -523,8 +523,8 @@ GLOBAL_LIST_INIT(heretic_lead_schools, list(
 
 /obj/effect/proc_holder/spell/self/heretic_lead/school
 	name = "Школа стрельбы"
-	desc = "Выберите одну из трёх Школ стрельбы. Выбор один: сменить Школу можно только сбросом пути. Приём Школы работает сразу, без Шестизарядника. Стрелок: вооружённые враги на виду, до 4, ускоряют шаг и выстрелы, залп трёх стрелков по вам начинает Мгновение, а попадания по 3 разным людям за 6 секунд дают ещё 2 Свинца. Охотник: прицельный выстрел за 0,6 секунды и в 12 клетках, Мишень на 10 секунд дольше и видна сквозь стены, Растяжки. Канонир: Свинцовый дождь сразу, радиусом 3 за единицу, веер на 2 пули длиннее, Пороховые закладки."
-	summary = "Один раз и до сброса пути: Стрелок - против толпы, Охотник - издали и ловушками, Канонир - дождём сразу."
+	desc = "Выберите одну из трёх Школ стрельбы. Выбор один и до конца раунда. Приём Школы работает сразу, без Шестизарядника. Стрелок: вооружённые враги на виду, до 4, ускоряют шаг и выстрелы, залп трёх стрелков по вам начинает Мгновение, а попадания по 3 разным людям за 6 секунд дают ещё 2 Свинца. Охотник: прицельный выстрел за 0,6 секунды и в 12 клетках, Мишень на 10 секунд дольше и видна сквозь стены, Растяжки. Канонир: Свинцовый дождь сразу, радиусом 3 за единицу, веер на 2 пули длиннее, Пороховые закладки."
+	summary = "Один раз и до конца раунда: Стрелок - против толпы, Охотник - издали и ловушками, Канонир - дождём сразу."
 	charge_max = 1 SECONDS
 	usable_while_grabbed = TRUE
 	action_icon_state = "lead_school"

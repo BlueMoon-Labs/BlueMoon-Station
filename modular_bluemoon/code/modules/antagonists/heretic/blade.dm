@@ -825,7 +825,7 @@
 		"Оружие, щит или дубинка отлетают на 2 клетки в сторону от вас; стена остановит их раньше.",
 		"Одну цель можно обезоружить раз в 6 секунд, приросший к руке предмет не выпадет.",
 		"Цель с пустой активной рукой после вашего ответного удара 3 секунды годится для Клинка у горла.",
-		"Здесь выбирается школа клинка - Гарда, Остриё или Ножны; сменить её можно только сбросом пути.",
+		"Здесь выбирается школа клинка - Гарда, Остриё или Ножны; выбор до конца раунда.",
 	)
 	role = HERETIC_ROLE_CONTROL
 	gain_text = "Я различаю в толпе лишь одно движение."
@@ -904,6 +904,8 @@
 	point_target = WEAKREF(shooter)
 	point_until = world.time + HERETIC_BLADE_POINT_MARK_DURATION
 	shooter.balloon_alert(user, "мишень острия!")
+	if(GET_CLIENT(shooter))
+		to_chat(shooter, span_warning("Пуля звенит о клинок, и клинок запомнил ваш выстрел."))
 	return TRUE
 
 /datum/eldritch_knowledge/base_blade/proc/point_marked(mob/living/user, mob/living/victim)

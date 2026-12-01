@@ -276,7 +276,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	. = ..()
 	wane_swap(user, target)
 
-/// Ущерб: взорванная метка меняет цель местами с ближайшей к ней копией в HERETIC_MOON_WANE_SWAP_RANGE клетках.
+/// Ущерб: взорванная метка меняет цель местами с ближайшей к ней копией на виду в HERETIC_MOON_WANE_SWAP_RANGE клетках.
 /datum/eldritch_knowledge/base_moon/proc/wane_swap(mob/living/user, mob/living/victim)
 	if(!phase_is(HERETIC_SUBPATH_MOON_WANE) || !isliving(victim) || victim.stat == DEAD || !isturf(victim.loc) || victim.buckled || victim.anchored || victim.has_buckled_mobs() || HAS_TRAIT(victim, TRAIT_NO_TELEPORT) || GLOB.heretic_ritual_reservations[victim])
 		return FALSE
@@ -284,6 +284,8 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/mob/living/simple_animal/hostile/illusion/heretic_moon/nearest
 	for(var/mob/living/simple_animal/hostile/illusion/heretic_moon/reflection as anything in reflections)
 		if(QDELETED(reflection) || reflection.stat == DEAD || !isturf(reflection.loc) || reflection.z != origin.z || reflection.loc == origin || get_dist(origin, reflection) > HERETIC_MOON_WANE_SWAP_RANGE)
+			continue
+		if(isgroundlessturf(reflection.loc) || !heretic_edge_line_clear(origin, reflection))
 			continue
 		if(!nearest || get_dist(origin, reflection) < get_dist(origin, nearest))
 			nearest = reflection
@@ -620,7 +622,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		var/new_moon = phase_is(HERETIC_SUBPATH_MOON_NEW)
 		if(QDELETED(post_double) || !isturf(post_double.loc))
 			return new_moon ? "Ни двойника на посту, ни копии, оставленной ждать, на этом уровне нет: поставьте двойника Хваткой в «Помощи» по полу или оставьте копию ждать зеркалом." : "Двойника на посту нет: поставьте его Хваткой в намерении «Помощь» по полу."
-		return "Двойник стоит на другом уровне: вернуться можно только к двойнику на этом же уровне."
+		return phase_is(HERETIC_SUBPATH_MOON_NEW) ? "Двойник стоит на другом уровне, а копии, оставленной ждать, на этом нет: вернуться можно к двойнику или ждущей копии на этом же уровне." : "Двойник стоит на другом уровне: вернуться можно только к двойнику на этом же уровне."
 	var/area/origin_area = get_area(user)
 	var/area/post_area = get_area(anchor)
 	if(HAS_TRAIT(user, TRAIT_NO_TELEPORT) || (origin_area.area_flags & NOTELEPORT) || (post_area.area_flags & NOTELEPORT))
@@ -1657,7 +1659,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		"Взрыв: 20 урона выносливости, размытое зрение, спутанность и замедление на 3 секунды.",
 		"После взрыва цель 6 секунд под лунным помутнением: её берёт Сомнамбула.",
 		"Двойники устремляются к цели клинка.",
-		"С Ущербом взрыв меняет цель местами с ближайшей к ней копией в 5 клетках.",
+		"С Ущербом взрыв меняет цель местами с ближайшей к ней копией на виду в 5 клетках, если путь между ними свободен.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Серебряный серп лёг на кожу и ждёт клинка, как прилив ждёт полной луны."
@@ -1713,7 +1715,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	details = list(
 		"Кнопка: 2 секунды стойте на месте - и вы меняетесь местами с двойником на посту.",
 		"Работает и в чужой хватке, но только на своём уровне; наручники и зоны без телепортации не пускают. Перезарядка 60 с.",
-		"Здесь выбирается фаза - Новолуние, Полнолуние или Ущерб; сменить её можно только сбросом пути.",
+		"Здесь выбирается фаза - Новолуние, Полнолуние или Ущерб; выбор до конца раунда.",
 	)
 	role = HERETIC_ROLE_ESCAPE
 	gain_text = "В сумерках у каждой тени есть дверь. Моя открывается туда, где ждёт двойник."

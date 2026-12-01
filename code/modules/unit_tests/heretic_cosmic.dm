@@ -1941,7 +1941,7 @@
 	TEST_ASSERT(abs(orbit.restraint.duration - world.time - 12 SECONDS) <= world.tick_lag, "Паралич Орбиты тоже 12 секунд.")
 	qdel(orbit)
 
-/// Комета: перенос между звёздами бьёт нитью всех на линии и готов через 10 секунд; без Кометы линия пуста; прибытие взрывает метки в 2 клетках.
+/// Комета: перенос между звёздами бьёт нитью всех на линии и готов через 10 секунд; без Кометы линия пуста; прибытие взрывает в 2 клетках только метки, висевшие до переноса.
 /datum/unit_test/heretic_cosmic_subpath_comet/Run()
 	var/turf/origin = run_loc_floor_bottom_left
 	var/datum/antagonist/heretic/heretic = allocate_cosmic_subpath(origin)
@@ -1974,6 +1974,7 @@
 	var/mob/living/carbon/human/marked = allocate(/mob/living/carbon/human, locate(origin.x + 5, origin.y + 2, origin.z))
 	marked.apply_status_effect(/datum/status_effect/eldritch/cosmic, cosmic)
 	var/datum/antagonist/heretic/ally = allocate_heretic(locate(origin.x + 2, origin.y, origin.z))
+	heretic.gain_knowledge(/datum/eldritch_knowledge/cosmic_mark)
 	step.cast(list(east_star), user)
 	TEST_ASSERT_EQUAL(get_turf(user), east_spot, "Комета перенесла к восточной звезде.")
 	TEST_ASSERT(abs(victim.getFireLoss() - 10) < DAMAGE_PRECISION, "Хвост кометы жжёт на 10: [victim.getFireLoss()].")
@@ -1981,6 +1982,7 @@
 	TEST_ASSERT(victim.IsKnockdown(), "Хвост кометы роняет.")
 	TEST_ASSERT_EQUAL(ally.owner.current.getFireLoss(), 0, "Союзника хвост не трогает.")
 	TEST_ASSERT(!marked.has_status_effect(/datum/status_effect/eldritch/cosmic), "Метка в 2 клетках от прибытия взорвалась.")
+	TEST_ASSERT(victim.has_status_effect(/datum/status_effect/eldritch/cosmic), "Метку, наложенную хвостом кометы, прибытие не взрывает.")
 	TEST_ASSERT_EQUAL(step.charge_max, HERETIC_COSMIC_COMET_STEP_COOLDOWN, "С Кометой перенос между звёздами готов через 10 секунд.")
 
 /// Маяк: 6 путеводных звёзд, дорога раз в 20 секунд ведёт и к звезде на другом этаже станции; ловушка звезды между уровнями не переносит.

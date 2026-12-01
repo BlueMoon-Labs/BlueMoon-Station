@@ -1188,7 +1188,7 @@
 	var/key_text = jointext(key.details, " ")
 	TEST_ASSERT(findtext(key_text, "перезарядка [HERETIC_LOCK_THRESHOLD_COOLDOWN / (1 SECONDS)] секунд") && findtext(key_text, "Секунда на месте"), "Ключница называет время и перезарядку перехода.")
 	var/datum/eldritch_knowledge/base_lock/base = allocate(/datum/eldritch_knowledge/base_lock)
-	TEST_ASSERT(findtext(jointext(base.details, " "), "до [HERETIC_LOCK_DOOR_LIMIT], новый вытесняет"), "База называет предел порогов.")
+	TEST_ASSERT(findtext(jointext(base.details, " "), "до [HERETIC_LOCK_DOOR_LIMIT] (с Отмычкой [HERETIC_LOCK_PICK_DOOR_LIMIT]), новый вытесняет"), "База называет предел порогов и с Отмычкой.")
 	var/obj/item/restraints/handcuffs/heretic_lock/cuffs = allocate(/obj/item/restraints/handcuffs/heretic_lock)
 	TEST_ASSERT(findtext(cuffs.desc, "[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд"), "Описание наручников называет их срок.")
 	TEST_ASSERT(findtext(path.strengths, "в наручниках [HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд") && findtext(path.strengths, "в [HERETIC_LOCK_KEEPER_RANGE] клетках"), "Сильные стороны называют срок наручников и дальность Ключника.")
@@ -1743,7 +1743,7 @@
 	TEST_ASSERT_EQUAL(guard_spot, target_spot, "Враг остался в клетке печати.")
 	TEST_ASSERT(knowledge.held_by_seals(guard), "Неоттолкнутого врага держит повёрнутая печать.")
 
-/// Засов: Метка запирает комнату на 10 секунд, свой запертый шлюз пропускает еретика насквозь и остаётся на болтах, экипаж - нет; Замок на руках раз в 30 секунд.
+/// Засов: Метка запирает комнату на 10 секунд, свой запертый шлюз пропускает еретика насквозь и остаётся на болтах, экипаж - нет, заваренный или закрытый пожарным - никого; Замок на руках раз в 30 секунд.
 /datum/unit_test/heretic_lock_subpath_bolt/Run()
 	var/turf/origin = run_loc_floor_bottom_left
 	var/datum/antagonist/heretic/heretic = allocate_lock_palm(origin)
@@ -1778,6 +1778,19 @@
 	TEST_ASSERT(knowledge.slam_room_door(door), "Шлюз комнаты опускает болты.")
 	TEST_ASSERT(abs(timeleft(knowledge.grasp_bolts[door]) - 10 SECONDS) <= world.tick_lag, "Болты комнаты держатся 10 секунд.")
 	TEST_ASSERT_EQUAL(knowledge.shackles_cooldown(), 30 SECONDS, "С Засовом Замок на руках раз в 30 секунд.")
+	user.forceMove(origin)
+	door.welded = TRUE
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Заваренный шлюз Засов не пропускает.")
+	door.welded = FALSE
+	var/obj/machinery/door/firedoor/closed/firedoor = allocate(/obj/machinery/door/firedoor/closed, get_turf(door))
+	TEST_ASSERT(firedoor.density, "Пожарный шлюз в проёме закрыт.")
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Закрытый пожарный шлюз в проёме Засов не пропускает.")
+	TEST_ASSERT_NULL(knowledge.bolt_pass_landing(user, door), "Бамп в сам шлюз при закрытом пожарном тоже не пропускает.")
+	qdel(firedoor)
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), beyond, "Без сварки и пожарного шлюза Засов снова пропускает.")
 
 /// Отмычка: ключ от Ладони раз в 10 секунд, консоль открыта 2 минуты, порогов 6, ключ ведёт к порогу на другом этаже станции, но не с уровня вне станции.
 /datum/unit_test/heretic_lock_subpath_pick/Run()
@@ -1841,6 +1854,10 @@
 	TEST_ASSERT(seal_spell.can_cast(user, FALSE, TRUE), "Со Створом печать ставится и в крепкой хватке.")
 	TEST_ASSERT(!seal_spell.can_target(get_step(origin, EAST), user, TRUE), "В хватке печать встаёт только под держащим.")
 	TEST_ASSERT(seal_spell.can_target(grabber, user, TRUE), "Держащий - годная цель печати.")
+	heretic.ascended = TRUE
+	TEST_ASSERT_NULL(knowledge.gate_grabber(user), "Вознёсшемуся хватка не мешает - Створ её не трогает.")
+	TEST_ASSERT(seal_spell.can_target(get_step(origin, EAST), user, TRUE), "Вознёсшийся в хватке ставит печать куда угодно: [seal_spell.heretic_failure_reason]")
+	heretic.ascended = FALSE
 	var/turf/grab_spot = get_turf(grabber)
 	knowledge.combat_resource = 2
 	seal_spell.cast(list(grabber), user)

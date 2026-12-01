@@ -2523,8 +2523,18 @@
 	TEST_ASSERT_EQUAL(lunge.charge_max, HERETIC_BLADE_LUNGE_COOLDOWN, "Без Остриё перезарядка Выпада прежняя.")
 	TEST_ASSERT(!lunge.intercept_check(user, attacker, TRUE), "Без мишени цель в 6 клетках выпаду недоступна.")
 	heretic.subpath = HERETIC_SUBPATH_BLADE_POINT
-	TEST_ASSERT_EQUAL(user.bullet_act(blade_test_shot(attacker, user), BODY_ZONE_CHEST), BULLET_ACT_FORCE_PIERCE, "Вторая пуля отбита.")
+	attacker.mock_client = new /datum/client_interface()
+	GLOB.unit_test_chat_capture = list()
+	var/point_result = user.bullet_act(blade_test_shot(attacker, user), BODY_ZONE_CHEST)
+	var/shooter_text = ""
+	for(var/list/entry as anything in GLOB.unit_test_chat_capture)
+		if(entry[1] == attacker)
+			shooter_text += entry[2]
+	GLOB.unit_test_chat_capture = null
+	attacker.mock_client = null
+	TEST_ASSERT_EQUAL(point_result, BULLET_ACT_FORCE_PIERCE, "Вторая пуля отбита.")
 	TEST_ASSERT_EQUAL(knowledge.point_target?.resolve(), attacker, "С Остриём отбитая пуля метит стрелка.")
+	TEST_ASSERT(findtext(shooter_text, "клинок запомнил ваш выстрел"), "Стрелок узнаёт, что клинок его запомнил: [shooter_text]")
 	QDEL_NULL(knowledge.active_parry)
 	knowledge.combat_resource = 0
 	TEST_ASSERT(lunge.can_cast(user, TRUE, TRUE), "К мишени Выпад готов без Темпа: [lunge.heretic_failure_reason].")

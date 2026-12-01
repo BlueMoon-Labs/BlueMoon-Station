@@ -185,7 +185,7 @@
 	. = ..()
 	heretic_lead_refresh_drum(user)
 	if(user && !QDELETED(choice_power))
-		to_chat(user, span_eldritch("Кнопка «Школа стрельбы» ждёт выбора: Стрелок, Охотник или Канонир. Выбор необратим до сброса пути."))
+		to_chat(user, span_eldritch("Кнопка «Школа стрельбы» ждёт выбора: Стрелок, Охотник или Канонир. Выбор до конца раунда."))
 
 /datum/eldritch_knowledge/lead_relic/on_gain(mob/user)
 	. = ..()

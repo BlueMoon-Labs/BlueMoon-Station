@@ -1458,7 +1458,7 @@
 	servant_body.mind.antag_datums = list(servant)
 	return servant_body
 
-/// Кузня: кнопка с шестой ступени, выбор раз и до сброса пути, приём кузни на клавише кнопки выбора и в новом теле, значок запаса называет кузню.
+/// Кузня: кнопка с шестой ступени, выбор раз и до конца раунда, приём кузни на клавише кнопки выбора и в новом теле, значок запаса называет кузню.
 /datum/unit_test/heretic_hammer_forge_choice/Run()
 	var/datum/antagonist/heretic/heretic = hammer_test_heretic()
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -1486,7 +1486,7 @@
 	TEST_ASSERT(bellows in spells, "Приём кузни среди способностей кодекса.")
 	TEST_ASSERT_EQUAL(heretic.ability_hotkey_types.Find(bellows.type), slot, "Приём кузни встаёт на клавишу кнопки выбора.")
 	TEST_ASSERT(findtextEx(hammer_k.combat_resource_state(), "Кузня: Горн"), "Значок запаса называет кузню.")
-	TEST_ASSERT(!hammer_k.choose_forge(user, HERETIC_HAMMER_FORGE_BULWARK) && findtext(hammer_k.hammer_failure, "сбросом пути"), "Кузня необратима до сброса пути.")
+	TEST_ASSERT(!hammer_k.choose_forge(user, HERETIC_HAMMER_FORGE_BULWARK) && findtext(hammer_k.hammer_failure, "до конца раунда"), "Кузня необратима до конца раунда.")
 	TEST_ASSERT(findtext(hammer_k.forge_cost_reason(user, HERETIC_HAMMER_FORGE_TONGS, 0, "Клещи"), "приём кузни"), "Приёмы чужой кузни недоступны.")
 	TEST_ASSERT_EQUAL(user.physiology.heat_mod, 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100, "Горн ослабляет огонь по телу.")
 	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, heretic_lead_test_spot(4, 4))

@@ -1906,7 +1906,7 @@
 	crew.put_in_hands(gun)
 	return crew
 
-/// Школа стрельбы: кнопка с четвёртой ступени, выбор раз и до сброса пути, приём Школы на кнопке и после смены тела, осмотр и описание значка называют Школу.
+/// Школа стрельбы: кнопка с четвёртой ступени, выбор раз и до конца раунда, приём Школы на кнопке и после смены тела, осмотр и описание значка называют Школу.
 /datum/unit_test/heretic_lead_school_choice/Run()
 	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_LEAD)
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -1926,7 +1926,7 @@
 	lead.combat_resource = HERETIC_LEAD_SCENT_SHOWN
 	var/datum/heretic_lead_school/gunslinger = GLOB.heretic_lead_schools[HERETIC_LEAD_SCHOOL_GUNSLINGER]
 	TEST_ASSERT(findtext(jointext(user.examine(witness), " "), gunslinger.scent_line), "Запах пороха с оттенком Школы виден вблизи.")
-	TEST_ASSERT(!lead.choose_school(user, HERETIC_LEAD_SCHOOL_CANNONEER) && findtext(lead.lead_failure, "сбросом пути"), "Школа необратима до сброса пути.")
+	TEST_ASSERT(!lead.choose_school(user, HERETIC_LEAD_SCHOOL_CANNONEER) && findtext(lead.lead_failure, "до конца раунда"), "Школа необратима до конца раунда.")
 	TEST_ASSERT(findtext(lead.tripwire_block_reason(user, get_step(user, NORTH)), "Охотника") && findtext(lead.charge_block_reason(user, get_step(user, NORTH)), "Канонира"), "Чужие приёмы Стрелку недоступны.")
 	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, heretic_lead_test_spot(4, 4))
 	heretic.owner.transfer_to(new_body)
