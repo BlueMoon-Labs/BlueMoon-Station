@@ -2572,6 +2572,7 @@
 	var/brute_before = victim.getBruteLoss()
 	blood.on_eldritch_blade(victim, user, TRUE, null)
 	TEST_ASSERT_EQUAL(victim.getBruteLoss(), brute_before, "Казнь раз в 20 секунд.")
+	TEST_ASSERT(!COOLDOWN_FINISHED(blood, execution_notice), "Отказ по перезарядке сообщает, когда казнь будет готова.")
 	TEST_ASSERT_EQUAL(seal.debt, 36, "Без казни удар просто копит долг.")
 
 /// Залог: удары и выстрелы должника по еретику на 30% слабее и уходят ему в долг, связь держится дальше пяти клеток и берёт пилота меха.
@@ -2612,3 +2613,45 @@
 	heretic.drop_subpath(user)
 	TEST_ASSERT(QDELETED(pilot_seal) || !pilot_seal.validate_link(), "Без Залога связь с пилотом рвётся.")
 	TEST_ASSERT(findtext(blood.victim_error(user, pilot), "контейнер"), "Без Залога пилот в мехе недоступен.")
+
+/// Залог держит связь с пилотом меха, но Кровопускание, жила и путы не выдёргивают севшего в мех должника: канал рвётся, мех остаётся с пилотом.
+/datum/unit_test/heretic_blood_bail_debtor_enters_mech/Run()
+	var/datum/antagonist/heretic/heretic = blood_subpath_heretic(HERETIC_SUBPATH_BLOOD_BAIL)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_drain)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/blood_lance)
+	var/turf/origin = run_loc_floor_bottom_left
+	user.forceMove(origin)
+	var/mob/living/carbon/human/debtor = blood_debtor(blood, locate(origin.x + 2, origin.y, origin.z), HERETIC_BLOOD_DRAIN_DEBT)
+	var/obj/vehicle/sealed/mecha/combat/gygax/mech = allocate(/obj/vehicle/sealed/mecha/combat/gygax, locate(origin.x + 3, origin.y, origin.z))
+	TEST_ASSERT(blood.drain(user, debtor), "Должник под Кровопусканием: [blood.ability_failure]")
+	var/datum/status_effect/heretic_blood_drain/drain = debtor.has_status_effect(/datum/status_effect/heretic_blood_drain)
+	drain.start_channel()
+	TEST_ASSERT(drain.channel_started, "Кровь пошла.")
+	debtor.forceMove(mech)
+	mech.add_occupant(debtor, VEHICLE_CONTROL_DRIVE)
+	user.forceMove(locate(origin.x - 1, origin.y, origin.z))
+	TEST_ASSERT_EQUAL(debtor.loc, mech, "Шаг еретика не выдёргивает пилота из меха.")
+	drain.tick()
+	TEST_ASSERT(QDELETED(drain), "Кровопускание рвётся, когда должник сел в мех.")
+	TEST_ASSERT_EQUAL(debtor.loc, mech, "Пилот остаётся в мехе.")
+	TEST_ASSERT(debtor in mech.occupants, "Мех числит пилота своим.")
+
+	var/mob/living/carbon/human/runner = blood_debtor(blood, locate(origin.x + 1, origin.y + 2, origin.z), HERETIC_BLOOD_TETHER_COST)
+	TEST_ASSERT(blood.lance(user, runner), "Жила бьёт второго должника: [blood.ability_failure]")
+	var/datum/status_effect/heretic_blood_reel/reel = runner.has_status_effect(/datum/status_effect/heretic_blood_reel)
+	TEST_ASSERT_NOTNULL(reel, "Жила тянет должника.")
+	var/datum/status_effect/heretic_blood_seal/seal = runner.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	seal.debt = HERETIC_BLOOD_TETHER_COST
+	TEST_ASSERT(blood.snare_debtor(user, runner, seal), "Путы оплетают должника: [blood.ability_failure]")
+	var/datum/status_effect/heretic_blood_tether/snare = runner.has_status_effect(/datum/status_effect/heretic_blood_tether)
+	var/obj/vehicle/sealed/mecha/combat/gygax/second_mech = allocate(/obj/vehicle/sealed/mecha/combat/gygax, locate(origin.x + 2, origin.y + 2, origin.z))
+	runner.forceMove(second_mech)
+	second_mech.add_occupant(runner, VEHICLE_CONTROL_DRIVE)
+	reel.tick()
+	TEST_ASSERT(QDELETED(reel), "Жила отпускает севшего в мех.")
+	TEST_ASSERT_EQUAL(runner.loc, second_mech, "Жила не вытягивает пилота из меха.")
+	snare.tick()
+	TEST_ASSERT(QDELETED(snare), "Путы спадают с севшего в мех.")
+	TEST_ASSERT(runner in second_mech.occupants, "Второй мех числит пилота своим.")

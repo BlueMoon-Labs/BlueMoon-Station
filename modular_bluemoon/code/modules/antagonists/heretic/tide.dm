@@ -1019,14 +1019,22 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			break
 		var/turf/destination = get_step(victim, direction)
 		if(!destination || !isopenturf(destination) || destination.is_blocked_turf(exclude_mobs = TRUE))
-			if(!collide)
-				break
-			victim.adjustBruteLoss(HERETIC_TIDE_COLLISION_DAMAGE)
-			victim.Knockdown(1.5 SECONDS)
-			new /obj/effect/temp_visual/heretic_tide/burst(get_turf(victim))
+			if(collide)
+				slam(victim)
 			break
 		if(!step(victim, direction))
 			break
+
+/datum/eldritch_knowledge/base_tide/proc/slam(mob/living/victim)
+	victim.adjustBruteLoss(HERETIC_TIDE_COLLISION_DAMAGE)
+	victim.Knockdown(1.5 SECONDS)
+	new /obj/effect/temp_visual/heretic_tide/burst(get_turf(victim))
+
+/// Прибой: прижатого волной к преграде откат бьёт о неё ещё раз.
+/datum/eldritch_knowledge/base_tide/proc/pinned_by_wave(mob/living/victim, turf/center)
+	var/direction = get_dir(center, victim)
+	var/turf/behind = direction && get_step(victim, direction)
+	return direction && (!behind || !isopenturf(behind) || behind.is_blocked_turf(exclude_mobs = TRUE))
 
 /datum/eldritch_knowledge/base_tide/proc/release(mob/living/user, ascended_wave = FALSE)
 	if(!can_use(user))
@@ -1070,7 +1078,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		addtimer(CALLBACK(src, PROC_REF(backwash), center, inward_tide, hit, tide_generation), HERETIC_TIDE_SURF_BACKWASH_DELAY)
 	return TRUE
 
-/// Прибой: волна откатывает задетых на клетку назад и бьёт о преграды.
+/// Прибой: откат бьёт прижатых волной о преграду, остальных тащит на клетку против волны; стоящих вплотную к еретику не трогает, чтобы притяжение доводило до Хватки.
 /datum/eldritch_knowledge/base_tide/proc/backwash(turf/center, inward, list/hit, generation)
 	if(QDELETED(src) || generation != tide_generation || !tide_body || !subpath_is(HERETIC_SUBPATH_TIDE_SURF))
 		return FALSE
@@ -1078,7 +1086,12 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		var/mob/living/victim = ref.resolve()
 		if(QDELETED(victim) || victim.stat == DEAD || !isturf(victim.loc) || victim.z != center.z || !heretic_can_affect(tide_body, victim, chargecost = 0))
 			continue
-		move_with_tide(victim, center, !inward)
+		if(victim.anchored || victim.buckled || (tide_body.z == victim.z && get_dist(tide_body, victim) <= 1))
+			continue
+		if(!inward && pinned_by_wave(victim, center))
+			slam(victim)
+		else
+			move_with_tide(victim, center, !inward)
 		new /obj/effect/temp_visual/heretic_tide/wave(get_turf(victim))
 		log_combat(tide_body, victim, "откатывает волной Прибоя")
 	playsound(center, release_sound(), HERETIC_TIDE_GURGLE_VOLUME, TRUE)
@@ -1593,7 +1606,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_tide/release
 	name = "Сброс давления"
-	desc = "За 2 давления волна в двух клетках: 18 ушибов, 24 урона выносливости, падение на 2,5 секунды, и враги притягиваются к вам вплотную. Колокол меняет притяжение на отталкивание на две клетки, тогда упор в стену добавляет 8 ушибов. С глубины Тысячи саженей Сброс бесплатный и бьёт на клетку дальше. С Прибоем через секунду волна откатывает задетых на клетку назад, и упор в стену снова даёт 8 ушибов и падение на 1,5 секунды."
+	desc = "За 2 давления волна в двух клетках: 18 ушибов, 24 урона выносливости, падение на 2,5 секунды, и враги притягиваются к вам вплотную. Колокол меняет притяжение на отталкивание на две клетки, тогда упор в стену добавляет 8 ушибов. С глубины Тысячи саженей Сброс бесплатный и бьёт на клетку дальше. С Прибоем через секунду волна откатывает: прижатого к стене бьёт о неё снова (8 ушибов и падение на 1,5 секунды), остальных тащит на клетку назад и так же бьёт о преграду на пути; стоящих вплотную к вам откат не трогает."
 	summary = "Волна в 2 клетках: 18 ушибов, 24 выносливости, падение на 2,5 секунды и притяжение к вам; 2 давления."
 	charge_max = 15 SECONDS
 
@@ -1680,7 +1693,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_tide/drown
 	name = "Захлебнуться"
-	desc = "За 2 давления вода секунду смыкается вокруг цели на мокром полу в 4 клетках. Не сошедшая с клетки цель 5 секунд захлёбывается: ни голоса, ни рации, за захлёб до 30 удушья. В вашей воде её тянет на дно, а если к концу ещё на мокром полу - теряет сознание на 10 секунд. Срывают полторы секунды на сухом, святая вода, нулевой жезл, защита от магии; растолкать - за 2 секунды. С Омутом захлёб в вашей воде длится 7 секунд, перезарядка 30 секунд; помощь по своему прорыву утягивает в изнанку цель охоты, что тонет у другого вашего прорыва."
+	desc = "За 2 давления вода секунду смыкается вокруг цели на мокром полу в 4 клетках. Не сошедшая с клетки цель 5 секунд захлёбывается: ни голоса, ни рации, за захлёб до 30 удушья (с Омутом в вашей воде - до 42). В вашей воде её тянет на дно, а если к концу ещё на мокром полу - теряет сознание на 10 секунд. Срывают полторы секунды на сухом, святая вода, нулевой жезл, защита от магии; растолкать - за 2 секунды. С Омутом захлёб в вашей воде длится 7 секунд, перезарядка 30 секунд; помощь по своему прорыву утягивает в изнанку цель охоты, что тонет у другого вашего прорыва."
 	summary = "Через секунду цель на мокром полу 5 секунд захлёбывается, в вашей воде лежит на дне; 2 давления."
 	range = HERETIC_TIDE_DROWN_RANGE
 	charge_max = HERETIC_TIDE_DROWN_COOLDOWN
@@ -1788,7 +1801,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	details = list(
 		"Цель в 4 клетках по открытой линии должна стоять в вашей воде или в водяной луже, хоть от Сброса; мокрой одежды мало.",
 		"Вода смыкается секунду: если цель сошла с клетки, захлёба нет, давление потрачено.",
-		"Цель немеет: ни голоса, ни рации; 6 удушья в секунду, за захлёб до 30, выше 50 не поднимает и не убивает.",
+		"Цель немеет: ни голоса, ни рации; 6 удушья в секунду, за захлёб до 30 (Омут - 42), выше 50 не поднимает и не убивает.",
 		"В вашей воде - прорыв, метка, Течение, море, изнанка - захлёб тянет на дно: цель лежит и еле ползёт.",
 		"Срывают 1,5 секунды на сухом, святая вода в крови или облитие, жезл, растолкать за 2 секунды, антимагия, ваша смерть.",
 		"Сердце уводит цель с первой секунды захлёба; потом она минуту к нему невосприимчива. Перезарядка 40 секунд, с Омутом 30.",

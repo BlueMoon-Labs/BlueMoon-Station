@@ -2264,6 +2264,25 @@
 	TEST_ASSERT(!echo.bell_strike(WEAKREF(runner), runner_place, echo.echo_generation), "Ушедшую на 3 клетки цель звон не достаёт.")
 	TEST_ASSERT_EQUAL(runner.getBruteLoss(), 0, "Ушедшая цель цела.")
 
+	qdel(stayer)
+	qdel(runner)
+	var/mob/living/carbon/human/prey = allocate_hunt_victim(heretic, locate(origin.x + 1, origin.y + 2, origin.z))
+	COOLDOWN_RESET(echo, resource_harvest)
+	var/tiers_before = length(heretic.deed.combat_tiers)
+	var/datum/status_effect/eldritch/echo/prey_mark = prey.apply_status_effect(/datum/status_effect/eldritch/echo, echo)
+	prey_mark.on_effect()
+	TEST_ASSERT_EQUAL(prey.getBruteLoss(), 0, "До звона цель охоты цела.")
+	var/resource_before = echo.recovery_floor()
+	echo.combat_resource = resource_before
+	var/deadline = world.time + HERETIC_ECHO_BELL_DELAY + 1
+	var/list/budget = new_wait_budget(HERETIC_ECHO_BELL_DELAY + 1 SECONDS, "звон Колокола")
+	while(timer_wheel_time() <= deadline)
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(prey.getBruteLoss(), HERETIC_ECHO_BELL_DAMAGE, "Звон по таймеру бьёт оставшуюся цель охоты.")
+	TEST_ASSERT_EQUAL(echo.combat_resource, resource_before + 2, "Звон Колокола даёт резонанс, и ещё единицу - продвинутое дело пути.")
+	TEST_ASSERT_EQUAL(length(heretic.deed.combat_tiers), tiers_before + 1, "Звон по цели охоты идёт в дело пути.")
+
 /// Колыбель: Колыбельная за 1 резонанс раз в 30 секунд; звенящей цели охоты у прослушки поёт через интерком без линии, постороннему нет; снятая прослушка будит.
 /datum/unit_test/heretic_echo_subpath_cradle/Run()
 	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_CRADLE)
@@ -2288,6 +2307,18 @@
 	echo.combat_resource = 2
 	TEST_ASSERT(!echo.lullaby(user, stranger), "Постороннему через интерком не поют.")
 	TEST_ASSERT(findtext(echo.echo_failure, "пяти клеток"), "Отказ называет дистанцию: [echo.echo_failure]")
+	TEST_ASSERT_NULL(echo.cradle_prey(user), "Вне станции интерком Колыбельную не поёт.")
+	allocate(/datum/heretic_test_station_level, origin.z)
+	var/turf/home = get_turf(user)
+	user.forceMove(locate(home.x, home.y, home.z == 1 ? 2 : 1))
+	TEST_ASSERT_NULL(echo.cradle_prey(user), "С другого уровня через интерком не поют.")
+	user.forceMove(home)
+	echo.combat_resource = 0
+	TEST_ASSERT_EQUAL(echo.cradle_prey(user), prey, "Цель охоты звенит у прослушки.")
+	TEST_ASSERT(!spell.Trigger(user), "Без резонанса кнопка не молчит, а уходит в обычное наведение.")
+	TEST_ASSERT(findtext(echo.lullaby_block_reason(user, prey), "нужно [HERETIC_ECHO_CRADLE_LULLABY_COST], есть 0"), "Отказ называет цену и запас: [echo.lullaby_block_reason(user, prey)]")
+	TEST_ASSERT_NULL(prey.has_status_effect(/datum/status_effect/heretic_echo_lullaby), "Без резонанса цель не засыпает.")
+	echo.combat_resource = 2
 	TEST_ASSERT_EQUAL(echo.cradle_prey(user), prey, "Кнопка найдёт цель охоты у прослушки.")
 	TEST_ASSERT(echo.lullaby(user, prey), "Цель охоты у прослушки засыпает без линии.")
 	TEST_ASSERT_EQUAL(echo.combat_resource, 1, "Колыбельная стоит 1 резонанс.")

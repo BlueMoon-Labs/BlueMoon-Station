@@ -456,7 +456,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	for(var/mob/living/other in range(HERETIC_GLASS_FACET_SPLIT_RANGE, prism))
 		if(. >= HERETIC_GLASS_FACET_SPLIT_TARGETS)
 			break
-		if(other == prism || other == user || (other in spared) || other.stat == DEAD || !isturf(other.loc) || !line_clear(prism, other, HERETIC_GLASS_FACET_SPLIT_RANGE) || !heretic_can_affect(user, other))
+		if(other == prism || other == user || (other in spared) || other.stat == DEAD || (other.mind && !other.client) || !isturf(other.loc) || !line_clear(prism, other, HERETIC_GLASS_FACET_SPLIT_RANGE) || !heretic_can_affect(user, other))
 			continue
 		spared += other
 		other.adjustBruteLoss(HERETIC_GLASS_FACET_SPLIT_DAMAGE)
@@ -464,9 +464,11 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 		log_combat(user, other, "поражает расщеплённым лучом живой призмы")
 		.++
 
-/// Зерцало: выстрел, отражённый своей преградой, даёт грань не чаще раза в 2 секунды.
-/datum/eldritch_knowledge/base_glass/proc/mirror_reflected()
-	if(!subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) || !COOLDOWN_FINISHED(src, mirror_facet))
+/// Зерцало: выстрел врага, отражённый своей преградой, даёт грань не чаще раза в 2 секунды; свои и холостые не в счёт.
+/datum/eldritch_knowledge/base_glass/proc/mirror_reflected(obj/item/projectile/projectile)
+	if(!subpath_is(HERETIC_SUBPATH_GLASS_MIRROR) || !COOLDOWN_FINISHED(src, mirror_facet) || projectile.nodamage || projectile.damage <= 0)
+		return FALSE
+	if(projectile.firer == glass_body || heretic_mansus_ally(glass_body, projectile.firer))
 		return FALSE
 	COOLDOWN_START(src, mirror_facet, HERETIC_GLASS_MIRROR_FACET_COOLDOWN)
 	gain_combat_resource()
@@ -1834,7 +1836,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	else
 		return ..()
 	heretic_glass_reflect(src, projectile, glass)
-	glass.mirror_reflected()
+	glass.mirror_reflected(projectile)
 	take_damage(max(HERETIC_GLASS_REFLECTION_WEAR, projectile.damage), BRUTE, sound_effect = FALSE)
 	return BULLET_ACT_FORCE_PIERCE
 
@@ -2555,7 +2557,7 @@ GLOBAL_LIST_INIT(heretic_glass_sounds, list(
 	details = list(
 		"Новая вместимость не заполняет запас: грани набираются как обычно.",
 		"Преграда, поставленная после Закалки, возвращает первую пулю, как лазер, и так же изнашивается.",
-		"Развилка: Витражист - больше стёкол и шаг из хватки, Огранщик - живая призма, Зерцало - три пули и грань за отражение.",
+		"Развилка: Витражист - стёкла и шаг из хватки, Огранщик - живая призма, Зерцало - три пули и грань за чужой выстрел.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Огонь не расплавил стекло. Он выжег из него право гнуться."

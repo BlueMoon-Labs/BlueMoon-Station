@@ -203,6 +203,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	/// REF(цель) -> list(начало окна, сколько лечения она уже дала): от одного врага лечение ограничено.
 	var/list/heal_ledger = list()
 	COOLDOWN_DECLARE(execution)
+	COOLDOWN_DECLARE(execution_notice)
 
 /datum/eldritch_knowledge/base_blood/on_body_gain(mob/living/user)
 	if(!user?.mind || blood_body == user)
@@ -530,7 +531,12 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 
 /// Палач: удар клыком по должнику с полным залогом казни взыскивает его сразу, без секунды предупреждения.
 /datum/eldritch_knowledge/base_blood/proc/execute(mob/living/user, datum/status_effect/heretic_blood_seal/seal)
-	if(!subpath_is(HERETIC_SUBPATH_BLOOD_EXECUTIONER) || QDELETED(seal) || seal.debt < HERETIC_BLOOD_EXECUTIONER_STRIKE_DEBT || !COOLDOWN_FINISHED(src, execution))
+	if(!subpath_is(HERETIC_SUBPATH_BLOOD_EXECUTIONER) || QDELETED(seal) || seal.debt < HERETIC_BLOOD_EXECUTIONER_STRIKE_DEBT)
+		return FALSE
+	if(!COOLDOWN_FINISHED(src, execution))
+		if(COOLDOWN_FINISHED(src, execution_notice))
+			COOLDOWN_START(src, execution_notice, HERETIC_BLOOD_EXECUTIONER_NOTICE_COOLDOWN)
+			to_chat(user, span_warning("Казнь ещё не готова: [DisplayTimeText(COOLDOWN_TIMELEFT(src, execution), 1)]. Пока удар клыком только копит долг."))
 		return FALSE
 	if(!seal.begin_collection(src, HERETIC_BLOOD_EXECUTIONER_STRIKE_DEBT, instant = TRUE))
 		return FALSE
@@ -553,19 +559,15 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	var/obj/effect/proc_holder/spell/self/heretic_blood/reckoning/spell_type = /obj/effect/proc_holder/spell/self/heretic_blood/reckoning
 	return subpath_is(HERETIC_SUBPATH_BLOOD_USURER) ? HERETIC_BLOOD_USURER_RECKONING_COOLDOWN : initial(spell_type.charge_max)
 
-/// Связь Залога с тем, кто бьёт или стреляет: сам должник или мех, в котором он сидит.
+/// Связь Залога с тем, кто бьёт оружием или стреляет.
 /datum/eldritch_knowledge/base_blood/proc/bail_seal(atom/attacker)
-	var/list/debtors = list(attacker)
-	var/obj/vehicle/sealed/mecha/mech = attacker
-	if(istype(mech))
-		debtors = mech.return_drivers()
-	for(var/mob/living/debtor in debtors)
-		var/datum/status_effect/heretic_blood_seal/seal = debtor.has_status_effect(/datum/status_effect/heretic_blood_seal)
-		if(seal?.blood_ref?.resolve() == src && seal.validate_link())
-			return seal
-	return null
+	var/mob/living/debtor = attacker
+	if(!isliving(debtor))
+		return null
+	var/datum/status_effect/heretic_blood_seal/seal = debtor.has_status_effect(/datum/status_effect/heretic_blood_seal)
+	return seal?.blood_ref?.resolve() == src && seal.validate_link() ? seal : null
 
-/// Залог: удары и выстрелы должника слабее, сбережённое наполовину уходит ему в долг.
+/// Залог: удары оружием и выстрелы должника слабее, сбережённое наполовину уходит ему в долг.
 /datum/eldritch_knowledge/base_blood/proc/on_body_block(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
 	if(!real_attack || !return_list || return_list[HERETIC_BLOCK_ABSORBED] || damage <= 0 || source.stat == DEAD)
@@ -626,7 +628,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 
 /// Жила дотягивает цель до соседней клетки, пока та свободна, в прямой линии и без защиты от магии.
 /datum/eldritch_knowledge/base_blood/proc/reel_holds(mob/living/user, mob/living/victim)
-	return can_use(user) && !QDELETED(victim) && victim.stat != DEAD && !victim.anchored && !victim.buckled && get_dist(user, victim) > 1 && valid_victim(user, victim) && heretic_can_affect(user, victim, chargecost = 0)
+	return can_use(user) && !QDELETED(victim) && victim.stat != DEAD && isturf(victim.loc) && !victim.anchored && !victim.buckled && get_dist(user, victim) > 1 && valid_victim(user, victim) && heretic_can_affect(user, victim, chargecost = 0)
 
 /// Натянутая жила: цель скользит к еретику по клетке за шаг, жила от неё укорачивается следом.
 /datum/status_effect/heretic_blood_reel
@@ -1118,7 +1120,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	seal.seal_overlay.icon_state = "blood_warning"
 	owner.update_icon()
 	heretic_vfx_thread(drainer, owner, heretic_path_ink(PATH_BLOOD, TRUE), HERETIC_BLOOD_DRAIN_TELEGRAPH)
-	owner.visible_message(span_danger("Кровяная нить между [drainer] и [owner] наливается багровым!"), span_userdanger("Кровяная нить к [drainer] краснеет и натягивается: через секунду из вас потечёт кровь! Уйдите за стену или дальше пяти клеток."))
+	owner.visible_message(span_danger("Кровяная нить между [drainer] и [owner] наливается багровым!"), span_userdanger("Кровяная нить к [drainer] краснеет и натягивается: через секунду из вас потечёт кровь! Уйдите за стену или дальше [blood.link_range_text()] клеток."))
 	return TRUE
 
 /datum/status_effect/heretic_blood_drain/proc/link_failure()
@@ -1128,6 +1130,8 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 		return "еретик утратил Кровопускание"
 	if(owner.stat == DEAD)
 		return "цель умерла"
+	if(!isturf(owner.loc))
+		return "цель укрылась в мехе или укрытии"
 	if(QDELETED(seal) || seal.blood_ref?.resolve() != blood || !seal.validate_link())
 		return "кровная связь разорвана"
 	return null
@@ -1221,7 +1225,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 
 /datum/status_effect/heretic_blood_drain/proc/pull_close()
 	SIGNAL_HANDLER
-	if(!channel_started || QDELETED(drainer) || QDELETED(src) || !heretic_can_affect(drainer, owner, chargecost = 0))
+	if(!channel_started || QDELETED(drainer) || QDELETED(src) || !isturf(owner.loc) || !heretic_can_affect(drainer, owner, chargecost = 0))
 		return
 	var/turf/anchor = get_turf(drainer)
 	for(var/step_index in 1 to HERETIC_BLOOD_DRAIN_LEASH)
@@ -1362,7 +1366,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	return TRUE
 
 /datum/status_effect/heretic_blood_tether/tick()
-	if(QDELETED(seal))
+	if(QDELETED(seal) || !isturf(owner.loc))
 		qdel(src)
 
 /datum/status_effect/heretic_blood_tether/proc/on_pre_move(atom/movable/source, atom/newloc)
@@ -1579,7 +1583,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 		new /obj/effect/temp_visual/heretic_blood/reckoning(get_turf(user), src)
 		heretic_vfx_pulse(user, heretic_path_ink(PATH_BLOOD, TRUE), 2, HERETIC_BLOOD_RECKONING_PULSE)
 	else
-		ability_failure = already_collecting ? "С доступных должников уже взыскивается долг. Дождитесь удара." : "Нет доступных должников: восстановите открытую линию до своей цели в пределах пяти клеток или создайте новую связь."
+		ability_failure = already_collecting ? "С доступных должников уже взыскивается долг. Дождитесь удара." : "Нет доступных должников: восстановите открытую линию до своей цели в пределах [link_range_text()] клеток или создайте новую связь."
 	return started
 
 /datum/eldritch_knowledge/base_blood/proc/coronation(mob/living/user, mob/living/victim)
@@ -1877,7 +1881,9 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	expires_at = world.time + HERETIC_BLOOD_LINK_LIFETIME
 	interest_at = world.time + HERETIC_BLOOD_USURER_INTEREST_TIME
 	seal_overlay = mutable_appearance('modular_bluemoon/icons/obj/heretic_blood_effects.dmi', idle_state, ABOVE_MOB_LAYER)
-	return ..()
+	. = ..()
+	if(linked_alert)
+		linked_alert.desc = replacetext(linked_alert.desc, "дальше пяти клеток", "дальше [blood.link_range_text()] клеток")
 
 /datum/status_effect/heretic_blood_seal/on_apply()
 	if(!..())
@@ -1901,7 +1907,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	return TRUE
 
 /datum/status_effect/heretic_blood_seal/proc/warn_owner(datum/eldritch_knowledge/base_blood/blood)
-	to_chat(owner, span_userdanger("От вас к [blood.blood_body] тянется кровяная жила. Его удары увеличивают долг, а взыскание лечит его! Скройтесь за преградой или отойдите дальше пяти клеток на две секунды. Если взыскание уже началось, потеря контакта сразу его сорвёт."))
+	to_chat(owner, span_userdanger("От вас к [blood.blood_body] тянется кровяная жила. Его удары увеличивают долг, а взыскание лечит его! Скройтесь за преградой или отойдите дальше [blood.link_range_text()] клеток на две секунды. Если взыскание уже началось, потеря контакта сразу его сорвёт."))
 
 /datum/status_effect/heretic_blood_seal/proc/update_seal_overlay(atom/source, list/overlays)
 	SIGNAL_HANDLER
@@ -2157,7 +2163,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 		owner.apply_status_effect(/datum/status_effect/eldritch/blood, blood_ref?.resolve())
 
 /datum/status_effect/heretic_blood_seal/mark/warn_owner(datum/eldritch_knowledge/base_blood/blood)
-	to_chat(owner, span_userdanger("На вас Метка Крови: [blood.blood_body] держит вас второй кровной жилой. Через [DisplayTimeText(HERETIC_BLOOD_LINK_LIFETIME)] метка погаснет сама; раньше её рвут преграда и отход дальше пяти клеток на две секунды."))
+	to_chat(owner, span_userdanger("На вас Метка Крови: [blood.blood_body] держит вас второй кровной жилой. Через [DisplayTimeText(HERETIC_BLOOD_LINK_LIFETIME)] метка погаснет сама; раньше её рвут преграда и отход дальше [blood.link_range_text()] клеток на две секунды."))
 
 /datum/status_effect/heretic_blood_seal/mark/on_remove()
 	var/datum/eldritch_knowledge/base_blood/blood = blood_ref?.resolve()
@@ -2183,7 +2189,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	detonation_visual = /obj/effect/temp_visual/heretic_blood/reckoning
 	alert_type = null
 	tick_interval = -1
-	examine_text = span_warning("На коже горит Метка Крови: это вторая кровная связь еретика. Она гаснет через 15 секунд, раньше - за преградой или дальше пяти клеток от него.")
+	examine_text = span_warning("На коже горит Метка Крови: это вторая кровная связь еретика. Она гаснет через 15 секунд, раньше - за преградой или вдали от него.")
 	var/datum/weakref/blood_ref
 
 /// Метку держит связь Метки: она и снимает её, поэтому своего срока у метки нет.
@@ -2621,6 +2627,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 		"Улучшения: 25 долга, затем третья связь.",
 		"Вознесение даёт три связи по 30. Метка Крови остаётся сверх них. Улучшения не создают долг.",
 		"Здесь выбирается договор: Ростовщик, Палач или Залог - кнопка «Выбрать договор».",
+		"Казнь Палача - удар клыком с 20 долга - взыскивает сразу, не чаще раза в 20 секунд.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "На обороте листа нашлось место для ещё одной подписи."

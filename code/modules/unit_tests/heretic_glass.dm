@@ -2568,6 +2568,7 @@
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(start.x + 2, start.y, start.z))
 	var/mob/living/carbon/human/neighbour = allocate(/mob/living/carbon/human, locate(start.x + 2, start.y + 2, start.z))
 	var/mob/living/carbon/human/sheltered = allocate(/mob/living/carbon/human, locate(start.x + 4, start.y, start.z))
+	var/mob/living/carbon/human/sleeper = blood_minded_victim(locate(start.x + 1, start.y + 2, start.z))
 	var/obj/blocker = allocate(/obj, locate(start.x + 3, start.y, start.z))
 	blocker.density = TRUE
 
@@ -2595,12 +2596,19 @@
 	TEST_ASSERT(victim.getBruteLoss() > victim_before, "Луч бьёт саму живую призму.")
 	TEST_ASSERT_EQUAL(neighbour.getBruteLoss(), HERETIC_GLASS_FACET_SPLIT_DAMAGE, "Расщеплённый луч бьёт врага рядом на [HERETIC_GLASS_FACET_SPLIT_DAMAGE].")
 	TEST_ASSERT_EQUAL(sheltered.getBruteLoss(), 0, "Врага за преградой расщеплённый луч не достаёт.")
+	TEST_ASSERT_EQUAL(sleeper.getBruteLoss(), 0, "Спящего без игрока расщеплённый луч не трогает.")
 	TEST_ASSERT_EQUAL(user.getBruteLoss(), 0, "Себя расщеплённый луч не бьёт.")
 	glass.living_prisms[WEAKREF(victim)] = world.time - 1
 	TEST_ASSERT(!glass.is_living_prism(victim), "Через [HERETIC_GLASS_FACET_LIVING_TIME / (1 SECONDS)] секунд живая призма гаснет.")
 	TEST_ASSERT_EQUAL(length(glass.living_prisms), 0, "Погасшая призма не копится в списке.")
 
-/// Зерцало: 3 преграды по 16 секунд, каждая возвращает 3 пули, отражение даёт грань не чаще раза в 2 секунды; без варианта закалённая преграда возвращает одну пулю и граней не даёт.
+/datum/unit_test/proc/mirror_test_shot(obj/structure/heretic_glass_barrier/barrier, mob/living/shooter, shot_type = /obj/item/projectile/bullet)
+	var/obj/item/projectile/shot = allocate(shot_type, get_turf(barrier))
+	shot.damage = 1
+	shot.firer = shooter
+	return shot
+
+/// Зерцало: 3 преграды по 16 секунд, каждая возвращает 3 пули, отражение выстрела врага даёт грань не чаще раза в 2 секунды, свой, союзный и холостой выстрел - нет; без варианта закалённая преграда возвращает одну пулю и граней не даёт.
 /datum/unit_test/heretic_glass_subpath_mirror/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	heretic.selected_path = PATH_GLASS
@@ -2613,8 +2621,8 @@
 	var/obj/structure/heretic_glass_barrier/plain = glass.create_barrier(user, get_step(user, EAST))
 	TEST_ASSERT_EQUAL(plain.bullet_reflections_left, 1, "Без Зерцала закалённая преграда возвращает одну пулю.")
 	glass.combat_resource = 0
-	var/obj/item/projectile/bullet/shot = allocate(/obj/item/projectile/bullet, get_turf(plain))
-	shot.damage = 0
+	var/mob/living/carbon/human/shooter = allocate(/mob/living/carbon/human, locate(user.x + 4, user.y, user.z))
+	var/obj/item/projectile/bullet/shot = mirror_test_shot(plain, shooter)
 	TEST_ASSERT_EQUAL(plain.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Первая пуля отражается.")
 	TEST_ASSERT_EQUAL(glass.combat_resource, 0, "Без Зерцала отражение граней не даёт.")
 	qdel(plain)
@@ -2624,7 +2632,8 @@
 	var/turf/origin = get_turf(user)
 	var/obj/structure/heretic_glass_barrier/first = glass.create_barrier(user, locate(origin.x + 3, origin.y, origin.z))
 	TEST_ASSERT_NOTNULL(first, "Первая преграда.")
-	TEST_ASSERT_NOTNULL(glass.create_barrier(user, locate(origin.x + 3, origin.y + 2, origin.z)), "Вторая преграда.")
+	var/obj/structure/heretic_glass_barrier/second = glass.create_barrier(user, locate(origin.x + 3, origin.y + 2, origin.z))
+	TEST_ASSERT_NOTNULL(second, "Вторая преграда.")
 	TEST_ASSERT_NOTNULL(glass.create_barrier(user, locate(origin.x, origin.y + 3, origin.z)), "Третья преграда.")
 	TEST_ASSERT_EQUAL(length(glass.barriers), HERETIC_GLASS_MIRROR_BARRIER_LIMIT, "У Зерцала до [HERETIC_GLASS_MIRROR_BARRIER_LIMIT] преград.")
 	glass.combat_resource = 4
@@ -2634,18 +2643,27 @@
 	TEST_ASSERT(abs(first.expires_at - world.time - HERETIC_GLASS_MIRROR_BARRIER_LIFETIME) < 2, "Преграда Зерцала стоит [HERETIC_GLASS_MIRROR_BARRIER_LIFETIME / (1 SECONDS)] секунд.")
 	TEST_ASSERT_EQUAL(first.bullet_reflections_left, HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS, "Преграда Зерцала возвращает [HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS] пули.")
 	glass.combat_resource = 0
+	var/datum/antagonist/heretic/ally_heretic = allocate_heretic(locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/carbon/human/ally = ally_heretic.owner.current
+	var/obj/item/projectile/energy/own_beam = mirror_test_shot(second, user, /obj/item/projectile/energy)
+	TEST_ASSERT_EQUAL(second.bullet_act(own_beam), BULLET_ACT_FORCE_PIERCE, "Свой лазер преграда отражает.")
+	TEST_ASSERT_EQUAL(second.bullet_act(mirror_test_shot(second, ally, /obj/item/projectile/energy)), BULLET_ACT_FORCE_PIERCE, "Лазер союзника преграда отражает.")
+	TEST_ASSERT_EQUAL(glass.combat_resource, 0, "Свои и союзные выстрелы по преграде граней не дают.")
+	second.reflections_left = 1
+	var/obj/item/projectile/energy/blank = mirror_test_shot(second, shooter, /obj/item/projectile/energy)
+	blank.nodamage = TRUE
+	second.bullet_act(blank)
+	TEST_ASSERT_EQUAL(glass.combat_resource, 0, "Холостой выстрел грани не даёт.")
 	for(var/index in 1 to HERETIC_GLASS_MIRROR_BULLET_REFLECTIONS)
-		shot = allocate(/obj/item/projectile/bullet, get_turf(first))
-		shot.damage = 0
+		shot = mirror_test_shot(first, shooter)
 		TEST_ASSERT_EQUAL(first.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Пуля [index] отражается.")
 		if(index == 1)
 			TEST_ASSERT_EQUAL(glass.combat_resource, 1, "Отражённая пуля даёт грань.")
 		else
 			TEST_ASSERT_EQUAL(glass.combat_resource, 1, "Следующее отражение в течение 2 секунд грани не даёт.")
-	shot = allocate(/obj/item/projectile/bullet, get_turf(first))
-	shot.damage = 0
+	shot = mirror_test_shot(first, shooter)
 	TEST_ASSERT_NOTEQUAL(first.bullet_act(shot), BULLET_ACT_FORCE_PIERCE, "Четвёртая пуля проходит обычным попаданием.")
 	COOLDOWN_RESET(glass, mirror_facet)
-	var/obj/item/projectile/energy/beam = allocate(/obj/item/projectile/energy, get_turf(first))
+	var/obj/item/projectile/energy/beam = mirror_test_shot(first, shooter, /obj/item/projectile/energy)
 	TEST_ASSERT_EQUAL(first.bullet_act(beam), BULLET_ACT_FORCE_PIERCE, "Лазер тоже отражается.")
 	TEST_ASSERT_EQUAL(glass.combat_resource, 2, "Отражённый лазер после перерыва даёт грань.")

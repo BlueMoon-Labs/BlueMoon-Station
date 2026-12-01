@@ -2124,7 +2124,7 @@
 	TEST_ASSERT(!(near_sink in tide.breaches), "Шестой прорыв вытесняет старейший.")
 	TEST_ASSERT(far_sink in tide.breaches, "Второй прорыв на месте.")
 
-/// Прибой: через секунду после Сброса задетые откатываются на клетку назад и бьются о преграду; после сброса воды отката нет; колокол - 3 секунды, воронка - 16.
+/// Прибой: притянутых вплотную откат не трогает, отставших тащит назад о преграду, прижатых отталкиванием бьёт о стену ещё раз; после сброса воды отката нет; колокол - 3 секунды, воронка - 16.
 /datum/unit_test/heretic_tide_subpath_surf/Run()
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTH)
 	var/datum/antagonist/heretic/heretic = allocate_heretic(center)
@@ -2147,37 +2147,57 @@
 	victim.SetKnockdown(0)
 	tide.combat_resource = 4
 	TEST_ASSERT(tide.release(user), "Сброс с Прибоем.")
-	TEST_ASSERT_EQUAL(get_turf(victim), near, "Первая волна притягивает цель.")
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Первая волна притягивает цель вплотную.")
+	var/brute_before = victim.getBruteLoss()
 	await_tide_backwash()
-	TEST_ASSERT(victim.z == far.z && victim.x >= far.x && victim.y == far.y, "Через секунду волна откатывает цель назад, от еретика: [victim.x],[victim.y], ждали [far.x],[far.y] или дальше по невесомости.")
+	TEST_ASSERT_EQUAL(get_turf(victim), near, "Откат не отрывает притянутую цель от еретика: Сброс доводит до Хватки.")
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), brute_before, "Притянутую вплотную откат не бьёт.")
 
 	victim.forceMove(far)
 	victim.SetKnockdown(0)
 	tide.combat_resource = 4
 	TEST_ASSERT(tide.release(user), "Второй Сброс с Прибоем.")
+	user.forceMove(locate(center.x, center.y + 2, center.z))
 	var/obj/blocker = allocate(/obj, far)
 	blocker.density = TRUE
 	victim.SetKnockdown(0)
-	var/brute_before = victim.getBruteLoss()
+	brute_before = victim.getBruteLoss()
 	await_tide_backwash()
 	TEST_ASSERT_EQUAL(get_turf(victim), near, "Преграда держит откат.")
 	TEST_ASSERT(abs(victim.getBruteLoss() - brute_before - 8) < 0.001, "Откат о преграду - 8 ушибов: [victim.getBruteLoss() - brute_before].")
 	TEST_ASSERT(victim.IsKnockdown(), "Откат о преграду сбивает с ног.")
 	qdel(blocker)
-
-	victim.forceMove(far)
-	tide.combat_resource = 4
-	TEST_ASSERT(tide.release(user), "Третий Сброс с Прибоем.")
-	tide.clear_tide()
-	await_tide_backwash()
-	TEST_ASSERT_EQUAL(get_turf(victim), near, "После сброса воды пути отката нет.")
+	user.forceMove(center)
 
 	var/datum/eldritch_knowledge/tide_bell/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/tide_bell)
 	TEST_ASSERT(recipe.on_finished_recipe(user, list(), get_turf(user)), "Обряд создаёт колокол.")
 	var/obj/item/heretic_path_relic/tide_bell/bell = recipe.new_path_relic_ref.resolve()
 	allocated += bell
 	user.put_in_hands(bell)
-	TEST_ASSERT(bell.ring(user), "Колокол звонит.")
+	TEST_ASSERT(bell.ring(user), "Колокол переключает Сброс на отталкивание.")
+	TEST_ASSERT(!tide.inward_tide, "Сброс отталкивает.")
 	TEST_ASSERT(abs(bell.relic_cooldown - world.time - HERETIC_TIDE_SURF_BELL_COOLDOWN) < 1, "С Прибоем колокол готов через [HERETIC_TIDE_SURF_BELL_COOLDOWN / (1 SECONDS)] секунды.")
+	var/obj/wall = allocate(/obj, locate(center.x + 3, center.y, center.z))
+	wall.density = TRUE
+	victim.forceMove(near)
+	victim.SetKnockdown(0)
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Отталкивающий Сброс с Прибоем.")
+	TEST_ASSERT_EQUAL(get_turf(victim), far, "Волна прижимает цель к преграде.")
+	victim.SetKnockdown(0)
+	brute_before = victim.getBruteLoss()
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(get_turf(victim), far, "Откат не оттаскивает прижатую цель от стены.")
+	TEST_ASSERT(abs(victim.getBruteLoss() - brute_before - 8) < 0.001, "Откат бьёт прижатую цель о стену ещё раз: [victim.getBruteLoss() - brute_before].")
+	TEST_ASSERT(victim.IsKnockdown(), "Удар отката о стену сбивает с ног.")
+
+	victim.forceMove(near)
+	tide.combat_resource = 4
+	TEST_ASSERT(tide.release(user), "Третий Сброс с Прибоем.")
+	tide.clear_tide()
+	brute_before = victim.getBruteLoss()
+	await_tide_backwash()
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), brute_before, "После сброса воды отката нет.")
+
 	var/obj/structure/heretic_tide_well/well = allocate(/obj/structure/heretic_tide_well, locate(center.x + 3, center.y + 3, center.z), tide)
 	TEST_ASSERT(abs(well.expires_at - world.time - HERETIC_TIDE_SURF_WELL_LIFETIME) < 1, "С Прибоем воронка держится [HERETIC_TIDE_SURF_WELL_LIFETIME / (1 SECONDS)] секунд.")
