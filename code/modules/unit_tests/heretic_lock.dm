@@ -1678,7 +1678,8 @@
 	var/turf/origin = run_loc_floor_bottom_left
 	var/datum/antagonist/heretic/heretic = allocate_lock_palm(locate(origin.x + 1, origin.y + 1, origin.z))
 	var/mob/living/carbon/human/user = heretic.owner.current
-	var/obj/vehicle/sealed/mecha/working/ripley/mech = allocate(/obj/vehicle/sealed/mecha/working/ripley, locate(origin.x + 2, origin.y + 1, origin.z))
+	// Пилота выбрасывает на случайную соседнюю клетку меха: мех по диагонали, чтобы пилот не врезался в еретика или жертву.
+	var/obj/vehicle/sealed/mecha/working/ripley/mech = allocate(/obj/vehicle/sealed/mecha/working/ripley, locate(origin.x + 2, origin.y + 2, origin.z))
 	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human, get_turf(mech))
 	pilot.forceMove(mech)
 	mech.add_occupant(pilot)
@@ -1688,7 +1689,7 @@
 	user.next_action = 0
 	fist.melee_attack_chain(user, mech)
 	TEST_ASSERT(!(pilot in mech.occupants) && isturf(pilot.loc), "Щелчок Хваткой по меху выбрасывает пилота.")
-	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y + 2, origin.z))
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y, origin.z))
 	victim.mock_client = new /datum/client_interface()
 	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
 	TEST_ASSERT(victim.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK), "Рюкзак надет.")
@@ -1701,7 +1702,7 @@
 	user.a_intent = INTENT_DISARM
 	user.next_action = 0
 	fist.melee_attack_chain(user, victim)
-	TEST_ASSERT(user.is_holding(loot), "Щелчок Хваткой в «Обезоружить» вынимает вещь из рюкзака.")
+	TEST_ASSERT(user.is_holding(loot), "Щелчок Хваткой в «Обезоружить» вынимает вещь из рюкзака, а она в [loot.loc].")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_lock_click) in get_turf(victim), "Над обокраденным щёлкает замок-улика.")
 
 /datum/unit_test/heretic_lock_hinge_swing/proc/swing_by_hand(mob/living/user, obj/structure/heretic_lock_seal/seal)

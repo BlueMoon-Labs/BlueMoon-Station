@@ -731,7 +731,7 @@
 	var/datum/status_effect/heretic_flesh_latch/latch = await_flesh_latch(victim)
 	TEST_ASSERT_NOTNULL(latch, "Слуга в 5 клетках вцепляется в цель Ловчего.")
 	TEST_ASSERT_EQUAL(latch?.servant, ghoul, "Держит именно гуль.")
-	var/remaining = latch.duration - world.time
+	var/remaining = round(latch.duration - world.time, 0.1)
 	TEST_ASSERT(remaining > HERETIC_FLESH_HUNTER_LATCH_DURATION - 1 SECONDS && remaining <= HERETIC_FLESH_HUNTER_LATCH_DURATION, "Хватка Ловчего держит 14 секунд: осталось [remaining] дс.")
 	user.forceMove(locate(spot.x, spot.y + 4, spot.z))
 	var/distance_before = get_dist(user, victim)

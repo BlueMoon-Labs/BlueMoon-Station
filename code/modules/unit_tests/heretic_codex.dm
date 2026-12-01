@@ -486,8 +486,11 @@
 	var/drown = heretic_codex_text(/datum/eldritch_knowledge/spell/tide_drown)
 	TEST_ASSERT(findtext(drown, "[heretic_codex_seconds(HERETIC_TIDE_DROWN_DURATION)] секунд захлёбывается") && findtext(drown, "сознание на [heretic_codex_seconds(HERETIC_TIDE_DROWN_SLEEP)] секунд"), "Захлёб называет срок и беспамятство.")
 	var/drown_oxy = HERETIC_TIDE_DROWN_OXY_PER_TICK * HERETIC_TIDE_DROWN_DURATION / (1 SECONDS)
-	TEST_ASSERT(findtext(drown, "[HERETIC_TIDE_DROWN_OXY_PER_TICK] удушья в секунду, за захлёб до [drown_oxy], выше [HERETIC_TIDE_DROWN_OXY_CAP] не поднимает"), "Захлёб называет настоящий предел удушья: до [drown_oxy].")
-	TEST_ASSERT(findtext(heretic_codex_spell_text(/obj/effect/proc_holder/spell/pointed/heretic_tide/drown), "за захлёб до [drown_oxy]"), "Способность захлёба называет тот же предел.")
+	var/maelstrom_oxy = min(HERETIC_TIDE_DROWN_OXY_PER_TICK * HERETIC_TIDE_MAELSTROM_DROWN_DURATION / (1 SECONDS), HERETIC_TIDE_DROWN_OXY_CAP)
+	TEST_ASSERT(findtext(drown, "[HERETIC_TIDE_DROWN_OXY_PER_TICK] удушья в секунду, за захлёб до [drown_oxy] (Омут - [maelstrom_oxy]), выше [HERETIC_TIDE_DROWN_OXY_CAP] не поднимает"), "Захлёб называет настоящий предел удушья: до [drown_oxy], с Омутом до [maelstrom_oxy].")
+	TEST_ASSERT(findtext(heretic_codex_spell_text(/obj/effect/proc_holder/spell/pointed/heretic_tide/drown), "за захлёб до [drown_oxy] удушья (с Омутом в вашей воде - до [maelstrom_oxy])"), "Способность захлёба называет те же пределы.")
+	var/datum/heretic_subpath/maelstrom = /datum/heretic_subpath/tide/maelstrom
+	TEST_ASSERT(findtext(initial(maelstrom.chosen_text), "[HERETIC_TIDE_MAELSTROM_DROWN_DURATION / (1 SECONDS)] секунд, до [maelstrom_oxy] удушья") && findtext(initial(maelstrom.codex_text), "[HERETIC_TIDE_MAELSTROM_DROWN_DURATION / (1 SECONDS)] секунд, до [maelstrom_oxy] удушья"), "Омут называет свой срок и предел удушья.")
 	var/lullaby = heretic_codex_text(/datum/eldritch_knowledge/spell/echo_lullaby)
 	TEST_ASSERT(findtext(lullaby, "шаг на [HERETIC_ECHO_LULLABY_SLOWDOWN * 100]% медленнее"), "Колыбельная называет замедление напева.")
 	var/ether = heretic_codex_text(/datum/eldritch_knowledge/spell/echo_ether)

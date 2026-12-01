@@ -742,7 +742,7 @@
 	var/obj/effect/heretic_combat_zone/void/zone = void.combat_zone
 	TEST_ASSERT(istype(zone, /obj/effect/heretic_combat_zone/void/blizzard), "Буран ставит своё поле.")
 	TEST_ASSERT_EQUAL(zone?.radius, HERETIC_VOID_BLIZZARD_RADIUS, "Поле Бурана 7x7.")
-	TEST_ASSERT(zone && zone.expires_at - world.time <= HERETIC_VOID_BLIZZARD_DURATION, "Поле Бурана держится 12 секунд.")
+	TEST_ASSERT(zone && round(zone.expires_at - world.time, 0.1) <= HERETIC_VOID_BLIZZARD_DURATION, "Поле Бурана держится 12 секунд.")
 	QDEL_NULL(void.combat_zone)
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y + 2, home.z))
 	void.on_mark_detonated(user, victim)
@@ -782,7 +782,8 @@
 	void.on_mark_detonated(user, victim)
 	var/datum/status_effect/heretic_void_hush/hush = victim.has_status_effect(/datum/status_effect/heretic_void_hush)
 	TEST_ASSERT_NOTNULL(hush, "Взрыв метки накрывает цель белой тишиной.")
-	TEST_ASSERT(hush && hush.duration - world.time <= HERETIC_VOID_HUSH_RADIO_SILENCE && hush.duration - world.time > HERETIC_VOID_HUSH_RADIO_SILENCE - 1 SECONDS, "Тишина держится 15 секунд.")
+	var/hush_left = hush ? round(hush.duration - world.time, 0.1) : 0
+	TEST_ASSERT(hush_left <= HERETIC_VOID_HUSH_RADIO_SILENCE && hush_left > HERETIC_VOID_HUSH_RADIO_SILENCE - 1 SECONDS, "Тишина держится 15 секунд: [hush_left] дс.")
 	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_USING_RADIO, headset) & COMPONENT_CANNOT_USE_RADIO, "Под тишиной рация молчит.")
 	victim.remove_status_effect(/datum/status_effect/heretic_void_hush)
 	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_USING_RADIO, headset) & COMPONENT_CANNOT_USE_RADIO), "Тишина спала - рация снова работает.")
