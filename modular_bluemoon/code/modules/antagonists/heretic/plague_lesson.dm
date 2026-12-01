@@ -53,7 +53,7 @@
 		if(PLAGUE_LESSON_MEDIC)
 			return "Рядом встал учебный медик со шприцем. Посмотрите, как экипаж срывает бред: укол спейсацилина или лекарства от мора, нулевой жезл или встряска за [HERETIC_CAPTURE_SHAKE_TIME / (1 SECONDS)] секунды."
 		if(PLAGUE_LESSON_PIPES)
-			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» и укажите вторую: рой мух уходит в трубы и вылетает из решётки до [HERETIC_PLAGUE_PIPES_RANGE] клеток. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку. Без решётки рядом рой за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы рвётся лишь на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки по прямой."
+			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» и укажите вторую: рой мух уходит в трубы и вылетает из решётки в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку. Без решётки рядом рой за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы рвётся лишь на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки по прямой."
 		if(PLAGUE_LESSON_STERILIZE)
 			return "Учебный медик брызнет на вас космоочистителем. Посмотрите, что чистящая химия делает с Миазмами."
 		if(PLAGUE_LESSON_CONTAMINATE)
@@ -163,16 +163,18 @@
 		return
 	var/turf/entry = free_spot_near(student)
 	var/turf/exit
-	for(var/distance in list(5, 4, 3))
+	for(var/distance in list(HERETIC_PLAGUE_PIPES_MIN_RANGE + 2, HERETIC_PLAGUE_PIPES_MIN_RANGE + 1, HERETIC_PLAGUE_PIPES_MIN_RANGE))
 		exit = spot_in_line(student, distance)
 		if(exit && exit != entry)
 			break
 		exit = null
 	if(!exit)
 		var/mob/living/target = target_ref?.resolve()
-		exit = target && get_dist(target, student) > 1 ? free_spot_near(target, list(entry)) : null
+		exit = target ? free_spot_near(target, list(entry)) : null
+		if(exit && !heretic_plague_exit_reach(student, exit))
+			exit = null
 	if(!entry || !exit)
-		say("решёткам негде встать: освободите место вокруг себя, и шаг продолжится.")
+		say("решёткам негде встать: нужна свободная клетка рядом с вами и ещё одна в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_MIN_RANGE + 2] клетках по прямой. Выйдите на открытое место, и шаг продолжится.")
 		addtimer(CALLBACK(src, PROC_REF(prepare_stage), stage), PLAGUE_LESSON_HELPER_DELAY * 2)
 		return
 	vents += WEAKREF(add_prop(new /obj/machinery/atmospherics/components/unary/vent_pump(entry)))

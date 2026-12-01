@@ -530,20 +530,24 @@
 /datum/eldritch_knowledge/spell/plague_pipes/proc/entry_vent(mob/living/user)
 	return heretic_plague_nearest_vent(get_turf(user), 1)
 
-/// Решётка выхода: та, по которой кликнули, или ближайшая к клику, того же этажа и не дальше HERETIC_PLAGUE_PIPES_RANGE.
-/datum/eldritch_knowledge/spell/plague_pipes/proc/exit_vent(mob/living/user, atom/target, atom/entry, with_welded = FALSE)
+/// Решётка выхода: та, по которой кликнули, или ближайшая к клику, того же этажа, от HERETIC_PLAGUE_PIPES_MIN_RANGE до HERETIC_PLAGUE_PIPES_RANGE клеток; any_near - и ближе.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/exit_vent(mob/living/user, atom/target, atom/entry, with_welded = FALSE, any_near = FALSE)
 	var/turf/spot = get_turf(target)
 	if(!spot || spot.z != user.z)
 		return null
-	if(heretic_plague_is_vent(target) && target != entry && isturf(target.loc) && (with_welded || heretic_plague_vent_open(target)) && get_dist(user, target) <= HERETIC_PLAGUE_PIPES_RANGE)
+	if(heretic_plague_is_vent(target) && target != entry && isturf(target.loc) && (with_welded || heretic_plague_vent_open(target)) && heretic_plague_exit_reach(user, target, any_near))
 		return target
 	var/obj/machinery/atmospherics/components/unary/best
 	for(var/obj/machinery/atmospherics/components/unary/vent in range(1, spot))
-		if(vent == entry || !heretic_plague_is_vent(vent) || !isturf(vent.loc) || (!with_welded && !heretic_plague_vent_open(vent)) || get_dist(user, vent) > HERETIC_PLAGUE_PIPES_RANGE)
+		if(vent == entry || !heretic_plague_is_vent(vent) || !isturf(vent.loc) || (!with_welded && !heretic_plague_vent_open(vent)) || !heretic_plague_exit_reach(user, vent, any_near))
 			continue
 		if(!best || get_dist(vent, spot) < get_dist(best, spot))
 			best = vent
 	return best
+
+/proc/heretic_plague_exit_reach(mob/living/user, atom/vent, any_near = FALSE)
+	var/distance = get_dist(user, vent)
+	return distance <= HERETIC_PLAGUE_PIPES_RANGE && (any_near || distance >= HERETIC_PLAGUE_PIPES_MIN_RANGE)
 
 /datum/eldritch_knowledge/spell/plague_pipes/proc/pipes_block_reason(mob/living/user, atom/target, check_cost = TRUE)
 	var/containment = heretic_containment_reason(user)
@@ -563,7 +567,10 @@
 		return dash_block_reason(user, target, check_cost)
 	var/atom/exit = exit_vent(user, target, entry)
 	if(!exit)
-		return exit_vent(user, target, entry, TRUE) ? "Та решётка заварена: мухам из неё не вылететь." : "Укажите другую решётку того же этажа не дальше [HERETIC_PLAGUE_PIPES_RANGE] клеток или клетку рядом с ней."
+		var/atom/near = exit_vent(user, target, entry, TRUE, TRUE)
+		if(near && get_dist(user, near) < HERETIC_PLAGUE_PIPES_MIN_RANGE)
+			return "Та решётка ближе [HERETIC_PLAGUE_PIPES_MIN_RANGE] клеток: до неё проще дойти, рой вылетает из решётки подальше."
+		return near ? "Та решётка заварена: мухам из неё не вылететь." : "Укажите другую решётку того же этажа в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас или клетку рядом с ней."
 	if(!heretic_pocket_exit_allowed(get_turf(exit)))
 		return "Из той решётки рой не вылетит: там запрещены телепорты."
 	if(!heretic_pocket_landable(get_turf(exit)))

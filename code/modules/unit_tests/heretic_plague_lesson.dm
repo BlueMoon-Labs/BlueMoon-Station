@@ -22,6 +22,8 @@
 	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 4, 8 SECONDS), "Мишень раскашлялась, и шаг приступа засчитан.")
 	TEST_ASSERT_NULL(fever_k.start_fever(user, target), "Бред урока начат.")
 	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 5, 3 SECONDS), "Бред открывает укол медика.")
+	// Выходу нужно не меньше HERETIC_PLAGUE_PIPES_MIN_RANGE клеток по прямой: на маленькой арене они есть только из угла.
+	user.forceMove(heretic_lead_test_spot(-1, -1))
 	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 6, 8 SECONDS), "Учебный медик срывает бред уколом.")
 	TEST_ASSERT(target.reagents.has_reagent(/datum/reagent/medicine/spaceacillin), "В крови мишени спейсацилин.")
 	TEST_ASSERT_NULL(target.has_status_effect(/datum/status_effect/heretic_plague_fever), "Мишень больше не бредит.")
@@ -31,6 +33,7 @@
 	var/datum/weakref/exit_ref = lesson.vents[2]
 	var/obj/machinery/atmospherics/components/unary/exit = exit_ref.resolve()
 	var/turf/exit_spot = get_turf(exit)
+	TEST_ASSERT(get_dist(user, exit) >= HERETIC_PLAGUE_PIPES_MIN_RANGE, "Урок ставит выход не ближе [HERETIC_PLAGUE_PIPES_MIN_RANGE] клеток: [get_dist(user, exit)].")
 	TEST_ASSERT_NULL(pipes_k.start_pipes(user, exit), "Сквозь трубы урока: [pipes_k.pipes_block_reason(user, exit)]")
 	TEST_ASSERT(wait_for_var(lesson, NAMEOF(lesson, stage), 7, HERETIC_PLAGUE_PIPES_ENTER_TIME + HERETIC_PLAGUE_PIPES_TRAVEL_TIME + 3 SECONDS), "Вылет из решётки открывает стерилизацию.")
 	TEST_ASSERT_EQUAL(get_turf(user), exit_spot, "Ученик вылетел из второй решётки.")

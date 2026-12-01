@@ -279,13 +279,13 @@
 	TEST_ASSERT(septic_sick.visibility_flags & HIDDEN_SCANNER, "Септический штамм на стадии 2 скрыт от анализатора.")
 	TEST_ASSERT_EQUAL(septic_sick.stage_rate(), HERETIC_PLAGUE_STAGE_PROB * HERETIC_PLAGUE_SEPTIC_STAGE_MULT, "Септические стадии растут быстрее.")
 
-/// Сквозь трубы: решётка рядом и у цели, заварка, наручники, рвёт крепкую хватку, вылет у другой решётки, даровой и платный уход.
+/// Сквозь трубы: решётка рядом и у цели, слишком близкая решётка, заварка, наручники, рвёт крепкую хватку, вылет у другой решётки, даровой и платный уход.
 /datum/unit_test/heretic_plague_pipes/Run()
 	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_pipes))
 	var/mob/living/carbon/human/user = heretic.owner.current
 	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
 	var/datum/eldritch_knowledge/spell/plague_pipes/pipes_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_pipes)
-	var/turf/entry_spot = heretic_lead_test_spot(2, 2)
+	var/turf/entry_spot = heretic_lead_test_spot(0, 1)
 	var/turf/exit_spot = heretic_lead_test_spot(5, 5)
 	var/obj/machinery/atmospherics/components/unary/vent_pump/entry = allocate(/obj/machinery/atmospherics/components/unary/vent_pump, entry_spot)
 	var/obj/machinery/atmospherics/components/unary/vent_scrubber/exit = allocate(/obj/machinery/atmospherics/components/unary/vent_scrubber, exit_spot)
@@ -293,9 +293,15 @@
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	user.forceMove(heretic_lead_test_spot(0, 4))
 	TEST_ASSERT_NULL(pipes_k.pipes_block_reason(user, exit), "Без решётки рядом рой рвётся по прямой: [pipes_k.pipes_block_reason(user, exit)]")
-	user.forceMove(heretic_lead_test_spot(1, 2))
+	user.forceMove(heretic_lead_test_spot(0, 2))
 	TEST_ASSERT_NULL(pipes_k.pipes_block_reason(user, exit), "У решётки рой уходит к другой.")
 	TEST_ASSERT_EQUAL(pipes_k.exit_vent(user, get_step(exit_spot, WEST), entry), exit, "Клик рядом с решёткой выбирает её.")
+	var/obj/machinery/atmospherics/components/unary/vent_pump/near_vent = allocate(/obj/machinery/atmospherics/components/unary/vent_pump, heretic_lead_test_spot(3, 2))
+	var/near_reason = pipes_k.pipes_block_reason(user, near_vent)
+	TEST_ASSERT(findtext(near_reason, "ближе [HERETIC_PLAGUE_PIPES_MIN_RANGE] клеток"), "Решётка в 3 клетках - не выход: [near_reason]")
+	TEST_ASSERT_NULL(pipes_k.exit_vent(user, get_step(near_vent, EAST), entry), "Клик рядом с близкой решёткой её не выбирает.")
+	TEST_ASSERT(findtext(pipes_k.start_pipes(user, near_vent), "ближе") && !pipes_k.diving, "Рой не уходит к близкой решётке.")
+	qdel(near_vent)
 	TEST_ASSERT(findtext(pipes_k.pipes_block_reason(user, heretic_lead_test_spot(0, 5)), "Укажите"), "Без решётки у клика лететь некуда.")
 	entry.welded = TRUE
 	TEST_ASSERT_NULL(pipes_k.entry_vent(user), "Заваренная решётка не пускает в трубы.")
