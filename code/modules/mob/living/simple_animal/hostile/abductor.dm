@@ -18,8 +18,8 @@
 	melee_damage_upper = 10
 	vision_range = 12
 	aggro_vision_range = 12
-	attack_verb_continuous = "punches"
-	attack_verb_simple = "punch"
+	attack_verb_continuous = "бьёт"
+	attack_verb_simple = "ударил"
 	attack_sound = 'sound/weapons/punch1.ogg'
 	a_intent = INTENT_HARM
 	loot = list(/obj/effect/mob_spawn/human/corpse/abductor)
@@ -43,8 +43,8 @@
 	name = "Abductor Agent"
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	attack_verb_continuous = "beats"
-	attack_verb_simple = "beat"
+	attack_verb_continuous = "избивает"
+	attack_verb_simple = "избил"
 	attack_sound = 'sound/weapons/Egloves.ogg'
 	r_hand = /obj/item/melee/baton/abductor
 

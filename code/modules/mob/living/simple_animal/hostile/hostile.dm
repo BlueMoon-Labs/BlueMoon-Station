@@ -606,6 +606,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	//цель успела разорвать линию - залп отменяется, в этом весь смысл окна
 	if(!ranged_ignores_vision && !can_see(src, fire_target, AI_RANGED_MAX_FIRE_RANGE))
 		return FALSE
+	if(!turf_allowed_by_virtual_domain(get_turf(fire_target)))
+		return FALSE
 	GiveTarget(fire_target)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile, OpenFire), fire_target)
 	return TRUE
@@ -906,6 +908,9 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	if(rapid_fire_shots_left <= 0 || QDELETED(rapid_fire_target))
 		cancel_rapid_fire_sequence()
 		return
+	if(!turf_allowed_by_virtual_domain(get_turf(rapid_fire_target)))
+		cancel_rapid_fire_sequence()
+		return
 
 	Shoot(rapid_fire_target)
 	if(QDELETED(src))
@@ -930,6 +935,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 
 /mob/living/simple_animal/hostile/proc/shoot_with_projectile(atom/targeted_atom, projectile_type, params)
 	if(QDELETED(src) || QDELETED(targeted_atom) || targeted_atom == targets_from?.loc || targeted_atom == targets_from)
+		return
+	if(!turf_allowed_by_virtual_domain(get_turf(targeted_atom)))
 		return
 	//Rapid volleys are queued with timers. Recheck every projectile because an
 	//ally can enter the lane after OpenFire() approved the first shot.

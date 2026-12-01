@@ -1259,7 +1259,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		return FALSE
 
 	if(!express && isnull(SSshuttle))
-		say("Cargo shuttle is unavailable.")
+		say("Грузовой шаттл недоступен.")
 		return FALSE
 
 	var/final_cost = round(get_total_cost() * (express ? express_cost_multiplier : cargo_cost_multiplier))

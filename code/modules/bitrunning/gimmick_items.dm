@@ -106,12 +106,12 @@
 /datum/martial_art/boxing/evil/harm_act(mob/living/carbon/human/A, mob/living/carbon/human/D)
 	A.do_attack_animation(D, ATTACK_EFFECT_PUNCH)
 
-	var/atk_verb = pick("left hook", "right hook", "straight punch")
+	var/atk_verb = pick("левый хук", "правый хук", "прямой удар")
 	var/extra_damage = damage_roll(A, D)
 	if(extra_damage == A.dna.species.punchdamagelow)
 		playsound(D.loc, A.dna.species.miss_sound, 25, TRUE, -1)
-		D.visible_message(span_warning("[A] has attempted to [atk_verb] [D]!"), \
-			span_userdanger("[A] has attempted to [atk_verb] [D]!"), null, COMBAT_MESSAGE_RANGE)
+		D.visible_message(span_warning("[A] пытается нанести [atk_verb] по [D]!"), \
+			span_userdanger("[A] пытается нанести [atk_verb] по [D]!"), null, COMBAT_MESSAGE_RANGE)
 		log_combat(A, D, "attempted to hit", atk_verb)
 		return TRUE
 
@@ -119,8 +119,8 @@
 	var/armor_block = D.run_armor_check(affecting, MELEE)
 
 	playsound(D.loc, A.dna.species.attack_sound, 25, TRUE, -1)
-	D.visible_message(span_danger("[A] has [atk_verb]ed [D]!"), \
-		span_userdanger("[A] has [atk_verb]ed [D]!"), null, COMBAT_MESSAGE_RANGE)
+	D.visible_message(span_danger("[A] наносит [atk_verb] по [D]!"), \
+		span_userdanger("[A] наносит [atk_verb] по [D]!"), null, COMBAT_MESSAGE_RANGE)
 	D.apply_damage(rand(5, 9) + extra_damage, BRUTE, affecting, armor_block)
 	D.apply_damage(rand(8, 12), STAMINA, affecting, armor_block)
 	log_combat(A, D, "punched (evil boxing) ")
@@ -209,11 +209,11 @@
 		return
 	var/mob/living/carbon/human/human_target = target
 	if(!human_target.on_fire)
-		to_chat(human_target, span_danger("[src] explodes into flames which quickly envelop you!"))
+		to_chat(human_target, span_danger("[src] вспыхивает пламенем, которое быстро охватывает вас!"))
 		human_target.adjust_fire_stacks(2)
 		human_target.IgniteMob()
 		return
-	to_chat(human_target, span_danger("[src] reacts with the flames enveloping you! Oh shit!"))
+	to_chat(human_target, span_danger("[src] реагирует с охватившим вас пламенем! Вот дерьмо!"))
 	explosion(src, light_impact_range = 1, flame_range = 2)
 
 /obj/item/storage/toolbox/fishing/small
@@ -270,6 +270,7 @@
 	pH = 10
 	value = REAGENT_VALUE_UNCOMMON
 	var/previous_alpha = 255
+	var/applied_alpha = 60
 
 /datum/reagent/drug/saturnx/on_mob_life(mob/living/carbon/invisible_man, delta_time, times_fired)
 	. = ..()
@@ -280,15 +281,16 @@
 	. = ..()
 	previous_alpha = invisible_man.alpha
 	playsound(invisible_man, 'sound/effects/chemistry/saturnx_fade.ogg', 40)
-	to_chat(invisible_man, span_nicegreen("You feel pins and needles all over your skin as your body suddenly becomes transparent!"))
-	invisible_man.alpha = 60
+	to_chat(invisible_man, span_nicegreen("Вы чувствуете покалывание по всей коже, и ваше тело внезапно становится прозрачным!"))
+	invisible_man.alpha = applied_alpha
 	ADD_TRAIT(invisible_man, TRAIT_WEAK_INVISIBILITY, type)
 
 /datum/reagent/drug/saturnx/on_mob_end_metabolize(mob/living/invisible_man)
 	. = ..()
-	invisible_man.alpha = previous_alpha
+	if(invisible_man.alpha == applied_alpha)
+		invisible_man.alpha = previous_alpha
 	REMOVE_TRAIT(invisible_man, TRAIT_WEAK_INVISIBILITY, type)
-	to_chat(invisible_man, span_notice("As you sober up, opacity once again returns to your body meats."))
+	to_chat(invisible_man, span_notice("Когда действие наркотика заканчивается, ваша плоть снова становится непрозрачной."))
 
 /datum/reagent/drug/saturnx/overdose_process(mob/living/invisible_man, delta_time, times_fired)
 	. = ..()
@@ -325,7 +327,7 @@
 	reagents.reagents_holder_flags |= OPENCONTAINER
 	reagent_flags |= OPENCONTAINER
 	playsound(src, 'sound/items/ampoule_snap.ogg', 40)
-	to_chat(user, span_notice("You snap the ampoule open."))
+	to_chat(user, span_notice("Вы вскрываете ампулу."))
 	update_icon()
 
 #define BLASTOFF_DANCE_MOVE_CHANCE_PER_UNIT 3
@@ -421,7 +423,7 @@
 	flip_count = 0
 	var/atom/throw_target = get_edge_target_turf(dancer, dancer.dir)
 	dancer.SpinAnimation(speed = 3, loops = 3)
-	dancer.visible_message(span_notice("[dancer] does an extravagant flip!"), span_nicegreen("You do an extravagant flip!"))
+	dancer.visible_message(span_notice("[dancer] делает экстравагантное сальто!"), span_nicegreen("Вы делаете экстравагантное сальто!"))
 	dancer.throw_at(throw_target, range = 6, speed = overdosed ? 4 : 1)
 
 /datum/reagent/drug/blastoff/proc/on_spin()
@@ -433,7 +435,7 @@
 	if(spin_count < BLASTOFF_DANCE_MOVES_PER_SUPER_MOVE)
 		return
 	spin_count = 0
-	dancer.visible_message(span_danger("[dancer] spins around violently!"), span_danger("You spin around violently!"))
+	dancer.visible_message(span_danger("[dancer] яростно кружится!"), span_danger("Вы яростно кружитесь!"))
 	dancer.spin(30, 2)
 	if(dancer.disgust < 40)
 		dancer.adjust_disgust(10)
@@ -441,7 +443,7 @@
 		return
 	var/dancer_turf = get_turf(dancer)
 	var/atom/movable/dance_partner = dancer.pulledby
-	dance_partner.visible_message(span_danger("[dance_partner] tries to hold onto [dancer], but is thrown back!"), span_danger("You try to hold onto [dancer], but you are thrown back!"), null, COMBAT_MESSAGE_RANGE)
+	dance_partner.visible_message(span_danger("[dance_partner] пытается удержаться за [dancer], но срывается!"), span_danger("Вы пытаетесь удержаться за [dancer], но срываетесь!"), null, COMBAT_MESSAGE_RANGE)
 	var/throwtarget = get_edge_target_turf(dancer_turf, get_dir(dancer_turf, get_step_away(dance_partner, dancer_turf)))
 	dance_partner.throw_at(throwtarget, range = overdosed ? 7 : 4, speed = overdosed ? 4 : 1)
 
