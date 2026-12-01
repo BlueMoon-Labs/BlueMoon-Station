@@ -2918,7 +2918,7 @@
 	description = "Просто длинная рубашка, и всё."
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih")
+	ckeywhitelist = list("lindaastereih", "heathkit1")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
