@@ -26,6 +26,7 @@
 	for(var/list/aspect as anything in aspects)
 		TEST_ASSERT(cyrillic.Find(aspect["name"], 1), "У аспекта [aspect["id"]] нет русского названия.")
 		TEST_ASSERT(cyrillic.Find(aspect["desc"], 1), "У аспекта [aspect["id"]] нет русского описания.")
+		TEST_ASSERT(length(aspect["sprite"]), "У аспекта [aspect["id"]] нет спрайта в метамагазине.")
 
 	var/datum/station_trait/active_trait = allocate(/datum/station_trait/strong_supply_lines)
 	SSstation.station_traits += active_trait

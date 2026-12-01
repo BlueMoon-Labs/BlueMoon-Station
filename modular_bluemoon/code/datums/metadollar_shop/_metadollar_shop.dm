@@ -46,6 +46,7 @@
 	return out
 
 /datum/metadollar_shop/proc/build_aspect_list()
+	var/datum/asset/spritesheet_batched/metadollar_shop/sprites = get_asset_datum(/datum/asset/spritesheet_batched/metadollar_shop)
 	var/datum/metadollar_shop_item/force_aspect/purchase = /datum/metadollar_shop_item/force_aspect
 	var/list/aspects = list()
 	for(var/datum/station_trait/trait_path as anything in subtypesof(/datum/station_trait))
@@ -56,6 +57,7 @@
 			"name" = initial(trait_path.metashop_name) || initial(trait_path.name),
 			"desc" = initial(trait_path.metashop_description) || initial(trait_path.report_message) || "",
 			"cost" = initial(purchase.cost),
+			"sprite" = sprites.icon_class_name(sprites.sprite_id(trait_path)),
 		))
 	return aspects
 
@@ -129,6 +131,8 @@
 	: entry.spawn_type)
 
 /datum/asset/spritesheet_batched/metadollar_shop/create_spritesheets()
+	// The aspect icon states use sprite_id(trait_path) as their names.
+	insert_all_icons(null, 'icons/ui_icons/tgui/metashop_aspects.dmi')
 	for(var/entry_type in subtypesof(/datum/metadollar_shop_item/item))
 		var/datum/metadollar_shop_item/item/entry = new entry_type()
 		var/obj/item/preview_type = METADOLLAR_SHOP_PREVIEW_TYPE(entry)
