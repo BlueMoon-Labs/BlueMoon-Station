@@ -3518,7 +3518,7 @@
 	return {"Форматирование описания персонажа:
 
 *текст* или _текст_ — курсив
-!текст! — жирный
+!текст! или **текст** — жирный
 ^текст^ — крупный шрифт
 |текст| — по центру
 ((текст)) — мелкий шрифт
@@ -3526,7 +3526,7 @@
 - Списки: строка начинается с * (поддерживаются вложенные)
 --- — горизонтальная линия
 -=RRGGBB текст =- — цвет (hex, например -=ff0000 красный=- , -=00ff00 зелёный=-)
-Экранирование: \\* \\! \\_ \\^ \\| \\( \\)
+Экранирование: \\* \\! \\_ \\^ \\| \\(( \\))
 "}
 
 /datum/character_setup/proc/format_help()
@@ -3589,7 +3589,8 @@
 			return
 	var/opened_slot = prefs.default_slot
 	var/mob/user = prefs.parent?.mob
-	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], TRUE, FALSE, 0, FALSE, format_help_text())
+	var/hint = (field == "taste" || field == "smell" || field == "deathgasp") ? null : format_help_text()
+	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], multiline = TRUE, hint = hint)
 	if(isnull(new_text))
 		return TRUE
 	if(prefs.default_slot != opened_slot)

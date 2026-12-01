@@ -587,9 +587,14 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 		t = replacetext(t, "\\))", "$8")
 		t = replacetext(t, "\\|", "$9")
 		t = replacetext(t, "\\%", "$0")
+		t = replacetext(t, "\\!", "$a")
 
-	// Escape  single characters that will be used
+		// Разбираем !текст! до того, как разметка из звёздочек использует ! как служебный маркер.
+		if(findtextEx(t, "!"))
+			var/static/regex/bold_exclamation = regex(@"!(?!\s)([^!\r\n]+?)(?<!\s)!", "g")
+			t = replacetext(t, bold_exclamation, "<b>$1</b>")
 
+	// Сохраняем обычные восклицательные знаки.
 	t = replacetext(t, "!", "$a")
 
 	// Parse colour (Twilight Axis style: -=RRGGBB text =- )
