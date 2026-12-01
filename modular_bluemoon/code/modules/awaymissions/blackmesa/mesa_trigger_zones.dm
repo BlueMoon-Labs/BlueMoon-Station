@@ -259,6 +259,11 @@
 // (см. комментарий у difficulty_trigger выше).
 // =============================================================================
 
+// Initialize с qdel по area убран: внешние турфы гейта - /area/space или
+// вообще без area, и метка умирала при спавне. Crossed и так проверяет
+// зону пересекающего игрока через mesa_actor_in_zone (area + границы миссии).
+// Реестр всех меток типа: при срабатывании удаляются ВСЕ экземпляры,
+// как remove_all_triggers_of_level у difficulty_trigger.
 /obj/effect/awaymission/blackmesa/conflict_zone_marker
 	name = "Conflict Zone Marker"
 	icon = 'icons/effects/landmarks_static.dmi'
@@ -268,10 +273,16 @@
 	density = FALSE
 	layer = TURF_LAYER
 	var/triggered = FALSE
+	var/static/list/all_markers = list()
 
-// Initialize с qdel по area убран: внешние турфы гейта - /area/space или
-// вообще без area, и метка умирала при спавне. Crossed и так проверяет
-// зону пересекающего игрока через mesa_actor_in_zone (area + границы миссии).
+/obj/effect/awaymission/blackmesa/conflict_zone_marker/Initialize(mapload)
+	. = ..()
+	all_markers += src
+
+/obj/effect/awaymission/blackmesa/conflict_zone_marker/Destroy()
+	all_markers -= src
+	. = ..()
+
 /obj/effect/awaymission/blackmesa/conflict_zone_marker/Crossed(atom/movable/AM)
 	. = ..()
 	if(triggered || QDELETED(src))
@@ -289,8 +300,15 @@
 	if(!SSblackmesa_events.mesa_actor_in_zone(L) || !mode)
 		return
 	triggered = TRUE
-	qdel(src)
+	remove_all_markers()
 	SSblackmesa_events.mesa_conflict_zone_warning(mode)
+
+/obj/effect/awaymission/blackmesa/conflict_zone_marker/proc/remove_all_markers()
+	for(var/obj/effect/awaymission/blackmesa/conflict_zone_marker/M in all_markers.Copy())
+		if(QDELETED(M))
+			all_markers -= M
+			continue
+		qdel(M)
 
 // =============================================================================
 // HECU RETREAT MARKER
@@ -299,6 +317,8 @@
 // о потере связи с отрядом. Метка удаляется при срабатывании.
 // =============================================================================
 
+// Реестр всех меток типа: при срабатывании удаляются ВСЕ экземпляры,
+// как remove_all_triggers_of_level у difficulty_trigger.
 /obj/effect/awaymission/blackmesa/hecu_retreat_marker
 	name = "HECU Retreat Marker"
 	icon = 'icons/effects/landmarks_static.dmi'
@@ -308,6 +328,15 @@
 	density = FALSE
 	layer = TURF_LAYER
 	var/triggered = FALSE
+	var/static/list/all_markers = list()
+
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker/Initialize(mapload)
+	. = ..()
+	all_markers += src
+
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker/Destroy()
+	all_markers -= src
+	. = ..()
 
 // Initialize с qdel по area убран - см. комментарий у conflict_zone_marker.
 /obj/effect/awaymission/blackmesa/hecu_retreat_marker/Crossed(atom/movable/AM)
@@ -322,8 +351,15 @@
 	if(!SSblackmesa_events || !SSblackmesa_events.mesa_actor_in_zone(L))
 		return
 	triggered = TRUE
-	qdel(src)
+	remove_all_markers()
 	SSblackmesa_events.mesa_hecu_retreat()
+
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker/proc/remove_all_markers()
+	for(var/obj/effect/awaymission/blackmesa/hecu_retreat_marker/M in all_markers.Copy())
+		if(QDELETED(M))
+			all_markers -= M
+			continue
+		qdel(M)
 
 // =============================================================================
 // BOMBARDMENT TRIGGER ZONES
