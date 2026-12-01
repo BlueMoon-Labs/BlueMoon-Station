@@ -291,3 +291,29 @@
 	desc = "A modkit for making a jukebox into an acradorian version."
 	product = /obj/item/gun/ballistic/revolver/Apostle/old
 	fromitem = list(/obj/item/gun/ballistic/revolver/Apostle)
+
+/obj/item/choice_beacon/pet/grindelpukh
+	name = "Маяк призыва Гриндельпуха"
+	desc = "Заказывает доставку красной панды по кличке Гриндельпух."
+	pets = list("Гриндельпух" = /mob/living/simple_animal/pet/redpanda/grindelpukh)
+	allow_custom_pet_name = FALSE
+	var/static/once_used = FALSE
+
+/obj/item/choice_beacon/pet/grindelpukh/canUseBeacon(mob/living/user)
+	if(once_used)
+		to_chat(user, span_warning("Этот питомец уже был вызван."))
+		return FALSE
+	. = ..()
+
+/obj/item/choice_beacon/pet/grindelpukh/create_choice_atom(atom/choice, mob/owner)
+	. = ..()
+	if(.)
+		once_used = TRUE
+
+/mob/living/simple_animal/pet/redpanda/grindelpukh
+	name = "Гриндельпух"
+	gold_core_spawnable = NO_SPAWN
+
+/mob/living/simple_animal/pet/redpanda/grindelpukh/Initialize(mapload)
+	. = ..()
+	update_size(2)
