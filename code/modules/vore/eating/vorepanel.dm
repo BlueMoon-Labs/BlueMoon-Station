@@ -448,10 +448,10 @@
 
 		if("saveprefs")
 			if(!host.copy_to_prefs_vr())
-				tgui_alert_async(usr, "<span class='warning'>Настройки нутров не сохранены!</span>", "Ошибка")
+				tgui_alert_async(usr, "<span class='warning'>Настройки нутра не сохранены!</span>", "Ошибка")
 				log_admin("Could not save vore prefs on USER: [usr].")
 			else
-				to_chat(usr, "<span class='notice'>Настройки нутров сохранены!</span>")
+				to_chat(usr, "<span class='notice'>Настройки нутра сохранены!</span>")
 				unsaved_changes = FALSE
 			return TRUE
 		if("reloadprefs")
