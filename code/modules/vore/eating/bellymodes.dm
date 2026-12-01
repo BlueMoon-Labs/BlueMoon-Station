@@ -252,7 +252,7 @@
 	var/items_digest = (item_mode == DM_DIGEST) || (item_mode == "Follow" && digest_mode == DM_DIGEST)
 	if(items_digest && length(touchable_items))
 		var/obj/item/T = pick(touchable_items)
-		if(istype(T) && (istype(T,/obj/item/reagent_containers/food) || istype(T,/obj/item/organ)))
+		if(istype(T))
 			digest_item(T)
 
 	/////////////////////////// Make any noise ///////////////////////////
