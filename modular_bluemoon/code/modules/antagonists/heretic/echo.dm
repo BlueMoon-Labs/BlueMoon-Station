@@ -65,6 +65,9 @@
 #define HERETIC_ECHO_LULLABY_VOLUME 45
 #define HERETIC_ECHO_LULLABY_SLEEP_VOLUME 35
 #define HERETIC_ECHO_LULLABY_STREAM (1.2 SECONDS)
+#define HERETIC_ECHO_CRADLE_HUM_RANGE 6
+#define HERETIC_ECHO_CHOIR_RASP_COOLDOWN (2.5 SECONDS)
+#define HERETIC_ECHO_CHOIR_RASP_RADIUS 2
 #define HERETIC_ECHO_LISTEN_COOLDOWN (15 SECONDS)
 #define HERETIC_ECHO_LISTEN_SIGHT 10
 #define HERETIC_ECHO_LISTEN_FADE (0.4 SECONDS)
@@ -163,6 +166,8 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 	var/obj/effect/proc_holder/spell/self/heretic_echo/listen/listen_spell
 	/// Интерком -> момент, с которого его динамик снова может повторить чужие слова.
 	var/list/tap_repeat_ready = list()
+	/// Интерком -> момент, с которого он снова может выдать Хор кольцом и хрипом.
+	var/list/choir_rasp_ready = list()
 	var/datum/weakref/lyre_ref
 	var/list/datum/heretic_echo_attack/attacks = list()
 	var/list/obj/structure/heretic_echo_resonator/resonators = list()
@@ -293,13 +298,23 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 /datum/eldritch_knowledge/base_echo/proc/lullaby_cooldown()
 	return subpath_is(HERETIC_SUBPATH_ECHO_CRADLE) ? HERETIC_ECHO_CRADLE_LULLABY_COOLDOWN : HERETIC_ECHO_LULLABY_COOLDOWN
 
-/// Хор: каждый поющий интерком-прослушка в открытой линии рядом ослабляет снаряды по еретику.
-/datum/eldritch_knowledge/base_echo/proc/choir_cover(mob/living/user)
-	. = 0
+/// Хор: поющие интеркомы-прослушки в открытой линии рядом, каждый ослабляет снаряды по еретику, пока не набран предел.
+/datum/eldritch_knowledge/base_echo/proc/choir_voices(mob/living/user)
+	. = list()
 	for(var/obj/item/radio/intercom/intercom as anything in taps)
+		if(length(.) * HERETIC_ECHO_CHOIR_SHOT_CUT >= HERETIC_ECHO_CHOIR_SHOT_CUT_MAX)
+			return
 		if(heretic_echo_choir_sings(intercom) && line_clear(user, intercom, HERETIC_ECHO_LINK_RANGE))
-			. += HERETIC_ECHO_CHOIR_SHOT_CUT
-	return min(., HERETIC_ECHO_CHOIR_SHOT_CUT_MAX)
+			. += intercom
+
+/// Прослушка, ослабившая выстрел, выдаёт себя кольцом и хрипом динамика, не чаще раза в HERETIC_ECHO_CHOIR_RASP_COOLDOWN.
+/datum/eldritch_knowledge/base_echo/proc/choir_rasp(obj/item/radio/intercom/intercom)
+	if(world.time < choir_rasp_ready[intercom])
+		return FALSE
+	choir_rasp_ready[intercom] = world.time + HERETIC_ECHO_CHOIR_RASP_COOLDOWN
+	heretic_vfx_shockwave(intercom, HERETIC_ECHO_INK, HERETIC_ECHO_CHOIR_RASP_RADIUS, HERETIC_ECHO_RING_TIME)
+	playsound(intercom, GLOB.heretic_echo_sounds["jam"], HERETIC_ECHO_JAM_VOLUME, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+	return TRUE
 
 /datum/eldritch_knowledge/base_echo/proc/on_body_block(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
@@ -307,9 +322,12 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		return BLOCK_NONE
 	if(!subpath_is(HERETIC_SUBPATH_ECHO_CHOIR))
 		return BLOCK_NONE
-	var/cut = choir_cover(source)
-	if(!cut)
+	var/list/voices = choir_voices(source)
+	if(!length(voices))
 		return BLOCK_NONE
+	var/cut = min(length(voices) * HERETIC_ECHO_CHOIR_SHOT_CUT, HERETIC_ECHO_CHOIR_SHOT_CUT_MAX)
+	for(var/obj/item/radio/intercom/intercom as anything in voices)
+		choir_rasp(intercom)
 	var/final_damage = block_calculate_resultant_damage(damage, return_list) * (1 - cut / 100)
 	return_list[BLOCK_RETURN_SET_DAMAGE_TO] = final_damage
 	return_list[BLOCK_RETURN_MITIGATION_PERCENT] = max(0, 100 * (1 - final_damage / damage))
@@ -558,6 +576,7 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		return
 	taps -= intercom
 	tap_repeat_ready -= intercom
+	choir_rasp_ready -= intercom
 	UnregisterSignal(intercom, list(COMSIG_MOVABLE_HEAR, COMSIG_ATOM_ITEM_INTERACTION))
 	qdel(heretic_craft_on(intercom, HERETIC_ECHO_TAP_CRAFT))
 	notify_resource_changed()
@@ -762,9 +781,10 @@ GLOBAL_LIST_EMPTY(heretic_echo_choirs)
 		gain_combat_resource(cost)
 		echo_failure = "Колыбельная не удержала цель."
 		return FALSE
-	playsound(victim, GLOB.heretic_echo_sounds["lullaby"], HERETIC_ECHO_LULLABY_VOLUME, FALSE)
+	playsound(cradle || victim, GLOB.heretic_echo_sounds["lullaby"], HERETIC_ECHO_LULLABY_VOLUME, FALSE)
 	heretic_vfx_stream(cradle || user, victim, /particles/heretic_ascension/echo/lullaby, HERETIC_ECHO_LULLABY_STREAM)
 	if(cradle)
+		cradle.audible_message(span_warning("Из динамика [cradle] льётся колыбельная, хотя никто не поёт."), hearing_distance = HERETIC_ECHO_CRADLE_HUM_RANGE, runechat_popup = TRUE, rune_msg = "льётся колыбельная")
 		to_chat(user, span_eldritch("Колыбельная звучит из [cradle]: пока прослушка поёт, а [victim] в [HERETIC_ECHO_LULLABY_RANGE] клетках от неё, дремота не прервётся."))
 	log_combat(user, victim, "убаюкивает Колыбельной Эха[cradle ? " через интерком в [AREACOORD(cradle)]" : ""]")
 	return TRUE
@@ -2810,6 +2830,9 @@ GLOBAL_LIST_INIT(heretic_echo_spinup_sounds, list(
 #undef HERETIC_ECHO_LULLABY_VOLUME
 #undef HERETIC_ECHO_LULLABY_SLEEP_VOLUME
 #undef HERETIC_ECHO_LULLABY_STREAM
+#undef HERETIC_ECHO_CRADLE_HUM_RANGE
+#undef HERETIC_ECHO_CHOIR_RASP_COOLDOWN
+#undef HERETIC_ECHO_CHOIR_RASP_RADIUS
 #undef HERETIC_ECHO_LISTEN_COOLDOWN
 #undef HERETIC_ECHO_LISTEN_SIGHT
 #undef HERETIC_ECHO_LISTEN_FADE

@@ -2200,7 +2200,12 @@
 	TEST_ASSERT_NULL(heretic.choose_subpath(heretic.owner.current, id), "Партия [id] выбирается на Чужом голосе.")
 	return heretic
 
-/// Хор: шесть прослушек, Прислушаться раз в 10 секунд, поющие прослушки рядом ослабляют пули на 15% каждая, до 30%.
+/datum/unit_test/heretic_echo_subpath_choir/proc/echo_choir_rings(obj/item/radio/intercom/intercom)
+	. = 0
+	for(var/obj/effect/temp_visual/heretic_vfx/shockwave/ring in get_turf(intercom))
+		.++
+
+/// Хор: шесть прослушек, Прислушаться раз в 10 секунд, поющие прослушки рядом ослабляют пули на 15% каждая, до 30%, и выдают себя кольцом и хрипом.
 /datum/unit_test/heretic_echo_subpath_choir/Run()
 	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_CHOIR)
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -2219,6 +2224,13 @@
 	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, locate(origin.x + 4, origin.y, origin.z))
 	user.bullet_act(echo_test_bullet(crew, 10), BODY_ZONE_CHEST)
 	TEST_ASSERT(abs(user.getBruteLoss() - 7) < 0.01, "У трёх поющих прослушек пуля слабее не больше чем на 30%: [user.getBruteLoss()].")
+	TEST_ASSERT_EQUAL(echo_choir_rings(choir[1]), 1, "Ослабившая пулю прослушка выдаёт себя кольцом.")
+	TEST_ASSERT_EQUAL(echo_choir_rings(choir[2]), 1, "Вторая ослабившая пулю прослушка тоже звенит.")
+	TEST_ASSERT_EQUAL(echo_choir_rings(choir[3]), 0, "Третья прослушка сверх предела 30% пулю не ослабляла и молчит.")
+	user.adjustBruteLoss(-user.getBruteLoss())
+	user.bullet_act(echo_test_bullet(crew, 10), BODY_ZONE_CHEST)
+	TEST_ASSERT(abs(user.getBruteLoss() - 7) < 0.01, "Хор ослабляет и следующую пулю: [user.getBruteLoss()].")
+	TEST_ASSERT_EQUAL(echo_choir_rings(choir[1]), 1, "Повторное попадание в пределах отката прослушку заново не выдаёт.")
 	user.adjustBruteLoss(-user.getBruteLoss())
 	var/obj/item/radio/intercom/muted = choir[1]
 	var/obj/item/radio/intercom/unpowered = choir[2]
@@ -2283,7 +2295,7 @@
 	TEST_ASSERT_EQUAL(echo.combat_resource, resource_before + 2, "Звон Колокола даёт резонанс, и ещё единицу - продвинутое дело пути.")
 	TEST_ASSERT_EQUAL(length(heretic.deed.combat_tiers), tiers_before + 1, "Звон по цели охоты идёт в дело пути.")
 
-/// Колыбель: Колыбельная за 1 резонанс раз в 30 секунд; звенящей цели охоты у прослушки поёт через интерком без линии, постороннему нет; снятая прослушка будит.
+/// Колыбель: Колыбельная за 1 резонанс раз в 30 секунд; звенящей цели охоты у прослушки поёт через интерком без линии, и напев из динамика слышно вокруг; постороннему нет; снятая прослушка будит.
 /datum/unit_test/heretic_echo_subpath_cradle/Run()
 	var/datum/antagonist/heretic/heretic = echo_subpath_heretic(HERETIC_SUBPATH_ECHO_CRADLE)
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -2301,6 +2313,7 @@
 	TEST_ASSERT(echo.tap(intercom, user), "Прослушка стоит.")
 	var/mob/living/carbon/human/prey = blood_minded_victim(locate(origin.x + 5, origin.y + 5, origin.z))
 	var/mob/living/carbon/human/stranger = blood_minded_victim(locate(origin.x + 5, origin.y + 4, origin.z))
+	var/mob/living/carbon/human/echo_chat_probe/listener = allocate(/mob/living/carbon/human/echo_chat_probe, locate(origin.x - 1, origin.y + 3, origin.z))
 	heretic.hunt_target = prey.mind
 	echo.set_ringing(prey)
 	echo.set_ringing(stranger)
@@ -2322,6 +2335,7 @@
 	TEST_ASSERT_EQUAL(echo.cradle_prey(user), prey, "Кнопка найдёт цель охоты у прослушки.")
 	TEST_ASSERT(echo.lullaby(user, prey), "Цель охоты у прослушки засыпает без линии.")
 	TEST_ASSERT_EQUAL(echo.combat_resource, 1, "Колыбельная стоит 1 резонанс.")
+	TEST_ASSERT_EQUAL(listener.count_shown("никто не поёт"), 1, "Напев из динамика слышно в шести клетках от интеркома.")
 	var/datum/status_effect/heretic_echo_lullaby/lullaby = prey.has_status_effect(/datum/status_effect/heretic_echo_lullaby)
 	TEST_ASSERT_EQUAL(lullaby?.cradle, intercom, "Напев звучит из прослушки.")
 	lullaby.tick()
