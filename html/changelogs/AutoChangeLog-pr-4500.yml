@@ -1,0 +1,5 @@
+author: Herobrine998
+delete-after: true
+changes:
+  - bugfix: Фикс ключа ! во вкладке прошло, что удалялся экранированием и не выделял
+      текст
