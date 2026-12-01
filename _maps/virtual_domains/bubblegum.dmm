@@ -89,10 +89,10 @@
 "Z" = (
 /turf/closed/mineral/volcanic/lava_land_surface,
 /area/lavaland/surface/outdoors/virtual_domain)
-
 "B" = (
 /turf/closed/indestructible/binary,
 /area/virtual_domain)
+
 (1,1,1) = {"
 B
 B

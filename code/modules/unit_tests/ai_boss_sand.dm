@@ -304,7 +304,6 @@
 	miner.target = prey
 	miner.dash_cooldown = 0
 	miner.ranged_cooldown = 0
-	var/start_time = world.time
 	var/start_dist = get_dist(miner, prey)
 	TEST_ASSERT(start_dist > 4, "Sanity: the target must start beyond kinetic accelerator range (MINER_DASH_RANGE)")
 
