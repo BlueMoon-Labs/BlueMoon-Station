@@ -1,6 +1,8 @@
 /obj/effect/proc_holder/spell
 	/// Наручники не мешают этой способности; смирительная рубашка и щит разума мешают.
 	var/heretic_breaks_cuffs = FALSE
+	/// Щит разума не глушит эту способность: через неё ищут выход из-под щита.
+	var/heretic_ignores_mindshield = FALSE
 
 /datum/eldritch_knowledge/spell/mansus_whisper
 	name = "Шёпот изнанки"

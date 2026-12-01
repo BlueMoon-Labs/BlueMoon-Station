@@ -1,10 +1,10 @@
 /// Причина, по которой задержанный еретик не может колдовать и разбить клинок, или null.
-/proc/heretic_containment_reason(mob/living/user, breaks_cuffs = FALSE)
+/proc/heretic_containment_reason(mob/living/user, breaks_cuffs = FALSE, ignore_mindshield = FALSE)
 	if(!istype(user))
 		return null
 	if(user.restrained(ignore_grab = TRUE) && !(breaks_cuffs && heretic_only_cuffed(user)))
 		return "Скованные руки не складывают знаки: в наручниках и смирительной рубашке Мансус не отзывается."
-	if(heretic_mindshield_suppressed(user))
+	if(!ignore_mindshield && heretic_mindshield_suppressed(user))
 		if(!user.has_status_effect(/datum/status_effect/heretic_mindshield))
 			user.apply_status_effect(/datum/status_effect/heretic_mindshield)
 		return "Щит разума перекрывает зов Мансуса: магия, обряды на руне и побег клинком недоступны. Выход - [IS_HERETIC(user) ? "знание «Разум за завесой» или " : ""]извлечь имплант, подробнее в значке «Щит разума»."
@@ -45,7 +45,13 @@
 /datum/status_effect/heretic_mindshield/on_creation(mob/living/new_owner)
 	. = ..()
 	if(linked_alert)
-		linked_alert.desc = "Пока имплант в теле, магия, обряды на руне и побег клинком недоступны. [heretic_mindshield_way_out(owner)]"
+		linked_alert.desc = "Пока имплант в теле, магия, обряды на руне и побег клинком недоступны, их кнопки погашены; «Призвать кодекс» работает. [heretic_mindshield_way_out(owner)]"
+		owner.update_action_buttons_icon(TRUE)
+
+/datum/status_effect/heretic_mindshield/on_remove()
+	. = ..()
+	if(linked_alert)
+		owner.update_action_buttons_icon(TRUE)
 
 /datum/status_effect/heretic_mindshield/tick()
 	if(!(IS_HERETIC(owner) || IS_HERETIC_MONSTER(owner)) || !heretic_mindshield_suppressed(owner))
@@ -96,7 +102,7 @@
 	// У всех способностей еретика этот фон кнопки, у чужих его нет.
 	if(!. || action_background_icon_state != "bg_ecult")
 		return
-	var/reason = heretic_containment_reason(user, heretic_breaks_cuffs)
+	var/reason = heretic_containment_reason(user, heretic_breaks_cuffs, heretic_ignores_mindshield)
 	if(reason)
 		heretic_check(user, FALSE, silent, reason)
 		if(!silent)

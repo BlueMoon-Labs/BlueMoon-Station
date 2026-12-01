@@ -81,6 +81,35 @@
 	cell_shield.removed(prisoner, TRUE)
 	TEST_ASSERT_NULL(prisoner.has_status_effect(/datum/status_effect/heretic_mindshield), "Извлечённый имплант сразу снимает значок.")
 
+/// Под щитом кнопки магии гаснут, а «Призвать кодекс» работает: в кодексе лежит выход из-под щита.
+/datum/unit_test/heretic_mindshield_codex_summon/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/summon/book)
+	var/datum/eldritch_knowledge/spell/summon/book/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/summon/book)
+	var/obj/effect/proc_holder/spell/self/heretic_summon/book/summon = knowledge.granted_spell
+	var/obj/effect/proc_holder/spell/targeted/touch/mansus_grasp/grasp = allocate(/obj/effect/proc_holder/spell/targeted/touch/mansus_grasp)
+	heretic.owner.AddSpell(grasp)
+	TEST_ASSERT(grasp.action.IsAvailable(TRUE), "Без щита кнопка Хватки активна.")
+	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
+	user.equip_to_slot(bag, ITEM_SLOT_BACK)
+	allocate(/obj/item/forbidden_book, bag)
+	var/obj/item/implant/mindshield/shield = allocate(/obj/item/implant/mindshield)
+	TEST_ASSERT(shield.implant(user, null, TRUE), "Щит вводится без оператора.")
+	TEST_ASSERT(!grasp.action.IsAvailable(TRUE), "Под щитом кнопка Хватки погашена.")
+	var/datum/status_effect/heretic_mindshield/notice = user.has_status_effect(/datum/status_effect/heretic_mindshield)
+	TEST_ASSERT(findtext(notice?.linked_alert?.desc, "«Призвать кодекс» работает"), "Значок щита говорит, что кодекс призывается: [notice?.linked_alert?.desc]")
+	TEST_ASSERT(summon.action.IsAvailable(TRUE), "Под щитом кнопка «Призвать кодекс» активна: [summon.heretic_failure_reason]")
+	TEST_ASSERT(summon.can_cast(user, FALSE, TRUE), "Кодекс призывается под щитом: [summon.heretic_failure_reason]")
+	summon.cast(list(user), user)
+	TEST_ASSERT(locate(/obj/item/forbidden_book) in user.held_items, "Кодекс в руке под щитом.")
+	user.handcuffed = allocate(/obj/item/restraints/handcuffs, user)
+	user.update_handcuffed()
+	TEST_ASSERT(!summon.can_cast(user, FALSE, TRUE), "В наручниках кодекс не призывается и под щитом.")
+	user.uncuff()
+	shield.removed(user, TRUE)
+	TEST_ASSERT(grasp.action.IsAvailable(TRUE), "Извлечённый щит возвращает кнопку Хватки.")
+
 /// Оповещение об угрозе подтверждает её, учит закрывать разрыв и не обещает, что щит удержит всех.
 /datum/unit_test/heretic_threat_announcement_text/Run()
 	var/text = heretic_threat_announcement_text()
