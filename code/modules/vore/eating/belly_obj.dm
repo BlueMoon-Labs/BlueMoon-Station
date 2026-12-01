@@ -420,19 +420,11 @@
 		return FALSE
 
 	var/count = 0
-	for(var/thing in contents)
-		var/atom/movable/AM = thing
+	for(var/atom/movable/AM in contents)
 		if(isliving(AM))
 			var/mob/living/L = AM
-			var/mob/living/OW = owner
 			if(L.vore_flags & ABSORBED && !include_absorbed)
 				continue
-			L.vore_flags &= ~ABSORBED
-			L.stop_sound_channel(CHANNEL_PREYLOOP)
-			SEND_SIGNAL(OW, COMSIG_CLEAR_MOOD_EVENT, "fedpred", /datum/mood_event/fedpred)
-			SEND_SIGNAL(L, COMSIG_CLEAR_MOOD_EVENT, "fedprey", /datum/mood_event/fedprey)
-			SEND_SIGNAL(OW, COMSIG_ADD_MOOD_EVENT, "emptypred", /datum/mood_event/emptypred)
-			SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "emptyprey", /datum/mood_event/emptyprey)
 		count += release_specific_contents(AM, silent = TRUE)
 
 	//Clean up our own business
@@ -750,6 +742,7 @@
 	if(absorbedrename_enabled && !M.vore_absorbed_old_name)
 		M.vore_absorbed_old_name = M.name
 		M.real_name = replacetext(replacetext(absorbedrename_name, "%pred", owner), "%belly", get_display_name_lower())
+		M.name = M.real_name
 
 	if(absorbed_desc)
 		to_chat(M, span_notice("<b>[apply_message_vars(absorbed_desc, M)]</b>"))
