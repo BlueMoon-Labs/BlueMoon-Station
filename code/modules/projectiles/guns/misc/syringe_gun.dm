@@ -12,6 +12,7 @@
 	custom_materials = list(/datum/material/iron=2000)
 	clumsy_check = 0
 	fire_sound = 'sound/items/syringeproj.ogg'
+	gun_flags = 0 //шприцевое ружьё не дымит порохом
 	var/list/syringes = list()
 	var/max_syringes = 1
 

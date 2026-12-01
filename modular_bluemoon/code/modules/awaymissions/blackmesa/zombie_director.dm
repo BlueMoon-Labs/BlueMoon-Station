@@ -394,7 +394,8 @@
 	if(difficulty_level >= 5)
 		// Tanks scale with difficulty, capped at 30% on difficulty 8.
 		var/tank_chance = min(30, (difficulty_level - 4) * 8)
-		if(can_spawn_specials && prob(tank_chance))
+		// Не спавним танка, пока живой танк уже есть - максимум один на миссию.
+		if(can_spawn_specials && !has_special_type(alive_specials, /mob/living/simple_animal/hostile/infected/tank) && prob(tank_chance))
 			mob_type = pick_wave_special_type(list(/mob/living/simple_animal/hostile/infected/tank), already_specials)
 			if(!mob_type)
 				mob_type = /mob/living/simple_animal/hostile/infected/modular
@@ -806,11 +807,14 @@
 	// Один снимок спец-инфицированных на весь пульс - pick_wave_mob_type
 	// иначе копировал active_zombies на каждого моба.
 	var/list/alive_specials = get_alive_special_infected()
+	// Один список спец-типов на весь пульс: иначе каждый вызов pick_wave_mob_type
+	// получал пустой already_specials и пульс мог заспавнить несколько танков.
+	var/list/pulse_special_types = list()
 	var/spawned = 0
 	for(var/i = 1; i <= pulse_size && spawn_turfs.len; i++)
 		var/turf/spawn_turf = pick(spawn_turfs)
 		spawn_turfs -= spawn_turf
-		var/mob_type = pick_wave_mob_type(list(), alive_specials)
+		var/mob_type = pick_wave_mob_type(pulse_special_types, alive_specials)
 		if(!mob_type)
 			continue
 		var/mob/living/simple_animal/hostile/infected/Z = new mob_type(spawn_turf)
@@ -820,6 +824,7 @@
 			Z.maxHealth = round(Z.maxHealth * zombie_hp_multiplier)
 			Z.health = Z.maxHealth
 		if(is_special_mob_type(mob_type))
+			pulse_special_types += mob_type
 			alive_specials += Z
 		active_zombies += Z
 		new /obj/effect/temp_visual/dir_setting/ninja/phase(spawn_turf)

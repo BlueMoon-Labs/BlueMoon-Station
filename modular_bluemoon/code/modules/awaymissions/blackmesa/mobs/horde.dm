@@ -154,7 +154,30 @@
 		var/mob/living/victim = target
 		var/atom/throw_target = get_edge_target_turf(victim, get_dir(firer, victim))
 		victim.throw_at(throw_target, 3, 1, firer)
-		victim.Stun(3 SECONDS, ignore_canstun = TRUE)
+		victim.mesa_tank_stun(3 SECONDS, ignore_canstun = TRUE)
+
+// Стан от ударов/камней танка: полный эффект оглушения (не стрелять, не
+// двигаться), но оружие остаётся в руках. Без флага mesa_no_disarm потеря
+// MOBILITY_HOLD в update_mobility выбивала бы все предметы через
+// drop_all_held_items - см. BLUEMOON EDIT в code/modules/mob/living/living_mobility.dm.
+/mob/living/var/mesa_no_disarm = FALSE
+
+/mob/living/proc/mesa_tank_stun(amount, updating = TRUE, ignore_canstun = FALSE)
+	// Флаг ДО Stun: apply_status_effect(updating=TRUE) внутри Stun синхронно
+	// зовёт update_mobility - без флага предметы выбивались до его установки.
+	mesa_no_disarm = TRUE
+	Stun(amount, updating, ignore_canstun)
+	if(!IsStun())
+		mesa_no_disarm = FALSE
+		return
+	// Окно защиты чуть длиннее стана; повторные удары продлевают его
+	// через TIMER_OVERRIDE. Если после снятия флага моб всё ещё выведен
+	// из строя по другой причине - update_mobility выбьет предметы штатно.
+	addtimer(CALLBACK(src, PROC_REF(mesa_tank_stun_end)), amount + 10, TIMER_UNIQUE | TIMER_STOPPABLE | TIMER_OVERRIDE)
+
+/mob/living/proc/mesa_tank_stun_end()
+	mesa_no_disarm = FALSE
+	update_mobility()
 
 /datum/ai_controller/hostile_adapter/mesa_tank
 	ai_pack_role = AI_ROLE_TANK
@@ -1041,7 +1064,7 @@
 	)
 	log_combat(src, victim, "attacked")
 	victim.apply_damage(40, BRUTE, null, forced = TRUE)
-	victim.Stun(2 SECONDS)
+	victim.mesa_tank_stun(2 SECONDS)
 	var/throwtarget = get_edge_target_turf(src, get_dir(src, get_step_away(victim, src)))
 	victim.throw_at(throwtarget, 3, 1, src)
 	attack_recovery_until = world.time + (2 SECONDS)

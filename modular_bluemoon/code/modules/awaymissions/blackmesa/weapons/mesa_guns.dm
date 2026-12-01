@@ -205,7 +205,9 @@
 /obj/item/projectile/bullet/p50/javelin_vdd_svz
 	name = "Javelin VDD SVZ bullet"
 	damage = 30
-	dismemberment = 5
+	// Без отрыва конечностей и ваншота в голову (баланс).
+	dismemberment = 0
+	can_head_gib = FALSE
 	hitsound = null
 /obj/item/projectile/bullet/p50/javelin_vdd_svz/prehit_pierce(atom/target)
 	if(ismob(target))
@@ -239,7 +241,9 @@
 
 /obj/item/projectile/bullet/p50/m4oa1
 	damage = 30
-	dismemberment = 5
+	// Без отрыва конечностей и ваншота в голову (баланс).
+	dismemberment = 0
+	can_head_gib = FALSE
 
 /obj/item/projectile/bullet/p50/m4oa1/process_hit(turf/T, atom/target, atom/bumped, hit_something = FALSE)
 	var/original_damage = damage

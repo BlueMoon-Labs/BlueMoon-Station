@@ -11261,6 +11261,7 @@
 	pixel_x = 7;
 	pixel_y = 20
 	},
+/obj/item/storage/firstaid/brute,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "dfq" = (
@@ -13050,11 +13051,17 @@
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
 "dCA" = (
-/obj/effect/turf_decal/siding/wideplating_new{
-	dir = 10
+/obj/effect/festive/street/streetlinenorth,
+/obj/structure/urbanismmachines{
+	pixel_x = -3;
+	pixel_y = 13
 	},
-/turf/open/floor/plasteel/rivets,
-/area/awaymission/ihategordon/outsideofmesa)
+/obj/structure/urbanismmachines{
+	pixel_x = 16;
+	pixel_y = 3
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "dCE" = (
 /obj/structure/urbanismeffect{
 	density = 1;
@@ -18606,6 +18613,16 @@
 	pixel_x = 6;
 	pixel_y = -10
 	},
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
+/obj/item/stack/sheet/mineral/sandbags,
 /turf/open/floor/plasteel/rivets/large,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "fdY" = (
@@ -21232,6 +21249,19 @@
 	pixel_x = 0;
 	pixel_y = 7
 	},
+/obj/item/hecusentry{
+	pixel_x = 0;
+	pixel_y = 7
+	},
+/obj/item/hecusentry{
+	pixel_x = 0;
+	pixel_y = 7
+	},
+/obj/item/hecusentry{
+	pixel_x = 0;
+	pixel_y = 7
+	},
+/obj/item/wrench/power,
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "fNq" = (
@@ -25349,6 +25379,14 @@
 	icon_state = "platingdmg2"
 	},
 /area/awaymission/ihategordon/rocks)
+"gWj" = (
+/obj/effect/festive/street/streetlineeast,
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 4
+	},
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "gWn" = (
 /obj/structure/urbanismeffect{
 	icon_state = "red_medium";
@@ -28367,10 +28405,14 @@
 /turf/open/indestructible,
 /area/awaymission/ihategordon/custom_walking)
 "hNi" = (
-/obj/effect/turf_decal/siding/wideplating_new{
-	dir = 4
+/obj/structure/fence/nocut{
+	resistance_flags = 115;
+	dir = 1;
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	layer = 4.8
 	},
-/turf/open/floor/plasteel/rivets,
+/turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
 "hNr" = (
 /obj/structure/urbanismeffect{
@@ -36717,6 +36759,7 @@
 	pixel_x = 8;
 	pixel_y = 3
 	},
+/obj/item/storage/firstaid/brute,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "kdx" = (
@@ -41666,6 +41709,7 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
+/obj/item/stack/medical/gauze/adv,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
 "lBi" = (
@@ -45999,6 +46043,11 @@
 	icon_state = "platingdmg1"
 	},
 /area/awaymission/ihategordon/big_offices)
+"mKR" = (
+/obj/structure/railing,
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker,
+/turf/open/indestructible/cobble,
+/area/awaymission/ihategordon/outsideofmesa)
 "mKY" = (
 /obj/structure/urbanismeffect{
 	icon_state = "red_medium";
@@ -49661,6 +49710,17 @@
 	pixel_y = 0
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"nJe" = (
+/obj/effect/festive/street/streetlinewest{
+	pixel_x = -1;
+	pixel_y = 0
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 8
+	},
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
+/turf/open/floor/plating/cobblestone,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "nJr" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
@@ -59189,6 +59249,7 @@
 /obj/machinery/door/poddoor{
 	id = "scisquad"
 	},
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "quN" = (
@@ -59930,6 +59991,7 @@
 /obj/machinery/door/poddoor{
 	id = "scisquad"
 	},
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "qGu" = (
@@ -67353,6 +67415,7 @@
 	pixel_x = -5;
 	pixel_y = -4
 	},
+/obj/item/stack/medical/gauze/adv,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "sNd" = (
@@ -68929,6 +68992,15 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/outsideofmesa)
+"tlG" = (
+/obj/structure/railing{
+	dir = 1;
+	pixel_x = 0;
+	pixel_y = -7
+	},
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker,
+/turf/open/indestructible/cobble,
+/area/awaymission/ihategordon/outsideofmesa)
 "tlL" = (
 /obj/structure/railing/unbreakable{
 	dir = 8
@@ -69136,6 +69208,13 @@
 	color = "#f7caa6"
 	},
 /area/awaymission/ihategordon/rocks)
+"tnX" = (
+/obj/structure/urbanismbigcrate{
+	pixel_x = 4;
+	pixel_y = 10
+	},
+/turf/open/floor/plating/ironsand,
+/area/awaymission/ihategordon/outsideofmesa)
 "tod" = (
 /obj/effect/turf_decal/siding/wideplating/light,
 /obj/effect/decal/cleanable/blood{
@@ -69248,14 +69327,18 @@
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/outsideofmesa)
 "tpU" = (
-/obj/structure/flora/rock/pile{
-	color = "#f79668"
+/obj/structure/railing/unbreakable{
+	dir = 1
 	},
-/obj/effect/turf_decal/siding/wideplating_new{
-	dir = 4
+/obj/structure/urbanismmachines{
+	pixel_x = -3;
+	pixel_y = 13
 	},
-/turf/open/floor/plasteel/rivets,
-/area/awaymission/ihategordon/outsideofmesa)
+/turf/open/floor/plasteel{
+	icon = 'modular_splurt/icons/turf/layenia.dmi';
+	icon_state = "concrete2"
+	},
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "tpW" = (
 /obj/structure/urbanismeffect{
 	icon_state = "red_small";
@@ -71512,6 +71595,23 @@
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
 /area/awaymission/ihategordon/outsideofmesa)
+"tYt" = (
+/obj/structure/railing/unbreakable{
+	dir = 1
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = 11;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel{
+	icon = 'modular_splurt/icons/turf/layenia.dmi';
+	icon_state = "concrete2"
+	},
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "tYw" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -71631,6 +71731,21 @@
 /obj/structure/flora/junglebush,
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
+"tZt" = (
+/obj/item/gun/ballistic/revolver/grenadelauncher/unrestricted{
+	pixel_x = -4;
+	pixel_y = -11
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = -3;
+	pixel_y = 13
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = 16;
+	pixel_y = 3
+	},
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "tZw" = (
 /obj/structure/urbanismbigcrate/alt{
 	icon = 'modular_bluemoon/icons/obj/structures/mesa_plants.dmi';
@@ -73772,10 +73887,11 @@
 /turf/open/floor/catwalk_floor,
 /area/awaymission/ihategordon/rocks)
 "uHp" = (
-/obj/effect/turf_decal/siding/wideplating_new{
-	dir = 8
+/obj/structure/urbanismbigcrate{
+	pixel_x = 4;
+	pixel_y = 4
 	},
-/turf/open/floor/plasteel/rivets,
+/turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
 "uHt" = (
 /obj/effect/turf_decal/stripes,
@@ -74312,11 +74428,13 @@
 /turf/open/floor/plasteel/rivets/large,
 /area/awaymission/ihategordon/big_offices)
 "uPv" = (
-/obj/effect/turf_decal/siding/wideplating_new{
-	dir = 6
+/obj/effect/festive/street/streetlinenorth,
+/obj/structure/urbanismmachines{
+	pixel_x = -3;
+	pixel_y = 13
 	},
-/turf/open/floor/plasteel/rivets,
-/area/awaymission/ihategordon/outsideofmesa)
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "uPx" = (
 /obj/effect/turf_decal/siding/wideplating_new{
 	color = "#454545";
@@ -75908,6 +76026,19 @@
 	},
 /turf/open/floor/plating/ironsand,
 /area/awaymission/ihategordon/outsideofmesa)
+"vpH" = (
+/obj/structure/railing/unbreakable{
+	dir = 1
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = 2;
+	pixel_y = 1
+	},
+/turf/open/floor/plasteel{
+	icon = 'modular_splurt/icons/turf/layenia.dmi';
+	icon_state = "concrete2"
+	},
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "vpI" = (
 /obj/effect/turf_decal/trimline/brown/filled/warning{
 	dir = 8
@@ -80230,6 +80361,10 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"wBj" = (
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker,
+/turf/open/indestructible/cobble,
+/area/awaymission/ihategordon/outsideofmesa)
 "wBo" = (
 /obj/structure/urbanismbigcrate{
 	pixel_x = 0;
@@ -80291,6 +80426,10 @@
 /obj/structure/urbanismbigcrate,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/big_offices)
+"wCx" = (
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
+/turf/open/floor/plating/cobblestone/sidewalk,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "wCD" = (
 /obj/structure/rockpilemesa{
 	color = "#4cfbfb";
@@ -80743,6 +80882,7 @@
 /obj/machinery/door/poddoor{
 	id = "scisquad"
 	},
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/dorm_rooms)
 "wIx" = (
@@ -81405,6 +81545,10 @@
 	},
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
+"wRy" = (
+/obj/effect/awaymission/blackmesa/conflict_zone_marker,
+/turf/open/floor/plating/cobblestone,
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "wRF" = (
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 10
@@ -83290,6 +83434,20 @@
 /obj/effect/decal/cleanable/glass,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/ihategordon/big_offices)
+"xwb" = (
+/obj/structure/lattice,
+/obj/structure/urbanismmachines{
+	pixel_x = -3;
+	pixel_y = 13
+	},
+/obj/structure/urbanismmachines{
+	pixel_x = 16;
+	pixel_y = 4
+	},
+/turf/open/floor/plating{
+	icon_state = "platingdmg3"
+	},
+/area/awaymission/ihategordon/outsideofmesa/restricted_zone/apache)
 "xwm" = (
 /obj/structure/urbanismbigcrate/alt{
 	icon_state = "boxalt2";
@@ -85991,6 +86149,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/effect/turf_decal/trimline/dark/filled/line,
 /obj/structure/table/reinforced,
+/obj/item/storage/firstaid/fire,
 /turf/open/floor/plasteel/rivets,
 /area/awaymission/ihategordon/dorm_rooms)
 "ykf" = (
@@ -152222,9 +152381,9 @@ nUr
 nUr
 nUr
 nUr
-bpc
-bpc
-bpc
+nUr
+nUr
+nUr
 bpc
 bpc
 bpc
@@ -152479,7 +152638,7 @@ nUr
 nUr
 nUr
 nUr
-bpc
+nUr
 bpc
 bpc
 bpc
@@ -152989,9 +153148,9 @@ qIh
 wxf
 pjf
 fMA
-nUr
-nUr
-sFP
+aWI
+vPV
+wxf
 frD
 glv
 bpc
@@ -153245,10 +153404,10 @@ bpc
 bpc
 bpc
 bpc
-aWI
-nUr
-nUr
-iyT
+bpc
+bpc
+bpc
+hNi
 qxy
 bpc
 vQH
@@ -153502,10 +153661,10 @@ mrh
 qsK
 vQH
 bpc
-nqK
-nUr
-nUr
-iyT
+bpc
+bpc
+bpc
+hNi
 bPf
 bpc
 bpc
@@ -153759,10 +153918,10 @@ bpc
 bpc
 glv
 tfc
-ntp
-nUr
-nUr
-iyT
+bpc
+bpc
+bpc
+hNi
 aEr
 bpc
 bpc
@@ -154016,10 +154175,10 @@ bpc
 bpc
 bpc
 bpc
-twj
-nUr
-nUr
-iyT
+bpc
+bpc
+bpc
+hNi
 bPf
 vQH
 bpc
@@ -154273,10 +154432,10 @@ inL
 bpc
 glv
 bpc
-ntp
-nUr
-nUr
-iyT
+bpc
+bpc
+bpc
+hNi
 bPf
 bpc
 bpc
@@ -154530,10 +154689,10 @@ bpc
 nDS
 bpc
 bpc
+bpc
 aML
-nUr
-nUr
-sFP
+nqK
+wxf
 nUt
 bpc
 bpc
@@ -155044,11 +155203,11 @@ tKj
 tKj
 kHx
 glv
-bpc
-nUr
-nUr
 uHp
-dCA
+nUr
+nUr
+vPV
+vPV
 bpc
 bpc
 bpc
@@ -155301,11 +155460,11 @@ tKj
 tKj
 kHx
 bpc
-bpc
+tnX
 nUr
-tpU
-hNi
-uPv
+vPV
+vPV
+vPV
 vPV
 vPV
 vPV
@@ -155682,8 +155841,8 @@ uru
 leu
 leu
 leu
-fWh
-fWh
+wCx
+wCx
 wxf
 ycZ
 ycZ
@@ -156710,8 +156869,8 @@ leu
 leu
 leu
 leu
-fWh
-fWh
+wCx
+wCx
 wxf
 wxf
 wxf
@@ -156966,7 +157125,7 @@ wyB
 lIg
 fWh
 fWh
-fWh
+wCx
 fWh
 fWh
 rrT
@@ -157223,7 +157382,7 @@ fWh
 lIg
 fWh
 fWh
-fWh
+wCx
 fWh
 fWh
 ivd
@@ -157480,7 +157639,7 @@ iaB
 dAD
 iaB
 iaB
-iaB
+nJe
 iaB
 iaB
 eVN
@@ -157737,7 +157896,7 @@ npi
 vqW
 npi
 npi
-npi
+wRy
 npi
 npi
 vmX
@@ -157994,7 +158153,7 @@ npi
 npi
 npi
 npi
-npi
+wRy
 npi
 npi
 vmX
@@ -158251,7 +158410,7 @@ npi
 npi
 npi
 npi
-npi
+wRy
 npi
 npi
 vmX
@@ -158508,7 +158667,7 @@ npi
 npi
 npi
 npi
-npi
+wRy
 npi
 nLb
 vmX
@@ -158765,7 +158924,7 @@ xkb
 xkb
 xkb
 xkb
-xkb
+gWj
 xkb
 xkb
 mtY
@@ -158894,10 +159053,10 @@ wxf
 wFE
 wFE
 wFE
-rDq
-kbO
-kbO
-uWh
+tlG
+wBj
+wBj
+mKR
 wFE
 wFE
 sFP
@@ -159022,7 +159181,7 @@ fWh
 fWh
 fWh
 fWh
-fWh
+wCx
 fWh
 fWh
 ivd
@@ -159279,7 +159438,7 @@ fWh
 fWh
 fWh
 fWh
-fWh
+wCx
 fWh
 fWh
 rrT
@@ -162705,7 +162864,7 @@ uAN
 uAN
 uAN
 uAN
-udz
+tYt
 rUb
 xiP
 pVo
@@ -162962,7 +163121,7 @@ uAN
 eVv
 uAN
 uAN
-udz
+vpH
 nBr
 mAE
 njl
@@ -163219,7 +163378,7 @@ uAN
 uAN
 uAN
 uAN
-udz
+tpU
 tjE
 mAE
 pwW
@@ -165534,8 +165693,8 @@ uAN
 uAN
 udz
 nAt
-xxR
-fgT
+xwb
+tZt
 fSr
 aWO
 xxR
@@ -168874,7 +169033,7 @@ uAN
 uAN
 uAN
 udz
-nAt
+dCA
 rCC
 rCC
 rCC
@@ -169645,7 +169804,7 @@ cHz
 tMA
 uAN
 udz
-nAt
+uPv
 whM
 mAE
 ouv

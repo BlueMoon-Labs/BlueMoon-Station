@@ -29,11 +29,18 @@
 	var/datum/species/user_species = user.client.prefs.pref_species
 	if(!user_species)
 		return .
-	if(initial(user_species.id) != restricted_species)
+	if(!species_is_allowed(user_species))
 		if(!silent)
 			to_chat(user, span_warning("Этот гост-роль разрешает только расу: [restricted_species]. Ваша текущая раса: [initial(user_species.name)]."))
 		return FALSE
 	return TRUE
+
+// Раса допускается, если совпадает id вида или его категория (SPECIES_CATEGORY_BASIC = "human",
+// поэтому дварфы и прочие человекоподобные раунтстарт-виды тоже проходят).
+/obj/effect/mob_spawn/human/black_mesa/proc/species_is_allowed(datum/species/S)
+	if(!S || !restricted_species)
+		return FALSE
+	return initial(S.id) == restricted_species || S.species_category == restricted_species
 
 // Общие проверки допуска из /obj/effect/mob_spawn/attack_ghost. Ветка
 // случайного персонажа обходит allow_spawn (там стоит проверка расы),
@@ -56,10 +63,10 @@
 	var/datum/species/user_species = user.client.prefs.pref_species
 	if(!user_species)
 		return ..()
-	if(initial(user_species.id) != restricted_species)
+	if(!species_is_allowed(user_species))
 		if(!ghost_role_allowed(user))
 			return
-		var/warning = tgui_alert(user, "Этот гост-роль разрешает только расу: [restricted_species]. Ваша текущая раса: [initial(user_species.name)].\n\nВы хотите зайти за случайно сгенерированного персонажа расы [restricted_species]?", "Ограничение расы", list("Да", "Нет"))
+		var/warning = tgui_alert(user, "Этот гост-роль разрешает только расу: [restricted_species]. Ваша текущая раса: [initial(user_species.name)].\n\nВы хотите зайти за своего персонажа в облике расы [restricted_species]?", "Ограничение расы", list("Да", "Нет"))
 		if(warning != "Да")
 			return
 		if(!uses)
@@ -73,7 +80,11 @@
 				NP.close_spawn_windows()
 				NP.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 		log_game("[key_name(user)] становится [name]!")
-		create(ckey = user.ckey, load_character = FALSE, skip_appearance = TRUE)
+		// Спавним ИХ персонажа (load_character = TRUE): иначе create_dna()
+		// оставляет случайный раундстарт-вид, а не его облик. Если вид из
+		// префов не проходит restricted_species - в human переведёт
+		// special_post_appearance ниже.
+		create(ckey = user.ckey, load_character = TRUE)
 		return
 	// Если раса совпадает - просто вызываем родительский метод без изменений (позволяет загрузить своего персонажа)
 	return ..()
@@ -84,6 +95,18 @@
 		return
 	spawned_human.grant_language(/datum/language/modular_sand/solcommon, source = LANGUAGE_MIND)
 	spawned_human.remove_language(/datum/language/common)
+
+// Все обитатели Чёрной Мезы - люди. Моб спавнится со случайным раундстарт-видом
+// (create_dna берёт pick(GLOB.roundstart_races)), а load_client_appearance при
+// load_character возвращает вид из префов игрока - оба случая могут дать
+// не-human расу с хвостом/крыльями. Переводим в человеческий облик после
+// загрузки префов и квирков, но только если вид не проходит restricted_species.
+/obj/effect/mob_spawn/human/black_mesa/special_post_appearance(mob/H)
+	if(ishuman(H) && restricted_species)
+		var/mob/living/carbon/human/Human = H
+		if(Human.dna?.species && !species_is_allowed(Human.dna.species))
+			Human.set_species(/datum/species/human)
+	. = ..()
 
 /datum/outfit/science_team
 	name = "science team member"
@@ -192,7 +215,16 @@
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_SEC_DOORS, ACCESS_SECURITY, ACCESS_BRIG, ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS, ACCESS_RD)
 
 
-//ХЕКУ
+// =============================================================================
+// ХЕКУ
+// =============================================================================
+
+// Реестр всех спавнеров подтипа /hecu (гранаты, breachер, medic, engineer,
+// leader, machinegunner, sniper, blackops, lost). Нужен маркеру
+// hecu_retreat_marker для полной зачистки гост-ролей HECU. var/static
+// недоступен по typepath из других типов - список живёт в GLOB, как
+// GLOB.mesa_bombardment_strikes в mesa_trigger_zones.dm.
+GLOBAL_VAR_INIT(mesa_hecu_role_spawners, list())
 
 /obj/effect/mob_spawn/human/black_mesa/hecu
 	name = "HECU grunt"
@@ -214,7 +246,15 @@
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
 	max_integrity = 80
 
-// Пятиминутный кулдаун после смерти для боевых sleeper-ролей HECU и Black Ops.
+/obj/effect/mob_spawn/human/black_mesa/hecu/Initialize(mapload)
+	. = ..()
+	GLOB.mesa_hecu_role_spawners += src
+
+/obj/effect/mob_spawn/human/black_mesa/hecu/Destroy()
+	GLOB.mesa_hecu_role_spawners -= src
+	. = ..()
+
+// 100-секундный кулдаун после смерти для боевых sleeper-ролей HECU и Black Ops.
 // Дезертир (/hecu/lost, faction = null) и обычные роли Месы этот proc не
 // наследуют или пропускают проверкой по фракции.
 // Проверка стоит в attack_ghost, а не в allow_spawn: ветка black_mesa/attack_ghost

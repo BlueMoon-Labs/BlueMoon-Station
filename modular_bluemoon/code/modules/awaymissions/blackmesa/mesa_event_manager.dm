@@ -1,6 +1,6 @@
 GLOBAL_VAR_INIT(zombie_director, null)
 
-#define HECU_SLEEPER_DEATH_COOLDOWN 5 MINUTES
+#define HECU_SLEEPER_DEATH_COOLDOWN 100 SECONDS
 
 // =============================================================================
 // FORWARD DECLARATIONS (ПРОТОТИПЫ)
@@ -20,6 +20,9 @@ SUBSYSTEM_DEF(blackmesa_events)
 	var/hecu_conflict_round_start_time
 	var/list/hecu_role_landmarks = list()
 	var/hecu_roles_activated = FALSE
+	// Ставит маркер hecu_retreat_marker: после "потери связи с HECU" война
+	// больше не должна выставлять machinegunner/sniper спавнеры.
+	var/hecu_roles_purged = FALSE
 	// HECU ghost roles that appear mid-round via hecu_role_spawn landmarks.
 	// Excludes the deserter (/hecu/lost) and the war-only sniper/machinegunner.
 	var/list/hecu_role_landmark_types = list(
@@ -141,11 +144,9 @@ var/ihategordon_zone_pad = 8
 	for(var/mob/M in GLOB.player_list)
 		if(!M || isnewplayer(M) || !isliving(M) || M.stat == DEAD)
 			continue
-		var/area/A = get_area(M)
-		var/turf/MT = get_turf(M)
-		if(!A || !MT)
-			continue
-		if(istype(A, /area/awaymission/ihategordon) || mesa_turf_in_mission(MT))
+		// Единая проверка с mesa_actor_in_zone:(area/turf-фолбэк) - игрок на
+		// безarea-турфе внутри границ миссии тоже считается "на месе".
+		if(mesa_actor_in_zone(M))
 			return TRUE
 	return FALSE
 
@@ -164,13 +165,10 @@ var/ihategordon_zone_pad = 8
 			continue
 		if(isnewplayer(M))
 			continue
-		var/area/A = get_area(M)
-		if(!A)
-			continue
-		var/turf/MT = get_turf(M)
-		if(!MT)
-			continue
-		if(!istype(A, /area/awaymission/ihategordon) && !mesa_turf_in_mission(MT))
+		// Та же проверка, что у трансивера (mesa_actor_in_zone): area/ihategordon
+		// ИЛИ тайл миссии вне area. Раньше тут был ранний continue при !A - игрок
+		// на безarea-турфе внутри границ миссии не получал объявления вообще.
+		if(!mesa_actor_in_zone(M))
 			continue
 		if(excluded_faction && isliving(M))
 			var/mob/living/living_mob = M
@@ -182,6 +180,30 @@ var/ihategordon_zone_pad = 8
 			SEND_SOUND(M, s)
 
 	log_world("mesa_announce: '[title]' - notified [players_notified] players in Black Mesa area")
+
+// Объявление войны/перемирия HECU - в стилистике priority_announcement
+// (тот же блок, что у объявлений ССО/синдиката), но с фильтром по зоне
+// Сектора H. Звук идёт через send_announcement_sound - учитывает тумблер
+// SOUND_ANNOUNCEMENTS и ползунок громкости объявлений.
+/datum/controller/subsystem/blackmesa_events/proc/mesa_conflict_announce(text, title = "", sound_path = null, excluded_faction = null, important = FALSE)
+	if(!text)
+		return
+	var/announcement = build_priority_announcement(text, title, type = null, sender_override = "HECU COMMAND", has_important_message = important)
+	var/list/listeners = list()
+	for(var/mob/M in GLOB.player_list)
+		if(!M || isnewplayer(M))
+			continue
+		if(!mesa_actor_in_zone(M))
+			continue
+		if(excluded_faction && isliving(M))
+			var/mob/living/living_mob = M
+			if(excluded_faction in living_mob.faction)
+				continue
+		to_chat(M, announcement)
+		if(M.client)
+			listeners += M.client
+	send_announcement_sound(sound_path, "announcements", listeners)
+	log_world("mesa_conflict_announce: '[title]' - notified [listeners.len] players in Black Mesa area")
 
 // Единая проверка "игрок в зоне Сектора H" для трансивера и declare_hecu_conflict:
 // area/ihategordon ИЛИ тайл миссии вне area (турфы /area/space - тамбур, скалы).
@@ -216,26 +238,32 @@ var/ihategordon_zone_pad = 8
 			announcement = "Командование HECU объявляет перемирие. Из-за установления перемирия конфликт между HECU и персоналом Сектора H невозможен. Всем сотрудникам, кроме HECU, оставаться в гейте и соблюдать указания командования."
 
 	if(conflict_mode == "war")
-		mesa_announce(announcement, "HECU: ОБЪЯВЛЕНИЕ ВОЙНЫ", 'modular_bluemoon/sound/ambience/mesa/hecudanger.ogg')
+		mesa_conflict_announce(
+			announcement,
+			"HECU: ОБЪЯВЛЕНИЕ ВОЙНЫ",
+			'modular_bluemoon/sound/ambience/mesa/hecudanger.ogg',
+			important = TRUE,
+		)
 		issue_hecu_orders(
 			"Приказ HECU: уничтожить экспедиторов и учёных Чёрной Мезы, находившихся в гейте в момент объявления войны.",
 			"Уничтожить экспедиторов и учёных Чёрной Мезы, находившихся в Секторе H в момент объявления войны.",
 		)
-		spawn_conflict_ghost_roles(
-			/obj/effect/mob_spawn/human/black_mesa/hecu/machinegunner,
-			/obj/effect/landmark/awaymission/blackmesa/hecu_machinegunner_spawn,
-			1,
-			"HECU: пулемётчик прибыл",
-		)
-		spawn_conflict_ghost_roles(
-			/obj/effect/mob_spawn/human/black_mesa/hecu/sniper,
-			/obj/effect/landmark/awaymission/blackmesa/hecu_sniper_spawn,
-			1,
-			"HECU: снайпер прибыл",
-		)
+		if(!hecu_roles_purged)
+			spawn_conflict_ghost_roles(
+				/obj/effect/mob_spawn/human/black_mesa/hecu/machinegunner,
+				/obj/effect/landmark/awaymission/blackmesa/hecu_machinegunner_spawn,
+				1,
+				"HECU: пулемётчик прибыл",
+			)
+			spawn_conflict_ghost_roles(
+				/obj/effect/mob_spawn/human/black_mesa/hecu/sniper,
+				/obj/effect/landmark/awaymission/blackmesa/hecu_sniper_spawn,
+				1,
+				"HECU: снайпер прибыл",
+			)
 		return TRUE
 
-	mesa_announce(
+	mesa_conflict_announce(
 		announcement,
 		"HECU: ПЕРЕМИРИЕ",
 		'modular_bluemoon/sound/ambience/mesa/BMAS1.ogg',
@@ -445,3 +473,78 @@ var/ihategordon_zone_pad = 8
 /datum/controller/subsystem/blackmesa_events/proc/initialize_zombie_director()
 	if(!GLOB.zombie_director)
 		GLOB.zombie_director = new /datum/ai_director/zombie_mission()
+
+// =============================================================================
+// CONFLICT ZONE MARKERS
+// Одноразовые невидимые метки, расставленные на карте вручную в DreamMaker
+// (авто-расстановка убрана по запросу). При пересечении игроком после
+// объявления войны/перемирия весь Сектор H получает крупное цветное
+// сообщение и звук warsound.ogg. Метки удаляются при первом срабатывании.
+// Тип - /obj/effect/awaymission/blackmesa/conflict_zone_marker
+// (см. mesa_trigger_zones.dm; landmark-атомы не получают Crossed()).
+// =============================================================================
+
+// Крупное цветное предупреждение для всех игроков в Секторе H при пересечении
+// метки границы conflict-зоны. Зелёным - при перемирии, красным - при войне.
+/datum/controller/subsystem/blackmesa_events/proc/mesa_conflict_zone_warning(mode)
+	var/text
+	var/class
+	if(mode == "war")
+		text = "Они ждут вас. И они хотят вас убить. Открывайте огонь на поражение и уничтожайте капсулы, что-бы подкрепление не прибыло"
+		class = "boldannounce"
+	else
+		text = "Вы чувствуете себя в безопасности. кажется, дальше по пути вас атаковать не будут"
+		class = "greenannounce"
+	var/announcement = "<h2><span class='[class] big'><b>[html_encode(text)]</b></span></h2>"
+	var/list/listeners = list()
+	for(var/mob/M in GLOB.player_list)
+		if(!M || isnewplayer(M))
+			continue
+		if(!mesa_actor_in_zone(M))
+			continue
+		to_chat(M, announcement)
+		if(M.client)
+			listeners += M.client
+	send_announcement_sound('modular_bluemoon/sound/ambience/mesa/war/warsound.ogg', "announcements", listeners)
+	log_world("mesa_conflict_zone_warning: mode=[mode] - notified [listeners.len] players")
+
+// =============================================================================
+// HECU RETREAT
+// Вызывается одноразовым маркером hecu_retreat_marker (mesa_trigger_zones.dm).
+// Удаляет все спавнеры гост-ролей фракции HECU и гасит ещё не активированные
+// hecu_role_spawn-лендмарки, чтобы activate_hecu_roles не выставил их повторно.
+// Дезертир (/hecu/lost, faction = null) и Black Ops (FACTION_BLACKOPS)
+// под фильтр не попадают и остаются доступными.
+// =============================================================================
+
+/datum/controller/subsystem/blackmesa_events/proc/mesa_hecu_retreat()
+	var/removed = 0
+	var/list/all_spawners = GLOB.mesa_hecu_role_spawners
+	if(all_spawners)
+		for(var/obj/effect/mob_spawn/human/black_mesa/hecu/spawner in all_spawners.Copy())
+			if(QDELETED(spawner))
+				all_spawners -= spawner
+				continue
+			if(!(spawner.faction && (FACTION_HECU in spawner.faction)))
+				continue
+			qdel(spawner)
+			removed++
+	// Гасим role-лендмарки: и уже собранные в hecu_role_landmarks, и
+	// лежащие на карте, но ещё не собранные collect_hecu_role_landmarks
+	// (он отработает только при следующем activate_hecu_roles).
+	for(var/obj/effect/landmark/awaymission/blackmesa/hecu_role_spawn/L in GLOB.landmarks_list.Copy())
+		if(!QDELETED(L))
+			qdel(L)
+	for(var/obj/effect/landmark/awaymission/blackmesa/hecu_role_spawn/L in hecu_role_landmarks.Copy())
+		if(QDELETED(L))
+			hecu_role_landmarks -= L
+	// Блокируем повторную активацию: activate_hecu_roles() ранним выходом
+	// не даст deploy_hecu_role_landmarks() выставить лендмарки заново.
+	hecu_roles_activated = TRUE
+	hecu_roles_purged = TRUE
+	mesa_announce(
+		"Связь с отрядом HECU была потеряна. приказ об отступлении всё ещё в силе",
+		"ГЛАВНОЕ КОМАНДОВАНИЕ ОБЪЯВЛЯЕТ",
+		'modular_bluemoon/sound/ambience/mesa/BMAS1.ogg',
+	)
+	log_world("mesa_hecu_retreat: removed [removed] HECU ghost role spawners")

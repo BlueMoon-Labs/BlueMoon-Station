@@ -251,6 +251,81 @@
 			qdel(T)
 
 // =============================================================================
+// CONFLICT ZONE MARKERS
+// Одноразовые метки на границе restricted_zone. Когда игрок пересекает метку
+// после объявления войны/перемирия HECU, все в Секторе H получают крупное
+// цветное сообщение и звук warsound.ogg. Метка удаляется при срабатывании.
+// Тип - /obj/effect, а не landmark: landmark-атомы не получают Crossed()
+// (см. комментарий у difficulty_trigger выше).
+// =============================================================================
+
+/obj/effect/awaymission/blackmesa/conflict_zone_marker
+	name = "Conflict Zone Marker"
+	icon = 'icons/effects/landmarks_static.dmi'
+	icon_state = "x4"
+	invisibility = INVISIBILITY_ABSTRACT // Completely invisible to players
+	anchored = TRUE
+	density = FALSE
+	layer = TURF_LAYER
+	var/triggered = FALSE
+
+// Initialize с qdel по area убран: внешние турфы гейта - /area/space или
+// вообще без area, и метка умирала при спавне. Crossed и так проверяет
+// зону пересекающего игрока через mesa_actor_in_zone (area + границы миссии).
+/obj/effect/awaymission/blackmesa/conflict_zone_marker/Crossed(atom/movable/AM)
+	. = ..()
+	if(triggered || QDELETED(src))
+		return
+	if(!AM || !isliving(AM))
+		return
+	var/mob/living/L = AM
+	if(!L.client || L.stat == DEAD || isnewplayer(L))
+		return
+	if(!SSblackmesa_events)
+		return
+	var/mode = SSblackmesa_events.hecu_conflict_mode
+	// Метка срабатывает только внутри Сектора H и только когда конфликт
+	// уже объявлен - до этого она ждёт на месте.
+	if(!SSblackmesa_events.mesa_actor_in_zone(L) || !mode)
+		return
+	triggered = TRUE
+	qdel(src)
+	SSblackmesa_events.mesa_conflict_zone_warning(mode)
+
+// =============================================================================
+// HECU RETREAT MARKER
+// Одноразовая метка (ставится на карту вручную): при пересечении игроком
+// удаляет все гост-роли HECU кроме дезертира и выдаёт объявление BMAS
+// о потере связи с отрядом. Метка удаляется при срабатывании.
+// =============================================================================
+
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker
+	name = "HECU Retreat Marker"
+	icon = 'icons/effects/landmarks_static.dmi'
+	icon_state = "x4"
+	invisibility = INVISIBILITY_ABSTRACT // Completely invisible to players
+	anchored = TRUE
+	density = FALSE
+	layer = TURF_LAYER
+	var/triggered = FALSE
+
+// Initialize с qdel по area убран - см. комментарий у conflict_zone_marker.
+/obj/effect/awaymission/blackmesa/hecu_retreat_marker/Crossed(atom/movable/AM)
+	. = ..()
+	if(triggered || QDELETED(src))
+		return
+	if(!AM || !isliving(AM))
+		return
+	var/mob/living/L = AM
+	if(!L.client || L.stat == DEAD || isnewplayer(L))
+		return
+	if(!SSblackmesa_events || !SSblackmesa_events.mesa_actor_in_zone(L))
+		return
+	triggered = TRUE
+	qdel(src)
+	SSblackmesa_events.mesa_hecu_retreat()
+
+// =============================================================================
 // BOMBARDMENT TRIGGER ZONES
 // Progressive bombardment system for ihategordon mission
 // Logic: initiator trigger activates mode, strike triggers drop missiles on their location
