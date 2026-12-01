@@ -93,6 +93,7 @@ SUBSYSTEM_DEF(persistence)
  * Legacy map persistence systems also use this.
  */
 /datum/controller/subsystem/persistence/proc/SaveGamePersistence()
+	SSai_networks.save_benchmark_history()
 	CollectMedals()
 	CollectChiselMessages()
 	SavePhotoPersistence()						//THIS IS PERSISTENCE, NOT THE LOGGING PORTION.

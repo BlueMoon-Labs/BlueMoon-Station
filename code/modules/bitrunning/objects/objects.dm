@@ -706,6 +706,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		completion_loot_cache = completed_domain.completion_loot
 		rewards_multiplier_cache = rewards_multiplier
 	. = ..()
+	add_ai_research_archive(completed_domain)
 	playsound(src, 'sound/magic/blink.ogg', 50, TRUE)
 
 // Крэйт с наградой: руда зависит от очков домена и множителя.

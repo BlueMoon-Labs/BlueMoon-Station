@@ -342,6 +342,8 @@ SUBSYSTEM_DEF(ticker)
 
 	CHECK_TICK
 	GLOB.start_landmarks_list = shuffle(GLOB.start_landmarks_list) //Shuffle the order of spawn points so they dont always predictably spawn bottom-up and right-to-left
+	if(CONFIG_GET(flag/allow_ai))
+		setup_station_ai_infrastructure()
 	// Порядок стадий менять нельзя: экипировка ждёт созданных персонажей, манифест -
 	// экипированных, перенос ключей - записанных в манифест. Уступать тик между
 	// стадиями и внутри них - можно, каждая стадия сама по себе атомарной не является.
