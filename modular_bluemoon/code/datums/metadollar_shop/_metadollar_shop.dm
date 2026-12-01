@@ -98,10 +98,14 @@
 /datum/asset/spritesheet_batched/metadollar_shop/proc/sprite_id(entry_type)
 	return replacetext(copytext("[entry_type]", 2), "/", "-")
 
+#define METADOLLAR_SHOP_PREVIEW_TYPE(entry) (istype(entry, /datum/metadollar_shop_item/item/antag_token) \
+	? astype(entry, /datum/metadollar_shop_item/item/antag_token).token_spawn_type \
+	: entry.spawn_type)
+
 /datum/asset/spritesheet_batched/metadollar_shop/create_spritesheets()
 	for(var/entry_type in subtypesof(/datum/metadollar_shop_item/item))
 		var/datum/metadollar_shop_item/item/entry = new entry_type()
-		var/obj/item/preview_type = entry.get_preview_type()
+		var/obj/item/preview_type = METADOLLAR_SHOP_PREVIEW_TYPE(entry)
 		var/preview_icon_state = entry.preview_icon_state
 		qdel(entry)
 		if(!preview_type)
@@ -111,3 +115,5 @@
 		if(!icon_file || copytext("[icon_file]", -4) != ".dmi" || !length(icon_state) || !icon_exists(icon_file, icon_state))
 			continue
 		insert_icon(sprite_id(entry_type), uni_icon(icon_file, icon_state, SOUTH, color = initial(preview_type.color)))
+
+#undef METADOLLAR_SHOP_PREVIEW_TYPE

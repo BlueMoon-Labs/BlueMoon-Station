@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { KEY_ESCAPE, KEY_TAB } from 'common/keycodes';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Button, Icon, Modal, Section } from '../components';
@@ -64,10 +65,21 @@ export const MetadollarShop = () => {
   const [query, setQuery] = useState('');
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const resultsRef = useRef(null);
+  const leaderboardTriggerRef = useRef(null);
+  const closeLeaderboardRef = useRef(null);
   const catalog = inteqMode ? smuggle : legit;
   const search = normalizeSearch(query.trim());
   const results = catalog.filter((entry) =>
     normalizeSearch(`${entry.name} ${entry.desc}`).includes(search));
+
+  useLayoutEffect(() => {
+    if (showLeaderboard) {
+      closeLeaderboardRef.current?.focus();
+    } else {
+      leaderboardTriggerRef.current?.focus();
+      leaderboardTriggerRef.current = null;
+    }
+  }, [showLeaderboard]);
 
   const updateQuery = (value) => {
     setQuery(value);
@@ -84,14 +96,21 @@ export const MetadollarShop = () => {
   return (
     <Window width={660} height={600} theme={inteqMode ? 'inteq' : 'ntos'} title="Метамагазин">
       <Window.Content fitted className="MetadollarShop">
-        <header className="MetadollarShop__header">
+        <header className="MetadollarShop__header" inert={showLeaderboard}>
           <div className="MetadollarShop__balanceBar">
             <div className="MetadollarShop__balance">
               <span>Ваш баланс</span>
               <strong>{formatAmount(balance)}</strong>
             </div>
             <div className="MetadollarShop__actions">
-              <Button role="button" icon="trophy" onClick={() => setShowLeaderboard(true)}>
+              <Button
+                role="button"
+                icon="trophy"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  leaderboardTriggerRef.current = event.currentTarget;
+                  setShowLeaderboard(true);
+                }}>
                 Топ-5
               </Button>
               <Button role="button" icon="wallet" onClick={() => act('topup')}>
@@ -140,7 +159,13 @@ export const MetadollarShop = () => {
             </span>
           </div>
         </header>
-        <Section className="MetadollarShop__results" fill fitted scrollable scrollableRef={resultsRef}>
+        <Section
+          className="MetadollarShop__results"
+          fill
+          fitted
+          scrollable
+          scrollableRef={resultsRef}
+          inert={showLeaderboard}>
           {results.length > 0 ? (
             <div className="MetadollarShop__grid">
               {results.map((entry) => (
@@ -160,7 +185,22 @@ export const MetadollarShop = () => {
           )}
         </Section>
         {showLeaderboard && (
-          <Modal className="MetadollarShop__leaderboard" role="dialog" aria-label="Топ-5 по метадолларам">
+          <Modal
+            className="MetadollarShop__leaderboard"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Топ-5 по метадолларам"
+            onKeyDown={(event) => {
+              if (event.key === KEY_TAB) {
+                // «Закрыть» — единственная кнопка диалога.
+                event.preventDefault();
+                event.stopPropagation();
+              } else if (event.key === KEY_ESCAPE) {
+                event.preventDefault();
+                event.stopPropagation();
+                setShowLeaderboard(false);
+              }
+            }}>
             <h2><Icon name="trophy" /> Топ-5 по метадолларам</h2>
             {leaderboard.length > 0 ? (
               <ol>
@@ -172,7 +212,9 @@ export const MetadollarShop = () => {
                 ))}
               </ol>
             ) : <p>Пока нет данных.</p>}
-            <Button role="button" onClick={() => setShowLeaderboard(false)}>Закрыть</Button>
+            <Button ref={closeLeaderboardRef} role="button" onClick={() => setShowLeaderboard(false)}>
+              Закрыть
+            </Button>
           </Modal>
         )}
       </Window.Content>

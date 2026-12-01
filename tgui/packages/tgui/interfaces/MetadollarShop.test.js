@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, within } from '@testing-library/react';
 import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 
 import { backendReducer, backendUpdate } from '../backend';
@@ -65,4 +65,28 @@ test('покупка недоступна, пока не выполнены об
     type: 'act/buy',
     payload: JSON.stringify({ id: token.id }),
   }));
+});
+
+test('Топ-5 удерживает фокус внутри диалога и возвращает его при закрытии', () => {
+  const ui = setup();
+  const trigger = ui.getByRole('button', { name: 'Топ-5' });
+  const topup = ui.getByRole('button', { name: 'Пополнить счёт' });
+  const buy = ui.getByRole('button', { name: /Купить: Перчатки/ });
+
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'Enter' });
+  const dialog = ui.getByRole('dialog');
+  const close = within(dialog).getByRole('button', { name: 'Закрыть' });
+  expect(document.activeElement).toBe(close);
+  expect(topup.closest('[inert]')).not.toBeNull();
+  expect(buy.closest('[inert]')).not.toBeNull();
+  expect(fireEvent.keyDown(close, { key: 'Tab' })).toBe(false);
+  expect(fireEvent.keyDown(close, { key: 'Tab', shiftKey: true })).toBe(false);
+
+  fireEvent.keyDown(close, { key: 'Escape' });
+  expect(ui.queryByRole('dialog')).toBeNull();
+  expect(document.activeElement).toBe(trigger);
+  expect(topup.closest('[inert]')).toBeNull();
+  expect(buy.closest('[inert]')).toBeNull();
+  expect(ui.topic).not.toHaveBeenCalled();
 });
