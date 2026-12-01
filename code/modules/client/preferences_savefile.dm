@@ -2036,9 +2036,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "bark_pitch", bark_pitch)
 	READ_PLAYER_SAVE(S, document, "bark_variance", bark_variance)
 
-	S["vore_flags"] >> vore_flags
-	S["vore_taste"] >> vore_taste
-	S["vore_smell"] >> vore_smell
+	READ_PLAYER_SAVE(S, document, "vore_flags", vore_flags)
+	READ_PLAYER_SAVE(S, document, "vore_taste", vore_taste)
+	READ_PLAYER_SAVE(S, document, "vore_smell", vore_smell)
 
 	READ_PLAYER_SAVE(S, document, "feature_breasts_stuffing", features["breasts_stuffing"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_stuffing", features["cock_stuffing"])
