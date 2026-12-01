@@ -13,6 +13,19 @@
 /turf/open/openspace/airless
 	initial_gas_mix = AIRLESS_ATMOS
 
+/// Герметичная дыра в полу: пускает лестницы через z, но не тянет воздух из соседних тайлов.
+/turf/open/openspace/airtight
+	baseturfs = /turf/open/openspace/airtight
+	blocks_air = TRUE
+	CanAtmosPass = ATMOS_PASS_NO
+	CanAtmosPassVertical = ATMOS_PASS_NO
+
+/turf/open/openspace/airtight/zAirIn()
+	return FALSE
+
+/turf/open/openspace/airtight/zAirOut()
+	return FALSE
+
 /turf/open/openspace/Initialize(mapload) // handle plane and layer here so that they don't cover other obs/turfs in Dream Maker
 	. = ..()
 	ADD_TRAIT(src, TURF_Z_OPENSPACE_TRAIT, TURF_TRAIT)

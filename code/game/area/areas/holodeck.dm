@@ -126,6 +126,10 @@
 
 /area/holodeck/rec_center/skatepark
 	name = "Holodeck - Skate Park"
+
+/area/holodeck/rec_center/vr_playtime
+	name = "VR playtime"
+
 // Bad programs
 
 /area/holodeck/rec_center/burn
