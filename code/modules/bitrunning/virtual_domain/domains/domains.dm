@@ -177,7 +177,7 @@
 		/obj/item/coin/gold = 15,
 		/obj/item/storage/box/lethalshot = 12,
 		/obj/item/ammo_box/shotgun/loaded/buckshot = 10,
-		/obj/item/gun/ballistic/revolver/shotgun_revolver = 2,
+		/obj/item/gun/ballistic/revolver/Misericordia/bobr = 2,
 		/obj/item/grenade/empgrenade = 5,
 		/obj/item/reagent_containers/hypospray/medipen = 5,
 		/obj/item/storage/box/survival = 4,

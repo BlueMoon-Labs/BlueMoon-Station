@@ -640,7 +640,7 @@
 /area/virtual_domain/ancient_milsim/snpc_cafe)
 "rO" = (
 /obj/structure/rack/shelf,
-/obj/item/gun/ballistic/revolver/shotgun_revolver,
+/obj/item/gun/ballistic/revolver/Misericordia/bobr,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
 "rP" = (

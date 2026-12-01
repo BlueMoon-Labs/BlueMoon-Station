@@ -1,21 +1,3 @@
-/obj/item/ammo_box/magazine/internal/cylinder/rev12ga
-	name = "\improper 12 GA revolver cylinder"
-	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
-	caliber = list("shotgun")
-	max_ammo = 4
-
-/obj/item/gun/ballistic/revolver/shotgun_revolver
-	name = "\improper Bobr 12 GA revolver"
-	desc = "An outdated sidearm rarely seen in use by some members of the CIN. A revolver type design with a four shell cylinder. That's right, shell, this one shoots twelve gauge."
-	icon = 'modular_bluemoon/icons/bitrunning/guns_32.dmi'
-	icon_state = "bobr"
-	item_state = "revolver"
-	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev12ga
-	fire_sound = 'sound/weapons/revolvershot.ogg'
-	casing_ejector = FALSE
-	recoil = 0.5
-	spread = 10
-
 // здесь — существующий 9-мм калибр базы.
 /obj/item/ammo_box/magazine/miecz
 	name = "\improper Miecz submachinegun magazine"
@@ -41,6 +23,15 @@
 	mag_type = /obj/item/ammo_box/magazine/miecz
 	fire_sound = 'sound/weapons/gunshot_smg.ogg'
 	burst_size = 2
+	automatic_burst_overlay = FALSE
+
+/obj/item/gun/ballistic/automatic/miecz/update_icon_state()
+	icon_state = initial(icon_state)
+
+/obj/item/gun/ballistic/automatic/miecz/update_overlays()
+	. = ..()
+	if(suppressed)
+		. += mutable_appearance(icon, "[initial(icon_state)]_suppressor")
 
 // .38 revolver и спидлоадеры из референса. В базе .38 уже есть,
 // но под именем детективного револьвера и без спидлоадеров.

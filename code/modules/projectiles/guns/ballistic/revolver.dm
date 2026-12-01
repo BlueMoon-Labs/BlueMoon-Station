@@ -999,6 +999,23 @@
 	weapon_weight = WEAPON_HEAVY
 	recoil = 5
 
+	unique_reskin = list(
+		"Default" = list(
+			"icon" = 'modular_bluemoon/icons/obj/guns/revolvers.dmi',
+			"icon_state" = "Misericordia",
+		),
+		"Bobr" = list(
+			"icon" = 'modular_bluemoon/icons/bitrunning/guns_32.dmi',
+			"icon_state" = "bobr",
+		),
+	)
+
+/obj/item/gun/ballistic/revolver/Misericordia/bobr
+	name = "\improper Bobr 12 GA revolver"
+	desc = "An outdated sidearm rarely seen in use by some members of the CIN. A revolver type design with a five shell cylinder. That's right, shell, this one shoots twelve gauge."
+	icon = 'modular_bluemoon/icons/bitrunning/guns_32.dmi'
+	icon_state = "bobr"
+
 /obj/item/gun/ballistic/revolver/Sanctum_Officium
 	name = "\improper Sanctum Officium "
 	desc = "The bureaucracy of the Holy Inquisition is vast, cold, and absolute. This long-barreled carbine conversion embodies that very rigidity. Fitted with a heavy, unyielding shoulder stock and an extended, cold-forged barrel, 'Sanctum Officium' turns a simple sidearm into a calculated instrument of long-range execution. It eliminates the chaotic sway of human hands, ensuring that the Bureau's decree is delivered with mathematical, distant precision. When this weapon speaks, it is not a declaration of anger-it is the final, unappealable signature on a heretic's death warrant."
