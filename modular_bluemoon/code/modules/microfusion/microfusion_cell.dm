@@ -205,3 +205,4 @@
 	reqs = list(/obj/item/trash/can = 1, /obj/item/stack/sheet/iron = 1, /obj/item/stack/cable_coil = 1)
 	time = 12 SECONDS
 	category = CAT_MISCELLANEOUS
+	subcategory = CAT_MISCELLANEOUS
