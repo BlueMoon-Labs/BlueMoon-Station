@@ -2967,11 +2967,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "vore_smell"				, vore_smell)
 	WRITE_PLAYER_SAVE(S, document, "belly_prefs"			, belly_prefs)
 	WRITE_PLAYER_SAVE(S, document, "eating_privacy_global"	, eating_privacy_global)
-	var/char_vr_path = "[vr_path]/character_[default_slot]_v2.json"
-	var/belly_prefs_json = safe_json_encode(list("belly_prefs" = belly_prefs))
-	if(fexists(char_vr_path))
-		fdel(char_vr_path)
-	text2file(belly_prefs_json,char_vr_path)
 
 	WRITE_PLAYER_SAVE(S, document, "persistent_scars"			, persistent_scars)
 	WRITE_PLAYER_SAVE(S, document, "scars1"						, scars_list["1"])
