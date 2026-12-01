@@ -86,7 +86,7 @@
 	var/cooldown = 0
 	var/acceleration = 1
 
-	var/obj/structure/ai_core/deactivated/linked_core //For exosuit control
+	var/atom/movable/linked_core // Physical data core or a legacy terminal used to return from an exosuit.
 	var/mob/living/silicon/robot/deployed_shell = null //For shell control
 	var/datum/action/innate/deploy_shell/deploy_action = new
 	var/datum/action/innate/deploy_last_shell/redeploy_action = new
@@ -195,17 +195,21 @@
 		/mob/living/silicon/ai/proc/change_voice_type )) // BLUEMOON EDIT
 
 	GLOB.ai_list += src
-	GLOB.shuttle_caller_list += src
+	if(!istype(get_area(src), /area/ai_debug_lab))
+		GLOB.shuttle_caller_list += src
 
 	builtInCamera = new (src)
 	builtInCamera.network = list("ss13")
 
-	alert_control = new(src, list(ALARM_ATMOS, ALARM_FIRE, ALARM_POWER, ALARM_CAMERA, ALARM_BURGLAR, ALARM_MOTION), SSmapping.get_connected_levels(z).Copy(), camera_view = TRUE)
+	var/turf/home = get_turf(src)
+	alert_control = new(src, list(ALARM_ATMOS, ALARM_FIRE, ALARM_POWER, ALARM_CAMERA, ALARM_BURGLAR, ALARM_MOTION), SSmapping.get_connected_levels(home?.z).Copy(), camera_view = TRUE)
 	RegisterSignal(alert_control.listener, COMSIG_ALARM_TRIGGERED, PROC_REF(alarm_triggered))
 	RegisterSignal(alert_control.listener, COMSIG_ALARM_CLEARED, PROC_REF(alarm_cleared))
 	src.overlay_fullscreen("boot_blind", /atom/movable/screen/fullscreen/scaled/blind)
+	addtimer(CALLBACK(src, PROC_REF(initialize_decentralized_ai)), 0)
 
 /mob/living/silicon/ai/Destroy()
+	destroy_decentralized_ai()
 	GLOB.ai_list -= src
 	GLOB.shuttle_caller_list -= src
 	//боты держат ссылку на вызвавший их ИИ до прибытия к вейпоинту - при
@@ -213,7 +217,7 @@
 	for(var/mob/living/simple_animal/bot/called_bot as anything in GLOB.bots_list)
 		if(called_bot.calling_ai == src)
 			called_bot.calling_ai = null
-	if(!training_origin)
+	if(!training_origin && !istype(get_area(src), /area/ai_debug_lab))
 		SSshuttle.autoEvac()
 	stop_controlling_display()
 	QDEL_NULL(eyeobj) // No AI, no Eye
@@ -555,7 +559,7 @@
 		if(!GLOB.cameranet.checkCameraVis(M))
 			to_chat(src, span_warning("Exosuit is no longer near active cameras."))
 			return
-		if(!isturf(loc))
+		if(!in_network_core())
 			to_chat(src, span_warning("You aren't in your core!"))
 			return
 		if(M)
@@ -974,22 +978,24 @@
 	if(!..())
 		return
 	if(interaction == AI_TRANS_TO_CARD)//The only possible interaction. Upload AI mob to a card.
-		if(!can_be_carded)
+		if(!can_be_carded || !card || card.AI || (decentralized && !can_download))
 			to_chat(user, "<span class='boldwarning'>Transfer failed.</span>")
 			return
 		disconnect_shell() //If the AI is controlling a borg, force the player back to core!
+		end_multicam()
 		if(!mind)
 			to_chat(user, "<span class='warning'>No intelligence patterns detected.</span>"    )
 			return
 		ShutOffDoomsdayDevice()
-		var/obj/structure/ai_core/new_core = new /obj/structure/ai_core/deactivated(loc, posibrain_inside)//Spawns a deactivated terminal at AI location.
-		new_core.circuit.battery = battery
+		if(!decentralized)
+			var/obj/structure/ai_core/new_core = new /obj/structure/ai_core/deactivated(get_turf(src), posibrain_inside)
+			new_core.circuit.battery = battery
 		ai_restore_power()//So the AI initially has power.
-		control_disabled = TRUE //Can't control things remotely if you're stuck in a card!
-		interaction_range = 0
+		set_control_disabled(TRUE)
 		radio_enabled = FALSE //No talking on the built-in radio for you either!
 		forceMove(card)
 		card.AI = src
+		release_neural_resources()
 		to_chat(src, "You have been downloaded to a mobile storage device. Remote device connection severed.")
 		to_chat(user, "<span class='boldnotice'>Transfer successful</span>: [name] ([rand(1000,9999)].exe) removed from host terminal and stored within local memory.")
 
@@ -1013,16 +1019,19 @@
 	return can_see(M) //stop AIs from leaving windows open and using then after they lose vision
 
 /mob/living/silicon/ai/proc/can_see(atom/A)
-	if(isturf(loc)) //AI in core, check if on cameras
+	if(in_network_core())
 		//get_turf_pixel() is because APCs in maint aren't actually in view of the inner camera
 		//apc_override is needed here because AIs use their own APC when depowered
 		return (GLOB.cameranet && GLOB.cameranet.checkTurfVis(get_turf_pixel(A))) || apc_override
 	//AI is carded/shunted
 	//view(src) returns nothing for carded/shunted AIs and they have X-ray vision so just use get_dist
-	var/list/viewscale = getviewsize(client.view)
+	var/list/viewscale = getviewsize(client ? client.view : world.view)
 	return get_dist(src, A) <= max(viewscale[1]*0.5,viewscale[2]*0.5)
 
 /mob/living/silicon/ai/proc/relay_speech(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode)
+	if(decentralized)
+		var/datum/ai_project/translation/translator = locate() in dashboard?.running_projects
+		translator?.learn_from_phrase(message_language, raw_message)
 	var/treated_message = lang_treat(speaker, message_language, raw_message, spans, message_mode)
 	var/start = "Relayed Speech: "
 	var/namepart = "[speaker.GetVoice()][speaker.get_alt_name()]"
@@ -1082,6 +1091,8 @@
 
 
 /mob/living/silicon/ai/reset_perspective(atom/A)
+	if(istype(loc, /obj/machinery/ai/data_core) && A == loc)
+		A = null
 	if(camera_light_on)
 		light_cameras()
 	if(istype(A, /obj/machinery/camera))
@@ -1095,7 +1106,7 @@
 		client.set_eye(A)
 	else
 		end_multicam()
-		if(isturf(loc))
+		if(in_network_core())
 			if(eyeobj)
 				client.set_eye(eyeobj)
 				client.perspective = EYE_PERSPECTIVE

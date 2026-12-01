@@ -105,7 +105,7 @@
 
 /mob/camera/aiEye/proc/setLoc(T, force_update = FALSE, dir)
 	if(ai)
-		if(!isturf(ai.loc))
+		if(!ai.in_network_core())
 			return
 		T = get_turf(T)
 		if(!force_update && (T == get_turf(src)) )
@@ -276,11 +276,12 @@
 	cameraFollow = null
 	unset_machine()
 
-	if(isturf(loc) && (QDELETED(eyeobj) || !eyeobj.loc))
+	if(in_network_core() && (QDELETED(eyeobj) || !eyeobj.loc))
 		to_chat(src, "ERROR: Eyeobj not found. Creating new eye...")
+		QDEL_NULL(eyeobj)
 		create_eye()
 
-	eyeobj?.setLoc(loc)
+	eyeobj?.setLoc(get_turf(src))
 
 /mob/living/silicon/ai/proc/create_eye()
 	if(eyeobj)
@@ -288,7 +289,7 @@
 	eyeobj = new /mob/camera/aiEye()
 	all_eyes += eyeobj
 	eyeobj.ai = src
-	eyeobj.setLoc(loc)
+	eyeobj.setLoc(get_turf(src))
 	eyeobj.name = "[name] (AI Eye)"
 	set_eyeobj_visible(TRUE)
 
@@ -303,6 +304,9 @@
 	set name = "Toggle Camera Acceleration"
 
 	if(incapacitated())
+		return
+	if(decentralized && !dashboard?.is_project_running(/datum/ai_project/camera_speed))
+		to_chat(src, span_notice("Ускорение камеры требует запущенной программы оптимизации."))
 		return
 	acceleration = !acceleration
 	to_chat(usr, "Camera acceleration has been toggled [acceleration ? "on" : "off"].")

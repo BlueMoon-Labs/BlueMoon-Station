@@ -25,6 +25,7 @@
 //port:					5  items,  5 spots 0 extra (08/08/2014)
 
 GLOBAL_LIST_INIT(maintenance_loot, list(
+	/obj/item/disk/ai_research_archive = 50,
 	/obj/item/mod/module/hat_stabilizer = 5,
 	/obj/item/mod/module/quick_cuff = 1,
 	/obj/effect/spawner/lootdrop/mod_bite = 1,

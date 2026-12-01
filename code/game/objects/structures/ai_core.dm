@@ -426,7 +426,9 @@ That prevents a few funky behaviors.
 			return
 	//Transferring a carded AI to a core.
 	if(interaction == AI_TRANS_FROM_CARD)
-		AI.control_disabled = FALSE
+		if(QDELETED(AI) || card?.AI != AI || AI.loc != card)
+			return
+		AI.set_control_disabled(FALSE)
 		AI.radio_enabled = TRUE
 		AI.forceMove(loc) // to replace the terminal.
 		to_chat(AI, build_ai_upload_notice(TRUE))
@@ -437,6 +439,7 @@ That prevents a few funky behaviors.
 			AI.posibrain_inside = TRUE
 		else
 			AI.posibrain_inside = FALSE
+		AI.initialize_decentralized_ai()
 		qdel(src)
 	else //If for some reason you use an empty card on an empty AI terminal.
 		to_chat(user, span_alert("There is no AI loaded on this terminal."))

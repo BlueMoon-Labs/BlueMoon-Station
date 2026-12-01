@@ -76,12 +76,12 @@
 /mob/living/silicon/ai/proc/ai_actual_track(mob/living/target)
 	if(!istype(target))
 		return
-	var/mob/living/silicon/ai/U = usr
+	var/mob/living/silicon/ai/U = src
 
 	U.cameraFollow = target
 	U.tracking = 1
 
-	if(!target || !target.can_track(usr))
+	if(!target || !target.can_track(U))
 		to_chat(U, span_warning("Цель находится вне зоны действия активных камер."))
 		U.cameraFollow = null
 		return
@@ -94,7 +94,7 @@
 			if(U.cameraFollow == null)
 				return
 
-			if(!target.can_track(usr))
+			if(!target.can_track(U))
 				U.tracking = 1
 				if(!cameraticks)
 					to_chat(U, span_warning("Цель потеряна. Пытаюсь восстановить визуальный контакт..."))

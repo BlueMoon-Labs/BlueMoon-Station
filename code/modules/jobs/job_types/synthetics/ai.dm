@@ -42,6 +42,7 @@
 			H.forceMove(lateJoinCore.loc)
 			qdel(lateJoinCore)
 	var/mob/living/silicon/ai/AI = H
+	AI.initialize_decentralized_ai()
 	AI.apply_pref_name("ai", C)			//If this runtimes oh well jobcode is fucked.
 	AI.set_core_display_icon(null, C)
 

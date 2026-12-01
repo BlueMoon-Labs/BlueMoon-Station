@@ -411,6 +411,9 @@ SUBSYSTEM_DEF(research)
 		rnd_networks[network_id] = .
 
 /datum/controller/subsystem/research/proc/get_rnd_network_for(atom/target, network_id, techweb_type = /datum/techweb/isolated)
+	var/area/ai_debug_lab/lab = get_area(target)
+	if(istype(lab) && lab.research)
+		return lab.research
 	if(network_id == RND_NETWORK_AUTO)
 		var/turf/target_turf = get_turf(target)
 		if(target_turf && is_station_level(target_turf.z))
