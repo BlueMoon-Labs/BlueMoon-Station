@@ -3155,3 +3155,15 @@
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/br_pilotjacket_s5
 	ckeywhitelist = list("hateredsoul", "angelnedemon")
+
+/datum/gear/donator/bm/ataraxia_mask
+	name = "Ataraxia Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
+/datum/gear/donator/bm/silver_cuffs
+	name = "Silver Cuffs"
+	slot = ITEM_SLOT_EARS_RIGHT
+	path = /obj/item/clothing/ears/earring/silver_cuffs
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
