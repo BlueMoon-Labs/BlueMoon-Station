@@ -2061,16 +2061,16 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(PLAYER_SAVE_VALUE(S, document, "features_butt_max_size"))
 		READ_PLAYER_SAVE(S, document, "features_butt_max_size", features["butt_max_size"])
 
-	if(S["features_cock_min_length"])
-		S["features_cock_min_length"] >> features["cock_min_length"]
-	if(S["features_balls_min_size"])
-		S["features_balls_min_size"] >> features["balls_min_size"]
-	if(S["features_breasts_min_size"])
-		S["features_breasts_min_size"] >> features["breasts_min_size"]
-	if(S["features_belly_min_size"])
-		S["features_belly_min_size"] >> features["belly_min_size"]
-	if(S["features_butt_min_size"])
-		S["features_butt_min_size"] >> features["butt_min_size"]
+	if(PLAYER_SAVE_VALUE(S, document, "features_cock_min_length"))
+		READ_PLAYER_SAVE(S, document, "features_cock_min_length", features["cock_min_length"])
+	if(PLAYER_SAVE_VALUE(S, document, "features_balls_min_size"))
+		READ_PLAYER_SAVE(S, document, "features_balls_min_size", features["balls_min_size"])
+	if(PLAYER_SAVE_VALUE(S, document, "features_breasts_min_size"))
+		READ_PLAYER_SAVE(S, document, "features_breasts_min_size", features["breasts_min_size"])
+	if(PLAYER_SAVE_VALUE(S, document, "features_belly_min_size"))
+		READ_PLAYER_SAVE(S, document, "features_belly_min_size", features["belly_min_size"])
+	if(PLAYER_SAVE_VALUE(S, document, "features_butt_min_size"))
+		READ_PLAYER_SAVE(S, document, "features_butt_min_size", features["butt_min_size"])
 
 	var/char_vr_path = "[vr_path]/character_[default_slot]_v2.json"
 	if(fexists(char_vr_path))
