@@ -98,7 +98,7 @@
 		cell = null
 		chambered = null
 		if(!QDELETED(removed_cell))
-			removed_cell.discharge()
+			removed_cell.uninstall_from_gun()
 	else if(gone == phase_emitter)
 		phase_emitter.parent_gun = null
 		phase_emitter = null
@@ -272,9 +272,6 @@
 /obj/item/gun/microfusion/proc/insert_cell(obj/item/stock_parts/cell/microfusion/new_cell, mob/living/user)
 	if(!can_modify_parts(user))
 		return
-	if(new_cell.charge > 0)
-		balloon_alert(user, "discharge the cell first!")
-		return
 	if(!user.transferItemToLoc(new_cell, src))
 		return
 	if(cell)
@@ -283,6 +280,7 @@
 	cell.install_in_gun(src)
 	playsound(src, 'modular_bluemoon/code/modules/microfusion/sound/mag_insert.ogg', 50, TRUE)
 	balloon_alert(user, "cell inserted")
+	recharge_newshot()
 	update_appearance()
 
 /obj/item/gun/microfusion/proc/insert_emitter(obj/item/microfusion_phase_emitter/new_emitter, mob/living/user)

@@ -40,14 +40,20 @@
 	if(self_charging)
 		START_PROCESSING(SSobj, src)
 
-/obj/item/stock_parts/cell/microfusion/proc/discharge()
+/// Отсоединяет ячейку от винтовки, сохраняя заряд. Вне винтовки ячейка не заряжается.
+/obj/item/stock_parts/cell/microfusion/proc/uninstall_from_gun()
 	parent_gun = null
 	chargerate = 0
 	STOP_PROCESSING(SSobj, src)
+	update_icon()
+
+/// Принудительно разряжает ячейку вручную.
+/obj/item/stock_parts/cell/microfusion/proc/discharge()
+	uninstall_from_gun()
 	if(charge > 0)
 		charge = 0
 		do_sparks(4, FALSE, src)
-	update_icon()
+		update_icon()
 
 /obj/item/stock_parts/cell/microfusion/attack_self(mob/user)
 	if(charge > 0)
