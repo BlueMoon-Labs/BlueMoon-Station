@@ -40,6 +40,15 @@
 	new /obj/item/reagent_containers/cup/blastoff_ampoule(src)
 	new /obj/item/reagent_containers/hypospray/medipen/methamphetamine(src)
 
+/obj/structure/closet/secure_closet/tac/bitrunning
+	name = "armory tac locker"
+
+/obj/structure/closet/secure_closet/tac/bitrunning/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/wt550/standart(src)
+	new /obj/item/clothing/head/helmet/alt(src)
+	new /obj/item/clothing/mask/gas/sechailer(src)
+	new /obj/item/clothing/suit/armor/bulletproof(src)
+
 /obj/item/knife/combat/survival
 	parent_type = /obj/item/kitchen/knife/combat/survival
 	name = "survival knife"

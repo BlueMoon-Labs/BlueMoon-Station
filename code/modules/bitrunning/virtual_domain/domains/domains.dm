@@ -509,10 +509,7 @@
 /obj/item/reagent_containers/food/snacks/pizzaslice/meat/pizzeria
 	name = "pizzeria meatpizza slice"
 	desc = "На вид съедобный кусок мясной пиццы из давно закрытой пиццерии."
-	list_reagents = null
-	bonus_reagents = list()
 	tastes = list("корочка" = 1, "кетчуп" = 1, "«сыр»" = 1, "мясо неизвестного происхождения" = 1, "клей" = 1)
-	foodtype = null
 
 /datum/lazy_template/virtual_domain/fredingtonfastingbear
 	name = "Pizza Party"

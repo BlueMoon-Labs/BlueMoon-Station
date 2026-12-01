@@ -1262,26 +1262,38 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		say("Грузовой шаттл недоступен.")
 		return FALSE
 
+	var/list/ordered_paths = list()
+	for(var/datum/orderable_item/item as anything in grocery_list)
+		var/item_path = initial(item.purchase_path)
+		if(!ispath(item_path, /atom/movable))
+			continue
+		for(var/i in 1 to grocery_list[item])
+			ordered_paths += item_path
+	if(!length(ordered_paths))
+		say("В заказе нет корректных предметов.")
+		return FALSE
+
 	var/final_cost = round(get_total_cost() * (express ? express_cost_multiplier : cargo_cost_multiplier))
 	if(!subtract_points(final_cost, card))
 		say("Извините, но у вас недостаточно [credit_type].")
 		return FALSE
 
-	var/list/ordered_paths = list()
-	for(var/datum/orderable_item/item as anything in grocery_list)
-		for(var/i in 1 to grocery_list[item])
-			ordered_paths += initial(item.purchase_path)
-
 	grocery_list.Cut()
 	COOLDOWN_START(src, order_cooldown, cooldown_time * (express ? express_cost_multiplier : 1))
 	playsound(src, 'sound/machines/chime.ogg', 35, TRUE)
 
+	var/delivered
 	if(express)
 		say("Спасибо за покупку! Капсула уже в пути.")
-		deliver_order(ordered_paths, user)
+		delivered = deliver_order(ordered_paths, user)
 	else
 		say("Заказ принят и добавлен в очередь снабжения. Ожидайте доставки на карго-шаттле.")
-		queue_cargo_order(ordered_paths, user)
+		delivered = queue_cargo_order(ordered_paths, user)
+
+	if(!delivered)
+		refund_points(final_cost, card)
+		say("Доставка не удалась. [credit_type] возвращены на счёт.")
+		return FALSE
 
 	return TRUE
 
@@ -1314,10 +1326,31 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 /obj/machinery/computer/order_console/bitrunning/proc/deliver_order(list/ordered_paths, mob/user)
 	var/turf/delivery_turf = get_turf(src)
 	if(QDELETED(src) || isnull(delivery_turf))
-		return
+		return FALSE
 	var/datum/supply_order/order = build_delivery_order(ordered_paths, user)
 	var/obj/structure/closet/supplypod/bluespacepod/pod = new()
-	new /obj/effect/pod_landingzone(delivery_turf, pod, order)
+	var/obj/structure/closet/crate/crate = order.generate(pod)
+	if(!istype(crate))
+		qdel(pod)
+		return FALSE
+	var/has_cargo = FALSE
+	for(var/atom/movable/thing as anything in crate.contents)
+		if(!istype(thing, /obj/item/paper/fluff/jobs/cargo/manifest))
+			has_cargo = TRUE
+			break
+	if(!has_cargo)
+		qdel(crate)
+		qdel(pod)
+		return FALSE
+	new /obj/effect/pod_landingzone(delivery_turf, pod, crate)
+	return TRUE
+
+/obj/machinery/computer/order_console/bitrunning/proc/refund_points(final_cost, obj/item/card/id/card)
+	var/datum/bank_account/account = card?.registered_account
+	if(isnull(account))
+		return FALSE
+	account.bitrunning_points += final_cost
+	return TRUE
 
 /obj/machinery/computer/order_console/bitrunning/proc/subtract_points(final_cost, obj/item/card/id/card)
 	var/datum/bank_account/account = card?.registered_account

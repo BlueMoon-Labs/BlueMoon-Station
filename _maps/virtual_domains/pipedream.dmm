@@ -888,7 +888,7 @@
 /turf/open/floor/plating/asteroid/airless,
 /area/virtual_domain)
 "Bd" = (
-/obj/structure/closet/secure_closet/tac{
+/obj/structure/closet/secure_closet/tac/bitrunning{
 	req_access = null
 	},
 /obj/item/ammo_casing/shotgun/buckshot,
