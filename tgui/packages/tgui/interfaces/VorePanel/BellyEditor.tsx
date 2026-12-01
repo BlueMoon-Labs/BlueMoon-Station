@@ -518,7 +518,7 @@ const OptionsTab = (props: { belly: BellyState; edit: boolean }) => {
             <LabeledList.Item label={<TipLabel text="Приватное сопротивление" tip="Сообщения о попытках вырваться видит только хищник." />}>
               <ToggleField edit={edit} value={!!belly.private_struggle} onToggle={() => setField('private_struggle')} yes="Да" no="Нет" />
             </LabeledList.Item>
-            <LabeledList.Item label={<TipLabel text="После слива" tip="Что делать с полностью высосанной добычей в режиме «Слив»." />}>
+            <LabeledList.Item label={<TipLabel text="[Absorb] После слива" tip="Что делать с полностью высосанной добычей в режиме «Слив»." />}>
               <SelectField
                 edit={edit}
                 value={belly.drain_mode || 'Absorb'}
@@ -528,11 +528,11 @@ const OptionsTab = (props: { belly: BellyState; edit: boolean }) => {
                 onSave={(value) => setField('drain_mode', value)}
               />
             </LabeledList.Item>
-            <LabeledList.Item label={<TipLabel text="Переименование" tip="Меняет имя добычи, пока она поглощена; при выпуске имя возвращается." />}>
+            <LabeledList.Item label={<TipLabel text="[Absorb] Переименование" tip="Меняет имя добычи, пока она поглощена; при выпуске имя возвращается." />}>
               <ToggleField edit={edit} value={!!belly.absorbedrename_enabled} onToggle={() => setField('absorbedrename_enabled')} yes="Да" no="Нет" />
             </LabeledList.Item>
             {!!belly.absorbedrename_enabled && (
-              <LabeledList.Item label={<TipLabel text="Шаблон имени" tip="Можно использовать %pred и %belly." />}>
+              <LabeledList.Item label={<TipLabel text="[Absorb] Шаблон имени" tip="Можно использовать %pred и %belly." />}>
                 <TextField
                   edit={edit}
                   value={belly.absorbedrename_name || ''}
@@ -835,7 +835,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
       </Stack.Item>
       <Stack.Item>
         <Section
-          title="Картинка добычи"
+          title="Полноэкранный фон нутра"
           buttons={
             <NumberField
               edit={edit}

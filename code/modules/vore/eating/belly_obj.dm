@@ -306,8 +306,7 @@
 /atom/movable/screen/fullscreen/scaled/vore
 	icon = 'icons/mob/vore_fullscreens/belly_overlays.dmi'
 	icon_state = "flesh"
-	size_x = 15
-	size_y = 15
+	layer = VORE_LAYER
 
 /obj/belly/proc/apply_fullscreen(mob/living/L)
 	if(!istype(L) || !L.client)
@@ -750,7 +749,7 @@
 
 	if(absorbedrename_enabled && !M.vore_absorbed_old_name)
 		M.vore_absorbed_old_name = M.name
-		M.name = replacetext(replacetext(absorbedrename_name, "%pred", owner), "%belly", get_display_name_lower())
+		M.real_name = replacetext(replacetext(absorbedrename_name, "%pred", owner), "%belly", get_display_name_lower())
 
 	if(absorbed_desc)
 		to_chat(M, span_notice("<b>[apply_message_vars(absorbed_desc, M)]</b>"))
@@ -774,7 +773,8 @@
 // Вернуть имя добыче, которую переименовали при поглощении
 /obj/belly/proc/restore_absorbed_name(var/mob/living/M)
 	if(M?.vore_absorbed_old_name)
-		M.name = M.vore_absorbed_old_name
+		M.real_name = M.vore_absorbed_old_name
+		M.name = M.real_name
 		M.vore_absorbed_old_name = null
 
 //Digest a single item
