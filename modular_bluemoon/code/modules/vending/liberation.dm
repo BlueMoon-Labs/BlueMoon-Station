@@ -146,7 +146,7 @@
 				/obj/item/gun/ballistic/shotgun/hunting = 2,
 				/obj/item/gun/ballistic/shotgun/leveraction = 2,
 				/obj/item/gun/ballistic/shotgun/brush2 = 2,
-				/obj/item/gun/ballistic/automatic/shotgun/aa12/hl = 2,
+				/obj/item/gun/ballistic/automatic/shotgun/aa12/hl/unrestricted = 2,
 				/obj/item/gun/ballistic/automatic/shotgun/pancor = 2,
 				/obj/item/gun/ballistic/shotgun/m500 = 2,
 				/obj/item/ammo_box/magazine/m12g = 5,

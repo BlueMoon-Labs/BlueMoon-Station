@@ -531,7 +531,7 @@
 /obj/item/firing_pin/mesa
 	name = "Sector H firing pin"
 	desc = "A firing pin hard-locked to the Sector H complex. It authorizes shots only while the shooter is inside the facility."
-	fail_message = "<span class='warning'>SECTOR H AUTH CHECK FAILED.</span>"
+	fail_message = "<span class='warning'>Оружие заметно поржавело. Кажется что стрелять с такого больше не безопасно</span>"
 	permanent = TRUE
 
 /obj/item/firing_pin/mesa/pin_auth(mob/living/user)
