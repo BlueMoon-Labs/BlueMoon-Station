@@ -42,6 +42,8 @@
 
 /datum/metadollar_shop_item/item
 	var/obj/item/spawn_type
+	/// Optional override for items that update their icon state during initialization.
+	var/preview_icon_state
 
 /datum/metadollar_shop_item/item/queue_delivery(client/C)
 	if(!ispath(spawn_type, /obj/item))
@@ -91,6 +93,7 @@
 	cost = 50
 	catalog = METADOLLAR_CATALOG_LEGIT
 	spawn_type = /obj/item/stack/metadollar/fifty
+	preview_icon_state = "metadollar50"
 
 /datum/metadollar_shop_item/item/insulated_gloves
 	name = "Изолированные перчатки"
