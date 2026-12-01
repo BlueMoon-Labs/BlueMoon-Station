@@ -494,9 +494,12 @@
 	P.belly_prefs = backup_data["belly_prefs"]
 	if(!host.copy_from_prefs_vr())
 		return FALSE
-	P.save_character()
+	if(!P.save_character())
+		to_chat(user, span_warning("Что-то пошло не так в процессе сохранения настроек."))
+		return FALSE
+
 	unsaved_changes = FALSE
-	to_chat(user, "<span class='notice'>Вор-настройки восстановлены из резервной копии.</span>")
+	to_chat(user, span_notice("Vore-настройки восстановлены из резервной копии."))
 	return TRUE
 
 // Проверка имени нутра, возвращает строку ошибки или null

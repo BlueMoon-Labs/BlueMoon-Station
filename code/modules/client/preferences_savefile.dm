@@ -2039,6 +2039,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "vore_flags", vore_flags)
 	READ_PLAYER_SAVE(S, document, "vore_taste", vore_taste)
 	READ_PLAYER_SAVE(S, document, "vore_smell", vore_smell)
+	READ_PLAYER_SAVE(S, document, "eating_privacy_global", eating_privacy_global)
 
 	READ_PLAYER_SAVE(S, document, "feature_breasts_stuffing", features["breasts_stuffing"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_stuffing", features["cock_stuffing"])
