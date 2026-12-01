@@ -103,7 +103,7 @@
 	wound = 0
 
 /datum/armor/suit_ordinator
-	melee = 10
+	melee = 18
 	bullet = 50
 	laser = 0
 	energy = 10
