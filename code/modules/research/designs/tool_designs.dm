@@ -3,8 +3,8 @@
 /////////////////////////////////////////
 
 /datum/design/rcd_upgrade/frames
-	name = "RCD frames designs upgrade"
-	desc = "Adds the computer frame and machine frame to the RCD."
+	name = "RCD advanced upgrade: frames"
+	desc = "It contains the design for machine frames, computer frames and deconstruction."
 	id = "rcd_upgrade_frames"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
@@ -13,12 +13,32 @@
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING
 
 /datum/design/rcd_upgrade/simple_circuits
-	name = "RCD simple circuits designs upgrade"
+	name = "RCD advanced upgrade: simple circuits"
 	desc = "Adds the simple circuits to the RCD."
 	id = "rcd_upgrade_simple_circuits"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
 	build_path = /obj/item/rcd_upgrade/simple_circuits
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING
+
+/datum/design/rcd_upgrade/anti_interrupt
+	name = "RCD advanced upgrade: anti disruption"
+	desc = "It contains the upgrades necessary to prevent interruption of RCD construction and deconstruction."
+	id = "rcd_upgrade_anti_interrupt"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
+	build_path = /obj/item/rcd_upgrade/anti_interrupt
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING
+
+/datum/design/rcd_upgrade/cooling
+	name = "RCD advanced upgrade: enhanced cooling"
+	desc = "It contains the upgrades necessary to allow more frequent use of the RCD."
+	id = "rcd_upgrade_cooling"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
+	build_path = /obj/item/rcd_upgrade/cooling
 	category = list("Tool Designs")
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING
 

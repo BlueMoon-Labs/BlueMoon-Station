@@ -1,5 +1,5 @@
 import { useBackend } from '../backend';
-import { Button, LabeledList, Section } from '../components';
+import { Button, Input, LabeledList, Section } from '../components';
 import { Window } from '../layouts';
 import { AccessList } from './common/AccessList';
 
@@ -8,15 +8,16 @@ export const AirlockElectronics = (props) => {
   const {
     oneAccess,
     unres_direction,
+    passedName,
   } = data;
   const regions = data.regions || [];
   const accesses = data.accesses || [];
   return (
     <Window
       width={420}
-      height={485}>
-      <Window.Content>
-        <Section title="Main">
+      height={500}>
+      <Window.Content fill>
+        <Section>
           <LabeledList>
             <LabeledList.Item
               label="Access Required">
@@ -56,8 +57,18 @@ export const AirlockElectronics = (props) => {
                   unres_direction: '8',
                 })} />
             </LabeledList.Item>
+            <LabeledList.Item label="Airlock Name">
+              <Input
+                width="100%"
+                value={passedName || ''}
+                placeholder="Default"
+                onChange={(e, value) => act('set_name', {
+                  name: value,
+                })} />
+            </LabeledList.Item>
           </LabeledList>
         </Section>
+        <Section fill>
         <AccessList
           accesses={regions}
           selectedList={accesses}
@@ -72,6 +83,7 @@ export const AirlockElectronics = (props) => {
           denyDep={ref => act('deny_region', {
             region: ref,
           })} />
+          </Section>
       </Window.Content>
     </Window>
   );

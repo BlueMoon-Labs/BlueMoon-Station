@@ -1,7 +1,7 @@
 #define GLOW_MODE 3
 #define LIGHT_MODE 2
 #define REMOVE_MODE 1
-
+#define FREQUENT_USE_DEBUFF_MULTIPLIER 3
 /*
 CONTAINS:
 RCD
@@ -37,7 +37,22 @@ RLD
 	var/has_ammobar = FALSE	//controls whether or not does update_icon apply ammo indicator overlays
 	var/ammo_sections = 10	//amount of divisions in the ammo indicator overlay/number of ammo indicator states
 	var/custom_range = 7
-	var/upgrade = FALSE
+	/// bitflags for upgrades
+	var/construction_upgrades = NONE
+	/// bitflags for banned upgrades
+	var/banned_upgrades = NONE
+	/// remote connection to the silo
+	var/datum/remote_materials/silo_mats
+	/// switch to use internal or remote storage
+	var/silo_link = FALSE
+
+/obj/effect/rcd_hologram
+	name = "hologram"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/obj/effect/rcd_hologram/Initialize(mapload)
+	. = ..()
+	QDEL_IN(src, RCD_HOLOGRAM_FADE_TIME)
 
 /obj/item/construction/Initialize(mapload)
 	. = ..()
@@ -45,70 +60,96 @@ RLD
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 
-/obj/item/construction/examine(mob/user)
+/obj/item/construction/rcd/examine(mob/user)
 	. = ..()
 	. += "Запас материи: [matter]/[max_matter] ед."
-	if(upgrade & RCD_UPGRADE_FRAMES)
-		. += "Содержит чертежи каркасов машин и компьютеров, а также программу демонтажа."
-	if(upgrade & RCD_UPGRADE_SIMPLE_CIRCUITS)
-		. += span_notice("Содержит чертежи плат воздушной и пожарной сигнализации, контроллеров питания и простых аккумуляторов.")
+	if(construction_upgrades)
+		. += span_notice("<b>Имеет следующие улучшения:</b>")
+		if(construction_upgrades & RCD_UPGRADE_FRAMES)
+			. += span_notice("RCD upgrade: <b>конструкции</b>")
+		if(construction_upgrades & RCD_UPGRADE_SIMPLE_CIRCUITS)
+			. += span_notice("RCD upgrade: <b>микросхемы</b>")
+		//if(construction_upgrades & RCD_UPGRADE_SILO_LINK)
+		//	. += span_notice("RCD upgrade: <b>сило</b>")
+		//if(construction_upgrades & RCD_UPGRADE_FURNISHING)
+		//	. += span_notice("RCD upgrade: <b>мебель</b>")
+		if(construction_upgrades & RCD_UPGRADE_ANTI_INTERRUPT)
+			. += span_notice("RCD upgrade: <b>защита от сбоев</b>")
+		if(construction_upgrades & RCD_UPGRADE_NO_FREQUENT_USE_COOLDOWN)
+			. += span_notice("RCD upgrade: <b>улучшенное охлаждение</b>")
 
 /obj/item/construction/Destroy()
 	QDEL_NULL(spark_system)
 	. = ..()
 
-/obj/item/construction/attackby(obj/item/W, mob/user, params)
-	if(iscyborg(user))
+/obj/item/construction/rcd/ui_action_click(mob/user, actiontype)
+	if (!COOLDOWN_FINISHED(src, destructive_scan_cooldown))
+		to_chat(user, span_warning("[src] lets out a low buzz."))
 		return
-	var/loaded = 0
-	if(istype(W, /obj/item/rcd_ammo))
-		var/obj/item/rcd_ammo/R = W
-		var/load = min(R.ammoamt, max_matter - matter)
-		if(load <= 0)
-			to_chat(user, span_warning("Хранилище материи [src] заполнено!"))
-			return
-		R.ammoamt -= load
-		if(R.ammoamt <= 0)
-			qdel(R)
-		matter += load
-		playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
-		loaded = 1
-	else if(istype(W, /obj/item/stack/sheet/metal) || istype(W, /obj/item/stack/sheet/glass))
-		loaded = loadwithsheets(W, sheetmultiplier, user)
-	else if(istype(W, /obj/item/stack/sheet/plasteel))
-		loaded = loadwithsheets(W, plasteelmultiplier*sheetmultiplier, user) //12 matter for 1 plasteel sheet
-	else if(istype(W, /obj/item/stack/sheet/plasmarglass))
-		loaded = loadwithsheets(W, plasmarglassmultiplier*sheetmultiplier, user) //8 matter for one plasma rglass sheet
-	else if(istype(W, /obj/item/stack/sheet/rglass))
-		loaded = loadwithsheets(W, rglassmultiplier*sheetmultiplier, user) //6 matter for one rglass sheet
-	else if(istype(W, /obj/item/stack/rods))
-		loaded = loadwithsheets(W, sheetmultiplier * 0.5, user) // 2 matter for 1 rod, as 2 rods are produced from 1 metal
-	else if(istype(W, /obj/item/stack/tile/plasteel))
-		loaded = loadwithsheets(W, sheetmultiplier * 0.25, user) // 1 matter for 1 floortile, as 4 tiles are produced from 1 metal
-	if(loaded)
-		to_chat(user, span_notice("Запас материи [src]: [matter]/[max_matter] ед."))
-	else if(istype(W, /obj/item/rcd_upgrade))
-		to_chat(user, span_notice("Вы улучшаете РЦД с помощью [W]!"))
-		var/obj/item/rcd_upgrade/rcd_up = W
-		if(!(upgrade & rcd_up.upgrade))
-			upgrade |= rcd_up.upgrade
-			playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
-			qdel(W)
-	else
-		return ..()
-	update_icon()	//ensures that ammo counters (if present) get updated
 
-/obj/item/construction/proc/loadwithsheets(obj/item/stack/sheet/S, value, mob/user)
+	COOLDOWN_START(src, destructive_scan_cooldown, RCD_DESTRUCTIVE_SCAN_COOLDOWN)
+	rcd_scan(src)
+
+/obj/item/construction/attackby(obj/item/W, mob/user, params)
+	if(insert_matter(W, user))
+		return
+	if(istype(W, /obj/item/rcd_upgrade))
+		install_upgrade(W, user)
+		return
+	return ..()
+
+/obj/item/construction/proc/install_upgrade(obj/item/rcd_upgrade/design_disk, mob/user)
+	if(design_disk.upgrade & construction_upgrades)
+		balloon_alert(user, "уже установлено!")
+		return FALSE
+	if(design_disk.upgrade & banned_upgrades)
+		balloon_alert(user, "невозможно установить апгрейд!")
+		return FALSE
+	construction_upgrades |= design_disk.upgrade
+	playsound(loc, 'sound/machines/click.ogg', 50, TRUE)
+	qdel(design_disk)
+	return TRUE
+
+/obj/item/construction/proc/loadwithsheets(obj/item/stack/S, mob/user)
+	var/value = S.matter_amount
+	if(S.matter_amount <= 0)
+		balloon_alert(user, "invalid sheets!")
+		return FALSE
 	var/maxsheets = round((max_matter-matter)/value)    //calculate the max number of sheets that will fit in RCD
 	if(maxsheets > 0)
 		var/amount_to_use = min(S.amount, maxsheets)
 		S.use(amount_to_use)
 		matter += value*amount_to_use
 		playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
-		to_chat(user, span_notice("Вы загружаете в [src] [amount_to_use] ед. [S.name]."))
 		return TRUE
-	to_chat(user, span_warning("В [src] больше не помещается [S.name]!"))
+	balloon_alert(user, "бак материи полон!")
+	update_icon()
 	return FALSE
+
+/obj/item/construction/proc/insert_matter(obj/item/item, mob/user)
+	if(iscyborg(user))
+		return FALSE
+	if(istype(src, /obj/item/construction/rcd/mecha))
+		return FALSE
+	var/loaded = FALSE
+	if(istype(item, /obj/item/rcd_ammo))
+		var/obj/item/rcd_ammo/ammo = item
+		var/load = min(ammo.ammoamt, max_matter - matter)
+		if(load <= 0)
+			balloon_alert(user, "бак материи полон!")
+			return FALSE
+		ammo.ammoamt -= load
+		if(ammo.ammoamt <= 0)
+			qdel(ammo)
+		matter += load
+		playsound(loc, 'sound/machines/click.ogg', 50, TRUE)
+		loaded = TRUE
+	else if(isstack(item))
+		loaded = loadwithsheets(item, user)
+	if(loaded)
+		to_chat(user, span_notice("Запас материи [src]: [matter]/[max_matter] ед."))
+	update_icon()
+	return loaded
 
 /obj/item/construction/proc/activate()
 	playsound(src.loc, 'sound/items/deconstruct.ogg', 50, 1)
@@ -121,7 +162,7 @@ RLD
 /obj/item/construction/proc/useResource(amount, mob/user)
 	if(matter < amount)
 		if(user)
-			to_chat(user, no_ammo_message)
+			balloon_alert(user, "недостаточно материи!")
 		return FALSE
 	matter -= amount
 	update_icon()
@@ -134,7 +175,6 @@ RLD
 		if(has_ammobar)
 			flick("[icon_state]_empty", src)	//somewhat hacky thing to make RCDs with ammo counters actually have a blinking yellow light
 	return .
-
 
 /obj/item/construction/proc/check_menu(mob/living/user)
 	if(!istype(user))
@@ -174,14 +214,71 @@ RLD
 	var/airlock_glass = FALSE // So the floor's rcd_act knows how much ammo to use
 	var/window_type = /obj/structure/window/fulltile
 	var/advanced_airlock_setting = 1 //Set to 1 if you want more paintjobs available
-	var/list/conf_access = null
-	var/use_one_access = 0 //If the airlock should require ALL or only ONE of the listed accesses.
 	var/delay_mod = 1
 	var/canRturf = FALSE //Variable for R walls to deconstruct them
+	var/scan_cooldown = 0
+	///number of active rcd effects in use e.g. when building multiple walls at once this value increases
+	var/current_active_effects = 0
+	var/obj/item/electronics/airlock/rcd/airlock_electronics
 
-/obj/item/construction/rcd/suicide_act(mob/user)
-	user.visible_message(span_suicide("[user] переключает РЦД в режим строительства стен и направляет его себе в горло! Похоже, это попытка самоубийства!"))
-	return (BRUTELOSS)
+	actions_types = list(/datum/action/item_action/rcd_scan)
+	COOLDOWN_DECLARE(destructive_scan_cooldown)
+
+/obj/item/electronics/airlock/rcd
+	item_flags = parent_type::item_flags | ABSTRACT
+	custom_materials = null
+
+/obj/item/electronics/airlock/rcd/ui_state(mob/user)
+	return GLOB.always_state
+
+/obj/item/construction/rcd/proc/can_place(atom/target, list/rcd_results, mob/user)
+	var/rcd_mode = rcd_results["mode"]
+	if(rcd_mode == RCD_DECONSTRUCT)
+		return TRUE
+	var/turf/target_turf = get_turf(target)
+	if(rcd_mode == RCD_WINDOWGRILLE)
+		var/list/structures_to_ignore
+		if(istype(target, /obj/structure/grille))
+			structures_to_ignore = list(/obj/structure/grille)
+		if(target_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = null, ignore_atoms = structures_to_ignore, type_list = TRUE))
+			playsound(src, 'sound/effects/pop.ogg', 20, TRUE)
+			balloon_alert(user, "Плитка занята!")
+			return FALSE
+	else if(rcd_mode == RCD_FLOORWALL)
+		if(istype(target_turf, /turf/open/floor))
+			if(target_turf.is_blocked_turf(exclude_mobs = FALSE, source_atom = null, ignore_atoms = list(/obj/structure/girder), type_list = TRUE))
+				playsound(src, 'sound/effects/pop.ogg', 20, TRUE)
+				balloon_alert(user, "Плитка занята!")
+				return FALSE
+	else
+		if(target_turf.is_blocked_turf(exclude_mobs = FALSE, source_atom = null, ignore_atoms = null, type_list = TRUE))
+			playsound(src, 'sound/effects/pop.ogg', 20, TRUE)
+			balloon_alert(user, "Плитка занята!")
+			return FALSE
+	return TRUE
+
+/obj/item/construction/rcd/suicide_act(mob/living/user)
+	var/turf/T = get_turf(user)
+
+	if(!isopenturf(T)) // О нет
+		user.visible_message(span_suicide("[user] лупит себя [src] по голове! Похоже, это попытка самоубийства!"))
+		return BRUTELOSS
+
+	mode = RCD_FLOORWALL
+	user.visible_message(span_suicide("[user] переключает РЦД в режим «Стены и пол» и направляет его себе в горло! Похоже, это попытка самоубийства!"))
+	if(useResource(16, user)) // На стену уходит 16 материи
+		var/success = T.rcd_act(user, src, RCD_FLOORWALL)
+		T = get_turf(user)
+		// Если вместо стены получился пол — стена без плитки под ней выглядела бы проклято.
+		// Программно проверить заранее, что построит rcd_act, сложно, поэтому повторяем бесплатно.
+		if(success && isopenturf(T))
+			T.rcd_act(user, src, RCD_FLOORWALL)
+		playsound(get_turf(user), 'sound/items/deconstruct.ogg', 20, TRUE)
+		user.gib(DROP_ALL_REMAINS)
+		return MANUAL_SUICIDE
+
+	user.visible_message(span_suicide("[user] тянет за спусковой крючок... Но материи не хватает!"))
+	return SHAME
 
 /obj/item/construction/rcd/verb/toggle_window_type_verb()
 	set name = "РЦД: материал окон"
@@ -204,79 +301,8 @@ RLD
 
 	to_chat(user, span_notice("Вы выбираете материал окон: [window_type_name]."))
 
-/obj/item/construction/rcd/verb/change_airlock_access(mob/user)
-	set name = "РЦД: доступ к шлюзам"
-
-	if(!can_configure_access(user))
-		return
-
-	var/t1 = ""
-
-
-	if(use_one_access)
-		t1 += "Условие доступа: <a href='?src=[REF(src)];access=one'>Достаточно одного из выбранных доступов</a><br>"
-	else
-		t1 += "Условие доступа: <a href='?src=[REF(src)];access=one'>Нужны все выбранные доступы</a><br>"
-
-	t1 += "<a href='?src=[REF(src)];access=all'>Сбросить ограничения</a><br>"
-
-	var/accesses = ""
-	accesses += "<div align='center'><b>Доступ</b></div>"
-	accesses += "<table style='width:100%'>"
-	accesses += "<tr>"
-	for(var/i = 1; i <= 7; i++)
-		accesses += "<td style='width:14%'><b>[get_region_accesses_name(i)]:</b></td>"
-	accesses += "</tr><tr>"
-	for(var/i = 1; i <= 7; i++)
-		accesses += "<td style='width:14%' valign='top'>"
-		for(var/A in get_region_accesses(i))
-			if(A in conf_access)
-				accesses += "<a href='?src=[REF(src)];access=[A]'><font color=\"red\">[replacetext(get_access_desc(A), " ", "&nbsp")]</font></a> "
-			else
-				accesses += "<a href='?src=[REF(src)];access=[A]'>[replacetext(get_access_desc(A), " ", "&nbsp")]</a> "
-			accesses += "<br>"
-		accesses += "</td>"
-	accesses += "</tr></table>"
-	t1 += "<tt>[accesses]</tt>"
-
-	t1 += "<p><a href='?src=[REF(src)];close=1'>Закрыть</a></p>\n"
-
-	var/datum/browser/popup = new(user, "rcd_access", "Настройка доступа", 900, 500, src)
-	popup.set_content(t1)
-	popup.open()
-
-/obj/item/construction/rcd/Topic(href, href_list)
-	..()
-	if(usr.stat || usr.restrained() || !can_configure_access(usr))
-		return
-	if (href_list["close"])
-		usr << browse(null, "window=rcd_access")
-		return
-
-	if (href_list["access"])
-		toggle_access(href_list["access"])
-		change_airlock_access(usr)
-
 /obj/item/construction/rcd/proc/can_configure_access(mob/user)
 	return user && (ishuman(user) || user.silicon_privileges) && user.is_holding(src)
-
-/obj/item/construction/rcd/proc/toggle_access(acc)
-	if (acc == "all")
-		conf_access = null
-	else if(acc == "one")
-		use_one_access = !use_one_access
-	else
-		var/req = text2num(acc)
-
-		if (conf_access == null)
-			conf_access = list()
-
-		if (!(req in conf_access))
-			conf_access += req
-		else
-			conf_access -= req
-			if (!conf_access.len)
-				conf_access = null
 
 /obj/item/construction/rcd/proc/get_airlock_image(airlock_type)
 	var/obj/machinery/door/airlock/proto = airlock_type
@@ -446,7 +472,6 @@ RLD
 			airlock_type = /obj/machinery/door/airlock
 			airlock_glass = FALSE
 
-
 /obj/item/construction/rcd/proc/change_firelock_setting(mob/user)
 	var/obj/machinery/door/firedoor/firelock_preview = /obj/machinery/door/firedoor
 	var/obj/machinery/door/firedoor/window/window_firelock_preview = /obj/machinery/door/firedoor/window
@@ -471,15 +496,32 @@ RLD
 	var/list/rcd_results = A.rcd_vals(user, src)
 	if(!rcd_results)
 		return FALSE
+	switch(src.mode)
+		if(RCD_WINDOWGRILLE)
+			rcd_results["path"] = window_type
+		if(RCD_AIRLOCK)
+			rcd_results["path"] = airlock_type
+		if(RCD_FLOORWALL)
+			rcd_results["path"] = /turf/open/floor/plating
+		else
+			rcd_results["path"] = null
+	if(!can_place(A, rcd_results, user))
+		return FALSE
 	var/resource_cost = get_resource_cost(rcd_results)
 	if(!checkResource(resource_cost, user))
 		return FALSE
 	var/delay = rcd_results["delay"] * delay_mod
-	var/obj/effect/constructing_effect/rcd_effect = new(get_turf(A), delay, src.mode)
+	if(
+		!(construction_upgrades & RCD_UPGRADE_NO_FREQUENT_USE_COOLDOWN) \
+		&& !rcd_results[RCD_RESULT_BYPASS_FREQUENT_USE_COOLDOWN] \
+		&& current_active_effects > 0)
+		delay *= FREQUENT_USE_DEBUFF_MULTIPLIER
+	current_active_effects += 1
+	var/obj/effect/constructing_effect/rcd_effect = new(get_turf(A), delay, src.mode, construction_upgrades)
 	var/turf/the_turf = get_turf(A)
 	var/turf_coords = "[COORD(the_turf)]"
 	investigate_log("[user] is attempting to use [src] on [A] (loc [turf_coords] at [the_turf]) with cost [rcd_results["cost"]], delay [rcd_results["delay"]], mode [rcd_results["mode"]].", INVESTIGATE_RCD)
-	if(do_after(user, delay, target = A, extra_checks = extra_checks) && !QDELETED(src) && checkResource(resource_cost, user) && (!extra_checks || extra_checks.Invoke()))
+	if(do_after(user, delay, target = A, extra_checks = extra_checks) && !QDELETED(src) && !QDELETED(rcd_effect) && can_place(A, rcd_results, user) && checkResource(resource_cost, user) && (!extra_checks || extra_checks.Invoke()))
 		var/atom/cached = A
 		if(A.rcd_act(user, src, rcd_results["mode"]))
 			rcd_effect.end_animation()
@@ -489,8 +531,10 @@ RLD
 			activate()
 			investigate_log("[user] used [src] on [cached] (loc [turf_coords] at [the_turf]) with cost [rcd_results["cost"]], delay [rcd_results["delay"]], mode [rcd_results["mode"]].", INVESTIGATE_RCD)
 			playsound(src, 'sound/machines/click.ogg', 50, 1)
+			current_active_effects -= 1
 			return TRUE
 	qdel(rcd_effect)
+	current_active_effects -= 1
 
 /obj/item/construction/rcd/proc/get_resource_cost(list/rcd_results)
 	return rcd_results["cost"]
@@ -517,9 +561,13 @@ RLD
 
 /obj/item/construction/rcd/Initialize(mapload)
 	. = ..()
+	airlock_electronics = new(src)
+	airlock_electronics.name = "Access Control"
 	GLOB.rcd_list += src
+	update_icon()
 
 /obj/item/construction/rcd/Destroy()
+	QDEL_NULL(airlock_electronics)
 	GLOB.rcd_list -= src
 	. = ..()
 
@@ -536,7 +584,7 @@ RLD
 		"Стены и пол" = image(icon = 'icons/mob/radial.dmi', icon_state = "wallfloor"),
 		"Фаерлоки" = image(icon = 'icons/mob/radial.dmi', icon_state = "firedoor")
 	)
-	if(upgrade & RCD_UPGRADE_FRAMES)
+	if(construction_upgrades & RCD_UPGRADE_FRAMES)
 		choices += list(
 		"Демонтаж" = image(icon= 'icons/mob/radial.dmi', icon_state = "delete"),
 		"Каркасы машин" = image(icon = 'icons/mob/radial.dmi', icon_state = "machine"),
@@ -573,7 +621,7 @@ RLD
 			change_computer_dir(user)
 			return
 		if("Настроить доступ")
-			change_airlock_access(user)
+			airlock_electronics.ui_interact(user)
 			return
 		if("Тип шлюза")
 			change_airlock_setting(user)
@@ -613,6 +661,12 @@ RLD
 
 /obj/item/construction/rcd/afterattack(atom/A, mob/user, proximity)
 	. = ..()
+	if(istype(A, /obj/item/rcd_upgrade))
+		install_upgrade(A, user)
+		return
+	if(isstack(A) || istype(A, /obj/item/rcd_ammo))
+		if(insert_matter(A, user))
+			return
 	A = resolve_construction_target(A)
 	if(!A)
 		return
@@ -641,17 +695,11 @@ RLD
 		if(ratio)
 			. += "[icon_state]_charge[ratio]"
 
-/obj/item/construction/rcd/Initialize(mapload)
-	. = ..()
-	update_icon()
-
 /obj/item/construction/rcd/borg
 	desc = "Устройство для быстрого строительства стен и полов."
 	no_ammo_message = span_warning("Недостаточно заряда.")
 	canRturf = TRUE
-	upgrade = TRUE
 	var/energyfactor = 72
-
 
 /obj/item/construction/rcd/borg/useResource(amount, mob/user)
 	if(!iscyborg(user))
@@ -697,7 +745,7 @@ RLD
 	matter = 160
 
 /obj/item/construction/rcd/loaded/upgraded
-	upgrade = TRUE
+	construction_upgrades = RCD_ALL_UPGRADES
 
 /obj/item/construction/rcd/combat
 	name = "combat RCD"
@@ -707,7 +755,7 @@ RLD
 	max_matter = 500
 	matter = 500
 	canRturf = TRUE
-	upgrade = TRUE
+	construction_upgrades = RCD_ALL_UPGRADES
 
 /obj/item/construction/rcd/combat/examine(mob/user)
 	. = ..()
@@ -721,7 +769,7 @@ RLD
 	matter = 500
 	delay_mod = 0.6
 	sheetmultiplier	= 8
-	upgrade = TRUE
+	construction_upgrades = RCD_ALL_UPGRADES
 
 // Встроенный промышленный РЦД использует питание и разрешения модуля меха.
 /obj/item/construction/rcd/mecha
@@ -733,7 +781,7 @@ RLD
 	matter = 500
 	delay_mod = 0.35
 	sheetmultiplier = 8
-	upgrade = TRUE
+	construction_upgrades = RCD_UPGRADE_FRAMES
 	mode = RCD_DECONSTRUCT
 	canRturf = TRUE
 	has_ammobar = FALSE
@@ -801,8 +849,9 @@ RLD
 	name = "admin RCD"
 	max_matter = INFINITY
 	matter = INFINITY
-	upgrade = TRUE
+	construction_upgrades = RCD_ALL_UPGRADES
 	ranged = TRUE
+	delay_mod = 0.1
 
 // Ranged RCD
 
@@ -817,7 +866,7 @@ RLD
 	icon_state = "arcd"
 	item_state = "oldrcd"
 	has_ammobar = FALSE
-	upgrade = TRUE
+	construction_upgrades = RCD_ALL_UPGRADES
 
 
 // RAPID LIGHTING DEVICE
@@ -837,6 +886,7 @@ RLD
 	actions_types = list(/datum/action/item_action/pick_color)
 	ammo_sections = 5
 	has_ammobar = TRUE
+	banned_upgrades = (RCD_UPGRADE_FRAMES | RCD_UPGRADE_SIMPLE_CIRCUITS)
 
 	var/wallcost = 20
 	var/floorcost = 25
@@ -848,7 +898,6 @@ RLD
 	var/decondelay = 10
 
 	var/color_choice = null
-
 
 /obj/item/construction/rld/Initialize(mapload)
 	. = ..()
@@ -891,6 +940,9 @@ RLD
 
 /obj/item/construction/rld/afterattack(atom/A, mob/user)
 	. = ..()
+	if(isstack(A) || istype(A, /obj/item/rcd_ammo))
+		if(insert_matter(A, user))
+			return
 	if(!range_check(A,user))
 		return
 	var/turf/start = get_turf(src)
@@ -1003,12 +1055,39 @@ RLD
 	var/upgrade
 
 /obj/item/rcd_upgrade/frames
-	desc = "It contains the design for machine frames, computer frames and deconstruction."
+	name = "RCD advanced upgrade: frames"
+	desc = "Содержит чертежи машинных и компьютерных рам, а также режим демонтажа."
+	icon_state = "datadisk6"
 	upgrade = RCD_UPGRADE_FRAMES
+	custom_materials = list(/datum/material/iron = 500, /datum/material/glass = 250, /datum/material/silver = 150, /datum/material/titanium = 200)
 
 /obj/item/rcd_upgrade/simple_circuits
+	name = "RCD advanced upgrade: simple circuits"
 	desc = "Содержит чертежи плат воздушной и пожарной сигнализации, контроллеров питания и простых аккумуляторов."
+	icon_state = "datadisk4"
 	upgrade = RCD_UPGRADE_SIMPLE_CIRCUITS
+	custom_materials = list(/datum/material/iron = 500, /datum/material/glass = 250, /datum/material/silver = 150, /datum/material/titanium = 200)
+
+/obj/item/rcd_upgrade/anti_interrupt
+	name = "RCD advanced upgrade: anti disruption"
+	desc = "Содержит улучшения, необходимые для предотвращения прерывания процесса строительства."
+	icon_state = "datadisk2"
+	upgrade = RCD_UPGRADE_ANTI_INTERRUPT
+	custom_materials = list(/datum/material/iron = 500, /datum/material/glass = 250, /datum/material/silver = 150, /datum/material/titanium = 200)
+
+/obj/item/rcd_upgrade/cooling
+	name = "RCD advanced upgrade: enhanced cooling"
+	desc = "Содержит улучшения, позволяющие использовать РЦД чаще."
+	icon_state = "datadisk1"
+	upgrade = RCD_UPGRADE_NO_FREQUENT_USE_COOLDOWN
+	custom_materials = list(/datum/material/iron = 500, /datum/material/glass = 250, /datum/material/silver = 150, /datum/material/titanium = 200)
+
+/datum/action/item_action/rcd_scan
+	name = "Destruction Scan"
+	desc = "Scans the surrounding area for destruction. Scanned structures will rebuild significantly faster."
+	icon_icon = 'icons/obj/tools.dmi'
+	button_icon_state = "rcd"
+
 
 /obj/item/construction/plumbing
 	name = "Plumbing Constructor"
@@ -1021,6 +1100,7 @@ RLD
 	max_matter = 200
 	custom_price = PRICE_ABOVE_EXPENSIVE*1.5
 	custom_premium_price = PRICE_ABOVE_EXPENSIVE*3
+	banned_upgrades = (RCD_UPGRADE_FRAMES | RCD_UPGRADE_SIMPLE_CIRCUITS)
 
 	///type of the plumbing machine
 	var/blueprint = null
@@ -1074,6 +1154,9 @@ RLD
 
 /obj/item/construction/plumbing/afterattack(atom/A, mob/user)
 	. = ..()
+	if(isstack(A) || istype(A, /obj/item/rcd_ammo))
+		if(insert_matter(A, user))
+			return
 	if(!range_check(A, user))
 		return
 	if(istype(A, /obj/machinery/plumbing))
@@ -1086,7 +1169,6 @@ RLD
 			playsound(get_turf(src), 'sound/machines/click.ogg', 50, TRUE) //this is just such a great sound effect
 	else
 		create_machine(A, user)
-
 
 #undef GLOW_MODE
 #undef LIGHT_MODE

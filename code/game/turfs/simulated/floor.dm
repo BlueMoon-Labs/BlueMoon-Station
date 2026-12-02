@@ -266,7 +266,9 @@
 		if(RCD_FIRELOCK, RCD_WINDOW_FIRELOCK)
 			return ..()
 		if(RCD_FLOORWALL)
-			return list("mode" = RCD_FLOORWALL, "delay" = 20, "cost" = 16)
+			return rcd_result_with_memory(
+				list("mode" = RCD_FLOORWALL, "delay" = 20, "cost" = 16),
+				src, RCD_MEMORY_WALL)
 		if(RCD_AIRLOCK)
 			if(the_rcd.airlock_glass)
 				return list("mode" = RCD_AIRLOCK, "delay" = 50, "cost" = 20)
@@ -275,7 +277,9 @@
 		if(RCD_DECONSTRUCT)
 			return list("mode" = RCD_DECONSTRUCT, "delay" = 50, "cost" = 26)
 		if(RCD_WINDOWGRILLE)
-			return list("mode" = RCD_WINDOWGRILLE, "delay" = 10, "cost" = 4)
+			return rcd_result_with_memory(
+				list("mode" = RCD_WINDOWGRILLE, "delay" = 10, "cost" = 4),
+				src, RCD_MEMORY_WINDOWGRILLE)
 		if(RCD_MACHINE)
 			return list("mode" = RCD_MACHINE, "delay" = 20, "cost" = 25)
 		if(RCD_COMPUTER)
@@ -286,31 +290,23 @@
 	switch(passed_mode)
 		if(RCD_FIRELOCK, RCD_WINDOW_FIRELOCK)
 			return ..()
-		// DM язык "по-китайски" считает приоритет операторов (|| идёт раньше чем in), нежели интуитивно понятно
-		// и это приводит к тому, что 2+ locate() читается как ублюдское "locate(A) in (src || (locate(B) in src))"
-		// Решилось оно вложением locate() проверки в скобки
 		if(RCD_FLOORWALL)
 			to_chat(user, span_notice("Вы возвели стену."))
 			PlaceOnTop(/turf/closed/wall)
 			return TRUE
 		if(RCD_AIRLOCK)
 			if((locate(/obj/machinery/door/airlock) in src))
-				to_chat(user, span_warning("Здесь нет места для возведения шлюза!"))
+				balloon_alert(user, "Здесь нет места для возведения шлюза!")
 				return FALSE
 			to_chat(user, span_notice("Вы построили шлюз."))
-			var/obj/machinery/door/airlock/A = new the_rcd.airlock_type(src)
-
-			A.electronics = new/obj/item/electronics/airlock(A)
-
-			if(the_rcd.conf_access)
-				A.electronics.accesses = the_rcd.conf_access.Copy()
-			A.electronics.one_access = the_rcd.use_one_access
-
-			if(A.electronics.one_access)
-				A.req_one_access = A.electronics.accesses
+			var/obj/structure/door_assembly/assembly = new(src)
+			if(the_rcd.airlock_glass)
+				assembly.glass = TRUE
+				assembly.glass_type = the_rcd.airlock_type
 			else
-				A.req_access = A.electronics.accesses
-			A.autoclose = TRUE
+				assembly.airlock_type = the_rcd.airlock_type
+			assembly.electronics = the_rcd.airlock_electronics.create_copy(assembly)
+			assembly.finish_door()
 			return TRUE
 		if(RCD_DECONSTRUCT)
 			if(!ScrapeAway(flags = CHANGETURF_INHERIT_AIR))
@@ -325,26 +321,12 @@
 			G.anchored = TRUE
 			return TRUE
 		if(RCD_MACHINE)
-			if((locate(/obj/structure/frame/machine) in src) || (locate(/obj/structure/frame/computer) in src))
-				to_chat(user, span_warning("Здесь нет места для возведения машинного каркаса!"))
-				return FALSE
-			for(var/obj/machinery/M in src)
-				if(M.density == 1)
-					to_chat(user, span_warning("Здесь нет места для возведения машинного каркаса!"))
-					return FALSE
 			var/obj/structure/frame/machine/M = new(src)
 			M.state = 2
 			M.icon_state = "box_1"
 			M.anchored = TRUE
 			return TRUE
 		if(RCD_COMPUTER)
-			if((locate(/obj/structure/frame/computer) in src) || (locate(/obj/structure/frame/machine) in src))
-				to_chat(user, span_warning("Здесь нет места для возведения компьютерного каркаса!"))
-				return FALSE
-			for(var/obj/machinery/M in src)
-				if(M.density == 1)
-					to_chat(user, span_warning("Здесь нет места для возведения компьютерного каркаса!"))
-					return FALSE
 			var/obj/structure/frame/computer/C = new(src)
 			C.anchored = TRUE
 			C.state = 1

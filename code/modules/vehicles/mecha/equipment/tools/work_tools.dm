@@ -337,14 +337,14 @@
 		if("computer_direction")
 			rcd.change_computer_dir(usr)
 		if("one_access")
-			rcd.toggle_access("one")
+			rcd.airlock_electronics.do_action("one_access", params)
 		if("clear_access")
-			rcd.toggle_access("all")
+			rcd.airlock_electronics.do_action("clear_all", params)
 		if("access")
 			var/access = text2num(params["access"])
 			if(!(access in get_all_accesses()))
 				return FALSE
-			rcd.toggle_access(params["access"])
+			rcd.airlock_electronics.do_action("set", list("access" = access))
 		else
 			return FALSE
 	update_equip_info()
@@ -373,9 +373,9 @@
 		"airlock_name" = initial(airlock.name),
 		"reinforced_windows" = rcd.window_type == /obj/structure/window/reinforced/fulltile,
 		"computer_direction" = rcd.computer_dir,
-		"one_access" = rcd.use_one_access,
+		"one_access" = rcd.airlock_electronics.one_access,
 		"access_regions" = access_regions,
-		"selected_accesses" = rcd.conf_access || list(),
+		"selected_accesses" = rcd.airlock_electronics.accesses || list(),
 	)
 
 //Dunno where else to put this so shrug
