@@ -26,8 +26,8 @@
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		if(user.client && isnull(user.client.jobbancache))
-			INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), user.client)
+		if(user.client && CONFIG_GET(flag/sql_enabled) && isnull(user.client.jobbancache))
+			INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), user.client, FALSE)
 		ui = new(user, src, "GamePreferences")
 		ui.title = "Настройки"
 		ui.open()
@@ -552,7 +552,7 @@
 			save_pref_var("alt_click_turf_mode")
 			return TRUE
 
-		if("set_antags", "set_antag_priority")
+		if("set_antags", "set_antag_priority", "retry_antag_bans")
 			return handle_antag_preferences_action(user, action, params)
 
 		if("set_antag_objective_style")

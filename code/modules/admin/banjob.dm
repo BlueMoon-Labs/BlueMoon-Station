@@ -35,32 +35,52 @@
 		qdel(query_jobban_check_ban)
 		return FALSE
 
-	if(!M.client.jobbancache)
-		jobban_buildcache(M.client)
+	var/client/player_client = M.client
+	if(isnull(player_client.jobbancache))
+		jobban_buildcache(player_client, refresh = FALSE)
+		UNTIL(!player_client?.jobban_cache_loading || !isnull(player_client?.jobbancache))
+		if(QDELETED(M) || !player_client || M.client != player_client)
+			return FALSE
 
-	if(rank in M.client.jobbancache)
-		var/reason = M.client.jobbancache[rank]
+	if(rank in player_client.jobbancache)
+		var/reason = player_client.jobbancache[rank]
 		return (reason) ? reason : TRUE //see above for why we need to do this
 	return FALSE
 
-/proc/jobban_buildcache(client/C)
+
+/proc/jobban_buildcache(client/player_client, refresh = TRUE)
+	if(!player_client || (!refresh && (player_client.jobban_cache_loading || !isnull(player_client.jobbancache))))
+		return
+
+	var/request = ++player_client.jobban_cache_generation
+	player_client.jobban_cache_loading = TRUE
+	var/list/bans = query_jobban_cache(player_client.ckey)
+	if(!player_client || request != player_client.jobban_cache_generation)
+		return
+
+	if(islist(bans))
+		player_client.jobbancache = bans
+	player_client.jobban_cache_loading = FALSE
+
+/// Возвращает полный снимок, либо null при ошибке SQL.
+/proc/query_jobban_cache(player_ckey)
 	if(!SSdbcore.Connect())
 		return
-	if(C && istype(C))
-		C.jobbancache = list()
-		var/datum/db_query/query_jobban_build_cache = SSdbcore.NewQuery({"
-			SELECT job, reason FROM [format_table_name("ban")]
-			WHERE ckey = :ckey AND (bantype = 'JOB_PERMABAN'  OR (bantype = 'JOB_TEMPBAN' AND expiration_time > Now())) AND isnull(unbanned)
-			"}, list("ckey" = C.ckey))
-		if(!query_jobban_build_cache.warn_execute())
-			qdel(query_jobban_build_cache)
-			return
-		if(!C) // клиент мог отвалиться, пока запрос спал (прогрев кэша на логине асинхронный)
-			qdel(query_jobban_build_cache)
-			return
-		while(query_jobban_build_cache.NextRow())
-			C.jobbancache[query_jobban_build_cache.item[1]] = query_jobban_build_cache.item[2]
+	var/datum/db_query/query_jobban_build_cache = SSdbcore.NewQuery({"
+		SELECT job, reason FROM [format_table_name("ban")]
+		WHERE ckey = :ckey AND (bantype = 'JOB_PERMABAN' OR (bantype = 'JOB_TEMPBAN' AND expiration_time > Now())) AND isnull(unbanned)
+	"}, list("ckey" = player_ckey))
+	if(!query_jobban_build_cache)
+		return
+	if(!query_jobban_build_cache.warn_execute())
 		qdel(query_jobban_build_cache)
+		return
+
+	var/list/bans = list()
+	while(query_jobban_build_cache.NextRow())
+		bans[query_jobban_build_cache.item[1]] = query_jobban_build_cache.item[2]
+	qdel(query_jobban_build_cache)
+	return bans
 
 /proc/ban_unban_log_save(var/formatted_log)
 	text2file(formatted_log,"data/ban_unban_log.txt")

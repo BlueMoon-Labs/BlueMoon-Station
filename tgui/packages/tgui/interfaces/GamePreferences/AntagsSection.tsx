@@ -24,6 +24,7 @@ type AntagRole = {
 type AntagData = {
   antag_roles: Record<string, AntagRole>;
   antag_groups: { name: string; roles: string[] }[];
+  antag_ban_status: 'ready' | 'loading' | 'unavailable';
   no_antag: boolean;
   midround_antag: boolean;
   preferred_chaos_level: number;
@@ -33,11 +34,12 @@ type AntagData = {
 
 type AntagCardProps = {
   role: AntagRole;
+  bansReady: boolean;
   onToggle: (enabled: boolean) => void;
   onPriority: (value: number) => void;
 };
 
-function AntagCard({ role, onToggle, onPriority }: AntagCardProps) {
+function AntagCard({ role, bansReady, onToggle, onPriority }: AntagCardProps) {
   const enabled = role.priority !== DISABLED;
   const state = role.banned ? 'banned' : enabled ? 'on' : 'off';
   const priorityLabel = role.priority === HIGH ? 'Высокий' : 'Низкий';
@@ -45,14 +47,14 @@ function AntagCard({ role, onToggle, onPriority }: AntagCardProps) {
   return (
     <div className="GamePreferences__antag-card">
       <div className="GamePreferences__antag-name">{role.name}</div>
-      <Tooltip content={role.banned ? 'На эту роль действует бан.' : role.description}>
+      <Tooltip content={role.banned ? 'На эту роль действует бан. Сохранённое согласие можно отозвать.' : role.description}>
         <span>
           <button
             type="button"
             className={`GamePreferences__antag-portrait GamePreferences__antag-portrait--${state}`}
             aria-label={role.name}
             aria-pressed={enabled}
-            disabled={role.banned}
+            disabled={!enabled && (role.banned || !bansReady)}
             onClick={() => onToggle(!enabled)}>
             <span className={`antagprefs96x96 ${role.sprite}`} aria-hidden="true" />
           </button>
@@ -61,12 +63,15 @@ function AntagCard({ role, onToggle, onPriority }: AntagCardProps) {
       {enabled && !role.banned ? (
         <Button
           aria-label={`Приоритет: ${role.name}`}
+          disabled={!bansReady}
           tooltip="Нажмите, чтобы сменить приоритет выдачи"
           onClick={() => onPriority(role.priority === HIGH ? LOW : HIGH)}>
           {priorityLabel}
         </Button>
       ) : (
-        <Box color="label">{role.banned ? 'Заблокировано' : 'Отключено'}</Box>
+        <Box color="label">
+          {role.banned ? (enabled ? 'Заблокировано · выбрано' : 'Заблокировано') : 'Отключено'}
+        </Box>
       )}
     </div>
   );
@@ -74,7 +79,8 @@ function AntagCard({ role, onToggle, onPriority }: AntagCardProps) {
 
 export function AntagsSection() {
   const { act, data } = useBackend<AntagData>();
-  const { antag_groups, antag_roles, no_antag, midround_antag } = data;
+  const { antag_ban_status, antag_groups, antag_roles, no_antag, midround_antag } = data;
+  const bansReady = antag_ban_status === 'ready';
   const objectiveStyles = data.antag_objective_styles || [];
   const currentStyle = objectiveStyles.find((style) => style.value === data.antag_objective_style);
 
@@ -91,12 +97,22 @@ export function AntagsSection() {
       <Stack.Item grow basis={0}>
         <Section fill scrollable>
           <Box color="label" mb={1}>
-            Нажмите на портрет, чтобы включить или выключить роль. Роли,
-            показанные в нескольких группах, используют общий приоритет.
+            Нажмите на портрет, чтобы включить или выключить роль.
+            Если роль есть в нескольких группах, изменение применяется во всех её карточках.
           </Box>
           {!!no_antag && (
             <Box color="average" mb={1}>
-              Выдача антагонистов отключена в общих настройках ниже.
+              Обычное назначение по предпочтениям отключено. У отдельных событий
+              и опросов призраков свои условия участия.
+            </Box>
+          )}
+          {antag_ban_status === 'loading' && (
+            <Box color="label" mb={1}>Проверяются ограничения ролей. Пока можно только отключать роли.</Box>
+          )}
+          {antag_ban_status === 'unavailable' && (
+            <Box color="average" mb={1}>
+              Не удалось проверить ограничения ролей. Пока можно только отключать роли.{' '}
+              <Button onClick={() => act('retry_antag_bans')}>Повторить проверку</Button>
             </Box>
           )}
           {antag_groups.map(({ name, roles }) => (
@@ -108,7 +124,7 @@ export function AntagsSection() {
                 <>
                   <Button
                     color="good"
-                    disabled={!roles.some((key) => !antag_roles[key].banned && antag_roles[key].priority === DISABLED)}
+                    disabled={!bansReady || !roles.some((key) => !antag_roles[key].banned && antag_roles[key].priority === DISABLED)}
                     onClick={() => setRoles(roles, true)}>
                     Включить все
                   </Button>
@@ -125,6 +141,7 @@ export function AntagsSection() {
                   <AntagCard
                     key={key}
                     role={antag_roles[key]}
+                    bansReady={bansReady}
                     onToggle={(enabled) => setRoles([key], enabled)}
                     onPriority={(value) => act('set_antag_priority', { role: key, value })}
                   />
@@ -139,13 +156,13 @@ export function AntagsSection() {
           <Box mb={1}>
             <Button.Checkbox
               checked={!no_antag}
-              tooltip="Разрешить получение ролей антагонистов"
+              tooltip="Участвовать в обычном назначении антагонистов по предпочтениям. Отдельные события и опросы призраков используют свои условия."
               onClick={() => act('toggle_gameplay', { flag: 'no_antag' })}>
               Разрешить роли антагонистов
             </Button.Checkbox>
             <Button.Checkbox
               checked={midround_antag}
-              tooltip="Разрешить выдачу антагониста после начала раунда"
+              tooltip="Участвовать в подборе после начала раунда, если этот режим учитывает переключатель"
               onClick={() => act('toggle_gameplay', { flag: 'midround_antag' })}>
               Антагонисты в ходе раунда
             </Button.Checkbox>

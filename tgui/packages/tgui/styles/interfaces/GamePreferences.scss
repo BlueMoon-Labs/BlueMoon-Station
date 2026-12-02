@@ -117,6 +117,10 @@
   overflow: hidden;
   cursor: pointer;
 
+  &:disabled {
+    cursor: default;
+  }
+
   .antagprefs96x96 {
     flex: none;
     image-rendering: pixelated;
@@ -139,7 +143,6 @@
 
   &--banned {
     border-color: #888;
-    cursor: default;
 
     .antagprefs96x96 {
       opacity: 0.4;

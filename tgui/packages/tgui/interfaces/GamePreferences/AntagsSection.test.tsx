@@ -4,7 +4,19 @@ import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 import { backendReducer, backendUpdate } from '../../backend';
 import { AntagsSection } from './AntagsSection';
 
-function renderAntags() {
+let actionTime = 0;
+
+beforeEach(() => {
+  // sendAct keeps its 50ms duplicate-delivery guard across renders.
+  actionTime += 100;
+  jest.spyOn(Date, 'now').mockReturnValue(actionTime);
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
+function renderAntags({ banStatus = 'ready', wizardPriority = -1 } = {}) {
   const topic = jest.fn();
   (global as any).Byond = { topic };
   const store = createStore(combineReducers({ backend: backendReducer }));
@@ -15,12 +27,13 @@ function renderAntags() {
       antag_roles: {
         traitor: { name: 'Предатель', sprite: 'traitor', priority: 1, banned: false },
         brother: { name: 'Кровный брат', sprite: 'brother', priority: -1, banned: false },
-        wizard: { name: 'Волшебник', sprite: 'wizard', priority: -1, banned: true },
+        wizard: { name: 'Волшебник', sprite: 'wizard', priority: wizardPriority, banned: true },
       },
       antag_groups: [
         { name: 'Начало раунда', roles: ['traitor', 'brother', 'wizard'] },
         { name: 'Позднее прибытие', roles: ['traitor'] },
       ],
+      antag_ban_status: banStatus,
       no_antag: 0,
       midround_antag: true,
       preferred_chaos_level: 2,
@@ -67,4 +80,25 @@ test('карточки используют общий ключ роли, бло
     { roles: ['traitor', 'brother', 'wizard'], enabled: false },
   ]);
   expect(payloads('set_antag_priority')).toEqual([{ role: 'traitor', value: 0 }]);
+});
+
+test('ранее выбранную заблокированную роль можно отключить отдельно', () => {
+  const payloads = renderAntags({ wizardPriority: 0 });
+  fireEvent.click(screen.getByRole('button', { name: 'Волшебник' }));
+  expect(payloads('set_antags')).toEqual([{ roles: ['wizard'], enabled: false }]);
+});
+
+test.each(['loading', 'unavailable'])('проверка банов: состояние %s блокирует только включение и смену приоритета', (banStatus) => {
+  const payloads = renderAntags({ banStatus });
+  fireEvent.click(screen.getByRole('button', { name: 'Кровный брат' }));
+  fireEvent.click(screen.getAllByText('Включить все')[0]);
+  fireEvent.click(screen.getAllByLabelText('Приоритет: Предатель')[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Предатель' })[0]);
+
+  expect(payloads('set_antags')).toEqual([{ roles: ['traitor'], enabled: false }]);
+  expect(payloads('set_antag_priority')).toEqual([]);
+  if (banStatus === 'unavailable') {
+    fireEvent.click(screen.getByText('Повторить проверку'));
+    expect(payloads('retry_antag_bans')).toHaveLength(1);
+  }
 });
