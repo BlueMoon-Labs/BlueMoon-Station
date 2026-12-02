@@ -1406,7 +1406,7 @@
 		\nРоль: [role_name]",
 		ROLE_GLITCH,
 		null,
-		null,
+		ROLE_GLITCH,
 		20 SECONDS,
 		mutation_target,
 		POLL_IGNORE_GLITCH,

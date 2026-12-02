@@ -307,7 +307,8 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	weight = 10
 	// Мутирует члена экипажа в боевого антагониста - не лёгкий и не фоновый профиль.
 	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
-	director_ghost_jobban = ROLE_GLITCH // опрос кандидатов идёт без be_special, но с бан-проверкой GLITCH
+	director_ghost_jobban = ROLE_GLITCH
+	director_ghost_preference = ROLE_GLITCH
 	var/list/datum/weakref/active_servers = list()
 
 /datum/round_event_control/bitrunning_glitch/can_fire(datum/director_signals/signals)

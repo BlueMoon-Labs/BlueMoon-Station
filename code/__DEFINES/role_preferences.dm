@@ -17,6 +17,9 @@
 #define ROLE_REV_HEAD				"Head Revolutionary"
 #define ROLE_REV_SUCCESSFUL			"Victorious Revolutionary"
 #define ROLE_ALIEN					"xenomorph"
+#define ROLE_NIGHTMARE				"Nightmare"
+#define ROLE_FUGITIVE				"Fugitive"
+#define ROLE_SWARMER				"swarmer"
 #define ROLE_PAI					"pAI"
 #define ROLE_CULTIST				"cultist"
 #define ROLE_HERETIC				"Heretic"
@@ -74,6 +77,10 @@ GLOBAL_LIST_INIT(special_roles, list(
 	ROLE_MALF,
 	ROLE_REV = /datum/game_mode/revolution,
 	ROLE_ALIEN,
+	ROLE_NIGHTMARE,
+	ROLE_FUGITIVE,
+	ROLE_SWARMER,
+	ROLE_GLITCH,
 	ROLE_CULTIST = /datum/game_mode/cult,
 	ROLE_BLOB,
 	ROLE_NINJA,
