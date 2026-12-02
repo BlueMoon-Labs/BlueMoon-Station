@@ -3018,6 +3018,7 @@
 	data["speciesName"] = prefs.pref_species.name
 	data["tab"] = prefs.character_settings_tab
 	data["theme"] = prefs.character_setup_theme
+	data["appearanceSplitView"] = !!prefs.character_setup_appearance_split_view
 	data["autoSaveOnSwitch"] = prefs.character_setup_autosave
 	data["autoSaveActivePreset"] = prefs.character_setup_preset_autosave
 	var/list/presets_data = list()
@@ -3797,6 +3798,14 @@
 				return
 			prefs.character_setup_theme = new_theme
 			prefs.save_pref_var("character_setup_theme")
+			return TRUE
+
+		if("set_appearance_split_view")
+			var/split_view = !!params["value"]
+			if(split_view == prefs.character_setup_appearance_split_view)
+				return
+			prefs.character_setup_appearance_split_view = split_view
+			prefs.save_pref_var("character_setup_appearance_split_view")
 			return TRUE
 
 		if("switch_slot")

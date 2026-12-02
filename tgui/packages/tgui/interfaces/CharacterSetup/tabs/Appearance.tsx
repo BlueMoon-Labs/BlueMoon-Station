@@ -17,14 +17,11 @@ import {
   CycleChoice,
   FeatureField,
   FieldRow,
-  getAppearanceSplitView,
   getAppearanceSubTab,
   renderFeatureField,
   SelectRow,
-  setAppearanceSplitView,
   setAppearanceSubTab,
   SettingsGrid,
-  subscribeAppearanceSplitView,
   subscribeAppearanceSubTab,
   TabDataMissing,
   TextRow,
@@ -95,6 +92,7 @@ interface AppearanceData {
 
 interface AppearanceContext {
   emissivesAllowed: boolean;
+  appearanceSplitView?: boolean | 0 | 1;
   appearance?: AppearanceData;
   featureFields?: FeatureField[];
 }
@@ -198,19 +196,11 @@ export const AppearanceTab = () => {
   const [subTab, setSubTabLocal] = useState<AppearanceSubTab>(
     getAppearanceSubTab()
   );
-  const [splitView, setSplitViewLocal] = useState(getAppearanceSplitView());
+  const splitView = !!(data.appearanceSplitView ?? true);
 
   useEffect(
     () =>
       subscribeAppearanceSubTab(() => setSubTabLocal(getAppearanceSubTab())),
-    []
-  );
-
-  useEffect(
-    () =>
-      subscribeAppearanceSplitView(() =>
-        setSplitViewLocal(getAppearanceSplitView())
-      ),
     []
   );
 
@@ -232,7 +222,6 @@ export const AppearanceTab = () => {
     setSubTabLocal(next);
     setAppearanceSubTab(next);
   };
-  const toggleSplitView = () => setAppearanceSplitView(!splitView);
 
   const showBody = !splitView || activeSubTab === 'body';
   const showParts = !splitView || activeSubTab === 'parts';
@@ -259,7 +248,9 @@ export const AppearanceTab = () => {
               ? 'Показать внешность одной вкладкой'
               : 'Разделить внешность на подсекции'
           }
-          onClick={toggleSplitView}
+          onClick={() =>
+            act('set_appearance_split_view', { value: !splitView })
+          }
         />
       }
     >

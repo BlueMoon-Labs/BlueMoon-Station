@@ -613,6 +613,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_emote_chat_panel = list()
 	var/custom_emote_sync = FALSE
 	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
+	var/character_setup_appearance_split_view = TRUE
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
