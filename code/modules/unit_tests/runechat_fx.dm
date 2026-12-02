@@ -212,20 +212,31 @@
 	TEST_ASSERT(!isnull(whisper.message.color), "обычный шёпот потерял прозрачность")
 	qdel(prefs)
 
-/// Прозрачность эффектов речи доходит до образа и через присваивание, и через animate().
+/// Прозрачность шёпота, грусти и приглушённой речи переживает появление: alpha образа и прозрачность матрицы - одно значение.
 /datum/unit_test/runechat_fx_alpha_kept
 
 /datum/unit_test/runechat_fx_alpha_kept/Run()
-	var/datum/chatmessage/fx_probe/probe = new(list())
-	allocated += probe
-	for(var/list/rgb as anything in list(list(1, 1, 1), list(0.78, 0.84, 1)))
-		probe.message.color = probe.fx_matrix(rgb[1], rgb[2], rgb[3], 0.7)
-		var/list/assigned = probe.message.color
-		TEST_ASSERT(islist(assigned) && abs(assigned[16] - 0.7) < 0.01, "прозрачность потерялась при присваивании: [json_encode(assigned)]")
-		probe.message.color = null
-		animate(probe.message, color = probe.fx_matrix(rgb[1], rgb[2], rgb[3], 0.5), time = 1)
-		var/list/animated = probe.message.color
-		TEST_ASSERT(islist(animated) && abs(animated[16] - 0.5) < 0.01, "прозрачность потерялась в animate(): [json_encode(animated)]")
+	var/datum/preferences/prefs = new
+	var/list/expected = list(SPAN_WHISPER = 0.7, SPAN_SAD = 0.85, SPAN_MUFFLED = 0.85)
+	for(var/fx in expected)
+		for(var/mode in RUNECHAT_ANIM_NONE to RUNECHAT_ANIM_FLASH)
+			var/datum/chatmessage/fx_probe/probe = new(list(fx))
+			allocated += probe
+			probe.message.alpha = 0
+			probe.run_animations(mode, prefs, 5 SECONDS, "<span class='center maptext'>текст</span>")
+			var/want = round(255 * expected[fx])
+			TEST_ASSERT(abs(probe.message.alpha - want) <= 1, "[fx] при появлении [mode] проявился до [probe.message.alpha] вместо [want]")
+			var/list/settled = probe.message.color
+			var/list/tint = probe.speech_fx_tint(fx)
+			TEST_ASSERT(islist(settled) && abs(settled[1] - tint[1]) < 0.01 && abs(settled[16] - expected[fx]) < 0.01,
+				"[fx] при появлении [mode] пришёл к цвету [json_encode(settled)]")
+
+	var/datum/chatmessage/fx_probe/plain = new(list(SPAN_TREMBLE))
+	allocated += plain
+	plain.message.alpha = 0
+	plain.run_animations(RUNECHAT_ANIM_RISE, prefs, 5 SECONDS, "текст")
+	TEST_ASSERT_EQUAL(plain.message.alpha, 255, "эффект без прозрачности проявился не полностью")
+	qdel(prefs)
 
 /// Пример реплики доступен с карты и недоступен из лобби.
 /datum/unit_test/runechat_preview_availability

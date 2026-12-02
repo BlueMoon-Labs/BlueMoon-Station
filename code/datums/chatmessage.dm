@@ -407,9 +407,12 @@
  */
 /datum/chatmessage/proc/run_animations(anim_mode, datum/preferences/prefs, lifespan, complete_text)
 	var/fx_on = speech_fx_allowed(prefs)
-	if(fx_on)
-		message.color = speech_fx_tint(speech_fx)
-	var/appear_time = play_appear(anim_mode, complete_text, lifespan)
+	var/list/tint = fx_on ? speech_fx_tint(speech_fx) : null
+	if(tint)
+		message.color = tint
+		// Присваивание матрицы проставило alpha из неё, а реплика должна проявиться с нуля
+		message.alpha = 0
+	var/appear_time = play_appear(anim_mode, complete_text, lifespan, tint)
 	if(fx_on)
 		apply_speech_fx(lifespan, appear_time)
 
@@ -431,15 +434,21 @@
 /datum/chatmessage/proc/typewriter_time(lifespan)
 	return clamp((lifespan - CHAT_MESSAGE_EOL_FADE) / 2, 0, CHAT_MESSAGE_TYPING_TIME)
 
-/// Запускает анимацию появления и возвращает её длительность.
-/datum/chatmessage/proc/play_appear(anim_mode, complete_text, lifespan = CHAT_MESSAGE_LIFESPAN)
+/**
+ * Запускает анимацию появления и возвращает её длительность.
+ *
+ * Прозрачность цветовой матрицы и alpha образа BYOND хранит одним значением: animate(alpha = 255)
+ * стёр бы прозрачность оттенка, поэтому проявление идёт до прозрачности оттенка.
+ */
+/datum/chatmessage/proc/play_appear(anim_mode, complete_text, lifespan = CHAT_MESSAGE_LIFESPAN, list/tint)
+	var/rest_alpha = tint ? round(255 * tint[16]) : 255
 	switch(anim_mode)
 		if(RUNECHAT_ANIM_RISE)
 			message.pixel_z = -CHAT_MESSAGE_RISE_OFFSET
-			animate(message, alpha = 255, pixel_z = 0, time = CHAT_MESSAGE_RISE_TIME, easing = SINE_EASING | EASE_OUT)
+			animate(message, alpha = rest_alpha, pixel_z = 0, time = CHAT_MESSAGE_RISE_TIME, easing = SINE_EASING | EASE_OUT)
 			return CHAT_MESSAGE_RISE_TIME
 		if(RUNECHAT_ANIM_TYPEWRITER)
-			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+			animate(message, alpha = rest_alpha, time = CHAT_MESSAGE_SPAWN_TIME)
 			var/typing_time = typewriter_time(lifespan)
 			var/list/steps = typewriter_build_steps(complete_text)
 			if(length(steps) < 2 || typing_time < CHAT_MESSAGE_SPAWN_TIME)
@@ -453,27 +462,27 @@
 			var/matrix/overshoot = matrix()
 			overshoot.Scale(CHAT_MESSAGE_POP_OVERSHOOT)
 			message.transform = start
-			animate(message, alpha = 255, transform = overshoot, time = CHAT_MESSAGE_POP_GROW_TIME, easing = QUAD_EASING | EASE_OUT)
+			animate(message, alpha = rest_alpha, transform = overshoot, time = CHAT_MESSAGE_POP_GROW_TIME, easing = QUAD_EASING | EASE_OUT)
 			animate(transform = matrix(), time = CHAT_MESSAGE_POP_SETTLE_TIME, easing = SINE_EASING | EASE_IN | EASE_OUT)
 			return CHAT_MESSAGE_POP_GROW_TIME + CHAT_MESSAGE_POP_SETTLE_TIME
 		if(RUNECHAT_ANIM_SLIDE)
 			message.pixel_w = -CHAT_MESSAGE_SLIDE_OFFSET
-			animate(message, alpha = 255, pixel_w = 0, time = CHAT_MESSAGE_SLIDE_TIME, easing = CUBIC_EASING | EASE_OUT)
+			animate(message, alpha = rest_alpha, pixel_w = 0, time = CHAT_MESSAGE_SLIDE_TIME, easing = CUBIC_EASING | EASE_OUT)
 			return CHAT_MESSAGE_SLIDE_TIME
 		if(RUNECHAT_ANIM_DROP)
 			message.pixel_z = CHAT_MESSAGE_DROP_OFFSET
 			animate(message, pixel_z = 0, time = CHAT_MESSAGE_DROP_TIME, easing = BOUNCE_EASING | EASE_OUT)
-			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
+			animate(message, alpha = rest_alpha, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
 			return CHAT_MESSAGE_DROP_TIME
 		if(RUNECHAT_ANIM_FLASH)
-			var/rest_color = message.color || color_matrix_identity()
+			var/rest_color = tint || color_matrix_identity()
 			var/white = CHAT_MESSAGE_FLASH_WHITE
 			var/keep = 1 - white
-			message.color = list(keep,0,0,0, 0,keep,0,0, 0,0,keep,0, 0,0,0,1, white,white,white,0)
+			message.color = list(keep,0,0,0, 0,keep,0,0, 0,0,keep,0, 0,0,0,rest_alpha / 255, white,white,white,0)
 			animate(message, color = rest_color, time = CHAT_MESSAGE_FLASH_TIME, easing = QUAD_EASING | EASE_OUT)
-			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
+			animate(message, alpha = rest_alpha, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
 			return CHAT_MESSAGE_FLASH_TIME
-	animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+	animate(message, alpha = rest_alpha, time = CHAT_MESSAGE_SPAWN_TIME)
 	return CHAT_MESSAGE_SPAWN_TIME
 
 /// Спан речи, который реплика передаёт движением; при нескольких берётся самый заметный.
@@ -491,7 +500,7 @@
 
 /// Цветовая матрица: множители каналов и прозрачности.
 /datum/chatmessage/proc/fx_matrix(r, g, b, a = 1)
-	// Диагональную матрицу BYOND сводит к простому цвету и теряет прозрачность; неощутимый перекрёстный член её держит
+	// Диагональную матрицу BYOND сводит к простому цвету с прозрачностью в alpha; неощутимый перекрёстный член держит её матрицей
 	var/keep_alpha = a < 1 ? CHAT_MESSAGE_FX_ALPHA_ANCHOR : 0
 	return list(r,0,0,keep_alpha, 0,g,0,0, 0,0,b,0, 0,0,0,a, 0,0,0,0)
 
