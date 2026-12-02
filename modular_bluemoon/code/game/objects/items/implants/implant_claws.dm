@@ -2,9 +2,9 @@
 // БАЗОВЫЙ НОЖ С КОГТЯМИ (для квирка)
 // ============================================================================
 #define ADD_AMBIDEXTRIA AddElement(/datum/element/ambidextria_attack, list(/obj/item/kitchen/knife/claws, /obj/item/kitchen/knife/razor_claws))
-#define CLAW_FORCE 12
-#define CLAW_WOUND_BONUS 5
-#define CLAW_BARE_WOUND_BONUS 5
+#define CLAW_FORCE 11
+#define CLAW_WOUND_BONUS CANT_WOUND
+#define CLAW_BARE_WOUND_BONUS CANT_WOUND
 
 /obj/item/kitchen/knife/claws
 	name = "Claws"
