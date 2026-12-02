@@ -6,20 +6,21 @@
 
 import { changeSettingsTab, loadSettings, openChatSettings, toggleSettings, updateSettings } from './actions';
 import { FONTS, SETTINGS_TABS } from './constants';
+import { DEFAULT_HIGHLIGHT_SETS, FILTER_MODE_COLLAPSE, migrateHighlightSettings } from './highlightSets';
 import { RADIO_JOB_DEFAULTS } from './radioJobs';
 
 const initialState = {
-  version: 7,
+  version: 8,
   fontSize: 13,
   fontFamily: FONTS[0],
   lineHeight: 1.2,
   theme: 'default',
   adminMusicVolume: 0.5,
-  highlightText: '',
-  highlightColor: '#ffdd44',
-  highlightSoundEnabled: false,
-  matchWord: false,
-  matchCase: false,
+  // Наборы подсветки (первый важнее) и скрытие сообщений по словам и игрокам
+  highlightSets: DEFAULT_HIGHLIGHT_SETS,
+  filterWords: '',
+  filterNames: '',
+  filterMode: FILTER_MODE_COLLAPSE,
   chatStyle: 'classic',
   chatAnimation: 'none',
   chatBgColor: '',
@@ -81,7 +82,8 @@ export const settingsReducer = (state = initialState, action) => {
     if (!payload?.version) {
       return state;
     }
-    const { view, ...settings } = payload;
+    const { view, ...loaded } = payload;
+    const settings = migrateHighlightSettings(loaded);
     return {
       ...state,
       ...settings,
