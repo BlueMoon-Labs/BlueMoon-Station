@@ -1,7 +1,7 @@
 // 'basic' language; spoken by default.
 /datum/language/common
 	name = "Galactic Common"
-	desc = "Общий галактический язык."
+	desc = "Галактический язык межвидового общения. На нём обычно разговаривает экипаж станции."
 	speech_verb = "говорит"
 	whisper_verb = "шепчет"
 	key = "0"
