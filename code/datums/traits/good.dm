@@ -247,7 +247,7 @@
 
 /datum/quirk/retractable_claws
 	name = "Когтистые ручки"
-	desc = "У вас врождённые, а может мутировавшие пальчики, что имеют острые когти. Всё довольно просто. Достаточно острые, чтобы что-то перерезать или оставить на врагах раны. Не забудьте поточить их, если каким-то чудом найдёте точильный камень."
+	desc = "У вас врождённые, а может мутировавшие пальчики, что имеют острые когти. Всё довольно просто. Достаточно острые, чтобы перерезать провод или оставить на врагах раны. Не забывайте регулярно точить их пилочкой после использования!"
 	value = 1
 	mob_trait = TRAIT_RETRACTABLE_CLAWS
 	gain_text = "<span class='notice'>Ваши пальчики ощущают когти внутри...</span>"
@@ -272,6 +272,14 @@
 			// Создаем имплант для ПРАВОЙ руки
 			var/obj/item/organ/cyberimp/arm/claws/R = new()
 			R.Insert(H)
+
+/datum/quirk/retractable_claws/on_spawn()
+	if(!spawn_items)
+		return
+	var/mob/living/carbon/human/holder = quirk_holder
+	var/obj/item/nail_file/file = new(get_turf(holder))
+	if(!holder.equip_to_slot_if_possible(file, ITEM_SLOT_BACKPACK, disable_warning = TRUE))
+		holder.put_in_hands(file)
 
 /datum/quirk/retractable_claws/remove()
 	var/mob/living/carbon/human/H = quirk_holder

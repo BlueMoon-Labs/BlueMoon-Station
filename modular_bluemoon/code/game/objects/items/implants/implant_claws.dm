@@ -1,4 +1,10 @@
 #define NATURAL_CLAW_FORCE 11
+#define NATURAL_CLAW_MIN_FORCE 6
+#define NATURAL_CLAW_DULL_OBJECT_CHANCE 30
+#define NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE 25
+#define NATURAL_CLAW_DULL_NAKED_CHANCE 0
+#define NATURAL_CLAW_DULL_THICK_SUIT_CHANCE 50
+#define NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE 0
 #define NATURAL_CLAW_WOUND_BONUS CANT_WOUND
 #define NATURAL_CLAW_BARE_WOUND_BONUS CANT_WOUND
 #define RAZOR_CLAW_FORCE 15
@@ -33,7 +39,10 @@
 	AddElement(/datum/element/ambidextria_attack, /obj/item/kitchen/knife/claws)
 
 /obj/item/kitchen/knife/claws/attack_self(mob/user)
-	knife_mode = !knife_mode
+	set_knife_mode(!knife_mode)
+
+/obj/item/kitchen/knife/claws/proc/set_knife_mode(new_knife_mode)
+	knife_mode = new_knife_mode
 	tool_behaviour = knife_mode ? TOOL_KNIFE : TOOL_WIRECUTTER
 	icon_state = knife_mode ? initial(icon_state) : "precision_[initial(icon_state)]"
 	item_state = knife_mode ? initial(item_state) : "precision_[initial(item_state)]"
@@ -100,9 +109,172 @@
 	icon_state = "claw"
 	item_state = "claw"
 
+	var/dullness = 0
+	var/being_filed = FALSE
+
+/obj/item/kitchen/knife/claws/natural/ComponentInitialize()
+	. = ..()
+	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
+	RegisterSignal(src, COMSIG_ITEM_SHARPEN_ACT, PROC_REF(on_whetstone_sharpen))
+
+/obj/item/kitchen/knife/claws/natural/Destroy()
+	if(is_fully_dull())
+		var/mob/living/carbon/owner = get_claw_owner()
+		owner?.update_dull_claws_mood()
+	return ..()
+
+/obj/item/kitchen/knife/claws/natural/examine(mob/user)
+	. = ..()
+	var/wear_range = force + dullness - NATURAL_CLAW_MIN_FORCE
+	var/dullness_percent = is_fully_dull() ? 100 : round(100 * dullness / wear_range)
+	. += span_notice("Степень затупления когтей: [dullness_percent]%.")
+
 /obj/item/kitchen/knife/claws/natural/attack_self(mob/user)
+	if(knife_mode && is_fully_dull())
+		to_chat(user, span_warning("Когти слишком тупые, чтобы переключиться в режим кусачек."))
+		return
 	..()
 	to_chat(user, span_notice(knife_mode ? "Вы выпускаете когти для боя." : "Вы втягиваете когти для более точной работы."))
+
+/obj/item/kitchen/knife/claws/natural/attackby(obj/item/weapon, mob/user, params)
+	if(!istype(weapon, /obj/item/sharpener))
+		return ..()
+
+	var/previous_knife_force = knife_force
+	var/was_fully_dull = is_fully_dull()
+	. = ..()
+	if(knife_force != previous_knife_force)
+		wound_bonus = knife_wound_bonus
+		bare_wound_bonus = knife_bare_wound_bonus
+		restore_claw_sharpness(was_fully_dull)
+
+/obj/item/kitchen/knife/claws/natural/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(iscarbon(user) && is_fully_dull() && !HAS_TRAIT_FROM(src, TRAIT_NODROP, IMPLANT_NODROP))
+		var/mob/living/carbon/holder = user
+		holder.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/dropped(mob/user, silent = FALSE)
+	. = ..()
+	if(iscarbon(user) && is_fully_dull() && !HAS_TRAIT_FROM(src, TRAIT_NODROP, IMPLANT_NODROP))
+		var/mob/living/carbon/holder = user
+		holder.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/proc/is_fully_dull()
+	return force <= NATURAL_CLAW_MIN_FORCE
+
+/obj/item/kitchen/knife/claws/natural/proc/get_claw_owner()
+	if(iscarbon(loc))
+		return loc
+	var/obj/item/organ/cyberimp/arm/claws/implant = loc
+	if(istype(implant))
+		return implant.owner
+
+/obj/item/kitchen/knife/claws/natural/proc/change_dullness(amount)
+	var/previous_force = force
+	force = max(NATURAL_CLAW_MIN_FORCE, force - amount)
+	dullness = max(0, dullness + previous_force - force)
+	update_dull_claw_state(previous_force <= NATURAL_CLAW_MIN_FORCE)
+
+/obj/item/kitchen/knife/claws/natural/proc/restore_claw_sharpness(was_fully_dull)
+	dullness = 0
+	force = knife_force
+	update_dull_claw_state(was_fully_dull)
+
+/obj/item/kitchen/knife/claws/natural/proc/update_dull_claw_state(was_fully_dull)
+	var/fully_dull = is_fully_dull()
+	if(was_fully_dull == fully_dull)
+		return
+	if(fully_dull && !knife_mode)
+		set_knife_mode(TRUE)
+	var/mob/living/carbon/owner = get_claw_owner()
+	owner?.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
+	SIGNAL_HANDLER
+	if(is_fully_dull())
+		return
+
+	var/dull_chance
+	if(iscarbon(target))
+		var/mob/living/carbon/C = target
+		var/obj/item/clothing/suit = astype(C.get_item_by_slot(ITEM_SLOT_OCLOTHING))
+		if(suit && (suit.clothing_flags & THICKMATERIAL))
+			dull_chance = NATURAL_CLAW_DULL_THICK_SUIT_CHANCE
+		else if(C.get_item_by_slot(ITEM_SLOT_ICLOTHING))
+			dull_chance = NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE
+		else
+			dull_chance = NATURAL_CLAW_DULL_NAKED_CHANCE
+	else if(isanimal(target))
+		dull_chance = NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE
+	else
+		dull_chance = NATURAL_CLAW_DULL_OBJECT_CHANCE
+
+	if(dull_chance && prob(dull_chance))
+		var/was_cutting = !knife_mode
+		change_dullness(1)
+		if(was_cutting && knife_mode)
+			to_chat(user, span_boldwarning("Ваши когти слишком затупились!"))
+		else
+			to_chat(user, span_warning("Ваши когти затупились!"))
+
+/obj/item/kitchen/knife/claws/natural/proc/on_whetstone_sharpen(datum/source, amount, maximum)
+	SIGNAL_HANDLER
+	if(knife_force > initial(knife_force))
+		return COMPONENT_BLOCK_SHARPEN_ALREADY
+	if(knife_force >= maximum)
+		return COMPONENT_BLOCK_SHARPEN_MAXED
+	knife_force = min(knife_force + amount, maximum)
+	restore_claw_sharpness(is_fully_dull())
+	return COMPONENT_BLOCK_SHARPEN_APPLIED
+
+/obj/item/kitchen/knife/claws/natural/proc/can_be_filed(obj/item/nail_file/file, mob/user, started_with_client)
+	if(QDELETED(src) || QDELETED(file) || QDELETED(user) || (started_with_client && !user.client))
+		return FALSE
+	if(user.get_active_held_item() != file || user.incapacitated())
+		return FALSE
+	if(ismob(loc))
+		var/mob/holder = loc
+		return holder.is_holding(src) && (holder == user || holder.Adjacent(user))
+	return isturf(loc) && Adjacent(user)
+
+/obj/item/kitchen/knife/claws/natural/proc/file_claws(obj/item/nail_file/file, mob/user)
+	var/started_with_client = !!user?.client
+	if(!can_be_filed(file, user, started_with_client))
+		return
+	if(being_filed)
+		to_chat(user, span_warning("Эти когти уже подпиливают."))
+		return
+	if(!dullness)
+		to_chat(user, span_notice("Эти когти уже полностью заточены."))
+		return
+
+	being_filed = TRUE
+	to_chat(user, span_notice("Вы начинаете подпиливать когти."))
+	var/datum/callback/checks = CALLBACK(src, PROC_REF(can_be_filed), file, user, started_with_client)
+	while(dullness && do_after(user, 1 SECONDS, src, extra_checks = checks, progress_loc = user) && can_be_filed(file, user, started_with_client))
+		if(dullness)
+			change_dullness(-min(1, dullness))
+	qdel(checks)
+	if(QDELETED(src))
+		return
+	being_filed = FALSE
+	if(!dullness && !QDELETED(user))
+		to_chat(user, span_notice("Когти снова полностью заточены."))
+
+/mob/living/carbon/proc/update_dull_claws_mood()
+	if(QDELETED(src))
+		return
+	var/obj/item/organ/cyberimp/arm/claws/left = getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+	var/obj/item/organ/cyberimp/arm/claws/right = getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
+	if((istype(left) && left.has_dull_claws()) || (istype(right) && right.has_dull_claws()))
+		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+		return
+	for(var/obj/item/kitchen/knife/claws/natural/claws in held_items)
+		if(!QDELETED(claws) && claws.is_fully_dull())
+			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+			return
+	SEND_SIGNAL(src, COMSIG_CLEAR_MOOD_EVENT, "dull_claws")
 
 // ============================================================================
 // ИМПЛАНТ ВЕРСИЯ
@@ -189,6 +361,12 @@
 		holder.update_inv_hands()
 
 #undef NATURAL_CLAW_FORCE
+#undef NATURAL_CLAW_MIN_FORCE
+#undef NATURAL_CLAW_DULL_OBJECT_CHANCE
+#undef NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE
+#undef NATURAL_CLAW_DULL_NAKED_CHANCE
+#undef NATURAL_CLAW_DULL_THICK_SUIT_CHANCE
+#undef NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE
 #undef NATURAL_CLAW_WOUND_BONUS
 #undef NATURAL_CLAW_BARE_WOUND_BONUS
 #undef RAZOR_CLAW_FORCE
@@ -265,6 +443,22 @@
 	// Как и боевые когти, органические однорукие: квирк ставит отдельно левую и правую руки.
 	occupies_both_arms = FALSE
 
+/obj/item/organ/cyberimp/arm/claws/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(owner && owner == M && has_dull_claws())
+		M.update_dull_claws_mood()
+
+/obj/item/organ/cyberimp/arm/claws/Remove(special = FALSE)
+	var/mob/living/carbon/previous_owner = owner
+	. = ..()
+	previous_owner?.update_dull_claws_mood()
+
+/obj/item/organ/cyberimp/arm/claws/proc/has_dull_claws()
+	for(var/obj/item/kitchen/knife/claws/natural/claws in items_list)
+		if(!QDELETED(claws) && claws.is_fully_dull())
+			return TRUE
+	return FALSE
+
 /obj/item/organ/cyberimp/arm/claws/emp_act(severity)
 	return
 
@@ -278,3 +472,30 @@
 
 /obj/item/organ/cyberimp/arm/claws/left
 	zone = BODY_ZONE_L_ARM
+
+// ============================================================================
+// 							Пилочка для ногтей
+// ============================================================================
+
+/obj/item/nail_file
+	name = "nail file"
+	desc = "Пилка для заточки когтей. Примените её к когтям или используйте в активной руке, чтобы подпилить когти на другой руке."
+	icon = 'modular_bluemoon/icons/obj/tools_wirebrush.dmi'
+	icon_state = "wirebrush"
+	w_class = WEIGHT_CLASS_TINY
+	item_flags = NOBLUDGEON
+	custom_materials = list(/datum/material/iron = 30)
+
+/obj/item/nail_file/attack_self(mob/user)
+	var/obj/item/kitchen/knife/claws/natural/claws = user.get_inactive_held_item()
+	if(!istype(claws))
+		to_chat(user, span_notice("Выпустите когти на другой руке, чтобы подпилить их."))
+		return
+	claws.file_claws(src, user)
+
+/obj/item/nail_file/pre_attack(atom/A, mob/living/user, params, attackchain_flags, damage_multiplier)
+	var/obj/item/kitchen/knife/claws/natural/claws = A
+	if(!istype(claws))
+		return ..()
+	claws.file_claws(src, user)
+	return STOP_ATTACK_PROC_CHAIN

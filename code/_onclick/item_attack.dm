@@ -125,6 +125,8 @@
 					if(!CHECK_MOBILITY(M, MOBILITY_MOVE))
 						shake_camera(M, ((force - 10) * 0.015 + 1), ((force - 10) * 0.015))
 
+	SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, M, user)
+
 //the equivalent of the standard version of attack() but for object targets.
 /obj/item/proc/attack_obj(obj/O, mob/living/user)
 	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ, O, user) & COMPONENT_NO_ATTACK_OBJ)
@@ -137,6 +139,8 @@
 	O.attacked_by(src, user)
 	if(force >= 20)
 		shake_camera(user, (min(0.75, (force - 15) * 0.01) + 1), (min(0.75, (force - 15) * 0.01)))
+
+	SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, O, user)
 
 /obj/item/proc/get_damage_to_obj(obj/O, mob/living/user)
 	return force

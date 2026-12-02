@@ -331,6 +331,15 @@
 	build_path = /obj/item/price_tagger
 	category = list("initial", "Misc")
 
+/datum/design/nail_file
+	name = "Nail File"
+	desc = "Пилка для заточки когтей."
+	id = "nail_file"
+	build_type = AUTOLATHE
+	materials = list(/datum/material/iron = 30)
+	build_path = /obj/item/nail_file
+	category = list("initial", "Misc")
+
 /datum/design/custom_vendor_refill
 	name = "Custom Vendor Refill"
 	id = "custom_vendor_refill"
