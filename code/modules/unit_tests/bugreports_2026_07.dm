@@ -83,6 +83,24 @@
 
 	qdel(prefs)
 
+/datum/unit_test/antag_preferences_match_bluemoon_roles/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.toggles &= ~NO_ANTAG
+	prefs.be_special = list(ROLE_INTERNAL_AFFAIRS = ANTAG_PRIORITY_HIGH, ROLE_FAMILIES = ANTAG_PRIORITY_LOW)
+	var/list/data = prefs.build_antag_preferences_data(null)
+	var/list/roles = data["antag_roles"]
+	var/list/traitor_card = roles[ROLE_TRAITOR]
+	TEST_ASSERT_EQUAL(traitor_card["name"], "Агент InteQ", "Карточка предателя должна указывать фракцию BlueMoon")
+	TEST_ASSERT(!(ROLE_INTERNAL_AFFAIRS in roles), "АВД станции не должен отображаться как антагонист")
+	TEST_ASSERT(!(ROLE_SYNDICATE in roles), "Идентификатор фракции не является настройкой антагониста")
+	TEST_ASSERT(!(ROLE_FAMILIES in roles), "Режим семей не учитывает это согласие при подборе")
+	TEST_ASSERT(!antag_opt_in_prefs_force_minimum(prefs), "Устаревшие галочки не должны поднимать порог согласия")
+	var/list/midround_roles = GLOB.antag_preference_groups["В ходе раунда"]
+	TEST_ASSERT((ROLE_BROTHER in midround_roles), "У Кровных братьев есть мидраунд-рулсет")
+	for(var/list/group as anything in data["antag_groups"])
+		for(var/role in group["roles"])
+			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")
+
 // "Экстрактики не кормятся" - репродуктивный экстракт нельзя было накормить
 // кубиком из био-мешка: компонент хранилища перехватывал pre_attack и уходил
 // подбирать экстракт с пола, так что attackby() экстракта не вызывался вовсе.

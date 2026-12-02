@@ -79,3 +79,82 @@
     min-width: 2.5rem;
   }
 }
+
+.GamePreferences__antag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0.65rem;
+}
+
+.GamePreferences__antag-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 108px;
+  text-align: center;
+}
+
+.GamePreferences__antag-name {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  font-weight: bold;
+}
+
+.GamePreferences__antag-portrait {
+  position: relative;
+  display: flex;
+  width: 102px;
+  height: 102px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 3px solid #d57878;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  .antagprefs96x96 {
+    flex: none;
+    image-rendering: pixelated;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+
+  &:not(:disabled):hover .antagprefs96x96,
+  &:focus-visible .antagprefs96x96 {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  &--on {
+    border-color: #6fc481;
+  }
+
+  &--off .antagprefs96x96 {
+    opacity: 0.55;
+  }
+
+  &--banned {
+    border-color: #888;
+
+    .antagprefs96x96 {
+      opacity: 0.4;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(50% - 1px) 0 auto;
+      height: 3px;
+      background-color: #888;
+      transform: rotate(35deg);
+    }
+  }
+}
