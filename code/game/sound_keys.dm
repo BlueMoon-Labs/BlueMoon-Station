@@ -9,9 +9,58 @@
 	var/key
 	/// list of paths to our files, use the /assoc subtype if your paths are weighted
 	var/list/file_paths
+	/// Процентный разброс частоты. 100/100 = не трогать.
+	var/pitch_min = 100
+	var/pitch_max = 100
+	/// Процентный разброс громкости. 100/100 = не трогать.
+	var/volume_min = 100
+	var/volume_max = 100
 
 /datum/sound_effect/proc/return_sfx()
 	return pick(file_paths)
+
+/// Множитель громкости варианта. Джиттер намеренно небольшой
+/datum/sound_effect/proc/get_volume_multiplier()
+	if(volume_min == 100 && volume_max == 100)
+		return 1
+	return rand(volume_min, volume_max) / 100
+
+/// Частота с джиттером.
+/datum/sound_effect/proc/get_frequency(base_frequency)
+	if(pitch_min == 100 && pitch_max == 100)
+		return base_frequency
+	var/base = base_frequency || rand(42000, 52000)
+	return base * rand(pitch_min, pitch_max) / 100
+
+/// key = list(pitch_min, pitch_max, volume_min, volume_max)
+GLOBAL_LIST_INIT(sound_effect_jitter, list(
+	SFX_SHATTER = list(94, 106, 94, 106),
+	SFX_EXPLOSION = list(94, 106, 96, 104),
+	SFX_EXPLOSION_CREAKING = list(96, 104, 96, 104),
+	SFX_HULL_CREAKING = list(96, 104, 96, 104),
+	SFX_SPARKS = list(94, 106, 94, 106),
+	SFX_RUSTLE = list(96, 104, 94, 106),
+	SFX_BODYFALL = list(94, 106, 94, 106),
+	SFX_PUNCH = list(94, 106, 94, 106),
+	SFX_SWING_HIT = list(94, 106, 94, 106),
+	SFX_GUNSHOT = list(95, 105, 95, 105),
+	SFX_RICOCHET = list(94, 106, 94, 106),
+	SFX_BULLET_MISS = list(94, 106, 94, 106),
+	SFX_GUN_DRY_FIRE = list(96, 104, 96, 104),
+	SFX_GUN_INSERT_EMPTY_MAGAZINE = list(96, 104, 96, 104),
+	SFX_GUN_INSERT_FULL_MAGAZINE = list(96, 104, 96, 104),
+	SFX_GUN_REMOVE_EMPTY_MAGAZINE = list(96, 104, 96, 104),
+	SFX_GUN_SLIDE_LOCK = list(96, 104, 96, 104),
+	SFX_CLANG = list(94, 106, 94, 106),
+	SFX_CLANGSMALL = list(94, 106, 94, 106),
+	SFX_SLOSH = list(94, 106, 94, 106),
+	SFX_WATER_WADE = list(94, 106, 94, 106),
+	SFX_KNIFE_SLICE = list(94, 106, 94, 106),
+	SFX_BANDAGE_BEGIN = list(96, 104, 96, 104),
+	SFX_BANDAGE_END = list(96, 104, 96, 104),
+	SFX_HISS = list(96, 104, 96, 104),
+	SFX_TERMINAL_TYPE = list(98, 102, 96, 104),
+))
 
 /datum/sound_effect/shatter
 	key = SFX_SHATTER

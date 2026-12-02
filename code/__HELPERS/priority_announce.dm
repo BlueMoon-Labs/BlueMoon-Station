@@ -158,13 +158,12 @@
 	var/sound/played_sound = sound(announcement_sound)
 	var/list/listeners_by_volume = list()
 	for(var/client/listener as anything in listeners)
-		if(!(listener.prefs?.toggles & SOUND_ANNOUNCEMENTS))
+		if(!client_allows_sound_category(listener, sound_id))
 			continue
-		var/pref_vol = listener.prefs?.get_sound_volume(sound_id)
-		if(isnull(pref_vol)) //prefs ещё не загружены - короткое замыкание выше вернуло null, а не 100
-			pref_vol = 100
+		var/pref_vol = resolve_sound_volume(listener, sound_id, 100)
 		if(pref_vol <= 0)
 			continue
+		listener.duck_ambience(2 SECONDS, 0.35)
 		var/volume_key = "[pref_vol]"
 		var/list/volume_bucket = listeners_by_volume[volume_key]
 		if(!volume_bucket)
@@ -195,7 +194,6 @@
  * * button_zone - Area where the meeting was called and where everyone will get teleported to
  */
 /proc/call_emergency_meeting(mob/living/user, area/button_zone)
-	var/meeting_sound = sound('sound/misc/emergency_meeting.ogg')
 	var/announcement
 	announcement += "<h1 class='alert'>ТРЕВОГА!!!</h1>"
 	announcement += "<br>[span_alert("[user] устраивает экстренный сбор!")]<br><br>"
@@ -205,7 +203,9 @@
 			continue
 
 		to_chat(mob_to_teleport, announcement)
-		SEND_SOUND(mob_to_teleport, meeting_sound) //no preferences here, you must hear the funny sound
+		// Раньше этот звук шёл мимо настроек с комментарием «так надо». Теперь
+		// он обычное оповещение: игрок сам решает, слышать его или нет.
+		mob_to_teleport.playsound_local(mob_to_teleport, 'sound/misc/emergency_meeting.ogg', 100, FALSE, sound_id = "announcements")
 		mob_to_teleport.overlay_fullscreen("emergency_meeting", /atom/movable/screen/fullscreen/scaled/emergency_meeting, 1)
 		addtimer(CALLBACK(mob_to_teleport, TYPE_PROC_REF(/mob, clear_fullscreen), "emergency_meeting"), 3 SECONDS)
 
@@ -243,14 +243,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, "[span_minorannounce("<font color = red>[title]</font color><BR>[message]")]<BR>")
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				if(alert)
-					SEND_SOUND(M, sound('sound/misc/notice1.ogg', volume = pref_vol))
-				else
-					SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, alert ? 'sound/misc/notice1.ogg' : 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/build_system_notice(title, body, theme = "notice", label = null, focus = null)
 	var/list/classes = list(
@@ -282,14 +275,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, html)
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				if(raised)
-					SEND_SOUND(M, sound('sound/misc/notice1.ogg', volume = pref_vol))
-				else
-					SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, raised ? 'sound/misc/notice1.ogg' : 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/announce_captain_arrival(displayed_rank, captain_name)
 	if(!displayed_rank)
@@ -301,11 +287,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, html)
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/build_ai_upload_notice(remote_access_restored = FALSE)
 	if(remote_access_restored)

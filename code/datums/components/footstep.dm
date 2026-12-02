@@ -54,7 +54,7 @@
 	var/mob/living/LM = parent
 	if(!T.footstep || LM.buckled || !CHECK_MOBILITY(LM, MOBILITY_STAND) || LM.throwing || (LM.movement_type & (VENTCRAWLING | FLYING)))
 		if(LM.lying && !LM.buckled)
-			playsound(T, FOOTSTEP_SOUND_CRAWL, 15 * volume, falloff_distance = 1)
+			playsound(T, FOOTSTEP_SOUND_CRAWL, 15 * volume, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 		return
 
 	if(HAS_TRAIT(LM, TRAIT_SILENT_STEP))
@@ -87,7 +87,7 @@
 		var/vol = volume
 		if(footstep_type == FOOTSTEP_MOB_BONE)
 			vol *= 50
-		playsound(T, footstep_sounds, vol, falloff_distance = 1)
+		playsound(T, footstep_sounds, vol, frequency = rand(42000, 50000), falloff_distance = 1)
 	else
 		var/turf_footstep
 		switch(footstep_type)
@@ -108,10 +108,10 @@
 		playsound(
 			T,
 			pick(footstep_entry[1]),
-			footstep_entry[2] * volume,
+			footstep_entry[2] * volume * rand(90, 110) / 100,
 			TRUE,
 			footstep_entry[3] + e_range,
-			falloff_distance = 1
+			frequency = rand(42000, 50000), falloff_distance = 1
 		)
 	play_fov_effect(LM, 3, "footstep", dir = LM.dir, ignore_self = FALSE)
 
@@ -121,7 +121,7 @@
 		return
 	var/mob/living/carbon/human/H = parent
 	if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
-		playsound(T, FOOTSTEP_SOUND_CRAWL, 35 * volume, falloff_distance = 1)
+		playsound(T, FOOTSTEP_SOUND_CRAWL, 35 * volume, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 		play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)
 		return
 	var/list/L = GLOB.barefootstep
@@ -142,11 +142,11 @@
 				turf_footstep = T.footstep
 				L = GLOB.footstep
 			if(FOOTSTEP_MOB_SLIME)
-				playsound(T, FOOTSTEP_SOUND_SLIME, 50 * volume, falloff_distance = 1)
+				playsound(T, FOOTSTEP_SOUND_SLIME, 50 * volume, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 				play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)
 				return
 			if(FOOTSTEP_MOB_CRAWL)
-				playsound(T, FOOTSTEP_SOUND_CRAWL, 50 * volume, falloff_distance = 1)
+				playsound(T, FOOTSTEP_SOUND_CRAWL, 50 * volume, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 				play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE, time = 3 SECONDS)
 				return
 		special = TRUE
@@ -161,10 +161,10 @@
 				playsound(
 					T,
 					pick(shoe_entry[1]),
-					shoe_entry[2] * volume,
+					shoe_entry[2] * volume * rand(90, 110) / 100,
 					TRUE,
 					shoe_entry[3] + e_range,
-					falloff_distance = 1
+					frequency = rand(42000, 50000), falloff_distance = 1
 				)
 			play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)
 			return
@@ -173,17 +173,17 @@
 		return
 
 	if(!special && H.dna.species.special_step_sounds)
-		playsound(T, pick(H.dna.species.special_step_sounds), 50, TRUE, falloff_distance = 1)
+		playsound(T, pick(H.dna.species.special_step_sounds), 50, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 	else
 		var/list/footstep_entry = L[turf_footstep]
 		if(footstep_entry)
 			playsound(
 				T,
 				pick(footstep_entry[1]),
-				footstep_entry[2] * volume,
+				footstep_entry[2] * volume * rand(90, 110) / 100,
 				TRUE,
 				footstep_entry[3] + e_range,
-				falloff_distance = 1
+				frequency = rand(42000, 50000), falloff_distance = 1
 			)
 
 	play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)
@@ -194,6 +194,6 @@
 	var/turf/open/source_loc = get_turf(source)
 	if(!istype(source_loc))
 		return
-	playsound(source_loc, footstep_sounds, 50, falloff_distance = 1)
+	playsound(source_loc, footstep_sounds, 50, frequency = rand(42000, 50000), falloff_distance = 1)
 	if(istype(source, /mob/living))
 		play_fov_effect(source, 3, "footstep", dir = source.dir, ignore_self = FALSE)

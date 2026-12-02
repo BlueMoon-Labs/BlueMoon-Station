@@ -11,3 +11,5 @@ mysql-connector-python==8.0.33
 
 # icon cutter
 numpy==1.26.0
+# jukebox metadata fallback decoder (ffmpeg preferred)
+soundfile>=0.12

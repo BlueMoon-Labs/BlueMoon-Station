@@ -19,6 +19,29 @@
 	COOLDOWN_DECLARE(queuecooldown)
 	var/const/queuecooldown_time = 1 SECONDS
 	var/const/queuecooldown_time_max = 12 SECONDS
+	/// equal-power кроссфейд
+	var/use_crossfade = TRUE
+	/// Запись текущего трека в SSjukeboxes.activejukeboxes
+	var/list/current_jukeinfo = null
+	/// Уходящий трек, который ещё доигрывает во время кроссфейда.
+	var/list/crossfade_old_info = null
+	/// world.time, когда уходящий трек должен закончиться.
+	var/crossfade_old_stop = 0
+	/// Поколение перехода
+	var/crossfade_generation = 0
+	/// Поколение текущего трека
+	var/track_generation = 0
+	var/crossfade_timing_active = FALSE
+	/// Минимум/максимум перехода
+	var/const/JUKEBOX_CROSSFADE_MIN = 1 SECONDS
+	var/const/JUKEBOX_CROSSFADE_MAX = 12 SECONDS
+	var/const/JUKEBOX_CROSSFADE_DEFAULT = 6 SECONDS
+	/// Сколько битов следующего трека укладываем в переход.
+	var/const/JUKEBOX_CROSSFADE_TARGET = 6 SECONDS
+	var/const/JUKEBOX_CROSSFADE_MIN_BEATS = 4
+	var/const/JUKEBOX_CROSSFADE_MAX_BEATS = 16
+	/// Длительность текущего перехода
+	var/crossfade_length = JUKEBOX_CROSSFADE_DEFAULT
 
 /datum/component/jukebox/Initialize(_need_anchored, _queuecost, _volume, _on_music_toggle)
 	. = ..()
@@ -209,12 +232,13 @@
 	data["track_length"] = null
 	if(playing)
 		data["track_selected"] = playing.song_name
-		data["track_length"] = DisplayTimeText(playing.song_length)
+		data["track_length"] = DisplayTimeText(max(1, playing.play_end_ds - playing.play_start_ds))
 	data["volume"] = volume
 	data["is_emagged"] = (box.obj_flags & EMAGGED)
 	data["cost_for_play"] = queuecost
 	data["has_access"] = box.allowed(user)
 	data["repeat"] = repeat
+	data["crossfade"] = use_crossfade
 	data["favorite_tracks"] = user?.client?.prefs?.favorite_tracks
 	data["playlists"] = user?.client?.prefs?.playlists
 
@@ -225,7 +249,7 @@
 	if(.)
 		return
 	var/obj/box = parent
-	var/static/list/access_actions = list("toggle", "repeat", "move_queue", "clear_queue", "remove_from_queue", "set_volume")
+	var/static/list/access_actions = list("toggle", "repeat", "toggle_crossfade", "move_queue", "clear_queue", "remove_from_queue", "set_volume")
 	if((action in access_actions) && !box.allowed(usr))
 		return
 	switch(action)
@@ -239,6 +263,9 @@
 			return TRUE
 		if("repeat")
 			repeat = !repeat
+			return TRUE
+		if("toggle_crossfade")
+			use_crossfade = !use_crossfade
 			return TRUE
 		if("move_queue")
 			return move_queued_track(params["index"], params["up"])
@@ -333,7 +360,7 @@
 			if(!isnum(volume_number))
 				return FALSE
 			volume = clamp(volume_number, 0, max_volume)
-	var/juke_index = SSjukeboxes.findjukeboxindex(box)
+	var/juke_index = current_jukeinfo ? SSjukeboxes.activejukeboxes.Find(current_jukeinfo) : SSjukeboxes.findjukeboxindex(box)
 	if(juke_index)
 		SSjukeboxes.updatejukebox(juke_index, jukefalloff = volume / JUKEBOX_VOLUME_TO_FALLOFF)
 	return TRUE
@@ -411,9 +438,9 @@
 	COOLDOWN_START(src, queuecooldown, clamp(queuecooldown_time*count_added, 0, queuecooldown_time_max))
 	return TRUE
 
-/datum/component/jukebox/proc/activate_music()
+/datum/component/jukebox/proc/activate_music(crossfade = FALSE)
 	var/obj/box = parent
-	if(playing || !queuedplaylist.len)
+	if((playing && !crossfade) || !queuedplaylist.len)
 		return FALSE
 	// BLUEMOON ADD - Making sure not to play track if all jukebox channels are busy. That shouldn't happen.
 	if(!SSjukeboxes.freejukeboxchannels.len)
@@ -424,12 +451,35 @@
 	if(!check_area())
 		return FALSE
 	// BLUEMOON ADD END
+	var/list/old_info = current_jukeinfo
+	var/old_stop = stop
 	playing = queuedplaylist[1]
 	var/jukeboxslottotake = SSjukeboxes.addjukebox(box, playing, volume / JUKEBOX_VOLUME_TO_FALLOFF)
 	if(jukeboxslottotake)
+		var/list/new_info = SSjukeboxes.activejukeboxes[jukeboxslottotake]
+		current_jukeinfo = new_info
+		if(crossfade && old_info)
+			SSjukeboxes.setjukeboxgain(new_info, 0.01)
+			SSjukeboxes.setjukeboxgain(old_info, 1)
+			crossfade_old_info = old_info
+			crossfade_old_stop = old_stop
+			crossfade_generation++
+			var/generation = crossfade_generation
+			if(!crossfade_timing_active)
+				crossfade_timing_active = TRUE
+				SSjukeboxes.begin_crossfade_timing()
+			if(crossfade_length <= 0)
+				crossfade_length = JUKEBOX_CROSSFADE_DEFAULT
+			var/steps = max(1, round(crossfade_length))
+			for(var/step in 1 to steps)
+				addtimer(CALLBACK(src, PROC_REF(crossfade_step), generation, step, steps), step * (crossfade_length / steps))
+		else
+			SSjukeboxes.setjukeboxgain(new_info, 1)
 		active = TRUE
 		START_PROCESSING(SSobj, src)
-		stop = world.time + playing.song_length
+		stop = world.time + max(1, playing.play_end_ds - playing.play_start_ds)
+		track_generation++
+		addtimer(CALLBACK(src, PROC_REF(crossfade_timer), track_generation), max(stop - world.time - JUKEBOX_CROSSFADE_MAX, 0))
 		//BLUEMOON ADD повтор плейлиста (трек добавляется в конец плейлиста)
 		if(repeat)
 			queuedplaylist += queuedplaylist[1]
@@ -450,6 +500,101 @@
 	else
 		return FALSE
 
+/// Точный старт перехода
+/datum/component/jukebox/proc/crossfade_timer(generation)
+	if(QDELETED(src) || generation != track_generation || !active || !use_crossfade)
+		return
+	if(!queuedplaylist.len)
+		addtimer(CALLBACK(src, PROC_REF(crossfade_timer), generation), 2 SECONDS)
+		return
+	var/length = crossfade_length_for(playing, queuedplaylist[1])
+	var/desired = stop - length
+	if(world.time < desired - 1)
+		addtimer(CALLBACK(src, PROC_REF(crossfade_timer), generation), desired - world.time)
+		return
+	begin_crossfade()
+
+/// Длина перехода
+/datum/component/jukebox/proc/crossfade_length_for(datum/track/old_track, datum/track/new_track)
+	var/old_playable = old_track ? max(1, old_track.play_end_ds - old_track.play_start_ds) : JUKEBOX_CROSSFADE_DEFAULT
+	var/new_playable = new_track ? max(1, new_track.play_end_ds - new_track.play_start_ds) : JUKEBOX_CROSSFADE_DEFAULT
+	var/length = JUKEBOX_CROSSFADE_DEFAULT
+
+	if(old_track?.bpm > 0 && old_track.bpm_confidence >= 0.1)
+		var/beat_ds = 600 / old_track.bpm
+		var/beats = clamp(
+			round(JUKEBOX_CROSSFADE_TARGET / beat_ds),
+			JUKEBOX_CROSSFADE_MIN_BEATS,
+			JUKEBOX_CROSSFADE_MAX_BEATS
+		)
+		length = beats * beat_ds
+
+		var/desired_start = old_track.play_end_ds - length
+		var/beat_index = round((desired_start - old_track.beat_offset_ds) / beat_ds)
+		var/aligned_start = old_track.beat_offset_ds + beat_index * beat_ds
+		var/aligned_length = old_track.play_end_ds - aligned_start
+		if(aligned_length >= JUKEBOX_CROSSFADE_MIN && aligned_length <= JUKEBOX_CROSSFADE_MAX)
+			length = aligned_length
+
+	length = clamp(length, JUKEBOX_CROSSFADE_MIN, JUKEBOX_CROSSFADE_MAX)
+	length = min(length, old_playable, new_playable)
+	return max(round(length), 1)
+
+/// Запускает следующий трек за вычисленную длину до конца текущего.
+/datum/component/jukebox/proc/begin_crossfade()
+	if(!use_crossfade || crossfade_old_info || !active || !queuedplaylist.len)
+		return
+	// Один и тот же трек поверх самого себя даёт фазирование
+	// для повторения делаем конкретную паузу.
+	if(queuedplaylist[1] == playing)
+		return
+	crossfade_length = crossfade_length_for(playing, queuedplaylist[1])
+	// Если трек поставили в очередь поздно, переход не должен вылезти за конец.
+	crossfade_length = min(crossfade_length, max(stop - world.time, 1))
+	activate_music(TRUE)
+
+/// Equal-power кривая кроссфейда
+/proc/jukebox_crossfade_gains(progress)
+	progress = clamp(progress, 0, 1)
+	return list(cos(progress * 90), max(sin(progress * 90), 0.01))
+
+/datum/component/jukebox/proc/crossfade_step(generation, step, steps)
+	if(QDELETED(src) || generation != crossfade_generation)
+		return
+	var/progress = step / steps
+	var/list/gains = jukebox_crossfade_gains(progress)
+	var/gain_out = gains[1]
+	var/gain_in = gains[2]
+	if(crossfade_old_info)
+		SSjukeboxes.setjukeboxgain(crossfade_old_info, gain_out)
+	if(current_jukeinfo)
+		SSjukeboxes.setjukeboxgain(current_jukeinfo, gain_in)
+	if(step >= steps)
+		if(crossfade_old_info)
+			SSjukeboxes.setjukeboxgain(crossfade_old_info, 0)
+		if(current_jukeinfo)
+			SSjukeboxes.setjukeboxgain(current_jukeinfo, 1)
+		finish_crossfade_timing()
+
+/// Возвращает SSjukeboxes обычный интервал, когда переход закончился
+/datum/component/jukebox/proc/finish_crossfade_timing()
+	if(!crossfade_timing_active)
+		return
+	crossfade_timing_active = FALSE
+	SSjukeboxes.end_crossfade_timing()
+
+/// Убирает уходящий трек, когда его время действительно вышло.
+/datum/component/jukebox/proc/finish_crossfade_old()
+	if(!crossfade_old_info)
+		return
+	if(crossfade_old_info == current_jukeinfo)
+		crossfade_old_info = null
+		crossfade_old_stop = 0
+		return
+	SSjukeboxes.removejukebox_info(crossfade_old_info)
+	crossfade_old_info = null
+	crossfade_old_stop = 0
+
 /datum/component/jukebox/proc/check_area(silent = FALSE)
 	. = TRUE
 	var/obj/box = parent
@@ -469,18 +614,32 @@
 	privatized_area = null
 
 /datum/component/jukebox/proc/dance_over()
-	var/obj/box = parent
 	release_privatized_area()
-	var/position = SSjukeboxes.findjukeboxindex(box)
-	if(!position)
-		return
-	SSjukeboxes.removejukebox(position)
+	crossfade_generation++
+	track_generation++
+	if(crossfade_old_info)
+		SSjukeboxes.removejukebox_info(crossfade_old_info)
+		crossfade_old_info = null
+		crossfade_old_stop = 0
+	if(current_jukeinfo)
+		SSjukeboxes.removejukebox_info(current_jukeinfo)
+		current_jukeinfo = null
+	finish_crossfade_timing()
 	STOP_PROCESSING(SSobj, src)
 	playing = null
 	rangers = list()
 
 /datum/component/jukebox/process(delta_time)
-	if((!active || world.time < stop))
+	// Уходящий трек доиграл - снимаем его запись, не трогая новый.
+	if(crossfade_old_info && world.time >= crossfade_old_stop)
+		finish_crossfade_old()
+
+	if(active && world.time < stop)
+		if(use_crossfade && !crossfade_old_info && queuedplaylist.len)
+			var/length = crossfade_length_for(playing, queuedplaylist[1])
+			if(stop - world.time <= length)
+				crossfade_length = length
+				begin_crossfade()
 		if(!check_area())
 			stop = 0
 		else
@@ -511,9 +670,11 @@
 	/// новый, и все прежние обязаны выйти на ближайшем guard'е.
 	var/lights_generation = 0
 
-/datum/component/jukebox/disco/activate_music()
-	. = ..()
+/datum/component/jukebox/disco/activate_music(crossfade = FALSE)
+	. = ..(crossfade)
 	if(!.)
+		return
+	if(crossfade)
 		return
 	dance_setup()
 	INVOKE_ASYNC(src, PROC_REF(lights_spin))

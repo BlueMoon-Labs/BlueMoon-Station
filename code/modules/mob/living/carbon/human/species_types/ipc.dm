@@ -496,6 +496,8 @@
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
+	if(!length(H.actions))
+		return
 	for(var/datum/action/innate/synth_system/action in H.actions.Copy())
 		action.Remove(H)
 		qdel(action)
