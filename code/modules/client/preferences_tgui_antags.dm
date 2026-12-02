@@ -76,10 +76,59 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	var/datum/universal_icon/canvas = uni_icon('icons/mob/blob.dmi', "blank_blob")
 	return canvas.scale(96, 96).blend_icon(badge, ICON_OVERLAY, 16, 16)
 
+/datum/preferences
+	var/tmp/list/antag_role_bans
+	/// Замена общего кэша означает, что ограничения могли измениться с последней проверки меню.
+	var/tmp/list/antag_ban_cache_source
+	var/tmp/datum/weakref/antag_ban_client
+	var/tmp/antag_ban_query_pending = FALSE
+
+/datum/preferences/proc/refresh_antag_preference_bans(client/player_client)
+	if(!player_client || player_client != parent || !CONFIG_GET(flag/sql_enabled))
+		return
+	var/datum/weakref/request_client = WEAKREF(player_client)
+	if(antag_ban_query_pending && antag_ban_client == request_client)
+		return
+	var/player_ckey = player_client.ckey
+	antag_ban_client = request_client
+	antag_ban_cache_source = player_client.jobbancache
+	antag_ban_query_pending = TRUE
+	antag_role_bans = null
+	var/list/bans = query_antag_preference_bans(player_ckey)
+	if(QDELETED(src) || antag_ban_client != request_client)
+		return
+	antag_ban_query_pending = FALSE
+	if(player_client && player_client == parent)
+		antag_role_bans = bans
+
+/// Снимок меню публикуется только после успешного запроса, включая ответ без банов.
+/datum/preferences/proc/query_antag_preference_bans(player_ckey)
+	if(!SSdbcore.Connect())
+		return null
+	var/datum/db_query/query = SSdbcore.NewQuery({"
+		SELECT DISTINCT job FROM [format_table_name("ban")]
+		WHERE ckey = :ckey
+		AND (bantype = 'JOB_PERMABAN' OR (bantype = 'JOB_TEMPBAN' AND expiration_time > NOW()))
+		AND (unbanned IS NULL OR unbanned = 0)
+	"}, list("ckey" = player_ckey))
+	if(!query)
+		return null
+	if(!query.Execute())
+		qdel(query)
+		return null
+	var/list/bans = list()
+	while(query.NextRow())
+		bans += query.item[1]
+	qdel(query)
+	return bans
+
 /datum/preferences/proc/build_antag_preferences_data(mob/user)
 	var/list/roles = list()
 	var/client/player_client = user?.client
-	var/list/bans = player_client?.jobbancache
+	if(antag_ban_status(player_client) == "loading" && !antag_ban_query_pending)
+		INVOKE_ASYNC(src, PROC_REF(refresh_antag_preference_bans), player_client)
+	var/ban_status = antag_ban_status(player_client)
+	var/list/bans = ban_status == "ready" ? antag_role_bans : null
 	for(var/role in GLOB.antag_preference_cards)
 		var/list/card = GLOB.antag_preference_cards[role]
 		var/enabled = (role in be_special)
@@ -96,15 +145,17 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	return list(
 		"antag_roles" = roles,
 		"antag_groups" = groups,
-		"antag_ban_status" = antag_ban_status(player_client),
+		"antag_ban_status" = ban_status,
 	)
 
 /datum/preferences/proc/antag_ban_status(client/player_client)
 	if(!CONFIG_GET(flag/sql_enabled))
 		return "ready"
-	if(player_client?.jobban_cache_loading)
+	if(!player_client || player_client != parent)
+		return "unavailable"
+	if(antag_ban_query_pending || antag_ban_client?.resolve() != player_client || antag_ban_cache_source != player_client.jobbancache)
 		return "loading"
-	return islist(player_client?.jobbancache) ? "ready" : "unavailable"
+	return islist(antag_role_bans) ? "ready" : "unavailable"
 
 /datum/preferences/proc/antag_preference_banned(role, list/bans)
 	return (ROLE_INTEQ in bans) || (role in bans) || (role == ROLE_CHANGELING_MIDROUND && (ROLE_CHANGELING in bans))
@@ -114,12 +165,12 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	if(!player_client)
 		return FALSE
 	var/ban_status = antag_ban_status(player_client)
-	var/list/bans = player_client.jobbancache
+	var/list/bans = antag_role_bans
 	switch(action)
 		if("retry_antag_bans")
 			if(ban_status != "unavailable")
 				return FALSE
-			INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), player_client, FALSE)
+			INVOKE_ASYNC(src, PROC_REF(refresh_antag_preference_bans), player_client)
 			return TRUE
 		if("set_antags")
 			var/list/roles = params["roles"]

@@ -814,7 +814,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	validate_key_in_db()
 	// Прогрев jobban-кэша: без него ленивый билд (синхронный SQL) случается в самый
 	// неудачный момент - внутри бита директора или гост-полла, посреди игрового тика.
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), src, FALSE)
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), src)
 
 	send_resources()
 

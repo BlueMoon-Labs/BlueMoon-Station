@@ -31,9 +31,6 @@
 	var/AI_Interact		= 0
 
 	var/jobbancache = null //Used to cache this client's jobbans to save on DB queries
-	/// Старый снимок остаётся доступен, пока идёт обновление; номер защищает от запоздалого ответа.
-	var/tmp/jobban_cache_generation = 0
-	var/tmp/jobban_cache_loading = FALSE
 	var/last_message	= "" //Contains the last message sent by this client - used to protect against copy-paste spamming.
 	var/last_message_count = 0 //contins a number of how many times a message identical to last_message was sent.
 	///How many messages sent in the last 10 seconds

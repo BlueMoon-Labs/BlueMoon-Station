@@ -26,8 +26,7 @@
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		if(user.client && CONFIG_GET(flag/sql_enabled) && isnull(user.client.jobbancache))
-			INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), user.client, FALSE)
+		INVOKE_ASYNC(src, PROC_REF(refresh_antag_preference_bans), user.client)
 		ui = new(user, src, "GamePreferences")
 		ui.title = "Настройки"
 		ui.open()
