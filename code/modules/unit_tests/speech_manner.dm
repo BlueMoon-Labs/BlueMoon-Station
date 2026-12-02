@@ -192,7 +192,9 @@
 	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	old_body.mind_initialize()
 	old_body.set_speech_manner(GLOB.speech_manners["angry"], silent = TRUE)
+	new_body.ckey = "unit_test_manner_previous"
 	new_body.set_speech_manner(GLOB.speech_manners["drunk"], silent = TRUE)
+	new_body.key = null
 	old_body.mind.transfer_to(new_body)
 	TEST_ASSERT(new_body.mind && !old_body.mind, "Разум не перенёсся.")
 	TEST_ASSERT_NULL(new_body.speech_manner, "Новый хозяин тела получил чужую манеру.")
@@ -292,3 +294,46 @@
 	speaker.drowsyness = SPEECH_FX_DROWSY_MIN
 	TEST_ASSERT(SPAN_SLEEPY in speaker.get_speech_fx_spans(), "Сонливость слышна в речи.")
 	speaker.drowsyness = 0
+
+/// Манера - отыгрыш игрока: призрак и возврат в тело её не снимают.
+/datum/unit_test/speech_manner_owner
+
+/datum/unit_test/speech_manner_owner/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.ckey = "unit_test_manner_owner"
+	var/datum/speech_manner/sad = GLOB.speech_manners["sad"]
+	body.set_speech_manner(sad, silent = TRUE)
+	var/mob/dead/observer/ghost = body.ghostize(TRUE)
+	TEST_ASSERT_NOTNULL(ghost, "Тело с ключом уходит в призрака.")
+	ghost.transfer_ckey(body, FALSE)
+	qdel(ghost)
+	TEST_ASSERT(!body.check_speech_manner_owner() && body.speech_manner == sad, "Возврат из призрака снял манеру.")
+	body.ckey = "unit_test_manner_stranger"
+	TEST_ASSERT(body.check_speech_manner_owner() && !body.speech_manner, "Чужой игрок в теле говорит в манере хозяина.")
+	body.key = null
+
+/// Значок манеры встаёт после настоящих предупреждений и не занимает их слот.
+/datum/unit_test/speech_manner_alert_order
+
+/datum/unit_test/speech_manner_alert_order/Run()
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	speaker.set_speech_manner(GLOB.speech_manners["sad"], silent = TRUE)
+	var/atom/movable/screen/alert/oxygen = speaker.throw_alert("unit_test_oxygen", /atom/movable/screen/alert/not_enough_oxy)
+	var/list/ordered = speaker.get_alerts_in_order()
+	var/manner_slot = 0
+	for(var/index in 1 to length(ordered))
+		if(istype(ordered[index], /atom/movable/screen/alert/speech_manner))
+			manner_slot = index
+	TEST_ASSERT(manner_slot && ordered.Find(oxygen) < manner_slot, "Значок манеры встал раньше настоящего предупреждения.")
+	TEST_ASSERT_EQUAL(manner_slot, length(ordered), "Значок манеры не последний.")
+	speaker.clear_alert("unit_test_oxygen")
+	ordered = null
+	oxygen = null
+
+/// Реплика с ! - свой глагол без речи: манера её не искажает.
+/datum/unit_test/speech_manner_custom_say_text
+
+/datum/unit_test/speech_manner_custom_say_text/Run()
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	speaker.set_speech_manner(GLOB.speech_manners["lisp"], silent = TRUE)
+	TEST_ASSERT_EQUAL(speaker.apply_speech_manner("!сыр и колбаса", /datum/language/common), "!сыр и колбаса", "Манера исказила реплику с !.")

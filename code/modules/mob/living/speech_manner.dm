@@ -279,14 +279,13 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	var/speech_manner_distort = TRUE
 	/// Манера снимается после первой сказанной реплики.
 	var/speech_manner_once = FALSE
+	/// Игрок, выбравший манеру: в теле у другого игрока она снимается.
+	var/speech_manner_ckey
 	COOLDOWN_DECLARE(speech_manner_emote_cooldown)
 
 /mob/living/proc/set_speech_manner(datum/speech_manner/manner, silent = FALSE)
 	speech_manner = manner
-	if(manner)
-		RegisterSignal(src, COMSIG_MOB_PRE_PLAYER_CHANGE, PROC_REF(on_speech_manner_player_change), override = TRUE)
-	else
-		UnregisterSignal(src, COMSIG_MOB_PRE_PLAYER_CHANGE)
+	speech_manner_ckey = manner ? ckey : null
 	update_speech_manner_alert()
 	if(!silent)
 		if(!manner)
@@ -308,20 +307,20 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	var/atom/movable/screen/alert/speech_manner/alert = throw_alert(ALERT_SPEECH_MANNER, /atom/movable/screen/alert/speech_manner)
 	alert?.show_manner(speech_manner, speech_manner_once)
 
-/// Манера - отыгрыш игрока, а не свойство тела: новый хозяин тела говорит как обычно.
-/mob/living/proc/on_speech_manner_player_change(datum/source, mob/our_character, mob/their_character)
-	SIGNAL_HANDLER
-	if(!their_character || their_character == src)
-		return
-	to_chat(their_character, span_notice("У этого тела была манера речи «[speech_manner.name]» - она снята, вы говорите как обычно."))
+/// Манера - отыгрыш игрока, а не свойство тела: другой игрок в теле говорит как обычно. Возврат хозяина из призрака её не снимает.
+/mob/living/proc/check_speech_manner_owner(player_ckey = ckey)
+	if(!speech_manner || player_ckey == speech_manner_ckey)
+		return FALSE
+	to_chat(src, span_notice("У этого тела была манера речи «[speech_manner.name]» - она снята, вы говорите как обычно."))
 	drop_speech_manner()
+	return TRUE
 
 /**
  * Искажение слов манерой для реплики из say(). Глагол перед первой * (`глагол*текст`) не трогается.
  * Если искажение само собрало слово из IC-фильтра, реплика остаётся как была.
  */
 /mob/living/proc/apply_speech_manner(message, datum/language/speaking)
-	if(!speech_manner?.has_filter || !speech_manner_distort || !length(message))
+	if(!speech_manner?.has_filter || !speech_manner_distort || !length(message) || message[1] == "!")
 		return message
 	if(speaking && initial(speaking.visual_language))
 		return message
@@ -353,6 +352,7 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	desc = "Нажмите, чтобы сменить манеру речи."
 	icon_state = "template"
 	clickable_glow = TRUE
+	low_priority = TRUE
 
 /atom/movable/screen/alert/speech_manner/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
