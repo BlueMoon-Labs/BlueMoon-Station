@@ -102,6 +102,19 @@ GLOBAL_PROTECT(speech_bubble_icons)
 #define SPAN_SHIVER "shiver"
 #define SPAN_MUFFLED "muffled_speech"
 #define SPAN_RADIO_STATIC "radio_static"
+// Состояния, которые видны в речи.
+#define SPAN_PANT "pant_speech"
+#define SPAN_PAINED "pained_speech"
+#define SPAN_SLEEPY "sleepy_speech"
+// Манеры речи без игрового состояния - их выбирает сам игрок для отыгрыша.
+#define SPAN_SULTRY "sultry_speech"
+#define SPAN_ANGRY "angry_speech"
+#define SPAN_SAD "sad_speech"
+#define SPAN_COLD "cold_speech"
+#define SPAN_CHEERFUL "cheerful_speech"
+#define SPAN_EERIE "eerie_speech"
+#define SPAN_HOARSE "hoarse_speech"
+#define SPAN_MONOTONE "monotone_speech"
 
 #define SPEECH_FX_JITTER_MIN 100
 #define SPEECH_FX_DRUNK_MIN 30
