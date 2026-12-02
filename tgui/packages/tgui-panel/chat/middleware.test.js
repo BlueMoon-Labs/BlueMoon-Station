@@ -13,8 +13,8 @@ const mockChatRenderer = {
     off: jest.fn(),
     emit: jest.fn(),
   },
-  setHighlight: jest.fn(),
-  setHighlightSound: jest.fn(),
+  setHighlightSets: jest.fn(),
+  setMessageFilter: jest.fn(),
   setChatClasses: jest.fn(),
   setBgAnimation: jest.fn(),
   setCustomColors: jest.fn(),
@@ -144,8 +144,8 @@ describe('chatMiddleware applySettings diffing', () => {
     store.dispatch(updateSettings({ highlightText: 'foo' }));
     await flushPromises();
 
-    expect(mockChatRenderer.setHighlight).toHaveBeenCalledTimes(1);
-    expect(mockChatRenderer.setHighlightSound).toHaveBeenCalledTimes(1);
+    expect(mockChatRenderer.setHighlightSets).toHaveBeenCalledTimes(1);
+    expect(mockChatRenderer.setMessageFilter).toHaveBeenCalledTimes(1);
     expect(mockChatRenderer.setChatClasses).toHaveBeenCalledTimes(1);
     expect(mockChatRenderer.setBgAnimation).toHaveBeenCalledTimes(1);
     expect(mockChatRenderer.setCustomColors).toHaveBeenCalledTimes(1);
@@ -159,7 +159,7 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(mockChatRenderer.setTimeDividers).toHaveBeenCalledTimes(1);
   });
 
-  test('typing in highlightText only re-runs setHighlight', async () => {
+  test('typing in filter words only re-runs setMessageFilter', async () => {
     const store = createTestStore();
     // Establish baseline (first dispatch always applies everything)
     store.dispatch(updateSettings({ highlightText: '' }));
@@ -168,14 +168,14 @@ describe('chatMiddleware applySettings diffing', () => {
     clearRendererSpies();
 
     // Simulate three keystrokes
-    store.dispatch(updateSettings({ highlightText: 'a' }));
-    store.dispatch(updateSettings({ highlightText: 'ab' }));
-    store.dispatch(updateSettings({ highlightText: 'abc' }));
+    store.dispatch(updateSettings({ filterWords: 'a' }));
+    store.dispatch(updateSettings({ filterWords: 'ab' }));
+    store.dispatch(updateSettings({ filterWords: 'abc' }));
     await flushPromises();
 
-    expect(mockChatRenderer.setHighlight).toHaveBeenCalledTimes(3);
+    expect(mockChatRenderer.setMessageFilter).toHaveBeenCalledTimes(3);
     // None of the unrelated DOM-touching methods should re-run.
-    expect(mockChatRenderer.setHighlightSound).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setHighlightSets).not.toHaveBeenCalled();
     expect(mockChatRenderer.setChatClasses).not.toHaveBeenCalled();
     expect(mockChatRenderer.setBgAnimation).not.toHaveBeenCalled();
     expect(mockChatRenderer.setCustomColors).not.toHaveBeenCalled();
@@ -189,21 +189,24 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(mockChatRenderer.setTimeDividers).not.toHaveBeenCalled();
   });
 
-  test('highlight regex args propagate correctly', async () => {
+  test('highlight sets and filter propagate', async () => {
     const store = createTestStore();
+    const sets = [{ id: 1, enabled: true, text: 'foo', color: '#ff0000',
+      sound: true, matchWord: true, matchCase: true }];
     store.dispatch(updateSettings({
-      highlightText: 'foo',
-      highlightColor: '#ff0000',
-      matchWord: true,
-      matchCase: true,
+      highlightSets: sets,
+      filterNames: 'Bob',
+      filterMode: 'hide',
     }));
     await flushPromises();
 
-    expect(mockChatRenderer.setHighlight).toHaveBeenLastCalledWith(
-      'foo', '#ff0000', true, true);
+    expect(mockChatRenderer.setHighlightSets).toHaveBeenLastCalledWith(sets);
+    expect(mockChatRenderer.setMessageFilter).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        filterWords: '', filterNames: 'Bob', filterMode: 'hide' }));
   });
 
-  test('changing only color triggers setCustomColors but not setHighlight', async () => {
+  test('changing only color triggers setCustomColors but not setHighlightSets', async () => {
     const store = createTestStore();
     store.dispatch(updateSettings({ chatBgColor: '#111111' }));
     await flushPromises();
@@ -215,7 +218,7 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(mockChatRenderer.setCustomColors).toHaveBeenCalledTimes(1);
     expect(mockChatRenderer.setCustomColors).toHaveBeenLastCalledWith(
       '#222222', '', '');
-    expect(mockChatRenderer.setHighlight).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setHighlightSets).not.toHaveBeenCalled();
     expect(mockChatRenderer.setBgAnimation).not.toHaveBeenCalled();
     expect(mockChatRenderer.setChatClasses).not.toHaveBeenCalled();
   });
@@ -233,7 +236,7 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(mockChatRenderer.setBgAnimation).toHaveBeenLastCalledWith(
       'stars', 0.5);
     expect(mockChatRenderer.setCustomColors).not.toHaveBeenCalled();
-    expect(mockChatRenderer.setHighlight).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setHighlightSets).not.toHaveBeenCalled();
   });
 
   test('setCustomProperties only pushes the changed CSS property', async () => {
@@ -320,7 +323,7 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(overrides.emote).toEqual({ color: '#ff0000', disabled: false });
     expect(overrides.whisper).toEqual({});
     expect(spanAnimations).toBe(true);
-    expect(mockChatRenderer.setHighlight).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setHighlightSets).not.toHaveBeenCalled();
     expect(mockChatRenderer.setCustomProperties).not.toHaveBeenCalled();
   });
 
@@ -418,18 +421,20 @@ describe('chatMiddleware applySettings diffing', () => {
     expect(mockChatRenderer.setStyleOverrides).not.toHaveBeenCalled();
   });
 
-  test('matchWord toggle re-runs setHighlight', async () => {
+  test('a new sets list re-runs setHighlightSets only', async () => {
     const store = createTestStore();
-    store.dispatch(updateSettings({ highlightText: 'foo' }));
+    store.dispatch(updateSettings({ filterWords: 'foo' }));
     await flushPromises();
     clearRendererSpies();
 
-    store.dispatch(updateSettings({ matchWord: true }));
+    const sets = store.getState().settings.highlightSets
+      .map(set => ({ ...set, matchWord: true }));
+    store.dispatch(updateSettings({ highlightSets: sets }));
     await flushPromises();
 
-    expect(mockChatRenderer.setHighlight).toHaveBeenCalledTimes(1);
-    expect(mockChatRenderer.setHighlight).toHaveBeenLastCalledWith(
-      'foo', '#ffdd44', true, false);
+    expect(mockChatRenderer.setHighlightSets).toHaveBeenCalledTimes(1);
+    expect(mockChatRenderer.setHighlightSets).toHaveBeenLastCalledWith(sets);
+    expect(mockChatRenderer.setMessageFilter).not.toHaveBeenCalled();
   });
 
   test('loadSettings is also diffed: identical state triggers no calls', async () => {
@@ -443,8 +448,8 @@ describe('chatMiddleware applySettings diffing', () => {
     store.dispatch(loadSettings(baselineSettings));
     await flushPromises();
 
-    expect(mockChatRenderer.setHighlight).not.toHaveBeenCalled();
-    expect(mockChatRenderer.setHighlightSound).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setHighlightSets).not.toHaveBeenCalled();
+    expect(mockChatRenderer.setMessageFilter).not.toHaveBeenCalled();
     expect(mockChatRenderer.setChatClasses).not.toHaveBeenCalled();
     expect(mockChatRenderer.setBgAnimation).not.toHaveBeenCalled();
     expect(mockChatRenderer.setCustomColors).not.toHaveBeenCalled();

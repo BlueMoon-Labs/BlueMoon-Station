@@ -256,16 +256,12 @@ const createApplySettings = () => {
   return (settings) => {
     const prev = lastAppliedSettings;
 
-    if (anyChanged(prev, settings,
-      ['highlightText', 'highlightColor', 'matchWord', 'matchCase'])) {
-      chatRenderer.setHighlight(
-        settings.highlightText,
-        settings.highlightColor,
-        settings.matchWord,
-        settings.matchCase);
+    if (anyChanged(prev, settings, ['highlightSets'])) {
+      chatRenderer.setHighlightSets(settings.highlightSets);
     }
-    if (anyChanged(prev, settings, ['highlightSoundEnabled'])) {
-      chatRenderer.setHighlightSound(settings.highlightSoundEnabled);
+    if (anyChanged(prev, settings,
+      ['filterWords', 'filterNames', 'filterMode'])) {
+      chatRenderer.setMessageFilter(settings);
     }
 
     if (anyChanged(prev, settings,

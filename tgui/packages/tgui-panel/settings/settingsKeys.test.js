@@ -11,10 +11,10 @@ import { SettingsRadioJobs } from './SettingsRadioJobs';
 
 const DEFAULTS = settingsReducer(undefined, { type: 'init' });
 
-// Не оформление: тема, звук и подсветка, время, вкладки, служебное.
+// Не оформление: тема, звук, подсветка и скрытие, время, вкладки, служебное.
 const NOT_APPEARANCE = ['version', 'theme', 'adminMusicVolume',
-  'highlightText', 'highlightColor', 'highlightSoundEnabled', 'matchWord',
-  'matchCase', 'enableTimestamps', 'timestampFormat', 'enableTimeDividers',
+  'highlightSets', 'filterWords', 'filterNames', 'filterMode',
+  'enableTimestamps', 'timestampFormat', 'enableTimeDividers',
   'timeDividerInterval', 'newMessagesMarker', 'visibleMessageLimit',
   'emoteSortAlphabetical', 'view'];
 

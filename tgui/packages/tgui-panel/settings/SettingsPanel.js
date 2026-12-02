@@ -19,6 +19,7 @@ import { CHAT_ANIM_SPEEDS, CHAT_ANIMATIONS, CHAT_BG_ANIMATIONS, CHAT_STYLES, FON
 import { selectActiveTab, selectSettings } from './selectors';
 import { SettingsChannels } from './SettingsChannels';
 import { SettingsEffects } from './SettingsEffects';
+import { SettingsFilters } from './SettingsFilters';
 import { SettingsRadioJobs } from './SettingsRadioJobs';
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -162,6 +163,9 @@ export const SettingsPanel = (props) => {
         {activeTab === 'general' && (
           <SettingsGeneral />
         )}
+        {activeTab === 'filters' && (
+          <SettingsFilters />
+        )}
         {activeTab === 'appearance' && (
           <SettingsAppearance />
         )}
@@ -188,11 +192,6 @@ export const SettingsGeneral = (props) => {
     fontFamily,
     fontSize,
     lineHeight,
-    highlightText,
-    highlightColor,
-    highlightSoundEnabled,
-    matchWord,
-    matchCase,
     enableTimestamps,
     timestampFormat,
     enableTimeDividers,
@@ -292,54 +291,6 @@ export const SettingsGeneral = (props) => {
           </Tooltip>
         </LabeledList.Item>
       </LabeledList>
-      <Divider />
-      <Box>
-        <Flex mb={1} color="label" align="baseline">
-          <Flex.Item grow={1}>
-            Подсветка текста (через запятую):
-          </Flex.Item>
-          <Flex.Item shrink={0}>
-            <ColorInput
-              value={highlightColor}
-              defaultColor="#ffdd44"
-              placeholder="#ffdd44"
-              onChange={v => dispatch(updateSettings({
-                highlightColor: v,
-              }))}
-            />
-          </Flex.Item>
-        </Flex>
-        <TextArea
-          height="3em"
-          scrollbar
-          value={highlightText}
-          onInput={(e, value) => dispatch(updateSettings({
-            highlightText: value,
-          }))} />
-        <Button.Checkbox
-          checked={highlightSoundEnabled}
-          onClick={() => dispatch(updateSettings({
-            highlightSoundEnabled: !highlightSoundEnabled,
-          }))}>
-          Звук при подсветке
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={matchWord}
-          tooltipPosition="bottom-start"
-          tooltip="Не совместимо с пунктуацией."
-          onClick={() => dispatch(updateSettings({
-            matchWord: !matchWord,
-          }))}>
-          Целое слово
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={matchCase}
-          onClick={() => dispatch(updateSettings({
-            matchCase: !matchCase,
-          }))}>
-          Учитывать регистр
-        </Button.Checkbox>
-      </Box>
       <Divider />
       <Button.Checkbox
         checked={enableTimestamps}

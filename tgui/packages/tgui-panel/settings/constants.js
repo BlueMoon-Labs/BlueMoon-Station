@@ -10,6 +10,10 @@ export const SETTINGS_TABS = [
     name: 'Основные',
   },
   {
+    id: 'filters',
+    name: 'Подсветка и фильтры',
+  },
+  {
     id: 'appearance',
     name: 'Оформление',
   },

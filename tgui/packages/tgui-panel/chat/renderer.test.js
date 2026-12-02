@@ -458,96 +458,16 @@ describe('ChatRenderer', () => {
     });
   });
 
-  // ---- setHighlight ----
+  // ---- highlight sets ----
 
-  describe('setHighlight', () => {
-    test('builds regex from comma-separated patterns', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello, world', '#ff0');
+  const highlight = (renderer, text, patch = {}) => renderer.setHighlightSets([{
+    enabled: true, text, color: '#ff0000', ...patch,
+  }]);
 
-      expect(renderer.highlightRegex).not.toBeNull();
-      expect(renderer.highlightRegex.test('hello')).toBe(true);
-      // Reset lastIndex — global flag regex persists state between test() calls
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('world')).toBe(true);
-    });
-
-    test('filters patterns shorter than 2 characters', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('a, hi, b', '#ff0');
-
-      expect(renderer.highlightRegex).not.toBeNull();
-      expect(renderer.highlightRegex.test('hi')).toBe(true);
-      // Single char patterns should be filtered out
-      // Reset lastIndex between tests
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('a')).toBe(false);
-    });
-
-    test('escapes regex special characters', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello.world', '#ff0');
-
-      // The dot should be escaped — should not match 'helloXworld'
-      expect(renderer.highlightRegex.test('hello.world')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('helloXworld')).toBe(false);
-    });
-
-    test('supports word boundary matching', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('test', '#ff0', true, false);
-
-      expect(renderer.highlightRegex.test('test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('testing')).toBe(false);
-    });
-
-    test('default is case insensitive', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('Test', '#ff0', false, false);
-
-      expect(renderer.highlightRegex.test('test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('TEST')).toBe(true);
-    });
-
-    test('supports case sensitivity', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('Test', '#ff0', false, true);
-
-      expect(renderer.highlightRegex.test('Test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('test')).toBe(false);
-    });
-
-    test('resets highlight when text is empty', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello', '#ff0');
-      expect(renderer.highlightRegex).not.toBeNull();
-
-      renderer.setHighlight('', '#ff0');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
-    test('resets highlight when color is empty', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello', '#ff0');
-      expect(renderer.highlightRegex).not.toBeNull();
-
-      renderer.setHighlight('hello', '');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
-    test('resets when all patterns are too short', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('a, b, c', '#ff0');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
+  describe('highlight sets', () => {
     test('highlight is applied to processed messages', () => {
       const renderer = createReadyRenderer();
-      renderer.setHighlight('important', '#ff0000');
+      highlight(renderer, 'important');
 
       renderer.processBatch([{
         html: '<span class="say">This is important news</span>',
@@ -562,7 +482,7 @@ describe('ChatRenderer', () => {
 
     test('highlighted messages get ChatMessage--highlighted class', () => {
       const renderer = createReadyRenderer();
-      renderer.setHighlight('match', '#ff0000');
+      highlight(renderer, 'match');
 
       renderer.processBatch([{
         html: '<span class="say">match this</span>',
@@ -580,8 +500,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -594,8 +513,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(false);
+      highlight(renderer, 'important', { sound: false });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -608,8 +526,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }], {
@@ -624,8 +541,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -643,8 +559,7 @@ describe('ChatRenderer', () => {
       const now = 1000000;
 
       jest.spyOn(Date, 'now').mockReturnValue(now);
-      renderer.setHighlight('hello', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'hello', { sound: true });
 
       renderer.processBatch([{ text: 'hello' }]);
       playSpy.mockClear();

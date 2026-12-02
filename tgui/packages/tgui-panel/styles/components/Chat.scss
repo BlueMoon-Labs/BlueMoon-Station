@@ -204,6 +204,46 @@ $color-bg-section: base.$color-bg-section !default;
   }
 }
 
+// Скрытое фильтром: серая строка с причиной, по клику раскрывается.
+.ChatMessage--filteredHidden {
+  display: none;
+}
+
+.ChatMessage__filteredLabel {
+  opacity: 0.55;
+  font-size: 0.9em;
+  font-style: italic;
+  cursor: pointer;
+  user-select: none;
+
+  &:before {
+    content: '\25B8\00A0';
+    font-style: normal;
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.ChatMessage--filtered > .ChatMessage__filteredBody {
+  display: none;
+}
+
+.ChatMessage--filteredOpen {
+  > .ChatMessage__filteredBody {
+    display: inline;
+  }
+
+  > .ChatMessage__filteredLabel {
+    margin-right: 0.5em;
+
+    &:before {
+      content: '\25BE\00A0';
+    }
+  }
+}
+
 .ChatMessage--highlighted {
   position: relative;
   border-left: math.div(1em, 6) solid var(--chat-accent, rgba(255, 221, 68));
