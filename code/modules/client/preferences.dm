@@ -83,6 +83,19 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/runechat_lifespan_percent = 100
 	var/runechat_text_size = RUNECHAT_SIZE_NORMAL
 	var/runechat_font = RUNECHAT_FONT_DEFAULT
+	var/runechat_backdrop = RUNECHAT_BACKDROP_NONE
+	var/runechat_outline = 1
+	var/runechat_outline_color = RUNECHAT_OUTLINE_BLACK
+	var/runechat_opacity = RUNECHAT_OPACITY_MAX
+	var/runechat_color_mode = RUNECHAT_COLOR_NAME
+	var/runechat_custom_color = "#ffffff"
+	var/runechat_width = RUNECHAT_WIDTH_NORMAL
+	var/runechat_exit = RUNECHAT_EXIT_FADE
+	var/runechat_stack_limit = RUNECHAT_STACK_UNLIMITED
+	var/runechat_show_whisper = TRUE
+	var/runechat_show_self = TRUE
+	/// Значки языка и рации перед репликой
+	var/runechat_show_icons = TRUE
 	COOLDOWN_DECLARE(runechat_preview_cooldown)
 	/// Custom Keybindings
 	var/list/key_bindings = list()
