@@ -92,6 +92,10 @@
 	.["see_chat_non_mob"] = see_chat_non_mob
 	.["see_chat_emotes"] = see_chat_emotes
 	.["runechat_anim"] = runechat_anim
+	.["runechat_speech_fx"] = runechat_speech_fx
+	.["runechat_lifespan_percent"] = runechat_lifespan_percent
+	.["runechat_text_size"] = runechat_text_size
+	.["runechat_font"] = runechat_font
 	.["hud_button_flashes"] = hud_toggle_flash
 
 	// Chat toggles
@@ -406,6 +410,9 @@
 				if("see_chat_emotes")
 					see_chat_emotes = !see_chat_emotes
 					dirty_var = "see_chat_emotes"
+				if("runechat_speech_fx")
+					runechat_speech_fx = !runechat_speech_fx
+					dirty_var = "runechat_speech_fx"
 				if("hud_button_flashes")
 					hud_toggle_flash = !hud_toggle_flash
 					dirty_var = "hud_toggle_flash"
@@ -428,8 +435,25 @@
 			save_pref_var("clientfps")
 
 		if("set_runechat_anim")
-			runechat_anim = sanitize_integer(text2num(params["value"]), RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_TYPEWRITER, initial(runechat_anim))
+			runechat_anim = sanitize_integer(text2num(params["value"]), RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_LAST, initial(runechat_anim))
 			save_pref_var("runechat_anim")
+
+		if("set_runechat_val")
+			var/value = text2num(params["value"])
+			var/dirty_var
+			switch(params["flag"])
+				if("runechat_lifespan_percent")
+					runechat_lifespan_percent = value
+					dirty_var = "runechat_lifespan_percent"
+				if("runechat_text_size")
+					runechat_text_size = value
+					dirty_var = "runechat_text_size"
+				if("runechat_font")
+					runechat_font = value
+					dirty_var = "runechat_font"
+			if(dirty_var)
+				sanitize_runechat_prefs()
+				save_pref_var(dirty_var)
 
 		// Chat toggles
 		if("toggle_chat")

@@ -21,6 +21,10 @@ type GraphicsData = {
   see_chat_non_mob: boolean;
   see_chat_emotes: boolean;
   runechat_anim: number;
+  runechat_speech_fx: boolean;
+  runechat_lifespan_percent: number;
+  runechat_text_size: number;
+  runechat_font: number;
   hud_button_flashes: boolean;
   hud_toggle_color: string;
   view_pixelshift: boolean;
@@ -76,6 +80,22 @@ const RUNECHAT_ANIM_OPTIONS = [
   { value: 0, label: 'Без анимации' },
   { value: 1, label: 'Снизу вверх' },
   { value: 2, label: 'Печать текста' },
+  { value: 3, label: 'Хлопок' },
+  { value: 4, label: 'Выезд сбоку' },
+  { value: 5, label: 'Падение с отскоком' },
+  { value: 6, label: 'Вспышка' },
+  { value: 7, label: 'Случайная' },
+];
+
+const RUNECHAT_SIZE_OPTIONS = [
+  { value: 0, label: 'Мелкий' },
+  { value: 1, label: 'Обычный' },
+  { value: 2, label: 'Крупный' },
+];
+
+const RUNECHAT_FONT_OPTIONS = [
+  { value: 0, label: 'Small Fonts' },
+  { value: 1, label: 'Tiny5 (пиксельный)' },
 ];
 
 const UI_STYLE_OPTIONS = ['Midnight', 'Retro', 'Plasmafire', 'Slimecore', 'Operative', 'Glass', 'Clockwork', 'Trasen-Knox', 'Detective', 'Liteweb', 'Corru'];
@@ -97,6 +117,7 @@ const GFX_TOGGLES: { key: string; label: string; flag: string; tooltip?: string 
   { key: 'chat_on_map_looc', label: 'Руначат для LOOC', flag: 'chat_on_map_looc', tooltip: 'Показывать LOOC-сообщения в руначате на карте (требует включённого руначата)' },
   { key: 'see_chat_non_mob', label: 'Руначат для не-мобов', flag: 'see_chat_non_mob', tooltip: 'Показывать руначат от объектов, структур и прочих не-мобов' },
   { key: 'see_chat_emotes', label: 'Руначат для эмоутов', flag: 'see_chat_emotes', tooltip: 'Показывать эмоуты (*действия) персонажей в руначате на карте' },
+  { key: 'runechat_speech_fx', label: 'Эффекты речи над головой', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой дрожит, качается, тускнеет или меняет оттенок, если персонаж говорит пьяно, сквозь дрожь, шёпотом или в выбранной манере' },
   { key: 'mood_vignette', label: 'Виньетка плохого настроения', flag: 'mood_vignette', tooltip: 'Показывать затемнение экрана при низком уровне настроения и рассудка (всегда работает при депрессии)' },
 ];
 
@@ -114,6 +135,13 @@ export const GraphicsSection = (props) => {
   const selectedRunechatAnim = RUNECHAT_ANIM_OPTIONS.find(
     o => o.value === Number(data.runechat_anim ?? 1),
   )?.label || RUNECHAT_ANIM_OPTIONS[1].label;
+  const selectedRunechatSize = RUNECHAT_SIZE_OPTIONS.find(
+    o => o.value === Number(data.runechat_text_size ?? 1),
+  )?.label || RUNECHAT_SIZE_OPTIONS[1].label;
+  const selectedRunechatFont = RUNECHAT_FONT_OPTIONS.find(
+    o => o.value === Number(data.runechat_font ?? 0),
+  )?.label || RUNECHAT_FONT_OPTIONS[0].label;
+  const runechatLifespan = Number(data.runechat_lifespan_percent ?? 100);
   const selectedUiStyle = UI_STYLE_OPTIONS.includes(data.UI_style) ? data.UI_style : 'Operative';
 
   const mid = Math.ceil(GFX_TOGGLES.length / 2);
@@ -380,6 +408,63 @@ export const GraphicsSection = (props) => {
               onSelected={value => {
                 const opt = RUNECHAT_ANIM_OPTIONS.find(o => o.label === value);
                 if (opt) act('set_runechat_anim', { value: opt.value });
+              }}
+            />
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item>
+        <Stack align="center" fill className="GamePreferences__row">
+          <Stack.Item grow basis={0}>
+            <div className="GamePreferences__label">Длительность руначата</div>
+            <div className="GamePreferences__hint">Сколько реплика висит над головой, если её не вытеснили новые</div>
+          </Stack.Item>
+          <Stack.Item basis="160px">
+            <Slider
+              minValue={50}
+              maxValue={300}
+              step={25}
+              stepPixelSize={12}
+              value={runechatLifespan}
+              format={value => `x${(value / 100).toFixed(2).replace(/\.?0+$/, '')}`}
+              onChange={(_, value) => act('set_runechat_val', { flag: 'runechat_lifespan_percent', value })}
+            />
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item>
+        <Stack align="center" fill className="GamePreferences__row">
+          <Stack.Item grow basis={0}>
+            <div className="GamePreferences__label">Размер текста руначата</div>
+            <div className="GamePreferences__hint">Шёпот остаётся мельче обычной речи</div>
+          </Stack.Item>
+          <Stack.Item>
+            <Dropdown
+              width="160px"
+              options={RUNECHAT_SIZE_OPTIONS.map(o => o.label)}
+              selected={selectedRunechatSize}
+              onSelected={value => {
+                const opt = RUNECHAT_SIZE_OPTIONS.find(o => o.label === value);
+                if (opt) act('set_runechat_val', { flag: 'runechat_text_size', value: opt.value });
+              }}
+            />
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item>
+        <Stack align="center" fill className="GamePreferences__row">
+          <Stack.Item grow basis={0}>
+            <div className="GamePreferences__label">Шрифт руначата</div>
+            <div className="GamePreferences__hint">Tiny5 - пиксельный, у него один размер</div>
+          </Stack.Item>
+          <Stack.Item>
+            <Dropdown
+              width="160px"
+              options={RUNECHAT_FONT_OPTIONS.map(o => o.label)}
+              selected={selectedRunechatFont}
+              onSelected={value => {
+                const opt = RUNECHAT_FONT_OPTIONS.find(o => o.label === value);
+                if (opt) act('set_runechat_val', { flag: 'runechat_font', value: opt.value });
               }}
             />
           </Stack.Item>

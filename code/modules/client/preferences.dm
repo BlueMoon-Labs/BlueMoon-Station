@@ -78,6 +78,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	///Whether non-mob messages will be displayed, such as machine vendor announcements. Requires chat_on_map to have effect. Boolean.
 	var/see_chat_non_mob = TRUE
 	var/runechat_anim = RUNECHAT_ANIM_RISE
+	/// Реплика над головой передаёт эффект речи движением и оттенком
+	var/runechat_speech_fx = TRUE
+	var/runechat_lifespan_percent = 100
+	var/runechat_text_size = RUNECHAT_SIZE_NORMAL
+	var/runechat_font = RUNECHAT_FONT_DEFAULT
 	/// Custom Keybindings
 	var/list/key_bindings = list()
 	/// List with a key string associated to a list of keybindings. Unlike key_bindings, this one operates on raw key, allowing for binding a key that triggers regardless of if a modifier is depressed as long as the raw key is sent.

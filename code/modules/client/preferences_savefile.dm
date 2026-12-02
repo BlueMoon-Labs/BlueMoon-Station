@@ -622,6 +622,10 @@
 	READ_PLAYER_SAVE(S, document, "max_chat_length", max_chat_length)
 	READ_PLAYER_SAVE(S, document, "see_chat_non_mob", see_chat_non_mob)
 	READ_PLAYER_SAVE(S, document, "runechat_anim", runechat_anim)
+	READ_PLAYER_SAVE(S, document, "runechat_speech_fx", runechat_speech_fx)
+	READ_PLAYER_SAVE(S, document, "runechat_lifespan_percent", runechat_lifespan_percent)
+	READ_PLAYER_SAVE(S, document, "runechat_text_size", runechat_text_size)
+	READ_PLAYER_SAVE(S, document, "runechat_font", runechat_font)
 	READ_PLAYER_SAVE(S, document, "tgui_fancy", tgui_fancy)
 	READ_PLAYER_SAVE(S, document, "tgui_lock", tgui_lock)
 	READ_PLAYER_SAVE(S, document, "tgui_input_mode", tgui_input_mode)
@@ -806,7 +810,7 @@
 	chat_on_map_looc = sanitize_integer(chat_on_map_looc, 0, 1, initial(chat_on_map_looc))
 	max_chat_length = sanitize_integer(max_chat_length, 1, CHAT_MESSAGE_MAX_LENGTH, initial(max_chat_length))
 	see_chat_non_mob = sanitize_integer(see_chat_non_mob, 0, 1, initial(see_chat_non_mob))
-	runechat_anim = sanitize_integer(runechat_anim, RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_TYPEWRITER, initial(runechat_anim))
+	sanitize_runechat_prefs()
 	tgui_fancy = sanitize_integer(tgui_fancy, 0, 1, initial(tgui_fancy))
 	tgui_lock = sanitize_integer(tgui_lock, 0, 1, initial(tgui_lock))
 	tgui_input_mode	= sanitize_integer(tgui_input_mode, 0, 1, initial(tgui_input_mode))
@@ -1146,6 +1150,14 @@
 	single_pref_queue = addtimer(CALLBACK(src, PROC_REF(flush_single_prefs), TRUE), PREF_SINGLE_SAVE_DEBOUNCE, TIMER_STOPPABLE)
 	return TRUE
 
+/// Настройки рунчата из сейва и из окна настроек. Старые сейвы без ключей получают значения по умолчанию.
+/datum/preferences/proc/sanitize_runechat_prefs()
+	runechat_anim = sanitize_integer(runechat_anim, RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_LAST, initial(runechat_anim))
+	runechat_speech_fx = sanitize_integer(runechat_speech_fx, FALSE, TRUE, initial(runechat_speech_fx))
+	runechat_lifespan_percent = sanitize_integer(runechat_lifespan_percent, RUNECHAT_LIFESPAN_PERCENT_MIN, RUNECHAT_LIFESPAN_PERCENT_MAX, initial(runechat_lifespan_percent))
+	runechat_text_size = sanitize_integer(runechat_text_size, RUNECHAT_SIZE_SMALL, RUNECHAT_SIZE_LARGE, initial(runechat_text_size))
+	runechat_font = sanitize_integer(runechat_font, RUNECHAT_FONT_DEFAULT, RUNECHAT_FONT_TINY5, initial(runechat_font))
+
 /// Кладёт в буфер склейки один корневой ключ префов, беря значение из одноимённой переменной
 /// датума: звать после присваивания, только для скаляров и ключей без преобразований.
 /datum/preferences/proc/save_pref_var(var_name, key)
@@ -1339,6 +1351,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "max_chat_length", max_chat_length)
 	WRITE_PLAYER_SAVE(S, document, "see_chat_non_mob", see_chat_non_mob)
 	WRITE_PLAYER_SAVE(S, document, "runechat_anim", runechat_anim)
+	WRITE_PLAYER_SAVE(S, document, "runechat_speech_fx", runechat_speech_fx)
+	WRITE_PLAYER_SAVE(S, document, "runechat_lifespan_percent", runechat_lifespan_percent)
+	WRITE_PLAYER_SAVE(S, document, "runechat_text_size", runechat_text_size)
+	WRITE_PLAYER_SAVE(S, document, "runechat_font", runechat_font)
 	WRITE_PLAYER_SAVE(S, document, "tgui_fancy", tgui_fancy)
 	WRITE_PLAYER_SAVE(S, document, "tgui_lock", tgui_lock)
 	WRITE_PLAYER_SAVE(S, document, "tgui_input_mode", tgui_input_mode)

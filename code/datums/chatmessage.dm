@@ -21,12 +21,29 @@
 /// The number of z-layer 'slices' usable by the chat message layering
 #define CHAT_LAYER_MAX_Z			(CHAT_LAYER_MAX - CHAT_LAYER) / CHAT_LAYER_Z_STEP
 
-#define RUNECHAT_ANIM_NONE			0
-#define RUNECHAT_ANIM_RISE			1
-#define RUNECHAT_ANIM_TYPEWRITER	2
 #define CHAT_MESSAGE_RISE_OFFSET	8
 #define CHAT_MESSAGE_RISE_TIME		0.4 SECONDS
 #define CHAT_MESSAGE_TYPING_TIME	2 SECONDS
+// Масштаб на maptext мылит промежуточные кадры, поэтому хлопок короткий
+#define CHAT_MESSAGE_POP_START		0.6
+#define CHAT_MESSAGE_POP_OVERSHOOT	1.15
+#define CHAT_MESSAGE_POP_GROW_TIME	0.12 SECONDS
+#define CHAT_MESSAGE_POP_SETTLE_TIME	0.1 SECONDS
+#define CHAT_MESSAGE_SLIDE_OFFSET	12
+#define CHAT_MESSAGE_SLIDE_TIME		0.3 SECONDS
+#define CHAT_MESSAGE_DROP_OFFSET	10
+#define CHAT_MESSAGE_DROP_TIME		0.5 SECONDS
+#define CHAT_MESSAGE_FLASH_TIME		0.5 SECONDS
+/// Доля белого во вспышке: целиком белый текст слился бы с обводкой
+#define CHAT_MESSAGE_FLASH_WHITE	0.6
+/// Эффект речи не отходит от исходного места дальше этого, в пикселях
+#define CHAT_MESSAGE_FX_MAX_OFFSET	2
+
+#ifdef UNIT_TESTS
+#define CHAT_ANIM_TRACE(label, value) LAZYSET(anim_trace, label, value)
+#else
+#define CHAT_ANIM_TRACE(label, value)
+#endif
 /**
  * Сколько КАДРОВ печатной машинки рисуется за это время.
  *
@@ -78,6 +95,12 @@
 	var/static/current_z_idx = 0
 	/// Current logical integer pixel_y of the message, kept whole to avoid subpixel text rendering
 	var/current_y = 0
+	/// Спан речи, которым реплика движется над головой (дрожь, опьянение...), или null
+	var/speech_fx
+	/// Крик: один толчок масштабом поверх эффекта речи
+	var/speech_yell = FALSE
+	/// Флаги анимаций по меткам, пишутся только в тестах: так видно, что анимации не обрывают друг друга
+	var/list/anim_trace
 
 /**
   * Constructs a chat message overlay
@@ -107,6 +130,9 @@
 	if(isnull(complete_text))
 		qdel(src)
 		return
+	speech_fx = pick_speech_fx(extra_classes)
+	speech_yell = (SPAN_YELL in extra_classes)
+	lifespan = scale_lifespan(lifespan, owned_by.prefs?.runechat_lifespan_percent)
 	generate_image(complete_text, WEAKREF(target), owner.bound_width, owner.bound_height, lifespan)
 
 /datum/chatmessage/Destroy()
@@ -228,8 +254,27 @@
 			tgt_color = color_shift(target_color, 0.85, 0.85)
 			GLOB.runechat_color_names_darkened[darkened_key] = tgt_color
 
-	var/complete_text = "<span class='center maptext [extra_classes.Join(" ")]' style='color: [tgt_color]'>[owner.say_emphasis(text)]</span>"
-	return complete_text
+	return compose_text(owner.say_emphasis(text), tgt_color, extra_classes, owned_by.prefs?.runechat_text_size, owned_by.prefs?.runechat_font)
+
+/// Итоговая разметка реплики. MeasureText получает её же, поэтому высота считается по тому же шрифту и размеру.
+/datum/chatmessage/proc/compose_text(text, text_color, list/classes, size_pref, font_pref)
+	return "<span class='center maptext [classes.Join(" ")]' style='color: [text_color][text_style(classes, size_pref, font_pref)]'>[text]</span>"
+
+/// Размер и шрифт из настроек. Пусто при обычных настройках: тогда размер задают классы из skin.dmf.
+/datum/chatmessage/proc/text_style(list/classes, size_pref, font_pref)
+	if(font_pref == RUNECHAT_FONT_TINY5)
+		// Пиксельный шрифт чёткий только на своей сетке 6pt, размер у него не меняется
+		return "; font-family: \"Tiny5\"; font-size: 6pt; line-height: 1"
+	if(size_pref != RUNECHAT_SIZE_SMALL && size_pref != RUNECHAT_SIZE_LARGE)
+		return ""
+	// Те же размеры, что у классов .maptext, .small, .whisper, .big в skin.dmf
+	var/base_px = 7
+	if(("small" in classes) || (SPAN_WHISPER in classes))
+		base_px = 6
+	else if(("big" in classes) || (SPAN_REALLYBIG in classes) || ("extremelybig" in classes) || (SPAN_COMMAND in classes))
+		base_px = 8
+	var/size_px = size_pref == RUNECHAT_SIZE_LARGE ? base_px + 2 : max(5, base_px - 1)
+	return "; font-size: [size_px]px"
 
 /**
   * Generates a chat message image representation
@@ -274,8 +319,7 @@
 		var/combined_height = approx_lines
 		for(var/msg in owned_by.seen_messages[message_loc])
 			var/datum/chatmessage/m = msg
-			m.current_y += round(mheight)
-			animate(m.message, pixel_y = m.current_y, time = CHAT_MESSAGE_SPAWN_TIME)
+			m.shift_up(round(mheight))
 			combined_height += m.approx_lines
 
 			// When choosing to update the remaining time we have to be careful not to update the
@@ -290,14 +334,17 @@
 		current_z_idx = 0
 
 	// Build message image
-	var/anim_mode = owned_by.prefs ? owned_by.prefs.runechat_anim : RUNECHAT_ANIM_NONE
+	var/datum/preferences/prefs = owned_by.prefs
+	var/anim_mode = prefs ? prefs.runechat_anim : RUNECHAT_ANIM_NONE
+	if(anim_mode == RUNECHAT_ANIM_RANDOM)
+		anim_mode = pick(RUNECHAT_ANIM_RISE, RUNECHAT_ANIM_POP, RUNECHAT_ANIM_SLIDE, RUNECHAT_ANIM_DROP, RUNECHAT_ANIM_FLASH)
 	var/final_pixel_y = round(owner_bound_height * 0.95)
 
 	message = image(loc = message_loc, layer = CHAT_LAYER + CHAT_LAYER_Z_STEP * current_z_idx++)
 	SET_PLANE_EXPLICIT(message, CHAT_PLANE, message_loc)
 	message.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
 	message.alpha = 0
-	message.pixel_y = anim_mode == RUNECHAT_ANIM_RISE ? final_pixel_y - CHAT_MESSAGE_RISE_OFFSET : final_pixel_y
+	message.pixel_y = final_pixel_y
 	current_y = final_pixel_y
 	message.maptext_width = CHAT_MESSAGE_WIDTH
 	// Высота по сетке строки, а не сырой замер: клиент платит за ОБЪЯВЛЕННУЮ коробку
@@ -312,18 +359,7 @@
 	in_seen_messages = TRUE
 	owned_by.images |= message
 	in_client_images = TRUE
-	switch(anim_mode)
-		if(RUNECHAT_ANIM_RISE)
-			animate(message, alpha = 255, pixel_y = final_pixel_y, time = CHAT_MESSAGE_RISE_TIME, easing = SINE_EASING | EASE_OUT)
-		if(RUNECHAT_ANIM_TYPEWRITER)
-			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
-			var/list/steps = typewriter_build_steps(complete_text)
-			if(length(steps) < 2)
-				message.maptext = MAPTEXT(complete_text)
-			else
-				INVOKE_ASYNC(src, PROC_REF(typewriter_reveal), steps)
-		else
-			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+	run_animations(anim_mode, prefs, lifespan, complete_text)
 
 	// Register with the runechat SS to handle EOL and destruction
 	scheduled_destruction = world.time + (lifespan - CHAT_MESSAGE_EOL_FADE)
@@ -343,8 +379,204 @@
   */
 /datum/chatmessage/proc/end_of_life(fadetime = CHAT_MESSAGE_EOL_FADE)
 	eol_complete = scheduled_destruction + fadetime
-	animate(message, alpha = 0, time = fadetime, flags = ANIMATION_PARALLEL)
+	var/anim_flags = ANIMATION_PARALLEL
+	animate(message, alpha = 0, time = fadetime, flags = anim_flags)
+	CHAT_ANIM_TRACE("eol", anim_flags)
 	enter_subsystem(eol_complete) // re-enter the runechat SS with the EOL completion time to QDEL self
+
+/// Сдвиг вверх под новую реплику. Без ANIMATION_PARALLEL animate() оборвал бы появление и эффект речи.
+/datum/chatmessage/proc/shift_up(offset)
+	current_y += offset
+	var/anim_flags = ANIMATION_PARALLEL
+	animate(message, pixel_y = current_y, time = CHAT_MESSAGE_SPAWN_TIME, flags = anim_flags)
+	CHAT_ANIM_TRACE("shift", anim_flags)
+
+/// Длительность реплики с учётом настройки игрока, в процентах от обычной.
+/datum/chatmessage/proc/scale_lifespan(lifespan, percent)
+	if(!isnum(percent))
+		return lifespan
+	return lifespan * clamp(percent, RUNECHAT_LIFESPAN_PERCENT_MIN, RUNECHAT_LIFESPAN_PERCENT_MAX) / 100
+
+/**
+ * Появление, затем эффект речи.
+ *
+ * pixel_y занят раскладкой (shift_up), alpha - появлением и угасанием. Эффекты двигают
+ * pixel_w, pixel_z, transform и color и стартуют после появления, поэтому друг другу не мешают.
+ * Появление - единственная анимация без ANIMATION_PARALLEL, оно обязано идти первым.
+ */
+/datum/chatmessage/proc/run_animations(anim_mode, datum/preferences/prefs, lifespan, complete_text)
+	var/fx_on = speech_fx_allowed(prefs)
+	if(fx_on)
+		message.color = speech_fx_tint(speech_fx)
+	var/appear_time = play_appear(anim_mode, complete_text)
+	if(fx_on)
+		apply_speech_fx(lifespan, appear_time)
+
+/datum/chatmessage/proc/speech_fx_allowed(datum/preferences/prefs)
+	if(!speech_fx && !speech_yell)
+		return FALSE
+	return !prefs || prefs.runechat_speech_fx
+
+/// Запускает анимацию появления и возвращает её длительность.
+/datum/chatmessage/proc/play_appear(anim_mode, complete_text)
+	switch(anim_mode)
+		if(RUNECHAT_ANIM_RISE)
+			message.pixel_z = -CHAT_MESSAGE_RISE_OFFSET
+			animate(message, alpha = 255, pixel_z = 0, time = CHAT_MESSAGE_RISE_TIME, easing = SINE_EASING | EASE_OUT)
+			return CHAT_MESSAGE_RISE_TIME
+		if(RUNECHAT_ANIM_TYPEWRITER)
+			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+			var/list/steps = typewriter_build_steps(complete_text)
+			if(length(steps) < 2)
+				message.maptext = MAPTEXT(complete_text)
+				return CHAT_MESSAGE_SPAWN_TIME
+			INVOKE_ASYNC(src, PROC_REF(typewriter_reveal), steps)
+			return CHAT_MESSAGE_TYPING_TIME
+		if(RUNECHAT_ANIM_POP)
+			var/matrix/start = matrix()
+			start.Scale(CHAT_MESSAGE_POP_START)
+			var/matrix/overshoot = matrix()
+			overshoot.Scale(CHAT_MESSAGE_POP_OVERSHOOT)
+			message.transform = start
+			animate(message, alpha = 255, transform = overshoot, time = CHAT_MESSAGE_POP_GROW_TIME, easing = QUAD_EASING | EASE_OUT)
+			animate(transform = matrix(), time = CHAT_MESSAGE_POP_SETTLE_TIME, easing = SINE_EASING | EASE_IN | EASE_OUT)
+			return CHAT_MESSAGE_POP_GROW_TIME + CHAT_MESSAGE_POP_SETTLE_TIME
+		if(RUNECHAT_ANIM_SLIDE)
+			message.pixel_w = -CHAT_MESSAGE_SLIDE_OFFSET
+			animate(message, alpha = 255, pixel_w = 0, time = CHAT_MESSAGE_SLIDE_TIME, easing = CUBIC_EASING | EASE_OUT)
+			return CHAT_MESSAGE_SLIDE_TIME
+		if(RUNECHAT_ANIM_DROP)
+			message.pixel_z = CHAT_MESSAGE_DROP_OFFSET
+			animate(message, pixel_z = 0, time = CHAT_MESSAGE_DROP_TIME, easing = BOUNCE_EASING | EASE_OUT)
+			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
+			return CHAT_MESSAGE_DROP_TIME
+		if(RUNECHAT_ANIM_FLASH)
+			var/rest_color = message.color || color_matrix_identity()
+			var/white = CHAT_MESSAGE_FLASH_WHITE
+			var/keep = 1 - white
+			message.color = list(keep,0,0,0, 0,keep,0,0, 0,0,keep,0, 0,0,0,1, white,white,white,0)
+			animate(message, color = rest_color, time = CHAT_MESSAGE_FLASH_TIME, easing = QUAD_EASING | EASE_OUT)
+			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
+			return CHAT_MESSAGE_FLASH_TIME
+	animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+	return CHAT_MESSAGE_SPAWN_TIME
+
+/// Спан речи, который реплика передаёт движением; при нескольких берётся самый заметный.
+/datum/chatmessage/proc/pick_speech_fx(list/classes)
+	var/static/list/priority = list(
+		SPAN_PAINED, SPAN_GASP, SPAN_PANT, SPAN_TREMBLE, SPAN_SHIVER, SPAN_DRUNK, SPAN_SLEEPY,
+		SPAN_EERIE, SPAN_ANGRY, SPAN_SULTRY, SPAN_SAD, SPAN_COLD, SPAN_CHEERFUL, SPAN_HOARSE, SPAN_MONOTONE,
+		SPAN_MUFFLED, SPAN_WHISPER,
+	)
+	for(var/fx in priority)
+		if(fx in classes)
+			return fx
+	return null
+
+/// Цветовая матрица: множители каналов и прозрачности.
+/datum/chatmessage/proc/fx_matrix(r, g, b, a = 1)
+	return list(r,0,0,0, 0,g,0,0, 0,0,b,0, 0,0,0,a, 0,0,0,0)
+
+/// Постоянный оттенок реплики с эффектом, null - без оттенка.
+/datum/chatmessage/proc/speech_fx_tint(fx)
+	switch(fx)
+		if(SPAN_SHIVER, SPAN_COLD)
+			return fx_matrix(0.8, 0.92, 1)
+		if(SPAN_ANGRY)
+			return fx_matrix(1, 0.72, 0.68)
+		if(SPAN_SAD)
+			return fx_matrix(0.78, 0.84, 1, 0.85)
+		if(SPAN_EERIE)
+			return fx_matrix(0.7, 0.6, 0.85)
+		if(SPAN_HOARSE)
+			return fx_matrix(0.92, 0.85, 0.75)
+		if(SPAN_MUFFLED)
+			return fx_matrix(0.75, 0.75, 0.75, 0.85)
+		if(SPAN_WHISPER)
+			return fx_matrix(1, 1, 1, 0.7)
+		if(SPAN_MONOTONE)
+			return list(0.3,0.3,0.3,0, 0.59,0.59,0.59,0, 0.11,0.11,0.11,0, 0,0,0,1, 0,0,0,0)
+	return null
+
+/// Сколько повторов петли влезает в остаток жизни реплики. Петли конечные: образ не крутит их после смерти.
+/datum/chatmessage/proc/fx_loops(lifespan, delay, period)
+	return max(1, round((lifespan - delay) / period))
+
+/// Движение реплики по эффекту речи. Все шаги параллельны появлению, сдвигу и угасанию.
+/datum/chatmessage/proc/apply_speech_fx(lifespan, delay)
+	var/anim_flags = ANIMATION_PARALLEL
+	if(speech_yell)
+		var/matrix/bump = matrix()
+		bump.Scale(CHAT_MESSAGE_POP_OVERSHOOT)
+		animate(message, transform = bump, time = 0.1 SECONDS, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
+		animate(transform = matrix(), time = 0.15 SECONDS, easing = SINE_EASING | EASE_IN)
+		CHAT_ANIM_TRACE("yell", anim_flags)
+	var/loops
+	var/list/tint = speech_fx_tint(speech_fx) || fx_matrix(1, 1, 1)
+	switch(speech_fx)
+		if(SPAN_TREMBLE)
+			loops = fx_loops(lifespan, delay, 0.18 SECONDS)
+			animate(message, pixel_w = 1, time = 0.06 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(pixel_w = -1, pixel_z = 1, time = 0.06 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 0, pixel_z = 0, time = 0.06 SECONDS, easing = JUMP_EASING)
+		if(SPAN_SHIVER)
+			loops = fx_loops(lifespan, delay, 0.8 SECONDS)
+			animate(message, pixel_w = 1, time = 0.05 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(pixel_w = -1, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 1, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 0, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 0, time = 0.6 SECONDS)
+		if(SPAN_DRUNK)
+			loops = fx_loops(lifespan, delay, 3.2 SECONDS)
+			animate(message, pixel_w = 2, pixel_z = 1, time = 0.8 SECONDS, loop = loops, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
+			animate(pixel_w = -2, pixel_z = -1, time = 1.6 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+			animate(pixel_w = 0, pixel_z = 0, time = 0.8 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+		if(SPAN_GASP)
+			loops = fx_loops(lifespan, delay, 1.2 SECONDS)
+			animate(message, color = fx_matrix(1, 1, 1, 0.55), time = 0.35 SECONDS, loop = loops, delay = delay, easing = SINE_EASING, flags = anim_flags)
+			animate(color = tint, time = 0.35 SECONDS, easing = SINE_EASING)
+			animate(color = tint, time = 0.5 SECONDS)
+		if(SPAN_PANT)
+			loops = fx_loops(lifespan, delay, 0.5 SECONDS)
+			animate(message, color = fx_matrix(1, 1, 1, 0.6), time = 0.25 SECONDS, loop = loops, delay = delay, easing = SINE_EASING, flags = anim_flags)
+			animate(color = tint, time = 0.25 SECONDS, easing = SINE_EASING)
+		if(SPAN_PAINED)
+			loops = fx_loops(lifespan, delay, 2.3 SECONDS)
+			animate(message, color = fx_matrix(1, 0.55, 0.55), time = 0.08 SECONDS, loop = loops, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
+			animate(color = tint, time = 0.4 SECONDS, easing = SINE_EASING)
+			animate(color = tint, time = 1.8 SECONDS)
+		if(SPAN_SLEEPY)
+			loops = 1
+			animate(message, color = fx_matrix(1, 1, 1, 0.5), pixel_z = -CHAT_MESSAGE_FX_MAX_OFFSET, time = max(1 SECONDS, lifespan - delay), delay = delay, easing = SINE_EASING | EASE_IN, flags = anim_flags)
+		if(SPAN_EERIE)
+			loops = fx_loops(lifespan, delay, 2.2 SECONDS)
+			animate(message, color = fx_matrix(0.7, 0.6, 0.85, 0.35), time = 0.05 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(color = tint, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = fx_matrix(0.7, 0.6, 0.85, 0.6), time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 2 SECONDS)
+		if(SPAN_ANGRY)
+			loops = fx_loops(lifespan, delay, 2.2 SECONDS)
+			animate(message, pixel_w = 1, time = 0.05 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(pixel_w = -1, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 1, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 0, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(pixel_w = 0, time = 2 SECONDS)
+		if(SPAN_SULTRY)
+			loops = fx_loops(lifespan, delay, 1.6 SECONDS)
+			animate(message, color = fx_matrix(1, 0.8, 0.92), time = 0.8 SECONDS, loop = loops, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
+			animate(color = tint, time = 0.8 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+		if(SPAN_SAD)
+			loops = 1
+			animate(message, pixel_z = -1, time = 1.5 SECONDS, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
+		if(SPAN_CHEERFUL)
+			loops = fx_loops(lifespan, delay, 1.24 SECONDS)
+			animate(message, pixel_z = CHAT_MESSAGE_FX_MAX_OFFSET, time = 0.12 SECONDS, loop = loops, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
+			animate(pixel_z = 0, time = 0.12 SECONDS, easing = QUAD_EASING | EASE_IN)
+			animate(pixel_z = 0, time = 1 SECONDS)
+	if(loops)
+		CHAT_ANIM_TRACE("fx", anim_flags)
+		CHAT_ANIM_TRACE("fx_loops", loops)
 
 /datum/chatmessage/proc/typewriter_reveal(list/steps)
 	// Число кадров под потолком, а шаг по времени - производный от него, чтобы анимация
@@ -505,3 +737,5 @@
 	return "#[num2hex(RGB[1],2)][num2hex(RGB[2],2)][num2hex(RGB[3],2)]"
 
 //End of skyrat changes
+
+#undef CHAT_ANIM_TRACE
