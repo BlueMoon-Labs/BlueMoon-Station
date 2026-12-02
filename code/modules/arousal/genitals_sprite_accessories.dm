@@ -20,6 +20,57 @@
 	feat_taur = "cock_taur"
 	var/ru_name = "человеческий"
 	mutant_part_string = "penis"
+	var/list/sprite_sizes
+	var/list/taur_sprite_sizes
+
+/datum/sprite_accessory/penis/proc/get_sprite_sizes(use_taur, aroused)
+	var/list/sizes = use_taur ? taur_sprite_sizes : sprite_sizes
+	if(!sizes)
+		var/sprite_icon = use_taur ? taur_icon : icon
+		var/list/both = list(COCK_SPRITE_SIZE_AUTO)
+		var/list/flaccid = list(COCK_SPRITE_SIZE_AUTO)
+		var/list/erect = list(COCK_SPRITE_SIZE_AUTO)
+		for(var/sprite_size in GLOB.cock_sprite_sizes)
+			if(sprite_size == COCK_SPRITE_SIZE_AUTO)
+				continue
+			var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
+			var/has_flaccid = resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, FALSE, "FRONT") || resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, FALSE, "BEHIND")
+			var/has_erect = has_flaccid
+			if(alt_aroused)
+				has_erect = resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, TRUE, "FRONT") || resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, TRUE, "BEHIND")
+			if(has_flaccid)
+				flaccid += sprite_size
+			if(has_erect)
+				erect += sprite_size
+			if(has_flaccid && has_erect)
+				both += sprite_size
+
+		sizes = list("both" = both, "flaccid" = flaccid, "erect" = erect)
+		if(use_taur)
+			taur_sprite_sizes = sizes
+		else
+			sprite_sizes = sizes
+	return sizes[isnull(aroused) ? "both" : (aroused ? "erect" : "flaccid")]
+
+/proc/get_cock_sprite_sizes(shape, list/features, has_taur, aroused)
+	var/datum/sprite_accessory/penis/accessory = GLOB.cock_shapes_list[shape]
+	if(!accessory)
+		var/static/list/auto_only = list(COCK_SPRITE_SIZE_AUTO)
+		return auto_only
+	var/use_taur = FALSE
+	if(has_taur && accessory.taur_icon && (!accessory.feat_taur || features[accessory.feat_taur]))
+		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
+		use_taur = !!(taur?.taur_mode & accessory.accepted_taurs)
+	return accessory.get_sprite_sizes(use_taur, aroused)
+
+/proc/resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, aroused, layer_name)
+	var/state = "[state_prefix][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
+	if(icon_exists(sprite_icon, state))
+		return state
+	state = "[state_prefix][use_skintone ? "" : "_s"]_[aroused]_[layer_name]"
+	if(icon_exists(sprite_icon, state))
+		return state
+	return null
 
 /datum/sprite_accessory/penis/teshari
 	icon_state = "taperedteshari"

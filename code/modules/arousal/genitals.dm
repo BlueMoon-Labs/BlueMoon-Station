@@ -498,7 +498,18 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					dim_x = S.taur_dimension_x
 					dim_y = S.taur_dimension_y
 
-			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, layer = -layer)
+			var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
+			var/state_prefix = "[G.slot]_[S.icon_state]_[suffix][size]"
+			var/overlay_state
+			// Ручной размер может иметь спрайт только для одного варианта окраски или слоя.
+			if(G.type == /obj/item/organ/genital/penis && istext(size))
+				overlay_state = resolve_penis_sprite_state(accessory_icon, state_prefix, use_skintone, aroused_state, layertext)
+				if(!overlay_state)
+					continue
+			else
+				overlay_state = "[state_prefix][use_skintone ? "_s" : ""]_[aroused_state]_[layertext]"
+
+			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layer)
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
 
@@ -521,7 +532,6 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					if("anus_color")
 						genital_overlay.color = "#[dna.features["anus_color"]]"
 
-			genital_overlay.icon_state = "[G.slot]_[S.icon_state]_[suffix][size][(dna.species.use_skintones && !dna.skin_tone_override) ? "_s" : ""]_[aroused_state]_[layertext]"
 			// BLUEMOON ADD
 			var/mutable_appearance/nipples_overlay
 			if(istype(G, /obj/item/organ/genital/breasts) \

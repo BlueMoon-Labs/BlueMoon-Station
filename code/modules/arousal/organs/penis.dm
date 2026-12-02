@@ -29,6 +29,25 @@
 	var/erect_length = COCK_SIZE_DEF
 	var/flaccid_width = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF
 	var/erect_width = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF
+	var/sprite_size = COCK_SPRITE_SIZE_AUTO
+	var/flaccid_sprite_size = COCK_SPRITE_SIZE_AUTO
+	var/erect_sprite_size = COCK_SPRITE_SIZE_AUTO
+
+/obj/item/organ/genital/penis/proc/get_sprite_size_features(list/features)
+	sprite_size = sanitize_inlist(features["cock_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	flaccid_sprite_size = sanitize_inlist(features["cock_flaccid_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	erect_sprite_size = sanitize_inlist(features["cock_erect_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+
+/obj/item/organ/genital/penis/size_to_state()
+	var/chosen_size = dynamic_size ? (aroused_state ? erect_sprite_size : flaccid_sprite_size) : sprite_size
+	if(chosen_size != COCK_SPRITE_SIZE_AUTO && (chosen_size in get_sprite_size_options(dynamic_size ? aroused_state : null)))
+		return chosen_size
+	return ..()
+
+/obj/item/organ/genital/penis/proc/get_sprite_size_options(aroused)
+	var/datum/dna/dna = owner?.dna
+	var/has_taur = (genital_flags & GENITAL_CAN_TAUR) && dna?.species?.mutant_bodyparts["taur"]
+	return get_cock_sprite_sizes(shape, dna?.features, has_taur, aroused)
 
 /obj/item/organ/genital/penis/set_aroused_state(new_state, cause = "manual toggle")
 	var/previous_state = aroused_state
@@ -85,7 +104,6 @@
 		else if ((round(length) < round(prev_length)) && (length > 0.5))
 			to_chat(owner, "<span class='warning'>Твой [pick(GLOB.dick_nouns)] начинает [pick("уменьшаться до", "сдуваться до", "колебаться до", "сокращаться до", "сморщиваться с сожалением до", "сдуваться до")] [uppertext(round(length*get_size(owner)))]-см. Не-ет!</b></span>")
 	icon_state = sanitize_text("penis_[shape]_[size]")
-	diameter = (length * diameter_ratio)//Is it just me or is this ludicous, why not make it exponentially decay?
 
 
 /obj/item/organ/genital/penis/update_appearance()
@@ -96,7 +114,7 @@
 
 	// визуал
 	var/icon_shape = S ? S.icon_state : "human"
-	icon_state = "penis_[icon_shape]_[size]"
+	var/skin_suffix = ""
 
 	// описание формы — ВАЖНО: БЕРЁМ icon_state
 	var/lowershape = lowertext(S?.icon_state || "human")
@@ -147,13 +165,20 @@
 				var/mob/living/carbon/human/H = owner // only human mobs have skin_tone, which we need.
 				color = SKINTONE2HEX(H.skin_tone)
 				if(!H.dna.skin_tone_override)
-					icon_state += "_s"
+					skin_suffix = "_s"
 		else
 			color = "#[owner.dna.features["cock_color"]]"
 		if(genital_flags & GENITAL_CAN_TAUR && S?.taur_icon && (!S.feat_taur || owner.dna.features[S.feat_taur]) && owner.dna.species.mutant_bodyparts["taur"])
 			var/datum/sprite_accessory/taur/T = GLOB.taur_list[owner.dna.features["taur"]]
 			if(T.taur_mode & S.accepted_taurs) //looks out of place on those.
 				lowershape = "крупный таурский, [lowershape]"
+
+	var/chosen_size = size_to_state()
+	icon_state = "penis_[icon_shape]_[size][skin_suffix]"
+	if(istext(chosen_size))
+		var/item_state = "penis_[icon_shape]_[chosen_size][skin_suffix]"
+		if(icon_exists(icon, item_state))
+			icon_state = item_state
 
 	var/adjusted_length = round(length * (owner ? get_size(owner) : 1), 0.25)
 	var/adjusted_diameter = round(diameter * (owner ? get_size(owner) : 1), 0.25)
@@ -166,6 +191,7 @@
 	else
 		color = "#[D.features["cock_color"]]"
 	dynamic_size = !!D.features["cock_dynamic_size"]
+	get_sprite_size_features(D.features)
 	flaccid_length = isnum(D.features["cock_flaccid_length"]) ? D.features["cock_flaccid_length"] : D.features["cock_length"]
 	erect_length = isnum(D.features["cock_erect_length"]) ? D.features["cock_erect_length"] : D.features["cock_length"]
 	flaccid_width = isnum(D.features["cock_flaccid_width"]) ? D.features["cock_flaccid_width"] : D.features["cock_length"] * D.features["cock_diameter_ratio"]

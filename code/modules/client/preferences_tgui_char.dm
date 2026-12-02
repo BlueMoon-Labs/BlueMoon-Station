@@ -530,6 +530,9 @@
 	fields += list(ff("has_cock", "Иметь пенис", FEATURE_BOOL))
 	fields += list(color_ff("cock_color", "Цвет пениса", FEATURE_COLOR_LIMITED))
 	fields += list(ff("cock_dynamic_size", "Динамический размер", FEATURE_BOOL))
+	fields += list(list_ff("cock_sprite_size", "Размер спрайта", GLOB.cock_sprite_sizes))
+	fields += list(list_ff("cock_flaccid_sprite_size", "Размер спрайта в спокойном состоянии", GLOB.cock_sprite_sizes))
+	fields += list(list_ff("cock_erect_sprite_size", "Размер спрайта в возбуждённом состоянии", GLOB.cock_sprite_sizes))
 	fields += list(num_ff("cock_length", "Длина пениса, см", CONFIG_GET(number/penis_min_inches_prefs), CONFIG_GET(number/penis_max_inches_prefs)))
 	var/list/cock_max_field = num_ff("cock_max_length", "Максимальная длина, см", 0, CONFIG_GET(number/penis_max_inches_prefs))
 	cock_max_field["deletable"] = TRUE
@@ -917,12 +920,20 @@
 
 	data["colorOverride"] = !!species.use_skintones && !!feats["genitals_use_skintone"]
 	data["cockShape"] = build_cock_shape_data()
+	if(feats["has_cock"])
+		if(feats["cock_dynamic_size"])
+			data["cockSpriteSizes"] = list(
+				"cock_flaccid_sprite_size" = cock_sprite_size_options("cock_flaccid_sprite_size"),
+				"cock_erect_sprite_size" = cock_sprite_size_options("cock_erect_sprite_size"),
+			)
+		else
+			data["cockSpriteSizes"] = list("cock_sprite_size" = cock_sprite_size_options("cock_sprite_size"))
 
 	var/list/parts = list()
 	parts += list(genital_part_block("penis", "has_cock", "Пенис", list(
-		"cock_color", "cock_shape", "cock_dynamic_size", "cock_length", "cock_max_length", "cock_min_length",
-		"cock_diameter_ratio", "cock_flaccid_length", "cock_flaccid_width",
-		"cock_erect_length", "cock_erect_width", "cock_visibility", "cock_accessible", "cock_stuffing",
+		"cock_color", "cock_shape", "cock_dynamic_size", "cock_sprite_size", "cock_length", "cock_max_length", "cock_min_length",
+		"cock_diameter_ratio", "cock_flaccid_sprite_size", "cock_flaccid_length", "cock_flaccid_width",
+		"cock_erect_sprite_size", "cock_erect_length", "cock_erect_width", "cock_visibility", "cock_accessible", "cock_stuffing",
 	)))
 	parts += list(genital_part_block("testicles", "has_balls", "Яички", list(
 		"balls_color", "balls_shape", "balls_size", "balls_visibility",
@@ -954,6 +965,15 @@
 	data["neckfire"] = !!feats["neckfire"]
 
 	return data
+
+/datum/character_setup/proc/cock_sprite_size_options(key)
+	var/aroused
+	switch(key)
+		if("cock_flaccid_sprite_size")
+			aroused = FALSE
+		if("cock_erect_sprite_size")
+			aroused = TRUE
+	return get_cock_sprite_sizes(prefs.features["cock_shape"], prefs.features, prefs.parent?.can_have_part("taur"), aroused)
 
 /datum/character_setup/proc/genital_part_block(glow_key, active_key, label, list/fields, sub_glow_key)
 	var/list/feats = prefs.features
@@ -989,9 +1009,9 @@
 			return feats["breasts_sprite_variant"] != "Old"
 		if("breasts_fluid")
 			return !!feats["breasts_producing"]
-		if("cock_length", "cock_max_length", "cock_min_length", "cock_diameter_ratio")
+		if("cock_sprite_size", "cock_length", "cock_max_length", "cock_min_length", "cock_diameter_ratio")
 			return !feats["cock_dynamic_size"]
-		if("cock_flaccid_length", "cock_flaccid_width", "cock_erect_length", "cock_erect_width")
+		if("cock_flaccid_sprite_size", "cock_flaccid_length", "cock_flaccid_width", "cock_erect_sprite_size", "cock_erect_length", "cock_erect_width")
 			return !!feats["cock_dynamic_size"]
 	return TRUE
 
@@ -2479,13 +2499,19 @@
 
 	var/scope = field["scope"]
 	var/raw = params["value"]
+	var/list/list_options = field["options"]
+	var/is_cock_sprite_size = list_options == GLOB.cock_sprite_sizes
+	if(is_cock_sprite_size)
+		list_options = cock_sprite_size_options(key)
 	if(!isnull(params["dir"]))
 		var/list/options = list()
 		var/current = read_feature_raw(key, scope)
 		switch(field["type"])
 			if(FEATURE_LIST)
-				for(var/option in field["options"])
+				for(var/option in list_options)
 					options += option
+				if(is_cock_sprite_size)
+					current = sanitize_inlist(current, options, COCK_SPRITE_SIZE_AUTO)
 				if(field["deletable"])
 					options.Insert(1, "")
 					if(!current)
@@ -2529,7 +2555,7 @@
 				prefs.features -= key
 				preview_dirty = TRUE
 				return
-			if(!(raw in field["options"]))
+			if(!(raw in list_options))
 				return
 			write_feature(key, raw, scope)
 			apply_list_cascade(key, raw)
