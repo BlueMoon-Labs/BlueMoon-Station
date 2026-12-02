@@ -111,7 +111,17 @@
 
 	if(!targets_from)
 		targets_from = src
-	wanted_objects = typecacheof(wanted_objects)
+	// typecacheof обходит всё дерево типов - кэшируем по типу моба, иначе
+	// каждая волна зомби платила полный проход на каждого моба. Copy() обязателен:
+	// некоторые сабтипы (bees) мутируют wanted_objects через -= / |=, а общий
+	// кэшированный ассоциативный массив протёк бы между экземплярами.
+	var/static/list/wanted_objects_cache = list()
+	var/list/cached_wanted_objects = wanted_objects_cache[type]
+	if(!cached_wanted_objects) {
+		cached_wanted_objects = typecacheof(wanted_objects)
+		wanted_objects_cache[type] = cached_wanted_objects
+	}
+	wanted_objects = cached_wanted_objects.Copy()
 
 	var/chosen_profile = select_ai_profile()
 	//Явно выключенные типы (AI_OFF на типе) - игровые оболочки и постоянные
@@ -736,7 +746,7 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 ///classify it. When one pixel step enters a diagonal turf, movable.Move() visits
 ///the vertical cardinal turf first and the horizontal turf second; inspecting both
 ///fixes the corner-wall and diagonal-friendly gaps left by getline()/can_see().
-/mob/living/simple_animal/hostile/proc/ranged_fire_lane_state(atom/A, atom/origin, check_obstacles, protect_allies)
+/mob/living/simple_animal/hostile/proc/ranged_fire_lane_state(atom/A, atom/origin, check_obstacles, protect_allies, check_end_turf = FALSE)
 	var/turf/start_turf = get_turf(origin)
 	var/turf/target_turf = get_turf(A)
 	if(!start_turf || !target_turf || start_turf.z != target_turf.z)
@@ -805,6 +815,13 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 		if(turf_state == AI_FIRE_LANE_BLOCKED)
 			return AI_FIRE_LANE_BLOCKED
 		if(turf_state == AI_FIRE_LANE_COVER)
+			. = AI_FIRE_LANE_COVER
+	//точка упреждения - пустая клетка: снаряд приходит и в неё, а не в цель
+	if(check_end_turf)
+		var/end_state = ranged_fire_turf_state(target_turf, A, start_turf, traversal_flags, no_hit_flags, projectile_path, check_obstacles, protect_allies)
+		if(end_state == AI_FIRE_LANE_BLOCKED)
+			return AI_FIRE_LANE_BLOCKED
+		if(end_state == AI_FIRE_LANE_COVER)
 			. = AI_FIRE_LANE_COVER
 
 ///Classify one lane turf: BLOCKED (static geometry, a protected ally, or a seated
@@ -927,22 +944,24 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	var/turf/startloc = get_turf(targets_from)
 	if(!client)
 		params = null
+	//Упреждение по бегущей цели; трасса к точке уже проверена, иначе это сама цель
+	var/atom/aim_atom = ai_choose_aim(targeted_atom, projectile_type)
 	if(casingtype)
 		var/obj/item/ammo_casing/casing = new casingtype(startloc)
 		playsound(src, projectilesound, 100, 1)
-		casing.fire_casing(targeted_atom, src, params, null, null, ran_zone(), 0, src)
+		ai_fire_casing(casing, targeted_atom, aim_atom, params)
 	else if(projectile_type)
 		var/obj/item/projectile/P = new projectile_type(startloc)
 		playsound(src, projectilesound, 100, 1)
 		P.starting = startloc
 		P.firer = src
 		P.fired_from = src
-		P.yo = targeted_atom.y - startloc.y
-		P.xo = targeted_atom.x - startloc.x
+		P.yo = aim_atom.y - startloc.y
+		P.xo = aim_atom.x - startloc.x
 		if(get_effective_ai_status() != AI_ON)//Don't want mindless mobs to have their movement screwed up firing in space
 			newtonian_move(get_dir(targeted_atom, targets_from))
+		P.preparePixelProjectile(aim_atom, src, params)
 		P.original = targeted_atom
-		P.preparePixelProjectile(targeted_atom, src, params)
 		P.fire()
 		return P
 

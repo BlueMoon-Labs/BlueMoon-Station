@@ -10,7 +10,11 @@ import { Window } from '../layouts';
 
 const PATTERN_NUMBER = / \(([0-9]+)\)$/;
 
-const searchFor = searchText => createSearch(searchText, thing => thing.name);
+const searchFor = searchText =>
+  createSearch(searchText, thing =>
+    [thing.name, thing.mind_job, thing.assignment]
+      .filter(Boolean)
+      .join(' '));
 
 const compareString = (a, b) => a < b ? -1 : a > b;
 

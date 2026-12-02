@@ -125,8 +125,8 @@
 	dir = 8
 	},
 /obj/item/shard/titanium,
-/obj/item/melee,
-/obj/item/melee{
+/obj/item/melee/rune_knife,
+/obj/item/melee/rune_knife{
 	pixel_y = 4;
 	pixel_x = -4
 	},
@@ -545,7 +545,6 @@
 /turf/open/floor/plating,
 /area/virtual_domain)
 "vt" = (
-/obj/machinery/sleeper,
 /obj/effect/turf_decal/tile/blue/fourcorners,
 /obj/effect/turf_decal/siding/blue{
 	dir = 4
@@ -700,7 +699,7 @@
 "AO" = (
 /obj/structure/table,
 /obj/machinery/recharger,
-/obj/item/melee/baton,
+/obj/item/melee/baton/security/loaded,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "AV" = (
@@ -755,9 +754,9 @@
 "DC" = (
 /obj/structure/rack,
 /obj/effect/turf_decal/tile/dark_red/half/contrasted,
-/obj/item/ammo_box,
-/obj/item/ammo_box,
-/obj/item/gun/ballistic/revolver,
+/obj/item/ammo_box/speedloader/c38,
+/obj/item/ammo_box/speedloader/c38,
+/obj/item/gun/ballistic/revolver/c38,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "El" = (
@@ -970,7 +969,7 @@
 	dir = 8
 	},
 /obj/structure/closet/secure_closet/contraband/armory,
-/obj/item/gun/ballistic/shotgun/boltaction,
+/obj/item/gun/ballistic/rifle/boltaction/surplus,
 /obj/item/ammo_box/a762,
 /turf/open/floor/plasteel,
 /area/virtual_domain)

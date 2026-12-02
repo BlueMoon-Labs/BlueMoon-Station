@@ -133,6 +133,9 @@
 		if(64)
 			base_icon = 'icons/effects/bitrunning_64.dmi'
 
+	if(isnull(base_icon))
+		return
+
 	var/mutable_appearance/redshift = mutable_appearance(base_icon, "redshift")
 	redshift.blend_mode = BLEND_MULTIPLY
 

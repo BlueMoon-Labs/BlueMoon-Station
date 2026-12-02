@@ -29,7 +29,7 @@ Bonus
 	symptom_delay_max = 1
 	var/regenerate_blood = FALSE
 	threshold_desc = list(
-		"Сопротивление 8" = "Дополнительно восстанавливает потерянную кровь."
+		"Стойкость 8" = "Дополнительно восстанавливает потерянную кровь."
 	)
 
 /datum/symptom/oxygen/Start(datum/disease/advance/A)

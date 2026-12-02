@@ -9,11 +9,11 @@
 	var/skin_overlay_layer = -(GENITALS_FRONT_LAYER - 0.01)
 
 /obj/item/genital_equipment/chastity_cage/metal/item_inserted(datum/source, obj/item/organ/genital/G, mob/user)
-	. = ..() // Call the parent proc
-	var/mob/living/carbon/human/H = G.owner
+	. = ..()
+	if(!. || !cage_overlay)
+		return
 
-	var/cock_taur = H?.dna?.features["cock_taur"]
-	skin_overlay = mutable_appearance(mob_overlay_icon, "worn_[icon_state]_[cage_sprite][cock_taur ? "_taur" : ""]_skin", skin_overlay_layer)
+	skin_overlay = mutable_appearance(cage_overlay.icon, "[cage_overlay.icon_state]_skin", skin_overlay_layer)
 	skin_overlay.color = G.color
 
 	skin_overlay = apply_overlay(G, skin_overlay)

@@ -879,6 +879,9 @@ export class ChatRenderer {
       }
       if (!node.dataset.fxTagged) {
         node.dataset.fxTagged = '1';
+        if (message.allowAnnouncementMedia) {
+          node.classList.add('ChatMessage--announcement-media');
+        }
         node.classList.add('ChatMessage--type-'
           + String(message.type).replace(/[^a-z0-9_-]/gi, '-'));
         for (const cls of getBlockFxClasses(node, this.rootNode)) {

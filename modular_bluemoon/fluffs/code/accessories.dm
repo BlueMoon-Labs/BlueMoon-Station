@@ -544,3 +544,16 @@
 	item_state = "sawwr_coat"
 
 ////////////////////////
+
+/obj/item/clothing/ears/earring/silver_cuffs
+	name = "Silver Cuffs"
+	desc = "Серебряные серёжки, сделанные из мягкого дорогого металла, который красиво поблёскивает на свету. Они часто предназначены для подарка в знак признания в любви и предложения лапы и сердца."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	icon_state = "silver_cuffs"
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/ears.dmi'
+	alternate_worn_layer = ABOVE_BODY_FRONT_LAYER
+
+/obj/item/clothing/ears/earring/silver_cuffs/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	// Ушные слоты по умолчанию используют общий атлас вместо иконки предмета.
+	use_mob_overlay_icon = TRUE
+	return ..()

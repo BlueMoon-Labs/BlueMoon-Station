@@ -839,7 +839,7 @@
 
 /datum/character_setup/proc/mutant_part_needs_species_filter(part)
 	switch(part)
-		if("ipc_antenna", "tail_human", "mam_tail", "snout", "mam_snouts", "taur", "ears", "mam_ears")
+		if("ipc_antenna", "mam_tail", "snout", "mam_snouts", "taur", "ears", "mam_ears")
 			return TRUE
 	return FALSE
 
@@ -2256,7 +2256,7 @@
 
 		var/emissive_key = part
 		switch(part)
-			if("mam_tail", "tail_lizard", "tail_human")
+			if("mam_tail", "tail_lizard")
 				emissive_key = "tail"
 			if("mam_ears")
 				emissive_key = "ears"
@@ -2402,25 +2402,17 @@
 	switch(part)
 		if("tail_lizard")
 			features["taur"] = "None"
-			features["tail_human"] = "None"
-			features["mam_tail"] = "None"
-		if("tail_human")
-			features["taur"] = "None"
-			features["tail_lizard"] = "None"
 			features["mam_tail"] = "None"
 		if("mam_tail")
 			features["taur"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 		if("xenotail")
 			features["mam_tail"] = "None"
 			features["taur"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 		if("taur")
 			features["mam_tail"] = "None"
 			features["xenotail"] = "None"
-			features["tail_human"] = "None"
 			features["tail_lizard"] = "None"
 			features["arachnid_spinneret"] = "None"
 		if("snout")
@@ -3526,7 +3518,7 @@
 	return {"Форматирование описания персонажа:
 
 *текст* или _текст_ — курсив
-!текст! — жирный
+!текст! или **текст** — жирный
 ^текст^ — крупный шрифт
 |текст| — по центру
 ((текст)) — мелкий шрифт
@@ -3534,7 +3526,7 @@
 - Списки: строка начинается с * (поддерживаются вложенные)
 --- — горизонтальная линия
 -=RRGGBB текст =- — цвет (hex, например -=ff0000 красный=- , -=00ff00 зелёный=-)
-Экранирование: \\* \\! \\_ \\^ \\| \\( \\)
+Экранирование: \\* \\! \\_ \\^ \\| \\(( \\))
 "}
 
 /datum/character_setup/proc/format_help()
@@ -3558,9 +3550,9 @@
 		if("ooc_notes")
 			prefs.features["ooc_notes"] = clip_text(text, MAX_FLAVOR_LEN)
 		if("security_records")
-			prefs.security_records = clip_text(text, MAX_FLAVOR_LEN)
+			prefs.security_records = encode_character_record(text)
 		if("medical_records")
-			prefs.medical_records = clip_text(text, MAX_FLAVOR_LEN)
+			prefs.medical_records = encode_character_record(text)
 		if("deathgasp")
 			if(isnull(text))
 				return
@@ -3588,16 +3580,17 @@
 		if("ooc_notes")
 			config = list("OOC-заметки", prefs.features["ooc_notes"], MAX_FLAVOR_LEN)
 		if("security_records")
-			config = list("Охранные записи", prefs.security_records, MAX_FLAVOR_LEN)
+			config = list("Охранные записи", html_decode(prefs.security_records), MAX_FLAVOR_LEN)
 		if("medical_records")
-			config = list("Медицинские записи", prefs.medical_records, MAX_FLAVOR_LEN)
+			config = list("Медицинские записи", html_decode(prefs.medical_records), MAX_FLAVOR_LEN)
 		if("deathgasp")
 			config = list("Эмоут смерти", prefs.features["custom_deathgasp"], MAX_DEATHGASP_LEN)
 		else
 			return
 	var/opened_slot = prefs.default_slot
 	var/mob/user = prefs.parent?.mob
-	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], TRUE, FALSE, 0, FALSE, format_help_text())
+	var/hint = (field == "taste" || field == "smell" || field == "deathgasp") ? null : format_help_text()
+	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], multiline = TRUE, hint = hint)
 	if(isnull(new_text))
 		return TRUE
 	if(prefs.default_slot != opened_slot)
@@ -3615,8 +3608,8 @@
 	data["speciesLore"] = prefs.features["custom_species_lore"]
 	data["oocNotes"] = prefs.features["ooc_notes"]
 	data["deathgasp"] = prefs.features["custom_deathgasp"]
-	data["securityRecords"] = prefs.security_records
-	data["medicalRecords"] = prefs.medical_records
+	data["securityRecords"] = html_decode(prefs.security_records)
+	data["medicalRecords"] = html_decode(prefs.medical_records)
 
 	data["headshots"] = build_headshot_slots(prefs.features["headshot_links"], MAX_HEADSHOTS)
 	data["nakedHeadshots"] = build_headshot_slots(prefs.features["headshot_naked_links"], MAX_HEADSHOTS_NAKED)
