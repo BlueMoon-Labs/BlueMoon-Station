@@ -97,6 +97,11 @@
 	TEST_ASSERT(!antag_opt_in_prefs_force_minimum(prefs), "Устаревшие галочки не должны поднимать порог согласия")
 	var/list/midround_roles = GLOB.antag_preference_groups["В ходе раунда"]
 	TEST_ASSERT((ROLE_BROTHER in midround_roles), "У Кровных братьев есть мидраунд-рулсет")
+	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
+	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
+	for(var/role in roles)
+		var/list/card = roles[role]
+		TEST_ASSERT(card["sprite"] in portrait_states, "У карточки [role] должен быть портрет")
 	for(var/list/group as anything in data["antag_groups"])
 		for(var/role in group["roles"])
 			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")

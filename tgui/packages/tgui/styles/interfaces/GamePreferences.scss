@@ -80,26 +80,42 @@
   }
 }
 
-.GamePreferences__antag-grid {
+.GamePreferences__antag-group > .Section__title {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+
+  > .Section__buttons {
+    position: static;
+    margin-top: 0;
+  }
+}
+
+.GamePreferences__antag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 108px);
   gap: 1rem 0.65rem;
 }
 
 .GamePreferences__antag-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-rows: 2.4em auto 1fr;
+  align-items: start;
+  justify-items: center;
   gap: 0.3rem;
-  width: 108px;
+  line-height: 1.2;
   text-align: center;
 }
 
 .GamePreferences__antag-name {
-  display: flex;
-  align-items: end;
-  flex: 1;
+  align-self: end;
   font-weight: bold;
+}
+
+.GamePreferences__antag-portrait-wrap {
+  display: block;
 }
 
 .GamePreferences__antag-portrait {
@@ -124,13 +140,17 @@
   .antagprefs96x96 {
     flex: none;
     image-rendering: pixelated;
-    transition: opacity 0.15s, transform 0.15s;
+    transition: opacity 0.15s;
   }
 
   &:not(:disabled):hover .antagprefs96x96,
   &:focus-visible .antagprefs96x96 {
     opacity: 1;
-    transform: scale(1.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
   }
 
   &--on {
@@ -138,7 +158,7 @@
   }
 
   &--off .antagprefs96x96 {
-    opacity: 0.55;
+    opacity: 0.8;
   }
 
   &--banned {
