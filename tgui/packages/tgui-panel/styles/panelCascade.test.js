@@ -1,4 +1,4 @@
-import { SPEECH_STATE_CLASSES } from '../chat/messageFx';
+import { SPEECH_STATE_CLASSES, SPEECH_STATE_EFFECTS } from '../chat/messageFx';
 import { buildTypeOverrideCss } from '../chat/typeOverrides';
 import { CHAT_STYLES, GAME_EFFECTS, TYPE_ANIM_KEYFRAMES } from '../settings/constants';
 import { compilePanelCss, contrast, over, parseColor, parseRules, resolveVars, winningDeclaration } from './cssCascade';
@@ -336,6 +336,33 @@ describe.each(['dark', 'light'])('%s theme: real state over manner', theme => {
           .toEqual([manner, prop, winningDeclaration(rules, only, prop)?.selector]);
       }
     }
+  });
+  test.each(SPEECH_STATE_CLASSES)('switched off %s lets every manner through', state => {
+    const rules = rulesWith({});
+    for (const manner of MANNER_CLASSES) {
+      const { message } = mount(theme,
+        'Chat--fxOff-' + SPEECH_STATE_EFFECTS[state], '');
+      message.innerHTML = '<span class="' + state + ' ' + manner + '">a</span>'
+        + '<span class="' + manner + '">b</span>';
+      const [both, only] = message.children;
+      for (const prop of SPAN_PROPS) {
+        expect([manner, prop, winningDeclaration(rules, both, prop)?.selector])
+          .toEqual([manner, prop, winningDeclaration(rules, only, prop)?.selector]);
+      }
+    }
+  });
+  test('a live state still cancels the manner when another is off', () => {
+    const rules = rulesWith({});
+    const twoStates = (rootClasses, spanClasses) => {
+      const { message } = mount(theme, rootClasses, '');
+      message.innerHTML = '<span class="' + spanClasses + '">a</span>';
+      return winningDeclaration(rules, message.firstChild, 'color')?.selector
+        || '';
+    };
+    expect(twoStates('Chat--fxOff-tremble', 'tremble shiver angry_speech'))
+      .not.toMatch(/\.angry_speech$/);
+    expect(twoStates('Chat--fxOff-tremble Chat--fxOff-shiver',
+      'tremble shiver angry_speech')).toMatch(/\.angry_speech$/);
   });
   test.each(MANNER_CLASSES)('%s alone keeps its look', manner => {
     const rules = rulesWith({});

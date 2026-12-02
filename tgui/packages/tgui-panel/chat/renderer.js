@@ -881,7 +881,7 @@ export class ChatRenderer {
         node.dataset.fxTagged = '1';
         node.classList.add('ChatMessage--type-'
           + String(message.type).replace(/[^a-z0-9_-]/gi, '-'));
-        for (const cls of getBlockFxClasses(node)) {
+        for (const cls of getBlockFxClasses(node, this.rootNode)) {
           node.classList.add(cls);
         }
       }

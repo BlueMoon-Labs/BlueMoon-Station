@@ -1,13 +1,31 @@
+@use 'sass:list';
+@use 'sass:string';
+
 // Игровые эффекты текста (спаны из DM). Эффект действует, пока на корне
 // нет Chat--gameFxOff и его Chat--fxOff-<id>: выключенный спан - обычный текст.
 // На спанах только тень, цвет, прозрачность и маска; transform - только блоку.
 
 $ghost: color-mix(in srgb, currentColor 45%, transparent);
 
-// Манера отыгрыша уступает настоящему состоянию на том же спане.
-// Тот же список - SPEECH_STATE_CLASSES в chat/messageFx.js.
-$fx-real-states: '.tremble, .drunk_speech, .gasp_speech, .shiver, .muffled_speech, .pant_speech, .pained_speech, .sleepy_speech';
-$manner: ':not(#{$fx-real-states})';
+// Манера отыгрыша уступает настоящему состоянию на том же спане, пока
+// эффект этого состояния не выключен. Спан -> id выключателя; тот же
+// список - SPEECH_STATE_EFFECTS в chat/messageFx.js.
+$fx-real-states: (
+  'tremble': 'tremble',
+  'drunk_speech': 'drunk',
+  'gasp_speech': 'gasp',
+  'shiver': 'shiver',
+  'muffled_speech': 'muffled',
+  'pant_speech': 'pant',
+  'pained_speech': 'pained',
+  'sleepy_speech': 'sleepy',
+);
+$fx-live-states: ();
+@each $span, $id in $fx-real-states {
+  $fx-live-states: list.append($fx-live-states,
+    string.unquote('.Chat:not(.Chat--fxOff-#{$id}) .#{$span}'), $separator: comma);
+}
+$manner: ':not(#{$fx-live-states})';
 
 // Дрожь: глиф рисует тень, сдвигаемая на долю пикселя.
 .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-tremble) .tremble {
