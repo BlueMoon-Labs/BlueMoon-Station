@@ -41,6 +41,9 @@
 	// вызывался на каждого моба и каждый раз копировал active_zombies.
 	// Новые спецы волны дописываем в список, чтобы кап не расходился.
 	var/list/wave_alive_specials = null
+	// Один ролл на танка за волну: list[1] = TRUE пока танк ещё не выбран.
+	// Иначе prob() на каждого моба давал танка почти на каждой волне.
+	var/list/wave_tank_roll = null
 
 	// Generator horde state is rescanned at most every 5 seconds instead of
 	// iterating all generators in world on every 1s process() tick.
@@ -361,6 +364,12 @@
 	wave_batch_size = rand(5, 8)
 	wave_special_types = list()
 	wave_alive_specials = get_alive_special_infected()
+	// Один ролл на танка за всю волну: максимум 20% на сложности 8
+	// (5% на 5, 10% на 6, 15% на 7). Раньше prob() крутился на каждого
+	// моба и давал танка почти на каждой волне после 6 сложности.
+	wave_tank_roll = list(FALSE)
+	if(difficulty_level >= 5)
+		wave_tank_roll[1] = prob(min(20, (difficulty_level - 4) * 5))
 	spawn_wave_step()
 	return TRUE
 
@@ -381,7 +390,7 @@
 		return null
 	return pick(allowed)
 
-/datum/ai_director/zombie_mission/proc/pick_wave_mob_type(list/already_specials = list(), list/alive_specials = null)
+/datum/ai_director/zombie_mission/proc/pick_wave_mob_type(list/already_specials = list(), list/alive_specials = null, list/tank_roll = null)
 	var/mob_type
 	// Specials spawn inside waves again, but at most one of each type per wave
 	// and only while the global special-infected cap has room.
@@ -392,11 +401,12 @@
 	var/can_spawn_specials = alive_specials.len < max_special_infected
 	var/spawn_roll = rand(1, 100)
 	if(difficulty_level >= 5)
-		// Tanks scale with difficulty, capped at 30% on difficulty 8.
-		var/tank_chance = min(30, (difficulty_level - 4) * 8)
-		// Не спавним танка, пока живой танк уже есть - максимум один на миссию.
-		if(can_spawn_specials && !has_special_type(alive_specials, /mob/living/simple_animal/hostile/infected/tank) && prob(tank_chance))
+		// Танк роллится один раз на волну/пульс через tank_roll[1] (максимум 20%
+		// на сложности 8), а не на каждого моба - иначе он спавнился почти всегда.
+		if(tank_roll && tank_roll.len && tank_roll[1] && can_spawn_specials && !has_special_type(alive_specials, /mob/living/simple_animal/hostile/infected/tank))
 			mob_type = pick_wave_special_type(list(/mob/living/simple_animal/hostile/infected/tank), already_specials)
+			if(mob_type)
+				tank_roll[1] = FALSE
 			if(!mob_type)
 				mob_type = /mob/living/simple_animal/hostile/infected/modular
 		else if(spawn_roll <= 55)
@@ -458,6 +468,7 @@
 		wave_batch_size = 0
 		wave_special_types = null
 		wave_alive_specials = null
+		wave_tank_roll = null
 		return
 
 	var/wave_intended = wave_zombies_remaining + wave_spawned_zombies.len
@@ -478,7 +489,7 @@
 			wave_failed_spawns++
 			continue
 
-		var/mob_type = pick_wave_mob_type(wave_special_types, wave_alive_specials)
+		var/mob_type = pick_wave_mob_type(wave_special_types, wave_alive_specials, wave_tank_roll)
 		if(!mob_type)
 			wave_failed_spawns++
 			continue
@@ -518,6 +529,7 @@
 	wave_batch_size = 0
 	wave_special_types = null
 	wave_alive_specials = null
+	wave_tank_roll = null
 
 	if(wave_size > 0 && difficulty_level > 0)
 		start_horde_music()
@@ -810,11 +822,15 @@
 	// Один список спец-типов на весь пульс: иначе каждый вызов pick_wave_mob_type
 	// получал пустой already_specials и пульс мог заспавнить несколько танков.
 	var/list/pulse_special_types = list()
+	// Один ролл на танка за пульс - те же шансы, что у волны.
+	var/list/pulse_tank_roll = list(FALSE)
+	if(difficulty_level >= 5)
+		pulse_tank_roll[1] = prob(min(20, (difficulty_level - 4) * 5))
 	var/spawned = 0
 	for(var/i = 1; i <= pulse_size && spawn_turfs.len; i++)
 		var/turf/spawn_turf = pick(spawn_turfs)
 		spawn_turfs -= spawn_turf
-		var/mob_type = pick_wave_mob_type(pulse_special_types, alive_specials)
+		var/mob_type = pick_wave_mob_type(pulse_special_types, alive_specials, pulse_tank_roll)
 		if(!mob_type)
 			continue
 		var/mob/living/simple_animal/hostile/infected/Z = new mob_type(spawn_turf)
