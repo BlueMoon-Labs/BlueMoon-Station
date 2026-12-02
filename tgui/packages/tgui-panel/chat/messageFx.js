@@ -3,6 +3,7 @@
  * .ChatMessage, на инлайн-спане он ломает перенос строк.
  */
 export const BLOCK_FX = [
+  { selector: '.cheerful_speech', fx: 'hop' },
   { selector: '.yell', fx: 'shake' },
   { selector: '.hear_dizzy', fx: 'sway' },
 ];

@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'common/redux';
+import { Fragment } from 'react';
 import { Box, Button, Divider, Section, Stack } from 'tgui/components';
 
 import { getBlockFxClasses, SETTLE_KEEP } from '../chat/messageFx';
@@ -27,6 +28,11 @@ const getSampleFx = id => {
   return sampleFx[id];
 };
 
+const EFFECT_GROUPS = [
+  { title: 'Состояния', effects: GAME_EFFECTS.filter(effect => !effect.manner) },
+  { title: 'Манеры отыгрыша', effects: GAME_EFFECTS.filter(effect => effect.manner) },
+];
+
 const toggledEffects = (effects, id, on) => {
   const next = { ...effects };
   if (on) {
@@ -51,11 +57,37 @@ export const SettingsEffects = props => {
     gameEffects,
     gameEffectsEnabled,
   });
+  const effectRow = effect => {
+    const on = gameEffects?.[effect.id] !== false;
+    return (
+      <Stack key={effect.id} align="center" mb={0.5}>
+        <Stack.Item basis="13em" shrink={0}>
+          <Button.Checkbox
+            checked={on}
+            disabled={!allOn}
+            tooltip={effect.tooltip}
+            onClick={() => dispatch(updateSettings({
+              gameEffects: toggledEffects(gameEffects, effect.id, !on),
+            }))}>
+            {effect.name}
+          </Button.Checkbox>
+        </Stack.Item>
+        <Stack.Item grow basis={0} style={{ minWidth: 0 }}>
+          <div
+            className={'ChatMessage' + getSampleFx(effect.id)}
+            // eslint-disable-next-line react/no-danger -- образцы: константы GAME_EFFECTS, не ввод игрока
+            dangerouslySetInnerHTML={{ __html: effect.sample }}
+          />
+        </Stack.Item>
+      </Stack>
+    );
+  };
   return (
     <Section>
       <Box color="label" mb={1}>
         Текст в чате отражает состояние персонажей: дрожь, опьянение,
-        помехи рации и т.п. Каждый эффект можно выключить - тогда он
+        помехи рации и т.п., а также манеру речи, которую игрок выбрал
+        для отыгрыша. Каждый эффект можно выключить - тогда он
         показывается обычным текстом.
       </Box>
       <Box>
@@ -81,31 +113,14 @@ export const SettingsEffects = props => {
       <div
         className={rootClass + ' SettingsEffects__samples'}
         style={{ overflow: 'hidden' }}>
-        {GAME_EFFECTS.map(effect => {
-          const on = gameEffects?.[effect.id] !== false;
-          return (
-            <Stack key={effect.id} align="center" mb={0.5}>
-              <Stack.Item basis="13em" shrink={0}>
-                <Button.Checkbox
-                  checked={on}
-                  disabled={!allOn}
-                  tooltip={effect.tooltip}
-                  onClick={() => dispatch(updateSettings({
-                    gameEffects: toggledEffects(gameEffects, effect.id, !on),
-                  }))}>
-                  {effect.name}
-                </Button.Checkbox>
-              </Stack.Item>
-              <Stack.Item grow basis={0} style={{ minWidth: 0 }}>
-                <div
-                  className={'ChatMessage' + getSampleFx(effect.id)}
-                  // eslint-disable-next-line react/no-danger -- образцы: константы GAME_EFFECTS, не ввод игрока
-                  dangerouslySetInnerHTML={{ __html: effect.sample }}
-                />
-              </Stack.Item>
-            </Stack>
-          );
-        })}
+        {EFFECT_GROUPS.map(group => (
+          <Fragment key={group.title}>
+            <Box bold color="label" my={0.5}>
+              {group.title}
+            </Box>
+            {group.effects.map(effectRow)}
+          </Fragment>
+        ))}
       </div>
       <Divider />
       <ChatPreview />

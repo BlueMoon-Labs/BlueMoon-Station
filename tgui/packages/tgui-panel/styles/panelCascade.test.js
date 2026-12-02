@@ -1,5 +1,5 @@
 import { buildTypeOverrideCss } from '../chat/typeOverrides';
-import { CHAT_STYLES, TYPE_ANIM_KEYFRAMES } from '../settings/constants';
+import { CHAT_STYLES, GAME_EFFECTS, TYPE_ANIM_KEYFRAMES } from '../settings/constants';
 import { compilePanelCss, contrast, over, parseColor, parseRules, resolveVars, winningDeclaration } from './cssCascade';
 
 // Собранный бандл и стиль вкладки "Каналы" после него, как в панели.
@@ -241,7 +241,7 @@ describe('block effects keep the entrance', () => {
     return resolved(rules, message, 'animation');
   };
   test.each(Object.keys(TYPE_ANIM_KEYFRAMES))('chat-wide %s', anim => {
-    for (const fx of ['shake', 'sway']) {
+    for (const fx of ['hop', 'shake', 'sway']) {
       const value = animation('', 'ChatMessage--anim-' + anim
         + ' ChatMessage--fx-' + fx);
       expect([anim, fx, value]).toEqual([anim, fx,
@@ -263,6 +263,49 @@ describe('block effects keep the entrance', () => {
       'ChatMessage--anim-fadein ChatMessage--fx-shake');
     expect(value).toMatch(/^chatFadeIn /);
     expect(value).not.toContain('fx-shake');
+    const hop = animation('Chat--fxOff-cheerful',
+      'ChatMessage--anim-fadein ChatMessage--fx-hop');
+    expect(hop).toMatch(/^chatFadeIn /);
+    expect(hop).not.toContain('fx-hop');
+  });
+});
+
+// Цветные эффекты речи читаются на подложке панели в обеих темах.
+const COLORED_SPEECH = ['shiver', 'pained_speech', 'sultry_speech',
+  'angry_speech', 'sad_speech', 'cold_speech', 'cheerful_speech',
+  'eerie_speech', 'monotone_speech'];
+
+const mixColor = (value, current) => {
+  const mix = value.match(/^color-mix\(in srgb, currentColor (\d+)%, (#[0-9a-f]+)\)$/i);
+  expect([value, mix]).toEqual([value, expect.anything()]);
+  const share = parseInt(mix[1], 10) / 100;
+  const tint = parseColor(mix[2]);
+  return [0, 1, 2].map(k => current[k] * share + tint[k] * (1 - share))
+    .concat(current[3] * share + tint[3] * (1 - share));
+};
+
+describe.each(['dark', 'light'])('%s theme speech colors', theme => {
+  test.each(COLORED_SPEECH)('%s is readable', cls => {
+    const rules = rulesWith({});
+    const { root, message } = mount(theme, '', '');
+    message.innerHTML = '<span class="' + cls + '">text</span>';
+    const span = message.firstChild;
+    const panel = parseColor(PANEL_BG[theme]);
+    const base = over(parseColor(resolved(rules, root, 'color')), panel);
+    const own = resolved(rules, span, 'color');
+    const opacity = parseFloat(resolved(rules, span, 'opacity') ?? '1');
+    const text = mixColor(own, base);
+    text[3] *= opacity;
+    const ratio = contrast(over(text, panel), panel);
+    expect([cls, own, ratio >= 4.5]).toEqual([cls, own, true]);
+  });
+  test.each(COLORED_SPEECH)('%s switches off with its toggle', cls => {
+    const rules = rulesWith({});
+    const id = GAME_EFFECTS.find(effect => effect.sample
+      .includes('class="' + cls + '"')).id;
+    const { message } = mount(theme, 'Chat--fxOff-' + id, '');
+    message.innerHTML = '<span class="' + cls + '">text</span>';
+    expect(winningDeclaration(rules, message.firstChild, 'color')).toBeFalsy();
   });
 });
 

@@ -92,17 +92,32 @@ export const MESSAGE_STYLE_ANIMATIONS = [
 ];
 
 // Игровые эффекты текста. Каждый выключается отдельно.
+// manner - манера речи, которую игрок выбирает сам для отыгрыша.
+// Состояния тоже можно выбрать манерой (опьянение, дрожь...).
+const MANNER_NOTE = ' Так же звучит манера речи, выбранная в окне «Манера речи».';
+
 export const GAME_EFFECTS = [
-  { id: 'tremble', name: 'Дрожь', tooltip: 'Заикание и сильный тремор говорящего', sample: '<span class="tremble">Я н-не боюсь</span>' },
+  { id: 'tremble', name: 'Дрожь', tooltip: 'Заикание и сильный тремор говорящего.' + MANNER_NOTE, sample: '<span class="tremble">Я н-не боюсь</span>' },
   { id: 'yell', name: 'Встряска при крике', tooltip: 'Строка с криком один раз вздрагивает', sample: '<span class="yell">Стоять!</span>' },
-  { id: 'drunk', name: 'Опьянение', tooltip: 'Речь пьяного плывёт', sample: '<span class="drunk_speech">Ещё по одной</span>' },
-  { id: 'gasp', name: 'Удушье', tooltip: 'Речь задыхающегося бледнеет к концу', sample: '<span class="gasp_speech">Воздуха...</span>' },
-  { id: 'shiver', name: 'Озноб', tooltip: 'Речь замёрзшего дрожит от холода', sample: '<span class="shiver">Х-холодно</span>' },
-  { id: 'muffled', name: 'Приглушённость', tooltip: 'Речь сквозь кляп и при повреждённых ушах', sample: '<span class="muffled_speech">Ммф, помогите</span>' },
+  { id: 'drunk', name: 'Опьянение', tooltip: 'Речь пьяного плывёт.' + MANNER_NOTE, sample: '<span class="drunk_speech">Ещё по одной</span>' },
+  { id: 'gasp', name: 'Удушье', tooltip: 'Речь задыхающегося бледнеет к концу.' + MANNER_NOTE, sample: '<span class="gasp_speech">Воздуха...</span>' },
+  { id: 'pant', name: 'Одышка', tooltip: 'Запыхавшийся говорит рывками, между вдохами.', sample: '<span class="pant_speech">Сейчас... отдышусь</span>' },
+  { id: 'pained', name: 'Сквозь боль', tooltip: 'Речь раненого вспыхивает красным от боли.', sample: '<span class="pained_speech">Мне... больно</span>' },
+  { id: 'sleepy', name: 'Сонливость', tooltip: 'Речь засыпающего тускнеет и плывёт.', sample: '<span class="sleepy_speech">Ещё пять минуточек</span>' },
+  { id: 'shiver', name: 'Озноб', tooltip: 'Речь замёрзшего дрожит от холода.' + MANNER_NOTE, sample: '<span class="shiver">Х-холодно</span>' },
+  { id: 'muffled', name: 'Приглушённость', tooltip: 'Речь сквозь кляп и при повреждённых ушах.' + MANNER_NOTE, sample: '<span class="muffled_speech">Ммф, помогите</span>' },
   { id: 'radio_static', name: 'Помехи рации', tooltip: 'Сообщения по рации при плохом сигнале', sample: '<span class="radio_static">[Общий] ...приём...</span>' },
   { id: 'hallucination', name: 'Галлюцинации', tooltip: 'Иногда чужая речь искажается, пока вы галлюцинируете', sample: '<span class="hear_hallucination">Они за тобой</span>' },
   { id: 'druggy', name: 'Вещества', tooltip: 'Под веществами цвет речи плывёт', sample: '<span class="hear_druggy">Как красиво</span>' },
   { id: 'dizzy', name: 'Головокружение', tooltip: 'При головокружении строки покачиваются', sample: '<span class="hear_dizzy">Всё кружится</span>' },
+  { id: 'sultry', manner: true, name: 'Томно', tooltip: 'Мягкое розовое свечение. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="sultry_speech">Останься ещё ненадолго</span>' },
+  { id: 'angry', manner: true, name: 'Злобно', tooltip: 'Раскалённый текст с красной кромкой. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="angry_speech">Убирайся отсюда</span>' },
+  { id: 'sad', manner: true, name: 'Грустно', tooltip: 'Приглушённый серо-синий текст. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="sad_speech">Всё равно никто не придёт</span>' },
+  { id: 'cold', manner: true, name: 'Холодно', tooltip: 'Ровный ледяной текст, надменно. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="cold_speech">Вы свободны</span>' },
+  { id: 'cheerful', manner: true, name: 'Весело', tooltip: 'Тёплый яркий текст, строка подпрыгивает. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="cheerful_speech">Отличный денёк!</span>' },
+  { id: 'eerie', manner: true, name: 'Зловеще', tooltip: 'Под буквами расползается тёмная аура. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="eerie_speech">Мы ещё встретимся</span>' },
+  { id: 'hoarse', manner: true, name: 'Хрипло', tooltip: 'Рваный зернистый контур, как сорванный голос. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="hoarse_speech">Воды бы глоток</span>' },
+  { id: 'monotone', manner: true, name: 'Монотонно', tooltip: 'Серо-стальной моноширинный текст, механически. Манеру речи игрок выбрал сам для отыгрыша.', sample: '<span class="monotone_speech">Запрос принят. Ожидайте</span>' },
 ];
 
 export const CHAT_STYLES = [

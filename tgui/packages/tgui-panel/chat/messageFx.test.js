@@ -16,6 +16,14 @@ describe('getBlockFxClasses', () => {
     expect(getBlockFxClasses(makeNode('<span class="hear_dizzy">a</span>')))
       .toEqual(['ChatMessage--fx-sway']);
   });
+  test('cheerful speech gives hop, cheerful yell also shakes', () => {
+    expect(getBlockFxClasses(makeNode(
+      '<span class="cheerful_speech">a</span>')))
+      .toEqual(['ChatMessage--fx-hop']);
+    expect(getBlockFxClasses(makeNode(
+      '<span class="yell"><span class="cheerful_speech">A!</span></span>')))
+      .toEqual(['ChatMessage--fx-hop', 'ChatMessage--fx-shake']);
+  });
   test('plain text gives nothing', () => {
     expect(getBlockFxClasses(makeNode('<span class="say">a</span>')))
       .toEqual([]);

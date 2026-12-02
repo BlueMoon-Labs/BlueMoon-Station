@@ -78,6 +78,21 @@ test('samples carry the root and block classes of the real chat', () => {
   expect(root.querySelector('.ChatMessage--fx-sway .hear_dizzy')).toBeTruthy();
 });
 
+test('states and roleplay manners are listed in their own groups', () => {
+  const { container } = renderWith({ gameEffects: {} });
+  const text = sampleRoot(container).textContent;
+  const states = text.indexOf('Состояния');
+  const manners = text.indexOf('Манеры отыгрыша');
+  expect(states).toBeGreaterThan(-1);
+  expect(manners).toBeGreaterThan(states);
+  for (const effect of GAME_EFFECTS) {
+    const at = text.indexOf(effect.name);
+    expect([effect.id, at > manners]).toEqual([effect.id, !!effect.manner]);
+  }
+  expect(sampleRoot(container).querySelector(
+    '.ChatMessage--fx-hop .cheerful_speech')).toBeTruthy();
+});
+
 test('master toggle turns all effects off and locks their checkboxes', () => {
   const on = renderWith({ gameEffectsEnabled: true, gameEffects: {} });
   click(buttonOf(on.container, 'Игровые эффекты текста'));

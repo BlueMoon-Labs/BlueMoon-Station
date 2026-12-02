@@ -322,7 +322,8 @@ describe('game effects', () => {
   test('motion is smooth, not stepped', () => {
     const fx = read();
     const moving = ['fx-tremble', 'fx-shiver', 'fx-drunk', 'fx-static',
-      'fx-hallucination', 'fx-shake', 'fx-sway'];
+      'fx-hallucination', 'fx-shake', 'fx-sway', 'fx-sleepy', 'fx-eerie',
+      'fx-hop'];
     for (const name of moving) {
       // Блочные эффекты идут после анимации появления (--enter-anim).
       expect(fx).toMatch(new RegExp('animation: (var\\(--enter-anim, none\\), )?'
@@ -338,11 +339,11 @@ describe('game effects', () => {
     const fx = read();
     const names = keyframeNames(fx, '[a-z_-]+');
     const moving = names.filter(name => keyframes(fx, name).includes('transform'));
-    expect(moving.sort()).toEqual(['fx-shake', 'fx-sway']);
+    expect(moving.sort()).toEqual(['fx-hop', 'fx-shake', 'fx-sway']);
   });
   test('block effects do not loop forever', () => {
     const fx = read();
-    for (const name of ['fx-shake', 'fx-sway']) {
+    for (const name of ['fx-hop', 'fx-shake', 'fx-sway']) {
       const uses = fx.split('\n').filter(line =>
         line.includes('animation:') && line.includes(name));
       expect(uses.length).toBeGreaterThan(0);
@@ -410,6 +411,39 @@ describe('game effects', () => {
       for (const cls of colored) {
         expect(excluded).toContain('.' + cls);
       }
+    }
+  });
+  const NEW_SPANS = ['pant_speech', 'pained_speech', 'sleepy_speech',
+    'sultry_speech', 'angry_speech', 'sad_speech', 'cold_speech',
+    'cheerful_speech', 'eerie_speech', 'hoarse_speech', 'monotone_speech'];
+  const animationsOf = (fx, cls) => [...fx.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(m => m[1].trim().endsWith('.' + cls))
+    .flatMap(m => [...m[2].matchAll(/animation: ([^;]+);/g)].map(a => a[1]));
+  test.each(NEW_SPANS)('%s has a sample and does not animate forever', cls => {
+    expect(GAME_EFFECTS.some(effect => effect.sample.includes(
+      'class="' + cls + '"'))).toBe(true);
+    for (const value of animationsOf(read(), cls)) {
+      expect([cls, value]).toEqual([cls, expect.not.stringContaining('infinite')]);
+    }
+  });
+  test.each(['sad_speech', 'cold_speech', 'hoarse_speech', 'monotone_speech'])(
+    '%s stays still', cls => {
+      expect(animationsOf(read(), cls)).toEqual([]);
+    });
+  // Самый тусклый кадр всё ещё читается.
+  test.each(['fx-pant', 'fx-sleepy'])('%s keeps text visible', name => {
+    const frames = keyframes(read(), name);
+    const lowest = Math.min(...[...frames.matchAll(/opacity: ([\d.]+)/g)]
+      .map(m => parseFloat(m[1])));
+    expect(lowest).toBeGreaterThanOrEqual(0.55);
+  });
+  test('manners say they are chosen by the player', () => {
+    const manners = GAME_EFFECTS.filter(effect => effect.manner)
+      .map(effect => effect.id).sort();
+    expect(manners).toEqual(['angry', 'cheerful', 'cold', 'eerie', 'hoarse',
+      'monotone', 'sad', 'sultry']);
+    for (const effect of GAME_EFFECTS.filter(e => e.manner)) {
+      expect(effect.tooltip).toContain('выбрал сам');
     }
   });
   test('gasp end stays visible at the lowest point', () => {
