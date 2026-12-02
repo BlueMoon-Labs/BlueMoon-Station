@@ -3,7 +3,7 @@
 	name = "showoff"
 	full_name = "Показать предмет в руке"
 	description = "Показывает предмет в руке — рядом стоящие могут осмотреть его, \
-	если в руке ничего нет, вы показываете руку."
+	если предмета нет, сообщение о руке видно только вам."
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/showoff/down(client/user)

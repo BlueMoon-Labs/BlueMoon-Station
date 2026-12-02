@@ -20,7 +20,7 @@
 	hotkey_keys = list("B")
 	name = "resist"
 	full_name = "Сопротивляться"
-	description = "Освободиться из текущего состояния. В наручниках? Горите? Сопротивляйтесь!"
+	description = "Пытается освободиться: вырваться из захвата, отвязаться, выбраться из контейнера, сбить пламя, вытащить застрявший предмет."
 
 /datum/keybinding/living/resist/down(client/user)
 	var/mob/living/L = user.mob
@@ -44,7 +44,7 @@
 	hotkey_keys = list("Unbound")
 	name = "cancel_action"
 	full_name = "Отменить действие"
-	description = "Отменить текущее действие."
+	description = "Отменяет текущее взаимодействие (последнее ожидание)."
 
 /// Technically you shouldn't be doing any actions if you were sleeping either but...
 /datum/keybinding/living/can_use(client/user)

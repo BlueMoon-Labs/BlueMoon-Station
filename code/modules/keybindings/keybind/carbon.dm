@@ -27,7 +27,7 @@
 /datum/keybinding/carbon/select_help_intent
 	hotkey_keys = list("1")
 	name = "select_help_intent"
-	full_name = "Выбрать намерение: помощь"
+	full_name = "Выбрать интент: помощь"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -41,7 +41,7 @@
 /datum/keybinding/carbon/select_disarm_intent
 	hotkey_keys = list("2")
 	name = "select_disarm_intent"
-	full_name = "Выбрать намерение: разоружение"
+	full_name = "Выбрать интент: разоружение"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -55,7 +55,7 @@
 /datum/keybinding/carbon/select_grab_intent
 	hotkey_keys = list("3")
 	name = "select_grab_intent"
-	full_name = "Выбрать намерение: захват"
+	full_name = "Выбрать интент: захват"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -69,7 +69,7 @@
 /datum/keybinding/carbon/select_harm_intent
 	hotkey_keys = list("4")
 	name = "select_harm_intent"
-	full_name = "Выбрать намерение: урон"
+	full_name = "Выбрать интент: вред"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -83,8 +83,8 @@
 /datum/keybinding/carbon/give
 	hotkey_keys = list("CtrlG")
 	name = "Give_Item"
-	full_name = "Передать предмет"
-	description = "Передаёт предмет, который вы держите в руке"
+	full_name = "Предложить предмет"
+	description = "Предлагает предмет из активной руки; получатель должен принять предложение"
 
 /datum/keybinding/carbon/give/down(client/user)
 	var/mob/living/carbon/C = user.mob

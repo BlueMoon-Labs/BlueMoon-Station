@@ -19,7 +19,7 @@
 	hotkey_keys = list("F5")
 	name = "admin_ghost"
 	full_name = "Админ-призрак"
-	description = "Стать призраком"
+	description = "Стать призраком или вернуться в тело"
 
 /datum/keybinding/admin/admin_ghost/down(client/user)
 	user.admin_ghost()
@@ -39,7 +39,7 @@
 	hotkey_keys = list("F7")
 	name = "toggle_buildmode_self"
 	full_name = "Режим строительства (для себя)"
-	description = "Переключить режим строительства"
+	description = "Переключить режим строительства для себя"
 
 /datum/keybinding/admin/toggle_buildmode_self/down(client/user)
 	user.togglebuildmodeself()
@@ -48,8 +48,8 @@
 /datum/keybinding/admin/stealthmode
 	hotkey_keys = list("CtrlF8")
 	name = "stealth_mode"
-	full_name = "Скрытный режим"
-	description = "Войти в скрытный режим"
+	full_name = "Скрытие админ-ключа"
+	description = "Переключить подмену админского ключа: ник вместо ключа, для призрака — ещё и невидимость"
 
 /datum/keybinding/admin/stealthmode/down(client/user)
 	user.stealth()

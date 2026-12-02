@@ -60,7 +60,7 @@
 /datum/keybinding/client/communication/set_activity
 	hotkey_keys = list("ShiftM")
 	name = "set_activity"
-	full_name = "Задать деятельность"
+	full_name = "Деятельность (задать/сбросить)"
 	clientside = "Деятельность"
 
 ////////////////////////// NARRATE //////////////////////////
@@ -71,7 +71,7 @@
 	hotkey_keys = list("Ctrl6")
 	classic_keys = list("Unbound")
 	name = "subtler"
-	full_name = "Тонкая эмоция (антипризрак)"
+	full_name = "Тихая эмоция (призраки не видят)"
 	clientside = "Subtler Anti-Ghost"
 	clientside_byond = "Subtler Anti-Ghost "
 
@@ -79,14 +79,14 @@
 	hotkey_keys = list("6")
 	classic_keys = list("Unbound")
 	name = "subtler_indicatored"
-	full_name = "Тонкая эмоция (антипризрак, с индикатором)"
+	full_name = "Тихая эмоция (призраки не видят, с индикатором)"
 	clientside = "Subtler Anti-Ghost (Indicator)"
 
 /datum/keybinding/client/communication/subtler_target
 	hotkey_keys = list("Ctrl5")
 	classic_keys = list("Unbound")
 	name = "subtler_target"
-	full_name = "Тонкая эмоция для цели"
+	full_name = "Тихая эмоция выбранному игроку (только он видит)"
 	clientside = "Subtler Target"
 	clientside_byond = "Subtler Target "
 
@@ -94,5 +94,5 @@
 	hotkey_keys = list("5")
 	classic_keys = list("Unbound")
 	name = "subtler_target_indicatored"
-	full_name = "Тонкая эмоция для цели (с индикатором)"
+	full_name = "Тихая эмоция выбранному игроку (только он видит, с индикатором)"
 	clientside = "Subtler Target (Indicator)"

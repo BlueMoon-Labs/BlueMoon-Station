@@ -5,7 +5,7 @@
 /datum/keybinding/client/admin_help
 	hotkey_keys = list("F1")
 	name = "admin_help"
-	full_name = "Помощь администратора"
+	full_name = "Позвать администратора"
 	description = "Позвать администратора на помощь."
 
 /datum/keybinding/client/admin_help/down(client/user)
@@ -25,8 +25,8 @@
 /datum/keybinding/client/minimal_hud
 	hotkey_keys = list("F12")
 	name = "minimal_hud"
-	full_name = "Минимальный HUD"
-	description = "Скрывает большинство элементов HUD"
+	full_name = "Режим HUD (переключение)"
+	description = "Переключает HUD: полный → урезанный → скрытый → полный"
 
 /datum/keybinding/client/minimal_hud/down(client/user)
 	user.mob.button_pressed_F12()

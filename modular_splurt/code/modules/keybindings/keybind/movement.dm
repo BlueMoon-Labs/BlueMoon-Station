@@ -27,7 +27,7 @@
 	hotkey_keys = list("J")
 	name = "pixel_tilt"
 	full_name = "Пиксельный наклон"
-	description = "Удерживайте, чтобы поворачиваться клавишами движения."
+	description = "Удерживайте и нажимайте влево/вправо: поворот спрайта на 1° за нажатие (до 45°)."
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/pixel_tilt/down(client/user)
@@ -43,7 +43,7 @@
 //////////////////// Shifting Layer ////////////////////
 /datum/keybinding/mob/layershift_up
 	name = "layershift_up"
-	full_name = "Поднять слой"
+	full_name = "Повысить приоритет слоя отрисовки"
 	hotkey_keys = list("Add", "=")
 	category = CATEGORY_MOVEMENT
 
@@ -56,7 +56,7 @@
 
 /datum/keybinding/mob/layershift_down
 	name = "layershift_down"
-	full_name = "Опустить слой"
+	full_name = "Понизить приоритет слоя отрисовки"
 	hotkey_keys = list("Subtract", "-")
 	category = CATEGORY_MOVEMENT
 

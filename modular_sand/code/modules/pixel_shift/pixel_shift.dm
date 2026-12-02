@@ -9,7 +9,7 @@
 	hotkey_keys = list("N")
 	name = "pixel_shift"
 	full_name = "Пиксельный сдвиг"
-	description = "Удерживайте клавишу и используйте клавиши движения для пиксельного сдвига персонажа."
+	description = "Удерживайте и нажимайте клавиши движения: сдвиг на 1 пиксель. При зажатом пиксельном наклоне клавиши влево/вправо поворачивают спрайт."
 	category = CATEGORY_MOVEMENT
 	keybind_signal = COMSIG_KB_MOB_PIXELSHIFT
 

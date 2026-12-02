@@ -14,7 +14,7 @@
 	name = "active_block"
 	full_name = "Блок (удерживать)"
 	category = CATEGORY_COMBAT
-	description = "Удерживайте, чтобы блокироваться предметом в руке."
+	description = "Удерживайте, чтобы отражать атаки предметом из рук (учитывается направление)"
 
 /datum/keybinding/living/active_block/down(client/user)
 	var/mob/living/L = user.mob
@@ -42,7 +42,7 @@
 	name = "active_parry"
 	full_name = "Парирование"
 	category = CATEGORY_COMBAT
-	description = "Нажмите, чтобы начать парирование предметом в руке."
+	description = "Нажмите, чтобы начать парирование (предметом, стилем боя или без оружия)"
 
 /datum/keybinding/living/active_parry/down(client/user)
 	var/mob/living/L = user.mob

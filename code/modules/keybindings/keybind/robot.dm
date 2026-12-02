@@ -9,7 +9,7 @@
 	hotkey_keys = list("1")
 	name = "module_one"
 	full_name = "Переключить модуль 1"
-	description = "Надевает или снимает первый модуль"
+	description = "Активирует или деактивирует модуль в первом слоте"
 
 /datum/keybinding/robot/moduleone/down(client/user)
 	var/mob/living/silicon/robot/R = user.mob
@@ -20,7 +20,7 @@
 	hotkey_keys = list("2")
 	name = "module_two"
 	full_name = "Переключить модуль 2"
-	description = "Надевает или снимает второй модуль"
+	description = "Активирует или деактивирует модуль во втором слоте"
 
 /datum/keybinding/robot/moduletwo/down(client/user)
 	var/mob/living/silicon/robot/R = user.mob
@@ -31,7 +31,7 @@
 	hotkey_keys = list("3")
 	name = "module_three"
 	full_name = "Переключить модуль 3"
-	description = "Надевает или снимает третий модуль"
+	description = "Активирует или деактивирует модуль в третьем слоте"
 
 /datum/keybinding/robot/modulethree/down(client/user)
 	var/mob/living/silicon/robot/R = user.mob
@@ -41,8 +41,8 @@
 /datum/keybinding/robot/intent_cycle
 	hotkey_keys = list("4")
 	name = "cycle_intent"
-	full_name = "Сменить намерение влево"
-	description = "Переключает намерение против часовой стрелки"
+	full_name = "Сменить интент (помощь/вред)"
+	description = "Переключает интент между «помощь» и «вред»"
 
 /datum/keybinding/robot/intent_cycle/down(client/user)
 	var/mob/living/silicon/robot/R = user.mob
@@ -53,7 +53,7 @@
 	hotkey_keys = list("Q")
 	name = "unequip_module"
 	full_name = "Снять активный модуль"
-	description = "Снимает активный модуль"
+	description = "Снимает активный модуль или высвобождает содержимое захвата"
 
 /datum/keybinding/robot/unequip_module/down(client/user)
 	var/mob/living/silicon/robot/R = user.mob

@@ -19,7 +19,7 @@
 	hotkey_keys = list("A", "West")
 	name = "West"
 	full_name = "Движение: запад"
-	description = "Двигает персонажа влево"
+	description = "Двигает персонажа на запад"
 
 /datum/keybinding/movement/east
 	hotkey_keys = list("D", "East")
@@ -195,8 +195,8 @@
 /datum/keybinding/mob/toggle_move_intent
 	hotkey_keys = list("Alt")
 	name = "toggle_move_intent"
-	full_name = "Удерживать для смены намерения движения"
-	description = "Пока клавиша зажата, намерение движения изменено; после отпускания вернётся обратно"
+	full_name = "Удерживать: бег/шаг"
+	description = "Пока клавиша зажата, режим «бег/шаг» меняется на противоположный; после отпускания возвращается"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/toggle_move_intent/down(client/user)
@@ -212,8 +212,8 @@
 /datum/keybinding/mob/toggle_move_intent_alternative
 	hotkey_keys = list("Unbound")
 	name = "toggle_move_intent_alt"
-	full_name = "Нажать для смены намерения движения"
-	description = "Переключает намерение движения на противоположное и не возвращает его обратно"
+	full_name = "Нажать: бег/шаг"
+	description = "Переключает «бег/шаг» на противоположный режим и не возвращает обратно"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/toggle_move_intent_alternative/down(client/user)
