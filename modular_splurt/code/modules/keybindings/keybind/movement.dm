@@ -1,7 +1,7 @@
 /datum/keybinding/mob/tilt_right
 	hotkey_keys = list("AltCtrlEast", "AltCtrlD")
 	name = "pixel_tilt_east"
-	full_name = "Pixel Tilt Right"
+	full_name = "Пиксельный наклон вправо"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -13,7 +13,7 @@
 /datum/keybinding/mob/tilt_left
 	hotkey_keys = list("AltCtrlWest", "AltCtrlA")
 	name = "pixel_tilt_west"
-	full_name = "Pixel Tilt Left"
+	full_name = "Пиксельный наклон влево"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -26,8 +26,8 @@
 /datum/keybinding/mob/pixel_tilt
 	hotkey_keys = list("J")
 	name = "pixel_tilt"
-	full_name = "Pixel Tilt"
-	description = "Hold to rotate with movement keys."
+	full_name = "Пиксельный наклон"
+	description = "Удерживайте, чтобы поворачиваться клавишами движения."
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/pixel_tilt/down(client/user)
@@ -43,7 +43,7 @@
 //////////////////// Shifting Layer ////////////////////
 /datum/keybinding/mob/layershift_up
 	name = "layershift_up"
-	full_name = "Shift Layer Upwards"
+	full_name = "Поднять слой"
 	hotkey_keys = list("Add", "=")
 	category = CATEGORY_MOVEMENT
 
@@ -56,7 +56,7 @@
 
 /datum/keybinding/mob/layershift_down
 	name = "layershift_down"
-	full_name = "Shift Layer Downwards"
+	full_name = "Опустить слой"
 	hotkey_keys = list("Subtract", "-")
 	category = CATEGORY_MOVEMENT
 
@@ -69,7 +69,7 @@
 
 /datum/keybinding/mob/layershift_reset
 	name = "layershift_reset"
-	full_name = "Reset Layer Priority"
+	full_name = "Сбросить приоритет слоя"
 	hotkey_keys = list("Multiply", "0")
 	category = CATEGORY_MOVEMENT
 

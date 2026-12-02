@@ -8,8 +8,8 @@
 /datum/keybinding/carbon/toggle_throw_mode
 	hotkey_keys = list("R", "Southwest") // END
 	name = "toggle_throw_mode"
-	full_name = "Toggle throw mode"
-	description = "Toggle throwing the current item or not."
+	full_name = "Переключить режим броска"
+	description = "Включает или выключает бросание предмета в руке."
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/toggle_throw_mode/can_use(client/user)
@@ -27,7 +27,7 @@
 /datum/keybinding/carbon/select_help_intent
 	hotkey_keys = list("1")
 	name = "select_help_intent"
-	full_name = "Select help intent"
+	full_name = "Выбрать намерение: помощь"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -41,7 +41,7 @@
 /datum/keybinding/carbon/select_disarm_intent
 	hotkey_keys = list("2")
 	name = "select_disarm_intent"
-	full_name = "Select disarm intent"
+	full_name = "Выбрать намерение: разоружение"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -55,7 +55,7 @@
 /datum/keybinding/carbon/select_grab_intent
 	hotkey_keys = list("3")
 	name = "select_grab_intent"
-	full_name = "Select grab intent"
+	full_name = "Выбрать намерение: захват"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -69,7 +69,7 @@
 /datum/keybinding/carbon/select_harm_intent
 	hotkey_keys = list("4")
 	name = "select_harm_intent"
-	full_name = "Select harm intent"
+	full_name = "Выбрать намерение: урон"
 	description = ""
 	category = CATEGORY_CARBON
 
@@ -83,8 +83,8 @@
 /datum/keybinding/carbon/give
 	hotkey_keys = list("CtrlG")
 	name = "Give_Item"
-	full_name = "Give item"
-	description = "Give the item you're currently holding"
+	full_name = "Передать предмет"
+	description = "Передаёт предмет, который вы держите в руке"
 
 /datum/keybinding/carbon/give/down(client/user)
 	var/mob/living/carbon/C = user.mob

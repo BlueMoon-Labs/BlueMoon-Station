@@ -8,8 +8,8 @@
 /datum/keybinding/mob/pixel_shift
 	hotkey_keys = list("N")
 	name = "pixel_shift"
-	full_name = "Pixel Shift"
-	description = "Shift your characters offset."
+	full_name = "Пиксельный сдвиг"
+	description = "Сдвигает персонажа на пиксель."
 	category = CATEGORY_MOVEMENT
 	keybind_signal = COMSIG_KB_MOB_PIXELSHIFT
 

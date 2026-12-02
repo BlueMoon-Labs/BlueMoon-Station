@@ -6,31 +6,31 @@
 /datum/keybinding/movement/north
 	hotkey_keys = list("W", "North")
 	name = "North"
-	full_name = "Move North"
-	description = "Moves your character north"
+	full_name = "Движение: север"
+	description = "Двигает персонажа на север"
 
 /datum/keybinding/movement/south
 	hotkey_keys = list("S", "South")
 	name = "South"
-	full_name = "Move South"
-	description = "Moves your character south"
+	full_name = "Движение: юг"
+	description = "Двигает персонажа на юг"
 
 /datum/keybinding/movement/west
 	hotkey_keys = list("A", "West")
 	name = "West"
-	full_name = "Move West"
-	description = "Moves your character left"
+	full_name = "Движение: запад"
+	description = "Двигает персонажа влево"
 
 /datum/keybinding/movement/east
 	hotkey_keys = list("D", "East")
 	name = "East"
-	full_name = "Move East"
-	description = "Moves your character east"
+	full_name = "Движение: восток"
+	description = "Двигает персонажа на восток"
 
 /datum/keybinding/mob/face_north
 	hotkey_keys = list("CtrlW", "CtrlNorth")
 	name = "face_north"
-	full_name = "Face North"
+	full_name = "Повернуться на север"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -42,7 +42,7 @@
 /datum/keybinding/mob/face_east
 	hotkey_keys = list("CtrlD", "CtrlEast")
 	name = "face_east"
-	full_name = "Face East"
+	full_name = "Повернуться на восток"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -54,7 +54,7 @@
 /datum/keybinding/mob/face_south
 	hotkey_keys = list("CtrlS", "CtrlSouth")
 	name = "face_south"
-	full_name = "Face South"
+	full_name = "Повернуться на юг"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -66,7 +66,7 @@
 /datum/keybinding/mob/face_west
 	hotkey_keys = list("CtrlA", "CtrlWest")
 	name = "face_west"
-	full_name = "Face West"
+	full_name = "Повернуться на запад"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -78,7 +78,7 @@
 /datum/keybinding/mob/shift_north
 	hotkey_keys = list("CtrlShiftW", "CtrlShiftNorth")
 	name = "pixel_shift_north"
-	full_name = "Pixel Shift North"
+	full_name = "Пиксельный сдвиг: север"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -90,7 +90,7 @@
 /datum/keybinding/mob/shift_east
 	hotkey_keys = list("CtrlShiftD", "CtrlShiftEast")
 	name = "pixel_shift_east"
-	full_name = "Pixel Shift East"
+	full_name = "Пиксельный сдвиг: восток"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -102,7 +102,7 @@
 /datum/keybinding/mob/shift_south
 	hotkey_keys = list("CtrlShiftS", "CtrlShiftSouth")
 	name = "pixel_shift_south"
-	full_name = "Pixel Shift South"
+	full_name = "Пиксельный сдвиг: юг"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -114,7 +114,7 @@
 /datum/keybinding/mob/shift_west
 	hotkey_keys = list("CtrlShiftA", "CtrlShiftWest")
 	name = "pixel_shift_west"
-	full_name = "Pixel Shift West"
+	full_name = "Пиксельный сдвиг: запад"
 	description = ""
 	category = CATEGORY_MOVEMENT
 
@@ -127,8 +127,8 @@
 	hotkey_keys = list()
 	classic_keys = list()
 	name = "hold_sprint"
-	full_name = "Sprint (hold down)"
-	description = "Hold down to sprint"
+	full_name = "Бег (удерживать)"
+	description = "Удерживайте, чтобы бежать"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/living/hold_sprint/can_use(client/user)
@@ -148,8 +148,8 @@
 	hotkey_keys = list("Shift")
 	classic_keys = list("Shift")
 	name = "toggle_sprint"
-	full_name = "Sprint (toggle)"
-	description = "Press to toggle sprint"
+	full_name = "Бег (переключатель)"
+	description = "Нажмите, чтобы включить или выключить бег"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/living/toggle_sprint/can_use(client/user)
@@ -195,8 +195,8 @@
 /datum/keybinding/mob/toggle_move_intent
 	hotkey_keys = list("Alt")
 	name = "toggle_move_intent"
-	full_name = "Hold to toggle move intent"
-	description = "Held down to cycle to the other move intent, release to cycle back"
+	full_name = "Удерживать для смены намерения движения"
+	description = "Пока клавиша зажата, намерение движения изменено; после отпускания вернётся обратно"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/toggle_move_intent/down(client/user)
@@ -212,8 +212,8 @@
 /datum/keybinding/mob/toggle_move_intent_alternative
 	hotkey_keys = list("Unbound")
 	name = "toggle_move_intent_alt"
-	full_name = "press to cycle move intent"
-	description = "Pressing this cycle to the opposite move intent, does not cycle back"
+	full_name = "Нажать для смены намерения движения"
+	description = "Переключает намерение движения на противоположное и не возвращает его обратно"
 	category = CATEGORY_MOVEMENT
 
 /datum/keybinding/mob/toggle_move_intent_alternative/down(client/user)
