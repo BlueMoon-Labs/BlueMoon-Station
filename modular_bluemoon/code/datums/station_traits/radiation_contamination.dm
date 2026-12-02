@@ -1,3 +1,8 @@
+#define REACTOR_LEAK_EXTRA_SOURCES 240
+#define REACTOR_LEAK_HALLWAY_LIMIT 48
+#define REACTOR_LEAK_LANDMARK_RADIUS 7
+#define REACTOR_LEAK_FRAGMENT_RADIATION 900
+
 /// Area contamination + mandatory CBRN / MOPP response gear.
 /datum/station_trait/radiation_contamination
 	name = "Reactor cargo contamination"
@@ -29,24 +34,33 @@
 	. = ..()
 	INVOKE_ASYNC(src, PROC_REF(scatter_contamination))
 
-/datum/station_trait/radiation_contamination/proc/scatter_contamination()
+/datum/station_trait/radiation_contamination/proc/scatter_contamination(list/event_spawns = GLOB.generic_event_spawns, list/station_area_types = GLOB.the_station_areas)
 	var/list/used_turfs = list()
 	var/placed = 0
-	for(var/obj/effect/landmark/event_spawn/mark as anything in shuffle(GLOB.generic_event_spawns))
+	var/hallway_sources = 0
+	for(var/obj/effect/landmark/event_spawn/mark as anything in shuffle(event_spawns))
 		CHECK_TICK
 		if(QDELETED(src))
 			return
 		if(QDELETED(mark))
 			continue
 		var/turf/spawn_turf = get_rad_spawn_turf(get_turf(mark), used_turfs)
-		if(!spawn_turf || !spawn_contamination_payload(spawn_turf, placed))
+		if(!spawn_turf)
+			continue
+		var/in_hallway = istype(get_area(spawn_turf), /area/hallway)
+		if(in_hallway && hallway_sources >= REACTOR_LEAK_HALLWAY_LIMIT)
+			continue
+		if(!spawn_contamination_payload(spawn_turf, placed))
 			continue
 		used_turfs[spawn_turf] = TRUE
 		placed++
+		if(in_hallway)
+			hallway_sources++
 
 	var/list/turfs_by_area = list()
 	var/list/hallways = list()
-	for(var/area_type in GLOB.the_station_areas)
+	var/list/rooms = list()
+	for(var/area_type in station_area_types)
 		var/area/station_area = GLOB.areas_by_type[area_type]
 		if(!station_area || !(station_area.area_flags & VALID_TERRITORY))
 			continue
@@ -62,13 +76,13 @@
 		turfs_by_area[station_area] = floors
 		if(istype(station_area, /area/hallway))
 			hallways += station_area
+		else
+			rooms += station_area
 
-	var/station_target = placed + 240
-	var/hallway_quota = 48
-	var/list/station_areas = shuffle(turfs_by_area)
-	placed = scatter_area_payloads(station_areas, turfs_by_area, placed, station_target - hallway_quota)
-	placed = scatter_area_payloads(shuffle(hallways), turfs_by_area, placed, placed + hallway_quota)
-	scatter_area_payloads(station_areas, turfs_by_area, placed, station_target)
+	var/station_target = placed + REACTOR_LEAK_EXTRA_SOURCES
+	var/hallway_target = placed + REACTOR_LEAK_HALLWAY_LIMIT - hallway_sources
+	placed = scatter_area_payloads(shuffle(hallways), turfs_by_area, placed, hallway_target)
+	scatter_area_payloads(shuffle(rooms), turfs_by_area, placed, station_target)
 
 /// За один проход каждый отсек получает не больше одного источника.
 /datum/station_trait/radiation_contamination/proc/scatter_area_payloads(list/areas, list/turfs_by_area, placed, target)
@@ -101,7 +115,7 @@
 	if(!used_turfs[origin] && is_valid_rad_spawn_turf(origin))
 		return origin
 	var/list/options = list()
-	for(var/turf/open/floor/nearby in orange(7, origin))
+	for(var/turf/open/floor/nearby in orange(REACTOR_LEAK_LANDMARK_RADIUS, origin))
 		if(nearby.loc == origin_area && !used_turfs[nearby] && is_valid_rad_spawn_turf(nearby))
 			options += nearby
 	if(length(options))
@@ -279,14 +293,16 @@
 /obj/item/reactor_leak_fragment
 	name = "irradiated shielding fragment"
 	desc = "Обломок защитного экрана реактора. Фонит без защитной упаковки; отдел снабжения принимает его на утилизацию."
-	icon = 'icons/obj/mining.dmi'
-	icon_state = "slag"
-	item_state = "slag"
+	icon = 'modular_bluemoon/icons/obj/reactor_shielding_fragment.dmi'
+	icon_state = "shielding_fragment"
+	item_state = "shielding_fragment"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_righthand.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/reactor_leak_fragment/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/radioactive, 900, src, 0, FALSE)
+	AddComponent(/datum/component/radioactive, REACTOR_LEAK_FRAGMENT_RADIATION, src, 0, FALSE)
 
 /obj/effect/decal/nuclear_waste/reactor_leak
 	desc = "Разлив отработанного реакторного топлива. Соберите его лопатой или граблями ликвидатора и отправьте образец через отдел снабжения."
@@ -303,3 +319,8 @@
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle"
 	w_class = WEIGHT_CLASS_SMALL
+
+#undef REACTOR_LEAK_EXTRA_SOURCES
+#undef REACTOR_LEAK_HALLWAY_LIMIT
+#undef REACTOR_LEAK_LANDMARK_RADIUS
+#undef REACTOR_LEAK_FRAGMENT_RADIATION
