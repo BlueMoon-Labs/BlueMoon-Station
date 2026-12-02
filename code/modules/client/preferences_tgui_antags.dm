@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_BLOODSUCKER = list("Кровосос", "Вампир, который питается кровью, обустраивает логово и набирает вассалов."),
 	ROLE_SPACE_DRAGON = list("Космический дракон", "Открывает разломы и призывает карпов на станцию."),
 	ROLE_TERROR_SPIDER = list("Паук ужаса", "Член выводка пауков ужаса, который может захватить станцию."),
-	ROLE_MASS_SHOOTER = list("Массовый стрелок", "Роль призрака в событии «Ненависть», которое запускает администрация."),
+	ROLE_MASS_SHOOTER = list("Массовый стрелок", "Роль для призраков. Может появиться с 30-й минуты в Dynamic Medium."),
 ))
 
 GLOBAL_LIST_INIT(antag_preference_groups, list(
@@ -46,11 +46,11 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		ROLE_REV, ROLE_HERETIC, ROLE_CULTIST, ROLE_SERVANT_OF_RATVAR, ROLE_BLOB,
 		ROLE_ALIEN, ROLE_ABDUCTOR, ROLE_DEVIL, ROLE_NINJA, ROLE_HK47, ROLE_REVENANT, ROLE_RAT_KING,
 		ROLE_SLAVER, ROLE_SYNDICATE_MONKEY, ROLE_SPACE_DRAGON, ROLE_TERROR_SPIDER,
-		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER,
+		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER, ROLE_MASS_SHOOTER,
 	),
 	"Позднее прибытие" = list(ROLE_TRAITOR, ROLE_REV, ROLE_HERETIC, ROLE_CHANGELING),
 	"Классические режимы" = list(ROLE_OVERTHROW, ROLE_BLOODSUCKER),
-	"По запуску администрации" = list(ROLE_MASS_SHOOTER, ROLE_GLITCH),
+	"По запуску администрации" = list(ROLE_GLITCH),
 	"Дополнительные роли призраков" = list(ROLE_SENTIENCE),
 ))
 
