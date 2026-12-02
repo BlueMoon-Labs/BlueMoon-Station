@@ -1003,6 +1003,7 @@
 	antag_datum = /datum/antagonist/hatred
 	antag_flag = ROLE_MASS_SHOOTER
 	antag_flag_override = ROLE_MASS_SHOOTER
+	additional_jobban = "pacifist"
 	// enemy_roles = list("Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain")
 	required_enemies = list(0,0,0,0,0,0,0,0,0,0)
 	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM)

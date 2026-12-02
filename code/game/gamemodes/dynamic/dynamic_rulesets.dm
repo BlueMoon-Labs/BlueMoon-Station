@@ -275,11 +275,8 @@
 		return TRUE
 	if(!candidate_client)
 		return FALSE
-	var/role_preference = get_antag_preference_flag()
+	var/role_preference = DYNAMIC_ANTAG_PREFERENCE(src)
 	return HAS_ANTAG_PREF(candidate_client, role_preference)
-
-/datum/dynamic_ruleset/proc/get_antag_preference_flag()
-	return antag_preference_override || antag_flag_override || antag_flag
 
 /// Set mode result and news report here.
 /// Only called if ruleset is flagged as HIGH_IMPACT_RULESET
