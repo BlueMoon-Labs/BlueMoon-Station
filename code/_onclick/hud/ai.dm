@@ -107,25 +107,15 @@
 	var/mob/living/silicon/ai/AI = usr
 	AI.checklaws()
 
-/atom/movable/screen/ai/pda_msg_send
-	name = "PDA - Send Message"
-	icon_state = "pda_send"
+/atom/movable/screen/ai/pda
+	name = "PDA"
+	icon_state = "pda"
 
-/atom/movable/screen/ai/pda_msg_send/Click()
+/atom/movable/screen/ai/pda/Click()
 	if(..())
 		return
 	var/mob/living/silicon/ai/AI = usr
-	AI.cmd_send_pdamesg(usr)
-
-/atom/movable/screen/ai/pda_msg_show
-	name = "PDA - Show Message Log"
-	icon_state = "pda_receive"
-
-/atom/movable/screen/ai/pda_msg_show/Click()
-	if(..())
-		return
-	var/mob/living/silicon/ai/AI = usr
-	AI.cmd_show_message_log(usr)
+	AI.open_pda(usr)
 
 /atom/movable/screen/ai/image_take
 	name = "Take Image"
@@ -289,14 +279,9 @@
 	using.screen_loc = ui_ai_state_laws
 	static_inventory += using
 
-//PDA message
-	using = new /atom/movable/screen/ai/pda_msg_send(null, src)
-	using.screen_loc = ui_ai_pda_send
-	static_inventory += using
-
-//PDA log
-	using = new /atom/movable/screen/ai/pda_msg_show(null, src)
-	using.screen_loc = ui_ai_pda_log
+//PDA interface
+	using = new /atom/movable/screen/ai/pda(null, src)
+	using.screen_loc = ui_ai_pda
 	static_inventory += using
 
 //Take image
