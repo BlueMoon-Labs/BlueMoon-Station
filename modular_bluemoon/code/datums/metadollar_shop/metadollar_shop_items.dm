@@ -1,6 +1,3 @@
-#define METADOLLAR_CATALOG_LEGIT "legit"
-#define METADOLLAR_CATALOG_SMUGGLE "smuggle"
-
 /datum/metadollar_shop_item
 	var/name = "Товар"
 	var/desc = ""
@@ -94,6 +91,41 @@
 	catalog = METADOLLAR_CATALOG_LEGIT
 	spawn_type = /obj/item/stack/metadollar/fifty
 	preview_icon_state = "metadollar50"
+
+/datum/metadollar_shop_item/force_aspect
+	name = "Аспект"
+	catalog = METADOLLAR_CATALOG_ASPECTS
+
+/datum/metadollar_shop_item/force_aspect/proc/purchase_trait(client/C, datum/station_trait/selected_trait)
+	if(!C?.ckey || !C.mob || IsAdminAdvancedProcCall())
+		return FALSE
+	var/mob/buyer = C.mob
+	var/purchase_block = SSstation.metashop_aspect_purchase_block(C.ckey)
+	if(purchase_block)
+		to_chat(buyer, span_warning("[purchase_block]."))
+		return FALSE
+	if(!SSstation.can_purchase_trait(selected_trait))
+		to_chat(buyer, span_warning("Этот аспект недоступен для покупки."))
+		return FALSE
+	var/hazard_block = SSstation.metashop_aspect_hazard_block(selected_trait)
+	if(hazard_block)
+		to_chat(buyer, span_warning("[hazard_block]."))
+		return FALSE
+	cost = initial(selected_trait.metashop_cost)
+	if(SSmetadollars.get_metadollars(C.ckey) < cost)
+		to_chat(buyer, span_warning("Недостаточно метадолларов."))
+		return FALSE
+	if(!SSmetadollars.try_spend_metadollars(C, cost))
+		to_chat(buyer, span_warning("Не удалось сохранить оплату. Покупка аспекта отменена."))
+		return FALSE
+	SSstation.metashop_aspect_buyers += C.ckey
+	SSstation.setup_trait(selected_trait)
+	var/choice = initial(selected_trait.metashop_name) || initial(selected_trait.name)
+	to_chat(buyer, span_notice("Выбран аспект <b>[choice]</b> за [cost] М$."))
+	message_admins("[key_name_admin(C)] добавил аспект [choice] за [cost] М$.")
+	name = "[name]: [choice]"
+	log_purchase(C)
+	return TRUE
 
 /datum/metadollar_shop_item/item/insulated_gloves
 	name = "Изолированные перчатки"
@@ -377,3 +409,4 @@
 
 #undef METADOLLAR_CATALOG_LEGIT
 #undef METADOLLAR_CATALOG_SMUGGLE
+#undef METADOLLAR_CATALOG_ASPECTS
