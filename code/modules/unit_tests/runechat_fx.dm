@@ -3,8 +3,7 @@
 
 /datum/chatmessage/fx_probe/New(list/classes)
 	message = image(loc = null)
-	speech_fx = pick_speech_fx(classes)
-	speech_yell = (SPAN_YELL in classes)
+	read_speech_fx(classes)
 
 /// Каждый спан речи двигает реплику параллельно, конечной петлёй и не трогая раскладку по высоте.
 /datum/unit_test/runechat_fx_follows_speech_span
@@ -12,7 +11,7 @@
 /datum/unit_test/runechat_fx_follows_speech_span/Run()
 	var/datum/preferences/prefs = new
 	var/list/animated = list(SPAN_TREMBLE, SPAN_SHIVER, SPAN_DRUNK, SPAN_GASP, SPAN_PANT, SPAN_PAINED, SPAN_SLEEPY,
-		SPAN_EERIE, SPAN_ANGRY, SPAN_SULTRY, SPAN_SAD, SPAN_CHEERFUL)
+		SPAN_EERIE, SPAN_ANGRY, SPAN_SULTRY, SPAN_SAD, SPAN_CHEERFUL, SPAN_LAST_BREATH, SPAN_SLURRING, SPAN_RADIO_STATIC, SPAN_GLITCH)
 	for(var/fx in animated)
 		var/datum/chatmessage/fx_probe/probe = new(list("italics", fx))
 		allocated += probe
@@ -121,6 +120,8 @@
 	TEST_ASSERT(findtext(large_whisper, "font-size: 8px"), "крупный шёпот не остался мельче речи: [large_whisper]")
 	var/small = probe.compose_text("Привет", "#ffffff", list(), RUNECHAT_SIZE_SMALL, RUNECHAT_FONT_DEFAULT)
 	TEST_ASSERT(findtext(small, "font-size: 6px"), "мелкий текст не попал в разметку: [small]")
+	var/small_whisper = probe.compose_text("Привет", "#ffffff", list(SPAN_WHISPER), RUNECHAT_SIZE_SMALL, RUNECHAT_FONT_DEFAULT)
+	TEST_ASSERT(findtext(small_whisper, "font-size: 6px"), "мелкий шёпот стал нечитаемо мелким: [small_whisper]")
 	var/normal = probe.compose_text("Привет", "#ffffff", list(SPAN_WHISPER), RUNECHAT_SIZE_NORMAL, RUNECHAT_FONT_DEFAULT)
 	TEST_ASSERT(!findtext(normal, "font-size"), "обычный размер перебил размеры классов skin.dmf: [normal]")
 	var/pixel = probe.compose_text("Привет", "#ffffff", list(), RUNECHAT_SIZE_LARGE, RUNECHAT_FONT_TINY5)
@@ -154,4 +155,88 @@
 	TEST_ASSERT_EQUAL(prefs.runechat_lifespan_percent, 150, "длительность потерялась при загрузке")
 	TEST_ASSERT_EQUAL(prefs.runechat_text_size, RUNECHAT_SIZE_LARGE, "размер потерялся при загрузке")
 	TEST_ASSERT_EQUAL(prefs.runechat_font, RUNECHAT_FONT_TINY5, "шрифт потерялся при загрузке")
+	qdel(prefs)
+
+/// Каждый кадр печати несёт открывающий тег реплики целиком, каким бы длинным он ни был.
+/datum/unit_test/runechat_typewriter_keeps_tag
+
+/datum/unit_test/runechat_typewriter_keeps_tag/Run()
+	var/datum/chatmessage/fx_probe/probe = new(list())
+	allocated += probe
+	var/list/classes = list(SPAN_MONOTONE, SPAN_WHISPER, SPAN_PAINED, SPAN_CHEERFUL, "virtual-speaker", "emote", "italics")
+	var/text = probe.compose_text("Привет", "#ffffff", classes, RUNECHAT_SIZE_LARGE, RUNECHAT_FONT_TINY5)
+	var/open_tag = copytext(text, 1, findtext(text, ">") + 1)
+	var/list/steps = probe.typewriter_build_steps(text)
+	TEST_ASSERT_EQUAL(length(steps), length_char("Привет"), "печать разбила текст не по буквам: [steps.Join(" | ")]")
+	TEST_ASSERT_EQUAL(steps[1], "[open_tag]П</span>", "первый кадр печати потерял разметку реплики")
+	TEST_ASSERT_EQUAL(steps[length(steps)], text, "последний кадр печати не совпал с репликой")
+	for(var/step in steps)
+		TEST_ASSERT(findtext(step, open_tag) == 1, "кадр печати без открывающего тега: [step]")
+
+/// При короткой жизни реплики печать сжимается: полный текст висит не меньше, чем печатался, а эффект речи стартует до угасания.
+/datum/unit_test/runechat_typewriter_short_lifespan
+
+/datum/unit_test/runechat_typewriter_short_lifespan/Run()
+	var/datum/preferences/prefs = new
+	var/datum/chatmessage/fx_probe/probe = new(list(SPAN_TREMBLE))
+	allocated += probe
+	TEST_ASSERT_EQUAL(probe.typewriter_time(CHAT_MESSAGE_LIFESPAN), CHAT_MESSAGE_TYPING_TIME, "при обычной длительности печать стала короче")
+	for(var/percent in list(RUNECHAT_LIFESPAN_PERCENT_MIN, 75, 100, RUNECHAT_LIFESPAN_PERCENT_MAX))
+		var/lifespan = probe.scale_lifespan(CHAT_MESSAGE_LIFESPAN, percent)
+		var/typing = probe.typewriter_time(lifespan)
+		var/full_visible = lifespan - CHAT_MESSAGE_EOL_FADE - typing
+		TEST_ASSERT(full_visible >= typing, "при длительности [percent]% полный текст виден [full_visible] дс после [typing] дс печати")
+
+	var/short_lifespan = probe.scale_lifespan(CHAT_MESSAGE_LIFESPAN, RUNECHAT_LIFESPAN_PERCENT_MIN)
+	probe.run_animations(RUNECHAT_ANIM_TYPEWRITER, prefs, short_lifespan, "<span class='center maptext'>Привет</span>")
+	var/fx_delay = LAZYACCESS(probe.anim_trace, "fx_delay")
+	TEST_ASSERT(isnum(fx_delay) && fx_delay < short_lifespan - CHAT_MESSAGE_EOL_FADE, "эффект речи стартует через [fx_delay] дс, уже в угасании")
+	qdel(prefs)
+
+/// LOOC и эмоуты над головой идут без эффектов речи, оттенка шёпота и толчка крика.
+/datum/unit_test/runechat_fx_skips_emotes
+
+/datum/unit_test/runechat_fx_skips_emotes/Run()
+	var/datum/preferences/prefs = new
+	var/list/cases = list(list("emote", SPAN_WHISPER), list("emote", "italics", SPAN_TREMBLE), list("emote", SPAN_YELL))
+	for(var/list/classes as anything in cases)
+		var/datum/chatmessage/fx_probe/probe = new(classes)
+		allocated += probe
+		TEST_ASSERT(isnull(probe.speech_fx) && !probe.speech_yell, "эмоут [classes.Join(", ")] взял эффект речи [probe.speech_fx]")
+		probe.run_animations(RUNECHAT_ANIM_RISE, prefs, 5 SECONDS, "текст")
+		TEST_ASSERT_NULL(probe.message.color, "эмоут [classes.Join(", ")] получил оттенок")
+		TEST_ASSERT(!LAZYACCESS(probe.anim_trace, "fx") && !LAZYACCESS(probe.anim_trace, "yell"), "эмоут [classes.Join(", ")] получил движение")
+	var/datum/chatmessage/fx_probe/whisper = new(list(SPAN_WHISPER))
+	allocated += whisper
+	whisper.run_animations(RUNECHAT_ANIM_RISE, prefs, 5 SECONDS, "текст")
+	TEST_ASSERT(!isnull(whisper.message.color), "обычный шёпот потерял прозрачность")
+	qdel(prefs)
+
+/// Прозрачность эффектов речи доходит до образа и через присваивание, и через animate().
+/datum/unit_test/runechat_fx_alpha_kept
+
+/datum/unit_test/runechat_fx_alpha_kept/Run()
+	var/datum/chatmessage/fx_probe/probe = new(list())
+	allocated += probe
+	for(var/list/rgb as anything in list(list(1, 1, 1), list(0.78, 0.84, 1)))
+		probe.message.color = probe.fx_matrix(rgb[1], rgb[2], rgb[3], 0.7)
+		var/list/assigned = probe.message.color
+		TEST_ASSERT(islist(assigned) && abs(assigned[16] - 0.7) < 0.01, "прозрачность потерялась при присваивании: [json_encode(assigned)]")
+		probe.message.color = null
+		animate(probe.message, color = probe.fx_matrix(rgb[1], rgb[2], rgb[3], 0.5), time = 1)
+		var/list/animated = probe.message.color
+		TEST_ASSERT(islist(animated) && abs(animated[16] - 0.5) < 0.01, "прозрачность потерялась в animate(): [json_encode(animated)]")
+
+/// Пример реплики доступен с карты и недоступен из лобби.
+/datum/unit_test/runechat_preview_availability
+
+/datum/unit_test/runechat_preview_availability/Run()
+	var/datum/preferences/prefs = new
+	var/mob/living/carbon/human/on_map = allocate(/mob/living/carbon/human)
+	var/mob/dead/new_player/lobby = allocate(/mob/dead/new_player)
+	TEST_ASSERT(prefs.runechat_preview_available(on_map), "пример недоступен мобу на карте")
+	TEST_ASSERT(!prefs.runechat_preview_available(lobby), "пример доступен из лобби")
+	on_map.moveToNullspace()
+	TEST_ASSERT(!prefs.runechat_preview_available(on_map), "пример доступен мобу вне карты")
+	TEST_ASSERT(!prefs.show_runechat_preview(lobby), "пример показан из лобби")
 	qdel(prefs)

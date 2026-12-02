@@ -96,6 +96,7 @@
 	.["runechat_lifespan_percent"] = runechat_lifespan_percent
 	.["runechat_text_size"] = runechat_text_size
 	.["runechat_font"] = runechat_font
+	.["runechat_preview_available"] = runechat_preview_available(user)
 	.["hud_button_flashes"] = hud_toggle_flash
 
 	// Chat toggles
@@ -437,6 +438,9 @@
 		if("set_runechat_anim")
 			runechat_anim = sanitize_integer(text2num(params["value"]), RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_LAST, initial(runechat_anim))
 			save_pref_var("runechat_anim")
+
+		if("runechat_preview")
+			show_runechat_preview(user)
 
 		if("set_runechat_val")
 			var/value = text2num(params["value"])

@@ -38,6 +38,7 @@
 #define CHAT_MESSAGE_FLASH_WHITE	0.6
 /// Эффект речи не отходит от исходного места дальше этого, в пикселях
 #define CHAT_MESSAGE_FX_MAX_OFFSET	2
+#define CHAT_MESSAGE_FX_ALPHA_ANCHOR	0.001
 
 #ifdef UNIT_TESTS
 #define CHAT_ANIM_TRACE(label, value) LAZYSET(anim_trace, label, value)
@@ -130,9 +131,8 @@
 	if(isnull(complete_text))
 		qdel(src)
 		return
-	speech_fx = pick_speech_fx(extra_classes)
-	speech_yell = (SPAN_YELL in extra_classes)
-	lifespan = scale_lifespan(lifespan, owned_by.prefs?.runechat_lifespan_percent)
+	read_speech_fx(extra_classes)
+	lifespan =scale_lifespan(lifespan, owned_by.prefs?.runechat_lifespan_percent)
 	generate_image(complete_text, WEAKREF(target), owner.bound_width, owner.bound_height, lifespan)
 
 /datum/chatmessage/Destroy()
@@ -273,7 +273,8 @@
 		base_px = 6
 	else if(("big" in classes) || (SPAN_REALLYBIG in classes) || ("extremelybig" in classes) || (SPAN_COMMAND in classes))
 		base_px = 8
-	var/size_px = size_pref == RUNECHAT_SIZE_LARGE ? base_px + 2 : max(5, base_px - 1)
+	// Small Fonts мельче 6px нечитаем на кириллице
+	var/size_px = size_pref == RUNECHAT_SIZE_LARGE ? base_px + 2 : max(6, base_px - 1)
 	return "; font-size: [size_px]px"
 
 /**
@@ -408,7 +409,7 @@
 	var/fx_on = speech_fx_allowed(prefs)
 	if(fx_on)
 		message.color = speech_fx_tint(speech_fx)
-	var/appear_time = play_appear(anim_mode, complete_text)
+	var/appear_time = play_appear(anim_mode, complete_text, lifespan)
 	if(fx_on)
 		apply_speech_fx(lifespan, appear_time)
 
@@ -417,8 +418,21 @@
 		return FALSE
 	return !prefs || prefs.runechat_speech_fx
 
+/// Эффект речи и толчок крика; LOOC и эмоуты над головой идут без них.
+/datum/chatmessage/proc/read_speech_fx(list/classes)
+	if("emote" in classes)
+		speech_fx = null
+		speech_yell = FALSE
+		return
+	speech_fx = pick_speech_fx(classes)
+	speech_yell = (SPAN_YELL in classes)
+
+/// Время печати: полный текст висит не меньше, чем печатался, и до угасания.
+/datum/chatmessage/proc/typewriter_time(lifespan)
+	return clamp((lifespan - CHAT_MESSAGE_EOL_FADE) / 2, 0, CHAT_MESSAGE_TYPING_TIME)
+
 /// Запускает анимацию появления и возвращает её длительность.
-/datum/chatmessage/proc/play_appear(anim_mode, complete_text)
+/datum/chatmessage/proc/play_appear(anim_mode, complete_text, lifespan = CHAT_MESSAGE_LIFESPAN)
 	switch(anim_mode)
 		if(RUNECHAT_ANIM_RISE)
 			message.pixel_z = -CHAT_MESSAGE_RISE_OFFSET
@@ -426,12 +440,13 @@
 			return CHAT_MESSAGE_RISE_TIME
 		if(RUNECHAT_ANIM_TYPEWRITER)
 			animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+			var/typing_time = typewriter_time(lifespan)
 			var/list/steps = typewriter_build_steps(complete_text)
-			if(length(steps) < 2)
+			if(length(steps) < 2 || typing_time < CHAT_MESSAGE_SPAWN_TIME)
 				message.maptext = MAPTEXT(complete_text)
 				return CHAT_MESSAGE_SPAWN_TIME
-			INVOKE_ASYNC(src, PROC_REF(typewriter_reveal), steps)
-			return CHAT_MESSAGE_TYPING_TIME
+			INVOKE_ASYNC(src, PROC_REF(typewriter_reveal), steps, typing_time)
+			return typing_time
 		if(RUNECHAT_ANIM_POP)
 			var/matrix/start = matrix()
 			start.Scale(CHAT_MESSAGE_POP_START)
@@ -464,9 +479,10 @@
 /// Спан речи, который реплика передаёт движением; при нескольких берётся самый заметный.
 /datum/chatmessage/proc/pick_speech_fx(list/classes)
 	var/static/list/priority = list(
-		SPAN_PAINED, SPAN_GASP, SPAN_PANT, SPAN_TREMBLE, SPAN_SHIVER, SPAN_DRUNK, SPAN_SLEEPY,
+		SPAN_LAST_BREATH, SPAN_PAINED, SPAN_GASP, SPAN_PANT, SPAN_TREMBLE, SPAN_SHIVER, SPAN_GLITCH,
+		SPAN_DRUNK, SPAN_SLURRING, SPAN_SLEEPY,
 		SPAN_EERIE, SPAN_ANGRY, SPAN_SULTRY, SPAN_SAD, SPAN_COLD, SPAN_CHEERFUL, SPAN_HOARSE, SPAN_MONOTONE,
-		SPAN_MUFFLED, SPAN_WHISPER,
+		SPAN_RADIO_STATIC, SPAN_MUFFLED, SPAN_WHISPER,
 	)
 	for(var/fx in priority)
 		if(fx in classes)
@@ -475,7 +491,9 @@
 
 /// Цветовая матрица: множители каналов и прозрачности.
 /datum/chatmessage/proc/fx_matrix(r, g, b, a = 1)
-	return list(r,0,0,0, 0,g,0,0, 0,0,b,0, 0,0,0,a, 0,0,0,0)
+	// Диагональную матрицу BYOND сводит к простому цвету и теряет прозрачность; неощутимый перекрёстный член её держит
+	var/keep_alpha = a < 1 ? CHAT_MESSAGE_FX_ALPHA_ANCHOR : 0
+	return list(r,0,0,keep_alpha, 0,g,0,0, 0,0,b,0, 0,0,0,a, 0,0,0,0)
 
 /// Постоянный оттенок реплики с эффектом, null - без оттенка.
 /datum/chatmessage/proc/speech_fx_tint(fx)
@@ -574,16 +592,41 @@
 			animate(message, pixel_z = CHAT_MESSAGE_FX_MAX_OFFSET, time = 0.12 SECONDS, loop = loops, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
 			animate(pixel_z = 0, time = 0.12 SECONDS, easing = QUAD_EASING | EASE_IN)
 			animate(pixel_z = 0, time = 1 SECONDS)
+		if(SPAN_LAST_BREATH)
+			loops = 1
+			animate(message, color = fx_matrix(1, 1, 1, 0.3), pixel_z = -CHAT_MESSAGE_FX_MAX_OFFSET, time = max(1 SECONDS, lifespan - delay), delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
+		if(SPAN_SLURRING)
+			loops = fx_loops(lifespan, delay, 4 SECONDS)
+			animate(message, pixel_w = 1, time = 1 SECONDS, loop = loops, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
+			animate(pixel_w = -1, time = 2 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+			animate(pixel_w = 0, time = 1 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+		if(SPAN_RADIO_STATIC)
+			loops = fx_loops(lifespan, delay, 1.5 SECONDS)
+			animate(message, color = fx_matrix(1, 1, 1, 0.45), time = 0.05 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(color = tint, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = fx_matrix(1, 1, 1, 0.7), time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 1.3 SECONDS)
+		if(SPAN_GLITCH)
+			loops = fx_loops(lifespan, delay, 1.8 SECONDS)
+			animate(message, color = fx_matrix(1, 1, 1, 0.5), pixel_w = 1, time = 0.05 SECONDS, loop = loops, delay = delay, easing = JUMP_EASING, flags = anim_flags)
+			animate(color = tint, pixel_w = -1, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = fx_matrix(1, 1, 1, 0.6), pixel_w = 0, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 0.05 SECONDS, easing = JUMP_EASING)
+			animate(color = tint, time = 1.6 SECONDS)
+#ifdef UNIT_TESTS
 	if(loops)
 		CHAT_ANIM_TRACE("fx", anim_flags)
 		CHAT_ANIM_TRACE("fx_loops", loops)
+		CHAT_ANIM_TRACE("fx_delay", delay)
+#endif
 
-/datum/chatmessage/proc/typewriter_reveal(list/steps)
+/datum/chatmessage/proc/typewriter_reveal(list/steps, typing_time)
 	// Число кадров под потолком, а шаг по времени - производный от него, чтобы анимация
-	// заняла те же две секунды. Считать кадры по world.tick_lag значило платить клиенту
+	// заняла всё время печати. Считать кадры по world.tick_lag значило платить клиенту
 	// поверхностью за каждый: см. CHAT_MESSAGE_TYPEWRITER_MAX_FRAMES.
-	var/total_ticks = clamp(CEILING(CHAT_MESSAGE_TYPING_TIME / world.tick_lag, 1), 1, CHAT_MESSAGE_TYPEWRITER_MAX_FRAMES)
-	var/frame_time = max(world.tick_lag, CHAT_MESSAGE_TYPING_TIME / total_ticks)
+	var/total_ticks = clamp(CEILING(typing_time / world.tick_lag, 1), 1, CHAT_MESSAGE_TYPEWRITER_MAX_FRAMES)
+	var/frame_time = max(world.tick_lag, typing_time / total_ticks)
 	var/per_tick = max(1, CEILING(length(steps) / total_ticks, 1))
 	var/index = 1
 	while(index < length(steps))
@@ -593,27 +636,39 @@
 		message.maptext = MAPTEXT(steps[index])
 		sleep(frame_time)
 
+/// Кадры печати. Внешний span из compose_text целиком оборачивает каждый кадр: в нём стиль и классы реплики.
 /datum/chatmessage/proc/typewriter_build_steps(complete_text)
+	var/close_tag = "</span>"
+	var/open_tag = ""
+	var/inner = complete_text
+	var/open_end = findtext(complete_text, ">")
+	var/close_start = length(complete_text) - length(close_tag) + 1
+	if(findtext(complete_text, "<span", 1, 6) && open_end && open_end < close_start && copytext(complete_text, close_start) == close_tag)
+		open_tag = copytext(complete_text, 1, open_end + 1)
+		inner = copytext(complete_text, open_end + 1, close_start)
+	else
+		close_tag = ""
+
 	var/list/tokens = list()
-	var/total_chars = length_char(complete_text)
+	var/total_chars = length_char(inner)
 	var/i = 1
 	while(i <= total_chars)
-		var/char = copytext_char(complete_text, i, i + 1)
+		var/char = copytext_char(inner, i, i + 1)
 		var/token_end = i
 		if(char == "<")
-			token_end = typewriter_scan_until(complete_text, i, ">")
+			token_end = typewriter_scan_until(inner, i, ">", total_chars)
 		else if(char == "&")
-			token_end = typewriter_scan_until(complete_text, i, ";")
+			token_end = typewriter_scan_until(inner, i, ";")
 		else if(char == "\\")
-			token_end = typewriter_scan_until(complete_text, i, "]")
-		tokens += copytext_char(complete_text, i, token_end + 1)
+			token_end = typewriter_scan_until(inner, i, "]")
+		tokens += copytext_char(inner, i, token_end + 1)
 		i = token_end + 1
 
 	var/list/steps = list()
 	var/built = ""
 	for(var/token in tokens)
 		built += token
-		steps += built
+		steps += "[open_tag][built][close_tag]"
 	return steps
 
 /datum/chatmessage/proc/typewriter_scan_until(text, start, stop, max_chars = 64)
@@ -669,6 +724,18 @@
 	else
 		new /datum/chatmessage(raw_message, speaker, src, message_language, spans)
 	//End of skyrat changes
+
+/// Пример реплики виден только на карте: в лобби показывать её негде.
+/datum/preferences/proc/runechat_preview_available(mob/user)
+	return !isnull(user) && !isnewplayer(user) && !isnull(get_turf(user))
+
+/// Реплика с текущими настройками рунчата над своим мобом, только своему клиенту.
+/datum/preferences/proc/show_runechat_preview(mob/user)
+	if(!user?.client || !runechat_preview_available(user) || !COOLDOWN_FINISHED(src, runechat_preview_cooldown))
+		return FALSE
+	COOLDOWN_START(src, runechat_preview_cooldown, RUNECHAT_PREVIEW_COOLDOWN)
+	new /datum/chatmessage(RUNECHAT_PREVIEW_TEXT, user, user, null, list(SPAN_TREMBLE))
+	return TRUE
 
 // Tweak these defines to change the available color ranges
 #define CM_COLOR_SAT_MIN	0.6

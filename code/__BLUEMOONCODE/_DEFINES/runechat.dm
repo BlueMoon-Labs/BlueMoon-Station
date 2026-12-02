@@ -24,3 +24,7 @@
 // prefs.runechat_lifespan_percent - длительность реплики в процентах от обычной
 #define RUNECHAT_LIFESPAN_PERCENT_MIN 50
 #define RUNECHAT_LIFESPAN_PERCENT_MAX 300
+
+/// Кнопка «Показать пример» в настройках графики
+#define RUNECHAT_PREVIEW_COOLDOWN (1 SECONDS)
+#define RUNECHAT_PREVIEW_TEXT "Так над головой выглядят ваши реплики!"

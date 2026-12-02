@@ -1,5 +1,5 @@
 import { useBackend } from '../../../backend';
-import { Box, ColorPicker, Dropdown, Input, Slider, Stack } from '../../../components';
+import { Box, Button, ColorPicker, Dropdown, Input, Slider, Stack } from '../../../components';
 import { PrefRow } from '../components/PrefRow';
 
 type GraphicsData = {
@@ -25,6 +25,7 @@ type GraphicsData = {
   runechat_lifespan_percent: number;
   runechat_text_size: number;
   runechat_font: number;
+  runechat_preview_available: boolean;
   hud_button_flashes: boolean;
   hud_toggle_color: string;
   view_pixelshift: boolean;
@@ -117,7 +118,7 @@ const GFX_TOGGLES: { key: string; label: string; flag: string; tooltip?: string 
   { key: 'chat_on_map_looc', label: 'Руначат для LOOC', flag: 'chat_on_map_looc', tooltip: 'Показывать LOOC-сообщения в руначате на карте (требует включённого руначата)' },
   { key: 'see_chat_non_mob', label: 'Руначат для не-мобов', flag: 'see_chat_non_mob', tooltip: 'Показывать руначат от объектов, структур и прочих не-мобов' },
   { key: 'see_chat_emotes', label: 'Руначат для эмоутов', flag: 'see_chat_emotes', tooltip: 'Показывать эмоуты (*действия) персонажей в руначате на карте' },
-  { key: 'runechat_speech_fx', label: 'Эффекты речи над головой', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой дрожит, качается, тускнеет или меняет оттенок, если персонаж говорит пьяно, сквозь дрожь, шёпотом или в выбранной манере' },
+  { key: 'runechat_speech_fx', label: 'Эффекты речи над головой', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой дрожит, качается, мерцает, тускнеет или меняет оттенок, если персонаж говорит пьяно, сквозь дрожь, при смерти, через помехи рации, шёпотом или в выбранной манере. LOOC и эмоуты идут без эффектов' },
   { key: 'mood_vignette', label: 'Виньетка плохого настроения', flag: 'mood_vignette', tooltip: 'Показывать затемнение экрана при низком уровне настроения и рассудка (всегда работает при депрессии)' },
 ];
 
@@ -142,6 +143,7 @@ export const GraphicsSection = (props) => {
     o => o.value === Number(data.runechat_font ?? 0),
   )?.label || RUNECHAT_FONT_OPTIONS[0].label;
   const runechatLifespan = Number(data.runechat_lifespan_percent ?? 100);
+  const runechatPixelFont = Number(data.runechat_font ?? 0) === 1;
   const selectedUiStyle = UI_STYLE_OPTIONS.includes(data.UI_style) ? data.UI_style : 'Operative';
 
   const mid = Math.ceil(GFX_TOGGLES.length / 2);
@@ -436,11 +438,16 @@ export const GraphicsSection = (props) => {
         <Stack align="center" fill className="GamePreferences__row">
           <Stack.Item grow basis={0}>
             <div className="GamePreferences__label">Размер текста руначата</div>
-            <div className="GamePreferences__hint">Шёпот остаётся мельче обычной речи</div>
+            <div className="GamePreferences__hint">
+              {runechatPixelFont
+                ? 'Для Tiny5 размер не меняется'
+                : 'Шёпот мельче обычной речи, кроме самого мелкого размера'}
+            </div>
           </Stack.Item>
           <Stack.Item>
             <Dropdown
               width="160px"
+              disabled={runechatPixelFont}
               options={RUNECHAT_SIZE_OPTIONS.map(o => o.label)}
               selected={selectedRunechatSize}
               onSelected={value => {
@@ -467,6 +474,29 @@ export const GraphicsSection = (props) => {
                 if (opt) act('set_runechat_val', { flag: 'runechat_font', value: opt.value });
               }}
             />
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item>
+        <Stack align="center" fill className="GamePreferences__row">
+          <Stack.Item grow basis={0}>
+            <div className="GamePreferences__label">Пример реплики</div>
+            <div className="GamePreferences__hint">
+              {data.runechat_preview_available
+                ? 'Реплика с текущими настройками появится над вашим персонажем, её увидите только вы'
+                : 'Доступно, когда персонаж на карте'}
+            </div>
+          </Stack.Item>
+          <Stack.Item>
+            <Button
+              icon="comment"
+              width="160px"
+              textAlign="center"
+              disabled={!data.runechat_preview_available}
+              onClick={() => act('runechat_preview')}
+            >
+              Показать пример
+            </Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>

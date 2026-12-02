@@ -83,6 +83,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/runechat_lifespan_percent = 100
 	var/runechat_text_size = RUNECHAT_SIZE_NORMAL
 	var/runechat_font = RUNECHAT_FONT_DEFAULT
+	COOLDOWN_DECLARE(runechat_preview_cooldown)
 	/// Custom Keybindings
 	var/list/key_bindings = list()
 	/// List with a key string associated to a list of keybindings. Unlike key_bindings, this one operates on raw key, allowing for binding a key that triggers regardless of if a modifier is depressed as long as the raw key is sent.
