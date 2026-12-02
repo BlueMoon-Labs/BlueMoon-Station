@@ -1368,3 +1368,203 @@ $rad-core: rgba(215, 255, 185, 1);
     transform: translate3d(25%, 20%, 0) scale(1.15);
   }
 }
+
+// ============================================================
+// Голосетка: неподвижная сетка проектора, по ней сверху вниз
+// проходит полоса развёртки, излучатель внизу дышит.
+// ============================================================
+
+$holo-line: rgba(70, 210, 240, 0.34);
+
+.Chat.Chat--bgAnim-holo {
+  #{$L1} {
+    will-change: auto;
+    background-size: 28px 28px;
+    background-image:
+      linear-gradient(90deg, $holo-line 0 1px, transparent 1px),
+      linear-gradient(180deg, $holo-line 0 1px, transparent 1px);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), #000 75%);
+  }
+
+  // Полоса - верх слоя высотой 30% окна, сдвиг считается от этой высоты.
+  #{$L2} {
+    inset: 0 0 auto;
+    height: 30%;
+    background-image: linear-gradient(180deg, transparent,
+      rgba(110, 225, 250, 0.3) 70%, rgba(170, 240, 255, 0.62) 92%, transparent);
+    animation: bgHoloScan 9s linear infinite;
+  }
+
+  #{$L3} {
+    will-change: auto;
+    background-image: radial-gradient(ellipse 70% 45% at 50% 100%,
+      rgba(70, 210, 240, 0.5) 0%, rgba(70, 210, 240, 0.14) 55%, transparent 100%);
+    animation: bgBreathe 24s ease-in-out infinite;
+  }
+}
+
+@include light-theme-dim('holo', brightness(0.5) saturate(1.5));
+
+@keyframes bgHoloScan {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 334%, 0);
+  }
+}
+
+// ============================================================
+// Криокапсула: холодная толща, вверх поднимаются пузырьки и
+// покачиваются не в такт.
+// ============================================================
+
+// Пузырёк: прозрачная середина, светлый ободок.
+@function bubble($r, $x, $y, $a) {
+  @return radial-gradient($r $r at $x $y, rgba(200, 240, 255, $a * 0.2) 0%,
+    rgba(200, 240, 255, $a * 0.08) 50%, rgba(225, 248, 255, $a) 74%, transparent 100%);
+}
+
+.Chat.Chat--bgAnim-cryo {
+  #{$L1} {
+    will-change: auto;
+    background-image: linear-gradient(180deg,
+      rgba(120, 200, 235, 0.1), rgba(50, 140, 200, 0.34));
+  }
+
+  #{$L2} {
+    @include flakes(160px, 180px, 0px, -360px);
+    animation: bgCryoFar 26s linear infinite;
+
+    &::before {
+      background-image:
+        bubble(3px, 30px, 40px, 0.75),
+        bubble(2.5px, 110px, 100px, 0.7),
+        bubble(3.5px, 70px, 160px, 0.7);
+      animation: bgSwayXSmall 13s ease-in-out -5s infinite;
+    }
+  }
+
+  #{$L3} {
+    @include flakes(220px, 260px, 0px, -520px);
+    animation: bgCryoNear 18s linear infinite;
+
+    &::before {
+      background-image:
+        bubble(7px, 40px, 60px, 0.95),
+        bubble(5px, 150px, 170px, 0.9),
+        bubble(6px, 95px, 236px, 0.85);
+      animation: bgSwayXSmall 9s ease-in-out infinite;
+    }
+
+    &::after {
+      background-image:
+        bubble(4px, 190px, 30px, 0.85),
+        bubble(5.5px, 20px, 140px, 0.9);
+      animation: bgSwayXSmall 11.4s ease-in-out -3s infinite;
+    }
+  }
+}
+
+@include light-theme-dim('cryo', brightness(0.5) saturate(1.5));
+
+@include drift-keyframes(bgCryoFar, 0px, -360px);
+@include drift-keyframes(bgCryoNear, 0px, -520px);
+
+// ============================================================
+// Орбита: внизу край газового гиганта с каймой атмосферы, над ним
+// медленно плывут звёзды, атмосфера дышит.
+// ============================================================
+
+.Chat.Chat--bgAnim-orbit {
+  #{$L1} {
+    @include tile-layer(200px, 200px, -400px, 0px);
+    background-image:
+      dot(1.2px, 20px, 40px, rgba(255, 255, 255, 0.95)),
+      dot(1.1px, 120px, 90px, rgba(210, 225, 255, 0.9)),
+      dot(1.3px, 70px, 160px, rgba(255, 245, 225, 0.95)),
+      dot(1px, 170px, 20px, rgba(255, 255, 255, 0.85)),
+      dot(1px, 160px, 130px, rgba(220, 230, 255, 0.8));
+    animation: bgOrbitStars 160s linear infinite;
+  }
+
+  // Край планеты: эллипс шире окна, его верх на 80% высоты.
+  #{$L2} {
+    will-change: auto;
+    background-image: radial-gradient(ellipse 160% 120% at 50% 140%,
+      rgba(25, 45, 80, 1) 0%, rgba(45, 85, 130, 1) 40%, rgba(85, 140, 190, 1) 49.2%,
+      rgba(160, 215, 255, 0.9) 50%, rgba(110, 180, 240, 0.32) 51.5%, transparent 56%);
+  }
+
+  #{$L3} {
+    will-change: auto;
+    background-image: radial-gradient(ellipse 90% 34% at 50% 82%,
+      rgba(140, 200, 255, 0.42), transparent 70%);
+    animation: bgBreathe 40s ease-in-out infinite;
+  }
+}
+
+@include light-theme-dim('orbit', brightness(0.45) saturate(1.3), 0.7);
+
+@include drift-keyframes(bgOrbitStars, -400px, 0px);
+
+// ============================================================
+// Блюспейс: лучи разлома медленно закручиваются вокруг ядра,
+// второй слой крутится навстречу.
+// ============================================================
+
+.Chat.Chat--bgAnim-bluespace {
+  #{$L1} {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    margin: -75vmax 0 0 -75vmax;
+    background-image: repeating-conic-gradient(from 0deg,
+      rgba(60, 110, 255, 0) 0deg, rgba(85, 145, 255, 0.6) 22deg, rgba(60, 110, 255, 0) 45deg);
+    mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+    animation: bgBluespaceSpin 60s linear infinite;
+  }
+
+  #{$L2} {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 110vmax;
+    height: 110vmax;
+    margin: -55vmax 0 0 -55vmax;
+    background-image: repeating-conic-gradient(from 10deg,
+      rgba(150, 90, 255, 0) 0deg, rgba(160, 110, 255, 0.45) 15deg, rgba(150, 90, 255, 0) 30deg);
+    mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+    animation: bgBluespaceSpinBack 44s linear infinite;
+  }
+
+  #{$L3} {
+    background-image: radial-gradient(circle 130px at 50% 50%,
+      rgba(210, 230, 255, 0.85) 0%, rgba(90, 140, 255, 0.35) 40%, transparent 100%);
+    animation: bgPulseCore 21.6s ease-in-out infinite;
+  }
+}
+
+.theme-light .Chat.Chat--bgAnim-bluespace > .ChatBg {
+  opacity: calc(var(--chat-bg-anim-opacity, 0.5) * 0.6);
+}
+
+@keyframes bgBluespaceSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bgBluespaceSpinBack {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}

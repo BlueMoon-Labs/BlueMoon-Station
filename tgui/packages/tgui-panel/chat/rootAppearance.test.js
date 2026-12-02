@@ -11,6 +11,7 @@ const BASE = {
   fontWeight: 400,
   letterSpacing: 0,
   borderRadius: 8,
+  messageBacking: 0,
 };
 
 test('custom props of default settings', () => {
@@ -21,7 +22,15 @@ test('custom props of default settings', () => {
     '--chat-font-weight': '400',
     '--chat-letter-spacing': '0px',
     '--chat-border-radius': '8px',
+    '--chat-msg-backing': null,
   });
+});
+
+test('message backing is a percentage, none at zero', () => {
+  const backing = value => getChatCustomProps({ ...BASE, messageBacking: value })['--chat-msg-backing'];
+  expect(backing(35)).toBe('35%');
+  expect(backing(0)).toBeNull();
+  expect(backing(undefined)).toBeNull();
 });
 
 test('animation speed comes from the speed list', () => {

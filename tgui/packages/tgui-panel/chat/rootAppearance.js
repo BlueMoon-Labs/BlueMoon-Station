@@ -26,6 +26,8 @@ export const getChatCustomProps = settings => {
     '--chat-font-weight': String(settings.fontWeight),
     '--chat-letter-spacing': settings.letterSpacing + 'px',
     '--chat-border-radius': settings.borderRadius + 'px',
+    '--chat-msg-backing': settings.messageBacking > 0
+      ? settings.messageBacking + '%' : null,
   };
 };
 

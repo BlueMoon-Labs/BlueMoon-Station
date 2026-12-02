@@ -36,6 +36,8 @@ const initialState = {
   fontWeight: 400,
   letterSpacing: 0,
   borderRadius: 8,
+  // Подложка под сообщениями, % плотности; 0 - нет
+  messageBacking: 0,
   // Кастомизация стилей сообщений: { [styleId]: { color, disabled } }
   styleOverrides: {},
   spanAnimations: true,

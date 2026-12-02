@@ -130,7 +130,7 @@ describe('chat presets', () => {
       // Концы расходятся, но скачок не виден: оба конца прозрачны, поворот
       // на целые обороты или полоса за краем окна.
       const hidden = ['bgRadFlashA', 'bgRadFlashB', 'bgMeteor', 'bgCrtRoll',
-        'bgBeaconSpin'];
+        'bgBeaconSpin', 'bgHoloScan', 'bgBluespaceSpin', 'bgBluespaceSpinBack'];
       for (const name of keyframeNames(bg, 'bg[A-Za-z]+')) {
         if (alternate.has(name) || hidden.includes(name)) {
           continue;
@@ -188,8 +188,8 @@ describe('chat presets', () => {
     const names = [...Object.values(TYPE_ANIM_KEYFRAMES), 'chatScannerBar'];
     for (const name of names) {
       const allowed = ['opacity', 'transform', 'filter'];
-      // Печать и створки шлюза режут блок, это движение по краю.
-      if (name === 'chatTeletype' || name === 'chatAirlock') {
+      // Печать, створки шлюза и гермозатвор режут блок, это движение по краю.
+      if (['chatTeletype', 'chatAirlock', 'chatShutter'].includes(name)) {
         allowed.push('clip-path');
       }
       expect([name, frames[name].filter(p => !allowed.includes(p))])
@@ -270,7 +270,8 @@ describe('chat presets', () => {
     expect(offenders).toEqual([]);
   });
   test.each(['seccon', 'syndicate', 'bridge', 'medbay', 'engineering',
-    'cargo', 'centcom', 'blackbox'])('highlighted line keeps text in place in %s', id => {
+    'cargo', 'centcom', 'blackbox', 'holo', 'emergency', 'nightshift',
+    'chapel', 'bar'])('highlighted line keeps text in place in %s', id => {
     const presets = fs.readFileSync(
       path.join(stylesDir, 'ChatPresets.scss'), 'utf8');
     const rule = presets.match(new RegExp('\\.Chat--style-' + id

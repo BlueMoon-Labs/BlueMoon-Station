@@ -21,6 +21,13 @@ export const TYPE_ANIM_TIMING = {
   develop: 'cubic-bezier(0.3, 0.6, 0.4, 1)',
   scanner: 'cubic-bezier(0.4, 0, 0.6, 1)',
   lamp: 'linear',
+  pneumo: 'cubic-bezier(0.2, 0.8, 0.3, 1)',
+  shutter: 'cubic-bezier(0.55, 0, 0.25, 1)',
+  stamp: 'linear',
+  hologram: 'linear',
+  swing: 'cubic-bezier(0.3, 0.6, 0.4, 1)',
+  flap: 'cubic-bezier(0.35, 0.7, 0.4, 1)',
+  heartbeat: 'linear',
 };
 
 // Печать и мигание лампы читаются дольше остальных, но не дольше

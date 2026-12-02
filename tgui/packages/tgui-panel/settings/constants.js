@@ -145,6 +145,11 @@ export const CHAT_STYLES = [
   { id: 'cargo', name: 'Снабжение' },
   { id: 'centcom', name: 'ЦентКом' },
   { id: 'blackbox', name: 'Чёрный ящик (тёмная тема)' },
+  { id: 'holo', name: 'Голопроектор' },
+  { id: 'emergency', name: 'Аварийный свет' },
+  { id: 'nightshift', name: 'Ночная смена' },
+  { id: 'chapel', name: 'Капелла' },
+  { id: 'bar', name: 'Бар' },
 ];
 
 export const CHAT_ANIMATIONS = [
@@ -164,6 +169,13 @@ export const CHAT_ANIMATIONS = [
   { id: 'develop', name: 'Проявка' },
   { id: 'scanner', name: 'Сканер' },
   { id: 'lamp', name: 'Лампа' },
+  { id: 'pneumo', name: 'Пневмопочта' },
+  { id: 'shutter', name: 'Гермозатвор' },
+  { id: 'stamp', name: 'Штамп' },
+  { id: 'hologram', name: 'Голограмма' },
+  { id: 'swing', name: 'Качели' },
+  { id: 'flap', name: 'Табло' },
+  { id: 'heartbeat', name: 'Сердцебиение' },
 ];
 
 // Типы сообщений для вкладки "Каналы". type - id из chat/constants.js.
@@ -199,6 +211,13 @@ export const TYPE_ANIM_KEYFRAMES = {
   develop: 'chatDevelop',
   scanner: 'chatScanner',
   lamp: 'chatLamp',
+  pneumo: 'chatPneumo',
+  shutter: 'chatShutter',
+  stamp: 'chatStamp',
+  hologram: 'chatHologram',
+  swing: 'chatSwing',
+  flap: 'chatFlap',
+  heartbeat: 'chatHeartbeat',
 };
 
 export const RECOMMENDED_TYPE_OVERRIDES = {
@@ -263,6 +282,10 @@ export const CHAT_BG_ANIMATIONS = [
   { id: 'vents', name: 'Вентиляция' },
   { id: 'dust', name: 'Пыль астероидов' },
   { id: 'radiation', name: 'Радиация' },
+  { id: 'holo', name: 'Голосетка' },
+  { id: 'cryo', name: 'Криокапсула' },
+  { id: 'orbit', name: 'Орбита' },
+  { id: 'bluespace', name: 'Блюспейс' },
 ];
 
 export const FONTS_DISABLED = "Default";

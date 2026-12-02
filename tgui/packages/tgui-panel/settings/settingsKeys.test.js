@@ -26,7 +26,8 @@ const RESETS = [
     keys: ['chatStyle', 'chatAnimation', 'chatAnimSpeed', 'chatBgAnimation',
       'chatBgAnimOpacity', 'chatBgColor', 'chatTextColor', 'chatAccentColor',
       'smoothScroll', 'hoverEffect', 'textGlow', 'textGlowColor',
-      'messageSpacing', 'fontWeight', 'letterSpacing', 'borderRadius'],
+      'messageSpacing', 'fontWeight', 'letterSpacing', 'borderRadius',
+      'messageBacking'],
   },
   {
     Tab: SettingsTextStyles,
@@ -62,6 +63,7 @@ const CHANGED = {
   chatTextColor: '#eeeeee', chatAccentColor: '#00ff00', smoothScroll: true,
   hoverEffect: true, textGlow: 'soft', textGlowColor: '#ff0000',
   messageSpacing: 5, fontWeight: 700, letterSpacing: 1, borderRadius: 2,
+  messageBacking: 40,
   styleOverrides: { emote: { color: '#112233' } }, spanAnimations: false,
   typeOverrides: { radio: { border: '#111111' } }, gameEffectsEnabled: false,
   gameEffects: { tremble: false }, settleOldAnimations: false,

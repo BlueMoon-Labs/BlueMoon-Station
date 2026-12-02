@@ -180,6 +180,20 @@ describe.each(['dark', 'light'])('%s theme', theme => {
         .toEqual([id, expect.stringContaining(ACCENT)]);
     });
 
+  // Подложка берёт фон стиля, без него - фон темы.
+  test.each([
+    ['holo', { dark: '#07141c', light: '#e4f2f6' }],
+    ['blackbox', { dark: '#060504', light: '#060504' }],
+    ['ntfax', { dark: '#f3efe4', light: '#f3efe4' }],
+    ['classic', { dark: '#000', light: '#fff' }],
+  ])('message backing of %s takes the style background', (id, colors) => {
+    const backing = '\n.Chat { --chat-msg-backing: 40%; }';
+    const { message } = mount(theme, 'Chat--style-' + id, '');
+    expect(resolved(rulesWith({}, backing), message, 'box-shadow'))
+      .toBe('inset 0 0 0 100vmax color-mix(in srgb, ' + colors[theme]
+        + ' 40%, transparent)');
+  });
+
   test('vaporwave stripe and cyberpunk badge follow the accent', () => {
     const rules = rulesWith({}, accented);
     const vapor = mount(theme, 'Chat--style-vaporwave', '');

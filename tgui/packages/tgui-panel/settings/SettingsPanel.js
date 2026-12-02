@@ -728,6 +728,7 @@ export const SettingsAppearance = (props) => {
     fontWeight,
     letterSpacing,
     borderRadius,
+    messageBacking,
   } = useSelector(selectSettings);
   const dispatch = useDispatch();
   const selectedStyle = CHAT_STYLES.find(s => s.id === chatStyle);
@@ -937,6 +938,25 @@ export const SettingsAppearance = (props) => {
             }))}
           />
         </LabeledList.Item>
+        <LabeledList.Item label="Подложка сообщений">
+          <Tooltip
+            content={'Закрывает фон и его анимацию под каждым сообщением'
+              + ' цветом фона чата. Чем больше, тем плотнее.'}>
+            <NumberInput
+              width="4em"
+              step={5}
+              stepPixelSize={8}
+              minValue={0}
+              maxValue={80}
+              value={messageBacking}
+              unit="%"
+              format={value => toFixed(value)}
+              onChange={(e, value) => dispatch(updateSettings({
+                messageBacking: value,
+              }))}
+            />
+          </Tooltip>
+        </LabeledList.Item>
       </LabeledList>
       <Divider />
       <Button.Checkbox
@@ -977,6 +997,7 @@ export const SettingsAppearance = (props) => {
           fontWeight: 400,
           letterSpacing: 0,
           borderRadius: 8,
+          messageBacking: 0,
         }))}>
         Сбросить оформление
       </Button>
