@@ -5,6 +5,10 @@
  */
 
 export const HIGHLIGHT_SET_LIMIT = 10;
+// Всё едет в серверном сохранении панели (предел 16 КБ вместе с пресетами
+// и вкладками), кириллица в нём весит вдвое: потолки на длину текста.
+export const HIGHLIGHT_TEXT_MAX = 120;
+export const FILTER_TEXT_MAX = 250;
 export const DEFAULT_HIGHLIGHT_COLOR = '#ffdd44';
 
 export const FILTER_MODE_COLLAPSE = 'collapse';
@@ -16,6 +20,9 @@ export const LEGACY_HIGHLIGHT_KEYS = ['highlightText', 'highlightColor',
   'highlightSoundEnabled', 'matchWord', 'matchCase'];
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+
+export const clampText = (value, max) => (typeof value === 'string'
+  ? value.slice(0, max) : '');
 
 export const createHighlightSet = (id, patch = {}) => ({
   id,
@@ -32,7 +39,7 @@ export const DEFAULT_HIGHLIGHT_SETS = [createHighlightSet(1)];
 
 const sanitizeSet = (set, id) => createHighlightSet(id, {
   enabled: set.enabled !== false,
-  text: typeof set.text === 'string' ? set.text : '',
+  text: clampText(set.text, HIGHLIGHT_TEXT_MAX),
   color: HEX_COLOR.test(set.color) ? set.color : DEFAULT_HIGHLIGHT_COLOR,
   sound: !!set.sound,
   matchWord: !!set.matchWord,
@@ -100,8 +107,8 @@ export const migrateHighlightSettings = settings => {
     result.filterMode = FILTER_MODE_COLLAPSE;
   }
   for (const key of ['filterWords', 'filterNames']) {
-    if (key in result && typeof result[key] !== 'string') {
-      result[key] = '';
+    if (key in result) {
+      result[key] = clampText(result[key], FILTER_TEXT_MAX);
     }
   }
   return result;

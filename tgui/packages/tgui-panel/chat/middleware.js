@@ -8,7 +8,7 @@ import { storage } from 'common/storage';
 import DOMPurify from 'dompurify';
 
 import { flushSaveToServer, getLastSavedAt, scheduleSaveToServer } from '../serverState';
-import { loadSettings, updateSettings } from '../settings/actions';
+import { loadSettings, setServerSaveError, updateSettings } from '../settings/actions';
 import { MESSAGE_STYLES } from '../settings/constants';
 import { RADIO_JOB_DEFAULTS } from '../settings/radioJobs';
 import { selectSettings } from '../settings/selectors';
@@ -439,6 +439,7 @@ export const chatMiddleware = store => {
         payload?.reason,
         'size:',
         payload?.size);
+      store.dispatch(setServerSaveError(Number(payload?.size) || 1));
       return next(action);
     }
     if (type === 'chat/message') {

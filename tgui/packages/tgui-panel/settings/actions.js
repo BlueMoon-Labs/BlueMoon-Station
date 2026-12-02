@@ -11,3 +11,5 @@ export const loadSettings = createAction('settings/load');
 export const changeSettingsTab = createAction('settings/changeTab');
 export const toggleSettings = createAction('settings/toggle');
 export const openChatSettings = createAction('settings/openChatTab');
+// Размер отвергнутого сохранения панели в байтах, 0 - сохранилось.
+export const setServerSaveError = createAction('settings/serverSaveError');

@@ -5,7 +5,7 @@
  */
 
 import { COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW } from '../chat/constants';
-import { changeSettingsTab, loadSettings, openChatSettings, toggleSettings, updateSettings } from './actions';
+import { changeSettingsTab, loadSettings, openChatSettings, setServerSaveError, toggleSettings, updateSettings } from './actions';
 import { FONTS, SETTINGS_TABS } from './constants';
 import { DEFAULT_HIGHLIGHT_SETS, FILTER_MODE_COLLAPSE, migrateHighlightSettings } from './highlightSets';
 import { RADIO_JOB_DEFAULTS } from './radioJobs';
@@ -95,6 +95,19 @@ export const settingsReducer = (state = initialState, action) => {
       ...state,
       ...settings,
       version: state.version,
+    };
+  }
+  if (type === setServerSaveError.type) {
+    const size = payload || 0;
+    if ((state.view.serverSaveError || 0) === size) {
+      return state;
+    }
+    return {
+      ...state,
+      view: {
+        ...state.view,
+        serverSaveError: size,
+      },
     };
   }
   if (type === toggleSettings.type) {

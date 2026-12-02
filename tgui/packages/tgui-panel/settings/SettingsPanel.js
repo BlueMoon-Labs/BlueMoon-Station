@@ -7,17 +7,18 @@
 import { toFixed } from 'common/math';
 import { useDispatch, useSelector } from 'common/redux';
 import { useState } from 'react';
-import { Box, Button, ColorPicker, Divider, Dropdown, Flex, Icon, Input, LabeledList, NumberInput, Section, Stack, Tabs, TextArea, Tooltip } from 'tgui/components';
+import { Box, Button, ColorPicker, Divider, Dropdown, Flex, Icon, Input, LabeledList, NoticeBox, NumberInput, Section, Stack, Tabs, TextArea, Tooltip } from 'tgui/components';
 
 import { ChatPageSettings } from '../chat';
 import { clearChat, rebuildChat, saveChatToDisk } from '../chat/actions';
+import { PANEL_STATE_MAX_BYTES } from '../serverState';
 import { THEMES } from '../themes';
 import { changeSettingsTab, updateSettings } from './actions';
 import { decodeAppearance, encodeAppearance } from './appearanceCode';
 import { AppearancePresets } from './AppearancePresets';
 import { ChatPreview } from './ChatPreview';
 import { CHAT_ANIM_SPEEDS, CHAT_ANIMATIONS, CHAT_BG_ANIMATIONS, CHAT_STYLES, FONTS, MESSAGE_LIMITS, MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLE_FONTS, MESSAGE_STYLES, SETTINGS_TABS, TEXT_GLOW_OPTIONS, TIME_DIVIDER_INTERVALS, TIMESTAMP_FORMATS } from './constants';
-import { selectActiveTab, selectSettings } from './selectors';
+import { selectActiveTab, selectServerSaveError, selectSettings } from './selectors';
 import { SettingsChannels } from './SettingsChannels';
 import { SettingsCombine } from './SettingsCombine';
 import { SettingsEffects } from './SettingsEffects';
@@ -137,6 +138,20 @@ export const ColorInput = (props) => {
   );
 };
 
+const ServerSaveError = () => {
+  const size = useSelector(selectServerSaveError);
+  if (!size) {
+    return null;
+  }
+  return (
+    <NoticeBox danger mb={1}>
+      Настройки чата не сохранились на сервере: слишком много данных
+      {' '}- {size} из {PANEL_STATE_MAX_BYTES} байт. Удалите лишние пресеты,
+      наборы подсветки или вкладки.
+    </NoticeBox>
+  );
+};
+
 export const SettingsPanel = (props) => {
   const activeTab = useSelector(selectActiveTab);
   const dispatch = useDispatch();
@@ -163,6 +178,7 @@ export const SettingsPanel = (props) => {
         grow={1}
         basis={0}
         overflowY="auto">
+        <ServerSaveError />
         {activeTab === 'general' && (
           <SettingsGeneral />
         )}

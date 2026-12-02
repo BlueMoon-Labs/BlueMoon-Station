@@ -1,5 +1,5 @@
 import { loadSettings, updateSettings } from './actions';
-import { HIGHLIGHT_SET_LIMIT, LEGACY_HIGHLIGHT_KEYS } from './highlightSets';
+import { FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX, LEGACY_HIGHLIGHT_KEYS } from './highlightSets';
 import { settingsReducer } from './reducer';
 
 const load = (payload, state) => settingsReducer(state, loadSettings(payload));
@@ -65,6 +65,20 @@ describe('highlight sets migration', () => {
       .toBe(HIGHLIGHT_SET_LIMIT);
     expect(state.filterMode).toBe('collapse');
     expect(state.filterWords).toBe('');
+  });
+
+  test('overlong texts are cut to the limits', () => {
+    const state = load({
+      version: 8,
+      highlightSets: [{ id: 1, text: 'к'.repeat(500) }],
+      filterWords: 'с'.repeat(900),
+      filterNames: 'б'.repeat(900),
+    });
+    expect(state.highlightSets[0].text).toHaveLength(HIGHLIGHT_TEXT_MAX);
+    expect(state.filterWords).toHaveLength(FILTER_TEXT_MAX);
+    expect(state.filterNames).toHaveLength(FILTER_TEXT_MAX);
+    const legacy = load({ version: 7, highlightText: 'к'.repeat(500) });
+    expect(legacy.highlightSets[0].text).toHaveLength(HIGHLIGHT_TEXT_MAX);
   });
 
   test('defaults keep today behaviour: one empty set, nothing hidden', () => {

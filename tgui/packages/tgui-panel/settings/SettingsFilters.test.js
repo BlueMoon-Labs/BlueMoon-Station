@@ -2,9 +2,11 @@ import { setGlobalStore } from 'common/redux';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { setServerSaveError } from './actions';
 import { createHighlightSet, HIGHLIGHT_SET_LIMIT } from './highlightSets';
 import { settingsReducer } from './reducer';
 import { SettingsFilters } from './SettingsFilters';
+import { SettingsPanel } from './SettingsPanel';
 
 const DEFAULTS = settingsReducer(undefined, { type: 'init' });
 
@@ -30,7 +32,7 @@ const render = (settings) => {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
-  act(() => root.render(<SettingsFilters />));
+  act(() => root.render(settings.view ? <SettingsPanel /> : <SettingsFilters />));
   mounted.push({ root, container });
   const click = (node) => act(() => node.dispatchEvent(
     new MouseEvent('click', { bubbles: true })));
@@ -80,4 +82,16 @@ test('filter mode buttons send the mode', () => {
   expect(last()).toEqual({ filterMode: 'hide' });
   click(button('Свернуть'));
   expect(last()).toEqual({ filterMode: 'collapse' });
+});
+
+test('the panel warns about a refused server save until it clears', () => {
+  const view = { visible: true, activeTab: 'filters', serverSaveError: 20000 };
+  const { container } = render({ view });
+  expect(container.querySelector('.NoticeBox').textContent)
+    .toContain('20000 из 16384 байт');
+  const cleared = settingsReducer({ ...DEFAULTS, view },
+    setServerSaveError(0));
+  expect(cleared.view.serverSaveError).toBe(0);
+  const { container: after } = render({ view: cleared.view });
+  expect(after.querySelector('.NoticeBox')).toBeNull();
 });

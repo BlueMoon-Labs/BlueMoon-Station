@@ -140,6 +140,16 @@ describe('chatMiddleware applySettings diffing', () => {
     await flushPromises();
   });
 
+  test('a refused server save shows its size in the settings', async () => {
+    const store = createTestStore();
+    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    store.dispatch({ type: 'panel/state_error',
+      payload: { reason: 'too_large', size: 20000 } });
+    expect(store.getState().settings.view.serverSaveError).toBe(20000);
+    consoleSpy.mockRestore();
+    await flushPromises();
+  });
+
   test('first dispatch applies all renderer methods', async () => {
     const store = createTestStore();
     store.dispatch(updateSettings({ highlightText: 'foo' }));

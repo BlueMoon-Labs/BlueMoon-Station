@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'common/redux';
 import { Box, Button, Input, LabeledList, Section, Stack } from 'tgui/components';
 
 import { updateSettings } from './actions';
-import { createHighlightSet, DEFAULT_HIGHLIGHT_COLOR, FILTER_MODE_COLLAPSE, FILTER_MODE_HIDE, HIGHLIGHT_SET_LIMIT, nextHighlightSetId } from './highlightSets';
+import { clampText, createHighlightSet, DEFAULT_HIGHLIGHT_COLOR, FILTER_MODE_COLLAPSE, FILTER_MODE_HIDE, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX, nextHighlightSetId } from './highlightSets';
 import { selectSettings } from './selectors';
 import { ColorInput } from './SettingsPanel';
 
@@ -48,7 +48,10 @@ const HighlightSetRow = (props) => {
             fluid
             value={set.text}
             placeholder="слова через запятую"
-            onChange={(e, value) => onPatch({ text: value })} />
+            maxLength={HIGHLIGHT_TEXT_MAX}
+            onChange={(e, value) => onPatch({
+              text: clampText(value, HIGHLIGHT_TEXT_MAX),
+            })} />
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -117,8 +120,9 @@ export const SettingsFilters = (props) => {
           </Button>
         )}>
         <Box color="label" mb={1}>
-          Слова и фразы от двух букв, через запятую. Если слово есть
-          в нескольких наборах, красит верхний.
+          Слова и фразы от двух букв, через запятую, до {HIGHLIGHT_TEXT_MAX}
+          {' '}знаков в наборе. Если слово есть в нескольких наборах, красит
+          верхний.
         </Box>
         {sets.map((set, index) => (
           <HighlightSetRow
@@ -146,8 +150,9 @@ export const SettingsFilters = (props) => {
               fluid
               value={filterWords}
               placeholder="спойлер, реклама"
+              maxLength={FILTER_TEXT_MAX}
               onChange={(e, value) => dispatch(updateSettings({
-                filterWords: value,
+                filterWords: clampText(value, FILTER_TEXT_MAX),
               }))} />
           </LabeledList.Item>
           <LabeledList.Item label="Игроки">
@@ -155,8 +160,9 @@ export const SettingsFilters = (props) => {
               fluid
               value={filterNames}
               placeholder="имя персонажа или ckey"
+              maxLength={FILTER_TEXT_MAX}
               onChange={(e, value) => dispatch(updateSettings({
-                filterNames: value,
+                filterNames: clampText(value, FILTER_TEXT_MAX),
               }))} />
           </LabeledList.Item>
           <LabeledList.Item label="Как скрывать">
@@ -174,7 +180,8 @@ export const SettingsFilters = (props) => {
           </LabeledList.Item>
         </LabeledList>
         <Box color="label" mt={1}>
-          Через запятую, целыми словами. Игрок - имя персонажа в речи,
+          Через запятую, целыми словами, до {FILTER_TEXT_MAX} знаков
+          в поле. Игрок - имя персонажа в речи,
           эмоутах и LOOC или ckey в OOC. Тикеты, ПМ, админские сообщения
           и объявления не скрываются никогда. Скрытое не звучит и не
           считается непрочитанным.
