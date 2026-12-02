@@ -479,12 +479,16 @@
 
 /obj/item/nail_file
 	name = "nail file"
-	desc = "Пилка для заточки когтей. Примените её к когтям или используйте в активной руке, чтобы подпилить когти на другой руке."
-	icon = 'modular_bluemoon/icons/obj/tools_wirebrush.dmi'
-	icon_state = "wirebrush"
+	desc = "Пилка для заточки когтей. Держите свои коготочки в порядке."
+	icon = 'icons/obj/nail_file.dmi'
+	icon_state = "purple"
 	w_class = WEIGHT_CLASS_TINY
 	item_flags = NOBLUDGEON
 	custom_materials = list(/datum/material/iron = 30)
+
+/obj/item/nail_file/Initialize(mapload)
+	icon_state = pick(cached_icon_states(icon))
+	return ..()
 
 /obj/item/nail_file/attack_self(mob/user)
 	var/obj/item/kitchen/knife/claws/natural/claws = user.get_inactive_held_item()

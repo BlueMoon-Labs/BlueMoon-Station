@@ -276,10 +276,7 @@
 /datum/quirk/retractable_claws/on_spawn()
 	if(!spawn_items)
 		return
-	var/mob/living/carbon/human/holder = quirk_holder
-	var/obj/item/nail_file/file = new(get_turf(holder))
-	if(!holder.equip_to_slot_if_possible(file, ITEM_SLOT_BACKPACK, disable_warning = TRUE))
-		holder.put_in_hands(file)
+	give_item(/obj/item/nail_file, quirk_holder)
 
 /datum/quirk/retractable_claws/remove()
 	var/mob/living/carbon/human/H = quirk_holder
