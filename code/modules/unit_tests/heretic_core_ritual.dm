@@ -399,6 +399,59 @@
 	user.SetParalyzed(0)
 	TEST_ASSERT(heart_kept, "[cuffs ? "Связанному" : "Оглушённому"] еретику сердце ложится в руку или под ноги, а не остаётся под целью: [heart.loc].")
 
+/// Свой клик по сердцу посреди обряда не поднимает его и не срывает обряд; чужая рука поднимает и срывает.
+/datum/unit_test/heretic_hunt_claim/heart_grab_mid_rite/Run()
+	test_level = SSmapping.get_level(run_loc_floor_bottom_left.z)
+	previous_traits = test_level.traits
+	test_level.traits = previous_traits.Copy()
+	test_level.traits[ZTRAIT_STATION] = TRUE
+	var/list/previous_sacrificed = GLOB.heretic_sacrificed_minds.Copy()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/mind/user_mind = allocate_mind()
+	user_mind.current = user
+	user.mind = user_mind
+	var/datum/antagonist/heretic/ritual_fixture/heretic = allocate(/datum/antagonist/heretic/ritual_fixture)
+	heretic.owner = user_mind
+	heretic.silent = TRUE
+	user_mind.antag_datums = list(heretic)
+	heretic.test_return_turf = run_loc_floor_top_right
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/basic)
+	var/obj/item/living_heart/heart = allocate(/obj/item/living_heart, run_loc_floor_bottom_left)
+	TEST_ASSERT(heart.bind(user_mind), "Сердце привязано к еретику.")
+	var/turf/victim_turf = get_step(run_loc_floor_bottom_left, EAST)
+	var/mob/living/carbon/human/victim = allocate_victim(victim_turf)
+	victim.handcuffed = allocate(/obj/item/restraints/handcuffs, victim)
+	victim.update_handcuffed()
+	heretic.set_hunt_target(victim.mind)
+	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human, get_step(victim_turf, NORTH))
+
+	user.put_in_hands(heart)
+	INVOKE_ASYNC(heretic, TYPE_PROC_REF(/datum/antagonist/heretic, begin_heart_rite), user, victim, heart)
+	var/obj/effect/eldritch/big/heart_rite/circle = locate() in victim_turf
+	TEST_ASSERT_NOTNULL(circle, "Под целью проступил круг.")
+	TEST_ASSERT_EQUAL(heart.loc, victim_turf, "Сердце легло под цель.")
+	heart.attack_hand(user)
+	TEST_ASSERT_EQUAL(heart.loc, victim_turf, "Свой клик посреди обряда сердце не поднимает.")
+	TEST_ASSERT(!circle.ritual_interrupted, "Свой клик по сердцу обряд не срывает.")
+	heart.attack_hand(stranger)
+	TEST_ASSERT_EQUAL(heart.loc, stranger, "Чужая рука сердце поднимает.")
+	wait_for_qdeleted(circle, heretic.heart_rite_time(victim) + 3 SECONDS)
+	TEST_ASSERT_EQUAL(heretic.total_sacrifices, 0, "Поднятое чужим сердце срывает обряд.")
+
+	stranger.dropItemToGround(heart, force = TRUE)
+	user.put_in_hands(heart)
+	INVOKE_ASYNC(heretic, TYPE_PROC_REF(/datum/antagonist/heretic, begin_heart_rite), user, victim, heart)
+	circle = locate() in victim_turf
+	TEST_ASSERT_NOTNULL(circle, "Круг проступил снова.")
+	heart.attack_hand(user)
+	wait_for_qdeleted(circle, heretic.heart_rite_time(victim) + 3 SECONDS)
+	TEST_ASSERT_EQUAL(heretic.total_sacrifices, 1, "Обряд, по сердцу которого кликнул сам еретик, доходит до конца.")
+	var/datum/heretic_mansus_visit/visit = GLOB.heretic_mansus_visits[victim.mind]
+	if(visit)
+		allocated += visit
+		visit.finish()
+	GLOB.heretic_sacrificed_minds = previous_sacrificed
+
 /// Эффект, который не смог лечь, не возвращается вызывающему.
 /datum/unit_test/heretic_status_effect_failed_apply/Run()
 	var/mob/living/carbon/human/dummy = allocate(/mob/living/carbon/human)

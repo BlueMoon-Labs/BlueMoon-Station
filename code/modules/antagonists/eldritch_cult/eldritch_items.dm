@@ -75,6 +75,15 @@
 	var/datum/antagonist/heretic/heretic = user.mind.has_antag_datum(/datum/antagonist/heretic)
 	heretic.ensure_hunt_target(user, force_replace = TRUE)
 
+/// Своя рука не снимает сердце с идущего обряда; чужая снимает и срывает.
+/obj/item/living_heart/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
+	var/obj/effect/eldritch/rune = GLOB.heretic_ritual_reservations[src]
+	if(isturf(loc) && rune && rune.ritual_user == user && !rune.ritual_interrupted)
+		balloon_alert(user, "обряд идёт")
+		to_chat(user, span_warning("Сердце держит обряд и не поднимется до его конца. Чтобы прервать обряд, отойдите."))
+		return TRUE
+	return ..()
+
 /obj/item/living_heart/attack(mob/living/target, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1)
 	var/datum/antagonist/heretic/heretic = user.mind?.has_antag_datum(/datum/antagonist/heretic)
 	if(!heretic || !bind(user.mind))
