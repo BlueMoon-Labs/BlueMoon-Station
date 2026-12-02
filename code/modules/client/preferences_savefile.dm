@@ -945,9 +945,11 @@
 	if(!ghost_antag_preferences_initialized)
 		// Keep old accounts eligible for the same ghost polls on their first load.
 		if(ROLE_ALIEN in be_special)
-			be_special[ROLE_NIGHTMARE] = be_special[ROLE_ALIEN] ?? ANTAG_PRIORITY_LOW
+			var/alien_priority = be_special[ROLE_ALIEN]
+			be_special[ROLE_NIGHTMARE] = isnull(alien_priority) ? ANTAG_PRIORITY_LOW : alien_priority
 		if(ROLE_TRAITOR in be_special)
-			be_special[ROLE_FUGITIVE] = be_special[ROLE_TRAITOR] ?? ANTAG_PRIORITY_LOW
+			var/traitor_priority = be_special[ROLE_TRAITOR]
+			be_special[ROLE_FUGITIVE] = isnull(traitor_priority) ? ANTAG_PRIORITY_LOW : traitor_priority
 		be_special[ROLE_SWARMER] = ANTAG_PRIORITY_HIGH
 		be_special[ROLE_GLITCH] = ANTAG_PRIORITY_HIGH
 	screenshake = sanitize_integer(screenshake, 0, 800, initial(screenshake))

@@ -1738,11 +1738,11 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 /datum/unit_test/player_save_json/ghost_antag_preferences/Run()
 	var/savefile/old_preferences = prepare()
 	old_preferences["version"] << 92
-	old_preferences["be_special"] << list(ROLE_ALIEN = ANTAG_PRIORITY_LOW)
+	old_preferences["be_special"] << list(ROLE_ALIEN = ANTAG_PRIORITY_HIGH)
 	TEST_ASSERT(storage.commit(old_preferences), "не создан сейв без отдельных настроек гост-ролей")
 	var/datum/preferences/prefs = new_preferences()
 	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитан старый сейв")
-	TEST_ASSERT_EQUAL(prefs.be_special[ROLE_NIGHTMARE], ANTAG_PRIORITY_LOW, "Кошмар должен унаследовать прежнюю настройку ксеноморфа")
+	TEST_ASSERT_EQUAL(prefs.be_special[ROLE_NIGHTMARE], ANTAG_PRIORITY_HIGH, "Кошмар должен унаследовать высокий приоритет ксеноморфа")
 	TEST_ASSERT(!(ROLE_FUGITIVE in prefs.be_special), "Беглец не должен включаться без прежнего согласия")
 	TEST_ASSERT((ROLE_SWARMER in prefs.be_special) && (ROLE_GLITCH in prefs.be_special), "Доступность прежних гост-опросов без префа должна сохраниться")
 
