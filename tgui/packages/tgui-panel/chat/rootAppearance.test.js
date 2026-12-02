@@ -1,6 +1,6 @@
 import { MESSAGE_STYLES } from '../settings/constants';
 import { RADIO_JOB_IDS } from '../settings/radioJobs';
-import { getChatColorProps, getChatCustomProps, getGameFxRootClasses, getRadioJobRoot, getSettleRootClasses, getStyleOverrideRoot, isGameFxRootClass, isRadioJobRootClass, isStyleOverrideClass } from './rootAppearance';
+import { getChatColorProps, getChatCustomProps, getGameFxRootClasses, getRadioJobRoot, getSettleRootClasses, getStyleOverrideRoot, isGameFxRootClass, isRadioJobRootClass, isStyleOverrideClass, readableTextOn } from './rootAppearance';
 
 const BASE = {
   chatAnimSpeed: 'normal',
@@ -56,7 +56,18 @@ test('empty colors are removed', () => {
     '--chat-bg': '#101010',
     '--chat-text': null,
     '--chat-accent': null,
+    '--chat-accent-text': null,
   });
+});
+
+test('repeat badge text picks the readable side of the accent', () => {
+  expect(getChatColorProps('', '', '#ffff00')['--chat-accent-text'])
+    .toBe('#000');
+  expect(getChatColorProps('', '', '#1f2a44')['--chat-accent-text'])
+    .toBe('#fff');
+  expect(readableTextOn('#dc143c')).toBe('#fff');
+  expect(readableTextOn('#33ff33')).toBe('#000');
+  expect(readableTextOn('red')).toBeNull();
 });
 
 test('style overrides map to root classes and colors', () => {

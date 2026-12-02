@@ -14,12 +14,15 @@ import { clearChat, rebuildChat, saveChatToDisk } from '../chat/actions';
 import { THEMES } from '../themes';
 import { changeSettingsTab, updateSettings } from './actions';
 import { decodeAppearance, encodeAppearance } from './appearanceCode';
+import { AppearancePresets } from './AppearancePresets';
 import { ChatPreview } from './ChatPreview';
 import { CHAT_ANIM_SPEEDS, CHAT_ANIMATIONS, CHAT_BG_ANIMATIONS, CHAT_STYLES, FONTS, MESSAGE_LIMITS, MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLE_FONTS, MESSAGE_STYLES, SETTINGS_TABS, TEXT_GLOW_OPTIONS, TIME_DIVIDER_INTERVALS, TIMESTAMP_FORMATS } from './constants';
 import { selectActiveTab, selectSettings } from './selectors';
 import { SettingsChannels } from './SettingsChannels';
+import { SettingsCombine } from './SettingsCombine';
 import { SettingsEffects } from './SettingsEffects';
 import { SettingsRadioJobs } from './SettingsRadioJobs';
+import { addPresetFromCode, readPresets } from './userPresets';
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
@@ -415,6 +418,8 @@ export const SettingsGeneral = (props) => {
         Отмечать новые сообщения
       </Button.Checkbox>
       <Divider />
+      <SettingsCombine />
+      <Divider />
       <SettingsRadioJobs />
       <Divider />
       <Box>
@@ -659,6 +664,17 @@ export const AppearanceCode = (props) => {
     setInput('');
     setStatus({ color: 'good', text: 'Оформление применено.' });
   };
+  const saveAsPreset = () => {
+    const result = addPresetFromCode(readPresets(settings), input, 'Из кода');
+    if (result.error) {
+      setStatus({ color: 'bad', text: result.error });
+      return;
+    }
+    dispatch(updateSettings({ appearancePresets: result.presets }));
+    setInput('');
+    setStatus({ color: 'good',
+      text: `Код сохранён в «Мои пресеты»: ${result.preset.name}.` });
+  };
   return (
     <Box>
       <Box color="label" mb={0.5}>
@@ -700,6 +716,14 @@ export const AppearanceCode = (props) => {
         disabled={!input.trim()}
         onClick={apply}>
         Применить код
+      </Button>
+      <Button
+        mt={0.5}
+        icon="folder-plus"
+        disabled={!input.trim()}
+        tooltip="Не применяя, сохранить код в «Мои пресеты»"
+        onClick={saveAsPreset}>
+        В мои пресеты
       </Button>
       {status && (
         <Box color={status.color} mt={0.5}>
@@ -983,6 +1007,8 @@ export const SettingsAppearance = (props) => {
       </Button.Checkbox>
       <Divider />
       <ChatPreview />
+      <Divider />
+      <AppearancePresets />
       <Divider />
       <AppearanceCode />
       <Divider />
