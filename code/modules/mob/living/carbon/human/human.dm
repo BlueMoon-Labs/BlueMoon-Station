@@ -583,11 +583,20 @@
 		/obj/item/clothing/head/helmet/space/hardsuit/syndi,
 		/obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi,
 		/obj/item/clothing/head/helmet/swat/inteq,
+		/obj/item/clothing/head/maid/syndicate/inteq,
+		/obj/item/clothing/head/soft/inteq_med,
+		/obj/item/clothing/head/soft/inteq,
+		/obj/item/clothing/head/HoS/inteq_cap,
+		/obj/item/clothing/head/HoS/inteq_vanguard,
+		/obj/item/clothing/head/HoS/inteq_honorable_vanguard,
 		/obj/item/clothing/suit/armor/inteq,
 		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/glasses/hud/security/sunglasses/inteq,
 		/obj/item/clothing/mask/gas/inteq,
 		/obj/item/storage/backpack/security/inteq,
+		/obj/item/storage/backpack/duffelbag/syndie/inteq,
+		/obj/item/storage/backpack/satchel/inteq,
+		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/under/inteq
 	)
 

@@ -115,6 +115,61 @@
 	trait_to_give = null
 	trait_flags = STATION_TRAIT_ABSTRACT
 
+/area/hallway/reactor_leak_test
+	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
+
+/area/reactor_leak_test_room
+	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
+
+/// Коридорные точки на карте входят в общий лимит, а свободные комнаты всё равно получают груз.
+/datum/unit_test/radiation_trait_hallway_limit
+	var/datum/turf_reservation/test_reservation
+	var/datum/space_level/test_level
+	var/list/previous_level_traits
+	var/datum/station_trait/radiation_contamination/leak
+
+/datum/unit_test/radiation_trait_hallway_limit/Destroy()
+	if(previous_level_traits)
+		test_level.traits = previous_level_traits
+	if(!QDELETED(leak))
+		leak.revert()
+	QDEL_NULL(test_reservation)
+	return ..()
+
+/datum/unit_test/radiation_trait_hallway_limit/Run()
+	// За стеновым кордоном: восемь колонок коридора и одна колонка комнаты по семь клеток.
+	test_reservation = SSmapping.RequestBlockReservation(11, 9, border_type_override = /turf/closed/wall)
+	TEST_ASSERT_NOTNULL(test_reservation, "Для проверки лимита нужна отдельная арена")
+	var/list/corner = test_reservation.bottom_left_coords
+	test_level = SSmapping.get_level(corner[3])
+	previous_level_traits = test_level.traits
+	test_level.traits = previous_level_traits.Copy()
+	test_level.traits[ZTRAIT_STATION] = TRUE
+
+	var/area/hallway/reactor_leak_test/hallway = new
+	var/area/reactor_leak_test_room/room = new
+	allocated += list(hallway, room)
+	for(var/turf/open/space/tile in test_reservation.reserved_turfs)
+		var/turf/site = tile.ChangeTurf(/turf/open/floor/plasteel)
+		var/area/destination = (site.x == corner[1] + 1) ? room : hallway
+		destination.contents += site
+
+	var/turf/landmark_site = locate(corner[1] + 2, corner[2] + 1, corner[3])
+	var/obj/effect/landmark/event_spawn/mark = allocate(/obj/effect/landmark/event_spawn, landmark_site)
+	leak = new /datum/station_trait/radiation_contamination/unit_test
+	leak.scatter_contamination(list(mark), list(hallway.type, room.type))
+
+	var/list/sources_by_area = list()
+	for(var/datum/weakref/source_ref as anything in leak.contamination_atoms)
+		var/obj/source = source_ref.resolve()
+		if(source && !istype(source, /obj/item/nuke_core_container))
+			sources_by_area[get_area(source)] += 1
+	TEST_ASSERT(locate(/obj/structure/reagent_dispensers/urbanismbarrel/radium/reactor_leak) in landmark_site, "Событие должно разместить источник в точке карты")
+	TEST_ASSERT_EQUAL(sources_by_area[hallway], 48, "Точка карты и дополнительный груз должны вместе уложиться в лимит коридоров")
+	TEST_ASSERT_EQUAL(sources_by_area[room], 7, "После заполнения коридоров груз должен попасть в комнату")
+
 /// Черта заражения не удерживает удалённые предметы до своей отмены.
 /datum/unit_test/radiation_trait_payload_gc
 	parent_type = /datum/unit_test/gc_rewrite_base
