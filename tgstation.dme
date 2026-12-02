@@ -2672,6 +2672,7 @@
 #include "code\modules\client\preferences_json.dm"
 #include "code\modules\client\preferences_savefile.dm"
 #include "code\modules\client\preferences_tgui.dm"
+#include "code\modules\client\preferences_tgui_antags.dm"
 #include "code\modules\client\preferences_tgui_char.dm"
 #include "code\modules\client\preferences_toggles.dm"
 #include "code\modules\client\preferences_vr.dm"

@@ -26,6 +26,8 @@
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		if(user.client && isnull(user.client.jobbancache))
+			INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(jobban_buildcache), user.client)
 		ui = new(user, src, "GamePreferences")
 		ui.title = "Настройки"
 		ui.open()
@@ -35,6 +37,10 @@
 
 /datum/preferences/ui_state(mob/user)
 	return GLOB.self_state
+
+/datum/preferences/ui_assets()
+	. = ..() || list()
+	. += get_asset_datum(/datum/asset/spritesheet_batched/antag_preferences)
 
 /datum/preferences/ui_data(mob/user)
 	. = list()
@@ -164,14 +170,7 @@
 		.["dementor_on_login"] = !!(mentor_toggles & DEMENTOR_ON_LOGIN)
 		.["dementor_on_deadmin"] = !!(deadmin & DEADMIN_AUTODMENTOR)
 
-	// Antag roles
-	var/list/antag_roles = list()
-	for(var/role in GLOB.special_roles)
-		antag_roles += list(list(
-			"name" = role,
-			"status" = (role in be_special) ? be_special[role] : ANTAG_PRIORITY_DISABLED
-		))
-	.["antag_roles"] = antag_roles
+	. += build_antag_preferences_data(user)
 	.["antag_objective_style"] = antag_objective_style
 	.["antag_objective_styles"] = antag_objective_style_options()
 
@@ -553,12 +552,8 @@
 			save_pref_var("alt_click_turf_mode")
 			return TRUE
 
-		// Antag role toggles
-		if("toggle_antag")
-			if(!set_antag_preference(params["role"], text2num(params["value"])))
-				return
-			save_preferences()
-			return TRUE
+		if("set_antags", "set_antag_priority")
+			return handle_antag_preferences_action(user, action, params)
 
 		if("set_antag_objective_style")
 			var/style = params["value"]

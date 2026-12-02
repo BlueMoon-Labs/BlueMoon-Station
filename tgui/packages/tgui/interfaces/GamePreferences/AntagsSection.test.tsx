@@ -4,7 +4,7 @@ import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 import { backendReducer, backendUpdate } from '../../backend';
 import { AntagsSection } from './AntagsSection';
 
-test('стиль заданий показывает описание выбранного и отправляет новый стиль', () => {
+function renderAntags() {
   const topic = jest.fn();
   (global as any).Byond = { topic };
   const store = createStore(combineReducers({ backend: backendReducer }));
@@ -12,8 +12,16 @@ test('стиль заданий показывает описание выбра
   store.dispatch(backendUpdate({
     config: { interface: 'GamePreferences' },
     data: {
-      antag_roles: [{ name: 'traitor', status: 0 }],
-      no_antag: false,
+      antag_roles: {
+        traitor: { name: 'Предатель', sprite: 'traitor', priority: 1, banned: false },
+        brother: { name: 'Кровный брат', sprite: 'brother', priority: -1, banned: false },
+        wizard: { name: 'Волшебник', sprite: 'wizard', priority: -1, banned: true },
+      },
+      antag_groups: [
+        { name: 'Начало раунда', roles: ['traitor', 'brother', 'wizard'] },
+        { name: 'Позднее прибытие', roles: ['traitor'] },
+      ],
+      no_antag: 0,
       midround_antag: true,
       preferred_chaos_level: 2,
       antag_objective_style: 'quiet',
@@ -25,12 +33,38 @@ test('стиль заданий показывает описание выбра
     },
   }));
   render(<AntagsSection />);
+  return (action: string) => topic.mock.calls
+    .map(([message]) => message)
+    .filter((message) => message.type === `act/${action}`)
+    .map((message) => JSON.parse(message.payload));
+}
+
+test('стиль заданий показывает описание выбранного и отправляет новый стиль', () => {
+  const payloads = renderAntags();
+  expect(screen.queryByText('0')).toBeNull();
   expect(screen.getByText('Стиль заданий')).toBeTruthy();
   expect(screen.getByText('описание тихого')).toBeTruthy();
   expect(screen.getByText('Без убийств')).toBeTruthy();
   fireEvent.click(screen.getByText('Без убийств'));
   fireEvent.click(screen.getByText('Больше убийств'));
-  const acts = topic.mock.calls.map(([message]) => message).filter((message) => message.type === 'act/set_antag_objective_style');
-  expect(acts.length).toBe(1);
-  expect(JSON.parse(acts[0].payload)).toEqual({ value: 'violent' });
+  expect(payloads('set_antag_objective_style')).toEqual([{ value: 'violent' }]);
+});
+
+test('карточки используют общий ключ роли, блокируют бан и отправляют групповые действия', () => {
+  const payloads = renderAntags();
+  const traitorCards = screen.getAllByRole('button', { name: 'Предатель' });
+
+  expect(traitorCards.map((card) => card.getAttribute('aria-pressed'))).toEqual(['true', 'true']);
+  fireEvent.click(traitorCards[1]);
+  fireEvent.click(screen.getByRole('button', { name: 'Волшебник' }));
+  fireEvent.click(screen.getAllByText('Включить все')[0]);
+  fireEvent.click(screen.getAllByText('Выключить все')[0]);
+  fireEvent.click(screen.getAllByLabelText('Приоритет: Предатель')[0]);
+
+  expect(payloads('set_antags')).toEqual([
+    { roles: ['traitor'], enabled: false },
+    { roles: ['traitor', 'brother', 'wizard'], enabled: true },
+    { roles: ['traitor', 'brother', 'wizard'], enabled: false },
+  ]);
+  expect(payloads('set_antag_priority')).toEqual([{ role: 'traitor', value: 0 }]);
 });
