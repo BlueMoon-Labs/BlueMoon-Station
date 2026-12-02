@@ -279,9 +279,11 @@
 /obj/item/reactor_leak_fragment
 	name = "irradiated shielding fragment"
 	desc = "Обломок защитного экрана реактора. Фонит без защитной упаковки; отдел снабжения принимает его на утилизацию."
-	icon = 'icons/obj/mining.dmi'
-	icon_state = "slag"
-	item_state = "slag"
+	icon = 'modular_bluemoon/icons/obj/reactor_shielding_fragment.dmi'
+	icon_state = "shielding_fragment"
+	item_state = "shielding_fragment"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_righthand.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/reactor_leak_fragment/ComponentInitialize()
