@@ -25,6 +25,9 @@ export const SpeechManner = (props) => {
               <Box bold fontSize={1.25}>
                 {current ? current.name : 'Как обычно'}
               </Box>
+              {current && isSilent(current, distort) && (
+                <Box color="average">{SILENT_NOTE}</Box>
+              )}
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -74,13 +77,19 @@ export const SpeechManner = (props) => {
           </Section>
         ))}
         <Box color="label" italic mb={1}>
-          Жестами слова не искажаются; из манер в жестах видны только дрожь и
-          настроение.
+          Жестами слова не искажаются. В жестах видно настроение, дрожь,
+          опьянение, сонливость и боль, а голос и дыхание - нет.
         </Box>
       </Window.Content>
     </Window>
   );
 };
+
+const SILENT_NOTE = 'Без «Искажать слова» эту манеру не слышно.';
+
+/** Манера только искажает слова, а искажение выключено - в речи её не видно. */
+const isSilent = (manner, distort) =>
+  !!manner.has_filter && !manner.has_spans && !distort;
 
 const MannerButton = (props) => {
   const { act } = useBackend();
@@ -99,6 +108,11 @@ const MannerButton = (props) => {
         <Box mt={0.5} italic opacity={0.9}>
           <Box opacity={0.6}>«{manner.example}»</Box>
           <Box>«{manner.example_distorted}»</Box>
+        </Box>
+      )}
+      {isSilent(manner, distort) && (
+        <Box mt={0.5} italic opacity={0.9}>
+          {SILENT_NOTE}
         </Box>
       )}
     </Button>

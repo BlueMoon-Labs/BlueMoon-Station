@@ -279,6 +279,8 @@
 	if(isnewplayer(old_character) && isliving(new_character))
 		apply_antag_opt_in_prefs(GLOB.preferences_datums[ckey(key)])
 
+	if(isliving(old_current) && old_current != new_character)
+		old_current.drop_speech_manner()
 	SEND_SIGNAL(src, COMSIG_MIND_TRANSFER, new_character, old_character)
 	SEND_SIGNAL(new_character, COMSIG_MOB_ON_NEW_MIND)
 	if(update_naga_mobility)

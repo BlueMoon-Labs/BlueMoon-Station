@@ -14,6 +14,7 @@ const base = {
       desc: 'Язык заплетается.',
       group: 'Состояние',
       has_filter: 1,
+      has_spans: 1,
       example: 'Слушай, правда.',
       example_distorted: 'Слуушай, правда.',
     },
@@ -23,8 +24,19 @@ const base = {
       desc: 'Сорванный голос.',
       group: 'Голос',
       has_filter: 0,
+      has_spans: 1,
       example: 'Слушай, правда.',
       example_distorted: 'Слушай, правда.',
+    },
+    {
+      id: 'lisp',
+      name: 'Шепеляво',
+      desc: 'Шпашибо.',
+      group: 'Голос',
+      has_filter: 1,
+      has_spans: 0,
+      example: 'Спасибо.',
+      example_distorted: 'Шпашибо.',
     },
   ],
   selected: null,
@@ -65,6 +77,14 @@ describe('SpeechManner', () => {
     const content = container.textContent || '';
     expect(content).not.toContain('«Слуушай, правда.»');
     expect(content).toContain('Следующую реплику вы скажете');
+  });
+
+  test('манера без оформления при выключенном искажении помечена как неслышная', () => {
+    const note = 'Без «Искажать слова» эту манеру не слышно.';
+    const silent = setup({ distort: 0, selected: 'lisp' }).container.textContent || '';
+    expect(silent.split(note)).toHaveLength(3);
+    const audible = setup({ distort: 1, selected: 'lisp' }).container.textContent || '';
+    expect(audible).not.toContain(note);
   });
 
   test('кнопки шлют select с id, clear и переключатели', () => {

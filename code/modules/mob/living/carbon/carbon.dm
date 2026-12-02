@@ -367,7 +367,7 @@
 		. += SPAN_PAINED
 	if(message_language && initial(message_language.visual_language))
 		return
-	if(getStaminaLoss() >= SPEECH_FX_STAMINA_MIN)
+	if(getStaminaLoss() >= SPEECH_FX_STAMINA_MIN && !HAS_TRAIT(src, TRAIT_NOBREATH))
 		. += SPAN_PANT
 
 /mob/living/carbon/apply_hearing_fx(message, atom/movable/speaker, datum/language/message_language)

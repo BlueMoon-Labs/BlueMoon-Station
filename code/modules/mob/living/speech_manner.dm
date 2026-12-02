@@ -1,6 +1,12 @@
 #define SPEECH_MANNER_GROUP_STATE "Состояние"
 #define SPEECH_MANNER_GROUP_MOOD "Настроение"
 #define SPEECH_MANNER_GROUP_VOICE "Голос"
+#define SPEECH_MANNER_EMOTE_CHANCE 25
+#define SPEECH_MANNER_EMOTE_COOLDOWN (30 SECONDS)
+/// Эмоут манеры идёт следом за репликой, а не перед ней.
+#define SPEECH_MANNER_EMOTE_DELAY (1 SECONDS)
+#define ALERT_SPEECH_MANNER "speech_manner"
+#define SPEECH_MANNER_ALERT_BUBBLE_SHIFT -10
 
 GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 
@@ -44,6 +50,8 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	/// Видна ли манера в жестах: дрожь рук видна, голос - нет.
 	var/shows_in_signs = FALSE
 	var/example = "Слушай, сейчас на станции всё спокойно, правда."
+	/// Эмоут, который манера иногда добавляет после реплики (не чаще SPEECH_MANNER_EMOTE_COOLDOWN).
+	var/emote_key
 
 /// Искажённая реплика; html-сущности, теги, ссылки и знаки эмфазиса не трогаются.
 /datum/speech_manner/proc/distort(message)
@@ -79,6 +87,7 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	group = SPEECH_MANNER_GROUP_STATE
 	spans = list(SPAN_DRUNK)
 	has_filter = TRUE
+	shows_in_signs = TRUE
 
 /datum/speech_manner/drunk/distort_word(list/units, forced, last_word)
 	if(chance(30, forced))
@@ -86,7 +95,7 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	if(prob(10))
 		units = speech_manner_swap_letters(units)
 	if(!last_word && prob(8))
-		units = units + " -ик-"
+		units = units + (speech_manner_is_caps(units) ? " -ИК-" : " -ик-")
 	return units
 
 /datum/speech_manner/nervous
@@ -150,18 +159,18 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 /datum/speech_manner/sleepy
 	id = "sleepy"
 	name = "Сонно"
-	desc = "Протяжно и медленно, с паузами и зевками."
+	desc = "Протяжно и медленно, с паузами, иногда зеваете."
 	group = SPEECH_MANNER_GROUP_STATE
 	spans = list(SPAN_SLEEPY)
 	has_filter = TRUE
+	shows_in_signs = TRUE
+	emote_key = "yawn"
 
 /datum/speech_manner/sleepy/distort_word(list/units, forced, last_word)
 	if(chance(25, forced))
 		units = speech_manner_stretch(units, pick_last = TRUE)
 	if(prob(15))
 		units = speech_manner_trail(units)
-	if(!last_word && prob(5))
-		units = units + " (зевает)"
 	return units
 
 /datum/speech_manner/pained
@@ -171,6 +180,7 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	group = SPEECH_MANNER_GROUP_STATE
 	spans = list(SPAN_PAINED)
 	has_filter = TRUE
+	shows_in_signs = TRUE
 
 /datum/speech_manner/pained/distort_word(list/units, forced, last_word)
 	if(chance(25, forced))
@@ -254,12 +264,13 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 
 /datum/speech_manner/lisp/distort_word(list/units, forced, last_word)
 	var/list/result = units.Copy()
+	var/caps = speech_manner_is_caps(units)
 	for(var/index in 1 to length(result))
 		if(length_char(result[index]) != 1)
 			continue
 		var/position = findtextEx_char(lisped_letters, result[index])
 		if(position)
-			result[index] = lisp_replacements[position]
+			result[index] = caps ? uppertext(lisp_replacements[position]) : lisp_replacements[position]
 	return result
 
 /mob/living
@@ -268,9 +279,15 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 	var/speech_manner_distort = TRUE
 	/// Манера снимается после первой сказанной реплики.
 	var/speech_manner_once = FALSE
+	COOLDOWN_DECLARE(speech_manner_emote_cooldown)
 
 /mob/living/proc/set_speech_manner(datum/speech_manner/manner, silent = FALSE)
 	speech_manner = manner
+	if(manner)
+		RegisterSignal(src, COMSIG_MOB_PRE_PLAYER_CHANGE, PROC_REF(on_speech_manner_player_change), override = TRUE)
+	else
+		UnregisterSignal(src, COMSIG_MOB_PRE_PLAYER_CHANGE)
+	update_speech_manner_alert()
 	if(!silent)
 		if(!manner)
 			to_chat(src, span_notice("Вы снова говорите как обычно."))
@@ -280,10 +297,84 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 			to_chat(src, span_notice("Теперь вы говорите так: [speech_manner_lowercase_first(manner.name)]."))
 	SStgui.update_uis(GLOB.speech_manner_panel)
 
-/// Вызывается say() после того, как реплика получила текст и спаны.
-/mob/living/proc/speech_manner_spoken()
-	if(speech_manner && speech_manner_once)
+/mob/living/proc/drop_speech_manner()
+	if(speech_manner)
 		set_speech_manner(null, silent = TRUE)
+
+/mob/living/proc/update_speech_manner_alert()
+	if(!speech_manner)
+		clear_alert(ALERT_SPEECH_MANNER)
+		return
+	var/atom/movable/screen/alert/speech_manner/alert = throw_alert(ALERT_SPEECH_MANNER, /atom/movable/screen/alert/speech_manner)
+	alert?.show_manner(speech_manner, speech_manner_once)
+
+/// Манера - отыгрыш игрока, а не свойство тела: новый хозяин тела говорит как обычно.
+/mob/living/proc/on_speech_manner_player_change(datum/source, mob/our_character, mob/their_character)
+	SIGNAL_HANDLER
+	if(!their_character || their_character == src)
+		return
+	to_chat(their_character, span_notice("У этого тела была манера речи «[speech_manner.name]» - она снята, вы говорите как обычно."))
+	drop_speech_manner()
+
+/**
+ * Искажение слов манерой для реплики из say(). Глагол перед первой * (`глагол*текст`) не трогается.
+ * Если искажение само собрало слово из IC-фильтра, реплика остаётся как была.
+ */
+/mob/living/proc/apply_speech_manner(message, datum/language/speaking)
+	if(!speech_manner?.has_filter || !speech_manner_distort || !length(message))
+		return message
+	if(speaking && initial(speaking.visual_language))
+		return message
+	var/verb_end = findtext(message, "*")
+	var/said = verb_end ? copytext(message, verb_end + 1) : message
+	var/distorted = speech_manner.distort(said)
+	if(CHAT_FILTER_CHECK(distorted) && !CHAT_FILTER_CHECK(said))
+		return message
+	return verb_end ? copytext(message, 1, verb_end + 1) + distorted : distorted
+
+/// Вызывается say() после реплики в манере: эмоут манеры следом и снятие «одной реплики».
+/mob/living/proc/speech_manner_spoken()
+	var/datum/speech_manner/manner = speech_manner
+	if(!manner)
+		return
+	if(manner.emote_key && COOLDOWN_FINISHED(src, speech_manner_emote_cooldown) && prob(SPEECH_MANNER_EMOTE_CHANCE))
+		COOLDOWN_START(src, speech_manner_emote_cooldown, SPEECH_MANNER_EMOTE_COOLDOWN)
+		addtimer(CALLBACK(src, PROC_REF(speech_manner_emote), manner.emote_key), SPEECH_MANNER_EMOTE_DELAY)
+	if(speech_manner_once)
+		set_speech_manner(null, silent = TRUE)
+
+/mob/living/proc/speech_manner_emote(emote_key)
+	if(stat != CONSCIOUS || IsUnconscious() || IsSleeping() || is_muzzled())
+		return FALSE
+	return emote(emote_key)
+
+/atom/movable/screen/alert/speech_manner
+	name = "Манера речи"
+	desc = "Нажмите, чтобы сменить манеру речи."
+	icon_state = "template"
+	clickable_glow = TRUE
+
+/atom/movable/screen/alert/speech_manner/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	update_appearance(UPDATE_OVERLAYS)
+
+/atom/movable/screen/alert/speech_manner/update_overlays()
+	. = ..()
+	// Пузырь речи из talk.dmi 64x64 - в середину рамки 32x32.
+	var/mutable_appearance/bubble = mutable_appearance(SPEECH_BUBBLE_ICON, "default0")
+	bubble.pixel_x = SPEECH_MANNER_ALERT_BUBBLE_SHIFT
+	bubble.pixel_y = SPEECH_MANNER_ALERT_BUBBLE_SHIFT
+	. += bubble
+
+/atom/movable/screen/alert/speech_manner/proc/show_manner(datum/speech_manner/manner, once)
+	name = "Манера речи: [speech_manner_lowercase_first(manner.name)]"
+	desc = "[manner.desc][once ? " Снимется после следующей реплики." : ""] Нажмите, чтобы сменить манеру."
+
+/atom/movable/screen/alert/speech_manner/Click(location, control, params)
+	. = ..()
+	if(!.)
+		return
+	GLOB.speech_manner_panel.ui_interact(owner)
 
 /mob/living/verb/speech_manner_menu()
 	set name = "Манера речи"
@@ -317,6 +408,7 @@ GLOBAL_DATUM_INIT(speech_manner_panel, /datum/speech_manner_panel, new)
 			"desc" = manner.desc,
 			"group" = manner.group,
 			"has_filter" = manner.has_filter,
+			"has_spans" = length(manner.spans) > 0,
 			"shows_in_signs" = manner.shows_in_signs,
 			"example" = manner.example,
 			"example_distorted" = manner.distort(manner.example),
@@ -362,9 +454,15 @@ GLOBAL_DATUM_INIT(speech_manner_panel, /datum/speech_manner_panel, new)
 			return TRUE
 		if("toggle_once")
 			speaker.speech_manner_once = !speaker.speech_manner_once
+			speaker.update_speech_manner_alert()
 			to_chat(speaker, span_notice((speaker.speech_manner_once ? "Манера снимется после следующей реплики." : "Манера останется, пока не смените её.")))
 			return TRUE
 
 #undef SPEECH_MANNER_GROUP_STATE
 #undef SPEECH_MANNER_GROUP_MOOD
 #undef SPEECH_MANNER_GROUP_VOICE
+#undef SPEECH_MANNER_EMOTE_CHANCE
+#undef SPEECH_MANNER_EMOTE_COOLDOWN
+#undef SPEECH_MANNER_EMOTE_DELAY
+#undef ALERT_SPEECH_MANNER
+#undef SPEECH_MANNER_ALERT_BUBBLE_SHIFT

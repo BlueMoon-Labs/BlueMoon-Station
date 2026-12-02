@@ -13,27 +13,25 @@
 /proc/speech_manner_is_vowel(unit)
 	return length_char(unit) == 1 && findtextEx(SPEECH_MANNER_VOWELS, unit)
 
-/// Строчная форма одной буквы; кириллицу lowertext() не знает.
-/proc/speech_manner_lower(unit)
-	var/position = findtextEx_char(SPEECH_MANNER_UPPER_CYR, unit)
-	if(position)
-		return copytext_char(SPEECH_MANNER_LOWER_CYR, position, position + 1)
-	return lowertext(unit)
-
-/proc/speech_manner_upper(unit)
-	var/position = findtextEx_char(SPEECH_MANNER_LOWER_CYR, unit)
-	if(position)
-		return copytext_char(SPEECH_MANNER_UPPER_CYR, position, position + 1)
-	return uppertext(unit)
-
 /proc/speech_manner_is_lower(unit)
-	return speech_manner_is_letter(unit) && speech_manner_lower(unit) == unit
+	return speech_manner_is_letter(unit) && lowertext(unit) == unit
+
+/// Слово капсом: в нём хотя бы две буквы и ни одной строчной.
+/proc/speech_manner_is_caps(list/units)
+	var/letters = 0
+	for(var/unit in units)
+		if(!speech_manner_is_letter(unit))
+			continue
+		if(speech_manner_is_lower(unit))
+			return FALSE
+		letters++
+	return letters > 1
 
 /// Строка с первой буквой в нижнем регистре.
 /proc/speech_manner_lowercase_first(text)
 	if(!length(text))
 		return text
-	return speech_manner_lower(copytext_char(text, 1, 2)) + copytext_char(text, 2)
+	return lowertext(copytext_char(text, 1, 2)) + copytext_char(text, 2)
 
 /**
  * Делит строку на слова по пробелам; слово - список единиц. Единица - один символ,
@@ -105,7 +103,7 @@
 	var/first = result[first_index]
 	var/echo = first
 	if(length(letters) > 1 && speech_manner_is_lower(units[letters[2]]))
-		echo = speech_manner_lower(first)
+		echo = lowertext(first)
 		result[first_index] = echo
 	var/prefix = first
 	for(var/i in 2 to repeats)
@@ -124,9 +122,10 @@
 	var/list/result = units.Copy()
 	var/vowel_index = pick_last ? vowels[length(vowels)] : pick(vowels)
 	var/vowel = result[vowel_index]
+	var/echo = speech_manner_is_caps(units) ? uppertext(vowel) : lowertext(vowel)
 	var/tail = ""
 	for(var/i in 1 to times)
-		tail += speech_manner_lower(vowel)
+		tail += echo
 	result[vowel_index] = vowel + tail
 	return result
 

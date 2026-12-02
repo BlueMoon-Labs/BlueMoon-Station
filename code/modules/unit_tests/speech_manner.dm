@@ -55,6 +55,11 @@
 	speaker.set_speech_manner(GLOB.speech_manners["nervous"], silent = TRUE)
 	speaker.say("Тихо.", language = /datum/language/signlanguage, ignore_spam = TRUE)
 	TEST_ASSERT(SPAN_TREMBLE in last_spans, "Дрожь рук в жестах видна: [json_encode(last_spans)]")
+	for(var/id in list("drunk", "sleepy", "pained"))
+		var/datum/speech_manner/manner = GLOB.speech_manners[id]
+		speaker.set_speech_manner(manner, silent = TRUE)
+		speaker.say("Тихо.", language = /datum/language/signlanguage, ignore_spam = TRUE)
+		TEST_ASSERT(manner.spans[1] in last_spans, "Манера [id] не видна в жестах, хотя настоящее состояние видно: [json_encode(last_spans)]")
 	UnregisterSignal(speaker, COMSIG_LIVING_SEND_SPEECH)
 
 /datum/unit_test/speech_manner_say_spans/proc/record_speech(datum/source, message, message_range, obj/source_obj, bubble_type, list/spans, datum/language/message_language, message_mode)
@@ -104,17 +109,124 @@
 		.++
 		position = findtext(text, needle, position + length(needle))
 
-/// Фильтр манеры стоит там же, где настоящие искажения речи: слова, жесты и выключатель «Искажать слова».
+/// Манера искажает только реплику из say(): treat_message (объявления, консоли, квирки) её не знает; жесты, выключатель и глагол перед *.
 /datum/unit_test/speech_manner_treat_message
 
 /datum/unit_test/speech_manner_treat_message/Run()
 	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/plain = speaker.treat_message("сыр и колбаса", /datum/language/common)
 	speaker.set_speech_manner(GLOB.speech_manners["lisp"], silent = TRUE)
-	TEST_ASSERT_EQUAL(speaker.treat_message("сыр и колбаса", /datum/language/common), capitalize("шыр и колбаша"), "Манера искажает реплику.")
-	TEST_ASSERT_EQUAL(speaker.treat_message("сыр и колбаса", /datum/language/signlanguage), plain, "Жесты не шепелявят.")
+	TEST_ASSERT_EQUAL(speaker.treat_message("сыр и колбаса", /datum/language/common), plain, "Объявление с консоли шепелявит.")
+	TEST_ASSERT_EQUAL(speaker.apply_speech_manner("сыр и колбаса", /datum/language/common), "шыр и колбаша", "Манера искажает реплику.")
+	TEST_ASSERT_EQUAL(speaker.apply_speech_manner("сыр и колбаса", /datum/language/signlanguage), "сыр и колбаса", "Жесты не шепелявят.")
+	TEST_ASSERT_EQUAL(speaker.apply_speech_manner("сказал*сыр и колбаса", /datum/language/common), "сказал*шыр и колбаша", "Свой глагол перед * искажён.")
 	speaker.speech_manner_distort = FALSE
-	TEST_ASSERT_EQUAL(speaker.treat_message("сыр и колбаса", /datum/language/common), plain, "Без искажения слова не меняются.")
+	TEST_ASSERT_EQUAL(speaker.apply_speech_manner("сыр и колбаса", /datum/language/common), "сыр и колбаса", "Без искажения слова не меняются.")
+
+/// Искажение не собирает из разрешённых слов слово из IC-фильтра.
+/datum/unit_test/speech_manner_ic_filter
+	var/list/previous_filter
+
+/datum/unit_test/speech_manner_ic_filter/Run()
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	speaker.set_speech_manner(GLOB.speech_manners["lisp"], silent = TRUE)
+	previous_filter = config.ic_filter_regex
+	config.ic_filter_regex = list("шыр")
+	var/result = speaker.apply_speech_manner("сыр и колбаса", /datum/language/common)
+	config.ic_filter_regex = previous_filter
+	previous_filter = null
+	TEST_ASSERT_EQUAL(result, "сыр и колбаса", "Искажение собрало слово из IC-фильтра.")
+
+/datum/unit_test/speech_manner_ic_filter/Destroy()
+	if(previous_filter)
+		config.ic_filter_regex = previous_filter
+	return ..()
+
+/// Принудительная речь манеру не получает и «одну реплику» не тратит.
+/datum/unit_test/speech_manner_forced_speech
+	var/last_message
+	var/list/last_spans
+
+/datum/unit_test/speech_manner_forced_speech/Run()
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	RegisterSignal(speaker, COMSIG_LIVING_SEND_SPEECH, PROC_REF(record_speech))
+
+	speaker.set_speech_manner(GLOB.speech_manners["lisp"], silent = TRUE)
+	speaker.say("сыр", language = /datum/language/common, ignore_spam = TRUE)
+	TEST_ASSERT(findtext(last_message, "Шыр"), "Обычная реплика шепелявит: [last_message]")
+	speaker.say("сыр", language = /datum/language/common, ignore_spam = TRUE, forced = "test")
+	TEST_ASSERT(findtext(last_message, "Сыр"), "Принудительная речь шепелявит: [last_message]")
+
+	speaker.speech_manner_once = TRUE
+	speaker.set_speech_manner(GLOB.speech_manners["sad"], silent = TRUE)
+	speaker.say("Всё пропало.", language = /datum/language/common, ignore_spam = TRUE, forced = "test")
+	TEST_ASSERT(!(SPAN_SAD in last_spans), "Принудительная речь получила манеру: [json_encode(last_spans)]")
+	TEST_ASSERT(speaker.speech_manner == GLOB.speech_manners["sad"], "Принудительная речь потратила одну реплику.")
+	TEST_ASSERT_NOTNULL(speech_manner_alert_of(speaker), "Нет значка активной манеры.")
+	speaker.say("Всё пропало.", language = /datum/language/common, ignore_spam = TRUE)
+	TEST_ASSERT(SPAN_SAD in last_spans, "Своя реплика без манеры: [json_encode(last_spans)]")
+	TEST_ASSERT_NULL(speaker.speech_manner, "Одна реплика не снялась.")
+	TEST_ASSERT_NULL(speech_manner_alert_of(speaker), "Значок манеры остался после одной реплики.")
+	UnregisterSignal(speaker, COMSIG_LIVING_SEND_SPEECH)
+
+/datum/unit_test/speech_manner_forced_speech/proc/record_speech(datum/source, message, message_range, obj/source_obj, bubble_type, list/spans, datum/language/message_language, message_mode)
+	SIGNAL_HANDLER
+	last_message = message
+	last_spans = spans?.Copy()
+
+/// Реплика-глагол с ! манеру не тратит.
+/datum/unit_test/speech_manner_custom_say
+
+/datum/unit_test/speech_manner_custom_say/Run()
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	speaker.speech_manner_once = TRUE
+	speaker.set_speech_manner(GLOB.speech_manners["sad"], silent = TRUE)
+	speaker.say("!вздыхает", language = /datum/language/common, ignore_spam = TRUE)
+	TEST_ASSERT(speaker.speech_manner == GLOB.speech_manners["sad"], "Реплика с ! потратила одну реплику.")
+
+/// Манера - отыгрыш игрока: при переносе разума её нет ни на новом теле, ни на покинутом.
+/datum/unit_test/speech_manner_mind_transfer
+
+/datum/unit_test/speech_manner_mind_transfer/Run()
+	var/mob/living/carbon/human/old_body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	old_body.mind_initialize()
+	old_body.set_speech_manner(GLOB.speech_manners["angry"], silent = TRUE)
+	new_body.set_speech_manner(GLOB.speech_manners["drunk"], silent = TRUE)
+	old_body.mind.transfer_to(new_body)
+	TEST_ASSERT(new_body.mind && !old_body.mind, "Разум не перенёсся.")
+	TEST_ASSERT_NULL(new_body.speech_manner, "Новый хозяин тела получил чужую манеру.")
+	TEST_ASSERT_NULL(old_body.speech_manner, "Манера осталась на покинутом теле.")
+	TEST_ASSERT_NULL(speech_manner_alert_of(new_body), "Значок чужой манеры остался.")
+
+/// Многоточие не конец предложения; капс и эмоуты манер.
+/datum/unit_test/speech_manner_text_details
+
+/datum/unit_test/speech_manner_text_details/Run()
+	TEST_ASSERT_EQUAL(auto_capitalize("пере...дать"), "Пере...дать", "Многоточие внутри слова.")
+	TEST_ASSERT_EQUAL(auto_capitalize("слушай... сейчас..."), "Слушай... сейчас...", "Многоточие между словами.")
+	TEST_ASSERT_EQUAL(auto_capitalize("да. нет"), "Да. Нет", "После точки заглавная.")
+
+	var/datum/speech_manner/lisp = GLOB.speech_manners["lisp"]
+	TEST_ASSERT_EQUAL(lisp.distort("YES SIR"), "YETH THIR", "Шепелявость капсом.")
+	for(var/attempt in 1 to 10)
+		var/list/stretched = speech_manner_stretch(speech_manner_words("ТРЕВОГА")[1])
+		TEST_ASSERT(speech_manner_is_caps(stretched), "Растянутое слово капсом: [jointext(stretched, "")]")
+	var/datum/speech_manner/sleepy = GLOB.speech_manners["sleepy"]
+	for(var/attempt in 1 to 50)
+		TEST_ASSERT(!findtext(sleepy.distort("ну и что теперь делать будем все вместе"), "("), "Зевок попал в текст реплики.")
+
+	var/mob/living/carbon/human/speaker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	TEST_ASSERT(speaker.speech_manner_emote(sleepy.emote_key), "Сонная манера не зевает.")
+	speaker.Unconscious(10 SECONDS)
+	TEST_ASSERT(!speaker.speech_manner_emote(sleepy.emote_key), "Зевок без сознания.")
+
+	TEST_ASSERT(uppertext("ёж") == "ЁЖ" && lowertext("ЁЖ") == "ёж", "Регистр кириллицы, на который опираются фильтры манер.")
+
+/proc/speech_manner_alert_of(mob/living/speaker)
+	for(var/category in speaker.alerts)
+		if(istype(speaker.alerts[category], /atom/movable/screen/alert/speech_manner))
+			return speaker.alerts[category]
 
 /// Окно манер принимает только существующие манеры и переключает настройки.
 /datum/unit_test/speech_manner_panel
@@ -130,6 +242,8 @@
 	TEST_ASSERT_NULL(speaker.speech_manner, "Манера выбралась по плохому id.")
 	TEST_ASSERT(panel.ui_act("select", list("id" = "sleepy"), ui, ui.state), "Манера не выбирается.")
 	TEST_ASSERT(speaker.speech_manner == GLOB.speech_manners["sleepy"], "Выбрана не та манера.")
+	var/atom/movable/screen/alert/speech_manner/alert = speech_manner_alert_of(speaker)
+	TEST_ASSERT(alert && findtext(alert.name, "сонно"), "Значок не называет манеру: [alert?.name]")
 	var/list/data = panel.ui_data(speaker)
 	TEST_ASSERT_EQUAL(data["selected"], "sleepy", "Окно не видит выбранную манеру.")
 	panel.ui_act("toggle_distort", list(), ui, ui.state)
@@ -138,6 +252,7 @@
 	TEST_ASSERT(speaker.speech_manner_once, "Режим одной реплики не включается.")
 	panel.ui_act("clear", list(), ui, ui.state)
 	TEST_ASSERT_NULL(speaker.speech_manner, "Обычная речь не возвращается.")
+	TEST_ASSERT_NULL(speech_manner_alert_of(speaker), "Значок манеры не снялся.")
 	var/list/static_data = panel.ui_static_data(speaker)
 	var/list/shown = static_data["manners"]
 	TEST_ASSERT_EQUAL(length(shown), length(GLOB.speech_manners), "Окно показывает не все манеры.")
@@ -154,11 +269,14 @@
 	speaker.setStaminaLoss(SPEECH_FX_STAMINA_MIN + 5)
 	TEST_ASSERT(SPAN_PANT in speaker.get_speech_fx_spans(), "Сильная усталость сбивает речь.")
 	TEST_ASSERT(!(SPAN_PANT in speaker.get_speech_fx_spans(/datum/language/signlanguage)), "Одышка не мешает жестам.")
+	ADD_TRAIT(speaker, TRAIT_NOBREATH, TRAIT_GENERIC)
+	TEST_ASSERT(!(SPAN_PANT in speaker.get_speech_fx_spans()), "Одышка у того, кто не дышит.")
+	REMOVE_TRAIT(speaker, TRAIT_NOBREATH, TRAIT_GENERIC)
 	speaker.setStaminaLoss(0)
 
-	speaker.apply_damage(SPEECH_FX_PAIN_MIN - 1, BRUTE, BODY_ZONE_CHEST)
+	speaker.apply_damage(SPEECH_FX_PAIN_MIN - 1, BRUTE, BODY_ZONE_CHEST, wound_bonus = CANT_WOUND)
 	TEST_ASSERT(!(SPAN_PAINED in speaker.get_speech_fx_spans()), "Лёгкие раны не мешают говорить.")
-	speaker.apply_damage(1, BRUTE, BODY_ZONE_CHEST)
+	speaker.apply_damage(1, BRUTE, BODY_ZONE_CHEST, wound_bonus = CANT_WOUND)
 	TEST_ASSERT_EQUAL(round(speaker.getBruteLoss()), SPEECH_FX_PAIN_MIN, "Урон дошёл целиком.")
 	TEST_ASSERT(SPAN_PAINED in speaker.get_speech_fx_spans(), "Тяжёлые раны слышны в речи.")
 	ADD_TRAIT(speaker, TRAIT_PAINKILLER, TRAIT_GENERIC)
