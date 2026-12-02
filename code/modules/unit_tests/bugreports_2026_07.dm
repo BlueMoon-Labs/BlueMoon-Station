@@ -98,9 +98,8 @@
 	var/list/midround_roles = GLOB.antag_preference_groups["В ходе раунда"]
 	TEST_ASSERT((ROLE_BROTHER in midround_roles), "У Кровных братьев есть мидраунд-рулсет")
 	TEST_ASSERT((ROLE_NIGHTMARE in midround_roles) && (ROLE_FUGITIVE in midround_roles) && (ROLE_SWARMER in midround_roles), "Гост-роли с событиями должны быть в группе мидраунда")
-	var/list/admin_roles = GLOB.antag_preference_groups["По запуску администрации"]
-	TEST_ASSERT(ROLE_GLITCH in admin_roles, "Событие с полицией битрана запускается администрацией")
-	TEST_ASSERT((ROLE_MASS_SHOOTER in midround_roles) && !(ROLE_MASS_SHOOTER in admin_roles), "Массовый стрелок должен отображаться среди мидраунд-ролей")
+	TEST_ASSERT(ROLE_GLITCH in midround_roles, "Полиция битрана может появиться при загрузке виртуального домена в ходе раунда")
+	TEST_ASSERT(ROLE_MASS_SHOOTER in midround_roles, "Массовый стрелок должен отображаться среди мидраунд-ролей")
 	var/datum/dynamic_ruleset/midround/from_ghosts/hatred/hatred = allocate(/datum/dynamic_ruleset/midround/from_ghosts/hatred)
 	TEST_ASSERT(!hatred.admin_only && (ROUNDTYPE_DYNAMIC_MEDIUM in hatred.required_round_type), "Директор должен иметь возможность выбрать стрелка в Dynamic Medium")
 	TEST_ASSERT(prefs.antag_preference_banned(ROLE_NIGHTMARE, list(ROLE_ALIEN)), "Кошмар должен учитывать бан ксеноморфа")

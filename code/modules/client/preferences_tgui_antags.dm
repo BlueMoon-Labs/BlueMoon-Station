@@ -14,7 +14,7 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_NIGHTMARE = list("Кошмар", "Выходит из темноты и гасит свет на станции. На роль набирают призраков.", ROLE_ALIEN),
 	ROLE_FUGITIVE = list("Беглец", "Роль для призраков: скрывается на станции от команды охотников.", ROLE_TRAITOR),
 	ROLE_SWARMER = list("Свармер", "Получает приглашения в рой через опросы призраков. Свободную оболочку можно занять вручную.", ROLE_ALIEN),
-	ROLE_GLITCH = list("Полиция битрана", "Роль для призраков: защищает виртуальный домен от игроков. Настройка также действует для других боевых аномалий битрана."),
+	ROLE_GLITCH = list("Полиция битрана", "Роль для призраков: может появиться при загрузке виртуального домена и защищает его от игроков. Настройка также действует для других боевых аномалий битрана."),
 	ROLE_CULTIST = list("Культист Нар'Си", "Использует руны и кровавую магию, чтобы призвать Нар'Си."),
 	ROLE_BLOB = list("Блоб", "Разрастающийся организм, который защищает своё ядро и захватывает пространство станции."),
 	ROLE_NINJA = list("Космический ниндзя", "Пользуется высокотехнологичным костюмом для выполнения особых заданий."),
@@ -46,11 +46,10 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		ROLE_REV, ROLE_HERETIC, ROLE_CULTIST, ROLE_SERVANT_OF_RATVAR, ROLE_BLOB,
 		ROLE_ALIEN, ROLE_ABDUCTOR, ROLE_DEVIL, ROLE_NINJA, ROLE_HK47, ROLE_REVENANT, ROLE_RAT_KING,
 		ROLE_SLAVER, ROLE_SYNDICATE_MONKEY, ROLE_SPACE_DRAGON, ROLE_TERROR_SPIDER,
-		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER, ROLE_MASS_SHOOTER,
+		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER, ROLE_MASS_SHOOTER, ROLE_GLITCH,
 	),
 	"Позднее прибытие" = list(ROLE_TRAITOR, ROLE_REV, ROLE_HERETIC, ROLE_CHANGELING),
 	"Классические режимы" = list(ROLE_OVERTHROW, ROLE_BLOODSUCKER),
-	"По запуску администрации" = list(ROLE_GLITCH),
 	"Дополнительные роли призраков" = list(ROLE_SENTIENCE),
 ))
 
