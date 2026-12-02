@@ -26,6 +26,7 @@
 	// BLUEMOON ADD END
 
 	weapon_weight = WEAPON_MEDIUM
+	gun_flags = 0 //медицинский луч не дымит порохом
 
 /obj/item/gun/medbeam/Destroy(mob/user)
 	LoseTarget()

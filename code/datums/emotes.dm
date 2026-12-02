@@ -244,8 +244,8 @@
 	if(. && !(user?.is_muzzled() && !muzzle_ignore))
 		if(user.client?.prefs && !(user.client.prefs.toggles & SOUND_EMOTE))
 			return TRUE
-		// Громкость мастера
-		playsound(user.loc, sound, emote_volume, emote_pitch_variance, emote_range, emote_falloff_exponent, emote_frequency, emote_channel, emote_check_pressure, emote_ignore_walls, emote_falloff_distance, emote_wetness, emote_dryness, emote_distance_multiplier, emote_distance_multiplier_min_range, sound_id = "emote")
+		if(sound)
+			playsound(user.loc, sound, emote_volume, emote_pitch_variance, emote_range, emote_falloff_exponent, emote_frequency, emote_channel, emote_check_pressure, emote_ignore_walls, emote_falloff_distance, emote_wetness, emote_dryness, emote_distance_multiplier, emote_distance_multiplier_min_range, sound_id = "emote")
 
 		if(echolocation_pulse)
 			emit_echolocation_pulse(user)

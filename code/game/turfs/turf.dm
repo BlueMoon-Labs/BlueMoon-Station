@@ -143,6 +143,9 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		decal.HandleTurfChange(T)
 	for(var/obj/structure/transport/linear/transport_module in src)
 		transport_module.HandleTurfChange(T)
+	if(!(turf_flags & TURF_INTACT) && isopenturf(src))
+		for(var/mob/living/simple_animal/hostile/floor_cluwne/cluwne in src)
+			cluwne.expose_on_uncovered_floor(src)
 
 /turf/Destroy(force)
 	. = QDEL_HINT_IWILLGC
