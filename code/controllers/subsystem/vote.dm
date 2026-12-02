@@ -462,9 +462,12 @@ SUBSYSTEM_DEF(vote)
 					return .
 
 				if(roundtype_hard_team_runoff_ballot)
-					// Второй тур Хард/Тим-База всегда завершается Медиум-Динамиком.
-					var/winner_pick = ROUNDTYPE_DYNAMIC_MEDIUM
+					// Победитель второго тура Хард/Тим-База становится режимом раунда.
+					var/winner_pick = .
 					roundtype_hard_team_runoff_ballot = FALSE
+					if(winner_pick != ROUNDTYPE_DYNAMIC_HARD && winner_pick != ROUNDTYPE_DYNAMIC_TEAMBASED)
+						winner_pick = ROUNDTYPE_DYNAMIC_MEDIUM
+					log_vote("Roundtype runoff (Hard vs TeamBased): победил [winner_pick].")
 					SSpersistence.RecordDynamicType(winner_pick)
 					GLOB.round_type = winner_pick
 					GLOB.master_mode = winner_pick
@@ -509,10 +512,7 @@ SUBSYSTEM_DEF(vote)
 						return .
 					roundtype_hard_team_runoff_pending = FALSE
 					message_admins("Roundtype runoff (Hard vs TeamBased) failed to start; finalizing [first_pick] for this round.")
-					if(first_pick == ROUNDTYPE_DYNAMIC_TEAMBASED)
-						. = ROUNDTYPE_DYNAMIC_MEDIUM
-					else
-						. = first_pick
+					. = first_pick
 					SSpersistence.RecordDynamicType(.)
 					GLOB.round_type = .
 					GLOB.master_mode = .
