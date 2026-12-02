@@ -19,6 +19,13 @@
 		M.heal_bodypart_damage(10, 0)
 	M.adjustToxLoss(-10, 0, TRUE)
 
+	// Перекрываем кровотечение по всему телу - как коагулянт, только сразу.
+	// Иначе пациент истекает кровью быстрее, чем реагент его поднимает.
+	if(M.all_wounds)
+		for(var/datum/wound/W as anything in M.all_wounds)
+			if(W.blood_flow)
+				W.blood_flow = 0
+
 	..()
 
 /datum/reagent/medicine/mesa_healing_solution/overdose_process(mob/living/carbon/M, severity)
