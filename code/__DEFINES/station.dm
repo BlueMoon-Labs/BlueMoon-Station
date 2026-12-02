@@ -7,6 +7,9 @@
 /// This trait cannot be added through the metashop once the lobby has opened.
 #define STATION_TRAIT_NO_LOBBY_PURCHASE (1<<1)
 
+/// Максимум купленных аспектов за смену; случайные и админские аспекты не занимают места.
+#define METASHOP_ASPECT_ROUND_LIMIT 3
+
 /// The data file that future station traits are stored in
 #define FUTURE_STATION_TRAITS_FILE "data/future_station_traits.json"
 

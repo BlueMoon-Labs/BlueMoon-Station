@@ -7,6 +7,8 @@ PROCESSING_SUBSYSTEM_DEF(station)
 
 	///A list of currently active station traits
 	var/list/station_traits = list()
+	/// Ckeys that purchased an aspect this shift, even if the aspect was later reverted.
+	var/list/metashop_aspect_buyers = list()
 	///Assoc list of trait type || assoc list of traits with weighted value. Used for picking traits from a specific category.
 	var/list/selectable_traits_by_types = alist(STATION_TRAIT_POSITIVE = list(), STATION_TRAIT_NEUTRAL = list(), STATION_TRAIT_NEGATIVE = list())
 	///Currently active announcer. Starts as a type but gets initialized after traits are selected
@@ -88,13 +90,31 @@ PROCESSING_SUBSYSTEM_DEF(station)
 /datum/controller/subsystem/processing/station/proc/trait_purchases_open()
 	return SSticker?.current_state == GAME_STATE_PREGAME && !SSticker.mapvote_restarter_in_progress
 
+/// Shared by the shop display and the purchase transaction.
+/datum/controller/subsystem/processing/station/proc/metashop_aspect_purchase_block(buyer_ckey)
+	if(!trait_purchases_open())
+		return "Доступно только до начала раунда"
+	if(buyer_ckey in metashop_aspect_buyers)
+		return "Вы уже купили аспект на эту смену"
+	if(length(metashop_aspect_buyers) >= METASHOP_ASPECT_ROUND_LIMIT)
+		return "Лимит покупок на смену исчерпан"
+	return null
+
+/datum/controller/subsystem/processing/station/proc/metashop_aspect_hazard_block(datum/station_trait/trait_path)
+	if(!initial(trait_path.metashop_major_hazard))
+		return null
+	for(var/datum/station_trait/active_trait as anything in station_traits)
+		if(active_trait.metashop_major_hazard)
+			return "На станции уже активен опасный аспект"
+	return null
+
 /// A lobby purchase must work on the loaded map and coexist with every active trait.
 /datum/controller/subsystem/processing/station/proc/can_purchase_trait(datum/station_trait/trait_path)
 	if(!ispath(trait_path, /datum/station_trait) || trait_path == /datum/station_trait)
 		return FALSE
 	if(initial(trait_path.trait_flags) & (STATION_TRAIT_ABSTRACT | STATION_TRAIT_NO_LOBBY_PURCHASE))
 		return FALSE
-	if(initial(trait_path.weight) <= 0 || initial(trait_path.force) || !initial(trait_path.can_revert))
+	if(initial(trait_path.metashop_cost) <= 0 || initial(trait_path.weight) <= 0 || initial(trait_path.force) || !initial(trait_path.can_revert))
 		return FALSE
 	var/list/trait_blacklist = initial(trait_path.blacklist)
 	for(var/datum/station_trait/active_trait as anything in station_traits)

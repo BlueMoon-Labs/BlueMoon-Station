@@ -3,6 +3,8 @@
 	name = "Reactor cargo contamination"
 	metashop_name = "Утечка из реакторного груза"
 	metashop_description = "На станции появляются очаги радиоактивного загрязнения. Экипаж получает средства защиты и локализации загрязнения."
+	metashop_cost = 500
+	metashop_major_hazard = TRUE
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 4
 	show_in_report = TRUE

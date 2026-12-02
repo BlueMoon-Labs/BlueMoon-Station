@@ -47,7 +47,6 @@
 
 /datum/metadollar_shop/proc/build_aspect_list()
 	var/datum/asset/spritesheet_batched/metadollar_shop/sprites = get_asset_datum(/datum/asset/spritesheet_batched/metadollar_shop)
-	var/datum/metadollar_shop_item/force_aspect/purchase = /datum/metadollar_shop_item/force_aspect
 	var/list/aspects = list()
 	for(var/datum/station_trait/trait_path as anything in subtypesof(/datum/station_trait))
 		if(!SSstation.can_purchase_trait(trait_path))
@@ -56,7 +55,9 @@
 			"id" = "[trait_path]",
 			"name" = initial(trait_path.metashop_name) || initial(trait_path.name),
 			"desc" = initial(trait_path.metashop_description) || initial(trait_path.report_message) || "",
-			"cost" = initial(purchase.cost),
+			"cost" = initial(trait_path.metashop_cost),
+			"majorHazard" = initial(trait_path.metashop_major_hazard),
+			"purchaseBlock" = SSstation.metashop_aspect_hazard_block(trait_path),
 			"sprite" = sprites.icon_class_name(sprites.sprite_id(trait_path)),
 		))
 	return aspects
@@ -74,7 +75,9 @@
 	data["onlinePlayers"] = length(GLOB.player_list)
 	if(active_catalog == METADOLLAR_CATALOG_ASPECTS)
 		data[METADOLLAR_CATALOG_ASPECTS] = build_aspect_list()
-		data["lobbyPurchasesOpen"] = SSstation.trait_purchases_open()
+		data["aspectPurchaseBlock"] = SSstation.metashop_aspect_purchase_block(owner?.ckey)
+		data["aspectPurchases"] = length(SSstation.metashop_aspect_buyers)
+		data["aspectPurchaseLimit"] = METASHOP_ASPECT_ROUND_LIMIT
 	data["leaderboard"] = SSmetadollars?.get_leaderboard_ui_data() || list()
 	return data
 

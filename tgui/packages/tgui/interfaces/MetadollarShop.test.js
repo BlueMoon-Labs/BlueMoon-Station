@@ -70,11 +70,11 @@ test('покупка недоступна, пока не выполнены об
 test('во вкладке аспектов можно купить выбранный аспект только в открытом лобби', () => {
   const aspect = {
     id: '/datum/station_trait/strong_supply_lines',
-    name: 'Сильные линии снабжения',
+    name: 'Выгодные поставки',
     desc: 'Цены на поставки ниже.',
-    cost: 50,
+    cost: 275,
   };
-  const ui = setup({ balance: 50 });
+  const ui = setup({ balance: 275 });
   const tab = ui.getByRole('button', { name: 'Аспекты' });
   expect(ui.queryByText(aspect.name)).toBeNull();
   fireEvent.click(tab);
@@ -82,18 +82,23 @@ test('во вкладке аспектов можно купить выбран�
     type: 'act/select_catalog',
     payload: JSON.stringify({ catalog: 'aspects' }),
   }));
-  ui.update({ activeCatalog: 'aspects', aspects: [aspect] });
+  ui.update({
+    activeCatalog: 'aspects',
+    aspects: [aspect],
+    aspectPurchaseLimit: 3,
+    aspectPurchaseBlock: 'Доступно только до начала раунда',
+  });
   expect(tab.getAttribute('aria-pressed')).toBe('true');
   expect(ui.queryByText(gloves.name)).toBeNull();
   expect(ui.getByText(aspect.desc)).toBeTruthy();
-  const buy = ui.getByRole('button', { name: 'Купить: Сильные линии снабжения за 50 М$' });
+  const buy = ui.getByRole('button', { name: 'Купить: Выгодные поставки за 275 М$' });
 
   expect(ui.getByText('Доступно только до начала раунда')).toBeTruthy();
   ui.topic.mockClear();
   fireEvent.click(buy);
   expect(ui.topic).not.toHaveBeenCalled();
 
-  ui.update({ lobbyPurchasesOpen: 1 });
+  ui.update({ aspectPurchaseBlock: null });
   fireEvent.click(buy);
   expect(ui.topic).toHaveBeenCalledWith(expect.objectContaining({
     type: 'act/buy_aspect',
@@ -103,6 +108,38 @@ test('во вкладке аспектов можно купить выбран�
   ui.update({ balance: 0, aspects: [] });
   expect(ui.queryByText(aspect.name)).toBeNull();
   expect(ui.getByText('Нет доступных аспектов.')).toBeTruthy();
+});
+
+test('лимиты покупки видны, а опасный аспект можно заблокировать отдельно', () => {
+  const cosmetic = { id: 'cosmetic', name: 'Шарфы', desc: '', cost: 50 };
+  const hazard = {
+    id: 'hazard',
+    name: 'Радиация',
+    desc: '',
+    cost: 500,
+    majorHazard: true,
+    purchaseBlock: 'На станции уже активен опасный аспект',
+  };
+  const ui = setup({
+    activeCatalog: 'aspects',
+    aspects: [hazard, cosmetic],
+    aspectPurchases: 2,
+    aspectPurchaseLimit: 3,
+    balance: 500,
+  });
+  expect(ui.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Шарфы', 'Радиация']);
+  expect(ui.getByText(/Куплено: 2\/3/)).toBeTruthy();
+  expect(ui.getByText(hazard.purchaseBlock)).toBeTruthy();
+  const buyHazard = ui.getByRole('button', { name: 'Купить: Радиация за 500 М$' });
+  const buyCosmetic = ui.getByRole('button', { name: 'Купить: Шарфы за 50 М$' });
+  expect(buyHazard.getAttribute('aria-disabled')).toBe('true');
+  expect(buyCosmetic.getAttribute('aria-disabled')).toBe('false');
+
+  ui.update({ aspectPurchases: 3, aspectPurchaseBlock: 'Лимит покупок на смену исчерпан' });
+  expect(ui.getByRole('status').textContent).toContain('Лимит покупок на смену исчерпан');
+  expect(buyCosmetic.getAttribute('aria-disabled')).toBe('true');
+  fireEvent.click(buyCosmetic);
+  expect(ui.topic).not.toHaveBeenCalled();
 });
 
 test('Топ-5 удерживает фокус внутри диалога и возвращает его при закрытии', () => {

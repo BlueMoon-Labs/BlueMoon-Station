@@ -15,11 +15,11 @@ const catalogTabs = [
   { id: 'aspects', icon: 'sliders-h', label: 'Аспекты' },
 ];
 
-const ShopCard = ({ entry, balance, onlinePlayers, lobbyClosed, inteqMode, fallbackIcon, onBuy }) => {
+const ShopCard = ({ entry, balance, onlinePlayers, purchaseBlock, inteqMode, fallbackIcon, onBuy }) => {
   const minPlayers = entry.minPlayers || 0;
   const lowPop = onlinePlayers < minPlayers;
   const cantAfford = balance < entry.cost;
-  const purchaseDisabled = cantAfford || lowPop || lobbyClosed;
+  const purchaseDisabled = cantAfford || lowPop || !!(purchaseBlock || entry.purchaseBlock);
 
   return (
     <article className="MetadollarShop__card">
@@ -40,9 +40,9 @@ const ShopCard = ({ entry, balance, onlinePlayers, lobbyClosed, inteqMode, fallb
               <Icon name="wallet" /> Не хватает {formatAmount(entry.cost - balance)}
             </div>
           )}
-          {lobbyClosed && (
+          {(entry.majorHazard || entry.purchaseBlock) && (
             <div className="MetadollarShop__blocked">
-              <Icon name="clock" /> Доступно только до начала раунда
+              <Icon name="exclamation-triangle" /> {entry.purchaseBlock || 'Опасный аспект'}
             </div>
           )}
         </div>
@@ -70,7 +70,9 @@ export const MetadollarShop = () => {
     balance = 0,
     activeCatalog = 'legit',
     onlinePlayers = 0,
-    lobbyPurchasesOpen = false,
+    aspectPurchaseBlock,
+    aspectPurchases = 0,
+    aspectPurchaseLimit,
     leaderboard = [],
   } = data;
   const [query, setQuery] = useState('');
@@ -84,6 +86,9 @@ export const MetadollarShop = () => {
   const search = normalizeSearch(query.trim());
   const results = catalog.filter((entry) =>
     normalizeSearch(`${entry.name} ${entry.desc}`).includes(search));
+  if (aspectsSelected) {
+    results.sort((first, second) => first.cost - second.cost);
+  }
   const searchLabel = aspectsSelected ? 'Поиск по аспектам' : 'Поиск по каталогу';
   const countLabel = aspectsSelected ? 'Аспектов' : 'Товаров';
   const emptyMessage = aspectsSelected ? 'Нет доступных аспектов.' : 'В этом каталоге пока нет товаров.';
@@ -149,10 +154,18 @@ export const MetadollarShop = () => {
               ))}
             </div>
             {aspectsSelected ? (
-              <p className="MetadollarShop__delivery">
-                <Icon name="clock" />
-                Аспекты меняют условия предстоящего раунда. Купить их можно только в лобби до начала раунда.
-              </p>
+              <>
+                <p className="MetadollarShop__delivery">
+                  <Icon name="clock" />
+                  Аспекты покупаются до начала раунда: один на игрока, до {aspectPurchaseLimit} на смену.
+                  Куплено: {aspectPurchases}/{aspectPurchaseLimit}.
+                </p>
+                {aspectPurchaseBlock && (
+                  <p className="MetadollarShop__blocked" role="status">
+                    <Icon name="lock" /> {aspectPurchaseBlock}
+                  </p>
+                )}
+              </>
             ) : (
               <p className="MetadollarShop__delivery">
                 <Icon name={inteqMode ? 'box' : 'briefcase'} />
@@ -192,7 +205,7 @@ export const MetadollarShop = () => {
                   entry={entry}
                   balance={balance}
                   onlinePlayers={onlinePlayers}
-                  lobbyClosed={aspectsSelected && !lobbyPurchasesOpen}
+                  purchaseBlock={aspectsSelected && aspectPurchaseBlock}
                   inteqMode={inteqMode}
                   fallbackIcon={aspectsSelected ? 'sliders-h' : 'box-open'}
                   onBuy={() => act(aspectsSelected ? 'buy_aspect' : 'buy', { id: entry.id })} />

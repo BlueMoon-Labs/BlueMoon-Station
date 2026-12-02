@@ -2,6 +2,7 @@
 	name = "Bananium Shipment"
 	metashop_name = "Поставка бананиума"
 	metashop_description = "Клоун начинает смену с 25 листами бананиума в рюкзаке."
+	metashop_cost = 150
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	report_message = "Rumors has it that the clown planet has been sending support packages to clowns in this system"
@@ -21,6 +22,7 @@
 /datum/station_trait/unique_ai
 	name = "Unique AI"
 	metashop_name = "Нестандартный ИИ"
+	metashop_cost = 225
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	show_in_report = TRUE
@@ -31,6 +33,7 @@
 	name = "Ian's Adventure"
 	metashop_name = "Приключения Иана"
 	metashop_description = "Иан и щенки отправятся гулять по станции и получат дополнительные жизни."
+	metashop_cost = 75
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	show_in_report = FALSE

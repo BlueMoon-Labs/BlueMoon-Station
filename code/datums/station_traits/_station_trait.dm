@@ -6,6 +6,10 @@
 	var/metashop_name
 	/// Optional static description of the effect for buyers.
 	var/metashop_description
+	/// Price in metadollars; zero keeps the aspect out of the shop.
+	var/metashop_cost = 0
+	/// Prevents buying this aspect while another major hazard is active.
+	var/metashop_major_hazard = FALSE
 	///The type of this trait. Used to classify how this trait influences the station
 	var/trait_type = STATION_TRAIT_NEUTRAL
 	///Whether or not this trait uses process()
