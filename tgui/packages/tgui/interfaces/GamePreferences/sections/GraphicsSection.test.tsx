@@ -37,3 +37,37 @@ test('в лобби пример неактивен, а у Tiny5 размер н
   const sizeControl = screen.getByText('Обычный').closest('.Dropdown__control');
   expect(sizeControl?.className).toContain('Button--disabled');
 });
+
+test('переключатели «Что показывать» шлют свои флаги, а старые флаги не задвоены', () => {
+  const topic = renderWith({ chat_on_map: true, runechat_show_whisper: true, see_chat_non_mob: true });
+  expect(screen.getAllByText('LOOC').length).toBe(1);
+  expect(screen.getAllByText('Эмоуты').length).toBe(1);
+  expect(screen.getAllByText('Машины и предметы').length).toBe(1);
+  for (const label of ['Шёпот', 'Свои реплики', 'Значки языка и рации', 'Машины и предметы']) {
+    fireEvent.click(screen.getByText(label).closest('.GamePreferences__row')!.querySelector('.Button')!);
+  }
+  const flags = sentActs(topic, 'toggle_gfx').map((message) => JSON.parse(message.payload).flag);
+  expect(flags).toEqual(['runechat_show_whisper', 'runechat_show_self', 'runechat_show_icons', 'see_chat_non_mob']);
+});
+
+test('свой цвет виден только в режиме «Свой цвет», цвет обводки выключен без обводки', () => {
+  renderWith({ runechat_color_mode: 0, runechat_outline: 0 });
+  expect(screen.queryByText('Курсив и эмоуты чуть темнее этого цвета')).toBeNull();
+  expect(screen.getByText('Обводка выключена')).toBeTruthy();
+  const outlineColor = screen.getByText('Чёрная').closest('.Dropdown__control');
+  expect(outlineColor?.className).toContain('Button--disabled');
+});
+
+test('выбор ширины и ухода уходит в set_runechat_val', () => {
+  const topic = renderWith({ runechat_color_mode: 1, runechat_custom_color: '#aabbcc', runechat_width: 1, runechat_exit: 0 });
+  expect(screen.getByText('Курсив и эмоуты чуть темнее этого цвета')).toBeTruthy();
+  fireEvent.click(screen.getByText('Обычная'));
+  fireEvent.click(screen.getByText('Широкая'));
+  fireEvent.click(screen.getByText('Угасание'));
+  fireEvent.click(screen.getByText('Сжимается'));
+  const sent = sentActs(topic, 'set_runechat_val').map((message) => JSON.parse(message.payload));
+  expect(sent).toEqual([
+    { flag: 'runechat_width', value: 2 },
+    { flag: 'runechat_exit', value: 2 },
+  ]);
+});

@@ -78,7 +78,7 @@ GLOBAL_VAR_INIT(normal_looc_colour, "#6699CC")
 			continue //ghosts dont hear looc, apparantly
 
 		if(M.client.prefs.chat_on_map && M.client.prefs.chat_on_map_looc)
-			M.create_chat_message(mob, raw_message = "(LOOC: [message])", spans = list("emote", "whisper")) // emote для игнорирования фильтра по языкам, whisper для мелкотекста рунчата
+			M.create_chat_message(mob, raw_message = "(LOOC: [message])", spans = list("emote", "whisper", "looc")) // emote для игнорирования фильтра по языкам, whisper для мелкотекста рунчата, looc для фильтров показа
 
 		if(C in GLOB.admins)
 			continue //admins are handled afterwards
