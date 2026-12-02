@@ -7,6 +7,7 @@
 	special_surgery_traits = list(OPERATION_NEED_FULL_ANESTHETIC) // BLUEMOON ADD - операция требует, чтобы пациент находился без сознания
 	icon_state = "saw"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ADDITIONAL
+	ignore_clothes = TRUE
 
 /datum/surgery/amputation/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
 	if(istype(target.get_bodypart(user.zone_selected), /obj/item/bodypart/l_leg/naga_tail))

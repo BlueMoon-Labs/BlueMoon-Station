@@ -830,16 +830,16 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 	partner.love_target = src
 
 	var/list/hug_emotes_src = list(
-		"[src] тихонько урчит, прижавшись к [partner]~",
-		"[src] прячет нос в меху [partner]~",
-		"[src] крепче обхватывает [partner] лапками~",
-		"[src] тихо вздыхает рядом с [partner]~"
+		"[src] тихонько урчит, прижавшись к [partner]",
+		"[src] прячет нос в меху [partner]",
+		"[src] крепче обхватывает [partner] лапками",
+		"[src] тихо вздыхает рядом с [partner]"
 	)
 	var/list/hug_emotes_partner = list(
-		"[partner] щекочет ухо [src] носиком~",
-		"[partner] прижимается к [src] поплотнее~",
-		"[partner] довольно тяфкает, уткнувшись в [src]~",
-		"[partner] обнимает [src] хвостом~"
+		"[partner] щекочет ухо [src] носиком",
+		"[partner] прижимается к [src] поплотнее",
+		"[partner] довольно тяфкает, уткнувшись в [src]",
+		"[partner] обнимает [src] хвостом"
 	)
 	last_love_interaction = world.time
 	partner.last_love_interaction = world.time
@@ -855,7 +855,7 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 		qdel(plushe.throwing)
 	if(!same_tile)
 		src.say(pick(
-			"Я останусь с тобой~",
+			"Я останусь с тобой",
 			"Никуда от меня не денешься~",
 			"Я найду тебя везде!",
 			"Иду к тебе~",
@@ -877,7 +877,7 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 		sleep(6)
 		src.say(pick(
 			"Наконец-то рядом~",
-			"Я же говорил, что найду тебя~",
+			"Я же говорил, что найду тебя",
 			"Больше не потеряемся~",
 			"Мик~ Наконец-то~"))
 		partner.say(pick(
@@ -914,8 +914,11 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 				src.visible_message(span_notice(pick(hug_emotes_src)))
 				playsound(src.loc, 'sound/weapons/thudswoosh.ogg', 90, TRUE, -1)
 			else
-				partner.visible_message(span_notice(pick(hug_emotes_partner)))
+				var/emote_partner = pick(hug_emotes_partner)
+				partner.visible_message(span_notice(emote_partner))
 				playsound(partner.loc, 'sound/weapons/thudswoosh.ogg', 90, TRUE, -1)
+				if(emote_partner == "[partner] довольно тяфкает, уткнувшись в [src]")
+					playsound(src.loc, 'sound/fox/Voice/fox_bark_1.ogg', 90, TRUE, -1)
 			sleep(8)
 	else
 		var/static/list/word_rey = list(
@@ -937,6 +940,8 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 					"ТЯФ~")
 		var/say_rey = pick(word_rey)
 		var/say_mick = pick(word_mick)
+		animate(src, pixel_x = -8, pixel_y = 0, time = 6)
+		animate(partner, pixel_x = 8, pixel_y = 0, time = 6)
 		src.say(say_rey)
 		partner.say(say_mick)
 		if(say_rey == "Никуда тебя не отпущу~" || say_rey == "Тепло~" || say_rey == "Заглажу~")
@@ -1094,3 +1099,72 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 	desc = "Маленькая версия Мамочки Бозо у вас дома: греет душу, радует глаз и совсем не требует азота для дыхания! СКРИИИИ!!"
 	icon_state = "bozo"
 	squeak_override = list('sound/voice/shriek1.ogg' = 1)
+
+#define HIT_INTERACTION_COOLDOWN 5 SECONDS
+#define MAX_HIT_INTERACTIONS 4
+GLOBAL_VAR_INIT(plush_hit_active, 0)
+/obj/item/toy/plush/bm/hit
+	name = "Hit plushie"
+	desc = "Плюшевый вульп с крутыми очками, от него так и веет успехом... или это перегар?"
+	icon_state = "hit"
+	squeak_override = list('modular_splurt/sound/voice/woof.ogg' = 1)
+	var/last_hit_interaction = 0
+
+/obj/item/toy/plush/bm/hit/Moved()
+	. = ..()
+	if(GLOB.plush_hit_active >= MAX_HIT_INTERACTIONS)
+		return
+	// Ограничиваем частоту поиска и взаимодействий.
+	if(!isturf(loc) || world.time - last_hit_interaction < HIT_INTERACTION_COOLDOWN)
+		return
+	for(var/obj/item/reagent_containers/food/drinks/drinkingglass/glass in range(3, src))
+		if(!isturf(glass.loc) || !glass.reagents?.has_reagent(/datum/reagent/consumable/ethanol/godfather))
+			continue
+		last_hit_interaction = world.time
+		spawn(1) // После броска pixel-смещение может обновиться не сразу.
+			if(GLOB.plush_hit_active < MAX_HIT_INTERACTIONS && isturf(loc) && isturf(glass.loc) && glass.reagents?.has_reagent(/datum/reagent/consumable/ethanol/godfather))
+				hit_interaction(glass)
+		break
+
+/obj/item/toy/plush/bm/hit/proc/hit_interaction(obj/item/reagent_containers/food/drinks/drinkingglass/glass)
+	if(QDELETED(src) || QDELETED(glass))
+		return
+	GLOB.plush_hit_active++
+	var/turf/start = get_turf(src)
+	var/turf/end = get_turf(glass)
+
+	if(!start || !end) // На всякий случай
+		GLOB.plush_hit_active--
+		return
+
+	var/dist = get_dist(src, glass)
+	var/same_tile = (dist == 0)
+
+	var/static/list/word_hit = list(
+		"М-м-м, сладость~",
+		"Что они подмешивают в этот напиток? Мне хочется утопиться в нём.",
+		"Ещё по одной?",
+		"Это моё!",
+		"2000 кредитов за стаканчик Godfather и даже половины печени за него не жалко!")
+	var/say_hit = pick(word_hit)
+	// Останавливаем бросок и таскание плюшки.
+	qdel(throwing)
+	if(!same_tile)
+		// Перемещаем плюшку к стакану и анимируем её подлёт.
+		var/offset_x = (start.x - end.x) * 32 + src.pixel_x
+		var/offset_y = (start.y - end.y) * 32 + src.pixel_y
+		src.forceMove(end)
+		src.pixel_x = offset_x
+		src.pixel_y = offset_y
+		animate(src, pixel_x = 0, pixel_y = 0, time = 8)
+		sleep(10)
+		if(QDELETED(src) || QDELETED(glass))
+			GLOB.plush_hit_active--
+			return
+		animate(src, pixel_x = glass.pixel_x-8, pixel_y = glass.pixel_y, time = 6)
+		sleep(6)
+		src.say(say_hit)
+	else
+		animate(src, pixel_x = glass.pixel_x-8, pixel_y = glass.pixel_y, time = 6)
+		src.say(say_hit)
+	GLOB.plush_hit_active--

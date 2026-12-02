@@ -249,6 +249,13 @@
 				do_center = TRUE
 				dim_x = S.taur_dimension_x
 				dim_y = S.taur_dimension_y
+				if(S.icon_state == "barbknot")
+					var/cage_style = worn_icon_state || icon_state
+					if((cage_style == "standard_cage" || cage_style == "metal_cage") && overlay.icon_state == "worn_[cage_style]_[cage_sprite]_taur")
+						if(icon_state == "estim_cage")
+							cage_style = icon_state
+						var/cage_size = min(G.size, 4)
+						overlay.icon_state = "worn_[cage_style]_barbknot_[cage_size]_taur"
 		if(do_center)
 			overlay = center_image(overlay, dim_x, dim_y)
 
