@@ -1106,6 +1106,16 @@
 		user.Paralyze(3 SECONDS)
 		TEST_ASSERT(!user.is_holding(hammer), "Парализованный роняет Молот из [left_hand ? "левой" : "правой"] руки.")
 	user.SetParalyzed(0)
+	user.SetKnockdown(0)
+	user.dropItemToGround(hammer, force = TRUE)
+	user.put_in_hands(hammer)
+	hammer.attack_self(user)
+	TEST_ASSERT(ISWIELDED(hammer) && hammer_k.braced, "Молот снова в двух руках перед Яростью.")
+	COOLDOWN_RESET(hammer_k, rage)
+	user.Paralyze(3 SECONDS)
+	TEST_ASSERT(!user.IsParalyzed(), "Ярость кузни заменяет паралич падением.")
+	TEST_ASSERT(user.is_holding(hammer), "Под Яростью кузни дубинка Молот не выбивает.")
+	user.SetKnockdown(0)
 
 /// Трещину Звона даёт Молот того, кто бьёт, а не того, кто ставил метку; метка без трещин видна бледной трещиной.
 /datum/unit_test/heretic_hammer_mark_striker/Run()
