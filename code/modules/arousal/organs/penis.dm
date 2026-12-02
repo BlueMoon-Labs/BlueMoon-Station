@@ -40,14 +40,18 @@
 
 /obj/item/organ/genital/penis/size_to_state()
 	var/chosen_size = dynamic_size ? (aroused_state ? erect_sprite_size : flaccid_sprite_size) : sprite_size
-	if(chosen_size != COCK_SPRITE_SIZE_AUTO && (chosen_size in get_sprite_size_options(dynamic_size ? aroused_state : null)))
-		return chosen_size
+	if(chosen_size != COCK_SPRITE_SIZE_AUTO)
+		var/list/profile = get_sprite_size_profile(dynamic_size ? aroused_state : null)
+		var/list/size_labels = profile["size_labels"]
+		if(size_labels[chosen_size])
+			return chosen_size
 	return ..()
 
-/obj/item/organ/genital/penis/proc/get_sprite_size_options(aroused)
+/obj/item/organ/genital/penis/proc/get_sprite_size_profile(aroused)
 	var/datum/dna/dna = owner?.dna
 	var/has_taur = (genital_flags & GENITAL_CAN_TAUR) && dna?.species?.mutant_bodyparts["taur"]
-	return get_cock_sprite_sizes(shape, dna?.features, has_taur, aroused)
+	var/use_skintone = dna?.species?.use_skintones && !dna.skin_tone_override
+	return get_cock_sprite_size_profile(shape, dna?.features, has_taur, use_skintone, aroused)
 
 /obj/item/organ/genital/penis/set_aroused_state(new_state, cause = "manual toggle")
 	var/previous_state = aroused_state

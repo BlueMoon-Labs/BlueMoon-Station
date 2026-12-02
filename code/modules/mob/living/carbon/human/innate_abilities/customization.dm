@@ -461,14 +461,16 @@
 			feature = "cock_flaccid_sprite_size"
 			current_size = penis.flaccid_sprite_size
 
-	var/list/sizes = penis.get_sprite_size_options(aroused)
-	var/default_size = sanitize_inlist(current_size, sizes, COCK_SPRITE_SIZE_AUTO)
+	var/list/profile = penis.get_sprite_size_profile(aroused)
+	var/list/size_labels = profile["size_labels"]
+	var/default_size = size_labels[current_size] || COCK_SPRITE_SIZE_AUTO
 	penis = null
-	var/new_size = tgui_input_list(H, "Выберите размер спрайта пениса.", "Изменение тела", sizes, default_size)
+	var/new_size = tgui_input_list(H, "Выберите размер спрайта пениса.", "Изменение тела", profile["options"], default_size)
 	penis = penis_ref.resolve()
 	if(isnull(new_size) || QDELETED(H) || owner != H || !H.client || !H.dna || penis?.owner != H || penis.dynamic_size != dynamic_size || !IsAvailable(silent = TRUE) || iszombie_infectious(H))
 		return
-	if(!(new_size in penis.get_sprite_size_options(aroused)))
+	profile = penis.get_sprite_size_profile(aroused)
+	if(!(new_size in profile["options"]))
 		return
 
 	H.dna.features[feature] = new_size

@@ -923,11 +923,11 @@
 	if(feats["has_cock"])
 		if(feats["cock_dynamic_size"])
 			data["cockSpriteSizes"] = list(
-				"cock_flaccid_sprite_size" = cock_sprite_size_options("cock_flaccid_sprite_size"),
-				"cock_erect_sprite_size" = cock_sprite_size_options("cock_erect_sprite_size"),
+				"cock_flaccid_sprite_size" = cock_sprite_size_data("cock_flaccid_sprite_size"),
+				"cock_erect_sprite_size" = cock_sprite_size_data("cock_erect_sprite_size"),
 			)
 		else
-			data["cockSpriteSizes"] = list("cock_sprite_size" = cock_sprite_size_options("cock_sprite_size"))
+			data["cockSpriteSizes"] = list("cock_sprite_size" = cock_sprite_size_data("cock_sprite_size"))
 
 	var/list/parts = list()
 	parts += list(genital_part_block("penis", "has_cock", "Пенис", list(
@@ -966,14 +966,20 @@
 
 	return data
 
-/datum/character_setup/proc/cock_sprite_size_options(key)
+/datum/character_setup/proc/cock_sprite_size_data(key)
+	var/list/profile = cock_sprite_size_profile(key)
+	var/list/size_labels = profile["size_labels"]
+	return list("options" = profile["options"], "value" = size_labels[prefs.features[key]] || COCK_SPRITE_SIZE_AUTO)
+
+/datum/character_setup/proc/cock_sprite_size_profile(key)
 	var/aroused
 	switch(key)
 		if("cock_flaccid_sprite_size")
 			aroused = FALSE
 		if("cock_erect_sprite_size")
 			aroused = TRUE
-	return get_cock_sprite_sizes(prefs.features["cock_shape"], prefs.features, prefs.parent?.can_have_part("taur"), aroused)
+	var/use_skintone = prefs.pref_species?.use_skintones && !prefs.use_custom_skin_tone
+	return get_cock_sprite_size_profile(prefs.features["cock_shape"], prefs.features, prefs.parent?.can_have_part("taur"), use_skintone, aroused)
 
 /datum/character_setup/proc/genital_part_block(glow_key, active_key, label, list/fields, sub_glow_key)
 	var/list/feats = prefs.features
@@ -2500,9 +2506,11 @@
 	var/scope = field["scope"]
 	var/raw = params["value"]
 	var/list/list_options = field["options"]
-	var/is_cock_sprite_size = list_options == GLOB.cock_sprite_sizes
-	if(is_cock_sprite_size)
-		list_options = cock_sprite_size_options(key)
+	var/list/sprite_size_labels
+	if(list_options == GLOB.cock_sprite_sizes)
+		var/list/profile = cock_sprite_size_profile(key)
+		list_options = profile["options"]
+		sprite_size_labels = profile["size_labels"]
 	if(!isnull(params["dir"]))
 		var/list/options = list()
 		var/current = read_feature_raw(key, scope)
@@ -2510,8 +2518,8 @@
 			if(FEATURE_LIST)
 				for(var/option in list_options)
 					options += option
-				if(is_cock_sprite_size)
-					current = sanitize_inlist(current, options, COCK_SPRITE_SIZE_AUTO)
+				if(sprite_size_labels)
+					current = sprite_size_labels[current] || COCK_SPRITE_SIZE_AUTO
 				if(field["deletable"])
 					options.Insert(1, "")
 					if(!current)

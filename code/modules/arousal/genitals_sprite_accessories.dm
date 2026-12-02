@@ -20,48 +20,92 @@
 	feat_taur = "cock_taur"
 	var/ru_name = "человеческий"
 	mutant_part_string = "penis"
-	var/list/sprite_sizes
-	var/list/taur_sprite_sizes
+	var/list/sprite_size_profiles
 
-/datum/sprite_accessory/penis/proc/get_sprite_sizes(use_taur, aroused)
-	var/list/sizes = use_taur ? taur_sprite_sizes : sprite_sizes
-	if(!sizes)
-		var/sprite_icon = use_taur ? taur_icon : icon
-		var/list/both = list(COCK_SPRITE_SIZE_AUTO)
-		var/list/flaccid = list(COCK_SPRITE_SIZE_AUTO)
-		var/list/erect = list(COCK_SPRITE_SIZE_AUTO)
-		for(var/sprite_size in GLOB.cock_sprite_sizes)
-			if(sprite_size == COCK_SPRITE_SIZE_AUTO)
-				continue
-			var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
-			var/has_flaccid = resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, FALSE, "FRONT") || resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, FALSE, "BEHIND")
-			var/has_erect = has_flaccid
-			if(alt_aroused)
-				has_erect = resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, TRUE, "FRONT") || resolve_penis_sprite_state(sprite_icon, state_prefix, FALSE, TRUE, "BEHIND")
-			if(has_flaccid)
-				flaccid += sprite_size
-			if(has_erect)
-				erect += sprite_size
-			if(has_flaccid && has_erect)
-				both += sprite_size
+/datum/sprite_accessory/penis/proc/manual_sprite_arousal(use_taur, aroused)
+	// У таврического barbknot кадры обеих поз совпадают, а для размеров 2 и 3 есть только спокойная поза.
+	return !!(aroused && alt_aroused && !(use_taur && icon_state == "barbknot" && taur_icon == 'icons/obj/genitals/taur_penis_onmob.dmi'))
 
-		sizes = list("both" = both, "flaccid" = flaccid, "erect" = erect)
-		if(use_taur)
-			taur_sprite_sizes = sizes
-		else
-			sprite_sizes = sizes
-	return sizes[isnull(aroused) ? "both" : (aroused ? "erect" : "flaccid")]
+/datum/sprite_accessory/penis/proc/get_sprite_size_aliases(use_taur, use_skintone, aroused)
+	// Номера с одинаковыми силуэтами во всех направлениях. Ключ — дубликат, значение — номер в меню.
+	var/static/list/five_to_four = list("5" = "4")
+	var/static/list/four_and_five_to_three = list("4" = "3", "5" = "3")
+	var/static/list/five_to_three = list("5" = "3")
+	var/static/list/doubled_flaccid = list("2" = "1", "3" = "1", "5" = "4")
+	var/static/list/teshari_flaccid = list("2" = "1", "4" = "3", "5" = "3")
+	if(use_taur)
+		if(taur_icon == 'icons/obj/genitals/taur_penis_onmob.dmi')
+			switch(icon_state)
+				if("barbknot")
+					return five_to_four
+				if("flared", "knotted", "tapered")
+					return four_and_five_to_three
+		return null
+	if(icon_state == "taperedteshari")
+		return aroused || use_skintone ? five_to_four : teshari_flaccid
+	if(icon == 'icons/obj/genitals/penis_onmob.dmi' && icon_state == "tentacle")
+		return use_skintone ? five_to_three : four_and_five_to_three
+	if(!aroused)
+		switch(icon_state)
+			if("bhemiknot")
+				return doubled_flaccid
+			if("pede_hemi")
+				return use_skintone ? null : doubled_flaccid
+			if("hemi", "hemiknot")
+				if(!use_skintone && icon == 'icons/obj/genitals/penis_onmob.dmi')
+					return doubled_flaccid
+	return null
 
-/proc/get_cock_sprite_sizes(shape, list/features, has_taur, aroused)
+/datum/sprite_accessory/penis/proc/get_sprite_size_profile(use_taur, use_skintone, aroused)
+	// Три режима возбуждения для каждой комбинации таврического и кожного вариантов.
+	var/pose_index = isnull(aroused) ? 1 : (aroused ? 3 : 2)
+	var/profile_index = pose_index + 3 * (!!use_skintone + 2 * !!use_taur)
+	if(!sprite_size_profiles)
+		sprite_size_profiles = new /list(12)
+	var/list/profile = sprite_size_profiles[profile_index]
+	if(profile)
+		return profile
+
+	var/sprite_icon = use_taur ? taur_icon : icon
+	var/first_pose = manual_sprite_arousal(use_taur, aroused)
+	var/check_both = isnull(aroused) && manual_sprite_arousal(use_taur, TRUE)
+	var/list/aliases = get_sprite_size_aliases(use_taur, use_skintone, first_pose)
+	var/list/erect_aliases = check_both ? get_sprite_size_aliases(use_taur, use_skintone, TRUE) : aliases
+	var/list/options = list(COCK_SPRITE_SIZE_AUTO)
+	var/list/size_labels = list()
+	var/list/sizes_by_group = list()
+	for(var/sprite_size in GLOB.cock_sprite_sizes)
+		if(sprite_size == COCK_SPRITE_SIZE_AUTO)
+			continue
+		var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
+		if(!resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, first_pose, "FRONT") && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, first_pose, "BEHIND"))
+			continue
+		if(check_both && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, TRUE, "FRONT") && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, TRUE, "BEHIND"))
+			continue
+		var/group = aliases?[sprite_size] || sprite_size
+		if(check_both)
+			group = "[group]:[erect_aliases?[sprite_size] || sprite_size]"
+		var/size_label = sizes_by_group[group]
+		if(!size_label)
+			options += sprite_size
+			sizes_by_group[group] = sprite_size
+			size_label = sprite_size
+		size_labels[sprite_size] = size_label
+
+	profile = list("options" = options, "size_labels" = size_labels)
+	sprite_size_profiles[profile_index] = profile
+	return profile
+
+/proc/get_cock_sprite_size_profile(shape, list/features, has_taur, use_skintone, aroused)
 	var/datum/sprite_accessory/penis/accessory = GLOB.cock_shapes_list[shape]
 	if(!accessory)
-		var/static/list/auto_only = list(COCK_SPRITE_SIZE_AUTO)
+		var/static/list/auto_only = list("options" = list(COCK_SPRITE_SIZE_AUTO), "size_labels" = list())
 		return auto_only
 	var/use_taur = FALSE
 	if(has_taur && accessory.taur_icon && (!accessory.feat_taur || features[accessory.feat_taur]))
 		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
 		use_taur = !!(taur?.taur_mode & accessory.accepted_taurs)
-	return accessory.get_sprite_sizes(use_taur, aroused)
+	return accessory.get_sprite_size_profile(use_taur, use_skintone, aroused)
 
 /proc/resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, aroused, layer_name)
 	var/state = "[state_prefix][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"

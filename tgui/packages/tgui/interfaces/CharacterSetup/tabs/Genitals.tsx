@@ -24,7 +24,7 @@ export interface GenitalData {
   supported: boolean;
   colorOverride?: boolean;
   cockShape?: { value: string; options: string[] };
-  cockSpriteSizes?: Record<string, string[]>;
+  cockSpriteSizes?: Record<string, { options: string[]; value: string }>;
   parts: GenitalPart[];
   hasNeckfire: boolean;
   neckfire: boolean;
@@ -58,7 +58,6 @@ export const GenitalsSection = (props: {
       return null;
     }
     const spriteSizes = genitals.cockSpriteSizes?.[key];
-    const value = values[key];
     if (genitals.colorOverride && field.type === 'color') {
       return (
         <ColorField
@@ -74,12 +73,8 @@ export const GenitalsSection = (props: {
     return (
       <FeatureFieldView
         key={key}
-        field={spriteSizes ? { ...field, options: spriteSizes } : field}
-        value={
-          spriteSizes && !spriteSizes.includes(String(value))
-            ? spriteSizes[0]
-            : value
-        }
+        field={spriteSizes ? { ...field, options: spriteSizes.options } : field}
+        value={spriteSizes?.value ?? values[key]}
         cycle={field.type === 'list' && !key.endsWith('_visibility')}
       />
     );

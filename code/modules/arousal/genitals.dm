@@ -503,7 +503,9 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			var/overlay_state
 			// Ручной размер может иметь спрайт только для одного варианта окраски или слоя.
 			if(G.type == /obj/item/organ/genital/penis && istext(size))
-				overlay_state = resolve_penis_sprite_state(accessory_icon, state_prefix, use_skintone, aroused_state, layertext)
+				var/datum/sprite_accessory/penis/penis_part = S
+				var/manual_arousal = penis_part.manual_sprite_arousal(accessory_icon == S.taur_icon, aroused_state)
+				overlay_state = resolve_penis_sprite_state(accessory_icon, state_prefix, use_skintone, manual_arousal, layertext)
 				if(!overlay_state)
 					continue
 			else
