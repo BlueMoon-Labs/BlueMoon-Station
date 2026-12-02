@@ -2,7 +2,7 @@
 /datum/station_trait/aperture_science
 	name = "Aperture Science"
 	metashop_name = "Станция под контролем Aperture Science"
-	metashop_cost = 300
+	metashop_cost = 25
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 4
 	show_in_report = TRUE

@@ -48,7 +48,7 @@
 	name = "Galactic grant"
 	metashop_name = "Галактический грант"
 	metashop_description = "В начале смены отдел снабжения получает от 10 000 до 20 000 кредитов."
-	metashop_cost = 275
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_POSITIVE
 	weight = 10
 	show_in_report = TRUE
@@ -81,7 +81,7 @@
 	name = "Bountiful bounties"
 	metashop_name = "Повышенные награды за поставки"
 	metashop_description = "Отдел снабжения получает на 20% больше за выполнение заказов Центрального командования."
-	metashop_cost = 250
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_POSITIVE
 	weight = 5
 	show_in_report = TRUE
@@ -94,7 +94,7 @@
 	name = "Strong supply lines"
 	metashop_name = "Выгодные поставки"
 	metashop_description = "Базовая стоимость грузовых заказов снижается на 20%."
-	metashop_cost = 275
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_POSITIVE
 	weight = 5
 	show_in_report = TRUE
@@ -109,7 +109,7 @@
 	name = "Scarves"
 	metashop_name = "Шарфы для экипажа"
 	metashop_description = "При появлении на станции сотрудники получают случайные шарфы."
-	metashop_cost = 50
+	metashop_cost = 25
 	trait_type = STATION_TRAIT_POSITIVE
 	weight = 25
 	show_in_report = TRUE
@@ -157,9 +157,9 @@
 
 /datum/station_trait/quick_shuttle
 	name = "Quick Shuttle"
-	metashop_name = "Быстрый грузовой шаттл"
-	metashop_description = "Время полёта грузового шаттла сокращается вдвое."
-	metashop_cost = 225
+	// metashop_name = "Быстрый грузовой шаттл"
+	// metashop_description = "Время полёта грузового шаттла сокращается вдвое."
+	// metashop_cost = 225
 	trait_type = STATION_TRAIT_POSITIVE
 	weight = 6
 	show_in_report = TRUE
@@ -203,7 +203,7 @@
 /datum/station_trait/deathrattle_department/service
 	name = "deathrattled Service"
 	metashop_name = "Импланты оповещения: сервисный отдел"
-	metashop_cost = 125
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_SERVICE
@@ -212,7 +212,7 @@
 /datum/station_trait/deathrattle_department/cargo
 	name = "deathrattled Cargo"
 	metashop_name = "Импланты оповещения: отдел снабжения"
-	metashop_cost = 150
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_SUPPLY
@@ -221,7 +221,7 @@
 /datum/station_trait/deathrattle_department/engineering
 	name = "deathrattled Engineering"
 	metashop_name = "Импланты оповещения: инженерный отдел"
-	metashop_cost = 175
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_ENGINEERING
@@ -230,7 +230,7 @@
 /datum/station_trait/deathrattle_department/command
 	name = "deathrattled Command"
 	metashop_name = "Импланты оповещения: командование"
-	metashop_cost = 200
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_COMMAND
@@ -239,7 +239,7 @@
 /datum/station_trait/deathrattle_department/science
 	name = "deathrattled Science"
 	metashop_name = "Импланты оповещения: научный отдел"
-	metashop_cost = 175
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_SCIENCE
@@ -248,7 +248,7 @@
 /datum/station_trait/deathrattle_department/security
 	name = "deathrattled Security"
 	metashop_name = "Импланты оповещения: служба безопасности"
-	metashop_cost = 225
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_SECURITY
@@ -257,7 +257,7 @@
 /datum/station_trait/deathrattle_department/medical
 	name = "deathrattled Medical"
 	metashop_name = "Импланты оповещения: медицинский отдел"
-	metashop_cost = 200
+	metashop_cost = 100
 	trait_flags = NONE
 	weight = 1
 	department_to_apply_to = DEPARTMENT_BITFLAG_MEDICAL
@@ -267,7 +267,7 @@
 	name = "deathrattled station"
 	metashop_name = "Импланты оповещения: вся станция"
 	metashop_description = "Экипаж получает импланты, которые сообщают остальным носителям о гибели коллеги и передают координаты."
-	metashop_cost = 350
+	metashop_cost = 500
 	trait_type = STATION_TRAIT_POSITIVE
 	show_in_report = TRUE
 	weight = 45
