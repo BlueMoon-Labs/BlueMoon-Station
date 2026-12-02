@@ -58,8 +58,19 @@
 	TEST_ASSERT_NULL(SSstation.metashop_aspect_hazard_block(/datum/station_trait/scarves), "Активное осложнение не должно блокировать косметику.")
 
 	var/datum/round_event_control/carp_migration/carp_event = allocate(/datum/round_event_control/carp_migration)
+	TEST_ASSERT_EQUAL(carp_event.signal_procs?[SSticker]?[COMSIG_TICKER_ROUND_STARTING], TYPE_PROC_REF(/datum/round_event_control/carp_migration, apply_station_trait), "Миграция карпов должна применять аспект по сигналу старта раунда от тикера.")
 	var/base_weight = carp_event.weight
+	var/base_max_occurrences = carp_event.max_occurrences
+	var/base_earliest_start = carp_event.earliest_start
+
+	carp_event.apply_station_trait()
+	TEST_ASSERT_EQUAL(carp_event.weight, base_weight, "Без аспекта вес события не должен меняться.")
+	TEST_ASSERT_EQUAL(carp_event.max_occurrences, base_max_occurrences, "Без аспекта лимит появлений не должен меняться.")
+	TEST_ASSERT_EQUAL(carp_event.earliest_start, base_earliest_start, "Без аспекта время первого появления не должно меняться.")
+
 	var/datum/station_trait/carp_infestation/carp_trait = allocate(/datum/station_trait/carp_infestation)
 	carp_event.apply_station_trait()
 	carp_trait.revert()
 	TEST_ASSERT_EQUAL(carp_event.weight, base_weight * 3, "Нашествие карпов должно усиливать событие при старте смены.")
+	TEST_ASSERT_EQUAL(carp_event.max_occurrences, base_max_occurrences * 2, "Нашествие карпов должно удваивать лимит появлений.")
+	TEST_ASSERT_EQUAL(carp_event.earliest_start, base_earliest_start * 0.5, "Нашествие карпов должно позволять событию начаться вдвое раньше.")
