@@ -127,7 +127,7 @@
 	. = ..()
 	var/wear_range = force + dullness - NATURAL_CLAW_MIN_FORCE
 	var/dullness_percent = is_fully_dull() ? 100 : round(100 * dullness / wear_range)
-	. += span_notice("Степень затупления когтей: [dullness_percent]%.")
+	. += span_boldwarning("Степень затупления когтей: [dullness_percent]%.")
 
 /obj/item/kitchen/knife/claws/natural/attack_self(mob/user)
 	if(knife_mode && is_fully_dull())
