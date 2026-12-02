@@ -138,8 +138,10 @@
 	if(current_target && (current_target in scores))
 		if(scores[current_target] >= best_score - TARGET_SCORE_STICKINESS)
 			return current_target
+#ifdef TESTING
 		if(threat_flags?[best] || threat_flags?[current_target])
 			AI_TRACE(controller, "target", "опасность: [best] ([threat_flags[best] || 0]) важнее [current_target] ([threat_flags[current_target] || 0])")
+#endif
 
 	//свежий выбор: непредсказуемость только среди почти равных лидеров
 	if(isnull(current_target))

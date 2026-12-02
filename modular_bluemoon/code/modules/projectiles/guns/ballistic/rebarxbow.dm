@@ -17,6 +17,7 @@
 	spread = 0
 	pin = null
 	no_pin_required = TRUE
+	gun_flags = 0 //арбалет не дымит порохом
 	/// Bowstring is loose; must be drawn before firing.
 	var/bowstring_loose = TRUE
 	var/draw_time = 3 SECONDS
