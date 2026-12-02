@@ -2,7 +2,7 @@
 	name = "Carp infestation"
 	metashop_name = "Нашествие космических карпов"
 	metashop_description = "Стаи космических карпов могут появиться раньше и встречаются чаще."
-	metashop_cost = 225
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 5
 	show_in_report = TRUE
@@ -11,9 +11,9 @@
 
 /datum/station_trait/distant_supply_lines
 	name = "Distant supply lines"
-	metashop_name = "Дальние линии снабжения"
-	metashop_description = "Базовая стоимость грузовых заказов утраивается."
-	metashop_cost = 325
+	// metashop_name = "Дальние линии снабжения"
+	// metashop_description = "Базовая стоимость грузовых заказов утраивается."
+	// metashop_cost = 100
 	metashop_major_hazard = TRUE
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 3
@@ -36,9 +36,9 @@
 
 /datum/station_trait/late_arrivals
 	name = "Late Arrivals"
-	metashop_name = "Опоздавший экипаж"
-	metashop_description = "В начале смены часть экипажа появится в зоне прибытия вместо своих рабочих мест."
-	metashop_cost = 100
+	// metashop_name = "Опоздавший экипаж"
+	// metashop_description = "В начале смены часть экипажа появится в зоне прибытия вместо своих рабочих мест."
+	// metashop_cost = 100
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 2
 	show_in_report = TRUE
@@ -50,7 +50,7 @@
 	name = "Drive-by landing"
 	metashop_name = "Высадка на ходу"
 	metashop_description = "В начале смены часть экипажа появится в случайных коридорах станции."
-	metashop_cost = 175
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 25
 	show_in_report = TRUE
@@ -114,7 +114,7 @@
 	name = "Blackout"
 	metashop_name = "Перебои с освещением"
 	metashop_description = "В начале смены в части помещений перегорят лампы."
-	metashop_cost = 350
+	metashop_cost = 100
 	metashop_major_hazard = TRUE
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 3
@@ -164,7 +164,7 @@
 	name = "Slow Shuttle"
 	metashop_name = "Медленный грузовой шаттл"
 	metashop_description = "Время полёта грузового шаттла увеличивается в полтора раза."
-	metashop_cost = 150
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 5
 	show_in_report = TRUE
@@ -310,10 +310,10 @@
 
 /datum/station_trait/random_event_weight_modifier/ion_storms
 	name = "Ionic Stormfront"
-	metashop_name = "Фронт ионных штормов"
-	metashop_description = "Ионные штормы, способные изменить законы силиконов, становятся вероятнее."
-	metashop_cost = 275
-	metashop_major_hazard = TRUE
+	// metashop_name = "Фронт ионных штормов"
+	// metashop_description = "Ионные штормы, способные изменить законы силиконов, становятся вероятнее."
+	// metashop_cost = 275
+	// metashop_major_hazard = TRUE
 	report_message = "An ionic stormfront is passing over your station's system. Expect an increased likelihood of ion storms afflicting your station's silicon units."
 	trait_type = STATION_TRAIT_NEGATIVE
 	trait_flags = NONE
@@ -323,10 +323,10 @@
 
 /datum/station_trait/random_event_weight_modifier/rad_storms
 	name = "Radiation Stormfront"
-	metashop_name = "Фронт радиационных штормов"
-	metashop_description = "Радиационные штормы становятся вероятнее и могут повториться несколько раз за смену."
-	metashop_cost = 375
-	metashop_major_hazard = TRUE
+	// metashop_name = "Фронт радиационных штормов"
+	// metashop_description = "Радиационные штормы становятся вероятнее и могут повториться несколько раз за смену."
+	// metashop_cost = 375
+	// metashop_major_hazard = TRUE
 	report_message = "A radioactive stormfront is passing through your station's system. Expect an increased likelihood of radiation storms passing over your station, as well the potential for multiple radiation storms to occur during your shift."
 	trait_type = STATION_TRAIT_NEGATIVE
 	trait_flags = NONE
@@ -338,10 +338,10 @@
 // (ADD) Pe4henika bluemoon -- start
 /datum/station_trait/constant_ion_storms
 	name = "Зона повышенных ионных штормов"
-	metashop_name = "Зона частых ионных штормов"
-	metashop_description = "Каждые пять минут есть шанс ионного шторма."
-	metashop_cost = 425
-	metashop_major_hazard = TRUE
+	// metashop_name = "Зона частых ионных штормов"
+	// metashop_description = "Каждые пять минут есть шанс ионного шторма."
+	// metashop_cost = 425
+	// metashop_major_hazard = TRUE
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 5
 	show_in_report = TRUE
@@ -369,7 +369,7 @@
 /datum/station_trait/heretic_rifts
 	name = "Зона оккультных ритуалов"
 	metashop_description = "На станции время от времени появляются ложные следы еретического влияния."
-	metashop_cost = 125
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 6
 	show_in_report = FALSE // Без анонса
