@@ -607,6 +607,7 @@
 #include "spawn_mobs.dm"
 #include "spawners_menu.dm"
 #include "species_worn_icons.dm"
+#include "speech_manner.dm"
 #include "spritesheet_asset_snapshot.dm"
 #include "spritesheet_batched.dm"
 #include "starlight_queue.dm"

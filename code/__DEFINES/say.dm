@@ -121,6 +121,11 @@ GLOBAL_PROTECT(speech_bubble_icons)
 /// Как у "I can't breathe!" в vocal_cords.dm; при 50 carbon уже без сознания и не говорит.
 #define SPEECH_FX_OXY_MIN 25
 #define SPEECH_FX_DIZZY_MIN 100
+/// Стамина как у замедления от усталости (с 40) с запасом: запыхался, но ещё не валится с ног (140).
+#define SPEECH_FX_STAMINA_MIN 80
+/// Ушибы и ожоги, при которых больно говорить, если тело чувствует боль в полную силу.
+#define SPEECH_FX_PAIN_MIN 50
+#define SPEECH_FX_DROWSY_MIN 5
 /// Ниже этого давления у говорящего его речь пишется курсивом.
 #define SPEECH_THIN_AIR_PRESSURE (ONE_ATMOSPHERE * 0.4)
 #define HEARING_FX_HALLUCINATION_CHANCE 25

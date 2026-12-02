@@ -306,6 +306,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	last_words = message
 
 	spans |= get_speech_spans(language, message_mode)
+	speech_manner_spoken()
 
 // Skyrat edits
 	if(message_mode == MODE_SING)
@@ -438,6 +439,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	else if(slurring)
 		. |= SPAN_SLURRING
 	. |= get_speech_fx_spans(message_language)
+	if(speech_manner && (speech_manner.shows_in_signs || !message_language || !initial(message_language.visual_language)))
+		. |= speech_manner.spans
 
 /mob/living/proc/get_speech_pressure()
 	var/turf/speaker_turf = get_turf(src)
@@ -772,6 +775,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			message = machine_slur(message, replace_characters, slurring * 1.5)
 		else
 			message = slur(message,slurring)
+
+	if(!skip_vocal_stutter && speech_manner_distort && speech_manner?.has_filter)
+		message = speech_manner.distort(message)
 
 	// Обработка искажения речи от масок
 	var/muzzle_strength = get_muzzle_strength()
