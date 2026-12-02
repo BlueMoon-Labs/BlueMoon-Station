@@ -380,6 +380,9 @@
   */
 /datum/chatmessage/proc/end_of_life(fadetime = CHAT_MESSAGE_EOL_FADE)
 	eol_complete = scheduled_destruction + fadetime
+	// Цвет и альфа образа - одно значение: петля эффекта по color подняла бы угасающую реплику обратно.
+	if(speech_fx)
+		animate(message)
 	var/anim_flags = ANIMATION_PARALLEL
 	animate(message, alpha = 0, time = fadetime, flags = anim_flags)
 	CHAT_ANIM_TRACE("eol", anim_flags)

@@ -61,7 +61,7 @@
 	TEST_ASSERT_NULL(plain.message.color, "реплика без эффекта речи получила оттенок")
 	qdel(prefs)
 
-/// Сдвиг вверх и угасание параллельны: обычный animate() оборвал бы петлю эффекта речи.
+/// Сдвиг вверх параллелен петле эффекта речи; угасание параллельно сдвигу, а петлю эффекта гасит само.
 /datum/unit_test/runechat_shift_keeps_fx
 
 /datum/unit_test/runechat_shift_keeps_fx/Run()
@@ -80,7 +80,7 @@
 	probe.scheduled_destruction = world.time + 1 SECONDS
 	probe.end_of_life()
 	var/eol_flags = LAZYACCESS(probe.anim_trace, "eol")
-	TEST_ASSERT(isnum(eol_flags) && (eol_flags & ANIMATION_PARALLEL), "угасание без ANIMATION_PARALLEL обрывает петлю эффекта")
+	TEST_ASSERT(isnum(eol_flags) && (eol_flags & ANIMATION_PARALLEL), "угасание без ANIMATION_PARALLEL обрывает сдвиг вверх")
 	probe.leave_subsystem()
 	qdel(prefs)
 
