@@ -157,7 +157,24 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 // (ADD) Pe4henika bluemoon -- start
 // MARK: TGUI
+/// Окно выбора модулей принадлежит конкретному ИИ и не должно зависеть от камеры ядра.
+/datum/module_picker/proc/is_interactable(mob/user)
+	if(QDELETED(src) || !isAI(user))
+		return FALSE
+	var/mob/living/silicon/ai/ai_user = user
+	return ai_user.malf_picker == src && !ai_user.incapacitated() && !ai_user.control_disabled
+
+/datum/module_picker/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/module_picker/ui_status(mob/user, datum/ui_state/state)
+	if(is_interactable(user))
+		return ..()
+	return UI_CLOSE
+
 /datum/module_picker/ui_interact(mob/user, datum/tgui/ui)
+	if(!is_interactable(user))
+		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "MalfunctionModulePicker", "MALFUNCTION SYSTEM // MODULE V2.77")
@@ -191,7 +208,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	data["small_modules"] = small
 	return data
 
-/datum/module_picker/ui_act(action, list/params, datum/tgui/ui)
+/datum/module_picker/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
 
