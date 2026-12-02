@@ -529,6 +529,13 @@
 	busy = TRUE
 	update_icon()
 
+	// Базовый attack() шлёт призраку notify_ghost_cloning только если
+	// defib.grab_ghost или H.can_revive() - но mesa-реанимация работает
+	// именно на тех, кого can_revive() отклоняет, поэтому алерт терялся.
+	// Условие !can_revive() не даёт продублировать алерт обычному пациенту.
+	if(H.stat == DEAD && mesa_defib && mesa_defib.mesa_can_revive(H) && !(defib && defib.grab_ghost) && !H.can_revive())
+		H.notify_ghost_cloning("Your heart is being defibrillated. Re-enter your corpse if you want to be revived!", source = src)
+
 	var/primetimer = 30 - defib.primetime
 	var/primetimer2 = 20 - defib.primetime
 

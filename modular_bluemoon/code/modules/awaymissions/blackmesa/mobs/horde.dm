@@ -205,6 +205,10 @@
 		return
 	if(tank.ranged_telegraph_timer_id)
 		return SUBTREE_RETURN_FINISH_PLANNING
+	// Не запускаем камень во время восстановления после melee-удара -
+	// иначе танк бил и кидал без перерыва, стакая стан на цель.
+	if(world.time < tank.attack_recovery_until)
+		return
 	var/atom/target = controller.blackboard[BB_AI_CURRENT_TARGET]
 	if(QDELETED(target) || tank.ranged_cooldown > world.time)
 		return
@@ -1067,13 +1071,19 @@
 	victim.mesa_tank_stun(2 SECONDS)
 	var/throwtarget = get_edge_target_turf(src, get_dir(src, get_step_away(victim, src)))
 	victim.throw_at(throwtarget, 3, 1, src)
-	attack_recovery_until = world.time + (2 SECONDS)
+	// 3с паузы после удара: стан длится 2с, при равных значениях цель
+	// оставалась в стане почти без перерыва, пока танк стоял рядом.
+	attack_recovery_until = world.time + (3 SECONDS)
 	return TRUE
 
 /mob/living/simple_animal/hostile/infected/tank/telegraphed_open_fire(atom/fire_target)
 	if(QDELETED(fire_target) || stat == DEAD || ranged_telegraph_timer_id)
 		return FALSE
 	ranged_cooldown = world.time + ranged_cooldown_time + ranged_telegraph_duration
+	// Блокируем melee на время телеграфа: finish_telegraphed_open_fire
+	// продлит attack_recovery_until ещё на 3с после броска. Без этого
+	// танк бил игрока вплотную, пока "целился" камнем.
+	attack_recovery_until = world.time + ranged_telegraph_duration
 	if(isliving(fire_target))
 		var/mob/living/victim = fire_target
 		if(victim.client)
