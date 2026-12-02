@@ -54,7 +54,8 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 /datum/asset/spritesheet_batched/antag_preferences/create_spritesheets()
 	// WhiteMoon-Station and its upstream sprite contributors, CC BY-SA 3.0.
 	// https://github.com/BlueMoon-Labs/WhiteMoon-Station/tree/933164596cc3156ba7a333d1047c72e3339878d3
-	// Reframed WhiteMoon previews and portraits assembled from BlueMoon's in-game sprites.
+	// Imported portraits retain their original frames; BlueMoon humanoids use
+	// WhiteMoon's finish_preview_icon framing (115px, west 8px, south 30px, 96px crop).
 	for(var/role in GLOB.antag_preference_cards)
 		var/sprite_key = ckey(role)
 		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', sprite_key))
