@@ -106,15 +106,17 @@ export function AntagsSection() {
               и опросов призраков свои условия участия.
             </Box>
           )}
-          {antag_ban_status === 'loading' && (
-            <Box color="label" mb={1}>Проверяются ограничения ролей. Пока можно только отключать роли.</Box>
-          )}
-          {antag_ban_status === 'unavailable' && (
-            <Box color="average" mb={1}>
-              Не удалось проверить ограничения ролей. Пока можно только отключать роли.{' '}
-              <Button onClick={() => act('retry_antag_bans')}>Повторить проверку</Button>
-            </Box>
-          )}
+          <Box role="status">
+            {antag_ban_status === 'loading' && (
+              <Box color="label" mb={1}>Проверяются ограничения ролей. Пока можно только отключать роли.</Box>
+            )}
+            {antag_ban_status === 'unavailable' && (
+              <Box color="average" mb={1}>
+                Не удалось проверить ограничения ролей. Пока можно только отключать роли.{' '}
+                <Button onClick={() => act('retry_antag_bans')}>Повторить проверку</Button>
+              </Box>
+            )}
+          </Box>
           {antag_groups.map(({ name, roles }) => (
             <Section
               key={name}

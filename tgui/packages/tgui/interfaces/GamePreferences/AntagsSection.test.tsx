@@ -70,9 +70,9 @@ test('карточки используют общий ключ роли, бло
   expect(traitorCards.map((card) => card.getAttribute('aria-pressed'))).toEqual(['true', 'true']);
   fireEvent.click(traitorCards[1]);
   fireEvent.click(screen.getByRole('button', { name: 'Волшебник' }));
-  fireEvent.click(screen.getAllByText('Включить все')[0]);
-  fireEvent.click(screen.getAllByText('Выключить все')[0]);
-  fireEvent.click(screen.getAllByLabelText('Приоритет: Предатель')[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Включить все' })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Выключить все' })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Приоритет: Предатель' })[0]);
 
   expect(payloads('set_antags')).toEqual([
     { roles: ['traitor'], enabled: false },
@@ -90,15 +90,20 @@ test('ранее выбранную заблокированную роль мо
 
 test.each(['loading', 'unavailable'])('проверка банов: состояние %s блокирует только включение и смену приоритета', (banStatus) => {
   const payloads = renderAntags({ banStatus });
+  expect(screen.getByRole('status').textContent).toContain('Пока можно только отключать роли.');
   fireEvent.click(screen.getByRole('button', { name: 'Кровный брат' }));
-  fireEvent.click(screen.getAllByText('Включить все')[0]);
-  fireEvent.click(screen.getAllByLabelText('Приоритет: Предатель')[0]);
+  const enableAll = screen.getAllByRole('button', { name: 'Включить все' })[0];
+  const priority = screen.getAllByRole('button', { name: 'Приоритет: Предатель' })[0];
+  expect(enableAll.getAttribute('aria-disabled')).toBe('true');
+  expect(priority.getAttribute('aria-disabled')).toBe('true');
+  fireEvent.click(enableAll);
+  fireEvent.click(priority);
   fireEvent.click(screen.getAllByRole('button', { name: 'Предатель' })[0]);
 
   expect(payloads('set_antags')).toEqual([{ roles: ['traitor'], enabled: false }]);
   expect(payloads('set_antag_priority')).toEqual([]);
   if (banStatus === 'unavailable') {
-    fireEvent.click(screen.getByText('Повторить проверку'));
+    fireEvent.click(screen.getByRole('button', { name: 'Повторить проверку' }));
     expect(payloads('retry_antag_bans')).toHaveLength(1);
   }
 });
