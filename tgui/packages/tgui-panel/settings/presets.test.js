@@ -336,6 +336,79 @@ describe('game effects', () => {
       expect(moving.some(name => line.includes(name + ' '))).toBe(false);
     }
   });
+  // Кадры @keyframes по возрастанию: { at: 0..100, decls }.
+  const framesOf = (fx, name) => [...keyframes(fx, name)
+    .matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .flatMap(([, sel, body]) => {
+      const decls = Object.fromEntries([...body.matchAll(
+        /(-?-?[a-z-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+      return sel.split(',').map(s => s.trim()).map(s => ({
+        at: s === 'from' ? 0 : s === 'to' ? 100 : parseFloat(s), decls }));
+    })
+    .sort((a, b) => a.at - b.at);
+  const spanAnimations = fx => [...fx.matchAll(
+    /([^{};]+)\{([^{}]*?)animation: (fx-[a-z]+) (\d+)ms ([^;]+);/g)]
+    .map(m => ({ body: m[2], name: m[3], ms: +m[4], rest: m[5] }));
+  const changes = (a, b) => Object.keys({ ...a.decls, ...b.decls })
+    .some(prop => prop !== 'animation-timing-function'
+      && a.decls[prop] !== b.decls[prop]);
+  // steps() действует на каждый отрезок между кадрами, а не на весь цикл.
+  test('stepped span effects redraw 15-30 times a second', () => {
+    const fx = read();
+    const uses = spanAnimations(fx);
+    expect(uses.map(use => use.name)).toEqual(expect.arrayContaining(
+      ['fx-sultry', 'fx-pained', 'fx-druggy', 'fx-gasp']));
+    for (const { name, ms, rest } of uses) {
+      const frames = framesOf(fx, name);
+      for (let i = 0; i + 1 < frames.length; i++) {
+        if (!changes(frames[i], frames[i + 1])) {
+          continue;
+        }
+        const timing = frames[i].decls['animation-timing-function'] || rest;
+        const steps = timing.match(/steps\((\d+)\)/);
+        if (['fx-sultry', 'fx-pained', 'fx-druggy'].includes(name)) {
+          expect([name, frames[i].at, !!steps]).toEqual([name, frames[i].at, true]);
+        }
+        if (steps) {
+          const span = ms * (frames[i + 1].at - frames[i].at) / 100;
+          const perSecond = steps[1] * 1000 / span;
+          expect([name, frames[i].at, perSecond >= 15 && perSecond <= 30])
+            .toEqual([name, frames[i].at, true]);
+        }
+      }
+    }
+  });
+  // Конечная анимация кончается на базовых значениях: без скачка в конце.
+  test('finite span effects end where they rest', () => {
+    const fx = read();
+    const initial = Object.fromEntries([...fx.matchAll(
+      /@property (--[a-z-]+) \{[^}]*initial-value: ([^;]+);/g)]
+      .map(m => [m[1], m[2].trim()]));
+    let checked = 0;
+    for (const { body, name, rest } of spanAnimations(fx)) {
+      const count = rest.replace(/\([^)]*\)/g, '').match(/\b(\d+)\b/);
+      if (!count) {
+        continue;
+      }
+      const alternate = rest.includes('alternate');
+      const frames = framesOf(fx, name);
+      const start = frames[0];
+      const end = alternate && count[1] % 2 === 0 ? start : frames.at(-1);
+      for (const frame of [start, end]) {
+        for (const [prop, value] of Object.entries(frame.decls)) {
+          if (prop !== 'opacity' && !prop.startsWith('--fx-')) {
+            continue;
+          }
+          const own = body.match(new RegExp('(?:^|[;\\s])' + prop + ': ([^;]+);'));
+          const base = prop.startsWith('--') ? initial[prop]
+            : own ? own[1].trim() : '1';
+          expect([name, frame.at, prop, value]).toEqual([name, frame.at, prop, base]);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(6);
+  });
   test('only block effects move with transform', () => {
     const fx = read();
     const names = keyframeNames(fx, '[a-z_-]+');

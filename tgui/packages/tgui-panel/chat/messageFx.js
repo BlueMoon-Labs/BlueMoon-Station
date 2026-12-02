@@ -1,17 +1,26 @@
+// Спаны настоящих состояний: на том же спане они отменяют манеру отыгрыша.
+// Тот же список - $fx-real-states в ChatGameEffects.scss.
+export const SPEECH_STATE_CLASSES = ['tremble', 'drunk_speech', 'gasp_speech',
+  'shiver', 'muffled_speech', 'pant_speech', 'pained_speech', 'sleepy_speech'];
+
+const MANNER_NOT = ':not(' + SPEECH_STATE_CLASSES
+  .map(cls => '.' + cls).join(', ') + ')';
+
 /**
  * Блочные эффекты сообщения: transform допустим только на блоке
  * .ChatMessage, на инлайн-спане он ломает перенос строк.
+ * manner - эффект манеры, его тоже гасит состояние на том же спане.
  */
 export const BLOCK_FX = [
-  { selector: '.cheerful_speech', fx: 'hop' },
+  { selector: '.cheerful_speech', fx: 'hop', manner: true },
   { selector: '.yell', fx: 'shake' },
   { selector: '.hear_dizzy', fx: 'sway' },
 ];
 
 export const getBlockFxClasses = node => {
   const result = [];
-  for (const { selector, fx } of BLOCK_FX) {
-    if (node.querySelector(selector)) {
+  for (const { selector, fx, manner } of BLOCK_FX) {
+    if (node.querySelector(manner ? MANNER_NOT + selector : selector)) {
       result.push('ChatMessage--fx-' + fx);
     }
   }

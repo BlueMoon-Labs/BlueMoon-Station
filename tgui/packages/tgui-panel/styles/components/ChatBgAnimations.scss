@@ -386,6 +386,8 @@ $mx-tail: rgba(40, 215, 105, 0.4);
   #{$L1} {
     background-image: radial-gradient(circle closest-side at 50% 50%,
       rgba(100, 150, 255, 0.825) 0%, rgba(100, 150, 255, 0.33) 45%, transparent 100%);
+    opacity: 0.45;
+    transform: scale(0.55);
     animation: bgPulseCore 21.6s ease-in-out infinite;
   }
 
@@ -1387,9 +1389,11 @@ $holo-line: rgba(70, 210, 240, 0.34);
   }
 
   // Полоса - верх слоя высотой 30% окна, сдвиг считается от этой высоты.
+  // Без движения полоса стоит над окном, а не застывает поверх текста.
   #{$L2} {
     inset: 0 0 auto;
     height: 30%;
+    transform: translate3d(0, -100%, 0);
     background-image: linear-gradient(180deg, transparent,
       rgba(110, 225, 250, 0.3) 70%, rgba(170, 240, 255, 0.62) 92%, transparent);
     animation: bgHoloScan 9s linear infinite;
@@ -1488,23 +1492,25 @@ $holo-line: rgba(70, 210, 240, 0.34);
     animation: bgOrbitStars 160s linear infinite;
   }
 
-  // Край планеты: эллипс шире окна, его верх на 80% высоты.
+  // Край планеты: эллипс шире окна, его верх на 85% высоты. Внизу идут
+  // новые строки - планета полупрозрачная, текст на ней читается.
   #{$L2} {
     will-change: auto;
-    background-image: radial-gradient(ellipse 160% 120% at 50% 140%,
-      rgba(25, 45, 80, 1) 0%, rgba(45, 85, 130, 1) 40%, rgba(85, 140, 190, 1) 49.2%,
-      rgba(160, 215, 255, 0.9) 50%, rgba(110, 180, 240, 0.32) 51.5%, transparent 56%);
+    background-image: radial-gradient(ellipse 160% 120% at 50% 145%,
+      rgba(25, 45, 80, 0.5) 0%, rgba(45, 85, 130, 0.5) 40%, rgba(85, 140, 190, 0.5) 49.2%,
+      rgba(160, 215, 255, 0.6) 50%, rgba(110, 180, 240, 0.25) 51.5%, transparent 56%);
   }
 
   #{$L3} {
     will-change: auto;
-    background-image: radial-gradient(ellipse 90% 34% at 50% 82%,
+    background-image: radial-gradient(ellipse 90% 34% at 50% 87%,
       rgba(140, 200, 255, 0.42), transparent 70%);
+    opacity: 0.4;
     animation: bgBreathe 40s ease-in-out infinite;
   }
 }
 
-@include light-theme-dim('orbit', brightness(0.45) saturate(1.3), 0.7);
+@include light-theme-dim('orbit', brightness(0.45) saturate(1.3), 0.4);
 
 @include drift-keyframes(bgOrbitStars, -400px, 0px);
 
@@ -1542,7 +1548,9 @@ $holo-line: rgba(70, 210, 240, 0.34);
 
   #{$L3} {
     background-image: radial-gradient(circle 130px at 50% 50%,
-      rgba(210, 230, 255, 0.85) 0%, rgba(90, 140, 255, 0.35) 40%, transparent 100%);
+      rgba(120, 165, 255, 0.5) 0%, rgba(90, 140, 255, 0.3) 40%, transparent 100%);
+    opacity: 0.45;
+    transform: scale(0.55);
     animation: bgPulseCore 21.6s ease-in-out infinite;
   }
 }

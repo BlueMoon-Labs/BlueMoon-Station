@@ -85,7 +85,9 @@ export const buildTypeOverrideCss = overrides => {
         '--type-stripe: 1;',
         'padding-left: var(--type-stripe-pad, 6px);'];
       if (entry.tint) {
-        stripe.push('background-color: ' + hexToRgba(border, 0.08) + ';');
+        const tint = hexToRgba(border, 0.08);
+        stripe.push('background-color: ' + tint + ';',
+          '--msg-tint: ' + tint + ';');
       }
       css += selector + ':not(.ChatMessage--highlighted) { '
         + stripe.join(' ') + ' }\n';

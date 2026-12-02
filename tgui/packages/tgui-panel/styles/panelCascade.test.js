@@ -1,3 +1,4 @@
+import { SPEECH_STATE_CLASSES } from '../chat/messageFx';
 import { buildTypeOverrideCss } from '../chat/typeOverrides';
 import { CHAT_STYLES, GAME_EFFECTS, TYPE_ANIM_KEYFRAMES } from '../settings/constants';
 import { compilePanelCss, contrast, over, parseColor, parseRules, resolveVars, winningDeclaration } from './cssCascade';
@@ -186,12 +187,44 @@ describe.each(['dark', 'light'])('%s theme', theme => {
     ['blackbox', { dark: '#060504', light: '#060504' }],
     ['ntfax', { dark: '#f3efe4', light: '#f3efe4' }],
     ['classic', { dark: '#000', light: '#fff' }],
+    ['terminal', { dark: '#161c16', light: '#e2e4e2' }],
+    ['retro', { dark: '#030303', light: '#fefef0' }],
+    ['cyberpunk', { dark: '#0b0215', light: '#f0ebf9' }],
+    ['sakura', { dark: '#27151a', light: '#fef5f7' }],
+    ['space', { dark: '#09061e', light: '#ebebfe' }],
+    ['vaporwave', { dark: '#150228', light: '#f9f0fe' }],
   ])('message backing of %s takes the style background', (id, colors) => {
     const backing = '\n.Chat { --chat-msg-backing: 40%; }';
     const { message } = mount(theme, 'Chat--style-' + id, '');
-    expect(resolved(rulesWith({}, backing), message, 'box-shadow'))
-      .toBe('inset 0 0 0 100vmax color-mix(in srgb, ' + colors[theme]
-        + ' 40%, transparent)');
+    expect(resolved(rulesWith({}, backing), message, 'box-shadow')
+      .replace(/\s+/g, ' '))
+      .toBe('inset 0 0 0 100vmax transparent, inset 0 0 0 100vmax color-mix('
+        + 'in srgb, ' + colors[theme] + ' 40%, transparent)');
+  });
+
+  // Тень подложки ложится поверх фона: оттенок канала и наведение - над ней.
+  const BACKING = '\n.Chat { --chat-msg-backing: 40%; }';
+  const RADIO_TINT = { radio: { border: '#336699', tint: true } };
+  test('channel tint stays above the message backing', () => {
+    const { message } = mount(theme, '', 'ChatMessage--type-radio');
+    const shadow = resolved(rulesWith(RADIO_TINT, BACKING), message, 'box-shadow');
+    expect(shadow.startsWith('inset 0 0 0 100vmax rgba(51, 102, 153, 0.08), '
+      + 'inset 0 0 0 100vmax color-mix(')).toBe(true);
+    // Без подложки оттенок - обычный фон, тени нет.
+    expect(resolved(rulesWith(RADIO_TINT), message, 'background-color'))
+      .toBe('rgba(51, 102, 153, 0.08)');
+    expect(resolved(rulesWith(RADIO_TINT), message, 'box-shadow')).toBeNull();
+  });
+
+  // jsdom не знает :hover - подменяем его классом.
+  test('hover stays above the message backing', () => {
+    const rules = rulesWith({}, BACKING).map(rule => ({ ...rule,
+      selectors: rule.selectors.map(sel => sel.replaceAll(':hover', '.is-hover')) }));
+    const { message } = mount(theme, 'Chat--hover', 'is-hover');
+    const tint = resolved(rules, message, 'background-color');
+    expect(tint.startsWith('rgba(')).toBe(true);
+    expect(resolved(rules, message, 'box-shadow').startsWith(
+      'inset 0 0 0 100vmax ' + tint + ', ')).toBe(true);
   });
 
   test('vaporwave stripe and cyberpunk badge follow the accent', () => {
@@ -282,6 +315,60 @@ describe('block effects keep the entrance', () => {
     expect(hop).toMatch(/^chatFadeIn /);
     expect(hop).not.toContain('fx-hop');
   });
+});
+
+// Настоящее состояние на том же спане отменяет манеру отыгрыша целиком.
+const MANNER_CLASSES = GAME_EFFECTS.filter(effect => effect.manner)
+  .map(effect => effect.sample.match(/class="([a-z_]+)"/)[1]);
+const SPAN_PROPS = ['color', 'text-shadow', 'animation', 'opacity',
+  'font-family', 'mask', '-webkit-mask'];
+
+describe.each(['dark', 'light'])('%s theme: real state over manner', theme => {
+  test.each(SPEECH_STATE_CLASSES)('%s cancels every manner', state => {
+    const rules = rulesWith({});
+    for (const manner of MANNER_CLASSES) {
+      const { message } = mount(theme, '', '');
+      message.innerHTML = '<span class="' + state + ' ' + manner + '">a</span>'
+        + '<span class="' + state + '">b</span>';
+      const [both, only] = message.children;
+      for (const prop of SPAN_PROPS) {
+        expect([manner, prop, winningDeclaration(rules, both, prop)?.selector])
+          .toEqual([manner, prop, winningDeclaration(rules, only, prop)?.selector]);
+      }
+    }
+  });
+  test.each(MANNER_CLASSES)('%s alone keeps its look', manner => {
+    const rules = rulesWith({});
+    const { message } = mount(theme, '', '');
+    message.innerHTML = '<span class="' + manner + '">a</span>';
+    const owners = SPAN_PROPS.map(prop =>
+      winningDeclaration(rules, message.firstChild, prop)?.selector || '');
+    expect(owners.some(sel => sel.endsWith('.' + manner))).toBe(true);
+  });
+});
+
+// Без движения (reduced motion) слой стоит на первом кадре, а не на пике.
+test.each([
+  ['holo', 2, 'bgHoloScan'],
+  ['pulse', 1, 'bgPulseCore'],
+  ['bluespace', 3, 'bgPulseCore'],
+  ['orbit', 3, 'bgBreathe'],
+])('background %s layer %i rests on its first frame', (id, layer, name) => {
+  const head = '@keyframes ' + name + ' {';
+  const body = bundle.slice(bundle.indexOf(head) + head.length);
+  const first = body.slice(body.indexOf('{') + 1, body.indexOf('}'));
+  const frame = [...first.matchAll(/([a-z-]+):\s*([^;]+);/g)];
+  expect(frame.length).toBeGreaterThan(0);
+  const wrap = document.createElement('div');
+  wrap.innerHTML = '<div class="Chat Chat--bgAnim-' + id + '"><div class="ChatBg">'
+    + [1, 2, 3].map(n => '<div class="ChatBg__layer ChatBg__layer--' + n
+      + '"></div>').join('') + '</div></div>';
+  document.body.appendChild(wrap);
+  const node = wrap.querySelector('.ChatBg__layer--' + layer);
+  const rules = rulesWith({});
+  for (const [, prop, value] of frame) {
+    expect([prop, resolved(rules, node, prop)]).toEqual([prop, value.trim()]);
+  }
 });
 
 // Цветные эффекты речи читаются на подложке панели в обеих темах.

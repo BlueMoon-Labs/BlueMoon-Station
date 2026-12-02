@@ -7,7 +7,8 @@
 }
 
 // Подложка сообщений: тень внутрь ложится поверх фона стиля и под текст.
-// Цвет - фон чата или стиля; без --chat-msg-backing тени нет.
+// Цвет - фон чата или стиля; без --chat-msg-backing тени нет. Оттенок
+// канала и наведения (--msg-tint) - верхней тенью, иначе подложка их скроет.
 .Chat {
   --msg-backing-base: #000;
 }
@@ -24,9 +25,31 @@
   --msg-backing-base: #060504;
 }
 
+// Фоны стилей с прозрачностью - уже наложенные на фон панели.
+$backing-bases: (
+  'terminal' #161c16 #e2e4e2,
+  'retro' #030303 #fefef0,
+  'cyberpunk' #0b0215 #f0ebf9,
+  'sakura' #27151a #fef5f7,
+  'space' #09061e #ebebfe,
+  'vaporwave' #150228 #f9f0fe,
+);
+
+@each $id, $dark, $light in $backing-bases {
+  .Chat.Chat--style-#{$id} {
+    --msg-backing-base: #{$dark};
+  }
+
+  .theme-light .Chat.Chat--style-#{$id} {
+    --msg-backing-base: #{$light};
+  }
+}
+
 .Chat > .ChatMessage {
-  box-shadow: inset 0 0 0 100vmax color-mix(in srgb,
+  --msg-backing-color: color-mix(in srgb,
     var(--chat-bg, var(--st-bg, var(--msg-backing-base))) var(--chat-msg-backing), transparent);
+  box-shadow: inset 0 0 0 100vmax var(--msg-tint, transparent),
+    inset 0 0 0 100vmax var(--msg-backing-color);
 }
 
 // Факс НТ: бумага и чернила, для светлой темы.

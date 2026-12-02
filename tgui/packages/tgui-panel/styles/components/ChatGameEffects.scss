@@ -4,6 +4,11 @@
 
 $ghost: color-mix(in srgb, currentColor 45%, transparent);
 
+// Манера отыгрыша уступает настоящему состоянию на том же спане.
+// Тот же список - SPEECH_STATE_CLASSES в chat/messageFx.js.
+$fx-real-states: '.tremble, .drunk_speech, .gasp_speech, .shiver, .muffled_speech, .pant_speech, .pained_speech, .sleepy_speech';
+$manner: ':not(#{$fx-real-states})';
+
 // Дрожь: глиф рисует тень, сдвигаемая на долю пикселя.
 .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-tremble) .tremble {
   animation: fx-tremble 360ms linear infinite;
@@ -226,7 +231,7 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 
 // Запыхался: дыхание рывками - два коротких вдоха и пауза.
 .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-pant) .pant_speech {
-  animation: fx-pant 1200ms steps(24) 5;
+  animation: fx-pant 1200ms linear 5;
 }
 
 @keyframes fx-pant {
@@ -254,27 +259,34 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
   text-shadow:
     0 0 calc(var(--fx-pain) * 1.5px) rgba(255, 40, 40, calc(var(--fx-pain) * 0.9)),
     0 0 calc(var(--fx-pain) * 7px) rgba(230, 20, 20, calc(var(--fx-pain) * 0.6));
-  animation: fx-pained 2800ms steps(42) 3;
+  animation: fx-pained 2800ms linear 3;
 }
 
 .theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-pained) .pained_speech {
   color: color-mix(in srgb, currentColor 70%, #b01818);
 }
 
+// Шаги на каждый отрезок свои: около 15-20 перерисовок в секунду.
 @keyframes fx-pained {
-  0%,
-  20%,
-  100% {
+  0% {
     --fx-pain: 0;
+    animation-timing-function: steps(2);
   }
   4% {
     --fx-pain: 1;
+    animation-timing-function: steps(3);
   }
   11% {
     --fx-pain: 0.15;
+    animation-timing-function: steps(2);
   }
   14% {
     --fx-pain: 0.5;
+    animation-timing-function: steps(3);
+  }
+  20%,
+  100% {
+    --fx-pain: 0;
   }
 }
 
@@ -286,7 +298,7 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 }
 
 .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sleepy) .sleepy_speech {
-  opacity: 0.8;
+  opacity: 0.85;
   text-shadow: var(--fx-sleepy-x) 0.5px 2px $ghost;
   animation: fx-sleepy 3600ms ease-in-out 6 alternate;
 }
@@ -306,16 +318,16 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 @property --fx-sultry-blur {
   syntax: '<length>';
   inherits: false;
-  initial-value: 4px;
+  initial-value: 2px;
 }
 
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sultry) .sultry_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sultry) #{$manner}.sultry_speech {
   color: color-mix(in srgb, currentColor 60%, #ff9fd0);
   text-shadow: 0 0 var(--fx-sultry-blur) rgba(255, 110, 185, 0.6);
-  animation: fx-sultry 2600ms ease-in-out 6 alternate;
+  animation: fx-sultry 2600ms steps(39) 6 alternate;
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sultry) .sultry_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sultry) #{$manner}.sultry_speech {
   color: color-mix(in srgb, currentColor 55%, #b02a6e);
   text-shadow: 0 0 var(--fx-sultry-blur) rgba(220, 60, 140, 0.45);
 }
@@ -330,13 +342,13 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 }
 
 // Злобно: раскалённый текст с красной кромкой, вспыхивает резко.
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-angry) .angry_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-angry) #{$manner}.angry_speech {
   color: color-mix(in srgb, currentColor 50%, #ff6a3d);
   text-shadow: 0 0 1px rgba(255, 50, 20, 0.9), 0 0 4px rgba(255, 80, 0, 0.45);
   animation: fx-angry 600ms ease-out 2;
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-angry) .angry_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-angry) #{$manner}.angry_speech {
   color: color-mix(in srgb, currentColor 45%, #b3200b);
   text-shadow: 0 0 1px rgba(200, 20, 0, 0.75), 0 0 3px rgba(230, 60, 0, 0.3);
 }
@@ -348,33 +360,33 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 }
 
 // Грустно: холодный серо-синий, приглушённо, без движения.
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sad) .sad_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sad) #{$manner}.sad_speech {
   color: color-mix(in srgb, currentColor 45%, #8a9cb4);
   opacity: 0.85;
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sad) .sad_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-sad) #{$manner}.sad_speech {
   color: color-mix(in srgb, currentColor 50%, #44576f);
 }
 
 // Холодно: ледяной, ровный, с инеем по кромке, без движения.
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cold) .cold_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cold) #{$manner}.cold_speech {
   color: color-mix(in srgb, currentColor 30%, #d4f4ff);
   text-shadow: 0 0 1px rgba(225, 248, 255, 0.85), 0 0 5px rgba(150, 220, 255, 0.3);
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cold) .cold_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cold) #{$manner}.cold_speech {
   color: color-mix(in srgb, currentColor 40%, #0b6688);
   text-shadow: 0 0 1px rgba(11, 102, 136, 0.45), 0 0 4px rgba(60, 170, 220, 0.3);
 }
 
 // Весело: тёплый яркий текст, строка подпрыгивает (блок --fx-hop).
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cheerful) .cheerful_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cheerful) #{$manner}.cheerful_speech {
   color: color-mix(in srgb, currentColor 40%, #ffd04d);
   text-shadow: 0 0 4px rgba(255, 190, 60, 0.35);
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cheerful) .cheerful_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-cheerful) #{$manner}.cheerful_speech {
   color: color-mix(in srgb, currentColor 40%, #b35c00);
   text-shadow: 0 0 3px rgba(240, 150, 0, 0.3);
 }
@@ -383,16 +395,16 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 @property --fx-eerie-x {
   syntax: '<length>';
   inherits: false;
-  initial-value: 1px;
+  initial-value: 0.5px;
 }
 
 @property --fx-eerie-blur {
   syntax: '<length>';
   inherits: false;
-  initial-value: 3px;
+  initial-value: 1.5px;
 }
 
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-eerie) .eerie_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-eerie) #{$manner}.eerie_speech {
   color: color-mix(in srgb, currentColor 65%, #b49ad8);
   text-shadow:
     0 0 var(--fx-eerie-blur) rgba(150, 60, 220, 0.9),
@@ -400,7 +412,7 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
   animation: fx-eerie 4000ms ease-in-out 4 alternate;
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-eerie) .eerie_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-eerie) #{$manner}.eerie_speech {
   color: color-mix(in srgb, currentColor 70%, #4a2468);
   text-shadow:
     0 0 var(--fx-eerie-blur) rgba(70, 10, 110, 0.55),
@@ -421,19 +433,19 @@ $ghost: color-mix(in srgb, currentColor 45%, transparent);
 // Хрипло: рваный контур и зернистые буквы, без движения.
 $rasp: color-mix(in srgb, currentColor 35%, transparent);
 
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-hoarse) .hoarse_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-hoarse) #{$manner}.hoarse_speech {
   text-shadow: 0.6px 0.3px 0 $rasp, -0.5px -0.4px 0 $rasp;
   -webkit-mask: repeating-conic-gradient(#000 0 25%, rgba(0, 0, 0, 0.45) 0 50%) 0 0 / 3px 3px;
   mask: repeating-conic-gradient(#000 0 25%, rgba(0, 0, 0, 0.45) 0 50%) 0 0 / 3px 3px;
 }
 
 // Монотонно: серо-стальной моноширинный текст, без движения.
-.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-monotone) .monotone_speech {
+.Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-monotone) #{$manner}.monotone_speech {
   color: color-mix(in srgb, currentColor 35%, #a3b1bf);
   font-family: Consolas, 'Lucida Console', 'Courier New', monospace;
 }
 
-.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-monotone) .monotone_speech {
+.theme-light .Chat:not(.Chat--gameFxOff):not(.Chat--fxOff-monotone) #{$manner}.monotone_speech {
   color: color-mix(in srgb, currentColor 45%, #3d4a57);
 }
 
