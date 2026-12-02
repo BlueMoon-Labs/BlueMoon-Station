@@ -254,8 +254,7 @@
 					if((cage_style == "standard_cage" || cage_style == "metal_cage") && overlay.icon_state == "worn_[cage_style]_[cage_sprite]_taur")
 						if(icon_state == "estim_cage")
 							cage_style = icon_state
-						var/cage_size = min(G.size, 4)
-						overlay.icon_state = "worn_[cage_style]_barbknot_[cage_size]_taur"
+						overlay.icon_state = "worn_[cage_style]_barbknot_[cage_sprite]_taur"
 		if(do_center)
 			overlay = center_image(overlay, dim_x, dim_y)
 
