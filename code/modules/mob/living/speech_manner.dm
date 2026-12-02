@@ -360,8 +360,8 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 
 /atom/movable/screen/alert/speech_manner/update_overlays()
 	. = ..()
-	// Пузырь речи из talk.dmi 64x64 - в середину рамки 32x32.
-	var/mutable_appearance/bubble = mutable_appearance(SPEECH_BUBBLE_ICON, "default0")
+	// Пузырь с многоточием из talk.dmi 64x64 - в середину рамки 32x32.
+	var/mutable_appearance/bubble = mutable_appearance(SPEECH_BUBBLE_ICON, "hR0")
 	bubble.pixel_x = SPEECH_MANNER_ALERT_BUBBLE_SHIFT
 	bubble.pixel_y = SPEECH_MANNER_ALERT_BUBBLE_SHIFT
 	. += bubble
