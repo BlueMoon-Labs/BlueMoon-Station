@@ -2230,7 +2230,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	I.do_stagger_action(H, user, totitemdamage)
 
 	if(!totitemdamage)
-		return FALSE //item force is zero
+		return !!Iforce // Удар мог попасть, даже если цель поглотила весь урон.
 
 	// Humans use species_attacked_by instead of /carbon/attacked_by — still need TG-style spray/trails from attack_effects.
 	if(I.damtype == BRUTE && I.force)
@@ -2264,7 +2264,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						H.adjustOrganLoss(ORGAN_SLOT_BRAIN, I.force * 0.2)
 
 					if(H.mind == null)
-						return
+						return TRUE
 					if(H.mind.has_antag_datum(/datum/antagonist/rev))
 						if(H.stat == CONSCIOUS && H != user && prob(I.force + ((100 - H.health) * 0.5))) // rev deconversion through blunt trauma.
 							var/datum/antagonist/rev/rev = H.mind.has_antag_datum(/datum/antagonist/rev)

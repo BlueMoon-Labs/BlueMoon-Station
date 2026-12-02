@@ -69,8 +69,10 @@
 		return TRUE
 
 	knife_force = clamp(knife_force + whetstone.increment, 0, whetstone.max)
-	knife_wound_bonus += whetstone.increment
-	knife_bare_wound_bonus += whetstone.increment
+	if(knife_wound_bonus != CANT_WOUND)
+		knife_wound_bonus += whetstone.increment
+	if(knife_bare_wound_bonus != CANT_WOUND)
+		knife_bare_wound_bonus += whetstone.increment
 	armour_penetration = max(armour_penetration, MELEE_AP_COMBAT)
 
 	if(knife_mode)
@@ -201,7 +203,7 @@
 		var/obj/item/clothing/suit = astype(C.get_item_by_slot(ITEM_SLOT_OCLOTHING))
 		if(suit && (suit.clothing_flags & THICKMATERIAL))
 			dull_chance = NATURAL_CLAW_DULL_THICK_SUIT_CHANCE
-		else if(C.get_item_by_slot(ITEM_SLOT_ICLOTHING))
+		else if(suit || C.get_item_by_slot(ITEM_SLOT_ICLOTHING))
 			dull_chance = NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE
 		else
 			dull_chance = NATURAL_CLAW_DULL_NAKED_CHANCE
