@@ -331,15 +331,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
  * like every later round.
  */
 /datum/deathmatch_lobby/team_deathmatch/begin_match()
-	if(state != DM_LOBBY_WAITING)
-		return FALSE
-	if(players_needed() > 0)
-		return FALSE
-	if(length(start_refusal()))
-		return FALSE
-	if(isnull(arena) || arena.is_loaded() || !arena.load_arena())
-		log_game("Deathmatch: [to_string()] could not load its arena.")
-		end_lobby()
+	if(!load_match_arena())
 		return FALSE
 
 	// Anybody who joined before the first round has a team by now. The fallback
@@ -348,8 +340,6 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		if(!player.is_observer && !player.team)
 			player.team = pick_team()
 
-	state = DM_LOBBY_RUNNING
-	time_started = world.time
 	round_number = 0
 	team_one_score = 0
 	team_two_score = 0

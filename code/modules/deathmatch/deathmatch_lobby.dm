@@ -12,6 +12,7 @@
 #define DM_LOBBY_WAITING 0
 #define DM_LOBBY_RUNNING 1
 #define DM_LOBBY_FINISHED 2
+#define DM_LOBBY_LOADING 3
 
 /// One participant, and the two mobs that participant is between.
 /datum/deathmatch_player
@@ -204,31 +205,42 @@
 /datum/deathmatch_lobby/proc/players_needed()
 	return max(0, (template?.min_players || 2) - combatant_count())
 
-/**
- * Loads the arena and moves everybody waiting in this lobby into it.
- *
- * Refused until the mode's minimum player count is met, which is the same number
- * the TGUI greys the Start button out on, so the two can never disagree.
- */
-/datum/deathmatch_lobby/proc/begin_match()
-	if(state != DM_LOBBY_WAITING)
+/// Starts the arena load once per lobby, before either mode starts seating players.
+/datum/deathmatch_lobby/proc/load_match_arena()
+	if(state != DM_LOBBY_WAITING || length(start_refusal()))
 		return FALSE
-	if(players_needed() > 0)
+	// Map loading yields after taking the reservations. A second Start must not
+	// mistake those reservations for an arena that needs to be torn down.
+	state = DM_LOBBY_LOADING
+	var/loaded
+	try
+		loaded = arena?.load_arena()
+	catch(var/exception/load_error)
+		log_game("Deathmatch: [to_string()] runtime while loading its arena: [load_error.name] / [load_error.desc]")
+	if(is_finished())
+		// end_lobby() left the reservations alone while the map was being written.
+		if(arena?.is_loaded() && !arena.unload_arena())
+			log_game("Deathmatch: [to_string()] could not unload its arena after the start was cancelled.")
 		return FALSE
-	// The unready check lives in start_refusal() so that the Start button greys
-	// itself out on exactly this. It is repeated here rather than trusted from the
-	// TGUI because /mob/verb/deathmatch_leave_game and any future caller would go
-	// around the button entirely, and loading an arena under somebody who never
-	// agreed to be in it is the one outcome the ready box exists to prevent.
-	if(length(start_refusal()))
-		return FALSE
-	if(isnull(arena) || arena.is_loaded() || !arena.load_arena())
+	var/failure_reason
+	if(!loaded)
 		log_game("Deathmatch: [to_string()] could not load its arena.")
-		end_lobby()
+		failure_reason = "the arena could not be loaded"
+	else if(players_needed() > 0)
+		failure_reason = "not enough players remained after loading the arena"
+	if(failure_reason)
+		state = DM_LOBBY_WAITING // end_lobby() can now release the arena normally.
+		end_lobby(reason = failure_reason)
 		return FALSE
 
 	state = DM_LOBBY_RUNNING
 	time_started = world.time
+	return TRUE
+
+/// Loads the arena and moves everybody waiting in this lobby into it.
+/datum/deathmatch_lobby/proc/begin_match()
+	if(!load_match_arena())
+		return FALSE
 	// Lobby-wide modifiers get their one chance to rewrite the game before the
 	// bodies go in, so that anything they add is in place for spawn_player().
 	for(var/modifier_path as anything in selected_modifiers)
@@ -273,6 +285,9 @@
 		return FALSE
 	if(is_finished())
 		to_chat(real_body, span_danger("That deathmatch game has already ended."))
+		return FALSE
+	if(state == DM_LOBBY_LOADING)
+		to_chat(real_body, span_danger("The arena is still loading."))
 		return FALSE
 	// Only people still gathering can be added. Once the arena is loaded the
 	// roster closes and the game plays itself out.
@@ -399,7 +414,7 @@
 	// sounds the same in chat - "You left [game]: Your avatar could not be built."
 	// - and this pins down which one actually fired, and for what kind of body.
 	log_game("Deathmatch: seating [player.ckey] in [to_string()]: body=[real_body.type], mind=[real_body.mind ? "present" : "none"], stat=[real_body.stat], key=[real_body.key || "none"], observer=[player.is_observer]")
-	// Already in: begin_match() can be reached twice if the host double clicks.
+	// Already in: do not build a second body for this player.
 	if(!isnull(player.vr_body) && !QDELETED(player.vr_body))
 		return TRUE
 	// Checked before the observer branch below, which walks them onto the arena:
@@ -547,7 +562,7 @@
 	// Leaving before the match starts gets the stake back. Leaving mid-match does
 	// not: the pot is already committed and the remaining players are playing for
 	// it.
-	if(state == DM_LOBBY_WAITING)
+	if(state == DM_LOBBY_WAITING || state == DM_LOBBY_LOADING)
 		refund_bet(player)
 	players -= player
 	var/message = reason ? "You left [template.display_name]: [reason]" : "You left [template.display_name]."
@@ -789,6 +804,7 @@
 /datum/deathmatch_lobby/proc/end_lobby(delete_arena = TRUE, reason = "")
 	if(is_finished())
 		return FALSE
+	var/was_loading = state == DM_LOBBY_LOADING
 	state = DM_LOBBY_FINISHED
 
 	// If the pot was not paid out (host ended early, time ran out, nobody won),
@@ -812,7 +828,8 @@
 	players = list()
 	GLOB.deathmatch_lobbies -= src
 
-	if(delete_arena && !isnull(arena) && arena.is_loaded() && !arena.unload_arena())
+	// A cancelled load releases its own arena once the map loader has returned.
+	if(delete_arena && !was_loading && !isnull(arena) && arena.is_loaded() && !arena.unload_arena())
 		log_game("Deathmatch: [to_string()] still has [english_list(arena.occupant_names(), "nobody")] in it, leaving it loaded.")
 	log_game("Deathmatch: [to_string()] shut down ([reason ? reason : "no reason given"]).")
 	return TRUE
@@ -1271,6 +1288,8 @@
 /// Why the Start button is disabled, in words the host can act on. Empty means it
 /// is not disabled.
 /datum/deathmatch_lobby/proc/start_refusal()
+	if(state == DM_LOBBY_LOADING)
+		return "The arena is loading."
 	if(state == DM_LOBBY_RUNNING)
 		return "The game is already running."
 	if(players_needed() > 0)

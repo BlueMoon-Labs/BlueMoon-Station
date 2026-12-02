@@ -128,7 +128,7 @@
 	name = "Holodeck - Skate Park"
 
 /area/holodeck/rec_center/vr_playtime
-	name = "VR playtime"
+	name = "Holodeck - VR playtime"
 
 // Bad programs
 
