@@ -4,6 +4,7 @@
  * @license MIT
  */
 
+import { COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW } from '../chat/constants';
 import { changeSettingsTab, loadSettings, openChatSettings, toggleSettings, updateSettings } from './actions';
 import { FONTS, SETTINGS_TABS } from './constants';
 import { DEFAULT_HIGHLIGHT_SETS, FILTER_MODE_COLLAPSE, migrateHighlightSettings } from './highlightSets';
@@ -59,6 +60,12 @@ const initialState = {
   newMessagesMarker: true,
   // Сообщений на экране: меньше - легче чат на слабом компьютере
   visibleMessageLimit: 750,
+  // Склейка одинаковых сообщений: где искать повтор и окно в мс (0 - без
+  // ограничения); свои пресеты оформления [{ id, name, data }]
+  combineMessages: true,
+  combineScope: COMBINE_DEFAULT_SCOPE,
+  combineWindow: COMBINE_MAX_TIME_WINDOW,
+  appearancePresets: [],
   emoteSortAlphabetical: false,
   // Теги должностей в рации: режим цвета, метка глав, имя в цвет отдела,
   // свои цвета { [id из radioJobs.js]: '#hex' }

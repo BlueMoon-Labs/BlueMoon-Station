@@ -35,11 +35,11 @@ $color-bg-section: base.$color-bg-section !default;
   font-size: 0.7em;
   padding: 0.2em 0.3em;
   line-height: 1;
-  color: white;
+  color: var(--chat-accent-text, white);
   text-align: center;
   white-space: nowrap;
   vertical-align: middle;
-  background-color: crimson;
+  background-color: var(--chat-accent, crimson);
   border-radius: 10px;
   transition: font-size 200ms ease-out;
 

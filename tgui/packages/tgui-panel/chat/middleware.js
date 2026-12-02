@@ -324,6 +324,13 @@ const createApplySettings = () => {
     if (anyChanged(prev, settings, ['settleOldAnimations'])) {
       chatRenderer.setSettleOld(settings.settleOldAnimations !== false);
     }
+    if (anyChanged(prev, settings,
+      ['combineMessages', 'combineScope', 'combineWindow'])) {
+      chatRenderer.setCombine(
+        settings.combineMessages,
+        settings.combineScope,
+        settings.combineWindow);
+    }
 
     const nextCustomProps = getChatCustomProps(settings);
     // Only push CSS custom properties that actually changed value.

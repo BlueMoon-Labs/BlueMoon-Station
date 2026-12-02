@@ -16,7 +16,8 @@ const NOT_APPEARANCE = ['version', 'theme', 'adminMusicVolume',
   'highlightSets', 'filterWords', 'filterNames', 'filterMode',
   'enableTimestamps', 'timestampFormat', 'enableTimeDividers',
   'timeDividerInterval', 'newMessagesMarker', 'visibleMessageLimit',
-  'emoteSortAlphabetical', 'view'];
+  'emoteSortAlphabetical', 'view',
+  'combineMessages', 'combineScope', 'combineWindow', 'appearancePresets'];
 
 // Кнопка сброса каждой вкладки и ключи оформления этой вкладки.
 const RESETS = [

@@ -67,7 +67,7 @@ $backing-bases: (
 
 .Chat--style-ntfax .Chat__badge {
   background-color: var(--chat-accent, #1f2a44);
-  color: #f3efe4;
+  color: var(--chat-accent-text, #f3efe4);
 }
 
 // Свои цвета стилей в --st-*, у светлой темы своя палитра: иначе
@@ -146,7 +146,7 @@ $backing-bases: (
 
 .Chat--style-pda .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Бортжурнал: плотная таблица, время колонкой.
@@ -271,7 +271,7 @@ $backing-bases: (
 
 .Chat--style-bridge .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Медотсек: чистый текст, бирюзовая полоска слева.
@@ -312,7 +312,7 @@ $backing-bases: (
 
 .Chat--style-medbay .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Инженерия: тёмная сталь, слева узкая жёлто-чёрная штриховка.
@@ -359,7 +359,7 @@ $backing-bases: (
 
 .Chat--style-engineering .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: #141414;
+  color: var(--chat-accent-text, #141414);
 }
 
 // Снабжение: накладная на картоне.
@@ -404,7 +404,7 @@ $backing-bases: (
 
 .Chat--style-cargo .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // ЦентКом: официальный бланк, двойная золотая черта полей.
@@ -450,7 +450,7 @@ $backing-bases: (
 
 .Chat--style-centcom .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Чёрный ящик: бортовой самописец, только для тёмной темы.
@@ -479,7 +479,7 @@ $backing-bases: (
 
 .Chat--style-blackbox .Chat__badge {
   background-color: var(--chat-accent, #f0901f);
-  color: #060504;
+  color: var(--chat-accent-text, #060504);
 }
 
 // Голопроектор: голубая проекция, тонкие строки развёртки на фоне.
@@ -531,7 +531,7 @@ $backing-bases: (
 
 .Chat--style-holo .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Аварийный свет: красное дежурное освещение, без мигания.
@@ -579,7 +579,7 @@ $backing-bases: (
 
 .Chat--style-emergency .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: #fff;
+  color: var(--chat-accent-text, #fff);
 }
 
 // Ночная смена: приглушённый индиго, мягкий текст для долгой игры.
@@ -620,7 +620,7 @@ $backing-bases: (
 
 .Chat--style-nightshift .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: #fff;
+  color: var(--chat-accent-text, #fff);
 }
 
 // Капелла: свечи и витраж, золотая черта, книжный шрифт.
@@ -669,7 +669,7 @@ $backing-bases: (
 
 .Chat--style-chapel .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Бар: тёмное дерево стойки и розовая неоновая вывеска.
@@ -717,7 +717,7 @@ $backing-bases: (
 
 .Chat--style-bar .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: #fff;
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Станционные анимации появления. Телетайп, шлюз и гермозатвор режут блок

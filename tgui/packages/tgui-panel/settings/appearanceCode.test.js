@@ -367,6 +367,20 @@ describe('AppearanceCode block', () => {
     expect(dispatched[0].payload).toEqual(roundTrip(sample).settings);
   });
 
+  test('a pasted code goes to my presets without applying', () => {
+    const existing = [{ id: 4, name: 'Старый', data: {} }];
+    const { container, dispatched } = renderWith({ chatStyle: 'classic',
+      appearancePresets: existing });
+    const input = container.querySelector('textarea:not([readonly])');
+    typeInto(input, encodeAppearance({ chatStyle: 'pda', fontSize: 16 }));
+    click(buttonOf(container, 'В мои пресеты'));
+    expect(dispatched).toHaveLength(1);
+    expect(Object.keys(dispatched[0].payload)).toEqual(['appearancePresets']);
+    expect(dispatched[0].payload.appearancePresets).toEqual([...existing,
+      { id: 5, name: 'Из кода', data: { chatStyle: 'pda', fontSize: 16 } }]);
+    expect(container.textContent).toContain('Код сохранён в «Мои пресеты»');
+  });
+
   test('a bad code shows an error and changes nothing', () => {
     const { container, dispatched } = renderWith({ chatStyle: 'classic' });
     const input = container.querySelector('textarea:not([readonly])');

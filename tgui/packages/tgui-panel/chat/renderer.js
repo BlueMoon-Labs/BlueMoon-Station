@@ -11,7 +11,7 @@ import { createLogger } from 'tgui/logging';
 
 import highlightSoundUrl from '../assets/chat_notify.ogg';
 import { MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLES } from '../settings/constants';
-import { COMBINE_MAX_MESSAGES, COMBINE_MAX_TIME_WINDOW, IMAGE_RETRY_DELAY, IMAGE_RETRY_LIMIT, IMAGE_RETRY_MAX_DELAY, IMAGE_RETRY_MESSAGE_AGE, MAX_PERSISTED_MESSAGES, MAX_VISIBLE_MESSAGES, MESSAGE_PRUNE_INTERVAL, MESSAGE_TYPE_INTERNAL, MESSAGE_TYPE_UNKNOWN, MESSAGE_TYPES } from './constants';
+import { COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW, COMBINE_SCOPES, IMAGE_RETRY_DELAY, IMAGE_RETRY_LIMIT, IMAGE_RETRY_MAX_DELAY, IMAGE_RETRY_MESSAGE_AGE, MAX_PERSISTED_MESSAGES, MAX_VISIBLE_MESSAGES, MESSAGE_PRUNE_INTERVAL, MESSAGE_TYPE_INTERNAL, MESSAGE_TYPE_UNKNOWN, MESSAGE_TYPES } from './constants';
 import { applyFilter, applyHighlights, compileHighlightSets, compileMessageFilter, getFilterReason, getMessageFacts, removeFilter, removeHighlights } from './messageFilters';
 import { getBlockFxClasses, settleOldMessages } from './messageFx';
 import { canPageAcceptType, createMessage, isSameMessage } from './model';
@@ -408,6 +408,7 @@ export class ChatRenderer {
     this._newMarkerNode = null;
     this._newMarkerMessage = null;
     this._newMarkerArmed = true;
+    this.setCombine(true, COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW);
     // Search state
     this._searchMatches = [];
     this._searchCurrentIndex = -1;
@@ -606,6 +607,15 @@ export class ChatRenderer {
     this.timeDividerInterval = interval || 300000;
   }
 
+  setCombine(enabled, scope, timeWindow) {
+    const found = COMBINE_SCOPES.find(item => item.id === scope)
+      || COMBINE_SCOPES.find(item => item.id === COMBINE_DEFAULT_SCOPE);
+    this.combineEnabled = enabled !== false;
+    this.combineDepth = found.depth;
+    this.combineWindow = Number.isFinite(timeWindow) && timeWindow >= 0
+      ? timeWindow : COMBINE_MAX_TIME_WINDOW;
+  }
+
   setNewMessagesMarker(enabled) {
     if (!!enabled !== this.newMarkerEnabled) {
       this._newMarkerArmed = true;
@@ -757,10 +767,13 @@ export class ChatRenderer {
   }
 
   getCombinableMessage(predicate) {
+    if (!this.combineEnabled) {
+      return null;
+    }
     const now = Date.now();
     const len = this.visibleMessages.length;
     const from = len - 1;
-    const to = Math.max(0, len - COMBINE_MAX_MESSAGES);
+    const to = Math.max(0, len - this.combineDepth);
     for (let i = from; i >= to; i--) {
       const message = this.visibleMessages[i];
       const matches = (
@@ -769,7 +782,8 @@ export class ChatRenderer {
         // Text payload must fully match
         && isSameMessage(message, predicate)
         // Must land within the specified time window
-        && now < message.createdAt + COMBINE_MAX_TIME_WINDOW
+        && (!this.combineWindow
+          || now < message.createdAt + this.combineWindow)
       );
       if (matches) {
         return message;
