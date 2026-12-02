@@ -66,7 +66,13 @@
 /// Слово, которое фильтр не трогает: ссылка или слово без букв.
 /proc/speech_manner_word_is_fixed(list/units)
 	var/joined = jointext(units, "")
-	if(findtext(joined, "://") || findtext(joined, "www.") == 1)
+	if(findtext(joined, "://"))
+		return TRUE
+	// Адрес может стоять после открывающей скобки или кавычки.
+	var/first_letter = 1
+	while(first_letter <= length(units) && !speech_manner_is_letter(units[first_letter]))
+		first_letter++
+	if(first_letter <= length(units) && findtext(jointext(units.Copy(first_letter), ""), "www.") == 1)
 		return TRUE
 	for(var/unit in units)
 		if(speech_manner_is_letter(unit))

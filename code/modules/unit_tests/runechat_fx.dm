@@ -82,6 +82,15 @@
 	var/eol_flags = LAZYACCESS(probe.anim_trace, "eol")
 	TEST_ASSERT(isnum(eol_flags) && (eol_flags & ANIMATION_PARALLEL), "угасание без ANIMATION_PARALLEL обрывает сдвиг вверх")
 	probe.leave_subsystem()
+
+	// Появление без эффекта речи тоже ведёт alpha вверх: недоигранное подняло бы угасающую реплику.
+	var/datum/chatmessage/fx_probe/plain = new(list())
+	allocated += plain
+	plain.run_animations(RUNECHAT_ANIM_RISE, prefs, 1 SECONDS, "текст")
+	plain.scheduled_destruction = world.time
+	plain.end_of_life()
+	TEST_ASSERT(LAZYACCESS(plain.anim_trace, "eol_stop"), "угасание не остановило недоигранное появление реплики без эффекта")
+	plain.leave_subsystem()
 	qdel(prefs)
 
 /// Каждая анимация появления приходит в покой там же, где реплика без анимации.

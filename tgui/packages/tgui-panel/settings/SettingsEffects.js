@@ -12,6 +12,20 @@ const SETTLE_TOOLTIP = 'Анимации у сообщений старше по
   + SETTLE_KEEP + ' останавливаются - меньше нагрузки на видеокарту.'
   + ' Выключите, если хотите, чтобы вся история продолжала анимироваться.';
 
+// Кнопка без своего оформления: образец выглядит как строка чата.
+const SAMPLE_STYLE = {
+  display: 'block',
+  width: '100%',
+  margin: 0,
+  padding: 0,
+  border: 0,
+  background: 'none',
+  color: 'inherit',
+  font: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
+};
+
 let sampleFx = null;
 
 // Блочные классы образцов - тем же правилом, что у рендерера.
@@ -83,11 +97,12 @@ export const SettingsEffects = props => {
           </Button.Checkbox>
         </Stack.Item>
         <Stack.Item grow basis={0} style={{ minWidth: 0 }}>
-          <div
+          <button
+            type="button"
             key={replays[effect.id] || 0}
             className={'ChatMessage' + getSampleFx(effect.id)}
             title="Нажмите, чтобы повторить"
-            style={{ cursor: 'pointer' }}
+            style={SAMPLE_STYLE}
             onClick={() => setReplays({
               ...replays,
               [effect.id]: (replays[effect.id] || 0) + 1,

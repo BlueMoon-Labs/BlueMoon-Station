@@ -184,3 +184,15 @@ describe('manners group checkbox', () => {
     expect(dispatched).toHaveLength(0);
   });
 });
+
+test('sample is a native button that replays its animation', () => {
+  const { container, dispatched } = renderWith({ gameEffects: {} });
+  const sample = sampleRoot(container).querySelector('.ChatMessage');
+  expect(sample.tagName).toBe('BUTTON');
+  expect(sample.getAttribute('type')).toBe('button');
+  click(sample);
+  const replayed = sampleRoot(container).querySelector('.ChatMessage');
+  expect(replayed).not.toBe(sample);
+  expect(replayed.innerHTML).toBe(sample.innerHTML);
+  expect(dispatched).toHaveLength(0);
+});

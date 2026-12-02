@@ -208,6 +208,9 @@
 	TEST_ASSERT_EQUAL(auto_capitalize("пере...дать"), "Пере...дать", "Многоточие внутри слова.")
 	TEST_ASSERT_EQUAL(auto_capitalize("слушай... сейчас..."), "Слушай... сейчас...", "Многоточие между словами.")
 	TEST_ASSERT_EQUAL(auto_capitalize("да. нет"), "Да. Нет", "После точки заглавная.")
+	var/datum/speech_manner/lisp_link = GLOB.speech_manners["lisp"]
+	TEST_ASSERT_EQUAL(lisp_link.distort("(www.station.com) сэр"), "(www.station.com) шэр", "Адрес в скобках не искажается.")
+	TEST_ASSERT_EQUAL(lisp_link.distort("&quot;www.station.com&quot; сэр"), "&quot;www.station.com&quot; шэр", "Адрес в кавычках не искажается.")
 
 	var/datum/speech_manner/lisp = GLOB.speech_manners["lisp"]
 	TEST_ASSERT_EQUAL(lisp.distort("YES SIR"), "YETH THIR", "Шепелявость капсом.")
