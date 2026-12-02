@@ -195,7 +195,7 @@ export const MODE_RU: Record<string, string> = {
   Noisy: 'Шумное удержание',
   Dragon: 'Пожирание драконом',
   Absorb: 'Высасывание',
-  'Un-absorb': 'Отмена поглощения',
+  'Un-absorb': 'Отмена высасывания',
 };
 
 export const MODE_COLOR: Record<string, string | null> = {
@@ -238,7 +238,7 @@ export const VORE_TYPE_RU: Record<string, string> = {
   Unbirth: 'Unbirth (вагинальный)',
   'Breast Vore': 'Breast Vore (грудь)',
   'Tail Vore': 'Tail Vore (хвост)',
-  Absorption: 'Absorption (поглащение/впитывание)',
+  Absorption: 'Absorption (поглощение/впитывание)',
   'Soul Vore': 'Soul Vore (душа)',
   'Hard Vore': 'Hard Vore (кровь/мясо/кости)',
   Other: 'Другое',

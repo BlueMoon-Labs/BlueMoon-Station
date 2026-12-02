@@ -165,7 +165,7 @@ const ControlsTab = (props: { belly: BellyState; edit: boolean }) => {
             onSave={(value) => setField('display_name', value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label={<TipLabel text="Режим" tip="Что происходит с добычей внутри." />}>
+        <LabeledList.Item label={<TipLabel text="Режим нутра" tip="Что происходит с добычей внутри." />}>
           <SelectField
             edit={edit}
             value={belly.digest_mode}
@@ -176,13 +176,13 @@ const ControlsTab = (props: { belly: BellyState; edit: boolean }) => {
             onSave={(value) => setField('digest_mode', value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label={<TipLabel text="Режим предметов" tip="Переваривание еды и органов: «Как режим» — как у нутра, «Удерживать» — никогда, «Переваривать» — всегда." />}>
+        <LabeledList.Item label={<TipLabel text="Режим предметов" tip="Переваривание любых предметов: «Режим нутра» — как у нутра, «Удерживать» — никогда, «Переваривать» — всегда." />}>
           <SelectField
             edit={edit}
             value={belly.item_mode || 'Follow'}
             options={['Follow', 'Hold', 'Digest']}
             labelOf={(mode) =>
-              ({ Follow: 'Как режим', Hold: 'Удерживать', Digest: 'Переваривать' }[mode] || mode)
+              ({ Follow: 'Режим нутра', Hold: 'Удерживать', Digest: 'Переваривать' }[mode] || mode)
             }
             width="22ch"
             onSave={(value) => setField('item_mode', value)}
