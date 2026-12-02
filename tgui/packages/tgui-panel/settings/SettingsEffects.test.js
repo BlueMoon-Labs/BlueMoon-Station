@@ -138,3 +138,49 @@ test('reset restores the defaults', () => {
   });
   expect(dispatched[0].payload.settleOldAnimations).toBe(true);
 });
+
+test('clicking a sample plays it again', () => {
+  const { container, dispatched } = renderWith({ gameEffects: {} });
+  const samples = () => sampleRoot(container).querySelectorAll('.ChatMessage');
+  const index = GAME_EFFECTS.findIndex(effect => effect.id === 'pained');
+  const before = samples()[index];
+  const neighbour = samples()[index + 1];
+  click(before);
+  expect(samples()[index]).not.toBe(before);
+  expect(samples()[index].innerHTML).toBe(before.innerHTML);
+  expect(samples()[index + 1]).toBe(neighbour);
+  expect(dispatched).toHaveLength(0);
+});
+
+describe('manners group checkbox', () => {
+  const MANNERS = GAME_EFFECTS.filter(effect => effect.manner)
+    .map(effect => effect.id);
+  const allOff = Object.fromEntries(MANNERS.map(id => [id, false]));
+  test('turns every manner off and keeps the states', () => {
+    const { container, dispatched } = renderWith({
+      gameEffects: { tremble: false },
+    });
+    const group = buttonOf(container, 'Манеры отыгрыша');
+    expect(group.querySelector('.fa-check-square')).toBeTruthy();
+    click(group);
+    expect(dispatched[0].payload)
+      .toEqual({ gameEffects: { tremble: false, ...allOff } });
+  });
+  test('turns them all back on when any is off', () => {
+    for (const gameEffects of [{ tremble: false, ...allOff },
+      { tremble: false, sad: false }]) {
+      const { container, dispatched } = renderWith({ gameEffects });
+      click(buttonOf(container, 'Манеры отыгрыша'));
+      expect(dispatched[0].payload).toEqual({ gameEffects: { tremble: false } });
+    }
+  });
+  test('locks with the master toggle', () => {
+    const { container, dispatched } = renderWith({
+      gameEffectsEnabled: false, gameEffects: {},
+    });
+    const group = buttonOf(container, 'Манеры отыгрыша');
+    expect(group.classList.contains('Button--disabled')).toBe(true);
+    click(group);
+    expect(dispatched).toHaveLength(0);
+  });
+});

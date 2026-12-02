@@ -710,6 +710,9 @@ export const AppearanceCode = (props) => {
   );
 };
 
+// С яркости 0.65 фон спорит с текстом без подложки (0.62: шаг 0.05 копит погрешность).
+const BRIGHT_BG_OPACITY = 0.62;
+
 export const SettingsAppearance = (props) => {
   const {
     chatStyle,
@@ -802,6 +805,11 @@ export const SettingsAppearance = (props) => {
                 chatBgAnimOpacity: value,
               }))}
             />
+            {chatBgAnimOpacity > BRIGHT_BG_OPACITY && !messageBacking && (
+              <Box inline color="label" ml={1}>
+                Текст плохо читается? Добавьте подложку сообщений.
+              </Box>
+            )}
           </LabeledList.Item>
         )}
       </LabeledList>

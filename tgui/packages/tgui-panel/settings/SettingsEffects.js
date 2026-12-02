@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'common/redux';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { Box, Button, Divider, Section, Stack } from 'tgui/components';
 
 import { getBlockFxClasses, SETTLE_KEEP } from '../chat/messageFx';
@@ -28,18 +28,25 @@ const getSampleFx = id => {
   return sampleFx[id];
 };
 
+// whole - общий флажок группы.
 const EFFECT_GROUPS = [
   { title: 'Состояния', effects: GAME_EFFECTS.filter(effect => !effect.manner) },
-  { title: 'Манеры отыгрыша', effects: GAME_EFFECTS.filter(effect => effect.manner) },
+  {
+    title: 'Манеры отыгрыша',
+    effects: GAME_EFFECTS.filter(effect => effect.manner),
+    whole: 'Включить или выключить все манеры отыгрыша разом',
+  },
 ];
 
-const toggledEffects = (effects, id, on) => {
+const toggledEffects = (effects, ids, on) => {
   const next = { ...effects };
-  if (on) {
-    delete next[id];
-  }
-  else {
-    next[id] = false;
+  for (const id of ids) {
+    if (on) {
+      delete next[id];
+    }
+    else {
+      next[id] = false;
+    }
   }
   return next;
 };
@@ -51,14 +58,17 @@ export const SettingsEffects = props => {
     settleOldAnimations,
   } = useSelector(selectSettings);
   const dispatch = useDispatch();
+  // Новый key пересоздаёт образец, и его анимация идёт сначала.
+  const [replays, setReplays] = useState({});
   const allOn = gameEffectsEnabled !== false;
+  const isOn = effect => gameEffects?.[effect.id] !== false;
   const rootClass = getPreviewRootClasses({
     chatStyle: 'classic',
     gameEffects,
     gameEffectsEnabled,
   });
   const effectRow = effect => {
-    const on = gameEffects?.[effect.id] !== false;
+    const on = isOn(effect);
     return (
       <Stack key={effect.id} align="center" mb={0.5}>
         <Stack.Item basis="13em" shrink={0}>
@@ -67,19 +77,52 @@ export const SettingsEffects = props => {
             disabled={!allOn}
             tooltip={effect.tooltip}
             onClick={() => dispatch(updateSettings({
-              gameEffects: toggledEffects(gameEffects, effect.id, !on),
+              gameEffects: toggledEffects(gameEffects, [effect.id], !on),
             }))}>
             {effect.name}
           </Button.Checkbox>
         </Stack.Item>
         <Stack.Item grow basis={0} style={{ minWidth: 0 }}>
           <div
+            key={replays[effect.id] || 0}
             className={'ChatMessage' + getSampleFx(effect.id)}
+            title="Нажмите, чтобы повторить"
+            style={{ cursor: 'pointer' }}
+            onClick={() => setReplays({
+              ...replays,
+              [effect.id]: (replays[effect.id] || 0) + 1,
+            })}
             // eslint-disable-next-line react/no-danger -- образцы: константы GAME_EFFECTS, не ввод игрока
             dangerouslySetInnerHTML={{ __html: effect.sample }}
           />
         </Stack.Item>
       </Stack>
+    );
+  };
+  const groupHeader = group => {
+    if (!group.whole) {
+      return (
+        <Box bold color="label" my={0.5}>
+          {group.title}
+        </Box>
+      );
+    }
+    const on = group.effects.every(isOn);
+    return (
+      <Box my={0.5}>
+        <Button.Checkbox
+          checked={on}
+          disabled={!allOn}
+          tooltip={group.whole}
+          onClick={() => dispatch(updateSettings({
+            gameEffects: toggledEffects(gameEffects,
+              group.effects.map(effect => effect.id), !on),
+          }))}>
+          <Box inline bold>
+            {group.title}
+          </Box>
+        </Button.Checkbox>
+      </Box>
     );
   };
   return (
@@ -88,7 +131,8 @@ export const SettingsEffects = props => {
         Текст в чате отражает состояние персонажей: дрожь, опьянение,
         помехи рации и т.п., а также манеру речи, которую игрок выбрал
         для отыгрыша. Каждый эффект можно выключить - тогда он
-        показывается обычным текстом.
+        показывается обычным текстом. Нажмите на образец, чтобы
+        повторить его анимацию.
       </Box>
       <Box>
         <Button.Checkbox
@@ -115,9 +159,7 @@ export const SettingsEffects = props => {
         style={{ overflow: 'hidden' }}>
         {EFFECT_GROUPS.map(group => (
           <Fragment key={group.title}>
-            <Box bold color="label" my={0.5}>
-              {group.title}
-            </Box>
+            {groupHeader(group)}
             {group.effects.map(effectRow)}
           </Fragment>
         ))}
