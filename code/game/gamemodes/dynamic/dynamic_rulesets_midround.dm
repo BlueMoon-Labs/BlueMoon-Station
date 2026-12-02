@@ -164,7 +164,7 @@
 		return FALSE
 	var/eligible_ghosts = length(dead_players) + length(list_observers)
 	if(eligible_ghosts < required_applicants)
-		var/role_preference = antag_flag_override ? antag_flag_override : antag_flag
+		var/role_preference = get_antag_preference_flag()
 		ready_failure_reason = "подходящих гостов [eligible_ghosts] из [required_applicants] (нужна включённая роль [role_preference], без бана и ограничений)"
 		return FALSE
 	director_preflight_detail = "подходящих гостов: [eligible_ghosts], требуется: [required_applicants]"
@@ -196,8 +196,8 @@
 		return
 	message_admins("Polling [possible_volunteers.len] players to apply for the [name] ruleset.")
 	log_game("DYNAMIC: Polling [possible_volunteers.len] players to apply for the [name] ruleset.")
-	var/flag = antag_flag_override ? antag_flag_override : antag_flag
-	candidates = pollGhostCandidates("The mode is looking for volunteers to become [antag_flag] for [name]", flag, be_special_flag = flag, ignore_category = antag_flag, poll_time = 300, poll_header = "[name] ([antag_flag])", poll_alert_pic = /obj/item/card/id/syndicate)
+	var/role_to_bancheck = antag_flag_override ? antag_flag_override : antag_flag
+	candidates = pollGhostCandidates("The mode is looking for volunteers to become [antag_flag] for [name]", role_to_bancheck, be_special_flag = get_antag_preference_flag(), ignore_category = antag_flag, poll_time = 300, poll_header = "[name] ([antag_flag])", poll_alert_pic = /obj/item/card/id/syndicate)
 
 	if(!length(candidates))
 		execution_failure_reason = "на гост-опрос не откликнулся ни один подходящий игрок"
@@ -1196,8 +1196,9 @@
 	name = "Nightmare"
 	admin_only = TRUE
 	antag_datum = /datum/antagonist/nightmare
-	antag_flag = "Nightmare"
+	antag_flag = ROLE_NIGHTMARE
 	antag_flag_override = ROLE_ALIEN
+	antag_preference_override = ROLE_NIGHTMARE
 	enemy_roles = list("Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain") //BLUEMOON CHANGES
 	required_enemies = list(0,0,0,4,4,3,3,2,0,0) //BLUEMOON CHANGES
 	required_candidates = 1

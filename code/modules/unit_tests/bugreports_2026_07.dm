@@ -97,6 +97,14 @@
 	TEST_ASSERT(!antag_opt_in_prefs_force_minimum(prefs), "Устаревшие галочки не должны поднимать порог согласия")
 	var/list/midround_roles = GLOB.antag_preference_groups["В ходе раунда"]
 	TEST_ASSERT((ROLE_BROTHER in midround_roles), "У Кровных братьев есть мидраунд-рулсет")
+	TEST_ASSERT((ROLE_NIGHTMARE in midround_roles) && (ROLE_FUGITIVE in midround_roles) && (ROLE_SWARMER in midround_roles), "Гост-роли с событиями должны быть в группе мидраунда")
+	var/list/admin_roles = GLOB.antag_preference_groups["По запуску администрации"]
+	TEST_ASSERT(ROLE_GLITCH in admin_roles, "Событие с полицией битрана запускается администрацией")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_NIGHTMARE, list(ROLE_ALIEN)), "Кошмар должен учитывать бан ксеноморфа")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_SWARMER, list(ROLE_ALIEN)), "Свармер должен учитывать бан ксеноморфа")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_FUGITIVE, list(ROLE_TRAITOR)), "Беглец должен учитывать бан агента InteQ")
+	var/datum/dynamic_ruleset/midround/from_ghosts/nightmare/nightmare = allocate(/datum/dynamic_ruleset/midround/from_ghosts/nightmare)
+	TEST_ASSERT_EQUAL(nightmare.get_antag_preference_flag(), ROLE_NIGHTMARE, "Рулсет Кошмара должен учитывать отдельное предпочтение")
 	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
 	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
 	for(var/role in roles)

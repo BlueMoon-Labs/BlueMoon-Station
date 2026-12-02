@@ -672,6 +672,8 @@
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
 	READ_PLAYER_SAVE(S, document, "be_special", be_special)
+	var/ghost_antag_preferences_initialized
+	READ_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", ghost_antag_preferences_initialized)
 	READ_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 
 	//SKYRAT CHANGES BEGIN
@@ -940,6 +942,14 @@
 	ghost_others = sanitize_inlist(ghost_others, GLOB.ghost_others_options, GHOST_OTHERS_DEFAULT_OPTION)
 	menuoptions = SANITIZE_LIST(menuoptions)
 	be_special = SANITIZE_LIST(be_special)
+	if(!ghost_antag_preferences_initialized)
+		// Keep old accounts eligible for the same ghost polls on their first load.
+		if(ROLE_ALIEN in be_special)
+			be_special[ROLE_NIGHTMARE] = be_special[ROLE_ALIEN] ?? ANTAG_PRIORITY_LOW
+		if(ROLE_TRAITOR in be_special)
+			be_special[ROLE_FUGITIVE] = be_special[ROLE_TRAITOR] ?? ANTAG_PRIORITY_LOW
+		be_special[ROLE_SWARMER] = ANTAG_PRIORITY_HIGH
+		be_special[ROLE_GLITCH] = ANTAG_PRIORITY_HIGH
 	screenshake = sanitize_integer(screenshake, 0, 800, initial(screenshake))
 	damagescreenshake = sanitize_integer(damagescreenshake, 0, 2, initial(damagescreenshake))
 	autostand = sanitize_integer(autostand, 0, 1, initial(autostand))
@@ -1385,6 +1395,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Одиночный путь кладёт в буфер уже санитизированный список - пишем тем же видом.
 	WRITE_PLAYER_SAVE(S, document, "action_buttons_screen_locs", sanitize_action_button_positions(action_buttons_screen_locs))
 	WRITE_PLAYER_SAVE(S, document, "be_special", be_special)
+	WRITE_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", TRUE)
 	WRITE_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "default_slot", default_slot)
 	WRITE_PLAYER_SAVE(S, document, "toggles", toggles)

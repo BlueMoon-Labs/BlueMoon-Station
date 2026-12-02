@@ -69,6 +69,8 @@
 	var/datum/game_mode/dynamic/mode = null
 	/// If a role is to be considered another for the purpose of banning.
 	var/antag_flag_override = null
+	/// Use a separate opt-in while retaining the existing job ban.
+	var/antag_preference_override = null
 	/// If a ruleset type which is in this list has been executed, then the ruleset will not be executed.
 	var/list/blocking_rules = list()
 	/// The maximum amount of players required for the rule to be considered.
@@ -273,8 +275,11 @@
 		return TRUE
 	if(!candidate_client)
 		return FALSE
-	var/role_preference = antag_flag_override ? antag_flag_override : antag_flag
+	var/role_preference = get_antag_preference_flag()
 	return HAS_ANTAG_PREF(candidate_client, role_preference)
+
+/datum/dynamic_ruleset/proc/get_antag_preference_flag()
+	return antag_preference_override || antag_flag_override || antag_flag
 
 /// Set mode result and news report here.
 /// Only called if ruleset is flagged as HIGH_IMPACT_RULESET

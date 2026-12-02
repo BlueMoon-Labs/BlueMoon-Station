@@ -1,4 +1,5 @@
 // GLOB.special_roles also contains legacy save and ban identifiers that aren't offered here.
+// A card can use another role's job ban without sharing its preference.
 GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_TRAITOR = list("Агент InteQ", "Получает тайные задания InteQ и может заказать снаряжение через аплинк."),
 	ROLE_BROTHER = list("Кровный брат", "Выполняет общие задания вместе с другим членом братства."),
@@ -9,7 +10,11 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_WIZARD = list("Волшебник", "Представитель Федерации волшебников с книгой заклинаний и собственными целями."),
 	ROLE_MALF = list("Сбойный ИИ", "ИИ станции с особыми программами и целями, скрытыми от экипажа."),
 	ROLE_REV = list("Глава революции", "Организует восстание и вербует членов экипажа против командования станции."),
-	ROLE_ALIEN = list("Ксеноморф", "Член улья ксеноморфов. Ряд других угроз, включая морфа и кошмара, также использует эту настройку."),
+	ROLE_ALIEN = list("Ксеноморф", "Член улья ксеноморфов. Ряд других угроз, включая морфа, также использует эту настройку."),
+	ROLE_NIGHTMARE = list("Кошмар", "Выходит из темноты и гасит свет на станции. На роль набирают призраков.", ROLE_ALIEN),
+	ROLE_FUGITIVE = list("Беглец", "Роль для призраков: скрывается на станции от команды охотников.", ROLE_TRAITOR),
+	ROLE_SWARMER = list("Свармер", "Получает приглашения в рой через опросы призраков. Свободную оболочку можно занять вручную.", ROLE_ALIEN),
+	ROLE_GLITCH = list("Полиция битрана", "Роль для призраков: защищает виртуальный домен от игроков. Настройка также действует для других боевых аномалий битрана."),
 	ROLE_CULTIST = list("Культист Нар'Си", "Использует руны и кровавую магию, чтобы призвать Нар'Си."),
 	ROLE_BLOB = list("Блоб", "Разрастающийся организм, который защищает своё ядро и захватывает пространство станции."),
 	ROLE_NINJA = list("Космический ниндзя", "Пользуется высокотехнологичным костюмом для выполнения особых заданий."),
@@ -41,10 +46,11 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		ROLE_REV, ROLE_HERETIC, ROLE_CULTIST, ROLE_SERVANT_OF_RATVAR, ROLE_BLOB,
 		ROLE_ALIEN, ROLE_ABDUCTOR, ROLE_DEVIL, ROLE_NINJA, ROLE_HK47, ROLE_REVENANT, ROLE_RAT_KING,
 		ROLE_SLAVER, ROLE_SYNDICATE_MONKEY, ROLE_SPACE_DRAGON, ROLE_TERROR_SPIDER,
+		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER,
 	),
 	"Позднее прибытие" = list(ROLE_TRAITOR, ROLE_REV, ROLE_HERETIC, ROLE_CHANGELING),
 	"Классические режимы" = list(ROLE_OVERTHROW, ROLE_BLOODSUCKER),
-	"По запуску администрации" = list(ROLE_MASS_SHOOTER),
+	"По запуску администрации" = list(ROLE_MASS_SHOOTER, ROLE_GLITCH),
 	"Дополнительные роли призраков" = list(ROLE_SENTIENCE),
 ))
 
@@ -142,7 +148,9 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	return islist(antag_role_bans) ? "ready" : "unavailable"
 
 /datum/preferences/proc/antag_preference_banned(role, list/bans)
-	return (ROLE_INTEQ in bans) || (role in bans) || (role == ROLE_CHANGELING_MIDROUND && (ROLE_CHANGELING in bans))
+	var/list/card = GLOB.antag_preference_cards[role]
+	var/ban_role = length(card) >= 3 ? card[3] : role
+	return (ROLE_INTEQ in bans) || (ban_role in bans) || (role == ROLE_CHANGELING_MIDROUND && (ROLE_CHANGELING in bans))
 
 /datum/preferences/proc/handle_antag_preferences_action(mob/user, action, list/params)
 	var/client/player_client = user?.client
