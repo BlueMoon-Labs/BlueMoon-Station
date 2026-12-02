@@ -472,26 +472,6 @@ RLD
 			airlock_type = /obj/machinery/door/airlock
 			airlock_glass = FALSE
 
-/obj/item/construction/rcd/proc/change_firelock_setting(mob/user)
-	var/obj/machinery/door/firedoor/firelock_preview = /obj/machinery/door/firedoor
-	var/obj/machinery/door/firedoor/window/window_firelock_preview = /obj/machinery/door/firedoor/window
-	var/list/choices = list(
-		"Стеклянный фаерлок" = image(icon = initial(firelock_preview.icon), icon_state = "door_closed"),
-		"Оконный фаерлок" = image(icon = initial(window_firelock_preview.icon), icon_state = "door_closed")
-	)
-	var/choice = show_radial_menu(user, get_atom_on_turf(src), choices, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE, tooltips = TRUE)
-	if(!check_menu(user))
-		return
-	switch(choice)
-		if("Стеклянный фаерлок")
-			set_mode(RCD_FIRELOCK)
-		if("Оконный фаерлок")
-			set_mode(RCD_WINDOW_FIRELOCK)
-		else
-			return
-	playsound(src, 'sound/effects/pop.ogg', 50, FALSE)
-	to_chat(user, span_notice("Вы переключаете РЦД в режим «[choice]»."))
-
 /obj/item/construction/rcd/proc/rcd_create(atom/A, mob/user, datum/callback/extra_checks)
 	var/list/rcd_results = A.rcd_vals(user, src)
 	if(!rcd_results)
@@ -582,7 +562,6 @@ RLD
 		"Шлюзы" = image(icon = 'icons/mob/radial.dmi', icon_state = "airlock"),
 		"Решётки и окна" = image(icon = 'icons/mob/radial.dmi', icon_state = "grillewindow"),
 		"Стены и пол" = image(icon = 'icons/mob/radial.dmi', icon_state = "wallfloor"),
-		"Фаерлоки" = image(icon = 'icons/mob/radial.dmi', icon_state = "firedoor")
 	)
 	if(construction_upgrades & RCD_UPGRADE_FRAMES)
 		choices += list(
@@ -607,9 +586,6 @@ RLD
 			set_mode(RCD_FLOORWALL)
 		if("Шлюзы")
 			set_mode(RCD_AIRLOCK)
-		if("Фаерлоки")
-			change_firelock_setting(user)
-			return
 		if("Демонтаж")
 			set_mode(RCD_DECONSTRUCT)
 		if("Решётки и окна")
