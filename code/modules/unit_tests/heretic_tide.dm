@@ -1196,7 +1196,8 @@
 	TEST_ASSERT(findtext(reason, "вплотную") && findtext(reason, "3 кл.") && findtext(reason, "на севере"), "Отказ ведёт к ближайшему прорыву, его расстоянию и стороне: [reason]")
 	user.forceMove(locate(origin.x, origin.y, origin.z > 1 ? origin.z - 1 : origin.z + 1))
 	reason = tide.dive_failure(user, tide.adjacent_breach(user), first_sink)
-	TEST_ASSERT(findtext(reason, "других уровнях") && findtext(reason, get_area_name(first_sink, TRUE)), "С чужого уровня отказ называет, где прорывы: [reason]")
+	var/list/breach_areas = list(get_area_name(first_sink, TRUE)) | get_area_name(second_sink, TRUE)
+	TEST_ASSERT_EQUAL(reason, "Встаньте вплотную к своему прорыву: на этом этаже их нет, все на других этажах: [english_list(breach_areas)].", "С чужого этажа отказ называет, где прорывы.")
 	user.forceMove(origin)
 
 /// Вода смыкается секунду: цель ещё говорит, сошедшая с клетки не захлёбывается и давление не возвращается, оставшаяся на месте захлёбывается.

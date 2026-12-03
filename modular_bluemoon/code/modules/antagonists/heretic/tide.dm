@@ -866,7 +866,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		else if(!nearest || get_dist(user, place) < get_dist(user, nearest))
 			nearest = source
 	if(!nearest)
-		return "Встаньте вплотную к своему прорыву: на этом уровне их нет, все на других уровнях:[english_list(elsewhere)]."
+		return "Встаньте вплотную к своему прорыву: на этом этаже их нет, все на других этажах: [english_list(elsewhere)]."
 	return "Встаньте вплотную к своему прорыву: ближайший - [nearest.name] ([get_area_name(nearest, TRUE)]), [get_dist(user, nearest)] кл. на [dir2text_ru(get_dir(user, nearest))]е."
 
 /datum/eldritch_knowledge/base_tide/proc/dive_ready(mob/living/user, atom/from_breach, atom/to_breach)
