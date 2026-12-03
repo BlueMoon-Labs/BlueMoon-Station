@@ -363,7 +363,6 @@
 #include "hud_sparse_images.dm"
 #include "human_life_perf.dm"
 #include "immovable_rod_cleanup.dm"
-#include "industry_forge.dm"
 #include "implant_emp.dm"
 // #include "greyscale_config.dm"
 #include "heretic_knowledge.dm"
