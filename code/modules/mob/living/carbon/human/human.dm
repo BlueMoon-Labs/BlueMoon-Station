@@ -1050,6 +1050,7 @@
 	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
 	VV_DROPDOWN_OPTION(VV_HK_PURRBATION, "Toggle Purrbation")
 	VV_DROPDOWN_OPTION(VV_HK_APPLY_PREFS, "Apply preferences")
+	VV_DROPDOWN_OPTION(VV_HK_HAIR_PAINT, "Edit Hair/Beard Paint") // BLUEMOON ADDITION
 
 /mob/living/carbon/human/vv_do_topic(list/href_list)
 	. = ..()
@@ -1111,6 +1112,9 @@
 			var/msg = "<span class='notice'>[key_name_admin(usr)] has removed [key_name(src)] from purrbation.</span>"
 			message_admins(msg)
 			admin_ticket_log(src, msg)
+	if(href_list[VV_HK_HAIR_PAINT])
+		vv_edit_hair_paint()
+		return
 	if(href_list[VV_HK_APPLY_PREFS])
 		if(!check_rights(R_SPAWN))
 			return

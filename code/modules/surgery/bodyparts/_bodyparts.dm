@@ -802,23 +802,7 @@
 				for(var/list/marking in H.dna.features["mam_body_markings"])
 					// marking is a list containing bodypart type, bodymarking name, and then the colour (colour won't be used in v1)
 					if(marking[1] == body_part)
-						var/datum/sprite_accessory/Smark
-						Smark = GLOB.mam_body_markings_list[marking[2]]
-						var/body_markings_icon = default_body_markings_icon
-						if(Smark)
-							body_markings_icon = Smark.icon
-						var/marking_value = "" // combination of body and aux markings from old system
-						if(H.dna.features["mam_body_markings"] != "None")
-							marking_value = Smark?.icon_state || lowertext(H.dna.features["mam_body_markings"])
-						else
-							marking_value = "plain"
-						var/list/color_values
-						if(length(marking) >= 3 && islist(marking[3]))
-							color_values = marking[3]
-						else
-							color_values = list("#FFFFFF", "#FFFFFF", "#FFFFFF")
-						var/emissive_value = (length(marking) >= 4 && marking[4]) ? TRUE : FALSE
-						body_markings_list += list(list(body_markings_icon, marking_value, color_values, emissive_value))
+						body_markings_list += list(body_marking_data(marking, H))
 
 				markings_color = list(colorlist)
 			else
@@ -900,6 +884,45 @@
 
 	return state_name
 
+/obj/item/bodypart/proc/body_marking_data(list/marking, mob/living/carbon/human/character)
+	var/datum/sprite_accessory/accessory = GLOB.mam_body_markings_list[marking[2]]
+	var/list/colors = length(marking) >= 3 && islist(marking[3]) ? marking[3] : list("#FFFFFF", "#FFFFFF", "#FFFFFF")
+	var/list/data = list(accessory?.icon || default_body_markings_icon, accessory?.icon_state || "plain", colors, length(marking) >= 4 && !!marking[4])
+	if(character && length(marking) >= 5 && appearance_paint_matches(marking[5], character, marking[2]))
+		data.len = 5
+		data[5] = marking[5]
+	return data
+
+/obj/item/bodypart/proc/body_marking_state(list/marking)
+	if(use_digitigrade)
+		return "[marking[2]]_[digitigrade_type]_[use_digitigrade]_[body_zone]"
+	if(body_zone == BODY_ZONE_CHEST)
+		return "[marking[2]]_[body_zone]_[body_gender == FEMALE ? "f" : "m"]"
+	return "[marking[2]]_[body_zone]"
+
+/obj/item/bodypart/proc/body_marking_image(list/marking, state_name, layer = -MARKING_LAYER, direction = 0, dropped = FALSE, add_pixels = TRUE)
+	var/image/mark = image(marking[1], state_name, layer, direction)
+	if(islist(marking[3]))
+		mark.color = marking[3]
+	if(!dropped)
+		mark.appearance_flags = RESET_COLOR
+	if(length(marking) >= 5)
+		appearance_paint_apply(mark, marking[5], add_pixels)
+		if(dropped)
+			mark.pixel_w += mark.pixel_x
+			mark.pixel_z += mark.pixel_y
+	return mark
+
+/obj/item/bodypart/proc/body_markings_render_key()
+	var/list/keys = list()
+	for(var/list/marking as anything in body_markings_list)
+		var/list/key = marking.Copy(1, min(length(marking) + 1, 5))
+		if(length(marking) >= 5)
+			var/list/paint = marking[5]
+			key += paint["hash"]
+		keys += list(key)
+	return safe_json_encode(keys)
+
 //Gives you a proper icon appearance for the dismembered limb
 /obj/item/bodypart/proc/get_limb_icon(dropped)
 	cut_overlays()
@@ -918,19 +941,11 @@
 			if(burnstate)
 				. += image('icons/mob/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_0[burnstate]", -DAMAGE_LAYER, image_dir)
 
-		if(!isnull(body_markings) && is_organic_limb(FALSE))
+		if(!isnull(body_markings))
 			for(var/list/marking_list in body_markings_list)
-				// marking stores icon and value for the specific bodypart
-				var/image/mark
-				if(!use_digitigrade)
-					if(body_zone == BODY_ZONE_CHEST)
-						mark = image(marking_list[1], "[marking_list[2]]_[body_zone]_[icon_gender]", -MARKING_LAYER, image_dir)
-					else
-						mark = image(marking_list[1], "[marking_list[2]]_[body_zone]", -MARKING_LAYER, image_dir)
-				else
-					mark = image(marking_list[1], "[marking_list[2]]_[digitigrade_type]_[use_digitigrade]_[body_zone]", -MARKING_LAYER, image_dir)
-				if(islist(marking_list[3]))
-					mark.color = marking_list[3]
+				if(!is_organic_limb(FALSE) && length(marking_list) < 5)
+					continue
+				var/image/mark = body_marking_image(marking_list, body_marking_state(marking_list), direction = image_dir, dropped = TRUE)
 				. += mark
 				if(length(marking_list) >= 4 && marking_list[4] && emissives_allowed(owner?.dna))
 					var/image/mark_emissive = emissive_copy(mark, offset_spokesman = owner || src)
@@ -1002,22 +1017,12 @@
 				limb.overlays += husk_mark
 			else
 				for(var/list/marking_list in body_markings_list)
-					var/image/mark
-					if(!use_digitigrade)
-						if(body_zone == BODY_ZONE_CHEST)
-							mark = image(marking_list[1], "[marking_list[2]]_[body_zone]_[icon_gender]", -MARKING_LAYER, image_dir)
-						else
-							mark = image(marking_list[1], "[marking_list[2]]_[body_zone]", -MARKING_LAYER, image_dir)
-					else
-						mark = image(marking_list[1], "[marking_list[2]]_[digitigrade_type]_[use_digitigrade]_[body_zone]", -MARKING_LAYER, image_dir)
-					mark.appearance_flags = RESET_COLOR
-					if(islist(marking_list[3]))
-						mark.color = marking_list[3]
+					var/image/mark = body_marking_image(marking_list, body_marking_state(marking_list), direction = image_dir)
 					limb.overlays += mark
 					if(length(marking_list) >= 4 && marking_list[4] && emissives_allowed(owner?.dna))
 						var/image/mark_emissive = emissive_copy(mark, offset_spokesman = owner || src)
-						mark_emissive.pixel_x = limb.pixel_x
-						mark_emissive.pixel_y = limb.pixel_y
+						mark_emissive.pixel_x = limb.pixel_x + mark.pixel_x
+						mark_emissive.pixel_y = limb.pixel_y + mark.pixel_y
 						marking_emissives += mark_emissive
 
 		// Citadel End
@@ -1032,10 +1037,7 @@
 					aux_img.overlays += husk_aux_mark
 				else
 					for(var/marking_list in body_markings_list)
-						var/image/aux_marking_image = image(marking_list[1], "[marking_list[2]]_[I]", -aux_layer, image_dir)
-						aux_marking_image.appearance_flags = RESET_COLOR
-						if(islist(marking_list[3]))
-							aux_marking_image.color = marking_list[3]
+						var/image/aux_marking_image = body_marking_image(marking_list, "[marking_list[2]]_[I]", -aux_layer, image_dir, add_pixels = FALSE)
 						aux_img.overlays += aux_marking_image
 						if(length(marking_list) >= 4 && marking_list[4] && emissives_allowed(owner?.dna))
 							var/image/aux_marking_emissive = emissive_copy(aux_marking_image, offset_spokesman = owner || src)
@@ -1082,10 +1084,7 @@
 					aux_img.overlays += husk_aux_mark
 				else
 					for(var/marking_list in body_markings_list)
-						var/image/aux_marking_image = image(marking_list[1], "[marking_list[2]]_[I]", -aux_layer, image_dir)
-						aux_marking_image.appearance_flags = RESET_COLOR
-						if(islist(marking_list[3]))
-							aux_marking_image.color = marking_list[3]
+						var/image/aux_marking_image = body_marking_image(marking_list, "[marking_list[2]]_[I]", -aux_layer, image_dir, add_pixels = FALSE)
 						aux_img.overlays += aux_marking_image
 						if(length(marking_list) >= 4 && marking_list[4] && emissives_allowed(owner?.dna))
 							var/image/aux_marking_emissive = emissive_copy(aux_marking_image, offset_spokesman = owner || src)
@@ -1095,33 +1094,25 @@
 				aux += aux_img
 			. += aux
 
-		if(length(body_markings))
-			if(species_id == "husk" && use_digitigrade)
+		if(length(body_markings) || length(body_markings_list))
+			if(species_id == "husk" && use_digitigrade && length(body_markings))
 				var/image/husk_mark = image('modular_citadel/icons/mob/markings_notmammals.dmi', "husk_digitigrade_[use_digitigrade]_[body_zone]", -MARKING_LAYER, image_dir)
 				husk_mark.appearance_flags = RESET_COLOR
 				limb.overlays += husk_mark
-			else if(species_id == "husk")
+			else if(species_id == "husk" && length(body_markings))
 				var/image/husk_mark = image('modular_citadel/icons/mob/markings_notmammals.dmi', "husk_[body_zone]", -MARKING_LAYER, image_dir)
 				husk_mark.appearance_flags = RESET_COLOR
 				limb.overlays += husk_mark
-			else
+			else if(species_id != "husk")
 				for(var/list/marking_list in body_markings_list)
-					var/image/mark
-					if(!use_digitigrade)
-						if(body_zone == BODY_ZONE_CHEST)
-							mark = image(marking_list[1], "[marking_list[2]]_[body_zone]_[icon_gender]", -MARKING_LAYER, image_dir)
-						else
-							mark = image(marking_list[1], "[marking_list[2]]_[body_zone]", -MARKING_LAYER, image_dir)
-					else
-						mark = image(marking_list[1], "[marking_list[2]]_[digitigrade_type]_[use_digitigrade]_[body_zone]", -MARKING_LAYER, image_dir)
-					mark.appearance_flags = RESET_COLOR
-					if(islist(marking_list[3]))
-						mark.color = marking_list[3]
+					if(!length(body_markings) && length(marking_list) < 5)
+						continue
+					var/image/mark = body_marking_image(marking_list, body_marking_state(marking_list), direction = image_dir)
 					limb.overlays += mark
 					if(length(marking_list) >= 4 && marking_list[4] && emissives_allowed(owner?.dna))
 						var/image/mark_emissive = emissive_copy(mark, offset_spokesman = owner || src)
-						mark_emissive.pixel_x = limb.pixel_x
-						mark_emissive.pixel_y = limb.pixel_y
+						mark_emissive.pixel_x = limb.pixel_x + mark.pixel_x
+						mark_emissive.pixel_y = limb.pixel_y + mark.pixel_y
 						marking_emissives += mark_emissive
 		. += marking_emissives
 		. += get_bodypart_overlay_images()

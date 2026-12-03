@@ -10,6 +10,7 @@ import {
   Tabs,
 } from '../../../components';
 import {
+  AppearancePaintButton,
   AppearanceSubTab,
   asArray,
   asOptions,
@@ -46,6 +47,7 @@ interface MutantPart {
   glowKey: string;
   hasGlow: boolean;
   glow: boolean;
+  canPaint: boolean;
   colors?: MutantPartColor[];
 }
 
@@ -164,6 +166,15 @@ const MutantPartCard = (props: { part: MutantPart }) => {
             />
           </CycleChoice>
         </Stack.Item>
+        {!!part.canPaint && (
+          <Stack.Item>
+            <AppearancePaintButton
+              label={`Попиксельная раскраска: ${part.label}`}
+              disabledReason={!part.value || part.value === 'None' ? 'Сначала выберите стиль' : undefined}
+              onClick={() => act('open_accessory_paint', { part: part.key })}
+            />
+          </Stack.Item>
+        )}
         {!!data.emissivesAllowed && !!part.hasGlow && (
           <Stack.Item>
             <Button

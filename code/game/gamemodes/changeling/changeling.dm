@@ -95,7 +95,7 @@ GLOBAL_VAR(changeling_team_objective_type) //If this is not null, we hand our th
 	user.socks_color =chosen_prof.socks_color
 
 	chosen_dna.transfer_identity(user, 1)
-	user.updateappearance(mutcolor_update=1)
+	user.updateappearance(mutcolor_update=1, restore_hair_paint = TRUE)
 	user.update_body(TRUE)
 	user.domutcheck()
 

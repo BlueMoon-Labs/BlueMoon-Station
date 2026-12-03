@@ -1,16 +1,25 @@
-/obj/machinery/ipc_constructor
-	name = "synthetic constructor"
-	desc = "A robotics assembly cradle for constructing IPC chassis around an active positronic intelligence."
+/// Конструктор синтетиков. Занимает два тайла (машина + filler восточнее), спрайт
+/// используется тот же, что и у мех-фабрикатора: fabricator / fabricator_ani / fabricator_load.
+/obj/machinery/synth_constructor
+	name = "конструктор синтетиков"
+	desc = "Роботизированная люлька для сборки шасси синтетика вокруг позитронного интеллекта."
 	icon = 'icons/mecha/mech_fab.dmi'
 	icon_state = "fabricator"
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 15
 	active_power_usage = 1500
-	circuit = /obj/item/circuitboard/machine/ipc_constructor
-	// pixel_x = 16
+	circuit = /obj/item/circuitboard/machine/synth_constructor
+	// Спрайт 64x32 - сдвигаем его так, чтобы он занимал ровно два тайла.
+	pixel_x = 16
 
 	var/busy = FALSE
+	/// Сколько синтетиков собрано на этой машине.
+	var/assemblies_built = 0
+	/// Четырёхзначный идентификатор текущей сборки.
+	var/assembly_id = "0000"
+	/// Серийный номер для маркировочной татуировки.
+	var/assembly_serial = "000000"
 	/// Кэш превью для tgui: base64 последнего собранного кадра и подпись входов, по
 	/// которым он собран. Сборка превью - это полный манекен (set_species, шесть
 	/// конечностей, гениталии, update_body) плюс getFlatIcon и icon2base64, в проде
@@ -24,7 +33,8 @@
 	var/stored_metal = 0
 	var/stored_glass = 0
 	var/stored_plastic = 0
-	var/material_capacity = 100
+	// Запас должен покрывать крупнейший шасси даже при максимальном размере тела.
+	var/material_capacity = 200
 	var/base_metal_cost = 70
 	var/base_glass_cost = 30
 	var/base_plastic_cost = 15
@@ -34,6 +44,14 @@
 	var/assembly_started_at = 0
 	var/assembly_finish_at = 0
 	var/list/loaded_implants = list()
+
+	/// Внешний вид: причёска, борода и местоимение применяются и к превью, и к готовому синтетику.
+	var/selected_hair_style = "Bald"
+	var/selected_facial_style = "Shaved"
+	var/selected_gender = MALE
+
+	/// Необязательная ячейка: если загружена, заменяет стандартную батарею синтетика.
+	var/obj/item/stock_parts/cell/loaded_cell
 	var/static/list/limb_style_icons = list(
 		"standard" = 'icons/mob/augmentation/augments.dmi',
 		"engineer" = 'icons/mob/augmentation/augments_engineer.dmi',
@@ -100,27 +118,36 @@
 	var/genital_butt_color = "FFFFFF"
 	var/genital_belly_color = "FFFFFF"
 	var/genital_anus_color = "FFFFFF"
-	var/list/obj/structure/filler/ipc_constructor/fillers = list()
+	var/list/obj/structure/filler/synth_constructor/fillers = list()
 
-/obj/machinery/ipc_constructor/Initialize(mapload)
+/obj/machinery/synth_constructor/proc/get_assembly_id()
+	return "SN-" + assembly_id
+
+/// Новый случайный идентификатор и серийный номер на каждую сборку.
+/obj/machinery/synth_constructor/proc/roll_assembly_ids()
+	assembly_id = add_leading(num2text(rand(1, 9999)), 4, "0")
+	assembly_serial = add_leading(num2text(rand(0, 999999)), 6, "0")
+
+/obj/machinery/synth_constructor/Initialize(mapload)
+	roll_assembly_ids()
 	selected_screen = get_default_screen()
 	. = ..()
 	create_fillers()
 	update_icon()
 	return .
 
-/obj/machinery/ipc_constructor/Destroy()
+/obj/machinery/synth_constructor/Destroy()
 	clear_fillers()
 	return ..()
 
-/obj/machinery/ipc_constructor/ui_interact(mob/user, datum/tgui/ui)
+/obj/machinery/synth_constructor/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "IPCConstructor", src)
+		ui = new(user, src, "SynthConstructor", src)
 		ui.open()
 
-/obj/machinery/ipc_constructor/update_icon_state()
+/obj/machinery/synth_constructor/update_icon_state()
 	. = ..()
 	if(busy)
 		icon_state = "fabricator_ani"
@@ -130,7 +157,7 @@
 		return
 	icon_state = "fabricator"
 
-/obj/machinery/ipc_constructor/ui_static_data(mob/user)
+/obj/machinery/synth_constructor/ui_static_data(mob/user)
 	var/list/data = list()
 	data["screens"] = get_available_screens()
 	data["default_screen"] = get_default_screen()
@@ -138,15 +165,30 @@
 	data["size_min"] = CONFIG_GET(number/body_size_min)
 	data["size_max"] = CONFIG_GET(number/body_size_max)
 	data["size_default"] = RESIZE_DEFAULT_SIZE
+	data["hair_styles"] = sort_list(assoc_to_keys(GLOB.hair_styles_list))
+	data["facial_styles"] = sort_list(assoc_to_keys(GLOB.facial_hair_styles_list))
+	data["gender_options"] = list(list("value" = MALE, "displayText" = "Он"), list("value" = FEMALE, "displayText" = "Она"))
 	return data
 
-/obj/machinery/ipc_constructor/ui_data(mob/user)
+/obj/machinery/synth_constructor/ui_data(mob/user)
 	var/list/data = list()
 	var/list/required_materials = get_required_materials()
 	data["busy"] = busy
 	data["suggested_name"] = get_suggested_designation()
+	data["suggested_first"] = get_suggested_name_part(TRUE)
+	data["suggested_last"] = get_suggested_name_part(FALSE)
 	data["selected_size"] = selected_body_size
 	data["selected_screen"] = get_selected_screen()
+	data["selected_hair"] = selected_hair_style
+	data["selected_facial"] = selected_facial_style
+	data["selected_gender"] = selected_gender
+	data["assemblies_built"] = assemblies_built
+	data["assembly_id"] = get_assembly_id()
+	data["assembly_serial"] = assembly_serial
+	data["cell_occupied"] = !!loaded_cell
+	data["cell_name"] = loaded_cell ? loaded_cell.name : "Не установлена"
+	data["cell_percent"] = loaded_cell ? round(loaded_cell.percent()) : 0
+	data["mind_source"] = get_mind_source()
 	data["stored_metal"] = stored_metal
 	data["stored_glass"] = stored_glass
 	data["stored_plastic"] = stored_plastic
@@ -190,7 +232,7 @@
 	data["can_assemble"] = !LAZYLEN(problems)
 	return data
 
-/obj/machinery/ipc_constructor/proc/get_slot_data(slot_id, label, obj/item/item, type_override)
+/obj/machinery/synth_constructor/proc/get_slot_data(slot_id, label, obj/item/item, type_override)
 	var/item_type = type_override
 	if(!item_type && item)
 		item_type = item.type
@@ -212,28 +254,28 @@
 		styles = style_options,
 	)
 
-/obj/machinery/ipc_constructor/examine(mob/user)
+/obj/machinery/synth_constructor/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>Stored steel: [stored_metal]/[material_capacity]. Stored glass: [stored_glass]/[material_capacity]. Stored plastic: [stored_plastic]/[material_capacity].</span>"
+	. += span_notice("Запас стали: [stored_metal]/[material_capacity], стекла: [stored_glass]/[material_capacity], пластика: [stored_plastic]/[material_capacity].")
 
-/obj/machinery/ipc_constructor/proc/create_fillers()
+/obj/machinery/synth_constructor/proc/create_fillers()
 	clear_fillers()
 	var/turf/secondary_turf = get_step(src, EAST)
 	if(!secondary_turf)
 		return
-	var/obj/structure/filler/ipc_constructor/filler = new(secondary_turf)
+	var/obj/structure/filler/synth_constructor/filler = new(secondary_turf)
 	filler.parent = src
 	fillers += filler
 
-/obj/machinery/ipc_constructor/proc/clear_fillers()
-	for(var/obj/structure/filler/ipc_constructor/filler in fillers)
+/obj/machinery/synth_constructor/proc/clear_fillers()
+	for(var/obj/structure/filler/synth_constructor/filler in fillers)
 		filler.parent = null
 		qdel(filler)
 	fillers.Cut()
 
-/obj/machinery/ipc_constructor/attackby(obj/item/user_item, mob/living/user, params)
+/obj/machinery/synth_constructor/attackby(obj/item/user_item, mob/living/user, params)
 	if(busy)
-		to_chat(user, "<span class='warning'>[src] is already assembling a synthetic.</span>")
+		to_chat(user, span_warning("[src] уже собирает синтетика."))
 		return TRUE
 
 	if(default_deconstruction_screwdriver(user, "fabricator_load", "fabricator", user_item))
@@ -248,7 +290,10 @@
 		return TRUE
 
 	if(panel_open)
-		to_chat(user, "<span class='warning'>Close the maintenance panel before loading parts.</span>")
+		to_chat(user, span_warning("Закройте панель обслуживания перед загрузкой деталей."))
+		return TRUE
+
+	if(load_cell(user_item, user))
 		return TRUE
 
 	if(load_material(user_item, user))
@@ -262,36 +307,50 @@
 
 	return ..()
 
-/obj/machinery/ipc_constructor/ui_act(action, list/params)
+/obj/machinery/synth_constructor/ui_act(action, list/params)
 	. = ..()
 	if(.)
 		return
+	if(!usr || !usr.canUseTopic(src))
+		return TRUE
+	add_fingerprint(usr)
+
+	// Не даем подменять конфигурацию или выгружать детали посреди сборки.
+	var/locked = busy || panel_open
+	if(locked && action != "eject_cell")
+		to_chat(usr, span_warning("[src] заблокирован: завершите или отмените текущую сборку."))
+		return TRUE
 
 	switch(action)
 		if("eject")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			var/slot_id = params["slot"]
 			if(eject_slot(slot_id, usr))
 				return TRUE
 
 		if("eject_implant")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			var/obj/item/implant_item = locate(params["implant"])
 			if(eject_implant(implant_item, usr))
 				return TRUE
 
-		if("assemble")
+		if("eject_cell")
 			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is already assembling a synthetic.</span>")
 				return TRUE
-			if(panel_open)
-				to_chat(usr, "<span class='warning'>Close the maintenance panel before starting assembly.</span>")
+			if(!loaded_cell)
 				return TRUE
-			var/designation = reject_bad_name(params["designation"], TRUE)
+			var/obj/item/stock_parts/cell/cell = loaded_cell
+			loaded_cell = null
+			cell.forceMove(drop_location())
+			to_chat(usr, span_notice("Вы извлекаете [cell] из [src]."))
+			return TRUE
+
+		if("assemble")
+			var/first_name = reject_bad_name(params["first_name"], TRUE)
+			var/last_name = reject_bad_name(params["last_name"], TRUE)
+			var/designation = first_name
+			if(last_name)
+				designation = first_name ? "[first_name] [last_name]" : last_name
+			if(!designation)
+				designation = get_suggested_designation()
 			start_assembly(usr, designation, get_selected_screen())
 			return TRUE
 
@@ -310,51 +369,48 @@
 				selected_screen = get_default_screen()
 			return TRUE
 
+		if("set_hair")
+			selected_hair_style = sanitize_inlist("[params["style"]]", GLOB.hair_styles_list, "Bald")
+			return TRUE
+
+		if("set_facial")
+			selected_facial_style = sanitize_inlist("[params["style"]]", GLOB.facial_hair_styles_list, "Shaved")
+			return TRUE
+
+		if("set_gender")
+			var/new_gender = params["gender"]
+			selected_gender = (new_gender == FEMALE) ? FEMALE : MALE
+			return TRUE
+
 		if("set_limb_style")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			var/slot_id = params["slot"]
 			var/style = params["style"]
-			if(set_bodypart_style(slot_id, style, usr))
-				return TRUE
+			set_bodypart_style(slot_id, style, usr)
 			return TRUE
 
 		if("toggle_genitals")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			add_genitals = !!text2num(params["enabled"])
 			return TRUE
 
 		if("set_genital_option")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			set_genital_option(params["option"], !!text2num(params["enabled"]))
 			return TRUE
 
 		if("set_genital_size")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			set_genital_size(params["size_id"], params["value"])
 			return TRUE
 
 		if("set_genital_color")
-			if(busy)
-				to_chat(usr, "<span class='warning'>[src] is locked while assembling a synthetic.</span>")
-				return TRUE
 			prompt_genital_color(usr, params["color_id"])
 			return TRUE
 
-/obj/machinery/ipc_constructor/on_deconstruction()
+/obj/machinery/synth_constructor/on_deconstruction()
 	dump_parts()
 	dump_implants()
 	dump_materials()
 	return ..()
 
-/obj/machinery/ipc_constructor/RefreshParts()
+/obj/machinery/synth_constructor/RefreshParts()
 	var/matter_bin_rating_total = 0
 	var/matter_bin_parts = 0
 	var/capacitor_rating_total = 0
@@ -386,56 +442,69 @@
 	var/laser_rating = laser_parts ? (laser_rating_total / laser_parts) : 1
 	assembly_part_tier = clamp((matter_bin_rating + capacitor_rating + manip_rating + laser_rating) * 0.25, 1, 5)
 
-/obj/machinery/ipc_constructor/proc/load_material(obj/item/user_item, mob/living/user)
+/// Необязательная ячейка питания. Заменяет стандартную батарею, которую вид даёт синтетику.
+/obj/machinery/synth_constructor/proc/load_cell(obj/item/user_item, mob/living/user)
+	if(!istype(user_item, /obj/item/stock_parts/cell))
+		return FALSE
+	if(loaded_cell)
+		to_chat(user, span_warning("Слот батареи уже занят [loaded_cell]. Извлеките её через консоль."))
+		return TRUE
+	if(!user.transferItemToLoc(user_item, src))
+		return TRUE
+	loaded_cell = user_item
+	to_chat(user, span_notice("Вы загружаете [user_item] в слот батареи. Синтетик получит её вместо стандартной ячейки."))
+	return TRUE
+
+/obj/machinery/synth_constructor/proc/load_material(obj/item/user_item, mob/living/user)
 	if(istype(user_item, /obj/item/stack/sheet/metal))
 		var/obj/item/stack/sheet/metal/metal = user_item
 		var/can_take = material_capacity - stored_metal
 		if(can_take <= 0)
-			to_chat(user, "<span class='warning'>[src] cannot store any more steel.</span>")
+			to_chat(user, span_warning("[src] не может вместить больше стали."))
 			return TRUE
 		var/taken = min(metal.amount, can_take)
 		if(!metal.use(taken))
 			return TRUE
 		stored_metal += taken
-		to_chat(user, "<span class='notice'>You load [taken] sheets of steel into [src].</span>")
+		to_chat(user, span_notice("Вы загружаете [taken] листов стали в [src]."))
 		return TRUE
 
 	if(istype(user_item, /obj/item/stack/sheet/glass))
 		var/obj/item/stack/sheet/glass/glass = user_item
 		var/can_take = material_capacity - stored_glass
 		if(can_take <= 0)
-			to_chat(user, "<span class='warning'>[src] cannot store any more glass.</span>")
+			to_chat(user, span_warning("[src] не может вместить больше стекла."))
 			return TRUE
 		var/taken = min(glass.amount, can_take)
 		if(!glass.use(taken))
 			return TRUE
 		stored_glass += taken
-		to_chat(user, "<span class='notice'>You load [taken] sheets of glass into [src].</span>")
+		to_chat(user, span_notice("Вы загружаете [taken] листов стекла в [src]."))
 		return TRUE
 
 	if(istype(user_item, /obj/item/stack/sheet/plastic))
 		var/obj/item/stack/sheet/plastic/plastic = user_item
 		var/can_take = material_capacity - stored_plastic
 		if(can_take <= 0)
-			to_chat(user, "<span class='warning'>[src] cannot store any more plastic.</span>")
+			to_chat(user, span_warning("[src] не может вместить больше пластика."))
 			return TRUE
 		var/taken = min(plastic.amount, can_take)
 		if(!plastic.use(taken))
 			return TRUE
 		stored_plastic += taken
-		to_chat(user, "<span class='notice'>You load [taken] sheets of plastic into [src].</span>")
+		to_chat(user, span_notice("Вы загружаете [taken] листов пластика в [src]."))
 		return TRUE
 
 	return FALSE
 
-/obj/machinery/ipc_constructor/proc/load_implant(obj/item/user_item, mob/living/user)
+/obj/machinery/synth_constructor/proc/load_implant(obj/item/user_item, mob/living/user)
 	var/obj/item/implant/implant_to_load
 	var/obj/item/organ/cyberimp/cyberimp_to_load
 
 	if(istype(user_item, /obj/item/implant))
 		implant_to_load = user_item
 		if(implant_to_load.imp_in)
-			to_chat(user, "<span class='warning'>[implant_to_load] is already implanted in someone.</span>")
+			to_chat(user, span_warning("[implant_to_load] уже имплантирован в кого-то."))
 			return TRUE
 		if(!user.transferItemToLoc(implant_to_load, src))
 			return TRUE
@@ -443,7 +512,7 @@
 	else if(istype(user_item, /obj/item/organ/cyberimp))
 		cyberimp_to_load = user_item
 		if(cyberimp_to_load.owner)
-			to_chat(user, "<span class='warning'>[cyberimp_to_load] is already installed in someone.</span>")
+			to_chat(user, span_warning("[cyberimp_to_load] уже установлен в кого-то."))
 			return TRUE
 		if(!user.transferItemToLoc(cyberimp_to_load, src))
 			return TRUE
@@ -451,7 +520,7 @@
 	else if(istype(user_item, /obj/item/implanter))
 		var/obj/item/implanter/implanter = user_item
 		if(!implanter.imp)
-			to_chat(user, "<span class='warning'>[implanter] is empty.</span>")
+			to_chat(user, span_warning("[implanter] пуст."))
 			return TRUE
 		implant_to_load = implanter.imp
 		implanter.imp = null
@@ -461,7 +530,7 @@
 	else if(istype(user_item, /obj/item/implantcase))
 		var/obj/item/implantcase/implant_case = user_item
 		if(!implant_case.imp)
-			to_chat(user, "<span class='warning'>[implant_case] is empty.</span>")
+			to_chat(user, span_warning("[implant_case] пуст."))
 			return TRUE
 		implant_to_load = implant_case.imp
 		implant_case.imp = null
@@ -474,20 +543,24 @@
 		return FALSE
 
 	LAZYADD(loaded_implants, item_to_load)
-	to_chat(user, "<span class='notice'>You load [item_to_load] into [src]. It will be installed during assembly.</span>")
+	to_chat(user, span_notice("Вы загружаете [item_to_load] в [src]. Он будет установлен при сборке."))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/insert_part(obj/item/user_item, mob/living/user)
+/obj/machinery/synth_constructor/proc/insert_part(obj/item/user_item, mob/living/user)
 	var/slot_name
+
+	if(istype(user_item, /obj/item/bodypart) && part_contains_organ(user_item))
+		to_chat(user, span_warning("Извлеките органы из [user_item] перед загрузкой в конструктор."))
+		return TRUE
 
 	if(istype(user_item, /obj/item/bodypart/head/robot/ipc))
 		if(head_part)
-			to_chat(user, "<span class='warning'>The head slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот головы уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/head/robot/ipc/head = user_item
 			if(locate(/obj/item/organ) in head.contents)
-				to_chat(user, "<span class='warning'>Remove any organs from [head] before loading it.</span>")
+				to_chat(user, span_warning("Извлеките органы из [head] перед загрузкой."))
 				return TRUE
 			if(!user.transferItemToLoc(head, src))
 				return TRUE
@@ -498,12 +571,12 @@
 
 	else if(istype(user_item, /obj/item/bodypart/chest/robot/ipc))
 		if(chest_part)
-			to_chat(user, "<span class='warning'>The torso slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот торса уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/chest/robot/ipc/chest = user_item
 			if(locate(/obj/item/organ) in chest.contents)
-				to_chat(user, "<span class='warning'>Remove any organs from [chest] before loading it.</span>")
+				to_chat(user, span_warning("Извлеките органы из [chest] перед загрузкой."))
 				return TRUE
 			if(!user.transferItemToLoc(chest, src))
 				return TRUE
@@ -514,7 +587,7 @@
 
 	else if(is_valid_prosthetic_part(user_item, BODY_ZONE_L_ARM))
 		if(l_arm_part)
-			to_chat(user, "<span class='warning'>The left arm slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот левой руки уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/l_arm/robot/l_arm = user_item
@@ -527,7 +600,7 @@
 
 	else if(is_valid_prosthetic_part(user_item, BODY_ZONE_R_ARM))
 		if(r_arm_part)
-			to_chat(user, "<span class='warning'>The right arm slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот правой руки уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/r_arm/robot/r_arm = user_item
@@ -540,7 +613,7 @@
 
 	else if(is_valid_prosthetic_part(user_item, BODY_ZONE_L_LEG))
 		if(l_leg_part)
-			to_chat(user, "<span class='warning'>The left leg slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот левой ноги уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/l_leg/robot/l_leg = user_item
@@ -553,7 +626,7 @@
 
 	else if(is_valid_prosthetic_part(user_item, BODY_ZONE_R_LEG))
 		if(r_leg_part)
-			to_chat(user, "<span class='warning'>The right leg slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот правой ноги уже занят."))
 			return TRUE
 		else
 			var/obj/item/bodypart/r_leg/robot/r_leg = user_item
@@ -566,7 +639,7 @@
 
 	else if(istype(user_item, /obj/item/organ/heart/ipc))
 		if(heart_part)
-			to_chat(user, "<span class='warning'>The hydraulic pump slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот гидравлического насоса уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/heart/ipc/heart = user_item
@@ -577,7 +650,7 @@
 
 	else if(istype(user_item, /obj/item/organ/lungs/ipc))
 		if(lungs_part)
-			to_chat(user, "<span class='warning'>The cooling system slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот системы охлаждения уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/lungs/ipc/lungs = user_item
@@ -588,7 +661,7 @@
 
 	else if(istype(user_item, /obj/item/organ/liver/ipc))
 		if(liver_part)
-			to_chat(user, "<span class='warning'>The reagent processor slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот реагентного процессора уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/liver/ipc/liver = user_item
@@ -599,7 +672,7 @@
 
 	else if(istype(user_item, /obj/item/organ/stomach/ipc))
 		if(stomach_part)
-			to_chat(user, "<span class='warning'>The power cell slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот энергоячейки уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/stomach/ipc/stomach = user_item
@@ -610,7 +683,7 @@
 
 	else if(istype(user_item, /obj/item/organ/eyes/ipc))
 		if(eyes_part)
-			to_chat(user, "<span class='warning'>The optics slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот оптики уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/eyes/ipc/eyes = user_item
@@ -621,7 +694,7 @@
 
 	else if(istype(user_item, /obj/item/organ/ears/ipc))
 		if(ears_part)
-			to_chat(user, "<span class='warning'>The audio sensor slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот аудиосенсоров уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/ears/ipc/ears = user_item
@@ -632,7 +705,7 @@
 
 	else if(istype(user_item, /obj/item/organ/tongue/robot/ipc))
 		if(tongue_part)
-			to_chat(user, "<span class='warning'>The voice synthesizer slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот голосового синтезатора уже занят."))
 			return TRUE
 		else
 			var/obj/item/organ/tongue/robot/ipc/tongue = user_item
@@ -643,27 +716,29 @@
 
 	else if(istype(user_item, /obj/item/mmi))
 		if(cognitive_core_part)
-			to_chat(user, "<span class='warning'>The chest cognitive core slot is already occupied.</span>")
+			to_chat(user, span_warning("Слот когнитивного ядра уже занят."))
 			return TRUE
 		else
 			var/obj/item/mmi/core = user_item
 			if(!cognitive_core_can_be_assembled(core))
-				to_chat(user, "<span class='warning'>[core] cannot be used for IPC assembly in its current state.</span>")
+				to_chat(user, span_warning("[core] нельзя использовать для сборки синтетика в текущем состоянии."))
 				return TRUE
 			if(!user.transferItemToLoc(core, src))
 				return TRUE
 			cognitive_core_part = core
+			if(core_has_resident_intelligence(core) && ((core.brainmob?.gender) in list(MALE, FEMALE)))
+				selected_gender = core.brainmob.gender
 			if(cognitive_core_spawns_ghost_role(core))
-				to_chat(user, "<span class='notice'>[core] is vacant. The finished IPC will be released as a joinable ghost role.</span>")
+				to_chat(user, span_notice("[core] пуст. Готовый синтетик станет ролью для призраков."))
 			slot_name = "chest cognitive core"
 
 	if(!slot_name)
 		return FALSE
 
-	to_chat(user, "<span class='notice'>You load [user_item] into [src].</span>")
+	to_chat(user, span_notice("Вы загружаете [user_item] в [src]."))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/eject_slot(slot_id, mob/user)
+/obj/machinery/synth_constructor/proc/eject_slot(slot_id, mob/user)
 	var/obj/item/ejected
 	switch(slot_id)
 		if("head")
@@ -708,6 +783,9 @@
 		if("cognitive_core")
 			ejected = cognitive_core_part
 			cognitive_core_part = null
+		if("cell")
+			ejected = loaded_cell
+			loaded_cell = null
 
 	if(!ejected)
 		return FALSE
@@ -718,20 +796,20 @@
 		ejected_bodypart.update_icon_dropped()
 		ejected_bodypart.update_dropped_size(user)
 	if(user)
-		to_chat(user, "<span class='notice'>You eject [ejected] from [src].</span>")
+		to_chat(user, span_notice("Вы извлекаете [ejected] из [src]."))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/eject_implant(obj/item/implant_item, mob/user)
+/obj/machinery/synth_constructor/proc/eject_implant(obj/item/implant_item, mob/user)
 	if(!implant_item || !(implant_item in loaded_implants))
 		return FALSE
 
 	loaded_implants -= implant_item
 	implant_item.forceMove(drop_location())
 	if(user)
-		to_chat(user, "<span class='notice'>You eject [implant_item] from [src].</span>")
+		to_chat(user, span_notice("Вы извлекаете [implant_item] из [src]."))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/dump_parts()
+/obj/machinery/synth_constructor/proc/dump_parts()
 	eject_slot("head")
 	eject_slot("chest")
 	eject_slot("l_arm")
@@ -746,12 +824,13 @@
 	eject_slot("ears")
 	eject_slot("tongue")
 	eject_slot("cognitive_core")
+	eject_slot("cell")
 
-/obj/machinery/ipc_constructor/proc/dump_implants()
+/obj/machinery/synth_constructor/proc/dump_implants()
 	for(var/obj/item/implant_item as anything in loaded_implants.Copy())
 		eject_implant(implant_item)
 
-/obj/machinery/ipc_constructor/proc/get_implant_data()
+/obj/machinery/synth_constructor/proc/get_implant_data()
 	. = list()
 	for(var/obj/item/implant_item as anything in loaded_implants)
 		. += list(list(
@@ -759,7 +838,7 @@
 			"name" = implant_item.name,
 		))
 
-/obj/machinery/ipc_constructor/proc/get_genital_data()
+/obj/machinery/synth_constructor/proc/get_genital_data()
 	return list(
 		list(
 			"id" = "has_cock",
@@ -811,7 +890,7 @@
 		),
 	)
 
-/obj/machinery/ipc_constructor/proc/get_genital_size_data()
+/obj/machinery/synth_constructor/proc/get_genital_size_data()
 	return list(
 		list(
 			"id" = "cock_shape",
@@ -915,7 +994,7 @@
 		),
 	)
 
-/obj/machinery/ipc_constructor/proc/get_genital_color_data()
+/obj/machinery/synth_constructor/proc/get_genital_color_data()
 	return list(
 		list(
 			"id" = "cock_color",
@@ -961,7 +1040,7 @@
 		),
 	)
 
-/obj/machinery/ipc_constructor/proc/set_genital_option(option_id, enabled)
+/obj/machinery/synth_constructor/proc/set_genital_option(option_id, enabled)
 	switch(option_id)
 		if("has_cock")
 			genital_has_cock = enabled
@@ -992,7 +1071,7 @@
 			if(enabled)
 				genital_has_butt = TRUE
 
-/obj/machinery/ipc_constructor/proc/set_genital_size(size_id, value)
+/obj/machinery/synth_constructor/proc/set_genital_size(size_id, value)
 	switch(size_id)
 		if("cock_shape")
 			genital_cock_shape = sanitize_inlist("[value]", GLOB.cock_shapes_list, DEF_COCK_SHAPE)
@@ -1019,7 +1098,7 @@
 		if("anus_shape")
 			genital_anus_shape = sanitize_inlist("[value]", GLOB.anus_shapes_list, DEF_ANUS_SHAPE)
 
-/obj/machinery/ipc_constructor/proc/set_genital_color(color_id, value)
+/obj/machinery/synth_constructor/proc/set_genital_color(color_id, value)
 	var/hex_color = sanitize_hexcolor(value, 6, FALSE, "FFFFFF")
 	switch(color_id)
 		if("cock_color")
@@ -1037,7 +1116,7 @@
 		if("anus_color")
 			genital_anus_color = hex_color
 
-/obj/machinery/ipc_constructor/proc/get_genital_color_value(color_id)
+/obj/machinery/synth_constructor/proc/get_genital_color_value(color_id)
 	switch(color_id)
 		if("cock_color")
 			return genital_cock_color
@@ -1055,7 +1134,7 @@
 			return genital_anus_color
 	return "FFFFFF"
 
-/obj/machinery/ipc_constructor/proc/get_genital_color_prompt(color_id)
+/obj/machinery/synth_constructor/proc/get_genital_color_prompt(color_id)
 	switch(color_id)
 		if("cock_color")
 			return "Выберите цвет члена"
@@ -1073,7 +1152,7 @@
 			return "Выберите цвет ануса"
 	return "Выберите цвет"
 
-/obj/machinery/ipc_constructor/proc/prompt_genital_color(mob/user, color_id)
+/obj/machinery/synth_constructor/proc/prompt_genital_color(mob/user, color_id)
 	if(!user || busy)
 		return
 	var/current_color = get_genital_color_value(color_id)
@@ -1084,21 +1163,26 @@
 		return
 	set_genital_color(color_id, chosen_color)
 
-/obj/machinery/ipc_constructor/proc/is_valid_prosthetic_part(obj/item/bodypart/part, body_zone)
+/obj/machinery/synth_constructor/proc/is_valid_prosthetic_part(obj/item/bodypart/part, body_zone)
 	if(!part)
 		return FALSE
+	// Принимаем любую роботизированную конечность, а не только surplus-модели.
 	switch(body_zone)
 		if(BODY_ZONE_L_ARM)
-			return istype(part, /obj/item/bodypart/l_arm/robot/surplus) || istype(part, /obj/item/bodypart/l_arm/robot/surplus_upgraded)
+			return istype(part, /obj/item/bodypart/l_arm/robot)
 		if(BODY_ZONE_R_ARM)
-			return istype(part, /obj/item/bodypart/r_arm/robot/surplus) || istype(part, /obj/item/bodypart/r_arm/robot/surplus_upgraded)
+			return istype(part, /obj/item/bodypart/r_arm/robot)
 		if(BODY_ZONE_L_LEG)
-			return istype(part, /obj/item/bodypart/l_leg/robot/surplus) || istype(part, /obj/item/bodypart/l_leg/robot/surplus_upgraded)
+			return istype(part, /obj/item/bodypart/l_leg/robot)
 		if(BODY_ZONE_R_LEG)
-			return istype(part, /obj/item/bodypart/r_leg/robot/surplus) || istype(part, /obj/item/bodypart/r_leg/robot/surplus_upgraded)
+			return istype(part, /obj/item/bodypart/r_leg/robot)
 	return FALSE
 
-/obj/machinery/ipc_constructor/proc/dump_materials()
+/// Органы внутри конечности не должны тихо уехать в нового синтетика.
+/obj/machinery/synth_constructor/proc/part_contains_organ(obj/item/bodypart/part)
+	return !!(locate(/obj/item/organ) in part?.contents)
+
+/obj/machinery/synth_constructor/proc/dump_materials()
 	if(stored_metal > 0)
 		new /obj/item/stack/sheet/metal(drop_location(), stored_metal)
 		stored_metal = 0
@@ -1109,35 +1193,51 @@
 		new /obj/item/stack/sheet/plastic(drop_location(), stored_plastic)
 		stored_plastic = 0
 
-/obj/machinery/ipc_constructor/proc/get_suggested_designation()
+/obj/machinery/synth_constructor/proc/get_suggested_designation()
 	if(core_has_resident_intelligence(cognitive_core_part) && cognitive_core_part?.brainmob?.real_name)
 		return cognitive_core_part.brainmob.real_name
 	return ""
 
-/obj/machinery/ipc_constructor/proc/get_available_screens()
+/// Имя из когнитивного ядра можно разделить на имя и фамилию для полей сборки.
+/obj/machinery/synth_constructor/proc/get_suggested_name_part(first = TRUE)
+	var/list/words = splittext(trim(get_suggested_designation()), " ")
+	if(!words.len)
+		return ""
+	return first ? words[1] : (words.len > 1 ? words[2] : "")
+
+/obj/machinery/synth_constructor/proc/get_mind_source()
+	if(!cognitive_core_part)
+		return "Нет - оболочка для призрака"
+	if(cognitive_core_spawns_ghost_role(cognitive_core_part))
+		return "Вакантный позитронный мозг"
+	if(core_has_resident_intelligence(cognitive_core_part))
+		return "MMI с сознанием игрока - перенос в нового синтетика"
+	return "Неизвестное ядро"
+
+/obj/machinery/synth_constructor/proc/get_available_screens()
 	. = list()
 	for(var/screen_name in GLOB.ipc_screens_list)
 		if(screen_name == "Blank")
 			continue
 		. += screen_name
 
-/obj/machinery/ipc_constructor/proc/get_default_screen()
+/obj/machinery/synth_constructor/proc/get_default_screen()
 	return no_screen_option
 
-/obj/machinery/ipc_constructor/proc/get_resolved_screen(screen_name = selected_screen)
+/obj/machinery/synth_constructor/proc/get_resolved_screen(screen_name = selected_screen)
 	if(screen_name == "Blank")
 		return no_screen_option
 	if(screen_name == no_screen_option)
 		return no_screen_option
 	return screen_name
 
-/obj/machinery/ipc_constructor/proc/get_applied_screen(screen_name = selected_screen)
+/obj/machinery/synth_constructor/proc/get_applied_screen(screen_name = selected_screen)
 	var/resolved_screen = get_resolved_screen(screen_name)
 	if(resolved_screen)
 		return resolved_screen
 	return get_default_screen()
 
-/obj/machinery/ipc_constructor/proc/get_selected_screen()
+/obj/machinery/synth_constructor/proc/get_selected_screen()
 	var/list/available_screens = get_available_screens()
 	selected_screen = get_resolved_screen(selected_screen)
 	if(selected_screen in available_screens)
@@ -1145,12 +1245,12 @@
 	selected_screen = get_default_screen()
 	return selected_screen
 
-/obj/machinery/ipc_constructor/proc/get_limb_style_names()
+/obj/machinery/synth_constructor/proc/get_limb_style_names()
 	. = list()
 	for(var/style_name in limb_style_icons)
 		. += style_name
 
-/obj/machinery/ipc_constructor/proc/style_supports_slot(style_name, slot_id)
+/obj/machinery/synth_constructor/proc/style_supports_slot(style_name, slot_id)
 	var/icon_file = limb_style_icons[style_name]
 	if(!icon_file)
 		return FALSE
@@ -1162,13 +1262,13 @@
 		return ("robotic_chest" in chest_states) || (("chest_f" in chest_states) && ("chest_m" in chest_states))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/get_bodypart_style_options(slot_id)
+/obj/machinery/synth_constructor/proc/get_bodypart_style_options(slot_id)
 	. = list()
 	for(var/style_name in limb_style_icons)
 		if(style_supports_slot(style_name, slot_id))
 			. += style_name
 
-/obj/machinery/ipc_constructor/proc/get_bodypart_style(obj/item/bodypart/robotic_part)
+/obj/machinery/synth_constructor/proc/get_bodypart_style(obj/item/bodypart/robotic_part)
 	if(!robotic_part)
 		return null
 	for(var/style_name in limb_style_icons)
@@ -1176,7 +1276,7 @@
 			return style_name
 	return "standard"
 
-/obj/machinery/ipc_constructor/proc/get_styleable_bodypart(slot_id)
+/obj/machinery/synth_constructor/proc/get_styleable_bodypart(slot_id)
 	switch(slot_id)
 		if("head")
 			return head_part
@@ -1192,25 +1292,25 @@
 			return r_leg_part
 	return null
 
-/obj/machinery/ipc_constructor/proc/set_bodypart_style(slot_id, style_name, mob/user)
+/obj/machinery/synth_constructor/proc/set_bodypart_style(slot_id, style_name, mob/user)
 	if(!(style_name in limb_style_icons))
 		return FALSE
 	if(!style_supports_slot(style_name, slot_id))
 		if(user)
-			to_chat(user, "<span class='warning'>Эта серия не поддерживает стандартный внешний вид для выбранного модуля.</span>")
+			to_chat(user, span_warning("Эта серия не поддерживает выбранный модуль."))
 		return FALSE
 	var/obj/item/bodypart/robotic_part = get_styleable_bodypart(slot_id)
 	if(!robotic_part)
 		if(user)
-			to_chat(user, "<span class='warning'>Сначала установите соответствующую конечность.</span>")
+			to_chat(user, span_warning("Сначала установите соответствующую конечность."))
 		return FALSE
 	robotic_part.icon = limb_style_icons[style_name]
 	robotic_part.update_icon_dropped()
 	if(user)
-		to_chat(user, "<span class='notice'>Вы меняете серию [robotic_part] на [style_name].</span>")
+		to_chat(user, span_notice("Вы меняете серию [robotic_part] на [style_name]."))
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/get_cognitive_core_type()
+/obj/machinery/synth_constructor/proc/get_cognitive_core_type()
 	if(istype(cognitive_core_part, /obj/item/mmi/posibrain))
 		if(cognitive_core_spawns_ghost_role(cognitive_core_part))
 			return "Vacant positronic brain"
@@ -1219,14 +1319,14 @@
 		return "MMI"
 	return null
 
-/obj/machinery/ipc_constructor/proc/has_preinstalled_software()
+/obj/machinery/synth_constructor/proc/has_preinstalled_software()
 	if(!cognitive_core_part)
 		return FALSE
 	if(istype(cognitive_core_part, /obj/item/mmi/posibrain))
 		return FALSE
 	return core_has_resident_intelligence(cognitive_core_part)
 
-/obj/machinery/ipc_constructor/proc/core_has_resident_intelligence(obj/item/mmi/core)
+/obj/machinery/synth_constructor/proc/core_has_resident_intelligence(obj/item/mmi/core)
 	if(!core || !core.brainmob)
 		return FALSE
 	if(core.brainmob.suiciding)
@@ -1235,12 +1335,12 @@
 		return FALSE
 	return TRUE
 
-/obj/machinery/ipc_constructor/proc/cognitive_core_spawns_ghost_role(obj/item/mmi/core)
+/obj/machinery/synth_constructor/proc/cognitive_core_spawns_ghost_role(obj/item/mmi/core)
 	if(!istype(core, /obj/item/mmi/posibrain))
 		return FALSE
 	return !core_has_resident_intelligence(core)
 
-/obj/machinery/ipc_constructor/proc/cognitive_core_can_be_assembled(obj/item/mmi/core)
+/obj/machinery/synth_constructor/proc/cognitive_core_can_be_assembled(obj/item/mmi/core)
 	if(!core || !core.brainmob)
 		return FALSE
 	if(core_has_resident_intelligence(core))
@@ -1249,7 +1349,7 @@
 		return TRUE
 	return FALSE
 
-/obj/machinery/ipc_constructor/proc/get_required_materials(body_size = selected_body_size)
+/obj/machinery/synth_constructor/proc/get_required_materials(body_size = selected_body_size)
 	var/material_multiplier = get_material_efficiency_multiplier()
 	return list(
 		"metal" = max(1, round(base_metal_cost * body_size * material_multiplier)),
@@ -1257,29 +1357,29 @@
 		"plastic" = add_genitals ? max(1, round(base_plastic_cost * body_size * material_multiplier)) : 0,
 	)
 
-/obj/machinery/ipc_constructor/proc/get_material_efficiency_multiplier()
+/obj/machinery/synth_constructor/proc/get_material_efficiency_multiplier()
 	return clamp(1 - ((assembly_part_tier - 1) * 0.1), 0.6, 1)
 
-/obj/machinery/ipc_constructor/proc/get_assembly_time_seconds()
+/obj/machinery/synth_constructor/proc/get_assembly_time_seconds()
 	var/size_extra = max(0, round((selected_body_size - RESIZE_DEFAULT_SIZE) * 40))
 	var/implant_extra = LAZYLEN(loaded_implants) * 6
 	var/workload_seconds = base_assembly_time_seconds + size_extra + implant_extra
 	var/quality_multiplier = 1 + ((5 - assembly_part_tier) * 0.25)
 	return max(base_assembly_time_seconds, round(workload_seconds * quality_multiplier))
 
-/obj/machinery/ipc_constructor/proc/get_assembly_progress()
+/obj/machinery/synth_constructor/proc/get_assembly_progress()
 	if(!busy || assembly_finish_at <= assembly_started_at)
 		return 0
 	var/elapsed = world.time - assembly_started_at
 	var/duration = assembly_finish_at - assembly_started_at
 	return clamp(elapsed / duration, 0, 1)
 
-/obj/machinery/ipc_constructor/proc/get_assembly_remaining_seconds()
+/obj/machinery/synth_constructor/proc/get_assembly_remaining_seconds()
 	if(!busy)
 		return 0
 	return max(0, round((assembly_finish_at - world.time) / 10))
 
-/obj/machinery/ipc_constructor/proc/get_assembly_status_text()
+/obj/machinery/synth_constructor/proc/get_assembly_status_text()
 	if(!busy)
 		return null
 
@@ -1298,42 +1398,55 @@
 		return "Синхронизируем когнитивное ядро..."
 	return "Завершаем инициализацию синтетика..."
 
-/obj/machinery/ipc_constructor/proc/build_preview_icon()
+/obj/machinery/synth_constructor/proc/build_preview_icon()
 	var/mob/living/carbon/human/dummy/consistent/preview = new(get_turf(src))
-	preview.set_species(/datum/species/ipc)
-	if(preview.dna)
-		var/old_size = preview.dna.features["body_size"]
-		preview.dna.features["ipc_screen"] = get_applied_screen()
-		preview.dna.features["body_size"] = selected_body_size
-		preview.update_size(get_size(preview), old_size)
+	try
+		preview.set_species(/datum/species/ipc)
+		if(preview.dna)
+			var/old_size = preview.dna.features["body_size"]
+			preview.dna.features["ipc_screen"] = get_applied_screen()
+			preview.dna.features["body_size"] = selected_body_size
+			preview.update_size(get_size(preview), old_size)
 
-	install_preview_bodypart(preview, head_part, BODY_ZONE_HEAD, /obj/item/bodypart/head/robot/ipc)
-	install_preview_bodypart(preview, chest_part, BODY_ZONE_CHEST, /obj/item/bodypart/chest/robot/ipc)
-	install_preview_bodypart(preview, l_arm_part, BODY_ZONE_L_ARM)
-	install_preview_bodypart(preview, r_arm_part, BODY_ZONE_R_ARM)
-	install_preview_bodypart(preview, l_leg_part, BODY_ZONE_L_LEG)
-	install_preview_bodypart(preview, r_leg_part, BODY_ZONE_R_LEG)
+		install_preview_bodypart(preview, head_part, BODY_ZONE_HEAD, /obj/item/bodypart/head/robot/ipc)
+		install_preview_bodypart(preview, chest_part, BODY_ZONE_CHEST, /obj/item/bodypart/chest/robot/ipc)
+		install_preview_bodypart(preview, l_arm_part, BODY_ZONE_L_ARM)
+		install_preview_bodypart(preview, r_arm_part, BODY_ZONE_R_ARM)
+		install_preview_bodypart(preview, l_leg_part, BODY_ZONE_L_LEG)
+		install_preview_bodypart(preview, r_leg_part, BODY_ZONE_R_LEG)
 
-	apply_genital_configuration(preview)
-	preview.update_body(TRUE)
-	preview.update_hair()
-	preview.update_body_parts()
+		preview.gender = selected_gender
+		preview.hair_style = selected_hair_style
+		preview.facial_hair_style = selected_facial_style
+		apply_genital_configuration(preview)
+		// Половые системы должны быть видны даже на одетом/базовом манекене.
+		for(var/obj/item/organ/genital/G in preview.internal_organs)
+			G.genital_flags |= GENITAL_THROUGH_CLOTHES
+		// Полная перерисовка: regenerate_icons тянет update_body(TRUE) -> update_genitals()
+		// и раскладывает оверлеи по слоям, без этого getFlatIcon их не видит.
+		preview.regenerate_icons()
+		preview.update_body_parts()
 
-	var/icon/result = getFlatIcon(preview, defdir = SOUTH, no_anim = TRUE)
-	qdel(preview)
-	return result
+		var/icon/result = getFlatIcon(preview, defdir = SOUTH, no_anim = TRUE)
+		qdel(preview)
+		return result
+	catch(var/exception/e)
+		// Манекен должен уйти даже если сборка кадра упала посредине.
+		qdel(preview)
+		stack_trace("synth_constructor: preview body build failed ([e]).")
+		return null
 
 /// Подпись всего, что влияет на кадр превью. Части сравниваются по ссылке и по
 /// иконке: смена серии конечности (set_bodypart_style) не меняет объект, только
 /// его icon. Гениталии - все переключатели, размеры, формы и цвета целиком.
-/obj/machinery/ipc_constructor/proc/get_preview_signature()
+/obj/machinery/synth_constructor/proc/get_preview_signature()
 	var/list/parts = list(head_part, chest_part, l_arm_part, r_arm_part, l_leg_part, r_leg_part)
-	var/list/signature = list(get_applied_screen(), selected_body_size)
+	var/list/signature = list(get_applied_screen(), selected_body_size, selected_hair_style, selected_facial_style, selected_gender, get_loaded_chassis_series(), assembly_serial)
 	for(var/obj/item/bodypart/part as anything in parts)
 		if(isnull(part))
 			signature += "-"
 			continue
-		signature += "[REF(part)]|[part.icon]|[part.icon_state]|[part.base_bp_icon]|[part.species_color]|[part.mutation_color]"
+		signature += "[REF(part)]|[part.icon]|[part.icon_state]|[part.base_bp_icon]|[part.species_color]|[part.mutation_color]|[part.should_draw_gender]|[part.species_id]|[part.px_x]|[part.px_y]"
 	signature += add_genitals
 	if(add_genitals)
 		signature += list(
@@ -1347,7 +1460,7 @@
 		)
 	return jointext(signature, ";")
 
-/obj/machinery/ipc_constructor/proc/get_preview_icon_base64()
+/obj/machinery/synth_constructor/proc/get_preview_icon_base64()
 	var/signature = get_preview_signature()
 	if(!isnull(preview_cache_signature) && preview_cache_signature == signature)
 		return preview_cache_base64
@@ -1357,7 +1470,7 @@
 		if(preview_icon && isicon(preview_icon))
 			base64 = icon2base64(preview_icon)
 	catch(var/exception/e)
-		stack_trace("ipc_constructor: preview icon generation failed ([e]).")
+		stack_trace("synth_constructor: preview icon generation failed ([e]).")
 		base64 = null
 	// Провал тоже кэшируется: падающая сборка не станет успешнее на следующем тике,
 	// а без кэша она падала бы (и стоила) каждое автообновление окна.
@@ -1365,7 +1478,7 @@
 	preview_cache_signature = signature
 	return base64
 
-/obj/machinery/ipc_constructor/proc/install_preview_bodypart(mob/living/carbon/human/preview, obj/item/bodypart/source_part, body_zone, fallback_type)
+/obj/machinery/synth_constructor/proc/install_preview_bodypart(mob/living/carbon/human/preview, obj/item/bodypart/source_part, body_zone, fallback_type)
 	var/obj/item/bodypart/existing_part = preview.get_bodypart(body_zone)
 	if(existing_part)
 		existing_part.drop_limb(TRUE)
@@ -1393,57 +1506,7 @@
 		preview_part.px_y = source_part.px_y
 	install_bodypart(preview, preview_part)
 
-/obj/machinery/ipc_constructor/proc/get_assembly_problems()
-	. = list()
-	var/list/required_materials = get_required_materials()
-	if(!head_part)
-		. += "Отсутствует головной модуль IPC."
-	else
-		if(locate(/obj/item/organ) in head_part.contents)
-			. += "Головной модуль IPC должен быть пустым."
-
-	if(!chest_part)
-		. += "Отсутствует торсовый модуль IPC."
-	else
-		if(locate(/obj/item/organ) in chest_part.contents)
-			. += "Торсовый модуль IPC должен быть пустым."
-
-	if(!l_arm_part)
-		. += "Отсутствует левая рука."
-	if(!r_arm_part)
-		. += "Отсутствует правая рука."
-	if(!l_leg_part)
-		. += "Отсутствует левая нога."
-	if(!r_leg_part)
-		. += "Отсутствует правая нога."
-	if(!heart_part)
-		. += "Отсутствует гидравлический насос."
-	if(!lungs_part)
-		. += "Отсутствует система охлаждения."
-	if(!liver_part)
-		. += "Отсутствует реагентный процессор."
-	if(!stomach_part)
-		. += "Отсутствует энергоячейка IPC."
-	if(!eyes_part)
-		. += "Отсутствует оптический сенсорный блок."
-	if(!ears_part)
-		. += "Отсутствует аудиосенсорный блок."
-	if(!tongue_part)
-		. += "Отсутствует голосовой синтезатор IPC."
-	if(stored_metal < required_materials["metal"])
-		. += "Недостаточно стали для выбранного размера шасси."
-	if(stored_glass < required_materials["glass"])
-		. += "Недостаточно стекла для выбранного размера шасси."
-	if(stored_plastic < required_materials["plastic"])
-		. += "Недостаточно пластика для модуля гениталий."
-	if(!cognitive_core_part)
-		. += "Отсутствует когнитивное ядро в груди. Установите позитронный мозг или ММИ."
-	else if(!cognitive_core_can_be_assembled(cognitive_core_part))
-		. += "Загруженное когнитивное ядро не может инициализировать IPC."
-	else if(istype(cognitive_core_part, /obj/item/mmi) && !istype(cognitive_core_part, /obj/item/mmi/posibrain) && !core_has_resident_intelligence(cognitive_core_part))
-		. += "В загруженном ММИ нет сознания."
-
-/obj/machinery/ipc_constructor/proc/get_required_assembly_problems()
+/obj/machinery/synth_constructor/proc/get_required_assembly_problems()
 	. = list()
 	var/list/required_materials = get_required_materials()
 	if(!head_part)
@@ -1474,14 +1537,13 @@
 		. += "Недостаточно стекла для выбранного размера шасси."
 	if(stored_plastic < required_materials["plastic"])
 		. += "Недостаточно пластика для модуля половых систем."
-	if(!cognitive_core_part)
-		. += "Отсутствует когнитивное ядро в груди. Установите позитронный мозг или ММИ."
-	else if(!cognitive_core_can_be_assembled(cognitive_core_part))
-		. += "Загруженное когнитивное ядро не может инициализировать IPC."
+	// Мозг необязателен: без него конструктор соберёт оболочку, ожидающую призрака.
+	if(cognitive_core_part && !cognitive_core_can_be_assembled(cognitive_core_part))
+		. += "Загруженное когнитивное ядро не может инициализировать синтетика."
 	else if(istype(cognitive_core_part, /obj/item/mmi) && !istype(cognitive_core_part, /obj/item/mmi/posibrain) && !core_has_resident_intelligence(cognitive_core_part))
 		. += "В загруженном ММИ нет сознания."
 
-/obj/machinery/ipc_constructor/proc/get_missing_optional_parts()
+/obj/machinery/synth_constructor/proc/get_missing_optional_parts()
 	. = list()
 	if(!l_arm_part)
 		. += "левая рука"
@@ -1492,30 +1554,46 @@
 	if(!r_leg_part)
 		. += "правая нога"
 
-/obj/machinery/ipc_constructor/proc/get_optional_assembly_problem_text()
-	return list(
-		"Отсутствует левая рука.",
-		"Отсутствует правая рука.",
-		"Отсутствует левая нога.",
-		"Отсутствует правая нога.",
-	)
+/obj/machinery/synth_constructor/process()
+	if(!busy)
+		return
+	if(machine_stat & NOPOWER)
+		abort_assembly("Потеряно питание конструктора.")
+		return
+	use_power(active_power_usage)
 
-/obj/machinery/ipc_constructor/proc/start_assembly(mob/user, designation, selected_screen)
+/obj/machinery/synth_constructor/proc/abort_assembly(reason)
+	busy = FALSE
+	assembly_started_at = 0
+	assembly_finish_at = 0
+	update_icon()
+	audible_message(span_warning("[src]: сборка [get_assembly_id()] прервана. [reason]"))
+	playsound(src, 'sound/machines/synth_execute_02.ogg', 40, FALSE)
+
+/obj/machinery/synth_constructor/proc/start_assembly(mob/user, designation, selected_screen)
 	var/list/problems = get_required_assembly_problems()
 	if(LAZYLEN(problems))
-		to_chat(user, "<span class='warning'>[problems[1]]</span>")
+		to_chat(user, span_warning(problems[1]))
+		return
+	if(machine_stat & NOPOWER)
+		to_chat(user, span_warning("[src] обесточен и не может начать сборку."))
 		return
 
 	var/assembly_time = get_assembly_time_seconds()
 	busy = TRUE
+	assemblies_built++
+	roll_assembly_ids()
 	assembly_started_at = world.time
 	assembly_finish_at = world.time + (assembly_time * 10)
 	use_power(active_power_usage)
 	update_icon()
-	visible_message("<span class='notice'>[src] locks down and begins synthetic assembly. Estimated completion time: [assembly_time] seconds.</span>")
+	visible_message(span_notice("[src] начинает сборку [get_assembly_id()]. Ориентировочное время: [assembly_time] с."))
+	playsound(src, pick('sound/machines/synth_sequence_01.ogg', 'sound/machines/synth_sequence_02.ogg', 'sound/machines/synth_sequence_03.ogg'), 45, FALSE)
 	addtimer(CALLBACK(src, PROC_REF(finish_assembly), designation, selected_screen), assembly_time * 10)
 
-/obj/machinery/ipc_constructor/proc/finish_assembly(designation, selected_screen)
+/obj/machinery/synth_constructor/proc/finish_assembly(designation, selected_screen)
+	if(QDELETED(src))
+		return
 	busy = FALSE
 	assembly_started_at = 0
 	assembly_finish_at = 0
@@ -1523,7 +1601,7 @@
 
 	var/list/problems = get_required_assembly_problems()
 	if(LAZYLEN(problems))
-		audible_message("<span class='warning'>[src] aborts assembly: [problems[1]]</span>")
+		abort_assembly(problems[1])
 		return
 	var/list/required_materials = get_required_materials()
 	stored_metal -= required_materials["metal"]
@@ -1532,8 +1610,15 @@
 	stored_plastic -= required_materials["plastic"]
 	var/turf/output_turf = drop_location()
 	var/mob/living/carbon/human/assembled = new(output_turf)
+	assembled.gender = selected_gender
 	assembled.set_species(/datum/species/ipc)
-	var/spawn_as_ghost_role = cognitive_core_spawns_ghost_role(cognitive_core_part)
+	// Вид уже дал стандартную ячейку - заменяем её загруженным аккумулятором, если он есть.
+	if(loaded_cell)
+		QDEL_NULL(assembled.synth_battery)
+		var/obj/item/stock_parts/cell/chosen_cell = loaded_cell
+		loaded_cell = null
+		assembled.install_synth_battery(chosen_cell, null, TRUE)
+	var/spawn_as_ghost_role = !cognitive_core_part || cognitive_core_spawns_ghost_role(cognitive_core_part)
 
 	install_bodypart(assembled, head_part)
 	install_bodypart(assembled, chest_part)
@@ -1580,7 +1665,7 @@
 		if(assembled.dna)
 			assembled.dna.real_name = designation
 	else
-		assembled.fully_replace_character_name(null, "Uninitialized IPC")
+		assembled.fully_replace_character_name(null, "Неинициализированный синтетик")
 		if(assembled.dna)
 			assembled.dna.real_name = assembled.real_name
 		assembled.ipc_name_pending = TRUE
@@ -1591,6 +1676,8 @@
 		var/old_size = assembled.dna.features["body_size"]
 		assembled.dna.features["body_size"] = selected_body_size
 		assembled.update_size(get_size(assembled), old_size)
+	assembled.hair_style = selected_hair_style
+	assembled.facial_hair_style = selected_facial_style
 	assembled.update_body()
 	assembled.update_hair()
 	assembled.update_body_parts()
@@ -1599,11 +1686,14 @@
 
 	if(spawn_as_ghost_role)
 		assembled.death()
-		new /obj/effect/mob_spawn/human/ipc_shell(output_turf, assembled)
+		var/obj/effect/mob_spawn/human/synth_shell/spawner = new(output_turf, assembled)
+		// Клик по самому телу тоже открывает вход в оболочку.
+		assembled.AddComponent(/datum/component/synth_shell_activator, spawner)
 
-	visible_message("<span class='notice'>[src] finishes construction and releases [assembled].</span>")
+	visible_message(span_notice("[src] завершает сборку [get_assembly_id()] и выпускает [assembled]."))
+	playsound(src, 'sound/machines/synth_execute_01.ogg', 55, FALSE)
 
-/obj/machinery/ipc_constructor/proc/install_bodypart(mob/living/carbon/human/assembled, obj/item/bodypart/new_part)
+/obj/machinery/synth_constructor/proc/install_bodypart(mob/living/carbon/human/assembled, obj/item/bodypart/new_part)
 	if(!new_part)
 		return
 	var/obj/item/bodypart/old_part = assembled.get_bodypart(new_part.body_zone)
@@ -1611,10 +1701,10 @@
 	if(old_part)
 		qdel(old_part)
 
-/obj/machinery/ipc_constructor/proc/install_organ(mob/living/carbon/human/assembled, obj/item/organ/new_organ)
+/obj/machinery/synth_constructor/proc/install_organ(mob/living/carbon/human/assembled, obj/item/organ/new_organ)
 	new_organ.Insert(assembled, TRUE, FALSE)
 
-/obj/machinery/ipc_constructor/proc/apply_genital_configuration(mob/living/carbon/human/assembled)
+/obj/machinery/synth_constructor/proc/apply_genital_configuration(mob/living/carbon/human/assembled)
 	if(!assembled?.dna)
 		return
 
@@ -1650,9 +1740,9 @@
 	assembled.give_genitals(TRUE)
 	assembled.update_genitals()
 
-/obj/machinery/ipc_constructor/proc/get_loaded_chassis_series()
+/obj/machinery/synth_constructor/proc/get_loaded_chassis_series()
 	var/list/style_counts = list()
-	for(var/obj/item/bodypart/robotic_part as anything in list(l_arm_part, r_arm_part, l_leg_part, r_leg_part))
+	for(var/obj/item/bodypart/robotic_part as anything in list(head_part, chest_part, l_arm_part, r_arm_part, l_leg_part, r_leg_part))
 		if(!robotic_part)
 			continue
 		var/style_name = get_bodypart_style(robotic_part)
@@ -1668,7 +1758,7 @@
 		return style_name
 	return "standard"
 
-/obj/machinery/ipc_constructor/proc/get_series_code(series_name)
+/obj/machinery/synth_constructor/proc/get_series_code(series_name)
 	switch(series_name)
 		if("standard")
 			return "STD"
@@ -1714,12 +1804,12 @@
 			return "MIX"
 	return uppertext(copytext("[series_name]", 1, 5))
 
-/obj/machinery/ipc_constructor/proc/apply_identification_tattoo(mob/living/carbon/human/assembled, series_name)
+/obj/machinery/synth_constructor/proc/apply_identification_tattoo(mob/living/carbon/human/assembled, series_name)
 	var/obj/item/bodypart/head/assembled_head = assembled.get_bodypart(BODY_ZONE_HEAD)
 	var/obj/item/bodypart/chest/assembled_chest = assembled.get_bodypart(BODY_ZONE_CHEST)
 	if(!assembled_head)
 		return
-	var/serial_number = add_leading(num2text(rand(0, 999999)), 6, "0")
+	var/serial_number = assembly_serial
 	var/series_code = get_series_code(series_name)
 	var/identification_text = "<span style='color:#9aa4ac'>Серия [html_encode(series_code)] | ID [html_encode(serial_number)]</span>"
 	if(length(assembled_head.tattoo_text))
@@ -1730,13 +1820,14 @@
 		var/groin_identification_text = "<span style='color:#9aa4ac'>ID [html_encode(series_code)]-[html_encode(serial_number)]</span>"
 		set_tattoo_text_for_zone(assembled_chest, TATTOO_ZONE_GROIN, groin_identification_text)
 
-/obj/machinery/ipc_constructor/proc/install_loaded_implants(mob/living/carbon/human/assembled)
+/obj/machinery/synth_constructor/proc/install_loaded_implants(mob/living/carbon/human/assembled)
 	for(var/obj/item/implant_item as anything in loaded_implants.Copy())
 		loaded_implants -= implant_item
 		if(!install_loaded_implant(assembled, implant_item))
 			LAZYADD(loaded_implants, implant_item)
+			audible_message(span_warning("[src]: не удалось установить [implant_item], деталь возвращена в лоток."))
 
-/obj/machinery/ipc_constructor/proc/install_loaded_implant(mob/living/carbon/human/assembled, obj/item/implant_item)
+/obj/machinery/synth_constructor/proc/install_loaded_implant(mob/living/carbon/human/assembled, obj/item/implant_item)
 	if(istype(implant_item, /obj/item/implant))
 		var/obj/item/implant/implant = implant_item
 		return implant.implant(assembled, null, TRUE)
@@ -1747,7 +1838,7 @@
 
 	return FALSE
 
-/obj/machinery/ipc_constructor/proc/consume_cognitive_core()
+/obj/machinery/synth_constructor/proc/consume_cognitive_core()
 	var/obj/item/organ/brain/ipc/final_brain
 	if(!cognitive_core_part)
 		return null
@@ -1765,7 +1856,7 @@
 	qdel(loaded_core)
 	return final_brain
 
-/obj/machinery/ipc_constructor/proc/discard_cognitive_core()
+/obj/machinery/synth_constructor/proc/discard_cognitive_core()
 	if(!cognitive_core_part)
 		return
 	var/obj/item/mmi/loaded_core = cognitive_core_part
@@ -1774,32 +1865,54 @@
 	QDEL_NULL(loaded_core.brain)
 	qdel(loaded_core)
 
-/obj/structure/filler/ipc_constructor
+/obj/structure/filler/synth_constructor
 	name = "synthetic constructor frame"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "nothing"
 	invisibility = 0
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 
-/obj/structure/filler/ipc_constructor/attack_hand(mob/user, act_intent = user?.a_intent, attackchain_flags)
+/obj/structure/filler/synth_constructor/attack_hand(mob/user, act_intent = user?.a_intent, attackchain_flags)
 	if(parent)
 		return parent.attack_hand(user, act_intent, attackchain_flags)
 	return ..()
 
-/obj/structure/filler/ipc_constructor/attackby(obj/item/user_item, mob/living/user, params)
+/obj/structure/filler/synth_constructor/attackby(obj/item/user_item, mob/living/user, params)
 	if(parent)
 		return parent.attackby(user_item, user, params)
 	return ..()
 
-/obj/structure/filler/ipc_constructor/examine(mob/user)
+/obj/structure/filler/synth_constructor/examine(mob/user)
 	if(parent)
 		return parent.examine(user)
 	return ..()
 
-/obj/effect/mob_spawn/human/ipc_shell
-	name = "inactive IPC shell"
-	job_description = "IPC Shell"
-	mob_name = "an inactive IPC shell"
+/// Позволяет призраку войти в оболочку, кликнув по самому телу, а не только по спавнеру.
+/datum/component/synth_shell_activator
+	var/obj/effect/mob_spawn/human/synth_shell/spawner
+
+/datum/component/synth_shell_activator/Initialize(new_spawner)
+	. = ..()
+	if(!isliving(parent) || !istype(new_spawner, /obj/effect/mob_spawn/human/synth_shell))
+		return COMPONENT_INCOMPATIBLE
+	spawner = new_spawner
+	RegisterSignal(parent, COMSIG_ATOM_ATTACK_GHOST, PROC_REF(on_attack_ghost))
+
+/datum/component/synth_shell_activator/UnregisterFromParent()
+	UnregisterSignal(parent, COMSIG_ATOM_ATTACK_GHOST)
+	return ..()
+
+/datum/component/synth_shell_activator/proc/on_attack_ghost(datum/source, mob/dead/observer/user)
+	SIGNAL_HANDLER
+	if(QDELETED(spawner))
+		return
+	INVOKE_ASYNC(spawner, TYPE_PROC_REF(/atom, attack_ghost), user, FALSE)
+	return COMPONENT_NO_ATTACK_HAND
+
+/obj/effect/mob_spawn/human/synth_shell
+	name = "неактивная оболочка синтетика"
+	job_description = "Оболочка синтетика"
+	mob_name = "неактивная оболочка синтетика"
 	icon = null
 	icon_state = null
 	density = FALSE
@@ -1808,12 +1921,13 @@
 	death = FALSE
 	can_load_appearance = FALSE
 	ghost_usable = TRUE
-	short_desc = "You are a newly assembled IPC chassis awaiting initialization."
-	flavour_text = "You were built in Robotics from a vacant positronic brain. Your task is to serve the station as a synthetic crewmember."
-	category = "station"
+	short_desc = "Вы - только что собранное шасси синтетика, ожидающее инициализации."
+	flavour_text = "Вас собрали в конструкторе синтетиков без активного сознания. Ваша задача - служить станции в качестве синтетика."
+	// Та же категория, что у гост-ролей вроде Гост-Кафе - попадает в общий список.
+	category = "misc"
 	var/mob/living/carbon/human/target_shell
 
-/obj/effect/mob_spawn/human/ipc_shell/Initialize(mapload, mob/living/carbon/human/new_shell)
+/obj/effect/mob_spawn/human/synth_shell/Initialize(mapload, mob/living/carbon/human/new_shell)
 	target_shell = new_shell
 	if(target_shell)
 		mob_name = target_shell.real_name
@@ -1821,32 +1935,32 @@
 	. = ..()
 	if(target_shell)
 		var/area/shell_area = get_area(target_shell)
-		notify_ghosts("[target_shell] is awaiting activation in [shell_area?.name].", ghost_sound = 'sound/misc/server-ready.ogg', enter_link = "<a href=?src=[REF(src)];activate=1>(Click to enter)</a>", source = src, action = NOTIFY_ATTACK, flashwindow = FALSE, ignore_dnr_observers = TRUE)
+		notify_ghosts("[target_shell] ожидает активации: [shell_area?.name].", ghost_sound = 'sound/misc/server-ready.ogg', enter_link = "<a href=?src=[REF(src)];activate=1>(Нажмите для входа)</a>", source = src, action = NOTIFY_ATTACK, flashwindow = FALSE, ignore_dnr_observers = TRUE)
 
-/obj/effect/mob_spawn/human/ipc_shell/Destroy()
+/obj/effect/mob_spawn/human/synth_shell/Destroy()
 	target_shell = null
 	return ..()
 
-/obj/effect/mob_spawn/human/ipc_shell/Topic(href, href_list)
+/obj/effect/mob_spawn/human/synth_shell/Topic(href, href_list)
 	..()
 	if(href_list["activate"])
 		var/mob/dead/observer/ghost = usr
 		if(istype(ghost))
 			attack_ghost(ghost, FALSE)
 
-/obj/effect/mob_spawn/human/ipc_shell/allow_spawn(mob/user, silent = FALSE)
+/obj/effect/mob_spawn/human/synth_shell/allow_spawn(mob/user, silent = FALSE)
 	if(!target_shell || QDELETED(target_shell))
 		return FALSE
 	if(target_shell.key || target_shell.client)
 		if(user && !silent)
-			to_chat(user, "<span class='warning'>That IPC shell has already been activated.</span>")
+			to_chat(user, span_warning("Эта оболочка синтетика уже активирована."))
 		return FALSE
 	return ..()
 
-/obj/effect/mob_spawn/human/ipc_shell/can_latejoin()
+/obj/effect/mob_spawn/human/synth_shell/can_latejoin()
 	return !!target_shell && !QDELETED(target_shell) && !target_shell.key && !target_shell.client
 
-/obj/effect/mob_spawn/human/ipc_shell/create(ckey, name, load_character)
+/obj/effect/mob_spawn/human/synth_shell/create(ckey, name, load_character)
 	if(!target_shell || QDELETED(target_shell))
 		qdel(src)
 		return
@@ -1866,10 +1980,10 @@
 	ADD_TRAIT(target_shell, TRAIT_NO_MIDROUND_ANTAG, GHOSTROLE_TRAIT)
 
 	if(target_shell.mind)
-		target_shell.mind.assigned_role = "IPC Shell"
+		target_shell.mind.assigned_role = "Оболочка синтетика"
 
 	var/output_message = ""
-	output_message += "<p class='medium'>You are <b>[target_shell.real_name]</b>.</p>"
+	output_message += "<p class='medium'>Вы - <b>[target_shell.real_name]</b>.</p>"
 	output_message += "<p>[short_desc]</p>"
 	if(flavour_text)
 		output_message += "<p>[flavour_text]</p>"

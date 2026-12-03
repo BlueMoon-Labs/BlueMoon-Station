@@ -32,21 +32,27 @@
 	self_ref = WEAKREF(src)
 	server.avatar_connection_refs.Add(self_ref)
 
+	var/mob/living/carbon/human/human_avatar
 	if(copy_body && ishuman(avatar) && ishuman(old_body))
-		var/mob/living/carbon/human/human_avatar = avatar
+		human_avatar = avatar
 		var/mob/living/carbon/human/human_old_body = old_body
 		if(!isnull(human_old_body.dna))
 			human_old_body.dna.transfer_identity(human_avatar, transfer_SE = TRUE, copy_clothing = TRUE)
+			human_avatar.copy_painted_hair_from(human_old_body)
 		human_avatar.real_name = human_old_body.real_name
 		human_avatar.name = human_old_body.real_name
-		human_avatar.updateappearance(mutcolor_update = TRUE)
-		human_avatar.update_body()
-		human_avatar.update_hair()
+		human_avatar.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 		var/datum/component/simple_bodycam/bodycam = human_avatar.GetComponent(/datum/component/simple_bodycam)
 		if(bodycam?.bodycam)
 			bodycam.bodycam.c_tag = "Avatar [human_avatar.real_name]"
 
 	avatar.PossessByPlayer(old_body.key)
+	if(!QDELETED(human_avatar))
+		// Ограничения на раскраску учитывают игрока, который управляет аватаром.
+		if(appearance_paint_banned(resolve_mob_ban_ckey(human_avatar)))
+			human_avatar.icon_render_key = null
+		human_avatar.update_body()
+		human_avatar.update_hair()
 	start_virtual_ambience(avatar)
 	ADD_TRAIT(avatar, TRAIT_NO_MINDSWAP, REF(src))
 	ADD_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))

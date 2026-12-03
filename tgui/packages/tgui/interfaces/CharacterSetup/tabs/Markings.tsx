@@ -1,6 +1,6 @@
 import { useBackend } from '../../../backend';
 import { Box, Button, Dropdown, Section, Stack } from '../../../components';
-import { ColorChip, SettingsGrid, TabDataMissing } from '../components';
+import { AppearancePaintButton, ColorChip, SettingsGrid, TabDataMissing } from '../components';
 
 export interface MarkingColor {
   index: number;
@@ -96,6 +96,12 @@ const MarkingRowView = (props: { row: MarkingRow; total: number; limb: string })
           />
         </Stack.Item>
         <Stack.Item grow={1} />
+        <Stack.Item>
+          <AppearancePaintButton
+            label={`Попиксельная раскраска: ${row.name}`}
+            onClick={() => act('open_marking_paint', { index: row.index })}
+          />
+        </Stack.Item>
         {!!data.emissivesAllowed && (
           <Stack.Item>
             <Button

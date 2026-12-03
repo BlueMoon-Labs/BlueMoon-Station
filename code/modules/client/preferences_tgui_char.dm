@@ -34,6 +34,7 @@
 
 /datum/character_setup
 	var/datum/preferences/prefs
+	var/datum/hair_paint_editor/setup/hair_paint_editor
 	var/tmp/preview_dirty = TRUE
 	var/tmp/preview_update_pending = FALSE
 	var/list/feature_field_cache
@@ -68,6 +69,7 @@
 
 /datum/character_setup/Destroy(force, ...)
 	stop_sound_preview()
+	QDEL_NULL(hair_paint_editor)
 	SStgui.close_uis(src)
 	QDEL_LIST_ASSOC_VAL(viewer_screens)
 	prefs = null
@@ -77,10 +79,11 @@
 /datum/character_setup/proc/character_state()
 	var/static/list/keys = list(
 		"real_name", "character_slot_name", "nameless", "age", "gender", "custom_species", "custom_names", "be_random_name",
-		"hide_ckey", "custom_blood_color", "blood_color", "prefered_security_department", "preferred_ai_core_display",
+		"hide_ckey", "custom_blood_color", "blood_color", "blood_type", "prefered_security_department", "preferred_ai_core_display",
 		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style",
 		"features", "skin_tone", "use_custom_skin_tone", "eye_type", "split_eye_colors", "left_eye_color", "right_eye_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
+		"hair_paint", "facial_hair_paint",
 		"modified_limbs", "organ_mods", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
 		"custom_speech_verb", "custom_speech_verb_ru", "custom_tongue", "custom_laugh", "language",
 		"bark_id", "bark_speed", "bark_pitch", "bark_variance", "enable_personal_chat_color", "personal_chat_color",
@@ -383,6 +386,7 @@
 	LAZYREMOVE(viewer_screens, user)
 	qdel(viewer_screen)
 	if(!length(viewer_screens))
+		QDEL_NULL(hair_paint_editor)
 		stop_sound_preview()
 
 /datum/character_setup/ui_interact(mob/user, datum/tgui/ui)
@@ -2272,6 +2276,7 @@
 			"glowKey" = emissive_key,
 			"hasGlow" = (emissive_key in GLOB.emissive_parts_list),
 			"glow" = emissive_part_enabled(prefs.features, emissive_key),
+			"canPaint" = (part in appearance_paint_accessory_parts()),
 			"colors" = mutant_part_colors(part),
 		))
 	return parts
@@ -2959,7 +2964,20 @@
 	for(var/lawset_name in config_laws)
 		lawset_options += lawset_name
 
+	var/list/blood_type_options = list(list("label" = "Рандом", "value" = BLOOD_TYPE_RANDOM, "description" = "Случайная группа при создании персонажа."))
+	for(var/blood_type in GLOB.regular_bloods)
+		var/description = "Без дополнительных бонусов."
+		switch(blood_type)
+			if("O-", "O+")
+				description = "Донорская кровь [blood_type] подходит только той же группе и резусу."
+			if("A-", "A+")
+				description = "+[BLOOD_TYPE_A_VIRUS_RESISTANCE] п. п. к сопротивлению заражению вирусами при контакте или через воздух."
+			if("B-", "B+")
+				description = "+[BLOOD_TYPE_B_STAMINA_BONUS] к максимальному запасу выносливости."
+		blood_type_options += list(list("label" = blood_type, "value" = blood_type, "description" = description))
+
 	options_cache = list(
+		"bloodTypes" = blood_type_options,
 		"securityDepts" = GLOB.security_depts_prefs,
 		"aiCoreScreens" = GLOB.ai_core_display_screens,
 		"pdaStyles" = GLOB.pda_styles,
@@ -3005,6 +3023,9 @@
 	data["activeCharacterPreset"] = prefs.active_character_preset
 	data["selectedCharacterPreset"] = selected_character_preset
 	data["emissivesAllowed"] = !!prefs.features["allow_emissives"]
+	var/paint_blocked_reason = hair_paint_blocked_reason(user?.client)
+	data["hairPaintAllowed"] = isnull(paint_blocked_reason)
+	data["hairPaintBlockedReason"] = paint_blocked_reason
 	data["hasUnsavedChanges"] = character_state() != saved_character_state
 	data["saveNotice"] = save_notice
 	data["playingSoundPreview"] = world.time < sound_preview_until ? sound_preview_kind : null
@@ -3081,6 +3102,8 @@
 	data["hideCkey"] = prefs.hide_ckey
 	data["customBloodColor"] = prefs.custom_blood_color
 	data["bloodColor"] = prefs.blood_color
+	data["bloodType"] = prefs.blood_type
+	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
 	data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
 
 	data["secDept"] = prefs.prefered_security_department
@@ -3966,6 +3989,13 @@
 			usr.mind?.hide_ckey = prefs.hide_ckey
 			return TRUE
 
+		if("set_blood_type")
+			var/new_blood_type = params["value"]
+			if(!prefs.pref_species.can_choose_blood_type() || (new_blood_type != BLOOD_TYPE_RANDOM && !(new_blood_type in GLOB.regular_bloods)))
+				return FALSE
+			prefs.blood_type = new_blood_type
+			return TRUE
+
 		if("toggle_custom_blood_color")
 			prefs.custom_blood_color = !prefs.custom_blood_color
 			return TRUE
@@ -4132,6 +4162,14 @@
 
 		if("open_tattoo_manager")
 			open_tattoo_manager()
+			return TRUE
+
+		if("open_accessory_paint")
+			open_accessory_paint_editor(usr, params["part"])
+			return TRUE
+
+		if("open_marking_paint")
+			open_marking_paint_editor(usr, num_param(params["index"]))
 			return TRUE
 
 		if("marking_add")
@@ -4485,6 +4523,13 @@
 			if(!(hair_tab in list("hair", "facial", "grad")))
 				return
 			prefs.open_hair_style_picker(usr, hair_tab)
+			return TRUE
+
+		if("open_hair_paint")
+			var/target = params["target"]
+			if(target != "hair" && target != "facial_hair")
+				return
+			open_hair_paint_editor(usr, target == "facial_hair")
 			return TRUE
 
 		if("set_limb")
