@@ -901,7 +901,21 @@ SUBSYSTEM_DEF(vote)
 	. = roundtype_rotation_applies(player_count, current_hour)
 	if(!SSticker.HasRoundStarted())
 		GLOB.round_counts_for_rotation = .
+		GLOB.round_rotation_hour_ok = !is_roundtype_vote_hour_in_window(
+			current_hour,
+			CONFIG_GET(number/roundtype_rotation_night_start_hour),
+			CONFIG_GET(number/roundtype_rotation_night_end_hour)
+		)
 	log_vote("Ротация режимов [. ? "применяется" : "не применяется"]: онлайн [player_count], час [current_hour], серия [check_combo() || "нет"].")
+
+/// Идёт ли раунд в историю ротации: час проверен при выборе режима, а онлайн берётся конечный, на конец раунда.
+/// player_count передаётся явно ради тестов; без него считается текущий онлайн.
+/datum/controller/subsystem/vote/proc/round_counts_for_rotation_at_round_end(player_count)
+	if(!GLOB.round_rotation_hour_ok)
+		return FALSE
+	if(isnull(player_count))
+		player_count = get_total_player_count()
+	return player_count >= CONFIG_GET(number/roundtype_rotation_min_players)
 
 /datum/controller/subsystem/vote/proc/roundtype_ballot_choices(combo, rotation_applies)
 	var/secondary_roundtype = use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_EXTENDED : get_roundtype_vote_secondary_choice()
@@ -1150,6 +1164,7 @@ SUBSYSTEM_DEF(vote)
 		data["rotation_night_start"] = server_hour_to_msk(CONFIG_GET(number/roundtype_rotation_night_start_hour))
 		data["rotation_night_end"] = server_hour_to_msk(CONFIG_GET(number/roundtype_rotation_night_end_hour))
 		data["rotation_applies"] = GLOB.round_counts_for_rotation
+		data["rotation_hour_ok"] = GLOB.round_rotation_hour_ok
 		// Пояснения о вариантах динамика
 		var/list/roundtype_descs = list()
 		roundtype_descs += list(list("name" = ROUNDTYPE_DYNAMIC, "desc" = "Одна из вариаций динамика выбирается автоматически."))
