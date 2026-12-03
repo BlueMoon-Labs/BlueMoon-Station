@@ -1030,7 +1030,7 @@
 	var/list/viewscale = getviewsize(client ? client.view : world.view)
 	return get_dist(src, A) <= max(viewscale[1]*0.5,viewscale[2]*0.5)
 
-/mob/living/silicon/ai/proc/relay_speech(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode)
+/mob/living/silicon/ai/proc/relay_speech(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode, atom/movable/source)
 	if(decentralized)
 		var/datum/ai_project/translation/translator = locate() in dashboard?.running_projects
 		translator?.learn_from_phrase(message_language, raw_message)
@@ -1048,7 +1048,7 @@
 	var/rendered = "<i><span class='game say'>[start]<span class='name'>[hrefpart][namepart] ([jobpart])</a> </span><span class='message'>[treated_message]</span></span></i>"
 
 	if (client?.prefs.chat_on_map && (client.prefs.see_chat_non_mob || ismob(speaker)))
-		create_chat_message(speaker, message_language, raw_message, spans, message_mode)
+		create_chat_message(speaker, message_language, raw_message, spans, message_mode, source)
 	show_message(rendered, MSG_AUDIBLE)
 
 // MARK: Relay_emote
