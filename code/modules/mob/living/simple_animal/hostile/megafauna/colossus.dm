@@ -198,7 +198,9 @@ Difficulty: Very Hard
 /mob/living/simple_animal/hostile/megafauna/colossus/proc/random_shots()
 	var/turf/U = get_turf(src)
 	playsound(U, 'sound/magic/clockwork/invoke_general.ogg', 300, 1, 5)
-	for(var/T in RANGE_TURFS(12, U) - U)
+	for(var/turf/T in RANGE_TURFS(12, U) - U)
+		if(!turf_allowed_by_virtual_domain(T))
+			continue
 		if(prob(5))
 			shoot_projectile(T)
 

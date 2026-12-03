@@ -135,10 +135,9 @@
 /turf/closed/wall,
 /area/virtual_domain)
 "ei" = (
-/obj/machinery/conveyor/auto{
+/obj/machinery/conveyor/auto/inverted{
 	dir = 6;
-	icon_state = "conveyor_map_inverted";
-	inverted = 1
+	icon_state = "conveyor_map_inverted"
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
@@ -889,7 +888,7 @@
 /turf/open/floor/plating/asteroid/airless,
 /area/virtual_domain)
 "Bd" = (
-/obj/structure/closet/secure_closet/tac{
+/obj/structure/closet/secure_closet/tac/bitrunning{
 	req_access = null
 	},
 /obj/item/ammo_casing/shotgun/buckshot,
@@ -1097,9 +1096,8 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain)
 "Gy" = (
-/obj/machinery/conveyor/auto{
+/obj/machinery/conveyor/auto/inverted{
 	dir = 9;
-	inverted = 1;
 	icon_state = "conveyor_map_inverted"
 	},
 /obj/effect/turf_decal/stripes/line,
@@ -1671,9 +1669,8 @@
 /turf/open/floor/plasteel,
 /area/virtual_domain)
 "WV" = (
-/obj/machinery/conveyor/auto{
+/obj/machinery/conveyor/auto/inverted{
 	dir = 10;
-	inverted = 1;
 	icon_state = "conveyor_map_inverted"
 	},
 /obj/effect/turf_decal/stripes/line{

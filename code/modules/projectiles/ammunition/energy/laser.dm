@@ -7,12 +7,12 @@
 
 /obj/item/ammo_casing/energy/lasergun
 	projectile_type = /obj/item/projectile/beam/laser
-	e_cost = 66
+	e_cost = 50
 	select_name = "kill"
 
 /obj/item/ammo_casing/energy/lasergun/old
 	projectile_type = /obj/item/projectile/beam/laser
-	e_cost = 160
+	e_cost = 100
 	select_name = "kill"
 
 /obj/item/ammo_casing/energy/laser/hos

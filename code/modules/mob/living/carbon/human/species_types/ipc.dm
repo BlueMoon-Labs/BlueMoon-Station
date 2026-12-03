@@ -496,7 +496,8 @@
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
-	for(var/datum/action/innate/synth_system/action in H.actions.Copy())
+	// Манекен превью может уже терять actions во время qdel - не дёргаем null.Copy().
+	for(var/datum/action/innate/synth_system/action in H.actions?.Copy())
 		action.Remove(H)
 		qdel(action)
 // BLUEMOON ADD END
@@ -509,7 +510,7 @@
 	blacklisted = 0
 	sexes = 0
 	inherent_traits = list(TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_RESISTLOWPRESSURE, TRAIT_NOBREATH, TRAIT_AUXILIARY_LUNGS, TRAIT_VIRUSIMMUNE, TRAIT_RESISTCOLD, TRAIT_NOTHIRST) // BLUEMOON ADD - добавлены TRAIT_VIRUSIMMUNE, TRAIT_RESISTCOLD, TRAIT_NOTHIRST
-	species_traits = list(MUTCOLORS,NOEYES,NOTRANSSTING,HAS_FLESH,HAS_BONE,HAIR,ROBOTIC_LIMBS)
+	species_traits = list(MUTCOLORS,NOEYES,NOTRANSSTING,HAS_FLESH,HAS_BONE,HAIR,FACEHAIR,ROBOTIC_LIMBS)
 	hair_alpha = 255
 	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
 	mutant_bodyparts = list("ipc_screen" = "Blank", "deco_wings" = "None", "ipc_antenna" = "None", "mam_tail" = "None", "mam_ears" = "None", "horns" = "None")
