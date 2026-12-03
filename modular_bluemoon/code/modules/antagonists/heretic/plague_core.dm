@@ -207,7 +207,7 @@
 	var/mob/living/carbon/human/weakest
 	var/weakest_stage = INFINITY
 	for(var/mob/living/carbon/human/host as anything in hosts)
-		if(QDELETED(host) || host.stat == DEAD || (host.mind && host.mind == heretic?.hunt_target) || host.has_status_effect(/datum/status_effect/heretic_plague_fever))
+		if(QDELETED(host) || host.stat == DEAD || (host.mind && host.mind == heretic?.hunt_target) || host.has_status_effect(/datum/status_effect/heretic_plague_fever) || host.has_status_effect(/datum/status_effect/heretic_plague_fever_lure))
 			continue
 		var/datum/disease/heretic_plague/sick = strain_of(host)
 		if(sick && sick.stage < weakest_stage)

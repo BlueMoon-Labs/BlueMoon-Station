@@ -126,7 +126,7 @@
 	user.death()
 	TEST_ASSERT_EQUAL(orphan_fever.break_reason(), "лекарь мора мёртв", "Смерть еретика - своя причина срыва.")
 
-/// Септический штамм: бред на носителе стадии 1 и дольше; бред по цели охоты продвигает дело.
+/// Септический штамм: бред дольше; бред по цели охоты продвигает дело.
 /datum/unit_test/heretic_plague_fever_septic/Run()
 	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_fever, /datum/eldritch_knowledge/plague_mark))
 	var/mob/living/carbon/human/user = heretic.owner.current
@@ -136,10 +136,10 @@
 	TEST_ASSERT_NULL(mark_k.choose_strain(user, HERETIC_PLAGUE_SCHOOL_SEPTIC), "Септический штамм выбран.")
 	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(3, 2), "Assistant")
 	heretic.set_hunt_target(victim.mind)
-	plague.infect_host(victim, 1)
+	plague.infect_host(victim, HERETIC_PLAGUE_FEVER_MIN_STAGE)
 	plague.combat_resource = HERETIC_PLAGUE_CAPACITY
 	var/obj/effect/proc_holder/spell/pointed/heretic_plague/fever/fever_spell = locate() in user.mind.spell_list
-	TEST_ASSERT(fever_spell?.can_target(victim, user, TRUE), "Септический бред берёт носителя стадии 1: [fever_k.fever_block_reason(user, victim)]")
+	TEST_ASSERT(fever_spell?.can_target(victim, user, TRUE), "Септический бред берёт носителя стадии [HERETIC_PLAGUE_FEVER_MIN_STAGE]: [fever_k.fever_block_reason(user, victim)]")
 	fever_spell.perform(list(victim), user = user)
 	TEST_ASSERT_EQUAL(plague.combat_resource, HERETIC_PLAGUE_CAPACITY - HERETIC_PLAGUE_FEVER_COST, "Кнопка бреда тратит Миазмы.")
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(victim, TYPE_PROC_REF(/mob/living, has_status_effect), /datum/status_effect/heretic_plague_fever), 2 SECONDS, "септический бред"), "Цель падает в бреду.")

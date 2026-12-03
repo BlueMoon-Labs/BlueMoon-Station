@@ -35,6 +35,7 @@
 
 /datum/eldritch_knowledge/spell/plague_fever
 	var/list/datum/status_effect/heretic_plague_fever/fevers = list()
+	var/list/datum/status_effect/heretic_plague_fever_lure/lures = list()
 
 /datum/eldritch_knowledge/spell/plague_fever/proc/fever_block_reason(mob/living/user, mob/living/target, check_cost = TRUE)
 	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
@@ -56,6 +57,8 @@
 		return "В крови [target] спейсацилин или лекарство: жар не поднимется."
 	if(target.has_status_effect(/datum/status_effect/heretic_plague_fever))
 		return "[target] уже в бреду."
+	if(target.has_status_effect(/datum/status_effect/heretic_plague_fever_lure))
+		return "[target] уже бредёт в жару."
 	if(check_cost && plague.combat_resource < HERETIC_PLAGUE_FEVER_COST)
 		return "Нужно [HERETIC_PLAGUE_FEVER_COST] Миазмы, сейчас [plague.combat_resource]."
 	return null
@@ -81,11 +84,18 @@
 		return FALSE
 	var/datum/eldritch_knowledge/base_plague/plague = heretic_plague_knowledge(user, /datum/eldritch_knowledge/base_plague)
 	var/reason = QDELETED(target) ? "Цели больше нет." : fever_block_reason(user, target, FALSE)
-	var/datum/status_effect/heretic_plague_fever/fever = reason ? null : target.apply_status_effect(/datum/status_effect/heretic_plague_fever, plague, src)
+	var/datum/disease/heretic_plague/sick = reason ? null : plague.strain_of(target)
+	var/lure = sick && sick.stage < HERETIC_PLAGUE_FEVER_MIN_STAGE
+	var/datum/status_effect/fever = reason ? null : target.apply_status_effect(lure ? /datum/status_effect/heretic_plague_fever_lure : /datum/status_effect/heretic_plague_fever, plague, src)
 	if(!fever)
 		heretic_plague_refund(plague, HERETIC_PLAGUE_FEVER_COST)
 		heretic_refund_capture(user, /obj/effect/proc_holder/spell/pointed/heretic_plague/fever, "Бред сорвался. [reason || "Жар не взял цель."] Миазмы возвращены.")
 		return FALSE
+	if(lure)
+		to_chat(user, span_notice("Мор у [target] ещё в инкубации: жар ведёт носителя к вам, но с ног не валит. Сердце возьмёт его со стадии [HERETIC_PLAGUE_FEVER_MIN_STAGE] - Вскрытие метки поднимет стадию сразу."))
+		log_combat(user, target, "ведёт жаром Лихорадочного бреда Мора", addition = "стадия [sick.stage], без падения")
+		log_game("[key_name(user)] ведёт жаром Лихорадочного бреда Мора [key_name(target)] (стадия [sick.stage]) в [AREACOORD(target)].")
+		return TRUE
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	heretic?.advance_combat_deed(target, PATH_PLAGUE)
 	log_combat(user, target, "валит Лихорадочным бредом Мора")
@@ -106,9 +116,10 @@
 	return fever?.fever_ref?.resolve() == src
 
 /datum/eldritch_knowledge/spell/plague_fever/proc/end_fevers()
-	for(var/datum/status_effect/heretic_plague_fever/fever as anything in fevers.Copy())
+	for(var/datum/status_effect/fever as anything in fevers + lures)
 		qdel(fever)
 	fevers.Cut()
+	lures.Cut()
 
 /datum/eldritch_knowledge/spell/plague_fever/on_lose(mob/user)
 	end_fevers()
@@ -202,18 +213,21 @@
 /// Почему бред должен сорваться прямо сейчас, или null.
 /datum/status_effect/heretic_plague_fever/proc/break_reason()
 	var/datum/eldritch_knowledge/base_plague/plague = plague_ref?.resolve()
-	var/datum/disease/heretic_plague/sick = plague?.strain_of(owner)
+	return heretic_plague_fever_break_reason(owner, holder, plague?.strain_of(owner))
+
+/// Общее для Бреда и жара в инкубации: почему жар у victim спадает прямо сейчас, или null.
+/proc/heretic_plague_fever_break_reason(mob/living/victim, mob/living/holder, datum/disease/heretic_plague/sick)
 	if(!sick)
 		return "мор отступил"
-	if(heretic_plague_cure_in_blood(owner, sick))
+	if(heretic_plague_cure_in_blood(victim, sick))
 		return "лекарство в крови сбило жар"
-	if(holder.stat == DEAD)
+	if(QDELETED(holder) || holder.stat == DEAD)
 		return "лекарь мора мёртв"
 	var/turf/holder_turf = get_turf(holder)
-	var/turf/owner_turf = get_turf(owner)
-	if(!holder_turf || !owner_turf || holder_turf.z != owner_turf.z || get_dist(holder_turf, owner_turf) > HERETIC_PLAGUE_FEVER_BREAK_RANGE)
+	var/turf/victim_turf = get_turf(victim)
+	if(!holder_turf || !victim_turf || holder_turf.z != victim_turf.z || get_dist(holder_turf, victim_turf) > HERETIC_PLAGUE_FEVER_BREAK_RANGE)
 		return "лекарь мора слишком далеко"
-	if(!heretic_can_affect(holder, owner, chargecost = 0, notify = FALSE))
+	if(!heretic_can_affect(holder, victim, chargecost = 0, notify = FALSE))
 		return "защита от магии сбила жар"
 	return null
 
@@ -307,6 +321,170 @@
 		said += pick(mutters)
 	return jointext(said, " ")
 
+/// Септический Бред на носителе в инкубации: не валит, а ведёт его к лекарю мора несколько шагов.
+/datum/status_effect/heretic_plague_fever_lure
+	id = "heretic_plague_fever_lure"
+	duration = HERETIC_PLAGUE_FEVER_LURE_TIME
+	tick_interval = HERETIC_PLAGUE_FEVER_LURE_STEP
+	status_type = STATUS_EFFECT_UNIQUE
+	on_remove_on_mob_delete = TRUE
+	alert_type = /atom/movable/screen/alert/status_effect/heretic_plague_fever_lure
+	examine_text = span_warning("SUBJECTPRONOUN бредёт в жару, будто на чей-то зов, и бормочет бессвязное. Встряска, укол спейсацилина или нулевой жезл приведут в чувство.")
+	var/datum/weakref/plague_ref
+	var/datum/weakref/fever_ref
+	var/mob/living/holder
+	var/applied = FALSE
+	var/released = FALSE
+	var/steps_left = HERETIC_PLAGUE_FEVER_LURE_STEPS
+	var/next_cough = 0
+	var/mutable_appearance/swirl
+
+/datum/status_effect/heretic_plague_fever_lure/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_plague/plague, datum/eldritch_knowledge/spell/plague_fever/fever)
+	plague_ref = WEAKREF(plague)
+	fever_ref = WEAKREF(fever)
+	holder = plague?.plague_body
+	. = ..()
+	if(linked_alert)
+		linked_alert.desc = "Жар туманит голову: ноги [HERETIC_PLAGUE_FEVER_LURE_TIME / (1 SECONDS)] секунды сами несут вас куда-то, а слова путаются. Раньше жар собьют спейсацилин или лекарство от мора в крови, нулевой жезл или встряска пустой рукой на «Помощи»."
+
+/datum/status_effect/heretic_plague_fever_lure/on_apply()
+	. = ..()
+	var/datum/eldritch_knowledge/base_plague/plague = plague_ref?.resolve()
+	var/datum/eldritch_knowledge/spell/plague_fever/fever = fever_ref?.resolve()
+	if(!. || !plague || !fever || QDELETED(holder) || owner.stat == DEAD || !plague.strain_of(owner))
+		return FALSE
+	applied = TRUE
+	next_cough = world.time + HERETIC_PLAGUE_FEVER_COUGH_PERIOD
+	fever.lures += src
+	ADD_TRAIT(owner, TRAIT_MOBILITY_NOMOVE, id)
+	RegisterSignal(owner, COMSIG_LIVING_HERETIC_CAPTURE_SHAKEN, PROC_REF(on_shaken))
+	RegisterSignal(owner, COMSIG_CARBON_PRE_MISC_HELP, PROC_REF(on_help))
+	RegisterSignal(owner, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
+	RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_overlays))
+	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	RegisterSignal(owner, COMSIG_MOB_SAY, PROC_REF(on_say))
+	RegisterSignal(holder, COMSIG_PARENT_QDELETING, PROC_REF(on_holder_deleted))
+	swirl = mutable_appearance(HERETIC_PLAGUE_FX_ICON, "fever_swirl", ABOVE_MOB_LAYER)
+	swirl.appearance_flags = RESET_COLOR | KEEP_APART
+	owner.update_icon()
+	owner.visible_message(span_danger("[owner] вздрагивает в жару и бредёт куда-то, бормоча бессвязное!"), span_userdanger("Жар туманит голову, и ноги сами несут вас куда-то! Встряска, спейсацилин или лекарство от мора в крови собьют его."))
+	step_toward_holder()
+	return TRUE
+
+/datum/status_effect/heretic_plague_fever_lure/tick()
+	var/datum/eldritch_knowledge/base_plague/plague = plague_ref?.resolve()
+	var/datum/disease/heretic_plague/sick = plague?.strain_of(owner)
+	var/reason = heretic_plague_fever_break_reason(owner, holder, sick)
+	if(reason)
+		release(reason)
+		return
+	if(world.time >= next_cough)
+		next_cough = world.time + HERETIC_PLAGUE_FEVER_COUGH_PERIOD
+		sick.fit(HERETIC_PLAGUE_FIT_COUGH)
+	step_toward_holder()
+
+/// Ведомый идёт сам, только пока ничто его не держит и он на ногах.
+/datum/status_effect/heretic_plague_fever_lure/proc/can_walk()
+	if(owner.stat != CONSCIOUS || !isturf(owner.loc) || owner.buckled || owner.pulledby || owner.lying || owner.resting || LAZYLEN(owner.targeted_by))
+		return FALSE
+	if(owner.incapacitated() || owner.IsImmobilized() || owner.IsKnockdown() || owner.IsSleeping() || HAS_TRAIT(owner, TRAIT_HERETIC_CAPTURE_HOLD))
+		return FALSE
+	var/mob/living/carbon/carbon_owner = owner
+	return !istype(carbon_owner) || !carbon_owner.legcuffed
+
+/datum/status_effect/heretic_plague_fever_lure/proc/step_toward_holder()
+	if(steps_left <= 0 || QDELETED(holder) || !can_walk())
+		return FALSE
+	var/turf/here = get_turf(owner)
+	var/turf/goal = get_turf(holder)
+	if(!here || !goal || here.z != goal.z || get_dist(here, goal) <= 1)
+		return FALSE
+	var/direction = get_dir(here, goal)
+	for(var/step_direction in list(direction, turn(direction, 45), turn(direction, -45)))
+		var/turf/next = get_step(here, step_direction)
+		if(!heretic_plague_lure_step_safe(here, next, step_direction) || get_dist(next, goal) >= get_dist(here, goal))
+			continue
+		if(owner.Move(next, step_direction) && owner.loc == next)
+			steps_left--
+			return TRUE
+	return FALSE
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_help(datum/source, mob/living/helper)
+	SIGNAL_HANDLER
+	if(isliving(helper) && helper != owner && !IS_HERETIC(helper) && !IS_HERETIC_MONSTER(helper))
+		release("[helper] встряхивает [owner]")
+	return NONE
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_shaken(datum/source)
+	SIGNAL_HANDLER
+	release("встряска привела в чувство")
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_attackby(datum/source, obj/item/item, mob/living/user, params)
+	SIGNAL_HANDLER
+	if(!istype(item, /obj/item/nullrod) || !isliving(user) || IS_HERETIC(user) || IS_HERETIC_MONSTER(user))
+		return NONE
+	release("нулевой жезл [user] разогнал мух")
+	return COMPONENT_NO_AFTERATTACK
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_say(datum/source, list/speech_args)
+	SIGNAL_HANDLER
+	speech_args[SPEECH_MESSAGE] = heretic_plague_fever_babble(speech_args[SPEECH_MESSAGE])
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_overlays(atom/source, list/overlays)
+	SIGNAL_HANDLER
+	if(swirl)
+		overlays += swirl
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_death(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/status_effect/heretic_plague_fever_lure/proc/on_holder_deleted(datum/source)
+	SIGNAL_HANDLER
+	release()
+
+/// reason - со строчной буквы, без точки.
+/datum/status_effect/heretic_plague_fever_lure/proc/release(reason)
+	if(QDELETED(src))
+		return
+	released = TRUE
+	if(reason)
+		owner.visible_message(span_notice("Жар у [owner] спадает: [reason]."), span_notice("Жар отпускает, ноги снова слушаются."))
+		if(!QDELETED(holder))
+			to_chat(holder, span_warning("Жар у [owner] сорван: [reason]."))
+	heretic_plague_sound(owner, "fever_end", 30, TRUE)
+	qdel(src)
+
+/datum/status_effect/heretic_plague_fever_lure/on_remove()
+	if(applied)
+		applied = FALSE
+		UnregisterSignal(owner, list(COMSIG_LIVING_HERETIC_CAPTURE_SHAKEN, COMSIG_CARBON_PRE_MISC_HELP, COMSIG_PARENT_ATTACKBY, COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_LIVING_DEATH, COMSIG_MOB_SAY))
+		if(holder)
+			UnregisterSignal(holder, COMSIG_PARENT_QDELETING)
+		REMOVE_TRAIT(owner, TRAIT_MOBILITY_NOMOVE, id)
+		swirl = null
+		owner.update_icon()
+		var/datum/eldritch_knowledge/spell/plague_fever/fever = fever_ref?.resolve()
+		fever?.lures -= src
+		if(!released && owner.stat != DEAD)
+			to_chat(owner, span_notice("Жар отпускает, ноги снова слушаются."))
+	holder = null
+	plague_ref = null
+	fever_ref = null
+	return ..()
+
+/atom/movable/screen/alert/status_effect/heretic_plague_fever_lure
+	name = "Жар зовёт"
+	desc = "Жар туманит голову: ноги сами несут вас куда-то, а слова путаются."
+	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
+	icon_state = "plague_fever"
+
+/// Шаг ведомого жаром: только на открытую клетку с полом, без космоса, пропасти, лавы, закрытых дверей и окон.
+/proc/heretic_plague_lure_step_safe(turf/here, turf/next, direction)
+	if(!here || !isopenturf(next) || isgroundlessturf(next) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_plague_tile_crowded(next))
+		return FALSE
+	return heretic_step_open(here, next) && heretic_diagonal_step_safe(here, direction)
+
 /datum/eldritch_knowledge/plague_mark
 	var/obj/effect/proc_holder/spell/self/heretic_plague/strain/strain_power
 
@@ -358,7 +536,7 @@
 	var/static/list/options = list(
 		HERETIC_PLAGUE_SCHOOL_PNEUMONIC = "Лёгочный: кашель дальше, Выдох шире и чаще",
 		HERETIC_PLAGUE_SCHOOL_BUBONIC = "Бубонный: Ланцет и Вскрытие сильнее, бубоны лопаются чаще",
-		HERETIC_PLAGUE_SCHOOL_SEPTIC = "Септический: стадии быстрее, Бред длиннее и на любом носителе",
+		HERETIC_PLAGUE_SCHOOL_SEPTIC = "Септический: стадии быстрее, Бред длиннее, стадию 1 ведёт к вам",
 	)
 	var/list/choices = list()
 	var/list/ids = list()
@@ -385,7 +563,7 @@
 	var/static/list/chosen_texts = list(
 		HERETIC_PLAGUE_SCHOOL_PNEUMONIC = "Мор уходит в лёгкие: носители кашляют дальше, Выдох шире и чаще, а их приступы кормят вас чаще.",
 		HERETIC_PLAGUE_SCHOOL_BUBONIC = "Мор уходит в лимфу: бубоны лопаются вдвое чаще, Ланцет и Вскрытие бьют сильнее, касание заразнее.",
-		HERETIC_PLAGUE_SCHOOL_SEPTIC = "Мор уходит в кровь: стадии растут быстрее, Бред длиннее и берёт любого носителя, анализатор слеп до стадии [HERETIC_PLAGUE_SEPTIC_VISIBLE_STAGE].",
+		HERETIC_PLAGUE_SCHOOL_SEPTIC = "Мор уходит в кровь: стадии растут быстрее, Бред длиннее, а носителя стадии 1 не валит, но [HERETIC_PLAGUE_FEVER_LURE_TIME / (1 SECONDS)] секунды ведёт к вам; анализатор слеп до стадии [HERETIC_PLAGUE_SEPTIC_VISIBLE_STAGE].",
 	)
 	to_chat(user, span_eldritch(chosen_texts[school]))
 	log_game("[key_name(user)] выбирает штамм Мора «[heretic_plague_school_name(school)]» в [AREACOORD(user)].")
@@ -545,6 +723,31 @@
 			best = vent
 	return best
 
+/// Решётки, из которых рой вылетит прямо сейчас; пусто, если рядом нет решётки входа.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/exit_candidates(mob/living/user)
+	. = list()
+	var/turf/here = get_turf(user)
+	var/atom/entry = entry_vent(user)
+	if(!entry || !heretic_pocket_exit_allowed(here))
+		return
+	for(var/obj/machinery/atmospherics/components/unary/vent in range(HERETIC_PLAGUE_PIPES_RANGE, here))
+		if(vent == entry || !heretic_plague_is_vent(vent) || !heretic_plague_vent_open(vent) || !heretic_plague_exit_reach(user, vent))
+			continue
+		var/turf/spot = get_turf(vent)
+		if(heretic_pocket_exit_allowed(spot) && heretic_pocket_landable(spot))
+			. += vent
+
+/// Подсказка к промаху: где ближайшая к клику годная решётка, считая от еретика.
+/datum/eldritch_knowledge/spell/plague_pipes/proc/exit_hint(mob/living/user, atom/target)
+	var/turf/aim = get_turf(target) || get_turf(user)
+	var/atom/best
+	for(var/atom/vent as anything in exit_candidates(user))
+		if(!best || get_dist(vent, aim) < get_dist(best, aim))
+			best = vent
+	if(!best)
+		return "В [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках подходящих решёток нет."
+	return "Ближайшая подходящая - [GLOB.heretic_mansus_directions["[get_dir(user, best)]"]], в [get_dist(user, best)] клетках."
+
 /proc/heretic_plague_exit_reach(mob/living/user, atom/vent, any_near = FALSE)
 	var/distance = get_dist(user, vent)
 	return distance <= HERETIC_PLAGUE_PIPES_RANGE && (any_near || distance >= HERETIC_PLAGUE_PIPES_MIN_RANGE)
@@ -568,9 +771,10 @@
 	var/atom/exit = exit_vent(user, target, entry)
 	if(!exit)
 		var/atom/near = exit_vent(user, target, entry, TRUE, TRUE)
+		var/hint = exit_hint(user, target)
 		if(near && get_dist(user, near) < HERETIC_PLAGUE_PIPES_MIN_RANGE)
-			return "Та решётка ближе [HERETIC_PLAGUE_PIPES_MIN_RANGE] клеток: до неё проще дойти, рой вылетает из решётки подальше."
-		return near ? "Та решётка заварена: мухам из неё не вылететь." : "Укажите другую решётку того же этажа в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас или клетку рядом с ней."
+			return "Та решётка ближе [HERETIC_PLAGUE_PIPES_MIN_RANGE] клеток: до неё проще дойти, рой вылетает из решётки подальше. [hint]"
+		return near ? "Та решётка заварена: мухам из неё не вылететь. [hint]" : "Укажите другую решётку того же этажа в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас или клетку рядом с ней. [hint]"
 	if(!heretic_pocket_exit_allowed(get_turf(exit)))
 		return "Из той решётки рой не вылетит: там запрещены телепорты."
 	if(!heretic_pocket_landable(get_turf(exit)))
@@ -759,6 +963,61 @@
 	QDEL_NULL(swarm)
 	last_exit = null
 	return ..()
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes
+	var/list/image/hint_images = list()
+	var/datum/weakref/hinted_user
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/Destroy()
+	clear_hints()
+	return ..()
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/on_activation(mob/user)
+	show_hints(user)
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/on_deactivation(mob/user)
+	clear_hints()
+
+/// Пока кнопка взведена, годные решётки выхода обведены; видит только сам еретик.
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/show_hints(mob/living/user)
+	clear_hints()
+	var/datum/eldritch_knowledge/spell/plague_pipes/pipes = heretic_plague_knowledge(user, /datum/eldritch_knowledge/spell/plague_pipes)
+	if(!isliving(user) || !pipes)
+		return
+	hinted_user = WEAKREF(user)
+	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_hinted_moved), override = TRUE)
+	RegisterSignal(user, list(COMSIG_MOB_LOGOUT, COMSIG_PARENT_QDELETING), PROC_REF(on_hinted_gone), override = TRUE)
+	var/edge_icon = 'modular_bluemoon/icons/obj/heretic_oldpath_effects.dmi'
+	var/list/tint = color_matrix_multiply(color_matrix_saturation(0), color_hex2color_matrix(HERETIC_PLAGUE_PIPES_HINT_COLOR))
+	for(var/atom/vent as anything in pipes.exit_candidates(user))
+		var/turf/spot = get_turf(vent)
+		var/image/hint = image(edge_icon, spot, null, ABOVE_MOB_LAYER)
+		hint.color = tint
+		hint.alpha = HERETIC_PLAGUE_PIPES_HINT_ALPHA
+		for(var/edge in list("space_protection_north", "space_protection_south", "space_protection_east", "space_protection_west"))
+			hint.overlays += edge
+			hint.overlays += emissive_appearance(edge_icon, edge, offset_spokesman = spot)
+		hint_images += hint
+	user.client?.images += hint_images
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/clear_hints()
+	var/mob/living/user = hinted_user?.resolve()
+	hinted_user = null
+	if(user)
+		UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_LOGOUT, COMSIG_PARENT_QDELETING))
+		user.client?.images -= hint_images
+	hint_images.Cut()
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/on_hinted_moved(mob/living/source)
+	SIGNAL_HANDLER
+	if(active && ranged_ability_user == source)
+		show_hints(source)
+	else
+		clear_hints()
+
+/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/on_hinted_gone(mob/living/source)
+	SIGNAL_HANDLER
+	clear_hints()
 
 /obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/can_target(atom/target, mob/user, silent)
 	var/datum/eldritch_knowledge/spell/plague_pipes/pipes = heretic_plague_knowledge(user, /datum/eldritch_knowledge/spell/plague_pipes)

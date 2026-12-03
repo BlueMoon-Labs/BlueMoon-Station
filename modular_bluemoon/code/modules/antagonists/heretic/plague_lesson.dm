@@ -49,11 +49,11 @@
 		if(PLAGUE_LESSON_FIT)
 			return "Миазмы на нуле. Стойте рядом с носителем, не дальше [HERETIC_PLAGUE_FIT_RANGE] клеток: его кашель, рвота и лопнувший бубон дают вам Миазму, не чаще раза в [HERETIC_PLAGUE_FIT_GAIN_GAP / (1 SECONDS)] секунд. На полигоне мишень раскашляется сама через несколько секунд."
 		if(PLAGUE_LESSON_FEVER)
-			return "Нажмите «Лихорадочный бред» и укажите носителя: за [HERETIC_PLAGUE_FEVER_COST] Миазмы носитель со стадии [HERETIC_PLAGUE_FEVER_MIN_STAGE] в [HERETIC_PLAGUE_FEVER_RANGE] клетках падает на [HERETIC_PLAGUE_FEVER_TIME / (1 SECONDS)] секунд: бормочет бред, кашляет, а сердце может увести его в изнанку."
+			return "Нажмите «Лихорадочный бред» и укажите носителя: за [HERETIC_PLAGUE_FEVER_COST] Миазмы носитель со стадии [HERETIC_PLAGUE_FEVER_MIN_STAGE] в [HERETIC_PLAGUE_FEVER_RANGE] клетках падает на [HERETIC_PLAGUE_FEVER_TIME / (1 SECONDS)] секунд: бормочет бред, кашляет, а сердце может увести его в изнанку. Септический штамм носителя стадии 1 не валит: [HERETIC_PLAGUE_FEVER_LURE_TIME / (1 SECONDS)] секунды ведёт его к вам, и сердце такого не берёт."
 		if(PLAGUE_LESSON_MEDIC)
 			return "Рядом встал учебный медик со шприцем. Посмотрите, как экипаж срывает бред: укол спейсацилина или лекарства от мора, нулевой жезл или встряска за [HERETIC_CAPTURE_SHAKE_TIME / (1 SECONDS)] секунды."
 		if(PLAGUE_LESSON_PIPES)
-			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» и укажите вторую: рой мух уходит в трубы и вылетает из решётки в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку. Без решётки рядом рой за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы рвётся лишь на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки по прямой."
+			return "Рядом с вами решётка вентиляции, поодаль - вторая. Встаньте у первой, нажмите «Сквозь трубы» - годные решётки выхода обведутся рамкой - и укажите вторую: рой мух уходит в трубы и вылетает из решётки в [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках от вас. Раз в [HERETIC_PLAGUE_PIPES_FREE_COOLDOWN / (1 SECONDS)] секунд уход даром, иначе [HERETIC_PLAGUE_PIPES_COST] Миазма; он рвёт даже крепкую хватку. Без решётки рядом рой за [HERETIC_PLAGUE_PIPES_DASH_COST] Миазмы рвётся лишь на [HERETIC_PLAGUE_PIPES_DASH_RANGE] клетки по прямой."
 		if(PLAGUE_LESSON_STERILIZE)
 			return "Учебный медик брызнет на вас космоочистителем. Посмотрите, что чистящая химия делает с Миазмами."
 		if(PLAGUE_LESSON_CONTAMINATE)

@@ -373,6 +373,7 @@
 #include "heretic_plague.dm"
 #include "heretic_plague_abilities.dm"
 #include "heretic_plague_ascension.dm"
+#include "heretic_plague_fever_lure.dm"
 #include "heretic_plague_lesson.dm"
 #include "heretic_plague_powers.dm"
 #include "heretic_plague_visuals.dm"
