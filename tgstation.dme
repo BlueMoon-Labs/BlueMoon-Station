@@ -5354,6 +5354,8 @@
 #include "modular_bluemoon\code\modules\death_memory\death_memory.dm"
 #include "modular_bluemoon\code\modules\decay_subsystem\decay_turf_handling.dm"
 #include "modular_bluemoon\code\modules\decay_subsystem\decaySS.dm"
+#include "modular_bluemoon\code\modules\democracy\democracy.dm"
+#include "modular_bluemoon\code\modules\democracy\democracy_ui.dm"
 #include "modular_bluemoon\code\modules\economy\guide.dm"
 #include "modular_bluemoon\code\modules\economy\admin\economy_admin.dm"
 #include "modular_bluemoon\code\modules\economy\contracts\_contract.dm"
