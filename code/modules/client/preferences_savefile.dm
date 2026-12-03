@@ -6,6 +6,8 @@
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
 #define SAVEFILE_VERSION_MAX	92
+// Максимальная версия, которую ещё можно прочитать без миграции. Всё выше блокируется.
+#define SAVEFILE_VERSION_COMPAT_MAX	92
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -3174,6 +3176,7 @@ GLOBAL_VAR(player_save_migration_timer)
 		char_queue_deadline = world.time + PREF_SAVE_MAX_DEFER
 	char_queue = addtimer(CALLBACK(src, PROC_REF(save_character), TRUE, silent), save_in, TIMER_STOPPABLE)
 
+#undef SAVEFILE_VERSION_COMPAT_MAX
 #undef SAVEFILE_VERSION_MAX
 #undef SAVEFILE_VERSION_MIN
 
