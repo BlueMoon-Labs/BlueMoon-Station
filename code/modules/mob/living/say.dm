@@ -391,7 +391,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	// BLUEMOON EDIT - sign language uses vision instead of hearing for map text
 	if (client?.prefs.chat_on_map && stat != UNCONSCIOUS && (client.prefs.see_chat_non_mob || ismob(speaker)) && (is_sign_language ? !eye_blind : can_hear()))
-		create_chat_message(speaker, message_language, raw_message, spans, message_mode)
+		create_chat_message(speaker, message_language, raw_message, spans, message_mode, source)
 
 	message = apply_hearing_fx(message, speaker, message_language)
 	show_message(message, is_sign_language ? MSG_VISUAL : MSG_AUDIBLE, deaf_message, deaf_type)
@@ -447,8 +447,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/datum/gas_mixture/environment = speaker_turf?.return_air()
 	return environment ? environment.return_pressure() : 0
 
-/mob/living/proc/show_speech_bubble(message, bubble_type, list/recipient_clients)
-	var/image/bubble = image(SPEECH_BUBBLE_ICON, src, "[bubble_type][say_test(message)]", FLY_LAYER)
+/mob/living/proc/show_speech_bubble(message, bubble_type, list/recipient_clients, atom/movable/source = src)
+	var/image/bubble = image(SPEECH_BUBBLE_ICON, source, "[bubble_type][say_test(message)]", FLY_LAYER)
 	bubble.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), bubble, recipient_clients, 30)
 
@@ -485,8 +485,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	for(var/datum/brain_trauma/trauma as anything in get_traumas())
 		trauma.mark_heard_text(hearing_args)
 
-/mob/living/send_speech(message, message_range = 6, obj/source = src, bubble_type = bubble_icon, list/spans, datum/language/message_language=null, message_mode)
+/mob/living/send_speech(message, message_range = 6, atom/movable/source = src, bubble_type = bubble_icon, list/spans, datum/language/message_language=null, message_mode)
 	SEND_SIGNAL(src, COMSIG_LIVING_SEND_SPEECH, message, message_range, source, bubble_type, spans, message_language, message_mode)
+	var/atom/movable/speech_origin = message_mode == MODE_HOLOPAD ? source : src
 	var/static/list/eavesdropping_modes = list(MODE_WHISPER = TRUE, MODE_WHISPER_CRIT = TRUE)
 	// Визуальный язык не звучит: его не разносит крик сквозь стены, его не слышно лучше
 	// острым ухом и он не порождает барков. Слушателей набирает get_hearers_in_view,
@@ -518,7 +519,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			continue
 		if(!M.client || !client) //client is so that ghosts don't have to listen to mice
 			continue
-		if(get_dist(M, source) > 7 || M.z != z) //they're out of range of normal hearing
+		if(get_dist(M, source) > 7 || M.z != speech_origin.z) //they're out of range of normal hearing
 			if(eavesdropping_modes[message_mode] && !(M.client.prefs && (M.client.prefs.chat_toggles & CHAT_GHOSTWHISPER))) //they're whispering and we have hearing whispers at any range off
 				continue
 			if(!(M.client.prefs && (M.client.prefs.chat_toggles & CHAT_GHOSTEARS))) //they're talking normally and we have hearing at any range off
@@ -533,7 +534,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		eavesrendered = compose_message(src, message_language, eavesdropping, null, spans, message_mode, FALSE, source)
 
 	var/rendered = compose_message(src, message_language, message, null, spans, message_mode, FALSE, source)
-	play_fov_effect(src, 6, "talk", ignore_self = TRUE, override_list = listening)
+	play_fov_effect(speech_origin, 6, "talk", ignore_self = TRUE, override_list = listening)
 	for(var/_AM in listening)
 		var/atom/movable/AM = _AM
 
@@ -598,12 +599,16 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(client && !eavesdrop_range && is_yell)	// Yell hook
 		listening |= process_yelling(listening, rendered, src, message_language, message, spans, message_mode, source)
 
+	// ИИ сам видит реплику, даже когда его ядро далеко от голограммы.
+	if(message_mode == MODE_HOLOPAD && client?.prefs.chat_on_map && !(src in listening) && (is_visual ? !eye_blind : can_hear()))
+		create_chat_message(src, message_language, message, spans, message_mode, source)
+
 	//speech bubble
 	var/list/speech_bubble_recipients = list()
 	for(var/mob/M in listening)
 		if(M.client && !M.client.prefs.chat_on_map)
 			speech_bubble_recipients.Add(M.client)
-	show_speech_bubble(message, bubble_type, speech_bubble_recipients)
+	show_speech_bubble(message, bubble_type, speech_bubble_recipients, speech_origin)
 
 	// Барк у всех есть по умолчанию (prefs.bark_id = "mutedc3"), поэтому без этой проверки
 	// каждое жестовое сообщение звучало вслух.
@@ -623,18 +628,18 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		for(var/i in 1 to barks)
 			if(total_delay > BARK_MAX_TIME)
 				break
-			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, bark), listening, (message_range * (is_yell ? 4 : 1)), (vocal_volume * (is_yell ? 1.5 : 1)), BARK_DO_VARY(vocal_pitch, vocal_pitch_range), vocal_current_bark), total_delay)
+			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, bark), listening, (message_range * (is_yell ? 4 : 1)), (vocal_volume * (is_yell ? 1.5 : 1)), BARK_DO_VARY(vocal_pitch, vocal_pitch_range), vocal_current_bark, speech_origin), total_delay)
 			total_delay += rand(DS2TICKS(vocal_speed / BARK_SPEED_BASELINE), DS2TICKS(vocal_speed / BARK_SPEED_BASELINE) + DS2TICKS((vocal_speed / BARK_SPEED_BASELINE) * (is_yell ? 0.5 : 1))) TICKS
 
 
-/atom/movable/proc/process_yelling(list/already_heard, rendered, atom/movable/speaker, datum/language/message_language, message, list/spans, message_mode, obj/source)
+/atom/movable/proc/process_yelling(list/already_heard, rendered, atom/movable/speaker, datum/language/message_language, message, list/spans, message_mode, atom/movable/source)
 	if(last_yell > (world.time - 10))
 		to_chat(src, "<span class='warning'>Your voice doesn't project as far as you try to yell in such quick succession.")		// yeah no, no spamming an expensive floodfill.
 		return
 	last_yell = world.time
 	var/list/overhearing = list()
 	var/list/overhearing_text = list()
-	overhearing = yelling_wavefill(src, yell_power)
+	overhearing = yelling_wavefill(message_mode == MODE_HOLOPAD ? source : src, yell_power)
 	if(!overhearing.len)
 		overhearing_text = "none"
 	else

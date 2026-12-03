@@ -46,8 +46,8 @@ GLOBAL_LIST_INIT(freqtospan, list(
 /atom/movable/proc/Hear(message, atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, message_mode, atom/movable/source)
 	SEND_SIGNAL(src, COMSIG_MOVABLE_HEAR, args)
 
-/atom/movable/proc/bark(list/hearers, distance, volume, pitch, queue_time)
-	if(queue_time && vocal_current_bark != queue_time)
+/atom/movable/proc/bark(list/hearers, distance, volume, pitch, queue_time, atom/movable/source = src)
+	if(QDELETED(source) || (queue_time && vocal_current_bark != queue_time))
 		return
 	if(SEND_SIGNAL(src, COMSIG_MOVABLE_BARK, hearers, distance, volume, pitch))
 		return //bark interception. this probably counts as some flavor of BDSM
@@ -55,7 +55,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 		if(!vocal_bark_id || !set_bark(vocal_bark_id)) //just-in-time bark generation
 			return
 	volume = min(volume, 100)
-	var/turf/T = get_turf(src)
+	var/turf/T = get_turf(source)
 	for(var/mob/M in hearers)
 		M.playsound_local(T, vol = volume, vary = TRUE, frequency = pitch, max_distance = distance, falloff_distance = 0, falloff_exponent = BARK_SOUND_FALLOFF_EXPONENT(distance), S = vocal_bark, distance_multiplier = 1, sound_id = "bark")
 

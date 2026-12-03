@@ -42,24 +42,20 @@
 	if (!message)
 		return
 
-	var/obj/machinery/holopad/T = current
-	if(istype(T) && T.masters[src])//If there is a hologram and its master is the user.
-		var/turf/padturf = get_turf(T)
-		var/padloc
-		if(padturf)
-			padloc = AREACOORD(padturf)
-		else
-			padloc = "(UNKNOWN)"
-		src.log_talk(message, LOG_SAY, tag="HOLOPAD in [padloc]")
-		var/use_manner = speech_manner && message[1] != "!"
-		if(use_manner)
-			message = apply_speech_manner(message, language)
-		send_speech(message, 7, T, "robot", get_speech_spans(language, with_manner = use_manner), message_language = language)
-		if(use_manner)
-			speech_manner_spoken()
-		to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> <span class='message robot'>\"[message]\"</span></span></i>")
-	else
+	var/obj/machinery/holopad/holopad = current
+	var/obj/effect/overlay/holo_pad_hologram/hologram
+	if(istype(holopad))
+		hologram = LAZYACCESS(holopad.masters, src)
+	if(QDELETED(hologram))
 		to_chat(src, "No holopad connected.")
+		return
+
+	var/turf/pad_turf = get_turf(holopad)
+	var/pad_location = pad_turf ? AREACOORD(pad_turf) : "(UNKNOWN)"
+	log_talk(message, LOG_SAY, tag = "HOLOPAD in [pad_location]")
+	var/list/spans = get_speech_spans(language, MODE_HOLOPAD)
+	send_speech(message, 7, hologram, "robot", spans, language, MODE_HOLOPAD)
+	to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> <span class='message robot'>\"[message]\"</span></span></i>")
 
 
 //For status displays only. Usable by AI.
