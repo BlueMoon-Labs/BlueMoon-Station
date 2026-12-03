@@ -1238,7 +1238,8 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 			var/turf/next = get_step(here, step_direction)
 			if(!isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || get_dist(next, anchor) >= get_dist(here, anchor) || heretic_step_hazard(here, next, step_direction, owner))
 				continue
-			if(owner.Move(next, step_direction))
+			owner.Move(next, step_direction)
+			if(owner.loc != here)
 				moved = TRUE
 				break
 		if(!moved)

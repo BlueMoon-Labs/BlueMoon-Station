@@ -305,3 +305,41 @@
 	if(source.moving_diagonally == SECOND_DIAG_STEP)
 		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 	return NONE
+
+/// Опасным считается только то, что ранит: выключенный генератор и руны еретика шаг не держат, из огня выйти можно.
+/datum/unit_test/heretic_step_hazard_rules/Run()
+	var/turf/here = heretic_lead_test_spot(5, 2)
+	var/turf/next = heretic_lead_test_spot(4, 2)
+	var/obj/machinery/field/generator/generator = allocate(/obj/machinery/field/generator, next)
+	TEST_ASSERT_NULL(heretic_step_hazard(here, next, WEST), "Выключенный генератор поля не опасен.")
+	var/obj/machinery/field/containment/live_field = allocate(/obj/machinery/field/containment, heretic_lead_test_spot(9, 9))
+	generator.fields = list(live_field)
+	TEST_ASSERT_EQUAL(heretic_step_hazard(here, next, WEST), "силового поля", "Генератор с живыми полями опасен.")
+	generator.fields = list()
+	qdel(generator)
+	var/obj/structure/trap/eldritch/rune = allocate(/obj/structure/trap/eldritch, next)
+	TEST_ASSERT_NULL(heretic_step_hazard(here, next, WEST), "Руна еретика ведомого не отталкивает.")
+	qdel(rune)
+	var/obj/structure/trap/stun/trap = allocate(/obj/structure/trap/stun, next)
+	trap.last_trigger = world.time - trap.time_between_triggers
+	TEST_ASSERT_EQUAL(heretic_step_hazard(here, next, WEST), HERETIC_HIDDEN_HAZARD, "Заряженная ловушка опасна.")
+	qdel(trap)
+	allocate(/obj/effect/hotspot, next)
+	TEST_ASSERT_EQUAL(heretic_step_hazard(here, next, WEST), "огня", "Огонь на пути опасен.")
+	allocate(/obj/effect/hotspot, here)
+	TEST_ASSERT_NULL(heretic_step_hazard(here, next, WEST), "Из огня выйти можно куда угодно.")
+
+/// Скрытую ловушку жар обходит молча: шараханье её бы выдало.
+/datum/unit_test/heretic_plague_fever_lure_hidden_trap/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_septic_heretic()
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_fever/fever_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_fever)
+	var/turf/start = heretic_lead_test_spot(5, 2)
+	var/obj/structure/trap/stun/trap = allocate(/obj/structure/trap/stun, heretic_lead_test_spot(4, 2))
+	trap.last_trigger = world.time - trap.time_between_triggers
+	var/mob/living/carbon/human/echo_chat_probe/victim = plague_test_probe_lured(plague, fever_k, start)
+	var/datum/status_effect/heretic_plague_fever_lure/lure = victim.has_status_effect(/datum/status_effect/heretic_plague_fever_lure)
+	TEST_ASSERT_NOTNULL(lure, "Жар наложен.")
+	lure.tick()
+	TEST_ASSERT(get_turf(victim) == start, "Жар не ведёт на ловушку: [victim.x],[victim.y].")
+	TEST_ASSERT(!victim.count_shown("шарахаются"), "О скрытой ловушке ведомый не кричит.")

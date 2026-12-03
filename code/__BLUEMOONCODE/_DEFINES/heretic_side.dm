@@ -12,3 +12,5 @@
 #define HERETIC_BLOCK_ABSORBED "heretic_absorbed"
 #define HERETIC_VEIL_CAST_SOUND 'sound/magic/ForceWall.ogg'
 #define HERETIC_VEIL_ABSORB_SOUND 'sound/magic/MM_Hit.ogg'
+/// Имя скрытой ловушки в heretic_tile_hazard: вслух его не называют, чтобы не выдать ловушку.
+#define HERETIC_HIDDEN_HAZARD "чего-то под ногами"

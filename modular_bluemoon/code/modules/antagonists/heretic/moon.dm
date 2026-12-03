@@ -601,7 +601,8 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		var/turf/next = get_step(here, step_direction)
 		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !sleepwalk_safe_turf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_step_hazard(here, next, step_direction, victim))
 			continue
-		if(victim.Move(next, step_direction))
+		victim.Move(next, step_direction)
+		if(victim.loc != here)
 			return TRUE
 	return FALSE
 
@@ -2783,7 +2784,8 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		var/turf/next = get_step(here, step_direction)
 		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_step_hazard(here, next, step_direction, owner))
 			continue
-		if(owner.Move(next, step_direction))
+		owner.Move(next, step_direction)
+		if(owner.loc != here)
 			return TRUE
 	return FALSE
 

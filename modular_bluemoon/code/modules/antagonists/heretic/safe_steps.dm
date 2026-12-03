@@ -13,8 +13,12 @@
 	for(var/atom/movable/thing as anything in spot)
 		if(istype(thing, /obj/effect/hotspot))
 			return "огня"
-		if(istype(thing, /obj/machinery/field))
+		if(istype(thing, /obj/machinery/field/containment))
 			return "силового поля"
+		if(istype(thing, /obj/machinery/field/generator))
+			var/obj/machinery/field/generator/generator = thing
+			if(length(generator.fields))
+				return "силового поля"
 		if(istype(thing, /obj/effect/mine))
 			var/obj/effect/mine/mine = thing
 			if(!mine.triggered)
@@ -23,14 +27,16 @@
 			var/obj/item/restraints/legcuffs/beartrap/snare = thing
 			if(snare.armed)
 				return "капкана"
-		else if(istype(thing, /obj/structure/trap))
+		else if(istype(thing, /obj/structure/trap) && !istype(thing, /obj/structure/trap/eldritch))
 			var/obj/structure/trap/trap = thing
 			if(trap.charges > 0 && trap.last_trigger + trap.time_between_triggers <= world.time && !(walker?.mind && (walker.mind in trap.immune_minds)))
-				return "чего-то под ногами"
+				return HERETIC_HIDDEN_HAZARD
 	return null
 
-/// Опасность на пути насильного шага чужого тела: на клетке шага и на обеих угловых клетках диагонали, через которые Move проводит тело.
+/// Опасность на пути насильного шага чужого тела: на клетке шага и на обеих угловых клетках диагонали, через которые Move проводит тело. Из опасной клетки выйти можно куда угодно.
 /proc/heretic_step_hazard(turf/here, turf/next, direction, mob/living/walker)
+	if(heretic_tile_hazard(here, walker))
+		return null
 	. = heretic_tile_hazard(next, walker)
 	if(. || !here || !ISDIAGONALDIR(direction))
 		return

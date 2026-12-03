@@ -407,7 +407,7 @@
 			continue
 		var/hazard = heretic_step_hazard(here, next, step_direction, owner)
 		if(hazard)
-			if(!shied)
+			if(!shied && hazard != HERETIC_HIDDEN_HAZARD)
 				shied = TRUE
 				owner.visible_message(span_warning("[owner] в жару шарахается от [hazard]."), span_warning("Ноги сами шарахаются от [hazard]."))
 			continue

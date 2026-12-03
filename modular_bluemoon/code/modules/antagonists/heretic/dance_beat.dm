@@ -505,7 +505,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 		var/turf/next = get_step(here, step_direction)
 		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || get_dist(next, there) >= get_dist(here, there) || next.is_blocked_turf(exclude_mobs = TRUE) || (avoid_hazards && heretic_step_hazard(here, next, step_direction, walker)))
 			continue
-		if(walker.Move(next, step_direction))
+		walker.Move(next, step_direction)
+		if(walker.loc != here)
 			return TRUE
 	return FALSE
 
