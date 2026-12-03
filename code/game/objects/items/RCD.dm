@@ -60,7 +60,7 @@ RLD
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 
-/obj/item/construction/rcd/examine(mob/user)
+/obj/item/construction/examine(mob/user)
 	. = ..()
 	. += "Запас материи: [matter]/[max_matter] ед."
 	if(construction_upgrades)
