@@ -1,203 +1,317 @@
-import { capitalize } from "common/string";
-import { useState } from 'react';
+import { capitalize, createSearch } from 'common/string';
+import { useMemo, useState } from 'react';
 
 import { useBackend } from '../backend';
-import { Box, Button, Collapsible, Dimmer, Flex, Icon, Input, LabeledList, ProgressBar, Section, Table } from '../components';
+import {
+  Box,
+  Button,
+  Collapsible,
+  Icon,
+  Input,
+  NoticeBox,
+  ProgressBar,
+  Section,
+  Stack,
+  Table,
+  Tabs,
+} from '../components';
 import { Window } from '../layouts';
+import { DesignIcon } from './common/DesignIcon';
+import { MATERIAL_KEYS, MaterialIcon } from './common/Materials';
 
-export const Autolathe = (props) => {
+const CATEGORY_NAMES = {
+  Tools: 'Инструменты',
+  Electronics: 'Электроника',
+  Construction: 'Строительство',
+  'T-Comm': 'Телекоммуникации',
+  Security: 'Безопасность',
+  Machinery: 'Оборудование',
+  Medical: 'Медицина',
+  Misc: 'Разное',
+  Dinnerware: 'Посуда',
+  Imported: 'С дисков',
+  mining: 'Горное дело',
+  Toys: 'Игрушки',
+  Figurines: 'Фигурки',
+  Pistols: 'Пистолеты',
+  Rifles: 'Винтовки',
+  Heavy: 'Тяжёлое оружие',
+  Melee: 'Ближний бой',
+  Armor: 'Броня',
+  Adult: 'Для взрослых',
+};
+
+const formatVolume = (amount) => `${amount.toLocaleString('ru-RU')} см³`;
+
+const AutolatheMaterials = ({ materials, materialtotal, materialsmax }) => (
+  <Section>
+    <Collapsible
+      open
+      bold
+      color="transparent"
+      marginBottom={0}
+      title="Хранилище материалов"
+      buttons={(
+        <ProgressBar width={19} value={materialtotal} maxValue={materialsmax || 1}>
+          {`${materialtotal.toLocaleString('ru-RU')} / ${formatVolume(materialsmax)}`}
+        </ProgressBar>
+      )}>
+      {materials.length ? (
+        <Stack wrap>
+          {materials.map((material) => (
+            <Stack.Item key={material.id} width={10} textAlign="center">
+              {MATERIAL_KEYS[material.id] ? (
+                <MaterialIcon material={material.id} />
+              ) : (
+                <Box inline lineHeight="32px">
+                  <Icon name="cubes" size={1.5} style={{ color: material.color }} />
+                </Box>
+              )}
+              <Box bold>{capitalize(material.name)}</Box>
+              <Box color="label">{formatVolume(material.amount)}</Box>
+            </Stack.Item>
+          ))}
+        </Stack>
+      ) : (
+        <Box color="label" ml={1}>Хранилище пусто.</Box>
+      )}
+    </Collapsible>
+  </Section>
+);
+
+const AutolatheRecipe = ({ design, iconSize, maxBatch, locked, onMake }) => {
+  const { name, desc, cost, stack, id } = design;
+  const [quantityText, setQuantityText] = useState(null);
+  const quantity = Number(quantityText);
+  const disabled = locked || maxBatch < 1;
+  const print = (amount) => {
+    setQuantityText(null);
+    onMake(id, amount);
+  };
+  const canPrint = (amount) => !disabled && Number.isInteger(amount) && amount >= 1 && amount <= maxBatch;
+  const customQuantityTooltip = `Свой тираж (от 1 до ${maxBatch})`;
+
+  return (
+    <Table.Row>
+      <Table.Cell>
+        <Stack align="center">
+          <Stack.Item width={2} shrink={0}>
+            {desc && (
+              <Button
+                color="transparent"
+                icon="circle-question"
+                aria-label={`Описание: ${name}`}
+                tooltip={<span className="Tooltip__text">{desc}</span>} />
+            )}
+          </Stack.Item>
+          <Stack.Item grow={1} minWidth={0}>
+            <Button
+              fluid
+              color="transparent"
+              textColor={disabled ? 'label' : 'white'}
+              disabled={disabled}
+              tooltip={(
+                <Box>
+                  {disabled ? name : `Напечатать 1 шт.: ${name}`}
+                  {cost && <Box mt={0.5}>За шт.: {cost}</Box>}
+                </Box>
+              )}
+              onClick={() => print(1)}>
+              <Stack align="center">
+                <Stack.Item>
+                  <DesignIcon id={id} sizeClass={iconSize} missing={!!design.missing_icon} />
+                </Stack.Item>
+                <Stack.Item grow={1} minWidth={0}>
+                  <Box bold className="Autolathe__recipe-label">
+                    {name}
+                  </Box>
+                  {cost && (
+                    <Box color="label" fontSize={0.9} className="Autolathe__recipe-label">
+                      За шт.: {cost}
+                    </Box>
+                  )}
+                </Stack.Item>
+              </Stack>
+            </Button>
+          </Stack.Item>
+        </Stack>
+      </Table.Cell>
+      <Table.Cell width={18.5} nowrap textAlign="right" className="Autolathe__print-controls">
+        {(stack ? [10, 25] : [5, 10]).map((amount) => (
+          <Button
+            key={amount}
+            color="transparent"
+            width={3.5}
+            align="center"
+            disabled={locked || amount > maxBatch}
+            content={`×${amount}`}
+            onClick={() => print(amount)} />
+        ))}
+        <Button
+          color="transparent"
+          width={7.5}
+          align="center"
+          disabled={disabled}
+          content={`Макс. ×${maxBatch}`}
+          onClick={() => print(maxBatch)} />
+        <Button
+          icon="keyboard"
+          width={2.5}
+          align="center"
+          color="transparent"
+          disabled={disabled}
+          selected={!disabled && quantityText !== null}
+          tooltip={disabled ? 'Свой тираж' : customQuantityTooltip}
+          aria-label="Свой тираж"
+          onClick={() => setQuantityText(quantityText === null ? '' : null)} />
+        {!disabled && quantityText !== null && (
+          <Box mt={0.25}>
+            <Input
+              autoFocus
+              width={5}
+              placeholder={`1–${maxBatch}`}
+              value={quantityText}
+              onInput={(_, value) => setQuantityText(value)}
+              onEnter={(_, value) => {
+                const amount = Number(value);
+                if (canPrint(amount)) {
+                  print(amount);
+                }
+              }} />
+            <Button content="Печать" disabled={!canPrint(quantity)} onClick={() => print(quantity)} />
+          </Box>
+        )}
+      </Table.Cell>
+    </Table.Row>
+  );
+};
+
+export const Autolathe = () => {
   const { act, data } = useBackend();
-  // Extract `health` and `color` variables from the `data` object.
   const {
-    materialtotal,
-    materialsmax,
     materials = [],
+    materialtotal = 0,
+    materialsmax = 0,
     categories = [],
     designs = [],
-    active,
+    design_sizes = {},
+    max_batches = {},
+    busy,
+    disabled,
   } = data;
-  const [
-    current_category,
-    setCategory,
-  ] = useState("None");
-  const filteredmaterials = materials.filter(material =>
-    material.mineral_amount > 0);
+  const [selectedCategory, setSelectedCategory] = useState();
+  const [search, setSearch] = useState('');
+
+  const sortedDesigns = useMemo(
+    () => [...designs].sort((a, b) => a.name.localeCompare(b.name)),
+    [designs],
+  );
+  const categoryDesigns = useMemo(() => new Map(categories.map((category) => [
+    category,
+    sortedDesigns.filter((design) => design.categories?.includes(category)),
+  ])), [categories, sortedDesigns]);
+
+  const category = selectedCategory === undefined
+    ? categories.find((name) => categoryDesigns.get(name).length) ?? null
+    : selectedCategory;
+  const query = search.trim();
+  const recipes = query
+    ? sortedDesigns.filter(createSearch(query, (design) => design.name))
+    : categoryDesigns.get(category) ?? sortedDesigns;
+
+  const selectCategory = (name) => {
+    setSearch('');
+    setSelectedCategory(name);
+  };
+
+  const make = (id, quantity) => act('make', { id, multiplier: String(quantity) });
+
   return (
-    <Window
-      width={715}
-      height={600}>
-      <Window.Content overflow="auto">
-        <Section title="Хранилище материалов">
-          <LabeledList>
-            <LabeledList.Item
-              label="Всего материалов">
-              <ProgressBar
-                value={materialtotal}
-                minValue={0}
-                maxValue={materialsmax}
-                ranges={{
-                  "good": [materialsmax * 0.85, materialsmax],
-                  "average": [materialsmax * 0.25, materialsmax * 0.85],
-                  "bad": [0, materialsmax * 0.25],
-                }}>
-                {materialtotal + ' / ' + materialsmax + ' см³'}
-              </ProgressBar>
-            </LabeledList.Item>
-            <LabeledList.Item>
-              {filteredmaterials.length > 0 && (
-                <Collapsible title="Материалы">
-                  <LabeledList>
-                    {filteredmaterials.map(filteredmaterial => (
-                      <LabeledList.Item
-                        key={filteredmaterial.id}
-                        label={capitalize(filteredmaterial.name)}>
-                        <ProgressBar
-                          style={{
-                            transform: 'scaleX(-1) scaleY(1)',
-                          }}
-                          value={materialsmax - filteredmaterial.mineral_amount}
-                          maxValue={materialsmax}
-                          color="black"
-                          backgroundColor={filteredmaterial.matcolour}>
-                          <div style={{ transform: 'scaleX(-1)' }}>{filteredmaterial.mineral_amount + ' см³'}</div>
-                        </ProgressBar>
-                      </LabeledList.Item>
-                    ))}
-                  </LabeledList>
-                </Collapsible>)}
-            </LabeledList.Item>
-          </LabeledList>
-        </Section>
-        <Section
-          title="Поиск">
-          <Input fluid
-            placeholder="Поиск рецептов..."
-            selfClear
-            onChange={(e, value) => {
-              if (value.length) {
-                act('search', {
-                  to_search: value,
-                });
-                setCategory('результатов поиска для "' + value + '"');
-              }
-            }} />
-        </Section>
-        <Section title="Категории">
-          <Box>
-            {categories.map(category => (
-              // eslint-disable-next-line react/jsx-key
-              <Button
-                selected={current_category === category}
-                content={category}
-                onClick={() => {
-                  act('category', {
-                    selectedCategory: category,
-                  });
-                  setCategory(category);
-                }} />
-            ))}
-          </Box>
-        </Section>
-        {current_category.toString() !== "None" && (
-          <Section
-            title={'Отображение ' + current_category.toString()}
-            buttons={(
-              <Button
-                icon="times"
-                content="Закрыть категорию"
-                onClick={() => {
-                  act('menu');
-                  setCategory("None");
-                }} />
-            )}>
-            {active === 1 && (
-              <Dimmer fontSize="32px">
-                <Icon name="cog" spin />
-                {'Производство предмета...'}
-              </Dimmer>
-            )}
-            <Flex direction="row" wrap="nowrap">
-              <Table>
-                {designs.length
-                  && (designs.map(design => (
-                    <Table.Row
-                      key={design.id}>
-                      <Flex.Item>
-                        <Button
-                          content={design.name}
-                          disabled={design.buildable}
-                          onClick={() => act('make', {
-                            id: design.id,
-                            multiplier: '1',
-                          })} />
-                      </Flex.Item>
-                      {design.sheet ? (
-                        <Table.Cell>
-                          <Flex.Item grow={1}>
-                            <Button
-                              icon="hammer"
-                              content="10"
-                              disabled={!design.mult10}
-                              onClick={() => act('make', {
-                                id: design.id,
-                                multiplier: '10',
-                              })} />
-                            <Button
-                              icon="hammer"
-                              content="25"
-                              disabled={!design.mult25}
-                              onClick={() => act('make', {
-                                id: design.id,
-                                multiplier: '25',
-                              })} />
-                          </Flex.Item>
-                        </Table.Cell>
-                      ) : (
-                        <Table.Cell>
-                          <Flex.Item grow={3}>
-                            <Button
-                              icon="hammer"
-                              content="5"
-                              disabled={!design.mult5}
-                              onClick={() => act('make', {
-                                id: design.id,
-                                multiplier: '5',
-                              })} />
-                            <Button
-                              icon="hammer"
-                              content="10"
-                              disabled={!design.mult10}
-                              onClick={() => act('make', {
-                                id: design.id,
-                                multiplier: '10',
-                              })} />
-                          </Flex.Item>
-                        </Table.Cell>
-                      )}
-                      <Table.Cell>
-                        <Button.Input
-                          content={"[Max: " + design.maxmult + ']'}
-                          maxValue={design.maxmult}
-                          disabled={design.buildable}
-                          backgroundColor={design.buildable ? '#999999' : 'default'}
-                          onCommit={(e, value) => act('make', {
-                            id: design.id,
-                            multiplier: value,
-                          })} />
-                      </Table.Cell>
-                      {design.cost}
-                    </Table.Row>
-                  ))) || (
-                  <Table.Row>
-                    <Table.Cell>
-                      {"Рецепты не найдены."}
-                    </Table.Cell>
-                  </Table.Row>
-                )}
-              </Table>
-            </Flex>
-          </Section>
-        )}
+    <Window width={820} height={690}>
+      <Window.Content className="Autolathe">
+        <Stack vertical fill>
+          <Stack.Item>
+            <AutolatheMaterials
+              materials={materials}
+              materialtotal={materialtotal}
+              materialsmax={materialsmax} />
+          </Stack.Item>
+          <Stack.Item grow={1} basis={0} minHeight={0}>
+            <Section
+              fill
+              title={query ? `Найдено: ${recipes.length}` : 'Рецепты'}
+              buttons={(
+                <Stack align="center">
+                  {busy ? (
+                    <Stack.Item color="label">
+                      <Icon name="cog" spin mr={0.5} />Автолат занят
+                    </Stack.Item>
+                  ) : !!disabled && (
+                    <Stack.Item color="bad">Автолат отключён</Stack.Item>
+                  )}
+                  <Stack.Item>
+                    <Input
+                      width={18}
+                      value={search}
+                      placeholder="Поиск по всем рецептам…"
+                      onInput={(_, value) => setSearch(value)} />
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      icon="times"
+                      tooltip="Очистить поиск"
+                      aria-label="Очистить поиск"
+                      disabled={!search}
+                      onClick={() => setSearch('')} />
+                  </Stack.Item>
+                </Stack>
+              )}>
+              <Stack fill>
+                <Stack.Item width={15} shrink={0}>
+                  <Section className="Autolathe__categories" fill fitted scrollable>
+                    <Tabs vertical px={1}>
+                      <Tabs.Tab
+                        selected={!query && category === null}
+                        onClick={() => selectCategory(null)}>
+                        Все рецепты ({sortedDesigns.length})
+                      </Tabs.Tab>
+                      {categories.map((name) => (
+                        <Tabs.Tab
+                          key={name}
+                          selected={!query && category === name}
+                          onClick={() => selectCategory(name)}>
+                          {CATEGORY_NAMES[name] || name} ({categoryDesigns.get(name).length})
+                        </Tabs.Tab>
+                      ))}
+                    </Tabs>
+                  </Section>
+                </Stack.Item>
+                <Stack.Divider />
+                <Stack.Item grow={1} basis={0} minWidth={0}>
+                  <Section key={query ? `search:${query}` : category ?? 'all'} fill scrollable>
+                    {recipes.length ? (
+                      <Table className="Autolathe__recipes">
+                        {recipes.map((design) => (
+                          <AutolatheRecipe
+                            key={design.id}
+                            design={design}
+                            iconSize={design_sizes[design.id]}
+                            maxBatch={max_batches[design.id] ?? 0}
+                            locked={busy || disabled}
+                            onMake={make} />
+                        ))}
+                      </Table>
+                    ) : (
+                      <NoticeBox>
+                        {query ? 'По этому запросу ничего не найдено.' : 'В этой категории нет рецептов.'}
+                      </NoticeBox>
+                    )}
+                  </Section>
+                </Stack.Item>
+              </Stack>
+            </Section>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );

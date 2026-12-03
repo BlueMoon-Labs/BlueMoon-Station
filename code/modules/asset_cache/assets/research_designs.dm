@@ -64,6 +64,13 @@
 
 		insert_icon(initial(design_path.id), sprite)
 
+/datum/asset/spritesheet_batched/research_designs/sprite_css_selector(size_id, sprite_id)
+	var/static/regex/css_class = regex(@"^[A-Za-z_][A-Za-z0-9_-]*$")
+	if(css_class.Find(sprite_id))
+		return ..()
+	// Some design IDs begin with a digit or contain spaces and cannot be used as ordinary class selectors.
+	return ".[name][size_id]\[data-design-id=[json_encode(sprite_id)]\]"
+
 /// Набор стейтов DMI с запоминанием: один файл разбирается один раз за сборку листа.
 /datum/asset/spritesheet_batched/research_designs/proc/states_of(icon_file, list/cache)
 	RETURN_TYPE(/list)

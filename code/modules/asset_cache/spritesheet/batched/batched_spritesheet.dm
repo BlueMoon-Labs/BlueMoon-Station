@@ -811,9 +811,13 @@
 		var/list/dimensions = splittext(size_id, "x")
 		// IconForge кладёт спрайты одного размера в одну строку.
 		var/x = sprite[SPR_IDX] * text2num(dimensions[1])
-		output += ".[name][size_id].[sprite_id]{background-image:url('[SSassets.transport.get_asset_url(sprite[SPR_FILE])]');background-position:-[x]px 0;}"
+		var/selector = sprite_css_selector(size_id, sprite_id)
+		output += "[selector]{background-image:url('[SSassets.transport.get_asset_url(sprite[SPR_FILE])]');background-position:-[x]px 0;}"
 
 	return output.Join("\n")
+
+/datum/asset/spritesheet_batched/proc/sprite_css_selector(size_id, sprite_id)
+	return ".[name][size_id].[sprite_id]"
 
 /**
  * Читающие геттеры НЕ дособирают лист.
