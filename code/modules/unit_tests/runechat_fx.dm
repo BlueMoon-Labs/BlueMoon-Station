@@ -245,6 +245,18 @@
 	plain.message.alpha = 0
 	plain.run_animations(RUNECHAT_ANIM_RISE, prefs, 5 SECONDS, "текст")
 	TEST_ASSERT_EQUAL(plain.message.alpha, 255, "эффект без прозрачности проявился не полностью")
+
+	// Шёпот запыхавшегося или дрожащего не ярче обычного шёпота: эффект берёт верх, прозрачность остаётся.
+	var/whisper_alpha = round(255 * CHAT_MESSAGE_WHISPER_ALPHA)
+	for(var/fx in list(SPAN_PANT, SPAN_TREMBLE, SPAN_GASP))
+		var/datum/chatmessage/fx_probe/whispered = new(list(SPAN_WHISPER, fx))
+		allocated += whispered
+		whispered.message.alpha = 0
+		whispered.run_animations(RUNECHAT_ANIM_RISE, prefs, 5 SECONDS, "текст")
+		TEST_ASSERT_EQUAL(whispered.speech_fx, fx, "в шёпоте не выбран эффект [fx]")
+		TEST_ASSERT(abs(whispered.message.alpha - whisper_alpha) <= 1, "шёпот с [fx] проявился до [whispered.message.alpha] вместо [whisper_alpha]")
+		var/rest = LAZYACCESS(whispered.anim_trace, "fx_rest_alpha")
+		TEST_ASSERT(isnum(rest) && abs(rest - CHAT_MESSAGE_WHISPER_ALPHA) < 0.01, "петля [fx] в шёпоте возвращается к прозрачности [rest]")
 	qdel(prefs)
 
 /// Пример реплики доступен с карты и недоступен из лобби.

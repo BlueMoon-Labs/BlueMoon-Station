@@ -51,6 +51,8 @@
 /// Эффект речи не отходит от исходного места дальше этого, в пикселях
 #define CHAT_MESSAGE_FX_MAX_OFFSET	2
 #define CHAT_MESSAGE_FX_ALPHA_ANCHOR	0.001
+/// Прозрачность шёпота; под другим эффектом речи шёпот остаётся таким же
+#define CHAT_MESSAGE_WHISPER_ALPHA	0.7
 
 #ifdef UNIT_TESTS
 #define CHAT_ANIM_TRACE(label, value) LAZYSET(anim_trace, label, value)
@@ -112,6 +114,8 @@
 	var/speech_fx
 	/// Крик: один толчок масштабом поверх эффекта речи
 	var/speech_yell = FALSE
+	/// Шёпот: полупрозрачен и под чужим эффектом речи
+	var/speech_whisper = FALSE
 	/// Флаги анимаций по меткам, пишутся только в тестах: так видно, что анимации не обрывают друг друга
 	var/list/anim_trace
 	/// Непрозрачность по настройке игрока, доля от единицы. Входит и в alpha, и в прозрачность матриц оттенка
@@ -556,7 +560,7 @@
  */
 /datum/chatmessage/proc/run_animations(anim_mode, datum/preferences/prefs, lifespan, complete_text)
 	var/fx_on = speech_fx_allowed(prefs)
-	var/list/tint = fx_on ? speech_fx_tint(speech_fx) : null
+	var/list/tint = fx_on ? base_tint() : null
 	if(tint)
 		message.color = tint
 		// Присваивание матрицы проставило alpha из неё, а реплика должна проявиться с нуля
@@ -575,9 +579,11 @@
 	if("emote" in classes)
 		speech_fx = null
 		speech_yell = FALSE
+		speech_whisper = FALSE
 		return
 	speech_fx = pick_speech_fx(classes)
 	speech_yell = (SPAN_YELL in classes)
+	speech_whisper = (SPAN_WHISPER in classes)
 
 /// Время печати: полный текст висит не меньше, чем печатался, и до угасания.
 /datum/chatmessage/proc/typewriter_time(lifespan)
@@ -647,12 +653,21 @@
 			return fx
 	return null
 
-/// Цветовая матрица: множители каналов и прозрачности. Прозрачность уже с учётом настройки игрока.
+/// Цветовая матрица: множители каналов и прозрачности. Прозрачность уже с учётом настройки игрока и шёпота.
 /datum/chatmessage/proc/fx_matrix(r, g, b, a = 1)
-	a *= opacity_mult
+	a *= fx_alpha_mult()
 	// Диагональную матрицу BYOND сводит к простому цвету с прозрачностью в alpha; неощутимый перекрёстный член держит её матрицей
 	var/keep_alpha = a < 1 ? CHAT_MESSAGE_FX_ALPHA_ANCHOR : 0
 	return list(r,0,0,keep_alpha, 0,g,0,0, 0,0,b,0, 0,0,0,a, 0,0,0,0)
+
+/datum/chatmessage/proc/fx_alpha_mult()
+	return speech_whisper ? opacity_mult * CHAT_MESSAGE_WHISPER_ALPHA : opacity_mult
+
+/// Оттенок, к которому реплика приходит после появления и возвращается в петле эффекта. Шёпот полупрозрачен под любым эффектом.
+/datum/chatmessage/proc/base_tint()
+	. = speech_fx_tint(speech_fx)
+	if(!. && speech_whisper)
+		. = fx_matrix(1, 1, 1)
 
 /// Постоянный оттенок реплики с эффектом, null - без оттенка.
 /datum/chatmessage/proc/speech_fx_tint(fx)
@@ -670,9 +685,9 @@
 		if(SPAN_MUFFLED)
 			return fx_matrix(0.75, 0.75, 0.75, 0.85)
 		if(SPAN_WHISPER)
-			return fx_matrix(1, 1, 1, 0.7)
+			return fx_matrix(1, 1, 1)
 		if(SPAN_MONOTONE)
-			return list(0.3,0.3,0.3,0, 0.59,0.59,0.59,0, 0.11,0.11,0.11,0, 0,0,0,opacity_mult, 0,0,0,0)
+			return list(0.3,0.3,0.3,0, 0.59,0.59,0.59,0, 0.11,0.11,0.11,0, 0,0,0,fx_alpha_mult(), 0,0,0,0)
 	return null
 
 /// Сколько повторов петли влезает в остаток жизни реплики. Петли конечные: образ не крутит их после смерти.
@@ -689,7 +704,7 @@
 		animate(transform = matrix(), time = 0.15 SECONDS, easing = SINE_EASING | EASE_IN)
 		CHAT_ANIM_TRACE("yell", anim_flags)
 	var/loops
-	var/list/tint = speech_fx_tint(speech_fx) || fx_matrix(1, 1, 1)
+	var/list/tint = base_tint() || fx_matrix(1, 1, 1)
 	switch(speech_fx)
 		if(SPAN_TREMBLE)
 			loops = fx_loops(lifespan, delay, 0.18 SECONDS)
@@ -714,9 +729,13 @@
 			animate(color = tint, time = 0.35 SECONDS, easing = SINE_EASING)
 			animate(color = tint, time = 0.5 SECONDS)
 		if(SPAN_PANT)
-			loops = fx_loops(lifespan, delay, 0.5 SECONDS)
-			animate(message, color = fx_matrix(1, 1, 1, 0.6), time = 0.25 SECONDS, loop = loops, delay = delay, easing = SINE_EASING, flags = anim_flags)
-			animate(color = tint, time = 0.25 SECONDS, easing = SINE_EASING)
+			// Два коротких неглубоких вдоха и пауза, как в чате. Ровное качание alpha читается миганием.
+			loops = fx_loops(lifespan, delay, 1.3 SECONDS)
+			animate(message, color = fx_matrix(1, 1, 1, 0.75), time = 0.12 SECONDS, loop = loops, delay = delay, easing = SINE_EASING, flags = anim_flags)
+			animate(color = tint, time = 0.13 SECONDS, easing = SINE_EASING)
+			animate(color = fx_matrix(1, 1, 1, 0.75), time = 0.12 SECONDS, easing = SINE_EASING)
+			animate(color = tint, time = 0.13 SECONDS, easing = SINE_EASING)
+			animate(color = tint, time = 0.8 SECONDS)
 		if(SPAN_PAINED)
 			loops = fx_loops(lifespan, delay, 2.3 SECONDS)
 			animate(message, color = fx_matrix(1, 0.55, 0.55), time = 0.08 SECONDS, loop = loops, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
@@ -778,6 +797,7 @@
 		CHAT_ANIM_TRACE("fx", anim_flags)
 		CHAT_ANIM_TRACE("fx_loops", loops)
 		CHAT_ANIM_TRACE("fx_delay", delay)
+		CHAT_ANIM_TRACE("fx_rest_alpha", tint[16])
 #endif
 
 /datum/chatmessage/proc/typewriter_reveal(list/steps, typing_time)
