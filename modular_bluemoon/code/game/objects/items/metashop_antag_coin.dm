@@ -81,6 +81,9 @@
 	if(H.mind.has_antag_datum(antag_type))
 		to_chat(H, span_warning(already_has_antag_message()))
 		return FALSE
+	if(LAZYLEN(H.mind.antag_datums))
+		to_chat(H, span_warning(already_has_any_antag_message()))
+		return FALSE
 	var/extra_block = activation_extra_block_reason(H)
 	if(extra_block)
 		to_chat(H, span_warning(extra_block))
@@ -96,6 +99,10 @@
 
 /obj/item/coin/antagtoken/metashop/proc/already_has_antag_message()
 	return "Вы уже связаны с силами, с которыми хотел бы связаться жетон."
+
+/// Текст отказа, если у персонажа уже есть любой антагонизм, а не только тот, что даёт жетон.
+/obj/item/coin/antagtoken/metashop/proc/already_has_any_antag_message()
+	return "Вы уже связаны с силами, которые не позволят жетону дать вам ещё одну роль."
 
 /// Текст причины, по которой жетон нельзя активировать в текущем режиме игры, либо null.
 /// Проверяются и тип геймода, и round_type: не каждый режим, помеченный как Extended, выставляется в SSticker.mode.
