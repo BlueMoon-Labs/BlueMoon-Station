@@ -524,7 +524,7 @@
 	crew.mind_initialize()
 	allocated += crew.mind
 	var/raw = IS_HERETIC(crew)
-	TEST_ASSERT(!raw, "Человек без роли не еретик (IS_HERETIC = [isnull(raw) ? "null" : raw]).")
+	TEST_ASSERT(isnull(raw), "Человек без роли не еретик, а IS_HERETIC - null, не 0 (IS_HERETIC = [isnull(raw) ? "null" : raw]).")
 	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/raw_mindless = IS_HERETIC(mindless)
 	TEST_ASSERT(!raw_mindless, "Тело без разума не еретик (IS_HERETIC = [isnull(raw_mindless) ? "null" : raw_mindless]).")
@@ -540,3 +540,10 @@
 	TEST_ASSERT(!key.down(fake), "Клавиша стиля Пляски у не еретика ничего не делает.")
 	qdel(key)
 	qdel(fake)
+	var/mob/living/carbon/human/avatar = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	avatar.mind_initialize()
+	allocated += avatar.mind
+	ADD_TRAIT(avatar, TRAIT_ACT_AS_HERETIC, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT_NULL(IS_HERETIC(avatar), "Аватар битрана с трейтом еретика не получает датум еретика.")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(avatar), "Рвота аватара битрана не ищет Гнилую плоть.")
+	TEST_ASSERT(!book.attune_book(avatar), "Книга в руках аватара битрана не меняет облик.")
