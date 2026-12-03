@@ -599,7 +599,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/direction = get_dir(here, goal)
 	for(var/step_direction in list(direction, turn(direction, 45), turn(direction, -45)))
 		var/turf/next = get_step(here, step_direction)
-		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !sleepwalk_safe_turf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE))
+		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !sleepwalk_safe_turf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_step_hazard(here, next, step_direction, victim))
 			continue
 		if(victim.Move(next, step_direction))
 			return TRUE
@@ -2193,7 +2193,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 		if(owner.pulledby)
 			return FALSE
 		var/turf/next = get_step_towards(owner, prey)
-		if(!isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(get_turf(owner), get_dir(owner, next)))
+		if(!isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(get_turf(owner), get_dir(owner, next)) || heretic_step_hazard(get_turf(owner), next, get_dir(owner, next), owner))
 			return FALSE
 		return owner.Move(next, get_dir(owner, next))
 	if(world.time < next_strike)
@@ -2437,7 +2437,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 /datum/status_effect/heretic_moon_sleepwalk/proc/follow_route(datum/eldritch_knowledge/base_moon/moon)
 	var/turf/here = get_turf(owner)
 	var/turf/next = route[1]
-	if(!here || !isturf(owner.loc) || owner.buckled || next.z != here.z || get_dist(here, next) != 1 || !moon.sleepwalk_safe_turf(next) || !heretic_diagonal_step_safe(here, get_dir(here, next)))
+	if(!here || !isturf(owner.loc) || owner.buckled || next.z != here.z || get_dist(here, next) != 1 || !moon.sleepwalk_safe_turf(next) || !heretic_diagonal_step_safe(here, get_dir(here, next)) || heretic_step_hazard(here, next, get_dir(here, next), owner))
 		route = null
 		return FALSE
 	if(owner.Move(next, get_dir(here, next)))
@@ -2781,7 +2781,7 @@ GLOBAL_LIST_INIT(heretic_moon_hit_sounds, list('modular_bluemoon/sound/heretic/m
 	var/direction = get_dir(here, goal)
 	for(var/step_direction in list(direction, turn(direction, 45), turn(direction, -45)))
 		var/turf/next = get_step(here, step_direction)
-		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE))
+		if(!next || get_dist(next, goal) >= get_dist(here, goal) || !isopenturf(next) || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_step_hazard(here, next, step_direction, owner))
 			continue
 		if(owner.Move(next, step_direction))
 			return TRUE

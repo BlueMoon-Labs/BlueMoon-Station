@@ -1039,7 +1039,7 @@
 	var/direction = get_dir(from, victim)
 	var/turf/here = get_turf(victim)
 	var/turf/beyond = direction && get_step(here, direction)
-	if(!beyond || isgroundlessturf(beyond) || !heretic_diagonal_step_safe(here, direction) || !victim.Move(beyond, direction))
+	if(!beyond || isgroundlessturf(beyond) || !heretic_diagonal_step_safe(here, direction) || heretic_step_hazard(here, beyond, direction, victim) || !victim.Move(beyond, direction))
 		return FALSE
 	to_chat(victim, span_userdanger("Разомкнутая печать отбрасывает вас!"))
 	return TRUE
@@ -1250,7 +1250,7 @@
 		if(!heretic_can_affect(user, victim, chargecost = 0, notify = FALSE))
 			continue
 		var/turf/beyond = get_step(place, direction)
-		if(beyond && !isgroundlessturf(beyond) && heretic_diagonal_step_safe(place, direction) && victim.Move(beyond, direction))
+		if(beyond && !isgroundlessturf(beyond) && heretic_diagonal_step_safe(place, direction) && !heretic_step_hazard(place, beyond, direction, victim) && victim.Move(beyond, direction))
 			to_chat(victim, span_userdanger("Золотая печать проворачивается на петлях и отбрасывает вас!"))
 		else
 			to_chat(victim, span_userdanger("Золотая печать захлопывается прямо вокруг вас!"))

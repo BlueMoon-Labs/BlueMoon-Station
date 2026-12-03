@@ -494,8 +494,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	animate(dancer, pixel_z = lift, pixel_w = sway, time = 1, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_RELATIVE | ANIMATION_PARALLEL)
 	animate(pixel_z = -lift, pixel_w = -sway, time = strong ? 3 : 2, easing = BOUNCE_EASING, flags = ANIMATION_RELATIVE)
 
-/// Один шаг к цели, без прохода сквозь стены и без шага в пропасть.
-/proc/heretic_dance_step_toward(mob/living/walker, atom/goal)
+/// Один шаг к цели, без прохода сквозь стены и без шага в пропасть; ведомого не заводит в огонь и на мины, сам еретик идёт куда хочет.
+/proc/heretic_dance_step_toward(mob/living/walker, atom/goal, avoid_hazards = TRUE)
 	var/turf/here = get_turf(walker)
 	var/turf/there = get_turf(goal)
 	if(!here || !there || here.z != there.z || get_dist(here, there) <= 1 || !isturf(walker.loc) || walker.buckled || walker.anchored || walker.pulledby)
@@ -503,7 +503,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/direction = get_dir(here, there)
 	for(var/step_direction in list(direction, turn(direction, 45), turn(direction, -45)))
 		var/turf/next = get_step(here, step_direction)
-		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || get_dist(next, there) >= get_dist(here, there) || next.is_blocked_turf(exclude_mobs = TRUE))
+		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || get_dist(next, there) >= get_dist(here, there) || next.is_blocked_turf(exclude_mobs = TRUE) || (avoid_hazards && heretic_step_hazard(here, next, step_direction, walker)))
 			continue
 		if(walker.Move(next, step_direction))
 			return TRUE

@@ -62,7 +62,7 @@
 		return FALSE
 	for(var/direction in shuffle(GLOB.alldirs.Copy()))
 		var/turf/next = get_step(walker, direction)
-		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(get_turf(walker), direction) || next.is_blocked_turf(exclude_mobs = TRUE))
+		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(get_turf(walker), direction) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_step_hazard(get_turf(walker), next, direction, walker))
 			continue
 		if(walker.Move(next, direction))
 			return TRUE
@@ -328,7 +328,7 @@
 	var/turf/here = get_turf(owner)
 	if(length(route))
 		var/turf/next = route[1]
-		if(next.z == here.z && get_dist(here, next) == 1 && !isgroundlessturf(next) && heretic_diagonal_step_safe(here, get_dir(here, next)) && owner.Move(next, get_dir(here, next)))
+		if(next.z == here.z && get_dist(here, next) == 1 && !isgroundlessturf(next) && heretic_diagonal_step_safe(here, get_dir(here, next)) && !heretic_step_hazard(here, next, get_dir(here, next), owner) && owner.Move(next, get_dir(here, next)))
 			route.Cut(1, 2)
 			route_misses = 0
 			return
@@ -619,7 +619,7 @@
 		qdel(src)
 		return
 	var/turf/next = get_step(owner, movement_dir)
-	if(next && !isgroundlessturf(next) && heretic_diagonal_step_safe(get_turf(owner), movement_dir))
+	if(next && !isgroundlessturf(next) && heretic_diagonal_step_safe(get_turf(owner), movement_dir) && !heretic_step_hazard(get_turf(owner), next, movement_dir, owner))
 		new /obj/effect/temp_visual/heretic_dance_bone_steps(get_turf(owner), movement_dir)
 		INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dance_move), owner, next, movement_dir)
 	var/drain = min(stamina_per_step, HERETIC_DANCE_HOROVOD_STAMINA_CAP - stamina_dealt)

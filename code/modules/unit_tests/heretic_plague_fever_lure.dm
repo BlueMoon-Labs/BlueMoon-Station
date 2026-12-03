@@ -172,7 +172,7 @@
 	pipes_spell.remove_ranged_ability()
 	TEST_ASSERT(!length(pipes_spell.hint_images) && !pipes_spell.hinted_user, "Опущенная рука снимает обводку и не держит еретика.")
 	var/miss = pipes_k.pipes_block_reason(user, heretic_lead_test_spot(0, 5))
-	TEST_ASSERT(findtext(miss, "Укажите") && findtext(miss, GLOB.heretic_mansus_directions["[get_dir(user, exit)]"]) && findtext(miss, "в [get_dist(user, exit)] клетках"), "Промах называет ближайшую годную решётку: [miss]")
+	TEST_ASSERT(findtext(miss, "Укажите") && findtext(miss, GLOB.heretic_mansus_directions["[get_dir(user, exit)]"]) && findtext(miss, "в [get_dist(user, exit)] клетках ([get_area_name(exit, TRUE)])"), "Промах называет ближайшую годную решётку и её отсек: [miss]")
 	var/near_miss = pipes_k.pipes_block_reason(user, near_vent)
 	TEST_ASSERT(findtext(near_miss, "ближе") && findtext(near_miss, "в [get_dist(user, exit)] клетках"), "Отказ по близкой решётке тоже подсказывает годную: [near_miss]")
 	qdel(exit)
@@ -182,3 +182,126 @@
 	pipes_spell.on_activation(user)
 	TEST_ASSERT(!length(pipes_spell.hint_images), "Без годных решёток обводки нет.")
 	pipes_spell.remove_ranged_ability()
+
+/// Подставной клиент: у тестовых мобов настоящего нет, а обводка живёт в client.images.
+/datum/heretic_test_hint_viewer
+	var/list/images = list()
+
+/// Игрок вышел из тела или тело удалено - обводка снимается с того клиента, которому её показали, и клиент не держится.
+/datum/unit_test/heretic_plague_pipes_hints_viewer_gone/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_pipes))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/pipes_spell = locate() in user.mind.spell_list
+	user.forceMove(heretic_lead_test_spot(0, 2))
+	allocate(/obj/machinery/atmospherics/components/unary/vent_pump, heretic_lead_test_spot(0, 1))
+	allocate(/obj/machinery/atmospherics/components/unary/vent_scrubber, heretic_lead_test_spot(5, 5))
+	var/datum/heretic_test_hint_viewer/viewer = new
+	plague_test_aim(pipes_spell, user)
+	pipes_spell.on_activation(user)
+	TEST_ASSERT(length(pipes_spell.hint_images), "Обводка показана.")
+	viewer.images += pipes_spell.hint_images
+	pipes_spell.hinted_client = viewer
+	SEND_SIGNAL(user, COMSIG_MOB_LOGOUT)
+	TEST_ASSERT(!length(viewer.images), "Вышедший игрок не уносит обводку на призрака: [length(viewer.images)]")
+	TEST_ASSERT(!pipes_spell.hinted_client && !pipes_spell.hinted_user && !length(pipes_spell.hint_images), "После выхода спелл не держит ни клиента, ни тела, ни образов.")
+	pipes_spell.on_activation(user)
+	viewer.images += pipes_spell.hint_images
+	pipes_spell.hinted_client = viewer
+	pipes_spell.remove_ranged_ability()
+	TEST_ASSERT(!length(viewer.images) && !pipes_spell.hinted_client, "Опущенная рука снимает обводку с клиента.")
+	pipes_spell.on_activation(user)
+	viewer.images += pipes_spell.hint_images
+	pipes_spell.hinted_client = viewer
+	qdel(user)
+	TEST_ASSERT(!length(viewer.images), "Удалённое тело не оставляет обводку у клиента: [length(viewer.images)]")
+	TEST_ASSERT(!pipes_spell.hinted_client && !length(pipes_spell.hint_images), "После удаления тела спелл не держит ни клиента, ни образов.")
+
+/// Носитель стадии 1 с записью чата на spot, в жару приманки; с ssd_key - отключившийся игрок.
+/datum/unit_test/proc/plague_test_probe_lured(datum/eldritch_knowledge/base_plague/plague, datum/eldritch_knowledge/spell/plague_fever/fever_k, turf/spot, ssd_key)
+	var/mob/living/carbon/human/echo_chat_probe/victim = allocate(/mob/living/carbon/human/echo_chat_probe, spot)
+	victim.mind_initialize()
+	if(ssd_key)
+		victim.key = ssd_key
+	plague.infect_host(victim, 1)
+	victim.apply_status_effect(/datum/status_effect/heretic_plague_fever_lure, plague, fever_k)
+	return victim
+
+/// Жар не ведёт в огонь и в поле сдерживания, даже углом диагонали, и ведомый шарахается вслух один раз за жар.
+/datum/unit_test/heretic_plague_fever_lure_hazard/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_septic_heretic()
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_fever/fever_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_fever)
+	var/turf/start = heretic_lead_test_spot(5, 2)
+	var/turf/danger = heretic_lead_test_spot(4, 2)
+	var/obj/effect/hotspot/fire = allocate(/obj/effect/hotspot, danger)
+	var/mob/living/carbon/human/echo_chat_probe/victim = plague_test_probe_lured(plague, fever_k, start)
+	var/datum/status_effect/heretic_plague_fever_lure/lure = victim.has_status_effect(/datum/status_effect/heretic_plague_fever_lure)
+	TEST_ASSERT_NOTNULL(lure, "Жар наложен.")
+	TEST_ASSERT(locate(/obj/effect/hotspot) in danger, "Огонь горит на пути.")
+	lure.tick()
+	TEST_ASSERT(get_turf(victim) == start, "Жар не ведёт в огонь и не огибает его по диагонали через огонь: [victim.x],[victim.y].")
+	TEST_ASSERT_EQUAL(victim.count_shown("шарахаются от огня"), 1, "Ведомый шарахается от огня, и сказано это один раз.")
+	qdel(fire)
+	var/obj/machinery/field/containment/field = allocate(/obj/machinery/field/containment, danger)
+	lure.tick()
+	TEST_ASSERT(get_turf(victim) == start, "Жар не ведёт в поле сдерживания: [victim.x],[victim.y].")
+	TEST_ASSERT(!victim.count_shown("шарахаются от силового поля"), "Второй раз за жар ведомый не кричит о шараханье.")
+	qdel(field)
+	lure.tick()
+	TEST_ASSERT(victim.x == start.x - 1 && victim.y == start.y, "Без опасности жар ведёт снова: [victim.x],[victim.y].")
+
+/// Отключившегося игрока жар не ведёт, вернувшегося - ведёт.
+/datum/unit_test/heretic_plague_fever_lure_ssd/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_septic_heretic()
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_fever/fever_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_fever)
+	var/turf/start = heretic_lead_test_spot(5, 2)
+	var/mob/living/carbon/human/echo_chat_probe/victim = plague_test_probe_lured(plague, fever_k, start, "unit_test_plague_lure_ssd")
+	var/datum/status_effect/heretic_plague_fever_lure/lure = victim.has_status_effect(/datum/status_effect/heretic_plague_fever_lure)
+	TEST_ASSERT_NOTNULL(lure, "Жар наложен.")
+	lure.tick()
+	TEST_ASSERT(get_turf(victim) == start, "Отключившегося игрока жар не ведёт: [victim.x],[victim.y].")
+	victim.mock_client = new /datum/client_interface()
+	lure.tick()
+	victim.mock_client = null
+	TEST_ASSERT(victim.x == start.x - 1 && victim.y == start.y, "Вернувшегося игрока жар ведёт: [victim.x],[victim.y].")
+
+/// Застряв на половине диагонали, ведомый засчитывает шаг и не делает второго за тот же тик.
+/datum/unit_test/heretic_plague_fever_lure_partial_step/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_septic_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_fever/fever_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_fever)
+	user.forceMove(heretic_lead_test_spot(1, 0))
+	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(4, 3))
+	plague.infect_host(victim, 1)
+	var/datum/heretic_test_second_step_block/block = new
+	block.RegisterSignal(victim, COMSIG_MOVABLE_PRE_MOVE, TYPE_PROC_REF(/datum/heretic_test_second_step_block, on_pre_move))
+	var/datum/status_effect/heretic_plague_fever_lure/lure = victim.apply_status_effect(/datum/status_effect/heretic_plague_fever_lure, plague, fever_k)
+	block.UnregisterSignal(victim, COMSIG_MOVABLE_PRE_MOVE)
+	TEST_ASSERT_NOTNULL(lure, "Жар наложен.")
+	TEST_ASSERT(get_turf(victim) == heretic_lead_test_spot(4, 2), "Застряв на половине диагонали, ведомый не делает второго шага за тик: [victim.x],[victim.y].")
+	TEST_ASSERT_EQUAL(lure.steps_left, HERETIC_PLAGUE_FEVER_LURE_STEPS - 1, "Половина диагонали засчитана одним шагом.")
+
+/// Исчез лекарь мора - ведомый узнаёт, что ноги снова слушаются.
+/datum/unit_test/heretic_plague_fever_lure_holder_gone/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_septic_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_plague/plague = plague_test_knowledge(heretic)
+	var/datum/eldritch_knowledge/spell/plague_fever/fever_k = heretic.get_knowledge(/datum/eldritch_knowledge/spell/plague_fever)
+	var/mob/living/carbon/human/echo_chat_probe/victim = plague_test_probe_lured(plague, fever_k, heretic_lead_test_spot(5, 4))
+	var/datum/status_effect/heretic_plague_fever_lure/lure = victim.has_status_effect(/datum/status_effect/heretic_plague_fever_lure)
+	TEST_ASSERT_NOTNULL(lure, "Жар наложен.")
+	lure.on_holder_deleted(user)
+	TEST_ASSERT(QDELETED(lure), "Исчез лекарь - жар кончился.")
+	TEST_ASSERT_EQUAL(victim.count_shown("ноги снова слушаются"), 1, "Ведомый узнаёт, что ноги снова слушаются.")
+
+/// Блокирует вторую половину диагонального шага: моб застревает на угловой клетке.
+/datum/heretic_test_second_step_block
+
+/datum/heretic_test_second_step_block/proc/on_pre_move(atom/movable/source, atom/newloc)
+	SIGNAL_HANDLER
+	if(source.moving_diagonally == SECOND_DIAG_STEP)
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+	return NONE

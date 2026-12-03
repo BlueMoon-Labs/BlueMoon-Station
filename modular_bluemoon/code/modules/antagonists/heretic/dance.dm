@@ -321,7 +321,7 @@
 	var/turf/there = get_turf(target)
 	if(!here || !there || here.z != there.z || get_dist(here, there) != 2 || !heretic_edge_line_clear(here, there))
 		return
-	if(!heretic_dance_step_toward(user, target) || !user.Adjacent(target))
+	if(!heretic_dance_step_toward(user, target, FALSE) || !user.Adjacent(target))
 		return
 	lunge_until = 0
 	var/obj/item/melee/sickly_blade/dance/blade = user.get_active_held_item()

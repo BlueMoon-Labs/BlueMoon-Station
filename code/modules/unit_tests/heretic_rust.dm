@@ -592,6 +592,12 @@
 		TEST_ASSERT(hint.loc in hinted, "Метка стоит на годной клетке.")
 	spell.on_deactivation(null)
 	TEST_ASSERT(!length(spell.hint_images), "Снятие выбора убирает подсветку.")
+	var/datum/heretic_test_hint_viewer/viewer = new
+	spell.on_activation(user)
+	viewer.images += spell.hint_images
+	spell.hinted_client = viewer
+	SEND_SIGNAL(user, COMSIG_MOB_LOGOUT)
+	TEST_ASSERT(!length(viewer.images) && !spell.hinted_client && !spell.hinted_user, "Вышедший игрок не уносит подсветку на призрака, спелл не держит его клиента.")
 	var/obj/structure/heretic_rust_formation/wall = heretic_rust_raise_formation(user, beside)
 	TEST_ASSERT(istype(wall), "Стена встаёт у ржавчины.")
 	TEST_ASSERT(istype(beside, /turf/open/floor/plating/rust) && wall.loc == beside, "Клетка под стеной сначала ржавеет.")

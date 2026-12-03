@@ -263,7 +263,7 @@
 
 /datum/status_effect/heretic_plague_fever/proc/on_holder_deleted(datum/source)
 	SIGNAL_HANDLER
-	release()
+	release("лекарь мора исчез")
 
 /// reason - со строчной буквы, без точки: «Жар у X спадает: reason.»
 /datum/status_effect/heretic_plague_fever/proc/release(reason)
@@ -335,6 +335,7 @@
 	var/mob/living/holder
 	var/applied = FALSE
 	var/released = FALSE
+	var/shied = FALSE
 	var/steps_left = HERETIC_PLAGUE_FEVER_LURE_STEPS
 	var/next_cough = 0
 	var/mutable_appearance/swirl
@@ -383,9 +384,9 @@
 		sick.fit(HERETIC_PLAGUE_FIT_COUGH)
 	step_toward_holder()
 
-/// Ведомый идёт сам, только пока ничто его не держит и он на ногах.
+/// Ведомый идёт сам, только пока ничто его не держит, он на ногах и игрок не отключился.
 /datum/status_effect/heretic_plague_fever_lure/proc/can_walk()
-	if(owner.stat != CONSCIOUS || !isturf(owner.loc) || owner.buckled || owner.pulledby || owner.lying || owner.resting || LAZYLEN(owner.targeted_by))
+	if(owner.stat != CONSCIOUS || (owner.key && !GET_CLIENT(owner)) || !isturf(owner.loc) || owner.buckled || owner.pulledby || owner.lying || owner.resting || LAZYLEN(owner.targeted_by))
 		return FALSE
 	if(owner.incapacitated() || owner.IsImmobilized() || owner.IsKnockdown() || owner.IsSleeping() || HAS_TRAIT(owner, TRAIT_HERETIC_CAPTURE_HOLD))
 		return FALSE
@@ -404,7 +405,14 @@
 		var/turf/next = get_step(here, step_direction)
 		if(!heretic_plague_lure_step_safe(here, next, step_direction) || get_dist(next, goal) >= get_dist(here, goal))
 			continue
-		if(owner.Move(next, step_direction) && owner.loc == next)
+		var/hazard = heretic_step_hazard(here, next, step_direction, owner)
+		if(hazard)
+			if(!shied)
+				shied = TRUE
+				owner.visible_message(span_warning("[owner] в жару шарахается от [hazard]."), span_warning("Ноги сами шарахаются от [hazard]."))
+			continue
+		owner.Move(next, step_direction)
+		if(owner.loc != here)
 			steps_left--
 			return TRUE
 	return FALSE
@@ -412,6 +420,7 @@
 /datum/status_effect/heretic_plague_fever_lure/proc/on_help(datum/source, mob/living/helper)
 	SIGNAL_HANDLER
 	if(isliving(helper) && helper != owner && !IS_HERETIC(helper) && !IS_HERETIC_MONSTER(helper))
+		log_game("[key_name(helper)] встряской сбивает жар Мора у [key_name(owner)] в [AREACOORD(owner)].")
 		release("[helper] встряхивает [owner]")
 	return NONE
 
@@ -441,7 +450,7 @@
 
 /datum/status_effect/heretic_plague_fever_lure/proc/on_holder_deleted(datum/source)
 	SIGNAL_HANDLER
-	release()
+	release("лекарь мора исчез")
 
 /// reason - со строчной буквы, без точки.
 /datum/status_effect/heretic_plague_fever_lure/proc/release(reason)
@@ -479,7 +488,7 @@
 	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
 	icon_state = "plague_fever"
 
-/// Шаг ведомого жаром: только на открытую клетку с полом, без космоса, пропасти, лавы, закрытых дверей и окон.
+/// Шаг ведомого жаром: только на открытую клетку с полом, без космоса, пропасти, лавы, закрытых дверей и окон. Проходимую опасность (огонь, поле, мины) отдельно проверяет heretic_step_hazard.
 /proc/heretic_plague_lure_step_safe(turf/here, turf/next, direction)
 	if(!here || !isopenturf(next) || isgroundlessturf(next) || next.is_blocked_turf(exclude_mobs = TRUE) || heretic_plague_tile_crowded(next))
 		return FALSE
@@ -746,7 +755,7 @@
 			best = vent
 	if(!best)
 		return "В [HERETIC_PLAGUE_PIPES_MIN_RANGE]-[HERETIC_PLAGUE_PIPES_RANGE] клетках подходящих решёток нет."
-	return "Ближайшая подходящая - [GLOB.heretic_mansus_directions["[get_dir(user, best)]"]], в [get_dist(user, best)] клетках."
+	return "Ближайшая подходящая - [GLOB.heretic_mansus_directions["[get_dir(user, best)]"]], в [get_dist(user, best)] клетках ([get_area_name(best, TRUE)])."
 
 /proc/heretic_plague_exit_reach(mob/living/user, atom/vent, any_near = FALSE)
 	var/distance = get_dist(user, vent)
@@ -967,6 +976,8 @@
 /obj/effect/proc_holder/spell/pointed/heretic_plague/pipes
 	var/list/image/hint_images = list()
 	var/datum/weakref/hinted_user
+	/// Клиент, которому показана обводка: в Logout у моба его уже нет, а снять образы надо.
+	var/client/hinted_client
 
 /obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/Destroy()
 	clear_hints()
@@ -998,14 +1009,16 @@
 			hint.overlays += edge
 			hint.overlays += emissive_appearance(edge_icon, edge, offset_spokesman = spot)
 		hint_images += hint
-	user.client?.images += hint_images
+	hinted_client = user.client
+	hinted_client?.images += hint_images
 
 /obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/clear_hints()
-	var/mob/living/user = hinted_user?.resolve()
+	var/mob/living/user = hinted_user?.hard_resolve()
 	hinted_user = null
 	if(user)
 		UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_LOGOUT, COMSIG_PARENT_QDELETING))
-		user.client?.images -= hint_images
+	hinted_client?.images -= hint_images
+	hinted_client = null
 	hint_images.Cut()
 
 /obj/effect/proc_holder/spell/pointed/heretic_plague/pipes/proc/on_hinted_moved(mob/living/source)

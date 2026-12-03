@@ -2234,6 +2234,23 @@
 	vertical.ChangeTurf(vertical_type, flags = CHANGETURF_INHERIT_AIR)
 	TEST_ASSERT(!(vertical in probe.visited), "Спящая не проходит через лаву на диагонали.")
 
+/// Сомнамбула и огонёк не заводят ведомого в огонь.
+/datum/unit_test/heretic_moon_sleepwalk_fire_hazard/Run()
+	var/datum/antagonist/heretic/heretic = make_moon_path_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_moon/moon = heretic.get_knowledge(/datum/eldritch_knowledge/base_moon)
+	var/turf/origin = get_turf(user)
+	var/mob/living/carbon/human/walker = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/turf/burning = locate(origin.x + 1, origin.y + 1, origin.z)
+	var/obj/effect/hotspot/fire = allocate(/obj/effect/hotspot, burning)
+	var/datum/unit_test_move_probe/probe = allocate(/datum/unit_test_move_probe)
+	probe.RegisterSignal(walker, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/unit_test_move_probe, on_moved))
+	moon.sleepwalk_step(walker, user)
+	probe.UnregisterSignal(walker, COMSIG_MOVABLE_MOVED)
+	qdel(fire)
+	TEST_ASSERT(!(burning in probe.visited), "Спящая не шагает в огонь.")
+	TEST_ASSERT_NULL(heretic_step_hazard(get_turf(walker), burning, SOUTHWEST, walker), "Погасший огонь больше не опасность.")
+
 /// Безумная без людей рядом приходит в себя за 3 секунды, а на учебной арене бросается и на манекен без игрока.
 /datum/unit_test/heretic_moon_madness_without_prey/Run()
 	var/datum/antagonist/heretic/heretic = make_moon_path_heretic()

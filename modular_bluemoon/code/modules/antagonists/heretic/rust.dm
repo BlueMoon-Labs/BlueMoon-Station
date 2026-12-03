@@ -658,6 +658,8 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	deactive_msg = "Ржавчина оседает обратно в пол."
 	var/list/hint_images = list()
 	var/datum/weakref/hinted_user
+	/// Клиент, которому показана обводка: в Logout у моба его уже нет, а снять образы надо.
+	var/client/hinted_client
 
 /obj/effect/proc_holder/spell/pointed/rust_formation/Destroy()
 	clear_hints()
@@ -682,6 +684,7 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 		return
 	hinted_user = WEAKREF(user)
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_hinted_moved), override = TRUE)
+	RegisterSignal(user, list(COMSIG_MOB_LOGOUT, COMSIG_PARENT_QDELETING), PROC_REF(on_hinted_gone), override = TRUE)
 	var/list/tiles = hint_tiles(user)
 	var/static/list/edge_states = list("[NORTH]" = "space_protection_south", "[SOUTH]" = "space_protection_north", "[EAST]" = "space_protection_west", "[WEST]" = "space_protection_east")
 	var/edge_icon = 'modular_bluemoon/icons/obj/heretic_oldpath_effects.dmi'
@@ -696,14 +699,16 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 			hint.overlays += edge_states["[direction]"]
 			hint.overlays += emissive_appearance(edge_icon, edge_states["[direction]"], offset_spokesman = place)
 		hint_images += hint
-	user.client?.images += hint_images
+	hinted_client = user.client
+	hinted_client?.images += hint_images
 
 /obj/effect/proc_holder/spell/pointed/rust_formation/proc/clear_hints()
-	var/mob/living/user = hinted_user?.resolve()
+	var/mob/living/user = hinted_user?.hard_resolve()
 	hinted_user = null
 	if(user)
-		UnregisterSignal(user, COMSIG_MOVABLE_MOVED)
-		user.client?.images -= hint_images
+		UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_LOGOUT, COMSIG_PARENT_QDELETING))
+	hinted_client?.images -= hint_images
+	hinted_client = null
 	hint_images.Cut()
 
 /obj/effect/proc_holder/spell/pointed/rust_formation/proc/on_hinted_moved(mob/living/source)
@@ -712,6 +717,10 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 		show_hints(source)
 	else
 		clear_hints()
+
+/obj/effect/proc_holder/spell/pointed/rust_formation/proc/on_hinted_gone(mob/living/source)
+	SIGNAL_HANDLER
+	clear_hints()
 
 /obj/effect/proc_holder/spell/pointed/rust_formation/can_cast(mob/user, skipcharge, silent)
 	usable_while_grabbed = heretic_subpath_of(user) == HERETIC_SUBPATH_RUST_SHOE
