@@ -86,7 +86,7 @@
 	sky_source = null
 	return ..()
 
-/// Облик решает, где копится Сумрак: Лик на свету, Крыло в тени; святая вода в крови и часовня не дают копить.
+/// Облик решает, где Сумрак копится быстро: Лик на свету, Крыло в тени, вне стихии - медленно; святая вода в крови и часовня не дают копить.
 /datum/unit_test/heretic_dusk_forms/Run()
 	var/datum/eldritch_knowledge/base_dusk/dusk = allocate_dusk()
 	var/mob/living/carbon/human/user = dusk.dusk_body
@@ -103,22 +103,25 @@
 	TEST_ASSERT(!user.has_movespeed_modifier(/datum/movespeed_modifier/heretic_dusk_face), "Крыло на свету не получает скорость Лика.")
 	COOLDOWN_RESET(dusk, gather)
 	dusk_tick(dusk)
-	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 1, "Крыло на свету не копит.")
+	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 2, "Крыло на свету копит, но медленно.")
+	TEST_ASSERT(!dusk.gather_fast(), "Свет для Крыла - чужая стихия.")
 	dusk_light(user, 0)
+	COOLDOWN_RESET(dusk, gather)
 	dusk_tick(dusk)
-	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 2, "Крыло в тени копит.")
+	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 3, "Крыло в тени копит.")
+	TEST_ASSERT(dusk.gather_fast(), "Тень для Крыла - своя стихия.")
 	TEST_ASSERT(user.has_movespeed_modifier(/datum/movespeed_modifier/heretic_dusk_wing), "Крыло в тени быстрее.")
 	user.reagents.add_reagent(/datum/reagent/water/holywater, 5)
 	COOLDOWN_RESET(dusk, gather)
 	dusk_tick(dusk)
-	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 2, "Святая вода в крови не даёт копить.")
+	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 3, "Святая вода в крови не даёт копить.")
 	TEST_ASSERT_EQUAL(dusk.dusk_cost(1), 2, "Святая вода в крови делает приём дороже на единицу.")
 	user.reagents.del_reagent(/datum/reagent/water/holywater)
 	heretic_test_area(get_turf(user), /area/service/chapel/main)
 	COOLDOWN_RESET(dusk, gather)
 	dusk_tick(dusk)
 	TEST_ASSERT(dusk.in_holy_ground, "Часовня - святая земля.")
-	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 2, "В часовне Сумрак не копится.")
+	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_START + 3, "В часовне Сумрак не копится.")
 	TEST_ASSERT_NULL(dusk.cast_block_reason(user), "До вознесения часовня приёмы не запирает.")
 
 /// Крылья режут урон спереди, сзади и сбоку Крыло получает полный, Лик - полный спереди; нулевой жезл бьёт сильнее и сбивает заряд Шага.
@@ -371,6 +374,8 @@
 	dusk_learn(dusk, /datum/eldritch_knowledge/spell/dusk_step)
 	user.setDir(EAST)
 	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(6, 2))
+	dusk_light_all(0)
+	dusk_tick(dusk)
 	var/reason = dusk.beam_block_reason(user, victim, FALSE)
 	TEST_ASSERT(findtext(reason, "нет заговорённых ламп") && findtext(reason, "«Помощь»"), "Без ламп отказ говорит, как их заговорить: [reason]")
 	var/obj/machinery/light/small/far = allocate(/obj/machinery/light/small, heretic_lead_test_spot(-2, 2))
@@ -697,7 +702,7 @@
 	dusk.set_form(HERETIC_DUSK_FORM_WING)
 	dusk_light(user, 1)
 	dusk_tick(dusk)
-	TEST_ASSERT(dusk.can_gather(), "С Фонарём Крыло копит Сумрак и на свету.")
+	TEST_ASSERT(dusk.gather_fast(), "С Фонарём Крыло копит Сумрак в полную силу и на свету.")
 	TEST_ASSERT(HAS_TRAIT(user, TRAIT_TRUE_NIGHT_VISION), "Фонарь в руке даёт видеть в темноте.")
 	var/obj/machinery/light/small/lamp = allocate(/obj/machinery/light/small, heretic_lead_test_spot(2, 2))
 	lamp.on = TRUE
@@ -1496,6 +1501,7 @@
 	TEST_ASSERT_EQUAL(length(dusk.rot), HERETIC_DUSK_ROT_CARRIERS, "Хозяин знает всех носителей.")
 	dusk.combat_resource = 0
 	COOLDOWN_RESET(dusk, rot_feed)
+	COOLDOWN_START(dusk, gather, 1 MINUTES)
 	dusk_tick(dusk)
 	TEST_ASSERT_EQUAL(dusk.combat_resource, HERETIC_DUSK_ROT_CARRIERS, "Каждый носитель кормит хозяина единицей Сумрака.")
 	dusk_reagent_splash(first, /datum/reagent/space_cleaner)

@@ -361,6 +361,7 @@
 #include "heretic_comfort_tails.dm"
 #include "heretic_core_ritual.dm"
 #include "heretic_dusk.dm"
+#include "heretic_dusk_flexibility.dm"
 #include "heretic_dusk_hud_comfort.dm"
 #include "heretic_dusk_play_comfort.dm"
 #include "heretic_dusk_review_fix.dm"

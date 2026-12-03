@@ -15,5 +15,16 @@
 #define HERETIC_DUSK_FACE_BURN 4
 #define HERETIC_DUSK_ROT_QUILL_TOX 4
 #define HERETIC_DUSK_QUILL_CALL_COOLDOWN (2 SECONDS)
+/// Не в своей стихии облика Сумрак копится во столько раз медленнее.
+#define HERETIC_DUSK_SLOW_GATHER 2
+/// Свет в лицо Крылу даёт единицу Сумрака не чаще этого.
+#define HERETIC_DUSK_TORCH_DRINK_GAP (10 SECONDS)
+/// Хватка Мансуса в Крыле гасит переносной свет цели: фонарики, КПК и факелы не зажечь это время.
+#define HERETIC_DUSK_GRASP_DOUSE (30 SECONDS)
+/// Хватка по своей заговорённой лампе гасит её на это время.
+#define HERETIC_DUSK_LAMP_SNUFF (60 SECONDS)
+/// Без своей лампы Луч бьёт сам Лик на освещённой клетке: не дальше и слабее.
+#define HERETIC_DUSK_SELF_BEAM_RANGE 3
+#define HERETIC_DUSK_SELF_BEAM_DAMAGE 8
 /// Набор звуков удара Пером: им же бьют перья Веера.
 #define HERETIC_DUSK_HIT_SFX "heretic_dusk_hit"

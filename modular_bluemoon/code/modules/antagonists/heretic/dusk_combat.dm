@@ -19,6 +19,7 @@
 	var/obj/effect/proc_holder/spell/self/heretic_dusk/quill_call/quill_call
 	COOLDOWN_DECLARE(form_strike)
 	COOLDOWN_DECLARE(light_drink)
+	COOLDOWN_DECLARE(torch_drink)
 
 /datum/eldritch_knowledge/base_dusk/proc/combat_body_gain(mob/living/user)
 	RegisterSignals(user, list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE), PROC_REF(on_body_staggered))

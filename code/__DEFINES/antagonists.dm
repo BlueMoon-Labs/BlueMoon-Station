@@ -918,7 +918,7 @@ GLOBAL_LIST_EMPTY(living_heart_cache)	//A list of all living hearts in existance
 #define HERETIC_DUSK_WING_SIGHT_CUTOFFS list(8, 12, 24)
 #define HERETIC_DUSK_WING_DARKSIGHT 8
 /// Фонарь в лицо или вспышка рядом гасят тёмное зрение Сумрака.
-#define HERETIC_DUSK_SIGHT_SNUFF (5 SECONDS)
+#define HERETIC_DUSK_SIGHT_SNUFF (3 SECONDS)
 #define HERETIC_DUSK_SIGHT_FLASH_RANGE 5
 #define HERETIC_DUSK_LANTERN_RANGE 3
 #define HERETIC_DUSK_LANTERN_LAMPS 3

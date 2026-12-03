@@ -1269,7 +1269,14 @@
 	var/strike = world.time < strike_until
 	indicator.base_color = face ? HERETIC_DUSK_HUD_FACE : HERETIC_DUSK_HUD_WING
 	var/holy_block = holy_gather_block()
-	var/letter_color = can_gather() ? (face ? "#ffd479" : "#c2b0ff") : (holy_block ? HERETIC_DUSK_HUD_HOLY : "#8d8794")
+	var/letter_color
+	switch(gather_state())
+		if(2)
+			letter_color = face ? "#ffd479" : "#c2b0ff"
+		if(1)
+			letter_color = face ? "#b39762" : "#8a7fb8"
+		else
+			letter_color = holy_block ? HERETIC_DUSK_HUD_HOLY : "#8d8794"
 	var/static/list/charge_letters = list("step" = "Ш", "descent" = "Н")
 	var/list/counters = list()
 	for(var/key in charge_letters)

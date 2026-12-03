@@ -318,7 +318,9 @@
 	var/mob/living/carbon/human/user = dusk.dusk_body
 	user.setDir(EAST)
 	var/mob/living/carbon/human/victim = heretic_lead_test_crew(heretic_lead_test_spot(3, 2))
-	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Без ламп Луч не бьёт.")
+	dusk_light_all(0)
+	dusk_tick(dusk)
+	TEST_ASSERT(!dusk.lamp_beam(user, victim), "Без ламп Луч в тени не бьёт.")
 	TEST_ASSERT_NULL(dusk.lamp_hint, "Без ламп подсвечивать нечего.")
 	var/obj/machinery/light/small/near = allocate(/obj/machinery/light/small, heretic_lead_test_spot(5, 2))
 	TEST_ASSERT(dusk.hex_lamp(user, near), "Лампа заговорена: [dusk.grasp_failure_reason]")

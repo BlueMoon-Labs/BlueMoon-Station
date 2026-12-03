@@ -126,7 +126,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	for(var/obj/item/item in bearer.held_items)
 		if(heretic_dusk_light_item(item))
 			. += item
-	for(var/obj/item/item in list(bearer.head, bearer.wear_suit, bearer.belt))
+	for(var/obj/item/item in list(bearer.head, bearer.wear_suit, bearer.belt, bearer.wear_id, bearer.l_store, bearer.r_store, bearer.s_store))
 		if(heretic_dusk_light_item(item))
 			. += item
 
@@ -136,14 +136,14 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	innate_type = /datum/heretic_innate/dusk
 	name = "Сумрак"
 	tagline = "Падший ангел двух ликов: Лик слепит светом, Крыло хватает чужие тени, святое его жжёт."
-	craft_summary = "Хватка в «Помощи» заговаривает лампу: она мигает при прохожих, бьёт лучом и принимает Шаг в тень."
+	craft_summary = "Хватка в «Помощи» заговаривает лампу: мигает при прохожих, бьёт лучом, ведёт Шаг и гаснет по Хватке."
 	capture_summary = "Хватка тени в облике Крыла прибивает цель к полу: в тени на 10 секунд, на свету на 5; сердце уводит её вниз."
 	escape_summary = "Шаг в тень в облике Крыла ставит за человека в 9 клетках, на дальнюю от вас сторону, или к лампе; 2 заряда."
 	strength_points = list(
-		"Лик копит Сумрак на свету и жжёт Пером, Крыло копит его в тени, видит во тьме и хватает тени.",
+		"Лик копит Сумрак на свету и жжёт Пером, Крыло - в тени, видит во тьме и гасит Хваткой чужие фонари.",
 		"Смена облика во «Вреде» бьёт врагов перьями или нимбом, каждый третий удар Пером - разрез, Перо возвращается.",
 		"Крылья закрывают Крыло спереди: удары и выстрелы в лицо слабее на 50%; Лик пьёт лазер в лицо.",
-		"Заговорённая лампа мигает на прохожих и бьёт лучом в того, на кого смотрит Лик.",
+		"Заговорённая лампа мигает на прохожих, бьёт лучом и гаснет по Хватке; вблизи на свету Лик бьёт лучом и сам.",
 		"На четвёртой ступени Завет: Нимб слепит и жжёт светом, Крыло бьёт из тени, Скверна заражает и гноит раны.",
 		"Хватка тени прибивает цель к полу и на свету, а Крыло с Пером утягивает прибитую в тень и лечится.",
 	)
@@ -200,7 +200,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	sky_texture_angle = 0
 	sky_loop = 'modular_bluemoon/sound/heretic/sky/dusk_loop.ogg'
 	sky_event_sound = 'modular_bluemoon/sound/heretic/sky/dusk_event.ogg'
-	combat_practice = "Смените облик кнопкой «Смена облика»: Лик копит Сумрак на свету, Крыло - в тени, а первый удар Пером падшего после смены - Удар из тени. Хваткой в «Помощи» заговорите лампу полигона и ударьте ею мишень кнопкой «Луч лампы (Лик)». Пусть напарник постреляет в Крыло спереди и сзади: спереди урон слабее. Кнопка «Шаг в тень (Крыло)» ставит вас за мишень для нового Удара из тени. Изучив Хватку тени, прибейте мишень к полу и утяните её в тень Пером в «Схватить»; напарник растолкает её за 2 секунды. На четвёртой ступени кнопка «Завет» выбирает Нимб, Крыло или Скверну, а путь на полигоне можно подготовить заново. Пошагово приёмы ведёт кнопка «Урок Сумрака»."
+	combat_practice = "Смените облик кнопкой «Смена облика»: Лик копит Сумрак на свету, Крыло - в тени, в чужой стихии вдвое медленнее, а первый удар Пером падшего после смены - Удар из тени. Хваткой в «Помощи» заговорите лампу полигона и ударьте ею мишень кнопкой «Луч лампы (Лик)». Пусть напарник постреляет в Крыло спереди и сзади: спереди урон слабее. Кнопка «Шаг в тень (Крыло)» ставит вас за мишень для нового Удара из тени. Изучив Хватку тени, прибейте мишень к полу и утяните её в тень Пером в «Схватить»; напарник растолкает её за 2 секунды. На четвёртой ступени кнопка «Завет» выбирает Нимб, Крыло или Скверну, а путь на полигоне можно подготовить заново. Пошагово приёмы ведёт кнопка «Урок Сумрака»."
 
 /obj/item/forbidden_book/dusk
 	book_path = PATH_DUSK
@@ -228,9 +228,9 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		"Смена облика во «Вреде» бьёт врагов рядом, в «Обезоружить» - лишь бивших вас: Крыло мечет 3 пера, Лик - нимб вплотную.",
 		"«Смена облика» раз в 3 секунды; первый удар Пером в 2 секунды после неё или Шага - Удар из тени: 15 ушибов и замедление.",
 		"Каждый третий удар Пером по цели - разрез: Лик жжёт и подсвечивает её на 5 секунд, Крыло пришивает её тень.",
-		"Крылья закрывают Крыло спереди: в лицо урон слабее на 50%, но свет в лицо гасит ему зрение во тьме на 5 секунд.",
-		"До 4-й ступени нимб и крылья видны лишь 5 секунд после смены облика и Шага; трещины на коже видны всегда.",
-		"Хватка в «Помощи» заговаривает до 6 ламп; «Луч лампы (Лик)» бьёт ею на 12 ожогов, Лик в спину выжигает тень.",
+		"Крыло: урон в лицо слабее на 50%, свет в лицо даёт Сумрак, гасит зрение во тьме на 3 секунды; Хватка тушит фонари 30 с.",
+		"Хватка в «Помощи» заговаривает до 6 ламп; Хватка по своей лампе гасит её на 60 секунд, повторная зажигает.",
+		"«Луч лампы (Лик)» бьёт лампой на 12 ожогов, без неё - сам Лик на свету в 3 клетках на 8; Лик в спину выжигает тень.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Я стоял в дверях, и свет падал на меня с обеих сторон. Одна сторона обжигала, другая - помнила."
@@ -242,8 +242,8 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	combat_resource_name = "Сумрак"
 	resource_rules = list(
 		"Начальный запас 3 из 6; смерть обнуляет Сумрак.",
-		"Лик на освещённой клетке и Крыло в тени копят единицу раз в 3 секунды; не тот облик - не копит.",
-		"Хватка по врагу, взрыв метки и лазер, выпитый Ликом, дают единицу; у Скверны носитель - раз в 10 секунд.",
+		"Лик на освещённой клетке и Крыло в тени копят единицу раз в 3 секунды, в чужой стихии - вдвое медленнее, раз в 6.",
+		"Хватка по врагу, взрыв метки, лазер, выпитый Ликом, и свет в лицо Крылу (раз в 10 с) дают единицу; у Скверны носитель - раз в 10 секунд.",
 		"Святая вода в крови и часовня не дают копить, со святой водой в крови приёмы ещё и дороже на единицу; выплеснутая вода гасит копление на 5 секунд.",
 		"Цена приёмов: Луч лампы, Лик ангела и Нисхождение - 1, Хватка тени - 2, Затмение - 3.",
 	)
@@ -409,7 +409,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	var/holy_block = holy_gather_block()
 	if(holy_block)
 		. += "Святое не даёт копить Сумрак: [holy_block]"
-	. += "Буква Л/К - облик: яркая - Сумрак копится, серая - нет, голубая - мешает святое"
+	. += "Буква Л/К - облик: яркая - Сумрак копится быстро, тусклая - вдвое медленнее, голубая - мешает святое"
 	var/step = charge_cap("step")
 	var/descent = charge_cap("descent")
 	if(step && descent)
@@ -421,7 +421,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 
 /// Живое состояние Сумрака по фразам; для значка - без пустых счётчиков и зарядов.
 /datum/eldritch_knowledge/base_dusk/proc/dusk_facts(hud = FALSE)
-	. = list("Облик: [form == HERETIC_DUSK_FORM_FACE ? "Лик" : "Крыло"], клетка [lit ? "на свету" : "в тени"], Сумрак [can_gather() ? "копится" : "не копится"]")
+	. = list("Облик: [form == HERETIC_DUSK_FORM_FACE ? "Лик" : "Крыло"], клетка [lit ? "на свету" : "в тени"], Сумрак [gather_text()]")
 	if(!hud || length(lamps))
 		. += "Ламп: [length(lamps)] из [HERETIC_DUSK_LAMP_LIMIT]"
 	if(world.time < strike_until)
@@ -520,23 +520,40 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 			heretic_dusk_sound(dusk_body, "mutate", 40, TRUE, SILENCED_SOUND_EXTRARANGE)
 	else if(was_lit != lit || was_hidden != mutation_hidden || stance_drawn != stance_visible())
 		refresh_mutation()
-	var/gathering = can_gather()
+	var/gathering = gather_state()
 	if(was_lit != lit || gathering != hud_gathering)
 		hud_gathering = gathering
 		notify_resource_changed()
 
+/// Сумрак копится везде, кроме святого и смерти; быстро ли - решает gather_fast().
 /datum/eldritch_knowledge/base_dusk/proc/can_gather()
-	if(!dusk_body || dusk_body.stat == DEAD || in_holy_ground || holy_blood || world.time < holy_silence_until)
+	return dusk_body && dusk_body.stat != DEAD && !in_holy_ground && !holy_blood && world.time >= holy_silence_until
+
+/// Родная стихия облика или Фонарь полуночи в руке: Сумрак копится в полную силу, иначе вдвое медленнее.
+/datum/eldritch_knowledge/base_dusk/proc/gather_fast()
+	if(!can_gather())
 		return FALSE
 	if(holding_lantern())
 		return TRUE
 	return form == HERETIC_DUSK_FORM_FACE ? lit : !lit
 
-/// Свет проверяется раз в 2 секунды; срок следующей единицы отсчитывается от прежнего срока, поэтому в среднем она приходит раз в 3 секунды.
+/// 0 - не копится, 1 - медленно, 2 - в полную силу.
+/datum/eldritch_knowledge/base_dusk/proc/gather_state()
+	return can_gather() ? (gather_fast() ? 2 : 1) : 0
+
+/datum/eldritch_knowledge/base_dusk/proc/gather_text()
+	switch(gather_state())
+		if(2)
+			return "копится"
+		if(1)
+			return "копится вдвое медленнее: облик не в своей стихии"
+	return "не копится"
+
+/// Свет проверяется раз в 2 секунды; срок следующей единицы отсчитывается от прежнего срока, поэтому в среднем она приходит раз в 3 секунды (вне стихии - раз в 6).
 /datum/eldritch_knowledge/base_dusk/proc/gather_tick(now = world.time)
 	if(!can_gather() || now < gather)
 		return FALSE
-	gather = max(gather, now - HERETIC_DUSK_LIGHT_CHECK / 2) + HERETIC_DUSK_GATHER_TIME
+	gather = max(gather, now - HERETIC_DUSK_LIGHT_CHECK / 2) + HERETIC_DUSK_GATHER_TIME * (gather_fast() ? 1 : HERETIC_DUSK_SLOW_GATHER)
 	gain_combat_resource()
 	return TRUE
 
@@ -688,20 +705,54 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 		gain_combat_resource()
 		if(covenant == HERETIC_DUSK_COVENANT_ROT)
 			infect_rot(target)
+		if(form == HERETIC_DUSK_FORM_WING)
+			grasp_douse(user, target)
 		return TRUE
 	if(!istype(target, /obj/machinery/light))
 		return FALSE
+	var/datum/component/heretic_dusk_lamp/own = target.GetComponent(/datum/component/heretic_dusk_lamp)
+	if(own && (own in lamps))
+		return toggle_own_lamp(user, target)
 	if(user.a_intent != INTENT_HELP)
-		grasp_failure_reason = "Лампу заговаривают Хваткой в намерении «Помощь»."
+		grasp_failure_reason = "Лампу заговаривают Хваткой в намерении «Помощь»; свою заговорённую Хватка гасит в любом намерении."
 		return FALSE
 	return hex_lamp(user, target)
+
+/// Хватка в Крыле гасит переносной свет цели: фонарики, КПК и факелы не зажечь HERETIC_DUSK_GRASP_DOUSE.
+/datum/eldritch_knowledge/base_dusk/proc/grasp_douse(mob/living/user, mob/living/carbon/human/bearer)
+	if(!istype(bearer))
+		return 0
+	. = heretic_dusk_douse(bearer, HERETIC_DUSK_GRASP_DOUSE, REF(src))
+	if(!.)
+		return
+	bearer.visible_message(span_danger("Тень крыла накрывает [bearer], и свет на [bearer] гаснет!"), span_userdanger("Тень крыла накрывает вас, и ваш свет гаснет: [DisplayTimeText(HERETIC_DUSK_GRASP_DOUSE)] его не зажечь!"))
+	to_chat(user, span_eldritch("Огней погашено: [.]. [DisplayTimeText(HERETIC_DUSK_GRASP_DOUSE)] их не зажечь."))
+	log_combat(user, bearer, "гасит Хваткой Сумрака переносной свет", addition = "огней: [.]")
+
+/// Хватка по своей заговорённой лампе гасит её на HERETIC_DUSK_LAMP_SNUFF, по погашенной - зажигает снова.
+/datum/eldritch_knowledge/base_dusk/proc/toggle_own_lamp(mob/living/user, obj/machinery/light/lamp)
+	if(lamp.status != LIGHT_OK)
+		grasp_failure_reason = "Лампа разбита или пуста: гасить нечего."
+		return FALSE
+	if(!lamp.on)
+		if(!heretic_dusk_restore_lamp(WEAKREF(lamp)))
+			grasp_failure_reason = "Лампа не загорается: в отсеке выключен свет или нет питания."
+			return FALSE
+		to_chat(user, span_notice("Заговорённая лампа снова горит."))
+		return TRUE
+	heretic_dusk_dim_lamp(lamp, HERETIC_DUSK_LAMP_SNUFF)
+	heretic_dusk_sound(lamp, "hex", 20, TRUE, SILENCED_SOUND_EXTRARANGE)
+	to_chat(user, span_eldritch("Вы накрываете свою лампу крылом, и она гаснет на [DisplayTimeText(HERETIC_DUSK_LAMP_SNUFF)]. Хватка по ней зажжёт её раньше."))
+	log_game("[key_name(user)] гасит Хваткой заговорённую лампу Сумрака в [AREACOORD(lamp)].")
+	lesson_event("lamp_snuff", lamp)
+	return TRUE
 
 /datum/eldritch_knowledge/base_dusk/proc/hex_lamp(mob/living/user, obj/machinery/light/lamp)
 	if(lamp.status != LIGHT_OK)
 		grasp_failure_reason = "Лампа разбита или пуста: заговорить можно только целую."
 		return FALSE
 	if(lamp.GetComponent(/datum/component/heretic_dusk_lamp))
-		grasp_failure_reason = "Эта лампа уже помнит вас."
+		grasp_failure_reason = "Эту лампу уже заговорил другой."
 		return FALSE
 	while(length(lamps) >= HERETIC_DUSK_LAMP_LIMIT)
 		var/datum/component/heretic_dusk_lamp/oldest = lamps[1]
@@ -1186,7 +1237,11 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	refresh_sight()
 	refresh_mutation()
 	if(was_dark)
-		to_chat(dusk_body, span_warning("Свет бьёт в глаза, и тьма снова слепит вас: тёмное зрение вернётся через [HERETIC_DUSK_SIGHT_SNUFF / (1 SECONDS)] секунд."))
+		var/fed = isliving(culprit) && culprit != dusk_body && COOLDOWN_FINISHED(src, torch_drink) && can_gather()
+		if(fed)
+			COOLDOWN_START(src, torch_drink, HERETIC_DUSK_TORCH_DRINK_GAP)
+			gain_combat_resource()
+		to_chat(dusk_body, span_warning("Свет бьёт в глаза, и тьма снова слепит вас: тёмное зрение вернётся через [heretic_dusk_seconds(HERETIC_DUSK_SIGHT_SNUFF)].[fed ? " Но чужой свет питает падшего: +1 Сумрак." : ""]"))
 		if(isliving(culprit))
 			log_combat(culprit, dusk_body, "гасит светом тёмное зрение Сумрака у")
 	return TRUE
@@ -1378,6 +1433,7 @@ GLOBAL_LIST_INIT(heretic_dusk_sounds, list(
 	name = "Завет падшего"
 	summary = "Нисхождение падает к цели на свету, а кнопка «Завет» до конца раунда выбирает Нимб, Крыло или Скверну."
 	details = list(
+		"До Завета нимб и крылья облика видны лишь 5 секунд после смены облика и Шага; трещины на коже видны всегда.",
 		"Нисхождение в Лике за единицу Сумрака: прыжок к цели на свету в 4 клетках, за полсекунды встаёт столб света.",
 		"Задетая цель получает 12 ушибов и падает на 1,5 секунды; заряд вернётся за 12 секунд.",
 		"Завет выбирается раз и до конца раунда; облик мутации перерастает под него, из лопаток прорастают культи крыльев.",

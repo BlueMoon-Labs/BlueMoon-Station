@@ -63,7 +63,7 @@
 	TEST_ASSERT(findtext(indicator.maptext, "#ffd479"), "Лик на свету копит: буква яркая.")
 	dusk_light(user, 0)
 	dusk_tick(dusk)
-	TEST_ASSERT(!findtext(indicator.maptext, "#ffd479") && findtext(indicator.desc, "не копится"), "Ушедший свет гасит букву без другого события: [indicator.desc]")
+	TEST_ASSERT(findtext(indicator.maptext, "#b39762") && findtext(indicator.desc, "вдвое медленнее"), "Ушедший свет тускнит букву без другого события: [indicator.desc]")
 	dusk.holy_silence_until = world.time + 5 SECONDS
 	dusk.form_locked_until = world.time + 5 SECONDS
 	dusk.notify_resource_changed()

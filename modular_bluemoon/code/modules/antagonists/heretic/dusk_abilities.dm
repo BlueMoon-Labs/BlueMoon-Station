@@ -33,10 +33,10 @@
 			var/obj/item/flashlight/torch = item
 			torch.on = FALSE
 			torch.update_brightness()
-			ADD_TRAIT(torch, TRAIT_MOD_DISRUPTED, source)
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_undouse), WEAKREF(torch), source), time)
 		else
 			item.set_light_on(FALSE)
+		ADD_TRAIT(item, TRAIT_MOD_DISRUPTED, source)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(heretic_dusk_undouse), WEAKREF(item), source), time)
 		.++
 
 /proc/heretic_dusk_undouse(datum/weakref/item_ref, source)
@@ -89,10 +89,14 @@
 		user.face_atom(victim)
 	if(victim.z != user.z || !is_A_facing_B(user, victim))
 		return "Цель должна стоять перед вами: приёмы Лика бьют только вперёд."
-	if(!beam_lamp(victim))
+	if(!beam_lamp(victim) && !self_beam_ok(user, victim))
 		var/far_lamp = turn ? hint_lamp(nearest_lamp(get_turf(victim)) || nearest_lamp(get_turf(victim), FALSE)) : null
-		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))][far_lamp]"
+		return "Цель не видит ни одна ваша лампа. [beam_lamp_reason(get_turf(victim))][far_lamp] Без лампы Лик бьёт лучом сам, стоя на свету, не дальше [HERETIC_DUSK_SELF_BEAM_RANGE] клеток."
 	return check_cost ? cost_reason(1) : null
+
+/// Без своей лампы Лик на освещённой клетке бьёт лучом сам: цель близко и между вами чисто.
+/datum/eldritch_knowledge/base_dusk/proc/self_beam_ok(mob/living/user, mob/living/victim)
+	return lit && victim.z == user.z && get_dist(user, victim) <= HERETIC_DUSK_SELF_BEAM_RANGE && heretic_dusk_line_clear(get_turf(user), get_turf(victim))
 
 /datum/eldritch_knowledge/base_dusk/proc/lamp_beam(mob/living/user, mob/living/victim)
 	dusk_failure = beam_block_reason(user, victim, turn = TRUE)
@@ -104,6 +108,8 @@
 		return FALSE
 	if(!spend_combat_resource(dusk_cost(1)))
 		return FALSE
+	if(!lamp)
+		return self_beam(user, victim)
 	var/damage = HERETIC_DUSK_BEAM_DAMAGE
 	var/list/obj/machinery/light/chain = covenant == HERETIC_DUSK_COVENANT_SERAPH ? beam_chain(lamp) : list()
 	var/obj/machinery/light/relay = lamp
@@ -119,6 +125,20 @@
 	if(!QDELETED(victim))
 		victim.visible_message(span_danger("Лампа над [victim] вспыхивает, и луч больного белого света бьёт [victim]!"), span_userdanger("Лампа бьёт вас лучом! Уйдите от неё подальше или за стену."))
 	log_combat(user, victim, "бьёт Лучом лампы Сумрака", addition = "лампа в [AREACOORD(lamp)], ламп в цепи: [length(chain)], урон [damage]")
+	lesson_event("beam", victim)
+	return TRUE
+
+/// Луч самого Лика: слабее лампы и без цепи Нимба, тёмные очки у Нимба режут его так же вдвое.
+/datum/eldritch_knowledge/base_dusk/proc/self_beam(mob/living/user, mob/living/victim)
+	var/damage = HERETIC_DUSK_SELF_BEAM_DAMAGE
+	if(covenant == HERETIC_DUSK_COVENANT_SERAPH && victim.get_eye_protection() > 0)
+		damage /= 2
+	user.Beam(victim, icon_state = "dusk_lamp_beam", icon = 'modular_bluemoon/icons/obj/heretic_dusk_beam.dmi', time = 0.4 SECONDS)
+	victim.adjustFireLoss(damage)
+	heretic_dusk_sound(user, "beam", 50, TRUE)
+	if(!QDELETED(victim))
+		victim.visible_message(span_danger("Нимб над [user] вспыхивает, и луч больного белого света бьёт [victim]!"), span_userdanger("Нимб [user] бьёт вас лучом! Уйдите со света или подальше."))
+	log_combat(user, victim, "бьёт Лучом Лика Сумрака без лампы", addition = "урон [damage]")
 	lesson_event("beam", victim)
 	return TRUE
 
@@ -604,8 +624,8 @@
 
 /obj/effect/proc_holder/spell/pointed/heretic_dusk/beam
 	name = "Луч лампы (Лик)"
-	desc = "В облике Лика за единицу Сумрака укажите цель: ваша заговорённая лампа не дальше 7 клеток от неё бьёт лучом на 12 ожогов, если между ними нет стен, окон и дверей; не достающая лампа на миг проступает у вас на экране. У Завета Нимба свет идёт цепью: до 2 других ваших ламп добавляют по 4 ожога, а тёмные очки и сварочная маска ослабляют луч вдвое. Перезарядка 8 секунд."
-	summary = "В Лике за единицу Сумрака вы поворачиваетесь к цели, и своя лампа в 7 клетках бьёт её лучом на 12 ожогов."
+	desc = "В облике Лика за единицу Сумрака укажите цель: ваша заговорённая лампа не дальше 7 клеток от неё бьёт лучом на 12 ожогов, если между ними нет стен, окон и дверей; не достающая лампа на миг проступает у вас на экране. Без лампы Лик на освещённой клетке бьёт лучом сам, не дальше 3 клеток, на 8 ожогов. У Завета Нимба свет идёт цепью: до 2 других ваших ламп добавляют по 4 ожога, а тёмные очки и сварочная маска ослабляют луч вдвое. Перезарядка 8 секунд."
+	summary = "В Лике за Сумрак своя лампа в 7 клетках бьёт цель лучом на 12 ожогов, без лампы на свету - сам Лик в 3 на 8."
 	charge_max = HERETIC_DUSK_BEAM_COOLDOWN
 	range = HERETIC_DUSK_SIGHT_RANGE
 	aim_assist_radius = 1
@@ -735,8 +755,8 @@
 
 /obj/effect/proc_holder/spell/self/heretic_dusk/form
 	name = "Смена облика"
-	desc = "Мгновенно смените облик. Лик копит Сумрак на свету и бьёт светом только перед собой, на свету Перо жжёт ещё на 4, лазер в лицо не ранит, а даёт Сумрак. Крыло копит в тени, видит во тьме и ходит по теням, удары в лицо слабее на 50%, но свет в лицо гасит ему зрение на 5 секунд. Первый удар Пером после смены - Удар из тени: 15 ушибов. Во «Вреде» смена бьёт врагов рядом перьями или нимбом. Святая вода сбивает облик и запирает смену на 8 секунд. Перезарядка 3 секунды."
-	summary = "Лик копит Сумрак на свету, Крыло - в тени; мгновенно, перезарядка 3 секунды."
+	desc = "Мгновенно смените облик. Вне своей стихии облик копит Сумрак вдвое медленнее. Лик копит Сумрак на свету и бьёт светом только перед собой, на свету Перо жжёт ещё на 4, лазер в лицо не ранит, а даёт Сумрак. Крыло копит в тени, видит во тьме и ходит по теням, удары в лицо слабее на 50%, но свет в лицо гасит ему зрение на 3 секунды, зато даёт единицу Сумрака не чаще раза в 10 секунд. Первый удар Пером после смены - Удар из тени: 15 ушибов. Во «Вреде» смена бьёт врагов рядом перьями или нимбом. Святая вода сбивает облик и запирает смену на 8 секунд. Перезарядка 3 секунды."
+	summary = "Лик копит Сумрак на свету, Крыло - в тени, вне стихии вдвое медленнее; мгновенно, перезарядка 3 секунды."
 	charge_max = HERETIC_DUSK_FORM_COOLDOWN
 	usable_while_grabbed = TRUE
 	holy_ground_allowed = TRUE
