@@ -34,8 +34,7 @@ interface BackgroundContext {
 }
 
 const FORMAT_HINT =
-  'Поддерживается форматирование: *курсив* !жирный! -=цвет=-, '
-  + '## заголовок, ((скобки)), [спойлер]';
+  '*курсив*, !жирный!, -=ff0000 цвет =-, ## заголовок, ((мелкий текст))';
 
 const PORTRAIT_HEADSHOT_TOOLTIP =
   'Хедшот для отображения миниатюрой 128х128p, при осмотре персонажа '
@@ -180,7 +179,6 @@ export const BackgroundTab = () => {
           />
           <TextAreaRow
             label="Эмоут смерти"
-            tooltip={FORMAT_HINT}
             value={background.deathgasp}
             action="set_deathgasp"
             maxLength={background.deathgaspMaxLen || 1024}

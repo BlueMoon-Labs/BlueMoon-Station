@@ -4,6 +4,7 @@
 	obj_damage = 40
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES //Bitflags. Set to ENVIRONMENT_SMASH_STRUCTURES to break closets,tables,racks, etc; ENVIRONMENT_SMASH_WALLS for walls; ENVIRONMENT_SMASH_RWALLS for rwalls
 	var/atom/target
+	var/datum/weakref/virtual_domain_server
 	var/ranged = FALSE
 	var/rapid = 0 //How many shots per volley.
 	var/rapid_fire_delay = 2 //Time between rapid fire shots
@@ -111,7 +112,17 @@
 
 	if(!targets_from)
 		targets_from = src
-	wanted_objects = typecacheof(wanted_objects)
+	// typecacheof обходит всё дерево типов - кэшируем по типу моба, иначе
+	// каждая волна зомби платила полный проход на каждого моба. Copy() обязателен:
+	// некоторые сабтипы (bees) мутируют wanted_objects через -= / |=, а общий
+	// кэшированный ассоциативный массив протёк бы между экземплярами.
+	var/static/list/wanted_objects_cache = list()
+	var/list/cached_wanted_objects = wanted_objects_cache[type]
+	if(!cached_wanted_objects) {
+		cached_wanted_objects = typecacheof(wanted_objects)
+		wanted_objects_cache[type] = cached_wanted_objects
+	}
+	wanted_objects = cached_wanted_objects.Copy()
 
 	var/chosen_profile = select_ai_profile()
 	//Явно выключенные типы (AI_OFF на типе) - игровые оболочки и постоянные
@@ -451,11 +462,21 @@
 			if(can_see(targets_from, hostile_machine, vision_range) && CanAttack(hostile_machine))
 				. += hostile_machine
 
+/mob/living/simple_animal/hostile/proc/turf_allowed_by_virtual_domain(turf/candidate)
+	if(!virtual_domain_server)
+		return TRUE
+	var/obj/machinery/quantum_server/domain_server = virtual_domain_server.resolve()
+	if(QDELETED(domain_server))
+		return FALSE
+	return domain_server.is_turf_in_domain(candidate)
+
 // Please do not add one-off mob AIs here, but override this function for your mob
 /mob/living/simple_animal/hostile/CanAttack(atom/the_target)//Can we actually attack a possible target?
 	if(isturf(the_target) || !the_target) // bail out on invalids
 		return FALSE
 	if(!src.loc || QDELETED(src)) // we're being destroyed or already removed from world
+		return FALSE
+	if(!turf_allowed_by_virtual_domain(get_turf(the_target)))
 		return FALSE
 	if(!can_damage_objects && isobj(the_target))
 		return FALSE
@@ -594,6 +615,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 		return FALSE
 	//цель успела разорвать линию - залп отменяется, в этом весь смысл окна
 	if(!ranged_ignores_vision && !can_see(src, fire_target, AI_RANGED_MAX_FIRE_RANGE))
+		return FALSE
+	if(!turf_allowed_by_virtual_domain(get_turf(fire_target)))
 		return FALSE
 	GiveTarget(fire_target)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/simple_animal/hostile, OpenFire), fire_target)
@@ -895,6 +918,9 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	if(rapid_fire_shots_left <= 0 || QDELETED(rapid_fire_target))
 		cancel_rapid_fire_sequence()
 		return
+	if(!turf_allowed_by_virtual_domain(get_turf(rapid_fire_target)))
+		cancel_rapid_fire_sequence()
+		return
 
 	Shoot(rapid_fire_target)
 	if(QDELETED(src))
@@ -919,6 +945,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 
 /mob/living/simple_animal/hostile/proc/shoot_with_projectile(atom/targeted_atom, projectile_type, params)
 	if(QDELETED(src) || QDELETED(targeted_atom) || targeted_atom == targets_from?.loc || targeted_atom == targets_from)
+		return
+	if(!turf_allowed_by_virtual_domain(get_turf(targeted_atom)))
 		return
 	//Rapid volleys are queued with timers. Recheck every projectile because an
 	//ally can enter the lane after OpenFire() approved the first shot.

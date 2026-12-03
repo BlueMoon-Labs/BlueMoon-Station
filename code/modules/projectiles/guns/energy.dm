@@ -18,6 +18,7 @@
 	icon = 'icons/obj/guns/energy.dmi'
 	recoil = 0 //какая отдача у лазера???
 	dualwield_spread_mult = 0.5
+	gun_flags = 0 //энергооружие не дымит порохом
 
 	var/obj/item/stock_parts/cell/cell //What type of power cell this uses
 	var/cell_type = /obj/item/stock_parts/cell

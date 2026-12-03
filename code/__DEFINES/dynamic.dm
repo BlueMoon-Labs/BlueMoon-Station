@@ -9,3 +9,6 @@
 
 /// Roundstart scale_up stops adding antags once they would reach this share of ready players.
 #define DYNAMIC_SCALE_UP_ANTAG_FRACTION 0.25
+
+/// A ruleset can opt into a different preference without changing its role ban.
+#define DYNAMIC_ANTAG_PREFERENCE(RULESET) (RULESET.antag_preference_override || RULESET.antag_flag_override || RULESET.antag_flag)

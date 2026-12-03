@@ -34,6 +34,7 @@
 
 /datum/character_setup
 	var/datum/preferences/prefs
+	var/datum/hair_paint_editor/setup/hair_paint_editor
 	var/tmp/preview_dirty = TRUE
 	var/tmp/preview_update_pending = FALSE
 	var/list/feature_field_cache
@@ -68,6 +69,7 @@
 
 /datum/character_setup/Destroy(force, ...)
 	stop_sound_preview()
+	QDEL_NULL(hair_paint_editor)
 	SStgui.close_uis(src)
 	QDEL_LIST_ASSOC_VAL(viewer_screens)
 	prefs = null
@@ -77,10 +79,11 @@
 /datum/character_setup/proc/character_state()
 	var/static/list/keys = list(
 		"real_name", "character_slot_name", "nameless", "age", "gender", "custom_species", "custom_names", "be_random_name",
-		"hide_ckey", "custom_blood_color", "blood_color", "prefered_security_department", "preferred_ai_core_display",
+		"hide_ckey", "custom_blood_color", "blood_color", "blood_type", "prefered_security_department", "preferred_ai_core_display",
 		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style",
 		"features", "skin_tone", "use_custom_skin_tone", "eye_type", "split_eye_colors", "left_eye_color", "right_eye_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
+		"hair_paint", "facial_hair_paint",
 		"modified_limbs", "organ_mods", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
 		"custom_speech_verb", "custom_speech_verb_ru", "custom_tongue", "custom_laugh", "language",
 		"bark_id", "bark_speed", "bark_pitch", "bark_variance", "enable_personal_chat_color", "personal_chat_color",
@@ -383,6 +386,7 @@
 	LAZYREMOVE(viewer_screens, user)
 	qdel(viewer_screen)
 	if(!length(viewer_screens))
+		QDEL_NULL(hair_paint_editor)
 		stop_sound_preview()
 
 /datum/character_setup/ui_interact(mob/user, datum/tgui/ui)
@@ -530,6 +534,9 @@
 	fields += list(ff("has_cock", "Иметь пенис", FEATURE_BOOL))
 	fields += list(color_ff("cock_color", "Цвет пениса", FEATURE_COLOR_LIMITED))
 	fields += list(ff("cock_dynamic_size", "Динамический размер", FEATURE_BOOL))
+	fields += list(list_ff("cock_sprite_size", "Размер спрайта", GLOB.cock_sprite_sizes))
+	fields += list(list_ff("cock_flaccid_sprite_size", "Размер спрайта в спокойном состоянии", GLOB.cock_sprite_sizes))
+	fields += list(list_ff("cock_erect_sprite_size", "Размер спрайта в возбуждённом состоянии", GLOB.cock_sprite_sizes))
 	fields += list(num_ff("cock_length", "Длина пениса, см", CONFIG_GET(number/penis_min_inches_prefs), CONFIG_GET(number/penis_max_inches_prefs)))
 	var/list/cock_max_field = num_ff("cock_max_length", "Максимальная длина, см", 0, CONFIG_GET(number/penis_max_inches_prefs))
 	cock_max_field["deletable"] = TRUE
@@ -917,12 +924,20 @@
 
 	data["colorOverride"] = !!species.use_skintones && !!feats["genitals_use_skintone"]
 	data["cockShape"] = build_cock_shape_data()
+	if(feats["has_cock"])
+		if(feats["cock_dynamic_size"])
+			data["cockSpriteSizes"] = list(
+				"cock_flaccid_sprite_size" = cock_sprite_size_data("cock_flaccid_sprite_size"),
+				"cock_erect_sprite_size" = cock_sprite_size_data("cock_erect_sprite_size"),
+			)
+		else
+			data["cockSpriteSizes"] = list("cock_sprite_size" = cock_sprite_size_data("cock_sprite_size"))
 
 	var/list/parts = list()
 	parts += list(genital_part_block("penis", "has_cock", "Пенис", list(
-		"cock_color", "cock_shape", "cock_dynamic_size", "cock_length", "cock_max_length", "cock_min_length",
-		"cock_diameter_ratio", "cock_flaccid_length", "cock_flaccid_width",
-		"cock_erect_length", "cock_erect_width", "cock_visibility", "cock_accessible", "cock_stuffing",
+		"cock_color", "cock_shape", "cock_dynamic_size", "cock_sprite_size", "cock_length", "cock_max_length", "cock_min_length",
+		"cock_diameter_ratio", "cock_flaccid_sprite_size", "cock_flaccid_length", "cock_flaccid_width",
+		"cock_erect_sprite_size", "cock_erect_length", "cock_erect_width", "cock_visibility", "cock_accessible", "cock_stuffing",
 	)))
 	parts += list(genital_part_block("testicles", "has_balls", "Яички", list(
 		"balls_color", "balls_shape", "balls_size", "balls_visibility",
@@ -954,6 +969,21 @@
 	data["neckfire"] = !!feats["neckfire"]
 
 	return data
+
+/datum/character_setup/proc/cock_sprite_size_data(key)
+	var/list/profile = cock_sprite_size_profile(key)
+	var/list/size_labels = profile["size_labels"]
+	return list("options" = profile["options"], "value" = size_labels[prefs.features[key]] || COCK_SPRITE_SIZE_AUTO)
+
+/datum/character_setup/proc/cock_sprite_size_profile(key)
+	var/aroused
+	switch(key)
+		if("cock_flaccid_sprite_size")
+			aroused = FALSE
+		if("cock_erect_sprite_size")
+			aroused = TRUE
+	var/use_skintone = prefs.pref_species?.use_skintones && !prefs.use_custom_skin_tone
+	return get_cock_sprite_size_profile(prefs.features["cock_shape"], prefs.features, prefs.parent?.can_have_part("taur"), use_skintone, aroused)
 
 /datum/character_setup/proc/genital_part_block(glow_key, active_key, label, list/fields, sub_glow_key)
 	var/list/feats = prefs.features
@@ -989,9 +1019,9 @@
 			return feats["breasts_sprite_variant"] != "Old"
 		if("breasts_fluid")
 			return !!feats["breasts_producing"]
-		if("cock_length", "cock_max_length", "cock_min_length", "cock_diameter_ratio")
+		if("cock_sprite_size", "cock_length", "cock_max_length", "cock_min_length", "cock_diameter_ratio")
 			return !feats["cock_dynamic_size"]
-		if("cock_flaccid_length", "cock_flaccid_width", "cock_erect_length", "cock_erect_width")
+		if("cock_flaccid_sprite_size", "cock_flaccid_length", "cock_flaccid_width", "cock_erect_sprite_size", "cock_erect_length", "cock_erect_width")
 			return !!feats["cock_dynamic_size"]
 	return TRUE
 
@@ -2272,6 +2302,7 @@
 			"glowKey" = emissive_key,
 			"hasGlow" = (emissive_key in GLOB.emissive_parts_list),
 			"glow" = emissive_part_enabled(prefs.features, emissive_key),
+			"canPaint" = (part in appearance_paint_accessory_parts()),
 			"colors" = mutant_part_colors(part),
 		))
 	return parts
@@ -2479,13 +2510,21 @@
 
 	var/scope = field["scope"]
 	var/raw = params["value"]
+	var/list/list_options = field["options"]
+	var/list/sprite_size_labels
+	if(list_options == GLOB.cock_sprite_sizes)
+		var/list/profile = cock_sprite_size_profile(key)
+		list_options = profile["options"]
+		sprite_size_labels = profile["size_labels"]
 	if(!isnull(params["dir"]))
 		var/list/options = list()
 		var/current = read_feature_raw(key, scope)
 		switch(field["type"])
 			if(FEATURE_LIST)
-				for(var/option in field["options"])
+				for(var/option in list_options)
 					options += option
+				if(sprite_size_labels)
+					current = sprite_size_labels[current] || COCK_SPRITE_SIZE_AUTO
 				if(field["deletable"])
 					options.Insert(1, "")
 					if(!current)
@@ -2529,7 +2568,7 @@
 				prefs.features -= key
 				preview_dirty = TRUE
 				return
-			if(!(raw in field["options"]))
+			if(!(raw in list_options))
 				return
 			write_feature(key, raw, scope)
 			apply_list_cascade(key, raw)
@@ -2959,7 +2998,20 @@
 	for(var/lawset_name in config_laws)
 		lawset_options += lawset_name
 
+	var/list/blood_type_options = list(list("label" = "Рандом", "value" = BLOOD_TYPE_RANDOM, "description" = "Случайная группа при создании персонажа."))
+	for(var/blood_type in GLOB.regular_bloods)
+		var/description = "Без дополнительных бонусов."
+		switch(blood_type)
+			if("O-", "O+")
+				description = "Донорская кровь [blood_type] подходит только той же группе и резусу."
+			if("A-", "A+")
+				description = "+[BLOOD_TYPE_A_VIRUS_RESISTANCE] п. п. к сопротивлению заражению вирусами при контакте или через воздух."
+			if("B-", "B+")
+				description = "+[BLOOD_TYPE_B_STAMINA_BONUS] к максимальному запасу выносливости."
+		blood_type_options += list(list("label" = blood_type, "value" = blood_type, "description" = description))
+
 	options_cache = list(
+		"bloodTypes" = blood_type_options,
 		"securityDepts" = GLOB.security_depts_prefs,
 		"aiCoreScreens" = GLOB.ai_core_display_screens,
 		"pdaStyles" = GLOB.pda_styles,
@@ -2984,6 +3036,7 @@
 	data["speciesName"] = prefs.pref_species.name
 	data["tab"] = prefs.character_settings_tab
 	data["theme"] = prefs.character_setup_theme
+	data["appearanceSplitView"] = !!prefs.character_setup_appearance_split_view
 	data["autoSaveOnSwitch"] = prefs.character_setup_autosave
 	data["autoSaveActivePreset"] = prefs.character_setup_preset_autosave
 	var/list/presets_data = list()
@@ -3005,6 +3058,9 @@
 	data["activeCharacterPreset"] = prefs.active_character_preset
 	data["selectedCharacterPreset"] = selected_character_preset
 	data["emissivesAllowed"] = !!prefs.features["allow_emissives"]
+	var/paint_blocked_reason = hair_paint_blocked_reason(user?.client)
+	data["hairPaintAllowed"] = isnull(paint_blocked_reason)
+	data["hairPaintBlockedReason"] = paint_blocked_reason
 	data["hasUnsavedChanges"] = character_state() != saved_character_state
 	data["saveNotice"] = save_notice
 	data["playingSoundPreview"] = world.time < sound_preview_until ? sound_preview_kind : null
@@ -3081,6 +3137,8 @@
 	data["hideCkey"] = prefs.hide_ckey
 	data["customBloodColor"] = prefs.custom_blood_color
 	data["bloodColor"] = prefs.blood_color
+	data["bloodType"] = prefs.blood_type
+	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
 	data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
 
 	data["secDept"] = prefs.prefered_security_department
@@ -3518,7 +3576,7 @@
 	return {"Форматирование описания персонажа:
 
 *текст* или _текст_ — курсив
-!текст! — жирный
+!текст! или **текст** — жирный
 ^текст^ — крупный шрифт
 |текст| — по центру
 ((текст)) — мелкий шрифт
@@ -3526,7 +3584,7 @@
 - Списки: строка начинается с * (поддерживаются вложенные)
 --- — горизонтальная линия
 -=RRGGBB текст =- — цвет (hex, например -=ff0000 красный=- , -=00ff00 зелёный=-)
-Экранирование: \\* \\! \\_ \\^ \\| \\( \\)
+Экранирование: \\* \\! \\_ \\^ \\| \\(( \\))
 "}
 
 /datum/character_setup/proc/format_help()
@@ -3589,7 +3647,8 @@
 			return
 	var/opened_slot = prefs.default_slot
 	var/mob/user = prefs.parent?.mob
-	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], TRUE, FALSE, 0, FALSE, format_help_text())
+	var/hint = (field == "taste" || field == "smell" || field == "deathgasp") ? null : format_help_text()
+	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], multiline = TRUE, hint = hint)
 	if(isnull(new_text))
 		return TRUE
 	if(prefs.default_slot != opened_slot)
@@ -3762,6 +3821,14 @@
 				return
 			prefs.character_setup_theme = new_theme
 			prefs.save_pref_var("character_setup_theme")
+			return TRUE
+
+		if("set_appearance_split_view")
+			var/split_view = !!params["value"]
+			if(split_view == prefs.character_setup_appearance_split_view)
+				return
+			prefs.character_setup_appearance_split_view = split_view
+			prefs.save_pref_var("character_setup_appearance_split_view")
 			return TRUE
 
 		if("switch_slot")
@@ -3965,6 +4032,13 @@
 			usr.mind?.hide_ckey = prefs.hide_ckey
 			return TRUE
 
+		if("set_blood_type")
+			var/new_blood_type = params["value"]
+			if(!prefs.pref_species.can_choose_blood_type() || (new_blood_type != BLOOD_TYPE_RANDOM && !(new_blood_type in GLOB.regular_bloods)))
+				return FALSE
+			prefs.blood_type = new_blood_type
+			return TRUE
+
 		if("toggle_custom_blood_color")
 			prefs.custom_blood_color = !prefs.custom_blood_color
 			return TRUE
@@ -4131,6 +4205,14 @@
 
 		if("open_tattoo_manager")
 			open_tattoo_manager()
+			return TRUE
+
+		if("open_accessory_paint")
+			open_accessory_paint_editor(usr, params["part"])
+			return TRUE
+
+		if("open_marking_paint")
+			open_marking_paint_editor(usr, num_param(params["index"]))
 			return TRUE
 
 		if("marking_add")
@@ -4484,6 +4566,13 @@
 			if(!(hair_tab in list("hair", "facial", "grad")))
 				return
 			prefs.open_hair_style_picker(usr, hair_tab)
+			return TRUE
+
+		if("open_hair_paint")
+			var/target = params["target"]
+			if(target != "hair" && target != "facial_hair")
+				return
+			open_hair_paint_editor(usr, target == "facial_hair")
 			return TRUE
 
 		if("set_limb")

@@ -21,9 +21,17 @@ import { chatRenderer } from './renderer';
 import { getChatCustomProps } from './rootAppearance';
 import { selectChat, selectCurrentChatPage } from './selectors';
 
-const CHAT_HTML_OPTIONS = {
+const ANNOUNCEMENT_HTML_OPTIONS = {
   USE_PROFILES: { html: true },
-  FORBID_TAGS: ['iframe', 'link', 'style', 'video'],
+  FORBID_TAGS: ['iframe', 'link', 'style'],
+};
+const CHAT_HTML_OPTIONS = {
+  ...ANNOUNCEMENT_HTML_OPTIONS,
+  FORBID_TAGS: [...ANNOUNCEMENT_HTML_OPTIONS.FORBID_TAGS, 'video'],
+};
+const ANNOUNCEMENT_HISTORY_HTML_OPTIONS = {
+  ...ANNOUNCEMENT_HTML_OPTIONS,
+  FORBID_ATTR: ['autoplay'],
 };
 const chatSanitizer = DOMPurify(window);
 if (chatSanitizer.isSupported) {
@@ -58,7 +66,7 @@ const saveChatToStorage = async (state, savedAt) => {
 };
 
 // Фильтруем разметку до передачи сообщений рендереру и записи в историю.
-const sanitizeChatMessages = messages => {
+const sanitizeChatMessages = (messages, fromHistory = false) => {
   for (const message of messages) {
     const html = message?.html;
     if (typeof html !== 'string' || !html.includes('<')) {
@@ -69,7 +77,14 @@ const sanitizeChatMessages = messages => {
       delete message.html;
       continue;
     }
-    message.html = chatSanitizer.sanitize(html, CHAT_HTML_OPTIONS);
+    // Сервер помечает только объявления, прошедшие отдельную фильтрацию.
+    let options = CHAT_HTML_OPTIONS;
+    if (message.allowAnnouncementMedia) {
+      options = fromHistory
+        ? ANNOUNCEMENT_HISTORY_HTML_OPTIONS
+        : ANNOUNCEMENT_HTML_OPTIONS;
+    }
+    message.html = chatSanitizer.sanitize(html, options);
   }
   return messages;
 };
@@ -102,7 +117,7 @@ export const loadOlderChatHistory = () => {
         const messages = await chatHistory.load(HISTORY_LOAD_STEP,
           getOldestLogId());
         if (messages.length) {
-          chatRenderer.prependHistory(sanitizeChatMessages(messages));
+          chatRenderer.prependHistory(sanitizeChatMessages(messages, true));
         }
         return messages.length;
       }
@@ -185,7 +200,7 @@ const loadChatFromStorage = async store => {
   }
   // Always try to restore messages from browser storage (not server-persisted)
   if (messages.length) {
-    sanitizeChatMessages(messages);
+    sanitizeChatMessages(messages, true);
     const batch = [
       ...messages,
       createMessage({

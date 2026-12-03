@@ -11,6 +11,8 @@
 	/// What mob type the ruleset is restricted to.
 	var/required_type = /mob/living/carbon/human
 	var/should_use_midround_pref = TRUE
+	/// An additional job ban to check alongside the ruleset role and InteQ.
+	var/additional_jobban
 	var/list/living_players = list()
 	var/list/living_antags = list()
 	var/list/dead_players = list()
@@ -132,6 +134,9 @@
 		if(jobban_isbanned(M, ROLE_INTEQ) || QDELETED(M))
 			trimmed_list.Remove(M)
 			continue
+		if(additional_jobban && (jobban_isbanned(M, additional_jobban) || QDELETED(M)))
+			trimmed_list.Remove(M)
+			continue
 		if (M.mind)
 			if (restrict_ghost_roles && (M.mind.assigned_role in GLOB.exp_specialmap[EXP_TYPE_SPECIAL])) // Are they playing a ghost role?
 				trimmed_list.Remove(M)
@@ -179,7 +184,7 @@
 		return FALSE
 	var/eligible_ghosts = length(dead_players) + length(list_observers)
 	if(eligible_ghosts < required_applicants)
-		var/role_preference = antag_flag_override ? antag_flag_override : antag_flag
+		var/role_preference = DYNAMIC_ANTAG_PREFERENCE(src)
 		ready_failure_reason = "подходящих гостов [eligible_ghosts] из [required_applicants] (нужна включённая роль [role_preference], без бана и ограничений)"
 		return FALSE
 	director_preflight_detail = "подходящих гостов: [eligible_ghosts], требуется: [required_applicants]"
@@ -211,8 +216,16 @@
 		return
 	message_admins("Polling [possible_volunteers.len] players to apply for the [name] ruleset.")
 	log_game("DYNAMIC: Polling [possible_volunteers.len] players to apply for the [name] ruleset.")
-	var/flag = antag_flag_override ? antag_flag_override : antag_flag
-	candidates = pollGhostCandidates("The mode is looking for volunteers to become [antag_flag] for [name]", flag, be_special_flag = flag, ignore_category = antag_flag, poll_time = 300, poll_header = "[name] ([antag_flag])", poll_alert_pic = /obj/item/card/id/syndicate)
+	var/role_to_bancheck = antag_flag_override ? antag_flag_override : antag_flag
+	candidates = pollGhostCandidates(
+		"The mode is looking for volunteers to become [antag_flag] for [name]",
+		role_to_bancheck,
+		be_special_flag = DYNAMIC_ANTAG_PREFERENCE(src),
+		ignore_category = antag_flag,
+		poll_header = "[name] ([antag_flag])",
+		poll_alert_pic = /obj/item/card/id/syndicate,
+		additional_jobban = additional_jobban,
+	)
 
 	if(!length(candidates))
 		execution_failure_reason = "на гост-опрос не откликнулся ни один подходящий игрок"
@@ -1211,8 +1224,9 @@
 	name = "Nightmare"
 	admin_only = TRUE
 	antag_datum = /datum/antagonist/nightmare
-	antag_flag = "Nightmare"
+	antag_flag = ROLE_NIGHTMARE
 	antag_flag_override = ROLE_ALIEN
+	antag_preference_override = ROLE_NIGHTMARE
 	enemy_roles = list("Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain") //BLUEMOON CHANGES
 	required_enemies = list(0,0,0,4,4,3,3,2,0,0) //BLUEMOON CHANGES
 	required_candidates = 1

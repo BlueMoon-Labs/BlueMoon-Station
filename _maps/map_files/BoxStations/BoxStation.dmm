@@ -70800,18 +70800,18 @@
 /obj/structure/rack,
 /obj/structure/window/reinforced,
 /obj/effect/turf_decal/bot/yellow,
-/obj/item/gun/energy/laser{
-	pixel_x = -3;
-	pixel_y = 3
-	},
-/obj/item/gun/energy/laser,
-/obj/item/gun/energy/laser{
-	pixel_x = 3;
-	pixel_y = -3
-	},
 /obj/structure/window/reinforced{
 	dir = 1;
 	layer = 2.9
+	},
+/obj/item/gun/microfusion/mcr01{
+	pixel_y = 6;
+	pixel_x = -6
+	},
+/obj/item/gun/microfusion/mcr01,
+/obj/item/gun/microfusion/mcr01{
+	pixel_x = 6;
+	pixel_y = -6
 	},
 /turf/open/floor/plasteel/textured/large,
 /area/ai_monitored/security/armory)
@@ -80786,6 +80786,9 @@
 /obj/machinery/camera/autoname{
 	dir = 1
 	},
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
 /turf/open/floor/plasteel/textured/large,
 /area/ai_monitored/security/armory)
 "vcN" = (
@@ -84994,6 +84997,9 @@
 /obj/item/ammo_box/magazine/e45/lethal,
 /obj/effect/turf_decal/delivery,
 /obj/machinery/camera/autoname,
+/obj/item/microfusion_gun_attachment/barrel/repeater,
+/obj/item/microfusion_gun_attachment/barrel/scatter,
+/obj/item/microfusion_gun_attachment/barrel/lance,
 /turf/open/floor/plasteel/textured/large,
 /area/ai_monitored/security/armory)
 "wGv" = (
@@ -154176,4 +154182,3 @@ cNd
 cNd
 cNd
 "}
-
