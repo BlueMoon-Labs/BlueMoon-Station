@@ -83,7 +83,7 @@ export const AirlockElectronics = (props) => {
           denyDep={ref => act('deny_region', {
             region: ref,
           })} />
-          </Section>
+        </Section>
       </Window.Content>
     </Window>
   );
