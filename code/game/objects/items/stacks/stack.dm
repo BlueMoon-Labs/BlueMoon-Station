@@ -190,16 +190,17 @@
  *
  * Arguments:
  * * recipe_to_iterate - The list of recipes we are using to build recipes
+ * * preview_assets - The set of preview assets to send to the client
  */
-/obj/item/stack/proc/recursively_build_recipes(list/recipe_to_iterate)
+/obj/item/stack/proc/recursively_build_recipes(list/recipe_to_iterate, list/preview_assets)
 	var/list/L = list()
 	for(var/recipe in recipe_to_iterate)
 		if(istype(recipe, /datum/stack_recipe_list))
 			var/datum/stack_recipe_list/R = recipe
-			L["[R.title]"] = recursively_build_recipes(R.recipes)
+			L["[R.title]"] = recursively_build_recipes(R.recipes, preview_assets)
 		if(istype(recipe, /datum/stack_recipe))
 			var/datum/stack_recipe/R = recipe
-			L["[R.title]"] = build_recipe(R)
+			L["[R.title]"] = build_recipe(R, preview_assets)
 	return L
 
 /**
@@ -207,13 +208,18 @@
  *
  * Arguments:
  * * R - The stack recipe we are using to get a list of properties
+ * * preview_assets - The set of preview assets to send to the client
  */
-/obj/item/stack/proc/build_recipe(datum/stack_recipe/R)
+/obj/item/stack/proc/build_recipe(datum/stack_recipe/R, list/preview_assets)
+	var/preview_asset = R.get_preview_asset()
+	if(preview_asset)
+		preview_assets[preview_asset] = SSassets.cache[preview_asset]
 	return list(
 		"res_amount" = R.res_amount,
 		"max_res_amount" = R.max_res_amount,
 		"req_amount" = R.req_amount,
 		"ref" = "\ref[R]",
+		"preview" = preview_asset ? SSassets.transport.get_asset_url(preview_asset) : null,
 	)
 
 /**
@@ -235,17 +241,10 @@
 
 // BLUEMOON ADD START Не открыть список рецептов, если он пуст
 /obj/item/stack/ui_status(mob/user)
-	var/static/list/recipes_list_cache = list()
-
-	var/list/current_recipes_list = recipes_list_cache[type]
-	if(!current_recipes_list)
-		current_recipes_list = recursively_build_recipes(recipes)
-		recipes_list_cache[type] = current_recipes_list
-
-	if(!current_recipes_list.len)
-		return UI_CLOSE
-
-	return ..()
+	for(var/recipe in recipes)
+		if(istype(recipe, /datum/stack_recipe) || istype(recipe, /datum/stack_recipe_list))
+			return ..()
+	return UI_CLOSE
 
 // BLUEMOON ADD END
 
@@ -264,8 +263,11 @@
 	return data
 
 /obj/item/stack/ui_static_data(mob/user)
-	var/list/data = list()
-	data["recipes"] = recursively_build_recipes(recipes)
+	var/list/preview_assets = list()
+	var/list/data = list("recipes" = recursively_build_recipes(recipes, preview_assets))
+	var/client/client = user?.client
+	if(client && length(preview_assets) && SSassets.transport.send_assets(client, preview_assets))
+		client?.browse_queue_flush()
 	return data
 
 /obj/item/stack/ui_act(action, params)

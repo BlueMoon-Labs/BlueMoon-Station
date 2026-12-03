@@ -61,6 +61,27 @@
 	src.trait_modifier = trait_modifier
 	src.check_density = check_density
 
+/// Uses the result's base sprite without instantiating a craftable atom.
+/datum/stack_recipe/proc/get_preview_asset()
+	var/static/list/previews_by_type = list()
+	var/atom/result = result_type
+	if(!result)
+		return
+	var/cached_asset = previews_by_type[result]
+	if(!isnull(cached_asset) && (!cached_asset || SSassets.cache[cached_asset]))
+		return cached_asset
+
+	var/icon_file = initial(result.icon)
+	var/icon_state = initial(result.icon_state) || ""
+	if(!icon_exists(icon_file, icon_state))
+		previews_by_type[result] = FALSE
+		return
+
+	var/icon/preview = icon(icon_file, icon_state, SOUTH, 1, FALSE)
+	var/asset_name = register_icon_asset(preview)
+	previews_by_type[result] = asset_name
+	return asset_name
+
 /*
  * Recipe list datum
  */
