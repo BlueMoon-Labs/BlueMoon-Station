@@ -11,6 +11,12 @@
  * effectively removing the need of using the extra "_s". - Goku
  */
 
+/datum/sprite_accessory/proc/uses_taur_icon(list/features, has_taur)
+	if(!has_taur || !taur_icon || (feat_taur && !features[feat_taur]))
+		return FALSE
+	var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
+	return !!(taur?.taur_mode & accepted_taurs)
+
 //DICKS,COCKS,PENISES,WHATEVER YOU WANT TO CALL THEM
 /datum/sprite_accessory/penis
 	icon = 'icons/obj/genitals/penis_onmob.dmi'
@@ -25,6 +31,15 @@
 /datum/sprite_accessory/penis/proc/manual_sprite_arousal(use_taur, aroused)
 	// У таврического barbknot кадры обеих поз совпадают, а для размеров 2 и 3 есть только спокойная поза.
 	return !!(aroused && alt_aroused && !(use_taur && icon_state == "barbknot" && taur_icon == 'icons/obj/genitals/taur_penis_onmob.dmi'))
+
+/datum/sprite_accessory/penis/proc/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name)
+	var/sprite_icon = use_taur ? taur_icon : icon
+	var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
+	var/sprite_arousal = manual_sprite_arousal(use_taur, aroused)
+	if(layer_name)
+		return resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, sprite_arousal, layer_name)
+	var/front_state = resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, sprite_arousal, "FRONT")
+	return front_state || resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, sprite_arousal, "BEHIND")
 
 /datum/sprite_accessory/penis/proc/get_sprite_size_aliases(use_taur, use_skintone, aroused)
 	// Номера с одинаковыми силуэтами во всех направлениях. Ключ — дубликат, значение — номер в меню.
@@ -66,7 +81,6 @@
 	if(profile)
 		return profile
 
-	var/sprite_icon = use_taur ? taur_icon : icon
 	var/first_pose = manual_sprite_arousal(use_taur, aroused)
 	var/check_both = isnull(aroused) && manual_sprite_arousal(use_taur, TRUE)
 	var/list/aliases = get_sprite_size_aliases(use_taur, use_skintone, first_pose)
@@ -77,10 +91,9 @@
 	for(var/sprite_size in GLOB.cock_sprite_sizes)
 		if(sprite_size == COCK_SPRITE_SIZE_AUTO)
 			continue
-		var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
-		if(!resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, first_pose, "FRONT") && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, first_pose, "BEHIND"))
+		if(!get_visible_sprite_state(sprite_size, use_taur, use_skintone, first_pose))
 			continue
-		if(check_both && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, TRUE, "FRONT") && !resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, TRUE, "BEHIND"))
+		if(check_both && !get_visible_sprite_state(sprite_size, use_taur, use_skintone, TRUE))
 			continue
 		var/group = aliases?[sprite_size] || sprite_size
 		if(check_both)
@@ -101,10 +114,7 @@
 	if(!accessory)
 		var/static/list/auto_only = list("options" = list(COCK_SPRITE_SIZE_AUTO), "size_labels" = list())
 		return auto_only
-	var/use_taur = FALSE
-	if(has_taur && accessory.taur_icon && (!accessory.feat_taur || features[accessory.feat_taur]))
-		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
-		use_taur = !!(taur?.taur_mode & accessory.accepted_taurs)
+	var/use_taur = accessory.uses_taur_icon(features, has_taur)
 	return accessory.get_sprite_size_profile(use_taur, use_skintone, aroused)
 
 /proc/resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, aroused, layer_name)

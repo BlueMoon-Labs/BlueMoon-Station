@@ -53,6 +53,63 @@
 	var/use_skintone = dna?.species?.use_skintones && !dna.skin_tone_override
 	return get_cock_sprite_size_profile(shape, dna?.features, has_taur, use_skintone, aroused)
 
+/obj/item/organ/genital/penis/proc/get_display_overlay(layer = FLOAT_LAYER)
+	var/mob/living/carbon/human/wearer = owner
+	var/datum/dna/dna = wearer?.dna
+	var/datum/sprite_accessory/penis/accessory = GLOB.cock_shapes_list[shape]
+	if(!dna || !accessory || accessory.icon_state == "none")
+		return null
+
+	var/use_taur = accessory.uses_taur_icon(dna.features, (genital_flags & GENITAL_CAN_TAUR) && dna.species.mutant_bodyparts["taur"])
+	var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
+	var/chosen_size = size_to_state()
+	var/sprite_state = accessory.get_visible_sprite_state(chosen_size, use_taur, use_skintone, aroused_state)
+	if(!sprite_state && use_taur)
+		use_taur = FALSE
+		sprite_state = accessory.get_visible_sprite_state(chosen_size, FALSE, use_skintone, aroused_state)
+	if(!sprite_state)
+		return null
+
+	var/sprite_icon = use_taur ? accessory.taur_icon : accessory.icon
+	var/sprite_color = dna.species.use_skintones && dna.features["genitals_use_skintone"] ? SKINTONE2HEX(wearer.skin_tone) : "#[dna.features["cock_color"]]"
+	var/mutable_appearance/overlay = mutable_appearance(sprite_icon, sprite_state, layer, color = sprite_color)
+	if(use_taur)
+		return center_image(overlay, accessory.taur_dimension_x, accessory.taur_dimension_y)
+	if(accessory.center)
+		return center_image(overlay, accessory.dimension_x, accessory.dimension_y)
+	return overlay
+
+/obj/item/organ/genital/penis/proc/get_nearest_item_sprite(icon_shape, desired_size, skin_suffix)
+	var/item_icon = initial(icon)
+	var/static/list/cached_states = list()
+	var/cache_key = "[item_icon]|[icon_shape]|[desired_size]|[skin_suffix]"
+	var/nearest_state = cached_states[cache_key]
+	if(!isnull(nearest_state))
+		return nearest_state
+
+	var/nearest_distance = INFINITY
+	var/alternative_suffix = skin_suffix ? "" : "_s"
+	nearest_state = FALSE
+	for(var/size_option in GLOB.cock_sprite_sizes)
+		if(size_option == COCK_SPRITE_SIZE_AUTO)
+			continue
+		var/distance = abs(text2num(size_option) - desired_size)
+		// При одинаковом расстоянии оставляем меньшую ступень.
+		if(distance >= nearest_distance)
+			continue
+		var/candidate = "penis_[icon_shape]_[size_option][skin_suffix]"
+		if(!icon_exists(item_icon, candidate))
+			candidate = "penis_[icon_shape]_[size_option][alternative_suffix]"
+			if(!icon_exists(item_icon, candidate))
+				continue
+		nearest_state = candidate
+		nearest_distance = distance
+		if(!distance)
+			break
+
+	cached_states[cache_key] = nearest_state
+	return nearest_state
+
 /obj/item/organ/genital/penis/set_aroused_state(new_state, cause = "manual toggle")
 	var/previous_state = aroused_state
 	. = ..()
@@ -114,7 +171,7 @@
 	. = ..()
 	update_knotting_from_shape()
 
-	var/datum/sprite_accessory/S = GLOB.cock_shapes_list[shape]
+	var/datum/sprite_accessory/penis/S = GLOB.cock_shapes_list[shape]
 
 	// визуал
 	var/icon_shape = S ? S.icon_state : "human"
@@ -172,17 +229,22 @@
 					skin_suffix = "_s"
 		else
 			color = "#[owner.dna.features["cock_color"]]"
-		if(genital_flags & GENITAL_CAN_TAUR && S?.taur_icon && (!S.feat_taur || owner.dna.features[S.feat_taur]) && owner.dna.species.mutant_bodyparts["taur"])
-			var/datum/sprite_accessory/taur/T = GLOB.taur_list[owner.dna.features["taur"]]
-			if(T.taur_mode & S.accepted_taurs) //looks out of place on those.
-				lowershape = "крупный таурский, [lowershape]"
+		if(S?.uses_taur_icon(owner.dna.features, (genital_flags & GENITAL_CAN_TAUR) && owner.dna.species.mutant_bodyparts["taur"]))
+			lowershape = "крупный таурский, [lowershape]"
 
+	var/item_icon = initial(icon)
 	var/chosen_size = size_to_state()
-	icon_state = "penis_[icon_shape]_[size][skin_suffix]"
+	var/item_state = "penis_[icon_shape]_[size][skin_suffix]"
 	if(istext(chosen_size))
-		var/item_state = "penis_[icon_shape]_[chosen_size][skin_suffix]"
-		if(icon_exists(icon, item_state))
-			icon_state = item_state
+		var/desired_size = text2num(chosen_size)
+		var/manual_state = get_nearest_item_sprite(icon_shape, desired_size, skin_suffix)
+		if(!manual_state && icon_shape != "human")
+			manual_state = get_nearest_item_sprite("human", desired_size, skin_suffix)
+		if(manual_state)
+			item_state = manual_state
+	if(icon != item_icon)
+		icon = item_icon
+	icon_state = item_state
 
 	var/adjusted_length = round(length * (owner ? get_size(owner) : 1), 0.25)
 	var/adjusted_diameter = round(diameter * (owner ? get_size(owner) : 1), 0.25)
