@@ -56,13 +56,17 @@
 	var/obj/machinery/quantum_server/server = allocate(/obj/machinery/quantum_server)
 	var/turf/exit = run_loc_floor_bottom_left
 	var/turf/goal = get_step(exit, NORTH)
+	var/datum/turf_reservation/arena_reservation = SSmapping.used_turfs[exit]
+	TEST_ASSERT_NOTNULL(arena_reservation, "test premise: у тестовой арены есть резервация")
 
 	for(var/attempt in 1 to 2)
 		allocate(/obj/effect/landmark/bitrunning/hololadder_spawn, exit)
 		allocate(/obj/effect/landmark/bitrunning/cache_goal_turf, goal)
 		server.generated_domain = new /datum/lazy_template/virtual_domain
+		server.generated_domain.reservations = list(arena_reservation)
 		TEST_ASSERT(server.load_map_items(), "test premise: домен из выхода и клетки приёма загружается")
 		TEST_ASSERT(server.signal_procs?[goal]?[COMSIG_ATOM_ENTERED], "клетка приёма слушает доставку, пока домен загружен")
 
+		server.generated_domain.reservations = list()
 		server.scrub_vdom()
 		TEST_ASSERT_NULL(server.signal_procs?[goal], "после домена клетка приёма больше не связана с сервером")

@@ -310,7 +310,7 @@ GLOBAL_LIST_INIT(pda_reskins, list(
 GLOBAL_LIST_INIT(payed_ert, list(
 	list(
 		"available" = TRUE,
-		"price" = 25000,
+		"price" = 5000,
 		"name" = "Доставщики Питцы",
 		"disc" = "Нечего есть? Поешьте питцы.",
 		"mission" = "Накормите станцию питцей. Вы не полноправное ОБР и подчиняетесь капитану станции в разумных пределах. Готовьте, развлекайте экипаж и веселитесь.",
@@ -319,7 +319,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 	),
 	list(
 		"available" = TRUE,
-		"price" = 50000,
+		"price" = 10000,
 		"name" = "Развлекательная Труппа",
 		"disc" = "Смена стала скучной? -Пора вызывать этих ребят",
 		"mission" = "Развеселите экипаж. Вы не полноправное ОБР и подчиняетесь капитану станции в разумных пределах. Стройте, творите, сделайте смену веселее.",
@@ -328,7 +328,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 	),
 	list(
 		"available" = TRUE,
-		"price" = 75000,
+		"price" = 15000,
 		"name" = "Отряд Зачистки",
 		"disc" = "Вся грязь и вредители на станции будут уничтожены",
 		"mission" = "Очистите станцию. Вы не полноправное ОБР и подчиняетесь капитану станции в разумных пределах. Приложите все усилия, что бы станция сверкала.",
@@ -337,7 +337,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 	),
 	list(
 		"available" = TRUE,
-		"price" = 100000,
+		"price" = 25000,
 		"name" = "Санитарная Бригада",
 		"disc" = "Горы трупов и полное отсуствие медиков? Этот вопрос решаем",
 		"mission" = "Лечите экипаж. Вы не полноправное ОБР и подчиняетесь капитану станции в разумных пределах.",
@@ -346,7 +346,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 	),
 	list(
 		"available" = TRUE,
-		"price" = 150000,
+		"price" = 25000,
 		"name" = "Ремонтная бригада",
 		"disc" = "Разгермы, последствия аварий, подача питания - они справятся со всем",
 		"mission" = "Ремонт и строительство - это ваша работа. Вы не полноправное ОБР и подчиняетесь капитану станции в разумных пределах.",
@@ -355,7 +355,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 	),
 	list(
 		"available" = TRUE,
-		"price" = 200000,
+		"price" = 50000,
 		"name" = "Отряд Быстрого Реагирования",
 		"disc" = "Вам требуется помощь здесь и сейчас, а ЦК не отвечает уже пять минут? Вызывайте! Они обязательно справятся.",
 		"mission" = "Защитите станцию любой ценой и докажите свою состоятельность!",
@@ -614,6 +614,19 @@ GLOBAL_LIST_INIT(payed_ert, list(
 #define CAMERA_NO_GHOSTS 0
 #define CAMERA_SEE_GHOSTS_BASIC 1
 #define CAMERA_SEE_GHOSTS_ORBIT 2
+
+#define PHOTO_NAME_LIMIT 32
+#define PHOTO_DESCRIPTION_LIMIT 128
+#define PHOTO_CAPTION_LIMIT 256
+
+#define SYNDIMATIC_ACCOUNT_LIMIT 30
+#define SYNDIMATIC_TIER_1_LIMIT 60
+#define SYNDIMATIC_TIER_2_LIMIT 120
+
+// Значение 1 соответствует подпискам, сохранённым до появления уведомлений.
+#define SYNDIMATIC_FOLLOW_NOTIFY_DEFAULT 1
+#define SYNDIMATIC_FOLLOW_NOTIFY_ON 2
+#define SYNDIMATIC_FOLLOW_NOTIFY_OFF 3
 
 #define CLIENT_FROM_VAR(I) (ismob(I) ? I:client : (istype(I, /client) ? I : (istype(I, /datum/mind) ? I:current?:client : null)))
 

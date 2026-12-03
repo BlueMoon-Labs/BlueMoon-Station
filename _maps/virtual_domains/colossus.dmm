@@ -34,7 +34,7 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/virtual_domain)
 "q" = (
-/turf/open/indestructible/binary,
+/turf/closed/indestructible/binary,
 /area/virtual_domain/fullbright)
 "r" = (
 /obj/machinery/light/small/blacklight/directional/south,

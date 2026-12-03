@@ -31518,7 +31518,9 @@
 /area/commons/storage/primary)
 "fLe" = (
 /obj/effect/turf_decal/bot/yellow,
-/obj/machinery/smartfridge/organ,
+/obj/machinery/computer/operating{
+	dir = 1
+	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 6
 	},
@@ -45271,9 +45273,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
-/obj/machinery/computer/operating{
-	dir = 1
-	},
+/obj/machinery/smartfridge/organ,
 /turf/open/floor/plasteel/white,
 /area/ruin/icemoon/unpowered/glacier/medbay)
 "ioz" = (

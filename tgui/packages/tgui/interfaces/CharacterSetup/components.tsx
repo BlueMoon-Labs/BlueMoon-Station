@@ -50,26 +50,6 @@ export const subscribeAppearanceSubTab = (listener: () => void) => {
   };
 };
 
-let appearanceSplitView = true;
-const appearanceSplitViewListeners = new Set<() => void>();
-
-export const getAppearanceSplitView = (): boolean => appearanceSplitView;
-
-export const setAppearanceSplitView = (next: boolean) => {
-  if (appearanceSplitView === next) {
-    return;
-  }
-  appearanceSplitView = next;
-  appearanceSplitViewListeners.forEach((listener) => listener());
-};
-
-export const subscribeAppearanceSplitView = (listener: () => void) => {
-  appearanceSplitViewListeners.add(listener);
-  return () => {
-    appearanceSplitViewListeners.delete(listener);
-  };
-};
-
 export const SettingsGrid = (props: {
   compact?: boolean;
   children: React.ReactNode;
@@ -232,6 +212,7 @@ export const ColorField = (props: {
   disabledNote?: string;
   tooltip?: string;
   labelBasis?: string;
+  children?: React.ReactNode;
 }) => {
   const { act } = useBackend<any>();
   const {
@@ -243,6 +224,7 @@ export const ColorField = (props: {
     disabledNote,
     tooltip,
     labelBasis,
+    children,
   } = props;
   const [draft, setDraft] = useState<string | null>(null);
   const hex = safeHex(value);
@@ -289,6 +271,7 @@ export const ColorField = (props: {
               }}
             />
           </Stack.Item>
+          {children && <Stack.Item>{children}</Stack.Item>}
         </Stack>
       </Box>
     </FieldRow>
@@ -662,12 +645,30 @@ export const FeatureFieldView = (props: {
   </div>
 );
 
+export function AppearancePaintButton(props: {
+  label: string;
+  disabledReason?: string;
+  onClick: () => void;
+}) {
+  const { data } = useBackend<{ hairPaintAllowed: boolean; hairPaintBlockedReason?: string }>();
+  const { label, disabledReason, onClick } = props;
+  return (
+    <Button
+      icon="brush"
+      aria-label={label}
+      disabled={!data.hairPaintAllowed || !!disabledReason}
+      tooltip={data.hairPaintBlockedReason || disabledReason || label}
+      onClick={onClick}
+    />
+  );
+}
+
 const FeatureFieldControl = (props: {
   field: FeatureField;
   value: unknown;
   cycle?: boolean;
 }) => {
-  const { act } = useBackend<any>();
+  const { act } = useBackend();
   const { field, value, cycle } = props;
   const onCycle = cycle
     ? (dir: 'prev' | 'next') => act('set_feature', { key: field.key, dir })
@@ -686,6 +687,12 @@ const FeatureFieldControl = (props: {
   }
 
   if (field.type === 'color') {
+    const paintTarget =
+      field.key === 'hair_color'
+        ? 'hair'
+        : field.key === 'facial_hair_color'
+          ? 'facial_hair'
+          : null;
     return (
       <ColorField
         label={field.label}
@@ -693,7 +700,14 @@ const FeatureFieldControl = (props: {
         value={value as string}
         action="set_feature"
         params={{ key: field.key }}
-      />
+      >
+        {paintTarget && (
+          <AppearancePaintButton
+            label={paintTarget === 'facial_hair' ? 'Попиксельная раскраска бороды' : 'Попиксельная раскраска волос'}
+            onClick={() => act('open_hair_paint', { target: paintTarget })}
+          />
+        )}
+      </ColorField>
     );
   }
 

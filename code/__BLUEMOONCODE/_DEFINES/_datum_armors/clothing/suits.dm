@@ -103,7 +103,7 @@
 	wound = 0
 
 /datum/armor/suit_ordinator
-	melee = 10
+	melee = 18
 	bullet = 50
 	laser = 0
 	energy = 10
@@ -288,27 +288,27 @@
 	melee = 35
 	bullet = 35
 	laser = 35
-	energy = 40
+	energy = 25
 	bomb = 25
 	bio = 100
 	rad = 100
-	fire = 40
+	fire = 50
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
 
 /datum/armor/suit_advance
 	melee = 45
-	bullet = 25
+	bullet = 35
 	laser = 50
 	energy = 50
-	bomb = 40
+	bomb = 50
 	bio = 100
-	rad = 50
+	rad = 100
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 30
+	wound = 50
 
 /datum/armor/suit_security
 	melee = 25

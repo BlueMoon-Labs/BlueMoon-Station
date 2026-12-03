@@ -23,6 +23,8 @@
 	. = ..()
 
 	forge_objectives()
+	if(isnull(owner.current))
+		return
 	owner.current.AddComponent(/datum/component/npc_friendly)
 
 	if(iscarbon(owner.current))
@@ -54,8 +56,14 @@
 	return ..()
 
 /datum/objective/bitrunning_glitch_fluff/check_completion()
+	var/mob/living/carbon/owner_mob = owner.current
+	if(isnull(owner_mob) || !is_virtual_domain(owner_mob))
+		return FALSE
+
 	for(var/mob/living/carbon/other in GLOB.alive_mob_list)
-		if(other != owner.current && other.client)
+		if(other == owner_mob || !other.client || other.z != owner_mob.z)
+			continue
+		if(is_virtual_domain(other))
 			return FALSE
 
 	return TRUE
@@ -146,12 +154,11 @@
 
 /datum/outfit/cyber_police/tactical
 	name = ROLE_CYBER_TAC
-	suit = /obj/item/clothing/suit/armor/vest
-	head = /obj/item/clothing/head/helmet/swat
-	l_hand = /obj/item/gun/ballistic/automatic/pistol
-
-/datum/outfit/cyber_police/tactical/post_equip(mob/living/carbon/human/user, visuals_only)
-	. = ..()
+	back = /obj/item/mod/control/pre_equipped/elite
+	l_hand = /obj/item/gun/ballistic/automatic/m90
+	l_pocket = /obj/item/ammo_box/magazine/m556
+	r_pocket = /obj/item/ammo_box/magazine/m556
+	implants = list(/obj/item/implant/weapons_auth)
 
 /datum/antagonist/domain_ghost_actor
 	name = "Virtual Domain Actor"
@@ -162,6 +169,8 @@
 
 /datum/antagonist/domain_ghost_actor/on_gain()
 	. = ..()
+	if(isnull(owner.current))
+		return
 	owner.current.AddComponent(/datum/component/npc_friendly)
 	if(ishuman(owner.current))
 		grant_virtual_domain_access(owner.current)
@@ -278,7 +287,7 @@
 	if(QDELETED(src) || QDELETED(rocket_target) || stat == DEAD)
 		return
 	for(var/i in 1 to 3)
-		if(QDELETED(rocket_target))
+		if(QDELETED(src) || stat == DEAD || QDELETED(rocket_target))
 			break
 		shoot_with_projectile(rocket_target, /obj/item/projectile/bullet/a84mm)
 		sleep(1)

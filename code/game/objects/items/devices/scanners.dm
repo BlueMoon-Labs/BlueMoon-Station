@@ -112,9 +112,8 @@ GENETICS SCANNER
 // BLUEMOON ADD START - изменение сканеров здоровья
 /obj/item/healthanalyzer/examine(mob/user)
 	. = ..()
-	. += span_notice("Результаты обследования [GLOB.health_analyzer_allow_chat_mode && user.client?.prefs?.health_analyzer_chat ? "выдаются текстовым отчётом" : "отображаются на медицинском дисплее"].")
-	if(GLOB.health_analyzer_allow_chat_mode)
-		. += span_notice("<b>Alt-Click</b> меняет способ отображения на всех ваших анализаторах.")
+	. += span_notice("Результаты обследования [user.client?.prefs?.health_analyzer_chat ? "выдаются текстовым отчётом" : "отображаются на медицинском дисплее"].")
+	. += span_notice("<b>Alt-клик</b> меняет способ отображения на всех ваших анализаторах.")
 	if(last_msg)
 		. += span_notice("Сохранён отчёт от [last_scan_time]. Используйте анализатор в руке, чтобы открыть его.")
 	if(advanced)
@@ -124,8 +123,6 @@ GENETICS SCANNER
 
 
 /obj/item/healthanalyzer/AltClick(mob/user)
-	if(!GLOB.health_analyzer_allow_chat_mode)
-		return
 	. = ..()
 	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE) || !user.client?.prefs)
 		return
@@ -138,7 +135,7 @@ GENETICS SCANNER
 	if(!user.can_read_medical_display())
 		to_chat(user, span_warning("Вы не можете прочитать результаты анализатора, пока ничего не видите."))
 		return
-	if(GLOB.health_analyzer_allow_chat_mode && user.client?.prefs?.health_analyzer_chat)
+	if(user.client?.prefs?.health_analyzer_chat)
 		var/report = get_report(user)
 		if(advanced)
 			report += "<hr><a href='?src=[REF(src)];print_scan=1;scan=[scan_number]'>Распечатать</a>"
@@ -257,8 +254,7 @@ GENETICS SCANNER
 	. = ..()
 	if(!isliving(user))
 		return
-	if(GLOB.health_analyzer_allow_chat_mode)
-		LAZYSET(context[SCREENTIP_CONTEXT_ALT_LMB], INTENT_ANY, "Сменить формат отчёта")
+	LAZYSET(context[SCREENTIP_CONTEXT_ALT_LMB], INTENT_ANY, "Сменить формат отчёта")
 	if(user.is_holding(src))
 		LAZYSET(context[SCREENTIP_CONTEXT_LMB], INTENT_ANY, "Открыть последний отчёт")
 	return CONTEXTUAL_SCREENTIP_SET
@@ -284,7 +280,7 @@ GENETICS SCANNER
 	if(!user.can_read_medical_display() && (QDELETED(live_source) || !live_source.can_monitor_medical_scan(user, patient, scan_kind)))
 		to_chat(user, span_warning("Вы не можете прочитать показания внешнего сканера, пока ничего не видите."))
 		return
-	if(!user.client || (GLOB.health_analyzer_allow_chat_mode && user.client.prefs.health_analyzer_chat))
+	if(!user.client || user.client.prefs?.health_analyzer_chat)
 		var/report = data["report"]
 		if(live_source)
 			report = replacetext(report, "Снимок от", "Показатели на")
@@ -629,6 +625,17 @@ GENETICS SCANNER
 				else if(L.damage && advanced)
 					damage_message += " " + span_info("Метаболизм препаратов сохранён.")
 
+			else if(istype(O, /obj/item/organ/synthetic_radio))
+				var/obj/item/organ/synthetic_radio/R = O
+				if(R.organ_flags & ORGAN_FAILING)
+					damage_message += " " + span_alert("Отказ встроенной радиосистемы; связь недоступна. Требуется ремонт в голове.")
+				else if(R.damage > R.high_threshold)
+					damage_message += " " + span_alert("Радиомодуль сильно повреждён; связь искажается. Требуется ремонт.")
+				else if(R.damage && advanced)
+					damage_message += " " + span_info("Радиомодуль повреждён; возможны помехи.")
+				else if(advanced)
+					temp_message += " " + span_info("Встроенная радиосистема исправна.")
+
 			else if(istype(O, /obj/item/organ/heart))
 				var/obj/item/organ/heart/He = O
 				if(He.organ_flags & ORGAN_FAILING)
@@ -735,6 +742,22 @@ GENETICS SCANNER
 			var/organ_icon = icon2base64html(organ_type, sourceonly = TRUE)
 			missing_organs += list(list("name" = organ_name, "icon" = organ_icon))
 			missing_organ_report += "<b style='white-space:nowrap'><img src='data:image/png;base64,[organ_icon]' width='24' height='24' style='vertical-align:middle'> [html_encode(organ_name)]</b>"
+		if(ishuman(M) && isrobotic(M))
+			var/battery_present = !!H.synth_battery
+			var/charge_percent = battery_present ? clamp(round(H.synth_battery.percent(), 1), 0, 100) : 0
+			var/internal_supply = clamp(round(H.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
+			var/battery_icon = icon2base64html(battery_present ? H.synth_battery : /obj/item/stock_parts/cell, sourceonly = TRUE)
+			var/battery_name = battery_present ? capitalize(H.synth_battery.name) : "Батарея"
+			var/battery_status = battery_present ? "Заряд ячейки: [charge_percent]%. Внутренний запас питания: [internal_supply]%." : "Батарея не установлена. Внутренний запас питания: [internal_supply]%."
+			organ_data += list(list(
+				"name" = battery_name,
+				"icon" = battery_icon,
+				"damage" = null,
+				"status" = battery_status,
+				"warning" = !battery_present || charge_percent <= 20,
+				"critical" = FALSE,
+			))
+			organ_report += "<tr><td style='white-space:nowrap'><img src='data:image/png;base64,[battery_icon]' width='24' height='24' style='vertical-align:middle'> [html_encode(battery_name)]</td>[advanced ? "<td></td>" : ""]<td>[battery_present ? span_info(battery_status) : span_bolddanger(battery_status)]</td></tr>"
 		if(length(organ_data) || length(missing_organs))
 			data["report"] += "<hr><b>Состояние органов</b>"
 			if(length(organ_data))

@@ -1055,7 +1055,6 @@
 			to_chat(user, "<span class='danger'>Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a freak without the cool abilities.</span>")
 			H.dna.features["mcolor"] = "A02720"
 			H.dna.features["tail_lizard"] = "Dark Tiger"
-			H.dna.features["tail_human"] = "None"
 			H.dna.features["mam_snout"] = "Sharp"
 			H.dna.features["horns"] = "Curled"
 			H.dna.features["ears"] = "None"

@@ -5,12 +5,12 @@
 	каждая такая плитка имеет вес и, следовательно, повысит энергопотребление MOD ввиду нагрузки на сервоприводы."
 	module_type = MODULE_ARMOR
 	var/armor_module_type //MELEE, BULLET, LASER
-	var/armor_bonus = 15
+	var/armor_bonus = 10
 	var/need_sheets = 10
-	var/slowdown_bonus = 0.25
+	var/slowdown_bonus = 0.1
 	var/list/material_to_armor_list
 	incompatible_modules = list(/obj/item/mod/module/anomaly_locked/antigrav)
-	complexity = 2
+	complexity = 1
 
 /obj/item/mod/module/armor/Initialize(mapload)
 	. = ..()

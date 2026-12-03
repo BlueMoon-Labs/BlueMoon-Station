@@ -28,6 +28,50 @@
 	if(random_loot && length(random_loot))
 		AddComponent(/datum/component/random_loot, random_loot)
 
+///Атака лучами по осям от босса: цель на линии получает бонус, мимо линий - обычный вес
+/datum/boss_attack/axis
+	///кроме четырёх сторон бьёт и по диагоналям
+	var/diagonals = FALSE
+	///докуда достаёт луч
+	var/axis_range = INFINITY
+	///луч гаснет на стене, нужна открытая линия
+	var/axis_needs_lane = TRUE
+
+/datum/boss_attack/axis/score(mob/living/boss, atom/target)
+	. = ..()
+	if(on_axis(boss, target))
+		. += AI_BOSS_AXIS_BONUS
+
+/datum/boss_attack/axis/proc/on_axis(mob/living/boss, atom/target)
+	var/turf/boss_turf = get_turf(boss)
+	var/turf/target_turf = get_turf(target)
+	if(!boss_turf || !target_turf || boss_turf == target_turf || boss_turf.z != target_turf.z)
+		return FALSE
+	var/delta_x = abs(target_turf.x - boss_turf.x)
+	var/delta_y = abs(target_turf.y - boss_turf.y)
+	if(max(delta_x, delta_y) > get_axis_range(boss))
+		return FALSE
+	if(delta_x && delta_y && !(diagonals && delta_x == delta_y))
+		return FALSE
+	return !axis_needs_lane || has_lane(boss, target, max(delta_x, delta_y))
+
+/datum/boss_attack/axis/proc/get_axis_range(mob/living/boss)
+	return axis_range
+
+/datum/boss_attack/axis/fire_walls
+	axis_range = DRAKE_FIRE_WALL_RANGE
+
+/datum/boss_attack/axis/all_dirs
+	diagonals = TRUE
+
+///Линия блоков пандоры идёт сквозь стены на sing_shot_length клеток
+/datum/boss_attack/axis/pandora_line
+	diagonals = TRUE
+	axis_needs_lane = FALSE
+
+/datum/boss_attack/axis/pandora_line/get_axis_range(mob/living/simple_animal/hostile/asteroid/elite/pandora/boss)
+	return istype(boss) ? boss.sing_shot_length : axis_range
+
 // ===== Вендиго =====
 
 /mob/living/simple_animal/hostile/megafauna/wendigo/ai_ability_prelude()
@@ -43,9 +87,9 @@
 
 /mob/living/simple_animal/hostile/megafauna/wendigo/build_ai_attack_table()
 	return list(
-		new /datum/boss_attack("heavy stomp", PROC_REF(heavy_stomp), 4 SECONDS, 12, 0, 5),
-		new /datum/boss_attack("teleport", PROC_REF(teleport), 6 SECONDS, 10, 5),
-		new /datum/boss_attack("disorienting scream", PROC_REF(disorienting_scream), 6 SECONDS, 10, 0, 7),
+		new /datum/boss_attack("heavy stomp", PROC_REF(heavy_stomp), 4 SECONDS, 12, 0, 5, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("teleport", PROC_REF(teleport), 6 SECONDS, 10, 5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack("disorienting scream", PROC_REF(disorienting_scream), 6 SECONDS, 10, 0, 7, attack_flags = BOSS_ATTACK_AOE),
 	)
 
 // ===== Колосс =====
@@ -84,11 +128,11 @@
 /mob/living/simple_animal/hostile/megafauna/colossus/build_ai_attack_table()
 	return list(
 		new /datum/boss_attack/colossus_enrage("inescapable judgement", PROC_REF(ai_enrage), 3 SECONDS, 1000),
-		new /datum/boss_attack("judgement spiral", PROC_REF(ai_judgement), 12 SECONDS, 8, 0, INFINITY, 1/3),
-		new /datum/boss_attack("final judgement", PROC_REF(ai_final_judgement), 12 SECONDS, 14, 0, INFINITY, 0, 1/3),
-		new /datum/boss_attack("random shots", PROC_REF(random_shots), 2 SECONDS, 6),
-		new /datum/boss_attack("directed blast", PROC_REF(blast), 3 SECONDS, 12, 2),
-		new /datum/boss_attack("alternating shots", PROC_REF(alternating_dir_shots), 4 SECONDS, 6),
+		new /datum/boss_attack("judgement spiral", PROC_REF(ai_judgement), 12 SECONDS, 8, 0, INFINITY, 1/3, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("final judgement", PROC_REF(ai_final_judgement), 12 SECONDS, 14, 0, INFINITY, 0, 1/3, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("random shots", PROC_REF(random_shots), 2 SECONDS, 6, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("directed blast", PROC_REF(blast), 3 SECONDS, 12, 2, attack_flags = BOSS_ATTACK_NEEDS_LANE),
+		new /datum/boss_attack/axis/all_dirs("alternating shots", PROC_REF(alternating_dir_shots), 4 SECONDS, 6),
 	)
 
 // ===== Дрейк =====
@@ -110,24 +154,30 @@
 
 /mob/living/simple_animal/hostile/megafauna/dragon/build_ai_attack_table()
 	return list(
-		new /datum/boss_attack("fire rain", PROC_REF(fire_rain), 6 SECONDS, 10, 0, INFINITY, 0.5),
-		new /datum/boss_attack("meteor swoop", PROC_REF(ai_meteor_swoop), 10 SECONDS, 12, 0, INFINITY, 0, 0.5),
-		new /datum/boss_attack("swoop", PROC_REF(ai_plain_swoop), 8 SECONDS, 8, 3, INFINITY, 0.5),
-		new /datum/boss_attack("triple swoop", PROC_REF(ai_triple_swoop), 10 SECONDS, 10, 0, INFINITY, 0, 0.5),
-		new /datum/boss_attack("fire walls", PROC_REF(fire_walls), 5 SECONDS, 8),
+		new /datum/boss_attack("fire rain", PROC_REF(fire_rain), 6 SECONDS, 10, 0, INFINITY, 0.5, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("meteor swoop", PROC_REF(ai_meteor_swoop), 10 SECONDS, 12, 0, INFINITY, 0, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack("swoop", PROC_REF(ai_plain_swoop), 8 SECONDS, 8, 3, INFINITY, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack("triple swoop", PROC_REF(ai_triple_swoop), 10 SECONDS, 10, 0, INFINITY, 0, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack/axis/fire_walls("fire walls", PROC_REF(fire_walls), 5 SECONDS, 8),
 	)
 
 // ===== Бабблгам =====
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/ai_ability_prelude()
 	anger_modifier = clamp(((maxHealth - health) / 50), 0, 20)
-	blood_warp() //легаси: безусловный варп перед каждым залпом
+	//sand OpenFire: варп и шлепки по крови перед каждым залпом. Варп - только
+	//к дальней цели: вплотную прыжок в чужую лужу рвал бы ближний бой
+	var/turf/target_turf = get_turf(target)
+	if(target_turf?.z == z && get_dist(src, target_turf) >= BUBBLEGUM_AI_WARP_MIN_DIST)
+		blood_warp()
+	bloodsmacks()
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/can_use_ai_ability(atom/target)
 	return !charging
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/ai_blood_spray()
 	INVOKE_ASYNC(src, PROC_REF(blood_spray))
+	INVOKE_ASYNC(src, PROC_REF(bloodsmacks))
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/ai_charge()
 	INVOKE_ASYNC(src, PROC_REF(charge))
@@ -136,11 +186,12 @@
 	INVOKE_ASYNC(src, PROC_REF(triple_charge))
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/build_ai_attack_table()
+	//sand OpenFire без слотерлингов: брызги 25%, иначе рывок, ниже половины здоровья тройной.
+	//Счёт рывка 13 + 5 фазовых против 6 у брызг - те же 3:1.
 	return list(
-		new /datum/boss_attack("blood spray", PROC_REF(ai_blood_spray), 5 SECONDS, 9),
-		new /datum/boss_attack("slaughterlings", PROC_REF(slaughterlings), 8 SECONDS, 6),
-		new /datum/boss_attack("charge", PROC_REF(ai_charge), 6 SECONDS, 12, 2, INFINITY, 0.5),
-		new /datum/boss_attack("triple charge", PROC_REF(ai_triple_charge), 8 SECONDS, 12, 2, INFINITY, 0, 0.5),
+		new /datum/boss_attack("blood spray", PROC_REF(ai_blood_spray), 5 SECONDS, 6),
+		new /datum/boss_attack("charge", PROC_REF(ai_charge), 6 SECONDS, 13, 2, INFINITY, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack("triple charge", PROC_REF(ai_triple_charge), 8 SECONDS, 13, 2, INFINITY, 0, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
 	)
 
 // ===== Легион =====
@@ -151,7 +202,7 @@
 /mob/living/simple_animal/hostile/megafauna/legion/build_ai_attack_table()
 	return list(
 		new /datum/boss_attack("legion skull", PROC_REF(create_legion_skull), 3 SECONDS, 12),
-		new /datum/boss_attack("charge", PROC_REF(charge_target), 6 SECONDS, 6, 2),
+		new /datum/boss_attack("charge", PROC_REF(charge_target), 6 SECONDS, 6, 2, attack_flags = BOSS_ATTACK_GAP_CLOSER),
 		new /datum/boss_attack("legion turrets", PROC_REF(create_legion_turrets), 8 SECONDS, 6),
 	)
 
@@ -182,12 +233,12 @@
 	return list(
 		//лёгкие паттерны: недоступны в энрейдж-фазе (<25% здоровья)
 		new /datum/boss_attack("frost orbs", PROC_REF(frost_orbs), 5 SECONDS, 12, 0, INFINITY, 0.25, 1, list(10, 8)),
-		new /datum/boss_attack("snowball machine gun", PROC_REF(snowball_machine_gun), 5 SECONDS, 12, 0, INFINITY, 0.25, 1),
-		new /datum/boss_attack("ice shotgun", PROC_REF(ice_shotgun), 5 SECONDS, 12, 0, 7, 0.25, 1),
+		new /datum/boss_attack("snowball machine gun", PROC_REF(snowball_machine_gun), 5 SECONDS, 12, 0, INFINITY, 0.25, 1, attack_flags = BOSS_ATTACK_NEEDS_LANE),
+		new /datum/boss_attack("ice shotgun", PROC_REF(ice_shotgun), 5 SECONDS, 12, 0, 7, 0.25, 1, attack_flags = BOSS_ATTACK_NEEDS_LANE),
 		//тяжёлые паттерны: всегда доступны, в энрейдже остаются единственными
 		new /datum/boss_attack("dense frost orbs", PROC_REF(frost_orbs), 6 SECONDS, 5, 0, INFINITY, 0, 1, list(5, 16)),
-		new /datum/boss_attack("shotgun barrage", PROC_REF(ai_hard_shotgun_combo), 8 SECONDS, 5),
-		new /datum/boss_attack("lattice shotgun", PROC_REF(ai_hard_shotgun), 6 SECONDS, 5, 0, 7),
+		new /datum/boss_attack("shotgun barrage", PROC_REF(ai_hard_shotgun_combo), 8 SECONDS, 5, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("lattice shotgun", PROC_REF(ai_hard_shotgun), 6 SECONDS, 5, 0, 7, attack_flags = BOSS_ATTACK_AOE),
 	)
 
 // ===== Элитки =====
@@ -206,18 +257,19 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/herald/build_ai_attack_table()
 	return list(
-		new /datum/boss_attack("trishot", PROC_REF(ai_trishot), 3 SECONDS, 10),
-		new /datum/boss_attack("directional barrage", PROC_REF(ai_directionalshot), 5 SECONDS, 8),
-		new /datum/boss_attack("teleshot", PROC_REF(ai_teleshot), 5 SECONDS, 10, 4),
+		new /datum/boss_attack("trishot", PROC_REF(ai_trishot), 3 SECONDS, 10, attack_flags = BOSS_ATTACK_NEEDS_LANE),
+		new /datum/boss_attack/axis/all_dirs("directional barrage", PROC_REF(ai_directionalshot), 5 SECONDS, 8),
+		//вестник переносится туда, где погас золотой болт: и в стене тоже
+		new /datum/boss_attack("teleshot", PROC_REF(ai_teleshot), 5 SECONDS, 10, 4, attack_flags = BOSS_ATTACK_GAP_CLOSER),
 		new /datum/boss_attack("mirror", PROC_REF(herald_mirror), 12 SECONDS, 6),
 	)
 
 /mob/living/simple_animal/hostile/asteroid/elite/legionnaire/build_ai_attack_table()
 	var/list/table = list(
-		new /datum/boss_attack("charge", PROC_REF(legionnaire_charge), 5 SECONDS, 10, 2),
+		new /datum/boss_attack("charge", PROC_REF(legionnaire_charge), 5 SECONDS, 10, 2, attack_flags = BOSS_ATTACK_GAP_CLOSER),
 		new /datum/boss_attack("head detach", PROC_REF(head_detach), 10 SECONDS, 8),
 		new /datum/boss_attack("bonfire teleport", PROC_REF(bonfire_teleport), 8 SECONDS, 6),
-		new /datum/boss_attack("smoke spew", PROC_REF(spew_smoke), 5 SECONDS, 8, 0, 5),
+		new /datum/boss_attack("smoke spew", PROC_REF(spew_smoke), 5 SECONDS, 8, 0, 5, attack_flags = BOSS_ATTACK_AOE),
 	)
 	for(var/datum/boss_attack/entry as anything in table)
 		if(entry.attack_proc == PROC_REF(legionnaire_charge) || entry.attack_proc == PROC_REF(head_detach))
@@ -226,10 +278,10 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/pandora/build_ai_attack_table()
 	var/list/table = list(
-		new /datum/boss_attack("singular shot", PROC_REF(singular_shot), 3 SECONDS, 10),
-		new /datum/boss_attack("magic box", PROC_REF(magic_box), 5 SECONDS, 8),
-		new /datum/boss_attack("teleport", PROC_REF(pandora_teleport), 6 SECONDS, 8, 5),
-		new /datum/boss_attack("aoe squares", PROC_REF(aoe_squares), 5 SECONDS, 10, 0, 5),
+		new /datum/boss_attack/axis/pandora_line("singular shot", PROC_REF(singular_shot), 3 SECONDS, 10),
+		new /datum/boss_attack("magic box", PROC_REF(magic_box), 5 SECONDS, 8, attack_flags = BOSS_ATTACK_AOE),
+		new /datum/boss_attack("teleport", PROC_REF(pandora_teleport), 6 SECONDS, 8, 5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
+		new /datum/boss_attack("aoe squares", PROC_REF(aoe_squares), 5 SECONDS, 10, 0, 5, attack_flags = BOSS_ATTACK_AOE),
 	)
 	for(var/datum/boss_attack/entry as anything in table)
 		entry.pass_target = TRUE
@@ -237,9 +289,10 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/broodmother/build_ai_attack_table()
 	var/list/table = list(
-		new /datum/boss_attack("tentacle patch", PROC_REF(tentacle_patch), 4 SECONDS, 10),
+		new /datum/boss_attack("tentacle patch", PROC_REF(tentacle_patch), 4 SECONDS, 10, attack_flags = BOSS_ATTACK_AOE),
 		new /datum/boss_attack("spawn children", PROC_REF(spawn_children), 10 SECONDS, 8),
-		new /datum/boss_attack("rage", PROC_REF(rage), 15 SECONDS, 6, 0, INFINITY, 0, 0.5),
+		//рывок скоростью: нужнее, когда цель убегает
+		new /datum/boss_attack("rage", PROC_REF(rage), 15 SECONDS, 6, 0, INFINITY, 0, 0.5, attack_flags = BOSS_ATTACK_GAP_CLOSER),
 		new /datum/boss_attack("call children", PROC_REF(call_children), 8 SECONDS, 6),
 	)
 	var/datum/boss_attack/tentacles = table[1]

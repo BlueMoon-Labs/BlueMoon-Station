@@ -676,7 +676,7 @@
 	// If we're fully charged, just start mass spawning carp and move around.
 	if(charge_state == CHARGE_COMPLETED)
 		if(DT_PROB(1.25, delta_time))
-			new /mob/living/simple_animal/hostile/carp(loc)
+			spawn_charged_carp()
 		if(DT_PROB(1.5, delta_time))
 			var/rand_dir = pick(GLOB.cardinals)
 			Move(get_step(src, rand_dir), rand_dir)
@@ -686,6 +686,12 @@
 	time_charged = min(time_charged + delta_time, max_charge)
 	last_carp_inc += delta_time
 	update_check()
+
+///Карп заряженного разлома - призыв, а не стая: мораль стаи ему чужая
+/obj/structure/carp_rift/proc/spawn_charged_carp()
+	var/mob/living/simple_animal/hostile/carp/rift_carp = new(loc)
+	rift_carp.ai_controller?.pack_morale = FALSE
+	return rift_carp
 
 /obj/structure/carp_rift/attack_ghost(mob/user)
 	. = ..()

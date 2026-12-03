@@ -52,7 +52,7 @@
 	//Видимую валидную цель не пересравниваем с альтернативами каждый план -
 	//только по refresh-каденсу. Фрустрация или подтверждённая очередь из
 	//мобов форсирует сравнение немедленно.
-	if(current_target_eligible && !current_target_congested && !(controller.blackboard[BB_AI_FRUSTRATION] || 0) && world.time < (controller.blackboard[BB_AI_TARGET_REFRESH_AT] || 0))
+	if(current_target_eligible && !current_target_congested && !(controller.blackboard[BB_AI_FRUSTRATION] || 0) && world.time < (controller.blackboard[BB_AI_TARGET_REFRESH_AT] || 0) && !ai_target_being_rescued(current_target) && !controller.target_needs_rescore(current_target))
 		remember_target_position(controller, current_target)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	var/current_target_valid = current_target_eligible //видимость уже подтверждена выше
@@ -211,7 +211,9 @@
 	if(targeting_strategy.ignores_sight(living_mob))
 		return scorer.select(controller, candidates, current_target)
 
-	var/atom/leader = scorer.select(controller, candidates, current_target)
+	//флаги опасности одни на весь проход: ранжирование за скрытым лидером их не пересобирает
+	var/list/threat_flags = length(candidates) > 1 ? scorer.collect_threat_flags(controller, candidates, current_target) : null
+	var/atom/leader = scorer.select(controller, candidates, current_target, threat_flags)
 	if(!leader)
 		return null
 	if(leader == current_target && current_target_valid)
@@ -219,7 +221,7 @@
 	if(candidate_is_visible(perception, living_mob, leader, targeting_strategy, aggro_range))
 		return leader
 
-	for(var/atom/candidate as anything in scorer.rank(controller, candidates, current_target))
+	for(var/atom/candidate as anything in scorer.rank(controller, candidates, current_target, threat_flags))
 		if(candidate == leader)
 			continue //лидер уже проверен и скрыт
 		if(candidate == current_target && current_target_valid)

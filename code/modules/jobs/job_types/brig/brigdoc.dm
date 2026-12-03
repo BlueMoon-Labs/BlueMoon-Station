@@ -59,14 +59,13 @@
 	gloves = /obj/item/clothing/gloves/color/latex
 	glasses = /obj/item/clothing/glasses/hud/health/sunglasses
 	suit = /obj/item/clothing/suit/armor/brigdoc
+	suit_store = /obj/item/gun/microfusion/mcr01/disabler
 	shoes = /obj/item/clothing/shoes/jackboots
 	backpack_contents = list(
 		/obj/item/storage/hypospraykit/regular,
 		/obj/item/storage/firstaid/regular,
 		/obj/item/sensor_device_security,
 		/obj/item/melee/classic_baton/telescopic,
-		///obj/item/choice_beacon/copgun - меняю на дизейблер смг
-		/obj/item/gun/energy/disabler/smg
 		)
 
 	backpack = /obj/item/storage/backpack/security
@@ -90,6 +89,7 @@
 	gloves = /obj/item/clothing/gloves/color/latex/nitrile/hsc
 	glasses = /obj/item/clothing/glasses/hud/health/sunglasses
 	suit = /obj/item/clothing/suit/armor/brigdoc
+	suit_store = null
 	shoes = /obj/item/clothing/shoes/jackboots/tall_default
 	l_pocket = /obj/item/reagent_containers/spray/pepper
 	r_pocket = /obj/item/assembly/flash/handheld

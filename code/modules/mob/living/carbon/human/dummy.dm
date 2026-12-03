@@ -83,7 +83,7 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 	dna.features["moth_wings"] = "Plain"
 	dna.features["snout"] = "Round"
 	dna.features["spines"] = "None"
-	dna.features["tail_human"] = "Cat"
+	dna.features["mam_tail"] = "Cat"
 	dna.features["tail_lizard"] = "Smooth"
 
 
