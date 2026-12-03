@@ -240,3 +240,4 @@
 	visible_message(span_notice("[src] takes [I] from [offerer]"), \
 					span_notice("You take [I] from [offerer]"))
 	put_in_hands(I)
+	I.do_pickup_animation(src, get_turf(offerer))
