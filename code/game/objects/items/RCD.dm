@@ -84,7 +84,7 @@ RLD
 
 /obj/item/construction/rcd/ui_action_click(mob/user, actiontype)
 	if (!COOLDOWN_FINISHED(src, destructive_scan_cooldown))
-		to_chat(user, span_warning("[src] lets out a low buzz."))
+		to_chat(user, span_warning("[src] на перезарядке."))
 		return
 
 	COOLDOWN_START(src, destructive_scan_cooldown, RCD_DESTRUCTIVE_SCAN_COOLDOWN)
@@ -260,17 +260,15 @@ RLD
 /obj/item/construction/rcd/suicide_act(mob/living/user)
 	var/turf/T = get_turf(user)
 
-	if(!isopenturf(T)) // О нет
+	if(!isopenturf(T))
 		user.visible_message(span_suicide("[user] лупит себя [src] по голове! Похоже, это попытка самоубийства!"))
 		return BRUTELOSS
 
 	mode = RCD_FLOORWALL
 	user.visible_message(span_suicide("[user] переключает РЦД в режим «Стены и пол» и направляет его себе в горло! Похоже, это попытка самоубийства!"))
-	if(useResource(16, user)) // На стену уходит 16 материи
+	if(useResource(16, user))
 		var/success = T.rcd_act(user, src, RCD_FLOORWALL)
 		T = get_turf(user)
-		// Если вместо стены получился пол — стена без плитки под ней выглядела бы проклято.
-		// Программно проверить заранее, что построит rcd_act, сложно, поэтому повторяем бесплатно.
 		if(success && isopenturf(T))
 			T.rcd_act(user, src, RCD_FLOORWALL)
 		playsound(get_turf(user), 'sound/items/deconstruct.ogg', 20, TRUE)
@@ -637,6 +635,8 @@ RLD
 
 /obj/item/construction/rcd/afterattack(atom/A, mob/user, proximity)
 	. = ..()
+	if(!proximity && !ranged)
+		return
 	if(istype(A, /obj/item/rcd_upgrade))
 		install_upgrade(A, user)
 		return
@@ -862,7 +862,7 @@ RLD
 	actions_types = list(/datum/action/item_action/pick_color)
 	ammo_sections = 5
 	has_ammobar = TRUE
-	banned_upgrades = (RCD_UPGRADE_FRAMES | RCD_UPGRADE_SIMPLE_CIRCUITS)
+	banned_upgrades = RCD_ALL_UPGRADES
 
 	var/wallcost = 20
 	var/floorcost = 25
@@ -1076,7 +1076,7 @@ RLD
 	max_matter = 200
 	custom_price = PRICE_ABOVE_EXPENSIVE*1.5
 	custom_premium_price = PRICE_ABOVE_EXPENSIVE*3
-	banned_upgrades = (RCD_UPGRADE_FRAMES | RCD_UPGRADE_SIMPLE_CIRCUITS)
+	banned_upgrades = RCD_ALL_UPGRADES
 
 	///type of the plumbing machine
 	var/blueprint = null
