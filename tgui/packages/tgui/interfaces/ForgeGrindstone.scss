@@ -1,0 +1,603 @@
+.Window:has(.ForgeGrindstone) {
+  border: 1px solid #7e5b34;
+  background: #070908;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8);
+}
+
+.Window:has(.ForgeGrindstone) .TitleBar {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+  min-height: 8px;
+  height: 8px;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.Window:has(.ForgeGrindstone) .TitleBar::after,
+.Window:has(.ForgeGrindstone) .TitleBar__title,
+.Window:has(.ForgeGrindstone) .TitleBar__statusIcon,
+.Window:has(.ForgeGrindstone) .TitleBar__close,
+.Window:has(.ForgeGrindstone) .TitleBar__maximize {
+  display: none;
+}
+
+.Window:has(.ForgeGrindstone) .TitleBar__dragZone {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  cursor: move;
+}
+
+.Window:has(.ForgeGrindstone) .Window__rest {
+  position: fixed;
+  top: 0;
+}
+
+.Window:has(.ForgeGrindstone) .Window__rest,
+.Window:has(.ForgeGrindstone) .Window__content {
+  height: 100%;
+  padding: 0;
+}
+
+.ForgeGrindstone {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 8px 9px 9px;
+  background:
+    radial-gradient(ellipse at 30% 28%, rgba(199, 111, 51, 0.14), transparent 44%),
+    radial-gradient(ellipse at 82% 5%, rgba(64, 119, 116, 0.14), transparent 34%),
+    linear-gradient(145deg, #151917, #070a09 74%);
+  color: #eadcc2;
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+}
+
+.ForgeGrindstone__head {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(195, 154, 93, 0.22);
+  padding: 0 2px 7px;
+}
+
+.ForgeGrindstone__brand {
+  display: flex;
+  min-width: 230px;
+  align-items: center;
+  gap: 9px;
+}
+
+.ForgeGrindstone__mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid #9b7848;
+  border-radius: 50%;
+  color: #e3c78f;
+  background: linear-gradient(145deg, #3a2d20, #111614 76%);
+}
+
+.ForgeGrindstone__mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ForgeGrindstone__brand small {
+  display: block;
+  color: #a69780;
+  font: 600 8.5px/1.2 Georgia, serif;
+  letter-spacing: 1.4px;
+}
+
+.ForgeGrindstone__brand b {
+  display: block;
+  margin-top: 3px;
+  color: #f2e6d2;
+  font: 400 20px/1 Georgia, serif;
+}
+
+.ForgeGrindstone__gauges {
+  display: flex;
+  align-items: stretch;
+}
+
+.ForgeGrindstone__gauges i {
+  display: flex;
+  min-width: 70px;
+  flex-direction: column;
+  gap: 1px;
+  border-left: 1px solid rgba(195, 154, 93, 0.18);
+  padding: 0 9px;
+  font-style: normal;
+}
+
+.ForgeGrindstone__gauges span {
+  color: #9b8d77;
+  font: 600 8.5px/1.1 Georgia, serif;
+  letter-spacing: 1px;
+}
+
+.ForgeGrindstone__gauges b {
+  color: #e7d2a7;
+  font: 400 17px/1 Georgia, serif;
+}
+
+.ForgeGrindstone__gauges b small {
+  color: #8b7d68;
+  font-size: 10px;
+}
+
+.ForgeGrindstone__close.Button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  border-radius: 50%;
+  background: transparent;
+  color: #b7a68a;
+}
+
+.ForgeGrindstone__close.Button:hover {
+  border-color: #b78a53;
+  color: #eed7ad;
+}
+
+.ForgeGrindstone__layout {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.ForgeGrindstone__stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 4px solid #2a1d13;
+  background: #0c100e;
+  box-shadow: 0 0 0 1px rgba(192, 153, 93, 0.2), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.ForgeGrindstone__art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ForgeGrindstone__glow {
+  opacity: 0.16;
+  transition: opacity 0.25s ease;
+}
+
+.ForgeGrindstone.is-holding .ForgeGrindstone__glow {
+  opacity: 0.55;
+}
+
+.ForgeGrindstone__spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ForgeGrindstone.is-holding .ForgeGrindstone__spokes {
+  animation: fg-spin 1.2s linear infinite;
+}
+
+.ForgeGrindstone__blade {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.09s linear;
+  filter: drop-shadow(0 0 5px rgba(220, 230, 210, 0.18));
+}
+
+.ForgeGrindstone.is-holding .ForgeGrindstone__blade {
+  filter: drop-shadow(0 0 9px rgba(255, 190, 90, 0.4));
+}
+
+.ForgeGrindstone__sparks {
+  opacity: 0;
+}
+
+.ForgeGrindstone.is-holding .ForgeGrindstone__sparks {
+  opacity: 1;
+  animation: fg-sparks 0.42s ease-out infinite;
+}
+
+.ForgeGrindstone__labels text {
+  fill: #8c806b;
+  font: 600 7px Georgia, serif;
+  letter-spacing: 1.6px;
+}
+
+.ForgeGrindstone__angleBar {
+  position: absolute;
+  top: 34px;
+  right: 10px;
+  bottom: 88px;
+  display: flex;
+  width: 50px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.ForgeGrindstone__angleBar > span {
+  color: #9b8d77;
+  font: 600 8px Georgia, serif;
+  letter-spacing: 1px;
+}
+
+.ForgeGrindstone__angleBar > div {
+  position: relative;
+  width: 20px;
+  flex: 1;
+  border: 1px solid #5d482d;
+  background: #0a0d0c;
+}
+
+.ForgeGrindstone__angleBar > div > i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid rgba(170, 210, 135, 0.6);
+  border-bottom: 1px solid rgba(170, 210, 135, 0.6);
+  background: rgba(139, 183, 103, 0.38);
+  transition:
+    top 0.1s linear,
+    height 0.1s linear;
+}
+
+.ForgeGrindstone__angleBar > div > b {
+  position: absolute;
+  right: -3px;
+  left: -3px;
+  height: 2px;
+  background: #f3dda8;
+  box-shadow: 0 0 5px rgba(243, 221, 168, 0.9);
+  transform: translateY(-1px);
+}
+
+.ForgeGrindstone__angleBar em {
+  color: #b8a98f;
+  font: 600 8px Georgia, serif;
+  font-style: normal;
+}
+
+.ForgeGrindstone__readout {
+  position: absolute;
+  bottom: 58px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 2px solid #b8874a;
+  padding-left: 9px;
+  pointer-events: none;
+}
+
+.ForgeGrindstone__readout span {
+  color: #9b8d77;
+  font: 600 8px Georgia, serif;
+  letter-spacing: 1.1px;
+}
+
+.ForgeGrindstone__readout b {
+  color: #eedbb6;
+  font: 400 15px Georgia, serif;
+}
+
+.ForgeGrindstone__progress {
+  position: absolute;
+  right: 68px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.ForgeGrindstone__progress > span {
+  color: #b09a78;
+  font: 600 9px Georgia, serif;
+  white-space: nowrap;
+}
+
+.ForgeGrindstone__progress > div {
+  height: 12px;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid #5d482d;
+  background: #0a0d0c;
+}
+
+.ForgeGrindstone__progress > div > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #6b4b28, #c28b43, #efd28e);
+  transition: width 0.2s linear;
+}
+
+.ForgeGrindstone__progress > em {
+  color: #ead6b0;
+  font: 600 10px Georgia, serif;
+  font-style: normal;
+}
+
+.ForgeGrindstone__result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px double #b78a4e;
+  padding: 14px 22px;
+  background: rgba(13, 11, 8, 0.96);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.62);
+  transform: translate(-50%, -50%);
+}
+
+.ForgeGrindstone__result span {
+  color: #b39b75;
+  font: 600 8px Georgia, serif;
+  letter-spacing: 1.7px;
+}
+
+.ForgeGrindstone__result b {
+  color: #f2dfba;
+  font: 400 20px Georgia, serif;
+}
+
+.ForgeGrindstone__result small {
+  color: #a99574;
+  font: italic 10px Georgia, serif;
+}
+
+.ForgeGrindstone__result .Button {
+  margin-top: 4px;
+  border: 1px solid #a97d45;
+  background: linear-gradient(180deg, #4a3520, #2a1d12);
+  color: #f1ddb3;
+  font: 600 10px Georgia, serif;
+}
+
+.ForgeGrindstone__side {
+  display: flex;
+  width: 210px;
+  min-width: 190px;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  border: 1px solid #4c3520;
+  border-left: 6px solid #3a2517;
+  padding: 8px;
+  background:
+    repeating-linear-gradient(0deg, rgba(88, 68, 43, 0.026) 0, rgba(88, 68, 43, 0.026) 1px, transparent 1px, transparent 26px),
+    linear-gradient(165deg, #ece2ca, #d2bf98);
+  color: #342817;
+}
+
+.ForgeGrindstone__weapon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid rgba(70, 50, 28, 0.26);
+  padding-bottom: 8px;
+}
+
+.ForgeGrindstone__weapon > span,
+.ForgeGrindstone__guide > span {
+  color: #7d6545;
+  font: 600 8px Georgia, serif;
+  letter-spacing: 1.1px;
+}
+
+.ForgeGrindstone__weapon > b {
+  overflow-wrap: anywhere;
+  color: #2d2114;
+  font: 400 16px/1.15 Georgia, serif;
+}
+
+.ForgeGrindstone__weapon > em {
+  font: 600 13px Georgia, serif;
+  font-style: normal;
+}
+
+.ForgeGrindstone__weapon > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ForgeGrindstone__weapon > div i {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid rgba(70, 50, 28, 0.18);
+  padding: 4px 6px;
+  font-style: normal;
+}
+
+.ForgeGrindstone__weapon > div span {
+  color: #806a4b;
+  font: 600 7px Georgia, serif;
+}
+
+.ForgeGrindstone__weapon > div b {
+  color: #50371d;
+  font: 600 13px Georgia, serif;
+}
+
+.ForgeGrindstone__weapon > div b small {
+  color: #8d7858;
+  font-size: 9px;
+}
+
+.ForgeGrindstone__weapon > small {
+  color: #806a4b;
+  font: italic 9.5px Georgia, serif;
+}
+
+.ForgeGrindstone__guide {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ForgeGrindstone__guide ol {
+  margin: 0;
+  padding: 0 0 0 17px;
+  color: #5d4a32;
+  font: 11px/1.4 Georgia, serif;
+}
+
+.ForgeGrindstone__guide li {
+  margin-bottom: 3px;
+}
+
+.ForgeGrindstone__message {
+  border-left: 2px solid #8b5a2a;
+  padding: 2px 0 2px 7px;
+  color: #6f593b;
+  font: italic 11px/1.35 Georgia, serif;
+}
+
+.ForgeGrindstone__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.ForgeGrindstone__primary.Button {
+  min-height: 42px;
+  border: 1px solid #a97d45;
+  background: linear-gradient(180deg, #4a3520, #2a1d12);
+  color: #f1ddb3;
+  font: 600 11px Georgia, serif;
+  letter-spacing: 0.4px;
+}
+
+.ForgeGrindstone__primary.Button:hover:not(:disabled) {
+  border-color: #d1a35f;
+  background: linear-gradient(180deg, #5d4228, #342416);
+}
+
+.ForgeGrindstone__ghost.Button {
+  border: 1px solid #6f4c2a;
+  background: transparent;
+  color: #5c3f22;
+  font: 600 10px Georgia, serif;
+}
+
+.ForgeGrindstone__ghost.Button:hover:not(:disabled) {
+  background: rgba(120, 80, 40, 0.1);
+  color: #3f2a14;
+}
+
+@keyframes fg-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fg-sparks {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ForgeGrindstone__spokes,
+  .ForgeGrindstone__sparks {
+    animation: none !important;
+  }
+}
+
+.ForgeGrindstone__passes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ForgeGrindstone__passes > span {
+  color: #7d6545;
+  font: 600 8px Georgia, serif;
+  letter-spacing: 1.1px;
+}
+
+.ForgeGrindstone__passes > div {
+  display: flex;
+  gap: 5px;
+}
+
+.ForgeGrindstone__passes i {
+  display: grid;
+  width: 30px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid rgba(70, 50, 28, 0.24);
+  color: #8d7858;
+  font: 600 10px Georgia, serif;
+  font-style: normal;
+}
+
+.ForgeGrindstone__passes i.is-active {
+  border-color: #825b29;
+  background: rgba(142, 102, 51, 0.24);
+  color: #5f3e16;
+}
+
+.ForgeGrindstone__passes i.is-done {
+  border-color: rgba(75, 133, 93, 0.48);
+  background: rgba(117, 169, 111, 0.16);
+  color: #2f6f45;
+}
+
+.ForgeGrindstone__dragGrip {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  background-image: radial-gradient(circle, #8f6c3f 1px, transparent 1.2px);
+  background-size: 5px 5px;
+  opacity: 0.65;
+  cursor: move;
+  user-select: none;
+}
+
+.ForgeGrindstone__head {
+  cursor: move;
+  user-select: none;
+}

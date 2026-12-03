@@ -203,6 +203,12 @@
 	fire_stream()
 
 /mob/living/simple_animal/hostile/space_dragon/death(gibbed)
+	if(!gibbed && !forge_scales_dropped)
+		forge_scales_dropped = TRUE
+		var/turf/drop_turf = drop_location()
+		if(drop_turf)
+			new /obj/item/forge_component/dragon_scale(drop_turf)
+			new /obj/item/forge_component/dragon_scale(drop_turf)
 	empty_contents()
 	if(!objective_complete)
 		destroy_rifts()

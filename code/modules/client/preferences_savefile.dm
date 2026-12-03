@@ -6,6 +6,7 @@
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
 #define SAVEFILE_VERSION_MAX	88
+#define SAVEFILE_VERSION_COMPAT_MAX	92
 
 /// Обычная запись идёт прямо в документ; экспорт и миграции сохраняют путь через savefile.
 
@@ -20,8 +21,10 @@
 	return player_save_version_status(savefile_version)
 
 /proc/player_save_version_status(savefile_version)
-	if(!isnum(savefile_version) || savefile_version < SAVEFILE_VERSION_MIN || savefile_version > SAVEFILE_VERSION_MAX)
+	if(!isnum(savefile_version) || savefile_version < SAVEFILE_VERSION_MIN || savefile_version > SAVEFILE_VERSION_COMPAT_MAX)
 		return -2
+	if(savefile_version > SAVEFILE_VERSION_MAX)
+		return -1
 	if(savefile_version < SAVEFILE_VERSION_MAX)
 		return savefile_version
 	return -1
