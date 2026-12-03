@@ -1174,6 +1174,31 @@
 	TEST_ASSERT(findtext(tide.tide_failure, "наручниках"), "Отказ называет наручники: [tide.tide_failure]")
 	user.uncuff()
 
+/// Отказ ухода в слив вдали от прорыва различает случаи: прорывов нет - чем их открыть и что нужно два, прорыв один - нужен второй, прорывы далеко - где ближайший.
+/datum/unit_test/heretic_tide_dive_entry_hint/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_TIDE
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_tide)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	tide.combat_resource = HERETIC_TIDE_DIVE_COST
+	var/turf/origin = get_turf(user)
+	var/reason = tide.dive_failure(user, tide.adjacent_breach(user), null)
+	TEST_ASSERT(findtext(reason, "Хватк") && findtext(reason, "раковине") && findtext(reason, "гидропоники") && findtext(reason, "два"), "Без прорывов отказ учит их открывать и говорит, что нужно два: [reason]")
+	var/obj/structure/sink/first_sink = allocate(/obj/structure/sink, locate(origin.x + 4, origin.y, origin.z))
+	TEST_ASSERT(tide.open_breach(first_sink, user), "Открыт первый прорыв.")
+	reason = tide.dive_failure(user, tide.adjacent_breach(user), null)
+	TEST_ASSERT(findtext(reason, "второй") && findtext(reason, "раковине"), "С одним прорывом отказ просит открыть второй: [reason]")
+	var/obj/structure/sink/second_sink = allocate(/obj/structure/sink, locate(origin.x, origin.y + 4, origin.z))
+	TEST_ASSERT(tide.open_breach(second_sink, user), "Открыт второй прорыв.")
+	user.forceMove(locate(origin.x, origin.y + 1, origin.z))
+	reason = tide.dive_failure(user, tide.adjacent_breach(user), first_sink)
+	TEST_ASSERT(findtext(reason, "вплотную") && findtext(reason, "3 кл.") && findtext(reason, "на севере"), "Отказ ведёт к ближайшему прорыву, его расстоянию и стороне: [reason]")
+	user.forceMove(locate(origin.x, origin.y, origin.z > 1 ? origin.z - 1 : origin.z + 1))
+	reason = tide.dive_failure(user, tide.adjacent_breach(user), first_sink)
+	TEST_ASSERT(findtext(reason, "других уровнях") && findtext(reason, get_area_name(first_sink, TRUE)), "С чужого уровня отказ называет, где прорывы: [reason]")
+	user.forceMove(origin)
+
 /// Вода смыкается секунду: цель ещё говорит, сошедшая с клетки не захлёбывается и давление не возвращается, оставшаяся на месте захлёбывается.
 /datum/unit_test/heretic_tide_drown_telegraph/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()

@@ -444,7 +444,11 @@
 			valid++
 		else
 			unsuitable++
-	return "Годятся трупы людей, которыми когда-либо управлял игрок: экипаж, гости станции, чужие антагонисты. Ищите их в морге - выньте из холодильника или мешка и положите на руну или рядом. Мартышки, пустые клоны, живые, еретики и их слуги не подходят. Сейчас у руны подходящих тел: [valid] из [HERETIC_ASCENSION_BODIES][unsuitable ? ", неподходящих: [unsuitable]" : ""]."
+	var/count_text = "Сейчас у руны подходящих тел: [valid] из [HERETIC_ASCENSION_BODIES][unsuitable ? ", неподходящих: [unsuitable]" : ""]."
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	if(heretic?.simulated)
+		return "На полигоне годятся любые мёртвые люди, кроме еретиков и их слуг. Учебные трупы даёт пульт: «Моя роль», кнопка «Компоненты изученного рецепта», в списке - финальный обряд; тела лягут рядом с вами, начертите руну у них. [count_text]"
+	return "Годятся трупы людей, которыми когда-либо управлял игрок: экипаж, гости станции, чужие антагонисты. Ищите их в морге - выньте из холодильника или мешка и положите на руну или рядом. Мартышки, пустые клоны, живые, еретики и их слуги не подходят. [count_text]"
 
 /datum/eldritch_knowledge/final_eldritch/recipe_snowflake_check(list/atoms, loc, list/selected_atoms, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)

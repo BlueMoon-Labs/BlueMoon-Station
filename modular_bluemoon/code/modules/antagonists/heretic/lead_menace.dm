@@ -400,7 +400,7 @@
 	if(!COOLDOWN_FINISHED(src, sound_hunt))
 		return "отдыхает ещё [CEILING(COOLDOWN_TIMELEFT(src, sound_hunt) / (1 SECONDS), 1)] с."
 	if(!heard_turf || world.time > heard_at + HERETIC_LEAD_RICOCHET_MEMORY)
-		return "чужих выстрелов из огнестрела не слышно."
+		return "чужих выстрелов из огнестрела не слышно.[antag_training_shooter_hint(user)]"
 	if(heard_turf.z != user.z || get_dist(user, heard_turf) > HERETIC_LEAD_RICOCHET_RANGE)
 		return "последний чужой выстрел дальше [HERETIC_LEAD_RICOCHET_RANGE] клеток на вашем этаже."
 	var/area/destination_area = get_area(heard_turf)

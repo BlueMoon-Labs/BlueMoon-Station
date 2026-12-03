@@ -26,6 +26,7 @@
 #define HERETIC_TIDE_SEA_LIFETIME (15 SECONDS)
 #define HERETIC_TIDE_SEA_PRESSURE_INTERVAL (4 SECONDS)
 #define HERETIC_TIDE_BREACH_CRAFT "tide_breach"
+#define HERETIC_TIDE_SOURCES_DATIVE "раковине, душу, туалету, кулеру, баку или лотку гидропоники"
 #define HERETIC_TIDE_BREACH_CLUE "Вода не уходит в слив и темнее обычной. Перекрыть её можно гаечным ключом, сваркой, шваброй или нулевым жезлом."
 #define HERETIC_TIDE_BREACH_WATER_TIME (HERETIC_TIDE_BREACH_REFRESH * 2)
 #define HERETIC_TIDE_SPRING_CRAFT "tide_spring"
@@ -828,7 +829,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/list/network = drains()
 	var/turf/entry = get_turf(from_breach)
 	if(!(from_breach in network) || entry?.z != user.z || get_dist(user, entry) > HERETIC_TIDE_DIVE_REACH)
-		return "Встаньте вплотную к своему прорыву."
+		return dive_entry_reason(user)
 	if(!(to_breach in network) || to_breach == from_breach)
 		return "Выйти можно только у другого своего прорыва."
 	if(!drain_reaches(entry, to_breach))
@@ -848,6 +849,25 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			return "Нужно [cost] давления: рывок из крепкой хватки стоит на [HERETIC_TIDE_DRAIN_GRAB_COST] дороже."
 		return other_floor(from_breach, to_breach) ? "Нужно [cost] давления: переход на другой этаж стоит на [HERETIC_TIDE_DIVE_FLOOR_COST] дороже." : "Нужно [cost] давления."
 	return null
+
+/// Почему не уйти в слив отсюда: сколько своих прорывов и где ближайший.
+/datum/eldritch_knowledge/base_tide/proc/dive_entry_reason(mob/living/user)
+	var/list/network = drains()
+	if(!length(network))
+		return "Своих прорывов нет. Откройте прорыв Хваткой Мансуса по [HERETIC_TIDE_SOURCES_DATIVE]. Слив ведёт от одного своего прорыва к другому, так что их нужно два."
+	if(length(network) == 1)
+		return "Прорыв пока один ([get_area_name(network[1], TRUE)]), а слив ведёт от одного своего прорыва к другому: откройте второй Хваткой Мансуса по [HERETIC_TIDE_SOURCES_DATIVE]."
+	var/atom/nearest
+	var/list/elsewhere = list()
+	for(var/atom/source as anything in network)
+		var/turf/place = get_turf(source)
+		if(place?.z != user.z)
+			elsewhere |= get_area_name(source, TRUE)
+		else if(!nearest || get_dist(user, place) < get_dist(user, nearest))
+			nearest = source
+	if(!nearest)
+		return "Встаньте вплотную к своему прорыву: на этом уровне их нет, все на других уровнях:[english_list(elsewhere)]."
+	return "Встаньте вплотную к своему прорыву: ближайший - [nearest.name] ([get_area_name(nearest, TRUE)]), [get_dist(user, nearest)] кл. на [dir2text_ru(get_dir(user, nearest))]е."
 
 /datum/eldritch_knowledge/base_tide/proc/dive_ready(mob/living/user, atom/from_breach, atom/to_breach)
 	return !dive_failure(user, from_breach, to_breach)
@@ -1750,7 +1770,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/datum/eldritch_knowledge/base_tide/tide = heretic?.get_knowledge(/datum/eldritch_knowledge/base_tide)
 	var/atom/from_breach = tide?.adjacent_breach(user)
 	if(!from_breach)
-		heretic_revert_cast(user, "Встаньте вплотную к своему прорыву.")
+		heretic_revert_cast(user, tide?.dive_entry_reason(user) || "Способность недоступна вашему пути.")
 		return
 	var/list/exits = list()
 	var/list/stack = SSmapping.get_connected_levels(user.z)
@@ -2637,6 +2657,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 #undef HERETIC_TIDE_SEA_PRESSURE_INTERVAL
 #undef HERETIC_TIDE_BREACH_CRAFT
 #undef HERETIC_TIDE_BREACH_CLUE
+#undef HERETIC_TIDE_SOURCES_DATIVE
 #undef HERETIC_TIDE_BREACH_WATER_TIME
 #undef HERETIC_TIDE_SPRING_CRAFT
 #undef HERETIC_TIDE_SPRING_CLUE

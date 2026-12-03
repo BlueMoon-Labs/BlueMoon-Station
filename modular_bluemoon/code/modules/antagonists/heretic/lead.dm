@@ -635,7 +635,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 		return "Способность недоступна вашему пути или текущему телу."
 	var/mob/living/victim = target
 	if(!istype(victim) || victim == user || victim.stat == DEAD)
-		return "Укажите живого человека с огнестрелом в руках."
+		return "Укажите живого человека с огнестрелом в руках.[antag_training_shooter_hint(user, firing = FALSE)]"
 	if(heretic_mansus_ally(user, victim))
 		return "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
 	if(!isturf(victim.loc) || victim.z != user.z || get_dist(user, victim) > HERETIC_LEAD_HEX_RANGE)
@@ -645,7 +645,7 @@ GLOBAL_LIST_INIT(heretic_lead_sounds, list(
 			var/datum/component/heretic_lead_curse/curse = gun.GetComponent(/datum/component/heretic_lead_curse)
 			if(curse?.crafted && !curse.spent)
 				return "Оружие в руках цели уже заговорено Хваткой: осечка и так будет."
-		return "В руках у цели нет боевого огнестрела: лазеры, энергия и игрушки заговору не поддаются."
+		return "В руках у цели нет боевого огнестрела: лазеры, энергия и игрушки заговору не поддаются.[antag_training_shooter_hint(user, firing = FALSE)]"
 	if(lead_total() < 1)
 		return lead_short_reason(1)
 	return null

@@ -158,6 +158,12 @@
 	TEST_ASSERT(findtext(reason, "управлял игрок"), "Отказ называет, какие тела годятся: [reason]")
 	TEST_ASSERT(findtext(reason, "подходящих тел: [HERETIC_ASCENSION_BODIES - 1]"), "Отказ считает подходящие тела у руны: [reason]")
 	TEST_ASSERT(findtext(reason, "неподходящих: 1"), "Отказ считает неподходящие тела: [reason]")
+	heretic.simulated = TRUE
+	reason = heretic_ascension_body_hint(list(), user)
+	TEST_ASSERT(!findtext(reason, "морг") && !findtext(reason, "управлял игрок"), "На полигоне отказ не шлёт в морг и не требует тел игроков: [reason]")
+	TEST_ASSERT(findtext(reason, "«Моя роль»") && findtext(reason, "«Компоненты изученного рецепта»"), "На полигоне отказ ведёт к пульту: [reason]")
+	var/datum/antag_training_program/heretic/program = allocate(/datum/antag_training_program/heretic)
+	TEST_ASSERT("Компоненты изученного рецепта" in program.options, "Кнопка из отказа есть на пульте еретика.")
 
 /// Клетка, удалившая пришедший эмиттер частиц, не ломает его отпускание.
 /datum/unit_test/heretic_vfx_release_eaten/Run()
