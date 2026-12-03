@@ -90,9 +90,17 @@ GLOBAL_LIST_EMPTY(ai_network_bridges)
 	SSai_networks.dirty = TRUE
 	return TRUE
 
-/** Проверяет физический доступ человека с мультитулом к настройке антенны. */
+/** Проверяет, может ли человек настроить антенну гаечным ключом. */
 /obj/machinery/ai/network_bridge/proc/can_tune_antenna(mob/living/user, obj/item/tool)
-	return ishuman(user) && !user.incapacitated() && user.Adjacent(src) && tool?.loc == user && allowed(user)
+	if(!ishuman(user) || user.incapacitated() || !user.Adjacent(src) || tool?.loc != user)
+		return FALSE
+	if(allowed(user))
+		return TRUE
+	var/mob/living/carbon/human/operator = user
+	for(var/obj/item/credential in list(operator.get_active_held_item(), operator.wear_id, operator.wear_neck))
+		if(ACCESS_ROBOTICS in credential.GetAccess())
+			return TRUE
+	return FALSE
 
 /obj/machinery/ai/network_bridge/wrench_act(mob/living/user, obj/item/tool)
 	if(!can_tune_antenna(user, tool))
