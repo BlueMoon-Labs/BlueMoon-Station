@@ -79,8 +79,8 @@
 	name = "forged weapon"
 	desc = "Оружие, выкованное на универсальном станке."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
-	icon_state = "sword"
-	item_state = "sword"
+	icon_state = "sword_b"
+	item_state = "sword_b"
 	lefthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
 	righthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
 	material_flags = NONE
@@ -154,8 +154,8 @@
 	name = "bastard sword"
 	base_name = "bastard sword"
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
-	icon_state = "longsword"
-	item_state = "longsword"
+	icon_state = "longsword_b"
+	item_state = "longsword_b"
 	force = 15
 	armour_penetration = 8
 	w_class = WEIGHT_CLASS_BULKY
@@ -168,8 +168,8 @@
 /obj/item/melee/forge/falchion
 	name = "falchion"
 	base_name = "falchion"
-	icon_state = "machete"
-	item_state = "machete"
+	icon_state = "machete_b"
+	item_state = "machete_b"
 	force = 18
 	armour_penetration = 12
 	slot_flags = ITEM_SLOT_BELT
@@ -182,8 +182,8 @@
 	name = "folded telescopic spear"
 	base_name = "telescopic spear"
 	desc = "Складное копьё с телескопическим древком. Активируйте в руке, чтобы развернуть."
-	icon_state = "folded_spear"
-	item_state = "folded_spear"
+	icon_state = "folded_spear_b"
+	item_state = "folded_spear_b"
 	force = 10
 	throwforce = 10
 	armour_penetration = 8
@@ -205,8 +205,8 @@
 	if(extended)
 		name = base_name
 		desc = "Развёрнутое телескопическое копьё. Древко зафиксировано, остриё готово к удару."
-		icon_state = "spear"
-		item_state = "spear"
+		icon_state = "spear_b"
+		item_state = "spear_b"
 		force = 18
 		throwforce = 18
 		armour_penetration = 15
@@ -216,8 +216,8 @@
 	else
 		name = "folded [base_name]"
 		desc = "Складное копьё с телескопическим древком. Активируйте в руке, чтобы развернуть."
-		icon_state = "folded_spear"
-		item_state = "folded_spear"
+		icon_state = "folded_spear_b"
+		item_state = "folded_spear_b"
 		force = 10
 		throwforce = 10
 		armour_penetration = 8
@@ -234,8 +234,8 @@
 	name = "hammer-axe"
 	base_name = "hammer-axe"
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
-	icon_state = "axe"
-	item_state = "axe"
+	icon_state = "axe_b"
+	item_state = "axe_b"
 	force = 20
 	armour_penetration = 10
 	w_class = WEIGHT_CLASS_HUGE
@@ -245,8 +245,8 @@
 	name = "forged knife"
 	base_name = "forged knife"
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
-	icon_state = "knife"
-	item_state = "knife"
+	icon_state = "knife_b"
+	item_state = "knife_b"
 	force = 10
 	armour_penetration = 10
 	w_class = WEIGHT_CLASS_SMALL
