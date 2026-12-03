@@ -284,32 +284,6 @@
 	magic = 0
 	wound = 0
 
-/datum/armor/suit_mopp
-	melee = 35
-	bullet = 35
-	laser = 35
-	energy = 25
-	bomb = 25
-	bio = 100
-	rad = 100
-	fire = 50
-	acid = 100
-	magic = 0
-	wound = 25
-
-/datum/armor/suit_advance
-	melee = 45
-	bullet = 35
-	laser = 50
-	energy = 50
-	bomb = 50
-	bio = 100
-	rad = 100
-	fire = 100
-	acid = 100
-	magic = 0
-	wound = 50
-
 /datum/armor/suit_security
 	melee = 25
 	bullet = 25

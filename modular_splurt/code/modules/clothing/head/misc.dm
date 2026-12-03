@@ -98,13 +98,11 @@
 	name = "CBRN hood Science"
 	icon_state = "cbrnhoodsci"
 	item_state = "cbrnhoodsci"
-	armor_type = /datum/armor/science
 
 /obj/item/clothing/head/helmet/cbrn/cargo
 	name = "CBRN hood Cargo"
 	icon_state = "cbrnhoodcargo"
 	item_state = "cbrnhoodcargo"
-	armor_type = /datum/armor/cargo
 	desc = "Chemical, Biological, Radiological and Nuclear. A hood design for harsh environmental conditions short of no atmosphere and for cargo some a bit defend from attacks."
 
 
