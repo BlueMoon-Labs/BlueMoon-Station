@@ -119,6 +119,8 @@ GLOBAL_LIST_INIT(bitflags, list(
 #define VIRTUAL_AREA (1<<16)
 /// Зона внутри виртуального домена, безопасная от виртуальных сущностей.
 #define VIRTUAL_SAFE_AREA (1<<17)
+/// Область домена, где разрешён спавн гост-ролей (зона обороны за fog of war).
+#define VIRTUAL_GHOST_SPAWN_ALLOWED (1<<18)
 
 /*
 	These defines are used specifically with the atom/pass_flags bitmask

@@ -60,6 +60,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 /obj/machinery/netpod/Initialize()
 	. = ..()
 
+	cached_outfits = list()
 	disconnect_damage = BASE_DISCONNECT_DAMAGE
 	find_server()
 
@@ -229,6 +230,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	enter_matrix()
 
 /obj/machinery/netpod/default_pry_open(obj/item/crowbar, mob/living/pryer)
+	if(isnull(pryer))
+		pryer = usr
 	if(isnull(occupant) || !iscarbon(occupant))
 		if(!state_open)
 			if(panel_open)
@@ -331,8 +334,12 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	avatar_ref = null
 	connected = FALSE
 	if(isnull(avatar))
+		if(!isnull(occupant))
+			disconnect_occupant()
 		return
 
+	if(!QDELETED(avatar) && !avatar.GetComponent(/datum/component/avatar_connection))
+		disconnect_occupant()
 	QDEL_NULL(avatar)
 
 /obj/machinery/netpod/proc/on_power_loss(datum/source)
@@ -565,9 +572,11 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 
 /obj/machinery/netpod/proc/sever_connection()
 	if(isnull(occupant) || !connected)
+		connected = FALSE
 		return
 
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_NETPOD_SEVER)
+	connected = FALSE
 
 /obj/machinery/netpod/proc/validate_entry(mob/living/neo, mob/living/avatar)
 	if(QDELETED(neo) || QDELETED(avatar) || QDELETED(src) || !is_operational)

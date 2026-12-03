@@ -66,6 +66,19 @@
 	id = /obj/item/card/id/syndicate
 
 
+/obj/effect/mob_spawn/human/corpse/abductor
+	name = "Abductor Agent"
+	mob_name = "alien"
+	mob_species = /datum/species/abductor
+	hair_style = "Bald"
+	facial_hair_style = "Shaved"
+	outfit = /datum/outfit/abductoragentcorpse
+
+/datum/outfit/abductoragentcorpse
+	name = "Abductor Agent Corpse"
+	uniform = /obj/item/clothing/under/color/grey
+	shoes = /obj/item/clothing/shoes/combat
+
 /obj/effect/mob_spawn/human/clown/corpse
 	roundstart = FALSE
 	instant = TRUE
