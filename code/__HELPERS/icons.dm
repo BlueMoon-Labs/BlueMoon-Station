@@ -982,7 +982,6 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 		var/list/add_size[4]
 
 		var/list/rc_overlays = null // flat list
-		var/list/child_offsets = photo_transform ? list() : null
 		var/list/layer_offsets
 		var/icon/base_icon
 		if(untransformed_layers)
@@ -998,6 +997,10 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 			if(I.alpha == 0)
 				continue
 
+			// Вложенный слой может расширить свою плоскую иконку влево или вниз (например,
+			// попиксельная раскраска маркинга). Тогда у ребёнка появляются поля, и без поправки
+			// он ляжет в родителя со сдвигом на величину этих полей.
+			var/list/child_offsets = (photo_transform || length(I.overlays) || length(I.underlays)) ? list() : null
 			var/pixel_left = I.pixel_x
 			var/pixel_bottom = I.pixel_y
 
@@ -1015,6 +1018,9 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 					pixel_left += I.pixel_w - child_offsets["x"]
 					pixel_bottom += I.pixel_z - child_offsets["y"]
 					curblend = I.blend_mode || defblend
+				else if(child_offsets)
+					pixel_left -= child_offsets["x"]
+					pixel_bottom -= child_offsets["y"]
 			if(add && layer_offsets && !(I in untransformed_layers))
 				layer_offsets["x"] = -pixel_left
 				layer_offsets["y"] = -pixel_bottom

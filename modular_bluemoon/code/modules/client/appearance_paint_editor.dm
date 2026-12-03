@@ -103,6 +103,10 @@
 	if(!limb || (taur?.hide_legs && (limb.body_zone == BODY_ZONE_L_LEG || limb.body_zone == BODY_ZONE_R_LEG)))
 		return FALSE
 	var/list/native_marking = limb.body_marking_data(entry)
+	// Сохранённый рисунок отдаётся браузеру отдельно. Если оставить его в исходных
+	// слоях, он применится к ним повторно: холст вырастет, а рисунок уедет.
+	if(length(native_marking) >= 5)
+		native_marking.len = 4
 	var/list/editable = list(limb.body_marking_image(native_marking, limb.body_marking_state(native_marking)))
 	for(var/icon_name in limb.aux_icons)
 		editable += limb.body_marking_image(native_marking, "[native_marking[2]]_[icon_name]")
