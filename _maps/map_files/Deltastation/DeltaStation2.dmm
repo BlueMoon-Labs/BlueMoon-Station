@@ -3031,6 +3031,9 @@
 	dir = 10
 	},
 /obj/machinery/status_display/ai/directional/south,
+/obj/machinery/camera/autoname{
+	dir = 1
+	},
 /turf/open/floor/carpet/red,
 /area/command/heads_quarters/hos/private)
 "apK" = (
@@ -62897,6 +62900,21 @@
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/central)
+"jTO" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/structure/cable/white{
+	icon_state = "4-8"
+	},
+/obj/machinery/camera/autoname{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark/side,
+/area/security/brig)
 "jUc" = (
 /obj/structure/easel,
 /obj/item/canvas/twentythreeXtwentythree,
@@ -66433,6 +66451,7 @@
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 1
 	},
+/obj/machinery/camera/autoname,
 /turf/open/floor/plasteel/dark,
 /area/security/brig)
 "kJf" = (
@@ -70023,7 +70042,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/machinery/computer/department_budget/security,
+/obj/structure/table/wood,
 /turf/open/floor/plasteel/dark,
 /area/command/heads_quarters/hos)
 "lvY" = (
@@ -94452,9 +94471,6 @@
 	pixel_x = -29
 	},
 /obj/structure/cable/white,
-/obj/item/kirbyplants/random{
-	pixel_x = -8
-	},
 /obj/machinery/light_switch/directional/west{
 	pixel_y = 7;
 	pixel_x = -25
@@ -94467,6 +94483,10 @@
 	},
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 4
+	},
+/obj/machinery/computer/department_budget/security{
+	dir = 4;
+	pixel_x = -5
 	},
 /turf/open/floor/plasteel/dark,
 /area/security/brig_briefing)
@@ -184520,7 +184540,7 @@ lph
 lph
 lph
 lrl
-iwC
+jTO
 jHk
 jHk
 hpM
