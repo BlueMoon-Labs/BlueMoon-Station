@@ -202,6 +202,7 @@ const MoldIcon = ({ form }: { form: string }) => (
   </svg>
 );
 
+// eslint-disable-next-line complexity
 export const ForgeFurnace = () => {
   const { act, data } = useBackend<any>();
   const [onlyAvailable, setOnlyAvailable] = useState(false);

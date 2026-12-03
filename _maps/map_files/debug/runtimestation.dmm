@@ -49,7 +49,6 @@
 /area/service/hydroponics)
 "an" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plasteel,
 /area/construction)
 "ao" = (
