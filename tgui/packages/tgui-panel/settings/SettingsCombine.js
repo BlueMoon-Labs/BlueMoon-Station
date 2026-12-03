@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'common/redux';
-import { Box, Button, Dropdown, LabeledList, Tooltip } from 'tgui/components';
+import { Button, Dropdown, Section, Tooltip } from 'tgui/components';
 
 import { COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW, COMBINE_SCOPES, COMBINE_WINDOWS } from '../chat/constants';
 import { updateSettings } from './actions';
@@ -15,21 +15,25 @@ export const SettingsCombine = (props) => {
   const timeWindow = COMBINE_WINDOWS.find(item => item.id === combineWindow)
     || COMBINE_WINDOWS.find(item => item.id === COMBINE_MAX_TIME_WINDOW);
   return (
-    <Box>
-      <Button.Checkbox
-        checked={enabled}
-        tooltipPosition="bottom-start"
-        tooltip={'Одинаковое сообщение не дублируется строкой, а прибавляет'
-          + ' счётчик к уже показанному. Касается только новых сообщений.'}
-        onClick={() => dispatch(updateSettings({
-          combineMessages: !enabled,
-        }))}>
-        Склеивать повторы
-      </Button.Checkbox>
-      {enabled && (
-        <Box ml={2.5} mb={0.5}>
-          <LabeledList>
-            <LabeledList.Item label="Где искать">
+    <Section title="Повторы">
+      <div className="SettingsGrid">
+        <Button.Checkbox
+          className="SettingsGrid__wide"
+          checked={enabled}
+          tooltipPosition="bottom-start"
+          tooltip={'Одинаковое сообщение не дублируется строкой, а прибавляет'
+            + ' счётчик к уже показанному. Касается только новых сообщений.'}
+          onClick={() => dispatch(updateSettings({
+            combineMessages: !enabled,
+          }))}>
+          Склеивать повторы
+        </Button.Checkbox>
+        {enabled && (
+          <>
+            <div className="SettingsGrid__label SettingsGrid__label--sub">
+              Где искать
+            </div>
+            <div className="SettingsGrid__control">
               <Tooltip
                 content={'Среди скольких последних сообщений вкладки искать'
                   + ' такое же. «Только подряд» - склеивается, лишь если'
@@ -43,8 +47,11 @@ export const SettingsCombine = (props) => {
                       item => item.name === value).id,
                   }))} />
               </Tooltip>
-            </LabeledList.Item>
-            <LabeledList.Item label="Окно">
+            </div>
+            <div className="SettingsGrid__label SettingsGrid__label--sub">
+              Окно
+            </div>
+            <div className="SettingsGrid__control">
               <Tooltip
                 content={'Сколько времени после первого такого сообщения'
                   + ' повтор ещё склеивается с ним. Позже - новая строка.'}>
@@ -57,10 +64,10 @@ export const SettingsCombine = (props) => {
                       item => item.name === value).id,
                   }))} />
               </Tooltip>
-            </LabeledList.Item>
-          </LabeledList>
-        </Box>
-      )}
-    </Box>
+            </div>
+          </>
+        )}
+      </div>
+    </Section>
   );
 };

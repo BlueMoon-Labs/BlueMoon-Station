@@ -1,10 +1,12 @@
+import { classes } from 'common/react';
 import { useDispatch, useSelector } from 'common/redux';
-import { Box, Button, Input, LabeledList, Section, Stack } from 'tgui/components';
+import { Box, Button, Section } from 'tgui/components';
 
 import { updateSettings } from './actions';
-import { clampText, createHighlightSet, DEFAULT_HIGHLIGHT_COLOR, FILTER_MODE_COLLAPSE, FILTER_MODE_HIDE, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX, nextHighlightSetId } from './highlightSets';
+import { createHighlightSet, DEFAULT_HIGHLIGHT_COLOR, FILTER_MODE_COLLAPSE, FILTER_MODE_HIDE, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX, nextHighlightSetId } from './highlightSets';
 import { selectSettings } from './selectors';
 import { ColorInput } from './SettingsPanel';
+import { TermEditor } from './TermEditor';
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
@@ -24,71 +26,63 @@ const FILTER_MODE_OPTIONS = [
 const HighlightSetRow = (props) => {
   const { set, first, onPatch, onMoveUp, onRemove } = props;
   return (
-    <Box
-      className="HighlightSet"
-      mb={1}
-      style={{ opacity: set.enabled ? 1 : 0.55 }}>
-      <Stack align="center">
-        <Stack.Item>
+    <div
+      className={classes([
+        'HighlightSet',
+        !set.enabled && 'HighlightSet--off',
+      ])}>
+      <div className="HighlightSet__side">
+        <Button.Checkbox
+          checked={set.enabled}
+          tooltip={set.enabled ? 'Выключить набор' : 'Включить набор'}
+          onClick={() => onPatch({ enabled: !set.enabled })} />
+        <ColorInput
+          compact
+          value={set.color}
+          defaultColor={DEFAULT_HIGHLIGHT_COLOR}
+          onChange={value => HEX_COLOR.test(value)
+            && onPatch({ color: value })} />
+      </div>
+      <div className="HighlightSet__body">
+        <TermEditor
+          value={set.text}
+          max={HIGHLIGHT_TEXT_MAX}
+          color={set.color}
+          placeholder="Слово или имя, Enter - добавить"
+          onChange={text => onPatch({ text })}>
           <Button.Checkbox
-            checked={set.enabled}
-            tooltip={set.enabled ? 'Выключить набор' : 'Включить набор'}
-            onClick={() => onPatch({ enabled: !set.enabled })} />
-        </Stack.Item>
-        <Stack.Item>
-          <ColorInput
-            compact
-            value={set.color}
-            defaultColor={DEFAULT_HIGHLIGHT_COLOR}
-            onChange={value => HEX_COLOR.test(value)
-              && onPatch({ color: value })} />
-        </Stack.Item>
-        <Stack.Item grow={1} basis={0}>
-          <Input
-            fluid
-            value={set.text}
-            placeholder="слова через запятую"
-            maxLength={HIGHLIGHT_TEXT_MAX}
-            onChange={(e, value) => onPatch({
-              text: clampText(value, HIGHLIGHT_TEXT_MAX),
-            })} />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="arrow-up"
-            disabled={first}
-            tooltip="Выше в списке: этот цвет главнее"
-            onClick={onMoveUp} />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="trash"
-            color="bad"
-            tooltip="Удалить набор"
-            onClick={onRemove} />
-        </Stack.Item>
-      </Stack>
-      <Box mt={0.5} ml={2.5}>
-        <Button.Checkbox
-          checked={set.sound}
-          tooltip="Звук, когда приходит подсвеченное этим набором"
-          onClick={() => onPatch({ sound: !set.sound })}>
-          Звук
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={set.matchWord}
-          tooltip="«кот» не найдётся в «который»"
-          onClick={() => onPatch({ matchWord: !set.matchWord })}>
-          Целое слово
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={set.matchCase}
-          tooltip="«Боб» и «боб» - разные слова"
-          onClick={() => onPatch({ matchCase: !set.matchCase })}>
-          Регистр
-        </Button.Checkbox>
-      </Box>
-    </Box>
+            checked={set.sound}
+            tooltip="Звук, когда приходит подсвеченное этим набором"
+            onClick={() => onPatch({ sound: !set.sound })}>
+            Звук
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchWord}
+            tooltip="«кот» не найдётся в «который»"
+            onClick={() => onPatch({ matchWord: !set.matchWord })}>
+            Целое слово
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchCase}
+            tooltip="«Боб» и «боб» - разные слова"
+            onClick={() => onPatch({ matchCase: !set.matchCase })}>
+            Регистр
+          </Button.Checkbox>
+        </TermEditor>
+      </div>
+      <div className="HighlightSet__actions">
+        <Button
+          icon="arrow-up"
+          disabled={first}
+          tooltip="Выше в списке: этот цвет главнее"
+          onClick={onMoveUp} />
+        <Button
+          icon="trash"
+          color="bad"
+          tooltip="Удалить набор"
+          onClick={onRemove} />
+      </div>
+    </div>
   );
 };
 
@@ -119,10 +113,10 @@ export const SettingsFilters = (props) => {
             Добавить набор
           </Button>
         )}>
-        <Box color="label" mb={1}>
-          Слова и фразы от двух букв, через запятую, до {HIGHLIGHT_TEXT_MAX}
-          {' '}знаков в наборе. Если слово есть в нескольких наборах, красит
-          верхний.
+        <Box className="SettingsNote" mb={0.5}>
+          Слова и фразы от двух знаков. Enter или запятая добавляют слово,
+          клик по нему - исправить. Если слово есть в нескольких наборах,
+          красит верхний.
         </Box>
         {sets.map((set, index) => (
           <HighlightSetRow
@@ -144,28 +138,25 @@ export const SettingsFilters = (props) => {
         )}
       </Section>
       <Section title="Скрытие сообщений">
-        <LabeledList>
-          <LabeledList.Item label="Слова">
-            <Input
-              fluid
-              value={filterWords}
-              placeholder="спойлер, реклама"
-              maxLength={FILTER_TEXT_MAX}
-              onChange={(e, value) => dispatch(updateSettings({
-                filterWords: clampText(value, FILTER_TEXT_MAX),
-              }))} />
-          </LabeledList.Item>
-          <LabeledList.Item label="Игроки">
-            <Input
-              fluid
-              value={filterNames}
-              placeholder="имя персонажа или ckey"
-              maxLength={FILTER_TEXT_MAX}
-              onChange={(e, value) => dispatch(updateSettings({
-                filterNames: clampText(value, FILTER_TEXT_MAX),
-              }))} />
-          </LabeledList.Item>
-          <LabeledList.Item label="Как скрывать">
+        <div className="SettingsGrid">
+          <div className="SettingsGrid__label">Слова</div>
+          <TermEditor
+            value={filterWords}
+            max={FILTER_TEXT_MAX}
+            placeholder="спойлер, реклама"
+            onChange={text => dispatch(updateSettings({
+              filterWords: text,
+            }))} />
+          <div className="SettingsGrid__label">Игроки</div>
+          <TermEditor
+            value={filterNames}
+            max={FILTER_TEXT_MAX}
+            placeholder="имя персонажа или ckey"
+            onChange={text => dispatch(updateSettings({
+              filterNames: text,
+            }))} />
+          <div className="SettingsGrid__label">Как скрывать</div>
+          <div className="SettingsGrid__control">
             {FILTER_MODE_OPTIONS.map(option => (
               <Button
                 key={option.id}
@@ -177,11 +168,10 @@ export const SettingsFilters = (props) => {
                 {option.name}
               </Button>
             ))}
-          </LabeledList.Item>
-        </LabeledList>
-        <Box color="label" mt={1}>
-          Через запятую, целыми словами, до {FILTER_TEXT_MAX} знаков
-          в поле. Игрок - имя персонажа в речи,
+          </div>
+        </div>
+        <Box className="SettingsNote" mt={1}>
+          Ищутся целые слова. Игрок - имя персонажа в речи,
           эмоутах и LOOC или ckey в OOC. Тикеты, ПМ, админские сообщения
           и объявления не скрываются никогда. Скрытое не звучит и не
           считается непрочитанным.
