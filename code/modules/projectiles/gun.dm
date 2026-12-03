@@ -22,8 +22,10 @@
 	var/ranged_attack_speed = CLICK_CD_RANGE
 	var/melee_attack_speed = CLICK_CD_MELEE
 
-	var/gun_flags = NONE
+	var/gun_flags = GUN_SMOKE_PARTICLES
 	var/fire_sound = "gunshot"
+	var/fire_sound_volume = 50
+	var/empty_chamber_sound = "gun_dry_fire"
 	var/suppressed = null					//whether or not a message is displayed when fired
 	var/can_suppress = FALSE
 	var/can_unsuppress = TRUE
@@ -283,7 +285,7 @@
 
 /obj/item/gun/proc/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	to_chat(user, "<span class='danger'>*щёлк*</span>")
-	playsound(src, "gun_dry_fire", 30, 1)
+	playsound(src, empty_chamber_sound, 30, TRUE)
 	balloon_alert(user, "Щёлк!")
 
 /obj/item/gun/proc/shoot_live_shot(mob/living/user, pointblank = FALSE, mob/pbtarget, message = 1, stam_cost = 0)
@@ -297,7 +299,7 @@
 	if(suppressed)
 		playsound(user, fire_sound, 10, TRUE, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(user, fire_sound, 50, 1)
+		playsound(user, fire_sound, fire_sound_volume, TRUE)
 		//громкий выстрел игрока поднимает AI-мобов поблизости на разведку точки;
 		//глушитель честно скрывает, пальба самих мобов шум не рассылает
 		if(user?.client)
@@ -307,6 +309,25 @@
 				user.visible_message("<span class='danger'>[user] стреляет из [src] в упор по [pbtarget]!</span>", null, null, COMBAT_MESSAGE_RANGE)
 			else
 				user.visible_message("<span class='danger'>[user] стреляет из [src]!</span>", null, null, COMBAT_MESSAGE_RANGE)
+
+	muzzle_smoke_fx(user, pbtarget)
+
+/obj/item/gun/proc/muzzle_smoke_fx(mob/living/user, mob/pbtarget)
+	if(!(gun_flags & GUN_SMOKE_PARTICLES))
+		return
+	var/smoke_angle
+	if(pbtarget)
+		smoke_angle = Get_Angle(user || src, pbtarget)
+	else
+		smoke_angle = dir2angle(user?.dir || src.dir)
+	var/turf/smoke_turf = get_turf(src)
+	if(smoke_turf)
+		var/obj/effect/firing_smoke/smoke = new(smoke_turf)
+		smoke.particles.velocity = list(sin(smoke_angle) * 40, cos(smoke_angle) * 40, 0)
+		// Visible powder sparks spraying from the muzzle, offset toward the target.
+		var/muzzle_px = clamp(16 + sin(smoke_angle) * 10, 4, BOUNCE_SPARK_TILE_X - 4)
+		var/muzzle_py = clamp(16 - cos(smoke_angle) * 10, 4, BOUNCE_SPARK_TILE_Y - 4)
+		new /obj/effect/bullet_spark_burst(smoke_turf, smoke_angle, muzzle_px, muzzle_py, TRUE)
 
 /obj/item/gun/emp_act(severity)
 	. = ..()

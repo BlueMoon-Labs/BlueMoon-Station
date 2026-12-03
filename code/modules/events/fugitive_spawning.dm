@@ -13,7 +13,7 @@
 	cost = 8
 	intensity = 10 // беглецы прячутся, охотники приходят позже - самый мягкий гост-антаг
 	director_ghost_jobban = ROLE_TRAITOR
-	director_ghost_preference = ROLE_TRAITOR
+	director_ghost_preference = ROLE_FUGITIVE
 	// Живёт в эксте (вместе с хранителем диска): конфликт беглецов и охотников не направлен
 	// на экипаж (правила: в эксте антагонисты мирные, визиты гост-ролей легитимны).
 	description = "Fugitives will hide on the station, followed by hunters."
@@ -32,7 +32,7 @@
 		message_admins("No valid spawn locations found, aborting...")
 		return MAP_ERROR
 	var/turf/landing_turf = pick(possible_spawns)
-	var/list/candidates = get_candidates(ROLE_TRAITOR, null, ROLE_TRAITOR)
+	var/list/candidates = get_candidates(ROLE_TRAITOR, null, ROLE_FUGITIVE)
 	var/list/possible_backstories = get_backstories(candidates.len)
 	if(!possible_backstories.len)
 		return NOT_ENOUGH_PLAYERS

@@ -20,7 +20,7 @@
 	min_val = 0
 	max_val = 24
 
-/datum/config_entry/number/roundtype_rotation_min_players // online needed for the roundtype rotation to apply and count
+/datum/config_entry/number/roundtype_rotation_min_players // online at round end needed for the roundtype to count in rotation; the next-mode rotation itself still applies from the online at mode selection
 	default = 60
 	min_val = 0
 

@@ -1,9 +1,9 @@
 /* THE GLADIATOR
 * Has 4 special attacks, which are used depending on the phase (the gladiator has 3 phases).
 * AoE Zweihander swing: In a square of 4×4, he swings his sword in a 360 degree arc, damaging anything within it.
-* Shield bash: The gladiator charges and chases you with increased speed for 21 tiles, if he makes contact, he bashes you and knocks you down.
+* Shield bash: From range, the gladiator charges and chases you with increased speed for 21 tiles, if he makes contact, he bashes you and knocks you down.
 He will stun himself for up to 2.25 seconds, no matter the result of the charge attack; This leaves him vulnerable for attacks for a few precious moments.
-* Bone daggers: At random times if the player is running, he can throw bone daggers that will go considerably fast in the players direction.
+* Bone daggers: If the player is running away from range, he can throw bone daggers that will go considerably fast in the players direction.
 They deal 35 brute (armor is considered).
 * Additionally, he gets more speedy and aggressive as he raises in phase, at the cost of some special attacks.
 * On phase 1, the gladiator has a 50% block chance for any attack.
@@ -52,6 +52,9 @@ They deal 35 brute (armor is considered).
 	var/stunned = FALSE
 	var/stunduration = 15
 	var/move_to_charge = 1.5
+	///REF цели и её турф на прошлом выборе дальнего приёма: ушла дальше от гладиатора - уходит
+	var/watched_target_ref
+	var/turf/watched_target_turf
 	loot = list(/obj/structure/closet/crate/necropolis/gladiator)
 	crusher_loot = list(/obj/structure/closet/crate/necropolis/gladiator/crusher)
 	sharpness = SHARP_EDGED
@@ -209,7 +212,10 @@ They deal 35 brute (armor is considered).
 				chargetiles++
 				if(chargetiles >= chargerange)
 					discharge()
-			..()
+			return ..()
+
+/mob/living/simple_animal/hostile/megafauna/gladiator/can_ai_controller_move()
+	return !(speen || stunned)
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/Bump(atom/A)
 	. = ..()
@@ -327,18 +333,27 @@ They deal 35 brute (armor is considered).
 	chargetiles = 0
 	animate(src, color = initial(color), 7)
 	update_phase()
-	sleep(stunduration * modifier)
+	//зовётся из Move и Bump: оглушение снимает таймер, а не сон
+	addtimer(CALLBACK(src, PROC_REF(recover_from_discharge)), stunduration * modifier, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/recover_from_discharge()
 	stunned = FALSE
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/teleport(atom/target)
 	if(QDELETED(src) || !isturf(loc) || QDELETED(target) || !get_turf(target))
 		return FALSE
-	var/turf/T = get_step(target, -target.dir)
+	var/turf/T = get_step(target, REVERSE_DIR(target.dir))
+	if(T == loc) //уже за спиной: прыжок наугад только порвал бы контакт
+		return TRUE
 	new /obj/effect/temp_visual/small_smoke/halfsecond(get_turf(src))
 	sleep(4)
 	if(QDELETED(src) || !isturf(loc) || QDELETED(target) || !get_turf(target))
 		return FALSE
-	if(!ischasm(T) && !(/mob/living in T))
+	//за дым цель могла уйти или развернуться: спина - там, где она сейчас
+	T = get_step(target, REVERSE_DIR(target.dir))
+	if(T == loc)
+		return TRUE
+	if(teleport_spot_free(T))
 		new /obj/effect/temp_visual/small_smoke/halfsecond(T)
 		forceMove(T)
 		return TRUE
@@ -347,9 +362,8 @@ They deal 35 brute (armor is considered).
 		for(var/atom/A in possiblelocs)
 			if(!isturf(A))
 				possiblelocs -= A
-			else
-				if(ischasm(A) || istype(A, /turf/closed) || (/mob/living in A))
-					possiblelocs -= A
+			else if(!teleport_spot_free(A))
+				possiblelocs -= A
 		if(possiblelocs.len)
 			T = pick(possiblelocs)
 			new /obj/effect/temp_visual/small_smoke/halfsecond(T)
@@ -357,13 +371,23 @@ They deal 35 brute (armor is considered).
 			return TRUE
 	return FALSE
 
+///Пропасть, стена и чужое тело закрывают точку прыжка; сам гладиатор - нет
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/teleport_spot_free(turf/spot)
+	if(!isturf(spot) || ischasm(spot) || isclosedturf(spot))
+		return FALSE
+	for(var/mob/living/occupant in spot)
+		if(occupant != src)
+			return FALSE
+	return TRUE
+
 /mob/living/simple_animal/hostile/megafauna/gladiator/AttackingTarget()
-	. = ..()
+	//вращение и оглушение после рывка - окно уязвимости, удара в нём нет
 	if(speen || stunned)
 		return FALSE
+	. = ..()
 	if(charging && target)
 		Bump(target)
-	if(. && target && prob(5 * phase))
+	if(. && target && prob(GLADIATOR_HIT_TELEPORT_CHANCE_PER_PHASE * phase))
 		teleport(target)
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/proc/boneappletea(atom/target)
@@ -380,37 +404,63 @@ They deal 35 brute (armor is considered).
 		return FALSE
 	if(QDELETED(target) || !get_turf(target))
 		return FALSE
-	ranged_cooldown = world.time
+	var/attack = pick_ranged_attack(target)
+	ranged_cooldown = world.time + ranged_attack_cooldown(attack)
+	switch(attack)
+		if(GLADIATOR_ATTACK_SPIN)
+			zweispin()
+		if(GLADIATOR_ATTACK_CHARGE)
+			chargeattack(target, 21)
+		if(GLADIATOR_ATTACK_KNIVES)
+			boneappletea(target)
+		else
+			teleport(target)
+
+///Шансы легаси-OpenFire; рывок и ножи, которые вплотную или по стоящей цели
+///ушли бы впустую, заменяет прыжок за спину
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/pick_ranged_attack(atom/target)
+	var/dist = get_dist(src, target)
+	var/far = dist >= GLADIATOR_CHARGE_MIN_DIST
+	var/leaving = target_leaving(target)
 	switch(phase)
 		if(1)
-			if(prob(25) && (get_dist(src, target) <= 4))
-				zweispin()
-				ranged_cooldown += 70
-			else
-				if(prob(66))
-					chargeattack(target, 21)
-					ranged_cooldown += 40
-				else
-					teleport(target)
-					ranged_cooldown += 35
+			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(GLADIATOR_SPIN_CHANCE_PHASE_ONE))
+				return GLADIATOR_ATTACK_SPIN
+			if(far && prob(GLADIATOR_CHARGE_CHANCE_PHASE_ONE))
+				return GLADIATOR_ATTACK_CHARGE
 		if(2)
-			if(prob(40) && (get_dist(src, target) <= 4))
-				zweispin()
-				ranged_cooldown += 55
-			else
-				if(prob(40))
-					boneappletea(target)
-					ranged_cooldown += 35
-				else
-					teleport(target)
-					ranged_cooldown += 30
+			if(dist <= GLADIATOR_SPIN_MAX_DIST && prob(GLADIATOR_SPIN_CHANCE_PHASE_TWO))
+				return GLADIATOR_ATTACK_SPIN
+			if(prob(GLADIATOR_KNIVES_CHANCE_PHASE_TWO) && far && leaving)
+				return GLADIATOR_ATTACK_KNIVES
 		if(3)
-			if(prob(35))
-				boneappletea(target)
-				ranged_cooldown += 30
-			else
-				teleport(target)
-				ranged_cooldown += 20
+			if(prob(GLADIATOR_KNIVES_CHANCE_PHASE_THREE) && far && leaving)
+				return GLADIATOR_ATTACK_KNIVES
+	return GLADIATOR_ATTACK_TELEPORT
+
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/ranged_attack_cooldown(attack)
+	switch(attack)
+		if(GLADIATOR_ATTACK_SPIN)
+			return phase == 1 ? GLADIATOR_SPIN_COOLDOWN_PHASE_ONE : GLADIATOR_SPIN_COOLDOWN
+		if(GLADIATOR_ATTACK_CHARGE)
+			return GLADIATOR_CHARGE_COOLDOWN
+		if(GLADIATOR_ATTACK_KNIVES)
+			return phase == 2 ? GLADIATOR_KNIVES_COOLDOWN_PHASE_TWO : GLADIATOR_KNIVES_COOLDOWN
+	switch(phase)
+		if(1)
+			return GLADIATOR_TELEPORT_COOLDOWN_PHASE_ONE
+		if(2)
+			return GLADIATOR_TELEPORT_COOLDOWN_PHASE_TWO
+	return GLADIATOR_TELEPORT_COOLDOWN_PHASE_THREE
+
+///Та же цель с прошлого выбора приёма отошла от гладиатора: обе её позиции
+///меряются от того места, где он стоит сейчас, - его собственный отход не в счёт
+/mob/living/simple_animal/hostile/megafauna/gladiator/proc/target_leaving(atom/target)
+	var/target_ref = REF(target)
+	var/turf/target_turf = get_turf(target)
+	. = (target_turf && target_ref == watched_target_ref && watched_target_turf?.z == target_turf.z && get_dist(src, target_turf) > get_dist(src, watched_target_turf))
+	watched_target_ref = target_ref
+	watched_target_turf = target_turf
 
 //Aggression helpers
 /obj/effect/step_trigger/gladiator

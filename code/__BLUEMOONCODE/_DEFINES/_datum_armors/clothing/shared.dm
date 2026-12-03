@@ -1,28 +1,28 @@
 /datum/armor/cbrn
-	melee = 5
-	bullet = 0
-	laser = 5
-	energy = 5
-	bomb = 0
+	melee = 10
+	bullet = 10
+	laser = 10
+	energy = 10
+	bomb = 25
 	bio = 100
 	rad = 100
-	fire = 40
+	fire = 50
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
 
 /datum/armor/cbrn_engineering
-	melee = 5
-	bullet = 0
-	laser = 5
-	energy = 5
-	bomb = 0
+	melee = 10
+	bullet = 10
+	laser = 10
+	energy = 10
+	bomb = 25
 	bio = 100
 	rad = 100
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
 
 /datum/armor/cbrn_mopp
 	melee = 10

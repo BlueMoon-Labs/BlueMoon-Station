@@ -6,7 +6,9 @@
 /obj/effect/landmark/bitrunning/mob_segment/proc/spawn_mobs(turf/origin, datum/modular_mob_segment/segment)
 	var/list/mob/living/spawned_mobs = list()
 
-	spawned_mobs += segment.spawn_mobs(origin)
+	var/list/spawned_result = segment.spawn_mobs(origin)
+	if(length(spawned_result))
+		spawned_mobs += spawned_result
 
 	SEND_SIGNAL(src, COMSIG_BITRUNNING_MOB_SEGMENT_SPAWNED, spawned_mobs)
 
@@ -27,7 +29,7 @@
 
 // Мобы модульных сегментов спавнятся по кругу на свободных клетках.
 /datum/modular_mob_segment/proc/spawn_mobs(turf/origin)
-	if(!prob(probability))
+	if(!prob(probability) || !length(mobs))
 		return
 
 	var/list/mob/living/spawned_mobs = list()
@@ -37,13 +39,20 @@
 	shuffle_inplace(mobs)
 
 	var/list/turf/nearby = list()
+	var/datum/turf_reservation/origin_reservation = SSmapping.used_turfs[origin]
 	for(var/turf/tile as anything in RANGE_TURFS(2, origin))
+		if(isspaceturf(tile) || islava(tile) || ischasm(tile) || isopenspaceturf(tile) || istype(tile, /turf/open/water))
+			continue
+		if(origin_reservation && SSmapping.used_turfs[tile] != origin_reservation)
+			continue
 		if(!tile.is_blocked_turf())
 			nearby += tile
 
 	if(!length(nearby))
 		stack_trace("Не удалось найти подходящие клетки для спавна")
 		return
+
+	total_amount = min(total_amount, length(nearby))
 
 	for(var/index in 1 to total_amount)
 		var/turf/destination = pick(nearby)
@@ -78,14 +87,20 @@
 
 /datum/modular_mob_segment/syndicate_team
 	mobs = list(
-		/mob/living/simple_animal/hostile/syndicate/ranged,
-		/mob/living/simple_animal/hostile/syndicate/melee,
+		/mob/living/simple_animal/hostile/syndicate/ranged/space,
+		/mob/living/simple_animal/hostile/syndicate/melee/space,
 	)
 
 /datum/modular_mob_segment/syndicate_elite
 	mobs = list(
-		/mob/living/simple_animal/hostile/syndicate/melee,
-		/mob/living/simple_animal/hostile/syndicate/ranged,
+		/mob/living/simple_animal/hostile/syndicate/melee/sword/space/stormtrooper,
+		/mob/living/simple_animal/hostile/syndicate/ranged/space/stormtrooper,
+	)
+
+/datum/modular_mob_segment/abductor_agents
+	mobs = list(
+		/mob/living/simple_animal/hostile/abductor/melee,
+		/mob/living/simple_animal/hostile/abductor/ranged,
 	)
 
 /datum/modular_mob_segment/bears
@@ -222,6 +237,7 @@
 	key = "Virtual Domain"
 	place_on_top = FALSE
 	var/announce_to_ghosts = FALSE
+	var/ghost_spawn_zone_restricted = FALSE
 	var/start_time
 
 	var/cost = BITRUNNER_COST_NONE
@@ -237,20 +253,18 @@
 
 	var/list/completion_loot
 	var/list/secondary_loot = list()
-	var/secondary_loot_generated
+	var/secondary_loot_generated = 0
 	var/disk_reward_spawned = FALSE
 
 	var/is_modular = FALSE
 	var/list/datum/modular_mob_segment/mob_modules = list()
 	var/modular_unique_mobs = FALSE
 
-	var/list/custom_spawns = list()
-	var/keep_custom_spawns = FALSE
-	var/mission_min_candidates = 0
-	var/mission_max_candidates = 0
 	var/list/obj/effect/mob_spawn/human/virtual_domain/ghost_spawners = list()
-	var/list/mob/living/ghost_mobs = list()
-	var/spawner_role = "Antagonist"
+	var/list/turf/ghost_spawn_anchors = list()
+	var/ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain
+	var/ghost_spawn_limit = 0
+	var/death_points = FALSE
 
 /datum/lazy_template/virtual_domain/proc/can_view_name(scanner_tier, server_points)
 	return difficulty < scanner_tier && cost <= server_points + 5
@@ -258,24 +272,23 @@
 /datum/lazy_template/virtual_domain/proc/can_view_reward(scanner_tier, server_points)
 	return difficulty < (scanner_tier + 1) && cost <= server_points + 3
 
+/datum/lazy_template/virtual_domain/New()
+	. = ..()
+	ghost_spawners = ghost_spawners?.Copy()
+	ghost_spawn_anchors = ghost_spawn_anchors?.Copy()
+	secondary_loot = secondary_loot?.Copy()
+	mob_modules = mob_modules?.Copy()
+	completion_loot = completion_loot?.Copy()
+	ambient_sounds = ambient_sounds?.Copy()
+
 /datum/lazy_template/virtual_domain/Destroy(force)
 	QDEL_LIST(ghost_spawners)
-	QDEL_LIST(ghost_mobs)
-	. = ..()
+	ghost_spawn_anchors.Cut()
+	secondary_loot.Cut()
+	. = ..(TRUE)
 
 /datum/lazy_template/virtual_domain/proc/add_points(points_to_add = 1)
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_GOAL_POINT, points_to_add)
-
-/datum/lazy_template/virtual_domain/proc/load_advanced_npcs(list/mob/lucky_ghosts)
-	for(var/mob/lucky_ghost as anything in lucky_ghosts)
-		var/obj/effect/mob_spawn/human/virtual_domain/ghost_spawner = pick(ghost_spawners)
-		LAZYREMOVE(ghost_spawners, ghost_spawner)
-
-		var/mob/new_mob = ghost_spawner.create(lucky_ghost.ckey)
-		LAZYADD(ghost_mobs, new_mob)
-
-		var/ghostname = lucky_ghost.name
-		notify_ghosts("[ghostname] выбран на роль [ghost_spawner.mob_name]!", source = new_mob, header = "001010110")
 
 /datum/lazy_template/virtual_domain/proc/setup_domain(list/created_atoms)
 	return

@@ -160,6 +160,15 @@
 /proc/html_encode_readable(t)
 	return readd_quotes(html_encode(t))
 
+// Записи персонажа хранятся экранированными. Ограничиваем длину до кодирования.
+/proc/encode_character_record(text)
+	if(!istext(text))
+		return ""
+	return html_encode_readable(strip_control_chars(copytext_char(text, 1, MAX_FLAVOR_LEN)))
+
+/proc/normalize_character_record(text)
+	return istext(text) ? encode_character_record(html_decode(text)) : ""
+
 /// Shared finalizer for stripped_* input procs: sanitize then bound to max_length.
 /// Returns null on null input so callers can distinguish Cancel from empty text.
 /proc/finalize_stripped_input(name, max_length, no_trim)
@@ -578,9 +587,14 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 		t = replacetext(t, "\\))", "$8")
 		t = replacetext(t, "\\|", "$9")
 		t = replacetext(t, "\\%", "$0")
+		t = replacetext(t, "\\!", "$a")
 
-	// Escape  single characters that will be used
+		// Разбираем !текст! до того, как разметка из звёздочек использует ! как служебный маркер.
+		if(findtextEx(t, "!"))
+			var/static/regex/bold_exclamation = regex(@"!(?!\s)([^!\r\n]+?)(?<!\s)!", "g")
+			t = replacetext(t, bold_exclamation, "<b>$1</b>")
 
+	// Сохраняем обычные восклицательные знаки.
 	t = replacetext(t, "!", "$a")
 
 	// Parse colour (Twilight Axis style: -=RRGGBB text =- )

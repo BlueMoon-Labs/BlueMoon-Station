@@ -16,7 +16,8 @@
 	// FIXME: These flags are now pointless and have no effect
 	handle_whitespace = TRUE,
 	trailing_newline = TRUE,
-	confidential = FALSE
+	confidential = FALSE,
+	allow_announcement_media = FALSE
 )
 	// Useful where the integer 0 is the entire message. Use case is enabling to_chat(target, some_boolean) while preventing to_chat(target, "")
 	html = "[html]"
@@ -35,6 +36,7 @@
 	if(text) message["text"] = text
 	if(html) message["html"] = html
 	if(avoid_highlighting) message["avoidHighlighting"] = avoid_highlighting
+	if(allow_announcement_media) message["allowAnnouncementMedia"] = TRUE
 	var/message_blob = TGUI_CREATE_MESSAGE("chat/message", message)
 	var/message_html = message_to_html(message)
 	var/list/messages = list(message)
@@ -77,14 +79,15 @@ GLOBAL_LIST(unit_test_chat_capture)
 	// FIXME: These flags are now pointless and have no effect
 	handle_whitespace = TRUE,
 	trailing_newline = TRUE,
-	confidential = FALSE
+	confidential = FALSE,
+	allow_announcement_media = FALSE
 )
 #if defined(UNIT_TESTS) || defined(SPACEMAN_DMM)
 	if(GLOB.unit_test_chat_capture && target)
 		GLOB.unit_test_chat_capture += list(list(target, "[html]"))
 #endif
 	if(isnull(Master) || Master.current_runlevel == RUNLEVEL_INIT || !SSchat?.initialized)
-		to_chat_immediate(target, html, type, text, avoid_highlighting)
+		to_chat_immediate(target, html, type, text, avoid_highlighting, allow_announcement_media = allow_announcement_media)
 		return
 
 	// Useful where the integer 0 is the entire message. Use case is enabling to_chat(target, some_boolean) while preventing to_chat(target, "")
@@ -104,4 +107,5 @@ GLOBAL_LIST(unit_test_chat_capture)
 	if(text) message["text"] = text
 	if(html) message["html"] = html
 	if(avoid_highlighting) message["avoidHighlighting"] = avoid_highlighting
+	if(allow_announcement_media) message["allowAnnouncementMedia"] = TRUE
 	SSchat.queue(target, message)

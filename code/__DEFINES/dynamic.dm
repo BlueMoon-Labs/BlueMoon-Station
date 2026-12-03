@@ -6,3 +6,6 @@
 
 /// This ruleset can only be picked once. Anything that does not have a scaling_cost MUST have this.
 #define LONE_RULESET (1 << 2)
+
+/// A ruleset can opt into a different preference without changing its role ban.
+#define DYNAMIC_ANTAG_PREFERENCE(RULESET) (RULESET.antag_preference_override || RULESET.antag_flag_override || RULESET.antag_flag)

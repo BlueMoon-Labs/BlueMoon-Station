@@ -5,7 +5,6 @@ var/list/ru_strings = list(
 	"hair_gradient" = "Градиент волос",
 	"taur" = "Тело тавра",
 	"tail_lizard" = "Хвост ящера",
-	"tail_human" = "Хвост человека",
 	"mam_tail" = "Хвост",
 	"snout" = "Морда",
 	"frills" = "Жабры",

@@ -69,139 +69,162 @@
 		return TRUE
 	if(!QDELETED(src))
 		special = FALSE
+		//сорванный приём не оставляет красный отлив телеграфа
+		animate(src, color = initial(color), time = 3)
 	return FALSE
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/OpenFire(target)
 	if(special || !can_continue_open_fire(target))
 		return FALSE
 	ranged_cooldown = world.time + max((ranged_cooldown_time - anger_modifier), 30)
-	switch(anger_modifier)
-		if(0 to 25)
-			if(prob(50))
+	switch(pick_ranged_attack(target))
+		if(ROGUE_ATTACK_PLASMA_VOLLEY)
+			INVOKE_ASYNC(src, PROC_REF(plasmashot), target)
+			if(prob(80))
+				sleep(6)
+				if(!can_continue_open_fire(target))
+					return FALSE
 				INVOKE_ASYNC(src, PROC_REF(plasmashot), target)
-				if(prob(80))
+				if(prob(50))
 					sleep(6)
 					if(!can_continue_open_fire(target))
 						return FALSE
 					INVOKE_ASYNC(src, PROC_REF(plasmashot), target)
-					if(prob(50))
-						sleep(6)
-						if(!can_continue_open_fire(target))
-							return FALSE
-						INVOKE_ASYNC(src, PROC_REF(plasmashot), target)
-			else
-				animate(src, color = "#ff0000", time = 3)
-				sleep(4)
-				if(!can_continue_open_fire(target))
-					return FALSE
-				INVOKE_ASYNC(src, PROC_REF(shockwave), src.dir, 7, 2.5)
-		if(25 to 50)
-			if(prob(60))
-				special = TRUE
-				INVOKE_ASYNC(src, PROC_REF(plasmaburst), target, FALSE)
+		if(ROGUE_ATTACK_AIMED_SHOCKWAVE)
+			animate(src, color = "#ff0000", time = 3)
+			sleep(4)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), ROGUE_AIMED_SHOCKWAVE_RANGE, ROGUE_AIMED_SHOCKWAVE_STEP_TIME)
+			animate(src, color = initial(color), time = 3)
+		if(ROGUE_ATTACK_PLASMA_BURST)
+			special = TRUE
+			INVOKE_ASYNC(src, PROC_REF(plasmaburst), target, FALSE)
+			sleep(6)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(plasmaburst), target, TRUE)
+			if(prob(50))
 				sleep(6)
 				if(!can_continue_open_fire(target))
 					return FALSE
-				INVOKE_ASYNC(src, PROC_REF(plasmaburst), target, TRUE)
+				INVOKE_ASYNC(src, PROC_REF(plasmashot), target, FALSE)
 				if(prob(50))
 					sleep(6)
 					if(!can_continue_open_fire(target))
 						return FALSE
 					INVOKE_ASYNC(src, PROC_REF(plasmashot), target, FALSE)
-					if(prob(50))
-						sleep(6)
-						if(!can_continue_open_fire(target))
-							return FALSE
-						INVOKE_ASYNC(src, PROC_REF(plasmashot), target, FALSE)
-				special = FALSE
-			else
-				special = TRUE
-				animate(src, color = "#ff0000", time = 3)
-				sleep(4)
+			special = FALSE
+		if(ROGUE_ATTACK_CROSS_SHOCKWAVE)
+			special = TRUE
+			animate(src, color = "#ff0000", time = 3)
+			sleep(4)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(shockwave), WEST, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), EAST, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			sleep(7)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(shockwave), NORTH, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			INVOKE_ASYNC(src, PROC_REF(shockwave), SOUTH, ROGUE_CROSS_SHOCKWAVE_RANGE, ROGUE_CROSS_SHOCKWAVE_STEP_TIME)
+			animate(src, color = initial(color), time = 5)
+			special = FALSE
+		if(ROGUE_ATTACK_BURST_CHAIN)
+			INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
+			special = TRUE
+			animate(src, color = "#ff0000", time = 3)
+			sleep(5)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(shockwave), shockwave_dir(target), ROGUE_CHAIN_SHOCKWAVE_RANGE)
+			if(prob(60))
+				sleep(5)
 				if(!can_continue_open_fire(target))
 					return FALSE
-				INVOKE_ASYNC(src, PROC_REF(shockwave), WEST, 10, TRUE)
-				INVOKE_ASYNC(src, PROC_REF(shockwave), EAST, 10, TRUE)
-				sleep(7)
+				INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
+				sleep(5)
 				if(!can_continue_open_fire(target))
 					return FALSE
-				INVOKE_ASYNC(src, PROC_REF(shockwave), NORTH, 10, TRUE)
-				INVOKE_ASYNC(src, PROC_REF(shockwave), SOUTH, 10, TRUE)
-				animate(src, color = initial(color), time = 5)
-				special = FALSE
-		if(50 to INFINITY)
-			if(prob(75))
-				if(prob(60))
-					INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
-					special = TRUE
-					animate(src, color = "#ff0000", time = 3)
+				INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
+				if(prob(50))
 					sleep(5)
 					if(!can_continue_open_fire(target))
 						return FALSE
-					INVOKE_ASYNC(src, PROC_REF(shockwave), src.dir, 15)
-					if(prob(60))
-						sleep(5)
-						if(!can_continue_open_fire(target))
-							return FALSE
-						INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
-						sleep(5)
-						if(!can_continue_open_fire(target))
-							return FALSE
-						INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
-						if(prob(50))
-							sleep(5)
-							if(!can_continue_open_fire(target))
-								return FALSE
-							INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
-					animate(src, color = initial(color), time = 3)
-					special = FALSE
-				else
-					var/turf/up = locate(x, y + 10, z)
-					var/turf/down = locate(x, y - 10, z)
-					var/turf/left = locate(x - 10, y, z)
-					var/turf/right = locate(x + 10, y, z)
-					animate(src, color = "#ff0000", time = 3)
-					special = TRUE
-					sleep(3)
-					if(!can_continue_open_fire(target))
-						return FALSE
-					INVOKE_ASYNC(src, PROC_REF(plasmaburst), left, TRUE)
-					INVOKE_ASYNC(src, PROC_REF(plasmaburst), right, FALSE)
-					sleep(3)
-					if(!can_continue_open_fire(target))
-						return FALSE
-					INVOKE_ASYNC(src, PROC_REF(plasmashot), up, FALSE)
-					INVOKE_ASYNC(src, PROC_REF(plasmashot), down, FALSE)
-					sleep(10)
-					if(!can_continue_open_fire(target))
-						return FALSE
-					animate(src, color = initial(color), time = 3)
-					special = FALSE
-					if(prob(35))
-						animate(src, color = "#ff0000", time = 3)
-						sleep(3)
-						if(!can_continue_open_fire(target))
-							return FALSE
-						special = TRUE
-						for(var/dire in GLOB.cardinals)
-							INVOKE_ASYNC(src, PROC_REF(shockwave), dire, 7, TRUE, 3)
-							sleep(6)
-							if(!can_continue_open_fire(target))
-								return FALSE
-						animate(src, color = initial(color), time = 3)
-						special = FALSE
-			else
-				special = TRUE
-				INVOKE_ASYNC(src, PROC_REF(ultishockwave), 7, 5)
-				sleep(10)
+					INVOKE_ASYNC(src, PROC_REF(plasmaburst), target)
+			animate(src, color = initial(color), time = 3)
+			special = FALSE
+		if(ROGUE_ATTACK_PLASMA_CARDINALS)
+			var/turf/up = locate(x, y + 10, z)
+			var/turf/down = locate(x, y - 10, z)
+			var/turf/left = locate(x - 10, y, z)
+			var/turf/right = locate(x + 10, y, z)
+			animate(src, color = "#ff0000", time = 3)
+			special = TRUE
+			sleep(3)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(plasmaburst), left, TRUE)
+			INVOKE_ASYNC(src, PROC_REF(plasmaburst), right, FALSE)
+			sleep(3)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(plasmashot), up, FALSE)
+			INVOKE_ASYNC(src, PROC_REF(plasmashot), down, FALSE)
+			sleep(10)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			animate(src, color = initial(color), time = 3)
+			special = FALSE
+			if(prob(35))
+				animate(src, color = "#ff0000", time = 3)
+				sleep(3)
 				if(!can_continue_open_fire(target))
 					return FALSE
+				special = TRUE
+				for(var/dire in GLOB.cardinals)
+					INVOKE_ASYNC(src, PROC_REF(shockwave), dire, ROGUE_CARDINAL_SHOCKWAVE_RANGE, ROGUE_CARDINAL_SHOCKWAVE_STEP_TIME)
+					sleep(6)
+					if(!can_continue_open_fire(target))
+						return FALSE
+				animate(src, color = initial(color), time = 3)
 				special = FALSE
+		if(ROGUE_ATTACK_ULTI_SHOCKWAVE)
+			special = TRUE
+			INVOKE_ASYNC(src, PROC_REF(ultishockwave), ROGUE_ULTI_SHOCKWAVE_RANGE, ROGUE_ULTI_SHOCKWAVE_RING_TIME)
+			sleep(10)
+			if(!can_continue_open_fire(target))
+				return FALSE
+			special = FALSE
+
+///Вплотную резак не стреляет: там бьём волной в сторону цели
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/pick_ranged_attack(atom/target)
+	var/plasma_reaches = get_dist(src, target) > ROGUE_PLASMA_MIN_DIST
+	switch(anger_modifier)
+		if(0 to 25)
+			if(plasma_reaches && prob(50))
+				return ROGUE_ATTACK_PLASMA_VOLLEY
+			return ROGUE_ATTACK_AIMED_SHOCKWAVE
+		if(25 to 50)
+			if(plasma_reaches && prob(60))
+				return ROGUE_ATTACK_PLASMA_BURST
+			return ROGUE_ATTACK_CROSS_SHOCKWAVE
+	if(prob(75))
+		if(!plasma_reaches || prob(60))
+			return ROGUE_ATTACK_BURST_CHAIN
+		return ROGUE_ATTACK_PLASMA_CARDINALS
+	return ROGUE_ATTACK_ULTI_SHOCKWAVE
+
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/shockwave_dir(atom/target)
+	return get_dir(src, target) || dir
+
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/can_ai_controller_move()
+	return !special
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/Move()
-	. = ..()
 	if(special)
 		return FALSE
+	. = ..()
 	playsound(src.loc, 'sound/mecha/mechmove01.ogg', 200, 1, 2, 1)
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/Bump(atom/A)
@@ -211,7 +234,7 @@
 		DestroySurroundings()
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/plasmashot(atom/target)
-	if(!can_continue_attack(target) || get_dist(src, target) <= 2)
+	if(!can_continue_attack(target) || get_dist(src, target) <= ROGUE_PLASMA_MIN_DIST)
 		return FALSE
 	visible_message("<span class='boldwarning'>[src] raises it's plasma cutter!</span>")
 	sleep(3)
@@ -228,7 +251,7 @@
 	return TRUE
 
 /mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/plasmaburst(atom/target)
-	if(!can_continue_attack(target) || get_dist(src, target) <= 2)
+	if(!can_continue_attack(target) || get_dist(src, target) <= ROGUE_PLASMA_MIN_DIST)
 		return FALSE
 	visible_message("<span class='boldwarning'>[src] raises it's tri-shot plasma cutter!</span>")
 	var/ogangle = Get_Angle(src, target)
@@ -277,7 +300,7 @@
 					hit_things += L
 	sleep(3)
 
-/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/shockwave(direction, range, wave_duration = 1.5)
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/shockwave(direction, range, wave_duration = ROGUE_SHOCKWAVE_STEP_TIME)
 	visible_message("<span class='boldwarning'>[src] smashes the ground in a general direction!!</span>")
 	playsound(src,'sound/misc/crunch.ogg', 200, 1)
 	sleep(7)
@@ -324,7 +347,7 @@
 		if(QDELETED(src) || !loc)
 			return
 
-/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/ultishockwave(range, iteration_duration = 5)
+/mob/living/simple_animal/hostile/megafauna/rogueprocess/proc/ultishockwave(range, iteration_duration = ROGUE_ULTI_SHOCKWAVE_RING_TIME)
 	visible_message("<span class='boldwarning'>[src] smashes the ground around them!!</span>")
 	playsound(src,'sound/misc/crunch.ogg', 200, 1)
 	sleep(10)

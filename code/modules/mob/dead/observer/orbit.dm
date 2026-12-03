@@ -113,6 +113,7 @@
 			else if (M.mind == null && M.stat == DEAD && !compact_mode)
 				dead += list(serialized)
 			else if (M.mind && M.stat == DEAD)
+				serialized["mind_job"] = "[M.mind.assigned_role]"
 				dead_players += list(serialized)
 			else if (M.mind == null)
 				if(!compact_mode)
@@ -191,7 +192,7 @@
 						assignment = "blobbernaut"
 
 				serialized["assignment"] = assignment
-
+				serialized["mind_job"] = "[mind.assigned_role]"
 				if (!was_special)
 					alive += list(serialized)
 		else if(!compact_mode)

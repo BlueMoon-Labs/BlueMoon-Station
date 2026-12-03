@@ -1,3 +1,13 @@
+// Возвращает проверенную разметку объявления с вложениями или null для обычного текста.
+/proc/sanitize_announcement_media(text)
+	var/static/regex/media_tag = regex("<(?:img|video)(?:\\s|/?>)", "i")
+	if(!media_tag.Find(text))
+		return null
+
+	var/static/allowed_tags = json_encode(list("b", "blockquote", "br", "center", "code", "div", "em", "i", "img", "p", "source", "strong", "u", "video"))
+	var/static/allowed_attributes = json_encode(list("alt", "autoplay", "controls", "height", "loop", "muted", "playsinline", "poster", "preload", "src", "title", "type", "width"))
+	return rustg_sanitize_html(text, allowed_attributes, allowed_tags)
+
 /proc/priority_announcement_style(title = "", type, sender_override)
 	var/list/data = list(
 		"theme" = "centcom",
@@ -53,7 +63,7 @@
 
 	return data
 
-/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message)
+/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message, body_html)
 	var/list/style = priority_announcement_style(title, type, sender_override)
 	var/theme = style["theme"]
 	var/header_text = style["header"]
@@ -73,10 +83,10 @@
 	var/badge = html_encode(badge_text)
 	var/body
 
-	if(SSstation.announcer.custom_alert_message && !has_important_message)
+	if(isnull(body_html) && SSstation.announcer.custom_alert_message && !has_important_message)
 		body = "<span class='priority_announcement__body priority_announcement__body--custom'>[SSstation.announcer.custom_alert_message]</span>"
 	else
-		body = "<span class='priority_announcement__body'>[html_encode(text)]</span>"
+		body = "<span class='priority_announcement__body'>[isnull(body_html) ? html_encode(text) : body_html]</span>"
 
 	var/announcement = "<span class='[class_string]'>"
 	announcement += "<span class='priority_announcement__badge'>[badge]</span>"
@@ -92,10 +102,11 @@
 
 	return announcement
 
-/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements")
+/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements", body_html)
 	if(!text)
 		return
 
+	var/allow_announcement_media = !isnull(body_html)
 	var/announcement
 	if(!sound)
 		sound = SSstation.announcer.get_rand_alert_sound()
@@ -111,18 +122,20 @@
 		GLOB.news_network.SubmitArticle(html_encode(text), "Синдикат Объявляет", "Станционные Объявления", null)
 	else if(type != "Priority" && type != "RequestsConsole" && type != "AI" && type != "Silicon")
 		if(!sender_override)
+			var/article_body = allow_announcement_media ? body_html : text
 			if(title == "")
-				GLOB.news_network.SubmitArticle(text, "Центральное Командование Объявляет", "Станционные Объявления", null)
+				GLOB.news_network.SubmitArticle(article_body, "Центральное Командование Объявляет", "Станционные Объявления", null)
 			else
-				GLOB.news_network.SubmitArticle(title + "<br><br>" + text, "Центральное Командование Объявляет", "Станционные Объявления", null)
+				var/article_title = allow_announcement_media ? html_encode(title) : title
+				GLOB.news_network.SubmitArticle(article_title + "<br><br>" + article_body, "Центральное Командование Объявляет", "Станционные Объявления", null)
 
-	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message)
+	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message, body_html)
 
 	var/list/sound_listeners = list()
 	for(var/mob/listener in GLOB.player_list)
 		if(isnewplayer(listener) || !listener.can_hear()) //to_chat асинхронный (очередь SSchat), его не батчим
 			continue
-		to_chat(listener, announcement)
+		to_chat(listener, announcement, allow_announcement_media = allow_announcement_media)
 		if(listener.client)
 			sound_listeners += listener.client
 	send_announcement_sound(sound, sound_id, sound_listeners)

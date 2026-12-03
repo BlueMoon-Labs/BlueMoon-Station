@@ -137,7 +137,7 @@ Difficulty: Medium
 	if(!target)
 		return //Exit porc
 
-	var/chargeturf = get_turf(target)
+	var/turf/chargeturf = get_turf(target)
 
 	//Targets turf
 	if(!chargeturf)
@@ -153,20 +153,26 @@ Difficulty: Medium
 	//Start charging
 	charging = TRUE
 	DestroySurroundings()
-	walk(src, 0)
 	setDir(dir)
-	var/movespeed = 1
-	walk_to(src, T, movespeed)
-	var/atom/prevLoc = target.loc
-	sleep((get_dist(src, T) * movespeed) + 1)
-	src.loc = prevLoc
-	walk(src, 0)
+	var/charge_time = (get_dist(src, T) * SIF_RUSH_STEP_DELAY) + 1
+	//свой луп поверх лупа контроллера: тот на время рывка стоит по can_ai_controller_move
+	var/datum/move_loop/charge_loop = SSmove_manager.move_to(src, T, 0, SIF_RUSH_STEP_DELAY, charge_time, priority = MOVEMENT_ABOVE_SPACE_PRIORITY)
+	sleep(charge_time)
+	if(QDELETED(src))
+		return
+	if(!QDELETED(charge_loop))
+		qdel(charge_loop)
+	if(stat != DEAD)
+		forceMove(chargeturf)
 	charging = FALSE
 	//Stop charging
 
+/mob/living/simple_animal/hostile/megafauna/sif/can_ai_controller_move()
+	return !charging
+
 /mob/living/simple_animal/hostile/megafauna/sif/Move()
 	//Move
-	..()
+	. = ..()
 
 	//Can they perform these tasks?
 	if(can_special == 1)
@@ -187,17 +193,10 @@ Difficulty: Medium
 		if(src.angered == TRUE || src.enraged == TRUE)
 			DestroySurroundings()
 
-		//Normally Sif will do a special when he has 100 currentPower.
-		if(src.angered == FALSE && src.currentPower >= 100)
-			special()
-
-		//Now requires 50 power when angery
-		if(src.angered == TRUE && src.currentPower >= 50 && src.enraged == FALSE)
-			special()
-
-		//Now requires 30 power when enraged
-		if(src.enraged == TRUE && src.currentPower >= 30)
-			special()
+		var/power_needed = enraged ? SIF_SPECIAL_POWER_ENRAGED : (angered ? SIF_SPECIAL_POWER_ANGERED : SIF_SPECIAL_POWER_CALM)
+		if(src.currentPower >= power_needed && !charging && !spinning)
+			//рывок спит, а Move зовёт мувер контроллера
+			INVOKE_ASYNC(src, PROC_REF(special))
 
 		//visual effect
 		if(src.charging == TRUE)
@@ -261,14 +260,31 @@ Difficulty: Medium
 	src.rapid_melee = 4
 	src.dodge_prob = 50
 
-//Chooses a random special
+//Chooses a special by distance to the target
 /mob/living/simple_animal/hostile/megafauna/sif/proc/special()
 	src.currentPower = 0
-	switch(rand(1,2))
-		if(1)
-			rush()
-		if(2)
-			spinAttack()
+	if(pick_special() == SIF_SPECIAL_RUSH)
+		rush()
+		return
+	//рык и красный отлив перед вращением - окно, чтобы отскочить
+	visible_message("<span class='boldwarning'>[src] припадает к земле и глухо рычит!</span>")
+	var/atom/spin_target = target
+	animate(src, color = "#ff6666", time = SIF_SPIN_TELEGRAPH_TIME * 0.5)
+	sleep(SIF_SPIN_TELEGRAPH_TIME)
+	if(QDELETED(src))
+		return
+	animate(src, color = initial(color), time = 2)
+	//рык был на цель: потерял её за это время - вращения нет
+	if(stat == DEAD || (spin_target && QDELETED(target)))
+		return
+	spinAttack()
+
+///Рывок догоняет дальнюю цель, вблизи вращение бьёт всех вокруг
+/mob/living/simple_animal/hostile/megafauna/sif/proc/pick_special()
+	var/turf/target_turf = get_turf(target)
+	if(target_turf?.z == z && get_dist(src, target_turf) >= SIF_RUSH_MIN_DIST)
+		return SIF_SPECIAL_RUSH
+	return SIF_SPECIAL_SPIN
 
 /mob/living/simple_animal/hostile/megafauna/sif/proc/default_attackspeed()
 	if(stageTwo)

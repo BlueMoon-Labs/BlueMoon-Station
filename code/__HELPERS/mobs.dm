@@ -65,8 +65,6 @@
 	return length(candidates) ? pick(candidates) : "None"
 
 /proc/random_features(intendedspecies, intended_gender)
-	if(!GLOB.tails_list_human.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/tails/human, GLOB.tails_list_human)
 	if(!GLOB.tails_list_lizard.len)
 		init_sprite_accessory_subtypes(/datum/sprite_accessory/tails/lizard, GLOB.tails_list_lizard)
 	if(!GLOB.snouts_list.len)
@@ -179,7 +177,6 @@
 		"mcolor2"			= color2,
 		"mcolor3"			= color3,
 		"tail_lizard"		= pick_public_accessory(GLOB.tails_list_lizard),
-		"tail_human"		= "None",
 		"wings"				= "None",
 		"wings_color"		= "FFF",
 		"deco_wings"		= "None",
@@ -203,7 +200,7 @@
 		"emissive_parts" = list(),
 		"mam_ears" 			= length(snowflake_ears_list) ? pick(snowflake_ears_list) : "None",
 		"mam_snouts"		= length(snowflake_mam_snouts_list) ? pick(snowflake_mam_snouts_list) : "None",
-		"mam_tail"			= length(snowflake_mam_tails_list) ? pick(snowflake_mam_tails_list) : "None",
+		"mam_tail"			= (intendedspecies in list(SPECIES_HUMAN, SPECIES_VAMPIRE_WEAK)) ? "None" : (length(snowflake_mam_tails_list) ? pick(snowflake_mam_tails_list) : "None"),
 		"mam_tail_animated" = "None",
 		"xenodorsal"		= "None",
 		"xenohead"			= "None",
@@ -215,6 +212,9 @@
 		"cock_length"		= COCK_SIZE_DEF,
 		"cock_diameter_ratio"	= COCK_DIAMETER_RATIO_DEF,
 		"cock_dynamic_size"	= FALSE,
+		"cock_sprite_size"	= COCK_SPRITE_SIZE_AUTO,
+		"cock_flaccid_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+		"cock_erect_sprite_size" = COCK_SPRITE_SIZE_AUTO,
 		"cock_flaccid_length"	= COCK_SIZE_DEF,
 		"cock_flaccid_width"	= COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF,
 		"cock_erect_length"	= COCK_SIZE_DEF,

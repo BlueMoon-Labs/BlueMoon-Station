@@ -195,7 +195,7 @@
 
 	if(iscarbon(AM))
 		var/mob/living/carbon/C = AM
-		if(blood_id == C.get_blood_id())//both mobs have the same blood substance
+		if(blood_id == C.get_blood_id() && (!(blood_id in GLOB.blood_reagent_types) || can_integrate_transfused_blood(blood_data?["blood_type"], C.dna?.blood_type)))
 			if(blood_id == /datum/reagent/blood || blood_id == /datum/reagent/blood/jellyblood) //normal blood
 				if(blood_data["viruses"])
 					for(var/thing in blood_data["viruses"])
@@ -294,16 +294,15 @@
 		return
 
 	var/static/list/bloodtypes_safe = list(
-		"A-" = list("A-", "O-", "SY"),
-		"A+" = list("A-", "A+", "O-", "O+", "SY"),
-		"B-" = list("B-", "O-", "SY"),
-		"B+" = list("B-", "B+", "O-", "O+", "SY"),
-		"AB-" = list("A-", "B-", "O-", "AB-", "SY"),
-		"AB+" = list("A-", "A+", "B-", "B+", "O-", "O+", "AB-", "AB+", "SY"),
-		"O-" = list("O-","SY"),
-		"O+" = list("O-", "O+","SY"),
-		"L" = list("L","SY"),
-		"U" = list("A-", "A+", "B-", "B+", "O-", "O+", "AB-", "AB+", "L", "U","SY", "BUG"),
+		"A-" = list("A-", "SY"),
+		"A+" = list("A-", "A+", "SY"),
+		"B-" = list("B-", "SY"),
+		"B+" = list("B-", "B+", "SY"),
+		"AB-" = list("A-", "B-", "AB-", "SY"),
+		"AB+" = list("A-", "A+", "B-", "B+", "AB-", "AB+", "SY"),
+		"O-" = list("O-", "SY"),
+		"O+" = list("O+", "SY"),
+		"U" = list("A-", "A+", "B-", "B+", "AB-", "AB+", "U", "SY", "BUG"),
 		"HF" = list("HF"), // BLUEMOON EDIT - было "HF" = list("HF", "SY"),
 		"X*" = list("X*", "SY"),
 		"SY" = list("SY"),
@@ -314,6 +313,12 @@
 	var/safe = bloodtypes_safe[bloodtype]
 	if(safe)
 		. = safe
+
+/// O-group mismatches cannot replenish blood volume. Other mismatches are handled by metabolism.
+/proc/can_integrate_transfused_blood(donor_type, recipient_type)
+	if(donor_type == "O-" || donor_type == "O+" || recipient_type == "O-" || recipient_type == "O+")
+		return (donor_type in get_safe_blood(recipient_type))
+	return TRUE
 
 //to add a splatter of blood or other mob liquid.
 /mob/living/proc/add_splatter_floor(turf/T, small_drip)

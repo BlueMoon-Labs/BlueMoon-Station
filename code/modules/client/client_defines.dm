@@ -31,6 +31,8 @@
 	var/AI_Interact		= 0
 
 	var/jobbancache = null //Used to cache this client's jobbans to save on DB queries
+	/// An appearance restriction was changed but could not be read back from SQL yet.
+	var/tmp/appearance_paint_ban_cache_stale = FALSE
 	var/last_message	= "" //Contains the last message sent by this client - used to protect against copy-paste spamming.
 	var/last_message_count = 0 //contins a number of how many times a message identical to last_message was sent.
 	///How many messages sent in the last 10 seconds
@@ -285,3 +287,4 @@
 
 	/// Cooldown for IC chat messages while SSlag_switch SLOWMODE_SAY is active
 	COOLDOWN_DECLARE(say_slowmode)
+	var/listed_turf_switch_pending = FALSE
