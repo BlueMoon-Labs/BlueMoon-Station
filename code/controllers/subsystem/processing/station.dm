@@ -9,6 +9,8 @@ PROCESSING_SUBSYSTEM_DEF(station)
 	var/list/station_traits = list()
 	/// Ckeys that purchased an aspect this shift, even if the aspect was later reverted.
 	var/list/metashop_aspect_buyers = list()
+	/// Last round numbers when aspects with metashop_round_cooldown were purchased.
+	var/list/metashop_aspect_last_purchase_rounds = list()
 	///Assoc list of trait type || assoc list of traits with weighted value. Used for picking traits from a specific category.
 	var/list/selectable_traits_by_types = alist(STATION_TRAIT_POSITIVE = list(), STATION_TRAIT_NEUTRAL = list(), STATION_TRAIT_NEGATIVE = list())
 	///Currently active announcer. Starts as a type but gets initialized after traits are selected
@@ -22,6 +24,7 @@ PROCESSING_SUBSYSTEM_DEF(station)
 	#endif
 
 	announcer = new announcer() //Initialize the station's announcer datum
+	load_metashop_aspect_cooldowns()
 
 	return ..()
 
@@ -107,6 +110,66 @@ PROCESSING_SUBSYSTEM_DEF(station)
 		if(active_trait.metashop_major_hazard)
 			return "На станции уже активен опасный аспект"
 	return null
+
+/datum/controller/subsystem/processing/station/proc/metashop_aspect_cooldown_block(datum/station_trait/trait_path)
+	var/cooldown = initial(trait_path.metashop_round_cooldown)
+	if(cooldown <= 0)
+		return null
+	var/current_round = text2num(GLOB.round_id)
+	if(current_round <= 0)
+		return null
+	var/last_round = metashop_aspect_last_purchase_rounds["[trait_path]"] || 0
+	if(last_round <= 0)
+		return null
+	var/rounds_passed = current_round - last_round
+	if(rounds_passed >= cooldown)
+		return null
+	var/rounds_left = cooldown - rounds_passed
+	var/rounds_word = "раундов"
+	var/rounds_mod100 = rounds_left % 100
+	var/rounds_mod10 = rounds_left % 10
+	if(rounds_mod100 < 11 || rounds_mod100 > 14)
+		if(rounds_mod10 == 1)
+			rounds_word = "раунд"
+		else if(rounds_mod10 >= 2 && rounds_mod10 <= 4)
+			rounds_word = "раунда"
+	return "Можно будет вызвать снова через [rounds_left] [rounds_word]"
+
+/datum/controller/subsystem/processing/station/proc/metashop_aspect_trait_purchase_block(datum/station_trait/trait_path)
+	return metashop_aspect_hazard_block(trait_path) || metashop_aspect_cooldown_block(trait_path)
+
+/datum/controller/subsystem/processing/station/proc/record_metashop_aspect_purchase(datum/station_trait/trait_path)
+	var/cooldown = initial(trait_path.metashop_round_cooldown)
+	if(cooldown <= 0)
+		return
+	var/current_round = text2num(GLOB.round_id)
+	if(current_round <= 0)
+		return
+	metashop_aspect_last_purchase_rounds["[trait_path]"] = current_round
+	save_metashop_aspect_cooldowns()
+
+/datum/controller/subsystem/processing/station/proc/load_metashop_aspect_cooldowns()
+	metashop_aspect_last_purchase_rounds = list()
+	if(!fexists(METASHOP_ASPECT_COOLDOWNS_FILE))
+		return
+	var/raw = file2text(METASHOP_ASPECT_COOLDOWNS_FILE)
+	if(!length(raw))
+		return
+	var/list/loaded = rustg_json_is_valid(raw) ? json_decode(raw) : null
+	if(!islist(loaded))
+		return
+	for(var/trait_text in loaded)
+		var/last_round = text2num("[loaded[trait_text]]")
+		if(last_round > 0)
+			metashop_aspect_last_purchase_rounds[trait_text] = last_round
+
+/datum/controller/subsystem/processing/station/proc/save_metashop_aspect_cooldowns()
+	var/list/data = list()
+	for(var/trait_text in metashop_aspect_last_purchase_rounds)
+		var/last_round = metashop_aspect_last_purchase_rounds[trait_text]
+		if(isnum(last_round) && last_round > 0)
+			data[trait_text] = last_round
+	rustg_file_write(json_encode(data), METASHOP_ASPECT_COOLDOWNS_FILE)
 
 /// A lobby purchase must work on the loaded map and coexist with every active trait.
 /datum/controller/subsystem/processing/station/proc/can_purchase_trait(datum/station_trait/trait_path)

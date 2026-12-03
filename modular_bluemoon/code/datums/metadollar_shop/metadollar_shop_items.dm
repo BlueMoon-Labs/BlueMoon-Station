@@ -107,9 +107,9 @@
 	if(!SSstation.can_purchase_trait(selected_trait))
 		to_chat(buyer, span_warning("Этот аспект недоступен для покупки."))
 		return FALSE
-	var/hazard_block = SSstation.metashop_aspect_hazard_block(selected_trait)
-	if(hazard_block)
-		to_chat(buyer, span_warning("[hazard_block]."))
+	var/trait_block = SSstation.metashop_aspect_trait_purchase_block(selected_trait)
+	if(trait_block)
+		to_chat(buyer, span_warning("[trait_block]."))
 		return FALSE
 	cost = initial(selected_trait.metashop_cost)
 	if(SSmetadollars.get_metadollars(C.ckey) < cost)
@@ -119,6 +119,7 @@
 		to_chat(buyer, span_warning("Не удалось сохранить оплату. Покупка аспекта отменена."))
 		return FALSE
 	SSstation.metashop_aspect_buyers += C.ckey
+	SSstation.record_metashop_aspect_purchase(selected_trait)
 	SSstation.setup_trait(selected_trait)
 	var/choice = initial(selected_trait.metashop_name) || initial(selected_trait.name)
 	to_chat(buyer, span_notice("Выбран аспект <b>[choice]</b> за [cost] М$."))

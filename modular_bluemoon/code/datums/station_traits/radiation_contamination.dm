@@ -10,6 +10,7 @@
 	metashop_description = "Радиоактивный груз рассыпается по отсекам и коридорам станции. Экипаж получает защиту, а снабжение может вывезти груз и собранные отходы на продажу."
 	metashop_cost = 500
 	metashop_major_hazard = TRUE
+	metashop_round_cooldown = 50
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 4
 	show_in_report = TRUE
