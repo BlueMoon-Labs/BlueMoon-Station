@@ -169,6 +169,12 @@
 
 #define HERETIC_PLAGUE_FLESH_STUN_CUT 25
 #define HERETIC_PLAGUE_FLESH_STUN_THRESHOLD (2 SECONDS)
+/// Гной восполняет кровь сверх обычного, единиц в секунду: на 1-й ступени и со 2-й.
+#define HERETIC_PLAGUE_FLESH_BLOOD_REGEN 0.5
+#define HERETIC_PLAGUE_FLESH_BLOOD_REGEN_HIGH 0.75
+/// С этой ступени кровь не опускается до малокровия: чуть выше BLOOD_VOLUME_SAFE, где handle_blood уже не душит.
+#define HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL 3
+#define HERETIC_PLAGUE_FLESH_BLOOD_FLOOR (BLOOD_VOLUME_SAFE + 1)
 /// Труп носителя при Гнилой плоти вздувается через DELAY и раз в PULSE заражает соседей, пока не догниёт через LIFETIME.
 #define HERETIC_PLAGUE_CORPSE_DELAY (60 SECONDS)
 #define HERETIC_PLAGUE_CORPSE_PULSE (20 SECONDS)

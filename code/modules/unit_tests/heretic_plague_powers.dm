@@ -166,6 +166,62 @@
 	flesh.on_body_lose(user)
 	TEST_ASSERT(abs(user.physiology.brute_mod - 1) < 0.001, "Потеря тела снимает защиту плоти.")
 
+/// Тик крови в порядке Life: сигнал жизни, затем handle_blood.
+/datum/unit_test/proc/plague_test_blood_ticks(list/bodies, ticks)
+	for(var/tick in 1 to ticks)
+		for(var/mob/living/carbon/human/body as anything in bodies)
+			SEND_SIGNAL(body, COMSIG_LIVING_LIFE, 2, tick)
+			body.handle_blood(2, tick)
+
+/// Гнилая плоть: гной восполняет кровь быстрее обычного, с 3-й ступени малокровие не душит; труп, не еретик и тело без знания - как прежде.
+/datum/unit_test/heretic_plague_flesh_blood/Run()
+	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/plague_flesh))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/plague_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/plague_flesh)
+	var/mob/living/carbon/human/crew = heretic_lead_test_crew(heretic_lead_test_spot(3, 3))
+	ADD_TRAIT(user, TRAIT_BLOODFLEDGE, "plague_test")
+	ADD_TRAIT(user, TRAIT_NOTHIRST, "plague_test")
+	ADD_TRAIT(crew, TRAIT_NOTHIRST, "plague_test")
+	var/list/rates = list(HERETIC_PLAGUE_FLESH_BLOOD_REGEN, HERETIC_PLAGUE_FLESH_BLOOD_REGEN_HIGH)
+	for(var/level in 1 to 2)
+		flesh.passive_level = level
+		flesh.on_passive_upgrade(user)
+		for(var/mob/living/carbon/human/body as anything in list(user, crew))
+			body.set_nutrition(NUTRITION_LEVEL_FED + 50)
+			body.satiety = 0
+			body.blood_volume = BLOOD_VOLUME_OKAY + 50
+		plague_test_blood_ticks(list(user, crew), 5)
+		var/gain = user.blood_volume - crew.blood_volume
+		TEST_ASSERT(gain >= rates[level] * 2 * 5 - 0.01, "Ступень [level]: гной даёт +[rates[level]] крови в секунду сверх обычного, вышло +[gain] за 10 секунд.")
+		TEST_ASSERT(user.blood_volume < BLOOD_VOLUME_SAFE, "Ступень [level]: кровь не подскакивает до безопасной разом.")
+	flesh.passive_level = HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL
+	flesh.on_passive_upgrade(user)
+	user.blood_volume = BLOOD_VOLUME_BAD - 50
+	user.setOxyLoss(0)
+	plague_test_blood_ticks(list(user), 3)
+	TEST_ASSERT(user.blood_volume > BLOOD_VOLUME_SAFE, "Ступень [HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL]: кровь не ниже безопасной, а [user.blood_volume].")
+	TEST_ASSERT_EQUAL(user.getOxyLoss(), 0, "Ступень [HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL]: малокровие не душит.")
+	var/before_bleed = user.blood_volume
+	user.bleed(20)
+	TEST_ASSERT(user.blood_volume < before_bleed, "Раны по-прежнему кровоточат.")
+	user.stat = DEAD
+	user.blood_volume = BLOOD_VOLUME_BAD - 50
+	SEND_SIGNAL(user, COMSIG_LIVING_LIFE, 2, 1)
+	TEST_ASSERT_EQUAL(user.blood_volume, BLOOD_VOLUME_BAD - 50, "Труп гноем не наполняется.")
+	user.stat = CONSCIOUS
+	ADD_TRAIT(user, TRAIT_NOBLOOD, "plague_test")
+	SEND_SIGNAL(user, COMSIG_LIVING_LIFE, 2, 1)
+	TEST_ASSERT_EQUAL(user.blood_volume, BLOOD_VOLUME_BAD - 50, "Телу без крови гной не нужен.")
+	REMOVE_TRAIT(user, TRAIT_NOBLOOD, "plague_test")
+	crew.blood_volume = BLOOD_VOLUME_BAD - 50
+	SEND_SIGNAL(crew, COMSIG_LIVING_LIFE, 2, 1)
+	TEST_ASSERT_EQUAL(crew.blood_volume, BLOOD_VOLUME_BAD - 50, "Не еретику гной не помогает.")
+	flesh.on_body_lose(user)
+	SEND_SIGNAL(user, COMSIG_LIVING_LIFE, 2, 1)
+	TEST_ASSERT_EQUAL(user.blood_volume, BLOOD_VOLUME_BAD - 50, "Без тела знания гноя нет.")
+	user.blood_volume = BLOOD_VOLUME_NORMAL
+	crew.blood_volume = BLOOD_VOLUME_NORMAL
+
 /// Поветрие: телеграф, урон по стадиям мимо порога болезни, пульсы, лечение еретика, стены и гашение.
 /datum/unit_test/heretic_plague_miasma_cloud/Run()
 	var/datum/antagonist/heretic/heretic = plague_test_heretic(list(/datum/eldritch_knowledge/spell/plague_miasma))

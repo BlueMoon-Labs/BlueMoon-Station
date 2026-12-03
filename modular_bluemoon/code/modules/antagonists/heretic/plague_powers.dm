@@ -350,13 +350,14 @@
 	RegisterSignal(user, COMSIG_LIVING_STATUS_PARALYZE, PROC_REF(on_flesh_paralyze))
 	RegisterSignal(user, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_flesh_touched))
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_flesh_body_deleted))
+	RegisterSignal(user, COMSIG_LIVING_LIFE, PROC_REF(on_flesh_life))
 	apply_flesh_armor()
 
 /datum/eldritch_knowledge/plague_flesh/on_body_lose(mob/living/user)
 	if(!flesh_body)
 		return
 	remove_flesh_armor()
-	UnregisterSignal(flesh_body, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_ATOM_ATTACK_HAND, COMSIG_PARENT_QDELETING))
+	UnregisterSignal(flesh_body, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_ATOM_ATTACK_HAND, COMSIG_PARENT_QDELETING, COMSIG_LIVING_LIFE))
 	flesh_body = null
 
 /datum/eldritch_knowledge/plague_flesh/Destroy()
@@ -370,6 +371,24 @@
 /datum/eldritch_knowledge/plague_flesh/on_passive_upgrade(mob/living/user)
 	remove_flesh_armor()
 	apply_flesh_armor()
+	if(passive_level == HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL)
+		to_chat(user, span_notice("Гной в жилах густеет: малокровие больше не свалит вас, хотя раны по-прежнему кровоточат."))
+	else if(passive_level == 2)
+		to_chat(user, span_notice("Гной быстрее заполняет жилы: потерянная кровь возвращается скорее."))
+
+/// Гной вместо крови. Сигнал жизни приходит раньше handle_blood, так что малокровие считается уже по пополненной крови.
+/datum/eldritch_knowledge/plague_flesh/proc/on_flesh_life(mob/living/carbon/source, seconds, times_fired)
+	SIGNAL_HANDLER
+	if(!iscarbon(source) || source.stat == DEAD || HAS_TRAIT(source, TRAIT_NOBLOOD) || HAS_TRAIT(source, TRAIT_NOMARROW))
+		return
+	if(NOBLOOD in source.dna?.species?.species_traits)
+		return
+	var/full = BLOOD_VOLUME_NORMAL * source.blood_ratio
+	if(source.blood_volume < full)
+		var/rate = passive_level >= 2 ? HERETIC_PLAGUE_FLESH_BLOOD_REGEN_HIGH : HERETIC_PLAGUE_FLESH_BLOOD_REGEN
+		source.blood_volume = min(full, source.blood_volume + rate * seconds)
+	if(passive_level >= HERETIC_PLAGUE_FLESH_BLOOD_FLOOR_LEVEL)
+		source.blood_volume = max(source.blood_volume, HERETIC_PLAGUE_FLESH_BLOOD_FLOOR)
 
 /datum/eldritch_knowledge/plague_flesh/proc/apply_flesh_armor()
 	var/mob/living/carbon/human/body = flesh_body
