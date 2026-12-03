@@ -247,6 +247,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "cock_length" = COCK_SIZE_DEF,
 "cock_diameter_ratio" = COCK_DIAMETER_RATIO_DEF,
 "cock_dynamic_size" = FALSE,
+"cock_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_flaccid_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_erect_sprite_size" = COCK_SPRITE_SIZE_AUTO,
 "cock_flaccid_length" = COCK_SIZE_DEF,
 "cock_flaccid_width" = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF,
 "cock_erect_length" = COCK_SIZE_DEF,
@@ -613,6 +616,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_emote_chat_panel = list()
 	var/custom_emote_sync = FALSE
 	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
+	var/character_setup_appearance_split_view = TRUE
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"

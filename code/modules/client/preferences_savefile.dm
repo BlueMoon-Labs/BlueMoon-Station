@@ -655,6 +655,7 @@
 	READ_PLAYER_SAVE(S, document, "tgui_panel_state", tgui_panel_state)
 	READ_PLAYER_SAVE(S, document, "character_setup_theme", character_setup_theme)
 	READ_PLAYER_SAVE(S, document, "character_setup_single_view", character_setup_single_view)
+	READ_PLAYER_SAVE(S, document, "character_setup_appearance_split_view", character_setup_appearance_split_view)
 	READ_PLAYER_SAVE(S, document, "character_setup_autosave", character_setup_autosave)
 	READ_PLAYER_SAVE(S, document, "character_setup_preset_autosave", character_setup_preset_autosave)
 	READ_PLAYER_SAVE(S, document, "character_slot_name_replace", character_slot_name_replace)
@@ -842,6 +843,7 @@
 	tgui_panel_state = sanitize_text(tgui_panel_state, initial(tgui_panel_state))
 	character_setup_theme = valid_setup_theme(character_setup_theme) ? character_setup_theme : initial(character_setup_theme)
 	character_setup_single_view = sanitize_integer(character_setup_single_view, FALSE, TRUE, initial(character_setup_single_view))
+	character_setup_appearance_split_view = sanitize_integer(character_setup_appearance_split_view, FALSE, TRUE, initial(character_setup_appearance_split_view))
 	character_setup_autosave = sanitize_integer(character_setup_autosave, FALSE, TRUE, initial(character_setup_autosave))
 	character_setup_preset_autosave = sanitize_integer(character_setup_preset_autosave, FALSE, TRUE, initial(character_setup_preset_autosave))
 	character_slot_name_replace = sanitize_integer(character_slot_name_replace, FALSE, TRUE, initial(character_slot_name_replace))
@@ -1383,6 +1385,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "tgui_panel_theme", tgui_panel_theme)
 	WRITE_PLAYER_SAVE(S, document, "tgui_panel_state", tgui_panel_state)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_single_view", character_setup_single_view)
+	WRITE_PLAYER_SAVE(S, document, "character_setup_appearance_split_view", character_setup_appearance_split_view)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_autosave", character_setup_autosave)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_preset_autosave", character_setup_preset_autosave)
 	WRITE_PLAYER_SAVE(S, document, "character_slot_name_replace", character_slot_name_replace)
@@ -1670,6 +1673,9 @@ GLOBAL_VAR(player_save_migration_timer)
 "cock_length" = COCK_SIZE_DEF,
 "cock_diameter_ratio" = COCK_DIAMETER_RATIO_DEF,
 "cock_dynamic_size" = FALSE,
+"cock_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_flaccid_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_erect_sprite_size" = COCK_SPRITE_SIZE_AUTO,
 "cock_flaccid_length" = COCK_SIZE_DEF,
 "cock_flaccid_width" = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF,
 "cock_erect_length" = COCK_SIZE_DEF,
@@ -1978,6 +1984,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_cock_length", features["cock_length"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_diameter_ratio", features["cock_diameter_ratio"]) //Why is this in the features but not a fucking option
 	READ_PLAYER_SAVE(S, document, "feature_cock_dynamic_size", features["cock_dynamic_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_sprite_size", features["cock_sprite_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_sprite_size", features["cock_flaccid_sprite_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_erect_sprite_size", features["cock_erect_sprite_size"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_length", features["cock_flaccid_length"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_width", features["cock_flaccid_width"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_erect_length", features["cock_erect_length"])
@@ -2358,6 +2367,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["cock_length"] = sanitize_integer(features["cock_length"], min_D, max_D, COCK_SIZE_DEF)
 	features["cock_diameter_ratio"] = sanitize_num_clamp(features["cock_diameter_ratio"], min_diameter_ratio, max_diameter_ratio, COCK_DIAMETER_RATIO_DEF) // BLUEMOON EDIT - sanitize_integer заменён на sanitize_num_clamp, т.к. первый округляет значения, а по условиям округление не подходит
 	features["cock_dynamic_size"] = sanitize_integer(features["cock_dynamic_size"], 0, 1, FALSE)
+	features["cock_sprite_size"] = sanitize_inlist(features["cock_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	features["cock_flaccid_sprite_size"] = sanitize_inlist(features["cock_flaccid_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	features["cock_erect_sprite_size"] = sanitize_inlist(features["cock_erect_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
 	features["cock_flaccid_length"] = sanitize_integer(features["cock_flaccid_length"], min_D, max_D, features["cock_length"])
 	features["cock_erect_length"] = sanitize_integer(features["cock_erect_length"], min_D, max_D, features["cock_length"])
 	features["cock_flaccid_width"] = sanitize_num_clamp(features["cock_flaccid_width"], 0.1, max_D, features["cock_length"] * features["cock_diameter_ratio"])
@@ -2844,6 +2856,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_length", features["cock_length"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_diameter_ratio", features["cock_diameter_ratio"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_dynamic_size", features["cock_dynamic_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_sprite_size", features["cock_sprite_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_sprite_size", features["cock_flaccid_sprite_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_erect_sprite_size", features["cock_erect_sprite_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_length", features["cock_flaccid_length"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_width", features["cock_flaccid_width"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_erect_length", features["cock_erect_length"])

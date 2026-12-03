@@ -50,26 +50,6 @@ export const subscribeAppearanceSubTab = (listener: () => void) => {
   };
 };
 
-let appearanceSplitView = true;
-const appearanceSplitViewListeners = new Set<() => void>();
-
-export const getAppearanceSplitView = (): boolean => appearanceSplitView;
-
-export const setAppearanceSplitView = (next: boolean) => {
-  if (appearanceSplitView === next) {
-    return;
-  }
-  appearanceSplitView = next;
-  appearanceSplitViewListeners.forEach((listener) => listener());
-};
-
-export const subscribeAppearanceSplitView = (listener: () => void) => {
-  appearanceSplitViewListeners.add(listener);
-  return () => {
-    appearanceSplitViewListeners.delete(listener);
-  };
-};
-
 export const SettingsGrid = (props: {
   compact?: boolean;
   children: React.ReactNode;

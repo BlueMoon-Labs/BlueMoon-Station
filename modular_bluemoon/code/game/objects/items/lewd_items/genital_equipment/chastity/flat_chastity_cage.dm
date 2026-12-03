@@ -3,6 +3,7 @@
 	desc = "Completely flat metal chastity cage for a pathetic little clitty."
 	icon = 'modular_bluemoon/icons/obj/lewd_items/flat_chastity.dmi'
 	icon_state = "flat_cage"
+	mob_overlay_icon = 'modular_bluemoon/icons/obj/lewd_items/flat_chastity.dmi'
 	worn_icon_state = "flat_cage"
 	break_time = 40 SECONDS
 	resizeable = FALSE
