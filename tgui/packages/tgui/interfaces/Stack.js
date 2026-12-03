@@ -1,4 +1,5 @@
 import { sortBy } from 'common/collections';
+import { plural } from 'common/ru/plural';
 import { createSearch } from 'common/string';
 import { useRef, useState } from 'react';
 
@@ -36,9 +37,10 @@ export const Stack = () => {
   const [searchText, setSearchText] = useState('');
   const listRef = useRef(null);
 
-  const isSearching = searchText.trim().length > 0;
+  const normalizedSearch = searchText.trim().toLowerCase();
+  const isSearching = normalizedSearch.length > 0;
   const items = isSearching
-    ? filterRecipes(recipes, createSearch(searchText))
+    ? filterRecipes(recipes, createSearch(normalizedSearch))
     : recipes;
   const height = Math.min(560, Math.max(250, 92 + Object.keys(recipes).length * 40));
 
@@ -49,12 +51,12 @@ export const Stack = () => {
           fill
           scrollable
           scrollableRef={listRef}
-          title={`Available: ${amount}`}
+          title={`Доступно: ${amount}`}
           buttons={(
             <Input
               autoFocus
               width="180px"
-              placeholder="Search recipes..."
+              placeholder="Поиск рецептов…"
               value={searchText}
               onInput={(_, value) => {
                 setSearchText(value);
@@ -65,11 +67,11 @@ export const Stack = () => {
           )}>
           {Object.keys(items).length === 0 ? (
             <NoticeBox>
-              No recipes found.
+              Рецепты не найдены.
             </NoticeBox>
           ) : (
             <RecipeList
-              key={isSearching ? 'search' : 'browse'}
+              key={isSearching ? `search:${normalizedSearch}` : 'browse'}
               recipes={items}
               isSearching={isSearching} />
           )}
@@ -101,7 +103,7 @@ const RecipeList = ({ recipes, isSearching }) => {
   });
 };
 
-const formatCost = (amount) => `${amount} material ${amount === 1 ? 'unit' : 'units'}`;
+const formatCost = (amount) => `${amount} ${plural(amount, 'материал', 'материала', 'материалов')}`;
 
 const Multipliers = ({ recipe, maxMultiplier, make }) => {
   const multipliers = [5, 10, 25].filter(multiplier => multiplier <= maxMultiplier);
@@ -115,7 +117,7 @@ const Multipliers = ({ recipe, maxMultiplier, make }) => {
       <Button
         key={multiplier}
         content={`×${count}`}
-        tooltip={`Make ${count} for ${formatCost(multiplier * recipe.req_amount)}`}
+        tooltip={`Создать ${count} за ${formatCost(multiplier * recipe.req_amount)}`}
         onClick={() => make(multiplier)} />
     );
   });
