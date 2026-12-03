@@ -492,10 +492,6 @@
 	name = "terrorist balaclava"
 	poly_colors = list("#a5a397")
 
-/// CT deathmatch rigs are black; the shared military belt base is untouched.
-/obj/item/storage/belt/military/deathmatch_ct
-	color = "#121212"
-
 /// Ammo rigs keep every side's spare ammunition out of its pockets.
 /obj/item/storage/belt/military/deathmatch_makarov
 /obj/item/storage/belt/military/deathmatch_makarov/PopulateContents()
@@ -503,19 +499,16 @@
 		new /obj/item/ammo_box/magazine/m10mm(src)
 
 /obj/item/storage/belt/military/deathmatch_enforcer
-	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_enforcer/PopulateContents()
 	for(var/magazine in 1 to 3)
 		new /obj/item/ammo_box/magazine/e45/e45_extended/ap(src)
 
 /obj/item/storage/belt/military/deathmatch_deagle
-	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_deagle/PopulateContents()
 	for(var/magazine in 1 to 2)
 		new /obj/item/ammo_box/magazine/m50(src)
 
 /obj/item/storage/belt/military/deathmatch_sniper
-	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_sniper/PopulateContents()
 	for(var/magazine in 1 to 2)
 		new /obj/item/ammo_box/magazine/sniper_rounds(src)
@@ -525,13 +518,11 @@
 	new /obj/item/ammo_box/magazine/sniper_rounds/m4oa1(src)
 
 /obj/item/storage/belt/military/deathmatch_buckshot
-	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_buckshot/PopulateContents()
 	for(var/shell in 1 to 12)
 		new /obj/item/ammo_casing/shotgun/buckshot(src)
 
 /obj/item/storage/belt/military/deathmatch_m16
-	color = "#121212"
 /obj/item/storage/belt/military/deathmatch_m16/PopulateContents()
 	for(var/magazine in 1 to 3)
 		new /obj/item/ammo_box/magazine/m16(src)
@@ -731,7 +722,7 @@
 /datum/outfit/vr/deathmatch_loadout/tdm_deagle_counter
 	name = "TDM Desert Eagles (Counter-Terrorist)"
 	display_name = "Counter-Terrorist Desert Eagles"
-	desc = "A camo Desert Eagle, a black belt with two spare magazines and a combat knife."
+	desc = "A camo Desert Eagle, a chest rig with two spare magazines and a combat knife."
 	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
 	belt = /obj/item/storage/belt/military/deathmatch_deagle
 	gloves = /obj/item/clothing/gloves/combat
@@ -795,7 +786,7 @@
 	desc = "One knife: thirty damage, an instant kill from behind and half again the normal speed while it is in your hand. Nothing else."
 	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
-	belt = /obj/item/storage/belt/military/deathmatch_ct
+	belt = /obj/item/storage/belt/military
 	gloves = /obj/item/clothing/gloves/combat
 	mask = /obj/item/clothing/mask/gas/hecu
 	shoes = /obj/item/clothing/shoes/combat/swat
