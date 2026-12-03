@@ -5731,6 +5731,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating{
 	icon_state = "panelscorched"
 	},
@@ -7606,9 +7607,6 @@
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 4
 	},
-/obj/item/microfusion_gun_attachment/barrel/repeater,
-/obj/item/microfusion_gun_attachment/barrel/scatter,
-/obj/item/microfusion_gun_attachment/barrel/lance,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "aWh" = (
@@ -21310,6 +21308,9 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
+	},
 /turf/open/floor/plasteel,
 /area/maintenance/department/electrical)
 "cTz" = (
@@ -22802,6 +22803,9 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 1
+	},
 /turf/open/floor/plasteel,
 /area/maintenance/department/electrical)
 "daw" = (
@@ -24134,6 +24138,9 @@
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
 	},
 /turf/open/floor/plasteel,
 /area/medical/abandoned)
@@ -34562,6 +34569,7 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plasteel,
 /area/maintenance/port/aft)
 "ebc" = (
@@ -39251,6 +39259,9 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
+	},
 /turf/open/floor/plasteel,
 /area/maintenance/starboard/aft)
 "eOC" = (
@@ -42840,6 +42851,9 @@
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
 	},
 /turf/open/floor/plasteel,
 /area/maintenance/port/fore)
@@ -64621,14 +64635,14 @@
 /obj/structure/rack,
 /obj/structure/window/reinforced,
 /obj/effect/turf_decal/bot/yellow,
-/obj/item/gun/microfusion/mcr01{
-	pixel_y = 6;
-	pixel_x = -6
+/obj/item/gun/energy/laser{
+	pixel_x = -3;
+	pixel_y = 3
 	},
-/obj/item/gun/microfusion/mcr01,
-/obj/item/gun/microfusion/mcr01{
-	pixel_x = 6;
-	pixel_y = -6
+/obj/item/gun/energy/laser,
+/obj/item/gun/energy/laser{
+	pixel_x = 3;
+	pixel_y = -3
 	},
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
@@ -72703,6 +72717,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plasteel,
 /area/maintenance/department/electrical)
 "lUn" = (
@@ -78197,6 +78212,9 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 4
+	},
 /turf/open/floor/plasteel,
 /area/service/abandoned_gambling_den/secondary)
 "ncF" = (
@@ -78962,6 +78980,7 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plasteel,
 /area/security/detectives_office/private_investigators_office)
 "nkB" = (
@@ -82078,6 +82097,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plasteel,
 /area/maintenance/department/electrical)
 "nRl" = (
@@ -82099,6 +82119,9 @@
 /turf/open/floor/plasteel/white,
 /area/command/heads_quarters/cmo)
 "nRy" = (
+/obj/structure/closet{
+	name = "Evidence Closet"
+	},
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 9
 	},
@@ -82116,15 +82139,6 @@
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 9
 	},
-/obj/structure/closet/secure_closet/contraband/armory,
-/obj/effect/spawner/lootdrop/maintenance{
-	lootcount = 8;
-	name = "8maintenance loot spawner"
-	},
-/obj/effect/spawner/lootdrop/armory_contraband,
-/obj/effect/spawner/lootdrop/armory_contraband,
-/obj/effect/spawner/lootdrop/armory_contraband,
-/obj/effect/spawner/lootdrop/armory_contraband,
 /turf/open/floor/plasteel/dark,
 /area/security/detectives_office/evidence_room)
 "nRK" = (
@@ -87901,6 +87915,9 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
+	},
 /turf/open/floor/plasteel,
 /area/service/abandoned_gambling_den/secondary)
 "pga" = (
@@ -90761,6 +90778,9 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
+	},
 /turf/open/floor/plasteel,
 /area/maintenance/port)
 "pKC" = (
@@ -93246,6 +93266,7 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plasteel,
 /area/maintenance/port/aft)
 "qlq" = (
@@ -95036,25 +95057,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/research)
-"qBa" = (
-/obj/machinery/door/airlock/maintenance_hatch/abandoned{
-	name = "Maintenance Hatch";
-	req_access_txt = "12"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/yellow/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/yellow/line{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/unres{
-	dir = 8
-	},
-/turf/open/floor/plasteel,
-/area/maintenance/port)
 "qBr" = (
 /obj/structure/cable/white{
 	icon_state = "4-8"
@@ -107220,32 +107222,19 @@
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
 "thf" = (
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/obj/effect/turf_decal/bot/yellow,
-/obj/structure/closet/secure_closet{
-	name = "nonlethal ammunition";
-	req_access = "list(1)"
+/obj/structure/closet/secure_closet/contraband/armory,
+/obj/effect/spawner/lootdrop/armory_contraband,
+/obj/effect/spawner/lootdrop/armory_contraband,
+/obj/effect/spawner/lootdrop/armory_contraband,
+/obj/effect/spawner/lootdrop/armory_contraband,
+/obj/effect/spawner/lootdrop/maintenance{
+	lootcount = 8;
+	name = "8maintenance loot spawner"
 	},
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 6
 	},
+/obj/effect/turf_decal/bot/yellow,
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 6
 	},
@@ -109924,27 +109913,6 @@
 	dir = 5
 	},
 /area/security/brig)
-"tJT" = (
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/storage/box/rubbershot,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/ammo_box/magazine/wt550m9/wtrubber,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/obj/item/microfusion_gun_attachment/barrel/disabler,
-/turf/open/space/basic,
-/area/space)
 "tJU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/airlock/highsecurity{
@@ -109959,6 +109927,9 @@
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 8
 	},
 /turf/open/floor/plasteel,
 /area/maintenance/port)
@@ -114191,6 +114162,9 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/unres{
 	dir = 4
 	},
 /turf/open/floor/plasteel,
@@ -120230,6 +120204,9 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
+/obj/effect/mapping_helpers/airlock/unres{
+	dir = 1
+	},
 /turf/open/floor/plasteel,
 /area/maintenance/department/electrical)
 "vNj" = (
@@ -150869,15 +150846,15 @@ qjg
 cJJ
 caE
 caE
-qBa
+pKs
 caE
 caE
 caE
-qBa
+pKs
 caE
 caE
 caE
-qBa
+pKs
 caE
 caE
 ckY
@@ -159074,7 +159051,7 @@ qjg
 qjg
 qjg
 caE
-qBa
+pKs
 cnI
 cnI
 cnI
@@ -190408,7 +190385,7 @@ aaa
 aaa
 aaa
 aaa
-tJT
+aaa
 aaa
 aVa
 aaa
