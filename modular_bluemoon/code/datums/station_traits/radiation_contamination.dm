@@ -1,10 +1,20 @@
+#define REACTOR_LEAK_EXTRA_SOURCES 240
+#define REACTOR_LEAK_HALLWAY_LIMIT 48
+#define REACTOR_LEAK_LANDMARK_RADIUS 7
+#define REACTOR_LEAK_FRAGMENT_RADIATION 900
+
 /// Area contamination + mandatory CBRN / MOPP response gear.
 /datum/station_trait/radiation_contamination
 	name = "Reactor cargo contamination"
+	metashop_name = "Утечка из реакторного груза"
+	metashop_description = "Радиоактивный груз рассыпается по отсекам и коридорам станции. Экипаж получает защиту, а снабжение может вывезти груз и собранные отходы на продажу."
+	metashop_cost = 500
+	metashop_major_hazard = TRUE
+	metashop_round_cooldown = 50
 	trait_type = STATION_TRAIT_NEGATIVE
 	weight = 4
 	show_in_report = TRUE
-	report_message = "При транспортировке отработанного топлива и реакторных компонентов произошла утечка. Станция получила повышенный фон; экипажу выдано СИЗ и средства локализации."
+	report_message = "При транспортировке реакторного груза произошла утечка. Источники радиации обнаружены в отсеках и коридорах. Экипажу выданы средства защиты; снабжение принимает груз и собранные отходы на экспорт."
 	trait_to_give = STATION_TRAIT_RADIATION_CONTAMINATION
 	/// Слабые ссылки позволяют убрать оставшиеся предметы при отмене черты.
 	var/list/contamination_atoms = list()
@@ -25,95 +35,115 @@
 	. = ..()
 	INVOKE_ASYNC(src, PROC_REF(scatter_contamination))
 
-/// По одному радиоактивному объекту на каждый generic event spawn; тип чередуется.
-/datum/station_trait/radiation_contamination/proc/scatter_contamination()
-	var/list/event_spawns = GLOB.generic_event_spawns.Copy()
-	shuffle_inplace(event_spawns)
-
+/datum/station_trait/radiation_contamination/proc/scatter_contamination(list/event_spawns = GLOB.generic_event_spawns, list/station_area_types = GLOB.the_station_areas)
+	var/list/used_turfs = list()
 	var/placed = 0
-
-	for(var/obj/effect/landmark/event_spawn/mark as anything in event_spawns)
+	var/hallway_sources = 0
+	for(var/obj/effect/landmark/event_spawn/mark as anything in shuffle(event_spawns))
+		CHECK_TICK
+		if(QDELETED(src))
+			return
 		if(QDELETED(mark))
 			continue
-		var/turf/spawn_turf = get_rad_spawn_turf(mark)
+		var/turf/spawn_turf = get_rad_spawn_turf(get_turf(mark), used_turfs)
 		if(!spawn_turf)
 			continue
-		spawn_contamination_payload(spawn_turf, placed)
-		placed++
-
-	var/fallback_spawns_wanted = 128
-	var/fallback_spawned = 0
-	var/pick_budget = 800
-	while(fallback_spawned < fallback_spawns_wanted && pick_budget > 0)
-		pick_budget--
-		var/turf/picked_drop = pick_radioactive_drop_turf()
-		if(!picked_drop)
+		var/in_hallway = istype(get_area(spawn_turf), /area/hallway)
+		if(in_hallway && hallway_sources >= REACTOR_LEAK_HALLWAY_LIMIT)
 			continue
-		spawn_contamination_payload(picked_drop, fallback_spawned)
-		fallback_spawned++
+		if(!spawn_contamination_payload(spawn_turf, placed))
+			continue
+		used_turfs[spawn_turf] = TRUE
+		placed++
+		if(in_hallway)
+			hallway_sources++
 
-/datum/station_trait/radiation_contamination/proc/get_rad_spawn_turf(obj/effect/landmark/event_spawn/mark, allow_offstation = FALSE)
-	var/turf/origin = get_turf(mark)
+	var/list/turfs_by_area = list()
+	var/list/hallways = list()
+	var/list/rooms = list()
+	for(var/area_type in station_area_types)
+		var/area/station_area = GLOB.areas_by_type[area_type]
+		if(!station_area || !(station_area.area_flags & VALID_TERRITORY))
+			continue
+		var/list/floors = list()
+		for(var/turf/open/floor/floor in station_area)
+			if(is_station_level(floor.z) && !used_turfs[floor])
+				floors += floor
+			CHECK_TICK
+			if(QDELETED(src))
+				return
+		if(!length(floors))
+			continue
+		turfs_by_area[station_area] = floors
+		if(istype(station_area, /area/hallway))
+			hallways += station_area
+		else
+			rooms += station_area
+
+	var/station_target = placed + REACTOR_LEAK_EXTRA_SOURCES
+	var/hallway_target = placed + REACTOR_LEAK_HALLWAY_LIMIT - hallway_sources
+	placed = scatter_area_payloads(shuffle(hallways), turfs_by_area, placed, hallway_target)
+	scatter_area_payloads(shuffle(rooms), turfs_by_area, placed, station_target)
+
+/// За один проход каждый отсек получает не больше одного источника.
+/datum/station_trait/radiation_contamination/proc/scatter_area_payloads(list/areas, list/turfs_by_area, placed, target)
+	while(placed < target && length(areas))
+		var/list/remaining_areas = list()
+		for(var/area/station_area as anything in areas)
+			var/list/floors = turfs_by_area[station_area]
+			while(length(floors))
+				CHECK_TICK
+				if(QDELETED(src))
+					return placed
+				var/turf/spawn_turf = pick_n_take(floors)
+				if(!is_valid_rad_spawn_turf(spawn_turf) || !spawn_contamination_payload(spawn_turf, placed))
+					continue
+				placed++
+				break
+			if(placed == target)
+				return placed
+			if(length(floors))
+				remaining_areas += station_area
+		areas = remaining_areas
+	return placed
+
+/datum/station_trait/radiation_contamination/proc/get_rad_spawn_turf(turf/origin, list/used_turfs)
+	if(!origin || !is_station_level(origin.z))
+		return
+	var/area/origin_area = get_area(origin)
+	if(!(origin_area.area_flags & VALID_TERRITORY))
+		return
+	if(!used_turfs[origin] && is_valid_rad_spawn_turf(origin))
+		return origin
 	var/list/options = list()
-	if(is_valid_rad_spawn_turf(origin, allow_offstation))
-		options += origin
-	for(var/direction in GLOB.cardinals)
-		var/turf/near = get_step(origin, direction)
-		if(is_valid_rad_spawn_turf(near, allow_offstation))
-			options += near
-	for(var/turf/check in orange(7, origin))
-		if(!(check in options) && is_valid_rad_spawn_turf(check, allow_offstation))
-			options += check
-	if(!length(options) && istype(origin, /turf/open) && !isspaceturf(origin) && !origin.density)
-		// Last-resort for dense/busy arena landmarks: still place the payload at the marker turf.
-		options += origin
-	return length(options) ? pick(options) : null
+	for(var/turf/open/floor/nearby in orange(REACTOR_LEAK_LANDMARK_RADIUS, origin))
+		if(nearby.loc == origin_area && !used_turfs[nearby] && is_valid_rad_spawn_turf(nearby))
+			options += nearby
+	if(length(options))
+		return pick(options)
 
-/datum/station_trait/radiation_contamination/proc/is_valid_rad_spawn_turf(turf/T, allow_offstation = FALSE)
-	if(!T || !istype(T, /turf/open))
-		return FALSE
-	if(!allow_offstation && !is_station_level(T.z))
-		return FALSE
-	if(isspaceturf(T))
-		return FALSE
-	if(T.density)
-		return FALSE
-	if(is_blocked_turf(T, TRUE))
-		return FALSE
-	return TRUE
-
-/datum/station_trait/radiation_contamination/proc/pick_radioactive_drop_turf()
-	for(var/i in 1 to 48)
-		var/turf/candidate = get_safe_random_station_turf()
-		if(is_valid_rad_spawn_turf(candidate))
-			return candidate
-	if(LAZYLEN(GLOB.the_station_areas))
-		for(var/j in 1 to 120)
-			var/turf/wide_pick = get_random_station_turf()
-			if(is_valid_rad_spawn_turf(wide_pick))
-				return wide_pick
-	return null
+/datum/station_trait/radiation_contamination/proc/is_valid_rad_spawn_turf(turf/floor)
+	return istype(floor, /turf/open/floor) && is_station_level(floor.z) && !isopenspaceturf(floor) && !is_blocked_turf(floor, TRUE)
 
 /datum/station_trait/radiation_contamination/proc/spawn_contamination_payload(turf/spawn_turf, spawn_index)
-	switch(spawn_index % 5)
-		if(0)
-			var/obj/structure/reagent_dispensers/urbanismbarrel/radium/brl = new(spawn_turf)
-			contamination_atoms += WEAKREF(brl)
-		if(1)
-			var/obj/effect/landmark/nuclear_waste_spawner/spawner = new(spawn_turf)
-			spawner.fire()
-		if(2)
-			var/obj/item/nuke_core/core = new(spawn_turf)
-			// Theft core only pulses on SSobj ticks; forcing one immediate pulse avoids "silent until touched" behavior.
-			core.cooldown = world.time - 61
-			core.process()
-			contamination_atoms += WEAKREF(core)
-		if(3)
-			var/obj/item/stock_parts/cell/bluespacereactor/cell = new(spawn_turf)
-			contamination_atoms += WEAKREF(cell)
-		if(4)
-			var/obj/item/fuel_rod/plutonium/rod = new(spawn_turf)
-			contamination_atoms += WEAKREF(rod)
+	var/static/list/payload_types = list(
+		/obj/structure/reagent_dispensers/urbanismbarrel/radium/reactor_leak,
+		/obj/effect/decal/nuclear_waste/reactor_leak,
+		/obj/item/nuke_core/reactor_leak,
+		/obj/item/stock_parts/cell/bluespacereactor/reactor_leak,
+		/obj/item/fuel_rod/plutonium/reactor_leak,
+		/obj/item/fuel_rod/reactor_leak,
+		/obj/item/reactor_leak_fragment,
+	)
+	var/source_type = payload_types[spawn_index % length(payload_types) + 1]
+	var/obj/source = new source_type(spawn_turf)
+	if(QDELETED(source))
+		return
+	contamination_atoms += WEAKREF(source)
+	if(istype(source, /obj/item/nuke_core/reactor_leak))
+		var/obj/item/nuke_core_container/nt/container = new(spawn_turf)
+		contamination_atoms += WEAKREF(container)
+	return source
 
 /datum/station_trait/radiation_contamination/proc/on_job_roundstart_spawn(datum/source, datum/job/job, mob/living/spawned, client/player_client)
 	SIGNAL_HANDLER
@@ -153,7 +183,7 @@
 	if(!H.put_in_hands(broom))
 		broom.forceMove(get_turf(H))
 
-	to_chat(H, span_warning("Из-за радиационной аномалии вам выдано защитное снаряжение и метла ликвидатора."))
+	to_chat(H, span_warning("Из-за утечки реакторного груза вам выданы защитное снаряжение и грабли ликвидатора. Собранные ими образцы отходов можно сдать в отдел снабжения."))
 
 /datum/station_trait/radiation_contamination/proc/strip_rad_response_slots(mob/living/carbon/human/H)
 	if(!istype(H))
@@ -243,3 +273,55 @@
 	if(is_species(H, /datum/species/plasmaman))
 		return /obj/item/tank/internals/plasmamandouble
 	return /obj/item/tank/internals/doubleoxygen
+
+/obj/structure/reagent_dispensers/urbanismbarrel/radium/reactor_leak
+	anchored = FALSE
+
+/obj/item/nuke_core/reactor_leak
+	rad_strength = 2400
+
+/obj/item/stock_parts/cell/bluespacereactor/reactor_leak
+
+/obj/item/fuel_rod/plutonium/reactor_leak
+	name = "salvaged plutonium fuel rod"
+	desc = "Плутониевый стержень с маркировкой реакторного груза. Отдел снабжения принимает его по тарифу утилизации."
+	rad_strength = 3000
+
+/obj/item/fuel_rod/reactor_leak
+	name = "damaged uranium fuel rod"
+	desc = "Повреждённый урановый стержень из реакторного груза. Его можно отправить на утилизацию через отдел снабжения."
+
+/obj/item/reactor_leak_fragment
+	name = "irradiated shielding fragment"
+	desc = "Обломок защитного экрана реактора. Фонит без защитной упаковки; отдел снабжения принимает его на утилизацию."
+	icon = 'modular_bluemoon/icons/obj/reactor_shielding_fragment.dmi'
+	icon_state = "shielding_fragment"
+	item_state = "shielding_fragment"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/reactor_shielding_fragment_righthand.dmi'
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/reactor_leak_fragment/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/radioactive, REACTOR_LEAK_FRAGMENT_RADIATION, src, 0, FALSE)
+
+/obj/effect/decal/nuclear_waste/reactor_leak
+	desc = "Разлив отработанного реакторного топлива. Соберите его лопатой или граблями ликвидатора и отправьте образец через отдел снабжения."
+
+/obj/effect/decal/nuclear_waste/reactor_leak/clear_waste()
+	if(QDELETED(src))
+		return
+	new /obj/item/reactor_leak_sample(get_turf(src))
+	return ..()
+
+/obj/item/reactor_leak_sample
+	name = "sealed reactor waste sample"
+	desc = "Герметичная ёмкость с отходами реакторного груза. Снабжение принимает её на утилизацию."
+	icon = 'icons/obj/chemical.dmi'
+	icon_state = "bottle"
+	w_class = WEIGHT_CLASS_SMALL
+
+#undef REACTOR_LEAK_EXTRA_SOURCES
+#undef REACTOR_LEAK_HALLWAY_LIMIT
+#undef REACTOR_LEAK_LANDMARK_RADIUS
+#undef REACTOR_LEAK_FRAGMENT_RADIATION

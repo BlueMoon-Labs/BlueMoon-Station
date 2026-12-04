@@ -628,6 +628,8 @@
 
 	. = TRUE
 
+	READ_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+
 	//general preferences
 	READ_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	READ_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
@@ -671,6 +673,7 @@
 	READ_PLAYER_SAVE(S, document, "tgui_panel_state", tgui_panel_state)
 	READ_PLAYER_SAVE(S, document, "character_setup_theme", character_setup_theme)
 	READ_PLAYER_SAVE(S, document, "character_setup_single_view", character_setup_single_view)
+	READ_PLAYER_SAVE(S, document, "character_setup_appearance_split_view", character_setup_appearance_split_view)
 	READ_PLAYER_SAVE(S, document, "character_setup_autosave", character_setup_autosave)
 	READ_PLAYER_SAVE(S, document, "character_setup_preset_autosave", character_setup_preset_autosave)
 	READ_PLAYER_SAVE(S, document, "character_slot_name_replace", character_slot_name_replace)
@@ -688,6 +691,8 @@
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
 	READ_PLAYER_SAVE(S, document, "be_special", be_special)
+	var/ghost_antag_preferences_initialized
+	READ_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", ghost_antag_preferences_initialized)
 	READ_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 
 	//SKYRAT CHANGES BEGIN
@@ -856,6 +861,7 @@
 	tgui_panel_state = sanitize_text(tgui_panel_state, initial(tgui_panel_state))
 	character_setup_theme = valid_setup_theme(character_setup_theme) ? character_setup_theme : initial(character_setup_theme)
 	character_setup_single_view = sanitize_integer(character_setup_single_view, FALSE, TRUE, initial(character_setup_single_view))
+	character_setup_appearance_split_view = sanitize_integer(character_setup_appearance_split_view, FALSE, TRUE, initial(character_setup_appearance_split_view))
 	character_setup_autosave = sanitize_integer(character_setup_autosave, FALSE, TRUE, initial(character_setup_autosave))
 	character_setup_preset_autosave = sanitize_integer(character_setup_preset_autosave, FALSE, TRUE, initial(character_setup_preset_autosave))
 	character_slot_name_replace = sanitize_integer(character_slot_name_replace, FALSE, TRUE, initial(character_slot_name_replace))
@@ -956,6 +962,16 @@
 	ghost_others = sanitize_inlist(ghost_others, GLOB.ghost_others_options, GHOST_OTHERS_DEFAULT_OPTION)
 	menuoptions = SANITIZE_LIST(menuoptions)
 	be_special = SANITIZE_LIST(be_special)
+	if(!ghost_antag_preferences_initialized)
+		// Keep old accounts eligible for the same ghost polls on their first load.
+		if(ROLE_ALIEN in be_special)
+			var/alien_priority = be_special[ROLE_ALIEN]
+			be_special[ROLE_NIGHTMARE] = isnull(alien_priority) ? ANTAG_PRIORITY_LOW : alien_priority
+		if(ROLE_TRAITOR in be_special)
+			var/traitor_priority = be_special[ROLE_TRAITOR]
+			be_special[ROLE_FUGITIVE] = isnull(traitor_priority) ? ANTAG_PRIORITY_LOW : traitor_priority
+		be_special[ROLE_SWARMER] = ANTAG_PRIORITY_HIGH
+		be_special[ROLE_GLITCH] = ANTAG_PRIORITY_HIGH
 	screenshake = sanitize_integer(screenshake, 0, 800, initial(screenshake))
 	damagescreenshake = sanitize_integer(damagescreenshake, 0, 2, initial(damagescreenshake))
 	autostand = sanitize_integer(autostand, 0, 1, initial(autostand))
@@ -1381,6 +1397,10 @@ GLOBAL_VAR(player_save_migration_timer)
 
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
+	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+	if(isnull(show_in_who))
+		show_in_who = TRUE
+
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	WRITE_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
@@ -1423,6 +1443,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "tgui_panel_theme", tgui_panel_theme)
 	WRITE_PLAYER_SAVE(S, document, "tgui_panel_state", tgui_panel_state)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_single_view", character_setup_single_view)
+	WRITE_PLAYER_SAVE(S, document, "character_setup_appearance_split_view", character_setup_appearance_split_view)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_autosave", character_setup_autosave)
 	WRITE_PLAYER_SAVE(S, document, "character_setup_preset_autosave", character_setup_preset_autosave)
 	WRITE_PLAYER_SAVE(S, document, "character_slot_name_replace", character_slot_name_replace)
@@ -1437,6 +1458,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Одиночный путь кладёт в буфер уже санитизированный список - пишем тем же видом.
 	WRITE_PLAYER_SAVE(S, document, "action_buttons_screen_locs", sanitize_action_button_positions(action_buttons_screen_locs))
 	WRITE_PLAYER_SAVE(S, document, "be_special", be_special)
+	WRITE_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", TRUE)
 	WRITE_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "default_slot", default_slot)
 	WRITE_PLAYER_SAVE(S, document, "toggles", toggles)
@@ -1709,6 +1731,9 @@ GLOBAL_VAR(player_save_migration_timer)
 "cock_length" = COCK_SIZE_DEF,
 "cock_diameter_ratio" = COCK_DIAMETER_RATIO_DEF,
 "cock_dynamic_size" = FALSE,
+"cock_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_flaccid_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_erect_sprite_size" = COCK_SPRITE_SIZE_AUTO,
 "cock_flaccid_length" = COCK_SIZE_DEF,
 "cock_flaccid_width" = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF,
 "cock_erect_length" = COCK_SIZE_DEF,
@@ -1825,6 +1850,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	READ_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
 	READ_PLAYER_SAVE(S, document, "age", age)
+	blood_type = BLOOD_TYPE_RANDOM
+	READ_PLAYER_SAVE(S, document, "blood_type", blood_type)
+	blood_type = sanitize_inlist(blood_type, GLOB.regular_bloods, BLOOD_TYPE_RANDOM)
 	READ_PLAYER_SAVE(S, document, "hair_color", hair_color)
 	READ_PLAYER_SAVE(S, document, "facial_hair_color", facial_hair_color)
 	READ_PLAYER_SAVE(S, document, "eye_type", eye_type)
@@ -1836,6 +1864,12 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "facial_style_name", facial_hair_style)
 	READ_PLAYER_SAVE(S, document, "grad_style", grad_style)
 	READ_PLAYER_SAVE(S, document, "grad_color", grad_color)
+	hair_paint = null
+	facial_hair_paint = null
+	READ_PLAYER_SAVE(S, document, "hair_paint", hair_paint)
+	READ_PLAYER_SAVE(S, document, "facial_hair_paint", facial_hair_paint)
+	hair_paint = hair_paint_sanitize(hair_paint)
+	facial_hair_paint = hair_paint_sanitize(facial_hair_paint, TRUE)
 	READ_PLAYER_SAVE(S, document, "underwear", underwear)
 	READ_PLAYER_SAVE(S, document, "undie_color", undie_color)
 	READ_PLAYER_SAVE(S, document, "undershirt", undershirt)
@@ -1982,8 +2016,14 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_genitals_use_skintone", features["genitals_use_skintone"])
 	READ_PLAYER_SAVE(S, document, "feature_mcolor2", features["mcolor2"])
 	READ_PLAYER_SAVE(S, document, "feature_mcolor3", features["mcolor3"])
-	// note safe json decode will runtime the first time it migrates but this is fine and it solves itself don't worry about it if you see it error
-	features["mam_body_markings"] = safe_json_decode(PLAYER_SAVE_VALUE(S, document, "feature_mam_body_markings"))
+	var/saved_markings = PLAYER_SAVE_VALUE(S, document, "feature_mam_body_markings")
+	if(!islist(saved_markings))
+		saved_markings = safe_json_decode(saved_markings)
+	features["mam_body_markings"] = appearance_paint_copy_markings(saved_markings, validate = TRUE)
+	READ_PLAYER_SAVE(S, document, "feature_appearance_paint", features["appearance_paint"])
+	features["appearance_paint"] = appearance_paint_accessory_records(features["appearance_paint"])
+	READ_PLAYER_SAVE(S, document, "feature_wings", features["wings"])
+	features["wings"] = sanitize_inlist(features["wings"], GLOB.r_wings_list, "None")
 	features["emissive_parts"] = safe_json_decode(PLAYER_SAVE_VALUE(S, document, "feature_emissive_parts"))
 	READ_PLAYER_SAVE(S, document, "feature_mam_tail", features["mam_tail"])
 	READ_PLAYER_SAVE(S, document, "feature_mam_ears", features["mam_ears"])
@@ -2002,6 +2042,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_cock_length", features["cock_length"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_diameter_ratio", features["cock_diameter_ratio"]) //Why is this in the features but not a fucking option
 	READ_PLAYER_SAVE(S, document, "feature_cock_dynamic_size", features["cock_dynamic_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_sprite_size", features["cock_sprite_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_sprite_size", features["cock_flaccid_sprite_size"])
+	READ_PLAYER_SAVE(S, document, "feature_cock_erect_sprite_size", features["cock_erect_sprite_size"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_length", features["cock_flaccid_length"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_flaccid_width", features["cock_flaccid_width"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_erect_length", features["cock_erect_length"])
@@ -2382,6 +2425,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["cock_length"] = sanitize_integer(features["cock_length"], min_D, max_D, COCK_SIZE_DEF)
 	features["cock_diameter_ratio"] = sanitize_num_clamp(features["cock_diameter_ratio"], min_diameter_ratio, max_diameter_ratio, COCK_DIAMETER_RATIO_DEF) // BLUEMOON EDIT - sanitize_integer заменён на sanitize_num_clamp, т.к. первый округляет значения, а по условиям округление не подходит
 	features["cock_dynamic_size"] = sanitize_integer(features["cock_dynamic_size"], 0, 1, FALSE)
+	features["cock_sprite_size"] = sanitize_inlist(features["cock_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	features["cock_flaccid_sprite_size"] = sanitize_inlist(features["cock_flaccid_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
+	features["cock_erect_sprite_size"] = sanitize_inlist(features["cock_erect_sprite_size"], GLOB.cock_sprite_sizes, COCK_SPRITE_SIZE_AUTO)
 	features["cock_flaccid_length"] = sanitize_integer(features["cock_flaccid_length"], min_D, max_D, features["cock_length"])
 	features["cock_erect_length"] = sanitize_integer(features["cock_erect_length"], min_D, max_D, features["cock_length"])
 	features["cock_flaccid_width"] = sanitize_num_clamp(features["cock_flaccid_width"], 0.1, max_D, features["cock_length"] * features["cock_diameter_ratio"])
@@ -2793,6 +2839,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
 	WRITE_PLAYER_SAVE(S, document, "age", age)
+	WRITE_PLAYER_SAVE(S, document, "blood_type", blood_type)
 	WRITE_PLAYER_SAVE(S, document, "hair_color", hair_color)
 	WRITE_PLAYER_SAVE(S, document, "facial_hair_color", facial_hair_color)
 	WRITE_PLAYER_SAVE(S, document, "eye_type", eye_type)
@@ -2812,6 +2859,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "facial_style_name", facial_hair_style)
 	WRITE_PLAYER_SAVE(S, document, "grad_style", grad_style)
 	WRITE_PLAYER_SAVE(S, document, "grad_color", grad_color)
+	WRITE_PLAYER_SAVE(S, document, "hair_paint", hair_paint)
+	WRITE_PLAYER_SAVE(S, document, "facial_hair_paint", facial_hair_paint)
 	WRITE_PLAYER_SAVE(S, document, "underwear", underwear)
 	WRITE_PLAYER_SAVE(S, document, "undie_color", undie_color)
 	WRITE_PLAYER_SAVE(S, document, "undershirt", undershirt)
@@ -2852,6 +2901,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_insect_wings"				, features["insect_wings"])
 	WRITE_PLAYER_SAVE(S, document, "feature_insect_fluff"				, features["insect_fluff"])
 	WRITE_PLAYER_SAVE(S, document, "feature_insect_markings"				, features["insect_markings"])
+	WRITE_PLAYER_SAVE(S, document, "feature_wings", features["wings"])
+	WRITE_PLAYER_SAVE(S, document, "feature_appearance_paint", features["appearance_paint"])
 	WRITE_PLAYER_SAVE(S, document, "feature_arachnid_legs"				, features["arachnid_legs"])
 	WRITE_PLAYER_SAVE(S, document, "feature_arachnid_spinneret"			, features["arachnid_spinneret"])
 	WRITE_PLAYER_SAVE(S, document, "feature_arachnid_mandibles"			, features["arachnid_mandibles"])
@@ -2863,6 +2914,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_length", features["cock_length"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_diameter_ratio", features["cock_diameter_ratio"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_dynamic_size", features["cock_dynamic_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_sprite_size", features["cock_sprite_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_sprite_size", features["cock_flaccid_sprite_size"])
+	WRITE_PLAYER_SAVE(S, document, "feature_cock_erect_sprite_size", features["cock_erect_sprite_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_length", features["cock_flaccid_length"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_flaccid_width", features["cock_flaccid_width"])
 	WRITE_PLAYER_SAVE(S, document, "feature_cock_erect_length", features["cock_erect_length"])

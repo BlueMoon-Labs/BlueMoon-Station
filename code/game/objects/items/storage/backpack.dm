@@ -710,7 +710,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie
 	name = "Suspicious Looking Duffel Bag"
-	desc = "A large duffel bag for holding extra tactical supplies."
+	desc = "Вместительная сумка-баул для хранения и транспортировки тактического снаряжения. Продуманный объем позволяет легко разместить всю необходимую экипировку, а фирменные литые шевроны Синдиката по бокам подчеркивают надежность и стиль изделия."
 	icon_state = "duffel-syndie"
 	item_state = "duffel-syndieammo"
 	slowdown = 0

@@ -16,6 +16,8 @@
 	var/list/datum/weakref/avatar_connection_refs = list()
 	var/list/datum/weakref/mutation_candidate_refs = list()
 	var/list/datum/weakref/spawned_threat_refs = list()
+	var/list/datum/weakref/domain_boss_refs = list()
+	var/list/obj/structure/hololadder/hololadders = list()
 	var/multiplayer_bonus = 1.1
 	var/nohit_bonus = 0.8
 	var/points = 0
@@ -40,6 +42,16 @@
 
 /obj/machinery/quantum_server/Initialize(mapload)
 	. = ..()
+	avatar_connection_refs = list()
+	mutation_candidate_refs = list()
+	spawned_threat_refs = list()
+	domain_boss_refs = list()
+	exit_turfs = list()
+	goal_turfs = list()
+	hostile_ghost_turfs = list()
+	hostile_ghost_anchors = list()
+	hostile_spawn_cameras = list()
+	hololadders = list()
 	register_context()
 	RegisterSignals(src, list(COMSIG_MACHINERY_BROKEN, COMSIG_MACHINERY_POWER_LOST), PROC_REF(on_broken))
 	RegisterSignal(src, COMSIG_QDELETING, PROC_REF(on_delete))
@@ -52,9 +64,15 @@
 		clear_hostile_ghost_spawner()
 
 	mutation_candidate_refs.Cut()
-	avatar_connection_refs.Cut()
 	spawned_threat_refs.Cut()
+	domain_boss_refs.Cut()
+	avatar_connection_refs.Cut()
 	exit_turfs.Cut()
+	goal_turfs.Cut()
+	hostile_ghost_turfs.Cut()
+	hostile_ghost_anchors.Cut()
+	hostile_spawn_cameras.Cut()
+	hololadders.Cut()
 	generated_domain = null
 	return ..()
 
@@ -517,14 +535,17 @@
 	SSblackbox.record_feedback("nested tally", "bitrunning_domain_loaded", 1, list(selection_type, map_key))
 
 	is_ready = TRUE
+	generated_domain.start_time = world.time
 
 	var/spawn_chance = clamp((threat * glitch_chance), 5, threat_prob_max)
 	if(prob(spawn_chance))
 		setup_glitch()
 
+	if(QDELETED(src) || !is_ready || isnull(generated_domain))
+		return FALSE
+
 	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 30, vary = TRUE)
 	balloon_alert_to_viewers("домен загружен.")
-	generated_domain.start_time = world.time
 	points -= generated_domain.cost
 	use_power = ACTIVE_POWER_USE
 	update_appearance()
@@ -567,6 +588,8 @@
 	var/turf/curiosity_turfs = list()
 
 	for(var/obj/effect/landmark/bitrunning/thing in GLOB.bitrunning_landmarks.Copy())
+		if(QDELETED(thing))
+			continue
 		var/turf/landmark_turf = get_turf(thing)
 		if(isnull(landmark_turf) || !is_turf_in_domain(landmark_turf))
 			continue
@@ -600,7 +623,7 @@
 			exit_turfs += landmark_turf
 			qdel(thing)
 
-			new /obj/structure/hololadder(landmark_turf, src)
+			hololadders += new /obj/structure/hololadder(landmark_turf, src)
 
 	if(!length(exit_turfs))
 		stack_trace("Не удалось найти клетки выхода в сгенерированном домене.")
@@ -683,10 +706,29 @@
 		qdel(creature)
 	mutation_candidate_refs.Cut()
 
+	for(var/datum/weakref/boss_ref as anything in domain_boss_refs)
+		var/mob/living/boss = boss_ref?.resolve()
+		if(isnull(boss) || QDELETED(boss))
+			continue
+		qdel(boss)
+	domain_boss_refs.Cut()
+
+/obj/machinery/quantum_server/proc/purge_domain_landmarks()
+	if(!generated_domain)
+		return
+
+	for(var/obj/effect/landmark/landmark as anything in GLOB.landmarks_list.Copy())
+		if(QDELETED(landmark))
+			continue
+		var/turf/landmark_turf = get_turf(landmark)
+		if(landmark_turf && is_turf_in_domain(landmark_turf))
+			qdel(landmark)
+
 /obj/machinery/quantum_server/proc/scrub_vdom()
 	sever_connections()
 	clear_hostile_ghost_spawner()
 	purge_domain_creatures()
+	purge_domain_landmarks()
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_DOMAIN_SCRUBBED)
 
 	var/datum/lazy_template/virtual_domain/loaded_domain = generated_domain
@@ -707,17 +749,20 @@
 						GLOB.virtual_domain_z_levels -= domain_z_key
 					else
 						GLOB.virtual_domain_z_levels[domain_z_key] = domain_z_count - 1
-			INVOKE_ASYNC(reservation, TYPE_PROC_REF(/datum/turf_reservation, Release))
-		loaded_domain.reservations.Cut()
+
+	for(var/obj/structure/hololadder/ladder as anything in hololadders)
+		qdel(ladder)
+	hololadders.Cut()
 
 	avatar_connection_refs.Cut()
-	exit_turfs = list()
+	exit_turfs.Cut()
 	release_goal_turfs()
 	generated_domain = null
 	mutation_candidate_refs.Cut()
 	spawned_threat_refs.Cut()
+	domain_boss_refs.Cut()
 
-	QDEL_NULL(loaded_domain)
+	qdel(loaded_domain, TRUE)
 
 /obj/machinery/quantum_server/proc/setup_hostile_ghost_spawner()
 	clear_hostile_ghost_spawner()
@@ -782,6 +827,11 @@
 		return FALSE
 
 	var/turf/start_turf = get_hostile_ghost_spawn_turf()
+	// Домены с разделением fog of war не должны уходить на exit/goal/турф сервера,
+	// если в разрешённой зоне обороны не осталось ни якорей, ни клеток.
+	if(isnull(start_turf) && generated_domain.ghost_spawn_zone_restricted && !length(hostile_ghost_anchors) && !length(hostile_ghost_turfs))
+		to_chat(ghost, span_warning("Сейчас нет подходящего места для появления."))
+		return FALSE
 	if(isnull(start_turf) && length(hostile_ghost_anchors))
 		start_turf = pick(hostile_ghost_anchors)
 	else if(isnull(start_turf) && length(hostile_ghost_turfs))
@@ -827,7 +877,7 @@
 
 	if(hostile_ghost_alert_category)
 		for(var/mob/dead/observer/ghost in GLOB.player_list)
-			ghost.clear_alert(hostile_ghost_alert_category)
+			ghost.clear_alert(hostile_ghost_alert_category, TRUE)
 		hostile_ghost_alert_category = null
 
 	if(generated_domain && hostile_ghost_spawner)
@@ -872,6 +922,8 @@
 			var/area/anchor_area = get_area(anchor)
 			if(anchor_area && (anchor_area.area_flags & VIRTUAL_SAFE_AREA))
 				continue
+			if(generated_domain.ghost_spawn_zone_restricted && (!anchor_area || !(anchor_area.area_flags & VIRTUAL_GHOST_SPAWN_ALLOWED)))
+				continue
 			if(istype(anchor, /turf/open/space) || istype(anchor, /turf/open/openspace) || istype(anchor, /turf/open/lava) || istype(anchor, /turf/open/chasm) || istype(anchor, /turf/open/water))
 				continue
 			hostile_ghost_anchors += anchor
@@ -888,6 +940,8 @@
 		for(var/turf/tile as anything in block(bottom_left, top_right))
 			var/area/tile_area = get_area(tile)
 			if(!tile_area || !(tile_area.area_flags & VIRTUAL_AREA) || (tile_area.area_flags & VIRTUAL_SAFE_AREA))
+				continue
+			if(generated_domain.ghost_spawn_zone_restricted && !(tile_area.area_flags & VIRTUAL_GHOST_SPAWN_ALLOWED))
 				continue
 			if(!isopenturf(tile))
 				continue
@@ -920,6 +974,9 @@
 /obj/machinery/quantum_server/proc/is_turf_in_domain(turf/candidate)
 	if(!candidate || QDELETED(candidate) || !generated_domain)
 		return FALSE
+	var/datum/turf_reservation/owner = SSmapping.used_turfs[candidate]
+	if(owner)
+		return owner in generated_domain.reservations
 	for(var/datum/turf_reservation/reservation as anything in generated_domain.reservations)
 		var/list/bottom_left_coords = reservation.bottom_left_coords
 		var/list/top_right_coords = reservation.top_right_coords
@@ -950,6 +1007,8 @@
 		return "это не зона домена"
 	if(tile_area.area_flags & VIRTUAL_SAFE_AREA)
 		return "это безопасная зона"
+	if(generated_domain && generated_domain.ghost_spawn_zone_restricted && !(tile_area.area_flags & VIRTUAL_GHOST_SPAWN_ALLOWED))
+		return "вне зоны обороны"
 
 	if(candidate.is_blocked_turf(TRUE) && !(candidate in hostile_ghost_anchors))
 		return "клетка занята объектом"
@@ -1013,8 +1072,6 @@
 	var/turf/spawn_turf = get_turf(spawned)
 	if(!spawn_turf)
 		return
-	var/mutable_appearance/materializing = new /mutable_appearance(spawned)
-	materializing.alpha = 255
 	var/mutable_appearance/transform_scanline = mutable_appearance('modular_splurt/icons/effects/effects.dmi', "transform_effect", color = "#00E5FF")
 
 	var/obj/effect/overlay/materialization = new(spawn_turf)
@@ -1023,7 +1080,7 @@
 	materialization.layer = MOB_LAYER
 	materialization.plane = spawned.plane
 	materialization.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	materialization.transformation_animation(materializing, time = 3 SECONDS, transform_overlay = transform_scanline, reset_after = TRUE, replace_icon = FALSE)
+	materialization.transformation_animation(spawned, time = 3 SECONDS, transform_overlay = transform_scanline, reset_after = TRUE, replace_icon = FALSE)
 
 	spawned.Immobilize(3 SECONDS, ignore_canstun = TRUE)
 	spawned.alpha = 0
@@ -1127,13 +1184,11 @@
 
 	var/obj/item/storage/backpack/bag = avatar.back
 	if(istype(bag))
-		bag.contents += list(
-			new /obj/item/storage/box/survival(bag),
-			new /obj/item/storage/firstaid/regular(bag),
-			new /obj/item/flashlight(bag),
-		)
+		new /obj/item/storage/box/survival(bag)
+		new /obj/item/storage/firstaid/regular(bag)
+		new /obj/item/flashlight(bag)
 		if(!istype(avatar.belt, /obj/item/bitrunning_host_monitor))
-			bag.contents += new /obj/item/bitrunning_host_monitor(bag)
+			new /obj/item/bitrunning_host_monitor(bag)
 
 	var/obj/item/card/id/outfit_id = avatar.wear_id
 	if(outfit_id)
@@ -1161,6 +1216,8 @@
 	shuffle_inplace(generated_domain.mob_modules)
 
 	for(var/obj/effect/landmark/bitrunning/mob_segment/landmark in GLOB.bitrunning_landmarks.Copy())
+		if(QDELETED(landmark))
+			continue
 		if(!is_turf_in_domain(get_turf(landmark)))
 			continue
 
@@ -1303,7 +1360,8 @@
 
 			if(istype(creature, /mob/living/simple_animal/hostile/megafauna))
 				var/mob/living/simple_animal/hostile/megafauna/boss = creature
-				boss.make_virtual_megafauna()
+				boss.make_virtual_megafauna(src)
+				domain_boss_refs.Add(WEAKREF(creature))
 			else
 				mutation_candidate_refs.Add(WEAKREF(creature))
 
@@ -1406,7 +1464,7 @@
 		\nРоль: [role_name]",
 		ROLE_GLITCH,
 		null,
-		null,
+		ROLE_GLITCH,
 		20 SECONDS,
 		mutation_target,
 		POLL_IGNORE_GLITCH,
@@ -1452,6 +1510,9 @@
 	return new_mob
 
 /obj/machinery/quantum_server/proc/station_spawn(mob/living/antag, obj/machinery/byteforge/chosen_forge)
+	if(QDELETED(antag) || QDELETED(chosen_forge) || QDELETED(src))
+		return
+
 	antag.balloon_alert(antag, "сканирование...")
 	chosen_forge.setup_particles(angry = TRUE)
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_STATION_SPAWN)
@@ -1486,6 +1547,13 @@
 		return
 
 	chosen_forge.flash()
+
+	if(QDELETED(effect) || !effect.activate())
+		if(!QDELETED(chosen_forge))
+			chosen_forge.setup_particles()
+		if(!QDELETED(effect))
+			qdel(effect)
+		return
 
 	if(ishuman(antag))
 		reset_equipment(antag)
@@ -1566,6 +1634,7 @@
 	if(isnull(wayout))
 		return
 
+	hololadders += wayout
 	retries_spent += 1
 
 	return wayout

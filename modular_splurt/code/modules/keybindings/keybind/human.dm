@@ -1,8 +1,8 @@
 /datum/keybinding/human/quick_equip_suitstorage
 	hotkey_keys = list("ShiftQ")
 	name = "quick_equipsuitstorage"
-	full_name = "Quick suit storage"
-	description = "Put held thing in suit storage or take the item from it"
+	full_name = "Быстро: хранилище костюма"
+	description = "Надеть/положить предмет в хранилище костюма или достать последний добавленный в него предмет"
 
 /datum/keybinding/human/quick_equip_suitstorage/down(client/user)
 	var/mob/living/carbon/human/H = user.mob
@@ -12,8 +12,8 @@
 /datum/keybinding/human/quick_equip_lpocket
 	hotkey_keys = list("Unbound")
 	name = "quick_equip_lpocket"
-	full_name = "Quick left pocket"
-	description = "Put held thing in left pocket or take the item from it"
+	full_name = "Быстро: левый карман"
+	description = "Надеть/положить предмет в левый карман или достать последний добавленный в него предмет"
 
 /datum/keybinding/human/quick_equip_lpocket/down(client/user)
 	var/mob/living/carbon/human/H = user.mob
@@ -23,8 +23,8 @@
 /datum/keybinding/human/quick_equip_rpocket
 	hotkey_keys = list("Unbound")
 	name = "quick_equip_rpocket"
-	full_name = "Quick right pocket"
-	description = "Put held thing in right pocket or take the item from it"
+	full_name = "Быстро: правый карман"
+	description = "Надеть/положить предмет в правый карман или достать последний добавленный в него предмет"
 
 /datum/keybinding/human/quick_equip_rpocket/down(client/user)
 	var/mob/living/carbon/human/H = user.mob

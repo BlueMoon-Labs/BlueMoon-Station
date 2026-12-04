@@ -63,7 +63,7 @@
 	WRITE_PLAYER_SAVE(S, document, "feature_genitals_use_skintone", features["genitals_use_skintone"])
 	WRITE_PLAYER_SAVE(S, document, "feature_mcolor2", features["mcolor2"])
 	WRITE_PLAYER_SAVE(S, document, "feature_mcolor3", features["mcolor3"])
-	WRITE_PLAYER_SAVE(S, document, "feature_mam_body_markings", safe_json_encode(features["mam_body_markings"]))
+	WRITE_PLAYER_SAVE(S, document, "feature_mam_body_markings", features["mam_body_markings"])
 	WRITE_PLAYER_SAVE(S, document, "feature_mam_tail", features["mam_tail"])
 	WRITE_PLAYER_SAVE(S, document, "feature_mam_ears", features["mam_ears"])
 	WRITE_PLAYER_SAVE(S, document, "feature_mam_tail_animated", features["mam_tail_animated"])

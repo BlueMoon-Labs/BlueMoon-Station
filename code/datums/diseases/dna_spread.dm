@@ -59,7 +59,7 @@
 
 				transform_dna.transfer_identity(affected_mob, transfer_SE = 1)
 				affected_mob.real_name = affected_mob.dna.real_name
-				affected_mob.updateappearance(mutcolor_update=1)
+				affected_mob.updateappearance(mutcolor_update=1, restore_hair_paint = TRUE)
 				affected_mob.domutcheck()
 
 				transformed = 1
@@ -71,7 +71,7 @@
 	if (original_dna && transformed && affected_mob)
 		original_dna.transfer_identity(affected_mob, transfer_SE = 1)
 		affected_mob.real_name = affected_mob.dna.real_name
-		affected_mob.updateappearance(mutcolor_update=1)
+		affected_mob.updateappearance(mutcolor_update=1, restore_hair_paint = TRUE)
 		affected_mob.domutcheck()
 
 		to_chat(affected_mob, "<span class='notice'>Вы чувствуете себя больше собой.</span>")

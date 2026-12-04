@@ -1,6 +1,6 @@
 /datum/language/monkey
 	name = "Chimpanzee"
-	desc = "Угггх-угггх-мраххх."
+	desc = "Язык шимпанзе, состоящий из ворчания и гортанных выкриков."
 	speech_verb = "chimpers"
 	ask_verb = "chimpers"
 	exclaim_verb = "screeches"

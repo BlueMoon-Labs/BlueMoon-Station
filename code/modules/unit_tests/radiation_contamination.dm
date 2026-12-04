@@ -115,25 +115,84 @@
 	trait_to_give = null
 	trait_flags = STATION_TRAIT_ABSTRACT
 
+/area/hallway/reactor_leak_test
+	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
+
+/area/reactor_leak_test_room
+	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
+
+/// Коридорные точки на карте входят в общий лимит, а свободные комнаты всё равно получают груз.
+/datum/unit_test/radiation_trait_hallway_limit
+	var/datum/turf_reservation/test_reservation
+	var/datum/space_level/test_level
+	var/list/previous_level_traits
+	var/datum/station_trait/radiation_contamination/leak
+
+/datum/unit_test/radiation_trait_hallway_limit/Destroy()
+	if(previous_level_traits)
+		test_level.traits = previous_level_traits
+	if(!QDELETED(leak))
+		leak.revert()
+	QDEL_NULL(test_reservation)
+	return ..()
+
+/datum/unit_test/radiation_trait_hallway_limit/Run()
+	// За стеновым кордоном: восемь колонок коридора и одна колонка комнаты по семь клеток.
+	test_reservation = SSmapping.RequestBlockReservation(11, 9, border_type_override = /turf/closed/wall)
+	TEST_ASSERT_NOTNULL(test_reservation, "Для проверки лимита нужна отдельная арена")
+	var/list/corner = test_reservation.bottom_left_coords
+	test_level = SSmapping.get_level(corner[3])
+	previous_level_traits = test_level.traits
+	test_level.traits = previous_level_traits.Copy()
+	test_level.traits[ZTRAIT_STATION] = TRUE
+
+	var/area/hallway/reactor_leak_test/hallway = new
+	var/area/reactor_leak_test_room/room = new
+	allocated += list(hallway, room)
+	for(var/turf/open/space/tile in test_reservation.reserved_turfs)
+		var/turf/site = tile.ChangeTurf(/turf/open/floor/plasteel)
+		var/area/destination = (site.x == corner[1] + 1) ? room : hallway
+		destination.contents += site
+
+	var/turf/landmark_site = locate(corner[1] + 2, corner[2] + 1, corner[3])
+	var/obj/effect/landmark/event_spawn/mark = allocate(/obj/effect/landmark/event_spawn, landmark_site)
+	leak = new /datum/station_trait/radiation_contamination/unit_test
+	leak.scatter_contamination(list(mark), list(hallway.type, room.type))
+
+	var/list/sources_by_area = list()
+	for(var/datum/weakref/source_ref as anything in leak.contamination_atoms)
+		var/obj/source = source_ref.resolve()
+		if(source && !istype(source, /obj/item/nuke_core_container))
+			sources_by_area[get_area(source)] += 1
+	TEST_ASSERT(locate(/obj/structure/reagent_dispensers/urbanismbarrel/radium/reactor_leak) in landmark_site, "Событие должно разместить источник в точке карты")
+	TEST_ASSERT_EQUAL(sources_by_area[hallway], 48, "Точка карты и дополнительный груз должны вместе уложиться в лимит коридоров")
+	TEST_ASSERT_EQUAL(sources_by_area[room], 7, "После заполнения коридоров груз должен попасть в комнату")
+
 /// Черта заражения не удерживает удалённые предметы до своей отмены.
 /datum/unit_test/radiation_trait_payload_gc
 	parent_type = /datum/unit_test/gc_rewrite_base
 	var/datum/station_trait/radiation_contamination/trait
 
 /datum/unit_test/radiation_trait_payload_gc/proc/delete_payloads()
-	for(var/atom/movable/source in run_loc_floor_bottom_left)
-		if(istype(source, /obj/item/nuke_core) || istype(source, /obj/item/fuel_rod/plutonium) || istype(source, /obj/item/stock_parts/cell/bluespacereactor) || istype(source, /obj/structure/reagent_dispensers/urbanismbarrel/radium))
-			qdel(source)
+	var/list/source_types = list()
+	for(var/datum/weakref/source_ref as anything in trait.contamination_atoms)
+		var/obj/source = source_ref.resolve()
+		source_types += source.type
+		qdel(source)
+	return source_types
 
 /datum/unit_test/radiation_trait_payload_gc/Run()
 	configure_immediate_gc()
 	trait = new /datum/station_trait/radiation_contamination/unit_test
-	for(var/payload in list(0, 2, 3, 4))
-		trait.spawn_contamination_payload(run_loc_floor_bottom_left, payload)
-	TEST_ASSERT_EQUAL(length(trait.contamination_atoms), 4, "Все четыре типа должны учитываться чертой")
-	delete_payloads()
+	for(var/payload in 0 to 6)
+		var/turf/site = payload == 1 ? run_loc_floor_top_right : run_loc_floor_bottom_left
+		trait.spawn_contamination_payload(site, payload)
+	TEST_ASSERT_EQUAL(length(trait.contamination_atoms), 8, "Черта должна учитывать все источники и контейнер ядра")
+	var/list/source_types = delete_payloads()
 	run_gc_fire_cycles(3, yield_for_gc = TRUE)
-	for(var/source_type in list(/obj/item/nuke_core, /obj/item/fuel_rod/plutonium, /obj/item/stock_parts/cell/bluespacereactor, /obj/structure/reagent_dispensers/urbanismbarrel/radium))
+	for(var/source_type in source_types)
 		var/datum/qdel_item/item = SSgarbage.GetOrCreateItem(source_type)
 		TEST_ASSERT_EQUAL(item.hard_deletes, 0, "Черта удерживает [source_type]")
 		TEST_ASSERT_EQUAL(item.failures, 0, "Предмет черты [source_type] не освободился")
@@ -143,8 +202,9 @@
 /// Отмена черты удаляет оставшиеся предметы и пропускает уже удалённые.
 /datum/unit_test/radiation_trait_revert/Run()
 	var/datum/station_trait/radiation_contamination/trait = allocate(/datum/station_trait/radiation_contamination/unit_test)
-	for(var/payload in list(0, 2, 3, 4))
-		trait.spawn_contamination_payload(run_loc_floor_bottom_left, payload)
+	for(var/payload in 0 to 6)
+		var/turf/site = payload == 1 ? run_loc_floor_top_right : run_loc_floor_bottom_left
+		trait.spawn_contamination_payload(site, payload)
 	var/list/sources = list()
 	for(var/datum/weakref/source_ref as anything in trait.contamination_atoms)
 		sources += source_ref.resolve()
@@ -153,6 +213,57 @@
 	for(var/atom/source as anything in sources)
 		TEST_ASSERT(QDELETED(source), "Отмена черты не удалила [source.type]")
 	TEST_ASSERT_EQUAL(length(trait.contamination_atoms), 0, "Отмена черты должна очистить список")
+	TEST_ASSERT(!(locate(/obj/item/reactor_leak_sample) in run_loc_floor_top_right), "Отмена черты не должна создавать образец отходов")
+
+/// Груз с утечки принимается обычным снабжением, в том числе ядро в защитном контейнере.
+/datum/unit_test/radiation_trait_cargo/Run()
+	var/datum/station_trait/radiation_contamination/trait = allocate(/datum/station_trait/radiation_contamination/unit_test)
+	var/obj/effect/decal/nuclear_waste/waste = trait.spawn_contamination_payload(run_loc_floor_top_right, 1)
+	TEST_ASSERT_NOTNULL(waste, "Подтёк должен появиться на свободном полу")
+	waste.clear_waste()
+	TEST_ASSERT(QDELETED(waste), "При сборе подтёк должен исчезнуть")
+	var/obj/item/reactor_leak_sample/sample = locate() in run_loc_floor_top_right
+	TEST_ASSERT_NOTNULL(sample, "После уборки должен остаться образец для экспорта")
+	allocated += sample
+
+	var/turf/site = run_loc_floor_bottom_left
+	var/obj/barrel = trait.spawn_contamination_payload(site, 0)
+	TEST_ASSERT_NOTNULL(barrel, "Бочка должна появиться на свободном полу")
+	TEST_ASSERT(!barrel.anchored, "Радиевую бочку нужно доставить на шаттл снабжения")
+	var/obj/item/nuke_core/core = trait.spawn_contamination_payload(site, 2)
+	TEST_ASSERT_NOTNULL(core, "Ядро должно появиться на свободном полу")
+	var/datum/component/radioactive/core_radiation = core.GetComponent(/datum/component/radioactive)
+	TEST_ASSERT_NOTNULL(core_radiation, "Ядро из груза должно излучать радиацию")
+	TEST_ASSERT_EQUAL(core_radiation.strength, 2400, "У ядра из груза должна быть повышенная радиоактивность")
+	var/obj/item/nuke_core_container/nt/container = locate() in site
+	TEST_ASSERT_NOTNULL(container, "Рядом с ядром должен лежать защитный контейнер")
+	TEST_ASSERT(container.load(core), "Контейнер должен принимать ядро из реакторного груза")
+	var/obj/cell = trait.spawn_contamination_payload(site, 3)
+	var/obj/plutonium_rod = trait.spawn_contamination_payload(site, 4)
+	var/datum/component/radioactive/rod_radiation = plutonium_rod?.GetComponent(/datum/component/radioactive)
+	TEST_ASSERT_NOTNULL(rod_radiation, "Плутониевый стержень из груза должен излучать радиацию")
+	TEST_ASSERT_EQUAL(rod_radiation.strength, 3000, "У плутониевого стержня из груза должна быть повышенная радиоактивность")
+	var/obj/uranium_rod = trait.spawn_contamination_payload(site, 5)
+	var/obj/fragment = trait.spawn_contamination_payload(site, 6)
+	var/datum/component/radioactive/fragment_radiation = fragment?.GetComponent(/datum/component/radioactive)
+	TEST_ASSERT_NOTNULL(fragment_radiation, "Обломок защитного экрана должен излучать радиацию")
+	var/list/cargo_items = list(barrel, container, cell, plutonium_rod, uranium_rod, fragment, sample)
+	var/list/expected_values = list(125, 160, 60, 125, 125, 75, 40)
+	for(var/index in 1 to length(cargo_items))
+		var/obj/cargo = cargo_items[index]
+		TEST_ASSERT_NOTNULL(cargo, "Все типы груза должны появиться на полу")
+		var/datum/export_report/report = export_item_and_contents(cargo, EXPORT_CARGO, dry_run = TRUE)
+		var/cargo_value = econ_export_report_value(report)
+		qdel(report)
+		TEST_ASSERT_EQUAL(cargo_value, expected_values[index], "[cargo] должен приниматься по тарифу утилизации реакторного груза")
+
+	for(var/supply_type in list(/obj/item/broom/liquidator, /obj/item/tank/internals/doubleoxygen, /obj/item/tank/internals/plasmamandouble))
+		var/obj/supply = allocate(supply_type)
+		var/datum/export_report/report = export_item_and_contents(supply, EXPORT_CARGO, dry_run = TRUE)
+		var/supply_value = econ_export_report_value(report)
+		qdel(report)
+		TEST_ASSERT(supply_value > 0, "[supply] должен приниматься обычным снабжением")
+	trait.revert()
 
 /// Россыпь заражённых предметов не глушит волны двигателя: кап волн действует только на пульсы заражения.
 /datum/unit_test/radiation_cap_spares_direct_sources

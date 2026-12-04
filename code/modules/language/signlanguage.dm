@@ -1,6 +1,6 @@
 /datum/language/signlanguage
 	name = "Space Sign Language"
-	desc = "Те, кто не может говорить, могут выучить его вместо речи."
+	desc = "Визуальный язык жестов. На нём можно общаться без голоса."
 	speech_verb = "signs"
 	whisper_verb = "gestures"
 	key = "9"

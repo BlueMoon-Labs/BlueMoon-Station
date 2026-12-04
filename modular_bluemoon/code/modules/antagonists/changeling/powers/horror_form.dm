@@ -54,6 +54,7 @@
 	health = 500
 	melee_damage_lower = 35
 	melee_damage_upper = 45
+	armour_penetration = MELEE_AP_ANTAGONIST
 	attack_verb_continuous = "rends"
 	attack_verb_simple = "rend"
 	attack_sound = 'sound/effects/blobattack.ogg'

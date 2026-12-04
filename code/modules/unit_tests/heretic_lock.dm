@@ -1,50 +1,34 @@
-/// Ритуальный ключ размыкает одну свою печать без возврата ресурса и изменения остальных.
-/datum/unit_test/heretic_lock_selective_release/Run()
+/// Ритуальный ключ больше не взрывает печати: одну печать размыкает Открывающий удар, все видимые - Размыкание.
+/datum/unit_test/heretic_lock_key_ignores_seals/Run()
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	var/mob/living/user = heretic.owner.current
 	heretic.selected_path = PATH_LOCK
 	heretic.gain_knowledge(/datum/eldritch_knowledge/base_lock)
 	heretic.gain_knowledge(/datum/eldritch_knowledge/lock_key)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/lock_release)
 	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
 	var/datum/eldritch_knowledge/lock_key/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/lock_key)
 	TEST_ASSERT(recipe.on_finished_recipe(user, list(), get_turf(user)), "Создаётся ритуальный ключ.")
 	var/obj/item/heretic_path_relic/lock_key/key = recipe.new_path_relic_ref.resolve()
 	allocated += key
 	user.put_in_hands(key)
-	key.releasing_time = 0
 	var/turf/center = get_step(get_step(user, EAST), EAST)
-	var/obj/structure/heretic_lock_seal/selected = knowledge.create_seal(center, user)
-	var/obj/structure/heretic_lock_seal/retained = knowledge.create_seal(get_step(user, NORTH), user)
-	TEST_ASSERT(selected && retained, "Созданы две печати для выборочного размыкания.")
-	TEST_ASSERT(!key.release_seal(user, selected), "Без знания Размыкания ключ не взрывает печать.")
-	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/lock_release)
-	retained.take_damage(10, BRUTE, MELEE)
-	var/integrity_before = retained.obj_integrity
-	var/expiry_before = retained.expires_at
-	var/keys_before = knowledge.combat_resource
-	var/datum/antagonist/heretic/stranger = allocate_heretic(get_step(user, NORTHEAST))
-	TEST_ASSERT(!key.release_seal(stranger.owner.current, selected), "Чужой разум не размыкает печати ключом владельца.")
-	var/obj/barrier = allocate(/obj, get_step(user, EAST))
-	barrier.density = TRUE
-	barrier.opacity = TRUE
-	TEST_ASSERT(!key.release_seal(user, selected), "За непрозрачной преградой нельзя выбрать печать.")
-	qdel(barrier)
+	var/obj/structure/heretic_lock_seal/seal = knowledge.create_seal(center, user)
+	TEST_ASSERT_NOTNULL(seal, "Печать стоит.")
 	var/mob/living/victim = allocate(/mob/living/carbon/human, get_step(center, EAST))
-	var/mob/living/outside = allocate(/mob/living/carbon/human, get_step(retained, NORTH))
-	TEST_ASSERT(key.release_seal(user, selected), "Ключ размыкает выбранную видимую печать.")
-	TEST_ASSERT(abs(victim.getBruteLoss() - 30) < DAMAGE_PRECISION, "Соседний враг получает обычный урон Размыкания.")
-	TEST_ASSERT_EQUAL(outside.getBruteLoss(), 0, "Сохранившаяся печать не взрывается возле другого врага.")
-	TEST_ASSERT(QDELETED(selected), "Выбранная печать израсходована.")
-	TEST_ASSERT_EQUAL(length(knowledge.seals), 1, "Остальная печать сохранена.")
-	TEST_ASSERT_EQUAL(knowledge.combat_resource, keys_before, "Ключ из взорванной печати не возвращается.")
-	TEST_ASSERT_EQUAL(retained.obj_integrity, integrity_before, "Остальная печать не чинится.")
-	TEST_ASSERT_EQUAL(retained.expires_at, expiry_before, "Срок жизни остальных печатей не обновляется.")
-	TEST_ASSERT(!key.release_seal(user, retained), "Перезарядка не даёт сразу разомкнуть другую печать.")
-	TEST_ASSERT(!key.can_cut(user), "Размыкание делит откат с добычей ключа из ладони.")
-	key.relic_cooldown = 0
-	TEST_ASSERT(!key.release_seal(user, selected), "Разрушенная печать больше не становится целью.")
+	user.a_intent = INTENT_HARM
+	key.afterattack(seal, user, FALSE)
+	TEST_ASSERT(!QDELETED(seal), "Ключ во вреде печать не взрывает.")
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), 0, "Ключ не ранит соседа печати.")
+	TEST_ASSERT(COOLDOWN_FINISHED(key, relic_cooldown), "Щелчок ключом по печати не тратит откат ключа.")
+	var/datum/eldritch_knowledge/lock_key/key_knowledge = allocate(/datum/eldritch_knowledge/lock_key)
+	var/datum/eldritch_knowledge/spell/lock_release/release = allocate(/datum/eldritch_knowledge/spell/lock_release)
+	TEST_ASSERT(!findtext(jointext(key_knowledge.details, " "), "печать"), "Ключница больше не обещает взрыв печати.")
+	TEST_ASSERT(!findtext(jointext(release.details, " "), "ключом"), "Размыкание не называет ключ.")
+	TEST_ASSERT(findtext(jointext(release.details, " "), "Открывающий удар"), "Размыкание называет одиночный взрыв Открывающим ударом.")
+	TEST_ASSERT(!findtext(jointext(key.examine(user), " "), "Размыкани"), "Осмотр ключа не обещает взрыв печати.")
 	knowledge.on_body_lose(user)
-	TEST_ASSERT(QDELETED(retained), "Потеря тела удаляет оставшуюся печать.")
+	TEST_ASSERT(QDELETED(seal), "Потеря тела удаляет печать.")
 
 /// Печати расходуют ключи только при успешной установке и имеют общий предел.
 /datum/unit_test/heretic_lock_seals/Run()
@@ -718,7 +702,7 @@
 	TEST_ASSERT(findtext(jointext(door.examine(crew), " "), "щёлкает сам по себе"), "Экипаж замечает улику при осмотре.")
 	TEST_ASSERT(findtext(jointext(door.examine(user), " "), "Ваше ремесло"), "Владелец узнаёт свой порог.")
 	var/list/resource = knowledge.get_combat_resource_data()
-	TEST_ASSERT_EQUAL(resource["state"], "Порогов: 1 из [HERETIC_LOCK_DOOR_LIMIT].", "Состояние запаса называет пороги.")
+	TEST_ASSERT(findtext(resource["state"], "Порогов: 1 из [HERETIC_LOCK_DOOR_LIMIT]."), "Состояние запаса называет пороги: [resource["state"]]")
 	COOLDOWN_RESET(heretic.deed, progress_cooldown)
 	TEST_ASSERT(!knowledge.on_mansus_grasp(door, user, TRUE), "Свой порог второй раз не помечается.")
 	TEST_ASSERT(findtext(knowledge.grasp_failure_reason, "уже ваш порог"), "Отказ называет порог: [knowledge.grasp_failure_reason]")
@@ -830,6 +814,99 @@
 	key.door_passage_time = 0
 	TEST_ASSERT(key.door_passage(user, entry, exit), "После перезарядки переход снова открыт.")
 	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Прямой вызов тоже выводит к выбранному порогу.")
+
+/// Агрессивный захват выбивает ключ из рук и глушит путь Замка, но кнопка знания Ключницы за секунду на месте уводит к другому порогу, рвёт хватку и уносит ключ с пола; ключ из кармана и рюкзака тоже годится, ключ в стороне - нет.
+/datum/unit_test/heretic_lock_door_passage_grabbed/Run()
+	var/list/fixture = allocate_lock_door_passage()
+	var/datum/antagonist/heretic/heretic = fixture["heretic"]
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = fixture["knowledge"]
+	var/obj/item/heretic_path_relic/lock_key/key = fixture["key"]
+	var/obj/machinery/door/airlock/entry = fixture["entry"]
+	var/obj/machinery/door/airlock/exit = fixture["exit"]
+	var/turf/origin = fixture["origin"]
+	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human, get_step(origin, NORTH))
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.pulling == user && grabber.grab_state == GRAB_AGGRESSIVE, "Напарник держит еретика агрессивным захватом.")
+	TEST_ASSERT(!user.is_holding(key) && key.loc == origin, "Агрессивный захват выбивает ключ на пол: [key.loc].")
+	TEST_ASSERT(!knowledge.valid_user(user), "Остальной путь в хватке закрыт.")
+	var/datum/action/heretic_lock_passage/button = locate() in user.actions
+	TEST_ASSERT_NOTNULL(button, "Кнопку перехода даёт знание Ключницы, а не ключ в руке.")
+	TEST_ASSERT(button.IsAvailable(TRUE), "Кнопка перехода доступна в хватке.")
+	var/keys_before = knowledge.combat_resource
+	var/started = world.time
+	button.Trigger()
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Во время поворота ключа еретик на месте.")
+	var/list/budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом на полу")
+	while(get_turf(user) != get_turf(exit))
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Кнопка выводит из хватки в проём другого порога: [key.passage_failure]")
+	TEST_ASSERT(world.time - started >= HERETIC_LOCK_DOOR_PASSAGE_TIME - 1, "Поворот ключа длится секунду: [world.time - started] дс.")
+	TEST_ASSERT_EQUAL(knowledge.combat_resource, keys_before - 1, "Переход стоит 1 ключ.")
+	TEST_ASSERT_NULL(user.pulledby, "Переход рвёт хватку.")
+	TEST_ASSERT_EQUAL(get_turf(key), get_turf(exit), "Ключ с пола уходит вместе с еретиком.")
+	if(key.loc == user)
+		user.temporarilyRemoveItemFromInventory(key, TRUE)
+	user.forceMove(origin)
+	COOLDOWN_RESET(key, passage_cooldown)
+	var/obj/item/clothing/under/color/grey/uniform = allocate(/obj/item/clothing/under/color/grey)
+	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING), "Надета форма с карманами.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(key, ITEM_SLOT_LPOCKET), "Ключ убран в карман.")
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.grab_state == GRAB_AGGRESSIVE && key.loc == user, "Ключ в кармане хватка не выбивает.")
+	button.Trigger()
+	budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом в кармане")
+	while(get_turf(user) != get_turf(exit))
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Ключ в кармане тоже ведёт из хватки: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(key.loc, user, "Ключ остаётся при еретике.")
+	user.forceMove(origin)
+	COOLDOWN_RESET(key, passage_cooldown)
+	knowledge.combat_resource = knowledge.combat_resource_max
+	grip(grabber, user, origin)
+	INVOKE_ASYNC(key, TYPE_PROC_REF(/obj/item/heretic_path_relic/lock_key, door_passage), user, entry, exit, TRUE)
+	user.forceMove(get_step(origin, SOUTH))
+	budget = new_wait_budget(3 SECONDS, "сорванный переход из хватки")
+	while(key.busy)
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT(findtext(key.passage_failure, "прерван"), "Сдвиг с места срывает переход из хватки: [key.passage_failure]")
+	TEST_ASSERT(get_turf(user) != get_turf(exit), "Сорванный переход не переносит.")
+	user.forceMove(origin)
+	user.transferItemToLoc(key, get_step(origin, SOUTH), TRUE)
+	TEST_ASSERT(!key.door_passage(user, entry, exit, TRUE), "Ключ в стороне от еретика не ведёт.")
+	TEST_ASSERT(findtext(key.passage_failure, "при вас"), "Отказ говорит, где должен быть ключ: [key.passage_failure]")
+	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
+	TEST_ASSERT(user.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK), "Рюкзак надет.")
+	TEST_ASSERT(SEND_SIGNAL(bag, COMSIG_TRY_STORAGE_INSERT, key, null, TRUE, TRUE), "Ключ убран в рюкзак.")
+	COOLDOWN_RESET(key, passage_cooldown)
+	knowledge.combat_resource = knowledge.combat_resource_max
+	grip(grabber, user, origin)
+	TEST_ASSERT(grabber.grab_state == GRAB_AGGRESSIVE && key.loc == bag, "Ключ в рюкзаке хватка не выбивает.")
+	button.Trigger()
+	budget = new_wait_budget(3 SECONDS, "переход из хватки с ключом в рюкзаке")
+	while(get_turf(user) != get_turf(exit))
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), get_turf(exit), "Ключ в рюкзаке тоже ведёт из хватки: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(key.loc, bag, "Ключ из рюкзака не перекладывается в руку.")
+	var/datum/eldritch_knowledge/lock_key/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/lock_key)
+	recipe.on_body_lose(user)
+	TEST_ASSERT(!(button in user.actions), "С телом уходит и кнопка.")
+	recipe.on_body_gain(user)
+	TEST_ASSERT(button in user.actions, "Новое тело получает ту же кнопку.")
+	var/datum/heretic_path/path = GLOB.heretic_paths[PATH_LOCK]
+	TEST_ASSERT(findtext(path.escape_summary, "хватк"), "Модель пути говорит, что переход работает из хватки.")
+	TEST_ASSERT(findtext(path.weaknesses, "хватке"), "Слабые стороны называют хватку.")
+
+/// Настоящий захват через тягу и grippedby: так он роняет вещи из рук, как в игре.
+/datum/unit_test/heretic_lock_door_passage_grabbed/proc/grip(mob/living/carbon/human/grabber, mob/living/carbon/human/user, turf/origin)
+	grabber.stop_pulling()
+	grabber.forceMove(get_step(origin, NORTH))
+	grabber.start_pulling(user)
+	user.grippedby(grabber)
 
 /// Наручники, щит разума, пустой запас, чужой или далёкий вход, порог на другом уровне или дальше 30 клеток, заваренный, запертый на болты или занятый выход, шаг во время поворота и запрет телепортации на входе или выходе срывают переход без траты ключа; отказы до поворота приходят сразу.
 /datum/unit_test/heretic_lock_door_passage_refusals/Run()
@@ -1066,14 +1143,14 @@
 	TEST_ASSERT_NOTNULL(capture_immunity(victim, "lock"), "Снятые наручники дают невосприимчивость.")
 	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, get_step(victim_spot, NORTH))
 	var/datum/status_effect/heretic_lock_shackles/hold = mindless.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
-	var/obj/item/cuffs = mindless.legcuffed
-	TEST_ASSERT(istype(cuffs, /obj/item/restraints/legcuffs/heretic_lock), "На цели без разума путы.")
+	var/obj/item/cuffs = mindless.handcuffed
+	TEST_ASSERT(istype(cuffs, /obj/item/restraints/handcuffs/heretic_lock), "На цели без разума наручники.")
 	cuffs.breakouttime = 1
 	TEST_ASSERT_NULL(mindless.mind, "Вырывается цель без разума.")
 	INVOKE_ASYNC(mindless, TYPE_PROC_REF(/mob/living/carbon, resist_restraints))
-	TEST_ASSERT(wait_for_qdeleted(hold), "Рывок по таймеру пут освобождает.")
-	TEST_ASSERT(QDELETED(cuffs) && isnull(mindless.legcuffed), "Сброшенные путы исчезают.")
-	TEST_ASSERT_NULL(locate(/obj/item/restraints/legcuffs) in get_turf(mindless), "Сброшенные путы не остаются на полу.")
+	TEST_ASSERT(wait_for_qdeleted(hold), "Рывок по таймеру наручников освобождает.")
+	TEST_ASSERT(QDELETED(cuffs) && isnull(mindless.handcuffed), "Сброшенные наручники исчезают.")
+	TEST_ASSERT_NULL(locate(/obj/item/restraints/handcuffs) in get_turf(mindless), "Сброшенные наручники не остаются на полу.")
 	hold = victim.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
 	cuffs = victim.handcuffed
 	victim.uncuff()
@@ -1111,7 +1188,7 @@
 	var/key_text = jointext(key.details, " ")
 	TEST_ASSERT(findtext(key_text, "перезарядка [HERETIC_LOCK_THRESHOLD_COOLDOWN / (1 SECONDS)] секунд") && findtext(key_text, "Секунда на месте"), "Ключница называет время и перезарядку перехода.")
 	var/datum/eldritch_knowledge/base_lock/base = allocate(/datum/eldritch_knowledge/base_lock)
-	TEST_ASSERT(findtext(jointext(base.details, " "), "до [HERETIC_LOCK_DOOR_LIMIT], новый вытесняет"), "База называет предел порогов.")
+	TEST_ASSERT(findtext(jointext(base.details, " "), "до [HERETIC_LOCK_DOOR_LIMIT] (с Отмычкой [HERETIC_LOCK_PICK_DOOR_LIMIT]), новый вытесняет"), "База называет предел порогов и с Отмычкой.")
 	var/obj/item/restraints/handcuffs/heretic_lock/cuffs = allocate(/obj/item/restraints/handcuffs/heretic_lock)
 	TEST_ASSERT(findtext(cuffs.desc, "[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд"), "Описание наручников называет их срок.")
 	TEST_ASSERT(findtext(path.strengths, "в наручниках [HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд") && findtext(path.strengths, "в [HERETIC_LOCK_KEEPER_RANGE] клетках"), "Сильные стороны называют срок наручников и дальность Ключника.")
@@ -1121,15 +1198,17 @@
 	for(var/fact in list("в [HERETIC_LOCK_SHACKLES_RANGE] клетках", "наручники на [HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд", "за [HERETIC_LOCK_SHACKLES_BREAKOUT / (1 SECONDS)] секунд", "Перезарядка [HERETIC_LOCK_SHACKLES_COOLDOWN / (1 SECONDS)] секунд"))
 		TEST_ASSERT(findtext(spell_desc, fact), "Кнопка Замка на руках называет «[fact]».")
 	TEST_ASSERT(findtext(initial(spell.summary), "[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд"), "Строка кнопки называет срок наручников.")
-	TEST_ASSERT(findtext(path.combat_practice, "в [HERETIC_LOCK_SHACKLES_RANGE] клетках") && findtext(path.combat_practice, "[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд в призрачных наручниках") && findtext(path.combat_practice, "[HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды в призрачных путах на ногах"), "Полигон называет дальность, наручники цели охоты и путы для прочих.")
-	var/obj/item/restraints/legcuffs/heretic_lock/fetters = allocate(/obj/item/restraints/legcuffs/heretic_lock)
-	TEST_ASSERT(findtext(shackles_text, "на [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды путает ноги") && findtext(spell_desc, "на [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды путает ноги") && findtext(fetters.desc, "через [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды"), "Замок на руках называет короткие путы для прочих.")
+	TEST_ASSERT(findtext(path.combat_practice, "в [HERETIC_LOCK_SHACKLES_RANGE] клетках") && findtext(path.combat_practice, "[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд в призрачных наручниках") && findtext(path.combat_practice, "[HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды в призрачных наручниках"), "Полигон называет дальность и сроки наручников.")
+	TEST_ASSERT(findtext(shackles_text, "Любого другого замок держит [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды") && findtext(spell_desc, "любому другому на [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды") && findtext(cuffs.desc, "[HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)]-[HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд"), "Замок на руках называет короткие наручники для прочих.")
+	TEST_ASSERT(findtext(path.capture_summary, "на [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] любому другому"), "Модель пути называет наручники для прочих.")
 	for(var/summary in list(shackles.summary, initial(spell.summary)))
-		TEST_ASSERT(findtext(summary, "Цели охоты [HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд") && findtext(summary, "прочим [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунды пут"), "Строка замка не обещает 12 секунд каждому: [summary]")
+		TEST_ASSERT(findtext(summary, "цели охоты на [HERETIC_LOCK_SHACKLES_DURATION / (1 SECONDS)] секунд") && findtext(summary, "любому другому на [HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)]"), "Строка замка не обещает 12 секунд каждому: [summary]")
+	for(var/old_text in list(shackles_text, spell_desc, path.combat_practice, path.strengths, path.weaknesses))
+		TEST_ASSERT(!findtext(old_text, "путает ноги") && !findtext(old_text, "путах"), "Путы на ногах больше не обещаются: [old_text]")
 	TEST_ASSERT(findtext(key_text, "дальше [HERETIC_LOCK_DOOR_PASSAGE_RANGE] клеток") && findtext(key_text, "на болтах"), "Ключница называет дальность и болты.")
 	TEST_ASSERT(findtext(path.escape_summary, "в [HERETIC_LOCK_DOOR_PASSAGE_RANGE] клетках"), "Модель пути называет дальность перехода.")
 	var/datum/status_effect/heretic_lock_shackles/shackles_effect = /datum/status_effect/heretic_lock_shackles
-	for(var/shake_text in list(shackles_text, spell_desc, path.combat_practice, path.weaknesses, cuffs.desc, fetters.desc, initial(shackles_effect.examine_text)))
+	for(var/shake_text in list(shackles_text, spell_desc, path.combat_practice, path.weaknesses, cuffs.desc, initial(shackles_effect.examine_text)))
 		TEST_ASSERT(findtext(shake_text, "растолка") && findtext(shake_text, "[HERETIC_CAPTURE_SHAKE_TIME / (1 SECONDS)] секунд"), "Замок называет «растолкать»: [shake_text]")
 	TEST_ASSERT_EQUAL(path.knowledge[4], /datum/eldritch_knowledge/spell/lock_shackles, "Замок на руках на четвёртой ступени.")
 	TEST_ASSERT_EQUAL(path.knowledge[6], /datum/eldritch_knowledge/lock_mark, "Метка Замка на шестой ступени.")
@@ -1154,7 +1233,7 @@
 	TEST_ASSERT(findtext(knowledge.shackles_block_reason(user, inside), "сбитой с ног"), "Цель внутри Дома для замка не готова.")
 	TEST_ASSERT(findtext(knowledge.shackles_block_reason(user, outside), "сбитой с ног"), "Цель за оградой Дома не годится.")
 
-/// Дверь Замка: цель в своих наручниках или готовая у своего порога уводится за дверь при еретике рядом; стоящая, далёкая от порога и у чужого порога - нет; наручники держат цель охоты 12 секунд, прочим 3 секунды путают ноги без разоружения; выходы - свои пороги без сварки и болтов.
+/// Дверь Замка: цель в своих наручниках или готовая у своего порога уводится за дверь при еретике рядом; стоящая, далёкая от порога и у чужого порога - нет; наручники держат цель охоты 12 секунд, прочих 3 секунды и роняют оружие из рук; выходы - свои пороги без сварки и болтов.
 /datum/unit_test/heretic_lock_pocket_door/Run()
 	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
@@ -1202,16 +1281,16 @@
 	var/obj/item/melee/baton/weapon = allocate(/obj/item/melee/baton)
 	crew.put_in_hands(weapon)
 	var/datum/status_effect/heretic_lock_shackles/other_hold = crew.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
-	TEST_ASSERT(other_hold && abs(other_hold.duration - world.time - HERETIC_LOCK_SHACKLES_OTHER) < 1, "Не цель охоты спутана только на 3 секунды.")
-	TEST_ASSERT(istype(crew.legcuffed, /obj/item/restraints/legcuffs/heretic_lock) && isnull(crew.handcuffed), "Не цель охоты получает путы на ноги, а не наручники.")
-	TEST_ASSERT(weapon in crew.held_items, "Путы на ногах не обезоруживают.")
-	TEST_ASSERT(crew.has_movespeed_modifier(/datum/movespeed_modifier/equipment_speedmod), "Путы замедляют.")
-	TEST_ASSERT(findtext(knowledge.shackles_block_reason(user, crew, check_ready = FALSE), "уже спутаны"), "Второй замок на спутанного не ложится.")
-	var/obj/item/restraints/legcuffs/heretic_lock/fetters = crew.legcuffed
+	TEST_ASSERT(other_hold && abs(other_hold.duration - world.time - HERETIC_LOCK_SHACKLES_OTHER) < 1, "Не цель охоты скована только на 3 секунды.")
+	TEST_ASSERT(istype(crew.handcuffed, /obj/item/restraints/handcuffs/heretic_lock) && isnull(crew.legcuffed), "Не цель охоты тоже получает наручники, а не путы.")
+	TEST_ASSERT(!(weapon in crew.held_items) && isturf(weapon.loc), "Короткие наручники выбивают оружие из рук.")
+	var/atom/movable/screen/alert/crew_alert = crew.alerts["handcuffed"]
+	TEST_ASSERT(findtext(crew_alert?.desc, "пока не рассыплется") && !findtext(crew_alert?.desc, "[HERETIC_LOCK_SHACKLES_OTHER / (1 SECONDS)] секунд"), "Алерт скованного не выдаёт срок, а с ним и то, кто цель охоты: [crew_alert?.desc]")
+	TEST_ASSERT(findtext(knowledge.shackles_block_reason(user, crew, check_ready = FALSE), "уже в наручниках"), "Второй замок на скованного не ложится.")
+	var/obj/item/restraints/handcuffs/heretic_lock/short_cuffs = crew.handcuffed
 	qdel(other_hold)
-	TEST_ASSERT(QDELETED(fetters) && isnull(crew.legcuffed), "Путы исчезают вместе с замком.")
-	TEST_ASSERT(!crew.has_movespeed_modifier(/datum/movespeed_modifier/equipment_speedmod), "Без пут замедления нет.")
-	TEST_ASSERT_NULL(locate(/obj/item/restraints/legcuffs) in get_turf(crew), "Путы не остаются на полу.")
+	TEST_ASSERT(QDELETED(short_cuffs) && isnull(crew.handcuffed), "Наручники исчезают вместе с замком.")
+	TEST_ASSERT_NULL(locate(/obj/item/restraints/handcuffs) in get_turf(crew), "Наручники не остаются на полу.")
 
 	var/obj/machinery/door/airlock/second = allocate(/obj/machinery/door/airlock, locate(origin.x + 5, origin.y, origin.z))
 	TEST_ASSERT(knowledge.mark_door(user, second), "Второй шлюз стал порогом.")
@@ -1317,12 +1396,13 @@
 	TEST_ASSERT(pilot.IsKnockdown(), "Выброшенный пилот падает.")
 	TEST_ASSERT_NULL(mech.dna_lock, "Замок ДНК меха снят.")
 
-/// Ладонь в «Обезоружить» вынимает вещь из рюкзака цели в руку еретика; в других намерениях, с пустым рюкзаком и у защищённого от магии - нет.
+/// Ладонь в «Обезоружить» вынимает вещь из рюкзака цели в руку еретика; в других намерениях, с пустым рюкзаком, у защищённого от магии и у тела без игрока - нет.
 /datum/unit_test/heretic_lock_burglar/Run()
 	var/datum/antagonist/heretic/heretic = allocate_lock_palm()
 	var/mob/living/carbon/human/user = heretic.owner.current
 	var/datum/eldritch_knowledge/lock_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/lock_grasp)
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	victim.mock_client = new /datum/client_interface()
 	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
 	TEST_ASSERT(victim.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK), "Рюкзак надет.")
 	user.a_intent = INTENT_DISARM
@@ -1339,6 +1419,11 @@
 	qdel(protection)
 	TEST_ASSERT(grasp.on_mansus_grasp(victim, user, TRUE), "Ладонь в «Обезоружить» отпирает рюкзак.")
 	TEST_ASSERT(user.is_holding(loot), "Вещь из рюкзака в руке еретика.")
+	var/obj/item/pen/left_behind = allocate(/obj/item/pen)
+	TEST_ASSERT(SEND_SIGNAL(bag, COMSIG_TRY_STORAGE_INSERT, left_behind, null, TRUE, TRUE), "Вторая вещь в рюкзаке.")
+	victim.mock_client = null
+	TEST_ASSERT(!grasp.on_mansus_grasp(victim, user, TRUE), "Тело, оставленное игроком, Ладонь не обирает.")
+	TEST_ASSERT_EQUAL(left_behind.loc, bag, "Вещь осталась в рюкзаке ушедшего игрока.")
 
 /// Взрыв Метки Замка опускает на 6 секунд болты шлюзов комнаты цели: закрытый сразу, открытый пустой - захлопнув; шлюз другой комнаты и проём с человеком не трогает.
 /datum/unit_test/heretic_lock_mark_room/Run()
@@ -1413,7 +1498,7 @@
 	TEST_ASSERT(QDELETED(seal), "Жезл снимает печать.")
 	TEST_ASSERT_NULL(await_lock_seal(place, 0.5 SECONDS), "Снятая жезлом печать не встаёт.")
 
-/// Метка Замка висит на цели своим кольцом со скважиной, наручники и путы рисуются своим золотым замком, а штатный рисунок tg не проступает.
+/// Метка Замка висит на цели своим кольцом со скважиной, наручники рисуются своим золотым замком, а штатный рисунок tg не проступает; в руке у них свой рисунок.
 /datum/unit_test/heretic_lock_own_visuals/Run()
 	var/datum/status_effect/eldritch/lock/mark_type = /datum/status_effect/eldritch/lock
 	var/mark_icon = initial(mark_type.effect_sprite_icon)
@@ -1428,9 +1513,10 @@
 	var/list/tg_states = icon_states('icons/mob/clothing/restraints.dmi')
 	for(var/mob/living/carbon/human/prisoner as anything in list(victim, crew))
 		var/datum/status_effect/heretic_lock_shackles/hold = prisoner.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
-		var/obj/item/restraints/cuffs = prisoner.handcuffed || prisoner.legcuffed
+		var/obj/item/restraints/cuffs = prisoner.handcuffed
 		TEST_ASSERT(hold && cuffs, "[prisoner] скован.")
 		TEST_ASSERT(!(cuffs.item_state in tg_states), "Штатный рисунок [cuffs.item_state] не проступает.")
+		TEST_ASSERT((cuffs.item_state in icon_states(cuffs.lefthand_file)) && (cuffs.item_state in icon_states(cuffs.righthand_file)), "В обеих руках у наручников есть рисунок [cuffs.item_state].")
 		TEST_ASSERT(cuffs.icon_state in icon_states(cuffs.icon), "Значок [cuffs.icon_state] есть в листе.")
 		var/found = FALSE
 		for(var/mutable_appearance/overlay as anything in prisoner.overlays)
@@ -1470,7 +1556,7 @@
 	for(var/obj/effect/temp_visual/heretic_lock/flash in seal_spot)
 		TEST_ASSERT(flash.type != /obj/effect/temp_visual/heretic_lock, "Печать не вспыхивает хваткой.")
 
-/// Призрачные оковы и путы нельзя унести в руке: снятые чужими руками, они рассыпаются, а не ложатся в ладонь.
+/// Призрачные наручники нельзя унести в руке: снятые чужими руками, они рассыпаются, а не ложатся в ладонь.
 /datum/unit_test/heretic_lock_restraints_never_held/Run()
 	var/turf/origin = run_loc_floor_bottom_left
 	var/datum/antagonist/heretic/heretic = allocate_lock_palm(origin)
@@ -1478,12 +1564,12 @@
 	var/mob/living/carbon/human/helper = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y, origin.z))
 	var/mob/living/carbon/human/passerby = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y, origin.z))
 	passerby.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
-	var/obj/item/restraints/legcuffs/heretic_lock/fetters = passerby.legcuffed
-	TEST_ASSERT(istype(fetters), "Прохожему замок путает ноги.")
-	finish_unequip_mob(fetters, passerby, helper)
-	TEST_ASSERT_NULL(passerby.legcuffed, "Помощник снимает путы.")
-	TEST_ASSERT(QDELETED(fetters), "Снятые путы рассыпаются.")
-	TEST_ASSERT(isnull(helper.get_active_held_item()) && isnull(helper.get_inactive_held_item()), "Путы не ложатся в руку помощника.")
+	var/obj/item/restraints/handcuffs/heretic_lock/short_cuffs = passerby.handcuffed
+	TEST_ASSERT(istype(short_cuffs), "Прохожему замок сковывает руки.")
+	finish_unequip_mob(short_cuffs, passerby, helper)
+	TEST_ASSERT_NULL(passerby.handcuffed, "Помощник снимает короткие наручники.")
+	TEST_ASSERT(QDELETED(short_cuffs), "Снятые короткие наручники рассыпаются.")
+	TEST_ASSERT(isnull(helper.get_active_held_item()) && isnull(helper.get_inactive_held_item()), "Короткие наручники не ложатся в руку помощника.")
 	var/mob/living/carbon/human/target = allocate_hunt_victim(heretic, locate(origin.x + 1, origin.y + 1, origin.z))
 	target.apply_status_effect(/datum/status_effect/heretic_lock_shackles, knowledge)
 	var/obj/item/restraints/handcuffs/heretic_lock/manacles = target.handcuffed
@@ -1492,3 +1578,300 @@
 	TEST_ASSERT_NULL(target.handcuffed, "Помощник снимает наручники.")
 	TEST_ASSERT(QDELETED(manacles), "Снятые наручники рассыпаются.")
 	TEST_ASSERT(isnull(helper.get_active_held_item()) && isnull(helper.get_inactive_held_item()), "Наручники не ложатся в руку помощника.")
+
+/// Петли лабиринта: рука в «Обезоружить» поворачивает свою печать на клетку дальше и отталкивает врага; упёртый враг остаётся в клетке печати; повёрнутая не захлопывается снова, захлопнувшаяся не поворачивается; без Петель и на откате поворота нет.
+/datum/unit_test/heretic_lock_hinge_swing/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_LOCK
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	knowledge.gain_combat_resource(10)
+	knowledge.hinge_delay = 1
+	var/turf/origin = get_turf(user)
+	var/turf/seal_spot = get_step(origin, EAST)
+	var/turf/target_spot = get_step(seal_spot, EAST)
+	var/turf/beyond = get_step(target_spot, EAST)
+	var/obj/structure/heretic_lock_seal/seal = knowledge.create_seal(seal_spot, user)
+	TEST_ASSERT_NOTNULL(seal, "Печать стоит.")
+	allocated += seal
+	var/mob/living/carbon/human/guard = allocate(/mob/living/carbon/human, target_spot)
+	swing_by_hand(user, seal)
+	TEST_ASSERT_EQUAL(seal.loc, seal_spot, "Без Петель печать не поворачивается.")
+	TEST_ASSERT(findtext(knowledge.lock_failure, "Петли лабиринта"), "Отказ называет Петли: [knowledge.lock_failure]")
+	TEST_ASSERT(!QDELETED(seal) && seal.obj_integrity == seal.max_integrity, "Своя рука в «Обезоружить» печать не бьёт.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/lock_hinges)
+	swing_by_hand(user, seal)
+	TEST_ASSERT_EQUAL(seal.loc, target_spot, "Печать повернулась на клетку дальше от еретика.")
+	TEST_ASSERT_EQUAL(guard.loc, beyond, "Стоявшего там врага печать оттолкнула.")
+	TEST_ASSERT(seal.rehinged, "Повёрнутая печать израсходовала петли.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_lock_click) in target_spot, "Над повёрнутой печатью щёлкает замок.")
+	user.forceMove(seal_spot)
+	swing_by_hand(user, seal)
+	TEST_ASSERT_EQUAL(seal.loc, target_spot, "Повёрнутая печать второй раз не поворачивается.")
+	seal.take_damage(500, BRUTE, MELEE)
+	TEST_ASSERT(QDELETED(seal), "Повёрнутая печать разбита.")
+	TEST_ASSERT_NULL(await_lock_seal(target_spot, 0.5 SECONDS), "Повёрнутая печать не захлопывается снова.")
+	COOLDOWN_RESET(knowledge, hinge_swing)
+	user.forceMove(origin)
+	guard.forceMove(target_spot)
+	var/obj/structure/wall_piece = allocate(/obj/structure, beyond)
+	wall_piece.density = TRUE
+	wall_piece.anchored = TRUE
+	var/obj/structure/heretic_lock_seal/second = knowledge.create_seal(seal_spot, user)
+	swing_by_hand(user, second)
+	TEST_ASSERT_EQUAL(second.loc, target_spot, "Печать поворачивается и к упёртому в стену врагу.")
+	TEST_ASSERT_EQUAL(guard.loc, target_spot, "Упёртый враг остаётся на месте.")
+	TEST_ASSERT(knowledge.held_by_seals(guard), "Неоттолкнутый враг оказался в клетке печати.")
+	qdel(second)
+	var/obj/structure/heretic_lock_seal/third = knowledge.create_seal(seal_spot, user)
+	swing_by_hand(user, third)
+	TEST_ASSERT_EQUAL(third.loc, seal_spot, "На откате поворот не срабатывает.")
+	TEST_ASSERT(findtext(knowledge.lock_failure, "не готовы"), "Отказ называет откат: [knowledge.lock_failure]")
+	COOLDOWN_RESET(knowledge, hinge_swing)
+	qdel(guard)
+	var/obj/structure/blocker = allocate(/obj/structure, target_spot)
+	blocker.density = TRUE
+	swing_by_hand(user, third)
+	TEST_ASSERT_EQUAL(third.loc, seal_spot, "В стену печать не поворачивается.")
+	TEST_ASSERT(findtext(knowledge.lock_failure, "свободного пола"), "Отказ называет преграду: [knowledge.lock_failure]")
+	qdel(blocker)
+	var/obj/structure/window/pane = allocate(/obj/structure/window, seal_spot)
+	pane.setDir(EAST)
+	swing_by_hand(user, third)
+	TEST_ASSERT_EQUAL(third.loc, seal_spot, "Сквозь окно на своей клетке печать не поворачивается.")
+	TEST_ASSERT(findtext(knowledge.lock_failure, "Окно"), "Отказ называет окно: [knowledge.lock_failure]")
+	qdel(pane)
+	third.rehinged = TRUE
+	swing_by_hand(user, third)
+	TEST_ASSERT_EQUAL(third.loc, seal_spot, "Захлопнувшаяся печать не поворачивается.")
+	var/datum/eldritch_knowledge/lock_hinges/hinges = heretic.get_knowledge(/datum/eldritch_knowledge/lock_hinges)
+	TEST_ASSERT(findtext(jointext(hinges.details, " "), "«Обезоружить»") && findtext(jointext(hinges.details, " "), "[HERETIC_LOCK_HINGE_SWING_COOLDOWN / (1 SECONDS)] секунд"), "Петли описывают поворот и его откат.")
+	TEST_ASSERT(findtext(third.desc, "повернуть печать"), "Осмотр печати называет поворот.")
+
+/// Значок ключей подписывает, что сделает Хватка в текущем намерении, и обновляется каждый тик жизни.
+/datum/unit_test/heretic_lock_grasp_modes/Run()
+	var/datum/antagonist/heretic/heretic = allocate_lock_palm()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/list/expected = list(INTENT_HELP = "порог", INTENT_DISARM = "обокрасть", INTENT_GRAB = "отпереть", INTENT_HARM = "запереть")
+	for(var/intent in expected)
+		user.a_intent = intent
+		knowledge.on_life(user)
+		var/atom/movable/screen/alert/heretic_resource/indicator = user.alerts["heretic_path_resource"]
+		TEST_ASSERT(findtext(indicator?.name, expected[intent]), "Значок в намерении [intent] называет «[expected[intent]]»: [indicator?.name]")
+		var/list/resource = knowledge.get_combat_resource_data()
+		TEST_ASSERT(findtext(resource["state"], "Хватка"), "Состояние объясняет Хватку в намерении [intent]: [resource["state"]]")
+	user.a_intent = INTENT_HARM
+	var/list/harm_resource = knowledge.get_combat_resource_data()
+	TEST_ASSERT(findtext(harm_resource["state"], "болты"), "Режим вреда называет болты: [harm_resource["state"]]")
+	var/datum/antagonist/heretic/novice = allocate_heretic(locate(user.x + 2, user.y, user.z))
+	novice.selected_path = PATH_LOCK
+	novice.gain_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/datum/eldritch_knowledge/base_lock/novice_lock = novice.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	novice.owner.current.a_intent = INTENT_HARM
+	var/list/novice_resource = novice_lock.get_combat_resource_data()
+	TEST_ASSERT(findtext(novice_resource["name"], "удар"), "Без Ладони во вреде Хватка только бьёт: [novice_resource["name"]]")
+
+/// Ладонь доходит до меха и рюкзака настоящим щелчком Хватки: пилот выброшен, вещь из рюкзака в руке еретика, а над жертвой щёлкает замок-улика.
+/datum/unit_test/heretic_lock_palm_click_path/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_lock_palm(locate(origin.x + 1, origin.y + 1, origin.z))
+	var/mob/living/carbon/human/user = heretic.owner.current
+	// Пилота выбрасывает на случайную соседнюю клетку меха: мех по диагонали, чтобы пилот не врезался в еретика или жертву.
+	var/obj/vehicle/sealed/mecha/working/ripley/mech = allocate(/obj/vehicle/sealed/mecha/working/ripley, locate(origin.x + 2, origin.y + 2, origin.z))
+	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human, get_turf(mech))
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	var/obj/item/melee/touch_attack/mansus_fist/fist = allocate(/obj/item/melee/touch_attack/mansus_fist)
+	user.put_in_hands(fist)
+	user.a_intent = INTENT_HARM
+	user.next_action = 0
+	fist.melee_attack_chain(user, mech)
+	TEST_ASSERT(!(pilot in mech.occupants) && isturf(pilot.loc), "Щелчок Хваткой по меху выбрасывает пилота.")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(origin.x + 1, origin.y, origin.z))
+	victim.mock_client = new /datum/client_interface()
+	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
+	TEST_ASSERT(victim.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK), "Рюкзак надет.")
+	var/obj/item/pen/loot = allocate(/obj/item/pen)
+	TEST_ASSERT(SEND_SIGNAL(bag, COMSIG_TRY_STORAGE_INSERT, loot, null, TRUE, TRUE), "Вещь в рюкзаке.")
+	if(!QDELETED(fist))
+		qdel(fist)
+	fist = allocate(/obj/item/melee/touch_attack/mansus_fist)
+	user.put_in_hands(fist)
+	user.a_intent = INTENT_DISARM
+	user.next_action = 0
+	fist.melee_attack_chain(user, victim)
+	TEST_ASSERT(user.is_holding(loot), "Щелчок Хваткой в «Обезоружить» вынимает вещь из рюкзака, а она в [loot.loc].")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_lock_click) in get_turf(victim), "Над обокраденным щёлкает замок-улика.")
+
+/datum/unit_test/heretic_lock_hinge_swing/proc/swing_by_hand(mob/living/user, obj/structure/heretic_lock_seal/seal)
+	user.next_action = 0
+	seal.attack_hand(user, INTENT_DISARM)
+
+/// Диагональный поворот печати не протаскивает врага через лаву на углу: Move делит шаг на два прямых, и враг остаётся в клетке печати.
+/datum/unit_test/heretic_lock_hinge_swing/diagonal_hazard/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	heretic.selected_path = PATH_LOCK
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_lock)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/lock_hinges)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	knowledge.gain_combat_resource(10)
+	var/turf/seal_spot = get_step(user, NORTHEAST)
+	var/turf/target_spot = get_step(seal_spot, NORTHEAST)
+	var/obj/structure/heretic_lock_seal/seal = knowledge.create_seal(seal_spot, user)
+	TEST_ASSERT_NOTNULL(seal, "Печать стоит.")
+	allocated += seal
+	var/mob/living/carbon/human/guard = allocate(/mob/living/carbon/human, target_spot)
+	var/datum/unit_test_move_probe/probe = allocate(/datum/unit_test_move_probe)
+	probe.RegisterSignal(guard, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/unit_test_move_probe, on_moved))
+	var/list/lava = list()
+	var/list/old_types = list()
+	for(var/direction in list(NORTH, EAST))
+		var/turf/side = get_step(target_spot, direction)
+		old_types += side.type
+		lava += side.ChangeTurf(/turf/open/lava/smooth, flags = CHANGETURF_INHERIT_AIR)
+	swing_by_hand(user, seal)
+	var/crossed_lava = length(probe.visited & lava)
+	var/turf/guard_spot = get_turf(guard)
+	probe.UnregisterSignal(guard, COMSIG_MOVABLE_MOVED)
+	for(var/index in 1 to length(lava))
+		var/turf/side = lava[index]
+		side.ChangeTurf(old_types[index], flags = CHANGETURF_INHERIT_AIR)
+	TEST_ASSERT_EQUAL(seal.loc, target_spot, "Печать повернулась по диагонали.")
+	TEST_ASSERT(!crossed_lava, "Печать не протаскивает врага через лаву на углу диагонали.")
+	TEST_ASSERT_EQUAL(guard_spot, target_spot, "Враг остался в клетке печати.")
+	TEST_ASSERT(knowledge.held_by_seals(guard), "Неоттолкнутого врага держит повёрнутая печать.")
+
+/// Засов: Метка запирает комнату на 10 секунд, свой запертый шлюз пропускает еретика насквозь и остаётся на болтах, экипаж - нет, заваренный или закрытый пожарным - никого; Замок на руках раз в 30 секунд.
+/datum/unit_test/heretic_lock_subpath_bolt/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_lock_palm(origin)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/lock_release)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/obj/machinery/door/airlock/door = allocate(/obj/machinery/door/airlock, get_step(origin, EAST))
+	var/turf/beyond = get_step(get_turf(door), EAST)
+	TEST_ASSERT(knowledge.hold_bolts(door, 20 SECONDS), "Шлюз на болтах силы Замка.")
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Без Засова свой запертый шлюз не пропускает.")
+	TEST_ASSERT_EQUAL(knowledge.room_bolt_time(), HERETIC_LOCK_ROOM_BOLT_TIME, "Без Засова комната заперта на 6 секунд.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_LOCK_BOLT), "Засов выбран.")
+	var/bolt_timer = knowledge.grasp_bolts[door]
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), beyond, "Свой запертый шлюз пропускает еретика на клетку за собой.")
+	TEST_ASSERT(door.locked && door.density, "Шлюз за спиной по-прежнему закрыт на болты.")
+	TEST_ASSERT_EQUAL(knowledge.grasp_bolts[door], bolt_timer, "Таймер болтов не сбит проходом.")
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, origin)
+	crew.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(crew), origin, "Экипаж в запертый шлюз не проходит.")
+	user.Move(get_turf(door), WEST)
+	TEST_ASSERT_EQUAL(get_turf(user), beyond, "Занятая клетка за шлюзом не пускает еретика.")
+	door.unbolt()
+	TEST_ASSERT(!(door in knowledge.grasp_bolts), "Поднятые чужой рукой болты больше не свои.")
+	door.bolt()
+	crew.forceMove(get_step(origin, WEST))
+	user.Move(get_turf(door), WEST)
+	TEST_ASSERT_EQUAL(get_turf(user), beyond, "Чужие болты еретика не пропускают.")
+	door.unbolt()
+	TEST_ASSERT_EQUAL(knowledge.room_bolt_time(), 10 SECONDS, "С Засовом комната заперта на 10 секунд.")
+	TEST_ASSERT(knowledge.slam_room_door(door), "Шлюз комнаты опускает болты.")
+	TEST_ASSERT(abs(timeleft(knowledge.grasp_bolts[door]) - 10 SECONDS) <= world.tick_lag, "Болты комнаты держатся 10 секунд.")
+	TEST_ASSERT_EQUAL(knowledge.shackles_cooldown(), 30 SECONDS, "С Засовом Замок на руках раз в 30 секунд.")
+	user.forceMove(origin)
+	door.welded = TRUE
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Заваренный шлюз Засов не пропускает.")
+	door.welded = FALSE
+	var/obj/machinery/door/firedoor/closed/firedoor = allocate(/obj/machinery/door/firedoor/closed, get_turf(door))
+	TEST_ASSERT(firedoor.density, "Пожарный шлюз в проёме закрыт.")
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), origin, "Закрытый пожарный шлюз в проёме Засов не пропускает.")
+	TEST_ASSERT_NULL(knowledge.bolt_pass_landing(user, door), "Бамп в сам шлюз при закрытом пожарном тоже не пропускает.")
+	qdel(firedoor)
+	user.Move(get_turf(door), EAST)
+	TEST_ASSERT_EQUAL(get_turf(user), beyond, "Без сварки и пожарного шлюза Засов снова пропускает.")
+
+/// Отмычка: ключ от Ладони раз в 10 секунд, консоль открыта 2 минуты, порогов 6, ключ ведёт к порогу на другом этаже станции, но не с уровня вне станции.
+/datum/unit_test/heretic_lock_subpath_pick/Run()
+	var/list/fixture = allocate_lock_door_passage()
+	var/datum/antagonist/heretic/heretic = fixture["heretic"]
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = fixture["knowledge"]
+	var/obj/item/heretic_path_relic/lock_key/key = fixture["key"]
+	var/obj/machinery/door/airlock/entry = fixture["entry"]
+	var/turf/origin = fixture["origin"]
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/lock_release)
+	var/turf/deck = free_station_deck()
+	TEST_ASSERT_NOTNULL(deck, "На станции есть свободный пол.")
+	TEST_ASSERT(deck.z != origin.z, "Станция на другом уровне.")
+	var/datum/heretic_test_station_level/station_mark = new(origin.z)
+	allocated += station_mark
+	var/obj/machinery/door/airlock/far_door = allocate(/obj/machinery/door/airlock, deck)
+	TEST_ASSERT(knowledge.mark_door(user, far_door), "Шлюз на станции помечен: [knowledge.grasp_failure_reason]")
+	TEST_ASSERT(!(far_door in knowledge.door_exits(user, entry)), "Без Отмычки порог на другом этаже не предлагается.")
+	TEST_ASSERT_EQUAL(knowledge.door_limit(), HERETIC_LOCK_DOOR_LIMIT, "Без Отмычки порогов до 4.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_LOCK_PICK), "Отмычка выбрана.")
+	TEST_ASSERT_EQUAL(knowledge.door_limit(), 6, "С Отмычкой порогов до 6.")
+	TEST_ASSERT(findtext(knowledge.combat_resource_state(), "из 6"), "Значок называет предел 6: [knowledge.combat_resource_state()]")
+	TEST_ASSERT_EQUAL(knowledge.console_time(), 2 MINUTES, "С Отмычкой консоль открыта 2 минуты.")
+	var/obj/machinery/computer/secure_data/console = allocate(/obj/machinery/computer/secure_data, locate(origin.x, origin.y + 2, origin.z))
+	COOLDOWN_RESET(knowledge, resource_harvest)
+	var/keys_before = knowledge.combat_resource
+	TEST_ASSERT(knowledge.unlock_console(console, user), "Консоль отперта.")
+	var/datum/component/heretic_lock_unlocked/unlocked = console.GetComponent(/datum/component/heretic_lock_unlocked)
+	TEST_ASSERT(abs(timeleft(unlocked?.relock_timer) - 2 MINUTES) <= world.tick_lag, "Консоль открыта 2 минуты.")
+	TEST_ASSERT_EQUAL(knowledge.combat_resource, keys_before + 1, "Консоль дала ключ.")
+	TEST_ASSERT(!knowledge.harvest_key(), "Второй ключ сразу не идёт.")
+	TEST_ASSERT(abs(COOLDOWN_TIMELEFT(knowledge, resource_harvest) - 10 SECONDS) <= world.tick_lag, "С Отмычкой ключ раз в 10 секунд.")
+	qdel(unlocked)
+	TEST_ASSERT(far_door in knowledge.door_exits(user, entry), "С Отмычкой порог на другом этаже станции предлагается.")
+	knowledge.combat_resource = 2
+	TEST_ASSERT(key.door_passage(user, entry, far_door), "Ключ ведёт на другой этаж: [key.passage_failure]")
+	TEST_ASSERT_EQUAL(get_turf(user), deck, "Еретик вышел из порога на станции.")
+	TEST_ASSERT_EQUAL(knowledge.combat_resource, 1, "Переход стоит 1 ключ.")
+	user.forceMove(origin)
+	user.put_in_hands(key)
+	allocated -= station_mark
+	qdel(station_mark)
+	TEST_ASSERT(!(far_door in knowledge.door_exits(user, entry)), "С уровня вне станции Отмычка на станцию не ведёт.")
+
+/// Створ: печать раз в 5 секунд, Размыкание бьёт на 40 и отбрасывает от печати; в крепкой хватке печать встаёт под держащим, рвёт хватку и отталкивает его за 1 ключ.
+/datum/unit_test/heretic_lock_subpath_gate/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/datum/antagonist/heretic/heretic = allocate_lock_palm(origin)
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/lock_release)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_lock/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/base_lock)
+	var/obj/effect/proc_holder/spell/pointed/heretic_lock/seal/seal_spell = knowledge.seal_spell
+	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human, get_step(origin, NORTH))
+	grabber.start_pulling(user)
+	user.grippedby(grabber)
+	grabber.setGrabState(GRAB_AGGRESSIVE)
+	TEST_ASSERT(user.pulledby == grabber && grabber.grab_state >= GRAB_AGGRESSIVE, "Еретик в крепкой хватке.")
+	TEST_ASSERT(!seal_spell.can_cast(user, FALSE, TRUE), "Без Створа печать в хватке не ставится.")
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_LOCK_GATE), "Створ выбран.")
+	TEST_ASSERT(seal_spell.can_cast(user, FALSE, TRUE), "Со Створом печать ставится и в крепкой хватке.")
+	TEST_ASSERT(!seal_spell.can_target(get_step(origin, EAST), user, TRUE), "В хватке печать встаёт только под держащим.")
+	TEST_ASSERT(seal_spell.can_target(grabber, user, TRUE), "Держащий - годная цель печати.")
+	heretic.ascended = TRUE
+	TEST_ASSERT_NULL(knowledge.gate_grabber(user), "Вознёсшемуся хватка не мешает - Створ её не трогает.")
+	TEST_ASSERT(seal_spell.can_target(get_step(origin, EAST), user, TRUE), "Вознёсшийся в хватке ставит печать куда угодно: [seal_spell.heretic_failure_reason]")
+	heretic.ascended = FALSE
+	var/turf/grab_spot = get_turf(grabber)
+	knowledge.combat_resource = 2
+	seal_spell.cast(list(grabber), user)
+	TEST_ASSERT(locate(/obj/structure/heretic_lock_seal) in grab_spot, "Печать встала на клетке держащего.")
+	TEST_ASSERT_NULL(user.pulledby, "Хватка разорвана.")
+	TEST_ASSERT(get_turf(grabber) != grab_spot, "Держащего оттолкнуло с печати.")
+	TEST_ASSERT_EQUAL(knowledge.combat_resource, 1, "Печать в хватке стоит 1 ключ.")
+	TEST_ASSERT_EQUAL(seal_spell.charge_max, HERETIC_LOCK_GATE_SEAL_COOLDOWN, "Со Створом печать раз в 5 секунд.")
+	qdel(locate(/obj/structure/heretic_lock_seal) in grab_spot)
+	var/turf/seal_spot = get_step(origin, EAST)
+	TEST_ASSERT_NOTNULL(knowledge.create_seal(seal_spot, user), "Печать для Размыкания.")
+	var/turf/victim_spot = get_step(seal_spot, EAST)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, victim_spot)
+	TEST_ASSERT(knowledge.release_seals(user), "Печать разомкнута.")
+	TEST_ASSERT(abs(victim.getBruteLoss() - 40) < DAMAGE_PRECISION, "Со Створом Размыкание бьёт на 40: [victim.getBruteLoss()].")
+	TEST_ASSERT_EQUAL(get_turf(victim), get_step(victim_spot, EAST), "Размыкание отбросило цель от печати.")

@@ -69,6 +69,8 @@
 	var/datum/game_mode/dynamic/mode = null
 	/// If a role is to be considered another for the purpose of banning.
 	var/antag_flag_override = null
+	/// Use a separate opt-in while retaining the existing job ban.
+	var/antag_preference_override = null
 	/// If a ruleset type which is in this list has been executed, then the ruleset will not be executed.
 	var/list/blocking_rules = list()
 	/// The maximum amount of players required for the rule to be considered.
@@ -181,7 +183,7 @@
 		antag_fraction += ((1 + ruleset.scaled_times) * ruleset.get_antag_cap(population)) / mode.roundstart_pop_ready
 
 	for(var/i in 1 to max_scale)
-		if(antag_fraction < 0.25)
+		if(antag_fraction < DYNAMIC_SCALE_UP_ANTAG_FRACTION)
 			scaled_times += 1
 			antag_fraction += get_antag_cap(population) / mode.roundstart_pop_ready // we added new antags, gotta update the %
 
@@ -273,7 +275,7 @@
 		return TRUE
 	if(!candidate_client)
 		return FALSE
-	var/role_preference = antag_flag_override ? antag_flag_override : antag_flag
+	var/role_preference = DYNAMIC_ANTAG_PREFERENCE(src)
 	return HAS_ANTAG_PREF(candidate_client, role_preference)
 
 /// Set mode result and news report here.
@@ -328,6 +330,15 @@
 			// they're not eligible for this antag type.
 			if(!exclusive_candidate)
 				candidates.Remove(candidate_player)
+
+/// Сколько раз рулсет можно масштабировать: каждому шагу нужны свои кандидаты.
+/datum/dynamic_ruleset/roundstart/proc/max_scaled_times(population)
+	if(!scaling_cost)
+		return 0
+	return max(0, FLOOR(length(candidates) / max(1, get_antag_cap(population)), 1) - 1)
+
+/datum/dynamic_ruleset/roundstart/scale_up(population, max_scale)
+	return ..(population, min(max_scale, max_scaled_times(population)))
 
 /// Do your checks if the ruleset is ready to be executed here.
 /// Should ignore certain checks if forced is TRUE

@@ -11,6 +11,11 @@
 
 /datum/round_event_control/carp_migration/New()
 	. = ..()
+	// The shop can add the trait after the director has created its event controls.
+	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(apply_station_trait))
+
+/datum/round_event_control/carp_migration/proc/apply_station_trait()
+	SIGNAL_HANDLER
 	if(HAS_TRAIT(SSstation, STATION_TRAIT_CARP_INFESTATION))
 		weight *= 3
 		max_occurrences *= 2

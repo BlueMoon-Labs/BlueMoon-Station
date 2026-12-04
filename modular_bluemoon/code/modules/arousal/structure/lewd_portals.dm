@@ -539,22 +539,10 @@
 	var/use_skintone = owner.dna.species.use_skintones && owner.dna.features["genitals_use_skintone"]
 
 	var/obj/item/organ/genital/penis/penis_reference = owner.getorganslot(ORGAN_SLOT_PENIS)
-	if(penis_reference)
-		var/datum/sprite_accessory/S = GLOB.cock_shapes_list[penis_reference.shape]
-		if(S && S.icon_state != "none")
-			var/mutable_appearance/penis_image = mutable_appearance(S.icon, layer = ABOVE_MOB_LAYER, plane = GAME_PLANE)
-			var/aroused_state = penis_reference.aroused_state && S.alt_aroused
-			penis_image.icon_state = "[ORGAN_SLOT_PENIS]_[S.icon_state]_[penis_reference.size_to_state()][use_skintone ? "_s" : ""]_[aroused_state]_FRONT"
-			if(use_skintone)
-				penis_image.color = SKINTONE2HEX(owner.skin_tone)
-			else
-				switch(S.color_src)
-					if("cock_color")
-						penis_image.color = "#[owner.dna.features["cock_color"]]"
-			if(S.center)
-				penis_image = center_image(penis_image, S.dimension_x, S.dimension_y)
-			SET_PLANE_EXPLICIT(penis_image, GAME_PLANE, src)
-			add_overlay(penis_image)
+	var/mutable_appearance/penis_image = penis_reference?.get_display_overlay(ABOVE_MOB_LAYER)
+	if(penis_image)
+		SET_PLANE_EXPLICIT(penis_image, GAME_PLANE, src)
+		add_overlay(penis_image)
 
 	var/obj/item/organ/genital/testicles/balls_reference = owner.getorganslot(ORGAN_SLOT_TESTICLES)
 	if(balls_reference)

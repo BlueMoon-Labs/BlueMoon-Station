@@ -12663,7 +12663,7 @@
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/reagent_containers/blood/OPlus,
 /obj/item/reagent_containers/blood/jellyblood,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABMinus,
 /turf/open/floor/plasteel/dark,
 /area/security/brig)
 "jfb" = (
@@ -29802,7 +29802,7 @@
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/reagent_containers/blood/OPlus,
 /obj/item/reagent_containers/blood/jellyblood,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABPlus,
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/zone3)
 "web" = (

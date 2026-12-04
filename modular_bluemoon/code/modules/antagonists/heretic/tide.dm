@@ -26,8 +26,12 @@
 #define HERETIC_TIDE_SEA_LIFETIME (15 SECONDS)
 #define HERETIC_TIDE_SEA_PRESSURE_INTERVAL (4 SECONDS)
 #define HERETIC_TIDE_BREACH_CRAFT "tide_breach"
-#define HERETIC_TIDE_BREACH_CLUE "Вода не уходит в слив и темнее обычной."
+#define HERETIC_TIDE_SOURCES_DATIVE "раковине, душу, туалету, кулеру, баку или лотку гидропоники"
+#define HERETIC_TIDE_BREACH_CLUE "Вода не уходит в слив и темнее обычной. Перекрыть её можно гаечным ключом, сваркой, шваброй или нулевым жезлом."
 #define HERETIC_TIDE_BREACH_WATER_TIME (HERETIC_TIDE_BREACH_REFRESH * 2)
+#define HERETIC_TIDE_SPRING_CRAFT "tide_spring"
+#define HERETIC_TIDE_SPRING_CLUE "Из источника воды бьёт чёрная вода. Перекройте источник гаечным ключом, заварите сваркой, уберите шваброй или коснитесь нулевым жезлом."
+#define HERETIC_TIDE_SPRING_VOLUME 35
 #define HERETIC_TIDE_CAPTURE "tide"
 #define HERETIC_TIDE_DROWN_RANGE 4
 #define HERETIC_TIDE_DROWN_COST 2
@@ -74,25 +78,25 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	id = PATH_TIDE
 	deed_type = /datum/heretic_deed/tide
 	name = "Пучина"
-	tagline = "Прорывы у источников воды дают чёрную воду: в ней враги идут ко дну, а вы уходите в слив."
-	craft_summary = "Хватка по раковине, душу, туалету, кулеру, баку или лотку гидропоники открывает прорыв на 5 минут, их до 3."
+	tagline = "Затапливает отделы чёрной водой, топит в ней врагов и уходит в слив."
+	craft_summary = "Хватка по раковине, душу, туалету, кулеру, баку или лотку гидропоники - прорыв на 5 минут, их до 3 (Сток - 5)."
 	capture_summary = "Сброс тянет к вам, Захлёб через секунду немит, а в вашей воде кладёт на дно; сердце уводит в изнанку."
-	escape_summary = "Уйти в слив: от своего прорыва к другому за 1,5 секунды; из изнанки выходите к своему прорыву."
+	escape_summary = "Уйти в слив: от своего прорыва к другому за 1,5 секунды, на другой этаж за 3; из изнанки - к прорыву."
 	strength_points = list(
-		"Прорыв 5 минут держит чёрную воду: враги в ней мокнут и вязнут по колено, вы ходите быстрее.",
+		"Прорыв 5 минут держит чёрную воду, Хватка по нему продлевает срок; враги в ней вязнут, вы быстрее.",
 		"Сброс валит с ног и тянет врагов вплотную - сразу под Захлёб и сердце; колокол меняет его на отталкивание.",
-		"В вашей воде Захлёб кладёт цель на дно: она лежит и еле ползёт, через 5 секунд теряет сознание.",
-		"В своей изнанке весь пол - ваша вода: захлёб, начатый снаружи, кончается беспамятством внутри.",
-		"Уйти в слив доступен с первой ступени; с Тысячей саженей вы ждёте в воде и бьёте Сбросом бесплатно.",
-		"Обрушение валит с ног всю область и оставляет море; вознёсшийся заливает пол вокруг себя.",
+		"Своя вода - прорыв, метка, Течение, море, изнанка: Захлёб в ней кладёт цель на дно до беспамятства.",
+		"Уйти в слив можно с первой ступени, в том числе на другой этаж станции.",
+		"С Тысячей саженей вы лечитесь на глубине своей воды и бьёте оттуда Сбросом бесплатно.",
+		"Вознесение открывает родники в общих отсеках станции: пока они бьют, вас лечит вода прорывов, родников и моря.",
 	)
 	weakness_points = list(
-		"Прорыв виден: вода не уходит в слив; гаечный ключ или нулевой жезл по источнику его закрывают.",
-		"Захлёб срывают святая вода, нулевой жезл, растолкать за 2 секунды или 1,5 секунды на сухом полу.",
-		"Лежащую в вашей воде цель можно вытащить волоком на сухое: там вода из неё выходит.",
-		"Без второго своего прорыва на уровне уйти в слив некуда.",
-		"Лечения нет, а волны быстро расходуют давление.",
+		"Прорыв виден: вода не уходит в слив; ключ, сварка, швабра или нулевой жезл по источнику его закрывают.",
+		"Захлёб срывают 1,5 секунды на сухом (можно волоком), святая вода, нулевой жезл, растолкать за 2 секунды.",
+		"Крепкий захват и наручники отнимают силы пути; из слабого захвата в слив уйти можно, со Стоком и из крепкого.",
+		"Лечитесь только неподвижно на глубине, а волны быстро расходуют давление.",
 		"Обрушение выдаёт себя за секунду; воду вознёсшегося держат стены, окна, двери и машины.",
+		"Половодье объявляют всей станции: перекрытые родники и прорывы лишают вознёсшегося лечения.",
 	)
 	knowledge = list(
 		/datum/eldritch_knowledge/base_tide,
@@ -111,13 +115,12 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	name = "Берег без солнца"
 	summary = "Сброс давления тянет врагов волной; Хватка по источнику воды открывает прорыв с чёрной водой."
 	details = list(
-		"Нож и лист металла создают гарпунный клинок.",
+		"Нож и лист металла создают гарпунный клинок; из изнанки вы выходите к своему прорыву.",
 		"Сброс тянет врагов к вам и оставляет скользкую лужу; намокшие 8 секунд медленнее, вы на воде не скользите.",
-		"Прорыв у раковины, душа, туалета, кулера, бака или лотка гидропоники 5 минут поит чёрной водой 2 клетки.",
-		"Прорывов до 3, новый вытесняет старый; ваша смерть их не закрывает, каждый отдел засчитывается делу раз.",
-		"Вода натекает раз в 20 секунд, враги в ней вязнут по колено; гаечный ключ или нулевой жезл по источнику её закрывают.",
-		"Уйти в слив доступен сразу: 2 давления, перезарядка 60 секунд.",
-		"Из изнанки выходите к своему прорыву; весь её пол для вас - чёрная вода.",
+		"Прорыв у любого источника воды 5 минут поит чёрной водой 2 клетки.",
+		"Прорывов до 3 (со Стоком 5), новый вытесняет старый, Хватка по своему продлевает его на 5 минут; смерть их не закрывает.",
+		"Вода натекает раз в 20 секунд, враги в ней вязнут; ключ, сварка, швабра или нулевой жезл по источнику её закрывают.",
+		"Уйти в слив доступен сразу: 2 давления, перезарядка 60 секунд; на другой этаж +1 давление и 3 секунды.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	gain_text = "Море ушло, но я всё ещё слышал, как оно дышит под моими ногами."
@@ -127,11 +130,10 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	combat_resource = 2
 	combat_resource_name = "Давление"
 	resource_rules = list(
-		"Начальный запас 2 из 4, единица возвращается за 12 секунд, с Тысячей саженей быстрее.",
+		"Начальный запас 2 из 4, единица возвращается за 12 секунд, с Тысячей саженей быстрее; смерть сбрасывает запас.",
 		"Клинок даёт единицу раз в 6 секунд, Хватка глубины - 2, взрыв метки - 1.",
-		"Сброс, Захлебнуться и водоворот стоят 2, Уйти в слив - 2, с Течением 1.",
+		"Сброс, Захлебнуться и водоворот стоят 2, Уйти в слив - 2, с Течением 1, на другой этаж ещё +1; со Стоком на 1 дешевле.",
 		"Обрушение расходует весь запас, минимум 2; Сброс с глубины Тысячи саженей бесплатный.",
-		"Сброс тянет к вам, колокол переключает его на отталкивание. Смерть сбрасывает запас.",
 	)
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_tide/release
 	grasp_visual = /obj/effect/temp_visual/heretic_tide/grasp
@@ -144,6 +146,10 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/list/obj/effect/heretic_tide_puddle/sea/sea = list()
 	/// Источники с ремеслом «tide_breach», старейший первым; значение - прорыв.
 	var/list/atom/breaches = list()
+	/// Родники половодья: прорывы без срока и вне предела, значение - прорыв.
+	var/list/atom/springs = list()
+	var/spring_tide = FALSE
+	var/spring_tide_receded = FALSE
 	var/list/datum/status_effect/heretic_tide_drowning/drownings = list()
 	var/list/obj/effect/heretic_tide_current/current_cells = list()
 	var/obj/effect/proc_holder/spell/self/heretic_tide/dive/dive_power
@@ -170,6 +176,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		'modular_bluemoon/sound/heretic/tide_release3.ogg',
 	)
 	COOLDOWN_DECLARE(ascended_pressure)
+	COOLDOWN_DECLARE(drain_pull_cooldown)
 
 /datum/eldritch_knowledge/base_tide/on_body_gain(mob/living/user)
 	if(!user?.mind || tide_body == user)
@@ -207,7 +214,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/base_tide/Destroy()
 	on_body_lose(tide_body)
-	for(var/atom/source as anything in breaches.Copy())
+	for(var/atom/source as anything in drains())
 		close_breach(source)
 	return ..()
 
@@ -227,9 +234,20 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	QDEL_LIST(sea)
 	clear_current()
 
-/datum/eldritch_knowledge/base_tide/proc/can_use(mob/living/user)
+/datum/eldritch_knowledge/base_tide/proc/can_use(mob/living/user, ignore_grab = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	return !QDELETED(src) && isliving(user) && user == tide_body && !user.incapacitated() && isturf(user.loc) && heretic?.selected_path == PATH_TIDE && heretic.get_knowledge(type) == src
+	return !QDELETED(src) && isliving(user) && user == tide_body && !heretic_incapacitated(user, ignore_grab) && isturf(user.loc) && heretic?.selected_path == PATH_TIDE && heretic.get_knowledge(type) == src
+
+/// Крепкий захват называется прямо: без причины отказ выглядит как поломка.
+/datum/eldritch_knowledge/base_tide/proc/use_block_reason(mob/living/user)
+	if(can_use(user))
+		return null
+	if(isliving(user) && user == tide_body && user.pulledby?.grab_state >= GRAB_AGGRESSIVE && !heretic_incapacitated(user, TRUE))
+		return "Вас крепко держат: пока не вырветесь из захвата, силы Пучины недоступны. Из слабого захвата уйти в слив можно[subpath_is(HERETIC_SUBPATH_TIDE_DRAIN) ? ", со Стоком - и из крепкого, если стоите в своей воде" : ""]."
+	var/containment = user == tide_body ? heretic_containment_reason(user) : null
+	if(containment)
+		return containment
+	return "Способность недоступна вашему пути или текущему телу."
 
 /datum/eldritch_knowledge/base_tide/proc/grant_dive(mob/living/user)
 	if(!user.mind || !QDELETED(dive_power))
@@ -243,15 +261,82 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/datum/eldritch_knowledge/current = heretic?.get_knowledge(/datum/eldritch_knowledge/spell/tide_current)
 	return !QDELETED(current)
 
-/datum/eldritch_knowledge/base_tide/proc/dive_cost()
-	return flowing() ? HERETIC_TIDE_DIVE_FLOW_COST : HERETIC_TIDE_DIVE_COST
+/datum/eldritch_knowledge/base_tide/proc/dive_cost(atom/from_breach, atom/to_breach, mob/living/user)
+	. = flowing() ? HERETIC_TIDE_DIVE_FLOW_COST : HERETIC_TIDE_DIVE_COST
+	if(subpath_is(HERETIC_SUBPATH_TIDE_DRAIN))
+		. = max(1, . - 1)
+	. += other_floor(from_breach, to_breach) ? HERETIC_TIDE_DIVE_FLOOR_COST : 0
+	. += grab_dive(user) ? HERETIC_TIDE_DRAIN_GRAB_COST : 0
+
+/// Сток: в своей воде уход в слив рвёт и крепкую хватку.
+/datum/eldritch_knowledge/base_tide/proc/grab_dive(mob/living/user)
+	return user && user == tide_body && user.pulledby?.grab_state >= GRAB_AGGRESSIVE && subpath_is(HERETIC_SUBPATH_TIDE_DRAIN) && on_own_water(user)
+
+/datum/eldritch_knowledge/base_tide/proc/breach_limit()
+	return subpath_is(HERETIC_SUBPATH_TIDE_DRAIN) ? HERETIC_TIDE_DRAIN_BREACH_LIMIT : HERETIC_TIDE_BREACH_LIMIT
+
+/datum/eldritch_knowledge/base_tide/proc/dive_cooldown()
+	if(subpath_is(HERETIC_SUBPATH_TIDE_DRAIN))
+		return flowing() ? HERETIC_TIDE_DRAIN_DIVE_FLOW_COOLDOWN : HERETIC_TIDE_DRAIN_DIVE_COOLDOWN
+	return flowing() ? HERETIC_TIDE_DIVE_FLOW_COOLDOWN : HERETIC_TIDE_DIVE_COOLDOWN
+
+/datum/eldritch_knowledge/base_tide/proc/drown_cooldown()
+	return subpath_is(HERETIC_SUBPATH_TIDE_MAELSTROM) ? HERETIC_TIDE_MAELSTROM_DROWN_COOLDOWN : HERETIC_TIDE_DROWN_COOLDOWN
+
+/datum/eldritch_knowledge/base_tide/proc/drown_duration(mob/living/victim)
+	return subpath_is(HERETIC_SUBPATH_TIDE_MAELSTROM) && on_own_water(victim) ? HERETIC_TIDE_MAELSTROM_DROWN_DURATION : HERETIC_TIDE_DROWN_DURATION
+
+/datum/eldritch_knowledge/base_tide/proc/bell_cooldown()
+	return subpath_is(HERETIC_SUBPATH_TIDE_SURF) ? HERETIC_TIDE_SURF_BELL_COOLDOWN : HERETIC_TIDE_BELL_COOLDOWN
+
+/datum/eldritch_knowledge/base_tide/proc/well_lifetime()
+	return subpath_is(HERETIC_SUBPATH_TIDE_SURF) ? HERETIC_TIDE_SURF_WELL_LIFETIME : HERETIC_TIDE_WELL_LIFETIME
+
+/// Числа развилки на кнопках: перезарядки слива и Захлёба.
+/datum/eldritch_knowledge/base_tide/proc/refresh_subpath()
+	update_dive()
+	var/datum/antagonist/heretic/heretic = combat_resource_owner?.resolve()
+	var/datum/eldritch_knowledge/spell/tide_drown/drown = heretic?.get_knowledge(/datum/eldritch_knowledge/spell/tide_drown)
+	var/obj/effect/proc_holder/spell/drown_spell = drown?.granted_spell
+	if(!QDELETED(drown_spell))
+		var/ready = drown_spell.charge_counter >= drown_spell.charge_max
+		drown_spell.charge_max = drown_cooldown()
+		if(ready)
+			drown_spell.charge_counter = drown_spell.charge_max
+	notify_resource_changed()
+
+/datum/heretic_subpath/tide/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	tide?.refresh_subpath()
+
+/datum/heretic_subpath/tide/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_tide/tide = heretic.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	if(!QDELETED(tide))
+		tide.refresh_subpath()
+
+/datum/eldritch_knowledge/base_tide/proc/dive_time(atom/from_breach, atom/to_breach)
+	return other_floor(from_breach, to_breach) ? HERETIC_TIDE_DIVE_FLOOR_TIME : HERETIC_TIDE_DIVE_TIME
+
+/// Слив ведёт к прорывам своего уровня и других этажей той же связки уровней.
+/datum/eldritch_knowledge/base_tide/proc/drain_reaches(atom/entry, atom/exit)
+	var/turf/start = get_turf(entry)
+	var/turf/finish = get_turf(exit)
+	return start && finish && (start.z == finish.z || (finish.z in SSmapping.get_connected_levels(start.z)))
+
+/datum/eldritch_knowledge/base_tide/proc/other_floor(atom/entry, atom/exit)
+	var/turf/start = get_turf(entry)
+	var/turf/finish = get_turf(exit)
+	return start && finish && start.z != finish.z && drain_reaches(start, finish)
+
+/datum/eldritch_knowledge/base_tide/proc/drains()
+	return breaches + springs
 
 /// Течение удешевляет уход в слив; готовая способность остаётся готовой при смене перезарядки.
 /datum/eldritch_knowledge/base_tide/proc/update_dive()
 	if(QDELETED(dive_power))
 		return
 	var/ready = dive_power.charge_counter >= dive_power.charge_max
-	dive_power.charge_max = flowing() ? HERETIC_TIDE_DIVE_FLOW_COOLDOWN : HERETIC_TIDE_DIVE_COOLDOWN
+	dive_power.charge_max = dive_cooldown()
 	if(ready)
 		dive_power.charge_counter = dive_power.charge_max
 
@@ -263,7 +348,9 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	notify_resource_changed()
 
 /datum/eldritch_knowledge/base_tide/combat_resource_state()
-	return "Сброс сейчас [inward_tide ? "притягивает" : "отталкивает"]. Прорывов: [length(breaches)] из [HERETIC_TIDE_BREACH_LIMIT]."
+	. = "Сброс сейчас [inward_tide ? "притягивает" : "отталкивает"]. Прорывов: [length(breaches)] из [breach_limit()]."
+	if(spring_tide_active())
+		. += " Половодье: открыто источников - [open_sources()], они лечат вас в воде прорывов, родников и моря; след у ног не лечит."
 
 /datum/eldritch_knowledge/base_tide/on_eldritch_blade(atom/target, mob/user, proximity_flag, click_parameters)
 	if(!can_use(user) || !proximity_flag || !COOLDOWN_FINISHED(src, resource_harvest) || !heretic_can_affect(user, target, chargecost = 0))
@@ -279,12 +366,20 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		for(var/mob/living/victim in puddle.loc)
 			if(victim != user)
 				keep_soaked(victim)
-	for(var/atom/source as anything in breaches)
-		var/datum/heretic_tide_breach/breach = breaches[source]
+	for(var/atom/source as anything in drains())
+		var/datum/heretic_tide_breach/breach = breaches[source] || springs[source]
 		for(var/obj/effect/heretic_tide_puddle/breach/puddle as anything in breach.puddles)
 			for(var/mob/living/victim in puddle.loc)
 				if(victim != user)
 					keep_soaked(victim)
+	for(var/obj/effect/heretic_tide_current/cell as anything in current_cells)
+		for(var/mob/living/victim in cell.loc)
+			if(victim != user)
+				keep_soaked(victim)
+	if(submerged)
+		heretic_heal_pool(user, HERETIC_TIDE_DEPTH_HEAL)
+	if(ascension_active && spring_tide_active() && in_source_water(user))
+		heretic_heal_pool(user, open_sources() * HERETIC_TIDE_SPRING_HEAL)
 	var/in_own_sea = in_sea(user) || submerged
 	if(in_own_sea && COOLDOWN_TIMELEFT(src, ascended_pressure) > HERETIC_TIDE_SEA_PRESSURE_INTERVAL)
 		COOLDOWN_START(src, ascended_pressure, HERETIC_TIDE_SEA_PRESSURE_INTERVAL)
@@ -308,36 +403,146 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(!heretic || !can_use(user) || QDELETED(source) || !isturf(source.loc) || !is_type_in_typecache(source, water_sources))
 		return FALSE
 	if(source.GetComponent(/datum/component/heretic_craft))
-		grasp_failure_reason = (source in breaches) ? "Здесь прорыв уже открыт: выберите другой источник воды." : "На этом источнике уже лежит чужое ремесло."
+		if(source in breaches)
+			return extend_breach(source, user)
+		grasp_failure_reason = (source in springs) ? "Этот родник половодья и так не иссякнет сам." : "На этом источнике уже лежит чужое ремесло."
 		return FALSE
 	grasp_failure_reason = heretic.deed_wait_reason(heretic.deed_key_for(source))
 	if(grasp_failure_reason)
 		return FALSE
-	while(length(breaches) >= HERETIC_TIDE_BREACH_LIMIT)
+	while(length(breaches) >= breach_limit())
 		var/atom/oldest = breaches[1]
 		log_game("[key_name(user)] теряет прорыв Пучины у [oldest] ([oldest.type]) в [AREACOORD(oldest)]: его вытеснил новый.")
 		close_breach(oldest)
 	source.AddComponent(/datum/component/heretic_craft, src, HERETIC_TIDE_BREACH_CRAFT, HERETIC_TIDE_BREACH_CLUE)
-	breaches[source] = new /datum/heretic_tide_breach(source, src)
+	var/datum/heretic_tide_breach/breach = new(source, src)
+	breaches[source] = breach
+	if(spring_tide_active())
+		breach.make_permanent()
 	playsound(source, 'modular_bluemoon/sound/heretic/tide_breach.ogg', HERETIC_TIDE_BREACH_VOLUME, TRUE)
-	to_chat(user, span_eldritch("Вода в [source] больше не уходит в слив: прорыв открыт на [DisplayTimeText(HERETIC_TIDE_BREACH_LIFETIME)]. Прорывов: [length(breaches)] из [HERETIC_TIDE_BREACH_LIMIT]."))
+	to_chat(user, span_eldritch("Вода в [source] больше не уходит в слив: прорыв открыт [breach.permanent ? "до конца половодья" : "на [DisplayTimeText(HERETIC_TIDE_BREACH_LIFETIME)], Хватка по нему продлит срок"]. Прорывов: [length(breaches)] из [breach_limit()]."))
 	log_game("[key_name(user)] открывает прорыв Пучины у [source] ([source.type]) в [AREACOORD(source)].")
 	heretic.advance_deed(heretic.deed_key_for(source), source)
+	notify_resource_changed()
+	lesson_event("breach", source)
+	return TRUE
+
+/// Продлённый прорыв вытесняется последним.
+/datum/eldritch_knowledge/base_tide/proc/extend_breach(atom/source, mob/living/user)
+	var/datum/heretic_tide_breach/breach = breaches[source]
+	if(breach.permanent)
+		grasp_failure_reason = "Этот прорыв и так не закроется до конца половодья."
+		return FALSE
+	breach.extend()
+	breaches -= source
+	breaches[source] = breach
+	playsound(source, 'modular_bluemoon/sound/heretic/tide_breach.ogg', HERETIC_TIDE_BREACH_VOLUME, TRUE)
+	to_chat(user, span_eldritch("Прорыв в [source] снова полон: он продержится ещё [DisplayTimeText(HERETIC_TIDE_BREACH_LIFETIME)]."))
+	log_game("[key_name(user)] продлевает прорыв Пучины у [source] ([source.type]) в [AREACOORD(source)].")
 	notify_resource_changed()
 	return TRUE
 
 /datum/eldritch_knowledge/base_tide/proc/close_breach(atom/source)
-	if(!(source in breaches))
+	var/datum/heretic_tide_breach/breach = breaches[source] || springs[source]
+	if(!breach)
 		return
-	var/datum/heretic_tide_breach/breach = breaches[source]
+	var/craft_id = breach.spring ? HERETIC_TIDE_SPRING_CRAFT : HERETIC_TIDE_BREACH_CRAFT
 	breaches -= source
+	springs -= source
 	qdel(breach)
-	qdel(heretic_craft_on(source, HERETIC_TIDE_BREACH_CRAFT))
+	qdel(heretic_craft_on(source, craft_id))
+	if(QDELETED(src))
+		return
 	notify_resource_changed()
+	if(spring_tide_active() && !open_sources())
+		recede_spring_tide()
 
 /datum/eldritch_knowledge/base_tide/on_craft_removed(atom/crafted, craft_id)
-	if(craft_id == HERETIC_TIDE_BREACH_CRAFT)
+	if(craft_id == HERETIC_TIDE_BREACH_CRAFT || craft_id == HERETIC_TIDE_SPRING_CRAFT)
 		close_breach(crafted)
+
+/datum/eldritch_knowledge/base_tide/proc/spring_tide_active()
+	return spring_tide && !spring_tide_receded
+
+/datum/eldritch_knowledge/base_tide/proc/open_sources()
+	return length(breaches) + length(springs)
+
+/datum/eldritch_knowledge/base_tide/proc/in_own_flood(mob/living/user)
+	var/datum/component/heretic_tide_flood/flood = user?.GetComponent(/datum/component/heretic_tide_flood)
+	return !!flood?.own_puddle(user.loc)
+
+/datum/eldritch_knowledge/base_tide/proc/start_spring_tide()
+	set waitfor = FALSE
+	if(spring_tide)
+		return
+	raise_spring_tide(spring_candidates())
+
+/datum/eldritch_knowledge/base_tide/proc/spring_candidates()
+	. = list()
+	for(var/obj/machinery/machine as anything in GLOB.machines)
+		if(is_type_in_typecache(machine, water_sources) && spring_site(machine))
+			. += machine
+	for(var/obj/structure/fixture in world)
+		if(is_type_in_typecache(fixture, water_sources) && spring_site(fixture))
+			. += fixture
+		CHECK_TICK
+
+/// Родник бьёт только в общем отсеке самой станции, куда дойдёт любой: не в бриге, не в лаборатории, не в руине и не на шаттле.
+/datum/eldritch_knowledge/base_tide/proc/spring_site(atom/source)
+	if(QDELETED(source) || !isturf(source.loc) || !is_station_level(source.z) || source.GetComponent(/datum/component/heretic_craft))
+		return FALSE
+	var/area/place = get_area(source)
+	return (place.type in GLOB.the_station_areas) && heretic_station_public_area(place)
+
+/// Родники бьют сначала в разных отсеках, оставшиеся места добирают любые источники.
+/datum/eldritch_knowledge/base_tide/proc/raise_spring_tide(list/candidates)
+	if(spring_tide || QDELETED(src))
+		return 0
+	spring_tide = TRUE
+	for(var/atom/source as anything in breaches)
+		var/datum/heretic_tide_breach/breach = breaches[source]
+		breach.make_permanent()
+	var/list/shuffled = shuffle(candidates)
+	var/list/used_areas = list()
+	var/list/spring_areas = list()
+	for(var/pass in 1 to 2)
+		for(var/atom/source as anything in shuffled)
+			if(length(springs) >= HERETIC_TIDE_SPRING_COUNT)
+				break
+			if(QDELETED(source) || !isturf(source.loc) || source.GetComponent(/datum/component/heretic_craft) || !is_type_in_typecache(source, water_sources))
+				continue
+			var/area/place = get_area(source)
+			if(pass == 1 && (place in used_areas))
+				continue
+			used_areas |= place
+			open_spring(source)
+			spring_areas |= get_area_name(source, TRUE)
+	for(var/atom/source as anything in breaches)
+		spring_areas |= get_area_name(source, TRUE)
+	var/where = english_list(spring_areas)
+	log_game("[key_name(tide_body)] начинает половодье Пучины: родников [length(springs)], вечных прорывов [length(breaches)], отсеки: [where].")
+	message_admins("[key_name_admin(tide_body)] начинает половодье Пучины: родников [length(springs)], вечных прорывов [length(breaches)] ([where]).")
+	if(!open_sources())
+		spring_tide_receded = TRUE
+	else
+		priority_announce("Из раковин, душевых и других источников воды на станции бьёт чёрная вода: [where]. Пока источники открыты, вознёсшийся еретик Пучины залечивает раны, стоя в чёрной воде у прорывов и родников. Перекройте их гаечным ключом, заварите сваркой, уберите шваброй или коснитесь нулевым жезлом.", "Половодье", 'sound/misc/notice1.ogg')
+	notify_resource_changed()
+	return length(springs)
+
+/datum/eldritch_knowledge/base_tide/proc/open_spring(atom/source)
+	source.AddComponent(/datum/component/heretic_craft, src, HERETIC_TIDE_SPRING_CRAFT, HERETIC_TIDE_SPRING_CLUE)
+	springs[source] = new /datum/heretic_tide_breach(source, src, TRUE)
+	new /obj/effect/temp_visual/heretic_tide/burst(get_turf(source))
+	log_game("Половодье Пучины открывает родник у [source] ([source.type]) в [AREACOORD(source)].")
+
+/datum/eldritch_knowledge/base_tide/proc/recede_spring_tide()
+	spring_tide_receded = TRUE
+	log_game("Половодье Пучины ([key_name(tide_body)]) отступает: экипаж перекрыл все источники.")
+	message_admins("Половодье Пучины ([key_name_admin(tide_body)]) отступает: экипаж перекрыл все источники.")
+	priority_announce("Последний источник чёрной воды перекрыт. Половодье отступило: вознёсшийся еретик Пучины больше не залечивает раны в чёрной воде.", "Половодье отступило", 'sound/misc/notice2.ogg')
+	if(tide_body)
+		to_chat(tide_body, span_userdanger("Последний родник перекрыт: половодье отступило, вода больше не лечит вас."))
+	notify_resource_changed()
 
 /datum/eldritch_knowledge/base_tide/pocket_exits(mob/living/user)
 	. = list()
@@ -361,14 +566,101 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	return heretic.hunt_target_ready(victim) && on_wet_floor(victim)
 
-/// Своя вода - лужи прорывов и моря Обрушения этого знания и весь пол своей изнанки; прилив вознесения сюда не входит.
+/// Омут: тонущая цель охоты в воде другого своего прорыва этого уровня; подпись -> list("victim", "drain").
+/datum/eldritch_knowledge/base_tide/proc/drain_pull_doors(mob/living/user, atom/through)
+	. = list()
+	if(!subpath_is(HERETIC_SUBPATH_TIDE_MAELSTROM))
+		return
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/mob/living/carbon/human/victim = heretic?.hunt_target?.current
+	if(!istype(victim) || victim.stat == DEAD)
+		return
+	for(var/atom/drain as anything in drains())
+		if(drain_pull_holds(user, through, drain, victim))
+			.[heretic_unique_label(., "Прорыв - [get_area_name(drain, TRUE)]: [victim.real_name]")] = list("victim" = victim, "drain" = drain)
+
+/datum/eldritch_knowledge/base_tide/proc/drain_pull_holds(mob/living/user, atom/through, atom/drain, mob/living/victim)
+	if(through == drain || !subpath_is(HERETIC_SUBPATH_TIDE_MAELSTROM) || !can_use(user))
+		return FALSE
+	var/list/network = drains()
+	var/turf/entry = get_turf(through)
+	var/turf/exit = get_turf(drain)
+	if(!(through in network) || !(drain in network) || entry?.z != user.z || exit?.z != entry.z || get_dist(user, entry) > HERETIC_TIDE_DIVE_REACH)
+		return FALSE
+	if(QDELETED(victim) || !isturf(victim.loc) || victim.buckled || (victim.pulledby && victim.pulledby != user))
+		return FALSE
+	var/datum/heretic_tide_breach/breach = breaches[drain] || springs[drain]
+	if(!breach?.puddle_at(victim.loc))
+		return FALSE
+	for(var/datum/status_effect/heretic_tide_drowning/drowning as anything in drownings)
+		if(drowning.owner == victim)
+			return TRUE
+	return FALSE
+
+/datum/eldritch_knowledge/base_tide/proc/on_drain_hand(atom/source, mob/living/user)
+	if(!isliving(user) || user.a_intent != INTENT_HELP || !can_use(user))
+		return NONE
+	var/list/doors = drain_pull_doors(user, source)
+	if(!length(doors))
+		return NONE
+	if(!COOLDOWN_FINISHED(src, drain_pull_cooldown))
+		to_chat(user, span_warning("Слив ещё не тянет: осталось [heretic_capture_seconds_left(drain_pull_cooldown)] с."))
+		return COMPONENT_NO_ATTACK_HAND
+	INVOKE_ASYNC(src, PROC_REF(offer_drain_pull), user, source, doors)
+	return COMPONENT_NO_ATTACK_HAND
+
+/datum/eldritch_knowledge/base_tide/proc/offer_drain_pull(mob/living/user, atom/through, list/doors)
+	if(!user.client)
+		return FALSE
+	var/choice = tgui_input_list(user, "Кого утянуть через слив?", "Омут", doors)
+	if(!choice || QDELETED(src))
+		return FALSE
+	return drain_pull(user, through, choice)
+
+/// Канал идёт, пока цель тонет в воде того прорыва; перезарядка тратится только на удачу.
+/datum/eldritch_knowledge/base_tide/proc/drain_pull(mob/living/user, atom/through, choice)
+	var/list/doors = drain_pull_doors(user, through)
+	var/list/door = doors[choice]
+	if(!door)
+		to_chat(user, span_warning("У того прорыва больше некого утянуть."))
+		return FALSE
+	if(!COOLDOWN_FINISHED(src, drain_pull_cooldown))
+		to_chat(user, span_warning("Слив ещё не тянет: осталось [heretic_capture_seconds_left(drain_pull_cooldown)] с."))
+		return FALSE
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/mob/living/victim = door["victim"]
+	var/atom/drain = door["drain"]
+	var/turf/entry = get_turf(victim)
+	var/datum/callback/check = CALLBACK(src, PROC_REF(drain_pull_holds), user, through, drain, victim)
+	if(!heretic.pocket_pull_check(user, victim, entry, check, TRUE))
+		return FALSE
+	new /obj/effect/temp_visual/heretic_tide/burst(entry)
+	playsound(drain, GLOB.heretic_tide_event_sounds["drown"], HERETIC_TIDE_GURGLE_VOLUME, TRUE)
+	log_game("[key_name(user)] тянет [key_name(victim)] через слив от [drain] в [AREACOORD(drain)] к прорыву в [AREACOORD(through)].")
+	if(!heretic.pocket_pull(user, victim, entry, HERETIC_TIDE_MAELSTROM_PULL_TIME, check, "Чёрная вода у [drain] бурлит и тянет вниз.", victim_text = "Вода под вами бурлит и тянет в слив!", grip = FALSE))
+		return FALSE
+	COOLDOWN_START(src, drain_pull_cooldown, HERETIC_TIDE_MAELSTROM_PULL_COOLDOWN)
+	return TRUE
+
+/// Своя вода - лужи прорывов, родников, метки и моря этого знания, полоса Течения и весь пол своей изнанки; прилив вознесения сюда не входит.
 /datum/eldritch_knowledge/base_tide/proc/on_own_water(atom/movable/thing)
 	if(!isturf(thing?.loc))
 		return FALSE
-	if(in_own_pocket(thing))
+	if(in_own_pocket(thing) || on_own_current(thing))
 		return TRUE
 	for(var/obj/effect/heretic_tide_puddle/puddle in thing.loc)
 		if(!QDELETED(puddle) && puddle.tide_ref?.resolve() == src)
+			return TRUE
+	return FALSE
+
+/// Вода, что лечит в половодье: лужи своих прорывов и родников и своё море; след вознесения у ног и вода метки не в счёт.
+/datum/eldritch_knowledge/base_tide/proc/in_source_water(atom/movable/thing)
+	if(!isturf(thing?.loc))
+		return FALSE
+	for(var/obj/effect/heretic_tide_puddle/puddle in thing.loc)
+		if(QDELETED(puddle) || puddle.tide_ref?.resolve() != src || istype(puddle, /obj/effect/heretic_tide_puddle/sea/mark))
+			continue
+		if(istype(puddle, /obj/effect/heretic_tide_puddle/breach) || istype(puddle, /obj/effect/heretic_tide_puddle/sea))
 			return TRUE
 	return FALSE
 
@@ -397,8 +689,8 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 /datum/eldritch_knowledge/base_tide/proc/drown_block_reason(mob/living/user, atom/target, check_cost = TRUE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/required = heretic?.get_knowledge(/datum/eldritch_knowledge/spell/tide_drown)
-	if(!can_use(user) || QDELETED(required))
-		return "Способность недоступна вашему пути или текущему телу."
+	if(QDELETED(required) || !can_use(user))
+		return QDELETED(required) ? "Способность недоступна вашему пути или текущему телу." : use_block_reason(user)
 	var/reason = heretic_capture_block_reason(user, target, HERETIC_TIDE_CAPTURE)
 	if(reason)
 		return reason
@@ -438,6 +730,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		return FALSE
 	new /obj/effect/temp_visual/heretic_tide/grasp(place)
 	log_combat(user, victim, "заставляет захлебнуться водой Пучины")
+	lesson_event("drown", victim, on_own_water(victim))
 	return TRUE
 
 /datum/eldritch_knowledge/base_tide/proc/create_current(mob/living/user, atom/target)
@@ -446,7 +739,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/turf/origin = get_turf(user)
 	var/turf/destination = get_turf(target)
 	if(!can_use(user) || QDELETED(required))
-		tide_failure = "Способность недоступна вашему пути или текущему телу."
+		tide_failure = QDELETED(required) ? "Способность недоступна вашему пути или текущему телу." : use_block_reason(user)
 		return FALSE
 	if(!destination || destination == origin || destination.z != origin.z || get_dist(origin, destination) > HERETIC_TIDE_CURRENT_RANGE)
 		tide_failure = "Укажите другую клетку не дальше восьми клеток от себя."
@@ -464,6 +757,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	current_pulse_timer = addtimer(CALLBACK(src, PROC_REF(current_pulse)), HERETIC_TIDE_CURRENT_INTERVAL, TIMER_STOPPABLE)
 	playsound(origin, GLOB.heretic_tide_event_sounds["current"], 45, TRUE)
 	update_water_haste()
+	lesson_event("current", destination)
 	return TRUE
 
 /datum/eldritch_knowledge/base_tide/proc/current_path(turf/origin, turf/destination)
@@ -509,7 +803,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	update_water_haste()
 
 /datum/eldritch_knowledge/base_tide/proc/adjacent_breach(mob/living/user)
-	for(var/atom/source as anything in breaches)
+	for(var/atom/source as anything in drains())
 		var/turf/place = get_turf(source)
 		if(place?.z == user.z && get_dist(user, place) <= HERETIC_TIDE_DIVE_REACH)
 			return source
@@ -530,16 +824,16 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/containment = heretic_containment_reason(user)
 	if(containment)
 		return containment
-	if(!can_use(user))
-		return "Способность недоступна вашему пути или текущему телу."
+	if(!can_use(user, grab_dive(user)))
+		return use_block_reason(user)
+	var/list/network = drains()
 	var/turf/entry = get_turf(from_breach)
-	if(!(from_breach in breaches) || entry?.z != user.z || get_dist(user, entry) > HERETIC_TIDE_DIVE_REACH)
-		return "Встаньте вплотную к своему прорыву."
-	if(!(to_breach in breaches) || to_breach == from_breach)
+	if(!(from_breach in network) || entry?.z != user.z || get_dist(user, entry) > HERETIC_TIDE_DIVE_REACH)
+		return dive_entry_reason(user)
+	if(!(to_breach in network) || to_breach == from_breach)
 		return "Выйти можно только у другого своего прорыва."
-	var/turf/exit_place = get_turf(to_breach)
-	if(exit_place?.z != user.z)
-		return "Этот прорыв на другом уровне: слив ведёт только к прорывам на вашем уровне."
+	if(!drain_reaches(entry, to_breach))
+		return "Этот прорыв на другом уровне, не связанном с вашим: слив ведёт только по этажам одной станции."
 	if(user.buckled || user.anchored || HAS_TRAIT(user, TRAIT_NO_TELEPORT))
 		return "Вас что-то держит на месте: уйти в воду не выйдет."
 	var/turf/exit = dive_exit(to_breach)
@@ -549,9 +843,31 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/area/exit_area = get_area(exit)
 	if((origin_area.area_flags & NOTELEPORT) || (exit_area.area_flags & NOTELEPORT))
 		return "Здесь вода не пропустит: вход или выход в зоне, закрытой для телепортации."
-	if(combat_resource < dive_cost())
-		return "Нужно [dive_cost()] давления."
+	var/cost = dive_cost(from_breach, to_breach, user)
+	if(combat_resource < cost)
+		if(grab_dive(user))
+			return "Нужно [cost] давления: рывок из крепкой хватки стоит на [HERETIC_TIDE_DRAIN_GRAB_COST] дороже."
+		return other_floor(from_breach, to_breach) ? "Нужно [cost] давления: переход на другой этаж стоит на [HERETIC_TIDE_DIVE_FLOOR_COST] дороже." : "Нужно [cost] давления."
 	return null
+
+/// Почему не уйти в слив отсюда: сколько своих прорывов и где ближайший.
+/datum/eldritch_knowledge/base_tide/proc/dive_entry_reason(mob/living/user)
+	var/list/network = drains()
+	if(!length(network))
+		return "Своих прорывов нет. Откройте прорыв Хваткой Мансуса по [HERETIC_TIDE_SOURCES_DATIVE]. Слив ведёт от одного своего прорыва к другому, так что их нужно два."
+	if(length(network) == 1)
+		return "Прорыв пока один ([get_area_name(network[1], TRUE)]), а слив ведёт от одного своего прорыва к другому: откройте второй Хваткой Мансуса по [HERETIC_TIDE_SOURCES_DATIVE]."
+	var/atom/nearest
+	var/list/elsewhere = list()
+	for(var/atom/source as anything in network)
+		var/turf/place = get_turf(source)
+		if(place?.z != user.z)
+			elsewhere |= get_area_name(source, TRUE)
+		else if(!nearest || get_dist(user, place) < get_dist(user, nearest))
+			nearest = source
+	if(!nearest)
+		return "Встаньте вплотную к своему прорыву: на этом этаже их нет, все на других этажах: [english_list(elsewhere)]."
+	return "Встаньте вплотную к своему прорыву: ближайший - [nearest.name] ([get_area_name(nearest, TRUE)]), [get_dist(user, nearest)] кл. на [dir2text_ru(get_dir(user, nearest))]е."
 
 /datum/eldritch_knowledge/base_tide/proc/dive_ready(mob/living/user, atom/from_breach, atom/to_breach)
 	return !dive_failure(user, from_breach, to_breach)
@@ -564,25 +880,33 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	new /obj/effect/temp_visual/heretic_tide/wave(get_turf(user))
 	playsound(from_breach, 'modular_bluemoon/sound/heretic/tide_dive.ogg', HERETIC_TIDE_BREACH_VOLUME, TRUE)
 	var/list/sinking = heretic_tide_immerse(user, HERETIC_TIDE_WADE_CHEST)
-	var/sunk_in = do_after(user, HERETIC_TIDE_DIVE_TIME, target = from_breach, extra_checks = CALLBACK(src, PROC_REF(dive_ready), user, from_breach, to_breach))
+	var/sink_time = dive_time(from_breach, to_breach)
+	var/sunk_in = do_after(user, sink_time, target = from_breach, timed_action_flags = grab_dive(user) ? IGNORE_INCAPACITATED : NONE, extra_checks = CALLBACK(src, PROC_REF(dive_ready), user, from_breach, to_breach))
 	heretic_tide_unimmerse(sinking)
 	if(!sunk_in)
-		tide_failure = dive_failure(user, from_breach, to_breach) || "Погружение прервано: полторы секунды стойте у прорыва неподвижно."
+		tide_failure = dive_failure(user, from_breach, to_breach) || "Погружение прервано: до конца погружения стойте у прорыва неподвижно."
 		return FALSE
 	tide_failure = dive_failure(user, from_breach, to_breach)
-	var/cost = dive_cost()
+	var/cost = dive_cost(from_breach, to_breach, user)
 	if(tide_failure || !spend_combat_resource(cost))
 		return FALSE
 	var/turf/origin = get_turf(user)
 	var/turf/exit = dive_exit(to_breach)
+	var/mob/living/holder = grab_dive(user) ? user.pulledby : null
 	if(!do_teleport(user, exit, channel = TELEPORT_CHANNEL_MAGIC) || get_turf(user) != exit)
 		gain_combat_resource(cost)
 		tide_failure = "Вода не вынесла вас: у выхода что-то мешает."
 		return FALSE
+	if(holder)
+		if(holder.pulling == user)
+			holder.stop_pulling()
+		to_chat(holder, span_warning("[user] уходит в чёрную воду прямо из ваших рук!"))
+		log_combat(user, holder, "уходит в слив Пучины из крепкой хватки")
 	new /obj/effect/temp_visual/heretic_tide/burst(exit)
 	playsound(exit, 'modular_bluemoon/sound/heretic/tide_emerge.ogg', HERETIC_TIDE_BREACH_VOLUME, TRUE)
-	log_game("[key_name(user)] уходит в слив Пучины из [AREACOORD(origin)] к [to_breach] в [AREACOORD(exit)].")
+	log_game("[key_name(user)] уходит в слив Пучины из [AREACOORD(origin)] к [to_breach] в [AREACOORD(exit)][origin.z != exit.z ? " через этажи" : ""].")
 	update_water_haste()
+	lesson_event("dive", to_breach)
 	return TRUE
 
 /datum/eldritch_knowledge/base_tide/proc/line_clear(atom/start, atom/end, max_distance = HERETIC_TIDE_RANGE)
@@ -648,7 +972,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	submerged = TRUE
 	depth_water = heretic_tide_immerse(tide_body, HERETIC_TIDE_WADE_KNEE)
 	tide_body.throw_alert(HERETIC_TIDE_DEPTH_ALERT, /atom/movable/screen/alert/heretic_tide_depth)
-	tide_body.visible_message(span_warning("[tide_body] замирает, и чёрная вода поднимается вокруг него."), span_notice("Вы ушли на глубину: следующий Сброс бесплатный и бьёт на клетку дальше, давление копится быстрее. Шаг поднимет вас."))
+	tide_body.visible_message(span_warning("[tide_body] замирает, и чёрная вода поднимается вокруг него: раны под ней затягиваются, пока он стоит."), span_notice("Вы ушли на глубину: раны затягиваются, следующий Сброс бесплатный и бьёт на клетку дальше, давление копится быстрее. Шаг поднимет вас."))
 	playsound(tide_body, 'modular_bluemoon/sound/heretic/tide_dive.ogg', HERETIC_TIDE_GURGLE_VOLUME, TRUE, SILENCED_SOUND_EXTRARANGE)
 	return TRUE
 
@@ -669,9 +993,13 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			continue
 		var/obj/effect/heretic_tide_puddle/sea/puddle
 		for(var/obj/effect/heretic_tide_puddle/sea/existing in tile)
-			if(existing.tide_ref?.resolve() == src)
-				puddle = existing
-				break
+			if(existing.tide_ref?.resolve() != src)
+				continue
+			if(istype(existing, /obj/effect/heretic_tide_puddle/sea/mark))
+				qdel(existing)
+				continue
+			puddle = existing
+			break
 		if(puddle)
 			puddle.refresh()
 		else
@@ -680,6 +1008,20 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			if(victim != tide_body)
 				keep_soaked(victim)
 	update_water_haste()
+
+/// Взрыв метки выплёскивает под целью клетку своей воды; уже стоящую свою воду он не подменяет.
+/datum/eldritch_knowledge/base_tide/proc/pool_under(mob/living/victim)
+	var/turf/open/place = victim.loc
+	if(!istype(place) || isgroundlessturf(place) || istype(place, /turf/open/lava))
+		return null
+	for(var/obj/effect/heretic_tide_puddle/puddle in place)
+		if(QDELETED(puddle) || puddle.tide_ref?.resolve() != src)
+			continue
+		if(istype(puddle, /obj/effect/heretic_tide_puddle/sea/mark))
+			puddle.refresh()
+		return puddle
+	. = new /obj/effect/heretic_tide_puddle/sea/mark(place, src)
+	keep_soaked(victim)
 
 /datum/eldritch_knowledge/base_tide/proc/wet_floor(turf/open/place)
 	if(!istype(place) || isspaceturf(place) || istype(place, /turf/open/lava))
@@ -697,14 +1039,22 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			break
 		var/turf/destination = get_step(victim, direction)
 		if(!destination || !isopenturf(destination) || destination.is_blocked_turf(exclude_mobs = TRUE))
-			if(!collide)
-				break
-			victim.adjustBruteLoss(HERETIC_TIDE_COLLISION_DAMAGE)
-			victim.Knockdown(1.5 SECONDS)
-			new /obj/effect/temp_visual/heretic_tide/burst(get_turf(victim))
+			if(collide)
+				slam(victim)
 			break
 		if(!step(victim, direction))
 			break
+
+/datum/eldritch_knowledge/base_tide/proc/slam(mob/living/victim)
+	victim.adjustBruteLoss(HERETIC_TIDE_COLLISION_DAMAGE)
+	victim.Knockdown(1.5 SECONDS)
+	new /obj/effect/temp_visual/heretic_tide/burst(get_turf(victim))
+
+/// Прибой: прижатого волной к преграде откат бьёт о неё ещё раз.
+/datum/eldritch_knowledge/base_tide/proc/pinned_by_wave(mob/living/victim, turf/center)
+	var/direction = get_dir(center, victim)
+	var/turf/behind = direction && get_step(victim, direction)
+	return direction && (!behind || !isopenturf(behind) || behind.is_blocked_turf(exclude_mobs = TRUE))
 
 /datum/eldritch_knowledge/base_tide/proc/release(mob/living/user, ascended_wave = FALSE)
 	if(!can_use(user))
@@ -724,6 +1074,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(ascended_wave)
 		voice_fx(center, wave_radius)
 		GLOB.heretic_sky.event(heretic?.get_knowledge(/datum/eldritch_knowledge/final_eldritch/tide_final))
+	var/list/hit = list()
 	for(var/mob/living/victim in range(wave_radius, center))
 		if(!isturf(victim.loc) || !line_clear(center, victim, wave_radius) || !heretic_can_affect(user, victim))
 			continue
@@ -736,12 +1087,34 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		move_with_tide(victim, center, inward_tide, ascended_wave ? 3 : 2)
 		wet_floor(get_turf(victim))
 		victim.Knockdown(ascended_wave ? 3 SECONDS : 2.5 SECONDS)
+		hit += WEAKREF(victim)
 		log_combat(user, victim, "поражает приливной волной")
 	for(var/turf/tile in range(wave_radius, center))
 		if(line_clear(center, tile, wave_radius))
 			wet_floor(tile)
 			wave_fx(tile, center)
 	playsound(center, release_sound(), HERETIC_TIDE_RELEASE_VOLUME, TRUE)
+	if(length(hit) && subpath_is(HERETIC_SUBPATH_TIDE_SURF))
+		addtimer(CALLBACK(src, PROC_REF(backwash), center, inward_tide, hit, tide_generation), HERETIC_TIDE_SURF_BACKWASH_DELAY)
+	return TRUE
+
+/// Прибой: откат бьёт прижатых волной о преграду, остальных тащит на клетку против волны; стоящих вплотную к еретику не трогает, чтобы притяжение доводило до Хватки.
+/datum/eldritch_knowledge/base_tide/proc/backwash(turf/center, inward, list/hit, generation)
+	if(QDELETED(src) || generation != tide_generation || !tide_body || !subpath_is(HERETIC_SUBPATH_TIDE_SURF))
+		return FALSE
+	for(var/datum/weakref/ref as anything in hit)
+		var/mob/living/victim = ref.resolve()
+		if(QDELETED(victim) || victim.stat == DEAD || !isturf(victim.loc) || victim.z != center.z || !heretic_can_affect(tide_body, victim, chargecost = 0))
+			continue
+		if(victim.anchored || victim.buckled || (tide_body.z == victim.z && get_dist(tide_body, victim) <= 1))
+			continue
+		if(!inward && pinned_by_wave(victim, center))
+			slam(victim)
+		else
+			move_with_tide(victim, center, !inward)
+		new /obj/effect/temp_visual/heretic_tide/wave(get_turf(victim))
+		log_combat(tide_body, victim, "откатывает волной Прибоя")
+	playsound(center, release_sound(), HERETIC_TIDE_GURGLE_VOLUME, TRUE)
 	return TRUE
 
 /datum/eldritch_knowledge/base_tide/proc/release_sound()
@@ -873,7 +1246,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(sinking)
 		return HERETIC_TIDE_WADE_CHEST
 	var/datum/eldritch_knowledge/base_tide/tide = tide_ref?.resolve()
-	if(tide?.in_own_pocket(owner))
+	if(tide?.in_own_pocket(owner) || tide?.on_own_current(owner))
 		return HERETIC_TIDE_WADE_KNEE
 	for(var/obj/effect/heretic_tide_puddle/puddle in owner.loc)
 		if(!QDELETED(puddle))
@@ -942,6 +1315,8 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(tide?.can_use(tide.tide_body) && heretic_can_affect(tide.tide_body, owner, chargecost = 0))
 		owner.adjustBruteLoss(8)
 		owner.adjustStaminaLoss(12)
+		tide.pool_under(owner)
+		tide.lesson_event("mark", owner)
 	return ..()
 
 /obj/structure/heretic_tide_well
@@ -971,7 +1346,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(QDELETED(tide))
 		return INITIALIZE_HINT_QDEL
 	tide_ref = WEAKREF(tide)
-	expires_at = world.time + HERETIC_TIDE_WELL_LIFETIME
+	expires_at = world.time + tide.well_lifetime()
 	COOLDOWN_START(src, well_pulse, HERETIC_TIDE_WELL_INTERVAL)
 	START_PROCESSING(SSobj, src)
 
@@ -1056,7 +1431,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/item/heretic_path_relic/tide_bell
 	name = "drowned bell"
-	desc = "Водолазный колокол, умещающийся в ладони. Применение в руке переключает Сброс давления с притяжения на отталкивание и обратно. Щелчок по своей воронке в пяти клетках обращает её наружу или обратно. Наружное течение отталкивает на клетку с 6 ушибами и 8 урона выносливости, без падения и удара о стену. Срок жизни воронки сохраняется. Общая перезарядка — 10 секунд."
+	desc = "Водолазный колокол, умещающийся в ладони. Применение в руке переключает Сброс давления с притяжения на отталкивание и обратно. Щелчок по своей воронке в пяти клетках обращает её наружу или обратно: наружное течение отталкивает на клетку с 6 ушибами и 8 урона выносливости, без падения. Общая перезарядка - 10 секунд, с Прибоем - 3."
 	icon_state = "tide_bell"
 
 /obj/item/heretic_path_relic/tide_bell/attack_self(mob/living/user)
@@ -1075,7 +1450,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	well.outward = !well.outward
 	well.color = well.outward ? "#7fb9c8" : initial(well.color)
 	well.desc = well.outward ? "Вода расходится от центра. Раз в две секунды течение отталкивает на клетку, нанося 6 ушибов и 8 урона выносливости без падения. Разбейте воронку или коснитесь нулевым жезлом, чтобы оборвать течение." : initial(well.desc)
-	COOLDOWN_START(src, relic_cooldown, 10 SECONDS)
+	COOLDOWN_START(src, relic_cooldown, tide.bell_cooldown())
 	well.visible_message(span_warning("[well] меняет течение: вода теперь [well.outward ? "расходится от центра" : "стягивается в воронку"]!"))
 	playsound(well, 'modular_bluemoon/sound/heretic/tide_bell.ogg', 45, FALSE)
 	return TRUE
@@ -1087,7 +1462,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		return FALSE
 	tide.inward_tide = !tide.inward_tide
 	tide.notify_resource_changed()
-	COOLDOWN_START(src, relic_cooldown, 10 SECONDS)
+	COOLDOWN_START(src, relic_cooldown, tide.bell_cooldown())
 	to_chat(user, span_eldritch("Колокол зовёт [tide.inward_tide ? "прилив: Сброс притягивает противников" : "отлив: Сброс отталкивает противников"]."))
 	new /obj/effect/temp_visual/heretic_tide/wave(get_turf(user))
 	flick("tide_bell_ring", src)
@@ -1244,11 +1619,14 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 /obj/effect/proc_holder/spell/self/heretic_tide/can_cast(mob/user, skipcharge, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_tide/tide = heretic?.get_knowledge(/datum/eldritch_knowledge/base_tide)
-	return ..() && heretic_check(user, tide?.can_use(user), silent, "Способность недоступна вашему пути или текущему телу.")
+	return ..() && heretic_check(user, tide?.can_use(user, ignores_grab(tide, user)), silent, tide?.use_block_reason(user) || "Способность недоступна вашему пути или текущему телу.")
+
+/obj/effect/proc_holder/spell/self/heretic_tide/proc/ignores_grab(datum/eldritch_knowledge/base_tide/tide, mob/living/user)
+	return FALSE
 
 /obj/effect/proc_holder/spell/self/heretic_tide/release
 	name = "Сброс давления"
-	desc = "За 2 давления волна в двух клетках: 18 ушибов, 24 урона выносливости, падение на 2,5 секунды, и враги притягиваются к вам вплотную. Колокол меняет притяжение на отталкивание на две клетки, тогда упор в стену добавляет 8 ушибов. С глубины Тысячи саженей Сброс бесплатный и бьёт на клетку дальше."
+	desc = "За 2 давления волна в двух клетках: 18 ушибов, 24 урона выносливости, падение на 2,5 секунды, и враги притягиваются к вам вплотную. Колокол меняет притяжение на отталкивание на две клетки, тогда упор в стену добавляет 8 ушибов. С глубины Тысячи саженей Сброс бесплатный и бьёт на клетку дальше. С Прибоем через секунду волна откатывает: прижатого к стене бьёт о неё снова (8 ушибов и падение на 1,5 секунды), остальных тащит на клетку назад и так же бьёт о преграду на пути; стоящих вплотную к вам откат не трогает."
 	summary = "Волна в 2 клетках: 18 ушибов, 24 выносливости, падение на 2,5 секунды и притяжение к вам; 2 давления."
 	charge_max = 15 SECONDS
 
@@ -1285,7 +1663,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 /obj/effect/proc_holder/spell/pointed/heretic_tide/can_cast(mob/user, skipcharge, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_tide/tide = heretic?.get_knowledge(/datum/eldritch_knowledge/base_tide)
-	return ..() && heretic_check(user, tide?.can_use(user), silent, "Способность недоступна вашему пути или текущему телу.")
+	return ..() && heretic_check(user, tide?.can_use(user), silent, tide?.use_block_reason(user) || "Способность недоступна вашему пути или текущему телу.")
 
 /obj/effect/proc_holder/spell/pointed/heretic_tide/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -1297,7 +1675,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_tide/well
 	name = "Чёрный водоворот"
-	desc = "За 2 давления воронка на 12 секунд в 5 клетках: первый удар в 2 клетках сбивает и притягивает, затем каждые 2 секунды тянет и бьёт. У неё 60 прочности, она работает, пока вы в 7 клетках без преград. Защищённого от магии не трогает и снимает с его защиты не больше одного заряда."
+	desc = "За 2 давления воронка на 12 секунд (с Прибоем 16) в 5 клетках: первый удар в 2 клетках сбивает и притягивает, затем каждые 2 секунды тянет и бьёт. У неё 60 прочности, она работает, пока вы в 7 клетках без преград. Защищённого от магии не трогает и снимает с его защиты не больше одного заряда."
 	summary = "Воронка на 12 секунд тянет и бьёт врагов в 2 клетках; 2 давления."
 	charge_max = 30 SECONDS
 	action_icon_state = "tide_well"
@@ -1335,7 +1713,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_tide/drown
 	name = "Захлебнуться"
-	desc = "За 2 давления вода секунду смыкается вокруг цели на мокром полу в 4 клетках. Если цель не сошла с клетки, она 5 секунд захлёбывается: ни голоса, ни рации, 6 удушья в секунду, за захлёб до 30. В вашей воде - прорыв, море, изнанка - захлёб тянет на дно: цель лежит и еле ползёт. Если к концу она ещё на мокром полу, то теряет сознание на 10 секунд. Захват рвётся, если цель полторы секунды пробудет на сухом полу, выпьет святой воды или её обольют ею, коснутся нулевым жезлом, растолкают за 2 секунды или у неё окажется защита от магии."
+	desc = "За 2 давления вода секунду смыкается вокруг цели на мокром полу в 4 клетках. Не сошедшая с клетки цель 5 секунд захлёбывается: ни голоса, ни рации, за захлёб до 30 удушья (с Омутом в вашей воде - до 42). В вашей воде её тянет на дно, а если к концу ещё на мокром полу - теряет сознание на 10 секунд. Срывают полторы секунды на сухом, святая вода, нулевой жезл, защита от магии; растолкать - за 2 секунды. С Омутом захлёб в вашей воде длится 7 секунд, перезарядка 30 секунд; помощь по своему прорыву утягивает в изнанку цель охоты, что тонет у другого вашего прорыва."
 	summary = "Через секунду цель на мокром полу 5 секунд захлёбывается, в вашей воде лежит на дне; 2 давления."
 	range = HERETIC_TIDE_DROWN_RANGE
 	charge_max = HERETIC_TIDE_DROWN_COOLDOWN
@@ -1359,8 +1737,8 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_tide/current
 	name = "Течение"
-	desc = "На 20 секунд пускает полосу течения от вас к клетке не дальше 8 клеток: раз в секунду она сносит лежащих и брошенные вещи, а вас ускоряет. Давление не тратит, перезарядка 30 секунд."
-	summary = "Полоса течения на 20 секунд сносит лежащих и вещи и ускоряет вас."
+	desc = "На 20 секунд пускает полосу течения от вас к клетке не дальше 8 клеток. Полоса - ваша вода: враги на ней мокнут, Захлёб на ней тянет на дно. Раз в секунду она сносит лежащих и брошенные вещи, а вас ускоряет. Давление не тратит, перезарядка 30 секунд."
+	summary = "Полоса вашей воды на 20 секунд: мочит врагов, сносит лежащих и вещи, ускоряет вас."
 	range = HERETIC_TIDE_CURRENT_RANGE
 	charge_max = HERETIC_TIDE_CURRENT_COOLDOWN
 	active_msg = "Укажите, куда потечёт вода."
@@ -1378,26 +1756,34 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_tide/dive
 	name = "Уйти в слив"
-	desc = "Вплотную к своему прорыву выберите другой свой прорыв на этом уровне: через полторы секунды вы выходите у него. Стоит 2 давления, перезарядка 60 секунд; со знанием «Течение» - 1 давление и 30 секунд."
-	summary = "От своего прорыва к другому за 1,5 секунды; 2 давления, с Течением 1."
+	desc = "Вплотную к своему прорыву выберите другой свой прорыв: через полторы секунды вы выходите у него. Стоит 2 давления, перезарядка 60 секунд; со знанием «Течение» - 1 давление и 30 секунд. Прорыв на другом этаже той же станции: +1 давление и 3 секунды погружения. Работает из слабого захвата, но не из крепкого. Со Стоком уход на 1 давление дешевле (не меньше 1), перезарядка 40 секунд, с Течением 20; стоя в своей воде, вы уходите и из крепкого захвата за 1 давление сверху."
+	summary = "От своего прорыва к другому за 1,5 секунды, на другой этаж за 3; 2 давления, с Течением 1."
 	charge_max = HERETIC_TIDE_DIVE_COOLDOWN
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "tide_dive"
+
+/obj/effect/proc_holder/spell/self/heretic_tide/dive/ignores_grab(datum/eldritch_knowledge/base_tide/tide, mob/living/user)
+	return tide?.grab_dive(user)
 
 /obj/effect/proc_holder/spell/self/heretic_tide/dive/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_tide/tide = heretic?.get_knowledge(/datum/eldritch_knowledge/base_tide)
 	var/atom/from_breach = tide?.adjacent_breach(user)
 	if(!from_breach)
-		heretic_revert_cast(user, "Встаньте вплотную к своему прорыву.")
+		heretic_revert_cast(user, tide?.dive_entry_reason(user) || "Способность недоступна вашему пути.")
 		return
 	var/list/exits = list()
-	for(var/atom/source as anything in tide.breaches)
+	var/list/stack = SSmapping.get_connected_levels(user.z)
+	for(var/atom/source as anything in tide.drains())
 		var/turf/place = get_turf(source)
-		if(source != from_breach && place?.z == user.z)
-			exits["[length(exits) + 1]. [source.name]: [get_area_name(source, TRUE)]"] = source
+		if(source == from_breach || !tide.drain_reaches(user, place))
+			continue
+		var/floor = ""
+		if(place.z != user.z)
+			floor = stack.Find(place.z) > stack.Find(user.z) ? " (этаж выше, +[HERETIC_TIDE_DIVE_FLOOR_COST] давления)" : " (этаж ниже, +[HERETIC_TIDE_DIVE_FLOOR_COST] давления)"
+		exits["[length(exits) + 1]. [source.name]: [get_area_name(source, TRUE)][floor]"] = source
 	if(!length(exits))
-		heretic_revert_cast(user, "Нужен второй прорыв на этом же уровне: выйти можно только у другого своего прорыва.")
+		heretic_revert_cast(user, "Нужен второй прорыв на этом уровне или на другом этаже станции: выйти можно только у другого своего прорыва.")
 		return
 	var/choice = length(exits) == 1 ? exits[1] : tgui_input_list(user, "У какого прорыва выйти?", name, exits)
 	if(QDELETED(src))
@@ -1435,11 +1821,10 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	details = list(
 		"Цель в 4 клетках по открытой линии должна стоять в вашей воде или в водяной луже, хоть от Сброса; мокрой одежды мало.",
 		"Вода смыкается секунду: если цель сошла с клетки, захлёба нет, давление потрачено.",
-		"Цель немеет: ни голоса, ни рации; 6 удушья в секунду, за захлёб до 30, выше 50 не поднимает и не убивает.",
-		"В вашей воде - прорыв, море, изнанка - захлёб тянет на дно: цель лежит и еле ползёт, пока не выберется.",
-		"Если к концу цель на мокром полу, она без сознания 10 секунд; сердце уводит её с первой секунды захлёба.",
+		"Цель немеет: ни голоса, ни рации; 6 удушья в секунду, за захлёб до 30 (Омут - 42), выше 50 не поднимает и не убивает.",
+		"В вашей воде - прорыв, метка, Течение, море, изнанка - захлёб тянет на дно: цель лежит и еле ползёт.",
 		"Срывают 1,5 секунды на сухом, святая вода в крови или облитие, жезл, растолкать за 2 секунды, антимагия, ваша смерть.",
-		"Потом цель до минуты невосприимчива к захлёбу, к любому захвату - 15 секунд. Перезарядка 40 секунд.",
+		"Сердце уводит цель с первой секунды захлёба; потом она минуту к нему невосприимчива. Перезарядка 40 секунд, с Омутом 30.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Я держал его под водой не руками. Вода сама помнила, как держать."
@@ -1449,11 +1834,12 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/tide_mark
 	name = "Метка Пучины"
-	summary = "Хватка ставит метку на 15 секунд, удар гарпуном её взрывает."
+	summary = "Хватка ставит метку на 15 секунд; удар гарпуном её взрывает и разливает под целью вашу воду."
 	details = list(
 		"На груди цели висит якорь чёрной воды; удар гарпуном обрывает его на дно.",
-		"Взрыв: 8 ушибов и 12 выносливости.",
-		"Владелец клинка получает единицу давления.",
+		"Взрыв: 8 ушибов, 12 выносливости и единица давления владельцу клинка.",
+		"Под целью на 9 секунд остаётся клетка вашей чёрной воды: она мочит, а Захлёб на ней тянет на дно.",
+		"Так полный Захлёб возможен вдали от раковин; сошедшая с клетки цель из воды выходит.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Вода отступила, оставив на коже очертания невозможного берега."
@@ -1476,8 +1862,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		"Применение в руке переключает Сброс с притяжения на отталкивание на 2 клетки и обратно; упор в стену - 8 ушибов.",
 		"Щелчок по своей воронке в 5 клетках обращает её наружу или обратно.",
 		"Наружное течение раз в 2 секунды отталкивает на клетку: 6 ушибов, 8 выносливости, без падения.",
-		"Переключение не даёт лишнего пульса и не продлевает воронку.",
-		"Давление не тратится, общая перезарядка 10 секунд; колокол один и слушается только создателя.",
+		"Давление не тратится, перезарядка 10 секунд, с Прибоем 3; колокол один и слушается только создателя.",
 	)
 	role = HERETIC_ROLE_RELIC
 	gain_text = "В затонувшем храме всё ещё звонят к утренней службе."
@@ -1494,9 +1879,10 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/spell/tide_current
 	name = "Течение"
-	summary = "Полоса течения на 20 секунд сносит лежащих и вещи, ускоряет вас и удешевляет уход в слив."
+	summary = "Полоса вашей воды на 20 секунд сносит лежащих и вещи, ускоряет вас и удешевляет уход в слив."
 	details = list(
-		"Укажите клетку не дальше 8 клеток: полоса ложится от вас к ней.",
+		"Укажите клетку не дальше 8 клеток: полоса ложится от вас к ней и считается вашей водой.",
+		"Враги на полосе мокнут, Захлёб на ней тянет на дно, а утопающего течение уносит к концу полосы.",
 		"Раз в секунду сносит лежащих и брошенные вещи на клетку; стоящих, пристёгнутых и защищённых антимагией не трогает.",
 		"Стены, закрытые двери, окна и машины обрывают полосу; новое течение заменяет прежнее.",
 		"Без давления, перезарядка 30 секунд.",
@@ -1521,7 +1907,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 		"Первый удар в 2 клетках: 12 ушибов, 18 выносливости, падение на 1,5 секунды и притяжение.",
 		"Каждые 2 секунды тянет врагов на клетку: на краю бьёт на 6 ушибов и 8 выносливости, у центра - на 12 и 12 и валит с ног.",
 		"У воронки 60 прочности, нулевой жезл её разрушает; она работает, пока вы в 7 клетках от неё без преград.",
-		"Защищённого от магии воронка не трогает и за всю жизнь снимает с его защиты один заряд.",
+		"Защищённого от магии воронка не трогает.",
 		"Одновременно одна, перезарядка 30 секунд.",
 	)
 	role = HERETIC_ROLE_ATTACK
@@ -1532,13 +1918,11 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/tide_depth
 	name = "Тысяча саженей"
-	summary = "Запас давления растёт до 5; неподвижно в своей воде вы уходите на глубину и бьёте оттуда Сбросом даром."
+	summary = "Запас давления до 5; неподвижно в своей воде вы уходите на глубину: там лечитесь и бьёте Сбросом даром."
 	details = list(
-		"Постойте 2 секунды неподвижно в своей воде - прорыв, море или изнанка: вы уходите на глубину.",
-		"На глубине давление возвращается раз в 4 секунды, экипаж видит вас по колено в чёрной воде.",
+		"Постойте 2 секунды неподвижно в своей воде - прорыв, метка, Течение, море или изнанка: вы уходите на глубину.",
+		"На глубине вы лечите 2 ушиба или ожога в секунду, давление возвращается раз в 4 секунды; вас видно по колено в воде.",
 		"Сброс с глубины бесплатный и бьёт на клетку дальше; он или любой шаг поднимают вас.",
-		"Запас 5, единица за 10 секунд; улучшения: запас 6 и 7, восстановление за 8 и 6 секунд.",
-		"Вознесение даёт запас 8 и восстановление за 4 секунды.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "У глубины нет дна. Есть лишь предел того, что я готов вместить."
@@ -1562,7 +1946,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	summary = "Весь запас давления обрушивается на область, затем разливается море на 15 секунд."
 	details = list(
 		"Через секунду подготовки область радиусом 2 в 5 клетках: 20 ушибов + 6 за давление, падение на 2 секунды.",
-		"Выносливость: 20 + 3 за давление; при полном начальном запасе это 44 ушиба и 32 выносливости.",
+		"Выносливость: 20 + 3 за давление.",
 		"Море радиусом 4: враги мокнут и замедляются, вы быстрее и получаете давление раз в 4 секунды.",
 		"Вода не проходит сквозь стены, окна, закрытые двери и машины.",
 		"Нужно не меньше 2 давления; в подготовке можно сместиться на 2 клетки, область стоит на месте.",
@@ -1577,15 +1961,14 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/final_eldritch/tide_final
 	name = "Владыка Пучины"
-	summary = "Пол вокруг вас заливает чёрная вода, давление растёт, открывается Голос Пучины."
+	summary = "Половодье по всей станции, вода у ваших ног, давление растёт, открывается Голос Пучины."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место обряда, он длится 30 секунд.",
-		"Общая стойкость вознесения, запас давления 8, единица за 4 секунды.",
-		"Каждые 2 секунды вода заливает пол в 2 клетках, шаги оставляют лужи; без обновления вода уходит за 4 секунды.",
-		"Стены, закрытые двери, окна и машины воду держат, столы и перила пропускают.",
-		"Враги в воде мокнут на 8 секунд и замедляются, пока стоят в ней; вы по ней быстрее, пол не скользкий.",
+		"Запас давления 8, единица за 4 секунды; пол в 2 клетках вокруг вас залит водой.",
+		"Половодье: прорывы не иссякают, в 6 источниках воды общих отсеков - коридоров, уборных, бара - бьют родники.",
+		"Каждый открытый прорыв или родник лечит вас на 0,5 в секунду в воде прорывов, родников и моря; след у ног - нет.",
+		"Экипаж закрывает источники ключом, сваркой, шваброй или нулевым жезлом; последний закрытый кончает половодье.",
 		"Голос Пучины раз в 30 секунд: 30 ушибов, 40 выносливости, падение на 3 секунды и снос на 3 клетки.",
-		"Пристёгнутых и закреплённых волна не сносит. Смерть снимает усиления, оживление возвращает.",
 	)
 	role = HERETIC_ROLE_ASCENSION
 	gain_text = "Берег исчез. Осталось только моё дыхание, и море дышало вместе со мной. Теперь оно разливалось у моих ног, куда бы я ни шёл."
@@ -1606,6 +1989,21 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	tide.ascension_active = TRUE
 	tide.update_capacity()
 	user.AddComponent(/datum/component/heretic_tide_flood, tide)
+
+/// Половодье начинается один раз, с самого обряда: оживление и смена тела его не повторяют.
+/datum/eldritch_knowledge/final_eldritch/tide_final/on_finished_recipe(mob/living/user, list/atoms, loc)
+	. = ..()
+	if(!. || simulated)
+		return
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_tide/tide = heretic?.get_knowledge(/datum/eldritch_knowledge/base_tide)
+	tide?.start_spring_tide()
+
+/datum/eldritch_knowledge/final_eldritch/tide_final/on_ascended_examine(datum/source, mob/examiner, list/examine_list)
+	. = ..()
+	var/datum/eldritch_knowledge/base_tide/tide = tide_knowledge_ref?.resolve()
+	if(tide?.spring_tide_active() && tide.open_sources())
+		examine_list += span_warning("Раны на нём затягиваются чёрной водой: пока из источников воды на станции бьют родники и открыты его прорывы, он лечится, стоя в их воде или в обрушенном море. Источников открыто: [tide.open_sources()]. Перекройте их ключом, сваркой, шваброй или нулевым жезлом.")
 
 /datum/eldritch_knowledge/final_eldritch/tide_final/on_body_lose(mob/living/user)
 	var/mob/living/body = applied_body || user
@@ -1828,9 +2226,14 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	if(tide && arrived != tide.tide_body)
 		tide.keep_soaked(arrived)
 
+/// Вода из взорванной метки: одна клетка ненадолго, но это своя вода, и Захлёб на ней тянет на дно.
+/obj/effect/heretic_tide_puddle/sea/mark
+	desc = "Чёрная вода выплеснулась из метки Пучины и стоит лужей на одной клетке. Вошедший в неё намокает и замедляется, а захлёбывающегося она тянет на дно. Через несколько секунд вода уходит."
+	lifetime = HERETIC_TIDE_MARK_WATER_TIME
+
 /// Вода прорыва держится, пока источник открыт: прорыв обновляет её раньше, чем она уйдёт.
 /obj/effect/heretic_tide_puddle/breach
-	desc = "Чёрная вода натекла из прорыва и не уходит в слив. Вошедший в неё намокает и замедляется. Прорыв закрывают гаечным ключом или нулевым жезлом по источнику воды."
+	desc = "Чёрная вода натекла из прорыва и не уходит в слив. Вошедший в неё намокает и замедляется. Прорыв закрывают гаечным ключом, сваркой, шваброй или нулевым жезлом по источнику воды."
 	lifetime = HERETIC_TIDE_BREACH_WATER_TIME
 	var/datum/weakref/breach_ref
 
@@ -1861,13 +2264,22 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/list/obj/effect/heretic_tide_puddle/breach/puddles = list()
 	var/refresh_timer
 	var/expiry_timer
+	/// Без срока: родник половодья или прорыв, который половодье сделало вечным.
+	var/permanent = FALSE
+	var/spring = FALSE
 
-/datum/heretic_tide_breach/New(atom/source, datum/eldritch_knowledge/base_tide/tide)
+/datum/heretic_tide_breach/New(atom/source, datum/eldritch_knowledge/base_tide/tide, spring = FALSE)
 	src.source = source
 	src.tide = tide
-	expiry_timer = addtimer(CALLBACK(src, PROC_REF(expire)), HERETIC_TIDE_BREACH_LIFETIME, TIMER_STOPPABLE)
+	src.spring = spring
+	if(spring)
+		permanent = TRUE
+	else
+		expiry_timer = addtimer(CALLBACK(src, PROC_REF(expire)), HERETIC_TIDE_BREACH_LIFETIME, TIMER_STOPPABLE)
 	RegisterSignal(source, COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), PROC_REF(on_wrench))
+	RegisterSignal(source, COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), PROC_REF(on_weld))
 	RegisterSignal(source, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_item_interaction))
+	RegisterSignal(source, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_hand))
 	flood()
 
 /datum/heretic_tide_breach/Destroy()
@@ -1875,7 +2287,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	deltimer(expiry_timer)
 	refresh_timer = null
 	expiry_timer = null
-	UnregisterSignal(source, list(COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), COMSIG_ATOM_ITEM_INTERACTION))
+	UnregisterSignal(source, list(COMSIG_ATOM_TOOL_ACT(TOOL_WRENCH), COMSIG_ATOM_TOOL_ACT(TOOL_WELDER), COMSIG_ATOM_ITEM_INTERACTION, COMSIG_ATOM_ATTACK_HAND))
 	var/list/old_puddles = puddles
 	puddles = list()
 	QDEL_LIST(old_puddles)
@@ -1889,6 +2301,8 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	var/turf/center = get_turf(source)
 	if(!center)
 		return
+	if(spring)
+		playsound(source, 'modular_bluemoon/sound/heretic/tide_breach.ogg', HERETIC_TIDE_SPRING_VOLUME, TRUE)
 	for(var/turf/open/tile in RANGE_TURFS(HERETIC_TIDE_BREACH_RADIUS, center))
 		if(isgroundlessturf(tile) || istype(tile, /turf/open/lava) || !tide.line_clear(center, tile, HERETIC_TIDE_BREACH_RADIUS))
 			continue
@@ -1908,35 +2322,73 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 			return puddle
 	return null
 
+/datum/heretic_tide_breach/proc/on_hand(atom/target, mob/living/user)
+	SIGNAL_HANDLER
+	return tide.on_drain_hand(source, user)
+
 /datum/heretic_tide_breach/proc/expire()
 	tide.close_breach(source)
 
+/datum/heretic_tide_breach/proc/extend()
+	if(permanent)
+		return FALSE
+	deltimer(expiry_timer)
+	expiry_timer = addtimer(CALLBACK(src, PROC_REF(expire)), HERETIC_TIDE_BREACH_LIFETIME, TIMER_STOPPABLE)
+	flood()
+	return TRUE
+
+/datum/heretic_tide_breach/proc/make_permanent()
+	permanent = TRUE
+	deltimer(expiry_timer)
+	expiry_timer = null
+
 /datum/heretic_tide_breach/proc/on_wrench(atom/target, mob/living/user, obj/item/tool)
 	SIGNAL_HANDLER
-	close_by_wrench(user, tool)
+	close_by_hand(user, tool, "перекрывает [source] гаечным ключом", "гаечным ключом")
 	return TOOL_ACT_MELEE_CHAIN_BLOCKING
 
-/// Раковина разбирается ключом и моет предметы прямо в attackby, поэтому ключ и жезл перехватываются до него.
+/datum/heretic_tide_breach/proc/on_weld(atom/target, mob/living/user, obj/item/tool)
+	SIGNAL_HANDLER
+	weld_shut(user, tool)
+	return TOOL_ACT_MELEE_CHAIN_BLOCKING
+
+/// Раковина разбирается ключом и моет предметы прямо в attackby, поэтому ключ, сварка, швабра и жезл перехватываются до него.
 /datum/heretic_tide_breach/proc/on_item_interaction(atom/target, mob/living/user, obj/item/tool, params)
 	SIGNAL_HANDLER
 	if(tool.tool_behaviour == TOOL_WRENCH)
-		close_by_wrench(user, tool)
+		close_by_hand(user, tool, "перекрывает [source] гаечным ключом", "гаечным ключом")
+		return TOOL_ACT_MELEE_CHAIN_BLOCKING
+	if(tool.tool_behaviour == TOOL_WELDER)
+		weld_shut(user, tool)
+		return TOOL_ACT_MELEE_CHAIN_BLOCKING
+	if(istype(tool, /obj/item/mop))
+		close_by_hand(user, tool, "вычерпывает шваброй чёрную воду из [source]", "шваброй")
 		return TOOL_ACT_MELEE_CHAIN_BLOCKING
 	if(!istype(tool, /obj/item/nullrod))
 		return NONE
-	var/datum/component/heretic_craft/craft = heretic_craft_on(source, HERETIC_TIDE_BREACH_CRAFT)
+	var/datum/component/heretic_craft/craft = heretic_craft_on(source, spring ? HERETIC_TIDE_SPRING_CRAFT : HERETIC_TIDE_BREACH_CRAFT)
 	craft?.on_attackby(source, tool, user, params)
 	return TOOL_ACT_MELEE_CHAIN_BLOCKING
 
-/datum/heretic_tide_breach/proc/close_by_wrench(mob/living/user, obj/item/tool)
-	tool.play_tool_sound(source)
-	user.visible_message(span_warning("[user] перекрывает [source] гаечным ключом, и чёрная вода уходит в слив."), span_notice("Вы перекрываете [source], и чёрная вода уходит в слив."))
-	log_game("[key_name(user)] закрывает прорыв Пучины у [source] ([source.type]) гаечным ключом в [AREACOORD(source)].")
+/datum/heretic_tide_breach/proc/weld_shut(mob/living/user, obj/item/tool)
+	if(!tool.use(1))
+		to_chat(user, span_warning("Чтобы заварить [source], нужна зажжённая сварка с топливом."))
+		return FALSE
+	close_by_hand(user, tool, "заваривает слив [source]", "сваркой")
+	return TRUE
+
+/datum/heretic_tide_breach/proc/close_by_hand(mob/living/user, obj/item/tool, action, method)
+	if(tool.usesound)
+		tool.play_tool_sound(source)
+	else
+		playsound(source, GLOB.heretic_tide_event_sounds["drain"], HERETIC_TIDE_WELL_DRAIN_VOLUME, TRUE)
+	user.visible_message(span_warning("[user] [action], и чёрная вода уходит в слив."), span_notice("Вы закрываете [spring ? "родник" : "прорыв"] у [source], и чёрная вода уходит в слив."))
+	log_game("[key_name(user)] закрывает [spring ? "родник половодья" : "прорыв"] Пучины у [source] ([source.type]) [method] в [AREACOORD(source)].")
 	tide.close_breach(source)
 
 /obj/effect/heretic_tide_current
 	name = "abyssal current"
-	desc = "По полу тянется тёмная полоса воды и течёт в одну сторону. Лежащих и брошенные вещи она раз в секунду сносит на клетку к своему концу; стоящим не мешает. Течение держится 20 секунд."
+	desc = "По полу тянется тёмная полоса воды и течёт в одну сторону. Стоящих на ней она мочит и замедляет, а лежащих и брошенные вещи раз в секунду сносит на клетку к своему концу. Захлёбывающегося в ней тянет на дно. Течение держится 20 секунд."
 	icon = 'modular_bluemoon/icons/obj/heretic_tide_effects.dmi'
 	icon_state = "tide_current"
 	anchored = TRUE
@@ -1954,6 +2406,16 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 	setDir(direction)
 	src.terminal = terminal
 	RegisterSignal(loc, COMSIG_PARENT_EXAMINE, PROC_REF(on_floor_examine))
+
+/obj/effect/heretic_tide_current/Destroy()
+	var/turf/place = loc
+	tide_ref = null
+	. = ..()
+	if(!isturf(place))
+		return
+	for(var/mob/living/wader in place)
+		var/datum/status_effect/heretic_drenched/water = wader.has_status_effect(/datum/status_effect/heretic_drenched)
+		water?.update_immersion()
 
 /obj/effect/heretic_tide_current/proc/on_floor_examine(turf/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -1984,6 +2446,8 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/status_effect/heretic_tide_drowning/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_tide/tide)
 	tide_ref = WEAKREF(tide)
+	if(tide)
+		duration = tide.drown_duration(new_owner)
 	return ..()
 
 /datum/status_effect/heretic_tide_drowning/on_apply()
@@ -2144,13 +2608,13 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /atom/movable/screen/alert/status_effect/heretic_tide_drowning
 	name = "Захлёб"
-	desc = "Горло залито чёрной водой: вы не можете говорить ни вслух, ни в рацию, удушье растёт. В чёрной воде Пучины вас тянет на дно: встать не выйдет, ползти тяжело. Выберитесь или пусть вас вытащат на сухой пол и продержитесь там пару секунд; спасают святая вода - выпить или облиться, нулевой жезл, растолкать за 2 секунды или защита от магии в руках. Иначе через 5 секунд вы потеряете сознание на 10 секунд."
+	desc = "Горло залито чёрной водой: вы не можете говорить ни вслух, ни в рацию, удушье растёт. В чёрной воде Пучины вас тянет на дно: встать не выйдет, ползти тяжело. Выберитесь или пусть вас вытащат на сухой пол и продержитесь там пару секунд; спасают святая вода - выпить или облиться, нулевой жезл, растолкать за 2 секунды или защита от магии в руках. Иначе через несколько секунд вы потеряете сознание на 10 секунд."
 	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
 	icon_state = "tide_drowning"
 
 /atom/movable/screen/alert/heretic_tide_depth
 	name = "Тысяча саженей"
-	desc = "Вы на глубине своей воды: следующий Сброс бесплатный и бьёт на клетку дальше, давление возвращается раз в 4 секунды. Шаг, Сброс или смерть поднимают вас."
+	desc = "Вы на глубине своей воды: раны затягиваются на 2 в секунду, следующий Сброс бесплатный и бьёт на клетку дальше, давление возвращается раз в 4 секунды. Шаг, Сброс или смерть поднимают вас."
 	icon = 'modular_bluemoon/icons/obj/heretic_alerts.dmi'
 	icon_state = "tide_depth"
 
@@ -2193,7 +2657,11 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 #undef HERETIC_TIDE_SEA_PRESSURE_INTERVAL
 #undef HERETIC_TIDE_BREACH_CRAFT
 #undef HERETIC_TIDE_BREACH_CLUE
+#undef HERETIC_TIDE_SOURCES_DATIVE
 #undef HERETIC_TIDE_BREACH_WATER_TIME
+#undef HERETIC_TIDE_SPRING_CRAFT
+#undef HERETIC_TIDE_SPRING_CLUE
+#undef HERETIC_TIDE_SPRING_VOLUME
 #undef HERETIC_TIDE_CAPTURE
 #undef HERETIC_TIDE_DROWN_RANGE
 #undef HERETIC_TIDE_DROWN_COST

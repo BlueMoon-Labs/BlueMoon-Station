@@ -472,9 +472,8 @@
 	var/datum/db_query/query = SSdbcore.NewQuery({"
 		SELECT job FROM [format_table_name("ban")]
 		WHERE ckey = :ckey
-		AND bantype IN ('JOB_PERMABAN', 'JOB_TEMPBAN')
+		AND (bantype = 'JOB_PERMABAN' OR (bantype = 'JOB_TEMPBAN' AND expiration_time > NOW()))
 		AND (unbanned IS NULL OR unbanned = 0)
-		AND (expiration_time IS NULL OR expiration_time > NOW())
 	"}, list("ckey" = ckey))
 	if(!query.warn_execute())
 		qdel(query)

@@ -1,5 +1,8 @@
 /datum/station_trait/bananium_shipment
 	name = "Bananium Shipment"
+	metashop_name = "Поставка бананиума"
+	metashop_description = "Клоун начинает смену с 25 листами бананиума в рюкзаке."
+	metashop_cost = 50
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	report_message = "Rumors has it that the clown planet has been sending support packages to clowns in this system"
@@ -18,6 +21,8 @@
 
 /datum/station_trait/unique_ai
 	name = "Unique AI"
+	metashop_name = "Нестандартный ИИ"
+	metashop_cost = 100
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	show_in_report = TRUE
@@ -26,6 +31,9 @@
 
 /datum/station_trait/ian_adventure
 	name = "Ian's Adventure"
+	metashop_name = "Приключения Иана"
+	metashop_description = "Иан и щенки отправятся гулять по станции и получат дополнительные жизни."
+	metashop_cost = 50
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 5
 	show_in_report = FALSE
@@ -87,6 +95,7 @@
 	name = "PDA glitch"
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 15
+	trait_flags = STATION_TRAIT_NO_LOBBY_PURCHASE // No active effect in this build.
 	show_in_report = TRUE
 	report_message = "Something seems to be wrong with the PDAs issued to you all this shift. Nothing too bad though."
 	trait_to_give = STATION_TRAIT_PDA_GLITCHED
@@ -95,6 +104,7 @@
 	name = "Announcement Intern"
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 1
+	trait_flags = STATION_TRAIT_NO_LOBBY_PURCHASE // The announcer is instantiated before the lobby.
 	show_in_report = TRUE
 	report_message = "Please be nice to him."
 	blacklist = list(/datum/station_trait/announcement_medbot)
@@ -107,6 +117,7 @@
 	name = "Announcement \"System\""
 	trait_type = STATION_TRAIT_NEUTRAL
 	weight = 1
+	trait_flags = STATION_TRAIT_NO_LOBBY_PURCHASE
 	show_in_report = TRUE
 	report_message = "Our announcement system is under scheduled maintanance at the moment. Thankfully, we have a backup."
 	blacklist = list(/datum/station_trait/announcement_intern)

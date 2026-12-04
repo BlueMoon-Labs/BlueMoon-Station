@@ -175,6 +175,27 @@
 			return
 		hud.maptext = "<div align='center' valign='middle' style='position:relative'><font color='[COLOR_VIBRANT_LIME]'><b>[batt_percent]%</b></font><br><font color='[COLOR_CYAN]'>[shot_cost_percent]%</font></div>"
 
+	else if(istype(parent, /obj/item/gun/microfusion))
+		var/obj/item/gun/microfusion/rifle = parent
+		hud.cut_overlays()
+		hud.maptext = null
+		if(!rifle.phase_emitter || !rifle.cell)
+			hud.icon_state = "microfusion_counter_no_emitter"
+			return
+		var/heat_state = rifle.phase_emitter.get_heat_icon_state()
+		hud.icon_state = "microfusion_counter_[heat_state]"
+		if(rifle.phase_emitter.damaged)
+			return
+		var/charge_percent = FLOOR(clamp(rifle.cell.percent(), 0, 100), 1)
+		var/shot_cost_percent = FLOOR(clamp(rifle.lens.e_cost * 100 / rifle.cell.maxcharge, 0, 100), 1)
+		var/charge_color = COLOR_VIBRANT_LIME
+		if(!rifle.can_shoot())
+			charge_color = COLOR_RED
+		else if(charge_percent <= 25)
+			charge_color = COLOR_YELLOW
+		hud.maptext_x = charge_percent == 100 || shot_cost_percent == 100 ? -12 : -8
+		hud.maptext = "<div align='center' valign='middle' style='position:relative'><font color='[charge_color]'><b>[charge_percent]%</b></font><br><font color='[COLOR_CYAN]'>[shot_cost_percent]%</font></div>"
+
 	else if(istype(parent, /obj/item/weldingtool))
 		var/obj/item/weldingtool/welder = parent
 		hud.maptext = null
