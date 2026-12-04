@@ -4,8 +4,7 @@
 	name = "Мерцание зимы"
 	summary = "В холоде и у своих ламп в инее копятся осколки зимы, Зимний предел за осколок сковывает врагов на поле 5×5."
 	details = list(
-		"Нож на руне не теплее 0 °C, в своём Зимнем пределе или у своей лампы в инее даёт клинок Пустоты.",
-		"Осколок раз в 20 секунд на полу не теплее 0 °C или у своей лампы в инее; в тепле - не больше 2 раз в 30 секунд.",
+		"Нож на руне даёт клинок Пустоты: на холоде, у своей лампы в инее или в своём поле даром, в тепле за 1 осколок.",
 		"Хватка гасит работающую лампу и покрывает её инеем, новый отдел идёт в дело пути; в инее до 5 ламп.",
 		"У лампы в инее вы как на холоде, из изнанки можно выйти к ней; новая лампа или нулевой жезл снимают иней.",
 		"Зимний предел за 1 осколок: одно поле 5×5 на 15 секунд замедляет, охлаждает и глушит врагов.",
@@ -15,8 +14,9 @@
 	role = HERETIC_ROLE_CRAFT
 	ritual_hints = list(
 		"Подойдут кухонные и боевые ножи, тесаки и заточки.",
-		"Воздух на клетке руны должен быть не теплее 0 °C, либо руна у своей лампы в инее.",
-		"Вместо охлаждения комнаты накройте руну своим Зимним пределом до конца обряда.",
+		"На руне не теплее 0 °C, у своей лампы в инее или в своём зимнем поле клинок выходит даром.",
+		"На тёплой руне обряд сам берёт 1 осколок зимы, охлаждать комнату не нужно.",
+		"Без осколков дождитесь нового: в тепле первый копится 20 секунд. Осмотр руны покажет, чем она заплатит.",
 	)
 	resource_rules = list(
 		"Запас до 4 осколков.",
@@ -24,33 +24,94 @@
 		"В тепле копится до 2 осколков, второй - через 30 секунд после первого.",
 		"Взрыв Метки Пустоты клинком даёт осколок.",
 		"Зимний предел, фонарь тишины и Ледяная темница тратят по 1 осколку.",
+		"Клинок на тёплой руне без своего поля берёт 1 осколок.",
 	)
 	gain_text = "В тишине между ударами сердца я услышал снег."
 	required_atoms = list(/obj/item/kitchen/knife)
 	result_atoms = list(/obj/item/melee/sickly_blade/void)
 	cost = 0
 	route = PATH_VOID
+	/// Пол руны из последней проверки обряда.
+	var/turf/checked_floor
 
 /datum/eldritch_knowledge/base_void/recipe_snowflake_check(list/atoms, loc, list/selected_atoms, mob/living/user)
 	var/turf/open/floor/floor = get_turf(loc)
+	checked_floor = floor
 	if(!istype(floor))
 		return FALSE
-	if(cold_floor(floor))
-		return TRUE
-	var/obj/effect/heretic_combat_zone/void/winter = combat_zone
-	return user?.mind && istype(winter) && !QDELETED(winter) && winter.master_mind?.resolve() == user.mind && (floor in winter.field_turfs)
+	return combat_resource >= HERETIC_VOID_RUNE_COST || rune_cold(floor, user)
+
+/// Сорванный обряд называет, почему руна больше не холодна, а не общие «особые условия».
+/datum/eldritch_knowledge/base_void/recipe_block_reason(mob/living/user)
+	. = ..()
+	if(. || !checked_floor || combat_resource >= HERETIC_VOID_RUNE_COST || rune_cold(checked_floor, user))
+		return
+	return rune_cold_reason(checked_floor)
+
+/// Холод руны даром: воздух не теплее 0 °C, своя лампа в инее рядом или своё зимнее поле над руной.
+/datum/eldritch_knowledge/base_void/proc/rune_cold(turf/open/floor/floor, mob/living/user)
+	if(!istype(floor))
+		return FALSE
+	return cold_floor(floor) || (user?.mind && !!own_winter_zone(user, floor))
 
 /datum/eldritch_knowledge/base_void/ritual_start_reason(mob/living/user, turf/location, duration)
 	var/turf/open/floor = location
-	if(!istype(floor) || cold_floor(floor))
+	if(!istype(floor) || cold_floor(floor) || combat_resource >= HERETIC_VOID_RUNE_COST || !user?.mind)
 		return null
-	var/obj/effect/heretic_combat_zone/void/winter = combat_zone
-	if(!istype(winter) || QDELETED(winter) || !winter.expires_at)
+	var/obj/effect/heretic_combat_zone/void/winter = own_winter_zone(user, floor)
+	if(!winter?.expires_at)
 		return null
 	var/remaining = winter.expires_at - world.time
 	if(remaining >= duration)
 		return null
-	return "Зимний предел погаснет через [DisplayTimeText(max(remaining, 0))], а обряд длится [DisplayTimeText(duration)]. Примените его заново и сразу начните обряд."
+	return "Зимнее поле над руной [remaining > 0 ? "погаснет через [DisplayTimeText(remaining)]" : "уже гаснет"], а обряд длится [DisplayTimeText(duration)], и осколка зимы на замену нет. [next_shard_text()]"
+
+/datum/eldritch_knowledge/base_void/proc/next_shard_text()
+	var/wait = COOLDOWN_TIMELEFT(src, resource_harvest)
+	return wait > 0 ? "Следующий осколок появится через [DisplayTimeText(wait, 1)]." : "Осколок вот-вот появится."
+
+/// Отказ тёплой руны без осколка: температура и чем её заменить.
+/datum/eldritch_knowledge/base_void/proc/rune_cold_reason(turf/open/floor/floor)
+	if(!istype(floor))
+		return "Руна должна находиться на открытом полу."
+	return "Руна тёплая: [round(floor.GetTemperature() - T0C, 0.1)] °C, а осколков зимы нет. Даром клинок выходит на холоде не выше 0 °C, у своей лампы в инее или в своём Зимнем пределе. [next_shard_text()]"
+
+/// Подсказка при осмотре руны: выйдет ли клинок даром или за осколок.
+/datum/eldritch_knowledge/base_void/proc/rune_hint(mob/living/user, turf/open/floor/floor)
+	if(!istype(floor))
+		return null
+	var/craft_time = "Клинок выходит за [ritual_time / (1 SECONDS)] сек."
+	if(cold_floor(floor))
+		return "Руна достаточно холодна: клинок Пустоты выйдет даром. [craft_time]"
+	var/obj/effect/heretic_combat_zone/void/winter = user?.mind && own_winter_zone(user, floor)
+	if(winter)
+		if(!winter.expires_at)
+			return "Ваше зимнее поле над руной: клинок выйдет даром. [craft_time]"
+		var/remaining = max(0, winter.expires_at - world.time)
+		var/field = "Ваше зимнее поле над руной ещё [CEILING(remaining / (1 SECONDS), 1)] сек."
+		if(remaining >= ritual_time)
+			return "[field] Клинок выйдет даром. [craft_time]"
+		if(combat_resource >= HERETIC_VOID_RUNE_COST)
+			return "[field] Это меньше, чем длится обряд: руна возьмёт [HERETIC_VOID_RUNE_COST] осколок зимы. [craft_time]"
+		return "[field] Это меньше, чем длится обряд, а осколков нет. [next_shard_text()]"
+	var/warmth = "Руна тёплая: [round(floor.GetTemperature() - T0C, 0.1)] °C."
+	var/free = "Даром клинок выходит на холоде не выше 0 °C, у своей лампы в инее или в своём Зимнем пределе."
+	if(combat_resource >= HERETIC_VOID_RUNE_COST)
+		return "[warmth] Клинок Пустоты возьмёт [HERETIC_VOID_RUNE_COST] осколок зимы, у вас [combat_resource]. [free] [craft_time]"
+	return "[warmth] Осколков зимы нет. [next_shard_text()] [free]"
+
+/datum/eldritch_knowledge/base_void/on_finished_recipe(mob/living/user, list/atoms, loc)
+	var/limit_reason = blade_limit_reason(user)
+	if(limit_reason)
+		finish_failure_reason = limit_reason
+		return FALSE
+	var/turf/open/floor/floor = get_turf(loc)
+	if(!rune_cold(floor, user))
+		if(!spend_combat_resource(HERETIC_VOID_RUNE_COST))
+			finish_failure_reason = rune_cold_reason(floor)
+			return FALSE
+		to_chat(user, span_notice("Руна вытягивает из вас осколок зимы, и нож покрывается инеем."))
+	return ..()
 
 /datum/eldritch_knowledge/void_grasp
 	name = "Хватка Пустоты"
@@ -81,8 +142,7 @@
 	name = "Ледяная темница"
 	summary = "За осколок сбитый или скованный враг рядом или в вашем поле на 10 секунд вмерзает в ледяной шар."
 	details = list(
-		"Цель до 4 клеток по открытой линии: сбита с ног, обессилена или скована холодом.",
-		"Она должна стоять рядом с вами или в вашем Зимнем пределе, поле фонаря, домене или зимнем круге.",
+		"Цель до 4 клеток по открытой линии, сбитая, обессиленная или скованная, рядом с вами или в любом вашем поле.",
 		"Секунду лёд нарастает: ушла с клетки - осколок и перезарядка вернутся.",
 		"В шаре цель немая, неуязвимая, не истекает кровью; тянуть её можете только вы, сердце уводит её в изнанку.",
 		"Шар растапливают огонь на цели, сварка или зажигалка за 2 секунды, нулевой жезл и «растолкать» за 2 секунды.",
@@ -158,7 +218,7 @@
 		"Взрыв: 15 холодовых ожогов, замедление на 4 секунды, охлаждение и молчание.",
 		"Взрыв даёт осколок зимы.",
 		"Замедление от хватки и метки обновляется, но не складывается.",
-		"Метка гаснет через 15 секунд, если её не взорвать.",
+		"Ступень открывает стужу: Вальс - дуэль вплотную, Буран - контроль поля, Белая тишина - засада в темноте.",
 	)
 	role = HERETIC_ROLE_MARK
 	gain_text = "Я научился отмечать людей, которым суждено услышать снег."
@@ -176,9 +236,8 @@
 	name = "Пустотный сдвиг"
 	summary = "Прыжок на 3-7 клеток бьёт врагов у входа и выхода; фонарь, стекло и бумага дают фонарь тишины."
 	details = list(
-		"Укажите видимую свободную клетку в 3-7 клетках: вы переноситесь туда.",
-		"Враги в клетке от точек входа и выхода получают 20 ушибов и замедление на 4 секунды.",
-		"В зонах без телепортации сдвиг не работает. Перезарядка 30 секунд.",
+		"Укажите видимую свободную клетку в 3-7 клетках; щелчок ближе переносит на 3 клетки по той же линии.",
+		"Враги в клетке от точек входа и выхода получают 20 ушибов и замедление на 4 секунды. Перезарядка 30 секунд.",
 		"Шахтёрский фонарь, осколок стекла и лист бумаги на руне дают фонарь тишины.",
 		"Фонарь в руке за 1 осколок на 15 секунд окружает вас полем 3×3, которое замедляет, охлаждает и глушит врагов.",
 		"Поле гаснет, если выпустить фонарь; между включениями 25 секунд.",
@@ -239,7 +298,7 @@
 	details = list(
 		"Каждый удар: 8 холодовых ожогов и замедление на 4 секунды.",
 		"ЛКМ клинком по отмеченному врагу в поле зрения до 5 клеток: вы встаёте рядом и бьёте.",
-		"Сдвиг восстанавливается 8 секунд, к цели в своей Бесконечной пустоте - 2 секунды.",
+		"Сдвиг восстанавливается 8 секунд (у Вальса 6), к цели в своей Бесконечной пустоте - 2 секунды.",
 		"Готовность видна при осмотре клинка; рядом с целью нужна свободная клетка.",
 		"Защита от магии спасает от холода и сдвига.",
 	)
@@ -266,7 +325,8 @@
 		return FALSE
 	var/mob/living/victim = target
 	var/mob/living/living_user = user
-	if(!CHECK_MOBILITY(living_user, MOBILITY_USE) || living_user.incapacitated())
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(living_user)
+	if(heretic_incapacitated(living_user) || (!heretic?.ascended && !CHECK_MOBILITY(living_user, MOBILITY_USE)))
 		return reject_blink(user, "Вы не можете действовать: дождитесь окончания оглушения или освободитесь.")
 	var/obj/item/melee/sickly_blade/void/blade = user.get_active_held_item()
 	if(!istype(blade))
@@ -279,7 +339,7 @@
 		return reject_blink(user, "Цель должна быть на вашем уровне, не дальше 5 клеток.")
 	if(!(victim in view(5, user)))
 		return reject_blink(user, "Цель должна быть в поле зрения.")
-	if(victim.stat == DEAD || victim == user || IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(victim.stat == DEAD || victim == user || heretic_mansus_ally(user, victim))
 		return reject_blink(user, "Выберите живого противника.")
 	if(!victim.has_status_effect(/datum/status_effect/eldritch/void))
 		return reject_blink(user, "На цели нет Метки Пустоты. Наложите её хваткой или доменом.")
@@ -293,16 +353,24 @@
 			break
 	if(!destination)
 		return reject_blink(user, "Возле цели нет клетки без препятствий.")
+	var/lock = heretic_void_teleport_lock(user, destination, user)
+	if(lock)
+		return reject_blink(user, lock)
 	var/turf/departure = get_turf(user)
 	if(!do_teleport(user, destination, channel = TELEPORT_CHANNEL_MAGIC))
 		return reject_blink(user, "Перемещение заблокировано: покиньте зону запрета телепортации или снимите удерживающий эффект.")
-	playsound(departure, 'sound/magic/voidblink.ogg', 50, TRUE)
-	playsound(destination, 'sound/magic/voidblink.ogg', 50, TRUE)
+	playsound(departure, HERETIC_VOID_BLINK_OUT_SFX, 50, TRUE)
+	playsound(destination, HERETIC_VOID_BLINK_IN_SFX, 50, TRUE)
 	new /obj/effect/temp_visual/voidin(departure)
 	new /obj/effect/temp_visual/voidout(destination)
-	COOLDOWN_START(src, blink_cooldown, in_own_domain(user, victim) ? HERETIC_VOID_DOMAIN_BLINK_COOLDOWN : HERETIC_VOID_BLINK_COOLDOWN)
+	COOLDOWN_START(src, blink_cooldown, blink_cooldown_for(user, victim))
 	blade.melee_attack_chain(user, victim, attackchain_flags = ATTACK_IGNORE_CLICKDELAY)
 	return TRUE
+
+/datum/eldritch_knowledge/void_blade_upgrade/proc/blink_cooldown_for(mob/living/user, mob/living/victim)
+	if(in_own_domain(user, victim))
+		return HERETIC_VOID_DOMAIN_BLINK_COOLDOWN
+	return subpath_is(HERETIC_SUBPATH_VOID_WALTZ) ? HERETIC_VOID_WALTZ_BLINK_COOLDOWN : HERETIC_VOID_BLINK_COOLDOWN
 
 /datum/eldritch_knowledge/void_blade_upgrade/proc/in_own_domain(mob/living/user, mob/living/victim)
 	var/datum/status_effect/heretic_domain/presence = victim.has_status_effect(/datum/status_effect/heretic_domain)
@@ -325,7 +393,7 @@
 	name = "Притяжение пустоты"
 	summary = "Тянет видимых врагов в 3 клетках на 2 шага к вам, а стоящих вплотную валит на 2 секунды."
 	details = list(
-		"Враги в 3 клетках сдвигаются к вам на 2 шага и замедляются на 4 секунды.",
+		"Враги в 3 клетках (у Бурана в 4) сдвигаются к вам на 2 шага и замедляются на 4 секунды.",
 		"Кто уже стоял вплотную, получает 20 ушибов и падает на 2 секунды.",
 		"Препятствия останавливают притяжение; пристёгнутых и закреплённых не тянет.",
 		"Защита от магии спасает. Перезарядка 40 секунд.",
@@ -341,9 +409,10 @@
 	summary = "Меняет вас местами с живым существом на открытом полу в поле зрения."
 	details = list(
 		"Укажите живое существо в 15 клетках: вы меняетесь местами.",
+		"Вальс: нажатие на себя включает обмен двух других - укажите первого, затем за 20 секунд второго.",
 		"Враждебная цель после обмена замедляется на 4 секунды.",
 		"Пристёгнутых, закреплённых и защищённых от магии не поменять; в зонах без телепортации обмен не работает.",
-		"Перезарядка 10 секунд.",
+		"Перезарядка 30 секунд.",
 	)
 	role = HERETIC_ROLE_SUPPORT
 	gain_text = "Мы с Аристократом поменялись местами, и никто этого не заметил."
@@ -372,11 +441,10 @@
 	summary = "Вокруг вас зимняя буря, часть пуль летит обратно, открывается Последний такт."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место и 30 секунд может помешать.",
-		"Общая стойкость вознесения; аура в 5 клетках охлаждает и сковывает врагов.",
+		"Аура в 5 клетках охлаждает и сковывает врагов, но голос глушат только зимние поля.",
 		"Буря разворачивает назад веером 30% снарядов, они могут попасть в кого угодно, даже в стрелка.",
 		"Последний такт: 30 холодовых ожогов врагам в 5 клетках, замедление, отброс на 2 клетки и метка.",
 		"После такта зимний круг радиусом 3 клетки держит скованность 12 секунд; перезарядка 40 секунд.",
-		"Голос глушат только зимние поля, а в тепле буря совсем не трогает экипаж.",
 		"Слабость - тепло: если вы горите или разогреты на 20 градусов выше нормы, буря не отклоняет пули и не сковывает.",
 	)
 	role = HERETIC_ROLE_ASCENSION
