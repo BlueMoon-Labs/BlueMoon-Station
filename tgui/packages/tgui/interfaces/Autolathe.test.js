@@ -100,3 +100,45 @@ test('точный остаток доступен для печати, а по�
     payload: JSON.stringify({ id: 'glass', multiplier: '7' }),
   }));
 });
+
+test('рецепт без доступных тиражей показывает предупреждение вместо кнопок печати', () => {
+  const { topic } = setup();
+  fireEvent.click(screen.getByText('Строительство (1)'));
+  expect(screen.getByRole('button', { name: '×10' })).toBeTruthy();
+
+  update({ max_batches: {} }); // у glass не осталось материалов ни на один тираж
+
+  expect(screen.getByText('Недостаточно материалов')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: '×10' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Макс. ×0' })).toBeNull();
+  expect(topic).not.toHaveBeenCalled();
+});
+
+test('при вводе собственного тиража показывается итоговая стоимость за тираж', () => {
+  const topic = jest.fn();
+  global.Byond = { winset: () => {}, topic };
+  const store = createStore(combineReducers({ backend: backendReducer, debug: debugReducer }));
+  setGlobalStore(store);
+  store.dispatch(backendUpdate({
+    config: { interface: 'Autolathe' },
+    static_data: {
+      categories: ['Tools'],
+      designs: [
+        { id: 'multitool', name: 'Multitool', desc: 'Подаёт импульсы.', categories: ['Tools'], cost: '25 железо 10 стекла' },
+      ],
+    },
+    data: { max_batches: { multitool: 5 } },
+  }));
+  render(<Autolathe />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Свой тираж' }));
+  const amount = screen.getByPlaceholderText('1–5');
+  fireEvent.input(amount, { target: { value: '3' } });
+  fireEvent.keyDown(amount, { key: 'Enter' });
+
+  expect(screen.getByText('Итого: 75 железо, 30 стекла')).toBeTruthy();
+  expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
+    type: 'act/make',
+    payload: JSON.stringify({ id: 'multitool', multiplier: '3' }),
+  }));
+});

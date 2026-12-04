@@ -43,6 +43,21 @@ const CATEGORY_NAMES = {
 
 const formatVolume = (amount) => `${amount.toLocaleString('ru-RU')} см³`;
 
+// Стоимость в описании чертежа приходит строкой вида "100 железа 50 стекла",
+// поэтому итог за тираж считаем, умножая каждое вхождение «<число> <материал>».
+const formatTotalCost = (cost, quantity) => {
+  if (!cost || !Number.isInteger(quantity) || quantity < 1) return null;
+  const parts = [];
+  const re = /(\d+)\s+(\S+)/g;
+  let match;
+  while ((match = re.exec(cost)) !== null) {
+    const amount = Number(match[1]) * quantity;
+    const material = match[2];
+    if (amount > 0 && material) parts.push(`${amount.toLocaleString('ru-RU')} ${material}`);
+  }
+  return parts.length ? `Итого: ${parts.join(', ')}` : null;
+};
+
 const AutolatheMaterials = ({ materials, materialtotal, materialsmax }) => (
   <Section>
     <Collapsible
@@ -84,6 +99,8 @@ const AutolatheRecipe = ({ design, iconSize, maxBatch, locked, onMake }) => {
   const [quantityText, setQuantityText] = useState(null);
   const quantity = Number(quantityText);
   const disabled = locked || maxBatch < 1;
+  // Рецепт невозможно изготовить сейчас: машина работает, но материалов не хватает ни на один тираж.
+  const unaffordable = !locked && maxBatch < 1;
   const print = (amount) => {
     setQuantityText(null);
     onMake(id, amount);
@@ -137,49 +154,62 @@ const AutolatheRecipe = ({ design, iconSize, maxBatch, locked, onMake }) => {
         </Stack>
       </Table.Cell>
       <Table.Cell width={18.5} nowrap textAlign="right" className="Autolathe__print-controls">
-        {(stack ? [10, 25] : [5, 10]).map((amount) => (
-          <Button
-            key={amount}
-            color="transparent"
-            width={3.5}
-            align="center"
-            disabled={locked || amount > maxBatch}
-            content={`×${amount}`}
-            onClick={() => print(amount)} />
-        ))}
-        <Button
-          color="transparent"
-          width={7.5}
-          align="center"
-          disabled={disabled}
-          content={`Макс. ×${maxBatch}`}
-          onClick={() => print(maxBatch)} />
-        <Button
-          icon="keyboard"
-          width={2.5}
-          align="center"
-          color="transparent"
-          disabled={disabled}
-          selected={!disabled && quantityText !== null}
-          tooltip={disabled ? 'Свой тираж' : customQuantityTooltip}
-          aria-label="Свой тираж"
-          onClick={() => setQuantityText(quantityText === null ? '' : null)} />
-        {!disabled && quantityText !== null && (
-          <Box mt={0.25}>
-            <Input
-              autoFocus
-              width={5}
-              placeholder={`1–${maxBatch}`}
-              value={quantityText}
-              onInput={(_, value) => setQuantityText(value)}
-              onEnter={(_, value) => {
-                const amount = Number(value);
-                if (canPrint(amount)) {
-                  print(amount);
-                }
-              }} />
-            <Button content="Печать" disabled={!canPrint(quantity)} onClick={() => print(quantity)} />
-          </Box>
+        {unaffordable ? (
+          <Stack align="center" fill>
+            <Box color="label" fontSize={0.9}>Недостаточно материалов</Box>
+          </Stack>
+        ) : (
+          <>
+            {(stack ? [10, 25] : [5, 10]).map((amount) => (
+              <Button
+                key={amount}
+                color="transparent"
+                width={3.5}
+                align="center"
+                disabled={locked || amount > maxBatch}
+                content={`×${amount}`}
+                onClick={() => print(amount)} />
+            ))}
+            <Button
+              color="transparent"
+              width={7.5}
+              align="center"
+              disabled={disabled}
+              content={`Макс. ×${maxBatch}`}
+              onClick={() => print(maxBatch)} />
+            <Button
+              icon="keyboard"
+              width={2.5}
+              align="center"
+              color="transparent"
+              disabled={disabled}
+              selected={!disabled && quantityText !== null}
+              tooltip={disabled ? 'Свой тираж' : customQuantityTooltip}
+              aria-label="Свой тираж"
+              onClick={() => setQuantityText(quantityText === null ? '' : null)} />
+            {!disabled && quantityText !== null && (
+              <Box mt={0.25}>
+                <Input
+                  autoFocus
+                  width={5}
+                  placeholder={`1–${maxBatch}`}
+                  value={quantityText}
+                  onInput={(_, value) => setQuantityText(value)}
+                  onEnter={(_, value) => {
+                    const amount = Number(value);
+                    if (canPrint(amount)) {
+                      print(amount);
+                    }
+                  }} />
+              {cost && canPrint(quantity) && (
+                <Box mt={0.2} color="label" fontSize={0.8}>
+                  {formatTotalCost(cost, quantity)}
+                </Box>
+              )}
+                <Button content="Печать" disabled={!canPrint(quantity)} onClick={() => print(quantity)} />
+              </Box>
+            )}
+          </>
         )}
       </Table.Cell>
     </Table.Row>
