@@ -168,7 +168,7 @@ const RUNECHAT_SHOW_TOGGLES: ToggleDef[] = [
   { key: 'runechat_show_self', label: 'Свои реплики', flag: 'runechat_show_self', tooltip: 'Ваши собственные слова и эмоуты над вашим персонажем. Пример реплики показывается всегда' },
   { key: 'see_chat_non_mob', label: 'Машины и предметы', flag: 'see_chat_non_mob', tooltip: 'Реплики автоматов, машин, предметов и прочих не-мобов' },
   { key: 'runechat_show_icons', label: 'Значки языка и рации', flag: 'runechat_show_icons', tooltip: 'Значок языка и значок рации перед репликой' },
-  { key: 'runechat_speech_fx', label: 'Эффекты речи', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой дрожит, качается, мерцает, тускнеет или меняет оттенок, если персонаж говорит пьяно, сквозь дрожь, при смерти, через помехи рации, шёпотом или в выбранной манере. LOOC и эмоуты идут без эффектов' },
+  { key: 'runechat_speech_fx', label: 'Эффекты речи', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой показывает состояние говорящего: качается - сильно пьян или заплетается язык; дрожит - замёрз, трясёт или злится; вздрагивает - крик; подпрыгивает - весёлый тон; мигает - запыхался, помехи рации или сбой синтетика; тускнеет и опускается - засыпает, грустит или при смерти; вспыхивает красным - боль. Манера речи даёт те же эффекты. LOOC и эмоуты идут без эффектов' },
 ];
 
 const UI_STYLE_OPTIONS = ['Midnight', 'Retro', 'Plasmafire', 'Slimecore', 'Operative', 'Glass', 'Clockwork', 'Trasen-Knox', 'Detective', 'Liteweb', 'Corru'];

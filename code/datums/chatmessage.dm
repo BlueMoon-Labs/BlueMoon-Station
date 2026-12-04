@@ -720,8 +720,9 @@
 			animate(pixel_w = 0, time = 0.6 SECONDS)
 		if(SPAN_DRUNK)
 			loops = fx_loops(lifespan, delay, 3.2 SECONDS)
-			animate(message, pixel_w = 2, pixel_z = 1, time = 0.8 SECONDS, loop = loops, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
-			animate(pixel_w = -2, pixel_z = -1, time = 1.6 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
+			// На пиксель: шире игроки читают как "буквы бегают"
+			animate(message, pixel_w = 1, pixel_z = 1, time = 0.8 SECONDS, loop = loops, delay = delay, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = anim_flags)
+			animate(pixel_w = -1, pixel_z = -1, time = 1.6 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
 			animate(pixel_w = 0, pixel_z = 0, time = 0.8 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT)
 		if(SPAN_GASP)
 			loops = fx_loops(lifespan, delay, 1.2 SECONDS)

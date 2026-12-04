@@ -117,7 +117,8 @@ GLOBAL_PROTECT(speech_bubble_icons)
 #define SPAN_MONOTONE "monotone_speech"
 
 #define SPEECH_FX_JITTER_MIN 100
-#define SPEECH_FX_DRUNK_MIN 30
+/// С того же порога, где опьянение начинает шатать персонажа (Dizzy в life.dm); до него речь только заплетается.
+#define SPEECH_FX_DRUNK_MIN 41
 /// Как у "I can't breathe!" в vocal_cords.dm; при 50 carbon уже без сознания и не говорит.
 #define SPEECH_FX_OXY_MIN 25
 #define SPEECH_FX_DIZZY_MIN 100
