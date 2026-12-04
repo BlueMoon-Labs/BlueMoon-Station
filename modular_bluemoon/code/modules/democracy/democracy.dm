@@ -24,8 +24,7 @@
 #define DEMOCRACY_SAVE_DELAY (5 SECONDS)
 #define DEMOCRACY_LOGIN_DELAY (10 SECONDS)
 
-#define DEMOCRACY_SECONDS_PER_HOUR 3600
-#define DEMOCRACY_SECONDS_PER_DAY 86400
+/// world.realtime измеряется в децисекундах: 36000 = 1 час, 864000 = 1 сутки.
 
 /datum/democracy_poll
 	/// Stable identifier. It is also used by the TGUI frontend.
@@ -42,8 +41,8 @@
 
 	var/status = DEMOCRACY_STATUS_ACTIVE
 	var/duration_type = DEMOCRACY_DURATION_REALTIME
-	/// Original duration for real-time polls, in seconds.
-	var/duration_seconds = 0
+	/// Original duration for real-time polls, in deciseconds (BYOND time units).
+	var/duration_ds = 0
 	/// Deadline for real-time polls, world.realtime seconds.
 	var/end_realtime = 0
 
@@ -75,9 +74,9 @@
 /datum/democracy_poll/proc/duration_text()
 	if(duration_type == DEMOCRACY_DURATION_ROUNDS)
 		return "[rounds_total] [round_word(rounds_total)]"
-	if(duration_seconds <= 0)
+	if(duration_ds <= 0)
 		return "без ограничения"
-	return DisplayTimeText(duration_seconds * 10)
+	return DisplayTimeText(duration_ds)
 
 /datum/democracy_poll/proc/rounds_left()
 	return max(0, rounds_total - rounds_completed)
@@ -88,7 +87,7 @@
 	if(duration_type == DEMOCRACY_DURATION_ROUNDS)
 		var/left = rounds_left()
 		return "[left] [round_word(left)]"
-	return DisplayTimeText(max(0, end_realtime - world.realtime) * 10)
+	return DisplayTimeText(max(0, end_realtime - world.realtime))
 
 /datum/democracy_poll/proc/register_vote(ckey, option)
 	if(!ckey || !is_active())
@@ -205,7 +204,7 @@
 		"created_realtime" = created_realtime,
 		"status" = status,
 		"duration_type" = duration_type,
-		"duration_seconds" = duration_seconds,
+		"duration_ds" = duration_ds,
 		"end_realtime" = end_realtime,
 		"rounds_total" = rounds_total,
 		"rounds_completed" = rounds_completed,
@@ -235,6 +234,10 @@ SUBSYSTEM_DEF(democracy)
 
 	RegisterSignal(SSdcs, COMSIG_GLOB_CLIENT_CONNECT, PROC_REF(on_client_connect))
 	return ..()
+
+/// Гарантированно сбрасываем голоса на диск при любом рестарте мира.
+/datum/controller/subsystem/democracy/Shutdown()
+	save_polls()
 
 /datum/controller/subsystem/democracy/fire()
 	for(var/i = length(polls), i >= 1, i--)
@@ -354,7 +357,7 @@ SUBSYSTEM_DEF(democracy)
 		return result
 	duration_amount = round(duration_amount)
 
-	var/duration_seconds = 0
+	var/duration_ds = 0
 	if(duration_type == DEMOCRACY_DURATION_ROUNDS)
 		if(duration_amount > DEMOCRACY_MAX_ROUNDS)
 			result["message"] = "Максимум [DEMOCRACY_MAX_ROUNDS] раундов."
@@ -367,7 +370,7 @@ SUBSYSTEM_DEF(democracy)
 		if(duration_amount > max_amount)
 			result["message"] = "Максимум [max_amount] [duration_unit == "days" ? "дней" : "часов"]."
 			return result
-		duration_seconds = duration_amount * (duration_unit == "days" ? DEMOCRACY_SECONDS_PER_DAY : DEMOCRACY_SECONDS_PER_HOUR)
+		duration_ds = duration_amount * (duration_unit == "days" ? 864000 : 36000)
 
 	var/datum/democracy_poll/poll = new
 	poll.id = next_poll_id++
@@ -377,8 +380,8 @@ SUBSYSTEM_DEF(democracy)
 	poll.creator_name = C.key
 	poll.created_realtime = world.realtime
 	poll.duration_type = duration_type
-	poll.duration_seconds = duration_seconds
-	poll.end_realtime = duration_seconds ? world.realtime + duration_seconds : 0
+	poll.duration_ds = duration_ds
+	poll.end_realtime = duration_ds ? world.realtime + duration_ds : 0
 	poll.rounds_total = duration_type == DEMOCRACY_DURATION_ROUNDS ? duration_amount : 0
 	poll.status = DEMOCRACY_STATUS_ACTIVE
 	polls += poll
@@ -499,6 +502,9 @@ SUBSYSTEM_DEF(democracy)
 	for(var/datum/democracy_poll/poll as anything in polls)
 		data["polls"] += list(poll.poll_save_data())
 
+	// WRITE_FILE пишет через `<<`, который ДОПИСЫВАЕТ в файл. Без fdel каждый
+	// следующий сохраняемый снимок приклеивается к предыдущему и ломает JSON.
+	fdel(DEMOCRACY_SAVE_FILE)
 	WRITE_FILE(file(DEMOCRACY_SAVE_FILE), json_encode(data))
 
 /datum/controller/subsystem/democracy/proc/load_polls()
@@ -508,6 +514,12 @@ SUBSYSTEM_DEF(democracy)
 	var/raw = file2text(DEMOCRACY_SAVE_FILE)
 	if(!raw)
 		return
+
+	// Ранние версии дописывали JSON в конец файла. Берём последний полный
+	// снимок, чтобы старые повреждённые файлы всё равно загружались.
+	var/list/chunks = splittext(raw, "{\"next_id\"")
+	if(chunks.len > 1)
+		raw = "{\"next_id\"" + chunks[chunks.len]
 
 	var/list/data = json_decode(raw)
 	if(!islist(data))
@@ -535,7 +547,8 @@ SUBSYSTEM_DEF(democracy)
 		poll.duration_type = "[poll_data["duration_type"] || DEMOCRACY_DURATION_REALTIME]"
 		if(!(poll.duration_type in list(DEMOCRACY_DURATION_ROUNDS, DEMOCRACY_DURATION_REALTIME)))
 			poll.duration_type = DEMOCRACY_DURATION_REALTIME
-		poll.duration_seconds = text2num("[poll_data["duration_seconds"]]") || 0
+		// Старые файлы хранили длительность в секундах: переводим в децисекунды.
+		poll.duration_ds = text2num("[poll_data["duration_ds"]]") || text2num("[poll_data["duration_seconds"]]") * 10 || 0
 		poll.end_realtime = text2num("[poll_data["end_realtime"]]") || 0
 		poll.rounds_total = text2num("[poll_data["rounds_total"]]") || 0
 		poll.rounds_completed = text2num("[poll_data["rounds_completed"]]") || 0
