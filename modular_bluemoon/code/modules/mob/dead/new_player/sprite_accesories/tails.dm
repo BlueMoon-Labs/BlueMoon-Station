@@ -383,12 +383,12 @@
 
 /datum/sprite_accessory/tails/mam_tails/bm_tails/succe
 	name = "Succubus tail (E)"
-	icon_state = "succe"
+	icon_state = "succue"
 	matrixed_sections = MATRIX_RED_GREEN
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/succe
 	name = "Snake stripe ALT (E)"
-	icon_state = "succe"
+	icon_state = "succue"
 	matrixed_sections = MATRIX_RED_GREEN
 
 /*******************************************/
