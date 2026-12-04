@@ -103,10 +103,21 @@
 	if(!limb || (taur?.hide_legs && (limb.body_zone == BODY_ZONE_L_LEG || limb.body_zone == BODY_ZONE_R_LEG)))
 		return FALSE
 	var/list/native_marking = limb.body_marking_data(entry)
+	// Сохранённый рисунок отдаётся браузеру отдельно. Если оставить его в исходных
+	// слоях, он применится к ним повторно: холст вырастет, а рисунок уедет.
+	if(length(native_marking) >= 5)
+		native_marking.len = 4
 	var/list/editable = list(limb.body_marking_image(native_marking, limb.body_marking_state(native_marking)))
 	for(var/icon_name in limb.aux_icons)
 		editable += limb.body_marking_image(native_marking, "[native_marking[2]]_[icon_name]")
-	appearance_snapshot = appearance_paint_canvas(editable)
+	var/list/paint = get_paint(setup.prefs)
+	// Рисунок, сохранённый старой версией, мог получить холст с полями от
+	// собственного расширения. Такой холст нужно сохранить, иначе кадры не
+	// совпадут с новым и рисунок откроется пустым.
+	var/list/saved_geometry
+	if(appearance_paint_matches(paint, character, entry[2]))
+		saved_geometry = appearance_paint_geometry(paint["width"], paint["height"], paint["x"], paint["y"])
+	appearance_snapshot = saved_geometry || appearance_paint_canvas(editable)
 	if(!appearance_snapshot)
 		return FALSE
 	appearance_snapshot["style"] = entry[2]
@@ -117,8 +128,7 @@
 	character.icon_render_key = null
 	character.update_body_parts()
 	var/image/body = image(character)
-	var/list/paint = get_paint(setup.prefs)
-	return build_paint_preview(body, editable, appearance_paint_matches(paint, character, entry[2]) ? paint : null)
+	return build_paint_preview(body, editable, saved_geometry ? paint : null)
 
 /datum/hair_paint_editor/setup/marking/get_paint(datum/preferences/prefs)
 	return length(entry) >= 5 ? entry[5] : null

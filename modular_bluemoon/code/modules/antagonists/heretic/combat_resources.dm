@@ -32,6 +32,13 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 		update_mouse_pointer()
 		to_chat(src, span_notice("Режим броска выключен для подготовки способности."))
 
+/// Вознёсшегося оглушение, стамкрит и чужая хватка не останавливают; сон, путы и стазис - да.
+/proc/heretic_incapacitated(mob/living/user, ignore_grab = FALSE)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	if(!heretic?.ascended)
+		return user.incapacitated(ignore_grab = ignore_grab)
+	return user.stat != CONSCIOUS || user.IsUnconscious() || user.restrained(ignore_grab = TRUE) || IS_IN_STASIS(user)
+
 /obj/effect/proc_holder/spell/proc/heretic_check(mob/user, condition, silent, reason, mob/living/target)
 	if(condition)
 		heretic_failure_reason = null
@@ -39,15 +46,14 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	var/containment_reason = heretic_containment_reason(user)
 	if(containment_reason)
 		reason = containment_reason
-	else if(user?.incapacitated(ignore_grab = usable_while_grabbed))
+	else if(isliving(user) && heretic_incapacitated(user, usable_while_grabbed))
 		reason = "Вы не можете действовать: дождитесь окончания оглушения или освободитесь."
 	else if(user && !isturf(user.loc))
 		reason = "Сначала выйдите из контейнера или укрытия на пол."
-	else if(isliving(target) && target != user && (IS_HERETIC(target) || IS_HERETIC_MONSTER(target)))
+	else if(isliving(target) && target != user && heretic_mansus_ally(user, target))
 		reason = "Это союзник Мансуса: еретики и их слуги защищены от этой способности."
-		var/datum/antag_training_session/training = GLOB.antag_training_sessions[user?.ckey]
-		if(training && training.current_body == user)
-			reason += " Для проверки урона на полигоне соперник должен выбрать роль «Снаряжение и бой»; дуэль сохраняет иммунитеты."
+		if(antag_training_body_session(user))
+			reason += " На полигоне защиту снимает дуэль: вызовите соперника во вкладке «Участники» пульта."
 	heretic_failure_reason = reason
 	if(!silent && user)
 		to_chat(user, span_warning("[name]: [reason]"))
@@ -63,7 +69,7 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 /obj/effect/proc_holder/spell/proc/heretic_require_knowledge(mob/user, silent, knowledge_type, resource_cost = 0)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/knowledge = heretic?.get_knowledge(knowledge_type)
-	if(!heretic_check(user, isliving(user) && knowledge && !heretic.role_removed && heretic.owner?.current == user && !user.incapacitated(), silent, "Нужно изучить соответствующее знание своего пути."))
+	if(!heretic_check(user, isliving(user) && knowledge && !heretic.role_removed && heretic.owner?.current == user && !heretic_incapacitated(user, usable_while_grabbed), silent, "Нужно изучить соответствующее знание своего пути."))
 		return FALSE
 	return heretic_check(user, knowledge.combat_resource >= resource_cost, silent, "Нужно [resource_cost] ед. ресурса «[knowledge.combat_resource_name]»; сейчас [knowledge.combat_resource].")
 
@@ -137,6 +143,38 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 /datum/eldritch_knowledge/proc/combat_resource_state()
 	return ""
 
+/// Строки подсказки значка: по факту на строку, без пустых счётчиков. Правила остаются в кодексе.
+/datum/eldritch_knowledge/proc/combat_resource_lines()
+	. = list()
+	for(var/fact in heretic_text_facts(combat_resource_state()))
+		if(!heretic_empty_fact(fact))
+			. += fact
+
+/// Текст по фразам без конечной точки; фраза кончается на точке, «!» или «?» перед заглавной буквой, цифрой или «.
+/proc/heretic_text_facts(text)
+	. = list()
+	if(!text)
+		return
+	var/static/regex/boundary = regex(@"(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9«])")
+	var/static/regex/last_dot = regex(@"(?<!\.)\.$")
+	for(var/fact in splittext(text, boundary))
+		fact = trim(replacetext(fact, last_dot, ""))
+		if(fact)
+			. += fact
+
+/// Фразы обратно в текст состояния: каждая с точкой, через пробел.
+/proc/heretic_facts_text(list/facts)
+	var/static/regex/closed = regex(@"[.!?]$")
+	var/list/sentences = list()
+	for(var/fact in facts)
+		sentences += closed.Find(fact) ? fact : "[fact]."
+	return jointext(sentences, " ")
+
+/// Счётчик на нуле вроде «Призм: 0 из 3» или «Оболочка: 0 защиты» для подсказки значка пуст.
+/proc/heretic_empty_fact(fact)
+	var/static/regex/zero = regex(@"^[^:]+: 0( из \d+|/\d+)?( [а-яё]+)?$")
+	return zero.Find(fact)
+
 /datum/eldritch_knowledge/proc/gain_combat_resource(amount = 1)
 	var/previous = combat_resource
 	combat_resource = clamp(combat_resource + amount, 0, combat_resource_max)
@@ -193,12 +231,16 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	release_flesh_servants()
 	return ..()
 
+/// Еретик или слуга, которого магия Мансуса не трогает; соперник по идущей дуэли полигона - не союзник.
+/proc/heretic_mansus_ally(atom/source, mob/target)
+	return ismob(target) && (IS_HERETIC(target) || IS_HERETIC_MONSTER(target)) && !antag_training_duel_rivals(source, target)
+
 /// Единая проверка боевых эффектов: союзники и защита от магии остаются полезны на всех путях. tinfoil - только для ментальных эффектов, не для захватов.
 /proc/heretic_can_affect(mob/user, atom/target, chargecost = 1, tinfoil = FALSE, notify = TRUE)
 	if(!isliving(target) || target == user || QDELETED(target))
 		return FALSE
 	var/mob/living/victim = target
-	return victim.stat != DEAD && !IS_HERETIC(victim) && !IS_HERETIC_MONSTER(victim) && !heretic_magic_ward(user, victim, chargecost, tinfoil, notify)
+	return victim.stat != DEAD && !heretic_mansus_ally(user, victim) && !heretic_magic_ward(user, victim, chargecost, tinfoil, notify)
 
 /// Источник защиты цели от чар еретика или null; о сработавшей защите узнают и цель, и еретик.
 /proc/heretic_magic_ward(mob/user, mob/living/victim, chargecost = 1, tinfoil = FALSE, notify = TRUE)
@@ -234,7 +276,7 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 /// Дверь старого пути открывает еретик этого знания в своём теле, на полу и не скованный.
 /datum/eldritch_knowledge/proc/door_user_ready(mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	return !QDELETED(src) && isliving(user) && heretic && !heretic.role_removed && heretic.owner?.current == user && heretic.get_knowledge(type) == src && !user.incapacitated() && isturf(user.loc)
+	return !QDELETED(src) && isliving(user) && heretic && !heretic.role_removed && heretic.owner?.current == user && heretic.get_knowledge(type) == src && !heretic_incapacitated(user) && isturf(user.loc)
 
 /datum/eldritch_knowledge/proc/door_zone_under(mob/living/victim, zone_type)
 	for(var/obj/effect/heretic_combat_zone/zone in list(combat_zone, relic_zone))
@@ -361,10 +403,22 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /datum/eldritch_knowledge/base_flesh/on_body_gain(mob/living/user)
 	grant_combat_power(user)
+	if(ishuman(user) && user.mind && QDELETED(shed_spell))
+		shed_spell = new
+		if(shed_ready_at > world.time)
+			shed_spell.charge_counter = max(0, shed_spell.charge_max - (shed_ready_at - world.time))
+			shed_spell.start_recharge()
+		user.mind.AddSpell(shed_spell)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	heretic?.update_flesh_retinue_alert(user)
 
 /datum/eldritch_knowledge/base_flesh/on_body_lose(mob/living/user)
 	QDEL_NULL(fleshling)
 	remove_combat_power()
+	if(!QDELETED(shed_spell) && shed_spell.recharging)
+		shed_ready_at = world.time + max(0, shed_spell.charge_max - shed_spell.charge_counter)
+	QDEL_NULL(shed_spell)
+	user?.clear_alert(HERETIC_FLESH_RETINUE_ALERT)
 
 /datum/eldritch_knowledge/base_void/on_body_gain(mob/living/user)
 	grant_combat_power(user)
@@ -394,6 +448,8 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	if(!heretic || !proximity_flag)
 		return FALSE
+	if(istype(target, /obj/machinery/firealarm) && subpath_is(HERETIC_SUBPATH_ASH_POST))
+		return light_post(user, target)
 	var/held = target.loc == user
 	if(!held && !isturf(target) && !isturf(target.loc))
 		return FALSE
@@ -507,14 +563,17 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 	user.ExtinguishMob()
 	heretic_heal_damage(user, 10, 15)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/ash(get_turf(user), user.mind)
+	var/zone_type = knowledge.subpath_is(HERETIC_SUBPATH_ASH_PYRE) ? /obj/effect/heretic_combat_zone/ash/pyre : /obj/effect/heretic_combat_zone/ash
+	knowledge.combat_zone = new zone_type(get_turf(user), user.mind)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/ash/trail(get_turf(user))
+	if(knowledge.subpath_is(HERETIC_SUBPATH_ASH_SMOKE))
+		heretic_ash_smoke(user)
 	playsound(user, HERETIC_ASH_REKINDLE_SOUND, 60, TRUE)
 
 /obj/effect/proc_holder/spell/self/heretic_power/rust
 	name = "Укоренение"
-	desc = "Потратьте нарост: создайте очаг ржавчины на 30 секунд, новый заменяет прежний. Он ржавит пол 5×5 и лечит вас и ваших слуг на ржавом полу внутри границы."
+	desc = "Потратьте нарост: создайте очаг ржавчины на 30 секунд, новый заменяет прежний. Он ржавит пол 5×5 и лечит вас и ваших слуг на ржавом полу внутри границы. С Садом очаг живёт 45 секунд и раз в 20 секунд даёт нарост, пока вы в нём."
 	summary = "За нарост очаг на 30 секунд лечит вас и свиту на ржавчине."
 	action_icon_state = "rust_root"
 	knowledge_type = /datum/eldritch_knowledge/base_rust
@@ -533,21 +592,26 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/rust/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/rust(get_turf(user), user.mind)
+	var/zone_type = knowledge.subpath_is(HERETIC_SUBPATH_RUST_GARDEN) ? /obj/effect/heretic_combat_zone/rust/garden : /obj/effect/heretic_combat_zone/rust
+	knowledge.combat_zone = new zone_type(get_turf(user), user.mind)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/rust(get_turf(user))
 	playsound(user, pick(GLOB.heretic_rust_root_sounds), 65, TRUE)
 
 /obj/effect/proc_holder/spell/self/heretic_power/flesh
 	name = "Сшивание"
-	desc = "Потратьте биомассу: восстановите себе 10 ушибов, а своим слугам в поле зрения на расстоянии до 5 клеток - по 25 ушибов и ожогов. Кровотечение из ран ослабеет вдвое."
+	desc = "Потратьте биомассу: восстановите себе 10 ушибов, а своим слугам в поле зрения на расстоянии до 5 клеток - по 25 ушибов и ожогов. Кровотечение из ран ослабеет вдвое. Мясник лечит себе 20 ушибов и закрывает свою худшую рану."
 	summary = "За биомассу лечит вас и своих слуг в 5 клетках."
 	action_icon_state = "flesh_mend"
 	knowledge_type = /datum/eldritch_knowledge/base_flesh
 	charge_max = 150
 
 /obj/effect/proc_holder/spell/self/heretic_power/flesh/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
-	heretic_heal_damage(user, 10)
+	if(knowledge.subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+		heretic_heal_damage(user, HERETIC_FLESH_BUTCHER_MEND_HEAL)
+		heretic_flesh_close_worst_wound(user)
+	else
+		heretic_heal_damage(user, 10)
 	new /obj/effect/temp_visual/heretic_oldpath/flesh/mend(get_turf(user))
 	for(var/mob/living/servant in view(5, user))
 		var/datum/antagonist/heretic_monster/monster = servant.mind?.has_antag_datum(/datum/antagonist/heretic_monster)
@@ -567,14 +631,14 @@ GLOBAL_LIST_EMPTY(heretic_ward_notice_times)
 
 /obj/effect/proc_holder/spell/self/heretic_power/void
 	name = "Зимний предел"
-	desc = "Потратьте осколок зимы: создайте поле 5×5 на 15 секунд, новое заменяет прежнее. Враги в нём замедляются, охлаждаются и теряют голос."
+	desc = "Потратьте осколок зимы: создайте поле 5×5 на 15 секунд, новое заменяет прежнее. Враги в нём замедляются, охлаждаются и теряют голос. Буран ставит поле 7×7 на 12 секунд. Белая тишина поднимает поле под ближайшей своей лампой в инее на виду в 7 клетках, и лампы в поле гаснут до его конца."
 	summary = "За осколок поле 5×5 на 15 секунд сковывает, холодит и глушит врагов."
 	action_icon_state = "void_boundary"
 	knowledge_type = /datum/eldritch_knowledge/base_void
 
 /obj/effect/proc_holder/spell/self/heretic_power/void/activate_power(mob/living/user, datum/eldritch_knowledge/knowledge)
 	QDEL_NULL(knowledge.combat_zone)
-	knowledge.combat_zone = new /obj/effect/heretic_combat_zone/void(get_turf(user), user.mind)
+	knowledge.combat_zone = heretic_void_combat_zone(knowledge, user)
 	knowledge.track_combat_effect(knowledge.combat_zone)
 	new /obj/effect/temp_visual/heretic_oldpath/void(get_turf(user))
 	playsound(user, HERETIC_VOID_EDGE_SOUND, 60, TRUE)

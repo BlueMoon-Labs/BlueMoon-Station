@@ -55,6 +55,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
+	//Отображение человека во вкладке Who
+	var/show_in_who = TRUE
+
 	//Antag preferences
 	var/list/be_special = list(ROLE_SWARMER = ANTAG_PRIORITY_HIGH, ROLE_GLITCH = ANTAG_PRIORITY_HIGH)
 	var/tmp/old_be_special = 0			//Bitflag version of be_special, used to update old savefiles and nothing more
