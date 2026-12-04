@@ -1,6 +1,7 @@
 #include "_ai_overhaul.dm"
 #include "defines.dm"
 #include "code/_ai_machinery.dm"
+#include "code/holopad_speech.dm"
 #include "code/ai_core_display.dm"
 #include "code/ai_data_core.dm"
 #include "code/decentralized_os.dm"

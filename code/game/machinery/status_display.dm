@@ -606,10 +606,10 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/ai, 32)
 	to_chat(user, span_notice("Use :q to relay messages through the status display."))
 
 // modified version of how holopads 'hear' and relay to AIs
-/obj/machinery/status_display/Hear(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode, atom/movable/source)
+/obj/machinery/status_display/Hear(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list())
 	. = ..()
 	if(master && !radio_freq && master.controlled_display == src)
-		master.relay_speech(message, speaker, message_language, raw_message, radio_freq, spans, message_mode, source)
+		master.relay_speech(message, speaker, message_language, raw_message, radio_freq, spans, message_mods)
 
 /obj/machinery/status_display/ai/process()
 	if(machine_stat & NOPOWER)
