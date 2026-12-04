@@ -74,51 +74,35 @@
 	ai_actual_track(target)
 
 /mob/living/silicon/ai/proc/ai_actual_track(mob/living/target)
-	if(!istype(target))
-		return
-	var/mob/living/silicon/ai/U = src
-
-	U.cameraFollow = target
-	U.tracking = 1
-
-	if(!target || !target.can_track(U))
-		to_chat(U, span_warning("Цель находится вне зоны действия активных камер."))
-		U.cameraFollow = null
+	if(!istype(target) || QDELETED(target))
 		return
 
-	to_chat(U, span_notice("Начато отслеживание объекта [target.get_visible_name()] через камеры."))
+	cameraFollow = target
+	tracking = TRUE
 
-	var/cameraticks = 0
+	if(!target.can_track(src))
+		to_chat(src, span_warning("Цель находится вне зоны действия активных камер."))
+		cameraFollow = null
+		tracking = FALSE
+		return
+
+	to_chat(src, span_notice("Начато отслеживание объекта [target.get_visible_name()] через камеры."))
+
 	spawn(0)
-		while(U.cameraFollow == target)
-			if(U.cameraFollow == null)
+		while(cameraFollow == target)
+			if(QDELETED(target) || !target.can_track(src))
+				cameraFollow = null
+				tracking = FALSE
+				if(!QDELETED(target))
+					to_chat(src, span_warning("Цель покинула зону действия камер. Отслеживание прекращено."))
 				return
 
-			if(!target.can_track(U))
-				U.tracking = 1
-				if(!cameraticks)
-					to_chat(U, span_warning("Цель потеряна. Пытаюсь восстановить визуальный контакт..."))
-
-				cameraticks++
-
-				if(cameraticks > 20)
-					U.cameraFollow = null
-					to_chat(U, span_danger("Не удалось обнаружить цель. Отслеживание прекращено."))
-					tracking = 0
-					return
-				else
-					sleep(10)
-					continue
-			else
-				cameraticks = 0
-				U.tracking = 0
-
-			if(U.eyeobj)
-				U.eyeobj.setLoc(get_turf(target))
-
+			tracking = FALSE
+			if(eyeobj)
+				eyeobj.setLoc(get_turf(target))
 			else
 				view_core()
-				U.cameraFollow = null
+				cameraFollow = null
 				return
 
 			sleep(10)

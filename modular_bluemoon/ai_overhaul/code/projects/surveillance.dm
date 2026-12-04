@@ -13,6 +13,7 @@
 		return .
 	ai.can_track_camera_target = TRUE
 	add_verb(ai, /mob/living/silicon/ai/proc/choose_camera_target)
+	to_chat(ai, span_notice("Программа отслеживания цели камерами запущена. Команда «Цель наблюдения камер» доступна в разделе AI Commands."))
 
 /datum/ai_project/camera_tracker/stop()
 	ai.can_track_camera_target = FALSE
@@ -34,18 +35,29 @@
 	set name = "Цель наблюдения камер"
 	set desc = "Отслеживать появление человека в поле зрения камер."
 	set category = "AI Commands"
-	if(incapacitated() || !can_track_camera_target)
+	if(incapacitated())
 		return
-	var/target_name = tgui_input_text(src, "Полное имя; оставьте пустым, чтобы снять отслеживание:", "Память камер", camera_memory_target, MAX_NAME_LEN)
+	if(!can_track_camera_target)
+		to_chat(src, span_warning("Сначала запустите программу отслеживания цели камерами."))
+		return
+	var/target_name = tgui_input_text(usr, "Полное имя; оставьте пустым, чтобы снять отслеживание:", "Память камер", camera_memory_target, MAX_NAME_LEN)
 	if(incapacitated() || !can_track_camera_target || isnull(target_name))
 		return
 	set_camera_memory_target(target_name)
 
-/** Меняет цель программы и снимает её прежнее отслеживание. */
+/** Меняет цель программы, снимает прежнее отслеживание и сразу ищет цель на камерах. */
 /mob/living/silicon/ai/proc/set_camera_memory_target(target_name)
 	clear_camera_memory_track()
 	camera_memory_target = trim(target_name)
 	camera_memory_elapsed_seconds = 0
+	if(!length(camera_memory_target))
+		to_chat(src, span_notice("Наблюдение за целью снято."))
+		return
+	if(cameraFollow)
+		cameraFollow = null
+		tracking = FALSE
+	if(!try_camera_memory_track())
+		to_chat(src, span_notice("Ожидаю появления «[camera_memory_target]» в поле зрения камер."))
 
 /** Снимает только отслеживание, начатое программой памяти камер. */
 /mob/living/silicon/ai/proc/clear_camera_memory_track()
@@ -55,7 +67,7 @@
 		tracking = FALSE
 	camera_memory_tracked_ref = null
 
-/** Раз в три секунды ищет видимую камерам цель по имени, не раскрывая недоступных персонажей. */
+/** Раз в три секунды ищет видимую камерам цель, не раскрывая недоступных персонажей. */
 /mob/living/silicon/ai/proc/process_camera_memory(seconds_per_tick)
 	if(!can_track_camera_target || !length(camera_memory_target) || control_disabled)
 		return
@@ -64,10 +76,32 @@
 		return
 	camera_memory_elapsed_seconds = 0
 	if(cameraFollow)
-		return
-	for(var/mob/living/target as anything in GLOB.alive_mob_list)
-		if(target.name == camera_memory_target && target.can_track(src))
-			ai_actual_track(target)
-			if(cameraFollow == target)
-				camera_memory_tracked_ref = WEAKREF(target)
+		var/mob/living/tracked = cameraFollow
+		if(!QDELETED(tracked) && tracked.can_track(src))
 			return
+		// Старое отслеживание больше не должно удерживать цель вне камер.
+		cameraFollow = null
+		tracking = FALSE
+	try_camera_memory_track()
+
+/** Ищет цель по имени и запускает отслеживание только при её видимости камерами. */
+/mob/living/silicon/ai/proc/try_camera_memory_track()
+	if(!can_track_camera_target || !length(camera_memory_target) || control_disabled || cameraFollow)
+		return FALSE
+	for(var/mob/living/target as anything in GLOB.alive_mob_list)
+		if(!camera_memory_name_matches(target) || !target.can_track(src))
+			continue
+		to_chat(src, span_notice("Цель «[target.get_visible_name()]» обнаружена камерами. Начинаю отслеживание."))
+		ai_actual_track(target)
+		if(cameraFollow == target)
+			camera_memory_tracked_ref = WEAKREF(target)
+			return TRUE
+	return FALSE
+
+/** Сопоставляет введённое полное имя с именем или реальным именем цели без учёта регистра. */
+/mob/living/silicon/ai/proc/camera_memory_name_matches(mob/living/target)
+	var/needle = lowertext(camera_memory_target)
+	if(lowertext(target.name) == needle || lowertext(target.get_visible_name()) == needle)
+		return TRUE
+	var/mob/living/carbon/human/human = target
+	return istype(human) && lowertext(human.real_name) == needle
