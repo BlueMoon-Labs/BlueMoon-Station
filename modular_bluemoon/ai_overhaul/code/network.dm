@@ -210,9 +210,9 @@ SUBSYSTEM_DEF(ai_networks)
 	name = "оптоволоконный кабель"
 	desc = "Оптоволоконный кабель для передачи данных ИИ с местным разъёмом оборудования. Соединяются только совпадающие окончания у сторон и углов клетки. Независимые линии могут пересекаться на одной клетке. Ключ поворачивает ручной сегмент, кусачки снимают его."
 	icon = 'modular_bluemoon/ai_overhaul/icons/layer_cable.dmi'
-	icon_state = "l2-1-2-4-8-node"
+	icon_state = "fiber-15"
 	plane = FLOOR_PLANE
-	color = "#59d5d8"
+	blocks_emissive = EMISSIVE_BLOCK_GENERIC
 	anchored = TRUE
 	density = FALSE
 	layer = WIRE_LAYER
@@ -269,11 +269,11 @@ SUBSYSTEM_DEF(ai_networks)
 /obj/structure/ai_ethernet/proc/rotate_ports()
 	return set_ports(ai_rotate_cable_ports(ports))
 
-/** У автоматического кабеля показывает только соединённые стороны. */
+/** Возвращает видимые окончания; у автоматического кабеля скрывает несоединённые стороны. */
 /obj/structure/ai_ethernet/proc/visible_ports()
 	if(!auto_connect)
 		return ports
-	var/result = NONE
+	var/result = ports & (AI_CABLE_NORTHEAST | AI_CABLE_SOUTHEAST | AI_CABLE_NORTHWEST | AI_CABLE_SOUTHWEST)
 	for(var/direction in GLOB.cardinals)
 		for(var/obj/structure/ai_ethernet/neighbor as anything in ai_cables_on_tile(get_step(src, direction)))
 			if(connects_to(neighbor, direction))
@@ -282,40 +282,17 @@ SUBSYSTEM_DEF(ai_networks)
 
 /obj/structure/ai_ethernet/update_icon_state()
 	. = ..()
-	icon_state = "l2"
-	var/port_count = 0
 	var/visible = visible_ports()
-	for(var/direction in list(NORTH, SOUTH, EAST, WEST))
-		if(visible & direction)
-			icon_state += "-[direction]"
-			port_count++
 	var/list/local_cables = ai_cables_on_tile(get_turf(src))
-	if(!port_count)
-		icon_state = auto_connect ? "l2-noconnection" : ""
-	var/has_node = FALSE
-	for(var/obj/machinery/ai/node in loc)
-		if(!QDELETED(node) && node.network_cable() == src)
-			has_node = TRUE
-			break
-	if(port_count > 1 && length(local_cables) <= 1 && has_node)
-		icon_state += "-node"
-	color = local_cables.Find(src) <= 1 ? "#59d5d8" : "#c6a2ff"
+	// В DMI каждому сочетанию сторон и углов соответствует цельный спрайт.
+	var/prefix = local_cables.Find(src) > 1 ? "fiber-violet" : "fiber"
+	icon_state = "[prefix]-[visible]"
+	if(length(local_cables) == 1 && BitCount(visible) > 1)
+		for(var/obj/machinery/ai/node in loc)
+			if(!QDELETED(node) && node.network_cable() == src)
+				icon_state += "-node"
+				break
 	name = "neural network cable ([ai_cable_port_names(ports)])"
-
-/obj/structure/ai_ethernet/update_overlays()
-	. = ..()
-	for(var/direction in GLOB.diagonals)
-		if(!(ports & ai_cable_port(direction)))
-			continue
-		var/mutable_appearance/arm = mutable_appearance(icon, "l2-1")
-		var/matrix/arm_transform = matrix()
-		arm_transform.Scale(1, sqrt(2))
-		arm_transform.Turn(dir2angle(direction))
-		arm.transform = arm_transform
-		. += arm
-		var/mutable_appearance/blocker = emissive_blocker(icon, "l2-1", src)
-		blocker.transform = arm.transform
-		. += blocker
 
 /obj/structure/ai_ethernet/wrench_act(mob/living/user, obj/item/tool)
 	if(auto_connect)
@@ -414,9 +391,8 @@ SUBSYSTEM_DEF(ai_networks)
 /obj/item/stack/ai_ethernet_coil
 	name = "моток оптоволокна"
 	desc = "Моток оптоволокна для передачи данных между устройствами ИИ. По умолчанию кабель сам соединяется с соседними оптоволоконными кабелями по сторонам клетки, как обычная проводка. ЛКМ по мотку в активной руке — выбор ручной формы для независимых пересечений, ПКМ или Alt-клик — поворот и фиксация направления. Каждый сегмент имеет местный разъём оборудования."
-	icon = 'icons/obj/power.dmi'
+	icon = 'modular_bluemoon/ai_overhaul/icons/layer_cable.dmi'
 	icon_state = "coil"
-	color = "#59d5d8"
 	singular_name = "сегмент кабеля"
 	max_amount = 50
 	merge_type = /obj/item/stack/ai_ethernet_coil
