@@ -89,6 +89,8 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	. = ..()
 	if(istype(arrived, /obj/item/stock_parts/cell))
 		integrated_battery = arrived
+	if(isAI(arrived) && uses_glados_appearance())
+		update_appearance(UPDATE_ICON_STATE)
 
 /obj/machinery/ai/data_core/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -97,6 +99,8 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		neural_backup = null
 	if(gone == integrated_battery)
 		integrated_battery = null
+	if(isAI(gone) && uses_glados_appearance())
+		update_appearance(UPDATE_ICON_STATE)
 
 /obj/machinery/ai/data_core/examine(mob/user)
 	. = ..()
@@ -338,10 +342,21 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 
 /obj/machinery/ai/data_core/update_icon_state()
 	. = ..()
-	if((machine_stat & (BROKEN|EMPED)) || !has_power() || valid_ticks <= 0)
-		icon_state = "[base_icon_state]-offline"
-	else
-		icon_state = base_icon_state
+	var/online = !(machine_stat & (BROKEN | EMPED)) && has_power() && valid_ticks > 0
+	if(uses_glados_appearance())
+		icon = APERTURE_GLADOS_ICON
+		var/mob/living/silicon/ai/operator
+		if(online && !panel_open)
+			operator = locate(/mob/living/silicon/ai) in src
+		icon_state = get_glados_core_icon_state(operator)
+		return
+	if(icon == APERTURE_GLADOS_ICON)
+		icon = initial(icon)
+	icon_state = online ? base_icon_state : "[base_icon_state]-offline"
+
+/** Облик GLaDOS принадлежит зарегистрированному основному ядру станции. */
+/obj/machinery/ai/data_core/proc/uses_glados_appearance()
+	return GLOB.primary_data_core == src && HAS_TRAIT(SSstation, STATION_TRAIT_APERTURE_SCIENCE) && is_station_level(z)
 
 
 /** Предпочтительное стартовое ядро для размещения ИИ. */

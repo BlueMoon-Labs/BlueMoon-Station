@@ -134,19 +134,3 @@
 		icon_state = skin.get_icon_state(src)
 		return
 	return ..()
-
-/proc/apply_glados_ai_core_skin(obj/structure/ai_core/core)
-	if(!istype(core) || QDELETED(core))
-		return
-	if(core.state < GLASS_CORE)
-		return
-	core.icon = APERTURE_GLADOS_ICON
-	core.icon_state = APERTURE_GLADOS_ICON_WIGGLE
-	core.update_appearance()
-
-/obj/structure/ai_core/update_icon_state()
-	if(HAS_TRAIT(SSstation, STATION_TRAIT_APERTURE_SCIENCE) && state >= GLASS_CORE)
-		icon = APERTURE_GLADOS_ICON
-		icon_state = APERTURE_GLADOS_ICON_WIGGLE
-		return
-	return ..()
