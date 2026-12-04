@@ -267,5 +267,25 @@
 	operator.forceMove(run_loc_floor_top_right)
 	AI_REVIEW_ASSERT(!intrusion.connection_valid(), "Уход оператора от стойки должен прерывать терминальную загрузку.")
 
+/** Проверяет, что экстренное голооповещение не занимает защищённые и занятые голопады. */
+/datum/unit_test/ai_review_holo_broadcast
+
+/datum/unit_test/ai_review_holo_broadcast/Run()
+	var/turf/first_tile = run_loc_floor_bottom_left
+	var/turf/second_tile = get_step(first_tile, EAST)
+	var/obj/machinery/holopad/first = allocate(/obj/machinery/holopad, first_tile)
+	var/obj/machinery/holopad/second = allocate(/obj/machinery/holopad, second_tile)
+	first.set_machine_stat(NONE)
+	second.set_machine_stat(NONE)
+	var/mob/living/brain/brain = allocate(/mob/living/brain)
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, null, null, brain)
+	var/datum/ai_holo_broadcast/broadcast = new(ai, "", ai.get_selected_language(), 1)
+	AI_REVIEW_ASSERT(broadcast.free_pad(first) && broadcast.free_pad(second), "Исправные свободные голопады должны принимать экстренное оповещение.")
+	second.secure = TRUE
+	AI_REVIEW_ASSERT(!broadcast.free_pad(second), "Защищённый голопад не должен перехватываться.")
+	first.masters = list(ai = null)
+	AI_REVIEW_ASSERT(!broadcast.free_pad(first), "Занятый голопад не должен перехватываться чужим оповещением.")
+	qdel(broadcast)
+
 #undef AI_REVIEW_ASSERT
 #endif

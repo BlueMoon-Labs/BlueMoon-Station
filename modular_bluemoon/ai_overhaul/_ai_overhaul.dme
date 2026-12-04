@@ -25,6 +25,7 @@
 #include "code/interface_polling.dm"
 #include "code/projects/ranged_action.dm"
 #include "code/projects/room_lockdown.dm"
+#include "code/projects/emergency_holo_broadcast.dm"
 #include "code/lifecycle.dm"
 #include "code/infrastructure.dm"
 #include "code/management/ai_controlpanel.dm"
