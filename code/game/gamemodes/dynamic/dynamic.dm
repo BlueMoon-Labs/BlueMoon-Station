@@ -240,6 +240,11 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 
 /// Выставляет отображаемую угрозу и roundstart-бюджет; каплю и мидраунды ведёт SSdirector.
 /datum/game_mode/dynamic/proc/generate_threat()
+	// Легаси-значение "dynamic" не совпадает ни с одной вариацией: нормализуем до Medium,
+	// иначе пределы угрозы остаются от предыдущего раунда.
+	if(GLOB.round_type == "dynamic")
+		GLOB.round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+		GLOB.master_mode = ROUNDTYPE_DYNAMIC_MEDIUM
 	// BLUEMOON: пределы уровня угрозы по типу раунда (читаются пресетами антагов и cellular_emporium)
 	switch(GLOB.round_type)
 		if(ROUNDTYPE_DYNAMIC_TEAMBASED)
@@ -258,8 +263,6 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 		if(ROUNDTYPE_EXTENDED)
 			GLOB.dynamic_type_threat_min = 0
 			GLOB.dynamic_type_threat_max = 0
-		if("dynamic")
-			GLOB.master_mode = ROUNDTYPE_DYNAMIC_MEDIUM
 
 	SSdirector.setup_profile()
 	var/datum/director_profile/profile = SSdirector.profile
