@@ -146,6 +146,13 @@
 		return null
 	return get_forge_recipe(selected_recipe_id)
 
+/obj/machinery/forge_machine/universal_forge/proc/maybe_play_ready_sound(mob/user)
+	if(!user || !prob(1))
+		return
+	var/datum/forge_recipe/recipe = get_selected_recipe()
+	if(recipe && can_run_recipe(recipe, user))
+		playsound(user, 'sound/items/bikehorn.ogg', 40, TRUE)
+
 /obj/machinery/forge_machine/universal_forge/proc/update_forge_maptext()
 	maptext = null
 
@@ -193,6 +200,7 @@
 	last_message = "Загружен [I.name]."
 	update_machine_icon()
 	update_forge_maptext()
+	maybe_play_ready_sound(user)
 	return TRUE
 
 /obj/machinery/forge_machine/universal_forge/attackby(obj/item/I, mob/user, params)
@@ -202,6 +210,8 @@
 	if(is_loadable_item(I))
 		if(!insert_item(I, user))
 			ui_interact(user)
+		else
+			maybe_play_ready_sound(user)
 		return TRUE
 	if(istype(I, /obj/item/ingot))
 		to_chat(user, span_warning("Станок принимает только слитки, выплавленные в кузнечной печи."))
@@ -954,6 +964,7 @@
 		"affix_color" = last_product_affix_color,
 	)
 	.["codex"] = codex ? (is_forge_busy() ? codex.get_ui_summary() : codex.get_ui_data()) : null
+	.["tutorial"] = codex ? codex.total_crafts == 0 : TRUE
 	.["product_fresh"] = (last_product_icon && (world.time - last_product_at <= 30)) ? TRUE : FALSE
 	var/obj/item/held_item = user?.get_active_held_item()
 	.["held"] = held_item ? held_item.name : null
@@ -1100,6 +1111,7 @@
 					last_message = "Выбран чертёж: [recipe.name]."
 					playsound(src, 'sound/effects/clangsmall1.ogg', 25, TRUE)
 					update_forge_maptext()
+					maybe_play_ready_sound(user)
 		if("start")
 			if(!get_selected_recipe())
 				to_chat(user, span_warning("Сначала выберите чертёж."))
@@ -1130,6 +1142,8 @@
 				to_chat(user, span_warning("Слитки загружаются в лоток, а не в детали."))
 			else if(!insert_item(held, user))
 				to_chat(user, span_warning("Этот предмет не подходит для загрузки."))
+			else
+				maybe_play_ready_sound(user)
 		if("eject")
 			eject_ingots(user)
 		if("eject_components")

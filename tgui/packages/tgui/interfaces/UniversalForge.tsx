@@ -388,6 +388,7 @@ export const UniversalForge = () => {
     product_fresh = false,
     quench = {},
     codex = null,
+    tutorial = false,
     combo = 0,
     best_combo = 0,
     combo_bonus = 0,
@@ -472,6 +473,34 @@ export const UniversalForge = () => {
   const anvilActions = minigame.actions || [];
   const anvilSequence = minigame.sequence || [];
   const canStart = !!selectedRecipe?.available && phase === 'idle';
+  const ingotCount = ingots.length;
+  const selectedRequirements = selectedRecipe?.requirement_status || [];
+  const missingRequirements = selectedRequirements.filter((requirement: any) => requirement.missing);
+  let guideText = '';
+  let guideReady = false;
+  if (phase === 'processing') {
+    guideText = 'Идёт подготовка заготовки. Дождитесь окончания обработки.';
+  } else if (phase === 'forging') {
+    guideText = 'Повторите показанную последовательность ударов по наковальне.';
+  } else if (phase === 'assembly') {
+    guideText = 'Установите подсвеченную деталь. Неправильная деталь снижает качество.';
+  } else if (phase === 'quenching') {
+    guideText = 'Окуните изделие, когда указатель окажется в яркой зоне.';
+  } else if (!ingotCount) {
+    guideText = '1. Загрузите выплавленный слиток в лоток.';
+  } else if (!selectedRecipe) {
+    guideText = '2. Выберите чертёж справа.';
+  } else if (missingRequirements.length) {
+    guideText = `3. Не хватает: ${missingRequirements
+      .slice(0, 3)
+      .map((requirement: any) => requirement.text)
+      .join(' · ')}`;
+  } else if (canStart) {
+    guideText = '4. Всё готово. Нажмите «НАЧАТЬ КОВКУ».';
+    guideReady = true;
+  } else {
+    guideText = selectedRecipe.blocked || 'Проверьте требования к рецепту.';
+  }
   const heldLabel = held ? `В руке: ${held}` : 'В руке: пусто';
   const upgradeLabel =
     upgrades.speed || upgrades.precision
@@ -494,7 +523,6 @@ export const UniversalForge = () => {
   const quenchPerfectLeft = quenchTargetCenter - quenchPerfectWidth / 2;
   const quenchTimeLeft = Math.max(0, quench.time_left || 0);
   const quenchTimePct = quench.time_total ? Math.max(0, Math.min(100, (quenchTimeLeft / quench.time_total) * 100)) : 0;
-  const ingotCount = ingots.length;
   const primaryHint = quench.active
     ? 'Окуните изделие, когда указатель в яркой зоне'
     : assembly.active
@@ -589,6 +617,12 @@ export const UniversalForge = () => {
             <span className="ForgeWorkbench__dragGrip" />
             <Button className="ForgeWorkbench__close" icon="xmark" onClick={() => act('close')} />
           </header>
+
+          {tutorial && (
+            <div className={`ForgeWorkbench__guide ${guideReady ? 'is-ready' : ''}`}>
+              {guideText}
+            </div>
+          )}
 
           <main className="ForgeWorkbench__layout">
             <section className="ForgeWorkbench__stage">
@@ -899,7 +933,7 @@ export const UniversalForge = () => {
                   )}
                   {phase === 'idle' && (
                     <Button
-                      className="ForgeWorkbench__primary"
+                      className={`ForgeWorkbench__primary ${canStart ? 'is-ready' : ''}`}
                       icon="play"
                       content="НАЧАТЬ КОВКУ"
                       tooltip={primaryHint}
@@ -931,6 +965,21 @@ export const UniversalForge = () => {
                   </button>
                 ))}
               </div>
+
+              {tab !== 'codex' && selectedRecipe && (
+                <div className="ForgeWorkbench__selectedReq">
+                  <b>{selectedRecipe.name}</b>
+                  <div>
+                    {selectedRequirements.map((requirement: any, index: number) => (
+                      <span
+                        key={index}
+                        className={requirement.missing ? 'is-missing' : ''}>
+                        {requirement.text}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="ForgeWorkbench__recipes">
                 {tab === 'codex' ? (

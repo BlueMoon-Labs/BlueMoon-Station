@@ -214,7 +214,7 @@
 		force = 18
 		throwforce = 18
 		armour_penetration = 15
-		reach = 2
+		reach = 1
 		w_class = WEIGHT_CLASS_BULKY
 		slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
 	else

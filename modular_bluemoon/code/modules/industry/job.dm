@@ -74,6 +74,16 @@
 		/obj/item/stack/sheet/mineral/diamond = 2,
 	)
 
+/obj/item/paper/forge_guide
+	name = "Инструкция кузнеца"
+	default_raw_text = {"<h1>Кузнечный цех</h1>
+<br><b>1. Печь.</b> Загрузите металл, добавьте топливо, разожгите горн и разлейте металл в форму.
+<br><b>2. Промывочная ванна.</b> Загрузите слитки, залейте воду и промойте их до чистоты 2/2. Это важно для уникальных чертежей.
+<br><b>3. Универсальный станок.</b> Положите слитки в лоток, выберите чертёж, пройдите формовку, сборку и закалку.
+<br><b>4. Точильный станок.</b> Доведите кромку готового оружия.
+<br><b>5. Терминал снабжения.</b> Тратьте кузнечные очки на расходники, детали и лутбоксы.
+<br><br>Совет: кликните предметом по станку, чтобы сразу загрузить его внутрь."}
+
 /datum/outfit/job/blacksmith
 	name = "Universal Machine Operator"
 	jobtype = /datum/job/blacksmith
@@ -92,6 +102,10 @@
 	box = /obj/item/storage/box/survival/engineer
 	backpack_contents = list(
 		/obj/item/stack/sheet/metal/five = 1,
+		/obj/item/stack/sheet/mineral/coal = 1,
+		/obj/item/stack/sheet/plastic = 1,
+		/obj/item/paper/forge_guide = 1,
+		/obj/item/reagent_containers/glass/beaker = 1,
 		/obj/item/weldingtool/mini = 1,
 	)
 
