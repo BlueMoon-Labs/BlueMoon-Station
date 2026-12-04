@@ -70,7 +70,14 @@
 	else
 		frame = icon('icons/blanks/32x32.dmi', "nothing")
 	if(islist(original.color))
-		frame.MapColors(arglist(original.color))
+		var/list/color_matrix = original.color
+		if(length(color_matrix) == 1 && islist(color_matrix[1]))
+			color_matrix = color_matrix[1]
+		if(length(color_matrix) == 16)
+			color_matrix = color_matrix.Copy()
+			color_matrix += list(0, 0, 0, 0)
+		if(length(color_matrix) == 12 || length(color_matrix) == 20)
+			frame.MapColors(arglist(color_matrix))
 	else if(original.color)
 		frame.Blend(original.color, ICON_MULTIPLY)
 	return frame
