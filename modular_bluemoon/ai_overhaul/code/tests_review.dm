@@ -287,5 +287,19 @@
 	AI_REVIEW_ASSERT(!broadcast.free_pad(first), "Занятый голопад не должен перехватываться чужим оповещением.")
 	qdel(broadcast)
 
+/** Проверяет, что языки и HUD открываются исследованием, а не доступны ИИ сразу. */
+/datum/unit_test/ai_review_default_sensors
+
+/datum/unit_test/ai_review_default_sensors/Run()
+	var/mob/living/brain/brain = allocate(/mob/living/brain)
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, null, null, brain)
+	AI_REVIEW_ASSERT(ai.has_language(/datum/language/common, UNDERSTOOD_LANGUAGE) && ai.has_language(/datum/language/machine, UNDERSTOOD_LANGUAGE), "ИИ должен знать общий и машинный языки.")
+	AI_REVIEW_ASSERT(!ai.has_language(/datum/language/tajaran, UNDERSTOOD_LANGUAGE) && !ai.has_language(/datum/language/draconic, UNDERSTOOD_LANGUAGE), "Остальные языки должны открываться исследованием перевода.")
+	AI_REVIEW_ASSERT(!ai.med_hud && !ai.sec_hud && ai.d_hud == DATA_HUD_DIAGNOSTIC_BASIC, "Без исследований ИИ должен видеть только базовую диагностику.")
+	ai.set_project_sensors(security = DATA_HUD_SECURITY_ADVANCED, medical = ai.med_hud, diagnostic = ai.d_hud)
+	AI_REVIEW_ASSERT(ai.sec_hud == DATA_HUD_SECURITY_ADVANCED, "Программа безопасности должна включать расширенный охранный HUD.")
+	ai.set_project_sensors(security = null, medical = null, diagnostic = DATA_HUD_DIAGNOSTIC_BASIC)
+	AI_REVIEW_ASSERT(!ai.sec_hud && !ai.med_hud, "Остановка программ должна снимать доступ, а не оставлять базовый HUD.")
+
 #undef AI_REVIEW_ASSERT
 #endif

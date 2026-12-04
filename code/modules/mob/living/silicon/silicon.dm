@@ -520,20 +520,26 @@
 	return -10
 
 /mob/living/silicon/proc/remove_sensors()
-	var/datum/atom_hud/secsensor = GLOB.huds[sec_hud]
-	var/datum/atom_hud/medsensor = GLOB.huds[med_hud]
-	var/datum/atom_hud/diagsensor = GLOB.huds[d_hud]
-	secsensor.remove_hud_from(src)
-	medsensor.remove_hud_from(src)
-	diagsensor.remove_hud_from(src)
+	var/datum/atom_hud/secsensor = sec_hud ? GLOB.huds[sec_hud] : null
+	var/datum/atom_hud/medsensor = med_hud ? GLOB.huds[med_hud] : null
+	var/datum/atom_hud/diagsensor = d_hud ? GLOB.huds[d_hud] : null
+	if(secsensor)
+		secsensor.remove_hud_from(src)
+	if(medsensor)
+		medsensor.remove_hud_from(src)
+	if(diagsensor)
+		diagsensor.remove_hud_from(src)
 
 /mob/living/silicon/proc/add_sensors()
-	var/datum/atom_hud/secsensor = GLOB.huds[sec_hud]
-	var/datum/atom_hud/medsensor = GLOB.huds[med_hud]
-	var/datum/atom_hud/diagsensor = GLOB.huds[d_hud]
-	secsensor.add_hud_to(src)
-	medsensor.add_hud_to(src)
-	diagsensor.add_hud_to(src)
+	var/datum/atom_hud/secsensor = sec_hud ? GLOB.huds[sec_hud] : null
+	var/datum/atom_hud/medsensor = med_hud ? GLOB.huds[med_hud] : null
+	var/datum/atom_hud/diagsensor = d_hud ? GLOB.huds[d_hud] : null
+	if(secsensor)
+		secsensor.add_hud_to(src)
+	if(medsensor)
+		medsensor.add_hud_to(src)
+	if(diagsensor)
+		diagsensor.add_hud_to(src)
 
 /mob/living/silicon/proc/toggle_sensors()
 	if(incapacitated())
