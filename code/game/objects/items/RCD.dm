@@ -231,6 +231,14 @@ RLD
 /obj/item/electronics/airlock/rcd/ui_state(mob/user)
 	return GLOB.always_state
 
+// Окно платы РЦД интерактивно для пилота меха
+/obj/item/electronics/airlock/rcd/ui_status(mob/user, datum/ui_state/state)
+	var/obj/item/construction/rcd/mecha/mecha_rcd = loc
+	var/obj/item/mecha_parts/mecha_equipment/rcd/module = mecha_rcd?.loc
+	if(istype(module) && module.can_operate(user))
+		return UI_INTERACTIVE
+	return ..()
+
 /obj/item/construction/rcd/proc/can_place(atom/target, list/rcd_results, mob/user)
 	var/rcd_mode = rcd_results["mode"]
 	if(rcd_mode == RCD_DECONSTRUCT)
