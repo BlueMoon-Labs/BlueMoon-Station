@@ -628,6 +628,8 @@
 
 	. = TRUE
 
+	READ_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+
 	//general preferences
 	READ_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	READ_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
@@ -1358,6 +1360,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	write_pending_single_prefs(S, document)
 
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
+
+	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+	if(isnull(show_in_who))
+		show_in_who = TRUE
 
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
