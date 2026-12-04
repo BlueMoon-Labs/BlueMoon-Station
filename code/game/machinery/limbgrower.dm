@@ -316,6 +316,7 @@
 					penis.length = features["cock_length"]
 					penis.diameter_ratio = features["cock_diameter_ratio"]
 					penis.dynamic_size = !!features["cock_dynamic_size"]
+					penis.get_sprite_size_features(features)
 					if(penis.dynamic_size)
 						penis.flaccid_length = features["cock_flaccid_length"]
 						penis.flaccid_width = features["cock_flaccid_width"]

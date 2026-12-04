@@ -997,9 +997,9 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 //This will update a mob's name, real_name, mind.name, GLOB.data_core records, pda, id and traitor text
 //Calling this proc without an oldname will only update the mob and skip updating the pda, id and records ~Carn
 /mob/proc/fully_replace_character_name(oldname,newname)
-	log_message("[src] name changed from [oldname] to [newname]", LOG_OWNERSHIP)
-	if(!newname)
+	if(!istext(newname) || !length(newname) || findtext(newname, "<") || findtext(newname, ">"))
 		return FALSE
+	log_message("[src] name changed from [oldname] to [newname]", LOG_OWNERSHIP)
 	real_name = newname
 	name = newname
 	if(mind)
@@ -1242,6 +1242,8 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 /// Gets the combined speed modification of all worn items
 /// Except base mob type doesnt really wear items
 /mob/proc/equipped_speed_mods()
+	if(HAS_TRAIT(src, TRAIT_HERETIC_HAMMER_HEFT))
+		return
 	for(var/obj/item/I in held_items)
 		if(I.item_flags & SLOWS_WHILE_IN_HAND)
 			. += I.slowdown

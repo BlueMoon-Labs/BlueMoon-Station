@@ -53,6 +53,42 @@
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
 	icon_state = "mihana_mask"
 
+/obj/item/clothing/mask/gas/syndicate/ataraxia_mask
+	name = "Ataraxia Mask"
+	desc = "Тактический противогаз закрытого типа, предназначена для защиты органов дыхания и слизистых оболочек от любых газов и спреев. Корпус выполнен из ударопрочного полимера, устойчивого к агрессивным средам. Возможен для присоединения к балонам кислорода."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
+	icon_state = "ataraxia_mask"
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	actions_types = list(/datum/action/item_action/maskhalt)
+	var/static/list/halt_sounds = list(
+		'sound/voice/complionator/justice.ogg',
+		'sound/voice/complionator/halt.ogg',
+	)
+
+/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/ui_action_click(mob/user, action)
+	if(istype(action, /datum/action/item_action/maskhalt))
+		use_hailer(user)
+	return ..()
+
+/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/verb/maskhalt()
+	set category = "Object"
+	set name = "HALT!"
+	set src in usr
+	use_hailer(usr)
+
+/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/proc/use_hailer(mob/living/user)
+	if(!isliving(user) || !user.client || loc != user || !can_use(user))
+		return
+
+	var/phrase = tgui_input_text(user, "Какую фразу вы хотите сказать через преобразователь в маске?", "Громкоговоритель", max_length = 512)
+	phrase = reject_bad_text(phrase)
+	if(!phrase || QDELETED(src) || loc != user || !user?.client || !can_use(user))
+		return
+
+	user.say(message = phrase, spans = list("big warning"))
+	playsound(loc, pick(halt_sounds), 100, TRUE)
+
 /obj/item/clothing/mask/gas/srt_mask
 	name = "SRT Balaclava with Eye patch"
 	desc = "Ordinary Balaclava with non-ordinary Eyepatch. It's is an optoelectronic device invented by Unknown Syndicate company. The Device appeared similar to a plastic eye patch, with text of the device name and serial number printed on the front, with a small camera lens positioned below. It can detect in body temperature, heart rate and sweat secretion to calculate a subject's physical and emotional state. "

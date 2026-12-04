@@ -805,6 +805,19 @@
 	TEST_ASSERT_EQUAL(prefs.medical_records, html_encode_readable("<i>x</i>"), "разметка в медзаписи не закодирована")
 	TEST_ASSERT(!findtext(prefs.summon_nickname, "<"), "прозвище обошло фильтр имён")
 
+	var/datum/character_setup/editor = allocate(/datum/character_setup, prefs)
+	var/record_text = "Тест & Проверка\n<важно>"
+	TEST_ASSERT(editor.apply_text_edit("security_records", record_text), "редактор отклонил записи СБ")
+	TEST_ASSERT_EQUAL(prefs.security_records, html_encode_readable(record_text), "редактор сохранил запись без экранирования")
+	var/list/background = editor.build_background_data()
+	TEST_ASSERT_EQUAL(background["securityRecords"], record_text, "редактор показал экранированный текст")
+
+	// В одном старом слоте могут быть записи, созданные разными редакторами.
+	prefs.medical_records = record_text
+	prefs.update_character(90, null)
+	TEST_ASSERT_EQUAL(prefs.medical_records, prefs.security_records, "миграция изменила текст или закодировала запись дважды")
+	TEST_ASSERT_EQUAL(examine_record_text(record_text), prefs.medical_records, "HUD вставляет сохранённую запись как разметку")
+
 /// Редактор хранит набор пресета SAVE_0 рядом с общими слотами, экспорт с ним импортируется обратно.
 /datum/unit_test/player_save_json/public_transfer_preset_loadout/Run()
 	prepare()
@@ -1721,6 +1734,26 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT_EQUAL(account.generation, root_generation, "неизменённые префы сменили корневое поколение")
 	transaction = account.character_transaction("character1")
 	TEST_ASSERT_EQUAL(transaction.character.generation, character_generation, "неизменённый персонаж сменил поколение")
+
+/datum/unit_test/player_save_json/ghost_antag_preferences/Run()
+	var/savefile/old_preferences = prepare()
+	old_preferences["version"] << 92
+	old_preferences["be_special"] << list(ROLE_ALIEN = ANTAG_PRIORITY_HIGH)
+	TEST_ASSERT(storage.commit(old_preferences), "не создан сейв без отдельных настроек гост-ролей")
+	var/datum/preferences/prefs = new_preferences()
+	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитан старый сейв")
+	TEST_ASSERT_EQUAL(prefs.be_special[ROLE_NIGHTMARE], ANTAG_PRIORITY_HIGH, "Кошмар должен унаследовать высокий приоритет ксеноморфа")
+	TEST_ASSERT(!(ROLE_FUGITIVE in prefs.be_special), "Беглец не должен включаться без прежнего согласия")
+	TEST_ASSERT((ROLE_SWARMER in prefs.be_special) && (ROLE_GLITCH in prefs.be_special), "Доступность прежних гост-опросов без префа должна сохраниться")
+
+	prefs.set_antag_preference(ROLE_NIGHTMARE, ANTAG_PRIORITY_DISABLED)
+	prefs.set_antag_preference(ROLE_SWARMER, ANTAG_PRIORITY_DISABLED)
+	prefs.set_antag_preference(ROLE_GLITCH, ANTAG_PRIORITY_DISABLED)
+	prefs.set_antag_preference(ROLE_FUGITIVE, ANTAG_PRIORITY_HIGH)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "не сохранены настройки гост-ролей")
+	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитан сейв после настройки гост-ролей")
+	TEST_ASSERT(!(ROLE_NIGHTMARE in prefs.be_special) && !(ROLE_SWARMER in prefs.be_special) && !(ROLE_GLITCH in prefs.be_special), "явно отключённые гост-роли включились после загрузки")
+	TEST_ASSERT((ROLE_ALIEN in prefs.be_special) && (ROLE_FUGITIVE in prefs.be_special) && !(ROLE_TRAITOR in prefs.be_special), "отдельные настройки гост-ролей не должны менять исходные")
 
 /datum/unit_test/player_save_json/direct_writer_failure_preserves_cache/Run()
 	prepare()

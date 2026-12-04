@@ -47,7 +47,9 @@
 #define STATPANEL_CHANNEL_VOTING "voting"
 #define STATPANEL_CHANNEL_SPELLS "spells"
 #define STATPANEL_CHANNEL_TICKETS "tickets"
+#ifdef ENABLE_SDQL2
 #define STATPANEL_CHANNEL_SDQL2 "sdql2"
+#endif
 #define STATPANEL_CHANNEL_READYPLAYERS "readyplayers"
 /// Ready players payload is rebuilt at most this often (deciseconds).
 #define STATPANEL_READYPLAYERS_CACHE_DELAY 15
@@ -341,13 +343,13 @@ SUBSYSTEM_DEF(statpanels)
 										ivotedforthis = SSvote.voted[target.ckey] && (text2num(choice_id) in SSvote.voted[target.ckey])
 									else
 										ivotedforthis = (SSvote.voted[target.ckey] == text2num(choice_id))
-									vote_arry[++vote_arry.len] += list(ivotedforthis ? "\[X\]" : "\[ \]", display_choice, "[REF(SSvote)];vote=[choice_id];statpannel=1")
+									vote_arry[++vote_arry.len] += list(ivotedforthis ? "\[X\]" : "\[ \]", display_choice, "[REF(SSvote)];vote=[choice_id];ballot_id=[SSvote.ballot_id];statpannel=1")
 								if(SCHULZE_VOTING, INSTANT_RUNOFF_VOTING)
 									var/list/vote = SSvote.voted[target.ckey]
 									var/vote_position = " "
 									if(vote)
 										vote_position = vote.Find(text2num(choice_id))
-									vote_arry[++vote_arry.len] += list("\[[vote_position]\]", display_choice, "[REF(SSvote)];vote=[choice_id];statpannel=1")
+									vote_arry[++vote_arry.len] += list("\[[vote_position]\]", display_choice, "[REF(SSvote)];vote=[choice_id];ballot_id=[SSvote.ballot_id];statpannel=1")
 				var/raw_vote = json_encode(vote_arry)
 				if(target.statpanel_last_sent[STATPANEL_CHANNEL_VOTING] != raw_vote)
 					target << output("[url_encode(raw_vote)]", "statbrowser:update_voting")
@@ -385,6 +387,7 @@ SUBSYSTEM_DEF(statpanels)
 				if(target.statpanel_last_sent[STATPANEL_CHANNEL_TICKETS] != cached_tickets_encoded)
 					target << output("[cached_tickets_encoded];", "statbrowser:update_tickets")
 					target.statpanel_last_sent[STATPANEL_CHANNEL_TICKETS] = cached_tickets_encoded
+#ifdef ENABLE_SDQL2
 			if(!length(GLOB.sdql2_queries) && ("SDQL2" in target.panel_tabs))
 				target << output("", "statbrowser:remove_sdql2")
 				target.statpanel_last_sent -= STATPANEL_CHANNEL_SDQL2
@@ -400,6 +403,7 @@ SUBSYSTEM_DEF(statpanels)
 				if(target.statpanel_last_sent[STATPANEL_CHANNEL_SDQL2] != raw_sdql)
 					target << output(url_encode(raw_sdql), "statbrowser:update_sdql2")
 					target.statpanel_last_sent[STATPANEL_CHANNEL_SDQL2] = raw_sdql
+#endif
 
 		if(target.mob)
 			if(istype(target.mob, /mob/dead/new_player) && !SSticker.HasRoundStarted())
@@ -746,10 +750,11 @@ SUBSYSTEM_DEF(statpanels)
 	return list("icon_file" = "[A.icon]", "icon_state" = "[state]", "dir" = SOUTH, "frame" = 1, "transform" = list())
 
 /// Порт getFlatIcon(no_anim = TRUE) в описание для IconForge. Возвращает list(описание или null,
-/// ширина, высота); null вместо всего списка - у самого слоя рантайм-иконка.
+/// ширина, высота, поле слева, поле снизу); null вместо всего списка - у самого слоя рантайм-иконка.
+/// Поля нужны, когда вложенный слой расширил холст влево/вниз.
 /datum/controller/subsystem/statpanels/proc/flat_icon_spec(image/A, defdir, deficon, defstate, defblend)
 	if(A.alpha <= 0)
-		return list(blank_icon_spec(), world.icon_size, world.icon_size)
+		return list(blank_icon_spec(), world.icon_size, world.icon_size, 0, 0)
 	var/curicon = A.icon || deficon
 	var/curstate = A.icon_state || defstate
 	var/no_icon = !curicon
@@ -777,13 +782,13 @@ SUBSYSTEM_DEF(statpanels)
 
 	if(!length(A.overlays) && !length(A.underlays))
 		if(no_icon)
-			return list(null, 0, 0)
+			return list(null, 0, 0, 0, 0)
 		var/list/self_spec = list("icon_file" = "[curicon]", "icon_state" = "[curstate]", "dir" = base_icon_dir, "frame" = 1, "transform" = list())
 		if(A.alpha < 255)
 			self_spec["transform"] += list(statpanel_alpha_transform(A.alpha))
 		self_spec["transform"] += statpanel_color_transforms(A.color)
 		var/list/self_size = info[STATPANEL_DMI_SIZE]
-		return list(self_spec, self_size[1], self_size[2])
+		return list(self_spec, self_size[1], self_size[2], 0, 0)
 
 	// Слои в порядке отрисовки, как в getFlatIcon: запись - list(внешний вид или null для самого атома, слой).
 	var/list/layers = list()
@@ -800,7 +805,7 @@ SUBSYSTEM_DEF(statpanels)
 			var/current_layer = current.layer
 			if(current_layer < 0)
 				if(current_layer <= -1000)
-					return list(blank_icon_spec(), world.icon_size, world.icon_size)
+					return list(blank_icon_spec(), world.icon_size, world.icon_size, 0, 0)
 				current_layer = process_set + A.layer + current_layer / 1000
 			var/inserted = FALSE
 			for(var/p in 1 to length(layers))
@@ -843,8 +848,10 @@ SUBSYSTEM_DEF(statpanels)
 				continue
 			add_width = added[2]
 			add_height = added[3]
-			shift_x = I.pixel_x
-			shift_y = I.pixel_y
+			// Поля, которые вложенный слой получил при расширении влево/вниз, надо
+			// погасить, иначе весь слой уедет вправо и вверх (как в getFlatIcon).
+			shift_x = I.pixel_x - added[4]
+			shift_y = I.pixel_y - added[5]
 		x1 = min(x1, shift_x + 1)
 		x2 = max(x2, shift_x + add_width)
 		y1 = min(y1, shift_y + 1)
@@ -868,7 +875,7 @@ SUBSYSTEM_DEF(statpanels)
 		transforms += list(statpanel_alpha_transform(A.alpha))
 	for(var/list/blend as anything in reset_color_blends)
 		transforms += list(list("type" = RUSTG_ICONFORGE_BLEND_ICON, "icon" = blend[1], "blend_mode" = blend[2], "x" = blend[3] + 2 - x1, "y" = blend[4] + 2 - y1))
-	return list(canvas, width, height)
+	return list(canvas, width, height, 1 - x1, 1 - y1)
 
 /// Прозрачная заготовка 32x32 - та же, с которой начинает getFlatIcon.
 /datum/controller/subsystem/statpanels/proc/blank_icon_spec()
@@ -1323,6 +1330,8 @@ SUBSYSTEM_DEF(statpanels)
 #undef STATPANEL_CHANNEL_VOTING
 #undef STATPANEL_CHANNEL_SPELLS
 #undef STATPANEL_CHANNEL_TICKETS
+#ifdef ENABLE_SDQL2
 #undef STATPANEL_CHANNEL_SDQL2
+#endif
 #undef STATPANEL_CHANNEL_READYPLAYERS
 #undef STATPANEL_READYPLAYERS_CACHE_DELAY

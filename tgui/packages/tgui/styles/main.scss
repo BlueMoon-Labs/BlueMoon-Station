@@ -49,6 +49,7 @@
 @include meta.load-css('./components/FindBar.scss');
 
 // Interfaces
+@include meta.load-css('./interfaces/HairPaint.scss');
 @include meta.load-css('./interfaces/CharacterSetup.scss');
 @include meta.load-css('./interfaces/AntagInfoBloodBrother.scss');
 @include meta.load-css('./interfaces/AntagTraining.scss');
@@ -76,6 +77,7 @@
 @include meta.load-css('./interfaces/Techweb.scss');
 @include meta.load-css('./interfaces/SecurityRecords.scss');
 @include meta.load-css('./interfaces/MedalsViewer.scss');
+@include meta.load-css('./interfaces/MetadollarShop.scss');
 @include meta.load-css('./interfaces/GamePreferences.scss');
 @include meta.load-css('./interfaces/DirectorPanel.scss');
 @include meta.load-css('./interfaces/CheckAntagonists.scss');
@@ -88,6 +90,7 @@
 @include meta.load-css('./interfaces/ForbiddenLore.scss');
 @include meta.load-css('./interfaces/HereticBookAtmosphere.scss');
 @include meta.load-css('./interfaces/HereticBookMaterials.scss');
+@include meta.load-css('./interfaces/HereticBookWorkshop.scss');
 
 
 @include meta.load-css('./interfaces/Healthanalyzer.scss');

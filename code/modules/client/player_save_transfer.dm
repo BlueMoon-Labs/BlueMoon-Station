@@ -18,6 +18,7 @@
 		"bark_variance" = "scalar",
 		"bgstate" = "scalar",
 		"blood_color" = "scalar",
+		"blood_type" = "scalar",
 		"body_is_always_random" = "scalar",
 		"body_model" = "scalar",
 		"body_size" = "scalar",
@@ -43,6 +44,7 @@
 		"extreme_pref" = "scalar",
 		"eye_type" = "scalar",
 		"facial_hair_color" = "scalar",
+		"facial_hair_paint" = "hair_paint",
 		"facial_style_name" = "scalar",
 		"feature_allow_emissives" = "scalar",
 		"feature_anus_accessible" = "scalar",
@@ -85,8 +87,16 @@
 		"feature_cock_accessible" = "scalar",
 		"feature_cock_color" = "scalar",
 		"feature_cock_diameter_ratio" = "scalar",
+		"feature_cock_dynamic_size" = "scalar",
+		"feature_cock_erect_length" = "scalar",
+		"feature_cock_erect_sprite_size" = "scalar",
+		"feature_cock_erect_width" = "scalar",
+		"feature_cock_flaccid_length" = "scalar",
+		"feature_cock_flaccid_sprite_size" = "scalar",
+		"feature_cock_flaccid_width" = "scalar",
 		"feature_cock_length" = "scalar",
 		"feature_cock_shape" = "scalar",
+		"feature_cock_sprite_size" = "scalar",
 		"feature_cock_stuffing" = "scalar",
 		"feature_cock_taur" = "scalar",
 		"feature_cock_visibility" = "scalar",
@@ -124,7 +134,8 @@
 		"feature_lizard_snout" = "scalar",
 		"feature_lizard_spines" = "scalar",
 		"feature_lizard_tail" = "scalar",
-		"feature_mam_body_markings" = "json",
+		"feature_mam_body_markings" = "markings",
+		"feature_appearance_paint" = "appearance_paint",
 		"feature_mam_ears" = "scalar",
 		"feature_mam_snouts" = "scalar",
 		"feature_mam_tail" = "scalar",
@@ -149,6 +160,7 @@
 		"feature_womb_fluid" = "fluid",
 		"feature_xeno_dors" = "scalar",
 		"feature_xeno_head" = "scalar",
+		"feature_wings" = "scalar",
 		"feature_xeno_tail" = "scalar",
 		"features_balls_max_size" = "scalar",
 		"features_balls_min_size" = "scalar",
@@ -165,6 +177,7 @@
 		"grad_color" = "scalar",
 		"grad_style" = "scalar",
 		"hair_color" = "scalar",
+		"hair_paint" = "hair_paint",
 		"hair_style_name" = "scalar",
 		"job_preferences" = "list",
 		"joblessrole" = "scalar",
@@ -329,6 +342,8 @@
 		if("name")
 			return reject_bad_name(value, TRUE)
 		if("encoded")
+			if(key == "medical_records" || key == "security_records")
+				return normalize_character_record(value)
 			return html_encode_readable(html_decode(value))
 		if("emote")
 			return strip_html_simple(value, MAX_DEATHGASP_LEN)
@@ -338,6 +353,21 @@
 			if(!istext(value))
 				throw EXCEPTION("Некорректный дополнительный цвет")
 			return sanitize_hexcolor(value, 6, FALSE)
+		if("hair_paint")
+			var/list/paint = hair_paint_sanitize(value, key == "facial_hair_paint")
+			if(!paint)
+				throw EXCEPTION("Некорректные данные рисунка волос")
+			return paint
+		if("appearance_paint")
+			return appearance_paint_accessory_records(value)
+		if("markings")
+			if(istext(value))
+				player_transfer_check_json_depth(value)
+				value = json_decode(value)
+				player_transfer_validate_value(player_save_encode_value(value), budget)
+			if(!islist(value))
+				throw EXCEPTION("Некорректные данные маркингов")
+			return appearance_paint_copy_markings(value, validate = TRUE)
 		if("fluid")
 			if(!istext(value))
 				throw EXCEPTION("Некорректная жидкость")
@@ -701,6 +731,23 @@
 /// Те же ограничения, что в редакторе: файл не выдаёт доступ к донатным предметам и обликам.
 /datum/preferences/proc/validate_character_transfer_access(datum/preferences/staged, list/fields)
 	var/recipient = parent?.ckey
+	var/paint_blocked_reason = hair_paint_blocked_reason(parent)
+	if(paint_blocked_reason)
+		var/removed_paint = FALSE
+		if(length(fields["feature_appearance_paint"]))
+			staged.features -= "appearance_paint"
+			removed_paint = TRUE
+		if("feature_mam_body_markings" in fields)
+			var/list/markings = staged.features["mam_body_markings"]
+			if(appearance_paint_marking_hashes(markings))
+				staged.features["mam_body_markings"] = appearance_paint_copy_markings(markings, include_paint = FALSE)
+				removed_paint = TRUE
+		for(var/key in list("hair_paint", "facial_hair_paint"))
+			if(fields[key])
+				staged.vars[key] = null
+				removed_paint = TRUE
+		if(removed_paint)
+			player_transfer_notices += "раскраска не перенесена: [paint_blocked_reason]"
 	if("species" in fields)
 		var/available = FALSE
 		for(var/name in GLOB.roundstart_race_names)

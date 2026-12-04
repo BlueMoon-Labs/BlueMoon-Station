@@ -123,11 +123,12 @@
 	GLOB.round_counts_for_rotation = saved_counts_for_rotation
 	return ..()
 
-/// Выбор режима в лобби записывает, засчитается ли раунд в ротацию; после старта раунда признак не меняется
+/// Выбор режима в лобби запоминает признаки ротации; после старта раунда они не меняются
 /datum/unit_test/roundtype_rotation_eligibility
 	requires_full_map = FALSE
 	var/list/saved_config
 	var/saved_counts_for_rotation
+	var/saved_hour_ok
 	var/saved_game_state
 
 /datum/unit_test/roundtype_rotation_eligibility/Run()
@@ -137,6 +138,7 @@
 		"night_end" = CONFIG_GET(number/roundtype_rotation_night_end_hour),
 	)
 	saved_counts_for_rotation = GLOB.round_counts_for_rotation
+	saved_hour_ok = GLOB.round_rotation_hour_ok
 	saved_game_state = SSticker.current_state
 	var/current_hour = text2num(time2text(world.timeofday, "hh"))
 	CONFIG_SET(number/roundtype_rotation_night_start_hour, (current_hour + 2) % 24)
@@ -145,11 +147,13 @@
 	SSticker.current_state = GAME_STATE_PREGAME
 	CONFIG_SET(number/roundtype_rotation_min_players, 0)
 	GLOB.round_counts_for_rotation = FALSE
+	GLOB.round_rotation_hour_ok = FALSE
 	var/applies = SSvote.update_round_rotation_eligibility()
 	var/counted_day = GLOB.round_counts_for_rotation
 	CONFIG_SET(number/roundtype_rotation_min_players, 1000)
 	SSvote.update_round_rotation_eligibility()
 	var/counted_low_pop = GLOB.round_counts_for_rotation
+	var/hour_ok_low_pop = GLOB.round_rotation_hour_ok
 	SSticker.current_state = saved_game_state
 	CONFIG_SET(number/roundtype_rotation_min_players, 0)
 	SSvote.update_round_rotation_eligibility()
@@ -157,6 +161,8 @@
 	TEST_ASSERT(applies, "Днём без порога онлайна ротация не применилась")
 	TEST_ASSERT(counted_day, "Выбор режима в лобби не засчитал раунд в ротацию")
 	TEST_ASSERT(!counted_low_pop, "Раунд с онлайном ниже порога засчитался в ротацию")
+	TEST_ASSERT(hour_ok_low_pop, "Низкий онлайн на старте запретил засчитать раунд по конечному онлайну")
+	TEST_ASSERT_EQUAL(GLOB.round_rotation_hour_ok, hour_ok_low_pop, "Признак ночного окна поменялся после старта раунда")
 	TEST_ASSERT(!GLOB.round_counts_for_rotation, "Признак ротации поменялся после старта раунда")
 
 /datum/unit_test/roundtype_rotation_eligibility/Destroy()
@@ -165,7 +171,32 @@
 		CONFIG_SET(number/roundtype_rotation_night_start_hour, saved_config["night_start"])
 		CONFIG_SET(number/roundtype_rotation_night_end_hour, saved_config["night_end"])
 		GLOB.round_counts_for_rotation = saved_counts_for_rotation
+		GLOB.round_rotation_hour_ok = saved_hour_ok
 		SSticker.current_state = saved_game_state
+	return ..()
+
+/// Раунд идёт в историю ротации по конечному онлайну: низкий старт не мешает, высокий старт не гарантирует
+/datum/unit_test/roundtype_rotation_end_population
+	requires_full_map = FALSE
+	var/saved_min_players
+	var/saved_hour_ok
+
+/datum/unit_test/roundtype_rotation_end_population/Run()
+	saved_min_players = CONFIG_GET(number/roundtype_rotation_min_players)
+	saved_hour_ok = GLOB.round_rotation_hour_ok
+	CONFIG_SET(number/roundtype_rotation_min_players, 60)
+	GLOB.round_rotation_hour_ok = TRUE
+
+	TEST_ASSERT(!SSvote.round_counts_for_rotation_at_round_end(59), "Раунд засчитался при конечном онлайне 59 из 60")
+	TEST_ASSERT(SSvote.round_counts_for_rotation_at_round_end(60), "Раунд не засчитался при конечном онлайне ровно 60")
+
+	GLOB.round_rotation_hour_ok = FALSE
+	TEST_ASSERT(!SSvote.round_counts_for_rotation_at_round_end(80), "Ночной раунд засчитался по конечному онлайну")
+
+/datum/unit_test/roundtype_rotation_end_population/Destroy()
+	if(!isnull(saved_min_players))
+		CONFIG_SET(number/roundtype_rotation_min_players, saved_min_players)
+	GLOB.round_rotation_hour_ok = saved_hour_ok
 	return ..()
 
 /// Часы ночного окна показываются игрокам по МСК при любом поясе сервера.

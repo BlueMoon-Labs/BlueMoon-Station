@@ -2415,14 +2415,14 @@
 	description = "BEAR — символы 446-й специальной разведывательной группы Charlie-отряда USCM."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/bear_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/usec_patch
 	name = "USEC Patch"
 	description = "USEC — стандартная символика солдат-контрактников PCCMG. Как говорят: всегда настороже, всегда под наблюдением."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/usec_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/transparent_gloves
 	name = "Transparent Gloves"
@@ -2918,7 +2918,7 @@
 	description = "Просто длинная рубашка, и всё."
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih")
+	ckeywhitelist = list("lindaastereih", "heathkit1")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
@@ -3155,3 +3155,21 @@
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/br_pilotjacket_s5
 	ckeywhitelist = list("hateredsoul", "angelnedemon")
+
+/datum/gear/donator/bm/ataraxia_mask
+	name = "Ataraxia Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
+/datum/gear/donator/bm/silver_cuffs
+	name = "Silver Cuffs"
+	slot = ITEM_SLOT_EARS_RIGHT
+	path = /obj/item/clothing/ears/earring/silver_cuffs
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
+/datum/gear/donator/bm/grindelpukh_beacon
+	name = "Маяк призыва Гриндельпуха"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/pet/grindelpukh
+	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua")

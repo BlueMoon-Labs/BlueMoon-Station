@@ -24,7 +24,7 @@
 	description = "Разумные роботы с предустановленными модулями инструментов и программируемыми законами."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	design_ids = list(/*"robocontrol", */"sflash", "borg_suit", "borg_head", "borg_chest", "borg_r_arm", "borg_l_arm", "borg_r_leg", "borg_l_leg", /*"borgupload",*/ /*BlueMoon edit*/
-	"cyborgrecharger", "borg_upgrade_restart", "borg_upgrade_rename")
+	"cyborgrecharger", "borg_upgrade_restart", "borg_upgrade_rename", "ipc_radio")
 
 /datum/techweb_node/adv_robotics
 	id = "adv_robotics"
@@ -50,7 +50,7 @@
 	description = "Практическое применение нейротехнологий, позволяющее создавать автономные блоки ИИ на основе особых металлических кубов с проводящими и вычислительными схемами."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("neural_programming")
-	design_ids = list("mmi_posi", "ipc_constructor", "ipc_head_chassis", "ipc_torso_chassis")
+	design_ids = list("mmi_posi", "synth_constructor", "ipc_head_chassis", "ipc_torso_chassis")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 
 /datum/techweb_node/cyborg_upg_util
@@ -59,7 +59,7 @@
 	description = "Улучшения служебного оснащения киборгов."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("engineering", "robotics")
-	design_ids = list("borg_upgrade_lavaproof", "borg_upgrade_thrusters", "borg_upgrade_selfrepair", "borg_upgrade_expand", "borg_upgrade_rped", "borg_upgrade_broomer")
+	design_ids = list("borg_upgrade_lavaproof", "borg_upgrade_thrusters", "borg_upgrade_selfrepair", "borg_upgrade_expand", "borg_upgrade_rped", "borg_upgrade_broomer", "borg_upgrade_ion_shield")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2000)
 
 /datum/techweb_node/cyborg_upg_med

@@ -31,6 +31,13 @@
 	var/mob/living/carbon/human/human_target = target
 	if(!can_dye_target(user, human_target))
 		return
+	if(can_change_color && hair_paint_allowed(user.client) && user.IsAdvancedToolUser())
+		var/paint_mode = tgui_alert(user, "Как покрасить?", "Окрашивание", list("Градиент", "Рисунок на волосах", "Рисунок на бороде"))
+		if(!paint_mode || !can_dye_target(user, human_target))
+			return
+		if(paint_mode != "Градиент")
+			human_target.open_hair_paint_editor(user, facial = paint_mode == "Рисунок на бороде", spray = src)
+			return
 	open_live_hair_style_picker(user, human_target, src, list("grad"), CALLBACK(src, PROC_REF(apply_hair_gradient), user, human_target))
 
 /obj/item/dyespray/proc/apply_hair_gradient(mob/user, mob/living/carbon/human/human_target, new_grad_style, tab, new_grad_color)

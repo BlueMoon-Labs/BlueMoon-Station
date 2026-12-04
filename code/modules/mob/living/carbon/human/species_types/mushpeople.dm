@@ -58,6 +58,6 @@
 		return TRUE
 	return ..()
 
-/datum/species/mush/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour)
+/datum/species/mush/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour, block_recursive_calls = FALSE, edit_part, list/editable)
 	forced_colour = FALSE
 	..()

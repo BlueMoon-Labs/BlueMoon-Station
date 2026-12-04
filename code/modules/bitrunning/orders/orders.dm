@@ -185,22 +185,22 @@
 	purchase_path = /obj/item/disk/bitrunning/prefs
 	desc = "Этот диск содержит программу, позволяющую загружать собственных персонажей."
 
-/datum/orderable_item/bitrunning_tech/pka_mod
+/datum/orderable_item/bitrunning_tech/pka_mods
 	purchase_path = /obj/item/disk/bitrunning/item/pka_mods
 	cost_per_order = 750
 	desc = "Этот диск содержит программу, позволяющую устанавливать модкиты на протокинетический ускоритель. Протокинетический ускоритель не входит в комплект."
 
-/datum/orderable_item/bitrunning_tech/pka_mod/premium
+/datum/orderable_item/bitrunning_tech/pka_mods/premium
 	purchase_path = /obj/item/disk/bitrunning/item/pka_mods/premium
 	cost_per_order = 1600
 	desc = "Этот диск содержит программу, позволяющую устанавливать улучшенные модкиты на протокинетический ускоритель. Протокинетический ускоритель не входит в комплект."
 
-/datum/orderable_item/bitrunning_tech/pkc_mod
+/datum/orderable_item/bitrunning_tech/pkc_mods
 	purchase_path = /obj/item/disk/bitrunning/item/pkc_mods
 	cost_per_order = 750
 	desc = "Этот диск содержит программу, позволяющую устанавливать трофеи для протокинетического дробителя. Протокинетический дробитель не входит в комплект."
 
-/datum/orderable_item/bitrunning_tech/pkc_mod/premium
+/datum/orderable_item/bitrunning_tech/pkc_mods/premium
 	purchase_path = /obj/item/disk/bitrunning/item/pkc_mods/premium
 	cost_per_order = 1600
 	desc = "Этот диск содержит программу, позволяющую устанавливать усиленные трофеи для протокинетического дробителя. Протокинетический дробитель не входит в комплект."

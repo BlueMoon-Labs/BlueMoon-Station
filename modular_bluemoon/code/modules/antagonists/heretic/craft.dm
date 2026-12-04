@@ -81,7 +81,7 @@
 		return containment
 	if(victim == user)
 		return "Себя не захватить."
-	if(IS_HERETIC(victim) || IS_HERETIC_MONSTER(victim))
+	if(heretic_mansus_ally(user, victim))
 		return "Мансус не держит своих: еретика и его созданий захватить нельзя."
 	if(!heretic_can_affect(user, victim, chargecost = 0))
 		return "Цель защищена от магии."
@@ -139,6 +139,7 @@
 	if(!already_held)
 		victim.AddElement(/datum/element/heretic_capture_shake)
 		heretic_capture_hold_fx(victim, source)
+		heretic_capture_crew_hint(victim)
 
 /proc/heretic_capture_unhold(mob/living/victim, source)
 	if(QDELETED(victim))

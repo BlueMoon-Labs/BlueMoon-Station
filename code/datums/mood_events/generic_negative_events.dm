@@ -418,6 +418,10 @@
 	timeout = 6 MINUTES
 
 //BM ADD
+/datum/mood_event/dull_claws
+	description = span_warning("Мои когти слишком затупились")
+	mood_change = -2
+
 /datum/mood_event/knotting_painful
 	description = span_danger("Боль пронзает тело — узел вырвался слишком резко!\n")
 	mood_change = -4

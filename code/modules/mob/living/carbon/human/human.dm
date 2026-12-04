@@ -255,7 +255,7 @@
 										var/list/major_entries = list()
 										for(var/datum/data/crime/c in R.fields["ma_crim"])
 											major_entries += "<b>[c.crimeName]</b><br>[c.crimeDetails]<br><span class='examine_meta'>Добавившее лицо: [c.author]. Время: [c.time]</span>"
-										var/list/sec_rows = list("Статус" = R.fields["criminal"], "Заметки" = examine_spoiler("Показать", R.fields["notes"], 100))
+										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
 										to_chat(usr, examine_box("Записи СБ: [R.fields["name"]]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
@@ -366,12 +366,12 @@
 				to_chat(usr, span_warning("Невозможно установить профиль данных данной личности."))
 				return
 			var/list/record_rows = list(
-				"Имя" = R.fields["name"],
-				"Группа крови" = R.fields["blood_type"],
-				"ДНК" = R.fields["b_dna"],
-				"Незнач. ограничения" = "[R.fields["mi_dis"]]<br><span class='examine_meta'>[R.fields["mi_dis_d"]]</span>",
-				"Серьёзные ограничения" = "[R.fields["ma_dis"]]<br><span class='examine_meta'>[R.fields["ma_dis_d"]]</span>",
-				"Заметки" = examine_spoiler("Показать", R.fields["notes"], 100))
+				"Имя" = examine_record_text(R.fields["name"]),
+				"Группа крови" = examine_record_text(R.fields["blood_type"]),
+				"ДНК" = examine_record_text(R.fields["b_dna"]),
+				"Незнач. ограничения" = "[examine_record_text(R.fields["mi_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["mi_dis_d"]))]",
+				"Серьёзные ограничения" = "[examine_record_text(R.fields["ma_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["ma_dis_d"]))]",
+				"Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
 			to_chat(usr, examine_box("Медицинская запись", "<div class='examine_medical_record'>[examine_table(record_rows)]</div><div class='examine_record_actions'><a href='?src=[UID()];medrecordComment=`'>\[Просмотреть комментарии\]</a></div>"))
 
 	if(href_list["medrecordComment"])
@@ -583,11 +583,20 @@
 		/obj/item/clothing/head/helmet/space/hardsuit/syndi,
 		/obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi,
 		/obj/item/clothing/head/helmet/swat/inteq,
+		/obj/item/clothing/head/maid/syndicate/inteq,
+		/obj/item/clothing/head/soft/inteq_med,
+		/obj/item/clothing/head/soft/inteq,
+		/obj/item/clothing/head/HoS/inteq_cap,
+		/obj/item/clothing/head/HoS/inteq_vanguard,
+		/obj/item/clothing/head/HoS/inteq_honorable_vanguard,
 		/obj/item/clothing/suit/armor/inteq,
 		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/glasses/hud/security/sunglasses/inteq,
 		/obj/item/clothing/mask/gas/inteq,
 		/obj/item/storage/backpack/security/inteq,
+		/obj/item/storage/backpack/duffelbag/syndie/inteq,
+		/obj/item/storage/backpack/satchel/inteq,
+		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/under/inteq
 	)
 
@@ -1041,6 +1050,7 @@
 	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
 	VV_DROPDOWN_OPTION(VV_HK_PURRBATION, "Toggle Purrbation")
 	VV_DROPDOWN_OPTION(VV_HK_APPLY_PREFS, "Apply preferences")
+	VV_DROPDOWN_OPTION(VV_HK_HAIR_PAINT, "Edit Hair/Beard Paint") // BLUEMOON ADDITION
 
 /mob/living/carbon/human/vv_do_topic(list/href_list)
 	. = ..()
@@ -1102,6 +1112,9 @@
 			var/msg = "<span class='notice'>[key_name_admin(usr)] has removed [key_name(src)] from purrbation.</span>"
 			message_admins(msg)
 			admin_ticket_log(src, msg)
+	if(href_list[VV_HK_HAIR_PAINT])
+		vv_edit_hair_paint()
+		return
 	if(href_list[VV_HK_APPLY_PREFS])
 		if(!check_rights(R_SPAWN))
 			return
@@ -1658,3 +1671,191 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		AddComponent(/datum/component/jump, _jump_duration = duration, _jump_cooldown = cooldown, _stamina_cost = 32, _jump_height = height, _jump_sound = sound, _jump_flags = flags, _jumper_allow_pass_flags = flags_pass)
 	else
 		AddComponent(/datum/component/jump, _jump_duration = duration, _jump_cooldown = cooldown, _stamina_cost = cost, _jump_height = height, _jump_sound = sound, _jump_flags = flags, _jumper_allow_pass_flags = flags_pass)
+
+
+/mob/living/carbon/human/proc/handle_synth_battery_interaction(obj/item/I, mob/user)
+	if(!isrobotic(src) || !I)
+		return FALSE
+	if(lying && surgeries.len)
+		return FALSE
+
+	if(I.tool_behaviour == TOOL_SCREWDRIVER)
+		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
+		if(!target_open)
+			if(open_head)
+				if(!synth_radio)
+					to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
+					return TRUE
+				if(head)
+					to_chat(user, span_warning("Сначала снимите головной убор."))
+					return TRUE
+			else if(w_uniform || wear_suit)
+				to_chat(user, span_warning("Снимите униформу и внешний костюм, чтобы открыть панель батареи."))
+				return TRUE
+		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
+			return TRUE
+		if(open_head)
+			synth_head_panel_open = !synth_head_panel_open
+			// Панели взаимоисключающи: открытие одной закрывает другую.
+			if(synth_head_panel_open)
+				battery_panel_open = FALSE
+			visible_message(
+				span_notice("[user] [synth_head_panel_open ? "открывает" : "закрывает"] панель ключей на голове [src]."),
+				span_notice("Вы [synth_head_panel_open ? "открываете" : "закрываете"] панель ключей в голове."),
+			)
+		else
+			battery_panel_open = !battery_panel_open
+			if(battery_panel_open)
+				synth_head_panel_open = FALSE
+			visible_message(
+				span_notice("[user] [battery_panel_open ? "открывает" : "закрывает"] панель батареи на [src]."),
+				span_notice("Вы [battery_panel_open ? "открываете" : "закрываете"] панель батареи."),
+			)
+		return TRUE
+
+	if(istype(I, /obj/item/encryptionkey))
+		if(!synth_radio)
+			to_chat(user, span_warning("Встроенное радио не установлено."))
+			return TRUE
+		if(!synth_head_panel_open && !battery_panel_open)
+			to_chat(user, span_warning("Сначала откройте панель синтетика отвёрткой."))
+			return TRUE
+		install_synth_head_key(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open)
+		if(user == src)
+			to_chat(user, span_warning("Вы не можете заменить батарею в себе - нужна помощь другого персонажа."))
+			return TRUE
+		install_synth_battery(I, user)
+		return TRUE
+	return FALSE
+
+/mob/living/carbon/human/proc/install_synth_head_key(obj/item/encryptionkey/new_key, mob/user)
+	if(!synth_radio || !new_key || QDELETED(new_key))
+		return FALSE
+	for(var/obj/item/encryptionkey/existing in synth_radio.keyslots)
+		if(existing.type == new_key.type)
+			to_chat(user, span_warning("Ключ [new_key.name] уже установлен в голове [src]."))
+			return FALSE
+	if(user && !user.transferItemToLoc(new_key, src))
+		return FALSE
+	synth_radio.keyslots += new_key
+	synth_radio.recalculateChannels()
+	if(user)
+		visible_message(
+			span_notice("[user] вставляет [new_key] в панель на голове [src]."),
+			span_notice("Вы вставляете [new_key] в панель на голове [src]."),
+		)
+	return TRUE
+
+/mob/living/carbon/human/AltClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE))
+		return ..()
+	if(handle_synth_alt_extraction(user))
+		return
+	return ..()
+
+/mob/living/carbon/human/proc/handle_synth_alt_extraction(mob/user)
+	if(!isrobotic(src) || !user)
+		return FALSE
+	if(battery_panel_open && synth_battery)
+		if(user == src)
+			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
+			return TRUE
+		remove_synth_battery(user)
+		return TRUE
+	if(synth_head_panel_open && synth_radio && length(synth_radio.keyslots))
+		remove_synth_head_keys(user)
+		return TRUE
+	return FALSE
+
+/mob/living/carbon/human/proc/remove_synth_head_keys(mob/user)
+	if(!synth_radio)
+		return
+	while(length(synth_radio.keyslots))
+		var/obj/item/encryptionkey/key = synth_radio.keyslots[length(synth_radio.keyslots)]
+		synth_radio.keyslots -= key
+		if(user && !user.put_in_active_hand(key))
+			key.forceMove(get_turf(src))
+	synth_radio.recalculateChannels()
+	visible_message(
+		span_notice("[user] извлекает ключи шифрования из панели на голове [src]."),
+		span_notice("Вы извлекаете ключи шифрования из панели на голове [src]."),
+	)
+
+/// Энергия синтетика хранится в установленной ячейке, а nutrition лишь зеркало её процента.
+/mob/living/carbon/human/proc/sync_synth_nutrition()
+	if(synth_battery && !QDELETED(synth_battery))
+		nutrition = clamp(round(synth_battery.percent() / 100 * NUTRITION_LEVEL_FULL, 1), 0, NUTRITION_LEVEL_FULL)
+	else
+		nutrition = 0
+
+/mob/living/carbon/human/adjust_nutrition(change, max = INFINITY)
+	if(!isrobotic(src) || !synth_battery || QDELETED(synth_battery))
+		return ..()
+
+	var/old_level = get_nutrition_hud_level(nutrition)
+	var/cell_change = change * SYNTH_GQ_PER_NUTRITION
+	if(change > 0)
+		synth_battery.give(cell_change)
+	else if(change < 0)
+		synth_battery.use(-cell_change)
+	synth_battery.update_icon()
+	sync_synth_nutrition()
+	var/new_level = get_nutrition_hud_level(nutrition)
+	if(new_level != old_level)
+		update_hunger_and_thirst_hud(update_hunger = TRUE, nutrition_level = new_level)
+	return change
+
+/mob/living/carbon/human/proc/install_synth_battery(obj/item/stock_parts/cell/new_cell, mob/user, silent = FALSE)
+	if(!new_cell || QDELETED(new_cell))
+		return FALSE
+	if(synth_battery)
+		if(!silent)
+			to_chat(user, span_warning("В [src] уже установлена батарея. Сначала извлеките её Альт+ПКМ."))
+		return FALSE
+	if(user)
+		if(!user.transferItemToLoc(new_cell, src))
+			return FALSE
+	else
+		new_cell.forceMove(src)
+	synth_battery = new_cell
+	sync_synth_nutrition()
+	new_cell.update_icon()
+	refresh_synth_battery_state()
+	if(!silent)
+		visible_message(
+			span_notice("[user] вставляет [new_cell] в панель [src]."),
+			span_notice("Вы вставляете [new_cell] в панель [src]."),
+		)
+	return TRUE
+
+/mob/living/carbon/human/proc/remove_synth_battery(mob/user, silent = FALSE)
+	if(user == src)
+		if(!silent)
+			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
+		return FALSE
+	var/obj/item/stock_parts/cell/cell = synth_battery
+	if(!cell)
+		if(!silent)
+			to_chat(user, span_warning("В панели [src] нет батареи."))
+		return FALSE
+
+	set_nutrition(0)
+	synth_battery = null
+	cell.update_icon()
+	refresh_synth_battery_state()
+	if(user && !user.put_in_active_hand(cell))
+		cell.forceMove(drop_location())
+	if(!silent)
+		visible_message(
+			span_notice("[user] извлекает [cell] из панели [src]."),
+			span_notice("Вы извлекаете [cell] из панели [src]."),
+		)
+	return TRUE
+
+/mob/living/carbon/human/proc/refresh_synth_battery_state()
+	for(var/obj/item/organ/stomach/ipc/cell_organ in internal_organs)
+		cell_organ.update_battery_state()

@@ -6,6 +6,7 @@ import { useBackend, useSharedState } from '../backend';
 import { Box, Button, Icon, Input, ProgressBar, Section, Stack } from '../components';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
+import { DesignIcon } from './common/DesignIcon';
 import { MaterialAmount, MaterialFormatting, Materials } from './common/Materials';
 
 const COLOR_NONE = 0;
@@ -313,6 +314,7 @@ const PartCategory = (props) => {
   const { act, data } = useBackend();
   const {
     buildingPart,
+    design_sizes = {},
   } = data;
   const {
     parts,
@@ -358,6 +360,9 @@ const PartCategory = (props) => {
                 color="average"
                 icon="plus-circle"
                 onClick={() => act("add_queue_part", { id: part.id })} />
+            </Stack.Item>
+            <Stack.Item>
+              <DesignIcon id={part.id} sizeClass={design_sizes[part.id]} />
             </Stack.Item>
             <Stack.Item grow color={COLOR_KEYS[part.format.textColor]}>
               {part.name}
