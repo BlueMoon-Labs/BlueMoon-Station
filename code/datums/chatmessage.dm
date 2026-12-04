@@ -39,6 +39,8 @@
 // Масштаб на maptext мылит промежуточные кадры, поэтому хлопок короткий
 #define CHAT_MESSAGE_POP_START		0.6
 #define CHAT_MESSAGE_POP_OVERSHOOT	1.15
+/// Рывок крика мягче хлопка появления: крик повторяется, и сильный рывок раздражает
+#define CHAT_MESSAGE_YELL_BUMP	1.07
 #define CHAT_MESSAGE_POP_GROW_TIME	0.12 SECONDS
 #define CHAT_MESSAGE_POP_SETTLE_TIME	0.1 SECONDS
 #define CHAT_MESSAGE_SLIDE_OFFSET	12
@@ -699,7 +701,7 @@
 	var/anim_flags = ANIMATION_PARALLEL
 	if(speech_yell)
 		var/matrix/bump = matrix()
-		bump.Scale(CHAT_MESSAGE_POP_OVERSHOOT)
+		bump.Scale(CHAT_MESSAGE_YELL_BUMP)
 		animate(message, transform = bump, time = 0.1 SECONDS, delay = delay, easing = QUAD_EASING | EASE_OUT, flags = anim_flags)
 		animate(transform = matrix(), time = 0.15 SECONDS, easing = SINE_EASING | EASE_IN)
 		CHAT_ANIM_TRACE("yell", anim_flags)

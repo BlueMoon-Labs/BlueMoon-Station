@@ -309,7 +309,7 @@ const RunechatSettings = () => {
         <SubTitle>Появление и уход</SubTitle>
         <DropdownRow
           label="Появление"
-          hint="Как реплика появляется над головой"
+          hint="Как реплика появляется над головой. Рывок крика и движение по состоянию говорящего выключаются отдельно - «Эффекты речи» в разделе «Что показывать»"
           options={RUNECHAT_ANIM_OPTIONS}
           value={Number(data.runechat_anim ?? 1)}
           onSelect={value => act('set_runechat_anim', { value })}
