@@ -1,0 +1,5 @@
+author: Linda-Astereih
+delete-after: true
+changes:
+  - rscadd: Добавлена кнопка "Toggle Ckey Visibility", которая скрывает вас из списка
+      игроков на сервере.
