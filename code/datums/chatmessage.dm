@@ -84,14 +84,13 @@
   *
   * Arguments:
   * * text - The text content of the overlay
-  * * target - The speaker, used for the message's color and styling
+  * * target - The target atom to display the overlay at
   * * owner - The mob that owns this overlay, only this mob will be able to view it
   * * language - The language this message was spoken in
   * * extra_classes - Extra classes to apply to the span that holds the text
   * * lifespan - The lifespan of the message in deciseconds
-  * * anchor - The atom to display the overlay on if different from the speaker
   */
-/datum/chatmessage/New(text, atom/target, mob/owner, datum/language/language, list/extra_classes = list(), lifespan = CHAT_MESSAGE_LIFESPAN, atom/anchor)
+/datum/chatmessage/New(text, atom/target, mob/owner, datum/language/language, list/extra_classes = list(), lifespan = CHAT_MESSAGE_LIFESPAN)
 	. = ..()
 	if (!istype(target))
 		CRASH("Invalid target given for chatmessage")
@@ -99,7 +98,7 @@
 		stack_trace("/datum/chatmessage created with [isnull(owner) ? "null" : "invalid"] mob owner")
 		qdel(src)
 		return
-	if(QDELETED(target) || (anchor && QDELETED(anchor)))
+	if(QDELETED(target))
 		qdel(src)
 		return
 	owned_by = owner.client
@@ -108,7 +107,7 @@
 	if(isnull(complete_text))
 		qdel(src)
 		return
-	generate_image(complete_text, WEAKREF(anchor || target), owner.bound_width, owner.bound_height, lifespan)
+	generate_image(complete_text, WEAKREF(target), owner.bound_width, owner.bound_height, lifespan)
 
 /datum/chatmessage/Destroy()
 	if (owned_by)
@@ -400,10 +399,9 @@
   * * message_language - The language that the message is said in
   * * raw_message - The text content of the message
   * * spans - Additional classes to be added to the message
-  * * message_mode - The speech mode (whisper, holopad transmission, etc.)
-  * * source - The projection to display holopad speech over
+  * * message_mode - Bitflags relating to the mode of the message
   */
-/mob/proc/create_chat_message(atom/movable/speaker, datum/language/message_language, raw_message, list/spans, message_mode, atom/movable/source)
+/mob/proc/create_chat_message(atom/movable/speaker, datum/language/message_language, raw_message, list/spans, message_mode)
 	// Ensure the list we are using, if present, is a copy so we don't modify the list provided to us
 	spans = spans ? spans.Copy() : list()
 
@@ -432,13 +430,13 @@
 		return
 	//Skyrat changes
 	if(!message_language && (lang_treat(speaker, message_language, raw_message, spans, null, TRUE) == "makes a strange sound.") && !("emote" in spans))
-		raw_message = "makes a strange sound."
-		spans = list("emote", "italics")
+		var/nospeak = "makes a strange sound."
+		new /datum/chatmessage(nospeak, speaker, src, message_language, list("emote", "italics"))
 	else if(message_language)
-		raw_message = lang_treat(speaker, message_language, raw_message, spans, null, TRUE)
+		new /datum/chatmessage(lang_treat(speaker, message_language, raw_message, spans, null, TRUE), speaker, src, message_language, spans)
+	else
+		new /datum/chatmessage(raw_message, speaker, src, message_language, spans)
 	//End of skyrat changes
-	var/atom/anchor = message_mode == MODE_HOLOPAD ? source : null
-	new /datum/chatmessage(raw_message, speaker, src, message_language, spans, anchor = anchor)
 
 // Tweak these defines to change the available color ranges
 #define CM_COLOR_SAT_MIN	0.6
