@@ -102,7 +102,7 @@ test('точный остаток доступен для печати, а по�
 });
 
 test('рецепт без доступных тиражей показывает предупреждение вместо кнопок печати', () => {
-  const { topic } = setup();
+  const { topic, update } = setup();
   fireEvent.click(screen.getByText('Строительство (1)'));
   expect(screen.getByRole('button', { name: '×10' })).toBeTruthy();
 
@@ -134,9 +134,11 @@ test('при вводе собственного тиража показывае
   fireEvent.click(screen.getByRole('button', { name: 'Свой тираж' }));
   const amount = screen.getByPlaceholderText('1–5');
   fireEvent.input(amount, { target: { value: '3' } });
-  fireEvent.keyDown(amount, { key: 'Enter' });
 
+  // итоговая стоимость видна до отправки
   expect(screen.getByText('Итого: 75 железо, 30 стекла')).toBeTruthy();
+
+  fireEvent.keyDown(amount, { key: 'Enter' });
   expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
     type: 'act/make',
     payload: JSON.stringify({ id: 'multitool', multiplier: '3' }),

@@ -44,16 +44,18 @@ const CATEGORY_NAMES = {
 const formatVolume = (amount) => `${amount.toLocaleString('ru-RU')} см³`;
 
 // Стоимость в описании чертежа приходит строкой вида "100 железа 50 стекла",
-// поэтому итог за тираж считаем, умножая каждое вхождение «<число> <материал>».
+// а при манипуляторах ≥2 уровня может быть дробной ("72.8 железа").
+// Поэтому итог за тираж считаем, умножая каждое вхождение «<число> <материал>»,
+// с учётом дробной части.
 const formatTotalCost = (cost, quantity) => {
   if (!cost || !Number.isInteger(quantity) || quantity < 1) return null;
   const parts = [];
-  const re = /(\d+)\s+(\S+)/g;
+  const re = /(\d+(?:\.\d+)?)\s+(\S+)/g;
   let match;
   while ((match = re.exec(cost)) !== null) {
-    const amount = Number(match[1]) * quantity;
+    const amount = parseFloat(match[1]) * quantity;
     const material = match[2];
-    if (amount > 0 && material) parts.push(`${amount.toLocaleString('ru-RU')} ${material}`);
+    if (!isNaN(amount) && material) parts.push(`${amount.toLocaleString('ru-RU')} ${material}`);
   }
   return parts.length ? `Итого: ${parts.join(', ')}` : null;
 };
