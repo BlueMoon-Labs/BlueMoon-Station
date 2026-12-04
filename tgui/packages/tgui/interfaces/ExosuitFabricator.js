@@ -490,6 +490,9 @@ const QueueMaterials = (props) => {
 
 const QueueList = (props) => {
   const { act, data } = useBackend();
+  const {
+    design_sizes = {},
+  } = data;
 
   const {
     textColors,
@@ -512,6 +515,9 @@ const QueueList = (props) => {
           icon="minus-circle"
           color="bad"
           onClick={() => act("del_queue_part", { index: index + 1 })} />
+      </Stack.Item>
+      <Stack.Item>
+        <DesignIcon id={part.id} sizeClass={design_sizes[part.id]} />
       </Stack.Item>
       <Stack.Item textColor={COLOR_KEYS[textColors[index]]}>
         {part.name}
