@@ -436,7 +436,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/who_visibility()
 	set name = "Toggle Ckey Visibility"
 	set category = "OOC"
-	set desc = "Toggle whether your ckey appears in the Who player list."
+	set desc = "Переключение отображения вашего ckey в списке игроков."
 
 	if(!prefs)
 		return
@@ -447,6 +447,6 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	SSwho.who.update_data()
 
 	if(prefs.show_in_who)
-		to_chat(src, span_notice("Your ckey is now visible in Who."))
+		to_chat(src, span_notice("Ваш ckey теперь виден в списке игроков."))
 	else
-		to_chat(src, span_notice("Your ckey is now hidden from Who."))
+		to_chat(src, span_notice("Ваш ckey теперь скрыт из списка игроков."))

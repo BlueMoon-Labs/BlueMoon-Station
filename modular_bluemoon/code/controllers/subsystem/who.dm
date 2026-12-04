@@ -64,6 +64,9 @@ SUBSYSTEM_DEF(who)
 			"text" = "[fake_key ? fake_key : client.key] ([round(client.avgping, 1)]ms)",
 			"ckey_color" = "white"
 		)
+
+		var/list/public_client_payload = client_payload.Copy()
+
 		if(fake_key)
 			client_payload["text"] += " (HIDDEN '[client.key]')"
 			player_stealthed_additional["total_players"] += list(list(fake_key = list(client_payload)))
@@ -112,7 +115,7 @@ SUBSYSTEM_DEF(who)
 					client_payload["text"] += " (Antagonist)"
 
 		if(!client.prefs || client.prefs.show_in_who)
-			base_data["total_players"] += list(list(fake_key ? fake_key : client.key = list(client_payload.Copy())))
+			base_data["total_players"] += list(list(fake_key ? fake_key : client.key = list(public_client_payload.Copy())))
 
 		if(fake_key)
 			client_payload["color"] = WHO_COLOR_HIDDEN_ADMIN
