@@ -5,10 +5,21 @@ import type { MouseEvent } from 'react';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
-import { Button } from '../components';
+import { Button, Tooltip } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
 import { SmoothNeedle } from './SmoothNeedle';
+
+const darkenHex = (color: string, factor = 0.55) => {
+  if (!color || !/^#[0-9a-f]{6}$/i.test(color)) {
+    return color;
+  }
+  const value = parseInt(color.slice(1), 16);
+  const red = Math.round(((value >> 16) & 0xff) * factor);
+  const green = Math.round(((value >> 8) & 0xff) * factor);
+  const blue = Math.round((value & 0xff) * factor);
+  return `rgb(${red}, ${green}, ${blue})`;
+};
 
 const tabs = [
   { key: 'weapon', label: 'ОРУЖИЕ' },
@@ -46,7 +57,7 @@ const CodexPanel = ({ codex }: { codex: any }) => {
           <b>{codex.points || 0}</b> очков
         </i>
         <i>
-          <b style={{ color: codex.best_color }}>{codex.best_quality}</b>
+          <b style={{ color: darkenHex(codex.best_color) }}>{codex.best_quality}</b>
         </i>
         <i>
           <b>
@@ -121,7 +132,7 @@ const CodexPanel = ({ codex }: { codex: any }) => {
                         : 'ОРУЖИЕ'}
               </small>
             </div>
-            <em style={{ color: recipe.color }}>{recipe.known ? recipe.best_name : '—'}</em>
+            <em style={{ color: darkenHex(recipe.color) }}>{recipe.known ? recipe.best_name : '—'}</em>
             <i>{recipe.crafts ? `x${recipe.crafts}` : recipe.known ? '✓' : '·'}</i>
           </div>
         ))}
@@ -385,7 +396,6 @@ export const UniversalForge = () => {
   } = data;
 
   const [tab, setTab] = useState('weapon');
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [striking, setStriking] = useState(false);
   const strikeTimer = useRef<number | null>(null);
 
@@ -455,9 +465,7 @@ export const UniversalForge = () => {
           : 'idle';
   const selectedRecipe = recipes.find((recipe) => recipe.id === selected);
   const visibleRecipes = recipes
-    .filter(
-      (recipe) => recipe.category === tab && (!onlyAvailable || recipe.available),
-    )
+    .filter((recipe) => recipe.category === tab)
     .sort((a, b) => Number(b.available) - Number(a.available));
   const targetPart = (assembly.parts || []).find((part) => part.is_target);
   const hotColor = material_color || ingots[0]?.quality_color || '#cf9d5d';
@@ -638,7 +646,7 @@ export const UniversalForge = () => {
                 <button
                   type="button"
                   className="ForgeWorkbench__zone ForgeWorkbench__zone--tray"
-                  title="Положить заготовку из руки"
+                  title="Лоток: только выплавленные слитки"
                   onClick={() => act('load_ingot')}
                   disabled={phase !== 'idle'}>
                   <span>ЛОТОК</span>
@@ -647,7 +655,7 @@ export const UniversalForge = () => {
                 <button
                   type="button"
                   className="ForgeWorkbench__zone ForgeWorkbench__zone--component"
-                  title="Загрузить компонент или материал из руки"
+                  title="Детали: компоненты, ткань, реагенты и газ"
                   onClick={() => act('load_component')}
                   disabled={phase !== 'idle'}>
                   <span>ДЕТАЛИ</span>
@@ -932,24 +940,16 @@ export const UniversalForge = () => {
                       onClick={() => act('eject')}
                     />
                   )}
-                  <Button
-                    className="ForgeWorkbench__primary"
-                    icon={minigame.active ? 'hammer' : quench.active ? 'tint' : assembly.active ? 'wrench' : 'play'}
-                    content={
-                      minigame.active
-                        ? 'ВЫБЕРИТЕ ПРИЁМ'
-                        : quench.active
-                          ? 'ОКУНУТЬ'
-                          : assembly.active
-                            ? 'СБОРКА ИДЁТ'
-                            : phase === 'processing'
-                              ? 'ПОДГОТОВКА...'
-                              : 'НАЧАТЬ КОВКУ'
-                    }
-                    tooltip={primaryHint}
-                    onClick={() => (quench.active ? act('quench') : act('start'))}
-                    disabled={quench.active ? false : minigame.active ? true : assembly.active ? true : !canStart}
-                  />
+                  {phase === 'idle' && (
+                    <Button
+                      className="ForgeWorkbench__primary"
+                      icon="play"
+                      content="НАЧАТЬ КОВКУ"
+                      tooltip={primaryHint}
+                      onClick={() => act('start')}
+                      disabled={!canStart}
+                    />
+                  )}
                 </div>
               </div>
             </section>
@@ -960,14 +960,6 @@ export const UniversalForge = () => {
                   <span>{tab === 'codex' ? 'НАСЛЕДИЕ' : 'ЧЕРТЕЖИ'}</span>
                   <b>{tab === 'codex' ? 'Кодекс мастера' : 'Форма, металл, ковка'}</b>
                 </div>
-                {tab !== 'codex' && (
-                  <button
-                    type="button"
-                    className={`ForgeWorkbench__filter ${onlyAvailable ? 'is-active' : ''}`}
-                    onClick={() => setOnlyAvailable((value) => !value)}>
-                    ДОСТУПНЫЕ
-                  </button>
-                )}
                 {tab !== 'codex' && <em>{visibleRecipes.length}</em>}
               </div>
 
@@ -988,41 +980,64 @@ export const UniversalForge = () => {
                   <CodexPanel codex={codex} />
                 ) : (
                   <>
-                    {visibleRecipes.map((recipe) => (
-                      <button
-                        type="button"
-                        key={recipe.id}
-                        className={`ForgeWorkbench__recipe ${recipe.id === selected ? 'is-selected' : ''} ${recipe.available ? 'is-available' : 'is-locked'}`}
-                        disabled={phase !== 'idle'}
-                        onClick={() => act('select', { id: recipe.id })}>
-                        <span className="ForgeWorkbench__recipeMark">
-                          <RecipeGlyph category={recipe.category} unique={recipe.unique} />
-                        </span>
-                        <span className="ForgeWorkbench__recipeCopy">
-                          <b>{recipe.name}</b>
-                          <small>{recipe.desc}</small>
-                          <em>{recipe.available ? recipe.requirements?.join(' · ') : recipe.blocked}</em>
-                          {!!recipe.form && <i className="ForgeWorkbench__formChip">{recipe.form}</i>}
-                          {!!recipe.tech && !recipe.tech_ready && (
-                            <i className="ForgeWorkbench__techLock">РНД: {recipe.tech}</i>
-                          )}
-                        </span>
-                        <span className="ForgeWorkbench__recipeCost">
-                          {recipe.ingot_cost}
-                          <small>заг.</small>
-                        </span>
-                      </button>
-                    ))}
+                    {visibleRecipes.map((recipe) => {
+                      const requirements = recipe.requirement_status || [];
+                      return (
+                        <Tooltip
+                          key={recipe.id}
+                          position="left-start"
+                          content={
+                            <div className="ForgeWorkbench__recipeTooltip">
+                              <b>{recipe.name}</b>
+                              <small>{recipe.desc}</small>
+                              {!!recipe.form && <em>Форма: {recipe.form}</em>}
+                              <div className="ForgeWorkbench__recipeReqList">
+                                {requirements.length ? (
+                                  requirements.map((requirement: any, index: number) => (
+                                    <span
+                                      key={index}
+                                      className={requirement.missing ? 'is-missing' : ''}>
+                                      {requirement.text}
+                                    </span>
+                                  ))
+                                ) : (
+                                  <span>Нет требований</span>
+                                )}
+                              </div>
+                              {!recipe.available && !!recipe.blocked && (
+                                <em className="is-missing">{recipe.blocked}</em>
+                              )}
+                            </div>
+                          }>
+                          <button
+                            type="button"
+                            className={`ForgeWorkbench__recipe ${recipe.id === selected ? 'is-selected' : ''} ${recipe.available ? 'is-available' : 'is-locked'}`}
+                            disabled={phase !== 'idle'}
+                            onClick={() => act('select', { id: recipe.id })}>
+                            <span className="ForgeWorkbench__recipeMark">
+                              <RecipeGlyph category={recipe.category} unique={recipe.unique} />
+                            </span>
+                            <span className="ForgeWorkbench__recipeCopy">
+                              <b>{recipe.name}</b>
+                            </span>
+                            <span className="ForgeWorkbench__recipeCost">
+                              {recipe.ingot_cost}
+                              <small>заг.</small>
+                            </span>
+                          </button>
+                        </Tooltip>
+                      );
+                    })}
                     {!visibleRecipes.length && (
                       <div className="ForgeWorkbench__empty">
-                        Нет доступных чертежей в этой категории. Загрузите материалы или отключите фильтр.
+                        Нет чертежей в этой категории.
                       </div>
                     )}
                   </>
                 )}
               </div>
 
-              {tab !== 'codex' && (
+              {tab !== 'codex' && (last_product.icon || last_product.name) && (
               <div className={`ForgeWorkbench__result ${last_product.icon ? 'has-item' : ''}`}>
                 <div className="ForgeWorkbench__resultArt">
                   {last_product.icon ? (

@@ -73,7 +73,7 @@
 .ForgeWorkbench__brand small {
   display: block;
   color: #9ba59e;
-  font: 700 9px/1.2 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 2px;
 }
 
@@ -102,7 +102,7 @@
 
 .ForgeWorkbench__gaugeCell span {
   color: #8f9d95;
-  font: 700 9px/1.1 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.1 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.2px;
 }
 
@@ -113,13 +113,13 @@
 
 .ForgeWorkbench__gaugeCell b small {
   color: #7e8b84;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
 }
 
 .ForgeWorkbench__gaugeCell > small {
   color: #7f8b84;
-  font: 8px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
 }
 
 .ForgeWorkbench__gaugeCell--material {
@@ -151,7 +151,7 @@
 
 .ForgeWorkbench__combo em {
   color: #7f8b84;
-  font: normal 8px Arial, sans-serif;
+  font: normal 10px Arial, sans-serif;
 }
 
 .ForgeWorkbench__combo.is-warm {
@@ -224,7 +224,7 @@
   border: 1px solid rgba(137, 160, 152, 0.14);
   padding: 4px 7px;
   color: #697871;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.9px;
   transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
@@ -237,7 +237,7 @@
   border: 1px solid #4b5a54;
   border-radius: 50%;
   color: #7f8e84;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -535,13 +535,13 @@
 
 .ForgeWorkbench__zone span {
   color: #e3f2e3;
-  font: 700 11px/1.1 Arial, sans-serif;
+  font: 700 13px/1.1 Arial, sans-serif;
   letter-spacing: 1px;
 }
 
 .ForgeWorkbench__zone small {
   color: #93aaa0;
-  font: 9px/1.1 Arial, sans-serif;
+  font: 11px/1.1 Arial, sans-serif;
 }
 
 .ForgeWorkbench__zone--tray {
@@ -590,7 +590,7 @@
   max-width: 100%;
   padding: 0 3px;
   color: #8e9d92;
-  font: 600 8px Arial, sans-serif;
+  font: 600 10px Arial, sans-serif;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -601,7 +601,7 @@
 }
 .ForgeWorkbench__ingot small {
   color: #89968d;
-  font: 7px Arial, sans-serif;
+  font: 9px Arial, sans-serif;
   white-space: nowrap;
 }
 
@@ -610,7 +610,7 @@
   max-width: 100%;
   padding: 0 3px;
   color: #b8cfa9;
-  font: 7px Arial, sans-serif;
+  font: 9px Arial, sans-serif;
   font-style: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -679,7 +679,7 @@
 
 .ForgeWorkbench__hudHead span {
   color: #9aa79d;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.2px;
 }
 
@@ -703,7 +703,7 @@
 
 .ForgeWorkbench__comboBadge span {
   color: #8e9b92;
-  font: 700 8px Arial, sans-serif;
+  font: 700 10px Arial, sans-serif;
 }
 
 .ForgeWorkbench__comboBadge b {
@@ -742,12 +742,12 @@
 
 .ForgeWorkbench__forecast span {
   color: #8e9b92;
-  font: 700 8px Arial, sans-serif;
+  font: 700 10px Arial, sans-serif;
   letter-spacing: 0.6px;
 }
 
 .ForgeWorkbench__forecast b {
-  font: 700 14px Arial, sans-serif;
+  font: 700 15px Arial, sans-serif;
 }
 
 .ForgeWorkbench__instruction {
@@ -761,12 +761,12 @@
 
 .ForgeWorkbench__instruction span {
   color: #f2e5c4;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
 }
 
 .ForgeWorkbench__instruction em {
   color: #c7ae72;
-  font: normal 9px Arial, sans-serif;
+  font: normal 11px Arial, sans-serif;
 }
 
 .ForgeWorkbench__sequence {
@@ -785,7 +785,7 @@
   padding: 4px 6px;
   background: rgba(17, 27, 26, 0.86);
   color: #8f9d94;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.6px;
   white-space: nowrap;
 }
@@ -799,7 +799,7 @@
   border: 1px solid #4e5d55;
   border-radius: 50%;
   color: #73867c;
-  font: 700 8px Arial, sans-serif;
+  font: 700 10px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -860,21 +860,21 @@
 
 .ForgeWorkbench__anvilAction b {
   color: #f7e7bd;
-  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  font: 700 12px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.8px;
 }
 
 .ForgeWorkbench__anvilAction small {
   overflow: hidden;
   color: #9c9e8c;
-  font: 8px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ForgeWorkbench__anvilHint {
   color: #bda66f;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.9px;
   white-space: nowrap;
 }
@@ -887,7 +887,7 @@
 }
 
 .ForgeWorkbench__trackLabels span {
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.7px;
 }
 
@@ -1000,7 +1000,7 @@
 
 .ForgeWorkbench__reveal > span {
   color: #b9aa86;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 2px;
 }
 
@@ -1037,7 +1037,7 @@
 
 .ForgeWorkbench__reveal > em small {
   color: #bdb18e;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   letter-spacing: 1px;
 }
 
@@ -1055,7 +1055,7 @@
   border: 1px solid rgba(187, 169, 125, 0.28);
   padding: 2px 6px;
   color: #e4dab8;
-  font: normal 9px Arial, sans-serif;
+  font: normal 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1066,7 +1066,7 @@
 .ForgeWorkbench__revealAffix {
   max-width: 500px;
   color: #d9b36c;
-  font: 9px/1.3 Arial, sans-serif;
+  font: 11px/1.3 Arial, sans-serif;
   text-align: center;
 }
 
@@ -1108,7 +1108,7 @@
   top: 3px;
   right: 6px;
   color: #eaf0cf;
-  font: 700 10px Arial, sans-serif;
+  font: 700 12px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1134,7 +1134,7 @@
   border: 1px solid #4e594d;
   border-radius: 50%;
   color: #889789;
-  font: 10px Arial, sans-serif;
+  font: 12px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1155,7 +1155,7 @@
   border: 1px solid #d8b96e;
   background: linear-gradient(180deg, #70643e, #3a3d2c);
   color: #ffefb8;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
   letter-spacing: 0.9px;
 }
 
@@ -1193,7 +1193,7 @@
 .ForgeWorkbench__part span {
   overflow: hidden;
   color: #e3e5c7;
-  font: 700 13px Arial, sans-serif;
+  font: 700 14px Arial, sans-serif;
   letter-spacing: 0.7px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1201,7 +1201,7 @@
 
 .ForgeWorkbench__part small {
   color: #8e9f91;
-  font: 8px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   letter-spacing: 0.5px;
 }
 
@@ -1219,7 +1219,7 @@
 
 .ForgeWorkbench__hintChip {
   color: #9ba99c;
-  font: 9px Arial, sans-serif;
+  font: 11px Arial, sans-serif;
 }
 
 .ForgeWorkbench__bar {
@@ -1244,7 +1244,7 @@
 
 .ForgeWorkbench__hud--processing small {
   color: #9aa79d;
-  font: 10px Arial, sans-serif;
+  font: 12px Arial, sans-serif;
 }
 
 .ForgeWorkbench__console {
@@ -1269,7 +1269,7 @@
 .ForgeWorkbench__consoleCopy span {
   overflow: hidden;
   color: #b6b8aa;
-  font: 12px/1.3 Arial, sans-serif;
+  font: 13px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1277,7 +1277,7 @@
 .ForgeWorkbench__consoleCopy em {
   overflow: hidden;
   color: #d2c793;
-  font: normal 10px Arial, sans-serif;
+  font: normal 12px Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1293,7 +1293,7 @@
   border: 1px solid rgba(155, 178, 160, 0.24);
   background: #17201f;
   color: #c1cbbc;
-  font: 700 11px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
 }
 
 .ForgeWorkbench__primary.Button {
@@ -1302,7 +1302,7 @@
   border: 1px solid #d8c078;
   background: linear-gradient(180deg, #687147, #3a3f2d);
   color: #ffefb8;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
   letter-spacing: 0.8px;
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.2), 0 0 18px rgba(218, 179, 80, 0.14);
 }
@@ -1351,7 +1351,7 @@
 
 .ForgeWorkbench__bookHead span {
   color: #9bb5ad;
-  font: 700 9px/1.2 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.5px;
 }
 
@@ -1364,7 +1364,7 @@
   border: 1px solid rgba(195, 222, 211, 0.24);
   padding: 3px 7px;
   color: #bcd2c7;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1374,7 +1374,7 @@
   background: rgba(225, 244, 236, 0.06);
   color: #b7cfc3;
   cursor: pointer;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.7px;
 }
 
@@ -1408,7 +1408,7 @@
   background: transparent;
   color: #4a6661;
   cursor: pointer;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.7px;
 }
 
@@ -1522,7 +1522,7 @@
 .ForgeWorkbench__recipeCopy small {
   overflow: hidden;
   color: #4d6561;
-  font: 10px/1.3 Arial, sans-serif;
+  font: 12px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1530,21 +1530,21 @@
 .ForgeWorkbench__recipeCopy em {
   overflow: hidden;
   color: #856532;
-  font: normal 9px/1.3 Arial, sans-serif;
+  font: normal 11px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ForgeWorkbench__recipeCost {
   color: #705027;
-  font: 700 14px Arial, sans-serif;
+  font: 700 15px Arial, sans-serif;
   text-align: right;
 }
 
 .ForgeWorkbench__recipeCost small {
   display: block;
   color: #73867f;
-  font: 7px Arial, sans-serif;
+  font: 9px Arial, sans-serif;
 }
 
 .ForgeWorkbench__codex {
@@ -1565,7 +1565,7 @@
 
 .ForgeWorkbench__codexHero span {
   color: #4b6260;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.2px;
 }
 
@@ -1584,7 +1584,7 @@
   border: 1px solid #5f857b;
   border-radius: 50%;
   color: #2f5c52;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1601,13 +1601,13 @@
   border: 1px solid rgba(52, 97, 91, 0.26);
   padding: 4px 6px;
   color: #5d746c;
-  font: normal 8px Arial, sans-serif;
+  font: normal 10px Arial, sans-serif;
   font-style: normal;
 }
 
 .ForgeWorkbench__codexStats b {
   color: #21423a;
-  font: 700 13px Arial, sans-serif;
+  font: 700 14px Arial, sans-serif;
 }
 
 .ForgeWorkbench__codexBar {
@@ -1629,7 +1629,7 @@
   border-bottom: 1px solid rgba(52, 97, 91, 0.24);
   padding-bottom: 2px;
   color: #4b6260;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.3px;
 }
 
@@ -1656,7 +1656,7 @@
   place-items: center;
   border: 1px solid rgba(76, 121, 108, 0.4);
   color: #3e665b;
-  font: 700 7px Arial, sans-serif;
+  font: 700 9px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1679,20 +1679,20 @@
 
 .ForgeWorkbench__milestone b {
   color: #24453c;
-  font: 600 11px Georgia, serif;
+  font: 600 13px Georgia, serif;
 }
 
 .ForgeWorkbench__milestone small {
   overflow: hidden;
   color: #5d746c;
-  font: 8px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ForgeWorkbench__milestone em {
   color: #87672f;
-  font: normal 8px Arial, sans-serif;
+  font: normal 10px Arial, sans-serif;
 }
 
 .ForgeWorkbench__affixList {
@@ -1719,18 +1719,18 @@
 .ForgeWorkbench__affix b {
   min-width: 106px;
   color: #3f5b53;
-  font: 600 11px Georgia, serif;
+  font: 600 13px Georgia, serif;
 }
 
 .ForgeWorkbench__affix small {
   flex: 1;
   color: #5d746c;
-  font: 8px/1.25 Arial, sans-serif;
+  font: 10px/1.25 Arial, sans-serif;
 }
 
 .ForgeWorkbench__affix em {
   color: #6f5a32;
-  font: normal 8px Arial, sans-serif;
+  font: normal 10px Arial, sans-serif;
 }
 
 .ForgeWorkbench__codexRecipes {
@@ -1764,26 +1764,26 @@
 .ForgeWorkbench__codexRecipe b {
   overflow: hidden;
   color: #24443b;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ForgeWorkbench__codexRecipe small {
   color: #72877f;
-  font: 7px Arial, sans-serif;
+  font: 9px Arial, sans-serif;
   letter-spacing: 0.5px;
 }
 
 .ForgeWorkbench__codexRecipe em {
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   font-style: normal;
 }
 
 .ForgeWorkbench__codexRecipe > i {
   width: 24px;
   color: #6c8078;
-  font: 700 8px Arial, sans-serif;
+  font: 700 10px Arial, sans-serif;
   font-style: normal;
   text-align: right;
 }
@@ -1791,12 +1791,12 @@
 .ForgeWorkbench__affixBadge {
   border: 1px solid rgba(135, 103, 47, 0.4);
   padding: 2px 5px;
-  font: normal 8px/1.3 Arial, sans-serif;
+  font: normal 10px/1.3 Arial, sans-serif;
 }
 
 .ForgeWorkbench__techLock {
   color: #8b4e3c;
-  font: normal 700 8px Arial, sans-serif;
+  font: normal 700 10px Arial, sans-serif;
   letter-spacing: 0.3px;
 }
 
@@ -1804,7 +1804,7 @@
   border: 1px dashed rgba(46, 89, 82, 0.32);
   padding: 14px 10px;
   color: #4d6561;
-  font: 11px/1.35 Arial, sans-serif;
+  font: 13px/1.35 Arial, sans-serif;
   text-align: center;
 }
 
@@ -1854,7 +1854,7 @@
 
 .ForgeWorkbench__resultCopy > span {
   color: #4b6260;
-  font: 700 9px/1.2 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.1px;
 }
 
@@ -1874,7 +1874,7 @@
 
 .ForgeWorkbench__resultStars small {
   color: #4b6260;
-  font: 700 8px Arial, sans-serif;
+  font: 700 10px Arial, sans-serif;
   letter-spacing: 0.8px;
 }
 
@@ -1882,7 +1882,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: #526a67;
-  font: 9px/1.3 Arial, sans-serif;
+  font: 11px/1.3 Arial, sans-serif;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -1900,7 +1900,7 @@
   border: 1px solid rgba(46, 82, 82, 0.25);
   padding: 2px 5px;
   color: #344f4b;
-  font: normal 9px Arial, sans-serif;
+  font: normal 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -2128,4 +2128,48 @@
   .ForgeWorkbench.has-held .ForgeWorkbench__zone--component {
     animation: none;
   }
+}
+
+
+.ForgeWorkbench__recipeTooltip {
+  display: flex;
+  max-width: 340px;
+  flex-direction: column;
+  gap: 4px;
+  color: #ece5d4;
+}
+
+.ForgeWorkbench__recipeTooltip b {
+  color: #fff3d6;
+  font: 700 14px Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeTooltip small {
+  color: #cfc6b2;
+  font: 12px/1.35 Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeTooltip em {
+  color: #b9b09e;
+  font: 11px/1.3 Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__recipeReqList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 5px;
+}
+
+.ForgeWorkbench__recipeReqList span {
+  color: #e2dac8;
+  font: 12px/1.3 Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeReqList span.is-missing,
+.ForgeWorkbench__recipeTooltip em.is-missing {
+  color: #ff6b6b;
+  font-weight: 700;
 }

@@ -39,6 +39,7 @@ export const useSmoothNeedle = (
     }
     let frame = 0;
     let last = performance.now();
+    let lastRender = 0;
     const tick = (now: number) => {
       const current = state.current;
       const delta = Math.min(0.05, Math.max(0, (now - last) / 1000));
@@ -67,7 +68,10 @@ export const useSmoothNeedle = (
         current.position = Math.max(0, Math.min(100, current.position));
       }
 
-      setDisplay(current.position);
+      if (now - lastRender >= 33) {
+        lastRender = now;
+        setDisplay(current.position);
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);

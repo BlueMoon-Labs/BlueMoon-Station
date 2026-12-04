@@ -73,7 +73,7 @@
 .ForgeScene__brand small {
   display: block;
   color: #a49a86;
-  font: 700 9px/1.2 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 2px;
 }
 
@@ -103,7 +103,7 @@
 
 .ForgeScene__gaugeCell span {
   color: #948f82;
-  font: 700 9px/1.1 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.1 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.2px;
 }
 
@@ -114,7 +114,7 @@
 
 .ForgeScene__gaugeCell b small {
   color: #857f72;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
 }
 
@@ -218,7 +218,7 @@
   border: 1px solid rgba(137, 160, 152, 0.14);
   padding: 4px 7px;
   color: #697871;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.9px;
   transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
@@ -231,7 +231,7 @@
   border: 1px solid #4b5a54;
   border-radius: 50%;
   color: #7f8e84;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -433,7 +433,7 @@
 
 .ForgeScene__overlayTop span {
   color: #a9a294;
-  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  font: 700 12px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.3px;
 }
 
@@ -444,7 +444,7 @@
 
 .ForgeScene__overlay small {
   color: #9d9a8f;
-  font: 10px/1.3 Arial, sans-serif;
+  font: 12px/1.3 Arial, sans-serif;
 }
 
 .ForgeScene__bar {
@@ -474,12 +474,12 @@
 
 .ForgeScene__instruction span {
   color: #f2e4c2;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
 }
 
 .ForgeScene__instruction em {
   color: #c9af73;
-  font: normal 9px Arial, sans-serif;
+  font: normal 11px Arial, sans-serif;
 }
 
 .ForgeScene__trackLabels {
@@ -490,7 +490,7 @@
 }
 
 .ForgeScene__trackLabels span {
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.7px;
 }
 
@@ -572,7 +572,7 @@
 
 .ForgeScene__reveal > span {
   color: #b9a982;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 2px;
 }
 
@@ -629,7 +629,7 @@
   top: 3px;
   right: 6px;
   color: #ffe3ae;
-  font: 700 10px Arial, sans-serif;
+  font: 700 12px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -659,7 +659,7 @@
   border: 1px solid #4f554b;
   border-radius: 50%;
   color: #8b9384;
-  font: 10px Arial, sans-serif;
+  font: 12px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -695,7 +695,7 @@
 .ForgeScene__consoleCopy span {
   overflow: hidden;
   color: #b8b2a3;
-  font: 12px/1.3 Arial, sans-serif;
+  font: 13px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -703,7 +703,7 @@
 .ForgeScene__consoleCopy em {
   overflow: hidden;
   color: #d8bf8d;
-  font: normal 10px Arial, sans-serif;
+  font: normal 12px Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -719,7 +719,7 @@
   border: 1px solid rgba(155, 178, 160, 0.24);
   background: #17201f;
   color: #c1cbbc;
-  font: 700 11px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
 }
 
 .ForgeScene__primary.Button {
@@ -728,7 +728,7 @@
   border: 1px solid #e0b66d;
   background: linear-gradient(180deg, #8c5e2d, #4d3420);
   color: #ffe9b8;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
   letter-spacing: 0.8px;
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.24), 0 0 18px rgba(218, 149, 61, 0.16);
 }
@@ -746,7 +746,7 @@
 .ForgeScene__primary--small.Button {
   min-width: 126px;
   height: 28px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ForgeScene__book {
@@ -783,7 +783,7 @@
 
 .ForgeScene__bookHead span {
   color: #b7a17a;
-  font: 700 9px/1.2 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.5px;
 }
 
@@ -796,7 +796,7 @@
   border: 1px solid rgba(233, 205, 151, 0.28);
   padding: 3px 7px;
   color: #d8c195;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -806,7 +806,7 @@
   background: rgba(255, 246, 223, 0.06);
   color: #c9b68e;
   cursor: pointer;
-  font: 700 8px 'Arial Narrow', Arial, sans-serif;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 0.7px;
 }
 
@@ -838,7 +838,7 @@
 
 .ForgeScene__moldsHead span {
   color: #6a5639;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.2px;
 }
 
@@ -888,13 +888,13 @@
 
 .ForgeScene__moldCard b {
   color: #3c2f1d;
-  font: 700 9px Arial, sans-serif;
+  font: 700 11px Arial, sans-serif;
   letter-spacing: 0.6px;
 }
 
 .ForgeScene__moldCard small {
   color: #7c6647;
-  font: 8px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
 }
 
 .ForgeScene__moldCard.is-active b {
@@ -980,7 +980,7 @@
 .ForgeScene__recipeCopy small {
   overflow: hidden;
   color: #6b5b43;
-  font: 10px/1.3 Arial, sans-serif;
+  font: 12px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -988,7 +988,7 @@
 .ForgeScene__recipeCopy em {
   overflow: hidden;
   color: #8a6a39;
-  font: normal 9px/1.3 Arial, sans-serif;
+  font: normal 11px/1.3 Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1006,14 +1006,14 @@
   border: 1px solid rgba(85, 61, 31, 0.35);
   border-radius: 50%;
   color: #5d4526;
-  font: 700 10px Georgia, serif;
+  font: 700 12px Georgia, serif;
 }
 
 .ForgeScene__empty {
   border: 1px dashed rgba(88, 63, 31, 0.34);
   padding: 14px 10px;
   color: #705c40;
-  font: 11px/1.35 Arial, sans-serif;
+  font: 13px/1.35 Arial, sans-serif;
   text-align: center;
 }
 
@@ -1036,7 +1036,7 @@
 .ForgeScene__storage > span,
 .ForgeScene__quality > span {
   color: #6c593d;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1px;
 }
 
@@ -1052,7 +1052,7 @@
   border: 1px solid rgba(87, 63, 33, 0.22);
   padding: 2px 5px;
   color: #6c5b42;
-  font: normal 9px Arial, sans-serif;
+  font: normal 11px Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1074,14 +1074,14 @@
 .ForgeScene__quality b {
   overflow: hidden;
   color: #3b2d1c;
-  font: 700 12px Arial, sans-serif;
+  font: 700 13px Arial, sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ForgeScene__quality em {
   color: #a27c3e;
-  font: normal 13px/1 Arial, sans-serif;
+  font: normal 14px/1 Arial, sans-serif;
   letter-spacing: 2px;
 }
 
@@ -1226,7 +1226,7 @@
   padding: 0 8px;
   color: #d9f0e6;
   cursor: pointer;
-  font: 700 9px 'Arial Narrow', Arial, sans-serif;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
   letter-spacing: 1.1px;
   line-height: 1;
   transition:

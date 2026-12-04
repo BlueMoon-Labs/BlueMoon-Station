@@ -227,7 +227,7 @@
 			last_message = "Закалка приостановлена: нет питания."
 
 	update_forge_maptext()
-	var/ui_interval = 2
+	var/ui_interval = 5
 	if(world.time >= last_ui_update + ui_interval)
 		last_ui_update = world.time
 		SStgui.update_uis(src)
@@ -337,6 +337,80 @@
 			var/obj/item/component_type = component_path
 			return "Не хватает компонента: [initial(component_type.name)]."
 	return ""
+
+/obj/machinery/forge_machine/universal_forge/proc/get_requirement_status(datum/forge_recipe/recipe, mob/user)
+	. = list()
+	if(!recipe)
+		return
+	if(recipe.skill_required > 0)
+		. += list(list(
+			"text" = "Навык: [recipe.skill_required]",
+			"missing" = get_forge_user_skill(user) < recipe.skill_required,
+		))
+	if(recipe.tech_required)
+		. += list(list(
+			"text" = "Исследование: [recipe.tech_label || recipe.tech_required]",
+			"missing" = !recipe.tech_unlocked(),
+		))
+	if(recipe.blueprint_required)
+		var/datum/forge_codex/codex = get_forge_codex(user)
+		. += list(list(
+			"text" = "Чертёж мастера",
+			"missing" = !codex || !codex.knows_blueprint(recipe.id),
+		))
+	if(recipe.ingot_cost > 0)
+		var/required_form = recipe.get_required_form()
+		var/form_name = required_form ? forge_form_title(required_form) : "слиток"
+		var/material_name = ""
+		if(recipe.required_material_id)
+			var/datum/forge_material/required_material = get_forge_material(recipe.required_material_id)
+			material_name = required_material ? " ([required_material.name])" : ""
+		var/ingot_missing = loaded_ingots.len < recipe.ingot_cost
+		var/form_missing = FALSE
+		var/material_missing = FALSE
+		var/purity_missing = FALSE
+		var/datum/forge_material/loaded_material = get_loaded_material()
+		if(recipe.required_material_id)
+			material_missing = !loaded_material || loaded_material.id != recipe.required_material_id
+		var/purity_needed = recipe.get_purity_required()
+		if(loaded_ingots.len)
+			for(var/i in 1 to min(recipe.ingot_cost, loaded_ingots.len))
+				var/obj/item/ingot/forged/blank = loaded_ingots[i]
+				if(required_form && blank.blank_form != required_form)
+					form_missing = TRUE
+				if(purity_needed > 0 && blank.purity < purity_needed)
+					purity_missing = TRUE
+		. += list(list(
+			"text" = "x[recipe.ingot_cost] [form_name][material_name]",
+			"missing" = ingot_missing || form_missing || material_missing,
+		))
+		if(purity_needed > 0)
+			. += list(list(
+				"text" = "Очистка: [purity_needed]/[FORGE_PURITY_MAX]",
+				"missing" = purity_missing,
+			))
+	for(var/stack_path in recipe.stacks)
+		. += list(list(
+			"text" = "x[recipe.stacks[stack_path]] [forge_stack_name(stack_path)]",
+			"missing" = get_stack_amount(stack_path) < recipe.stacks[stack_path],
+		))
+	for(var/reagent_path in recipe.reagents)
+		. += list(list(
+			"text" = "x[recipe.reagents[reagent_path]] ед. [forge_reagent_name(reagent_path)]",
+			"missing" = !has_reagent(reagent_path, recipe.reagents[reagent_path]),
+		))
+	for(var/gas_id in recipe.gases)
+		. += list(list(
+			"text" = "x[recipe.gases[gas_id]] моль [forge_gas_name(gas_id)]",
+			"missing" = !has_gas(gas_id, recipe.gases[gas_id]),
+		))
+	for(var/component_path in recipe.components)
+		var/obj/item/component_type = component_path
+		. += list(list(
+			"text" = "x[recipe.components[component_path]] [initial(component_type.name)]",
+			"missing" = get_component_amount(component_path) < recipe.components[component_path],
+		))
+	return .
 
 /obj/machinery/forge_machine/universal_forge/proc/consume_recipe_inputs(datum/forge_recipe/recipe)
 	for(var/stack_path in recipe.stacks)
@@ -973,6 +1047,7 @@
 			"ingot_cost" = recipe.ingot_cost,
 			"form" = recipe.get_required_form() ? forge_form_title(recipe.get_required_form()) : null,
 			"requirements" = recipe.get_requirement_lines(),
+			"requirement_status" = get_requirement_status(recipe, user),
 			"available" = recipe_available,
 			"blocked" = recipe_available ? "" : get_blocked_reason(recipe, user),
 			"tech" = recipe.tech_label,
@@ -1027,7 +1102,7 @@
 			if(!held)
 				to_chat(user, span_warning("Возьмите материал в руку."))
 			else if(istype(held, /obj/item/ingot))
-				insert_ingot(held, user)
+				to_chat(user, span_warning("Слитки загружаются в лоток, а не в детали."))
 			else if(!insert_item(held, user))
 				to_chat(user, span_warning("Этот предмет не подходит для загрузки."))
 		if("eject")

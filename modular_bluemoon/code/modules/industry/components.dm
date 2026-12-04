@@ -7,6 +7,10 @@
 	w_class = WEIGHT_CLASS_SMALL
 	var/forge_lore = ""
 
+/obj/item/forge_component/examine(mob/user)
+	. = ..()
+	. += span_notice("Специалист по производству найдёт этому применение.")
+
 /obj/item/forge_component/colossus_crystal
 	name = "dormant blue crystal"
 	desc = "Кристалл, вырезанный из тела Колосса. Внутри всё ещё бьётся холодный свет."

@@ -96,7 +96,7 @@
 .ForgeGrindstone__brand small {
   display: block;
   color: #a69780;
-  font: 600 8.5px/1.2 Georgia, serif;
+  font: 600 10.5px/1.2 Georgia, serif;
   letter-spacing: 1.4px;
 }
 
@@ -124,7 +124,7 @@
 
 .ForgeGrindstone__gauges span {
   color: #9b8d77;
-  font: 600 8.5px/1.1 Georgia, serif;
+  font: 600 10.5px/1.1 Georgia, serif;
   letter-spacing: 1px;
 }
 
@@ -135,7 +135,7 @@
 
 .ForgeGrindstone__gauges b small {
   color: #8b7d68;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ForgeGrindstone__close.Button {
@@ -221,7 +221,7 @@
 
 .ForgeGrindstone__labels text {
   fill: #8c806b;
-  font: 600 7px Georgia, serif;
+  font: 600 9px Georgia, serif;
   letter-spacing: 1.6px;
 }
 
@@ -240,7 +240,7 @@
 
 .ForgeGrindstone__angleBar > span {
   color: #9b8d77;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 1px;
 }
 
@@ -276,7 +276,7 @@
 
 .ForgeGrindstone__angleBar em {
   color: #b8a98f;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   font-style: normal;
 }
 
@@ -294,7 +294,7 @@
 
 .ForgeGrindstone__readout span {
   color: #9b8d77;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 1.1px;
 }
 
@@ -316,7 +316,7 @@
 
 .ForgeGrindstone__progress > span {
   color: #b09a78;
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   white-space: nowrap;
 }
 
@@ -337,7 +337,7 @@
 
 .ForgeGrindstone__progress > em {
   color: #ead6b0;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
   font-style: normal;
 }
 
@@ -359,7 +359,7 @@
 
 .ForgeGrindstone__result span {
   color: #b39b75;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 1.7px;
 }
 
@@ -370,7 +370,7 @@
 
 .ForgeGrindstone__result small {
   color: #a99574;
-  font: italic 10px Georgia, serif;
+  font: italic 12px Georgia, serif;
 }
 
 .ForgeGrindstone__result .Button {
@@ -378,7 +378,7 @@
   border: 1px solid #a97d45;
   background: linear-gradient(180deg, #4a3520, #2a1d12);
   color: #f1ddb3;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
 }
 
 .ForgeGrindstone__side {
@@ -408,7 +408,7 @@
 .ForgeGrindstone__weapon > span,
 .ForgeGrindstone__guide > span {
   color: #7d6545;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 1.1px;
 }
 
@@ -419,7 +419,7 @@
 }
 
 .ForgeGrindstone__weapon > em {
-  font: 600 13px Georgia, serif;
+  font: 600 14px Georgia, serif;
   font-style: normal;
 }
 
@@ -441,22 +441,22 @@
 
 .ForgeGrindstone__weapon > div span {
   color: #806a4b;
-  font: 600 7px Georgia, serif;
+  font: 600 9px Georgia, serif;
 }
 
 .ForgeGrindstone__weapon > div b {
   color: #50371d;
-  font: 600 13px Georgia, serif;
+  font: 600 14px Georgia, serif;
 }
 
 .ForgeGrindstone__weapon > div b small {
   color: #8d7858;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .ForgeGrindstone__weapon > small {
   color: #806a4b;
-  font: italic 9.5px Georgia, serif;
+  font: italic 11.5px Georgia, serif;
 }
 
 .ForgeGrindstone__guide {
@@ -469,7 +469,7 @@
   margin: 0;
   padding: 0 0 0 17px;
   color: #5d4a32;
-  font: 11px/1.4 Georgia, serif;
+  font: 13px/1.4 Georgia, serif;
 }
 
 .ForgeGrindstone__guide li {
@@ -480,7 +480,7 @@
   border-left: 2px solid #8b5a2a;
   padding: 2px 0 2px 7px;
   color: #6f593b;
-  font: italic 11px/1.35 Georgia, serif;
+  font: italic 13px/1.35 Georgia, serif;
 }
 
 .ForgeGrindstone__actions {
@@ -495,7 +495,7 @@
   border: 1px solid #a97d45;
   background: linear-gradient(180deg, #4a3520, #2a1d12);
   color: #f1ddb3;
-  font: 600 11px Georgia, serif;
+  font: 600 13px Georgia, serif;
   letter-spacing: 0.4px;
 }
 
@@ -508,7 +508,7 @@
   border: 1px solid #6f4c2a;
   background: transparent;
   color: #5c3f22;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
 }
 
 .ForgeGrindstone__ghost.Button:hover:not(:disabled) {
@@ -554,7 +554,7 @@
 
 .ForgeGrindstone__passes > span {
   color: #7d6545;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 1.1px;
 }
 
@@ -570,7 +570,7 @@
   place-items: center;
   border: 1px solid rgba(70, 50, 28, 0.24);
   color: #8d7858;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
   font-style: normal;
 }
 

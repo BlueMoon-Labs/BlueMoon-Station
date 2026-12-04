@@ -513,7 +513,7 @@
 	armor = list(MELEE = 40, BULLET = 40, LASER = 35, ENERGY = 25, BOMB = 30, BIO = 15, RAD = 15, FIRE = 20, ACID = 30)
 	resistance_flags = FIRE_PROOF
 	clothing_flags = THICKMATERIAL
-	slowdown = 0.4
+	slowdown = 0.15
 
 /obj/item/clothing/suit/armor/forge/proc/configure(datum/forge_material/material, new_quality = 0)
 	if(material)
@@ -524,10 +524,11 @@
 	desc = "Тяжёлый нагрудник, восстановленный из оплавленной пластины лавового демона. Держит жар там, где обычная броня уже плавится."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_trophies.dmi'
 	icon_state = "lava_chestplate"
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/forge_trophies_worn.dmi'
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	heat_protection = CHEST|GROIN|ARMS
 	armor = list(MELEE = 45, BULLET = 45, LASER = 40, ENERGY = 30, BOMB = 35, BIO = 20, RAD = 25, FIRE = 60, ACID = 35)
-	slowdown = 0.3
+	slowdown = 0.1
 
 /obj/item/clothing/suit/armor/forge/lava/configure(datum/forge_material/material, new_quality = 0)
 	if(material)
