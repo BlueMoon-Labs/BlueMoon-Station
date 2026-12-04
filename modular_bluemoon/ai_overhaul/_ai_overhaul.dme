@@ -26,8 +26,9 @@
 #include "code/projects/ranged_action.dm"
 #include "code/projects/room_lockdown.dm"
 #include "code/projects/emergency_holo_broadcast.dm"
+#include "code/projects/cable_laying.dm"
 #include "code/lifecycle.dm"
-#include "code/infrastructure.dm"
+#include "code/infrastructure.dm"в
 #include "code/management/ai_controlpanel.dm"
 #include "code/management/communications.dm"
 #include "code/management/ai_dashboard.dm"
