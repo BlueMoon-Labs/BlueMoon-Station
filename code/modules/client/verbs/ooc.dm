@@ -432,3 +432,21 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	normalize_ui_layout()
 	fit_viewport()
 	to_chat(src, span_notice("UI layout has been reset to safe defaults."))
+
+/client/verb/who_visibility()
+	set name = "Toggle Ckey Visibility"
+	set category = "OOC"
+	set desc = "Toggle whether your ckey appears in the Who player list."
+
+	if(!prefs)
+		return
+
+	prefs.show_in_who = !prefs.show_in_who
+	prefs.save_pref_var("show_in_who")
+
+	SSwho.who.update_data()
+
+	if(prefs.show_in_who)
+		to_chat(src, span_notice("Your ckey is now visible in Who."))
+	else
+		to_chat(src, span_notice("Your ckey is now hidden from Who."))
