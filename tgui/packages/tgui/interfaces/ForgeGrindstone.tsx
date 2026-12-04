@@ -165,8 +165,10 @@ export const ForgeGrindstone = () => {
 
   const [angle, setAngle] = useState(50);
   const [holding, setHolding] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const angleRef = useRef(50);
   const lastPointerMove = useRef(0);
+  const hasWeapon = Boolean(weapon);
 
   useEffect(() => {
     if (!holding) {
@@ -234,9 +236,12 @@ export const ForgeGrindstone = () => {
   const targetDegreesMax = Math.round(20 + (target_max / 100) * 50);
 
   return (
-    <Window width={700} height={520} theme="ntos">
+    <Window width={880} height={600} theme="ntos">
       <Window.Content fitted scrollable={false}>
-        <div className={`ForgeGrindstone ${holding ? 'is-holding' : ''}`}>
+        <div
+          className={`ForgeGrindstone ${holding ? 'is-holding' : ''} ${
+            hasWeapon ? 'has-weapon' : 'is-empty'
+          }`}>
           <header className="ForgeGrindstone__head" onMouseDown={beginWindowDrag}>
             <div className="ForgeGrindstone__brand">
               <span className="ForgeGrindstone__mark">
@@ -258,11 +263,20 @@ export const ForgeGrindstone = () => {
               </i>
               <i>
                 <span>УГОЛ</span>
-                <b>{angleDegrees}°</b>
+                <b>{hasWeapon ? `${angleDegrees}°` : '—'}</b>
               </i>
               <i>
                 <span>КРОМКА</span>
-                <b>{Math.round(progress)}<small>%</small></b>
+                <b>
+                  {hasWeapon ? (
+                    <>
+                      {Math.round(progress)}
+                      <small>%</small>
+                    </>
+                  ) : (
+                    '—'
+                  )}
+                </b>
               </i>
             </div>
             <span className="ForgeGrindstone__dragGrip" />
@@ -272,8 +286,11 @@ export const ForgeGrindstone = () => {
           <main className="ForgeGrindstone__layout">
             <section
               className="ForgeGrindstone__stage"
-              onMouseMove={setPointerAngle}
+              onMouseMove={hasWeapon ? setPointerAngle : undefined}
               onMouseDown={(event) => {
+                if (!hasWeapon) {
+                  return;
+                }
                 event.preventDefault();
                 beginGrind();
               }}
@@ -281,89 +298,104 @@ export const ForgeGrindstone = () => {
               onMouseLeave={endGrind}>
               <GrindstoneArt angle={angle} active={holding || active} />
 
-              <div className="ForgeGrindstone__angleBar" title="Двигайте мышью вверх или вниз">
-                <span>УГОЛ</span>
-                <div>
-                  <i style={{ top: `${targetTop}%`, height: `${targetHeight}%` }} />
-                  <b style={{ top: `${100 - angle}%` }} />
-                </div>
-                <em>{targetDegreesMin}–{targetDegreesMax}°</em>
-              </div>
+              {hasWeapon ? (
+                <>
+                  <div className="ForgeGrindstone__angleBar" title="Двигайте мышью вверх или вниз">
+                    <span>УГОЛ</span>
+                    <div>
+                      <i style={{ top: `${targetTop}%`, height: `${targetHeight}%` }} />
+                      <b style={{ top: `${100 - angle}%` }} />
+                    </div>
+                    <em>{targetDegreesMin}–{targetDegreesMax}°</em>
+                  </div>
 
-              <div className="ForgeGrindstone__readout">
-                <span>УДЕРЖИВАЙТЕ ЛКМ НА КАМНЕ</span>
-                <b>{holding ? 'КЛИНОК ПРИЖАТ' : finished ? 'КРОМКА ГОТОВА' : 'КЛИНОК НА ВЕСУ'}</b>
-              </div>
-
-              <div className="ForgeGrindstone__progress">
-                <span>
-                  УЧАСТОК {pass}/{passes}
-                </span>
-                <div>
-                  <i style={{ width: `${progress}%` }} />
+                  <div className="ForgeGrindstone__progress">
+                    <span>
+                      УЧАСТОК {pass}/{passes}
+                    </span>
+                    <div>
+                      <i style={{ width: `${progress}%` }} />
+                    </div>
+                    <em>{Math.round(progress)}%</em>
+                  </div>
+                </>
+              ) : (
+                <div className="ForgeGrindstone__empty">
+                  <span className="ForgeGrindstone__emptyMark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                      <path d="M4 25 21 8l4 4L8 29z" fill="currentColor" opacity=".8" />
+                      <path d="M19 6l7 7-3 3-7-7z" fill="currentColor" />
+                      <path d="M4 25l4 4" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+                  </span>
+                  <b>Вставьте кованое оружие</b>
+                  <small>Возьмите клинок в руку и нажмите им по станку.</small>
                 </div>
-                <em>{Math.round(progress)}%</em>
-              </div>
+              )}
 
               {finished && (
                 <div className="ForgeGrindstone__result">
                   <span>КРОМКА ДОВЕДЕНА</span>
                   <b>+{last_result} к силе</b>
-                  <small>Точность: {accuracy}%</small>
                   <Button icon="hand" content="ЗАБРАТЬ КЛИНОК" onClick={() => act('eject')} />
                 </div>
               )}
             </section>
 
             <aside className="ForgeGrindstone__side">
-              <div className="ForgeGrindstone__weapon">
-                <span>НА СТАНКЕ</span>
-                {weapon ? (
-                  <>
-                    <b>{weapon.name}</b>
-                    <em style={{ color: weapon.quality_color }}>{weapon.quality}</em>
-                    <div>
-                      <i>
-                        <span>СИЛА</span>
-                        <b>{weapon.force}<small> / {weapon.max_force}</small></b>
-                      </i>
-                      <i>
-                        <span>ТОЧНОСТЬ</span>
-                        <b>{accuracy}%</b>
-                      </i>
+              <div className="ForgeGrindstone__scroll">
+                <div className="ForgeGrindstone__weapon">
+                  <span>НА СТАНКЕ</span>
+                  {weapon ? (
+                    <>
+                      <b>{weapon.name}</b>
+                      <em style={{ color: weapon.quality_color }}>{weapon.quality}</em>
+                      <div className="ForgeGrindstone__weaponStats">
+                        <i>
+                          <span>СИЛА</span>
+                          <b>{weapon.force}<small> / {weapon.max_force}</small></b>
+                        </i>
+                        <i>
+                          <span>ТОЧНОСТЬ</span>
+                          <b>{accuracy}%</b>
+                        </i>
+                      </div>
+                      {!finished && (
+                        <small>{weapon.sharpened ? 'Кромка уже доведена' : 'Кромка ждёт камня'}</small>
+                      )}
+                    </>
+                  ) : (
+                    <div className="ForgeGrindstone__weaponEmpty">
+                      <b>Станок свободен</b>
+                      <small>Возьмите кованое оружие в руку и нажмите по станку, чтобы закрепить клинок.</small>
                     </div>
-                    <small>{weapon.sharpened ? 'Кромка уже доведена' : 'Кромка ждёт камня'}</small>
-                  </>
-                ) : (
-                  <b>Вставьте кованое оружие</b>
-                )}
-              </div>
-
-              <div className="ForgeGrindstone__passes">
-                <span>УЧАСТКИ КРОМКИ</span>
-                <div>
-                  {Array.from({ length: passes }, (_, index) => (
-                    <i
-                      key={index}
-                      className={
-                        index + 1 < pass ? 'is-done' : index + 1 === pass ? 'is-active' : ''
-                      }>
-                      {index + 1}
-                    </i>
-                  ))}
+                  )}
                 </div>
-              </div>
 
-              <div className="ForgeGrindstone__guide">
-                <span>КАК ТОЧИТЬ</span>
-                <ol>
-                  <li>Двигайте мышью по камню — меняется угол клинка.</li>
-                  <li>Держите указатель в движущейся зелёной зоне.</li>
-                  <li>Удерживайте ЛКМ, пока кромка не наберёт 100%.</li>
-                </ol>
-              </div>
+                <button
+                  type="button"
+                  className={`ForgeGrindstone__helpToggle ${helpOpen ? 'is-open' : ''}`}
+                  onClick={() => setHelpOpen((value) => !value)}>
+                  КАК ТОЧИТЬ
+                  <span>{helpOpen ? '−' : '+'}</span>
+                </button>
 
-              <div className="ForgeGrindstone__message">{message || 'Станок ждёт клинок.'}</div>
+                {helpOpen && (
+                  <div className="ForgeGrindstone__guide">
+                    <ol>
+                      <li>Двигайте мышью по камню — меняется угол клинка.</li>
+                      <li>Держите указатель в движущейся зелёной зоне.</li>
+                      <li>Удерживайте ЛКМ, пока кромка не наберёт 100%.</li>
+                    </ol>
+                    <div className="ForgeGrindstone__tip">
+                      <b>СОВЕТ</b>
+                      <span>Чем точнее угол держится в зелёной зоне, тем больше силы получит клинок.</span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="ForgeGrindstone__message">{message || 'Станок ждёт клинок.'}</div>
+              </div>
 
               <div className="ForgeGrindstone__actions">
                 <Button
