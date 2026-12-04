@@ -2173,3 +2173,21 @@
   color: #ff6b6b;
   font-weight: 700;
 }
+
+
+.ForgeWorkbench__trayStrip {
+  flex-wrap: wrap;
+  max-height: 82px;
+  overflow-y: auto;
+}
+
+.ForgeWorkbench__ingot {
+  flex: 0 0 calc(33.333% - 4px);
+}
+
+.ForgeWorkbench__ingotEmpty {
+  width: 100%;
+  color: #8f8778;
+  font: 11px Arial, sans-serif;
+  text-align: center;
+}

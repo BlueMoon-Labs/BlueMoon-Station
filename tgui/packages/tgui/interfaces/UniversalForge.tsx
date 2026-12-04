@@ -495,18 +495,6 @@ export const UniversalForge = () => {
   const quenchTimeLeft = Math.max(0, quench.time_left || 0);
   const quenchTimePct = quench.time_total ? Math.max(0, Math.min(100, (quenchTimeLeft / quench.time_total) * 100)) : 0;
   const ingotCount = ingots.length;
-  const activeStep = quench.active
-    ? 4
-    : assembly.active
-      ? 3
-      : minigame.active || data.active
-        ? 2
-        : ingotCount === 0
-          ? 0
-          : !selectedRecipe
-            ? 1
-            : 2;
-  const steps = ['ЗАГОТОВКА', 'ЧЕРТЁЖ', 'КОВКА', 'СБОРКА', 'ЗАКАЛКА'];
   const primaryHint = quench.active
     ? 'Окуните изделие, когда указатель в яркой зоне'
     : assembly.active
@@ -571,13 +559,6 @@ export const UniversalForge = () => {
                 </b>
                 <small>Потолок: {quality_cap_name || '—'}</small>
               </div>
-              <div className="ForgeWorkbench__gaugeCell">
-                <span>В ЛОТКЕ</span>
-                <b>
-                  {ingotCount}
-                  <small> / 3</small>
-                </b>
-              </div>
               <div className="ForgeWorkbench__gaugeCell ForgeWorkbench__gaugeCell--material" title={materialTitle}>
                 <span>МАТЕРИАЛ</span>
                 <b>{loaded_material || (mixed ? 'СМЕШАН' : '—')}</b>
@@ -611,28 +592,6 @@ export const UniversalForge = () => {
 
           <main className="ForgeWorkbench__layout">
             <section className="ForgeWorkbench__stage">
-              <div className="ForgeWorkbench__steps">
-                {steps.map((label, index) => (
-                  <div
-                    key={label}
-                    className={`ForgeWorkbench__step ${index === activeStep ? 'is-active' : ''} ${index < activeStep ? 'is-done' : ''}`}>
-                    <i>{index < activeStep ? '✓' : index + 1}</i>
-                    <span>{label}</span>
-                  </div>
-                ))}
-                <em className={`ForgeWorkbench__phase is-${phase}`}>
-                  {phase === 'quenching'
-                    ? 'ЗАКАЛКА'
-                    : phase === 'assembly'
-                      ? 'СБОРКА'
-                      : phase === 'forging'
-                        ? 'КОВКА'
-                        : phase === 'processing'
-                          ? 'ПОДГОТОВКА'
-                          : 'ОЖИДАНИЕ'}
-                </em>
-              </div>
-
               <div className="ForgeWorkbench__canvas">
                 <PressArt
                   phase={phase}
@@ -663,27 +622,25 @@ export const UniversalForge = () => {
                 </button>
 
                 <div className="ForgeWorkbench__trayStrip">
-                  {[0, 1, 2].map((slot) => {
-                    const ingot = ingots[slot];
-                    return (
+                  {ingots.length ? (
+                    ingots.map((ingot: any, index: number) => (
                       <div
-                        key={slot}
-                        className={`ForgeWorkbench__ingot ${ingot ? 'is-loaded' : ''}`}
-                        style={
-                          ingot
-                            ? { borderColor: ingot.quality_color, boxShadow: `inset 0 0 18px ${ingot.quality_color}33` }
-                            : undefined
-                        }>
-                        <b>{ingot ? ingot.material : '—'}</b>
-                        <small>{ingot ? ingot.quality : 'пусто'}</small>
-                        {ingot && (
-                          <em title={`Чистота: ${ingot.purity_name}`}>
-                            {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
-                          </em>
-                        )}
+                        key={index}
+                        className="ForgeWorkbench__ingot is-loaded"
+                        style={{
+                          borderColor: ingot.quality_color,
+                          boxShadow: `inset 0 0 18px ${ingot.quality_color}33`,
+                        }}>
+                        <b>{ingot.material}</b>
+                        <small>{ingot.quality}</small>
+                        <em title={`Чистота: ${ingot.purity_name}`}>
+                          {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
+                        </em>
                       </div>
-                    );
-                  })}
+                    ))
+                  ) : (
+                    <div className="ForgeWorkbench__ingotEmpty">Лоток пуст</div>
+                  )}
                 </div>
 
                 {minigame.active && (

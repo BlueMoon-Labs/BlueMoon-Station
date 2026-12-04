@@ -49,9 +49,12 @@
 }
 
 .ForgeWorkbench__brandMark {
+  position: relative;
+  z-index: 1;
   width: 54px;
   height: 54px;
   flex: 0 0 54px;
+  overflow: hidden;
   border: 1px solid #987848;
   border-radius: 50%;
   color: #e3c78f;
@@ -68,7 +71,7 @@
 
 .ForgeWorkbench__brand small {
   color: #a09580;
-  font: 600 9px/1.2 Georgia, serif;
+  font: 600 11px/1.2 Georgia, serif;
   letter-spacing: 1.8px;
   text-transform: uppercase;
 }
@@ -101,7 +104,7 @@
 
 .ForgeWorkbench__gaugeCell span {
   color: #9a8d78;
-  font: 600 9px/1.1 Georgia, serif;
+  font: 600 11px/1.1 Georgia, serif;
   letter-spacing: 1.05px;
   text-transform: uppercase;
 }
@@ -113,12 +116,12 @@
 
 .ForgeWorkbench__gaugeCell b small {
   color: #887b67;
-  font: 10px Georgia, serif;
+  font: 12px Georgia, serif;
 }
 
 .ForgeWorkbench__gaugeCell > small {
   color: #90836e;
-  font: italic 9.5px Georgia, serif;
+  font: italic 11.5px Georgia, serif;
 }
 
 .ForgeWorkbench__gaugeCell--material {
@@ -145,7 +148,7 @@
 
 .ForgeWorkbench__combo em {
   color: #8e8170;
-  font: italic 8.5px Georgia, serif;
+  font: italic 10.5px Georgia, serif;
 }
 
 .ForgeWorkbench__combo.is-warm {
@@ -172,13 +175,18 @@
 }
 
 .ForgeWorkbench__close.Button {
+  display: flex;
   width: 32px;
   min-width: 32px;
   height: 32px;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
   border-radius: 50%;
+  padding: 0;
   background: transparent;
   color: #b7a78c;
+  line-height: 1;
 }
 
 .ForgeWorkbench__close.Button:hover {
@@ -222,7 +230,7 @@
   padding: 9px 14px;
   color: #8f816b;
   background: none;
-  font: italic 11.5px Georgia, serif;
+  font: italic 12.5px Georgia, serif;
   letter-spacing: 0.2px;
 }
 
@@ -238,7 +246,7 @@
   border-radius: 0;
   color: #a27f4d;
   background: none;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
 }
 
 .ForgeWorkbench__step.is-active {
@@ -287,13 +295,13 @@
 
 .ForgeWorkbench__zone span {
   color: #ead6b0;
-  font: 600 10.5px/1.1 Georgia, serif;
+  font: 600 12.5px/1.1 Georgia, serif;
   letter-spacing: 0.8px;
 }
 
 .ForgeWorkbench__zone small {
   color: #a2937c;
-  font: italic 9.5px/1.2 Georgia, serif;
+  font: italic 11.5px/1.2 Georgia, serif;
 }
 
 .ForgeWorkbench__trayStrip {
@@ -313,7 +321,7 @@
 
 .ForgeWorkbench__ingot b {
   color: #b9a581;
-  font: 600 7.5px Georgia, serif;
+  font: 600 9.5px Georgia, serif;
 }
 
 .ForgeWorkbench__ingot.is-loaded b {
@@ -342,7 +350,7 @@
 
 .ForgeWorkbench__hudHead span {
   color: #9d8e76;
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   letter-spacing: 1.05px;
   text-transform: uppercase;
 }
@@ -360,16 +368,16 @@
 
 .ForgeWorkbench__instruction span {
   color: #e8d6b2;
-  font: italic 13px Georgia, serif;
+  font: italic 14px Georgia, serif;
 }
 
 .ForgeWorkbench__instruction em {
   color: #a38a65;
-  font: italic 10px Georgia, serif;
+  font: italic 12px Georgia, serif;
 }
 
 .ForgeWorkbench__trackLabels span {
-  font: 600 8.5px Georgia, serif;
+  font: 600 10.5px Georgia, serif;
   letter-spacing: 0.7px;
 }
 
@@ -421,7 +429,7 @@
 .ForgeWorkbench__countdown em {
   top: 2px;
   color: #e3c79a;
-  font: 600 9.5px Georgia, serif;
+  font: 600 11.5px Georgia, serif;
 }
 
 .ForgeWorkbench__pips i {
@@ -437,7 +445,7 @@
   border-radius: 2px;
   background: linear-gradient(180deg, #4a3520, #2a1d12);
   color: #f1ddb3;
-  font: 600 11px Georgia, serif;
+  font: 600 13px Georgia, serif;
   letter-spacing: 0.35px;
   box-shadow: none;
 }
@@ -479,7 +487,7 @@
 
 .ForgeWorkbench__comboBadge span {
   color: #948772;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 0.7px;
 }
 
@@ -502,7 +510,7 @@
 
 .ForgeWorkbench__forecast span {
   color: #948772;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
   letter-spacing: 0.7px;
 }
 
@@ -529,13 +537,13 @@
 
 .ForgeWorkbench__part span {
   color: #e7d1a8;
-  font: 600 12px Georgia, serif;
+  font: 600 13px Georgia, serif;
   letter-spacing: 0.4px;
 }
 
 .ForgeWorkbench__part small {
   color: #9b8b74;
-  font: italic 8px Georgia, serif;
+  font: italic 10px Georgia, serif;
 }
 
 .ForgeWorkbench__part.is-target {
@@ -551,7 +559,7 @@
 
 .ForgeWorkbench__hintChip {
   color: #9a8d79;
-  font: italic 9px Georgia, serif;
+  font: italic 11px Georgia, serif;
 }
 
 .ForgeWorkbench__progressValue {
@@ -561,7 +569,7 @@
 
 .ForgeWorkbench__hud--processing small {
   color: #9a8d79;
-  font: italic 10px Georgia, serif;
+  font: italic 12px Georgia, serif;
 }
 
 .ForgeWorkbench__console {
@@ -573,12 +581,12 @@
 
 .ForgeWorkbench__consoleCopy span {
   color: #b8aa91;
-  font: italic 12.5px/1.35 Georgia, serif;
+  font: italic 13.5px/1.35 Georgia, serif;
 }
 
 .ForgeWorkbench__consoleCopy em {
   color: #a8895e;
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
@@ -589,7 +597,7 @@
   padding: 0;
   background: none;
   color: #b09a78;
-  font: italic 11px Georgia, serif;
+  font: italic 13px Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -605,7 +613,7 @@
   border-radius: 2px;
   background: linear-gradient(180deg, #4a3520, #2a1d12);
   color: #f1ddb3;
-  font: 600 12px Georgia, serif;
+  font: 600 13px Georgia, serif;
   letter-spacing: 0.35px;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34);
 }
@@ -645,7 +653,7 @@
 
 .ForgeWorkbench__bookHead span {
   color: #826a49;
-  font: 600 9px/1.2 Georgia, serif;
+  font: 600 11px/1.2 Georgia, serif;
   letter-spacing: 1.35px;
   text-transform: uppercase;
 }
@@ -664,7 +672,7 @@
   border-radius: 50%;
   background: #7a3027;
   color: #f2e3c2;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
   box-shadow: inset 0 0 0 2px rgba(255, 235, 200, 0.14);
 }
 
@@ -673,7 +681,7 @@
   padding: 0;
   background: none;
   color: #7d6545;
-  font: italic 9px Georgia, serif;
+  font: italic 11px Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -706,7 +714,7 @@
   padding: 6px 7px;
   background: transparent;
   color: #725c3d;
-  font: 600 8.5px Georgia, serif;
+  font: 600 10.5px Georgia, serif;
   letter-spacing: 0.3px;
 }
 
@@ -783,7 +791,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: #6e5c42;
-  font: italic 10px/1.3 Georgia, serif;
+  font: italic 12px/1.3 Georgia, serif;
   white-space: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -791,29 +799,29 @@
 
 .ForgeWorkbench__recipeCopy em {
   color: #84683f;
-  font: 9px/1.3 Georgia, serif;
+  font: 11px/1.3 Georgia, serif;
 }
 
 .ForgeWorkbench__recipeCost {
   color: #6f4c20;
-  font: 600 13px Georgia, serif;
+  font: 600 14px Georgia, serif;
 }
 
 .ForgeWorkbench__recipeCost small {
   color: #8f7856;
-  font: 7px Georgia, serif;
+  font: 9px Georgia, serif;
 }
 
 .ForgeWorkbench__techLock {
   color: #8b4d36;
-  font: italic 8.5px Georgia, serif;
+  font: italic 10.5px Georgia, serif;
 }
 
 .ForgeWorkbench__empty {
   border: 0;
   border-top: 1px dashed rgba(70, 50, 28, 0.22);
   color: #705c40;
-  font: italic 11px/1.4 Georgia, serif;
+  font: italic 13px/1.4 Georgia, serif;
 }
 
 .ForgeWorkbench__result {
@@ -838,7 +846,7 @@
 
 .ForgeWorkbench__resultCopy > span {
   color: #836b4a;
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   letter-spacing: 0.9px;
   text-transform: uppercase;
 }
@@ -856,12 +864,12 @@
 
 .ForgeWorkbench__resultStars small {
   color: #6d5a41;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
 }
 
 .ForgeWorkbench__resultCopy > small {
   color: #64533c;
-  font: 10px/1.35 Georgia, serif;
+  font: 12px/1.35 Georgia, serif;
 }
 
 .ForgeWorkbench__stats {
@@ -873,7 +881,7 @@
   border: 0;
   padding: 0;
   color: #4e3e2a;
-  font: 9.5px/1.3 Georgia, serif;
+  font: 11.5px/1.3 Georgia, serif;
 }
 
 .ForgeWorkbench__stats i + i {
@@ -891,7 +899,7 @@
   border-left: 2px solid #8b5a2a;
   padding: 0 0 0 6px;
   background: none;
-  font: italic 9px/1.35 Georgia, serif;
+  font: italic 11px/1.35 Georgia, serif;
 }
 
 .ForgeWorkbench__reveal {
@@ -910,7 +918,7 @@
 
 .ForgeWorkbench__reveal > span {
   color: #b39b75;
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -928,7 +936,7 @@
 
 .ForgeWorkbench__revealAffix {
   color: #d9b36c;
-  font: italic 9.5px/1.35 Georgia, serif;
+  font: italic 11.5px/1.35 Georgia, serif;
 }
 
 .ForgeWorkbench__codex {
@@ -945,7 +953,7 @@
 
 .ForgeWorkbench__codexHero span {
   color: #7d6545;
-  font: 600 8.5px Georgia, serif;
+  font: 600 10.5px Georgia, serif;
   letter-spacing: 1.1px;
   text-transform: uppercase;
 }
@@ -961,7 +969,7 @@
   border: 1px solid #6c4b2a;
   color: #6d4b27;
   background: none;
-  font: 600 10px Georgia, serif;
+  font: 600 12px Georgia, serif;
 }
 
 .ForgeWorkbench__codexStats {
@@ -974,7 +982,7 @@
   border-left: 1px solid rgba(70, 50, 28, 0.18);
   padding: 2px 7px;
   color: #776149;
-  font: italic 8px Georgia, serif;
+  font: italic 10px Georgia, serif;
 }
 
 .ForgeWorkbench__codexStats i:first-child {
@@ -984,7 +992,7 @@
 
 .ForgeWorkbench__codexStats b {
   color: #3c2b18;
-  font: 600 12px Georgia, serif;
+  font: 600 13px Georgia, serif;
 }
 
 .ForgeWorkbench__codexBar {
@@ -1002,7 +1010,7 @@
 .ForgeWorkbench__codexSection {
   border-bottom: 1px solid rgba(70, 50, 28, 0.24);
   color: #7d6545;
-  font: 600 8.5px Georgia, serif;
+  font: 600 10.5px Georgia, serif;
   letter-spacing: 1.15px;
 }
 
@@ -1024,7 +1032,7 @@
   flex: 0 0 28px;
   border: 0;
   color: #7f6847;
-  font: 600 7.5px Georgia, serif;
+  font: 600 9.5px Georgia, serif;
 }
 
 .ForgeWorkbench__milestone.is-done {
@@ -1038,17 +1046,17 @@
 
 .ForgeWorkbench__milestone b {
   color: #332516;
-  font: 400 11.5px Georgia, serif;
+  font: 400 12.5px Georgia, serif;
 }
 
 .ForgeWorkbench__milestone small {
   color: #705d43;
-  font: italic 8.5px Georgia, serif;
+  font: italic 10.5px Georgia, serif;
 }
 
 .ForgeWorkbench__milestone em {
   color: #8a5a2a;
-  font: italic 8.5px Georgia, serif;
+  font: italic 10.5px Georgia, serif;
 }
 
 .ForgeWorkbench__affixList {
@@ -1072,17 +1080,17 @@
 .ForgeWorkbench__affix b {
   min-width: 104px;
   color: #45321c;
-  font: 400 11.5px Georgia, serif;
+  font: 400 12.5px Georgia, serif;
 }
 
 .ForgeWorkbench__affix small {
   color: #705d43;
-  font: italic 8.5px/1.3 Georgia, serif;
+  font: italic 10.5px/1.3 Georgia, serif;
 }
 
 .ForgeWorkbench__affix em {
   color: #8a5a2a;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
 }
 
 .ForgeWorkbench__codexRecipes {
@@ -1105,21 +1113,21 @@
 
 .ForgeWorkbench__codexRecipe b {
   color: #332516;
-  font: 400 10.5px Georgia, serif;
+  font: 400 12.5px Georgia, serif;
 }
 
 .ForgeWorkbench__codexRecipe small {
   color: #8b7555;
-  font: 7px Georgia, serif;
+  font: 9px Georgia, serif;
 }
 
 .ForgeWorkbench__codexRecipe em {
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
 }
 
 .ForgeWorkbench__codexRecipe > i {
   color: #806a4b;
-  font: 600 8px Georgia, serif;
+  font: 600 10px Georgia, serif;
 }
 
 .Window:has(.ForgeWorkbench) .TitleBar {
@@ -1137,7 +1145,7 @@
 
 .Window:has(.ForgeWorkbench) .TitleBar::after {
   color: #8f6c3f;
-  font: 700 12px Georgia, serif;
+  font: 700 13px Georgia, serif;
   letter-spacing: 3px;
   content: '?';
   pointer-events: none;
@@ -1244,7 +1252,7 @@
 }
 
 .ForgeWorkbench__brand small {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1.4px;
 }
 
@@ -1265,7 +1273,7 @@
 }
 
 .ForgeWorkbench__gaugeCell span {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.9px;
 }
 
@@ -1275,7 +1283,7 @@
 
 .ForgeWorkbench__gaugeCell > small,
 .ForgeWorkbench__gaugeCell--material small {
-  font-size: 8.5px;
+  font-size: 10.5px;
 }
 
 .ForgeWorkbench__gaugeCell--material {
@@ -1284,7 +1292,7 @@
 
 .ForgeWorkbench__gaugeCell--material b {
   max-width: 128px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .ForgeWorkbench__combo {
@@ -1310,7 +1318,7 @@
 .ForgeWorkbench__step {
   flex: 0 0 auto;
   padding: 6px 10px;
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 
 .ForgeWorkbench__phase {
@@ -1319,7 +1327,7 @@
   padding: 4px 9px;
   color: #e0bf87;
   background: rgba(111, 48, 37, 0.16);
-  font: 600 9px Georgia, serif;
+  font: 600 11px Georgia, serif;
   font-style: normal;
   letter-spacing: 0.8px;
 }
@@ -1354,11 +1362,11 @@
 }
 
 .ForgeWorkbench__zone span {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ForgeWorkbench__zone small {
-  font-size: 8.5px;
+  font-size: 10.5px;
 }
 
 .ForgeWorkbench__ingot {
@@ -1369,7 +1377,7 @@
   overflow: hidden;
   max-width: 100%;
   color: #9d8b6c;
-  font: italic 7px Georgia, serif;
+  font: italic 9px Georgia, serif;
   white-space: nowrap;
 }
 
@@ -1386,11 +1394,11 @@
 }
 
 .ForgeWorkbench__instruction span {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ForgeWorkbench__instruction em {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .ForgeWorkbench__track {
@@ -1408,7 +1416,7 @@
 .ForgeWorkbench__strike.Button {
   min-width: 148px;
   height: 30px;
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 
 .ForgeWorkbench__console {
@@ -1418,18 +1426,18 @@
 }
 
 .ForgeWorkbench__consoleCopy span {
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 
 .ForgeWorkbench__consoleCopy em {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .ForgeWorkbench__primary.Button {
   min-width: 196px;
   min-height: 38px;
   height: 38px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .ForgeWorkbench__book {
@@ -1444,7 +1452,7 @@
 }
 
 .ForgeWorkbench__bookHead span {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .ForgeWorkbench__bookHead b {
@@ -1459,7 +1467,7 @@
 .ForgeWorkbench__tabs button {
   gap: 3px;
   padding: 6px 5px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ForgeWorkbench__recipes {
@@ -1488,12 +1496,12 @@
 }
 
 .ForgeWorkbench__recipeCopy small {
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.3;
 }
 
 .ForgeWorkbench__recipeCopy em {
-  font-size: 8.5px;
+  font-size: 10.5px;
 }
 
 .ForgeWorkbench__formChip {
@@ -1502,7 +1510,7 @@
   border: 1px solid rgba(126, 86, 39, 0.34);
   padding: 0 4px;
   color: #7c5524;
-  font: 600 7.5px Georgia, serif;
+  font: 600 9.5px Georgia, serif;
   letter-spacing: 0.4px;
 }
 
@@ -1526,7 +1534,7 @@
 }
 
 .ForgeWorkbench__resultCopy > span {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .ForgeWorkbench__resultCopy > b {
@@ -1534,40 +1542,40 @@
 }
 
 .ForgeWorkbench__resultStars {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .ForgeWorkbench__stats i {
-  font-size: 9.5px;
+  font-size: 11.5px;
 }
 
 .ForgeWorkbench__empty {
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 
 .ForgeWorkbench__recipeCopy em {
-  font-size: 9.5px;
+  font-size: 11.5px;
 }
 
 .ForgeWorkbench__formChip {
-  font-size: 8.5px;
+  font-size: 10.5px;
 }
 
 .ForgeWorkbench__techLock {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .ForgeWorkbench__codexStats i,
 .ForgeWorkbench__milestone small,
 .ForgeWorkbench__affix small,
 .ForgeWorkbench__codexRecipe small {
-  font-size: 9.5px;
+  font-size: 11.5px;
 }
 
 .ForgeWorkbench__codexRecipe b,
 .ForgeWorkbench__affix b,
 .ForgeWorkbench__milestone b {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ForgeWorkbench__dragGrip {
@@ -1594,4 +1602,29 @@
 .ForgeWorkbench__rail {
   cursor: move;
   user-select: none;
+}
+
+
+.ForgeWorkbench__ghost.Button,
+.ForgeWorkbench__primary.Button {
+  min-width: 196px;
+  min-height: 38px;
+  height: 38px;
+}
+
+.ForgeWorkbench__ghost.Button {
+  border: 1px solid #5f4a2e;
+  border-radius: 2px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, #3a2a1a, #21170f);
+  color: #cbb58e;
+  font: 600 13px Georgia, serif;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+}
+
+.ForgeWorkbench__ghost.Button:hover:not(:disabled) {
+  border-color: #a97d45;
+  background: linear-gradient(180deg, #4a3520, #2a1d12);
+  color: #f1ddb3;
 }
