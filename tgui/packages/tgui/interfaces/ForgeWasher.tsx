@@ -1,6 +1,7 @@
 import './ForgeWasher.scss';
 
 import type { MouseEvent } from 'react';
+import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Button } from '../components';
@@ -151,13 +152,13 @@ export const ForgeWasher = () => {
     message,
     water = 0,
     water_max = 0,
-    water_cost = 0,
-    cleaner = false,
     purity = 0,
     max_purity = 2,
     can_start = false,
     ingots = [],
   } = data;
+
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const beginWindowDrag = (event: MouseEvent<HTMLElement>) => {
     if (event.button !== 0) {
@@ -189,7 +190,6 @@ export const ForgeWasher = () => {
                 </svg>
               </span>
               <div>
-                <small>КУЗНЕЧНЫЙ ЦЕХ · CARGO</small>
                 <b>Промывочная ванна</b>
               </div>
             </div>
@@ -233,15 +233,21 @@ export const ForgeWasher = () => {
             <section className="ForgeWasher__stage">
               <WasherArt active={active} pressure={pressure} progress={progress} />
 
-              <div className="ForgeWasher__status">
-                <span>{active ? 'ПРОМЫВКА ИДЁТ' : allClean ? 'СЛИТКИ ОЧИЩЕНЫ' : 'ВАННА ОЖИДАЕТ'}</span>
-                <b>{Math.round(progress)}%</b>
-              </div>
-
-              <div className="ForgeWasher__readout">
-                <span>ДАВЛЕНИЕ</span>
-                <b>{Math.round(pressure)}</b>
-                <small>держите в зелёной зоне</small>
+              <div className="ForgeWasher__pressureOverlay">
+                <span>ДАВЛЕНИЕ ВОДЫ</span>
+                <div>
+                  <i
+                    className="ForgeWasher__pressureTarget"
+                    style={{ left: `${target_min}%`, width: `${targetWidth}%` }}
+                  />
+                  <b
+                    className="ForgeWasher__pressureNeedle"
+                    style={{ left: `${pressure}%` }}
+                  />
+                </div>
+                <em>
+                  {Math.round(pressure)} · {Math.round(target_min)}–{Math.round(target_max)}
+                </em>
               </div>
 
               <div className="ForgeWasher__progress">
@@ -256,10 +262,6 @@ export const ForgeWasher = () => {
             <aside className="ForgeWasher__side">
               <div className="ForgeWasher__slotsHead">
                 <span>В ВАННЕ</span>
-                <em>
-                  {ingots.length}/3 · вода {water_cost}
-                  {cleaner ? ' · моющее +25%' : ''}
-                </em>
               </div>
 
               <div className="ForgeWasher__slots">
@@ -286,36 +288,33 @@ export const ForgeWasher = () => {
                 })}
               </div>
 
-              <div className="ForgeWasher__pressure">
-                <span>ДАВЛЕНИЕ ВОДЫ</span>
-                <div>
-                  <i
-                    className="ForgeWasher__pressureTarget"
-                    style={{ left: `${target_min}%`, width: `${targetWidth}%` }}
-                  />
-                  <b className="ForgeWasher__pressureNeedle" style={{ left: `${pressure}%` }} />
-                </div>
-                <em>
-                  {Math.round(target_min)}–{Math.round(target_max)}
-                </em>
-              </div>
+              <button
+                type="button"
+                className={`ForgeWasher__helpToggle ${helpOpen ? 'is-open' : ''}`}
+                onClick={() => setHelpOpen((value) => !value)}>
+                КАК ПРОМЫВАТЬ
+                <span>{helpOpen ? '−' : '+'}</span>
+              </button>
 
-              <div className="ForgeWasher__guide">
-                <span>КАК ПРОМЫВАТЬ</span>
-                <ol>
-                  <li>Загрузите слитки и залейте воду.</li>
-                  <li>Запустите ванну и качайте воду.</li>
-                  <li>Держите давление в зелёной зоне, пока шкала очистки не заполнится.</li>
-                  <li>5 ед. моющего средства ускоряют очистку на 25%.</li>
-                </ol>
-              </div>
+              {helpOpen && (
+                <>
+                  <div className="ForgeWasher__guide">
+                    <ol>
+                      <li>Загрузите слитки и залейте воду.</li>
+                      <li>Запустите ванну и качайте воду.</li>
+                      <li>Держите давление в зелёной зоне, пока шкала очистки не заполнится.</li>
+                      <li>5 ед. моющего средства ускоряют очистку на 25%.</li>
+                    </ol>
+                  </div>
+
+                  <div className="ForgeWasher__tip">
+                    <b>ЗАЧЕМ ЭТО</b>
+                    <span>Чистота 2/2 нужна для уникальных чертежей и повышает качество ковки.</span>
+                  </div>
+                </>
+              )}
 
               <div className="ForgeWasher__message">{message || 'Ванна ждёт слитки и воду.'}</div>
-
-              <div className="ForgeWasher__tip">
-                <b>ЗАЧЕМ ЭТО</b>
-                <span>Чистота 2/2 нужна для уникальных чертежей и повышает качество ковки.</span>
-              </div>
 
               <div className="ForgeWasher__actions">
                 {active ? (
