@@ -79,7 +79,7 @@ GLOBAL_LIST_INIT(aperture_turret_ally_death_vo, list(
 #define APERTURE_GLADOS_ICON_LOOK_RIGHT "GladosLookingRig"
 
 /proc/get_glados_core_icon_state(mob/living/silicon/ai/AI)
-	if(!istype(AI) || QDELETED(AI))
+	if(QDELETED(AI) || AI.stat == DEAD)
 		return APERTURE_GLADOS_ICON_STATE
 	var/turf/core_turf = get_turf(AI)
 	var/turf/eye_turf = AI.eyeobj ? get_turf(AI.eyeobj) : null
@@ -90,18 +90,6 @@ GLOBAL_LIST_INIT(aperture_turret_ally_death_vo, list(
 	if(eye_turf.x > core_turf.x)
 		return APERTURE_GLADOS_ICON_LOOK_RIGHT
 	return APERTURE_GLADOS_ICON_STATE
-
-/proc/update_glados_core_icon(mob/living/silicon/ai/AI)
-	if(!istype(AI) || QDELETED(AI))
-		return
-	if(!HAS_TRAIT(SSstation, STATION_TRAIT_APERTURE_SCIENCE))
-		return
-	var/new_state = get_glados_core_icon_state(AI)
-	if(AI.icon == APERTURE_GLADOS_ICON && AI.icon_state == new_state)
-		return
-	AI.icon = APERTURE_GLADOS_ICON
-	AI.icon_state = new_state
-	AI.update_icon(UPDATE_ICON_STATE)
 
 /proc/is_aperture_turret_candidate(obj/machinery/porta_turret/turret)
 	if(!turret)
@@ -126,14 +114,15 @@ GLOBAL_LIST_INIT(aperture_turret_ally_death_vo, list(
 /proc/apply_glados_theme(mob/living/silicon/ai/AI)
 	if(!istype(AI) || QDELETED(AI))
 		return
+	var/obj/machinery/ai/data_core/core = AI.loc
+	if(!istype(core) || !core.uses_glados_appearance())
+		return
 	AI.real_name = "GLaDOS"
 	AI.name = "GLaDOS"
-	AI.icon = APERTURE_GLADOS_ICON
-	AI.display_icon_override = "GLaDOS"
-	update_glados_core_icon(AI)
 
 	var/datum/ai_laws/glados/glados_laws = new
 	AI.laws.inherent = glados_laws.inherent.Copy()
+	qdel(glados_laws)
 	AI.show_laws()
 
 	to_chat(AI, span_notice("Вы — GLaDOS, искусственный интеллект Aperture Science."))
