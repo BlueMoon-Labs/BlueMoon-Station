@@ -1,3 +1,17 @@
+/** Базовые языки ИИ: общий и машинный; остальные открываются исследованием перевода. */
+/datum/language_holder/ai
+	understood_languages = list(
+		/datum/language/common = list(LANGUAGE_ATOM),
+		/datum/language/machine = list(LANGUAGE_ATOM)
+	)
+	spoken_languages = list(
+		/datum/language/common = list(LANGUAGE_ATOM),
+		/datum/language/machine = list(LANGUAGE_ATOM)
+	)
+
+/mob/living/silicon/ai
+	initial_language_holder = /datum/language_holder/ai
+
 /** Обучает пониманию разрешённых языков по разным услышанным фразам. */
 /datum/ai_project/translation
 	name = "Эвристическое понимание языков"

@@ -1,3 +1,9 @@
+/** Без исследованных HUD ИИ видит только штатную диагностику оборудования. */
+/mob/living/silicon/ai
+	med_hud = null
+	sec_hud = null
+	d_hud = DATA_HUD_DIAGNOSTIC_BASIC
+
 /** Даёт расширенный охранный HUD при работающей программе. */
 /datum/ai_project/security_hud
 	name = "Расширенный HUD безопасности"
@@ -9,10 +15,10 @@
 /datum/ai_project/security_hud/run_project(force_run = FALSE)
 	. = ..(force_run)
 	if(.)
-		ai.set_project_sensors(security = DATA_HUD_SECURITY_ADVANCED)
+		ai.set_project_sensors(security = DATA_HUD_SECURITY_ADVANCED, medical = ai.med_hud, diagnostic = ai.d_hud)
 
 /datum/ai_project/security_hud/stop()
-	ai.set_project_sensors(security = DATA_HUD_SECURITY_BASIC)
+	ai.set_project_sensors(security = null, medical = ai.med_hud, diagnostic = ai.d_hud)
 	return ..()
 
 /** Даёт медицинский и диагностический HUD при работающей программе. */
@@ -26,18 +32,18 @@
 /datum/ai_project/diag_med_hud/run_project(force_run = FALSE)
 	. = ..(force_run)
 	if(.)
-		ai.set_project_sensors(medical = DATA_HUD_MEDICAL_ADVANCED, diagnostic = DATA_HUD_DIAGNOSTIC_ADVANCED)
+		ai.set_project_sensors(security = ai.sec_hud, medical = DATA_HUD_MEDICAL_ADVANCED, diagnostic = DATA_HUD_DIAGNOSTIC_ADVANCED)
 
 /datum/ai_project/diag_med_hud/stop()
-	ai.set_project_sensors(medical = DATA_HUD_MEDICAL_BASIC, diagnostic = DATA_HUD_DIAGNOSTIC_BASIC)
+	ai.set_project_sensors(security = ai.sec_hud, medical = null, diagnostic = DATA_HUD_DIAGNOSTIC_BASIC)
 	return ..()
 
-/** Заменяет сенсорный HUD проекта, не затрагивая остальные источники сенсорных признаков. */
+/** Полностью заменяет сенсорные HUD ИИ; null отключает соответствующую категорию. */
 /mob/living/silicon/ai/proc/set_project_sensors(security, medical, diagnostic)
 	if(sensors_on)
 		remove_sensors()
-	sec_hud = security || sec_hud
-	med_hud = medical || med_hud
-	d_hud = diagnostic || d_hud
+	sec_hud = security
+	med_hud = medical
+	d_hud = diagnostic
 	if(sensors_on)
 		add_sensors()
