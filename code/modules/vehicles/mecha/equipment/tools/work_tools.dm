@@ -263,8 +263,6 @@
 		"Стены и пол" = RCD_FLOORWALL,
 		"Шлюзы" = RCD_AIRLOCK,
 		"Решётки и окна" = RCD_WINDOWGRILLE,
-		"Стеклянные фаерлоки" = RCD_FIRELOCK,
-		"Оконные фаерлоки" = RCD_WINDOW_FIRELOCK,
 		"Каркасы машин" = RCD_MACHINE,
 		"Каркасы компьютеров" = RCD_COMPUTER,
 	)

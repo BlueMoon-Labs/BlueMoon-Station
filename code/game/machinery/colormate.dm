@@ -150,7 +150,7 @@
 		update_icon()
 		SStgui.update_uis(src)
 		if(istype(user))
-			var/obj/item/clothing/head/mob_holder/H = new(drop_location(), victim, user)
+			var/obj/item/clothing/head/mob_holder/H = new(drop_location(), victim)
 			user.put_in_hands(H)
 		else
 			victim.forceMove(drop_location())

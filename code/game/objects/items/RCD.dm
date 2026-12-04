@@ -628,10 +628,6 @@ RLD
 		return FALSE
 
 /obj/item/construction/rcd/proc/resolve_construction_target(atom/A)
-	// Конструкции на тайле не должны перекрывать выбор опоры под фаерлок.
-	if(mode == RCD_FIRELOCK || mode == RCD_WINDOW_FIRELOCK)
-		if(istype(A, /obj/structure/window) || istype(A, /obj/structure/grille) || istype(A, /obj/machinery/door) || istype(A, /obj/structure/inflatable/airbag) || istype(A, /obj/item/airbag_module))
-			return get_turf(A)
 	// Аирбаг и обломки скрывают решётку, на которую нужно поставить постоянное окно.
 	if(mode == RCD_WINDOWGRILLE && (isturf(A) || istype(A, /obj/structure/inflatable/airbag) || istype(A, /obj/item/airbag_module) || istype(A, /obj/item/shard) || istype(A, /obj/item/stack/rods)))
 		var/turf/build_turf = get_turf(A)

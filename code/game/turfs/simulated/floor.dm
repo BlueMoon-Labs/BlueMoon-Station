@@ -263,8 +263,6 @@
 
 /turf/open/floor/rcd_vals(mob/user, obj/item/construction/rcd/the_rcd)
 	switch(the_rcd.mode)
-		if(RCD_FIRELOCK, RCD_WINDOW_FIRELOCK)
-			return ..()
 		if(RCD_FLOORWALL)
 			return rcd_result_with_memory(
 				list("mode" = RCD_FLOORWALL, "delay" = 20, "cost" = 16),
@@ -288,8 +286,6 @@
 
 /turf/open/floor/rcd_act(mob/user, obj/item/construction/rcd/the_rcd, passed_mode)
 	switch(passed_mode)
-		if(RCD_FIRELOCK, RCD_WINDOW_FIRELOCK)
-			return ..()
 		if(RCD_FLOORWALL)
 			to_chat(user, span_notice("Вы возвели стену."))
 			PlaceOnTop(/turf/closed/wall)

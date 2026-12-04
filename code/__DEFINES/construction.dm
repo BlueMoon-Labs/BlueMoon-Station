@@ -125,8 +125,6 @@
 #define RCD_WINDOWGRILLE 4
 #define RCD_MACHINE 8
 #define RCD_COMPUTER 16
-#define RCD_FIRELOCK 32
-#define RCD_WINDOW_FIRELOCK 64
 
 /// Time taken for an rcd hologram to disappear
 #define RCD_HOLOGRAM_FADE_TIME (15 SECONDS)
