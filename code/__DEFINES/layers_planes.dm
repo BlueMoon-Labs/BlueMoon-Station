@@ -204,6 +204,7 @@
 #define FULLSCREEN_LAYER 20.1
 #define UI_DAMAGE_LAYER 20.2
 #define BLIND_LAYER 20.3
+#define VORE_LAYER 20.35 // niche, но невелируем магические числа
 #define CRIT_LAYER 20.4
 #define CURSE_LAYER 20.5
 #define FULLSCREEN_RENDER_TARGET "FULLSCREEN_PLANE"

@@ -2092,6 +2092,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "vore_flags", vore_flags)
 	READ_PLAYER_SAVE(S, document, "vore_taste", vore_taste)
 	READ_PLAYER_SAVE(S, document, "vore_smell", vore_smell)
+	READ_PLAYER_SAVE(S, document, "eating_privacy_global", eating_privacy_global)
 
 	READ_PLAYER_SAVE(S, document, "feature_breasts_stuffing", features["breasts_stuffing"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_stuffing", features["cock_stuffing"])
@@ -2547,6 +2548,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	vore_flags = sanitize_integer(vore_flags, 0, MAX_VORE_FLAG, 0)
 	vore_taste = copytext(vore_taste, 1, MAX_TASTE_LEN)
 	vore_smell = copytext(vore_smell, 1, MAX_TASTE_LEN)
+	eating_privacy_global = eating_privacy_global ? TRUE : FALSE
 	belly_prefs = SANITIZE_LIST(belly_prefs)
 
 	//SPLURT EDIT BEGIN - gregnancy
@@ -3025,10 +3027,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "language"			, language)
 	//
 
-	WRITE_PLAYER_SAVE(S, document, "vore_flags"			, vore_flags)
-	WRITE_PLAYER_SAVE(S, document, "vore_taste"			, vore_taste)
-	WRITE_PLAYER_SAVE(S, document, "vore_smell"			, vore_smell)
-	WRITE_PLAYER_SAVE(S, document, "belly_prefs", belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "vore_flags"				, vore_flags)
+	WRITE_PLAYER_SAVE(S, document, "vore_taste"				, vore_taste)
+	WRITE_PLAYER_SAVE(S, document, "vore_smell"				, vore_smell)
+	WRITE_PLAYER_SAVE(S, document, "belly_prefs"			, belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "eating_privacy_global"	, eating_privacy_global)
 
 	WRITE_PLAYER_SAVE(S, document, "persistent_scars"			, persistent_scars)
 	WRITE_PLAYER_SAVE(S, document, "scars1"						, scars_list["1"])
