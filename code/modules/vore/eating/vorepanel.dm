@@ -504,8 +504,10 @@
 
 // Проверка имени нутра, возвращает строку ошибки или null
 /datum/vore_look/proc/validate_belly_name(new_name, obj/belly/ignore)
-	if(length(new_name) < BELLIES_NAME_MIN)
+	if(length_char(new_name) < BELLIES_NAME_MIN)
 		return "Введённое имя нутра слишком короткое (минимальное количество символов [BELLIES_NAME_MIN])."
+	else if(length_char(new_name) > BELLIES_NAME_MAX)
+		return "Введённое имя нутра слишком длинное (максимальное количество символов [BELLIES_NAME_MAX])."
 	for(var/belly in host.vore_organs)
 		var/obj/belly/B = belly
 		if(B == ignore)
@@ -783,7 +785,7 @@
 				return FALSE
 			B.update_fullscreen()
 		if("fullscreen_alpha")
-			B.fullscreen_alpha = clamp(round(num_value), 0, 255)
+			B.fullscreen_alpha = clamp(num_value, 0, 255)
 			B.update_fullscreen()
 		if("fullscreen_color")
 			if(!length(new_value) || new_value == "none")

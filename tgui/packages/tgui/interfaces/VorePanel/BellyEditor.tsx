@@ -14,6 +14,7 @@ import {
   Stack,
   Tabs,
   Tooltip,
+  ColorPicker,
 } from '../../components';
 import {
   ADDON_RU,
@@ -806,7 +807,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
   const { belly, edit } = props;
   const selected = belly.belly_fullscreen || '';
   const active = FULLSCREEN_PREVIEWS.find((style) => style.id === selected);
-  const alpha = asNum(belly.fullscreen_alpha, 255) / 255;
+  const alpha = belly.fullscreen_alpha;
 
   return (
     <Stack vertical spacing={1}>
@@ -822,32 +823,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
         </Collapsible>
       </Stack.Item>
       <Stack.Item>
-        <LabeledList>
-          <LabeledList.Item label={<TipLabel text="Цвет наложения" tip="Необязательный цвет поверх картинки, например #FF0000." />}>
-            <TextField
-              edit={edit}
-              value={belly.fullscreen_color || ''}
-              placeholder="#RRGGBB"
-              onSave={(value) => act('set_field', { field: 'fullscreen_color', value })}
-            />
-          </LabeledList.Item>
-        </LabeledList>
-      </Stack.Item>
-      <Stack.Item>
-        <Section
-          title="Полноэкранный фон нутра"
-          buttons={
-            <NumberField
-              edit={edit}
-              value={alpha * 100}
-              min={0}
-              max={100}
-              step={5}
-              unit="%"
-              tooltip="Прозрачность оверлея"
-              onSave={(value) => act('set_field', { field: 'fullscreen_alpha', value: Math.round(value * 2.55) })}
-            />
-          }>
+        <Section title="Полноэкранный фон нутра">
           {active ? (
             <Stack align="center" spacing={1} wrap>
               <Stack.Item>
@@ -856,15 +832,39 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   width="200"
                   height="200"
                   alt={active.label}
-                  style={{ borderRadius: '4px', opacity: Math.max(alpha, 0.15) }}
+                  style={{ borderRadius: '4px', opacity: Math.max(alpha / 255, 0.15) }}
                 />
               </Stack.Item>
               <Stack.Item grow basis="0" minWidth={0}>
                 <Box bold>{active.label}</Box>
                 <Box color="label">
-                  Этот стиль увидит добыча внутри нутра. Прозрачность
-                  настраивается справа.
+                  Этот стиль увидит добыча внутри нутра.
                 </Box>
+              <Stack vertical spacing={1}></Stack>
+              <Stack.Item>
+                <LabeledList>
+                  <LabeledList.Item label={<TipLabel text="Цвет наложения" tip="Необязательный цвет поверх картинки, например #FF0000." />}>
+                    <ColorPicker
+                      value={belly.fullscreen_color}
+                      width="44px"
+                      height="22px"
+                      tooltip={"Цвет наложения"}
+                      onCommit={value => act('set_field', { field: 'fullscreen_color', value })}
+                    />
+                  </LabeledList.Item>
+                  <LabeledList.Item label={<TipLabel text="Прозрачность оверлея" tip="Значения меньше 40 визуально будут отличаться в превью и в игре" />}>
+                    <NumberField
+                      edit={edit}
+                      value={alpha}
+                      min={0}
+                      max={255}
+                      step={5}
+                      tooltip="Прозрачность оверлея"
+                      onSave={(value) => act('set_field', { field: 'fullscreen_alpha', value })}
+                    />
+                  </LabeledList.Item>
+                </LabeledList>
+              </Stack.Item>
               </Stack.Item>
             </Stack>
           ) : (
