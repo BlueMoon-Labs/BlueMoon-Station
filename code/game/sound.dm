@@ -554,10 +554,14 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	ambience_duck_token++
 	var/token = ambience_duck_token
 	ambience_duck_gain = clamp(factor, 0, 1)
-	var/ambience_volume = round(get_ambience_volume("ambience", 27) * ambience_duck_gain)
+	var/base_volume = get_ambience_volume("ambience", 27)
+	var/ambience_volume = round(base_volume * ambience_duck_gain)
+	var/fading_volume = round(base_volume * ambience_duck_gain * ambience_fade_factor)
 	var/ship_volume = round(get_ambience_volume("ship_ambience", 35) * ambience_duck_gain)
 	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, ambience_volume)
 	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, ambience_volume)
+	if(ambience_fading_sound?.channel)
+		mob.set_sound_channel_volume(ambience_fading_sound.channel, fading_volume)
 	mob.set_sound_channel_volume(CHANNEL_BUZZ, ship_volume)
 	addtimer(CALLBACK(src, PROC_REF(unduck_ambience), token), duration)
 
@@ -565,8 +569,11 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(QDELETED(src) || token != ambience_duck_token || !mob)
 		return
 	ambience_duck_gain = 1
-	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, round(get_ambience_volume("ambience", 27)))
-	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, round(get_ambience_volume("ambience", 27)))
+	var/base_volume = round(get_ambience_volume("ambience", 27))
+	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, base_volume)
+	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, base_volume)
+	if(ambience_fading_sound?.channel)
+		mob.set_sound_channel_volume(ambience_fading_sound.channel, round(base_volume * ambience_fade_factor))
 	mob.set_sound_channel_volume(CHANNEL_BUZZ, round(get_ambience_volume("ship_ambience", 35)))
 
 /client/proc/play_ambience_crossfade(mob/hearer, sound/track, volume, duration = 6 SECONDS)
@@ -598,9 +605,11 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(!old_channel)
 		ambience_current_sound = track
 		ambience_channel = new_channel
+		ambience_fade_factor = 1
 		return
 
 	ambience_fading_sound = ambience_current_sound
+	ambience_fade_factor = 1
 	ambience_current_sound = track
 	ambience_previous_channel = old_channel
 	ambience_channel = new_channel
@@ -614,6 +623,7 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(QDELETED(src) || token != ambience_fade_token || !mob || !ambience_fading_sound)
 		return
 	var/factor = 1 - (step / steps)
+	ambience_fade_factor = factor
 	var/base_volume = get_ambience_volume("ambience", 27)
 	ambience_fading_sound.volume = clamp(round(base_volume * factor * ambience_duck_gain), 0, 100)
 	ambience_fading_sound.status = SOUND_UPDATE
@@ -621,6 +631,7 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(step >= steps)
 		mob.stop_sound_channel(old_channel)
 		ambience_fading_sound = null
+		ambience_fade_factor = 1
 		ambience_previous_channel = 0
 
 /client/proc/stop_ambience_channels()
@@ -630,16 +641,23 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 		mob.stop_sound_channel(CHANNEL_AMBIENCE_ALT)
 	ambience_current_sound = null
 	ambience_fading_sound = null
+	ambience_fade_factor = 1
 	ambience_channel = 0
 	ambience_previous_channel = 0
 
 /client/proc/refresh_ambience_volume()
-	if(QDELETED(src) || !mob || !ambience_current_sound)
+	if(QDELETED(src) || !mob)
 		return
 	var/volume = get_ambience_volume("ambience", 27)
-	ambience_current_sound.volume = clamp(round(volume * ambience_duck_gain), 0, 100)
-	ambience_current_sound.status = SOUND_UPDATE
-	SEND_SOUND(mob, ambience_current_sound)
+	if(ambience_current_sound)
+		ambience_current_sound.volume = clamp(round(volume * ambience_duck_gain), 0, 100)
+		ambience_current_sound.status = SOUND_UPDATE
+		SEND_SOUND(mob, ambience_current_sound)
+	if(ambience_fading_sound)
+		ambience_fading_sound.volume = clamp(round(volume * ambience_fade_factor * ambience_duck_gain), 0, 100)
+		ambience_fading_sound.status = SOUND_UPDATE
+		SEND_SOUND(mob, ambience_fading_sound)
+	mob.set_sound_channel_volume(CHANNEL_BUZZ, round(get_ambience_volume("ship_ambience", 35) * ambience_duck_gain))
 
 /client/proc/playtitlemusic(vol = 85)
 	set waitfor = FALSE

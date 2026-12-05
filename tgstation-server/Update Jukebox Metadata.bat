@@ -18,15 +18,17 @@ echo.
 
 REM No args = incremental update. You can also pass --check, --force, --jobs N.
 if "%~1"=="" (
-	set "ANALYZER_ARGS=--update"
+	if exist "tools\bootstrap\python.bat" (
+		call "tools\bootstrap\python.bat" "tools\jukebox_metadata\analyzer.py" --update
+	) else (
+		python "tools\jukebox_metadata\analyzer.py" --update
+	)
 ) else (
-	set "ANALYZER_ARGS=%*"
-)
-
-if exist "tools\bootstrap\python.bat" (
-	call "tools\bootstrap\python.bat" "tools\jukebox_metadata\analyzer.py" %ANALYZER_ARGS%
-) else (
-	python "tools\jukebox_metadata\analyzer.py" %ANALYZER_ARGS%
+	if exist "tools\bootstrap\python.bat" (
+		call "tools\bootstrap\python.bat" "tools\jukebox_metadata\analyzer.py" %*
+	) else (
+		python "tools\jukebox_metadata\analyzer.py" %*
+	)
 )
 set "RESULT=%ERRORLEVEL%"
 popd

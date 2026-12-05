@@ -55,6 +55,15 @@ class MetadataAnalyzerTest(unittest.TestCase):
         self.assertEqual(removed, [])
         self.assertEqual(refreshed, 0)
 
+    def test_plan_ignores_non_dict_old_entry(self):
+        reused, to_analyze, removed, refreshed = analyzer.plan_update(
+            {"track+100+5.ogg": []}, self.current, force=False
+        )
+        self.assertEqual(reused, {})
+        self.assertEqual([name for name, _ in to_analyze], ["track+100+5.ogg"])
+        self.assertEqual(removed, [])
+        self.assertEqual(refreshed, 0)
+
     def test_plan_reuses_renamed_file_by_hash(self):
         old = {"old-name.ogg": dict(self.entry)}
         os.rename(self.path, os.path.join(self.sounds, "new-name.ogg"))
@@ -137,6 +146,14 @@ class MetadataAnalyzerTest(unittest.TestCase):
         with open(path, "r", encoding="utf-8") as handle:
             raw = json.load(handle)
         self.assertEqual(raw["schema"], analyzer.SCHEMA_VERSION)
+
+    def test_load_metadata_keeps_invalid_tracks_type(self):
+        path = os.path.join(self.tempdir.name, "invalid-tracks.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"schema": analyzer.SCHEMA_VERSION, "tracks": []}, handle)
+        loaded = analyzer.load_metadata(path)
+        self.assertEqual(loaded["tracks"], [])
+        self.assertTrue(analyzer.validate_metadata(loaded))
 
     def test_validation_rejects_bad_duration(self):
         data = {

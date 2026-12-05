@@ -354,7 +354,7 @@
 				vars[flag] = value
 				// Проверка выше гарантирует, что flag - переменная громкости; в savefile тот же ключ.
 				save_pref_var(flag)
-				if(flag == "sound_volume_master" || flag == "sound_volume_ambience")
+				if(flag in list("sound_volume_master", "sound_volume_ambience", "sound_volume_ship_ambience"))
 					user.client?.refresh_ambience_volume()
 			tgui_or_html_refresh(user)
 			return TRUE

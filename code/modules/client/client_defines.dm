@@ -80,6 +80,7 @@
 	/// Каналы для эмбиента
 	var/sound/ambience_current_sound = null
 	var/sound/ambience_fading_sound = null
+	var/ambience_fade_factor = 1
 	var/ambience_channel = 0
 	var/ambience_previous_channel = 0
 	/// Токен кроссфейда

@@ -62,9 +62,9 @@ def load_metadata(path: str) -> dict:
         data = json.load(handle)
     if not isinstance(data, dict):
         raise ValueError(f"{path}: metadata root must be an object")
-    tracks = data.get("tracks")
-    if not isinstance(tracks, dict):
-        tracks = {}
+    # Не подменяем неверный тип на пустой объект: validate_metadata() должен
+    # увидеть исходное значение и сообщить об ошибке.
+    tracks = data.get("tracks", {})
     return {"schema": int(data.get("schema", SCHEMA_VERSION)), "tracks": tracks}
 
 
@@ -346,14 +346,14 @@ def plan_update(old_tracks: dict, current: dict, force: bool):
             and old.get("size") == info["size"]
             and old.get("mtime_ns") == info["mtime_ns"]
         )
-        if old and same_stat and has_analysis(old) and not force:
+        if isinstance(old, dict) and same_stat and has_analysis(old) and not force:
             reused[name] = old
             continue
 
         digest = sha256_file(info["path"])
         info["sha256"] = digest
 
-        if old and old.get("sha256") == digest and has_analysis(old) and not force:
+        if isinstance(old, dict) and old.get("sha256") == digest and has_analysis(old) and not force:
             entry = dict(old)
             entry["size"] = info["size"]
             entry["mtime_ns"] = info["mtime_ns"]
@@ -477,7 +477,10 @@ def main(argv=None) -> int:
         return 0
 
     current = scan_tracks(args.sounds)
-    old_tracks = old["tracks"]
+    old_tracks = old.get("tracks")
+    if not isinstance(old_tracks, dict):
+        print("ERROR: tracks must be an object", file=sys.stderr)
+        return 1
 
     if args.check:
         errors = validate_metadata(old)
@@ -536,7 +539,11 @@ def main(argv=None) -> int:
         print("Removed from metadata: " + ", ".join(removed))
     errors = [name for name, entry in analyzed.items() if "error" in entry]
     if errors:
-        print(f"WARNING: {len(errors)} track(s) failed to analyse: {', '.join(errors)}")
+        print(
+            f"ERROR: {len(errors)} track(s) failed to analyse: {', '.join(errors)}",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
