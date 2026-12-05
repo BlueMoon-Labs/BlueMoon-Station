@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 import { useBackend, useSharedState } from '../backend';
-import { AnimatedNumber, Box, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Tabs } from '../components';
+import { AnimatedNumber, Box, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Stack, Tabs } from '../components';
 import { Window } from '../layouts';
 
 const damageTypes = [
@@ -31,7 +31,7 @@ export const OperatingComputer = (props) => {
   const [tab, setTab] = useSharedState('tab', 1);
   return (
     <Window
-      width={350}
+      width={420}
       height={470}
       resizable>
       <Window.Content overflow="auto">
@@ -64,32 +64,27 @@ const ToolList = (props) => {
     return null;
   }
   return (
-    <Box>
+    <Stack wrap>
       {tools.map((tool, i) => (
-        <Box
-          key={i}
-          inline
-          mr={1}
-          style={{ verticalAlign: 'middle' }}>
-          {tool.icon && (
-            <Box
-              as="img"
-              src={`data:image/png;base64,${tool.icon}`}
-              style={{
-                width: '24px',
-                height: '24px',
-                'vertical-align': 'middle',
-                'image-rendering': 'pixelated',
-              }}
-              mr={0.5}
-            />
-          )}
-          <Box inline style={{ 'vertical-align': 'middle' }}>
-            {tool.name}
-          </Box>
-        </Box>
+        <Stack.Item key={`${tool.name}-${i}`} mr={1.5} mb={0.5}>
+          <Stack align="center">
+            {tool.icon && (
+              <Stack.Item>
+                <Box
+                  as="img"
+                  src={`data:image/png;base64,${tool.icon}`}
+                  alt=""
+                  width="24px"
+                  height="24px"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </Stack.Item>
+            )}
+            <Stack.Item>{tool.name}</Stack.Item>
+          </Stack>
+        </Stack.Item>
       ))}
-    </Box>
+    </Stack>
   );
 };
 
