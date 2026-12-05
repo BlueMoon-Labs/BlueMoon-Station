@@ -10,6 +10,9 @@
 /// Максимум купленных аспектов за смену; случайные и админские аспекты не занимают места.
 #define METASHOP_ASPECT_ROUND_LIMIT 3
 
+/// Файл с последними раундами покупки аспектов с межраундовым кулдауном.
+#define METASHOP_ASPECT_COOLDOWNS_FILE "data/metashop_aspect_cooldowns.json"
+
 /// The data file that future station traits are stored in
 #define FUTURE_STATION_TRAITS_FILE "data/future_station_traits.json"
 

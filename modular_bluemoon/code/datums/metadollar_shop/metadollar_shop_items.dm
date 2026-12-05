@@ -107,9 +107,9 @@
 	if(!SSstation.can_purchase_trait(selected_trait))
 		to_chat(buyer, span_warning("Этот аспект недоступен для покупки."))
 		return FALSE
-	var/hazard_block = SSstation.metashop_aspect_hazard_block(selected_trait)
-	if(hazard_block)
-		to_chat(buyer, span_warning("[hazard_block]."))
+	var/trait_block = SSstation.metashop_aspect_trait_purchase_block(selected_trait)
+	if(trait_block)
+		to_chat(buyer, span_warning("[trait_block]."))
 		return FALSE
 	cost = initial(selected_trait.metashop_cost)
 	if(SSmetadollars.get_metadollars(C.ckey) < cost)
@@ -119,6 +119,7 @@
 		to_chat(buyer, span_warning("Не удалось сохранить оплату. Покупка аспекта отменена."))
 		return FALSE
 	SSstation.metashop_aspect_buyers += C.ckey
+	SSstation.record_metashop_aspect_purchase(selected_trait)
 	SSstation.setup_trait(selected_trait)
 	var/choice = initial(selected_trait.metashop_name) || initial(selected_trait.name)
 	to_chat(buyer, span_notice("Выбран аспект <b>[choice]</b> за [cost] М$."))
@@ -201,7 +202,7 @@
 /datum/metadollar_shop_item/item/heretic_token
 	parent_type = /datum/metadollar_shop_item/item/antag_token
 	name = "Жетон «Еретик»"
-	desc = "Монета с запретным знаком. Alt+ЛКМ — стать еретиком; Ctrl+ЛКМ — вернуть 250 М$ до активации. Недоступна в Extended и на защищённых должностях."
+	desc = "Монета с запретным знаком. Alt+ЛКМ — стать еретиком; Ctrl+ЛКМ — вернуть цену до активации, после активации М$ не возвращаются. Не срабатывает в Extended и Dynamic Light, на защищённых должностях, после вызова эвакуации и когда еретиков на станции уже хватает."
 	cost = METASHOP_TRAITOR_TOKEN_REFUND_COST
 	catalog = METADOLLAR_CATALOG_SMUGGLE
 	minimum_players = 50

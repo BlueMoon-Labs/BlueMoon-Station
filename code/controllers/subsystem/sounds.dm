@@ -137,6 +137,13 @@ SUBSYSTEM_DEF(sounds)
 	for(var/datum/sound_effect/sfx as anything in subtypesof(/datum/sound_effect))
 		// this is for the assoc subtype
 		if(!isnull(sfx.key))
-			GLOB.sfx_datum_by_key[sfx.key] = new sfx()
+			var/datum/sound_effect/initialized = new sfx()
+			var/list/jitter = GLOB.sound_effect_jitter[initialized.key]
+			if(jitter)
+				initialized.pitch_min = jitter[1]
+				initialized.pitch_max = jitter[2]
+				initialized.volume_min = jitter[3]
+				initialized.volume_max = jitter[4]
+			GLOB.sfx_datum_by_key[initialized.key] = initialized
 
 #undef DATUMLESS

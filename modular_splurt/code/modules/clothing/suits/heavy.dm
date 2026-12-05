@@ -81,14 +81,12 @@
 	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has cargo colors and slows the wearer less and defend a bit."
 	icon_state = "cbrnsuitcargo"
 	item_state = "cbrnsuitcargo"
-	armor_type = /datum/armor/cargo
 	slowdown = 0.3
 	hoodtype = /obj/item/clothing/head/helmet/cbrn/cargo
 
 /obj/item/clothing/suit/hooded/cbrn/science
 	name = "science CBRN suit"
 	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has science colors and has soft padding."
-	armor_type = /datum/armor/science
 	icon_state = "cbrnsuitsci"
 	item_state = "cbrnsuitsci"
 	slowdown = 0.4

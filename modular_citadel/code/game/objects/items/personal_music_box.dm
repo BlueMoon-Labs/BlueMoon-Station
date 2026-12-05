@@ -72,18 +72,20 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 		return
 	stop = 0
 
-/datum/component/jukebox/personal_music_box/activate_music()
+/datum/component/jukebox/personal_music_box/activate_music(crossfade = FALSE)
 	if(playing || !length(queuedplaylist))
 		return FALSE
 	if(!length(SSjukeboxes.freejukeboxchannels) || !check_area(TRUE))
 		return FALSE
 	playing = queuedplaylist[1]
-	if(!SSjukeboxes.addjukebox(parent, playing, volume / JUKEBOX_VOLUME_TO_FALLOFF, personal = TRUE))
+	var/slot = SSjukeboxes.addjukebox(parent, playing, volume / JUKEBOX_VOLUME_TO_FALLOFF, personal = TRUE)
+	if(!slot)
 		playing = null
 		return FALSE
+	current_jukeinfo = SSjukeboxes.activejukeboxes[slot]
 	active = TRUE
 	START_PROCESSING(SSobj, src)
-	stop = world.time + playing.song_length
+	stop = world.time + max(1, playing.play_end_ds - playing.play_start_ds)
 	if(repeat)
 		queuedplaylist += queuedplaylist[1]
 	queuedplaylist.Cut(1, 2)

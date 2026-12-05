@@ -231,14 +231,17 @@
 
 /turf/closed/mineral/asteroid
 	name = "iron rock"
-	icon_state = "redrock"
+	icon_state = "red_brick"
 	icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
+	smooth_icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
 	base_icon_state = "red_brick"
 	stops_meteors = TRUE
 
 /turf/closed/mineral/random/stationside/asteroid
 	name = "iron rock"
+	icon_state = "red_brick"
 	icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
+	smooth_icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
 	base_icon_state = "red_brick"
 
 /turf/closed/mineral/random/stationside/asteroid/porus

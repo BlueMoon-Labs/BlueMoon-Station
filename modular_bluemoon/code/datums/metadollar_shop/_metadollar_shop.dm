@@ -57,7 +57,7 @@
 			"desc" = initial(trait_path.metashop_description) || initial(trait_path.report_message) || "",
 			"cost" = initial(trait_path.metashop_cost),
 			"majorHazard" = initial(trait_path.metashop_major_hazard),
-			"purchaseBlock" = SSstation.metashop_aspect_hazard_block(trait_path),
+			"purchaseBlock" = SSstation.metashop_aspect_trait_purchase_block(trait_path),
 			"sprite" = sprites.icon_class_name(sprites.sprite_id(trait_path)),
 		))
 	return aspects

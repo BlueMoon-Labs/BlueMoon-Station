@@ -60,9 +60,12 @@
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
 	.["sound_mentorhelp"] = !!(mentor_toggles & SOUND_MENTORHELP)
 	.["sound_fax"] = !!(toggles & SOUND_FAX)
+	.["sound_reverb"] = !!sound_reverb
 	.["sound_actions_button"] = !!(sound_toggles & SOUND_BUTTONS)
 
 	// Sound volumes
+	.["sound_volume_master"] = sound_volume_master
+	.["sound_volume_buttons"] = sound_volume_buttons
 	.["sound_volume_midi"] = sound_volume_midi
 	.["sound_volume_ambience"] = sound_volume_ambience
 	.["sound_volume_ship_ambience"] = sound_volume_ship_ambience
@@ -315,7 +318,7 @@
 					toggles ^= SOUND_AMBIENCE
 					if(!(toggles & SOUND_AMBIENCE))
 						SSambience.remove_ambience_client(user.client)
-						user.stop_sound_channel(CHANNEL_AMBIENCE)
+						user.client?.stop_ambience_channels()
 				if("sound_ship_ambience")
 					toggles ^= SOUND_SHIP_AMBIENCE
 					if(!(toggles & SOUND_SHIP_AMBIENCE))
@@ -336,6 +339,9 @@
 					dirty_var = "mentor_toggles"
 				if("sound_fax")
 					toggles ^= SOUND_FAX
+				if("sound_reverb")
+					sound_reverb = !sound_reverb
+					dirty_var = "sound_reverb"
 			save_pref_var(dirty_var)
 			tgui_or_html_refresh(user)
 			return TRUE
@@ -348,6 +354,8 @@
 				vars[flag] = value
 				// Проверка выше гарантирует, что flag - переменная громкости; в savefile тот же ключ.
 				save_pref_var(flag)
+				if(flag in list("sound_volume_master", "sound_volume_ambience", "sound_volume_ship_ambience"))
+					user.client?.refresh_ambience_volume()
 			tgui_or_html_refresh(user)
 			return TRUE
 

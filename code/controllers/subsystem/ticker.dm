@@ -296,6 +296,7 @@ SUBSYSTEM_DEF(ticker)
 	var/init_start = world.timeofday
 	if(emergency_swap >= 10)
 		force_gamemode("Extended")	// If everything fails extended does not have hard requirements for starting, could be changed if needed.
+	sync_round_type_from_master_mode()
 	mode = config.pick_mode(GLOB.master_mode)
 	if(!mode.can_start())
 		to_chat(world, "<B>Unable to start [mode.name].</B> Not enough players, [mode.required_players] players and [mode.required_enemies] eligible antagonists needed. Reverting to pre-game lobby.")
@@ -408,6 +409,18 @@ SUBSYSTEM_DEF(ticker)
 	SSshuttle.realtimeofstart = world.realtime
 
 	return TRUE
+
+/// Синхронизирует GLOB.round_type с сохранённым/выставленным GLOB.master_mode.
+/// Нужно на старте сервера: load_mode() берёт master_mode с диска, а round_type
+/// остаётся инициализированным Medium или от прошлого раунда.
+/datum/controller/subsystem/ticker/proc/sync_round_type_from_master_mode()
+	switch(GLOB.master_mode)
+		if(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_LIGHT)
+			GLOB.round_type = GLOB.master_mode
+		if(ROUNDTYPE_DYNAMIC, ROUNDTYPE_DYNAMIC_MEDIUM)
+			GLOB.round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+		if(ROUNDTYPE_EXTENDED)
+			GLOB.round_type = ROUNDTYPE_EXTENDED
 
 /datum/controller/subsystem/ticker/proc/force_gamemode(gamemode)
 	if(gamemode)

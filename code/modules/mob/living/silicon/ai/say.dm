@@ -175,11 +175,12 @@
 
 		if(!only_listener)
 			for(var/mob/listener as anything in vox_listeners(z_level))
-				voice.volume = listener.client.prefs.get_sound_volume("announcements")
+				voice.volume = resolve_sound_volume(listener.client, "announcements", 100)
+				listener.client?.duck_ambience(2 SECONDS, 0.35)
 				SEND_SOUND(listener, voice)
 		else
-			var/pref_vol = only_listener.client?.prefs?.get_sound_volume("announcements")
-			voice.volume = pref_vol
+			voice.volume = resolve_sound_volume(only_listener.client, "announcements", 100)
+			only_listener.client?.duck_ambience(2 SECONDS, 0.35)
 			SEND_SOUND(only_listener, voice)
 		return TRUE
 	return FALSE

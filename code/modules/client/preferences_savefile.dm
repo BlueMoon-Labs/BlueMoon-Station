@@ -632,6 +632,8 @@
 
 	. = TRUE
 
+	READ_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+
 	//general preferences
 	READ_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	READ_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
@@ -717,6 +719,9 @@
 	READ_PLAYER_SAVE(S, document, "color_presets_hsv", color_presets_hsv) // BLUEMOON ADD
 	READ_PLAYER_SAVE(S, document, "color_presets_matrix", color_presets_matrix) // BLUEMOON ADD
 	READ_PLAYER_SAVE(S, document, "clientfps", clientfps)
+	READ_PLAYER_SAVE(S, document, "sound_reverb", sound_reverb)
+	READ_PLAYER_SAVE(S, document, "sound_volume_master", sound_volume_master)
+	READ_PLAYER_SAVE(S, document, "sound_volume_buttons", sound_volume_buttons)
 	READ_PLAYER_SAVE(S, document, "sound_volume_midi", sound_volume_midi)
 	READ_PLAYER_SAVE(S, document, "sound_volume_ambience", sound_volume_ambience)
 	READ_PLAYER_SAVE(S, document, "sound_volume_ship_ambience", sound_volume_ship_ambience)
@@ -899,6 +904,9 @@
 	custom_colors = sanitize_integer(custom_colors, 0, 16777215, initial(custom_colors))
 	deadmin = sanitize_integer(deadmin, 0, 16777215, initial(deadmin))
 	clientfps = sanitize_clientfps(clientfps)
+	sound_reverb = sanitize_integer(sound_reverb, 0, 1, initial(sound_reverb))
+	sound_volume_master = sanitize_integer(sound_volume_master, 0, 100, initial(sound_volume_master))
+	sound_volume_buttons = sanitize_integer(sound_volume_buttons, 0, 100, initial(sound_volume_buttons))
 	sound_volume_midi = sanitize_integer(sound_volume_midi, 0, 100, initial(sound_volume_midi))
 	sound_volume_ambience = sanitize_integer(sound_volume_ambience, 0, 100, initial(sound_volume_ambience))
 	sound_volume_ship_ambience = sanitize_integer(sound_volume_ship_ambience, 0, 100, initial(sound_volume_ship_ambience))
@@ -1363,6 +1371,10 @@ GLOBAL_VAR(player_save_migration_timer)
 
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
+	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
+	if(isnull(show_in_who))
+		show_in_who = TRUE
+
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	WRITE_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
@@ -1434,6 +1446,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "color_presets_hsv", color_presets_hsv) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "color_presets_matrix", color_presets_matrix) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "clientfps", clientfps)
+	WRITE_PLAYER_SAVE(S, document, "sound_reverb", sound_reverb)
+	WRITE_PLAYER_SAVE(S, document, "sound_volume_master", sound_volume_master)
+	WRITE_PLAYER_SAVE(S, document, "sound_volume_buttons", sound_volume_buttons)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_midi", sound_volume_midi)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_ambience", sound_volume_ambience)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_ship_ambience", sound_volume_ship_ambience)
