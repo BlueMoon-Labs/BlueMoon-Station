@@ -4,6 +4,7 @@
 	var/_has_printer = FALSE
 	var/_has_battery = FALSE
 	var/_has_ai = FALSE
+	var/_has_paper_scanner = FALSE // BLUEMOON ADD - сканер документов для кадровых консолей
 
 /obj/machinery/modular_computer/console/preset/Initialize(mapload)
 	. = ..()
@@ -16,6 +17,8 @@
 		cpu.install_component(new /obj/item/computer_hardware/card_slot/secondary)
 	if(_has_printer)
 		cpu.install_component(new /obj/item/computer_hardware/printer)
+	if(_has_paper_scanner)
+		cpu.install_component(new /obj/item/computer_hardware/paper_scanner)
 	if(_has_battery)
 		cpu.install_component(new /obj/item/computer_hardware/battery(cpu, /obj/item/stock_parts/cell/computer/super))
 	if(_has_ai)
@@ -62,12 +65,14 @@
 	desc = "A stationary computer. This one comes preloaded with command programs."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
+	_has_paper_scanner = TRUE
 
 /obj/machinery/modular_computer/console/preset/command/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]
 	hard_drive.store_file(new/datum/computer_file/program/chatclient())
 	hard_drive.store_file(new/datum/computer_file/program/card_mod())
 	hard_drive.store_file(new/datum/computer_file/program/crew_manifest())
+	hard_drive.store_file(new/datum/computer_file/program/crew_dismissal())
 
 
 // ===== IDENTIFICATION CONSOLE =====
@@ -77,6 +82,7 @@
 	desc = "A stationary computer. This one comes preloaded with identification modification programs."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
+	_has_paper_scanner = TRUE
 
 /obj/machinery/modular_computer/console/preset/id/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]
@@ -84,6 +90,7 @@
 	hard_drive.store_file(new/datum/computer_file/program/card_mod())
 	hard_drive.store_file(new/datum/computer_file/program/job_management())
 	hard_drive.store_file(new/datum/computer_file/program/crew_manifest())
+	hard_drive.store_file(new/datum/computer_file/program/crew_dismissal())
 
 /obj/machinery/modular_computer/console/preset/id/centcom
 	desc = "A stationary computer. This one comes preloaded with CentCom identification modification programs."
@@ -96,6 +103,7 @@
 	hard_drive.store_file(card_mod_centcom)
 	hard_drive.store_file(new /datum/computer_file/program/job_management())
 	hard_drive.store_file(new /datum/computer_file/program/crew_manifest())
+	hard_drive.store_file(new /datum/computer_file/program/crew_dismissal())
 
 // ===== CIVILIAN CONSOLE =====
 /obj/machinery/modular_computer/console/preset/civilian

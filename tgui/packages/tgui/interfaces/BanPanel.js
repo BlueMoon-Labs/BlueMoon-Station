@@ -875,6 +875,19 @@ const BanEntry = (props) => {
               </Box>
             </Flex.Item>
           )}
+          {!isUnbanned && ban.hours_left !== null && ban.hours_left !== undefined && (
+            <Flex.Item mr={1}>
+              <Box as="span" px={0.8} py={0.1} fontSize="11px"
+                style={{
+                  background: 'rgba(255,170,0,0.15)',
+                  border: '1px solid rgba(255,170,0,0.4)',
+                  borderRadius: '3px',
+                }}>
+                <Icon name="hourglass-half" mr={0.5} />
+                Осталось часов: {ban.hours_left}
+              </Box>
+            </Flex.Item>
+          )}
           {ban.duration > 0 && (
             <Flex.Item mr={1}>
               <Box as="span" color="gray" fontSize="11px">{ban.duration} min</Box>
