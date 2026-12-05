@@ -2746,7 +2746,7 @@
 	name = "Personal Ward Box"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/storage/box/donator/bm/personal_ward
-	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger")
+	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313")
 
 /datum/gear/donator/bm/kila_mask
 	name = "Mask-1Щ 'Killa edition'"
@@ -3167,7 +3167,7 @@
 	description = "Набор для переделки хардсьюта Службы безопасности или Синего Щита в Hardsuit B56-At."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/b56_at
-	ckeywhitelist = list("shizalrp", "breadman39", "ingvarr3313", "krasler101")
+	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313")
 
 /datum/gear/donator/bm/silver_cuffs
 	name = "Silver Cuffs"
