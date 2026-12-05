@@ -11,10 +11,11 @@ import { createLogger } from 'tgui/logging';
 
 import highlightSoundUrl from '../assets/chat_notify.ogg';
 import { MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLES } from '../settings/constants';
-import { COMBINE_MAX_MESSAGES, COMBINE_MAX_TIME_WINDOW, IMAGE_RETRY_DELAY, IMAGE_RETRY_LIMIT, IMAGE_RETRY_MAX_DELAY, IMAGE_RETRY_MESSAGE_AGE, MAX_PERSISTED_MESSAGES, MAX_VISIBLE_MESSAGES, MESSAGE_PRUNE_INTERVAL, MESSAGE_TYPE_INTERNAL, MESSAGE_TYPE_UNKNOWN, MESSAGE_TYPES } from './constants';
+import { COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW, COMBINE_SCOPES, IMAGE_RETRY_DELAY, IMAGE_RETRY_LIMIT, IMAGE_RETRY_MAX_DELAY, IMAGE_RETRY_MESSAGE_AGE, MAX_PERSISTED_MESSAGES, MAX_VISIBLE_MESSAGES, MESSAGE_PRUNE_INTERVAL, MESSAGE_TYPE_INTERNAL, MESSAGE_TYPE_UNKNOWN, MESSAGE_TYPES } from './constants';
+import { applyFilter, applyHighlights, compileHighlightSets, compileMessageFilter, getFilterReason, getMessageFacts, removeFilter, removeHighlights } from './messageFilters';
 import { getBlockFxClasses, settleOldMessages } from './messageFx';
 import { canPageAcceptType, createMessage, isSameMessage } from './model';
-import { highlightNode, linkifyNode } from './replaceInTextNode';
+import { linkifyNode } from './replaceInTextNode';
 import { getChatColorProps, getGameFxRootClasses, getRadioJobRoot, getSettleRootClasses, getStyleOverrideRoot, isGameFxRootClass, isRadioJobRootClass, isStyleOverrideClass, SETTLE_OFF_CLASS } from './rootAppearance';
 import { buildTypeOverrideCss } from './typeOverrides';
 
@@ -154,14 +155,6 @@ const setRootProps = (root, props) => {
   }
 };
 
-const createHighlightNode = (text, color) => {
-  const node = document.createElement('span');
-  node.className = 'Chat__highlight';
-  node.setAttribute('style', 'background-color:' + color);
-  node.textContent = text;
-  return node;
-};
-
 const createHighlightProbeNode = (message) => {
   const node = document.createElement('span');
   if (message.text) {
@@ -185,6 +178,10 @@ const formatTimestamp = (createdAt, format) => {
   }
   return hh + ':' + mm;
 };
+
+const findMessageType = node => MESSAGE_TYPES
+  .find(typeDef => typeDef.selector && node.querySelector(typeDef.selector))
+  ?.type || MESSAGE_TYPE_UNKNOWN;
 
 const createMessageNode = (animation, timestamp) => {
   const node = document.createElement('div');
@@ -393,11 +390,13 @@ export class ChatRenderer {
     this._currentBgAnim = null;
     this.bgNode = null;
     this._bgResizeObserver = null;
-    // Highlight state
-    this.highlightRegex = null;
-    this.highlightColor = null;
+    // Наборы подсветки и скрытие сообщений
+    this.highlightSets = [];
+    this.highlightSignature = '';
     this.highlightSoundEnabled = false;
     this.highlightSoundNode = null;
+    this.messageFilter = null;
+    this.filterSignature = '';
     // Timestamps & time dividers
     this.enableTimestamps = false;
     this.timestampFormat = 'hm';
@@ -409,6 +408,7 @@ export class ChatRenderer {
     this._newMarkerNode = null;
     this._newMarkerMessage = null;
     this._newMarkerArmed = true;
+    this.setCombine(true, COMBINE_DEFAULT_SCOPE, COMBINE_MAX_TIME_WINDOW);
     // Search state
     this._searchMatches = [];
     this._searchCurrentIndex = -1;
@@ -475,49 +475,108 @@ export class ChatRenderer {
     }
   }
 
-  setHighlight(text, color, matchWord, matchCase) {
-    if (!text || !color) {
-      this.highlightRegex = null;
-      this.highlightColor = null;
-      return;
+  /**
+   * Наборы подсветки по порядку приоритета. История перекрашивается,
+   * только если поменялось то, что влияет на совпадения и цвет.
+   */
+  setHighlightSets(sets) {
+    const compiled = compileHighlightSets(sets);
+    this.highlightSoundEnabled = compiled.some(set => set.sound);
+    const signature = compiled
+      .map(set => set.regex.source + '/' + set.regex.flags + '/' + set.color)
+      .join('\n');
+    this.highlightSets = compiled;
+    if (signature !== this.highlightSignature) {
+      this.highlightSignature = signature;
+      this.forEachLiveMessage((message, node) => {
+        if (message.filterReason) {
+          return;
+        }
+        removeHighlights(node);
+        this.highlightMessage(message, node);
+      });
     }
-    const lines = String(text)
-      .split(',')
-      // eslint-disable-next-line no-useless-escape
-      .map(str => str.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'))
-      .filter(str => (
-        // Must be longer than one character
-        str && str.length > 1
-      ));
-    // Nothing to match, reset highlighting
-    if (lines.length === 0) {
-      this.highlightRegex = null;
-      this.highlightColor = null;
-      return;
-    }
-    const pattern = `${(matchWord ? '\\b' : '')}(${lines.join('|')})${(matchWord ? '\\b' : '')}`;
-    const flags = 'g' + (matchCase ? '' : 'i');
-    this.highlightRegex = new RegExp(pattern, flags);
-    this.highlightColor = color;
   }
 
-  setHighlightSound(enabled) {
-    this.highlightSoundEnabled = !!enabled;
+  setMessageFilter(settings) {
+    const filter = compileMessageFilter(settings);
+    const signature = filter
+      ? [filter.hide, filter.wordRegex?.source, filter.nameRegex?.source]
+        .join('\n')
+      : '';
+    this.messageFilter = filter;
+    if (signature !== this.filterSignature) {
+      this.filterSignature = signature;
+      // Трогаем только сообщения, у которых сменилась причина или режим.
+      const hide = !!filter?.hide;
+      this.forEachLiveMessage((message, node) => {
+        const reason = getFilterReason(filter, message, node);
+        if (reason === (message.filterReason || null)
+          && (!reason || hide === message.filterHide)) {
+          return;
+        }
+        if (message.filterReason) {
+          removeFilter(node);
+        }
+        else {
+          removeHighlights(node);
+        }
+        this.decorateMessage(message, node);
+      });
+    }
   }
 
+  forEachLiveMessage(callback) {
+    for (const message of this.messages) {
+      const { node } = message;
+      if (node && typeof node === 'object'
+        && message.type !== 'internal/reconnected') {
+        callback(message, node);
+      }
+    }
+  }
+
+  highlightMessage(message, node) {
+    if (message.avoidHighlighting) {
+      return false;
+    }
+    const { matched, sound } = applyHighlights(node, this.highlightSets,
+      getMessageFacts(message, node).text);
+    if (matched) {
+      node.classList.add('ChatMessage--highlighted');
+    }
+    return sound;
+  }
+
+  /**
+   * Подсветка и скрытие нового узла сообщения; тип уже известен.
+   * @returns {boolean} нужен ли звук подсветки
+   */
+  decorateMessage(message, node) {
+    const reason = getFilterReason(this.messageFilter, message, node);
+    message.filterReason = reason;
+    message.filterHide = !!this.messageFilter?.hide;
+    if (reason) {
+      applyFilter(node, reason, message.filterHide);
+      return false;
+    }
+    return this.highlightMessage(message, node);
+  }
+
+  /** Совпал бы набор со звуком; для склейки, где узел не строится. */
   messageWouldHighlight(message) {
-    if (!this.highlightRegex || message.avoidHighlighting) {
+    if (message.avoidHighlighting) {
+      return false;
+    }
+    const soundSets = this.highlightSets.filter(set => set.sound);
+    if (!soundSets.length) {
       return false;
     }
     const node = createHighlightProbeNode(message);
     if (!node) {
       return false;
     }
-    return highlightNode(
-      node,
-      this.highlightRegex,
-      text => document.createTextNode(text),
-    ) > 0;
+    return applyHighlights(node, soundSets).matched;
   }
 
   playHighlightSound() {
@@ -546,6 +605,15 @@ export class ChatRenderer {
   setTimeDividers(enable, interval) {
     this.enableTimeDividers = enable;
     this.timeDividerInterval = interval || 300000;
+  }
+
+  setCombine(enabled, scope, timeWindow) {
+    const found = COMBINE_SCOPES.find(item => item.id === scope)
+      || COMBINE_SCOPES.find(item => item.id === COMBINE_DEFAULT_SCOPE);
+    this.combineEnabled = enabled !== false;
+    this.combineDepth = found.depth;
+    this.combineWindow = Number.isFinite(timeWindow) && timeWindow >= 0
+      ? timeWindow : COMBINE_MAX_TIME_WINDOW;
   }
 
   setNewMessagesMarker(enabled) {
@@ -699,10 +767,13 @@ export class ChatRenderer {
   }
 
   getCombinableMessage(predicate) {
+    if (!this.combineEnabled) {
+      return null;
+    }
     const now = Date.now();
     const len = this.visibleMessages.length;
     const from = len - 1;
-    const to = Math.max(0, len - COMBINE_MAX_MESSAGES);
+    const to = Math.max(0, len - this.combineDepth);
     for (let i = from; i >= to; i--) {
       const message = this.visibleMessages[i];
       const matches = (
@@ -711,7 +782,8 @@ export class ChatRenderer {
         // Text payload must fully match
         && isSameMessage(message, predicate)
         // Must land within the specified time window
-        && now < message.createdAt + COMBINE_MAX_TIME_WINDOW
+        && (!this.combineWindow
+          || now < message.createdAt + this.combineWindow)
       );
       if (matches) {
         return message;
@@ -815,7 +887,8 @@ export class ChatRenderer {
       // Combine messages
       const combinable = !prepend && this.getCombinableMessage(message);
       if (combinable) {
-        if (canPlayHighlightSound && this.messageWouldHighlight(message)) {
+        if (canPlayHighlightSound && !combinable.filterReason
+          && this.messageWouldHighlight(message)) {
           shouldPlayBatchHighlightSound = true;
         }
         combinable.times = (combinable.times || 1) + 1;
@@ -851,19 +924,11 @@ export class ChatRenderer {
         else {
           logger.error('Error: message is missing text payload', message);
         }
-        // Highlight text
-        if (!message.avoidHighlighting && this.highlightRegex) {
-          const highlighted = highlightNode(node,
-            this.highlightRegex,
-            text => (
-              createHighlightNode(text, this.highlightColor)
-            ));
-          if (highlighted) {
-            node.className += ' ChatMessage--highlighted';
-            if (canPlayHighlightSound) {
-              shouldPlayBatchHighlightSound = true;
-            }
-          }
+        if (!message.type) {
+          message.type = findMessageType(node);
+        }
+        if (this.decorateMessage(message, node) && canPlayHighlightSound) {
+          shouldPlayBatchHighlightSound = true;
         }
         this.linkifyAndWatchImages(node, message, now);
       }
@@ -871,11 +936,7 @@ export class ChatRenderer {
       message.node = node;
       // Query all possible selectors to find out the message type
       if (!message.type) {
-        const typeDef = MESSAGE_TYPES
-          .find(typeDef => (
-            typeDef.selector && node.querySelector(typeDef.selector)
-          ));
-        message.type = typeDef?.type || MESSAGE_TYPE_UNKNOWN;
+        message.type = findMessageType(node);
       }
       if (!node.dataset.fxTagged) {
         node.dataset.fxTagged = '1';
@@ -884,15 +945,15 @@ export class ChatRenderer {
         }
         node.classList.add('ChatMessage--type-'
           + String(message.type).replace(/[^a-z0-9_-]/gi, '-'));
-        for (const cls of getBlockFxClasses(node)) {
+        for (const cls of getBlockFxClasses(node, this.rootNode)) {
           node.classList.add(cls);
         }
       }
       updateMessageBadge(message);
-      if (!countByType[message.type]) {
-        countByType[message.type] = 0;
+      // Скрытое не считается непрочитанным.
+      if (!message.filterReason) {
+        countByType[message.type] = (countByType[message.type] || 0) + 1;
       }
-      countByType[message.type] += 1;
       // TODO: Detect duplicates
       (prepended || this.messages).push(message);
       if (canPageAcceptType(this.page, message.type)) {
@@ -1246,7 +1307,7 @@ export class ChatRenderer {
 
     for (let i = 0; i < this.visibleMessages.length; i++) {
       const msg = this.visibleMessages[i];
-      if (!msg.node || msg.node === 'pruned') {
+      if (!msg.node || msg.node === 'pruned' || msg.filterReason) {
         continue;
       }
       this._highlightSearchInNode(msg.node, i);

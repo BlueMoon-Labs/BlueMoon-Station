@@ -387,4 +387,25 @@
 			TEST_ASSERT_NOTNULL(group.plane_masters["[preview.plane]"], "Контур шаттла на плоскости [preview.plane] без мастера: его закрывает экранная плита")
 			TEST_ASSERT_EQUAL(PLANE_TO_OFFSET(preview.plane), expected_offset, "Контур шаттла остался на чужом этаже после переезда глаза на z=[destination.z]")
 
+/// Рунчат ложится на мировую плиту этажа после освещения: в тёмной комнате реплика читается как на свету.
+/datum/unit_test/runechat_relay_above_lighting
+
+/datum/unit_test/runechat_relay_above_lighting/Run()
+	var/datum/plane_master_group/group = new /datum/plane_master_group/main(RENDER_GRAPH_TEST_KEY)
+	group.ensure_depth(SSmapping.max_plane_offset)
+	for(var/offset in 0 to SSmapping.max_plane_offset)
+		var/world_plate = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, offset)
+		var/chat_layer = runechat_relay_layer(group, CHAT_PLANE, offset, world_plate)
+		TEST_ASSERT_NOTNULL(chat_layer, "Рунчат этажа [offset] не сдаётся на мировую плиту")
+		TEST_ASSERT(chat_layer > runechat_relay_layer(group, LIGHTING_PLANE, offset, world_plate), "Освещение этажа [offset] ложится поверх рунчата и гасит его в темноте")
+		TEST_ASSERT(chat_layer > runechat_relay_layer(group, ABOVE_LIGHTING_PLANE, offset, world_plate), "Надсветовое этажа [offset] закрывает рунчат")
+		TEST_ASSERT(chat_layer > runechat_relay_layer(group, LIGHTING_LAMPS_GLARE, offset, world_plate), "Блики ламп этажа [offset] засвечивают рунчат")
+		TEST_ASSERT(chat_layer < runechat_relay_layer(group, CAMERA_STATIC_PLANE, offset, world_plate), "Рунчат этажа [offset] пробивает статику камер")
+	qdel(group)
+
+/datum/unit_test/runechat_relay_above_lighting/proc/runechat_relay_layer(datum/plane_master_group/group, base_plane, offset, world_plate)
+	var/atom/movable/screen/plane_master/master = group.plane_masters["[GET_NEW_PLANE(base_plane, offset)]"]
+	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
+	return relay?.layer
+
 #undef RENDER_GRAPH_TEST_KEY

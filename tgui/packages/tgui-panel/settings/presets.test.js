@@ -130,7 +130,7 @@ describe('chat presets', () => {
       // Концы расходятся, но скачок не виден: оба конца прозрачны, поворот
       // на целые обороты или полоса за краем окна.
       const hidden = ['bgRadFlashA', 'bgRadFlashB', 'bgMeteor', 'bgCrtRoll',
-        'bgBeaconSpin'];
+        'bgBeaconSpin', 'bgHoloScan', 'bgBluespaceSpin', 'bgBluespaceSpinBack'];
       for (const name of keyframeNames(bg, 'bg[A-Za-z]+')) {
         if (alternate.has(name) || hidden.includes(name)) {
           continue;
@@ -188,8 +188,8 @@ describe('chat presets', () => {
     const names = [...Object.values(TYPE_ANIM_KEYFRAMES), 'chatScannerBar'];
     for (const name of names) {
       const allowed = ['opacity', 'transform', 'filter'];
-      // Печать и створки шлюза режут блок, это движение по краю.
-      if (name === 'chatTeletype' || name === 'chatAirlock') {
+      // Печать, створки шлюза и гермозатвор режут блок, это движение по краю.
+      if (['chatTeletype', 'chatAirlock', 'chatShutter'].includes(name)) {
         allowed.push('clip-path');
       }
       expect([name, frames[name].filter(p => !allowed.includes(p))])
@@ -270,7 +270,8 @@ describe('chat presets', () => {
     expect(offenders).toEqual([]);
   });
   test.each(['seccon', 'syndicate', 'bridge', 'medbay', 'engineering',
-    'cargo', 'centcom', 'blackbox'])('highlighted line keeps text in place in %s', id => {
+    'cargo', 'centcom', 'blackbox', 'holo', 'emergency', 'nightshift',
+    'chapel', 'bar'])('highlighted line keeps text in place in %s', id => {
     const presets = fs.readFileSync(
       path.join(stylesDir, 'ChatPresets.scss'), 'utf8');
     const rule = presets.match(new RegExp('\\.Chat--style-' + id
@@ -322,7 +323,8 @@ describe('game effects', () => {
   test('motion is smooth, not stepped', () => {
     const fx = read();
     const moving = ['fx-tremble', 'fx-shiver', 'fx-drunk', 'fx-static',
-      'fx-hallucination', 'fx-shake', 'fx-sway'];
+      'fx-hallucination', 'fx-shake', 'fx-sway', 'fx-sleepy', 'fx-eerie',
+      'fx-hop'];
     for (const name of moving) {
       // Блочные эффекты идут после анимации появления (--enter-anim).
       expect(fx).toMatch(new RegExp('animation: (var\\(--enter-anim, none\\), )?'
@@ -334,15 +336,88 @@ describe('game effects', () => {
       expect(moving.some(name => line.includes(name + ' '))).toBe(false);
     }
   });
+  // Кадры @keyframes по возрастанию: { at: 0..100, decls }.
+  const framesOf = (fx, name) => [...keyframes(fx, name)
+    .matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .flatMap(([, sel, body]) => {
+      const decls = Object.fromEntries([...body.matchAll(
+        /(-?-?[a-z-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+      return sel.split(',').map(s => s.trim()).map(s => ({
+        at: s === 'from' ? 0 : s === 'to' ? 100 : parseFloat(s), decls }));
+    })
+    .sort((a, b) => a.at - b.at);
+  const spanAnimations = fx => [...fx.matchAll(
+    /([^{};]+)\{([^{}]*?)animation: (fx-[a-z]+) (\d+)ms ([^;]+);/g)]
+    .map(m => ({ body: m[2], name: m[3], ms: +m[4], rest: m[5] }));
+  const changes = (a, b) => Object.keys({ ...a.decls, ...b.decls })
+    .some(prop => prop !== 'animation-timing-function'
+      && a.decls[prop] !== b.decls[prop]);
+  // steps() действует на каждый отрезок между кадрами, а не на весь цикл.
+  test('stepped span effects redraw 15-30 times a second', () => {
+    const fx = read();
+    const uses = spanAnimations(fx);
+    expect(uses.map(use => use.name)).toEqual(expect.arrayContaining(
+      ['fx-sultry', 'fx-pained', 'fx-druggy', 'fx-gasp']));
+    for (const { name, ms, rest } of uses) {
+      const frames = framesOf(fx, name);
+      for (let i = 0; i + 1 < frames.length; i++) {
+        if (!changes(frames[i], frames[i + 1])) {
+          continue;
+        }
+        const timing = frames[i].decls['animation-timing-function'] || rest;
+        const steps = timing.match(/steps\((\d+)\)/);
+        if (['fx-sultry', 'fx-pained', 'fx-druggy'].includes(name)) {
+          expect([name, frames[i].at, !!steps]).toEqual([name, frames[i].at, true]);
+        }
+        if (steps) {
+          const span = ms * (frames[i + 1].at - frames[i].at) / 100;
+          const perSecond = steps[1] * 1000 / span;
+          expect([name, frames[i].at, perSecond >= 15 && perSecond <= 30])
+            .toEqual([name, frames[i].at, true]);
+        }
+      }
+    }
+  });
+  // Конечная анимация кончается на базовых значениях: без скачка в конце.
+  test('finite span effects end where they rest', () => {
+    const fx = read();
+    const initial = Object.fromEntries([...fx.matchAll(
+      /@property (--[a-z-]+) \{[^}]*initial-value: ([^;]+);/g)]
+      .map(m => [m[1], m[2].trim()]));
+    let checked = 0;
+    for (const { body, name, rest } of spanAnimations(fx)) {
+      const count = rest.replace(/\([^)]*\)/g, '').match(/\b(\d+)\b/);
+      if (!count) {
+        continue;
+      }
+      const alternate = rest.includes('alternate');
+      const frames = framesOf(fx, name);
+      const start = frames[0];
+      const end = alternate && count[1] % 2 === 0 ? start : frames.at(-1);
+      for (const frame of [start, end]) {
+        for (const [prop, value] of Object.entries(frame.decls)) {
+          if (prop !== 'opacity' && !prop.startsWith('--fx-')) {
+            continue;
+          }
+          const own = body.match(new RegExp('(?:^|[;\\s])' + prop + ': ([^;]+);'));
+          const base = prop.startsWith('--') ? initial[prop]
+            : own ? own[1].trim() : '1';
+          expect([name, frame.at, prop, value]).toEqual([name, frame.at, prop, base]);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(6);
+  });
   test('only block effects move with transform', () => {
     const fx = read();
     const names = keyframeNames(fx, '[a-z_-]+');
     const moving = names.filter(name => keyframes(fx, name).includes('transform'));
-    expect(moving.sort()).toEqual(['fx-shake', 'fx-sway']);
+    expect(moving.sort()).toEqual(['fx-hop', 'fx-shake', 'fx-sway']);
   });
   test('block effects do not loop forever', () => {
     const fx = read();
-    for (const name of ['fx-shake', 'fx-sway']) {
+    for (const name of ['fx-hop', 'fx-shake', 'fx-sway']) {
       const uses = fx.split('\n').filter(line =>
         line.includes('animation:') && line.includes(name));
       expect(uses.length).toBeGreaterThan(0);
@@ -410,6 +485,39 @@ describe('game effects', () => {
       for (const cls of colored) {
         expect(excluded).toContain('.' + cls);
       }
+    }
+  });
+  const NEW_SPANS = ['pant_speech', 'pained_speech', 'sleepy_speech',
+    'sultry_speech', 'angry_speech', 'sad_speech', 'cold_speech',
+    'cheerful_speech', 'eerie_speech', 'hoarse_speech', 'monotone_speech'];
+  const animationsOf = (fx, cls) => [...fx.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(m => m[1].trim().endsWith('.' + cls))
+    .flatMap(m => [...m[2].matchAll(/animation: ([^;]+);/g)].map(a => a[1]));
+  test.each(NEW_SPANS)('%s has a sample and does not animate forever', cls => {
+    expect(GAME_EFFECTS.some(effect => effect.sample.includes(
+      'class="' + cls + '"'))).toBe(true);
+    for (const value of animationsOf(read(), cls)) {
+      expect([cls, value]).toEqual([cls, expect.not.stringContaining('infinite')]);
+    }
+  });
+  test.each(['sad_speech', 'cold_speech', 'hoarse_speech', 'monotone_speech'])(
+    '%s stays still', cls => {
+      expect(animationsOf(read(), cls)).toEqual([]);
+    });
+  // Самый тусклый кадр всё ещё читается.
+  test.each(['fx-pant', 'fx-sleepy'])('%s keeps text visible', name => {
+    const frames = keyframes(read(), name);
+    const lowest = Math.min(...[...frames.matchAll(/opacity: ([\d.]+)/g)]
+      .map(m => parseFloat(m[1])));
+    expect(lowest).toBeGreaterThanOrEqual(0.55);
+  });
+  test('manners say they are chosen by the player', () => {
+    const manners = GAME_EFFECTS.filter(effect => effect.manner)
+      .map(effect => effect.id).sort();
+    expect(manners).toEqual(['angry', 'cheerful', 'cold', 'eerie', 'hoarse',
+      'monotone', 'sad', 'sultry']);
+    for (const effect of GAME_EFFECTS.filter(e => e.manner)) {
+      expect(effect.tooltip).toContain('выбрал сам');
     }
   });
   test('gasp end stays visible at the lowest point', () => {
