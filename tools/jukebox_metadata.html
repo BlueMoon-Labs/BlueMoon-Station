@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>tools/jukebox_metadata/README.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Jukebox metadata <aside>tools/jukebox_metadata/README.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/75c8f0c12ebe2ca77fbacb750153412ddb0f2d0b/tools/jukebox_metadata/README.md"><img src="git.png" width="16" height="16" title="tools/jukebox_metadata/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p><code>analyzer.py</code> builds <code>config/jukebox_music/metadata.json</code> for the jukebox.
+The server can have hundreds of tracks, so the whole library is never analysed
+twice.</p>
+<h2 id="incremental-cache">Incremental cache</h2>
+<p>For every <code>.ogg</code> file the manifest stores <code>size</code>, <code>mtime_ns</code>, <code>sha256</code> and the
+analysis: integer BPM, BPM confidence, beat offset, lead/tail silence,
+intro/outro points, RMS.</p>
+<p>On the next run:</p>
+<ul>
+<li>same size + mtime -&gt; entry is reused without hashing or decoding;</li>
+<li>same sha256 after a rename/re-upload -&gt; analysis is reused;</li>
+<li>new or changed content -&gt; decoded and analysed once;</li>
+<li>missing file -&gt; entry is dropped and reported.</li>
+</ul>
+<p>So adding one track to a 1000-track library costs one track of analysis.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-bash">python tools/jukebox_metadata/analyzer.py --update
+python tools/jukebox_metadata/analyzer.py --update --jobs 8
+python tools/jukebox_metadata/analyzer.py --update --force
+python tools/jukebox_metadata/analyzer.py --check
+</code></pre>
+<p><code>--check</code> never decodes audio. It fails when a track on disk has no metadata,
+when a track changed, or when metadata still lists a removed file. With no
+sounds directory it validates the committed JSON schema only.</p>
+<p>Dependencies: <code>numpy</code> and <code>soundfile</code> (<code>requirements.txt</code>). <code>ffmpeg</code> is used
+when available for fast decoding; <code>soundfile</code> is the fallback.</p>
+<h2 id="automation">Automation</h2>
+<p><code>tgstation-server/Start Server.bat</code> and <code>Update Server.bat</code> run the analyser
+automatically through <code>tools/bootstrap/python.bat</code>, so Python and
+<code>tools/requirements.txt</code> are installed on the first run. New tracks are
+analysed once; unchanged files are only stat/sha256 checked. If Python or its
+deps cannot be installed the script prints a warning and the server still starts
+with the existing metadata.</p>
+<p>For a manual run use <code>tgstation-server/Update Jukebox Metadata.bat</code>; it detects
+the live <code>gamefolder</code> and falls back to the repo root.</p>
+<p>The GitHub workflow <code>Jukebox metadata</code> validates the committed manifest. On a
+runner that has the music library it can also analyse new tracks and commit
+<code>metadata.json</code> with <code>Automatic jukebox metadata [ci skip]</code>.</p>
+<h2 id="how-the-game-uses-it">How the game uses it</h2>
+<p><code>SSjukeboxes.load_track_metadata()</code> reads the manifest at startup and fills
+<code>/datum/track</code>. Each track gets a playable window:</p>
+<ul>
+<li>playback starts at the first beat after lead silence;</li>
+<li>playback ends at <code>outro_start_ds</code>, so trailing silence is not played;</li>
+<li>the crossfade starts on the outgoing track's beat grid and takes whole beats
+near 6 seconds (1-12 seconds), equal-power volume only;</li>
+<li>no metadata or low BPM confidence -&gt; full file and the 6-second fallback;</li>
+<li>crossfade can be disabled per jukebox in its UI.</li>
+</ul>
+<p><code>metadata.json</code> is read once in <code>SSjukeboxes.Initialize</code>, so restart the game
+server after updating it. Deploy it together with <code>config/jukebox_music/sounds</code>
+(the audio is gitignored, the manifest is not).</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/75c8f0c12ebe2ca77fbacb750153412ddb0f2d0b">75c8f0c</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

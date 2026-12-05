@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../../"><link rel="stylesheet" href="dmdoc.css"><title>code/datums/ai/aim_prediction.dm - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>code/datums/ai/aim_prediction.dm <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/75c8f0c12ebe2ca77fbacb750153412ddb0f2d0b/code/datums/ai/aim_prediction.dm"><img src="git.png" width="16" height="16" title="code/datums/ai/aim_prediction.dm"></a></h1><table class="summary" cellspacing="0"><tr><th><a href="datum/ai_controller/hostile_adapter/boss.html">/datum/ai_controller/hostile_adapter/boss</a></th><td>Боссовый профиль: мегафауна и элитки. Без таблицы способностей дальний
+OpenFire сохраняется отдельным legacy-сабтри; снос окружения -
+каденсом destroy_surroundings; peaceful/enemies-механика через
+megafauna-стратегию; лава не преграда. Босс с легаси retreat_distance
+(легион) держит полосу дистанции и вплотную не лезет.</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_controller.html">ai_controller</a>/<a href="datum/ai_controller/hostile_adapter.html">hostile_adapter</a>/curseblob</th><td>Curseblob: снаряд проклятия с закреплённой жертвой. Целей не ищет (жертва
+задаётся спавном через set_target/GiveTarget и незаменима), не спит (жертва
+может убежать за окно интересности, а живёт блоб всё равно 60 секунд),
+движется собственным телепорт-циклом через сабтри-делегат.</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_controller.html">ai_controller</a>/<a href="datum/ai_controller/hostile_adapter.html">hostile_adapter</a>/floor_cluwne</th><td>AI-сварнеры лавалендского маяка. Боевой контур штатной машиной (диззаблер
+базы через делегацию OpenFire); лавовые катвоки и бросок из пропасти живут
+в легаси-Move override пауна, поэтому опасные турфы обязаны быть
+проходимыми - легаси walk_to свободно шёл в лаву, а Move сам стелил катвок.
+Ресурсник: фуражирский цикл (починка/репликация/постройки/поедание
+объектов) при отсутствии живой угрозы; стрельба только по живым -
+его OpenFire гейтит неживое.</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_controller.html">ai_controller</a>/<a href="datum/ai_controller/hostile_adapter.html">hostile_adapter</a>/decoy_escape</th><td>Escape-иллюзия: приманка, уводящая погоню от кастера. Спавнится с
+GiveTarget(владелец) - закрепление зеркалируется в блэкборд, дальше
+штатный finder может перехватить на видимого преследователя. Не дерётся
+вовсе (её AttackingTarget = FALSE), поэтому профиль без милишки и FSM:
+только удержание цели и бегство до легаси-кольца retreat_distance = 10;
+дальше кольца приманка стоит и дразнит погоню.</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_controller.html">ai_controller</a>/<a href="datum/ai_controller/hostile_adapter.html">hostile_adapter</a>/mecha_pilot</th><td>Пилот меха: FSM пилотирования сабтри-делегатом (curseblob-паттерн).
+Вне меха - обычный мили-пехотинец штатной машины (угон свободного меха
+через CanAttack/AttackingTarget-делегацию плюс легаси-скан
+ai_seek_stolen_mecha). В мехе паун живёт внутри объекта: штатный мувер
+шаги запрещает (loc - не турф), а его собственный Moved не стреляет, и
+окно интересности не переезжает за мехом - поэтому can_idle = FALSE
+(будить уснувшего было бы некому). Движение в мехе - мув-лупы самого
+меха, фазы (дым/щит/отступление/эвакуация) - легаси-прок
+ai_operate_mecha_phase, атаки - делегация MeleeAction/OpenFire.</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_controller.html">ai_controller</a>/<a href="datum/ai_controller/hostile_adapter.html">hostile_adapter</a>/bee</th><td>Профиль пчелы: цикл улья -&gt; поиск целей -&gt; бой</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_temperament.html">ai_temperament</a>/skittish</th><td>Робкий: отступает рано, присматривается долго, гонится недалеко</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_temperament.html">ai_temperament</a>/bold</th><td>Дерзкий: бросается почти без паузы и дерётся до последнего</td></tr><tr><th>/<a href="datum.html">datum</a>/<a href="datum/ai_temperament.html">ai_temperament</a>/cautious</th><td>Осторожный: рано отходит и активно виляет</td></tr><tr><th><a href="datum/ai_aim_tracker.html">/datum/ai_aim_tracker</a></th><td>Трекер шагов одной цели. Ссылок на контроллер и пауна не держит: снимается
+по удалению контроллера или цели, потере цели и сам, если по ней давно не стреляли.</td></tr><tr><th><a href="mob/living/simple_animal/hostile.html">/mob/living/simple_animal/hostile</a></th><td>TRUE = легаси-автострельба OpenFire из AttackingTarget подавлена таблицей</td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/75c8f0c12ebe2ca77fbacb750153412ddb0f2d0b">75c8f0c</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>
