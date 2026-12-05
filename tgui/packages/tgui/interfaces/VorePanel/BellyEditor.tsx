@@ -825,7 +825,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
       <Stack.Item>
         <Section title="Полноэкранный фон нутра">
           {active ? (
-            <Stack align="center" spacing={1} wrap>
+            <Stack align="flex-start" spacing={1} wrap>
               <Stack.Item>
                 <img
                   src={resolveAsset(active.asset)}
@@ -840,7 +840,6 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                 <Box color="label">
                   Этот стиль увидит добыча внутри нутра.
                 </Box>
-              <Stack vertical spacing={1}></Stack>
               <Stack.Item>
                 <LabeledList>
                   <LabeledList.Item label={<TipLabel text="Цвет наложения" tip="Необязательный цвет поверх картинки, например #FF0000." />}>
