@@ -90,6 +90,7 @@ jobs:
         run: |
           tools/bootstrap/python -m dmi.test
           tools/bootstrap/python -m unittest asset_lint.tests
+          tools/bootstrap/python -m unittest jukebox_metadata.test_analyzer
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
       - name: Lint maps

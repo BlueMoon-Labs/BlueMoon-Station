@@ -28,6 +28,18 @@
 			return area_turf
 	return null
 
+///Проходимый станционный турф для сценариев, которым плитка не обязательна.
+/datum/unit_test/proc/find_walkable_station_turf()
+	for(var/area_name in GLOB.teleportlocs)
+		var/area/candidate_area = GLOB.teleportlocs[area_name]
+		if(istype(candidate_area, /area/space))
+			continue
+		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
+			if(!is_station_level(area_turf.z) || area_turf.is_blocked_turf())
+				continue
+			return area_turf
+	return null
+
 ///Гусь мирный, пока цел; случайная ярость поднимает штатную машину обид
 /datum/unit_test/ai_goose_random_rage/Run()
 	var/mob/living/simple_animal/hostile/retaliate/goose/loose = allocate(/mob/living/simple_animal/hostile/retaliate/goose, run_loc_floor_bottom_left)

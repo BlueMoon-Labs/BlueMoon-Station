@@ -385,6 +385,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/clientfps = 120
 
 	// Sound volume preferences
+	var/sound_reverb = TRUE
+	var/sound_volume_master = 100
+	var/sound_volume_buttons = 100
 	var/sound_volume_midi = 100
 	var/sound_volume_ambience = 27
 	var/sound_volume_ship_ambience = 35
@@ -1340,10 +1343,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 			.++
 
 /datum/preferences/proc/get_sound_volume(sound_id)
-	var/varname = "sound_volume_[sound_id]"
-	. = vars[varname]
-	if(isnull(.))
-		return 100
+	var/master = vars["sound_volume_master"]
+	if(!isnum(master))
+		master = 100
+	if(sound_id == "master")
+		return clamp(master, 0, 100)
+	var/volume = 100
+	if(sound_id && (sound_id in GLOB.sound_category_toggles) && !isnull(vars["sound_volume_[sound_id]"]))
+		volume = vars["sound_volume_[sound_id]"]
+	. = volume * clamp(master, 0, 100) / 100
 
 // Административная выдача пересоздаёт квирки со всеми стартовыми эффектами и вещами.
 /datum/preferences/proc/apply_spawn_quirks(mob/living/character, obj/item/new_heirloom)

@@ -380,7 +380,7 @@
 		"preferred_chaos_level", "tgui_input_mode", "tgui_input_verbs", "UI_style",
 		"ghost_form", "ghost_orbit", "ghost_accs", "ghost_others", "ooccolor", "aooccolor", "custom_colors",
 		"arousable", "sexknotting",
-		"sound_volume_midi", "sound_volume_ambience", "sound_volume_ship_ambience", "sound_volume_announcements",
+		"sound_reverb", "sound_volume_master", "sound_volume_buttons", "sound_volume_midi", "sound_volume_ambience", "sound_volume_ship_ambience", "sound_volume_announcements",
 		"sound_volume_bark", "sound_volume_prayers", "sound_volume_adminhelp", "sound_volume_instruments",
 		"sound_volume_jukeboxes", "sound_volume_personal_jukeboxes", "sound_volume_emote", "sound_volume_heretic_dance", "sound_volume_heretic_sky",
 		"sound_volume_mentorhelp", "sound_volume_fax",

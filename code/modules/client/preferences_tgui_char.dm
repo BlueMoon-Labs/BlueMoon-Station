@@ -1697,7 +1697,7 @@
 		return
 	var/mob/user = prefs?.parent?.mob
 	if(user)
-		user.playsound_local(user, sound_path, round(user.client.prefs.get_sound_volume("bark") * 0.7), vary = TRUE, frequency = pitch, channel = sound_preview_channel)
+		user.playsound_local(user, sound_path, 70, vary = TRUE, frequency = pitch, channel = sound_preview_channel)
 
 /proc/loadout_ui_label(key)
 	switch(key)

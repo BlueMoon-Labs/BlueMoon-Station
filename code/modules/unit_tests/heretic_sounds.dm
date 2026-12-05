@@ -75,7 +75,7 @@
 /mob/living/carbon/human/heretic_codex_reader
 	var/list/heard = list()
 
-/mob/living/carbon/human/heretic_codex_reader/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners)
+/mob/living/carbon/human/heretic_codex_reader/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners, use_reverb = TRUE, sound_id = null)
 	heard += "[soundin]"
 
 /// Изучение знания в кодексе звучит набором изучения, улучшение пассивки - набором улучшения.

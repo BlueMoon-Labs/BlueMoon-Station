@@ -27,6 +27,7 @@ export const Jukebox = (props) => {
     cost_for_play,
     has_access,
     repeat,
+    crossfade = true,
     random_mode,
     songs = [],
     queued_tracks = [],
@@ -114,6 +115,16 @@ export const Jukebox = (props) => {
               selected={repeat}
               disabled={!has_access}
               onClick={() => act('repeat')}
+            />
+            <Button
+              content="Кроссфейд"
+              icon={crossfade ? 'toggle-on' : 'toggle-off'}
+              selected={crossfade}
+              disabled={!has_access}
+              tooltip={crossfade
+                ? 'Следующий трек плавно накладывается на текущий'
+                : 'Треки играют строго друг за другом'}
+              onClick={() => act('toggle_crossfade')}
             />
             <Button
               icon={active ? 'pause' : 'play'}
