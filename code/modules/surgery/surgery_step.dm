@@ -285,6 +285,10 @@
 	if(preview_type)
 		var/icon_file = initial(preview_type.icon)
 		var/icon_state = initial(preview_type.icon_state)
+		// Abstract base organs have no icon_state of their own (e.g. /obj/item/organ),
+		// so fall back to the generic "innards" sprite already present in the file.
+		if(icon_file && !icon_state && ispath(preview_type, /obj/item/organ) && icon_exists(icon_file, "innards"))
+			icon_state = "innards"
 		if(icon_file && icon_state && icon_exists(icon_file, icon_state))
 			tool_icon = icon2base64(icon(icon_file, icon_state, frame = 1))
 	return list("name" = capitalize("[tool_name]"), "icon" = tool_icon)
