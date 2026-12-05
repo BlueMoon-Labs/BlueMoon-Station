@@ -45,8 +45,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.armor.melee += 35
-		H.physiology.armor.bullet += 35
+		H.physiology.armor = H.physiology.armor.modifyRating(melee = 35, bullet = 35)
 
 /datum/nanite_program/hardening/disable_passive_effect()
 	. = ..()
@@ -54,8 +53,7 @@
 		var/mob/living/carbon/human/H = host_mob
 		if(isnull(H.physiology)) //см. nervous - "Cannot read null.armor" при смерти носителя
 			return
-		H.physiology.armor.melee -= 35
-		H.physiology.armor.bullet -= 35
+		H.physiology.armor = H.physiology.armor.modifyRating(melee = -35, bullet = -35)
 
 /datum/nanite_program/refractive
 	name = "Dermal Refractive Surface"
@@ -67,8 +65,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.armor.laser += 35
-		H.physiology.armor.energy += 35
+		H.physiology.armor = H.physiology.armor.modifyRating(laser = 35, energy = 35)
 
 /datum/nanite_program/refractive/disable_passive_effect()
 	. = ..()
@@ -76,8 +73,7 @@
 		var/mob/living/carbon/human/H = host_mob
 		if(isnull(H.physiology)) //см. nervous - тот же путь смерти носителя
 			return
-		H.physiology.armor.laser -= 35
-		H.physiology.armor.energy -= 35
+		H.physiology.armor = H.physiology.armor.modifyRating(laser = -35, energy = -35)
 
 /datum/nanite_program/coagulating
 	name = "Rapid Coagulation"

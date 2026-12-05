@@ -124,8 +124,7 @@
 	TEST_ASSERT(glass.shards(user, place), "Создана первая призма.")
 	TEST_ASSERT(glass.shards(user, get_step(place, EAST)), "Создана вторая призма.")
 	TEST_ASSERT(glass.shards(user, get_step(place, NORTHEAST)), "Создана третья призма.")
-	TEST_ASSERT(!spell.can_target(get_step(user, NORTHEAST), user, TRUE), "Четвёртая призма запрещена.")
-	TEST_ASSERT(findtext(spell.heretic_failure_reason, "предел"), "Причина указывает на лимит.")
+	TEST_ASSERT(spell.can_target(get_step(user, NORTHEAST), user, TRUE), "Четвёртая призма при полном пределе сменяет старейшую, а не отказывает.")
 	var/list/prisms = glass.prisms.Copy()
 	glass.combat_resource = 0
 	TEST_ASSERT(spell.can_target(prisms[1], user, TRUE), "При полном лимите и пустом запасе можно повернуть свою призму.")
@@ -480,7 +479,7 @@
 	TEST_ASSERT(QDELETED(injector), "Стартовый инъектор у бывшего еретика исчезает.")
 	TEST_ASSERT(!QDELETED(stranger_heart), "Непривязанное сердце остаётся.")
 
-/// Клинок Пустоты в тепле не начинается, если Зимний предел погаснет раньше конца обряда.
+/// Клинок Пустоты в тепле без осколков не начинается, если Зимний предел погаснет раньше конца обряда.
 /datum/unit_test/heretic_log_void_field_expiring
 	var/turf/open/floor/ritual_floor
 	var/original_temperature
@@ -495,6 +494,7 @@
 	var/mob/living/user = heretic.owner.current
 	heretic.gain_knowledge(/datum/eldritch_knowledge/base_void)
 	var/datum/eldritch_knowledge/base_void/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	recipe.combat_resource = 0
 	ritual_floor = get_turf(user)
 	original_temperature = ritual_floor.GetTemperature()
 	ritual_floor.air.set_temperature(T0C + 20)
@@ -513,3 +513,37 @@
 	ritual_floor.air.set_temperature(T0C - 10)
 	winter.expires_at = world.time + 1 SECONDS
 	TEST_ASSERT_NULL(recipe.ritual_start_reason(user, ritual_floor, recipe.ritual_time), "Холодному воздуху поле не нужно.")
+
+/// Клавиатурный обработчик читает только user.mob.
+/datum/heretic_log_fake_client
+	var/mob/mob
+
+/// Раунд 10906: рвота, книга и роба у человека без роли еретика сыпали рантаймами 0.get_knowledge и 0.selected_path.
+/datum/unit_test/heretic_log_non_heretic_hooks/Run()
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	crew.mind_initialize()
+	allocated += crew.mind
+	var/raw = IS_HERETIC(crew)
+	TEST_ASSERT(isnull(raw), "Человек без роли не еретик, а IS_HERETIC - null, не 0 (IS_HERETIC = [isnull(raw) ? "null" : raw]).")
+	var/mob/living/carbon/human/mindless = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/raw_mindless = IS_HERETIC(mindless)
+	TEST_ASSERT(!raw_mindless, "Тело без разума не еретик (IS_HERETIC = [isnull(raw_mindless) ? "null" : raw_mindless]).")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(mindless), "Рвота тела без разума не ищет Гнилую плоть.")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(crew), "Рвота не еретика не ищет Гнилую плоть.")
+	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book, run_loc_floor_bottom_left)
+	TEST_ASSERT(!book.attune_book(crew), "Книга в руках не еретика не меняет облик.")
+	var/obj/item/clothing/suit/hooded/cultrobes/eldritch/robes = allocate(/obj/item/clothing/suit/hooded/cultrobes/eldritch, run_loc_floor_bottom_left)
+	TEST_ASSERT(!robes.attune_robes(crew), "Роба на не еретике не меняет облик.")
+	var/datum/keybinding/living/heretic_dance_style/macabre/key = new
+	var/datum/heretic_log_fake_client/fake = new
+	fake.mob = crew
+	TEST_ASSERT(!key.down(fake), "Клавиша стиля Пляски у не еретика ничего не делает.")
+	qdel(key)
+	qdel(fake)
+	var/mob/living/carbon/human/avatar = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	avatar.mind_initialize()
+	allocated += avatar.mind
+	ADD_TRAIT(avatar, TRAIT_ACT_AS_HERETIC, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT_NULL(IS_HERETIC(avatar), "Аватар битрана с трейтом еретика не получает датум еретика.")
+	TEST_ASSERT_NULL(heretic_plague_flesh_owner(avatar), "Рвота аватара битрана не ищет Гнилую плоть.")
+	TEST_ASSERT(!book.attune_book(avatar), "Книга в руках аватара битрана не меняет облик.")

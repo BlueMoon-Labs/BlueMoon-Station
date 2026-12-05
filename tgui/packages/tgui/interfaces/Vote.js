@@ -337,6 +337,7 @@ const ChoicesPanel = (props) => {
     rotation_night_start,
     rotation_night_end,
     rotation_applies,
+    rotation_hour_ok,
     mode,
     roundtype_descs,
     vote_start_block,
@@ -407,11 +408,19 @@ const ChoicesPanel = (props) => {
       )}
       {mode === 'roundtype' && !!combo_threshold && (
         <InfoLine
-          icon={rotation_applies ? 'check-circle' : 'moon'}
+          icon={
+            rotation_applies
+              ? 'check-circle'
+              : rotation_hour_ok
+                ? 'hourglass-half'
+                : 'moon'
+          }
           color={rotation_applies ? 'good' : 'average'}>
           {rotation_applies
-            ? `Раунд засчитается в ротацию: при ${combo_threshold} одинаковых режимах подряд следующий будет другим.`
-            : `Раунд не засчитается в ротацию: онлайн ниже ${rotation_min_players} или ночь (${rotation_night_start}:00–${rotation_night_end}:00 МСК).`}
+            ? `Серия режимов применяется: при ${combo_threshold} одинаковых режимах подряд следующий будет другим.`
+            : !rotation_hour_ok
+              ? `Раунд не засчитается в ротацию: ночь (${rotation_night_start}:00–${rotation_night_end}:00 МСК).`
+              : `Серия сейчас не применяется: онлайн ниже ${rotation_min_players}. Раунд засчитается в ротацию, если к его концу онлайн будет не меньше ${rotation_min_players}.`}
         </InfoLine>
       )}
       {!!(roundtype_descs && roundtype_descs.length) && (

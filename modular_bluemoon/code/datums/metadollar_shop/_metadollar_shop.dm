@@ -1,6 +1,10 @@
+#define METADOLLAR_CATALOG_LEGIT "legit"
+#define METADOLLAR_CATALOG_SMUGGLE "smuggle"
+#define METADOLLAR_CATALOG_ASPECTS "aspects"
+
 /datum/metadollar_shop
 	var/client/owner
-	var/inteq_mode = FALSE
+	var/active_catalog = METADOLLAR_CATALOG_LEGIT
 
 /datum/metadollar_shop/New(client/owner)
 	src.owner = owner
@@ -41,17 +45,39 @@
 		qdel(I)
 	return out
 
+/datum/metadollar_shop/proc/build_aspect_list()
+	var/datum/asset/spritesheet_batched/metadollar_shop/sprites = get_asset_datum(/datum/asset/spritesheet_batched/metadollar_shop)
+	var/list/aspects = list()
+	for(var/datum/station_trait/trait_path as anything in subtypesof(/datum/station_trait))
+		if(!SSstation.can_purchase_trait(trait_path))
+			continue
+		aspects += list(list(
+			"id" = "[trait_path]",
+			"name" = initial(trait_path.metashop_name) || initial(trait_path.name),
+			"desc" = initial(trait_path.metashop_description) || initial(trait_path.report_message) || "",
+			"cost" = initial(trait_path.metashop_cost),
+			"majorHazard" = initial(trait_path.metashop_major_hazard),
+			"purchaseBlock" = SSstation.metashop_aspect_trait_purchase_block(trait_path),
+			"sprite" = sprites.icon_class_name(sprites.sprite_id(trait_path)),
+		))
+	return aspects
+
 /datum/metadollar_shop/ui_static_data(mob/user)
 	return list(
-		"legit" = build_catalog_list("legit"),
-		"smuggle" = build_catalog_list("smuggle"),
+		METADOLLAR_CATALOG_LEGIT = build_catalog_list(METADOLLAR_CATALOG_LEGIT),
+		METADOLLAR_CATALOG_SMUGGLE = build_catalog_list(METADOLLAR_CATALOG_SMUGGLE),
 	)
 
 /datum/metadollar_shop/ui_data(mob/user)
 	var/list/data = list()
 	data["balance"] = owner?.ckey ? SSmetadollars.get_metadollars(owner.ckey) : 0
-	data["inteqMode"] = inteq_mode
+	data["activeCatalog"] = active_catalog
 	data["onlinePlayers"] = length(GLOB.player_list)
+	if(active_catalog == METADOLLAR_CATALOG_ASPECTS)
+		data[METADOLLAR_CATALOG_ASPECTS] = build_aspect_list()
+		data["aspectPurchaseBlock"] = SSstation.metashop_aspect_purchase_block(owner?.ckey)
+		data["aspectPurchases"] = length(SSstation.metashop_aspect_buyers)
+		data["aspectPurchaseLimit"] = METASHOP_ASPECT_ROUND_LIMIT
 	data["leaderboard"] = SSmetadollars?.get_leaderboard_ui_data() || list()
 	return data
 
@@ -68,9 +94,19 @@
 				return TRUE
 			tgui_alert_async(topupper, "Для пополнения счёта напишите \"SmiLeY\"/\"5mi1ey_owo\". Спасибо!", "Пополнение счёта")
 			return TRUE
-		if("toggle_smuggle")
-			var/enabled = islist(params) ? params["enabled"] : null
-			inteq_mode = isnull(enabled) ? !inteq_mode : enabled == TRUE
+		if("select_catalog")
+			var/catalog = params?["catalog"]
+			if(catalog != METADOLLAR_CATALOG_LEGIT && catalog != METADOLLAR_CATALOG_SMUGGLE && catalog != METADOLLAR_CATALOG_ASPECTS)
+				return FALSE
+			active_catalog = catalog
+			return TRUE
+		if("buy_aspect")
+			var/id = params?["id"]
+			if(active_catalog != METADOLLAR_CATALOG_ASPECTS || !istext(id))
+				return FALSE
+			var/datum/metadollar_shop_item/force_aspect/purchase = new
+			purchase.purchase_trait(owner, text2path(id))
+			qdel(purchase)
 			return TRUE
 		if("buy")
 			var/id = params["id"]
@@ -81,13 +117,8 @@
 			if(!ispath(path, /datum/metadollar_shop_item/item))
 				return FALSE
 			var/datum/metadollar_shop_item/entry = new path()
-			if(inteq_mode && entry.catalog != "smuggle")
-				qdel(entry)
-				return TRUE
-			if(!inteq_mode && entry.catalog != "legit")
-				qdel(entry)
-				return TRUE
-			entry.try_purchase(owner)
+			if(entry.catalog == active_catalog)
+				entry.try_purchase(owner)
 			qdel(entry)
 			return TRUE
 	return FALSE
@@ -103,6 +134,8 @@
 	: entry.spawn_type)
 
 /datum/asset/spritesheet_batched/metadollar_shop/create_spritesheets()
+	// The aspect icon states use sprite_id(trait_path) as their names.
+	insert_all_icons(null, 'icons/ui_icons/tgui/metashop_aspects.dmi')
 	for(var/entry_type in subtypesof(/datum/metadollar_shop_item/item))
 		var/datum/metadollar_shop_item/item/entry = new entry_type()
 		var/obj/item/preview_type = METADOLLAR_SHOP_PREVIEW_TYPE(entry)
