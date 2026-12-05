@@ -117,7 +117,6 @@ const WasherArt = ({
           <path d="M526 260 526 224" stroke="#ffd98b" strokeWidth="5" strokeLinecap="round" />
         </g>
         <circle cx="526" cy="260" r="7" fill="#e6c37b" />
-        <text x="526" y="206" textAnchor="middle">ДАВЛЕНИЕ</text>
       </g>
 
       <g className="ForgeWasher__bubbles">
@@ -144,8 +143,6 @@ export const ForgeWasher = () => {
   const {
     active = false,
     pressure = 50,
-    target_min = 46,
-    target_max = 64,
     progress = 0,
     skill = 0,
     points = 0,
@@ -171,7 +168,6 @@ export const ForgeWasher = () => {
     dragStartHandler(event);
   };
 
-  const targetWidth = Math.max(0, target_max - target_min);
   const waterPct = water_max ? Math.max(0, Math.min(100, (water / water_max) * 100)) : 0;
   const purityStars = '◆'.repeat(Math.max(0, Math.min(max_purity, purity)));
   const allClean = ingots.length > 0 && ingots.every((ingot: any) => ingot.purity >= max_purity);
@@ -232,23 +228,6 @@ export const ForgeWasher = () => {
           <main className="ForgeWasher__layout">
             <section className="ForgeWasher__stage">
               <WasherArt active={active} pressure={pressure} progress={progress} />
-
-              <div className="ForgeWasher__pressureOverlay">
-                <span>ДАВЛЕНИЕ ВОДЫ</span>
-                <div>
-                  <i
-                    className="ForgeWasher__pressureTarget"
-                    style={{ left: `${target_min}%`, width: `${targetWidth}%` }}
-                  />
-                  <b
-                    className="ForgeWasher__pressureNeedle"
-                    style={{ left: `${pressure}%` }}
-                  />
-                </div>
-                <em>
-                  {Math.round(pressure)} · {Math.round(target_min)}–{Math.round(target_max)}
-                </em>
-              </div>
 
               <div className="ForgeWasher__progress">
                 <span>ОЧИСТКА</span>

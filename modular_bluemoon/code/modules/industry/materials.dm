@@ -180,7 +180,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Железный"
 	item_name = "Iron"
 	item_prefix = "Iron"
-	genitive = "железного"
+	genitive = "железа"
 	desc = "Грубый, пористый брусок тёмно-серого металла. Классика без особых преимуществ."
 	tier = 0
 	tier_label = "0"
@@ -194,7 +194,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Пласталевый"
 	item_name = "Plasteel"
 	item_prefix = "Plasteel"
-	genitive = "пласталевого"
+	genitive = "пластали"
 	desc = "Сверхплотный композитный слиток с аномальной прочностью и остротой."
 	tier = 3
 	tier_label = "III"
@@ -210,7 +210,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Серебряный"
 	item_name = "Silver"
 	item_prefix = "Silver"
-	genitive = "серебряного"
+	genitive = "серебра"
 	desc = "Холодный, жидкий блеск настоящего серебра. Хорошо защищает от магии."
 	tier = 2
 	tier_label = "II"
@@ -226,7 +226,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Золотой"
 	item_name = "Gold"
 	item_prefix = "Gold"
-	genitive = "золотого"
+	genitive = "золота"
 	desc = "Универсальный эквивалент богатства и власти. Отлично проводит ток."
 	tier = 1
 	tier_label = "I"
@@ -243,7 +243,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Аргентайский"
 	item_name = "Argentai"
 	item_prefix = "Argentai"
-	genitive = "аргентайского"
+	genitive = "аргентая"
 	desc = "Особый сплав Nanotrasen, тускло светящийся голубоватым светом. Лучший выбор для охоты на нечисть."
 	tier = 5
 	tier_label = "V"
@@ -262,7 +262,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Урановый"
 	item_name = "Uranium"
 	item_prefix = "Uranium"
-	genitive = "уранового"
+	genitive = "урана"
 	desc = "Тяжёлый, мутный брусок, постоянно излучающий радиацию. При ударе впрыскивает уран."
 	tier = 1
 	tier_label = "I"
@@ -280,7 +280,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Титанографитовый"
 	item_name = "Titanographite"
 	item_prefix = "Titanographite"
-	genitive = "титанографитового"
+	genitive = "титанографита"
 	desc = "Неестественно холодный и лёгкий сплав. Обладает высокой термо- и лазерной стойкостью."
 	tier = 5
 	tier_label = "V"
@@ -313,7 +313,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	prefix = "Бананиумный"
 	item_name = "Bananium"
 	item_prefix = "Bananium"
-	genitive = "бананиумного"
+	genitive = "бананиума"
 	desc = "Оскорбление законам физики. При ударе роняет противника и оглушает."
 	tier = 0
 	tier_label = "0"

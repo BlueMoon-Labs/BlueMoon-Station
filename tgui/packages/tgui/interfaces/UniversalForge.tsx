@@ -176,7 +176,7 @@ const CodexPanel = ({ codex }: { codex: any }) => {
                   </b>
                   <small>{affix.seen ? affix.desc : 'Ещё не открыта'}</small>
                 </div>
-                {affix.seen && <em>x{affix.count}</em>}
+                {!!affix.seen && <em>x{affix.count}</em>}
               </div>
             ))}
           </div>
@@ -697,7 +697,7 @@ export const UniversalForge = () => {
             <Button className="ForgeWorkbench__close" icon="xmark" onClick={() => act('close')} />
           </header>
 
-          {tutorial && (
+          {!!tutorial && (
             <div className={`ForgeWorkbench__guide ${guideReady ? 'is-ready' : ''}`}>
               {guideText}
             </div>
@@ -754,7 +754,7 @@ export const UniversalForge = () => {
                   </div>
                 )}
 
-                {minigame.active && (
+                {!!minigame.active && (
                   <div className="ForgeWorkbench__hud ForgeWorkbench__hud--forge">
                     <div className="ForgeWorkbench__hudHead">
                       <div>
@@ -836,7 +836,7 @@ export const UniversalForge = () => {
                   </div>
                 )}
 
-                {assembly.active && (
+                {!!assembly.active && (
                   <div className="ForgeWorkbench__hud ForgeWorkbench__hud--assembly">
                     <div className="ForgeWorkbench__hudHead">
                       <div>
@@ -897,7 +897,7 @@ export const UniversalForge = () => {
                   </div>
                 )}
 
-                {quench.active && (
+                {!!quench.active && (
                   <div className="ForgeWorkbench__hud ForgeWorkbench__hud--quench">
                     <div className="ForgeWorkbench__hudHead">
                       <div>
@@ -964,7 +964,7 @@ export const UniversalForge = () => {
                   </div>
                 )}
 
-                {product_fresh && last_product.icon && (
+                {!!product_fresh && !!last_product.icon && (
                   <div className="ForgeWorkbench__reveal">
                     <span>РАБОТА ЗАВЕРШЕНА</span>
                     <div className="ForgeWorkbench__revealArt">
@@ -995,7 +995,8 @@ export const UniversalForge = () => {
                 <div className="ForgeWorkbench__consoleCopy">
                   <span>{message || 'Загрузите слиток, выберите чертёж и начните ковку.'}</span>
                   <em>
-                    {heldLabel} · Очки: {points}
+                    {heldLabel}
+                    {points > 0 ? ` · Очки: ${points}` : ''}
                     {upgradeLabel ? ` · ${upgradeLabel}` : ''}
                   </em>
                 </div>
@@ -1028,7 +1029,9 @@ export const UniversalForge = () => {
                   <span>{tab === 'codex' ? 'НАСЛЕДИЕ' : 'ЧЕРТЕЖИ'}</span>
                   <b>{tab === 'codex' ? 'Кодекс мастера' : 'Форма, металл, ковка'}</b>
                 </div>
-                {tab !== 'codex' && <em>{visibleRecipes.length}</em>}
+                {tab !== 'codex' && visibleRecipes.length > 0 && (
+                  <em>{visibleRecipes.length}</em>
+                )}
               </div>
 
               <div className="ForgeWorkbench__tabs">

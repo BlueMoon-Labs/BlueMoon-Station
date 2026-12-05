@@ -460,53 +460,6 @@
   text-align: center;
 }
 
-.ForgeWasher__pressure {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.ForgeWasher__pressure > span {
-  color: #9bae9f;
-  font: 700 11px 'Arial Narrow', Arial, sans-serif;
-  letter-spacing: 0.8px;
-}
-
-.ForgeWasher__pressure > div {
-  position: relative;
-  height: 15px;
-  flex: 1;
-  overflow: hidden;
-  border: 1px solid #45635d;
-  background: #07100f;
-}
-
-.ForgeWasher__pressureTarget {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, rgba(78, 138, 116, 0.22), rgba(139, 202, 157, 0.66), rgba(78, 138, 116, 0.22));
-  border-left: 1px solid rgba(175, 231, 185, 0.55);
-  border-right: 1px solid rgba(175, 231, 185, 0.55);
-}
-
-.ForgeWasher__pressureNeedle {
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  width: 2px;
-  background: #f4dda0;
-  box-shadow: 0 0 6px rgba(244, 221, 160, 0.9);
-  transition: left 0.12s linear;
-}
-
-.ForgeWasher__pressure > em {
-  color: #8ea69b;
-  font: 10.5px Arial, sans-serif;
-  font-style: normal;
-  white-space: nowrap;
-}
-
 .ForgeWasher__guide {
   border-top: 1px solid rgba(155, 182, 171, 0.16);
   border-bottom: 1px solid rgba(155, 182, 171, 0.16);
@@ -565,6 +518,7 @@
   color: #e0fbf5;
   font: 700 13px Arial, sans-serif;
   letter-spacing: 0.9px;
+  text-align: center;
   box-shadow: inset 0 1px rgba(224, 251, 245, 0.18);
 }
 
@@ -584,6 +538,7 @@
   background: #121d1c;
   color: #b8c8bf;
   font: 700 12px Arial, sans-serif;
+  text-align: center;
 }
 
 .ForgeWasher__ghost.Button:hover:not(:disabled) {
@@ -619,46 +574,6 @@
   .ForgeWasher__art.is-active .ForgeWasher__sparkles {
     animation: none;
   }
-}
-
-
-.ForgeWasher__pressureOverlay {
-  position: absolute;
-  z-index: 5;
-  top: 14px;
-  right: 16px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-left: 3px solid #79c4c0;
-  padding: 8px 10px;
-  background: rgba(7, 14, 14, 0.84);
-  pointer-events: none;
-}
-
-.ForgeWasher__pressureOverlay > span {
-  flex: 0 0 auto;
-  color: #a9c4bb;
-  font: 700 11px 'Arial Narrow', Arial, sans-serif;
-  letter-spacing: 1px;
-}
-
-.ForgeWasher__pressureOverlay > div {
-  position: relative;
-  height: 20px;
-  flex: 1;
-  overflow: hidden;
-  border: 1px solid #4d706a;
-  background: #07100f;
-}
-
-.ForgeWasher__pressureOverlay > em {
-  flex: 0 0 auto;
-  color: #cfe4da;
-  font: 700 12px Arial, sans-serif;
-  font-style: normal;
-  white-space: nowrap;
 }
 
 .ForgeWasher__helpToggle {

@@ -137,10 +137,6 @@ const GrindstoneArt = ({ angle, active }: { angle: number; active: boolean }) =>
         <circle cx="356" cy="262" r="2" fill="#ffd47c" />
       </g>
 
-      <g className="ForgeGrindstone__labels">
-        <text x="230" y="402" textAnchor="middle">КАМЕНЬ</text>
-        <text x="222" y="418" textAnchor="middle">ПЕДАЛЬНЫЙ СТАНОК</text>
-      </g>
       <path d="M0 508h720" stroke="#8b6a45" strokeWidth="2" opacity=".32" />
     </svg>
   );
@@ -332,7 +328,7 @@ export const ForgeGrindstone = () => {
                 </div>
               )}
 
-              {finished && (
+              {!!finished && (
                 <div className="ForgeGrindstone__result">
                   <span>КРОМКА ДОВЕДЕНА</span>
                   <b>+{last_result} к силе</b>

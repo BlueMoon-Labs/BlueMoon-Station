@@ -483,7 +483,7 @@ export const ForgeFurnace = () => {
                   </div>
                 )}
 
-                {last_result_fresh && last_result_name && phase === 'idle' && (
+                {!!last_result_fresh && !!last_result_name && phase === 'idle' && (
                   <div className="ForgeScene__reveal">
                     <span>ОТЛИВКА ГОТОВА</span>
                     <svg className="ForgeScene__revealIngot" viewBox="0 0 120 80" aria-hidden="true">
@@ -503,7 +503,8 @@ export const ForgeFurnace = () => {
                 <div className="ForgeScene__consoleCopy">
                   <span>{message || 'Загрузите шихту, разожгите горн и разлейте металл в форму.'}</span>
                   <em>
-                    {heldLabel} · Очки: {points}
+                    {heldLabel}
+                    {points > 0 ? ` · Очки: ${points}` : ''}
                     {upgradeLabel ? ` · ${upgradeLabel}` : ''}
                   </em>
                 </div>
@@ -540,7 +541,7 @@ export const ForgeFurnace = () => {
                   onClick={() => setOnlyAvailable((value) => !value)}>
                   ДОСТУПНЫЕ
                 </button>
-                <em>{visibleRecipes.length}</em>
+                <em>{visibleRecipes.length > 0 ? visibleRecipes.length : ''}</em>
               </div>
 
               <div className="ForgeScene__molds">
