@@ -82,7 +82,11 @@ export const Stack = () => {
 };
 
 const RecipeList = ({ recipes, isSearching }) => {
-  const sortedKeys = sortBy(key => key.toLowerCase())(Object.keys(recipes));
+  // Сначала категории, затем рецепты; внутри каждой группы — по алфавиту.
+  const sortedKeys = sortBy(
+    key => (recipes[key].ref === undefined ? 0 : 1),
+    key => key.toLowerCase(),
+  )(Object.keys(recipes));
 
   return sortedKeys.map(title => {
     const recipe = recipes[title];
