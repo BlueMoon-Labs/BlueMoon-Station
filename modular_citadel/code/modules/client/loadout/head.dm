@@ -5,7 +5,6 @@
 
 /datum/gear/head/baseball
 	name = "Ballcap"
-	description = "Бейсболка в безвкусно-белом цвете."
 	path = /obj/item/clothing/head/soft/mime
 
 /datum/gear/head/beanie
@@ -20,7 +19,6 @@
 
 /datum/gear/head/campaignhat
 	name = "Sheriff Department's Campaign Hat"
-	description = "Парадная широкополая шляпа местного шерифа с его эмблемой. Обычно её носят шериф и его подчинённые."
 	path = /obj/item/clothing/head/warden/campaignhat
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Security"
@@ -28,77 +26,62 @@
 
 /datum/gear/head/beret
 	name = "Black beret"
-	description = "Чёрный берет — идеален для ветеранов войны и мрачных задумчивых мимов-антигероев."
 	path = /obj/item/clothing/head/beret/black
 
 /datum/gear/head/beret/paramedic
 	name = "Paramedic beret"
-	description = "Для стильного поиска трупов!"
 	path = /obj/item/clothing/head/beret/medical/paramedic
 
 /datum/gear/head/redberet
 	name = "Red beret"
-	description = "Берет — любимая шапка мима."
 	path = /obj/item/clothing/head/beret
 
 /datum/gear/head/purpleberet
 	name = "Purple beret"
-	description = "Фиолетовый берет."
 	path = /obj/item/clothing/head/beret/purple
 
 /datum/gear/head/blueberet
 	name = "Blue beret"
-	description = "Синий берет."
 	path = /obj/item/clothing/head/beret/blue
 
 /datum/gear/head/flatcap
 	name = "Flat cap"
-	description = "Шапка рабочего человека."
 	path = /obj/item/clothing/head/flatcap
 
 /datum/gear/head/pirate
 	name = "Pirate hat"
-	description = "Йарр."
 	path = /obj/item/clothing/head/pirate
 
 /datum/gear/head/rice_hat
 	name = "Rice hat"
-	description = "Добро пожаловать на рисовые поля, мать твою."
 	path = /obj/item/clothing/head/rice_hat
 
 /datum/gear/head/ushanka
 	name = "Ushanka"
-	description = "Идеально для сибирской зимы, да?"
 	path = /obj/item/clothing/head/ushanka
 
 /datum/gear/head/ushanka/soviet
 	name = "Soviet Ushanka"
-	description = "Идеально для сибирской зимы, да?"
 	path = /obj/item/clothing/head/ushanka
 
 /datum/gear/head/slime
 	name = "Slime hat"
-	description = "Оно просто защёлкивается на месте!"
 	path = /obj/item/clothing/head/collectable/slime
 
 /datum/gear/head/fedora
 	name = "Fedora"
-	description = "Очень крутая шляпа, если ты гангстер. Очень унылая, если нет."
 	path = /obj/item/clothing/head/fedora
 
 /datum/gear/head/that
 	name = "Top Hat"
-	description = "Похожа на шляпу амиша."
 	path = /obj/item/clothing/head/that
 
 /datum/gear/head/maidband
 	name = "Maid headband"
-	description = "Сделано в Китае."
 	path= /obj/item/clothing/head/maid
 
 /datum/gear/head/maidband/poly
 	name = "Polychromic maid headband"
-	description = "Сделано в Китае."
 	path= /obj/item/clothing/head/maid/polychromic
 	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
 	loadout_initial_colors = list("#333333", "#FFFFFF")
@@ -106,32 +89,27 @@
 
 /datum/gear/head/bunnyears
 	name = "Bunny Ears"
-	description = "Носишь это — и выглядишь бесполезным, годным разве что своей сексуальностью."
 	path = /obj/item/clothing/head/rabbitears
 
 /datum/gear/head/mailmanhat
 	name = "Mailman's Hat"
-	description = "Головной убор почтовой службы «Точно-в-срок»."
 	path = /obj/item/clothing/head/mailman
 
 //trek fancy Hats!
 /datum/gear/head/trekcap
 	name = "Federation Officer's Cap (White)"
-	description = "Офицерская фуражка, требующая дисциплины от того, кто её носит."
 	path = /obj/item/clothing/head/caphat/formal/fedcover
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_roles = list("Captain","Head of Personnel")
 
 /datum/gear/head/trekcapcap
 	name = "Federation Officer's Cap (Black)"
-	description = "Офицерская фуражка, требующая дисциплины от того, кто её носит."
 	path = /obj/item/clothing/head/caphat/formal/fedcover/black
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_roles = list("Captain","Head of Personnel")
 
 /datum/gear/head/trekcapmedisci
 	name = "Federation Officer's Cap (Blue)"
-	description = "Офицерская фуражка, требующая дисциплины от того, кто её носит."
 	path = /obj/item/clothing/head/caphat/formal/fedcover/medsci
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Medical and Science"
@@ -139,7 +117,6 @@
 
 /datum/gear/head/trekcapeng
 	name = "Federation Officer's Cap (Yellow)"
-	description = "Офицерская фуражка, требующая дисциплины от того, кто её носит."
 	path = /obj/item/clothing/head/caphat/formal/fedcover/eng
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Engineering, Security, and Cargo"
@@ -147,7 +124,6 @@
 
 /datum/gear/head/trekcapsec
 	name = "Federation Officer's Cap (Red)"
-	description = "Офицерская фуражка, требующая дисциплины от того, кто её носит."
 	path = /obj/item/clothing/head/caphat/formal/fedcover/sec
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Engineering, Security, and Cargo"
@@ -219,38 +195,31 @@
 
 /datum/gear/head/santahatr
 	name = "Red Santa Hat"
-	description = "Красная рождественская шапка! Как празднично!"
 	path = /obj/item/clothing/head/christmashat
 
 /datum/gear/head/santahatg
 	name = "Green Santa Hat"
-	description = "Зелёная рождественская шапка! Как празднично!"
 	path = /obj/item/clothing/head/christmashatg
 
 //Cowboy Stuff
 /datum/gear/head/cowboyhat
 	name = "Cowboy Hat, Brown"
-	description = "Обычная коричневая ковбойская шляпа, йи-хау."
 	path = /obj/item/clothing/head/cowboyhat
 
 /datum/gear/head/cowboyhat/black
 	name = "Cowboy Hat, Black"
-	description = "Чёрная ковбойская шляпа — идеальна для любого выводка."
 	path = /obj/item/clothing/head/cowboyhat/black
 
 /datum/gear/head/cowboyhat/white
 	name = "Cowboy Hat, White"
-	description = "Белая ковбойская шляпа — идеальна для фермера каждый день."
 	path = /obj/item/clothing/head/cowboyhat/white
 
 /datum/gear/head/cowboyhat/pink
 	name = "Cowboy Hat, Pink"
-	description = "Розовая ковбойская шляпа? Скорее ковгёрл — только не будь «застёжным кроликом»."
 	path = /obj/item/clothing/head/cowboyhat/pink
 
 /datum/gear/head/cowboyhat/sec
 	name = "Cowboy Hat, Security"
-	description = "Ковбойская шляпа охранника — идеальна для любого настоящего законника."
 	path = /obj/item/clothing/head/cowboyhat/sec
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Security"
@@ -258,7 +227,6 @@
 
 /datum/gear/head/cowboyhat/polychromic
 	name = "Cowboy Hat, Polychromic"
-	description = "Полихромная ковбойская шляпа — идеальна для нерешительного фермера."
 	path = /obj/item/clothing/head/cowboyhat/polychromic
 	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
 	loadout_initial_colors = list("#5F5F5F", "#DDDDDD")
@@ -266,22 +234,18 @@
 
 /datum/gear/head/wkepi
 	name = "white kepi"
-	description = "Белая фуражка с козырьком. Уи-уи, mon capitane!"
 	path = /obj/item/clothing/head/kepi
 
 /datum/gear/head/widered
 	name = "Wide red hat"
-	description = "И широкая, и красная. Стильно!"
 	path = /obj/item/clothing/head/widered
 
 /datum/gear/head/kabuto
 	name = "Kabuto helmet"
-	description = "Традиционный шлем кабуто."
 	path = /obj/item/clothing/head/kabuto
 
 /datum/gear/head/maid_headband
 	name = "Tactical Maid Headband"
-	description = "Тактикутя."
 	path = /obj/item/clothing/head/maid/syndicate
 
 /datum/gear/head/
@@ -290,25 +254,20 @@
 
 /datum/gear/head/geraniumcrown
 	name = "Geranium Crown"
-	description = "Венок из множества ярко-фиолетовых гераней."
 	path = /obj/item/clothing/head/geranium_crown
 
 /datum/gear/head/lilycrown
 	name = "Lily Crown"
-	description = "Лиственный венок с пучком крупных белых лилий спереди."
 	path = /obj/item/clothing/head/lily_crown
 
 /datum/gear/head/poppycrown
 	name = "Poppy Crown"
-	description = "Венок, сплетенный из ярко-красных маков."
 	path = /obj/item/clothing/head/poppy_crown
 
 /datum/gear/head/sunflowercrown
 	name = "Sunflower Crown"
-	description = "Яркий венок из подсолнухов, который обязательно поднимет настроение любому!"
 	path = /obj/item/clothing/head/sunflower_crown
 
 /datum/gear/head/flowercrown
 	name = "Flower Crown"
-	description = "Разноцветный венок из лилий, подсолнухов и маков."
 	path = /obj/item/clothing/head/flower_crown
