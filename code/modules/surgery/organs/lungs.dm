@@ -616,6 +616,7 @@
 	desc = "A spongy rib-shaped mass for filtering plasma from the air."
 	icon_state = "lungs-plasma"
 	breathing_class = BREATH_PLASMA
+	safe_breath_max = 750 // стандартное значение 50... почемуто... сделаем это уникальным свойством.
 	maxHealth = INFINITY//I don't understand how plamamen work, so I'm not going to try t give them special lungs atm
 
 /obj/item/organ/lungs/plasmaman/populate_gas_info()

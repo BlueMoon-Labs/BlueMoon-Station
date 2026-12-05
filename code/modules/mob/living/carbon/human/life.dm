@@ -166,7 +166,7 @@
 					continue
 				clothing_piece.absorb_plasma(plasma_partial_pressure)
 
-	if(stat == DEAD || !plasma_gear_dirty)
+	if(isplasmaman(src) || stat == DEAD || !plasma_gear_dirty)
 		return
 	var/contamination = 0
 	for(var/piece in list(wear_suit, w_uniform, shoes, gloves, head, wear_mask))
