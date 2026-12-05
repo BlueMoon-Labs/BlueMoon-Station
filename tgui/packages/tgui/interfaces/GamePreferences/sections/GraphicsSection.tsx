@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { useBackend } from '../../../backend';
-import { Box, ColorPicker, Dropdown, Input, Slider, Stack } from '../../../components';
+import { Box, Button, ColorPicker, Dropdown, Input, Slider, Stack } from '../../../components';
 import { PrefRow } from '../components/PrefRow';
 
 type GraphicsData = {
@@ -21,6 +23,23 @@ type GraphicsData = {
   see_chat_non_mob: boolean;
   see_chat_emotes: boolean;
   runechat_anim: number;
+  runechat_speech_fx: boolean;
+  runechat_lifespan_percent: number;
+  runechat_text_size: number;
+  runechat_font: number;
+  runechat_backdrop: number;
+  runechat_outline: number;
+  runechat_outline_color: number;
+  runechat_opacity: number;
+  runechat_color_mode: number;
+  runechat_custom_color: string;
+  runechat_width: number;
+  runechat_exit: number;
+  runechat_stack_limit: number;
+  runechat_show_whisper: boolean;
+  runechat_show_self: boolean;
+  runechat_show_icons: boolean;
+  runechat_preview_available: boolean;
   hud_button_flashes: boolean;
   hud_toggle_color: string;
   view_pixelshift: boolean;
@@ -76,11 +95,85 @@ const RUNECHAT_ANIM_OPTIONS = [
   { value: 0, label: 'Без анимации' },
   { value: 1, label: 'Снизу вверх' },
   { value: 2, label: 'Печать текста' },
+  { value: 3, label: 'Хлопок' },
+  { value: 4, label: 'Выезд сбоку' },
+  { value: 5, label: 'Падение с отскоком' },
+  { value: 6, label: 'Вспышка' },
+  { value: 7, label: 'Случайная' },
+];
+
+const RUNECHAT_SIZE_OPTIONS = [
+  { value: 0, label: 'Мелкий' },
+  { value: 1, label: 'Обычный' },
+  { value: 2, label: 'Крупный' },
+];
+
+const RUNECHAT_FONT_OPTIONS = [
+  { value: 0, label: 'Small Fonts' },
+  { value: 1, label: 'Tiny5 (пиксельный)' },
+];
+
+const RUNECHAT_BACKDROP_OPTIONS = [
+  { value: 0, label: 'Нет' },
+  { value: 1, label: 'Тень' },
+  { value: 2, label: 'Тёмная плашка' },
+];
+
+const RUNECHAT_OUTLINE_OPTIONS = [
+  { value: 0, label: 'Без обводки' },
+  { value: 1, label: '1 px' },
+  { value: 2, label: '2 px' },
+];
+
+const RUNECHAT_OUTLINE_COLOR_OPTIONS = [
+  { value: 0, label: 'Чёрная' },
+  { value: 1, label: 'В тон текста' },
+  { value: 2, label: 'Белая' },
+];
+
+const RUNECHAT_COLOR_MODE_OPTIONS = [
+  { value: 0, label: 'По имени' },
+  { value: 1, label: 'Свой цвет' },
+  { value: 2, label: 'Приглушённый' },
+];
+
+const RUNECHAT_WIDTH_OPTIONS = [
+  { value: 0, label: 'Узкая' },
+  { value: 1, label: 'Обычная' },
+  { value: 2, label: 'Широкая' },
+];
+
+const RUNECHAT_EXIT_OPTIONS = [
+  { value: 0, label: 'Угасание' },
+  { value: 1, label: 'Уплывает вверх' },
+  { value: 2, label: 'Сжимается' },
+  { value: 3, label: 'Рассеивается' },
+];
+
+const RUNECHAT_STACK_OPTIONS = [
+  { value: 0, label: 'Без ограничения' },
+  { value: 1, label: '1' },
+  { value: 2, label: '2' },
+  { value: 3, label: '3' },
+  { value: 4, label: '4' },
+  { value: 5, label: '5' },
+];
+
+type ToggleDef = { key: string; label: string; flag: string; tooltip?: string };
+
+const RUNECHAT_SHOW_TOGGLES: ToggleDef[] = [
+  { key: 'chat_on_map_looc', label: 'LOOC', flag: 'chat_on_map_looc', tooltip: 'LOOC-сообщения над головой мелким текстом' },
+  { key: 'see_chat_emotes', label: 'Эмоуты', flag: 'see_chat_emotes', tooltip: 'Действия персонажей (*эмоуты) над головой' },
+  { key: 'runechat_show_whisper', label: 'Шёпот', flag: 'runechat_show_whisper', tooltip: 'Шёпот над головой. В чате он виден всегда' },
+  { key: 'runechat_show_self', label: 'Свои реплики', flag: 'runechat_show_self', tooltip: 'Ваши собственные слова и эмоуты над вашим персонажем. Пример реплики показывается всегда' },
+  { key: 'see_chat_non_mob', label: 'Машины и предметы', flag: 'see_chat_non_mob', tooltip: 'Реплики автоматов, машин, предметов и прочих не-мобов' },
+  { key: 'runechat_show_icons', label: 'Значки языка и рации', flag: 'runechat_show_icons', tooltip: 'Значок языка и значок рации перед репликой' },
+  { key: 'runechat_speech_fx', label: 'Эффекты речи', flag: 'runechat_speech_fx', tooltip: 'Реплика над головой показывает состояние говорящего: качается - сильно пьян или заплетается язык; дрожит - замёрз, трясёт или злится; вздрагивает - крик; подпрыгивает - весёлый тон; мигает - запыхался, помехи рации или сбой синтетика; тускнеет и опускается - засыпает, грустит или при смерти; вспыхивает красным - боль. Манера речи даёт те же эффекты. LOOC и эмоуты идут без эффектов' },
 ];
 
 const UI_STYLE_OPTIONS = ['Midnight', 'Retro', 'Plasmafire', 'Slimecore', 'Operative', 'Glass', 'Clockwork', 'Trasen-Knox', 'Detective', 'Liteweb', 'Corru'];
 
-const GFX_TOGGLES: { key: string; label: string; flag: string; tooltip?: string }[] = [
+const GFX_TOGGLES: ToggleDef[] = [
   { key: 'ambient_occlusion', label: 'Объёмное затенение (AO)', flag: 'ambient_occlusion', tooltip: 'Эффект затенения в углах и стыках объектов для более реалистичной картинки. Влияет на производительность' },
   { key: 'multiz_parallax', label: 'Глубина нижних этажей', flag: 'multiz_parallax', tooltip: 'Сжимать этажи, которые видно в дыру в полу. Это и даёт ощущение высоты; выключите, если укачивает' },
   { key: 'widescreen', label: 'Широкоэкранный режим', flag: 'widescreen' },
@@ -93,12 +186,303 @@ const GFX_TOGGLES: { key: string; label: string; flag: string; tooltip?: string 
   { key: 'tgui_fancy', label: 'Украшенный стиль TGUI', flag: 'tgui_fancy', tooltip: 'Использовать стилизованное оформление окон TGUI с закруглениями и тенями. Требует перезапуска клиента' },
   { key: 'tgui_lock', label: 'Блокировка окон TGUI', flag: 'tgui_lock', tooltip: 'Заблокировать возможность перемещать и изменять размер окон TGUI' },
   { key: 'hud_button_flashes', label: 'Мигание кнопок HUD', flag: 'hud_button_flashes', tooltip: 'Анимировать мигание кнопок в интерфейсе при переключении состояний' },
-  { key: 'chat_on_map', label: 'Руначат', flag: 'chat_on_map', tooltip: 'Показывать реплики персонажей непосредственно на карте, рядом с говорящим' },
-  { key: 'chat_on_map_looc', label: 'Руначат для LOOC', flag: 'chat_on_map_looc', tooltip: 'Показывать LOOC-сообщения в руначате на карте (требует включённого руначата)' },
-  { key: 'see_chat_non_mob', label: 'Руначат для не-мобов', flag: 'see_chat_non_mob', tooltip: 'Показывать руначат от объектов, структур и прочих не-мобов' },
-  { key: 'see_chat_emotes', label: 'Руначат для эмоутов', flag: 'see_chat_emotes', tooltip: 'Показывать эмоуты (*действия) персонажей в руначате на карте' },
   { key: 'mood_vignette', label: 'Виньетка плохого настроения', flag: 'mood_vignette', tooltip: 'Показывать затемнение экрана при низком уровне настроения и рассудка (всегда работает при депрессии)' },
 ];
+
+const GroupBox = (props: { title: string; children: ReactNode }) => (
+  <Box
+    style={{
+      border: '1px solid rgba(150, 150, 150, 0.18)',
+      borderRadius: '6px',
+      padding: '10px 14px 8px 14px',
+      background: 'rgba(255, 255, 255, 0.015)',
+    }}
+  >
+    <Box
+      mb={1.2}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        paddingBottom: '6px',
+        borderBottom: '1px solid rgba(150, 150, 150, 0.12)',
+      }}
+    >
+      <Box
+        style={{
+          width: '3px',
+          height: '14px',
+          background: '#6da6ff',
+          borderRadius: '2px',
+          opacity: 0.85,
+        }}
+      />
+      <Box
+        style={{
+          fontWeight: '600',
+          fontSize: '11px',
+          letterSpacing: '1px',
+          textTransform: 'uppercase',
+          color: '#6da6ff',
+        }}
+      >
+        {props.title}
+      </Box>
+    </Box>
+    {props.children}
+  </Box>
+);
+
+const SubTitle = (props: { children: ReactNode }) => (
+  <Stack.Item>
+    <Box mt={0.8} style={{ fontWeight: '600', opacity: 0.75 }}>
+      {props.children}
+    </Box>
+  </Stack.Item>
+);
+
+type Option = { value: number; label: string };
+
+type DropdownRowProps = {
+  label: string;
+  hint: string;
+  options: Option[];
+  value: number;
+  disabled?: boolean;
+  onSelect: (value: number) => void;
+};
+
+const DropdownRow = (props: DropdownRowProps) => {
+  const { label, hint, options, value, disabled, onSelect } = props;
+  const selected = options.find(o => o.value === value)?.label || options[0].label;
+  return (
+    <Stack.Item>
+      <Stack align="center" fill className="GamePreferences__row">
+        <Stack.Item grow basis={0}>
+          <div className="GamePreferences__label">{label}</div>
+          <div className="GamePreferences__hint">{hint}</div>
+        </Stack.Item>
+        <Stack.Item>
+          <Dropdown
+            width="160px"
+            disabled={disabled}
+            options={options.map(o => o.label)}
+            selected={selected}
+            onSelected={picked => {
+              const opt = options.find(o => o.label === picked);
+              if (opt) onSelect(opt.value);
+            }}
+          />
+        </Stack.Item>
+      </Stack>
+    </Stack.Item>
+  );
+};
+
+const RunechatSettings = () => {
+  const { act, data } = useBackend<GraphicsData>();
+  const setVal = (flag: string) => (value: number) => act('set_runechat_val', { flag, value });
+  const pixelFont = Number(data.runechat_font ?? 0) === 1;
+  const outline = Number(data.runechat_outline ?? 1);
+  const colorMode = Number(data.runechat_color_mode ?? 0);
+  const customColor = data.runechat_custom_color || '#ffffff';
+  const half = Math.ceil(RUNECHAT_SHOW_TOGGLES.length / 2);
+  const toggleRow = ({ key, label, flag, tooltip }: ToggleDef) => (
+    <PrefRow
+      key={key}
+      label={label}
+      checked={data[key]}
+      tooltip={tooltip}
+      onClick={() => act('toggle_gfx', { flag })}
+    />
+  );
+
+  return (
+    <GroupBox title="Руначат">
+      <Stack vertical>
+        <PrefRow
+          label="Реплики над головой"
+          checked={data.chat_on_map}
+          hint="Реплики персонажей на карте, над говорящим. Если выключить, остальные настройки руначата не действуют"
+          onClick={() => act('toggle_gfx', { flag: 'chat_on_map' })}
+        />
+        <SubTitle>Появление и уход</SubTitle>
+        <DropdownRow
+          label="Появление"
+          hint="Как реплика появляется над головой. Рывок крика и движение по состоянию говорящего выключаются отдельно - «Эффекты речи» в разделе «Что показывать»"
+          options={RUNECHAT_ANIM_OPTIONS}
+          value={Number(data.runechat_anim ?? 1)}
+          onSelect={value => act('set_runechat_anim', { value })}
+        />
+        <DropdownRow
+          label="Уход"
+          hint="Как реплика исчезает, когда её время вышло или её вытеснили новые"
+          options={RUNECHAT_EXIT_OPTIONS}
+          value={Number(data.runechat_exit ?? 0)}
+          onSelect={setVal('runechat_exit')}
+        />
+        <Stack.Item>
+          <Stack align="center" fill className="GamePreferences__row">
+            <Stack.Item grow basis={0}>
+              <div className="GamePreferences__label">Длительность</div>
+              <div className="GamePreferences__hint">Сколько реплика висит над головой, если её не вытеснили новые</div>
+            </Stack.Item>
+            <Stack.Item basis="160px">
+              <Slider
+                minValue={50}
+                maxValue={300}
+                step={25}
+                stepPixelSize={12}
+                value={Number(data.runechat_lifespan_percent ?? 100)}
+                format={value => `x${(value / 100).toFixed(2).replace(/\.?0+$/, '')}`}
+                onChange={(_, value) => act('set_runechat_val', { flag: 'runechat_lifespan_percent', value })}
+              />
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+        <DropdownRow
+          label="Реплик над одной головой"
+          hint="Сколько реплик держать над говорящим одновременно. Лишние старые сразу уходят"
+          options={RUNECHAT_STACK_OPTIONS}
+          value={Number(data.runechat_stack_limit ?? 0)}
+          onSelect={setVal('runechat_stack_limit')}
+        />
+        <SubTitle>Текст</SubTitle>
+        <DropdownRow
+          label="Размер текста"
+          hint={pixelFont ? 'Для Tiny5 размер не меняется' : 'Шёпот мельче обычной речи, кроме самого мелкого размера'}
+          options={RUNECHAT_SIZE_OPTIONS}
+          value={Number(data.runechat_text_size ?? 1)}
+          disabled={pixelFont}
+          onSelect={setVal('runechat_text_size')}
+        />
+        <DropdownRow
+          label="Шрифт"
+          hint="Tiny5 - пиксельный, у него один размер"
+          options={RUNECHAT_FONT_OPTIONS}
+          value={Number(data.runechat_font ?? 0)}
+          onSelect={setVal('runechat_font')}
+        />
+        <DropdownRow
+          label="Ширина реплики"
+          hint="Узкая 64 px, обычная 96 px, широкая 128 px. Длинная реплика переносится на новые строки"
+          options={RUNECHAT_WIDTH_OPTIONS}
+          value={Number(data.runechat_width ?? 1)}
+          onSelect={setVal('runechat_width')}
+        />
+        <DropdownRow
+          label="Цвет текста"
+          hint="По имени - у каждого говорящего свой цвет. Приглушённый - те же цвета, но бледнее. Свой - один цвет для всех"
+          options={RUNECHAT_COLOR_MODE_OPTIONS}
+          value={colorMode}
+          onSelect={setVal('runechat_color_mode')}
+        />
+        {colorMode === 1 && (
+          <Stack.Item>
+            <Stack align="center" fill className="GamePreferences__row">
+              <Stack.Item grow basis={0}>
+                <div className="GamePreferences__label">Свой цвет</div>
+                <div className="GamePreferences__hint">Курсив и эмоуты чуть темнее этого цвета</div>
+              </Stack.Item>
+              <Stack.Item>
+                <ColorPicker
+                  value={/^#[0-9a-fA-F]{6}$/.test(customColor) ? customColor : '#ffffff'}
+                  width="22px"
+                  height="22px"
+                  tooltip="Свой цвет"
+                  onCommit={value => act('set_runechat_color', { value })}
+                />
+              </Stack.Item>
+              <Stack.Item shrink={0} basis="80px">
+                <Input
+                  width="80px"
+                  value={customColor}
+                  onChange={(e, value) => act('set_runechat_color', { value })}
+                />
+              </Stack.Item>
+            </Stack>
+          </Stack.Item>
+        )}
+        <SubTitle>Читаемость</SubTitle>
+        <DropdownRow
+          label="Подложка"
+          hint="Тень ложится под буквы, плашка - тёмный прямоугольник под всей репликой"
+          options={RUNECHAT_BACKDROP_OPTIONS}
+          value={Number(data.runechat_backdrop ?? 0)}
+          onSelect={setVal('runechat_backdrop')}
+        />
+        <DropdownRow
+          label="Обводка"
+          hint="Контур вокруг букв. Без него текст тоньше, но теряется на светлом полу"
+          options={RUNECHAT_OUTLINE_OPTIONS}
+          value={outline}
+          onSelect={setVal('runechat_outline')}
+        />
+        <DropdownRow
+          label="Цвет обводки"
+          hint={outline === 0 ? 'Обводка выключена' : '«В тон текста» - тёмный оттенок цвета самой реплики'}
+          options={RUNECHAT_OUTLINE_COLOR_OPTIONS}
+          value={Number(data.runechat_outline_color ?? 0)}
+          disabled={outline === 0}
+          onSelect={setVal('runechat_outline_color')}
+        />
+        <Stack.Item>
+          <Stack align="center" fill className="GamePreferences__row">
+            <Stack.Item grow basis={0}>
+              <div className="GamePreferences__label">Непрозрачность</div>
+              <div className="GamePreferences__hint">Шёпот, грусть и приглушённая речь станут ещё прозрачнее</div>
+            </Stack.Item>
+            <Stack.Item basis="160px">
+              <Slider
+                minValue={40}
+                maxValue={100}
+                step={10}
+                stepPixelSize={20}
+                value={Number(data.runechat_opacity ?? 100)}
+                format={value => `${value}%`}
+                onChange={(_, value) => act('set_runechat_val', { flag: 'runechat_opacity', value })}
+              />
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+        <SubTitle>Что показывать</SubTitle>
+        <Stack.Item>
+          <Stack fill>
+            <Stack.Item basis="50%">
+              <Stack vertical>{RUNECHAT_SHOW_TOGGLES.slice(0, half).map(toggleRow)}</Stack>
+            </Stack.Item>
+            <Stack.Item basis="50%">
+              <Stack vertical>{RUNECHAT_SHOW_TOGGLES.slice(half).map(toggleRow)}</Stack>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+        <Stack.Item>
+          <Stack align="center" fill className="GamePreferences__row">
+            <Stack.Item grow basis={0}>
+              <div className="GamePreferences__label">Пример реплики</div>
+              <div className="GamePreferences__hint">
+                {data.runechat_preview_available
+                  ? 'Реплика с текущими настройками появится над вашим персонажем, её увидите только вы'
+                  : 'Доступно, когда персонаж на карте'}
+              </div>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="comment"
+                width="160px"
+                textAlign="center"
+                disabled={!data.runechat_preview_available}
+                onClick={() => act('runechat_preview')}
+              >
+                Показать пример
+              </Button>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+      </Stack>
+    </GroupBox>
+  );
+};
 
 export const GraphicsSection = (props) => {
   const { act, data } = useBackend<GraphicsData>();
@@ -111,9 +495,6 @@ export const GraphicsSection = (props) => {
   const selectedQuality = LIGHTING_QUALITY_OPTIONS.find(o => o.value === Number(data.lighting_quality ?? 1))?.label || 'Качественно';
   const isFastMode = Number(data.lighting_quality ?? 1) === 0;
   const selectedDepth = MULTIZ_DEPTH_OPTIONS.find(o => o.value === Number(data.multiz_performance ?? -1));
-  const selectedRunechatAnim = RUNECHAT_ANIM_OPTIONS.find(
-    o => o.value === Number(data.runechat_anim ?? 1),
-  )?.label || RUNECHAT_ANIM_OPTIONS[1].label;
   const selectedUiStyle = UI_STYLE_OPTIONS.includes(data.UI_style) ? data.UI_style : 'Operative';
 
   const mid = Math.ceil(GFX_TOGGLES.length / 2);
@@ -215,45 +596,7 @@ export const GraphicsSection = (props) => {
         </Stack>
       </Stack.Item>
       <Stack.Item>
-        <Box
-          style={{
-            border: '1px solid rgba(150, 150, 150, 0.18)',
-            borderRadius: '6px',
-            padding: '10px 14px 8px 14px',
-            background: 'rgba(255, 255, 255, 0.015)',
-          }}
-        >
-          <Box
-            mb={1.2}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              paddingBottom: '6px',
-              borderBottom: '1px solid rgba(150, 150, 150, 0.12)',
-            }}
-          >
-            <Box
-              style={{
-                width: '3px',
-                height: '14px',
-                background: '#6da6ff',
-                borderRadius: '2px',
-                opacity: 0.85,
-              }}
-            />
-            <Box
-              style={{
-                fontWeight: '600',
-                fontSize: '11px',
-                letterSpacing: '1px',
-                textTransform: 'uppercase',
-                color: '#6da6ff',
-              }}
-            >
-              Освещение
-            </Box>
-          </Box>
+        <GroupBox title="Освещение">
           <Stack vertical>
             <Stack.Item>
               <Stack align="center" fill className="GamePreferences__row">
@@ -364,26 +707,10 @@ export const GraphicsSection = (props) => {
               </Stack>
             </Stack.Item>
           </Stack>
-        </Box>
+        </GroupBox>
       </Stack.Item>
       <Stack.Item>
-        <Stack align="center" fill className="GamePreferences__row">
-          <Stack.Item grow basis={0}>
-            <div className="GamePreferences__label">Анимация руначата</div>
-            <div className="GamePreferences__hint">Как появляются сообщения над головами персонажей</div>
-          </Stack.Item>
-          <Stack.Item>
-            <Dropdown
-              width="160px"
-              options={RUNECHAT_ANIM_OPTIONS.map(o => o.label)}
-              selected={selectedRunechatAnim}
-              onSelected={value => {
-                const opt = RUNECHAT_ANIM_OPTIONS.find(o => o.label === value);
-                if (opt) act('set_runechat_anim', { value: opt.value });
-              }}
-            />
-          </Stack.Item>
-        </Stack>
+        <RunechatSettings />
       </Stack.Item>
       <Stack.Item>
         <Stack fill align="center">

@@ -22,6 +22,20 @@ export const MESSAGE_SAVE_INTERVAL = 300000;
 export const MESSAGE_PRUNE_INTERVAL = 60000;
 export const COMBINE_MAX_MESSAGES = 5;
 export const COMBINE_MAX_TIME_WINDOW = 5000;
+// Склейка повторов: depth - сколько последних сообщений вкладки смотреть,
+// window - сколько мс после первого такого сообщения (0 - без ограничения).
+export const COMBINE_SCOPES = [
+  { id: 'adjacent', name: 'Только подряд', depth: 1 },
+  { id: 'recent5', name: 'Последние 5', depth: COMBINE_MAX_MESSAGES },
+  { id: 'recent20', name: 'Последние 20', depth: 20 },
+];
+export const COMBINE_WINDOWS = [
+  { id: COMBINE_MAX_TIME_WINDOW, name: '5 секунд' },
+  { id: 30000, name: '30 секунд' },
+  { id: 60000, name: 'Минута' },
+  { id: 0, name: 'Без ограничения' },
+];
+export const COMBINE_DEFAULT_SCOPE = 'recent5';
 export const IMAGE_RETRY_DELAY = 250;
 export const IMAGE_RETRY_MAX_DELAY = 4000;
 export const IMAGE_RETRY_LIMIT = 10;

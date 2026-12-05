@@ -197,7 +197,7 @@
 		var/mob/last = get_mob_by_ckey(nadeassembly.fingerprintslast)
 		antag_training_game_log(detonation_turf, "grenade primed by an assembly, attached by [ADMIN_LOOKUPFLW(M)] and last touched by [ADMIN_LOOKUPFLW(last)] ([nadeassembly.a_left.name] and [nadeassembly.a_right.name]) at [ADMIN_VERBOSEJMP(detonation_turf)]</a>.", "grenade primed by an assembly, attached by [key_name(M)] and last touched by [key_name(last)] ([nadeassembly.a_left.name] and [nadeassembly.a_right.name]) at [AREACOORD(detonation_turf)]")
 
-	log_game("A grenade detonated at [AREACOORD(detonation_turf)]")
+	log_grief("Chem grenade detonated at [AREACOORD(detonation_turf)]")
 
 	update_mob()
 
@@ -309,7 +309,7 @@
 		antag_training_game_log(DT, "grenade primed by an assembly at [AREACOORD(DT)], attached by [ADMIN_LOOKUPFLW(M)] and last touched by [ADMIN_LOOKUPFLW(last)] ([nadeassembly.a_left.name] and [nadeassembly.a_right.name])</a>.", "grenade primed by an assembly at [AREACOORD(DT)], attached by [key_name(M)] and last touched by [key_name(last)] ([nadeassembly.a_left.name] and [nadeassembly.a_right.name])")
 	else
 		addtimer(CALLBACK(src, PROC_REF(prime)), det_time)
-	log_game("A grenade detonated at [AREACOORD(DT)]")
+	log_grief("Chem grenade detonated at [AREACOORD(DT)]")
 	return TRUE
 
 

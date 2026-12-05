@@ -156,7 +156,7 @@
 	var/message = "[ADMIN_LOOKUPFLW(user)] primed a combustible lemon for detonation at [ADMIN_VERBOSEJMP(user)]"
 	add_bomber_message(message)
 	message_admins(message)
-	log_game("[key_name(user)] primed a combustible lemon for detonation at [AREACOORD(user)].")
+	log_grief("[key_name(user)] primed a combustible lemon for detonation at [AREACOORD(user)]")
 	if(iscarbon(user))
 		var/mob/living/carbon/C = user
 		C.throw_mode_on()

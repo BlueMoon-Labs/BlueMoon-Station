@@ -226,6 +226,8 @@ GLOBAL_LIST_EMPTY(explosions)
 	if(!in_training)
 		SSblackbox.record_feedback("associative", "explosion", 1, list("dev" = devastation_range, "heavy" = heavy_impact_range, "light" = light_impact_range, "flash" = flash_range, "flame" = flame_range, "orig_dev" = orig_dev_range, "orig_heavy" = orig_heavy_range, "orig_light" = orig_light_range, "x" = x0, "y" = y0, "z" = z0, "area" = areatype.type, "time" = TIME_STAMP("YYYY-MM-DD hh:mm:ss", 1)))
 
+	log_grief("Explosion at [AREACOORD(epicenter)] sizes(dev=[devastation_range],heavy=[heavy_impact_range],light=[light_impact_range],flame=[flame_range],flash=[flash_range]) orig(dev=[orig_dev_range],heavy=[orig_heavy_range],light=[orig_light_range]) attacker=[explosion_attacker ? key_name(explosion_attacker) : "null"] source=[explosion_source ? "[explosion_source]" : "null"]")
+
 	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
 	// Stereo users will also hear the direction of the explosion!
 

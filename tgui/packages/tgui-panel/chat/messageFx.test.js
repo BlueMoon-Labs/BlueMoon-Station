@@ -1,4 +1,4 @@
-import { getBlockFxClasses, SETTLE_KEEP, settleOldMessages } from './messageFx';
+import { getBlockFxClasses, SETTLE_KEEP, settleOldMessages, SPEECH_STATE_CLASSES, SPEECH_STATE_EFFECTS } from './messageFx';
 
 const makeNode = html => {
   const node = document.createElement('div');
@@ -15,6 +15,31 @@ describe('getBlockFxClasses', () => {
   test('dizzy listener gives sway', () => {
     expect(getBlockFxClasses(makeNode('<span class="hear_dizzy">a</span>')))
       .toEqual(['ChatMessage--fx-sway']);
+  });
+  test('cheerful speech gives hop, cheerful yell also shakes', () => {
+    expect(getBlockFxClasses(makeNode(
+      '<span class="cheerful_speech">a</span>')))
+      .toEqual(['ChatMessage--fx-hop']);
+    expect(getBlockFxClasses(makeNode(
+      '<span class="yell"><span class="cheerful_speech">A!</span></span>')))
+      .toEqual(['ChatMessage--fx-hop', 'ChatMessage--fx-shake']);
+  });
+  test.each(SPEECH_STATE_CLASSES)('real %s on the same span stops the hop', state => {
+    expect(getBlockFxClasses(makeNode(
+      '<span class="' + state + ' cheerful_speech">a</span>'))).toEqual([]);
+    expect(getBlockFxClasses(makeNode('<span class="' + state
+      + '">a</span> <span class="cheerful_speech">b</span>')))
+      .toEqual(['ChatMessage--fx-hop']);
+  });
+  test.each(SPEECH_STATE_CLASSES)('switched off %s keeps the hop', state => {
+    const root = document.createElement('div');
+    root.className = 'Chat Chat--fxOff-' + SPEECH_STATE_EFFECTS[state];
+    expect(getBlockFxClasses(makeNode(
+      '<span class="' + state + ' cheerful_speech">a</span>'), root))
+      .toEqual(['ChatMessage--fx-hop']);
+    const other = SPEECH_STATE_CLASSES.find(cls => cls !== state);
+    expect(getBlockFxClasses(makeNode('<span class="' + state + ' ' + other
+      + ' cheerful_speech">a</span>'), root)).toEqual([]);
   });
   test('plain text gives nothing', () => {
     expect(getBlockFxClasses(makeNode('<span class="say">a</span>')))

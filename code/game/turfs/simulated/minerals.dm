@@ -568,9 +568,9 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 		var/notify_admins = !is_mining_level(z)
 
 		if(!triggered_by_explosion)
-			log_game("[key_name(user)] has triggered a gibtonite deposit reaction at [AREACOORD(bombturf)].")
+			log_grief("[key_name(user)] triggered a gibtonite deposit reaction at [AREACOORD(bombturf)]")
 		else
-			log_game("An explosion has triggered a gibtonite deposit reaction at [AREACOORD(bombturf)]")
+			log_grief("Explosion triggered a gibtonite deposit reaction at [AREACOORD(bombturf)]")
 
 		countdown(notify_admins)
 

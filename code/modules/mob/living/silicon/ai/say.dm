@@ -51,7 +51,12 @@
 		else
 			padloc = "(UNKNOWN)"
 		src.log_talk(message, LOG_SAY, tag="HOLOPAD in [padloc]")
-		send_speech(message, 7, T, "robot", message_language = language)
+		var/use_manner = speech_manner && message[1] != "!"
+		if(use_manner)
+			message = apply_speech_manner(message, language)
+		send_speech(message, 7, T, "robot", get_speech_spans(language, with_manner = use_manner), message_language = language)
+		if(use_manner)
+			speech_manner_spoken()
 		to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> <span class='message robot'>\"[message]\"</span></span></i>")
 	else
 		to_chat(src, "No holopad connected.")

@@ -4,12 +4,20 @@ import {
   sendMessage,
 } from 'tgui/backend';
 
+import { MESSAGE_TYPES } from './chat/constants';
 import {
   flushSaveToServer,
   forgetSentState,
+  PANEL_STATE_MAX_BYTES,
   scheduleSaveToServer,
   serverStateMiddleware,
+  utf8Length,
 } from './serverState';
+import { CHANNEL_TYPES, GAME_EFFECTS, MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLE_FONTS, MESSAGE_STYLES, TYPE_ANIM_KEYFRAMES } from './settings/constants';
+import { createHighlightSet, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX } from './settings/highlightSets';
+import { RADIO_JOB_IDS } from './settings/radioJobs';
+import { settingsReducer } from './settings/reducer';
+import { PRESETS_MAX_BYTES } from './settings/userPresets';
 
 jest.mock('tgui/backend', () => ({
   backendCreatePayloadQueue: jest.fn(payload => ({
@@ -28,6 +36,7 @@ const createStore = ({
   dispatch = jest.fn(),
   highlightText = '',
   queues = {},
+  serverSaveError = 0,
 } = {}) => ({
   dispatch,
   getState: () => ({
@@ -39,6 +48,7 @@ const createStore = ({
       theme: 'default',
       view: {
         visible: false,
+        serverSaveError,
       },
       highlightText,
       highlightColor: '#ffdd44',
@@ -117,6 +127,44 @@ describe('tgui panel serverState', () => {
   // 30-34% всего дрифта тик-спайков. Серверный гард "состояние не изменилось - не пиши"
   // не мог сработать никогда, потому что savedAt рос на каждой сборке payload'а и
   // строка всегда отличалась.
+  test('counts bytes like BYOND length()', () => {
+    expect(utf8Length('abc')).toBe(3);
+    expect(utf8Length('Жук')).toBe(6);
+    expect(utf8Length('\u20ac')).toBe(3);
+    expect(utf8Length('\ud83d\ude00')).toBe(4);
+  });
+
+  test('a state over the server limit is not sent and shows the warning', () => {
+    const dispatch = jest.fn();
+    const store = createStore({ dispatch, highlightText: 'Ж'.repeat(8200) });
+
+    flushSaveToServer(store);
+
+    expect(global.Byond.topic).not.toHaveBeenCalled();
+    expect(backendCreatePayloadQueue).not.toHaveBeenCalled();
+    expect(dispatch).toHaveBeenCalledTimes(1);
+    const { type, payload } = dispatch.mock.calls[0][0];
+    expect(type).toBe('settings/serverSaveError');
+    expect(payload).toBeGreaterThan(PANEL_STATE_MAX_BYTES);
+  });
+
+  test('a state that fits clears the warning and goes out', () => {
+    const dispatch = jest.fn();
+    const store = createStore({ dispatch, serverSaveError: 20000 });
+
+    flushSaveToServer(store);
+
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'settings/serverSaveError', payload: 0 });
+    expect(global.Byond.topic).toHaveBeenCalledTimes(1);
+  });
+
+  test('no clearing dispatch while there is nothing to clear', () => {
+    const dispatch = jest.fn();
+    flushSaveToServer(createStore({ dispatch }));
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
   test('skips the round trip when the persisted state has not changed', () => {
     const store = createStore({
       highlightText: 'unchanged-marker',
@@ -341,5 +389,55 @@ describe('tgui panel serverState', () => {
     expect(resent.savedAt).toBe(failed.savedAt);
 
     consoleSpy.mockRestore();
+  });
+
+  // Худший случай: всё оформление изменено, пресеты под потолок, все наборы
+  // и списки скрытия до предела кириллицей, три вкладки со всеми каналами.
+  test('the fullest panel state still fits the server limit with room', () => {
+    const longest = ids => ids.reduce((a, b) => (b.length > a.length ? b : a));
+    const pad = 'x'.repeat(PRESETS_MAX_BYTES);
+    const presets = [{ id: 1, name: 'п', data: { pad } }];
+    presets[0].data.pad = pad.slice(utf8Length(JSON.stringify(presets))
+      - PRESETS_MAX_BYTES);
+    expect(utf8Length(JSON.stringify(presets))).toBe(PRESETS_MAX_BYTES);
+    const styleEntry = { color: '#123456', disabled: false, size: 150,
+      font: longest(MESSAGE_STYLE_FONTS.map(font => font.id)),
+      anim: longest(MESSAGE_STYLE_ANIMATIONS.map(anim => anim.id)) };
+    const typeEntry = { border: '#123456', tint: true, flash: true,
+      anim: longest(Object.keys(TYPE_ANIM_KEYFRAMES)) };
+    const settings = {
+      ...settingsReducer(undefined, { type: 'init' }),
+      fontFamily: 'x'.repeat(64),
+      styleOverrides: Object.fromEntries(MESSAGE_STYLES.map(style => (
+        [style.id, styleEntry]))),
+      typeOverrides: Object.fromEntries(CHANNEL_TYPES.map(channel => (
+        [channel.type, typeEntry]))),
+      gameEffects: Object.fromEntries(GAME_EFFECTS.map(fx => [fx.id, false])),
+      radioJobColors: Object.fromEntries(RADIO_JOB_IDS.map(id => [id, '#123456'])),
+      appearancePresets: presets,
+      highlightSets: Array.from({ length: HIGHLIGHT_SET_LIMIT }, (_, i) => (
+        createHighlightSet(i + 1, { text: 'ж'.repeat(HIGHLIGHT_TEXT_MAX) }))),
+      filterWords: 'ж'.repeat(FILTER_TEXT_MAX),
+      filterNames: 'ж'.repeat(FILTER_TEXT_MAX),
+    };
+    const page = id => ({ id, name: 'Вкладка ' + id,
+      acceptedTypes: Object.fromEntries(MESSAGE_TYPES.map(t => [t.type, true])) });
+    const store = {
+      dispatch: jest.fn(),
+      getState: () => ({
+        backend: { outgoingPayloadQueues: {} },
+        settings,
+        chat: { version: 5, currentPageId: 'a', pages: ['a', 'b', 'c'],
+          pageById: { a: page('a'), b: page('b'), c: page('c') } },
+      }),
+    };
+
+    flushSaveToServer(store);
+
+    expect(store.dispatch).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'settings/serverSaveError' }));
+    const chunks = backendCreatePayloadQueue.mock.calls[0][0].chunks;
+    expect(utf8Length(chunks.join('')))
+      .toBeLessThanOrEqual(PANEL_STATE_MAX_BYTES - 1024);
   });
 });
