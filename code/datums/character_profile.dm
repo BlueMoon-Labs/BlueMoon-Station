@@ -402,12 +402,16 @@ GLOBAL_LIST_EMPTY(cached_previews)
 	if(M.mind)
 		data["silicon_flavor_text"] = format_text("silicon_flavor_text", M.mind.silicon_flavor_text)
 		data["oocnotes"] = format_text("oocnotes", M.mind.ooc_notes)
-		var/list/headshot_links = M.mind.headshot_links.Copy() || list()
-		if(M.mind.auto_borg_headshot && user?.client)
-			var/auto_headshot = icon2html(M, user.client, M.icon_state, SOUTH, 1, FALSE, TRUE)
-			if(auto_headshot)
-				headshot_links.Insert(1, auto_headshot)
-				data["auto_headshot_url"] = auto_headshot
+		var/list/headshot_links
+		if(M.mind.auto_borg_headshot)
+			headshot_links = list()
+			if(user?.client)
+				var/auto_headshot = icon2html(M, user.client, M.icon_state, SOUTH, 1, FALSE, TRUE)
+				if(auto_headshot)
+					headshot_links += auto_headshot
+					data["auto_headshot_url"] = auto_headshot
+		else
+			headshot_links = M.mind.headshot_links.Copy() || list()
 		data["headshot_links"] = headshot_links
 	if(M.client?.prefs)
 		var/datum/preferences/prefs = M.client.prefs
