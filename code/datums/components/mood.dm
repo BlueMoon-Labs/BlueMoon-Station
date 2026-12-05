@@ -390,6 +390,11 @@
 		HandleCharge(L)
 	if(HAS_TRAIT(L, TRAIT_NOHUNGER))
 		return FALSE //no mood events for nutrition
+	if(isrobotic(L) && ishuman(L))
+		var/mob/living/carbon/human/H = L
+		if(H.synth_battery && !QDELETED(H.synth_battery))
+			HandleSynthCharge(H)
+			return
 	switch(L.nutrition)
 		if(NUTRITION_LEVEL_FULL to INFINITY)
 			if(!(HAS_TRAIT(L, TRAIT_INCUBUS) || HAS_TRAIT(L, TRAIT_SUCCUBUS)))
@@ -420,6 +425,19 @@
 			add_event(null, "thirst", /datum/mood_event/thirsty)
 		if(0 to THIRST_LEVEL_PARCHED)
 			add_event(null, "thirst", /datum/mood_event/dehydrated)
+
+/// Настроение синтетика привязано к проценту заряда батареи и использует те же пороги,
+/// что и диагностика HUD: низкий заряд до 20%, средний до 60%, высокий выше.
+/datum/component/mood/proc/HandleSynthCharge(mob/living/carbon/human/H)
+	switch(H.synth_battery.percent())
+		if(0 to 20)
+			add_event(null, "nutrition", /datum/mood_event/starving)
+		if(20 to 60)
+			clear_event(null, "nutrition")
+		if(100 to INFINITY)
+			add_event(null, "nutrition", /datum/mood_event/wellfed)
+		else
+			add_event(null, "nutrition", /datum/mood_event/fed)
 
 /datum/component/mood/proc/HandleCharge(mob/living/carbon/human/H)
 	var/datum/species/ethereal/E = H.dna.species
