@@ -136,6 +136,33 @@
 	new /obj/item/modkit/fluff_m_9922_helmet_kit(src)
 	new /obj/item/modkit/fluff_m_9922_suit_kit(src)
 
+#define B56_AT_TAIL_STATES list( \
+	"Cat" = "sec_b56_cat", \
+	"Cat, Alt" = "sec_b56_cat", \
+	"Cat, Big" = "sec_b56_cat", \
+	"Leopard Tail" = "sec_b56_cat", \
+	"Lynx" = "sec_b56_cat", \
+	"Tiger" = "sec_b56_cat", \
+	"Dark Tiger" = "sec_b56_cat", \
+	"Light Tiger" = "sec_b56_cat", \
+	"Large Cat (Plain)" = "sec_b56_cat", \
+	"Large Cat (Painted Tip)" = "sec_b56_cat", \
+	"Large Cat (Striped)" = "sec_b56_cat", \
+	"Large Cat (Circles)" = "sec_b56_cat", \
+	"Large Cat (Covered)" = "sec_b56_cat", \
+	"Australian shepherd" = "sec_b56_vulp", \
+	"Fennec" = "sec_b56_vulp", \
+	"Fox" = "sec_b56_vulp", \
+	"Fox (Alt 3)" = "sec_b56_vulp", \
+	"Fox alt" = "sec_b56_vulp", \
+	"Fox SoftTip" = "sec_b56_vulp", \
+	"Husky" = "sec_b56_vulp", \
+	"Lab" = "sec_b56_vulp", \
+	"RadFox" = "sec_b56_vulp", \
+	"Shepherd" = "sec_b56_vulp", \
+	"Wolf" = "sec_b56_vulp", \
+)
+
 /obj/item/clothing/head/helmet/space/hardsuit/security/b56_at
 	name = "Hardsuit B56-At Helmet"
 	desc = "Шлем боевого скафандра B56-At со встроенным фонарём. Предназначен для боевых единиц Атараксии."
@@ -163,8 +190,12 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/suit/space/hardsuit/security/b56_a
 
 /obj/item/clothing/suit/space/hardsuit/security/b56_at/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
 	if(!isinhands && ishuman(loc))
-		tail_state = get_b56_at_tail_state(loc)
+		tail_state = get_tail_overlay_state(loc)
 	return ..()
+
+/obj/item/clothing/suit/space/hardsuit/security/b56_at/proc/get_tail_overlay_state(mob/living/carbon/human/wearer)
+	var/static/list/tail_states = B56_AT_TAIL_STATES
+	return tail_states[wearer.dna?.features["mam_tail"]]
 
 /obj/item/clothing/head/helmet/space/hardsuit/blue_shield/b56_at
 	name = "Hardsuit B56-At Helmet"
@@ -193,37 +224,14 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/suit/space/hardsuit/blue_shield/b5
 
 /obj/item/clothing/suit/space/hardsuit/blue_shield/b56_at/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
 	if(!isinhands && ishuman(loc))
-		tail_state = get_b56_at_tail_state(loc)
+		tail_state = get_tail_overlay_state(loc)
 	return ..()
 
-/proc/get_b56_at_tail_state(mob/living/carbon/human/wearer)
-	var/static/list/tail_states = list(
-		"Cat" = "sec_b56_cat",
-		"Cat, Alt" = "sec_b56_cat",
-		"Cat, Big" = "sec_b56_cat",
-		"Leopard Tail" = "sec_b56_cat",
-		"Lynx" = "sec_b56_cat",
-		"Tiger" = "sec_b56_cat",
-		"Dark Tiger" = "sec_b56_cat",
-		"Light Tiger" = "sec_b56_cat",
-		"Large Cat (Plain)" = "sec_b56_cat",
-		"Large Cat (Painted Tip)" = "sec_b56_cat",
-		"Large Cat (Striped)" = "sec_b56_cat",
-		"Large Cat (Circles)" = "sec_b56_cat",
-		"Large Cat (Covered)" = "sec_b56_cat",
-		"Australian shepherd" = "sec_b56_vulp",
-		"Fennec" = "sec_b56_vulp",
-		"Fox" = "sec_b56_vulp",
-		"Fox (Alt 3)" = "sec_b56_vulp",
-		"Fox alt" = "sec_b56_vulp",
-		"Fox SoftTip" = "sec_b56_vulp",
-		"Husky" = "sec_b56_vulp",
-		"Lab" = "sec_b56_vulp",
-		"RadFox" = "sec_b56_vulp",
-		"Shepherd" = "sec_b56_vulp",
-		"Wolf" = "sec_b56_vulp",
-	)
+/obj/item/clothing/suit/space/hardsuit/blue_shield/b56_at/proc/get_tail_overlay_state(mob/living/carbon/human/wearer)
+	var/static/list/tail_states = B56_AT_TAIL_STATES
 	return tail_states[wearer.dna?.features["mam_tail"]]
+
+#undef B56_AT_TAIL_STATES
 
 /obj/item/modkit/b56_at
 	name = "Hardsuit B56-At Modkit"
