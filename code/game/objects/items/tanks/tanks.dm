@@ -320,7 +320,7 @@
 			return
 		if(!istype(src.loc, /obj/item/transfer_valve))
 			message_admins("Explosive tank rupture! Last key to touch the tank was [src.fingerprintslast].")
-			log_game("Explosive tank rupture! Last key to touch the tank was [src.fingerprintslast].")
+			log_grief("Explosive tank rupture! Last key to touch tank: [src.fingerprintslast || "null"] at [AREACOORD(epicenter || get_turf(src))]")
 		//Give the gas a chance to build up more pressure through reacting
 		for(var/i in 1 to TANK_POST_FRAGMENT_REACTIONS)
 			air_contents.react(src)
@@ -336,8 +336,11 @@
 
 		explosion(epicenter, round(range*0.25), round(range*0.5), round(range), round(range*1.5), attacker = tank_attacker)
 		if(istype(src.loc, /obj/item/transfer_valve))
+			var/obj/item/transfer_valve/TV = src.loc
+			log_grief("TTV explosion at [AREACOORD(epicenter)] range~[round(range,0.01)] (dev=[round(range*0.25)],heavy=[round(range*0.5)],light=[round(range)],flash=[round(range*1.5)]) tank_last=[src.fingerprintslast || "null"] valve_last=[TV.fingerprintslast || "null"] attacker=[tank_attacker ? key_name(tank_attacker) : "null"]")
 			qdel(src.loc)
 		else
+			log_grief("Tank explosion at [AREACOORD(epicenter)] ranges(dev=[round(range*0.25)],heavy=[round(range*0.5)],light=[round(range)]) last_touch=[src.fingerprintslast || "unknown"] attacker=[tank_attacker ? key_name(tank_attacker) : "null"]")
 			qdel(src)
 
 	else if(pressure > TANK_RUPTURE_PRESSURE || temperature > TANK_MELT_TEMPERATURE)
