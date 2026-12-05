@@ -86,59 +86,9 @@
 	new_mob.reset_perspective(null)
 	return TRUE
 
-/// Alien queen — single ghost role.
-/datum/shuttle_event/simple_spawner/player_controlled/alien_queen
-	name = "Королева ксеноморфов"
-	spawning_list = list(/mob/living/carbon/alien/humanoid/royal/queen = 1)
-	spawning_flags = SHUTTLE_EVENT_HIT_SHUTTLE
-	event_probability = 10
-	spawn_probability_per_process = 10
-	activation_fraction = 0.5
-	spawn_anyway_if_no_player = FALSE
-	ghost_alert_string = "Хотите сыграть за королеву ксеноморфов у шаттла?"
-	remove_from_list_when_spawned = TRUE
-	self_destruct_when_empty = TRUE
-	role_type = ROLE_ALIEN
-
 /datum/shuttle_event/simple_spawner/player_controlled/human
 	name = "Человек (игрок)"
 	admin_forceable = FALSE
-
-/// Up to nine ghost-controlled carp — one poll, full wave.
-/datum/shuttle_event/simple_spawner/player_controlled/carp
-	name = "Космические карпы (игроки)"
-	spawning_list = list(
-		/mob/living/simple_animal/hostile/carp = 10,
-		/mob/living/simple_animal/hostile/carp/megacarp = 2,
-		/mob/living/simple_animal/hostile/carp/ranged = 2,
-		/mob/living/simple_animal/hostile/carp/ranged/chaos = 1,
-	)
-	spawning_flags = SHUTTLE_EVENT_HIT_SHUTTLE
-	event_probability = 20
-	spawn_probability_per_process = 10
-	activation_fraction = 0.4
-	spawn_anyway_if_no_player = TRUE
-	ghost_alert_string = "Хотите сыграть за космического карпа у эвакуационного шаттла?"
-	remove_from_list_when_spawned = TRUE
-	self_destruct_when_empty = TRUE
-	role_type = ROLE_SENTIENCE
-	var/max_carp_spawns = 9
-
-/datum/shuttle_event/simple_spawner/player_controlled/carp/get_batch_poll_message(count)
-	return "[ghost_alert_string] (До [count] карпов. Вы не вернётесь в прежнее тело!)"
-
-/datum/shuttle_event/simple_spawner/player_controlled/carp/New(obj/docking_port/mobile/port)
-	var/list/template = list(
-		/mob/living/simple_animal/hostile/carp = 10,
-		/mob/living/simple_animal/hostile/carp/megacarp = 2,
-		/mob/living/simple_animal/hostile/carp/ranged = 2,
-		/mob/living/simple_animal/hostile/carp/ranged/chaos = 1,
-	)
-	spawning_list.Cut()
-	for(var/j in 1 to max_carp_spawns)
-		var/chosen_type = pickweight(template)
-		spawning_list[chosen_type] = (spawning_list[chosen_type] || 0) + 1
-	. = ..(port)
 
 /// ERT MOPP — ghost roles via supply pod, 5 seconds after the shuttle docks at the station.
 /datum/shuttle_event/simple_spawner/player_controlled/human_shuttle/ert_mopp
