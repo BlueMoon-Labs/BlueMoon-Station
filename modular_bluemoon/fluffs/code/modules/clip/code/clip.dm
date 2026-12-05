@@ -1,10 +1,7 @@
-// CLIP faction wardrobe (personal skins).
-// Одежда (форма, пальто, пояса, очки, перчатки, маска) выдаётся через лодаут.
-// Скафандры, шлемы, био-костюмы, броня riot и меха меняют внешний вид через улучшалки (коробка CLIP kit).
-// Улучшалки меняют ТОЛЬКО внешний вид предмета (иконка, спрайт на персонаже, название): броня и все остальные параметры
-// остаются теми, что были у вещи до переделки.
-//
-// Иконки: modular_bluemoon/fluffs/code/modules/clip/items/obj/*.dmi (предметы) и items/mob/*.dmi (на персонаже).
+
+// Одежда (форма, пальто, очки, перчатки) обычная, без особых параметров, и выдаётся через лодаут.
+// Улучшалки (коробка CLIP kit) меняют ТОЛЬКО внешний вид ригов (скафандров) и мехов, больше ничего.
+// Броня и все остальные параметры вещи остаются теми, что были до переделки.
 
 
 // //////////////////////////////////////////////////////// uniforms
@@ -91,38 +88,9 @@
 	item_state = "clip_trenchcoat"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
-// //////////////////////////////////////////////////////// belts, eyes, hands, mask
+// //////////////////////////////////////////////////////// eyes, hands, mask (очки и перчатки обычные, без параметров)
 
-/obj/item/storage/belt/military/clip_webbing
-	name = "CLIP webbing"
-	desc = "Набор разгрузки в цветах CLIP."
-	icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/belt.dmi'
-	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/belt.dmi'
-	icon_state = "clipwebbing"
-	item_state = "clipwebbing"
-
-// Ограничение: пояс доступен с начала раунда, поэтому вместимость урезана относительно обычной разгрузки.
-// Подправьте max_items / max_combined_w_class, если нужно иначе.
-/obj/item/storage/belt/military/clip_webbing/ComponentInitialize()
-	. = ..()
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	STR.max_items = 5
-	STR.max_w_class = WEIGHT_CLASS_SMALL
-	STR.max_combined_w_class = 10
-
-/obj/item/storage/belt/military/clip_webbing/alt
-	name = "CLIP webbing (alt)"
-	icon_state = "clipwebbing-alt"
-	item_state = "clipwebbing-alt"
-
-/obj/item/storage/belt/military/clip_webbing/med
-	name = "CLIP medical webbing"
-	icon_state = "clip-medwebbing"
-	item_state = "clip-medwebbing"
-
-// Очки наследуют обычные солнцезащитные (все параметры и возможность переделки в худ-очки сохраняются)
-
-/obj/item/clothing/glasses/sunglasses/clip_goggles
+/obj/item/clothing/glasses/clip_goggles
 	name = "CLIP ballistic goggles"
 	desc = "Баллистические очки в стиле CLIP."
 	icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/eyes.dmi'
@@ -130,13 +98,14 @@
 	icon_state = "ballistic_goggles"
 	item_state = "ballistic_goggles"
 
-/obj/item/clothing/gloves/color/black/clip_combat
+/obj/item/clothing/gloves/clip_combat
 	name = "CLIP combat gloves"
 	desc = "Перчатки в стиле CLIP."
 	icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/hands.dmi'
 	icon_state = "combatgloves"
 	item_state = "combatgloves"
+	siemens_coefficient = 1 // без защиты от удара током (у базовых перчаток по умолчанию 0.5)
 
 /obj/item/clothing/mask/gas/clip
 	name = "CLIP gas mask"
@@ -147,17 +116,17 @@
 	item_state = "clip-gasmask"
 
 // //////////////////////////////////////////////////////// reskin kits
-// Применяются кликом по любому предмету подходящего слота (костюм или головной убор).
+// Применяются кликом по ригу: любому скафандру (костюм) или космическому шлему (для шлемных наборов).
 // Меняют иконку, спрайт на персонаже и название, а броня и прочие параметры остаются прежними.
 // У скафандров дополнительно меняется внешний вид шлема, который к ним прилагается.
-// keep_mask_visible = TRUE: у переделанных шлемов убирается флаг, скрывающий маску на лице.
+
 
 /obj/item/clip_reskin_kit
 	name = "CLIP upgrade kit"
 	desc = "Набор, придающий одежде внешний вид CLIP."
 	icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/pack.dmi'
 	icon_state = "clipupgrade"
-	var/required_slot = ITEM_SLOT_OCLOTHING
+	var/required_type = /obj/item/clothing/suit/space
 	var/new_name = ""
 	var/new_icon_state = ""
 	var/obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
@@ -184,8 +153,8 @@
 	if(!proximity || !new_icon_state || !istype(target, /obj/item/clothing))
 		return
 	var/obj/item/clothing/C = target
-	if(!(C.slot_flags & required_slot))
-		to_chat(user, "<span class='warning'>Этот набор не подходит к [C].</span>")
+	if(!istype(C, required_type))
+		to_chat(user, "<span class='warning'>Этот набор подходит только для ригов: [C] не подходит.</span>")
 		return
 	apply_skin(C, new_icon_state, obj_icon, worn_icon_file)
 	if(new_name)
@@ -258,44 +227,12 @@
 	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
 	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/suit.dmi'
 
-/obj/item/clip_reskin_kit/riot_armor
-	name = "CLIP riot armor Kit"
-	desc = "Набор, придающий костюму внешний вид «CLIP riot armor». Характеристики предмета остаются прежними."
-	new_name = "CLIP riot armor"
-	new_icon_state = "riot_clip"
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/suit.dmi'
-
-/obj/item/clip_reskin_kit/bard_suit
-	name = "CLIP bard bio suit Kit"
-	desc = "Набор, придающий костюму внешний вид «CLIP bard bio suit». Характеристики предмета остаются прежними."
-	new_name = "CLIP bard bio suit"
-	new_icon_state = "clip_bard_biosuit"
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/suit.dmi'
-
-/obj/item/clip_reskin_kit/bard_suit_medium
-	name = "CLIP medium bard bio suit Kit"
-	desc = "Набор, придающий костюму внешний вид «CLIP medium bard bio suit». Характеристики предмета остаются прежними."
-	new_name = "CLIP medium bard bio suit"
-	new_icon_state = "clip_bard_biosuit_medium"
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/suit.dmi'
-
-/obj/item/clip_reskin_kit/bard_suit_heavy
-	name = "CLIP heavy bard bio suit Kit"
-	desc = "Набор, придающий костюму внешний вид «CLIP heavy bard bio suit». Характеристики предмета остаются прежними."
-	new_name = "CLIP heavy bard bio suit"
-	new_icon_state = "clip_bard_biosuit_heavy"
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/suit.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/suit.dmi'
-
 /obj/item/clip_reskin_kit/eva_helmet
 	name = "CLIP EVA helmet Kit"
 	desc = "Набор, придающий головному убору внешний вид «CLIP EVA helmet». Характеристики предмета остаются прежними."
 	new_name = "CLIP EVA helmet"
 	new_icon_state = "space-clip"
-	required_slot = ITEM_SLOT_HEAD
+	required_type = /obj/item/clothing/head/helmet/space
 	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/head.dmi'
 	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/head.dmi'
 
@@ -304,34 +241,7 @@
 	desc = "Набор, придающий головному убору внешний вид «CLIP armored EVA helmet». Характеристики предмета остаются прежними."
 	new_name = "CLIP armored EVA helmet"
 	new_icon_state = "space-clip-armor"
-	required_slot = ITEM_SLOT_HEAD
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/head.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/head.dmi'
-
-/obj/item/clip_reskin_kit/riot_helmet
-	name = "CLIP riot helmet Kit"
-	desc = "Набор, придающий головному убору внешний вид «CLIP riot helmet». Характеристики предмета остаются прежними."
-	new_name = "CLIP riot helmet"
-	new_icon_state = "riot_clip"
-	required_slot = ITEM_SLOT_HEAD
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/head.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/head.dmi'
-
-/obj/item/clip_reskin_kit/bard_hood
-	name = "CLIP bard bio hood Kit"
-	desc = "Набор, придающий головному убору внешний вид «CLIP bard bio hood». Характеристики предмета остаются прежними."
-	new_name = "CLIP bard bio hood"
-	new_icon_state = "clip_bard_bio"
-	required_slot = ITEM_SLOT_HEAD
-	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/head.dmi'
-	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/head.dmi'
-
-/obj/item/clip_reskin_kit/bard_hood_armored
-	name = "CLIP armored bard bio hood Kit"
-	desc = "Набор, придающий головному убору внешний вид «CLIP armored bard bio hood». Характеристики предмета остаются прежними."
-	new_name = "CLIP armored bard bio hood"
-	new_icon_state = "clip_bard_bio_armored"
-	required_slot = ITEM_SLOT_HEAD
+	required_type = /obj/item/clothing/head/helmet/space
 	obj_icon = 'modular_bluemoon/fluffs/code/modules/clip/items/obj/head.dmi'
 	worn_icon_file = 'modular_bluemoon/fluffs/code/modules/clip/items/mob/head.dmi'
 
@@ -393,15 +303,8 @@
 	new /obj/item/clip_reskin_kit/indus(src)
 	new /obj/item/clip_reskin_kit/eva_suit(src)
 	new /obj/item/clip_reskin_kit/eva_armor_suit(src)
-	new /obj/item/clip_reskin_kit/riot_armor(src)
-	new /obj/item/clip_reskin_kit/bard_suit(src)
-	new /obj/item/clip_reskin_kit/bard_suit_medium(src)
-	new /obj/item/clip_reskin_kit/bard_suit_heavy(src)
 	new /obj/item/clip_reskin_kit/eva_helmet(src)
 	new /obj/item/clip_reskin_kit/eva_armor_helmet(src)
-	new /obj/item/clip_reskin_kit/riot_helmet(src)
-	new /obj/item/clip_reskin_kit/bard_hood(src)
-	new /obj/item/clip_reskin_kit/bard_hood_armored(src)
 	new /obj/item/clip_mech_pack/ripley(src)
 	new /obj/item/clip_mech_pack/gygax(src)
 	new /obj/item/clip_mech_pack/durand(src)

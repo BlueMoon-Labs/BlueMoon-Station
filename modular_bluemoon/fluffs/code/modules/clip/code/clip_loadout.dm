@@ -1,10 +1,8 @@
 // Personal CLIP loadout.
-// Пояса (разгрузки) в лодаут не входят.
-// Одежда идёт напрямую (без статов), а скафандры, шлемы, био-костюмы, броня riot и меха
-// выдаются только через коробку улучшалок CLIP kit.
+// Замените ВАШ_CKEY на ckey игрока (маленькими буквами, без пробелов), можно несколько через запятую.
 
 /datum/gear/donator/bm/clip
-	ckeywhitelist = list("tech_grid", "dagran")
+	ckeywhitelist = list("tech_grid", "techgrid", "dagran", "wertan")
 
 /datum/gear/donator/bm/clip/deck_uniform
 	name = "CLIP deck uniform"
@@ -54,12 +52,12 @@
 /datum/gear/donator/bm/clip/goggles
 	name = "CLIP ballistic goggles"
 	slot = ITEM_SLOT_EYES
-	path = /obj/item/clothing/glasses/sunglasses/clip_goggles
+	path = /obj/item/clothing/glasses/clip_goggles
 
 /datum/gear/donator/bm/clip/gloves
 	name = "CLIP combat gloves"
 	slot = ITEM_SLOT_GLOVES
-	path = /obj/item/clothing/gloves/color/black/clip_combat
+	path = /obj/item/clothing/gloves/clip_combat
 
 /datum/gear/donator/bm/clip/gasmask
 	name = "CLIP gas mask"
