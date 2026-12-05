@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 import { useBackend, useSharedState } from '../backend';
-import { AnimatedNumber, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Tabs } from '../components';
+import { AnimatedNumber, Box, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Tabs } from '../components';
 import { Window } from '../layouts';
 
 const damageTypes = [
@@ -55,6 +55,41 @@ export const OperatingComputer = (props) => {
         )}
       </Window.Content>
     </Window>
+  );
+};
+
+const ToolList = (props) => {
+  const { tools = [] } = props;
+  if (!tools.length) {
+    return null;
+  }
+  return (
+    <Box>
+      {tools.map((tool, i) => (
+        <Box
+          key={i}
+          inline
+          mr={1}
+          style={{ verticalAlign: 'middle' }}>
+          {tool.icon && (
+            <Box
+              as="img"
+              src={`data:image/png;base64,${tool.icon}`}
+              style={{
+                width: '24px',
+                height: '24px',
+                'vertical-align': 'middle',
+                'image-rendering': 'pixelated',
+              }}
+              mr={0.5}
+            />
+          )}
+          <Box inline style={{ 'vertical-align': 'middle' }}>
+            {tool.name}
+          </Box>
+        </Box>
+      ))}
+    </Box>
   );
 };
 
@@ -123,7 +158,7 @@ const PatientStateView = (props) => {
             </LabeledList.Item>
             {procedure.next_step_tools.length > 0 && (
               <LabeledList.Item label={`Инструмент${procedure.next_step_tools.length > 1 ? 'ы' : ''}`}>
-                {procedure.next_step_tools.join(', ')}
+                <ToolList tools={procedure.next_step_tools} />
               </LabeledList.Item>
             )}
             {procedure.chems_needed && (
@@ -141,8 +176,8 @@ const PatientStateView = (props) => {
                   {procedure.alternative_step}
                 </LabeledList.Item>
                 {procedure.alternative_step_tools.length > 0 && (
-                  <LabeledList.Item label={`Инструмент${procedure.next_step_tools.length > 1 ? 'ы' : ''}`}>
-                    {procedure.alternative_step_tools.join(', ')}
+                  <LabeledList.Item label={`Инструмент${procedure.alternative_step_tools.length > 1 ? 'ы' : ''}`}>
+                    <ToolList tools={procedure.alternative_step_tools} />
                   </LabeledList.Item>
                 )}
                 {procedure.alt_chems_needed && (

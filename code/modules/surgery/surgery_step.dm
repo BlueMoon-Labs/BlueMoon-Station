@@ -239,6 +239,71 @@
 	_max_chance_implements[type] = result
 	return result
 
+/datum/surgery_step/proc/get_max_chance_implements_preview()
+	var/static/list/_max_chance_implements_preview = list()
+	if(_max_chance_implements_preview[type])
+		return _max_chance_implements_preview[type]
+
+	var/list/result = list()
+	if(!accept_hand)
+		var/maxval = get_max_chance()
+		for(var/k in implements)
+			if(implements[k] != maxval)
+				continue
+			var/tool_name
+			var/tool_icon
+			if(ispath(k))
+				var/obj/item/I = k
+				tool_name = initial(I.name)
+				var/icon_path = initial(I.icon)
+				var/icon_state_name = initial(I.icon_state)
+				if(icon_path && icon_state_name)
+					tool_icon = icon2base64(icon(icon_path, icon_state_name, frame = 1))
+			else
+				tool_name = k
+				var/obj/item/rep
+				switch(k)
+					if(TOOL_SCALPEL)
+						rep = /obj/item/scalpel
+					if(TOOL_HEMOSTAT)
+						rep = /obj/item/hemostat
+					if(TOOL_RETRACTOR)
+						rep = /obj/item/retractor
+					if(TOOL_CAUTERY)
+						rep = /obj/item/cautery
+					if(TOOL_DRILL)
+						rep = /obj/item/surgicaldrill
+					if(TOOL_SAW)
+						rep = /obj/item/circular_saw
+					if(TOOL_SCREWDRIVER)
+						rep = /obj/item/screwdriver
+					if(TOOL_WIRECUTTER)
+						rep = /obj/item/wirecutters
+					if(TOOL_WRENCH)
+						rep = /obj/item/wrench
+					if(TOOL_CROWBAR)
+						rep = /obj/item/crowbar
+					if(TOOL_WELDER)
+						rep = /obj/item/weldingtool
+					if(TOOL_MULTITOOL)
+						rep = /obj/item/multitool
+					if(TOOL_BONESET)
+						rep = /obj/item/bonesetter
+					if(TOOL_BLOODFILTER)
+						rep = /obj/item/blood_filter
+				if(rep)
+					tool_name = initial(rep.name)
+					var/icon_path = initial(rep.icon)
+					var/icon_state_name = initial(rep.icon_state)
+					if(icon_path && icon_state_name)
+						tool_icon = icon2base64(icon(icon_path, icon_state_name, frame = 1))
+			result += list(list("name" = capitalize("[tool_name]"), "icon" = tool_icon))
+	else
+		result += list(list("name" = "Рука", "icon" = null))
+
+	_max_chance_implements_preview[type] = result
+	return result
+
 /datum/surgery_step/proc/get_max_chance()
 	var/maxval = 0
 	if(!accept_hand)
