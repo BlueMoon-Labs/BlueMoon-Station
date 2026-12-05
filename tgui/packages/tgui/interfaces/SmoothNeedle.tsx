@@ -1,20 +1,15 @@
-import { useSmoothNeedle } from './useSmoothNeedle';
+import type { MutableRefObject } from 'react';
+
+import type { SmoothNeedleSource } from './useSmoothNeedle';
+import { useLiveSmoothNeedle } from './useSmoothNeedle';
 
 export const SmoothNeedle = ({
   className,
-  marker,
-  active,
-  speed,
-  direction,
-  bounce = true,
+  source,
 }: {
   className: string;
-  marker: number;
-  active: boolean;
-  speed: number;
-  direction: number;
-  bounce?: boolean;
+  source: MutableRefObject<SmoothNeedleSource>;
 }) => {
-  const position = useSmoothNeedle(marker, active, speed, direction, bounce);
+  const position = useLiveSmoothNeedle(source);
   return <div className={className} style={{ left: `${position}%` }} />;
 };

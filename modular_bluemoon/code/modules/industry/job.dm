@@ -52,7 +52,7 @@
 
 	alt_titles = list(
 		"Blacksmith",
-		"Мастер кузнечного дела",
+		"Forge Master",
 		"CNC Operator",
 		"Foundry Operator",
 	)
@@ -81,13 +81,13 @@
 
 	belt = /obj/item/storage/belt/utility/full
 	ears = /obj/item/radio/headset/headset_cargo
-	uniform = /obj/item/clothing/under/rank/cargo/tech
-	suit = /obj/item/clothing/suit/apron
+	uniform = /obj/item/clothing/under/rank/cargo/blacksmith
+	suit = /obj/item/clothing/suit/apron/blacksmith
 	gloves = /obj/item/clothing/gloves/color/black
 	shoes = /obj/item/clothing/shoes/workboots
 	glasses = /obj/item/clothing/glasses/welding
-	l_pocket = /obj/item/modular_computer/pda/cargo
-	backpack = /obj/item/storage/backpack/industrial
+	l_pocket = /obj/item/modular_computer/pda/cargo/blacksmith
+	backpack = /obj/item/storage/backpack/industrial/blacksmith
 	satchel = /obj/item/storage/backpack/satchel/eng
 	duffelbag = /obj/item/storage/backpack/duffelbag/engineering
 	box = /obj/item/storage/box/survival/engineer

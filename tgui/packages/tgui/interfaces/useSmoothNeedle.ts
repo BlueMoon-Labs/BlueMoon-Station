@@ -1,46 +1,58 @@
+import type { MutableRefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 const clampPct = (value: number) => Math.max(0, Math.min(100, value || 0));
 
-export const useSmoothNeedle = (
-  marker: number,
-  active: boolean,
-  speed: number,
-  direction: number,
-  bounce = true,
-) => {
-  void speed;
-  void direction;
-  void bounce;
+export type SmoothNeedleSource = {
+  marker: number;
+  active: boolean;
+  speed?: number;
+  direction?: number;
+  snapshotAt: number;
+};
 
-  const [display, setDisplay] = useState(clampPct(marker));
-  const target = useRef(clampPct(marker));
-  const position = useRef(clampPct(marker));
+/**
+ * Экстраполирует позицию стрелки от последнего серверного снимка по её скорости.
+ * Так указатель движется с реальной скоростью сервера, а не догоняет его лерпом.
+ */
+export const useLiveSmoothNeedle = (source: MutableRefObject<SmoothNeedleSource>) => {
+  const initial = clampPct(source.current.marker);
+  const [display, setDisplay] = useState(initial);
+  const position = useRef(initial);
+  const anchor = useRef({
+    marker: initial,
+    speed: source.current.speed || 0,
+    direction: source.current.direction || 1,
+    at: performance.now(),
+    snapshotAt: source.current.snapshotAt,
+  });
 
   useEffect(() => {
-    target.current = clampPct(marker);
-    if (!active) {
-      position.current = target.current;
-      setDisplay(target.current);
-    }
-  }, [marker, active]);
-
-  useEffect(() => {
-    if (!active) {
-      return;
-    }
     let frame = 0;
-    let last = performance.now();
     let lastRender = 0;
     const tick = (now: number) => {
-      const delta = Math.min(0.05, Math.max(0, (now - last) / 1000));
-      last = now;
-      const difference = target.current - position.current;
-      if (Math.abs(difference) < 0.01) {
-        position.current = target.current;
-      } else {
-        position.current += difference * Math.min(1, delta * 14);
+      const snapshot = source.current;
+      if (snapshot.snapshotAt !== anchor.current.snapshotAt) {
+        anchor.current = {
+          marker: clampPct(snapshot.marker),
+          speed: snapshot.speed || 0,
+          direction: snapshot.direction || 1,
+          at: now,
+          snapshotAt: snapshot.snapshotAt,
+        };
       }
+
+      if (!snapshot.active) {
+        position.current = clampPct(snapshot.marker);
+      } else {
+        const elapsed = Math.max(0, (now - anchor.current.at) / 1000);
+        const distance =
+          anchor.current.marker +
+          anchor.current.direction * anchor.current.speed * elapsed;
+        const phase = ((distance % 200) + 200) % 200;
+        position.current = clampPct(phase <= 100 ? phase : 200 - phase);
+      }
+
       if (now - lastRender >= 33) {
         lastRender = now;
         setDisplay(position.current);
@@ -49,7 +61,7 @@ export const useSmoothNeedle = (
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [active]);
+  }, [source]);
 
   return display;
 };

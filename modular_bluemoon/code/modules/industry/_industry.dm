@@ -17,4 +17,5 @@
 #include "cnc.dm"
 #include "designs.dm"
 #include "workshop.dm"
+#include "job_items.dm"
 #include "job.dm"

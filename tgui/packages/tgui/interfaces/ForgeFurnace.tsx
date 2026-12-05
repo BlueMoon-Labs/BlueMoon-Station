@@ -2,13 +2,16 @@ import './ForgeFurnace.scss';
 import './ForgeFurnaceSkin.scss';
 
 import type { MouseEvent } from 'react';
-import { memo, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Button } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
+import type { ForgeTimerSource } from './ForgeTimer';
+import { ForgeTimer } from './ForgeTimer';
 import { SmoothNeedle } from './SmoothNeedle';
+import type { SmoothNeedleSource } from './useSmoothNeedle';
 
 const FurnaceArt = memo(({
   phase,
@@ -238,6 +241,26 @@ export const ForgeFurnace = () => {
     upgrades = {},
   } = data;
 
+  const dataRef = useRef(data);
+  const snapshotAt = useRef(performance.now());
+  if (dataRef.current !== data) {
+    dataRef.current = data;
+    snapshotAt.current = performance.now();
+  }
+  const timerSource = useRef<ForgeTimerSource>({
+    timeLeft: 0,
+    timeTotal: 1,
+    resetKey: 'pour-0',
+    snapshotAt: snapshotAt.current,
+  });
+  const pourNeedle = useRef<SmoothNeedleSource>({
+    marker: 0,
+    active: false,
+    speed: 50,
+    direction: 1,
+    snapshotAt: snapshotAt.current,
+  });
+
   const beginWindowDrag = (event: MouseEvent<HTMLElement>) => {
     if (event.button !== 0) {
       return;
@@ -273,8 +296,19 @@ export const ForgeFurnace = () => {
   const heatBandLeft = Math.max(0, ((target_temperature - good_heat) / 1200) * 100);
   const heatBandWidth = Math.min(100 - heatBandLeft, ((good_heat * 2) / 1200) * 100);
   const fuelPct = max_fuel ? Math.max(0, Math.min(100, (fuel / max_fuel) * 100)) : 0;
-  const pourTimeLeft = Math.max(0, pour.time_left || 0);
-  const pourTimePct = pour.time_total ? Math.max(0, Math.min(100, (pourTimeLeft / pour.time_total) * 100)) : 0;
+  timerSource.current = {
+    timeLeft: pour.time_left || 0,
+    timeTotal: pour.time_total || 1,
+    resetKey: `pour-${pour.stage || 0}`,
+    snapshotAt: snapshotAt.current,
+  };
+  pourNeedle.current = {
+    marker: pour.position || 0,
+    active: phase === 'pouring',
+    speed: pour.speed || 50,
+    direction: 1,
+    snapshotAt: snapshotAt.current,
+  };
   const qualityStars = '★'.repeat(Math.max(0, last_quality_value || 0));
   const qualityAccent =
     last_quality_value > 0 ? last_quality_color : last_quality_value < 0 ? '#a34d36' : '#9a7b45';
@@ -449,23 +483,18 @@ export const ForgeFurnace = () => {
                         className="ForgeScene__pourPerfect"
                         style={{ left: `${perfectLeft}%`, width: `${perfectWidth}%` }}
                       />
-                      <SmoothNeedle
-                        className="ForgeScene__pourNeedle"
-                        marker={pour.position || 0}
-                        active={phase === 'pouring'}
-                        speed={pour.speed || 50}
-                        direction={1}
-                      />
+                      <SmoothNeedle className="ForgeScene__pourNeedle" source={pourNeedle} />
                     </div>
                     <div className="ForgeScene__trackLabels">
                       <span className="is-good">ХОРОШО</span>
                       <span className="is-perfect">ИДЕАЛЬНО</span>
                     </div>
                     <div className="ForgeScene__overlayBottom">
-                      <span className={`ForgeScene__countdown ${pourTimeLeft < 3 ? 'is-low' : ''}`}>
-                        <i style={{ width: `${pourTimePct}%` }} />
-                        <em>{pourTimeLeft.toFixed(1)} с</em>
-                      </span>
+                      <ForgeTimer
+                        source={timerSource}
+                        lowAt={3}
+                        className="ForgeScene__countdown"
+                      />
                       <span className="ForgeScene__pips">
                         {(pour.results || []).map((result, index) => (
                           <i key={index} data-result={result}>

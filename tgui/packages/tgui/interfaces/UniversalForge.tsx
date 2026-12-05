@@ -1,14 +1,17 @@
 import './UniversalForge.scss';
 import './UniversalForgeSkin.scss';
 
-import type { MouseEvent } from 'react';
-import { memo, useEffect, useRef, useState } from 'react';
+import type { MouseEvent, MutableRefObject } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Button, Icon, Tooltip } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
+import type { ForgeTimerSource } from './ForgeTimer';
+import { ForgeTimer } from './ForgeTimer';
 import { SmoothNeedle } from './SmoothNeedle';
+import type { SmoothNeedleSource } from './useSmoothNeedle';
 
 const darkenHex = (color: string, factor = 0.55) => {
   if (!color || !/^#[0-9a-f]{6}$/i.test(color)) {
@@ -442,7 +445,1117 @@ const PressArt = memo(({
   );
 });
 
-// eslint-disable-next-line complexity
+type ResultFeedback = {
+  text: string;
+  result: number;
+  key: number;
+};
+
+const forgeResultLabel = (result: number) =>
+  result === 2 ? 'ИДЕАЛЬНО' : result === 1 ? 'ХОРОШО' : result === 0 ? 'СЛАБО' : 'ПРОМАХ';
+
+const assemblyResultLabel = (result: number) =>
+  result > 0 ? 'ДЕТАЛЬ УСТАНОВЛЕНА' : 'НЕ ТА ДЕТАЛЬ';
+
+const useResultFeedback = (
+  results: number[] | undefined,
+  labelFor: (result: number) => string,
+): ResultFeedback => {
+  const [feedback, setFeedback] = useState<ResultFeedback>({ text: '', result: 0, key: 0 });
+  const count = useRef(0);
+  const resultsRef = useRef(results);
+  resultsRef.current = results;
+  const labelRef = useRef(labelFor);
+  labelRef.current = labelFor;
+  const length = results?.length || 0;
+
+  useEffect(() => {
+    const list = resultsRef.current || [];
+    if (list.length > count.current && list.length) {
+      const result = list[list.length - 1];
+      setFeedback((previous) => ({
+        text: labelRef.current(result),
+        result,
+        key: previous.key + 1,
+      }));
+      count.current = list.length;
+      const timer = window.setTimeout(
+        () => setFeedback((previous) => ({ ...previous, text: '' })),
+        720,
+      );
+      return () => window.clearTimeout(timer);
+    }
+    count.current = list.length;
+  }, [length]);
+
+  return feedback;
+};
+
+const ForgeHeader = ({
+  skill,
+  qualityCapName,
+  materialTitle,
+  loadedMaterial,
+  mixed,
+  hasMaterialInfo,
+  materialDamage,
+  loadedPurity,
+  purityMax,
+  loadedTier,
+  combo,
+  bestCombo,
+  comboBonus,
+  onMouseDown,
+  onClose,
+}: {
+  skill: number;
+  qualityCapName?: string;
+  materialTitle?: string;
+  loadedMaterial?: string;
+  mixed?: boolean;
+  hasMaterialInfo?: boolean;
+  materialDamage?: number | string;
+  loadedPurity: number;
+  purityMax: number;
+  loadedTier?: number | string;
+  combo: number;
+  bestCombo: number;
+  comboBonus: number;
+  onMouseDown: (event: MouseEvent<HTMLElement>) => void;
+  onClose: () => void;
+}) => {
+  const comboClass = combo >= 3 ? 'is-hot' : combo >= 2 ? 'is-warm' : '';
+  return (
+    <header className="ForgeWorkbench__rail" onMouseDown={onMouseDown}>
+      <div className="ForgeWorkbench__brand">
+        <span className="ForgeWorkbench__brandMark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 22h17v5H6zM10 13h9v9h-9zM15 6h6v7h-6z" fill="currentColor" />
+            <path d="M6 28h21" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </span>
+        <div>
+          <b>Станок и мастерская</b>
+        </div>
+      </div>
+
+      <div className="ForgeWorkbench__gauges">
+        <div className="ForgeWorkbench__gaugeCell">
+          <span>МАСТЕРСТВО</span>
+          <b>
+            {skill}
+            <small> / 20</small>
+          </b>
+          <small>Потолок: {qualityCapName || '—'}</small>
+        </div>
+        <div className="ForgeWorkbench__gaugeCell ForgeWorkbench__gaugeCell--material" title={materialTitle}>
+          <span>МАТЕРИАЛ</span>
+          <b>{loadedMaterial || (mixed ? 'СМЕШАН' : '—')}</b>
+          <small>
+            {hasMaterialInfo
+              ? `Урон ×${materialDamage} · Ч ${loadedPurity}/${purityMax}`
+              : loadedTier
+                ? `Уровень ${loadedTier} · Ч ${loadedPurity}/${purityMax}`
+                : 'Заготовки одного сплава'}
+          </small>
+        </div>
+        <div className={`ForgeWorkbench__gaugeCell ForgeWorkbench__combo ${comboClass}`}>
+          <span>СЕРИЯ</span>
+          <b>
+            {combo || bestCombo ? (
+              <>
+                x{combo}
+                <small> / лучшая x{bestCombo}</small>
+              </>
+            ) : (
+              '—'
+            )}
+          </b>
+          <em>{comboBonus > 0 ? `+${comboBonus} к качеству` : '3 идеальных удара = бонус'}</em>
+        </div>
+      </div>
+
+      <span className="ForgeWorkbench__dragGrip" />
+      <Button className="ForgeWorkbench__close" icon="xmark" onClick={onClose} />
+    </header>
+  );
+};
+
+const AnvilHud = ({
+  minigame,
+  combo,
+  projectedQuality,
+  projectedQualityColor,
+  anvilActions,
+  anvilSequence,
+  onAnvil,
+  feedback,
+  timerSource,
+}: {
+  minigame: any;
+  combo: number;
+  projectedQuality?: string;
+  projectedQualityColor?: string;
+  anvilActions: any[];
+  anvilSequence: any[];
+  onAnvil: (action: string) => void;
+  feedback: ResultFeedback;
+  timerSource: MutableRefObject<ForgeTimerSource>;
+}) => {
+  const comboClass = combo >= 3 ? 'is-hot' : combo >= 2 ? 'is-warm' : '';
+  return (
+    <div className="ForgeWorkbench__hud ForgeWorkbench__hud--forge">
+      <div className="ForgeWorkbench__hudHead">
+        <div>
+          <span>
+            ФОРМОВКА · ЭТАП {minigame.stage}/{minigame.total}
+          </span>
+          <b>{minigame.stage_name}</b>
+        </div>
+        <div className={`ForgeWorkbench__comboBadge ${comboClass}`}>
+          <span>СЕРИЯ</span>
+          <b>x{combo}</b>
+        </div>
+        {!!projectedQuality && (
+          <div className="ForgeWorkbench__forecast" style={{ borderColor: projectedQualityColor }}>
+            <span>ПРОГНОЗ</span>
+            <b style={{ color: projectedQualityColor }}>{projectedQuality}</b>
+          </div>
+        )}
+      </div>
+
+      <div className="ForgeWorkbench__instruction">
+        <span>Повторите порядок приёмов</span>
+        <em>Быстрый и точный приём — идеально</em>
+      </div>
+
+      <div className="ForgeWorkbench__sequence">
+        {anvilSequence.map((actionId, index) => {
+          const action = anvilActions.find((item) => item.id === actionId);
+          return (
+            <span
+              key={`${actionId}-${index}`}
+              className={
+                index + 1 < minigame.stage
+                  ? 'is-done'
+                  : index + 1 === minigame.stage
+                    ? 'is-active'
+                    : ''
+              }>
+              <i>{index + 1}</i>
+              {action?.name || actionId}
+            </span>
+          );
+        })}
+      </div>
+
+      <div className="ForgeWorkbench__anvilActions">
+        {anvilActions.map((action) => (
+          <button
+            type="button"
+            key={action.id}
+            className="ForgeWorkbench__anvilAction"
+            onClick={() => onAnvil(action.id)}>
+            <b>{action.name}</b>
+            <small>{action.desc}</small>
+          </button>
+        ))}
+      </div>
+
+      {!!feedback.text && (
+        <div
+          key={feedback.key}
+          className={`ForgeWorkbench__feedback is-${feedback.result}`}
+          data-result={feedback.result}>
+          {feedback.text}
+        </div>
+      )}
+
+      <div className="ForgeWorkbench__trackFoot">
+        <ForgeTimer source={timerSource} lowAt={3} />
+        <div className="ForgeWorkbench__pips">
+          {(minigame.results || []).map((result, index) => (
+            <i key={index} data-result={result}>
+              {result > 0 ? (result === 2 ? '✦' : '·') : '×'}
+            </i>
+          ))}
+        </div>
+        <span className="ForgeWorkbench__anvilHint">ЖМИ ПРИЁМЫ ПО ПОРЯДКУ</span>
+      </div>
+    </div>
+  );
+};
+
+const AssemblyHud = ({
+  assembly,
+  targetPart,
+  projectedQuality,
+  projectedQualityColor,
+  onAssemble,
+  feedback,
+  timerSource,
+}: {
+  assembly: any;
+  targetPart: any;
+  projectedQuality?: string;
+  projectedQualityColor?: string;
+  onAssemble: (part: string) => void;
+  feedback: ResultFeedback;
+  timerSource: MutableRefObject<ForgeTimerSource>;
+}) => (
+  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--assembly">
+    <div className="ForgeWorkbench__hudHead">
+      <div>
+        <span>
+          СБОРКА · {assembly.step}/{assembly.total}
+        </span>
+        <b>Сейчас: {targetPart?.name || 'деталь'}</b>
+      </div>
+      <div className={`ForgeWorkbench__comboBadge ${assembly.combo >= 2 ? 'is-warm' : ''}`}>
+        <span>СЕРИЯ</span>
+        <b>x{assembly.combo || 0}</b>
+      </div>
+      {!!projectedQuality && (
+        <div className="ForgeWorkbench__forecast" style={{ borderColor: projectedQualityColor }}>
+          <span>ПРОГНОЗ</span>
+          <b style={{ color: projectedQualityColor }}>{projectedQuality}</b>
+        </div>
+      )}
+    </div>
+
+    <div className="ForgeWorkbench__instruction">
+      <span>Нажмите подсвеченную деталь</span>
+      <em>Ошибка снижает качество</em>
+    </div>
+
+    <div className="ForgeWorkbench__parts">
+      {(assembly.parts || []).map((part) => (
+        <button
+          type="button"
+          key={part.id}
+          className={`ForgeWorkbench__part ${part.is_target ? 'is-target' : ''}`}
+          onClick={() => onAssemble(part.id)}>
+          <span>{part.name}</span>
+          <small>{part.is_target ? 'СЕЙЧАС' : 'ДЕТАЛЬ'}</small>
+        </button>
+      ))}
+    </div>
+    {!!feedback.text && (
+      <div
+        key={feedback.key}
+        className={`ForgeWorkbench__feedback is-${feedback.result}`}
+        data-result={feedback.result}>
+        {feedback.text}
+      </div>
+    )}
+
+    <div className="ForgeWorkbench__trackFoot">
+      <ForgeTimer source={timerSource} lowAt={3} />
+      <div className="ForgeWorkbench__pips">
+        {(assembly.results || []).map((result, index) => (
+          <i key={index} data-result={result}>
+            {result > 0 ? '✦' : '×'}
+          </i>
+        ))}
+      </div>
+      <span className="ForgeWorkbench__hintChip">Ошибка снижает качество</span>
+    </div>
+  </div>
+);
+
+const QuenchHud = ({
+  quench,
+  projectedQuality,
+  projectedQualityColor,
+  targetWidth,
+  perfectLeft,
+  perfectWidth,
+  timerSource,
+  needleSource,
+  onQuench,
+}: {
+  quench: any;
+  projectedQuality?: string;
+  projectedQualityColor?: string;
+  targetWidth: number;
+  perfectLeft: number;
+  perfectWidth: number;
+  timerSource: MutableRefObject<ForgeTimerSource>;
+  needleSource: MutableRefObject<SmoothNeedleSource>;
+  onQuench: () => void;
+}) => (
+  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--quench">
+    <div className="ForgeWorkbench__hudHead">
+      <div>
+        <span>ФИНАЛЬНАЯ ЗАКАЛКА</span>
+        <b>Окуните изделие в закалочную ванну</b>
+      </div>
+      {!!projectedQuality && (
+        <div className="ForgeWorkbench__forecast" style={{ borderColor: projectedQualityColor }}>
+          <span>ПРОГНОЗ</span>
+          <b style={{ color: projectedQualityColor }}>{projectedQuality}</b>
+        </div>
+      )}
+    </div>
+    <div className="ForgeWorkbench__instruction">
+      <span>Окуните в яркой полосе</span>
+      <em>Успех: +1 к качеству</em>
+    </div>
+    <div className="ForgeWorkbench__track">
+      <div
+        className="ForgeWorkbench__trackTarget"
+        style={{ left: `${quench.target_min || 0}%`, width: `${targetWidth}%` }}
+      />
+      <div
+        className="ForgeWorkbench__trackPerfect"
+        style={{ left: `${perfectLeft}%`, width: `${perfectWidth}%` }}
+      />
+      <SmoothNeedle className="ForgeWorkbench__trackNeedle" source={needleSource} />
+      <div className="ForgeWorkbench__trackTicks" />
+    </div>
+    <div className="ForgeWorkbench__trackLabels">
+      <span className="is-good">ХОРОШО</span>
+      <span className="is-perfect">ИДЕАЛЬНО</span>
+    </div>
+    <div className="ForgeWorkbench__trackFoot">
+      <ForgeTimer source={timerSource} lowAt={2} />
+      <span className="ForgeWorkbench__hintChip">Вода шипит, металл остывает</span>
+      <Button className="ForgeWorkbench__strike" icon="tint" content="ОКУНУТЬ" onClick={onQuench} />
+    </div>
+  </div>
+);
+
+const ProcessingHud = ({ recipeName, progress }: { recipeName?: string; progress: number }) => (
+  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--processing">
+    <div className="ForgeWorkbench__hudHead">
+      <div>
+        <span>ПОДГОТОВКА ЗАГОТОВКИ</span>
+        <b>{recipeName || 'Обработка'}</b>
+      </div>
+      <b className="ForgeWorkbench__progressValue">{Math.floor(progress)}%</b>
+    </div>
+    <div className="ForgeWorkbench__bar">
+      <i style={{ width: `${Math.min(100, progress)}%` }} />
+    </div>
+    <small>Станок режет и прокатывает металл. Приготовьтесь к ковке.</small>
+  </div>
+);
+
+const ResultReveal = ({
+  product,
+  accent,
+  stars,
+}: {
+  product: any;
+  accent: string;
+  stars: string;
+}) => (
+  <div className="ForgeWorkbench__reveal">
+    <span>РАБОТА ЗАВЕРШЕНА</span>
+    <div className="ForgeWorkbench__revealArt">
+      <img alt={product.name} src={`data:image/png;base64,${product.icon}`} />
+    </div>
+    <b>{product.name}</b>
+    <em style={{ color: accent }}>
+      {stars || '···'} <small>{product.quality_name}</small>
+    </em>
+    <div className="ForgeWorkbench__revealStats">
+      {(product.stats || []).slice(0, 4).map((stat, index) => (
+        <i key={index}>
+          <span>{stat.label}</span>
+          {stat.value}
+        </i>
+      ))}
+    </div>
+    {!!product.affix_name && (
+      <small className="ForgeWorkbench__revealAffix" style={{ color: product.affix_color }}>
+        Руна «{product.affix_name}»: {product.affix_desc}
+      </small>
+    )}
+  </div>
+);
+
+const TrayStrip = ({ ingots }: { ingots: any[] }) => (
+  <div className="ForgeWorkbench__trayStrip">
+    {ingots.map((ingot: any, index: number) => (
+      <div
+        key={index}
+        className="ForgeWorkbench__ingot is-loaded"
+        style={{
+          borderColor: ingot.quality_color,
+          boxShadow: `inset 0 0 18px ${ingot.quality_color}33`,
+        }}>
+        <b>{ingot.material}</b>
+        <small>{ingot.quality}</small>
+        <em title={`Чистота: ${ingot.purity_name}`}>
+          {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
+        </em>
+      </div>
+    ))}
+  </div>
+);
+
+const ForgeConsole = ({
+  message,
+  heldLabel,
+  points,
+  upgradeLabel,
+  phase,
+  canStart,
+  primaryHint,
+  onEject,
+  onStart,
+}: {
+  message?: string;
+  heldLabel: string;
+  points: number;
+  upgradeLabel: string;
+  phase: string;
+  canStart: boolean;
+  primaryHint: string;
+  onEject: () => void;
+  onStart: () => void;
+}) => (
+  <div className="ForgeWorkbench__console">
+    <div className="ForgeWorkbench__consoleCopy">
+      <span>{message || 'Загрузите слиток, выберите чертёж и начните ковку.'}</span>
+      <em>
+        {heldLabel}
+        {points > 0 ? ` · Очки: ${points}` : ''}
+        {upgradeLabel ? ` · ${upgradeLabel}` : ''}
+      </em>
+    </div>
+    <div className="ForgeWorkbench__consoleActions">
+      {phase === 'idle' && (
+        <Button className="ForgeWorkbench__ghost" icon="eject" content="Выгрузить" onClick={onEject} />
+      )}
+      {phase === 'idle' && (
+        <Button
+          className={`ForgeWorkbench__primary ${canStart ? 'is-ready' : ''}`}
+          icon="play"
+          content="НАЧАТЬ КОВКУ"
+          tooltip={primaryHint}
+          onClick={onStart}
+          disabled={!canStart}
+        />
+      )}
+    </div>
+  </div>
+);
+
+const RecipeBook = ({
+  tab,
+  onTab,
+  selectedRecipe,
+  selectedRequirements,
+  visibleRecipes,
+  phase,
+  onSelect,
+  codex,
+  lastProduct,
+  resultAccent,
+  qualityStars,
+}: {
+  tab: string;
+  onTab: (tab: string) => void;
+  selectedRecipe: any;
+  selectedRequirements: any[];
+  visibleRecipes: any[];
+  phase: string;
+  onSelect: (id: string) => void;
+  codex: any;
+  lastProduct: any;
+  resultAccent: string;
+  qualityStars: string;
+}) => (
+  <aside className="ForgeWorkbench__book">
+    <div className="ForgeWorkbench__bookHead">
+      <div>
+        <span>{tab === 'codex' ? 'НАСЛЕДИЕ' : 'ЧЕРТЕЖИ'}</span>
+        <b>{tab === 'codex' ? 'Кодекс мастера' : 'Форма, металл, ковка'}</b>
+      </div>
+      {tab !== 'codex' && visibleRecipes.length > 0 && <em>{visibleRecipes.length}</em>}
+    </div>
+
+    <div className="ForgeWorkbench__tabs">
+      {tabs.map((item) => (
+        <button
+          type="button"
+          key={item.key}
+          className={tab === item.key ? 'is-active' : ''}
+          onClick={() => onTab(item.key)}>
+          <Icon name={item.icon} />
+          <span>{item.label}</span>
+        </button>
+      ))}
+    </div>
+
+    {tab !== 'codex' && selectedRecipe && (
+      <div className="ForgeWorkbench__selectedReq">
+        <b>{selectedRecipe.name}</b>
+        <div>
+          {selectedRequirements.map((requirement: any, index: number) => (
+            <span key={index} className={requirement.missing ? 'is-missing' : ''}>
+              {requirement.text}
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div className="ForgeWorkbench__recipes">
+      {tab === 'codex' ? (
+        <CodexPanel codex={codex} />
+      ) : (
+        <>
+          {visibleRecipes.map((recipe) => {
+            const requirements = recipe.requirement_status || [];
+            return (
+              <Tooltip
+                key={recipe.id}
+                position="left-start"
+                content={
+                  <div className="ForgeWorkbench__recipeTooltip">
+                    <b>{recipe.name}</b>
+                    <small>{recipe.desc}</small>
+                    {!!recipe.form && <em>Форма: {recipe.form}</em>}
+                    <div className="ForgeWorkbench__recipeReqList">
+                      {requirements.length ? (
+                        requirements.map((requirement: any, index: number) => (
+                          <span
+                            key={index}
+                            className={requirement.missing ? 'is-missing' : ''}>
+                            {requirement.text}
+                          </span>
+                        ))
+                      ) : (
+                        <span>Нет требований</span>
+                      )}
+                    </div>
+                    {!recipe.available && !!recipe.blocked && (
+                      <em className="is-missing">{recipe.blocked}</em>
+                    )}
+                  </div>
+                }>
+                <button
+                  type="button"
+                  className={`ForgeWorkbench__recipe ${recipe.id === selectedRecipe?.id ? 'is-selected' : ''} ${recipe.available ? 'is-available' : 'is-locked'}`}
+                  disabled={phase !== 'idle'}
+                  onClick={() => onSelect(recipe.id)}>
+                  <span className="ForgeWorkbench__recipeMark">
+                    <RecipeGlyph category={recipe.category} unique={recipe.unique} />
+                  </span>
+                  <span className="ForgeWorkbench__recipeCopy">
+                    <b>{recipe.name}</b>
+                  </span>
+                  <span className="ForgeWorkbench__recipeCost">
+                    {recipe.ingot_cost}
+                    <small>заг.</small>
+                  </span>
+                </button>
+              </Tooltip>
+            );
+          })}
+          {!visibleRecipes.length && (
+            <div className="ForgeWorkbench__empty">Нет чертежей в этой категории.</div>
+          )}
+        </>
+      )}
+    </div>
+
+    {tab !== 'codex' && (lastProduct.icon || lastProduct.name) && (
+      <div className={`ForgeWorkbench__result ${lastProduct.icon ? 'has-item' : ''}`}>
+        <div className="ForgeWorkbench__resultArt">
+          {lastProduct.icon ? (
+            <img alt={lastProduct.name} src={`data:image/png;base64,${lastProduct.icon}`} />
+          ) : (
+            <RecipeGlyph category="weapon" />
+          )}
+        </div>
+        <div className="ForgeWorkbench__resultCopy">
+          <span>ПОСЛЕДНЯЯ РАБОТА</span>
+          <b>{lastProduct.name || 'Ещё ничего не выковано'}</b>
+          <em className="ForgeWorkbench__resultStars" style={{ color: resultAccent }}>
+            {qualityStars || '···'} <small>{lastProduct.quality_name || '—'}</small>
+          </em>
+          {!!lastProduct.affix_name && (
+            <em
+              className="ForgeWorkbench__affixBadge"
+              style={{ borderColor: lastProduct.affix_color, color: lastProduct.affix_color }}>
+              Руна «{lastProduct.affix_name}»: {lastProduct.affix_desc}
+            </em>
+          )}
+          {!!lastProduct.stats?.length && (
+            <div className="ForgeWorkbench__stats">
+              {lastProduct.stats.map((stat, index) => (
+                <i key={index}>
+                  <em>{stat.label}</em>
+                  {stat.value}
+                </i>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+  </aside>
+);
+
+const areRequirementsEqual = (a: any[], b: any[]) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i].text !== b[i].text || a[i].missing !== b[i].missing) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areRecipesEqual = (a: any[], b: any[]) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    const left = a[i];
+    const right = b[i];
+    if (
+      left.id !== right.id ||
+      left.name !== right.name ||
+      left.desc !== right.desc ||
+      left.form !== right.form ||
+      left.available !== right.available ||
+      left.blocked !== right.blocked ||
+      left.ingot_cost !== right.ingot_cost ||
+      left.unique !== right.unique ||
+      left.category !== right.category
+    ) {
+      return false;
+    }
+    if (!areRequirementsEqual(left.requirement_status || [], right.requirement_status || [])) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areProductsEqual = (a: any, b: any) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b) {
+    return false;
+  }
+  if (
+    a.name !== b.name ||
+    a.icon !== b.icon ||
+    a.quality !== b.quality ||
+    a.quality_name !== b.quality_name ||
+    a.affix_name !== b.affix_name ||
+    a.affix_desc !== b.affix_desc ||
+    a.affix_color !== b.affix_color
+  ) {
+    return false;
+  }
+  const leftStats = a.stats || [];
+  const rightStats = b.stats || [];
+  if (leftStats.length !== rightStats.length) {
+    return false;
+  }
+  for (let i = 0; i < leftStats.length; i++) {
+    if (leftStats[i].label !== rightStats[i].label || leftStats[i].value !== rightStats[i].value) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areIngotsEqual = (a: any[], b: any[]) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    const left = a[i];
+    const right = b[i];
+    if (
+      left.material !== right.material ||
+      left.quality !== right.quality ||
+      left.form !== right.form ||
+      left.purity !== right.purity ||
+      left.purity_max !== right.purity_max ||
+      left.purity_name !== right.purity_name ||
+      left.quality_color !== right.quality_color
+    ) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areRecipeBookPropsEqual = (prev: any, next: any) => {
+  if (
+    prev.tab !== next.tab ||
+    prev.phase !== next.phase ||
+    prev.onTab !== next.onTab ||
+    prev.onSelect !== next.onSelect ||
+    prev.resultAccent !== next.resultAccent ||
+    prev.qualityStars !== next.qualityStars
+  ) {
+    return false;
+  }
+  if (next.tab === 'codex') {
+    return prev.codex === next.codex;
+  }
+  if (prev.selectedRecipe?.id !== next.selectedRecipe?.id) {
+    return false;
+  }
+  if (prev.selectedRecipe?.name !== next.selectedRecipe?.name) {
+    return false;
+  }
+  if (!areRequirementsEqual(prev.selectedRequirements, next.selectedRequirements)) {
+    return false;
+  }
+  if (!areRecipesEqual(prev.visibleRecipes, next.visibleRecipes)) {
+    return false;
+  }
+  return areProductsEqual(prev.lastProduct, next.lastProduct);
+};
+
+const areNumbersEqual = (a: number[] | undefined, b: number[] | undefined) => {
+  const left = a || [];
+  const right = b || [];
+  if (left.length !== right.length) {
+    return false;
+  }
+  for (let i = 0; i < left.length; i++) {
+    if (left[i] !== right[i]) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areFeedbackEqual = (a: ResultFeedback, b: ResultFeedback) =>
+  a.text === b.text && a.result === b.result && a.key === b.key;
+
+const areAnvilActionsEqual = (a: any[], b: any[]) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i].id !== b[i].id || a[i].name !== b[i].name || a[i].desc !== b[i].desc) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areAnvilPropsEqual = (prev: any, next: any) => {
+  if (
+    prev.onAnvil !== next.onAnvil ||
+    prev.timerSource !== next.timerSource ||
+    prev.combo !== next.combo ||
+    prev.projectedQuality !== next.projectedQuality ||
+    prev.projectedQualityColor !== next.projectedQualityColor ||
+    !areFeedbackEqual(prev.feedback, next.feedback) ||
+    !areAnvilActionsEqual(prev.anvilActions, next.anvilActions) ||
+    !areNumbersEqual(prev.anvilSequence, next.anvilSequence)
+  ) {
+    return false;
+  }
+  const left = prev.minigame;
+  const right = next.minigame;
+  return (
+    left.stage === right.stage &&
+    left.total === right.total &&
+    left.stage_name === right.stage_name &&
+    left.active === right.active &&
+    areNumbersEqual(left.results, right.results)
+  );
+};
+
+const arePartsEqual = (a: any[], b: any[]) => {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (
+      a[i].id !== b[i].id ||
+      a[i].name !== b[i].name ||
+      a[i].is_target !== b[i].is_target
+    ) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const areAssemblyPropsEqual = (prev: any, next: any) => {
+  if (
+    prev.onAssemble !== next.onAssemble ||
+    prev.timerSource !== next.timerSource ||
+    prev.projectedQuality !== next.projectedQuality ||
+    prev.projectedQualityColor !== next.projectedQualityColor ||
+    prev.targetPart?.id !== next.targetPart?.id ||
+    prev.targetPart?.name !== next.targetPart?.name ||
+    !areFeedbackEqual(prev.feedback, next.feedback)
+  ) {
+    return false;
+  }
+  const left = prev.assembly;
+  const right = next.assembly;
+  return (
+    left.step === right.step &&
+    left.total === right.total &&
+    left.combo === right.combo &&
+    left.active === right.active &&
+    areNumbersEqual(left.results, right.results) &&
+    arePartsEqual(left.parts, right.parts)
+  );
+};
+
+const areQuenchPropsEqual = (prev: any, next: any) => {
+  if (
+    prev.onQuench !== next.onQuench ||
+    prev.timerSource !== next.timerSource ||
+    prev.needleSource !== next.needleSource ||
+    prev.projectedQuality !== next.projectedQuality ||
+    prev.projectedQualityColor !== next.projectedQualityColor ||
+    prev.targetWidth !== next.targetWidth ||
+    prev.perfectLeft !== next.perfectLeft ||
+    prev.perfectWidth !== next.perfectWidth
+  ) {
+    return false;
+  }
+  return (
+    prev.quench.target_min === next.quench.target_min &&
+    prev.quench.target_max === next.quench.target_max
+  );
+};
+
+const MemoForgeHeader = memo(ForgeHeader);
+const MemoAnvilHud = memo(AnvilHud, areAnvilPropsEqual);
+const MemoAssemblyHud = memo(AssemblyHud, areAssemblyPropsEqual);
+const MemoQuenchHud = memo(QuenchHud, areQuenchPropsEqual);
+const MemoProcessingHud = memo(ProcessingHud);
+const MemoResultReveal = memo(
+  ResultReveal,
+  (prev, next) =>
+    prev.accent === next.accent &&
+    prev.stars === next.stars &&
+    areProductsEqual(prev.product, next.product),
+);
+const MemoTrayStrip = memo(TrayStrip, (prev, next) => areIngotsEqual(prev.ingots, next.ingots));
+const MemoForgeConsole = memo(ForgeConsole);
+const MemoRecipeBook = memo(RecipeBook, areRecipeBookPropsEqual);
+
+const specialNames: Record<string, string> = {
+  stamina: 'только стамина',
+  silver: 'антимагия',
+  gold: 'электропроводность',
+  occult: 'оккультизм',
+  uranium: 'радиация',
+  wounding: 'глубокие раны',
+  bananium: 'бананиум',
+  bluespace: 'блюспейс',
+};
+
+const getMaterialTitle = (materialInfo: any) => {
+  if (!materialInfo) {
+    return undefined;
+  }
+  return [
+    `Урон ×${materialInfo.damage}`,
+    `Броня ×${materialInfo.armor}`,
+    `Пробитие ×${materialInfo.penetration}`,
+    materialInfo.magic_armor ? `Магия +${materialInfo.magic_armor}` : null,
+    materialInfo.laser_armor ? `Лазер +${materialInfo.laser_armor}` : null,
+    materialInfo.special ? specialNames[materialInfo.special] || materialInfo.special : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+};
+
+const getForgeGuide = (
+  phase: string,
+  ingotCount: number,
+  selectedRecipe: any,
+  missingRequirements: any[],
+  canStart: boolean,
+) => {
+  if (phase === 'processing') {
+    return { text: 'Идёт подготовка заготовки. Дождитесь окончания обработки.', ready: false };
+  }
+  if (phase === 'forging') {
+    return { text: 'Повторите показанную последовательность ударов по наковальне.', ready: false };
+  }
+  if (phase === 'assembly') {
+    return { text: 'Установите подсвеченную деталь. Неправильная деталь снижает качество.', ready: false };
+  }
+  if (phase === 'quenching') {
+    return { text: 'Окуните изделие, когда указатель окажется в яркой зоне.', ready: false };
+  }
+  if (!ingotCount) {
+    return { text: '1. Загрузите выплавленный слиток в лоток.', ready: false };
+  }
+  if (!selectedRecipe) {
+    return { text: '2. Выберите чертёж справа.', ready: false };
+  }
+  if (missingRequirements.length) {
+    return {
+      text: `3. Не хватает: ${missingRequirements
+        .slice(0, 3)
+        .map((requirement: any) => requirement.text)
+        .join(' · ')}`,
+      ready: false,
+    };
+  }
+  if (canStart) {
+    return { text: '4. Всё готово. Нажмите «НАЧАТЬ КОВКУ».', ready: true };
+  }
+  return { text: selectedRecipe.blocked || 'Проверьте требования к рецепту.', ready: false };
+};
+
+const getPrimaryHint = (
+  quenchActive: boolean,
+  assemblyActive: boolean,
+  minigameActive: boolean,
+  phase: string,
+  canStart: boolean,
+  selectedRecipe: any,
+) => {
+  if (quenchActive) {
+    return 'Окуните изделие, когда указатель в яркой зоне';
+  }
+  if (assemblyActive) {
+    return 'Установите подсвеченную деталь';
+  }
+  if (minigameActive) {
+    return 'Повторите последовательность приёмов';
+  }
+  if (phase === 'processing') {
+    return 'Идёт подготовка заготовки';
+  }
+  if (canStart) {
+    return 'Начать ковку';
+  }
+  return selectedRecipe ? selectedRecipe.blocked : 'Выберите чертёж';
+};
+
+const getForgePhase = (data: any, minigame: any, assembly: any, quench: any) => {
+  if (quench.active) {
+    return 'quenching';
+  }
+  if (assembly.active) {
+    return 'assembly';
+  }
+  if (minigame.active) {
+    return 'forging';
+  }
+  if (data.active) {
+    return 'processing';
+  }
+  return 'idle';
+};
+
+const getHotColor = (materialColor: string | undefined, ingots: any[]) =>
+  materialColor || ingots[0]?.quality_color || '#cf9d5d';
+
+const getHeldLabel = (held: string | undefined) =>
+  held ? `В руке: ${held}` : 'В руке: пусто';
+
+const getUpgradeLabel = (upgrades: any) =>
+  upgrades.speed || upgrades.precision
+    ? `Апгрейды: +${upgrades.speed || 0}% скорость · +${upgrades.precision || 0} точность`
+    : '';
+
+const getQualityStars = (product: any) => '★'.repeat(Math.max(0, product.quality || 0));
+
+const getResultAccent = (product: any) => {
+  if ((product.quality || 0) > 0) {
+    return product.quality_color;
+  }
+  if ((product.quality || 0) < 0) {
+    return '#a34d36';
+  }
+  return '#9a7b45';
+};
+
+const getTimerSource = (
+  phase: string,
+  minigame: any,
+  assembly: any,
+  quench: any,
+  snapshotAt: number,
+): ForgeTimerSource => {
+  if (phase === 'forging') {
+    return {
+      timeLeft: minigame.time_left || 0,
+      timeTotal: minigame.time_total || 1,
+      resetKey: `forge-${minigame.stage}`,
+      snapshotAt,
+    };
+  }
+  if (phase === 'assembly') {
+    return {
+      timeLeft: assembly.time_left || 0,
+      timeTotal: assembly.time_total || 1,
+      resetKey: `assembly-${assembly.step}`,
+      snapshotAt,
+    };
+  }
+  if (phase === 'quenching') {
+    return {
+      timeLeft: quench.time_left || 0,
+      timeTotal: quench.time_total || 1,
+      resetKey: 'quench',
+      snapshotAt,
+    };
+  }
+  return { timeLeft: 0, timeTotal: 1, resetKey: 'idle', snapshotAt };
+};
+
+const getQuenchGeometry = (quench: any) => {
+  const width = Math.max(0, (quench.target_max || 0) - (quench.target_min || 0));
+  const center = ((quench.target_min || 0) + (quench.target_max || 0)) / 2;
+  const perfectWidth = width * 0.35;
+  return { width, perfectLeft: center - perfectWidth / 2, perfectWidth };
+};
+
+const getRootClass = (striking: boolean, held: any) =>
+  `ForgeWorkbench ${striking ? 'is-striking' : ''} ${held ? 'has-held' : ''}`;
+
+const canStartRecipe = (selectedRecipe: any, phase: string) =>
+  !!selectedRecipe?.available && phase === 'idle';
+
+const getRecipeRequirements = (selectedRecipe: any) =>
+  selectedRecipe?.requirement_status || [];
+
+const getAnvilActions = (minigame: any) => minigame.actions || [];
+
+const getAnvilSequence = (minigame: any) => minigame.sequence || [];
+
+const getPressStage = (minigame: any, assembly: any, quench: any) =>
+  minigame.stage || (assembly.active || quench.active ? 3 : 0);
+
+const hasAnvilMiss = (minigame: any) => (minigame.results || []).includes(-1);
+
 export const UniversalForge = () => {
   const { act, data } = useBackend<any>();
   const {
@@ -480,7 +1593,29 @@ export const UniversalForge = () => {
   const [striking, setStriking] = useState(false);
   const strikeTimer = useRef<number | null>(null);
 
-  const beginWindowDrag = (event: MouseEvent<HTMLElement>) => {
+  // Новый объект data = новый серверный снимок. Таймер и стрелка закалки
+  // читают его из стабильных ref-источников и обновляются сами.
+  const dataRef = useRef(data);
+  const snapshotAt = useRef(performance.now());
+  if (dataRef.current !== data) {
+    dataRef.current = data;
+    snapshotAt.current = performance.now();
+  }
+  const timerSource = useRef<ForgeTimerSource>({
+    timeLeft: 0,
+    timeTotal: 1,
+    resetKey: 'idle',
+    snapshotAt: snapshotAt.current,
+  });
+  const quenchNeedle = useRef<SmoothNeedleSource>({
+    marker: 0,
+    active: false,
+    speed: 70,
+    direction: 1,
+    snapshotAt: snapshotAt.current,
+  });
+
+  const beginWindowDrag = useCallback((event: MouseEvent<HTMLElement>) => {
     if (event.button !== 0) {
       return;
     }
@@ -489,213 +1624,113 @@ export const UniversalForge = () => {
       return;
     }
     dragStartHandler(event);
-  };
+  }, []);
 
-  const performAnvil = (action: string) => {
-    act('anvil', { action });
-    setStriking(true);
-    if (strikeTimer.current !== null) {
-      window.clearTimeout(strikeTimer.current);
-    }
-    strikeTimer.current = window.setTimeout(() => setStriking(false), 220);
-  };
+  const performAnvil = useCallback(
+    (action: string) => {
+      act('anvil', { action });
+      setStriking(true);
+      if (strikeTimer.current !== null) {
+        window.clearTimeout(strikeTimer.current);
+      }
+      strikeTimer.current = window.setTimeout(() => setStriking(false), 220);
+    },
+    [act],
+  );
 
-  const [forgeFeedback, setForgeFeedback] = useState('');
-  const [forgeFeedbackResult, setForgeFeedbackResult] = useState(0);
-  const [forgeFeedbackKey, setForgeFeedbackKey] = useState(0);
-  const [assemblyFeedback, setAssemblyFeedback] = useState('');
-  const [assemblyFeedbackResult, setAssemblyFeedbackResult] = useState(0);
-  const [assemblyFeedbackKey, setAssemblyFeedbackKey] = useState(0);
-  const forgeCount = useRef(0);
-  const assemblyCount = useRef(0);
+  const closeForge = useCallback(() => act('close'), [act]);
+  const loadIngot = useCallback(() => act('load_ingot'), [act]);
+  const loadComponent = useCallback(() => act('load_component'), [act]);
+  const assemblePart = useCallback((part: string) => act('assemble', { part }), [act]);
+  const quenchForge = useCallback(() => act('quench'), [act]);
+  const ejectForge = useCallback(() => act('eject'), [act]);
+  const startForge = useCallback(() => act('start'), [act]);
+  const selectRecipe = useCallback((id: string) => act('select', { id }), [act]);
 
-  useEffect(() => {
-    const results = minigame.results || [];
-    if (results.length > forgeCount.current && results.length) {
-      const result = results[results.length - 1];
-      setForgeFeedbackResult(result);
-      setForgeFeedback(result === 2 ? 'ИДЕАЛЬНО' : result === 1 ? 'ХОРОШО' : result === 0 ? 'СЛАБО' : 'ПРОМАХ');
-      const timer = window.setTimeout(() => setForgeFeedback(''), 720);
-      forgeCount.current = results.length;
-      return () => window.clearTimeout(timer);
-    }
-    forgeCount.current = results.length;
-  }, [minigame.results?.length]);
+  const forgeFeedback = useResultFeedback(minigame.results, forgeResultLabel);
+  const assemblyFeedback = useResultFeedback(assembly.results, assemblyResultLabel);
 
-  useEffect(() => {
-    const results = assembly.results || [];
-    if (results.length > assemblyCount.current && results.length) {
-      const result = results[results.length - 1];
-      setAssemblyFeedbackResult(result);
-      setAssemblyFeedback(result > 0 ? 'ДЕТАЛЬ УСТАНОВЛЕНА' : 'НЕ ТА ДЕТАЛЬ');
-      const timer = window.setTimeout(() => setAssemblyFeedback(''), 720);
-      assemblyCount.current = results.length;
-      return () => window.clearTimeout(timer);
-    }
-    assemblyCount.current = results.length;
-  }, [assembly.results?.length]);
-
-  const phase = quench.active
-    ? 'quenching'
-    : assembly.active
-      ? 'assembly'
-      : minigame.active
-        ? 'forging'
-        : data.active
-          ? 'processing'
-          : 'idle';
-  const selectedRecipe = recipes.find((recipe) => recipe.id === selected);
-  const visibleRecipes = recipes
-    .filter((recipe) => recipe.category === tab)
-    .sort((a, b) => Number(b.available) - Number(a.available));
-  const targetPart = (assembly.parts || []).find((part) => part.is_target);
-  const hotColor = material_color || ingots[0]?.quality_color || '#cf9d5d';
-  const anvilActions = minigame.actions || [];
-  const anvilSequence = minigame.sequence || [];
-  const canStart = !!selectedRecipe?.available && phase === 'idle';
+  const phase = getForgePhase(data, minigame, assembly, quench);
+  const selectedRecipe = useMemo(
+    () => recipes.find((recipe) => recipe.id === selected),
+    [recipes, selected],
+  );
+  const visibleRecipes = useMemo(
+    () =>
+      recipes
+        .filter((recipe) => recipe.category === tab)
+        .sort((a, b) => Number(b.available) - Number(a.available)),
+    [recipes, tab],
+  );
+  const targetPart = useMemo(
+    () => (assembly.parts || []).find((part) => part.is_target),
+    [assembly.parts],
+  );
+  const hotColor = getHotColor(material_color, ingots);
+  const anvilActions = getAnvilActions(minigame);
+  const anvilSequence = getAnvilSequence(minigame);
+  const canStart = canStartRecipe(selectedRecipe, phase);
   const ingotCount = ingots.length;
-  const selectedRequirements = selectedRecipe?.requirement_status || [];
-  const missingRequirements = selectedRequirements.filter((requirement: any) => requirement.missing);
-  let guideText = '';
-  let guideReady = false;
-  if (phase === 'processing') {
-    guideText = 'Идёт подготовка заготовки. Дождитесь окончания обработки.';
-  } else if (phase === 'forging') {
-    guideText = 'Повторите показанную последовательность ударов по наковальне.';
-  } else if (phase === 'assembly') {
-    guideText = 'Установите подсвеченную деталь. Неправильная деталь снижает качество.';
-  } else if (phase === 'quenching') {
-    guideText = 'Окуните изделие, когда указатель окажется в яркой зоне.';
-  } else if (!ingotCount) {
-    guideText = '1. Загрузите выплавленный слиток в лоток.';
-  } else if (!selectedRecipe) {
-    guideText = '2. Выберите чертёж справа.';
-  } else if (missingRequirements.length) {
-    guideText = `3. Не хватает: ${missingRequirements
-      .slice(0, 3)
-      .map((requirement: any) => requirement.text)
-      .join(' · ')}`;
-  } else if (canStart) {
-    guideText = '4. Всё готово. Нажмите «НАЧАТЬ КОВКУ».';
-    guideReady = true;
-  } else {
-    guideText = selectedRecipe.blocked || 'Проверьте требования к рецепту.';
-  }
-  const heldLabel = held ? `В руке: ${held}` : 'В руке: пусто';
-  const upgradeLabel =
-    upgrades.speed || upgrades.precision
-      ? `Апгрейды: +${upgrades.speed || 0}% скорость · +${upgrades.precision || 0} точность`
-      : '';
-  const qualityStars = '★'.repeat(Math.max(0, last_product.quality || 0));
-  const resultAccent =
-    (last_product.quality || 0) > 0
-      ? last_product.quality_color
-      : (last_product.quality || 0) < 0
-        ? '#a34d36'
-        : '#9a7b45';
-  const stageTimeLeft = Math.max(0, minigame.time_left || 0);
-  const stageTimePct = minigame.time_total ? Math.max(0, Math.min(100, (stageTimeLeft / minigame.time_total) * 100)) : 0;
-  const assemblyTimeLeft = Math.max(0, assembly.time_left || 0);
-  const assemblyTimePct = assembly.time_total ? Math.max(0, Math.min(100, (assemblyTimeLeft / assembly.time_total) * 100)) : 0;
-  const quenchTargetWidth = Math.max(0, (quench.target_max || 0) - (quench.target_min || 0));
-  const quenchTargetCenter = ((quench.target_min || 0) + (quench.target_max || 0)) / 2;
-  const quenchPerfectWidth = quenchTargetWidth * 0.35;
-  const quenchPerfectLeft = quenchTargetCenter - quenchPerfectWidth / 2;
-  const quenchTimeLeft = Math.max(0, quench.time_left || 0);
-  const quenchTimePct = quench.time_total ? Math.max(0, Math.min(100, (quenchTimeLeft / quench.time_total) * 100)) : 0;
-  const primaryHint = quench.active
-    ? 'Окуните изделие, когда указатель в яркой зоне'
-    : assembly.active
-      ? 'Установите подсвеченную деталь'
-      : minigame.active
-        ? 'Повторите последовательность приёмов'
-        : phase === 'processing'
-          ? 'Идёт подготовка заготовки'
-          : canStart
-            ? 'Начать ковку'
-            : selectedRecipe
-              ? selectedRecipe.blocked
-              : 'Выберите чертёж';
-  const comboClass = combo >= 3 ? 'is-hot' : combo >= 2 ? 'is-warm' : '';
-  const specialNames: Record<string, string> = {
-    stamina: 'только стамина',
-    silver: 'антимагия',
-    gold: 'электропроводность',
-    occult: 'оккультизм',
-    uranium: 'радиация',
-    wounding: 'глубокие раны',
-    bananium: 'бананиум',
-    bluespace: 'блюспейс',
+  const selectedRequirements = getRecipeRequirements(selectedRecipe);
+  const missingRequirements = useMemo(
+    () => selectedRequirements.filter((requirement: any) => requirement.missing),
+    [selectedRequirements],
+  );
+  const { text: guideText, ready: guideReady } = getForgeGuide(
+    phase,
+    ingotCount,
+    selectedRecipe,
+    missingRequirements,
+    canStart,
+  );
+  const heldLabel = getHeldLabel(held);
+  const upgradeLabel = getUpgradeLabel(upgrades);
+  const qualityStars = getQualityStars(last_product);
+  const resultAccent = getResultAccent(last_product);
+  timerSource.current = getTimerSource(phase, minigame, assembly, quench, snapshotAt.current);
+  quenchNeedle.current = {
+    marker: quench.position || 0,
+    active: !!quench.active,
+    speed: quench.speed || 70,
+    direction: quench.direction || 1,
+    snapshotAt: snapshotAt.current,
   };
-  const materialTitle = material_info
-    ? [
-        `Урон ×${material_info.damage}`,
-        `Броня ×${material_info.armor}`,
-        `Пробитие ×${material_info.penetration}`,
-        material_info.magic_armor ? `Магия +${material_info.magic_armor}` : null,
-        material_info.laser_armor ? `Лазер +${material_info.laser_armor}` : null,
-        material_info.special ? specialNames[material_info.special] || material_info.special : null,
-      ]
-        .filter(Boolean)
-        .join(' · ')
-    : undefined;
+  const {
+    width: quenchTargetWidth,
+    perfectLeft: quenchPerfectLeft,
+    perfectWidth: quenchPerfectWidth,
+  } = getQuenchGeometry(quench);
+  const primaryHint = getPrimaryHint(
+    !!quench.active,
+    !!assembly.active,
+    !!minigame.active,
+    phase,
+    canStart,
+    selectedRecipe,
+  );
+  const materialTitle = getMaterialTitle(material_info);
 
   return (
     <Window width={1200} height={760} theme="ntos">
       <Window.Content fitted scrollable={false}>
-        <div className={`ForgeWorkbench ${striking ? 'is-striking' : ''} ${held ? 'has-held' : ''}`}>
-          <header className="ForgeWorkbench__rail" onMouseDown={beginWindowDrag}>
-            <div className="ForgeWorkbench__brand">
-              <span className="ForgeWorkbench__brandMark">
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M6 22h17v5H6zM10 13h9v9h-9zM15 6h6v7h-6z" fill="currentColor" />
-                  <path d="M6 28h21" stroke="currentColor" strokeWidth="2" />
-                </svg>
-              </span>
-              <div>
-                <b>Станок и мастерская</b>
-              </div>
-            </div>
-
-            <div className="ForgeWorkbench__gauges">
-              <div className="ForgeWorkbench__gaugeCell">
-                <span>МАСТЕРСТВО</span>
-                <b>
-                  {skill}
-                  <small> / 20</small>
-                </b>
-                <small>Потолок: {quality_cap_name || '—'}</small>
-              </div>
-              <div className="ForgeWorkbench__gaugeCell ForgeWorkbench__gaugeCell--material" title={materialTitle}>
-                <span>МАТЕРИАЛ</span>
-                <b>{loaded_material || (mixed ? 'СМЕШАН' : '—')}</b>
-                <small>
-                  {material_info
-                    ? `Урон ×${material_info.damage} · Ч ${loaded_purity}/${purity_max}`
-                    : loaded_tier
-                      ? `Уровень ${loaded_tier} · Ч ${loaded_purity}/${purity_max}`
-                      : 'Заготовки одного сплава'}
-                </small>
-              </div>
-              <div className={`ForgeWorkbench__gaugeCell ForgeWorkbench__combo ${comboClass}`}>
-                <span>СЕРИЯ</span>
-                <b>
-                  {combo || best_combo ? (
-                    <>
-                      x{combo}
-                      <small> / лучшая x{best_combo}</small>
-                    </>
-                  ) : (
-                    '—'
-                  )}
-                </b>
-                <em>{combo_bonus > 0 ? `+${combo_bonus} к качеству` : '3 идеальных удара = бонус'}</em>
-              </div>
-            </div>
-
-            <span className="ForgeWorkbench__dragGrip" />
-            <Button className="ForgeWorkbench__close" icon="xmark" onClick={() => act('close')} />
-          </header>
+        <div className={getRootClass(striking, held)}>
+          <MemoForgeHeader
+            skill={skill}
+            qualityCapName={quality_cap_name}
+            materialTitle={materialTitle}
+            loadedMaterial={loaded_material}
+            mixed={mixed}
+            hasMaterialInfo={!!material_info}
+            materialDamage={material_info?.damage}
+            loadedPurity={loaded_purity}
+            purityMax={purity_max}
+            loadedTier={loaded_tier}
+            combo={combo}
+            bestCombo={best_combo}
+            comboBonus={combo_bonus}
+            onMouseDown={beginWindowDrag}
+            onClose={closeForge}
+          />
 
           {!!tutorial && (
             <div className={`ForgeWorkbench__guide ${guideReady ? 'is-ready' : ''}`}>
@@ -710,8 +1745,8 @@ export const UniversalForge = () => {
                   phase={phase}
                   color={hotColor}
                   striking={striking}
-                  stage={minigame.stage || (assembly.active || quench.active ? 3 : 0)}
-                  hasMiss={(minigame.results || []).includes(-1)}
+                  stage={getPressStage(minigame, assembly, quench)}
+                  hasMiss={hasAnvilMiss(minigame)}
                 />
                 <div className={`ForgeWorkbench__impact ${striking ? 'is-active' : ''}`} />
 
@@ -719,7 +1754,7 @@ export const UniversalForge = () => {
                   type="button"
                   className="ForgeWorkbench__zone ForgeWorkbench__zone--tray"
                   title="Лоток: только выплавленные слитки"
-                  onClick={() => act('load_ingot')}
+                  onClick={loadIngot}
                   disabled={phase !== 'idle'}>
                   <span>ЛОТОК</span>
                   <small>положить заготовку</small>
@@ -728,437 +1763,96 @@ export const UniversalForge = () => {
                   type="button"
                   className="ForgeWorkbench__zone ForgeWorkbench__zone--component"
                   title="Детали: компоненты, ткань, реагенты и газ"
-                  onClick={() => act('load_component')}
+                  onClick={loadComponent}
                   disabled={phase !== 'idle'}>
                   <span>ДЕТАЛИ</span>
                   <small>загрузить компонент</small>
                 </button>
 
-                {!!ingots.length && (
-                  <div className="ForgeWorkbench__trayStrip">
-                    {ingots.map((ingot: any, index: number) => (
-                      <div
-                        key={index}
-                        className="ForgeWorkbench__ingot is-loaded"
-                        style={{
-                          borderColor: ingot.quality_color,
-                          boxShadow: `inset 0 0 18px ${ingot.quality_color}33`,
-                        }}>
-                        <b>{ingot.material}</b>
-                        <small>{ingot.quality}</small>
-                        <em title={`Чистота: ${ingot.purity_name}`}>
-                          {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
-                        </em>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {!!ingots.length && <MemoTrayStrip ingots={ingots} />}
 
                 {!!minigame.active && (
-                  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--forge">
-                    <div className="ForgeWorkbench__hudHead">
-                      <div>
-                        <span>
-                          ФОРМОВКА · ЭТАП {minigame.stage}/{minigame.total}
-                        </span>
-                        <b>{minigame.stage_name}</b>
-                      </div>
-                      <div className={`ForgeWorkbench__comboBadge ${comboClass}`}>
-                        <span>СЕРИЯ</span>
-                        <b>x{combo}</b>
-                      </div>
-                      {!!projected_quality && (
-                        <div className="ForgeWorkbench__forecast" style={{ borderColor: projected_quality_color }}>
-                          <span>ПРОГНОЗ</span>
-                          <b style={{ color: projected_quality_color }}>{projected_quality}</b>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="ForgeWorkbench__instruction">
-                      <span>Повторите порядок приёмов</span>
-                      <em>Быстрый и точный приём — идеально</em>
-                    </div>
-
-                    <div className="ForgeWorkbench__sequence">
-                      {anvilSequence.map((actionId, index) => {
-                        const action = anvilActions.find((item) => item.id === actionId);
-                        return (
-                          <span
-                            key={`${actionId}-${index}`}
-                            className={
-                              index + 1 < minigame.stage
-                                ? 'is-done'
-                                : index + 1 === minigame.stage
-                                  ? 'is-active'
-                                  : ''
-                            }>
-                            <i>{index + 1}</i>
-                            {action?.name || actionId}
-                          </span>
-                        );
-                      })}
-                    </div>
-
-                    <div className="ForgeWorkbench__anvilActions">
-                      {anvilActions.map((action) => (
-                        <button
-                          type="button"
-                          key={action.id}
-                          className="ForgeWorkbench__anvilAction"
-                          onClick={() => performAnvil(action.id)}>
-                          <b>{action.name}</b>
-                          <small>{action.desc}</small>
-                        </button>
-                      ))}
-                    </div>
-
-                    {!!forgeFeedback && (
-                      <div key={forgeFeedbackKey} className={`ForgeWorkbench__feedback is-${forgeFeedbackResult}`} data-result={forgeFeedbackResult}>
-                        {forgeFeedback}
-                      </div>
-                    )}
-
-                    <div className="ForgeWorkbench__trackFoot">
-                      <span className={`ForgeWorkbench__countdown ${stageTimeLeft < 3 ? 'is-low' : ''}`}>
-                        <i style={{ width: `${stageTimePct}%` }} />
-                        <em>{stageTimeLeft.toFixed(1)} с</em>
-                      </span>
-                      <div className="ForgeWorkbench__pips">
-                        {(minigame.results || []).map((result, index) => (
-                          <i key={index} data-result={result}>
-                            {result > 0 ? (result === 2 ? '✦' : '·') : '×'}
-                          </i>
-                        ))}
-                      </div>
-                      <span className="ForgeWorkbench__anvilHint">ЖМИ ПРИЁМЫ ПО ПОРЯДКУ</span>
-                    </div>
-                  </div>
+                  <MemoAnvilHud
+                    minigame={minigame}
+                    combo={combo}
+                    projectedQuality={projected_quality}
+                    projectedQualityColor={projected_quality_color}
+                    anvilActions={anvilActions}
+                    anvilSequence={anvilSequence}
+                    onAnvil={performAnvil}
+                    feedback={forgeFeedback}
+                    timerSource={timerSource}
+                  />
                 )}
 
                 {!!assembly.active && (
-                  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--assembly">
-                    <div className="ForgeWorkbench__hudHead">
-                      <div>
-                        <span>
-                          СБОРКА · {assembly.step}/{assembly.total}
-                        </span>
-                        <b>Сейчас: {targetPart?.name || 'деталь'}</b>
-                      </div>
-                      <div className={`ForgeWorkbench__comboBadge ${assembly.combo >= 2 ? 'is-warm' : ''}`}>
-                        <span>СЕРИЯ</span>
-                        <b>x{assembly.combo || 0}</b>
-                      </div>
-                      {!!projected_quality && (
-                        <div className="ForgeWorkbench__forecast" style={{ borderColor: projected_quality_color }}>
-                          <span>ПРОГНОЗ</span>
-                          <b style={{ color: projected_quality_color }}>{projected_quality}</b>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="ForgeWorkbench__instruction">
-                      <span>Нажмите подсвеченную деталь</span>
-                      <em>Ошибка снижает качество</em>
-                    </div>
-
-                    <div className="ForgeWorkbench__parts">
-                      {(assembly.parts || []).map((part) => (
-                        <button
-                          type="button"
-                          key={part.id}
-                          className={`ForgeWorkbench__part ${part.is_target ? 'is-target' : ''}`}
-                          onClick={() => act('assemble', { part: part.id })}>
-                          <span>{part.name}</span>
-                          <small>{part.is_target ? 'СЕЙЧАС' : 'ДЕТАЛЬ'}</small>
-                        </button>
-                      ))}
-                    </div>
-                    {!!assemblyFeedback && (
-                      <div key={assemblyFeedbackKey} className={`ForgeWorkbench__feedback is-${assemblyFeedbackResult}`} data-result={assemblyFeedbackResult}>
-                        {assemblyFeedback}
-                      </div>
-                    )}
-
-                    <div className="ForgeWorkbench__trackFoot">
-                      <span className={`ForgeWorkbench__countdown ${assemblyTimeLeft < 3 ? 'is-low' : ''}`}>
-                        <i style={{ width: `${assemblyTimePct}%` }} />
-                        <em>{assemblyTimeLeft.toFixed(1)} с</em>
-                      </span>
-                      <div className="ForgeWorkbench__pips">
-                        {(assembly.results || []).map((result, index) => (
-                          <i key={index} data-result={result}>
-                            {result > 0 ? '✦' : '×'}
-                          </i>
-                        ))}
-                      </div>
-                      <span className="ForgeWorkbench__hintChip">Ошибка снижает качество</span>
-                    </div>
-                  </div>
+                  <MemoAssemblyHud
+                    assembly={assembly}
+                    targetPart={targetPart}
+                    projectedQuality={projected_quality}
+                    projectedQualityColor={projected_quality_color}
+                    onAssemble={assemblePart}
+                    feedback={assemblyFeedback}
+                    timerSource={timerSource}
+                  />
                 )}
 
                 {!!quench.active && (
-                  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--quench">
-                    <div className="ForgeWorkbench__hudHead">
-                      <div>
-                        <span>ФИНАЛЬНАЯ ЗАКАЛКА</span>
-                        <b>Окуните изделие в закалочную ванну</b>
-                      </div>
-                      {!!projected_quality && (
-                        <div className="ForgeWorkbench__forecast" style={{ borderColor: projected_quality_color }}>
-                          <span>ПРОГНОЗ</span>
-                          <b style={{ color: projected_quality_color }}>{projected_quality}</b>
-                        </div>
-                      )}
-                    </div>
-                    <div className="ForgeWorkbench__instruction">
-                      <span>Окуните в яркой полосе</span>
-                      <em>Успех: +1 к качеству</em>
-                    </div>
-                    <div className="ForgeWorkbench__track">
-                      <div
-                        className="ForgeWorkbench__trackTarget"
-                        style={{ left: `${quench.target_min || 0}%`, width: `${quenchTargetWidth}%` }}
-                      />
-                      <div
-                        className="ForgeWorkbench__trackPerfect"
-                        style={{ left: `${quenchPerfectLeft}%`, width: `${quenchPerfectWidth}%` }}
-                      />
-                      <SmoothNeedle
-                        className="ForgeWorkbench__trackNeedle"
-                        marker={quench.position || 0}
-                        active={!!quench.active}
-                        speed={quench.speed || 70}
-                        direction={quench.direction || 1}
-                      />
-                      <div className="ForgeWorkbench__trackTicks" />
-                    </div>
-                    <div className="ForgeWorkbench__trackLabels">
-                      <span className="is-good">ХОРОШО</span>
-                      <span className="is-perfect">ИДЕАЛЬНО</span>
-                    </div>
-                    <div className="ForgeWorkbench__trackFoot">
-                      <span className={`ForgeWorkbench__countdown ${quenchTimeLeft < 2 ? 'is-low' : ''}`}>
-                        <i style={{ width: `${quenchTimePct}%` }} />
-                        <em>{quenchTimeLeft.toFixed(1)} с</em>
-                      </span>
-                      <span className="ForgeWorkbench__hintChip">Вода шипит, металл остывает</span>
-                      <Button className="ForgeWorkbench__strike" icon="tint" content="ОКУНУТЬ" onClick={() => act('quench')} />
-                    </div>
-                  </div>
+                  <MemoQuenchHud
+                    quench={quench}
+                    projectedQuality={projected_quality}
+                    projectedQualityColor={projected_quality_color}
+                    targetWidth={quenchTargetWidth}
+                    perfectLeft={quenchPerfectLeft}
+                    perfectWidth={quenchPerfectWidth}
+                    timerSource={timerSource}
+                    needleSource={quenchNeedle}
+                    onQuench={quenchForge}
+                  />
                 )}
 
                 {phase === 'processing' && (
-                  <div className="ForgeWorkbench__hud ForgeWorkbench__hud--processing">
-                    <div className="ForgeWorkbench__hudHead">
-                      <div>
-                        <span>ПОДГОТОВКА ЗАГОТОВКИ</span>
-                        <b>{selectedRecipe?.name || 'Обработка'}</b>
-                      </div>
-                      <b className="ForgeWorkbench__progressValue">{Math.floor(data.progress || 0)}%</b>
-                    </div>
-                    <div className="ForgeWorkbench__bar">
-                      <i style={{ width: `${Math.min(100, data.progress || 0)}%` }} />
-                    </div>
-                    <small>Станок режет и прокатывает металл. Приготовьтесь к ковке.</small>
-                  </div>
+                  <MemoProcessingHud
+                    recipeName={selectedRecipe?.name}
+                    progress={data.progress || 0}
+                  />
                 )}
 
                 {!!product_fresh && !!last_product.icon && (
-                  <div className="ForgeWorkbench__reveal">
-                    <span>РАБОТА ЗАВЕРШЕНА</span>
-                    <div className="ForgeWorkbench__revealArt">
-                      <img alt={last_product.name} src={`data:image/png;base64,${last_product.icon}`} />
-                    </div>
-                    <b>{last_product.name}</b>
-                    <em style={{ color: resultAccent }}>
-                      {qualityStars || '···'} <small>{last_product.quality_name}</small>
-                    </em>
-                    <div className="ForgeWorkbench__revealStats">
-                      {(last_product.stats || []).slice(0, 4).map((stat, index) => (
-                        <i key={index}>
-                          <span>{stat.label}</span>
-                          {stat.value}
-                        </i>
-                      ))}
-                    </div>
-                    {!!last_product.affix_name && (
-                      <small className="ForgeWorkbench__revealAffix" style={{ color: last_product.affix_color }}>
-                        Руна «{last_product.affix_name}»: {last_product.affix_desc}
-                      </small>
-                    )}
-                  </div>
+                  <MemoResultReveal
+                    product={last_product}
+                    accent={resultAccent}
+                    stars={qualityStars}
+                  />
                 )}
               </div>
 
-              <div className="ForgeWorkbench__console">
-                <div className="ForgeWorkbench__consoleCopy">
-                  <span>{message || 'Загрузите слиток, выберите чертёж и начните ковку.'}</span>
-                  <em>
-                    {heldLabel}
-                    {points > 0 ? ` · Очки: ${points}` : ''}
-                    {upgradeLabel ? ` · ${upgradeLabel}` : ''}
-                  </em>
-                </div>
-                <div className="ForgeWorkbench__consoleActions">
-                  {phase === 'idle' && (
-                    <Button
-                      className="ForgeWorkbench__ghost"
-                      icon="eject"
-                      content="Выгрузить"
-                      onClick={() => act('eject')}
-                    />
-                  )}
-                  {phase === 'idle' && (
-                    <Button
-                      className={`ForgeWorkbench__primary ${canStart ? 'is-ready' : ''}`}
-                      icon="play"
-                      content="НАЧАТЬ КОВКУ"
-                      tooltip={primaryHint}
-                      onClick={() => act('start')}
-                      disabled={!canStart}
-                    />
-                  )}
-                </div>
-              </div>
+              <MemoForgeConsole
+                message={message}
+                heldLabel={heldLabel}
+                points={points}
+                upgradeLabel={upgradeLabel}
+                phase={phase}
+                canStart={canStart}
+                primaryHint={primaryHint}
+                onEject={ejectForge}
+                onStart={startForge}
+              />
             </section>
 
-            <aside className="ForgeWorkbench__book">
-              <div className="ForgeWorkbench__bookHead">
-                <div>
-                  <span>{tab === 'codex' ? 'НАСЛЕДИЕ' : 'ЧЕРТЕЖИ'}</span>
-                  <b>{tab === 'codex' ? 'Кодекс мастера' : 'Форма, металл, ковка'}</b>
-                </div>
-                {tab !== 'codex' && visibleRecipes.length > 0 && (
-                  <em>{visibleRecipes.length}</em>
-                )}
-              </div>
-
-              <div className="ForgeWorkbench__tabs">
-                {tabs.map((item) => (
-                  <button
-                    type="button"
-                    key={item.key}
-                    className={tab === item.key ? 'is-active' : ''}
-                    onClick={() => setTab(item.key)}>
-                    <Icon name={item.icon} />
-                    <span>{item.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              {tab !== 'codex' && selectedRecipe && (
-                <div className="ForgeWorkbench__selectedReq">
-                  <b>{selectedRecipe.name}</b>
-                  <div>
-                    {selectedRequirements.map((requirement: any, index: number) => (
-                      <span
-                        key={index}
-                        className={requirement.missing ? 'is-missing' : ''}>
-                        {requirement.text}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="ForgeWorkbench__recipes">
-                {tab === 'codex' ? (
-                  <CodexPanel codex={codex} />
-                ) : (
-                  <>
-                    {visibleRecipes.map((recipe) => {
-                      const requirements = recipe.requirement_status || [];
-                      return (
-                        <Tooltip
-                          key={recipe.id}
-                          position="left-start"
-                          content={
-                            <div className="ForgeWorkbench__recipeTooltip">
-                              <b>{recipe.name}</b>
-                              <small>{recipe.desc}</small>
-                              {!!recipe.form && <em>Форма: {recipe.form}</em>}
-                              <div className="ForgeWorkbench__recipeReqList">
-                                {requirements.length ? (
-                                  requirements.map((requirement: any, index: number) => (
-                                    <span
-                                      key={index}
-                                      className={requirement.missing ? 'is-missing' : ''}>
-                                      {requirement.text}
-                                    </span>
-                                  ))
-                                ) : (
-                                  <span>Нет требований</span>
-                                )}
-                              </div>
-                              {!recipe.available && !!recipe.blocked && (
-                                <em className="is-missing">{recipe.blocked}</em>
-                              )}
-                            </div>
-                          }>
-                          <button
-                            type="button"
-                            className={`ForgeWorkbench__recipe ${recipe.id === selected ? 'is-selected' : ''} ${recipe.available ? 'is-available' : 'is-locked'}`}
-                            disabled={phase !== 'idle'}
-                            onClick={() => act('select', { id: recipe.id })}>
-                            <span className="ForgeWorkbench__recipeMark">
-                              <RecipeGlyph category={recipe.category} unique={recipe.unique} />
-                            </span>
-                            <span className="ForgeWorkbench__recipeCopy">
-                              <b>{recipe.name}</b>
-                            </span>
-                            <span className="ForgeWorkbench__recipeCost">
-                              {recipe.ingot_cost}
-                              <small>заг.</small>
-                            </span>
-                          </button>
-                        </Tooltip>
-                      );
-                    })}
-                    {!visibleRecipes.length && (
-                      <div className="ForgeWorkbench__empty">
-                        Нет чертежей в этой категории.
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-
-              {tab !== 'codex' && (last_product.icon || last_product.name) && (
-              <div className={`ForgeWorkbench__result ${last_product.icon ? 'has-item' : ''}`}>
-                <div className="ForgeWorkbench__resultArt">
-                  {last_product.icon ? (
-                    <img alt={last_product.name} src={`data:image/png;base64,${last_product.icon}`} />
-                  ) : (
-                    <RecipeGlyph category="weapon" />
-                  )}
-                </div>
-                <div className="ForgeWorkbench__resultCopy">
-                  <span>ПОСЛЕДНЯЯ РАБОТА</span>
-                  <b>{last_product.name || 'Ещё ничего не выковано'}</b>
-                  <em className="ForgeWorkbench__resultStars" style={{ color: resultAccent }}>
-                    {qualityStars || '···'} <small>{last_product.quality_name || '—'}</small>
-                  </em>
-                  {!!last_product.affix_name && (
-                    <em className="ForgeWorkbench__affixBadge" style={{ borderColor: last_product.affix_color, color: last_product.affix_color }}>
-                      Руна «{last_product.affix_name}»: {last_product.affix_desc}
-                    </em>
-                  )}
-                  {!!last_product.stats?.length && (
-                    <div className="ForgeWorkbench__stats">
-                      {last_product.stats.map((stat, index) => (
-                        <i key={index}>
-                          <em>{stat.label}</em>
-                          {stat.value}
-                        </i>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-              )}
-
-            </aside>
+            <MemoRecipeBook
+              tab={tab}
+              onTab={setTab}
+              selectedRecipe={selectedRecipe}
+              selectedRequirements={selectedRequirements}
+              visibleRecipes={visibleRecipes}
+              phase={phase}
+              onSelect={selectRecipe}
+              codex={codex}
+              lastProduct={last_product}
+              resultAccent={resultAccent}
+              qualityStars={qualityStars}
+            />
           </main>
         </div>
       </Window.Content>
