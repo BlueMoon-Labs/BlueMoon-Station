@@ -206,19 +206,6 @@
 	magic = 0
 	wound = 35
 
-/datum/armor/head_knight
-	melee = 60
-	bullet = 35
-	laser = 5
-	energy = 5
-	bomb = 5
-	bio = 2
-	rad = 0
-	fire = 0
-	acid = 50
-	magic = 0
-	wound = 0
-
 /datum/armor/greyscale
 	melee = 35
 	bullet = 10
