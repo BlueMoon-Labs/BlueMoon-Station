@@ -3175,8 +3175,8 @@
 	path = /obj/item/clothing/ears/earring/silver_cuffs
 	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
 
-/datum/gear/donator/bm/grindelpukh_beacon
+/datum/gear/donator/bm/grindelpuh_beacon
 	name = "Маяк призыва Гриндельпуха"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/choice_beacon/pet/grindelpukh
+	path = /obj/item/choice_beacon/pet/grindelpuh
 	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua")
