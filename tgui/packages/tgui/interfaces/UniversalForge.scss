@@ -2120,13 +2120,28 @@
   .ForgeWorkbench.is-striking,
   .ForgeWorkbench__impact.is-active,
   .ForgeWorkbench__result.has-item,
-  .ForgeWorkbench__reveal,
   .ForgeWorkbench__feedback,
   .ForgeWorkbench__countdown.is-low,
   .ForgeWorkbench__hud,
   .ForgeWorkbench.has-held .ForgeWorkbench__zone--tray,
   .ForgeWorkbench.has-held .ForgeWorkbench__zone--component {
     animation: none;
+  }
+
+  .ForgeWorkbench__reveal {
+    animation: uf-reveal-fade 3s linear forwards;
+  }
+}
+
+@keyframes uf-reveal-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  82% {
+    opacity: 1;
   }
 }
 

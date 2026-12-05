@@ -75,8 +75,12 @@
 			new /obj/item/forge_component/colossus_crystal(drop_turf)
 	return ..()
 
+/mob/living/simple_animal/hostile/megafauna/dragon
+	var/forge_dragon_scale_dropped = FALSE
+
 /mob/living/simple_animal/hostile/megafauna/dragon/death(gibbed, list/force_grant)
-	if(!gibbed && !(flags_1 & ADMIN_SPAWNED_1))
+	if(!gibbed && !forge_dragon_scale_dropped && !(flags_1 & ADMIN_SPAWNED_1))
+		forge_dragon_scale_dropped = TRUE
 		var/turf/drop_turf = drop_location()
 		if(drop_turf)
 			new /obj/item/forge_component/dragon_scale(drop_turf)

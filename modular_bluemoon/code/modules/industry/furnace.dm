@@ -163,7 +163,7 @@
 /obj/machinery/forge_machine/forge_furnace/process(seconds_per_tick)
 	if(active && is_operational())
 		var/fuel_quality = get_fuel_quality()
-		var/temperature_drift = (20 + (draft * 18) - (max(0, temperature - target_temperature) * 0.08)) * (1 - (fuel_quality * 0.1))
+		var/temperature_drift = (20 + (draft * 18) - (max(0, temperature - target_temperature) * FORGE_FURNACE_COOLING)) * (1 - (fuel_quality * 0.1))
 		temperature = clamp(temperature + (temperature_drift * seconds_per_tick), 20, 1200)
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
 		if(progress >= 100)
@@ -488,6 +488,9 @@
 	.["fuel_quality_name"] = fuel_units > 0 ? forge_fuel_quality_name(get_fuel_quality()) : "—"
 	.["temperature"] = round(temperature)
 	.["target_temperature"] = target_temperature
+	var/fuel_quality_value = get_fuel_quality()
+	.["good_heat"] = round(80 + fuel_quality_value * 15)
+	.["bad_heat"] = round(180 + fuel_quality_value * 15)
 	.["draft"] = draft
 	.["message"] = last_message
 	.["last_quality"] = forge_quality_name(last_quality)
@@ -620,11 +623,14 @@
 				to_chat(user, span_warning("Сначала завершите плавку."))
 		if("pour")
 			if(pour_state == FORGE_POUR_ACTIVE)
+				if(pour_user && user != pour_user)
+					to_chat(user, span_warning("Разлив контролирует тот, кто запустил плавку."))
+					return TRUE
 				finish_pour(user)
 		if("eject")
 			eject_storage(user)
 		if("close")
-			SStgui.close_uis(src)
+			SStgui.close_user_uis(user, src)
 			return TRUE
 
 	SStgui.update_uis(src)

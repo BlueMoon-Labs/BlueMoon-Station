@@ -175,7 +175,7 @@
 	if(loaded_ingots.len)
 		var/mutable_appearance/load_overlay = mutable_appearance(icon, "load")
 		add_overlay(load_overlay)
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		icon_state = "On"
 		add_overlay(mutable_appearance(icon, "compressor"))
 		add_overlay(mutable_appearance(icon, "welding"))
@@ -191,7 +191,7 @@
 	if(!istype(I, /obj/item/ingot/forged))
 		to_chat(user, span_warning("В лоток можно положить только выплавленный слиток."))
 		return FALSE
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		to_chat(user, span_warning("[src] сейчас работает."))
 		return TRUE
 	if(!user.transferItemToLoc(I, src))
@@ -231,7 +231,9 @@
 			if(world.time >= anvil_step_deadline)
 				timeout_anvil_step()
 		else
-			anvil_step_deadline += (seconds_per_tick * 10)
+			var/anvil_pause = seconds_per_tick * 10
+			anvil_step_deadline += anvil_pause
+			anvil_step_started_at += anvil_pause
 			last_message = "Формовка приостановлена: нет питания."
 
 	if(assembly_active)
@@ -250,7 +252,9 @@
 			if(world.time >= quench_deadline)
 				finish_quench(TRUE)
 		else
-			quench_deadline += (seconds_per_tick * 10)
+			var/quench_pause = seconds_per_tick * 10
+			quench_deadline += quench_pause
+			quench_started_at += quench_pause
 			last_message = "Закалка приостановлена: нет питания."
 
 	update_forge_maptext()
@@ -267,7 +271,7 @@
 		if(announce)
 			to_chat(user, span_warning("[src] не работает: проверьте питание."))
 		return FALSE
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		if(announce)
 			to_chat(user, span_warning("[src] уже занят."))
 		return FALSE
@@ -330,7 +334,7 @@
 		return "Рецепт не настроен: отсутствует предмет-результат."
 	if(!is_operational())
 		return "Нет питания."
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		return "Станок занят."
 	if(get_forge_user_skill(user) < recipe.skill_required)
 		return "Нужен навык [recipe.skill_required]."
@@ -826,7 +830,7 @@
 		if(product.force > 0)
 			last_product_stats += list(list("label" = "Сила", "value" = product.force))
 		if(istype(product, /obj/item/pickaxe) || istype(product, /obj/item/shovel))
-			last_product_stats += list(list("label" = "Скорость", "value" = "x[product:toolspeed]"))
+			last_product_stats += list(list("label" = "Скорость", "value" = "x[product.toolspeed]"))
 		if(product.throwforce > 0)
 			last_product_stats += list(list("label" = "Бросок", "value" = product.throwforce))
 		if(product.armour_penetration > 0)
@@ -915,7 +919,7 @@
 	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/universal_forge/proc/eject_ingots(mob/user)
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		to_chat(user, span_warning("Нельзя выгрузить слитки во время работы."))
 		return
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
@@ -926,7 +930,7 @@
 	to_chat(user, span_notice("Вы выгружаете слитки из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/proc/eject_components(mob/user)
-	if(active || minigame_active || assembly_active || quench_active)
+	if(is_forge_busy())
 		to_chat(user, span_warning("Нельзя выгрузить компоненты во время работы."))
 		return
 	for(var/obj/item/component in stored_components)
@@ -1149,7 +1153,7 @@
 		if("eject_components")
 			eject_components(user)
 		if("close")
-			SStgui.close_uis(src)
+			SStgui.close_user_uis(user, src)
 			return TRUE
 
 	SStgui.update_uis(src)

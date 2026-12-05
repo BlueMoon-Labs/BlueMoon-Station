@@ -1,6 +1,6 @@
 /datum/design/board/forge_furnace
 	name = "Machine Design (Universal Forge Furnace)"
-	desc = "The circuit board for a universal blacksmithing furnace."
+	desc = "Плата универсальной кузнечной печи."
 	id = "forge_furnace"
 	build_path = /obj/item/circuitboard/machine/forge_furnace
 	category = list("Cargo Machinery")
@@ -8,7 +8,7 @@
 
 /datum/design/board/universal_forge
 	name = "Machine Design (Universal CNC Forge)"
-	desc = "The circuit board for a universal CNC forge."
+	desc = "Плата универсального кузнечного станка."
 	id = "universal_forge"
 	build_path = /obj/item/circuitboard/machine/universal_forge
 	category = list("Cargo Machinery")
@@ -16,7 +16,7 @@
 
 /datum/design/board/forge_wash_vat
 	name = "Machine Design (Forge Wash Vat)"
-	desc = "The circuit board for a forge wash vat."
+	desc = "Плата промывочной ванны кузнечного цеха."
 	id = "forge_wash_vat"
 	build_path = /obj/item/circuitboard/machine/forge_wash_vat
 	category = list("Cargo Machinery")
@@ -24,7 +24,7 @@
 
 /datum/design/board/forge_vendor
 	name = "Machine Design (Forge Supply Terminal)"
-	desc = "The circuit board for a forge supply terminal."
+	desc = "Плата терминала снабжения кузнечного цеха."
 	id = "forge_vendor"
 	build_path = /obj/item/circuitboard/machine/forge_vendor
 	category = list("Cargo Machinery")

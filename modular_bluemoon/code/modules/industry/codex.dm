@@ -24,13 +24,13 @@
 
 /datum/forge_codex/proc/get_completed_milestones()
 	. = list()
-	if(total_crafts >= 5)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_FIRST)
 		. += "Первые искры"
-	if(total_crafts >= 15)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_APPRENTICE)
 		. += "Подмастерье"
-	if(masterworks >= 3)
+	if(masterworks >= FORGE_CODEX_MASTERWORKS)
 		. += "Мастер-кузнец"
-	if(total_crafts >= 25)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_RUNE)
 		. += "Рунный резонанс"
 	var/list/unique_progress = get_unique_progress()
 	if(unique_progress["total"] > 0 && unique_progress["discovered"] >= unique_progress["total"])
@@ -48,7 +48,7 @@
 		info["best"] = quality
 	recipes[recipe.id] = info
 	total_crafts++
-	if(quality >= 3)
+	if(quality >= FORGE_QUALITY_MASTERWORK)
 		masterworks++
 	if(isnull(best_quality) || quality > best_quality)
 		best_quality = quality
@@ -76,19 +76,19 @@
 
 /datum/forge_codex/proc/get_xp_multiplier()
 	var/multiplier = 1
-	if(total_crafts >= 5)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_FIRST)
 		multiplier += 0.1
-	if(masterworks >= 3)
+	if(masterworks >= FORGE_CODEX_MASTERWORKS)
 		multiplier += 0.1
-	if(total_crafts >= 25)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_RUNE)
 		multiplier += 0.1
 	return multiplier
 
 /datum/forge_codex/proc/get_precision_bonus()
-	return total_crafts >= 15 ? 1 : 0
+	return total_crafts >= FORGE_CODEX_CRAFTS_APPRENTICE ? 1 : 0
 
 /datum/forge_codex/proc/get_affix_bonus()
-	return total_crafts >= 25 ? 5 : 0
+	return total_crafts >= FORGE_CODEX_CRAFTS_RUNE ? 5 : 0
 
 /datum/forge_codex/proc/get_unlocked_count()
 	var/count = 0
@@ -113,9 +113,9 @@
 	var/list/unique_progress = get_unique_progress()
 	if(unique_progress["total"] > 0 && unique_progress["discovered"] >= unique_progress["total"])
 		return "Легенда кузницы"
-	if(masterworks >= 5)
+	if(masterworks >= FORGE_CODEX_MASTERWORKS)
 		return "Мастер-кузнец"
-	if(total_crafts >= 15)
+	if(total_crafts >= FORGE_CODEX_CRAFTS_APPRENTICE)
 		return "Подмастерье"
 	return "Ученик"
 
@@ -160,35 +160,35 @@
 	var/list/milestones = list(
 		list(
 			"name" = "Первые искры",
-			"desc" = "Выковать 5 изделий",
-			"progress" = min(total_crafts, 5),
-			"target" = 5,
-			"done" = total_crafts >= 5,
+			"desc" = "Выковать [FORGE_CODEX_CRAFTS_FIRST] изделий",
+			"progress" = min(total_crafts, FORGE_CODEX_CRAFTS_FIRST),
+			"target" = FORGE_CODEX_CRAFTS_FIRST,
+			"done" = total_crafts >= FORGE_CODEX_CRAFTS_FIRST,
 			"reward" = "+10% опыта",
 		),
 		list(
 			"name" = "Подмастерье",
-			"desc" = "Выковать 15 изделий",
-			"progress" = min(total_crafts, 15),
-			"target" = 15,
-			"done" = total_crafts >= 15,
+			"desc" = "Выковать [FORGE_CODEX_CRAFTS_APPRENTICE] изделий",
+			"progress" = min(total_crafts, FORGE_CODEX_CRAFTS_APPRENTICE),
+			"target" = FORGE_CODEX_CRAFTS_APPRENTICE,
+			"done" = total_crafts >= FORGE_CODEX_CRAFTS_APPRENTICE,
 			"reward" = "Точность +1",
 		),
 		list(
 			"name" = "Мастер-кузнец",
-			"desc" = "Создать 3 шедевра",
-			"progress" = min(masterworks, 3),
-			"target" = 3,
-			"done" = masterworks >= 3,
+			"desc" = "Создать [FORGE_CODEX_MASTERWORKS] шедевров",
+			"progress" = min(masterworks, FORGE_CODEX_MASTERWORKS),
+			"target" = FORGE_CODEX_MASTERWORKS,
+			"done" = masterworks >= FORGE_CODEX_MASTERWORKS,
 			"reward" = "+10% опыта",
 		),
 		list(
 			"name" = "Рунный резонанс",
-			"desc" = "Выковать 25 изделий",
-			"progress" = min(total_crafts, 25),
-			"target" = 25,
-			"done" = total_crafts >= 25,
-			"reward" = "+5% к шансу руны",
+			"desc" = "Выковать [FORGE_CODEX_CRAFTS_RUNE] изделий",
+			"progress" = min(total_crafts, FORGE_CODEX_CRAFTS_RUNE),
+			"target" = FORGE_CODEX_CRAFTS_RUNE,
+			"done" = total_crafts >= FORGE_CODEX_CRAFTS_RUNE,
+			"reward" = "+10% опыта · +5% к шансу руны",
 		),
 		list(
 			"name" = "Легенда кузницы",

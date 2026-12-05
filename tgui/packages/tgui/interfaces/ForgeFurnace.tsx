@@ -216,6 +216,8 @@ export const ForgeFurnace = () => {
     fuel_quality_name,
     temperature = 20,
     target_temperature = 800,
+    good_heat = 80,
+    bad_heat = 180,
     message,
     held,
     held_action,
@@ -265,11 +267,11 @@ export const ForgeFurnace = () => {
   const perfectWidth = targetWidth * 0.35;
   const perfectLeft = targetCenter - perfectWidth / 2;
   const heatDelta = Math.abs(temperature - target_temperature);
-  const heatState = heatDelta <= 80 ? 'perfect' : heatDelta <= 180 ? 'near' : 'wild';
+  const heatState = heatDelta <= good_heat ? 'perfect' : heatDelta <= bad_heat ? 'near' : 'wild';
   const heatRatio = Math.max(0, Math.min(1, temperature / 1200));
   const targetRatio = Math.max(0, Math.min(1, target_temperature / 1200));
-  const heatBandLeft = Math.max(0, ((target_temperature - 80) / 1200) * 100);
-  const heatBandWidth = Math.min(100 - heatBandLeft, (160 / 1200) * 100);
+  const heatBandLeft = Math.max(0, ((target_temperature - good_heat) / 1200) * 100);
+  const heatBandWidth = Math.min(100 - heatBandLeft, ((good_heat * 2) / 1200) * 100);
   const fuelPct = max_fuel ? Math.max(0, Math.min(100, (fuel / max_fuel) * 100)) : 0;
   const pourTimeLeft = Math.max(0, pour.time_left || 0);
   const pourTimePct = pour.time_total ? Math.max(0, Math.min(100, (pourTimeLeft / pour.time_total) * 100)) : 0;

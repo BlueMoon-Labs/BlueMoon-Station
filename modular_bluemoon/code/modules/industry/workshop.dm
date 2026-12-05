@@ -158,6 +158,9 @@
 /obj/structure/forge_grindstone/AltClick(mob/user)
 	if(!Adjacent(user))
 		return ..()
+	if(operator && operator != user)
+		to_chat(user, span_warning("Станком управляет другой кузнец."))
+		return TRUE
 	eject_weapon(user)
 	return TRUE
 
@@ -295,6 +298,8 @@
 		ui.open()
 
 /obj/structure/forge_grindstone/ui_close(mob/user, datum/tgui/ui)
+	if(operator && operator != user)
+		return
 	INVOKE_ASYNC(src, PROC_REF(eject_weapon), user)
 
 /obj/structure/forge_grindstone/ui_data(mob/user)
@@ -329,7 +334,7 @@
 	var/mob/user = usr
 	if(!user)
 		return TRUE
-	if(operator && operator != user && (action in list("start", "grind", "stop")))
+	if(operator && operator != user && (action in list("start", "grind", "stop", "eject")))
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return TRUE
 	switch(action)
@@ -347,8 +352,11 @@
 			eject_weapon(user)
 			return TRUE
 		if("close")
+			if(operator && operator != user)
+				SStgui.close_user_uis(user, src)
+				return TRUE
 			eject_weapon(user)
-			SStgui.close_uis(src)
+			SStgui.close_user_uis(user, src)
 			return TRUE
 	SStgui.update_uis(src)
 	return TRUE

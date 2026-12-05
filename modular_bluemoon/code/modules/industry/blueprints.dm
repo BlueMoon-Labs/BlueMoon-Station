@@ -32,6 +32,10 @@ GLOBAL_LIST_INIT(forge_blueprint_recipes, list(
 	if(!recipe_id)
 		to_chat(user, span_warning("Чертёж испорчен."))
 		return TRUE
+	var/datum/forge_recipe/recipe = get_forge_recipe(recipe_id)
+	if(!recipe)
+		to_chat(user, span_warning("Чертёж испорчен."))
+		return TRUE
 	var/datum/forge_codex/codex = get_forge_codex(user)
 	if(!codex)
 		to_chat(user, span_warning("У вас нет кузнечного кодекса."))
@@ -39,9 +43,8 @@ GLOBAL_LIST_INIT(forge_blueprint_recipes, list(
 	if(codex.knows_blueprint(recipe_id))
 		to_chat(user, span_warning("Этот рецепт уже известен вашему кодексу."))
 		return TRUE
-	var/datum/forge_recipe/recipe = get_forge_recipe(recipe_id)
 	codex.discover_blueprint(recipe_id)
-	to_chat(user, span_notice("Вы изучаете [recipe ? recipe.name : "чертёж"]. Рецепт добавлен в кодекс мастера."))
+	to_chat(user, span_notice("Вы изучаете [recipe.name]. Рецепт добавлен в кодекс мастера."))
 	playsound(src, 'sound/items/handling/paper_pickup.ogg', 30, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.9, 1.1))
 	qdel(src)
 	return TRUE

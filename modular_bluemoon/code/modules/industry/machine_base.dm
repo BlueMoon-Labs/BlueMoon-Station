@@ -161,7 +161,7 @@
 	return ..()
 
 /obj/machinery/forge_machine/proc/is_loadable_item(obj/item/I)
-	if(istype(I, /obj/item/stack) || istype(I, /obj/item/tank) || istype(I, /obj/item/forge_component) || istype(I, /obj/item/assembly/signaler/anomaly) || istype(I, /obj/item/clothing/gloves) || istype(I, /obj/item/clothing/shoes))
+	if(istype(I, /obj/item/stack) || istype(I, /obj/item/tank) || istype(I, /obj/item/forge_component) || istype(I, /obj/item/assembly/signaler/anomaly) || istype(I, /obj/item/stock_parts) || istype(I, /obj/item/clothing/gloves) || istype(I, /obj/item/clothing/shoes))
 		return TRUE
 	if(I.reagents)
 		return TRUE
@@ -254,7 +254,7 @@
 		to_chat(user, span_notice("Вы загружаете [stack] в [src]."))
 		return TRUE
 
-	if(istype(I, /obj/item/forge_component) || istype(I, /obj/item/assembly/signaler/anomaly) || istype(I, /obj/item/clothing/gloves) || istype(I, /obj/item/clothing/shoes))
+	if(istype(I, /obj/item/forge_component) || istype(I, /obj/item/assembly/signaler/anomaly) || istype(I, /obj/item/stock_parts) || istype(I, /obj/item/clothing/gloves) || istype(I, /obj/item/clothing/shoes))
 		if(stored_components.len >= 24)
 			to_chat(user, span_warning("В [src] не осталось свободного места для компонентов."))
 			return TRUE

@@ -7,7 +7,9 @@
 	weapon.quality = quality
 	if(!weapon.unique_item)
 		weapon.color = color
-	weapon.set_custom_materials(list(material_path = 12000))
+	var/list/weapon_materials = list()
+	weapon_materials[material_path] = FORGE_ITEM_MATERIAL_AMOUNT
+	weapon.set_custom_materials(weapon_materials)
 
 	var/quality_mult = 1 + (quality * 0.08)
 	weapon.force = max(1, round(initial(weapon.force) * damage_mult * quality_mult))
@@ -44,7 +46,9 @@
 	armor.forge_material = src
 	armor.forge_quality = quality
 	armor.color = color
-	armor.set_custom_materials(list(material_path = 12000))
+	var/list/armor_materials = list()
+	armor_materials[material_path] = FORGE_ITEM_MATERIAL_AMOUNT
+	armor.set_custom_materials(armor_materials)
 	armor.name = "[forge_quality_item_name(quality)] [item_prefix] [base_name]"
 	armor.desc = "Сделано из [genitive]. Качество: [forge_quality_name(quality)]."
 
@@ -196,10 +200,19 @@
 	sharpness = SHARP_POINTY
 	slot_flags = ITEM_SLOT_BELT
 	var/extended = FALSE
+	var/extension_force_delta = 8
+	var/extension_throwforce_delta = 8
+	var/extension_ap_delta = 7
 
 /obj/item/melee/forge/telescopic_spear/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/jousting)
+
+/obj/item/melee/forge/telescopic_spear/configure(datum/forge_material/material, new_quality = 0)
+	. = ..()
+	extension_force_delta = round(force * 0.8)
+	extension_throwforce_delta = round(throwforce * 0.8)
+	extension_ap_delta = round(armour_penetration * 0.875)
 
 /obj/item/melee/forge/telescopic_spear/attack_self(mob/user, modifiers)
 	. = ..()
@@ -207,27 +220,27 @@
 		return
 	extended = !extended
 	if(extended)
-		name = base_name
-		desc = "Развёрнутое телескопическое копьё. Древко зафиксировано, остриё готово к удару."
+		force += extension_force_delta
+		throwforce += extension_throwforce_delta
+		armour_penetration += extension_ap_delta
+		if(findtext(name, "folded "))
+			name = replacetext(name, "folded ", "", 1)
 		icon_state = "spear_b"
 		item_state = "spear_b"
-		force = 18
-		throwforce = 18
-		armour_penetration = 15
 		reach = 1
 		w_class = WEIGHT_CLASS_BULKY
 		slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
 	else
-		name = "folded [base_name]"
-		desc = "Складное копьё с телескопическим древком. Активируйте в руке, чтобы развернуть."
+		force = max(1, force - extension_force_delta)
+		throwforce = max(1, throwforce - extension_throwforce_delta)
+		armour_penetration = max(0, armour_penetration - extension_ap_delta)
+		if(!findtext(name, "folded "))
+			name = "folded [name]"
 		icon_state = "folded_spear_b"
 		item_state = "folded_spear_b"
-		force = 10
-		throwforce = 10
-		armour_penetration = 8
 		reach = 1
 		w_class = WEIGHT_CLASS_NORMAL
-		slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
+		slot_flags = ITEM_SLOT_BELT
 	playsound(src, 'sound/weapons/batonextend.ogg', 45, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.92, 1.08))
 	user.update_inv_hands()
 	update_appearance()

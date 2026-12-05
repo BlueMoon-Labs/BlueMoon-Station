@@ -140,7 +140,7 @@
 			last_message = "Выдан [spawned.name]. Списано [product["price"]] очков."
 			playsound(src, 'sound/machines/machine_vend.ogg', 35, TRUE)
 		if("close")
-			SStgui.close_uis(src)
+			SStgui.close_user_uis(user, src)
 			return TRUE
 
 	SStgui.update_uis(src)

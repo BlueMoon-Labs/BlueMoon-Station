@@ -118,6 +118,7 @@
 	return ..()
 
 /datum/component/forge_battery_recharger/proc/on_examine(datum/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
 	examine_list += span_notice("Встроенный кузнечный модуль восстанавливает заряд ячейки.")
 
 /datum/component/forge_battery_recharger/process(seconds_per_tick)

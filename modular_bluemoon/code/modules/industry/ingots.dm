@@ -20,13 +20,15 @@
 
 /obj/item/ingot/forged/proc/setup(datum/forge_material/new_material, new_quality = 0)
 	forge_material = new_material
-	quality = clamp(new_quality, FORGE_QUALITY_MIN, 2)
+	quality = clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX)
 	workability = "shapeable"
 	if(!forge_material)
 		return
 	icon_state = blank_form == "ingot" ? "ingot_[clamp(forge_material.tier + 1, 1, 5)]" : blank_form
 	color = forge_material.color
-	set_custom_materials(list(forge_material.material_path = 12000))
+	var/list/ingot_materials = list()
+	ingot_materials[forge_material.material_path] = FORGE_ITEM_MATERIAL_AMOUNT
+	set_custom_materials(ingot_materials)
 	if(forge_material.radiation)
 		AddComponent(/datum/component/radioactive, forge_material.radiation, src, 0)
 	if(forge_material.glow_range)

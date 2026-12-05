@@ -82,6 +82,13 @@
 		total_purity += ingot.purity
 	return round(total_purity / loaded_ingots.len, 0.1)
 
+/obj/machinery/forge_machine/wash_vat/proc/operator_available()
+	if(!operator || QDELETED(operator))
+		return FALSE
+	if(operator.stat != CONSCIOUS)
+		return FALSE
+	return in_range(src, operator)
+
 /obj/machinery/forge_machine/wash_vat/proc/can_start_wash(mob/user)
 	if(wash_active)
 		return FALSE
@@ -151,7 +158,7 @@
 	if(!can_start_wash(user))
 		to_chat(user, span_warning(last_message))
 		return FALSE
-	if(operator && operator != user)
+	if(operator && operator != user && operator_available())
 		to_chat(user, span_warning("Ванной уже управляет другой кузнец."))
 		return FALSE
 	var/list/stats = get_wash_stats(user)
@@ -179,11 +186,13 @@
 /obj/machinery/forge_machine/wash_vat/proc/pump(mob/user)
 	if(!wash_active)
 		return FALSE
-	if(operator && operator != user)
+	if(operator && operator != user && operator_available())
 		to_chat(user, span_warning("Ванной уже управляет другой кузнец."))
 		return FALSE
 	if(world.time < last_pump_at + 2)
 		return FALSE
+	if(!operator_available())
+		operator = user
 	last_pump_at = world.time
 	wash_pressure = min(100, wash_pressure + 12)
 	playsound(src, 'sound/effects/watersplash.ogg', 18, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.8, 1.12))
@@ -290,7 +299,7 @@
 			eject_ingots(user)
 			return TRUE
 		if("close")
-			SStgui.close_uis(src)
+			SStgui.close_user_uis(user, src)
 			return TRUE
 
 	SStgui.update_uis(src)
