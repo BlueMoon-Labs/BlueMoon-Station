@@ -197,10 +197,14 @@
 	for(var/recipe in recipe_to_iterate)
 		if(istype(recipe, /datum/stack_recipe_list))
 			var/datum/stack_recipe_list/R = recipe
-			L["[R.title]"] = recursively_build_recipes(R.recipes, preview_assets)
+			// Ключ по ref, а не по title: одноимённые категории и рецепты больше не перезаписывают друг друга.
+			L["\ref[R]"] = list(
+				"title" = R.title,
+				"recipes" = recursively_build_recipes(R.recipes, preview_assets),
+			)
 		if(istype(recipe, /datum/stack_recipe))
 			var/datum/stack_recipe/R = recipe
-			L["[R.title]"] = build_recipe(R, preview_assets)
+			L["\ref[R]"] = build_recipe(R, preview_assets)
 	return L
 
 /**
@@ -215,6 +219,7 @@
 	if(preview_asset)
 		preview_assets[preview_asset] = SSassets.cache[preview_asset]
 	return list(
+		"title" = R.title,
 		"res_amount" = R.res_amount,
 		"max_res_amount" = R.max_res_amount,
 		"req_amount" = R.req_amount,

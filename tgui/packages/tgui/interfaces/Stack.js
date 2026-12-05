@@ -1,13 +1,12 @@
 import { sortBy } from 'common/collections';
 import { plural } from 'common/ru/plural';
 import { createSearch } from 'common/string';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
 import {
   Box,
   Button,
-  Collapsible,
   Icon,
   Input,
   NoticeBox,
@@ -16,16 +15,23 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 
+const isCategory = (node) => node && node.recipes !== undefined && node.ref === undefined;
+
 const filterRecipes = (recipes, matches) => {
   const filtered = {};
-  for (const [title, recipe] of Object.entries(recipes)) {
-    if (matches(title)) {
-      filtered[title] = recipe;
-    } else if (recipe.ref === undefined) {
-      const children = filterRecipes(recipe, matches);
-      if (Object.keys(children).length) {
-        filtered[title] = children;
+  for (const [key, node] of Object.entries(recipes)) {
+    const title = node.title || '';
+    if (isCategory(node)) {
+      const children = filterRecipes(node.recipes || {}, matches);
+      // Категория попадает в результат, если совпал её заголовок или есть совпавшие дети.
+      if (matches(title) || Object.keys(children).length) {
+        filtered[key] = {
+          ...node,
+          recipes: matches(title) ? node.recipes : children,
+        };
       }
+    } else if (matches(title)) {
+      filtered[key] = node;
     }
   }
   return filtered;
@@ -70,10 +76,7 @@ export const Stack = () => {
               Рецепты не найдены.
             </NoticeBox>
           ) : (
-            <RecipeList
-              key={isSearching ? `search:${normalizedSearch}` : 'browse'}
-              recipes={items}
-              isSearching={isSearching} />
+            <RecipeList recipes={items} isSearching={isSearching} />
           )}
         </Section>
       </Window.Content>
@@ -84,27 +87,54 @@ export const Stack = () => {
 const RecipeList = ({ recipes, isSearching }) => {
   // Сначала категории, затем рецепты; внутри каждой группы — по алфавиту.
   const sortedKeys = sortBy(
-    key => (recipes[key].ref === undefined ? 0 : 1),
-    key => key.toLowerCase(),
+    key => (isCategory(recipes[key]) ? 0 : 1),
+    key => (recipes[key].title || '').toLowerCase(),
   )(Object.keys(recipes));
 
-  return sortedKeys.map(title => {
-    const recipe = recipes[title];
-    if (recipe.ref === undefined) {
+  return sortedKeys.map(key => {
+    const node = recipes[key];
+    if (isCategory(node)) {
       return (
-        <Collapsible
-          key={title}
-          color="label"
-          title={title}
-          open={isSearching}>
-          <Box ml={1.5}>
-            <RecipeList recipes={recipe} isSearching={isSearching} />
-          </Box>
-        </Collapsible>
+        <RecipeCategory
+          key={key}
+          title={node.title}
+          recipes={node.recipes || {}}
+          isSearching={isSearching} />
       );
     }
-    return <Recipe key={title} title={title} recipe={recipe} />;
+    return <Recipe key={node.ref || key} recipe={node} />;
   });
+};
+
+const RecipeCategory = ({ title, recipes, isSearching }) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (isSearching) {
+      setOpen(true);
+    }
+  }, [isSearching]);
+
+  return (
+    <Box mb={1}>
+      <div className="Table">
+        <div className="Table__cell">
+          <Button
+            fluid
+            color="label"
+            icon={open ? 'chevron-down' : 'chevron-right'}
+            onClick={() => setOpen(value => !value)}>
+            {title}
+          </Button>
+        </div>
+      </div>
+      {open && (
+        <Box mt={1} ml={1.5}>
+          <RecipeList recipes={recipes} isSearching={isSearching} />
+        </Box>
+      )}
+    </Box>
+  );
 };
 
 const formatCost = (amount) => `${amount} ${plural(amount, 'материал', 'материала', 'материалов')}`;
@@ -127,9 +157,10 @@ const Multipliers = ({ recipe, maxMultiplier, make }) => {
   });
 };
 
-const Recipe = ({ recipe, title }) => {
+const Recipe = ({ recipe }) => {
   const { act, data } = useBackend();
   const {
+    title,
     res_amount,
     max_res_amount,
     req_amount,
@@ -165,8 +196,10 @@ const Recipe = ({ recipe, title }) => {
               aria-hidden="true">
               {preview && preview !== failedPreview ? (
                 <img
+                  key={preview}
                   src={preview}
                   alt=""
+                  draggable={false}
                   style={{
                     display: 'block',
                     width: '100%',
