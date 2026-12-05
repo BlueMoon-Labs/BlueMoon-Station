@@ -319,8 +319,9 @@
 		if(src.loc && istype(src.loc, /obj/item/transfer_valve) && SSmapping.level_trait(src.loc.z, ZTRAIT_PACT_SIEGE))
 			return
 		if(!istype(src.loc, /obj/item/transfer_valve))
+			var/turf/rupture_turf = get_turf(loc || src)
 			message_admins("Explosive tank rupture! Last key to touch the tank was [src.fingerprintslast].")
-			log_grief("Explosive tank rupture! Last key to touch tank: [src.fingerprintslast || "null"] at [AREACOORD(epicenter || get_turf(src))]")
+			log_grief("Explosive tank rupture! Last key to touch tank: [src.fingerprintslast || "null"] at [AREACOORD(rupture_turf)]")
 		//Give the gas a chance to build up more pressure through reacting
 		for(var/i in 1 to TANK_POST_FRAGMENT_REACTIONS)
 			air_contents.react(src)
