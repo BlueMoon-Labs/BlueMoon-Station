@@ -116,7 +116,7 @@
 			if(candidate_score > current_score)
 				best_index = i
 		result += candidates[best_index]
-		candidates.Cut(best_index, best_index)
+		candidates.Cut(best_index, best_index + 1)
 	return result
 
 /obj/machinery/forge_machine/universal_forge/proc/get_loaded_quality(amount = 0)

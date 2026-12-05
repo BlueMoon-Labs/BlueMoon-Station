@@ -22,7 +22,7 @@ const WasherArt = ({
   return (
     <svg
       className={`ForgeWasher__art ${active ? 'is-active' : ''}`}
-      viewBox="0 0 720 520"
+      viewBox="86 0 548 536"
       role="img"
       aria-label="Промывочная ванна">
       <defs>
