@@ -246,7 +246,7 @@
 	description = "Глубоко-красный плащ, который носят только величайшие из Синдиката. Если ты на него смотришь — скорее всего, недолго тебе осталось смотреть."
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/cloak/syndieadm
-	ckeywhitelist = list("architect0r", "fanlexa", "enc1:ZSm5SLVs22RzJuB72CoClG1zO2svXDvNskZVzg7u5HC4qAvivk2TLg", "enc1:5RF1peUXV44QSOj8ZcdUrCvi0QUYOWVI7EdOr8M-0c-S3EOJ")
+	ckeywhitelist = list("architect0r", "fanlexa", "enc1:ZSm5SLVs22RzJuB72CoClG1zO2svXDvNskZVzg7u5HC4qAvivk2TLg", "enc1:5RF1peUXV44QSOj8ZcdUrCvi0QUYOWVI7EdOr8M-0c-S3EOJ", "enc1:hewTHiJmGi_GnlbLuilHi1rJ2FpYQVBgfCIs68qkAP9Firg")
 
 /datum/gear/donator/bm/sencloak
 	name = "Senior Commander's Trenchcloak"
@@ -711,7 +711,7 @@
 	name = "Upgraded Size Tool"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/melee/sizetool/upgraded
-	ckeywhitelist = list("enc1:0ZhIqEqjyfOXkmvUajQcLIbzJoOQ5CV8L8y4w26sqNGICe0Xv4o", "enc1:3FOMDCsG1QwEcOrt3lTBkSHXj0lAYTWXHCevAVV9wSjlmyYzKu1L3A", "enc1:6QnjOcQBWtFGfgFF1hqMR8ktwXMX03_XC8LkmrKtyjOa0SIz", "thevelocipony")
+	ckeywhitelist = list("enc1:0ZhIqEqjyfOXkmvUajQcLIbzJoOQ5CV8L8y4w26sqNGICe0Xv4o", "enc1:3FOMDCsG1QwEcOrt3lTBkSHXj0lAYTWXHCevAVV9wSjlmyYzKu1L3A", "enc1:6QnjOcQBWtFGfgFF1hqMR8ktwXMX03_XC8LkmrKtyjOa0SIz", "enc1:EZ_Lwpc5Ejb-IaL_JpbOt7C3BTdBjI3gtWZQuA4wjWMLoHo", "thevelocipony")
 
 /datum/gear/donator/bm/pet_alta
 	name = "Alta Cat"
@@ -1656,13 +1656,13 @@
 	name = "Lissara plush"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/lissara
-	ckeywhitelist = list("enc1:HfL74qz9SYsWj1sl3G7cmRAA-TJsUjaLbqENaxODVwkrYOBAHDc6lw", "enc1:hGA4yPBBCnkiBPggAzGU0OlnwdSbTou7AaKvQJ3CXGhAMH53")
+	ckeywhitelist = list("enc1:HfL74qz9SYsWj1sl3G7cmRAA-TJsUjaLbqENaxODVwkrYOBAHDc6lw", "enc1:hGA4yPBBCnkiBPggAzGU0OlnwdSbTou7AaKvQJ3CXGhAMH53", "enc1:WsWEKWixKQ-8pBlQU5U8WhLMGq5PQTXUTRTiL83ApO8l-tQ")
 
 /datum/gear/donator/bm/araminta_plush
 	name = "Araminta plush"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/araminta
-	ckeywhitelist = list("enc1:hMWYWPkGFVRawiIkNDxMaEfrYRdTUwosBftTUJPqpjCOJjNP8ZVwSg", "enc1:biIANg5mBQNChLoydOEFmKJjTyub1DZfq4rTACAfeV6yqnLX")
+	ckeywhitelist = list("enc1:hMWYWPkGFVRawiIkNDxMaEfrYRdTUwosBftTUJPqpjCOJjNP8ZVwSg", "enc1:biIANg5mBQNChLoydOEFmKJjTyub1DZfq4rTACAfeV6yqnLX", "enc1:IeYyqbiIemFkUfYuSeHBUiz1KQDuZklloeqHdFUNy_H98uc")
 
 /datum/gear/donator/bm/dilivery_bag
 	name = "Delivery Bag"
@@ -1792,14 +1792,14 @@
 	description = "Дорогое кольцо с бриллиантом. Люди веками дарили такие кольца при ухаживании."
 	path = /obj/item/clothing/accessory/ring/diamond
 	slot = ITEM_SLOT_ACCESSORY
-	ckeywhitelist = list("enc1:9a_7wwtg3FGNvdmGjwfh_3E0vuLoztjlunQttIbCQgKrxoZuf4Y22Q", "enc1:wjCE29ihhHhkiF8eSq5OSvomLGfmkncpfi08cJalqnsar1xR")
+	ckeywhitelist = list("enc1:9a_7wwtg3FGNvdmGjwfh_3E0vuLoztjlunQttIbCQgKrxoZuf4Y22Q", "enc1:wjCE29ihhHhkiF8eSq5OSvomLGfmkncpfi08cJalqnsar1xR", "enc1:G3wyqaPALZq47whGQpoJb_4cyApaE52HDpRr-lR4MobHnkw")
 
 /datum/gear/donator/bm/cybersun_cloak
 	name = "Cybersun Cloak"
 	description = "Сувенирная версия без защиты плаща, который носят высокопоставленные сотрудники Cybersun. Cybersun восстанет!"
 	path = /obj/item/clothing/neck/cloak/cybersun/civil
 	slot = ITEM_SLOT_NECK
-	ckeywhitelist = list("enc1:0VJlsOQoD7-7axhvl2k7IwGh_k9-GsKrXERto7YOL2V9SZHubh66Ew", "enc1:HP390l2garT2JwvNwjxJyX6wPuosjwnf125AwXCMvZhQgLPI", "sheya")
+	ckeywhitelist = list("enc1:0VJlsOQoD7-7axhvl2k7IwGh_k9-GsKrXERto7YOL2V9SZHubh66Ew", "enc1:HP390l2garT2JwvNwjxJyX6wPuosjwnf125AwXCMvZhQgLPI", "enc1:WAh4FSjxxafqDOaKXwvmeK0toyIPHQYYUJI1TAOso23WzFY", "sheya")
 
 /datum/gear/donator/bm/toggles_combat_maid_civil
 	name = "Combat Maid Sleeves"
@@ -1820,13 +1820,13 @@
 	description = "Тяжёлая меховая куртка с вставками из металлопокрытого аэрогеля, отлично сохраняющая тепло."
 	path = /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat
 	slot = ITEM_SLOT_OCLOTHING
-	ckeywhitelist = list("enc1:rozpGAp0vjEPGcxZ55baKOJibncZ8aD6-a10tseFS7NoTbTB6RI2oQ", "enc1:UAq_ejnBwTuhvSfsC5wBissC0hOHpWPWyify8o7LVuGDCVWl")
+	ckeywhitelist = list("enc1:rozpGAp0vjEPGcxZ55baKOJibncZ8aD6-a10tseFS7NoTbTB6RI2oQ", "enc1:UAq_ejnBwTuhvSfsC5wBissC0hOHpWPWyify8o7LVuGDCVWl", "enc1:Hm0W77NQ84bL-xJwlQ1T6lGZgfyTN1nF9k1THWOOaHDrBfg")
 
 /datum/gear/donator/bm/wardrobe_box
 	name = "Wardrobe Box"
 	path = /obj/item/storage/box/wardrobe_box
 	slot = ITEM_SLOT_BACKPACK
-	ckeywhitelist = list("enc1:vRA_b0DHwCYJDDhET4zVt_kb2WZygOOhwBFcvSRZ-6jYgEGwv5_OvA", "enc1:X98CCFEfpaxjOlQ4zQbTQjBReTyCR8tHWgjpppkgH53IOKXI")
+	ckeywhitelist = list("enc1:vRA_b0DHwCYJDDhET4zVt_kb2WZygOOhwBFcvSRZ-6jYgEGwv5_OvA", "enc1:X98CCFEfpaxjOlQ4zQbTQjBReTyCR8tHWgjpppkgH53IOKXI", "enc1:d9shMsLYqpC1s8kJvGaOpzaim45SUKwUDJuMXWAFClci7UY")
 
 /datum/gear/donator/bm/toggles_poly_evening
 	name = "Polychromic evening gloves"
@@ -1835,14 +1835,14 @@
 	slot = ITEM_SLOT_GLOVES
 	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
 	loadout_initial_colors = list("#FEFEFE")
-	ckeywhitelist = list("enc1:FcB3klMqU5S5TexFTJxWjWE66IBn9yTi-GZiVecDZjFdpYfmNQGRoQ")
+	ckeywhitelist = list("enc1:FcB3klMqU5S5TexFTJxWjWE66IBn9yTi-GZiVecDZjFdpYfmNQGRoQ", "enc1:KxbkXS4L7oPyq9iN4TSGW7PEfeoRNwCJ3WaZOoDW6uIPM5I")
 
 /datum/gear/donator/bm/moonflower
 	name = "Moonflower"
 	description = "Храни в месте не менее 50 ярдов от оборотней."
 	path = /obj/item/reagent_containers/food/snacks/grown/moonflower
 	slot = ITEM_SLOT_HEAD
-	ckeywhitelist = list("enc1:S3sZH1l3C4vLhYdSWAw9t6Er_RbmUa3_cmZF09vPCGSgttcBa-ITXQ")
+	ckeywhitelist = list("enc1:S3sZH1l3C4vLhYdSWAw9t6Er_RbmUa3_cmZF09vPCGSgttcBa-ITXQ", "enc1:bC0Kf2bRbFGR6_tcytQMGEUcnUEPh3uV9zmZ1XStP3_ZGse0", "enc1:MzP2vDgsT-uu5oeYOTtw7rKqtoHNyvYi9y_OPbVg-2gO9V8")
 
 /datum/gear/donator/bm/saareuni
 	name = "SAARE BDU G3"
@@ -2189,7 +2189,7 @@
 	description = "Набор для переделки чего-то во что-то."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/invis_belt
-	ckeywhitelist = list("enc1:D5TDsqpqFc0DDW2927vJnDyLXpoEZJ07NBHp64oPeZQZoPxSbNoOhg", "enc1:owrU4CHVDDC6Ef2XlHdwNlhpjuutJJ-2X_hJvwoJ9ded8NQG")
+	ckeywhitelist = list("enc1:D5TDsqpqFc0DDW2927vJnDyLXpoEZJ07NBHp64oPeZQZoPxSbNoOhg", "enc1:owrU4CHVDDC6Ef2XlHdwNlhpjuutJJ-2X_hJvwoJ9ded8NQG", "enc1:-DpnFSrFiwy3z7mPRxQ7BlF2etgwNRrJPqyPSkxTDxl0qUg")
 
 /datum/gear/donator/bm/verdant_suit
 	name = "Verdant Tactical Suit"
@@ -3172,7 +3172,7 @@
 	name = "Маяк призыва Гриндельпуха"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/choice_beacon/pet/grindelpuh
-	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua")
+	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua", "enc1:bdPsdWb4E_x68ASxvUWM815lKqAhNxB5bWBIsp5w4rwHRQs")
 
 /datum/gear/donator/bm/b56_at
 	name = "Hardsuit B56-At"
