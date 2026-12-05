@@ -18,3 +18,7 @@
 #define LOADOUT_CRYPTO_TMP_FILENAME "loadout_crypto"
 #define LOADOUT_CRYPTO_REQUEST_ID_BYTES 16
 #define LOADOUT_CRYPTO_REQUEST_ID_HEX_LENGTH (LOADOUT_CRYPTO_REQUEST_ID_BYTES * 2)
+
+
+// Группы сикеев для общих вещей игроков
+#define DONATE_CKEYS_SHIZA_LRP "shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313"

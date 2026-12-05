@@ -346,7 +346,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/lapkee_bel
 // Принадлежит shizalrp
 /obj/item/storage/box/donator/bm/personal_ward
 	name = "Personal Ward Box"
-	desc = "Коробка с модификациями оружия."
+	desc = "Коробка с модкитами и нашивкой."
 	icon_state = "secbox_xl"
 
 /obj/item/storage/box/donator/bm/personal_ward/PopulateContents()
@@ -355,6 +355,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/lapkee_bel
 		/obj/item/modkit/cz_75_auto,
 		/obj/item/modkit/warder_9r,
 		/obj/item/modkit/b56_at,
+		/obj/item/clothing/accessory/trauma_team_patch,
 	)
 	generate_items_inside(items_inside, src)
 

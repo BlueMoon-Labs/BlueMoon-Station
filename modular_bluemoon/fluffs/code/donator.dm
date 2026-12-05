@@ -2746,7 +2746,7 @@
 	name = "Personal Ward Box"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/storage/box/donator/bm/personal_ward
-	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313")
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
 
 /datum/gear/donator/bm/kila_mask
 	name = "Mask-1Щ 'Killa edition'"
@@ -3160,23 +3160,29 @@
 	name = "Ataraxia Mask"
 	slot = ITEM_SLOT_MASK
 	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
-	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
-
-/datum/gear/donator/bm/b56_at
-	name = "Hardsuit B56-At"
-	description = "Набор для переделки хардсьюта Службы безопасности или Синего Щита в Hardsuit B56-At."
-	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/modkit/b56_at
-	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313")
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
 
 /datum/gear/donator/bm/silver_cuffs
 	name = "Silver Cuffs"
 	slot = ITEM_SLOT_EARS_RIGHT
 	path = /obj/item/clothing/ears/earring/silver_cuffs
-	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
 
 /datum/gear/donator/bm/grindelpuh_beacon
 	name = "Маяк призыва Гриндельпуха"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/choice_beacon/pet/grindelpuh
 	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua")
+
+/datum/gear/donator/bm/b56_at
+	name = "Hardsuit B56-At"
+	description = "Набор для переделки хардсьюта Службы безопасности или Синего Щита в Hardsuit B56-At."
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/b56_at
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/trauma_team_patch
+	name = "Trauma Team International"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/clothing/accessory/trauma_team_patch
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
