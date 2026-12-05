@@ -191,7 +191,7 @@
 	if(BORG_SEC_AVAILABLE || CONFIG_GET(flag/bypass_secborg_code))
 		modulelist["Security"] = /obj/item/robot_module/security
 
-	var/input_module = tgui_input_list(src, "Выберите рабочий модуль.", "Выбор модуля борга", sort_list(modulelist), null, 0, TRUE)
+	var/input_module = tgui_input_list(src, "Выберите рабочий модуль.", "Выбор модуля борга", sort_list(modulelist))
 	if(!input_module || !client || QDELETED(module) || module.type != /obj/item/robot_module)
 		return
 

@@ -3888,6 +3888,10 @@
 			if(!prefs.load_character(prefs.default_slot, bypass_cooldown = TRUE))
 				save_notice = "Не удалось загрузить сохранённого персонажа."
 				return TRUE
+			var/mob/living/silicon/robot/robot = usr
+			if(istype(robot) && robot.mind)
+				robot.mind.auto_borg_headshot = !!prefs.features["auto_borg_headshot"]
+				robot.profile?.update_static_data_for_all_viewers()
 			save_notice = "Восстановлено последнее сохранение."
 			character_revision++
 			preview_dirty = TRUE
@@ -4155,6 +4159,7 @@
 			var/mob/living/silicon/robot/robot = usr
 			if(istype(robot) && robot.mind)
 				robot.mind.auto_borg_headshot = new_value
+				robot.profile?.update_static_data_for_all_viewers()
 			return TRUE
 
 		if("set_taste")

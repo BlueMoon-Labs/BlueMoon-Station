@@ -396,6 +396,7 @@ GLOBAL_LIST_EMPTY(cached_previews)
 
 /datum/description_profile/robot/ui_static_data(mob/user, datum/tgui/ui, datum/ui_state/state)
 	var/data[0]
+	data["auto_headshot_url"] = null
 	var/mob/living/M = host.resolve()
 	if(!M || !istype(M))
 		return
