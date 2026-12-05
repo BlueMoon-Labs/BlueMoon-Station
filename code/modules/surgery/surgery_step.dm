@@ -228,32 +228,38 @@
 		return _max_chance_implements[type]
 
 	var/list/result = list()
-	if(!accept_hand)
-		var/maxval = get_max_chance()
-		for(var/k in implements)
-			if(implements[k] == maxval)
-				result += capitalize(ispath(k) ? initial(k:name) : k)
+	if(accept_hand)
+		result += "Рука"
 	else
-		result += "Hand"
+		for(var/k in get_max_chance_implement_keys())
+			result += capitalize(ispath(k) ? initial(k:name) : k)
 
 	_max_chance_implements[type] = result
 	return result
 
-/datum/surgery_step/proc/get_max_chance_implements_preview()
-	var/static/list/preview_cache = list()
-	if(preview_cache[type])
-		return preview_cache[type]
+/// Keys of the implements with the highest success chance (empty when a hand is required).
+/datum/surgery_step/proc/get_max_chance_implement_keys()
+	var/static/list/keys_cache = list()
+	if(keys_cache[type])
+		return keys_cache[type]
 
 	var/list/result = list()
 	if(!accept_hand)
 		var/maxval = get_max_chance()
 		for(var/k in implements)
 			if(implements[k] == maxval)
-				result += list(get_implement_preview(k))
-	else
-		result += list(list("name" = "Рука", "icon" = null))
+				result += k
 
-	preview_cache[type] = result
+	keys_cache[type] = result
+	return result
+
+/datum/surgery_step/proc/get_max_chance_implements_preview()
+	var/list/result = list()
+	if(accept_hand)
+		result += list(list("name" = "Рука", "icon" = null))
+	else
+		for(var/k in get_max_chance_implement_keys())
+			result += list(get_implement_preview(k))
 	return result
 
 /// Builds a UI-friendly {name, icon} entry for one implement key.
@@ -274,24 +280,46 @@
 		TOOL_BONESET = /obj/item/bonesetter,
 		TOOL_BLOODFILTER = /obj/item/blood_filter,
 	)
-	var/obj/item/preview_type
-	if(ispath(key))
+	var/atom/preview_type
+	if(ispath(key, /atom))
 		preview_type = key
 	else
 		preview_type = behaviour_previews[key]
 
-	var/tool_name = preview_type ? initial(preview_type.name) : key
-	var/tool_icon
+	var/tool_name
 	if(preview_type)
-		var/icon_file = initial(preview_type.icon)
-		var/icon_state = initial(preview_type.icon_state)
-		// Abstract base organs have no icon_state of their own (e.g. /obj/item/organ),
-		// so fall back to the generic "innards" sprite already present in the file.
-		if(icon_file && !icon_state && ispath(preview_type, /obj/item/organ) && icon_exists(icon_file, "innards"))
-			icon_state = "innards"
-		if(icon_file && icon_state && icon_exists(icon_file, icon_state))
-			tool_icon = icon2base64(icon(icon_file, icon_state, frame = 1))
-	return list("name" = capitalize("[tool_name]"), "icon" = tool_icon)
+		tool_name = initial(preview_type.name)
+	else if(ispath(key))
+		tool_name = "[key]" // unknown path: show the path instead of crashing on capitalize()
+	else
+		tool_name = key
+	return list(
+		"name" = tool_name ? capitalize(tool_name) : null,
+		"icon" = preview_type ? get_preview_icon(preview_type) : null
+	)
+
+/// Base64 sprite for a preview type. Only successful renders are cached, so a
+/// transient icon2base64() failure is retried on the next UI update.
+/datum/surgery_step/proc/get_preview_icon(atom/preview_type)
+	var/static/list/icon_cache = list()
+	if(icon_cache[preview_type])
+		return icon_cache[preview_type]
+
+	var/icon_file = initial(preview_type.icon)
+	var/icon_state = initial(preview_type.icon_state)
+	// Abstract base organs have no icon_state of their own (e.g. /obj/item/organ),
+	// so fall back to the generic "innards" sprite already present in the file.
+	if(icon_file && !icon_state && ispath(preview_type, /obj/item/organ) && icon_exists(icon_file, "innards"))
+		icon_state = "innards"
+	if(!icon_file || !icon_state || !icon_exists(icon_file, icon_state))
+		return null
+
+	var/encoded = icon2base64(icon(icon_file, icon_state, dir = SOUTH, frame = 1))
+	if(!encoded)
+		return null
+
+	icon_cache[preview_type] = encoded
+	return encoded
 
 /datum/surgery_step/proc/get_max_chance()
 	var/maxval = 0
