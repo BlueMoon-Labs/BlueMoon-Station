@@ -963,7 +963,7 @@
 		"affix_desc" = last_product_affix_desc,
 		"affix_color" = last_product_affix_color,
 	)
-	.["codex"] = codex ? (is_forge_busy() ? codex.get_ui_summary() : codex.get_ui_data()) : null
+	.["codex"] = codex ? codex.get_ui_data() : null
 	.["tutorial"] = codex ? codex.total_crafts == 0 : TRUE
 	.["product_fresh"] = (last_product_icon && (world.time - last_product_at <= 30)) ? TRUE : FALSE
 	var/obj/item/held_item = user?.get_active_held_item()

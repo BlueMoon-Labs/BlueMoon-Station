@@ -5,7 +5,7 @@ import type { MouseEvent } from 'react';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
-import { Button, Tooltip } from '../components';
+import { Button, Icon, Tooltip } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
 import { SmoothNeedle } from './SmoothNeedle';
@@ -22,121 +22,199 @@ const darkenHex = (color: string, factor = 0.55) => {
 };
 
 const tabs = [
-  { key: 'weapon', label: 'ОРУЖИЕ' },
-  { key: 'armor', label: 'БРОНЯ' },
-  { key: 'tool', label: 'ИНСТР.' },
-  { key: 'unique', label: 'УНИК.' },
-  { key: 'codex', label: 'КОДЕКС' },
+  { key: 'weapon', label: 'ОРУЖИЕ', icon: 'khanda' },
+  { key: 'armor', label: 'БРОНЯ', icon: 'shield-halved' },
+  { key: 'tool', label: 'ИНСТРУМЕНТЫ', icon: 'screwdriver-wrench' },
+  { key: 'unique', label: 'УНИКАЛЬНОЕ', icon: 'gem' },
+  { key: 'codex', label: 'КОДЕКС', icon: 'scroll' },
 ];
+
+const recipeCategoryLabel = (recipe: any) =>
+  recipe.category === 'ingot'
+    ? 'СЛИТОК'
+    : recipe.unique
+      ? 'УНИКАЛЬНОЕ'
+      : recipe.category === 'armor'
+        ? 'БРОНЯ'
+        : recipe.category === 'tool'
+          ? 'ИНСТРУМЕНТ'
+          : 'ОРУЖИЕ';
+
+const recipeIconName = (recipe: any) =>
+  recipe.unique
+    ? 'gem'
+    : recipe.category === 'armor'
+      ? 'shield-halved'
+      : recipe.category === 'tool'
+        ? 'screwdriver-wrench'
+        : recipe.category === 'ingot'
+          ? 'cube'
+          : 'khanda';
 
 const CodexPanel = ({ codex }: { codex: any }) => {
   if (!codex) {
     return <div className="ForgeWorkbench__empty">Кодекс ещё не открыт.</div>;
   }
   const progress = codex.total ? Math.min(100, (codex.unlocked / codex.total) * 100) : 0;
+  const milestones = codex.milestones || [];
+  const doneMilestones = milestones.filter((milestone: any) => milestone.done).length;
+  const affixes = codex.affixes || [];
+  const recipes = codex.recipes || [];
+
   return (
     <div className="ForgeWorkbench__codex">
       <div className="ForgeWorkbench__codexHero">
         <div>
           <span>ТИТУЛ МАСТЕРА</span>
           <b>{codex.title}</b>
+          <small>
+            {codex.unlocked} из {codex.total} рецептов открыто
+          </small>
         </div>
         <em>
           {codex.unlocked}/{codex.total}
         </em>
       </div>
 
+      <div className="ForgeWorkbench__codexProgress">
+        <span>ОТКРЫТО {codex.unlocked} ИЗ {codex.total}</span>
+        <div className="ForgeWorkbench__codexBar">
+          <i style={{ width: `${progress}%` }} />
+        </div>
+      </div>
+
       <div className="ForgeWorkbench__codexStats">
         <i>
-          <b>{codex.total_crafts}</b> работ
+          <b>{codex.total_crafts}</b>
+          <span>работ</span>
         </i>
         <i>
-          <b>{codex.masterworks}</b> шедевров
+          <b>{codex.masterworks}</b>
+          <span>шедевров</span>
         </i>
         <i>
-          <b>{codex.points || 0}</b> очков
+          <b>{codex.points || 0}</b>
+          <span>очков</span>
         </i>
         <i>
-          <b style={{ color: darkenHex(codex.best_color) }}>{codex.best_quality}</b>
+          <b style={{ color: darkenHex(codex.best_color) }}>{codex.best_quality || '—'}</b>
+          <span>лучшее</span>
         </i>
         <i>
           <b>
             {codex.unique_discovered}/{codex.unique_total}
-          </b>{' '}
-          уникальных
+          </b>
+          <span>уникальных</span>
         </i>
         <i>
           <b>
             {codex.affixes_seen}/{codex.affixes_total}
-          </b>{' '}
-          рун
+          </b>
+          <span>рун</span>
         </i>
       </div>
 
-      <div className="ForgeWorkbench__codexBar">
-        <i style={{ width: `${progress}%` }} />
-      </div>
-
-      {!codex.milestones?.length && (
-        <div className="ForgeWorkbench__empty">
-          Полный кодекс откроется, когда станок освободится.
-        </div>
+      {!!milestones.length && (
+        <>
+          <div className="ForgeWorkbench__codexSection">
+            <span>ВЕХИ МАСТЕРСТВА</span>
+            <em>
+              {doneMilestones}/{milestones.length}
+            </em>
+          </div>
+          <div className="ForgeWorkbench__milestones">
+            {milestones.map((milestone: any) => {
+              const milestoneProgress = milestone.target
+                ? Math.min(100, (milestone.progress / milestone.target) * 100)
+                : 0;
+              return (
+                <div
+                  key={milestone.name}
+                  className={`ForgeWorkbench__milestone ${milestone.done ? 'is-done' : ''}`}>
+                  <i>{milestone.done ? '✓' : `${milestone.progress}/${milestone.target}`}</i>
+                  <div>
+                    <b>{milestone.name}</b>
+                    <small>{milestone.desc}</small>
+                    <em>{milestone.reward}</em>
+                    {!milestone.done && milestone.target > 0 && (
+                      <span className="ForgeWorkbench__milestoneTrack">
+                        <i style={{ width: `${milestoneProgress}%` }} />
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
 
-      <div className="ForgeWorkbench__codexSection">ВЕХИ МАСТЕРСТВА</div>
-      <div className="ForgeWorkbench__milestones">
-        {(codex.milestones || []).map((milestone) => (
-          <div key={milestone.name} className={`ForgeWorkbench__milestone ${milestone.done ? 'is-done' : ''}`}>
-            <i>{milestone.done ? '✓' : `${milestone.progress}/${milestone.target}`}</i>
-            <div>
-              <b>{milestone.name}</b>
-              <small>{milestone.desc}</small>
-              <em>{milestone.reward}</em>
-            </div>
+      {!!affixes.length && (
+        <>
+          <div className="ForgeWorkbench__codexSection">
+            <span>РУНЫ</span>
+            <em>
+              {codex.affixes_seen}/{codex.affixes_total}
+            </em>
           </div>
-        ))}
-      </div>
+          <div className="ForgeWorkbench__affixList">
+            {affixes.map((affix: any) => (
+              <div
+                key={affix.id}
+                className={`ForgeWorkbench__affix ${affix.seen ? 'is-seen' : ''}`}>
+                <span
+                  className="ForgeWorkbench__affixDot"
+                  style={
+                    affix.seen
+                      ? { background: affix.color, boxShadow: `0 0 8px ${affix.color}` }
+                      : undefined
+                  }
+                />
+                <div>
+                  <b style={affix.seen ? { color: darkenHex(affix.color) } : undefined}>
+                    {affix.seen ? affix.name : '???'}
+                  </b>
+                  <small>{affix.seen ? affix.desc : 'Ещё не открыта'}</small>
+                </div>
+                {affix.seen && <em>x{affix.count}</em>}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
-      <div className="ForgeWorkbench__codexSection">РУНЫ</div>
-      <div className="ForgeWorkbench__affixList">
-        {(codex.affixes || []).map((affix) => (
-          <div
-            key={affix.id}
-            className={`ForgeWorkbench__affix ${affix.seen ? 'is-seen' : ''}`}
-            style={affix.seen ? { borderColor: affix.color } : undefined}>
-            <b style={affix.seen ? { color: affix.color } : undefined}>{affix.seen ? affix.name : '???'}</b>
-            <small>{affix.seen ? affix.desc : 'Ещё не открыта'}</small>
-            {affix.seen && <em>x{affix.count}</em>}
+      {!!recipes.length && (
+        <>
+          <div className="ForgeWorkbench__codexSection">
+            <span>РЕЦЕПТЫ</span>
+            <em>
+              {codex.unlocked}/{codex.total}
+            </em>
           </div>
-        ))}
-      </div>
-
-      <div className="ForgeWorkbench__codexSection">РЕЦЕПТЫ</div>
-      <div className="ForgeWorkbench__codexRecipes">
-        {(codex.recipes || []).map((recipe) => (
-          <div
-            key={recipe.id}
-            className={`ForgeWorkbench__codexRecipe ${recipe.known ? 'is-known' : ''}`}
-            style={recipe.known ? { borderLeftColor: recipe.color } : undefined}>
-            <div>
-              <b>{recipe.name}</b>
-              <small>
-                {recipe.category === 'ingot'
-                  ? 'СЛИТОК'
-                  : recipe.unique
-                    ? 'УНИКАЛЬНОЕ'
-                    : recipe.category === 'armor'
-                      ? 'БРОНЯ'
-                      : recipe.category === 'tool'
-                        ? 'ИНСТРУМЕНТ'
-                        : 'ОРУЖИЕ'}
-              </small>
-            </div>
-            <em style={{ color: darkenHex(recipe.color) }}>{recipe.known ? recipe.best_name : '—'}</em>
-            <i>{recipe.crafts ? `x${recipe.crafts}` : recipe.known ? '✓' : '·'}</i>
+          <div className="ForgeWorkbench__codexRecipes">
+            {recipes.map((recipe: any) => (
+              <div
+                key={recipe.id}
+                className={`ForgeWorkbench__codexRecipe ${recipe.known ? 'is-known' : ''}`}
+                style={recipe.known ? { borderLeftColor: recipe.color } : undefined}>
+                <span
+                  className="ForgeWorkbench__codexRecipeMark"
+                  style={recipe.known ? { color: recipe.color } : undefined}>
+                  <Icon name={recipeIconName(recipe)} />
+                </span>
+                <div>
+                  <b>{recipe.name}</b>
+                  <small>{recipeCategoryLabel(recipe)}</small>
+                </div>
+                <em style={{ color: darkenHex(recipe.color) }}>
+                  {recipe.known ? recipe.best_name : '—'}
+                </em>
+                <i>{recipe.crafts ? `x${recipe.crafts}` : recipe.known ? '✓' : '·'}</i>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
     </div>
   );
 };
@@ -270,9 +348,11 @@ const PressArt = memo(({
         <path d="M506 362h38v14h-38zm0 26h38v14h-38zm0 26h38v14h-38zm0 26h38v14h-38z" fill="#64736c" opacity=".66" />
         <path d="M152 474h414v20H152z" fill="#1b2323" stroke="#9c7d4c" strokeWidth="4" />
         <path d="M180 494h360v14H180z" fill="#9c7d4c" opacity=".45" />
-        <g className="ForgeWorkbench__gear">
-          <circle cx="590" cy="196" r="27" fill="#1a2424" stroke="#8d7448" strokeWidth="5" />
-          <path d="M590 160v10m0 52v10m-36-36h10m52 0h10m-58-25 7 7m42 42 7 7m0-56-7 7m-42 42-7 7" stroke="#8d7448" strokeWidth="4" />
+        <g transform="translate(-370 0)">
+          <g className="ForgeWorkbench__gear">
+            <circle cx="590" cy="196" r="27" fill="#1a2424" stroke="#8d7448" strokeWidth="5" />
+            <path d="M590 160v10m0 52v10m-36-36h10m52 0h10m-58-25 7 7m42 42 7 7m0-56-7 7m-42 42-7 7" stroke="#8d7448" strokeWidth="4" />
+          </g>
         </g>
       </g>
 
@@ -573,7 +653,6 @@ export const UniversalForge = () => {
                 </svg>
               </span>
               <div>
-                <small>КУЗНЕЧНЫЙ ЦЕХ · CARGO</small>
                 <b>Станок и мастерская</b>
               </div>
             </div>
@@ -655,9 +734,9 @@ export const UniversalForge = () => {
                   <small>загрузить компонент</small>
                 </button>
 
-                <div className="ForgeWorkbench__trayStrip">
-                  {ingots.length ? (
-                    ingots.map((ingot: any, index: number) => (
+                {!!ingots.length && (
+                  <div className="ForgeWorkbench__trayStrip">
+                    {ingots.map((ingot: any, index: number) => (
                       <div
                         key={index}
                         className="ForgeWorkbench__ingot is-loaded"
@@ -671,11 +750,9 @@ export const UniversalForge = () => {
                           {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
                         </em>
                       </div>
-                    ))
-                  ) : (
-                    <div className="ForgeWorkbench__ingotEmpty">Лоток пуст</div>
-                  )}
-                </div>
+                    ))}
+                  </div>
+                )}
 
                 {minigame.active && (
                   <div className="ForgeWorkbench__hud ForgeWorkbench__hud--forge">
@@ -961,6 +1038,7 @@ export const UniversalForge = () => {
                     key={item.key}
                     className={tab === item.key ? 'is-active' : ''}
                     onClick={() => setTab(item.key)}>
+                    <Icon name={item.icon} />
                     <span>{item.label}</span>
                   </button>
                 ))}

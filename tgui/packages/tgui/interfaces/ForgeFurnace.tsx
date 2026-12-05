@@ -313,7 +313,6 @@ export const ForgeFurnace = () => {
                 </svg>
               </span>
               <div>
-                <small>КУЗНЕЧНЫЙ ЦЕХ · CARGO</small>
                 <b>Печь и литейный двор</b>
               </div>
             </div>

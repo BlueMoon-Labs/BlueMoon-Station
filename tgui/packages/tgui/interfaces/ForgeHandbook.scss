@@ -1,0 +1,691 @@
+.Window:has(.ForgeHandbook) {
+  border: 1px solid #7e5b34;
+  background: #070908;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8);
+}
+
+.Window:has(.ForgeHandbook) .TitleBar {
+  border-bottom: 1px solid #654625;
+  background: linear-gradient(180deg, #2d2014, #17110c);
+  color: #d8c09a;
+}
+
+.Window:has(.ForgeHandbook) .TitleBar__title {
+  color: #e7d2a7;
+  font: 400 13px Georgia, serif;
+  letter-spacing: 1px;
+}
+
+.ForgeHandbook {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #8a6234;
+  border-left: 9px solid #3a2517;
+  border-radius: 0 3px 3px 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(199, 111, 51, 0.12), transparent 42%),
+    radial-gradient(ellipse at 90% 100%, rgba(64, 119, 116, 0.08), transparent 40%),
+    linear-gradient(160deg, #171c19, #090c0a 74%);
+  box-shadow:
+    inset 12px 0 20px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(226, 186, 122, 0.12),
+    inset 0 0 80px rgba(0, 0, 0, 0.32);
+  color: #eadcc2;
+}
+
+.ForgeHandbook__head {
+  display: flex;
+  min-height: 58px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(195, 154, 93, 0.24);
+  padding: 0 18px;
+  background: linear-gradient(180deg, rgba(255, 244, 220, 0.035), transparent);
+}
+
+.ForgeHandbook__headText span {
+  display: block;
+  color: #9b8d77;
+  font: 600 10px Georgia, serif;
+  letter-spacing: 1.8px;
+}
+
+.ForgeHandbook__headText b {
+  display: block;
+  margin-top: 3px;
+  color: #f2e6d2;
+  font: 400 24px/1 Georgia, serif;
+}
+
+.ForgeHandbook__headNote {
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  padding: 3px 8px;
+  color: #a69780;
+  font: italic 11px Georgia, serif;
+  letter-spacing: 0.5px;
+}
+
+.ForgeHandbook__body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.ForgeHandbook__nav {
+  display: flex;
+  width: 214px;
+  flex: 0 0 214px;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(195, 154, 93, 0.18);
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.ForgeHandbook__nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ForgeHandbook__nav::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(195, 154, 93, 0.28);
+}
+
+.ForgeHandbook__navItem {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  padding: 8px;
+  background: transparent;
+  color: #a69882;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ForgeHandbook__navItem:hover {
+  background: rgba(195, 154, 93, 0.07);
+  color: #e7d2a7;
+}
+
+.ForgeHandbook__navItem.is-active {
+  border-color: rgba(195, 154, 93, 0.24);
+  border-left-color: #c39a5d;
+  background: linear-gradient(90deg, rgba(195, 154, 93, 0.14), rgba(195, 154, 93, 0.03));
+  color: #f0e2c8;
+}
+
+.ForgeHandbook__navIcon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  border-radius: 50%;
+  color: #c9ab79;
+  font-size: 12px;
+}
+
+.ForgeHandbook__navItem.is-active .ForgeHandbook__navIcon {
+  border-color: #c39a5d;
+  color: #ffdf9f;
+  box-shadow: 0 0 12px rgba(195, 154, 93, 0.16);
+}
+
+.ForgeHandbook__navText b {
+  display: block;
+  font: 600 13px Georgia, serif;
+  letter-spacing: 0.3px;
+}
+
+.ForgeHandbook__navText small {
+  display: block;
+  margin-top: 2px;
+  color: #857763;
+  font: 10.5px Georgia, serif;
+}
+
+.ForgeHandbook__page {
+  min-width: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 26px;
+  background: radial-gradient(ellipse at 72% 0%, rgba(195, 154, 93, 0.045), transparent 48%);
+}
+
+.ForgeHandbook__page::-webkit-scrollbar {
+  width: 7px;
+}
+
+.ForgeHandbook__page::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(195, 154, 93, 0.28);
+}
+
+.ForgeHandbook__foot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(195, 154, 93, 0.18);
+  padding: 7px 18px;
+  color: #80725e;
+  font: 10.5px Georgia, serif;
+  letter-spacing: 0.5px;
+}
+
+.ForgeHandbook__hero h2 {
+  margin: 4px 0 6px;
+  color: #f4e7d1;
+  font: 400 30px/1.05 Georgia, serif;
+}
+
+.ForgeHandbook__hero p {
+  max-width: 660px;
+  margin: 0 0 14px;
+  color: #bcae97;
+  font: 13.5px/1.6 Georgia, serif;
+}
+
+.ForgeHandbook__tag {
+  color: #c39a5d;
+  font: 600 10px Georgia, serif;
+  letter-spacing: 2px;
+}
+
+.ForgeHandbook__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ForgeHandbook__step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  border: 1px solid rgba(195, 154, 93, 0.18);
+  padding: 10px 12px;
+  background: linear-gradient(150deg, rgba(40, 34, 24, 0.6), rgba(10, 14, 12, 0.7));
+}
+
+.ForgeHandbook__step > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  grid-row: 1 / span 2;
+  place-items: center;
+  border: 1px solid rgba(195, 154, 93, 0.32);
+  border-radius: 50%;
+  color: #e3c78f;
+  font: 600 12px Georgia, serif;
+}
+
+.ForgeHandbook__step b {
+  color: #ecd9b4;
+  font: 600 13.5px Georgia, serif;
+}
+
+.ForgeHandbook__step small {
+  margin-top: 2px;
+  color: #a99a82;
+  font: 11.5px/1.45 Georgia, serif;
+}
+
+.ForgeHandbook__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 10px;
+}
+
+.ForgeHandbook__card {
+  border: 1px solid rgba(195, 154, 93, 0.16);
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.ForgeHandbook__card h3 {
+  margin: 0 0 8px;
+  color: #e7d2a7;
+  font: 600 11px Georgia, serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.ForgeHandbook__card p,
+.ForgeHandbook__card li {
+  color: #b3a58e;
+  font: 12.5px/1.55 Georgia, serif;
+}
+
+.ForgeHandbook__card p {
+  margin: 0 0 7px;
+}
+
+.ForgeHandbook__card p:last-child {
+  margin-bottom: 0;
+}
+
+.ForgeHandbook__card ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ForgeHandbook__card li {
+  margin-bottom: 4px;
+}
+
+.ForgeHandbook__keys {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ForgeHandbook__keys li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.ForgeHandbook__keys kbd {
+  flex: 0 0 auto;
+  border: 1px solid rgba(195, 154, 93, 0.26);
+  border-bottom-width: 2px;
+  padding: 1px 6px;
+  background: rgba(195, 154, 93, 0.06);
+  color: #e3c78f;
+  font: 600 10.5px Georgia, serif;
+  white-space: nowrap;
+}
+
+.ForgeHandbook__keys span {
+  color: #a99a82;
+  font: 11.5px/1.4 Georgia, serif;
+}
+
+.ForgeHandbook__note {
+  margin-top: 10px;
+  border-left: 2px solid #b8874a;
+  padding: 7px 0 7px 11px;
+  background: linear-gradient(90deg, rgba(184, 135, 74, 0.08), transparent);
+  color: #c8b795;
+  font: italic 12px/1.5 Georgia, serif;
+}
+
+.ForgeHandbook__zone {
+  display: flex;
+  width: min(430px, 100%);
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 14px;
+}
+
+.ForgeHandbook__zoneTrack {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  border: 1px solid rgba(195, 154, 93, 0.32);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 244, 220, 0.04) 0, rgba(255, 244, 220, 0.04) 1px, transparent 1px, transparent 15px),
+    #080b09;
+}
+
+.ForgeHandbook__zoneTrack i {
+  position: absolute;
+  top: 38%;
+  right: 20%;
+  left: 20%;
+  height: 24%;
+  border-top: 1px solid rgba(170, 210, 135, 0.7);
+  border-bottom: 1px solid rgba(170, 210, 135, 0.7);
+  background: rgba(139, 183, 103, 0.28);
+}
+
+.ForgeHandbook__zoneTrack b {
+  position: absolute;
+  top: 61%;
+  right: 8%;
+  left: 8%;
+  height: 2px;
+  background: #f3dda8;
+  box-shadow: 0 0 8px rgba(243, 221, 168, 0.8);
+}
+
+.ForgeHandbook__zoneLabels {
+  display: flex;
+  justify-content: space-between;
+  color: #8f816b;
+  font: 10px Georgia, serif;
+}
+
+.ForgeHandbook__pips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.ForgeHandbook__pip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(195, 154, 93, 0.2);
+  padding: 10px 4px 8px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.ForgeHandbook__pip span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #8a6a3f;
+  border-radius: 50%;
+  color: #e3c78f;
+  font: 600 13px Georgia, serif;
+}
+
+.ForgeHandbook__pip small {
+  color: #8f816b;
+  font: 10px Georgia, serif;
+}
+
+.ForgeHandbook__pip.is-active {
+  border-color: #c39a5d;
+  background: rgba(195, 154, 93, 0.1);
+}
+
+.ForgeHandbook__pip.is-active span {
+  border-color: #c39a5d;
+  box-shadow: 0 0 12px rgba(195, 154, 93, 0.2);
+}
+
+.ForgeHandbook__pip.is-done {
+  border-color: rgba(117, 169, 111, 0.4);
+}
+
+.ForgeHandbook__pip.is-done span {
+  border-color: rgba(117, 169, 111, 0.6);
+  background: rgba(117, 169, 111, 0.12);
+  color: #8fd49a;
+}
+
+.ForgeHandbook__sectionTitle {
+  margin: 16px 0 8px;
+  border-bottom: 1px solid rgba(195, 154, 93, 0.18);
+  padding-bottom: 5px;
+  color: #c39a5d;
+  font: 600 11px Georgia, serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.ForgeHandbook__weapons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 8px;
+}
+
+.ForgeHandbook__weapon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(195, 154, 93, 0.18);
+  border-left: 2px solid rgba(195, 154, 93, 0.32);
+  padding: 10px 12px;
+  background: linear-gradient(150deg, rgba(40, 34, 24, 0.55), rgba(10, 14, 12, 0.7));
+}
+
+.ForgeHandbook__weapon.is-unique {
+  border-left-color: #d9b56a;
+  background: linear-gradient(150deg, rgba(72, 54, 28, 0.55), rgba(12, 15, 13, 0.75));
+}
+
+.ForgeHandbook__weaponHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ForgeHandbook__weaponHead b {
+  color: #ecd9b4;
+  font: 600 14px Georgia, serif;
+}
+
+.ForgeHandbook__weaponHead span {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.ForgeHandbook__weaponHead i {
+  border: 1px solid rgba(195, 154, 93, 0.22);
+  padding: 1px 5px;
+  color: #c8b795;
+  font: 600 9px Georgia, serif;
+  font-style: normal;
+  letter-spacing: 0.4px;
+}
+
+.ForgeHandbook__weapon > em {
+  color: #8f816b;
+  font: italic 10.5px Georgia, serif;
+}
+
+.ForgeHandbook__weapon > p {
+  margin: 0;
+  color: #a99a82;
+  font: 11.5px/1.45 Georgia, serif;
+}
+
+.ForgeHandbook__materials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 7px;
+}
+
+.ForgeHandbook__material {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  border: 1px solid rgba(195, 154, 93, 0.14);
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.ForgeHandbook__materialHead {
+  display: flex;
+  grid-column: 1;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ForgeHandbook__materialHead b {
+  color: #e7d2a7;
+  font: 600 12.5px Georgia, serif;
+}
+
+.ForgeHandbook__materialHead span {
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  padding: 0 4px;
+  color: #9b8d77;
+  font: 9px Georgia, serif;
+}
+
+.ForgeHandbook__material > em {
+  grid-row: 1;
+  grid-column: 2;
+  color: #d8bd8b;
+  font: 600 10.5px Georgia, serif;
+  font-style: normal;
+}
+
+.ForgeHandbook__material > p {
+  grid-column: 1 / -1;
+  margin: 3px 0 0;
+  color: #a99a82;
+  font: 11px/1.4 Georgia, serif;
+}
+
+.ForgeHandbook__runes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+
+.ForgeHandbook__rune {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(195, 154, 93, 0.16);
+  border-left: 2px solid #8a6234;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.ForgeHandbook__rune > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ForgeHandbook__rune b {
+  color: #e3c78f;
+  font: 600 12.5px Georgia, serif;
+}
+
+.ForgeHandbook__rune span {
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  padding: 0 5px;
+  color: #c8b795;
+  font: 9.5px Georgia, serif;
+}
+
+.ForgeHandbook__rune p {
+  margin: 0;
+  color: #a99a82;
+  font: 11px/1.4 Georgia, serif;
+}
+
+.ForgeHandbook__trophies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 7px;
+}
+
+.ForgeHandbook__trophy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(195, 154, 93, 0.16);
+  border-left: 2px solid #8a6234;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.ForgeHandbook__trophy > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ForgeHandbook__trophy b {
+  color: #e3c78f;
+  font: 600 12.5px Georgia, serif;
+}
+
+.ForgeHandbook__trophy span {
+  max-width: 55%;
+  border: 1px solid rgba(195, 154, 93, 0.24);
+  padding: 0 5px;
+  color: #c8b795;
+  font: 9.5px Georgia, serif;
+  text-align: right;
+}
+
+.ForgeHandbook__trophy p {
+  margin: 0;
+  color: #a99a82;
+  font: 11px/1.4 Georgia, serif;
+}
+
+.ForgeHandbook__vendor {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  border: 1px solid rgba(195, 154, 93, 0.18);
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.ForgeHandbook__vendorHead,
+.ForgeHandbook__vendorRow {
+  display: grid;
+  grid-template-columns: 1fr 58px 52px;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.ForgeHandbook__vendorHead {
+  border-bottom: 1px solid rgba(195, 154, 93, 0.2);
+  color: #9b8d77;
+  font: 600 9.5px Georgia, serif;
+  letter-spacing: 1.2px;
+}
+
+.ForgeHandbook__vendorRow {
+  border-bottom: 1px solid rgba(195, 154, 93, 0.07);
+  color: #b3a58e;
+  font: 11.5px Georgia, serif;
+}
+
+.ForgeHandbook__vendorRow:last-child {
+  border-bottom: 0;
+}
+
+.ForgeHandbook__vendorRow:nth-child(even) {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.ForgeHandbook__vendorHead span:not(:first-child),
+.ForgeHandbook__vendorRow span:not(:first-child) {
+  text-align: right;
+}
+
+.ForgeHandbook__vendorRow span:nth-child(2) {
+  color: #e3c78f;
+  font-weight: 600;
+}
+
+.ForgeHandbook__vendorRow span:last-child {
+  color: #8f816b;
+}
+
+@media (max-width: 720px) {
+  .ForgeHandbook__nav {
+    width: 172px;
+    flex-basis: 172px;
+  }
+
+  .ForgeHandbook__steps {
+    grid-template-columns: 1fr;
+  }
+}

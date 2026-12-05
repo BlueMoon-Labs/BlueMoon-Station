@@ -146,6 +146,7 @@ const GrindstoneArt = ({ angle, active }: { angle: number; active: boolean }) =>
   );
 };
 
+
 export const ForgeGrindstone = () => {
   const { act, data } = useBackend<any>();
   const {
@@ -165,7 +166,6 @@ export const ForgeGrindstone = () => {
 
   const [angle, setAngle] = useState(50);
   const [holding, setHolding] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
   const angleRef = useRef(50);
   const lastPointerMove = useRef(0);
   const hasWeapon = Boolean(weapon);
@@ -252,7 +252,6 @@ export const ForgeGrindstone = () => {
                 </svg>
               </span>
               <div>
-                <small>КУЗНЕЧНЫЙ ЦЕХ · CARGO</small>
                 <b>Точильный станок</b>
               </div>
             </div>
@@ -371,28 +370,6 @@ export const ForgeGrindstone = () => {
                     </div>
                   )}
                 </div>
-
-                <button
-                  type="button"
-                  className={`ForgeGrindstone__helpToggle ${helpOpen ? 'is-open' : ''}`}
-                  onClick={() => setHelpOpen((value) => !value)}>
-                  КАК ТОЧИТЬ
-                  <span>{helpOpen ? '−' : '+'}</span>
-                </button>
-
-                {helpOpen && (
-                  <div className="ForgeGrindstone__guide">
-                    <ol>
-                      <li>Двигайте мышью по камню — меняется угол клинка.</li>
-                      <li>Держите указатель в движущейся зелёной зоне.</li>
-                      <li>Удерживайте ЛКМ, пока кромка не наберёт 100%.</li>
-                    </ol>
-                    <div className="ForgeGrindstone__tip">
-                      <b>СОВЕТ</b>
-                      <span>Чем точнее угол держится в зелёной зоне, тем больше силы получит клинок.</span>
-                    </div>
-                  </div>
-                )}
 
                 <div className="ForgeGrindstone__message">{message || 'Станок ждёт клинок.'}</div>
               </div>

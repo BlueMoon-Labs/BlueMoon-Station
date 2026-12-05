@@ -152,10 +152,8 @@
 	return ..()
 
 /obj/structure/forge_grindstone/attack_hand(mob/user)
-	if(stored_weapon)
-		ui_interact(user)
-		return TRUE
-	return ..()
+	ui_interact(user)
+	return TRUE
 
 /obj/structure/forge_grindstone/AltClick(mob/user)
 	if(!Adjacent(user))

@@ -44,7 +44,6 @@ export const ForgeVendor = () => {
                 </svg>
               </span>
               <div>
-                <small>КУЗНЕЧНЫЙ ЦЕХ · CARGO</small>
                 <b>Терминал снабжения</b>
               </div>
             </div>

@@ -46,6 +46,7 @@
 }
 
 .ForgeGrindstone {
+  position: relative;
   display: flex;
   height: 100%;
   flex-direction: column;
@@ -526,77 +527,6 @@
   font: italic 12px/1.45 Georgia, serif;
 }
 
-.ForgeGrindstone__helpToggle {
-  display: flex;
-  width: 100%;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid rgba(70, 50, 28, 0.26);
-  padding: 7px 9px;
-  background: rgba(120, 90, 50, 0.07);
-  color: #6f5535;
-  cursor: pointer;
-  font: 600 11px Georgia, serif;
-  letter-spacing: 1px;
-}
-
-.ForgeGrindstone__helpToggle:hover,
-.ForgeGrindstone__helpToggle.is-open {
-  border-color: #8b5a2a;
-  background: rgba(139, 90, 42, 0.14);
-  color: #4a3420;
-}
-
-.ForgeGrindstone__helpToggle span {
-  color: #8b5a2a;
-  font: 700 16px/1 Georgia, serif;
-}
-
-.ForgeGrindstone__guide {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid rgba(70, 50, 28, 0.2);
-  border-bottom: 1px solid rgba(70, 50, 28, 0.2);
-  padding: 8px 0;
-}
-
-.ForgeGrindstone__guide ol {
-  margin: 0;
-  padding: 0 0 0 17px;
-  color: #5d4a32;
-  font: 12px/1.5 Georgia, serif;
-}
-
-.ForgeGrindstone__guide li {
-  margin-bottom: 4px;
-}
-
-.ForgeGrindstone__guide li:last-child {
-  margin-bottom: 0;
-}
-
-.ForgeGrindstone__tip {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  border-left: 2px solid #8b5a2a;
-  padding: 3px 0 3px 9px;
-}
-
-.ForgeGrindstone__tip b {
-  color: #7d6545;
-  font: 600 10px Georgia, serif;
-  letter-spacing: 1.1px;
-}
-
-.ForgeGrindstone__tip span {
-  color: #5d4a32;
-  font: 12px/1.45 Georgia, serif;
-}
-
 .ForgeGrindstone__message {
   flex: 0 0 auto;
   border-left: 2px solid #8b5a2a;
@@ -621,6 +551,7 @@
   color: #f1ddb3;
   font: 600 13px Georgia, serif;
   letter-spacing: 0.4px;
+  text-align: center;
 }
 
 .ForgeGrindstone__primary.Button:hover:not(:disabled) {
@@ -633,6 +564,7 @@
   background: transparent;
   color: #5c3f22;
   font: 600 12px Georgia, serif;
+  text-align: center;
 }
 
 .ForgeGrindstone__ghost.Button:hover:not(:disabled) {
@@ -685,3 +617,4 @@
   cursor: move;
   user-select: none;
 }
+

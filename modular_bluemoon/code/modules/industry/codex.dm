@@ -69,7 +69,7 @@
 	return TRUE
 
 /datum/forge_codex/proc/spend_points(amount)
-	if(amount <= 0 || forge_points < amount)
+	if(amount < 0 || forge_points < amount)
 		return FALSE
 	forge_points -= amount
 	return TRUE
@@ -118,26 +118,6 @@
 	if(total_crafts >= 15)
 		return "Подмастерье"
 	return "Ученик"
-
-/datum/forge_codex/proc/get_ui_summary()
-	var/list/unique_progress = get_unique_progress()
-	return list(
-		"title" = get_title(),
-		"total" = GLOB.forge_recipes.len,
-		"unlocked" = get_unlocked_count(),
-		"total_crafts" = total_crafts,
-		"masterworks" = masterworks,
-		"points" = forge_points,
-		"best_quality" = isnull(best_quality) ? "—" : forge_quality_name(best_quality),
-		"best_color" = isnull(best_quality) ? "#72827a" : forge_quality_color(best_quality),
-		"unique_discovered" = unique_progress["discovered"],
-		"unique_total" = unique_progress["total"],
-		"affixes_seen" = affixes_seen.len,
-		"affixes_total" = GLOB.forge_affixes.len,
-		"recipes" = list(),
-		"affixes" = list(),
-		"milestones" = list(),
-	)
 
 /datum/forge_codex/proc/get_ui_data()
 	var/list/entries = list()

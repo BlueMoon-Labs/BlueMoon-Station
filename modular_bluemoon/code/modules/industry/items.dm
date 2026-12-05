@@ -640,3 +640,28 @@
 	playsound(src, 'sound/effects/stealthoff.ogg', 50, TRUE)
 	user.visible_message(span_warning("[user] резко срывается вперёд."))
 	return TRUE
+
+/obj/item/forge_handbook
+	name = "Forge Handbook"
+	desc = "Потрёпанная книга в кожаном переплёте. Внутри — устройство кузни, заточка, сплавы и путь мастера. Используйте в руке, чтобы открыть."
+	icon = 'icons/obj/library.dmi'
+	icon_state = "book1"
+	item_state = "book"
+	w_class = WEIGHT_CLASS_SMALL
+	slot_flags = ITEM_SLOT_BELT
+
+/obj/item/forge_handbook/attack_self(mob/user)
+	. = ..()
+	if(.)
+		return
+	ui_interact(user)
+	return TRUE
+
+/obj/item/forge_handbook/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "ForgeHandbook", "Forge Handbook")
+		ui.open()
+
+/obj/item/forge_handbook/ui_data(mob/user)
+	return list()
