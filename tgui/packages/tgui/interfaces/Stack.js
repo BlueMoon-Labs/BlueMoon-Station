@@ -1,62 +1,82 @@
 import { sortBy } from 'common/collections';
+import { plural } from 'common/ru/plural';
 import { createSearch } from 'common/string';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { useBackend } from "../backend";
-import { Box, Button, Collapsible, Input, NoticeBox, Section, Table } from "../components";
-import { Window } from "../layouts";
+import { useBackend } from '../backend';
+import {
+  Box,
+  Button,
+  Icon,
+  Input,
+  NoticeBox,
+  Section,
+  Stack as LayoutStack,
+} from '../components';
+import { Window } from '../layouts';
 
-export const Stack = (props) => {
-  const { act, data } = useBackend();
+const isCategory = (node) => node && node.recipes !== undefined && node.ref === undefined;
 
-  const {
-    amount,
-    recipes = [],
-  } = data;
+const filterRecipes = (recipes, matches) => {
+  const filtered = {};
+  for (const [key, node] of Object.entries(recipes)) {
+    const title = node.title || '';
+    if (isCategory(node)) {
+      const children = filterRecipes(node.recipes || {}, matches);
+      // Категория попадает в результат, если совпал её заголовок или есть совпавшие дети.
+      if (matches(title) || Object.keys(children).length) {
+        filtered[key] = {
+          ...node,
+          recipes: matches(title) ? node.recipes : children,
+        };
+      }
+    } else if (matches(title)) {
+      filtered[key] = node;
+    }
+  }
+  return filtered;
+};
 
-  const [
-    searchText,
-    setSearchText,
-  ] = useState('');
+export const Stack = () => {
+  const { data } = useBackend();
+  const { amount, recipes = {} } = data;
+  const [searchText, setSearchText] = useState('');
+  const listRef = useRef(null);
 
-  const testSearch = createSearch(searchText, item => {
-    return item;
-  });
-
-  const items = searchText.length > 0
-   && Object.keys(recipes)
-     .filter(testSearch)
-     .reduce((obj, key) => {
-       obj[key] = recipes[key];
-       return obj;
-     }, {})
-    || recipes;
-
-  const height = Math.max(94 + Object.keys(recipes).length * 26, 250);
+  const normalizedSearch = searchText.trim().toLowerCase();
+  const isSearching = normalizedSearch.length > 0;
+  const items = isSearching
+    ? filterRecipes(recipes, createSearch(normalizedSearch))
+    : recipes;
+  const height = Math.min(560, Math.max(250, 92 + Object.keys(recipes).length * 40));
 
   return (
-    <Window
-      width={400}
-      height={Math.min(height, 500)}>
-      <Window.Content overflow="auto">
+    <Window width={460} height={height}>
+      <Window.Content>
         <Section
-          title={"Amount: " + amount}
+          fill
+          scrollable
+          scrollableRef={listRef}
+          title={`Доступно: ${amount}`}
           buttons={(
-            <>
-              Search
-              <Input
-                autoFocus
-                value={searchText}
-                onInput={(e, value) => setSearchText(value)}
-                mx={1} />
-            </>
+            <Input
+              autoFocus
+              width="180px"
+              placeholder="Поиск рецептов…"
+              value={searchText}
+              onInput={(_, value) => {
+                setSearchText(value);
+                if (listRef.current) {
+                  listRef.current.scrollTop = 0;
+                }
+              }} />
           )}>
-          {items.length === 0 && (
+          {Object.keys(items).length === 0 ? (
             <NoticeBox>
-              No recipes found.
+              Рецепты не найдены.
             </NoticeBox>
-          ) || (
-            <RecipeList recipes={items} />
+          ) : (
+            <RecipeList recipes={items} isSearching={isSearching} />
           )}
         </Section>
       </Window.Content>
@@ -64,145 +84,150 @@ export const Stack = (props) => {
   );
 };
 
-const RecipeList = (props) => {
-  const { act, data } = useBackend();
+const RecipeList = ({ recipes, isSearching }) => {
+  // Сначала категории, затем рецепты; внутри каждой группы — по алфавиту.
+  const sortedKeys = sortBy(
+    key => (isCategory(recipes[key]) ? 0 : 1),
+    key => (recipes[key].title || '').toLowerCase(),
+  )(Object.keys(recipes));
 
-  const {
-    recipes,
-  } = props;
-
-  const sortedKeys = sortBy(key => key.toLowerCase())(Object.keys(recipes));
-
-  return sortedKeys.map((title, index) => {
-    const recipe = recipes[title];
-    if (recipe.ref === undefined) {
+  return sortedKeys.map(key => {
+    const node = recipes[key];
+    if (isCategory(node)) {
       return (
-        <Collapsible
-          ml={1}
-          color="label"
-          title={title}
-          key={index}>
-          <Box ml={1}>
-            <RecipeList recipes={recipe} />
-          </Box>
-        </Collapsible>
-      );
-    } else {
-      return (
-        <Recipe
-          title={title}
-          recipe={recipe}
-          key={index} />
+        <RecipeCategory
+          key={key}
+          title={node.title}
+          recipes={node.recipes || {}}
+          isSearching={isSearching} />
       );
     }
+    return <Recipe key={node.ref || key} recipe={node} />;
   });
 };
 
-const buildMultiplier = (recipe, amount) => {
-  if (recipe.req_amount > amount) {
-    return 0;
-  }
+const RecipeCategory = ({ title, recipes, isSearching }) => {
+  const [open, setOpen] = useState(false);
 
-  return Math.floor(amount / recipe.req_amount);
-};
-
-const Multipliers = (props) => {
-  const { act, data } = useBackend();
-
-  const {
-    recipe,
-    maxMultiplier,
-  } = props;
-
-  const maxM = Math.min(maxMultiplier,
-    Math.floor(recipe.max_res_amount / recipe.res_amount));
-
-  const multipliers = [5, 10, 25];
-
-  let finalResult = [];
-
-  for (const multiplier of multipliers) {
-    if (maxM >= multiplier) {
-      finalResult.push((
-        <Button
-          content={multiplier * recipe.res_amount + "x"}
-          onClick={() => act("make", {
-            ref: recipe.ref,
-            multiplier: multiplier,
-          })} />
-      ));
+  useEffect(() => {
+    if (isSearching) {
+      setOpen(true);
     }
-  }
-
-  if (multipliers.indexOf(maxM) === -1) {
-    finalResult.push((
-      <Button
-        content={maxM * recipe.res_amount + "x"}
-        onClick={() => act("make", {
-          ref: recipe.ref,
-          multiplier: maxM,
-        })} />
-    ));
-  }
-
-  return finalResult;
-};
-
-const Recipe = (props) => {
-  const { act, data } = useBackend();
-
-  const {
-    amount,
-  } = data;
-
-  const {
-    recipe,
-    title,
-  } = props;
-
-  const {
-    res_amount,
-    max_res_amount,
-    req_amount,
-    ref,
-  } = recipe;
-
-  let buttonName = title;
-  buttonName += " (";
-  buttonName += req_amount + " ";
-  buttonName += ("sheet" + (req_amount > 1 ? "s" : ""));
-  buttonName += ")";
-
-  if (res_amount > 1) {
-    buttonName = res_amount + "x " + buttonName;
-  }
-
-  const maxMultiplier = buildMultiplier(recipe, amount);
+  }, [isSearching]);
 
   return (
     <Box mb={1}>
-      <Table>
-        <Table.Row>
-          <Table.Cell>
-            <Button
-              fluid
-              disabled={!maxMultiplier}
-              icon="wrench"
-              content={buttonName}
-              onClick={() => act("make", {
-                ref: recipe.ref,
-                multiplier: 1,
-              })} />
-          </Table.Cell>
-          {max_res_amount > 1 && maxMultiplier > 1 && (
-            <Table.Cell collapsing>
-              <Multipliers
-                recipe={recipe}
-                maxMultiplier={maxMultiplier} />
-            </Table.Cell>
-          )}
-        </Table.Row>
-      </Table>
+      <div className="Table">
+        <div className="Table__cell">
+          <Button
+            fluid
+            color="label"
+            icon={open ? 'chevron-down' : 'chevron-right'}
+            onClick={() => setOpen(value => !value)}>
+            {title}
+          </Button>
+        </div>
+      </div>
+      {open && (
+        <Box mt={1} ml={1.5}>
+          <RecipeList recipes={recipes} isSearching={isSearching} />
+        </Box>
+      )}
     </Box>
+  );
+};
+
+const formatCost = (amount) => `${amount} ${plural(amount, 'материал', 'материала', 'материалов')}`;
+
+const Multipliers = ({ recipe, maxMultiplier, make }) => {
+  const multipliers = [5, 10, 25].filter(multiplier => multiplier <= maxMultiplier);
+  if (!multipliers.includes(maxMultiplier)) {
+    multipliers.push(maxMultiplier);
+  }
+
+  return multipliers.map(multiplier => {
+    const count = multiplier * recipe.res_amount;
+    return (
+      <Button
+        key={multiplier}
+        content={`×${count}`}
+        tooltip={`Создать ${count} за ${formatCost(multiplier * recipe.req_amount)}`}
+        onClick={() => make(multiplier)} />
+    );
+  });
+};
+
+const Recipe = ({ recipe }) => {
+  const { act, data } = useBackend();
+  const {
+    title,
+    res_amount,
+    max_res_amount,
+    req_amount,
+    preview,
+    ref,
+  } = recipe;
+  const [failedPreview, setFailedPreview] = useState(null);
+
+  const canBuild = data.amount >= req_amount;
+  const maxMultiplier = Math.min(
+    Math.floor(data.amount / req_amount),
+    Math.floor(max_res_amount / res_amount),
+  );
+  const make = (multiplier) => act('make', { ref, multiplier });
+
+  return (
+    <LayoutStack align="center" mb={1}>
+      <LayoutStack.Item grow={1} minWidth={0}>
+        <Button
+          fluid
+          disabled={!canBuild}
+          style={{ whiteSpace: 'normal' }}
+          onClick={() => make(1)}>
+          <LayoutStack align="center" py={0.5}>
+            <LayoutStack.Item
+              shrink={0}
+              width="32px"
+              height="32px"
+              lineHeight="32px"
+              textAlign="center"
+              backgroundColor="rgba(0, 0, 0, 0.25)"
+              style={{ borderRadius: '3px' }}
+              aria-hidden="true">
+              {preview && preview !== failedPreview ? (
+                <img
+                  key={preview}
+                  src={preview}
+                  alt=""
+                  draggable={false}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    imageRendering: 'pixelated',
+                  }}
+                  onError={() => setFailedPreview(preview)} />
+              ) : (
+                <Icon name="wrench" />
+              )}
+            </LayoutStack.Item>
+            <LayoutStack.Item grow={1} minWidth={0} lineHeight={1.25}>
+              <Box bold style={{ overflowWrap: 'anywhere' }}>
+                {res_amount > 1 ? `${res_amount} × ${title}` : title}
+              </Box>
+              <Box fontSize={0.9} opacity={0.85}>
+                {formatCost(req_amount)}
+              </Box>
+            </LayoutStack.Item>
+          </LayoutStack>
+        </Button>
+      </LayoutStack.Item>
+      {maxMultiplier > 1 && (
+        <LayoutStack.Item shrink={0}>
+          <Multipliers recipe={recipe} maxMultiplier={maxMultiplier} make={make} />
+        </LayoutStack.Item>
+      )}
+    </LayoutStack>
   );
 };
