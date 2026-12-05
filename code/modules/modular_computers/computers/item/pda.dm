@@ -1172,6 +1172,17 @@
 	else
 		to_chat(user, "У вас нет PDA. Вам следует сделать донос о проблеме.")
 
+/// Opens the AI's built-in PDA interface — the same one crew gets when using a PDA.
+/mob/living/silicon/ai/proc/open_pda(mob/user)
+	if(incapacitated())
+		return
+	if(QDELETED(aiPDA))
+		to_chat(user, "У вас нет PDA. Вам следует сделать донос о проблеме.")
+		return
+	if(!aiPDA.enabled && !aiPDA.turn_on(user, open_ui = FALSE))
+		return
+	aiPDA.ui_interact(user)
+
 // ---- Borg PDA messaging ----
 
 /mob/living/silicon/robot/proc/cmd_send_pdamesg(mob/user)

@@ -1,9 +1,12 @@
 
 /mob/living/silicon/ai/proc/show_laws_verb()
 	set category = "AI Commands"
-	set name = "Show Laws"
+	set name = "Мои законы"
 	if(usr.stat == DEAD)
 		return //won't work if dead
+	if(decentralized)
+		open_neural_laws()
+		return
 	src.show_laws()
 
 /mob/living/silicon/ai/show_laws(everyone = 0)
