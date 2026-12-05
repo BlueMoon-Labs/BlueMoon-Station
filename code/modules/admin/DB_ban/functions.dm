@@ -399,6 +399,7 @@
 		qdel(query_unban)
 		return
 	qdel(query_unban)
+	SSdismissal_terms?.on_ban_lifted(id) // BLUEMOON ADD - синхронизация сроков отстранения системы увольнения
 	if(appearance_paint_ban_role(job))
 		refresh_appearance_paint_bans(ckey(p_key))
 	message_admins("[key_name_admin(usr)] has lifted [p_key]'s ban.")
