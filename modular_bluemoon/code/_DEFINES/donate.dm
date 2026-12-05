@@ -22,3 +22,4 @@
 
 // Группы сикеев для общих вещей игроков
 #define DONATE_CKEYS_SHIZA_LRP "shizalrp", "krasler101", "kingdeaths", "vlonger", "breadman39", "ingvarr3313"
+#define DONATE_CKEYS_SOMEOLDVG "someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug", "shizalrp", "breadman39"

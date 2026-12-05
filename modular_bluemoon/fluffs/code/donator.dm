@@ -815,7 +815,7 @@
 	description = "Содержит полный набор снаряжения Acrador."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/storage/box/acrador_kit
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/goal
 	name = "Goal mask"
@@ -829,7 +829,7 @@
 	description = "Штатный шлем Империи Рохай сделан из полимерных материалов и имеет места для дополнительных модулей."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/head/helmet/sec/rohai_helmet
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -838,7 +838,7 @@
 	description = "Стандартный защитный комплект пехотинца Империи Рохай, сделанный из полимеров, обычно плотно подгоняется под владельца. На обоих наплечниках виден символ с двумя ножами."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/suit/armor/rohai_armor
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -847,28 +847,28 @@
 	description = "Знамя Иреллии."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/irellia
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/rohai
 	name = "Banner of the Rohai empire"
 	description = "Знамя Империи Рохай."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/rohai
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/norn
 	name = "Banner of kingdom Norn"
 	description = "Знамя королевства Норн."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/norn
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/rhsa12
 	name = "R-HSA-12"
 	description = "Шлем из лёгкой брони диверсанта. Полупрозрачное забрало скрывает личность диверсанта почти без потери защитных свойств. Сбоку есть крепление для фонарика."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/head/helmet/sec/rhsa12
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -877,7 +877,7 @@
 	description = "Лёгкая броня диверсанта создана, чтобы обеспечивать достаточную защиту при сохранении высокой свободы движений и скрытности — важно для заданий по подрыву, шпионажу или тихому проникновению. Раньше принадлежала Церкви Асмалгана, но теперь на груди несёт эмблему Рохай."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/suit/armor/rsa12
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -886,7 +886,7 @@
 	description = "Тёмный плотный костюм для носки под жёсткие пластины. Не стесняет движений и защищает тело от натирания бронепластинами."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/under/rank/security/officer/acradorsuit
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
