@@ -360,9 +360,14 @@
 			if(!isnum(volume_number))
 				return FALSE
 			volume = clamp(volume_number, 0, max_volume)
+	var/jukefalloff = volume / JUKEBOX_VOLUME_TO_FALLOFF
 	var/juke_index = current_jukeinfo ? SSjukeboxes.activejukeboxes.Find(current_jukeinfo) : SSjukeboxes.findjukeboxindex(box)
 	if(juke_index)
-		SSjukeboxes.updatejukebox(juke_index, jukefalloff = volume / JUKEBOX_VOLUME_TO_FALLOFF)
+		SSjukeboxes.updatejukebox(juke_index, jukefalloff = jukefalloff)
+	if(crossfade_old_info)
+		var/old_index = SSjukeboxes.activejukeboxes.Find(crossfade_old_info)
+		if(old_index && old_index != juke_index)
+			SSjukeboxes.updatejukebox(old_index, jukefalloff = jukefalloff)
 	return TRUE
 
 /datum/component/jukebox/proc/add_to_queue(list/tracks, mob/user, to_top = FALSE)
@@ -502,7 +507,7 @@
 
 /// Точный старт перехода
 /datum/component/jukebox/proc/crossfade_timer(generation)
-	if(QDELETED(src) || generation != track_generation || !active || !use_crossfade)
+	if(QDELETED(src) || generation != track_generation || !active || !use_crossfade || !stop)
 		return
 	if(!queuedplaylist.len)
 		addtimer(CALLBACK(src, PROC_REF(crossfade_timer), generation), 2 SECONDS)

@@ -144,7 +144,7 @@ SUBSYSTEM_DEF(jukeboxes)
 	song_to_init.channel = channeltoreserve
 	song_to_init.volume = 1
 	song_to_init.falloff = jukefalloff
-	song_to_init.echo = list(0, null, -10000, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, null, null)
+	song_to_init.echo = list(0, null, -10000, null, null, null, null, null, null, null, null, null, null, 0, 1, 1, null, null)
 
 	activejukeboxes.len++
 	activejukeboxes[activejukeboxes.len] = youvegotafreejukebox

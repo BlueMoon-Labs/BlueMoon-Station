@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type KeyboardEvent, type ReactNode } from 'react';
 
 import { useBackend } from '../../../backend';
 import { Box, Button, Slider, Stack } from '../../../components';
@@ -152,6 +152,61 @@ const cardStyle = {
   background: 'rgba(255, 255, 255, 0.015)',
 };
 
+type VolumeSliderProps = {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+};
+
+const VolumeSlider = ({ label, value, onChange }: VolumeSliderProps) => {
+  const safeValue = Math.max(0, Math.min(100, Math.round(value)));
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 10 : 1;
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowUp':
+        next = safeValue + step;
+        break;
+      case 'ArrowLeft':
+      case 'ArrowDown':
+        next = safeValue - step;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = 100;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    onChange(Math.max(0, Math.min(100, next)));
+  };
+
+  return (
+    <Slider
+      minValue={0}
+      maxValue={100}
+      step={1}
+      stepPixelSize={2}
+      value={safeValue}
+      unit="%"
+      color="blue"
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={safeValue}
+      aria-valuetext={`${safeValue}%`}
+      onKeyDown={handleKeyDown}
+      onChange={(_, nextValue) => onChange(nextValue)}
+    />
+  );
+};
+
 const GroupCard = (props: {
   title: string;
   accent: string;
@@ -231,15 +286,10 @@ const SoundRowView = (props: {
           mr={1}
           style={{ opacity: enabled ? 1 : 0.4 }}>
           {row.volKey ? (
-            <Slider
-              minValue={0}
-              maxValue={100}
-              step={1}
-              stepPixelSize={2}
+            <VolumeSlider
+              label={`Громкость: ${row.label}`}
               value={volume ?? 100}
-              unit="%"
-              color="blue"
-              onChange={(_, value) =>
+              onChange={(value) =>
                 act('set_volume', { flag: row.volKey, value })
               }
             />
@@ -251,6 +301,8 @@ const SoundRowView = (props: {
               icon={enabled ? 'toggle-on' : 'toggle-off'}
               color={enabled ? 'good' : 'default'}
               tooltip={enabled ? 'Выключить' : 'Включить'}
+              aria-label={`${row.label}: ${enabled ? 'включено' : 'выключено'}`}
+              aria-pressed={enabled}
               onClick={() => act('toggle_sound', { flag: row.key })}
               style={{ width: '38px', justifyContent: 'center' }}
             />
@@ -276,15 +328,10 @@ export const SoundsSection = (props) => {
               </div>
             </Stack.Item>
             <Stack.Item shrink={0} basis="280px">
-              <Slider
-                minValue={0}
-                maxValue={100}
-                step={1}
-                stepPixelSize={2}
+              <VolumeSlider
+                label="Общая громкость"
                 value={Number(data.sound_volume_master ?? 100)}
-                unit="%"
-                color="blue"
-                onChange={(_, value) =>
+                onChange={(value) =>
                   act('set_volume', {
                     flag: 'sound_volume_master',
                     value,

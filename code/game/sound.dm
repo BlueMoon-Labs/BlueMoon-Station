@@ -539,16 +539,23 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	channel_volume.status = SOUND_UPDATE
 	SEND_SOUND(src, channel_volume)
 
+/client/proc/get_ambience_volume(sound_id, fallback)
+	var/volume = prefs?.get_sound_volume(sound_id)
+	if(isnull(volume))
+		volume = fallback
+	return clamp(volume, 0, 100)
+
 /**
- * Пытаюсь в кроссфейд эмбиента.
+ * Приглушает эмбиент на время объявления.
  */
 /client/proc/duck_ambience(duration = 2 SECONDS, factor = 0.35)
 	if(QDELETED(src) || !mob)
 		return
 	ambience_duck_token++
 	var/token = ambience_duck_token
-	var/ambience_volume = round(prefs_sound_volume(prefs, "ambience", 27) * factor)
-	var/ship_volume = round(prefs_sound_volume(prefs, "ship_ambience", 35) * factor)
+	ambience_duck_gain = clamp(factor, 0, 1)
+	var/ambience_volume = round(get_ambience_volume("ambience", 27) * ambience_duck_gain)
+	var/ship_volume = round(get_ambience_volume("ship_ambience", 35) * ambience_duck_gain)
 	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, ambience_volume)
 	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, ambience_volume)
 	mob.set_sound_channel_volume(CHANNEL_BUZZ, ship_volume)
@@ -557,9 +564,10 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 /client/proc/unduck_ambience(token)
 	if(QDELETED(src) || token != ambience_duck_token || !mob)
 		return
-	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, round(prefs_sound_volume(prefs, "ambience", 27)))
-	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, round(prefs_sound_volume(prefs, "ambience", 27)))
-	mob.set_sound_channel_volume(CHANNEL_BUZZ, round(prefs_sound_volume(prefs, "ship_ambience", 35)))
+	ambience_duck_gain = 1
+	mob.set_sound_channel_volume(CHANNEL_AMBIENCE, round(get_ambience_volume("ambience", 27)))
+	mob.set_sound_channel_volume(CHANNEL_AMBIENCE_ALT, round(get_ambience_volume("ambience", 27)))
+	mob.set_sound_channel_volume(CHANNEL_BUZZ, round(get_ambience_volume("ship_ambience", 35)))
 
 /client/proc/play_ambience_crossfade(mob/hearer, sound/track, volume, duration = 6 SECONDS)
 	if(QDELETED(src) || !hearer || !track)
@@ -584,7 +592,7 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	track.channel = new_channel
 	track.wait = 0
 	track.repeat = 0
-	track.volume = volume
+	track.volume = clamp(round(volume * ambience_duck_gain), 0, 100)
 	SEND_SOUND(hearer, track)
 
 	if(!old_channel)
@@ -593,7 +601,6 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 		return
 
 	ambience_fading_sound = ambience_current_sound
-	ambience_fading_start_volume = ambience_fading_sound ? ambience_fading_sound.volume : volume
 	ambience_current_sound = track
 	ambience_previous_channel = old_channel
 	ambience_channel = new_channel
@@ -607,7 +614,8 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(QDELETED(src) || token != ambience_fade_token || !mob || !ambience_fading_sound)
 		return
 	var/factor = 1 - (step / steps)
-	ambience_fading_sound.volume = max(round(ambience_fading_start_volume * factor), 0)
+	var/base_volume = get_ambience_volume("ambience", 27)
+	ambience_fading_sound.volume = clamp(round(base_volume * factor * ambience_duck_gain), 0, 100)
 	ambience_fading_sound.status = SOUND_UPDATE
 	SEND_SOUND(mob, ambience_fading_sound)
 	if(step >= steps)
@@ -622,17 +630,14 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 		mob.stop_sound_channel(CHANNEL_AMBIENCE_ALT)
 	ambience_current_sound = null
 	ambience_fading_sound = null
-	ambience_fading_start_volume = 0
 	ambience_channel = 0
 	ambience_previous_channel = 0
 
 /client/proc/refresh_ambience_volume()
 	if(QDELETED(src) || !mob || !ambience_current_sound)
 		return
-	var/volume = prefs?.get_sound_volume("ambience")
-	if(isnull(volume))
-		volume = 27
-	ambience_current_sound.volume = clamp(round(volume), 0, 100)
+	var/volume = get_ambience_volume("ambience", 27)
+	ambience_current_sound.volume = clamp(round(volume * ambience_duck_gain), 0, 100)
 	ambience_current_sound.status = SOUND_UPDATE
 	SEND_SOUND(mob, ambience_current_sound)
 

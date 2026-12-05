@@ -78,7 +78,6 @@
 	/// Каналы для эмбиента
 	var/sound/ambience_current_sound = null
 	var/sound/ambience_fading_sound = null
-	var/ambience_fading_start_volume = 0
 	var/ambience_channel = 0
 	var/ambience_previous_channel = 0
 	/// Токен кроссфейда
@@ -86,6 +85,7 @@
 	var/played			= 0
 	/// Токен последнего ducking-таймера
 	var/ambience_duck_token = 0
+	var/ambience_duck_gain = 1
 	/// Текущий и целевой reverb-профиль клиента.
 	var/sound_reverb_room = -10000
 	var/sound_reverb_hf = -10000

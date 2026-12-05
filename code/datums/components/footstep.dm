@@ -87,7 +87,7 @@
 		var/vol = volume
 		if(footstep_type == FOOTSTEP_MOB_BONE)
 			vol *= 50
-		playsound(T, footstep_sounds, vol, frequency = rand(42000, 50000), falloff_distance = 1)
+		playsound(T, footstep_sounds, vol, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 	else
 		var/turf_footstep
 		switch(footstep_type)
@@ -194,6 +194,6 @@
 	var/turf/open/source_loc = get_turf(source)
 	if(!istype(source_loc))
 		return
-	playsound(source_loc, footstep_sounds, 50, frequency = rand(42000, 50000), falloff_distance = 1)
+	playsound(source_loc, footstep_sounds, 50, TRUE, frequency = rand(42000, 50000), falloff_distance = 1)
 	if(istype(source, /mob/living))
 		play_fov_effect(source, 3, "footstep", dir = source.dir, ignore_self = FALSE)

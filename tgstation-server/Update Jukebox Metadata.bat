@@ -13,7 +13,7 @@ if not defined WORKDIR if exist "..\config\jukebox_music\sounds" set "WORKDIR=..
 if not defined WORKDIR set "WORKDIR=.."
 
 pushd "%WORKDIR%"
-echo Working directory: %CD%
+echo Working directory: "%CD%"
 echo.
 
 REM No args = incremental update. You can also pass --check, --force, --jobs N.

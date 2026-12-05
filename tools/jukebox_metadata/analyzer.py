@@ -126,10 +126,17 @@ def scan_tracks(sounds_dir: str) -> dict:
 
 
 def has_analysis(entry: dict) -> bool:
+    """Return True only for a successfully analysed, schema-valid entry.
+
+    Failed analyses keep their diagnostic in the metadata, but must not be
+    treated as reusable: the next update retries them.
+    """
     return (
         isinstance(entry, dict)
         and entry.get("analyzer") == ANALYZER_VERSION
-        and ("duration_ds" in entry or "error" in entry)
+        and "error" not in entry
+        and isinstance(entry.get("duration_ds"), int)
+        and entry["duration_ds"] > 0
     )
 
 
@@ -473,6 +480,11 @@ def main(argv=None) -> int:
     old_tracks = old["tracks"]
 
     if args.check:
+        errors = validate_metadata(old)
+        if errors:
+            for error in errors:
+                print(f"ERROR: {error}", file=sys.stderr)
+            return 1
         missing, changed, removed = check_metadata(old_tracks, current)
         if missing:
             print("ERROR: no metadata for tracks:", file=sys.stderr)

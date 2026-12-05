@@ -40,6 +40,21 @@ class MetadataAnalyzerTest(unittest.TestCase):
         self.assertEqual(removed, [])
         self.assertEqual(refreshed, 0)
 
+    def test_plan_retries_failed_analysis(self):
+        failed = dict(
+            self.entry,
+            analyzer=analyzer.ANALYZER_VERSION,
+            error="decoder unavailable",
+        )
+        failed.pop("duration_ds", None)
+        reused, to_analyze, removed, refreshed = analyzer.plan_update(
+            {"track+100+5.ogg": failed}, self.current, force=False
+        )
+        self.assertEqual(reused, {})
+        self.assertEqual([name for name, _ in to_analyze], ["track+100+5.ogg"])
+        self.assertEqual(removed, [])
+        self.assertEqual(refreshed, 0)
+
     def test_plan_reuses_renamed_file_by_hash(self):
         old = {"old-name.ogg": dict(self.entry)}
         os.rename(self.path, os.path.join(self.sounds, "new-name.ogg"))
@@ -92,6 +107,15 @@ class MetadataAnalyzerTest(unittest.TestCase):
         )
         self.assertEqual(missing, ["track+100+5.ogg"])
         self.assertEqual(removed, ["gone.ogg"])
+
+    def test_check_rejects_invalid_duration_even_with_matching_stat(self):
+        entry = dict(self.entry, duration_ds=0)
+        missing, changed, removed = analyzer.check_metadata(
+            {"track+100+5.ogg": entry}, self.current
+        )
+        self.assertEqual(missing, ["track+100+5.ogg"])
+        self.assertEqual(changed, [])
+        self.assertEqual(removed, [])
 
     def test_check_accepts_metadata_with_new_mtime_but_same_hash(self):
         entry = dict(self.entry, mtime_ns=self.entry["mtime_ns"] - 1)
