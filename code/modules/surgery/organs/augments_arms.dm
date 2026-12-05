@@ -703,7 +703,7 @@
 		A.charging = 1
 		if(A.cell.charge >= 500)
 			do_sparks(1, FALSE, A)
-			H.adjust_nutrition(50)
+			H.adjust_nutrition(30)
 			A.cell.use(300)
 			to_chat(H, span_notice("Вы забираете часть накопленного заряда для себя."))
 		else
@@ -807,8 +807,8 @@
 			to_chat(H, span_warning("Попросите [charged_synth] не убирать [charged_synth.ru_ego()] кабель питания!"))
 			break
 
-		H.adjust_nutrition(-50)
-		charged_synth.adjust_nutrition(50)
+		H.adjust_nutrition(-30)
+		charged_synth.adjust_nutrition(30)
 		do_sparks(1, FALSE, charged_synth)
 		to_chat(H, span_notice("Вы передаёте часть заряда [charged_synth]."))
 

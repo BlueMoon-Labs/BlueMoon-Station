@@ -1052,7 +1052,7 @@
 	canRturf = TRUE
 	delay_mod = 0.6
 	sheetmultiplier	= 10
-	upgrade = TRUE
+	construction_upgrades = RCD_UPGRADE_FRAMES
 
 /datum/design/flagellantcuirass // Lightly Armored version of Flagellant's Robes, but with a smaller speed boost.
 	name = "Flagellants Cuirass"

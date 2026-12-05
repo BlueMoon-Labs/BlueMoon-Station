@@ -261,6 +261,7 @@
 #include "custom_portal_station.dm"
 #include "cybernetic_implants_balance.dm"
 // #include "designs.dm"
+#include "democracy.dm"
 #include "director.dm"
 #include "director_role_guards.dm"
 #include "door_timer_airlock.dm"

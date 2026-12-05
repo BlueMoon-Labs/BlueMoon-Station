@@ -25,7 +25,7 @@
 	max_matter = 600 //Bigger container and faster speeds due to being specialized and stationary.
 	no_ammo_message = "<span class='warning'>Internal matter exhausted. Please add additional materials.</span>"
 	delay_mod = 0.5
-	upgrade = TRUE
+	construction_upgrades = RCD_UPGRADE_FRAMES
 	var/obj/machinery/computer/camera_advanced/base_construction/console
 
 /obj/item/construction/rcd/internal/check_menu(mob/living/user)
@@ -197,8 +197,7 @@
 	if(..())
 		return
 
-	B.RCD.change_airlock_access(usr)
-
+	B.RCD.airlock_electronics.ui_interact(owner)
 
 /datum/action/innate/aux_base/window_type
 	name = "Select Window Type"

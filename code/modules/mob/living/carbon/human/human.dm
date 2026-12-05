@@ -1799,6 +1799,10 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	var/old_level = get_nutrition_hud_level(nutrition)
 	var/cell_change = change * SYNTH_GQ_PER_NUTRITION
 	if(change > 0)
+		var/obj/item/organ/stomach/stomach = getorganslot(ORGAN_SLOT_STOMACH)
+		if(istype(stomach, /obj/item/organ/stomach/ipc/biogenerator))
+			var/obj/item/organ/stomach/ipc/biogenerator/generator = stomach
+			cell_change *= generator.charge_multiplier
 		synth_battery.give(cell_change)
 	else if(change < 0)
 		synth_battery.use(-cell_change)
