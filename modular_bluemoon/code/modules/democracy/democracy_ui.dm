@@ -1,8 +1,8 @@
 /**
  * TGUI frontends for democracy polls.
  *
- * Players get a per-client window that is also opened automatically after
- * connecting. Admins get a separate management panel with live results.
+ * Players get a window that can open automatically once per round.
+ * Admins get a separate management panel with live results.
  */
 
 GLOBAL_DATUM_INIT(democracy_admin_state, /datum/ui_state/democracy_admin_state, new)
@@ -11,6 +11,10 @@ GLOBAL_DATUM_INIT(democracy_admin_state, /datum/ui_state/democracy_admin_state, 
 	if(check_rights_for(user.client, R_ADMIN|R_DEBUG))
 		return UI_INTERACTIVE
 	return UI_CLOSE
+
+/datum/player_details
+	/// Сохраняется при перезаходах и сбрасывается вместе с миром при смене раунда.
+	var/democracy_panel_shown = FALSE
 
 /client
 	var/datum/democracy_panel/democracy_panel
@@ -26,17 +30,41 @@ GLOBAL_DATUM_INIT(democracy_admin_state, /datum/ui_state/democracy_admin_state, 
 		democracy_admin_panel = new
 	return democracy_admin_panel
 
+/datum/democracy_window
+	var/interface_name
+	var/opening = FALSE
+
+/datum/democracy_window/ui_interact(mob/user, datum/tgui/ui)
+	if(!user?.client || opening)
+		return FALSE
+	if(SStgui.try_update_ui(user, src, ui))
+		return TRUE
+	// TGUI регистрирует окно после загрузки, поэтому до этого его нельзя найти через try_update_ui().
+	var/datum/tgui/new_ui = new(user, src, interface_name)
+	opening = TRUE
+	try
+		. = new_ui.open()
+	catch(var/exception/error)
+		opening = FALSE
+		if(!QDELETED(new_ui))
+			new_ui.close(can_be_suspended = FALSE)
+		throw error
+	opening = FALSE
+	if(!.)
+		qdel(new_ui)
+
+/datum/democracy_panel
+	parent_type = /datum/democracy_window
+	interface_name = "Democracy"
+
 /datum/democracy_panel/ui_state(mob/user)
 	return GLOB.always_state
 
 /datum/democracy_panel/ui_interact(mob/user, datum/tgui/ui)
-	if(!user)
-		return
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "Democracy")
-		ui.set_autoupdate(TRUE)
-		ui.open()
+	. = ..()
+	var/datum/player_details/details = user?.client?.player_details
+	if(. && details && !details.democracy_panel_shown && length(SSdemocracy.get_active_polls()))
+		details.democracy_panel_shown = TRUE
 
 /datum/democracy_panel/ui_data(mob/user)
 	return SSdemocracy.player_ui_data(user)
@@ -59,20 +87,13 @@ GLOBAL_DATUM_INIT(democracy_admin_state, /datum/ui_state/democracy_admin_state, 
 			return TRUE
 
 /datum/democracy_admin_panel
+	parent_type = /datum/democracy_window
+	interface_name = "DemocracyAdmin"
 	var/message = ""
 	var/message_type = "info"
 
 /datum/democracy_admin_panel/ui_state(mob/user)
 	return GLOB.democracy_admin_state
-
-/datum/democracy_admin_panel/ui_interact(mob/user, datum/tgui/ui)
-	if(!user)
-		return
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "DemocracyAdmin")
-		ui.set_autoupdate(TRUE)
-		ui.open()
 
 /datum/democracy_admin_panel/ui_data(mob/user)
 	var/list/data = SSdemocracy.admin_ui_data(user)
