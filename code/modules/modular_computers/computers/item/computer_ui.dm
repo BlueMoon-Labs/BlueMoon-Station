@@ -97,7 +97,7 @@
 		data["removable_media"] += "secondary RFID card"
 	var/obj/item/computer_hardware/paper_scanner/paper_scanner = all_components[MC_PAPER_SCAN] // BLUEMOON ADD - документ в сканере
 	if(paper_scanner?.stored_paper)
-		data["removable_media"] += "scanned document"
+		data["removable_media"] += "документ в сканере"
 
 	data["programs"] = list()
 	var/list/all_files = get_all_files()
@@ -240,7 +240,7 @@
 					if(!cardholder)
 						return
 					cardholder.try_eject(user)
-				if("scanned document") // BLUEMOON ADD - извлечение бумаги из сканера
+				if("документ в сканере") // BLUEMOON ADD - извлечение бумаги из сканера
 					var/obj/item/computer_hardware/paper_scanner/paper_scanner = all_components[MC_PAPER_SCAN]
 					if(!paper_scanner)
 						return

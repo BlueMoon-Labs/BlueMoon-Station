@@ -69,6 +69,8 @@ SUBSYSTEM_DEF(dismissal_terms)
 	/// ban_id (строкой) -> /datum/dismissal_term
 	var/list/records = list()
 	var/minutes_since_save = 0
+	/// ckey, для которых обновление jobban-кэша не удалось и нужно повторить.
+	var/list/pending_cache_refreshes = list()
 
 /datum/controller/subsystem/dismissal_terms/Initialize()
 	. = ..()
@@ -94,34 +96,107 @@ SUBSYSTEM_DEF(dismissal_terms)
 /// Загружает сроки из файла. Битые записи молча пропускаются.
 /datum/controller/subsystem/dismissal_terms/proc/load_records()
 	records = list()
-	if(!fexists(DISMISSAL_TERM_SAVE_FILE))
-		return
-	var/raw = file2text(DISMISSAL_TERM_SAVE_FILE)
-	if(!raw)
-		return
-	var/decoded = json_decode(raw)
-	if(!islist(decoded))
-		return
-	for(var/list/entry in decoded)
-		var/datum/dismissal_term/term = new
-		if(!term.from_list(entry))
+	// Основной файл может отсутствовать или быть повреждённым после неудачной
+	// записи - тогда поднимаем последнюю проверенную копию.
+	for(var/path in list(DISMISSAL_TERM_SAVE_FILE, "[DISMISSAL_TERM_SAVE_FILE].bak", "[DISMISSAL_TERM_SAVE_FILE].tmp"))
+		if(!fexists(path))
 			continue
-		records["[term.ban_id]"] = term
+		var/raw = file2text(path)
+		if(!raw)
+			continue
+		var/decoded = json_decode(raw)
+		if(!islist(decoded))
+			continue
+		if(path != DISMISSAL_TERM_SAVE_FILE)
+			log_world("Dismissal terms: restored [length(decoded)] record(s) from [path].")
+		for(var/list/entry in decoded)
+			var/datum/dismissal_term/term = new
+			if(!term.from_list(entry))
+				continue
+			records["[term.ban_id]"] = term
+		return
 
-/// Сохраняет сроки на диск.
+/// Сохраняет сроки на диск. Сначала пишет временную копию и проверяет её,
+/// затем обновляет резервную копию и только после этого заменяет основной файл.
 /datum/controller/subsystem/dismissal_terms/proc/save_records()
 	var/list/encoded = list()
 	for(var/ban_id as anything in records)
 		var/datum/dismissal_term/term = records[ban_id]
 		encoded += list(term.to_list())
 	var/text = json_encode(encoded)
-	var/f = file(DISMISSAL_TERM_SAVE_FILE)
-	fdel(f)
-	WRITE_FILE(f, text)
+	var/temp_path = "[DISMISSAL_TERM_SAVE_FILE].tmp"
+	var/backup_path = "[DISMISSAL_TERM_SAVE_FILE].bak"
+	var/temp_file = file(temp_path)
+	fdel(temp_file)
+	WRITE_FILE(temp_file, text)
+	// Проверяем, что запись читается, прежде чем трогать рабочий файл.
+	var/written = file2text(temp_path)
+	if(!written || !islist(json_decode(written)))
+		log_world("Dismissal terms: failed to write [temp_path], keeping the previous save.")
+		return FALSE
+	if(fexists(DISMISSAL_TERM_SAVE_FILE))
+		fdel(file(backup_path))
+		if(!fcopy(file(DISMISSAL_TERM_SAVE_FILE), file(backup_path)))
+			log_world("Dismissal terms: failed to refresh [backup_path].")
+	fdel(file(DISMISSAL_TERM_SAVE_FILE))
+	if(!fcopy(temp_file, file(DISMISSAL_TERM_SAVE_FILE)))
+		// Основной файл не заменился: данные остались в .tmp и .bak,
+		// load_records() поднимет их при следующем запуске.
+		log_world("Dismissal terms: failed to replace [DISMISSAL_TERM_SAVE_FILE], data kept in [temp_path].")
+		return FALSE
+	fdel(temp_file)
 	minutes_since_save = 0
+	return TRUE
+
+/// Если сервер упал между INSERT бана и сохранением срока в файл, бан остался
+/// в БД без записи в подсистеме. Находим такие баны по служебной пометке в who
+/// и восстанавливаем срок, чтобы он не стал бессрочным.
+/datum/controller/subsystem/dismissal_terms/proc/recover_orphaned_bans()
+	if(!SSdbcore.Connect())
+		return
+	var/datum/db_query/query = SSdbcore.NewQuery({"
+		SELECT id, ckey, job, reason, a_ckey, who FROM [format_table_name("ban")]
+		WHERE bantype = 'JOB_PERMABAN' AND (unbanned IS NULL OR unbanned = 0)
+		AND who LIKE '%(Crew Dismissal)%'
+	"})
+	if(!query.warn_execute())
+		qdel(query)
+		return
+	var/recovered = 0
+	while(query.NextRow())
+		var/ban_id = text2num(query.item[1])
+		if(!ban_id || records["[ban_id]"])
+			continue
+		var/datum/dismissal_term/term = new
+		term.ban_id = ban_id
+		term.ckey = query.item[2] || ""
+		term.job = query.item[3] || ""
+		term.reason = query.item[4] || ""
+		term.issued_by_ckey = query.item[5] || ""
+		term.issued_by = query.item[6] || ""
+		term.player_name = term.ckey
+		term.issued_at = "восстановлено из базы"
+		// Сколько уже отбыто - неизвестно, поэтому даём полный срок:
+		// лучше дольше, чем навсегда.
+		term.minutes_total = DISMISSAL_TERM_MINUTES
+		term.minutes_left = DISMISSAL_TERM_MINUTES
+		records["[ban_id]"] = term
+		recovered++
+	qdel(query)
+	if(recovered)
+		save_records()
+		log_game("Dismissal terms: recovered [recovered] ban(s) without a saved term.")
 
 /datum/controller/subsystem/dismissal_terms/proc/begin_round()
 	minutes_since_save = 0
+	recover_orphaned_bans()
+	// Убираем сроки, чей бан уже снят или истёк, чтобы не показывать ложные уведомления.
+	for(var/ban_id as anything in records.Copy())
+		var/datum/dismissal_term/term = records[ban_id]
+		if(!term)
+			continue
+		if(!ban_row_active(term))
+			records.Remove(ban_id)
 	// Бланки живут один раунд: при старте нового старые серийники недействительны.
 	GLOB.crew_dismissal_records = list()
 	GLOB.crew_dismissal_serial = 0
@@ -132,8 +207,12 @@ SUBSYSTEM_DEF(dismissal_terms)
 			continue
 		to_chat(C, span_notice("<b>Отстранение от должности:</b> [term.job]. Осталось отбыть: [dismissal_hours_text(term.minutes_left)]. Срок идёт только за активную игру на станции."))
 
-/// Каждую минуту списывает минуту срока у тех, кто реально играет.
+/// Каждую минуту списывает минуту срока у тех, кто реально играет на станции.
 /datum/controller/subsystem/dismissal_terms/fire(resumed)
+	// Повторяем неудачные обновления jobban-кэша, пока они не пройдут.
+	for(var/pending_ckey as anything in pending_cache_refreshes)
+		if(jobban_buildcache_for_ckey(pending_ckey))
+			pending_cache_refreshes -= pending_ckey
 	if(!SSticker.IsRoundInProgress())
 		return
 	if(!length(records))
@@ -151,6 +230,9 @@ SUBSYSTEM_DEF(dismissal_terms)
 			continue
 		var/mob/M = C.mob
 		if(!M || !isliving(M) || M.stat == DEAD || isobserver(M) || isnewplayer(M))
+			continue
+		// Срок засчитывается только за игру на станции, как и написано в уведомлениях.
+		if(!is_station_level(M.z))
 			continue
 		term.minutes_left = max(0, term.minutes_left - 1)
 		changed = TRUE
@@ -199,6 +281,16 @@ SUBSYSTEM_DEF(dismissal_terms)
 	if(C)
 		to_chat(C, span_notice("<b>Отстранение от должности снято:</b> вы отбыли весь срок."))
 
+/// Обновляет jobban-кэш; при ошибке запоминает ckey для повтора в fire(),
+/// чтобы устаревший кэш не разрешил снятую или не применил новую блокировку.
+/datum/controller/subsystem/dismissal_terms/proc/refresh_jobban_cache(target_ckey)
+	if(!target_ckey)
+		return
+	if(jobban_buildcache_for_ckey(target_ckey))
+		pending_cache_refreshes -= target_ckey
+		return
+	pending_cache_refreshes[target_ckey] = TRUE
+
 /// Снимает блокировку в БД и удаляет срок. Для автоматического снятия by_ckey - служебный.
 /datum/controller/subsystem/dismissal_terms/proc/lift_ban(datum/dismissal_term/term, by_ckey = "CrewDismissal")
 	if(!term)
@@ -217,7 +309,7 @@ SUBSYSTEM_DEF(dismissal_terms)
 	qdel(query)
 	records.Remove("[term.ban_id]")
 	save_records()
-	jobban_buildcache_for_ckey(term.ckey)
+	refresh_jobban_cache(term.ckey)
 	log_game("Dismissal term for [term.ckey] ([term.job]) lifted by [by_ckey].")
 	return TRUE
 
@@ -229,7 +321,7 @@ SUBSYSTEM_DEF(dismissal_terms)
 		return
 	records.Remove(key)
 	save_records()
-	jobban_buildcache_for_ckey(term.ckey)
+	refresh_jobban_cache(term.ckey)
 
 /// Создаёт обычный JOB_PERMABAN и привязывает к нему срок отработки в минутах.
 /datum/controller/subsystem/dismissal_terms/proc/issue(ckey, player_name, job, reason, issuer_ckey, issuer_key, issuer_computerid, issuer_ip, minutes = DISMISSAL_TERM_MINUTES)
@@ -277,7 +369,7 @@ SUBSYSTEM_DEF(dismissal_terms)
 	term.reason = reason
 	records["[ban_id]"] = term
 	save_records()
-	jobban_buildcache_for_ckey(ckey)
+	refresh_jobban_cache(ckey)
 	ban_unban_log_save("[issuer_key || "Crew Dismissal"] issued a [dismissal_hours_text(minutes)] dismissal term for [ckey] ([job]). Reason: [reason]")
 	return term
 
