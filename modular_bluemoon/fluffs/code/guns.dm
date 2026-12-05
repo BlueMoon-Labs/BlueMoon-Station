@@ -2088,3 +2088,104 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Apostle/melatonin_re
 	icon_state = "melatonin_modkit"
 	product = /obj/item/gun/ballistic/revolver/Apostle/melatonin_requiem
 	fromitem = list(/obj/item/gun/ballistic/revolver/Apostle)
+
+/obj/item/modkit/dh_18
+	name = "DH-18 Modkit"
+	desc = "Набор для переделки гибридного тазера в DH-18."
+	icon_state = "taser_kit"
+	product = /obj/item/gun/energy/e_gun/advtaser/dh_18
+	fromitem = list(/obj/item/gun/energy/e_gun/advtaser)
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18
+	name = "DH-18"
+	desc = "Модифицированный гибридный тазер со встроенным интеллектом. Не любит, когда её трогают, но с удовольствием наблюдает за последствиями выстрелов."
+	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
+	icon_state = "dh_18"
+	item_state = "dh_18"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
+	modifystate = FALSE
+	shaded_charge = TRUE
+	charge_sections = 3
+	right_click_overridden = TRUE
+	COOLDOWN_DECLARE(voice_cooldown)
+DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/e_gun/advtaser/dh_18)
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/equipped(mob/living/user, slot, initial = FALSE)
+	. = ..()
+	if(slot == ITEM_SLOT_HANDS && isliving(user))
+		RegisterSignal(user, COMSIG_LIVING_PREDEATH, PROC_REF(on_holder_death), override = TRUE)
+		if(!initial)
+			speak_up("pickup")
+	else
+		UnregisterSignal(user, COMSIG_LIVING_PREDEATH)
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/dropped(mob/user, silent = FALSE)
+	if(user)
+		UnregisterSignal(user, COMSIG_LIVING_PREDEATH)
+	return ..()
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	if(OldLoc != loc && isliving(OldLoc))
+		UnregisterSignal(OldLoc, COMSIG_LIVING_PREDEATH)
+	return ..()
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/moveToNullspace()
+	var/atom/old_loc = loc
+	. = ..()
+	if(old_loc != loc && isliving(old_loc))
+		UnregisterSignal(old_loc, COMSIG_LIVING_PREDEATH)
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/Destroy()
+	if(isliving(loc))
+		UnregisterSignal(loc, COMSIG_LIVING_PREDEATH)
+	return ..()
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/proc/on_holder_death(mob/living/source)
+	SIGNAL_HANDLER
+	if(loc == source && source.is_holding(src))
+		speak_up("death")
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/do_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, stam_cost = 0)
+	. = ..()
+	if(. && !QDELETED(src))
+		speak_up(has_usable_charge() ? "fire" : "empty")
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/emp_act(severity)
+	var/had_charge = has_usable_charge()
+	. = ..()
+	if(had_charge && !QDELETED(src) && !has_usable_charge())
+		speak_up("empty")
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/proc/has_usable_charge()
+	if(QDELETED(cell))
+		return FALSE
+	for(var/obj/item/ammo_casing/energy/shot as anything in ammo_type)
+		if(cell.charge >= shot.e_cost)
+			return TRUE
+	return FALSE
+
+/obj/item/gun/energy/e_gun/advtaser/dh_18/proc/speak_up(event)
+	if(!COOLDOWN_FINISHED(src, voice_cooldown) || !prob(40))
+		return
+
+	var/static/list/voice_lines = list(
+		"fire" = list(
+			"Мне нравится, как ты дёргаешься.",
+			"Дёргаешься, как парализованный гусь.",
+		),
+		"death" = list(
+			"Не-е-еет, только не смерть в нищете.",
+			"Умереть вот так... Серьёзно?",
+		),
+		"empty" = list(
+			"Пиу-пиу, ой, зарядка кончилась.",
+			"Время подзарядки.",
+		),
+		"pickup" = list(
+			"Опять работать, да-ну-ууу...",
+		),
+	)
+	COOLDOWN_START(src, voice_cooldown, 2 SECONDS)
+	say(pick(voice_lines[event]))
+	Shake(2, 2, 1 SECONDS)

@@ -3186,3 +3186,9 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/trauma_team_patch
 	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/dh_18
+	name = "DH-18 Modkit"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/dh_18
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
