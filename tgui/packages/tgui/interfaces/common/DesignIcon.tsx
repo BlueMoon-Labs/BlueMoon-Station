@@ -1,5 +1,7 @@
 import { classes } from 'common/react';
 
+import { Icon } from '../../components/Icon';
+
 /** Сторона ячейки под иконку - один тайл BYOND. */
 const TILE_SIZE = 32;
 /** Класс размера листа design для спрайта ровно в тайл: DM его не шлёт, он дефолтный. */
@@ -33,6 +35,8 @@ type DesignIconProps = {
   readonly id: string;
   /** Класс размера из design_sizes; пусто - значит спрайт ровно в тайл. */
   readonly sizeClass?: string;
+  /** Для чертежей, у которых нет спрайта в листе. */
+  readonly missing?: boolean;
 };
 
 /**
@@ -40,11 +44,12 @@ type DesignIconProps = {
  * спрайта, поэтому строки списка не разъезжаются по ширине и высоте.
  */
 export const DesignIcon = (props: DesignIconProps) => {
-  const { id, sizeClass } = props;
+  const { id, sizeClass, missing } = props;
   const scale = designIconScale(sizeClass);
 
   return (
     <span
+      aria-hidden="true"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -55,10 +60,14 @@ export const DesignIcon = (props: DesignIconProps) => {
         overflow: 'hidden',
         flex: 'none',
       }}>
-      <span
-        className={classes([sizeClass || DEFAULT_SIZE_CLASS, id])}
-        style={scale === 1 ? undefined : { transform: `scale(${scale})` }}
-      />
+      {missing ? (
+        <Icon name="cube" color="label" />
+      ) : (
+        <span
+          className={classes([sizeClass || DEFAULT_SIZE_CLASS, !/\s/.test(id) && id])}
+          data-design-id={id}
+          style={scale === 1 ? undefined : { transform: `scale(${scale})` }} />
+      )}
     </span>
   );
 };

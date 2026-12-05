@@ -16,6 +16,18 @@
 // из bullet_act + комбо-атаки делегацией), капсульные петы (приказы
 // хозяина через Hear/new_order).
 
+///Проходимый станционный турф для сценариев, требующих is_station_level
+/datum/unit_test/proc/find_walkable_station_turf()
+	for(var/area_name in GLOB.teleportlocs)
+		var/area/candidate_area = GLOB.teleportlocs[area_name]
+		if(istype(candidate_area, /area/space))
+			continue
+		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
+			if(!is_station_level(area_turf.z) || area_turf.is_blocked_turf())
+				continue
+			return area_turf
+	return null
+
 // Проходимый станционный турф с плиткой, под которой клоун может скрыться.
 /datum/unit_test/proc/find_tiled_station_turf()
 	for(var/area_name in GLOB.teleportlocs)
@@ -24,6 +36,18 @@
 			continue
 		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
 			if(!(area_turf.turf_flags & TURF_INTACT) || !is_station_level(area_turf.z) || area_turf.is_blocked_turf())
+				continue
+			return area_turf
+	return null
+
+///Проходимый станционный турф для сценариев, которым плитка не обязательна.
+/datum/unit_test/proc/find_walkable_station_turf()
+	for(var/area_name in GLOB.teleportlocs)
+		var/area/candidate_area = GLOB.teleportlocs[area_name]
+		if(istype(candidate_area, /area/space))
+			continue
+		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
+			if(!is_station_level(area_turf.z) || area_turf.is_blocked_turf())
 				continue
 			return area_turf
 	return null

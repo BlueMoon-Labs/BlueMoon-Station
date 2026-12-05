@@ -19,8 +19,6 @@
 		"nanomap-map-files-bluemoon-maps-icemoonstation-z2.png" = 'icons/_nanomaps/nanomap-map-files-bluemoon-maps-icemoonstation-z2.png',
 		"nanomap-map-files-bluemoon-maps-icemoonstation-z3.png" = 'icons/_nanomaps/nanomap-map-files-bluemoon-maps-icemoonstation-z3.png',
 		"nanomap-map-files-kilostation-kilostation-z1.png" = 'icons/_nanomaps/nanomap-map-files-kilostation-kilostation-z1.png',
-		"nanomap-map-files-lambdastation-lambda-z1.png" = 'icons/_nanomaps/nanomap-map-files-lambdastation-lambda-z1.png',
-		"nanomap-map-files-lambdastation-lambda-z2.png" = 'icons/_nanomaps/nanomap-map-files-lambdastation-lambda-z2.png',
 		"nanomap-map-files-layenia-layeniastation-z1.png" = 'icons/_nanomaps/nanomap-map-files-layenia-layeniastation-z1.png',
 		"nanomap-map-files-layenia-layeniastation-z2.png" = 'icons/_nanomaps/nanomap-map-files-layenia-layeniastation-z2.png',
 		"nanomap-map-files-metastation-metastation-z1.png" = 'icons/_nanomaps/nanomap-map-files-metastation-metastation-z1.png',
@@ -85,10 +83,6 @@
 		),
 		"map_files/KiloStation/KiloStation.dmm" = list(
 			list("asset" = "nanomap-map-files-kilostation-kilostation-z1.png", "width" = 255, "height" = 255),
-		),
-		"map_files/LambdaStation/lambda.dmm" = list(
-			list("asset" = "nanomap-map-files-lambdastation-lambda-z1.png", "width" = 255, "height" = 255),
-			list("asset" = "nanomap-map-files-lambdastation-lambda-z2.png", "width" = 255, "height" = 255),
 		),
 		"map_files/layenia/layeniastation.dmm" = list(
 			list("asset" = "nanomap-map-files-layenia-layeniastation-z1.png", "width" = 255, "height" = 255),

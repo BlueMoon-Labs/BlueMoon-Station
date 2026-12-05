@@ -16,7 +16,8 @@ import {
 } from 'tgui/backend';
 
 import { selectChat } from './chat/selectors';
-import { selectSettings } from './settings/selectors';
+import { setServerSaveError } from './settings/actions';
+import { selectServerSaveError, selectSettings } from './settings/selectors';
 
 let saveTimer = null;
 let saveCounter = 0;
@@ -27,6 +28,8 @@ let lastStore = null;
 // сохраняется, и молчим, когда сохранять нечего.
 let lastSentBody = null;
 const DEBOUNCE_MS = 3000;
+// Предел сервера (tgui_panel.dm, panel/state_set): length() в BYOND - байты UTF-8.
+export const PANEL_STATE_MAX_BYTES = 16384;
 const DIRECT_TOPIC_URL_LIMIT = 2048;
 // Тот же бюджет, что и в tgui/backend.ts: чанк едет внутри JSON и кодируется в URL повторно,
 // поэтому 512 давали реальный URL около 840 при лимите 2048 - половина бюджета простаивала,
@@ -63,6 +66,27 @@ const splitIntoChunks = (str) => {
     chunks.push(chunk);
   }
   return chunks;
+};
+
+export const utf8Length = text => {
+  let bytes = 0;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code < 0x80) {
+      bytes += 1;
+    }
+    else if (code < 0x800) {
+      bytes += 2;
+    }
+    else if (code >= 0xd800 && code < 0xdc00 && i + 1 < text.length) {
+      bytes += 4;
+      i++;
+    }
+    else {
+      bytes += 3;
+    }
+  }
+  return bytes;
 };
 
 const getTopicUrlLength = params => Object.entries(params).reduce(
@@ -225,6 +249,16 @@ const doSaveToServer = (store) => {
     const stateJson = buildStateJson(store);
     if (stateJson === null) {
       return;
+    }
+    // Не влезет - сервер всё равно отвергнет: показываем игроку и не шлём.
+    const size = utf8Length(stateJson);
+    if (size > PANEL_STATE_MAX_BYTES) {
+      lastSentBody = null;
+      store.dispatch(setServerSaveError(size));
+      return;
+    }
+    if (selectServerSaveError(store.getState())) {
+      store.dispatch(setServerSaveError(0));
     }
     // Send state as a direct href parameter to avoid double-JSON-encoding.
     // Previously: payload=JSON.stringify({state: stateJson}) caused the inner

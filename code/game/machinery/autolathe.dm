@@ -2,6 +2,7 @@
 #define AUTOLATHE_EFFICIENCY_STEP 9 * 0.01		// эффективность машины за тир деталей (В процентах)
 #define AUTOLATHE_TIME_PROD_BASE 3.2 SECONDS
 #define AUTOLATHE_TIME_PROD_AMMO 0.5 SECONDS
+#define AUTOLATHE_MAX_BATCH 50
 
 /obj/machinery/autolathe
 	name = "autolathe"
@@ -31,8 +32,6 @@
 
 	var/datum/design/being_built
 	var/datum/techweb/stored_research
-	var/list/datum/design/matching_designs
-	var/selected_category = "None"
 	var/base_price = 25
 	var/hacked_price = 50
 
@@ -53,7 +52,6 @@
 	. = ..()
 	set_wires(new /datum/wires/autolathe(src))
 	stored_research = new /datum/techweb/specialized/autounlocking/autolathe
-	matching_designs = list()
 
 /obj/machinery/autolathe/Destroy()
 	QDEL_NULL(wires)
@@ -73,128 +71,104 @@
 		if(shock(user,50))
 			ui.close() //close the window if they got zapped successfully as to prevent them from getting zapped infinitely.
 
+/obj/machinery/autolathe/ui_assets(mob/user)
+	return list(
+		get_asset_datum(/datum/asset/spritesheet_batched/research_designs),
+		get_asset_datum(/datum/asset/spritesheet_batched/sheetmaterials),
+	)
+
+/obj/machinery/autolathe/ui_static_data(mob/user)
+	var/datum/asset/spritesheet_batched/research_designs/design_sheet = get_asset_datum(/datum/asset/spritesheet_batched/research_designs)
+	var/description_file = "autolathe_descriptions.json"
+	load_strings_file(description_file)
+	var/list/descriptions = GLOB.string_cache[description_file]
+	var/list/designs = list()
+	for(var/id in stored_research.researched_designs)
+		var/datum/design/design = SSresearch.techweb_design_by_id(id)
+		if(!design)
+			continue
+		designs += list(list(
+			id = design.id,
+			name = design.name,
+			desc = descriptions[id] || get_localized_design_description(design),
+			categories = design.category,
+			cost = get_design_cost(design),
+			stack = ispath(design.build_path, /obj/item/stack),
+			missing_icon = !design_sheet.sprites[design.id],
+		))
+	return list(
+		"categories" = categories,
+		"designs" = designs,
+		"design_sizes" = design_sheet.oversized_icon_classes(),
+	)
+
+/obj/machinery/autolathe/proc/get_localized_design_description(datum/design/design)
+	var/static/regex/cyrillic = regex(@"[А-Яа-яЁё]")
+	if(design.desc && cyrillic.Find(design.desc))
+		return strip_html_tags(design.desc)
+	if(ispath(design.build_path, /atom))
+		var/atom/product = design.build_path
+		var/description = initial(product.desc)
+		if(description && cyrillic.Find(description))
+			return strip_html_tags(description)
+
 /obj/machinery/autolathe/ui_data(mob/user)
-	var/list/data = list()
-	data["materials"] = list()
 	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
-	data["materialtotal"] = materials.total_amount
-	data["materialsmax"] = materials.max_amount
-	data["categories"] = categories
-	data["designs"] = list()
-	data["active"] = busy
+	var/list/material_data = list()
+	for(var/datum/material/material as anything in materials.materials)
+		var/amount = materials.materials[material]
+		if(amount > 0)
+			material_data += list(list(
+				id = material.name,
+				name = vocabulary_to_ru(GLOB.mat_ru_nominative, material.name),
+				amount = amount,
+				color = material.color,
+			))
 
-	for(var/mat_id in materials.materials)
-		var/datum/material/M = mat_id
-		var/mineral_count = materials.materials[mat_id]
-		var/list/material_data = list(
-			name = vocabulary_to_ru(GLOB.mat_ru_nominative, M.name),
-			mineral_amount = mineral_count,
-			matcolour = M.color,
-		)
-		data["materials"] += list(material_data)
-	if(selected_category != "None" && !length(matching_designs))
-		data["designs"] = handle_designs(stored_research.researched_designs, TRUE)
-	else
-		data["designs"] = handle_designs(matching_designs, FALSE)
-	return data
-
-/obj/machinery/autolathe/proc/handle_designs(list/designs, categorycheck)
-	var/list/output = list()
-	for(var/v in designs)
-		var/datum/design/D = categorycheck ? SSresearch.techweb_design_by_id(v) : v
-		if(categorycheck)
-			if(!(selected_category in D.category))
+	var/list/max_batches = list()
+	if(!disabled && materials.total_amount > 0)
+		for(var/id in stored_research.researched_designs)
+			var/datum/design/design = SSresearch.techweb_design_by_id(id)
+			if(!design)
 				continue
-		var/unbuildable = FALSE // we can't build the design currently
-		var/m10 = FALSE // 10x mult
-		var/m25 = FALSE // 25x mult
-		var/m50 = FALSE // 50x mult
-		var/m5 = FALSE // 5x mult
-		var/sheets = FALSE // sheets or no?
-		if(disabled || !can_build(D))
-			unbuildable = TRUE
-		var/max_multiplier = unbuildable ? 0 : 1
-		if(ispath(D.build_path, /obj/item/stack))
-			sheets = TRUE
-			if(!unbuildable)
-				var/datum/component/material_container/mats = GetComponent(/datum/component/material_container)
-				for(var/datum/material/mat in D.materials)
-					max_multiplier = min(D.maxstack, round(mats.get_material_amount(mat)/D.materials[mat]))
-				if (max_multiplier>10 && !disabled)
-					m10 = TRUE
-				if (max_multiplier>25 && !disabled)
-					m25 = TRUE
-		else
-			if(!unbuildable)
-				if(!disabled && can_build(D, 5))
-					m5 = TRUE
-				if(!disabled && can_build(D, 10))
-					m10 = TRUE
-				var/datum/component/material_container/mats = GetComponent(/datum/component/material_container)
-				for(var/datum/material/mat in D.materials)
-					max_multiplier = min(50, round(mats.get_material_amount(mat)/(D.materials[mat] * creation_efficiency)))
+			var/max_batch = get_max_batch(design, materials)
+			if(max_batch > 0)
+				max_batches[id] = max_batch
 
-		var/list/design = list(
-			name = D.name,
-			id = D.id,
-			ref = REF(src),
-			cost = get_design_cost(D),
-			buildable = unbuildable,
-			mult5 = m5,
-			mult10 = m10,
-			mult25 = m25,
-			mult50 = m50,
-			sheet = sheets,
-			maxmult = max_multiplier,
-		)
-		output += list(design)
-	return output
+	return list(
+		"materials" = material_data,
+		"materialtotal" = materials.total_amount,
+		"materialsmax" = materials.max_amount,
+		"busy" = busy,
+		"disabled" = disabled,
+		"max_batches" = max_batches,
+	)
 
 /obj/machinery/autolathe/ui_act(action, params)
 	. = ..()
 	if(.)
 		return
-	if(action == "menu")
-		selected_category = null
-		matching_designs.Cut()
-		. = TRUE
-
-	if(action == "category")
-		selected_category = params["selectedCategory"]
-		matching_designs.Cut()
-		. = TRUE
-
-	if(action == "search")
-		matching_designs.Cut()
-
-		for(var/v in stored_research.researched_designs)
-			var/datum/design/D = SSresearch.techweb_design_by_id(v)
-			if(findtext(D.name,params["to_search"]))
-				matching_designs.Add(D)
-		. = TRUE
-
 	if(action == "make")
+		if(disabled)
+			return
 		if (!busy)
-			/////////////////
-			//href protection
-			being_built = stored_research.isDesignResearchedID(params["id"])
-			if(!being_built)
+			var/datum/design/design = stored_research.isDesignResearchedID(params["id"])
+			if(!design)
 				return
 
 			var/multiplier = text2num(params["multiplier"])
 			if(!multiplier)
 				to_chat(usr, span_alert("[src] only accepts a numerical multiplier!"))
 				return
-			var/is_stack = ispath(being_built.build_path, /obj/item/stack)
-			multiplier = clamp(round(multiplier),1,50)
-
-			/////////////////
+			var/is_stack = ispath(design.build_path, /obj/item/stack)
+			var/batch_limit = is_stack ? min(AUTOLATHE_MAX_BATCH, design.maxstack) : AUTOLATHE_MAX_BATCH
+			multiplier = clamp(round(multiplier), 1, batch_limit)
 
 			var/coeff = (is_stack ? 1 : creation_efficiency) //stacks are unaffected by production coefficient
 			var/total_amount = 0
 
-			for(var/MAT in being_built.materials)
-				total_amount += being_built.materials[MAT]
+			for(var/MAT in design.materials)
+				total_amount += design.materials[MAT]
 
 			var/power = max(2000, (total_amount)*multiplier/5) //Change this to use all materials
 
@@ -203,14 +177,17 @@
 			var/list/materials_used = list()
 			var/list/custom_materials = list() //These will apply their material effect, This should usually only be one.
 
-			for(var/MAT in being_built.materials)
+			for(var/MAT in design.materials)
 				var/datum/material/used_material = MAT
-				var/amount_needed = being_built.materials[MAT] * coeff * multiplier
+				var/amount_needed = design.materials[MAT] * coeff * multiplier
 				if(istext(used_material)) //This means its a category
 					var/list/list_to_show = list()
 					for(var/i in SSmaterials.materials_by_category[used_material])
-						if(materials.materials[i] > 0)
+						if(materials.has_enough_of_material(i, amount_needed))
 							list_to_show += i
+					if(!length(list_to_show))
+						to_chat(usr, span_alert("Недостаточно материалов для операции."))
+						return
 
 					used_material = tgui_input_list(usr, "Выберите [used_material]", "Custom Material", sort_list(list_to_show, GLOBAL_PROC_REF(cmp_typepaths_asc)))
 					if(isnull(used_material))
@@ -219,7 +196,10 @@
 
 				materials_used[used_material] = amount_needed
 
+			if(QDELETED(src) || QDELETED(materials) || busy || disabled || !is_operational() || !stored_research.isDesignResearched(design))
+				return
 			if(materials.has_materials(materials_used))
+				being_built = design
 				busy = TRUE
 				to_chat(usr, span_notice("You print [multiplier] item(s) from the [src]"))
 				use_power(power)
@@ -228,7 +208,7 @@
 				if(is_stack)
 					time = AUTOLATHE_TIME_PROD_BASE
 				else
-					var/base_time = ispath(being_built.build_path, /obj/item/ammo_casing) ? AUTOLATHE_TIME_PROD_AMMO : AUTOLATHE_TIME_PROD_BASE
+					var/base_time = ispath(design.build_path, /obj/item/ammo_casing) ? AUTOLATHE_TIME_PROD_AMMO : AUTOLATHE_TIME_PROD_BASE
 					time = (base_time * coeff * multiplier) ** 0.8
 				playsound(src, 'sound/machines/prod.ogg', 50)
 				addtimer(CALLBACK(src, PROC_REF(make_item), power, materials_used, custom_materials, multiplier, coeff, is_stack, usr), time)
@@ -271,6 +251,7 @@
 			if(not_imported)
 				to_chat(user, span_warning("Следующие чертежи не удалось импортировать: [english_list(not_imported)]"))
 		busy = FALSE
+		update_static_data_for_all_viewers()
 		return TRUE
 
 	if(panel_open)
@@ -370,6 +351,7 @@
 		efficiency -= (new_manipulator.rating - 1) * AUTOLATHE_EFFICIENCY_STEP
 	efficiency = round(efficiency, 0.01)
 	creation_efficiency = max(0.15, efficiency) // creation_efficiency goes 1 -> 0.91 -> 0.82 -> 0.73 per level of manipulator efficiency
+	update_static_data_for_all_viewers()
 
 /obj/machinery/autolathe/examine_display_content(mob/user)
 	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
@@ -377,20 +359,27 @@
 	– Хранится до <b>[materials.max_amount]</b> m/u.\n\
 	– Затраты материалов: <b>[creation_efficiency*100]%</b>."
 
-/obj/machinery/autolathe/proc/can_build(datum/design/D, amount = 1)
-	if(length(D.make_reagents))
-		return FALSE
+/obj/machinery/autolathe/proc/get_max_batch(datum/design/design, datum/component/material_container/materials)
+	if(length(design.make_reagents) || !length(design.materials))
+		return 0
 
-	var/coeff = (ispath(D.build_path, /obj/item/stack) ? 1 : creation_efficiency)
-
-	var/list/required_materials = list()
-
-	for(var/i in D.materials)
-		required_materials[i] = D.materials[i] * coeff * amount
-
-	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
-
-	return materials.has_materials(required_materials)
+	var/is_stack = ispath(design.build_path, /obj/item/stack)
+	var/coeff = is_stack ? 1 : creation_efficiency
+	var/max_batch = is_stack ? min(AUTOLATHE_MAX_BATCH, design.maxstack) : AUTOLATHE_MAX_BATCH
+	for(var/material in design.materials)
+		var/available = 0
+		if(istext(material))
+			// A custom material is chosen at print time; a batch uses one material from the category.
+			for(var/choice in SSmaterials.materials_by_category[material])
+				available = max(available, materials.get_material_amount(choice))
+		else
+			available = materials.get_material_amount(material)
+		if(!available)
+			return 0
+		var/unit_cost = design.materials[material] * coeff
+		if(unit_cost > 0)
+			max_batch = min(max_batch, round(available / unit_cost))
+	return max_batch
 
 
 /obj/machinery/autolathe/proc/get_design_cost(datum/design/D)
@@ -398,7 +387,7 @@
 	var/dat
 	for(var/i in D.materials)
 		if(istext(i)) //Category handling
-			dat += "[D.materials[i] * coeff] [i]"
+			dat += "[D.materials[i] * coeff] [i] "
 		else
 			var/datum/material/M = i
 			dat += "[D.materials[i] * coeff] [vocabulary_to_ru(GLOB.mat_ru_genitive, M.name)] "
@@ -438,6 +427,7 @@
 				stored_research.add_design(D)
 			else
 				stored_research.remove_design(D)
+	update_static_data_for_all_viewers()
 
 /obj/machinery/autolathe/hacked/Initialize(mapload)
 	. = ..()
@@ -496,3 +486,4 @@
 #undef AUTOLATHE_EFFICIENCY_STEP
 #undef AUTOLATHE_TIME_PROD_BASE
 #undef AUTOLATHE_TIME_PROD_AMMO
+#undef AUTOLATHE_MAX_BATCH

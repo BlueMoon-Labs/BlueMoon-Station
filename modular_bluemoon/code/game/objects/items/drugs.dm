@@ -24,7 +24,7 @@
 
 	M.add_client_colour(/datum/client_colour/zvezdochka)
 	var/sound/sound = sound(pick('modular_bluemoon/sound/voice/LYENEN.ogg', 'modular_bluemoon/sound/voice/LYENEN2.ogg'), TRUE)
-	sound.environment = 35
+	sound.environment = SOUND_ENVIRONMENT_DRUGGED
 	sound.volume = 30
 	SEND_SOUND(M.client, sound)
 
@@ -130,7 +130,7 @@
 
 	M.add_client_colour(/datum/client_colour/pendosovka)
 	var/sound/sound = sound(pick('modular_bluemoon/sound/voice/CAPITAL1.ogg', 'modular_bluemoon/sound/voice/CAPITAL2.ogg'), TRUE)
-	sound.environment = 45
+	sound.environment = SOUND_ENVIRONMENT_DRUGGED
 	sound.volume = 40
 	SEND_SOUND(M.client, sound)
 
@@ -290,7 +290,7 @@
 						H.cultslurring++
 					if(!tripsoundstarted)
 						var/sound/sound = sound('modular_bluemoon/sound/ambience/lifeweb/cometodaddy.ogg', TRUE)
-						sound.environment = 23
+						sound.environment = SOUND_ENVIRONMENT_DRUGGED
 						sound.volume = 100
 						SEND_SOUND(H.client, sound)
 						create_ovosh(H)
@@ -312,7 +312,7 @@
 						for(var/atom/movable/screen/plane_master/whole_screen in screens)
 							if(prob(3))
 								var/sound/sound = sound('modular_bluemoon/sound/effects/trip_blast.wav')
-								sound.environment = 23
+								sound.environment = SOUND_ENVIRONMENT_DRUGGED
 								sound.volume = 100
 								SEND_SOUND(H.client, sound)
 								H.emote("realagony")
@@ -352,7 +352,7 @@
 			high_message = "Расслабон..."
 			if(!tripsoundstarted)
 				var/sound/sound = sound('modular_bluemoon/sound/ambience/lifeweb/caves8.ogg', TRUE)
-				sound.environment = 23
+				sound.environment = SOUND_ENVIRONMENT_DRUGGED
 				sound.volume = 80
 				SEND_SOUND(H.client, sound)
 				H.hud_used.show_hud(HUD_STYLE_NOHUD)
@@ -370,7 +370,7 @@
 				create_statue(H)
 				if(prob(3))
 					var/sound/sound = sound('modular_bluemoon/sound/effects/trip_blast.wav')
-					sound.environment = 23
+					sound.environment = SOUND_ENVIRONMENT_DRUGGED
 					sound.volume = 100
 					SEND_SOUND(H.client, sound)
 					H.overlay_fullscreen("labebium", /atom/movable/screen/fullscreen/labeb, rand(1, 23))
@@ -381,7 +381,7 @@
 		to_chat(H, "<b><big> ... [readable_corrupted_text(high_message)] ... </big></b>")
 	..()
 
-/datum/reagent/drug/labebium/proc/PlaySpook(mob/living/carbon/C, soundfile, environment = 0, vary = TRUE)
+/datum/reagent/drug/labebium/proc/PlaySpook(mob/living/carbon/C, soundfile, environment = SOUND_ENVIRONMENT_NONE, vary = TRUE)
 	var/sound/sound = sound(soundfile)
 	sound.environment = environment //druggy
 	sound.volume = rand(25,100)
@@ -418,7 +418,7 @@
 				M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5, 170)
 				to_chat(M, "<b>[readable_corrupted_text("ПШШШШШШШШШШШШШШШШШШШ!!!")]</b>")
 				var/sound/sound = sound('modular_bluemoon/sound/effects/pshsh.ogg')
-				sound.environment = 23
+				sound.environment = SOUND_ENVIRONMENT_DRUGGED
 				sound.volume = 20
 				SEND_SOUND(M, sound)
 				M.Paralyze(25)
@@ -456,7 +456,7 @@
 		to_chat(C, "<b>ЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫЫ!!!</b>")
 	var/sound/sound = sound(pick('modular_bluemoon/sound/ambience/lifeweb/wallhit.ogg', \
 		'modular_bluemoon/sound/ambience/lifeweb/wallhit2.ogg', 'modular_bluemoon/sound/ambience/lifeweb/wallhit3.ogg'))
-	sound.environment = 23
+	sound.environment = SOUND_ENVIRONMENT_DRUGGED
 	sound.volume = rand(50, 100)
 	SEND_SOUND(C.client, sound)
 	C.Paralyze(5)

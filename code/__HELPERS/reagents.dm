@@ -109,7 +109,15 @@
 /proc/is_reagent_processing_invalid(datum/reagent/R, mob/living/owner)
 	if(!R || !owner)
 		return TRUE
-	return ((HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM) && !(R.chemical_flags & REAGENT_ROBOTIC_PROCESS)) || (!HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM) && !(R.chemical_flags & REAGENT_ORGANIC_PROCESS)))
+	if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
+		if(R.chemical_flags & REAGENT_ROBOTIC_PROCESS)
+			return FALSE
+		// Биогенератор даёт синтетику полноценное пищеварение: еда метаболизируется как у органиков.
+		if(istype(R, /datum/reagent/consumable) && !HAS_TRAIT(owner, TRAIT_NO_PROCESS_FOOD))
+			if(istype(owner.getorganslot(ORGAN_SLOT_STOMACH), /obj/item/organ/stomach/ipc/biogenerator))
+				return FALSE
+		return TRUE
+	return !(R.chemical_flags & REAGENT_ORGANIC_PROCESS)
 
 //Creates foam from the reagent. Metaltype is for metal foam, notification is what to show people in textbox
 /datum/reagents/proc/create_foam(foamtype, foam_volume, result_type = null, notification = null, log = FALSE)

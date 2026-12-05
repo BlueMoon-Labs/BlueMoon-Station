@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	92
+#define SAVEFILE_VERSION_MAX	93
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -185,6 +185,9 @@
 			// Остальные настройки сохраняются штатно, а перенос повторится при следующей загрузке.
 			pending_savefile_version = 88
 			log_game("Не завершён перенос личного фотоальбома в облако ПДА для [account_key].")
+
+	if(current_version < 93 && isnull(show_in_who))
+		show_in_who = TRUE
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -647,6 +650,22 @@
 	READ_PLAYER_SAVE(S, document, "max_chat_length", max_chat_length)
 	READ_PLAYER_SAVE(S, document, "see_chat_non_mob", see_chat_non_mob)
 	READ_PLAYER_SAVE(S, document, "runechat_anim", runechat_anim)
+	READ_PLAYER_SAVE(S, document, "runechat_speech_fx", runechat_speech_fx)
+	READ_PLAYER_SAVE(S, document, "runechat_lifespan_percent", runechat_lifespan_percent)
+	READ_PLAYER_SAVE(S, document, "runechat_text_size", runechat_text_size)
+	READ_PLAYER_SAVE(S, document, "runechat_font", runechat_font)
+	READ_PLAYER_SAVE(S, document, "runechat_backdrop", runechat_backdrop)
+	READ_PLAYER_SAVE(S, document, "runechat_outline", runechat_outline)
+	READ_PLAYER_SAVE(S, document, "runechat_outline_color", runechat_outline_color)
+	READ_PLAYER_SAVE(S, document, "runechat_opacity", runechat_opacity)
+	READ_PLAYER_SAVE(S, document, "runechat_color_mode", runechat_color_mode)
+	READ_PLAYER_SAVE(S, document, "runechat_custom_color", runechat_custom_color)
+	READ_PLAYER_SAVE(S, document, "runechat_width", runechat_width)
+	READ_PLAYER_SAVE(S, document, "runechat_exit", runechat_exit)
+	READ_PLAYER_SAVE(S, document, "runechat_stack_limit", runechat_stack_limit)
+	READ_PLAYER_SAVE(S, document, "runechat_show_whisper", runechat_show_whisper)
+	READ_PLAYER_SAVE(S, document, "runechat_show_self", runechat_show_self)
+	READ_PLAYER_SAVE(S, document, "runechat_show_icons", runechat_show_icons)
 	READ_PLAYER_SAVE(S, document, "tgui_fancy", tgui_fancy)
 	READ_PLAYER_SAVE(S, document, "tgui_lock", tgui_lock)
 	READ_PLAYER_SAVE(S, document, "tgui_input_mode", tgui_input_mode)
@@ -715,6 +734,9 @@
 	READ_PLAYER_SAVE(S, document, "color_presets_hsv", color_presets_hsv) // BLUEMOON ADD
 	READ_PLAYER_SAVE(S, document, "color_presets_matrix", color_presets_matrix) // BLUEMOON ADD
 	READ_PLAYER_SAVE(S, document, "clientfps", clientfps)
+	READ_PLAYER_SAVE(S, document, "sound_reverb", sound_reverb)
+	READ_PLAYER_SAVE(S, document, "sound_volume_master", sound_volume_master)
+	READ_PLAYER_SAVE(S, document, "sound_volume_buttons", sound_volume_buttons)
 	READ_PLAYER_SAVE(S, document, "sound_volume_midi", sound_volume_midi)
 	READ_PLAYER_SAVE(S, document, "sound_volume_ambience", sound_volume_ambience)
 	READ_PLAYER_SAVE(S, document, "sound_volume_ship_ambience", sound_volume_ship_ambience)
@@ -834,7 +856,7 @@
 	chat_on_map_looc = sanitize_integer(chat_on_map_looc, 0, 1, initial(chat_on_map_looc))
 	max_chat_length = sanitize_integer(max_chat_length, 1, CHAT_MESSAGE_MAX_LENGTH, initial(max_chat_length))
 	see_chat_non_mob = sanitize_integer(see_chat_non_mob, 0, 1, initial(see_chat_non_mob))
-	runechat_anim = sanitize_integer(runechat_anim, RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_TYPEWRITER, initial(runechat_anim))
+	sanitize_runechat_prefs()
 	tgui_fancy = sanitize_integer(tgui_fancy, 0, 1, initial(tgui_fancy))
 	tgui_lock = sanitize_integer(tgui_lock, 0, 1, initial(tgui_lock))
 	tgui_input_mode	= sanitize_integer(tgui_input_mode, 0, 1, initial(tgui_input_mode))
@@ -897,6 +919,9 @@
 	custom_colors = sanitize_integer(custom_colors, 0, 16777215, initial(custom_colors))
 	deadmin = sanitize_integer(deadmin, 0, 16777215, initial(deadmin))
 	clientfps = sanitize_clientfps(clientfps)
+	sound_reverb = sanitize_integer(sound_reverb, 0, 1, initial(sound_reverb))
+	sound_volume_master = sanitize_integer(sound_volume_master, 0, 100, initial(sound_volume_master))
+	sound_volume_buttons = sanitize_integer(sound_volume_buttons, 0, 100, initial(sound_volume_buttons))
 	sound_volume_midi = sanitize_integer(sound_volume_midi, 0, 100, initial(sound_volume_midi))
 	sound_volume_ambience = sanitize_integer(sound_volume_ambience, 0, 100, initial(sound_volume_ambience))
 	sound_volume_ship_ambience = sanitize_integer(sound_volume_ship_ambience, 0, 100, initial(sound_volume_ship_ambience))
@@ -1185,6 +1210,26 @@
 	single_pref_queue = addtimer(CALLBACK(src, PROC_REF(flush_single_prefs), TRUE), PREF_SINGLE_SAVE_DEBOUNCE, TIMER_STOPPABLE)
 	return TRUE
 
+/// Настройки рунчата из сейва и из окна настроек. Старые сейвы без ключей получают значения по умолчанию.
+/datum/preferences/proc/sanitize_runechat_prefs()
+	runechat_anim = sanitize_integer(runechat_anim, RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_LAST, initial(runechat_anim))
+	runechat_speech_fx = sanitize_integer(runechat_speech_fx, FALSE, TRUE, initial(runechat_speech_fx))
+	runechat_lifespan_percent = sanitize_integer(runechat_lifespan_percent, RUNECHAT_LIFESPAN_PERCENT_MIN, RUNECHAT_LIFESPAN_PERCENT_MAX, initial(runechat_lifespan_percent))
+	runechat_text_size = sanitize_integer(runechat_text_size, RUNECHAT_SIZE_SMALL, RUNECHAT_SIZE_LARGE, initial(runechat_text_size))
+	runechat_font = sanitize_integer(runechat_font, RUNECHAT_FONT_DEFAULT, RUNECHAT_FONT_TINY5, initial(runechat_font))
+	runechat_backdrop = sanitize_integer(runechat_backdrop, RUNECHAT_BACKDROP_NONE, RUNECHAT_BACKDROP_PLATE, initial(runechat_backdrop))
+	runechat_outline = sanitize_integer(runechat_outline, 0, RUNECHAT_OUTLINE_MAX, initial(runechat_outline))
+	runechat_outline_color = sanitize_integer(runechat_outline_color, RUNECHAT_OUTLINE_BLACK, RUNECHAT_OUTLINE_WHITE, initial(runechat_outline_color))
+	runechat_opacity = sanitize_integer(runechat_opacity, RUNECHAT_OPACITY_MIN, RUNECHAT_OPACITY_MAX, initial(runechat_opacity))
+	runechat_color_mode = sanitize_integer(runechat_color_mode, RUNECHAT_COLOR_NAME, RUNECHAT_COLOR_MUTED, initial(runechat_color_mode))
+	runechat_custom_color = sanitize_hexcolor(runechat_custom_color, 6, TRUE, initial(runechat_custom_color))
+	runechat_width = sanitize_integer(runechat_width, RUNECHAT_WIDTH_NARROW, RUNECHAT_WIDTH_WIDE, initial(runechat_width))
+	runechat_exit = sanitize_integer(runechat_exit, RUNECHAT_EXIT_FADE, RUNECHAT_EXIT_LAST, initial(runechat_exit))
+	runechat_stack_limit = sanitize_integer(runechat_stack_limit, RUNECHAT_STACK_UNLIMITED, RUNECHAT_STACK_MAX, initial(runechat_stack_limit))
+	runechat_show_whisper = sanitize_integer(runechat_show_whisper, FALSE, TRUE, initial(runechat_show_whisper))
+	runechat_show_self = sanitize_integer(runechat_show_self, FALSE, TRUE, initial(runechat_show_self))
+	runechat_show_icons = sanitize_integer(runechat_show_icons, FALSE, TRUE, initial(runechat_show_icons))
+
 /// Кладёт в буфер склейки один корневой ключ префов, беря значение из одноимённой переменной
 /// датума: звать после присваивания, только для скаляров и ключей без преобразований.
 /datum/preferences/proc/save_pref_var(var_name, key)
@@ -1362,8 +1407,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
 	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
-	if(isnull(show_in_who))
-		show_in_who = TRUE
 
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
@@ -1382,6 +1425,22 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "max_chat_length", max_chat_length)
 	WRITE_PLAYER_SAVE(S, document, "see_chat_non_mob", see_chat_non_mob)
 	WRITE_PLAYER_SAVE(S, document, "runechat_anim", runechat_anim)
+	WRITE_PLAYER_SAVE(S, document, "runechat_speech_fx", runechat_speech_fx)
+	WRITE_PLAYER_SAVE(S, document, "runechat_lifespan_percent", runechat_lifespan_percent)
+	WRITE_PLAYER_SAVE(S, document, "runechat_text_size", runechat_text_size)
+	WRITE_PLAYER_SAVE(S, document, "runechat_font", runechat_font)
+	WRITE_PLAYER_SAVE(S, document, "runechat_backdrop", runechat_backdrop)
+	WRITE_PLAYER_SAVE(S, document, "runechat_outline", runechat_outline)
+	WRITE_PLAYER_SAVE(S, document, "runechat_outline_color", runechat_outline_color)
+	WRITE_PLAYER_SAVE(S, document, "runechat_opacity", runechat_opacity)
+	WRITE_PLAYER_SAVE(S, document, "runechat_color_mode", runechat_color_mode)
+	WRITE_PLAYER_SAVE(S, document, "runechat_custom_color", runechat_custom_color)
+	WRITE_PLAYER_SAVE(S, document, "runechat_width", runechat_width)
+	WRITE_PLAYER_SAVE(S, document, "runechat_exit", runechat_exit)
+	WRITE_PLAYER_SAVE(S, document, "runechat_stack_limit", runechat_stack_limit)
+	WRITE_PLAYER_SAVE(S, document, "runechat_show_whisper", runechat_show_whisper)
+	WRITE_PLAYER_SAVE(S, document, "runechat_show_self", runechat_show_self)
+	WRITE_PLAYER_SAVE(S, document, "runechat_show_icons", runechat_show_icons)
 	WRITE_PLAYER_SAVE(S, document, "tgui_fancy", tgui_fancy)
 	WRITE_PLAYER_SAVE(S, document, "tgui_lock", tgui_lock)
 	WRITE_PLAYER_SAVE(S, document, "tgui_input_mode", tgui_input_mode)
@@ -1436,6 +1495,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "color_presets_hsv", color_presets_hsv) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "color_presets_matrix", color_presets_matrix) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "clientfps", clientfps)
+	WRITE_PLAYER_SAVE(S, document, "sound_reverb", sound_reverb)
+	WRITE_PLAYER_SAVE(S, document, "sound_volume_master", sound_volume_master)
+	WRITE_PLAYER_SAVE(S, document, "sound_volume_buttons", sound_volume_buttons)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_midi", sound_volume_midi)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_ambience", sound_volume_ambience)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_ship_ambience", sound_volume_ship_ambience)

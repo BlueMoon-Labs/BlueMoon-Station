@@ -60,6 +60,8 @@
 	/// В какие плоскости сдаём картинку. Пусто - рисуемся сами.
 	var/list/render_relay_planes = list()
 	var/list/atom/movable/screen/render_plane_relay/relays = list()
+	/// Сдвиг слоя реле на плите: мастер с низкой плоскостью может лечь поверх более высоких.
+	var/relay_layer_bias = 0
 	var/force_hidden = FALSE
 
 /// Стопку мастеров заводят и до того, как SSatoms дошёл до своей очереди: SecurEye создаётся в SSnetworks.
@@ -229,7 +231,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	if(home?.map)
 		relay.assigned_map = home.map
 	//Слой обязан быть положительным: отрицательные BYOND считает float-слоями.
-	relay.layer = relay_layer || (plane + PLANE_RANGE * (MAX_SUPPORTED_Z_DEPTH + 1))
+	relay.layer = relay_layer || (plane + relay_layer_bias + PLANE_RANGE * (MAX_SUPPORTED_Z_DEPTH + 1))
 	relay.blend_mode = blend_to_use
 	relay.mouse_opacity = mouse_opacity
 	relay.name = render_target
@@ -900,11 +902,12 @@ GLOBAL_LIST_EMPTY(world_distortion_masters)
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
-//Reserved to chat messages, so they are still displayed above the field of vision masking.
+///Рунчат: своя плоскость, чтобы маска поля зрения не прятала реплики; реле ложится на плиту поверх освещения и бликов ламп, чтобы они не гасли в темноте.
 /atom/movable/screen/plane_master/chat_messages
 	name = "runechat plane master"
 	plane = CHAT_PLANE
 	render_relay_planes = list(RENDER_PLANE_GAME_WORLD)
+	relay_layer_bias = LIGHTING_LAMPS_GLARE - CHAT_PLANE + 0.5
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 

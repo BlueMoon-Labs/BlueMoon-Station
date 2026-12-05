@@ -60,9 +60,12 @@
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
 	.["sound_mentorhelp"] = !!(mentor_toggles & SOUND_MENTORHELP)
 	.["sound_fax"] = !!(toggles & SOUND_FAX)
+	.["sound_reverb"] = !!sound_reverb
 	.["sound_actions_button"] = !!(sound_toggles & SOUND_BUTTONS)
 
 	// Sound volumes
+	.["sound_volume_master"] = sound_volume_master
+	.["sound_volume_buttons"] = sound_volume_buttons
 	.["sound_volume_midi"] = sound_volume_midi
 	.["sound_volume_ambience"] = sound_volume_ambience
 	.["sound_volume_ship_ambience"] = sound_volume_ship_ambience
@@ -97,6 +100,23 @@
 	.["see_chat_non_mob"] = see_chat_non_mob
 	.["see_chat_emotes"] = see_chat_emotes
 	.["runechat_anim"] = runechat_anim
+	.["runechat_speech_fx"] = runechat_speech_fx
+	.["runechat_lifespan_percent"] = runechat_lifespan_percent
+	.["runechat_text_size"] = runechat_text_size
+	.["runechat_font"] = runechat_font
+	.["runechat_backdrop"] = runechat_backdrop
+	.["runechat_outline"] = runechat_outline
+	.["runechat_outline_color"] = runechat_outline_color
+	.["runechat_opacity"] = runechat_opacity
+	.["runechat_color_mode"] = runechat_color_mode
+	.["runechat_width"] = runechat_width
+	.["runechat_exit"] = runechat_exit
+	.["runechat_stack_limit"] = runechat_stack_limit
+	.["runechat_custom_color"] = runechat_custom_color
+	.["runechat_show_whisper"] = runechat_show_whisper
+	.["runechat_show_self"] = runechat_show_self
+	.["runechat_show_icons"] = runechat_show_icons
+	.["runechat_preview_available"] = runechat_preview_available(user)
 	.["hud_button_flashes"] = hud_toggle_flash
 
 	// Chat toggles
@@ -315,7 +335,7 @@
 					toggles ^= SOUND_AMBIENCE
 					if(!(toggles & SOUND_AMBIENCE))
 						SSambience.remove_ambience_client(user.client)
-						user.stop_sound_channel(CHANNEL_AMBIENCE)
+						user.client?.stop_ambience_channels()
 				if("sound_ship_ambience")
 					toggles ^= SOUND_SHIP_AMBIENCE
 					if(!(toggles & SOUND_SHIP_AMBIENCE))
@@ -336,6 +356,9 @@
 					dirty_var = "mentor_toggles"
 				if("sound_fax")
 					toggles ^= SOUND_FAX
+				if("sound_reverb")
+					sound_reverb = !sound_reverb
+					dirty_var = "sound_reverb"
 			save_pref_var(dirty_var)
 			tgui_or_html_refresh(user)
 			return TRUE
@@ -348,6 +371,8 @@
 				vars[flag] = value
 				// Проверка выше гарантирует, что flag - переменная громкости; в savefile тот же ключ.
 				save_pref_var(flag)
+				if(flag in list("sound_volume_master", "sound_volume_ambience", "sound_volume_ship_ambience"))
+					user.client?.refresh_ambience_volume()
 			tgui_or_html_refresh(user)
 			return TRUE
 
@@ -404,6 +429,18 @@
 				if("see_chat_emotes")
 					see_chat_emotes = !see_chat_emotes
 					dirty_var = "see_chat_emotes"
+				if("runechat_speech_fx")
+					runechat_speech_fx = !runechat_speech_fx
+					dirty_var = "runechat_speech_fx"
+				if("runechat_show_whisper")
+					runechat_show_whisper = !runechat_show_whisper
+					dirty_var = "runechat_show_whisper"
+				if("runechat_show_self")
+					runechat_show_self = !runechat_show_self
+					dirty_var = "runechat_show_self"
+				if("runechat_show_icons")
+					runechat_show_icons = !runechat_show_icons
+					dirty_var = "runechat_show_icons"
 				if("hud_button_flashes")
 					hud_toggle_flash = !hud_toggle_flash
 					dirty_var = "hud_toggle_flash"
@@ -426,8 +463,56 @@
 			save_pref_var("clientfps")
 
 		if("set_runechat_anim")
-			runechat_anim = sanitize_integer(text2num(params["value"]), RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_TYPEWRITER, initial(runechat_anim))
+			runechat_anim = sanitize_integer(text2num(params["value"]), RUNECHAT_ANIM_NONE, RUNECHAT_ANIM_LAST, initial(runechat_anim))
 			save_pref_var("runechat_anim")
+
+		if("runechat_preview")
+			show_runechat_preview(user)
+
+		if("set_runechat_val")
+			var/value = text2num(params["value"])
+			var/dirty_var
+			switch(params["flag"])
+				if("runechat_lifespan_percent")
+					runechat_lifespan_percent = value
+					dirty_var = "runechat_lifespan_percent"
+				if("runechat_text_size")
+					runechat_text_size = value
+					dirty_var = "runechat_text_size"
+				if("runechat_font")
+					runechat_font = value
+					dirty_var = "runechat_font"
+				if("runechat_backdrop")
+					runechat_backdrop = value
+					dirty_var = "runechat_backdrop"
+				if("runechat_outline")
+					runechat_outline = value
+					dirty_var = "runechat_outline"
+				if("runechat_outline_color")
+					runechat_outline_color = value
+					dirty_var = "runechat_outline_color"
+				if("runechat_opacity")
+					runechat_opacity = value
+					dirty_var = "runechat_opacity"
+				if("runechat_color_mode")
+					runechat_color_mode = value
+					dirty_var = "runechat_color_mode"
+				if("runechat_width")
+					runechat_width = value
+					dirty_var = "runechat_width"
+				if("runechat_exit")
+					runechat_exit = value
+					dirty_var = "runechat_exit"
+				if("runechat_stack_limit")
+					runechat_stack_limit = value
+					dirty_var = "runechat_stack_limit"
+			if(dirty_var)
+				sanitize_runechat_prefs()
+				save_pref_var(dirty_var)
+
+		if("set_runechat_color")
+			runechat_custom_color = sanitize_hexcolor(params["value"], 6, TRUE, runechat_custom_color)
+			save_pref_var("runechat_custom_color")
 
 		// Chat toggles
 		if("toggle_chat")

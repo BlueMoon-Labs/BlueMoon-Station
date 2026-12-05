@@ -362,7 +362,8 @@
 	maxcharge = 30000
 	custom_materials = list(/datum/material/glass=1000)
 	rating = 100
-	chargerate = 30000
+	chargerate = 10000
+	self_recharge = 1
 
 /obj/item/stock_parts/cell/infinite/use()
 	return TRUE
