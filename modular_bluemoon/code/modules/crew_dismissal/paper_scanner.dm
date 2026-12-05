@@ -44,7 +44,7 @@
 		stored_paper = null
 	if(stored_paper)
 		if(user)
-			to_chat(user, span_warning("Приёмник [src] уже занят документом."))
+			to_chat(user, span_warning("Приёмник [src] уже занят документом. Сначала извлеките его через меню консоли."))
 		return FALSE
 	if(!in_range(src, I))
 		return FALSE

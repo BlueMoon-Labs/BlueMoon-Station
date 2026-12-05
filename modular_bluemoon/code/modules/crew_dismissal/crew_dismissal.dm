@@ -66,6 +66,8 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 	var/state = HR_STATE_PRINTED
 	var/approved = FALSE
 	var/ban_id = 0
+	/// Идёт оформление отстранения: повторная обработка и аннулирование запрещены.
+	var/processing = FALSE
 	var/datum/weakref/printed_paper
 
 /datum/crew_dismissal_record/proc/to_ui()
@@ -306,7 +308,7 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 		var/datum/job/job = SSjob.name_occupations[real_rank]
 		if(!job)
 			continue
-		var/is_command = (job.departments & DEPARTMENT_BITFLAG_COMMAND) || real_rank == "NanoTrasen Representative"
+		var/is_command = (job.departments & DEPARTMENT_BITFLAG_COMMAND) || real_rank == "NanoTrasen Representative" || real_rank == "Internal Affairs Agent"
 		if(!is_command)
 			continue
 		if(real_rank in list("Bridge Officer", "Blueshield"))
@@ -563,6 +565,9 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 	else
 		last_check["errors"] += "Бланк не зарегистрирован в системе отдела кадров."
 		return TRUE
+	if(record.state == HR_STATE_CANCELLED || record.state == HR_STATE_CONSUMED)
+		last_check["errors"] += "Бланк аннулирован или уже обработан."
+		return TRUE
 
 	var/obj/item/paper/registered_paper = record.printed_paper?.resolve()
 	if(registered_paper != document)
@@ -601,21 +606,20 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 		// по имени: один ckey может иметь нескольких персонажей, и кукла без
 		// игрока не должна считаться «самим собой».
 		var/issuer_stamp_ckey
-		var/issuer_stamp_id
 		var/issuer_stamp_character
 		for(var/list/entry as anything in stamp_entries)
 			if(!(entry["id"] in record.issuer_stamp_ids))
 				continue
-			if(entry["ckey"])
-				issuer_stamp_ckey = entry["ckey"]
-				issuer_stamp_id = entry["id"]
-				issuer_stamp_character = entry["character"]
-				break
+			// Печать инициатора ищем по ckey владельца бланка: один и тот же
+			// тип печати может быть у разных сотрудников.
+			if(!entry["ckey"] || (record.issuer_ckey && entry["ckey"] != record.issuer_ckey))
+				continue
+			issuer_stamp_ckey = entry["ckey"]
+			issuer_stamp_character = entry["character"]
+			break
 		if(!issuer_stamp_ckey)
 			last_check["errors"] += "Печать инициатора не найдена или не привязана к сотруднику: [stamp_list_display(record.issuer_stamp_ids)]."
 		else
-			if(record.issuer_ckey && issuer_stamp_ckey != record.issuer_ckey)
-				last_check["errors"] += "Печать инициатора поставлена не владельцем вставленной карты."
 			if((issuer_stamp_character && issuer_stamp_character == record.employee_name) || record.issuer_name == record.employee_name)
 				last_check["errors"] += "Инициатор не может увольнять самого себя (тот же персонаж)."
 			var/list/approver_ckeys = list()
@@ -626,8 +630,6 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 					break
 				if(!(entry["id"] in HR_APPROVER_STAMPS))
 					continue
-				if(entry["id"] == issuer_stamp_id)
-					continue // та же печать не считается второй
 				if(!entry["ckey"] || entry["ckey"] == issuer_stamp_ckey)
 					continue // тот же игрок, что и инициатор
 				if(entry["character"] && entry["character"] == record.employee_name)
@@ -648,6 +650,9 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 		record.state = HR_STATE_APPROVED
 		last_notice = "Документ одобрен. Вставьте ID-карту сотрудника и завершите увольнение."
 	else
+		// Неудачная проверка отменяет прежнее одобрение: иначе устаревший
+		// approved позволил бы оформить увольнение без повторной проверки.
+		record.approved = FALSE
 		last_error = "Документ отклонён: [jointext(last_check["errors"], " ")]"
 	return TRUE
 
@@ -661,25 +666,34 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 	if(!active_record)
 		last_error = "Нет активного бланка."
 		return TRUE
+	if(active_record.processing)
+		last_error = "Увольнение уже оформляется, подождите."
+		return TRUE
+	if(active_record.state == HR_STATE_CANCELLED || active_record.state == HR_STATE_CONSUMED)
+		last_error = "Бланк аннулирован или уже обработан."
+		return TRUE
 	if(!active_record.approved)
 		last_error = "Бланк ещё не одобрен."
 		return TRUE
+	// Дальше работаем с конкретным бланком: active_record может смениться,
+	// пока выполняется запрос к базе данных.
+	var/datum/crew_dismissal_record/record = active_record
 	var/obj/item/computer_hardware/paper_scanner/scanner = get_scanner()
 	var/obj/item/paper/document = scanner?.stored_paper
-	if(!document || document != active_record.printed_paper?.resolve())
+	if(!document || document != record.printed_paper?.resolve())
 		last_error = "Оригинал одобренного бланка должен находиться в сканере."
 		return TRUE
 
-	var/obj/item/card/id/target_card = find_target_card(active_record)
+	var/obj/item/card/id/target_card = find_target_card(record)
 	if(!target_card)
 		last_error = "Вставьте ID-карту увольняемого сотрудника во второй слот."
 		return TRUE
-	if(target_card.registered_name != active_record.employee_name)
+	if(target_card.registered_name != record.employee_name)
 		last_error = "Имя на карте не совпадает с бланком."
 		return TRUE
-	var/expected_job = GetJobName(active_record.employee_job)
+	var/expected_job = GetJobName(record.employee_job)
 	if(expected_job == "Unknown")
-		expected_job = active_record.employee_job
+		expected_job = record.employee_job
 	var/card_job = GetJobName(target_card.assignment)
 	if(card_job == "Unknown")
 		card_job = target_card.assignment
@@ -687,11 +701,11 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 		last_error = "Должность на карте не совпадает с бланком."
 		return TRUE
 
-	var/target_ckey = resolve_ckey(active_record.employee_name)
+	var/target_ckey = resolve_ckey(record.employee_name)
 	if(!target_ckey)
 		last_error = "Не удалось определить ckey сотрудника. Он должен быть в текущем раунде."
 		return TRUE
-	if(active_record.employee_ckey && target_ckey != active_record.employee_ckey)
+	if(record.employee_ckey && target_ckey != record.employee_ckey)
 		last_error = "ckey сотрудника не совпадает с записью бланка."
 		return TRUE
 
@@ -703,56 +717,70 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 	// Антагониста увольняют по той же процедуре, но срок отстранения ему не
 	// назначают: его роль и так завершится вместе с раундом. Берём любой
 	// антаг-датум, включая мягкие роли, - "не важно какой".
-	var/datum/mind/target_mind = get_target_mind(target_ckey, active_record.employee_name)
+	var/datum/mind/target_mind = get_target_mind(target_ckey, record.employee_name)
 	var/is_antagonist = FALSE
 	if(target_mind)
 		is_antagonist = (length(target_mind.antag_datums) || target_mind.special_role) ? TRUE : FALSE
 
-	// Запись бана привязываем к ckey инициатора, а не к тому, кто физически нажал кнопку.
-	var/client/issuer_client = GLOB.directory[active_record.issuer_ckey]
+	// Запись бана привязываем к ckey инициатора, а не к тому, кто физически нажал
+	// кнопку. Если инициатор отключился, берём сохранённый в бланке ckey.
+	var/client/issuer_client = GLOB.directory[record.issuer_ckey]
 	var/client/actor_client = user?.client
-	var/issuer_key = issuer_client?.key || user?.key
+	var/issuer_key = issuer_client?.key || record.issuer_ckey
 	var/issuer_cid = issuer_client?.computer_id || actor_client?.computer_id
 	var/issuer_ip = issuer_client?.address || actor_client?.address
 
-	var/audit_reason = "Увольнение экипажа ([active_record.issuer_title]): [active_record.reason]"
-	if(active_record.articles)
-		audit_reason += " | Статьи КЗ: [active_record.articles]"
-	if(active_record.nrp_points)
-		audit_reason += " | НРП: [active_record.nrp_points]"
-	if(active_record.approver_name)
-		audit_reason += " | Подтвердил: [active_record.approver_name]"
-	audit_reason += " | Бланк [active_record.serial]."
+	var/audit_reason = "Увольнение экипажа ([record.issuer_title]): [record.reason]"
+	if(record.articles)
+		audit_reason += " | Статьи КЗ: [record.articles]"
+	if(record.nrp_points)
+		audit_reason += " | НРП: [record.nrp_points]"
+	if(record.approver_name)
+		audit_reason += " | Подтвердил: [record.approver_name]"
+	audit_reason += " | Бланк [record.serial]."
 
+	// Замок держится до конца оформления: повторный process не должен успеть
+	// пройти has_active_suspension и создать второй бан через issue().
+	record.processing = TRUE
 	var/datum/dismissal_term/term_record
 	if(is_antagonist)
-		active_record.ban_id = 0
+		record.ban_id = 0
 		audit_reason += " | Отстранение не назначено: антагонист."
 	else
 		if(has_active_suspension(target_ckey, expected_job))
+			record.processing = FALSE
 			last_error = "У сотрудника уже есть активное отстранение от должности."
 			return TRUE
 		audit_reason += " | Отстранение от должности: [HR_TERM_HOURS] часов игры, снимается после отработки или администрацией."
 		audit_reason = copytext_char(audit_reason, 1, 2048)
 		term_record = SSdismissal_terms.issue(
 			target_ckey,
-			active_record.employee_name,
+			record.employee_name,
 			expected_job,
 			audit_reason,
-			active_record.issuer_ckey,
+			record.issuer_ckey,
 			issuer_key,
 			issuer_cid,
 			issuer_ip,
 			HR_TERM_MINUTES,
 		)
 		if(!term_record)
+			record.processing = FALSE
 			last_error = "Не удалось оформить отстранение. Проверьте соединение с базой данных."
 			return TRUE
-		active_record.ban_id = term_record.ban_id
+		if(record.state == HR_STATE_CANCELLED)
+			// Бланк аннулировали, пока шёл запрос: снимаем только что выданное
+			// отстранение, чтобы оно не осталось сиротой.
+			record.processing = FALSE
+			SSdismissal_terms.lift_ban(term_record)
+			last_error = "Бланк был аннулирован во время оформления - отстранение отменено."
+			return TRUE
+		record.ban_id = term_record.ban_id
 
 	demote_card(target_card, assistant)
-	notify_dismissal(active_record, target_ckey, term_record, is_antagonist, issuer_key, audit_reason)
-	active_record.state = HR_STATE_CONSUMED
+	notify_dismissal(record, target_ckey, term_record, is_antagonist, issuer_key, audit_reason)
+	record.state = HR_STATE_CONSUMED
+	record.processing = FALSE
 
 	// Понижённую карту возвращаем в мир, чтобы она не осталась забытой в слоте.
 	for(var/slot_number in list(1, 2))
@@ -766,7 +794,8 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 		document.add_stamp(paper_sheet.icon_class_name("stamp-machine"), rand(0, 400), rand(0, 500), rand(0, 360), "stamp-machine", "[/obj/item/stamp/machine]")
 		document.update_appearance()
 	scanner.try_eject()
-	active_record = null
+	if(active_record == record)
+		active_record = null
 	last_check = null
 	last_notice = "Увольнение оформлено: ID-карта понижена до ассистентской. Кадровая мера зафиксирована в центральной системе."
 	return TRUE
@@ -902,7 +931,11 @@ GLOBAL_VAR_INIT(crew_dismissal_serial, 0)
 	if(!active_record)
 		last_notice = "Активного бланка нет."
 		return TRUE
+	if(active_record.processing)
+		last_error = "Нельзя аннулировать бланк, пока оформляется отстранение."
+		return TRUE
 	active_record.state = HR_STATE_CANCELLED
+	active_record.approved = FALSE
 	active_record = null
 	last_check = null
 	last_notice = "Бланк аннулирован. Можно оформить новый."
