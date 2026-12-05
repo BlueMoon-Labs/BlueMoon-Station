@@ -149,7 +149,7 @@
 /datum/design/module/New()
 	. = ..()
 	var/obj/item/mod/module/module = build_path
-	desc = "[initial(module.desc)] It uses [initial(module.complexity)] complexity."
+	desc = "[initial(module.desc)] Сложность модуля: [initial(module.complexity)]."
 
 /datum/design/module/mod_longfall
 	name = "Longfall Module"
