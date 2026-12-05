@@ -7,6 +7,7 @@
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 20
 	active_power_usage = 500
+	init_process = FALSE
 	interaction_flags_machine = INTERACT_MACHINE_OPEN
 
 	var/list/stored_stacks = list()

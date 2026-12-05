@@ -13,6 +13,7 @@
 	var/wash_target_min = 46
 	var/wash_target_max = 64
 	var/wash_progress = 0
+	var/wash_cleaner_active = FALSE
 	var/last_pump_at = 0
 	var/last_message = "Ванна пуста. Загрузите слитки и залейте воду."
 
@@ -33,6 +34,7 @@
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		ingot.forceMove(get_turf(src) || src)
 	loaded_ingots.Cut()
+	wash_cleaner_active = FALSE
 	operator = null
 	return ..()
 
@@ -56,7 +58,7 @@
 
 /obj/machinery/forge_machine/wash_vat/proc/get_wash_stats(mob/user)
 	var/skill = get_forge_user_skill(user || operator)
-	var/use_cleaner = reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
+	var/use_cleaner = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
 	var/half_width = clamp(9 + (skill * 0.65) + (part_precision * 2), 9, 24)
 	var/leak = clamp(7.5 - (skill * 0.12) - (part_precision * 0.4), 3.5, 7.5)
 	var/gain = clamp(4.5 + (skill * 0.16), 4.5, 7.5)
@@ -91,6 +93,9 @@
 
 /obj/machinery/forge_machine/wash_vat/proc/can_start_wash(mob/user)
 	if(wash_active)
+		return FALSE
+	if(!is_operational())
+		last_message = "Ванна обесточена: промывка недоступна."
 		return FALSE
 	if(!loaded_ingots.len)
 		last_message = "Сначала загрузите слитки в ванну."
@@ -168,6 +173,7 @@
 		reagents.remove_reagent(/datum/reagent/space_cleaner, 5)
 	operator = user
 	wash_active = TRUE
+	wash_cleaner_active = used_cleaner
 	wash_pressure = 55
 	wash_progress = 0
 	last_pump_at = 0
@@ -219,6 +225,7 @@
 		playsound(src, 'sound/machines/chime.ogg', 32, TRUE)
 	else
 		last_message = "Промывка завершена, но слитки уже были чистыми."
+	wash_cleaner_active = FALSE
 	operator = null
 	use_power = IDLE_POWER_USE
 	STOP_PROCESSING(SSfastprocess, src)
@@ -265,7 +272,7 @@
 	.["water"] = reagents ? round(reagents.total_volume) : 0
 	.["water_max"] = reagents ? reagents.maximum_volume : 0
 	.["water_cost"] = get_water_cost()
-	.["cleaner"] = reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
+	.["cleaner"] = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
 	.["purity"] = get_loaded_purity()
 	.["max_purity"] = FORGE_PURITY_MAX
 	.["can_start"] = can_start_wash(user)

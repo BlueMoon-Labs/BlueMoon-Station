@@ -103,6 +103,73 @@
 			return null
 	return first.forge_material
 
+/obj/machinery/forge_machine/universal_forge/proc/get_ingot_score(obj/item/ingot/forged/ingot)
+	return ingot.purity * 100 + ingot.quality
+
+/obj/machinery/forge_machine/universal_forge/proc/sort_ingots_by_score(list/ingots)
+	var/list/result = ingots.Copy()
+	for(var/i in 2 to result.len)
+		var/obj/item/ingot/forged/current = result[i]
+		var/j = i - 1
+		while(j >= 1)
+			var/obj/item/ingot/forged/other = result[j]
+			if(get_ingot_score(other) >= get_ingot_score(current))
+				break
+			result[j + 1] = other
+			j--
+		result[j + 1] = current
+	return result
+
+/obj/machinery/forge_machine/universal_forge/proc/get_ingot_list_quality(list/ingots)
+	if(!ingots?.len)
+		return 0
+	var/total_quality = 0
+	for(var/obj/item/ingot/forged/ingot in ingots)
+		total_quality += ingot.quality
+	return round(total_quality / ingots.len)
+
+/obj/machinery/forge_machine/universal_forge/proc/get_ingot_list_purity(list/ingots)
+	if(!ingots?.len)
+		return 0
+	var/total_purity = 0
+	for(var/obj/item/ingot/forged/ingot in ingots)
+		total_purity += ingot.purity
+	return round(total_purity / ingots.len, 0.1)
+
+/obj/machinery/forge_machine/universal_forge/proc/get_recipe_ingots(datum/forge_recipe/recipe) as /list
+	if(!recipe)
+		return list()
+	var/required_form = recipe.get_required_form()
+	var/purity_needed = recipe.get_purity_required()
+	var/list/candidates = list()
+	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
+		if(required_form && ingot.blank_form != required_form)
+			continue
+		if(purity_needed > 0 && ingot.purity < purity_needed)
+			continue
+		if(recipe.required_material_id)
+			if(!ingot.forge_material || ingot.forge_material.id != recipe.required_material_id)
+				continue
+		candidates += ingot
+	if(recipe.required_material_id)
+		return sort_ingots_by_score(candidates)
+	var/list/groups = list()
+	for(var/obj/item/ingot/forged/ingot in candidates)
+		var/material_id = ingot.forge_material?.id
+		if(!material_id)
+			continue
+		if(!groups[material_id])
+			groups[material_id] = list()
+		groups[material_id] += ingot
+	var/list/best_group = list()
+	for(var/material_id in groups)
+		var/list/group = groups[material_id]
+		if(group.len < recipe.ingot_cost)
+			continue
+		if(!best_group.len || get_ingot_list_quality(group) > get_ingot_list_quality(best_group))
+			best_group = group
+	return sort_ingots_by_score(best_group)
+
 /obj/machinery/forge_machine/universal_forge/proc/get_best_ingots(amount, by_purity = FALSE)
 	var/list/candidates = loaded_ingots.Copy()
 	var/list/result = list()
@@ -124,22 +191,14 @@
 		return 0
 	if(!amount)
 		amount = loaded_ingots.len
-	var/list/best = get_best_ingots(min(amount, loaded_ingots.len))
-	var/total_quality = 0
-	for(var/obj/item/ingot/forged/ingot in best)
-		total_quality += ingot.quality
-	return best.len ? round(total_quality / best.len) : 0
+	return get_ingot_list_quality(get_best_ingots(min(amount, loaded_ingots.len)))
 
 /obj/machinery/forge_machine/universal_forge/proc/get_loaded_purity(amount = 0)
 	if(!loaded_ingots.len)
 		return 0
 	if(!amount)
 		amount = loaded_ingots.len
-	var/list/best = get_best_ingots(min(amount, loaded_ingots.len), TRUE)
-	var/total_purity = 0
-	for(var/obj/item/ingot/forged/ingot in best)
-		total_purity += ingot.purity
-	return best.len ? round(total_purity / best.len, 0.1) : 0
+	return get_ingot_list_purity(get_best_ingots(min(amount, loaded_ingots.len), TRUE))
 
 /obj/machinery/forge_machine/universal_forge/proc/get_selected_recipe()
 	if(!selected_recipe_id)
@@ -289,32 +348,10 @@
 			if(announce)
 				to_chat(user, span_warning("Нужен чертёж мастера: [recipe.name]."))
 			return FALSE
-	if(loaded_ingots.len < recipe.ingot_cost)
+	if(get_recipe_ingots(recipe).len < recipe.ingot_cost)
+		if(announce)
+			to_chat(user, span_warning("Нужны подходящие слитки: проверьте форму, материал и чистоту."))
 		return FALSE
-
-	var/datum/forge_material/material = get_loaded_material()
-	if(!material)
-		return FALSE
-	if(recipe.required_material_id && material.id != recipe.required_material_id)
-		return FALSE
-	var/required_form = recipe.get_required_form()
-	if(required_form)
-		var/form_count = 0
-		for(var/obj/item/ingot/forged/blank in loaded_ingots)
-			if(blank.blank_form == required_form)
-				form_count++
-		if(form_count < recipe.ingot_cost)
-			return FALSE
-	var/purity_needed = recipe.get_purity_required()
-	if(purity_needed > 0)
-		var/pure_count = 0
-		for(var/obj/item/ingot/forged/blank in loaded_ingots)
-			if(blank.purity >= purity_needed)
-				pure_count++
-		if(pure_count < recipe.ingot_cost)
-			if(announce)
-				to_chat(user, span_warning("Нужны слитки с чистотой [purity_needed]/[FORGE_PURITY_MAX]. Промойте их в ванне."))
-			return FALSE
 
 	for(var/stack_path in recipe.stacks)
 		if(get_stack_amount(stack_path) < recipe.stacks[stack_path])
@@ -346,27 +383,8 @@
 			return "Нужен чертёж мастера."
 	if(loaded_ingots.len < recipe.ingot_cost)
 		return "Нужно слитков: [recipe.ingot_cost]."
-	var/datum/forge_material/material = get_loaded_material()
-	if(!material)
-		return "Слитки должны быть одного материала."
-	if(recipe.required_material_id && material.id != recipe.required_material_id)
-		return "Нужен материал: [recipe.required_material_id]."
-	var/required_form = recipe.get_required_form()
-	if(required_form)
-		var/form_count = 0
-		for(var/obj/item/ingot/forged/blank in loaded_ingots)
-			if(blank.blank_form == required_form)
-				form_count++
-		if(form_count < recipe.ingot_cost)
-			return "Нужна форма: [forge_form_title(required_form)]."
-	var/purity_needed = recipe.get_purity_required()
-	if(purity_needed > 0)
-		var/pure_count = 0
-		for(var/obj/item/ingot/forged/blank in loaded_ingots)
-			if(blank.purity >= purity_needed)
-				pure_count++
-		if(pure_count < recipe.ingot_cost)
-			return "Нужна очистка слитков: [purity_needed]/[FORGE_PURITY_MAX]. Промойте в ванне."
+	if(get_recipe_ingots(recipe).len < recipe.ingot_cost)
+		return "Нет подходящих слитков: проверьте форму, материал и чистоту."
 	for(var/stack_path in recipe.stacks)
 		if(get_stack_amount(stack_path) < recipe.stacks[stack_path])
 			return "Не хватает: [forge_stack_name(stack_path)]."
@@ -406,29 +424,16 @@
 		if(recipe.required_material_id)
 			var/datum/forge_material/required_material = get_forge_material(recipe.required_material_id)
 			material_name = required_material ? " ([required_material.name])" : ""
-		var/ingot_missing = loaded_ingots.len < recipe.ingot_cost
-		var/material_missing = FALSE
-		var/datum/forge_material/loaded_material = get_loaded_material()
-		if(recipe.required_material_id)
-			material_missing = !loaded_material || loaded_material.id != recipe.required_material_id
+		var/ingot_missing = get_recipe_ingots(recipe).len < recipe.ingot_cost
 		var/purity_needed = recipe.get_purity_required()
-		var/form_count = 0
-		var/pure_count = 0
-		for(var/obj/item/ingot/forged/blank in loaded_ingots)
-			if(!required_form || blank.blank_form == required_form)
-				form_count++
-			if(purity_needed <= 0 || blank.purity >= purity_needed)
-				pure_count++
-		var/form_missing = required_form && form_count < recipe.ingot_cost
-		var/purity_missing = purity_needed > 0 && pure_count < recipe.ingot_cost
 		. += list(list(
 			"text" = "x[recipe.ingot_cost] [form_name][material_name]",
-			"missing" = ingot_missing || form_missing || material_missing,
+			"missing" = ingot_missing,
 		))
 		if(purity_needed > 0)
 			. += list(list(
 				"text" = "Очистка: [purity_needed]/[FORGE_PURITY_MAX]",
-				"missing" = purity_missing,
+				"missing" = ingot_missing,
 			))
 	for(var/stack_path in recipe.stacks)
 		. += list(list(
@@ -467,9 +472,8 @@
 				loaded_shoes_type = component.type
 		consume_component(component_path, recipe.components[component_path])
 
-/obj/machinery/forge_machine/universal_forge/proc/consume_ingots(amount)
-	var/list/consumed = get_best_ingots(min(amount, loaded_ingots.len), TRUE)
-	for(var/obj/item/ingot/forged/ingot in consumed)
+/obj/machinery/forge_machine/universal_forge/proc/consume_ingots(list/ingots)
+	for(var/obj/item/ingot/forged/ingot in ingots)
 		loaded_ingots -= ingot
 		qdel(ingot)
 
@@ -478,13 +482,17 @@
 	if(!can_run_recipe(recipe, user, TRUE))
 		return FALSE
 
-	current_material = get_loaded_material()
-	current_quality = get_loaded_quality(recipe.ingot_cost)
-	current_purity = get_loaded_purity(recipe.ingot_cost)
+	var/list/recipe_ingots = get_recipe_ingots(recipe)
+	var/list/obj/item/ingot/forged/used_ingots = list()
+	for(var/i in 1 to recipe.ingot_cost)
+		used_ingots += recipe_ingots[i]
+	current_material = used_ingots[1]?.forge_material
+	current_quality = get_ingot_list_quality(used_ingots)
+	current_purity = get_ingot_list_purity(used_ingots)
 	loaded_gloves_type = null
 	loaded_shoes_type = null
 	consume_recipe_inputs(recipe)
-	consume_ingots(recipe.ingot_cost)
+	consume_ingots(used_ingots)
 
 	active = TRUE
 	progress = 0
@@ -936,7 +944,10 @@
 	for(var/obj/item/component in stored_components)
 		component.forceMove(get_turf(src))
 	stored_components.Cut()
-	to_chat(user, span_notice("Вы выгружаете компоненты из [src]."))
+	for(var/obj/item/stack/stack in stored_stacks)
+		stack.forceMove(get_turf(src))
+	stored_stacks.Cut()
+	to_chat(user, span_notice("Вы выгружаете компоненты и материалы из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -1037,8 +1048,13 @@
 	var/projected_purity = current_purity
 	var/datum/forge_recipe/projected_recipe = get_selected_recipe()
 	if(!is_forge_busy() && projected_recipe)
-		projected_blank = get_loaded_quality(projected_recipe.ingot_cost)
-		projected_purity = get_loaded_purity(projected_recipe.ingot_cost)
+		var/list/projected_ingots = get_recipe_ingots(projected_recipe)
+		if(projected_ingots.len >= projected_recipe.ingot_cost)
+			var/list/projected_used = list()
+			for(var/i in 1 to projected_recipe.ingot_cost)
+				projected_used += projected_ingots[i]
+			projected_blank = get_ingot_list_quality(projected_used)
+			projected_purity = get_ingot_list_purity(projected_used)
 	var/projected_quality = forge_product_quality(get_forge_user_skill(user), projected_blank + projected_purity, stage_score, assembly_score, projected_combo_bonus, quench_bonus)
 	.["projected_quality"] = forge_quality_name(projected_quality)
 	.["projected_quality_color"] = forge_quality_color(projected_quality)

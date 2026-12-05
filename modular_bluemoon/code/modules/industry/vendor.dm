@@ -55,7 +55,7 @@
 
 /obj/machinery/forge_vendor/proc/spawn_product(list/product, mob/user)
 	var/product_path = product["path"]
-	var/amount = product["amount"] || 1
+	var/amount = isnull(product["amount"]) ? 1 : product["amount"]
 	var/obj/item/spawned
 	if(ispath(product_path, /obj/item/stack))
 		spawned = new product_path(get_turf(src), amount)
@@ -66,7 +66,10 @@
 	if(user && user.put_in_hands(spawned))
 		to_chat(user, span_notice("Вы получаете [spawned] из [src]."))
 	else
-		spawned.forceMove(get_turf(user) || get_turf(src))
+		var/turf/drop_turf = get_turf(user)
+		if(!drop_turf)
+			drop_turf = get_turf(src)
+		spawned.forceMove(drop_turf)
 		visible_message(span_notice("[src] выдаёт [spawned]."))
 	return spawned
 
@@ -90,7 +93,7 @@
 	.["message"] = last_message
 	.["products"] = list()
 	for(var/list/product in product_records)
-		var/product_stock = stock[product["id"]] || 0
+		var/product_stock = isnull(stock[product["id"]]) ? 0 : stock[product["id"]]
 		.["products"] += list(list(
 			"id" = product["id"],
 			"name" = product["name"],
@@ -98,7 +101,7 @@
 			"price" = product["price"],
 			"stock" = product_stock,
 			"category" = product["category"],
-			"amount" = product["amount"] || 1,
+			"amount" = isnull(product["amount"]) ? 1 : product["amount"],
 			"icon" = product_icons[product["id"]],
 			"available" = product_stock > 0 && points >= product["price"],
 		))
@@ -116,7 +119,7 @@
 			var/list/product = find_product(params["id"])
 			if(!product)
 				return TRUE
-			var/product_stock = stock[product["id"]] || 0
+			var/product_stock = isnull(stock[product["id"]]) ? 0 : stock[product["id"]]
 			if(product_stock <= 0)
 				last_message = "Этого товара больше нет на складе."
 				SStgui.update_uis(src)

@@ -147,7 +147,13 @@
 		operator = user
 		reset_grind()
 		last_message = "Клинок закреплён. Двигайте мышью угол и удерживайте ЛКМ на камне."
-		ui_interact(user)
+		if(!ui_interact(user))
+			stored_weapon = null
+			operator = null
+			reset_grind()
+			if(!user.put_in_hands(weapon))
+				weapon.forceMove(get_turf(src) || src)
+			to_chat(user, span_warning("Не удалось открыть окно станка. Клинок возвращён."))
 		return TRUE
 	return ..()
 
@@ -295,7 +301,9 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "ForgeGrindstone", "Точильный станок")
-		ui.open()
+		if(!ui.open())
+			return FALSE
+	return TRUE
 
 /obj/structure/forge_grindstone/ui_close(mob/user, datum/tgui/ui)
 	if(operator && operator != user)

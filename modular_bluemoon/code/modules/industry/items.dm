@@ -58,11 +58,11 @@
 		for(var/armor_key in new_armor)
 			new_armor[armor_key] = round(new_armor[armor_key] * armor_mult + (quality * 3))
 		if(magic_armor)
-			new_armor[MAGIC] = (new_armor[MAGIC] || 0) + magic_armor
+			new_armor[MAGIC] = (isnull(new_armor[MAGIC]) ? 0 : new_armor[MAGIC]) + magic_armor
 		if(laser_armor)
-			new_armor[LASER] = (new_armor[LASER] || 0) + laser_armor
+			new_armor[LASER] = (isnull(new_armor[LASER]) ? 0 : new_armor[LASER]) + laser_armor
 		if(electric_weakness)
-			new_armor[ENERGY] = (new_armor[ENERGY] || 0) - electric_weakness
+			new_armor[ENERGY] = (isnull(new_armor[ENERGY]) ? 0 : new_armor[ENERGY]) - electric_weakness
 		armor.normal_set_armor(current_armor.generate_new_with_specific(new_armor))
 
 	if(radiation)
@@ -119,11 +119,15 @@
 	if(professional)
 		. += span_notice("Проф. оценка: сила <b>[force]</b>, бросок <b>[throwforce]</b>, пробитие <b>[armour_penetration]</b>, бонус к травмам <b>+[wound_bonus]</b>.")
 
-/obj/item/melee/forge/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+/obj/item/melee/forge/Initialize(mapload)
 	. = ..()
-	if(!proximity_flag || !isliving(target))
-		return
-	var/mob/living/victim = target
+	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
+
+/obj/item/melee/forge/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
+	if(isliving(target))
+		apply_hit_effects(target, user)
+
+/obj/item/melee/forge/proc/apply_hit_effects(mob/living/victim, mob/living/user)
 	if(forge_affix)
 		forge_affix.on_hit(src, victim, user)
 	if(!forge_material || unique_item)
@@ -368,11 +372,8 @@
 	. = ..()
 	set_light(2, 1, LIGHT_COLOR_BLUE)
 
-/obj/item/melee/forge/star_breaker/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+/obj/item/melee/forge/star_breaker/apply_hit_effects(mob/living/victim, mob/living/user)
 	. = ..()
-	if(!proximity_flag || !isliving(target))
-		return
-	var/mob/living/victim = target
 	if(prob(20))
 		do_teleport(victim, get_turf(victim), 4, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
 		victim.adjustOrganLoss(ORGAN_SLOT_BRAIN, 10)
@@ -415,9 +416,9 @@
 	armour_penetration = 12
 	unique_item = TRUE
 
-/obj/item/melee/forge/living_sword/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+/obj/item/melee/forge/living_sword/apply_hit_effects(mob/living/victim, mob/living/user)
 	. = ..()
-	if(proximity_flag && istype(user, /mob/living/carbon) && istype(target, /mob/living) && prob(10))
+	if(istype(user, /mob/living/carbon) && prob(10))
 		var/mob/living/carbon/wielder = user
 		wielder.adjustBruteLoss(-2)
 		wielder.adjustFireLoss(-2)
@@ -444,11 +445,10 @@
 	armour_penetration = 20
 	unique_item = TRUE
 
-/obj/item/melee/forge/phase_blade/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+/obj/item/melee/forge/phase_blade/apply_hit_effects(mob/living/victim, mob/living/user)
 	. = ..()
-	if(!proximity_flag || !isliving(target) || !prob(12))
+	if(!prob(12))
 		return
-	var/mob/living/victim = target
 	var/list/valid_turfs = list()
 	for(var/turf/open/target_turf in range(3, get_turf(victim)))
 		if(target_turf == get_turf(victim) || target_turf.density || isspaceturf(target_turf))

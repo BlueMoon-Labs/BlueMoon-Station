@@ -53,7 +53,7 @@
 	if(isnull(best_quality) || quality > best_quality)
 		best_quality = quality
 	if(affix)
-		affixes_seen[affix.id] = (affixes_seen[affix.id] || 0) + 1
+		affixes_seen[affix.id] = (isnull(affixes_seen[affix.id]) ? 0 : affixes_seen[affix.id]) + 1
 	blueprints[recipe.id] = TRUE
 	last_points_earned = max(1, round(recipe.xp / 200) + max(0, quality))
 	forge_points += last_points_earned

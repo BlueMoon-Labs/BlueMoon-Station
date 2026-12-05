@@ -30,7 +30,12 @@
 /obj/item/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/forge_module))
 		var/obj/item/forge_module/module = I
-		return module.try_apply(src, user)
+		if(module.try_apply(src, user))
+			return TRUE
+		if(..())
+			return TRUE
+		to_chat(user, span_warning("[module] не подходит к [src]."))
+		return TRUE
 	return ..()
 
 /obj/item/forge_module
@@ -53,8 +58,7 @@
 	if(!istype(target))
 		return FALSE
 	if(!target.tool_behaviour || !target.toolspeed)
-		to_chat(user, span_warning("[target] не является инструментом."))
-		return TRUE
+		return FALSE
 	if(target.forge_tool_upgrade)
 		to_chat(user, span_warning("На [target] уже установлен модуль ускорения."))
 		return TRUE
@@ -84,8 +88,7 @@
 
 /obj/item/forge_module/battery/try_apply(obj/item/target, mob/user)
 	if(!istype(target, /obj/item/gun/energy))
-		to_chat(user, span_warning("[target] не является энергетическим оружием."))
-		return TRUE
+		return FALSE
 	var/obj/item/gun/energy/gun = target
 	if(!gun.cell)
 		to_chat(user, span_warning("В [gun] нет ячейки питания."))

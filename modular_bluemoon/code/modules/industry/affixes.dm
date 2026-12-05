@@ -144,7 +144,7 @@ GLOBAL_LIST_INIT(forge_affixes, init_forge_affixes())
 		return
 	var/list/new_armor = current.getList()
 	for(var/armor_key in list(MELEE, BULLET, LASER, ENERGY))
-		new_armor[armor_key] = (new_armor[armor_key] || 0) + 8
+		new_armor[armor_key] = (isnull(new_armor[armor_key]) ? 0 : new_armor[armor_key]) + 8
 	armor.normal_set_armor(current.generate_new_with_specific(new_armor))
 
 /datum/forge_affix/lightweight

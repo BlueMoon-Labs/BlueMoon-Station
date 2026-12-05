@@ -48,7 +48,7 @@
 	. = ..()
 	. += span_notice("Топливо: <b>[fuel_units]/[max_fuel_units]</b>.")
 	. += span_notice("Внутренняя ёмкость: [stored_stacks.len] стек(ов), [stored_components.len] компонент(ов).")
-	. += span_notice("Реагенты: [reagents?.total_volume || 0]/[reagents?.maximum_volume || 0].")
+	. += span_notice("Реагенты: [reagents ? reagents.total_volume : 0]/[reagents ? reagents.maximum_volume : 0].")
 	var/gas_moles = gas_contents ? gas_contents.total_moles() : 0
 	. += span_notice("Газ: [round(gas_moles, 0.1)] моль.")
 	. += span_notice("Кузнечное дело: [get_forge_user_skill(user)].")
@@ -104,6 +104,9 @@
 	maptext = null
 
 /obj/machinery/forge_machine/forge_furnace/proc/stoke_furnace(mob/user)
+	if(!is_operational())
+		to_chat(user, span_warning("Печь обесточена: горн не работает."))
+		return FALSE
 	if(world.time < next_stoke)
 		return FALSE
 	next_stoke = world.time + 1.2 SECONDS
@@ -321,6 +324,9 @@
 /obj/machinery/forge_machine/forge_furnace/proc/begin_pour()
 	if(pour_state != FORGE_POUR_READY)
 		return
+	if(!is_operational())
+		last_message = "Печь обесточена: заслонка заблокирована."
+		return
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!recipe)
 		pour_state = FORGE_POUR_IDLE
@@ -371,6 +377,10 @@
 
 /obj/machinery/forge_machine/forge_furnace/proc/finish_pour(mob/user, timed_out = FALSE)
 	if(pour_state != FORGE_POUR_ACTIVE)
+		return
+	if(!is_operational())
+		if(user)
+			to_chat(user, span_warning("Печь обесточена: разлив заблокирован."))
 		return
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!recipe)

@@ -12,13 +12,31 @@ const WasherArt = ({
   active,
   pressure,
   progress,
+  targetMin,
+  targetMax,
 }: {
   active: boolean;
   pressure: number;
   progress: number;
+  targetMin: number;
+  targetMax: number;
 }) => {
-  const needleAngle = -120 + (Math.max(0, Math.min(100, pressure)) / 100) * 240;
-  const waterLevel = 42 + (Math.max(0, Math.min(100, progress)) / 100) * 18;
+  const clampPct = (value: number) => Math.max(0, Math.min(100, value));
+  const needleAngle = -120 + (clampPct(pressure) / 100) * 240;
+  const waterLevel = 42 + (clampPct(progress) / 100) * 18;
+  const targetStartAngle = -120 + (clampPct(targetMin) / 100) * 240;
+  const targetEndAngle = -120 + (clampPct(targetMax) / 100) * 240;
+  const polar = (angle: number) => {
+    const radians = (angle * Math.PI) / 180;
+    return {
+      x: 526 + 42 * Math.sin(radians),
+      y: 260 - 42 * Math.cos(radians),
+    };
+  };
+  const targetStart = polar(targetStartAngle);
+  const targetEnd = polar(targetEndAngle);
+  const targetLargeArc = targetEndAngle - targetStartAngle > 180 ? 1 : 0;
+  const targetPath = `M ${targetStart.x} ${targetStart.y} A 42 42 0 ${targetLargeArc} 1 ${targetEnd.x} ${targetEnd.y}`;
   return (
     <svg
       className={`ForgeWasher__art ${active ? 'is-active' : ''}`}
@@ -113,6 +131,14 @@ const WasherArt = ({
       <g className="ForgeWasher__gauge">
         <circle cx="526" cy="260" r="48" fill="#132020" stroke="url(#fwBrass)" strokeWidth="7" />
         <circle cx="526" cy="260" r="34" fill="none" stroke="#51706c" strokeWidth="3" strokeDasharray="3 6" />
+        <path
+          className="ForgeWasher__gaugeTarget"
+          d={targetPath}
+          fill="none"
+          stroke="#7ad7a0"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
         <g transform={`rotate(${needleAngle} 526 260)`}>
           <path d="M526 260 526 224" stroke="#ffd98b" strokeWidth="5" strokeLinecap="round" />
         </g>
@@ -143,6 +169,8 @@ export const ForgeWasher = () => {
   const {
     active = false,
     pressure = 50,
+    target_min = 46,
+    target_max = 64,
     progress = 0,
     skill = 0,
     points = 0,
@@ -227,7 +255,13 @@ export const ForgeWasher = () => {
 
           <main className="ForgeWasher__layout">
             <section className="ForgeWasher__stage">
-              <WasherArt active={active} pressure={pressure} progress={progress} />
+              <WasherArt
+                active={active}
+                pressure={pressure}
+                progress={progress}
+                targetMin={target_min}
+                targetMax={target_max}
+              />
 
               <div className="ForgeWasher__progress">
                 <span>ОЧИСТКА</span>
