@@ -352,7 +352,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/lapkee_bel
 /obj/item/storage/box/donator/bm/personal_ward/PopulateContents()
 	var/static/items_inside = list(
 		/obj/item/modkit/cz_75,
-		/obj/item/modkit/cz_75_auto,
 		/obj/item/modkit/warder_9r,
 		/obj/item/modkit/b56_at,
 		/obj/item/clothing/accessory/trauma_team_patch,

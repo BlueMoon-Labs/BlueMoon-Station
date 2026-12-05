@@ -1397,15 +1397,14 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/ballistic/automatic/pistol/g22
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/cz_75
-	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
+	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcergold, /obj/item/gun/ballistic/automatic/pistol/enforcerred)
 
-/obj/item/modkit/cz_75_auto
-	name = "CZ-75 Auto kit"
-	desc = "A modkit for making an Blueshield Mk. 58 Enforcer into a CZ-75 Auto pistol."
-	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
-	icon_state = "kitsuitcase"
-	product = /obj/item/gun/ballistic/automatic/pistol/enforcerred/cz_75_auto
-	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcerred)
+/obj/item/modkit/cz_75/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	if(istype(target, /obj/item/gun/ballistic/automatic/pistol/enforcerred))
+		product = /obj/item/gun/ballistic/automatic/pistol/enforcerred/cz_75_auto
+	else
+		product = /obj/item/gun/ballistic/automatic/pistol/enforcer/cz_75
+	return ..()
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/cz_75
 	CZ75_COMMON
