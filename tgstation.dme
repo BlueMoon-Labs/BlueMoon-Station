@@ -5608,6 +5608,7 @@
 #include "modular_bluemoon\code\modules\hydroponics\grown\cocaleaf.dm"
 #include "modular_bluemoon\code\modules\hydroponics\grown\herbs.dm"
 #include "modular_bluemoon\code\modules\hydroponics\grown\podrakovinik.dm"
+#include "modular_bluemoon\code\modules\industry\_industry.dm"
 #include "modular_bluemoon\code\modules\integrated_electronics\integral_gravity_sensor.dm"
 #include "modular_bluemoon\code\modules\integrated_electronics\integral_integrity_analyzer.dm"
 #include "modular_bluemoon\code\modules\integrated_electronics\integral_ion_thruster.dm"

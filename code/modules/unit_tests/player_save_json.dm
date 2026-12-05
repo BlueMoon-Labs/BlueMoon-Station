@@ -224,6 +224,12 @@
 	TEST_ASSERT(!storage.commit(source), "повреждённый JSON перезаписан настройками по умолчанию")
 	TEST_ASSERT_EQUAL(file2text(storage.json_path), "{\n", "повреждённый файл изменён")
 
+/datum/unit_test/player_save_json/compat_version_status/Run()
+	TEST_ASSERT_EQUAL(89, player_save_version_status(89), "Сейв версии 89 должен требовать обновления.")
+	TEST_ASSERT_EQUAL(92, player_save_version_status(92), "Сейв версии 92 должен требовать обновления.")
+	TEST_ASSERT_EQUAL(-1, player_save_version_status(93), "Сейв текущей версии должен читаться без миграций.")
+	TEST_ASSERT_EQUAL(-2, player_save_version_status(94), "Сейв новее известного диапазона должен блокироваться.")
+
 /datum/unit_test/player_save_json/future_version_blocks/Run()
 	var/savefile/source = prepare()
 	source["version"] << 80
