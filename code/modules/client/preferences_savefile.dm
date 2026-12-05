@@ -186,6 +186,9 @@
 			pending_savefile_version = 88
 			log_game("Не завершён перенос личного фотоальбома в облако ПДА для [account_key].")
 
+	if(current_version < 93 && isnull(show_in_who))
+		show_in_who = TRUE
+
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
 		pda_style = "mono"
@@ -572,9 +575,6 @@
 		features -= "tail_human"
 		if(!features["mam_tail"])
 			features["mam_tail"] = "None"
-
-	if(current_version < 93 && isnull(show_in_who))
-		show_in_who = TRUE
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)

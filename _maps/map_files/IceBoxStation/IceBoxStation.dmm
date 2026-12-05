@@ -79617,9 +79617,12 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 6
 	},
-/obj/machinery/power/apc/auto_name/west,
 /obj/structure/cable{
 	icon_state = "0-4"
+	},
+/obj/machinery/power/apc/auto_name/west{
+	req_access_txt = "150";
+	req_access = list(150)
 	},
 /turf/open/floor/plasteel/white,
 /area/ruin/icemoon/unpowered/glacier/medbay)
