@@ -765,32 +765,6 @@
 			"/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4": 2
 		}
 	},
-	"_maps/map_files/LambdaStation/lambda.dmm": {
-		"barricade_stacking": {
-			"/obj/structure/barricade/wooden": 2
-		},
-		"multiple_lattice": {
-			"/obj/structure/lattice": 4
-		},
-		"multiple_machinery": {
-			"/obj/machinery/iv_drip": 2
-		},
-		"multiple_turf": {
-			"/turf/open/floor/plating": 10
-		},
-		"smartfridges_in_walls": {
-			"/obj/machinery/smartfridge/chemistry/preloaded": 2,
-			"/obj/machinery/smartfridge/chemistry/virology": 1,
-			"/obj/machinery/smartfridge/drinks": 1,
-			"/obj/machinery/smartfridge/food": 1
-		},
-		"wall_stacking": {
-			"/turf/closed/indestructible/riveted": 1,
-			"/turf/closed/mineral": 2,
-			"/turf/closed/wall": 8,
-			"/turf/closed/wall/r_wall": 27
-		}
-	},
 	"_maps/map_files/MetaStation/MetaStation.dmm": {
 		"barricade_stacking": {
 			"/obj/structure/barricade/wooden": 15

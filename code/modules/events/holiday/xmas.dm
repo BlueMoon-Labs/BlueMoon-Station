@@ -48,9 +48,9 @@
 
 /obj/effect/landmark/xmastree/Initialize(mapload)
 	..()
-	if((FESTIVE_SEASON in SSholidays.holidays) && festive_tree)
+	if(((NEW_YEAR in SSholidays.holidays) && christmas_tree) || ((CHRISTMAS in SSholidays.holidays)  && christmas_tree))
 		new christmas_tree(get_turf(src))
-	else if(((NEW_YEAR in SSholidays.holidays) && christmas_tree) || ((CHRISTMAS in SSholidays.holidays)  && christmas_tree))
+	else if((FESTIVE_SEASON in SSholidays.holidays) && festive_tree)
 		new festive_tree(get_turf(src))
 	return INITIALIZE_HINT_QDEL
 
