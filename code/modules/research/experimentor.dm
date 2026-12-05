@@ -122,10 +122,13 @@
 	. = list()
 	.["linked_console"] = !!linked_console
 	.["loaded_item"] = loaded_item ? loaded_item.name : null
+	.["loaded_item_ref"] = loaded_item ? REF(loaded_item) : null
 	.["is_relic"] = istype(loaded_item, /obj/item/relic)
 	.["recently_experimented"] = !!recentlyExperimented
 	.["boost_data"] = list()
-	var/list/listin = techweb_item_boost_check(src)
+	if(!loaded_item)
+		return
+	var/list/listin = techweb_item_boost_check(loaded_item)
 	if(!listin)
 		return
 	for(var/node_id in listin)
@@ -185,6 +188,10 @@
 			if(scantype == SCANTYPE_DISCOVER && !istype(loaded_item, /obj/item/relic))
 				return FALSE
 			var/obj/item/process = loaded_item
+			if(!params["item_ref"] || locate(params["item_ref"]) != process)
+				return FALSE
+			var/list/nodes = techweb_item_boost_check(process)
+			var/process_type = process.type
 			var/dotype
 			if(scantype == SCANTYPE_DISCOVER)
 				dotype = SCANTYPE_DISCOVER
@@ -192,13 +199,12 @@
 				dotype = matchReaction(process, "[scantype]")
 			experiment(dotype, process)
 			use_power(750)
-			if(dotype != FAIL && !QDELETED(process))
-				var/list/nodes = techweb_item_boost_check(process)
+			if(dotype != FAIL)
 				var/picked = length(nodes) ? pickweight(nodes) : null
 				if(picked && linked_console && !QDELETED(linked_console) && linked_console.stored_research)	//BLUEMOON ADD: !QDELETED — консоль могла быть уничтожена; && stored_research — консоль без подключённой сети
 					var/datum/techweb_node/boost_node = SSresearch.techweb_node_by_id(picked)
 					if(boost_node)
-						linked_console.stored_research.boost_with_path(boost_node, process.type)
+						linked_console.stored_research.boost_with_path(boost_node, process_type)
 			return TRUE
 
 /obj/machinery/rnd/experimentor/proc/matchReaction(matching,reaction)

@@ -24,6 +24,7 @@ export const Experimentor = () => {
     is_relic,
     linked_console,
     loaded_item,
+    loaded_item_ref,
     recently_experimented,
   } = data;
 
@@ -68,7 +69,10 @@ export const Experimentor = () => {
                       content={type.name}
                       disabled={recently_experimented}
                       onClick={() =>
-                        act('experiment', { scan_type: type.id })
+                        act('experiment', {
+                          scan_type: type.id,
+                          item_ref: loaded_item_ref,
+                        })
                       }
                     />
                   </Stack.Item>
@@ -79,7 +83,12 @@ export const Experimentor = () => {
                       icon="search"
                       content="Изучить"
                       disabled={recently_experimented}
-                      onClick={() => act('experiment', { scan_type: 7 })}
+                      onClick={() =>
+                        act('experiment', {
+                          scan_type: 7,
+                          item_ref: loaded_item_ref,
+                        })
+                      }
                     />
                   </Stack.Item>
                 )}
