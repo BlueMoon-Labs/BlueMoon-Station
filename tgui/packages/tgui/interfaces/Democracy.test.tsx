@@ -41,8 +41,8 @@ test('панель администрации обновляет голоса и
   }));
 
   const ui = render(<DemocracyAdmin />);
-  const active = ui.getByText('Активное голосование').closest('.Section')!;
-  const archive = ui.getByText('Результаты').closest('.Section')!;
+  const active = ui.getByText('Активное голосование').closest<HTMLElement>('.Section')!;
+  const archive = ui.getByText('Результаты').closest<HTMLElement>('.Section')!;
   expect(active.closest('[hidden]')).toBeNull();
   expect(archive.closest('[hidden]')).not.toBeNull();
   const results = within(active);
