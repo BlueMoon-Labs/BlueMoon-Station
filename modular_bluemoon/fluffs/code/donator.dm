@@ -3162,6 +3162,13 @@
 	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
 	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
 
+/datum/gear/donator/bm/b56_at
+	name = "Hardsuit B56-At"
+	description = "Набор для переделки хардсьюта Службы безопасности или Синего Щита в Hardsuit B56-At."
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/b56_at
+	ckeywhitelist = list("shizalrp", "breadman39", "ingvarr3313", "krasler101")
+
 /datum/gear/donator/bm/silver_cuffs
 	name = "Silver Cuffs"
 	slot = ITEM_SLOT_EARS_RIGHT

@@ -354,6 +354,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/lapkee_bel
 		/obj/item/modkit/cz_75,
 		/obj/item/modkit/cz_75_auto,
 		/obj/item/modkit/warder_9r,
+		/obj/item/modkit/b56_at,
 	)
 	generate_items_inside(items_inside, src)
 
