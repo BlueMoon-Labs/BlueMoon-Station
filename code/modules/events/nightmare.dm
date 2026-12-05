@@ -12,7 +12,7 @@
 	cost = 10
 	intensity = 15
 	director_ghost_jobban = ROLE_ALIEN
-	director_ghost_preference = ROLE_ALIEN
+	director_ghost_preference = ROLE_NIGHTMARE
 	family = "nightmare" // с рулсетом-двойником динамика: не подряд
 	required_round_type = list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM) // как у рулсета-двойника: не экста и не лайт
 	description = "Spawns a nightmare, aiming to darken the station."
@@ -31,7 +31,7 @@
 		log_game("Nightmare event aborted: no dark turf found on the station.")
 		return MAP_ERROR
 
-	var/list/candidates = get_candidates(ROLE_ALIEN, null, ROLE_ALIEN)
+	var/list/candidates = get_candidates(ROLE_ALIEN, null, ROLE_NIGHTMARE)
 	if(!candidates.len)
 		return NOT_ENOUGH_PLAYERS
 

@@ -16,7 +16,19 @@
 // из bullet_act + комбо-атаки делегацией), капсульные петы (приказы
 // хозяина через Hear/new_order).
 
-///Проходимый станционный турф для сценариев, требующих is_station_level
+// Проходимый станционный турф с плиткой, под которой клоун может скрыться.
+/datum/unit_test/proc/find_tiled_station_turf()
+	for(var/area_name in GLOB.teleportlocs)
+		var/area/candidate_area = GLOB.teleportlocs[area_name]
+		if(istype(candidate_area, /area/space))
+			continue
+		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
+			if(!(area_turf.turf_flags & TURF_INTACT) || !is_station_level(area_turf.z) || area_turf.is_blocked_turf())
+				continue
+			return area_turf
+	return null
+
+///Проходимый станционный турф для сценариев, которым плитка не обязательна.
 /datum/unit_test/proc/find_walkable_station_turf()
 	for(var/area_name in GLOB.teleportlocs)
 		var/area/candidate_area = GLOB.teleportlocs[area_name]
@@ -906,13 +918,15 @@
 ///контроллер преследует её сквозь стены, замирает на явлении (легаси-гейт
 ///Goto -> can_ai_controller_move) и не может подменить жертву планировщиком.
 /datum/unit_test/ai_floor_cluwne_stalks_scenario_victim/Run()
-	var/turf/victim_turf = find_walkable_station_turf()
-	TEST_ASSERT_NOTNULL(victim_turf, "Sanity: the scenario checks need a walkable station turf")
+	var/turf/victim_turf = find_tiled_station_turf()
+	TEST_ASSERT_NOTNULL(victim_turf, "Сценарию нужна проходимая клетка станции с плиткой.")
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, victim_turf)
 	var/mob/living/carbon/human/bystander = allocate(/mob/living/carbon/human, victim_turf)
 
 	//Acquire_Victim выбирает жертву из player_list и требует станционный z
-	var/turf/spawn_turf = get_step(victim_turf, EAST) || victim_turf
+	var/turf/spawn_turf = get_step(victim_turf, EAST)
+	if(!spawn_turf || !(spawn_turf.turf_flags & TURF_INTACT))
+		spawn_turf = victim_turf
 	GLOB.player_list += victim
 	var/mob/living/simple_animal/hostile/floor_cluwne/creep = allocate(/mob/living/simple_animal/hostile/floor_cluwne, spawn_turf)
 	GLOB.player_list -= victim

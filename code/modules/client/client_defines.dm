@@ -31,6 +31,8 @@
 	var/AI_Interact		= 0
 
 	var/jobbancache = null //Used to cache this client's jobbans to save on DB queries
+	/// An appearance restriction was changed but could not be read back from SQL yet.
+	var/tmp/appearance_paint_ban_cache_stale = FALSE
 	var/last_message	= "" //Contains the last message sent by this client - used to protect against copy-paste spamming.
 	var/last_message_count = 0 //contins a number of how many times a message identical to last_message was sent.
 	///How many messages sent in the last 10 seconds
@@ -75,7 +77,35 @@
 		//SOUND STUFF//
 		///////////////
 	var/ambience_playing= null
+	/// Каналы для эмбиента
+	var/sound/ambience_current_sound = null
+	var/sound/ambience_fading_sound = null
+	var/ambience_fade_factor = 1
+	var/ambience_channel = 0
+	var/ambience_previous_channel = 0
+	/// Токен кроссфейда
+	var/ambience_fade_token = 0
 	var/played			= 0
+	/// Токен последнего ducking-таймера
+	var/ambience_duck_token = 0
+	var/ambience_duck_gain = 1
+	/// Текущий и целевой reverb-профиль клиента.
+	var/sound_reverb_room = -10000
+	var/sound_reverb_hf = -10000
+	var/sound_reverb_target_room = -10000
+	var/sound_reverb_target_hf = -10000
+	var/sound_reverb_last_update = 0
+	/// Кэш echo-списка
+	var/list/sound_reverb_echo = null
+	var/sound_reverb_echo_room = null
+	var/sound_reverb_echo_hf = null
+	/// Последняя зона
+	var/sound_reverb_target_environment = null
+	/// Кэш входа refresh_reverb_state: не дёргаем get_area() на каждый звук,
+	/// если слушатель не сдвинулся и настройки не менялись.
+	var/atom/sound_reverb_last_loc = null
+	var/sound_reverb_last_override = null
+	var/sound_reverb_last_use = null
 		////////////
 		//SECURITY//
 		////////////

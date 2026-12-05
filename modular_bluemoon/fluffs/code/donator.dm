@@ -131,7 +131,7 @@
 	description = "Набор для переделки боевого ножа в Kukri."
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/kukri_kit
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "kingdeaths", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "kingdeaths", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "alexsandoor")
 
 /datum/gear/donator/bm/Advanced_Tracksuit
 	name = "Advanced Tracksuit"
@@ -738,19 +738,19 @@
 	name = "Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/hateredsoul_dogtag_nt
 	name = "NT Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag/nt
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/hateredsoul_dogtag_syndie
 	name = "Syndie Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag/syndie
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/paws_patch
 	name = "PAWS Patch"
@@ -762,7 +762,7 @@
 	name = "Black coat"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/tie/h_soul_coat
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "moun4l", "foxrtotlimda", "hartty", "dalphy12", "sawwarrr", "tecouwu")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "moun4l", "foxrtotlimda", "hartty", "dalphy12", "sawwarrr", "tecouwu", "alexsandoor")
 
 /datum/gear/donator/bm/tricorne
 	name = "Tricorne"
@@ -2759,25 +2759,25 @@
 	name = "PMC jeans"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/h_pmc_jeans
-	ckeywhitelist = list("hateredsoul")
+	ckeywhitelist = list("hateredsoul", "alexsandoor")
 
 /datum/gear/donator/bm/h_thin_tshirt
 	name = "Thin T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/shirt/h_thin_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/h_slim_tshirt
 	name = "Slim T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/briefs/h_thin_slim_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/h_eslim_tshirt
 	name = "EXTRA slim T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/briefs/h_thin_eslim_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/scream_knife_kit
 	name = "Scream Knife Kit"
@@ -2833,7 +2833,7 @@
 	description = "Без страха, без сожалений, без пощады."
 	slot = ITEM_SLOT_MASK
 	path = /obj/item/clothing/mask/gas/syndicate/pmc_skull_mask
-	ckeywhitelist = list("hateredsoul", "hartty")
+	ckeywhitelist = list("hateredsoul", "hartty", "alexsandoor")
 
 /datum/gear/donator/bm/sc_winter_coat
 	name = "Security winter coat"
@@ -2918,7 +2918,7 @@
 	description = "Просто длинная рубашка, и всё."
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih")
+	ckeywhitelist = list("lindaastereih", "heathkit1")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
@@ -3155,3 +3155,21 @@
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/br_pilotjacket_s5
 	ckeywhitelist = list("hateredsoul", "angelnedemon")
+
+/datum/gear/donator/bm/ataraxia_mask
+	name = "Ataraxia Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
+/datum/gear/donator/bm/silver_cuffs
+	name = "Silver Cuffs"
+	slot = ITEM_SLOT_EARS_RIGHT
+	path = /obj/item/clothing/ears/earring/silver_cuffs
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
+/datum/gear/donator/bm/grindelpukh_beacon
+	name = "Маяк призыва Гриндельпуха"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/pet/grindelpukh
+	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua")

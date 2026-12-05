@@ -6,6 +6,7 @@
 	heretic.ascended = TRUE
 	finale.finished = TRUE
 	finale.on_body_gain(user)
+	finale.plant_lantern(get_step(user, WEST), user)
 	return list("user" = user, "heretic" = heretic, "finale" = finale)
 
 /// Сухой Пепельный владыка горит, оставляет огненный след, который поджигает врагов, и лечится в огне.
@@ -603,7 +604,7 @@
 /mob/living/heretic_sound_listener
 	var/list/heard = list()
 
-/mob/living/heretic_sound_listener/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners)
+/mob/living/heretic_sound_listener/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners, use_reverb = FALSE, sound_id = null)
 	heard += "[soundin]"
 
 /datum/unit_test/proc/allocate_sound_listener(turf/location)
@@ -646,7 +647,7 @@
 	set_ash_burning_downed(victim)
 	TEST_ASSERT(ash.try_shroud(user, victim), "Саван ложится на горящую сбитую цель.")
 	TEST_ASSERT("[HERETIC_ASH_BAKE_SOUND]" in ear.heard, "Саван запекается своим звуком.")
-	TEST_ASSERT(!("[file('sound/effects/extinguish.ogg')]" in ear.heard), "Запекание не звучит как залитый огонь.")
+	TEST_ASSERT(!("[file('modular_bluemoon/sound/heretic/ash_quench.ogg')]" in ear.heard), "Запекание не звучит как залитый огонь.")
 
 /// Поток Обряда ночного дозора рисуется пепельным огнём на каждой клетке, без tg-пламени.
 /datum/unit_test/heretic_ash_rite_flames/Run()
@@ -659,3 +660,154 @@
 	for(var/turf/lane as anything in list(first, second))
 		TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/heretic_ash_flame) in lane, "Клетка потока горит пепельным огнём.")
 		TEST_ASSERT_NULL(locate(/obj/effect/hotspot) in lane, "Поток не рисуется tg-пламенем.")
+
+/datum/unit_test/proc/allocate_ash_rust_subpath(path_id, subpath_id)
+	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(path_id)
+	var/datum/heretic_path/path = GLOB.heretic_paths[path_id]
+	heretic.gain_knowledge(path.subpath_knowledge)
+	TEST_ASSERT_NULL(heretic.choose_subpath(heretic.owner.current, subpath_id), "Вариант [subpath_id] выбирается.")
+	return heretic
+
+/// Чад: выход из Пепельного перехода и Угасание окутывают безвредным непрозрачным дымом 3x3, переход перезаряжается 12 секунд; без Чада всё прежнее.
+/datum/unit_test/heretic_ash_subpath_smoke/Run()
+	var/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/ash/shift = allocate(/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/ash)
+	var/datum/antagonist/heretic/plain = allocate_deed_heretic(PATH_ASH)
+	var/mob/living/carbon/human/plain_user = plain.owner.current
+	plain_user.forceMove(heretic_lead_test_spot(4, 4))
+	shift.play_sound("exit", plain_user)
+	for(var/turf/place as anything in RANGE_TURFS(1, plain_user))
+		TEST_ASSERT_NULL(locate(/obj/effect/particle_effect/smoke/heretic_ash) in place, "Без Чада выход из перехода дыма не даёт.")
+	TEST_ASSERT_EQUAL(shift.shift_cooldown(plain_user), initial(shift.charge_max), "Без Чада переход перезаряжается как прежде.")
+
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_ASH, HERETIC_SUBPATH_ASH_SMOKE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/turf/spot = heretic_lead_test_spot(1, 1)
+	user.forceMove(spot)
+	var/mob/living/carbon/human/bystander = allocate(/mob/living/carbon/human, heretic_lead_test_spot(2, 1))
+	TEST_ASSERT_EQUAL(shift.shift_cooldown(user), HERETIC_ASH_SMOKE_SHIFT_COOLDOWN, "С Чадом переход перезаряжается 12 секунд.")
+	shift.play_sound("exit", user)
+	var/list/smokes = list()
+	for(var/turf/place as anything in RANGE_TURFS(1, spot))
+		var/obj/effect/particle_effect/smoke/heretic_ash/smoke = locate() in place
+		TEST_ASSERT_NOTNULL(smoke, "Дым Чада стоит на клетке [place.x],[place.y].")
+		TEST_ASSERT(smoke?.opacity, "Дым Чада непрозрачен.")
+		smokes += smoke
+	TEST_ASSERT_EQUAL(length(smokes), 9, "Дым Чада - 3x3.")
+	TEST_ASSERT_EQUAL(bystander.getOxyLoss() + bystander.getToxLoss() + bystander.getFireLoss() + bystander.getBruteLoss(), 0, "Дым безвреден для стоящего рядом.")
+	QDEL_LIST(smokes)
+
+	var/datum/eldritch_knowledge/base_ash/ash = heretic.get_knowledge(/datum/eldritch_knowledge/base_ash)
+	var/obj/effect/proc_holder/spell/self/heretic_power/ash/power = allocate(/obj/effect/proc_holder/spell/self/heretic_power/ash)
+	power.activate_power(user, ash)
+	STOP_PROCESSING(SSprocessing, ash.combat_zone)
+	var/obj/effect/particle_effect/smoke/heretic_ash/smoke = locate() in spot
+	TEST_ASSERT(smoke?.opacity, "Угасание с Чадом тоже окутывает дымом.")
+	for(var/turf/place as anything in RANGE_TURFS(1, spot))
+		qdel(locate(/obj/effect/particle_effect/smoke/heretic_ash) in place)
+	QDEL_NULL(ash.combat_zone)
+
+/// Пал: поле Угасания 5x5 на 8 секунд, искра Метки Пепла поджигает того, на кого перескочила, Возрождение ночного дозорного тянет жар из пяти горящих.
+/datum/unit_test/heretic_ash_subpath_pyre/Run()
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_ASH, HERETIC_SUBPATH_ASH_PYRE)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_ash/ash = heretic.get_knowledge(/datum/eldritch_knowledge/base_ash)
+	user.forceMove(heretic_lead_test_spot(2, 2))
+	var/obj/effect/proc_holder/spell/self/heretic_power/ash/power = allocate(/obj/effect/proc_holder/spell/self/heretic_power/ash)
+	power.activate_power(user, ash)
+	var/obj/effect/heretic_combat_zone/ash/zone = ash.combat_zone
+	TEST_ASSERT(istype(zone, /obj/effect/heretic_combat_zone/ash/pyre), "С Палом Угасание зажигает широкое поле.")
+	STOP_PROCESSING(SSprocessing, zone)
+	TEST_ASSERT_EQUAL(zone.radius, HERETIC_ASH_PYRE_RADIUS, "Радиус поля Пала - 2.")
+	TEST_ASSERT_EQUAL(length(zone.field_turfs), 25, "Поле Пала в открытой комнате - 5x5.")
+	TEST_ASSERT(abs(zone.expires_at - world.time - HERETIC_ASH_PYRE_DURATION) < 1, "Поле Пала горит 8 секунд.")
+	QDEL_NULL(ash.combat_zone)
+
+	user.forceMove(heretic_lead_test_spot(4, 4))
+	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human, heretic_lead_test_spot(0, 0))
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human, heretic_lead_test_spot(1, 0))
+	var/datum/eldritch_knowledge/ash_mark/mark_knowledge = allocate(/datum/eldritch_knowledge/ash_mark)
+	TEST_ASSERT(mark_knowledge.on_mansus_grasp(first, user, TRUE, null), "Хватка ставит Метку Пепла.")
+	var/datum/status_effect/eldritch/ash/mark = first.has_status_effect(/datum/status_effect/eldritch/ash)
+	TEST_ASSERT_EQUAL(mark?.caster?.resolve(), user.mind, "Метка помнит поставившего.")
+	TEST_ASSERT(!second.on_fire, "До взрыва сосед не горит.")
+	mark.on_effect()
+	var/datum/status_effect/eldritch/ash/jumped = second.has_status_effect(/datum/status_effect/eldritch/ash)
+	TEST_ASSERT_NOTNULL(jumped, "Метка перескочила на соседа.")
+	TEST_ASSERT(second.on_fire, "С Палом искра поджигает того, на кого перескочила.")
+	TEST_ASSERT_EQUAL(jumped?.caster?.resolve(), user.mind, "Перескочившая метка помнит того же еретика.")
+	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human, heretic_lead_test_spot(2, 0))
+	TEST_ASSERT(!heretic_ash_pyre_spark(null, stranger) && !stranger.on_fire, "Без Пала искра не поджигает.")
+
+	var/obj/effect/proc_holder/spell/targeted/fiery_rebirth/rebirth = allocate(/obj/effect/proc_holder/spell/targeted/fiery_rebirth)
+	var/list/burning = list(first, second, stranger)
+	burning += allocate(/mob/living/carbon/human, heretic_lead_test_spot(3, 0))
+	burning += allocate(/mob/living/carbon/human, heretic_lead_test_spot(0, 1))
+	for(var/mob/living/carbon/human/victim as anything in burning)
+		victim.adjust_fire_stacks(5)
+		victim.IgniteMob()
+	TEST_ASSERT_EQUAL(length(rebirth.drainable_victims(user, FALSE)), HERETIC_ASH_PYRE_REBIRTH_TARGETS, "С Палом Возрождение тянет жар из пяти.")
+	for(var/mob/living/carbon/human/victim as anything in burning)
+		victim.ExtinguishMob()
+
+/// Дозор: Хватка по извещателю зажигает пост - отпечаток на 15 минут, выход из изнанки, уголёк рядом и весть о прохожем раз в 30 секунд; мыло и разборка его гасят без хвостов.
+/datum/unit_test/heretic_ash_subpath_post/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/obj/machinery/firealarm/alarm = allocate(/obj/machinery/firealarm, heretic_lead_test_spot(1, 1))
+	var/datum/antagonist/heretic/plain = allocate_deed_heretic(PATH_ASH)
+	var/datum/eldritch_knowledge/base_ash/plain_ash = plain.get_knowledge(/datum/eldritch_knowledge/base_ash)
+	TEST_ASSERT(!plain_ash.on_mansus_grasp(alarm, plain.owner.current, TRUE, null), "Без Дозора Хватка извещатель не трогает.")
+	TEST_ASSERT_NULL(heretic_craft_on(alarm, HERETIC_ASH_POST_CRAFT), "Без Дозора поста нет.")
+	TEST_ASSERT_EQUAL(plain_ash.print_limit(), HERETIC_ASH_PRINT_LIMIT, "Без Дозора отпечатков по-прежнему 4.")
+
+	var/datum/antagonist/heretic/heretic = allocate_ash_rust_subpath(PATH_ASH, HERETIC_SUBPATH_ASH_POST)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_ash/ash = heretic.get_knowledge(/datum/eldritch_knowledge/base_ash)
+	TEST_ASSERT_EQUAL(ash.print_limit(), HERETIC_ASH_POST_PRINT_LIMIT, "С Дозором отпечатков до 6.")
+	TEST_ASSERT_EQUAL(ash.print_lifetime(), HERETIC_ASH_POST_PRINT_LIFETIME, "С Дозором отпечатки тлеют 15 минут.")
+	TEST_ASSERT(ash.on_mansus_grasp(alarm, user, TRUE, null), "С Дозором Хватка зажигает пост.")
+	TEST_ASSERT(alarm in ash.ember_prints, "Пост считается отпечатком.")
+	TEST_ASSERT_NOTNULL(heretic_craft_on(alarm, HERETIC_ASH_POST_CRAFT), "Пост - ремесло пути.")
+	TEST_ASSERT(abs(timeleft(ash.post_timers[alarm]) - HERETIC_ASH_POST_PRINT_LIFETIME) < 1 SECONDS, "Пост тлеет 15 минут.")
+	var/list/exits = ash.pocket_exits(user)
+	TEST_ASSERT(length(exits) == 1 && findtext(exits[1], "Пост"), "Пост - выход из изнанки.")
+	TEST_ASSERT_EQUAL(exits[exits[1]], heretic_pocket_landing(get_turf(alarm)), "Выход ведёт к извещателю.")
+
+	ash.combat_resource = 0
+	user.forceMove(heretic_lead_test_spot(2, 1))
+	COOLDOWN_RESET(ash, print_harvest)
+	ash.on_life(user)
+	TEST_ASSERT_EQUAL(ash.combat_resource, 1, "Рядом с постом раздувается уголёк.")
+
+	var/mob/living/carbon/human/passerby = allocate(/mob/living/carbon/human, heretic_lead_test_spot(3, 3))
+	passerby.mind_initialize()
+	ash.watch_posts(user)
+	var/first_notice = ash.post_notices[alarm]
+	TEST_ASSERT(first_notice > world.time, "Прохожий у поста - весть еретику.")
+	ash.watch_posts(user)
+	TEST_ASSERT_EQUAL(ash.post_notices[alarm], first_notice, "Весть не чаще раза в 30 секунд.")
+
+	SEND_SIGNAL(alarm, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+	TEST_ASSERT_NULL(heretic_craft_on(alarm, HERETIC_ASH_POST_CRAFT), "Мыло гасит пост.")
+	TEST_ASSERT(!(alarm in ash.ember_prints) && !length(ash.post_timers) && !length(ash.post_notices), "Погашенный пост уходит из знания.")
+	TEST_ASSERT(ash.on_mansus_grasp(alarm, user, TRUE, null), "Пост зажигается снова.")
+	qdel(alarm)
+	TEST_ASSERT(!length(ash.ember_prints) && !length(ash.post_timers) && !length(ash.post_notices), "Разобранный извещатель уносит пост, ссылок на него не остаётся.")
+
+/// Чад у владыки: при горящем фонаре пуля окутывает его дымом не чаще раза в 20 секунд; без Чада дыма нет.
+/datum/unit_test/heretic_ash_subpath_smoke_lord/Run()
+	var/list/fixture = ascend_ash_fixture()
+	var/mob/living/carbon/human/user = fixture["user"]
+	var/datum/antagonist/heretic/heretic = fixture["heretic"]
+	var/datum/component/heretic_ash_lord/lord = user.GetComponent(/datum/component/heretic_ash_lord)
+	var/turf/spot = get_turf(user)
+	lord.on_shot(user, null)
+	TEST_ASSERT_NULL(locate(/obj/effect/particle_effect/smoke/heretic_ash) in spot, "Без Чада владыка от пули не дымит.")
+	heretic.subpath = HERETIC_SUBPATH_ASH_SMOKE
+	lord.on_shot(user, null)
+	var/obj/effect/particle_effect/smoke/heretic_ash/smoke = locate() in spot
+	TEST_ASSERT(smoke?.opacity, "С Чадом пуля окутывает владыку дымом.")
+	for(var/turf/place as anything in RANGE_TURFS(1, spot))
+		qdel(locate(/obj/effect/particle_effect/smoke/heretic_ash) in place)
+	lord.on_shot(user, null)
+	TEST_ASSERT_NULL(locate(/obj/effect/particle_effect/smoke/heretic_ash) in spot, "Дым от пули не чаще раза в 20 секунд.")
+	heretic.subpath = null

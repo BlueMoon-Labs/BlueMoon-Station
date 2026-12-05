@@ -14,6 +14,7 @@
 	name = "External Access";
 	req_access_txt = "12"
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "d" = (
@@ -52,6 +53,7 @@
 	name = "External Access";
 	req_access_txt = "12"
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/port)
 "q" = (
@@ -116,6 +118,7 @@
 	name = "External Access";
 	req_access_txt = "12"
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "L" = (
@@ -133,6 +136,7 @@
 	name = "External Access";
 	req_access_txt = "12"
 	},
+/obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/port)
 "Q" = (

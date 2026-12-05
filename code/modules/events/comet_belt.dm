@@ -237,7 +237,7 @@
 /datum/round_event/comet_belt/proc/setup_client(client/C)
 	if(!C?.mob)
 		return
-	C.mob.stop_sound_channel(CHANNEL_AMBIENCE)
+	C.stop_ambience_channels()
 	C.mob.stop_sound_channel(CHANNEL_BUZZ)
 	if(SSambience.ambience_listening_clients[C])
 		saved_ambience_clients[C] = TRUE

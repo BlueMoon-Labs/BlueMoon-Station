@@ -51,6 +51,7 @@
 #define DEF_VAGINA_SHAPE	"Human"
 
 #define COCK_SIZE_DEF		6
+#define COCK_SPRITE_SIZE_AUTO "Авто"
 
 #define COCK_DIAMETER_RATIO_MAX		0.42
 #define COCK_DIAMETER_RATIO_DEF		0.25

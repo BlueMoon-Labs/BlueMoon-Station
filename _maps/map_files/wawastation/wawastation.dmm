@@ -23248,7 +23248,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /turf/open/floor/plasteel/stairs{
-	icon = 'icons/obj/stairs.dmi';
+	icon = 'icons/turf/floors.dmi';
 	icon_state = "stairs_wood"
 	},
 /area/service/chapel)
@@ -53375,7 +53375,7 @@
 /obj/item/reagent_containers/blood/BMinus,
 /obj/item/reagent_containers/blood/APlus,
 /obj/item/reagent_containers/blood/AMinus,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABMinus,
 /obj/item/reagent_containers/blood{
 	name = "blood pack - LE";
 	labelled = 1;
@@ -84860,7 +84860,7 @@
 	},
 /turf/open/floor/plasteel/stairs{
 	dir = 4;
-	icon = 'icons/obj/stairs.dmi';
+	icon = 'icons/turf/floors.dmi';
 	icon_state = "stairs_wood"
 	},
 /area/service/chapel)

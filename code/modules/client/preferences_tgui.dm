@@ -26,6 +26,7 @@
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		INVOKE_ASYNC(src, PROC_REF(refresh_antag_preference_bans), user.client)
 		ui = new(user, src, "GamePreferences")
 		ui.title = "Настройки"
 		ui.open()
@@ -35,6 +36,10 @@
 
 /datum/preferences/ui_state(mob/user)
 	return GLOB.self_state
+
+/datum/preferences/ui_assets()
+	. = ..() || list()
+	. += get_asset_datum(/datum/asset/spritesheet_batched/antag_preferences)
 
 /datum/preferences/ui_data(mob/user)
 	. = list()
@@ -55,9 +60,12 @@
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
 	.["sound_mentorhelp"] = !!(mentor_toggles & SOUND_MENTORHELP)
 	.["sound_fax"] = !!(toggles & SOUND_FAX)
+	.["sound_reverb"] = !!sound_reverb
 	.["sound_actions_button"] = !!(sound_toggles & SOUND_BUTTONS)
 
 	// Sound volumes
+	.["sound_volume_master"] = sound_volume_master
+	.["sound_volume_buttons"] = sound_volume_buttons
 	.["sound_volume_midi"] = sound_volume_midi
 	.["sound_volume_ambience"] = sound_volume_ambience
 	.["sound_volume_ship_ambience"] = sound_volume_ship_ambience
@@ -164,14 +172,7 @@
 		.["dementor_on_login"] = !!(mentor_toggles & DEMENTOR_ON_LOGIN)
 		.["dementor_on_deadmin"] = !!(deadmin & DEADMIN_AUTODMENTOR)
 
-	// Antag roles
-	var/list/antag_roles = list()
-	for(var/role in GLOB.special_roles)
-		antag_roles += list(list(
-			"name" = role,
-			"status" = (role in be_special) ? be_special[role] : ANTAG_PRIORITY_DISABLED
-		))
-	.["antag_roles"] = antag_roles
+	. += build_antag_preferences_data(user)
 	.["antag_objective_style"] = antag_objective_style
 	.["antag_objective_styles"] = antag_objective_style_options()
 
@@ -317,7 +318,7 @@
 					toggles ^= SOUND_AMBIENCE
 					if(!(toggles & SOUND_AMBIENCE))
 						SSambience.remove_ambience_client(user.client)
-						user.stop_sound_channel(CHANNEL_AMBIENCE)
+						user.client?.stop_ambience_channels()
 				if("sound_ship_ambience")
 					toggles ^= SOUND_SHIP_AMBIENCE
 					if(!(toggles & SOUND_SHIP_AMBIENCE))
@@ -338,6 +339,9 @@
 					dirty_var = "mentor_toggles"
 				if("sound_fax")
 					toggles ^= SOUND_FAX
+				if("sound_reverb")
+					sound_reverb = !sound_reverb
+					dirty_var = "sound_reverb"
 			save_pref_var(dirty_var)
 			tgui_or_html_refresh(user)
 			return TRUE
@@ -350,6 +354,8 @@
 				vars[flag] = value
 				// Проверка выше гарантирует, что flag - переменная громкости; в savefile тот же ключ.
 				save_pref_var(flag)
+				if(flag in list("sound_volume_master", "sound_volume_ambience", "sound_volume_ship_ambience"))
+					user.client?.refresh_ambience_volume()
 			tgui_or_html_refresh(user)
 			return TRUE
 
@@ -553,12 +559,8 @@
 			save_pref_var("alt_click_turf_mode")
 			return TRUE
 
-		// Antag role toggles
-		if("toggle_antag")
-			if(!set_antag_preference(params["role"], text2num(params["value"])))
-				return
-			save_preferences()
-			return TRUE
+		if("set_antags", "set_antag_priority", "retry_antag_bans")
+			return handle_antag_preferences_action(user, action, params)
 
 		if("set_antag_objective_style")
 			var/style = params["value"]

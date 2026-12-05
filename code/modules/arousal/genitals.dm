@@ -490,15 +490,25 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			var/do_center = S.center
 			var/dim_x = S.dimension_x
 			var/dim_y = S.dimension_y
-			if(G.genital_flags & GENITAL_CAN_TAUR && S.taur_icon && (!S.feat_taur || dna.features[S.feat_taur]) && dna.species.mutant_bodyparts["taur"])
-				var/datum/sprite_accessory/taur/T = GLOB.taur_list[dna.features["taur"]]
-				if(T?.taur_mode & S.accepted_taurs)
-					accessory_icon = S.taur_icon
-					do_center = TRUE
-					dim_x = S.taur_dimension_x
-					dim_y = S.taur_dimension_y
+			var/use_taur = S.taur_icon && S.uses_taur_icon(dna.features, (G.genital_flags & GENITAL_CAN_TAUR) && dna.species.mutant_bodyparts["taur"])
+			if(use_taur)
+				accessory_icon = S.taur_icon
+				do_center = TRUE
+				dim_x = S.taur_dimension_x
+				dim_y = S.taur_dimension_y
 
-			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, layer = -layer)
+			var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
+			var/overlay_state
+			// Ручной размер может иметь спрайт только для одного варианта окраски или слоя.
+			if(G.type == /obj/item/organ/genital/penis && istext(size))
+				var/datum/sprite_accessory/penis/penis_part = S
+				overlay_state = penis_part.get_visible_sprite_state(size, use_taur, use_skintone, aroused_state, layertext)
+				if(!overlay_state)
+					continue
+			else
+				overlay_state = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_[layertext]"
+
+			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layer)
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
 
@@ -521,7 +531,6 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					if("anus_color")
 						genital_overlay.color = "#[dna.features["anus_color"]]"
 
-			genital_overlay.icon_state = "[G.slot]_[S.icon_state]_[suffix][size][(dna.species.use_skintones && !dna.skin_tone_override) ? "_s" : ""]_[aroused_state]_[layertext]"
 			// BLUEMOON ADD
 			var/mutable_appearance/nipples_overlay
 			if(istype(G, /obj/item/organ/genital/breasts) \

@@ -64,3 +64,13 @@
 	var/obj/item/coin/antagtoken/metashop/heretic/duplicate_token = allocate(entry.token_spawn_type, user)
 	TEST_ASSERT(!duplicate_token.try_activate(user), "Повторная активация не должна выдавать вторую роль еретика")
 	TEST_ASSERT(!QDELETED(duplicate_token), "Повторная активация должна сохранять жетон для возврата")
+
+	var/mob/living/carbon/human/antag_user = allocate(/mob/living/carbon/human)
+	antag_user.mind_initialize()
+	allocated += antag_user.mind
+	antag_user.job = "Scientist"
+	var/datum/antagonist/traitor/traitor = antag_user.mind.add_antag_datum(/datum/antagonist/traitor)
+	allocated += traitor
+	var/obj/item/coin/antagtoken/metashop/heretic/other_role_token = allocate(entry.token_spawn_type, antag_user)
+	TEST_ASSERT(!other_role_token.try_activate(antag_user), "Персонаж с любым другим антагонизмом не должен получать роль через жетон")
+	TEST_ASSERT(!QDELETED(other_role_token), "Отказ из-за другого антагонизма должен сохранять жетон для возврата")

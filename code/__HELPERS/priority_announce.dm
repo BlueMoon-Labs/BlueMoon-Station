@@ -1,3 +1,13 @@
+// Возвращает проверенную разметку объявления с вложениями или null для обычного текста.
+/proc/sanitize_announcement_media(text)
+	var/static/regex/media_tag = regex("<(?:img|video)(?:\\s|/?>)", "i")
+	if(!media_tag.Find(text))
+		return null
+
+	var/static/allowed_tags = json_encode(list("b", "blockquote", "br", "center", "code", "div", "em", "i", "img", "p", "source", "strong", "u", "video"))
+	var/static/allowed_attributes = json_encode(list("alt", "autoplay", "controls", "height", "loop", "muted", "playsinline", "poster", "preload", "src", "title", "type", "width"))
+	return rustg_sanitize_html(text, allowed_attributes, allowed_tags)
+
 /proc/priority_announcement_style(title = "", type, sender_override)
 	var/list/data = list(
 		"theme" = "centcom",
@@ -53,7 +63,7 @@
 
 	return data
 
-/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message)
+/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message, body_html)
 	var/list/style = priority_announcement_style(title, type, sender_override)
 	var/theme = style["theme"]
 	var/header_text = style["header"]
@@ -73,10 +83,10 @@
 	var/badge = html_encode(badge_text)
 	var/body
 
-	if(SSstation.announcer.custom_alert_message && !has_important_message)
+	if(isnull(body_html) && SSstation.announcer.custom_alert_message && !has_important_message)
 		body = "<span class='priority_announcement__body priority_announcement__body--custom'>[SSstation.announcer.custom_alert_message]</span>"
 	else
-		body = "<span class='priority_announcement__body'>[html_encode(text)]</span>"
+		body = "<span class='priority_announcement__body'>[isnull(body_html) ? html_encode(text) : body_html]</span>"
 
 	var/announcement = "<span class='[class_string]'>"
 	announcement += "<span class='priority_announcement__badge'>[badge]</span>"
@@ -92,10 +102,11 @@
 
 	return announcement
 
-/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements")
+/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements", body_html)
 	if(!text)
 		return
 
+	var/allow_announcement_media = !isnull(body_html)
 	var/announcement
 	if(!sound)
 		sound = SSstation.announcer.get_rand_alert_sound()
@@ -111,18 +122,20 @@
 		GLOB.news_network.SubmitArticle(html_encode(text), "Синдикат Объявляет", "Станционные Объявления", null)
 	else if(type != "Priority" && type != "RequestsConsole" && type != "AI" && type != "Silicon")
 		if(!sender_override)
+			var/article_body = allow_announcement_media ? body_html : text
 			if(title == "")
-				GLOB.news_network.SubmitArticle(text, "Центральное Командование Объявляет", "Станционные Объявления", null)
+				GLOB.news_network.SubmitArticle(article_body, "Центральное Командование Объявляет", "Станционные Объявления", null)
 			else
-				GLOB.news_network.SubmitArticle(title + "<br><br>" + text, "Центральное Командование Объявляет", "Станционные Объявления", null)
+				var/article_title = allow_announcement_media ? html_encode(title) : title
+				GLOB.news_network.SubmitArticle(article_title + "<br><br>" + article_body, "Центральное Командование Объявляет", "Станционные Объявления", null)
 
-	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message)
+	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message, body_html)
 
 	var/list/sound_listeners = list()
 	for(var/mob/listener in GLOB.player_list)
 		if(isnewplayer(listener) || !listener.can_hear()) //to_chat асинхронный (очередь SSchat), его не батчим
 			continue
-		to_chat(listener, announcement)
+		to_chat(listener, announcement, allow_announcement_media = allow_announcement_media)
 		if(listener.client)
 			sound_listeners += listener.client
 	send_announcement_sound(sound, sound_id, sound_listeners)
@@ -145,13 +158,12 @@
 	var/sound/played_sound = sound(announcement_sound)
 	var/list/listeners_by_volume = list()
 	for(var/client/listener as anything in listeners)
-		if(!(listener.prefs?.toggles & SOUND_ANNOUNCEMENTS))
+		if(!client_allows_sound_category(listener, sound_id))
 			continue
-		var/pref_vol = listener.prefs?.get_sound_volume(sound_id)
-		if(isnull(pref_vol)) //prefs ещё не загружены - короткое замыкание выше вернуло null, а не 100
-			pref_vol = 100
+		var/pref_vol = resolve_sound_volume(listener, sound_id, 100)
 		if(pref_vol <= 0)
 			continue
+		listener.duck_ambience(2 SECONDS, 0.35)
 		var/volume_key = "[pref_vol]"
 		var/list/volume_bucket = listeners_by_volume[volume_key]
 		if(!volume_bucket)
@@ -182,7 +194,6 @@
  * * button_zone - Area where the meeting was called and where everyone will get teleported to
  */
 /proc/call_emergency_meeting(mob/living/user, area/button_zone)
-	var/meeting_sound = sound('sound/misc/emergency_meeting.ogg')
 	var/announcement
 	announcement += "<h1 class='alert'>ТРЕВОГА!!!</h1>"
 	announcement += "<br>[span_alert("[user] устраивает экстренный сбор!")]<br><br>"
@@ -192,7 +203,9 @@
 			continue
 
 		to_chat(mob_to_teleport, announcement)
-		SEND_SOUND(mob_to_teleport, meeting_sound) //no preferences here, you must hear the funny sound
+		// Раньше этот звук шёл мимо настроек с комментарием «так надо». Теперь
+		// он обычное оповещение: игрок сам решает, слышать его или нет.
+		mob_to_teleport.playsound_local(mob_to_teleport, 'sound/misc/emergency_meeting.ogg', 100, FALSE, sound_id = "announcements")
 		mob_to_teleport.overlay_fullscreen("emergency_meeting", /atom/movable/screen/fullscreen/scaled/emergency_meeting, 1)
 		addtimer(CALLBACK(mob_to_teleport, TYPE_PROC_REF(/mob, clear_fullscreen), "emergency_meeting"), 3 SECONDS)
 
@@ -230,14 +243,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, "[span_minorannounce("<font color = red>[title]</font color><BR>[message]")]<BR>")
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				if(alert)
-					SEND_SOUND(M, sound('sound/misc/notice1.ogg', volume = pref_vol))
-				else
-					SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, alert ? 'sound/misc/notice1.ogg' : 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/build_system_notice(title, body, theme = "notice", label = null, focus = null)
 	var/list/classes = list(
@@ -269,14 +275,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, html)
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				if(raised)
-					SEND_SOUND(M, sound('sound/misc/notice1.ogg', volume = pref_vol))
-				else
-					SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, raised ? 'sound/misc/notice1.ogg' : 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/announce_captain_arrival(displayed_rank, captain_name)
 	if(!displayed_rank)
@@ -288,11 +287,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, html)
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
-				if(isnull(pref_vol))
-					pref_vol = 100
-				SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+			M.playsound_local(M, 'sound/misc/notice2.ogg', 100, FALSE, sound_id = "announcements")
 
 /proc/build_ai_upload_notice(remote_access_restored = FALSE)
 	if(remote_access_restored)

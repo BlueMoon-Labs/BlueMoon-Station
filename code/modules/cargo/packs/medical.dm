@@ -35,18 +35,18 @@
 
 /datum/supply_pack/medical/bloodpacks
 	name = "Blood Pack Variety Crate"
-	desc = "Содержит девять различных наборов крови для  введения пациентам, а также два универсальных набора синтетической крови."
+	desc = "Содержит пакеты всех восьми обычных групп крови, гель, гемолимфу и два пакета синтетической крови."
 	cost = 3800
 	contains = list(/obj/item/reagent_containers/blood/synthetics,
 					/obj/item/reagent_containers/blood/synthetics,
-					/obj/item/reagent_containers/blood/random,
 					/obj/item/reagent_containers/blood/APlus,
 					/obj/item/reagent_containers/blood/AMinus,
 					/obj/item/reagent_containers/blood/BPlus,
 					/obj/item/reagent_containers/blood/BMinus,
+					/obj/item/reagent_containers/blood/ABPlus,
+					/obj/item/reagent_containers/blood/ABMinus,
 					/obj/item/reagent_containers/blood/OPlus,
 					/obj/item/reagent_containers/blood/OMinus,
-					/obj/item/reagent_containers/blood/lizard,
 					/obj/item/reagent_containers/blood/jellyblood,
 					/obj/item/reagent_containers/blood/insect)
 	crate_name = "blood freezer"

@@ -150,7 +150,6 @@ GLOBAL_LIST_INIT(all_types_bloods,list(
 		"SY",
 		"X*",
 		"HF",
-		"L",
 		"U",
 		"GEL",
 		"BUG"

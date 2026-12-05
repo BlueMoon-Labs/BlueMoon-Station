@@ -209,6 +209,7 @@
 		/obj/item/crowbar/freeman = 7500,
 		/obj/item/crowbar/freeman/ultimate = 10000,
 		/obj/item/wrench/shepard = 7500,
+		/obj/item/fireaxe/strange_axe = 15000,
 		/obj/item/pen/edagger = 2500,
 		//Suits & unders
 		/obj/item/clothing/suit/space/hardsuit/syndi = 3500,

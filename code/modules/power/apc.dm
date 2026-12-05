@@ -849,7 +849,7 @@
 		return ..()
 
 /obj/machinery/power/apc/rcd_vals(mob/user, obj/item/construction/rcd/the_rcd)
-	if(the_rcd.upgrade & RCD_UPGRADE_SIMPLE_CIRCUITS)
+	if(the_rcd.construction_upgrades & RCD_UPGRADE_SIMPLE_CIRCUITS)
 		if(!has_electronics)
 			if(machine_stat & BROKEN)
 				to_chat(user, "<span class='warning'>[src]'s frame is too damaged to support a circuit.</span>")

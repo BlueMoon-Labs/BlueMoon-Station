@@ -228,9 +228,11 @@
 		to_chat(neo, span_warning("Диск «[name]» не настроен: активируйте его в руке и выберите способность."))
 		return BITRUNNER_GEAR_LOAD_FAILED
 
-	var/list/existing_spells = avatar.mob_spell_list
-	if(!islist(existing_spells))
-		existing_spells = list()
+	var/list/existing_spells = list()
+	if(islist(avatar.mob_spell_list))
+		existing_spells += avatar.mob_spell_list
+	if(islist(avatar.mind?.spell_list))
+		existing_spells += avatar.mind.spell_list
 	for(var/obj/effect/proc_holder/spell/existing as anything in existing_spells)
 		if(existing.type == granted_spell)
 			return BITRUNNER_GEAR_LOAD_FAILED
@@ -281,10 +283,13 @@
 	name = "bitrunning program: elite"
 	selectable_spells = list(
 		/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/bitrunning,
-		/obj/effect/proc_holder/spell/targeted/shapeshift/polar_bear,
+		/obj/effect/proc_holder/spell/targeted/shapeshift/polar_bear/bitrunning,
 	)
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/dragon/bitrunning
+	die_with_shapeshifted_form = FALSE
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/polar_bear/bitrunning
 	die_with_shapeshifted_form = FALSE
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/cheese
@@ -436,9 +441,15 @@
 /obj/structure/hololadder/Initialize(mapload, obj/machinery/quantum_server/origin)
 	. = ..()
 
-	RegisterSignal(loc, COMSIG_ATOM_ENTERED, PROC_REF(on_enter))
+	if(loc)
+		RegisterSignal(loc, COMSIG_ATOM_ENTERED, PROC_REF(on_enter))
 	server_ref = WEAKREF(origin)
 	register_context()
+
+/obj/structure/hololadder/Destroy()
+	if(loc)
+		UnregisterSignal(loc, COMSIG_ATOM_ENTERED)
+	return ..()
 
 /obj/structure/hololadder/add_context(atom/source, list/context, obj/item/held_item, mob/user)
 	. = ..()
@@ -805,11 +816,8 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 /obj/structure/closet/crate/secure/bitrunning/decrypted/proc/spawn_loot(list/completion_loot, randomize = FALSE)
 	for(var/path in completion_loot)
-		if(!ispath(path))
-			return FALSE
-
-		if(isnull(completion_loot[path]))
-			return FALSE
+		if(!ispath(path) || isnull(completion_loot[path]))
+			continue
 
 		var/count = completion_loot[path]
 		if(randomize && count > 1)
@@ -817,7 +825,6 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 		for(var/i in 1 to count)
 			new path(src)
-
 	return TRUE
 
 /obj/structure/closet/crate/secure/bitrunning/decrypted/proc/spawn_random_bonus_loot(list/loot)
@@ -863,10 +870,14 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		. += span_notice("Alt-клик — переключить режим внешности")
 
 /obj/item/disk/bitrunning/prefs/CtrlClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERY) || !user.is_holding(src))
+		return ..()
 	include_loadout = !include_loadout
 	balloon_alert(user, include_loadout ? "загрузка экипировки включена" : "загрузка экипировки отключена")
 
 /obj/item/disk/bitrunning/prefs/AltClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERY) || !user.is_holding(src))
+		return ..()
 	appearance_only = !appearance_only
 	balloon_alert(user, appearance_only ? "только внешность" : "полная копия")
 
@@ -878,6 +889,9 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	var/choice = tgui_input_list(user, "Что загрузить с выбранного персонажа?", "Настройки персонажа", list("Только внешность", "Полная копия", "Отмена"))
 	if(isnull(choice) || choice == "Отмена")
+		return
+
+	if(!user.is_holding(src))
 		return
 
 	appearance_only = (choice == "Только внешность")
@@ -1099,6 +1113,10 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	COOLDOWN_DECLARE(order_cooldown)
 
+/obj/machinery/computer/order_console/bitrunning/Initialize(mapload)
+	. = ..()
+	grocery_list = list()
+
 /obj/machinery/computer/order_console/bitrunning/update_overlays()
 	. = ..()
 	return .
@@ -1240,26 +1258,42 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		say("Банковский счёт не найден!")
 		return FALSE
 
+	if(!express && isnull(SSshuttle))
+		say("Грузовой шаттл недоступен.")
+		return FALSE
+
+	var/list/ordered_paths = list()
+	for(var/datum/orderable_item/item as anything in grocery_list)
+		var/item_path = initial(item.purchase_path)
+		if(!ispath(item_path, /atom/movable))
+			continue
+		for(var/i in 1 to grocery_list[item])
+			ordered_paths += item_path
+	if(!length(ordered_paths))
+		say("В заказе нет корректных предметов.")
+		return FALSE
+
 	var/final_cost = round(get_total_cost() * (express ? express_cost_multiplier : cargo_cost_multiplier))
 	if(!subtract_points(final_cost, card))
 		say("Извините, но у вас недостаточно [credit_type].")
 		return FALSE
 
-	var/list/ordered_paths = list()
-	for(var/datum/orderable_item/item as anything in grocery_list)
-		for(var/i in 1 to grocery_list[item])
-			ordered_paths += initial(item.purchase_path)
-
 	grocery_list.Cut()
 	COOLDOWN_START(src, order_cooldown, cooldown_time * (express ? express_cost_multiplier : 1))
 	playsound(src, 'sound/machines/chime.ogg', 35, TRUE)
 
+	var/delivered
 	if(express)
 		say("Спасибо за покупку! Капсула уже в пути.")
-		deliver_order(ordered_paths, user)
+		delivered = deliver_order(ordered_paths, user)
 	else
 		say("Заказ принят и добавлен в очередь снабжения. Ожидайте доставки на карго-шаттле.")
-		queue_cargo_order(ordered_paths, user)
+		delivered = queue_cargo_order(ordered_paths, user)
+
+	if(!delivered)
+		refund_points(final_cost, card)
+		say("Доставка не удалась. [credit_type] возвращены на счёт.")
+		return FALSE
 
 	return TRUE
 
@@ -1292,10 +1326,31 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 /obj/machinery/computer/order_console/bitrunning/proc/deliver_order(list/ordered_paths, mob/user)
 	var/turf/delivery_turf = get_turf(src)
 	if(QDELETED(src) || isnull(delivery_turf))
-		return
+		return FALSE
 	var/datum/supply_order/order = build_delivery_order(ordered_paths, user)
 	var/obj/structure/closet/supplypod/bluespacepod/pod = new()
-	new /obj/effect/pod_landingzone(delivery_turf, pod, order)
+	var/obj/structure/closet/crate/crate = order.generate(pod)
+	if(!istype(crate))
+		qdel(pod)
+		return FALSE
+	var/has_cargo = FALSE
+	for(var/atom/movable/thing as anything in crate.contents)
+		if(!istype(thing, /obj/item/paper/fluff/jobs/cargo/manifest))
+			has_cargo = TRUE
+			break
+	if(!has_cargo)
+		qdel(crate)
+		qdel(pod)
+		return FALSE
+	new /obj/effect/pod_landingzone(delivery_turf, pod, crate)
+	return TRUE
+
+/obj/machinery/computer/order_console/bitrunning/proc/refund_points(final_cost, obj/item/card/id/card)
+	var/datum/bank_account/account = card?.registered_account
+	if(isnull(account))
+		return FALSE
+	account.bitrunning_points += final_cost
+	return TRUE
 
 /obj/machinery/computer/order_console/bitrunning/proc/subtract_points(final_cost, obj/item/card/id/card)
 	var/datum/bank_account/account = card?.registered_account
@@ -1349,7 +1404,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	var/name = "Gimmick Loadout"
 	var/list/obj/effect/proc_holder/spell/granted_spells
 	var/list/obj/item/granted_items
-	var/obj/item/container_item_type = /obj/item/storage/briefcase
+	var/obj/item/container_item_type = /obj/item/storage/backpack/duffelbag
 	var/prefix_container_name = TRUE
 
 /datum/bitrunning_gimmick/proc/grant_loadout(mob/living/carbon/human/neo, mob/living/carbon/human/avatar, domain_flags)
@@ -1419,7 +1474,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	granted_items = list(
 		/obj/item/clothing/suit/bio_suit/plaguedoctorsuit,
-		/obj/item/clothing/head/bio_hood/general,
+		/obj/item/clothing/head/plaguedoctorhat/plague,
 		/obj/item/clothing/mask/gas/plaguedoctor,
 		/obj/item/storage/box/alchemist_basic_chems,
 		/obj/item/storage/box/alchemist_basic_chems,
@@ -1429,6 +1484,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 /obj/item/reagent_containers/glass/bottle/alchemist_basic
 	name = "unlabeled bottle"
+	volume = 50
 	desc = "Маленький флакон. Вы не помните, что в него налили."
 
 /obj/item/reagent_containers/glass/bottle/alchemist_basic/add_initial_reagents()
@@ -1469,6 +1525,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 /obj/item/reagent_containers/glass/bottle/alchemist_random
 	name = "skull-labeled bottle"
+	volume = 50
 	desc = "Маленький флакон. Вы не помните, что в него налили."
 
 	var/static/list/possible_adjectives = list(
@@ -1535,11 +1592,11 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/under/color/black,
 		/obj/item/clothing/shoes/sneakers/black/rogue,
-		/obj/item/clothing/mask/bandana/black,
-		/obj/item/clothing/glasses/cover/eyepatch,
+		/obj/item/clothing/mask/facescarf/rogue,
+		/obj/item/clothing/glasses/cover/eyepatch/rogue,
 		/obj/item/bedsheet/black/rogue_cape,
-		/obj/item/storage/belt/fannypack/black,
-		/obj/item/kitchen/knife/combat/survival,
+		/obj/item/storage/belt/fannypack/black/rogue,
+		/obj/item/knife/combat/survival,
 	)
 
 /obj/item/clothing/shoes/sneakers/black/rogue
@@ -1555,9 +1612,9 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		/obj/item/clothing/under/costume/singer/yellow,
 		/obj/item/clothing/shoes/singery,
 		/obj/item/rod_of_asclepius,
-		/obj/item/storage/firstaid/surgery,
-		/obj/item/roller,
-		/obj/item/reagent_containers/food/snacks/cannedpeaches,
+		/obj/item/storage/medkit/surgery,
+		/obj/item/emergency_bed,
+		/obj/item/food/canned/larvae,
 		/obj/item/reagent_containers/dropper,
 	)
 
@@ -1578,7 +1635,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/head/wizard/fake,
 		/obj/item/clothing/suit/wizrobe/fake,
-		/obj/item/clothing/glasses/cover/eyepatch,
+		/obj/item/clothing/glasses/cover/eyepatch/medical/chuuni,
 		/obj/item/staff,
 		/obj/item/toy/eightball,
 		/obj/item/storage/fancy/cigarettes/cigpack_cannabis,
@@ -1627,7 +1684,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	name = "Boxer"
 
 	granted_items = list(
-		/obj/item/clothing/gloves/boxing/modern,
+		/obj/item/clothing/gloves/boxing/evil,
 		/obj/item/clothing/under/shorts/red,
 		/obj/item/reagent_containers/food/condiment/protein,
 		/obj/item/reagent_containers/food/drinks/drinkingglass/filled/protein_blend,
@@ -1642,7 +1699,8 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	. = ..()
 	name = "protein powder"
 	desc = "Порошок для тех, кто качает не только навыки."
-	icon_state = "emptycondiment"
+	if(!reagents.total_volume)
+		icon_state = "emptycondiment"
 
 /obj/item/reagent_containers/food/drinks/drinkingglass/filled/protein_blend
 	name = "Protein Blend"
@@ -1659,7 +1717,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/shoes/wheelys,
 		/obj/item/melee/skateboard,
-		/obj/item/clothing/under/misc/poly_shirt,
+		/obj/item/clothing/suit/costume/wellworn_shirt/graphic,
 		/obj/item/clothing/head/soft/black,
 		/obj/item/clothing/shoes/sneakers/black,
 		/obj/item/storage/cans/sixenergydrink,
@@ -1671,10 +1729,10 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 
 	granted_items = list(
 		/obj/item/clothing/under/costume/kimono,
-		/obj/item/clothing/shoes/sandal,
-		/obj/item/gun/ballistic/bow,
-		/obj/item/storage/belt/quiver/full,
-		/obj/item/ammo_casing/caseless/arrow/ash,
+		/obj/item/clothing/shoes/sandal/alt,
+		/obj/item/gun/ballistic/bow/longbow,
+		/obj/item/storage/bag/quiver/endless,
+		/obj/item/ammo_casing/arrow/holy/blazing,
 	)
 
 /obj/item/storage/belt/quiver/full/PopulateContents()
@@ -1688,12 +1746,11 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 	granted_items = list(
 		/obj/item/clothing/under/misc/overalls,
 		/obj/item/clothing/suit/jacket/miljacket,
-		/obj/item/clothing/head/fishing_hat,
-		/obj/item/fishing_rod,
-		/obj/item/bait_can/worm,
+		/obj/item/clothing/head/soft/black,
 		/obj/item/clothing/shoes/jackboots,
-		/obj/item/storage/toolbox/mechanical,
-		/obj/item/grenade/iedcasing,
+		/obj/item/storage/toolbox/fishing/small,
+		/obj/item/bait_can/worm/premium,
+		/obj/item/grenade/iedcasing/spawned,
 		/obj/item/stock_parts/cell/lead,
 		/obj/item/reagent_containers/food/drinks/beer/light,
 	)
@@ -1706,7 +1763,7 @@ GLOBAL_LIST_EMPTY(bitrunning_landmarks)
 		/obj/item/clothing/shoes/laceup,
 		/obj/item/clothing/gloves/color/black,
 		/obj/item/clothing/glasses/sunglasses,
-		/obj/item/modular_computer/laptop/preset/gamer,
+		/obj/item/modular_computer/laptop/gamer,
 		/obj/item/storage/cans/sixgamerdrink,
 	)
 

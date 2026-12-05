@@ -502,7 +502,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 		"qareen" = "Кварены", // отсылко
 		"imaginary_friend" = "Воображаемый Друг",
 		"antag_training" = "Тренировка Антагониста",
-		"ipc_shell" = "Оболочки ИПЦ",
+		"synth_shell" = "Оболочки синтетиков",
 		"AICorpse" = "ИИ",
 		"robot" = "Роботы",
 		"facehugger" = "Лицехваты",

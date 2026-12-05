@@ -174,6 +174,14 @@
 	sheet.register()
 	TEST_ASSERT_EQUAL(json_encode(sheet.oversized_icon_classes()), json_encode(oversized), "карта размеров после пересборки разошлась с исходной")
 
+/datum/unit_test/research_design_sprite_selectors/Run()
+	var/datum/asset/spritesheet_batched/research_designs/sheet = get_asset_datum(/datum/asset/spritesheet_batched/research_designs)
+	for(var/id in list("41_rubber", "410_rubber", "power control", "mining drill"))
+		var/list/sprite = sheet.sprites[id]
+		TEST_ASSERT_NOTNULL(sprite, "нет спрайта чертежа [id]")
+		TEST_ASSERT_EQUAL(sheet.sprite_css_selector(sprite["size_id"], id), ".[sheet.icon_size_id(id)]\[data-design-id=\"[id]\"\]", "неверный селектор спрайта [id]")
+	TEST_ASSERT_EQUAL(sheet.sprite_css_selector("32x32", "multitool"), ".design32x32.multitool", "изменился селектор обычного чертежа")
+
 /**
  * Тот же лист, но по отложенному пути (yield = TRUE) - так его собирает
  * SSasset_loading в лобби. Под UNIT_TESTS отложенная сборка выключена, поэтому в

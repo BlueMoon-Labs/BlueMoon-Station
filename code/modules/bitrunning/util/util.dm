@@ -183,10 +183,13 @@
 			return FALSE
 	return TRUE
 
-/mob/living/simple_animal/hostile/megafauna/proc/make_virtual_megafauna()
+/mob/living/simple_animal/hostile/megafauna/proc/make_virtual_megafauna(obj/machinery/quantum_server/domain_server)
 	true_spawn = FALSE
 
 	loot = list(/obj/structure/closet/crate/secure/bitrunning/encrypted)
+
+	if(domain_server)
+		virtual_domain_server = WEAKREF(domain_server)
 
 /mob/living/carbon/proc/make_virtual_mob()
 	add_traits(list(

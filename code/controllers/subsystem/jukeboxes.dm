@@ -24,6 +24,10 @@
 #define JUKE_START 9
 /// REALTIMEOFDAY старта трека - основной отсчёт для подхвата опоздавшего слушателя
 #define JUKE_START_REAL 10
+/// Множитель громкости для кроссфейда
+#define JUKE_GAIN 11
+/// Стартовое смещение в секундах
+#define JUKE_OFFSET 12
 
 /// Радиус, за пределами которого джукбокс слышно только внутри его собственной зоны
 #define JUKEBOX_HEARING_RANGE 7
@@ -52,6 +56,10 @@ SUBSYSTEM_DEF(jukeboxes)
 	name = "Jukeboxes"
 	wait = 5
 	priority = FIRE_PRIORITY_SOUND_LOOPS
+	/// Сколько кроссфейдов сейчас идёт
+	var/crossfade_timers = 0
+	/// Штатный интервал fire()
+	var/default_wait = 5
 	var/list/songs = list()
 	var/list/song_names = list()
 	var/list/songs_by_name = list()
@@ -64,6 +72,17 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/song_length = 0
 	var/song_beat = 0
 	var/song_associated_id = null
+	/// BPM из metadata.json.
+	var/bpm = 0
+	var/bpm_confidence = 0
+	var/beat_offset_ds = 0
+	var/lead_silence_ds = 0
+	var/tail_silence_ds = 0
+	var/intro_start_ds = 0
+	var/outro_start_ds = 0
+	var/metadata_loaded = FALSE
+	var/play_start_ds = 0
+	var/play_end_ds = 0
 
 /datum/track/New(name, path, length, beat, assocID)
 	song_name = name
@@ -71,6 +90,34 @@ SUBSYSTEM_DEF(jukeboxes)
 	song_length = length
 	song_beat = beat
 	song_associated_id = assocID
+	recompute_play_window()
+
+/// Пересчитывает окно воспроизведения по метаданным
+/datum/track/proc/recompute_play_window()
+	if(song_length <= 0)
+		play_start_ds = 0
+		play_end_ds = 0
+		return
+	var/start = intro_start_ds
+	var/end = outro_start_ds
+	if(!metadata_loaded || end <= start)
+		end = song_length
+	if(end <= start)
+		end = song_length
+
+	if(bpm > 0 && bpm_confidence >= 0.1)
+		var/beat_ds = 600 / bpm
+		var/first_beat = beat_offset_ds
+		if(first_beat < start)
+			first_beat = beat_offset_ds + ceil((start - beat_offset_ds) / beat_ds) * beat_ds
+		if(first_beat >= 0 && first_beat < end - 10)
+			start = first_beat
+
+	play_start_ds = clamp(round(start), 0, max(song_length - 1, 0))
+	play_end_ds = clamp(round(end), play_start_ds + 1, song_length)
+	if(play_end_ds <= play_start_ds)
+		play_start_ds = 0
+		play_end_ds = song_length
 
 /datum/controller/subsystem/jukeboxes/proc/jukebox_sound_enabled(mob/M, personal = FALSE)
 	if(!M.client?.prefs)
@@ -90,14 +137,14 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/sound/song_to_init = sound(T.song_path)
 	freejukeboxchannels -= channeltoreserve
 	var/list/sent_to = list() // Кому ресурс уже ушёл; остальным он досылается в fire(), когда подойдут
-	var/list/youvegotafreejukebox = list(T, channeltoreserve, jukebox, jukefalloff, song_to_init, personal, sent_to, one_area_play, world.time, REALTIMEOFDAY)
+	var/list/youvegotafreejukebox = list(T, channeltoreserve, jukebox, jukefalloff, song_to_init, personal, sent_to, one_area_play, world.time, REALTIMEOFDAY, 1, T.play_start_ds / 10)
 
 	song_to_init.status = SOUND_MUTE
 	song_to_init.environment = 7
 	song_to_init.channel = channeltoreserve
 	song_to_init.volume = 1
 	song_to_init.falloff = jukefalloff
-	song_to_init.echo = list(0, null, -10000, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, null, null)
+	song_to_init.echo = list(0, null, -10000, null, null, null, null, null, null, null, null, null, null, 0, 1, 1, null, null)
 
 	activejukeboxes.len++
 	activejukeboxes[activejukeboxes.len] = youvegotafreejukebox
@@ -106,7 +153,7 @@ SUBSYSTEM_DEF(jukeboxes)
 	// остальным fire() дошлёт по факту входа в радиус.
 	var/turf/juke_turf = get_turf(jukebox)
 	var/list/audible_zlevels = juke_turf ? SSmapping.get_connected_levels(juke_turf.z) : list()
-	var/list/hearerscache = jukebox_hearers(jukebox)
+	song_to_init.offset = T.play_start_ds / 10
 	for(var/mob/M in GLOB.player_list)
 		if(!M.client)
 			continue
@@ -116,10 +163,11 @@ SUBSYSTEM_DEF(jukeboxes)
 			continue
 		if(!jukebox_area_allows(M, jukebox, one_area_play))
 			continue
-		if(get_area(M) != juke_area && !(M in hearerscache) && !jukebox_within_earshot(juke_turf, get_turf(M), jukefalloff, audible_zlevels, personal))
+		if(get_area(M) != juke_area && (!juke_turf || get_dist(get_turf(M), juke_turf) > JUKEBOX_HEARING_RANGE) && !jukebox_within_earshot(juke_turf, get_turf(M), jukefalloff, audible_zlevels, personal))
 			continue
 		SEND_SOUND(M, song_to_init)
 		sent_to[M.ckey] = TRUE
+	song_to_init.offset = null
 	return activejukeboxes.len
 
 /// Кто слышит джукбокс напрямую. От турфа, а не от самого предмета: hearers() от вещи в руках
@@ -220,9 +268,9 @@ SUBSYSTEM_DEF(jukeboxes)
 	return 0
 
 /// Смещение для того, кто подключается к уже играющему треку: он должен услышать ту же секунду,
-/// что и остальные, а не начало файла.
-/datum/controller/subsystem/jukeboxes/proc/set_catchup_offset(sound/song, real_start_time, world_start_time)
-	song.offset = jukebox_catchup_seconds(real_start_time, world_start_time)
+/// что и остальные, а не начало файла. base_offset_s - пропущенная ведущая тишина.
+/datum/controller/subsystem/jukeboxes/proc/set_catchup_offset(sound/song, real_start_time, world_start_time, base_offset_s = 0)
+	song.offset = base_offset_s + jukebox_catchup_seconds(real_start_time, world_start_time)
 
 /// Всё, что SOUND_UPDATE меняет у слушателя. Совпала строка с прошлой отправкой - слать нечего.
 /proc/jukebox_listener_state(sound/song, sent_volume)
@@ -244,6 +292,31 @@ SUBSYSTEM_DEF(jukeboxes)
 			activejukeboxes[IDtoupdate][JUKE_BOX] = jukebox
 		if(!isnull(jukefalloff))
 			activejukeboxes[IDtoupdate][JUKE_FALLOFF] = jukefalloff
+
+/// Меняет только кроссфейд-громкость записи трека
+/datum/controller/subsystem/jukeboxes/proc/setjukeboxgain(list/jukeinfo, gain)
+	if(!islist(jukeinfo))
+		return
+	jukeinfo[JUKE_GAIN] = clamp(gain, 0, 1)
+
+/// Удаляет запись по самой ссылке, а не по индексу
+/datum/controller/subsystem/jukeboxes/proc/removejukebox_info(list/jukeinfo)
+	if(!islist(jukeinfo))
+		return FALSE
+	var/index = activejukeboxes.Find(jukeinfo)
+	if(!index)
+		return FALSE
+	return removejukebox(index)
+
+/datum/controller/subsystem/jukeboxes/proc/begin_crossfade_timing()
+	crossfade_timers++
+	wait = 1
+	next_fire = min(next_fire, world.time)
+
+/datum/controller/subsystem/jukeboxes/proc/end_crossfade_timing()
+	crossfade_timers = max(crossfade_timers - 1, 0)
+	if(!crossfade_timers)
+		wait = default_wait
 
 /datum/controller/subsystem/jukeboxes/proc/removejukebox(IDtoremove)
 	if(!IDtoremove)
@@ -290,7 +363,52 @@ SUBSYSTEM_DEF(jukeboxes)
 		song_names += T.song_name
 		songs_by_name[T.song_name] = T
 
+	load_track_metadata()
 	return ..()
+
+/// Читает config/jukebox_music/metadata.json, сгенерированный
+/// tools/jukebox_metadata/analyzer.py. Если файла нет или он пуст - остаются
+/// значения из имени файла, и кроссфейд работает по старым правилам.
+/datum/controller/subsystem/jukeboxes/proc/load_track_metadata(metadata_path = "config/jukebox_music/metadata.json")
+	if(!fexists(metadata_path))
+		return
+	var/raw = file2text(metadata_path)
+	if(!raw)
+		return
+	var/list/data
+	try
+		data = r_json_decode(raw)
+	catch
+		data = null
+	if(!islist(data))
+		data = safe_json_decode(raw, null)
+	if(!islist(data))
+		return
+	var/list/tracks = data["tracks"]
+	if(!islist(tracks))
+		return
+	for(var/metadata_name in tracks)
+		// metadata.json ключуется именем файла
+		var/list/name_parts = splittext(metadata_name, "+")
+		var/track_name = name_parts[1]
+		var/datum/track/T = songs_by_name[track_name]
+		if(!T)
+			continue
+		var/list/entry = tracks[metadata_name]
+		if(!islist(entry) || entry["error"])
+			continue
+		var/duration = entry["duration_ds"]
+		if(isnum(duration) && duration > 0)
+			T.song_length = duration
+		T.bpm = max(0, entry["bpm"] || 0)
+		T.bpm_confidence = clamp(entry["bpm_confidence"] || 0, 0, 1)
+		T.beat_offset_ds = max(0, entry["beat_offset_ds"] || 0)
+		T.lead_silence_ds = max(0, entry["lead_silence_ds"] || 0)
+		T.tail_silence_ds = max(0, entry["tail_silence_ds"] || 0)
+		T.intro_start_ds = max(0, entry["intro_start_ds"] || 0)
+		T.outro_start_ds = max(0, entry["outro_start_ds"] || 0)
+		T.metadata_loaded = TRUE
+		T.recompute_play_window()
 
 /// Creates audio channels for jukeboxes to use, run first to prevent init failing to fill this
 /datum/controller/subsystem/jukeboxes/proc/init_channels()
@@ -329,6 +447,7 @@ SUBSYSTEM_DEF(jukeboxes)
 		return FALSE
 	track_datum.song_beat = track_beat
 	track_datum.song_associated_id = LAZYACCESS(track_data, TRACK_ID) || track_name
+	track_datum.recompute_play_window()
 	return track_datum
 
 
@@ -357,7 +476,6 @@ SUBSYSTEM_DEF(jukeboxes)
 		var/personal = jukeinfo[JUKE_PERSONAL]
 		var/sound/song_played = jukeinfo[JUKE_SOUND]
 		var/area/currentarea = get_area(jukebox)
-		var/list/hearerscache = jukebox_hearers(jukebox)
 		var/list/sent_to = jukeinfo[JUKE_SENT]
 		// Ограничение зоны берётся по ТЕКУЩЕЙ зоне, а не по той, где трек включили: переносную
 		// шкатулку выносят из номера отеля в руках, и застывшее ограничение навсегда запирало
@@ -368,8 +486,12 @@ SUBSYSTEM_DEF(jukeboxes)
 		var/start_time = jukeinfo[JUKE_START]
 		var/real_start_time = jukeinfo[JUKE_START_REAL]
 		var/targetfalloff = jukeinfo[JUKE_FALLOFF]
+		var/base_offset_s = jukeinfo[JUKE_OFFSET] || 0
 		var/mixes = ((targetfalloff*250)-750)
 		var/base_volume = min((targetfalloff * 50), 100)
+		var/crossfade_gain = jukeinfo[JUKE_GAIN]
+		if(!isnum(crossfade_gain))
+			crossfade_gain = 1
 		var/inrange
 		var/audible
 		var/pressure_factor
@@ -417,9 +539,7 @@ SUBSYSTEM_DEF(jukeboxes)
 				if(istype(hearer_env))
 					pressure_factor = min(source_pressure, hearer_env.return_pressure())
 				if(pressure_factor && targetfalloff && M.can_hear() && (hearerturf.z in audible_zlevels))
-					if(get_area(hearerturf) == currentarea)
-						inrange = TRUE
-					else if(M in hearerscache)
+					if(get_area(hearerturf) == currentarea || get_dist(hearerturf, currentturf) <= JUKEBOX_HEARING_RANGE)
 						inrange = TRUE
 
 					song_played.x = JUKEBOX_SOUND_X(currentturf, hearerturf)
@@ -439,10 +559,10 @@ SUBSYSTEM_DEF(jukeboxes)
 					continue
 				first_send = TRUE
 				song_played.status = 0 // Обычный старт, а не обновление уже играющего канала
-				set_catchup_offset(song_played, real_start_time, start_time) // Подхватываем с той же секунды, что слышат остальные
+				set_catchup_offset(song_played, real_start_time, start_time, base_offset_s) // Подхватываем с той же секунды, что слышат остальные
 			var/juke_vol = M.client?.prefs?.get_sound_volume(personal ? "personal_jukeboxes" : "jukeboxes")
 			var/original_volume = song_played.volume
-			var/sent_volume = round(original_volume * juke_vol / 100)
+			var/sent_volume = round(original_volume * juke_vol / 100 * crossfade_gain)
 			// В sent_to лежит последнее отправленное состояние: одинаковый SOUND_UPDATE клиенту не нужен
 			var/listener_state = jukebox_listener_state(song_played, sent_volume)
 			if(!first_send && sent_to[M.ckey] == listener_state)
@@ -470,6 +590,8 @@ SUBSYSTEM_DEF(jukeboxes)
 #undef JUKE_AREA_LIMIT
 #undef JUKE_START
 #undef JUKE_START_REAL
+#undef JUKE_GAIN
+#undef JUKE_OFFSET
 
 #undef JUKEBOX_HEARING_RANGE
 #undef JUKEBOX_AUDIBLE_GAIN

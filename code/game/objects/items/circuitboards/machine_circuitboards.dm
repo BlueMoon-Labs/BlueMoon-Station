@@ -917,10 +917,10 @@
 		/obj/item/reagent_containers/glass/beaker = 2,
 		/obj/item/stack/sheet/glass = 1)
 
-/obj/item/circuitboard/machine/ipc_constructor
+/obj/item/circuitboard/machine/synth_constructor
 	name = "Synthetic Constructor (Machine Board)"
 	icon_state = "medical"
-	build_path = /obj/machinery/ipc_constructor
+	build_path = /obj/machinery/synth_constructor
 	req_components = list(
 		/obj/item/stock_parts/matter_bin = 5,
 		/obj/item/stock_parts/capacitor = 2,

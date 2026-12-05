@@ -91,8 +91,7 @@
 
 	// SFX
 	if(user.client)
-		if(CHECK_BITFIELD(user.client.prefs.sound_toggles, SOUND_BUTTONS))
-			SEND_SOUND(user, sound(get_sfx(SFX_REMOTE_ACTION) || get_sfx(SFX_TERMINAL_TYPE), volume = 60))
+		user.playsound_local(user, get_sfx(SFX_REMOTE_ACTION) || get_sfx(SFX_TERMINAL_TYPE), 60, FALSE, sound_id = "buttons")
 		transform = turn(matrix() * 0.9, pick(-8, 8))
 		alpha = 200
 		animate(src, transform = matrix(), time = 0.4 SECONDS, alpha = 255)

@@ -67,7 +67,7 @@ export const Who = (props) => {
             {filteredTotalPlayers && (
               <Section>
                 <WhoCollapsible
-                  title={'Players - ' + filteredTotalPlayers.length}
+                  title={'Players - ' + (base_data?.total_players_count ?? filteredTotalPlayers.length)}
                   color="good"
                 >
                   <Box>

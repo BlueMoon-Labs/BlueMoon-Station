@@ -35,7 +35,7 @@ SUBSYSTEM_DEF(ambience)
 			continue
 
 		if(ambience_listening_clients[client_iterator] > world.time)
-			if(!(current_area.forced_ambience && (client_old_areas?[client_iterator] != current_area) && prob(5)))
+			if(!(current_area.forced_ambience && (client_old_areas?[client_iterator] != current_area) && prob(0.25)))
 				continue
 
 		var/list/ambient_tracks = current_area.ambientsounds
@@ -44,11 +44,11 @@ SUBSYSTEM_DEF(ambience)
 			var/obj/machinery/quantum_server/server = avatar_connection?.server_ref?.resolve()
 			var/datum/lazy_template/virtual_domain/domain = server?.generated_domain
 			var/list/domain_tracks = domain?.ambient_sounds
-			if(domain_tracks?.len)
+			if(istype(domain_tracks, /list) && domain_tracks.len)
 				ambient_tracks = domain_tracks
 
 		//Run play_ambience() on the client-mob and set a cooldown
-		ambience_listening_clients[client_iterator] = world.time + current_area.play_ambience(client_mob, ambient_tracks?.len ? pick(ambient_tracks) : null)
+		ambience_listening_clients[client_iterator] = world.time + current_area.play_ambience(client_mob, istype(ambient_tracks, /list) && ambient_tracks.len ? pick(ambient_tracks) : null)
 
 		//We REALLY don't want runtimes in SSambience
 		if(client_iterator)
@@ -59,14 +59,23 @@ SUBSYSTEM_DEF(ambience)
 
 ///Attempts to play an ambient sound to a mob, returning the cooldown in deciseconds
 /area/proc/play_ambience(mob/M, sound/override_sound, volume = 27)
-	var/sound/new_sound = override_sound || pick(ambientsounds)
-	var/pref_vol = M.client?.prefs?.get_sound_volume("ambience") || volume
+	var/sound/new_sound = override_sound || (istype(ambientsounds, /list) && ambientsounds.len ? pick(ambientsounds) : null)
+	var/pref_vol = M.client?.prefs?.get_sound_volume("ambience")
+	if(isnull(pref_vol))
+		pref_vol = volume
 	new_sound = sound(new_sound, repeat = 0, wait = 0, volume = pref_vol, channel = CHANNEL_AMBIENCE)
-	SEND_SOUND(M, new_sound)
+	new_sound.environment = SOUND_ENVIRONMENT_GENERIC
+	new_sound.echo = M.client ? M.client.get_reverb_echo(M) : sound_echo_for(0, 0)
+	if(M.client)
+		M.client.play_ambience_crossfade(M, new_sound, pref_vol, 6 SECONDS)
+	else
+		SEND_SOUND(M, new_sound)
 
-	return rand(min_ambience_cooldown, max_ambience_cooldown)
+	// Кроссфейд эмбиента, он короче намного проще чем в джубоксах.
+	return max(rand(min_ambience_cooldown, max_ambience_cooldown), 7 SECONDS)
 
 /datum/controller/subsystem/ambience/proc/remove_ambience_client(client/to_remove)
+	to_remove?.stop_ambience_channels()
 	ambience_listening_clients -= to_remove
 	client_old_areas -= to_remove
 	currentrun -= to_remove

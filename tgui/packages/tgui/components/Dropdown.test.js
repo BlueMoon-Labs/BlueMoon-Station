@@ -269,9 +269,9 @@ describe('Dropdown', () => {
     expect(getControl(container).textContent).toContain('b');
   });
 
-  // options приходит из окон как есть: ComplexModal.js, IPCConstructor.js и
-  // MailAdminPanel.js умеют положить туда не-массив. Поиск подписи живёт в
-  // render(), поэтому такой вызов ронял бы всё окно, а не только клик.
+  // options приходит из окон как есть: ComplexModal.js и MailAdminPanel.js
+  // умеют положить туда не-массив. Поиск подписи живёт в render(), поэтому
+  // такой вызов ронял бы всё окно, а не только клик.
   test('не-массив в options не роняет рендер', () => {
     const { container } = render(
       <Dropdown

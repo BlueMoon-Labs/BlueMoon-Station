@@ -7720,9 +7720,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "cca" = (
 /obj/item/clothing/suit/hazardvest,
@@ -12578,9 +12576,7 @@
 /turf/open/floor/carpet/red,
 /area/service/theater)
 "dnW" = (
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "dnZ" = (
 /obj/machinery/recharger,
@@ -31129,9 +31125,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg2"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "icl" = (
 /obj/structure/window/reinforced{
@@ -42658,9 +42652,7 @@
 /turf/open/floor/carpet,
 /area/service/chapel)
 "lmD" = (
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "lmJ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -43223,9 +43215,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "ltj" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -46448,9 +46438,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "mkc" = (
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -47668,9 +47656,7 @@
 	icon_state = "4-8"
 	},
 /obj/item/shard,
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "mAw" = (
 /obj/effect/turf_decal/siding/blue/end{
@@ -62542,9 +62528,7 @@
 /area/medical/cryo)
 "qzF" = (
 /obj/item/shard,
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg2"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "qzL" = (
 /obj/structure/cable/yellow{

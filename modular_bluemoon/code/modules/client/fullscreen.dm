@@ -10,7 +10,7 @@
 /datum/keybinding/client/fullscreen_toggle
 	hotkey_keys = list("F11")
 	name = "fullscreen_toggle"
-	full_name = "Fullscreen"
+	full_name = "Переключить полноэкранный режим"
 	description = "Разворачивает игру на весь экран, либо сворачивает обратно в нормальное положение."
 	keybind_signal = COMSIG_KB_CLIENT_FULLSCREEN
 

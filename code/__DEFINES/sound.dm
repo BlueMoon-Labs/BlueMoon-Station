@@ -13,6 +13,8 @@
 #define CHANNEL_JUSTICAR_ARK 1021
 #define CHANNEL_HEARTBEAT 1020 //sound channel for heartbeats
 #define CHANNEL_AMBIENCE 1019
+/// Второй канал для кроссфейда
+#define CHANNEL_AMBIENCE_ALT 993
 #define CHANNEL_BUZZ 1018
 #define CHANNEL_BICYCLE 1017
 //CIT CHANNELS - TRY NOT TO REGRESS
@@ -22,7 +24,7 @@
 //Reactor Channel
 #define CHANNEL_REACTOR_ALERT 1013 // Is that radiation I hear? (ported from hyper)
 #define CHANNEL_JUKEBOX 1012
-#define CHANNEL_JUKEBOX_START 993
+#define CHANNEL_JUKEBOX_START 994
 // Tetris arcade music для работы лимита канала.
 #define CHANNEL_TETRIS_MUSIC 992
 #define CHANNEL_ELEVATOR 991
@@ -882,8 +884,8 @@ GLOBAL_LIST_EMPTY(sfx_datum_by_key)
 #define SFX_REMOTE_ACTION "remote_action"
 #define SFX_WRITING_PEN "writing_pen"
 
-/// Сколько разных пар (envdry, envwet) держит кэш эха sound_echo_for(). Пар в коде ровно
-/// две: дефолтная и та, что подставляет audiovisual_redirect. Запас - на звук с ручным
-/// ревербом; всё сверх запаса строится как раньше, и это оставляет кэш ограниченным при
-/// любом вызывающем.
+/// Сколько разных пар (envdry, envwet) держит кэш эха sound_echo_for(). Пар в коде
+/// несколько: дефолтная, redirect и opt-in reverb. Запас - на звук с ручным ревербом;
+/// всё сверх запаса строится как раньше, и это оставляет кэш ограниченным при любом
+/// вызывающем.
 #define SOUND_ECHO_CACHE_MAX 16

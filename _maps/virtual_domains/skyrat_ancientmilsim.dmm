@@ -1,4 +1,26 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/turf/open/floor/plating,
+/area/virtual_domain/ancient_milsim/snpc_garage)
+"ab" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/toilet,
+/obj/machinery/light/small/dim/directional/north,
+/turf/open/floor/plasteel,
+/area/virtual_domain/ancient_milsim/snpc_toilet)
+"ac" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/chair{
+	dir = 1
+	},
+/turf/open/floor/plasteel,
+/area/virtual_domain/ancient_milsim/snpc_cafe)
+"ad" = (
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/structure/chair/stool/bar/directional/south,
+/turf/open/floor/carpet/red,
+/area/virtual_domain/ancient_milsim/snpc_bar)
 "al" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/plasteel,
@@ -127,10 +149,6 @@
 /obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-"ec" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_garage)
 "ed" = (
 /obj/effect/baseturf_helper/virtual_domain,
 /obj/machinery/door/poddoor/ancient_milsim{
@@ -145,10 +163,6 @@
 "er" = (
 /turf/closed/indestructible/rock,
 /area/virtual_domain)
-"et" = (
-/obj/structure/chair/stool/bar/directional/south,
-/turf/open/floor/carpet/red,
-/area/virtual_domain/ancient_milsim/snpc_bar)
 "eC" = (
 /obj/structure/chair/stool/directional/south,
 /turf/open/floor/plasteel/dark,
@@ -160,9 +174,6 @@
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "eF" = (
 /turf/closed/wall/r_wall,
-/area/virtual_domain/ancient_milsim/snpc_garage)
-"eJ" = (
-/turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "eQ" = (
 /obj/structure/flora/bush/flowers_br/style_random,
@@ -179,10 +190,6 @@
 /obj/machinery/light/floor,
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
-"ft" = (
-/obj/machinery/door/airlock/multi_tile/glass,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/hallway)
 "fu" = (
 /obj/machinery/door/airlock/multi_tile/metal{
 	dir = 8
@@ -262,10 +269,6 @@
 "hZ" = (
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/entrance)
-"ie" = (
-/obj/item/paper/crumpled,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "im" = (
 /obj/item/grown/log,
 /obj/item/grown/log,
@@ -278,10 +281,6 @@
 /obj/structure/barricade/sandbags,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/hallway)
-"iw" = (
-/obj/item/paper,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "iz" = (
 /obj/structure/table,
 /obj/item/storage/firstaid/regular,
@@ -301,12 +300,6 @@
 /obj/item/paper_bin,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/atrium)
-"iW" = (
-/obj/structure/chair{
-	dir = 1
-	},
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_cafe)
 "iZ" = (
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/snpc_garage)
@@ -381,10 +374,6 @@
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-"kC" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plating/dirt,
-/area/virtual_domain/ancient_milsim/loot_camp)
 "kJ" = (
 /obj/structure/chair/stool/directional/west,
 /turf/open/floor/plating/dirt,
@@ -465,10 +454,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
-"mZ" = (
-/obj/structure/reagent_dispensers/fueltank,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_garage)
 "ne" = (
 /obj/structure/toilet,
 /obj/machinery/light/small/dim/directional/north,
@@ -483,10 +468,6 @@
 "nu" = (
 /turf/closed/indestructible/binary,
 /area/template_noop)
-"nw" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_garage)
 "nA" = (
 /obj/machinery/door/poddoor/ancient_milsim{
 	id = "engagement_control"
@@ -503,10 +484,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-"nM" = (
-/obj/item/storage/box,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_cafe)
 "nQ" = (
 /obj/item/grenade/mirage,
 /obj/effect/landmark/bitrunning/mob_segment,
@@ -635,10 +612,6 @@
 /obj/structure/bonfire/prelit,
 /turf/open/floor/grass/fairy,
 /area/virtual_domain/protected_space/ancient_milsim)
-"rb" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plating/dirt,
-/area/virtual_domain/ancient_milsim/loot_camp)
 "re" = (
 /obj/item/instrument/guitar,
 /turf/open/floor/carpet/red,
@@ -667,7 +640,7 @@
 /area/virtual_domain/ancient_milsim/snpc_cafe)
 "rO" = (
 /obj/structure/rack/shelf,
-/obj/item/gun/ballistic/revolver/shotgun_revolver,
+/obj/item/gun/ballistic/revolver/Misericordia/bobr,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
 "rP" = (
@@ -825,9 +798,6 @@
 /obj/structure/sign/poster/random/directional/west,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
-"va" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/hallway)
 "vd" = (
 /obj/structure/chair/office,
 /turf/open/floor/plasteel,
@@ -913,11 +883,6 @@
 /obj/item/tape/ruins/ancient_milsim/devlog_three,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/loot_camp)
-"wx" = (
-/turf/open/floor/plasteel{
-	dir = 1
-	},
-/area/virtual_domain/ancient_milsim/atrium)
 "wy" = (
 /obj/structure/table/wood,
 /obj/item/gun/energy/laser{
@@ -929,10 +894,6 @@
 "wz" = (
 /obj/structure/flora/tree/stump,
 /turf/open/floor/grass,
-/area/virtual_domain/ancient_milsim/loot_camp)
-"wQ" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "wZ" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -966,13 +927,6 @@
 /area/virtual_domain/ancient_milsim/loot_camp)
 "yh" = (
 /turf/closed/wall/r_wall,
-/area/virtual_domain/ancient_milsim/maintenance)
-"yl" = (
-/obj/structure/rack{
-	density = 1;
-	anchored = 1
-	},
-/turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/maintenance)
 "yn" = (
 /obj/effect/spawner/lootdrop/trashbin,
@@ -1095,10 +1049,6 @@
 "Bs" = (
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/snpc_cafe)
-"BO" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plating/dirt,
-/area/virtual_domain/ancient_milsim/loot_camp)
 "Cd" = (
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
@@ -1180,12 +1130,11 @@
 /obj/item/gun/ballistic/automatic/pistol,
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/loot_camp)
-"Dw" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_garage)
 "Dy" = (
-/obj/structure/sink/directional/north,
 /obj/structure/mirror/directional/south,
+/obj/structure/sink{
+	dir = 1
+	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_toilet)
 "DE" = (
@@ -1301,9 +1250,6 @@
 /obj/effect/spawner/random/contraband/grenades/dangerous,
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-"Fv" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "FG" = (
 /obj/item/storage/toolbox/emergency/turret,
 /turf/open/floor/plating,
@@ -1402,11 +1348,6 @@
 	dir = 1
 	},
 /area/virtual_domain/ancient_milsim/atrium)
-"Ib" = (
-/obj/structure/toilet,
-/obj/machinery/light/small/dim/directional/north,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_toilet)
 "Ir" = (
 /obj/machinery/door/airlock/multi_tile/glass,
 /turf/open/floor/plasteel,
@@ -1421,13 +1362,6 @@
 	},
 /turf/open/floor/grass,
 /area/virtual_domain/ancient_milsim/snpc_ground)
-"Iy" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plating/dirt,
-/area/virtual_domain/ancient_milsim/loot_camp)
-"Iz" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "IH" = (
 /obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/plasteel{
@@ -1453,10 +1387,6 @@
 /obj/effect/landmark/bitrunning/curiosity_spawn,
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/loot_camp)
-"Jn" = (
-/obj/structure/barricade/sandbags,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "Jq" = (
 /obj/effect/baseturf_helper/virtual_domain,
 /turf/closed/wall/r_wall,
@@ -1479,10 +1409,6 @@
 	},
 /turf/open/indestructible/bitrunning_transport,
 /area/virtual_domain/safehouse)
-"JZ" = (
-/obj/effect/spawner/random/contraband/grenades/dangerous,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/atrium)
 "Kf" = (
 /obj/effect/spawner/lootdrop/trashbin,
 /turf/open/floor/plasteel,
@@ -1670,10 +1596,6 @@
 /obj/structure/sign/poster/random/directional/west,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_hallway)
-"PE" = (
-/obj/machinery/door/airlock/public/glass,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_exit)
 "PM" = (
 /obj/effect/spawner/lootdrop/trashbin,
 /obj/machinery/light/directional/south,
@@ -1755,10 +1677,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/loot_camp)
-"Rq" = (
-/obj/structure/reagent_dispensers/fueltank,
-/turf/open/floor/plating,
-/area/virtual_domain/ancient_milsim/maintenance)
 "Rv" = (
 /obj/effect/landmark/bitrunning/mob_segment,
 /turf/open/floor/plating,
@@ -1937,7 +1855,8 @@
 /area/virtual_domain/ancient_milsim/atrium)
 "VC" = (
 /obj/machinery/dryer{
-	pixel_y = -26
+	pixel_y = -26;
+	dir = 1
 	},
 /obj/item/keycard,
 /turf/open/floor/plasteel,
@@ -2066,28 +1985,6 @@
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_garage)
-"aa" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
-/turf/open/floor/plating,
-/area/virtual_domain/ancient_milsim/snpc_garage)
-"ab" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
-/obj/structure/toilet,
-/obj/machinery/light/small/dim/directional/north,
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_toilet)
-"ac" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
-/obj/structure/chair{
-	dir = 1
-	},
-/turf/open/floor/plasteel,
-/area/virtual_domain/ancient_milsim/snpc_cafe)
-"ad" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
-/obj/structure/chair/stool/bar/directional/south,
-/turf/open/floor/carpet/red,
-/area/virtual_domain/ancient_milsim/snpc_bar)
 
 (1,1,1) = {"
 nu
@@ -2295,12 +2192,12 @@ Hq
 Cd
 eF
 ZY
-nw
+zf
 eE
-nw
-nw
-mZ
-mZ
+zf
+zf
+ZY
+ZY
 AE
 ea
 gE
@@ -2420,7 +2317,7 @@ Gd
 Gd
 Gd
 gE
-ec
+zf
 eF
 er
 Uz
@@ -2878,7 +2775,7 @@ Ue
 Nl
 oz
 FO
-Dw
+gE
 Hk
 Hk
 gE
@@ -3179,7 +3076,7 @@ Ox
 Ox
 JM
 sV
-nM
+DW
 sX
 sX
 sX
@@ -3241,7 +3138,7 @@ yt
 TD
 sX
 TD
-iW
+Fq
 IS
 kX
 kX
@@ -3413,7 +3310,7 @@ Dk
 sX
 rx
 qD
-nM
+DW
 jc
 Yd
 IS
@@ -3473,7 +3370,7 @@ lX
 rK
 MU
 hH
-iW
+Fq
 IS
 kX
 kX
@@ -3817,7 +3714,7 @@ sY
 PS
 uz
 uz
-PE
+sa
 uz
 er
 Uz
@@ -4201,7 +4098,7 @@ yh
 yh
 yh
 yh
-yl
+yv
 oj
 oj
 go
@@ -4328,7 +4225,7 @@ go
 GR
 Ia
 ek
-Iz
+DO
 hp
 Qr
 IH
@@ -4375,7 +4272,7 @@ Lr
 Lr
 Bg
 yh
-Rq
+EW
 Is
 QF
 go
@@ -4385,10 +4282,10 @@ aO
 lf
 Jk
 ek
-JZ
-Iz
-Iz
-Iz
+Jk
+DO
+DO
+DO
 hp
 ly
 Ku
@@ -4442,12 +4339,12 @@ go
 lf
 go
 al
-Iz
+DO
 Kf
-Jn
+Gl
 Dj
-Iz
-Iz
+DO
+DO
 Gl
 HT
 hZ
@@ -4491,7 +4388,7 @@ OA
 Lr
 Lr
 yh
-yl
+yv
 oj
 vr
 VX
@@ -4504,9 +4401,9 @@ LI
 co
 vd
 dw
-Iz
-Iz
-Fv
+DO
+DO
+DO
 iO
 hZ
 hZ
@@ -4558,14 +4455,14 @@ yh
 yh
 yh
 XS
-Iz
-ie
+DO
+LI
 El
 dw
-Iz
-Iz
+DO
+DO
 Gl
-Iz
+DO
 hZ
 hZ
 hZ
@@ -4600,7 +4497,7 @@ QP
 QP
 QP
 QP
-ft
+Ir
 dC
 WG
 Kl
@@ -4618,10 +4515,10 @@ Ir
 ot
 Ey
 iU
-Jn
+Gl
 OI
-Iz
-Iz
+DO
+DO
 Gl
 HT
 hZ
@@ -4658,7 +4555,7 @@ QP
 QP
 QP
 QP
-va
+dC
 dC
 dC
 dC
@@ -4673,12 +4570,12 @@ dC
 dC
 dC
 dC
-Fv
-Iz
-Iz
-iw
-Iz
-Iz
+DO
+DO
+DO
+ot
+DO
+DO
 DO
 qs
 Ku
@@ -4733,11 +4630,11 @@ kT
 dd
 Pi
 VA
-Iz
-Iz
+DO
+DO
 DO
 Qr
-wx
+Qr
 Ku
 Ku
 Ku
@@ -4836,7 +4733,7 @@ qA
 Vl
 xe
 Fb
-rb
+xe
 Dd
 vA
 er
@@ -4891,12 +4788,12 @@ ki
 yd
 QP
 yI
-Iy
+xe
 tI
 QP
 QP
 QP
-BO
+xe
 aP
 er
 Uz
@@ -4952,7 +4849,7 @@ qA
 Vl
 QP
 QP
-wQ
+xe
 ZA
 Jl
 aP
@@ -5008,7 +4905,7 @@ Vl
 Vl
 qA
 xB
-kC
+xe
 QP
 tI
 aP

@@ -39,25 +39,18 @@
 /obj/effect/eldritch/examine(mob/user)
 	. = ..()
 	if(IS_HERETIC(user))
-		. += span_notice("Положите компоненты на руну или рядом с ней и коснитесь круга, чтобы выбрать изученный ритуал. Перемещение компонентов прервёт обряд.")
+		. += span_notice("Положите компоненты на руну или рядом с ней и коснитесь круга, чтобы выбрать изученный ритуал. Перемещение компонентов прервёт обряд; тела, которые вы тащили, на старте отпускаются.")
 		. += span_notice("Поверженную цель охоты на своей руне или рядом можно увести в изнанку, подальше от свидетелей: коснитесь руны с намерением «Помощь» и выберите «[HERETIC_POCKET_RUNE_CHOICE]».")
 		var/preparation = preparation_hint(user)
 		if(preparation)
 			. += span_notice(preparation)
+	else if(!IS_HERETIC_MONSTER(user))
+		. += span_notice("Это знак еретика, о нём стоит сообщить службе безопасности. Нулевой жезл сотрёт круг одним касанием, Библия - тоже, но если по кругу уже бежит обряд, её придётся держать на нём [DisplayTimeText(HERETIC_RUNE_BIBLE_ERASE_TIME)]. Стёртый круг срывает обряд.")
 
 /obj/effect/eldritch/proc/preparation_hint(mob/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_void/knowledge = heretic?.get_knowledge(/datum/eldritch_knowledge/base_void)
-	var/turf/open/floor/floor = get_turf(src)
-	if(!knowledge || !istype(floor))
-		return null
-	if(floor.GetTemperature() <= T0C)
-		return "Руна достаточно холодна для клинка Пустоты. Изготовление занимает [knowledge.ritual_time / (1 SECONDS)] сек."
-	var/obj/effect/heretic_combat_zone/void/winter = knowledge.combat_zone
-	if(!QDELETED(winter) && winter.master_mind?.resolve() == user.mind && (floor in winter.field_turfs))
-		var/remaining = max(0, winter.expires_at - world.time)
-		return "Зимний предел над руной: ещё [CEILING(remaining / (1 SECONDS), 1)] сек. Изготовление клинка занимает [knowledge.ritual_time / (1 SECONDS)] сек.[remaining < knowledge.ritual_time ? " Времени уже недостаточно - примените «Зимний предел» заново." : ""]"
-	return "Для клинка Пустоты сначала накройте руну своим Зимним пределом или охладите её до 0 °C. Сейчас [round(floor.GetTemperature() - T0C, 0.1)] °C."
+	return knowledge?.rune_hint(user, get_turf(src))
 
 /obj/effect/eldritch/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
@@ -65,17 +58,23 @@
 		try_activate(user)
 
 /obj/effect/eldritch/proc/try_activate(mob/living/user)
-	if(!IS_HERETIC(user) || user.incapacitated() || !Adjacent(user) || is_in_use)
+	if(!IS_HERETIC(user) || heretic_incapacitated(user) || !Adjacent(user) || is_in_use)
 		return
 	is_in_use = TRUE
 	INVOKE_ASYNC(src, PROC_REF(activate), user)
 
 /obj/effect/eldritch/attackby(obj/item/item, mob/living/user)
 	. = ..()
-	if(istype(item, /obj/item/storage/book/bible) || istype(item, /obj/item/nullrod))
-		to_chat(user, span_notice("Вы разрушаете ритуальный круг с помощью [item]."))
-		log_game("[key_name(user)] разрушает руну трансмутации с помощью [item] в [AREACOORD(src)].")
-		qdel(src)
+	var/bible = istype(item, /obj/item/storage/book/bible)
+	if(!bible && !istype(item, /obj/item/nullrod))
+		return
+	if(bible && ritual_user)
+		user.visible_message(span_warning("[user] прижимает [item] к кругу, по которому бежит обряд."), span_notice("По кругу бежит обряд: держите [item] на нём [DisplayTimeText(HERETIC_RUNE_BIBLE_ERASE_TIME)], чтобы стереть его."))
+		if(!do_after(user, HERETIC_RUNE_BIBLE_ERASE_TIME, target = src) || QDELETED(src))
+			return
+	to_chat(user, span_notice("Вы разрушаете ритуальный круг с помощью [item]."))
+	log_game("[key_name(user)] разрушает руну трансмутации с помощью [item] в [AREACOORD(src)].")
+	qdel(src)
 
 /obj/effect/eldritch/proc/erase_by(mob/living/user, obj/item/tool)
 	if(is_in_use)
@@ -102,9 +101,9 @@
 			rituals[knowledge.ritual_menu_name()] = knowledge
 	var/choice = prompt_ritual(user, rituals)
 	if(pocket_victim && choice == HERETIC_POCKET_RUNE_CHOICE)
-		if(!QDELETED(src) && !QDELETED(user) && !user.incapacitated() && Adjacent(user))
+		if(!QDELETED(src) && !QDELETED(user) && !heretic_incapacitated(user) && Adjacent(user))
 			pull_behind_rune(user, pocket_victim)
-	else if(!QDELETED(src) && !QDELETED(user) && IS_HERETIC(user) && !user.incapacitated() && Adjacent(user) && rituals[choice])
+	else if(!QDELETED(src) && !QDELETED(user) && IS_HERETIC(user) && !heretic_incapacitated(user) && Adjacent(user) && rituals[choice])
 		var/datum/eldritch_knowledge/ritual = rituals[choice]
 		if(ritual.type == /datum/eldritch_knowledge/spell/basic && !heretic.hunt_target_available(heretic.hunt_target))
 			reject_ritual(user, ritual, heretic.hunt_target_unavailable_reason(heretic.hunt_target))
@@ -171,7 +170,7 @@
 	return FALSE
 
 /obj/effect/eldritch/proc/select_recipe_atoms(datum/eldritch_knowledge/ritual, list/atoms, list/selected_atoms, list/stack_usage, mob/living/user)
-	if(!ritual.recipe_snowflake_check(atoms, get_turf(src), selected_atoms, user))
+	if(ritual.blade_limit_reason(user) || !ritual.recipe_snowflake_check(atoms, get_turf(src), selected_atoms, user))
 		return FALSE
 	if(istype(ritual, /datum/eldritch_knowledge/final_eldritch))
 		for(var/mob/living/carbon/human/body in atoms.Copy())
@@ -189,7 +188,7 @@
 			stack_usage[ingredient] = usage[ingredient]
 	return TRUE
 
-/obj/effect/eldritch/proc/reserve_atoms(list/selected_atoms)
+/obj/effect/eldritch/proc/reserve_atoms(list/selected_atoms, mob/living/user)
 	for(var/atom/movable/ingredient in selected_atoms)
 		if(QDELETED(ingredient) || GLOB.heretic_ritual_reservations[ingredient])
 			return FALSE
@@ -202,6 +201,10 @@
 		if(isstack(ingredient))
 			var/obj/item/stack/stack = ingredient
 			reserved_stack_amounts[stack] = stack.amount
+		// Тело на буксире у исполнителя уехало бы за его шагом и сорвало обряд; чужой буксир не трогаем.
+		var/mob/living/body = ingredient
+		if(user && (ingredient.pulledby == user || (isliving(body) && body.buckled?.pulledby == user)))
+			user.stop_pulling()
 		RegisterSignal(ingredient, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING), PROC_REF(on_ingredient_changed))
 	return TRUE
 
@@ -210,10 +213,32 @@
 	ritual_interrupted = TRUE
 	if(source && (source == ritual_user || source == ascension_preview_mind))
 		ritual_interrupt_reason ||= "Исполнитель вышел из игры, пропал или сменил тело."
-	else
-		ritual_interrupt_reason ||= "Компонент обряда перемещён или удалён."
+	else if(!ritual_interrupt_reason)
+		ritual_interrupt_reason = ingredient_change_reason(source)
 	clear_hunt_stasis()
 	clear_ascension_body_preview()
+
+/obj/effect/eldritch/proc/ingredient_change_reason(atom/movable/ingredient)
+	if(!istype(ingredient))
+		return "Компонент обряда исчез."
+	if(QDELETED(ingredient))
+		return "Компонент «[ingredient.name]» исчез."
+	var/mob/living/body = ingredient
+	var/atom/movable/puller = ingredient.pulledby || (isliving(body) && body.buckled?.pulledby)
+	if(puller)
+		log_game("Компонент обряда «[ingredient.name]» у руны в [AREACOORD(src)] сдвинут: его тащит [key_name(puller)].")
+		return "Компонент «[ingredient.name]» сдвинут: его тащит [ritual_user_sees(puller) ? puller : "кто-то"]."
+	if(ismob(ingredient.loc))
+		log_game("Компонент обряда «[ingredient.name]» у руны в [AREACOORD(src)] поднят: его взял [key_name(ingredient.loc)].")
+		return "Компонент «[ingredient.name]» поднят: его взял [ritual_user_sees(ingredient.loc) ? ingredient.loc : "кто-то"]."
+	if(!ingredient.loc)
+		return "Компонент «[ingredient.name]» исчез."
+	if(!isturf(ingredient.loc))
+		return "Компонент «[ingredient.name]» убран в [ingredient.loc]."
+	return "Компонент «[ingredient.name]» сдвинут с места."
+
+/obj/effect/eldritch/proc/ritual_user_sees(atom/movable/someone)
+	return ritual_user && !ritual_user.is_blind() && can_see(ritual_user, someone, 7)
 
 /// Moved приходит раньше COMSIG_MOB_CLIENT_MOVE, поэтому решение о сдвиге принимает ritual_valid на следующем тике.
 /obj/effect/eldritch/proc/on_ritual_user_moved(datum/source)
@@ -313,7 +338,7 @@
 	if(QDELETED(src) || QDELETED(user))
 		ritual_interrupt_reason ||= "Руна или исполнитель больше недоступны."
 		return FALSE
-	if(user.incapacitated())
+	if(heretic_incapacitated(user))
 		ritual_interrupt_reason ||= heretic_incapacitated_reason(user)
 		return FALSE
 	var/containment_reason = heretic_containment_reason(user)
@@ -338,7 +363,7 @@
 		return FALSE
 	for(var/atom/movable/ingredient in reserved_atoms)
 		if(QDELETED(ingredient) || ingredient.loc != reserved_locations[ingredient] || !isturf(ingredient.loc) || get_dist(ingredient, src) > 1)
-			ritual_interrupt_reason ||= "Компонент обряда перемещён или удалён."
+			ritual_interrupt_reason ||= ingredient_change_reason(ingredient)
 			return FALSE
 		if(GLOB.heretic_ritual_reservations[ingredient] != src)
 			ritual_interrupt_reason ||= "Компонент больше не закреплён за этой руной."
@@ -348,6 +373,10 @@
 			if(stack.amount != reserved_stack_amounts[stack])
 				ritual_interrupt_reason ||= "Количество материала в стопке изменилось."
 				return FALSE
+	var/blade_reason = ritual.blade_limit_reason(user)
+	if(blade_reason)
+		ritual_interrupt_reason ||= blade_reason
+		return FALSE
 	var/list/recheck_atoms = reserved_atoms.Copy()
 	var/list/recheck_selected = list()
 	if(!ritual.recipe_snowflake_check(recheck_atoms, get_turf(src), recheck_selected, user))
@@ -378,7 +407,7 @@
 		var/start_reason = ritual.ritual_start_reason(user, get_turf(src), ritual.ritual_time * heretic_ritual_speed_multiplier(user, src) * user.cached_multiplicative_actions_slowdown)
 		if(start_reason)
 			return reject_ritual(user, ritual, start_reason)
-	if(!reserve_atoms(selected_atoms))
+	if(!reserve_atoms(selected_atoms, user))
 		return reject_ritual(user, ritual, "Компоненты уже заняты другим обрядом или исчезли. Дождитесь его окончания либо принесите другие.")
 	ritual_user = user
 	apply_hunt_stasis(ritual, user)
@@ -388,10 +417,7 @@
 	var/ascension_announced = istype(ascension_ritual) && ascension_ritual.begin_ascension_ritual(user, src)
 	if(istype(ascension_ritual) && !ascension_announced)
 		release_atoms()
-		if(world.time < heretic.ascension_ready_at)
-			return reject_ritual(user, ritual, "Завеса ещё укреплена после предупреждения станции. До начала вознесения: [DisplayTimeText(heretic.ascension_ready_at - world.time)].")
-		else
-			return reject_ritual(user, ritual, "Завеса ещё не успокоилась. Между попытками начать вознесение должно пройти три минуты.")
+		return reject_ritual(user, ritual, ascension_ritual.ascension_retry_reason(heretic))
 	var/ascension_started_at = world.time
 	if(ascension_announced)
 		show_ascension_body_preview(user)
@@ -403,15 +429,14 @@
 	if(ascension_announced)
 		ascension_crescendo = new(get_turf(src), heretic.selected_path, ritual_duration, src, user)
 	protect_ritual_user(user)
-	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны, не меняйте предмет в активной руке и не трогайте компоненты. Пока идёт обряд, с вами нельзя поменяться местами."))
+	var/bodies_note = (locate(/mob/living) in reserved_atoms) ? ", тела-компоненты отпущены, не берите их снова" : ""
+	to_chat(user, span_notice("Вы начинаете ритуал «[ritual.name]». Не отходите от руны и не трогайте компоненты на ней[bodies_note]; руки свободны, предметы в них можно менять. Пока идёт обряд, с вами нельзя поменяться местами."))
 	log_game("[key_name(user)] начинает ритуал «[ritual.name]» в [AREACOORD(src)].")
 	flick("[icon_state]_active", src)
 	playsound(src, 'modular_bluemoon/sound/heretic/ritual_begin.ogg', 50, TRUE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_exponent = 10, ignore_walls = FALSE)
-	var/obj/item/held_item = user.get_active_held_item()
-	if(!do_after(user, ritual_time, src, timed_action_flags = IGNORE_USER_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(ritual_valid), user, ritual)) || !ritual_valid(user, ritual))
+	// Компоненты берутся только с пола, поэтому предмет в руке обряду не важен; поднятый компонент срывает его через резерв.
+	if(!do_after(user, ritual_time, src, timed_action_flags = IGNORE_USER_LOC_CHANGE | IGNORE_HELD_ITEM | IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(ritual_valid), user, ritual)) || !ritual_valid(user, ritual))
 		ritual_valid(user, ritual)
-		if(!QDELETED(user) && user.get_active_held_item() != held_item)
-			ritual_interrupt_reason ||= "Предмет в активной руке изменился."
 		var/reason = ritual_interrupt_reason || "Подготовка действия отменена."
 		if(ascension_announced && !QDELETED(ascension_ritual))
 			ascension_ritual.abort_ascension_ritual(ascension_area, world.time - ascension_started_at)
@@ -471,6 +496,7 @@
 		if(finale.finished || heretic?.ascended)
 			return "Вы уже вознеслись: второго вознесения не бывает."
 	var/list/missing = list()
+	var/list/missing_types = list()
 	var/list/requirements = list()
 	for(var/required_type in ritual.required_atoms)
 		requirements[required_type]++
@@ -499,23 +525,26 @@
 					near_miss = " ([heretic_ritual_ingredient_name(candidate.type)] не подходит)"
 					break
 			missing += "[heretic_ritual_ingredient_name(required_type)] ×[shortfall][near_miss]"
+			missing_types += required_type
 	if(length(missing))
 		var/summon_hint = ""
 		if(ritual.type == /datum/eldritch_knowledge/living_heart)
 			summon_hint = " Это изготовление запасного сердца. Для своего сердца используйте «Призвать живое сердце»; потерянное вернётся после 5 секунд неподвижности."
+		else if(istype(ritual, /datum/eldritch_knowledge/base_rust))
+			var/datum/eldritch_knowledge/base_rust/rust = ritual
+			summon_hint = rust.trash_hint(available_atoms)
 		else if(ritual.type == /datum/eldritch_knowledge/codex_cicatrix)
 			summon_hint = " Это изготовление запасной книги. Уже выданный кодекс можно получить способностью «Призвать кодекс»."
-		return "Не хватает свободных компонентов: [jointext(missing, ", ")]. Компоненты другого незавершённого обряда недоступны.[summon_hint]"
+		else if(istype(ritual, /datum/eldritch_knowledge/final_eldritch))
+			summon_hint = " [heretic_ascension_body_hint(available_atoms, user)][distant_ascension_body_hint(available_atoms, user)]"
+		var/foreign_note = foreign_reserved_candidate(missing_types) ? " Компоненты другого незавершённого обряда недоступны." : ""
+		return "Не хватает свободных компонентов: [jointext(missing, ", ")].[foreign_note][summon_hint]"
 	var/block_reason = ritual.recipe_block_reason(user)
 	if(block_reason)
 		return block_reason
 	if(ritual.type == /datum/eldritch_knowledge/base_void)
-		var/turf/open/floor/floor = get_turf(src)
-		if(!istype(floor))
-			return "Руна должна находиться на открытом полу."
-		return "Температура воздуха на руне: [round(floor.GetTemperature() - T0C, 0.1)] °C; нужно не выше 0 °C. Можно обойтись без охлаждения: встаньте у руны, примените «Зимний предел» и сразу начните обряд. Поле должно сохраняться до его конца."
-	if(ritual.type == /datum/eldritch_knowledge/base_blade)
-		return "Достигнут предел связанных тёмных клинков, и все три при вас. Клинок, который вы уронили, отдали или у вас отняли, рассыпается при создании нового."
+		var/datum/eldritch_knowledge/base_void/void = ritual
+		return void.rune_cold_reason(get_turf(src))
 	if(ritual.type == /datum/eldritch_knowledge/spell/basic)
 		return "Нужны ваше живое сердце и назначенная цель: живая в крите, без сознания, в наручниках, оглушённая или сбитая с ног, либо её труп за меньшую награду. Цель, которая сама легла или уснула, не считается."
 	if(istype(ritual, /datum/eldritch_knowledge/final_eldritch))
@@ -523,8 +552,42 @@
 		var/place_reason = finale.ascension_block_reason(user, get_turf(src))
 		if(place_reason)
 			return place_reason
-		return "Нужны [HERETIC_ASCENSION_SACRIFICES] назначенных душ и [HERETIC_ASCENSION_BODIES] трупа членов экипажа. Подходят только тела, которыми управлял человек: очеловеченные мартышки, пустые клоны, тела еретиков и их слуг не годятся."
+		return "Нужны [HERETIC_ASCENSION_SACRIFICES] назначенных душ и [HERETIC_ASCENSION_BODIES] трупа на руне или рядом. [heretic_ascension_body_hint(available_atoms, user)]"
 	return "Особые условия обряда не выполнены. Проверьте требования выбранного ритуала в кодексе."
+
+/obj/effect/eldritch/proc/foreign_reserved_candidate(list/required_types)
+	for(var/atom/movable/nearby in range(1, src))
+		var/owner = GLOB.heretic_ritual_reservations[nearby]
+		if(!owner || owner == src)
+			continue
+		for(var/required_type in required_types)
+			if(istype(nearby, required_type))
+				return TRUE
+	return FALSE
+
+#define HERETIC_ASCENSION_BODY_SEARCH_RANGE 5
+
+/// Учебному еретику руна подсказывает ближайшее подходящее тело, лежащее чуть дальше круга.
+/obj/effect/eldritch/proc/distant_ascension_body_hint(list/available_atoms, mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	if(!heretic?.simulated)
+		return ""
+	var/valid = 0
+	for(var/mob/living/carbon/human/body in available_atoms)
+		if(heretic_ascension_body_valid(body, user))
+			valid++
+	if(valid >= HERETIC_ASCENSION_BODIES)
+		return ""
+	var/nearest
+	for(var/mob/living/carbon/human/body in range(HERETIC_ASCENSION_BODY_SEARCH_RANGE, src))
+		var/distance = get_dist(body, src)
+		if(distance <= 1 || !isturf(body.loc) || GLOB.heretic_ritual_reservations[body] || !heretic_ascension_body_valid(body, user))
+			continue
+		if(!nearest || distance < nearest)
+			nearest = distance
+	return nearest ? " Ещё одно подходящее тело лежит в [nearest] клетках: положите его на руну или вплотную." : ""
+
+#undef HERETIC_ASCENSION_BODY_SEARCH_RANGE
 
 /obj/effect/eldritch/big
 	icon = 'modular_bluemoon/icons/obj/heretic_rune.dmi'
@@ -824,7 +887,7 @@
 /obj/effect/broken_illusion/examine(mob/user)
 	. = ..()
 	if(!IS_HERETIC(user))
-		. += span_warning("Кто-то недавно потревожил завесу в этом месте. Не касайтесь разрыва: он запоминает прикосновение и ранит тех, кто тянется к нему снова. Запечатать его можно нейтрализатором аномалий.")
+		. += span_warning("Кто-то недавно потревожил завесу в этом месте. Не касайтесь разрыва: он запоминает прикосновение и ранит тех, кто тянется к нему снова. Запечатать его можно нейтрализатором аномалий из научного отдела: настоящий разрыв схлопнется в кристалл, который учёные разберут на очки исследований.")
 
 /obj/effect/reality_smash
 	name = "reality rift"
@@ -916,8 +979,8 @@
 		return "Кодекс должен быть при вас."
 	if(!Adjacent(user))
 		return "Подойдите к разлому вплотную."
-	if(user.incapacitated())
-		return "Сейчас разлом не исследовать: мешают наручники, оглушение или захват."
+	if(heretic_incapacitated(user))
+		return heretic_incapacitated_reason(user)
 
 /obj/effect/reality_smash/proc/perceived_by(mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -952,7 +1015,7 @@
 	var/datum/antagonist/heretic/original_heretic = IS_HERETIC(user)
 	harvesting_minds |= researcher
 	to_chat(user, span_notice("Вы вслушиваетесь в шёпот разлома..."))
-	var/completed = do_after(user, 10 SECONDS, src, extra_checks = CALLBACK(src, PROC_REF(can_harvest), user, book))
+	var/completed = do_after(user, 10 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, extra_checks = CALLBACK(src, PROC_REF(can_harvest), user, book))
 	harvesting_minds -= researcher
 	if(QDELETED(src) || !completed || user.mind != researcher || IS_HERETIC(user) != original_heretic || !can_harvest(user, book))
 		reason = harvest_failure_reason(user, book)

@@ -583,11 +583,20 @@
 		/obj/item/clothing/head/helmet/space/hardsuit/syndi,
 		/obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi,
 		/obj/item/clothing/head/helmet/swat/inteq,
+		/obj/item/clothing/head/maid/syndicate/inteq,
+		/obj/item/clothing/head/soft/inteq_med,
+		/obj/item/clothing/head/soft/inteq,
+		/obj/item/clothing/head/HoS/inteq_cap,
+		/obj/item/clothing/head/HoS/inteq_vanguard,
+		/obj/item/clothing/head/HoS/inteq_honorable_vanguard,
 		/obj/item/clothing/suit/armor/inteq,
 		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/glasses/hud/security/sunglasses/inteq,
 		/obj/item/clothing/mask/gas/inteq,
 		/obj/item/storage/backpack/security/inteq,
+		/obj/item/storage/backpack/duffelbag/syndie/inteq,
+		/obj/item/storage/backpack/satchel/inteq,
+		/obj/item/storage/belt/military/inteq,
 		/obj/item/clothing/under/inteq
 	)
 
@@ -1041,6 +1050,7 @@
 	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
 	VV_DROPDOWN_OPTION(VV_HK_PURRBATION, "Toggle Purrbation")
 	VV_DROPDOWN_OPTION(VV_HK_APPLY_PREFS, "Apply preferences")
+	VV_DROPDOWN_OPTION(VV_HK_HAIR_PAINT, "Edit Hair/Beard Paint") // BLUEMOON ADDITION
 
 /mob/living/carbon/human/vv_do_topic(list/href_list)
 	. = ..()
@@ -1102,6 +1112,9 @@
 			var/msg = "<span class='notice'>[key_name_admin(usr)] has removed [key_name(src)] from purrbation.</span>"
 			message_admins(msg)
 			admin_ticket_log(src, msg)
+	if(href_list[VV_HK_HAIR_PAINT])
+		vv_edit_hair_paint()
+		return
 	if(href_list[VV_HK_APPLY_PREFS])
 		if(!check_rights(R_SPAWN))
 			return
@@ -1786,6 +1799,10 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	var/old_level = get_nutrition_hud_level(nutrition)
 	var/cell_change = change * SYNTH_GQ_PER_NUTRITION
 	if(change > 0)
+		var/obj/item/organ/stomach/stomach = getorganslot(ORGAN_SLOT_STOMACH)
+		if(istype(stomach, /obj/item/organ/stomach/ipc/biogenerator))
+			var/obj/item/organ/stomach/ipc/biogenerator/generator = stomach
+			cell_change *= generator.charge_multiplier
 		synth_battery.give(cell_change)
 	else if(change < 0)
 		synth_battery.use(-cell_change)

@@ -92,16 +92,32 @@ SUBSYSTEM_DEF(metadollars)
 
 /datum/controller/subsystem/metadollars/proc/metadollar_save(target_ckey)
 	if(!target_ckey || !(target_ckey in metadollar_amount_cache))
-		return
+		return FALSE
 	var/json_path = bm_metadollar_json_path(target_ckey)
 	// Своё имя временного файла на каждую запись: общий .backup второй мир на тех же сейвах
 	// удалял посреди чужой записи, и metadollars.json оставался пустым.
 	var/temp_path = "[json_path].[world.port]-[rand(1, 999999)].tmp"
 	fdel(temp_path)
 	if(!text2file(json_encode(list("metadollar_count" = metadollar_amount_cache[target_ckey])), temp_path))
-		return
-	fcopy(temp_path, json_path)
+		return FALSE
+	var/saved = fcopy(temp_path, json_path)
 	fdel(temp_path)
+	return saved
+
+/// Charges the full amount or leaves the balance unchanged if it cannot be saved.
+/datum/controller/subsystem/metadollars/proc/try_spend_metadollars(client/buyer, amount)
+	var/buyer_ckey = buyer?.ckey
+	if(!buyer_ckey || amount <= 0)
+		return FALSE
+	var/balance = get_metadollars(buyer_ckey)
+	if(balance < amount)
+		return FALSE
+	metadollar_amount_cache[buyer_ckey] = balance - amount
+	if(!metadollar_save(buyer_ckey))
+		metadollar_amount_cache[buyer_ckey] = balance
+		return FALSE
+	adjust_leaderboard(buyer.key)
+	return TRUE
 
 /proc/bm_read_metadollars_from_savefile_path(prefs_path)
 	if(!prefs_path)
@@ -610,6 +626,8 @@ SUBSYSTEM_DEF(metadollars)
 			lines += "VIP-эвакуация (возвращение на ЦК): <b>[E["ruin_vip"]]</b> М$"
 		if(E["ruin_headhunt"])
 			lines += "Охота за головами (выживание): <b>[E["ruin_headhunt"]]</b> М$"
+		if(E["mesa_boss"])
+			lines += "Боссы ИhateGordon: <b>[E["mesa_boss"]]</b> М$"
 		if(C.mob?.mind?.job_priority_boost)
 			lines += "Роль была приоритетной на момент входа: ставка М$ за время на станции <b>×2</b>"
 		chunks += "<div class='panel stationborder'><span class='header'>Метадоллары за раунд</span><br>Всего начислено: <b>[total] М$</b>.<br><small>[lines.Join("<br>")]</small><br>Текущий баланс: <b>[balance] М$</b>.</div>"

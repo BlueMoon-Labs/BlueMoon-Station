@@ -5952,9 +5952,7 @@
 /obj/item/toy/cards/deck,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet{
-	icon_state = "carpet-110"
-	},
+/turf/open/floor/carpet,
 /area/service/abandoned_gambling_den)
 "bkF" = (
 /obj/machinery/camera{
@@ -32971,9 +32969,7 @@
 /obj/effect/spawner/lootdrop/gambling,
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet{
-	icon_state = "carpet-38"
-	},
+/turf/open/floor/carpet,
 /area/service/abandoned_gambling_den)
 "gZy" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
@@ -47690,9 +47686,7 @@
 "khW" = (
 /obj/structure/table/wood/poker,
 /obj/effect/spawner/lootdrop/gambling,
-/turf/open/floor/carpet{
-	icon_state = "carpet-137"
-	},
+/turf/open/floor/carpet,
 /area/service/abandoned_gambling_den)
 "kib" = (
 /obj/structure/closet/toolcloset,
@@ -53678,15 +53672,11 @@
 /obj/item/radio/intercom{
 	pixel_x = -27
 	},
-/obj/structure/guncase/ecase{
-	open = 0;
-	anchored = 1
-	},
-/obj/item/gun/energy/e_gun,
 /obj/item/gun/energy/e_gun,
 /obj/item/gun/energy/e_gun,
 /obj/item/gun/energy/e_gun,
 /obj/effect/turf_decal/bot/white,
+/obj/structure/rack,
 /turf/open/floor/plasteel/dark/textured/large,
 /area/ai_monitored/security/armory)
 "ltO" = (
@@ -245367,4 +245357,3 @@ pOX
 pOX
 pOX
 "}
-
