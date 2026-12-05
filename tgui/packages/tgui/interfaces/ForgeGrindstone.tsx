@@ -171,10 +171,18 @@ export const ForgeGrindstone = () => {
       return;
     }
     const timer = window.setInterval(() => {
+      act('start');
       act('grind', { angle: Math.round(angleRef.current) });
     }, 250);
     return () => window.clearInterval(timer);
   }, [holding]);
+
+  useEffect(() => {
+    if (holding && (finished || weapon?.sharpened)) {
+      setHolding(false);
+      act('stop');
+    }
+  }, [holding, finished, weapon?.sharpened]);
 
   useEffect(() => {
     const release = () => {

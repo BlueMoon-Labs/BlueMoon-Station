@@ -351,7 +351,7 @@ export const ForgeWasher = () => {
                   icon="eject"
                   content="СНЯТЬ СЛИТКИ"
                   onClick={() => act('eject')}
-                  disabled={active || !ingots.length}
+                  disabled={active || (!ingots.length && !water)}
                 />
               </div>
             </aside>

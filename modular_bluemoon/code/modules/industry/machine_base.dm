@@ -26,9 +26,18 @@
 	var/upgrade_capacity = 0
 	var/forge_upgrade_count = 0
 	var/max_forge_upgrades = 3
+	var/next_power_bill = 0
 
 /obj/machinery/forge_machine/proc/is_forge_busy()
 	return FALSE
+
+/obj/machinery/forge_machine/proc/bill_processing_power()
+	if(!use_power)
+		return
+	if(world.time < next_power_bill)
+		return
+	next_power_bill = world.time + SSmachines.wait
+	auto_use_power()
 
 /obj/machinery/forge_machine/proc/play_forge_ambience()
 	if(world.time < next_ambience)

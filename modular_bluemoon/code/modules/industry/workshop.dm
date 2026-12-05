@@ -148,12 +148,13 @@
 		reset_grind()
 		last_message = "Клинок закреплён. Двигайте мышью угол и удерживайте ЛКМ на камне."
 		if(!ui_interact(user))
-			stored_weapon = null
-			operator = null
-			reset_grind()
-			if(!user.put_in_hands(weapon))
-				weapon.forceMove(get_turf(src) || src)
-			to_chat(user, span_warning("Не удалось открыть окно станка. Клинок возвращён."))
+			if(stored_weapon == weapon && operator == user)
+				stored_weapon = null
+				operator = null
+				reset_grind()
+				if(!user.put_in_hands(weapon))
+					weapon.forceMove(get_turf(src) || src)
+				to_chat(user, span_warning("Не удалось открыть окно станка. Клинок возвращён."))
 		return TRUE
 	return ..()
 

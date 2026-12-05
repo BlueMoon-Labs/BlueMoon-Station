@@ -278,6 +278,7 @@
 	return ..()
 
 /obj/machinery/forge_machine/universal_forge/process(seconds_per_tick)
+	bill_processing_power()
 	if(active && is_operational())
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
 		if(progress >= 100)
@@ -933,9 +934,11 @@
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		ingot.forceMove(get_turf(src))
 	loaded_ingots.Cut()
+	if(reagents?.total_volume)
+		reagents.clear_reagents()
 	update_machine_icon()
 	update_forge_maptext()
-	to_chat(user, span_notice("Вы выгружаете слитки из [src]."))
+	to_chat(user, span_notice("Вы выгружаете слитки и сливаете реагенты из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/proc/eject_components(mob/user)
 	if(is_forge_busy())
@@ -947,7 +950,9 @@
 	for(var/obj/item/stack/stack in stored_stacks)
 		stack.forceMove(get_turf(src))
 	stored_stacks.Cut()
-	to_chat(user, span_notice("Вы выгружаете компоненты и материалы из [src]."))
+	if(reagents?.total_volume)
+		reagents.clear_reagents()
+	to_chat(user, span_notice("Вы выгружаете компоненты, материалы и сливаете реагенты из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)

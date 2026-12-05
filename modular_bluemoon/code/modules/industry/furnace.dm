@@ -25,6 +25,7 @@
 	var/draft = 1
 	var/mold_form = "ingot"
 	var/thermal_quality = 0
+	var/smelt_fuel_quality = 0
 	var/next_stoke = 0
 	var/last_quality = 0
 	var/last_result_at = 0
@@ -164,8 +165,9 @@
 		STOP_PROCESSING(SSfastprocess, src)
 
 /obj/machinery/forge_machine/forge_furnace/process(seconds_per_tick)
+	bill_processing_power()
 	if(active && is_operational())
-		var/fuel_quality = get_fuel_quality()
+		var/fuel_quality = smelt_fuel_quality
 		var/temperature_drift = (20 + (draft * 18) - (max(0, temperature - target_temperature) * FORGE_FURNACE_COOLING)) * (1 - (fuel_quality * 0.1))
 		temperature = clamp(temperature + (temperature_drift * seconds_per_tick), 20, 1200)
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
@@ -285,10 +287,12 @@
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!can_run_recipe(recipe, user, TRUE))
 		return FALSE
+	var/batch_fuel_quality = get_fuel_quality()
 	consume_recipe_inputs(recipe)
 	active = TRUE
 	progress = 0
-	cycle_time = max(5, recipe.time / 20) * part_speed * (1 - (get_fuel_quality() * 0.08))
+	smelt_fuel_quality = batch_fuel_quality
+	cycle_time = max(5, recipe.time / 20) * part_speed * (1 - (smelt_fuel_quality * 0.08))
 	temperature = 250
 	target_temperature = 680 + (recipe.difficulty * 60)
 	draft = 1
@@ -311,7 +315,7 @@
 	active = FALSE
 	progress = 100
 	pour_state = FORGE_POUR_READY
-	var/fuel_quality = get_fuel_quality()
+	var/fuel_quality = smelt_fuel_quality
 	var/good_heat = 80 + (fuel_quality * 15)
 	var/bad_heat = 180 + (fuel_quality * 15)
 	thermal_quality = abs(temperature - target_temperature) <= good_heat ? 1 : (abs(temperature - target_temperature) > bad_heat ? -1 : 0)
@@ -366,6 +370,11 @@
 	if(phase <= 100)
 		return phase
 	return 200 - phase
+
+/obj/machinery/forge_machine/forge_furnace/proc/get_live_pour_direction()
+	var/elapsed = max(0, (world.time - pour_started_at) / 10)
+	var/phase = (pour_speed * elapsed) % 200
+	return phase <= 100 ? 1 : -1
 
 /obj/machinery/forge_machine/forge_furnace/proc/get_pour_average()
 	if(pour_results.len < FORGE_POUR_STAGES)
@@ -473,8 +482,11 @@
 		component.forceMove(get_turf(src))
 	stored_stacks.Cut()
 	stored_components.Cut()
-	to_chat(user, span_notice("Вы выгружаете содержимое [src] на пол."))
+	if(reagents?.total_volume)
+		reagents.clear_reagents()
+	to_chat(user, span_notice("Вы выгружаете содержимое [src] на пол и сливаете реагенты."))
 	update_forge_maptext()
+	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/forge_furnace/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -494,11 +506,11 @@
 	.["points"] = forge_codex ? forge_codex.forge_points : 0
 	.["fuel"] = fuel_units
 	.["max_fuel"] = max_fuel_units
-	.["fuel_quality"] = round(get_fuel_quality(), 0.1)
-	.["fuel_quality_name"] = fuel_units > 0 ? forge_fuel_quality_name(get_fuel_quality()) : "—"
+	var/fuel_quality_value = (active || pour_state != FORGE_POUR_IDLE) ? smelt_fuel_quality : get_fuel_quality()
+	.["fuel_quality"] = round(fuel_quality_value, 0.1)
+	.["fuel_quality_name"] = (active || pour_state != FORGE_POUR_IDLE || fuel_units > 0) ? forge_fuel_quality_name(fuel_quality_value) : "—"
 	.["temperature"] = round(temperature)
 	.["target_temperature"] = target_temperature
-	var/fuel_quality_value = get_fuel_quality()
 	.["good_heat"] = round(80 + fuel_quality_value * 15)
 	.["bad_heat"] = round(180 + fuel_quality_value * 15)
 	.["draft"] = draft
@@ -526,6 +538,7 @@
 		"results" = pour_results,
 		"position" = round(pour_position, 0.1),
 		"speed" = pour_speed,
+		"direction" = get_live_pour_direction(),
 		"target_min" = pour_target_min,
 		"target_max" = pour_target_max,
 		"time_left" = (pour_state == FORGE_POUR_ACTIVE) ? max(0, round((pour_deadline - world.time) / 10, 0.1)) : 0,

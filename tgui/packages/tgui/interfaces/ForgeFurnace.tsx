@@ -306,7 +306,7 @@ export const ForgeFurnace = () => {
     marker: pour.position || 0,
     active: phase === 'pouring',
     speed: pour.speed || 50,
-    direction: 1,
+    direction: pour.direction || 1,
     snapshotAt: snapshotAt.current,
   };
   const qualityStars = '★'.repeat(Math.max(0, last_quality_value || 0));

@@ -65,6 +65,7 @@
 	if(use_cleaner)
 		leak *= 0.9
 		gain *= 1.25
+	gain /= max(0.35, part_speed)
 	return list(
 		"half_width" = half_width,
 		"leak" = leak,
@@ -126,6 +127,14 @@
 	SStgui.update_uis(src)
 	return TRUE
 
+/obj/machinery/forge_machine/wash_vat/insert_item(obj/item/I, mob/user)
+	if(I.reagents?.total_volume)
+		for(var/datum/reagent/reagent as anything in I.reagents.reagent_list)
+			if(!istype(reagent, /datum/reagent/water) && !istype(reagent, /datum/reagent/space_cleaner))
+				to_chat(user, span_warning("В ванну можно заливать только воду и моющее средство."))
+				return TRUE
+	return ..()
+
 /obj/machinery/forge_machine/wash_vat/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/ingot/forged))
 		load_ingot(I, user)
@@ -156,7 +165,9 @@
 			continue
 		ingot.forceMove(get_turf(src) || src)
 	loaded_ingots.Cut()
-	last_message = "Слитки выгружены из ванны."
+	if(reagents?.total_volume)
+		reagents.clear_reagents()
+	last_message = "Слитки и жидкость выгружены из ванны."
 	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/wash_vat/proc/start_wash(mob/user)
@@ -233,6 +244,7 @@
 	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/wash_vat/process(seconds_per_tick)
+	bill_processing_power()
 	if(!wash_active)
 		STOP_PROCESSING(SSfastprocess, src)
 		return

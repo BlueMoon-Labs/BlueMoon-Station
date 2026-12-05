@@ -130,11 +130,13 @@
 	for(var/ref in stock)
 		.["stock"][ref] = stock[ref]
 
-/obj/machinery/forge_vendor/ui_act(action, params)
+/obj/machinery/forge_vendor/ui_act(action, params, datum/tgui/ui, datum/ui_state/state)
 	if(action != "purchase")
-		return ..()
+		return ..(action, params)
 	var/mob/user = usr
 	if(!user)
+		return TRUE
+	if(ui_status(user, state) != UI_INTERACTIVE)
 		return TRUE
 	add_fingerprint(user)
 	var/datum/data/mining_equipment/prize = locate(params["ref"]) in prize_list
