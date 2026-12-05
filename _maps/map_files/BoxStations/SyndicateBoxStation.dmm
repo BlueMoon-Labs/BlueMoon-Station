@@ -54404,11 +54404,11 @@
 /turf/open/floor/plating,
 /area/maintenance/starboard/fore)
 "iWB" = (
-/obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/shutters{
 	id = "contr_area_shutters";
 	name = "Auxillary Base Shutters"
 	},
+/obj/effect/spawner/structure/window/plastitanium,
 /turf/open/floor/plating,
 /area/station/cargo/bitrunning/den)
 "iWD" = (
@@ -59552,15 +59552,10 @@
 	dir = 8
 	},
 /obj/structure/filingcabinet,
-/obj/machinery/power/apc{
-	areastring = "/area/security/checkpoint/supply";
-	dir = 1;
-	name = "Cargo Security APC";
-	pixel_x = -24
-	},
 /obj/structure/cable{
 	dir = 1
 	},
+/obj/machinery/power/apc/auto_name/west,
 /turf/open/floor/mineral/plastitanium,
 /area/security/checkpoint/supply)
 "lDh" = (
@@ -68652,11 +68647,11 @@
 /turf/open/floor/plating,
 /area/service/library)
 "qfM" = (
-/obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/shutters{
 	id = "bitrunners_shutters";
 	name = "Bitrunning Den Shutters"
 	},
+/obj/effect/spawner/structure/window/plastitanium,
 /turf/open/floor/plating,
 /area/station/cargo/bitrunning/den)
 "qfU" = (

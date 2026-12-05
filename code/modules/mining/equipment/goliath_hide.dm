@@ -5,7 +5,7 @@
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "goliath_hide"
 	singular_name = "hide plate"
-	max_amount = 6
+	max_amount = 10
 	novariants = FALSE
 	item_flags = NOBLUDGEON
 	w_class = WEIGHT_CLASS_NORMAL

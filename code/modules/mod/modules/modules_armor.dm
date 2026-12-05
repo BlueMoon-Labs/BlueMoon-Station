@@ -102,10 +102,12 @@
 		armor_module_type = null
 		return
 	if(do_after(user, 2 SECONDS, src))
+		if(!material.use(need_sheets))
+			armor_module_type = null
+			return
 		name = "[armor_module_type] MOD armor"
 		icon_state = "armor-[armor_module_type]"
 		desc = "Завершенный модуль брони для MOD, который защищает от [vocabulary_to_ru(GLOB.armor_rating_genitive_ru, armor_module_type)]."
-		material.use(need_sheets)
 	else
 		armor_module_type = null
 

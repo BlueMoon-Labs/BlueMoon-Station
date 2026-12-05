@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	92
+#define SAVEFILE_VERSION_MAX	93
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -185,6 +185,9 @@
 			// Остальные настройки сохраняются штатно, а перенос повторится при следующей загрузке.
 			pending_savefile_version = 88
 			log_game("Не завершён перенос личного фотоальбома в облако ПДА для [account_key].")
+
+	if(current_version < 93 && isnull(show_in_who))
+		show_in_who = TRUE
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -1368,8 +1371,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
 	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
-	if(isnull(show_in_who))
-		show_in_who = TRUE
 
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
