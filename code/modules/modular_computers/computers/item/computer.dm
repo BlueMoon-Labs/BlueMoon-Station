@@ -534,6 +534,15 @@
 	if(istype(W, /obj/item/card/id) && InsertID(W))
 		return
 
+	// Бумага сначала предлагается сканеру документов: иначе принтер принял бы её
+	// в переработку раньше, чем программа успела прочитать бланк. Если сканер
+	// занят, вторую бумагу тоже не отдаём принтеру - иначе документ молча исчезнет.
+	if(istype(W, /obj/item/paper))
+		var/obj/item/computer_hardware/paper_scanner/scanner = all_components[MC_PAPER_SCAN]
+		if(scanner)
+			scanner.try_insert(W, user)
+			return
+
 	// Insert items into the components
 	for(var/h in all_components)
 		var/obj/item/computer_hardware/H = all_components[h]
