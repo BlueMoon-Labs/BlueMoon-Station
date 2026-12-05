@@ -23,10 +23,8 @@
 	return player_save_version_status(savefile_version)
 
 /proc/player_save_version_status(savefile_version)
-	if(!isnum(savefile_version) || savefile_version < SAVEFILE_VERSION_MIN || savefile_version > SAVEFILE_VERSION_COMPAT_MAX)
+	if(!isnum(savefile_version) || savefile_version < SAVEFILE_VERSION_MIN || savefile_version > SAVEFILE_VERSION_MAX)
 		return -2
-	if(savefile_version > SAVEFILE_VERSION_MAX)
-		return -1
 	if(savefile_version < SAVEFILE_VERSION_MAX)
 		return savefile_version
 	return -1
@@ -3190,7 +3188,6 @@ GLOBAL_VAR(player_save_migration_timer)
 		char_queue_deadline = world.time + PREF_SAVE_MAX_DEFER
 	char_queue = addtimer(CALLBACK(src, PROC_REF(save_character), TRUE, silent), save_in, TIMER_STOPPABLE)
 
-#undef SAVEFILE_VERSION_COMPAT_MAX
 #undef SAVEFILE_VERSION_MAX
 #undef SAVEFILE_VERSION_MIN
 
