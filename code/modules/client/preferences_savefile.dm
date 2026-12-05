@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	92
+#define SAVEFILE_VERSION_MAX	93
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -572,6 +572,9 @@
 		features -= "tail_human"
 		if(!features["mam_tail"])
 			features["mam_tail"] = "None"
+
+	if(current_version < 93 && isnull(show_in_who))
+		show_in_who = TRUE
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -1362,8 +1365,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "version", (pending_savefile_version || SAVEFILE_VERSION_MAX))
 
 	WRITE_PLAYER_SAVE(S, document, "show_in_who", show_in_who)
-	if(isnull(show_in_who))
-		show_in_who = TRUE
 
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)

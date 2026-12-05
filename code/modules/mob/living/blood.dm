@@ -355,7 +355,7 @@
 		B.bloodiness += BLOOD_AMOUNT_PER_DECAL
 	B.transfer_mob_blood_dna(src) //give blood info to the blood decal.
 	if(temp_blood_DNA)
-		B.blood_DNA |= temp_blood_DNA
+		B.transfer_blood_dna(temp_blood_DNA)
 
 /mob/living/carbon/human/add_splatter_floor(turf/T, small_drip)
 	if(!(NOBLOOD in dna.species.species_traits))
@@ -395,7 +395,7 @@
 	B.transfer_mob_blood_dna(src) //give blood info to the blood decal.
 	src.transfer_blood_to(B, 10) //very heavy bleeding, should logically leave larger pools
 	if(temp_blood_DNA)
-		B.blood_DNA |= temp_blood_DNA
+		B.transfer_blood_dna(temp_blood_DNA)
 
 /mob/living/carbon/human/add_splash_floor(turf/T)
 	if(!(NOBLOOD in dna.species.species_traits))
