@@ -61,6 +61,56 @@
 	src.trait_modifier = trait_modifier
 	src.check_density = check_density
 
+/// Uses the result's base sprite without instantiating a craftable atom.
+/datum/stack_recipe/proc/get_preview_asset()
+	var/static/list/previews_by_type = list()
+	var/atom/result = result_type
+	if(!result)
+		return
+	var/cached_asset = previews_by_type[result]
+	// Кэшируем успешный asset только пока он живёт в SSassets.cache; FALSE — заведомо непоказуемый результат.
+	if(cached_asset)
+		if(SSassets.cache[cached_asset])
+			return cached_asset
+	else if(!isnull(cached_asset))
+		return null
+
+	var/icon_file = initial(result.icon)
+	if(!icon_file)
+		previews_by_type[result] = FALSE
+		return null
+
+	// У некоторых типов актуальный state лежит в base_icon_state, а icon_state пустой/задаётся позже.
+	var/icon_state = initial(result.icon_state)
+	if(!icon_exists(icon_file, icon_state))
+		var/base_state = initial(result.base_icon_state)
+		if(base_state && icon_exists(icon_file, base_state))
+			icon_state = base_state
+		else if(icon_state)
+			previews_by_type[result] = FALSE
+			return null
+		else
+			icon_state = "" // Пустой state валиден для некоторых DMI.
+
+	var/icon/preview = icon(icon_file, icon_state, SOUTH, 1, FALSE)
+	// Применяем базовые визуальные свойства типа, чтобы превью не было «голым» для цветных предметов.
+	var/result_color = initial(result.color)
+	if(result_color)
+		if(islist(result_color))
+			preview.MapColors(arglist(result_color))
+		else
+			preview.Blend(result_color, ICON_MULTIPLY)
+	var/result_alpha = initial(result.alpha)
+	if(result_alpha < 255)
+		preview.Blend(rgb(255, 255, 255, result_alpha), ICON_MULTIPLY)
+
+	var/asset_name = register_icon_asset(preview, null, list())
+	if(!asset_name)
+		previews_by_type[result] = FALSE
+		return null
+	previews_by_type[result] = asset_name
+	return asset_name
+
 /*
  * Recipe list datum
  */
