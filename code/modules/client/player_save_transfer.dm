@@ -56,6 +56,7 @@
 		"feature_arachnid_mandibles" = "scalar",
 		"feature_arachnid_spinneret" = "scalar",
 		"feature_ass_photo" = "photo",
+		"feature_auto_borg_headshot" = "scalar",
 		"feature_balls_accessible" = "scalar",
 		"feature_balls_color" = "scalar",
 		"feature_balls_fluid" = "fluid",

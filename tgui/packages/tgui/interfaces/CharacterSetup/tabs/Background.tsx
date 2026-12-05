@@ -22,6 +22,7 @@ interface BackgroundData {
   medicalRecords: string;
   headshots: (string | null)[];
   nakedHeadshots: (string | null)[];
+  autoBorgHeadshot: boolean;
   headshotMaxLen: number;
   assPhoto: string;
   flavorMaxLen: number;
@@ -211,6 +212,15 @@ export const BackgroundTab = () => {
 
       <Stack.Item grow basis={0}>
         <Section fill scrollable title="Фотографии">
+          <Button.Checkbox
+            checked={!!background.autoBorgHeadshot}
+            onClick={() => act('toggle_auto_borg_headshot')}
+          >
+            Автопортрет борга
+          </Button.Checkbox>
+          <Box color="label" mb={1}>
+            Автоматический портрет добавляется в профиль киборга. Пользовательские фото остаются доступны.
+          </Box>
           <HeadshotGrid
             title="Фотографии"
             listKind="regular"

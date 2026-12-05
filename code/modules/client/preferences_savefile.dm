@@ -1810,6 +1810,7 @@ GLOBAL_VAR(player_save_migration_timer)
 "ipc_antenna" = "None",
 "flavor_text" = "",
 "silicon_flavor_text" = "",
+"auto_borg_headshot" = TRUE,
 "ooc_notes" = "",
 "ass_photo" = "",
 "meat_type" = "Mammalian",
@@ -2122,6 +2123,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Flavor texts, Made into a standard.
 	READ_PLAYER_SAVE(S, document, "feature_flavor_text", features["flavor_text"])
 	READ_PLAYER_SAVE(S, document, "feature_silicon_flavor_text", features["silicon_flavor_text"])
+	READ_PLAYER_SAVE(S, document, "feature_auto_borg_headshot", features["auto_borg_headshot"])
 	READ_PLAYER_SAVE(S, document, "feature_ooc_notes", features["ooc_notes"])
 	READ_PLAYER_SAVE(S, document, "feature_ass_photo", features["ass_photo"])
 
@@ -2479,6 +2481,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["custom_deathgasp"] = copytext_char(features["custom_deathgasp"], 1, MAX_DEATHGASP_LEN) // BLUEMOON ADD - пользовательский эмоут смерти
 	features["custom_deathsound"] = copytext_char(features["custom_deathsound"], 1, MAX_DEATHGASP_LEN) // BLUEMOON ADD - пользовательский эмоут смерти
 	features["silicon_flavor_text"] = copytext_char(features["silicon_flavor_text"], 1, MAX_FLAVOR_LEN)
+	features["auto_borg_headshot"] = sanitize_integer(features["auto_borg_headshot"], FALSE, TRUE, TRUE)
 	features["custom_species_lore"] = copytext_char(features["custom_species_lore"], 1, MAX_FLAVOR_LEN) //SPLURT edit
 	features["ooc_notes"] = copytext_char(features["ooc_notes"], 1, MAX_FLAVOR_LEN)
 	features["ass_photo"] = sanitize_text(features["ass_photo"])
@@ -3018,6 +3021,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 
 	WRITE_PLAYER_SAVE(S, document, "feature_ooc_notes", features["ooc_notes"])
+	WRITE_PLAYER_SAVE(S, document, "feature_auto_borg_headshot", features["auto_borg_headshot"])
 	WRITE_PLAYER_SAVE(S, document, "feature_ass_photo", features["ass_photo"])
 
 	WRITE_PLAYER_SAVE(S, document, "feature_color_scheme", features["color_scheme"])

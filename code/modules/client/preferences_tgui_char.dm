@@ -3671,6 +3671,7 @@
 
 	data["headshots"] = build_headshot_slots(prefs.features["headshot_links"], MAX_HEADSHOTS)
 	data["nakedHeadshots"] = build_headshot_slots(prefs.features["headshot_naked_links"], MAX_HEADSHOTS_NAKED)
+	data["autoBorgHeadshot"] = !!prefs.features["auto_borg_headshot"]
 	data["headshotMaxLen"] = CHARACTER_SETUP_HEADSHOT_MAX_LEN
 	data["assPhoto"] = prefs.features["ass_photo"] || ""
 
@@ -4147,6 +4148,14 @@
 
 		if("set_silicon_flavor_text")
 			return apply_text_edit("silicon_flavor_text", params["text"])
+
+		if("toggle_auto_borg_headshot")
+			var/new_value = !prefs.features["auto_borg_headshot"]
+			prefs.features["auto_borg_headshot"] = new_value
+			var/mob/living/silicon/robot/robot = usr
+			if(istype(robot) && robot.mind)
+				robot.mind.auto_borg_headshot = new_value
+			return TRUE
 
 		if("set_taste")
 			return apply_text_edit("taste", params["text"])
