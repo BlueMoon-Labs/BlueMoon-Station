@@ -37,6 +37,8 @@ again.
 /obj/effect/spawner/structure/window/Initialize(mapload)
 	..()
 	. = INITIALIZE_HINT_LATELOAD
+	var/turf/current_turf = loc
+	current_turf.rcd_memory = RCD_MEMORY_WINDOWGRILLE
 	if(!electrochromatic)
 		return
 	if(!electrochromatic_id)
