@@ -180,7 +180,7 @@
 	var/datum/admin_help/AH = null
 	if(!suppress_feedback)
 		to_chat(usr, "<span class='adminnotice'>Ban saved to database.</span>")
-		var/msg = "[key_name_admin(usr)] has added a [bantype_str] for [bankey] [(job)?"([job])":""] [(duration > 0)?"([duration] minutes)":""] with the reason: \"[reason]\" to the ban database."
+		var/msg = "[key_name_admin(usr)] has added a [bantype_str] for [html_encode(bankey)] [(job)?"([html_encode(job)])":""] [(duration > 0)?"([duration] minutes)":""] with the reason: \"[html_encode(reason)]\" to the ban database."
 		message_admins(msg,1)
 		AH = admin_ticket_log(ckey, msg)
 
@@ -286,11 +286,14 @@
 	if(!check_rights(R_BAN))
 		return
 
-	if(!isnum(banid) || !istext(param))
+	if(!IS_FINITE(banid) || banid <= 0 || round(banid) != banid || !istext(param))
 		to_chat(usr, "Cancelled")
 		return
 
-	var/datum/db_query/query_edit_ban_get_details = SSdbcore.NewQuery("SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), duration, reason, job FROM [format_table_name("ban")] WHERE id = [banid]")
+	var/datum/db_query/query_edit_ban_get_details = SSdbcore.NewQuery(
+		"SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), duration, reason, job FROM [format_table_name("ban")] WHERE id = :id",
+		list("id" = banid)
+	)
 	if(!query_edit_ban_get_details.warn_execute())
 		qdel(query_edit_ban_get_details)
 		return
@@ -322,25 +325,33 @@
 					to_chat(usr, "Cancelled")
 					return
 
-			var/datum/db_query/query_edit_ban_reason = SSdbcore.NewQuery("UPDATE [format_table_name("ban")] SET reason = '[value]', edits = CONCAT(edits,'- [e_key] changed ban reason from <cite><b>\\\"[reason]\\\"</b></cite> to <cite><b>\\\"[value]\\\"</b></cite><BR>') WHERE id = [banid]")
+			var/edit = "- [html_encode(e_key)] changed ban reason from <cite><b>\"[html_encode(reason)]\"</b></cite> to <cite><b>\"[html_encode(value)]\"</b></cite><BR>"
+			var/datum/db_query/query_edit_ban_reason = SSdbcore.NewQuery(
+				"UPDATE [format_table_name("ban")] SET reason = :reason, edits = CONCAT(edits, :edit) WHERE id = :id",
+				list("reason" = value, "edit" = edit, "id" = banid)
+			)
 			if(!query_edit_ban_reason.warn_execute())
 				qdel(query_edit_ban_reason)
 				return
 			qdel(query_edit_ban_reason)
-			message_admins("[key_name_admin(usr)] has edited a ban for [p_key]'s reason from [reason] to [value]")
+			message_admins("[key_name_admin(usr)] has edited a ban for [html_encode(p_key)]'s reason from [html_encode(reason)] to [html_encode(value)]")
 		if("duration")
 			if(!value)
 				value = tgui_input_number(usr, "Insert the new duration (in minutes) for [p_key]'s ban", "New Duration", duration)
-				if(!isnum(value) || !value)
+				if(!IS_FINITE(value) || !value)
 					to_chat(usr, "Cancelled")
 					return
 
-			var/datum/db_query/query_edit_ban_duration = SSdbcore.NewQuery("UPDATE [format_table_name("ban")] SET duration = [value], edits = CONCAT(edits,'- [e_key] changed ban duration from [duration] to [value]<br>'), expiration_time = DATE_ADD(bantime, INTERVAL [value] MINUTE) WHERE id = [banid]")
+			var/edit = "- [html_encode(e_key)] changed ban duration from [html_encode("[duration]")] to [value]<br>"
+			var/datum/db_query/query_edit_ban_duration = SSdbcore.NewQuery(
+				"UPDATE [format_table_name("ban")] SET duration = :duration, edits = CONCAT(edits, :edit), expiration_time = DATE_ADD(bantime, INTERVAL :duration MINUTE) WHERE id = :id",
+				list("duration" = value, "edit" = edit, "id" = banid)
+			)
 			if(!query_edit_ban_duration.warn_execute())
 				qdel(query_edit_ban_duration)
 				return
 			qdel(query_edit_ban_duration)
-			message_admins("[key_name_admin(usr)] has edited a ban for [p_key]'s duration from [duration] to [value]")
+			message_admins("[key_name_admin(usr)] has edited a ban for [html_encode(p_key)]'s duration from [html_encode("[duration]")] to [value]")
 		if("unban")
 			if(tgui_alert(usr, "Unban [p_key]?", "Unban?", list("Yes", "No")) == "Yes")
 				DB_ban_unban_by_id(banid)
@@ -359,7 +370,7 @@
 	if(!check_rights(R_BAN))
 		return
 
-	var/sql = "SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), job FROM [format_table_name("ban")] WHERE id = [id]"
+	var/sql = "SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), job FROM [format_table_name("ban")] WHERE id = :id"
 
 	if(!SSdbcore.Connect())
 		return
@@ -368,7 +379,7 @@
 
 	var/p_key
 	var/job
-	var/datum/db_query/query_unban_get_ckey = SSdbcore.NewQuery(sql)
+	var/datum/db_query/query_unban_get_ckey = SSdbcore.NewQuery(sql, list("id" = id))
 	if(!query_unban_get_ckey.warn_execute())
 		qdel(query_unban_get_ckey)
 		return
@@ -393,15 +404,15 @@
 	var/unban_computerid = owner.computer_id
 	var/unban_ip = owner.address
 
-	var/sql_update = "UPDATE [format_table_name("ban")] SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = '[unban_ckey]', unbanned_computerid = '[unban_computerid]', unbanned_ip = INET_ATON('[unban_ip]') WHERE id = [id]"
-	var/datum/db_query/query_unban = SSdbcore.NewQuery(sql_update)
+	var/sql_update = "UPDATE [format_table_name("ban")] SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = :ckey, unbanned_computerid = :computerid, unbanned_ip = INET_ATON(:ip) WHERE id = :id"
+	var/datum/db_query/query_unban = SSdbcore.NewQuery(sql_update, list("ckey" = unban_ckey, "computerid" = unban_computerid, "ip" = unban_ip, "id" = id))
 	if(!query_unban.warn_execute())
 		qdel(query_unban)
 		return
 	qdel(query_unban)
 	if(appearance_paint_ban_role(job))
 		refresh_appearance_paint_bans(ckey(p_key))
-	message_admins("[key_name_admin(usr)] has lifted [p_key]'s ban.")
+	message_admins("[key_name_admin(usr)] has lifted [html_encode(p_key)]'s ban.")
 
 	GLOB.bot_event_sending_que += list(list(
 		"type" = "unban_a",
