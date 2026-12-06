@@ -172,7 +172,8 @@
 				client.prefs.save_single_pref("tgui_panel_theme", theme)
 		return TRUE
 	if(type == "audio/setAdminMusicVolume")
-		client.admin_music_volume = payload["volume"]
+		if(client && islist(payload) && isnum(payload["volume"]) && payload["volume"] >= 0 && payload["volume"] <= 1)
+			client.admin_music_volume = payload["volume"]
 		return TRUE
 	if(type == "telemetry")
 		analyze_telemetry(payload)

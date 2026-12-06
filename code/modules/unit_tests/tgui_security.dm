@@ -92,3 +92,27 @@
 	usr = actor
 	ui.on_message(type, payload, href_list)
 	usr = null
+
+/datum/unit_test/tgui_telemetry_validation/Run()
+	var/list/valid = list("ckey" = "test", "address" = "127.0.0.1", "computer_id" = "123")
+	TEST_ASSERT(islist(tgui_telemetry_connections(list("connections" = list(valid)))), "Корректная история принимается")
+	TEST_ASSERT_NULL(tgui_telemetry_connections("scalar"), "Скаляр вместо объекта отвергается")
+	TEST_ASSERT_NULL(tgui_telemetry_connections(list("connections" = "scalar")), "Скаляр вместо истории отвергается")
+	TEST_ASSERT_NULL(tgui_telemetry_connections(list("connections" = list("scalar"))), "Скаляр вместо строки истории отвергается")
+	var/list/bad = valid.Copy()
+	bad["ckey"] = list("bad")
+	TEST_ASSERT_NULL(tgui_telemetry_connections(list("connections" = list(bad))), "Списки не доходят до world.IsBanned")
+	TEST_ASSERT_NULL(tgui_telemetry_connections(list("connections" = new /list(6))), "Лимит числа записей проверяется до обхода")
+	var/datum/tgui_panel/panel = allocate(/datum/tgui_panel/telemetry_security_test)
+	panel.analyze_telemetry(null)
+	TEST_ASSERT_NULL(panel.telemetry_analyzed_at, "Незапрошенная телеметрия игнорируется")
+	panel.telemetry_requested_at = world.time
+	panel.analyze_telemetry(null)
+	TEST_ASSERT(!isnull(panel.telemetry_analyzed_at), "Даже некорректный ответ расходует единственное окно анализа")
+
+/datum/tgui_panel/telemetry_security_test/New()
+	window = new /datum/tgui_window/telemetry_security_test
+	window.subscribe(src, PROC_REF(on_message))
+
+/datum/tgui_window/telemetry_security_test/New()
+	id = "telemetry-security-test"

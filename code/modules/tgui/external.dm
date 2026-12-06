@@ -157,7 +157,7 @@
 /// Shared state is broadcast to every viewer of the host. Bound its size and
 /// reject JavaScript prototype keys and invalid JSON before it reaches them.
 /datum/proc/tgui_set_shared_state(key, value)
-	if(!istext(key) || !length(key) || length(key) > 64 || key in list("__proto__", "constructor", "prototype"))
+	if(!istext(key) || !length(key) || length(key) > 64 || (key in list("__proto__", "constructor", "prototype")))
 		return FALSE
 	if(!istext(value) || length(value) > TGUI_SHARED_STATE_MAX_VALUE_BYTES)
 		return FALSE
