@@ -149,6 +149,7 @@ GLOBAL_LIST(topic_status_cache)
 	GLOB.world_victim_log = "[GLOB.log_directory]/victim.log"
 	GLOB.world_econ_log = "[GLOB.log_directory]/econ.log"
 	GLOB.world_hfr_log = "[GLOB.log_directory]/hfr.log"
+	GLOB.world_grief_log = "[GLOB.log_directory]/grief.log"
 	GLOB.world_pda_log = "[GLOB.log_directory]/pda.log"
 	GLOB.world_telecomms_log = "[GLOB.log_directory]/telecomms.log"
 	GLOB.world_manifest_log = "[GLOB.log_directory]/manifest.log"
@@ -193,6 +194,7 @@ GLOBAL_LIST(topic_status_cache)
 	start_log(GLOB.world_crafting_log)
 	start_log(GLOB.click_log)
 	start_log(GLOB.world_hfr_log)
+	start_log(GLOB.world_grief_log)
 
 	var/latest_changelog = file("[global.config.directory]/../html/changelogs/archive/" + time2text(world.timeofday, "YYYY-MM") + ".yml")
 	GLOB.changelog_hash = fexists(latest_changelog) ? md5(latest_changelog) : 0 //for telling if the changelog has changed recently

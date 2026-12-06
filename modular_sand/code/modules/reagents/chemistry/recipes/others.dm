@@ -45,9 +45,11 @@
 	required_reagents = list(/datum/reagent/bluespace = 60, /datum/reagent/napalm = 5)
 
 /datum/chemical_reaction/anomaly/on_reaction(datum/reagents/holder, multiplier)
-	var/location = get_turf(holder.my_atom)
+	var/atom/location = get_turf(holder.my_atom)
 	playsound(location, 'sound/effects/phasein.ogg', 100, 1)
+	var/created = 0
 	for(var/i in 1 to multiplier)
+		created++
 		switch(id)
 			if("gravity_anomaly")
 				new /obj/effect/anomaly/grav(location)
@@ -57,3 +59,12 @@
 				new /obj/effect/anomaly/bluespace(location)
 			if("pyro_anomaly")
 				new /obj/effect/anomaly/pyro(location)
+	if(created)
+		var/who = "unknown"
+		if(holder && holder.my_atom)
+			if(ismob(holder.my_atom))
+				who = key_name(holder.my_atom)
+			else if(holder.my_atom.fingerprintslast)
+				who = "fingerprintslast=[holder.my_atom.fingerprintslast]"
+		var/loc_text = istype(location, /atom) ? AREACOORD(location) : "unknown location"
+		log_grief("Anomaly reaction [id] created [created] anomaly/anomalies at [loc_text] (container=[holder.my_atom], last_touch=[who])")

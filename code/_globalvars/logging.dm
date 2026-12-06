@@ -58,6 +58,9 @@ GLOBAL_PROTECT(world_econ_log)
 GLOBAL_VAR(world_hfr_log)
 GLOBAL_PROTECT(world_hfr_log)
 
+GLOBAL_VAR(world_grief_log)
+GLOBAL_PROTECT(world_grief_log)
+
 GLOBAL_VAR(perf_log)
 GLOBAL_PROTECT(perf_log)
 GLOBAL_VAR(ping_perf_log)
