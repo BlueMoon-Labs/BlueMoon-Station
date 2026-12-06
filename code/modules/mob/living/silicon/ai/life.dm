@@ -19,11 +19,14 @@
 		// messenging the client
 		malfhacked(malfhack)
 
-	if(isturf(loc) && (QDELETED(eyeobj) || !eyeobj.loc))
+	if(in_network_core() && (QDELETED(eyeobj) || !eyeobj.loc))
 		view_core()
 
 	if(machine)
 		machine.check_eye(src)
+
+	if(process_decentralized_ai(delta_time))
+		return
 
 	// Handle power damage (oxy)
 	if(aiRestorePowerRoutine)

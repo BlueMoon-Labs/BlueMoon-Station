@@ -59,15 +59,26 @@
 		if(check_upload_cooldown(user))
 			return
 
-		M.install(current.laws, user)
-		if(M.resets_upload_console_cooldown())
-			current.next_upload_console_law_change = world.time
-		else if(M.triggers_upload_console_cooldown())
-			current.next_upload_console_law_change = world.time + LAW_UPLOAD_CONSOLE_COOLDOWN
-		current.post_lawchange(TRUE)
-		to_chat(user, span_notice("Laws successfully uploaded to [current.name]."))
+		if(istype(src, /obj/machinery/computer/upload/ai) && isAI(current) && istype(M, /obj/item/ai_module/syndicate))
+			var/mob/living/silicon/ai/target = current
+			if(target.decentralized)
+				var/obj/item/ai_module/syndicate/hacked = M
+				hacked.start_law_intrusion(user, src, target, json_encode(hacked.laws))
+				return
+		apply_law_module(M, current, user)
 	else
 		return ..()
+
+/obj/machinery/computer/upload/proc/apply_law_module(obj/item/ai_module/module, mob/living/silicon/target, mob/user)
+	module.install(target.laws, user)
+	if(QDELETED(target) || QDELETED(module))
+		return
+	if(module.resets_upload_console_cooldown())
+		target.next_upload_console_law_change = world.time
+	else if(module.triggers_upload_console_cooldown())
+		target.next_upload_console_law_change = world.time + LAW_UPLOAD_CONSOLE_COOLDOWN
+	target.post_lawchange(TRUE)
+	to_chat(user, span_notice("Laws successfully uploaded to [target.name]."))
 
 /obj/machinery/computer/upload/proc/can_upload_to(mob/living/silicon/S)
 	if(S.stat == DEAD)
