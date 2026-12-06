@@ -35,6 +35,7 @@ jobs:
       - uses: ./.github/actions/setup_ci
         with:
           yarn-cache: 'true'
+          python: 'true'
       - name: Restore SpacemanDMM cache
         uses: actions/cache@v6
         with:
@@ -93,11 +94,17 @@ jobs:
           tools/bootstrap/python -m unittest jukebox_metadata.test_analyzer
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
+          tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings
       - name: Test webhook processor security
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
           php tools/WebhookProcessor/test_security.php
           python3 tools/WebhookProcessor/test_webhook.py
+      - name: Audit Python dependencies
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          python3 -m pip install pip-audit
+          python3 -m pip_audit -r tools/requirements.txt -r tools/changelog/requirements.txt
       - name: Lint maps
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/bootstrap/python -m tools.maplint.source --github --baseline tools/maplint/baseline.json

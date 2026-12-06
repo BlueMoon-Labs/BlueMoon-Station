@@ -20,7 +20,7 @@ export NODE_VERSION_COMPAT=24.16.0
 export SPACEMAN_DMM_VERSION=suite-1.11
 
 # Python version for mapmerge and other tools
-export PYTHON_VERSION=3.11.0
+export PYTHON_VERSION=3.14.10
 
 # Extools git tag
 export EXTOOLS_VERSION=v0.0.7
