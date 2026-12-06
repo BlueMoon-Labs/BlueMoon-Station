@@ -12,7 +12,9 @@ requests, authenticates the raw body, and limits it to GitHub's 25 MiB maximum.
 JSON objects and GitHub's form-encoded `payload` format are supported.
 
 The API token is sent only to `https://api.github.com`, with redirects disabled.
-Diffs are fetched from the validated GitHub API endpoint. If live tracking is
+Diffs are fetched with the configured API token from the validated GitHub API
+endpoint. The entry point contains its security helpers, so legacy self-update
+installs everything it needs alongside the existing `secret.php`. If live tracking is
 enabled, only a merged PR against `$tracked_branch` in `$repoOwnerAndName` can
 trigger an update. All repositories sharing the hook secret are still eligible
 for announcements according to the configured filters.

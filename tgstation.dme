@@ -267,6 +267,7 @@
 #include "code\__DEFINES\vv.dm"
 #include "code\__DEFINES\wall_dents.dm"
 #include "code\__DEFINES\wires.dm"
+#include "code\__DEFINES\world_topic.dm"
 #include "code\__DEFINES\wounds.dm"
 #include "code\__DEFINES\_flags\_flags.dm"
 #include "code\__DEFINES\_flags\action.dm"

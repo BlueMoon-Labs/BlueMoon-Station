@@ -56,6 +56,9 @@ def stage3(profile_mode=False):
             sys.stdout.write(stdout)
             sys.stdout.flush()
             logfile.write(stdout)
+        rc = p.wait()
+        if rc != 0:
+            sys.exit(rc)
     finally:
         logfile.flush()
         os.fsync(logfile.fileno())

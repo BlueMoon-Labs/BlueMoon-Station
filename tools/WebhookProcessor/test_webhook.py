@@ -43,8 +43,9 @@ class WebhookSecurityTests(unittest.TestCase):
         cls.directory = tempfile.TemporaryDirectory(prefix="webhook-security-")
         cls.addClassCleanup(cls.directory.cleanup)
         root = Path(cls.directory.name)
-        for name in ("github_webhook_processor.php", "webhook_security.php"):
-            shutil.copyfile(Path(__file__).with_name(name), root / name)
+        # Match the legacy updater, which installs only the entry-point file.
+        shutil.copyfile(Path(__file__).with_name("github_webhook_processor.php"),
+                        root / "github_webhook_processor.php")
         (root / "secret.php").write_text(
             "<?php $hookSecret = 'webhook-test-secret'; $apiKey = 'test-only-token';"
             "$validation = 'disable'; $enable_live_tracking = false; $trackPRBalance = false;",

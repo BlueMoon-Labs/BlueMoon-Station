@@ -79,9 +79,24 @@
 
 /// Direct messages stay small; larger action payloads use the bounded chunk protocol.
 #define TGUI_MESSAGE_MAX_BYTES (32 * 1024)
+#define TGUI_MESSAGE_MAX_FIELDS 32
+#define TGUI_MESSAGE_TYPE_MAX_LENGTH 128
+#define TGUI_MESSAGE_KEY_MAX_LENGTH 128
+#define TGUI_LOG_MAX_LENGTH 4096
 #define TGUI_SHARED_STATE_MAX_KEYS 64
+#define TGUI_SHARED_STATE_KEY_MAX_LENGTH 64
 #define TGUI_SHARED_STATE_MAX_VALUE_BYTES (16 * 1024)
 #define TGUI_SHARED_STATE_MAX_BYTES (64 * 1024)
+
+/// Each client's independent token buckets: capacity and tokens per second.
+#define TGUI_ACTION_CAPACITY 60
+#define TGUI_ACTION_RATE 30
+#define TGUI_CONTROL_CAPACITY 32
+#define TGUI_CONTROL_RATE 10
+#define TGUI_CHUNK_CAPACITY 128
+#define TGUI_CHUNK_RATE 64
+#define TGUI_LOG_CAPACITY 10
+#define TGUI_LOG_RATE 1
 
 // TGUI defines
 #define UI_MODAL_INPUT_MAX_LENGTH 1024

@@ -91,6 +91,9 @@ const createDevServer = ({ port = DEV_SERVER_PORT, publicDir }) => {
         return;
       }
       const stat = await fs.promises.stat(realFile);
+      if (res.destroyed) {
+        return;
+      }
       if (!stat.isFile()) {
         res.writeHead(404);
         res.end('Not found');

@@ -1948,7 +1948,8 @@ settings.store()
         the store operation will fail.
         """
         settings = {key: value for key, value in self.__dict__.items() if key != "filename"}
-        encoded = json.dumps(settings, ensure_ascii=False).encode("utf-8")
+        # Escapes also preserve unpaired surrogates accepted by json.loads.
+        encoded = json.dumps(settings, ensure_ascii=True).encode("utf-8")
         if len(encoded) > 1024 * 1024:
             raise ValueError("Settings exceed the 1 MiB limit")
         with open(self.filename, "wb") as f:

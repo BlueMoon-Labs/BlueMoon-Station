@@ -11,16 +11,32 @@
 	message["payload"] = "{}"
 	message["panel_state"] = large_text
 	TEST_ASSERT(!tgui_message_valid(message), "Лимит учитывает поля вне payload")
+	message = list("type" = jointext(new /list(TGUI_MESSAGE_TYPE_MAX_LENGTH + 1), "t"))
+	TEST_ASSERT(tgui_message_valid(message), "Точная граница длины типа принимается")
+	message["type"] += "t"
+	TEST_ASSERT(!tgui_message_valid(message), "Превышение длины типа отвергается")
+	message = list("type" = "act/test")
+	var/long_key = jointext(new /list(TGUI_MESSAGE_KEY_MAX_LENGTH + 1), "k")
+	message[long_key] = "value"
+	TEST_ASSERT(tgui_message_valid(message), "Точная граница длины ключа принимается")
+	message["[long_key]k"] = "value"
+	TEST_ASSERT(!tgui_message_valid(message), "Превышение длины ключа отвергается")
+	message = list("type" = "act/test")
+	for(var/i in 1 to TGUI_MESSAGE_MAX_FIELDS - 1)
+		message["field[i]"] = "0"
+	TEST_ASSERT(tgui_message_valid(message), "Точное число полей принимается")
+	message["overflow"] = "0"
+	TEST_ASSERT(!tgui_message_valid(message), "Лишнее поле отвергается")
 
 /datum/unit_test/tgui_message_flood_limit/Run()
 	var/datum/tgui_message_limiter/limiter = allocate(/datum/tgui_message_limiter)
-	for(var/i in 1 to 60)
+	for(var/i in 1 to TGUI_ACTION_CAPACITY)
 		TEST_ASSERT(limiter.allow("act/test"), "Начальный запас действий не теряется")
 	TEST_ASSERT(!limiter.allow("act/other"), "Все действия одного клиента делят лимит")
 	TEST_ASSERT(limiter.allow("ready"), "Флуд действий не блокирует загрузку окна")
 	TEST_ASSERT(limiter.allow("ping"), "Флуд действий не блокирует heartbeat")
 	TEST_ASSERT(limiter.allow("payloadChunk"), "Передача частей имеет собственный запас")
-	for(var/i in 1 to 10)
+	for(var/i in 1 to TGUI_LOG_CAPACITY)
 		TEST_ASSERT(limiter.allow("log"), "Начальный запас сообщений диагностики принимается")
 	TEST_ASSERT(!limiter.allow("log"), "Диагностический лог ограничен отдельно")
 	limiter.updated["action"] = world.time - 1 SECONDS
@@ -40,16 +56,24 @@
 	host.tgui_shared_states.Cut()
 	for(var/i in 1 to TGUI_SHARED_STATE_MAX_KEYS)
 		TEST_ASSERT(host.tgui_set_shared_state("key[i]", "0"), "Ключ в пределах лимита сохраняется")
-	TEST_ASSERT(!host.tgui_set_shared_state("overflow", "0"), "Число ключей ограничено")
-	TEST_ASSERT(host.tgui_set_shared_state("key1", "1"), "Существующий ключ можно менять при полном словаре")
+	TEST_ASSERT(host.tgui_set_shared_state("category", "0"), "Рабочий ключ категории восстанавливается после заполнения")
+	TEST_ASSERT_EQUAL(length(host.tgui_shared_states), TGUI_SHARED_STATE_MAX_KEYS, "Вытеснение сохраняет предел числа ключей")
+	TEST_ASSERT(!("key1" in host.tgui_shared_states), "Самая старая запись вытеснена")
+	TEST_ASSERT(host.tgui_set_shared_state("key2", "1"), "Существующий ключ можно менять при полном словаре")
 	host.tgui_shared_states.Cut()
 	var/full_value = json_encode(jointext(new /list(TGUI_SHARED_STATE_MAX_VALUE_BYTES - 1), "x"))
 	TEST_ASSERT_EQUAL(length(full_value), TGUI_SHARED_STATE_MAX_VALUE_BYTES, "Проверяется точная граница размера значения")
-	for(var/i in 1 to 4)
+	var/full_entries = TGUI_SHARED_STATE_MAX_BYTES / TGUI_SHARED_STATE_MAX_VALUE_BYTES
+	for(var/i in 1 to full_entries)
 		TEST_ASSERT(host.tgui_set_shared_state("key[i]", full_value), "Состояние в пределах общего объёма принимается")
-	TEST_ASSERT(!host.tgui_set_shared_state("overflow", "0"), "Общий объём состояния ограничен")
-	TEST_ASSERT(!host.tgui_set_shared_state("key1", "[full_value] "), "Превышение размера одного значения отвергается")
-	TEST_ASSERT_EQUAL(length(host.tgui_shared_states), 4, "Отказ не добавляет новые ключи")
+	TEST_ASSERT(!host.tgui_set_shared_state("oversized", "[full_value] "), "Превышение размера одного значения отвергается до вытеснения")
+	TEST_ASSERT_EQUAL(length(host.tgui_shared_states), full_entries, "Неверная запись не вытесняет значения")
+	TEST_ASSERT(host.tgui_set_shared_state("category", "0"), "Предел общего объёма также допускает восстановление")
+	TEST_ASSERT(!("key1" in host.tgui_shared_states), "Вытеснена старая запись для освобождения байтов")
+	var/total_bytes = 0
+	for(var/key in host.tgui_shared_states)
+		total_bytes += length(host.tgui_shared_states[key])
+	TEST_ASSERT(total_bytes <= TGUI_SHARED_STATE_MAX_BYTES, "Общий объём остаётся ограниченным")
 
 /datum/unit_test/tgui_action_owner/Run()
 	var/mob/living/carbon/human/owner = allocate(/mob/living/carbon/human)

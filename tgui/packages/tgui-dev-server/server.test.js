@@ -115,6 +115,34 @@ describe('createDevServer static serving', () => {
     });
   });
 
+  test('does not open a file after the response closes during stat', async () => {
+    const realStat = fs.promises.stat.bind(fs.promises);
+    let enterStat;
+    let releaseStat;
+    const entered = new Promise((resolve) => { enterStat = resolve; });
+    const gate = new Promise((resolve) => { releaseStat = resolve; });
+    const stat = jest.spyOn(fs.promises, 'stat').mockImplementation(async (file) => {
+      enterStat();
+      await gate;
+      return realStat(file);
+    });
+    const open = jest.spyOn(fs, 'createReadStream');
+    const response = new http.ServerResponse({ method: 'GET' });
+    const handler = dev.server.listeners('request')[0];
+    try {
+      const handling = handler({ url: '/tgui.bundle.js' }, response);
+      await entered;
+      response.destroy();
+      releaseStat();
+      await handling;
+      expect(open).not.toHaveBeenCalled();
+    } finally {
+      releaseStat();
+      stat.mockRestore();
+      open.mockRestore();
+    }
+  });
+
   test.each(['/%00.js', '/file.txt:private', '/escape/secret.txt'])('rejects unsafe HTTP request %s without exposing a file', (url, done) => {
     const port = dev.server.address().port;
     http.get(`http://127.0.0.1:${port}${url}`, (res) => {

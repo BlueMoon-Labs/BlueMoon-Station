@@ -325,7 +325,7 @@
 					to_chat(usr, "Cancelled")
 					return
 
-			var/edit = "- [html_encode(e_key)] changed ban reason from <cite><b>\"[html_encode(reason)]\"</b></cite> to <cite><b>\"[html_encode(value)]\"</b></cite><BR>"
+			var/edit = "- [e_key] changed ban reason from \"[reason]\" to \"[value]\"\n"
 			var/datum/db_query/query_edit_ban_reason = SSdbcore.NewQuery(
 				"UPDATE [format_table_name("ban")] SET reason = :reason, edits = CONCAT(edits, :edit) WHERE id = :id",
 				list("reason" = value, "edit" = edit, "id" = banid)
@@ -342,7 +342,7 @@
 					to_chat(usr, "Cancelled")
 					return
 
-			var/edit = "- [html_encode(e_key)] changed ban duration from [html_encode("[duration]")] to [value]<br>"
+			var/edit = "- [e_key] changed ban duration from [duration] to [value]\n"
 			var/datum/db_query/query_edit_ban_duration = SSdbcore.NewQuery(
 				"UPDATE [format_table_name("ban")] SET duration = :duration, edits = CONCAT(edits, :edit), expiration_time = DATE_ADD(bantime, INTERVAL :duration MINUTE) WHERE id = :id",
 				list("duration" = value, "edit" = edit, "id" = banid)

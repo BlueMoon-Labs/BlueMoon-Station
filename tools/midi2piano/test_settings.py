@@ -37,6 +37,15 @@ class SettingsSecurityTests(unittest.TestCase):
         self.assertEqual(settings.name, "saved")
         self.assertFalse(hasattr(settings, "unexpected"))
 
+    def test_restored_unpaired_surrogates_can_be_saved_again(self):
+        self.path.write_text('{"name":"\\ud800","notes":[{"\\udfff":"\\udcff"}]}')
+        settings = Settings(self.path)
+        self.assertEqual(settings.name, "\ud800")
+        settings.store()
+        restored = Settings(self.path)
+        self.assertEqual((restored.name, restored.notes), (settings.name, settings.notes))
+        self.path.read_text(encoding="utf-8")
+
     def test_malicious_pickle_is_not_executed(self):
         marker = Path(self.directory.name) / "executed"
 

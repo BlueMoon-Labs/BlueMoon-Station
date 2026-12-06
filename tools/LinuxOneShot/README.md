@@ -16,7 +16,10 @@ Some basic configuration options in `docker-compose.yml` before starting:
 - Set `TGS_ADMIN_PASSWORD` in `.env` to a different private password of at least
   15 characters. SetupProgram replaces TGS's factory password before creating
   an instance and uses the configured password on later connections. For an
-  existing installation, supply its current administrator password.
+  existing installation with a factory password, supply a new private password:
+  SetupProgram will replace the factory password. If you already use a custom
+  password of at least 15 characters, supply that password. If your custom
+  password is shorter, change it through TGS first, then put the new value in `.env`.
 - Change TGS_BYOND to set the initial BYOND version.
 - Ports are mapped in the form `<external>:<internal>` NEVER change the internal port. If you want to prevent a service from being exposed, delete/comment out the entire line.
 	- The first (3306) is bound to localhost for MariaDB administration.
@@ -89,8 +92,13 @@ provides System.Text.Encodings.Web instead of the vulnerable legacy package. Che
 with `dotnet list SetupProgram/SetupProgram.csproj package --vulnerable --include-transitive`.
 The precompile script disables command tracing, passes database passwords through
 the MySQL process environment, and restricts the generated database config to its owner.
-For an older deployment, rotate any database password recorded in previous
-deployment logs and update `.env` and `dbconfig.txt` to match the new password.
+For an older deployment, stop builds before replacing the active instance's
+`Configuration/EventScripts/PreCompile.sh` through TGS configuration management
+with this repository's `SetupProgram/PreCompile.sh`. Updating the checkout alone
+does not replace the installed event script. Rerunning SetupProgram also leaves
+the script unchanged when an instance already exists. Then rotate any database
+password recorded in previous deployment logs, update `.env` and `dbconfig.txt`
+to match the new password, and resume builds.
 After a Release build, run `python3 tools/LinuxOneShot/test_security.py` from the
 repository root to check credential validation without contacting TGS. Set
 `DOTNET_EXE` if the .NET executable is not on `PATH`.

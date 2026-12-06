@@ -10,6 +10,8 @@
 	var/statuscode
 	var/response
 	var/data
+	/// Opt in only before a mutation attempt; failed writes may have taken effect.
+	var/retry_safe = FALSE
 
 /datum/world_topic/proc/CheckParams(list/params)
 	var/list/missing_params = list()
@@ -27,7 +29,7 @@
 		return errorcount
 	for(var/param in required_params)
 		var/value = params[param]
-		if((param in list_params) ? !islist(value) : (!istext(value) || length(value) > 256))
+		if((param in list_params) ? !islist(value) : (!istext(value) || length(value) > TOPIC_PARAM_MAX_LENGTH))
 			statuscode = 400
 			response = "Bad Request - Invalid [param]"
 			return TRUE
@@ -37,14 +39,14 @@
 		return TRUE
 
 /proc/topic_valid_discord_id(value)
-	if(!istext(value) || !length(value) || length(value) > 20 || copytext(value, 1, 2) == "0")
+	if(!istext(value) || !length(value) || length(value) > TOPIC_DISCORD_ID_MAX_LENGTH || copytext(value, 1, 2) == "0")
 		return FALSE
 	var/static/regex/non_decimal = regex(@"[^0-9]")
 	if(non_decimal.Find(value))
 		return FALSE
 	// The current schema stores snowflakes in signed BIGINT. Compare decimal
 	// digits to its limit without rounding the ID through a BYOND float.
-	var/max_id = "9223372036854775807"
+	var/max_id = TOPIC_DISCORD_ID_MAX_VALUE
 	if(length(value) > length(max_id))
 		return FALSE
 	if(length(value) == length(max_id))
@@ -146,6 +148,7 @@
 	required_params = list("identifier", "discord_id")
 
 /datum/world_topic/certify/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
@@ -180,6 +183,7 @@
 		"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE one_time_token = :token AND ckey = :ckey AND discord_id IS NULL AND timestamp >= NOW() - INTERVAL 4 HOUR",
 		list("discord_id" = discord_id, "token" = input["identifier"], "ckey" = player_link_timebound.ckey)
 	)
+	retry_safe = FALSE
 	var/success = query.Execute()
 	var/updated = query.affected
 	qdel(query)
@@ -199,6 +203,7 @@
 	required_params = list("ckey", "discord_id")
 
 /datum/world_topic/certify_by_ckey/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
@@ -221,7 +226,7 @@
 	var/datum/db_query/query
 	if(player_link)
 		query = SSdbcore.NewQuery(
-			"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE ckey = :ckey",
+			"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE ckey = :ckey AND discord_id IS NULL",
 			list("discord_id" = discord_id, "ckey" = input["ckey"])
 		)
 	else
@@ -230,10 +235,16 @@
 			list("ckey" = input["ckey"], "discord_id" = discord_id)
 		)
 
+	retry_safe = FALSE
 	var/success = query.Execute()
+	var/updated = query.affected
 	qdel(query)
 	if(!success)
 		response = "Database query failed"
+		return
+	if(!updated)
+		statuscode = 409
+		response = "Player already authenticated."
 		return
 
 	statuscode = 200
@@ -244,6 +255,7 @@
 	required_params = list("ckey")
 
 /datum/world_topic/decertify_by_ckey/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
@@ -261,13 +273,19 @@
 		return
 
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey",
-		list("ckey" = player_link.ckey)
+		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id = :discord_id",
+		list("ckey" = player_link.ckey, "discord_id" = player_link.discord_id)
 	)
+	retry_safe = FALSE
 	var/success = query.Execute()
+	var/removed = query.affected
 	qdel(query)
 	if(!success)
 		response = "Database query failed"
+		return
+	if(!removed)
+		statuscode = 409
+		response = "Discord link changed during decertification."
 		return
 
 	data["discord_id"] = player_link.discord_id
@@ -280,6 +298,7 @@
 	required_params = list("discord_id")
 
 /datum/world_topic/decertify_by_discord_id/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
@@ -294,13 +313,19 @@
 		return
 
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey",
-		list("ckey" = player_link.ckey)
+		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id = :discord_id",
+		list("ckey" = player_link.ckey, "discord_id" = discord_id)
 	)
+	retry_safe = FALSE
 	var/success = query.Execute()
+	var/removed = query.affected
 	qdel(query)
 	if(!success)
 		response = "Database query failed"
+		return
+	if(!removed)
+		statuscode = 409
+		response = "Discord link changed during decertification."
 		return
 
 	data["discord_id"] = player_link.discord_id
@@ -350,12 +375,12 @@
 	if(..())
 		return TRUE
 	var/list/ban_data = params["ban_data"]
-	var/valid = istext(ban_data["ckey"]) && length(ban_data["ckey"]) && length(ban_data["ckey"]) <= 64 && ban_data["ckey"] == ckey(ban_data["ckey"]) && ban_data["ckey"] == params["ckey"]
-	valid = valid && istext(ban_data["reason"]) && length(ban_data["reason"]) && length(ban_data["reason"]) <= 4096
+	var/valid = istext(ban_data["ckey"]) && length(ban_data["ckey"]) && length(ban_data["ckey"]) <= TOPIC_CKEY_MAX_LENGTH && ban_data["ckey"] == ckey(ban_data["ckey"]) && ban_data["ckey"] == params["ckey"]
+	valid = valid && istext(ban_data["reason"]) && length(ban_data["reason"]) && length(ban_data["reason"]) <= TOPIC_REASON_MAX_LENGTH
 	valid = valid && topic_valid_discord_id(ban_data["admin_id"])
 	for(var/field in list("bantype", "duration"))
 		var/value = ban_data[field]
-		if(istext(value) && length(value) <= 32)
+		if(istext(value) && length(value) <= TOPIC_NUMBER_MAX_LENGTH)
 			value = text2num(value)
 		if(!isnum(value) || !IS_FINITE(value))
 			valid = FALSE
@@ -363,11 +388,11 @@
 		valid = FALSE
 	if(!isnull(ban_data["job"]))
 		var/list/jobs = ban_data["job"]
-		if(!islist(jobs) || length(jobs) > 50)
+		if(!islist(jobs) || length(jobs) > TOPIC_JOBS_MAX_COUNT)
 			valid = FALSE
 		else
 			for(var/job in jobs)
-				if(!istext(job) || !length(job) || length(job) > 128)
+				if(!istext(job) || !length(job) || length(job) > TOPIC_JOB_MAX_LENGTH)
 					valid = FALSE
 	if(!valid)
 		statuscode = 400
@@ -636,12 +661,12 @@ GLOBAL_LIST_EMPTY(jobban_bot_batch_global)
 		if(isnull(bot_data[channel]))
 			continue
 		var/list/messages = bot_data[channel]
-		if(!islist(messages) || length(messages) > 50)
+		if(!islist(messages) || length(messages) > TOPIC_MESSAGES_MAX_COUNT)
 			statuscode = 400
 			response = "Bad Request - Invalid message channel"
 			return TRUE
 		for(var/list/message as anything in messages)
-			if(!islist(message) || !istext(message["author"]) || !length(message["author"]) || length(message["author"]) > 128 || !istext(message["message"]) || length(message["message"]) > 4096)
+			if(!islist(message) || !istext(message["author"]) || !length(message["author"]) || length(message["author"]) > TOPIC_AUTHOR_MAX_LENGTH || !istext(message["message"]) || length(message["message"]) > TOPIC_MESSAGE_MAX_LENGTH)
 				statuscode = 400
 				response = "Bad Request - Invalid message"
 				return TRUE

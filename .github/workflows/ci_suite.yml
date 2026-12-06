@@ -99,7 +99,7 @@ jobs:
           tools/bootstrap/python -m unittest jukebox_metadata.test_analyzer
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
-          tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings
+          tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
       - name: Test webhook processor security
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |

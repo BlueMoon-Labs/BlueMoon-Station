@@ -81,8 +81,9 @@ export const backendReducer = (state = initialState, action) => {
       ...payload.static_data,
       ...payload.data,
     };
-    // Merge shared states
-    const shared = { ...state.shared };
+    // The server sends a full snapshot. Drop evicted keys as well, otherwise
+    // rotating through keys grows every viewer's state beyond the server limit.
+    const shared = payload.shared ? {} : { ...state.shared };
     if (payload.shared) {
       for (let key of Object.keys(payload.shared)) {
         const value = payload.shared[key];

@@ -24,6 +24,52 @@ define('S_HTML_COMMENTS', 1<<3);
 define('F_UNVALIDATED_USER', 1<<0);
 define('F_SECRET_PR', 1<<1);
 
+// Keep security helpers in this file: the legacy self-updater replaces only
+// github_webhook_processor.php, so first-time upgrades must be self-contained.
+function webhook_signature_matches($body, $secret, $sha256, $sha1 = null) {
+	if (!is_string($body) || !is_string($secret) || $secret === '') {
+		return false;
+	}
+	if ($sha256 !== null) {
+		return is_string($sha256)
+			&& preg_match('/\Asha256=[a-f0-9]{64}\z/', $sha256) === 1
+			&& hash_equals(hash_hmac('sha256', $body, $secret), substr($sha256, 7));
+	}
+	return is_string($sha1)
+		&& preg_match('/\Asha1=[a-f0-9]{40}\z/', $sha1) === 1
+		&& hash_equals(hash_hmac('sha1', $body, $secret), substr($sha1, 5));
+}
+
+// The transport must also disable redirects after this origin check.
+function webhook_is_github_api_url($url) {
+	if (!is_string($url) || preg_match('/[\x00-\x20\x7f\\\\]/', $url)) {
+		return false;
+	}
+	$parts = parse_url($url);
+	return is_array($parts)
+		&& isset($parts['scheme'], $parts['host'])
+		&& strtolower($parts['scheme']) === 'https'
+		&& strtolower($parts['host']) === 'api.github.com'
+		&& (!isset($parts['port']) || $parts['port'] === 443)
+		&& !isset($parts['user']) && !isset($parts['pass'])
+		&& !isset($parts['fragment']);
+}
+
+function webhook_can_auto_update($payload, $repository, $branch) {
+	$source = $payload['pull_request']['base']['repo']['full_name'] ?? null;
+	return is_array($payload)
+		&& ($payload['action'] ?? null) === 'closed'
+		&& ($payload['pull_request']['merged'] ?? null) === true
+		&& is_string($repository) && $repository !== ''
+		&& is_string($source) && strcasecmp($source, $repository) === 0
+		&& ($payload['pull_request']['base']['ref'] ?? null) === $branch;
+}
+
+// Unit tests load the actual helpers and transport without processing a delivery.
+if (defined('WEBHOOK_PROCESSOR_LIBRARY_ONLY') && WEBHOOK_PROCESSOR_LIBRARY_ONLY) {
+	return;
+}
+
 //CONFIGS ARE IN SECRET.PHP, THESE ARE JUST DEFAULTS!
 
 $hookSecret = '08ajh0qj93209qj90jfq932j32r';
@@ -44,7 +90,6 @@ $require_changelogs = false;
 $discordWebHooks = array();
 
 require_once __DIR__ . '/secret.php';
-require_once __DIR__ . '/webhook_security.php';
 
 //CONFIG END
 function log_error($msg) {
@@ -671,7 +716,7 @@ function update_pr_balance($payload) {
 $github_diff = null;
 
 function get_diff($payload) {
-	global $github_diff;
+	global $github_diff, $apiKey;
 	if ($github_diff === null && !empty($payload['pull_request']['url'])) {
 		// Derive the diff endpoint from the API URL instead of fetching an
 		// arbitrary URL from the payload (including file:// and local services).
@@ -680,7 +725,7 @@ function get_diff($payload) {
 			throw new \InvalidArgumentException('Refusing diff request to an untrusted origin');
 		}
 		$context = stream_context_create(array('http' => array(
-			'header' => "Accept: application/vnd.github.diff\r\nUser-Agent: tgstation13.org-Github-Automation-Tools",
+			'header' => "Accept: application/vnd.github.diff\r\nUser-Agent: tgstation13.org-Github-Automation-Tools\r\nAuthorization: token " . $apiKey,
 			'follow_location' => 0,
 			'max_redirects' => 0,
 			'timeout' => 10

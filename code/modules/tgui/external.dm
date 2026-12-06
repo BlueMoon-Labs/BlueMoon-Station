@@ -157,23 +157,28 @@
 /// Shared state is broadcast to every viewer of the host. Bound its size and
 /// reject JavaScript prototype keys and invalid JSON before it reaches them.
 /datum/proc/tgui_set_shared_state(key, value)
-	if(!istext(key) || !length(key) || length(key) > 64 || (key in list("__proto__", "constructor", "prototype")))
+	if(!istext(key) || !length(key) || length(key) > TGUI_SHARED_STATE_KEY_MAX_LENGTH || (key in list("__proto__", "constructor", "prototype")))
 		return FALSE
 	if(!istext(value) || length(value) > TGUI_SHARED_STATE_MAX_VALUE_BYTES)
 		return FALSE
 	if(length(value) && !rustg_json_is_valid(value))
 		return FALSE
-	if(!(key in tgui_shared_states) && length(tgui_shared_states) >= TGUI_SHARED_STATE_MAX_KEYS)
-		return FALSE
 	var/total_bytes = length(value)
 	for(var/stored_key in tgui_shared_states)
 		if(stored_key != key)
 			total_bytes += length(tgui_shared_states[stored_key])
-	if(total_bytes > TGUI_SHARED_STATE_MAX_BYTES)
-		return FALSE
 	LAZYINITLIST(tgui_shared_states)
 	if(tgui_shared_states[key] == value)
 		return FALSE
+	// Evict oldest entries for either limit, so filling the dictionary cannot
+	// permanently prevent other viewers from using legitimate interface keys.
+	for(var/stored_key in tgui_shared_states.Copy())
+		if(total_bytes <= TGUI_SHARED_STATE_MAX_BYTES && ((key in tgui_shared_states) || length(tgui_shared_states) < TGUI_SHARED_STATE_MAX_KEYS))
+			break
+		if(stored_key == key)
+			continue
+		total_bytes -= length(tgui_shared_states[stored_key])
+		tgui_shared_states -= stored_key
 	tgui_shared_states[key] = value
 	return TRUE
 
@@ -185,20 +190,20 @@
 
 /datum/tgui_message_limiter/proc/allow(type)
 	var/bucket = "action"
-	var/capacity = 60
-	var/rate = 30
+	var/capacity = TGUI_ACTION_CAPACITY
+	var/rate = TGUI_ACTION_RATE
 	if(type in list("ready", "ping", "pingReply", "visible", "close", "suspend"))
 		bucket = "control"
-		capacity = 32
-		rate = 10
+		capacity = TGUI_CONTROL_CAPACITY
+		rate = TGUI_CONTROL_RATE
 	else if(type == "payloadChunk")
 		bucket = "chunk"
-		capacity = 128
-		rate = 64
+		capacity = TGUI_CHUNK_CAPACITY
+		rate = TGUI_CHUNK_RATE
 	else if(type == "log")
 		bucket = "log"
-		capacity = 10
-		rate = 1
+		capacity = TGUI_LOG_CAPACITY
+		rate = TGUI_LOG_RATE
 	var/available = isnull(updated[bucket]) ? capacity : min(capacity, budgets[bucket] + max(0, world.time - updated[bucket]) * rate / (1 SECONDS))
 	updated[bucket] = world.time
 	if(available < 1)
@@ -211,12 +216,12 @@
 
 /// Reject malformed fields before logging, JSON parsing or routing a Topic.
 /proc/tgui_message_valid(list/message)
-	if(!islist(message) || length(message) > 32 || !istext(message["type"]) || !length(message["type"]) || length(message["type"]) > 128)
+	if(!islist(message) || length(message) > TGUI_MESSAGE_MAX_FIELDS || !istext(message["type"]) || !length(message["type"]) || length(message["type"]) > TGUI_MESSAGE_TYPE_MAX_LENGTH)
 		return FALSE
 	var/total_bytes = 0
 	for(var/key in message)
 		var/value = message[key]
-		if(!istext(key) || length(key) > 128 || (!istext(value) && !isnull(value)))
+		if(!istext(key) || length(key) > TGUI_MESSAGE_KEY_MAX_LENGTH || (!istext(value) && !isnull(value)))
 			return FALSE
 		total_bytes += length(key) + length(value)
 		if(total_bytes > TGUI_MESSAGE_MAX_BYTES)
@@ -309,7 +314,7 @@
 		var/context = href_list["window_id"]
 		if (href_list["ns"])
 			context += " ([href_list["ns"]])"
-		log_tgui(usr, copytext(href_list["message"], 1, 4097),
+		log_tgui(usr, copytext(href_list["message"], 1, TGUI_LOG_MAX_LENGTH + 1),
 			context = context)
 	// Reload all tgui windows
 	if(type == "cacheReloaded")
