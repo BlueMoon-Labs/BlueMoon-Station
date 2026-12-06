@@ -28,9 +28,9 @@
 	user.set_machine(src)
 	return 0
 
-/obj/machinery/computer/library/proc/get_page(var/page_num)
+/obj/machinery/computer/library/proc/get_page(var/page_num, datum/library_query/search_query)
 	var/list/sql_params = list()
-	var/searchquery = get_search_query(sql_params)
+	var/searchquery = get_search_query(sql_params, search_query)
 	var/sql = "SELECT id, author, title, category, ckey, flagged FROM [format_table_name("library")] [searchquery] ORDER BY id LIMIT :lowerlimit, :upperlimit"
 	sql_params["lowerlimit"] = (page_num - 1) * LIBRARY_BOOKS_PER_PAGE
 	sql_params["upperlimit"] = LIBRARY_BOOKS_PER_PAGE
@@ -55,31 +55,33 @@
 	qdel(select_query)
 	return results
 
-/obj/machinery/computer/library/proc/get_search_query(list/sql_params)
+/obj/machinery/computer/library/proc/get_search_query(list/sql_params, datum/library_query/search_query)
+	if(isnull(search_query))
+		search_query = query
 	var/searchquery = ""
 	var/where = 0
-	if(query)
-		if(query.title && query.title != "")
+	if(search_query)
+		if(search_query.title && search_query.title != "")
 			searchquery += " WHERE title LIKE :title"
-			sql_params["title"] = "%[query.title]%"
+			sql_params["title"] = "%[search_query.title]%"
 			where = 1
-		if(query.author && query.author != "")
+		if(search_query.author && search_query.author != "")
 			searchquery += " [!where ? "WHERE" : "AND"] author LIKE :author"
-			sql_params["author"] = "%[query.author]%"
+			sql_params["author"] = "%[search_query.author]%"
 			where = 1
-		if(query.category && query.category != "")
+		if(search_query.category && search_query.category != "")
 			searchquery += " [!where ? "WHERE" : "AND"] category LIKE :cat"
-			sql_params["cat"] = "%[query.category]%"
-			if(query.category == "Fiction")
+			sql_params["cat"] = "%[search_query.category]%"
+			if(search_query.category == "Fiction")
 				searchquery += " AND category NOT LIKE '%Non-Fiction%'"
 			where = 1
 
 	searchquery += " [!where ? "WHERE" : "AND"] flagged < [MAX_BOOK_FLAGS]"
 	return searchquery
 
-/obj/machinery/computer/library/proc/get_num_results()
+/obj/machinery/computer/library/proc/get_num_results(datum/library_query/search_query)
 	var/list/sql_params = list()
-	var/searchquery = get_search_query(sql_params)
+	var/searchquery = get_search_query(sql_params, search_query)
 	var/sql = "SELECT COUNT(id) FROM [format_table_name("library")] [searchquery]"
 
 	var/datum/db_query/count_query = SSdbcore.NewQuery(sql, sql_params)

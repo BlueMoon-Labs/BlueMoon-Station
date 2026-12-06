@@ -295,12 +295,8 @@
 		"content" = dat,
 	)
 
-/obj/item/book/proc/library_preview()
-	return list(
-		"title" = html_decode(title || name),
-		"author" = html_decode(author || "Anonymous"),
-		"content" = dat || ""
-	)
+/obj/item/book/proc/library_preview(mob/user)
+	return library_book_preview(user, title || name, author, dat)
 
 
 /obj/item/book/attackby(obj/item/I, mob/user, params)

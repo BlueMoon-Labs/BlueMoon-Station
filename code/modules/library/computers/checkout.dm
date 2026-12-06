@@ -16,6 +16,9 @@
 	/// Archive results are fetched on demand, never on each TGUI update.
 	var/list/archive_books = list()
 	var/archive_loaded = FALSE
+	/// Only the newest request may publish its page and result counts.
+	var/archive_request_id = 0
+	var/archive_error
 	var/datum/cachedbook/preview_book
 	var/notice
 
@@ -45,7 +48,7 @@
 /obj/machinery/computer/library/checkout/ui_data(mob/user)
 	var/list/books = list()
 	for(var/obj/item/book/book in inventory)
-		books += list(list("ref" = REF(book), "title" = html_decode(book.name), "author" = html_decode(book.author || "Anonymous")))
+		books += list(list("ref" = REF(book), "title" = html_decode(book.name), "author" = html_decode(book.author || "Неизвестен")))
 	var/list/loans = list()
 	for(var/datum/borrowbook/loan in checkouts)
 		loans += list(list(
@@ -67,6 +70,7 @@
 		"due_date" = round(world.time / (1 MINUTES) + checkoutperiod, 0.1),
 		"connected" = SSdbcore.IsConnected(),
 		"archive_loaded" = archive_loaded,
+		"archive_error" = archive_error,
 		"archive_books" = archive_books,
 		"page" = page_num,
 		"pages" = num_pages,
@@ -75,9 +79,9 @@
 		"search_author" = html_decode(query.author || ""),
 		"search_category" = query.category || "Any",
 		"scanner" = !!scanner,
-		"scan" = scanner?.cache ? scanner.cache.library_preview() : null,
+		"scan" = scanner?.cache ? scanner.cache.library_preview(user) : null,
 		"upload_category" = upload_category,
-		"preview" = preview_book ? list("title" = html_decode(preview_book.title), "author" = html_decode(preview_book.author || "Anonymous"), "content" = preview_book.content || "") : null,
+		"preview" = preview_book ? library_book_preview(user, preview_book.title, preview_book.author, preview_book.content) : null,
 		"emagged" = !!(obj_flags & EMAGGED),
 		"printing" = bibledelay,
 		"admin" = check_rights_for(user.client, R_ADMIN),
@@ -92,19 +96,48 @@
 		scanner = nearby
 		break
 
-/obj/machinery/computer/library/checkout/proc/refresh_archive()
+/obj/machinery/computer/library/checkout/proc/archive_connected()
+	return SSdbcore.IsConnected()
+
+/obj/machinery/computer/library/checkout/proc/refresh_archive(requested_page)
+	var/request_id = ++archive_request_id
+	if(isnull(requested_page))
+		requested_page = page_num
+	// Keep both SQL queries on the same filters while other actions can yield.
+	var/datum/library_query/search_query = new()
+	search_query.title = query.title
+	search_query.author = query.author
+	search_query.category = query.category
 	archive_books = list()
 	archive_loaded = FALSE
-	if(!SSdbcore.IsConnected())
+	archive_error = null
+	if(!archive_connected())
+		archive_error = "Нет связи с внешним архивом. Повторите поиск после подключения."
 		return
-	num_results = get_num_results()
-	num_pages = CEILING(num_results / LIBRARY_BOOKS_PER_PAGE, 1)
-	page_num = clamp(page_num, 1, max(1, num_pages))
-	for(var/datum/cachedbook/book in get_page(page_num))
-		archive_books += list(list(
+	var/result_count = get_num_results(search_query)
+	if(request_id != archive_request_id)
+		return
+	if(isnull(result_count))
+		archive_error = "Не удалось загрузить архив. Повторите поиск."
+		return
+	var/page_count = CEILING(result_count / LIBRARY_BOOKS_PER_PAGE, 1)
+	requested_page = clamp(requested_page, 1, max(1, page_count))
+	var/list/page_books = get_page(requested_page, search_query)
+	if(request_id != archive_request_id)
+		return
+	if(isnull(page_books) || !archive_connected())
+		archive_error = "Не удалось загрузить архив. Повторите поиск."
+		return
+	var/list/books = list()
+	for(var/datum/cachedbook/book in page_books)
+		books += list(list(
 			"id" = book.id, "title" = html_decode(book.title), "author" = html_decode(book.author),
 			"category" = book.category, "ckey" = ckey(book.ckey), "flagged" = book.flagged
 		))
+	archive_books = books
+	num_results = result_count
+	num_pages = page_count
+	page_num = requested_page
 	archive_loaded = TRUE
 
 /obj/machinery/computer/library/checkout/ui_act(action, list/params, datum/tgui/ui)
@@ -149,14 +182,12 @@
 			query.category = params["category"] in GLOB.library_section_names ? params["category"] : null
 			if(query.category == "Any")
 				query.category = null
-			page_num = 1
-			refresh_archive()
+			refresh_archive(1)
 		if("page")
 			var/page = text2num("[params["value"]]")
 			if(isnull(page))
 				return
-			page_num = clamp(round(page), 1, max(1, num_pages))
-			refresh_archive()
+			refresh_archive(clamp(round(page), 1, max(1, num_pages)))
 		if("preview", "order")
 			var/id = params["id"]
 			if(action == "order" && !id)
@@ -229,7 +260,7 @@
 				return
 			// Snapshot the reviewed content before the confirmation dialog yields.
 			var/title = book.title || book.name
-			var/author = book.author || "Anonymous"
+			var/author = book.author || "Неизвестен"
 			var/content = book.dat
 			var/category = upload_category
 			if(tgui_alert(user, "Загрузить «[html_decode(title)]» в общий архив?", "Загрузка книги", list("Загрузить", "Отмена")) != "Загрузить")
@@ -250,6 +281,7 @@
 			message_admins("[key_name_admin(user)] has uploaded the book titled [title], [length(content)] characters in length")
 			notice = "Книга загружена в архив."
 			archive_loaded = FALSE
+			archive_request_id++
 		if("print_bible")
 			if(bibledelay)
 				return
@@ -269,7 +301,7 @@
 				return
 			new /obj/item/melee/cultblade/dagger(loc)
 			to_chat(user, span_warning("Ваш разум едва выдерживает секунды, проведённые в хранилище. На столе лежит странный кинжал. Вы не помните, откуда он взялся."))
-			user.visible_message("[user] stares at the blank screen for a few moments, [user.p_their()] expression frozen in fear. When [user.p_they()] finally awaken[user.p_s()] from it, [user.p_they()] look[user.p_s()] a lot older.")
+			user.visible_message("[user] несколько мгновений смотрит на пустой экран, застыв от ужаса. Придя в себя, [user] выглядит заметно старше.")
 		else
 			return FALSE
 	return TRUE
@@ -306,7 +338,7 @@
 		return
 	log_admin("[key_name(user)] emagged [src] at [AREACOORD(src)]")
 	obj_flags |= EMAGGED
-	to_chat(user, span_notice("You override the library computer's printing restrictions."))
+	to_chat(user, span_notice("Вы снимаете ограничения на печать библиотечного компьютера."))
 	SStgui.update_uis(src)
 	return TRUE
 
@@ -319,8 +351,8 @@
 		add_fingerprint(user)
 		var/obj/item/barcodescanner/barcode = item
 		barcode.computer = src
-		to_chat(user, "[barcode]'s associated machine has been set to [src].")
-		audible_message("[src] lets out a low, short blip.", hearing_distance = 2)
+		to_chat(user, span_notice("[barcode] теперь привязан к [src]."))
+		audible_message("[src] издаёт короткий тихий сигнал.", hearing_distance = 2)
 		return TRUE
 	return ..()
 
@@ -335,4 +367,4 @@
 		book.dat = newbook.content
 		book.icon_state = "book[rand(1,16)]"
 		book.has_drm = TRUE
-	visible_message("[src]'s printer hums as it produces a completely bound book. How did it do that?")
+	visible_message("Принтер [src] гудит и выдаёт готовую книгу в переплёте. Как ему это удалось?")

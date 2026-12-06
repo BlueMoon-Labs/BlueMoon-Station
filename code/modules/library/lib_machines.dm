@@ -27,6 +27,16 @@ GLOBAL_LIST_INIT(library_section_names, list("Any", "Fiction", "Non-Fiction", "A
 	var/path = /obj/item/book // Type path of the book to generate
 	var/flagged = 0
 
+/// Match can_read() without sending chat messages on every UI update.
+/proc/library_book_preview(mob/user, title, author, content)
+	var/readable = user && !user.is_blind() && user.is_literate()
+	return list(
+		"title" = html_decode(title),
+		"author" = html_decode(author || "Неизвестен"),
+		"content" = readable ? (content || "") : "",
+		"readable" = readable
+	)
+
 /datum/cachedbook/proc/LoadFromRow(var/list/row)
 	id = row["id"]
 	author = row["author"]
@@ -179,7 +189,7 @@ GLOBAL_LIST_INIT(library_section_names, list("Any", "Fiction", "Non-Fiction", "A
 	var/list/books = list()
 	for(var/obj/item/book/book in contents)
 		books += html_decode(book.title || book.name)
-	return list("books" = books, "scan" = cache ? cache.library_preview() : null)
+	return list("books" = books, "scan" = cache ? cache.library_preview(user) : null)
 
 /obj/machinery/libraryscanner/ui_act(action, params, datum/tgui/ui)
 	if(..())

@@ -20,6 +20,7 @@ type LibraryCheckoutData = {
   due_date: number;
   connected: BooleanLike;
   archive_loaded: BooleanLike;
+  archive_error: string | null;
   archive_books: ArchiveBook[];
   page: number;
   pages: number;
@@ -38,6 +39,20 @@ type LibraryCheckoutData = {
   manuals: Manual[];
   notice: string | null;
 };
+
+const categoryLabels: Record<string, string> = {
+  Any: 'Любая',
+  Fiction: 'Художественная литература',
+  'Non-Fiction': 'Документальная литература',
+  Adult: 'Для взрослых',
+  Reference: 'Справочники',
+  Religion: 'Религия',
+};
+const categoryLabel = (value: string) => categoryLabels[value] || value;
+const categoryOptions = (values: string[]) => values.map((value) => ({
+  value,
+  displayText: categoryLabel(value),
+}));
 
 const tabs = [
   { id: 'inventory', title: 'Каталог', icon: 'book' },
@@ -165,11 +180,13 @@ const Archive = () => {
         <LabeledList>
           <LabeledList.Item label="Название"><Input fluid value={title} onInput={(_, value) => setTitle(value)} onEnter={search} /></LabeledList.Item>
           <LabeledList.Item label="Автор"><Input fluid value={author} onInput={(_, value) => setAuthor(value)} onEnter={search} /></LabeledList.Item>
-          <LabeledList.Item label="Категория"><Dropdown selected={category} options={['Any', ...data.categories]} onSelected={setCategory} /></LabeledList.Item>
+          <LabeledList.Item label="Категория"><Dropdown selected={category} options={categoryOptions(['Any', ...data.categories])} onSelected={setCategory} /></LabeledList.Item>
         </LabeledList>
         <Button mt={1} icon="search" disabled={!data.connected} onClick={search}>Найти</Button>
       </Section>
-      {!data.connected ? <NoticeBox danger>Нет связи с внешним архивом.</NoticeBox> : !data.archive_loaded ? (
+      {!data.connected ? <NoticeBox danger>Нет связи с внешним архивом.</NoticeBox> : data.archive_error ? (
+        <NoticeBox danger>{data.archive_error}</NoticeBox>
+      ) : !data.archive_loaded ? (
         <NoticeBox>Задайте фильтры и нажмите «Найти».</NoticeBox>
       ) : (
         <Section title={`Найдено книг: ${data.results}`}>
@@ -185,7 +202,7 @@ const Archive = () => {
               {data.archive_books.map((book) => (
                 <Table.Row key={book.id}>
                   <Table.Cell py={1}><Box bold>{book.title}</Box><Box color="label">{book.author}</Box></Table.Cell>
-                  <Table.Cell>{book.category}</Table.Cell><Table.Cell>{book.id}</Table.Cell>
+                  <Table.Cell>{categoryLabel(book.category)}</Table.Cell><Table.Cell>{book.id}</Table.Cell>
                   <Table.Cell collapsing>
                     <Button icon="eye" tooltip="Предпросмотр" onClick={() => act('preview', { id: book.id })} />
                     <Button icon="print" tooltip="Заказать книгу" disabled={data.printing} onClick={() => act('order', { id: book.id })} />
@@ -218,7 +235,7 @@ const Upload = () => {
           <LabeledList>
             <LabeledList.Item label="Название">{data.scan.title}</LabeledList.Item>
             <LabeledList.Item label="Автор"><Input fluid value={data.scan.author} onChange={(_, value) => act('set_upload_author', { value })} /></LabeledList.Item>
-            <LabeledList.Item label="Категория"><Dropdown selected={data.upload_category} options={data.categories} onSelected={(value) => act('set_upload_category', { value })} /></LabeledList.Item>
+            <LabeledList.Item label="Категория"><Dropdown selected={data.upload_category} options={categoryOptions(data.categories)} onSelected={(value) => act('set_upload_category', { value })} /></LabeledList.Item>
           </LabeledList>
           <Button my={1} icon="upload" disabled={!data.connected} onClick={() => act('upload')}>Загрузить в архив</Button>
           {!data.connected && <NoticeBox danger>Для загрузки требуется связь с архивом.</NoticeBox>}
