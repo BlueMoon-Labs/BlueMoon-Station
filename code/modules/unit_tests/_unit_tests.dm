@@ -705,6 +705,7 @@
 #include "verb_manager.dm"
 #include "verb_proc_ids.dm"
 #include "viewport_fit_queue.dm"
+#include "world_topic_security.dm"
 // #include "wizard.dm"
 
 /// CIT TESTS

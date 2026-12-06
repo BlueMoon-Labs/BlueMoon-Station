@@ -295,6 +295,10 @@
 /datum/world_topic/ban/New()
 	our_solution = new (forced_holder = TRUE)
 
+/datum/world_topic/ban/Destroy()
+	QDEL_NULL(our_solution)
+	return ..()
+
 /datum/world_topic/ban/Run(list/input)
 	data = list()
 
@@ -302,6 +306,10 @@
 	response = "Something went wrong, address issues."
 
 	var/list/ban_data = input["ban_data"]
+	if(!islist(ban_data))
+		statuscode = 400
+		response = "Bad Request - Invalid ban data"
+		return
 	// Make sure we got NUMBERS
 	ban_data["bantype"] = text2num(ban_data["bantype"])
 	ban_data["duration"] = text2num(ban_data["duration"])

@@ -4,6 +4,23 @@ GLOBAL_PROTECT(topic_tokens)
 GLOBAL_LIST_EMPTY(topic_commands)
 GLOBAL_PROTECT(topic_commands)
 
+/// Ограниченный кэш повторов: ключи учитывают токен вызывающего и хранятся пять минут.
+/datum/topic_request_cache
+	var/list/requests = list()
+	var/max_entries = 1024
+	var/lifetime = 5 MINUTES
+
+/datum/topic_request_cache/proc/seen(addr, auth, request_id)
+	while(length(requests) && requests[requests[1]] <= world.time)
+		requests.Cut(1, 2)
+	var/cache_key = json_encode(list(addr, auth, request_id))
+	if(requests[cache_key])
+		return TRUE
+	if(length(requests) >= max_entries)
+		requests.Cut(1, 2)
+	requests[cache_key] = world.time + lifetime
+	return FALSE
+
 SUBSYSTEM_DEF(topic)
 	name = "Topic"
 	init_order = INIT_ORDER_FAIL2TOPIC

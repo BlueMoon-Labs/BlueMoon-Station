@@ -1,0 +1,22 @@
+/datum/unit_test/world_topic_request_validation/Run()
+	for(var/payload in list("null", "1", "\"text\"", "\[\]", "{\"query\":\[\],\"auth\":\"anonymous\",\"source\":\"test\"}", "{\"query\":\"ping\",\"auth\":\[\],\"source\":\"test\"}"))
+		var/list/response = json_decode(world.Topic(url_encode(payload), "127.0.0.1"))
+		TEST_ASSERT_EQUAL(response["statuscode"], 400, "Неправильный запрос должен отклоняться: [payload]")
+	var/list/valid = list("query" = "ping", "auth" = "anonymous", "source" = "security-test")
+	var/list/response = json_decode(world.Topic(url_encode(json_encode(valid)), "127.0.0.1"))
+	TEST_ASSERT_EQUAL(response["statuscode"], 200, "Анонимный ping доступен без идентификатора запроса")
+
+/datum/unit_test/world_topic_replay_cache/Run()
+	var/datum/topic_request_cache/cache = allocate(/datum/topic_request_cache)
+	cache.max_entries = 3
+	TEST_ASSERT(!cache.seen("local", "one", "id"), "Первый запрос принимается")
+	TEST_ASSERT(cache.seen("local", "one", "id"), "Повтор строкового идентификатора обнаруживается")
+	TEST_ASSERT(!cache.seen("local", "two", "id"), "Разные токены не блокируют идентификаторы друг друга")
+	TEST_ASSERT(!cache.seen("other", "one", "id"), "Адреса имеют независимые идентификаторы")
+	cache.seen("local", "one", "new")
+	TEST_ASSERT_EQUAL(length(cache.requests), 3, "Кэш не превышает ограничение размера")
+	TEST_ASSERT(!cache.seen("local", "one", "id"), "Старый идентификатор вытесняется")
+	cache.requests.Cut()
+	cache.lifetime = -1
+	cache.seen("local", "one", "expired")
+	TEST_ASSERT(!cache.seen("local", "one", "expired"), "Просроченный идентификатор принимается снова")
