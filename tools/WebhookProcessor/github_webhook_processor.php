@@ -43,7 +43,8 @@ $tracked_branch = 'master';
 $require_changelogs = false;
 $discordWebHooks = array();
 
-require_once 'secret.php';
+require_once __DIR__ . '/secret.php';
+require_once __DIR__ . '/webhook_security.php';
 
 //CONFIG END
 function log_error($msg) {
@@ -58,21 +59,25 @@ set_exception_handler(function($e) {
 	log_error('Error on line ' . $e->getLine() . ': ' . $e->getMessage());
 	die();
 });
-$rawPost = NULL;
 if (!$hookSecret || $hookSecret == '08ajh0qj93209qj90jfq932j32r')
 	throw new \Exception("Hook secret is required and can not be default");
-if (!isset($_SERVER['HTTP_X_HUB_SIGNATURE'])) {
-	throw new \Exception("HTTP header 'X-Hub-Signature' is missing.");
-} elseif (!extension_loaded('hash')) {
-	throw new \Exception("Missing 'hash' extension to check the secret code validity.");
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+	header('Allow: POST');
+	http_response_code(405);
+	die('Method not allowed');
 }
-list($algo, $hash) = explode('=', $_SERVER['HTTP_X_HUB_SIGNATURE'], 2) + array('', '');
-if (!in_array($algo, hash_algos(), TRUE)) {
-	throw new \Exception("Hash algorithm '$algo' is not supported.");
+// GitHub limits webhook payloads to 25 MiB. Read one extra byte to detect an
+// oversized request even when Content-Length is absent or misleading.
+$maxPayloadBytes = 25 * 1024 * 1024;
+$rawPost = file_get_contents('php://input', false, null, 0, $maxPayloadBytes + 1);
+if ($rawPost === false || strlen($rawPost) > $maxPayloadBytes) {
+	http_response_code(413);
+	die('Payload too large');
 }
-$rawPost = file_get_contents('php://input');
-if ($hash !== hash_hmac($algo, $rawPost, $hookSecret)) {
-	throw new \Exception('Hook secret does not match.');
+if (!webhook_signature_matches($rawPost, $hookSecret,
+	$_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? null, $_SERVER['HTTP_X_HUB_SIGNATURE'] ?? null)) {
+	http_response_code(403);
+	die('Invalid webhook signature');
 }
 
 $contenttype = null;
@@ -88,19 +93,29 @@ if (!isset($_SERVER['HTTP_CONTENT_TYPE'])) {
 if (!isset($_SERVER['HTTP_X_GITHUB_EVENT'])) {
 	throw new \Exception("Missing HTTP 'X-Github-Event' header.");
 }
-switch ($contenttype) {
+switch (strtolower(trim(explode(';', $contenttype, 2)[0]))) {
 	case 'application/json':
-		$json = $rawPost ?: file_get_contents('php://input');
+		$json = $rawPost;
 		break;
 	case 'application/x-www-form-urlencoded':
-		$json = $_POST['payload'];
+		// Parse the signed bytes, independently of PHP's post_max_size setting.
+		parse_str($rawPost, $form);
+		$json = $form['payload'] ?? null;
 		break;
 	default:
 		throw new \Exception("Unsupported content type: $contenttype");
 }
 # Payload structure depends on triggered event
 # https://developer.github.com/v3/activity/events/types/
+if (!is_string($json) || substr(ltrim($json), 0, 1) !== '{') {
+	http_response_code(400);
+	die('Invalid webhook payload');
+}
 $payload = json_decode($json, true);
+if (json_last_error() !== JSON_ERROR_NONE || !is_array($payload)) {
+	http_response_code(400);
+	die('Invalid webhook payload');
+}
 
 switch (strtolower($_SERVER['HTTP_X_GITHUB_EVENT'])) {
 	case 'ping':
@@ -136,6 +151,9 @@ function apisend($url, $method = 'GET', $content = null, $authorization = null) 
 		'method'		=> $method,
 		'header'		=> implode("\r\n", $headers),
 		'ignore_errors' => true,
+		'follow_location' => 0,
+		'max_redirects' => 0,
+		'timeout' => 10,
 		'user_agent' 	=> 'tgstation13.org-Github-Automation-Tools'
 	));
 
@@ -148,6 +166,9 @@ function apisend($url, $method = 'GET', $content = null, $authorization = null) 
 
 function github_apisend($url, $method = 'GET', $content = NULL) {
 	global $apiKey;
+	if (!webhook_is_github_api_url($url)) {
+		throw new \InvalidArgumentException('Refusing GitHub API request to an untrusted origin');
+	}
 	return apisend($url, $method, $content, 'token ' . $apiKey);
 }
 
@@ -651,10 +672,20 @@ $github_diff = null;
 
 function get_diff($payload) {
 	global $github_diff;
-	if ($github_diff === null && $payload['pull_request']['diff_url']) {
-		//go to the diff url
-		$url = $payload['pull_request']['diff_url'];
-		$github_diff = file_get_contents($url);
+	if ($github_diff === null && !empty($payload['pull_request']['url'])) {
+		// Derive the diff endpoint from the API URL instead of fetching an
+		// arbitrary URL from the payload (including file:// and local services).
+		$url = $payload['pull_request']['url'];
+		if (!webhook_is_github_api_url($url)) {
+			throw new \InvalidArgumentException('Refusing diff request to an untrusted origin');
+		}
+		$context = stream_context_create(array('http' => array(
+			'header' => "Accept: application/vnd.github.diff\r\nUser-Agent: tgstation13.org-Github-Automation-Tools",
+			'follow_location' => 0,
+			'max_redirects' => 0,
+			'timeout' => 10
+		)));
+		$github_diff = file_get_contents($url, false, $context);
 	}
 	return $github_diff;
 }
@@ -665,7 +696,7 @@ function auto_update($payload){
 	global $repoOwnerAndName;
 	global $tracked_branch;
 	global $github_diff;
-	if(!$enable_live_tracking || !has_tree_been_edited($payload, $path_to_script) || $payload['pull_request']['base']['ref'] != $tracked_branch)
+	if(!$enable_live_tracking || !webhook_can_auto_update($payload, $repoOwnerAndName, $tracked_branch) || !has_tree_been_edited($payload, $path_to_script))
 		return;
 
 	get_diff($payload);

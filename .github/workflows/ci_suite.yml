@@ -93,6 +93,11 @@ jobs:
           tools/bootstrap/python -m unittest jukebox_metadata.test_analyzer
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
+      - name: Test webhook processor security
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          php tools/WebhookProcessor/test_security.php
+          python3 tools/WebhookProcessor/test_webhook.py
       - name: Lint maps
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/bootstrap/python -m tools.maplint.source --github --baseline tools/maplint/baseline.json
