@@ -47,11 +47,11 @@ highlights differences with React.
 
 You will need these programs to start developing in tgui:
 
-- [Node v20+](https://nodejs.org/en/download/)
+- [Node v24.16.0+](https://nodejs.org/en/download/) (the version in `dependencies.sh`)
 - [Git Bash](https://git-scm.com/downloads)
   or [MSys2](https://www.msys2.org/) (optional)
 
-Yarn 4.12.0 is bundled with the project (via the `packageManager` field
+Yarn 4.18.1 is bundled with the project (via the `packageManager` field
 in `package.json` and `.yarn/releases/`). You do **not** need to install
 Yarn globally.
 
@@ -136,8 +136,8 @@ features listed below.
 bundle from the dev-server instead of the compiled asset, so editing JS
 auto-reloads the open window - no DM recompile. The green bug button and
 F11/F12 also appear because the loaded bundle is a development build. Leave
-`TGUI_DEV_SERVER_IP` empty/commented out in production. Requires Node v20.19+
-or v22.12+ (the toolchain does not run on Node v24).
+`TGUI_DEV_SERVER_IP` empty/commented out in production. Use the Node version
+specified in `dependencies.sh`.
 
 **Kitchen Sink.**
 Press `F12` to open the KitchenSink interface. This interface is a
@@ -147,6 +147,19 @@ playground to test various tgui components.
 Press `F11` to toggle the *layout debugger*. It will show outlines of
 all tgui elements, which makes it easy to understand how everything comes
 together, and can reveal certain layout bugs which are not normally visible.
+
+## Dependency security
+
+Run `yarn npm audit --all --recursive` from this directory to check every
+workspace and its transitive dependencies. Deprecation notices are reported
+separately from security advisories; keep both visible when reviewing updates.
+
+The root `resolutions` select patched versions of `glob`, `tar`, and
+`minimatch` while their upstream consumers still request vulnerable releases.
+Recheck these overrides when updating those consumers. Fantasticon's Yarn patch
+allows Windows path separators in glob patterns and sorts the SVGs to preserve
+their codepoints. Validate dependency updates with Jest, the TGUI
+production build, and `yarn workspace tgfont build`.
 
 ## Project Structure
 
