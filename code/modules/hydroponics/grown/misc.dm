@@ -229,7 +229,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cherry_bomb/attack_self(mob/living/user)
 	user.visible_message("<span class='warning'>[user] plucks the stem from [src]!</span>", "<span class='userdanger'>You pluck the stem from [src], which begins to hiss loudly!</span>")
 	message_admins("[ADMIN_LOOKUPFLW(user)] primed a cherry bomb for detonation at [ADMIN_VERBOSEJMP(user)]")
-	log_game("[key_name(user)] primed a cherry bomb for detonation at [AREACOORD(user)].")
+	log_grief("[key_name(user)] primed a cherry bomb for detonation at [AREACOORD(user)]")
 	prime()
 
 /obj/item/reagent_containers/food/snacks/grown/cherry_bomb/deconstruct(disassembled = TRUE)
@@ -343,7 +343,7 @@
 			defused = FALSE
 			playsound(src, 'sound/effects/fuse.ogg', 100, 0)
 			message_admins("[ADMIN_LOOKUPFLW(user)] ignited a coconut bomb for detonation at [ADMIN_VERBOSEJMP(user)] [pretty_string_from_reagent_list(reagents.reagent_list)]")
-			log_game("[key_name(user)] primed a coconut grenade for detonation at [AREACOORD(user)].")
+			log_grief("[key_name(user)] primed a coconut grenade for detonation at [AREACOORD(user)]")
 			addtimer(CALLBACK(src, PROC_REF(prime)), 5 SECONDS)
 			icon_state = "coconut_grenade_active"
 			desc = "RUN!"
@@ -512,7 +512,7 @@
 	var/turf/T = get_turf(src)
 	reagents.chem_temp = 1000
 	reagents.handle_reactions()
-	log_game("Coconut bomb detonation at [AREACOORD(T)], location <b>[loc]</b>")
+	log_grief("Coconut bomb detonation at [AREACOORD(T)], location=[loc]")
 	qdel(src)
 
 /obj/item/reagent_containers/food/snacks/grown/coconut/ex_act(severity, target, origin)
