@@ -154,21 +154,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (!asset_cache_job)
 			return
 
-	// Tgui Topic middleware — exempt from rate limiting.
-	// tgui messages (ready, ping, UI interactions) must not be dropped
-	// during connection burst when many asset/stat topics fire at once.
-	var/log_tgui_ingress = href_list["tgui"] && CONFIG_GET(flag/emergency_tgui_logging) \
-		&& TGUI_LOGGED_MESSAGE_TYPE(href_list["type"])
-	if(log_tgui_ingress)
-		var/topic_type = href_list["type"]
-		var/window_id = href_list["window_id"]
-		var/payload_len = length(href_list["payload"])
-		var/href_preview = href
-		if(length(href_preview) > 256)
-			href_preview = "[copytext(href_preview, 1, 257)]..."
-		log_tgui(src,
-			"ingress usr=[usr] usr_eq_mob=[usr == mob] type=[topic_type] window_id=[window_id] payload_len=[payload_len] href=[href_preview]",
-			context = "client/Topic")
+	// TGUI has its own admission checks before logging and decoding, with
+	// independent budgets for control messages, actions and payload chunks.
 	if(tgui_Topic(href_list))
 		record_slow_topic(ckey, topic_started, topic_started_time, href, "tgui")
 		return

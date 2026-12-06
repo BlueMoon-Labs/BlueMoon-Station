@@ -690,6 +690,7 @@
 #include "tgui_partial_update_dedupe.dm"
 #include "tgui_pool_silent_client.dm"
 #include "tgui_preview_caches.dm"
+#include "tgui_security.dm"
 #include "tick_spike_sched_probe.dm"
 #include "timer_sanity.dm"
 #include "timestop_hud_restore.dm"

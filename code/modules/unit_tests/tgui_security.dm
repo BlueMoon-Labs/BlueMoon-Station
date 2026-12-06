@@ -1,0 +1,94 @@
+/datum/unit_test/tgui_security/Run()
+	TEST_ASSERT(islist(tgui_decode_payload("{\"amount\":1}")), "Объект действия разбирается")
+	for(var/raw in list("null", "1", "\"text\"", "\[\]", "{broken"))
+		TEST_ASSERT_NULL(tgui_decode_payload(raw), "Некорректная структура не доходит до обработчика: [raw]")
+	var/large_text = jointext(new /list(TGUI_MESSAGE_MAX_BYTES + 2), "x")
+	TEST_ASSERT_NULL(tgui_decode_payload("{\"text\":\"[large_text]\"}"), "Обычный Topic не обходит лимит размера через JSON")
+	var/list/message = list("tgui" = "1", "type" = "act/test", "payload" = "{}", "window_id" = "tgui-window-1")
+	TEST_ASSERT(tgui_message_valid(message), "Обычное сообщение принимается")
+	message["payload"] = list()
+	TEST_ASSERT(!tgui_message_valid(message), "Списки в полях href отвергаются до маршрутизации")
+	message["payload"] = "{}"
+	message["panel_state"] = large_text
+	TEST_ASSERT(!tgui_message_valid(message), "Лимит учитывает поля вне payload")
+
+/datum/unit_test/tgui_message_flood_limit/Run()
+	var/datum/tgui_message_limiter/limiter = allocate(/datum/tgui_message_limiter)
+	for(var/i in 1 to 60)
+		TEST_ASSERT(limiter.allow("act/test"), "Начальный запас действий не теряется")
+	TEST_ASSERT(!limiter.allow("act/other"), "Все действия одного клиента делят лимит")
+	TEST_ASSERT(limiter.allow("ready"), "Флуд действий не блокирует загрузку окна")
+	TEST_ASSERT(limiter.allow("ping"), "Флуд действий не блокирует heartbeat")
+	TEST_ASSERT(limiter.allow("payloadChunk"), "Передача частей имеет собственный запас")
+	for(var/i in 1 to 10)
+		TEST_ASSERT(limiter.allow("log"), "Начальный запас сообщений диагностики принимается")
+	TEST_ASSERT(!limiter.allow("log"), "Диагностический лог ограничен отдельно")
+	limiter.updated["action"] = world.time - 1 SECONDS
+	TEST_ASSERT(limiter.allow("act/test"), "Бюджет восстанавливается со временем")
+	for(var/i in 1 to 100)
+		limiter.allow("unknown-[i]")
+	TEST_ASSERT_EQUAL(length(limiter.budgets), 4, "Неизвестные типы не создают неограниченный словарь лимитов")
+
+/datum/unit_test/tgui_shared_state_limits/Run()
+	var/datum/host = allocate(/datum)
+	TEST_ASSERT(host.tgui_set_shared_state("tab", "1"), "Обычное состояние сохраняется")
+	TEST_ASSERT(!host.tgui_set_shared_state("tab", "{broken"), "Повреждённый JSON не ломает интерфейсы остальных зрителей")
+	TEST_ASSERT_EQUAL(host.tgui_shared_states["tab"], "1", "Отклонённая запись не меняет состояние")
+	for(var/key in list("__proto__", "constructor", "prototype"))
+		TEST_ASSERT(!host.tgui_set_shared_state(key, "{}"), "Ключ прототипа запрещён: [key]")
+	TEST_ASSERT(host.tgui_set_shared_state("tab", ""), "Пустое значение сохраняет протокол сброса в undefined")
+	host.tgui_shared_states.Cut()
+	for(var/i in 1 to TGUI_SHARED_STATE_MAX_KEYS)
+		TEST_ASSERT(host.tgui_set_shared_state("key[i]", "0"), "Ключ в пределах лимита сохраняется")
+	TEST_ASSERT(!host.tgui_set_shared_state("overflow", "0"), "Число ключей ограничено")
+	TEST_ASSERT(host.tgui_set_shared_state("key1", "1"), "Существующий ключ можно менять при полном словаре")
+	host.tgui_shared_states.Cut()
+	var/full_value = json_encode(jointext(new /list(TGUI_SHARED_STATE_MAX_VALUE_BYTES - 1), "x"))
+	TEST_ASSERT_EQUAL(length(full_value), TGUI_SHARED_STATE_MAX_VALUE_BYTES, "Проверяется точная граница размера значения")
+	for(var/i in 1 to 4)
+		TEST_ASSERT(host.tgui_set_shared_state("key[i]", full_value), "Состояние в пределах общего объёма принимается")
+	TEST_ASSERT(!host.tgui_set_shared_state("overflow", "0"), "Общий объём состояния ограничен")
+	TEST_ASSERT(!host.tgui_set_shared_state("key1", "[full_value] "), "Превышение размера одного значения отвергается")
+	TEST_ASSERT_EQUAL(length(host.tgui_shared_states), 4, "Отказ не добавляет новые ключи")
+
+/datum/unit_test/tgui_action_owner/Run()
+	var/mob/living/carbon/human/owner = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	var/datum/tgui_security_test_host/host = allocate(/datum/tgui_security_test_host)
+	var/datum/tgui/ui = new(owner, host, "SecurityTest")
+	host.send_as(other, ui, "act/test", list())
+	TEST_ASSERT_EQUAL(host.actions, 0, "Чужой mob не выполняет действие от имени владельца UI")
+	host.send_as(owner, ui, "act/test", "scalar")
+	TEST_ASSERT_EQUAL(host.actions, 0, "Скаляр не передаётся в ui_act")
+	host.send_as(owner, ui, "act/test", list())
+	TEST_ASSERT_EQUAL(host.actions, 1, "Действие владельца выполняется")
+	host.access_status = UI_UPDATE
+	ui.status = UI_INTERACTIVE
+	host.send_as(owner, ui, "act/test", list())
+	TEST_ASSERT_EQUAL(host.actions, 1, "Потеря доступа перепроверяется перед действием")
+	host.send_as(owner, ui, "setSharedState", null, list("key" = "tab", "value" = "1"))
+	TEST_ASSERT_NULL(host.tgui_shared_states, "Состояние не меняется после потери доступа")
+	host.access_status = UI_INTERACTIVE
+	host.send_as(other, ui, "setSharedState", null, list("key" = "tab", "value" = "1"))
+	TEST_ASSERT_NULL(host.tgui_shared_states, "Чужой mob не меняет общее состояние")
+	host.send_as(owner, ui, "setSharedState", null, list("key" = "tab", "value" = "1"))
+	TEST_ASSERT_EQUAL(host.tgui_shared_states["tab"], "1", "Владелец с доступом меняет состояние")
+	qdel(ui)
+
+/datum/tgui_security_test_host
+	var/actions = 0
+	var/access_status = UI_INTERACTIVE
+
+/datum/tgui_security_test_host/ui_status(mob/user, datum/ui_state/state)
+	return access_status
+
+/datum/tgui_security_test_host/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
+	actions++
+	return TRUE
+
+/datum/tgui_security_test_host/proc/send_as(mob/actor, datum/tgui/ui, type, payload, list/href_list = list())
+	usr = actor
+	ui.on_message(type, payload, href_list)
+	usr = null

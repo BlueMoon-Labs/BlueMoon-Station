@@ -45,6 +45,16 @@
 	TEST_ASSERT_NULL(window.oversized_payloads["half"], "Дробное число частей не принимается.")
 	window.on_message("oversizedPayloadRequest", "garbage")
 	window.on_message("payloadChunk", "garbage")
+	TEST_ASSERT(!window.append_payload_chunk(list("bad"), "{}", 1), "Список вместо id отвергается без рантайма.")
+	TEST_ASSERT(!window.create_oversized_payload("bad-count", "test/assembled", -1), "Отрицательное число частей отвергается.")
+	TEST_ASSERT(window.create_oversized_payload("bad-index", "test/assembled", 2), "Передача для проверки номера создаётся.")
+	TEST_ASSERT(!window.append_payload_chunk("bad-index", "{}", 0), "Нулевой номер части не подтверждается как дубль.")
+	TEST_ASSERT(!window.append_payload_chunk("bad-index", "{}", 1.5), "Дробный номер части отвергается.")
+	window.remove_oversized_payload("bad-index")
+	subscriber.received_type = null
+	TEST_ASSERT(window.create_oversized_payload("scalar", "test/assembled", 1), "Передача для проверки JSON-скаляра создаётся.")
+	TEST_ASSERT(!window.append_payload_chunk("scalar", "1", 1), "Скаляр не обходит валидацию через чанки.")
+	TEST_ASSERT_NULL(subscriber.received_type, "Скаляр не доходит до подписчика.")
 
 	window.on_message("oversizedPayloadRequest", list("id" = "twice", "type" = "test/assembled", "chunkCount" = 2))
 	window.on_message("payloadChunk", list("id" = "twice", "chunk" = "{\"name\":", "index" = 1))

@@ -77,6 +77,12 @@
 /// Потолок одного чанка большой нагрузки от клиента. Клиент режет по 900 символов URL-кодировки.
 #define TGUI_PAYLOAD_CHUNK_MAX_BYTES 1024
 
+/// Direct messages stay small; larger action payloads use the bounded chunk protocol.
+#define TGUI_MESSAGE_MAX_BYTES (32 * 1024)
+#define TGUI_SHARED_STATE_MAX_KEYS 64
+#define TGUI_SHARED_STATE_MAX_VALUE_BYTES (16 * 1024)
+#define TGUI_SHARED_STATE_MAX_BYTES (64 * 1024)
+
 // TGUI defines
 #define UI_MODAL_INPUT_MAX_LENGTH 1024
 #define UI_MODAL_INPUT_MAX_LENGTH_NAME 64 // Names for generally anything don't go past 32, let alone 64.

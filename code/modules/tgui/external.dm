@@ -97,10 +97,10 @@
  */
 /datum/proc/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_UI_ACT, usr, action)
 	// If UI is not interactive or usr calling Topic is not the UI user, bail.
 	if(!ui || ui.status != UI_INTERACTIVE)
 		return TRUE
+	SEND_SIGNAL(src, COMSIG_UI_ACT, usr, action)
 
 /**
  * public
@@ -153,6 +153,84 @@
  * tgui clients.
  */
 /datum/var/list/tgui_shared_states
+
+/// Shared state is broadcast to every viewer of the host. Bound its size and
+/// reject JavaScript prototype keys and invalid JSON before it reaches them.
+/datum/proc/tgui_set_shared_state(key, value)
+	if(!istext(key) || !length(key) || length(key) > 64 || key in list("__proto__", "constructor", "prototype"))
+		return FALSE
+	if(!istext(value) || length(value) > TGUI_SHARED_STATE_MAX_VALUE_BYTES)
+		return FALSE
+	if(length(value) && !rustg_json_is_valid(value))
+		return FALSE
+	if(!(key in tgui_shared_states) && length(tgui_shared_states) >= TGUI_SHARED_STATE_MAX_KEYS)
+		return FALSE
+	var/total_bytes = length(value)
+	for(var/stored_key in tgui_shared_states)
+		if(stored_key != key)
+			total_bytes += length(tgui_shared_states[stored_key])
+	if(total_bytes > TGUI_SHARED_STATE_MAX_BYTES)
+		return FALSE
+	LAZYINITLIST(tgui_shared_states)
+	if(tgui_shared_states[key] == value)
+		return FALSE
+	tgui_shared_states[key] = value
+	return TRUE
+
+/// Separate buckets keep handshakes and chunk acknowledgements working while a
+/// client exhausts its action budget. The keys are fixed, never client supplied.
+/datum/tgui_message_limiter
+	var/list/budgets = list()
+	var/list/updated = list()
+
+/datum/tgui_message_limiter/proc/allow(type)
+	var/bucket = "action"
+	var/capacity = 60
+	var/rate = 30
+	if(type in list("ready", "ping", "pingReply", "visible", "close", "suspend"))
+		bucket = "control"
+		capacity = 32
+		rate = 10
+	else if(type == "payloadChunk")
+		bucket = "chunk"
+		capacity = 128
+		rate = 64
+	else if(type == "log")
+		bucket = "log"
+		capacity = 10
+		rate = 1
+	var/available = isnull(updated[bucket]) ? capacity : min(capacity, budgets[bucket] + max(0, world.time - updated[bucket]) * rate / (1 SECONDS))
+	updated[bucket] = world.time
+	if(available < 1)
+		budgets[bucket] = available
+		return FALSE
+	budgets[bucket] = available - 1
+	return TRUE
+
+/client/var/datum/tgui_message_limiter/tgui_message_limiter
+
+/// Reject malformed fields before logging, JSON parsing or routing a Topic.
+/proc/tgui_message_valid(list/message)
+	if(!islist(message) || length(message) > 32 || !istext(message["type"]) || !length(message["type"]) || length(message["type"]) > 128)
+		return FALSE
+	var/total_bytes = 0
+	for(var/key in message)
+		var/value = message[key]
+		if(!istext(key) || length(key) > 128 || (!istext(value) && !isnull(value)))
+			return FALSE
+		total_bytes += length(key) + length(value)
+		if(total_bytes > TGUI_MESSAGE_MAX_BYTES)
+			return FALSE
+	return TRUE
+
+/proc/tgui_decode_payload(raw_payload, max_bytes = TGUI_MESSAGE_MAX_BYTES)
+	if(!istext(raw_payload) || length(raw_payload) > max_bytes || copytext(trim(raw_payload), 1, 2) != "{")
+		return
+	try
+		var/list/payload = json_decode(raw_payload)
+		return islist(payload) ? payload : null
+	catch
+		return
 
 /**
  * global
@@ -213,6 +291,13 @@
 	// Skip non-tgui topics
 	if(!href_list["tgui"])
 		return FALSE
+	if(!usr?.client || !tgui_message_valid(href_list))
+		return TRUE
+	var/client/user_client = usr.client
+	if(!user_client.tgui_message_limiter)
+		user_client.tgui_message_limiter = new
+	if(!user_client.tgui_message_limiter.allow(href_list["type"]))
+		return TRUE
 	var/type = href_list["type"]
 	var/log_handshake = CONFIG_GET(flag/emergency_tgui_logging) && TGUI_LOGGED_MESSAGE_TYPE(type)
 	if(log_handshake)
@@ -224,7 +309,7 @@
 		var/context = href_list["window_id"]
 		if (href_list["ns"])
 			context += " ([href_list["ns"]])"
-		log_tgui(usr, href_list["message"],
+		log_tgui(usr, copytext(href_list["message"], 1, 4097),
 			context = context)
 	// Reload all tgui windows
 	if(type == "cacheReloaded")
@@ -262,11 +347,12 @@
 	// Decode payload
 	var/payload
 	if(href_list["payload"])
-		payload = json_decode(href_list["payload"])
+		payload = tgui_decode_payload(href_list["payload"])
+		if(!islist(payload))
+			return TRUE
 	// Pass message to window
 	if(window)
 		if(copytext(type, 1, 5) == "act/")
-			var/client/user_client = usr.client
 			if(user_client)
 				user_client.last_activity = world.time
 		window.on_message(type, payload, href_list)
