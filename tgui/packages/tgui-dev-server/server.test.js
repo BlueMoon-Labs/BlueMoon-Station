@@ -60,21 +60,35 @@ describe('resolveSafePath', () => {
     // ".../public-evil" нельзя считать внутри ".../public".
     expect(resolveSafePath(root, '../public-evil/secret')).toBeNull();
   });
+
+  test.each(['/%00.js', '/file.txt:private', '/folder%5csecret', '/%0a.js', '/%zz'])('rejects unsafe filesystem input %s', (url) => {
+    expect(resolveSafePath(root, url)).toBeNull();
+  });
 });
 
 describe('createDevServer static serving', () => {
   let dir;
+  let fixture;
   let dev;
 
   beforeAll((done) => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tgui-dev-'));
+    fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'tgui-dev-'));
+    dir = path.join(fixture, 'public');
+    const outside = path.join(fixture, 'outside');
+    fs.mkdirSync(dir);
+    fs.mkdirSync(outside);
+    fs.writeFileSync(path.join(outside, 'secret.txt'), 'private fixture');
+    fs.symlinkSync(outside, path.join(dir, 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
     fs.writeFileSync(path.join(dir, 'tgui.bundle.js'), 'console.log(1)');
     dev = createDevServer({ port: 0, publicDir: dir });
     dev.listen().then(done);
   });
 
   afterAll((done) => {
-    dev.server.close(done);
+    dev.server.close(() => {
+      fs.rmSync(fixture, { recursive: true, force: true });
+      done();
+    });
   });
 
   test('serves bundle file with CORS and no-store', (done) => {
@@ -99,5 +113,18 @@ describe('createDevServer static serving', () => {
       res.resume();
       done();
     });
+  });
+
+  test.each(['/%00.js', '/file.txt:private', '/escape/secret.txt'])('rejects unsafe HTTP request %s without exposing a file', (url, done) => {
+    const port = dev.server.address().port;
+    http.get(`http://127.0.0.1:${port}${url}`, (res) => {
+      let body = '';
+      res.on('data', (chunk) => (body += chunk));
+      res.on('end', () => {
+        expect(res.statusCode).toBe(403);
+        expect(body).not.toContain('private fixture');
+        done();
+      });
+    }).on('error', done);
   });
 });

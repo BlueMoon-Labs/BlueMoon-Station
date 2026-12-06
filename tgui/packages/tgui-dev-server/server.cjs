@@ -22,6 +22,10 @@ const resolveSafePath = (root, requestUrl) => {
   } catch (err) {
     return null; // невалидное percent-кодирование — считаем запрос недопустимым
   }
+  // NUL makes fs throw synchronously; ':' can open NTFS alternate data streams.
+  if (decoded.length > 4096 || /[\x00-\x1f\x7f\\:]/.test(decoded)) {
+    return null;
+  }
   const filePath = path.join(root, path.normalize(decoded));
   if (filePath !== root && !filePath.startsWith(root + path.sep)) {
     return null;
@@ -67,15 +71,27 @@ const createDevServer = ({ port = DEV_SERVER_PORT, publicDir }) => {
   const sockets = new Set();
   const root = path.resolve(publicDir);
 
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
     const filePath = resolveSafePath(root, req.url);
     if (!filePath) {
       res.writeHead(403);
       res.end('Forbidden');
       return;
     }
-    fs.readFile(filePath, (err, data) => {
-      if (err) {
+    try {
+      // A lexical check alone allows a symlink in publicDir to expose files
+      // outside it. Check both canonical paths before opening the file.
+      const [realRoot, realFile] = await Promise.all([
+        fs.promises.realpath(root),
+        fs.promises.realpath(filePath),
+      ]);
+      if (realFile !== realRoot && !realFile.startsWith(realRoot + path.sep)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+      const stat = await fs.promises.stat(realFile);
+      if (!stat.isFile()) {
         res.writeHead(404);
         res.end('Not found');
         return;
@@ -86,8 +102,14 @@ const createDevServer = ({ port = DEV_SERVER_PORT, publicDir }) => {
         'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'no-store',
       });
-      res.end(data);
-    });
+      const stream = fs.createReadStream(realFile);
+      stream.on('error', () => res.destroy());
+      res.on('close', () => stream.destroy());
+      stream.pipe(res);
+    } catch (err) {
+      res.writeHead(404);
+      res.end('Not found');
+    }
   });
 
   server.on('upgrade', (req, socket) => {
