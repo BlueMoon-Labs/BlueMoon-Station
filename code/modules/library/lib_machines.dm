@@ -152,8 +152,10 @@ GLOBAL_LIST_INIT(library_section_names, list("Any", "Fiction", "Non-Fiction", "A
 			say("Copyrighted material detected. Scanner is unable to copy book to memory.")
 			return FALSE
 		add_fingerprint(user)
-		user.transferItemToLoc(I, src)
-		return 1
+		if(!user.transferItemToLoc(I, src))
+			return FALSE
+		SStgui.update_uis(src)
+		return TRUE
 	else
 		return ..()
 
@@ -162,42 +164,42 @@ GLOBAL_LIST_INIT(library_section_names, list("Any", "Fiction", "Non-Fiction", "A
 		to_chat(user, "<span class='danger'>Nope.</span>")
 		return
 	add_fingerprint(user)
-	interact(usr)
+	interact(user)
 
 /obj/machinery/libraryscanner/interact(mob/user)
-	. = ..()
-	var/dat = {"<meta charset="UTF-8"><HEAD><TITLE>Scanner Control Interface</TITLE></HEAD><BODY>\n"} // <META HTTP-EQUIV='Refresh' CONTENT='10'>
-	if(cache)
-		dat += "<FONT color=#005500>Data stored in memory.</FONT><BR>"
-	else
-		dat += "No data stored in memory.<BR>"
-	dat += "<a href='byond://?src=[REF(src)];scan=1'>\[Scan\]</A>"
-	if(cache)
-		dat += "       <a href='byond://?src=[REF(src)];clear=1'>\[Clear Memory\]</A><BR><BR><a href='byond://?src=[REF(src)];eject=1'>\[Remove Book\]</A>"
-	else
-		dat += "<BR>"
-	var/datum/browser/popup = new(user, "scanner", name, 300, 200)
-	popup.set_content(dat)
-	popup.open()
+	ui_interact(user)
 
-/obj/machinery/libraryscanner/Topic(href, href_list)
+/obj/machinery/libraryscanner/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "LibraryScanner", "Библиотечный сканер")
+		ui.open()
+
+/obj/machinery/libraryscanner/ui_data(mob/user)
+	var/list/books = list()
+	for(var/obj/item/book/book in contents)
+		books += html_decode(book.title || book.name)
+	return list("books" = books, "scan" = cache ? cache.library_preview() : null)
+
+/obj/machinery/libraryscanner/ui_act(action, params, datum/tgui/ui)
 	if(..())
-		usr << browse(null, "window=scanner")
-		onclose(usr, "scanner")
 		return
-
-	if(href_list["scan"])
-		for(var/obj/item/book/B in contents)
-			cache = B
-			break
-	if(href_list["clear"])
-		cache = null
-	if(href_list["eject"])
-		for(var/obj/item/book/B in contents)
-			B.loc = src.loc
-	src.add_fingerprint(usr)
-	src.interact(usr)
-	return
+	switch(action)
+		if("scan")
+			for(var/obj/item/book/book in contents)
+				if(book.has_drm)
+					continue
+				cache = book
+				break
+		if("clear")
+			cache = null
+		if("eject")
+			for(var/obj/item/book/book in contents)
+				book.forceMove(get_turf(src))
+		else
+			return FALSE
+	add_fingerprint(ui.user)
+	return TRUE
 
 
 /*
