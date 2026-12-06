@@ -211,9 +211,21 @@
 /obj/item/melee/forge/telescopic_spear/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/jousting)
+	AddElement(/datum/element/sword_point)
+
+/obj/item/melee/forge/telescopic_spear/examine(mob/user)
+	. = ..()
+	. += span_notice(extended ? "Развёрнуто: удар по живым целям достаёт на две клетки." : "Сложено. Активируйте в руке, чтобы развернуть.")
+
+/obj/item/melee/forge/telescopic_spear/ranged_attack_chain(mob/user, atom/target, params)
+	if(extended && user && isliving(target) && target.z == user.z && CheckToolReach(user, target, 2))
+		return melee_attack_chain(user, target, params)
+	return ..()
 
 /obj/item/melee/forge/telescopic_spear/configure(datum/forge_material/material, new_quality = 0)
 	. = ..()
+	if(!extended && !findtext(name, "folded "))
+		name = "folded [name]"
 	extension_force_delta = round(force * 0.8)
 	extension_throwforce_delta = round(throwforce * 0.8)
 	extension_ap_delta = round(armour_penetration * 0.875)
@@ -257,10 +269,63 @@
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
 	icon_state = "axe_b"
 	item_state = "axe_b"
-	force = 20
+	force = 8
+	throwforce = 10
 	armour_penetration = 10
 	w_class = WEIGHT_CLASS_HUGE
 	slot_flags = ITEM_SLOT_BACK
+	toolspeed = 1
+	usesound = 'sound/items/crowbar.ogg'
+	var/wielded = FALSE
+
+/obj/item/melee/forge/hammer_axe/Initialize(mapload)
+	. = ..()
+	RegisterSignal(src, COMSIG_TWOHANDED_WIELD, PROC_REF(on_wield))
+	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(on_unwield))
+
+/obj/item/melee/forge/hammer_axe/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/butchering, 100, 80, 0, hitsound)
+	AddComponent(/datum/component/two_handed, force_unwielded = 8, force_wielded = 24)
+
+/obj/item/melee/forge/hammer_axe/proc/on_wield(obj/item/source, mob/user)
+	wielded = TRUE
+	tool_behaviour = TOOL_CROWBAR
+	can_force_powered = TRUE
+
+/obj/item/melee/forge/hammer_axe/proc/on_unwield(obj/item/source, mob/user)
+	wielded = FALSE
+	tool_behaviour = NONE
+	can_force_powered = FALSE
+
+/obj/item/melee/forge/hammer_axe/configure(datum/forge_material/material, new_quality = 0)
+	. = ..()
+	if(!material)
+		return
+	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
+	if(grip)
+		grip.force_unwielded = force
+		grip.force_wielded = max(force, round(force * 3))
+	toolspeed = clamp(1 - quality * 0.1, 0.6, 1.1)
+
+/obj/item/melee/forge/hammer_axe/examine(mob/user)
+	. = ..()
+	. += span_notice("Скорость инструмента: <b>x[toolspeed]</b> (меньше — быстрее).")
+	if(wielded)
+		. += span_notice("В двух руках: сильный удар, вскрывает шлюзы и ломает окна с решётками.")
+	else
+		. += span_notice("В одной руке бьёт слабо и не вскрывает двери. Возьмите в две руки.")
+
+/obj/item/melee/forge/hammer_axe/afterattack(atom/A, mob/living/user, proximity)
+	. = ..()
+	if(!proximity || !wielded || IS_STAMCRIT(user))
+		return
+	if(istype(A, /obj/structure/window))
+		var/obj/structure/window/W = A
+		W.take_damage(200, BRUTE, MELEE, 0)
+	else if(istype(A, /obj/structure/grille))
+		var/obj/structure/grille/G = A
+		G.take_damage(40, BRUTE, MELEE, 0)
 
 /obj/item/melee/forge/knife
 	name = "forged knife"
@@ -288,8 +353,8 @@
 	color = material.color
 	name = "[forge_quality_item_name(forge_quality)] [material.item_prefix] pickaxe"
 	desc = "Кирка из [material.genitive]. Качество: [forge_quality_name(forge_quality)]."
-	toolspeed = max(0.5, initial(toolspeed) - forge_quality * 0.08)
-	force = max(1, round(initial(force) * material.damage_mult))
+	toolspeed = clamp(initial(toolspeed) - forge_quality * 0.12, 0.45, 1.2)
+	force = max(1, round(initial(force) * material.damage_mult * (1 + forge_quality * 0.08)))
 	update_appearance()
 
 /obj/item/shovel/forge
@@ -306,8 +371,8 @@
 	color = material.color
 	name = "[forge_quality_item_name(forge_quality)] [material.item_prefix] shovel"
 	desc = "Лопата из [material.genitive]. Качество: [forge_quality_name(forge_quality)]."
-	toolspeed = max(0.05, initial(toolspeed) - forge_quality * 0.01)
-	force = max(1, round(initial(force) * material.damage_mult))
+	toolspeed = clamp(initial(toolspeed) - forge_quality * 0.012, 0.04, 0.12)
+	force = max(1, round(initial(force) * material.damage_mult * (1 + forge_quality * 0.08)))
 	update_appearance()
 
 /obj/item/pickaxe/forge/relic
@@ -384,9 +449,9 @@
 	desc = "Тяжёлый молот с осколком суперматерии в сердцевине."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique48.dmi'
 	icon_state = "supermatter_hammer"
-	item_state = "hammer"
-	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
+	item_state = "supermatter_hammer"
+	lefthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
+	righthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
 	force = 28
 	armour_penetration = 20
 	wound_bonus = 15

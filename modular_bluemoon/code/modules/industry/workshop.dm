@@ -276,6 +276,10 @@
 	var/old_force = weapon.force
 	weapon.force = min(55, weapon.force + gain)
 	weapon.throwforce = min(35, weapon.throwforce + 1)
+	var/datum/component/two_handed/grip = weapon.GetComponent(/datum/component/two_handed)
+	if(grip && grip.force_wielded)
+		grip.force_unwielded = min(55, grip.force_unwielded + gain)
+		grip.force_wielded = min(55, grip.force_wielded + gain)
 	weapon.sharpness = SHARP_EDGED
 	weapon.edge_sharpened = TRUE
 	if(!findtext(weapon.name, "sharpened"))
