@@ -154,19 +154,6 @@
 	magic = 0
 	wound = 30
 
-/datum/armor/suit_knight
-	melee = 80
-	bullet = 40
-	laser = 10
-	energy = 10
-	bomb = 10
-	bio = 0
-	rad = 0
-	fire = 80
-	acid = 80
-	magic = 0
-	wound = 30
-
 /datum/armor/tdome
 	melee = 80
 	bullet = 80

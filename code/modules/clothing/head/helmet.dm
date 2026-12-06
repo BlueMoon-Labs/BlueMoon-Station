@@ -653,7 +653,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 	desc = "A classic metal helmet."
 	icon_state = "knight_green"
 	item_state = "knight_green"
-	armor_type = /datum/armor/head_knight
+	armor_type = /datum/armor/suit_riot
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDESNOUT
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
 	clothing_flags = null

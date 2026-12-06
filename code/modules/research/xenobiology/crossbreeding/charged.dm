@@ -187,8 +187,9 @@ Charged extracts:
 	visible_message("<span class='warning'>[src] lets off a spark, and produces a living creature!</span>")
 	new /obj/effect/particle_effect/sparks(get_turf(src))
 	playsound(get_turf(src), "sparks", 50, 1)
-	create_random_mob(get_turf(src), HOSTILE_SPAWN)
+	var/mob/living/simple_animal/S = create_random_mob(get_turf(src), HOSTILE_SPAWN)
 	spawned++
+	log_grief("Charged Gold crossbreed spawned [S] hostile mob at [AREACOORD(src)] ([spawned]/[max_spawn])")
 	if(spawned >= max_spawn)
 		visible_message("<span class='warning'>[src] collapses into a puddle of goo.</span>")
 		qdel(src)
