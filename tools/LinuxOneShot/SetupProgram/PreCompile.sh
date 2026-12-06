@@ -3,7 +3,9 @@
 # REPO MAINTAINERS: KEEP CHANGES TO THIS IN SYNC WITH /tools/tgs4_scripts/PreCompile.sh
 
 set -e
-set -x
+# This script handles database credentials. Disable tracing even when invoked
+# with bash -x so passwords never become part of the TGS deployment log.
+set +x
 
 #load dep exports
 #need to switch to game dir for Dockerfile weirdness
@@ -18,7 +20,7 @@ has_git="$(command -v git)"
 has_cargo="$(command -v cargo)"
 has_sudo="$(command -v sudo)"
 has_grep="$(command -v grep)"
-DATABASE_EXISTS="$(mysqlshow --host mariadb --port 3306 --user=root --password=$MYSQL_ROOT_PASSWORD ss13_db| grep -v Wildcard | grep -o ss13_db)"
+DATABASE_EXISTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqlshow --host mariadb --port 3306 --user=root ss13_db | grep -v Wildcard | grep -o ss13_db)"
 set -e
 
 # install cargo if needful
@@ -73,16 +75,21 @@ cd "$original_dir"
 if [ ! -d "../GameStaticFiles/config" ]; then
 	echo "Creating initial config..."
 	cp -r "$1/config" "../GameStaticFiles/config"
-	echo -e "SQL_ENABLED\nFEEDBACK_TABLEPREFIX SS13_\nADDRESS mariadb\nPORT 3306\nFEEDBACK_DATABASE ss13_db\nFEEDBACK_LOGIN root\nFEEDBACK_PASSWORD $MYSQL_ROOT_PASSWORD\nASYNC_QUERY_TIMEOUT 10\nBLOCKING_QUERY_TIMEOUT 5\nBSQL_THREAD_LIMIT 50" > "../GameStaticFiles/config/dbconfig.txt"
+	# Restrict the credential file without changing permissions of other config.
+	if [ -f "../GameStaticFiles/config/dbconfig.txt" ]; then
+		chmod 600 "../GameStaticFiles/config/dbconfig.txt"
+	fi
+	(umask 077; printf 'SQL_ENABLED\nFEEDBACK_TABLEPREFIX SS13_\nADDRESS mariadb\nPORT 3306\nFEEDBACK_DATABASE ss13_db\nFEEDBACK_LOGIN root\nFEEDBACK_PASSWORD %s\nASYNC_QUERY_TIMEOUT 10\nBLOCKING_QUERY_TIMEOUT 5\nBSQL_THREAD_LIMIT 50\n' "$MYSQL_ROOT_PASSWORD" > "../GameStaticFiles/config/dbconfig.txt")
+	chmod 600 "../GameStaticFiles/config/dbconfig.txt"
 	echo "$TGS_ADMIN_CKEY = Host" > "../GameStaticFiles/config/admins.txt"
 fi
 
 if [ "$DATABASE_EXISTS" != "ss13_db" ]; then
 	echo "Creating initial SS13 database..."
-    mysql -u root --password=$MYSQL_ROOT_PASSWORD -h mariadb -P 3306 -e 'CREATE DATABASE IF NOT EXISTS ss13_db;'
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 -e 'CREATE DATABASE IF NOT EXISTS ss13_db;'
 	cat "$1/$TGS_PREFIXED_SCHEMA_FILE"
-    mysql -u root --password=$MYSQL_ROOT_PASSWORD -h mariadb -P 3306 ss13_db < "$1/$TGS_PREFIXED_SCHEMA_FILE"
-    mysql -u root --password=$MYSQL_ROOT_PASSWORD -h mariadb -P 3306 ss13_db -e "INSERT INTO \`SS13_schema_revision\` (\`major\`, \`minor\`) VALUES ($TGS_SCHEMA_MAJOR_VERSION, $TGS_SCHEMA_MINOR_VERSION)"
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 ss13_db < "$1/$TGS_PREFIXED_SCHEMA_FILE"
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 ss13_db -e "INSERT INTO \`SS13_schema_revision\` (\`major\`, \`minor\`) VALUES ($TGS_SCHEMA_MAJOR_VERSION, $TGS_SCHEMA_MINOR_VERSION)"
 fi
 
 # compile tgui

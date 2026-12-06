@@ -2,7 +2,7 @@
 
 # THIS SHOULD NOT BE USED TO CREATE THE PRODUCTION BUILD IT'S FOR DEBUGGING ONLY
 
-FROM mcr.microsoft.com/dotnet/core/sdk:3.1
+FROM mcr.microsoft.com/dotnet/sdk:10.0
 WORKDIR /app
 COPY . .
 ENTRYPOINT ["dotnet", "run"]

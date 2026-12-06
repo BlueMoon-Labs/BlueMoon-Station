@@ -4,18 +4,18 @@ services:
     image: mariadb
     restart: always
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - "./Database:/var/lib/mysql"
     logging:
       driver: none
     environment:
       MYSQL_INITDB_SKIP_TZINFO: 1
-      MYSQL_ROOT_PASSWORD: ChangeThisInBothMariaDBAndTgsConnectionString
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
   tgs:
     environment:
-      MYSQL_ROOT_PASSWORD: ChangeThisInBothMariaDBAndTgsConnectionString
-      Database__ConnectionString: "Password=ChangeThisInBothMariaDBAndTgsConnectionString;Server=mariadb;User Id=root;Database=tgs4"
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      Database__ConnectionString: "Password=${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env};Server=mariadb;User Id=root;Database=tgs4"
       TGS_ADMIN_CKEY: <YOUR BYOND USERNAME HERE>
       TGS_PREFIXED_SCHEMA_FILE: SQL/tgstation_schema_prefixed.sql
       TGS_SCHEMA_MAJOR_VERSION: 5
@@ -27,7 +27,7 @@ services:
       - mariadb
     ports:
       - "1337:1337"
-      - "5000:80"
+      - "127.0.0.1:5000:80"
     restart: always
     init: true
     volumes:
@@ -38,6 +38,7 @@ services:
       driver: none
   setup:
     environment:
+      TGS_ADMIN_PASSWORD: ${TGS_ADMIN_PASSWORD:?Set TGS_ADMIN_PASSWORD in .env}
       TGS_BYOND: 515.1634
       TGS_REPO: https://github.com/tgstation/tgstation
     build:

@@ -86,6 +86,11 @@ jobs:
       - name: Lint and test TGUI
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/build/build --ci lint
+      - name: Audit TGUI dependencies
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        working-directory: tgui
+        # Deprecations remain visible in manual audits; fail CI on security advisories.
+        run: node .yarn/releases/yarn-4.18.1.cjs npm audit --all --recursive --no-deprecations
       - name: Test Python tools
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
@@ -119,6 +124,37 @@ jobs:
       - name: Annotate DreamChecker findings
         if: ${{ failure() && hashFiles('dreamchecker.log') != '' }}
         run: node tools/ci/annotate.mjs dreamchecker dreamchecker.log
+
+  linux_one_shot_security:
+    name: LinuxOneShot security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and check credential validation
+        run: |
+          dotnet build tools/LinuxOneShot/SetupProgram/SetupProgram.csproj --configuration Release --warnaserror
+          python3 tools/LinuxOneShot/test_security.py
+      - name: Audit NuGet dependencies
+        run: |
+          dotnet list tools/LinuxOneShot/SetupProgram/SetupProgram.csproj package --vulnerable --include-transitive --format json > nuget-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          audit = json.loads(Path('nuget-audit.json').read_text())
+          vulnerable = [package for project in audit.get('projects', [])
+                        for framework in project.get('frameworks', [])
+                        for kind in ('topLevelPackages', 'transitivePackages')
+                        for package in framework.get(kind, []) if package.get('vulnerabilities')]
+          for package in vulnerable:
+              print(package)
+          raise SystemExit(bool(vulnerable))
+          PY
 
   compile_checks:
     name: Compile ${{ matrix.name }}
@@ -349,7 +385,7 @@ jobs:
 
   ci_complete:
     name: CI Suite Complete
-    needs: [run_linters, compile_checks, build, hermetic_tests, map_tests, test_report]
+    needs: [run_linters, linux_one_shot_security, compile_checks, build, hermetic_tests, map_tests, test_report]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
