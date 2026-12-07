@@ -134,8 +134,59 @@
 	TEST_ASSERT(dialogue && checked > dialogue && persisted > checked && rechecked > persisted && published > rechecked && applied > published, "Assignment must validate the selected rank, persist it, and revalidate before publishing or applying it")
 	TEST_ASSERT(findtext(body, "creating_rank ? !admin_rank_name_available(new_rank) : !(R in GLOB.admin_ranks)"), "The final validation must recheck the current registry")
 	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
-	TEST_ASSERT(findtext(body, "!persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags)"), "The persistence helper must receive the original checked name and masks by value")
+	TEST_ASSERT(findtext(body, "!persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags, D, expected_rank)"), "The persistence helper must receive the original checked name, masks and target")
 	TEST_ASSERT(findtext(storage, "SELECT `rank`, flags, exclude_flags, can_edit_flags") && findtext(storage, "!creating_rank && query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions("), "Persistent assignment must verify the stored name and every permission mask")
 	TEST_ASSERT(findtext(storage, "AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags"), "The SQL assignment must be conditional on the checked permission masks")
 	TEST_ASSERT(findtext(storage, "unchanged ? query_change_rank.NextRow() : query_change_rank.affected == 1"), "Both an unchanged valid assignment and a conditional update must have a confirmed result")
 	TEST_ASSERT(findtext(storage, "VALUES (:new_rank, :flags, :exclude_flags, :can_edit_flags)"), "New SQL ranks must store the checked masks instead of different default permissions")
+
+/datum/unit_test/admin_permission_target_keeps_identity/Run()
+	var/target_key = "unitpermissiontarget"
+	var/datum/admins/target = allocate(/datum/admins, null, null, FALSE, FALSE, TRUE)
+	var/datum/admin_rank/target_rank = allocate(/datum/admin_rank, "unit target rank", R_ADMIN)
+	target.target = target_key
+	target.rank = target_rank
+	var/list/active = list()
+	active[target_key] = target
+	var/list/inactive = list()
+	TEST_ASSERT(admin_permission_target_current(target_key, target, target_rank, active, inactive), "The current active target remains valid")
+	TEST_ASSERT(!admin_permission_target_current(target_key, null, null, active, inactive), "An add or management action cannot ignore an existing holder")
+	active.Cut()
+	inactive[target_key] = target
+	TEST_ASSERT(admin_permission_target_current(target_key, target, target_rank, active, inactive), "A deadmined holder is still the same registered target")
+	var/datum/admins/replacement = allocate(/datum/admins, null, null, FALSE, FALSE, TRUE)
+	replacement.target = target_key
+	replacement.rank = target_rank
+	active[target_key] = replacement
+	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "Conflicting or replacement holders invalidate an old dialog")
+	inactive.Cut()
+	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "A replacement invalidates the previous holder even with the same rank")
+	active[target_key] = target
+	target.rank = allocate(/datum/admin_rank, "unit replacement rank", R_ADMIN)
+	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "A changed target rank invalidates the old dialog")
+	active.Cut()
+	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "A removed holder cannot be edited through an old dialog")
+	TEST_ASSERT(admin_permission_target_current(target_key, null, null, active, inactive), "A genuinely new key remains available for adding an admin")
+	TEST_ASSERT(!admin_permission_target_current("", null, null, active, inactive), "An empty key cannot create a holder")
+
+/datum/unit_test/admin_permission_target_rechecks_hierarchy/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/guard = _extract_proc_body(source, "/datum/admins/proc/can_edit_admin_target(", "\n/datum/")
+	TEST_ASSERT(findtext(guard, "!admin_permission_target_current(admin_ckey, D, expected_rank)") && findtext(guard, "!check_if_greater_rights_than_holder(D)"), "The action guard requires current target identity and hierarchy")
+	TEST_ASSERT(findtext(guard, "CONFIG_GET(flag/protect_legacy_admins)") && findtext(guard, "CONFIG_GET(flag/protect_legacy_ranks)"), "Target validation must preserve legacy protections")
+	for(var/proc_name in list("change_admin_rank", "remove_admin"))
+		var/body = _extract_proc_body(source, "/datum/admins/proc/[proc_name](", "\n/datum/")
+		var/resolved = findtext(body, "D = GLOB.admin_datums\[admin_ckey\]")
+		var/target_check = findtext(body, "!can_edit_admin_target(", resolved)
+		var/dialogue = findtext(body, proc_name == "remove_admin" ? "alert(" : "var/new_rank = input(")
+		var/recheck = findtext(body, "!can_edit_admin_target(", dialogue)
+		var/effect = findtext(body, proc_name == "remove_admin" ? "GLOB.admin_datums -=" : "R = rank_names\[new_rank\]", dialogue)
+		TEST_ASSERT(resolved && target_check > resolved && dialogue > target_check && recheck > dialogue && effect > recheck, "[proc_name] must resolve the real holder and revalidate the target after input")
+	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/")
+	for(var/prompt in list("var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("))
+		var/dialogue = findtext(flags, prompt)
+		var/recheck = findtext(flags, "!can_edit_admin_target(", dialogue)
+		var/effect = findtext(flags, "\n\tvar/", dialogue + 1)
+		TEST_ASSERT(dialogue && recheck > dialogue && effect > recheck, "Each bitfield dialog must recheck the current target before proceeding")
+	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/datum/")
+	TEST_ASSERT(findtext(add, "!can_edit_admin_target(., existing_admin, expected_rank, use_db, \"rank\")"), "A supplied key must not bypass checks against an existing holder")
