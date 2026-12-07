@@ -17,6 +17,15 @@
 	response = json_decode(world.Topic(url_encode(json_encode(valid)), "127.0.0.1"))
 	TEST_ASSERT_EQUAL(response["statuscode"], 400, "Превышение длины параметра отвергается")
 
+/datum/unit_test/tgs_topic_rejects_invalid_objects/Run()
+	var/datum/tgs_api/v5/api = new
+	allocated += api
+	for(var/json in list("null", "1", "text", "\[\]"))
+		TEST_ASSERT_EQUAL(json_encode(api.ProcessRawTopic(json, TRUE)), json_encode(api.TopicResponse("Expected a topic parameters object!")), "Non-object TGS data is rejected")
+	TEST_ASSERT_EQUAL(json_encode(api.ProcessRawTopic("{", TRUE)), json_encode(api.TopicResponse("Invalid topic parameters JSON!")), "Malformed JSON returns an error without echoing the input")
+	var/list/no_identifier = api.ProcessRawTopic("{}", TRUE)
+	TEST_ASSERT(findtext(json_encode(no_identifier), "accessIdentifier"), "An unset configured access identifier must not authorize an empty request")
+
 /datum/unit_test/world_topic_replay_cache/Run()
 	var/datum/topic_request_cache/cache = allocate(/datum/topic_request_cache)
 	TEST_ASSERT_EQUAL(cache.max_entries, TOPIC_CACHE_MAX_ENTRIES, "Лимит кэша соответствует контракту")
