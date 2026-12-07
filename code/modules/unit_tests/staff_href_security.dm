@@ -418,3 +418,51 @@
 		var/reason_write = findtext(delay, "SSticker.admin_delay_notice = delay_notice")
 		var/delay_write = findtext(delay, "SSticker.delay_end = !was_delayed")
 		TEST_ASSERT(state_check && reason_write > state_check && delay_write > reason_write, "A stale delay dialog cannot write a reason or toggle newer round state")
+
+/datum/unit_test/admin_transform_target_keeps_occupant/Run()
+	var/mob/target = allocate(/mob)
+	var/mob/other = allocate(/mob)
+	var/list/expected = list("target" = target, "mind" = null, "client" = null, "ckey" = target.ckey, "has_mind" = FALSE, "has_client" = FALSE)
+	TEST_ASSERT(admin_transform_target_current(target, expected), "An unchanged NPC remains a valid transformation target")
+	TEST_ASSERT(!admin_transform_target_current(other, expected), "A different body cannot substitute for the original target")
+	expected["ckey"] = "unitotheroccupant"
+	TEST_ASSERT(!admin_transform_target_current(target, expected), "A changed target key invalidates the dialog")
+	expected["ckey"] = target.ckey
+	var/datum/mind/first_mind = allocate(/datum/mind)
+	var/datum/mind/second_mind = allocate(/datum/mind)
+	target.mind = first_mind
+	expected["mind"] = first_mind
+	expected["has_mind"] = TRUE
+	TEST_ASSERT(admin_transform_target_current(target, expected), "The original occupant remains valid")
+	target.mind = second_mind
+	TEST_ASSERT(!admin_transform_target_current(target, expected), "A replacement mind must not inherit an old transformation dialog")
+	target.mind = null
+	TEST_ASSERT(!admin_transform_target_current(target, expected), "An occupant leaving invalidates the old target")
+	expected["mind"] = null
+	TEST_ASSERT(!admin_transform_target_current(target, expected), "A cleared reference must not turn a deleted original mind into an NPC snapshot")
+	expected["has_mind"] = FALSE
+	expected["has_client"] = TRUE
+	TEST_ASSERT(!admin_transform_target_current(target, expected), "A cleared original client reference must reject a disconnected target")
+	TEST_ASSERT(!admin_transform_target_current(null, expected) && !admin_transform_target_current(target, null), "Absent targets and snapshots must be rejected")
+
+/datum/unit_test/simplemake_rechecks_actor_and_target/Run()
+	var/source = read_source_file("code/modules/admin/topic.dm")
+	var/body = _extract_proc_body(source, "\n\telse if(href_list\[\"simplemake\"\])", "\n\telse if(")
+	var/snapshot = findtext(body, "var/list/transform_target = list(")
+	var/confirmation = findtext(body, "switch(alert(")
+	TEST_ASSERT(snapshot && confirmation > snapshot, "The transformation must capture the body and occupant before its first dialog")
+	var/list/cases = list(
+		list("switch(alert(", "var/posttransformoutfit"),
+		list("posttransformoutfit = action_client.robust_dress_shop()", "log_admin("),
+	)
+	for(var/list/test_case in cases)
+		var/prompt = findtext(body, test_case[1])
+		var/guard = findtext(body, "!can_continue_admin_action(action_client, R_SPAWN) || !admin_transform_target_current(M, transform_target)", prompt)
+		var/refusal = findtext(body, "return", guard)
+		var/effect = findtext(body, test_case[2], prompt)
+		TEST_ASSERT(prompt && guard > prompt && refusal > guard && effect > refusal, "Every transformation prompt must recheck current spawn permission and the original occupant")
+	var/transform = findtext(body, "var/mob/living/carbon/human/newmob = M.change_mob_type(")
+	var/live_result = findtext(body, "!QDELETED(newmob)", transform)
+	var/equipment_guard = findtext(body, "owner == action_client && action_client.holder == src && check_rights_for(action_client, R_SPAWN)", live_result)
+	var/equip = findtext(body, "newmob.equipOutfit(", equipment_guard)
+	TEST_ASSERT(transform && live_result > transform && equipment_guard > live_result && equip > equipment_guard, "Equipping after a possibly suspended self-transformation must recheck the original holder and client without relying on the old usr body")

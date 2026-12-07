@@ -9,6 +9,17 @@
 		log_world("UAH: Rejected admin href from [key_name(usr)] ([length(href)] bytes, [msg] authorization key).")
 	return FALSE
 
+/// Keep a transformation dialog bound to its original body and occupant, including disconnects.
+/proc/admin_transform_target_current(mob/target, list/expected)
+	if(QDELETED(target) || !islist(expected) || expected["target"] != target)
+		return FALSE
+	var/datum/mind/expected_mind = expected["mind"]
+	if(expected["has_mind"] && QDELETED(expected_mind))
+		return FALSE
+	if(expected["has_client"] && !expected["client"])
+		return FALSE
+	return target.mind == expected_mind && target.client == expected["client"] && target.ckey == expected["ckey"]
+
 /datum/admins/Topic(href, href_list)
 	..()
 
@@ -597,16 +608,23 @@
 			return
 
 		var/mob/M = locate(href_list["mob"])
-		if(!ismob(M))
+		if(!ismob(M) || QDELETED(M))
 			to_chat(usr, "This can only be used on instances of type /mob.")
 			return
-
+		var/list/transform_target = list("target" = M, "mind" = M.mind, "client" = M.client, "ckey" = M.ckey, "has_mind" = !!M.mind, "has_client" = !!M.client)
 		var/delmob = 0
 		switch(alert("Delete old mob?","Message","Да","Нет","Отмена"))
 			if("Отмена")
 				return
 			if("Да")
 				delmob = 1
+		if(!can_continue_admin_action(action_client, R_SPAWN) || !admin_transform_target_current(M, transform_target))
+			return
+		var/posttransformoutfit
+		if(href_list["simplemake"] == "human")
+			posttransformoutfit = action_client.robust_dress_shop()
+			if(!can_continue_admin_action(action_client, R_SPAWN) || !admin_transform_target_current(M, transform_target))
+				return
 
 		log_admin("[key_name(usr)] has used rudimentary transformation on [key_name(M)]. Transforming to [href_list["simplemake"]].; deletemob=[delmob]")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] has used rudimentary transformation on [key_name_admin(M)]. Transforming to [href_list["simplemake"]].; deletemob=[delmob]</span>")
@@ -626,10 +644,11 @@
 			if("larva")
 				M.change_mob_type( /mob/living/carbon/alien/larva , null, null, delmob )
 			if("human")
-				var/posttransformoutfit = usr.client.robust_dress_shop()
 				var/mob/living/carbon/human/newmob = M.change_mob_type( /mob/living/carbon/human , null, null, delmob )
-				if(posttransformoutfit && istype(newmob))
-					newmob.equipOutfit(posttransformoutfit)
+				if(posttransformoutfit && istype(newmob) && !QDELETED(newmob))
+					// A self-transformation can move the actor off usr; retain the original client/holder.
+					if(!QDELETED(src) && !QDELETED(rank) && action_client && owner == action_client && action_client.holder == src && check_rights_for(action_client, R_SPAWN))
+						newmob.equipOutfit(posttransformoutfit)
 			if("slime")
 				M.change_mob_type( /mob/living/simple_animal/slime , null, null, delmob )
 			if("monkey")
