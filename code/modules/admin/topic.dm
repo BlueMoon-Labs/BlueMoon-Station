@@ -1432,7 +1432,6 @@
 	else if(href_list["boot2"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/client/action_client = owner
 		var/mob/M = locate(href_list["boot2"])
 		if(ismob(M) && !QDELETED(M) && M.client)
 			var/client/target_client = M.client
@@ -1492,7 +1491,6 @@
 	else if(href_list["deletemessage"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/client/action_client = owner
 		var/safety = alert("Delete message/note?",,"Да","Нет");
 		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
@@ -1503,7 +1501,6 @@
 	else if(href_list["deletemessageempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/client/action_client = owner
 		var/safety = alert("Delete message/note?",,"Да","Нет");
 		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
@@ -1597,7 +1594,6 @@
 	else if(href_list["messageedits"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/client/action_client = owner
 		var/datum/db_query/query_get_message_edits = SSdbcore.NewQuery(
 			"SELECT edits FROM [format_table_name("messages")] WHERE id = :message_id",
 			list("message_id" = href_list["messageedits"])
@@ -1619,7 +1615,6 @@
 	else if(href_list["newban"])
 		if(!check_rights(R_BAN))
 			return
-		var/client/action_client = owner
 
 		var/mob/M = locate(href_list["newban"])
 		if(!ismob(M))

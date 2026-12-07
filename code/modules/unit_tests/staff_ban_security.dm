@@ -206,6 +206,7 @@
 	var/helper = _extract_proc_body(base_source, "/datum/admins/proc/can_continue_new_ban(", "\n/proc/")
 	TEST_ASSERT(findtext(helper, "can_continue_admin_action(action_client, R_BAN)") && findtext(helper, "admin_ban_target_current(target, expected)") && findtext(helper, "target.client?.holder") && findtext(helper, "protect_disconnected_admins &&"), "Ban continuations must keep the original session, selected account and existing target protections")
 	var/topic_source = read_source_file("code/modules/admin/topic.dm")
+	var/topic_handler = _extract_proc_body(topic_source, "/datum/admins/Topic(", "\n/datum/")
 	var/list/bodies = list(
 		_extract_proc_body(topic_source, "\n\telse if(href_list\[\"newban\"\])", "\n\telse if("),
 		read_source_file("modular_splurt/code/modules/admin/NewBan.dm"),
@@ -213,7 +214,10 @@
 	for(var/body in bodies)
 		var/snapshot = findtext(body, "var/list/ban_target = list(")
 		var/prompt = findtext(body, "var/ban_type =")
-		TEST_ASSERT(snapshot && prompt > snapshot && findtext(body, "var/client/action_client = owner") && findtext(body, "var/target_computerid =") && findtext(body, "var/target_ip ="), "Both ban routes must capture the actor, account, connection and identifiers before the first dialog")
+		var/actor_source = body == bodies[1] ? topic_handler : body
+		var/actor_snapshot = findtext(actor_source, "var/client/action_client = owner")
+		var/actor_prompt = findtext(actor_source, "var/ban_type =")
+		TEST_ASSERT(snapshot && prompt > snapshot && actor_snapshot && actor_prompt > actor_snapshot && findtext(body, "var/target_computerid =") && findtext(body, "var/target_ip ="), "Both ban routes must capture the actor, account, connection and identifiers before the first dialog")
 		var/list/cases = list(
 			list("var/ban_type =", "switch(ban_type)"),
 			list("var/mins = input(", "if(mins <= 0)"),

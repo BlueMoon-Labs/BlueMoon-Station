@@ -106,7 +106,7 @@
 	TEST_ASSERT(!admin_rank_name_available("unit existing rank", ranks), "Names differing only by case cannot create another rank")
 	TEST_ASSERT(!admin_rank_name_available(" Unit New Rank", ranks), "Ambiguous surrounding whitespace is rejected")
 	TEST_ASSERT(!admin_rank_name_available("Unit\nNew Rank", ranks), "A new rank name cannot contain control characters")
-	TEST_ASSERT(!admin_rank_name_available("Unit[ascii(13)]New Rank", ranks) && !admin_rank_name_available("Unit\tNew Rank", ranks), "CR and TAB are also forbidden inside a rank name")
+	TEST_ASSERT(!admin_rank_name_available("Unit[ascii2text(13)]New Rank", ranks) && !admin_rank_name_available("Unit\tNew Rank", ranks), "CR and TAB are also forbidden inside a rank name")
 	TEST_ASSERT(!admin_rank_name_available(repeat_string(33, "a"), ranks), "A new name must fit the existing SQL column")
 	TEST_ASSERT(admin_rank_name_available("Unit New Rank", ranks), "A distinct ordinary name remains available")
 	TEST_ASSERT(admin_rank_matches_permissions(existing, R_ADMIN, R_BAN, R_PERMISSIONS), "SQL flags must describe the selected rank")
