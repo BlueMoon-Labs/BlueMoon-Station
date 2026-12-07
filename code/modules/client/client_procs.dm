@@ -290,7 +290,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	switch(href_list["action"])
 		if("openLink")
-			src << link(href_list["link"])
+			var/url = href_list["link"]
+			if(is_browser_web_link(url))
+				src << link(url)
 	if (hsrc)
 		var/datum/real_src = hsrc
 		if(QDELETED(real_src))

@@ -481,7 +481,9 @@
 		if("close")
 			close(can_be_suspended = FALSE)
 		if("openLink")
-			client << link(href_list["url"])
+			var/url = href_list["url"]
+			if(is_browser_web_link(url))
+				client << link(url)
 		if("cacheReloaded")
 			// Reinitialize
 			initialize(

@@ -23,6 +23,13 @@
 /proc/format_qualified_sql_table(database, table)
 	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
+/// Only web URLs are handed off to BYOND's external link handler by browser windows.
+/proc/is_browser_web_link(url)
+	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
+		return FALSE
+	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*\\z", "i")
+	return web_url.Find(url) == 1
+
 /*
  * Text sanitization
  */

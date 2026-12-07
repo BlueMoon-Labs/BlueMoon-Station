@@ -151,3 +151,9 @@
 	TEST_ASSERT(window.create_oversized_payload("old", "act/test", 1), "A window may accept a transfer before a new UI takes its lock")
 	window.acquire_lock(null)
 	TEST_ASSERT_EQUAL(length(window.oversized_payloads), 0, "An attached UI must not inherit previous transfers")
+
+/datum/unit_test/browser_link_scheme/Run()
+	TEST_ASSERT(is_browser_web_link("https://example.invalid/records?q=1"), "HTTPS links with a query can open in a browser")
+	TEST_ASSERT(is_browser_web_link("HTTP://example.invalid:8080/"), "HTTP links and ports remain supported")
+	for(var/non_web in list(null, "", "example.invalid", "ftp://example.invalid", "https:///report", "https://example.invalid/with spaces", "https://example.invalid/\n"))
+		TEST_ASSERT(!is_browser_web_link(non_web), "The external link handler requires a complete HTTP(S) URL")
