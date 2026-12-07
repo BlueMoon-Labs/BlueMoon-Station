@@ -34,6 +34,8 @@
 	var/initial_inline_css
 
 	var/list/oversized_payloads = list()
+	/// One completed transfer stays available for an acknowledgement retry in this window session.
+	var/list/last_completed_payload
 
 /**
  * public
@@ -556,6 +558,8 @@
 	if(oversized_payloads[payload_id])
 		stack_trace("Attempted to create oversized tgui payload with duplicate ID.")
 		return FALSE
+	if(last_completed_payload?["id"] == payload_id)
+		last_completed_payload = null
 	oversized_payloads[payload_id] = list(
 		"type" = message_type,
 		"count" = chunk_count,
@@ -577,7 +581,8 @@
 		return FALSE
 	var/list/oversized_payload = oversized_payloads[payload_id]
 	if(!oversized_payload)
-		return FALSE // Payload was timed out or never existed — signal caller
+		// The browser may repeat the final chunk while waiting for its acknowledgement.
+		return last_completed_payload?["id"] == payload_id && last_completed_payload["index"] == chunk_index && last_completed_payload["chunk"] == chunk
 	var/list/chunks = oversized_payload["chunks"]
 	if(isnum(chunk_index) && chunk_index <= length(chunks))
 		return TRUE
@@ -599,6 +604,7 @@
 	if(!islist(decoded_payload))
 		log_tgui(client, "[id]/payload [payload_id] is not valid JSON, [length(final_payload)] chars", window = src)
 		return FALSE
+	last_completed_payload = list("id" = payload_id, "index" = chunk_index, "chunk" = chunk)
 	on_message(message_type, decoded_payload, list("type" = message_type, "payload" = final_payload, "tgui" = TRUE, "window_id" = id))
 	return TRUE
 
@@ -609,6 +615,7 @@
 	oversized_payloads -= payload_id
 
 /datum/tgui_window/proc/drop_oversized_payloads()
+	last_completed_payload = null
 	while(length(oversized_payloads))
 		remove_oversized_payload(oversized_payloads[1])
 

@@ -21,6 +21,10 @@
 	TEST_ASSERT_EQUAL(subscriber.received_payload?["name"], "капитан", "Склейка разбирается как один JSON.")
 	TEST_ASSERT_EQUAL(subscriber.received_raw, "{\"name\":\"капитан\"}", "Исходная строка лежит в href_list.")
 	TEST_ASSERT_NULL(window.oversized_payloads["whole"], "Собранная передача убирается.")
+	window.on_message("payloadChunk", list("id" = "whole", "chunk" = "}", "index" = 3))
+	last_ack = window.sent[length(window.sent)]
+	TEST_ASSERT_EQUAL(last_ack[1], "acknowlegePayloadChunk", "Повтор последней части подтверждается.")
+	TEST_ASSERT_EQUAL(subscriber.delivery_count, 1, "Повтор последней части не вызывает обработчик повторно.")
 
 	TEST_ASSERT(window.create_oversized_payload("gap", "act/assembled", 3), "Вторая передача создаётся.")
 	TEST_ASSERT(!window.append_payload_chunk("gap", "{", 2), "Чанк через дыру отвергается.")
@@ -75,6 +79,7 @@
 	TEST_ASSERT(window.create_oversized_payload("orphan", "act/assembled", 2), "Шестая передача создаётся.")
 	window.on_message("ready", list())
 	TEST_ASSERT_EQUAL(length(window.oversized_payloads), 0, "Перезагруженная страница освобождает слоты прежней.")
+	TEST_ASSERT_NULL(window.last_completed_payload, "Новая страница не наследует подтверждение прежней передачи.")
 
 /datum/tgui_window/payload_test
 	var/list/sent = list()
@@ -89,10 +94,12 @@
 	var/received_type
 	var/list/received_payload
 	var/received_raw
+	var/delivery_count = 0
 
 /datum/payload_test_subscriber/proc/on_message(type, payload, href_list)
 	if(type != "act/assembled")
 		return FALSE
+	delivery_count++
 	received_type = type
 	received_payload = payload
 	received_raw = href_list?["payload"]
