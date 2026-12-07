@@ -392,20 +392,20 @@
 
 /mob/dead/new_player/proc/IsJobUnavailable(rank, latejoin = FALSE)
 	var/datum/job/job = SSjob.GetJob(rank)
-	if(!job)
+	if(!job || !client)
 		return JOB_UNAVAILABLE_GENERIC
 	if((job.current_positions >= job.total_positions) && job.total_positions != -1)
 		if(job.title == "Assistant")
-			if(isnum(client.player_age) && client.player_age <= 14) //Newbies can always be assistants
-				return JOB_AVAILABLE
-			for(var/datum/job/J in SSjob.occupations)
-				if(J && J.current_positions < J.total_positions && J.title != job.title)
-					return JOB_UNAVAILABLE_SLOTFULL
+			// New players can exceed the Assistant slot cap; other eligibility checks still apply.
+			if(!isnum(client.player_age) || client.player_age > 14)
+				for(var/datum/job/J in SSjob.occupations)
+					if(J && J.current_positions < J.total_positions && J.title != job.title)
+						return JOB_UNAVAILABLE_SLOTFULL
 		else
 			return JOB_UNAVAILABLE_SLOTFULL
 	if(jobban_isbanned(src,rank))
 		return JOB_UNAVAILABLE_BANNED
-	if(QDELETED(src))
+	if(QDELETED(src) || !client)
 		return JOB_UNAVAILABLE_GENERIC
 	if(!job.player_old_enough(client))
 		return JOB_UNAVAILABLE_ACCOUNTAGE
@@ -420,7 +420,7 @@
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
-	var/error = IsJobUnavailable(rank)
+	var/error = IsJobUnavailable(rank, latejoin = TRUE)
 	if(error != JOB_AVAILABLE)
 		alert(src, get_job_unavailable_error_message(error, rank))
 		return FALSE
@@ -444,13 +444,20 @@
 
 		if(CONFIG_GET(flag/arrivals_shuttle_require_undocked))
 			SSshuttle.arrivals.RequireUndocked(src)
+			if(QDELETED(src) || !client || SSticker.late_join_disabled)
+				return FALSE
+			error = IsJobUnavailable(rank, latejoin = TRUE)
+			if(error != JOB_AVAILABLE)
+				alert(src, get_job_unavailable_error_message(error, rank))
+				return FALSE
 		arrivals_docked = SSshuttle.arrivals.mode != SHUTTLE_CALL
+
+	if(!SSjob.AssignRole(src, rank, latejoin = TRUE))
+		return FALSE
 
 	//Remove the player from the join queue if he was in one and reset the timer
 	SSticker.queued_players -= src
 	SSticker.queue_delay = 4
-
-	SSjob.AssignRole(src, rank, 1)
 
 	var/mob/living/character = create_character(TRUE, defer_render = TRUE)	//creates the human and transfers vars and mind
 	var/mob/living/carbon/human/spawned_body = character

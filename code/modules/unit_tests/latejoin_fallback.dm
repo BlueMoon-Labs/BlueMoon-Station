@@ -23,3 +23,18 @@
 	GLOB.sortedAreas = saved_areas
 	GLOB.areas_by_type[/area/shuttle/arrival] = saved_arrivals
 	TEST_ASSERT_NOTNULL(landed, "Латеджойнер без точки прибытия остался в нуллспейсе")
+
+/datum/unit_test/latejoin_requires_eligible_assignment/Run()
+	// AttemptLateSpawn is a lobby action and needs a connected client; check its guards in source.
+	var/source = read_source_file("code/modules/mob/dead/new_player/new_player.dm")
+	var/body = _extract_proc_body(source, "/mob/dead/new_player/proc/AttemptLateSpawn(rank)", "\n/mob/dead/new_player/proc/")
+	TEST_ASSERT_NOTNULL(body, "The lobby spawn implementation must be readable")
+	var/first_check = findtext(body, "IsJobUnavailable(rank, latejoin = TRUE)")
+	var/undock_wait = findtext(body, "RequireUndocked(src)")
+	var/second_check = findtext(body, "IsJobUnavailable(rank, latejoin = TRUE)", undock_wait)
+	TEST_ASSERT(first_check && undock_wait > first_check && second_check > undock_wait, "Latejoin-specific eligibility must be checked before and after waiting for arrivals")
+	var/assignment = findtext(body, "if(!SSjob.AssignRole(src, rank, latejoin = TRUE))")
+	var/assignment_denied = findtext(body, "return FALSE", assignment)
+	var/queue_removal = findtext(body, "SSticker.queued_players -= src")
+	var/spawn_character = findtext(body, "create_character(TRUE")
+	TEST_ASSERT(assignment > second_check && assignment_denied > assignment && queue_removal > assignment_denied && spawn_character > queue_removal, "A rejected assignment must leave the queue and character untouched")
