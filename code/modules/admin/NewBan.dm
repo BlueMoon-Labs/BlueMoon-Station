@@ -174,6 +174,40 @@ GLOBAL_PROTECT(Banlist)
 
 	return TRUE
 
+/// Read only an existing direct legacy entry; never create a directory from an href.
+/proc/legacy_ban_entry_snapshot(savefile/banlist, foldername)
+	if(!banlist || !istext(foldername) || !length(foldername) || foldername == "." || foldername == ".." || findtext(foldername, "/") || findtext(foldername, "\\"))
+		return null
+	var/previous_directory = banlist.cd
+	banlist.cd = "/"
+	if(!("base" in banlist.dir))
+		banlist.cd = previous_directory
+		return null
+	banlist.cd = "/base"
+	if(!(foldername in banlist.dir))
+		banlist.cd = previous_directory
+		return null
+	banlist.cd = "/base/[foldername]"
+	var/list/entry = list()
+	for(var/field in list("key", "id", "ip", "reason", "bannedby", "temp", "minutes", "roundid"))
+		entry[field] = banlist[field]
+	banlist.cd = previous_directory
+	return entry
+
+/proc/legacy_ban_entry_matches(savefile/banlist, foldername, list/expected_entry)
+	if(!islist(expected_entry))
+		return FALSE
+	var/list/current_entry = legacy_ban_entry_snapshot(banlist, foldername)
+	if(!current_entry || current_entry.len != expected_entry.len)
+		return FALSE
+	for(var/field in current_entry)
+		if(current_entry[field] != expected_entry[field])
+			return FALSE
+	return TRUE
+
+/datum/admins/proc/can_continue_legacy_ban(client/action_client, savefile/banlist, foldername, list/expected_entry)
+	return can_continue_admin_action(action_client, R_BAN) && banlist == GLOB.Banlist && legacy_ban_entry_matches(banlist, foldername, expected_entry)
+
 /proc/RemoveBan(foldername)
 	var/key
 	var/id
@@ -193,13 +227,13 @@ GLOBAL_PROTECT(Banlist)
 		ban_unban_log_save("[key_name(usr)] unbanned [key]")
 		log_admin_private("[key_name(usr)] unbanned [key]")
 		message_admins("[key_name_admin(usr)] unbanned: [key]")
-		usr.client.holder.DB_ban_unban( ckey(key), BANTYPE_ANY_FULLBAN)
-	for (var/A in GLOB.Banlist.dir)
+	for (var/A in GLOB.Banlist.dir.Copy())
 		GLOB.Banlist.cd = "/base/[A]"
 		if (key == GLOB.Banlist["key"] /*|| id == Banlist["id"]*/)
 			GLOB.Banlist.cd = "/base"
 			GLOB.Banlist.dir.Remove(A)
 			continue
+	GLOB.Banlist.cd = "/base"
 
 	GLOB.bot_event_sending_que += list(list(
 		"type" = "unban",
@@ -207,6 +241,10 @@ GLOBAL_PROTECT(Banlist)
 		"admin" = usr ? usr.key : null,
 		"round" = GLOB.round_id
 	))
+
+	// Finish the local removal before SQL can suspend and other legacy entries change.
+	if(usr?.client?.holder)
+		usr.client.holder.DB_ban_unban(ckey(key), BANTYPE_ANY_FULLBAN)
 
 	return TRUE
 
@@ -226,6 +264,8 @@ GLOBAL_PROTECT(Banlist)
 		return timeleftstring
 
 /datum/admins/proc/unbanpanel()
+	if(!can_continue_admin_action(owner, R_BAN))
+		return
 	if(!GLOB.Banlist)
 		to_chat(usr, "<span class='danger'>Legacy banlist is not loaded.</span>")
 		return
@@ -250,7 +290,7 @@ GLOBAL_PROTECT(Banlist)
 		else
 			expiry = "Permaban"
 
-		dat += "<tr><td><a href='?src=[ref];unbanf=[key][id]'>(U) Unban</a> <a href='?src=[ref];unbane=[key][id]'>(E) Edit</a></td><td><b>[key]</b></td><td>[id]</td><td>[ip]</td><td>[expiry]</td><td>[by]</td><td>[reason]</td></tr>"
+		dat += "<tr><td><a href='?src=[ref];[HrefToken()];unbanf=[key][id]'>(U) Unban</a> <a href='?src=[ref];[HrefToken()];unbane=[key][id]'>(E) Edit</a></td><td><b>[key]</b></td><td>[id]</td><td>[ip]</td><td>[expiry]</td><td>[by]</td><td>[reason]</td></tr>"
 
 	if(!count)
 		dat = "<tr><td colspan='7' class='legacy-unban-empty'>No entries in the legacy banlist (data/banlist.bdb). This is normal for a fresh local server.</td></tr>"

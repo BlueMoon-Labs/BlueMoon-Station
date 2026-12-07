@@ -689,14 +689,22 @@
 			return
 
 		var/banfolder = href_list["unbanf"]
-		GLOB.Banlist.cd = "/base/[banfolder]"
-		var/key = GLOB.Banlist["key"]
+		var/savefile/banlist = GLOB.Banlist
+		var/list/ban_entry = legacy_ban_entry_snapshot(banlist, banfolder)
+		if(!ban_entry)
+			return
+		var/key = ban_entry["key"]
 		if(alert(usr, "Are you sure you want to unban [key]?", "Confirmation", "Yes", "No") == "Yes")
-			if(RemoveBan(banfolder))
-				unbanpanel()
-			else
+			if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+				return
+			var/removed = RemoveBan(banfolder)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			if(!removed)
 				alert(usr, "This ban has already been lifted / does not exist.", "Error", "Ok")
-				unbanpanel()
+				if(!can_continue_admin_action(action_client, R_BAN))
+					return
+			unbanpanel()
 
 	else if(href_list["unbane"])
 		if(!check_rights(R_BAN))
@@ -706,25 +714,30 @@
 		var/reason
 
 		var/banfolder = href_list["unbane"]
-		GLOB.Banlist.cd = "/base/[banfolder]"
-		var/reason2 = GLOB.Banlist["reason"]
-		var/temp = GLOB.Banlist["temp"]
-
-		var/minutes = GLOB.Banlist["minutes"]
-
-		var/banned_key = GLOB.Banlist["key"]
-		GLOB.Banlist.cd = "/base"
+		var/savefile/banlist = GLOB.Banlist
+		var/list/ban_entry = legacy_ban_entry_snapshot(banlist, banfolder)
+		if(!ban_entry)
+			return
+		var/reason2 = ban_entry["reason"]
+		var/temp = ban_entry["temp"]
+		var/minutes = ban_entry["minutes"]
+		var/banned_key = ban_entry["key"]
 
 		var/duration
 
-		switch(alert("Temporary Ban for [banned_key]?",,"Да","Нет"))
+		var/ban_choice = alert("Temporary Ban for [banned_key]?",,"Да","Нет")
+		if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+			return
+		switch(ban_choice)
 			if("Да")
 				temp = 1
 				var/mins = 0
 				if(minutes > GLOB.CMinutes)
 					mins = minutes - GLOB.CMinutes
 				mins = input(usr,"How long (in minutes)? (Default: 1440)","Ban time",mins ? mins : 1440) as num|null
-				if(mins <= 0)
+				if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+					return
+				if(!IS_FINITE(mins) || mins <= 0)
 					to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 					return
 				minutes = GLOB.CMinutes + mins
@@ -738,6 +751,11 @@
 				reason = input(usr,"Please State Reason For Banning [banned_key].","Reason",reason2) as message|null
 				if(!reason)
 					return
+			else
+				return
+
+		if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+			return
 
 		log_admin_private("[key_name(usr)] edited [banned_key]'s ban. Reason: [reason] Duration: [duration]")
 		ban_unban_log_save("[key_name(usr)] edited [banned_key]'s ban. Reason: [reason] Duration: [duration]")

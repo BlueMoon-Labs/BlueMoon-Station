@@ -478,3 +478,58 @@
 	TEST_ASSERT(findtext(body, "mob?.reset_perspective()") && !findtext(body, "usr.reset_perspective()"), "Unfollowing during staff disassociation must reset the receiving client's view even when a different actor or no usr initiated it")
 	TEST_ASSERT(findtext(body, "key_name(src)") && !findtext(body, "key_name(usr)"), "The unfollow audit must identify the client whose follow state is removed")
 	TEST_ASSERT(findtext(body, "mentor_datum.set_following(null)"), "The original follow-state cleanup must remain in place")
+
+/datum/unit_test/legacy_ban_dialog_keeps_entry/Run()
+	var/savefile/banlist = new
+	banlist.cd = "/base/unitban123"
+	var/list/entry = list("key" = "unitban", "id" = "123", "ip" = "192.0.2.1", "reason" = "unit reason", "bannedby" = "unitadmin", "temp" = 1, "minutes" = 100, "roundid" = 1)
+	for(var/field in entry)
+		WRITE_FILE(banlist[field], entry[field])
+	banlist.cd = "/"
+	var/list/snapshot = legacy_ban_entry_snapshot(banlist, "unitban123")
+	TEST_ASSERT_NOTNULL(snapshot, "An existing synthetic legacy ban must have a snapshot")
+	TEST_ASSERT_EQUAL(banlist.cd, "/", "Reading a snapshot must restore the shared savefile cursor")
+	TEST_ASSERT(legacy_ban_entry_matches(banlist, "unitban123", snapshot), "An unchanged ban remains editable")
+	for(var/field in entry)
+		banlist.cd = "/base/unitban123"
+		WRITE_FILE(banlist[field], "changed")
+		TEST_ASSERT(!legacy_ban_entry_matches(banlist, "unitban123", snapshot), "A changed [field] must invalidate an old dialog")
+		WRITE_FILE(banlist[field], entry[field])
+	banlist.cd = "/base"
+	banlist.dir.Remove("unitban123")
+	TEST_ASSERT(!legacy_ban_entry_matches(banlist, "unitban123", snapshot), "Removing a ban must invalidate a pending edit")
+	TEST_ASSERT(!legacy_ban_entry_snapshot(banlist, "missing"), "Reading a missing ban must fail")
+	TEST_ASSERT(!("missing" in banlist.dir) && !("unitban123" in banlist.dir), "Validation must not recreate a missing or removed entry")
+	for(var/invalid_folder in list(".", "..", "base/child", "base\\child", ""))
+		TEST_ASSERT(!legacy_ban_entry_snapshot(banlist, invalid_folder), "Only an existing direct legacy entry can be selected")
+	TEST_ASSERT(!legacy_ban_entry_snapshot(null, "unitban123") && !legacy_ban_entry_matches(banlist, "unitban123", null), "Missing savefiles and snapshots must be rejected")
+
+/datum/unit_test/legacy_ban_dialogs_recheck_permissions/Run()
+	var/source = read_source_file("code/modules/admin/topic.dm")
+	var/list/cases = list(
+		list("unbanf", "if(alert(", "var/removed = RemoveBan("),
+		list("unbane", "var/ban_choice = alert(", "switch(ban_choice)"),
+		list("unbane", "mins = input(", "if(!IS_FINITE(mins)"),
+		list("unbane", "duration = GetExp(minutes)", "log_admin_private("),
+		list("unbane", "duration = \"Perma\"", "log_admin_private("),
+	)
+	for(var/list/test_case in cases)
+		var/branch = _extract_proc_body(source, "\n\telse if(href_list\[\"[test_case[1]]\"\])", "\n\telse if(")
+		var/prompt = findtext(branch, test_case[2])
+		if(test_case[2] == "duration = GetExp(minutes)" || test_case[2] == "duration = \"Perma\"")
+			prompt = findtext(branch, "reason = input(", prompt)
+		var/guard = findtext(branch, "!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry)", prompt)
+		var/refusal = findtext(branch, "return", guard)
+		var/effect = findtext(branch, test_case[3], prompt)
+		TEST_ASSERT(prompt && guard > prompt && refusal > guard && effect > refusal, "Every legacy ban dialog must recheck the original session and entry before continuing")
+	var/legacy_source = read_source_file("code/modules/admin/NewBan.dm")
+	var/guard_body = _extract_proc_body(legacy_source, "/datum/admins/proc/can_continue_legacy_ban(", "\n/proc/")
+	TEST_ASSERT(findtext(guard_body, "can_continue_admin_action(action_client, R_BAN)") && findtext(guard_body, "banlist == GLOB.Banlist") && findtext(guard_body, "legacy_ban_entry_matches("), "Legacy actions require current ban permission, the same savefile and the original record")
+	var/removal = _extract_proc_body(legacy_source, "/proc/RemoveBan(", "\n/proc/")
+	var/local_cleanup = findtext(removal, "for (var/A in GLOB.Banlist.dir.Copy())")
+	var/local_event = findtext(removal, "GLOB.bot_event_sending_que +=", local_cleanup)
+	var/sql = findtext(removal, ".DB_ban_unban(")
+	TEST_ASSERT(local_cleanup && local_event > local_cleanup && sql > local_event, "Legacy removal and its event must finish before SQL can suspend")
+	var/panel = _extract_proc_body(legacy_source, "/datum/admins/proc/unbanpanel(", "\n/proc/")
+	TEST_ASSERT(findtext(panel, "!can_continue_admin_action(owner, R_BAN)"), "The panel may only disclose legacy entries to its current authorized owner")
+	TEST_ASSERT(findtext(panel, "\[HrefToken()\];unbanf=") && findtext(panel, "\[HrefToken()\];unbane="), "Both legacy panel actions must include the normal admin href token")
