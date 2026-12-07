@@ -427,7 +427,7 @@
 
 /// Check all local names, including ranks omitted from the editor's selection list.
 /proc/admin_rank_name_available(rank_name, list/ranks)
-	if(!istext(rank_name) || !length(rank_name) || rank_name != trim(rank_name) || rank_name != strip_control_chars(rank_name) || findtext(rank_name, "\n") || findtext(rank_name, "\r") || findtext(rank_name, "\t") || length_char(rank_name) > 32 || rank_name == "*New Rank*")
+	if(!istext(rank_name) || !length(rank_name) || rank_name != trim(rank_name) || rank_name != strip_control_chars(rank_name) || findtext(rank_name, "\n") || findtext(rank_name, ascii(13)) || findtext(rank_name, "\t") || length_char(rank_name) > 32 || rank_name == "*New Rank*")
 		return FALSE
 	if(isnull(ranks))
 		ranks = GLOB.admin_ranks
