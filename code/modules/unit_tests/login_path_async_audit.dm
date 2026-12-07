@@ -44,6 +44,15 @@
 	TEST_ASSERT(!findtext(body, "world.Export("), "/client/proc/validate_key_in_db must not call world.Export() — it freezes the entire world for the whole HTTP round-trip")
 	TEST_ASSERT(findtext(body, "world_safe_http_get("), "/client/proc/validate_key_in_db must fetch byond.com via world_safe_http_get() (rustg async)")
 
+/datum/unit_test/login_profile_role_requires_debug/Run()
+	var/source = read_source_file("code/modules/client/client_procs.dm")
+	var/body = _extract_proc_body(source, "/client/New(TopicData)", "\n/client/")
+	TEST_ASSERT_NOTNULL(body, "The normal login implementation must be readable")
+	TEST_ASSERT_EQUAL(_count_occurrences(body, {"world.SetConfig("APP/admin","}), 1, "Login must set the engine role once, after resolving the staff rank")
+	var/role_check = findtext(body, "if(check_rights_for(src, R_DEBUG))")
+	var/role_write = findtext(body, {"world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)"})
+	TEST_ASSERT(role_check && role_write > role_check, "The engine role must be granted only after checking the resolved debug permission")
+
 /datum/unit_test/login_findjoindate_no_world_export/Run()
 	var/source = read_source_file("code/modules/client/client_procs.dm")
 	TEST_ASSERT(length(source) > 1000, "client_procs.dm must be readable (got [length(source)] chars)")

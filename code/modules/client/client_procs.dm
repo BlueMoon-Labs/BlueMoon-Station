@@ -533,7 +533,6 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 /client/New(TopicData)
 	last_activity = world.time
-	world.SetConfig("APP/admin", ckey, "role=admin")
 	var/tdata = TopicData //save this for later use
 	TopicData = null							//Prevent calls to client.Topic from connect
 
@@ -612,8 +611,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	//CITADEL EDIT
 	if(check_rights_for(src, R_DEBUG))	//check if autoadmin gave us it
 		debug_tools_allowed = TRUE
-	if(!debug_tools_allowed)
-		world.SetConfig("APP/admin", ckey, null)
+	world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)
 	//END CITADEL EDIT
 	if(CONFIG_GET(flag/enable_localhost_rank) && !connecting_admin)
 		var/localhost_addresses = list("127.0.0.1", "::1")
