@@ -772,6 +772,7 @@
 #include "keybindings_idle_move_delay.dm"
 #include "mob_population_perf.dm"
 #include "mob_update_cascade.dm"
+#include "moth_food.dm"
 #include "movement_glide_math.dm"
 #include "movement_fractional.dm"
 #include "movement_probe_math.dm"

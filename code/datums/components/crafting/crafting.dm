@@ -53,6 +53,7 @@
 					CAT_MEAT,
 					CAT_MEXICAN,
 					CAT_MISCFOOD,
+					CAT_MOTH,
 					CAT_PASTRY,
 					CAT_PIE,
 					CAT_PIZZA,
