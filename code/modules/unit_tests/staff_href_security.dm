@@ -471,3 +471,10 @@
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/edit_rights_topic(", "\n/datum/")
 	TEST_ASSERT(findtext(body, "permissions_assets.send(owner)") && !findtext(body, "permissions_assets.send(src)"), "The permission editor must send assets to its client rather than pass an admin datum to the transport")
+
+/datum/unit_test/mentor_unfollow_uses_client_context/Run()
+	var/source = read_source_file("modular_citadel/code/modules/mentor/follow.dm")
+	var/body = _extract_proc_body(source, "/client/proc/mentor_unfollow(", "\n/client/")
+	TEST_ASSERT(findtext(body, "mob?.reset_perspective()") && !findtext(body, "usr.reset_perspective()"), "Unfollowing during staff disassociation must reset the receiving client's view even when a different actor or no usr initiated it")
+	TEST_ASSERT(findtext(body, "key_name(src)") && !findtext(body, "key_name(usr)"), "The unfollow audit must identify the client whose follow state is removed")
+	TEST_ASSERT(findtext(body, "mentor_datum.set_following(null)"), "The original follow-state cleanup must remain in place")
