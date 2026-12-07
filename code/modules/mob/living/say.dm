@@ -289,6 +289,10 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	else
 		src.log_talk(message, LOG_SAY, forced_by=forced)
 
+	// Манера - отыгрыш самого говорящего: принудительную речь и свой глагол-реплику с ! она не трогает.
+	var/use_manner = speech_manner && !forced && length(message) && message[1] != "!"
+	if(use_manner)
+		message = apply_speech_manner(message, language)
 	if(length(message) && message[1] != "!")
 		message = treat_message(message, language) // unfortunately we still need this
 
@@ -300,7 +304,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	last_words = message
 
-	spans |= get_speech_spans(language, message_mode)
+	spans |= get_speech_spans(language, message_mode, use_manner)
+	if(use_manner)
+		speech_manner_spoken()
 
 // Skyrat edits
 	if(message_mode == MODE_SING)
@@ -418,7 +424,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	return message
 
 /// Спаны, которые say() ставит речи по голосу, языку, режиму и состоянию говорящего.
-/mob/living/proc/get_speech_spans(datum/language/message_language, message_mode)
+/mob/living/proc/get_speech_spans(datum/language/message_language, message_mode, with_manner = TRUE)
 	. = list(speech_span)
 	if(message_language)
 		var/datum/language/language_instance = GLOB.language_datum_instances[message_language]
@@ -433,6 +439,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	else if(slurring)
 		. |= SPAN_SLURRING
 	. |= get_speech_fx_spans(message_language)
+	if(with_manner && speech_manner && (speech_manner.shows_in_signs || !message_language || !initial(message_language.visual_language)))
+		. |= speech_manner.spans
 
 /mob/living/proc/get_speech_pressure()
 	var/turf/speaker_turf = get_turf(src)
@@ -447,7 +455,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 /// Реплика, которую слышит только src (галлюцинация): текст, строка, runechat и пузырь те же, что у настоящей речи person рядом или по рации на radio_freq.
 /mob/living/proc/hear_fake_speech(mob/living/person, datum/language/message_language, raw_message, radio_freq)
 	if(length(raw_message) && raw_message[1] != "!")
-		raw_message = person.treat_message(raw_message, message_language)
+		raw_message = person.treat_message(person.apply_speech_manner(raw_message, message_language), message_language)
 	var/list/spans = person.get_speech_spans(message_language)
 	var/atom/movable/speaker = person
 	var/atom/movable/source = person

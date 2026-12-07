@@ -361,6 +361,14 @@
 	// Порог как у холодового урона вида: синтетик и морозостойкий не дрожат.
 	if(bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT + dna?.species?.cold_offset && !HAS_TRAIT(src, TRAIT_RESISTCOLD))
 		. += SPAN_SHIVER
+	if(drowsyness >= SPEECH_FX_DROWSY_MIN)
+		. += SPAN_SLEEPY
+	if(has_pain() > PAIN_MEDIUM && getBruteLoss() + getFireLoss() >= SPEECH_FX_PAIN_MIN)
+		. += SPAN_PAINED
+	if(message_language && initial(message_language.visual_language))
+		return
+	if(getStaminaLoss() >= SPEECH_FX_STAMINA_MIN && !HAS_TRAIT(src, TRAIT_NOBREATH))
+		. += SPAN_PANT
 
 /mob/living/carbon/apply_hearing_fx(message, atom/movable/speaker, datum/language/message_language)
 	. = ..()

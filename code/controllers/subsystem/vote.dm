@@ -954,8 +954,12 @@ SUBSYSTEM_DEF(vote)
 /datum/controller/subsystem/vote/proc/should_run_hard_team_runoff(roundtype)
 	if(roundtype != ROUNDTYPE_DYNAMIC && roundtype != ROUNDTYPE_DYNAMIC_HARD && roundtype != ROUNDTYPE_DYNAMIC_TEAMBASED)
 		return FALSE
-	// Тот же порог, с которого pick_dynamic_type_by_chaos() выбирает Хард/Тим-Базу.
-	return get_total_player_count() >= 30
+
+	if(get_total_player_count() < 30)
+		return FALSE
+
+	var/total_chaos = get_total_preferred_chaos(GLOB.player_list)
+	return total_chaos >= CONFIG_GET(number/chaos_for_a_hard_dynamic)
 
 /// Итог второго тура Хард/Тим-База: в раунд идёт именно победитель голосования.
 /// Medium — только аварийный запас, если бюллетень вернул что-то неожиданное.
@@ -1337,15 +1341,21 @@ SUBSYSTEM_DEF(vote)
 		if(P)
 			P.player_actions -= src
 
-/proc/pick_dynamic_type_by_chaos(list/players, last_dynamic_type = null, allow_light = TRUE)
+/proc/get_total_preferred_chaos(list/players)
 	var/total_chaos = 0
 
 	for(var/mob/player in players)
 		if(!player?.client?.prefs)
 			continue
+
 		var/chaos = player.client.prefs.preferred_chaos_level
 		if(isnum(chaos))
 			total_chaos += chaos
+
+	return total_chaos
+
+/proc/pick_dynamic_type_by_chaos(list/players, last_dynamic_type = null, allow_light = TRUE)
+	var/total_chaos = get_total_preferred_chaos(players)
 
 	var/list/available_hard = list(ROUNDTYPE_DYNAMIC_TEAMBASED)
 	var/list/available_medium = list(ROUNDTYPE_DYNAMIC_MEDIUM)

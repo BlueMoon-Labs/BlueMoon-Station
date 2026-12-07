@@ -81,6 +81,25 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	///Whether non-mob messages will be displayed, such as machine vendor announcements. Requires chat_on_map to have effect. Boolean.
 	var/see_chat_non_mob = TRUE
 	var/runechat_anim = RUNECHAT_ANIM_RISE
+	/// Реплика над головой передаёт эффект речи движением и оттенком
+	var/runechat_speech_fx = TRUE
+	var/runechat_lifespan_percent = 100
+	var/runechat_text_size = RUNECHAT_SIZE_NORMAL
+	var/runechat_font = RUNECHAT_FONT_DEFAULT
+	var/runechat_backdrop = RUNECHAT_BACKDROP_NONE
+	var/runechat_outline = 1
+	var/runechat_outline_color = RUNECHAT_OUTLINE_BLACK
+	var/runechat_opacity = RUNECHAT_OPACITY_MAX
+	var/runechat_color_mode = RUNECHAT_COLOR_NAME
+	var/runechat_custom_color = "#ffffff"
+	var/runechat_width = RUNECHAT_WIDTH_NORMAL
+	var/runechat_exit = RUNECHAT_EXIT_FADE
+	var/runechat_stack_limit = RUNECHAT_STACK_UNLIMITED
+	var/runechat_show_whisper = TRUE
+	var/runechat_show_self = TRUE
+	/// Значки языка и рации перед репликой
+	var/runechat_show_icons = TRUE
+	COOLDOWN_DECLARE(runechat_preview_cooldown)
 	/// Custom Keybindings
 	var/list/key_bindings = list()
 	/// List with a key string associated to a list of keybindings. Unlike key_bindings, this one operates on raw key, allowing for binding a key that triggers regardless of if a modifier is depressed as long as the raw key is sent.
@@ -385,6 +404,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/clientfps = 120
 
 	// Sound volume preferences
+	var/sound_reverb = TRUE
+	var/sound_volume_master = 100
+	var/sound_volume_buttons = 100
 	var/sound_volume_midi = 100
 	var/sound_volume_ambience = 27
 	var/sound_volume_ship_ambience = 35
@@ -1340,10 +1362,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 			.++
 
 /datum/preferences/proc/get_sound_volume(sound_id)
-	var/varname = "sound_volume_[sound_id]"
-	. = vars[varname]
-	if(isnull(.))
-		return 100
+	var/master = vars["sound_volume_master"]
+	if(!isnum(master))
+		master = 100
+	if(sound_id == "master")
+		return clamp(master, 0, 100)
+	var/volume = 100
+	if(sound_id && (sound_id in GLOB.sound_category_toggles) && !isnull(vars["sound_volume_[sound_id]"]))
+		volume = vars["sound_volume_[sound_id]"]
+	. = volume * clamp(master, 0, 100) / 100
 
 // Административная выдача пересоздаёт квирки со всеми стартовыми эффектами и вещами.
 /datum/preferences/proc/apply_spawn_quirks(mob/living/character, obj/item/new_heirloom)

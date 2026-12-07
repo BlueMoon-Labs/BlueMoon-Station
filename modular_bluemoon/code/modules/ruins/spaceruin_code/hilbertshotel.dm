@@ -132,7 +132,7 @@
 		if(projectors && projectors.len)
 			for(var/obj/effect/projector/P in projectors)
 				P.RemoveProjection(L)
-		L.stop_sound_channel(CHANNEL_AMBIENCE)
+		L.client?.stop_ambience_channels()
 
 
 // Indestructible away mission ladders which link based on a mapped ID and height value rather than X/Y/Z.
@@ -285,7 +285,7 @@
 				continue
 			if(M_area.roomnumber != current_area.roomnumber)
 				continue
-			M.stop_sound_channel(CHANNEL_AMBIENCE)
+			M.client?.stop_ambience_channels()
 
 /obj/hotel_things/train/console/forceMove(atom/destination)
 	. = ..()

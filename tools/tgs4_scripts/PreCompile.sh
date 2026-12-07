@@ -85,8 +85,15 @@ elif [ -x "$has_pip3" ]; then
 	pip3 install yt-dlp -U
 fi
 
+cd "$1"
+
+# update jukebox metadata before build
+echo "Updating jukebox metadata..."
+if [ -f tools/jukebox_metadata/update.sh ]; then
+	env TG_BOOTSTRAP_CACHE="$original_dir" sh tools/jukebox_metadata/update.sh --jobs 4 || echo "WARNING: jukebox metadata update failed; keeping existing metadata"
+fi
+
 # compile tgui
 echo "Compiling tgui..."
-cd "$1"
 chmod +x tools/bootstrap/node  # Workaround for https://github.com/tgstation/tgstation-server/issues/1167
 env TG_BOOTSTRAP_CACHE="$original_dir" TG_BOOTSTRAP_NODE_LINUX=1 CBT_BUILD_MODE="TGS" tools/bootstrap/node tools/build/build.js

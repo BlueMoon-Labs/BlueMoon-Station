@@ -29323,9 +29323,9 @@
 	dir = 10
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -30768,7 +30768,7 @@
 "eGQ" = (
 /turf/open/floor/plasteel/stairs{
 	icon_state = "stairs_wood";
-	icon = 'icons/obj/stairs.dmi'
+	icon = 'icons/turf/floors.dmi'
 	},
 /area/commons/fitness/pool)
 "eGS" = (
@@ -50313,9 +50313,9 @@
 	dir = 1
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -66310,9 +66310,9 @@
 	dir = 4
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -72982,9 +72982,9 @@
 	dir = 9
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -92323,9 +92323,9 @@
 	dir = 8
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -93056,9 +93056,9 @@
 	dir = 6
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -145070,9 +145070,9 @@
 "wlL" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -154920,9 +154920,9 @@
 	dir = 5
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -156069,9 +156069,9 @@
 "xUg" = (
 /obj/item/beacon,
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)

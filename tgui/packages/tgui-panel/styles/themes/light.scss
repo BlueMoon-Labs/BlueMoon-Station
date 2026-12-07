@@ -77,6 +77,7 @@
   // Chat customization (light theme overrides)
   .Chat--hover > .ChatMessage:hover {
     background-color: rgba(0, 0, 0, 0.04);
+    --msg-tint: rgba(0, 0, 0, 0.04);
   }
 
   // Полосы стилей только у сообщений без подсветки: иначе (0,3,0) этого
@@ -103,7 +104,7 @@
 
   .Chat--style-terminal .Chat__badge {
     background-color: var(--chat-accent, #006600);
-    color: #fff;
+    color: var(--chat-accent-text, #fff);
   }
 
   .Chat--style-cozy > .ChatMessage:nth-child(even of .ChatMessage) {
@@ -127,6 +128,7 @@
 
   .Chat--style-neon .Chat__badge {
     background-color: var(--chat-accent, #0066cc);
+    color: var(--chat-accent-text, #fff);
   }
 
   .Chat--style-retro {
@@ -136,6 +138,7 @@
 
   .Chat--style-retro .Chat__badge {
     background-color: var(--chat-accent, #996600);
+    color: var(--chat-accent-text, #fff);
   }
 
   .Chat--style-darkpro > .ChatMessage {
@@ -165,6 +168,7 @@
 
   .Chat--style-cyberpunk .Chat__badge {
     background-color: var(--chat-accent, #cc0066);
+    color: var(--chat-accent-text, #fff);
   }
 
   .Chat--style-sakura {

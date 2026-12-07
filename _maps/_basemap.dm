@@ -21,7 +21,6 @@
 		#include "map_files\MetaStation\MetaStation.dmm"
 		#include "map_files\OmegaStation\OmegaStation.dmm"
 		#include "map_files\PubbyStation\PubbyStation.dmm"
-		#include "map_files\LambdaStation\lambda.dmm"
 		#include "map_files\CogStation\CogStation.dmm"
 		#include "map_files\TauStation\TauStation.dmm"
 		#include "map_files\bluemoon_maps\icemoonstation.dmm"

@@ -11,12 +11,13 @@ import { SettingsRadioJobs } from './SettingsRadioJobs';
 
 const DEFAULTS = settingsReducer(undefined, { type: 'init' });
 
-// Не оформление: тема, звук и подсветка, время, вкладки, служебное.
+// Не оформление: тема, звук, подсветка и скрытие, время, вкладки, служебное.
 const NOT_APPEARANCE = ['version', 'theme', 'adminMusicVolume',
-  'highlightText', 'highlightColor', 'highlightSoundEnabled', 'matchWord',
-  'matchCase', 'enableTimestamps', 'timestampFormat', 'enableTimeDividers',
+  'highlightSets', 'filterWords', 'filterNames', 'filterMode',
+  'enableTimestamps', 'timestampFormat', 'enableTimeDividers',
   'timeDividerInterval', 'newMessagesMarker', 'visibleMessageLimit',
-  'emoteSortAlphabetical', 'view'];
+  'emoteSortAlphabetical', 'view',
+  'combineMessages', 'combineScope', 'combineWindow', 'appearancePresets'];
 
 // Кнопка сброса каждой вкладки и ключи оформления этой вкладки.
 const RESETS = [
@@ -26,7 +27,8 @@ const RESETS = [
     keys: ['chatStyle', 'chatAnimation', 'chatAnimSpeed', 'chatBgAnimation',
       'chatBgAnimOpacity', 'chatBgColor', 'chatTextColor', 'chatAccentColor',
       'smoothScroll', 'hoverEffect', 'textGlow', 'textGlowColor',
-      'messageSpacing', 'fontWeight', 'letterSpacing', 'borderRadius'],
+      'messageSpacing', 'fontWeight', 'letterSpacing', 'borderRadius',
+      'messageBacking'],
   },
   {
     Tab: SettingsTextStyles,
@@ -62,6 +64,7 @@ const CHANGED = {
   chatTextColor: '#eeeeee', chatAccentColor: '#00ff00', smoothScroll: true,
   hoverEffect: true, textGlow: 'soft', textGlowColor: '#ff0000',
   messageSpacing: 5, fontWeight: 700, letterSpacing: 1, borderRadius: 2,
+  messageBacking: 40,
   styleOverrides: { emote: { color: '#112233' } }, spanAnimations: false,
   typeOverrides: { radio: { border: '#111111' } }, gameEffectsEnabled: false,
   gameEffects: { tremble: false }, settleOldAnimations: false,

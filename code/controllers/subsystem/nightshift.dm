@@ -64,8 +64,8 @@ SUBSYSTEM_DEF(nightshift)
 	for(var/mob/M as anything in GLOB.player_list)
 		if(!isnewplayer(M))
 			to_chat(M, "[span_minorannounce("<font color=red>Автоматическая Система Освещения</font><BR>[message]")]<BR>")
-			if(announcement_sound && M.can_hear() && M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
-				SEND_SOUND(M, sound(announcement_sound))
+			if(announcement_sound && M.can_hear())
+				M.playsound_local(M, announcement_sound, 100, FALSE, sound_id = "announcements")
 
 /datum/controller/subsystem/nightshift/proc/check_nightshift(immediate_refresh = FALSE)
 	var/emergency = GLOB.security_level >= SEC_LEVEL_AMBER

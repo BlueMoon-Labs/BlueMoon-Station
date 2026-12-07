@@ -215,6 +215,82 @@ describe('ChatRenderer', () => {
       expect(renderer.visibleMessages.length).toBe(2);
     });
 
+    const sendTargetAfter = (renderer, fillers) => {
+      renderer.processBatch([{ text: 'target' }]);
+      for (let i = 0; i < fillers; i++) {
+        renderer.processBatch([{ text: `filler ${i}` }]);
+      }
+      renderer.processBatch([{ text: 'target' }]);
+      return renderer.visibleMessages.filter(m => m.text === 'target').length;
+    };
+
+    test.each([
+      ['adjacent', 0, 1],
+      ['adjacent', 1, 2],
+      ['recent5', 4, 1],
+      ['recent5', 5, 2],
+      ['recent20', 19, 1],
+      ['recent20', 20, 2],
+    ])('scope %s with %i messages between: %i lines', (scope, fillers, lines) => {
+      const renderer = createReadyRenderer();
+      jest.spyOn(Date, 'now').mockReturnValue(1000000);
+      renderer.setCombine(true, scope, 5000);
+      expect(sendTargetAfter(renderer, fillers)).toBe(lines);
+    });
+
+    test.each([
+      [5000, 4999, 1],
+      [5000, 5000, 2],
+      [30000, 29999, 1],
+      [30000, 30000, 2],
+      [60000, 59999, 1],
+      [60000, 60000, 2],
+      [0, 3600000, 1],
+    ])('window %i ms, repeat after %i ms: %i lines', (timeWindow, delay, lines) => {
+      const renderer = createReadyRenderer();
+      let currentTime = 1000000;
+      jest.spyOn(Date, 'now').mockImplementation(() => currentTime);
+      renderer.setCombine(true, 'recent5', timeWindow);
+      renderer.processBatch([{ text: 'hello' }]);
+      currentTime += delay;
+      renderer.processBatch([{ text: 'hello' }]);
+      expect(renderer.visibleMessages.length).toBe(lines);
+    });
+
+    test('window counts from the first message, not the last repeat', () => {
+      const renderer = createReadyRenderer();
+      let currentTime = 1000000;
+      jest.spyOn(Date, 'now').mockImplementation(() => currentTime);
+      renderer.setCombine(true, 'recent5', 30000);
+      for (let i = 0; i < 4; i++) {
+        renderer.processBatch([{ text: 'spam' }]);
+        currentTime += 10000;
+      }
+      expect(renderer.visibleMessages.map(m => m.times || 1)).toEqual([3, 1]);
+    });
+
+    test('switched off, every repeat gets its own line', () => {
+      const renderer = createReadyRenderer();
+      jest.spyOn(Date, 'now').mockReturnValue(1000000);
+      renderer.setCombine(false, 'recent20', 0);
+      renderer.processBatch([{ text: 'hello' }]);
+      renderer.processBatch([{ text: 'hello' }]);
+      expect(renderer.visibleMessages.length).toBe(2);
+      expect(renderer.rootNode.querySelector('.Chat__badge')).toBeNull();
+      renderer.setCombine(true, 'adjacent', 5000);
+      renderer.processBatch([{ text: 'hello' }]);
+      expect(renderer.visibleMessages.length).toBe(2);
+      expect(renderer.visibleMessages[1].times).toBe(2);
+    });
+
+    test('unknown scope and window fall back to the defaults', () => {
+      const renderer = createReadyRenderer();
+      renderer.setCombine(undefined, 'bogus', 'x');
+      expect(renderer.combineEnabled).toBe(true);
+      expect(renderer.combineDepth).toBe(COMBINE_MAX_MESSAGES);
+      expect(renderer.combineWindow).toBe(COMBINE_MAX_TIME_WINDOW);
+    });
+
     test('does not combine internal messages', () => {
       const renderer = createReadyRenderer();
       const now = 1000000;
@@ -458,96 +534,16 @@ describe('ChatRenderer', () => {
     });
   });
 
-  // ---- setHighlight ----
+  // ---- highlight sets ----
 
-  describe('setHighlight', () => {
-    test('builds regex from comma-separated patterns', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello, world', '#ff0');
+  const highlight = (renderer, text, patch = {}) => renderer.setHighlightSets([{
+    enabled: true, text, color: '#ff0000', ...patch,
+  }]);
 
-      expect(renderer.highlightRegex).not.toBeNull();
-      expect(renderer.highlightRegex.test('hello')).toBe(true);
-      // Reset lastIndex — global flag regex persists state between test() calls
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('world')).toBe(true);
-    });
-
-    test('filters patterns shorter than 2 characters', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('a, hi, b', '#ff0');
-
-      expect(renderer.highlightRegex).not.toBeNull();
-      expect(renderer.highlightRegex.test('hi')).toBe(true);
-      // Single char patterns should be filtered out
-      // Reset lastIndex between tests
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('a')).toBe(false);
-    });
-
-    test('escapes regex special characters', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello.world', '#ff0');
-
-      // The dot should be escaped — should not match 'helloXworld'
-      expect(renderer.highlightRegex.test('hello.world')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('helloXworld')).toBe(false);
-    });
-
-    test('supports word boundary matching', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('test', '#ff0', true, false);
-
-      expect(renderer.highlightRegex.test('test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('testing')).toBe(false);
-    });
-
-    test('default is case insensitive', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('Test', '#ff0', false, false);
-
-      expect(renderer.highlightRegex.test('test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('TEST')).toBe(true);
-    });
-
-    test('supports case sensitivity', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('Test', '#ff0', false, true);
-
-      expect(renderer.highlightRegex.test('Test')).toBe(true);
-      renderer.highlightRegex.lastIndex = 0;
-      expect(renderer.highlightRegex.test('test')).toBe(false);
-    });
-
-    test('resets highlight when text is empty', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello', '#ff0');
-      expect(renderer.highlightRegex).not.toBeNull();
-
-      renderer.setHighlight('', '#ff0');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
-    test('resets highlight when color is empty', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('hello', '#ff0');
-      expect(renderer.highlightRegex).not.toBeNull();
-
-      renderer.setHighlight('hello', '');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
-    test('resets when all patterns are too short', () => {
-      const renderer = createReadyRenderer();
-      renderer.setHighlight('a, b, c', '#ff0');
-      expect(renderer.highlightRegex).toBeNull();
-    });
-
+  describe('highlight sets', () => {
     test('highlight is applied to processed messages', () => {
       const renderer = createReadyRenderer();
-      renderer.setHighlight('important', '#ff0000');
+      highlight(renderer, 'important');
 
       renderer.processBatch([{
         html: '<span class="say">This is important news</span>',
@@ -562,7 +558,7 @@ describe('ChatRenderer', () => {
 
     test('highlighted messages get ChatMessage--highlighted class', () => {
       const renderer = createReadyRenderer();
-      renderer.setHighlight('match', '#ff0000');
+      highlight(renderer, 'match');
 
       renderer.processBatch([{
         html: '<span class="say">match this</span>',
@@ -580,8 +576,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -594,8 +589,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(false);
+      highlight(renderer, 'important', { sound: false });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -608,8 +602,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }], {
@@ -624,8 +617,7 @@ describe('ChatRenderer', () => {
       const playSpy = jest.spyOn(renderer, 'playHighlightSound')
         .mockImplementation(() => {});
 
-      renderer.setHighlight('important', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'important', { sound: true });
       renderer.processBatch([{
         html: '<span class="say">important notice</span>',
       }]);
@@ -643,8 +635,7 @@ describe('ChatRenderer', () => {
       const now = 1000000;
 
       jest.spyOn(Date, 'now').mockReturnValue(now);
-      renderer.setHighlight('hello', '#ff0000');
-      renderer.setHighlightSound(true);
+      highlight(renderer, 'hello', { sound: true });
 
       renderer.processBatch([{ text: 'hello' }]);
       playSpy.mockClear();

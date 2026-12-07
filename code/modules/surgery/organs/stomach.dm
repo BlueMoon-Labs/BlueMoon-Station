@@ -194,6 +194,8 @@
 	desc = "Биогенератор, перерабатывающий пищу в энергию для синтетика."
 	icon_state = "stomach-ipc"
 	organ_flags = ORGAN_SYNTHETIC
+	/// Множитель энергии, извлекаемой из пищи: биогенератор эффективнее обычного метаболизма.
+	var/charge_multiplier = 1.25
 
 /obj/item/organ/stomach/ipc/on_life(seconds, times_fired)
 	. = ..()

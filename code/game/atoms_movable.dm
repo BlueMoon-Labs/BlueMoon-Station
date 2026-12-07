@@ -1014,24 +1014,30 @@
 	// 		if(. <= GRAB_AGGRESSIVE)
 	// 			ADD_TRAIT(pulling, TRAIT_FLOORED, CHOKEHOLD_TRAIT)
 
-/obj/item/proc/do_pickup_animation(atom/target)
+/obj/item/proc/do_pickup_animation(atom/target, turf/source)
 	set waitfor = FALSE
-	if(!istype(loc, /turf))
+	if(!target)
 		return
+	if(source && !isturf(source))
+		source = get_turf(source)
+	if(!source)
+		if(!istype(loc, /turf))
+			return
+		source = get_turf(loc)
 	// image(icon = src) клонирует полную внешность вместе с underlays: оверлейный свет
 	// обязан спрятать маску до снимка, иначе призрак подбора мигает дублем света.
 	SEND_SIGNAL(src, COMSIG_ITEM_BEFORE_PICKUP_ANIMATION)
-	var/image/I = image(icon = src, loc = loc, layer = layer + 0.1)
-	SET_PLANE_EXPLICIT(I, GAME_PLANE, src)
+	var/image/I = image(icon = src, loc = source, layer = layer + 0.1)
+	SET_PLANE_EXPLICIT(I, GAME_PLANE, source)
 	I.transform *= 0.75
 	I.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
-	var/turf/T = get_turf(src)
+
 	var/direction
 	var/to_x = initial(target.pixel_x)
 	var/to_y = initial(target.pixel_y)
 
-	if(!QDELETED(T) && !QDELETED(target))
-		direction = get_dir(T, target)
+	if(!QDELETED(source) && !QDELETED(target))
+		direction = get_dir(source, target)
 	if(direction & NORTH)
 		to_y += 32
 	else if(direction & SOUTH)
@@ -1042,12 +1048,15 @@
 		to_x -= 32
 	if(!direction)
 		to_y += 16
-	var/atom/movable/flick_visual/visual = T.flick_overlay_view(I, 0.6 SECONDS)
+		I.pixel_x += 6 * (prob(50) ? 1 : -1)
+
+	var/atom/movable/flick_visual/visual = source.flick_overlay_view(I, 0.6 SECONDS)
 	var/matrix/M = new
 	M.Turn(pick(-30, 30))
 	animate(visual, alpha = 175, pixel_x = to_x, pixel_y = to_y, time = 0.3 SECONDS, transform = M, easing = CUBIC_EASING)
 	sleep(0.1 SECONDS)
 	animate(visual, alpha = 0, transform = matrix(), time = 0.1 SECONDS, flags = ANIMATION_PARALLEL)
+
 
 /**
  * Called when a movable changes z-levels.

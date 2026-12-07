@@ -93,7 +93,7 @@
 			preprime(user)
 
 /obj/item/grenade/proc/log_grenade(mob/user, turf/T)
-	log_game("[key_name(user)] has primed \a [src] for detonation at [AREACOORD(T)].")
+	log_grief("[key_name(user)] has primed \a [src] for detonation at [AREACOORD(T)].")
 	if(is_antag_training_atom(src))
 		return
 	var/message = "[ADMIN_LOOKUPFLW(user)]) has primed \a [src] for detonation at [ADMIN_VERBOSEJMP(T)]"
@@ -121,7 +121,7 @@
 
 /obj/item/grenade/proc/prime(mob/living/lanced_by)
 	var/turf/T = get_turf(src)
-	log_game("Grenade detonation at [AREACOORD(T)], location <b>[loc]</b>")
+	log_grief("Grenade detonation at [AREACOORD(T)], location=[loc]")
 
 	if(shrapnel_type && shrapnel_radius && !shrapnel_initialized) // add a second check for adding the component in case whatever triggered the grenade went straight to prime (badminnery for example)
 		shrapnel_initialized = TRUE

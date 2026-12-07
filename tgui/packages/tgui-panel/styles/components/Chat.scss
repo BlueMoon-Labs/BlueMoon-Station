@@ -35,11 +35,11 @@ $color-bg-section: base.$color-bg-section !default;
   font-size: 0.7em;
   padding: 0.2em 0.3em;
   line-height: 1;
-  color: white;
+  color: var(--chat-accent-text, white);
   text-align: center;
   white-space: nowrap;
   vertical-align: middle;
-  background-color: crimson;
+  background-color: var(--chat-accent, crimson);
   border-radius: 10px;
   transition: font-size 200ms ease-out;
 
@@ -201,6 +201,46 @@ $color-bg-section: base.$color-bg-section !default;
     left: 0;
     border-left: 2px solid currentColor;
     pointer-events: none;
+  }
+}
+
+// Скрытое фильтром: серая строка с причиной, по клику раскрывается.
+.ChatMessage--filteredHidden {
+  display: none;
+}
+
+.ChatMessage__filteredLabel {
+  opacity: 0.55;
+  font-size: 0.9em;
+  font-style: italic;
+  cursor: pointer;
+  user-select: none;
+
+  &:before {
+    content: '\25B8\00A0';
+    font-style: normal;
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.ChatMessage--filtered > .ChatMessage__filteredBody {
+  display: none;
+}
+
+.ChatMessage--filteredOpen {
+  > .ChatMessage__filteredBody {
+    display: inline;
+  }
+
+  > .ChatMessage__filteredLabel {
+    margin-right: 0.5em;
+
+    &:before {
+      content: '\25BE\00A0';
+    }
   }
 }
 

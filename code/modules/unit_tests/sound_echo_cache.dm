@@ -27,6 +27,7 @@
 	TEST_ASSERT_EQUAL(length(first), 18, "список эха обязан быть из восемнадцати слотов - BYOND читает его позиционно")
 	TEST_ASSERT_EQUAL(first[1], 0, "первый слот обязан нести envdry")
 	TEST_ASSERT_EQUAL(first[3], -10000, "третий слот обязан нести envwet")
+	TEST_ASSERT_EQUAL(first[4], -10000, "четвёртый слот обязан гасить RoomHF вместе с Room")
 	TEST_ASSERT_EQUAL(first[14], 1, "четырнадцатый слот - константа реверба, а не аргумент")
 	TEST_ASSERT_EQUAL(first[15], 1, "пятнадцатый слот - константа реверба, а не аргумент")
 	TEST_ASSERT_EQUAL(first[16], 1, "шестнадцатый слот - константа реверба, а не аргумент")

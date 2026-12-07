@@ -19,7 +19,7 @@
 		qdel(C)
 		return FALSE
 	if (C.blood_DNA)
-		blood_DNA |= C.blood_DNA
+		transfer_blood_dna(C.blood_DNA)
 	qdel(C)
 	update_icon()
 	return FALSE
