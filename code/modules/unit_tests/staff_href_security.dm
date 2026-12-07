@@ -32,8 +32,8 @@
 
 /datum/unit_test/permissions_management_requires_database_rights/Run()
 	var/source = read_source_file("code/modules/admin/topic.dm")
-	var/branch_start = findtext(source, "\n\tif(href_list[\"editrightsbrowsermanage\"])")
-	var/branch_end = findtext(source, "\n\telse if(href_list[\"editrights\"])", branch_start)
+	var/branch_start = findtext(source, "\n\tif(href_list\[\"editrightsbrowsermanage\"\])")
+	var/branch_end = findtext(source, "\n\telse if(href_list\[\"editrights\"\])", branch_start)
 	TEST_ASSERT(branch_start && branch_end > branch_start, "The permissions management action must be readable")
 	var/branch = copytext(source, branch_start, branch_end)
 	var/permissions_guard = findtext(branch, "!check_rights(R_PERMISSIONS)")
@@ -56,7 +56,7 @@
 	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", list(1, 2), current, allowed), current, "Numeric form keys cannot address the flag table by position")
 	var/source = read_source_file("code/datums/browser.dm")
 	var/body = _extract_proc_body(source, "/proc/input_bitfield(", "\n/proc/")
-	TEST_ASSERT(findtext(body, "return bitfield_input_value(bitfield, result[\"values\"], current_value, allowed_edit_list)"), "The modal result must pass through the server's locked-bit validation")
+	TEST_ASSERT(findtext(body, "return bitfield_input_value(bitfield, result\[\"values\"\], current_value, allowed_edit_list)"), "The modal result must pass through the server's locked-bit validation")
 
 /datum/unit_test/permission_dialogs_recheck_editor/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
@@ -68,7 +68,7 @@
 		list("add_admin", "input(", "if(use_db)"),
 		list("remove_admin", "alert(", "GLOB.admin_datums -="),
 		list("change_admin_rank", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
-		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names[new_rank]"),
+		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
 		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "var/m1 ="),
