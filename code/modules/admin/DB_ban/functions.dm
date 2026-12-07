@@ -4,7 +4,8 @@
 //Either pass the mob you wish to ban in the 'banned_mob' attribute, or the banckey, banip and bancid variables. If both are passed, the mob takes priority! If a mob is not passed, banckey is the minimum that needs to be passed! banip and bancid are optional.
 /datum/admins/proc/DB_ban_record(bantype, mob/banned_mob, duration = -1, reason, job = "", bankey = null, banip = null, bancid = null, forced_holder = FALSE, suppress_feedback = FALSE)
 
-	if(!forced_holder && !check_rights(R_BAN))
+	var/client/action_client = owner
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
 		return "Not enough rights"
 
 	if(!SSdbcore.Connect())
@@ -99,10 +100,14 @@
 		return "Failed DB get key"
 	var/seen_before = query_add_ban_get_ckey.NextRow()
 	qdel(query_add_ban_get_ckey)
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
 	if(!seen_before)
 		if(!had_banned_mob || (had_banned_mob && !banned_mob_guest_key))
 			if(!forced_holder && alert(usr, "[bankey] has not been seen before, are you sure you want to create a ban for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
 				return "Canceled"
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
 
 	var/a_key
 	var/a_ckey
@@ -162,6 +167,9 @@
 		computerid = "0"
 	if(!ip)
 		ip = "0.0.0.0"
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
+	var/actor_name = key_name_admin(usr)
 	var/datum/db_query/query_add_ban = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("ban")] (`bantime`,`server_ip`,`server_port`,`round_id`,`bantype`,`reason`,`job`,`duration`,`expiration_time`,`ckey`,`computerid`,`ip`,`a_ckey`,`a_computerid`,`a_ip`,`who`,`adminwho`)
 		VALUES (Now(), INET_ATON(:internet_address), :port, :round_id, :bantype_str, :reason, :job, :duration, Now() + INTERVAL :expiration_time MINUTE, :ckey, :computerid, INET_ATON(:ip), :a_ckey, :a_computerid, INET_ATON(:a_ip), :who, :adminwho)
@@ -180,7 +188,7 @@
 	var/datum/admin_help/AH = null
 	if(!suppress_feedback)
 		to_chat(usr, "<span class='adminnotice'>Ban saved to database.</span>")
-		var/msg = "[key_name_admin(usr)] has added a [bantype_str] for [html_encode(bankey)] [(job)?"([html_encode(job)])":""] [(duration > 0)?"([duration] minutes)":""] with the reason: \"[html_encode(reason)]\" to the ban database."
+		var/msg = "[actor_name] has added a [bantype_str] for [html_encode(bankey)] [(job)?"([html_encode(job)])":""] [(duration > 0)?"([duration] minutes)":""] with the reason: \"[html_encode(reason)]\" to the ban database."
 		message_admins(msg,1)
 		AH = admin_ticket_log(ckey, msg)
 
@@ -200,7 +208,8 @@
 
 /datum/admins/proc/DB_ban_unban(ckey, bantype, job = "")
 
-	if(!check_rights(R_BAN))
+	var/client/action_client = owner
+	if(!can_continue_admin_action(action_client, R_BAN))
 		return
 
 	var/bantype_str
@@ -279,11 +288,14 @@
 		to_chat(usr, "<span class='danger'>Database update failed due to a ban ID mismatch. Contact the database admin.</span>")
 		return
 
-	DB_ban_unban_by_id(ban_id)
+	if(!can_continue_admin_action(action_client, R_BAN))
+		return
+	return DB_ban_unban_by_id(ban_id)
 
 /datum/admins/proc/DB_ban_edit(banid = null, param = null)
 
-	if(!check_rights(R_BAN))
+	var/client/action_client = owner
+	if(!can_continue_admin_action(action_client, R_BAN))
 		return
 
 	if(!IS_FINITE(banid) || banid <= 0 || round(banid) != banid || !istext(param))
@@ -298,7 +310,11 @@
 		qdel(query_edit_ban_get_details)
 		return
 
-	var/e_key = usr.key	//Editing admin key
+	if(!can_continue_admin_action(action_client, R_BAN))
+		qdel(query_edit_ban_get_details)
+		return
+	var/e_key = action_client.key	//Editing admin key
+	var/actor_name = key_name_admin(usr)
 	var/p_key				//(banned) Player key
 	var/duration			//Old duration
 	var/reason				//Old reason
@@ -325,6 +341,8 @@
 					to_chat(usr, "Cancelled")
 					return
 
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
 			var/edit = "- [e_key] changed ban reason from \"[reason]\" to \"[value]\"\n"
 			var/datum/db_query/query_edit_ban_reason = SSdbcore.NewQuery(
 				"UPDATE [format_table_name("ban")] SET reason = :reason, edits = CONCAT(edits, :edit) WHERE id = :id",
@@ -334,7 +352,7 @@
 				qdel(query_edit_ban_reason)
 				return
 			qdel(query_edit_ban_reason)
-			message_admins("[key_name_admin(usr)] has edited a ban for [html_encode(p_key)]'s reason from [html_encode(reason)] to [html_encode(value)]")
+			message_admins("[actor_name] has edited a ban for [html_encode(p_key)]'s reason from [html_encode(reason)] to [html_encode(value)]")
 		if("duration")
 			if(!value)
 				value = tgui_input_number(usr, "Insert the new duration (in minutes) for [p_key]'s ban", "New Duration", duration)
@@ -342,6 +360,8 @@
 					to_chat(usr, "Cancelled")
 					return
 
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
 			var/edit = "- [e_key] changed ban duration from [duration] to [value]\n"
 			var/datum/db_query/query_edit_ban_duration = SSdbcore.NewQuery(
 				"UPDATE [format_table_name("ban")] SET duration = :duration, edits = CONCAT(edits, :edit), expiration_time = DATE_ADD(bantime, INTERVAL :duration MINUTE) WHERE id = :id",
@@ -351,9 +371,11 @@
 				qdel(query_edit_ban_duration)
 				return
 			qdel(query_edit_ban_duration)
-			message_admins("[key_name_admin(usr)] has edited a ban for [html_encode(p_key)]'s duration from [html_encode("[duration]")] to [value]")
+			message_admins("[actor_name] has edited a ban for [html_encode(p_key)]'s duration from [html_encode("[duration]")] to [value]")
 		if("unban")
 			if(tgui_alert(usr, "Unban [p_key]?", "Unban?", list("Yes", "No")) == "Yes")
+				if(!can_continue_admin_action(action_client, R_BAN))
+					return
 				DB_ban_unban_by_id(banid)
 				return
 			else
@@ -367,7 +389,8 @@
 
 /datum/admins/proc/DB_ban_unban_by_id(id)
 
-	if(!check_rights(R_BAN))
+	var/client/action_client = owner
+	if(!can_continue_admin_action(action_client, R_BAN))
 		return
 
 	var/sql = "SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey), job FROM [format_table_name("ban")] WHERE id = :id"
@@ -397,12 +420,14 @@
 		to_chat(usr, "<span class='danger'>Database update failed due to multiple bans having the same ID. Contact the database admin.</span>")
 		return
 
-	if(!istype(owner))
+	if(!can_continue_admin_action(action_client, R_BAN))
 		return
 
-	var/unban_ckey = owner.ckey
-	var/unban_computerid = owner.computer_id
-	var/unban_ip = owner.address
+	var/unban_ckey = action_client.ckey
+	var/unban_computerid = action_client.computer_id
+	var/unban_ip = action_client.address
+	var/actor_key = action_client.key
+	var/actor_name = key_name_admin(usr)
 
 	var/sql_update = "UPDATE [format_table_name("ban")] SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = :ckey, unbanned_computerid = :computerid, unbanned_ip = INET_ATON(:ip) WHERE id = :id"
 	var/datum/db_query/query_unban = SSdbcore.NewQuery(sql_update, list("ckey" = unban_ckey, "computerid" = unban_computerid, "ip" = unban_ip, "id" = id))
@@ -412,15 +437,16 @@
 	qdel(query_unban)
 	if(appearance_paint_ban_role(job))
 		refresh_appearance_paint_bans(ckey(p_key))
-	message_admins("[key_name_admin(usr)] has lifted [html_encode(p_key)]'s ban.")
+	message_admins("[actor_name] has lifted [html_encode(p_key)]'s ban.")
 
 	GLOB.bot_event_sending_que += list(list(
 		"type" = "unban_a",
 		"title" = "Разбан",
 		"player" = p_key,
-		"admin" = usr.key,
+		"admin" = actor_key,
 		"round" = GLOB.round_id,
 	))
+	return TRUE
 
 /client/proc/DB_ban_panel()
 	set category = "Admin.Player Interaction"

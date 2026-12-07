@@ -781,45 +781,70 @@
 			to_chat(usr, "This mob has no ckey")
 			return
 
+		var/target_ckey = M.ckey
+		var/target_key = M.key
+		var/appearance_banned = jobban_isbanned(M, "appearance")
+		if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+			return
 
-		if(jobban_isbanned(M, "appearance"))
-			switch(alert("Remove appearance ban?","Please Confirm","Да","Нет"))
-				if("Да")
-					ban_unban_log_save("[key_name(usr)] removed [key_name(M)]'s appearance ban.")
-					log_admin_private("[key_name(usr)] removed [key_name(M)]'s appearance ban.")
-					DB_ban_unban(M.ckey, BANTYPE_ANY_JOB, "appearance")
-					if(M.client)
-						jobban_buildcache(M.client)
-					message_admins("<span class='adminnotice'>[key_name_admin(usr)] removed [key_name_admin(M)]'s appearance ban.</span>")
-					to_chat(M, "<span class='boldannounce'><BIG>[usr.client.key] has removed your appearance ban.</BIG></span>")
-
-		else switch(alert("Appearance ban [M.key]?",,"Да","Нет", "Cancel"))
-			if("Да")
-				var/reason = input(usr,"Please State Reason.","Reason") as message|null
-				if(!reason)
-					return
-				var/severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
-				if(!severity)
-					return
-				if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, "appearance") != TRUE)
-					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
-					return
-				if(M.client)
-					jobban_buildcache(M.client)
-				ban_unban_log_save("[key_name(usr)] appearance banned [key_name(M)]. reason: [reason]")
-				log_admin_private("[key_name(usr)] appearance banned [key_name(M)]. \nReason: [reason]")
-				create_message("note", M.key, null, "Appearance banned - [reason]", null, null, 0, 0, null, 0, severity)
-				message_admins("<span class='adminnotice'>[key_name_admin(usr)] appearance banned [key_name_admin(M)].</span>")
-				to_chat(M, "<span class='boldannounce'><BIG>You have been appearance banned by [usr.client.key].</BIG></span>")
-				to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
-				to_chat(M, "<span class='danger'>Appearance ban can be lifted only upon request.</span>")
-				var/bran = CONFIG_GET(string/banappeals)
-				if(bran)
-					to_chat(M, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
-				else
-					to_chat(M, "<span class='danger'>No ban appeals URL has been set.</span>")
-			if("Нет")
+		if(appearance_banned)
+			if(alert("Remove appearance ban?","Please Confirm","Да","Нет") != "Да")
 				return
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/actor_name = key_name(usr)
+			var/actor_admin_name = key_name_admin(usr)
+			var/actor_key = action_client.key
+			if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, "appearance") != TRUE)
+				return
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			jobban_buildcache_for_ckey(target_ckey)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			ban_unban_log_save("[actor_name] removed [target_key]'s appearance ban.")
+			log_admin_private("[actor_name] removed [target_key]'s appearance ban.")
+			message_admins("<span class='adminnotice'>[actor_admin_name] removed [html_encode(target_key)]'s appearance ban.</span>")
+			var/client/target_client = GLOB.directory[target_ckey]
+			to_chat(target_client, "<span class='boldannounce'><BIG>[actor_key] has removed your appearance ban.</BIG></span>")
+
+		else
+			if(alert("Appearance ban [target_key]?",,"Да","Нет", "Cancel") != "Да")
+				return
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/reason = input(usr,"Please State Reason.","Reason") as message|null
+			if(!reason || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+			if(!severity || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/actor_name = key_name(usr)
+			var/actor_admin_name = key_name_admin(usr)
+			var/actor_key = action_client.key
+			if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, "appearance") != TRUE)
+				to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
+				return
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			jobban_buildcache_for_ckey(target_ckey)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			ban_unban_log_save("[actor_name] appearance banned [target_key]. reason: [reason]")
+			log_admin_private("[actor_name] appearance banned [target_key]. \nReason: [reason]")
+			create_message("note", target_key, action_client.ckey, "Appearance banned - [reason]", null, null, 0, 0, null, 0, severity)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			message_admins("<span class='adminnotice'>[actor_admin_name] appearance banned [html_encode(target_key)].</span>")
+			var/client/target_client = GLOB.directory[target_ckey]
+			to_chat(target_client, "<span class='boldannounce'><BIG>You have been appearance banned by [actor_key].</BIG></span>")
+			to_chat(target_client, "<span class='boldannounce'>The reason is: [reason]</span>")
+			to_chat(target_client, "<span class='danger'>Appearance ban can be lifted only upon request.</span>")
+			var/bran = CONFIG_GET(string/banappeals)
+			if(bran)
+				to_chat(target_client, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
+			else
+				to_chat(target_client, "<span class='danger'>No ban appeals URL has been set.</span>")
 
 	else if(href_list["jobban2"])
 		if(!check_rights(R_BAN))
