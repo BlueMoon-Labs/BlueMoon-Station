@@ -17,3 +17,7 @@
 	TEST_ASSERT(!mentor_pm_allowed(TRUE, TRUE, TRUE), "Opted-out mentors do not receive staff PMs")
 	TEST_ASSERT(mentor_pm_allowed(FALSE, TRUE, FALSE), "A player can reply to an available mentor")
 	TEST_ASSERT(mentor_pm_allowed(TRUE, FALSE, FALSE), "Mentors can still reply to players")
+
+/datum/unit_test/limited_html_preserves_entities/Run()
+	TEST_ASSERT_EQUAL(html_encode_limited("я& дальше", 2), "я&amp;", "Keep whole characters and HTML entities at the text boundary")
+	TEST_ASSERT_EQUAL(html_encode_limited("<текст", 1), "&lt;", "The last character is fully encoded for HTML")
