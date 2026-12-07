@@ -43,3 +43,17 @@
 		var/dispatch = findtext(branch, operation)
 		TEST_ASSERT(dispatch && permissions_guard && database_guard && proccall_guard && permissions_guard < dispatch && database_guard < dispatch && proccall_guard < dispatch, "Every permanent management operation requires both permission flags before dispatch")
 	TEST_ASSERT(findtext(branch, "if(!check_rights(R_PERMISSIONS) || !check_rights(R_DBRANKS))\n\t\t\treturn"), "Permission flags must be required separately because check_rights accepts any requested flag")
+
+/datum/unit_test/permission_bitfield_preserves_locked_flags/Run()
+	var/current = R_PERMISSIONS | R_AUTOLOGIN
+	var/allowed = R_SOUNDS
+	var/list/selected = list("SOUNDS" = "1", "DEBUG" = "1", "DBRANKS" = "1", "not-a-flag" = "1")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", selected, current, allowed), current | R_SOUNDS, "Submitted flags cannot grant locked rights or remove existing locked rights")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", list(), current | R_SOUNDS, allowed), current, "An editable flag can still be cleared")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", selected, current, 0), current, "An empty edit mask preserves every flag")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", selected, current), R_SOUNDS | R_DEBUG | R_DBRANKS, "An unrestricted bitfield picker retains its existing behavior")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", list(), current, R_EVERYTHING), 0, "An unrestricted editor can clear all known flags")
+	TEST_ASSERT_EQUAL(bitfield_input_value("admin_flags", list(1, 2), current, allowed), current, "Numeric form keys cannot address the flag table by position")
+	var/source = read_source_file("code/datums/browser.dm")
+	var/body = _extract_proc_body(source, "/proc/input_bitfield(", "\n/proc/")
+	TEST_ASSERT(findtext(body, "return bitfield_input_value(bitfield, result[\"values\"], current_value, allowed_edit_list)"), "The modal result must pass through the server's locked-bit validation")

@@ -419,11 +419,22 @@
 	if (islist(result))
 		if (result["button"] == 2) // If the user pressed the cancel button
 			return
-		. = 0
-		for (var/flag in result["values"])
-			. |= GLOB.bitfields[bitfield][flag]
+		return bitfield_input_value(bitfield, result["values"], current_value, allowed_edit_list)
 	else
 		return
+
+/// Keep locked bits at their server-side value regardless of the submitted form.
+/proc/bitfield_input_value(bitfield, list/values, current_value, allowed_edit_list = null)
+	var/list/flags = GLOB.bitfields[bitfield]
+	if(!islist(flags) || !islist(values))
+		return
+	. = 0
+	for(var/flag in values)
+		if(!istext(flag) || !isnum(flags[flag]))
+			continue
+		. |= flags[flag]
+	if(!isnull(allowed_edit_list))
+		. = (. & allowed_edit_list) | (current_value & ~allowed_edit_list)
 
 /datum/browser/modal/preflikepicker
 	var/settings = list()
