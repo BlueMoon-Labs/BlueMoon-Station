@@ -201,7 +201,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	id = ++ticket_counter
 	opened_at = world.time
 
-	name = length_char(msg) > 27 ? copytext_char(html_encode(msg), 1, 28) + "..." : html_encode(msg)
+	name = length_char(msg) > 27 ? html_encode_limited(msg, 27) + "..." : html_encode(msg)
 
 	initiator = C
 	initiator_ckey = initiator.ckey

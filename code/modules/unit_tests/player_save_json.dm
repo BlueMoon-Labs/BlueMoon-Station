@@ -1801,6 +1801,11 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	var/child_generation = child.generation
 	var/before_hash = rustg_hash_file(RUSTG_HASH_MD5, child.active_path)
 	prefs.default_slot = 1
+	for(var/invalid_slot in list(null, 0, -1, 1.5, prefs.max_save_slots + 1))
+		TEST_ASSERT(!prefs.delete_character(invalid_slot), "Некорректный номер не должен удалять существующий слот")
+	var/datum/player_save_document/after_refusals = account.snapshot()
+	TEST_ASSERT("character1" in after_refusals.tree, "Отказ сохранил первый слот")
+	TEST_ASSERT("character2" in after_refusals.tree, "Отказ сохранил второй слот")
 	TEST_ASSERT(prefs.delete_character(1), "не удалён первый слот")
 	TEST_ASSERT_EQUAL(prefs.default_slot, 2, "удаление активного слота не выбрало оставшегося персонажа")
 	TEST_ASSERT("character1" in before.tree, "удаление изменило старый снимок")

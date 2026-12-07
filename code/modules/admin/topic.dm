@@ -1,15 +1,24 @@
 /datum/admins/proc/CheckAdminHref(href, href_list)
 	var/auth = href_list["admin_token"]
-	. = auth && (auth == href_token || auth == GLOB.href_token)
-	if(.)
-		return
+	if(auth && (auth == href_token || auth == GLOB.href_token))
+		return TRUE
 	var/msg = !auth ? "no" : "a bad"
 	message_admins("[key_name_admin(usr)] clicked an href with [msg] authorization key!")
+	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key!")
 	if(CONFIG_GET(flag/debug_admin_hrefs))
-		message_admins("Debug mode enabled, call not blocked. Please ask your coders to review this round's logs.")
-		log_world("UAH: [href]")
-		return TRUE
-	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key! [href]")
+		log_world("UAH: Rejected admin href from [key_name(usr)] ([length(href)] bytes, [msg] authorization key).")
+	return FALSE
+
+/// Keep a transformation dialog bound to its original body and occupant, including disconnects.
+/proc/admin_transform_target_current(mob/target, list/expected)
+	if(QDELETED(target) || !islist(expected) || expected["target"] != target)
+		return FALSE
+	var/datum/mind/expected_mind = expected["mind"]
+	if(expected["has_mind"] && QDELETED(expected_mind))
+		return FALSE
+	if(expected["has_client"] && !expected["client"])
+		return FALSE
+	return target.mind == expected_mind && target.client == expected["client"] && target.ckey == expected["ckey"]
 
 /datum/admins/Topic(href, href_list)
 	..()
@@ -21,6 +30,7 @@
 
 	if(!CheckAdminHref(href, href_list))
 		return
+	var/client/action_client = owner
 
 	if(href_list["makementor"])
 		makeMentor(href_list["makementor"])
@@ -417,6 +427,10 @@
 		edit_admin_permissions(1, href_list["editrightstarget"], href_list["editrightsoperation"], href_list["editrightspage"])
 
 	if(href_list["editrightsbrowsermanage"])
+		if(!check_rights(R_PERMISSIONS) || !check_rights(R_DBRANKS))
+			return
+		if(IsAdminAdvancedProcCall())
+			return
 		if(href_list["editrightschange"])
 			change_admin_rank(ckey(href_list["editrightschange"]), href_list["editrightschange"], TRUE)
 		else if(href_list["editrightsremove"])
@@ -465,11 +479,16 @@
 	else if(href_list["edit_shuttle_time"])
 		if(!check_rights(R_SERVER))
 			return
-
-		var/timer = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft() ) as num|null
+		var/obj/docking_port/mobile/emergency/shuttle = SSshuttle.emergency
+		if(QDELETED(shuttle))
+			return
+		var/shuttle_mode = shuttle.mode
+		var/timer = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", shuttle.timeLeft() ) as num|null
 		if(!timer)
 			return
-		SSshuttle.emergency.setTimer(timer*10)
+		if(!can_continue_admin_action(action_client, R_SERVER) || QDELETED(shuttle) || SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode)
+			return
+		shuttle.setTimer(timer*10)
 		log_admin("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.")
 		minor_announce("Шаттл эвакуации прибудет через [round(SSshuttle.emergency.timeLeft(600))] минут.")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.</span>")
@@ -512,6 +531,8 @@
 		var/timer = input("Enter new maximum time",, CONFIG_GET(number/midround_antag_time_check)) as num|null
 		if(!timer)
 			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		CONFIG_SET(number/midround_antag_time_check, timer)
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the maximum midround antagonist time to [timer] minutes.</span>")
 		check_antagonists()
@@ -522,6 +543,8 @@
 
 		var/ratio = input("Enter new life ratio",, CONFIG_GET(number/midround_antag_life_check) * 100) as num
 		if(!ratio)
+			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
 		CONFIG_SET(number/midround_antag_life_check, ratio / 100)
 
@@ -543,13 +566,16 @@
 	else if(href_list["delay_round_end"])
 		if(!check_rights(R_SERVER))
 			return
-		if(!SSticker.delay_end)
-			SSticker.admin_delay_notice = input(usr, "Enter a reason for delaying the round end", "Round Delay Reason") as null|text
-			if(isnull(SSticker.admin_delay_notice))
+		var/was_delayed = SSticker.delay_end
+		var/delay_notice
+		if(!was_delayed)
+			delay_notice = input(usr, "Enter a reason for delaying the round end", "Round Delay Reason") as null|text
+			if(isnull(delay_notice))
 				return
-		else
-			SSticker.admin_delay_notice = null
-		SSticker.delay_end = !SSticker.delay_end
+		if(!can_continue_admin_action(action_client, R_SERVER) || SSticker.delay_end != was_delayed)
+			return
+		SSticker.admin_delay_notice = delay_notice
+		SSticker.delay_end = !was_delayed
 		var/reason = SSticker.delay_end ? "for reason: [SSticker.admin_delay_notice]" : "."//laziness
 		var/msg = "[SSticker.delay_end ? "delayed" : "undelayed"] the round end [reason]"
 		log_admin("[key_name(usr)] [msg]")
@@ -564,7 +590,11 @@
 
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] is considering ending the round.</span>")
 		if(alert(usr, "This will end the round, are you SURE you want to do this?", "Confirmation", "Yes", "No") == "Yes")
+			if(!can_continue_admin_action(action_client, R_ADMIN))
+				return
 			if(alert(usr, "Final Confirmation: End the round NOW?", "Confirmation", "Yes", "No") == "Yes")
+				if(!can_continue_admin_action(action_client, R_ADMIN))
+					return
 				message_admins("<span class='adminnotice'>[key_name_admin(usr)] has ended the round.</span>")
 				SSticker.force_ending = 1 //Yeah there we go APC destroyed mission accomplished
 				return
@@ -578,16 +608,23 @@
 			return
 
 		var/mob/M = locate(href_list["mob"])
-		if(!ismob(M))
+		if(!ismob(M) || QDELETED(M))
 			to_chat(usr, "This can only be used on instances of type /mob.")
 			return
-
+		var/list/transform_target = list("target" = M, "mind" = M.mind, "client" = M.client, "ckey" = M.ckey, "has_mind" = !!M.mind, "has_client" = !!M.client)
 		var/delmob = 0
 		switch(alert("Delete old mob?","Message","Да","Нет","Отмена"))
 			if("Отмена")
 				return
 			if("Да")
 				delmob = 1
+		if(!can_continue_admin_action(action_client, R_SPAWN) || !admin_transform_target_current(M, transform_target))
+			return
+		var/posttransformoutfit
+		if(href_list["simplemake"] == "human")
+			posttransformoutfit = action_client.robust_dress_shop()
+			if(!can_continue_admin_action(action_client, R_SPAWN) || !admin_transform_target_current(M, transform_target))
+				return
 
 		log_admin("[key_name(usr)] has used rudimentary transformation on [key_name(M)]. Transforming to [href_list["simplemake"]].; deletemob=[delmob]")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] has used rudimentary transformation on [key_name_admin(M)]. Transforming to [href_list["simplemake"]].; deletemob=[delmob]</span>")
@@ -607,10 +644,11 @@
 			if("larva")
 				M.change_mob_type( /mob/living/carbon/alien/larva , null, null, delmob )
 			if("human")
-				var/posttransformoutfit = usr.client.robust_dress_shop()
 				var/mob/living/carbon/human/newmob = M.change_mob_type( /mob/living/carbon/human , null, null, delmob )
-				if(posttransformoutfit && istype(newmob))
-					newmob.equipOutfit(posttransformoutfit)
+				if(posttransformoutfit && istype(newmob) && !QDELETED(newmob))
+					// A self-transformation can move the actor off usr; retain the original client/holder.
+					if(!QDELETED(src) && !QDELETED(rank) && action_client && owner == action_client && action_client.holder == src && check_rights_for(action_client, R_SPAWN))
+						newmob.equipOutfit(posttransformoutfit)
 			if("slime")
 				M.change_mob_type( /mob/living/simple_animal/slime , null, null, delmob )
 			if("monkey")
@@ -651,14 +689,22 @@
 			return
 
 		var/banfolder = href_list["unbanf"]
-		GLOB.Banlist.cd = "/base/[banfolder]"
-		var/key = GLOB.Banlist["key"]
+		var/savefile/banlist = GLOB.Banlist
+		var/list/ban_entry = legacy_ban_entry_snapshot(banlist, banfolder)
+		if(!ban_entry)
+			return
+		var/key = ban_entry["key"]
 		if(alert(usr, "Are you sure you want to unban [key]?", "Confirmation", "Yes", "No") == "Yes")
-			if(RemoveBan(banfolder))
-				unbanpanel()
-			else
+			if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+				return
+			var/removed = RemoveBan(banfolder)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			if(!removed)
 				alert(usr, "This ban has already been lifted / does not exist.", "Error", "Ok")
-				unbanpanel()
+				if(!can_continue_admin_action(action_client, R_BAN))
+					return
+			unbanpanel()
 
 	else if(href_list["unbane"])
 		if(!check_rights(R_BAN))
@@ -668,25 +714,30 @@
 		var/reason
 
 		var/banfolder = href_list["unbane"]
-		GLOB.Banlist.cd = "/base/[banfolder]"
-		var/reason2 = GLOB.Banlist["reason"]
-		var/temp = GLOB.Banlist["temp"]
-
-		var/minutes = GLOB.Banlist["minutes"]
-
-		var/banned_key = GLOB.Banlist["key"]
-		GLOB.Banlist.cd = "/base"
+		var/savefile/banlist = GLOB.Banlist
+		var/list/ban_entry = legacy_ban_entry_snapshot(banlist, banfolder)
+		if(!ban_entry)
+			return
+		var/reason2 = ban_entry["reason"]
+		var/temp = ban_entry["temp"]
+		var/minutes = ban_entry["minutes"]
+		var/banned_key = ban_entry["key"]
 
 		var/duration
 
-		switch(alert("Temporary Ban for [banned_key]?",,"Да","Нет"))
+		var/ban_choice = alert("Temporary Ban for [banned_key]?",,"Да","Нет")
+		if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+			return
+		switch(ban_choice)
 			if("Да")
 				temp = 1
 				var/mins = 0
 				if(minutes > GLOB.CMinutes)
 					mins = minutes - GLOB.CMinutes
 				mins = input(usr,"How long (in minutes)? (Default: 1440)","Ban time",mins ? mins : 1440) as num|null
-				if(mins <= 0)
+				if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+					return
+				if(!IS_FINITE(mins) || mins <= 0)
 					to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 					return
 				minutes = GLOB.CMinutes + mins
@@ -700,6 +751,11 @@
 				reason = input(usr,"Please State Reason For Banning [banned_key].","Reason",reason2) as message|null
 				if(!reason)
 					return
+			else
+				return
+
+		if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
+			return
 
 		log_admin_private("[key_name(usr)] edited [banned_key]'s ban. Reason: [reason] Duration: [duration]")
 		ban_unban_log_save("[key_name(usr)] edited [banned_key]'s ban. Reason: [reason] Duration: [duration]")
@@ -725,45 +781,70 @@
 			to_chat(usr, "This mob has no ckey")
 			return
 
+		var/target_ckey = M.ckey
+		var/target_key = M.key
+		var/appearance_banned = jobban_isbanned(M, "appearance")
+		if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+			return
 
-		if(jobban_isbanned(M, "appearance"))
-			switch(alert("Remove appearance ban?","Please Confirm","Да","Нет"))
-				if("Да")
-					ban_unban_log_save("[key_name(usr)] removed [key_name(M)]'s appearance ban.")
-					log_admin_private("[key_name(usr)] removed [key_name(M)]'s appearance ban.")
-					DB_ban_unban(M.ckey, BANTYPE_ANY_JOB, "appearance")
-					if(M.client)
-						jobban_buildcache(M.client)
-					message_admins("<span class='adminnotice'>[key_name_admin(usr)] removed [key_name_admin(M)]'s appearance ban.</span>")
-					to_chat(M, "<span class='boldannounce'><BIG>[usr.client.key] has removed your appearance ban.</BIG></span>")
-
-		else switch(alert("Appearance ban [M.key]?",,"Да","Нет", "Cancel"))
-			if("Да")
-				var/reason = input(usr,"Please State Reason.","Reason") as message|null
-				if(!reason)
-					return
-				var/severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
-				if(!severity)
-					return
-				if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, "appearance") != TRUE)
-					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
-					return
-				if(M.client)
-					jobban_buildcache(M.client)
-				ban_unban_log_save("[key_name(usr)] appearance banned [key_name(M)]. reason: [reason]")
-				log_admin_private("[key_name(usr)] appearance banned [key_name(M)]. \nReason: [reason]")
-				create_message("note", M.key, null, "Appearance banned - [reason]", null, null, 0, 0, null, 0, severity)
-				message_admins("<span class='adminnotice'>[key_name_admin(usr)] appearance banned [key_name_admin(M)].</span>")
-				to_chat(M, "<span class='boldannounce'><BIG>You have been appearance banned by [usr.client.key].</BIG></span>")
-				to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
-				to_chat(M, "<span class='danger'>Appearance ban can be lifted only upon request.</span>")
-				var/bran = CONFIG_GET(string/banappeals)
-				if(bran)
-					to_chat(M, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
-				else
-					to_chat(M, "<span class='danger'>No ban appeals URL has been set.</span>")
-			if("Нет")
+		if(appearance_banned)
+			if(alert("Remove appearance ban?","Please Confirm","Да","Нет") != "Да")
 				return
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/actor_name = key_name(usr)
+			var/actor_admin_name = key_name_admin(usr)
+			var/actor_key = action_client.key
+			if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, "appearance") != TRUE)
+				return
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			jobban_buildcache_for_ckey(target_ckey)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			ban_unban_log_save("[actor_name] removed [target_key]'s appearance ban.")
+			log_admin_private("[actor_name] removed [target_key]'s appearance ban.")
+			message_admins("<span class='adminnotice'>[actor_admin_name] removed [html_encode(target_key)]'s appearance ban.</span>")
+			var/client/target_client = GLOB.directory[target_ckey]
+			to_chat(target_client, "<span class='boldannounce'><BIG>[actor_key] has removed your appearance ban.</BIG></span>")
+
+		else
+			if(alert("Appearance ban [target_key]?",,"Да","Нет", "Cancel") != "Да")
+				return
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/reason = input(usr,"Please State Reason.","Reason") as message|null
+			if(!reason || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+			if(!severity || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+				return
+			var/actor_name = key_name(usr)
+			var/actor_admin_name = key_name_admin(usr)
+			var/actor_key = action_client.key
+			if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, "appearance") != TRUE)
+				to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
+				return
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			jobban_buildcache_for_ckey(target_ckey)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			ban_unban_log_save("[actor_name] appearance banned [target_key]. reason: [reason]")
+			log_admin_private("[actor_name] appearance banned [target_key]. \nReason: [reason]")
+			create_message("note", target_key, action_client.ckey, "Appearance banned - [reason]", null, null, 0, 0, null, 0, severity)
+			if(!can_continue_admin_action(action_client, R_BAN))
+				return
+			message_admins("<span class='adminnotice'>[actor_admin_name] appearance banned [html_encode(target_key)].</span>")
+			var/client/target_client = GLOB.directory[target_ckey]
+			to_chat(target_client, "<span class='boldannounce'><BIG>You have been appearance banned by [actor_key].</BIG></span>")
+			to_chat(target_client, "<span class='boldannounce'>The reason is: [reason]</span>")
+			to_chat(target_client, "<span class='danger'>Appearance ban can be lifted only upon request.</span>")
+			var/bran = CONFIG_GET(string/banappeals)
+			if(bran)
+				to_chat(target_client, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
+			else
+				to_chat(target_client, "<span class='danger'>No ban appeals URL has been set.</span>")
 
 	else if(href_list["jobban2"])
 		if(!check_rights(R_BAN))
@@ -777,6 +858,7 @@
 			to_chat(usr, "This mob has no ckey.")
 			return
 
+		var/target_ckey = M.ckey
 		var/dat = "<head><title>Job-Ban Panel: [key_name(M)]</title></head>"
 
 	/***********************************WARNING!************************************
@@ -1128,6 +1210,8 @@
 			dat += "<td width='20%'><a href='?src=[REF(src)];[HrefToken()];jobban3=[ROLE_RESPAWN];jobban4=[REF(M)]'>Respawns</a></td>"
 
 		dat += "</tr></table>"
+		if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+			return
 		var/datum/browser/popup = new(usr, "jobban2", "Job Bans", 800, 450)
 		popup.set_content(dat)
 		popup.open(FALSE)
@@ -1144,6 +1228,8 @@
 		if(!SSjob)
 			to_chat(usr, "Jobs subsystem not initialized yet!")
 			return
+		var/target_ckey = resolve_mob_ban_ckey(M)
+		var/target_key = M.key || M.mind?.key || target_ckey
 		//get jobs for department if specified, otherwise just return the one job in a list.
 		var/list/joblist = list()
 		switch(href_list["jobban3"])
@@ -1212,32 +1298,49 @@
 		//Banning comes first
 		if(notbannedlist.len) //at least 1 unbanned job exists in joblist so we have stuff to ban.
 			var/severity = null
-			switch(alert("Temporary Ban for [M.key]?",,"Да","Нет", "Cancel"))
+			var/temp_ban = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Cancel")
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+				return
+			switch(temp_ban)
 				if("Да")
 					var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					if(mins <= 0)
 						to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 						return
 					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
 					if(!reason)
 						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 					if(!severity)
+						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
 					var/msg
 					for(var/job in notbannedlist)
 						if(DB_ban_record(BANTYPE_JOB_TEMP, M, mins, reason, job) != TRUE)
 							to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 							return
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						if(M.client)
 							jobban_buildcache(M.client)
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						ban_unban_log_save("[key_name(usr)] temp-jobbanned [key_name(M)] from [job] for [mins] minutes. reason: [reason]")
 						log_admin_private("[key_name(usr)] temp-jobbanned [key_name(M)] from [job] for [mins] minutes.")
 						if(!msg)
 							msg = job
 						else
 							msg += ", [job]"
-					create_message("note", M.key, null, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+					if(!can_continue_admin_action(action_client, R_BAN))
+						return
+					create_message("note", target_key, action_client.ckey, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					message_admins("<span class='adminnotice'>[key_name_admin(usr)] banned [key_name_admin(M)] from [msg] for [mins] minutes.</span>")
 					to_chat(M, "<span class='boldannounce'><BIG>You have been [((msg == "ooc") || (msg == "appearance") || (msg == "pacifist")) ? "banned" : "jobbanned"] by [usr.client.key] from: [msg == "pacifist" ? "using violence" : msg].</BIG></span>")
 					to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
@@ -1246,8 +1349,12 @@
 					return TRUE
 				if("Нет")
 					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 					if(!severity)
+						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
 					if(reason)
 						var/msg
@@ -1255,15 +1362,23 @@
 							if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, job) != TRUE)
 								to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 								return
+							if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+								return
 							if(M.client)
 								jobban_buildcache(M.client)
+							if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+								return
 							ban_unban_log_save("[key_name(usr)] perma-jobbanned [key_name(M)] from [job]. reason: [reason]")
 							log_admin_private("[key_name(usr)] perma-banned [key_name(M)] from [job]")
 							if(!msg)
 								msg = job
 							else
 								msg += ", [job]"
-						create_message("note", M.key, null, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+						if(!can_continue_admin_action(action_client, R_BAN))
+							return
+						create_message("note", target_key, action_client.ckey, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						message_admins("<span class='adminnotice'>[key_name_admin(usr)] banned [key_name_admin(M)] from [msg].</span>")
 						to_chat(M, "<span class='boldannounce'><BIG>You have been [((msg == "ooc") || (msg == "appearance") || (msg == "pacifist")) ? "banned" : "jobbanned"] by [usr.client.key] from: [msg == "pacifist" ? "using violence" : msg].</BIG></span>")
 						to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
@@ -1278,16 +1393,25 @@
 		if(joblist.len) //at least 1 banned job exists in joblist so we have stuff to unban.
 			var/msg
 			for(var/job in joblist)
+				if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+					return
 				var/reason = jobban_isbanned(M, job)
+				if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+					return
 				if(!reason)
 					continue //skip if it isn't jobbanned anyway
 				switch(alert("Job: '[job]' Reason: '[reason]' Un-jobban?","Please Confirm","Да","Нет"))
 					if("Да")
-						ban_unban_log_save("[key_name(usr)] unjobbanned [key_name(M)] from [job]")
-						log_admin_private("[key_name(usr)] unbanned [key_name(M)] from [job]")
-						DB_ban_unban(M.ckey, BANTYPE_ANY_JOB, job)
-						if(M.client)
-							jobban_buildcache(M.client)
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
+						if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, job) != TRUE)
+							to_chat(usr, "<span class='danger'>Failed to lift the [job] ban.</span>")
+							continue
+						if(!can_continue_admin_action(action_client, R_BAN))
+							return
+						ban_unban_log_save("[key_name_admin(action_client)] unjobbanned [target_key] from [job]")
+						log_admin_private("[key_name_admin(action_client)] unbanned [target_key] from [job]")
+						jobban_buildcache_for_ckey(target_ckey)
 						if(!msg)
 							msg = job
 						else
@@ -1295,8 +1419,12 @@
 					else
 						continue
 			if(msg)
-				message_admins("<span class='adminnotice'>[key_name_admin(usr)] unbanned [key_name_admin(M)] from [msg].</span>")
-				to_chat(M, "<span class='boldannounce'><BIG>You have been un-jobbanned by [usr.client.key] from [msg].</BIG></span>")
+				if(!can_continue_admin_action(action_client, R_BAN))
+					return
+				message_admins("<span class='adminnotice'>[key_name_admin(action_client)] unbanned [target_key] from [msg].</span>")
+				var/client/target_client = GLOB.directory[target_ckey]
+				if(target_client)
+					to_chat(target_client, "<span class='boldannounce'><BIG>You have been un-jobbanned by [action_client.key] from [msg].</BIG></span>")
 				href_list["jobban2"] = 1 // lets it fall through and refresh
 			return TRUE
 		return FALSE //we didn't do anything!
@@ -1305,65 +1433,67 @@
 		if(!check_rights(R_ADMIN))
 			return
 		var/mob/M = locate(href_list["boot2"])
-		if(ismob(M))
+		if(ismob(M) && !QDELETED(M) && M.client)
+			var/client/target_client = M.client
 			if(!check_if_greater_rights_than(M.client))
 				to_chat(usr, "<span class='danger'>Error: They have more rights than you do.</span>")
 				return
 			if(alert(usr, "Kick [key_name(M)]?", "Confirm", "Yes", "No") != "Yes")
 				return
-			if(!M)
-				to_chat(usr, "<span class='danger'>Error: [M] no longer exists!</span>")
+			if(!can_continue_admin_action(action_client, R_ADMIN) || QDELETED(M) || !target_client || M.client != target_client)
 				return
-			if(!M.client)
-				to_chat(usr, "<span class='danger'>Error: [M] no longer has a client!</span>")
+			if(!check_if_greater_rights_than(target_client))
+				to_chat(usr, "<span class='danger'>Error: They have more rights than you do.</span>")
 				return
-			to_chat(M, "<span class='danger'>You have been kicked from the server by [usr.client.holder.fakekey ? "an Administrator" : "[usr.client.key]"].</span>")
+			to_chat(M, "<span class='danger'>You have been kicked from the server by [fakekey ? "an Administrator" : "[action_client.key]"].</span>")
 			log_admin("[key_name(usr)] kicked [key_name(M)].")
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] kicked [key_name_admin(M)].</span>")
-			qdel(M.client)
+			qdel(target_client)
 
 	else if(href_list["addmessage"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addmessage"]
-		create_message("message", target_key, secret = 0)
+		create_message("message", target_key, secret = 0, required_rights = R_ADMIN)
 
 	else if(href_list["addnote"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addnote"]
-		create_message("note", target_key)
+		create_message("note", target_key, required_rights = R_ADMIN)
 
 	else if(href_list["addwatch"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addwatch"]
-		create_message("watchlist entry", target_key, secret = 1)
+		create_message("watchlist entry", target_key, secret = 1, required_rights = R_ADMIN)
 
 	else if(href_list["addmemo"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("memo", secret = 0, browse = 1)
+		create_message("memo", secret = 0, browse = 1, required_rights = R_ADMIN)
 
 	else if(href_list["addmessageempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("message", secret = 0)
+		create_message("message", secret = 0, required_rights = R_ADMIN)
 
 	else if(href_list["addnoteempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("note")
+		create_message("note", required_rights = R_ADMIN)
 
 	else if(href_list["addwatchempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("watchlist entry", secret = 1)
+		create_message("watchlist entry", secret = 1, required_rights = R_ADMIN)
 
 	else if(href_list["deletemessage"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/safety = alert("Delete message/note?",,"Да","Нет");
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		if (safety == "Да")
 			var/message_id = href_list["deletemessage"]
 			delete_message(message_id)
@@ -1372,6 +1502,8 @@
 		if(!check_rights(R_ADMIN))
 			return
 		var/safety = alert("Delete message/note?",,"Да","Нет");
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		if (safety == "Да")
 			var/message_id = href_list["deletemessageempty"]
 			delete_message(message_id, browse = TRUE)
@@ -1469,10 +1601,13 @@
 		if(!query_get_message_edits.warn_execute())
 			qdel(query_get_message_edits)
 			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			qdel(query_get_message_edits)
+			return
 		if(query_get_message_edits.NextRow())
 			var/edit_log = query_get_message_edits.item[1]
 			if(!QDELETED(usr))
-				var/datum/browser/browser = new(usr, "Note edits", "Note edits")
+				var/datum/browser/browser = new(action_client, "Note edits", "Note edits")
 				browser.set_content(jointext(edit_log, ""))
 				browser.open()
 		qdel(query_get_message_edits)
@@ -1488,19 +1623,31 @@
 		if(M.client && M.client.holder)
 			return	//admins cannot be banned. Even if they could, the ban doesn't affect them anyway
 
-		switch(alert("Temporary Ban for [M.key]?",,"Да","Нет", "Отмена"))
+		var/list/ban_target = list("ckey" = resolve_mob_ban_ckey(M), "client" = M.client, "has_client" = !!M.client)
+		var/target_computerid = M.client?.computer_id || M.computer_id
+		var/target_ip = M.client?.address || M.lastKnownIP
+		var/ban_type = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Отмена")
+		if(!can_continue_new_ban(action_client, M, ban_target))
+			return
+		switch(ban_type)
 			if("Да")
 				var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				if(mins <= 0)
 					to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 					return
 				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
-				if(!reason)
+				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
 				if(DB_ban_record(BANTYPE_TEMP, M, mins, reason) != TRUE)
 					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 					return
-				AddBan(M.ckey, M.computer_id, reason, usr.ckey, 1, mins)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
+				AddBan(ban_target["ckey"], target_computerid, reason, action_client.ckey, 1, mins)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				ban_unban_log_save("[key_name(usr)] has banned [key_name(M)]. - Reason: [reason] - This will be removed in [mins] minutes.")
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
 				to_chat(M, "<span class='danger'>This is a temporary ban, it will be removed in [mins] minutes. The round ID is [GLOB.round_id].</span>")
@@ -1515,18 +1662,23 @@
 				var/datum/admin_help/AH = M.client ? M.client.current_ticket : null
 				if(AH)
 					AH.Resolve()
-				qdel(M.client)
+				if(can_continue_new_ban(action_client, M, ban_target))
+					qdel(ban_target["client"])
 			if("Нет")
 				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
-				if(!reason)
+				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
-				switch(alert(usr,"IP ban?",,"Да","Нет","Отмена"))
-					if("Отмена")
-						return
-					if("Да")
-						AddBan(M.ckey, M.computer_id, reason, usr.ckey, 0, 0, M.lastKnownIP)
-					if("Нет")
-						AddBan(M.ckey, M.computer_id, reason, usr.ckey, 0, 0)
+				var/ip_ban = alert(usr,"IP ban?",,"Да","Нет","Отмена")
+				if(!(ip_ban in list("Да", "Нет")) || !can_continue_new_ban(action_client, M, ban_target))
+					return
+				if(DB_ban_record(BANTYPE_PERMA, M, -1, reason) != TRUE)
+					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
+					return
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
+				AddBan(ban_target["ckey"], target_computerid, reason, action_client.ckey, 0, 0, ip_ban == "Да" ? target_ip : null)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
 				to_chat(M, "<span class='danger'>This is a permanent ban. The round ID is [GLOB.round_id].</span>")
 				var/bran = CONFIG_GET(string/banappeals)
@@ -1534,9 +1686,6 @@
 					to_chat(M, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
 				else
 					to_chat(M, "<span class='danger'>No ban appeals URL has been set.</span>")
-				if(DB_ban_record(BANTYPE_PERMA, M, -1, reason) != TRUE)
-					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
-					return
 				ban_unban_log_save("[key_name(usr)] has permabanned [key_name(M)]. - Reason: [reason] - This is a permanent ban.")
 				log_admin_private("[key_name(usr)] has banned [key_name(M)].\nReason: [reason]\nThis is a permanent ban.")
 				var/msg = "<span class='adminnotice'>[key_name_admin(usr)] has banned [key_name_admin(M)].\nReason: [reason]\nThis is a permanent ban.</span>"
@@ -1544,7 +1693,8 @@
 				var/datum/admin_help/AH = M.client ? M.client.current_ticket : null
 				if(AH)
 					AH.Resolve()
-				qdel(M.client)
+				if(can_continue_new_ban(action_client, M, ban_target))
+					qdel(ban_target["client"])
 			if("Отмена")
 				return
 

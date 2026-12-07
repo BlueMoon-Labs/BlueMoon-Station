@@ -50,6 +50,7 @@
 			auto_dementor_on_login()
 
 /client/proc/auto_dementor_on_login()
+	dementored = TRUE
 	remove_mentor_verbs()
 	if (/client/proc/mentor_unfollow in verbs)
 		mentor_unfollow()

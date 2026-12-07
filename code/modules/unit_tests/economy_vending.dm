@@ -82,6 +82,26 @@
 	TEST_ASSERT_EQUAL(amount_after, amount_before, "Товар выдан без оплаты")
 	TEST_ASSERT_EQUAL(owner.account_balance, owner_before, "Отдел получил деньги без оплаты")
 
+/// Товар не выдаётся, когда цену не может принять банковский реестр.
+/datum/unit_test/economy_vending/invalid_price/Run()
+	setup_machine()
+	machine.onstation = TRUE
+	var/mob/living/carbon/human/buyer = allocate(/mob/living/carbon/human)
+	var/obj/item/card/id/card = allocate(/obj/item/card/id)
+	var/datum/bank_account/account = new("econ_test_invalid_price")
+	econ_test_set_balance(account, ECON_MOVE_AMOUNT_MAX)
+	card.registered_account = account
+	buyer.put_in_active_hand(card)
+	machine.payment_department = null
+	record.custom_price = ECON_MOVE_AMOUNT_MAX
+	var/before = record.amount
+	buy(buyer)
+	var/spent = ECON_MOVE_AMOUNT_MAX - account.account_balance
+	card.registered_account = null
+	qdel(account)
+	TEST_ASSERT_EQUAL(record.amount, before, "Автомат отказал в покупке по цене, которую реестр не может провести")
+	TEST_ASSERT_EQUAL(spent, 0, "Некорректная цена не списала деньги")
+
 /// Цены автомата следуют индексу цен.
 /datum/unit_test/economy_vending_price_index/Run()
 	var/obj/machinery/vending/snack/machine = allocate(/obj/machinery/vending/snack)

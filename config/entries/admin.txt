@@ -79,8 +79,8 @@ GUEST_BAN
 ## Comment this out to disable automuting
 #AUTOMUTE_ON
 
-## Allow admin hrefs that don't use the new token system, will eventually be removed
-DEBUG_ADMIN_HREFS
+## Also report rejected staff hrefs in the world log. Valid tokens are always required.
+#DEBUG_ADMIN_HREFS
 
 ##
 ## Those deadmin configs will lock admins this way, so it's not really recommended unless really needed

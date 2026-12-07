@@ -10,24 +10,38 @@
 		return asset_cache_job || TRUE
 
 
-/// Process asset cache client topic calls for `"asset_cache_preload_data=[HTML+JSON_STRING]"`
+/// Whether the browser has supplied its saved asset inventory for this connection.
+/client/var/asset_cache_preload_received = FALSE
+
+/// Process the single asset inventory reported by validate_assets.html on login.
 /client/proc/asset_cache_preload_data(data)
-	var/json = data
-	var/list/preloaded_assets = json_decode(json)
-	// Данные приходят из клиентского Topic, то есть полностью подконтрольны клиенту: скаляр
-	// или битый JSON дадут не список, и .Copy() ниже станет рантаймом. В DM рантайм не
-	// прерывает прок, поэтому мусор всё равно доехал бы до sent_assets.
+	if(asset_cache_preload_received)
+		return
+	var/list/preloaded_assets = asset_cache_parse_preload(data)
 	if(!islist(preloaded_assets))
 		return
-
-	// Обход идёт по копии: вычитание из списка, по которому идёт for, сдвигает индекс,
-	// и фильтр срабатывал через один - половина скриптов проезжала мимо. Список
-	// ассоциативный (имя -> хэш), поэтому вычитаем из него самого, а не пересобираем:
-	// пересборка потеряла бы хэши, и дедуп отправок перестал бы работать вовсе.
-	for (var/preloaded_asset in preloaded_assets.Copy())
-		if (copytext(preloaded_asset, findlasttext(preloaded_asset, ".")+1) in list("js", "jsm", "htm", "html"))
-			preloaded_assets -= preloaded_asset
+	asset_cache_preload_received = TRUE
 	sent_assets |= preloaded_assets
+
+/proc/asset_cache_parse_preload(data)
+	// The validator submits all cached names and their MD5s in one browser Topic.
+	var/list/preloaded_assets = tgui_decode_payload(data, 64 * 1024)
+	if(!islist(preloaded_assets))
+		return null
+	var/list/accepted = list()
+	var/static/regex/md5_pattern = regex("^\[0-9a-f]{32}\\z", "i")
+	var/static/list/resend_extensions = list("js", "jsm", "htm", "html")
+	for(var/name in preloaded_assets)
+		if(!istext(name) || !length(name) || length(name) > 255)
+			continue
+		var/hash = preloaded_assets[name]
+		if(!istext(hash) || !md5_pattern.Find(hash))
+			continue
+		var/extension = lowertext(copytext(name, findlasttext(name, ".") + 1))
+		if(extension in resend_extensions)
+			continue
+		accepted[name] = hash
+	return accepted
 
 
 /// Updates the client side stored json file used to keep track of what assets the client has between restarts/reconnects.

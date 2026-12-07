@@ -152,6 +152,12 @@ GLOBAL_PROTECT(href_token)
 		return FALSE
 	return TRUE
 
+/// A suspended action belongs to the same holder and client, with current action rights.
+/datum/admins/proc/can_continue_admin_action(client/action_client, rights_required)
+	if(QDELETED(src) || QDELETED(rank) || !action_client || owner != action_client || usr?.client != action_client || action_client.holder != src)
+		return FALSE
+	return check_rights_for(action_client, rights_required)
+
 
 /datum/admins/proc/check_if_greater_rights_than_holder(datum/admins/other)
 	if(!other)

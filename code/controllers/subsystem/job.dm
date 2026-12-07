@@ -95,27 +95,51 @@ SUBSYSTEM_DEF(job)
 		SetupOccupations()
 	return type_occupations[jobtype]
 
+/// Assistant can overflow for new players or when every other job is full.
+/datum/controller/subsystem/job/proc/has_latejoin_slot(datum/job/job, client/player)
+	if(job.total_positions == -1 || job.current_positions < job.total_positions)
+		return TRUE
+	if(job.title != "Assistant")
+		return FALSE
+	if(isnum(player.player_age) && player.player_age <= 14)
+		return TRUE
+	for(var/datum/job/alternative in occupations)
+		if(alternative && alternative.title != job.title && alternative.current_positions < alternative.total_positions)
+			return FALSE
+	return TRUE
+
 /datum/controller/subsystem/job/proc/AssignRole(mob/dead/new_player/player, rank, latejoin = FALSE)
 	JobDebug("Running AR, Player: [player], Rank: [rank], LJ: [latejoin]")
 	if(player && player.mind && rank)
 		var/datum/job/job = GetJob(rank)
 		if(!job)
 			return FALSE
-		if(jobban_isbanned(player, rank) || QDELETED(player))
+		var/client/role_client = player.client
+		var/datum/mind/role_mind = player.mind
+		if(!role_client || jobban_isbanned(player, rank) || QDELETED(player) || player.client != role_client)
 			return FALSE
-		if(!job.player_old_enough(player.client))
+		if(!job.player_old_enough(role_client))
 			return FALSE
-		if(job.required_playtime_remaining(player.client))
+		if(job.required_playtime_remaining(role_client))
 			return FALSE
-		if(job.is_species_blacklisted(player.client)) //BLUEMOON ADDITION - XENO SUPREMACY
+		if(QDELETED(player) || QDELETED(job) || QDELETED(role_mind) || !role_client?.prefs || player.client != role_client || player.mind != role_mind)
+			return FALSE
+		if(job.is_species_blacklisted(role_client)) //BLUEMOON ADDITION - XENO SUPREMACY
 			return FALSE //BLUEMOON ADDITION - XENO SUPREMACY
-		if(!player.client.prefs.pref_species.qualifies_for_rank(rank, player.client.prefs.features))
+		if(!role_client.prefs.pref_species.qualifies_for_rank(rank, role_client.prefs.features))
 			return FALSE
+		if(latejoin)
+			if(!SSticker.IsRoundInProgress() || SSticker.late_join_disabled || !lobby_entry_allowed(player))
+				return FALSE
+			if(SSshuttle.arrivals?.damaged && CONFIG_GET(flag/arrivals_shuttle_require_safe_latejoin))
+				return FALSE
+			if(!player.respawn_latejoin_check(notify = TRUE) || !player.check_quirk_balance() || !job.special_check_latejoin(role_client) || !has_latejoin_slot(job, role_client))
+				return FALSE
 		var/position_limit = job.total_positions
 		if(!latejoin)
 			position_limit = job.spawn_positions
 		JobDebug("Player: [player] is now Rank: [rank], JCP:[job.current_positions], JPL:[position_limit]")
-		player.mind.assigned_role = rank
+		role_mind.assigned_role = rank
 		unassigned -= player
 		job.current_positions++
 		return TRUE

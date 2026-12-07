@@ -160,14 +160,6 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		record_slow_topic(ckey, topic_started, topic_started_time, href, "tgui")
 		return
 
-	if(href_list["legacy_zoom_set"])
-		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
-		return
-
-	if(href_list["statbrowser_zoom_save"])
-		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
-		return
-
 	// Rate limiting
 	var/mtl = CONFIG_GET(number/minute_topic_limit)
 	if (!holder && mtl)
@@ -200,6 +192,15 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (topiclimiter[SECOND_COUNT] > stl)
 			to_chat(src, "<span class='danger'>Your previous action was ignored because you've done too many in a second</span>")
 			return
+
+	if(href_list["legacy_zoom_set"])
+		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
+		return
+
+	if(href_list["statbrowser_zoom_save"])
+		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
+		return
+
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["statbrowser_pick_color"])
@@ -290,7 +291,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	switch(href_list["action"])
 		if("openLink")
-			src << link(href_list["link"])
+			var/url = href_list["link"]
+			if(is_browser_web_link(url))
+				src << link(url)
 	if (hsrc)
 		var/datum/real_src = hsrc
 		if(QDELETED(real_src))
@@ -533,7 +536,6 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 /client/New(TopicData)
 	last_activity = world.time
-	world.SetConfig("APP/admin", ckey, "role=admin")
 	var/tdata = TopicData //save this for later use
 	TopicData = null							//Prevent calls to client.Topic from connect
 
@@ -612,8 +614,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	//CITADEL EDIT
 	if(check_rights_for(src, R_DEBUG))	//check if autoadmin gave us it
 		debug_tools_allowed = TRUE
-	if(!debug_tools_allowed)
-		world.SetConfig("APP/admin", ckey, null)
+	world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)
 	//END CITADEL EDIT
 	if(CONFIG_GET(flag/enable_localhost_rank) && !connecting_admin)
 		var/localhost_addresses = list("127.0.0.1", "::1")
@@ -773,8 +774,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	if(holder)
 		add_admin_verbs()
+		var/datum/admins/memo_holder = holder
 		var/admin_memo_note = get_message_output("memo")
-		if(admin_memo_note)
+		if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)
 			to_chat(src, admin_memo_note)
 		adminGreet()
 
