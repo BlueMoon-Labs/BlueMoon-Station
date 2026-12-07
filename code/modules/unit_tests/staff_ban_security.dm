@@ -183,3 +183,52 @@
 	var/cleanup = findtext(history, "qdel(query_get_message_edits)", guard)
 	var/read = findtext(history, "query_get_message_edits.NextRow()", wait)
 	TEST_ASSERT(wait && guard > wait && cleanup > guard && read > cleanup && findtext(history, "new(action_client, \"Note edits\""), "Edit history must retain its original current admin session after SQL and bind the browser to that client")
+
+/datum/unit_test/admin_ban_target_keeps_account/Run()
+	var/mob/target = allocate(/mob)
+	var/datum/mind/target_mind = allocate(/datum/mind)
+	target.mind = target_mind
+	target_mind.key = "UnitBanTarget"
+	var/list/expected = list("ckey" = "unitbantarget", "client" = null, "has_client" = FALSE)
+	TEST_ASSERT(admin_ban_target_current(target, expected), "An originally disconnected body's selected mind account remains bannable")
+	target_mind.key = "UnitReplacement"
+	TEST_ASSERT(!admin_ban_target_current(target, expected), "A replacement account must invalidate a pending ban")
+	target_mind.key = "UnitBanTarget"
+	expected["has_client"] = TRUE
+	TEST_ASSERT(!admin_ban_target_current(target, expected), "A cleared original client reference cannot become an originally disconnected target")
+	expected["has_client"] = FALSE
+	target.mind = null
+	TEST_ASSERT(!admin_ban_target_current(target, expected), "Losing the selected account must invalidate the pending ban")
+	TEST_ASSERT(!admin_ban_target_current(null, expected) && !admin_ban_target_current(target, null), "Missing bodies and snapshots must fail")
+
+/datum/unit_test/new_ban_dialogs_keep_actor_and_target/Run()
+	var/base_source = read_source_file("code/modules/admin/NewBan.dm")
+	var/helper = _extract_proc_body(base_source, "/datum/admins/proc/can_continue_new_ban(", "\n/proc/")
+	TEST_ASSERT(findtext(helper, "can_continue_admin_action(action_client, R_BAN)") && findtext(helper, "admin_ban_target_current(target, expected)") && findtext(helper, "target.client?.holder") && findtext(helper, "protect_disconnected_admins &&"), "Ban continuations must keep the original session, selected account and existing target protections")
+	var/topic_source = read_source_file("code/modules/admin/topic.dm")
+	var/list/bodies = list(
+		_extract_proc_body(topic_source, "\n\telse if(href_list\[\"newban\"\])", "\n\telse if("),
+		read_source_file("modular_splurt/code/modules/admin/NewBan.dm"),
+	)
+	for(var/body in bodies)
+		var/snapshot = findtext(body, "var/list/ban_target = list(")
+		var/prompt = findtext(body, "var/ban_type =")
+		TEST_ASSERT(snapshot && prompt > snapshot && findtext(body, "var/client/action_client = owner") && findtext(body, "var/target_computerid =") && findtext(body, "var/target_ip ="), "Both ban routes must capture the actor, account, connection and identifiers before the first dialog")
+		var/list/cases = list(
+			list("var/ban_type =", "switch(ban_type)"),
+			list("var/mins = input(", "if(mins <= 0)"),
+			list("DB_ban_record(BANTYPE_TEMP", "AddBan("),
+			list("DB_ban_record(BANTYPE_PERMA", "AddBan("),
+		)
+		for(var/list/test_case in cases)
+			var/wait = findtext(body, test_case[1])
+			var/guard = findtext(body, "!can_continue_new_ban(action_client, M, ban_target", wait)
+			var/refusal = findtext(body, "return", guard)
+			var/effect = findtext(body, test_case[2], wait)
+			TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "Ban dialogs and SQL completion must stop before further writes when the original actor or target changed")
+		TEST_ASSERT(_count_occurrences(body, "can_continue_new_ban(action_client, M, ban_target") >= 11, "Both ban routes must cover reason/IP dialogs, legacy-note waits and ticket resolution as well as the main prompts")
+		TEST_ASSERT(!findtext(body, "qdel(M.client)") && findtext(body, "qdel(ban_target\[\"client\"\])"), "A late ban disconnect may only delete the originally selected connection")
+		var/first_add = findtext(body, "AddBan(")
+		var/feedback_guard = findtext(body, "!can_continue_new_ban(action_client, M, ban_target", first_add)
+		var/feedback = findtext(body, "ban_unban_log_save(", first_add)
+		TEST_ASSERT(first_add && feedback_guard > first_add && feedback > feedback_guard, "Legacy note persistence may wait, so staff feedback requires another continuation check")

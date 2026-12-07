@@ -1614,6 +1614,7 @@
 	else if(href_list["newban"])
 		if(!check_rights(R_BAN))
 			return
+		var/client/action_client = owner
 
 		var/mob/M = locate(href_list["newban"])
 		if(!ismob(M))
@@ -1622,19 +1623,31 @@
 		if(M.client && M.client.holder)
 			return	//admins cannot be banned. Even if they could, the ban doesn't affect them anyway
 
-		switch(alert("Temporary Ban for [M.key]?",,"Да","Нет", "Отмена"))
+		var/list/ban_target = list("ckey" = resolve_mob_ban_ckey(M), "client" = M.client, "has_client" = !!M.client)
+		var/target_computerid = M.client?.computer_id || M.computer_id
+		var/target_ip = M.client?.address || M.lastKnownIP
+		var/ban_type = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Отмена")
+		if(!can_continue_new_ban(action_client, M, ban_target))
+			return
+		switch(ban_type)
 			if("Да")
 				var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				if(mins <= 0)
 					to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 					return
 				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
-				if(!reason)
+				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
 				if(DB_ban_record(BANTYPE_TEMP, M, mins, reason) != TRUE)
 					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 					return
-				AddBan(M.ckey, M.computer_id, reason, usr.ckey, 1, mins)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
+				AddBan(ban_target["ckey"], target_computerid, reason, action_client.ckey, 1, mins)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				ban_unban_log_save("[key_name(usr)] has banned [key_name(M)]. - Reason: [reason] - This will be removed in [mins] minutes.")
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
 				to_chat(M, "<span class='danger'>This is a temporary ban, it will be removed in [mins] minutes. The round ID is [GLOB.round_id].</span>")
@@ -1649,18 +1662,23 @@
 				var/datum/admin_help/AH = M.client ? M.client.current_ticket : null
 				if(AH)
 					AH.Resolve()
-				qdel(M.client)
+				if(can_continue_new_ban(action_client, M, ban_target))
+					qdel(ban_target["client"])
 			if("Нет")
 				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
-				if(!reason)
+				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
-				switch(alert(usr,"IP ban?",,"Да","Нет","Отмена"))
-					if("Отмена")
-						return
-					if("Да")
-						AddBan(M.ckey, M.computer_id, reason, usr.ckey, 0, 0, M.lastKnownIP)
-					if("Нет")
-						AddBan(M.ckey, M.computer_id, reason, usr.ckey, 0, 0)
+				var/ip_ban = alert(usr,"IP ban?",,"Да","Нет","Отмена")
+				if(!(ip_ban in list("Да", "Нет")) || !can_continue_new_ban(action_client, M, ban_target))
+					return
+				if(DB_ban_record(BANTYPE_PERMA, M, -1, reason) != TRUE)
+					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
+					return
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
+				AddBan(ban_target["ckey"], target_computerid, reason, action_client.ckey, 0, 0, ip_ban == "Да" ? target_ip : null)
+				if(!can_continue_new_ban(action_client, M, ban_target))
+					return
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
 				to_chat(M, "<span class='danger'>This is a permanent ban. The round ID is [GLOB.round_id].</span>")
 				var/bran = CONFIG_GET(string/banappeals)
@@ -1668,9 +1686,6 @@
 					to_chat(M, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
 				else
 					to_chat(M, "<span class='danger'>No ban appeals URL has been set.</span>")
-				if(DB_ban_record(BANTYPE_PERMA, M, -1, reason) != TRUE)
-					to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
-					return
 				ban_unban_log_save("[key_name(usr)] has permabanned [key_name(M)]. - Reason: [reason] - This is a permanent ban.")
 				log_admin_private("[key_name(usr)] has banned [key_name(M)].\nReason: [reason]\nThis is a permanent ban.")
 				var/msg = "<span class='adminnotice'>[key_name_admin(usr)] has banned [key_name_admin(M)].\nReason: [reason]\nThis is a permanent ban.</span>"
@@ -1678,7 +1693,8 @@
 				var/datum/admin_help/AH = M.client ? M.client.current_ticket : null
 				if(AH)
 					AH.Resolve()
-				qdel(M.client)
+				if(can_continue_new_ban(action_client, M, ban_target))
+					qdel(ban_target["client"])
 			if("Отмена")
 				return
 

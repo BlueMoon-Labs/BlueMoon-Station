@@ -1,6 +1,7 @@
 /datum/admins/proc/newBan(mob/M)
 	if(!check_rights(R_BAN))
 		return
+	var/client/action_client = owner
 
 	if(!ismob(M))
 		to_chat(usr, "<span class='danger'>Invalid mob.</span>")
@@ -16,20 +17,32 @@
 		return
 
 	var/display_key = M.key || M.mind?.key || target_ckey
+	var/list/ban_target = list("ckey" = target_ckey, "client" = M.client, "has_client" = !!M.client)
+	var/target_computerid = M.client?.computer_id || M.computer_id
+	var/target_ip = M.client?.address || M.lastKnownIP
 
-	switch(tgui_alert(usr, "Ban type", buttons = list("Temporary", "Permanent", "Cancel")))
+	var/ban_type = tgui_alert(usr, "Ban type", buttons = list("Temporary", "Permanent", "Cancel"))
+	if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+		return
+	switch(ban_type)
 		if("Temporary")
 			var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			if(mins <= 0)
 				to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 				return
 			var/reason = input(usr,"Please State Reason For Banning [display_key].","Reason") as message|null
-			if(!reason)
+			if(!reason || !can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			if(DB_ban_record(BANTYPE_TEMP, M, mins, reason) != TRUE)
 				to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 				return
-			AddBan(target_ckey, M.computer_id, reason, usr.ckey, 1, mins)
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
+			AddBan(target_ckey, target_computerid, reason, action_client.ckey, 1, mins)
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			ban_unban_log_save("[key_name(usr)] has banned [key_name(M)]. - Reason: [reason] - This will be removed in [mins] minutes.")
 			if(M.client)
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
@@ -45,6 +58,8 @@
 			var/datum/admin_help/AH = M.client?.current_ticket
 			if(AH)
 				AH.Resolve()
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			GLOB.bot_event_sending_que += list(list(
 				"type" = "ban_a",
 				"title" = "Блокировка",
@@ -56,27 +71,34 @@
 				"round" = GLOB.round_id,
 				"additional_info" = list()
 			))
-			if(M.client)
-				qdel(M.client)
+			if(ban_target["client"])
+				qdel(ban_target["client"])
 		if("Permanent")
 			var/reason = input(usr,"Please State Reason For Banning [display_key].","Reason") as message|null
-			if(!reason)
+			if(!reason || !can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			var/ip_ban = FALSE
-			switch(alert(usr,"IP ban?",,"Да","Нет","Cancel"))
-				if("Cancel")
-					return
+			var/ip_choice = alert(usr,"IP ban?",,"Да","Нет","Cancel")
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
+			switch(ip_choice)
 				if("Да")
 					ip_ban = TRUE
 				if("Нет")
 					ip_ban = FALSE
+				else
+					return
 			if(DB_ban_record(BANTYPE_PERMA, M, -1, reason) != TRUE)
 				to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 				return
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			if(ip_ban)
-				AddBan(target_ckey, M.computer_id, reason, usr.ckey, 0, 0, M.lastKnownIP)
+				AddBan(target_ckey, target_computerid, reason, action_client.ckey, 0, 0, target_ip)
 			else
-				AddBan(target_ckey, M.computer_id, reason, usr.ckey, 0, 0)
+				AddBan(target_ckey, target_computerid, reason, action_client.ckey, 0, 0)
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			if(M.client)
 				to_chat(M, "<span class='boldannounce'><BIG>You have been banned by [usr.client.key].\nReason: [reason]</BIG></span>")
 				to_chat(M, "<span class='danger'>This is a permanent ban. The round ID is [GLOB.round_id].</span>")
@@ -92,6 +114,8 @@
 			var/datum/admin_help/AH = M.client?.current_ticket
 			if(AH)
 				AH.Resolve()
+			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
+				return
 			GLOB.bot_event_sending_que += list(list(
 				"type" = "ban_a",
 				"title" = "Пермаментная Блокировка",
@@ -103,5 +127,5 @@
 				"round" = GLOB.round_id,
 				"additional_info" = list()
 			))
-			if(M.client)
-				qdel(M.client)
+			if(ban_target["client"])
+				qdel(ban_target["client"])

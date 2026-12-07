@@ -2,6 +2,21 @@ GLOBAL_VAR(CMinutes)
 GLOBAL_DATUM(Banlist, /savefile)
 GLOBAL_PROTECT(Banlist)
 
+/// A pending ban selects an account and connection, including originally disconnected bodies.
+/proc/admin_ban_target_current(mob/target, list/expected)
+	if(QDELETED(target) || !islist(expected) || !expected["ckey"] || resolve_mob_ban_ckey(target) != expected["ckey"])
+		return FALSE
+	if(expected["has_client"] && !expected["client"])
+		return FALSE
+	return target.client == expected["client"]
+
+/datum/admins/proc/can_continue_new_ban(client/action_client, mob/target, list/expected, protect_disconnected_admins = FALSE)
+	if(!can_continue_admin_action(action_client, R_BAN) || !admin_ban_target_current(target, expected) || target.client?.holder)
+		return FALSE
+	if(protect_disconnected_admins && (GLOB.admin_datums[expected["ckey"]] || GLOB.deadmins[expected["ckey"]]))
+		return FALSE
+	return TRUE
+
 
 /proc/CheckBan(ckey, id, address)
 	if(!GLOB.Banlist)		// if Banlist cannot be located for some reason
