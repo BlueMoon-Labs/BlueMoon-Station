@@ -146,7 +146,7 @@
 			continue
 		.["boost_data"] += list(list(
 			"name" = node.display_name,
-			"points" = listin[node_id],
+			"points" = node.boost_item_paths[loaded_item.type],
 			"status" = status,
 		))
 

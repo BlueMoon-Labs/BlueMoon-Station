@@ -106,7 +106,10 @@ export const Experimentor = () => {
                       key={index}
                       label={entry.name}
                       color={status.color}>
-                      {entry.points} очков{status.label}
+                      {entry.points === null
+                        ? 'Раскрытие технологии'
+                        : `${entry.points} очков`}
+                      {status.label}
                     </LabeledList.Item>
                   );
                 })}
