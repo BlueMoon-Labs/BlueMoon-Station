@@ -3891,7 +3891,7 @@
 			var/mob/living/silicon/robot/robot = usr
 			if(istype(robot) && robot.mind)
 				robot.mind.auto_borg_headshot = !!prefs.features["auto_borg_headshot"]
-				robot.profile?.update_static_data_for_all_viewers()
+				robot.profile?.update_static_data_for_all_viewers(ignore_cooldown = TRUE)
 			save_notice = "Восстановлено последнее сохранение."
 			character_revision++
 			preview_dirty = TRUE
@@ -4159,7 +4159,7 @@
 			var/mob/living/silicon/robot/robot = usr
 			if(istype(robot) && robot.mind)
 				robot.mind.auto_borg_headshot = new_value
-				robot.profile?.update_static_data_for_all_viewers()
+				robot.profile?.update_static_data_for_all_viewers(ignore_cooldown = TRUE)
 			return TRUE
 
 		if("set_taste")

@@ -407,7 +407,7 @@ GLOBAL_LIST_EMPTY(cached_previews)
 		if(M.mind.auto_borg_headshot)
 			headshot_links = list()
 			if(user?.client)
-				var/auto_headshot = icon2html(M, user.client, M.icon_state, SOUTH, 1, FALSE, TRUE)
+				var/auto_headshot = costly_icon2html(M, user.client, sourceonly = TRUE)
 				if(auto_headshot)
 					headshot_links += auto_headshot
 					data["auto_headshot_url"] = auto_headshot
