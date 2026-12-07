@@ -330,3 +330,16 @@
 	var/actor = findtext(body, "var/editor_address = owner.address")
 	TEST_ASSERT(actor && actor < write && !findtext(body, "usr.client.address"), "Self-removal and disconnected editors must use the actor saved before waiting")
 	TEST_ASSERT(findtext(body, "if(!logged)") && findtext(body, "database audit insert for removal"), "A separate audit failure must leave a local record of the accepted removal")
+
+/datum/unit_test/admin_permissions_panel_rechecks_session/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/edit_admin_permissions(", "\n/datum/")
+	var/editor = findtext(body, "var/client/editor = owner")
+	var/entry_guard = findtext(body, "if(!can_edit_permissions())")
+	TEST_ASSERT(editor && entry_guard && entry_guard < editor, "The panel must capture its authorized original client before any SQL wait")
+	for(var/query_name in list("query_count_admin_logs", "query_search_admin_logs", "query_check_admin_errors", "query_check_unused_rank"))
+		var/refusal = "if(![query_name].warn_execute() || !can_edit_permissions() || owner != editor)\n\t\t\tqdel([query_name])\n\t\t\treturn"
+		TEST_ASSERT(findtext(body, refusal), "[query_name] must release its query and stop when the initiating session or current rights have changed")
+	var/final_guard = findtext(body, "if(QDELETED(usr) || !can_edit_permissions() || owner != editor)\n\t\treturn")
+	var/delivery = findtext(body, "usr << browse(")
+	TEST_ASSERT(final_guard && delivery > final_guard, "Only the original client with current permission may receive the completed panel")

@@ -7,8 +7,9 @@
 	usr.client.holder.edit_admin_permissions()
 
 /datum/admins/proc/edit_admin_permissions(action, target, operation, page)
-	if(!check_rights(R_PERMISSIONS))
+	if(!can_edit_permissions())
 		return
+	var/client/editor = owner
 	var/list/output = list("<link rel='stylesheet' type='text/css' href='panels.css'><a href='?_src_=holder;[HrefToken()];editrightsbrowser=1'>\[Permissions\]</a>")
 	if(action)
 		output += " | <a href='?_src_=holder;[HrefToken()];editrightsbrowserlog=1;editrightspage=0'>\[Log\]</a> | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1'>\[Management\]</a><hr style='background:#000000; border:0; height:3px'>"
@@ -23,7 +24,7 @@
 			"SELECT COUNT(id) FROM [format_table_name("admin_log")] WHERE (:target IS NULL OR adminckey = :target) AND (:operation IS NULL OR operation = :operation)",
 			list("target" = target, "operation" = operation)
 		)
-		if(!query_count_admin_logs.warn_execute())
+		if(!query_count_admin_logs.warn_execute() || !can_edit_permissions() || owner != editor)
 			qdel(query_count_admin_logs)
 			return
 		if(query_count_admin_logs.NextRow())
@@ -50,7 +51,7 @@
 			ORDER BY datetime DESC
 			LIMIT :skip, :take
 		"}, list("target" = target, "operation" = operation, "skip" = logssperpage * page, "take" = logssperpage))
-		if(!query_search_admin_logs.warn_execute())
+		if(!query_search_admin_logs.warn_execute() || !can_edit_permissions() || owner != editor)
 			qdel(query_search_admin_logs)
 			return
 		while(query_search_admin_logs.NextRow())
@@ -65,7 +66,7 @@
 	if(action == 2)
 		output += "<h3>Admin ckeys with invalid ranks</h3>"
 		var/datum/db_query/query_check_admin_errors = SSdbcore.NewQuery("SELECT IFNULL((SELECT byond_key FROM [format_table_name("player")] WHERE [format_table_name("player")].ckey = [format_table_name("admin")].ckey), ckey), [format_table_name("admin")].`rank` FROM [format_table_name("admin")] LEFT JOIN [format_table_name("admin_ranks")] ON [format_table_name("admin_ranks")].`rank` = [format_table_name("admin")].`rank` WHERE [format_table_name("admin_ranks")].`rank` IS NULL")
-		if(!query_check_admin_errors.warn_execute())
+		if(!query_check_admin_errors.warn_execute() || !can_edit_permissions() || owner != editor)
 			qdel(query_check_admin_errors)
 			return
 		while(query_check_admin_errors.NextRow())
@@ -76,7 +77,7 @@
 		qdel(query_check_admin_errors)
 		output += "<h3>Unused ranks</h3>"
 		var/datum/db_query/query_check_unused_rank = SSdbcore.NewQuery("SELECT [format_table_name("admin_ranks")].`rank`, flags, exclude_flags, can_edit_flags FROM [format_table_name("admin_ranks")] LEFT JOIN [format_table_name("admin")] ON [format_table_name("admin")].`rank` = [format_table_name("admin_ranks")].`rank` WHERE [format_table_name("admin")].`rank` IS NULL")
-		if(!query_check_unused_rank.warn_execute())
+		if(!query_check_unused_rank.warn_execute() || !can_edit_permissions() || owner != editor)
 			qdel(query_check_unused_rank)
 			return
 		while(query_check_unused_rank.NextRow())
@@ -125,7 +126,7 @@
 			output += "<td><a class='small' href='?src=[REF(src)];[HrefToken()];editrights=permissions;key=[adm_ckey]'>[rights2text(D.rank.can_edit_rights," ", "*")]</a></td>"
 			output += "</tr>"
 		output += "</table></div><div id='top'><b>Search:</b> <input type='text' id='filter' value='' style='width:70%;' onkeyup='updateSearch();'></div></body>"
-	if(QDELETED(usr))
+	if(QDELETED(usr) || !can_edit_permissions() || owner != editor)
 		return
 	usr << browse("<!DOCTYPE html><html>[jointext(output, "")]</html>","window=editrights;size=1000x650")
 
