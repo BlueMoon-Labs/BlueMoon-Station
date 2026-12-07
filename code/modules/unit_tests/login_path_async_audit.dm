@@ -76,6 +76,16 @@
 	TEST_ASSERT(!findtext(body, "world.Export("), "/proc/ip_intel_query must not call world.Export() — it runs on the client login path")
 	TEST_ASSERT(findtext(body, "world_safe_http_get("), "/proc/ip_intel_query must query ipintel via world_safe_http_get() (rustg async)")
 
+/datum/unit_test/ipintel_https_and_score/Run()
+	var/ip = "2001:db8::5"
+	var/contact = "contact+test@example.invalid"
+	var/url = ip_intel_url("ipintel.example.invalid", ip, contact)
+	TEST_ASSERT_EQUAL(url, "https://ipintel.example.invalid/check.php?ip=[url_encode(ip)]&contact=[url_encode(contact)]&format=json&flags=f", "IP and contact must be encoded and sent over HTTPS")
+	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":"0"}"}), 0, "Zero is a valid score")
+	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":1}"}), 1, "Numeric scores are supported")
+	for(var/body in list("{", "null", "1", {"{"status":"error","result":0.5}"}, {"{"status":"success","result":"text"}"}, {"{"status":"success","result":2}"}))
+		TEST_ASSERT_NULL(ip_intel_result(body), "Invalid provider responses must not produce a score")
+
 /datum/unit_test/redbot_no_world_export/Run()
 	var/source = read_source_file("modular_splurt/code/controllers/subsystem/redbot.dm")
 	TEST_ASSERT(length(source) > 200, "redbot.dm must be readable (got [length(source)] chars)")
