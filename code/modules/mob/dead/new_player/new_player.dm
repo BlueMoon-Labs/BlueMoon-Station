@@ -463,7 +463,7 @@
 	var/datum/job/job = SSjob.GetJob(rank)
 	var/datum/mind/joining_mind = mind
 	var/previous_role = joining_mind?.assigned_role
-	var/was_unassigned = src in SSjob.unassigned
+	var/was_unassigned = (src in SSjob.unassigned)
 	if(!SSjob.AssignRole(src, rank, latejoin = TRUE))
 		return FALSE
 
