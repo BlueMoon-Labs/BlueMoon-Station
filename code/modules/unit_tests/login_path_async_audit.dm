@@ -86,6 +86,12 @@
 	for(var/body in list("{", "null", "1", {"{"status":"error","result":0.5}"}, {"{"status":"success","result":"text"}"}, {"{"status":"success","result":2}"}))
 		TEST_ASSERT_NULL(ip_intel_result(body), "Invalid provider responses must not produce a score")
 
+/datum/unit_test/ipintel_cache_uses_bound_ip/Run()
+	var/source = read_source_file("code/modules/admin/ipintel.dm")
+	var/body = _extract_proc_body(source, "/proc/get_ip_intel(", "\n/proc/")
+	TEST_ASSERT_NOTNULL(body, "The IPIntel cache lookup must be readable")
+	TEST_ASSERT(findtext(body, "ip = INET_ATON(:ip)"), "The lookup must bind the address as a value instead of matching a SQL string literal")
+
 /datum/unit_test/redbot_no_world_export/Run()
 	var/source = read_source_file("modular_splurt/code/controllers/subsystem/redbot.dm")
 	TEST_ASSERT(length(source) > 200, "redbot.dm must be readable (got [length(source)] chars)")
