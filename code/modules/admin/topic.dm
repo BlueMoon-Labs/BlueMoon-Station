@@ -858,6 +858,7 @@
 			to_chat(usr, "This mob has no ckey.")
 			return
 
+		var/target_ckey = M.ckey
 		var/dat = "<head><title>Job-Ban Panel: [key_name(M)]</title></head>"
 
 	/***********************************WARNING!************************************
@@ -1209,6 +1210,8 @@
 			dat += "<td width='20%'><a href='?src=[REF(src)];[HrefToken()];jobban3=[ROLE_RESPAWN];jobban4=[REF(M)]'>Respawns</a></td>"
 
 		dat += "</tr></table>"
+		if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
+			return
 		var/datum/browser/popup = new(usr, "jobban2", "Job Bans", 800, 450)
 		popup.set_content(dat)
 		popup.open(FALSE)
@@ -1225,6 +1228,8 @@
 		if(!SSjob)
 			to_chat(usr, "Jobs subsystem not initialized yet!")
 			return
+		var/target_ckey = resolve_mob_ban_ckey(M)
+		var/target_key = M.key || M.mind?.key || target_ckey
 		//get jobs for department if specified, otherwise just return the one job in a list.
 		var/list/joblist = list()
 		switch(href_list["jobban3"])
@@ -1293,32 +1298,49 @@
 		//Banning comes first
 		if(notbannedlist.len) //at least 1 unbanned job exists in joblist so we have stuff to ban.
 			var/severity = null
-			switch(alert("Temporary Ban for [M.key]?",,"Да","Нет", "Cancel"))
+			var/temp_ban = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Cancel")
+			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+				return
+			switch(temp_ban)
 				if("Да")
 					var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					if(mins <= 0)
 						to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 						return
 					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
 					if(!reason)
 						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 					if(!severity)
+						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
 					var/msg
 					for(var/job in notbannedlist)
 						if(DB_ban_record(BANTYPE_JOB_TEMP, M, mins, reason, job) != TRUE)
 							to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 							return
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						if(M.client)
 							jobban_buildcache(M.client)
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						ban_unban_log_save("[key_name(usr)] temp-jobbanned [key_name(M)] from [job] for [mins] minutes. reason: [reason]")
 						log_admin_private("[key_name(usr)] temp-jobbanned [key_name(M)] from [job] for [mins] minutes.")
 						if(!msg)
 							msg = job
 						else
 							msg += ", [job]"
-					create_message("note", M.key, null, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+					if(!can_continue_admin_action(action_client, R_BAN))
+						return
+					create_message("note", target_key, action_client.ckey, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					message_admins("<span class='adminnotice'>[key_name_admin(usr)] banned [key_name_admin(M)] from [msg] for [mins] minutes.</span>")
 					to_chat(M, "<span class='boldannounce'><BIG>You have been [((msg == "ooc") || (msg == "appearance") || (msg == "pacifist")) ? "banned" : "jobbanned"] by [usr.client.key] from: [msg == "pacifist" ? "using violence" : msg].</BIG></span>")
 					to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
@@ -1327,8 +1349,12 @@
 					return TRUE
 				if("Нет")
 					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+						return
 					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 					if(!severity)
+						return
+					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
 					if(reason)
 						var/msg
@@ -1336,15 +1362,23 @@
 							if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, job) != TRUE)
 								to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 								return
+							if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+								return
 							if(M.client)
 								jobban_buildcache(M.client)
+							if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+								return
 							ban_unban_log_save("[key_name(usr)] perma-jobbanned [key_name(M)] from [job]. reason: [reason]")
 							log_admin_private("[key_name(usr)] perma-banned [key_name(M)] from [job]")
 							if(!msg)
 								msg = job
 							else
 								msg += ", [job]"
-						create_message("note", M.key, null, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+						if(!can_continue_admin_action(action_client, R_BAN))
+							return
+						create_message("note", target_key, action_client.ckey, "Banned  from [msg] - [reason]", null, null, 0, 0, null, 0, severity)
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
 						message_admins("<span class='adminnotice'>[key_name_admin(usr)] banned [key_name_admin(M)] from [msg].</span>")
 						to_chat(M, "<span class='boldannounce'><BIG>You have been [((msg == "ooc") || (msg == "appearance") || (msg == "pacifist")) ? "banned" : "jobbanned"] by [usr.client.key] from: [msg == "pacifist" ? "using violence" : msg].</BIG></span>")
 						to_chat(M, "<span class='boldannounce'>The reason is: [reason]</span>")
@@ -1364,9 +1398,15 @@
 					continue //skip if it isn't jobbanned anyway
 				switch(alert("Job: '[job]' Reason: '[reason]' Un-jobban?","Please Confirm","Да","Нет"))
 					if("Да")
+						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+							return
+						if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, job) != TRUE)
+							to_chat(usr, "<span class='danger'>Failed to lift the [job] ban.</span>")
+							continue
+						if(!can_continue_admin_action(action_client, R_BAN))
+							return
 						ban_unban_log_save("[key_name(usr)] unjobbanned [key_name(M)] from [job]")
 						log_admin_private("[key_name(usr)] unbanned [key_name(M)] from [job]")
-						DB_ban_unban(M.ckey, BANTYPE_ANY_JOB, job)
 						if(M.client)
 							jobban_buildcache(M.client)
 						if(!msg)
@@ -1376,6 +1416,8 @@
 					else
 						continue
 			if(msg)
+				if(!can_continue_admin_action(action_client, R_BAN))
+					return
 				message_admins("<span class='adminnotice'>[key_name_admin(usr)] unbanned [key_name_admin(M)] from [msg].</span>")
 				to_chat(M, "<span class='boldannounce'><BIG>You have been un-jobbanned by [usr.client.key] from [msg].</BIG></span>")
 				href_list["jobban2"] = 1 // lets it fall through and refresh

@@ -56,3 +56,43 @@
 	TEST_ASSERT(!findtext(body, "usr.client.key") && !findtext(body, "create_message(\"note\", M.key"), "Delayed feedback and notes cannot use a replaced actor or body occupant")
 	TEST_ASSERT(findtext(body, "DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, \"appearance\") != TRUE"), "A failed SQL unban must not be reported as a successful appearance unban")
 	TEST_ASSERT(findtext(body, "var/client/target_client = GLOB.directory\[target_ckey\]"), "Committed-ban feedback must address the selected account's current connection")
+
+/datum/unit_test/jobban_panel_rechecks_session/Run()
+	var/source = read_source_file("code/modules/admin/topic.dm")
+	var/panel = _extract_proc_body(source, "\n\telse if(href_list\[\"jobban2\"\])", "\n\telse if(")
+	var/snapshot = findtext(panel, "var/target_ckey = M.ckey")
+	var/last_lookup = findtext(panel, "jobban_isbanned(M, ROLE_RESPAWN)")
+	var/guard = findtext(panel, "!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey", snapshot)
+	var/browse = findtext(panel, "popup.open(FALSE)")
+	TEST_ASSERT(snapshot && last_lookup > snapshot && guard > last_lookup && browse > guard, "The job-ban panel must not be issued after its SQL-backed lookups if the actor or selected account changed")
+
+/datum/unit_test/jobban_changes_recheck_actor_and_target/Run()
+	var/source = read_source_file("code/modules/admin/topic.dm")
+	var/body = _extract_proc_body(source, "\n\telse if(href_list\[\"jobban3\"\])", "\n\telse if(")
+	var/guard_text = "!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey"
+	var/snapshot = findtext(body, "var/target_ckey = resolve_mob_ban_ckey(M)")
+	var/key_snapshot = findtext(body, "var/target_key = M.key")
+	var/role_lists = findtext(body, "switch(href_list")
+	TEST_ASSERT(snapshot && key_snapshot && role_lists > key_snapshot, "Job-ban changes must capture the selected account before building role lists")
+	var/list/cases = list(
+		list("var/temp_ban = alert(", "switch(temp_ban)"),
+		list("var/mins = input(", "if(mins <= 0)"),
+		list("severity = input(", "var/msg"),
+		list("DB_ban_record(BANTYPE_JOB_TEMP", "ban_unban_log_save("),
+		list("DB_ban_record(BANTYPE_JOB_PERMA", "ban_unban_log_save("),
+		list("Un-jobban?", "if(DB_ban_unban("),
+	)
+	for(var/list/test_case in cases)
+		var/wait = findtext(body, test_case[1])
+		var/guard = findtext(body, guard_text, wait)
+		var/refusal = findtext(body, "return", guard)
+		var/effect = findtext(body, test_case[2], wait)
+		TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "[test_case[1]] must stop before its next effect when the actor or selected account changed")
+	var/reason_prompt = "Please State Reason For Banning"
+	var/temp_reason = findtext(body, reason_prompt)
+	var/perma_reason = findtext(body, reason_prompt, temp_reason + 1)
+	TEST_ASSERT(temp_reason && perma_reason && findtext(body, guard_text, temp_reason) > temp_reason && findtext(body, guard_text, perma_reason) > perma_reason, "Both job-ban reason prompts must be followed by an actor and target recheck")
+	var/unban_call = findtext(body, "if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, job) != TRUE)")
+	var/unban_log = findtext(body, "ban_unban_log_save(", unban_call)
+	TEST_ASSERT(unban_call && unban_log > unban_call, "A job unban must be logged only after the SQL operation reports success")
+	TEST_ASSERT(findtext(body, "create_message(\"note\", target_key, action_client.ckey,") && !findtext(body, "create_message(\"note\", M.key") && !findtext(body, "DB_ban_unban(M.ckey"), "Delayed notes and unbans cannot use the body occupant captured at the start")
