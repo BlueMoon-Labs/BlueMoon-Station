@@ -296,6 +296,53 @@
 		qdel(query_add_admin_log)
 		log_admin("[editor_ckey] added [.] to the admin database[logged ? "" : " (database audit insert failed)"].")
 
+/// Apply the existing strict rights hierarchy to the stored target as well as its live holder.
+/proc/admin_can_manage_db_target(datum/admin_rank/editor, list/stored, is_self = FALSE, list/local_ranks)
+	if(QDELETED(editor) || !islist(stored) || !stored["exists"])
+		return FALSE
+	if(!istext(stored["rank"]) || !length(stored["rank"]))
+		return FALSE
+	if(isnull(local_ranks))
+		local_ranks = GLOB.admin_ranks
+	// Text ranks override SQL masks at load time, even when no SQL rank row exists.
+	for(var/datum/admin_rank/local_rank in local_ranks)
+		if(lowertext(trim(local_rank.name)) != lowertext(trim(stored["rank"])))
+			continue
+		if(QDELETED(local_rank))
+			return FALSE
+		if(!is_self && editor.rights != R_EVERYTHING && (editor.rights == local_rank.rights || (editor.rights & local_rank.rights) != local_rank.rights))
+			return FALSE
+	// A truly dangling assignment remains repairable through Management.
+	if(!stored["rank_exists"])
+		return TRUE
+	var/flags = stored["flags"]
+	var/exclude_flags = stored["exclude_flags"]
+	if(!isnum(flags) || !isnum(exclude_flags))
+		return FALSE
+	var/stored_rights = (flags ? flags : R_DEFAULT) & ~exclude_flags
+	if(is_self || editor.rights == R_EVERYTHING)
+		return TRUE
+	return editor.rights != stored_rights && (editor.rights & stored_rights) == stored_rights
+
+/// Read both the assignment and the permissions that a later SQL rank load would grant.
+/datum/admins/proc/read_admin_db_target(admin_ckey)
+	if(!can_edit_permissions(TRUE))
+		return
+	var/datum/db_query/query_target = SSdbcore.NewQuery({"
+		SELECT a.`rank`, r.`rank`, r.flags, r.exclude_flags, r.can_edit_flags
+		FROM [format_table_name("admin")] AS a
+		LEFT JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = a.`rank`
+		WHERE a.ckey = :admin_ckey
+	"}, list("admin_ckey" = admin_ckey))
+	if(!query_target.warn_execute())
+		qdel(query_target)
+		return
+	var/list/stored = list("exists" = FALSE)
+	if(query_target.NextRow())
+		stored = list("exists" = TRUE, "rank" = query_target.item[1], "rank_exists" = !isnull(query_target.item[2]), "flags" = text2num(query_target.item[3]), "exclude_flags" = text2num(query_target.item[4]), "can_edit_flags" = text2num(query_target.item[5]))
+	qdel(query_target)
+	return stored
+
 /datum/admins/proc/remove_admin(admin_ckey, admin_key, use_db, datum/admins/D)
 	if(!can_edit_permissions(use_db))
 		return
@@ -306,37 +353,60 @@
 	var/datum/admin_rank/expected_rank = D?.rank
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
 		return
+	var/list/stored
+	if(use_db)
+		stored = read_admin_db_target(admin_ckey)
+		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove") || !admin_can_manage_db_target(rank, stored, D == src))
+			return
 	if(alert("Are you sure you want to remove [admin_ckey]?","Confirm Removal","Do it","Cancel") == "Do it")
 		if(!can_edit_permissions(use_db))
 			return
 		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
 			return
+		var/editor_ckey = owner.ckey
+		var/editor_address = owner.address
+		var/m1 = "[key_name_admin(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
+		var/m2 = "[key_name(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
+		if(use_db)
+			if(!admin_can_manage_db_target(rank, stored, D == src))
+				return
+			var/datum/db_query/query_remove_admin = SSdbcore.NewQuery({"
+				DELETE a FROM [format_table_name("admin")] AS a
+				LEFT JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = a.`rank`
+				WHERE a.ckey = :ckey AND a.`rank` = :old_rank
+				AND ((:rank_exists = 0 AND r.`rank` IS NULL) OR (:rank_exists = 1
+				AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags))
+			"}, list("ckey" = admin_ckey, "old_rank" = stored["rank"], "rank_exists" = stored["rank_exists"], "flags" = stored["flags"], "exclude_flags" = stored["exclude_flags"], "can_edit_flags" = stored["can_edit_flags"]))
+			if(!query_remove_admin.warn_execute())
+				qdel(query_remove_admin)
+				return
+			var/removed = query_remove_admin.affected == 1
+			qdel(query_remove_admin)
+			if(!removed)
+				to_chat(usr, span_warning("No stored admin was removed. Refresh the permissions panel."), confidential = TRUE)
+				return
+			// The write succeeded even if the session or live holder changed during SQL.
+			log_admin("[editor_ckey] removed [admin_ckey] from the admin database.")
+			if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove") || !admin_can_manage_db_target(rank, stored, D == src))
+				return
 		GLOB.admin_datums -= admin_ckey
 		GLOB.deadmins -= admin_ckey
 		if(D)
 			D.disassociate()
-		var/m1 = "[key_name_admin(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
-		var/m2 = "[key_name(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
+		message_admins(m1)
+		log_admin(m2)
 		if(use_db)
-			var/datum/db_query/query_add_rank = SSdbcore.NewQuery(
-				"DELETE FROM [format_table_name("admin")] WHERE ckey = :ckey",
-				list("ckey" = admin_ckey)
-			)
-			if(!query_add_rank.warn_execute())
-				qdel(query_add_rank)
-				return
-			qdel(query_add_rank)
 			var/datum/db_query/query_add_rank_log = SSdbcore.NewQuery({"
 				INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
 				VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'remove admin', :admin_ckey, CONCAT('Admin removed: ', :admin_ckey))
-			"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = usr.ckey, "adminip" = usr.client.address, "admin_ckey" = admin_ckey))
-			if(!query_add_rank_log.warn_execute())
-				qdel(query_add_rank_log)
-				return
+			"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "admin_ckey" = admin_ckey))
+			var/logged = query_add_rank_log.warn_execute()
 			qdel(query_add_rank_log)
-			sync_lastadminrank(admin_ckey, admin_key)
-		message_admins(m1)
-		log_admin(m2)
+			if(!logged)
+				log_admin("[editor_ckey]'s database audit insert for removal of [admin_ckey] failed.")
+			// A replacement holder must not have its displayed rank reset by this old removal.
+			if(admin_permission_target_current(admin_ckey, null, null))
+				sync_lastadminrank(admin_ckey, admin_key)
 
 /datum/admins/proc/force_readmin(admin_key, datum/admins/D)
 	if(!D || !D.deadmined)
@@ -472,18 +542,14 @@
 		return FALSE
 	var/editor_ckey = owner.ckey
 	var/editor_address = owner.address
-	var/old_rank
-	var/datum/db_query/query_admin_in_db = SSdbcore.NewQuery(
-		"SELECT `rank` FROM [format_table_name("admin")] WHERE ckey = :admin_ckey",
-		list("admin_ckey" = admin_ckey)
-	)
-	if(!query_admin_in_db.warn_execute())
-		qdel(query_admin_in_db)
+	// Read failures must not be confused with a genuinely absent assignment.
+	var/list/stored = read_admin_db_target(admin_ckey)
+	if(!stored || !can_edit_admin_target(admin_ckey, D, expected_rank, TRUE, "rank"))
 		return FALSE
-	var/admin_exists = query_admin_in_db.NextRow()
-	if(admin_exists)
-		old_rank = query_admin_in_db.item[1]
-	qdel(query_admin_in_db)
+	var/admin_exists = stored["exists"]
+	if(admin_exists && !admin_can_manage_db_target(rank, stored, D == src))
+		return FALSE
+	var/old_rank = stored?["rank"]
 	var/datum/db_query/query_rank_in_db = SSdbcore.NewQuery(
 		"SELECT `rank`, flags, exclude_flags, can_edit_flags FROM [format_table_name("admin_ranks")] WHERE `rank` = :new_rank",
 		list("new_rank" = new_rank)
@@ -528,8 +594,11 @@
 	if(!admin_exists)
 		if(!add_admin(admin_ckey, admin_key, TRUE, D))
 			return FALSE
-		old_rank = "NEW ADMIN"
+		stored = read_admin_db_target(admin_ckey)
+		old_rank = stored?["rank"]
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, TRUE, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank)
+		return FALSE
+	if(!admin_can_manage_db_target(rank, stored, D == src))
 		return FALSE
 	// A repeated assignment is a checked read; UPDATE's affected count can be zero for a no-op.
 	var/unchanged = old_rank == new_rank
@@ -538,19 +607,25 @@
 		assignment_sql = {"
 			SELECT 1 FROM [format_table_name("admin")] AS a
 			INNER JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = :new_rank
+			LEFT JOIN [format_table_name("admin_ranks")] AS old_r ON old_r.`rank` = a.`rank`
 			WHERE a.ckey = :admin_ckey AND a.`rank` = :old_rank
 			AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags
+			AND ((:old_rank_exists = 0 AND old_r.`rank` IS NULL) OR (:old_rank_exists = 1
+			AND old_r.flags = :old_flags AND old_r.exclude_flags = :old_exclude_flags AND old_r.can_edit_flags = :old_can_edit_flags))
 		"}
 	else
 		assignment_sql = {"
 			UPDATE [format_table_name("admin")] AS a
 			INNER JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = :new_rank
+			LEFT JOIN [format_table_name("admin_ranks")] AS old_r ON old_r.`rank` = a.`rank`
 			SET a.`rank` = r.`rank`
 			WHERE a.ckey = :admin_ckey AND a.`rank` = :old_rank
 			AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags
+			AND ((:old_rank_exists = 0 AND old_r.`rank` IS NULL) OR (:old_rank_exists = 1
+			AND old_r.flags = :old_flags AND old_r.exclude_flags = :old_exclude_flags AND old_r.can_edit_flags = :old_can_edit_flags))
 		"}
 	var/datum/db_query/query_change_rank = SSdbcore.NewQuery(assignment_sql,
-		list("new_rank" = new_rank, "admin_ckey" = admin_ckey, "old_rank" = old_rank, "flags" = db_flags, "exclude_flags" = db_exclude_flags, "can_edit_flags" = db_can_edit_flags))
+		list("new_rank" = new_rank, "admin_ckey" = admin_ckey, "old_rank" = old_rank, "flags" = db_flags, "exclude_flags" = db_exclude_flags, "can_edit_flags" = db_can_edit_flags, "old_rank_exists" = stored["rank_exists"], "old_flags" = stored["flags"], "old_exclude_flags" = stored["exclude_flags"], "old_can_edit_flags" = stored["can_edit_flags"]))
 	if(!query_change_rank.warn_execute())
 		qdel(query_change_rank)
 		return FALSE

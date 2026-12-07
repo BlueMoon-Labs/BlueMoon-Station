@@ -254,3 +254,79 @@
 	TEST_ASSERT(result > write && refusal > result && cleanup > refusal, "Only a confirmed deletion may remove the unused local cache")
 	var/guard = _extract_proc_body(source, "/datum/admins/proc/can_remove_rank(", "\n/datum/")
 	TEST_ASSERT(findtext(guard, "!admin_can_delete_rank(") && findtext(guard, "!admin_rank_unused_locally("), "Deletion requires both permission and live-holder invariants")
+
+/datum/unit_test/admin_database_targets_obey_hierarchy/Run()
+	var/datum/admin_rank/editor = allocate(/datum/admin_rank, "unit stored target editor", R_PERMISSIONS | R_DBRANKS | R_ADMIN)
+	var/list/stored = list("exists" = TRUE, "rank" = "unit stored target", "rank_exists" = TRUE, "flags" = R_ADMIN, "exclude_flags" = 0)
+	var/list/local_ranks = list()
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "A subordinate SQL target remains editable without a live holder")
+	stored["flags"] = editor.rights
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An equal SQL rank must receive the same hierarchy protection as an equal live holder")
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, TRUE, local_ranks), "The existing self-edit exception is preserved")
+	stored["flags"] |= R_DEBUG
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An absent holder cannot hide a stronger SQL rank")
+	stored["exclude_flags"] = R_DEBUG | R_DBRANKS
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "Stored excluded flags do not count as effective rights")
+	stored["flags"] = 0
+	stored["exclude_flags"] = 0
+	editor.rights = R_DEFAULT
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "SQL zero flags must use the loader's default rights rather than imply no permissions")
+	editor.rights = R_EVERYTHING
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "The existing full-rights hierarchy exception is preserved")
+	stored["flags"] = "invalid"
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An unreadable mask must not be accepted even by a full-rights editor")
+	stored["rank_exists"] = FALSE
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "Management can still repair an assignment whose rank does not exist")
+	var/datum/admin_rank/override_rank = allocate(/datum/admin_rank, "Unit Stored Target", R_EVERYTHING)
+	local_ranks += override_rank
+	editor.rights = R_PERMISSIONS | R_DBRANKS | R_ADMIN
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "A text-rank override must protect a target even without a SQL rank row")
+	override_rank.rights = editor.rights
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An equal text-rank override must also preserve strict hierarchy")
+	override_rank.rights = R_EVERYTHING
+	editor.rights = R_EVERYTHING
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "Full rights retain the local-override hierarchy exception")
+	editor.rights = R_PERMISSIONS | R_DBRANKS | R_ADMIN
+	override_rank.name = "Unit Stored Target "
+	stored["rank_exists"] = TRUE
+	stored["flags"] = R_ADMIN
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "Lower SQL flags cannot conceal a stronger local override or its case/space alias")
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, TRUE, local_ranks), "Self-edit remains valid for text-rank overrides")
+	override_rank.rights = R_ADMIN
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An editable local override and SQL rank remain manageable")
+	stored["rank"] = null
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "A malformed assignment name must stop management")
+	stored["exists"] = FALSE
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks) && !admin_can_manage_db_target(editor, null, FALSE, local_ranks), "Missing assignments and failed reads are not permissionless targets")
+
+/datum/unit_test/admin_database_target_writes_check_snapshot/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/")
+	var/dialogue = findtext(removal, "alert(")
+	var/checked = findtext(removal, "!admin_can_manage_db_target(rank, stored, D == src)", dialogue)
+	var/write = findtext(removal, "DELETE a FROM", checked)
+	TEST_ASSERT(dialogue && checked > dialogue && write > checked, "Removal must recheck the stored hierarchy after confirmation and before writing")
+	TEST_ASSERT(findtext(removal, "a.`rank` = :old_rank") && findtext(removal, "r.`rank` IS NULL") && findtext(removal, "r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags"), "Removal must reject a changed assignment, changed rank masks or newly repaired rank")
+	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
+	var/read = findtext(storage, "stored = read_admin_db_target(admin_ckey)")
+	var/authorize = findtext(storage, "!admin_can_manage_db_target(rank, stored, D == src)", read)
+	var/new_rank = findtext(storage, "query_rank_in_db =", authorize)
+	TEST_ASSERT(read && authorize > read && new_rank > authorize, "A stored target must be authorized before preparing its replacement rank")
+	TEST_ASSERT(findtext(storage, "if(!stored || !can_edit_admin_target("), "A read error must stop assignment instead of falling through to creation")
+	var/old_masks = "AND old_r.flags = :old_flags AND old_r.exclude_flags = :old_exclude_flags AND old_r.can_edit_flags = :old_can_edit_flags"
+	var/first_condition = findtext(storage, old_masks)
+	TEST_ASSERT(first_condition && findtext(storage, old_masks, first_condition + 1), "Both repeated assignment and UPDATE must check all old SQL masks")
+
+/datum/unit_test/admin_removal_commits_before_live_changes/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/")
+	var/write = findtext(body, "query_remove_admin.warn_execute()")
+	var/result = findtext(body, "query_remove_admin.affected == 1", write)
+	var/refusal = findtext(body, "if(!removed)", result)
+	var/recheck = findtext(body, "!can_edit_admin_target(", refusal)
+	var/remove_live = findtext(body, "GLOB.admin_datums -= admin_ckey")
+	var/disassociate = findtext(body, "D.disassociate()")
+	TEST_ASSERT(write && result > write && refusal > result && recheck > refusal && remove_live > recheck && disassociate > remove_live, "SQL failure or a changed holder must stop removal before any live privileges are changed")
+	var/actor = findtext(body, "var/editor_address = owner.address")
+	TEST_ASSERT(actor && actor < write && !findtext(body, "usr.client.address"), "Self-removal and disconnected editors must use the actor saved before waiting")
+	TEST_ASSERT(findtext(body, "if(!logged)") && findtext(body, "database audit insert for removal"), "A separate audit failure must leave a local record of the accepted removal")
