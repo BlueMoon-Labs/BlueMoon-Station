@@ -249,6 +249,7 @@
 			sync_lastadminrank(admin_ckey, admin_key, D)
 	edit_admin_permissions()
 
+/// Choose an unused key; persist_admin_rank creates its assignment with the checked rank.
 /datum/admins/proc/add_admin(admin_ckey, admin_key, use_db, datum/admins/existing_admin)
 	if(!can_edit_permissions(use_db))
 		return FALSE
@@ -264,8 +265,6 @@
 		to_chat(usr, span_warning("The target or your permission to edit it has changed. Refresh the permissions panel."), confidential = TRUE)
 		return FALSE
 	if(use_db)
-		var/editor_ckey = owner.ckey
-		var/editor_address = owner.address
 		//if an admin exists without a datum they won't be caught by the above
 		var/datum/db_query/query_admin_in_db = SSdbcore.NewQuery(
 			"SELECT 1 FROM [format_table_name("admin")] WHERE ckey = :ckey",
@@ -281,21 +280,6 @@
 		qdel(query_admin_in_db)
 		if(!can_edit_admin_target(., existing_admin, expected_rank, use_db, "rank"))
 			return FALSE
-		var/datum/db_query/query_add_admin = SSdbcore.NewQuery(
-			"INSERT INTO [format_table_name("admin")] (ckey, `rank`) VALUES (:ckey, 'NEW ADMIN')",
-			list("ckey" = .)
-		)
-		if(!query_add_admin.warn_execute())
-			qdel(query_add_admin)
-			return FALSE
-		qdel(query_add_admin)
-		var/datum/db_query/query_add_admin_log = SSdbcore.NewQuery({"
-			INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
-			VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'add admin', :target, CONCAT('New admin added: ', :target))
-		"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "target" = .))
-		var/logged = query_add_admin_log.warn_execute()
-		qdel(query_add_admin_log)
-		log_admin("[editor_ckey] added [.] to the admin database[logged ? "" : " (database audit insert failed)"].")
 
 /// Apply the existing strict rights hierarchy to the stored target as well as its live holder.
 /proc/admin_can_manage_db_target(datum/admin_rank/editor, list/stored, is_self = FALSE, list/local_ranks)
@@ -592,19 +576,22 @@
 		qdel(query_add_rank_log)
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, TRUE, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank || !admin_rank_matches_permissions(R, db_flags, db_exclude_flags, db_can_edit_flags))
 		return FALSE
-	if(!admin_exists)
-		if(!add_admin(admin_ckey, admin_key, TRUE, D))
-			return FALSE
-		stored = read_admin_db_target(admin_ckey)
-		old_rank = stored?["rank"]
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, TRUE, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank)
 		return FALSE
-	if(!admin_can_manage_db_target(rank, stored, D == src))
+	if(admin_exists && !admin_can_manage_db_target(rank, stored, D == src))
 		return FALSE
 	// A repeated assignment is a checked read; UPDATE's affected count can be zero for a no-op.
-	var/unchanged = old_rank == new_rank
+	var/unchanged = admin_exists && old_rank == new_rank
 	var/assignment_sql
-	if(unchanged)
+	if(!admin_exists)
+		assignment_sql = {"
+			INSERT INTO [format_table_name("admin")] (ckey, `rank`)
+			SELECT :admin_ckey, r.`rank` FROM [format_table_name("admin_ranks")] AS r
+			WHERE r.`rank` = :new_rank
+			AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags
+			AND NOT EXISTS (SELECT 1 FROM [format_table_name("admin")] AS a WHERE a.ckey = :admin_ckey)
+		"}
+	else if(unchanged)
 		assignment_sql = {"
 			SELECT 1 FROM [format_table_name("admin")] AS a
 			INNER JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = :new_rank
@@ -625,8 +612,10 @@
 			AND ((:old_rank_exists = 0 AND old_r.`rank` IS NULL) OR (:old_rank_exists = 1
 			AND old_r.flags = :old_flags AND old_r.exclude_flags = :old_exclude_flags AND old_r.can_edit_flags = :old_can_edit_flags))
 		"}
-	var/datum/db_query/query_change_rank = SSdbcore.NewQuery(assignment_sql,
-		list("new_rank" = new_rank, "admin_ckey" = admin_ckey, "old_rank" = old_rank, "flags" = db_flags, "exclude_flags" = db_exclude_flags, "can_edit_flags" = db_can_edit_flags, "old_rank_exists" = stored["rank_exists"], "old_flags" = stored["flags"], "old_exclude_flags" = stored["exclude_flags"], "old_can_edit_flags" = stored["can_edit_flags"]))
+	var/list/assignment_args = list("new_rank" = new_rank, "admin_ckey" = admin_ckey, "flags" = db_flags, "exclude_flags" = db_exclude_flags, "can_edit_flags" = db_can_edit_flags)
+	if(admin_exists)
+		assignment_args += list("old_rank" = old_rank, "old_rank_exists" = stored["rank_exists"], "old_flags" = stored["flags"], "old_exclude_flags" = stored["exclude_flags"], "old_can_edit_flags" = stored["can_edit_flags"])
+	var/datum/db_query/query_change_rank = SSdbcore.NewQuery(assignment_sql, assignment_args)
 	if(!query_change_rank.warn_execute())
 		qdel(query_change_rank)
 		return FALSE
@@ -635,14 +624,16 @@
 	if(!changed)
 		to_chat(usr, span_warning("No database rank was changed. Refresh the permissions panel."), confidential = TRUE)
 		return FALSE
+	var/log_operation = admin_exists ? "change admin rank" : "add admin"
+	var/log_message = admin_exists ? "Rank of [admin_ckey] changed from [old_rank] to [new_rank]" : "New admin added: [admin_ckey] with rank [new_rank]"
 	var/datum/db_query/query_change_rank_log = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
-		VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'change admin rank', :target, CONCAT('Rank of ', :target, ' changed from ', :old_rank, ' to ', :new_rank))
-	"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "target" = admin_ckey, "old_rank" = old_rank, "new_rank" = new_rank))
+		VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), :operation, :target, :log)
+	"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "target" = admin_ckey, "operation" = log_operation, "log" = log_message))
 	var/logged = query_change_rank_log.warn_execute()
 	qdel(query_change_rank_log)
 	// SQL has already accepted the change even if its separate audit insert fails.
-	log_admin("[editor_ckey] set [admin_ckey]'s database rank from [old_rank] to [new_rank][logged ? "" : " (database audit insert failed)"].")
+	log_admin("[editor_ckey]: [log_message][logged ? "" : " (database audit insert failed)"].")
 	return TRUE
 
 /datum/admins/proc/change_admin_flags(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
