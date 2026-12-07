@@ -14,10 +14,14 @@
  */
 
 /proc/format_table_name(table as text)
-	return CONFIG_GET(string/feedback_database) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database), "[CONFIG_GET(string/feedback_tableprefix)][table]")
 
 /proc/format_table_name_whitelist(table as text)
-	return CONFIG_GET(string/feedback_database_whitelist) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database_whitelist), "[CONFIG_GET(string/feedback_tableprefix)][table]")
+
+/// Database and table are separate MariaDB identifiers. A literal backtick is doubled inside each one.
+/proc/format_qualified_sql_table(database, table)
+	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
 /*
  * Text sanitization

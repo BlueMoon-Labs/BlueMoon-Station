@@ -13,3 +13,7 @@
 	allocated += numeric
 	var/list/numeric_parameters = numeric.arguments
 	TEST_ASSERT_EQUAL(numeric_parameters["computer_id"], "1234567", "A numeric CID still compares against the text database column")
+
+/datum/unit_test/qualified_sql_table_identifiers/Run()
+	TEST_ASSERT_EQUAL(format_qualified_sql_table("rounds", "bm_ban"), "`rounds`.`bm_ban`", "The database and prefixed table must be quoted separately")
+	TEST_ASSERT_EQUAL(format_qualified_sql_table("round logs", "archive`notes"), "`round logs`.`archive``notes`", "Spaces and literal backticks remain within the identifier")
