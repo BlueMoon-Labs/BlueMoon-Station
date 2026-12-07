@@ -1,15 +1,13 @@
 /datum/admins/proc/CheckAdminHref(href, href_list)
 	var/auth = href_list["admin_token"]
-	. = auth && (auth == href_token || auth == GLOB.href_token)
-	if(.)
-		return
+	if(auth && (auth == href_token || auth == GLOB.href_token))
+		return TRUE
 	var/msg = !auth ? "no" : "a bad"
 	message_admins("[key_name_admin(usr)] clicked an href with [msg] authorization key!")
+	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key!")
 	if(CONFIG_GET(flag/debug_admin_hrefs))
-		message_admins("Debug mode enabled, call not blocked. Please ask your coders to review this round's logs.")
-		log_world("UAH: [href]")
-		return TRUE
-	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key! [href]")
+		log_world("UAH: Rejected admin href from [key_name(usr)] ([length(href)] bytes, [msg] authorization key).")
+	return FALSE
 
 /datum/admins/Topic(href, href_list)
 	..()

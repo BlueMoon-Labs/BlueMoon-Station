@@ -1413,7 +1413,7 @@
 			return
 		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
 			return
-		usr.client.holder.Topic("vv_override", list("makeai"=href_list[VV_HK_TARGET]))
+		usr?.client?.holder?.Topic("vv_override", list("makeai" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MODIFY_ORGANS])
 		if(!check_rights(NONE))
 			return
