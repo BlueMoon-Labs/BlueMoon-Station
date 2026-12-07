@@ -81,3 +81,61 @@
 		var/effect = findtext(body, test_case[3], dialogue)
 		var/refusal = findtext(body, "return", recheck)
 		TEST_ASSERT(dialogue && recheck > dialogue && effect > recheck && refusal > recheck && refusal < effect, "[test_case[1]] must revalidate the editor before continuing after a dialog")
+
+/datum/unit_test/admin_rank_assignment_stays_within_delegation/Run()
+	var/datum/admin_rank/editor = allocate(/datum/admin_rank, "unit rank editor", R_PERMISSIONS | R_ADMIN, 0, R_ADMIN | R_PERMISSIONS)
+	var/datum/admin_rank/candidate = allocate(/datum/admin_rank, "unit assignable rank", R_ADMIN, 0, R_ADMIN)
+	TEST_ASSERT(admin_can_assign_rank(editor, candidate), "An editor can assign both rights and edit rights within its edit mask")
+	candidate.can_edit_rights |= R_DEBUG
+	TEST_ASSERT(!admin_can_assign_rank(editor, candidate), "A candidate cannot delegate flags the editor cannot edit")
+	candidate.can_edit_rights = R_ADMIN
+	candidate.rights |= R_DEBUG
+	TEST_ASSERT(!admin_can_assign_rank(editor, candidate), "An editor cannot assign a candidate with more active rights than its edit mask")
+	candidate.rights = R_ADMIN
+	editor.can_edit_rights = 0
+	TEST_ASSERT(!admin_can_assign_rank(editor, candidate), "A previously selectable rank must be rejected after the editor loses its edit mask")
+	TEST_ASSERT(!admin_can_assign_rank(editor, null), "A stale or missing rank cannot be assigned")
+	var/datum/admin_rank/default_rank = allocate(/datum/admin_rank, "unit default rank")
+	editor.can_edit_rights = R_ADMIN
+	TEST_ASSERT(!admin_can_assign_rank(editor, default_rank), "New ranks must also be checked after their constructor grants default rights")
+
+/datum/unit_test/admin_rank_identity_matches_storage/Run()
+	var/datum/admin_rank/existing = allocate(/datum/admin_rank, "Unit Existing Rank", R_ADMIN, R_BAN, R_PERMISSIONS)
+	var/list/ranks = list(existing)
+	TEST_ASSERT(!admin_rank_name_available("Unit Existing Rank", ranks), "The whole registry reserves an existing name")
+	TEST_ASSERT(!admin_rank_name_available("unit existing rank", ranks), "Names differing only by case cannot create another rank")
+	TEST_ASSERT(!admin_rank_name_available(" Unit New Rank", ranks), "Ambiguous surrounding whitespace is rejected")
+	TEST_ASSERT(!admin_rank_name_available("Unit\nNew Rank", ranks), "A new rank name cannot contain control characters")
+	TEST_ASSERT(!admin_rank_name_available("Unit\rNew Rank", ranks) && !admin_rank_name_available("Unit\tNew Rank", ranks), "CR and TAB are also forbidden inside a rank name")
+	TEST_ASSERT(!admin_rank_name_available(repeat_string(33, "a"), ranks), "A new name must fit the existing SQL column")
+	TEST_ASSERT(admin_rank_name_available("Unit New Rank", ranks), "A distinct ordinary name remains available")
+	TEST_ASSERT(admin_rank_matches_permissions(existing, R_ADMIN, R_BAN, R_PERMISSIONS), "SQL flags must describe the selected rank")
+	TEST_ASSERT(!admin_rank_matches_permissions(existing, R_ADMIN | R_DEBUG, R_BAN, R_PERMISSIONS), "The same name with different SQL rights is not the selected rank")
+	TEST_ASSERT(!admin_rank_matches_permissions(existing, R_ADMIN, R_BAN, R_PERMISSIONS | R_DEBUG), "SQL edit rights are part of rank identity")
+	TEST_ASSERT(admin_rank_permissions_current(existing, R_ADMIN, R_BAN, R_PERMISSIONS), "The exact local snapshot matches the original rank")
+	existing.can_edit_rights |= R_ADMIN
+	TEST_ASSERT(!admin_rank_permissions_current(existing, R_ADMIN, R_BAN, R_PERMISSIONS), "Even another locally allowed mask is a change from the checked snapshot")
+	var/datum/admin_rank/default_rank = allocate(/datum/admin_rank, "unit stored default", 0)
+	TEST_ASSERT(admin_rank_matches_permissions(default_rank, 0, 0, 0), "Legacy zero flags are interpreted exactly like the rank loader's constructor")
+	default_rank.include_rights = 0
+	default_rank.rights = 0
+	TEST_ASSERT(admin_rank_permissions_current(default_rank, 0, 0, 0), "An exact local zero snapshot is valid without constructor normalization")
+	TEST_ASSERT(!admin_rank_matches_permissions(default_rank, 0, 0, 0), "A local zero rank differs from SQL zero flags that reload with default rights")
+
+/datum/unit_test/admin_rank_assignment_checks_storage_before_apply/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank(", "\n/datum/")
+	var/dialogue = findtext(body, "new_rank = input(")
+	var/checked = findtext(body, "!admin_can_assign_rank(rank, R)", dialogue)
+	var/persisted = findtext(body, "!persist_admin_rank(", checked)
+	var/rechecked = findtext(body, "!admin_can_assign_rank(rank, R)", persisted)
+	var/published = findtext(body, "GLOB.admin_ranks += R")
+	var/applied = findtext(body, "D.rank = R")
+	TEST_ASSERT(dialogue && checked > dialogue && persisted > checked && rechecked > persisted && published > rechecked && applied > published, "Assignment must validate the selected rank, persist it, and revalidate before publishing or applying it")
+	TEST_ASSERT(findtext(body, "creating_rank ? !admin_rank_name_available(new_rank) : !(R in GLOB.admin_ranks)"), "The final validation must recheck the current registry")
+	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
+	TEST_ASSERT(findtext(body, "!persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags)"), "The persistence helper must receive the original checked name and masks by value")
+	TEST_ASSERT(findtext(storage, "SELECT `rank`, flags, exclude_flags, can_edit_flags") && findtext(storage, "!creating_rank && query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions("), "Persistent assignment must verify the stored name and every permission mask")
+	TEST_ASSERT(findtext(storage, "AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags"), "The SQL assignment must be conditional on the checked permission masks")
+	TEST_ASSERT(findtext(storage, "unchanged ? query_change_rank.NextRow() : query_change_rank.affected == 1"), "Both an unchanged valid assignment and a conditional update must have a confirmed result")
+	TEST_ASSERT(findtext(storage, "VALUES (:new_rank, :flags, :exclude_flags, :can_edit_flags)"), "New SQL ranks must store the checked masks instead of different default permissions")
