@@ -19,6 +19,7 @@
 
 	if(!CheckAdminHref(href, href_list))
 		return
+	var/client/action_client = owner
 
 	if(href_list["makementor"])
 		makeMentor(href_list["makementor"])
@@ -467,11 +468,16 @@
 	else if(href_list["edit_shuttle_time"])
 		if(!check_rights(R_SERVER))
 			return
-
-		var/timer = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft() ) as num|null
+		var/obj/docking_port/mobile/emergency/shuttle = SSshuttle.emergency
+		if(QDELETED(shuttle))
+			return
+		var/shuttle_mode = shuttle.mode
+		var/timer = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", shuttle.timeLeft() ) as num|null
 		if(!timer)
 			return
-		SSshuttle.emergency.setTimer(timer*10)
+		if(!can_continue_admin_action(action_client, R_SERVER) || QDELETED(shuttle) || SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode)
+			return
+		shuttle.setTimer(timer*10)
 		log_admin("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.")
 		minor_announce("Шаттл эвакуации прибудет через [round(SSshuttle.emergency.timeLeft(600))] минут.")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.</span>")
@@ -514,6 +520,8 @@
 		var/timer = input("Enter new maximum time",, CONFIG_GET(number/midround_antag_time_check)) as num|null
 		if(!timer)
 			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		CONFIG_SET(number/midround_antag_time_check, timer)
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the maximum midround antagonist time to [timer] minutes.</span>")
 		check_antagonists()
@@ -524,6 +532,8 @@
 
 		var/ratio = input("Enter new life ratio",, CONFIG_GET(number/midround_antag_life_check) * 100) as num
 		if(!ratio)
+			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
 		CONFIG_SET(number/midround_antag_life_check, ratio / 100)
 
@@ -545,13 +555,16 @@
 	else if(href_list["delay_round_end"])
 		if(!check_rights(R_SERVER))
 			return
-		if(!SSticker.delay_end)
-			SSticker.admin_delay_notice = input(usr, "Enter a reason for delaying the round end", "Round Delay Reason") as null|text
-			if(isnull(SSticker.admin_delay_notice))
+		var/was_delayed = SSticker.delay_end
+		var/delay_notice
+		if(!was_delayed)
+			delay_notice = input(usr, "Enter a reason for delaying the round end", "Round Delay Reason") as null|text
+			if(isnull(delay_notice))
 				return
-		else
-			SSticker.admin_delay_notice = null
-		SSticker.delay_end = !SSticker.delay_end
+		if(!can_continue_admin_action(action_client, R_SERVER) || SSticker.delay_end != was_delayed)
+			return
+		SSticker.admin_delay_notice = delay_notice
+		SSticker.delay_end = !was_delayed
 		var/reason = SSticker.delay_end ? "for reason: [SSticker.admin_delay_notice]" : "."//laziness
 		var/msg = "[SSticker.delay_end ? "delayed" : "undelayed"] the round end [reason]"
 		log_admin("[key_name(usr)] [msg]")
@@ -566,7 +579,11 @@
 
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] is considering ending the round.</span>")
 		if(alert(usr, "This will end the round, are you SURE you want to do this?", "Confirmation", "Yes", "No") == "Yes")
+			if(!can_continue_admin_action(action_client, R_ADMIN))
+				return
 			if(alert(usr, "Final Confirmation: End the round NOW?", "Confirmation", "Yes", "No") == "Yes")
+				if(!can_continue_admin_action(action_client, R_ADMIN))
+					return
 				message_admins("<span class='adminnotice'>[key_name_admin(usr)] has ended the round.</span>")
 				SSticker.force_ending = 1 //Yeah there we go APC destroyed mission accomplished
 				return

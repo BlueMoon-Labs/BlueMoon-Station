@@ -365,3 +365,56 @@
 	var/refusal = findtext(storage, "if(!changed)", result)
 	var/audit = findtext(storage, "var/log_operation = admin_exists ? \"change admin rank\" : \"add admin\"", refusal)
 	TEST_ASSERT(result > execute && refusal > result && audit > refusal, "Only one accepted assignment may be reported and audited as a new admin")
+
+/datum/unit_test/admin_action_continuation_keeps_session/Run()
+	var/source = read_source_file("code/modules/admin/holder2.dm")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/can_continue_admin_action(", "\n/datum/")
+	TEST_ASSERT_NOTNULL(body, "The suspended-action authorization helper must be readable")
+	for(var/condition in list("QDELETED(src)", "QDELETED(rank)", "!action_client", "owner != action_client", "usr?.client != action_client", "action_client.holder != src"))
+		TEST_ASSERT(findtext(body, condition), "A suspended action must reject a changed or missing session: [condition]")
+	TEST_ASSERT(findtext(body, "return check_rights_for(action_client, rights_required)"), "The action must use the initiating client's current permission flags")
+
+/datum/unit_test/round_control_dialogs_recheck_permissions/Run()
+	for(var/legacy in list(TRUE, FALSE))
+		var/source = read_source_file(legacy ? "code/modules/admin/topic.dm" : "code/modules/admin/check_antagonists.dm")
+		var/handler = _extract_proc_body(source, legacy ? "/datum/admins/Topic(" : "/datum/check_antagonists_ui/ui_act(", "\n/datum/")
+		TEST_ASSERT(findtext(handler, legacy ? "var/client/action_client = owner" : "var/client/action_client = usr.client"), "Every handler must capture the initiating client before prompting")
+		if(!legacy)
+			TEST_ASSERT(findtext(handler, "var/datum/admins/action_holder = action_client.holder"), "The tgui action must also retain the original holder")
+		var/guard_prefix = legacy ? "!can_continue_admin_action" : "!action_holder?.can_continue_admin_action"
+		var/list/cases = list(
+			list("edit_shuttle_time", legacy ? "input(" : "tgui_input_number(", "shuttle.setTimer(", "R_SERVER"),
+			list("alter_midround_time_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_time_check,", "R_ADMIN"),
+			list("alter_midround_life_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_life_check,", "R_ADMIN"),
+			list("delay_round_end", legacy ? "input(" : "tgui_input_text(", "SSticker.admin_delay_notice =", "R_SERVER"),
+			list("end_round", legacy ? "if(alert(usr, \"This will" : "if(tgui_alert(usr, \"Это завершит", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
+			list("end_round", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
+		)
+		for(var/list/test_case in cases)
+			var/action = test_case[1]
+			var/header = legacy ? "\n\telse if(href_list\[\"[action]\"\])" : "\n\t\tif(\"[action]\")"
+			var/branch = _extract_proc_body(handler, header, legacy ? "\n\telse if(" : "\n\t\tif(")
+			TEST_ASSERT_NOTNULL(branch, "The [action] action must be readable")
+			var/prompt = findtext(branch, test_case[2])
+			var/recheck = findtext(branch, "[guard_prefix](action_client, [test_case[4]])", prompt)
+			var/refusal = findtext(branch, "return", recheck)
+			var/effect = findtext(branch, test_case[3], prompt)
+			TEST_ASSERT(prompt && recheck > prompt && refusal > recheck && effect > refusal, "[action] must stop on revoked permissions before its next dialog or state change")
+
+/datum/unit_test/round_control_dialogs_preserve_state/Run()
+	for(var/legacy in list(TRUE, FALSE))
+		var/source = read_source_file(legacy ? "code/modules/admin/topic.dm" : "code/modules/admin/check_antagonists.dm")
+		var/shuttle_header = legacy ? "\n\telse if(href_list\[\"edit_shuttle_time\"\])" : "\n\t\tif(\"edit_shuttle_time\")"
+		var/delay_header = legacy ? "\n\telse if(href_list\[\"delay_round_end\"\])" : "\n\t\tif(\"delay_round_end\")"
+		var/next_branch = legacy ? "\n\telse if(" : "\n\t\tif("
+		var/shuttle = _extract_proc_body(source, shuttle_header, next_branch)
+		var/prompt = findtext(shuttle, legacy ? "input(" : "tgui_input_number(")
+		var/recheck = findtext(shuttle, "SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode", prompt)
+		var/effect = findtext(shuttle, "shuttle.setTimer(", recheck)
+		TEST_ASSERT(prompt && recheck > prompt && effect > recheck && findtext(shuttle, "QDELETED(shuttle)", prompt), "An old shuttle dialog must not change another shuttle or a later phase")
+		var/delay = _extract_proc_body(source, delay_header, next_branch)
+		TEST_ASSERT(!findtext(delay, "SSticker.admin_delay_notice = input(") && !findtext(delay, "SSticker.admin_delay_notice = tgui_input_text("), "The prompt must store its unaccepted result locally")
+		var/state_check = findtext(delay, "SSticker.delay_end != was_delayed")
+		var/reason_write = findtext(delay, "SSticker.admin_delay_notice = delay_notice")
+		var/delay_write = findtext(delay, "SSticker.delay_end = !was_delayed")
+		TEST_ASSERT(state_check && reason_write > state_check && delay_write > reason_write, "A stale delay dialog cannot write a reason or toggle newer round state")
