@@ -372,8 +372,9 @@
 				return
 			// The write succeeded even if the session or live holder changed during SQL.
 			log_admin("[editor_ckey] removed [admin_ckey] from the admin database.")
-			if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove") || !admin_can_manage_db_target(rank, stored, D == src))
-				return
+		// Complete the accepted removal even if its editor disconnected; preserve a newer holder.
+		if(!admin_permission_target_current(admin_ckey, D, expected_rank))
+			return
 		GLOB.admin_datums -= admin_ckey
 		GLOB.deadmins -= admin_ckey
 		if(D)
@@ -505,7 +506,8 @@
 			qdel(R)
 		return
 	var/rank_unchanged = !QDELETED(R) && R.name == new_rank && admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags)
-	if(!can_edit_permissions(use_db) || !can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank") || !admin_can_assign_rank(rank, R) || !rank_unchanged || (creating_rank ? !admin_rank_name_available(new_rank) : !(R in GLOB.admin_ranks)))
+	// A committed assignment is no longer conditional on the editor's session.
+	if((!use_db && (!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank") || !admin_can_assign_rank(rank, R))) || !admin_permission_target_current(admin_ckey, D, expected_rank) || !rank_unchanged || (creating_rank ? !admin_rank_name_available(new_rank) : !(R in GLOB.admin_ranks)))
 		if(creating_rank)
 			qdel(R)
 		return
@@ -636,6 +638,20 @@
 	log_admin("[editor_ckey]: [log_message][logged ? "" : " (database audit insert failed)"].")
 	return TRUE
 
+/// Complete an accepted SQL update without its editor; do not overwrite a newer local change.
+/proc/apply_committed_admin_flags(list/affected_ranks, rank_name, expected_flags, expected_exclude_flags, expected_can_edit_flags, new_flags, new_exclude_flags, new_can_edit_flags)
+	. = list()
+	if(IsAdminAdvancedProcCall())
+		return
+	for(var/datum/admin_rank/R in affected_ranks)
+		if(QDELETED(R) || R.name != rank_name || !admin_rank_permissions_current(R, expected_flags, expected_exclude_flags, expected_can_edit_flags))
+			continue
+		R.rights = new_flags & ~new_exclude_flags
+		R.exclude_rights = new_exclude_flags
+		R.include_rights = new_flags
+		R.can_edit_rights = new_can_edit_flags
+		. += R
+
 /datum/admins/proc/change_admin_flags(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
 	if(!can_edit_permissions(use_db))
 		return
@@ -717,6 +733,19 @@
 		qdel(query_change_rank_flags)
 		if(!changed)
 			return
+		// Reconcile live permissions before the separate audit query can suspend again.
+		var/list/applied_ranks = apply_committed_admin_flags(affected_ranks, rank_name, expected_flags, expected_exclude_flags, expected_can_edit_flags, new_flags, new_exclude_flags, new_can_edit_flags)
+		for(var/i in GLOB.admin_datums+GLOB.deadmins)
+			var/datum/admins/A = GLOB.admin_datums[i]
+			if(!A)
+				A = GLOB.deadmins[i]
+			if(QDELETED(A) || !(A.rank in applied_ranks))
+				continue
+			// Updating a deadmined rank must not reactivate its holder.
+			var/client/C = A.owner
+			if(C)
+				A.disassociate()
+				A.associate(C)
 		var/log_message = "Permissions of [rank_name] changed from[rights2text(old_flags," ")][rights2text(old_exclude_flags," ", "-")][rights2text(old_can_edit_flags," ", "*")] to[rights2text(new_flags," ")][rights2text(new_exclude_flags," ", "-")][rights2text(new_can_edit_flags," ", "*")]"
 		var/datum/db_query/query_change_rank_flags_log = SSdbcore.NewQuery({"
 			INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
@@ -725,30 +754,6 @@
 		var/logged = query_change_rank_flags_log.warn_execute()
 		qdel(query_change_rank_flags_log)
 		log_admin("[editor_ckey] changed database flags for [rank_name][logged ? "" : " (database audit insert failed)"].")
-		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
-			return
-		for(var/datum/admin_rank/R in GLOB.admin_ranks)
-			if(R.name == rank_name && !(R in affected_ranks))
-				return
-		for(var/datum/admin_rank/R in affected_ranks)
-			if(!admin_rank_permissions_current(R, expected_flags, expected_exclude_flags, expected_can_edit_flags))
-				return
-		for(var/datum/admin_rank/R in affected_ranks)
-			R.rights = new_flags & ~new_exclude_flags
-			R.exclude_rights = new_exclude_flags
-			R.include_rights = new_flags
-			R.can_edit_rights = new_can_edit_flags
-		for(var/i in GLOB.admin_datums+GLOB.deadmins)
-			var/datum/admins/A = GLOB.admin_datums[i]
-			if(!A)
-				A = GLOB.deadmins[i]
-				if (!A)
-					continue
-			if(A.rank.name != D.rank.name)
-				continue
-			var/client/C = GLOB.directory[A.target]
-			A.disassociate()
-			A.associate(C)
 	else
 		var/datum/admin_rank/new_rank = D.rank
 		if(!findtext(D.rank.name, "([admin_ckey])"))
@@ -789,6 +794,10 @@
 /datum/admins/proc/can_remove_rank(rank_name, flags, exclude_flags, can_edit_flags)
 	if(!can_edit_permissions(TRUE) || CONFIG_GET(flag/load_legacy_ranks_only) || !admin_can_delete_rank(rank, flags, exclude_flags, can_edit_flags))
 		return FALSE
+	return admin_rank_deletion_current(rank_name, flags, exclude_flags, can_edit_flags)
+
+/// Local cache cleanup after an accepted deletion depends on current holders, not its editor.
+/proc/admin_rank_deletion_current(rank_name, flags, exclude_flags, can_edit_flags)
 	var/list/protected = list()
 	if(!CONFIG_GET(flag/admin_legacy_system) && CONFIG_GET(flag/protect_legacy_ranks))
 		protected = GLOB.protected_ranks
@@ -847,7 +856,7 @@
 		to_chat(usr, span_warning("No rank was removed. It may have changed or become assigned; refresh the permissions panel."), confidential = TRUE)
 		return
 	// Remove the unused local cache entry so a later assignment cannot recreate it.
-	if(can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
+	if(admin_rank_deletion_current(admin_rank, flags, exclude_flags, can_edit_flags))
 		for(var/datum/admin_rank/R in GLOB.admin_ranks.Copy())
 			if(R.name == admin_rank)
 				GLOB.admin_ranks -= R
