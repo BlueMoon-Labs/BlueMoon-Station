@@ -722,6 +722,7 @@
 /// BLUEMOON TESTS
 #include "admin_log_viewer.dm"
 #include "staff_href_security.dm"
+#include "login_ban_security.dm"
 #include "atom_hud_membership.dm"
 #include "atom_hud_perf.dm"
 #include "atom_hud_z_groups.dm"

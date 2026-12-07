@@ -93,26 +93,7 @@
 			key_cache[key] = 0
 			return
 
-		var/ipquery = ""
-		var/cidquery = ""
-		if(address)
-			ipquery = " OR ip = INET_ATON('[address]') "
-
-		if(computer_id)
-			cidquery = " OR computerid = '[computer_id]' "
-
-		var/datum/db_query/query_ban_check = SSdbcore.NewQuery({"
-			SELECT IFNULL((SELECT byond_key
-			FROM [format_table_name("player")]
-			WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey),
-				IFNULL((SELECT byond_key FROM [format_table_name("player")]
-				WHERE [format_table_name("player")].ckey = [format_table_name("ban")].a_ckey), a_ckey), reason, expiration_time, duration, bantime, bantype, id, round_id FROM [format_table_name("ban")]
-				WHERE (ckey = :ckey [ipquery] [cidquery])
-					AND (bantype = 'PERMABAN' OR bantype = 'ADMIN_PERMABAN' OR ((bantype = 'TEMPBAN' OR bantype = 'ADMIN_TEMPBAN')
-					AND expiration_time > Now())) AND isnull(unbanned)
-			"}, list(
-				"ckey" = ckey
-			))
+		var/datum/db_query/query_ban_check = new_login_ban_query(ckey, address, computer_id)
 		if(!query_ban_check.Execute(async = TRUE))
 			qdel(query_ban_check)
 			key_cache[key] = 0
@@ -237,6 +218,23 @@
 
 	key_cache[key] = 0
 	return .
+
+/// Builds the same parameterized query for login checks and client telemetry.
+/proc/new_login_ban_query(ban_ckey, address, computer_id)
+	return SSdbcore.NewQuery({"
+		SELECT IFNULL((SELECT byond_key
+		FROM [format_table_name("player")]
+		WHERE [format_table_name("player")].ckey = [format_table_name("ban")].ckey), ckey),
+			IFNULL((SELECT byond_key FROM [format_table_name("player")]
+			WHERE [format_table_name("player")].ckey = [format_table_name("ban")].a_ckey), a_ckey), reason, expiration_time, duration, bantime, bantype, id, round_id FROM [format_table_name("ban")]
+			WHERE (ckey = :ckey OR ip = INET_ATON(:address) OR computerid = :computer_id)
+				AND (bantype = 'PERMABAN' OR bantype = 'ADMIN_PERMABAN' OR ((bantype = 'TEMPBAN' OR bantype = 'ADMIN_TEMPBAN')
+				AND expiration_time > Now())) AND isnull(unbanned)
+		"}, list(
+			"ckey" = ban_ckey,
+			"address" = address,
+			"computer_id" = "[computer_id]",
+		))
 
 /proc/restore_stickybans()
 	for (var/banned_ckey in GLOB.stickybanadmintexts)
