@@ -157,3 +157,13 @@
 	TEST_ASSERT(is_browser_web_link("HTTP://example.invalid:8080/"), "HTTP links and ports remain supported")
 	for(var/non_web in list(null, "", "example.invalid", "ftp://example.invalid", "https:///report", "https://example.invalid/with spaces", "https://example.invalid/\n"))
 		TEST_ASSERT(!is_browser_web_link(non_web), "The external link handler requires a complete HTTP(S) URL")
+
+/datum/unit_test/legacy_zoom_uses_topic_rate_limits/Run()
+	var/source = read_source_file("code/modules/client/client_procs.dm")
+	var/body = _extract_proc_body(source, "/client/Topic(href, href_list, hsrc)", "\n/client/")
+	TEST_ASSERT_NOTNULL(body, "The legacy Topic handler must be readable")
+	var/minute_limit = findtext(body, "topiclimiter\[MINUTE_COUNT\] > mtl")
+	var/second_limit = findtext(body, "topiclimiter\[SECOND_COUNT\] > stl")
+	var/legacy_zoom = findtext(body, {"href_list\["legacy_zoom_set"\]"})
+	var/statbrowser_zoom = findtext(body, {"href_list\["statbrowser_zoom_save"\]"})
+	TEST_ASSERT(minute_limit && second_limit && min(legacy_zoom, statbrowser_zoom) > max(minute_limit, second_limit), "Both zoom settings must be behind the configured legacy Topic limits")
