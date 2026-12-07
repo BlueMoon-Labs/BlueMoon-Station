@@ -1592,6 +1592,7 @@
 	else if(href_list["messageedits"])
 		if(!check_rights(R_ADMIN))
 			return
+		var/client/action_client = owner
 		var/datum/db_query/query_get_message_edits = SSdbcore.NewQuery(
 			"SELECT edits FROM [format_table_name("messages")] WHERE id = :message_id",
 			list("message_id" = href_list["messageedits"])
@@ -1599,10 +1600,13 @@
 		if(!query_get_message_edits.warn_execute())
 			qdel(query_get_message_edits)
 			return
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			qdel(query_get_message_edits)
+			return
 		if(query_get_message_edits.NextRow())
 			var/edit_log = query_get_message_edits.item[1]
 			if(!QDELETED(usr))
-				var/datum/browser/browser = new(usr, "Note edits", "Note edits")
+				var/datum/browser/browser = new(action_client, "Note edits", "Note edits")
 				browser.set_content(jointext(edit_log, ""))
 				browser.open()
 		qdel(query_get_message_edits)

@@ -442,8 +442,19 @@
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_message_secret)
 
+/// Own-account views retain their existing access; other views belong to the original sensitive-data session.
+/proc/can_continue_message_browse(client/action_client, datum/admins/action_holder, own_account)
+	if(!action_client || QDELETED(usr) || usr.client != action_client)
+		return FALSE
+	if(own_account)
+		return TRUE
+	return action_holder?.can_continue_admin_action(action_client, R_SENSITIVE)
+
 /proc/browse_messages(type, target_ckey, index, linkless = FALSE, filter, agegate = FALSE)
-	if((!usr || (target_ckey != usr.ckey)) && !check_rights(R_SENSITIVE))
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	var/own_account = action_client && target_ckey == action_client.ckey
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
 		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
@@ -490,8 +501,12 @@
 		if(!query_get_type_messages.warn_execute())
 			qdel(query_get_type_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_get_type_messages)
+			return
 		while(query_get_type_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_get_type_messages)
 				return
 			var/id = query_get_type_messages.item[1]
 			var/t_key = query_get_type_messages.item[2]
@@ -540,12 +555,16 @@
 		if(!query_get_messages.warn_execute())
 			qdel(query_get_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_get_messages)
+			return
 		var/list/messagedata = list()
 		var/list/watchdata = list()
 		var/list/notedata = list()
 		var/skipped = 0
 		while(query_get_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_get_messages)
 				return
 			type = query_get_messages.item[1]
 			if(type == "memo")
@@ -620,6 +639,9 @@
 			if(!query_get_message_key.warn_execute())
 				qdel(query_get_message_key)
 				return
+			if(!can_continue_message_browse(action_client, action_holder, own_account))
+				qdel(query_get_message_key)
+				return
 			if(query_get_message_key.NextRow())
 				target_key = query_get_message_key.item[1]
 			qdel(query_get_message_key)
@@ -674,8 +696,12 @@
 		if(!query_list_messages.warn_execute())
 			qdel(query_list_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_list_messages)
+			return
 		while(query_list_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_list_messages)
 				return
 			var/index_ckey = query_list_messages.item[1]
 			var/index_key = query_list_messages.item[2]
@@ -686,10 +712,15 @@
 	else if(!type && !target_ckey && !index)
 		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
 		output += ruler
-	var/datum/browser/browser = new(usr, "Note panel", "Manage player notes", 1000, 500)
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
+		return
+	var/datum/browser/browser = new(action_client, "Note panel", "Manage player notes", 1000, 500)
 	var/datum/asset/notes_assets = get_asset_datum(/datum/asset/simple/notes)
-	notes_assets.send(usr.client)
+	notes_assets.send(action_client)
 	browser.set_content(jointext(output, ""))
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
+		qdel(browser)
+		return
 	browser.open()
 
 /proc/get_message_output(type, target_ckey)
