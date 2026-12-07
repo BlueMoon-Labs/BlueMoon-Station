@@ -5,6 +5,7 @@
 	var/ready_reward_pending = FALSE
 	///Referenced when you want to delete the new_player later on in the code.
 	var/spawning = 0
+	var/latejoin_pending = FALSE
 
 	flags_1 = NONE
 
@@ -394,15 +395,8 @@
 	var/datum/job/job = SSjob.GetJob(rank)
 	if(!job || !client)
 		return JOB_UNAVAILABLE_GENERIC
-	if((job.current_positions >= job.total_positions) && job.total_positions != -1)
-		if(job.title == "Assistant")
-			// New players can exceed the Assistant slot cap; other eligibility checks still apply.
-			if(!isnum(client.player_age) || client.player_age > 14)
-				for(var/datum/job/J in SSjob.occupations)
-					if(J && J.current_positions < J.total_positions && J.title != job.title)
-						return JOB_UNAVAILABLE_SLOTFULL
-		else
-			return JOB_UNAVAILABLE_SLOTFULL
+	if(!SSjob.has_latejoin_slot(job, client))
+		return JOB_UNAVAILABLE_SLOTFULL
 	if(jobban_isbanned(src,rank))
 		return JOB_UNAVAILABLE_BANNED
 	if(QDELETED(src) || !client)
@@ -420,6 +414,18 @@
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
+	if(!client || spawning || latejoin_pending)
+		return FALSE
+	var/datum/weakref/client_ref = WEAKREF(client)
+	latejoin_pending = TRUE
+	try
+		. = perform_late_spawn(rank, client_ref)
+	catch(var/exception/failure)
+		latejoin_pending = FALSE
+		throw failure
+	latejoin_pending = FALSE
+
+/mob/dead/new_player/proc/perform_late_spawn(rank, datum/weakref/client_ref)
 	var/error = IsJobUnavailable(rank, latejoin = TRUE)
 	if(error != JOB_AVAILABLE)
 		alert(src, get_job_unavailable_error_message(error, rank))
@@ -444,24 +450,38 @@
 
 		if(CONFIG_GET(flag/arrivals_shuttle_require_undocked))
 			SSshuttle.arrivals.RequireUndocked(src)
-			if(QDELETED(src) || !client || SSticker.late_join_disabled)
+			if(QDELETED(src) || !client || client != client_ref.resolve() || SSticker.late_join_disabled)
 				return FALSE
 			error = IsJobUnavailable(rank, latejoin = TRUE)
 			if(error != JOB_AVAILABLE)
 				alert(src, get_job_unavailable_error_message(error, rank))
 				return FALSE
-		arrivals_docked = SSshuttle.arrivals.mode != SHUTTLE_CALL
+		arrivals_docked = SSshuttle.arrivals?.mode != SHUTTLE_CALL
 
+	if(QDELETED(src) || !client || client != client_ref.resolve())
+		return FALSE
+	var/datum/job/job = SSjob.GetJob(rank)
+	var/datum/mind/joining_mind = mind
+	var/previous_role = joining_mind?.assigned_role
+	var/was_unassigned = src in SSjob.unassigned
 	if(!SSjob.AssignRole(src, rank, latejoin = TRUE))
+		return FALSE
+
+	var/mob/living/character = create_character(TRUE, defer_render = TRUE)
+	if(!character)
+		if(!QDELETED(job))
+			job.current_positions--
+		if(!QDELETED(joining_mind) && joining_mind.assigned_role == rank)
+			joining_mind.assigned_role = previous_role
+		if(was_unassigned && !QDELETED(src))
+			SSjob.unassigned |= src
 		return FALSE
 
 	//Remove the player from the join queue if he was in one and reset the timer
 	SSticker.queued_players -= src
 	SSticker.queue_delay = 4
 
-	var/mob/living/character = create_character(TRUE, defer_render = TRUE)	//creates the human and transfers vars and mind
 	var/mob/living/carbon/human/spawned_body = character
-	var/datum/job/job = SSjob.GetJob(rank)
 
 	var/equip = SSjob.EquipRank(character, rank, TRUE)
 	job.after_latejoin_spawn(character)
@@ -550,6 +570,9 @@
 	open_job_menu()
 
 /mob/dead/new_player/proc/create_character(transfer_after, defer_render = FALSE)
+	if(!client)
+		return
+	var/datum/weakref/client_ref = WEAKREF(client)
 	spawning = 1
 	close_spawn_windows()
 
@@ -560,8 +583,11 @@
 	var/frn = CONFIG_GET(flag/force_random_names)
 	if(!frn)
 		frn = jobban_isbanned(src, "appearance")
-		if(QDELETED(src))
-			return
+	if(QDELETED(src) || !client || client != client_ref.resolve())
+		qdel(H)
+		if(!QDELETED(src))
+			spawning = FALSE
+		return
 	if(frn)
 		client.prefs.random_character()
 		client.prefs.real_name = client.prefs.pref_species.random_name(gender,1)
