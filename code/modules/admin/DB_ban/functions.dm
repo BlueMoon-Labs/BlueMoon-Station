@@ -2,7 +2,7 @@
 #define MAX_ADMIN_BANS_PER_HEADMIN 3
 
 //Either pass the mob you wish to ban in the 'banned_mob' attribute, or the banckey, banip and bancid variables. If both are passed, the mob takes priority! If a mob is not passed, banckey is the minimum that needs to be passed! banip and bancid are optional.
-/datum/admins/proc/DB_ban_record(bantype, mob/banned_mob, duration = -1, reason, job = "", bankey = null, banip = null, bancid = null, forced_holder = FALSE, suppress_feedback = FALSE, record_ip = TRUE)
+/datum/admins/proc/DB_ban_record(bantype, mob/banned_mob, duration = -1, reason, job = "", bankey = null, banip = null, bancid = null, forced_holder = FALSE, suppress_feedback = FALSE, record_ip = TRUE, ckey_confirmed = FALSE)
 
 	var/client/action_client = owner
 	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
@@ -90,22 +90,10 @@
 	var/guest_check_key = had_banned_mob && (banned_mob.key || banned_mob.mind?.key)
 	var/banned_mob_guest_key = guest_check_key && IsGuestKey(guest_check_key)
 	banned_mob = null
-	var/datum/db_query/query_add_ban_get_ckey = SSdbcore.NewQuery({"
-		SELECT 1
-		FROM [format_table_name("player")]
-		WHERE ckey = :ckey"},
-		list("ckey" = ckey))
-	if(!query_add_ban_get_ckey.warn_execute())
-		qdel(query_add_ban_get_ckey)
-		return "Failed DB get key"
-	var/seen_before = query_add_ban_get_ckey.NextRow()
-	qdel(query_add_ban_get_ckey)
-	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
-		return "Not enough rights"
-	if(!seen_before)
-		if(!had_banned_mob || (had_banned_mob && !banned_mob_guest_key))
-			if(!forced_holder && alert(usr, "[bankey] has not been seen before, are you sure you want to create a ban for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
-				return "Canceled"
+	if(!ckey_confirmed)
+		var/confirmation = confirm_ban_ckey(bankey, banned_mob_guest_key, forced_holder)
+		if(confirmation != TRUE)
+			return confirmation
 	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
 		return "Not enough rights"
 
@@ -204,6 +192,30 @@
 			AH.Resolve()	//with prejudice
 		if(banned_client && banned_client.ckey == ckey)
 			qdel(banned_client)
+	return TRUE
+
+/// Ask before either ban store is written; a committed legacy ban must never prompt again.
+/datum/admins/proc/confirm_ban_ckey(bankey, guest_key = FALSE, forced_holder = FALSE)
+	var/client/action_client = owner
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
+	var/datum/db_query/query_add_ban_get_ckey = SSdbcore.NewQuery({"
+		SELECT 1
+		FROM [format_table_name("player")]
+		WHERE ckey = :ckey"},
+		list("ckey" = ckey(bankey)))
+	if(!query_add_ban_get_ckey.warn_execute())
+		qdel(query_add_ban_get_ckey)
+		return "Failed DB get key"
+	var/seen_before = query_add_ban_get_ckey.NextRow()
+	qdel(query_add_ban_get_ckey)
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
+	if(!seen_before && !guest_key && !forced_holder)
+		if(alert(usr, "[bankey] has not been seen before, are you sure you want to create a ban for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
+			return "Canceled"
+	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
+		return "Not enough rights"
 	return TRUE
 
 /datum/admins/proc/DB_ban_unban(ckey, bantype, job = "")

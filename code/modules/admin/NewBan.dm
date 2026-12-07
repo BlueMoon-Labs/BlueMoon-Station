@@ -25,12 +25,16 @@ GLOBAL_PROTECT(Banlist)
 	var/target_ckey = expected["ckey"]
 	var/legacy = CONFIG_GET(flag/ban_legacy_system)
 	var/legacy_ip = permanent && record_ip ? address : null
+	var/db_result
+	if(legacy)
+		db_result = SSdbcore.Connect() ? confirm_ban_ckey(target_ckey, IsGuestKey(target.key || target.mind?.key)) : "DB Connect issue"
+		if(db_result == "Canceled" || db_result == "Not enough rights" || !can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+			return FALSE
 	if(legacy && !AddBan(target_ckey, computerid, reason, admin_ckey, !permanent, permanent ? 0 : duration, legacy_ip))
 		return FALSE
-	var/db_result
 	// SQL is optional after a committed legacy ban; never retarget it after a wait.
-	if(!legacy || can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
-		db_result = DB_ban_record(permanent ? BANTYPE_PERMA : BANTYPE_TEMP, target, permanent ? -1 : duration, reason, record_ip = record_ip)
+	if(!legacy || (db_result == TRUE && can_continue_new_ban(action_client, target, expected, protect_disconnected_admins)))
+		db_result = DB_ban_record(permanent ? BANTYPE_PERMA : BANTYPE_TEMP, target, permanent ? -1 : duration, reason, record_ip = record_ip, ckey_confirmed = legacy)
 	if(!legacy && db_result != TRUE)
 		return FALSE
 	if(!legacy)

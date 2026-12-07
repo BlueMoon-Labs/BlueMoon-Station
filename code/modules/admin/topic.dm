@@ -1623,6 +1623,7 @@
 		var/client/target_client = M.client
 		var/datum/admin_help/target_ticket = target_client?.current_ticket
 		var/admin_key = action_client.key
+		var/admin_ckey = action_client.ckey
 		var/actor_log = key_name(action_client)
 		var/actor_admin = key_name_admin(action_client)
 		var/target_log = key_name(M)
@@ -1652,11 +1653,11 @@
 					to_chat(target_client, "<span class='danger'>To try to resolve this matter head to [bran]</span>")
 				else
 					to_chat(target_client, "<span class='danger'>No ban appeals URL has been set.</span>")
-				log_admin_private("[actor_log] has banned [target_log].\nReason: [target_log]\nThis will be removed in [mins] minutes.")
+				log_admin_private("[actor_log] has banned [target_log].\nReason: [reason]\nThis will be removed in [mins] minutes.")
 				var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis will be removed in [mins] minutes.</span>"
 				message_admins(msg)
 				if(!QDELETED(target_ticket))
-					target_ticket.Resolve()
+					target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 				if(target_client)
 					qdel(target_client)
 			if("Нет")
@@ -1681,7 +1682,7 @@
 				var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis is a permanent ban.</span>"
 				message_admins(msg)
 				if(!QDELETED(target_ticket))
-					target_ticket.Resolve()
+					target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 				if(target_client)
 					qdel(target_client)
 			if("Отмена")

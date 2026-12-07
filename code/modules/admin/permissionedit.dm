@@ -160,21 +160,27 @@
 		return isnull(expected_rank)
 	return !QDELETED(expected) && expected.target == admin_ckey && (!check_rank || (!QDELETED(expected_rank) && expected.rank == expected_rank))
 
-/// Keep one target's SQL write and live completion together, including audit waits.
-/datum/admins/proc/run_admin_permission_change(admin_ckey, datum/callback/change)
+/// Lock only persistence and live completion, including shared ranks and audit waits.
+/datum/admins/proc/run_admin_permission_change(admin_ckey, datum/callback/change, list/rank_names)
 	if(!can_edit_permissions())
 		return FALSE
 	var/static/list/in_progress = list()
-	if(in_progress[admin_ckey])
-		to_chat(usr, span_warning("This admin already has a permission change in progress. Try again after it finishes."), confidential = TRUE)
-		return FALSE
-	in_progress[admin_ckey] = TRUE
+	var/list/lock_keys = list("admin:[admin_ckey]")
+	for(var/rank_name in rank_names)
+		if(istext(rank_name))
+			lock_keys |= "rank:[lowertext(trim(rank_name))]"
+	for(var/lock_key in lock_keys)
+		if(in_progress[lock_key])
+			to_chat(usr, span_warning("Изменение прав этого администратора или ранга уже выполняется. Повторите попытку после его завершения."), confidential = TRUE)
+			return FALSE
+	for(var/lock_key in lock_keys)
+		in_progress[lock_key] = TRUE
 	try
 		. = change.Invoke()
 	catch(var/exception/error)
-		in_progress -= admin_ckey
+		in_progress -= lock_keys
 		throw error
-	in_progress -= admin_ckey
+	in_progress -= lock_keys
 
 /datum/admins/proc/can_edit_admin_target(admin_ckey, datum/admins/D, datum/admin_rank/expected_rank, use_db, operation)
 	if(!can_edit_permissions(use_db) || !admin_permission_target_current(admin_ckey, D, expected_rank))
@@ -345,9 +351,6 @@
 	return stored
 
 /datum/admins/proc/remove_admin(admin_ckey, admin_key, use_db, datum/admins/D)
-	return run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(remove_admin_locked), admin_ckey, admin_key, use_db, D))
-
-/datum/admins/proc/remove_admin_locked(admin_ckey, admin_key, use_db, datum/admins/D)
 	if(!can_edit_permissions(use_db))
 		return
 	if(!D)
@@ -362,57 +365,63 @@
 		stored = read_admin_db_target(admin_ckey)
 		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove") || !admin_can_manage_db_target(rank, stored, D == src))
 			return
-	if(alert("Are you sure you want to remove [admin_ckey]?","Confirm Removal","Do it","Cancel") == "Do it")
-		if(!can_edit_permissions(use_db))
+	if(alert("Are you sure you want to remove [admin_ckey]?","Confirm Removal","Do it","Cancel") != "Do it")
+		return
+	if(!can_edit_permissions(use_db) || !can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
+		return
+	return run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(remove_admin_locked), admin_ckey, admin_key, use_db, D, expected_rank, stored))
+
+/datum/admins/proc/remove_admin_locked(admin_ckey, admin_key, use_db, datum/admins/D, datum/admin_rank/expected_rank, list/stored)
+	if(!can_edit_permissions(use_db))
+		return
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
+		return
+	var/editor_ckey = owner.ckey
+	var/editor_address = owner.address
+	var/m1 = "[key_name_admin(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
+	var/m2 = "[key_name(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
+	if(use_db)
+		if(!admin_can_manage_db_target(rank, stored, D == src))
 			return
-		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
-			return
-		var/editor_ckey = owner.ckey
-		var/editor_address = owner.address
-		var/m1 = "[key_name_admin(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
-		var/m2 = "[key_name(usr)] removed [admin_key] from the admins list [use_db ? "permanently" : "temporarily"]"
-		if(use_db)
-			if(!admin_can_manage_db_target(rank, stored, D == src))
-				return
-			var/datum/db_query/query_remove_admin = SSdbcore.NewQuery({"
-				DELETE a FROM [format_table_name("admin")] AS a
-				LEFT JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = a.`rank`
-				WHERE a.ckey = :ckey AND a.`rank` = :old_rank
-				AND ((:rank_exists = 0 AND r.`rank` IS NULL) OR (:rank_exists = 1
-				AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags))
-			"}, list("ckey" = admin_ckey, "old_rank" = stored["rank"], "rank_exists" = stored["rank_exists"], "flags" = stored["flags"], "exclude_flags" = stored["exclude_flags"], "can_edit_flags" = stored["can_edit_flags"]))
-			if(!query_remove_admin.warn_execute())
-				qdel(query_remove_admin)
-				return
-			var/removed = query_remove_admin.affected == 1
+		var/datum/db_query/query_remove_admin = SSdbcore.NewQuery({"
+			DELETE a FROM [format_table_name("admin")] AS a
+			LEFT JOIN [format_table_name("admin_ranks")] AS r ON r.`rank` = a.`rank`
+			WHERE a.ckey = :ckey AND a.`rank` = :old_rank
+			AND ((:rank_exists = 0 AND r.`rank` IS NULL) OR (:rank_exists = 1
+			AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags))
+		"}, list("ckey" = admin_ckey, "old_rank" = stored["rank"], "rank_exists" = stored["rank_exists"], "flags" = stored["flags"], "exclude_flags" = stored["exclude_flags"], "can_edit_flags" = stored["can_edit_flags"]))
+		if(!query_remove_admin.warn_execute())
 			qdel(query_remove_admin)
-			if(!removed)
-				to_chat(usr, span_warning("No stored admin was removed. Refresh the permissions panel."), confidential = TRUE)
-				return
-			// The write succeeded even if the session or live holder changed during SQL.
-			log_admin("[editor_ckey] removed [admin_ckey] from the admin database.")
-		// Complete the accepted removal even if its editor disconnected; preserve a newer holder.
-		if(admin_permission_target_current(admin_ckey, D, expected_rank, check_rank = !use_db))
-			GLOB.admin_datums -= admin_ckey
-			GLOB.deadmins -= admin_ckey
-			if(D)
-				D.disassociate()
-			message_admins(m1)
-			log_admin(m2)
-		else if(!use_db)
 			return
-		if(use_db)
-			var/datum/db_query/query_add_rank_log = SSdbcore.NewQuery({"
-				INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
-				VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'remove admin', :admin_ckey, CONCAT('Admin removed: ', :admin_ckey))
-			"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "admin_ckey" = admin_ckey))
-			var/logged = query_add_rank_log.warn_execute()
-			qdel(query_add_rank_log)
-			if(!logged)
-				log_admin("[editor_ckey]'s database audit insert for removal of [admin_ckey] failed.")
-			// A replacement holder must not have its displayed rank reset by this old removal.
-			if(admin_permission_target_current(admin_ckey, null, null))
-				sync_lastadminrank(admin_ckey, admin_key)
+		var/removed = query_remove_admin.affected == 1
+		qdel(query_remove_admin)
+		if(!removed)
+			to_chat(usr, span_warning("No stored admin was removed. Refresh the permissions panel."), confidential = TRUE)
+			return
+		// The write succeeded even if the session or live holder changed during SQL.
+		log_admin("[editor_ckey] removed [admin_ckey] from the admin database.")
+	// Complete the accepted removal even if its editor disconnected; preserve a newer holder.
+	if(admin_permission_target_current(admin_ckey, D, expected_rank, check_rank = !use_db))
+		GLOB.admin_datums -= admin_ckey
+		GLOB.deadmins -= admin_ckey
+		if(D)
+			D.disassociate()
+		message_admins(m1)
+		log_admin(m2)
+	else if(!use_db)
+		return
+	if(use_db)
+		var/datum/db_query/query_add_rank_log = SSdbcore.NewQuery({"
+			INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
+			VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'remove admin', :admin_ckey, CONCAT('Admin removed: ', :admin_ckey))
+		"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "admin_ckey" = admin_ckey))
+		var/logged = query_add_rank_log.warn_execute()
+		qdel(query_add_rank_log)
+		if(!logged)
+			log_admin("[editor_ckey]'s database audit insert for removal of [admin_ckey] failed.")
+		// A replacement holder must not have its displayed rank reset by this old removal.
+		if(admin_permission_target_current(admin_ckey, null, null))
+			sync_lastadminrank(admin_ckey, admin_key)
 
 /datum/admins/proc/force_readmin(admin_key, datum/admins/D)
 	if(!D || !D.deadmined)
@@ -476,9 +485,6 @@
 	return !(changed_flags & ~editor.can_edit_rights)
 
 /datum/admins/proc/change_admin_rank(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
-	return run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(change_admin_rank_locked), admin_ckey, admin_key, use_db, D, legacy_only))
-
-/datum/admins/proc/change_admin_rank_locked(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
 	if(!can_edit_permissions(use_db))
 		return
 	if(!D)
@@ -522,6 +528,13 @@
 	var/checked_flags = R.include_rights
 	var/checked_exclude_flags = R.exclude_rights
 	var/checked_can_edit_flags = R.can_edit_rights
+	. = run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(change_admin_rank_locked), admin_ckey, admin_key, use_db, D, expected_rank, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags), list(expected_rank?.name, new_rank))
+	if(creating_rank && !QDELETED(R) && !(R in GLOB.admin_ranks))
+		qdel(R)
+
+/datum/admins/proc/change_admin_rank_locked(admin_ckey, admin_key, use_db, datum/admins/D, datum/admin_rank/expected_rank, datum/admin_rank/R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags)
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank)
+		return
 	var/m1 = "[key_name_admin(usr)] edited the admin rank of [admin_key] to [new_rank] [use_db ? "permanently" : "temporarily"]"
 	var/m2 = "[key_name(usr)] edited the admin rank of [admin_key] to [new_rank] [use_db ? "permanently" : "temporarily"]"
 	if(use_db && !persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags, D, expected_rank))
@@ -683,9 +696,6 @@
 		. += R
 
 /datum/admins/proc/change_admin_flags(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
-	return run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(change_admin_flags_locked), admin_ckey, admin_key, use_db, D, legacy_only))
-
-/datum/admins/proc/change_admin_flags_locked(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
 	if(!can_edit_permissions(use_db))
 		return
 	var/datum/admin_rank/expected_rank = D?.rank
@@ -710,6 +720,11 @@
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 		return
 	if(new_flags == expected_flags && new_exclude_flags == expected_exclude_flags && new_can_edit_flags == expected_can_edit_flags)
+		return
+	return run_admin_permission_change(admin_ckey, CALLBACK(src, PROC_REF(change_admin_flags_locked), admin_ckey, admin_key, use_db, D, legacy_only, expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags, new_flags, new_exclude_flags, new_can_edit_flags), list(expected_rank.name))
+
+/datum/admins/proc/change_admin_flags_locked(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only, datum/admin_rank/expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags, new_flags, new_exclude_flags, new_can_edit_flags)
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 		return
 	var/persistent = use_db && !legacy_only
 	var/m1 = "[key_name_admin(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"

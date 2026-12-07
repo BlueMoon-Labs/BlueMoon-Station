@@ -7,8 +7,8 @@
 		var/query = findtext(body, "SSdbcore.NewQuery(")
 		TEST_ASSERT(snapshot && guard > snapshot && query > guard, "[proc_name] must bind its initiating client and current holder before querying")
 	var/list/cases = list(
-		list("DB_ban_record", "query_add_ban_get_ckey.NextRow()", "var/a_key"),
-		list("DB_ban_record", "alert(usr,", "var/a_key"),
+		list("confirm_ban_ckey", "query_add_ban_get_ckey.NextRow()", "return TRUE"),
+		list("confirm_ban_ckey", "alert(usr,", "return TRUE"),
 		list("DB_ban_record", "query_check_adminban_amt.warn_execute()", "var/datum/db_query/query_add_ban ="),
 		list("DB_ban_unban", "qdel(query_unban_get_id)", "return DB_ban_unban_by_id("),
 		list("DB_ban_edit", "query_edit_ban_get_details.warn_execute()", "var/e_key ="),
@@ -235,7 +235,7 @@
 			var/branch_start = findtext(body, branch_header)
 			var/persist = findtext(body, "if(!persist_new_ban(", branch_start)
 			var/feedback = findtext(body, "ban_unban_log_save(", persist)
-			var/resolve = findtext(body, "target_ticket.Resolve()", persist)
+			var/resolve = findtext(body, "target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)", persist)
 			var/disconnect = findtext(body, "qdel(target_client)", resolve)
 			var/completion = copytext(body, feedback, disconnect)
 			TEST_ASSERT(branch_start && persist > branch_start && feedback > persist && resolve > persist && disconnect > resolve, "A committed ban must complete its feedback, ticket and original-client disconnect")
@@ -244,6 +244,11 @@
 	TEST_ASSERT(findtext(persistence, "if(legacy && !AddBan(") && findtext(persistence, "if(!legacy && db_result != TRUE)"), "Legacy mode requires savefile persistence; SQL mode requires successful SQL persistence")
 	TEST_ASSERT(findtext(persistence, "var/admin_ckey = action_client.ckey") && findtext(persistence, "var/target_ckey = expected\[\"ckey\"\]"), "Completion must use actor and target identifiers captured before persistence")
 	TEST_ASSERT(findtext(persistence, "record_ip = record_ip") && findtext(persistence, "permanent && record_ip ? address : null"), "The IP-ban choice must reach both storage implementations")
+	var/confirmation = findtext(persistence, "confirm_ban_ckey(")
+	var/cancel = findtext(persistence, "db_result == \"Canceled\"", confirmation)
+	var/legacy_write = findtext(persistence, "if(legacy && !AddBan(", cancel)
+	TEST_ASSERT(confirmation && cancel > confirmation && legacy_write > cancel && findtext(persistence, "return FALSE", cancel) < legacy_write, "Declining an unknown ckey must stop the legacy ban before its first write")
+	TEST_ASSERT(findtext(persistence, "ckey_confirmed = legacy"), "An optional SQL copy must not reopen confirmation after the legacy ban is committed")
 	var/db_source = read_source_file("code/modules/admin/DB_ban/functions.dm")
 	var/record = _extract_proc_body(db_source, "/datum/admins/proc/DB_ban_record(", "\n/datum/")
 	TEST_ASSERT(findtext(record, "\"ip\" = record_ip ? ip : \"0.0.0.0\""), "Declining an IP ban must not save the target address in SQL")

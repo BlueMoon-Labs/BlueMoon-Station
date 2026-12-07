@@ -23,6 +23,7 @@
 	var/client/target_client = M.client
 	var/datum/admin_help/target_ticket = target_client?.current_ticket
 	var/admin_key = action_client.key
+	var/admin_ckey = action_client.ckey
 	var/actor_log = key_name(action_client)
 	var/actor_admin = key_name_admin(action_client)
 	var/target_log = key_name(M)
@@ -58,7 +59,7 @@
 			var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis will be removed in [mins] minutes.</span>"
 			message_admins(msg)
 			if(!QDELETED(target_ticket))
-				target_ticket.Resolve()
+				target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 			GLOB.bot_event_sending_que += list(list(
 				"type" = "ban_a",
 				"title" = "Блокировка",
@@ -103,7 +104,7 @@
 			var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis is a permanent ban.</span>"
 			message_admins(msg)
 			if(!QDELETED(target_ticket))
-				target_ticket.Resolve()
+				target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 			GLOB.bot_event_sending_que += list(list(
 				"type" = "ban_a",
 				"title" = "Пермаментная Блокировка",

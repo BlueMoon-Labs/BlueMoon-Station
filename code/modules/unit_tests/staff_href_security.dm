@@ -95,12 +95,12 @@
 	var/list/cases = list(
 		list("edit_rights_topic", "alert(", "if(task != \"add\")"),
 		list("add_admin", "input(", "if(use_db)"),
-		list("remove_admin_locked", "alert(", "GLOB.admin_datums -="),
-		list("change_admin_rank_locked", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
-		list("change_admin_rank_locked", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
-		list("change_admin_flags_locked", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
-		list("change_admin_flags_locked", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
-		list("change_admin_flags_locked", "var/new_can_edit_flags = input_bitfield(", "var/m1 ="),
+		list("remove_admin", "alert(", "run_admin_permission_change("),
+		list("change_admin_rank", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
+		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
+		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
+		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
+		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "run_admin_permission_change("),
 		list("remove_rank", "alert(", "var/m1 ="),
 	)
 	for(var/list/test_case in cases)
@@ -154,6 +154,7 @@
 /datum/unit_test/admin_rank_assignment_checks_storage_before_apply/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
+	body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank(", "\n/datum/") + body
 	var/dialogue = findtext(body, "new_rank = input(")
 	var/checked = findtext(body, "!admin_can_assign_rank(rank, R)", dialogue)
 	var/persisted = findtext(body, "!persist_admin_rank(", checked)
@@ -207,19 +208,19 @@
 	var/guard = _extract_proc_body(source, "/datum/admins/proc/can_edit_admin_target(", "\n/datum/")
 	TEST_ASSERT(findtext(guard, "!admin_permission_target_current(admin_ckey, D, expected_rank)") && findtext(guard, "!check_if_greater_rights_than_holder(D)"), "The action guard requires current target identity and hierarchy")
 	TEST_ASSERT(findtext(guard, "CONFIG_GET(flag/protect_legacy_admins)") && findtext(guard, "CONFIG_GET(flag/protect_legacy_ranks)"), "Target validation must preserve legacy protections")
-	for(var/proc_name in list("change_admin_rank_locked", "remove_admin_locked"))
+	for(var/proc_name in list("change_admin_rank", "remove_admin"))
 		var/body = _extract_proc_body(source, "/datum/admins/proc/[proc_name](", "\n/datum/")
 		var/resolved = findtext(body, "D = GLOB.admin_datums\[admin_ckey\]")
 		var/target_check = findtext(body, "!can_edit_admin_target(", resolved)
-		var/dialogue = findtext(body, proc_name == "remove_admin_locked" ? "alert(" : "var/new_rank = input(")
+		var/dialogue = findtext(body, proc_name == "remove_admin" ? "alert(" : "var/new_rank = input(")
 		var/recheck = findtext(body, "!can_edit_admin_target(", dialogue)
-		var/effect = findtext(body, proc_name == "remove_admin_locked" ? "GLOB.admin_datums -=" : "R = rank_names\[new_rank\]", dialogue)
+		var/effect = findtext(body, proc_name == "remove_admin" ? "run_admin_permission_change(" : "R = rank_names\[new_rank\]", dialogue)
 		TEST_ASSERT(resolved && target_check > resolved && dialogue > target_check && recheck > dialogue && effect > recheck, "[proc_name] must resolve the real holder and revalidate the target after input")
-	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags_locked(", "\n/datum/")
+	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/")
 	for(var/prompt in list("var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("))
 		var/dialogue = findtext(flags, prompt)
 		var/recheck = findtext(flags, "!can_edit_admin_target(", dialogue)
-		var/effect = findtext(flags, "\n\tvar/", dialogue + 1)
+		var/effect = findtext(flags, prompt == "var/new_can_edit_flags = input_bitfield(" ? "run_admin_permission_change(" : "\n\tvar/", dialogue + 1)
 		TEST_ASSERT(dialogue && recheck > dialogue && effect > recheck, "Each bitfield dialog must recheck the current target before proceeding")
 	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/datum/")
 	TEST_ASSERT(findtext(add, "!can_edit_admin_target(., existing_admin, expected_rank, use_db, \"rank\")"), "A supplied key must not bypass checks against an existing holder")
@@ -240,6 +241,7 @@
 /datum/unit_test/admin_permission_flags_preserve_checked_masks/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags_locked(", "\n/datum/")
+	body = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/") + body
 	var/dialogue = findtext(body, "var/new_can_edit_flags = input_bitfield(")
 	var/checked = findtext(body, "!admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags)", dialogue)
 	var/write = findtext(body, "var/datum/db_query/query_change_rank_flags =")
@@ -368,6 +370,7 @@
 /datum/unit_test/admin_database_target_writes_check_snapshot/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin_locked(", "\n/datum/")
+	removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/") + removal
 	var/dialogue = findtext(removal, "alert(")
 	var/checked = findtext(removal, "!admin_can_manage_db_target(rank, stored, D == src)", dialogue)
 	var/write = findtext(removal, "DELETE a FROM", checked)
@@ -480,6 +483,33 @@
 	for(var/operation in list("change_admin_rank", "change_admin_flags", "remove_admin"))
 		var/entry = _extract_proc_body(source, "/datum/admins/proc/[operation](", "\n/datum/")
 		TEST_ASSERT(findtext(entry, "run_admin_permission_change(admin_ckey,") && findtext(entry, "PROC_REF([operation]_locked)"), "Every target mutation must use the same lock through SQL and live completion")
+		var/locked = _extract_proc_body(source, "/datum/admins/proc/[operation]_locked(", "\n/datum/")
+		TEST_ASSERT(!findtext(locked, "input(") && !findtext(locked, "alert(") && !findtext(locked, "input_bitfield("), "Open dialogs must never hold a permission-change lock")
+		TEST_ASSERT(findtext(locked, "!can_edit_admin_target("), "The locked operation must revalidate the target snapshot after input")
+
+/datum/admins/unit_test_permission_lock/proc/shared_rank_change()
+	lock_events += "assignment"
+	var/overlapped = run_admin_permission_change("unitlockother", CALLBACK(src, PROC_REF(inner_change)), list("UNIT SHARED RANK"))
+	lock_events += overlapped ? "overlapped" : "blocked"
+	var/independent = run_admin_permission_change("unitlockother", CALLBACK(src, PROC_REF(inner_change)), list("unit unrelated rank"))
+	lock_events += independent ? "independent" : "blocked"
+	return TRUE
+
+/datum/unit_test/admin_permission_shared_ranks_are_serialized/Run()
+	var/datum/admins/unit_test_permission_lock/editor = allocate(/datum/admins/unit_test_permission_lock, null, null, FALSE, FALSE, TRUE)
+	TEST_ASSERT(editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, shared_rank_change)), list("unit shared rank")), "An assignment must hold its selected rank until live completion")
+	TEST_ASSERT_EQUAL(jointext(editor.lock_events, ","), "assignment,blocked,inner,independent", "Changing the same rank through another holder must be blocked, while unrelated ranks remain editable")
+	var/caught = FALSE
+	try
+		editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, failing_change)), list("unit shared rank"))
+	catch
+		caught = TRUE
+	TEST_ASSERT(caught, "The shared-rank operation's exception must propagate")
+	TEST_ASSERT(editor.run_admin_permission_change("unitlockother", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, inner_change)), list("unit shared rank")), "An exception must release shared-rank locks for other holders")
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/assignment = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank(", "\n/datum/")
+	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/")
+	TEST_ASSERT(findtext(assignment, "list(expected_rank?.name, new_rank)") && findtext(flags, "list(expected_rank.name)"), "Rank assignment and mask edits must acquire the same shared-rank lock")
 
 /datum/unit_test/admin_rank_creation_remains_recoverable/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")

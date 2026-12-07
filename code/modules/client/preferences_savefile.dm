@@ -2754,7 +2754,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(slot == default_slot)
 		var/list/names = player_character_names()
 		if(!islist(names))
-te 			// Deletion was committed; the editor must still refresh after an index error.
+			// Deletion was committed; the editor must still refresh after an index error.
 			return TRUE
 		var/new_slot = 0
 		// Ищем ближайший непустой слот

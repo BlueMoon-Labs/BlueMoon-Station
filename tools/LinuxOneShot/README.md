@@ -99,9 +99,13 @@ For an older deployment, stop builds before replacing the active instance's
 with this repository's `SetupProgram/PreCompile.sh`. Updating the checkout alone
 does not replace the installed event script. Rerunning SetupProgram also leaves
 the script unchanged when an instance already exists. Then rotate any database
-password recorded in previous deployment logs. Before editing the active instance's
-`Configuration/GameStaticFiles/config/dbconfig.txt`, set its permissions to `0600`
-with `chmod 600 <path-to-dbconfig.txt>`. Update `.env` and `dbconfig.txt` to match
+password recorded in previous deployment logs. Check the `$include` directives in
+the active instance's `Configuration/GameStaticFiles/config/config.txt` to find
+the database config actually loaded by the game. This repository includes
+`entries/dbconfig.txt`, so its active path is
+`Configuration/GameStaticFiles/config/entries/dbconfig.txt`. Before editing that
+file, set its permissions to `0600` with `chmod 600 <path-to-active-dbconfig.txt>`.
+Update `.env` and that active database config to match
 the new password, then recreate TGS with `docker-compose up -d --force-recreate tgs`
 to load the new database credentials from `.env` before resuming builds. A plain
 container restart does not update its environment.
