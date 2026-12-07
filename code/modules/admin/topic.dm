@@ -1450,44 +1450,47 @@
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addmessage"]
-		create_message("message", target_key, secret = 0)
+		create_message("message", target_key, secret = 0, required_rights = R_ADMIN)
 
 	else if(href_list["addnote"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addnote"]
-		create_message("note", target_key)
+		create_message("note", target_key, required_rights = R_ADMIN)
 
 	else if(href_list["addwatch"])
 		if(!check_rights(R_ADMIN))
 			return
 		var/target_key = href_list["addwatch"]
-		create_message("watchlist entry", target_key, secret = 1)
+		create_message("watchlist entry", target_key, secret = 1, required_rights = R_ADMIN)
 
 	else if(href_list["addmemo"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("memo", secret = 0, browse = 1)
+		create_message("memo", secret = 0, browse = 1, required_rights = R_ADMIN)
 
 	else if(href_list["addmessageempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("message", secret = 0)
+		create_message("message", secret = 0, required_rights = R_ADMIN)
 
 	else if(href_list["addnoteempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("note")
+		create_message("note", required_rights = R_ADMIN)
 
 	else if(href_list["addwatchempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		create_message("watchlist entry", secret = 1)
+		create_message("watchlist entry", secret = 1, required_rights = R_ADMIN)
 
 	else if(href_list["deletemessage"])
 		if(!check_rights(R_ADMIN))
 			return
+		var/client/action_client = owner
 		var/safety = alert("Delete message/note?",,"Да","Нет");
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		if (safety == "Да")
 			var/message_id = href_list["deletemessage"]
 			delete_message(message_id)
@@ -1495,7 +1498,10 @@
 	else if(href_list["deletemessageempty"])
 		if(!check_rights(R_ADMIN))
 			return
+		var/client/action_client = owner
 		var/safety = alert("Delete message/note?",,"Да","Нет");
+		if(!can_continue_admin_action(action_client, R_ADMIN))
+			return
 		if (safety == "Да")
 			var/message_id = href_list["deletemessageempty"]
 			delete_message(message_id, browse = TRUE)

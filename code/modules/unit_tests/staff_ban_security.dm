@@ -96,3 +96,64 @@
 	var/unban_log = findtext(body, "ban_unban_log_save(", unban_call)
 	TEST_ASSERT(unban_call && unban_log > unban_call, "A job unban must be logged only after the SQL operation reports success")
 	TEST_ASSERT(findtext(body, "create_message(\"note\", target_key, action_client.ckey,") && !findtext(body, "create_message(\"note\", M.key") && !findtext(body, "DB_ban_unban(M.ckey"), "Delayed notes and unbans cannot use the body occupant captured at the start")
+
+/datum/unit_test/admin_message_writes_recheck_session/Run()
+	var/source = read_source_file("code/modules/admin/sql_message_system.dm")
+	for(var/proc_name in list("delete_message", "edit_message", "edit_message_expiry", "edit_message_severity", "toggle_message_secrecy"))
+		var/body = _extract_proc_body(source, "/proc/[proc_name](", "\n/proc/")
+		var/snapshot = findtext(body, "var/datum/admins/action_holder = action_client?.holder")
+		var/guard = findtext(body, "!action_holder?.can_continue_admin_action(action_client, R_ADMIN)", snapshot)
+		var/query = findtext(body, "SSdbcore.NewQuery(")
+		TEST_ASSERT(snapshot && guard > snapshot && query > guard, "[proc_name] must bind its original holder and client before querying")
+	var/list/cases = list(
+		list("delete_message", "qdel(query_find_del_message)", "var/datum/db_query/query_del_message ="),
+		list("edit_message", "query_find_edit_message.warn_execute()", "var/type ="),
+		list("edit_message", "var/new_text = input(", "var/datum/db_query/query_edit_message ="),
+		list("edit_message_expiry", "query_find_edit_expiry_message.warn_execute()", "var/type ="),
+		list("edit_message_expiry", "var/expire_time = input(", "if(expire_time =="),
+		list("edit_message_expiry", "qdel(query_validate_expire_time_edit)\n\t\tif(", "var/datum/db_query/query_edit_message_expiry ="),
+		list("edit_message_severity", "query_find_edit_note_severity.warn_execute()", "var/type ="),
+		list("edit_message_severity", "var/new_severity = input(", "var/datum/db_query/query_edit_note_severity ="),
+		list("toggle_message_secrecy", "query_find_message_secret.warn_execute()", "var/type ="),
+	)
+	for(var/list/test_case in cases)
+		var/body = _extract_proc_body(source, "/proc/[test_case[1]](", "\n/proc/")
+		var/wait = findtext(body, test_case[2])
+		var/guard = findtext(body, "!action_holder?.can_continue_admin_action(action_client, R_ADMIN)", wait)
+		var/refusal = findtext(body, "return", guard)
+		var/effect = findtext(body, test_case[3], wait)
+		TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "[test_case[1]] must recheck its original staff session after each read or dialog before continuing")
+	var/topic_source = read_source_file("code/modules/admin/topic.dm")
+	for(var/action in list("deletemessage", "deletemessageempty"))
+		var/body = _extract_proc_body(topic_source, "\n\telse if(href_list\[\"[action]\"\])", "\n\telse if(")
+		var/prompt = findtext(body, "var/safety = alert(")
+		var/guard = findtext(body, "!can_continue_admin_action(action_client, R_ADMIN)", prompt)
+		var/refusal = findtext(body, "return", guard)
+		var/dispatch = findtext(body, "delete_message(", prompt)
+		TEST_ASSERT(prompt && guard > prompt && refusal > guard && dispatch > refusal, "The delete confirmation must keep its initiating staff session before dispatch")
+
+/datum/unit_test/admin_message_creation_keeps_staff_session/Run()
+	var/topic_source = read_source_file("code/modules/admin/topic.dm")
+	for(var/action in list("addmessage", "addnote", "addwatch", "addmemo", "addmessageempty", "addnoteempty", "addwatchempty"))
+		var/body = _extract_proc_body(topic_source, "\n\telse if(href_list\[\"[action]\"\])", "\n\telse if(")
+		TEST_ASSERT(findtext(body, "required_rights = R_ADMIN"), "Every interactive staff message creator must request current admin authorization")
+	var/source = read_source_file("code/modules/admin/sql_message_system.dm")
+	var/body = _extract_proc_body(source, "/proc/create_message(", "\n/proc/")
+	TEST_ASSERT(findtext(body, "required_rights = 0)"), "Fully supplied system notes must preserve their caller authorization")
+	var/list/cases = list(
+		list("var/new_key = input(", "var/new_ckey ="),
+		list("query_find_ckey.warn_execute()", "if(!query_find_ckey.NextRow())"),
+		list("qdel(query_find_ckey)\n\t\tif(", "target_ckey = new_ckey"),
+		list("text = input(", "if(isnull(secret))"),
+		list("switch(alert(\"Hide note", "if(isnull(expiry))"),
+		list("var/set_expiry = alert(", "if(set_expiry =="),
+		list("var/expire_time = input(", "var/datum/db_query/query_validate_expire_time ="),
+		list("qdel(query_validate_expire_time)\n\tif(", "if(type == \"note\""),
+		list("note_severity = input(", "var/datum/db_query/query_create_message ="),
+	)
+	for(var/list/test_case in cases)
+		var/wait = findtext(body, test_case[1])
+		var/guard = findtext(body, "required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights)", wait)
+		var/refusal = findtext(body, "return", guard)
+		var/effect = findtext(body, test_case[2], wait)
+		TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "Interactive message creation must stop after each wait if its original staff session lost permission")

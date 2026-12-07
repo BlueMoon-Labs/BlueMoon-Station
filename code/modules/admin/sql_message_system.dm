@@ -1,4 +1,9 @@
-/proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE)
+/proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE, required_rights = 0)
+	// Interactive staff callers opt in; fully supplied system and ban notes keep their caller authorization.
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -7,6 +12,8 @@
 	var/target_ckey = ckey(target_key)
 	if(!target_key && (type == "note" || type == "message" || type == "watchlist entry"))
 		var/new_key = input(usr,"Who would you like to create a [type] for?","Enter a key or ckey",null) as null|text
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
 		if(!new_key)
 			return
 		var/new_ckey = ckey(new_key)
@@ -17,11 +24,16 @@
 		if(!query_find_ckey.warn_execute())
 			qdel(query_find_ckey)
 			return
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			qdel(query_find_ckey)
+			return
 		if(!query_find_ckey.NextRow())
 			if(alert(usr, "[new_key]/([new_ckey]) has not been seen before, are you sure you want to create a [type] for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
 				qdel(query_find_ckey)
 				return
 		qdel(query_find_ckey)
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
 		target_ckey = new_ckey
 		target_key = new_key
 	if(QDELETED(usr))
@@ -38,6 +50,8 @@
 		text = input(usr,"Write your [type]","Create [type]") as null|message
 		if(!text)
 			return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(!timestamp)
 		timestamp = SQLtime()
 	if(!server)
@@ -52,9 +66,16 @@
 				secret = 0
 			else
 				return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(isnull(expiry))
-		if(alert(usr, "Set an expiry time? Expired messages are hidden like deleted ones.", "Expiry time?", "Yes", "No", "Cancel") == "Yes")
+		var/set_expiry = alert(usr, "Set an expiry time? Expired messages are hidden like deleted ones.", "Expiry time?", "Yes", "No", "Cancel")
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
+		if(set_expiry == "Yes")
 			var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons.", "Set expiry time", SQLtime()) as null|text
+			if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+				return
 			if(!expire_time)
 				return
 			var/datum/db_query/query_validate_expire_time = SSdbcore.NewQuery(
@@ -72,10 +93,14 @@
 					return
 				expiry = query_validate_expire_time.item[1]
 			qdel(query_validate_expire_time)
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(type == "note" && isnull(note_severity))
 		note_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 		if(!note_severity)
 			return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	var/datum/db_query/query_create_message = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("messages")] (type, targetckey, adminckey, text, timestamp, server, server_ip, server_port, round_id, secret, expire_timestamp, severity)
 		VALUES (:type, :target_ckey, :admin_ckey, :text, :timestamp, :server, INET_ATON(:internet_address), :port, :round_id, :secret, :expiry, :note_severity)
@@ -121,6 +146,10 @@
 			browse_messages(target_ckey = target_ckey, agegate = TRUE)
 
 /proc/delete_message(message_id, logged = 1, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -145,6 +174,8 @@
 		target_key = query_find_del_message.item[2]
 		text = query_find_del_message.item[3]
 	qdel(query_find_del_message)
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	var/datum/db_query/query_del_message = SSdbcore.NewQuery(
 		"UPDATE [format_table_name("messages")] SET deleted = 1, deleted_ckey = :deleted_ckey WHERE id = :id",
 		list("deleted_ckey" = deleted_by_ckey, "id" = message_id)
@@ -164,6 +195,10 @@
 			browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 
 /proc/edit_message(message_id, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -186,13 +221,16 @@
 	if(!query_find_edit_message.warn_execute())
 		qdel(query_find_edit_message)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_message)
+		return
 	if(query_find_edit_message.NextRow())
 		var/type = query_find_edit_message.item[1]
 		var/target_key = query_find_edit_message.item[2]
 		var/admin_key = query_find_edit_message.item[3]
 		var/old_text = query_find_edit_message.item[4]
 		var/new_text = input("Input new [type]", "New [type]", "[old_text]") as null|message
-		if(!new_text)
+		if(!new_text || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_message)
 			return
 		var/edit_text = "Edited by [editor_key] on [SQLtime()] from<br>[old_text]<br>to<br>[new_text]<hr>"
@@ -203,6 +241,7 @@
 		"}, list("text" = new_text, "lasteditor" = editor_ckey, "edit_text" = edit_text, "id" = message_id))
 		if(!query_edit_message.warn_execute())
 			qdel(query_edit_message)
+			qdel(query_find_edit_message)
 			return
 		qdel(query_edit_message)
 		log_admin_private("[kn] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_text] to [new_text]")
@@ -214,6 +253,10 @@
 	qdel(query_find_edit_message)
 
 /proc/edit_message_expiry(message_id, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -236,6 +279,9 @@
 	if(!query_find_edit_expiry_message.warn_execute())
 		qdel(query_find_edit_expiry_message)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_expiry_message)
+		return
 	if(query_find_edit_expiry_message.NextRow())
 		var/type = query_find_edit_expiry_message.item[1]
 		var/target_key = query_find_edit_expiry_message.item[2]
@@ -243,7 +289,7 @@
 		var/old_expiry = query_find_edit_expiry_message.item[4]
 		var/new_expiry
 		var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons. Enter -1 to remove expiry time.", "Set expiry time", old_expiry) as null|text
-		if(!expire_time)
+		if(!expire_time || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_expiry_message)
 			return
 		if(expire_time == "-1")
@@ -265,6 +311,9 @@
 					return
 				new_expiry = query_validate_expire_time_edit.item[1]
 			qdel(query_validate_expire_time_edit)
+		if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+			qdel(query_find_edit_expiry_message)
+			return
 		var/edit_text = "Expiration time edited by [editor_key] on [SQLtime()] from [old_expiry] to [new_expiry]<hr>"
 		var/datum/db_query/query_edit_message_expiry = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
@@ -285,6 +334,10 @@
 	qdel(query_find_edit_expiry_message)
 
 /proc/edit_message_severity(message_id)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -305,6 +358,9 @@
 	if(!query_find_edit_note_severity.warn_execute())
 		qdel(query_find_edit_note_severity)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_note_severity)
+		return
 	if(query_find_edit_note_severity.NextRow())
 		var/type = query_find_edit_note_severity.item[1]
 		var/target_key = query_find_edit_note_severity.item[2]
@@ -315,7 +371,7 @@
 		var/editor_key = usr.key
 		var/editor_ckey = usr.ckey
 		var/new_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("high", "medium", "minor", "none") //lowercase for edit log consistency
-		if(!new_severity)
+		if(!new_severity || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_note_severity)
 			return
 		new_severity = new_severity
@@ -327,7 +383,7 @@
 		"}, list("severity" = new_severity, "lasteditor" = editor_ckey, "edit_text" = edit_text, "id" = message_id))
 		if(!query_edit_note_severity.warn_execute(async = TRUE))
 			qdel(query_edit_note_severity)
-			qdel(qdel(query_find_edit_note_severity))
+			qdel(query_find_edit_note_severity)
 			return
 		qdel(query_edit_note_severity)
 		log_admin_private("[kn] has edited the severity of a [type] for [target_key] made by [admin_key] from [old_severity] to [new_severity]")
@@ -336,6 +392,10 @@
 	qdel(query_find_edit_note_severity)
 
 /proc/toggle_message_secrecy(message_id)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -356,6 +416,9 @@
 		WHERE id = :id AND deleted = 0
 	"}, list("id" = message_id))
 	if(!query_find_message_secret.warn_execute())
+		qdel(query_find_message_secret)
+		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 		qdel(query_find_message_secret)
 		return
 	if(query_find_message_secret.NextRow())
