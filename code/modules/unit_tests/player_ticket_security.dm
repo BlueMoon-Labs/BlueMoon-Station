@@ -10,3 +10,10 @@
 	var/second_check = findtext(body, {"if(!can_send_ticket_message(usr, type == "mentor"))"}, send)
 	var/delivery = findtext(body, "MessageNoRecipient(message)", send)
 	TEST_ASSERT(create && first_check > create && send > first_check && second_check > send && delivery > second_check, "Both opening a ticket and replying must enforce current moderation before delivery")
+
+/datum/unit_test/mentor_pm_permissions/Run()
+	TEST_ASSERT(!mentor_pm_allowed(FALSE, FALSE, FALSE), "The mentor PM channel requires a staff party")
+	TEST_ASSERT(!mentor_pm_allowed(FALSE, TRUE, TRUE), "Opted-out mentors do not receive player PMs")
+	TEST_ASSERT(!mentor_pm_allowed(TRUE, TRUE, TRUE), "Opted-out mentors do not receive staff PMs")
+	TEST_ASSERT(mentor_pm_allowed(FALSE, TRUE, FALSE), "A player can reply to an available mentor")
+	TEST_ASSERT(mentor_pm_allowed(TRUE, FALSE, FALSE), "Mentors can still reply to players")
