@@ -140,3 +140,14 @@
 
 /datum/tgui_window/telemetry_security_test/New()
 	id = "telemetry-security-test"
+
+/datum/unit_test/tgui_chunk_dispatch/Run()
+	var/datum/tgui_window/window = allocate(/datum/tgui_window/telemetry_security_test)
+	TEST_ASSERT(!window.create_oversized_payload("control", "cacheReloaded", 1), "Transport controls cannot be forwarded through a chunk payload")
+	TEST_ASSERT(window.create_oversized_payload("panel", "panel/state_set", 1), "Panel settings still support chunking")
+	TEST_ASSERT(window.create_oversized_payload("action", "act/test", 1), "UI actions still support chunking")
+	window.release_lock()
+	TEST_ASSERT_EQUAL(length(window.oversized_payloads), 0, "Releasing a UI must discard its unfinished transfers")
+	TEST_ASSERT(window.create_oversized_payload("old", "act/test", 1), "A window may accept a transfer before a new UI takes its lock")
+	window.acquire_lock(null)
+	TEST_ASSERT_EQUAL(length(window.oversized_payloads), 0, "An attached UI must not inherit previous transfers")

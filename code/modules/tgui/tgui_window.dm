@@ -239,6 +239,7 @@
  * optional ui /datum/tgui
  */
 /datum/tgui_window/proc/acquire_lock(datum/tgui/ui)
+	drop_oversized_payloads()
 	locked = TRUE
 	locked_by = ui
 
@@ -248,6 +249,7 @@
  * Release the window lock.
  */
 /datum/tgui_window/proc/release_lock()
+	drop_oversized_payloads()
 	// Clean up assets sent by tgui datum which requested the lock
 	if(locked)
 		sent_assets = list()
@@ -306,7 +308,6 @@
 	visible = FALSE
 	status = TGUI_WINDOW_CLOSED
 	message_queue = null
-	drop_oversized_payloads()
 	// Do not close the window to give user some time
 	// to read the error message.
 	if(!fatally_errored)
@@ -540,7 +541,10 @@
 			window = src)
 
 /datum/tgui_window/proc/create_oversized_payload(payload_id, message_type, chunk_count)
-	if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64 || !istext(message_type) || !length(message_type) || length(message_type) > 128)
+	if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64 || !istext(message_type) || length(message_type) > TGUI_MESSAGE_TYPE_MAX_LENGTH)
+		return FALSE
+	// Only actions and saved panel state use chunks; transport controls go through tgui_Topic.
+	if(message_type != "panel/state_set" && (copytext(message_type, 1, 5) != "act/" || length(message_type) <= 4))
 		return FALSE
 	if(!isnum(chunk_count) || chunk_count < 1 || chunk_count != round(chunk_count) || chunk_count > CONFIG_GET(number/tgui_max_chunk_count))
 		return FALSE
@@ -603,8 +607,8 @@
 	oversized_payloads -= payload_id
 
 /datum/tgui_window/proc/drop_oversized_payloads()
-	for(var/payload_id in oversized_payloads)
-		remove_oversized_payload(payload_id)
+	while(length(oversized_payloads))
+		remove_oversized_payload(oversized_payloads[1])
 
 /// Клиент не узнавал о брошенной передаче и держал её очередь до конца раунда.
 /datum/tgui_window/proc/expire_oversized_payload(payload_id)
