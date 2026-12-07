@@ -113,3 +113,12 @@
 	// those round-trips into one freeze. Role pings must go out as ONE message.
 	var/send_count = _count_occurrences(body, "send2chat(")
 	TEST_ASSERT(send_count <= 1, "PostSetup must send at most one send2chat message — each call is a blocking TGS bridge round-trip at roundstart (found [send_count])")
+
+/datum/unit_test/login_memos_keep_staff_session/Run()
+	var/source = read_source_file("code/modules/client/client_procs.dm")
+	var/body = _extract_proc_body(source, "/client/New(", "\n/client/")
+	var/snapshot = findtext(body, "var/datum/admins/memo_holder = holder")
+	var/read = findtext(body, "var/admin_memo_note = get_message_output(\"memo\")")
+	var/guard = findtext(body, "if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)", read)
+	var/notice = findtext(body, "to_chat(src, admin_memo_note)")
+	TEST_ASSERT(snapshot && read > snapshot && guard > read && notice > guard, "Login memos must only reach the original client with its original current live staff holder after the SQL read")

@@ -774,8 +774,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	if(holder)
 		add_admin_verbs()
+		var/datum/admins/memo_holder = holder
 		var/admin_memo_note = get_message_output("memo")
-		if(admin_memo_note)
+		if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)
 			to_chat(src, admin_memo_note)
 		adminGreet()
 
