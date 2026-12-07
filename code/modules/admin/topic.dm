@@ -1427,23 +1427,24 @@
 	else if(href_list["boot2"])
 		if(!check_rights(R_ADMIN))
 			return
+		var/client/action_client = owner
 		var/mob/M = locate(href_list["boot2"])
-		if(ismob(M))
+		if(ismob(M) && !QDELETED(M) && M.client)
+			var/client/target_client = M.client
 			if(!check_if_greater_rights_than(M.client))
 				to_chat(usr, "<span class='danger'>Error: They have more rights than you do.</span>")
 				return
 			if(alert(usr, "Kick [key_name(M)]?", "Confirm", "Yes", "No") != "Yes")
 				return
-			if(!M)
-				to_chat(usr, "<span class='danger'>Error: [M] no longer exists!</span>")
+			if(!can_continue_admin_action(action_client, R_ADMIN) || QDELETED(M) || !target_client || M.client != target_client)
 				return
-			if(!M.client)
-				to_chat(usr, "<span class='danger'>Error: [M] no longer has a client!</span>")
+			if(!check_if_greater_rights_than(target_client))
+				to_chat(usr, "<span class='danger'>Error: They have more rights than you do.</span>")
 				return
-			to_chat(M, "<span class='danger'>You have been kicked from the server by [usr.client.holder.fakekey ? "an Administrator" : "[usr.client.key]"].</span>")
+			to_chat(M, "<span class='danger'>You have been kicked from the server by [fakekey ? "an Administrator" : "[action_client.key]"].</span>")
 			log_admin("[key_name(usr)] kicked [key_name(M)].")
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] kicked [key_name_admin(M)].</span>")
-			qdel(M.client)
+			qdel(target_client)
 
 	else if(href_list["addmessage"])
 		if(!check_rights(R_ADMIN))

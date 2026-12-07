@@ -479,6 +479,19 @@
 	TEST_ASSERT(findtext(body, "key_name(src)") && !findtext(body, "key_name(usr)"), "The unfollow audit must identify the client whose follow state is removed")
 	TEST_ASSERT(findtext(body, "mentor_datum.set_following(null)"), "The original follow-state cleanup must remain in place")
 
+/datum/unit_test/admin_kick_rechecks_session_and_target/Run()
+	var/source = read_source_file("code/modules/admin/topic.dm")
+	var/body = _extract_proc_body(source, "\n\telse if(href_list\[\"boot2\"\])", "\n\telse if(")
+	var/snapshot = findtext(body, "var/client/target_client = M.client")
+	var/prompt = findtext(body, "if(alert(usr,")
+	var/guard = findtext(body, "!can_continue_admin_action(action_client, R_ADMIN) || QDELETED(M) || !target_client || M.client != target_client", prompt)
+	var/refusal = findtext(body, "return", guard)
+	var/hierarchy = findtext(body, "!check_if_greater_rights_than(target_client)", refusal)
+	var/notice = findtext(body, "to_chat(M,", hierarchy)
+	var/disconnect = findtext(body, "qdel(target_client)", notice)
+	TEST_ASSERT(snapshot && prompt > snapshot && guard > prompt && refusal > guard && hierarchy > refusal && notice > hierarchy && disconnect > notice, "A kick confirmation must retain the original client and recheck the actor and target's current hierarchy before notification or disconnect")
+	TEST_ASSERT(!findtext(body, "qdel(M.client)"), "A replacement body occupant cannot inherit a pending kick")
+
 /datum/unit_test/legacy_ban_dialog_keeps_entry/Run()
 	var/savefile/banlist = new
 	banlist.cd = "/base/unitban123"
