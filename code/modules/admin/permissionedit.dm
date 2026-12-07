@@ -698,54 +698,102 @@
 	message_admins(m1)
 	log_admin(m2)
 
-/datum/admins/proc/remove_rank(admin_rank)
-	if(!admin_rank || !can_edit_permissions(TRUE))
-		return
+/// The management list omits temporary holders; deletion must still respect them.
+/proc/admin_rank_unused_locally(rank_name, list/holders, list/protected_ranks)
+	if(!istext(rank_name) || !length(rank_name))
+		return FALSE
+	var/normalized_name = lowertext(trim(rank_name))
+	for(var/datum/admin_rank/R in protected_ranks)
+		if(lowertext(trim(R.name)) == normalized_name)
+			return FALSE
+	for(var/admin_ckey in holders)
+		var/datum/admins/D = holders[admin_ckey]
+		if(!QDELETED(D) && !QDELETED(D.rank) && lowertext(trim(D.rank.name)) == normalized_name)
+			return FALSE
+	return TRUE
+
+/proc/admin_can_delete_rank(datum/admin_rank/editor, flags, exclude_flags, can_edit_flags)
+	if(QDELETED(editor) || !isnum(flags) || !isnum(exclude_flags) || !isnum(can_edit_flags))
+		return FALSE
+	var/loaded_flags = flags ? flags : R_DEFAULT
+	var/controlled_rights = (loaded_flags & ~exclude_flags) | can_edit_flags
+	return (controlled_rights & editor.can_edit_rights) == controlled_rights
+
+/datum/admins/proc/can_remove_rank(rank_name, flags, exclude_flags, can_edit_flags)
+	if(!can_edit_permissions(TRUE) || CONFIG_GET(flag/load_legacy_ranks_only) || !admin_can_delete_rank(rank, flags, exclude_flags, can_edit_flags))
+		return FALSE
+	var/list/protected = list()
+	if(!CONFIG_GET(flag/admin_legacy_system) && CONFIG_GET(flag/protect_legacy_ranks))
+		protected = GLOB.protected_ranks
+	if(!admin_rank_unused_locally(rank_name, GLOB.admin_datums + GLOB.deadmins, protected))
+		return FALSE
 	for(var/datum/admin_rank/R in GLOB.admin_ranks)
-		if(R.name == admin_rank && (!(R.rights & usr.client.holder.rank.can_edit_rights) == R.rights))
-			to_chat(usr, "<span class='admin prefix'>You don't have edit rights to all the rights this rank has, rank deletion not permitted.</span>", confidential = TRUE)
-			return
-	if(!CONFIG_GET(flag/admin_legacy_system) && CONFIG_GET(flag/protect_legacy_ranks) && (admin_rank in GLOB.protected_ranks))
-		to_chat(usr, "<span class='admin prefix'>Deletion of protected ranks is not permitted, it must be removed from admin_ranks.txt.</span>", confidential = TRUE)
+		if(lowertext(trim(R.name)) != lowertext(trim(rank_name)))
+			continue
+		if(R.name != rank_name || !admin_rank_matches_permissions(R, flags, exclude_flags, can_edit_flags))
+			return FALSE
+	return TRUE
+
+/datum/admins/proc/remove_rank(admin_rank)
+	if(!istext(admin_rank) || !length(admin_rank) || !can_edit_permissions(TRUE) || CONFIG_GET(flag/load_legacy_ranks_only))
 		return
-	if(CONFIG_GET(flag/load_legacy_ranks_only))
-		to_chat(usr, "<span class='admin prefix'>Rank deletion not permitted while database rank loading is disabled.</span>", confidential = TRUE)
-		return
-	var/datum/db_query/query_admins_with_rank = SSdbcore.NewQuery(
-		"SELECT 1 FROM [format_table_name("admin")] WHERE `rank` = :admin_rank",
+	var/datum/db_query/query_rank = SSdbcore.NewQuery(
+		"SELECT `rank`, flags, exclude_flags, can_edit_flags FROM [format_table_name("admin_ranks")] WHERE `rank` = :admin_rank",
 		list("admin_rank" = admin_rank)
 	)
-	if(!query_admins_with_rank.warn_execute())
-		qdel(query_admins_with_rank)
+	if(!query_rank.warn_execute())
+		qdel(query_rank)
 		return
-	if(query_admins_with_rank.NextRow())
-		qdel(query_admins_with_rank)
-		to_chat(usr, "<span class='danger'>Error: Rank deletion attempted while rank still used; Tell a coder, this shouldn't happen.</span>", confidential = TRUE)
+	if(!query_rank.NextRow())
+		qdel(query_rank)
 		return
-	qdel(query_admins_with_rank)
-	if(alert("Are you sure you want to remove [admin_rank]?","Confirm Removal","Do it","Cancel") == "Do it")
-		if(!can_edit_permissions(TRUE))
-			return
-		var/m1 = "[key_name_admin(usr)] removed rank [admin_rank] permanently"
-		var/m2 = "[key_name(usr)] removed rank [admin_rank] permanently"
-		var/datum/db_query/query_add_rank = SSdbcore.NewQuery(
-			"DELETE FROM [format_table_name("admin_ranks")] WHERE `rank` = :admin_rank",
-			list("admin_rank" = admin_rank)
-		)
-		if(!query_add_rank.warn_execute())
-			qdel(query_add_rank)
-			return
-		qdel(query_add_rank)
-		var/datum/db_query/query_add_rank_log = SSdbcore.NewQuery({"
-			INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
-			VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'remove rank', :admin_rank, CONCAT('Rank removed: ', :admin_rank))
-		"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = usr.ckey, "adminip" = usr.client.address, "admin_rank" = admin_rank))
-		if(!query_add_rank_log.warn_execute())
-			qdel(query_add_rank_log)
-			return
-		qdel(query_add_rank_log)
-		message_admins(m1)
-		log_admin(m2)
+	var/stored_name = query_rank.item[1]
+	var/flags = text2num(query_rank.item[2])
+	var/exclude_flags = text2num(query_rank.item[3])
+	var/can_edit_flags = text2num(query_rank.item[4])
+	qdel(query_rank)
+	if(stored_name != admin_rank || !can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
+		to_chat(usr, span_warning("This rank is protected, in use, or outside your current edit permissions."), confidential = TRUE)
+		return
+	if(alert("Are you sure you want to remove [admin_rank]?","Confirm Removal","Do it","Cancel") != "Do it")
+		return
+	if(!can_edit_permissions(TRUE))
+		return
+	if(!can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
+		return
+	var/editor_ckey = owner.ckey
+	var/editor_address = owner.address
+	var/m1 = "[key_name_admin(usr)] removed rank [admin_rank] permanently"
+	var/m2 = "[key_name(usr)] removed rank [admin_rank] permanently"
+	var/datum/db_query/query_remove_rank = SSdbcore.NewQuery({"
+		DELETE r FROM [format_table_name("admin_ranks")] AS r
+		LEFT JOIN [format_table_name("admin")] AS a ON a.`rank` = r.`rank`
+		WHERE r.`rank` = :admin_rank AND a.ckey IS NULL
+		AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags
+	"}, list("admin_rank" = admin_rank, "flags" = flags, "exclude_flags" = exclude_flags, "can_edit_flags" = can_edit_flags))
+	if(!query_remove_rank.warn_execute())
+		qdel(query_remove_rank)
+		return
+	var/removed = query_remove_rank.affected == 1
+	qdel(query_remove_rank)
+	if(!removed)
+		to_chat(usr, span_warning("No rank was removed. It may have changed or become assigned; refresh the permissions panel."), confidential = TRUE)
+		return
+	// Remove the unused local cache entry so a later assignment cannot recreate it.
+	if(can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
+		for(var/datum/admin_rank/R in GLOB.admin_ranks.Copy())
+			if(R.name == admin_rank)
+				GLOB.admin_ranks -= R
+				GLOB.protected_ranks -= R
+				qdel(R)
+	var/datum/db_query/query_remove_rank_log = SSdbcore.NewQuery({"
+		INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
+		VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'remove rank', :admin_rank, CONCAT('Rank removed: ', :admin_rank))
+	"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "admin_rank" = admin_rank))
+	var/logged = query_remove_rank_log.warn_execute()
+	qdel(query_remove_rank_log)
+	message_admins(m1)
+	log_admin("[m2][logged ? "" : " (database audit insert failed)"].")
 
 /datum/admins/proc/sync_lastadminrank(admin_ckey, admin_key, datum/admins/D)
 	var/sqlrank = "Player"
