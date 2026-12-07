@@ -3,6 +3,19 @@
 /// живость каталога для пересборки архива.
 /datum/unit_test/admin_log_viewer_helpers
 
+/datum/unit_test/admin_log_viewer_revalidates_session/Run()
+	var/source = read_source_file("modular_bluemoon/code/modules/admin/log_viewer/log_viewer_panel.dm")
+	var/permission = _extract_proc_body(source, "/datum/admin_log_viewer/proc/can_read_logs(", "\n/datum/")
+	TEST_ASSERT(permission && findtext(permission, "requester == owner") && findtext(permission, "R_SENSITIVE"), "Log reads require the current owner and sensitive permission")
+	for(var/archive_proc in list("download_archive", "download_selected"))
+		var/body = _extract_proc_body(source, "/datum/admin_log_viewer/proc/[archive_proc](", "\n/datum/")
+		TEST_ASSERT_NOTNULL(body, "The archive action must be readable")
+		var/started = findtext(body, "WEAKREF(owner)")
+		var/archive_wait = findtext(body, "world.shelleo(cmd)")
+		var/rechecked = findtext(body, "!can_read_logs(requester_ref.resolve())")
+		var/send = findtext(body, "ftp(file(out)")
+		TEST_ASSERT(started && archive_wait > started && rechecked > archive_wait && send > rechecked, "Archive delivery must revalidate the original session after the shell returns")
+
 /datum/unit_test/admin_log_viewer_helpers/Run()
 	// Валидация сегментов
 	TEST_ASSERT(admin_log_valid_segment("game.log"), "game.log должен быть валидным сегментом")
