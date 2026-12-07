@@ -51,6 +51,113 @@
 			qdel(dish)
 	TEST_ASSERT(recipes_checked > 0, "Moth recipes were not registered")
 
+/// Craft every recipe with real nearby ingredients, including drainable reagents.
+/datum/unit_test/moth_food_crafting/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	TEST_ASSERT_NOTNULL(crafting, "Chef has no crafting component")
+	for(var/datum/crafting_recipe/food/registered_recipe in GLOB.crafting_recipes)
+		if(!ispath(registered_recipe.result, /obj/item/reagent_containers/food/snacks/moth) && registered_recipe.subcategory != CAT_MOTH)
+			continue
+		var/datum/crafting_recipe/food/recipe = new registered_recipe.type
+		allocated += recipe
+		recipe.time = 0
+		var/list/items = list()
+		var/list/stacks = list()
+		var/list/reagent_containers = list()
+		for(var/ingredient_type in recipe.reqs)
+			var/amount = recipe.reqs[ingredient_type]
+			if(ispath(ingredient_type, /datum/reagent))
+				var/obj/item/reagent_containers/glass/beaker/container = allocate(/obj/item/reagent_containers/glass/beaker)
+				reagent_containers[ingredient_type] = container
+			else if(ispath(ingredient_type, /obj/item/stack))
+				var/obj/item/stack/ingredient = allocate(ingredient_type, get_turf(chef), amount + 1)
+				stacks[ingredient] = amount
+			else
+				for(var/i in 1 to amount)
+					items += allocate(ingredient_type)
+		if(length(reagent_containers))
+			TEST_ASSERT(!crafting.check_contents(chef, recipe, crafting.get_surroundings(chef)), "[recipe.type] is available without required reagents")
+			var/missing_reagent_result = crafting.construct_item(chef, recipe)
+			TEST_ASSERT(!isatom(missing_reagent_result), "[recipe.type] crafted without required reagents")
+		for(var/reagent_type in reagent_containers)
+			var/obj/item/reagent_containers/container = reagent_containers[reagent_type]
+			// A separate beaker per reagent prevents preparation-time reactions.
+			container.reagents.add_reagent(reagent_type, recipe.reqs[reagent_type] + 1)
+		TEST_ASSERT(crafting.check_contents(chef, recipe, crafting.get_surroundings(chef)), "Ingredients for [recipe.type] are not available")
+		var/result = crafting.construct_item(chef, recipe)
+		TEST_ASSERT(istype(result, recipe.result), "[recipe.type] did not craft its expected result: [result]")
+		allocated += result
+		for(var/obj/item/ingredient as anything in items)
+			TEST_ASSERT(QDELETED(ingredient), "[recipe.type] did not consume [ingredient.type]")
+		for(var/obj/item/stack/ingredient as anything in stacks)
+			TEST_ASSERT_EQUAL(ingredient.amount, 1, "[recipe.type] consumed the wrong stack amount")
+			qdel(ingredient)
+		for(var/reagent_type in reagent_containers)
+			var/obj/item/reagent_containers/container = reagent_containers[reagent_type]
+			TEST_ASSERT_EQUAL(container.reagents.get_reagent_amount(reagent_type), 1, "[recipe.type] consumed the wrong reagent amount")
+			qdel(container)
+		qdel(result)
+
+/// A topped-up raw pizza must not lose any of its contents when microwaved.
+/datum/unit_test/moth_pizza_reagent_capacity/Run()
+	var/turf/kitchen = run_loc_floor_bottom_left
+	var/pizzas_checked = 0
+	for(var/datum/crafting_recipe/food/recipe in GLOB.crafting_recipes)
+		if(!ispath(recipe.result, /obj/item/reagent_containers/food/snacks/moth))
+			continue
+		var/obj/item/reagent_containers/food/snacks/raw_type = recipe.result
+		if(!ispath(initial(raw_type.cooked_type), /obj/item/reagent_containers/food/snacks/pizza))
+			continue
+		pizzas_checked++
+		var/obj/item/reagent_containers/food/snacks/raw = allocate(raw_type, kitchen)
+		raw.reagents.add_reagent(/datum/reagent/water, raw.reagents.maximum_volume - raw.reagents.total_volume)
+		var/list/contents = list()
+		for(var/datum/reagent/reagent as anything in raw.reagents.reagent_list)
+			contents[reagent.type] = reagent.volume
+		var/expected_volume = raw.reagents.total_volume
+		var/cooked_type = raw.cooked_type
+		TEST_ASSERT(SEND_SIGNAL(raw, COMSIG_ITEM_MICROWAVE_ACT) & COMPONENT_MICROWAVE_SUCCESS, "[raw_type] could not be microwaved")
+		var/obj/item/reagent_containers/food/snacks/cooked = locate(cooked_type) in kitchen
+		TEST_ASSERT_NOTNULL(cooked, "Microwaving [raw_type] did not produce a pizza")
+		allocated += cooked
+		TEST_ASSERT_EQUAL(cooked.reagents.total_volume, expected_volume, "[cooked_type] lost reagents when cooked at capacity")
+		for(var/reagent_type in contents)
+			TEST_ASSERT(abs(cooked.reagents.get_reagent_amount(reagent_type) - contents[reagent_type]) < 0.01, "[cooked_type] lost [reagent_type] when cooked")
+		qdel(cooked)
+	TEST_ASSERT_EQUAL(pizzas_checked, 6, "All six mothic pizzas must be checked")
+
+/// Onion smoke retains its old chemistry while the slices keep equal full shares.
+/datum/unit_test/onion_slicing_smoke/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
+	var/turf/kitchen = get_turf(chef)
+	for(var/onion_type in list(/obj/item/reagent_containers/food/snacks/grown/onion, /obj/item/reagent_containers/food/snacks/grown/onion/red))
+		var/obj/item/reagent_containers/food/snacks/grown/onion/onion = allocate(onion_type)
+		onion.reagents.clear_reagents()
+		var/red_onion = istype(onion, /obj/item/reagent_containers/food/snacks/grown/onion/red)
+		onion.reagents.add_reagent(/datum/reagent/consumable/nutriment, red_onion ? 8 : 12)
+		if(red_onion)
+			onion.reagents.add_reagent(/datum/reagent/consumable/tearjuice, 4)
+		var/slice_type = onion.slice_path
+		onion.StartProcessingAtom(chef, knife, list(TOOL_PROCESSING_RESULT = slice_type, TOOL_PROCESSING_AMOUNT = onion.slices_num, TOOL_PROCESSING_TIME = 0))
+		var/slice_count = 0
+		for(var/obj/item/reagent_containers/food/snacks/onion_slice/slice in kitchen)
+			allocated += slice
+			slice_count++
+			TEST_ASSERT(abs(slice.reagents.total_volume - 6) < 0.01, "Onion portions must receive equal shares")
+			TEST_ASSERT(abs(slice.reagents.get_reagent_amount(/datum/reagent/consumable/tearjuice) - (red_onion ? 2 : 0)) < 0.01, "Onion slices lost their tear juice")
+			qdel(slice)
+		TEST_ASSERT_EQUAL(slice_count, 2, "Onion must produce two portions")
+		var/obj/effect/particle_effect/smoke/chem/smoke = locate() in kitchen
+		TEST_ASSERT_NOTNULL(smoke, "Slicing the onion did not produce smoke")
+		allocated += smoke
+		TEST_ASSERT(abs(smoke.reagents.total_volume - 3) < 0.01, "Onion smoke must retain its former reagent volume")
+		TEST_ASSERT(abs(smoke.reagents.get_reagent_amount(/datum/reagent/consumable/tearjuice) - (red_onion ? 1 : 0)) < 0.01, "Onion smoke lost its tear juice")
+		smoke.process()
+		TEST_ASSERT_EQUAL(chef.eye_blurry > 0, red_onion, "Only red onion smoke should irritate the chef's eyes")
+		qdel(smoke)
+
 /// Ordinary foods also retain their nutrition when the shared slicing code runs.
 /datum/unit_test/food_slicing_reagent_shares/Run()
 	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
