@@ -377,6 +377,8 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	// Bluemoon ADD START
 	var/datum/effect_system/spark_spread/sparks
 	var/next_sparks
+	/// Анонс отмены возможен с запуска до начала волны, в том числе во время сирены.
+	var/cancellation_announcement_pending = FALSE
 	var/next_biological_warning = 1
 	var/static/list/biological_warnings = list(
 		list(60, "Вы ощущаете лёгкое покалывание по всему телу. Вам кажется, будто что-то изучает вас изнутри."),
@@ -401,11 +403,14 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 		var/mob/living/silicon/ai/AI = A
 		if(AI.doomsday_device == src)
 			AI.doomsday_device = null
+	if(cancellation_announcement_pending && SSticker?.IsRoundInProgress()) // Bluemoon ADD
+		announce_cancellation()
 	return ..()
 
 /obj/machinery/doomsday_device/proc/start()
 	detonation_timer = world.time + DEFAULT_DOOMSDAY_TIMER
 	next_announce = world.time + DOOMSDAY_ANNOUNCE_INTERVAL
+	cancellation_announcement_pending = TRUE // Bluemoon ADD
 	next_biological_warning = 1 // Bluemoon ADD
 	timing = TRUE
 	countdown.start()
@@ -421,7 +426,6 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	// Bluemoon EDIT START
 	var/turf/location = get_turf(src)
 	if(!location || !is_station_level(location.z))
-		minor_announce("Устройство Судного Дня находится вне станции. Процедура отменена.", "Угроза экстерминации", silent = TRUE)
 		SSshuttle.clearHostileEnvironment(src)
 		qdel(src)
 		return
@@ -491,6 +495,10 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	if(length(rebooting_ipcs))
 		sleep(DOOMSDAY_IPC_REBOOT_TIME)
 		finish_ipc_reboot(rebooting_ipcs, controller_name, QDELETED(controller) ? null : controller)
+	// Bluemoon EDIT END
+
+// Bluemoon ADD START
+/obj/machinery/doomsday_device/proc/announce_cancellation()
 	var/centcom_report = jointext(list(
 		"После прекращения активности управляющего ядра зафиксировано резкое изменение траектории наведения колоссального объекта.",
 		"Непосредственно перед выстрелом колосс изменил направление орудия, в результате чего энергетический заряд прошёл мимо станции, не задев её.",
@@ -499,10 +507,9 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 		"...Надеемся, выстрел всё-таки не был направлен в какую-нибудь планету?",
 	), "\n\n")
 	priority_announce(centcom_report, has_important_message = TRUE)
-	// Bluemoon EDIT END
 
-// Bluemoon ADD START
 /obj/machinery/doomsday_device/proc/apply_extermination_wave(list/targets)
+	cancellation_announcement_pending = FALSE
 	var/list/rebooting_ipcs = list()
 	for(var/mob/living/target as anything in targets)
 		if(QDELETED(target))

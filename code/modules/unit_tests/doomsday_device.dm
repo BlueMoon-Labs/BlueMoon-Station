@@ -87,3 +87,32 @@
 	TEST_ASSERT_EQUAL(style["header"], "Угроза экстерминации", "Раундовый анонс не раскрывает источник угрозы.")
 	qdel(device)
 	TEST_ASSERT(QDELETED(sparks), "Удаление устройства удаляет систему искр.")
+
+/obj/machinery/doomsday_device/cancellation_probe
+	var/list/announcements
+
+/obj/machinery/doomsday_device/cancellation_probe/announce_cancellation()
+	announcements += name
+
+/datum/unit_test/doomsday_device_cancellation/Run()
+	var/list/announcements = list()
+	var/obj/machinery/doomsday_device/cancellation_probe/unarmed = allocate(/obj/machinery/doomsday_device/cancellation_probe)
+	var/obj/machinery/doomsday_device/cancellation_probe/cancelled = allocate(/obj/machinery/doomsday_device/cancellation_probe)
+	var/obj/machinery/doomsday_device/cancellation_probe/fired = allocate(/obj/machinery/doomsday_device/cancellation_probe)
+	unarmed.announcements = announcements
+	cancelled.announcements = announcements
+	fired.announcements = announcements
+	cancelled.name = "cancelled device"
+	cancelled.start()
+	fired.start()
+	fired.apply_extermination_wave(list())
+	// При штатном отключении ядра timing снимается до удаления устройства.
+	cancelled.timing = FALSE
+	var/previous_state = SSticker.current_state
+	SSticker.current_state = GAME_STATE_PLAYING
+	qdel(unarmed)
+	qdel(cancelled)
+	qdel(fired)
+	SSticker.current_state = previous_state
+	TEST_ASSERT_EQUAL(length(announcements), 1, "Анонс отправляется только один раз.")
+	TEST_ASSERT_EQUAL(announcements[1], "cancelled device", "Анонс отправляет только отменённое до волны устройство.")
