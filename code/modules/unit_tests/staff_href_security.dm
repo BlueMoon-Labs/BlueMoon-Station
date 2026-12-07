@@ -515,6 +515,28 @@
 	var/disconnect = findtext(body, "SSdbcore.Disconnect()")
 	TEST_ASSERT(snapshot && confirmation > snapshot && final_guard > confirmation && final_refusal > final_guard && disconnect > final_refusal, "A forced database reconnect must recheck its original debug session before disconnecting the pool")
 
+/datum/unit_test/staff_chat_prompts_recheck_session/Run()
+	var/list/cases = list(
+		list("code/modules/admin/verbs/adminsay.dm", "/client/proc/cmd_admin_say(", "var/list/pinged_admin_clients ="),
+		list("modular_bluemoon/code/modules/admin/verbs/loud_say.dm", "/client/proc/cmd_loud_admin_say(", "GLOB.bot_asay_sending_que +="),
+		list("code/modules/admin/verbs/deadsay.dm", "/client/proc/dsay(", "if (handle_spam_prevention("),
+	)
+	for(var/list/test_case in cases)
+		var/source = read_source_file(test_case[1])
+		var/body = _extract_proc_body(source, test_case[2])
+		var/snapshot = findtext(body, "var/datum/admins/action_holder = holder")
+		var/tgui_prompt = findtext(body, "message = tgui_input_text(")
+		var/native_prompt = findtext(body, "message = stripped_input(")
+		var/guard = findtext(body, "!action_holder?.can_continue_admin_action(src, 0) || !mob", native_prompt)
+		var/refusal = findtext(body, "return", guard)
+		var/effect = findtext(body, test_case[3], native_prompt)
+		TEST_ASSERT(snapshot && tgui_prompt > snapshot && native_prompt > tgui_prompt && guard > native_prompt && refusal > guard && effect > refusal, "Staff chat must keep its original active holder after both input routes before ping, queue or delivery processing")
+	var/deadsay = read_source_file("code/modules/admin/verbs/deadsay.dm")
+	var/prompt = findtext(deadsay, "message = stripped_input(")
+	var/mute_check = findtext(deadsay, "(prefs.muted & MUTE_DEADCHAT)", prompt)
+	var/logging = findtext(deadsay, "mob.log_talk(", prompt)
+	TEST_ASSERT(prompt && mute_check > prompt && logging > mute_check, "A mute imposed during the Dsay prompt must take effect before the message is logged or delivered")
+
 /datum/unit_test/legacy_ban_dialog_keeps_entry/Run()
 	var/savefile/banlist = new
 	banlist.cd = "/base/unitban123"
