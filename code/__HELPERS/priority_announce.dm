@@ -45,6 +45,10 @@
 			data["theme"] = "aimalf"
 			data["badge"] = "СБОЙ ИИ"
 			data["header"] = "Тревога ИИ"
+		if("doomsday") // Bluemoon ADD
+			data["theme"] = "aimalf"
+			data["badge"] = "УГРОЗА"
+			data["header"] = "Угроза экстерминации"
 		if("outbreak5", "outbreak7")
 			data["theme"] = "biohazard"
 			data["badge"] = "БИОУГРОЗА"
@@ -102,16 +106,17 @@
 
 	return announcement
 
-/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements", body_html)
+/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements", body_html, silent = FALSE) // Bluemoon EDIT
 	if(!text)
 		return
 
 	var/allow_announcement_media = !isnull(body_html)
 	var/announcement
-	if(!sound)
-		sound = SSstation.announcer.get_rand_alert_sound()
-	else if(SSstation.announcer.event_sounds[sound])
-		sound = pick(SSstation.announcer.event_sounds[sound])
+	if(!silent) // Bluemoon EDIT
+		if(!sound)
+			sound = SSstation.announcer.get_rand_alert_sound()
+		else if(SSstation.announcer.event_sounds[sound])
+			sound = pick(SSstation.announcer.event_sounds[sound])
 
 	if(type == "Captain" || type == "CommunicationsConsole")
 		var/announcement_title = title
@@ -136,7 +141,7 @@
 		if(isnewplayer(listener) || !listener.can_hear()) //to_chat асинхронный (очередь SSchat), его не батчим
 			continue
 		to_chat(listener, announcement, allow_announcement_media = allow_announcement_media)
-		if(listener.client)
+		if(!silent && listener.client) // Bluemoon EDIT
 			sound_listeners += listener.client
 	send_announcement_sound(sound, sound_id, sound_listeners)
 
@@ -232,7 +237,7 @@
 
 	SScommunications.send_message(M)
 
-/proc/minor_announce(message, title = "Внимание!", alert, html_encode = TRUE)
+/proc/minor_announce(message, title = "Внимание!", alert, html_encode = TRUE, silent = FALSE) // Bluemoon EDIT
 	if(!message)
 		return
 
@@ -243,7 +248,7 @@
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
 			to_chat(M, "[span_minorannounce("<font color = red>[title]</font color><BR>[message]")]<BR>")
-			if(M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)
+			if(!silent && (M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)) // Bluemoon EDIT
 				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
 				if(isnull(pref_vol))
 					pref_vol = 100
