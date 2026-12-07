@@ -57,3 +57,27 @@
 	var/source = read_source_file("code/datums/browser.dm")
 	var/body = _extract_proc_body(source, "/proc/input_bitfield(", "\n/proc/")
 	TEST_ASSERT(findtext(body, "return bitfield_input_value(bitfield, result[\"values\"], current_value, allowed_edit_list)"), "The modal result must pass through the server's locked-bit validation")
+
+/datum/unit_test/permission_dialogs_recheck_editor/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/guard = _extract_proc_body(source, "/datum/admins/proc/can_edit_permissions(", "\n/datum/")
+	TEST_ASSERT(guard && findtext(guard, "usr?.client != owner") && findtext(guard, "owner.holder != src"), "Dialogs require the initiating holder's current owner")
+	TEST_ASSERT(findtext(guard, "!check_rights_for(owner, R_PERMISSIONS)") && findtext(guard, "use_db && !check_rights_for(owner, R_DBRANKS)"), "The editor must retain every right required by the operation")
+	var/list/cases = list(
+		list("edit_rights_topic", "alert(", "if(task != \"add\")"),
+		list("add_admin", "input(", "if(use_db)"),
+		list("remove_admin", "alert(", "GLOB.admin_datums -="),
+		list("change_admin_rank", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
+		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names[new_rank]"),
+		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
+		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
+		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "var/m1 ="),
+		list("remove_rank", "alert(", "var/m1 ="),
+	)
+	for(var/list/test_case in cases)
+		var/body = _extract_proc_body(source, "/datum/admins/proc/[test_case[1]](", "\n/datum/")
+		var/dialogue = findtext(body, test_case[2])
+		var/recheck = findtext(body, "!can_edit_permissions(", dialogue)
+		var/effect = findtext(body, test_case[3], dialogue)
+		var/refusal = findtext(body, "return", recheck)
+		TEST_ASSERT(dialogue && recheck > dialogue && effect > recheck && refusal > recheck && refusal < effect, "[test_case[1]] must revalidate the editor before continuing after a dialog")

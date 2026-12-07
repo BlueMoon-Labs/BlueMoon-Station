@@ -129,6 +129,16 @@
 		return
 	usr << browse("<!DOCTYPE html><html>[jointext(output, "")]</html>","window=editrights;size=1000x650")
 
+/// Permission dialogs belong to the initiating holder and require its current rights.
+/datum/admins/proc/can_edit_permissions(use_db = FALSE)
+	if(QDELETED(src) || !owner || usr?.client != owner || owner.holder != src)
+		return FALSE
+	if(IsAdminAdvancedProcCall() || !check_rights_for(owner, R_PERMISSIONS))
+		return FALSE
+	if(use_db && !check_rights_for(owner, R_DBRANKS))
+		return FALSE
+	return TRUE
+
 /datum/admins/proc/edit_rights_topic(list/href_list)
 	if(!check_rights(R_PERMISSIONS))
 		message_admins("[key_name_admin(usr)] attempted to edit admin permissions without sufficient rights.")
@@ -172,7 +182,7 @@
 					use_db = TRUE
 				else
 					use_db = FALSE
-			if(QDELETED(usr))
+			if(!can_edit_permissions(use_db))
 				return
 	if(task != "add")
 		D = GLOB.admin_datums[admin_ckey]
@@ -205,12 +215,14 @@
 	edit_admin_permissions()
 
 /datum/admins/proc/add_admin(admin_ckey, admin_key, use_db)
+	if(!can_edit_permissions(use_db))
+		return FALSE
 	if(admin_ckey)
 		. = admin_ckey
 	else
 		admin_key = input("New admin's key","Admin key") as text|null
 		. = ckey(admin_key)
-	if(!.)
+	if(!. || !can_edit_permissions(use_db))
 		return FALSE
 	if(!admin_ckey && (. in GLOB.admin_datums+GLOB.deadmins))
 		to_chat(usr, "<span class='danger'>[admin_key] is already an admin.</span>", confidential = TRUE)
@@ -247,7 +259,11 @@
 		qdel(query_add_admin_log)
 
 /datum/admins/proc/remove_admin(admin_ckey, admin_key, use_db, datum/admins/D)
+	if(!can_edit_permissions(use_db))
+		return
 	if(alert("Are you sure you want to remove [admin_ckey]?","Confirm Removal","Do it","Cancel") == "Do it")
+		if(!can_edit_permissions(use_db))
+			return
 		GLOB.admin_datums -= admin_ckey
 		GLOB.deadmins -= admin_ckey
 		if(D)
@@ -298,6 +314,8 @@
 	return TRUE
 
 /datum/admins/proc/change_admin_rank(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
+	if(!can_edit_permissions(use_db))
+		return
 	var/datum/admin_rank/R
 	var/list/rank_names = list()
 	if(!use_db || (use_db && !legacy_only))
@@ -306,9 +324,11 @@
 		if((R.rights & usr.client.holder.rank.can_edit_rights) == R.rights)
 			rank_names[R.name] = R
 	var/new_rank = input("Please select a rank", "New rank") as null|anything in rank_names
+	if(!can_edit_permissions(use_db))
+		return
 	if(new_rank == "*New Rank*")
 		new_rank = input("Please input a new rank", "New custom rank") as text|null
-	if(!new_rank)
+	if(!new_rank || !can_edit_permissions(use_db))
 		return
 	R = rank_names[new_rank]
 	if(!R) //rank with that name doesn't exist yet - make it
@@ -389,14 +409,16 @@
 	log_admin(m2)
 
 /datum/admins/proc/change_admin_flags(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
+	if(!can_edit_permissions(use_db))
+		return
 	var/new_flags = input_bitfield(usr, "Include permission flags<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.include_rights, 350, 590, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
-	if(isnull(new_flags))
+	if(isnull(new_flags) || !can_edit_permissions(use_db))
 		return
 	var/new_exclude_flags = input_bitfield(usr, "Exclude permission flags<br>Flags enabled here will be removed from a rank.<br>Note these take precedence over included flags.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.exclude_rights, 350, 670, "red", usr.client.holder.rank.can_edit_rights)
-	if(isnull(new_exclude_flags))
+	if(isnull(new_exclude_flags) || !can_edit_permissions(use_db))
 		return
 	var/new_can_edit_flags = input_bitfield(usr, "Editable permission flags<br>These are the flags this rank is allowed to edit if they have access to the permissions panel.<br>They will be unable to modify admins to a rank that has a flag not included here.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.can_edit_rights, 350, 710, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
-	if(isnull(new_can_edit_flags))
+	if(isnull(new_can_edit_flags) || !can_edit_permissions(use_db))
 		return
 	var/m1 = "[key_name_admin(usr)] edited the permissions of [use_db ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
 	var/m2 = "[key_name(usr)] edited the permissions of [use_db ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
@@ -468,7 +490,7 @@
 	log_admin(m2)
 
 /datum/admins/proc/remove_rank(admin_rank)
-	if(!admin_rank)
+	if(!admin_rank || !can_edit_permissions(TRUE))
 		return
 	for(var/datum/admin_rank/R in GLOB.admin_ranks)
 		if(R.name == admin_rank && (!(R.rights & usr.client.holder.rank.can_edit_rights) == R.rights))
@@ -493,6 +515,8 @@
 		return
 	qdel(query_admins_with_rank)
 	if(alert("Are you sure you want to remove [admin_rank]?","Confirm Removal","Do it","Cancel") == "Do it")
+		if(!can_edit_permissions(TRUE))
+			return
 		var/m1 = "[key_name_admin(usr)] removed rank [admin_rank] permanently"
 		var/m2 = "[key_name(usr)] removed rank [admin_rank] permanently"
 		var/datum/db_query/query_add_rank = SSdbcore.NewQuery(
