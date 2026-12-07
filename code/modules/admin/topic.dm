@@ -1393,7 +1393,11 @@
 		if(joblist.len) //at least 1 banned job exists in joblist so we have stuff to unban.
 			var/msg
 			for(var/job in joblist)
+				if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+					return
 				var/reason = jobban_isbanned(M, job)
+				if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
+					return
 				if(!reason)
 					continue //skip if it isn't jobbanned anyway
 				switch(alert("Job: '[job]' Reason: '[reason]' Un-jobban?","Please Confirm","Да","Нет"))
@@ -1405,10 +1409,9 @@
 							continue
 						if(!can_continue_admin_action(action_client, R_BAN))
 							return
-						ban_unban_log_save("[key_name(usr)] unjobbanned [key_name(M)] from [job]")
-						log_admin_private("[key_name(usr)] unbanned [key_name(M)] from [job]")
-						if(M.client)
-							jobban_buildcache(M.client)
+						ban_unban_log_save("[key_name_admin(action_client)] unjobbanned [target_key] from [job]")
+						log_admin_private("[key_name_admin(action_client)] unbanned [target_key] from [job]")
+						jobban_buildcache_for_ckey(target_ckey)
 						if(!msg)
 							msg = job
 						else
@@ -1418,8 +1421,10 @@
 			if(msg)
 				if(!can_continue_admin_action(action_client, R_BAN))
 					return
-				message_admins("<span class='adminnotice'>[key_name_admin(usr)] unbanned [key_name_admin(M)] from [msg].</span>")
-				to_chat(M, "<span class='boldannounce'><BIG>You have been un-jobbanned by [usr.client.key] from [msg].</BIG></span>")
+				message_admins("<span class='adminnotice'>[key_name_admin(action_client)] unbanned [target_key] from [msg].</span>")
+				var/client/target_client = GLOB.directory[target_ckey]
+				if(target_client)
+					to_chat(target_client, "<span class='boldannounce'><BIG>You have been un-jobbanned by [action_client.key] from [msg].</BIG></span>")
 				href_list["jobban2"] = 1 // lets it fall through and refresh
 			return TRUE
 		return FALSE //we didn't do anything!
