@@ -393,6 +393,12 @@
 	var/loaded_flags = flags ? flags : R_DEFAULT
 	return admin_rank_permissions_current(candidate, loaded_flags, exclude_flags, can_edit_flags)
 
+/proc/admin_permission_flags_allowed(datum/admin_rank/editor, datum/admin_rank/target_rank, new_flags, new_exclude_flags, new_can_edit_flags)
+	if(QDELETED(editor) || QDELETED(target_rank) || !isnum(new_flags) || !isnum(new_exclude_flags) || !isnum(new_can_edit_flags))
+		return FALSE
+	var/changed_flags = (target_rank.include_rights ^ new_flags) | (target_rank.exclude_rights ^ new_exclude_flags) | (target_rank.can_edit_rights ^ new_can_edit_flags)
+	return !(changed_flags & ~editor.can_edit_rights)
+
 /datum/admins/proc/change_admin_rank(admin_ckey, admin_key, use_db, datum/admins/D, legacy_only)
 	if(!can_edit_permissions(use_db))
 		return
@@ -569,65 +575,99 @@
 	var/datum/admin_rank/expected_rank = D?.rank
 	if(!D || !can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
 		return
+	var/expected_flags = expected_rank.include_rights
+	var/expected_exclude_flags = expected_rank.exclude_rights
+	var/expected_can_edit_flags = expected_rank.can_edit_rights
 	var/new_flags = input_bitfield(usr, "Include permission flags<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.include_rights, 350, 590, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
 	if(isnull(new_flags) || !can_edit_permissions(use_db))
 		return
-	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags))
 		return
 	var/new_exclude_flags = input_bitfield(usr, "Exclude permission flags<br>Flags enabled here will be removed from a rank.<br>Note these take precedence over included flags.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.exclude_rights, 350, 670, "red", usr.client.holder.rank.can_edit_rights)
 	if(isnull(new_exclude_flags) || !can_edit_permissions(use_db))
 		return
-	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags))
 		return
 	var/new_can_edit_flags = input_bitfield(usr, "Editable permission flags<br>These are the flags this rank is allowed to edit if they have access to the permissions panel.<br>They will be unable to modify admins to a rank that has a flag not included here.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.can_edit_rights, 350, 710, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
 	if(isnull(new_can_edit_flags) || !can_edit_permissions(use_db))
 		return
-	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
+	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 		return
-	var/m1 = "[key_name_admin(usr)] edited the permissions of [use_db ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
-	var/m2 = "[key_name(usr)] edited the permissions of [use_db ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
-	if(use_db && !legacy_only)
+	if(new_flags == expected_flags && new_exclude_flags == expected_exclude_flags && new_can_edit_flags == expected_can_edit_flags)
+		return
+	var/persistent = use_db && !legacy_only
+	var/m1 = "[key_name_admin(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
+	var/m2 = "[key_name(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
+	if(persistent)
+		if(!new_flags)
+			to_chat(usr, span_warning("These flags would reload with different permissions. Use a temporary change."), confidential = TRUE)
+			return
+		var/editor_ckey = owner.ckey
+		var/editor_address = owner.address
 		var/rank_name = D.rank.name
+		var/list/affected_ranks = list(expected_rank)
+		for(var/datum/admin_rank/R in GLOB.admin_ranks)
+			if(R.name == rank_name)
+				affected_ranks |= R
+		for(var/datum/admin_rank/R in affected_ranks)
+			if(!admin_rank_permissions_current(R, expected_flags, expected_exclude_flags, expected_can_edit_flags))
+				return
+			if(!CONFIG_GET(flag/admin_legacy_system) && CONFIG_GET(flag/protect_legacy_ranks) && (R in GLOB.protected_ranks))
+				return
 		var/old_flags
 		var/old_exclude_flags
 		var/old_can_edit_flags
 		var/datum/db_query/query_get_rank_flags = SSdbcore.NewQuery(
-			"SELECT flags, exclude_flags, can_edit_flags FROM [format_table_name("admin_ranks")] WHERE `rank` = :rank_name",
+			"SELECT `rank`, flags, exclude_flags, can_edit_flags FROM [format_table_name("admin_ranks")] WHERE `rank` = :rank_name",
 			list("rank_name" = rank_name)
 		)
 		if(!query_get_rank_flags.warn_execute())
 			qdel(query_get_rank_flags)
 			return
-		if(query_get_rank_flags.NextRow())
-			old_flags = text2num(query_get_rank_flags.item[1])
-			old_exclude_flags = text2num(query_get_rank_flags.item[2])
-			old_can_edit_flags = text2num(query_get_rank_flags.item[3])
-		qdel(query_get_rank_flags)
-		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
+		if(!query_get_rank_flags.NextRow())
+			qdel(query_get_rank_flags)
 			return
+		var/stored_name = query_get_rank_flags.item[1]
+		old_flags = text2num(query_get_rank_flags.item[2])
+		old_exclude_flags = text2num(query_get_rank_flags.item[3])
+		old_can_edit_flags = text2num(query_get_rank_flags.item[4])
+		qdel(query_get_rank_flags)
+		if(stored_name != rank_name || !admin_rank_matches_permissions(expected_rank, old_flags, old_exclude_flags, old_can_edit_flags))
+			return
+		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
+			return
+		for(var/datum/admin_rank/R in affected_ranks)
+			if(!admin_rank_permissions_current(R, expected_flags, expected_exclude_flags, expected_can_edit_flags))
+				return
 		var/datum/db_query/query_change_rank_flags = SSdbcore.NewQuery(
-			"UPDATE [format_table_name("admin_ranks")] SET flags = :new_flags, exclude_flags = :new_exclude_flags, can_edit_flags = :new_can_edit_flags WHERE `rank` = :rank_name",
-			list("new_flags" = new_flags, "new_exclude_flags" = new_exclude_flags, "new_can_edit_flags" = new_can_edit_flags, "rank_name" = rank_name)
+			"UPDATE [format_table_name("admin_ranks")] SET flags = :new_flags, exclude_flags = :new_exclude_flags, can_edit_flags = :new_can_edit_flags WHERE `rank` = :rank_name AND flags = :old_flags AND exclude_flags = :old_exclude_flags AND can_edit_flags = :old_can_edit_flags",
+			list("new_flags" = new_flags, "new_exclude_flags" = new_exclude_flags, "new_can_edit_flags" = new_can_edit_flags, "rank_name" = rank_name, "old_flags" = old_flags, "old_exclude_flags" = old_exclude_flags, "old_can_edit_flags" = old_can_edit_flags)
 		)
 		if(!query_change_rank_flags.warn_execute())
 			qdel(query_change_rank_flags)
 			return
+		var/changed = query_change_rank_flags.affected == 1
 		qdel(query_change_rank_flags)
+		if(!changed)
+			return
 		var/log_message = "Permissions of [rank_name] changed from[rights2text(old_flags," ")][rights2text(old_exclude_flags," ", "-")][rights2text(old_can_edit_flags," ", "*")] to[rights2text(new_flags," ")][rights2text(new_exclude_flags," ", "-")][rights2text(new_can_edit_flags," ", "*")]"
 		var/datum/db_query/query_change_rank_flags_log = SSdbcore.NewQuery({"
 			INSERT INTO [format_table_name("admin_log")] (datetime, round_id, adminckey, adminip, operation, target, log)
 			VALUES (:time, :round_id, :adminckey, INET_ATON(:adminip), 'change rank flags', :rank_name, :log)
-		"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = usr.ckey, "adminip" = usr.client.address, "rank_name" = rank_name, "log" = log_message))
-		if(!query_change_rank_flags_log.warn_execute())
-			qdel(query_change_rank_flags_log)
-			return
+		"}, list("time" = SQLtime(), "round_id" = "[GLOB.round_id]", "adminckey" = editor_ckey, "adminip" = editor_address, "rank_name" = rank_name, "log" = log_message))
+		var/logged = query_change_rank_flags_log.warn_execute()
 		qdel(query_change_rank_flags_log)
-		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions"))
+		log_admin("[editor_ckey] changed database flags for [rank_name][logged ? "" : " (database audit insert failed)"].")
+		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 			return
 		for(var/datum/admin_rank/R in GLOB.admin_ranks)
-			if(R.name != D.rank.name)
-				continue
-			R.rights = new_flags &= ~new_exclude_flags
+			if(R.name == rank_name && !(R in affected_ranks))
+				return
+		for(var/datum/admin_rank/R in affected_ranks)
+			if(!admin_rank_permissions_current(R, expected_flags, expected_exclude_flags, expected_can_edit_flags))
+				return
+		for(var/datum/admin_rank/R in affected_ranks)
+			R.rights = new_flags & ~new_exclude_flags
 			R.exclude_rights = new_exclude_flags
 			R.include_rights = new_flags
 			R.can_edit_rights = new_can_edit_flags
@@ -643,15 +683,16 @@
 			A.disassociate()
 			A.associate(C)
 	else
+		var/datum/admin_rank/new_rank = D.rank
+		if(!findtext(D.rank.name, "([admin_ckey])"))
+			new_rank = new("[D.rank.name]([admin_ckey])")
+			// This clone belongs to one ckey and is not added to GLOB.admin_ranks.
 		D.disassociate()
-		if(!findtext(D.rank.name, "([admin_ckey])")) //not a modified subrank, need to duplicate the admin_rank datum to prevent modifying others too
-			D.rank = new("[D.rank.name]([admin_ckey])", new_flags, new_exclude_flags, new_can_edit_flags) //duplicate our previous admin_rank but with a new name
-			//we don't add this clone to the admin_ranks list, as it is unique to that ckey
-		else
-			D.rank.rights = new_flags &= ~new_exclude_flags
-			D.rank.include_rights = new_flags
-			D.rank.exclude_rights = new_exclude_flags
-			D.rank.can_edit_rights = new_can_edit_flags
+		new_rank.rights = new_flags & ~new_exclude_flags
+		new_rank.include_rights = new_flags
+		new_rank.exclude_rights = new_exclude_flags
+		new_rank.can_edit_rights = new_can_edit_flags
+		D.rank = new_rank
 		var/client/C = GLOB.directory[admin_ckey] //find the client with the specified ckey (if they are logged in)
 		D.associate(C) //link up with the client and add verbs
 	message_admins(m1)
