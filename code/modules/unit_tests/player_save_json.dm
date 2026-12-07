@@ -1819,6 +1819,29 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT_EQUAL(prefs.default_slot, 1, "удаление последнего слота не выбрало слот 1")
 	TEST_ASSERT(!prefs.delete_character(2), "повторно удалён отсутствующий слот")
 
+/datum/preferences/unit_test_delete_index_failure
+	var/fail_character_names = FALSE
+
+/datum/preferences/unit_test_delete_index_failure/player_character_names()
+	if(fail_character_names)
+		return null
+	return ..()
+
+/datum/unit_test/player_save_json/delete_refreshes_after_index_failure/Run()
+	prepare()
+	var/datum/preferences/unit_test_delete_index_failure/prefs = new
+	owned_preferences = prefs
+	allocated += prefs
+	prefs.path = test_path
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "не создан корень")
+	prefs.real_name = "Deleted before index failure"
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE), "не создан удаляемый слот")
+	prefs.fail_character_names = TRUE
+	TEST_ASSERT(prefs.delete_character(1), "опубликованное удаление должно обновить редактор даже после ошибки индекса")
+	var/datum/player_save_document/root = prefs.open_player_document()
+	TEST_ASSERT(!("character1" in root.tree), "удаление должно остаться опубликованным")
+	TEST_ASSERT(!prefs.delete_character(0), "неверный номер по-прежнему отклоняется до удаления")
+
 /datum/unit_test/player_save_json/deleted_document_recovery/Run()
 	prepare()
 	var/datum/player_save_json/account/account = new(test_path)

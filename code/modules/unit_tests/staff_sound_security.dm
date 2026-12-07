@@ -23,4 +23,6 @@
 		TEST_ASSERT(requester && action_start > requester && dialogue > action_start && recheck > dialogue && effect > recheck && refusal > recheck && refusal < effect, "[action] must revalidate the original editor before changing the emitter")
 	var/final_guard = findtext(body, "\n\tif(!can_edit_emitter(user, requester))\n\t\treturn")
 	var/play = findtext(body, "activate(user)")
-	TEST_ASSERT(final_guard && play > final_guard, "Playback and refresh must also reject a revoked editor after any earlier prompt")
+	TEST_ASSERT(final_guard && play > final_guard, "Playback must reject a revoked editor after any earlier prompt")
+	var/refresh = findtext(body, "edit_emitter(user)")
+	TEST_ASSERT(final_guard && refresh > final_guard, "Panel refresh must reject a revoked editor after any earlier prompt")

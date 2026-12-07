@@ -396,15 +396,15 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 			if(!check_rights(R_SERVER))
 				return
 			var/was_delayed = SSticker.delay_end
+			var/delay_revision = SSticker.delay_end_revision
 			var/delay_notice
 			if(!was_delayed)
 				delay_notice = tgui_input_text(usr, "Причина задержки конца раунда:", "Round Delay Reason", multiline = TRUE)
 				if(isnull(delay_notice))
 					return
-			if(!action_holder?.can_continue_admin_action(action_client, R_SERVER) || SSticker.delay_end != was_delayed)
+			if(!action_holder?.can_continue_admin_action(action_client, R_SERVER) || !SSticker.round_end_delay_current(was_delayed, delay_revision))
 				return
-			SSticker.admin_delay_notice = delay_notice
-			SSticker.delay_end = !was_delayed
+			SSticker.set_round_end_delay(!was_delayed, delay_notice)
 			var/reason = SSticker.delay_end ? "for reason: [SSticker.admin_delay_notice]" : "."
 			var/msg = "[SSticker.delay_end ? "delayed" : "undelayed"] the round end [reason]"
 			log_admin("[key_name(usr)] [msg]")

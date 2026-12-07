@@ -25,7 +25,7 @@
 
 /proc/asset_cache_parse_preload(data)
 	// The validator submits all cached names and their MD5s in one browser Topic.
-	var/list/preloaded_assets = tgui_decode_payload(data, 64 * 1024)
+	var/list/preloaded_assets = tgui_decode_payload(data, ASSET_CACHE_PRELOAD_MAX_LENGTH)
 	if(!islist(preloaded_assets))
 		return null
 	var/list/accepted = list()
@@ -44,12 +44,27 @@
 	return accepted
 
 
+/// Serialize only a bounded inventory that the next connection can read in full.
+/proc/asset_cache_inventory_json(list/assets)
+	var/list/inventory = list()
+	var/encoded_length = 2 // JSON braces.
+	for(var/name in assets)
+		var/hash = assets[name]
+		if(!istext(name) || !istext(hash))
+			continue
+		var/entry_length = length(json_encode(name)) + length(json_encode(hash)) + 1 + (length(inventory) ? 1 : 0)
+		if(encoded_length + entry_length > ASSET_CACHE_PRELOAD_MAX_LENGTH)
+			continue
+		inventory[name] = hash
+		encoded_length += entry_length
+	return length(inventory) ? json_encode(inventory) : "{}"
+
 /// Updates the client side stored json file used to keep track of what assets the client has between restarts/reconnects.
 /client/proc/asset_cache_update_json()
 	if (world.time - connection_time < 10 SECONDS) //don't override the existing data file on a new connection
 		return
 
-	src << browse(json_encode(sent_assets), "file=asset_data.json&display=0")
+	src << browse(asset_cache_inventory_json(sent_assets), "file=asset_data.json&display=0")
 
 /// Blocks until all currently sending browse and browse_rsc assets have been sent.
 /// Due to byond limitations, this proc will sleep for 1 client round trip even if the client has no pending asset sends.

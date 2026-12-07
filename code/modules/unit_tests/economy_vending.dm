@@ -89,7 +89,9 @@
 	var/mob/living/carbon/human/buyer = allocate(/mob/living/carbon/human)
 	var/obj/item/card/id/card = allocate(/obj/item/card/id)
 	var/datum/bank_account/account = new("econ_test_invalid_price")
-	econ_test_set_balance(account, ECON_MOVE_AMOUNT_MAX)
+	account.credit(ECON_MOVE_AMOUNT_MAX / 2, ECON_ADMIN)
+	account.credit(ECON_MOVE_AMOUNT_MAX / 2, ECON_ADMIN)
+	var/funded_balance = account.account_balance
 	card.registered_account = account
 	buyer.put_in_active_hand(card)
 	machine.payment_department = null
@@ -98,7 +100,10 @@
 	buy(buyer)
 	var/spent = ECON_MOVE_AMOUNT_MAX - account.account_balance
 	card.registered_account = null
+	account.debit(min(account.account_balance, ECON_MOVE_AMOUNT_MAX / 2), ECON_ADMIN)
+	account.debit(min(account.account_balance, ECON_MOVE_AMOUNT_MAX / 2), ECON_ADMIN)
 	qdel(account)
+	TEST_ASSERT_EQUAL(funded_balance, ECON_MOVE_AMOUNT_MAX, "Тестовый счёт пополнен допустимыми операциями до покупки")
 	TEST_ASSERT_EQUAL(record.amount, before, "Автомат отказал в покупке по цене, которую реестр не может провести")
 	TEST_ASSERT_EQUAL(spent, 0, "Некорректная цена не списала деньги")
 

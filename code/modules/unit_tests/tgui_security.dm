@@ -181,3 +181,16 @@
 	)))
 	TEST_ASSERT_EQUAL(length(received), 1, "Only the data asset with a valid MD5 can seed the cache")
 	TEST_ASSERT_EQUAL(received["preview.png"], hash, "The saved MD5 still enables deduplication of data assets")
+
+/datum/unit_test/asset_inventory_roundtrips_within_budget/Run()
+	var/list/assets = list()
+	var/hash = md5("asset fixture")
+	for(var/i in 1 to 2000)
+		assets["preview-[i].png"] = hash
+	TEST_ASSERT(length(json_encode(assets)) > ASSET_CACHE_PRELOAD_MAX_LENGTH, "The fixture must exceed the old saved-inventory limit")
+	var/saved = asset_cache_inventory_json(assets)
+	TEST_ASSERT(length(saved) <= ASSET_CACHE_PRELOAD_MAX_LENGTH, "The writer must obey the reader's byte budget")
+	var/list/received = asset_cache_parse_preload(saved)
+	TEST_ASSERT(length(received) && length(received) < length(assets), "A large inventory must preserve a readable subset instead of being discarded in full")
+	TEST_ASSERT_EQUAL(received["preview-1.png"], hash, "Cached assets in the saved subset still avoid retransmission")
+	TEST_ASSERT_EQUAL(asset_cache_inventory_json(received), saved, "The saved subset must survive repeated logins without losing more entries")

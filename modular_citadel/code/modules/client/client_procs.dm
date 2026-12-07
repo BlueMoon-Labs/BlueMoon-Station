@@ -11,8 +11,18 @@
 	. = ..()
 	mentor_datum_set()
 
+/proc/mentor_href_action(list/href_list, datum/mentors/mentor)
+	for(var/action in list("mentor_msg", "mentor_follow", "mentor_unfollow"))
+		if(href_list[action])
+			return check_mentor_href_token("", href_list, mentor?.href_token) ? action : null
+	return null
+
 /client/proc/citadel_client_procs(href_list)
-	if(href_list["mentor_msg"])
+	var/action = mentor_href_action(href_list, mentor_datum)
+	if(!action)
+		// Consume rejected mentor links so they cannot fall through to another Topic.
+		return !!(href_list["mentor_msg"] || href_list["mentor_follow"] || href_list["mentor_unfollow"])
+	if(action == "mentor_msg")
 		if(CONFIG_GET(flag/mentors_mobname_only))
 			var/mob/M = locate(href_list["mentor_msg"])
 			cmd_mentor_pm(M,null)
@@ -21,14 +31,14 @@
 		return TRUE
 
 	//Mentor Follow
-	if(href_list["mentor_follow"])
+	if(action == "mentor_follow")
 		var/mob/living/M = locate(href_list["mentor_follow"])
 
 		if(istype(M))
 			mentor_follow(M)
 		return TRUE
 
-	if(href_list["mentor_unfollow"])
+	if(action == "mentor_unfollow")
 		var/mob/living/M = locate(href_list["mentor_unfollow"])
 		if(M && mentor_datum.following == M)
 			mentor_unfollow()

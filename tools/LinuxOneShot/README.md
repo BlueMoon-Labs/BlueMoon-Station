@@ -17,7 +17,9 @@ Some basic configuration options in `docker-compose.yml` before starting:
   15 characters. SetupProgram replaces TGS's factory password before creating
   an instance and uses the configured password on later connections. For an
   existing installation with a factory password, supply a new private password:
-  SetupProgram will replace the factory password. If you already use a custom
+  Rebuild the setup image with `docker-compose build setup` before running
+  `docker-compose up setup`, so SetupProgram replaces the factory password.
+  If you already use a custom
   password of at least 15 characters, supply that password. If your custom
   password is shorter, change it through TGS first, then put the new value in `.env`.
 - Change TGS_BYOND to set the initial BYOND version.
@@ -97,8 +99,12 @@ For an older deployment, stop builds before replacing the active instance's
 with this repository's `SetupProgram/PreCompile.sh`. Updating the checkout alone
 does not replace the installed event script. Rerunning SetupProgram also leaves
 the script unchanged when an instance already exists. Then rotate any database
-password recorded in previous deployment logs, update `.env` and `dbconfig.txt`
-to match the new password, and resume builds.
+password recorded in previous deployment logs. Before editing the active instance's
+`Configuration/GameStaticFiles/config/dbconfig.txt`, set its permissions to `0600`
+with `chmod 600 <path-to-dbconfig.txt>`. Update `.env` and `dbconfig.txt` to match
+the new password, then recreate TGS with `docker-compose up -d --force-recreate tgs`
+to load the new database credentials from `.env` before resuming builds. A plain
+container restart does not update its environment.
 After a Release build, run `python3 tools/LinuxOneShot/test_security.py` from the
 repository root to check credential validation without contacting TGS. Set
 `DOTNET_EXE` if the .NET executable is not on `PATH`.

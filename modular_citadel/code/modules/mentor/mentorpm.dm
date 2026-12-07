@@ -36,6 +36,7 @@
 		return
 
 	if(!mentor_pm_allowed(is_mentor(), C.is_mentor(), C.dementored))
+		to_chat(src, span_warning("Получатель недоступен для менторских сообщений. Сообщение не отправлено."))
 		return
 	if(is_mentor(whom))
 		to_chat(mentor_traffic_recipients(), "<span class='mentornotice'><font color='purple'>[src] has started replying to [whom]'s mhelp.</font></span>")
@@ -59,6 +60,7 @@
 
 	// The input can sleep while either party loses staff access or opts out.
 	if(!mentor_pm_allowed(is_mentor(), C.is_mentor(), C.dementored))
+		to_chat(src, span_warning("Получатель недоступен для менторских сообщений. Сообщение не отправлено."))
 		return
 
 	msg = sanitize(copytext_char(msg, 1, MAX_MESSAGE_LEN))

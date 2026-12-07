@@ -19,6 +19,30 @@
 	TEST_ASSERT(admin.CheckAdminHref("", list("admin_token" = GLOB.href_token)), "Broadcast admin links remain valid")
 	TEST_ASSERT(mentor.CheckMentorHREF("", list("mentor_token" = mentor.href_token)), "The holder's mentor token remains valid")
 	TEST_ASSERT(mentor.CheckMentorHREF("", list("mentor_token" = GLOB.mentor_href_token)), "Broadcast mentor links remain valid")
+	CONFIG_SET(flag/debug_admin_hrefs, TRUE)
+	var/list/missing_actions = list()
+	var/list/wrong_actions = list()
+	var/list/valid_actions = list()
+	for(var/action in list("mentor_msg", "mentor_follow", "mentor_unfollow"))
+		var/list/link = list()
+		link[action] = "unit-target"
+		missing_actions += mentor_href_action(link, mentor) || "blocked"
+		link["mentor_token"] = "invalid"
+		wrong_actions += mentor_href_action(link, mentor) || "blocked"
+		link["mentor_token"] = mentor.href_token
+		valid_actions += mentor_href_action(link, mentor)
+	var/player_reply = mentor_href_action(list("mentor_msg" = "unit-target", "mentor_token" = GLOB.mentor_href_token), null)
+	CONFIG_SET(flag/debug_admin_hrefs, debug_was_enabled)
+	TEST_ASSERT_EQUAL(jointext(missing_actions, ","), "blocked,blocked,blocked", "Mentor action dispatch must reject missing tokens even with debug logging")
+	TEST_ASSERT_EQUAL(jointext(wrong_actions, ","), "blocked,blocked,blocked", "Mentor action dispatch must reject wrong tokens even with debug logging")
+	TEST_ASSERT_EQUAL(jointext(valid_actions, ","), "mentor_msg,mentor_follow,mentor_unfollow", "Valid local tokens must reach each mentor action")
+	TEST_ASSERT_EQUAL(player_reply, "mentor_msg", "An ordinary player's broadcast-token reply must reach the PM action")
+	var/source = read_source_file("modular_citadel/code/modules/client/client_procs.dm")
+	var/dispatch = _extract_proc_body(source, "/client/proc/citadel_client_procs(", "\n/client/")
+	TEST_ASSERT(findtext(dispatch, "var/action = mentor_href_action(href_list, mentor_datum)") && findtext(dispatch, "if(action == \"mentor_msg\")"), "Client Topic dispatch must use the authorized action")
+	source = read_source_file("modular_bluemoon/code/modules/admin/code/mentor_tickets.dm")
+	var/reply_link = _extract_proc_body(source, "/datum/mentor_ticket/proc/LinkedReplyName(", "\n/datum/")
+	TEST_ASSERT(findtext(reply_link, "MentorHrefToken(TRUE)"), "Ticket reply links must include a token valid for their recipient")
 
 /datum/unit_test/callproc_rechecks_debug_after_input/Run()
 	var/source = read_source_file("code/modules/admin/callproc/callproc.dm")
@@ -26,9 +50,14 @@
 		var/body = _extract_proc_body(source, "/client/proc/[verb_name](")
 		TEST_ASSERT_NOTNULL(body, "The staff verb implementation must be readable")
 		var/arguments_input = findtext(body, "get_callproc_args()")
-		var/recheck = findtext(body, "usr?.client != src || !check_rights_for(src, R_DEBUG)", arguments_input)
+		var/snapshot = findtext(body, "var/datum/admins/action_holder = holder")
+		var/recheck = findtext(body, "!action_holder?.can_continue_admin_action(src, R_DEBUG)", arguments_input)
 		var/dispatch = findtext(body, "WrapAdminProcCall(", arguments_input)
-		TEST_ASSERT(arguments_input && recheck > arguments_input && dispatch > recheck, "Only the originating client with current R_DEBUG can call a proc after the input")
+		TEST_ASSERT(snapshot && arguments_input > snapshot && recheck > arguments_input && dispatch > recheck, "Only the originating holder and client with current R_DEBUG can call a proc after the input")
+	source = read_source_file("code/modules/admin/view_variables/get_variables.dm")
+	var/retval_branch = _extract_proc_body(source, "\n\t\tif(VV_PROCCALL_RETVAL)", "\n\t\tif(")
+	var/retval_guard = findtext(retval_branch, "if(!length(get_retval))")
+	TEST_ASSERT(retval_guard && findtext(retval_branch, "get_retval\[1\]") > retval_guard, "A cancelled proc call must not index an empty result list")
 
 /datum/unit_test/permissions_management_requires_database_rights/Run()
 	var/source = read_source_file("code/modules/admin/topic.dm")
@@ -66,12 +95,12 @@
 	var/list/cases = list(
 		list("edit_rights_topic", "alert(", "if(task != \"add\")"),
 		list("add_admin", "input(", "if(use_db)"),
-		list("remove_admin", "alert(", "GLOB.admin_datums -="),
-		list("change_admin_rank", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
-		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
-		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
-		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
-		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "var/m1 ="),
+		list("remove_admin_locked", "alert(", "GLOB.admin_datums -="),
+		list("change_admin_rank_locked", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
+		list("change_admin_rank_locked", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
+		list("change_admin_flags_locked", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
+		list("change_admin_flags_locked", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
+		list("change_admin_flags_locked", "var/new_can_edit_flags = input_bitfield(", "var/m1 ="),
 		list("remove_rank", "alert(", "var/m1 ="),
 	)
 	for(var/list/test_case in cases)
@@ -124,19 +153,19 @@
 
 /datum/unit_test/admin_rank_assignment_checks_storage_before_apply/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
-	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank(", "\n/datum/")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
 	var/dialogue = findtext(body, "new_rank = input(")
 	var/checked = findtext(body, "!admin_can_assign_rank(rank, R)", dialogue)
 	var/persisted = findtext(body, "!persist_admin_rank(", checked)
 	var/rechecked = findtext(body, "!admin_permission_target_current(admin_ckey, D, expected_rank)", persisted)
-	var/published = findtext(body, "GLOB.admin_ranks += R")
+	var/published = findtext(body, "GLOB.admin_ranks |= R")
 	var/applied = findtext(body, "D.rank = R")
 	TEST_ASSERT(dialogue && checked > dialogue && persisted > checked && rechecked > persisted && published > rechecked && applied > published, "Assignment must validate the selected rank, persist it, and recheck the target before publishing or applying it")
 	TEST_ASSERT(findtext(body, "!use_db && (!can_edit_admin_target(", persisted), "Only an uncommitted temporary assignment still depends on the editor after persistence")
-	TEST_ASSERT(findtext(body, "creating_rank ? !admin_rank_name_available(new_rank) : !(R in GLOB.admin_ranks)"), "The final validation must recheck the current registry")
+	TEST_ASSERT(findtext(body, "creating_rank ? (!(R in GLOB.admin_ranks) && !admin_rank_name_available(new_rank)) : !(R in GLOB.admin_ranks)"), "The final validation must recheck the current registry while retaining a recovered SQL rank")
 	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
 	TEST_ASSERT(findtext(body, "!persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags, D, expected_rank)"), "The persistence helper must receive the original checked name, masks and target")
-	TEST_ASSERT(findtext(storage, "SELECT `rank`, flags, exclude_flags, can_edit_flags") && findtext(storage, "!creating_rank && query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions("), "Persistent assignment must verify the stored name and every permission mask")
+	TEST_ASSERT(findtext(storage, "SELECT `rank`, flags, exclude_flags, can_edit_flags") && findtext(storage, "query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions("), "Persistent assignment and resumption must verify the stored name and every permission mask")
 	TEST_ASSERT(findtext(storage, "AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags"), "The SQL assignment must be conditional on the checked permission masks")
 	TEST_ASSERT(findtext(storage, "unchanged ? query_change_rank.NextRow() : query_change_rank.affected == 1"), "Both an unchanged valid assignment and a conditional update must have a confirmed result")
 	TEST_ASSERT(findtext(storage, "VALUES (:new_rank, :flags, :exclude_flags, :can_edit_flags)"), "New SQL ranks must store the checked masks instead of different default permissions")
@@ -165,6 +194,9 @@
 	active[target_key] = target
 	target.rank = allocate(/datum/admin_rank, "unit replacement rank", R_ADMIN)
 	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "A changed target rank invalidates the old dialog")
+	TEST_ASSERT(admin_permission_target_current(target_key, target, target_rank, active, inactive, check_rank = FALSE), "An accepted removal must still recognize its original holder after a rank change")
+	active[target_key] = replacement
+	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive, check_rank = FALSE), "An accepted removal must never remove a replacement holder")
 	active.Cut()
 	TEST_ASSERT(!admin_permission_target_current(target_key, target, target_rank, active, inactive), "A removed holder cannot be edited through an old dialog")
 	TEST_ASSERT(admin_permission_target_current(target_key, null, null, active, inactive), "A genuinely new key remains available for adding an admin")
@@ -175,15 +207,15 @@
 	var/guard = _extract_proc_body(source, "/datum/admins/proc/can_edit_admin_target(", "\n/datum/")
 	TEST_ASSERT(findtext(guard, "!admin_permission_target_current(admin_ckey, D, expected_rank)") && findtext(guard, "!check_if_greater_rights_than_holder(D)"), "The action guard requires current target identity and hierarchy")
 	TEST_ASSERT(findtext(guard, "CONFIG_GET(flag/protect_legacy_admins)") && findtext(guard, "CONFIG_GET(flag/protect_legacy_ranks)"), "Target validation must preserve legacy protections")
-	for(var/proc_name in list("change_admin_rank", "remove_admin"))
+	for(var/proc_name in list("change_admin_rank_locked", "remove_admin_locked"))
 		var/body = _extract_proc_body(source, "/datum/admins/proc/[proc_name](", "\n/datum/")
 		var/resolved = findtext(body, "D = GLOB.admin_datums\[admin_ckey\]")
 		var/target_check = findtext(body, "!can_edit_admin_target(", resolved)
-		var/dialogue = findtext(body, proc_name == "remove_admin" ? "alert(" : "var/new_rank = input(")
+		var/dialogue = findtext(body, proc_name == "remove_admin_locked" ? "alert(" : "var/new_rank = input(")
 		var/recheck = findtext(body, "!can_edit_admin_target(", dialogue)
-		var/effect = findtext(body, proc_name == "remove_admin" ? "GLOB.admin_datums -=" : "R = rank_names\[new_rank\]", dialogue)
+		var/effect = findtext(body, proc_name == "remove_admin_locked" ? "GLOB.admin_datums -=" : "R = rank_names\[new_rank\]", dialogue)
 		TEST_ASSERT(resolved && target_check > resolved && dialogue > target_check && recheck > dialogue && effect > recheck, "[proc_name] must resolve the real holder and revalidate the target after input")
-	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/")
+	var/flags = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags_locked(", "\n/datum/")
 	for(var/prompt in list("var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("))
 		var/dialogue = findtext(flags, prompt)
 		var/recheck = findtext(flags, "!can_edit_admin_target(", dialogue)
@@ -207,7 +239,7 @@
 
 /datum/unit_test/admin_permission_flags_preserve_checked_masks/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
-	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags(", "\n/datum/")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_flags_locked(", "\n/datum/")
 	var/dialogue = findtext(body, "var/new_can_edit_flags = input_bitfield(")
 	var/checked = findtext(body, "!admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags)", dialogue)
 	var/write = findtext(body, "var/datum/db_query/query_change_rank_flags =")
@@ -324,12 +356,18 @@
 	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An editable local override and SQL rank remain manageable")
 	stored["rank"] = null
 	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "A malformed assignment name must stop management")
+	stored["rank"] = ""
+	stored["rank_exists"] = FALSE
+	TEST_ASSERT(admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An empty dangling rank name must remain repairable")
+	stored["rank_exists"] = TRUE
+	stored["flags"] = R_EVERYTHING
+	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks), "An existing empty-name SQL rank must retain its hierarchy protection")
 	stored["exists"] = FALSE
 	TEST_ASSERT(!admin_can_manage_db_target(editor, stored, FALSE, local_ranks) && !admin_can_manage_db_target(editor, null, FALSE, local_ranks), "Missing assignments and failed reads are not permissionless targets")
 
 /datum/unit_test/admin_database_target_writes_check_snapshot/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
-	var/removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/")
+	var/removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin_locked(", "\n/datum/")
 	var/dialogue = findtext(removal, "alert(")
 	var/checked = findtext(removal, "!admin_can_manage_db_target(rank, stored, D == src)", dialogue)
 	var/write = findtext(removal, "DELETE a FROM", checked)
@@ -347,19 +385,21 @@
 
 /datum/unit_test/admin_removal_commits_before_live_changes/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
-	var/body = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/remove_admin_locked(", "\n/datum/")
 	var/write = findtext(body, "query_remove_admin.warn_execute()")
 	var/result = findtext(body, "query_remove_admin.affected == 1", write)
 	var/refusal = findtext(body, "if(!removed)", result)
-	var/recheck = findtext(body, "!admin_permission_target_current(admin_ckey, D, expected_rank)", refusal)
+	var/recheck = findtext(body, "admin_permission_target_current(admin_ckey, D, expected_rank, check_rank = !use_db)", refusal)
 	var/remove_live = findtext(body, "GLOB.admin_datums -= admin_ckey")
 	var/disassociate = findtext(body, "D.disassociate()")
-	TEST_ASSERT(write && result > write && refusal > result && recheck > refusal && remove_live > recheck && disassociate > remove_live, "SQL failure or a changed holder must stop removal before any live privileges are changed")
+	TEST_ASSERT(write && result > write && refusal > result && recheck > refusal && remove_live > recheck && disassociate > remove_live, "Only an accepted SQL removal may revoke the original holder, regardless of its changed rank")
 	var/completion = copytext(body, result, remove_live)
 	TEST_ASSERT(!findtext(completion, "can_edit_admin_target(") && !findtext(completion, "admin_can_manage_db_target("), "An accepted removal must revoke the original holder even if its editor disconnects")
 	var/actor = findtext(body, "var/editor_address = owner.address")
 	TEST_ASSERT(actor && actor < write && !findtext(body, "usr.client.address"), "Self-removal and disconnected editors must use the actor saved before waiting")
 	TEST_ASSERT(findtext(body, "if(!logged)") && findtext(body, "database audit insert for removal"), "A separate audit failure must leave a local record of the accepted removal")
+	var/audit = findtext(body, "query_add_rank_log.warn_execute()", disassociate)
+	TEST_ASSERT(audit > disassociate && !findtext(copytext(body, recheck, audit), "if(!admin_permission_target_current"), "Replacing the live holder must not skip auditing a committed DELETE")
 
 /datum/unit_test/admin_permissions_panel_rechecks_session/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
@@ -404,6 +444,56 @@
 		TEST_ASSERT(findtext(body, condition), "A suspended action must reject a changed or missing session: [condition]")
 	TEST_ASSERT(findtext(body, "return check_rights_for(action_client, rights_required)"), "The action must use the initiating client's current permission flags")
 
+/datum/admins/unit_test_permission_lock
+	var/list/lock_events = list()
+
+/datum/admins/unit_test_permission_lock/can_edit_permissions(use_db = FALSE)
+	return TRUE
+
+/datum/admins/unit_test_permission_lock/proc/inner_change()
+	lock_events += "inner"
+	return TRUE
+
+/datum/admins/unit_test_permission_lock/proc/outer_change()
+	lock_events += "outer"
+	var/overlapped = run_admin_permission_change("unitlocktarget", CALLBACK(src, PROC_REF(inner_change)))
+	lock_events += overlapped ? "overlapped" : "blocked"
+	lock_events += "completed"
+	return TRUE
+
+/datum/admins/unit_test_permission_lock/proc/failing_change()
+	throw EXCEPTION("unit-test permission change failure")
+
+/datum/unit_test/admin_permission_changes_are_serialized/Run()
+	var/datum/admins/unit_test_permission_lock/editor = allocate(/datum/admins/unit_test_permission_lock, null, null, FALSE, FALSE, TRUE)
+	TEST_ASSERT(editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, outer_change))), "The first target change must complete")
+	TEST_ASSERT_EQUAL(jointext(editor.lock_events, ","), "outer,blocked,completed", "A competing change cannot enter before the first operation finishes")
+	TEST_ASSERT(editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, inner_change))), "The target lock must be released after normal completion")
+	var/caught = FALSE
+	try
+		editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, failing_change)))
+	catch
+		caught = TRUE
+	TEST_ASSERT(caught, "The operation's exception must propagate")
+	TEST_ASSERT(editor.run_admin_permission_change("unitlocktarget", CALLBACK(editor, TYPE_PROC_REF(/datum/admins/unit_test_permission_lock, inner_change))), "An exception must not leave the target locked")
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	for(var/operation in list("change_admin_rank", "change_admin_flags", "remove_admin"))
+		var/entry = _extract_proc_body(source, "/datum/admins/proc/[operation](", "\n/datum/")
+		TEST_ASSERT(findtext(entry, "run_admin_permission_change(admin_ckey,") && findtext(entry, "PROC_REF([operation]_locked)"), "Every target mutation must use the same lock through SQL and live completion")
+
+/datum/unit_test/admin_rank_creation_remains_recoverable/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
+	var/insert = findtext(storage, "query_add_rank.warn_execute()")
+	var/register = findtext(storage, "GLOB.admin_ranks |= R", insert)
+	var/audit = findtext(storage, "query_add_rank_log.warn_execute()", register)
+	var/assignment = findtext(storage, "query_change_rank.warn_execute()", audit)
+	TEST_ASSERT(insert && register > insert && audit > register && assignment > audit, "A saved rank must become selectable before either audit or assignment can fail")
+	var/resume = findtext(storage, "var/matches_rank = query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions(")
+	TEST_ASSERT(resume && resume < insert, "Resuming an existing SQL rank must verify its name and all masks")
+	var/caller = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
+	TEST_ASSERT(findtext(caller, "if(creating_rank && !(R in GLOB.admin_ranks))"), "Failed assignment must preserve a rank that SQL already accepted and registered")
+
 /datum/unit_test/round_control_dialogs_recheck_permissions/Run()
 	for(var/legacy in list(TRUE, FALSE))
 		var/source = read_source_file(legacy ? "code/modules/admin/topic.dm" : "code/modules/admin/check_antagonists.dm")
@@ -416,7 +506,7 @@
 			list("edit_shuttle_time", legacy ? "input(" : "tgui_input_number(", "shuttle.setTimer(", "R_SERVER"),
 			list("alter_midround_time_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_time_check,", "R_ADMIN"),
 			list("alter_midround_life_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_life_check,", "R_ADMIN"),
-			list("delay_round_end", legacy ? "input(" : "tgui_input_text(", "SSticker.admin_delay_notice =", "R_SERVER"),
+			list("delay_round_end", legacy ? "input(" : "tgui_input_text(", "SSticker.set_round_end_delay(", "R_SERVER"),
 			list("end_round", legacy ? "if(alert(usr, \"This will" : "if(tgui_alert(usr, \"Это завершит", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
 			list("end_round", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
 		)
@@ -444,10 +534,19 @@
 		TEST_ASSERT(prompt && recheck > prompt && effect > recheck && findtext(shuttle, "QDELETED(shuttle)", prompt), "An old shuttle dialog must not change another shuttle or a later phase")
 		var/delay = _extract_proc_body(source, delay_header, next_branch)
 		TEST_ASSERT(!findtext(delay, "SSticker.admin_delay_notice = input(") && !findtext(delay, "SSticker.admin_delay_notice = tgui_input_text("), "The prompt must store its unaccepted result locally")
-		var/state_check = findtext(delay, "SSticker.delay_end != was_delayed")
-		var/reason_write = findtext(delay, "SSticker.admin_delay_notice = delay_notice")
-		var/delay_write = findtext(delay, "SSticker.delay_end = !was_delayed")
-		TEST_ASSERT(state_check && reason_write > state_check && delay_write > reason_write, "A stale delay dialog cannot write a reason or toggle newer round state")
+		var/revision_snapshot = findtext(delay, "var/delay_revision = SSticker.delay_end_revision")
+		var/state_check = findtext(delay, "!SSticker.round_end_delay_current(was_delayed, delay_revision)")
+		var/delay_write = findtext(delay, "SSticker.set_round_end_delay(!was_delayed, delay_notice)")
+		TEST_ASSERT(revision_snapshot && state_check > revision_snapshot && delay_write > state_check, "A stale delay dialog cannot write a reason or toggle newer round state")
+	var/datum/controller/subsystem/ticker/ticker = allocate(/datum/controller/subsystem/ticker)
+	var/was_delayed = ticker.delay_end
+	var/revision = ticker.delay_end_revision
+	TEST_ASSERT(ticker.round_end_delay_current(was_delayed, revision), "A dialog without intervening changes remains valid")
+	ticker.set_round_end_delay(TRUE, "newer reason")
+	ticker.set_round_end_delay(FALSE, null)
+	TEST_ASSERT_EQUAL(ticker.delay_end, was_delayed, "The on/off cycle restores the original boolean")
+	TEST_ASSERT(!ticker.round_end_delay_current(was_delayed, revision), "The old dialog must still be rejected after an on/off cycle")
+	TEST_ASSERT(ticker.round_end_delay_current(ticker.delay_end, ticker.delay_end_revision), "A fresh dialog remains usable after the cycle")
 
 /datum/unit_test/admin_transform_target_keeps_occupant/Run()
 	var/mob/target = allocate(/mob)

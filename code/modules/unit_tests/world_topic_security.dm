@@ -127,3 +127,44 @@
 	TEST_ASSERT(!ban.CheckParams(list("ckey" = "test", "ban_data" = ban_data)), "Точная граница причины принимается")
 	ban_data["reason"] += "r"
 	TEST_ASSERT(ban.CheckParams(list("ckey" = "test", "ban_data" = ban_data)), "Превышение длины причины отвергается")
+
+/datum/world_topic/unit_test_link_mutation
+	var/datum/world_topic/unit_test_link_mutation/competing
+	var/runs = 0
+	var/fail = FALSE
+
+/datum/world_topic/unit_test_link_mutation/Run(list/input)
+	runs++
+	if(competing)
+		competing.Execute(input)
+	if(fail)
+		throw EXCEPTION("unit-test Discord mutation failure")
+	statuscode = 200
+
+/datum/unit_test/world_topic_link_mutations_are_serialized/Run()
+	var/datum/world_topic/unit_test_link_mutation/first = allocate(/datum/world_topic/unit_test_link_mutation)
+	var/datum/world_topic/unit_test_link_mutation/second = allocate(/datum/world_topic/unit_test_link_mutation)
+	first.key = "decertify_ckey"
+	second.key = "certify"
+	first.competing = second
+	first.Execute(list())
+	TEST_ASSERT_EQUAL(second.statuscode, 503, "Подтверждение не должно пересекаться с чтением и удалением привязок")
+	TEST_ASSERT_EQUAL(second.runs, 0, "Конкурентная команда не должна начинать запись")
+	TEST_ASSERT(second.retry_safe, "Команду, не начавшую запись, можно повторить")
+	second.Execute(list())
+	TEST_ASSERT_EQUAL(second.runs, 1, "После завершения блокировка освобождена")
+	first.competing = null
+	first.fail = TRUE
+	var/caught = FALSE
+	try
+		first.Execute(list())
+	catch
+		caught = TRUE
+	TEST_ASSERT(caught, "Ошибка команды должна передаваться вызывающему")
+	second.Execute(list())
+	TEST_ASSERT_EQUAL(second.runs, 2, "Ошибка не должна оставлять блокировку привязок занятой")
+	var/source = read_source_file("modular_bluemoon/code/datums/world_topic.dm")
+	var/body = _extract_proc_body(source, "/datum/world_topic/decertify_by_ckey/Run(", "\n/datum/")
+	TEST_ASSERT(findtext(body, "WHERE ckey = :ckey AND discord_id IS NOT NULL") && !findtext(body, "AND discord_id = :discord_id"), "Снятие привязки по ckey удаляет все подтверждённые записи и сохраняет новые неподтверждённые токены")
+	var/world_source = read_source_file("code/game/world.dm")
+	TEST_ASSERT(findtext(world_source, "command.Execute(params)") && !findtext(world_source, "command.Run(params)"), "Внешний API обязан использовать блокировку для всех изменений привязок")

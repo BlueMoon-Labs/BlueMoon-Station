@@ -86,7 +86,11 @@
 
 	var/domain = CONFIG_GET(string/ipintel_domain)
 	var/contact = CONFIG_GET(string/ipintel_email)
-	var/datum/http_response/response = world_safe_http_get(ip_intel_url(domain, ip, contact))
+	var/url = ip_intel_url(domain, ip, contact)
+	if(!url)
+		log_ipintel("Invalid IP or contact address; no request sent.")
+		return
+	var/datum/http_response/response = world_safe_http_get(url)
 
 	if (response && !response.errored)
 		var/status = response.status_code
@@ -114,7 +118,12 @@
 			sleep(25)
 			return .(ip, 1)
 /proc/ip_intel_url(domain, ip, contact)
-	return "https://[domain]/check.php?ip=[url_encode(ip)]&contact=[url_encode(contact)]&format=json&flags=f"
+	// GetIPIntel requires raw parameters. Reject query delimiters instead of encoding them.
+	var/static/regex/ip_pattern = regex("^\[0-9a-fA-F:.]+\\z")
+	var/static/regex/contact_pattern = regex("^\[a-zA-Z0-9._-]+@\[a-zA-Z0-9.-]+\\z")
+	if(!istext(ip) || !ip_pattern.Find(ip) || !istext(contact) || !contact_pattern.Find(contact))
+		return null
+	return "https://[domain]/check.php?ip=[ip]&contact=[contact]&format=json&flags=f"
 
 /// Return null for malformed replies; zero is a valid risk score.
 /proc/ip_intel_result(body)

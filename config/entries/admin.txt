@@ -79,7 +79,7 @@ GUEST_BAN
 ## Comment this out to disable automuting
 #AUTOMUTE_ON
 
-## Also report rejected staff hrefs in the world log. Valid tokens are always required.
+## Also write to the world log when a staff href token-checking handler rejects a link.
 #DEBUG_ADMIN_HREFS
 
 ##

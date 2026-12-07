@@ -465,6 +465,11 @@
 	var/previous_role = joining_mind?.assigned_role
 	var/was_unassigned = (src in SSjob.unassigned)
 	if(!SSjob.AssignRole(src, rank, latejoin = TRUE))
+		if(SSshuttle.arrivals?.damaged && CONFIG_GET(flag/arrivals_shuttle_require_safe_latejoin))
+			to_chat(src, span_warning("Шаттл прибытия повреждён. Поздний вход отменён; выберите профессию после восстановления шаттла."))
+		else
+			to_chat(src, span_warning("Не удалось назначить выбранную профессию. Попробуйте выбрать другую."))
+		LateChoices()
 		return FALSE
 
 	var/mob/living/character = create_character(TRUE, defer_render = TRUE)

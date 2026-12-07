@@ -1825,7 +1825,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	spawn (10) //removing this spawn causes all clients to not get verbs.
 
 		//load info on what assets the client has
-		src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
+		var/validator = replacetext(file2text('code/modules/asset_cache/validate_assets.html'), "%ASSET_CACHE_PRELOAD_MAX_LENGTH%", "[ASSET_CACHE_PRELOAD_MAX_LENGTH]")
+		src << browse(validator, "window=asset_cache_browser")
 
 		// Предзагрузка ассетов ждёт статпанель: очередь browse() у клиента одна, и мегабайты
 		// перед statbrowser.html держат игрока на "Downloading resources".

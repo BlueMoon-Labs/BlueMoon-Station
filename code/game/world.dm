@@ -309,7 +309,7 @@ GLOBAL_LIST(topic_status_cache)
 			request_cache.finish(addr, auth, "[req_id]", retry_safe = TRUE)
 	else
 		try
-			command.Run(params)
+			command.Execute(params)
 		catch(var/exception/error)
 			// A runtime may follow a partial mutation. Release the active slot,
 			// but retain duplicate protection instead of retrying blindly.

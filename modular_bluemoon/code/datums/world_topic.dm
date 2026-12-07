@@ -56,6 +56,25 @@
 				return difference < 0
 	return TRUE
 
+/// Serialize link mutations across their SQL waits, including the read/delete pair.
+/// The pool cannot pin a transaction to a connection; never issue BEGIN on it.
+/datum/world_topic/proc/Execute(list/input)
+	var/static/discord_links_busy = FALSE
+	if(!(key in list("certify", "certify_ckey", "decertify_ckey", "decertify_discord_id")))
+		return Run(input)
+	if(discord_links_busy)
+		retry_safe = TRUE
+		statuscode = 503
+		response = "Discord links are being updated. Retry later."
+		return
+	discord_links_busy = TRUE
+	try
+		. = Run(input)
+	catch(var/exception/error)
+		discord_links_busy = FALSE
+		throw error
+	discord_links_busy = FALSE
+
 /datum/world_topic/proc/Run(list/input)
 	// Always returns true; actual details in statuscode, response and data variables
 	return TRUE
@@ -261,20 +280,28 @@
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_ckey(input["ckey"])
-	if(!player_link)
-		statuscode = 500
+	var/datum/db_query/lookup = SSdbcore.NewQuery(
+		"SELECT CAST(discord_id AS CHAR(25)), ckey FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id IS NOT NULL ORDER BY timestamp DESC",
+		list("ckey" = input["ckey"])
+	)
+	if(!lookup.Execute())
+		qdel(lookup)
 		response = "Database lookup failed."
 		return
-
-	if(!player_link.discord_id)
+	if(!lookup.NextRow())
+		qdel(lookup)
 		statuscode = 501
 		response = "No linked Discord."
 		return
+	var/discord_id = lookup.item[1]
+	var/player_ckey = lookup.item[2]
+	qdel(lookup)
 
+	// Execute holds the mutation lock: a new confirmed link cannot appear here.
+	// Leave unconfirmed tokens alone, including ones created while the SELECT slept.
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id = :discord_id",
-		list("ckey" = player_link.ckey, "discord_id" = player_link.discord_id)
+		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id IS NOT NULL",
+		list("ckey" = player_ckey)
 	)
 	retry_safe = FALSE
 	var/success = query.Execute()
@@ -288,8 +315,8 @@
 		response = "Discord link changed during decertification."
 		return
 
-	data["discord_id"] = player_link.discord_id
-	data["ckey"] = player_link.ckey
+	data["discord_id"] = discord_id
+	data["ckey"] = player_ckey
 	statuscode = 200
 	response = "Decertification successful."
 

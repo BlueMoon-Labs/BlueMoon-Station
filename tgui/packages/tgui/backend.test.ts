@@ -5,6 +5,36 @@ jest.mock('./focus', () => ({}));
 jest.mock('./renderer', () => ({}));
 
 describe('backend shared state snapshots', () => {
+  test('preserves local values when replacing server state, including matching keys', () => {
+    let state = backendReducer(undefined, {
+      type: 'backend/setLocalState',
+      payload: { key: 'brigTab', nextState: 1 },
+    });
+    state = backendReducer(state, {
+      type: 'backend/update',
+      payload: { shared: { brigTab: '2', unused: '0' } },
+    });
+    expect(state.local).toEqual({ brigTab: 1 });
+    expect(state.shared).toEqual({ brigTab: 2, unused: 0 });
+    state = backendReducer(state, {
+      type: 'backend/update',
+      payload: { shared: {} },
+    });
+    expect(state.local).toEqual({ brigTab: 1 });
+    expect(state.shared).toEqual({});
+  });
+
+  test('clears local state when suspending a reused window', () => {
+    const state = backendReducer(undefined, {
+      type: 'backend/setLocalState',
+      payload: { key: 'brigTab', nextState: 1 },
+    });
+    expect(backendReducer(state, {
+      type: 'backend/suspendSuccess',
+      payload: { timestamp: 1 },
+    }).local).toEqual({});
+  });
+
   test('removes evicted keys while applying the new snapshot', () => {
     const initial = backendReducer(undefined, {
       type: 'backend/update',

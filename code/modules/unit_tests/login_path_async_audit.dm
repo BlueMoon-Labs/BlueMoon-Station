@@ -78,9 +78,12 @@
 
 /datum/unit_test/ipintel_https_and_score/Run()
 	var/ip = "2001:db8::5"
-	var/contact = "contact+test@example.invalid"
+	var/contact = "contact.test@example.invalid"
 	var/url = ip_intel_url("ipintel.example.invalid", ip, contact)
-	TEST_ASSERT_EQUAL(url, "https://ipintel.example.invalid/check.php?ip=[url_encode(ip)]&contact=[url_encode(contact)]&format=json&flags=f", "IP and contact must be encoded and sent over HTTPS")
+	TEST_ASSERT_EQUAL(url, "https://ipintel.example.invalid/check.php?ip=[ip]&contact=[contact]&format=json&flags=f", "IP and contact must follow the provider's unencoded HTTPS format")
+	for(var/invalid_contact in list("ops@example.org&flags=b", "ops@example.org#fragment", "ops%40example.org", "ops+test@example.org", "ops@example.org\n"))
+		TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", ip, invalid_contact), "A raw contact must not alter the query or decode to a different address")
+	TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", "127.0.0.1&flags=b", contact), "A raw IP must not add query parameters")
 	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":"0"}"}), 0, "Zero is a valid score")
 	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":1}"}), 1, "Numeric scores are supported")
 	for(var/body in list("{", "null", "1", {"{"status":"error","result":0.5}"}, {"{"status":"success","result":"text"}"}, {"{"status":"success","result":2}"}))

@@ -2,7 +2,7 @@
 #define MAX_ADMIN_BANS_PER_HEADMIN 3
 
 //Either pass the mob you wish to ban in the 'banned_mob' attribute, or the banckey, banip and bancid variables. If both are passed, the mob takes priority! If a mob is not passed, banckey is the minimum that needs to be passed! banip and bancid are optional.
-/datum/admins/proc/DB_ban_record(bantype, mob/banned_mob, duration = -1, reason, job = "", bankey = null, banip = null, bancid = null, forced_holder = FALSE, suppress_feedback = FALSE)
+/datum/admins/proc/DB_ban_record(bantype, mob/banned_mob, duration = -1, reason, job = "", bankey = null, banip = null, bancid = null, forced_holder = FALSE, suppress_feedback = FALSE, record_ip = TRUE)
 
 	var/client/action_client = owner
 	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
@@ -176,7 +176,7 @@
 		"}, list("internet_address" = world.internet_address ? world.internet_address : 0,
 		"port" = world.port, "round_id" = GLOB.round_id, "bantype_str" = bantype_str, "reason" = reason,
 		"job" = job, "duration" = duration ? "[duration]":"0", "expiration_time" = (duration > 0) ? duration : 0,
-		"ckey" = ckey, "computerid" = computerid, "ip" = ip,
+		"ckey" = ckey, "computerid" = computerid, "ip" = record_ip ? ip : "0.0.0.0",
 		"a_ckey" = a_ckey, "a_computerid" = a_computerid, "a_ip" = a_ip, "who" = who, "adminwho" = adminwho
 		))
 	if(!query_add_ban.warn_execute())

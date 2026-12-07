@@ -17,6 +17,28 @@ GLOBAL_PROTECT(Banlist)
 		return FALSE
 	return TRUE
 
+/// Once the authoritative store accepts a ban, finish it using captured identifiers.
+/datum/admins/proc/persist_new_ban(client/action_client, mob/target, list/expected, computerid, address, reason, duration, permanent = FALSE, record_ip = TRUE, protect_disconnected_admins = FALSE)
+	if(!can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+		return FALSE
+	var/admin_ckey = action_client.ckey
+	var/target_ckey = expected["ckey"]
+	var/legacy = CONFIG_GET(flag/ban_legacy_system)
+	var/legacy_ip = permanent && record_ip ? address : null
+	if(legacy && !AddBan(target_ckey, computerid, reason, admin_ckey, !permanent, permanent ? 0 : duration, legacy_ip))
+		return FALSE
+	var/db_result
+	// SQL is optional after a committed legacy ban; never retarget it after a wait.
+	if(!legacy || can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+		db_result = DB_ban_record(permanent ? BANTYPE_PERMA : BANTYPE_TEMP, target, permanent ? -1 : duration, reason, record_ip = record_ip)
+	if(!legacy && db_result != TRUE)
+		return FALSE
+	if(!legacy)
+		AddBan(target_ckey, computerid, reason, admin_ckey, !permanent, permanent ? 0 : duration, legacy_ip)
+	else if(db_result != TRUE)
+		log_admin("[admin_ckey]'s legacy ban of [target_ckey] was saved, but its optional SQL copy failed: [db_result].")
+	return TRUE
+
 
 /proc/CheckBan(ckey, id, address)
 	if(!GLOB.Banlist)		// if Banlist cannot be located for some reason
