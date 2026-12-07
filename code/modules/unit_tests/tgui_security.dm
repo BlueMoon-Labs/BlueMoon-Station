@@ -167,3 +167,17 @@
 	var/legacy_zoom = findtext(body, {"href_list\["legacy_zoom_set"\]"})
 	var/statbrowser_zoom = findtext(body, {"href_list\["statbrowser_zoom_save"\]"})
 	TEST_ASSERT(minute_limit && second_limit && min(legacy_zoom, statbrowser_zoom) > max(minute_limit, second_limit), "Both zoom settings must be behind the configured legacy Topic limits")
+
+/datum/unit_test/asset_preload_requires_filename_hash_map/Run()
+	TEST_ASSERT_NULL(asset_cache_parse_preload("{"), "Reject an unreadable asset inventory")
+	TEST_ASSERT_NULL(asset_cache_parse_preload("\[\]"), "The inventory must be an associative object")
+	var/hash = md5("asset fixture")
+	var/list/received = asset_cache_parse_preload(json_encode(list(
+		"preview.png" = hash,
+		"entry.JS" = hash,
+		"page.html" = hash,
+		"nested.png" = list(hash),
+		"invalid.png" = "unknown",
+	)))
+	TEST_ASSERT_EQUAL(length(received), 1, "Only the data asset with a valid MD5 can seed the cache")
+	TEST_ASSERT_EQUAL(received["preview.png"], hash, "The saved MD5 still enables deduplication of data assets")
