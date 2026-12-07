@@ -17,10 +17,15 @@
 	return format_qualified_sql_table(CONFIG_GET(string/feedback_database), "[CONFIG_GET(string/feedback_tableprefix)][table]")
 
 /proc/format_table_name_whitelist(table as text)
-	return format_qualified_sql_table(CONFIG_GET(string/feedback_database_whitelist), "[CONFIG_GET(string/feedback_tableprefix)][table]")
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database_whitelist), "[CONFIG_GET(string/feedback_tableprefix)][table]", legacy_quoted_database = TRUE)
 
 /// Database and table are separate MariaDB identifiers. A literal backtick is doubled inside each one.
-/proc/format_qualified_sql_table(database, table)
+/proc/format_qualified_sql_table(database, table, legacy_quoted_database = FALSE)
+	if(legacy_quoted_database)
+		// The whitelist database is SQL-only; existing installs could supply one already quoted name.
+		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`\\z")
+		if(quoted_identifier.Find(database))
+			database = replacetextEx(copytext(database, 2, length(database)), "``", "`")
 	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
 /*

@@ -17,3 +17,4 @@
 /datum/unit_test/qualified_sql_table_identifiers/Run()
 	TEST_ASSERT_EQUAL(format_qualified_sql_table("rounds", "bm_ban"), "`rounds`.`bm_ban`", "The database and prefixed table must be quoted separately")
 	TEST_ASSERT_EQUAL(format_qualified_sql_table("round logs", "archive`notes"), "`round logs`.`archive``notes`", "Spaces and literal backticks remain within the identifier")
+	TEST_ASSERT_EQUAL(format_qualified_sql_table("`legacy``db`", "bm_whitelist", legacy_quoted_database = TRUE), "`legacy``db`.`bm_whitelist`", "An already quoted whitelist schema must keep referring to the same database")
