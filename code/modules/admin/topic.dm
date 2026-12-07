@@ -415,6 +415,10 @@
 		edit_admin_permissions(1, href_list["editrightstarget"], href_list["editrightsoperation"], href_list["editrightspage"])
 
 	if(href_list["editrightsbrowsermanage"])
+		if(!check_rights(R_PERMISSIONS) || !check_rights(R_DBRANKS))
+			return
+		if(IsAdminAdvancedProcCall())
+			return
 		if(href_list["editrightschange"])
 			change_admin_rank(ckey(href_list["editrightschange"]), href_list["editrightschange"], TRUE)
 		else if(href_list["editrightsremove"])
