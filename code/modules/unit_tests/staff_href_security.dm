@@ -466,3 +466,8 @@
 	var/equipment_guard = findtext(body, "owner == action_client && action_client.holder == src && check_rights_for(action_client, R_SPAWN)", live_result)
 	var/equip = findtext(body, "newmob.equipOutfit(", equipment_guard)
 	TEST_ASSERT(transform && live_result > transform && equipment_guard > live_result && equip > equipment_guard, "Equipping after a possibly suspended self-transformation must recheck the original holder and client without relying on the old usr body")
+
+/datum/unit_test/admin_permission_assets_use_client/Run()
+	var/source = read_source_file("code/modules/admin/permissionedit.dm")
+	var/body = _extract_proc_body(source, "/datum/admins/proc/edit_rights_topic(", "\n/datum/")
+	TEST_ASSERT(findtext(body, "permissions_assets.send(owner)") && !findtext(body, "permissions_assets.send(src)"), "The permission editor must send assets to its client rather than pass an admin datum to the transport")
