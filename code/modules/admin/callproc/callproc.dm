@@ -49,7 +49,7 @@
 			return
 
 	var/list/lst = get_callproc_args()
-	if(!lst)
+	if(!lst || usr?.client != src || !check_rights_for(src, R_DEBUG))
 		return
 
 	if(targetselected)
@@ -186,7 +186,7 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		to_chat(usr, "<font color='red'>Error: callproc_datum(): type [A.type] has no proc named [procname].</font>", confidential = TRUE)
 		return
 	var/list/lst = get_callproc_args()
-	if(!lst)
+	if(!lst || usr?.client != src || !check_rights_for(src, R_DEBUG))
 		return
 
 	if(!A || !IsValidSrc(A))
