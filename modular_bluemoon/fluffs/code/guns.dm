@@ -2184,6 +2184,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/e_gun/advtaser/dh_18)
 		),
 		"pickup" = list(
 			"Опять работать, да-ну-ууу...",
+			"Выстрели в кого-то, ну пожа-а-алуйста",
 		),
 	)
 	COOLDOWN_START(src, voice_cooldown, 2 SECONDS)
