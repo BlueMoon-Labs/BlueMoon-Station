@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>DOOM</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				background: #080808;
+			}
+			body {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			canvas {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+				image-rendering: pixelated;
+				outline: none;
+			}
+			#status {
+				position: absolute;
+				color: #ddd;
+				font: 16px monospace;
+				text-align: center;
+				padding: 20px;
+			}
+		</style>
+	</head>
+	<body>
+		<canvas id="canvas" tabindex="0" aria-label="DOOM"></canvas>
+		<div id="status">Загрузка движка…</div>
+		<script>
+			"use strict";
+			(() => {
+				const canvas = document.getElementById("canvas");
+				const status = document.getElementById("status");
+				let engine;
+				let initialized = false;
+				let paused = false;
+				let started = false;
+				let failed = false;
+				const pressed = new Map();
+				const synthetic = new WeakSet();
+				const send = (type, extra = {}) =>
+					parent.postMessage({ doom: type, ...extra }, "*");
+				const fail = (message) => {
+					if (failed) return;
+					failed = true;
+					status.textContent = message;
+					status.hidden = false;
+					if (engine) engine.pauseMainLoop();
+					send("error", { message });
+				};
+				const script = (url) =>
+					new Promise((resolve, reject) => {
+						const element = document.createElement("script");
+						element.src = url;
+						element.onload = resolve;
+						element.onerror = () =>
+							reject(
+								new Error(
+									"Не удалось загрузить ресурсы DOOM. Закройте приложение и попробуйте снова.",
+								),
+							);
+						document.head.appendChild(element);
+					});
+				const keyEvent = (type, key) => {
+					const event = new KeyboardEvent(type, {
+						key: key.key,
+						code: key.code,
+						keyCode: key.number,
+						which: key.number,
+						bubbles: true,
+						cancelable: true,
+					});
+					synthetic.add(event);
+					canvas.dispatchEvent(event);
+				};
+				const releaseKeys = () => {
+					pressed.forEach((key) => keyEvent("keyup", key));
+					pressed.clear();
+					// SDL also tracks mouse buttons; release the fire button on focus loss.
+					canvas.dispatchEvent(
+						new MouseEvent("mouseup", { button: 0, bubbles: true }),
+					);
+				};
+				const setPaused = (value) => {
+					if (!started || failed || paused === value) return;
+					releaseKeys();
+					paused = value;
+					const audio = engine.doomAudio();
+					if (value) {
+						engine.pauseMainLoop();
+						if (audio) audio.suspend().catch(() => {});
+					} else {
+						engine.resumeMainLoop();
+						if (audio) audio.resume().catch(() => {});
+						canvas.focus();
+					}
+					status.textContent =
+						"Пауза — нажмите «Продолжить» или щёлкните по игре";
+					status.hidden = !value;
+					send("paused", { value });
+				};
+				["keydown", "keyup"].forEach((type) =>
+					window.addEventListener(
+						type,
+						(event) => {
+							if (synthetic.has(event)) return;
+							if (!started || paused || failed) {
+								event.preventDefault();
+								event.stopImmediatePropagation();
+								return;
+							}
+							if (type === "keydown") {
+								pressed.set(event.code, {
+									key: event.key,
+									code: event.code,
+									number: event.keyCode,
+								});
+							} else {
+								pressed.delete(event.code);
+							}
+							// Keep browser shortcuts and the station's hotkeys out of the game.
+							event.preventDefault();
+						},
+						true,
+					),
+				);
+				window.addEventListener("blur", () => setPaused(true));
+				canvas.addEventListener("blur", () => setPaused(true));
+				window.addEventListener("pagehide", () => {
+					if (!engine) return;
+					engine.pauseMainLoop();
+					const audio = engine.doomAudio();
+					if (audio) audio.close().catch(() => {});
+				});
+				document.addEventListener("visibilitychange", () => {
+					if (document.hidden) setPaused(true);
+				});
+				canvas.addEventListener("click", () => {
+					canvas.focus();
+					if (paused) setPaused(false);
+					const audio = engine && engine.doomAudio();
+					if (audio) audio.resume().catch(() => {});
+				});
+				status.addEventListener("click", () => setPaused(false));
+				canvas.addEventListener("contextmenu", (event) =>
+					event.preventDefault(),
+				);
+				canvas.addEventListener("webglcontextlost", (event) => {
+					event.preventDefault();
+					fail(
+						"Графический контекст потерян. Вернитесь в меню и запустите игру снова.",
+					);
+				});
+				window.addEventListener("error", () =>
+					fail(
+						"Не удалось запустить DOOM. Проверьте WAD и поддержку WebAssembly в клиенте.",
+					),
+				);
+				window.addEventListener("message", async (event) => {
+					if (event.source !== parent || !event.data || !event.data.doom)
+						return;
+					const config = event.data;
+					if (config.doom === "pause") {
+						setPaused(!!config.value);
+						return;
+					}
+					if (config.doom !== "start" || initialized) return;
+					initialized = true;
+					try {
+						if (typeof WebAssembly !== "object") {
+							throw new Error(
+								"Для DOOM нужен клиент с поддержкой WebAssembly.",
+							);
+						}
+						await script(config.engine);
+						let wad = config.wad;
+						if (!wad) {
+							await script(config.shareware);
+							wad = window.BlueMoonDoomShareware();
+						}
+						const filename = config.filename || "doom1.wad";
+						const module = {
+							canvas,
+							noInitialRun: true,
+							print: () => {},
+							printErr: () => {},
+							onAbort: () =>
+								fail("Движок остановлен. Проверьте целостность WAD-файла."),
+							onExit: () => send("exit"),
+							preRun: () => {
+								const fs = module.FS;
+								fs.writeFile("/" + filename, wad);
+								fs.mkdir("/saves");
+								for (const save of config.saves || []) {
+									if (
+										/^doomsav[0-5]\.dsg$/.test(save.name) &&
+										save.bytes instanceof Uint8Array &&
+										save.bytes.length <= 2 * 1024 * 1024
+									) {
+										fs.writeFile("/saves/" + save.name, save.bytes);
+									}
+								}
+								fs.writeFile(
+									"/default.cfg",
+									[
+										"fullscreen 0",
+										"aspect_ratio_correct 1",
+										"screen_width 640",
+										"screen_height 480",
+										"startup_delay 0",
+										"grabmouse 0",
+										"use_mouse 1",
+										"use_joystick 0",
+										"sfx_volume 8",
+										"snd_sfxdevice 3",
+										"snd_musicdevice 0",
+										"screenblocks 10",
+										"key_up 17",
+										"key_down 31",
+										"key_left 75",
+										"key_right 77",
+										"key_strafeleft 30",
+										"key_straferight 32",
+										"key_fire 29",
+										"key_use 57",
+										"key_speed 42",
+										"key_strafe 56",
+										"vanilla_keyboard_mapping 1",
+										"",
+									].join("\n"),
+								);
+								fs.writeFile(
+									"/video.cfg",
+									"fullscreen 0\ngrabmouse 0\nstartup_delay 0\naspect_ratio_correct 1\nwindow_width 640\nwindow_height 480\n",
+								);
+								// Chocolate Doom atomically renames temp.dsg after closing it.
+								const originalRename = fs.rename;
+								fs.rename = (from, to) => {
+									const result = originalRename(from, to);
+									const name = to.split("/").pop();
+									if (
+										to.startsWith("/saves/") &&
+										/^doomsav[0-5]\.dsg$/.test(name)
+									) {
+										send("save", {
+											name,
+											bytes: fs.readFile("/saves/" + name),
+										});
+									}
+									return result;
+								};
+							},
+							postMainLoop: () => {
+								if (started || failed) return;
+								started = true;
+								status.hidden = true;
+								send("running");
+							},
+							onRuntimeInitialized: () => {
+								engine = module;
+								module.callMain([
+									"-iwad",
+									"/" + filename,
+									"-window",
+									"-nogui",
+									"-nograbmouse",
+									"-nomusic",
+									"-config",
+									"/default.cfg",
+									"-extraconfig",
+									"/video.cfg",
+									"-savedir",
+									"/saves",
+								]);
+							},
+						};
+						engine = window.BlueMoonDoom(module);
+					} catch (error) {
+						fail(error.message || "Не удалось запустить DOOM.");
+					}
+				});
+				send("ready");
+			})();
+		</script>
+	</body>
+</html>
