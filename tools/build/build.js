@@ -94,13 +94,16 @@ export const LoadoutCryptoRuntimeTarget = new Juke.Target({
     try {
       fs.accessSync(nodePathFile, fs.constants.W_OK);
     } catch (error) {
-      if (error.code !== 'EACCES' || process.platform === 'win32' || !process.getuid) {
+      if (error.code === 'ENOENT') {
+        // The generated path file is created below on a fresh checkout.
+      } else if (error.code === 'EACCES' && process.platform !== 'win32' && process.getuid) {
+        // A previous sudo build may have left this generated file owned by root.
+        execFileSync('sudo', ['chown', `${process.getuid()}:${process.getgid()}`, nodePathFile], {
+          stdio: 'inherit',
+        });
+      } else {
         throw error;
       }
-      // A previous sudo build may have left this generated file owned by root.
-      execFileSync('sudo', ['chown', `${process.getuid()}:${process.getgid()}`, nodePathFile], {
-        stdio: 'inherit',
-      });
     }
     fs.writeFileSync(nodePathFile, `${nodePath}\n`);
     Juke.logger.info(`Loadout crypto Node: ${nodePath}`);

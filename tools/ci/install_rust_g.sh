@@ -15,8 +15,8 @@ git clone --quiet --depth 1 --branch "$RUST_G_VERSION" https://github.com/tgstat
 rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal
 rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION"
 cd "$build_dir/rust-g"
-cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package ammonia --precise 4.2.5
-cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package url --precise 2.5.9
-env PKG_CONFIG_ALLOW_CROSS=1 cargo +"$RUST_G_TOOLCHAIN_VERSION" build --release --target i686-unknown-linux-gnu
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package ammonia --precise 4.2.5
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package url --precise 2.5.9
+env PKG_CONFIG_ALLOW_CROSS=1 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo build --release --target i686-unknown-linux-gnu
 install -m 755 target/i686-unknown-linux-gnu/release/librust_g.so ~/.byond/bin/librust_g.so
 ldd ~/.byond/bin/librust_g.so

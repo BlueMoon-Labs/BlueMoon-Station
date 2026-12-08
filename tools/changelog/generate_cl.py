@@ -105,7 +105,7 @@ if write_cl['changes']:
         if existing_file.decoded_content.decode("utf-8") != content:
             repo.update_file(
                 changelog_path,
-                f"Update automatic changelog for PR #{pr_number} [ci skip]",
+                f"Update automatic changelog for PR #{pr_number}",
                 content,
                 existing_file.sha,
                 branch=branch,
@@ -116,7 +116,7 @@ if write_cl['changes']:
             raise
         repo.create_file(
             changelog_path,
-            f"Automatic changelog generation for PR #{pr_number} [ci skip]",
+            f"Automatic changelog generation for PR #{pr_number}",
             content=content,
             branch=branch,
             committer=InputGitAuthor(git_name, git_email),

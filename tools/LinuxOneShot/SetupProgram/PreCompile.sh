@@ -74,9 +74,9 @@ cd rust-g
 # Previous cargo update commands leave generated changes in this checkout.
 git restore --source=HEAD -- Cargo.lock
 git checkout "$RUST_G_VERSION"
-cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package ammonia --precise 4.2.5
-cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package url --precise 2.5.9
-env PKG_CONFIG_ALLOW_CROSS=1 cargo +"$RUST_G_TOOLCHAIN_VERSION" build --release --target=i686-unknown-linux-gnu
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package ammonia --precise 4.2.5
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package url --precise 2.5.9
+env PKG_CONFIG_ALLOW_CROSS=1 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo build --release --target=i686-unknown-linux-gnu
 mv target/i686-unknown-linux-gnu/release/librust_g.so "$1/librust_g.so"
 cd ..
 

@@ -68,6 +68,6 @@ jobs:
           branch: auto/changelog-compile
           delete-branch: true
           base: master
-          commit-message: "Automatic changelog compile [ci skip]"
+          commit-message: "Automatic changelog compile"
           title: "Automatic changelog compile"
           body: "Compile changelog entries for review before they reach master."
