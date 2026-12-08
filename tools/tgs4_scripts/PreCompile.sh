@@ -63,6 +63,8 @@ fi
 
 echo "Deploying rust-g..."
 git checkout "$RUST_G_VERSION"
+cargo update --package ammonia --precise 4.2.5
+cargo update --package url --precise 2.5.9
 env PKG_CONFIG_ALLOW_CROSS=1 cargo build --release --target=i686-unknown-linux-gnu
 mv target/i686-unknown-linux-gnu/release/librust_g.so "$1/librust_g.so"
 cd ..

@@ -20,7 +20,7 @@ jobs:
       - name: Python setup
         uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: "3.14.11"
       - name: Install depends
         run: |
           python -m pip install --upgrade pip

@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Tgstation.Server.Client" Version="8.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

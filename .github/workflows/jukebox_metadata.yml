@@ -46,7 +46,7 @@ jobs:
         if: steps.library.outputs.present == 'true'
         uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: "3.14.11"
 
       - name: Install analyser dependencies
         if: steps.library.outputs.present == 'true'

@@ -1,7 +1,7 @@
 version: '3.7'
 services:
   mariadb:
-    image: mariadb
+    image: mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
     restart: always
     ports:
       - "127.0.0.1:3306:3306"
@@ -22,7 +22,7 @@ services:
       TGS_SCHEMA_MINOR_VERSION: 9
     cap_add:
       - SYS_NICE
-    image: "tgstation/server:latest"
+    image: "tgstation/server:latest@sha256:0013a1ba96d0fb3379d608eb7a867c79bf8ba08c079b943313fe135082971c3f"
     depends_on:
       - mariadb
     ports:

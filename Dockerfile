@@ -1,5 +1,5 @@
 # base = ubuntu + full apt update
-FROM ubuntu:xenial AS base
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 AS base
 
 RUN dpkg --add-architecture i386 \
     && apt-get update \
@@ -67,6 +67,8 @@ COPY dependencies.sh .
 RUN . ./dependencies.sh \
     && git fetch --depth 1 origin "${RUST_G_VERSION}" \
     && git checkout FETCH_HEAD \
+    && ~/.cargo/bin/cargo update --package ammonia --precise 4.2.5 \
+    && ~/.cargo/bin/cargo update --package url --precise 2.5.9 \
     && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --release --target i686-unknown-linux-gnu
 
 # final = byond + runtime deps + rust_g + build
@@ -74,7 +76,7 @@ FROM byond
 WORKDIR /tgstation
 
 RUN apt-get install -y --no-install-recommends \
-        libssl1.0.0:i386 \
+        libssl3:i386 \
         zlib1g:i386
 
 COPY --from=build /deploy ./

@@ -47,7 +47,7 @@ highlights differences with React.
 
 You will need these programs to start developing in tgui:
 
-- [Node v24.16.0+](https://nodejs.org/en/download/) (the version in `dependencies.sh`)
+- [Node v24.23.0+](https://nodejs.org/en/download/) (the version in `dependencies.sh`)
 - [Git Bash](https://git-scm.com/downloads)
   or [MSys2](https://www.msys2.org/) (optional)
 
