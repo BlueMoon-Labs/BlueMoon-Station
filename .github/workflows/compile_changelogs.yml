@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - name: "Check for ACTION_ENABLER secret and pass true to output if it exists to be checked by later steps"
         id: value_holder
@@ -33,7 +34,7 @@ jobs:
         if: steps.value_holder.outputs.ACTIONS_ENABLED
         uses: actions/setup-python@v7
         with:
-          python-version: "3.14.11"
+          python-version: "3.14.10"
 
       - name: "Install deps"
         if: steps.value_holder.outputs.ACTIONS_ENABLED
@@ -59,11 +60,14 @@ jobs:
         run: |
           python tools/ss13_genchangelog.py html/changelogs
 
-      - name: "Commit and push"
+      - name: "Create pull request"
         if: steps.value_holder.outputs.ACTIONS_ENABLED
-        run: |
-          git config --local user.name "tgstation-ci[bot]"
-          git config --local user.email "179393467+tgstation-ci[bot]@users.noreply.github.com"
-          git add html/changelogs
-          git commit -m "Automatic changelog compile [ci skip]" -a || exit 0
-          git push origin HEAD:master
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: auto/changelog-compile
+          delete-branch: true
+          base: master
+          commit-message: "Automatic changelog compile [ci skip]"
+          title: "Automatic changelog compile"
+          body: "Compile changelog entries for review before they reach master."

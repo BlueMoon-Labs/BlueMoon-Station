@@ -54,7 +54,7 @@
 
 			// Try hardware printer first
 			if(printer)
-				if(!printer.print_text(print_content, "Википедия: [display_title]"))
+				if(!printer.print_text(print_content, "Википедия: [title]"))
 					to_chat(usr, span_warning("Ошибка принтера: нет бумаги!"))
 					return FALSE
 				else
@@ -65,7 +65,7 @@
 				if(computer && computer.stored_paper > 0)
 					computer.stored_paper--
 					var/obj/item/paper/printed = new /obj/item/paper(get_turf(computer))
-					printed.name = "Распечатка: [display_title]"
+					printed.name = "Распечатка: [title]"
 					printed.default_raw_text = print_content
 					printed.update_appearance()
 					to_chat(usr, span_notice("Распечатано: [display_title]"))

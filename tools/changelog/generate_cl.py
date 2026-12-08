@@ -22,7 +22,7 @@ import io
 import re
 from pathlib import Path
 from ruamel import yaml
-from github import Github, InputGitAuthor
+from github import Github, InputGitAuthor, GithubException
 
 CL_BODY = re.compile(r":cl:([^\r\n]+)?\r?\n((.|\n|\r)+?)\r?\n\/:cl:", re.MULTILINE)
 CL_SPLIT = re.compile(r"(^\w+):\s+(\w.+)", re.MULTILINE)
@@ -80,11 +80,57 @@ if write_cl['changes']:
         yaml = yaml.YAML()
         yaml.indent(sequence=4, offset=2)
         yaml.dump(write_cl, cl_contents)
-        cl_contents.seek(0)
+        content = cl_contents.getvalue()
 
-        #Push the newly generated changelog to the master branch so that it can be compiled
-        repo.create_file(f"html/changelogs/AutoChangeLog-pr-{pr_number}.yml", f"Automatic changelog generation for PR #{pr_number} [ci skip]", content=f'{cl_contents.read()}', branch='master', committer=InputGitAuthor(git_name, git_email))
-    print("Done!")
+    # Keep master protected: add generated entries on a branch for review.
+    changelog_path = f"html/changelogs/AutoChangeLog-pr-{pr_number}.yml"
+    try:
+        repo.get_contents(changelog_path, ref="master")
+        print(f"Changelog for PR #{pr_number} already exists on master.")
+        exit(0)
+    except GithubException as error:
+        if error.status != 404:
+            raise
+
+    branch = f"auto/changelog-pr-{pr_number}"
+    try:
+        repo.get_git_ref(f"heads/{branch}")
+    except GithubException as error:
+        if error.status != 404:
+            raise
+        repo.create_git_ref(ref=f"refs/heads/{branch}", sha=repo.get_branch("master").commit.sha)
+
+    try:
+        existing_file = repo.get_contents(changelog_path, ref=branch)
+        if existing_file.decoded_content.decode("utf-8") != content:
+            repo.update_file(
+                changelog_path,
+                f"Update automatic changelog for PR #{pr_number} [ci skip]",
+                content,
+                existing_file.sha,
+                branch=branch,
+                committer=InputGitAuthor(git_name, git_email),
+            )
+    except GithubException as error:
+        if error.status != 404:
+            raise
+        repo.create_file(
+            changelog_path,
+            f"Automatic changelog generation for PR #{pr_number} [ci skip]",
+            content=content,
+            branch=branch,
+            committer=InputGitAuthor(git_name, git_email),
+        )
+
+    pulls = repo.get_pulls(state="open", head=f"{repo.owner.login}:{branch}", base="master")
+    if not pulls.totalCount:
+        repo.create_pull(
+            title=f"Automatic changelog for PR #{pr_number}",
+            body=f"Generated changelog entry for [PR #{pr_number}]({pr.html_url}).",
+            head=branch,
+            base="master",
+        )
+    print(f"Opened or updated changelog PR for PR #{pr_number}.")
 else:
     print("No CL changes detected!")
     exit(0) # Change to a '1' if you want the action to count lacking CL changes as a failure

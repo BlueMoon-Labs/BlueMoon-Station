@@ -39,7 +39,7 @@
 				return
 			if(query_memocheck.NextRow())
 				qdel(query_memocheck)
-				to_chat(src, "You already have set a memo.")
+				to_chat(src, "У вас уже есть мемо.")
 				return
 			qdel(query_memocheck)
 
@@ -56,7 +56,7 @@
 				log_game("SQL ERROR adding new memo. Error : \[[err]\]\n")
 				return
 			log_admin("[key_name(src)] has set a mentor memo: [memotext]")
-			message_admins("[key_name_admin(src)] has set a mentor memo:<br>[html_encode(memotext)]")
+			message_admins("[key_name_admin(src)] создал мемо ментора:<br>[html_encode(memotext)]")
 			qdel(query_memoadd)
 		if("Edit")
 			var/datum/db_query/query_memolist = SSdbcore.NewQuery("SELECT ckey FROM [format_table_name("mentor_memo")]")
@@ -92,7 +92,7 @@
 					return
 				var/display_old_memo = html_encode(old_memo)
 				var/display_new_memo = html_encode(new_memo)
-				var/edit_text = "Edited by [ckey] on [SQLtime()] from<br>[display_old_memo]<br>to<br>[display_new_memo]<hr>"
+				var/edit_text = "Изменено [ckey] [SQLtime()]:<br>Было:<br>[display_old_memo]<br>Стало:<br>[display_new_memo]<hr>"
 				var/datum/db_query/update_query = SSdbcore.NewQuery({"
 					UPDATE [format_table_name("mentor_memo")]
 					SET memotext = :new_memo, last_editor = :ckey, edits = :edit_text WHERE ckey = :target_ckey
@@ -104,10 +104,10 @@
 					return
 				if(target_ckey == ckey)
 					log_admin("[key_name(src)] has edited their mentor memo from [old_memo] to [new_memo]")
-					message_admins("[key_name_admin(src)] has edited their mentor memo from<br>[display_old_memo]<br>to<br>[display_new_memo]")
+					message_admins("[key_name_admin(src)] изменил своё мемо ментора:<br>Было:<br>[display_old_memo]<br>Стало:<br>[display_new_memo]")
 				else
 					log_admin("[key_name(src)] has edited [target_ckey]'s mentor memo from [old_memo] to [new_memo]")
-					message_admins("[key_name_admin(src)] has edited [target_ckey]'s mentor memo from<br>[display_old_memo]<br>to<br>[display_new_memo]")
+					message_admins("[key_name_admin(src)] изменил мемо ментора игрока [html_encode(target_ckey)]:<br>Было:<br>[display_old_memo]<br>Стало:<br>[display_new_memo]")
 				qdel(update_query)
 			else
 				qdel(query_memofind)

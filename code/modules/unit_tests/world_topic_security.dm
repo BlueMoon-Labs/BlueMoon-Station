@@ -5,8 +5,8 @@
 	var/list/valid = list("query" = "ping", "auth" = "anonymous", "source" = "security-test")
 	var/list/response = json_decode(world.Topic(url_encode(json_encode(valid)), "127.0.0.1"))
 	TEST_ASSERT_EQUAL(response["statuscode"], 200, "Анонимный ping доступен без идентификатора запроса")
-	valid["source"] = jointext(new /list(TOPIC_PARAM_MAX_LENGTH + 1), "x")
-	valid["req_id"] = jointext(new /list(TOPIC_REQUEST_ID_MAX_LENGTH + 1), "i")
+	valid["source"] = jointext(new /list(TOPIC_PARAM_MAX_LENGTH), "x")
+	valid["req_id"] = jointext(new /list(TOPIC_REQUEST_ID_MAX_LENGTH), "i")
 	response = json_decode(world.Topic(url_encode(json_encode(valid)), "127.0.0.1"))
 	TEST_ASSERT_EQUAL(response["statuscode"], 200, "Точные границы параметра и ID принимаются")
 	valid["req_id"] += "i"

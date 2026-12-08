@@ -486,7 +486,7 @@ try:
         if not query_row:
             continue
         else:
-            if current_round != query_row[2] or current_round == max_round_id:
+            if current_round != query_row[2]:
                 multirows_completed.clear()
                 if query_values:
                     cursor.executemany(insert_query, query_values)

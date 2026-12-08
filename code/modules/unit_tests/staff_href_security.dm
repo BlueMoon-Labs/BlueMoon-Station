@@ -458,6 +458,13 @@
 	var/delivery = findtext(body, "usr << browse(")
 	TEST_ASSERT(final_guard && delivery > final_guard, "Only the original client with current permission may receive the completed panel")
 
+/datum/unit_test/admin_reload_rejects_advanced_proccall/Run()
+	var/source = read_source_file("code/modules/admin/admin_ranks.dm")
+	var/body = _extract_proc_body(source, "/proc/load_admins(", "\n/proc/")
+	var/guard = findtext(body, "if(IsAdminAdvancedProcCall())")
+	var/first_mutation = findtext(body, "GLOB.admin_datums.Cut()")
+	TEST_ASSERT(guard && first_mutation > guard, "An advanced ProcCall must be rejected before admin registries are cleared")
+
 /datum/unit_test/admin_addition_defers_database_assignment/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/datum/")

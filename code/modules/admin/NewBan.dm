@@ -377,7 +377,7 @@ GLOBAL_PROTECT(Banlist)
 			expiry = "Permaban"
 
 		var/ban_param = url_encode("[key][id]")
-		dat += "<tr><td><a href='?src=[ref];[HrefToken()];unbanf=[ban_param]'>(U) Unban</a> <a href='?src=[ref];[HrefToken()];unbane=[ban_param]'>(E) Edit</a></td><td><b>[html_encode(key)]</b></td><td>[html_encode("[id]")]</td><td>[html_encode(ip)]</td><td>[expiry]</td><td>[html_encode(by)]</td><td>[html_encode(html_decode(reason))]</td></tr>"
+		dat += "<tr><td><a href='?src=[ref];[HrefToken()];unbanf=[ban_param]'>(Р) Разбанить</a> <a href='?src=[ref];[HrefToken()];unbane=[ban_param]'>(И) Изменить</a></td><td><b>[html_encode(key)]</b></td><td>[html_encode("[id]")]</td><td>[html_encode(ip)]</td><td>[expiry]</td><td>[html_encode(by)]</td><td>[html_encode(html_decode(reason))]</td></tr>"
 
 	if(!count)
 		dat = "<tr><td colspan='7' class='legacy-unban-empty'>No entries in the legacy banlist (data/banlist.bdb). This is normal for a fresh local server.</td></tr>"

@@ -2,6 +2,16 @@
 /proc/format_admin_message_text(text)
 	return replacetext(html_encode(html_decode(text || "")), "\n", "<br>")
 
+/proc/admin_message_type_label(type)
+	switch(type)
+		if("note")
+			return "заметку"
+		if("message", "message sent")
+			return "сообщение"
+		if("watchlist entry")
+			return "запись в список наблюдения"
+	return type
+
 /proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE, required_rights = 0)
 	// Interactive staff callers opt in; fully supplied system and ban notes keep their caller authorization.
 	var/client/action_client = usr?.client
@@ -134,7 +144,7 @@
 		))
 
 	var/pm = "[key_name(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""]: [text]"
-	var/header = "[key_name_admin(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [html_encode(target_key)]" : ""]"
+	var/header = "[key_name_admin(usr)] создал [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""]"
 	if(!query_create_message.warn_execute())
 		qdel(query_create_message)
 		return
@@ -191,7 +201,7 @@
 	qdel(query_del_message)
 	if(logged)
 		var/m1 = "[user_key_name] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]: [text]"
-		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [html_encode(target_key)]:<br>[format_admin_message_text(text)]"
+		var/m2 = "[user_name_admin] удалил [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для" : " автора"] [html_encode(target_key)]:<br>[format_admin_message_text(text)]"
 		log_admin_private(m1)
 		message_admins(m2)
 		if(browse)
@@ -238,7 +248,7 @@
 		if(!new_text || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_message)
 			return
-		var/edit_text = "Edited by [editor_key] on [SQLtime()] from<br>[old_text]<br>to<br>[new_text]<hr>"
+		var/edit_text = "Изменено [editor_key] [SQLtime()]:<br>Было:<br>[old_text]<br>Стало:<br>[new_text]<hr>"
 		var/datum/db_query/query_edit_message = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
 			SET text = :text, lasteditor = :lasteditor, edits = CONCAT(IFNULL(edits,''),:edit_text)
@@ -250,7 +260,7 @@
 			return
 		qdel(query_edit_message)
 		log_admin_private("[kn] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_text] to [new_text]")
-		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [html_encode(target_key)]" : ""] made by [html_encode(admin_key)] from<br>[format_admin_message_text(old_text)]<br>to<br>[format_admin_message_text(new_text)]")
+		message_admins("[kna] изменил [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""] автора [html_encode(admin_key)]:<br>Было:<br>[format_admin_message_text(old_text)]<br>Стало:<br>[format_admin_message_text(new_text)]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -319,7 +329,7 @@
 		if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_expiry_message)
 			return
-		var/edit_text = "Expiration time edited by [editor_key] on [SQLtime()] from [old_expiry] to [new_expiry]<hr>"
+		var/edit_text = "Срок действия изменён [editor_key] [SQLtime()]: с [old_expiry] на [new_expiry]<hr>"
 		var/datum/db_query/query_edit_message_expiry = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
 			SET expire_timestamp = :expire_time, lasteditor = :lasteditor, edits = CONCAT(IFNULL(edits,''),:edit_text)
@@ -331,7 +341,7 @@
 			return
 		qdel(query_edit_message_expiry)
 		log_admin_private("[kn] has edited the expiration time of a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_expiry] to [new_expiry]")
-		message_admins("[kna] has edited the expiration time of a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_expiry] to [new_expiry]")
+		message_admins("[kna] изменил срок действия [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""] автора [html_encode(admin_key)]: с [old_expiry] на [new_expiry]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -392,7 +402,7 @@
 			return
 		qdel(query_edit_note_severity)
 		log_admin_private("[kn] has edited the severity of a [type] for [target_key] made by [admin_key] from [old_severity] to [new_severity]")
-		message_admins("[kna] has edited the severity time of a [type] for [target_key] made by [admin_key] from [old_severity] to [new_severity]")
+		message_admins("[kna] изменил важность [admin_message_type_label(type)] для [html_encode(target_key)] от [html_encode(admin_key)]: с [old_severity] на [new_severity]")
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_edit_note_severity)
 
@@ -443,7 +453,7 @@
 			return
 		qdel(query_message_secret)
 		log_admin_private("[kn] has toggled [target_key]'s [type] made by [admin_key] to [secret ? "not secret" : "secret"]")
-		message_admins("[kna] has toggled [target_key]'s [type] made by [admin_key] to [secret ? "not secret" : "secret"]")
+		message_admins("[kna] сделал [admin_message_type_label(type)] игрока [html_encode(target_key)] от [html_encode(admin_key)] [secret ? "публичным" : "секретным"]")
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_message_secret)
 
@@ -531,9 +541,9 @@
 			if(expire_timestamp)
 				output += " | Expires [expire_timestamp]"
 			output += "</b>"
-			output += " <a href='?_src_=holder;[HrefToken()];editmessageexpiryempty=[id]'>Change Expiry Time</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];deletemessageempty=[id]'>Delete</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Edit</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];editmessageexpiryempty=[id]'>Изменить срок действия</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];deletemessageempty=[id]'>Удалить</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Изменить</a>"
 			if(editor_key)
 				output += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
 			output += "<br>[format_admin_message_text(text)]<hr style='background:#000000; border:0; height:1px'>"
@@ -653,12 +663,12 @@
 		output += "<h2><center>[html_encode(target_key)]</center></h2><center>"
 		if(!linkless)
 			var/target_param = url_encode(target_key)
-			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_param]'>Add note</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_param]'>Add message</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_param]'>Add to watchlist</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Refresh page</a></center>"
+			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_param]'>Добавить заметку</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_param]'>Добавить сообщение</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_param]'>Добавить в список наблюдения</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Обновить</a></center>"
 		else
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Refresh page</a></center>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Обновить</a></center>"
 		output += ruler
 		if(messagedata)
 			output += "<h2>Messages</h2>"
@@ -679,7 +689,7 @@
 					output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Hide Old</a></center>"
 	if(index)
 		var/search
-		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
+		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Добавить сообщение</a> <a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Добавить в список наблюдения</a> <a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Добавить заметку</a></center>"
 		output += ruler
 		switch(index)
 			if(1)
@@ -716,7 +726,7 @@
 			output += "<a href='?_src_=holder;[HrefToken()];showmessageckey=[index_ckey]'>[index_key]</a><br>"
 		qdel(query_list_messages)
 	else if(!type && !target_ckey && !index)
-		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
+		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Добавить сообщение</a> <a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Добавить в список наблюдения</a> <a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Добавить заметку</a></center>"
 		output += ruler
 	if(!can_continue_message_browse(action_client, action_holder, own_account))
 		return

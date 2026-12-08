@@ -65,11 +65,13 @@ RUN apt-get install -y --no-install-recommends \
 COPY dependencies.sh .
 
 RUN . ./dependencies.sh \
+    && ~/.cargo/bin/rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal \
+    && ~/.cargo/bin/rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION" \
     && git fetch --depth 1 origin "${RUST_G_VERSION}" \
     && git checkout FETCH_HEAD \
-    && ~/.cargo/bin/cargo update --package ammonia --precise 4.2.5 \
-    && ~/.cargo/bin/cargo update --package url --precise 2.5.9 \
-    && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --release --target i686-unknown-linux-gnu
+    && ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package ammonia --precise 4.2.5 \
+    && ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package url --precise 2.5.9 \
+    && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" build --release --target i686-unknown-linux-gnu
 
 # final = byond + runtime deps + rust_g + build
 FROM byond

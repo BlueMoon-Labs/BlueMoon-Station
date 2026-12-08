@@ -9,6 +9,7 @@ export BYOND_MINOR=1689
 
 #rust_g git tag
 export RUST_G_VERSION=7.1.0
+export RUST_G_TOOLCHAIN_VERSION=1.93.1
 export RUST_G_URL="https://github.com/tgstation/rust-g/archive/refs/tags/${RUST_G_VERSION}.tar.gz"
 export RUST_G_TARBALL="rust-g-${RUST_G_VERSION}.tar.gz"
 
@@ -20,7 +21,7 @@ export NODE_VERSION_COMPAT=24.23.0
 export SPACEMAN_DMM_VERSION=suite-1.12
 
 # Python version for mapmerge and other tools
-export PYTHON_VERSION=3.14.11
+export PYTHON_VERSION=3.14.10
 
 # Extools git tag
 export EXTOOLS_VERSION=v0.0.7

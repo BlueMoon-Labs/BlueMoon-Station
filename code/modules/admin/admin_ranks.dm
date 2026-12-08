@@ -202,6 +202,8 @@ GLOBAL_PROTECT(protected_ranks)
 	#endif
 
 /proc/load_admins(no_update)
+	if(IsAdminAdvancedProcCall())
+		return FALSE
 	var/dbfail
 	if(!CONFIG_GET(flag/admin_legacy_system) && !SSdbcore.Connect())
 		message_admins("Failed to connect to database while loading admins. Loading from backup.")

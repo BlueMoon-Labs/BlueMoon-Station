@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   MakeCL:
@@ -20,14 +21,15 @@ jobs:
       - name: Python setup
         uses: actions/setup-python@v7
         with:
-          python-version: "3.14.11"
+          python-version: "3.14.10"
       - name: Install depends
         run: |
           python -m pip install --upgrade pip
           pip install -r tools/changelog/requirements.txt
       - name: Make CL
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Configure CHANGELOG_TOKEN as a repository PAT to trigger PR checks.
+          GITHUB_TOKEN: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
           GIT_EMAIL: "179393467+tgstation-ci[bot]@users.noreply.github.com"
           GIT_NAME: "tgstation-ci[bot]"
         run: python tools/changelog/generate_cl.py

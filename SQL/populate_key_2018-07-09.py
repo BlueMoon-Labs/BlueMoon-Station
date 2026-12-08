@@ -58,7 +58,7 @@ if args.onlyckeymatch:
 db=MySQLdb.connect(host=args.address, user=args.username, passwd=args.password, db=args.database)
 cursor=db.cursor()
 player_table = quote_table_name(args.playertable)
-cursor.execute("SELECT ckey FROM {0}{1}".format(player_table, where))
+cursor.execute("SELECT ckey FROM {0}{1}".format(player_table, where), ())
 ckey_list = cursor.fetchall()
 failed_ckeys = []
 start_time = datetime.now()

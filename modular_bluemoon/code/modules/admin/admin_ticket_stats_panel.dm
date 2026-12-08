@@ -123,7 +123,7 @@
 	if(!istext(start_date) || !istext(end_date) || !length(start_date) || !length(end_date))
 		return list("error" = "Start and end dates are required")
 	if(!istext(admin_filter) || !islist(selected_columns) || !istext(sort_column) || !istext(sort_order))
-		return list("error" = "Invalid report filters")
+		return list("error" = "Некорректные фильтры отчёта")
 
 	return generate_report(start_date, end_date, admin_filter, grouping, selected_columns, sort_column, sort_order)
 
@@ -198,7 +198,7 @@
 			if("month")
 				period_field = "DATE_FORMAT(t.timestamp, '%Y-%m')"
 			else
-				return list("error" = "Invalid report grouping")
+				return list("error" = "Некорректная группировка отчёта")
 
 		main_query = "SELECT [period_field] AS period_group, a.ckey AS admin_name, a.rank AS admin_rank, "
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action IN ('Rejected', 'Resolved', 'Closed', 'IC Issue') THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS Total_tickets, "
@@ -219,7 +219,7 @@
 
 	if(!query.warn_execute())
 		qdel(query)
-		return list("error" = "Database query failed")
+		return list("error" = "Не удалось выполнить запрос к базе данных")
 
 	var/list/results = list()
 	while(query.NextRow())

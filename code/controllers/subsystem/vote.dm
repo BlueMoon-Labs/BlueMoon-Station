@@ -1,5 +1,9 @@
 #define VOTE_COOLDOWN 10
 
+/// Keep sanitized custom text as plain data; encode only when rendering HTML.
+/proc/normalize_custom_vote_text(text)
+	return html_decode(sanitize(text || ""))
+
 SUBSYSTEM_DEF(vote)
 	name = "Vote"
 	wait = 10
@@ -1274,12 +1278,12 @@ SUBSYSTEM_DEF(vote)
 		if("custom_set_question")
 			if(!C.holder || !setting_up_custom)
 				return
-			custom_question = sanitize(params["question"] || "")
+			custom_question = normalize_custom_vote_text(params["question"])
 			return TRUE
 		if("custom_add_option")
 			if(!C.holder || !setting_up_custom || length(custom_options) >= 10)
 				return
-			var/opt = capitalize(sanitize(params["option"] || ""))
+			var/opt = capitalize(normalize_custom_vote_text(params["option"]))
 			if(opt && !(opt in custom_options))
 				custom_options += opt
 			return TRUE

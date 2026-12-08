@@ -620,8 +620,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 		if("execute", SEC_RECORD_STATUS_EXECUTE)
 			if((ACCESS_LAWYER in authcard_access) || (ACCESS_ARMORY in authcard_access))
 				status = SEC_RECORD_STATUS_EXECUTE
-				message_admins("[ADMIN_FULLMONTY(usr)] authorized <span class='warning'>EXECUTION</span> for [display_target], with comment: [display_comment]")
-				usr.investigate_log("[key_name(usr)] authorized <span class='warning'>EXECUTION</span> for [their_rank] [their_name], with comment: [comment]", INVESTIGATE_RECORDS)
+				message_admins("[ADMIN_FULLMONTY(usr)] разрешил статус <span class='warning'>EXECUTION</span> для [display_target]. Причина: [display_comment]")
+				usr.investigate_log("[key_name(usr)] разрешил статус EXECUTION для [their_rank] [their_name]. Причина: [comment]", INVESTIGATE_RECORDS)
 			else
 				return FALSE
 		if("search", SEC_RECORD_STATUS_SEARCH)
@@ -629,8 +629,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 		if("monitor", SEC_RECORD_STATUS_MONITOR)
 			status = SEC_RECORD_STATUS_MONITOR
 		if("demote", SEC_RECORD_STATUS_DEMOTE)
-			message_admins("[ADMIN_FULLMONTY(usr)] set criminal status to <span class='warning'>DEMOTE</span> for [display_target], with comment: [display_comment]")
-			usr.investigate_log("[key_name(usr)] authorized <span class='warning'>DEMOTE</span> for [their_rank] [their_name], with comment: [comment]", INVESTIGATE_RECORDS)
+			message_admins("[ADMIN_FULLMONTY(usr)] установил статус <span class='warning'>DEMOTE</span> для [display_target]. Причина: [display_comment]")
+			usr.investigate_log("[key_name(usr)] установил статус DEMOTE для [their_rank] [their_name]. Причина: [comment]", INVESTIGATE_RECORDS)
 			status = SEC_RECORD_STATUS_DEMOTE
 		if("incarcerated", SEC_RECORD_STATUS_INCARCERATED)
 			status = SEC_RECORD_STATUS_INCARCERATED
@@ -652,7 +652,7 @@ GLOBAL_LIST_EMPTY(species_datums)
 	log_admin("[key_name_admin(user)] set secstatus of [their_rank] [their_name] to [status], comment: [comment]")
 	var/author = user_name || user?.name
 	var/display_author = html_encode(html_decode("[author] ([user_rank])"))
-	target_records.fields["comments"] += "Set to [status] by [display_author] on [GLOB.current_date_string] [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)], comment: [display_comment]"
+	target_records.fields["comments"] += "Статус [status] установлен [display_author] [GLOB.current_date_string] [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)]. Причина: [display_comment]"
 	// BLUEMOON EDIT - логгирование
 	GLOB.data_core.append_sec_logs(
 		target_records.fields["id"],

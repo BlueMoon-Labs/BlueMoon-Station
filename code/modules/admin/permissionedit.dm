@@ -538,8 +538,8 @@
 /datum/admins/proc/change_admin_rank_locked(admin_ckey, admin_key, use_db, datum/admins/D, datum/admin_rank/expected_rank, datum/admin_rank/R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags)
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank)
 		return
-	var/m1 = "[key_name_admin(usr)] edited the admin rank of [admin_key] to [html_encode(new_rank)] [use_db ? "permanently" : "temporarily"]"
-	var/m2 = "[key_name(usr)] edited the admin rank of [admin_key] to [new_rank] [use_db ? "permanently" : "temporarily"]"
+	var/m1 = "[key_name_admin(usr)] изменил ранг администратора [admin_key] на [html_encode(new_rank)] ([use_db ? "постоянно" : "временно"])"
+	var/m2 = "[key_name(usr)] изменил ранг администратора [admin_key] на [new_rank] ([use_db ? "постоянно" : "временно"])"
 	if(use_db && !persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags, D, expected_rank))
 		if(creating_rank && !(R in GLOB.admin_ranks))
 			qdel(R)
@@ -707,17 +707,17 @@
 	var/expected_flags = expected_rank.include_rights
 	var/expected_exclude_flags = expected_rank.exclude_rights
 	var/expected_can_edit_flags = expected_rank.can_edit_rights
-	var/new_flags = input_bitfield(usr, "Include permission flags<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.include_rights, 350, 590, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
+	var/new_flags = input_bitfield(usr, "Включаемые права", "admin_flags", D.rank.include_rights, 350, 590, allowed_edit_list = usr.client.holder.rank.can_edit_rights, message = "[use_db ? "Изменение затронет ВСЕХ администраторов с этим рангом." : "Изменение затронет только администратора [html_encode(admin_key)]."]")
 	if(isnull(new_flags) || !can_edit_permissions(use_db))
 		return
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags))
 		return
-	var/new_exclude_flags = input_bitfield(usr, "Exclude permission flags<br>Flags enabled here will be removed from a rank.<br>Note these take precedence over included flags.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.exclude_rights, 350, 670, "red", usr.client.holder.rank.can_edit_rights)
+	var/new_exclude_flags = input_bitfield(usr, "Исключаемые права", "admin_flags", D.rank.exclude_rights, 350, 670, "red", usr.client.holder.rank.can_edit_rights, "Включённые здесь права будут исключены из ранга. Исключённые права имеют приоритет над включёнными.<br>[use_db ? "Изменение затронет ВСЕХ администраторов с этим рангом." : "Изменение затронет только администратора [html_encode(admin_key)]."]")
 	if(isnull(new_exclude_flags) || !can_edit_permissions(use_db))
 		return
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags))
 		return
-	var/new_can_edit_flags = input_bitfield(usr, "Editable permission flags<br>These are the flags this rank is allowed to edit if they have access to the permissions panel.<br>They will be unable to modify admins to a rank that has a flag not included here.<br>[use_db ? "This will affect ALL admins with this rank." : "This will affect only the current admin [admin_key]"]", "admin_flags", D.rank.can_edit_rights, 350, 710, allowed_edit_list = usr.client.holder.rank.can_edit_rights)
+	var/new_can_edit_flags = input_bitfield(usr, "Редактируемые права", "admin_flags", D.rank.can_edit_rights, 350, 710, allowed_edit_list = usr.client.holder.rank.can_edit_rights, message = "Это права, которые администратор с этим рангом сможет изменять в панели управления правами. Нельзя назначить ранг с правами, отсутствующими в этом списке.<br>[use_db ? "Изменение затронет ВСЕХ администраторов с этим рангом." : "Изменение затронет только администратора [html_encode(admin_key)]."]")
 	if(isnull(new_can_edit_flags) || !can_edit_permissions(use_db))
 		return
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
@@ -730,8 +730,8 @@
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 		return
 	var/persistent = use_db && !legacy_only
-	var/m1 = "[key_name_admin(usr)] edited the permissions of [persistent ? " rank [html_encode(D.rank.name)] permanently" : "[admin_key] temporarily"]"
-	var/m2 = "[key_name(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
+	var/m1 = "[key_name_admin(usr)] изменил права [persistent ? "ранга [html_encode(D.rank.name)] постоянно" : "администратора [admin_key] временно"]"
+	var/m2 = "[key_name(usr)] изменил права [persistent ? "ранга [D.rank.name] постоянно" : "администратора [admin_key] временно"]"
 	if(persistent)
 		if(!new_flags)
 			to_chat(usr, span_warning("These flags would reload with different permissions. Use a temporary change."), confidential = TRUE)
@@ -893,8 +893,8 @@
 		return
 	var/editor_ckey = owner.ckey
 	var/editor_address = owner.address
-	var/m1 = "[key_name_admin(usr)] removed rank [html_encode(admin_rank)] permanently"
-	var/m2 = "[key_name(usr)] removed rank [admin_rank] permanently"
+	var/m1 = "[key_name_admin(usr)] удалил ранг [html_encode(admin_rank)] навсегда"
+	var/m2 = "[key_name(usr)] удалил ранг [admin_rank] навсегда"
 	var/datum/db_query/query_remove_rank = SSdbcore.NewQuery({"
 		DELETE r FROM [format_table_name("admin_ranks")] AS r
 		LEFT JOIN [format_table_name("admin")] AS a ON a.`rank` = r.`rank`

@@ -13,7 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { spawn } from 'child_process';
+import { execFileSync, spawn } from 'child_process';
 import { DreamDaemon, DreamMaker, getDmPath, getDreamDaemonPath } from './lib/byond.js';
 import { yarn } from './lib/yarn.js';
 import { NanomapsTarget, isLowMemoryBuild } from './lib/nanomaps.js';
@@ -90,7 +90,19 @@ export const WarningsAsErrorsParameter = new Juke.Parameter({
 export const LoadoutCryptoRuntimeTarget = new Juke.Target({
   executes: async () => {
     const nodePath = process.execPath.replace(/\\/g, '/');
-    fs.writeFileSync('tools/loadout_crypto/node_path.txt', `${nodePath}\n`);
+    const nodePathFile = 'tools/loadout_crypto/node_path.txt';
+    try {
+      fs.accessSync(nodePathFile, fs.constants.W_OK);
+    } catch (error) {
+      if (error.code !== 'EACCES' || process.platform === 'win32' || !process.getuid) {
+        throw error;
+      }
+      // A previous sudo build may have left this generated file owned by root.
+      execFileSync('sudo', ['chown', `${process.getuid()}:${process.getgid()}`, nodePathFile], {
+        stdio: 'inherit',
+      });
+    }
+    fs.writeFileSync(nodePathFile, `${nodePath}\n`);
     Juke.logger.info(`Loadout crypto Node: ${nodePath}`);
   },
 });
