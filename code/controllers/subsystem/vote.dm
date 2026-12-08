@@ -353,7 +353,7 @@ SUBSYSTEM_DEF(vote)
 	var/was_roundtype_vote = mode == "roundtype" || mode == "dynamic"
 	text += "Результаты [mode == "custom" ? "кастомного " : ""]голосования[mode != "custom" ? " [ru_votemodes[mode]]" : ""]: \n" // BLUEMOON EDIT
 	if(question)
-		text += "\n<b>[question]</b>\n"
+		text += "\n<b>[html_encode(question)]</b>\n"
 	if(winners.len > 0)
 		if(was_roundtype_vote)
 			stored_gamemode_votes = list()
@@ -382,12 +382,12 @@ SUBSYSTEM_DEF(vote)
 				var/votes_amount = get_effective_votes(choices[i])
 				var/percent = total_votes > 0 ? round((votes_amount / total_votes) * 100, 1) : 0
 				text += "<span class='vote-dot' style='background: [hex_color]; box-shadow: 0 0 3px 1px rgba([bar_color[1]], [bar_color[2]], [bar_color[3]], 0.3);'></span>"
-				text += "<span class='vote-name'>[choices[i]]</span>"
+				text += "<span class='vote-name'>[html_encode(choices[i])]</span>"
 				text += "<div class='vote-bar-track'><div class='vote-bar' style='width: [percent]%; animation-delay: [max(0, i - 1) * 0.12]s; background: linear-gradient(90deg, rgba([bar_color[1]], [bar_color[2]], [bar_color[3]], 0.6), [hex_color] 70%); box-shadow: 0 0 2px 1px rgba([bar_color[1]], [bar_color[2]], [bar_color[3]], 0.2);'></div></div>"
 				text += "<span class='vote-percent'>[percent]%</span>"
 				text += "<span class='vote-count'>[votes_amount]</span>"
 			else
-				text += "<span class='vote-name'>[choices[i]]</span>"
+				text += "<span class='vote-name'>[html_encode(choices[i])]</span>"
 				text += "<span class='vote-count'>???</span>"
 			text += "</div>"
 		// BLUEMOON EDIT END
@@ -395,9 +395,9 @@ SUBSYSTEM_DEF(vote)
 			if(winners.len > 1 && display_votes & SHOW_WINNER) //CIT CHANGE - adds obfuscated votes
 				text = "\n<b>ничья между...</b>"
 				for(var/option in winners)
-					text += "\n\t[option]"
+					text += "\n\t[html_encode(option)]"
 			. = pick(winners)
-			text += "Победитель голосования: <b>[display_votes & SHOW_WINNER ? . : "???"]</b>\n" //CIT CHANGE - adds obfuscated votes
+			text += "Победитель голосования: <b>[display_votes & SHOW_WINNER ? html_encode(.) : "???"]</b>\n" //CIT CHANGE - adds obfuscated votes
 		if(display_votes & SHOW_ABSTENTION)
 			text += "\nВоздержались: <b>[GLOB.clients.len-voted.len]</b>"
 	else if(vote_system == SCORE_VOTING)
@@ -407,7 +407,7 @@ SUBSYSTEM_DEF(vote)
 				score = 0
 			if(was_roundtype_vote)
 				stored_gamemode_votes[score_name] = score
-			text = "\n<b>[score_name]:</b> [display_votes & SHOW_RESULTS ? score : "???"]"
+			text = "\n<b>[html_encode(score_name)]:</b> [display_votes & SHOW_RESULTS ? score : "???"]"
 			. = 1
 	else
 		text += "<b>\nГолосование не удалось – голосов не было!</b>"
@@ -818,13 +818,13 @@ SUBSYSTEM_DEF(vote)
 		var/mode_text = mode == "custom" ? "кастомное голосование" : "голосование [ru_votemodes[mode]]"
 		var/text = ""
 		text += "<div class='vote-results-header'><span class='vote-results-title'>Голосование начато</span><span class='vote-total'>время: [DisplayTimeText(vp)]</span></div>"
-		text += "<div class='vote-meta'>[capitalize(mode_text)] · инициатор: <b>[initiator == "server" ? "автоматически" : initiator]</b></div>"
+		text += "<div class='vote-meta'>[capitalize(mode_text)] · инициатор: <b>[initiator == "server" ? "автоматически" : html_encode(initiator)]</b></div>"
 		if(mode == "custom")
-			text += "<div class='vote-question'>[question]</div>"
+			text += "<div class='vote-question'>[html_encode(question)]</div>"
 		for(var/i = 1, i <= choices.len, i++)
 			var/list/bar_color = vote_bar_colors[((i - 1) % vote_bar_colors.len) + 1]
 			var/hex_color = rgb(bar_color[1], bar_color[2], bar_color[3])
-			text += "<div class='vote-choice'><span class='vote-dot' style='background: [hex_color]; box-shadow: 0 0 3px 1px rgba([bar_color[1]], [bar_color[2]], [bar_color[3]], 0.3);'></span>[choices[i]]</div>"
+			text += "<div class='vote-choice'><span class='vote-dot' style='background: [hex_color]; box-shadow: 0 0 3px 1px rgba([bar_color[1]], [bar_color[2]], [bar_color[3]], 0.3);'></span>[html_encode(choices[i])]</div>"
 		text += "<div class='vote-hint'>Нажмите <a href='?src=[REF(src)]'>сюда</a> чтобы проголосовать</div>"
 		log_vote(text)
 		to_chat(world, vote_block(text))

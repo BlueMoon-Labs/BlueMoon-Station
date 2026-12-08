@@ -251,12 +251,12 @@
 											return
 										var/list/minor_entries = list()
 										for(var/datum/data/crime/c in R.fields["mi_crim"])
-											minor_entries += "<b>[c.crimeName]</b><br>[c.crimeDetails]<br><span class='examine_meta'>Добавившее лицо: [c.author]. Время: [c.time]</span>"
+											minor_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
 										var/list/major_entries = list()
 										for(var/datum/data/crime/c in R.fields["ma_crim"])
-											major_entries += "<b>[c.crimeName]</b><br>[c.crimeDetails]<br><span class='examine_meta'>Добавившее лицо: [c.author]. Время: [c.time]</span>"
+											major_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
 										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
-										to_chat(usr, examine_box("Записи СБ: [R.fields["name"]]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
+										to_chat(usr, examine_box("Записи СБ: [html_encode(R.fields["name"])]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
 									switch(alert("Какое правонарушение будет добавлено?","HUD, СБ","Малое","Крупное","Отмена"))
