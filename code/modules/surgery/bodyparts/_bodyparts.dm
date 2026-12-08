@@ -816,6 +816,11 @@
 				else
 					base_bp_icon = DEFAULT_BODYPART_ICON
 
+			if(species_id == "vox" && is_organic_limb()) // Bluemoon ADD: Preserve the selected sheet even when the limb is later detached.
+				var/model_icon = get_vox_body_model_icon(H)
+				if(model_icon)
+					base_bp_icon = model_icon
+
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)
 				color_src = mut_colors ? MUTCOLORS : ((H.dna.skin_tone_override && S.use_skintones == USE_SKINTONES_GRAYSCALE_CUSTOM) ? CUSTOM_SKINTONE : SKINTONE)
 
@@ -902,6 +907,8 @@
 
 /obj/item/bodypart/proc/body_marking_image(list/marking, state_name, layer = -MARKING_LAYER, direction = 0, dropped = FALSE, add_pixels = TRUE)
 	var/image/mark = image(marking[1], state_name, layer, direction)
+	if(species_id == "vox" && is_organic_limb()) // Bluemoon ADD
+		apply_vox_body_model_marking(mark, base_bp_icon, body_zone == BODY_ZONE_CHEST)
 	if(islist(marking[3]))
 		mark.color = marking[3]
 	if(!dropped)
@@ -999,6 +1006,9 @@
 				limb.icon_state = "[render_species_id]_[digitigrade_type]_[use_digitigrade]_[body_zone]"
 		else
 			limb.icon_state = "[render_species_id]_[body_zone]"
+
+		if(body_zone == BODY_ZONE_CHEST && render_species_id == "vox") // Bluemoon EDIT: The tail is a separate overlay.
+			use_tailless_vox_chest(limb)
 
 		if(istype(src, /obj/item/bodypart/l_leg) || istype(src, /obj/item/bodypart/r_leg))
 			second_limb = image(layer = -(behind_mob_layer || as_mob_layer + BEHIND_LIMB_LAYER_OFFSET), dir = image_dir) // BLUEMOON CHANGES - WAS second_limb = image(layer = -BODYPARTS_LAYER, dir = image_dir) - фикс для отображения ног (РАБОТАЕТ ТОЛЬКО ЕСЛИ ИСПОЛЬЗУЕТСЯ НАШ GREYSCALE ФАЙЛ КОНЕЧНОСТЕЙ)

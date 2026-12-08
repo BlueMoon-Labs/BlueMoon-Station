@@ -1065,6 +1065,10 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 //produces a key based on the human's limbs
 /mob/living/carbon/human/generate_icon_render_key(plane_offset = LIMB_PLANE_OFFSET(src))
 	. = "[dna.species.mutant_bodyparts["limbs_id"]]"
+	if(isvox(src)) // Bluemoon ADD: Invalidate the cached limbs when the selected model changes.
+		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
+		if(vox_model != "BlueMoon")
+			. += "-vox-model=[vox_model]"
 	if(arms_bound_behind_back)
 		. += "-arms-bound"
 	if(plane_offset)
@@ -1110,6 +1114,8 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 				. += "-[BP.digitigrade_type]"
 		if(BP.dmg_overlay_type)
 			. += "-[BP.dmg_overlay_type]"
+		if(BP.species_id == "vox" && BP.original_owner && !IS_WEAKREF_OF(src, BP.original_owner)) // Bluemoon ADD: Grafted limbs keep their actual art.
+			. += "-foreign-vox=[BP.base_bp_icon]"
 		if(BP.body_markings_list?.len)
 			. += "-[BP.body_markings_render_key()]"
 		// Импланты рисуются на конечности: без них тело с трубкой и без неё делили одну запись кэша

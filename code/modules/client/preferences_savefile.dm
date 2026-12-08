@@ -1814,6 +1814,7 @@ GLOBAL_VAR(player_save_migration_timer)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
@@ -1856,6 +1857,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "body_is_always_random", be_random_body)
 	READ_PLAYER_SAVE(S, document, "gender", gender)
 	READ_PLAYER_SAVE(S, document, "body_model", features["body_model"])
+	READ_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD: Retain the old save key for existing Vox selections.
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	READ_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
@@ -2309,6 +2311,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	character_slot_name = player_save_slot_name(character_slot_name)
 	gender = sanitize_gender(gender, TRUE, TRUE)
 	features["body_model"] = sanitize_gender(features["body_model"], FALSE, FALSE, gender == FEMALE ? FEMALE : MALE)
+	features["vox_body_model"] = resolve_vox_body_model(features["vox_body_model"]) // Bluemoon ADD
 	if(!real_name)
 		real_name = random_unique_name(gender)
 	custom_species = reject_bad_name(custom_species, TRUE)
@@ -2845,6 +2848,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "body_is_always_random", be_random_body)
 	WRITE_PLAYER_SAVE(S, document, "gender", gender)
 	WRITE_PLAYER_SAVE(S, document, "body_model", features["body_model"])
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])

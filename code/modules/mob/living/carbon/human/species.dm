@@ -21,6 +21,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/name
 	// Default color. If mutant colors are disabled, this is the color that will be used by that race.
 	var/default_color = "#FFF"
+	/// Show the body-size field in character setup even if mutant colors are not editable.
+	var/allow_custom_body_size = FALSE // Bluemoon ADD
 
 	///Whether or not the race has sexual characteristics (biological genders). At the moment this is only FALSE for skeletons and shadows
 	var/sexes = TRUE
@@ -135,6 +137,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	///Damage at which punches from this race will stun
 	var/punchstunthreshold = 10 //yes it should be to the attacked race but it's not useful that way even if it's logical
 	var/punchwoundbonus = 0 // additional wound bonus. generally zero.
+	/// Additional wound bonus from sharp unarmed attacks against a limb with no wound armor.
+	var/punch_bare_wound_bonus = 0 // Bluemoon ADD
 	///Base electrocution coefficient.  Basically a multiplier for damage from electrocutions.
 	var/siemens_coeff = 1
 	///What kind of damage overlays (if any) appear on our species when wounded? If this is "", does not add an overlay.
@@ -762,7 +766,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix))
 		S = GLOB.facial_hair_styles_list[H.facial_hair_style]
-		if(S)
+		if(S && facial_hair_matches_species(H.facial_hair_style, id)) // Bluemoon EDIT
 			//List of all valid dynamic_fhair_suffixes
 			var/static/list/fextensions
 			if(!fextensions)
@@ -965,8 +969,11 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				var/mutable_appearance/right_eye = mutable_appearance('icons/mob/eyes.dmi', right_state, -BODY_LAYER)
 				BLUEMOON REMOVAL END - EYES*/
 				//BLUEMON ADD - EYES. Это грубый костыль, чтобы не нужно было изменять оригинальный dmi файл
-				var/mutable_appearance/left_eye = mutable_appearance('modular_bluemoon/icons/mob/eyes.dmi', left_state, -BODY_LAYER)
-				var/mutable_appearance/right_eye = mutable_appearance('modular_bluemoon/icons/mob/eyes.dmi', right_state, -BODY_LAYER)
+				var/eye_icon = 'modular_bluemoon/icons/mob/eyes.dmi' // Bluemoon EDIT
+				if(eye_type == "vox") // Bluemoon ADD: Donor eye sockets use their own positions; the colors remain editable.
+					eye_icon = get_vox_body_model_eye_icon(H, HD) || eye_icon
+				var/mutable_appearance/left_eye = mutable_appearance(eye_icon, left_state, -BODY_LAYER)
+				var/mutable_appearance/right_eye = mutable_appearance(eye_icon, right_state, -BODY_LAYER)
 				//BLUEMON END - EYES. Туда скопированы оригинальные глаза. Если сплюрт добавит новые, нужно добавить их и сюда.
 				//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
 				left_eye.category = "HEAD"
@@ -1001,6 +1008,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 // MARK: handle_mutant_bodyparts
 /datum/species/proc/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour, block_recursive_calls = FALSE, edit_part, list/editable)
 	var/list/bodyparts_to_add = mutant_bodyparts.Copy()
+	if(isvox(H) && !H.get_bodypart(BODY_ZONE_TAIL)) // Bluemoon ADD: Keep the chosen tail style for reattachment, but do not draw it.
+		bodyparts_to_add -= list("mam_tail", "tail_lizard", "waggingtail_lizard", wagging_type)
 	H.cleanup_overlays()
 	if(!length(mutant_bodyparts))
 		return
@@ -1893,7 +1902,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		return TRUE
 	else
 
-		var/atk_verb = user.dna.species.attack_verb
+		var/datum/species/attacker_species = user.dna.species // Bluemoon ADD: harm() is dispatched through the target's species.
+		var/atk_verb = attacker_species.attack_verb // Bluemoon EDIT
 		var/can_kick = user.get_num_supporting_limbs() > 0
 		if(atk_verb == ATTACK_EFFECT_KICK && !can_kick)
 			atk_verb = ATTACK_EFFECT_PUNCH
@@ -1976,13 +1986,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			target.apply_damage(damage*1.5, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
 			target.apply_damage(damage*0.5, STAMINA, affecting, armor_block)
 			log_combat(user, target, "kicked")
-		else if(HAS_TRAIT(user, TRAIT_MAULER)) // mauler punches deal 1.2x raw damage but nstam
-			target.apply_damage(damage*1.2, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
-			log_combat(user, target, "punched (mauler)")
-		else //other attacks deal full raw damage + 2x in stamina damage
-			target.apply_damage(damage, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
-			target.apply_damage(damage*2, STAMINA, affecting, armor_block)
-			log_combat(user, target, "punched")
+		else // Bluemoon EDIT: Both versions of a hand strike use the same sharpness and wound rules.
+			var/sharpness = attacker_species.get_unarmed_attack_sharpness(user, atk_verb)
+			var/bare_wound_bonus = sharpness ? attacker_species.punch_bare_wound_bonus : 0
+			var/punch_damage_type = sharpness ? attacker_species.attack_type : attack_type
+			var/mauler = HAS_TRAIT(user, TRAIT_MAULER)
+			target.apply_damage(mauler ? damage * 1.2 : damage, punch_damage_type, affecting, armor_block, wound_bonus = punchwoundbonus, bare_wound_bonus = bare_wound_bonus, sharpness = sharpness)
+			if(!mauler)
+				target.apply_damage(damage * 2, STAMINA, affecting, armor_block)
+			log_combat(user, target, mauler ? "punched (mauler)" : "punched")
 
 		if((target.stat != DEAD) && damage >= user.dna.species.punchstunthreshold)
 			if((punchedstam > 50) && prob(punchedstam*0.5)) //If our punch victim has been hit above the threshold, and they have more than 50 stamina damage, roll for stun, probability of 1% per 2 stamina damage
@@ -2007,6 +2019,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 		else if(!(target.mobility_flags & MOBILITY_STAND))
 			target.forcesay(GLOB.hit_appends)
+
+/datum/species/proc/get_unarmed_attack_sharpness(mob/living/carbon/human/user, attack_verb) // Bluemoon ADD
+	return SHARP_NONE
 
 /datum/species/proc/spec_unarmedattacked(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	return
@@ -2536,6 +2551,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				def_zone = BODY_ZONE_CHEST
 			BP = H.get_bodypart(check_zone(def_zone))
 		if(!BP)
+			if(def_zone == BODY_ZONE_TAIL) // Bluemoon ADD: A missing tail must not redirect the blow to another limb.
+				return FALSE
 			BP = H.bodyparts[1]
 
 	switch(damagetype)

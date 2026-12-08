@@ -182,8 +182,11 @@
 		H.equip_to_slot_or_del(new shoes(H), ITEM_SLOT_FEET, TRUE)
 	if(head)
 		H.equip_to_slot_or_del(new head(H), ITEM_SLOT_HEAD, TRUE)
-	if(mask)
-		H.equip_to_slot_or_del(new mask(H), ITEM_SLOT_MASK, TRUE)
+	var/mask_to_equip = mask // Bluemoon EDIT: Use the Vox default without replacing specialized outfit masks.
+	if(isvox(H) && (!mask_to_equip || mask_to_equip == /obj/item/clothing/mask/breath))
+		mask_to_equip = /obj/item/clothing/mask/vox
+	if(mask_to_equip)
+		H.equip_to_slot_or_del(new mask_to_equip(H), ITEM_SLOT_MASK, TRUE)
 	if(neck)
 		H.equip_to_slot_or_del(new neck(H), ITEM_SLOT_NECK, TRUE)
 	if(ears)
@@ -207,9 +210,7 @@
 		H.equip_to_slot_or_del(new wrists(H), ITEM_SLOT_WRISTS, TRUE)
 	//
 
-	//BlueMoon. Надеваем маску и даем баллону в руку, если иных опций изначально не предусмотрено
-	if(!mask && isvox(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath, ITEM_SLOT_MASK, TRUE)
+	// Bluemoon EDIT: Азотный баллон выдаётся, если левая рука не занята снаряжением.
 	if(!l_hand && isvox(H))
 		H.put_in_l_hand(new /obj/item/tank/internals/emergency_nitrogen)
 

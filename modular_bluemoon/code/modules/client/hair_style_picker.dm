@@ -94,6 +94,7 @@ GLOBAL_LIST_EMPTY(hair_picker_cell_cache)
 	var/list/preview_portraits = list()
 	var/preview_full_b64
 	var/cached_list_tab
+	var/cached_list_species // Bluemoon ADD
 	var/list/cached_list
 
 /datum/preferences/proc/open_hair_style_picker(mob/user, start_tab)
@@ -602,8 +603,9 @@ GLOBAL_LIST_EMPTY(hair_picker_cell_cache)
 /datum/hair_style_picker/proc/applied_hair()
 	return prefs ? prefs.hair_style : target?.hair_style
 
-/datum/hair_style_picker/proc/applied_facial()
-	return prefs ? prefs.facial_hair_style : target?.facial_hair_style
+/datum/hair_style_picker/proc/applied_facial() // Bluemoon EDIT
+	var/style = prefs ? prefs.facial_hair_style : target?.facial_hair_style
+	return facial_hair_matches_species(style, get_species()?.id) ? style : "Shaved"
 
 /datum/hair_style_picker/proc/applied_grad()
 	return prefs ? prefs.grad_style : target?.grad_style
@@ -637,6 +639,7 @@ GLOBAL_LIST_EMPTY(hair_picker_cell_cache)
 			return applied_grad_color()
 
 /datum/hair_style_picker/proc/get_species()
+	RETURN_TYPE(/datum/species) // Bluemoon ADD
 	if(prefs)
 		return prefs.pref_species
 	return target?.dna?.species
@@ -668,14 +671,15 @@ GLOBAL_LIST_EMPTY(hair_picker_cell_cache)
 	return islist(favorites) ? favorites : list()
 
 /datum/hair_style_picker/proc/get_tab_full_list()
-	if(cached_list_tab == tab && length(cached_list))
+	var/species_id = tab == HAIR_PICKER_TAB_FACIAL ? get_species()?.id : null // Bluemoon ADD
+	if(cached_list_tab == tab && cached_list_species == species_id && length(cached_list)) // Bluemoon EDIT
 		return cached_list
 	var/list/base
 	switch(tab)
 		if(HAIR_PICKER_TAB_HAIR)
 			base = GLOB.hair_styles_list
 		if(HAIR_PICKER_TAB_FACIAL)
-			base = GLOB.facial_hair_styles_list
+			base = filter_facial_hair_by_species(GLOB.facial_hair_styles_list, species_id) // Bluemoon EDIT
 		if(HAIR_PICKER_TAB_GRAD)
 			base = GLOB.hair_gradients_list
 		else
@@ -685,6 +689,7 @@ GLOBAL_LIST_EMPTY(hair_picker_cell_cache)
 	if(prefs && length(owner_ckey))
 		base = prefs.filter_accessories_by_ckey(base, owner_ckey)
 	cached_list_tab = tab
+	cached_list_species = species_id // Bluemoon ADD
 	cached_list = base
 	return base
 

@@ -111,19 +111,23 @@ God bless America.
 	if(I.resistance_flags & INDESTRUCTIBLE)
 		to_chat(user, span_warning("Вам кажется, что фритюрить [I] не было бы разумно..."))
 		return
-	if(I.GetComponent(/datum/component/fried))
+	var/vox_ingredient = is_vox_fry_ingredient(I) // Bluemoon ADD
+	if(!vox_ingredient && I.GetComponent(/datum/component/fried)) // Bluemoon EDIT
 		to_chat(user, span_userdanger("Вашим поварским навыкам далеко до легендарных техник Морона Пузан Казана."))
 		return
 	if(default_unfasten_wrench(user, I))
 		return
 	else if(default_deconstruction_screwdriver(user, "fryer_off", "fryer_off" ,I))	//where's the open maint panel icon?!
 		return
-	else if(I.reagents && !isfood(I))
+	else if(I.reagents && !isfood(I) && !vox_ingredient) // Bluemoon EDIT: Allow Vox organs with a reagent holder.
 		return
 	else
 		if(is_type_in_typecache(I, deepfry_blacklisted_items) || HAS_TRAIT(I, TRAIT_NODROP) || (I.item_flags & (ABSTRACT | DROPDEL)))
 			return ..()
 		else if(!frying && user.transferItemToLoc(I, src))
+			if(vox_ingredient) // Bluemoon ADD: Serve KFV on insertion, without starting the fry timer.
+				serve_fried_vox(I, user)
+				return
 			frying = I
 			to_chat(user, span_notice("Вы положили [I] внутрь [src]."))
 			flick("fryer_start", src)

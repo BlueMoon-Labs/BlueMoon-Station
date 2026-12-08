@@ -879,7 +879,7 @@
 /// and their twelve get_bodypart() scans.
 /mob/living/carbon/human/proc/get_healthdoll_cache_key(ui_style)
 	if(stat == DEAD)
-		return "dead"
+		return get_bodypart(BODY_ZONE_TAIL) ? "dead-vox-tail" : "dead" // Bluemoon EDIT
 	var/hide_damage = (hal_screwyhud == SCREWYHUD_HEALTHY)
 	var/list/limb_states = list()
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
@@ -895,6 +895,10 @@
 		var/icon_num = hide_damage ? 0 : limb.get_healthdoll_state()
 		if(istype(limb, /obj/item/bodypart/l_leg/naga_tail))
 			continue
+		if(istype(limb, /obj/item/bodypart/vox_tail)) // Bluemoon ADD
+			var/obj/item/bodypart/vox_tail/tail = limb
+			. += tail.get_doll_overlay(hide_damage)
+			continue
 		if(icon_num)
 			. += get_healthdoll_appearance(doll_icons, "[limb.body_zone][icon_num]")
 	for(var/zone in get_missing_limbs())
@@ -902,6 +906,8 @@
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]6")
 	for(var/zone in get_disabled_limbs())
+		if(zone == BODY_ZONE_TAIL) // Bluemoon ADD: Draw the disabled tail through the tail-specific overlay above.
+			continue
 		if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) && (zone == BODY_ZONE_L_LEG || zone == BODY_ZONE_R_LEG))
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]7")
@@ -915,6 +921,8 @@
 	// сдвинулась с прошлого вызова, перерисовывать нечего.
 	var/stamina_amount = getStaminaLoss()
 	var/hud_signature = "[health];[maxHealth];[stamina_amount];[stat];[hal_screwyhud];[hud_used.ui_style]"
+	if(isvox(src)) // Bluemoon ADD: Losing a healthy tail does not change the total health signature.
+		hud_signature += ";[get_vox_tail_hud_state()]"
 	//пустой doll_cache_key = хелсдолл только что создан (пересборка HUD) и обязан
 	//быть отрисован, даже если цифры не менялись
 	var/atom/movable/screen/healthdoll/existing_doll = hud_used.healthdoll
@@ -964,6 +972,9 @@
 				else
 					doll.icon = HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) ? NAGA_DOLL_ICON : ui_style_modular(hud_used.ui_style, "health")
 					doll.icon_state = "healthdoll_DEAD"
+					var/obj/item/bodypart/vox_tail/tail = get_bodypart(BODY_ZONE_TAIL) // Bluemoon ADD
+					if(istype(tail))
+						doll.add_overlay(tail.get_doll_overlay(dead = TRUE))
 
 		hud_used.staminas?.update_icon_state()
 		hud_used.staminabuffer?.mark_dirty()

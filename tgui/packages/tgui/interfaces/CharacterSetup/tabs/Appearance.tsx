@@ -66,6 +66,7 @@ interface AppearanceData {
   useCustomSkinTone: boolean;
   skinToneOptions: string[];
   hasMutantColors: boolean;
+  canChangeBodySize: boolean; // Bluemoon ADD
 
   hasEyes: boolean;
   hasEyecolor: boolean;
@@ -372,7 +373,8 @@ export const AppearanceTab = () => {
             appearance.hasMutantColors && appearance.useSkintones,
             'genitals_use_skintone'
           )}
-          {fieldIf(appearance.hasMutantColors, 'body_size')}
+          {/* Bluemoon EDIT: The size control is independent of color editing. */}
+          {fieldIf(appearance.canChangeBodySize, 'body_size')}
           {fieldIf(appearance.hasMutantColors, 'normalized_size')}
           {fieldIf(appearance.hasMutantColors, 'fuzzy')}
           {!!appearance.hasMutantColors && (

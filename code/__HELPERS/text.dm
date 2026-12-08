@@ -1049,6 +1049,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_parse_zone(zone)	// Именительный
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвост", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правая кисть",
 		BODY_ZONE_PRECISE_L_HAND = "левая кисть",
 		BODY_ZONE_L_ARM = "левая рука",
@@ -1067,6 +1068,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_kogo_zone(zone)	// Винительный
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвост", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правую кисть",
 		BODY_ZONE_PRECISE_L_HAND = "левую кисть",
 		BODY_ZONE_L_ARM = "левую руку",
@@ -1084,6 +1086,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_gde_zone(zone)	// Дательный // Я поменял значения как у ru_parse_zone(), чтобы можно было использовать в коде.
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвосте", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правой кисти",
 		BODY_ZONE_PRECISE_L_HAND = "левой кисти",
 		BODY_ZONE_L_ARM = "левой руке",
@@ -1101,6 +1104,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_otkuda_zone(zone)	// Родительный
 	var/static/list/zone_names = list(
+		"хвост" = "хвоста", // Bluemoon ADD
 		"правая кисть" = "правой кисти",
 		"левая кисть" = "левой кисти",
 		"левая рука" = "левой руки",

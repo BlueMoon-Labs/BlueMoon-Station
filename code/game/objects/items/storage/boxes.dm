@@ -120,8 +120,10 @@
 		mask_type = null
 		internal_type = null
 		medipen_type = /obj/item/reagent_containers/hypospray/medipen/ferrocortex
-	if(!isnull(mask_type))
 	// BLUEMOON ADD END
+	if(mask_type == /obj/item/clothing/mask/breath && isvox(loc)) // Bluemoon ADD
+		new /obj/item/clothing/mask/vox(src)
+	else if(!isnull(mask_type))
 		new mask_type(src)
 	if(!isnull(medipen_type))
 		new medipen_type(src)
@@ -961,7 +963,10 @@
 
 // Clown survival box
 /obj/item/storage/box/hug/survival/PopulateContents()
-	new /obj/item/clothing/mask/breath(src)
+	if(isvox(loc)) // Bluemoon EDIT
+		new /obj/item/clothing/mask/vox(src)
+	else
+		new /obj/item/clothing/mask/breath(src)
 	new /obj/item/reagent_containers/hypospray/medipen(src)
 
 	if(isplasmaman(loc))

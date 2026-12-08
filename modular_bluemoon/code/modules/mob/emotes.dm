@@ -210,6 +210,7 @@
 		return
 	var/sound
 	var/miming = user.mind ? user.mind.miming : 0
+	var/is_vox = isvox(user) // Bluemoon ADD
 	if(iscarbon(user))
 		var/mob/living/carbon/c = user
 		c.reindex_screams()
@@ -248,14 +249,15 @@
 				sound = 'modular_citadel/sound/voice/scream_skeleton.ogg'
 			if (is_species(user, /datum/species/fly) || is_species(user, /datum/species/insect))
 				sound = 'sound/voice/scream/moth1.ogg'
-			if(is_species(user, /datum/species/mammal/vox))
-				sound = 'sound/voice/shriek1.ogg'
+			if(is_vox) // Bluemoon EDIT
+				sound = pick_vox_scream()
 		if(isalien(user))
 			sound = 'sound/voice/hiss6.ogg'
 		LAZYINITLIST(user.alternate_screams)
 		if(LAZYLEN(user.alternate_screams))
 			sound = pick(user.alternate_screams)
-		playsound(user.loc, sound, 75, 1, 4, 1.2)
+		if(!is_vox || vox_emote_audio_allowed(user)) // Bluemoon ADD
+			playsound(user.loc, sound, 75, 1, 4, 1.2, sound_id = is_vox ? "emote" : null) // Bluemoon EDIT
 		message = "кричит в агонии!"
 	else if(miming)
 		message = "изображает крик агонии."

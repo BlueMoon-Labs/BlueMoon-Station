@@ -15,7 +15,7 @@
 	use_custom_skin_tone = FALSE
 	skin_tone = random_skin_tone()
 	hair_style = random_hair_style(gender)
-	facial_hair_style = random_facial_hair_style(gender)
+	facial_hair_style = random_facial_hair_style(gender, pref_species?.id) // Bluemoon EDIT
 	hair_color = random_short_color()
 	facial_hair_color = random_short_color()
 	var/random_eye_color = random_eye_color()
@@ -24,7 +24,9 @@
 	if(!pref_species)
 		var/rando_race = pick(GLOB.roundstart_races)
 		pref_species = new rando_race()
+	var/vox_body_model = features["vox_body_model"] // Bluemoon ADD: Keep the selected sprite, as with chosen_limb_id.
 	features = random_features(pref_species?.id, gender)
+	features["vox_body_model"] = resolve_vox_body_model(vox_body_model) // Bluemoon ADD
 	bark_id = pick(GLOB.bark_random_list)
 	bark_pitch = BARK_PITCH_RAND(gender)
 	bark_variance = BARK_VARIANCE_RAND

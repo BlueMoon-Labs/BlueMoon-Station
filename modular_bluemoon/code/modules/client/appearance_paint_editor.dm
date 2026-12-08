@@ -91,7 +91,7 @@
 	var/list/entries = setup?.markings_list()
 	if(!prefs || prefs.be_random_body || index > length(entries) || entries[index] != entry)
 		return null
-	return json_encode(list(prefs.pref_species.type, prefs.chosen_limb_id, prefs.features["body_model"], prefs.features["legs"], prefs.features["taur"], entry.Copy(1, min(length(entry) + 1, 5)), REF(get_paint(prefs))))
+	return json_encode(list(prefs.pref_species.type, prefs.chosen_limb_id, prefs.features["body_model"], prefs.features["vox_body_model"], prefs.features["legs"], prefs.features["taur"], entry.Copy(1, min(length(entry) + 1, 5)), REF(get_paint(prefs)))) // Bluemoon EDIT
 
 /datum/hair_paint_editor/setup/marking/prepare_preview(mob/living/carbon/human/character)
 	var/obj/item/bodypart/limb

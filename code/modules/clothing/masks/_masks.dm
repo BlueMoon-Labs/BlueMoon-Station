@@ -7,6 +7,8 @@
 	equip_delay_other = 40
 	var/modifies_speech = FALSE
 	var/mask_adjusted = FALSE
+	/// Food and drinks can pass through without disabling normal mouth coverage.
+	var/allows_food = FALSE // Bluemoon ADD
 	var/adjusted_flags = null
 	var/firstpickup = TRUE
 	var/pickupsound = TRUE

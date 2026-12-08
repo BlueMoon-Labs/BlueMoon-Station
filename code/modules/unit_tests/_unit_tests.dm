@@ -766,6 +766,16 @@
 #include "vote_player_start.dm"
 #include "vox_announcement_preload.dm"
 #include "vox_balance.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/food_and_drinks/food/vox_diet_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/dead/new_player/sprite_accesories/vox_facial_hair_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/living/carbon/human/vox_claw_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/living/carbon/human/vox_emote_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/surgery/vox_tail_tests.dm"
 #include "wizard_event_costs.dm"
 #include "hud_screen_lifecycle.dm"
 #include "icon_alloc_guard.dm"

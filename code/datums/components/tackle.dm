@@ -28,6 +28,9 @@
 	var/min_distance
 	///Потолок броска rollTackle(): 4 и ниже не даёт агрессивного захвата
 	var/max_roll = INFINITY
+	/// The owner of the glove profile (the gloves themselves or MOD gauntlets over them).
+	var/obj/item/tackle_equipment // Bluemoon ADD
+	var/innate_vox_tackle = FALSE // Bluemoon ADD
 	///The throwdatum we're currently dealing with, if we need it
 	var/datum/thrownthing/tackle
 	///Таймер resetTackle: без deltimer в Destroy его CALLBACK держал бы компонент в SStimer
@@ -37,17 +40,35 @@
 	if(!iscarbon(parent))
 		return COMPONENT_INCOMPATIBLE
 
+	set_tackle_profile(stamina_cost, base_knockdown, range, speed, skill_mod, min_distance) // Bluemoon EDIT
+
+	var/mob/living/carbon/P = parent
+	to_chat(P, "<span class='notice'>You are now able to launch tackles! You can do so by activating throw intent, and clicking on your target with an empty hand.</span>")
+	P.tackling = TRUE
+	reset_timer_id = addtimer(CALLBACK(src, PROC_REF(resetTackle)), base_knockdown, TIMER_STOPPABLE)
+
+/datum/component/tackler/proc/set_tackle_profile(stamina_cost, base_knockdown, range, speed, skill_mod, min_distance, max_roll = INFINITY) // Bluemoon ADD
 	src.stamina_cost = stamina_cost
 	src.base_knockdown = base_knockdown
 	src.range = range
 	src.speed = speed
 	src.skill_mod = skill_mod
 	src.min_distance = min_distance
+	src.max_roll = max_roll
 
-	var/mob/living/carbon/P = parent
-	to_chat(P, "<span class='notice'>You are now able to launch tackles! You can do so by activating throw intent, and clicking on your target with an empty hand.</span>")
-	P.tackling = TRUE
-	reset_timer_id = addtimer(CALLBACK(src, PROC_REF(resetTackle)), base_knockdown, TIMER_STOPPABLE)
+/datum/component/tackler/proc/set_tackle_equipment(obj/item/source, obj/item/clothing/gloves/tackler/gloves) // Bluemoon ADD
+	tackle_equipment = source
+	if(innate_vox_tackle)
+		set_tackle_profile(gloves.tackle_stam_cost, gloves.base_knockdown, gloves.tackle_range, gloves.tackle_speed, gloves.skill_mod, gloves.min_distance)
+
+/datum/component/tackler/proc/release_tackle_equipment(obj/item/source) // Bluemoon ADD
+	if(tackle_equipment != source)
+		return
+	tackle_equipment = null
+	if(innate_vox_tackle)
+		apply_innate_vox_tackle_profile()
+	else
+		qdel(src)
 
 /datum/component/tackler/Destroy()
 	var/mob/living/carbon/P = parent
@@ -55,6 +76,7 @@
 	P.tackling = FALSE
 	deltimer(reset_timer_id)
 	tackle = null // thrownthing живёт в SSthrowing, компоненту его не qdel-ить
+	tackle_equipment = null // Bluemoon ADD
 	return ..()
 
 /datum/component/tackler/RegisterWithParent()
