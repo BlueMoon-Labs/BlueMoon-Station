@@ -586,15 +586,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	//Admin Authorisation
 	var/connecting_admin = FALSE //because de-admined admins connecting should be treated like admins.
 	holder = GLOB.admin_datums[ckey]
-	var/debug_tools_allowed = FALSE			//CITADEL EDIT
 	if(holder)
 		connecting_admin = TRUE
 		GLOB.admins |= src
 		holder.owner = src
-		//CITADEL EDIT
-		if(check_rights_for(src, R_DEBUG))
-			debug_tools_allowed = TRUE
-		//END CITADEL EDIT
 		if(prefs.deadmin & DEADMIN_ONLOGIN)
 			holder.auto_deadmin()
 	else if(GLOB.deadmins[ckey])
@@ -611,16 +606,12 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 				to_chat(world, "Autoadmin rank not found")
 			else
 				new /datum/admins(autorank, ckey)
-	//CITADEL EDIT
-	if(check_rights_for(src, R_DEBUG))	//check if autoadmin gave us it
-		debug_tools_allowed = TRUE
-	world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)
-	//END CITADEL EDIT
 	if(CONFIG_GET(flag/enable_localhost_rank) && !connecting_admin)
 		var/localhost_addresses = list("127.0.0.1", "::1")
 		if(isnull(address) || (address in localhost_addresses))
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
+	sync_admin_debug_access()
 
 	// tgui-снимок может существовать без старого HTML-отчёта (и наоборот).
 	if(fexists(roundend_report_file()) || fexists(roundend_report_tgui_file()))

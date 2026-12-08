@@ -164,13 +164,9 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		log_admin("[key_name(usr)] attempted to call world/proc/[procname] with arguments: [english_list(arguments)]")
 
 /proc/IsAdminAdvancedProcCall(include_unattributed = FALSE)
-#ifdef TESTING
-	return FALSE
-#else
 	if(usr?.client)
 		return GLOB.AdminProcCaller == usr.client.ckey
 	return include_unattributed && GLOB.AdminProcCallCount > 0
-#endif
 
 /client/proc/callproc_datum(datum/A as null|area|mob|obj|turf)
 	set category = "Debug.6) Tweak"

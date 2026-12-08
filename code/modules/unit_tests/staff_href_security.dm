@@ -1,3 +1,41 @@
+/datum/unit_test/testing_build_keeps_proccall_protection/Run()
+	var/previous_count = GLOB.AdminProcCallCount
+	var/mob/previous_usr = usr
+	usr = null
+	GLOB.AdminProcCallCount = 1
+	var/detected = IsAdminAdvancedProcCall(include_unattributed = TRUE)
+	GLOB.AdminProcCallCount = 0
+	var/false_positive = IsAdminAdvancedProcCall(include_unattributed = TRUE)
+	GLOB.AdminProcCallCount = previous_count
+	usr = previous_usr
+	TEST_ASSERT(detected && !false_positive, "ProcCall detection must work in release and TESTING builds")
+	TEST_ASSERT_NULL(text2path("/client/verb/changerank"), "A testing build must not expose an unchecked rank-changing verb to players")
+	TEST_ASSERT_NULL(text2path("/client/verb/changerights"), "A testing build must not expose an unchecked rights-changing verb to players")
+
+/datum/unit_test/admin_engine_role_revoked_without_owner/Run()
+	var/datum/admins/admin = allocate(/datum/admins, null, null, FALSE, FALSE, TRUE)
+	admin.target = "unitsecurityenginerole"
+	var/previous_role = world.GetConfig("admin", admin.target)
+	world.SetConfig("APP/admin", admin.target, "role=admin")
+	var/granted_role = world.GetConfig("admin", admin.target)
+	admin.disassociate()
+	var/revoked_role = world.GetConfig("admin", admin.target)
+	world.SetConfig("APP/admin", admin.target, previous_role)
+	TEST_ASSERT(granted_role, "The fixture must initially have engine admin access")
+	TEST_ASSERT_NULL(revoked_role, "Removing an offline holder must revoke engine admin access")
+
+/datum/unit_test/admin_engine_role_tracks_active_holder/Run()
+	var/source = read_source_file("code/modules/admin/holder2.dm")
+	var/constructor = _extract_proc_body(source, "/datum/admins/New(", "\n/datum/")
+	TEST_ASSERT(!findtext(constructor, "world.SetConfig("), "Loading an offline or deadmined rank must not grant engine access")
+	var/associate = _extract_proc_body(source, "/datum/admins/proc/associate(", "\n/datum/")
+	TEST_ASSERT(findtext(associate, "owner.sync_admin_debug_access()") > findtext(associate, "owner.holder = src"), "Readmin and rank changes must synchronize engine access with the newly active holder")
+	var/sync = _extract_proc_body(source, "/client/proc/sync_admin_debug_access(", "\n/datum/")
+	TEST_ASSERT(findtext(sync, "holder.owner == src") && findtext(sync, "holder.target == ckey") && findtext(sync, "!holder.deadmined") && findtext(sync, "check_rights_for(src, R_DEBUG)"), "Only the current active owner with debug rights can receive engine access")
+	source = read_source_file("code/modules/admin/admin_ranks.dm")
+	var/reload = _extract_proc_body(source, "/proc/load_admins(", "\n/proc/")
+	TEST_ASSERT(findtext(reload, "C.holder?.disassociate()"), "Reloading admins must invalidate old owners and engine access together")
+
 /datum/unit_test/staff_href_tokens/Run()
 	var/datum/admins/admin = new(forced_holder = TRUE)
 	allocated += admin

@@ -48,10 +48,9 @@
 	var/source = read_source_file("code/modules/client/client_procs.dm")
 	var/body = _extract_proc_body(source, "/client/New(TopicData)", "\n/client/")
 	TEST_ASSERT_NOTNULL(body, "The normal login implementation must be readable")
-	TEST_ASSERT_EQUAL(_count_occurrences(body, {"world.SetConfig("APP/admin","}), 1, "Login must set the engine role once, after resolving the staff rank")
-	var/role_check = findtext(body, "if(check_rights_for(src, R_DEBUG))")
-	var/role_write = findtext(body, {"world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)"})
-	TEST_ASSERT(role_check && role_write > role_check, "The engine role must be granted only after checking the resolved debug permission")
+	TEST_ASSERT_EQUAL(_count_occurrences(body, "sync_admin_debug_access()"), 1, "Login must synchronize the engine role once after resolving the staff rank")
+	var/role_write = findtext(body, "sync_admin_debug_access()")
+	TEST_ASSERT(role_write > findtext(body, "holder.auto_deadmin()") && role_write > findtext(body, "new /datum/admins(localhost_rank"), "Engine access must reflect the final rank, including automatic deadmin and localhost login")
 
 /datum/unit_test/login_findjoindate_no_world_export/Run()
 	var/source = read_source_file("code/modules/client/client_procs.dm")
