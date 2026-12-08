@@ -55,6 +55,14 @@
 import MySQLdb
 import argparse
 import sys
+
+def quote_table_name(name):
+    """Quote a table name supplied on the command line for MySQL."""
+    if not isinstance(name, str) or not name or "\x00" in name:
+        raise ValueError("Table name must be a non-empty string without NUL bytes.")
+    # MySQLdb uses percent-formatting for parameters, so escape literal percent
+    # characters as well as quoting identifier delimiters.
+    return "`{0}`".format(name.replace("`", "``").replace("%", "%%"))
 from datetime import datetime
 
 def parse_role(bantype, job):
@@ -118,8 +126,8 @@ parser.add_argument("newtable", help="Name of the new table to insert to, can't 
 args = parser.parse_args()
 db=MySQLdb.connect(host=args.address, user=args.username, passwd=args.password, db=args.database)
 cursor=db.cursor()
-current_table = args.curtable
-new_table = args.newtable
+current_table = quote_table_name(args.curtable)
+new_table = quote_table_name(args.newtable)
 #TG: Due to deleted rows and a legacy ban import being inserted from id 3140 id order is not contiguous or in line with date order. While technically valid, it's confusing and I don't like that.
 #TG: So instead of just running through to MAX(id) we're going to reorder the records by bantime as we go.
 cursor.execute("SELECT id FROM " + current_table + " ORDER BY bantime ASC")
