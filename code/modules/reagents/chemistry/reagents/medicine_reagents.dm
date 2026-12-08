@@ -153,7 +153,7 @@
 
 /datum/reagent/medicine/cryoxadone
 	name = "Cryoxadone"
-	description = "Treats oxygen deprivation, brute, burn, toxin and cellular damage, as well as organic burn wounds. Healing requires the patient to be asleep with a body temperature below 273.15 K (0 C). Does not repair damaged organs or brain damage."
+	description = "Лечит кислородное голодание, механические, ожоговые, токсические и клеточные повреждения, а также ожоговые раны органических конечностей. Для лечения пациент должен спать, а температура его тела должна быть ниже 273,15 K (0 °C). Не восстанавливает повреждённые органы и не лечит повреждения мозга."
 	color = "#0000C8"
 	taste_description = "sludge"
 //	chemical_flags = REAGENT_ALL_PROCESS (BLUEMOON REMOVAL - роботы не должны получать эффекты реагента)
