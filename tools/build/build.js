@@ -318,8 +318,10 @@ const UNIT_TEST_FAILED = 1;
 
 const getShardCount = (get) => {
   const shards = Number(get(ShardsParameter) || 1);
-  if (!Number.isInteger(shards) || shards < 1) {
-    Juke.logger.error(`--shards expects a positive integer, got '${get(ShardsParameter)}'.`);
+  // Bound parallel world creation so an accidental or hostile CLI value cannot
+  // exhaust memory, process handles, or disk space before the run starts.
+  if (!Number.isInteger(shards) || shards < 1 || shards > 256) {
+    Juke.logger.error(`--shards expects an integer from 1 to 256, got '${get(ShardsParameter)}'.`);
     throw new Juke.ExitCode(1);
   }
   return shards;
@@ -336,7 +338,19 @@ const getTestWorlds = (get, logDirectory) => {
       Juke.logger.error('--maps does not combine with --shards or --shard-group.');
       throw new Juke.ExitCode(1);
     }
+    const seenMaps = new Set();
     return maps.map((map) => {
+      // Map names are used in both paths that are removed recursively and as
+      // DreamDaemon parameters. Keep them to a single safe filename component.
+      if (!/^[A-Za-z0-9_-]+$/.test(map)) {
+        Juke.logger.error(`Invalid map name '${map}'. Use only letters, digits, '_' and '-'.`);
+        throw new Juke.ExitCode(1);
+      }
+      if (seenMaps.has(map)) {
+        Juke.logger.error(`Duplicate map '${map}' in --maps.`);
+        throw new Juke.ExitCode(1);
+      }
+      seenMaps.add(map);
       const config = `_maps/${map}.json`;
       if (!fs.existsSync(config)) {
         Juke.logger.error(`No map config ${config}.`);
@@ -353,8 +367,9 @@ const getTestWorlds = (get, logDirectory) => {
     return null;
   }
   const [groupIndex, groupCount] = group ? group.split('/').map(Number) : [1, 1];
-  if (!Number.isInteger(groupIndex) || !Number.isInteger(groupCount) || groupIndex < 1 || groupIndex > groupCount) {
-    Juke.logger.error(`--shard-group expects J/M with 1 <= J <= M, got '${group}'.`);
+  if (!Number.isInteger(groupIndex) || !Number.isInteger(groupCount)
+    || groupIndex < 1 || groupIndex > groupCount || groupCount > 256) {
+    Juke.logger.error(`--shard-group expects J/M with 1 <= J <= M <= 256, got '${group}'.`);
     throw new Juke.ExitCode(1);
   }
   const total = shards * groupCount;
@@ -370,8 +385,10 @@ const getTestWorlds = (get, logDirectory) => {
 
 const getWorldTimeoutMs = (get) => {
   const minutes = Number(get(WorldTimeoutParameter) || 0);
-  if (!Number.isFinite(minutes) || minutes < 0) {
-    Juke.logger.error(`--world-timeout expects minutes, got '${get(WorldTimeoutParameter)}'.`);
+  // Node timers clamp larger delays to a near-immediate timeout.
+  const maxMinutes = Math.floor(0x7fffffff / 60000);
+  if (!Number.isFinite(minutes) || minutes < 0 || minutes > maxMinutes) {
+    Juke.logger.error(`--world-timeout expects minutes from 0 to ${maxMinutes}, got '${get(WorldTimeoutParameter)}'.`);
     throw new Juke.ExitCode(1);
   }
   return minutes * 60000;
@@ -410,7 +427,10 @@ const runWorldParams = (logDirectory, extra = []) => [
   ...extra,
 ].filter(Boolean).join('&');
 
-const testListParam = (get) => get(TestListParameter) && `unit-test-list=${get(TestListParameter)}`;
+// DreamDaemon -params uses ampersand-separated key/value pairs. Encode user
+// paths so a filename cannot inject or replace other world parameters.
+const testListParam = (get) => get(TestListParameter)
+  && `unit-test-list=${encodeURIComponent(get(TestListParameter))}`;
 
 /** One test world with its output in a file. Kills it if it hangs after shutdown
  * or outlives the timeout. */
