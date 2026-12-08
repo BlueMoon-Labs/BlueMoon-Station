@@ -66,6 +66,8 @@ interface AppearanceData {
   useCustomSkinTone: boolean;
   skinToneOptions: string[];
   hasMutantColors: boolean;
+  canChangeVoxBodyColor?: boolean; // Bluemoon ADD
+  canChangeVoxParadiseSkinTone?: boolean; // Bluemoon ADD
   canChangeBodySize: boolean; // Bluemoon ADD
 
   hasEyes: boolean;
@@ -367,6 +369,8 @@ export const AppearanceTab = () => {
             </>
           )}
           {fieldIf(appearance.hasMutantColors, 'mcolor')}
+          {fieldIf(!!appearance.canChangeVoxBodyColor, 'vox_body_color')}
+          {fieldIf(!!appearance.canChangeVoxParadiseSkinTone, 'vox_paradise_skin_tone')}
           {fieldIf(appearance.hasMutantColors, 'mcolor2')}
           {fieldIf(appearance.hasMutantColors, 'mcolor3')}
           {fieldIf(

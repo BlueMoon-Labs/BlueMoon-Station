@@ -475,6 +475,10 @@
 	fields += list(ff("be_random_body", "Всегда случайное тело", FEATURE_BOOL, FEATURE_SCOPE_PREF))
 
 	fields += list(color_ff("mcolor", "Основной цвет тела", FEATURE_COLOR_MUTANT))
+	var/list/vox_color = color_ff("vox_body_color", "Цвет чешуи", FEATURE_COLOR_PLAIN) // Bluemoon ADD
+	vox_color["hint"] = "Цвет модели BlueMoon. Естественная окраска — #[VOX_BODY_COLOR_DEFAULT]."
+	fields += list(vox_color)
+	fields += list(list_ff("vox_paradise_skin_tone", "Тон кожи Paradise", get_vox_paradise_skin_tone_options(), hint = "Готовые оттенки модели Paradise. Стиль хвоста выбирается отдельно.")) // Bluemoon ADD
 	fields += list(color_ff("mcolor2", "Вторичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
@@ -739,6 +743,8 @@
 	data["skinToneOptions"] = skin_tone_options()
 	data["skinToneCustom"] = !!CONFIG_GET(flag/allow_custom_skintones)
 	data["hasMutantColors"] = (MUTCOLORS in species.species_traits) || (MUTCOLORS_PARTSONLY in species.species_traits)
+	data["canChangeVoxBodyColor"] = can_dye_vox_body(species, prefs.features["vox_body_model"]) // Bluemoon ADD
+	data["canChangeVoxParadiseSkinTone"] = can_choose_vox_paradise_skin_tone(species, prefs.features["vox_body_model"]) // Bluemoon ADD
 	data["canChangeBodySize"] = data["hasMutantColors"] || species.allow_custom_body_size // Bluemoon ADD
 
 	data["hasEyes"] = !(NOEYES in species.species_traits)
@@ -2517,6 +2523,10 @@
 	var/key = params["key"]
 	if(!istext(key))
 		return
+	if(key == "vox_body_color" && !can_dye_vox_body(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
+		return
+	if(key == "vox_paradise_skin_tone" && !can_choose_vox_paradise_skin_tone(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
+		return
 	var/list/field
 	for(var/list/candidate in get_feature_fields())
 		if(candidate["key"] == key)
@@ -2608,6 +2618,8 @@
 			var/new_color = sanitize_color_value(isnull(raw) ? params["color"] : raw, field["colorCheck"], null, current)
 			if(isnull(new_color))
 				return
+			if(key == "vox_body_color") // Bluemoon ADD
+				new_color = sanitize_vox_body_color(new_color)
 			write_feature(key, new_color, scope)
 
 		if(FEATURE_CYCLE)

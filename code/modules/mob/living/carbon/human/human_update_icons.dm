@@ -1069,6 +1069,12 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
 		if(vox_model != "BlueMoon")
 			. += "-vox-model=[vox_model]"
+			if(vox_model == "Paradise") // Bluemoon ADD
+				. += "-vox-tone=[resolve_vox_paradise_skin_tone(dna.features["vox_paradise_skin_tone"])]"
+		else
+			var/vox_dye = get_vox_body_dye(dna.features) // Bluemoon ADD
+			if(vox_dye)
+				. += "-vox-dye=[vox_dye]"
 	if(arms_bound_behind_back)
 		. += "-arms-bound"
 	if(plane_offset)
@@ -1115,7 +1121,7 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		if(BP.dmg_overlay_type)
 			. += "-[BP.dmg_overlay_type]"
 		if(BP.species_id == "vox" && BP.original_owner && !IS_WEAKREF_OF(src, BP.original_owner)) // Bluemoon ADD: Grafted limbs keep their actual art.
-			. += "-foreign-vox=[BP.base_bp_icon]"
+			. += "-foreign-vox=[BP.base_bp_icon]-[BP.vox_body_dye]" // Bluemoon EDIT
 		if(BP.body_markings_list?.len)
 			. += "-[BP.body_markings_render_key()]"
 		// Импланты рисуются на конечности: без них тело с трубкой и без неё делили одну запись кэша

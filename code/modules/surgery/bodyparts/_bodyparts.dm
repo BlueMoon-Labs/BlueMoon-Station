@@ -55,6 +55,7 @@
 	var/base_bp_icon //Overrides the icon being used for this limb. This is mainly for downstreams, implemented and maintained as a favor in return for implementing synths. And also because should_draw_* for icon overrides was pretty messy. You're welcome.
 	var/should_draw_gender = FALSE
 	var/species_color = ""
+	var/vox_body_dye // Bluemoon ADD: Keeps the native scale colour on a detached or grafted Vox limb.
 	var/mutation_color = ""
 	var/no_update = 0
 	var/body_markings = ""	//for bodypart markings, deprecated
@@ -743,6 +744,7 @@
 	if(no_update)
 		return
 
+	vox_body_dye = null // Bluemoon ADD
 	if(!animal_origin)
 		var/mob/living/carbon/human/H = C
 		if(H.dna?.species)
@@ -820,6 +822,8 @@
 				var/model_icon = get_vox_body_model_icon(H)
 				if(model_icon)
 					base_bp_icon = model_icon
+				else if(base_bp_icon == DEFAULT_BODYPART_ICON_ORGANIC && isvox(H)) // Bluemoon ADD: Only the native BlueMoon artwork has a scale dye mask.
+					vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)
 				color_src = mut_colors ? MUTCOLORS : ((H.dna.skin_tone_override && S.use_skintones == USE_SKINTONES_GRAYSCALE_CUSTOM) ? CUSTOM_SKINTONE : SKINTONE)
@@ -1015,6 +1019,11 @@
 			second_limb.icon = limb.icon
 			. += second_limb
 
+		if(vox_body_dye && render_species_id == "vox") // Bluemoon ADD
+			apply_vox_body_dye(limb, second_limb ? "[limb.icon_state]_front" : limb.icon_state, image_dir)
+			if(second_limb)
+				apply_vox_body_dye(second_limb, "[limb.icon_state]_behind", image_dir)
+
 		// Body markings - added as sub-overlays of limb to reduce top-level overlay count
 		if(length(body_markings_list))
 			if(species_id == "husk" && use_digitigrade)
@@ -1041,6 +1050,8 @@
 			for(var/I in aux_icons)
 				var/aux_layer = aux_icons[I]
 				var/image/aux_img = image(limb.icon, "[render_species_id]_[I]", -aux_layer, image_dir)
+				if(vox_body_dye && render_species_id == "vox") // Bluemoon ADD
+					apply_vox_body_dye(aux_img, aux_img.icon_state, image_dir)
 				if(species_id == "husk")
 					var/image/husk_aux_mark = image('modular_citadel/icons/mob/markings_notmammals.dmi', "husk_[I]", -aux_layer, image_dir)
 					husk_aux_mark.appearance_flags = RESET_COLOR

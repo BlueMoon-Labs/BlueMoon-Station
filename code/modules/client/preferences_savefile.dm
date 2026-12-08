@@ -1815,6 +1815,8 @@ GLOBAL_VAR(player_save_migration_timer)
 "meat_type" = "Mammalian",
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
@@ -1858,6 +1860,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "gender", gender)
 	READ_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	READ_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD: Retain the old save key for existing Vox selections.
+	READ_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
+	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	READ_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
@@ -2312,6 +2316,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	gender = sanitize_gender(gender, TRUE, TRUE)
 	features["body_model"] = sanitize_gender(features["body_model"], FALSE, FALSE, gender == FEMALE ? FEMALE : MALE)
 	features["vox_body_model"] = resolve_vox_body_model(features["vox_body_model"]) // Bluemoon ADD
+	features["vox_body_color"] = sanitize_vox_body_color(features["vox_body_color"]) // Bluemoon ADD
+	features["vox_paradise_skin_tone"] = resolve_vox_paradise_skin_tone(features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	if(!real_name)
 		real_name = random_unique_name(gender)
 	custom_species = reject_bad_name(custom_species, TRUE)
@@ -2849,6 +2855,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "gender", gender)
 	WRITE_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])

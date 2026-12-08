@@ -157,6 +157,8 @@
 		"feature_vag_stuffing" = "scalar",
 		"feature_vag_visibility" = "scalar",
 		"feature_vox_torso" = "scalar", // Bluemoon ADD
+		"feature_vox_body_color" = "scalar", // Bluemoon ADD
+		"feature_vox_paradise_skin_tone" = "scalar", // Bluemoon ADD
 		"feature_wings_color" = "scalar",
 		"feature_womb_fluid" = "fluid",
 		"feature_xeno_dors" = "scalar",
