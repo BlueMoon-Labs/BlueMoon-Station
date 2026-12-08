@@ -30,6 +30,7 @@ const DoomApplication = ({ arcade }: Data) => {
   const [session, setSession] = useState<Session>();
   const currentSession = useRef(session);
   currentSession.current = session;
+  const pendingSaves = useRef<Promise<unknown>[]>([]);
   const [busy, setBusy] = useState(true);
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -125,13 +126,23 @@ const DoomApplication = ({ arcade }: Data) => {
           saves.push({ name: message.name, bytes: message.bytes });
           active.saves = saves;
           // Persist as soon as the native engine commits its temporary save file.
-          writeSaves(active.id, saves).catch(() =>
-            setStorageWarning(
-              'Не удалось записать сохранение на диск. Оно доступно до выхода из игры.'
+          pendingSaves.current.push(
+            writeSaves(active.id, saves).catch(() =>
+              setStorageWarning(
+                'Не удалось записать сохранение на диск. Оно доступно до выхода из игры.'
+              )
             )
           );
           break;
         }
+        case 'flushed':
+          // The player acknowledged every message it sent, so all writes can finish.
+          Promise.allSettled(pendingSaves.current).then(() => {
+            pendingSaves.current = [];
+            setSession(undefined);
+            setRunning(false);
+          });
+          break;
       }
     };
     window.addEventListener('message', receive);
@@ -226,8 +237,15 @@ const DoomApplication = ({ arcade }: Data) => {
                 <Button
                   icon="arrow-left"
                   onClick={() => {
-                    setSession(undefined);
-                    setRunning(false);
+                    const target = frame.current?.contentWindow;
+                    if (!target) {
+                      setSession(undefined);
+                      setRunning(false);
+                      return;
+                    }
+                    // Wait for the player to confirm it flushed its pending saves.
+                    target.postMessage({ doom: 'pause', value: true }, '*');
+                    target.postMessage({ doom: 'flush' }, '*');
                   }}
                 >
                   В меню

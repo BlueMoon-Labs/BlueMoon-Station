@@ -39,8 +39,14 @@ test('shareware starts without a WAD and destroys the engine frame when leaving 
   await waitFor(() =>
     expect(ui.container.querySelector('iframe')).not.toBeNull()
   );
+  const source = ui.container.querySelector('iframe')!.contentWindow!;
   fireEvent.click(ui.getByRole('button', { name: 'В меню' }));
-  expect(ui.container.querySelector('iframe')).toBeNull();
+  act(() =>
+    window.dispatchEvent(
+      new MessageEvent('message', { source, data: { doom: 'flushed' } })
+    )
+  );
+  await waitFor(() => expect(ui.container.querySelector('iframe')).toBeNull());
 });
 
 test('arcade cabinet uses a standalone window without PDA controls', async () => {

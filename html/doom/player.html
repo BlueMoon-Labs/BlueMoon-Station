@@ -45,6 +45,7 @@
 				let engine;
 				let initialized = false;
 				let paused = false;
+				let pendingPause = false;
 				let started = false;
 				let failed = false;
 				const pressed = new Map();
@@ -93,7 +94,13 @@
 					);
 				};
 				const setPaused = (value) => {
-					if (!started || failed || paused === value) return;
+					if (failed) return;
+					// Focus can be lost while the engine is still loading; apply it after the first frame.
+					if (!started) {
+						pendingPause = value;
+						return;
+					}
+					if (paused === value) return;
 					releaseKeys();
 					paused = value;
 					const audio = engine.doomAudio();
@@ -148,7 +155,7 @@
 				});
 				canvas.addEventListener("click", () => {
 					canvas.focus();
-					if (paused) setPaused(false);
+					setPaused(false);
 					const audio = engine && engine.doomAudio();
 					if (audio) audio.resume().catch(() => {});
 				});
@@ -173,6 +180,11 @@
 					const config = event.data;
 					if (config.doom === "pause") {
 						setPaused(!!config.value);
+						return;
+					}
+					if (config.doom === "flush") {
+						// All save messages were posted before this one, so the parent has them.
+						send("flushed");
 						return;
 					}
 					if (config.doom !== "start" || initialized) return;
@@ -266,6 +278,9 @@
 								started = true;
 								status.hidden = true;
 								send("running");
+								const pause = pendingPause;
+								pendingPause = false;
+								if (pause) setPaused(true);
 							},
 							onRuntimeInitialized: () => {
 								engine = module;

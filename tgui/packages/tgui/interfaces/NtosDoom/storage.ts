@@ -33,12 +33,42 @@ async function stored<T>(key: string, value?: T): Promise<T | undefined> {
   }
 }
 
+async function updateStored<T>(
+  key: string,
+  update: (current: T | undefined) => T
+): Promise<T> {
+  const db = await openDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = db.transaction('files', 'readwrite');
+      const store = transaction.objectStore('files');
+      const request = store.get(key);
+      let value: T | undefined;
+      request.onsuccess = () => {
+        value = update(request.result);
+        store.put(value, key);
+      };
+      transaction.oncomplete = () => resolve(value as T);
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
 export const readWad = () => stored<DoomWad>('wad:doom');
 export const writeWad = (wad: DoomWad) => stored('wad:doom', wad);
 export const readSaves = async (id: string): Promise<DoomSave[]> =>
   (await stored<DoomSave[]>(`saves:${id}`)) || [];
 export const writeSaves = (id: string, saves: DoomSave[]) =>
-  stored(`saves:${id}`, saves);
+  // Merge inside one readwrite transaction so a stale local snapshot cannot drop other slots.
+  updateStored<DoomSave[]>(`saves:${id}`, (current) => {
+    const merged = new Map<string, DoomSave>();
+    for (const save of current || []) merged.set(save.name, save);
+    for (const save of saves) merged.set(save.name, save);
+    return [...merged.values()];
+  });
 
 export async function identifyWad(bytes: Uint8Array): Promise<string> {
   // WebCrypto is unavailable in some BYOND resource origins.

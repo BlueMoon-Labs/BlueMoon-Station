@@ -55,11 +55,13 @@ async function main() {
 		}
 	});
 	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-	const browser = await chromium.launch({
-		args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
-	});
-	const page = await browser.newPage();
+	let browser;
+	let page;
 	try {
+		browser = await chromium.launch({
+			args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+		});
+		page = await browser.newPage();
 		page.on("pageerror", (error) => console.error("Browser:", error.message));
 		page.on("console", (message) => {
 			if (message.type() === "error") console.error("Console:", message.text());
@@ -162,12 +164,15 @@ async function main() {
 			`DOOM shareware: engine startup, keyboard input, native save, restore, and blur pause passed (${save.size} save bytes).`,
 		);
 	} catch (error) {
-		if (process.env.DOOM_SCREENSHOT)
+		if (process.env.DOOM_SCREENSHOT && page)
 			await page.screenshot({ path: process.env.DOOM_SCREENSHOT });
 		throw error;
 	} finally {
-		await browser.close();
-		await new Promise((resolve) => server.close(resolve));
+		try {
+			if (browser) await browser.close();
+		} finally {
+			await new Promise((resolve) => server.close(() => resolve()));
+		}
 	}
 }
 
