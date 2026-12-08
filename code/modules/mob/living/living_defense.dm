@@ -294,14 +294,15 @@
 		log_combat(thrown_by, src, "threw and hit", thrown_item)
 	else
 		log_combat(thrown_item, src, "hit ")
-	if(nosell_hit)
+	if(nosell_hit && (nosell_hit != COMPONENT_MOVABLE_IMPACT_EMBEDDED || !thrown_item.throw_damage_on_embed)) // Bluemoon EDIT
 		return ..()
-	visible_message(span_danger("[src] is hit by [thrown_item]!"), \
-					span_userdanger("You're hit by [thrown_item]!"))
+	if(!nosell_hit) // Bluemoon EDIT: Embedding has already shown its own message.
+		visible_message(span_danger("[src] is hit by [thrown_item]!"), \
+						span_userdanger("You're hit by [thrown_item]!"))
 	if(!thrown_item.throwforce)
 		return
 	var/armor = run_armor_check(zone, MELEE, "Your armor has protected your [parse_zone(zone)].", "Your armor has softened hit to your [parse_zone(zone)].", thrown_item.armour_penetration, "", FALSE)
-	apply_damage(thrown_item.throwforce, thrown_item.damtype, zone, armor, sharpness = thrown_item.get_sharpness(), wound_bonus = (nosell_hit * CANT_WOUND))
+	apply_damage(thrown_item.throwforce, thrown_item.damtype, zone, armor, sharpness = thrown_item.get_sharpness(), wound_bonus = (nosell_hit ? CANT_WOUND : 0)) // Bluemoon EDIT
 	if(QDELETED(src)) //Damage can delete the mob.
 		return
 	if(lying) // physics says it's significantly harder to push someone by constantly chucking random furniture at them if they are down on the floor.
