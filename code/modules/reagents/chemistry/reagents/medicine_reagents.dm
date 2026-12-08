@@ -153,7 +153,7 @@
 
 /datum/reagent/medicine/cryoxadone
 	name = "Cryoxadone"
-	description = "A chemical mixture with almost magical healing powers. Its main limitation is that the patient's body temperature must be under 270K for it to metabolise correctly."
+	description = "Treats oxygen deprivation, brute, burn, toxin and cellular damage, as well as organic burn wounds. Healing requires the patient to be asleep with a body temperature below 273.15 K (0 C). Does not repair damaged organs or brain damage."
 	color = "#0000C8"
 	taste_description = "sludge"
 //	chemical_flags = REAGENT_ALL_PROCESS (BLUEMOON REMOVAL - роботы не должны получать эффекты реагента)
