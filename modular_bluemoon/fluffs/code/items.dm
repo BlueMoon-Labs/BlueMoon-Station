@@ -313,6 +313,8 @@
 /mob/living/simple_animal/pet/redpanda/grindelpuh
 	name = "Гриндельпух"
 	gold_core_spawnable = NO_SPAWN
+	unique_pet = TRUE
+	playable_by_ghost = FALSE
 
 /mob/living/simple_animal/pet/redpanda/grindelpuh/Initialize(mapload)
 	. = ..()
