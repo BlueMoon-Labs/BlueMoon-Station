@@ -84,9 +84,9 @@
 	for(var/invalid_contact in list("ops@example.org&flags=b", "ops@example.org#fragment", "ops%40example.org", "ops+test@example.org", "ops@example.org\n"))
 		TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", ip, invalid_contact), "A raw contact must not alter the query or decode to a different address")
 	TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", "127.0.0.1&flags=b", contact), "A raw IP must not add query parameters")
-	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":"0"}"}), 0, "Zero is a valid score")
-	TEST_ASSERT_EQUAL(ip_intel_result({"{"status":"success","result":1}"}), 1, "Numeric scores are supported")
-	for(var/body in list("{", "null", "1", {"{"status":"error","result":0.5}"}, {"{"status":"success","result":"text"}"}, {"{"status":"success","result":2}"}))
+	TEST_ASSERT_EQUAL(ip_intel_result("{\"status\":\"success\",\"result\":\"0\"}"), 0, "Zero is a valid score")
+	TEST_ASSERT_EQUAL(ip_intel_result("{\"status\":\"success\",\"result\":1}"), 1, "Numeric scores are supported")
+	for(var/body in list("{", "null", "1", "{\"status\":\"error\",\"result\":0.5}", "{\"status\":\"success\",\"result\":\"text\"}", "{\"status\":\"success\",\"result\":2}"))
 		TEST_ASSERT_NULL(ip_intel_result(body), "Invalid provider responses must not produce a score")
 
 /datum/unit_test/ipintel_cache_uses_bound_ip/Run()

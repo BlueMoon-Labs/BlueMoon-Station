@@ -883,6 +883,9 @@
 		return
 	if(!can_edit_permissions(TRUE))
 		return
+	return run_admin_permission_change(null, CALLBACK(src, PROC_REF(remove_rank_locked), admin_rank, flags, exclude_flags, can_edit_flags), list(admin_rank))
+
+/datum/admins/proc/remove_rank_locked(admin_rank, flags, exclude_flags, can_edit_flags)
 	if(!can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
 		return
 	var/editor_ckey = owner.ckey

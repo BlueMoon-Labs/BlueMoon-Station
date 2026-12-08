@@ -101,7 +101,7 @@
 		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "run_admin_permission_change("),
-		list("remove_rank", "alert(", "var/m1 ="),
+		list("remove_rank", "alert(", "run_admin_permission_change("),
 	)
 	for(var/list/test_case in cases)
 		var/body = _extract_proc_body(source, "/datum/admins/proc/[test_case[1]](", "\n/datum/")
@@ -222,7 +222,7 @@
 		var/recheck = findtext(flags, "!can_edit_admin_target(", dialogue)
 		var/effect = findtext(flags, prompt == "var/new_can_edit_flags = input_bitfield(" ? "run_admin_permission_change(" : "\n\tvar/", dialogue + 1)
 		TEST_ASSERT(dialogue && recheck > dialogue && effect > recheck, "Each bitfield dialog must recheck the current target before proceeding")
-	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/datum/")
+	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/")
 	TEST_ASSERT(findtext(add, "!can_edit_admin_target(., existing_admin, expected_rank, use_db, \"rank\")"), "A supplied key must not bypass checks against an existing holder")
 
 /datum/unit_test/admin_permission_flags_use_current_edit_mask/Run()
@@ -302,9 +302,12 @@
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/remove_rank(", "\n/datum/")
 	var/dialogue = findtext(body, "alert(")
-	var/checked = findtext(body, "!can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags)", dialogue)
+	var/lock = findtext(body, "run_admin_permission_change(null,", dialogue)
+	TEST_ASSERT(dialogue && lock > dialogue && findtext(body, "list(admin_rank)"), "Rank deletion must take the assignment lock after its dialog")
+	body = _extract_proc_body(source, "/datum/admins/proc/remove_rank_locked(", "\n/datum/")
+	var/checked = findtext(body, "!can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags)")
 	var/write = findtext(body, "DELETE r FROM", checked)
-	TEST_ASSERT(dialogue && checked > dialogue && write > checked, "Deletion must recheck permissions, protection and holders after confirmation")
+	TEST_ASSERT(checked && write > checked, "Deletion must recheck permissions, protection and holders under the assignment lock")
 	TEST_ASSERT(findtext(body, "LEFT JOIN") && findtext(body, "a.ckey IS NULL"), "The DELETE statement must test current SQL assignments rather than an earlier SELECT")
 	TEST_ASSERT(findtext(body, "AND r.flags = :flags AND r.exclude_flags = :exclude_flags AND r.can_edit_flags = :can_edit_flags"), "The DELETE must reject a changed stored rank")
 	var/result = findtext(body, "query_remove_rank.affected == 1")
@@ -421,7 +424,7 @@
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/add = _extract_proc_body(source, "/datum/admins/proc/add_admin(", "\n/datum/")
 	TEST_ASSERT(findtext(add, "SELECT 1 FROM") && findtext(add, "!can_edit_admin_target("), "Choosing a new key must still reject an existing stored or live target")
-	TEST_ASSERT(!findtext(add, "INSERT INTO") && !findtext(add, "NEW ADMIN"), "Choosing or cancelling a rank must not create a placeholder staff assignment")
+	TEST_ASSERT(!findtext(add, "INSERT INTO") && !findtextEx(add, "NEW ADMIN"), "Choosing or cancelling a rank must not create a placeholder staff assignment")
 	var/storage = _extract_proc_body(source, "/datum/admins/proc/persist_admin_rank(", "\n/datum/")
 	TEST_ASSERT(!findtext(storage, "add_admin("), "Persisting a RAM-only target must not create an intermediate unchecked assignment")
 
@@ -521,8 +524,8 @@
 	TEST_ASSERT(insert && register > insert && audit > register && assignment > audit, "A saved rank must become selectable before either audit or assignment can fail")
 	var/resume = findtext(storage, "var/matches_rank = query_rank_in_db.item\[1\] == new_rank && admin_rank_matches_permissions(")
 	TEST_ASSERT(resume && resume < insert, "Resuming an existing SQL rank must verify its name and all masks")
-	var/caller = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
-	TEST_ASSERT(findtext(caller, "if(creating_rank && !(R in GLOB.admin_ranks))"), "Failed assignment must preserve a rank that SQL already accepted and registered")
+	var/locked_assignment = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
+	TEST_ASSERT(findtext(locked_assignment, "if(creating_rank && !(R in GLOB.admin_ranks))"), "Failed assignment must preserve a rank that SQL already accepted and registered")
 
 /datum/unit_test/round_control_dialogs_recheck_permissions/Run()
 	for(var/legacy in list(TRUE, FALSE))
@@ -742,7 +745,7 @@
 	var/legacy_source = read_source_file("code/modules/admin/NewBan.dm")
 	var/guard_body = _extract_proc_body(legacy_source, "/datum/admins/proc/can_continue_legacy_ban(", "\n/proc/")
 	TEST_ASSERT(findtext(guard_body, "can_continue_admin_action(action_client, R_BAN)") && findtext(guard_body, "banlist == GLOB.Banlist") && findtext(guard_body, "legacy_ban_entry_matches("), "Legacy actions require current ban permission, the same savefile and the original record")
-	var/removal = _extract_proc_body(legacy_source, "/proc/RemoveBan(", "\n/proc/")
+	var/removal = _extract_proc_body(legacy_source, "/proc/remove_ban_locked(", "\n/proc/")
 	var/local_cleanup = findtext(removal, "for (var/A in GLOB.Banlist.dir.Copy())")
 	var/local_event = findtext(removal, "GLOB.bot_event_sending_que +=", local_cleanup)
 	var/sql = findtext(removal, ".DB_ban_unban(")

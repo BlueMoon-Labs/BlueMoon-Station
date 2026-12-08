@@ -56,6 +56,12 @@
 	TEST_ASSERT(!findtext(body, "usr.client.key") && !findtext(body, "create_message(\"note\", M.key"), "Delayed feedback and notes cannot use a replaced actor or body occupant")
 	TEST_ASSERT(findtext(body, "DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, \"appearance\") != TRUE"), "A failed SQL unban must not be reported as a successful appearance unban")
 	TEST_ASSERT(findtext(body, "var/client/target_client = GLOB.directory\[target_ckey\]"), "Committed-ban feedback must address the selected account's current connection")
+	for(var/write in list("if(DB_ban_record(", "if(DB_ban_unban("))
+		var/write_start = findtext(body, write)
+		var/audit = findtext(body, "ban_unban_log_save(", write_start)
+		var/private_log = findtext(body, "log_admin_private(", audit)
+		var/completion = copytext(body, write_start, private_log)
+		TEST_ASSERT(write_start && audit > write_start && private_log > audit && !findtext(completion, "!can_continue_admin_action("), "A successful appearance ban or unban must retain both audit logs after its actor loses permission")
 
 /datum/unit_test/jobban_panel_rechecks_session/Run()
 	var/source = read_source_file("code/modules/admin/topic.dm")
@@ -236,22 +242,93 @@
 			var/persist = findtext(body, "if(!persist_new_ban(", branch_start)
 			var/feedback = findtext(body, "ban_unban_log_save(", persist)
 			var/resolve = findtext(body, "target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)", persist)
+			var/ticket_snapshot = findtext(body, "var/datum/admin_help/target_ticket = target_client?.current_ticket", persist)
 			var/disconnect = findtext(body, "qdel(target_client)", resolve)
 			var/completion = copytext(body, feedback, disconnect)
 			TEST_ASSERT(branch_start && persist > branch_start && feedback > persist && resolve > persist && disconnect > resolve, "A committed ban must complete its feedback, ticket and original-client disconnect")
+			TEST_ASSERT(ticket_snapshot > persist && resolve > ticket_snapshot, "Each accepted ban must resolve the original client's current ticket, including tickets opened during the dialog")
 			TEST_ASSERT(!findtext(completion, "can_continue_new_ban(") && !findtext(completion, "usr.client") && !findtext(completion, "usr.key"), "Accepted bans must finish independently of the editor after all SQL and ticket waits")
 	var/persistence = _extract_proc_body(base_source, "/datum/admins/proc/persist_new_ban(", "\n/proc/")
-	TEST_ASSERT(findtext(persistence, "if(legacy && !AddBan(") && findtext(persistence, "if(!legacy && db_result != TRUE)"), "Legacy mode requires savefile persistence; SQL mode requires successful SQL persistence")
-	TEST_ASSERT(findtext(persistence, "var/admin_ckey = action_client.ckey") && findtext(persistence, "var/target_ckey = expected\[\"ckey\"\]"), "Completion must use actor and target identifiers captured before persistence")
-	TEST_ASSERT(findtext(persistence, "record_ip = record_ip") && findtext(persistence, "permanent && record_ip ? address : null"), "The IP-ban choice must reach both storage implementations")
-	var/confirmation = findtext(persistence, "confirm_ban_ckey(")
-	var/cancel = findtext(persistence, "db_result == \"Canceled\"", confirmation)
-	var/legacy_write = findtext(persistence, "if(legacy && !AddBan(", cancel)
-	TEST_ASSERT(confirmation && cancel > confirmation && legacy_write > cancel && findtext(persistence, "return FALSE", cancel) < legacy_write, "Declining an unknown ckey must stop the legacy ban before its first write")
-	TEST_ASSERT(findtext(persistence, "ckey_confirmed = legacy"), "An optional SQL copy must not reopen confirmation after the legacy ban is committed")
+	var/storage = _extract_proc_body(base_source, "/datum/admins/proc/persist_new_ban_locked(", "\n/proc/")
+	TEST_ASSERT(findtext(storage, "if(legacy && !AddBan(") && findtext(storage, "if(!legacy && db_result != TRUE)"), "Legacy mode requires savefile persistence; SQL mode requires successful SQL persistence")
+	TEST_ASSERT(findtext(persistence, "var/admin_ckey = action_client?.ckey") && findtext(persistence, "var/target_ckey = expected\[\"ckey\"\]"), "Completion must use actor and target identifiers captured before persistence")
+	TEST_ASSERT(findtext(storage, "record_ip = record_ip") && findtext(storage, "permanent && record_ip ? address : null"), "The IP-ban choice must reach both storage implementations")
+	TEST_ASSERT(findtext(storage, "ckey_confirmed = TRUE") && _count_occurrences(storage, "create_note = FALSE") == 2 && !findtext(storage, "create_message("), "Neither storage operation may reopen a dialog while the account lock is held")
 	var/db_source = read_source_file("code/modules/admin/DB_ban/functions.dm")
 	var/record = _extract_proc_body(db_source, "/datum/admins/proc/DB_ban_record(", "\n/datum/")
 	TEST_ASSERT(findtext(record, "\"ip\" = record_ip ? ip : \"0.0.0.0\""), "Declining an IP ban must not save the target address in SQL")
+
+/datum/admins/unit_test_ban_confirmation
+	var/confirmation_result = "Canceled"
+	var/legacy_writes = 0
+	var/sql_writes = 0
+
+/datum/admins/unit_test_ban_confirmation/can_continue_new_ban(client/action_client, mob/target, list/expected, protect_disconnected_admins = FALSE)
+	return TRUE // Model an authorized session independently of a live network client.
+
+/datum/admins/unit_test_ban_confirmation/new_ban_db_confirmation(mob/target, target_ckey)
+	return confirmation_result
+
+/datum/admins/unit_test_ban_confirmation/persist_confirmed_new_ban(client/action_client, mob/target, list/expected, computerid, address, reason, duration, permanent, record_ip, protect_disconnected_admins, admin_ckey, legacy, db_result)
+	legacy_writes++
+	sql_writes++
+	return TRUE
+
+/datum/unit_test/new_ban_cancellation_prevents_persistence/Run()
+	var/datum/admins/unit_test_ban_confirmation/editor = allocate(/datum/admins/unit_test_ban_confirmation, null, null, FALSE, FALSE, TRUE)
+	var/list/expected = list("ckey" = "unitbancancel")
+	var/was_legacy = CONFIG_GET(flag/ban_legacy_system)
+	CONFIG_SET(flag/ban_legacy_system, TRUE)
+	var/canceled = editor.persist_new_ban(null, null, expected, "123", "192.0.2.1", "unit reason", 10)
+	var/canceled_legacy_writes = editor.legacy_writes
+	var/canceled_sql_writes = editor.sql_writes
+	editor.confirmation_result = TRUE
+	var/accepted = editor.persist_new_ban(null, null, expected, "123", "192.0.2.1", "unit reason", 10)
+	CONFIG_SET(flag/ban_legacy_system, was_legacy)
+	TEST_ASSERT(!canceled, "An authorized session declining an unknown ckey must fail before entering persistence")
+	TEST_ASSERT_EQUAL(canceled_legacy_writes, 0, "Declining confirmation must never reach legacy storage with a valid session")
+	TEST_ASSERT_EQUAL(canceled_sql_writes, 0, "Declining confirmation must never reach SQL storage with a valid session")
+	TEST_ASSERT(accepted, "The same authorized session must be able to persist a confirmed ban")
+	TEST_ASSERT_EQUAL(editor.legacy_writes, 1, "Only the confirmed ban may reach legacy storage")
+	TEST_ASSERT_EQUAL(editor.sql_writes, 1, "Only the confirmed ban may reach SQL storage")
+
+/datum/unit_test/ban_storage_changes_are_serialized
+	var/list/events = list()
+	var/removal_finished = FALSE
+
+/datum/unit_test/ban_storage_changes_are_serialized/proc/write_stores()
+	events += "legacy"
+	INVOKE_ASYNC(src, PROC_REF(queue_removal))
+	stoplag()
+	events += "sql"
+	return TRUE
+
+/datum/unit_test/ban_storage_changes_are_serialized/proc/queue_removal()
+	run_ban_storage_change("unitbanlock", CALLBACK(src, PROC_REF(remove_stores)))
+	removal_finished = TRUE
+
+/datum/unit_test/ban_storage_changes_are_serialized/proc/remove_stores()
+	events += "unban"
+	return TRUE
+
+/datum/unit_test/ban_storage_changes_are_serialized/proc/failing_change()
+	throw EXCEPTION("unit-test ban storage failure")
+
+/datum/unit_test/ban_storage_changes_are_serialized/Run()
+	TEST_ASSERT(run_ban_storage_change("unitbanlock", CALLBACK(src, PROC_REF(write_stores))), "A ban must write both stores")
+	UNTIL(removal_finished)
+	TEST_ASSERT_EQUAL(jointext(events, ","), "legacy,sql,unban", "An unban queued during a SQL wait must run after both stores accept the ban")
+	var/caught = FALSE
+	try
+		run_ban_storage_change("unitbanlock", CALLBACK(src, PROC_REF(failing_change)))
+	catch
+		caught = TRUE
+	TEST_ASSERT(caught, "Storage exceptions must propagate to the caller")
+	TEST_ASSERT(run_ban_storage_change("unitbanlock", CALLBACK(src, PROC_REF(remove_stores))), "A failed storage operation must release the account lock")
+	var/source = read_source_file("code/modules/admin/NewBan.dm")
+	var/addition = _extract_proc_body(source, "/datum/admins/proc/persist_confirmed_new_ban(", "\n/proc/")
+	var/removal = _extract_proc_body(source, "/proc/RemoveBan(", "\n/proc/")
+	TEST_ASSERT(findtext(addition, "run_ban_storage_change(expected\[\"ckey\"\]") && findtext(removal, "run_ban_storage_change(ckey(entry\[\"key\"\])"), "Ban writes and legacy unbans must use the same per-account lock")
 
 /datum/unit_test/job_unban_refreshes_selected_account/Run()
 	var/source = read_source_file("code/modules/admin/topic.dm")

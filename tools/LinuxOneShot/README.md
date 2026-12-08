@@ -105,8 +105,15 @@ the database config actually loaded by the game. This repository includes
 `entries/dbconfig.txt`, so its active path is
 `Configuration/GameStaticFiles/config/entries/dbconfig.txt`. Before editing that
 file, set its permissions to `0600` with `chmod 600 <path-to-active-dbconfig.txt>`.
-Update `.env` and that active database config to match
-the new password, then recreate TGS with `docker-compose up -d --force-recreate tgs`
+In that active `entries/dbconfig.txt`, uncomment `SQL_ENABLED` and set
+`ADDRESS mariadb`, `PORT 3306`, `FEEDBACK_DATABASE ss13_db`,
+`FEEDBACK_LOGIN root`, and `FEEDBACK_TABLEPREFIX SS13_` for the bundled database.
+Set `FEEDBACK_PASSWORD` to the rotated `MYSQL_ROOT_PASSWORD` from `.env`;
+preserve any other credentials your deployment needs. Use the actual host,
+database, user and table prefix if you customized them. `PreCompile.sh` writes
+`config/dbconfig.txt`, which this repository's `config.txt` does not include;
+copy the required connection settings into the active `entries/dbconfig.txt`.
+Then recreate TGS with `docker-compose up -d --force-recreate tgs`
 to load the new database credentials from `.env` before resuming builds. A plain
 container restart does not update its environment.
 After a Release build, run `python3 tools/LinuxOneShot/test_security.py` from the

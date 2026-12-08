@@ -119,9 +119,10 @@
 			return .(ip, 1)
 /proc/ip_intel_url(domain, ip, contact)
 	// GetIPIntel requires raw parameters. Reject query delimiters instead of encoding them.
-	var/static/regex/ip_pattern = regex("^\[0-9a-fA-F:.]+\\z")
-	var/static/regex/contact_pattern = regex("^\[a-zA-Z0-9._-]+@\[a-zA-Z0-9.-]+\\z")
-	if(!istext(ip) || !ip_pattern.Find(ip) || !istext(contact) || !contact_pattern.Find(contact))
+	var/static/regex/ip_pattern = regex("^\[0-9a-fA-F:.]+$")
+	var/static/regex/contact_pattern = regex("^\[a-zA-Z0-9._-]+@\[a-zA-Z0-9.-]+$")
+	// BYOND does not support the \z anchor; a full-match check also rejects a trailing newline.
+	if(!istext(ip) || !ip_pattern.Find(ip) || ip_pattern.match != ip || !istext(contact) || !contact_pattern.Find(contact) || contact_pattern.match != contact)
 		return null
 	return "https://[domain]/check.php?ip=[ip]&contact=[contact]&format=json&flags=f"
 

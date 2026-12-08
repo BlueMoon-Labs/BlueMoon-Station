@@ -797,13 +797,9 @@
 			var/actor_key = action_client.key
 			if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, "appearance") != TRUE)
 				return
-			if(!can_continue_admin_action(action_client, R_BAN))
-				return
-			jobban_buildcache_for_ckey(target_ckey)
-			if(!can_continue_admin_action(action_client, R_BAN))
-				return
 			ban_unban_log_save("[actor_name] removed [target_key]'s appearance ban.")
 			log_admin_private("[actor_name] removed [target_key]'s appearance ban.")
+			jobban_buildcache_for_ckey(target_ckey)
 			message_admins("<span class='adminnotice'>[actor_admin_name] removed [html_encode(target_key)]'s appearance ban.</span>")
 			var/client/target_client = GLOB.directory[target_ckey]
 			to_chat(target_client, "<span class='boldannounce'><BIG>[actor_key] has removed your appearance ban.</BIG></span>")
@@ -825,13 +821,11 @@
 			if(DB_ban_record(BANTYPE_JOB_PERMA, M, -1, reason, "appearance") != TRUE)
 				to_chat(usr, "<span class='danger'>Failed to apply ban.</span>")
 				return
-			if(!can_continue_admin_action(action_client, R_BAN))
-				return
+			ban_unban_log_save("[actor_name] appearance banned [target_key]. reason: [reason]")
+			log_admin_private("[actor_name] appearance banned [target_key]. \nReason: [reason]")
 			jobban_buildcache_for_ckey(target_ckey)
 			if(!can_continue_admin_action(action_client, R_BAN))
 				return
-			ban_unban_log_save("[actor_name] appearance banned [target_key]. reason: [reason]")
-			log_admin_private("[actor_name] appearance banned [target_key]. \nReason: [reason]")
 			create_message("note", target_key, action_client.ckey, "Appearance banned - [reason]", null, null, 0, 0, null, 0, severity)
 			if(!can_continue_admin_action(action_client, R_BAN))
 				return
@@ -1621,7 +1615,6 @@
 		var/target_computerid = M.client?.computer_id || M.computer_id
 		var/target_ip = M.client?.address || M.lastKnownIP
 		var/client/target_client = M.client
-		var/datum/admin_help/target_ticket = target_client?.current_ticket
 		var/admin_key = action_client.key
 		var/admin_ckey = action_client.ckey
 		var/actor_log = key_name(action_client)
@@ -1656,6 +1649,7 @@
 				log_admin_private("[actor_log] has banned [target_log].\nReason: [reason]\nThis will be removed in [mins] minutes.")
 				var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis will be removed in [mins] minutes.</span>"
 				message_admins(msg)
+				var/datum/admin_help/target_ticket = target_client?.current_ticket
 				if(!QDELETED(target_ticket))
 					target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 				if(target_client)
@@ -1681,6 +1675,7 @@
 				log_admin_private("[actor_log] has banned [target_log].\nReason: [reason]\nThis is a permanent ban.")
 				var/msg = "<span class='adminnotice'>[actor_admin] has banned [target_admin].\nReason: [reason]\nThis is a permanent ban.</span>"
 				message_admins(msg)
+				var/datum/admin_help/target_ticket = target_client?.current_ticket
 				if(!QDELETED(target_ticket))
 					target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)
 				if(target_client)
