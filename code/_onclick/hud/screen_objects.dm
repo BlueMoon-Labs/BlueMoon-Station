@@ -705,6 +705,7 @@
 	/// Last state the overlays were drawn for, see /mob/living/carbon/human/proc/get_healthdoll_cache_key.
 	/// Lives on the doll rather than the mob so rebuilding the HUD invalidates it for free.
 	var/doll_cache_key
+	var/shows_decorative_tail = FALSE // Bluemoon ADD: Last rendered presence indicator, independent from health.
 
 /atom/movable/screen/healthdoll/Click()
 	if (iscarbon(usr))

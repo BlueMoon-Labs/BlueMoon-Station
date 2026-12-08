@@ -1007,6 +1007,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 // MARK: handle_mutant_bodyparts
 /datum/species/proc/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour, block_recursive_calls = FALSE, edit_part, list/editable)
+	H.refresh_decorative_tail_healthdoll() // Bluemoon ADD: Appearance can change without any damage or healing.
 	var/list/bodyparts_to_add = mutant_bodyparts.Copy()
 	if(isvox(H) && !H.get_bodypart(BODY_ZONE_TAIL)) // Bluemoon ADD: Keep the chosen tail style for reattachment, but do not draw it.
 		bodyparts_to_add -= list("mam_tail", "tail_lizard", "waggingtail_lizard", wagging_type)
