@@ -12,6 +12,7 @@ import {
   Tabs,
 } from '../components';
 import { Window } from '../layouts';
+import { sanitizeHtml } from '../sanitize';
 
 // ======================= Типы данных =======================
 
@@ -107,13 +108,25 @@ const reportStyles = `
 .roundend-report .playerlist { padding-left: 20px; }
 `;
 
+const REPORT_MARKUP = {
+  ALLOWED_TAGS: [
+    'a', 'b', 'br', 'center', 'code', 'div', 'em', 'font', 'h1', 'h2', 'h3',
+    'h4', 'h5', 'h6', 'hr', 'i', 'img', 'li', 'ol', 'p', 'pre', 'small',
+    'span', 'strong', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'tt', 'u', 'ul',
+  ],
+  ALLOWED_ATTR: ['align', 'alt', 'class', 'color', 'height', 'href', 'size', 'src', 'title', 'width'],
+  ALLOWED_URI_REGEXP: /^(?:https?:\/\/|\?action=openLink&link=https?(?:%3a%2f%2f|:\/\/))/i,
+  ALLOW_ARIA_ATTR: false,
+  ALLOW_DATA_ATTR: false,
+};
+
 const HtmlReport = (props: { html: string }) => (
   <>
-    <Box dangerouslySetInnerHTML={{ __html: `<style>${reportStyles}</style>` }} />
+    <style>{reportStyles}</style>
     <Box
       className="roundend-report"
       dangerouslySetInnerHTML={{
-        __html: props.html || '<i>Отчёт отсутствует.</i>',
+        __html: sanitizeHtml(props.html || '<i>Отчёт отсутствует.</i>', REPORT_MARKUP),
       }}
     />
   </>

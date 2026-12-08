@@ -19,7 +19,7 @@
 	var/rs = REF(src)
 	while(query_poll_get.NextRow())
 		var/pollid = query_poll_get.item[1]
-		var/pollquestion = query_poll_get.item[2]
+		var/pollquestion = html_encode(query_poll_get.item[2])
 		output += "<tr bgcolor='#[ (i % 2 == 1) ? "e2e2e2" : "e2e2e2" ]'><td><a href=\"byond://?src=[rs];pollid=[pollid]\"><b>[pollquestion]</b></a></td></tr>"
 		i++
 	qdel(query_poll_get)
@@ -53,7 +53,7 @@
 	if(query_poll_get_details.NextRow())
 		pollstarttime = query_poll_get_details.item[1]
 		pollendtime = query_poll_get_details.item[2]
-		pollquestion = query_poll_get_details.item[3]
+		pollquestion = html_encode(query_poll_get_details.item[3])
 		polltype = query_poll_get_details.item[4]
 		multiplechoiceoptions = text2num(query_poll_get_details.item[5])
 	qdel(query_poll_get_details)
@@ -88,7 +88,7 @@
 			while(query_option_options.NextRow())
 				var/datum/polloption/PO = new()
 				PO.optionid = text2num(query_option_options.item[1])
-				PO.optiontext = query_option_options.item[2]
+				PO.optiontext = html_encode(query_option_options.item[2])
 				options += PO
 			qdel(query_option_options)
 			var/output = "<div align='center'><B>Player poll</B><hr>"
@@ -142,7 +142,7 @@
 			output += "<input type='hidden' name='votepollid' value='[pollid]'>"
 			output += "<input type='hidden' name='votetype' value=[POLLTYPE_TEXT]>"
 			output += "<font size='2'>Please provide feedback below. You can use any letters of the English alphabet, numbers and the symbols: . , ! ? : ; -</font><br>"
-			output += "<textarea name='replytext' cols='50' rows='14'>[vote_text]</textarea>"
+			output += "<textarea name='replytext' cols='50' rows='14'>[html_encode(vote_text)]</textarea>"
 			output += "<p><input type='submit' value='Submit'></form>"
 			output += "<form name='cardcomp' action='?src=[REF(src)]' method='get'>"
 			output += "<input type='hidden' name='src' value='[REF(src)]'>"
@@ -171,7 +171,7 @@
 			output += "<font size='2'>Poll runs from <b>[pollstarttime]</b> until <b>[pollendtime]</b></font><p>"
 			var/rating
 			while(query_rating_get_votes.NextRow())
-				var/optiontext = query_rating_get_votes.item[1]
+				var/optiontext = html_encode(query_rating_get_votes.item[1])
 				rating = query_rating_get_votes.item[2]
 				output += "<br><b>[optiontext] - [rating]</b>"
 			qdel(query_rating_get_votes)
@@ -194,12 +194,12 @@
 					return
 				while(query_rating_options.NextRow())
 					var/optionid = text2num(query_rating_options.item[1])
-					var/optiontext = query_rating_options.item[2]
+					var/optiontext = html_encode(query_rating_options.item[2])
 					var/minvalue = text2num(query_rating_options.item[3])
 					var/maxvalue = text2num(query_rating_options.item[4])
-					var/descmin = query_rating_options.item[5]
-					var/descmid = query_rating_options.item[6]
-					var/descmax = query_rating_options.item[7]
+					var/descmin = html_encode(query_rating_options.item[5])
+					var/descmid = html_encode(query_rating_options.item[6])
+					var/descmax = html_encode(query_rating_options.item[7])
 					if(optionid < minid)
 						minid = optionid
 					if(optionid > maxid)
@@ -258,7 +258,7 @@
 			while(query_multi_options.NextRow())
 				var/datum/polloption/PO = new()
 				PO.optionid = text2num(query_multi_options.item[1])
-				PO.optiontext = query_multi_options.item[2]
+				PO.optiontext = html_encode(query_multi_options.item[2])
 				if(PO.optionid > maxoptionid)
 					maxoptionid = PO.optionid
 				if(PO.optionid < minoptionid || !minoptionid)
@@ -324,7 +324,7 @@
 			while(query_irv_options.NextRow())
 				var/datum/polloption/PO = new()
 				PO.optionid = text2num(query_irv_options.item[1])
-				PO.optiontext = query_irv_options.item[2]
+				PO.optiontext = html_encode(query_irv_options.item[2])
 				options["[PO.optionid]"] += PO
 			qdel(query_irv_options)
 

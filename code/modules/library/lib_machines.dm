@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(library_section_names, list("Any", "Fiction", "Non-Fiction", "A
 		return
 
 	books_flagged_this_round["[id]"] = 1
-	message_admins("[key_name_admin(user)] has flagged book #[id] as inappropriate.")
+	message_admins("[key_name_admin(user)] has flagged book #[html_encode("[id]")] as inappropriate.")
 
 	var/datum/db_query/query = SSdbcore.NewQuery("UPDATE [format_table_name("library")] SET flagged = flagged + 1 WHERE id=:id", list(
 		"id" = text2num(id)

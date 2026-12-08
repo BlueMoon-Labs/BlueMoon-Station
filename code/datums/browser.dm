@@ -2,6 +2,7 @@
 	/// Window owner. Can be either a mob or a client.
 	var/user
 	var/title
+	var/center_title = FALSE
 	var/window_id // window_id is used as the window name for browse and onclose
 	var/width = 0
 	var/height = 0
@@ -95,6 +96,9 @@
 	var/client/browser_client = resolve_client()
 	var/file
 	var/fallback_title = title ? "[title]" : "<untitled>"
+	var/display_title = title ? html_encode(html_decode(title)) : ""
+	if(center_title && title)
+		display_title = "<div align='center'>[display_title]</div>"
 	var/built_head_content = head_content
 	var/list/common_mappings = common_asset?.get_url_mappings()
 	var/common_css
@@ -111,7 +115,9 @@
 	var/base_zoom = 100
 	if(scaling && scaling != 1 && width && height)
 		base_zoom = 100 / scaling
-	var/zoom_key = title ? "browser:[title]" : "browser:[window_id]"
+	var/zoom_key = "browser:[window_id]"
+	if(title)
+		zoom_key = center_title ? "browser:<div align='center'>[title]</div>" : "browser:[title]"
 	built_head_content += browser_client?.legacy_zoom_head(zoom_key, base_zoom) || ""
 
 
@@ -127,7 +133,7 @@
 	</head>
 	<body scroll=auto>
 		<div class='uiWrapper'>
-			[title ? "<div class='uiTitleWrapper'><div class='uiTitle'><tt>[title]</tt></div></div>" : ""]
+			[title ? "<div class='uiTitleWrapper'><div class='uiTitle'><tt>[display_title]</tt></div></div>" : ""]
 			<div class='uiContent'>
 	"}
 //" This is here because else the rest of the file looks like a string in notepad++.

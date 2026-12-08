@@ -1593,10 +1593,13 @@
 			qdel(query_get_message_edits)
 			return
 		if(query_get_message_edits.NextRow())
-			var/edit_log = query_get_message_edits.item[1]
+			var/edit_log = format_admin_message_text(query_get_message_edits.item[1])
+			// The edit log historically stores these two separators alongside the text.
+			edit_log = replacetext(edit_log, "&lt;br&gt;", "<br>")
+			edit_log = replacetext(edit_log, "&lt;hr&gt;", "<hr>")
 			if(!QDELETED(usr))
 				var/datum/browser/browser = new(action_client, "Note edits", "Note edits")
-				browser.set_content(jointext(edit_log, ""))
+				browser.set_content(edit_log)
 				browser.open()
 		qdel(query_get_message_edits)
 
@@ -3080,7 +3083,8 @@
 					dat += "<hr>"
 
 		dat += "<br></body>"
-		var/datum/browser/popup = new(usr, "centcomlookup-[ckey]", "<div align='center'>Central Command Galactic Ban Database</div>", 700, 600)
+		var/datum/browser/popup = new(usr, "centcomlookup-[ckey]", "Central Command Galactic Ban Database", 700, 600)
+		popup.center_title = TRUE
 		popup.set_content(dat.Join())
 		popup.open(0)
 

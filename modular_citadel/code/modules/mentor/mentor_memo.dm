@@ -56,7 +56,7 @@
 				log_game("SQL ERROR adding new memo. Error : \[[err]\]\n")
 				return
 			log_admin("[key_name(src)] has set a mentor memo: [memotext]")
-			message_admins("[key_name_admin(src)] has set a mentor memo:<br>[memotext]")
+			message_admins("[key_name_admin(src)] has set a mentor memo:<br>[html_encode(memotext)]")
 			qdel(query_memoadd)
 		if("Edit")
 			var/datum/db_query/query_memolist = SSdbcore.NewQuery("SELECT ckey FROM [format_table_name("mentor_memo")]")
@@ -90,7 +90,9 @@
 				var/new_memo = input("Input new memo", "New Memo", "[old_memo]", null) as message
 				if(!new_memo)
 					return
-				var/edit_text = "Edited by [ckey] on [SQLtime()] from<br>[old_memo]<br>to<br>[new_memo]<hr>"
+				var/display_old_memo = html_encode(old_memo)
+				var/display_new_memo = html_encode(new_memo)
+				var/edit_text = "Edited by [ckey] on [SQLtime()] from<br>[display_old_memo]<br>to<br>[display_new_memo]<hr>"
 				var/datum/db_query/update_query = SSdbcore.NewQuery({"
 					UPDATE [format_table_name("mentor_memo")]
 					SET memotext = :new_memo, last_editor = :ckey, edits = :edit_text WHERE ckey = :target_ckey
@@ -102,10 +104,10 @@
 					return
 				if(target_ckey == ckey)
 					log_admin("[key_name(src)] has edited their mentor memo from [old_memo] to [new_memo]")
-					message_admins("[key_name_admin(src)] has edited their mentor memo from<br>[old_memo]<br>to<br>[new_memo]")
+					message_admins("[key_name_admin(src)] has edited their mentor memo from<br>[display_old_memo]<br>to<br>[display_new_memo]")
 				else
 					log_admin("[key_name(src)] has edited [target_ckey]'s mentor memo from [old_memo] to [new_memo]")
-					message_admins("[key_name_admin(src)] has edited [target_ckey]'s mentor memo from<br>[old_memo]<br>to<br>[new_memo]")
+					message_admins("[key_name_admin(src)] has edited [target_ckey]'s mentor memo from<br>[display_old_memo]<br>to<br>[display_new_memo]")
 				qdel(update_query)
 			else
 				qdel(query_memofind)
@@ -125,7 +127,7 @@
 				output += "<span class='memo'>Mentor memo by <span class='prefix'>[ckey]</span> on [timestamp]"
 				if(last_editor)
 					output += "<br><span class='memoedit'>Last edit by [last_editor] <A href='?_src_=holder;mentormemoeditlist=[ckey]'>(Click here to see edit log)</A></span>"
-				output += "<br>[memotext]</span><br>"
+				output += "<br>[html_encode(memotext)]</span><br>"
 			qdel(query_memoshow)
 			if(!output)
 				to_chat(src, "No memos found in database.")

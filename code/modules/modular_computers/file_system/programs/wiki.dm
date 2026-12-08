@@ -43,8 +43,10 @@
 		if("print_article")
 			var/title = params["title"]
 			var/content = params["content"]
-			if(!title || !content)
+			if(!istext(title) || !length(title) || !istext(content) || !length(content))
 				return FALSE
+			var/display_title = html_encode(title)
+			var/print_content = "<h2>[display_title]</h2><hr>[content]"
 
 			var/obj/item/computer_hardware/printer/printer
 			if(computer)
@@ -52,8 +54,7 @@
 
 			// Try hardware printer first
 			if(printer)
-				var/print_content = {"<h2>[title]</h2><hr>[content]"}
-				if(!printer.print_text(print_content, "Википедия: [title]"))
+				if(!printer.print_text(print_content, "Википедия: [display_title]"))
 					to_chat(usr, span_warning("Ошибка принтера: нет бумаги!"))
 					return FALSE
 				else
@@ -64,10 +65,10 @@
 				if(computer && computer.stored_paper > 0)
 					computer.stored_paper--
 					var/obj/item/paper/printed = new /obj/item/paper(get_turf(computer))
-					printed.name = "Распечатка: [title]"
-					printed.default_raw_text = "<h2>[title]</h2><hr>[content]"
+					printed.name = "Распечатка: [display_title]"
+					printed.default_raw_text = print_content
 					printed.update_appearance()
-					to_chat(usr, span_notice("Распечатано: [title]"))
+					to_chat(usr, span_notice("Распечатано: [display_title]"))
 					return TRUE
 				else
 					to_chat(usr, span_warning("Нет бумаги или принтера!"))

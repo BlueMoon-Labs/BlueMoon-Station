@@ -79,7 +79,8 @@
 	dat += "</form>"
 
 	winshow(src, "age_gate", TRUE)
-	var/datum/browser/popup = new(src, "age_gate", "<div align='center'>Age Gate</div>", 400, 250)
+	var/datum/browser/popup = new(src, "age_gate", "Age Gate", 400, 250)
+	popup.center_title = TRUE
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 	onclose(src, "age_gate")

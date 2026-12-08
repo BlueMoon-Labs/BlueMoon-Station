@@ -31,9 +31,11 @@
 			logcount = text2num(query_count_admin_logs.item[1])
 		qdel(query_count_admin_logs)
 		if(logcount > logssperpage)
+			var/target_param = url_encode(target || "")
+			var/operation_param = url_encode(operation || "")
 			output += "<br><b>Page: </b>"
 			while(logcount > 0)
-				output += "|<a href='?_src_=holder;[HrefToken()];editrightsbrowserlog=1;editrightstarget=[target];editrightsoperation=[operation];editrightspage=[pagecount]'>[pagecount == page ? "<b>\[[pagecount]\]</b>" : "\[[pagecount]\]"]</a>"
+				output += "|<a href='?_src_=holder;[HrefToken()];editrightsbrowserlog=1;editrightstarget=[target_param];editrightsoperation=[operation_param];editrightspage=[pagecount]'>[pagecount == page ? "<b>\[[pagecount]\]</b>" : "\[[pagecount]\]"]</a>"
 				logcount -= logssperpage
 				pagecount++
 			output += "|"
@@ -61,7 +63,7 @@
 			operation = query_search_admin_logs.item[4]
 			target = query_search_admin_logs.item[5]
 			var/log = query_search_admin_logs.item[6]
-			output += "<p style='margin:0px'><b>[datetime] | Round ID [round_id] | Admin [admin_key] | Operation [operation] on [target]</b><br>[log]</p><hr style='background:#000000; border:0; height:3px'>"
+			output += "<p style='margin:0px'><b>[datetime] | Round ID [round_id] | Admin [html_encode(admin_key)] | Operation [html_encode(operation)] on [html_encode(target)]</b><br>[html_encode(log)]</p><hr style='background:#000000; border:0; height:3px'>"
 		qdel(query_search_admin_logs)
 	if(action == 2)
 		output += "<h3>Admin ckeys with invalid ranks</h3>"
@@ -72,7 +74,8 @@
 		while(query_check_admin_errors.NextRow())
 			var/admin_key = query_check_admin_errors.item[1]
 			var/admin_rank = query_check_admin_errors.item[2]
-			output += "[admin_key] has non-existent rank [admin_rank] | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightschange=[admin_key]'>\[Change Rank\]</a> | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightsremove=[admin_key]'>\[Remove\]</a>"
+			var/admin_param = url_encode(admin_key)
+			output += "[html_encode(admin_key)] has non-existent rank [html_encode(admin_rank)] | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightschange=[admin_param]'>\[Change Rank\]</a> | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightsremove=[admin_param]'>\[Remove\]</a>"
 			output += "<hr style='background:#000000; border:0; height:1px'>"
 		qdel(query_check_admin_errors)
 		output += "<h3>Unused ranks</h3>"
@@ -82,7 +85,7 @@
 			return
 		while(query_check_unused_rank.NextRow())
 			var/admin_rank = query_check_unused_rank.item[1]
-			output += {"Rank [admin_rank] is not held by any admin | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightsremoverank=[admin_rank]'>\[Remove\]</a>
+			output += {"Rank [html_encode(admin_rank)] is not held by any admin | <a href='?_src_=holder;[HrefToken()];editrightsbrowsermanage=1;editrightsremoverank=[url_encode(admin_rank)]'>\[Remove\]</a>
 			<br>Permissions: [rights2text(text2num(query_check_unused_rank.item[2])," ")]
 			<br>Denied: [rights2text(text2num(query_check_unused_rank.item[3])," ", "-")]
 			<br>Allowed to edit: [rights2text(text2num(query_check_unused_rank.item[4])," ", "*")]
@@ -120,7 +123,7 @@
 				deadminlink = " <a class='small' href='?src=[REF(src)];[HrefToken()];editrights=deactivate;key=[adm_ckey]'>\[DA\]</a>"
 			output += "<tr>"
 			output += "<td style='text-align:center;'>[adm_ckey]<br>[deadminlink]<a class='small' href='?src=[REF(src)];[HrefToken()];editrights=remove;key=[adm_ckey]'>\[-\]</a><a class='small' href='?src=[REF(src)];[HrefToken()];editrights=sync;key=[adm_ckey]'>\[SYNC TGDB\]</a></td>"
-			output += "<td><a href='?src=[REF(src)];[HrefToken()];editrights=rank;key=[adm_ckey]'>[D.rank.name]</a></td>"
+			output += "<td><a href='?src=[REF(src)];[HrefToken()];editrights=rank;key=[adm_ckey]'>[html_encode(D.rank.name)]</a></td>"
 			output += "<td><a class='small' href='?src=[REF(src)];[HrefToken()];editrights=permissions;key=[adm_ckey]'>[rights2text(D.rank.include_rights," ")]</a></td>"
 			output += "<td><a class='small' href='?src=[REF(src)];[HrefToken()];editrights=permissions;key=[adm_ckey]'>[rights2text(D.rank.exclude_rights," ", "-")]</a></td>"
 			output += "<td><a class='small' href='?src=[REF(src)];[HrefToken()];editrights=permissions;key=[adm_ckey]'>[rights2text(D.rank.can_edit_rights," ", "*")]</a></td>"
@@ -535,7 +538,7 @@
 /datum/admins/proc/change_admin_rank_locked(admin_ckey, admin_key, use_db, datum/admins/D, datum/admin_rank/expected_rank, datum/admin_rank/R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags)
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank") || !admin_can_assign_rank(rank, R) || !admin_rank_permissions_current(R, checked_flags, checked_exclude_flags, checked_can_edit_flags) || R.name != new_rank)
 		return
-	var/m1 = "[key_name_admin(usr)] edited the admin rank of [admin_key] to [new_rank] [use_db ? "permanently" : "temporarily"]"
+	var/m1 = "[key_name_admin(usr)] edited the admin rank of [admin_key] to [html_encode(new_rank)] [use_db ? "permanently" : "temporarily"]"
 	var/m2 = "[key_name(usr)] edited the admin rank of [admin_key] to [new_rank] [use_db ? "permanently" : "temporarily"]"
 	if(use_db && !persist_admin_rank(admin_ckey, admin_key, R, creating_rank, new_rank, checked_flags, checked_exclude_flags, checked_can_edit_flags, D, expected_rank))
 		if(creating_rank && !(R in GLOB.admin_ranks))
@@ -727,7 +730,7 @@
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "permissions") || !admin_rank_permissions_current(expected_rank, expected_flags, expected_exclude_flags, expected_can_edit_flags) || !admin_permission_flags_allowed(rank, expected_rank, new_flags, new_exclude_flags, new_can_edit_flags))
 		return
 	var/persistent = use_db && !legacy_only
-	var/m1 = "[key_name_admin(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
+	var/m1 = "[key_name_admin(usr)] edited the permissions of [persistent ? " rank [html_encode(D.rank.name)] permanently" : "[admin_key] temporarily"]"
 	var/m2 = "[key_name(usr)] edited the permissions of [persistent ? " rank [D.rank.name] permanently" : "[admin_key] temporarily"]"
 	if(persistent)
 		if(!new_flags)
@@ -890,7 +893,7 @@
 		return
 	var/editor_ckey = owner.ckey
 	var/editor_address = owner.address
-	var/m1 = "[key_name_admin(usr)] removed rank [admin_rank] permanently"
+	var/m1 = "[key_name_admin(usr)] removed rank [html_encode(admin_rank)] permanently"
 	var/m2 = "[key_name(usr)] removed rank [admin_rank] permanently"
 	var/datum/db_query/query_remove_rank = SSdbcore.NewQuery({"
 		DELETE r FROM [format_table_name("admin_ranks")] AS r

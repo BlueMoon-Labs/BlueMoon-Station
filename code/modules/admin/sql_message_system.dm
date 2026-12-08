@@ -1,3 +1,7 @@
+/// Messages contain plain text, including legacy entries saved with HTML entities.
+/proc/format_admin_message_text(text)
+	return replacetext(html_encode(html_decode(text || "")), "\n", "<br>")
+
 /proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE, required_rights = 0)
 	// Interactive staff callers opt in; fully supplied system and ban notes keep their caller authorization.
 	var/client/action_client = usr?.client
@@ -130,16 +134,17 @@
 		))
 
 	var/pm = "[key_name(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""]: [text]"
-	var/header = "[key_name_admin(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""]"
+	var/header = "[key_name_admin(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [html_encode(target_key)]" : ""]"
 	if(!query_create_message.warn_execute())
 		qdel(query_create_message)
 		return
 	qdel(query_create_message)
 	if(logged)
 		log_admin_private(pm)
-		message_admins("[header]:<br>[text]")
+		var/display_text = format_admin_message_text(text)
+		message_admins("[header]:<br>[display_text]")
 		admin_ticket_log(target_ckey, "<font color='blue'>[header]</font>")
-		admin_ticket_log(target_ckey, text)
+		admin_ticket_log(target_ckey, display_text)
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -186,7 +191,7 @@
 	qdel(query_del_message)
 	if(logged)
 		var/m1 = "[user_key_name] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]: [text]"
-		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]:<br>[text]"
+		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [html_encode(target_key)]:<br>[format_admin_message_text(text)]"
 		log_admin_private(m1)
 		message_admins(m2)
 		if(browse)
@@ -245,7 +250,7 @@
 			return
 		qdel(query_edit_message)
 		log_admin_private("[kn] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_text] to [new_text]")
-		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from<br>[old_text]<br>to<br>[new_text]")
+		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [html_encode(target_key)]" : ""] made by [html_encode(admin_key)] from<br>[format_admin_message_text(old_text)]<br>to<br>[format_admin_message_text(new_text)]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -468,7 +473,7 @@
 	navbar += "<br><form method='GET' name='search' action='?'>\
 	<input type='hidden' name='_src_' value='holder'>\
 	[HrefTokenFormField()]\
-	<input type='text' name='searchmessages' value='[index]'>\
+	<input type='text' name='searchmessages' value=\"[html_encode("[index]")]\">\
 	<input type='submit' value='Search'></form>"
 	if(!linkless)
 		output = navbar
@@ -531,7 +536,7 @@
 			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Edit</a>"
 			if(editor_key)
 				output += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
-			output += "<br>[text]<hr style='background:#000000; border:0; height:1px'>"
+			output += "<br>[format_admin_message_text(text)]<hr style='background:#000000; border:0; height:1px'>"
 		qdel(query_get_type_messages)
 	if(target_ckey)
 		var/target_key
@@ -621,7 +626,7 @@
 				if(editor_key)
 					data += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
 			data += "</div></center>"
-			data += "<p style='[alphatext]'>[text]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
+			data += "<p style='[alphatext]'>[format_admin_message_text(text)]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
 			switch(type)
 				if("message")
 					messagedata += data
@@ -645,11 +650,12 @@
 			if(query_get_message_key.NextRow())
 				target_key = query_get_message_key.item[1]
 			qdel(query_get_message_key)
-		output += "<h2><center>[target_key]</center></h2><center>"
+		output += "<h2><center>[html_encode(target_key)]</center></h2><center>"
 		if(!linkless)
-			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_key]'>Add note</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_key]'>Add message</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_key]'>Add to watchlist</a>"
+			var/target_param = url_encode(target_key)
+			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_param]'>Add note</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_param]'>Add message</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_param]'>Add to watchlist</a>"
 			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Refresh page</a></center>"
 		else
 			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Refresh page</a></center>"
@@ -750,12 +756,13 @@
 		var/message_id = query_get_message_output.item[1]
 		var/admin_key = query_get_message_output.item[2]
 		var/text = query_get_message_output.item[3]
+		var/display_text = format_admin_message_text(text)
 		var/timestamp = query_get_message_output.item[4]
 		var/editor_key = query_get_message_output.item[5]
 		switch(type)
 			if("message")
 				output += "<font color='red' size='3'><b>Admin message left by <span class='prefix'>[admin_key]</span> on [timestamp]</b></font>"
-				output += "<br><font color='red'>[text]</font><br>"
+				output += "<br><font color='red'>[display_text]</font><br>"
 				var/datum/db_query/query_message_read = SSdbcore.NewQuery(
 					"UPDATE [format_table_name("messages")] SET type = 'message sent' WHERE id = :id",
 					list("id" = message_id)
@@ -766,13 +773,13 @@
 					return
 				qdel(query_message_read)
 			if("watchlist entry")
-				message_admins(span_admindanger("<B>Notice:</B> ")+span_blue("[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [text]"))
+				message_admins(span_admindanger("<B>Notice:</B> ")+span_blue("[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [display_text]"))
 				send2tgs_adminless_only("Watchlist", "[key_name(target_ckey)] is on the watchlist and has just connected - Reason: [text]")
 			if("memo")
 				output += "<span class='memo'>Memo by <span class='prefix'>[admin_key]</span> on [timestamp]"
 				if(editor_key)
 					output += "<br><span class='memoedit'>Last edit by [editor_key] <A href='?_src_=holder;[HrefToken()];messageedits=[message_id]'>(Click here to see edit log)</A></span>"
-				output += "<br>[text]</span><br>"
+				output += "<br>[display_text]</span><br>"
 	qdel(query_get_message_output)
 	return output
 

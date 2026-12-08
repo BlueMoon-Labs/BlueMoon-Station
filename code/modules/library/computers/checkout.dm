@@ -55,7 +55,7 @@
 			// Inventory
 			dat += "<h3>Inventory</h3>"
 			for(var/obj/item/book/b in inventory)
-				dat += "[b.name] <A href='?src=[UID()];delbook=\ref[b]'>(Delete)</A><BR>"
+				dat += "[html_encode(html_decode(b.name))] <A href='?src=[UID()];delbook=\ref[b]'>(Delete)</A><BR>"
 			dat += "<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
 		if(2)
 			// Checked Out
@@ -80,7 +80,7 @@
 			// Check Out a Book
 
 			dat += {"<h3>Check Out a Book</h3><BR>
-				Book: [src.buffer_book]
+				Book: [html_encode(html_decode(src.buffer_book))]
 				<A href='?src=[UID()];editbook=1'>\[Edit\]</A><BR>
 				Recipient: [src.buffer_mob]
 				<A href='?src=[UID()];editmob=1'>\[Edit\]</A><BR>
@@ -123,7 +123,7 @@
 					</tr>"}
 
 				for(var/datum/cachedbook/CB in get_page(page_num))
-					var/author = CB.author
+					var/author = html_encode(html_decode(CB.author))
 					var/controls =  "<A href='?src=[UID()];id=[CB.id]'>\[Order\]</A>"
 					controls += {" <A href="?src=[UID()];flag=[CB.id]">\[Flag[CB.flagged ? "ged" : ""]\]</A>"}
 					if(check_rights(R_ADMIN, 0))
@@ -131,8 +131,8 @@
 						author += " (<A style='color:red' href='?src=[UID()];delbyckey=[ckey(CB.ckey)]'>[ckey(CB.ckey)])</A>)"
 					dat += {"<tr>
 						<td>[author]</td>
-						<td>[CB.title]</td>
-						<td>[CB.category]</td>
+						<td>[html_encode(html_decode(CB.title))]</td>
+						<td>[html_encode(html_decode(CB.category))]</td>
 						<td>[controls]</td>
 					</tr>"}
 
@@ -152,11 +152,11 @@
 			else
 
 				dat += {"<TT>Data marked for upload...</TT><BR>
-					<TT>Title: </TT>[scanner.cache.name]<BR>"}
+					<TT>Title: </TT>[html_encode(html_decode(scanner.cache.name))]<BR>"}
 				if(!scanner.cache.author)
 					scanner.cache.author = "Anonymous"
 
-				dat += {"<TT>Author: </TT><A href='?src=[UID()];uploadauthor=1'>[scanner.cache.author]</A><BR>
+				dat += {"<TT>Author: </TT><A href='?src=[UID()];uploadauthor=1'>[html_encode(html_decode(scanner.cache.author))]</A><BR>
 					<TT>Category: </TT><A href='?src=[UID()];uploadcategory=1'>[upload_category]</A><BR>
 					<A href='?src=[UID()];upload=1'>\[Upload\]</A><BR>"}
 			dat += "<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
@@ -365,8 +365,8 @@
 		buffer_mob = copytext(sanitize(input("Enter the recipient's name:") as text|null),1,MAX_NAME_LEN)
 	if(href_list["checkout"])
 		var/datum/borrowbook/b = new /datum/borrowbook
-		b.bookname = sanitize(buffer_book)
-		b.mobname = sanitize(buffer_mob)
+		b.bookname = html_encode(html_decode(buffer_book))
+		b.mobname = html_encode(html_decode(buffer_mob))
 		b.getdate = world.time
 		b.duedate = world.time + (checkoutperiod * 600)
 		checkouts.Add(b)
@@ -409,7 +409,7 @@
 
 						qdel(query)
 						log_admin("[usr.name]/[usr.key] has uploaded the book titled [scanner.cache.name], [length(scanner.cache.dat)] characters in length")
-						message_admins("[key_name_admin(usr)] has uploaded the book titled [scanner.cache.name], [length(scanner.cache.dat)] characters in length")
+						message_admins("[key_name_admin(usr)] has uploaded the book titled [html_encode(html_decode(scanner.cache.name))], [length(scanner.cache.dat)] characters in length")
 
 	if(href_list["id"])
 		if(href_list["id"]=="-1")
@@ -474,9 +474,9 @@
 	var/obj/item/book/B = new newbook.path(loc)
 
 	if(!newbook.programmatic)
-		B.name = "Book: [newbook.title]"
-		B.title = newbook.title
-		B.author = newbook.author
+		B.title = html_encode(html_decode(newbook.title))
+		B.author = html_encode(html_decode(newbook.author))
+		B.name = "Book: [B.title]"
 		B.dat = newbook.content
 		B.icon_state = "book[rand(1,16)]"
 		B.has_drm = TRUE

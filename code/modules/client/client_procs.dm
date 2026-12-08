@@ -943,7 +943,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	if(!window_key)
 		return ""
 
-	var/key_json = json_encode("[window_key]")
+	// JSON-строка внутри HTML не должна закрывать тег script.
+	var/key_json = replacetextEx(json_encode("[window_key]"), "<", "\\u003c")
 	var/topic_base_json = json_encode("?src=_legacybrowser_;legacy_zoom_set=1")
 	var/initial_zoom = get_ui_zoom(window_key)
 	return {"
