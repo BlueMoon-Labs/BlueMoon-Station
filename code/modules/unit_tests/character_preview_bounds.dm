@@ -153,3 +153,26 @@
 	TEST_ASSERT_NOTNULL(shortest, "Не собралось превью низкого персонажа")
 	var/matrix/shortest_pose = shortest.transform
 	TEST_ASSERT_EQUAL(shortest_pose.e, average_pose.e * (1 - 3 / world.icon_size), "Рост прошлого превью остался на манекене")
+
+/// Случайное тело сохраняет выбранный рост при предпросмотре и спавне.
+/datum/unit_test/character_height_random_body/Run()
+	var/datum/preferences/navigation_test/prefs = allocate(/datum/preferences/navigation_test)
+	prefs.pref_species = new /datum/species/human
+	prefs.be_random_body = TRUE
+	prefs.features["character_height"] = "Taller"
+	var/expected_scale = 1 + 3 / world.icon_size
+
+	var/mutable_appearance/preview = prefs.build_preview_appearance(preview_mode = PREVIEW_PREF_NAKED)
+	TEST_ASSERT_NOTNULL(preview, "Не собралось превью случайного тела")
+	var/matrix/preview_pose = preview.transform
+	TEST_ASSERT_EQUAL(preview_pose.e, expected_scale, "Случайное тело сбросило рост на превью")
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], "Taller", "Сборка превью изменила выбранный рост")
+
+	var/mob/living/carbon/human/character = allocate(/mob/living/carbon/human)
+	prefs.copy_to(character, initial_spawn = TRUE)
+	var/matrix/spawn_pose = character.transform
+	TEST_ASSERT_EQUAL(spawn_pose.e, expected_scale, "Случайное тело сбросило рост при спавне")
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], "Taller", "Спавн изменил выбранный рост")
+
+	prefs.random_character(preserve_height = FALSE)
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], CHARACTER_HEIGHT_AVERAGE, "Принудительная рандомизация сохранила выбранный рост")
