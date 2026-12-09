@@ -47,6 +47,8 @@ Assistant
 		"Off-Duty Crew",
 		"Off-Duty Staff",
 		"Off-Duty Specialist",
+		"Paw Licker",
+		"Paw-Slut",
 		"Pet",
 		"Service Bottom",
 		"Service Pred",

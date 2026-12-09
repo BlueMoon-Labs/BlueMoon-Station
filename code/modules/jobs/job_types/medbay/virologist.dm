@@ -18,6 +18,8 @@
 		"Microbiologist",
 		"Monkey Destroyer",
 		"Pathologist",
+		"Paw-Licking Virologist",
+		"Paw-Slut Virologist",
 		"Plague Doctor",
 		"Viro-Slut",
 		"Viro-Stud"

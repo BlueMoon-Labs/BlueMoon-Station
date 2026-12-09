@@ -25,6 +25,8 @@
 		"Fodder",
 		"Line Cook",
 		"Nutritionist",
+		"Paw-Licking Cook",
+		"Paw-Slut Cook",
 		"Poissonier",
 		"Prey Prepper",
 		"Taste Tester"

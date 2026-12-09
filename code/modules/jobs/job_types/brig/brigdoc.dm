@@ -20,6 +20,8 @@
 		"Combat Medic",
 		"Field Medic",
 		"Fucking Slave",
+		"Paw-Licking Brig Physician",
+		"Paw-Slut Brig Physician",
 		"SAARE Corpsman",
 		"Safeguard Physician",
 		"Security Corpsman",

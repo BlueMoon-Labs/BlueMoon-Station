@@ -28,6 +28,8 @@
 		"Maintenance Technician",
 		"Constructing Master",
 		"Nuclear Plant Operator",
+		"Paw-Licking Station Engineer",
+		"Paw-Slut Station Engineer",
 		"Response Engineer",
 		"Station Architect",
 		"Structural Engineer",

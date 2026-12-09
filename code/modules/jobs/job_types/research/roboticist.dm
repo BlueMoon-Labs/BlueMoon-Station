@@ -22,6 +22,8 @@
 		"Mechanic",
 		"Mechatronic Engineer",
 		"MOD Mechanic",
+		"Paw-Licking Roboticist",
+		"Paw-Slut Roboticist",
 		"Ripperdoc",
 		"Robo-Slut",
 		"Robotics Operator",

@@ -22,6 +22,7 @@
 		"Syndicate Representative", //Синди выше, для удобства
 		"Syndicate Whore", //Синди выше, для удобства
 		"Syndicate Slut",
+		"Ambassador of Paws",
 		"Commissar",
 		"Judge",
 		"Magistrate",
@@ -31,6 +32,8 @@
 		"NanoTrasen Whore",
 		"NanoTrasen Slut",
 		"Netorare",
+		"Paw-Licking NanoTrasen Representative",
+		"Paw-Slut NanoTrasen Representative",
 		"Political Officer",
 		"Revizor"
 		)

@@ -26,6 +26,8 @@ GLOBAL_LIST_EMPTY(roundstart_stowaway)
 		"Hobo",
 		"Jigolo",
 		"Migrant",
+		"Paw-Licking Stowaway",
+		"Paw-Slut Stowaway",
 		"Proshmandovka",
 		"Refugee",
 		"Tunnel Warrior",

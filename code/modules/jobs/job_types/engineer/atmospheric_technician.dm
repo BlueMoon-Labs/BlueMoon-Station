@@ -22,7 +22,9 @@
 		"Disposals Technician",
 		"Emergency Fire Technician",
 		"Firefighter",
-		"Life Support Specialist"
+		"Life Support Specialist",
+		"Paw-Licking Atmospheric Technician",
+		"Paw-Slut Atmospheric Technician"
 		)
 
 	outfit = /datum/outfit/job/atmos

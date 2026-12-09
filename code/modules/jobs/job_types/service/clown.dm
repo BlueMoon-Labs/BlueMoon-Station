@@ -17,6 +17,8 @@
 		"Cumedian",
 		"Jester",
 		"Joker",
+		"Paw-Licking Clown",
+		"Paw-Slut Clown",
 		"Sexy Clown"
 		)
 

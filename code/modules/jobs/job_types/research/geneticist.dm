@@ -18,7 +18,9 @@
 		"Gene-Slut",
 		"Gene-Stud",
 		"Genemancer",
-		"Genetics Researcher"
+		"Genetics Researcher",
+		"Paw-Licking Geneticist",
+		"Paw-Slut Geneticist"
 		)
 
 	outfit = /datum/outfit/job/geneticist

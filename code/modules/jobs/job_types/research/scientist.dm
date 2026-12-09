@@ -20,6 +20,8 @@
 		"Lab Technician",
 		"Nanite Programmer",
 		"Ordnance Technician",
+		"Paw-Licking Scientist",
+		"Paw-Slut Scientist",
 		"Plasma Researcher",
 		"Programmer",
 		"Pyrotechnician",

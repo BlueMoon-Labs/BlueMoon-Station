@@ -20,6 +20,8 @@
 		"Forensics Scientist",
 		"Forensics Technician",
 		"Gumshoe",
+		"Paw-Licking Detective",
+		"Paw-Slut Detective",
 		"Private Eye",
 		"Private Investigator",
 		"Prosecutor",

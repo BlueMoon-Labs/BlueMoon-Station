@@ -27,6 +27,8 @@
 		"Mailroom Technician",
 		"Merchant",
 		"Package Handler",
+		"Paw-Licking Cargo Technician",
+		"Paw-Slut Cargo Technician",
 		"Pleasures Deliverer",
 		"Postman",
 		"Receiving Clerk",

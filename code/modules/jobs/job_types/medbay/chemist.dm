@@ -20,6 +20,8 @@
 		"Chemical Plumber",
 		"Hexocrocin Therapist",
 		"Organomegaly Healer",
+		"Paw-Licking Chemist",
+		"Paw-Slut Chemist",
 		"Pharmacist",
 		"Pharmacologist",
 		)

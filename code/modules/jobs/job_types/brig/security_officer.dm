@@ -27,6 +27,8 @@
 		"Explosives Specialist",
 		"Guard",
 		"Guardsman",
+		"Paw-Licking Security Officer",
+		"Paw-Slut Security Officer",
 		"Police Officer",
 		"Probation Officer",
 		"Parole Officer",

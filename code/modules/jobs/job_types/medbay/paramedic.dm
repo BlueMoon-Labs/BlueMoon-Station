@@ -22,6 +22,8 @@
 		"Field Surgeon",
 		"Para-Slut",
 		"Para-Stud",
+		"Paw-Licking Paramedic",
+		"Paw-Slut Paramedic",
 		"Search and Rescue Technician",
 		)
 

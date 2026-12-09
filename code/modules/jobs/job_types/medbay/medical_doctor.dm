@@ -23,6 +23,8 @@
 		"Nurse",
 		"Oral Doctor",
 		"Pathologist",
+		"Paw-Licking Medical Doctor",
+		"Paw-Slut Medical Doctor",
 		"Physician",
 		"Psychiatrist",
 		"Surgeon",

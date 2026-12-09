@@ -14,6 +14,8 @@
 		"Mummer",
 		"Mute Entertainer",
 		"Pantomime",
+		"Paw-Licking Mime",
+		"Paw-Slut Mime",
 		"Sexy Mime"
 		)
 

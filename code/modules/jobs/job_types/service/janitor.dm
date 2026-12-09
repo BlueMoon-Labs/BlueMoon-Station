@@ -21,6 +21,8 @@
 		"Liquidator",
 		"Maid",
 		"Maintenance Technician",
+		"Paw-Licking Janitor",
+		"Paw-Slut Janitor",
 		"Sanitation Technician",
 		"Slutty Maid",
 		"Sweeper",

@@ -25,6 +25,8 @@
 		"Museologist",
 		"Newsman",
 		"Painter",
+		"Paw-Licking Curator",
+		"Paw-Slut Curator",
 		"Professor",
 		"Questioner",
 		"Reporter",

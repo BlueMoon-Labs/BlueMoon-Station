@@ -12,6 +12,8 @@
 	alt_titles = list(
 		"Domain Runner",
 		"Netrunner",
+		"Paw-Licking Bitrunner",
+		"Paw-Slut Bitrunner",
 		"Quantum Runner",
 	)
 

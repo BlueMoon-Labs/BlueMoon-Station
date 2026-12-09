@@ -17,6 +17,8 @@
 		"Hypnosis Expert",
 		"Hypnotherapist",
 		"Hypnotist",
+		"Paw-Licking Psychologist",
+		"Paw-Slut Psychologist",
 		"Psychiatrist",
 		"Psycho-Slut",
 		"Psychotherapist",

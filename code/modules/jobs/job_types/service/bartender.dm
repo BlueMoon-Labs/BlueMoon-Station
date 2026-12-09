@@ -17,6 +17,8 @@
 		"Barmaid",
 		"Crocin Terrorist",
 		"Mixologist",
+		"Paw-Licking Bartender",
+		"Paw-Slut Bartender",
 		"Sommelier",
 		"Tavernkeeper",
 		"The Semen Degustator"

@@ -51,6 +51,8 @@
 		"Masseur",
 		"Musician",
 		"Palmist",
+		"Paw-Licking Entertainer",
+		"Paw-Slut Entertainer",
 		"Perfomer",
 		"Performer",
 		"Personal Physician",

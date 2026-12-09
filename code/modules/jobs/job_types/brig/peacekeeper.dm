@@ -20,6 +20,8 @@
 		"AC Recruit",
 		"Freak",
 		"Low-Quality Product",
+		"Paw-Licking Peacekeeper",
+		"Paw-Slut Peacekeeper",
 		"Recruit",
 		"Rookie",
 		"Russian Officer",

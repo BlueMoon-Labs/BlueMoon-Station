@@ -28,7 +28,10 @@
 		"Command Pet",
 		"Dick Attachment",
 		"Ensign",
+		"Paw-Licking Bridge Officer",
+		"Paw-Slut Bridge Officer",
 		"Pussy Attachment",
+		"Secretary of Paws",
 		)
 
 	outfit = /datum/outfit/job/bridgeofficer

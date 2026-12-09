@@ -21,6 +21,8 @@
 		"Herbalist",
 		"Hydroponicist",
 		"Mycologist",
+		"Paw-Licking Botanist",
+		"Paw-Slut Botanist",
 		"Plants Breeder",
 		"Soiler",
 		"Vintner",

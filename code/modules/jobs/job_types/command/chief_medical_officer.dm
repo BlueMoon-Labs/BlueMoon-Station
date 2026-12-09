@@ -27,8 +27,11 @@
 		"Healing Fleshlight Master",
 		"Healing Fleshlight Mistress",
 		"Healthcare Manager",
+		"Master of Paw Medicine",
 		"Medical Administrator",
 		"Medical Director",
+		"Paw-Licking Chief Medical Officer",
+		"Paw-Slut Chief Medical Officer",
 		)
 
 	outfit = /datum/outfit/job/cmo

@@ -30,6 +30,8 @@
 		"Occultism Fan",
 		"Oracle",
 		"Paranormalist",
+		"Paw-Licking Chaplain",
+		"Paw-Slut Chaplain",
 		"Pontiff",
 		"Pope",
 		"Preacher",

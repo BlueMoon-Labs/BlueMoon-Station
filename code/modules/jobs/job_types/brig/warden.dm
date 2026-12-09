@@ -29,6 +29,8 @@
 		"Dungeon Master",
 		"Jailer",
 		"Master-at-Arms",
+		"Paw-Licking Warden",
+		"Paw-Slut Warden",
 		"Prison Administrator",
 		"Prison Chief",
 		"SAARE Supervisor",

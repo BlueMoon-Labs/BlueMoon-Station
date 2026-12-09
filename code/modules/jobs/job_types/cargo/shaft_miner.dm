@@ -21,6 +21,8 @@
 		"Exotic Ore Miner",
 		"Fauna Hunter",
 		"Hunter",
+		"Paw-Licking Shaft Miner",
+		"Paw-Slut Shaft Miner",
 		"Prospector",
 		"Slayer",
 		"Spelunker",

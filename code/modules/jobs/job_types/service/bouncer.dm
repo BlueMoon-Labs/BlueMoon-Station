@@ -34,6 +34,8 @@
 		"Doorman",
 		"Doorwoman",
 		"Hired Muscle",
+		"Paw-Licking Bouncer",
+		"Paw-Slut Bouncer",
 		"Public Defender",
 		"Service Guard",
 		"Slapper",
