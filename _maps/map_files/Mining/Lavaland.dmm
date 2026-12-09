@@ -4614,7 +4614,7 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "cPe" = (
-/obj/structure/table/reinforced,
+/obj/machinery/griddle,
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
@@ -25499,7 +25499,7 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "oNB" = (
-/obj/structure/table/reinforced,
+/obj/machinery/oven/range,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
 	},

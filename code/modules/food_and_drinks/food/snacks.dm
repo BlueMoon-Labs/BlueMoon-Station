@@ -60,6 +60,8 @@ All foods are distributed among various categories. Use common sense.
 	var/slices_num
 	var/eatverb
 	var/cooked_type = null  //for microwave cooking. path of the resulting item after microwaving
+	/// Time spent on a hot cooking surface, including heat before removal.
+	var/seconds_heated = 0
 	var/filling_color = "#FFFFFF" //color to use when added to custom food.
 	var/custom_food_type = null  //for food customizing. path of the custom food to create
 	var/junkiness = 0  //for junk food. used to lower human satiety.
@@ -221,6 +223,9 @@ All foods are distributed among various categories. Use common sense.
 
 /obj/item/reagent_containers/food/snacks/examine(mob/user)
 	. = ..()
+	var/direct_method = raw_food_heat_method(type, cooked_type)
+	if(direct_method)
+		. += span_notice(cooking_method_instructions(direct_method, direct = TRUE))
 	if(food_quality >= 70)
 		. += "It is of a high quality."
 	else

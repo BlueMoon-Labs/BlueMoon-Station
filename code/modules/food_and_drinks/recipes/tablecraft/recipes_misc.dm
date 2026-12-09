@@ -4,6 +4,7 @@
 //////////////////Eastern Foods//////////////////////
 
 /datum/crafting_recipe/food/chawanmushi
+	cooking_method = COOK_STOVE
 	name = "Chawanmushi"
 	reqs = list(
 		/datum/reagent/water = 5,
@@ -15,6 +16,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/khachapuri
+	cooking_method = COOK_OVEN
 	name = "Khachapuri"
 	reqs = list(
 		/datum/reagent/consumable/eggyolk = 5,
@@ -35,6 +37,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/meatbun
+	cooking_method = COOK_OVEN
 	name = "Meat bun"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 5,
@@ -66,6 +69,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/beans
+	cooking_method = COOK_STOVE
 	name = "Beans"
 	time = 40
 	reqs = list(/datum/reagent/consumable/ketchup = 5,
@@ -84,6 +88,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/oatmeal
+	cooking_method = COOK_STOVE
 	name = "Oatmeal"
 	reqs = list(
 		/datum/reagent/consumable/milk = 10,
@@ -113,6 +118,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/eggplantparm
+	cooking_method = COOK_OVEN
 	name ="Eggplant parmigiana"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/cheesewedge = 2,
@@ -122,6 +128,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/loadedbakedpotato
+	cooking_method = COOK_OVEN
 	name = "Loaded baked potato"
 	time = 40
 	reqs = list(
@@ -198,6 +205,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/powercrepe
+	cooking_method = COOK_GRIDDLE
 	name = "Powercrepe"
 	time = 40
 	reqs = list(
@@ -211,6 +219,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/ricepudding
+	cooking_method = COOK_STOVE
 	name = "Rice pudding"
 	reqs = list(
 		/datum/reagent/consumable/milk = 5,

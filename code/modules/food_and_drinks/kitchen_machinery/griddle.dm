@@ -1,0 +1,146 @@
+/obj/machinery/griddle
+	name = "griddle"
+	desc = "Жарочная поверхность для мяса, яиц и других блюд."
+	icon = 'icons/obj/machines/kitchen.dmi'
+	icon_state = "griddle1_off"
+	layer = BELOW_OBJ_LAYER
+	density = TRUE
+	circuit = /obj/item/circuitboard/machine/griddle
+	resistance_flags = FIRE_PROOF
+	idle_power_usage = 5
+	active_power_usage = 350
+	var/on = FALSE
+	var/max_items = 8
+	var/list/obj/item/griddle_items = list()
+	var/datum/looping_sound/grill/grill_loop
+
+/obj/machinery/griddle/Initialize(mapload)
+	. = ..()
+	grill_loop = new(src, FALSE)
+
+/obj/machinery/griddle/Destroy()
+	QDEL_NULL(grill_loop)
+	return ..()
+
+/obj/machinery/griddle/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	if(!isitem(arrived))
+		return
+	var/obj/item/food = arrived
+	if(food.can_cook_on(COOK_GRIDDLE))
+		griddle_items += food
+		update_heating()
+
+/obj/machinery/griddle/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(!(gone in griddle_items))
+		return
+	griddle_items -= gone
+	if(!QDELING(src))
+		update_heating()
+
+/obj/machinery/griddle/update_icon_state()
+	icon_state = on && is_operational() ? "griddle1_on" : "griddle1_off"
+	return ..()
+
+/obj/machinery/griddle/update_overlays()
+	. = ..()
+	for(var/index in 1 to length(griddle_items))
+		var/obj/item/food = griddle_items[index]
+		var/mutable_appearance/food_overlay = mutable_appearance(food.icon, food.icon_state)
+		var/matrix/scaled = matrix()
+		food_overlay.transform = scaled.Scale(0.5)
+		food_overlay.pixel_x = -12 + ((index - 1) % 4) * 8
+		food_overlay.pixel_y = 1 + round((index - 1) / 4) * 8
+		food_overlay.color = food.color
+		. += food_overlay
+
+/obj/machinery/griddle/examine(mob/user)
+	. = ..()
+	. += span_notice("Второе действие переключает нагрев, ЛКМ пустой рукой снимает блюдо. Противнем можно загрузить сразу несколько блюд или снять их вторым действием.")
+	if(length(griddle_items))
+		. += span_notice("На поверхности: [english_list(griddle_items)].")
+
+/obj/machinery/griddle/proc/update_heating()
+	var/heating = on && anchored && is_operational() && length(griddle_items)
+	use_power = heating ? ACTIVE_POWER_USE : IDLE_POWER_USE
+	if(heating)
+		machine_wake()
+		grill_loop?.start()
+	else
+		grill_loop?.stop()
+	update_appearance()
+
+/obj/machinery/griddle/on_stat_update(old_value)
+	. = ..()
+	if(!is_operational())
+		on = FALSE
+	update_heating()
+
+/obj/machinery/griddle/process(delta_time)
+	if(!on || !anchored || !is_operational() || !length(griddle_items))
+		update_heating()
+		return machine_sleep()
+	for(var/obj/item/food as anything in griddle_items.Copy())
+		if(food.loc != src)
+			continue
+		var/obj/item/output = food.apply_cooking_heat(COOK_GRIDDLE, delta_time, src)
+		if(output && output.loc == src && !(output in griddle_items))
+			griddle_items += output
+			update_heating()
+		if(istype(output, /obj/item/reagent_containers/food/snacks/badrecipe))
+			visible_message(span_warning("На [src] что-то подгорело!"))
+		else if(output)
+			playsound(src, 'sound/machines/ding.ogg', 35, TRUE)
+
+/obj/machinery/griddle/attackby(obj/item/item, mob/user, params)
+	if(default_deconstruction_screwdriver(user, icon_state, icon_state, item) || default_deconstruction_crowbar(item))
+		return TRUE
+	if(user.a_intent == INTENT_HARM || panel_open || !anchored)
+		return ..()
+	if(istype(item, /obj/item/storage/bag/tray))
+		for(var/obj/item/food in item.contents.Copy())
+			if(length(griddle_items) >= max_items)
+				break
+			if(food.can_cook_on(COOK_GRIDDLE))
+				SEND_SIGNAL(item, COMSIG_TRY_STORAGE_TAKE, food, src)
+		return TRUE
+	if(!item.can_cook_on(COOK_GRIDDLE))
+		return ..()
+	if(length(griddle_items) >= max_items)
+		balloon_alert(user, "нет места!")
+	else
+		user.transferItemToLoc(item, src)
+	return TRUE
+
+/obj/machinery/griddle/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
+	if(!length(griddle_items) || act_intent == INTENT_HARM)
+		return ..()
+	var/obj/item/food = griddle_items[1]
+	food.forceMove(drop_location())
+	user.put_in_hands(food)
+	return TRUE
+
+/obj/machinery/griddle/secondary_action_hint(mob/living/user, obj/item/held_item)
+	return on ? "Выключить нагрев" : "Включить нагрев"
+
+/obj/machinery/griddle/alt_attack_hand(mob/user)
+	if(!anchored || !is_operational())
+		balloon_alert(user, "нет питания!")
+		return TRUE
+	on = !on
+	balloon_alert(user, on ? "нагрев включён" : "нагрев выключен")
+	update_heating()
+	return TRUE
+
+/obj/machinery/griddle/secondary_attackby_hint(obj/item/held_item, mob/living/user)
+	if(istype(held_item, /obj/item/storage/bag/tray) && length(griddle_items))
+		return "Снять блюда на поднос"
+	return ..()
+
+/obj/machinery/griddle/altattackby(obj/item/item, mob/user, params)
+	if(!istype(item, /obj/item/storage/bag/tray))
+		return ..()
+	for(var/obj/item/food as anything in griddle_items.Copy())
+		SEND_SIGNAL(item, COMSIG_TRY_STORAGE_INSERT, food, user, TRUE)
+	return TRUE

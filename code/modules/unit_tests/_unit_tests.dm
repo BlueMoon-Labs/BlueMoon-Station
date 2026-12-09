@@ -491,6 +491,7 @@
 #include "heretic_deeds_paths_c.dm"
 #include "heretic_deeds_paths_d.dm"
 // #include "holidays.dm"
+#include "hydroponics_breeding.dm"
 // #include "hydroponics_harvest.dm"
 #include "jetpack_thrust.dm"
 // #include "keybinding_init.dm"
