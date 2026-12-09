@@ -185,10 +185,12 @@
 	game_active = FALSE
 	game_won = FALSE
 	end_time = world.time
-	// Показываем все мины
+	// Показываем все мины и снимаем с них флажки, синхронизируя счётчик
 	for(var/y in 1 to grid_h)
 		for(var/x in 1 to grid_w)
 			if(grid_data[y][x] == -1)
+				if(cell_state[y][x] == MINE_FLAGGED)
+					flags_placed--
 				cell_state[y][x] = MINE_REVEALED
 
 /datum/minesweeper/proc/get_ui_data()
@@ -235,13 +237,15 @@
 	if(action == "start")
 		start_game(params["difficulty"])
 		return TRUE
-	if(!game_active || !(action in list("reveal", "flag", "chord")))
+	if(!(action in list("reveal", "flag", "chord")))
 		return FALSE
 	var/cx = text2num(params["x"])
 	var/cy = text2num(params["y"])
 	if(isnull(cx) || isnull(cy) || cx != round(cx) || cy != round(cy))
 		return FALSE
 	if(cx < 1 || cx > grid_w || cy < 1 || cy > grid_h)
+		return FALSE
+	if(!game_active)
 		return FALSE
 	switch(action)
 		if("reveal")

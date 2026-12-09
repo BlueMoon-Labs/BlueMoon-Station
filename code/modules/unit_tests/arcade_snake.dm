@@ -24,8 +24,9 @@
 	game.schedule_step()
 	TEST_ASSERT_NOTNULL(game.step_timer, "Resuming must schedule movement")
 
-	cabinet.machine_stat |= NOPOWER
-	TEST_ASSERT_EQUAL(game.ui_status(null), UI_CLOSE, "A cabinet without power must close its UI")
+	TEST_ASSERT_EQUAL(game.ui_status(null, GLOB.always_state), UI_INTERACTIVE, "A powered cabinet must keep its UI interactive")
+	cabinet.set_machine_stat(cabinet.machine_stat | NOPOWER)
+	TEST_ASSERT_EQUAL(game.ui_status(null, GLOB.always_state), UI_CLOSE, "A cabinet without power must close its UI")
 	qdel(cabinet)
 	TEST_ASSERT(QDELETED(game), "Removing the cabinet must delete its game")
 	TEST_ASSERT_NULL(game.step_timer, "Deleting a game must cancel its movement timer")

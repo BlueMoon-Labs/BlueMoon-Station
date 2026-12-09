@@ -262,7 +262,7 @@
 	else
 		return computer
 
-/datum/computer_file/program/ui_status(mob/user)
+/datum/computer_file/program/ui_status(mob/user, datum/ui_state/state)
 	if(program_state != PROGRAM_STATE_ACTIVE) // Our program was closed. Close the ui if it exists.
 		return UI_CLOSE
-	return ..()
+	return ..(user, state)

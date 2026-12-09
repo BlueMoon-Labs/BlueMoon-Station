@@ -32,10 +32,10 @@
 /datum/computer_file/program/snake/arcade/ui_host()
 	return arcade_host
 
-/datum/computer_file/program/snake/arcade/ui_status(mob/user)
+/datum/computer_file/program/snake/arcade/ui_status(mob/user, datum/ui_state/state)
 	if(!arcade_host?.is_operational)
 		return UI_CLOSE
-	return ..()
+	return ..(user, state)
 
 /datum/computer_file/program/snake/arcade/ui_data(mob/user)
 	var/list/data = ..()

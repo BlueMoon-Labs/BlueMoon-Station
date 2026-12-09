@@ -31,6 +31,7 @@ export const Minesweeper = ({ arcade = false }) => {
     setFlagMode(false);
     act('start', { difficulty: id });
   };
+  const hiddenCellAction = flagMode ? 'Поставить флажок' : 'Открыть клетку';
 
   const minutes = Math.floor(elapsed / 60);
   const seconds = elapsed % 60;
@@ -58,7 +59,7 @@ export const Minesweeper = ({ arcade = false }) => {
             <button
               key={key}
               type="button"
-              aria-label={`Открыть клетку ${x}, ${y}`}
+              aria-label={`${hiddenCellAction} ${x}, ${y}`}
               disabled={!game_active}
               className="NtosMinesweeper__cell NtosMinesweeper__cell--hidden"
               onClick={() =>
