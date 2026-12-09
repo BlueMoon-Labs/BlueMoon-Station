@@ -264,6 +264,8 @@
 #include "democracy.dm"
 #include "director.dm"
 #include "director_role_guards.dm"
+// Bluemoon ADD
+#include "doomsday_device.dm"
 #include "door_timer_airlock.dm"
 #include "dual_arm_implant.dm"
 #include "dual_leg_implant.dm"
