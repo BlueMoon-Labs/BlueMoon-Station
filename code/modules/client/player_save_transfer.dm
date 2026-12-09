@@ -23,6 +23,7 @@
 		"body_model" = "scalar",
 		"body_size" = "scalar",
 		"body_weight" = "scalar",
+		"character_height" = "scalar",
 		"chosen_limb_id" = "scalar",
 		"custom_blood_color" = "scalar",
 		"custom_emote_chat_order" = "list",

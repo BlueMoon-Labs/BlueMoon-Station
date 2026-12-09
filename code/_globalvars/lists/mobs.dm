@@ -51,6 +51,16 @@ GLOBAL_LIST_EMPTY(emote_list)
 GLOBAL_LIST_EMPTY(mob_config_movespeed_type_lookup)
 GLOBAL_LIST_EMPTY(mob_config_movespeed_type_lookup_floating)
 
+/// Изменение высоты в пикселях на один тайл исходного спрайта.
+GLOBAL_LIST_INIT(character_height_presets, list(
+	"Shortest" = list("label" = "Очень низкий", "pixels" = -3),
+	"Short" = list("label" = "Низкий", "pixels" = -2),
+	CHARACTER_HEIGHT_AVERAGE = list("label" = "Средний", "pixels" = 0),
+	"Tall" = list("label" = "Высокий", "pixels" = 2),
+	"Taller" = list("label" = "Очень высокий", "pixels" = 3),
+	"Tallest" = list("label" = "Самый высокий", "pixels" = 5),
+))
+
 GLOBAL_LIST_EMPTY(latejoiners) //CIT CHANGE - All latejoining people, for traitor-target purposes.
 
 /// All alive antags with clients.
