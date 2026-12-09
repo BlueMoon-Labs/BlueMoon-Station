@@ -9,6 +9,8 @@ export BYOND_MINOR=1689
 
 #rust_g git tag
 export RUST_G_VERSION=7.1.0
+# Commit of the tag above; tags can be moved, the build refuses any other commit.
+export RUST_G_COMMIT=fed92eba88fcc02e050c5bcfafeb156405e12c55
 export RUST_G_TOOLCHAIN_VERSION=1.93.1
 export RUST_G_URL="https://github.com/tgstation/rust-g/archive/refs/tags/${RUST_G_VERSION}.tar.gz"
 export RUST_G_TARBALL="rust-g-${RUST_G_VERSION}.tar.gz"
