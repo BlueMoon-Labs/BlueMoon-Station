@@ -297,6 +297,7 @@
 		"custom_species_lore" = "",
 		"headshot_links" = list(),
 		"headshot_naked_links" = list(),
+		"auto_borg_headshot" = TRUE,
 		"meat_type"			= "Mammalian",
 		"body_model"		= body_model,
 		"body_size"			= RESIZE_DEFAULT_SIZE,

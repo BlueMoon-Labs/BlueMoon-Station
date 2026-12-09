@@ -227,6 +227,11 @@
 	icon_state = "generic"
 	build_path = /obj/machinery/computer/arcade/battle
 
+/obj/item/circuitboard/computer/arcade/doom
+	name = "DOOM (Computer Board)"
+	icon_state = "generic"
+	build_path = /obj/machinery/computer/arcade/doom
+
 /obj/item/circuitboard/computer/arcade/orion_trail
 	name = "Orion Trail (Computer Board)"
 
