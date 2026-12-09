@@ -106,6 +106,13 @@
 	icon_state = "paws_patch"
 	item_state = "paws_patch"
 
+/obj/item/clothing/accessory/trauma_team_patch
+	name = "Trauma Team International"
+	desc = "Нашивка Trauma Team International, выданная за работу в корпорации. В правом нижнем углу видна надпись «CombatParaMedic»."
+	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
+	icon_state = "trauma_team_patch"
+	mob_overlay_icon = null
+
 /obj/item/clothing/accessory/bear_patch
 	name = "BEAR Patch"
 	desc = "BEAR - Symbols of the 446th Special Reconnaissance Group of the USCM Charlie Detachment."
