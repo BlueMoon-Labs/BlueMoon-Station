@@ -179,7 +179,7 @@
 		if("search")
 			query.title = sanitize(copytext(params["title"], 1, MAX_MESSAGE_LEN))
 			query.author = sanitize(copytext(params["author"], 1, MAX_NAME_LEN))
-			query.category = params["category"] in GLOB.library_section_names ? params["category"] : null
+			query.category = (params["category"] in GLOB.library_section_names) ? params["category"] : null
 			if(query.category == "Any")
 				query.category = null
 			refresh_archive(1)

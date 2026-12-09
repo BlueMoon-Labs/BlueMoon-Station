@@ -1,0 +1,12 @@
+## Lighting effect coefficients. Commented values are the current code defaults.
+## Each effect combines its base coefficient with a coefficient scaled by power.
+
+#GLOW_BRIGHTNESS_BASE -0.08
+#GLOW_BRIGHTNESS_POWER -0.18
+#GLOW_CONTRAST_BASE 0
+#GLOW_CONTRAST_POWER 0.32
+
+#EXPOSURE_BRIGHTNESS_BASE -0.04
+#EXPOSURE_BRIGHTNESS_POWER 0
+#EXPOSURE_CONTRAST_BASE 5.5
+#EXPOSURE_CONTRAST_POWER 0

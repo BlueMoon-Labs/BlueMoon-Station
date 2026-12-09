@@ -14,7 +14,7 @@
 ## Server tagline: This will appear right below the server's title.
 # SERVERTAGLINE A generic TG-based server
 
-## Use tagline strings: Uncomment to have the server's tagline be randomly selected from taglines.txt
+## Use tagline strings: Uncomment to have the server's tagline be randomly selected from server_taglines.txt
 # USETAGLINESTRINGS
 
 ## Server SQL name: This is the name used to identify the server to the SQL DB, distinct from SERVERNAME as it must be at most 32 characters.
@@ -59,8 +59,11 @@ HOSTEDBY Yournamehere
 ## "pip install yt-dlp" if you have pip installed
 ## from https://github.com/yt-dlp/yt-dlp/releases
 ## or your package manager
-## The default value assumes yt-dlp is in your system PATH
-INVOKE_YOUTUBEDL yt-dlp
+## Bundled Windows binary for local development. Set this once, for your host environment.
+## On Linux PreCompile.sh installs yt-dlp via pip3; use its executable path or yt-dlp from PATH.
+# INVOKE_YOUTUBEDL /usr/bin/yt-dlp
+# INVOKE_YOUTUBEDL C:\Python\Scripts\yt-dlp.exe
+INVOKE_YOUTUBEDL tools\bin\yt-dlp.exe
 
 ###Master Controller High Pop Mode###
 
