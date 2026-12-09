@@ -232,10 +232,20 @@
 	icon_state = "generic"
 	build_path = /obj/machinery/computer/arcade/doom
 
+/obj/item/circuitboard/computer/arcade/minesweeper
+	name = "Сапёр (Computer Board)"
+	icon_state = "generic"
+	build_path = /obj/machinery/computer/arcade/minesweeper
+
 /obj/item/circuitboard/computer/arcade/orion_trail
 	name = "Orion Trail (Computer Board)"
 
 	build_path = /obj/machinery/computer/arcade/orion_trail
+
+/obj/item/circuitboard/computer/arcade/snake
+	name = "Змейка (Computer Board)"
+	icon_state = "generic"
+	build_path = /obj/machinery/computer/arcade/snake
 
 /obj/item/circuitboard/computer/holodeck// Not going to let people get this, but it's just here for future
 	name = "Holodeck Control (Computer Board)"

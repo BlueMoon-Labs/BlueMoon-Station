@@ -1,0 +1,35 @@
+import { fireEvent, render } from '@testing-library/react';
+import { combineReducers, createStore, setGlobalStore } from 'common/redux';
+
+import { backendReducer, backendUpdate } from '../backend';
+import { debugReducer } from '../debug';
+import { NtosSnake } from './NtosSnake';
+
+test.each([false, true])('Snake controls work with arcade=%s', (arcade) => {
+  const topic = jest.fn();
+  global.Byond = { winset: () => {}, topic };
+  const store = createStore(
+    combineReducers({ backend: backendReducer, debug: debugReducer })
+  );
+  setGlobalStore(store);
+  store.dispatch(backendUpdate({
+    config: { interface: 'NtosSnake' },
+    data: { arcade, game_active: true, score: 3, body: [], food: {} },
+  }));
+  const { container, getByText, unmount } = render(<NtosSnake />);
+  expect(!!container.querySelector('.NtosWindow')).toBe(!arcade);
+  expect(container.textContent).toContain('Счёт: 3');
+  fireEvent.keyDown(document, { key: 'ArrowUp' });
+  expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
+    type: 'act/dir',
+    payload: JSON.stringify({ dir: 1 }),
+  }));
+  fireEvent.click(getByText('⏸ Пауза'));
+  expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
+    type: 'act/pause',
+  }));
+  unmount();
+  const callCount = topic.mock.calls.length;
+  fireEvent.keyDown(document, { key: 'ArrowDown' });
+  expect(topic).toHaveBeenCalledTimes(callCount);
+});

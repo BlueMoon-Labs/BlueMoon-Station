@@ -2,7 +2,7 @@ import { Component } from 'react';
 
 import { useBackend } from '../backend';
 import { Button } from '../components';
-import { NtosWindow } from '../layouts';
+import { NtosWindow, Window } from '../layouts';
 
 const SNAKE_DIR_UP = 1;
 const SNAKE_DIR_DOWN = 2;
@@ -198,10 +198,11 @@ export const NtosSnake = (props) => {
     body = [],
     food = {},
   } = data;
+  const GameWindow = data.arcade ? Window : NtosWindow;
 
   return (
-    <NtosWindow width={480} height={560}>
-      <NtosWindow.Content>
+    <GameWindow width={480} height={560}>
+      <GameWindow.Content>
         <SnakeGame
           act={act}
           game_active={game_active}
@@ -214,7 +215,7 @@ export const NtosSnake = (props) => {
           body={body}
           food={food}
         />
-      </NtosWindow.Content>
-    </NtosWindow>
+      </GameWindow.Content>
+    </GameWindow>
   );
 };
