@@ -301,6 +301,7 @@
 		"meat_type"			= "Mammalian",
 		"body_model"		= body_model,
 		"body_size"			= RESIZE_DEFAULT_SIZE,
+		"character_height"	= CHARACTER_HEIGHT_AVERAGE,
 		"fuzzy"             = FALSE
 		))
 

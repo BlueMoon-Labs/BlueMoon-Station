@@ -479,6 +479,11 @@
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
 
+	var/list/height_options = list()
+	for(var/preset in GLOB.character_height_presets)
+		height_options[preset] = GLOB.character_height_presets[preset]["label"]
+	fields += list(list_ff("character_height", "Рост", height_options, hint = "Меняет высоту спрайта, сохраняя его ширину."))
+
 	var/list/body_size_field = num_ff("body_size", "Размер тела, %", CONFIG_GET(number/body_size_min) * 100, CONFIG_GET(number/body_size_max) * 100)
 	body_size_field["scale"] = 100
 	body_size_field["step"] = 0.5

@@ -125,3 +125,31 @@
 		GLOB.character_preview_icon_bounds = original_cache
 	original_cache = null
 	return ..()
+
+/// Рост меняет только вертикальный масштаб и сбрасывается на общем манекене.
+/datum/unit_test/character_height_preview/Run()
+	var/datum/preferences/navigation_test/prefs = allocate(/datum/preferences/navigation_test)
+	prefs.pref_species = new /datum/species/human
+	prefs.random_character(MALE)
+	prefs.features["body_size"] = 1.25
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	var/mutable_appearance/average = prefs.build_preview_appearance(preview_mode = PREVIEW_PREF_NAKED)
+	TEST_ASSERT_NOTNULL(average, "Не собралось превью среднего роста")
+	var/matrix/average_pose = average.transform
+
+	setup.set_feature(list("key" = "character_height", "value" = "Tallest"))
+	setup.set_feature(list("key" = "character_height", "value" = "invalid"))
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], "Tallest", "Редактор принял недопустимый рост")
+	var/mutable_appearance/tallest = prefs.build_preview_appearance(preview_mode = PREVIEW_PREF_NAKED)
+	TEST_ASSERT_NOTNULL(tallest, "Не собралось превью высокого персонажа")
+	var/matrix/tallest_pose = tallest.transform
+	var/pivot = world.icon_size / 2
+	TEST_ASSERT_EQUAL(tallest_pose.a, average_pose.a, "Изменилась ширина спрайта")
+	TEST_ASSERT_EQUAL(tallest_pose.e, average_pose.e * (1 + 5 / world.icon_size), "Неверный вертикальный масштаб")
+	TEST_ASSERT_EQUAL(tallest_pose.f - tallest_pose.e * pivot, average_pose.f - average_pose.e * pivot, "Сместилась опора спрайта")
+
+	setup.set_feature(list("key" = "character_height", "value" = "Shortest"))
+	var/mutable_appearance/shortest = prefs.build_preview_appearance(preview_mode = PREVIEW_PREF_NAKED)
+	TEST_ASSERT_NOTNULL(shortest, "Не собралось превью низкого персонажа")
+	var/matrix/shortest_pose = shortest.transform
+	TEST_ASSERT_EQUAL(shortest_pose.e, average_pose.e * (1 - 3 / world.icon_size), "Рост прошлого превью остался на манекене")
