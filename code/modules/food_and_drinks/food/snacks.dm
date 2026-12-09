@@ -293,7 +293,10 @@ All foods are distributed among various categories. Use common sense.
 	var/volume = ROUND_UP(original_atom.reagents.maximum_volume / chosen_option[TOOL_PROCESSING_AMOUNT])
 
 	create_reagents(volume, reagents?.reagents_holder_flags)
-	original_atom.reagents.trans_to(src, original_atom.reagents.total_volume / chosen_option[TOOL_PROCESSING_AMOUNT])
+	var/reagents_per_result = chosen_option[TOOL_PROCESSING_REAGENTS_PER_RESULT]
+	if(isnull(reagents_per_result))
+		reagents_per_result = original_atom.reagents.total_volume / chosen_option[TOOL_PROCESSING_AMOUNT]
+	original_atom.reagents.trans_to(src, reagents_per_result)
 
 	if(original_atom.name != initial(original_atom.name))
 		name = "slice of [original_atom.name]"
