@@ -1,483 +1,370 @@
-/*
- * Library Computer
- */
+/* Library circulation, archive and printing terminal. */
 /obj/machinery/computer/library/checkout
 	name = "Check-In/Out Computer"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "computer"
-	anchored = 1
-	density = 1
-	var/arcanecheckout = 0
-	//var/screenstate = 0 // 0 - Main Menu, 1 - Inventory, 2 - Checked Out, 3 - Check Out a Book
+	anchored = TRUE
+	density = TRUE
 	var/buffer_book
 	var/buffer_mob
 	var/upload_category = "Fiction"
 	var/list/checkouts = list()
 	var/list/inventory = list()
-	var/checkoutperiod = 5 // In minutes
-	var/obj/machinery/libraryscanner/scanner // Book scanner that will be used when uploading books to the Archive
+	var/checkoutperiod = 5 // Minutes
+	var/obj/machinery/libraryscanner/scanner
+	var/bibledelay = FALSE
+	/// Archive results are fetched on demand, never on each TGUI update.
+	var/list/archive_books = list()
+	var/archive_loaded = FALSE
+	/// Only the newest request may publish its page and result counts.
+	var/archive_request_id = 0
+	var/archive_error
+	var/datum/cachedbook/preview_book
+	var/notice
 
-	var/bibledelay = 0 // LOL NO SPAM (1 minute delay) -- Doohl
-	var/booklist
-
-/obj/machinery/computer/library/checkout/attack_hand(var/mob/user as mob)
+/obj/machinery/computer/library/checkout/attack_hand(mob/user)
 	if(..())
 		return
 	interact(user)
 
-/obj/machinery/computer/library/checkout/interact(var/mob/user)
-	if(interact_check(user))
+/obj/machinery/computer/library/checkout/interact(mob/user)
+	ui_interact(user)
+
+/obj/machinery/computer/library/checkout/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "LibraryCheckout", "Управление библиотекой")
+		ui.open()
+
+/obj/machinery/computer/library/checkout/ui_static_data(mob/user)
+	var/list/manuals = list()
+	for(var/id in GLOB.library_catalog.cached_books)
+		var/datum/cachedbook/book = GLOB.library_catalog.cached_books[id]
+		if(!book.programmatic || book.path == /obj/item/book/manual/random)
+			continue
+		manuals += list(list("id" = book.id, "title" = html_decode(book.title), "forbidden" = book.forbidden))
+	return list("categories" = GLOB.library_section_names - "Any", "manuals" = manuals)
+
+/obj/machinery/computer/library/checkout/ui_data(mob/user)
+	var/list/books = list()
+	for(var/obj/item/book/book in inventory)
+		books += list(list("ref" = REF(book), "title" = html_decode(book.name), "author" = html_decode(book.author || "Неизвестен")))
+	var/list/loans = list()
+	for(var/datum/borrowbook/loan in checkouts)
+		loans += list(list(
+			"ref" = REF(loan),
+			"title" = html_decode(loan.bookname),
+			"recipient" = html_decode(loan.mobname),
+			"taken" = round((world.time - loan.getdate) / (1 MINUTES)),
+			"due" = round((loan.duedate - world.time) / (1 MINUTES)),
+			"overdue" = world.time >= loan.duedate
+		))
+	find_scanner()
+	return list(
+		"inventory" = books,
+		"checkouts" = loans,
+		"book" = html_decode(buffer_book || ""),
+		"recipient" = html_decode(buffer_mob || ""),
+		"period" = checkoutperiod,
+		"checkout_date" = round(world.time / (1 MINUTES), 0.1),
+		"due_date" = round(world.time / (1 MINUTES) + checkoutperiod, 0.1),
+		"connected" = SSdbcore.IsConnected(),
+		"archive_loaded" = archive_loaded,
+		"archive_error" = archive_error,
+		"archive_books" = archive_books,
+		"page" = page_num,
+		"pages" = num_pages,
+		"results" = num_results,
+		"search_title" = html_decode(query.title || ""),
+		"search_author" = html_decode(query.author || ""),
+		"search_category" = query.category || "Any",
+		"scanner" = !!scanner,
+		"scan" = scanner?.cache ? scanner.cache.library_preview(user) : null,
+		"upload_category" = upload_category,
+		"preview" = preview_book ? library_book_preview(user, preview_book.title, preview_book.author, preview_book.content) : null,
+		"emagged" = !!(obj_flags & EMAGGED),
+		"printing" = bibledelay,
+		"admin" = check_rights_for(user.client, R_ADMIN),
+		"notice" = notice
+	)
+
+/obj/machinery/computer/library/checkout/proc/find_scanner()
+	if(!QDELETED(scanner) && get_dist(src, scanner) <= 9 && scanner.z == z)
 		return
+	scanner = null
+	for(var/obj/machinery/libraryscanner/nearby in range(9, src))
+		scanner = nearby
+		break
 
-	var/dat = {"<meta charset="UTF-8">"}
-	switch(screenstate)
-		if(0)
-			// Main Menu
+/obj/machinery/computer/library/checkout/proc/archive_connected()
+	return SSdbcore.IsConnected()
 
-			dat += {"<ol>
-				<li><A href='?src=[UID()];switchscreen=1'>View General Inventory</A></li>
-				<li><A href='?src=[UID()];switchscreen=2'>View Checked Out Inventory</A></li>
-				<li><A href='?src=[UID()];switchscreen=3'>Check out a Book</A></li>
-				<li><A href='?src=[UID()];switchscreen=4'>Connect to External Archive</A></li>
-				<li><A href='?src=[UID()];switchscreen=5'>Upload New Title to Archive</A></li>
-				<li><A href='?src=[UID()];switchscreen=6'>Print a Bible</A></li>
-				<li><A href='?src=[UID()];switchscreen=7'>Print a Manual</A></li>"}
-			if(obj_flags & EMAGGED)
-				dat += "<li><A href='?src=[UID()];switchscreen=8'>Access the Forbidden Lore Vault</A></li>"
-			dat += "</ol>"
+/obj/machinery/computer/library/checkout/proc/refresh_archive(requested_page)
+	var/request_id = ++archive_request_id
+	if(isnull(requested_page))
+		requested_page = page_num
+	// Keep both SQL queries on the same filters while other actions can yield.
+	var/datum/library_query/search_query = new()
+	search_query.title = query.title
+	search_query.author = query.author
+	search_query.category = query.category
+	archive_books = list()
+	archive_loaded = FALSE
+	archive_error = null
+	if(!archive_connected())
+		archive_error = "Нет связи с внешним архивом. Повторите поиск после подключения."
+		return
+	var/result_count = get_num_results(search_query)
+	if(request_id != archive_request_id)
+		return
+	if(isnull(result_count))
+		archive_error = "Не удалось загрузить архив. Повторите поиск."
+		return
+	var/page_count = CEILING(result_count / LIBRARY_BOOKS_PER_PAGE, 1)
+	requested_page = clamp(requested_page, 1, max(1, page_count))
+	var/list/page_books = get_page(requested_page, search_query)
+	if(request_id != archive_request_id)
+		return
+	if(isnull(page_books) || !archive_connected())
+		archive_error = "Не удалось загрузить архив. Повторите поиск."
+		return
+	var/list/books = list()
+	for(var/datum/cachedbook/book in page_books)
+		books += list(list(
+			"id" = book.id, "title" = html_decode(book.title), "author" = html_decode(book.author),
+			"category" = book.category, "ckey" = ckey(book.ckey), "flagged" = book.flagged
+		))
+	archive_books = books
+	num_results = result_count
+	num_pages = page_count
+	page_num = requested_page
+	archive_loaded = TRUE
 
-			if(src.arcanecheckout)
-				new /obj/item/melee/cultblade/dagger(src.loc)
-				to_chat(user, "<span class='warning'>Your sanity barely endures the seconds spent in the vault's browsing window. The only thing to remind you of this when you stop browsing is a strange looking dagger sitting on the desk. You don't really remember where it came from.</span>")
-				user.visible_message("[user] stares at the blank screen for a few moments, [user.p_their()] expression frozen in fear. When [user.p_they()] finally awaken[user.p_s()] from it, [user.p_they()] look[user.p_s()] a lot older.", 2)
-				src.arcanecheckout = 0
-		if(1)
-			// Inventory
-			dat += "<h3>Inventory</h3>"
-			for(var/obj/item/book/b in inventory)
-				dat += "[b.name] <A href='?src=[UID()];delbook=\ref[b]'>(Delete)</A><BR>"
-			dat += "<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
-		if(2)
-			// Checked Out
-			dat += "<h3>Checked Out Books</h3><BR>"
-			for(var/datum/borrowbook/b in checkouts)
-				var/timetaken = world.time - b.getdate
-				//timetaken *= 10
-				timetaken /= 600
-				timetaken = round(timetaken)
-				var/timedue = b.duedate - world.time
-				//timedue *= 10
-				timedue /= 600
-				if(timedue <= 0)
-					timedue = "<font color=red><b>(OVERDUE)</b> [timedue]</font>"
-				else
-					timedue = round(timedue)
-
-				dat += {"\"[b.bookname]\", Checked out to: [b.mobname]<BR>--- Taken: [timetaken] minutes ago, Due: in [timedue] minutes<BR>
-					<A href='?src=[UID()];checkin=\ref[b]'>(Check In)</A><BR><BR>"}
-			dat += "<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
-		if(3)
-			// Check Out a Book
-
-			dat += {"<h3>Check Out a Book</h3><BR>
-				Book: [src.buffer_book]
-				<A href='?src=[UID()];editbook=1'>\[Edit\]</A><BR>
-				Recipient: [src.buffer_mob]
-				<A href='?src=[UID()];editmob=1'>\[Edit\]</A><BR>
-				Checkout Date : [world.time/600]<BR>
-				Due Date: [(world.time + checkoutperiod)/600]<BR>
-				(Checkout Period: [checkoutperiod] minutes) (<A href='?src=[UID()];increasetime=1'>+</A>/<A href='?src=[UID()];decreasetime=1'>-</A>)
-				<A href='?src=[UID()];checkout=1'>(Commit Entry)</A><BR>
-				<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"}
-		if(4)
-			dat += "<h3>External Archive</h3>"
+/obj/machinery/computer/library/checkout/ui_act(action, list/params, datum/tgui/ui)
+	if(..())
+		return
+	var/mob/user = ui.user
+	add_fingerprint(user)
+	switch(action)
+		if("set_book")
+			buffer_book = sanitize(copytext(params["value"], 1, MAX_MESSAGE_LEN))
+		if("set_recipient")
+			buffer_mob = sanitize(copytext(params["value"], 1, MAX_NAME_LEN))
+		if("set_period")
+			var/period = text2num("[params["value"]]")
+			if(isnull(period))
+				return
+			checkoutperiod = clamp(round(period), 1, 60)
+		if("checkout")
+			if(!length(buffer_book) || !length(buffer_mob))
+				return
+			var/datum/borrowbook/loan = new()
+			loan.bookname = buffer_book
+			loan.mobname = buffer_mob
+			loan.getdate = world.time
+			loan.duedate = world.time + checkoutperiod MINUTES
+			checkouts += loan
+			notice = "Выдача книги зарегистрирована."
+		if("checkin")
+			var/datum/borrowbook/loan = locate(params["ref"]) in checkouts
+			if(!loan)
+				return
+			checkouts -= loan
+			qdel(loan)
+		if("remove_inventory")
+			var/obj/item/book/book = locate(params["ref"]) in inventory
+			if(!book)
+				return
+			inventory -= book
+		if("search")
+			query.title = sanitize(copytext(params["title"], 1, MAX_MESSAGE_LEN))
+			query.author = sanitize(copytext(params["author"], 1, MAX_NAME_LEN))
+			query.category = params["category"] in GLOB.library_section_names ? params["category"] : null
+			if(query.category == "Any")
+				query.category = null
+			refresh_archive(1)
+		if("page")
+			var/page = text2num("[params["value"]]")
+			if(isnull(page))
+				return
+			refresh_archive(clamp(round(page), 1, max(1, num_pages)))
+		if("preview", "order")
+			var/id = params["id"]
+			if(action == "order" && !id)
+				id = tgui_input_number(user, "Введите SS¹³BN книги:", "Заказ книги", min_value = 1)
+				if(!id || !ui || ui.status != UI_INTERACTIVE)
+					return
+			var/datum/cachedbook/book = get_printable_book(id)
+			if(!book)
+				return
+			if(action == "preview")
+				preview_book = book
+			else
+				print_book(book)
+		if("close_preview")
+			preview_book = null
+		if("flag")
 			if(!SSdbcore.IsConnected())
-				dat += "<font color=red><b>ERROR</b>: Unable to contact External Archive. Please contact your system administrator for assistance.</font>"
-			else
-				num_results = src.get_num_results()
-				num_pages = CEILING(num_results/LIBRARY_BOOKS_PER_PAGE, 1)
-				dat += {"<ul>
-					<li><A href='?src=[UID()];id=-1'>(Order book by SS<sup>13</sup>BN)</A></li>
-				</ul>"}
-				var/pagelist = get_pagelist()
+				return
+			var/datum/cachedbook/book = getBookByID(params["id"])
+			if(!istype(book) || book.programmatic)
+				return
+			if(tgui_alert(user, "Пожаловаться на недопустимое содержимое книги «[html_decode(book.title)]»?", "Жалоба на книгу", list("Да", "Нет")) != "Да")
+				return
+			if(!ui || ui.status != UI_INTERACTIVE)
+				return
+			GLOB.library_catalog.flag_book_by_id(user, book.id)
+			refresh_archive()
+		if("delete", "delete_author")
+			if(!check_rights_for(user.client, R_ADMIN) || !SSdbcore.IsConnected())
+				return
+			var/datum/cachedbook/book = getBookByID(params["id"])
+			if(!istype(book) || book.programmatic)
+				return
+			var/author_ckey = ckey(book.ckey)
+			var/prompt = action == "delete" ? "Удалить книгу «[html_decode(book.title)]»?" : "Удалить все книги игрока [author_ckey]?"
+			if(tgui_alert(user, "[prompt] Это действие необратимо.", "Удаление из архива", list("Удалить", "Отмена")) != "Удалить")
+				return
+			if(!check_rights_for(user.client, R_ADMIN) || !ui || ui.status != UI_INTERACTIVE)
+				return
+			var/sql = action == "delete" ? "DELETE FROM [format_table_name("library")] WHERE id=:id" : "DELETE FROM [format_table_name("library")] WHERE ckey=:ckey"
+			var/list/sql_params = action == "delete" ? list("id" = text2num(book.id)) : list("ckey" = author_ckey)
+			var/datum/db_query/delete_query = SSdbcore.NewQuery(sql, sql_params)
+			if(!delete_query.warn_execute())
+				qdel(delete_query)
+				return
+			var/affected = delete_query.affected
+			qdel(delete_query)
+			// Invalidate cached content as well as the visible search results.
+			for(var/cached_id in GLOB.library_catalog.cached_books.Copy())
+				var/datum/cachedbook/cached = GLOB.library_catalog.cached_books[cached_id]
+				if(!cached.programmatic && ((action == "delete" && "[cached.id]" == "[book.id]") || (action == "delete_author" && ckey(cached.ckey) == author_ckey)))
+					GLOB.library_catalog.cached_books -= cached_id
+			preview_book = null
+			log_admin("LIBRARY: [key_name(user)] deleted [affected] book(s), action=[action], id=[book.id], author=[author_ckey].")
+			message_admins("[key_name_admin(user)] удалил книги из библиотеки: [affected] шт., автор [author_ckey].")
+			refresh_archive()
+		if("set_upload_category")
+			if(!(params["value"] in GLOB.library_section_names) || params["value"] == "Any")
+				return
+			upload_category = params["value"]
+		if("set_upload_author")
+			find_scanner()
+			if(!scanner?.cache)
+				return
+			scanner.cache.author = sanitize(copytext(params["value"], 1, MAX_NAME_LEN))
+		if("upload")
+			find_scanner()
+			var/obj/item/book/book = scanner?.cache
+			if(!book || book.has_drm || !SSdbcore.IsConnected())
+				return
+			// Snapshot the reviewed content before the confirmation dialog yields.
+			var/title = book.title || book.name
+			var/author = book.author || "Неизвестен"
+			var/content = book.dat
+			var/category = upload_category
+			if(tgui_alert(user, "Загрузить «[html_decode(title)]» в общий архив?", "Загрузка книги", list("Загрузить", "Отмена")) != "Загрузить")
+				return
+			if(!ui || ui.status != UI_INTERACTIVE || !SSdbcore.IsConnected())
+				return
+			var/datum/db_query/upload_query = SSdbcore.NewQuery({"
+				INSERT INTO [format_table_name("library")] (author, title, content, category, ckey, flagged, datetime, round_id_created)
+				VALUES (:author, :title, :content, :category, :ckey, 0, Now(), :round_id)"}, list(
+				"author" = author, "title" = title, "content" = content, "category" = category,
+				"round_id" = GLOB.round_id, "ckey" = user.ckey
+			))
+			if(!upload_query.warn_execute())
+				qdel(upload_query)
+				return
+			qdel(upload_query)
+			log_admin("[key_name(user)] uploaded the book titled [title], [length(content)] characters in length")
+			message_admins("[key_name_admin(user)] has uploaded the book titled [title], [length(content)] characters in length")
+			notice = "Книга загружена в архив."
+			archive_loaded = FALSE
+			archive_request_id++
+		if("print_bible")
+			if(bibledelay)
+				return
+			var/obj/item/storage/book/bible/bible = new(loc)
+			if(GLOB.bible_icon_state && GLOB.bible_item_state)
+				bible.icon_state = GLOB.bible_icon_state
+				bible.item_state = GLOB.bible_item_state
+				bible.name = GLOB.bible_name
+				bible.deity_name = GLOB.deity
+			start_print_cooldown(6 SECONDS)
+		if("forbidden_lore")
+			if(!(obj_flags & EMAGGED))
+				return
+			if(tgui_alert(user, "EldritchArtifacts Inc. не несёт ответственности за потерю рассудка. Открыть хранилище запретных знаний?", "Хранилище запретных знаний", list("Открыть", "Отмена")) != "Открыть")
+				return
+			if(!ui || ui.status != UI_INTERACTIVE || !(obj_flags & EMAGGED))
+				return
+			new /obj/item/melee/cultblade/dagger(loc)
+			to_chat(user, span_warning("Ваш разум едва выдерживает секунды, проведённые в хранилище. На столе лежит странный кинжал. Вы не помните, откуда он взялся."))
+			user.visible_message("[user] несколько мгновений смотрит на пустой экран, застыв от ужаса. Придя в себя, [user] выглядит заметно старше.")
+		else
+			return FALSE
+	return TRUE
 
-				dat += {"<h2>Search Settings</h2><br />
-					<A href='?src=[UID()];settitle=1'>Filter by Title: [query.title]</A><br />
-					<A href='?src=[UID()];setcategory=1'>Filter by Category: [query.category]</A><br />
-					<A href='?src=[UID()];setauthor=1'>Filter by Author: [query.author]</A><br />
-					<A href='?src=[UID()];search=1'>\[Start Search\]</A><br />"}
-				dat += pagelist
+/obj/machinery/computer/library/checkout/proc/get_printable_book(id)
+	if(!id)
+		return
+	var/datum/cachedbook/cached = GLOB.library_catalog.cached_books["[id]"]
+	if(!cached?.programmatic && !SSdbcore.IsConnected())
+		notice = "Нет связи с внешним архивом."
+		return
+	var/datum/cachedbook/book = getBookByID(id)
+	if(!istype(book) || book.path == /obj/item/book/manual/random)
+		notice = "Книга не найдена."
+		return
+	if(book.forbidden == 1 || (book.forbidden == 2 && !(obj_flags & EMAGGED)))
+		notice = "Печать этой книги запрещена."
+		return
+	return book
 
-				dat += {"<form name='pagenum' action='?src=[UID()]' method='get'>
-										<input type='hidden' name='src' value='[UID()]'>
-										<input type='text' name='pagenum' value='[page_num]' maxlength="5" size="5">
-										<input type='submit' value='Jump To Page'>
-							</form>"}
+/obj/machinery/computer/library/checkout/proc/print_book(datum/cachedbook/book)
+	if(bibledelay)
+		return
+	start_print_cooldown(book.programmatic ? 2 SECONDS : 6 SECONDS)
+	make_external_book(book)
 
-				dat += {"<table border=\"0\">
-					<tr>
-						<td>Author</td>
-						<td>Title</td>
-						<td>Category</td>
-						<td>Controls</td>
-					</tr>"}
-
-				for(var/datum/cachedbook/CB in get_page(page_num))
-					var/author = CB.author
-					var/controls =  "<A href='?src=[UID()];id=[CB.id]'>\[Order\]</A>"
-					controls += {" <A href="?src=[UID()];flag=[CB.id]">\[Flag[CB.flagged ? "ged" : ""]\]</A>"}
-					if(check_rights(R_ADMIN, 0))
-						controls +=  " <A style='color:red' href='?src=[UID()];del=[CB.id]'>\[Delete\]</A>"
-						author += " (<A style='color:red' href='?src=[UID()];delbyckey=[ckey(CB.ckey)]'>[ckey(CB.ckey)])</A>)"
-					dat += {"<tr>
-						<td>[author]</td>
-						<td>[CB.title]</td>
-						<td>[CB.category]</td>
-						<td>[controls]</td>
-					</tr>"}
-
-				dat += "</table><br />[pagelist]"
-
-			dat += "<br /><A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
-		if(5)
-			dat += "<h3>Upload a New Title</h3>"
-			if(!scanner)
-				for(var/obj/machinery/libraryscanner/S in range(9))
-					scanner = S
-					break
-			if(!scanner)
-				dat += "<FONT color=red>No scanner found within wireless network range.</FONT><BR>"
-			else if(!scanner.cache)
-				dat += "<FONT color=red>No data found in scanner memory.</FONT><BR>"
-			else
-
-				dat += {"<TT>Data marked for upload...</TT><BR>
-					<TT>Title: </TT>[scanner.cache.name]<BR>"}
-				if(!scanner.cache.author)
-					scanner.cache.author = "Anonymous"
-
-				dat += {"<TT>Author: </TT><A href='?src=[UID()];uploadauthor=1'>[scanner.cache.author]</A><BR>
-					<TT>Category: </TT><A href='?src=[UID()];uploadcategory=1'>[upload_category]</A><BR>
-					<A href='?src=[UID()];upload=1'>\[Upload\]</A><BR>"}
-			dat += "<A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
-		if(7)
-			dat += "<H3>Print a Manual</H3>"
-			dat += "<table>"
-
-			var/list/forbidden = list(
-				/obj/item/book/manual/random
-			)
-
-			if(obj_flags & EMAGGED)
-				forbidden |= /obj/item/book/manual/nuclear
-
-			var/manualcount = 1
-			var/obj/item/book/manual/M = null
-
-			for(var/manual_type in subtypesof(/obj/item/book/manual))
-				if(!(manual_type in forbidden))
-					M = new manual_type()
-					dat += "<tr><td><A href='?src=[UID()];manual=[manualcount]'>[M.title]</A></td></tr>"
-					QDEL_NULL(M)
-				manualcount++
-			dat += "</table>"
-			dat += "<BR><A href='?src=[UID()];switchscreen=0'>(Return to main menu)</A><BR>"
-
-		if(8)
-
-			dat += {"<h3>Accessing Forbidden Lore Vault v 1.3</h3>
-				Are you absolutely sure you want to proceed? EldritchArtifacts Inc. takes no responsibilities for loss of sanity resulting from this action.<p>
-				<A href='?src=[UID()];arccheckout=1'>Yes.</A><BR>
-				<A href='?src=[UID()];switchscreen=0'>No.</A><BR>"}
-
-	var/datum/browser/B = new /datum/browser(user, "library", "Book Inventory Management")
-	B.set_content(dat)
-	B.open()
+/obj/machinery/computer/library/checkout/proc/start_print_cooldown(delay)
+	bibledelay = TRUE
+	addtimer(VARSET_CALLBACK(src, bibledelay, FALSE), delay)
 
 /obj/machinery/computer/library/checkout/emag_act(mob/user)
 	. = ..()
 	if(obj_flags & EMAGGED)
 		return
-	log_admin("[key_name(usr)] emagged [src] at [AREACOORD(src)]")
+	log_admin("[key_name(user)] emagged [src] at [AREACOORD(src)]")
 	obj_flags |= EMAGGED
-	to_chat(user, "<span class='notice'>You override the library computer's printing restrictions.</span>")
+	to_chat(user, span_notice("Вы снимаете ограничения на печать библиотечного компьютера."))
+	SStgui.update_uis(src)
 	return TRUE
 
-/obj/machinery/computer/library/checkout/attackby(obj/item/W as obj, mob/user as mob)
-	if(default_unfasten_wrench(user, W))
+/obj/machinery/computer/library/checkout/attackby(obj/item/item, mob/user)
+	if(default_unfasten_wrench(user, item))
 		add_fingerprint(user)
 		power_change()
 		return
-	if(istype(W, /obj/item/barcodescanner))
+	if(istype(item, /obj/item/barcodescanner))
 		add_fingerprint(user)
-		var/obj/item/barcodescanner/scanner = W
-		scanner.computer = src
-		to_chat(user, "[scanner]'s associated machine has been set to [src].")
-		audible_message("[src] lets out a low, short blip.", hearing_distance = 2)
-		return 1
-	else
-		return ..()
+		var/obj/item/barcodescanner/barcode = item
+		barcode.computer = src
+		to_chat(user, span_notice("[barcode] теперь привязан к [src]."))
+		audible_message("[src] издаёт короткий тихий сигнал.", hearing_distance = 2)
+		return TRUE
+	return ..()
 
-/obj/machinery/computer/library/checkout/Topic(href, href_list)
-	if(..())
-		usr << browse(null, "window=library")
-		onclose(usr, "library")
-		return 1
-
-	if(href_list["pagenum"])
-		if(!num_pages)
-			page_num = 1
-		else
-			var/pn = text2num(href_list["pagenum"])
-			if(!isnull(pn))
-				page_num = clamp(pn, 1, num_pages)
-
-	if(href_list["page"])
-		if(num_pages == 0)
-			page_num = 1
-		else
-			page_num = clamp(text2num(href_list["page"]), 1, num_pages)
-	if(href_list["settitle"])
-		var/newtitle = input("Enter a title to search for:") as text|null
-		if(newtitle)
-			query.title = sanitize(newtitle)
-		else
-			query.title = null
-	if(href_list["setcategory"])
-		var/newcategory = input("Choose a category to search for:") in (list("Any") + GLOB.library_section_names)
-		if(newcategory == "Any")
-			query.category = null
-		else if(newcategory)
-			query.category = sanitize(newcategory)
-	if(href_list["setauthor"])
-		var/newauthor = input("Enter an author to search for:") as text|null
-		if(newauthor)
-			query.author = sanitize(newauthor)
-		else
-			query.author = null
-
-	if(href_list["search"])
-		num_results = src.get_num_results()
-		num_pages = CEILING(num_results/LIBRARY_BOOKS_PER_PAGE, 1)
-		page_num = 1
-
-		screenstate = 4
-	if(href_list["del"])
-		if(!check_rights(R_ADMIN))
-			return
-		var/datum/cachedbook/target = getBookByID(href_list["del"]) // Sanitized in getBookByID
-		var/ans = alert(usr, "Are you sure you wish to delete \"[target.title]\", by [target.author]? This cannot be undone.", "Library System", "Yes", "No")
-		if(ans=="Yes")
-			var/datum/db_query/query = SSdbcore.NewQuery("DELETE FROM [format_table_name("library")] WHERE id=:id", list(
-				"id" = text2num(target.id)
-			))
-			if(!query.warn_execute())
-				qdel(query)
-				return
-			qdel(query)
-			log_admin("LIBRARY: [key_name(usr)] has deleted \"[target.title]\", by [target.author] ([target.ckey])!")
-			message_admins("[key_name_admin(usr)] has deleted \"[target.title]\", by [target.author] ([target.ckey])!")
-			src.updateUsrDialog()
-			return
-
-	if(href_list["delbyckey"])
-		if(!check_rights(R_ADMIN))
-			return
-		var/tckey = ckey(href_list["delbyckey"])
-		var/ans = alert(usr,"Are you sure you wish to delete all books by [tckey]? This cannot be undone.", "Library System", "Yes", "No")
-		if(ans=="Yes")
-			var/datum/db_query/query = SSdbcore.NewQuery("DELETE FROM [format_table_name("library")] WHERE ckey=:ckey", list(
-				"ckey" = tckey
-			))
-			if(!query.warn_execute())
-				qdel(query)
-				return
-
-			if(query.affected == 0)
-				to_chat(usr, "<span class='danger'>Unable to find any matching rows.</span>")
-				qdel(query)
-				return
-			qdel(query)
-			log_admin("LIBRARY: [key_name(usr)] has deleted [query.affected] books written by [tckey]!")
-			message_admins("[key_name_admin(usr)] удалил книги автора [tckey] ([query.affected] шт.).")
-			src.updateUsrDialog()
-			return
-
-	if(href_list["flag"])
-		if(!SSdbcore.IsConnected())
-			alert("Connection to Archive has been severed. Aborting.")
-			return
-		var/id = href_list["flag"]
-		if(id)
-			var/datum/cachedbook/B = getBookByID(id)
-			if(B)
-				if((input(usr, "Are you sure you want to flag [B.title] as having inappropriate content?", "Flag Book #[B.id]") in list("Yes", "No")) == "Yes")
-					GLOB.library_catalog.flag_book_by_id(usr, id)
-
-	if(href_list["switchscreen"])
-		switch(href_list["switchscreen"])
-			if("0")
-				screenstate = 0
-			if("1")
-				screenstate = 1
-			if("2")
-				screenstate = 2
-			if("3")
-				screenstate = 3
-			if("4")
-				screenstate = 4
-			if("5")
-				screenstate = 5
-			if("6")
-				if(!bibledelay)
-
-					var/obj/item/storage/book/bible/B = new /obj/item/storage/book/bible(src.loc)
-					if(GLOB && (GLOB.bible_icon_state && GLOB.bible_item_state) )
-						B.icon_state = GLOB.bible_icon_state
-						B.item_state = GLOB.bible_item_state
-						B.name = GLOB.bible_name
-						B.deity_name = GLOB.deity
-
-					bibledelay = 1
-					spawn(60)
-						bibledelay = 0
-
-				else
-					visible_message("<b>[src]</b>'s monitor flashes, \"Bible printer currently unavailable, please wait a moment.\"")
-
-			if("7")
-				screenstate = 7
-			if("8")
-				screenstate = 8
-	if(href_list["arccheckout"])
-		if(obj_flags & EMAGGED)
-			src.arcanecheckout = 1
-		src.screenstate = 0
-	if(href_list["increasetime"])
-		checkoutperiod += 1
-	if(href_list["decreasetime"])
-		checkoutperiod -= 1
-		if(checkoutperiod < 1)
-			checkoutperiod = 1
-	if(href_list["editbook"])
-		buffer_book = copytext(sanitize(input("Enter the book's title:") as text|null),1,MAX_MESSAGE_LEN)
-	if(href_list["editmob"])
-		buffer_mob = copytext(sanitize(input("Enter the recipient's name:") as text|null),1,MAX_NAME_LEN)
-	if(href_list["checkout"])
-		var/datum/borrowbook/b = new /datum/borrowbook
-		b.bookname = sanitize(buffer_book)
-		b.mobname = sanitize(buffer_mob)
-		b.getdate = world.time
-		b.duedate = world.time + (checkoutperiod * 600)
-		checkouts.Add(b)
-	if(href_list["checkin"])
-		var/datum/borrowbook/b = locate(href_list["checkin"])
-		checkouts.Remove(b)
-	if(href_list["delbook"])
-		var/obj/item/book/b = locate(href_list["delbook"])
-		inventory.Remove(b)
-	if(href_list["uploadauthor"])
-		var/newauthor = copytext(sanitize(input("Enter the author's name: ") as text|null),1,MAX_MESSAGE_LEN)
-		if(newauthor && scanner)
-			scanner.cache.author = newauthor
-	if(href_list["uploadcategory"])
-		var/newcategory = input("Choose a category: ") in list("Fiction", "Non-Fiction", "Adult", "Reference", "Religion")
-		if(newcategory)
-			upload_category = newcategory
-	if(href_list["upload"])
-		if(scanner)
-			if(scanner.cache)
-				var/choice = input("Are you certain you wish to upload this title to the Archive?") in list("Confirm", "Abort")
-				if(choice == "Confirm")
-					if(!SSdbcore.IsConnected())
-						alert("Connection to Archive has been severed. Aborting.")
-					else
-						var/datum/db_query/query = SSdbcore.NewQuery({"
-							INSERT INTO [format_table_name("library")] (author, title, content, category, ckey, flagged, datetime, round_id_created)
-							VALUES (:author, :title, :content, :category, :ckey, 0, Now(), :round_id)"}, list(
-								"author" = scanner.cache.author,
-								"title" = scanner.cache.name,
-								"content" = scanner.cache.dat,
-								"category" = upload_category,
-								"round_id" = GLOB.round_id,
-								"ckey" = usr.ckey
-							))
-
-						if(!query.warn_execute())
-							qdel(query)
-							return
-
-						qdel(query)
-						log_admin("[usr.name]/[usr.key] has uploaded the book titled [scanner.cache.name], [length(scanner.cache.dat)] characters in length")
-						message_admins("[key_name_admin(usr)] has uploaded the book titled [scanner.cache.name], [length(scanner.cache.dat)] characters in length")
-
-	if(href_list["id"])
-		if(href_list["id"]=="-1")
-			href_list["id"] = input("Enter your order:") as null|num
-			if(!href_list["id"])
-				return
-
-		if(!SSdbcore.IsConnected())
-			alert("Connection to Archive has been severed. Aborting.")
-			return
-
-		var/datum/cachedbook/newbook = getBookByID(href_list["id"]) // Sanitized in getBookByID
-		if(!newbook)
-			alert("No book found")
-			return
-		if((newbook.forbidden == 2 && !(obj_flags & EMAGGED)) || newbook.forbidden == 1)
-			alert("This book is forbidden and cannot be printed.")
-			return
-
-		if(bibledelay)
-			visible_message("<b>[src]</b>'s monitor flashes, \"Printer unavailable. Please allow a short time before attempting to print.\"")
-		else
-			bibledelay = 1
-			spawn(60)
-				bibledelay = 0
-			make_external_book(newbook)
-	if(href_list["manual"])
-		if(!href_list["manual"]) return
-		var/bookid = href_list["manual"]
-
-		if(!SSdbcore.IsConnected())
-			alert("Connection to Archive has been severed. Aborting.")
-			return
-
-		var/datum/cachedbook/newbook = getBookByID("M[bookid]")
-		if(!newbook)
-			alert("No book found")
-			return
-		if((newbook.forbidden == 2 && !(obj_flags & EMAGGED) ) || newbook.forbidden == 1)
-			alert("This book is forbidden and cannot be printed.")
-			return
-
-		if(bibledelay)
-			for(var/mob/V in hearers(src))
-				V.show_message("<b>[src]</b>'s monitor flashes, \"Printer unavailable. Please allow a short time before attempting to print.\"")
-		else
-			bibledelay = TRUE
-			addtimer(VARSET_CALLBACK(src, bibledelay, FALSE), 2 SECONDS)
-			make_external_book(newbook)
-
-	src.add_fingerprint(usr)
-	src.interact(usr)
-	return
-
-/*
- * Library Scanner
- */
-
-/obj/machinery/computer/library/checkout/proc/make_external_book(var/datum/cachedbook/newbook)
+/obj/machinery/computer/library/checkout/proc/make_external_book(datum/cachedbook/newbook)
 	if(!newbook || !newbook.id)
 		return
-	var/obj/item/book/B = new newbook.path(loc)
-
+	var/obj/item/book/book = new newbook.path(loc)
 	if(!newbook.programmatic)
-		B.name = "Book: [newbook.title]"
-		B.title = newbook.title
-		B.author = newbook.author
-		B.dat = newbook.content
-		B.icon_state = "book[rand(1,16)]"
-		B.has_drm = TRUE
-	visible_message("[src]'s printer hums as it produces a completely bound book. How did it do that?")
+		book.name = "Book: [newbook.title]"
+		book.title = newbook.title
+		book.author = newbook.author
+		book.dat = newbook.content
+		book.icon_state = "book[rand(1,16)]"
+		book.has_drm = TRUE
+	visible_message("Принтер [src] гудит и выдаёт готовую книгу в переплёте. Как ему это удалось?")
