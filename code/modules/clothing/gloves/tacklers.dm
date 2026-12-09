@@ -52,7 +52,8 @@
 /// Use the existing component when the wearer can already tackle, without resetting its cooldown.
 /obj/item/clothing/gloves/tackler/proc/grant_tackler_component(mob/living/carbon/human/wearer, obj/item/source) // Bluemoon ADD
 	var/datum/component/tackler/granted = wearer.LoadComponent(/datum/component/tackler, tackle_stam_cost, base_knockdown, tackle_range, tackle_speed, skill_mod, min_distance)
-	granted?.set_tackle_equipment(source, src)
+	if(granted)
+		granted.tackle_equipment = source
 	return granted
 
 /obj/item/clothing/gloves/tackler/equipped(mob/user, slot)

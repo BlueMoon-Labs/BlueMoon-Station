@@ -98,9 +98,9 @@
 	icon_mask = 'icons/mob/clothing/mask_vox.dmi'
 
 //Вокс получает пиздюлей сильнее
-	burnmod = 1.3
-	heatmod = 1.3
-	brutemod = 1.3
+	burnmod = 1.1
+	heatmod = 1.1
+	brutemod = 1.1
 //Но и лапками дерёт морды в кровь
 	punchdamagelow = 5
 	punchdamagehigh = 10
@@ -114,7 +114,6 @@
 
 	//languagewhitelist = list("Vox-Pidgin")
 	no_equip = list() // Bluemoon EDIT: Разрешаем перчатки и развёртывание рукавиц MOD.
-	siemens_coeff = 0.6 // Ток бьёт слабее, но оглушает как обычно.
 	species_language_holder = /datum/language_holder/vox // Воксы изначально знают свой язык
 
 	species_traits = list(HAS_BONE,HAS_FLESH,EYECOLOR,LIPS,HAIR,FACEHAIR,NOAROUSAL) // Bluemoon EDIT
@@ -123,7 +122,7 @@
 
 	ass_image = 'icons/ass/asslizard.png'
 
-//Форсим стандартные цвета, кривые ноги и морду. Добавляем такл.
+//Форсим стандартные цвета, кривые ноги и морду.
 /datum/species/mammal/vox/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
 	C.dna.features["mam_tail"] = resolve_vox_tail_style(C.dna.features["mam_tail"]) // Bluemoon EDIT
 	if(C.dna.features["legs"] != "Digitigrade")
@@ -141,32 +140,14 @@
 		C.grow_vox_tail()
 	C.update_body()
 
-	var/datum/component/tackler/T = C.LoadComponent(/datum/component/tackler)
-	T.innate_vox_tackle = TRUE // Bluemoon EDIT: Equipped tackle gloves take precedence over this profile.
-	if(!T.tackle_equipment)
-		T.apply_innate_vox_tackle_profile()
-	C.physiology.siemens_coeff *= siemens_coeff
 	C.AddComponent(/datum/component/vox_junk_diet) // Bluemoon ADD
 	return ..()
 
 /datum/species/mammal/vox/on_species_loss(mob/living/carbon/C, datum/species/new_species, pref_load) // Bluemoon EDIT
-
 	if(!istype(new_species, /datum/species/mammal/vox)) // Bluemoon ADD
 		qdel(C.get_bodypart(BODY_ZONE_TAIL))
 	qdel(C.GetComponent(/datum/component/vox_junk_diet)) // Bluemoon ADD
-	var/datum/component/tackler/T = C.GetComponent(/datum/component/tackler) // Bluemoon EDIT
-	if(T?.innate_vox_tackle)
-		T.innate_vox_tackle = FALSE
-		if(!T.tackle_equipment)
-			qdel(T)
-	if(ishuman(C))
-		var/mob/living/carbon/human/H = C
-		H.physiology?.siemens_coeff /= siemens_coeff // при удалении моба physiology уже снята
 	return ..()
-
-/datum/component/tackler/proc/apply_innate_vox_tackle_profile() // Bluemoon ADD
-	// Без перчаток сохраняем потолок пассивного захвата даже с бронёй и против пьяных.
-	set_tackle_profile(25, 2.5 SECONDS, range = 4, speed = 0.9, skill_mod = 1, min_distance = 2, max_roll = 4)
 
 /datum/species/mammal/vox/get_unarmed_attack_sharpness(mob/living/carbon/human/user, attack_verb) // Bluemoon ADD
 	if(attack_verb != ATTACK_EFFECT_CLAW || user.gloves)

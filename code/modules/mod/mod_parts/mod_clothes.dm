@@ -156,7 +156,7 @@
 	. = ..()
 
 /obj/item/clothing/mod_part/gloves/proc/clear_mod_tackler_component()
-	if(!QDELETED(gloves_tackler)) // Bluemoon EDIT: Removing the MOD profile must not remove an innate tackle.
+	if(!QDELETED(gloves_tackler)) // Bluemoon EDIT: Only release the profile owned by these gauntlets.
 		gloves_tackler.release_tackle_equipment(src)
 	gloves_tackler = null
 
