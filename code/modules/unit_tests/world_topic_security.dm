@@ -165,6 +165,7 @@
 	TEST_ASSERT_EQUAL(second.runs, 2, "Ошибка не должна оставлять блокировку привязок занятой")
 	var/source = read_source_file("modular_bluemoon/code/datums/world_topic.dm")
 	var/body = _extract_proc_body(source, "/datum/world_topic/decertify_by_ckey/Run(", "\n/datum/")
-	TEST_ASSERT(findtext(body, "WHERE ckey = :ckey AND discord_id IS NOT NULL") && !findtext(body, "AND discord_id = :discord_id"), "Снятие привязки по ckey удаляет все подтверждённые записи и сохраняет новые неподтверждённые токены")
+	var/delete_query = "\"DELETE FROM \[format_table_name(\"discord_links\")\] WHERE ckey = :ckey AND discord_id IS NOT NULL\""
+	TEST_ASSERT(findtext(body, delete_query), "Снятие привязки по ckey удаляет все подтверждённые записи и сохраняет новые неподтверждённые токены")
 	var/world_source = read_source_file("code/game/world.dm")
 	TEST_ASSERT(findtext(world_source, "command.Execute(params)") && !findtext(world_source, "command.Run(params)"), "Внешний API обязан использовать блокировку для всех изменений привязок")

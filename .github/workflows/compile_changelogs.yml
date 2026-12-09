@@ -60,11 +60,23 @@ jobs:
         run: |
           python tools/ss13_genchangelog.py html/changelogs
 
+      # Use the same changelog App as Make changelogs to run PR checks automatically.
+      - name: "Create changelog App token"
+        if: steps.value_holder.outputs.ACTIONS_ENABLED && vars.CHANGELOG_APP_CLIENT_ID != ''
+        id: changelog_app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CHANGELOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CHANGELOG_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: "Create pull request"
         if: steps.value_holder.outputs.ACTIONS_ENABLED
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.changelog_app.outputs.token || github.token }}
+          sign-commits: true
           branch: auto/changelog-compile
           delete-branch: true
           base: master

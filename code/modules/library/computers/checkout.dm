@@ -278,7 +278,7 @@
 				return
 			qdel(upload_query)
 			log_admin("[key_name(user)] uploaded the book titled [title], [length(content)] characters in length")
-			message_admins("[key_name_admin(user)] has uploaded the book titled [html_encode(html_decode(title))], [length(content)] characters in length")
+			message_admins("[key_name_admin(user)] загрузил в архив книгу «[html_encode(html_decode(title))]» (символов: [length(content)]).")
 			notice = "Книга загружена в архив."
 			archive_loaded = FALSE
 			archive_request_id++
