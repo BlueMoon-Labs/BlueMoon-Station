@@ -82,6 +82,8 @@ GLOBAL_LIST(topic_status_cache)
 		return
 
 	LoadBans()
+	if(CONFIG_GET(flag/sql_donators))
+		load_donators_from_db()
 	initialize_global_loadout_items()
 	initialize_global_whitelist_cache()
 	reload_custom_roundstart_items_list()//Cit change - loads donator items. Remind me to remove when I port over bay's loadout system

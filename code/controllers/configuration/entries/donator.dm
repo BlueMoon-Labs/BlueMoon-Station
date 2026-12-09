@@ -23,6 +23,10 @@
 
 /datum/config_entry/multi_keyed_flag/donator_group/tier_3_donators
 
+/// Optional MariaDB-backed subscriber and sponsor roles.
+/datum/config_entry/flag/sql_donators
+	protection = CONFIG_ENTRY_LOCKED
+
 /// Private AES-256-GCM key, kept in the server-only donator config.
 /datum/config_entry/string/loadout_ckey_secret
 	default = ""
