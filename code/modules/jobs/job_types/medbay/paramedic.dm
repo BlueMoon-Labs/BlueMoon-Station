@@ -24,6 +24,7 @@
 		"Para-Stud",
 		"Paw-Licking Paramedic",
 		"Paw-Slut Paramedic",
+		"Paw Slave Paramedic",
 		"Search and Rescue Technician",
 		)
 

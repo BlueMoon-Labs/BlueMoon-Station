@@ -32,6 +32,7 @@
 		"Paranormalist",
 		"Paw-Licking Chaplain",
 		"Paw-Slut Chaplain",
+		"Paw Slave Chaplain",
 		"Pontiff",
 		"Pope",
 		"Preacher",

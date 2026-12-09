@@ -31,6 +31,7 @@
 		"Master-at-Arms",
 		"Paw-Licking Warden",
 		"Paw-Slut Warden",
+		"Paw Slave Warden",
 		"Prison Administrator",
 		"Prison Chief",
 		"SAARE Supervisor",

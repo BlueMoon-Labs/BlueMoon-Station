@@ -22,6 +22,7 @@
 		"Gumshoe",
 		"Paw-Licking Detective",
 		"Paw-Slut Detective",
+		"Paw Slave Detective",
 		"Private Eye",
 		"Private Investigator",
 		"Prosecutor",

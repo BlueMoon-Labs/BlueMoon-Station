@@ -25,6 +25,7 @@
 		"Pathologist",
 		"Paw-Licking Medical Doctor",
 		"Paw-Slut Medical Doctor",
+		"Paw Slave Medical Doctor",
 		"Physician",
 		"Psychiatrist",
 		"Surgeon",

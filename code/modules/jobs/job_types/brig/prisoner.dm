@@ -16,6 +16,7 @@ GLOBAL_LIST_EMPTY(roundstart_prisoners)
 		"Security Slave",
 		"Paw-Licking Prisoner",
 		"Paw-Slut Prisoner",
+		"Paw Slave Prisoner",
 		"Protective Custody Prisoner",
 		"Minimum Security Prisoner",
 		"Low Security Prisoner",

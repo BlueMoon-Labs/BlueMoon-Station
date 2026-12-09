@@ -53,6 +53,7 @@
 		"Palmist",
 		"Paw-Licking Entertainer",
 		"Paw-Slut Entertainer",
+		"Paw Slave Entertainer",
 		"Perfomer",
 		"Performer",
 		"Personal Physician",

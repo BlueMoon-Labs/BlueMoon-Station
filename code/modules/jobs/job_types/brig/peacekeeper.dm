@@ -22,6 +22,7 @@
 		"Low-Quality Product",
 		"Paw-Licking Peacekeeper",
 		"Paw-Slut Peacekeeper",
+		"Paw Slave Peacekeeper",
 		"Recruit",
 		"Rookie",
 		"Russian Officer",

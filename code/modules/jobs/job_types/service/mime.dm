@@ -16,6 +16,7 @@
 		"Pantomime",
 		"Paw-Licking Mime",
 		"Paw-Slut Mime",
+		"Paw Slave Mime",
 		"Sexy Mime"
 		)
 

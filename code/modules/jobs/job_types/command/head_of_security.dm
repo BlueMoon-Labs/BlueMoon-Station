@@ -34,6 +34,7 @@
 		"Head of Studcurity",
 		"Paw-Licking Head of Security",
 		"Paw-Slut Head of Security",
+		"Paw Slave Head of Security",
 		"Praetor",
 		"SAARE Commissioner",
 		"Safeguard Manager",

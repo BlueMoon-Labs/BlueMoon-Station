@@ -14,6 +14,7 @@
 		"Netrunner",
 		"Paw-Licking Bitrunner",
 		"Paw-Slut Bitrunner",
+		"Paw Slave Bitrunner",
 		"Quantum Runner",
 	)
 

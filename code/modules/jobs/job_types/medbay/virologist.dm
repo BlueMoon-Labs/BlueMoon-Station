@@ -20,6 +20,7 @@
 		"Pathologist",
 		"Paw-Licking Virologist",
 		"Paw-Slut Virologist",
+		"Paw Slave Virologist",
 		"Plague Doctor",
 		"Viro-Slut",
 		"Viro-Stud"

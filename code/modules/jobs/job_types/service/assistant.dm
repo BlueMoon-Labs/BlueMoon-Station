@@ -49,6 +49,7 @@ Assistant
 		"Off-Duty Specialist",
 		"Paw Licker",
 		"Paw-Slut",
+		"Paw Slave",
 		"Pet",
 		"Service Bottom",
 		"Service Pred",

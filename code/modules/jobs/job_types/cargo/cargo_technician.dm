@@ -29,6 +29,7 @@
 		"Package Handler",
 		"Paw-Licking Cargo Technician",
 		"Paw-Slut Cargo Technician",
+		"Paw Slave Cargo Technician",
 		"Pleasures Deliverer",
 		"Postman",
 		"Receiving Clerk",

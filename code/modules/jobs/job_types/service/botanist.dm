@@ -23,6 +23,7 @@
 		"Mycologist",
 		"Paw-Licking Botanist",
 		"Paw-Slut Botanist",
+		"Paw Slave Botanist",
 		"Plants Breeder",
 		"Soiler",
 		"Vintner",

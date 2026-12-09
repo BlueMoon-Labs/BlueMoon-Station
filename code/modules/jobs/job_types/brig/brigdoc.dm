@@ -22,6 +22,7 @@
 		"Fucking Slave",
 		"Paw-Licking Brig Physician",
 		"Paw-Slut Brig Physician",
+		"Paw Slave Brig Physician",
 		"SAARE Corpsman",
 		"Safeguard Physician",
 		"Security Corpsman",

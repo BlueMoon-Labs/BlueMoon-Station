@@ -19,6 +19,7 @@
 		"Hypnotist",
 		"Paw-Licking Psychologist",
 		"Paw-Slut Psychologist",
+		"Paw Slave Psychologist",
 		"Psychiatrist",
 		"Psycho-Slut",
 		"Psychotherapist",

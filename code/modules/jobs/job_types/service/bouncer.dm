@@ -36,6 +36,7 @@
 		"Hired Muscle",
 		"Paw-Licking Bouncer",
 		"Paw-Slut Bouncer",
+		"Paw Slave Bouncer",
 		"Public Defender",
 		"Service Guard",
 		"Slapper",

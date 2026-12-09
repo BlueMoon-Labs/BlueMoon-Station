@@ -23,6 +23,7 @@
 		"Hunter",
 		"Paw-Licking Shaft Miner",
 		"Paw-Slut Shaft Miner",
+		"Paw Slave Shaft Miner",
 		"Prospector",
 		"Slayer",
 		"Spelunker",

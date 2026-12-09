@@ -27,6 +27,7 @@
 		"Nutritionist",
 		"Paw-Licking Cook",
 		"Paw-Slut Cook",
+		"Paw Slave Cook",
 		"Poissonier",
 		"Prey Prepper",
 		"Taste Tester"

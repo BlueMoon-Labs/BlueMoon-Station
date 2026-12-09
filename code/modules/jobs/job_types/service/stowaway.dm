@@ -28,6 +28,7 @@ GLOBAL_LIST_EMPTY(roundstart_stowaway)
 		"Migrant",
 		"Paw-Licking Stowaway",
 		"Paw-Slut Stowaway",
+		"Paw Slave Stowaway",
 		"Proshmandovka",
 		"Refugee",
 		"Tunnel Warrior",

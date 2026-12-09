@@ -30,6 +30,7 @@
 		"Management Defender",
 		"Paw-Licking Blueshield",
 		"Paw-Slut Blueshield",
+		"Paw Slave Blueshield",
 		"Penis Case",
 		"Red Shield",
 		"Sweet Boy",

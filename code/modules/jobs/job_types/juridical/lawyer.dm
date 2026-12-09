@@ -26,6 +26,7 @@
 		"Legal Expert",
 		"Paw-Licking Internal Affairs Agent",
 		"Paw-Slut Internal Affairs Agent",
+		"Paw Slave Internal Affairs Agent",
 		)
 
 	outfit = /datum/outfit/job/lawyer

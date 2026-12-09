@@ -19,6 +19,7 @@
 		"Joker",
 		"Paw-Licking Clown",
 		"Paw-Slut Clown",
+		"Paw Slave Clown",
 		"Sexy Clown"
 		)
 

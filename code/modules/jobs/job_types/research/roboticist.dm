@@ -24,6 +24,7 @@
 		"MOD Mechanic",
 		"Paw-Licking Roboticist",
 		"Paw-Slut Roboticist",
+		"Paw Slave Roboticist",
 		"Ripperdoc",
 		"Robo-Slut",
 		"Robotics Operator",

@@ -29,6 +29,7 @@
 		"Guardsman",
 		"Paw-Licking Security Officer",
 		"Paw-Slut Security Officer",
+		"Paw Slave Security Officer",
 		"Police Officer",
 		"Probation Officer",
 		"Parole Officer",

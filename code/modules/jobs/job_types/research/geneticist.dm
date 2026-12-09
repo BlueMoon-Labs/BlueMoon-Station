@@ -20,6 +20,7 @@
 		"Genemancer",
 		"Genetics Researcher",
 		"Paw-Licking Geneticist",
+		"Paw Slave Geneticist",
 		"Paw-Slut Geneticist"
 		)
 

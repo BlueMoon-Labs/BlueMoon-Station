@@ -24,6 +24,7 @@
 		"Chief Executive Officer",
 		"Chief Paw Licker",
 		"Chief Paw-Slut",
+		"Chief Paw Slave",
 		"Cockpitain",
 		"Colony Overseer",
 		"Commanding Officer",

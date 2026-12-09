@@ -27,6 +27,7 @@
 		"Painter",
 		"Paw-Licking Curator",
 		"Paw-Slut Curator",
+		"Paw Slave Curator",
 		"Professor",
 		"Questioner",
 		"Reporter",

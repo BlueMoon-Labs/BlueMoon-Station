@@ -24,6 +24,7 @@
 		"Firefighter",
 		"Life Support Specialist",
 		"Paw-Licking Atmospheric Technician",
+		"Paw Slave Atmospheric Technician",
 		"Paw-Slut Atmospheric Technician"
 		)
 

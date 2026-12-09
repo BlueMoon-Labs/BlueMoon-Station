@@ -34,6 +34,7 @@
 		"Netorare",
 		"Paw-Licking NanoTrasen Representative",
 		"Paw-Slut NanoTrasen Representative",
+		"Paw Slave NanoTrasen Representative",
 		"Political Officer",
 		"Revizor"
 		)

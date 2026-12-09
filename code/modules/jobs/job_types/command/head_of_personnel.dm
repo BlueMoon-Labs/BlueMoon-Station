@@ -38,6 +38,7 @@
 		"Human Resources Manager",
 		"Paw-Licking Head of Personnel",
 		"Paw-Slut Head of Personnel",
+		"Paw Slave Head of Personnel",
 		"Personnel Director",
 		"Personnel Manager",
 		"Records Administrator",

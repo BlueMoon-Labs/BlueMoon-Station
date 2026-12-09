@@ -22,6 +22,7 @@
 		"Ordnance Technician",
 		"Paw-Licking Scientist",
 		"Paw-Slut Scientist",
+		"Paw Slave Scientist",
 		"Plasma Researcher",
 		"Programmer",
 		"Pyrotechnician",

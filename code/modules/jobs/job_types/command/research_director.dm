@@ -28,6 +28,7 @@
 		"Master of Paw Research",
 		"Paw-Licking Research Director",
 		"Paw-Slut Research Director",
+		"Paw Slave Research Director",
 		"Research Manager",
 		"Research Overseer",
 		"Research Supervisor",

@@ -33,6 +33,7 @@
 		"Master of Paw Supplies",
 		"Paw-Licking Quartermaster",
 		"Paw-Slut Quartermaster",
+		"Paw Slave Quartermaster",
 		"Resource Manager",
 		"Supply Chief",
 		"Supply Foreman",

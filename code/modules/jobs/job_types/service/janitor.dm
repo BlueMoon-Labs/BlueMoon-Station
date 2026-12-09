@@ -23,6 +23,7 @@
 		"Maintenance Technician",
 		"Paw-Licking Janitor",
 		"Paw-Slut Janitor",
+		"Paw Slave Janitor",
 		"Sanitation Technician",
 		"Slutty Maid",
 		"Sweeper",
