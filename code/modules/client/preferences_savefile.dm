@@ -2705,9 +2705,8 @@ GLOBAL_VAR(player_save_migration_timer)
 /// Публикует удаление в корне, не пересохраняя остальные анкеты.
 /// Если удаляется текущий слот, переключается на первый непустой, а вместо последнего создаёт нового.
 /datum/preferences/proc/delete_character(slot)
-	if(!path)
+	if(!path || !isnum(slot) || !(slot >= 1 && slot <= max_save_slots) || slot != round(slot))
 		return FALSE
-	slot = sanitize_integer(slot, 1, max_save_slots, 1)
 	var/datum/player_save_document/root = open_player_document()
 	if(!root)
 		return FALSE
@@ -2760,7 +2759,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(slot == default_slot)
 		var/list/names = player_character_names()
 		if(!islist(names))
-			return FALSE
+			// Deletion was committed; the editor must still refresh after an index error.
+			return TRUE
 		var/new_slot = 0
 		// Ищем ближайший непустой слот
 		for(var/i in 1 to max_save_slots)

@@ -214,7 +214,7 @@ GLOBAL_LIST(topic_status_cache)
 /world/Topic(T, addr, master, key)
 	TGS_TOPIC	//redirect to server tools if necessary
 
-	var/static/list/req_ip_ids = list()
+	var/static/datum/topic_request_cache/request_cache = new
 	var/list/response = list()
 
 	if(length(T) > CONFIG_GET(number/topic_max_size))
@@ -226,7 +226,7 @@ GLOBAL_LIST(topic_status_cache)
 	var/topic_decoded = rustg_url_decode(T)
 	if(!rustg_json_is_valid(topic_decoded))
 		if(logging)
-			log_topic("(NON-JSON) \"[topic_decoded]\", from:[addr], master:[master], key:[key]")
+			log_topic("Rejected invalid JSON ([length(topic_decoded)] bytes), from:[addr]")
 		// Fallback check for spacestation13.com requests
 		if(topic_decoded == "status")
 			return list2params(list("players" = length(GLOB.clients)))
@@ -234,7 +234,32 @@ GLOBAL_LIST(topic_status_cache)
 		response["response"] = "Bad Request - Invalid JSON format"
 		return json_encode(response)
 
-	var/list/params = json_decode(topic_decoded)
+	// Корректные JSON-скаляры и массивы не являются объектами запроса API.
+	if(copytext(trim(topic_decoded), 1, 2) != "{")
+		response["statuscode"] = 400
+		response["response"] = "Bad Request - Expected a JSON object"
+		return json_encode(response)
+	var/list/params
+	try
+		params = json_decode(topic_decoded)
+	catch
+		response["statuscode"] = 400
+		response["response"] = "Bad Request - Invalid JSON object"
+		return json_encode(response)
+	if(!islist(params))
+		response["statuscode"] = 400
+		response["response"] = "Bad Request - Expected a JSON object"
+		return json_encode(response)
+	for(var/field in list("query", "auth", "source"))
+		if(!istext(params[field]) || !length(params[field]) || length(params[field]) > TOPIC_PARAM_MAX_LENGTH)
+			response["statuscode"] = 400
+			response["response"] = "Bad Request - Invalid [field]"
+			return json_encode(response)
+	var/req_id = params["req_id"]
+	if(!isnull(req_id) && ((!istext(req_id) && !isnum(req_id)) || !length("[req_id]") || length("[req_id]") > TOPIC_REQUEST_ID_MAX_LENGTH))
+		response["statuscode"] = 400
+		response["response"] = "Bad Request - Invalid request ID"
+		return json_encode(response)
 	params["addr"] = addr
 	var/query = params["query"]
 	var/auth = params["auth"]
@@ -242,19 +267,10 @@ GLOBAL_LIST(topic_status_cache)
 
 	if(logging)
 		var/list/censored_params = params.Copy()
-		censored_params["auth"] = "***[copytext(params["auth"], -4)]"
-		log_topic("\"[json_encode(censored_params)]\", from:[addr], master:[master], auth:[censored_params["auth"]], key:[key], source:[source]")
+		censored_params["auth"] = "<redacted>"
+		log_topic("\"[json_encode(censored_params)]\", from:[addr], master:[master], key:[key]")
 
-	var/req_id = params["req_id"]
 	response["req_id"] = req_id
-	if(!req_ip_ids[addr])
-		req_ip_ids[addr] = list()
-	if(req_ip_ids[addr][req_id])
-		response["statuscode"] = 202
-		response["response"] = "Bad Request - Already handled"
-		return json_encode(response)
-
-	req_ip_ids[addr] += req_id
 
 	if(!source)
 		response["statuscode"] = 400
@@ -277,17 +293,37 @@ GLOBAL_LIST(topic_status_cache)
 		response["response"] = "Not Implemented"
 		return json_encode(response)
 
+	// Только запросы с допустимым токеном занимают место в ограниченном кэше повторов.
+	if(!isnull(req_id))
+		var/reservation = request_cache.reserve(addr, auth, "[req_id]")
+		if(reservation != TOPIC_REQUEST_RESERVED)
+			response["statuscode"] = reservation == TOPIC_REQUEST_DUPLICATE ? 202 : 503
+			response["response"] = reservation == TOPIC_REQUEST_DUPLICATE ? "Bad Request - Already handled" : "Service Unavailable - Request cache busy"
+			return json_encode(response)
+
+	// Запросы к БД могут приостанавливать обработчик: данные ответа у каждого запроса свои.
+	var/command_type = command.type
+	command = new command_type()
 	if(command.CheckParams(params))
-		response["statuscode"] = command.statuscode
-		response["response"] = command.response
-		response["data"] = command.data
-		return json_encode(response)
+		if(!isnull(req_id))
+			request_cache.finish(addr, auth, "[req_id]", retry_safe = TRUE)
 	else
-		command.Run(params)
-		response["statuscode"] = command.statuscode
-		response["response"] = command.response
-		response["data"] = command.data
-		return json_encode(response)
+		try
+			command.Execute(params)
+		catch(var/exception/error)
+			// A runtime may follow a partial mutation. Release the active slot,
+			// but retain duplicate protection instead of retrying blindly.
+			if(!isnull(req_id))
+				request_cache.finish(addr, auth, "[req_id]")
+			qdel(command)
+			throw error
+		if(!isnull(req_id))
+			request_cache.finish_command(addr, auth, "[req_id]", command)
+	response["statuscode"] = command.statuscode
+	response["response"] = command.response
+	response["data"] = command.data
+	qdel(command)
+	return json_encode(response)
 
 /world/proc/AnnouncePR(announcement, list/payload)
 	var/static/list/PRcounts = list()	//PR id -> number of times announced this round

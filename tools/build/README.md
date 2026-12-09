@@ -11,6 +11,11 @@ This build script is the recommended way to compile the game, including not only
 - Linux:
   a) Run `tools/build/build` from the repository root.
 
+If a previous build was run with `sudo`, `tools/loadout_crypto/node_path.txt`
+may be owned by root and block later unprivileged builds. The build target
+repairs ownership of that generated file with `sudo` when needed. Continue to
+run builds without `sudo`.
+
 The script will skip build steps whose inputs have not changed since the last run.
 
 ## Unit tests

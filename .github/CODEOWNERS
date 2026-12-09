@@ -13,3 +13,28 @@
 
 # bobbahbrown
 /code/datums/chatmessage.dm @bobbahbrown
+
+# Repository security. Keep these last so they override broader path owners.
+/.github/ @SmiLeYre
+/dependencies.sh @SmiLeYre
+# CODEOWNERS patterns are case-sensitive and do not support character classes.
+*.dll @SmiLeYre
+*.dlL @SmiLeYre
+*.dLl @SmiLeYre
+*.dLL @SmiLeYre
+*.Dll @SmiLeYre
+*.DlL @SmiLeYre
+*.DLl @SmiLeYre
+*.DLL @SmiLeYre
+*.so @SmiLeYre
+*.sO @SmiLeYre
+*.So @SmiLeYre
+*.SO @SmiLeYre
+*.exe @SmiLeYre
+*.exE @SmiLeYre
+*.eXe @SmiLeYre
+*.eXE @SmiLeYre
+*.Exe @SmiLeYre
+*.ExE @SmiLeYre
+*.EXe @SmiLeYre
+*.EXE @SmiLeYre

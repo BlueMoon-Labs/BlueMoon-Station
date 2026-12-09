@@ -3908,9 +3908,8 @@
 
 		if("delete_slot")
 			var/del_slot = num_param(params["slot"])
-			if(isnull(del_slot))
-				del_slot = prefs.default_slot
-			prefs.delete_character(del_slot)
+			if(!prefs.delete_character(del_slot))
+				return
 			character_revision++
 			preview_dirty = TRUE
 			return TRUE

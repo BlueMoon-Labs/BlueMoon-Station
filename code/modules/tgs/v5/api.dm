@@ -145,16 +145,18 @@
 
 /datum/tgs_api/v5/OnTopic(T)
 	TGS_DEBUG_LOG("OnTopic()")
-	RequireInitialBridgeResponse()
-	TGS_DEBUG_LOG("OnTopic passed bridge request gate")
+	if(length(T) > DMAPI5_TOPIC_REQUEST_LIMIT)
+		return FALSE // let /world/Topic handle the size error
 	var/list/params = params2list(T)
 	var/json = params[DMAPI5_TOPIC_DATA]
 	if(!json)
 		TGS_DEBUG_LOG("No \"[DMAPI5_TOPIC_DATA]\" entry found, ignoring...")
 		return FALSE // continue to /world/Topic
 
+	RequireInitialBridgeResponse()
+	TGS_DEBUG_LOG("OnTopic passed bridge request gate")
 	if(!initialized)
-		TGS_WARNING_LOG("Missed topic due to not being initialized: [json]")
+		TGS_WARNING_LOG("Missed topic due to not being initialized ([length(json)] bytes)")
 		return TRUE // too early to handle, but it's still our responsibility
 
 	return ProcessTopicJson(json, TRUE)

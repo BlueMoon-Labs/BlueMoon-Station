@@ -660,7 +660,7 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 	sender_acc.bank_card_talk("Перевод [amount] кр. → [recipient_acc.account_holder], без налога. Баланс: [sender_acc.account_balance] кр.", TRUE)
 
 	var/time_now = STATION_TIME_TIMESTAMP(PDA_MESSAGE_TIMESTAMP_FORMAT, world.time)
-	var/datum/pda_message/out_msg = new("💵 Перевод: [amount] кр. → [recipient_acc.account_holder]. Баланс: [sender_acc.account_balance] кр.", TRUE, time_now, null, FALSE)
+	var/datum/pda_message/out_msg = new("💵 Перевод: [amount] кр. → [html_encode(html_decode(recipient_acc.account_holder))]. Баланс: [sender_acc.account_balance] кр.", TRUE, time_now, null, FALSE)
 	target_chat.add_message(out_msg, show_in_recents = TRUE)
 	target_chat.unread_messages = 0
 
@@ -669,7 +669,7 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 	if(!istype(recip_chat))
 		recip_chat = target_messenger.create_chat(REF(src))
 	if(istype(recip_chat))
-		var/datum/pda_message/in_msg = new("💵 Получен перевод: [amount] кр. от [sender_acc.account_holder]. Баланс: [recipient_acc.account_balance] кр.", FALSE, time_now, null, FALSE)
+		var/datum/pda_message/in_msg = new("💵 Получен перевод: [amount] кр. от [html_encode(html_decode(sender_acc.account_holder))]. Баланс: [recipient_acc.account_balance] кр.", FALSE, time_now, null, FALSE)
 		recip_chat.add_message(in_msg)
 		recip_chat.unread_messages++
 
@@ -720,7 +720,7 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 	var/recipient_new_balance = SSmetadollars.get_metadollars(recipient_ckey)
 
 	var/time_now = STATION_TIME_TIMESTAMP(PDA_MESSAGE_TIMESTAMP_FORMAT, world.time)
-	var/datum/pda_message/out_msg = new("💵 Перевод: [amount] M$ → [recipient_name]. Баланс: [sender_new_balance] M$.", TRUE, time_now, null, FALSE)
+	var/datum/pda_message/out_msg = new("💵 Перевод: [amount] M$ → [html_encode(html_decode(recipient_name))]. Баланс: [sender_new_balance] M$.", TRUE, time_now, null, FALSE)
 	target_chat.add_message(out_msg, show_in_recents = TRUE)
 	target_chat.unread_messages = 0
 
@@ -728,7 +728,7 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 	if(!istype(recip_chat))
 		recip_chat = target_messenger.create_chat(REF(src))
 	if(istype(recip_chat))
-		var/datum/pda_message/in_msg = new("💵 Получен перевод: [amount] M$ от [sender_name]. Баланс: [recipient_new_balance] M$.", FALSE, time_now, null, FALSE)
+		var/datum/pda_message/in_msg = new("💵 Получен перевод: [amount] M$ от [html_encode(html_decode(sender_name))]. Баланс: [recipient_new_balance] M$.", FALSE, time_now, null, FALSE)
 		recip_chat.add_message(in_msg)
 		recip_chat.unread_messages++
 

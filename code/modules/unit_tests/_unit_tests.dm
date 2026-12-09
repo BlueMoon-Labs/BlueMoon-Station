@@ -85,6 +85,7 @@
 #include "ai_controller_gc.dm"
 #include "ai_hazard_avoidance.dm"
 #include "ai_hit_and_run.dm"
+#include "ai_law_rendering.dm"
 #include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
 #include "ai_target_threat.dm"
@@ -693,6 +694,7 @@
 #include "tgui_partial_update_dedupe.dm"
 #include "tgui_pool_silent_client.dm"
 #include "tgui_preview_caches.dm"
+#include "tgui_security.dm"
 #include "tick_spike_sched_probe.dm"
 #include "timer_sanity.dm"
 #include "timestop_hud_restore.dm"
@@ -708,6 +710,7 @@
 #include "verb_manager.dm"
 #include "verb_proc_ids.dm"
 #include "viewport_fit_queue.dm"
+#include "world_topic_security.dm"
 // #include "wizard.dm"
 
 /// CIT TESTS
@@ -722,6 +725,12 @@
 
 /// BLUEMOON TESTS
 #include "admin_log_viewer.dm"
+#include "staff_href_security.dm"
+#include "staff_ban_security.dm"
+#include "staff_sound_security.dm"
+#include "player_ticket_security.dm"
+#include "dependency_transport_security.dm"
+#include "login_ban_security.dm"
 #include "atom_hud_membership.dm"
 #include "atom_hud_perf.dm"
 #include "atom_hud_z_groups.dm"
@@ -766,6 +775,7 @@
 #include "heal_noop_updates.dm"
 #include "id_card_examine_icon.dm"
 #include "vitals_reader_redraw.dm"
+#include "vote_custom_text.dm"
 #include "vote_player_start.dm"
 #include "vox_announcement_preload.dm"
 #include "vox_balance.dm"

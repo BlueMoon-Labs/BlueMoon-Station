@@ -285,19 +285,20 @@ def parse_special(var_name, var_value, details):
                 details[i.replace('_', ' ')] = 1
         return details
 
+def fetch_round_vars(var_names):
+    placeholders = ", ".join(["%s"] * len(var_names))
+    cursor.execute(
+        "SELECT var_name, var_value FROM {0} WHERE round_id = %s AND var_name IN ({1})".format(current_table, placeholders),
+        (query_row[2], *var_names),
+    )
+    return cursor.fetchall()
+
 def parse_multirow(var_name, var_value, details, multirows_completed):
     if var_name in ("ahelp_close", "ahelp_icissue", "ahelp_skillissue", "ahelp_reject", "ahelp_reopen", "ahelp_resolve", "ahelp_unresolved"):
         ahelp_vars = {"ahelp_close":"closed", "ahelp_icissue":"IC", "ahelp_skillissue":"SI", "ahelp_reject":"rejected", "ahelp_reopen":"reopened", "ahelp_resolve":"resolved", "ahelp_unresolved":"unresolved"}
         details = {ahelp_vars[var_name]:var_value}
         del ahelp_vars[var_name]
-        query_where = "round_id = {0} AND (".format(query_row[2])
-        for c, i in enumerate(ahelp_vars):
-            if c:
-                query_where += " OR "
-            query_where += "var_name = \"{0}\"".format(i)
-        query_where += ")"
-        cursor.execute("SELECT var_name, var_value FROM {0} WHERE {1}".format(current_table, query_where))
-        rows = cursor.fetchall()
+        rows = fetch_round_vars(ahelp_vars)
         if rows:
             for r in rows:
                 details[ahelp_vars[r[0]]] = r[1]
@@ -310,7 +311,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
         details = {level_vars[var_name]:var_value}
         del  level_vars[var_name]
         i = list(level_vars)[0]
-        cursor.execute("SELECT var_value FROM {0} WHERE round_id = {1} AND var_name = \"{2}\"".format(current_table, query_row[2], i))
+        cursor.execute("SELECT var_value FROM {0} WHERE round_id = %s AND var_name = %s".format(current_table), (query_row[2], i))
         row = cursor.fetchone()
         if row:
             details[level_vars[i]] = row[0]
@@ -324,7 +325,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
         details = {i[0]:{i[1]:var_value}}
         del auth_vars[var_name]
         i = list(auth_vars)[0]
-        cursor.execute("SELECT var_value FROM {0} WHERE round_id = {1} AND var_name = \"{2}\"".format(current_table, query_row[2], i))
+        cursor.execute("SELECT var_value FROM {0} WHERE round_id = %s AND var_name = %s".format(current_table), (query_row[2], i))
         row = cursor.fetchone()
         if row:
             o = list(auth_vars[i])
@@ -341,14 +342,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
             details = {i[0]:{i[1]:{i[2]:var_value}}}
         else:
             details = {i[0]:{i[1]:var_value}}
-        query_where = "round_id = {0} AND (".format(query_row[2])
-        for c, i in enumerate(result_vars):
-            if c:
-                query_where += " OR "
-            query_where += "var_name = \"{0}\"".format(i)
-        query_where += ")"
-        cursor.execute("SELECT var_name, var_value FROM {0} WHERE {1}".format(current_table, query_where))
-        rows = cursor.fetchall()
+        rows = fetch_round_vars(result_vars)
         if rows:
             for r in rows:
                 i = list(result_vars[r[0]])
@@ -368,14 +362,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
         module_vars = {"cyborg_engineering":"Engineering", "cyborg_janitor":"Janitor", "cyborg_medical":"Medical", "cyborg_miner":"Miner", "cyborg_peacekeeper":"Peacekeeper", "cyborg_security":"Security", "cyborg_service":"Service", "cyborg_standard":"Standard"}
         details = {module_vars[var_name]:var_value}
         del module_vars[var_name]
-        query_where = "round_id = {0} AND (".format(query_row[2])
-        for c, i in enumerate(module_vars):
-            if c:
-                query_where += " OR "
-            query_where += "var_name = \"{0}\"".format(i)
-        query_where += ")"
-        cursor.execute("SELECT var_name, var_value FROM {0} WHERE {1}".format(current_table, query_where))
-        rows = cursor.fetchall()
+        rows = fetch_round_vars(module_vars)
         if rows:
             for r in rows:
                 details[module_vars[r[0]]] = r[1]
@@ -392,14 +379,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
             i = list(round_vars[var_name])
             details = {i[0]:{i[1]:var_value}}
         del round_vars[var_name]
-        query_where = "round_id = {0} AND (".format(query_row[2])
-        for c, i in enumerate(round_vars):
-            if c:
-                query_where += " OR "
-            query_where += "var_name = \"{0}\"".format(i)
-        query_where += ")"
-        cursor.execute("SELECT var_name, var_value FROM {0} WHERE {1}".format(current_table, query_where))
-        rows = cursor.fetchall()
+        rows = fetch_round_vars(round_vars)
         if rows:
             for r in rows:
                 if r[0] in ("round_end_clients", "round_end_ghosts"):
@@ -418,14 +398,7 @@ def parse_multirow(var_name, var_value, details, multirows_completed):
         mecha_vars ={"mecha_durand_created":"Durand", "mecha_firefighter_created":"APLU \"Firefighter\"", "mecha_gygax_created":"Gygax", "mecha_honker_created":"H.O.N.K", "mecha_odysseus_created":"Odysseus", "mecha_phazon_created":"Phazon", "mecha_ripley_created":"APLU \"Ripley\""}
         details = {mecha_vars[var_name]:var_value}
         del mecha_vars[var_name]
-        query_where = "round_id = {0} AND (".format(query_row[2])
-        for c, i in enumerate(mecha_vars):
-            if c:
-                query_where += " OR "
-            query_where += "var_name = \"{0}\"".format(i)
-        query_where += ")"
-        cursor.execute("SELECT var_name, var_value FROM {0} WHERE {1}".format(current_table, query_where))
-        rows = cursor.fetchall()
+        rows = fetch_round_vars(mecha_vars)
         if rows:
             for r in rows:
                 details[mecha_vars[r[0]]] = r[1]
@@ -468,7 +441,7 @@ key_types = {"amount":["ais_created", "immortality_talisman_uses", "mmis_filled"
 "tally":[ "admin_secrets_fun_used", "admin_verb", "ahelp_stats", "assembly_made", "brother_success", "cell_used", "changeling_power_purchase", "changeling_success", "chaplain_weapon", "chemical_reaction", "circuit_printed", "clockcult_scripture_recited", "contamination", "cult_runes_scribed", "cyborg_modules", "engine_started", "event_admin_cancelled", "event_ran", "food_harvested", "food_made", "gun_fired", "handcuffs", "item_deconstructed", "item_printed", "jaunter", "lazarus_injector", "mechas_created", "megafauna_kills", "mining_voucher_redeemed", "mobs_killed_mining", "object_crafted", "ore_mined", "pick_used_mining", "radio_usage", "security_level_changes", "shuttle_gib", "slime_babies_born", "slime_cores_used", "slime_core_harvested", "surgeries_completed", "time_dilation_current", "traitor_random_uplink_items_gotten", "traitor_success", "voice_of_god", "warp_cube", "wisp_lantern", "wizard_spell_learned", "wizard_success", "zone_targeted"],
 "text":["shuttle_fasttravel", "shuttle_manipulator", "shuttle_purchase", "shuttle_reason", "newscaster_channels", "religion_book", "religion_deity", "religion_name", "station_renames"]}
 multirows_completed = []
-query_values = ""
+query_values = []
 current_round = 0
 parser = argparse.ArgumentParser()
 parser.add_argument("address", help="MySQL server address (use localhost for the current computer)")
@@ -493,31 +466,31 @@ if database_mysql == True:
     print("WARNING Database detected to be MySQL: tgstation no longer supports MySQL which has been superseded by MariaDB, a drop-in replacement.\nBefore running this script you will need to migrate to MariaDB.\nMigrating is very easy to do, for details on how see: https://mariadb.com/kb/en/library/upgrading-from-mysql-to-mariadb/")
     input("Press enter to quit...")
     quit()
-current_table = args.curtable
-new_table = args.newtable
-cursor.execute("SELECT max(id), max(round_id) FROM {0}".format(current_table))
+# Quote each name as one identifier and escape percent signs for MySQLdb's parameter formatting.
+current_table = "`{0}`".format(args.curtable.replace("`", "``").replace("%", "%%"))
+new_table = "`{0}`".format(args.newtable.replace("`", "``").replace("%", "%%"))
+insert_query = "INSERT INTO {0} (datetime, round_id, key_name, key_type, version, json) VALUES (%s, %s, %s, %s, %s, %s)".format(new_table)
+cursor.execute("SELECT max(id), max(round_id) FROM {0}".format(current_table), ())
 query_id = cursor.fetchone()
 max_id = query_id[0]
 max_round_id = query_id[1]
 start_time = datetime.now()
 print("Beginning conversion at {0}".format(start_time.strftime("%Y-%m-%d %H:%M:%S")))
 try:
-    for current_id in range(max_id):
+    for current_id in range((max_id or 0) + 1):
         if current_id % 10000 == 0:
             cur_time = datetime.now()
             print("Reached row ID {0} Duration: {1}".format(current_id, cur_time - start_time))
-        cursor.execute("SELECT * FROM {0} WHERE id = {1}".format(current_table, current_id))
+        cursor.execute("SELECT * FROM {0} WHERE id = %s".format(current_table), (current_id,))
         query_row = cursor.fetchone()
         if not query_row:
             continue
         else:
-            if current_round != query_row[2] or current_round == max_round_id:
+            if current_round != query_row[2]:
                 multirows_completed.clear()
                 if query_values:
-                    query_values = query_values[:-1]
-                    query_values += ';'
-                    cursor.execute("INSERT INTO {0} (datetime, round_id, key_name, key_type, version, json) VALUES {1}".format(new_table, query_values))
-                    query_values = ""
+                    cursor.executemany(insert_query, query_values)
+                    query_values.clear()
             current_round = query_row[2]
             if query_row[3] in multirows_completed:
                 continue
@@ -536,18 +509,19 @@ try:
                 if new_key in key_types[t]:
                     new_key_type = t
                     break
-            dequoted_json = re.sub("\'", "\\'", json.dumps(json_data))
-            query_values += "('{0}',{1},'{2}','{3}',{4},'{5}'),".format(query_row[1], query_row[2], new_key, new_key_type, 1, dequoted_json)
+            query_values.append((query_row[1], query_row[2], new_key, new_key_type, 1, json.dumps(json_data)))
+    if query_values:
+        cursor.executemany(insert_query, query_values)
     end_time = datetime.now()
     print("Conversion completed at {0}".format(datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
     print("Script duration: {0}".format(end_time - start_time))
 except Exception as e:
-    cursor.execute("SELECT round_id FROM {0} WHERE id = {1}".format(current_table, current_id-1))
+    cursor.execute("SELECT round_id FROM {0} WHERE id = %s".format(current_table), (current_id-1,))
     query_round_id = cursor.fetchone()
     end_time = datetime.now()
     print("Error encountered on row ID {0} at {1}".format(current_id, datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
     print("Note SQL insertion errors will be due to data from round ID {0}".format(query_round_id[0])) #since data is inserted when the round id changes on a new row
     print("Script duration: {0}".format(end_time - start_time))
-    cursor.execute("TRUNCATE {0} ".format(new_table))
+    cursor.execute("TRUNCATE {0}".format(new_table), ())
     raise e
 cursor.close()

@@ -278,7 +278,7 @@
 				return
 			qdel(upload_query)
 			log_admin("[key_name(user)] uploaded the book titled [title], [length(content)] characters in length")
-			message_admins("[key_name_admin(user)] has uploaded the book titled [title], [length(content)] characters in length")
+			message_admins("[key_name_admin(user)] загрузил в архив книгу «[html_encode(html_decode(title))]» (символов: [length(content)]).")
 			notice = "Книга загружена в архив."
 			archive_loaded = FALSE
 			archive_request_id++
@@ -361,9 +361,9 @@
 		return
 	var/obj/item/book/book = new newbook.path(loc)
 	if(!newbook.programmatic)
-		book.name = "Book: [newbook.title]"
-		book.title = newbook.title
-		book.author = newbook.author
+		book.title = html_encode(html_decode(newbook.title))
+		book.author = html_encode(html_decode(newbook.author))
+		book.name = "Book: [book.title]"
 		book.dat = newbook.content
 		book.icon_state = "book[rand(1,16)]"
 		book.has_drm = TRUE

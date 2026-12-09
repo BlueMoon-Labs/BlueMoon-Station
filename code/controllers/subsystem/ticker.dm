@@ -35,6 +35,7 @@ SUBSYSTEM_DEF(ticker)
 	SCRIPTURE_APPLICATION = FALSE) //list of clockcult scripture states for announcements
 
 	var/delay_end = 0						//if set true, the round will not restart on it's own
+	var/delay_end_revision = 0
 	var/admin_delay_notice = ""				//a message to display to anyone who tries to restart the world after a delay
 	var/ready_for_reboot = FALSE			//all roundend preparation done with, all that's left is reboot
 
@@ -89,6 +90,15 @@ SUBSYSTEM_DEF(ticker)
 	var/graceful_ending_unrecoreded = FALSE
 
 	// BLUEMOON ADD END
+
+/// Reject even an on/off cycle that restored the boolean while a dialog was open.
+/datum/controller/subsystem/ticker/proc/round_end_delay_current(expected_delay, expected_revision)
+	return delay_end == expected_delay && delay_end_revision == expected_revision
+
+/datum/controller/subsystem/ticker/proc/set_round_end_delay(delayed, notice)
+	delay_end_revision++
+	admin_delay_notice = notice
+	delay_end = delayed
 
 /datum/controller/subsystem/ticker/Initialize(timeofday)
 	load_mode()
@@ -733,6 +743,7 @@ SUBSYSTEM_DEF(ticker)
 	availablefactions = SSticker.availablefactions
 
 	delay_end = SSticker.delay_end
+	delay_end_revision = SSticker.delay_end_revision + 1
 
 	triai = SSticker.triai
 	tipped = SSticker.tipped
