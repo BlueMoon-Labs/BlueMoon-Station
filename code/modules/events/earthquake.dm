@@ -174,6 +174,6 @@
 
 /datum/event_admin_setup/set_location/earthquake/apply_to_event(datum/round_event/earthquake/event)
 	event.special_spot = chosen_turf
-	var/log_message = "[key_name_admin(usr)] triggered an earthquake at [event.special_spot ? AREACOORD(event.special_spot) : "a random location"]."
+	var/log_message = "[key_name_admin(usr)] вызвал землетрясение: [event.special_spot ? AREACOORD(event.special_spot) : "случайное место"]."
 	message_admins(log_message)
 	log_admin(log_message)
