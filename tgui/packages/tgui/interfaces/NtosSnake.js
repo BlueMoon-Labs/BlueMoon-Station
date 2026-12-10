@@ -24,6 +24,9 @@ class SnakeGame extends Component {
   }
 
   _keyHandler(e) {
+    if (e.defaultPrevented) {
+      return;
+    }
     const { act, game_active, paused } = this.props;
     const key = e.key;
 

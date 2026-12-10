@@ -10,7 +10,7 @@
 			TEST_ASSERT_EQUAL(game.mine_count, preset[3], "Preset mine count")
 			var/safe_x = at_corner ? 1 : 5
 			var/safe_y = at_corner ? 1 : 5
-			TEST_ASSERT(game.handle_action("reveal", list("x" = "[safe_x]", "y" = "[safe_y]")), "First reveal must succeed")
+			TEST_ASSERT(game.handle_action("reveal", list("x" = "[safe_x]", "y" = "[safe_y]", "game_id" = game.game_id)), "First reveal must succeed")
 			TEST_ASSERT(!game.first_click, "First reveal must generate the board")
 			TEST_ASSERT_EQUAL(game.grid_data[safe_y][safe_x], 0, "The first click must have no adjacent mines")
 			var/mines = 0
@@ -34,21 +34,29 @@
 /datum/unit_test/minesweeper_actions/Run()
 	var/datum/minesweeper/game = allocate(/datum/minesweeper)
 	game.start_game("easy")
-	TEST_ASSERT(game.handle_action("flag", list("x" = "1", "y" = "1")), "Flags may be placed before the first reveal")
+	TEST_ASSERT(game.handle_action("flag", list("x" = "1", "y" = "1", "game_id" = game.game_id)), "Flags may be placed before the first reveal")
 	TEST_ASSERT_EQUAL(game.flags_placed, 1, "Placing a flag increments the counter")
-	TEST_ASSERT(!game.handle_action("reveal", list("x" = "1", "y" = "1")), "Flagged cells cannot be revealed")
+	TEST_ASSERT(!game.handle_action("reveal", list("x" = "1", "y" = "1", "game_id" = game.game_id)), "Flagged cells cannot be revealed")
 	TEST_ASSERT(game.first_click, "Clicking a flag must not generate mines or start the timer")
 	var/list/data = game.get_ui_data()
 	TEST_ASSERT_EQUAL(data["elapsed"], 0, "The timer waits for a valid reveal")
 	for(var/invalid_x in list("0", "-1", "10", "1.5", "invalid", ""))
-		TEST_ASSERT(!game.handle_action("reveal", list("x" = invalid_x, "y" = "1")), "Invalid coordinates must be rejected")
-	TEST_ASSERT(game.handle_action("flag", list("x" = "1", "y" = "1")), "Flags can be removed")
+		TEST_ASSERT(!game.handle_action("reveal", list("x" = invalid_x, "y" = "1", "game_id" = game.game_id)), "Invalid coordinates must be rejected")
+	TEST_ASSERT(game.handle_action("flag", list("x" = "1", "y" = "1", "game_id" = game.game_id)), "Flags can be removed")
 	TEST_ASSERT_EQUAL(game.flags_placed, 0, "Removing a flag decrements the counter")
-	game.handle_action("reveal", list("x" = "1", "y" = "1"))
+	game.handle_action("reveal", list("x" = "1", "y" = "1", "game_id" = game.game_id))
+	var/previous_game_id = game.game_id
 	game.handle_action("start", list("difficulty" = "medium"))
 	TEST_ASSERT_EQUAL(game.grid_w, 16, "Changing difficulty replaces the board")
 	TEST_ASSERT_EQUAL(game.revealed_count, 0, "Restart clears revealed cells")
 	TEST_ASSERT(game.first_click && game.game_active && !game.game_won, "Restart resets game state")
+	for(var/action in list("reveal", "flag", "chord"))
+		TEST_ASSERT(!game.handle_action(action, list("x" = "1", "y" = "1", "game_id" = previous_game_id)), "Queued actions from an old game must be rejected")
+		TEST_ASSERT(!game.handle_action(action, list("x" = "1", "y" = "1")), "Moves without a game ID must be rejected")
+	TEST_ASSERT(game.first_click && game.flags_placed == 0 && game.revealed_count == 0, "Rejected moves must leave the replacement board untouched")
+	data = game.get_ui_data()
+	TEST_ASSERT_EQUAL(data["game_id"], game.game_id, "The UI must receive the replacement game's ID")
+	TEST_ASSERT(game.handle_action("flag", list("x" = "1", "y" = "1", "game_id" = data["game_id"])), "Current-game moves must still succeed")
 	game.start_game("invalid")
 	TEST_ASSERT_EQUAL(game.difficulty, "easy", "Unknown difficulties fall back to a bounded preset")
 
@@ -61,12 +69,12 @@
 	game.first_click = FALSE
 	game.grid_data = list(list(0, 1, -1), list(0, 1, 1))
 	game.cell_state = list(list(0, 0, 0), list(0, 0, 0))
-	game.handle_action("reveal", list("x" = "1", "y" = "1"))
+	game.handle_action("reveal", list("x" = "1", "y" = "1", "game_id" = game.game_id))
 	TEST_ASSERT_EQUAL(game.revealed_count, 4, "Flood fill opens connected empty cells and their numbered boundary once")
 	TEST_ASSERT(game.game_active, "The last safe cell is still hidden")
-	game.handle_action("reveal", list("x" = "3", "y" = "2"))
+	game.handle_action("reveal", list("x" = "3", "y" = "2", "game_id" = game.game_id))
 	TEST_ASSERT(game.game_won && !game.game_active, "Opening all safe cells wins the game")
-	TEST_ASSERT(!game.handle_action("reveal", list("x" = "3", "y" = "1")), "An ended game cannot be lost or rewarded again")
+	TEST_ASSERT(!game.handle_action("reveal", list("x" = "3", "y" = "1", "game_id" = game.game_id)), "An ended game cannot be lost or rewarded again")
 	TEST_ASSERT(game.game_won, "Clicks after victory cannot change the result")
 
 	// A wrong flag next to a number must lose immediately and stop the chord.
@@ -75,7 +83,7 @@
 	game.revealed_count = 1
 	game.cell_state = list(list(0, 0, 0), list(2, 1, 0))
 	game.flags_placed = 1
-	game.handle_action("chord", list("x" = "2", "y" = "2"))
+	game.handle_action("chord", list("x" = "2", "y" = "2", "game_id" = game.game_id))
 	TEST_ASSERT(!game.game_active && !game.game_won, "Chording with an incorrect flag loses")
 	var/list/data = game.get_ui_data()
 	var/list/grid = data["grid"]

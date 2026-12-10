@@ -17,6 +17,7 @@ const setup = (Interface, data = {}) => {
     config: { interface: 'Minesweeper' },
     data: {
       game_active: true,
+      game_id: 7,
       grid: [['H', 'F', 1]],
       grid_w: 3,
       grid_h: 1,
@@ -40,17 +41,19 @@ test.each([NtosMinesweeper, ArcadeMinesweeper])(
     fireEvent.contextMenu(hidden);
     fireEvent.click(getByRole('button', { name: 'Снять флажок 2, 1' }));
     fireEvent.click(getByRole('button', { name: 'Клетка 3, 1: 1 мин рядом' }));
-    expect(sent(topic, 'reveal')).toEqual([{ x: 1, y: 1 }]);
-    expect(sent(topic, 'flag')).toEqual([{ x: 1, y: 1 }, { x: 2, y: 1 }]);
-    expect(sent(topic, 'chord')).toEqual([{ x: 3, y: 1 }]);
+    expect(sent(topic, 'reveal')).toEqual([{ x: 1, y: 1, game_id: 7 }]);
+    expect(sent(topic, 'flag')).toEqual([
+      { x: 1, y: 1, game_id: 7 }, { x: 2, y: 1, game_id: 7 },
+    ]);
+    expect(sent(topic, 'chord')).toEqual([{ x: 3, y: 1, game_id: 7 }]);
   }
 );
 
 test('players can change grids during a game and restart in reveal mode', () => {
   const { getByText, getByRole, topic } = setup(NtosMinesweeper);
   fireEvent.click(getByText(/Режим: КОПАНИЕ/));
-  fireEvent.click(getByRole('button', { name: 'Открыть клетку 1, 1' }));
-  expect(sent(topic, 'flag')).toEqual([{ x: 1, y: 1 }]);
+  fireEvent.click(getByRole('button', { name: 'Поставить флажок 1, 1' }));
+  expect(sent(topic, 'flag')).toEqual([{ x: 1, y: 1, game_id: 7 }]);
   for (const [label, difficulty] of [
     ['Лёгкий: 9×9, 10 мин', 'easy'],
     ['Средний: 16×16, 40 мин', 'medium'],
@@ -60,7 +63,7 @@ test('players can change grids during a game and restart in reveal mode', () => 
     expect(sent(topic, 'start').at(-1)).toEqual({ difficulty });
   }
   fireEvent.click(getByRole('button', { name: 'Открыть клетку 1, 1' }));
-  expect(sent(topic, 'reveal')).toEqual([{ x: 1, y: 1 }]);
+  expect(sent(topic, 'reveal')).toEqual([{ x: 1, y: 1, game_id: 7 }]);
 });
 
 test('finished boards disable actions while keeping a new game available', () => {

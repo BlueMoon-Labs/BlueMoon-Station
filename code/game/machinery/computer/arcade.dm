@@ -139,7 +139,7 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 			new /obj/item/gun/energy/pulse/prize(src)
 			visible_message("<span class='notice'>[src] dispenses.. woah, a gun! Way past cool.</span>", "<span class='notice'>You hear a chime and a shot.</span>")
 			user.client?.give_award(/datum/award/achievement/misc/pulse, user)
-			return
+			continue
 
 		var/prizeselect
 		if(prize_override)

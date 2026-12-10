@@ -34,8 +34,11 @@
 	var/flags_placed = 0
 	/// Number of safe cells revealed; avoids scanning the board for every cell.
 	var/revealed_count = 0
+	/// Changes on every restart so queued moves cannot affect a replacement board.
+	var/game_id = 0
 
 /datum/minesweeper/proc/start_game(diff)
+	game_id++
 	switch(diff)
 		if("easy")
 			grid_w = 9
@@ -196,6 +199,7 @@
 /datum/minesweeper/proc/get_ui_data()
 	var/list/data = list()
 	data["game_active"] = game_active
+	data["game_id"] = game_id
 	data["game_won"] = game_won
 	data["first_click"] = first_click
 	data["grid_w"] = grid_w
@@ -238,6 +242,8 @@
 		start_game(params["difficulty"])
 		return TRUE
 	if(!(action in list("reveal", "flag", "chord")))
+		return FALSE
+	if(params["game_id"] != game_id)
 		return FALSE
 	var/cx = text2num(params["x"])
 	var/cy = text2num(params["y"])

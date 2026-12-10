@@ -56,9 +56,17 @@ test.each([false, true])('Only the arcade offers earned prizes with arcade=%s', 
   const claim = ui.queryByRole('button', { name: 'Забрать призы: 2' });
   expect(!!claim).toBe(arcade);
   if (arcade) {
-    fireEvent.click(claim);
+    fireEvent.keyDown(claim, { key: 'Enter', keyCode: 13 });
     expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
       type: 'act/claim_prize',
     }));
+    const actions = topic.mock.calls.map(([message]) => message.type);
+    expect(actions).toContain('act/claim_prize');
+    expect(actions).not.toContain('act/start');
   }
+  topic.mockClear();
+  fireEvent.keyDown(document, { key: 'Enter', keyCode: 13 });
+  expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
+    type: 'act/start',
+  }));
 });

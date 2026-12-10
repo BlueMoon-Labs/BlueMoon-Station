@@ -17,7 +17,11 @@ beforeEach(() => {
   jest.mocked(readWad).mockResolvedValue(undefined);
   jest.mocked(readSaves).mockResolvedValue([]);
   jest.mocked(writeSaves).mockResolvedValue([]);
-  (global as any).Byond = { winset: jest.fn(), topic: jest.fn() };
+  (global as any).Byond = {
+    winset: jest.fn(),
+    winget: jest.fn().mockResolvedValue(undefined),
+    topic: jest.fn(),
+  };
 });
 
 const setup = (arcade = false) => {

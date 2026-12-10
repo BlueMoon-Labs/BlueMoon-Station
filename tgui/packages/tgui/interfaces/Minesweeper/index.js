@@ -13,6 +13,7 @@ const DIFFICULTIES = [
 export const Minesweeper = ({ arcade = false }) => {
   const { act, data } = useBackend();
   const {
+    game_id,
     game_active = false,
     game_won = false,
     grid_w = 9,
@@ -64,13 +65,13 @@ export const Minesweeper = ({ arcade = false }) => {
               className="NtosMinesweeper__cell NtosMinesweeper__cell--hidden"
               onClick={() =>
                 flagMode
-                  ? act('flag', { x, y })
-                  : act('reveal', { x, y })
+                  ? act('flag', { x, y, game_id })
+                  : act('reveal', { x, y, game_id })
               }
               onContextMenu={(e) => {
                 e.preventDefault();
                 if (game_active) {
-                  act('flag', { x, y });
+                  act('flag', { x, y, game_id });
                 }
               }}
             />
@@ -83,11 +84,11 @@ export const Minesweeper = ({ arcade = false }) => {
               aria-label={`Снять флажок ${x}, ${y}`}
               disabled={!game_active}
               className="NtosMinesweeper__cell NtosMinesweeper__cell--flagged"
-              onClick={() => act('flag', { x, y })}
+              onClick={() => act('flag', { x, y, game_id })}
               onContextMenu={(e) => {
                 e.preventDefault();
                 if (game_active) {
-                  act('flag', { x, y });
+                  act('flag', { x, y, game_id });
                 }
               }}>
               {'🚩'}
@@ -112,7 +113,7 @@ export const Minesweeper = ({ arcade = false }) => {
               disabled={!game_active || cell === 0}
               aria-label={`Клетка ${x}, ${y}: ${cell} мин рядом`}
               className="NtosMinesweeper__cell NtosMinesweeper__cell--revealed"
-              onClick={() => act('chord', { x, y })}>
+              onClick={() => act('chord', { x, y, game_id })}>
               {cell > 0 ? (
                 <span
                   className={

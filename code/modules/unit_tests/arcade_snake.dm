@@ -1,5 +1,7 @@
 /datum/unit_test/arcade_snake/Run()
 	var/obj/machinery/computer/arcade/snake/cabinet = allocate(/obj/machinery/computer/arcade/snake)
+	cabinet.set_machine_stat(cabinet.machine_stat & ~NOPOWER)
+	var/mob/living/carbon/human/player = allocate(/mob/living/carbon/human)
 	var/datum/computer_file/program/snake/arcade/game = cabinet.game
 	TEST_ASSERT_NOTNULL(game, "The cabinet must create a game")
 	TEST_ASSERT_EQUAL(game.ui_host(), cabinet, "The game must use the cabinet for interaction range and sound")
@@ -24,9 +26,9 @@
 	game.schedule_step()
 	TEST_ASSERT_NOTNULL(game.step_timer, "Resuming must schedule movement")
 
-	TEST_ASSERT_EQUAL(game.ui_status(null, GLOB.always_state), UI_INTERACTIVE, "A powered cabinet must keep its UI interactive")
+	TEST_ASSERT_EQUAL(game.ui_status(player, GLOB.always_state), UI_INTERACTIVE, "A powered cabinet must keep its UI interactive")
 	cabinet.set_machine_stat(cabinet.machine_stat | NOPOWER)
-	TEST_ASSERT_EQUAL(game.ui_status(null, GLOB.always_state), UI_CLOSE, "A cabinet without power must close its UI")
+	TEST_ASSERT_EQUAL(game.ui_status(player, GLOB.always_state), UI_CLOSE, "A cabinet without power must close its UI")
 	qdel(cabinet)
 	TEST_ASSERT(QDELETED(game), "Removing the cabinet must delete its game")
 	TEST_ASSERT_NULL(game.step_timer, "Deleting a game must cancel its movement timer")

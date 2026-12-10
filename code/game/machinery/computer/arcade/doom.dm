@@ -7,9 +7,8 @@
 	desc = "Игровой автомат с классическим шутером DOOM. Выдаёт приз за каждые три минуты игры."
 	circuit = /obj/item/circuitboard/computer/arcade/doom
 	light_color = LIGHT_COLOR_RED
-	var/datum/weakref/prize_player
-	var/last_playing_ping
-	var/prize_playtime = 0
+	/// Weak player references map to independent reward progress and heartbeat times.
+	var/list/play_sessions = list()
 
 /obj/machinery/computer/arcade/doom/ui_interact(mob/user, datum/tgui/ui)
 	if(!isliving(user))
@@ -37,25 +36,33 @@
 /obj/machinery/computer/arcade/doom/proc/record_playtime(mob/user)
 	if(!is_operational || !isliving(user))
 		return FALSE
-	if(prize_player?.resolve() != user)
-		prize_player = WEAKREF(user)
-		prize_playtime = 0
-		last_playing_ping = null
-	if(!isnull(last_playing_ping))
-		var/elapsed = world.time - last_playing_ping
+	var/datum/weakref/player_ref = WEAKREF(user)
+	var/list/session = play_sessions[player_ref]
+	if(!session)
+		session = list("playtime" = 0, "last_ping" = null)
+		play_sessions[player_ref] = session
+	if(!isnull(session["last_ping"]))
+		var/elapsed = world.time - session["last_ping"]
 		// A stale window must not accumulate time while closed or disconnected.
 		if(elapsed <= DOOM_PLAYING_PING_LIMIT)
-			prize_playtime += max(0, elapsed)
-	last_playing_ping = world.time
-	if(prize_playtime >= DOOM_PRIZE_INTERVAL)
-		prize_playtime -= DOOM_PRIZE_INTERVAL
+			session["playtime"] += max(0, elapsed)
+	session["last_ping"] = world.time
+	if(session["playtime"] >= DOOM_PRIZE_INTERVAL)
+		session["playtime"] -= DOOM_PRIZE_INTERVAL
 		prizevend(user)
 	return TRUE
 
+/// Settle the final heartbeat interval once, without counting time while stopped.
+/obj/machinery/computer/arcade/doom/proc/stop_playtime(mob/user)
+	var/list/session = play_sessions[WEAKREF(user)]
+	if(!session || isnull(session["last_ping"]))
+		return
+	record_playtime(user)
+	session["last_ping"] = null
+
 /obj/machinery/computer/arcade/doom/ui_close(mob/user)
 	. = ..()
-	if(prize_player?.resolve() == user)
-		last_playing_ping = null
+	stop_playtime(user)
 
 /obj/machinery/computer/arcade/doom/ui_act(action, list/params)
 	. = ..()
@@ -65,8 +72,7 @@
 		if("playing")
 			return record_playtime(usr)
 		if("stop_playing")
-			if(prize_player?.resolve() == usr)
-				last_playing_ping = null
+			stop_playtime(usr)
 			return TRUE
 
 #undef DOOM_PRIZE_INTERVAL
