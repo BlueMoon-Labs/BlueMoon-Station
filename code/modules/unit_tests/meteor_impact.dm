@@ -58,7 +58,7 @@
 /// Deleting or cancelling the flight must also remove its shadow.
 /datum/unit_test/meteor_impact_visual_cleanup/Run()
 	var/datum/round_event/meteor_impact/event = new(FALSE)
-	event.visual = allocate(/obj/effect/department_meteor, run_loc_floor_bottom_left, 6 SECONDS, TRUE)
+	event.visual = allocate(/obj/effect/department_meteor, run_loc_floor_bottom_left, 6 SECONDS, "#c179ff")
 	var/obj/effect/department_meteor/meteor = event.visual
 	var/obj/effect/department_meteor_shadow/shadow = meteor.shadow
 	TEST_ASSERT_NOTNULL(shadow, "An approaching meteor must cast a shadow")
@@ -108,3 +108,73 @@
 	level.traits = old_traits
 	TEST_ASSERT(station_is_space, "Destroyed station tendrils must leave space rather than a lavaland chasm")
 	TEST_ASSERT(mining_is_chasm, "Destroyed mining tendrils must still leave their normal lavaland chasm")
+
+/// All new variants must preserve hull walls, neighboring rooms, occupants and map baseturfs.
+/datum/unit_test/meteor_impact_themed_floors/Run()
+	var/turf/center = run_loc_floor_bottom_left
+	var/turf/wall = get_step(center, NORTH)
+	var/turf/outside = get_step(center, EAST)
+	var/area/original_area = get_area(center)
+	var/area/meteor_impact_unit_test/room = new
+	room.contents.Add(center, wall)
+	wall.ChangeTurf(/turf/closed/wall)
+	var/obj/structure/table/table = allocate(/obj/structure/table, center)
+	var/list/variants = list(/datum/round_event/meteor_impact/clown, /datum/round_event/meteor_impact/ice, /datum/round_event/meteor_impact/overgrown)
+	for(var/variant in variants)
+		var/datum/round_event/meteor_impact/event = new variant(FALSE)
+		event.impact_turf = center
+		event.impact_area = room
+		var/list/converted = event.transform_room_floors()
+		TEST_ASSERT_EQUAL(length(converted), 1, "[variant] must only convert the floor in its room")
+		TEST_ASSERT(istype(center, event.themed_floor), "[variant] must apply its own floor")
+		TEST_ASSERT(iswallturf(wall), "[variant] must preserve the room's walls")
+		TEST_ASSERT(istype(outside, /turf/open/floor/plasteel), "[variant] must preserve neighboring rooms")
+		TEST_ASSERT(!QDELETED(table) && get_turf(table) == center, "[variant] must preserve furniture")
+		var/turf/open/floor/new_floor = center
+		TEST_ASSERT(!new_floor.planetary_atmos, "[variant] must not introduce infinite planetary atmosphere")
+		var/base_type = center.get_z_base_turf()
+		center.ScrapeAway()
+		TEST_ASSERT_EQUAL(center.type, base_type, "[variant] must preserve the map's bottom turf")
+		center.ChangeTurf(/turf/open/floor/plasteel)
+		event.kill()
+		qdel(event)
+	original_area.contents.Add(center, wall)
+	qdel(room, force = TRUE)
+
+/// Payloads must respect their cap and avoid players and dense furniture, even with few free tiles.
+/datum/unit_test/meteor_impact_payload_placement/Run()
+	var/turf/occupied = run_loc_floor_bottom_left
+	var/turf/blocked = get_step(occupied, NORTH)
+	var/turf/free = get_step(occupied, EAST)
+	var/mob/living/carbon/human/player = allocate(/mob/living/carbon/human, occupied)
+	player.density = FALSE // Prone players still need a clear tile.
+	allocate(/obj/structure/table, blocked)
+	var/datum/round_event/meteor_impact/clown/event = new(FALSE)
+	var/list/candidates = list(occupied, blocked, free)
+	var/list/spawned = event.place_payload(candidates, /obj/item/bikehorn, 8)
+	TEST_ASSERT_EQUAL(length(spawned), 1, "Only the unoccupied tile may receive a payload")
+	var/obj/item/bikehorn/horn = spawned[1]
+	TEST_ASSERT_EQUAL(get_turf(horn), free, "A payload must not spawn inside a player or table")
+	allocated += spawned
+	candidates = list(get_step(free, EAST), get_step(blocked, NORTH))
+	spawned = event.place_payload(candidates, /obj/item/bikehorn, 1)
+	allocated += spawned
+	TEST_ASSERT_EQUAL(length(spawned), 1, "Payload creation must stop at its requested count")
+	event.kill()
+	qdel(event)
+
+/// Cooling preserves the room's finite gas supply and does not heat an already colder tile.
+/datum/unit_test/meteor_impact_ice_cooling/Run()
+	var/turf/open/floor/target = run_loc_floor_bottom_left
+	allocate(/mob/living/carbon/human, target)
+	var/moles_before = target.air.total_moles()
+	target.air.set_temperature(293.15)
+	var/datum/round_event/meteor_impact/ice/event = new(FALSE)
+	event.populate_room(list(target))
+	TEST_ASSERT_EQUAL(target.air.return_temperature(), 260, "Ice impact must cool the room")
+	TEST_ASSERT_EQUAL(target.air.total_moles(), moles_before, "Ice impact must preserve the existing gas supply")
+	target.air.set_temperature(200)
+	event.populate_room(list(target))
+	TEST_ASSERT_EQUAL(target.air.return_temperature(), 200, "Ice impact must not warm an already colder room")
+	event.kill()
+	qdel(event)
