@@ -29,7 +29,7 @@
 ## РАЗВЁРТЫВАНИЕ СЕРВЕРА
 **На данный момент стабильной является работа сервера лишь на платформе Microsoft Windows. На платформе GNU/Linux возможны серьёзные проблемы и баги.**
 
-Для Windows скачайте `rust_g.dll` из [официального релиза tgstation/rust-g](https://github.com/tgstation/rust-g/releases), соответствующего `RUST_G_VERSION` в [`dependencies.sh`](dependencies.sh). Сверьте `Get-FileHash .\rust_g.dll -Algorithm SHA256` в PowerShell с `RUST_G_DLL_SHA256` в [CI](.github/workflows/rust_g_integrity.yml) и поместите проверенный файл в корень проекта.
+При первой сборке [Build.bat](Build.bat) на Windows сам скачает `rust_g.dll` из [официального релиза tgstation/rust-g](https://github.com/tgstation/rust-g/releases), соответствующего `RUST_G_VERSION` в [`dependencies.sh`](dependencies.sh), сверит SHA-256 с `RUST_G_DLL_SHA256` и положит проверенный файл в корень проекта. Для ручной установки или собственной сборки rust-g скачайте DLL сами, сверьте `Get-FileHash .\rust_g.dll -Algorithm SHA256` в PowerShell с `RUST_G_DLL_SHA256` и поместите файл в корень проекта; автоматическое скачивание можно отключить переменной `CBT_SKIP_RUST_G_DOWNLOAD=1`.
 
 Установите  [BYOND](https://www.byond.com/download). Если вы уже скачали кодовую базу, как указано выше, используйте [Build.bat](Build.bat) в корне репозитория, чтобы скомпилировать его в **tgstation.dmb**. После этого, скомпилированный **tgstation.dmb** может быть запущен через **DreamDaemon**.
 

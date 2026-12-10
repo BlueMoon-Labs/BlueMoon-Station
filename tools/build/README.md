@@ -65,7 +65,11 @@ tools/build/build --help
 
 ## Dependencies
 
-- On Windows, `BUILD.bat` will automatically install a private (vendored) copy of Node.
+- On Windows, `BUILD.bat` will automatically install a private (vendored) copy of Node
+  and download the pinned `rust_g.dll` on the first build. The download comes from the
+  official `tgstation/rust-g` release and is accepted only when its SHA-256 matches
+  `RUST_G_DLL_SHA256` in `dependencies.sh`. Set `CBT_SKIP_RUST_G_DOWNLOAD=1` to skip it,
+  for example when you use a custom build of rust-g.
 - On Linux, install Node using your package manager or from <https://nodejs.org/en/download/>.
 - On Linux , unless using tgs4 or later you will need to compile rust-g on the server and obtain a .so file, for instructions see https://github.com/tgstation/rust-g
 
