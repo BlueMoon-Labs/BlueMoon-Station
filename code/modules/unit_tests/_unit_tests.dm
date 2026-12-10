@@ -590,6 +590,7 @@
 #include "perf_log_columns.dm"
 #include "ping_diagnostics_rows.dm"
 #include "plane_master_backdrop.dm"
+#include "plant_dna_manipulator.dm"
 #include "player_report_regressions.dm"
 #include "plumbing_ducts.dm"
 #include "pool_tile_placement.dm"
