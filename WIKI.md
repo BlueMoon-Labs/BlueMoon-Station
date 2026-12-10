@@ -32,7 +32,7 @@
 | `guide-xenobiology` | [Ксенобиология, 4382](https://wiki.ss13-bluemoon.ru/index.php?oldid=4382) | `code/modules/research/xenobiology/xenobio_camera.dm`, `xenobiology.dm`; `code/modules/reagents/chemistry/recipes/slime_extracts.dm` |
 | `guide-economy`, `guide-contracts` | В каталоге руководства по снабжению и заказам отсутствуют | `modular_bluemoon/code/modules/economy/guide.dm`, `contracts/_contract.dm`; `code/modules/cargo/bounty_console.dm` |
 | `guide-hydroponics` | В каталоге руководство по гидропонике отсутствует | `code/modules/hydroponics/hydroponics.dm`, `seed_extractor.dm` |
-| `guide-cooking` | [Рецепты еды, 3605](https://wiki.ss13-bluemoon.ru/index.php?oldid=3605) | `code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm`, `recipes/food_mixtures.dm` |
+| `guide-cooking` | [Рецепты еды, 3605](https://wiki.ss13-bluemoon.ru/index.php?oldid=3605); обновлено 10 декабря 2026 под новую готовку | `code/modules/food_and_drinks/recipes/cooking.dm`, `recipes/tablecraft/recipes_burger.dm`, `recipes_egg.dm`, `recipes_soup.dm`, `recipes/food_mixtures.dm`, `food/cooking_preparation.dm`, `kitchen_machinery/oven.dm`, `griddle.dm`, `soup_pot.dm`, `deep_fryer.dm`; `modular_bluemoon/code/modules/food_and_drinks/recipes/tablecraft/recipes_tg_cuisine.dm` |
 | `guide-drinks` | [Рецепты напитков, 4047](https://wiki.ss13-bluemoon.ru/index.php?oldid=4047) | `code/modules/food_and_drinks/recipes/drinks_recipes.dm`, `food_mixtures.dm` |
 
 ### Исправления по результатам сверки
