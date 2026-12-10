@@ -28,7 +28,7 @@
 /obj/machinery/oven/Initialize(mapload)
 	. = ..()
 	if(mapload)
-		used_tray = new(src)
+		set_tray(new /obj/item/storage/bag/tray/oven(src))
 		if(has_burner)
 			pot = new(src)
 	update_appearance()
@@ -36,6 +36,7 @@
 /obj/machinery/oven/Exited(atom/movable/gone, direction)
 	. = ..()
 	if(gone == used_tray)
+		UnregisterSignal(used_tray, COMSIG_ATOM_UPDATED_ICON)
 		used_tray = null
 	else if(gone == pot)
 		pot = null
@@ -63,11 +64,37 @@
 /obj/machinery/oven/update_overlays()
 	. = ..()
 	. += "[base_icon_state]_lid_[door_open ? "open" : "closed"]"
+	if(length(used_tray?.contents))
+		var/preview_height = has_burner ? 6 : 10
+		// Replace the painted food behind the door with the actual tray contents.
+		var/icon/window = icon('icons/effects/effects.dmi', "nothing")
+		window.DrawBox("#302b28", 7, 6, 22, 5 + preview_height)
+		. += mutable_appearance(window)
+		var/columns = min(3, length(used_tray.contents))
+		var/rows = CEILING(length(used_tray.contents) / columns, 1)
+		for(var/index in 1 to length(used_tray.contents))
+			var/obj/item/food = used_tray.contents[index]
+			var/column = (index - 1) % columns
+			var/row = round((index - 1) / columns)
+			var/left = 7 + round(column * 16 / columns)
+			var/bottom = 6 + round((rows - row - 1) * preview_height / rows)
+			var/width = round((column + 1) * 16 / columns) - round(column * 16 / columns)
+			var/height = round((rows - row) * preview_height / rows) - round((rows - row - 1) * preview_height / rows)
+			. += cooking_food_appearance(food, left, bottom, width, height)
 	if(pot)
 		// Align the pot with the left burner drawn on the range sprite.
 		. += mutable_appearance(pot.icon, pot.icon_state, pixel_x = -6, pixel_y = 14)
 	if(has_burner && burner_on && is_operational())
 		. += "range_on_flame"
+
+/obj/machinery/oven/proc/set_tray(obj/item/storage/bag/tray/oven/tray)
+	used_tray = tray
+	RegisterSignal(used_tray, COMSIG_ATOM_UPDATED_ICON, PROC_REF(on_tray_updated))
+	update_heating()
+
+/obj/machinery/oven/proc/on_tray_updated(datum/source)
+	SIGNAL_HANDLER
+	update_heating()
 
 /obj/machinery/oven/proc/is_baking()
 	return !door_open && length(used_tray?.contents) && anchored && is_operational()
@@ -99,6 +126,7 @@
 				continue
 			var/obj/item/output = ingredient.apply_cooking_heat(COOK_OVEN, delta_time, used_tray)
 			if(output)
+				update_appearance()
 				if(istype(output, /obj/item/reagent_containers/food/snacks/badrecipe))
 					visible_message(span_warning("Из [src] тянет гарью."))
 				else
@@ -157,8 +185,7 @@
 		return TRUE
 	if(door_open && istype(item, /obj/item/storage/bag/tray/oven))
 		if(!used_tray && user.transferItemToLoc(item, src))
-			used_tray = item
-			update_appearance()
+			set_tray(item)
 		return TRUE
 	if(door_open && used_tray && item.can_cook_on(COOK_OVEN))
 		SEND_SIGNAL(used_tray, COMSIG_TRY_STORAGE_INSERT, item, user)

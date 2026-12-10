@@ -45,15 +45,20 @@
 
 /obj/machinery/griddle/update_overlays()
 	. = ..()
+	if(!length(griddle_items))
+		return
+	var/columns = min(4, length(griddle_items))
+	var/rows = CEILING(length(griddle_items) / columns, 1)
+	// Keep every dish inside the cooking surface, clear of the rim and controls.
 	for(var/index in 1 to length(griddle_items))
 		var/obj/item/food = griddle_items[index]
-		var/mutable_appearance/food_overlay = mutable_appearance(food.icon, food.icon_state)
-		var/matrix/scaled = matrix()
-		food_overlay.transform = scaled.Scale(0.5)
-		food_overlay.pixel_x = -12 + ((index - 1) % 4) * 8
-		food_overlay.pixel_y = 1 + round((index - 1) / 4) * 8
-		food_overlay.color = food.color
-		. += food_overlay
+		var/column = (index - 1) % columns
+		var/row = round((index - 1) / columns)
+		var/left = 4 + round(column * 24 / columns)
+		var/bottom = 12 + round((rows - row - 1) * 15 / rows)
+		var/width = round((column + 1) * 24 / columns) - round(column * 24 / columns) - 1
+		var/height = round((rows - row) * 15 / rows) - round((rows - row - 1) * 15 / rows) - 1
+		. += cooking_food_appearance(food, left, bottom, width, height)
 
 /obj/machinery/griddle/examine(mob/user)
 	. = ..()

@@ -55,6 +55,34 @@
 /obj/item/proc/apply_cooking_heat(method, delta_time, atom/location)
 	return null
 
+/// Fit the visible food (including its overlays and tint) into a rectangle on a 32px appliance.
+/proc/cooking_food_appearance(obj/item/food, left, bottom, width, height)
+	var/icon/food_icon = getFlatIcon(food, no_anim = TRUE)
+	var/icon_width = food_icon.Width()
+	var/icon_height = food_icon.Height()
+	var/min_x = icon_width + 1
+	var/min_y = icon_height + 1
+	var/max_x = 0
+	var/max_y = 0
+	for(var/x in 1 to icon_width)
+		for(var/y in 1 to icon_height)
+			if(!food_icon.GetPixel(x, y))
+				continue
+			min_x = min(min_x, x)
+			min_y = min(min_y, y)
+			max_x = max(max_x, x)
+			max_y = max(max_y, y)
+	if(!max_x)
+		return null
+	food_icon.Crop(min_x, min_y, max_x, max_y)
+	var/scale = min(1, width / food_icon.Width(), height / food_icon.Height())
+	var/preview_width = max(1, round(food_icon.Width() * scale))
+	var/preview_height = max(1, round(food_icon.Height() * scale))
+	food_icon.Scale(preview_width, preview_height)
+	var/icon/preview = icon('icons/effects/effects.dmi', "nothing")
+	preview.Blend(food_icon, ICON_OVERLAY, left + round((width - preview_width) / 2), bottom + round((height - preview_height) / 2))
+	return mutable_appearance(preview)
+
 /proc/cooking_seconds_needed(method)
 	switch(method)
 		if(COOK_GRIDDLE)

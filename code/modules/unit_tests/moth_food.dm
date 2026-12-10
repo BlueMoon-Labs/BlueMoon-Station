@@ -204,6 +204,60 @@
 	TEST_ASSERT_EQUAL(length(tray.contents), 1, "Food that did not fit on the serving tray did not stay in the oven")
 	TEST_ASSERT_EQUAL(oven.used_tray, tray, "Picking up food removed the baking tray from the oven")
 
+/datum/unit_test/kitchen_food_previews/Run()
+	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
+	var/icon/empty_griddle = getFlatIcon(griddle, no_anim = TRUE)
+	// Deliberately put the visible pixels against the edge of a larger canvas.
+	var/icon/marker = icon('icons/effects/effects.dmi', "nothing")
+	marker.Crop(1, 1, 64, 64)
+	marker.DrawBox("#ff00ff", 1, 1, 24, 16)
+	for(var/count in 1 to 8)
+		var/obj/item/reagent_containers/food/snacks/badrecipe/food = allocate(/obj/item/reagent_containers/food/snacks/badrecipe)
+		food.icon = marker
+		food.icon_state = ""
+		food.color = null
+		food.forceMove(griddle)
+		var/icon/loaded_griddle = getFlatIcon(griddle, no_anim = TRUE)
+		var/visible_pixels = 0
+		for(var/x in 1 to 32)
+			for(var/y in 1 to 32)
+				if(loaded_griddle.GetPixel(x, y) == empty_griddle.GetPixel(x, y))
+					continue
+				visible_pixels++
+				TEST_ASSERT(x >= 4 && x <= 29 && y >= 11 && y <= 27, "[count] dishes: food covered the griddle rim or controls at [x],[y]")
+		TEST_ASSERT(visible_pixels > 0, "[count] dishes: the griddle has no visible food")
+
+	var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+	var/obj/item/storage/bag/tray/oven/tray = allocate(/obj/item/storage/bag/tray/oven, oven)
+	oven.set_machine_stat(0)
+	oven.set_tray(tray)
+	oven.machine_sleep()
+	var/obj/item/reagent_containers/food/snacks/badrecipe/baked_food = allocate(/obj/item/reagent_containers/food/snacks/badrecipe)
+	baked_food.icon = marker
+	baked_food.icon_state = ""
+	baked_food.color = null
+	baked_food.forceMove(tray)
+	TEST_ASSERT(!oven.machine_sleeping, "Adding food to the tray did not wake the closed oven")
+	var/icon/loaded_oven = getFlatIcon(oven, no_anim = TRUE)
+	var/food_visible = FALSE
+	for(var/x in 1 to 32)
+		for(var/y in 1 to 32)
+			if(loaded_oven.GetPixel(x, y) != "#ff00ff")
+				continue
+			food_visible = TRUE
+			TEST_ASSERT(y < 16, "The oven preview covered the stovetop")
+	TEST_ASSERT(food_visible, "Adding food to the tray did not update the oven preview")
+	baked_food.forceMove(get_turf(oven))
+	var/icon/empty_oven = getFlatIcon(oven, no_anim = TRUE)
+	for(var/x in 1 to 32)
+		for(var/y in 1 to 32)
+			TEST_ASSERT(empty_oven.GetPixel(x, y) != "#ff00ff", "Removing food left a stale oven preview")
+	tray.forceMove(get_turf(oven))
+	TEST_ASSERT_NULL(oven.used_tray, "Removing the tray left it attached to the oven")
+	oven.machine_sleep()
+	baked_food.forceMove(tray)
+	TEST_ASSERT(oven.machine_sleeping, "A detached tray still updated the oven")
+
 /// Onion smoke retains its old chemistry while the slices keep equal full shares.
 /datum/unit_test/onion_slicing_smoke/Run()
 	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
