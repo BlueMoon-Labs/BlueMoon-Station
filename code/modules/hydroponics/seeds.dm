@@ -234,19 +234,18 @@
 	parent.investigate_log("manual harvest by [key_name(user)] of [getYield()] of [src], with seed traits [english_list(genes)] and reagents_add [english_list_assoc(reagents_add)] and potency [potency].", INVESTIGATE_BOTANY)
 
 	while(t_amount < product_count)
-		var/obj/item/reagent_containers/food/snacks/grown/t_prod
 		if(instability >= 30 && (seed_flags & MUTATE_EARLY) && length(mutatelist) && prob(instability / 3))
 			var/obj/item/seeds/mutant_type = select_mutation()
 			var/mutant_product = mutant_type ? initial(mutant_type.product) : null
-			if(ispath(mutant_product, /obj/item/reagent_containers/food/snacks/grown))
+			if(ispath(mutant_product, /obj/item/reagent_containers/food/snacks/grown) || ispath(mutant_product, /obj/item/grown))
 				var/obj/item/seeds/mutant = new mutant_type(null)
 				mutant.set_instability(round(instability * 0.5))
-				t_prod = new mutant_product(output_loc, mutant)
+				var/obj/item/mutant_harvest = new mutant_product(output_loc, mutant)
 				qdel(mutant)
-				result += t_prod
+				result += mutant_harvest
 				t_amount++
 				continue
-		t_prod = new product(output_loc, src)
+		var/obj/item/reagent_containers/food/snacks/grown/t_prod = new product(output_loc, src)
 		if(parent.myseed.plantname != initial(parent.myseed.plantname))
 			t_prod.name = lowertext(parent.myseed.plantname)
 		if(productdesc)

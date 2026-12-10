@@ -22,3 +22,20 @@
 	donor.pollinate()
 	TEST_ASSERT(!donor.being_pollinated, "A dead plant participated in pollination")
 	TEST_ASSERT_EQUAL(recipient.myseed.potency, 26, "Pollination changed a dead plant's stats")
+
+/datum/unit_test/hydroponics_early_mutation/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/obj/machinery/hydroponics/tray = allocate(/obj/machinery/hydroponics)
+	tray.yieldmod = 1
+	for(var/seed_type in list(/obj/item/seeds/tower, /obj/item/seeds/tomato))
+		var/obj/item/seeds/plant = allocate(seed_type, tray)
+		tray.myseed = plant
+		plant.set_yield(1)
+		plant.instability = 300 // Guarantee the early mutation roll without relying on randomness.
+		plant.locked_mutation = plant.mutatelist[1]
+		var/obj/item/seeds/mutant_type = plant.locked_mutation
+		var/list/harvest = plant.harvest(user)
+		TEST_ASSERT_EQUAL(length(harvest), 1, "Early mutation must preserve the harvest count")
+		var/obj/item/product = harvest[1]
+		allocated += product
+		TEST_ASSERT(istype(product, initial(mutant_type.product)), "Early mutation produced [product.type] instead of [initial(mutant_type.product)]")

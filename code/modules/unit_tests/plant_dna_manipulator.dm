@@ -25,6 +25,16 @@
 	act(machine, ui, "confirm", list("operation_id" = first_operation))
 	TEST_ASSERT_EQUAL(machine.seed, sample, "Confirmation must recheck write protection")
 	TEST_ASSERT_NULL(machine.disk.gene, "A protected disk must not be written")
+	data = machine.ui_data(user)
+	TEST_ASSERT("operation" in data, "Every update must explicitly include the operation field")
+	TEST_ASSERT_NULL(data["operation"], "A rejected confirmation must close the operation")
+	TEST_ASSERT(findtext(data["operation_error"], "диск защищён от записи"), "A rejected confirmation must explain write protection")
+	machine.disk.read_only = FALSE
+	act(machine, ui, "extract", list("gene" = REF(potency)))
+	machine.disk.read_only = TRUE
+	data = machine.ui_data(user)
+	TEST_ASSERT_NULL(data["operation"], "An invalid operation must close on an automatic update")
+	TEST_ASSERT_NOTNULL(data["operation_error"], "An automatic cancellation must explain why the operation failed")
 
 	machine.disk.read_only = FALSE
 	act(machine, ui, "extract", list("gene" = REF(potency)))
@@ -32,6 +42,9 @@
 	TEST_ASSERT_NULL(machine.seed, "Confirmed extraction must destroy the sample")
 	TEST_ASSERT_EQUAL(machine.disk.gene, potency, "Extraction must write the selected gene")
 	TEST_ASSERT_EQUAL(potency.value, machine.max_potency, "Extracted potency must respect stock part limits")
+	data = machine.ui_data(user)
+	TEST_ASSERT_NULL(data["operation"], "Successful extraction must clear the confirmation")
+	TEST_ASSERT_NULL(data["operation_error"], "A successful operation must clear the old failure")
 
 	var/obj/item/seeds/recipient = allocate(/obj/item/seeds/tomato)
 	machine.insert_seed(recipient)
@@ -49,6 +62,8 @@
 	act(machine, ui, "insert")
 	act(machine, ui, "abort", list("operation_id" = machine.operation_id))
 	TEST_ASSERT_NULL(recipient.get_gene(fire_gene.type), "Cancelling must not insert a gene")
+	data = machine.ui_data(user)
+	TEST_ASSERT_NULL(data["operation"], "Aborting must explicitly clear the confirmation")
 	act(machine, ui, "insert")
 	act(machine, ui, "confirm", list("operation_id" = machine.operation_id))
 	var/datum/plant_gene/trait/inserted_trait = recipient.get_gene(fire_gene.type)
@@ -62,6 +77,7 @@
 	act(machine, ui, "remove", list("gene" = REF(inserted_trait)))
 	act(machine, ui, "confirm", list("operation_id" = machine.operation_id))
 	TEST_ASSERT_NULL(recipient.get_gene(fire_gene.type), "Confirmed removal must remove the selected trait")
+	TEST_ASSERT(!(recipient.resistance_flags & FIRE_PROOF), "Removing fire resistance must clear its effect on the seed")
 
 	var/datum/plant_gene/reagent/reagent_gene = allocate(/datum/plant_gene/reagent, /datum/reagent/iron, 0.1)
 	machine.disk.gene = reagent_gene
@@ -76,3 +92,19 @@
 	act(machine, ui, "remove", list("gene" = REF(inserted_reagent)))
 	act(machine, ui, "confirm", list("operation_id" = machine.operation_id))
 	TEST_ASSERT_NULL(recipient.reagents_add[/datum/reagent/iron], "Reagent removal must update the plant's chemical production")
+
+	var/obj/item/seeds/tomato/unit_test_fireproof/fireproof_seed = allocate(/obj/item/seeds/tomato/unit_test_fireproof)
+	machine.seed = null
+	machine.insert_seed(fireproof_seed)
+	machine.disk.gene = fire_gene
+	act(machine, ui, "insert")
+	act(machine, ui, "confirm", list("operation_id" = machine.operation_id))
+	var/datum/plant_gene/trait/intrinsic_fire_trait = fireproof_seed.get_gene(fire_gene.type)
+	TEST_ASSERT_NOTNULL(intrinsic_fire_trait, "A fireproof seed must accept the fire resistance gene")
+	act(machine, ui, "remove", list("gene" = REF(intrinsic_fire_trait)))
+	act(machine, ui, "confirm", list("operation_id" = machine.operation_id))
+	TEST_ASSERT_NULL(fireproof_seed.get_gene(fire_gene.type), "The fire resistance gene must be removed from a fireproof seed")
+	TEST_ASSERT(fireproof_seed.resistance_flags & FIRE_PROOF, "Removing the gene must preserve the seed's intrinsic fire resistance")
+
+/obj/item/seeds/tomato/unit_test_fireproof
+	resistance_flags = FIRE_PROOF

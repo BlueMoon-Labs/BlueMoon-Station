@@ -544,7 +544,7 @@
 				if(istype(result, /obj/item/cooking_preparation))
 					to_chat(user, span_notice("Вы собрали заготовку: [TR.name]."))
 				else
-					to_chat(user, "<span class='notice'>[TR.name] constructed.</span>")
+					to_chat(user, span_notice("Вы создали: [TR.name]."))
 
 				if (istype(result, /obj/item/grenade/iedcasing) || istype(result, /obj/item/reagent_containers/food/drinks/bottle/molotov))
 					var/client/client = user.client

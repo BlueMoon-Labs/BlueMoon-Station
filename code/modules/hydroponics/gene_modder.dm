@@ -17,6 +17,7 @@
 	var/datum/plant_gene/target
 	var/operation = ""
 	var/operation_id = 0
+	var/operation_error
 	var/max_potency = 50 // See RefreshParts() for how these work
 	var/max_yield = 2
 	var/min_production = 12
@@ -109,8 +110,7 @@
 
 /obj/machinery/plantgenes/ui_data(mob/user)
 	if(operation && !can_perform_operation(operation, target))
-		operation = ""
-		target = null
+		cancel_invalid_operation()
 	var/list/data = list(
 		"seed" = seed ? seed.name : null,
 		"disk" = disk ? (disk.gene ? gene_name(disk.gene) : "Пустой диск") : null,
@@ -122,6 +122,8 @@
 		"core_genes" = gene_data(core_genes),
 		"reagent_genes" = gene_data(reagent_genes),
 		"trait_genes" = gene_data(trait_genes),
+		"operation" = null,
+		"operation_error" = operation_error,
 	)
 	if(operation)
 		data["operation"] = list(
@@ -167,6 +169,19 @@
 			return istype(gene, /datum/plant_gene/core) && (gene.mutability_flags & PLANT_GENE_REMOVABLE) && disk?.gene && istype(disk.gene, gene.type) && disk.gene.can_add(seed)
 	return FALSE
 
+/obj/machinery/plantgenes/proc/cancel_invalid_operation()
+	operation_error = "Операция отменена: выбранный ген больше недоступен для этой операции."
+	if(!seed)
+		operation_error = "Операция отменена: образец больше не находится в устройстве."
+	else if(operation != "remove" && !disk)
+		operation_error = "Операция отменена: диск больше не находится в устройстве."
+	else if(operation == "extract" && disk.read_only)
+		operation_error = "Операция отменена: диск защищён от записи."
+	else if(operation == "insert" || operation == "replace")
+		operation_error = "Операция отменена: ген на диске больше не подходит для образца."
+	operation = ""
+	target = null
+
 /obj/machinery/plantgenes/ui_act(action, list/params)
 	if(..())
 		return
@@ -175,12 +190,15 @@
 			return
 		operation = ""
 		target = null
+		operation_error = null
 		return TRUE
 	if(action == "confirm")
 		if(!operation || params["operation_id"] != operation_id)
 			return
 		if(can_perform_operation(operation, target))
 			perform_operation()
+		else
+			cancel_invalid_operation()
 		operation = ""
 		target = null
 		return TRUE
@@ -213,6 +231,7 @@
 				return
 			operation = action
 			target = gene
+			operation_error = null
 			operation_id++
 			return TRUE
 
@@ -220,6 +239,8 @@
 	switch(operation)
 		if("remove")
 			seed.genes -= target
+			if(istype(target, /datum/plant_gene/trait/fire_resistance) && !(initial(seed.resistance_flags) & FIRE_PROOF))
+				seed.resistance_flags &= ~FIRE_PROOF
 			if(istype(target, /datum/plant_gene/reagent))
 				seed.reagents_from_genes()
 			repaint_seed()

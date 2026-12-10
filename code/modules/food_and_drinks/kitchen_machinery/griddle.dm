@@ -106,6 +106,11 @@
 		else if(output)
 			playsound(src, 'sound/machines/ding.ogg', 35, TRUE)
 
+/obj/machinery/griddle/wrench_act(mob/living/user, obj/item/tool)
+	if(default_unfasten_wrench(user, tool) == SUCCESSFUL_UNFASTEN)
+		update_heating()
+	return TOOL_ACT_TOOLTYPE_SUCCESS
+
 /obj/machinery/griddle/attackby(obj/item/item, mob/user, params)
 	if(default_deconstruction_screwdriver(user, icon_state, icon_state, item) || default_deconstruction_crowbar(item))
 		return TRUE

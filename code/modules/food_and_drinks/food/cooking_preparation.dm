@@ -134,7 +134,8 @@
 		BLACKBOX_LOG_FOOD_MADE(cooked.type)
 		qdel(src)
 		return cooked
-	if(seconds_heated >= 24)
+	// Like the old grill, the griddle can keep finished dishes warm without destroying them.
+	if(method == COOK_OVEN && seconds_heated >= 24)
 		var/obj/item/burned = new /obj/item/reagent_containers/food/snacks/badrecipe(location)
 		qdel(src)
 		return burned

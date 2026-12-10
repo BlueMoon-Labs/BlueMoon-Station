@@ -13,7 +13,11 @@ const setup = (data = {}) => {
   let now = Date.now();
   jest.spyOn(Date, 'now').mockImplementation(() => (now += 100));
   const topic = jest.fn();
-  (global as any).Byond = { winset: () => {}, topic };
+  (global as any).Byond = {
+    winset: () => {},
+    winget: () => Promise.resolve(null),
+    topic,
+  };
   const store = createStore(
     combineReducers({ backend: backendReducer, debug: debugReducer }),
   );
@@ -31,11 +35,13 @@ const setup = (data = {}) => {
         core_genes: [],
         reagent_genes: [],
         trait_genes: [],
+        operation: null,
+        operation_error: null,
         ...data,
       },
     }),
   );
-  return { ...render(<PlantDnaManipulator />), topic };
+  return { ...render(<PlantDnaManipulator />), topic, store };
 };
 
 const messages = (topic: jest.Mock, action: string) =>
@@ -112,4 +118,43 @@ test('защищённый диск допускает добавление ге
   expect(messages(ui.topic, 'insert')).toHaveLength(1);
   expect(ui.container.textContent).toContain('Гены синтеза реагентов');
   expect(ui.container.textContent).toContain('Гены свойств');
+});
+
+test.each(['Отмена', 'Подтвердить'])(
+  '%s: обновление закрывает подтверждение и разблокирует материалы',
+  (button) => {
+    const ui = setup({
+      seed: 'Семена томата',
+      disk: 'Пустой диск',
+      operation: { id: 9, type: 'remove', gene: 'Скользкая кожура' },
+    });
+    expect(ui.getByText('Подтверждение операции')).toBeTruthy();
+    fireEvent.click(ui.getByText(button));
+    ui.store.dispatch(backendUpdate({ data: { operation: null } }));
+    ui.rerender(<PlantDnaManipulator />);
+    expect(ui.queryByText('Подтверждение операции')).toBeNull();
+    expect(ui.getByText('Основные гены')).toBeTruthy();
+    fireEvent.click(ui.getByText('Извлечь'));
+    expect(messages(ui.topic, 'eject_seed')).toHaveLength(1);
+  },
+);
+
+test('отклонённая операция показывает причину отказа после обновления', () => {
+  const ui = setup({
+    seed: 'Семена томата',
+    disk: 'Пустой диск',
+    operation: { id: 10, type: 'extract', gene: 'Потенция: 100' },
+  });
+  ui.store.dispatch(
+    backendUpdate({
+      data: {
+        operation: null,
+        operation_error: 'Операция отменена: диск защищён от записи.',
+        disk_read_only: true,
+      },
+    }),
+  );
+  ui.rerender(<PlantDnaManipulator />);
+  expect(ui.queryByText('Подтверждение операции')).toBeNull();
+  expect(ui.getByText('Операция отменена: диск защищён от записи.')).toBeTruthy();
 });

@@ -32599,7 +32599,6 @@
 /turf/open/floor/engine,
 /area/engineering/atmos/upper)
 "gWu" = (
-/obj/machinery/oven/range,
 /obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/siding/dark/corner,
 /obj/effect/turf_decal/tile/dark_blue,
@@ -79168,6 +79167,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/engineering/main)
 "qOU" = (
+/obj/machinery/oven/range,
 /obj/structure/railing{
 	dir = 1
 	},

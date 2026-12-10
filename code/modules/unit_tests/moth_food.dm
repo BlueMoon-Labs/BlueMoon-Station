@@ -204,6 +204,53 @@
 	TEST_ASSERT_EQUAL(length(tray.contents), 1, "Food that did not fit on the serving tray did not stay in the oven")
 	TEST_ASSERT_EQUAL(oven.used_tray, tray, "Picking up food removed the baking tray from the oven")
 
+/// Full and partial stacks must be spent even when the source cannot leave the cook's hand.
+/datum/unit_test/cooking_stack_consumption/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	var/datum/crafting_recipe/food/kebab/recipe = allocate(/datum/crafting_recipe/food/kebab)
+	recipe.time = 0
+	for(var/amount in 1 to 2)
+		var/obj/item/stack/rods/rod = allocate(/obj/item/stack/rods, get_turf(chef), amount, FALSE)
+		chef.put_in_hands(rod)
+		ADD_TRAIT(rod, TRAIT_NODROP, TRAIT_SOURCE_UNIT_TESTS)
+		allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain, get_turf(chef))
+		allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain, get_turf(chef))
+		var/obj/item/cooking_preparation/preparation = crafting.construct_item(chef, recipe)
+		TEST_ASSERT(istype(preparation), "Kebab did not produce a preparation from a held rod")
+		allocated += preparation
+		if(amount == 1)
+			TEST_ASSERT(QDELETED(rod), "The entire held stack must be consumed")
+		else
+			TEST_ASSERT_EQUAL(rod.get_amount(), 1, "A partial held stack must lose exactly one rod")
+		var/obj/item/stack/rods/part = locate() in preparation
+		TEST_ASSERT_NOTNULL(part, "The preparation must receive a separate rod")
+		TEST_ASSERT_NOTEQUAL(part, rod, "The preparation must not reuse the held stack")
+		qdel(preparation)
+		qdel(rod)
+
+/datum/unit_test/griddle_finished_food/Run()
+	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
+	griddle.set_machine_stat(0)
+	griddle.on = TRUE
+	var/obj/item/reagent_containers/food/snacks/meat/crab/crab = allocate(/obj/item/reagent_containers/food/snacks/meat/crab)
+	crab.forceMove(griddle)
+	griddle.process(8)
+	TEST_ASSERT(HAS_TRAIT(crab, TRAIT_FOOD_GRILLED), "Finished food must still receive the grill bonus")
+	griddle.process(24)
+	TEST_ASSERT(!QDELETED(crab), "Keeping a finished dish on the griddle must not destroy it")
+	TEST_ASSERT_EQUAL(crab.loc, griddle, "The finished dish must stay on the griddle")
+	var/obj/item/reagent_containers/food/snacks/meat/slab/meat = allocate(/obj/item/reagent_containers/food/snacks/meat/slab)
+	meat.forceMove(griddle)
+	var/cooked_type = meat.cooked_type
+	griddle.process(cooking_seconds_needed(COOK_GRIDDLE))
+	TEST_ASSERT(QDELETED(meat), "Raw meat must still cook on the griddle")
+	var/obj/item/cooked = locate(cooked_type) in griddle
+	TEST_ASSERT_NOTNULL(cooked, "The griddle must produce the meat's cooked result")
+	allocated += cooked
+	griddle.process(24)
+	TEST_ASSERT(!QDELETED(cooked), "Newly cooked meat must not burn while kept on the griddle")
+
 /datum/unit_test/kitchen_food_previews/Run()
 	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
 	var/icon/empty_griddle = getFlatIcon(griddle, no_anim = TRUE)

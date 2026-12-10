@@ -28,7 +28,8 @@ type PlantDnaData = {
   core_genes: Gene[];
   reagent_genes: Gene[];
   trait_genes: Gene[];
-  operation?: Operation;
+  operation: Operation | null;
+  operation_error: string | null;
 };
 
 export const PlantDnaManipulator = () => {
@@ -69,6 +70,9 @@ export const PlantDnaManipulator = () => {
             </LabeledList.Item>
           </LabeledList>
         </Section>
+        {data.operation_error && (
+          <NoticeBox danger>{data.operation_error}</NoticeBox>
+        )}
         {operation ? (
           <OperationConfirmation operation={operation} />
         ) : seed ? (

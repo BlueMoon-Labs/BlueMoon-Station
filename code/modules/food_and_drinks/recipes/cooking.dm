@@ -94,11 +94,10 @@
 		if(isstack(ingredient))
 			var/obj/item/stack/ingredient_stack = ingredient
 			var/amount = items[ingredient_stack]
-			if(amount < ingredient_stack.get_amount() || ingredient_stack.is_cyborg)
-				ingredient_stack.use(amount)
-				var/stack_type = ingredient_stack.type
-				. += new stack_type(location, amount, FALSE)
-				continue
+			var/stack_type = ingredient_stack.type
+			ingredient_stack.use(amount)
+			. += new stack_type(location, amount, FALSE)
+			continue
 		. += ingredient
 
 /datum/crafting_recipe/food/proc/finish_cooking(atom/location, list/ingredients, chef_source)
