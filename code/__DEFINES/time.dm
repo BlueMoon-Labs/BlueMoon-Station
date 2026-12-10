@@ -24,6 +24,7 @@
 #define FESTIVE_SEASON			"Праздничный сезон |"
 #define GARBAGEDAY				"Мусорный День |"
 #define MONKEYDAY				"День Обезьяны |"
+#define MASLENITSA 				"Масленица |"
 /*
 
 Days of the week to make it easier to reference them.

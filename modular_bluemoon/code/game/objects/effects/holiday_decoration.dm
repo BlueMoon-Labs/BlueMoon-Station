@@ -193,12 +193,86 @@
 	icon_state = "14"
 	random = FALSE
 
-// Во время Хэллоуина гирлянда вешается только на замапленные fulltile-окна.
-// Направленные (directional) окна, в том числе из спавнеров, пропускаются.
-/obj/structure/window/Initialize(mapload, direct)
+// Additional decorations ported from TauCetiStation/TauCetiClassic.
+// Keep the original icons above for existing mapped decorations.
+/obj/item/decoration/garland/new_year
+	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
+	icon_state = "garland_1_on"
+	icon_state_off = "garland_1"
+
+/obj/item/decoration/garland/new_year/Initialize(mapload)
+	icon_state_off = "garland_[rand(1, 3)]"
 	. = ..()
-	if(mapload && fulltile && SSholidays.holidays && SSholidays.holidays[HALLOWEEN])
-		var/turf/window_turf = get_turf(src)
-		// Угловые окна ставятся по два на турф - гирлянда нужна одна.
-		if(window_turf && !(locate(/obj/item/decoration/garland/halloween) in window_turf))
-			new /obj/item/decoration/garland/halloween(window_turf)
+
+/obj/item/decoration/tinsel/new_year
+	desc = "What's this? What's this? There's color everywhere!"
+	icon = 'modular_bluemoon/icons/obj/holidays/new_year/tinsel.dmi'
+	variations = 20
+
+/obj/item/decoration/tinsel/new_year/attack_self(mob/user)
+	. = ..()
+	setDir(turn(dir, -90))
+
+/obj/item/decoration/tinsel/maslenitsa
+	desc = "Ярмарка в самом разгаре!"
+	icon = 'modular_bluemoon/icons/obj/holidays/maslenitsa/tinsel.dmi'
+
+/obj/item/decoration/snowflake
+	name = "snowflake"
+	desc = "Snowflakes from very soft and pleasant to touch material."
+	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
+	icon_state = "snowflakes_1"
+
+/obj/item/decoration/snowflake/Initialize(mapload)
+	. = ..()
+	icon_state = "snowflakes_[rand(1, 4)]"
+
+/obj/item/decoration/snowman
+	name = "snowman head"
+	desc = "Snowman head, which looks right into your soul."
+	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
+	icon_state = "snowman"
+
+/obj/item/decoration/wreath
+	name = "christmas wreath"
+	desc = "Merry Christmas!"
+	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
+	icon_state = "wreath"
+
+/// Union prevents overlapping winter holidays from adding the same decorations twice.
+/proc/get_holiday_decoration_types(list/holidays)
+	var/list/decorations = list()
+	for(var/holiday_name in holidays)
+		switch(holiday_name)
+			if(NEW_YEAR, CHRISTMAS, FESTIVE_SEASON)
+				decorations |= list(
+					/obj/item/decoration,
+					/obj/item/decoration/garland/new_year,
+					/obj/item/decoration/tinsel/new_year,
+					/obj/item/decoration/snowflake,
+					/obj/item/decoration/snowman,
+					/obj/item/decoration/wreath,
+				)
+			if(HALLOWEEN)
+				decorations |= list(
+					/obj/item/decoration/halloween,
+					/obj/item/decoration/garland/halloween,
+					/obj/item/decoration/tinsel/halloween,
+				)
+			if(MASLENITSA)
+				decorations |= list(/obj/item/decoration/tinsel/maslenitsa)
+	return decorations
+
+/// Called only for mapped fulltile windows; built and directional windows stay bare.
+/obj/structure/window/proc/decorate_for_holiday()
+	var/turf/window_turf = get_turf(src)
+	if(!window_turf || !is_station_level(window_turf.z))
+		return
+	// Some mapped windows share a turf. Only place one decoration there.
+	if(locate(/obj/item/decoration) in window_turf)
+		return
+	var/list/decorations = get_holiday_decoration_types(SSholidays.holidays)
+	if(!length(decorations))
+		return
+	var/decoration_type = pick(decorations)
+	new decoration_type(window_turf)

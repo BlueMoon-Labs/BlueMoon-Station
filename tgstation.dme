@@ -5621,6 +5621,7 @@
 #include "modular_bluemoon\code\modules\hk_droids\reprogram_surgery.dm"
 #include "modular_bluemoon\code\modules\hk_droids\rifle.dm"
 #include "modular_bluemoon\code\modules\hk_droids\species.dm"
+#include "modular_bluemoon\code\modules\holiday\maslenitsa.dm"
 #include "modular_bluemoon\code\modules\hydroponics\scythes.dm"
 #include "modular_bluemoon\code\modules\hydroponics\grown\cocaleaf.dm"
 #include "modular_bluemoon\code\modules\hydroponics\grown\herbs.dm"
