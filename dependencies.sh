@@ -14,6 +14,8 @@ export RUST_G_COMMIT=fed92eba88fcc02e050c5bcfafeb156405e12c55
 export RUST_G_TOOLCHAIN_VERSION=1.93.1
 export RUST_G_URL="https://github.com/tgstation/rust-g/archive/refs/tags/${RUST_G_VERSION}.tar.gz"
 export RUST_G_TARBALL="rust-g-${RUST_G_VERSION}.tar.gz"
+# SHA-256 of the official rust_g.dll release asset, used by the Windows build.
+export RUST_G_DLL_SHA256=a28404dae18f77ab91ec3408c9584871d576bd62c72a982412cb0acc3763c0bb
 
 #node version
 export NODE_VERSION_LTS=24.23.0

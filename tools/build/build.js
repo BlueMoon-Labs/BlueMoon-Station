@@ -17,9 +17,10 @@ import { execFileSync, spawn } from 'child_process';
 import { DreamDaemon, DreamMaker, getDmPath, getDreamDaemonPath } from './lib/byond.js';
 import { yarn } from './lib/yarn.js';
 import { NanomapsTarget, isLowMemoryBuild } from './lib/nanomaps.js';
+import { RustGDllTarget } from './lib/rustg.js';
 import Juke from './juke/index.js';
 
-export { NanomapsTarget };
+export { NanomapsTarget, RustGDllTarget };
 
 Juke.chdir('../..', import.meta.url);
 Juke.setup({ file: import.meta.url }).then((code) => process.exit(code));
@@ -187,6 +188,7 @@ const dmMapInputs = (defines) => (
 export const DmTarget = new Juke.Target({
   dependsOn: ({ get }) => [
     LoadoutCryptoRuntimeTarget,
+    process.platform === 'win32' && RustGDllTarget,
     StatbrowserTarget,
     !isLowMemoryBuild(get(DefineParameter)) && NanomapsTarget,
     get(DefineParameter).includes('ALL_TEMPLATES') && DmMapsIncludeTarget,
@@ -652,6 +654,7 @@ export const DmTestRunTarget = new Juke.Target({
   parameters: dmTestRunParameters,
   dependsOn: ({ get }) => [
     LoadoutCryptoRuntimeTarget,
+    process.platform === 'win32' && RustGDllTarget,
     !get(PrebuiltParameter) && DmTestBuildTarget,
   ],
   executes: async ({ get }) => {

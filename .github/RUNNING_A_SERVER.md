@@ -37,9 +37,10 @@ byondkey = Rank
 
 where the admin rank must be properly capitalised.
 
-This codebase also depends on a native library called rust-g. A precompiled
-Windows DLL is included in this repository, but Linux users will need to build
-and install it themselves. Directions can be found at the [rust-g
+This codebase also depends on a native library called rust-g. On Windows the
+build script downloads the pinned `rust_g.dll` on the first build and verifies
+its SHA-256 against `dependencies.sh`. Linux users will need to build and
+install it themselves. Directions can be found at the [rust-g
 repo](https://github.com/tgstation/rust-g).
 
 Finally, to start the server, run Dream Daemon and enter the path to your
