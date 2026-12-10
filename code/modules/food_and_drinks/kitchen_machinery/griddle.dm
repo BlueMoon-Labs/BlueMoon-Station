@@ -40,7 +40,7 @@
 		update_heating()
 
 /obj/machinery/griddle/update_icon_state()
-	icon_state = on && is_operational() ? "griddle1_on" : "griddle1_off"
+	icon_state = on && anchored && is_operational() ? "griddle1_on" : "griddle1_off"
 	return ..()
 
 /obj/machinery/griddle/update_overlays()
@@ -57,7 +57,15 @@
 
 /obj/machinery/griddle/examine(mob/user)
 	. = ..()
-	. += span_notice("Второе действие переключает нагрев, ЛКМ пустой рукой снимает блюдо. Противнем можно загрузить сразу несколько блюд или снять их вторым действием.")
+	if(!anchored)
+		. += span_warning("<b>Нагрев недоступен:</b> гриль не закреплён.")
+	else if(!is_operational())
+		. += span_warning("<b>Нагрев недоступен:</b> проверьте питание и исправность гриля.")
+	else if(on)
+		. += span_notice("<b>Нагрев включён.</b> [length(griddle_items) ? "Блюда на поверхности готовятся." : "Поверхность готова к жарке. Положите на неё продукты."]")
+	else
+		. += span_notice("<b>Нагрев выключен.</b> Блюда на поверхности не готовятся.")
+	. += span_notice("ПКМ пустой рукой включает и выключает нагрев, ЛКМ пустой рукой снимает блюдо. Противнем можно загрузить сразу несколько блюд, а ПКМ с противнем — снять их.")
 	if(length(griddle_items))
 		. += span_notice("На поверхности: [english_list(griddle_items)].")
 
@@ -125,11 +133,16 @@
 	return on ? "Выключить нагрев" : "Включить нагрев"
 
 /obj/machinery/griddle/alt_attack_hand(mob/user)
-	if(!anchored || !is_operational())
-		balloon_alert(user, "нет питания!")
+	if(!anchored)
+		balloon_alert(user, "гриль не закреплён!")
+		return TRUE
+	if(!is_operational())
+		balloon_alert(user, "гриль не работает!")
 		return TRUE
 	on = !on
 	balloon_alert(user, on ? "нагрев включён" : "нагрев выключен")
+	to_chat(user, span_notice("Вы [on ? "включаете" : "выключаете"] нагрев [src]."))
+	playsound(src, 'sound/machines/click.ogg', 30, TRUE)
 	update_heating()
 	return TRUE
 

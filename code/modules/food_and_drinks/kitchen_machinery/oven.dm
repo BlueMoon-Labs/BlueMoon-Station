@@ -181,6 +181,9 @@
 /obj/item/storage/bag/tray/oven
 	name = "oven tray"
 	desc = "Противень для запекания нескольких блюд сразу."
+	// Sprite from tgstation/tgstation, icons/obj/service/kitchen.dmi (6eb2d1674a6116e16c72785a27fe68746c5898b4).
+	icon = 'icons/obj/food/oven_tray.dmi'
+	icon_state = "oven_tray"
 	max_items = 6
 	resistance_flags = FIRE_PROOF
 
