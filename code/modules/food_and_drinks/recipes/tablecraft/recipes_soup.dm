@@ -4,6 +4,7 @@
 ////////////////////////////////////////////////SOUP////////////////////////////////////////////////
 
 /datum/crafting_recipe/food/amanitajelly
+	cooking_method = NONE
 	name = "Amanita jelly"
 	reqs = list(
 		/datum/reagent/consumable/ethanol/vodka = 5,
@@ -68,6 +69,7 @@
 	subcategory = CAT_SOUP
 
 /datum/crafting_recipe/food/coldchili
+	cooking_method = NONE
 	name = "Cold chili"
 	reqs = list(
 		/obj/item/reagent_containers/glass/bowl = 1,
@@ -207,6 +209,7 @@
 	subcategory = CAT_SOUP
 
 /datum/crafting_recipe/food/spacylibertyduff
+	cooking_method = NONE
 	name = "Spacy liberty duff"
 	reqs = list(
 		/datum/reagent/consumable/ethanol/vodka = 5,

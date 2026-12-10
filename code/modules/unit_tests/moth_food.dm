@@ -59,6 +59,8 @@
 	for(var/datum/crafting_recipe/food/registered_recipe in GLOB.crafting_recipes)
 		if(!ispath(registered_recipe.result, /obj/item/reagent_containers/food/snacks/moth) && registered_recipe.subcategory != CAT_MOTH)
 			continue
+		if(registered_recipe.cooking_method == COOK_STOVE)
+			continue // Stove recipes use the pot directly, not the tablecraft backend.
 		var/datum/crafting_recipe/food/recipe = new registered_recipe.type
 		allocated += recipe
 		recipe.time = 0
@@ -86,6 +88,11 @@
 			container.reagents.add_reagent(reagent_type, recipe.reqs[reagent_type] + 1)
 		TEST_ASSERT(crafting.check_contents(chef, recipe, crafting.get_surroundings(chef)), "Ingredients for [recipe.type] are not available")
 		var/result = crafting.construct_item(chef, recipe)
+		if(recipe.cooking_method)
+			TEST_ASSERT(istype(result, /obj/item/cooking_preparation), "[recipe.type] skipped its preparation step")
+			var/obj/item/cooking_preparation/preparation = result
+			allocated += preparation
+			result = preparation.apply_cooking_heat(recipe.cooking_method, cooking_seconds_needed(recipe.cooking_method), get_turf(chef))
 		TEST_ASSERT(istype(result, recipe.result), "[recipe.type] did not craft its expected result: [result]")
 		allocated += result
 		for(var/obj/item/ingredient as anything in items)
@@ -126,6 +133,177 @@
 			TEST_ASSERT(abs(cooked.reagents.get_reagent_amount(reagent_type) - contents[reagent_type]) < 0.01, "[cooked_type] lost [reagent_type] when cooked")
 		qdel(cooked)
 	TEST_ASSERT_EQUAL(pizzas_checked, 6, "All six mothic pizzas must be checked")
+
+/// Water alone must not consume an incomplete soup batch; the completed dish keeps plant reagents.
+/datum/unit_test/stovetop_soup/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/first_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, pot)
+	first_tomato.reagents.add_reagent(/datum/reagent/consumable/sodiumchloride, 2)
+	pot.reagents.add_reagent(/datum/reagent/water, 20)
+	pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+	TEST_ASSERT_NULL(pot.cooked_dish, "Water turned into wish soup even though the pot had a tomato")
+	TEST_ASSERT_EQUAL(first_tomato.loc, pot, "The incomplete recipe lost its tomato")
+	TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 20, "The incomplete recipe consumed water")
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/second_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato)
+	second_tomato.forceMove(pot)
+	var/cooking_time = cooking_seconds_needed(COOK_STOVE)
+	pot.heat_on_stove(cooking_time - 1, chef)
+	TEST_ASSERT_NULL(pot.cooked_dish, "Soup was cooked too early")
+	pot.heat_on_stove(1, chef)
+	var/obj/item/reagent_containers/food/snacks/soup/tomato/soup = pot.cooked_dish
+	TEST_ASSERT(istype(soup), "The pot did not select tomato soup")
+	allocated += soup
+	TEST_ASSERT(soup.reagents.has_reagent(/datum/reagent/consumable/sodiumchloride, 2), "Tomato soup lost a reagent from the harvest")
+	TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 10, "The pot consumed the wrong amount of water")
+	var/obj/item/reagent_containers/glass/bowl/bowl = allocate(/obj/item/reagent_containers/glass/bowl)
+	chef.put_in_hands(bowl)
+	pot.altattackby(bowl, chef)
+	TEST_ASSERT_NULL(pot.cooked_dish, "The served dish could be ladled out again")
+	TEST_ASSERT_EQUAL(soup.loc, chef, "The cook didn't receive the bowl of soup")
+
+/datum/unit_test/oven_cooking/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/obj/machinery/oven/oven = allocate(/obj/machinery/oven)
+	var/obj/item/storage/bag/tray/oven/tray = allocate(/obj/item/storage/bag/tray/oven)
+	var/obj/item/reagent_containers/food/snacks/dough/dough = allocate(/obj/item/reagent_containers/food/snacks/dough)
+	oven.set_machine_stat(0)
+	oven.on_attack_hand(chef)
+	chef.put_in_hands(tray)
+	oven.attackby(tray, chef)
+	TEST_ASSERT_EQUAL(oven.used_tray, tray, "The open oven did not accept its tray")
+	chef.put_in_hands(dough)
+	oven.attackby(dough, chef)
+	TEST_ASSERT_EQUAL(dough.loc, tray, "The oven did not load dough onto the tray")
+	oven.process(20)
+	TEST_ASSERT_EQUAL(dough.seconds_heated, 0, "The oven baked with the door open")
+	oven.on_attack_hand(chef)
+	var/cooking_time = cooking_seconds_needed(COOK_OVEN)
+	oven.process(cooking_time - 1)
+	TEST_ASSERT(!QDELETED(dough), "The oven baked the bread too early")
+	oven.set_machine_stat(NOPOWER)
+	oven.process(20)
+	TEST_ASSERT(!QDELETED(dough), "The oven baked during a power outage")
+	oven.set_machine_stat(0)
+	oven.process(1)
+	var/obj/item/bread = locate(/obj/item/reagent_containers/food/snacks/store/bread/plain) in tray
+	TEST_ASSERT_NOTNULL(bread, "The oven did not finish baking after power returned")
+	allocated += bread
+
+	var/obj/item/storage/bag/tray/serving_tray = allocate(/obj/item/storage/bag/tray)
+	chef.put_in_hands(serving_tray)
+	oven.altattackby(serving_tray, chef)
+	TEST_ASSERT_EQUAL(bread.loc, tray, "The serving tray took food through the closed oven door")
+
+	allocate(/obj/item/reagent_containers/food/snacks/breadslice/plain, tray)
+	var/datum/component/storage/serving_storage = serving_tray.GetComponent(/datum/component/storage)
+	serving_storage.max_items = 1
+	oven.on_attack_hand(chef)
+	TEST_ASSERT(oven.altattackby(serving_tray, chef), "The open oven did not accept the serving tray for pickup")
+	TEST_ASSERT_EQUAL(length(serving_tray.contents), 1, "The serving tray did not collect exactly as much food as it could hold")
+	TEST_ASSERT_EQUAL(length(tray.contents), 1, "Food that did not fit on the serving tray did not stay in the oven")
+	TEST_ASSERT_EQUAL(oven.used_tray, tray, "Picking up food removed the baking tray from the oven")
+
+/// Full and partial stacks must be spent even when the source cannot leave the cook's hand.
+/datum/unit_test/cooking_stack_consumption/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	var/datum/crafting_recipe/food/kebab/recipe = allocate(/datum/crafting_recipe/food/kebab)
+	recipe.time = 0
+	for(var/amount in 1 to 2)
+		var/obj/item/stack/rods/rod = allocate(/obj/item/stack/rods, get_turf(chef), amount, FALSE)
+		chef.put_in_hands(rod)
+		ADD_TRAIT(rod, TRAIT_NODROP, TRAIT_SOURCE_UNIT_TESTS)
+		allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain, get_turf(chef))
+		allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain, get_turf(chef))
+		var/obj/item/cooking_preparation/preparation = crafting.construct_item(chef, recipe)
+		TEST_ASSERT(istype(preparation), "Kebab did not produce a preparation from a held rod")
+		allocated += preparation
+		if(amount == 1)
+			TEST_ASSERT(QDELETED(rod), "The entire held stack must be consumed")
+		else
+			TEST_ASSERT_EQUAL(rod.get_amount(), 1, "A partial held stack must lose exactly one rod")
+		var/obj/item/stack/rods/part = locate() in preparation
+		TEST_ASSERT_NOTNULL(part, "The preparation must receive a separate rod")
+		TEST_ASSERT_NOTEQUAL(part, rod, "The preparation must not reuse the held stack")
+		qdel(preparation)
+		qdel(rod)
+
+/datum/unit_test/griddle_finished_food/Run()
+	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
+	griddle.set_machine_stat(0)
+	griddle.on = TRUE
+	var/obj/item/reagent_containers/food/snacks/meat/crab/crab = allocate(/obj/item/reagent_containers/food/snacks/meat/crab)
+	crab.forceMove(griddle)
+	griddle.process(8)
+	TEST_ASSERT(HAS_TRAIT(crab, TRAIT_FOOD_GRILLED), "Finished food must still receive the grill bonus")
+	griddle.process(24)
+	TEST_ASSERT(!QDELETED(crab), "Keeping a finished dish on the griddle must not destroy it")
+	TEST_ASSERT_EQUAL(crab.loc, griddle, "The finished dish must stay on the griddle")
+	var/obj/item/reagent_containers/food/snacks/meat/slab/meat = allocate(/obj/item/reagent_containers/food/snacks/meat/slab)
+	meat.forceMove(griddle)
+	var/cooked_type = meat.cooked_type
+	griddle.process(cooking_seconds_needed(COOK_GRIDDLE))
+	TEST_ASSERT(QDELETED(meat), "Raw meat must still cook on the griddle")
+	var/obj/item/cooked = locate(cooked_type) in griddle
+	TEST_ASSERT_NOTNULL(cooked, "The griddle must produce the meat's cooked result")
+	allocated += cooked
+	griddle.process(24)
+	TEST_ASSERT(!QDELETED(cooked), "Newly cooked meat must not burn while kept on the griddle")
+
+/datum/unit_test/kitchen_food_previews/Run()
+	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
+	var/icon/empty_griddle = getFlatIcon(griddle, no_anim = TRUE)
+	// Deliberately put the visible pixels against the edge of a larger canvas.
+	var/icon/marker = icon('icons/effects/effects.dmi', "nothing")
+	marker.Crop(1, 1, 64, 64)
+	marker.DrawBox("#ff00ff", 1, 1, 24, 16)
+	for(var/count in 1 to 8)
+		var/obj/item/reagent_containers/food/snacks/badrecipe/food = allocate(/obj/item/reagent_containers/food/snacks/badrecipe)
+		food.icon = marker
+		food.icon_state = ""
+		food.color = null
+		food.forceMove(griddle)
+		var/icon/loaded_griddle = getFlatIcon(griddle, no_anim = TRUE)
+		var/visible_pixels = 0
+		for(var/x in 1 to 32)
+			for(var/y in 1 to 32)
+				if(loaded_griddle.GetPixel(x, y) == empty_griddle.GetPixel(x, y))
+					continue
+				visible_pixels++
+				TEST_ASSERT(x >= 4 && x <= 29 && y >= 11 && y <= 27, "[count] dishes: food covered the griddle rim or controls at [x],[y]")
+		TEST_ASSERT(visible_pixels > 0, "[count] dishes: the griddle has no visible food")
+
+	var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+	var/obj/item/storage/bag/tray/oven/tray = allocate(/obj/item/storage/bag/tray/oven, oven)
+	oven.set_machine_stat(0)
+	oven.set_tray(tray)
+	oven.machine_sleep()
+	var/obj/item/reagent_containers/food/snacks/badrecipe/baked_food = allocate(/obj/item/reagent_containers/food/snacks/badrecipe)
+	baked_food.icon = marker
+	baked_food.icon_state = ""
+	baked_food.color = null
+	baked_food.forceMove(tray)
+	TEST_ASSERT(!oven.machine_sleeping, "Adding food to the tray did not wake the closed oven")
+	var/icon/loaded_oven = getFlatIcon(oven, no_anim = TRUE)
+	var/food_visible = FALSE
+	for(var/x in 1 to 32)
+		for(var/y in 1 to 32)
+			if(loaded_oven.GetPixel(x, y) != "#ff00ff")
+				continue
+			food_visible = TRUE
+			TEST_ASSERT(y < 16, "The oven preview covered the stovetop")
+	TEST_ASSERT(food_visible, "Adding food to the tray did not update the oven preview")
+	baked_food.forceMove(get_turf(oven))
+	var/icon/empty_oven = getFlatIcon(oven, no_anim = TRUE)
+	for(var/x in 1 to 32)
+		for(var/y in 1 to 32)
+			TEST_ASSERT(empty_oven.GetPixel(x, y) != "#ff00ff", "Removing food left a stale oven preview")
+	tray.forceMove(get_turf(oven))
+	TEST_ASSERT_NULL(oven.used_tray, "Removing the tray left it attached to the oven")
+	oven.machine_sleep()
+	baked_food.forceMove(tray)
+	TEST_ASSERT(oven.machine_sleeping, "A detached tray still updated the oven")
 
 /// Onion smoke retains its old chemistry while the slices keep equal full shares.
 /datum/unit_test/onion_slicing_smoke/Run()

@@ -33880,11 +33880,7 @@
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/science/xenobiology)
 "hPs" = (
-/obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
-	pixel_y = 6
-	},
-/obj/structure/table,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/kitchen,
 /area/service/kitchen)
 "hPC" = (
@@ -81728,7 +81724,7 @@
 /turf/open/floor/plasteel/dark,
 /area/service/janitor)
 "tcr" = (
-/obj/structure/table,
+/obj/machinery/griddle,
 /obj/machinery/light/warm/directional/west,
 /obj/machinery/light_switch/directional/west,
 /turf/open/floor/plasteel/kitchen,

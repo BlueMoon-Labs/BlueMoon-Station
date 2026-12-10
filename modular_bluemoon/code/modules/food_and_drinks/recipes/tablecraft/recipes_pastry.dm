@@ -1,4 +1,5 @@
 /datum/crafting_recipe/food/glazed_curd
+	cooking_method = NONE
 	time = 15
 	name = "Glazed Curd"
 	reqs = list(

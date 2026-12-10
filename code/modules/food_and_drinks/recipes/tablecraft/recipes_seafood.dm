@@ -98,6 +98,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/crab_rangoon
+	cooking_method = COOK_FRYER
 	name = "Crab Rangoon"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/doughslice = 1,
@@ -109,6 +110,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/cubancarp
+	cooking_method = COOK_GRIDDLE
 	name = "Cuban carp"
 	reqs = list(
 		/datum/reagent/consumable/flour = 5,
@@ -119,6 +121,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishfingers
+	cooking_method = COOK_FRYER
 	name = "Fish fingers"
 	reqs = list(
 		/datum/reagent/consumable/flour = 5,
@@ -129,6 +132,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishandchips
+	cooking_method = COOK_FRYER
 	name = "Fish and chips"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/fries = 1,
@@ -138,6 +142,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishfry
+	cooking_method = COOK_FRYER
 	name = "Fish fry"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
