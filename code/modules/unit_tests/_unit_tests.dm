@@ -762,6 +762,7 @@
 #include "manifest_photo_deferred.dm"
 #include "nameless_identity.dm"
 #include "meteor_satellite_registry.dm"
+#include "meteor_impact.dm"
 #include "newscaster_alert_gate.dm"
 #include "nutriment_health_update.dm"
 #include "drunk_mood_event.dm"
