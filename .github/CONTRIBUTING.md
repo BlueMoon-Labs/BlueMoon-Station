@@ -673,7 +673,9 @@ There is no strict process when it comes to merging pull requests. Pull requests
 
 Get maintainer approval before adding a new native binary or other external dependency. In the pull request, explain why it is needed, link to the reviewable upstream source and the pinned release, and document how to verify or reproduce the binary. A maintainer must agree to track security updates and keep the dependency up to date. Close proposals for dependencies the project cannot verify and maintain.
 
-When upgrading `RUST_G_VERSION` in [`dependencies.sh`](../dependencies.sh), update the release and the published SHA-256 of `rust_g.dll` in the [integrity workflow](workflows/rust_g_integrity.yml) in the same pull request.
+When upgrading `RUST_G_VERSION` in [`dependencies.sh`](../dependencies.sh), update `RUST_G_COMMIT` (the commit of the new tag), the release and the published SHA-256 of `rust_g.dll` in the [integrity workflow](workflows/rust_g_integrity.yml) in the same pull request.
+
+Every native executable in the repository (DLL, SO, EXE and anything else that is PE, ELF or Mach-O inside, whatever its extension) must be listed with its SHA-256 in [`binary_checksums.txt`](binary_checksums.txt); CI (`Verify tracked binaries`) fails otherwise. Take the hash from the official release asset or from a build you reproduced yourself, never from the pull request. A changed hash in that file needs the same review as the binary itself.
 
 ## Porting features/sprites/sounds/tools from other codebases
 

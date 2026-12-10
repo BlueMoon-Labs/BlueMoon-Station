@@ -1,4 +1,4 @@
-name: rust-g integrity
+name: Binary integrity
 
 on:
   pull_request:
@@ -55,3 +55,18 @@ jobs:
             fi
             printf 'Verified %q against tgstation/rust-g %s.\n' "$dll" "$RUST_G_RELEASE"
           done < "$dll_paths"
+
+  binaries:
+    name: Verify tracked binaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Every PE/ELF/Mach-O file and every file with an executable extension must match
+      # .github/binary_checksums.txt; the script reads committed blobs, not the working tree.
+      - name: Verify executables against the checksum manifest
+        run: python3 tools/ci/verify_binaries.py
+

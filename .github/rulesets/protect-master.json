@@ -28,7 +28,8 @@
       "parameters": {
         "strict_required_status_checks_policy": true,
         "required_status_checks": [
-          { "context": "Verify rust_g.dll SHA-256", "integration_id": 15368 }
+          { "context": "Verify rust_g.dll SHA-256", "integration_id": 15368 },
+          { "context": "Verify tracked binaries", "integration_id": 15368 }
         ]
       }
     }
