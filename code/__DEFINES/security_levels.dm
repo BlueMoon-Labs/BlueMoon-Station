@@ -77,8 +77,8 @@ GLOBAL_LIST_INIT(sec_level_colors, list(
 /// Engineering Override Access manual toggle
 //#define COMSIG_GLOB_FORCE_AIRLOCK_OVERRIDE "force_airlock_override"
 
-/proc/set_security_level(level, secret_variant_override = null, bypass_keycard_lock = FALSE)
-	SSsecurity_level.set_level(level, secret_variant_override, bypass_keycard_lock)
+/proc/set_security_level(level, secret_variant_override = null, bypass_keycard_lock = FALSE, silent_delta = FALSE) // Bluemoon EDIT
+	SSsecurity_level.set_level(level, secret_variant_override, bypass_keycard_lock, silent_delta)
 
 /proc/get_security_level_notice_theme(level)
 	if(!isnum(level))

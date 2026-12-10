@@ -4,6 +4,7 @@
 	set desc = "Send a message to other admins (with sound and window flash)."
 	if(!check_rights(0))
 		return
+	var/datum/admins/action_holder = holder
 
 	var/message = msg
 	if(!message)
@@ -12,6 +13,8 @@
 		else
 			message = stripped_input(mob, "", "Loud Asay")
 	if(!message)
+		return
+	if(!action_holder?.can_continue_admin_action(src, 0) || !mob)
 		return
 
 	GLOB.bot_asay_sending_que += list(list("author" = key, "message" = message, "rank" = holder.rank.name))

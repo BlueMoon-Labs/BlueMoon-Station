@@ -4,6 +4,7 @@
 	set hidden = 1
 	if(!check_rights(0))
 		return
+	var/datum/admins/action_holder = holder
 		
 	var/message = msg
 	if(!message)
@@ -12,6 +13,8 @@
 		else
 			message = stripped_input(mob, "", "asay \"text\"")
 	if(!message)
+		return
+	if(!action_holder?.can_continue_admin_action(src, 0) || !mob)
 		return
 
 	var/list/pinged_admin_clients = check_admin_pings(message)

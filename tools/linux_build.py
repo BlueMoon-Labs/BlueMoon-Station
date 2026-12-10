@@ -7,8 +7,6 @@ import argparse
 import time
 from subprocess import PIPE, STDOUT
 
-null = open("/dev/null", "wb")
-
 def wait(p):
     rc = p.wait()
     if rc != 0:
@@ -18,23 +16,23 @@ def wait(p):
         sys.exit(rc)
 
 def play(soundfile):
-    p = subprocess.Popen(["play", soundfile], stdout=null, stderr=null)
+    p = subprocess.Popen(["play", soundfile], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     assert p.wait() == 0
     return p
 
 def stage1():
-    p = subprocess.Popen("(cd tgui; /bin/bash ./build.sh)", shell=True)
+    p = subprocess.Popen(["/bin/bash", "./build.sh"], cwd="tgui")
     wait(p)
     play("sound/misc/compiler-stage1.ogg")
 
 def stage2(map):
     if map:
-        txt = "-M{}".format(map)
+        map_args = ["-M{}".format(map)]
     else:
-        txt = ''
-    args = "bash tools/travis/dm.sh {} tgstation.dme".format(txt)
+        map_args = []
+    args = ["bash", "tools/travis/dm.sh", *map_args, "tgstation.dme"]
     print(args)
-    p = subprocess.Popen(args, shell=True)
+    p = subprocess.Popen(args)
     wait(p)
 
 def stage3(profile_mode=False):
@@ -42,11 +40,10 @@ def stage3(profile_mode=False):
     play("sound/misc/compiler-stage2.ogg")
     logfile = open('server.log~','w')
     p = subprocess.Popen(
-        "DreamDaemon tgstation.dmb 25001 -trusted",
-        shell=True, stdout=PIPE, stderr=STDOUT)
+        ["DreamDaemon", "tgstation.dmb", "25001", "-trusted"],
+        stdout=PIPE, stderr=STDOUT, text=True)
     try:
-        while p.returncode is None:
-            stdout = p.stdout.readline()
+        for stdout in p.stdout:
             if "Initializations complete" in stdout:
                 play("sound/misc/server-ready.ogg")
                 time_taken = time.time() - start_time
@@ -59,6 +56,9 @@ def stage3(profile_mode=False):
             sys.stdout.write(stdout)
             sys.stdout.flush()
             logfile.write(stdout)
+        rc = p.wait()
+        if rc != 0:
+            sys.exit(rc)
     finally:
         logfile.flush()
         os.fsync(logfile.fileno())

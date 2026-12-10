@@ -1,6 +1,17 @@
-## Citadel donator system
-## this is a bad system but I'm lazy so it piggybacks off config loader system.
-## File isn't properly documented because the donator system desperately needs a rewrite and I can't be arsed to right now.
+## Donator roles: MariaDB plus optional legacy config grants.
+## Create the table using SQL/donator.sql in FEEDBACK_DATABASE, matching FEEDBACK_TABLEPREFIX.
+## Enable SQL_ENABLED in dbconfig.txt and uncomment the following after creating the table:
+#SQL_DONATORS
+## DB roles: sub = T1; sponsor = T2 (includes T1). T3 remains a separate config grant.
+## TGS admin commands (changes apply immediately):
+## !tgs donator add SmiLeYcom sponsor
+## !tgs donator add SmiLeYcom sub
+## !tgs donator remove SmiLeYcom
+## !tgs donator reload
+## DB roles load at server startup; use reload after direct SQL edits.
+## Legacy entries below are independent grants, not imported into the DB.
+## To manage an account solely through the DB, remove its legacy tier entries.
+## On a DB read failure, the last successful snapshot and legacy grants are retained.
 
 #Specify group followed by ckey for each ckey.
 

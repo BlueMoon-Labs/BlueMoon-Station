@@ -377,8 +377,8 @@ export const AppearanceTab = () => {
             appearance.hasMutantColors && appearance.useSkintones,
             'genitals_use_skintone'
           )}
-          {/* Bluemoon EDIT: The size control is independent of color editing. */}
-          {fieldIf(appearance.canChangeBodySize, 'body_size')}
+          {field('character_height')}
+          {fieldIf(appearance.hasMutantColors, 'body_size')}
           {fieldIf(appearance.hasMutantColors, 'normalized_size')}
           {fieldIf(appearance.hasMutantColors, 'fuzzy')}
           {!!appearance.hasMutantColors && (

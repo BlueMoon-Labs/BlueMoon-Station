@@ -1,0 +1,6 @@
+/datum/unit_test/custom_vote_text_is_stored_unencoded/Run()
+	var/plain_text = normalize_custom_vote_text("A & B")
+	TEST_ASSERT_EQUAL(plain_text, "A & B", "Custom vote text is stored as plain text")
+	TEST_ASSERT_EQUAL(html_encode(plain_text), "A &amp; B", "HTML rendering escapes custom text once")
+	var/markup = normalize_custom_vote_text("<b>Option</b>")
+	TEST_ASSERT_EQUAL(html_encode(markup), "&lt;b&gt;Option&lt;/b&gt;", "Custom markup is rendered as text")

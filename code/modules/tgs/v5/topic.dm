@@ -27,13 +27,18 @@
 
 /datum/tgs_api/v5/proc/ProcessRawTopic(json, check_access_identifier)
 	TGS_DEBUG_LOG("ProcessRawTopic(..., [check_access_identifier])")
-	var/list/topic_parameters = json_decode(json)
-	if(!topic_parameters)
-		TGS_DEBUG_LOG("ProcessRawTopic: json_decode failed")
-		return TopicResponse("Invalid topic parameters json: [json]!");
+	if(!istext(json) || copytext(trim(json), 1, 2) != "{")
+		return TopicResponse("Expected a topic parameters object!")
+	var/list/topic_parameters
+	try
+		topic_parameters = json_decode(json)
+	catch
+		return TopicResponse("Invalid topic parameters JSON!")
+	if(!islist(topic_parameters))
+		return TopicResponse("Invalid topic parameters JSON!")
 
 	var/their_sCK = topic_parameters[DMAPI5_PARAMETER_ACCESS_IDENTIFIER]
-	if(check_access_identifier && their_sCK != access_identifier)
+	if(check_access_identifier && (!length(access_identifier) || their_sCK != access_identifier))
 		TGS_DEBUG_LOG("ProcessRawTopic: access identifier check failed")
 		return TopicResponse("Failed to decode [DMAPI5_PARAMETER_ACCESS_IDENTIFIER] or it does not match!")
 

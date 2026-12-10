@@ -787,7 +787,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 			if(!SSticker || !SSticker.IsRoundInProgress())
 				to_chat(ui_user, "<span class='danger'>Раунд ещё не начался или уже закончился...</span>")
 				return
-			if(!entry_allowed(ui_user))
+			if(!lobby_entry_allowed(ui_user))
 				return
 			var/mob/dead/new_player/joiner = ui_user
 			joiner.AttemptLateSpawn(job_title)
@@ -800,7 +800,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 			if(mode == JOB_MENU_LATEJOIN)
 				if(!isnewplayer(ui_user))
 					return
-				if(!entry_allowed(ui_user))
+				if(!lobby_entry_allowed(ui_user))
 					return
 			else if(mode == JOB_MENU_GHOST)
 				if(!isobserver(ui_user))
@@ -894,7 +894,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 			return
 
  // Проверки входа в раунд при разных условиях
-/datum/job_menu/proc/entry_allowed(mob/user)
+/proc/lobby_entry_allowed(mob/user)
 	if(!GLOB.enter_allowed)
 		to_chat(user, "<span class='notice'>Администрация запретила вход в игру!</span>")
 		return FALSE

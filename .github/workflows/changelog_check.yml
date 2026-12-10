@@ -25,7 +25,7 @@ jobs:
           sparse-checkout: tools/changelog
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: "3.14.10"
       - name: Install PyYAML
         run: python -m pip install PyYaml==6.0.1
       - name: Check

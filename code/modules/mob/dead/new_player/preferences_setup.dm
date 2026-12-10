@@ -1,7 +1,7 @@
 #define PREVIEW_RENDER_DEFER_TRAIT "preview_render_defer"
 
 	//The mob should have a gender you want before running this proc. Will run fine without H
-/datum/preferences/proc/random_character(gender_override)
+/datum/preferences/proc/random_character(gender_override, preserve_height = TRUE)
 	if(gender_override)
 		gender = gender_override
 	else
@@ -24,13 +24,10 @@
 	if(!pref_species)
 		var/rando_race = pick(GLOB.roundstart_races)
 		pref_species = new rando_race()
-	var/vox_body_model = features["vox_body_model"] // Bluemoon ADD: Keep the selected sprite, as with chosen_limb_id.
-	var/vox_body_color = features["vox_body_color"] // Bluemoon ADD
-	var/vox_paradise_skin_tone = features["vox_paradise_skin_tone"] // Bluemoon ADD
-	features = random_features(pref_species?.id, gender)
-	features["vox_body_model"] = resolve_vox_body_model(vox_body_model) // Bluemoon ADD
-	features["vox_body_color"] = sanitize_vox_body_color(vox_body_color) // Bluemoon ADD
-	features["vox_paradise_skin_tone"] = resolve_vox_paradise_skin_tone(vox_paradise_skin_tone) // Bluemoon ADD
+	var/list/randomized_features = random_features(pref_species?.id, gender)
+	if(preserve_height)
+		randomized_features["character_height"] = sanitize_inlist(features?["character_height"], GLOB.character_height_presets, CHARACTER_HEIGHT_AVERAGE)
+	features = randomized_features
 	bark_id = pick(GLOB.bark_random_list)
 	bark_pitch = BARK_PITCH_RAND(gender)
 	bark_variance = BARK_VARIANCE_RAND

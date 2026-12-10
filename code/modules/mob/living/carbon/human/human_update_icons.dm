@@ -69,6 +69,9 @@ There are several things that need to be remembered:
 ///Была ли за время отсрочки хоть одна заявка на пересборку мутантных частей.
 /mob/living/carbon/human/var/pending_mutant_bodyparts_update = FALSE
 
+/// Масштаб роста, уже применённый к матрице спрайта.
+/mob/living/carbon/human/var/sprite_height_scale = 1
+
 //used when putting/removing clothes that hide certain mutant body parts to just update those and not update the whole body.
 /mob/living/carbon/human/proc/update_mutant_bodyparts(block_recursive_calls = FALSE)
 	if(defer_mutant_bodyparts_update)
@@ -79,11 +82,31 @@ There are several things that need to be remembered:
 
 /mob/living/carbon/human/update_body(update_genitals = FALSE, block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
+		update_sprite_height()
 		remove_overlay(BODY_LAYER)
 		dna?.species?.handle_body(src, block_recursive_calls)
 		..()
 		if(update_genitals)
 			update_genitals()
+
+/mob/living/carbon/human/proc/update_sprite_height()
+	var/preset = dna?.features?["character_height"]
+	var/list/height = istext(preset) ? GLOB.character_height_presets[preset] : null
+	var/height_scale = 1 + (height?["pixels"] || 0) / world.icon_size
+	if(height_scale == sprite_height_scale)
+		return
+
+	// Масштабируем по локальной оси Y вокруг низа тайла: ширина, поза и опора остаются прежними.
+	var/ratio = height_scale / sprite_height_scale
+	var/foot_shift = (ratio - 1) * world.icon_size / 2
+	var/matrix/pose = matrix(transform)
+	pose.c += pose.b * foot_shift
+	pose.f += pose.e * foot_shift
+	pose.b *= ratio
+	pose.e *= ratio
+	transform = pose
+	sprite_height_scale = height_scale
+	update_small_sprite()
 
 /mob/living/carbon/human/set_plane_offset(new_offset)
 	. = ..()
