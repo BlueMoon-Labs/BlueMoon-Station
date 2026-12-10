@@ -125,3 +125,15 @@
     path = /obj/item/clothing/head/npc_questhey_hat
 
 //BM add end
+
+/datum/gear/head/hair_tie
+	name = "Hair Tie"
+	path = /obj/item/clothing/head/hair_tie
+
+/datum/gear/head/hair_tie_scrunchie
+	name = "Scrunchie"
+	path = /obj/item/clothing/head/hair_tie/scrunchie
+
+/datum/gear/head/hair_tie_plastic_beads
+	name = "Colorful Hair Tie"
+	path = /obj/item/clothing/head/hair_tie/plastic_beads
