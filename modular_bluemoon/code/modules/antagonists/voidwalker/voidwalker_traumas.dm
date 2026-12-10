@@ -47,7 +47,8 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	space_overlay = null
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human = owner
-		human.physiology.brute_mod /= 1.1
+		if(human.physiology)
+			human.physiology.brute_mod /= 1.1
 	return ..()
 
 /datum/brain_trauma/voided/on_life()
@@ -97,6 +98,8 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	phasing = TRUE
 	if(!do_after(owner, 2 SECONDS, target))
 		phasing = FALSE
+		return FALSE
+	if(QDELETED(src) || QDELETED(owner))
 		return FALSE
 	var/turf/destination = get_step(owner, get_dir(owner, target) || target.dir)
 	for(var/obj/structure/grille/grille in destination)

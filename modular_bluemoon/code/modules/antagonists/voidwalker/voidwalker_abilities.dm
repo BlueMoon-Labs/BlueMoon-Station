@@ -1,3 +1,5 @@
+#define VOIDWALKER_DASH_RANGE 40
+
 /datum/action/cooldown/voidwalker
 	icon_icon = 'modular_bluemoon/icons/mob/actions/actions_voidwalker.dmi'
 	background_icon_state = "bg_spell"
@@ -41,21 +43,24 @@
 
 /datum/action/cooldown/voidwalker/dash
 	name = "Космический рывок"
-	desc = "Быстро пролетите до 40 клеток к выбранному участку космоса. Препятствия останавливают рывок."
 	button_icon_state = "dash"
 	cooldown_time = 8 SECONDS
 	var/dashing = FALSE
 
+/datum/action/cooldown/voidwalker/dash/New(Target)
+	desc = "Быстро пролетите до [VOIDWALKER_DASH_RANGE] клеток к выбранному участку космоса. Препятствия останавливают рывок."
+	return ..()
+
 /datum/action/cooldown/voidwalker/dash/Activate(atom/target)
 	var/turf/destination = get_turf(target)
-	if(dashing || !isspaceturf(destination) || destination.z != owner.z || get_dist(owner, destination) > 40 || destination == get_turf(owner))
+	if(dashing || !isspaceturf(destination) || destination.z != owner.z || get_dist(owner, destination) > VOIDWALKER_DASH_RANGE || destination == get_turf(owner))
 		return FALSE
 	var/mob/living/simple_animal/voidwalker/walker = owner
 	dashing = TRUE
 	StartCooldown()
 	walker.reveal()
 	var/list/hit = list()
-	for(var/i in 1 to 40)
+	for(var/i in 1 to VOIDWALKER_DASH_RANGE)
 		if(QDELETED(walker) || walker.stat || !isturf(walker.loc) || get_turf(walker) == destination)
 			break
 		var/turf/next = get_step(walker, get_dir(walker, destination))
@@ -68,7 +73,11 @@
 				break
 		if(blocked)
 			break
-		for(var/mob/living/victim in next)
+		var/turf/previous = get_turf(walker)
+		step_towards(walker, destination)
+		if(QDELETED(walker) || !isturf(walker.loc) || get_turf(walker) == previous)
+			break
+		for(var/mob/living/victim in walker.loc)
 			if(victim == walker || (victim in hit))
 				continue
 			hit += victim
@@ -76,8 +85,6 @@
 			victim.apply_damage(20, BRUTE)
 			victim.Knockdown(2 SECONDS)
 			log_combat(walker, victim, "charged into")
-		if(!step_towards(walker, destination))
-			break
 		sleep(world.tick_lag)
 	dashing = FALSE
 	return TRUE
@@ -124,6 +131,10 @@
 		return FALSE
 	if(!do_after(src, decal ? 1 SECONDS : 3 SECONDS, entry) || !isturf(loc))
 		return FALSE
+	location = get_turf(entry)
+	decal = locate(/obj/effect/decal/cleanable/vomit/nebula) in location
+	if(!Adjacent(entry) || (!isspaceturf(location) && !decal))
+		return FALSE
 	var/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder = new(location)
 	drop_all_held_items()
 	ADD_TRAIT(src, TRAIT_MAGICALLY_PHASED, REF(holder))
@@ -153,7 +164,11 @@
 		var/mob/driver = gone
 		driver.client?.images -= position_image
 	if(!QDELETED(src))
-		qdel(src)
+		// Nullspace movement calls Exited before clearing the departing mob's loc.
+		if(QDELETED(gone))
+			QDEL_IN(src, 0)
+		else
+			qdel(src)
 
 /obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/Destroy()
 	for(var/mob/driver in contents)
@@ -174,13 +189,16 @@
 	return ..()
 
 /obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/proc/surface(mob/user, turf/destination)
-	if(surfacing || destination.density || (destination.flags_1 & NOJAUNT_1))
+	if(surfacing || !can_surface(destination))
 		return
 	surfacing = TRUE
-	if(do_after(user, 1 SECONDS, destination) && user.loc == src && (isspaceturf(destination) || (locate(/obj/effect/decal/cleanable/vomit/nebula) in destination)))
-		user.forceMove(destination)
-		return
+	if(do_after(user, 1 SECONDS, destination) && !QDELETED(src) && !QDELETED(user) && user.loc == src && can_surface(destination))
+		if(user.forceMove(destination))
+			return
 	surfacing = FALSE
+
+/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/proc/can_surface(turf/destination)
+	return destination && !destination.density && !(destination.flags_1 & NOJAUNT_1) && (isspaceturf(destination) || (locate(/obj/effect/decal/cleanable/vomit/nebula) in destination))
 
 /datum/action/cooldown/voidwalker/vomit_jump
 	name = "Следы туманности"
@@ -191,9 +209,15 @@
 	required_mobility_flags = NONE
 
 /datum/action/cooldown/voidwalker/vomit_jump/IsAvailable()
-	return owner && !owner.stat && next_use_time <= world.time && istype(owner.loc, /obj/effect/dummy/phased_mob/spell_jaunt/voidwalker)
+	if(!owner || owner.stat || next_use_time > world.time || !istype(owner.loc, /obj/effect/dummy/phased_mob/spell_jaunt/voidwalker))
+		return FALSE
+	var/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder = owner.loc
+	return !holder.surfacing
 
 /datum/action/cooldown/voidwalker/vomit_jump/Activate(atom/target)
+	if(!IsAvailable())
+		return FALSE
+	var/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder = owner.loc
 	var/list/choices = list()
 	for(var/obj/effect/decal/cleanable/vomit/nebula/decal as anything in GLOB.nebula_vomits)
 		if(is_station_level(decal.z))
@@ -203,10 +227,13 @@
 		return FALSE
 	var/choice = tgui_input_list(owner, "Выберите след туманности", name, choices)
 	var/obj/effect/decal/cleanable/vomit/nebula/destination = choices[choice]
-	if(!IsAvailable() || QDELETED(destination))
+	if(!IsAvailable() || QDELETED(holder) || owner.loc != holder || QDELETED(destination))
 		return FALSE
-	var/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder = owner.loc
-	holder.forceMove(get_turf(destination))
-	INVOKE_ASYNC(holder, TYPE_PROC_REF(/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker, surface), owner, get_turf(destination))
+	var/turf/exit = get_turf(destination)
+	if(!holder.can_surface(exit) || !holder.forceMove(exit))
+		return FALSE
+	INVOKE_ASYNC(holder, TYPE_PROC_REF(/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker, surface), owner, exit)
 	StartCooldown()
 	return TRUE
+
+#undef VOIDWALKER_DASH_RANGE

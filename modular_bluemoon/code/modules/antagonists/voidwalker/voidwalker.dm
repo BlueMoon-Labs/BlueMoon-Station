@@ -53,7 +53,7 @@
 	director_ghost_jobban = ROLE_VOIDWALKER
 	director_ghost_preference = ROLE_VOIDWALKER
 	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
-	description = "Spawns a glass-like entity that abducts living crew into the cosmic void."
+	description = "Создаёт стеклоподобное существо, похищающее живых членов экипажа в космическую пустоту."
 
 /datum/round_event_control/voidwalker/director_preflight()
 	if(!length(voidwalker_spawn_turfs()))
@@ -86,7 +86,7 @@
 	body.mind.assigned_role = ROLE_VOIDWALKER
 	body.mind.special_role = ROLE_VOIDWALKER
 	body.mind.add_antag_datum(/datum/antagonist/voidwalker)
-	message_admins("[ADMIN_LOOKUPFLW(body)] has been made into a voidwalker by an event.")
+	message_admins("[ADMIN_LOOKUPFLW(body)] становится скитальцем пустоты в результате события.")
 	log_game("[key_name(body)] was spawned as a voidwalker by an event.")
 	spawned_mobs += body
 	return SUCCESSFUL_SPAWN

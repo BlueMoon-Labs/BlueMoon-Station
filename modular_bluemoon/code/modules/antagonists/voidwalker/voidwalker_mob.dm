@@ -37,6 +37,7 @@
 	dextrous = TRUE
 	dextrous_hud_type = /datum/hud/dextrous/voidwalker
 	a_intent = INTENT_HARM
+	possible_a_intents = list(INTENT_HELP, INTENT_HARM)
 	see_in_dark = 8
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
 	var/kidnap_time = 6 SECONDS
@@ -55,7 +56,7 @@
 	. = ..()
 	ADD_TRAIT(src, TRAIT_MUTE, INNATE_TRAIT)
 	var/obj/item/radio/internal_radio = new(src)
-	internal_radio.keyslot = /obj/item/encryptionkey/heads/captain
+	internal_radio.keyslot = new /obj/item/encryptionkey/heads/captain(internal_radio)
 	internal_radio.subspace_transmission = TRUE
 	internal_radio.canhear_range = 0
 	internal_radio.recalculateChannels()

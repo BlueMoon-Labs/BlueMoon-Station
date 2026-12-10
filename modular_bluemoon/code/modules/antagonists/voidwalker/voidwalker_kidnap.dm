@@ -1,3 +1,5 @@
+#define VOIDWALKER_ROOM_SIZE 15
+
 /area/voidwalker_void
 	name = "Voidwalker void"
 	requires_power = FALSE
@@ -33,7 +35,7 @@
 	var/static/list/driver_traits = list(TRAIT_STASIS, TRAIT_NOSOFTCRIT, TRAIT_NOHARDCRIT, TRAIT_HANDS_BLOCKED, TRAIT_NODEATH)
 
 /datum/voidwalker_abduction/proc/prepare()
-	reservation = SSmapping.RequestBlockReservation(15, 15)
+	reservation = SSmapping.RequestBlockReservation(VOIDWALKER_ROOM_SIZE, VOIDWALKER_ROOM_SIZE)
 	if(!reservation)
 		return FALSE
 	RegisterSignal(reservation, COMSIG_PARENT_QDELETING, PROC_REF(reservation_deleted))
@@ -48,7 +50,7 @@
 		var/turf/replacement = tile.ChangeTurf(edge ? /turf/closed/indestructible/voidwalker : /turf/open/indestructible/voidwalker)
 		if(!edge)
 			replacement.icon_state = "[rand(0, 20)]"
-	center = locate(left + 7, bottom + 7, reservation.bottom_left_coords[3])
+	center = locate(round((left + right) / 2), round((bottom + top) / 2), reservation.bottom_left_coords[3])
 	for(var/i in 1 to 20)
 		new /obj/effect/wisp_food(random_floor())
 	return TRUE
@@ -62,6 +64,11 @@
 	return_turf = choose_return_turf()
 	if(!return_turf)
 		return FALSE
+	wisp = new(center)
+	if(!new_victim.forceMove(wisp))
+		QDEL_NULL(wisp)
+		return FALSE
+	wisp.abduction = src
 	victim = new_victim
 	victim.stop_pulling()
 	victim.pulledby?.stop_pulling()
@@ -79,10 +86,8 @@
 	victim.updatehealth()
 	RegisterSignal(victim, COMSIG_PARENT_QDELETING, PROC_REF(victim_deleted))
 	RegisterSignal(victim, COMSIG_LIVING_LIFE, PROC_REF(stasis_tick))
-	wisp = new(center, src)
 	previous_remote_control = victim.remote_control
 	victim.remote_control = wisp
-	victim.forceMove(wisp)
 	return_timer = addtimer(CALLBACK(src, PROC_REF(finish)), 60 SECONDS, TIMER_STOPPABLE)
 	to_chat(victim, span_userdanger("Вы видите пустоту между звёздами. Двигайтесь огоньком и собирайте свет, чтобы залечить раны. Через минуту вас вернёт на станцию."))
 	return TRUE
@@ -112,7 +117,10 @@
 		for(var/trait in driver_traits)
 			REMOVE_TRAIT(victim, trait, REF(src))
 		victim.updatehealth()
-		to_chat(victim, span_boldwarning("Вы снова на станции. Пустота смотрит на вас."))
+		if(is_station_level(victim.z))
+			to_chat(victim, span_boldwarning("Вы снова на станции. Пустота смотрит на вас."))
+		else
+			to_chat(victim, span_boldwarning("Похищение закончилось. Пустота смотрит на вас."))
 	if(delete_after)
 		qdel(src)
 
@@ -129,16 +137,22 @@
 	if(!finishing)
 		finish(FALSE)
 	deltimer(return_timer)
-	QDEL_NULL(wisp)
+	if(!QDELETED(wisp))
+		qdel(wisp)
+	wisp = null
 	if(reservation)
 		UnregisterSignal(reservation, COMSIG_PARENT_QDELETING)
 		for(var/turf/tile as anything in reservation.reserved_turfs)
 			for(var/atom/movable/leftover as anything in tile.contents.Copy())
+				if(QDELETED(leftover))
+					continue
 				if(iseffect(leftover) && !length(leftover.contents))
 					qdel(leftover)
 				else
 					leftover.forceMove(return_turf || get_turf(SSjob.get_last_resort_spawn_points()))
-		QDEL_NULL(reservation)
+		if(!QDELETED(reservation))
+			qdel(reservation)
+		reservation = null
 	victim = null
 	center = null
 	return_turf = null
@@ -169,7 +183,7 @@
 	if(destination.density)
 		var/turf/opposite = get_turf(src)
 		var/reverse = turn(direction, 180)
-		for(var/i in 1 to 15)
+		for(var/i in 1 to VOIDWALKER_ROOM_SIZE)
 			var/turf/next = get_step(opposite, reverse)
 			if(!istype(next, /turf/open/indestructible/voidwalker))
 				break
@@ -192,6 +206,8 @@
 /obj/effect/wisp_mobile/Destroy()
 	var/datum/voidwalker_abduction/owner = abduction
 	abduction = null
+	// Leave the reservation before finish() releases its turfs.
+	moveToNullspace()
 	if(owner && !QDELETED(owner) && !owner.finishing)
 		owner.finish()
 	return ..()
@@ -202,3 +218,5 @@
 	icon_state = "wisp"
 	color = COLOR_YELLOW
 	light_range = 2
+
+#undef VOIDWALKER_ROOM_SIZE

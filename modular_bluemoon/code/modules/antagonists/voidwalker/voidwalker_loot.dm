@@ -16,15 +16,25 @@
 	if(!do_after(user, 10 SECONDS, src) || !uses)
 		being_used = FALSE
 		return
-	uses--
-	icon_state = "cosmic_skull_drained"
-	set_light(0)
 	var/mob/living/carbon/human/human = user
 	if(human.has_trauma_type(/datum/brain_trauma/voided/stable))
-		human.put_in_hands(new /obj/item/void_eater(get_turf(user)))
+		var/obj/item/void_eater/weapon = new(get_turf(user))
+		var/free_hand
+		for(var/hand_index in human.get_empty_held_indexes())
+			if(human.can_put_in_hand(weapon, hand_index))
+				free_hand = hand_index
+				break
+		if(!free_hand || !human.put_in_hand(weapon, free_hand))
+			qdel(weapon)
+			being_used = FALSE
+			to_chat(user, span_warning("Для отростка нужна свободная действующая рука."))
+			return
 	else
 		human.cure_trauma_type(/datum/brain_trauma/voided, TRAUMA_RESILIENCE_ABSOLUTE)
 		human.gain_trauma(/datum/brain_trauma/voided/stable)
+	uses--
+	icon_state = "cosmic_skull_drained"
+	set_light(0)
 	being_used = FALSE
 	to_chat(user, span_notice("Перед вами открывается целый мир."))
 
@@ -65,7 +75,9 @@
 /datum/component/voidwalker_glass
 	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
 	var/restore_timer
+	var/restore_at
 	var/was_dense
+	var/was_blocking_exit
 
 /datum/component/voidwalker_glass/Initialize(duration)
 	if(!isstructure(parent))
@@ -75,14 +87,18 @@
 	glass.density = FALSE
 	glass.add_filter("voidwalker_deform", 1, list("type" = "wave", "size" = 2, "x" = 1))
 	if(istype(glass, /obj/structure/window))
+		was_blocking_exit = glass.blocks_exit_checks
+		glass.blocks_exit_checks = FALSE
 		glass.air_update_turf(TRUE)
+	restore_at = world.time + duration
 	restore_timer = addtimer(CALLBACK(src, PROC_REF(restore)), duration, TIMER_STOPPABLE)
 
 /datum/component/voidwalker_glass/InheritComponent(datum/component/new_component, i_am_original, duration)
 	if(!i_am_original)
 		return
+	restore_at = max(restore_at, world.time + duration)
 	deltimer(restore_timer)
-	restore_timer = addtimer(CALLBACK(src, PROC_REF(restore)), duration, TIMER_STOPPABLE)
+	restore_timer = addtimer(CALLBACK(src, PROC_REF(restore)), restore_at - world.time, TIMER_STOPPABLE)
 
 /datum/component/voidwalker_glass/proc/restore()
 	qdel(src)
@@ -95,6 +111,7 @@
 		glass.density = was_dense && !(istype(grille) && grille.broken)
 		glass.remove_filter("voidwalker_deform")
 		if(istype(glass, /obj/structure/window))
+			glass.blocks_exit_checks = was_blocking_exit
 			glass.air_update_turf(TRUE)
 	return ..()
 

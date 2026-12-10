@@ -61,7 +61,125 @@
 	victim.gain_trauma(/datum/brain_trauma/voided/stable)
 	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_PACIFISM), "The stable curse does not grant pacifism.")
 	TEST_ASSERT(HAS_TRAIT(victim, TRAIT_RESISTLOWPRESSURE), "The stable curse protects from vacuum.")
+	var/datum/action/cooldown/voided_glass/phase = locate() in victim.actions
+	TEST_ASSERT_NOTNULL(phase, "The stable curse grants the glass ability.")
 	victim.cure_trauma_type(/datum/brain_trauma/voided, TRAUMA_RESILIENCE_ABSOLUTE)
 	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_RESISTLOWPRESSURE), "Curing removes the stable curse's pressure resistance.")
-	var/datum/action/cooldown/voided_glass/phase = locate() in victim.actions
+	phase = locate(/datum/action/cooldown/voided_glass) in victim.actions
 	TEST_ASSERT_NULL(phase, "Curing removes the glass ability.")
+
+/// Exercise rejected movement without depending on a whole training arena.
+/mob/living/carbon/human/voidwalker_move_denied/forceMove(atom/destination)
+	if(istype(destination, /obj/effect/wisp_mobile))
+		return FALSE
+	return ..()
+
+/datum/unit_test/voidwalker_abduction_move_denied/Run()
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human/voidwalker_move_denied)
+	victim.adjustBruteLoss(10)
+	var/original_damage = victim.getBruteLoss()
+	var/atom/original_location = victim.loc
+	var/datum/voidwalker_abduction/unit_test/abduction = allocate(/datum/voidwalker_abduction/unit_test)
+	abduction.test_return_turf = run_loc_floor_bottom_left
+	TEST_ASSERT(abduction.prepare(), "A void room can be reserved.")
+	TEST_ASSERT(!abduction.take(victim), "A refused move cannot count as an abduction.")
+	TEST_ASSERT_EQUAL(victim.loc, original_location, "A rejected victim stays in place.")
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), original_damage, "A rejected victim is not healed.")
+	TEST_ASSERT(!victim.has_trauma_type(/datum/brain_trauma/voided), "A rejected victim is not cursed.")
+	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_STASIS) && !HAS_TRAIT(victim, TRAIT_NODEATH), "A rejected victim has no abduction traits.")
+	TEST_ASSERT_NULL(victim.remote_control, "A rejected victim does not control a wisp.")
+	TEST_ASSERT_NULL(abduction.return_timer, "A rejected abduction has no return timer.")
+	TEST_ASSERT_NULL(abduction.wisp, "The unused wisp is cleaned up.")
+
+/datum/unit_test/voidwalker_glass_deformation/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/turf/destination = get_step(origin, EAST)
+	var/obj/structure/window/window = allocate(/obj/structure/window, origin)
+	window.setDir(EAST)
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, origin)
+	TEST_ASSERT(!origin.Exit(human, destination), "The side window initially blocks exit.")
+	var/datum/component/voidwalker_glass/deformation = window.AddComponent(/datum/component/voidwalker_glass, 5 SECONDS)
+	TEST_ASSERT(origin.Exit(human, destination), "A deformed side window allows exit without PASSGLASS.")
+	TEST_ASSERT(human.Move(destination), "A human can walk out through a deformed side window.")
+	TEST_ASSERT(human.Move(origin), "A human can also walk back through the deformed window.")
+	var/original_expiry = deformation.restore_at
+	window.AddComponent(/datum/component/voidwalker_glass, 2 SECONDS)
+	TEST_ASSERT_EQUAL(deformation.restore_at, original_expiry, "A shorter reapplication cannot shorten deformation.")
+	window.AddComponent(/datum/component/voidwalker_glass, 10 SECONDS)
+	TEST_ASSERT(deformation.restore_at > original_expiry, "A longer reapplication extends deformation.")
+	qdel(deformation)
+	TEST_ASSERT(window.density, "Removing deformation restores window density.")
+	TEST_ASSERT(!origin.Exit(human, destination), "Removing deformation restores side-window exit blocking.")
+
+/datum/unit_test/voidwalker_skull_hands/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	human.gain_trauma(/datum/brain_trauma/voided/stable)
+	var/obj/item/clothing/head/helmet/skull/cosmic/skull = allocate(/obj/item/clothing/head/helmet/skull/cosmic)
+	var/obj/item/tool = allocate(/obj/item)
+	TEST_ASSERT(human.put_in_active_hand(skull), "The human holds the skull.")
+	TEST_ASSERT(human.put_in_inactive_hand(tool), "The other hand is occupied.")
+	skull.attack_self(human)
+	TEST_ASSERT_EQUAL(skull.uses, 1, "Full hands do not consume the skull's charge.")
+	TEST_ASSERT_EQUAL(skull.icon_state, "cosmic_skull_charged", "A rejected use leaves the skull charged.")
+	TEST_ASSERT(!human.is_holding_item_of_type(/obj/item/void_eater), "A rejected use does not issue a weapon.")
+	human.dropItemToGround(tool)
+	skull.attack_self(human)
+	TEST_ASSERT_EQUAL(skull.uses, 0, "Successful weapon delivery consumes the charge.")
+	TEST_ASSERT(human.is_holding_item_of_type(/obj/item/void_eater), "A free hand receives the weapon.")
+
+/datum/unit_test/voidwalker_dive_entry_removed/Run()
+	var/mob/living/simple_animal/voidwalker/walker = allocate(/mob/living/simple_animal/voidwalker)
+	var/turf/origin = get_turf(walker)
+	var/obj/effect/decal/cleanable/vomit/nebula/decal = allocate(/obj/effect/decal/cleanable/vomit/nebula, origin)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(qdel), decal), 0.5 SECONDS)
+	var/datum/action/cooldown/voidwalker/dive/dive = locate() in walker.actions
+	TEST_ASSERT(!dive.Activate(origin), "Removing the entry decal interrupts a dive through the turf.")
+	TEST_ASSERT_EQUAL(walker.loc, origin, "A cancelled dive leaves the walker on the floor.")
+	TEST_ASSERT_EQUAL(dive.next_use_time, 0, "A cancelled dive does not start its cooldown.")
+
+/datum/unit_test/voidwalker_surface_blocked/Run()
+	var/mob/living/simple_animal/voidwalker/walker = allocate(/mob/living/simple_animal/voidwalker)
+	var/turf/origin = get_turf(walker)
+	var/turf/destination = get_step(origin, EAST)
+	allocate(/obj/effect/decal/cleanable/vomit/nebula, destination)
+	var/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder = allocate(/obj/effect/dummy/phased_mob/spell_jaunt/voidwalker, origin)
+	walker.forceMove(holder)
+	var/datum/action/cooldown/voidwalker/vomit_jump/jump = locate() in walker.actions
+	TEST_ASSERT(jump.IsAvailable(), "A submerged walker can choose a trail.")
+	addtimer(CALLBACK(src, PROC_REF(block_exit), holder, jump, destination), 0.5 SECONDS)
+	holder.surface(walker, destination)
+	TEST_ASSERT_EQUAL(walker.loc, holder, "A blocked exit cannot release the walker.")
+	TEST_ASSERT(!holder.surfacing, "A failed surface permits another attempt.")
+	destination.flags_1 &= ~NOJAUNT_1
+	TEST_ASSERT(jump.IsAvailable(), "A failed surface does not disable trail selection.")
+
+/datum/unit_test/voidwalker_surface_blocked/proc/block_exit(obj/effect/dummy/phased_mob/spell_jaunt/voidwalker/holder, datum/action/cooldown/voidwalker/vomit_jump/jump, turf/destination)
+	TEST_ASSERT(holder.surfacing, "The walker is still surfacing during the delay.")
+	TEST_ASSERT(!jump.IsAvailable(), "Trail jumps are unavailable during surfacing.")
+	destination.flags_1 |= NOJAUNT_1
+
+/datum/unit_test/voidwalker_glass_action_cured/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/atom/origin = human.loc
+	var/obj/structure/window/window = allocate(/obj/structure/window, get_step(human, EAST))
+	human.gain_trauma(/datum/brain_trauma/voided/stable)
+	var/datum/action/cooldown/voided_glass/phase = locate() in human.actions
+	TEST_ASSERT_NOTNULL(phase, "The stable curse grants the glass action.")
+	addtimer(CALLBACK(human, TYPE_PROC_REF(/mob/living/carbon, cure_trauma_type), /datum/brain_trauma/voided, TRAUMA_RESILIENCE_ABSOLUTE), 0.5 SECONDS)
+	TEST_ASSERT(!phase.Activate(window), "Curing the curse during the delay cancels phasing.")
+	TEST_ASSERT_EQUAL(human.loc, origin, "A cured human does not move through the window.")
+
+/datum/unit_test/voidwalker_dash_blocked_exit/Run()
+	var/mob/living/simple_animal/voidwalker/walker = allocate(/mob/living/simple_animal/voidwalker)
+	var/turf/origin = get_turf(walker)
+	var/turf/next = get_step(origin, EAST)
+	var/turf/destination = get_step(next, EAST)
+	destination = destination.ChangeTurf(/turf/open/space)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, next)
+	var/obj/structure/exit_blocker_probe/blocker = allocate(/obj/structure/exit_blocker_probe, origin)
+	blocker.deny = TRUE
+	var/datum/action/cooldown/voidwalker/dash/dash = locate() in walker.actions
+	dash.Activate(destination)
+	TEST_ASSERT_EQUAL(walker.loc, origin, "A rejected exit keeps the walker on its starting tile.")
+	TEST_ASSERT_EQUAL(victim.getBruteLoss(), 0, "A dash cannot damage a victim on an unreached tile.")
+	TEST_ASSERT(!victim.has_status_effect(/datum/status_effect/void_chomped), "An unreached victim is not marked by the dash.")
