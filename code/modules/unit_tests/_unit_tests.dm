@@ -266,6 +266,7 @@
 #include "director.dm"
 #include "director_role_guards.dm"
 // Bluemoon ADD
+#include "donator_database.dm"
 #include "doomsday_device.dm"
 #include "door_timer_airlock.dm"
 #include "dual_arm_implant.dm"
