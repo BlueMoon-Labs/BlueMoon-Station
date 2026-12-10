@@ -33,3 +33,32 @@ test.each([false, true])('Snake controls work with arcade=%s', (arcade) => {
   fireEvent.keyDown(document, { key: 'ArrowDown' });
   expect(topic).toHaveBeenCalledTimes(callCount);
 });
+
+test.each([false, true])('Only the arcade offers earned prizes with arcade=%s', (arcade) => {
+  const topic = jest.fn();
+  global.Byond = { winset: () => {}, topic };
+  const store = createStore(
+    combineReducers({ backend: backendReducer, debug: debugReducer })
+  );
+  setGlobalStore(store);
+  store.dispatch(backendUpdate({
+    config: { interface: 'NtosSnake' },
+    data: {
+      arcade,
+      game_active: false,
+      score: 20,
+      prize_count: 2,
+      points_per_prize: 10,
+      max_prizes: 3,
+    },
+  }));
+  const ui = render(<NtosSnake />);
+  const claim = ui.queryByRole('button', { name: 'Забрать призы: 2' });
+  expect(!!claim).toBe(arcade);
+  if (arcade) {
+    fireEvent.click(claim);
+    expect(topic).toHaveBeenLastCalledWith(expect.objectContaining({
+      type: 'act/claim_prize',
+    }));
+  }
+});

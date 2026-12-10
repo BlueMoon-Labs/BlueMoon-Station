@@ -161,6 +161,7 @@
 #include "antag_training_wizard.dm"
 #include "antag_training_xeno.dm"
 #include "antag_training_zombie.dm"
+#include "arcade_prizes.dm"
 #include "arcade_snake.dm"
 #include "area_power_channel_filter.dm"
 #include "armor_declarations.dm"

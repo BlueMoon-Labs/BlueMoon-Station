@@ -1,7 +1,7 @@
 import { Component } from 'react';
 
 import { useBackend } from '../backend';
-import { Button } from '../components';
+import { Box, Button } from '../components';
 import { NtosWindow, Window } from '../layouts';
 
 const SNAKE_DIR_UP = 1;
@@ -201,8 +201,24 @@ export const NtosSnake = (props) => {
   const GameWindow = data.arcade ? Window : NtosWindow;
 
   return (
-    <GameWindow width={480} height={560}>
+    <GameWindow width={480} height={data.arcade ? 640 : 560}>
       <GameWindow.Content>
+        {!!data.arcade && (
+          <Box mb={1} textAlign="center">
+            {'Приз за каждые ' + data.points_per_prize
+              + ' очков, до ' + data.max_prizes
+              + ' за партию. Заберите призы перед новой игрой.'}
+            {!game_active && data.prize_count > 0 && (
+              <Button
+                icon="gift"
+                color="good"
+                fluid
+                onClick={() => act('claim_prize')}>
+                {'Забрать призы: ' + data.prize_count}
+              </Button>
+            )}
+          </Box>
+        )}
         <SnakeGame
           act={act}
           game_active={game_active}

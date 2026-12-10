@@ -215,6 +215,12 @@ export const Minesweeper = ({ arcade = false }) => {
           {/* Подсказка */}
           <div className="NtosMinesweeper__hint">
             {'ЛКМ — открыть | ПКМ — флажок | Нажатие на число — открыть соседей с учётом флажков. Первый ход безопасен.'}
+            {arcade && (
+              <div>
+                {'Призы за победу: лёгкий — 1, средний — 2, сложный — 3. '
+                  + 'На выбранной сложности: ' + data.prize_count + '.'}
+              </div>
+            )}
           </div>
         </div>
       </GameWindow.Content>
