@@ -21,8 +21,8 @@
 
 	if(!is_mentor())
 		return
-	usr.reset_perspective()
+	mob?.reset_perspective()
 	remove_verb(src, /client/proc/mentor_unfollow)
-	to_chat(GLOB.admins, "<span class='mentor'><span class='prefix'>MENTOR:</span> <EM>[key_name(usr)]</EM> is no longer following <EM>[key_name(mentor_datum.following)].</span>")
-	log_mentor("[key_name(usr)] stopped following [key_name(mentor_datum.following)].")
+	to_chat(GLOB.admins, "<span class='mentor'><span class='prefix'>MENTOR:</span> <EM>[key_name(src)]</EM> is no longer following <EM>[key_name(mentor_datum.following)].</span>")
+	log_mentor("[key_name(src)] stopped following [key_name(mentor_datum.following)].")
 	mentor_datum.set_following(null)

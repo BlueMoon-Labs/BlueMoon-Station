@@ -5122,6 +5122,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/turret_protected/ai)
 "dxN" = (
+/obj/machinery/deepfryer,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/bar)
@@ -5446,7 +5447,7 @@
 "dMk" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/structure/table,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/bar)
 "dMv" = (
@@ -31558,6 +31559,7 @@
 /turf/open/floor/plasteel,
 /area/hallway/primary/starboard/fore)
 "xof" = (
+/obj/machinery/griddle,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 6
 	},

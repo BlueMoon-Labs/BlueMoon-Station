@@ -2,6 +2,7 @@
 	/// Window owner. Can be either a mob or a client.
 	var/user
 	var/title
+	var/center_title = FALSE
 	var/window_id // window_id is used as the window name for browse and onclose
 	var/width = 0
 	var/height = 0
@@ -95,6 +96,9 @@
 	var/client/browser_client = resolve_client()
 	var/file
 	var/fallback_title = title ? "[title]" : "<untitled>"
+	var/display_title = title ? html_encode(html_decode(title)) : ""
+	if(center_title && title)
+		display_title = "<div align='center'>[display_title]</div>"
 	var/built_head_content = head_content
 	var/list/common_mappings = common_asset?.get_url_mappings()
 	var/common_css
@@ -111,7 +115,9 @@
 	var/base_zoom = 100
 	if(scaling && scaling != 1 && width && height)
 		base_zoom = 100 / scaling
-	var/zoom_key = title ? "browser:[title]" : "browser:[window_id]"
+	var/zoom_key = "browser:[window_id]"
+	if(title)
+		zoom_key = center_title ? "browser:<div align='center'>[title]</div>" : "browser:[title]"
 	built_head_content += browser_client?.legacy_zoom_head(zoom_key, base_zoom) || ""
 
 
@@ -127,7 +133,7 @@
 	</head>
 	<body scroll=auto>
 		<div class='uiWrapper'>
-			[title ? "<div class='uiTitleWrapper'><div class='uiTitle'><tt>[title]</tt></div></div>" : ""]
+			[title ? "<div class='uiTitleWrapper'><div class='uiTitle'><tt>[display_title]</tt></div></div>" : ""]
 			<div class='uiContent'>
 	"}
 //" This is here because else the rest of the file looks like a string in notepad++.
@@ -343,7 +349,10 @@
 	if (!User)
 		return
 
-	var/output =  {"<form><input type="hidden" name="src" value="[REF(src)]"><ul class="sparse">"}
+	var/output =  {"<form><input type="hidden" name="src" value="[REF(src)]">"}
+	if(Message)
+		output += "<div class='presentpicker-message'>[Message]</div>"
+	output += "<ul class='sparse'>"
 	if (inputtype == "checkbox" || inputtype == "radio")
 		for (var/i in values)
 			var/div_slider = slidecolor
@@ -403,7 +412,7 @@
 	if (A.selectedbutton)
 		return list("button" = A.selectedbutton, "values" = A.valueslist)
 
-/proc/input_bitfield(mob/User, title, bitfield, current_value, nwidth = 350, nheight = 350, nslidecolor, allowed_edit_list = null)
+/proc/input_bitfield(mob/User, title, bitfield, current_value, nwidth = 350, nheight = 350, nslidecolor, allowed_edit_list = null, message = "")
 	if (!User || !(bitfield in GLOB.bitfields))
 		return
 	var/list/pickerlist = list()
@@ -415,15 +424,26 @@
 			pickerlist += list(list("checked" = 1, "value" = GLOB.bitfields[bitfield][i], "name" = i, "allowed_edit" = can_edit))
 		else
 			pickerlist += list(list("checked" = 0, "value" = GLOB.bitfields[bitfield][i], "name" = i, "allowed_edit" = can_edit))
-	var/list/result = presentpicker(User, "", title, Button1="Save", Button2 = "Cancel", Timeout=FALSE, values = pickerlist, width = nwidth, height = nheight, slidecolor = nslidecolor)
+	var/list/result = presentpicker(User, message, title, Button1="Save", Button2 = "Cancel", Timeout=FALSE, values = pickerlist, width = nwidth, height = nheight, slidecolor = nslidecolor)
 	if (islist(result))
 		if (result["button"] == 2) // If the user pressed the cancel button
 			return
-		. = 0
-		for (var/flag in result["values"])
-			. |= GLOB.bitfields[bitfield][flag]
+		return bitfield_input_value(bitfield, result["values"], current_value, allowed_edit_list)
 	else
 		return
+
+/// Keep locked bits at their server-side value regardless of the submitted form.
+/proc/bitfield_input_value(bitfield, list/values, current_value, allowed_edit_list = null)
+	var/list/flags = GLOB.bitfields[bitfield]
+	if(!islist(flags) || !islist(values))
+		return
+	. = 0
+	for(var/flag in values)
+		if(!istext(flag) || !isnum(flags[flag]))
+			continue
+		. |= flags[flag]
+	if(!isnull(allowed_edit_list))
+		. = (. & allowed_edit_list) | (current_value & ~allowed_edit_list)
 
 /datum/browser/modal/preflikepicker
 	var/settings = list()

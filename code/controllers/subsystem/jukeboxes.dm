@@ -50,6 +50,8 @@
 #define TRACK_BEAT 3
 /// Unique code-facing identifier for this track
 #define TRACK_ID 4
+/// Optional group shown in the jukebox browser
+#define TRACK_GROUP 5
 
 
 SUBSYSTEM_DEF(jukeboxes)
@@ -72,6 +74,7 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/song_length = 0
 	var/song_beat = 0
 	var/song_associated_id = null
+	var/song_group = "Без группы"
 	/// BPM из metadata.json.
 	var/bpm = 0
 	var/bpm_confidence = 0
@@ -430,7 +433,7 @@ SUBSYSTEM_DEF(jukeboxes)
 	track_datum.song_name = track_name
 	var/track_length = LAZYACCESS(track_data, TRACK_LENGTH)
 	if(!track_length)
-		log_world("Jukebox: Track [track] lacks length. Use format: name+length_seconds+bpm+id")
+		log_world("Jukebox: Track [track] lacks length. Use format: name+length_deciseconds+beat_deciseconds+id+group.ogg (group is optional)")
 		return FALSE
 	track_length = text2num(track_length)
 	if(!isnum(track_length))
@@ -447,6 +450,12 @@ SUBSYSTEM_DEF(jukeboxes)
 		return FALSE
 	track_datum.song_beat = track_beat
 	track_datum.song_associated_id = LAZYACCESS(track_data, TRACK_ID) || track_name
+	var/track_group = LAZYACCESS(track_data, TRACK_GROUP)
+	if(track_group)
+		var/extension_start = findlasttext(track_group, ".")
+		if(extension_start)
+			track_group = copytext(track_group, 1, extension_start)
+		track_datum.song_group = trim(track_group) || "Без группы"
 	track_datum.recompute_play_window()
 	return track_datum
 
@@ -579,6 +588,7 @@ SUBSYSTEM_DEF(jukeboxes)
 #undef TRACK_LENGTH
 #undef TRACK_BEAT
 #undef TRACK_ID
+#undef TRACK_GROUP
 
 #undef JUKE_TRACK
 #undef JUKE_CHANNEL

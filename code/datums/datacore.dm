@@ -656,13 +656,15 @@ GLOBAL_LIST_EMPTY(record_photos_in_flight)
 			return logs
 
 /datum/datacore/proc/append_sec_logs(id, log, auth_name, auth_rank)
+	var/display_name = html_encode(html_decode(auth_name))
+	var/display_rank = html_encode(html_decode(auth_rank))
 	for(var/datum/data/record/R in security)
 		if(R.fields["id"] == id)
 			var/timestamp = "\[[STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)]\]"
 			var/log_text = "<b>[timestamp]</b> [log]"
-			log_text = replacetext(log_text, "%%RANK%%", "<u>[auth_rank]</u>")
-			log_text = replacetext(log_text, "%%AUTH%%", "<u>[auth_name]</u>")
-			log_text = replacetext(log_text, "%%GEN_AUTH%%", "<u>[auth_name] ([auth_rank])</u>")
+			log_text = replacetext(log_text, "%%RANK%%", "<u>[display_rank]</u>")
+			log_text = replacetext(log_text, "%%AUTH%%", "<u>[display_name]</u>")
+			log_text = replacetext(log_text, "%%GEN_AUTH%%", "<u>[display_name] ([display_rank])</u>")
 			R.fields["actions_logs"] += log_text
 
 // отдельная запись квирков когда они реально записаны

@@ -31,12 +31,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup_ci
         with:
           yarn-cache: 'true'
+          python: 'true'
       - name: Restore SpacemanDMM cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/SpacemanDMM
           key: ${{ runner.os }}-spacemandmm-${{ hashFiles('dependencies.sh') }}
@@ -85,6 +86,11 @@ jobs:
       - name: Lint and test TGUI
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/build/build --ci lint
+      - name: Audit TGUI dependencies
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        working-directory: tgui
+        # Deprecations remain visible in manual audits; fail CI on security advisories.
+        run: node .yarn/releases/yarn-4.18.1.cjs npm audit --all --recursive --no-deprecations
       - name: Test Python tools
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
@@ -93,6 +99,17 @@ jobs:
           tools/bootstrap/python -m unittest jukebox_metadata.test_analyzer
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
+          tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
+      - name: Test webhook processor security
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          php tools/WebhookProcessor/test_security.php
+          python3 tools/WebhookProcessor/test_webhook.py
+      - name: Audit Python dependencies
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          python3 -m pip install pip-audit
+          python3 -m pip_audit -r tools/requirements.txt -r tools/changelog/requirements.txt
       - name: Lint maps
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/bootstrap/python -m tools.maplint.source --github --baseline tools/maplint/baseline.json
@@ -108,6 +125,37 @@ jobs:
         if: ${{ failure() && hashFiles('dreamchecker.log') != '' }}
         run: node tools/ci/annotate.mjs dreamchecker dreamchecker.log
 
+  linux_one_shot_security:
+    name: LinuxOneShot security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and check credential validation
+        run: |
+          dotnet build tools/LinuxOneShot/SetupProgram/SetupProgram.csproj --configuration Release --warnaserror
+          python3 tools/LinuxOneShot/test_security.py
+      - name: Audit NuGet dependencies
+        run: |
+          dotnet list tools/LinuxOneShot/SetupProgram/SetupProgram.csproj package --vulnerable --include-transitive --format json > nuget-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          audit = json.loads(Path('nuget-audit.json').read_text())
+          vulnerable = [package for project in audit.get('projects', [])
+                        for framework in project.get('frameworks', [])
+                        for kind in ('topLevelPackages', 'transitivePackages')
+                        for package in framework.get(kind, []) if package.get('vulnerabilities')]
+          for package in vulnerable:
+              print(package)
+          raise SystemExit(bool(vulnerable))
+          PY
+
   compile_checks:
     name: Compile ${{ matrix.name }}
     runs-on: ubuntu-24.04
@@ -121,7 +169,7 @@ jobs:
           - name: All Templates
             define: ALL_TEMPLATES
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup_ci
         with:
           byond: 'true'
@@ -140,7 +188,7 @@ jobs:
     outputs:
       map_groups: ${{ steps.maps.outputs.groups }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup_ci
         with:
           byond: 'true'
@@ -181,7 +229,7 @@ jobs:
       # Wall times of tests and start times of maps from the last master run.
       # The path list must match the save in test_report: it is part of the cache version.
       - name: Restore test history
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             data/unit_test_durations.json
@@ -195,7 +243,7 @@ jobs:
           for file in data/unit_test_durations.json data/map_init_times.json; do
             [ -f "$file" ] || echo '{}' > "$file"
           done
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-history
           path: |
@@ -203,7 +251,7 @@ jobs:
             data/map_init_times.json
           retention-days: 3
       - name: Upload hermetic build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-build-hermetic
           path: |
@@ -216,7 +264,7 @@ jobs:
           compression-level: 1
           retention-days: 3
       - name: Upload full-map build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-build-full-map
           path: |
@@ -238,15 +286,15 @@ jobs:
       matrix:
         group: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup_ci
         with:
           byond: 'true'
           rust-g: 'true'
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: test-build-hermetic
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: test-history
           path: data
@@ -262,7 +310,7 @@ jobs:
           --world-timeout=40 --retry-failed
       - name: Upload logs
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: results-hermetic-${{ matrix.group }}
           path: data/logs/ci-hermetic*/
@@ -279,12 +327,12 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.build.outputs.map_groups) }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup_ci
         with:
           byond: 'true'
           rust-g: 'true'
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: test-build-full-map
       - name: Configure test worlds
@@ -298,7 +346,7 @@ jobs:
           --maps=${{ matrix.maps }} --world-timeout=30 --retry-failed
       - name: Upload logs
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: results-maps-${{ strategy.job-index }}
           path: data/logs/ci-full-map*/
@@ -312,14 +360,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: tools/ci
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: results-*
           path: results
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: test-history
           path: data
@@ -328,7 +376,7 @@ jobs:
       # PRs read caches of master, so the history is only saved from master.
       - name: Save test history
         if: ${{ github.event_name == 'push' }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             data/unit_test_durations.json
@@ -337,7 +385,7 @@ jobs:
 
   ci_complete:
     name: CI Suite Complete
-    needs: [run_linters, compile_checks, build, hermetic_tests, map_tests, test_report]
+    needs: [run_linters, linux_one_shot_security, compile_checks, build, hermetic_tests, map_tests, test_report]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

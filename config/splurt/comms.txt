@@ -1,2 +1,5 @@
 ## Bot IP:Port for discord notifications
 #BOT_IP 127.0.0.1:8081
+
+## BYOND medal hub password. Set the actual secret only on the host.
+#MEDAL_HUB_PASSWORD

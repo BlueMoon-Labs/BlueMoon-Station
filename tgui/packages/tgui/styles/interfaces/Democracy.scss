@@ -1,0 +1,25 @@
+.Democracy__poll-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+
+@media (max-width: 650px) {
+  .Democracy__poll-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.Democracy__text {
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.Democracy__result-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

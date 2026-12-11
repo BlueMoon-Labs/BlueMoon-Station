@@ -201,7 +201,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	id = ++ticket_counter
 	opened_at = world.time
 
-	name = length_char(msg) > 27 ? copytext_char(html_encode(msg), 1, 28) + "..." : html_encode(msg)
+	name = length_char(msg) > 27 ? html_encode_limited(msg, 27) + "..." : html_encode(msg)
 
 	initiator = C
 	initiator_ckey = initiator.ckey
@@ -402,7 +402,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	TicketPanel()
 
 //Mark open ticket as resolved/legitimate, returns ahelp verb
-/datum/admin_help/proc/Resolve(key_name = key_name_admin(usr), silent = FALSE)
+/datum/admin_help/proc/Resolve(key_name = key_name_admin(usr), silent = FALSE, actor_ckey = usr?.ckey, actor_key = usr?.key)
 	if(state != AHELP_ACTIVE)
 		return
 	RemoveActive()
@@ -415,13 +415,13 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(initiator)
 		addtimer(CALLBACK(initiator, TYPE_PROC_REF(/client, giveadminhelpverb)), 5 SECONDS)
 
-	AddInteraction("<font color='#4ade80'><u>Решено админом</u> [usr.ckey].</font>")
+	AddInteraction("<font color='#4ade80'><u>Решено админом</u> [actor_ckey].</font>")
 	to_chat(initiator, examine_block("<center><span class='adminhelp'>Ваш тикет был решен со стороны [usr?.client?.holder?.fakekey? usr.client.holder.fakekey : "администратора"]. Опция Adminhelp вскоре будет возвращена вам.</span></center>"))
 	if(!silent)
 		SSblackbox.record_feedback("tally", "ahelp_stats", 1, "resolved")
 		var/msg = "Тикет [TicketHref("#[id]")] решён админом [key_name]"
 		message_admins(msg, islog = FALSE, prefix = "AHELP")
-		SSblackbox.LogAhelp(id, "Resolved", "Resolved by [usr.key]", null, usr.ckey) //BLUEMOON EDIT, enable ticket logging
+		SSblackbox.LogAhelp(id, "Resolved", "Resolved by [actor_key]", null, actor_ckey) //BLUEMOON EDIT, enable ticket logging
 		log_admin_private(msg)
 	TicketPanel()
 

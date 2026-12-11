@@ -21533,11 +21533,7 @@
 /turf/open/floor/plasteel/dark,
 /area/service/hydroponics)
 "bce" = (
-/obj/structure/table,
-/obj/machinery/microwave{
-	pixel_x = -3;
-	pixel_y = 6
-	},
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)
 "bcf" = (
@@ -47357,7 +47353,7 @@
 /turf/open/floor/plasteel/dark,
 /area/service/bar)
 "cpu" = (
-/obj/machinery/deepfryer,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)
 "cpv" = (

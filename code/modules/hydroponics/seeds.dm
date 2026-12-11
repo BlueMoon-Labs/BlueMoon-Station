@@ -27,6 +27,11 @@
 	var/instability = 5             //Chance that a plant will mutate in each stage of it's life.
 	var/rarity = 0					// How rare the plant is. Used for giving points to cargo when shipping off to CentCom.
 	var/list/mutatelist = list()	// The type of plants that this plant can mutate into.
+	/// The selected mutation of this particular plant, independent of its species' defaults.
+	var/locked_mutation
+	/// The trait its cutting can pass to another plant.
+	var/graft_gene = /datum/plant_gene/trait/repeated_harvest
+	var/graft_taken = FALSE
 	var/list/genes = list()			// Plant genes are stored here, see plant_genes.dm for more info.
 	var/list/forbiddengenes = list()
 	var/list/reagents_add = list()
@@ -99,6 +104,9 @@
 	S.plantname = plantname
 	S.desc = desc
 	S.productdesc = productdesc
+	S.mutatelist = mutatelist?.Copy()
+	S.locked_mutation = locked_mutation
+	S.graft_gene = graft_gene
 	S.genes = list()
 	for(var/g in genes)
 		var/datum/plant_gene/G = g
@@ -112,6 +120,35 @@
 
 /obj/item/seeds/proc/get_gene(typepath)
 	return (locate(typepath) in genes)
+
+/// Select the same mutation for harvest sports and for the whole plant.
+/obj/item/seeds/proc/select_mutation()
+	if(!length(mutatelist) || get_gene(/datum/plant_gene/trait/never_mutate))
+		return null
+	return locked_mutation || pick(mutatelist)
+
+/// Import one new chemical gene or strengthen an existing one, as in /tg/ hydroponics.
+/obj/item/seeds/proc/accept_pollen(obj/item/seeds/donor)
+	var/list/datum/plant_gene/reagent/new_reagents = list()
+	for(var/datum/plant_gene/reagent/donor_gene in donor.genes)
+		var/current_rate = reagents_add[donor_gene.reagent_id]
+		if(!current_rate)
+			new_reagents += donor_gene
+			continue
+		if(current_rate >= donor_gene.rate)
+			continue
+		for(var/datum/plant_gene/reagent/own_gene in genes)
+			if(own_gene.reagent_id != donor_gene.reagent_id)
+				continue
+			own_gene.rate = donor_gene.rate
+			reagents_from_genes()
+			return TRUE
+	if(!length(new_reagents))
+		return FALSE
+	var/datum/plant_gene/reagent/new_gene = pick(new_reagents)
+	genes += new_gene.Copy()
+	reagents_from_genes()
+	return TRUE
 
 /obj/item/seeds/proc/reagents_from_genes()
 	reagents_add = list()
@@ -131,19 +168,24 @@
 		g.mutability_flags &=  ~mutability
 
 /obj/item/seeds/proc/mutate(lifemut = 2, endmut = 5, productmut = 1, yieldmut = 2, potmut = 25, wrmut = 2, wcmut = 5, traitmut = 0, stabmut = 3)
-	adjust_lifespan(rand(-lifemut,lifemut))
-	adjust_endurance(rand(-endmut,endmut))
-	adjust_production(rand(-productmut,productmut))
-	adjust_yield(rand(-yieldmut,yieldmut))
-	adjust_potency(rand(-potmut,potmut))
-	adjust_instability(rand(-stabmut,stabmut))
-	adjust_weed_rate(rand(-wrmut, wrmut))
-	adjust_weed_chance(rand(-wcmut, wcmut))
-	if(prob(traitmut))
-		if(prob(50))
-			add_random_traits(1, 1)
-		else
-			add_random_reagents(1, 1)
+	if(!get_gene(/datum/plant_gene/trait/stable_stats))
+		adjust_lifespan(rand(-lifemut,lifemut))
+		adjust_endurance(rand(-endmut,endmut))
+		adjust_production(rand(-productmut,productmut))
+		adjust_yield(rand(-yieldmut,yieldmut))
+		adjust_potency(rand(-potmut,potmut))
+		adjust_instability(rand(-stabmut,stabmut))
+		adjust_weed_rate(rand(-wrmut, wrmut))
+		adjust_weed_chance(rand(-wcmut, wcmut))
+	mutate_traits(traitmut)
+
+/obj/item/seeds/proc/mutate_traits(chance)
+	if(!prob(chance))
+		return
+	if(prob(50))
+		add_random_traits(1, 1)
+	else
+		add_random_reagents(1, 1)
 
 /obj/item/seeds/bullet_act(obj/item/projectile/Proj) //Works with the Somatoray to modify plant variables.
 	if(istype(Proj, /obj/item/projectile/energy/florayield))
@@ -192,26 +234,18 @@
 	parent.investigate_log("manual harvest by [key_name(user)] of [getYield()] of [src], with seed traits [english_list(genes)] and reagents_add [english_list_assoc(reagents_add)] and potency [potency].", INVESTIGATE_BOTANY)
 
 	while(t_amount < product_count)
-		var/obj/item/reagent_containers/food/snacks/grown/t_prod
-		if(instability >= 30 && (seed_flags & MUTATE_EARLY) && LAZYLEN(mutatelist) && prob(instability/3))
-			var/obj/item/seeds/new_prod = pick(mutatelist)
-			t_prod = initial(new_prod.product)
-			if(!t_prod)
+		if(instability >= 30 && (seed_flags & MUTATE_EARLY) && length(mutatelist) && prob(instability / 3))
+			var/obj/item/seeds/mutant_type = select_mutation()
+			var/mutant_product = mutant_type ? initial(mutant_type.product) : null
+			if(ispath(mutant_product, /obj/item/reagent_containers/food/snacks/grown) || ispath(mutant_product, /obj/item/grown))
+				var/obj/item/seeds/mutant = new mutant_type(null)
+				mutant.set_instability(round(instability * 0.5))
+				var/obj/item/mutant_harvest = new mutant_product(output_loc, mutant)
+				qdel(mutant)
+				result += mutant_harvest
+				t_amount++
 				continue
-			t_prod = new t_prod(output_loc, src)
-			t_prod.seed = new new_prod
-			t_prod.seed.name = initial(new_prod.name)
-			t_prod.seed.desc = initial(new_prod.desc)
-			t_prod.seed.plantname = initial(new_prod.plantname)
-			t_prod.transform = initial(t_prod.transform)
-			t_prod.transform *= TRANSFORM_USING_VARIABLE(t_prod.seed.potency, 100) + 0.5
-			t_amount++
-			if(t_prod.seed)
-				//t_prod.seed = new new_prod
-				t_prod.seed.instability = round(instability * 0.5)
-			continue
-		else
-			t_prod = new product(output_loc, src)
+		var/obj/item/reagent_containers/food/snacks/grown/t_prod = new product(output_loc, src)
 		if(parent.myseed.plantname != initial(parent.myseed.plantname))
 			t_prod.name = lowertext(parent.myseed.plantname)
 		if(productdesc)
@@ -411,6 +445,14 @@
 	text += "- Endurance: [endurance]\n"
 	text += "- Lifespan: [lifespan]\n"
 	text += "- Instability: [instability]\n"
+	if(length(mutatelist))
+		var/list/mutations = list()
+		for(var/obj/item/seeds/mutation as anything in mutatelist)
+			mutations += initial(mutation.plantname)
+		text += "- Возможные мутации: [english_list(mutations)]\n"
+		if(locked_mutation)
+			var/obj/item/seeds/mutation = locked_mutation
+			text += "- Зафиксирована мутация: [initial(mutation.plantname)]\n"
 	text += "- Weed Growth Rate: [weed_rate]\n"
 	text += "- Weed Vulnerability: [weed_chance]\n"
 	if(rarity)
@@ -501,6 +543,7 @@
 	states |= icon_states('icons/obj/hydroponics/growing_flowers.dmi')
 	states |= icon_states('icons/obj/hydroponics/growing_mushrooms.dmi')
 	states |= icon_states('icons/obj/hydroponics/growing_vegetables.dmi')
+	states |= icon_states('icons/obj/hydroponics/plant_breeding.dmi')
 	var/list/paths = typesof(/obj/item/seeds) - /obj/item/seeds - typesof(/obj/item/seeds/sample)
 
 	for(var/seedpath in paths)

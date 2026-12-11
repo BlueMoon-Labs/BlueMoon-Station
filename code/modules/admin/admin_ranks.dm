@@ -202,6 +202,8 @@ GLOBAL_PROTECT(protected_ranks)
 	#endif
 
 /proc/load_admins(no_update)
+	if(IsAdminAdvancedProcCall())
+		return FALSE
 	var/dbfail
 	if(!CONFIG_GET(flag/admin_legacy_system) && !SSdbcore.Connect())
 		message_admins("Failed to connect to database while loading admins. Loading from backup.")
@@ -209,9 +211,8 @@ GLOBAL_PROTECT(protected_ranks)
 		dbfail = 1
 	//clear the datums references
 	GLOB.admin_datums.Cut()
-	for(var/client/C in GLOB.admins)
-		C.remove_admin_verbs()
-		C.holder = null
+	for(var/client/C in GLOB.admins.Copy())
+		C.holder?.disassociate()
 	GLOB.admins.Cut()
 	GLOB.protected_admins.Cut()
 	GLOB.deadmins.Cut()
@@ -274,21 +275,3 @@ GLOBAL_PROTECT(protected_ranks)
 	testing(msg)
 	#endif
 	return dbfail
-
-#ifdef TESTING
-/client/verb/changerank(newrank in GLOB.admin_ranks)
-	if(holder)
-		holder.rank = newrank
-	else
-		holder = new /datum/admins(newrank, ckey)
-	remove_admin_verbs()
-	holder.associate(src)
-
-/client/verb/changerights(newrights as num)
-	if(holder)
-		holder.rank.rights = newrights
-	else
-		holder = new /datum/admins("testing", newrights, ckey)
-	remove_admin_verbs()
-	holder.associate(src)
-#endif

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   MakeCL:
@@ -14,20 +15,29 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 25
       - name: Python setup
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.x"
+          python-version: "3.14.10"
       - name: Install depends
         run: |
           python -m pip install --upgrade pip
           pip install -r tools/changelog/requirements.txt
+      # Configure the App client ID and private key below to run PR checks automatically.
+      # With GITHUB_TOKEN, the signed changelog PR's workflows need manual approval.
+      - name: Create changelog App token
+        if: vars.CHANGELOG_APP_CLIENT_ID != ''
+        id: changelog_app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CHANGELOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CHANGELOG_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Make CL
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GIT_EMAIL: "179393467+tgstation-ci[bot]@users.noreply.github.com"
-          GIT_NAME: "tgstation-ci[bot]"
+          GITHUB_TOKEN: ${{ steps.changelog_app.outputs.token || github.token }}
         run: python tools/changelog/generate_cl.py

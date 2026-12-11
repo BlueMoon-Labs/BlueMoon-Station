@@ -479,6 +479,11 @@
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
 
+	var/list/height_options = list()
+	for(var/preset in GLOB.character_height_presets)
+		height_options[preset] = GLOB.character_height_presets[preset]["label"]
+	fields += list(list_ff("character_height", "Рост", height_options, hint = "Меняет высоту спрайта, сохраняя его ширину."))
+
 	var/list/body_size_field = num_ff("body_size", "Размер тела, %", CONFIG_GET(number/body_size_min) * 100, CONFIG_GET(number/body_size_max) * 100)
 	body_size_field["scale"] = 100
 	body_size_field["step"] = 0.5
@@ -3671,6 +3676,7 @@
 
 	data["headshots"] = build_headshot_slots(prefs.features["headshot_links"], MAX_HEADSHOTS)
 	data["nakedHeadshots"] = build_headshot_slots(prefs.features["headshot_naked_links"], MAX_HEADSHOTS_NAKED)
+	data["autoBorgHeadshot"] = !!prefs.features["auto_borg_headshot"]
 	data["headshotMaxLen"] = CHARACTER_SETUP_HEADSHOT_MAX_LEN
 	data["assPhoto"] = prefs.features["ass_photo"] || ""
 
@@ -3887,6 +3893,10 @@
 			if(!prefs.load_character(prefs.default_slot, bypass_cooldown = TRUE))
 				save_notice = "Не удалось загрузить сохранённого персонажа."
 				return TRUE
+			var/mob/living/silicon/robot/robot = usr
+			if(istype(robot) && robot.mind)
+				robot.mind.auto_borg_headshot = !!prefs.features["auto_borg_headshot"]
+				robot.profile?.update_static_data_for_all_viewers(ignore_cooldown = TRUE)
 			save_notice = "Восстановлено последнее сохранение."
 			character_revision++
 			preview_dirty = TRUE
@@ -3898,9 +3908,8 @@
 
 		if("delete_slot")
 			var/del_slot = num_param(params["slot"])
-			if(isnull(del_slot))
-				del_slot = prefs.default_slot
-			prefs.delete_character(del_slot)
+			if(!prefs.delete_character(del_slot))
+				return
 			character_revision++
 			preview_dirty = TRUE
 			return TRUE
@@ -4147,6 +4156,15 @@
 
 		if("set_silicon_flavor_text")
 			return apply_text_edit("silicon_flavor_text", params["text"])
+
+		if("toggle_auto_borg_headshot")
+			var/new_value = !prefs.features["auto_borg_headshot"]
+			prefs.features["auto_borg_headshot"] = new_value
+			var/mob/living/silicon/robot/robot = usr
+			if(istype(robot) && robot.mind)
+				robot.mind.auto_borg_headshot = new_value
+				robot.profile?.update_static_data_for_all_viewers(ignore_cooldown = TRUE)
+			return TRUE
 
 		if("set_taste")
 			return apply_text_edit("taste", params["text"])

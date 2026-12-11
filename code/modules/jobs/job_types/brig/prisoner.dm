@@ -14,6 +14,9 @@ GLOBAL_LIST_EMPTY(roundstart_prisoners)
 	alt_titles = list(
 		"Prison Slut", // Сортировка по уровню опасности.
 		"Security Slave",
+		"Paw-Licking Prisoner",
+		"Paw-Slut Prisoner",
+		"Paw Slave Prisoner",
 		"Protective Custody Prisoner",
 		"Minimum Security Prisoner",
 		"Low Security Prisoner",

@@ -63,8 +63,6 @@ GLOBAL_PROTECT(href_token)
 	rank = R
 	admin_signature = "Nanotrasen Officer #[rand(0,9)][rand(0,9)][rand(0,9)]"
 	href_token = GenerateToken()
-	if(R.rights & R_DEBUG) //grant profile access
-		world.SetConfig("APP/admin", ckey, "role=admin")
 	//only admins with +ADMIN start admined
 	if(protected)
 		GLOB.protected_admins[target] = src
@@ -119,6 +117,7 @@ GLOBAL_PROTECT(href_token)
 			activate()
 		owner = C
 		owner.holder = src
+		owner.sync_admin_debug_access()
 		owner.add_admin_verbs()	//TODO <--- todo what? the proc clearly exists and works since its the backbone to our entire admin system
 		remove_verb(owner, /client/proc/readmin)
 		owner.init_verbs() //re-initialize the verb list
@@ -146,11 +145,25 @@ GLOBAL_PROTECT(href_token)
 		owner.init_verbs()
 		owner.holder = null
 		owner = null
+	// Revoke engine access even for an offline holder removed by the permissions panel.
+	if(target)
+		world.SetConfig("APP/admin", target, null)
+
+/// Engine debugging access follows the current active holder, including after demotion.
+/client/proc/sync_admin_debug_access()
+	var/debug_tools_allowed = holder && !QDELETED(holder) && !QDELETED(holder.rank) && holder.owner == src && holder.target == ckey && !holder.deadmined && check_rights_for(src, R_DEBUG)
+	world.SetConfig("APP/admin", ckey, debug_tools_allowed ? "role=admin" : null)
 
 /datum/admins/proc/check_for_rights(rights_required)
 	if(rights_required && !(rights_required & rank.rights))
 		return FALSE
 	return TRUE
+
+/// A suspended action belongs to the same holder and client, with current action rights.
+/datum/admins/proc/can_continue_admin_action(client/action_client, rights_required)
+	if(QDELETED(src) || QDELETED(rank) || !action_client || owner != action_client || usr?.client != action_client || action_client.holder != src)
+		return FALSE
+	return check_rights_for(action_client, rights_required)
 
 
 /datum/admins/proc/check_if_greater_rights_than_holder(datum/admins/other)

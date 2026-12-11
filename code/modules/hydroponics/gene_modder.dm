@@ -1,6 +1,6 @@
 /obj/machinery/plantgenes
 	name = "plant DNA manipulator"
-	desc = "An advanced device designed to manipulate plant genetic makeup."
+	desc = "Продвинутое устройство для изменения генетической структуры растений."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "dnamod"
 	circuit = /obj/item/circuitboard/machine/plantgenes
@@ -16,6 +16,8 @@
 
 	var/datum/plant_gene/target
 	var/operation = ""
+	var/operation_id = 0
+	var/operation_error
 	var/max_potency = 50 // See RefreshParts() for how these work
 	var/max_yield = 2
 	var/min_production = 12
@@ -79,283 +81,272 @@
 
 	if(istype(I, /obj/item/seeds))
 		if(seed)
-			to_chat(user, "<span class='warning'>A sample is already loaded into the machine!</span>")
+			to_chat(user, span_warning("В устройство уже загружен образец!"))
 		else
 			if(!user.temporarilyRemoveItemFromInventory(I))
 				return
 			insert_seed(I)
-			to_chat(user, "<span class='notice'>You add [I] to the machine.</span>")
+			to_chat(user, span_notice("Вы загружаете [I] в устройство."))
 			interact(user)
 		return
 	else if(istype(I, /obj/item/disk/plantgene))
 		if (operation)
-			to_chat(user, "<span class='notice'>Please complete current operation.</span>")
+			to_chat(user, span_notice("Сначала завершите текущую операцию."))
 			return
-		eject_disk()
+		eject_disk(user)
 		if(!user.transferItemToLoc(I, src))
 			return
 		disk = I
-		to_chat(user, "<span class='notice'>You add [I] to the machine.</span>")
+		to_chat(user, span_notice("Вы загружаете [I] в устройство."))
 		interact(user)
 	else
 		..()
 
-/obj/machinery/plantgenes/ui_interact(mob/user)
-	. = ..()
-	if(!user)
-		return
+/obj/machinery/plantgenes/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "PlantDnaManipulator", "Манипулятор ДНК растений")
+		ui.open()
 
-	var/datum/browser/popup = new(user, "plantdna", "Plant DNA Manipulator", 450, 600)
-	if(!(in_range(src, user) || hasSiliconAccessInArea(user)))
-		popup.close()
-		return
-
-	var/dat = ""
-
+/obj/machinery/plantgenes/ui_data(mob/user)
+	if(operation && !can_perform_operation(operation, target))
+		cancel_invalid_operation()
+	var/list/data = list(
+		"seed" = seed ? seed.name : null,
+		"disk" = disk ? (disk.gene ? gene_name(disk.gene) : "Пустой диск") : null,
+		"disk_read_only" = disk ? disk.read_only : FALSE,
+		"disk_has_gene" = disk?.gene ? TRUE : FALSE,
+		"disk_gene_type" = disk?.gene ? (istype(disk.gene, /datum/plant_gene/reagent) ? "reagent" : "trait") : null,
+		"can_insert" = can_perform_operation("insert"),
+		"has_products" = seed && seed.yield != -1,
+		"core_genes" = gene_data(core_genes),
+		"reagent_genes" = gene_data(reagent_genes),
+		"trait_genes" = gene_data(trait_genes),
+		"operation" = null,
+		"operation_error" = operation_error,
+	)
 	if(operation)
-		if(!seed || (!target && operation != "insert"))
-			operation = ""
-			target = null
-			interact(user)
-			return
-		if((operation == "replace" || operation == "insert") && (!disk || !disk.gene))
-			operation = ""
-			target = null
-			interact(user)
-			return
+		data["operation"] = list(
+			"id" = operation_id,
+			"type" = operation,
+			"gene" = target ? gene_name(target) : gene_name(disk.gene),
+		)
+		if(operation == "extract" && istype(target, /datum/plant_gene/core))
+			var/datum/plant_gene/core/gene = target
+			var/extracted_value = extraction_value(gene)
+			if(extracted_value != gene.value)
+				data["operation"]["degraded_value"] = extracted_value
+	return data
 
-		dat += "<div class='line'><h3>Confirm Operation</h3></div>"
-		dat += "<div class='statusDisplay'>Are you sure you want to [operation] "
-		switch(operation)
-			if("remove")
-				dat += "<span class='highlight'>[target.get_name()]</span> gene from \the <span class='highlight'>[seed]</span>?<br>"
-			if("extract")
-				dat += "<span class='highlight'>[target.get_name()]</span> gene from \the <span class='highlight'>[seed]</span>?<br>"
-				dat += "<span class='bad'>The sample will be destroyed in process!</span>"
-				if(istype(target, /datum/plant_gene/core))
-					var/datum/plant_gene/core/gene = target
-					if(istype(target, /datum/plant_gene/core/potency))
-						if(gene.value > max_potency)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[max_potency]</span> potency. "
-							dat += "Target gene will be degraded to <span class='highlight'>[max_potency]</span> potency on extraction."
-					else if(istype(target, /datum/plant_gene/core/lifespan))
-						if(gene.value > max_endurance)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[max_endurance]</span> lifespan. "
-							dat += "Target gene will be degraded to <span class='highlight'>[max_endurance]</span> Lifespan on extraction."
-					else if(istype(target, /datum/plant_gene/core/endurance))
-						if(gene.value > max_endurance)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[max_endurance]</span> endurance. "
-							dat += "Target gene will be degraded to <span class='highlight'>[max_endurance]</span> endurance on extraction."
-					else if(istype(target, /datum/plant_gene/core/yield))
-						if(gene.value > max_yield)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[max_yield]</span> yield. "
-							dat += "Target gene will be degraded to <span class='highlight'>[max_yield]</span> yield on extraction."
-					else if(istype(target, /datum/plant_gene/core/production))
-						if(gene.value < min_production)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[min_production]</span> production. "
-							dat += "Target gene will be degraded to <span class='highlight'>[min_production]</span> production on extraction."
-					else if(istype(target, /datum/plant_gene/core/weed_rate))
-						if(gene.value < min_wrate)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[min_wrate]</span> weed rate. "
-							dat += "Target gene will be degraded to <span class='highlight'>[min_wrate]</span> weed rate on extraction."
-					else if(istype(target, /datum/plant_gene/core/weed_chance))
-						if(gene.value < min_wchance)
-							dat += "<br><br>This device's extraction capabilities are currently limited to <span class='highlight'>[min_wchance]</span> weed chance. "
-							dat += "Target gene will be degraded to <span class='highlight'>[min_wchance]</span> weed chance on extraction."
+/obj/machinery/plantgenes/proc/gene_data(list/genes)
+	var/list/data = list()
+	for(var/datum/plant_gene/gene in genes)
+		data += list(list(
+			"id" = REF(gene),
+			"name" = gene_name(gene),
+			"can_extract" = can_perform_operation("extract", gene),
+			"can_remove" = can_perform_operation("remove", gene),
+			"can_replace" = can_perform_operation("replace", gene),
+		))
+	return data
 
-			if("replace")
-				dat += "<span class='highlight'>[target.get_name()]</span> gene with <span class='highlight'>[disk.gene.get_name()]</span>?<br>"
-			if("insert")
-				dat += "<span class='highlight'>[disk.gene.get_name()]</span> gene into \the <span class='highlight'>[seed]</span>?<br>"
-		dat += "</div><div class='line'><a href='?src=[REF(src)];gene=[REF(target)];op=[operation]'>Confirm</a> "
-		dat += "<a href='?src=[REF(src)];abort=1'>Abort</a></div>"
-		popup.set_content(dat)
-		popup.open()
-		return
+/// Both the displayed buttons and confirmed actions use the same restrictions.
+/obj/machinery/plantgenes/proc/can_perform_operation(op, datum/plant_gene/gene)
+	if(!seed)
+		return FALSE
+	if(op == "insert")
+		return seed.yield != -1 && disk?.gene && !istype(disk.gene, /datum/plant_gene/core) && disk.gene.can_add(seed) && !seed.is_gene_forbidden(disk.gene.type)
+	if(!gene || !(gene in seed.genes))
+		return FALSE
+	if(!(gene in core_genes) && (seed.yield == -1 || (!(gene in reagent_genes) && !(gene in trait_genes))))
+		return FALSE
+	switch(op)
+		if("extract")
+			return disk && !disk.read_only && (gene.mutability_flags & PLANT_GENE_EXTRACTABLE)
+		if("remove")
+			return !istype(gene, /datum/plant_gene/core) && (gene.mutability_flags & PLANT_GENE_REMOVABLE)
+		if("replace")
+			return istype(gene, /datum/plant_gene/core) && (gene.mutability_flags & PLANT_GENE_REMOVABLE) && disk?.gene && istype(disk.gene, gene.type) && disk.gene.can_add(seed)
+	return FALSE
 
-	dat+= "<div class='statusDisplay'>"
+/obj/machinery/plantgenes/proc/cancel_invalid_operation()
+	operation_error = "Операция отменена: выбранный ген больше недоступен для этой операции."
+	if(!seed)
+		operation_error = "Операция отменена: образец больше не находится в устройстве."
+	else if(operation != "remove" && !disk)
+		operation_error = "Операция отменена: диск больше не находится в устройстве."
+	else if(operation == "extract" && disk.read_only)
+		operation_error = "Операция отменена: диск защищён от записи."
+	else if(operation == "insert" || operation == "replace")
+		operation_error = "Операция отменена: ген на диске больше не подходит для образца."
+	operation = ""
+	target = null
 
-	dat += "<div class='line'><div class='statusLabel'>Plant Sample:</div><div class='statusValue'><a href='?src=[REF(src)];eject_seed=1'>"
-	dat += seed ? seed.name : "None"
-	dat += "</a></div></div>"
-
-	dat += "<div class='line'><div class='statusLabel'>Data Disk:</div><div class='statusValue'><a href='?src=[REF(src)];eject_disk=1'>"
-	if(!disk)
-		dat += "None"
-	else if(!disk.gene)
-		dat += "Empty Disk"
-	else
-		dat += disk.gene.get_name()
-	if(disk && disk.read_only)
-		dat += " (RO)"
-	dat += "</a></div></div>"
-
-	dat += "<br></div>"
-
-	if(seed)
-		var/can_insert = disk && disk.gene && disk.gene.can_add(seed)
-		var/can_extract = disk && !disk.read_only
-
-		dat += "<div class='line'><h3>Core Genes</h3></div><div class='statusDisplay'><table>"
-		for(var/a in core_genes)
-			var/datum/plant_gene/G = a
-			if(!G)
-				continue
-			dat += "<tr><td width='260px'>[G.get_name()]</td><td>"
-			if(can_extract && G.mutability_flags & PLANT_GENE_EXTRACTABLE)
-				dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=extract'>Extract</a>"
-			if(can_insert && istype(disk.gene, G.type) && G.mutability_flags & PLANT_GENE_REMOVABLE)
-				dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=replace'>Replace</a>"
-			dat += "</td></tr>"
-		dat += "</table></div>"
-
-		if(seed.yield != -1)
-			dat += "<div class='line'><h3>Content Genes</h3></div><div class='statusDisplay'>"
-			if(reagent_genes.len)
-				dat += "<table>"
-				for(var/a in reagent_genes)
-					var/datum/plant_gene/G = a
-					dat += "<tr><td width='260px'>[G.get_name()]</td><td>"
-					if(can_extract)
-						dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=extract'>Extract</a>"
-					dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=remove'>Remove</a>"
-					dat += "</td></tr>"
-				dat += "</table>"
-			else
-				dat += "No content-related genes detected in sample.<br>"
-			dat += "</div>"
-			if(can_insert && istype(disk.gene, /datum/plant_gene/reagent))
-				dat += "<a href='?src=[REF(src)];op=insert'>Insert: [disk.gene.get_name()]</a>"
-
-			dat += "<div class='line'><h3>Trait Genes</h3></div><div class='statusDisplay'>"
-			if(trait_genes.len)
-				dat += "<table>"
-				for(var/a in trait_genes)
-					var/datum/plant_gene/G = a
-					dat += "<tr><td width='260px'>[G.get_name()]</td><td>"
-					if(can_extract && G.mutability_flags & PLANT_GENE_EXTRACTABLE)
-						dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=extract'>Extract</a>"
-					if(G.mutability_flags & PLANT_GENE_REMOVABLE)
-						dat += "<a href='?src=[REF(src)];gene=[REF(G)];op=remove'>Remove</a>"
-					dat += "</td></tr>"
-				dat += "</table>"
-			else
-				dat += "No trait-related genes detected in sample.<br>"
-			if(can_insert && istype(disk.gene, /datum/plant_gene/trait) && !seed.is_gene_forbidden(disk.gene.type))
-				dat += "<a href='?src=[REF(src)];op=insert'>Insert: [disk.gene.get_name()]</a>"
-			dat += "</div>"
-	else
-		dat += "<br>No sample found.<br><span class='highlight'>Please, insert a plant sample to use this device.</span>"
-	popup.set_content(dat)
-	popup.open()
-
-
-/obj/machinery/plantgenes/Topic(var/href, var/list/href_list)
+/obj/machinery/plantgenes/ui_act(action, list/params)
 	if(..())
 		return
-	usr.set_machine(src)
-
-	if(href_list["eject_seed"] && !operation)
-		if (seed)
-			seed.forceMove(drop_location())
-			seed.verb_pickup()
-			seed = null
-			update_genes()
-			update_icon()
-		else
-			var/obj/item/I = usr.get_active_held_item()
-			if (istype(I, /obj/item/seeds))
-				if(!usr.temporarilyRemoveItemFromInventory(I))
-					return
-				insert_seed(I)
-				to_chat(usr, "<span class='notice'>You add [I] to the machine.</span>")
-		update_icon()
-	else if(href_list["eject_disk"] && !operation)
-		var/obj/item/I = usr.get_active_held_item()
-		eject_disk()
-		if(istype(I, /obj/item/disk/plantgene))
-			if(!usr.transferItemToLoc(I, src))
-				return
-			disk = I
-			to_chat(usr, "<span class='notice'>You add [I] to the machine.</span>")
-	else if(href_list["op"] == "insert" && disk && disk.gene && seed)
-		if(!operation) // Wait for confirmation
-			operation = "insert"
-		else
-			if(!istype(disk.gene, /datum/plant_gene/core) && disk.gene.can_add(seed))
-				seed.genes += disk.gene.Copy()
-				if(istype(disk.gene, /datum/plant_gene/reagent))
-					seed.reagents_from_genes()
-			update_genes()
-			repaint_seed()
-			operation = ""
-			target = null
-
-	else if(href_list["gene"] && seed)
-		var/datum/plant_gene/G = seed.get_gene(href_list["gene"])
-		if(!G || !href_list["op"] || !(href_list["op"] in list("remove", "extract", "replace")))
-			interact(usr)
+	if(action == "abort")
+		if(params["operation_id"] != operation_id)
 			return
-
-		if(!operation || target != G) // Wait for confirmation
-			target = G
-			operation = href_list["op"]
-
-		else if(operation == href_list["op"] && target == G)
-			switch(href_list["op"])
-				if("remove")
-					if(!istype(G, /datum/plant_gene/core))
-						seed.genes -= G
-						if(istype(G, /datum/plant_gene/reagent))
-							seed.reagents_from_genes()
-					repaint_seed()
-				if("extract")
-					if(disk && !disk.read_only)
-						disk.gene = G
-						if(istype(G, /datum/plant_gene/core))
-							var/datum/plant_gene/core/gene = G
-							if(istype(G, /datum/plant_gene/core/potency))
-								gene.value = min(gene.value, max_potency)
-							else if(istype(G, /datum/plant_gene/core/lifespan))
-								gene.value = min(gene.value, max_endurance) //INTENDED
-							else if(istype(G, /datum/plant_gene/core/endurance))
-								gene.value = min(gene.value, max_endurance)
-							else if(istype(G, /datum/plant_gene/core/production))
-								gene.value = max(gene.value, min_production)
-							else if(istype(G, /datum/plant_gene/core/yield))
-								gene.value = min(gene.value, max_yield)
-							else if(istype(G, /datum/plant_gene/core/weed_rate))
-								gene.value = max(gene.value, min_wrate)
-							else if(istype(G, /datum/plant_gene/core/weed_chance))
-								gene.value = max(gene.value, min_wchance)
-						disk.update_name()
-						qdel(seed)
-						seed = null
-						update_icon()
-				if("replace")
-					if(disk && disk.gene && istype(disk.gene, G.type) && istype(G, /datum/plant_gene/core))
-						seed.genes -= G
-						var/datum/plant_gene/core/C = disk.gene.Copy()
-						seed.genes += C
-						C.apply_stat(seed)
-						repaint_seed()
-				if("insert")
-					if(disk && disk.gene && !istype(disk.gene, /datum/plant_gene/core) && disk.gene.can_add(seed))
-						seed.genes += disk.gene.Copy()
-						if(istype(disk.gene, /datum/plant_gene/reagent))
-							seed.reagents_from_genes()
-						disk.gene.apply_vars(seed)
-						repaint_seed()
-
-
-			update_genes()
-			operation = ""
-			target = null
-	else if(href_list["abort"])
 		operation = ""
 		target = null
+		operation_error = null
+		return TRUE
+	if(action == "confirm")
+		if(!operation || params["operation_id"] != operation_id)
+			return
+		if(can_perform_operation(operation, target))
+			perform_operation()
+		else
+			cancel_invalid_operation()
+		operation = ""
+		target = null
+		return TRUE
+	if(operation)
+		return
+	switch(action)
+		if("eject_seed")
+			if(seed)
+				seed.forceMove(drop_location())
+				seed.verb_pickup()
+				seed = null
+				update_genes()
+				update_icon()
+			else
+				var/obj/item/seeds/held_seed = usr.get_active_held_item()
+				if(istype(held_seed) && usr.temporarilyRemoveItemFromInventory(held_seed))
+					insert_seed(held_seed)
+			return TRUE
+		if("eject_disk")
+			var/obj/item/disk/plantgene/held_disk = usr.get_active_held_item()
+			eject_disk(usr)
+			if(istype(held_disk) && usr.transferItemToLoc(held_disk, src))
+				disk = held_disk
+			return TRUE
+		if("insert", "remove", "extract", "replace")
+			var/datum/plant_gene/gene
+			if(seed && action != "insert" && istext(params["gene"]))
+				gene = seed.get_gene(params["gene"])
+			if(!can_perform_operation(action, gene))
+				return
+			operation = action
+			target = gene
+			operation_error = null
+			operation_id++
+			return TRUE
 
-	interact(usr)
+/obj/machinery/plantgenes/proc/perform_operation()
+	switch(operation)
+		if("remove")
+			seed.genes -= target
+			if(istype(target, /datum/plant_gene/trait/fire_resistance) && !(initial(seed.resistance_flags) & FIRE_PROOF))
+				seed.resistance_flags &= ~FIRE_PROOF
+			if(istype(target, /datum/plant_gene/reagent))
+				seed.reagents_from_genes()
+			repaint_seed()
+		if("extract")
+			disk.gene = target
+			if(istype(target, /datum/plant_gene/core))
+				var/datum/plant_gene/core/gene = target
+				gene.value = extraction_value(gene)
+			disk.update_name()
+			qdel(seed)
+			seed = null
+			update_icon()
+		if("replace")
+			seed.genes -= target
+			var/datum/plant_gene/core/gene = disk.gene.Copy()
+			seed.genes += gene
+			gene.apply_stat(seed)
+			repaint_seed()
+		if("insert")
+			var/datum/plant_gene/gene = disk.gene.Copy()
+			seed.genes += gene
+			if(istype(gene, /datum/plant_gene/reagent))
+				seed.reagents_from_genes()
+			gene.apply_vars(seed)
+			repaint_seed()
+	update_genes()
+
+/obj/machinery/plantgenes/proc/extraction_value(datum/plant_gene/core/gene)
+	if(istype(gene, /datum/plant_gene/core/potency))
+		return min(gene.value, max_potency)
+	if(istype(gene, /datum/plant_gene/core/lifespan) || istype(gene, /datum/plant_gene/core/endurance))
+		return min(gene.value, max_endurance)
+	if(istype(gene, /datum/plant_gene/core/yield))
+		return min(gene.value, max_yield)
+	if(istype(gene, /datum/plant_gene/core/production))
+		return max(gene.value, min_production)
+	if(istype(gene, /datum/plant_gene/core/weed_rate))
+		return max(gene.value, min_wrate)
+	if(istype(gene, /datum/plant_gene/core/weed_chance))
+		return max(gene.value, min_wchance)
+	return gene.value
+
+/// Localized display names without changing gene identifiers or reagent names elsewhere.
+/obj/machinery/plantgenes/proc/gene_name(datum/plant_gene/gene)
+	var/static/list/names = list(
+		"Lifespan" = "Продолжительность жизни",
+		"Endurance" = "Выносливость",
+		"Production Speed" = "Скорость созревания",
+		"Yield" = "Урожайность",
+		"Potency" = "Потенция",
+		"Stability" = "Стабильность",
+		"Weed Growth Rate" = "Скорость роста сорняков",
+		"Weed Vulnerability" = "Уязвимость к сорнякам",
+		"Prosophobic Inclination" = "Устойчивость к видовым мутациям",
+		"Symbiotic Resilience" = "Симбиотическая устойчивость",
+		"Insulated Instability" = "Изоляция нестабильности",
+		"Liquid Contents" = "Жидкое содержимое",
+		"Slippery Skin" = "Скользкая кожура",
+		"Electrical Activity" = "Электрическая активность",
+		"Bioluminescence" = "Биолюминесценция",
+		"Shadow Emission" = "Излучение тени",
+		"White Bioluminescence" = "Белая биолюминесценция",
+		"Red Bioluminescence" = "Красная биолюминесценция",
+		"Yellow Bioluminescence" = "Жёлтая биолюминесценция",
+		"Green Bioluminescence" = "Зелёная биолюминесценция",
+		"Blue Bioluminescence" = "Синяя биолюминесценция",
+		"Purple Bioluminescence" = "Фиолетовая биолюминесценция",
+		"Pink Bioluminescence" = "Розовая биолюминесценция",
+		"Teal Bioluminescence" = "Бирюзовая биолюминесценция",
+		"Vivid Green Bioluminescence" = "Ярко-зелёная биолюминесценция",
+		"Vivid Yellow Bioluminescence" = "Ярко-жёлтая биолюминесценция",
+		"Amber Bioluminescence" = "Янтарная биолюминесценция",
+		"Bluespace Activity" = "Блюспейс-активность",
+		"Densified Chemicals" = "Уплотнённые реагенты",
+		"Perennial Growth" = "Многолетний рост",
+		"Capacitive Cell Production" = "Формирование аккумуляторных клеток",
+		"Oculary Mimicry" = "Имитация глаз",
+		"Hypodermic Prickles" = "Инъекционные шипы",
+		"gaseous decomposition" = "Газообразное разложение",
+		"Fire Resistance" = "Огнестойкость",
+		"Invasive Spreading" = "Инвазивное распространение",
+		"Weed Adaptation" = "Адаптация к сорнякам",
+		"Fungal Vitality" = "Грибная жизнеспособность",
+		"Obligate Carnivory" = "Облигатная плотоядность",
+		"Expansive Decomposition" = "Пенное разложение",
+		"Spore Emission" = "Выделение спор",
+		"Fragile" = "Хрупкость",
+		"Territorial" = "Территориальность",
+		"Anomalous" = "Аномальность",
+		"Nutriment" = "Питательные вещества",
+		"Polypyrylium Oligomers" = "Олигомеры полипирилия",
+		"Liquid Electricity" = "Жидкое электричество",
+		"UNKNOWN" = "Неизвестный реагент",
+	)
+	var/display_name = names[gene.name] || gene.name
+	if(istype(gene, /datum/plant_gene/core))
+		var/datum/plant_gene/core/core_gene = gene
+		return "[display_name]: [core_gene.value]"
+	if(istype(gene, /datum/plant_gene/reagent))
+		var/datum/plant_gene/reagent/reagent_gene = gene
+		display_name = "Синтез: [display_name] ([reagent_gene.rate * 100]%)"
+	if(!(gene.mutability_flags & PLANT_GENE_EXTRACTABLE))
+		display_name += " (не извлекается)"
+	if(!(gene.mutability_flags & PLANT_GENE_REMOVABLE))
+		display_name += " (не удаляется)"
+	return display_name
 
 /obj/machinery/plantgenes/proc/insert_seed(obj/item/seeds/S)
 	if(!istype(S) || seed)
@@ -365,10 +356,10 @@
 	update_genes()
 	update_icon()
 
-/obj/machinery/plantgenes/proc/eject_disk()
+/obj/machinery/plantgenes/proc/eject_disk(mob/user)
 	if (disk && !operation)
-		if(Adjacent(usr) && !issilicon(usr))
-			if (!usr.put_in_hands(disk))
+		if(Adjacent(user) && !issilicon(user))
+			if (!user.put_in_hands(disk))
 				disk.forceMove(drop_location())
 		else
 			disk.forceMove(drop_location())

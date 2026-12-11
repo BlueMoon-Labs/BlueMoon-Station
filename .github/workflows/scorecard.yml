@@ -1,0 +1,25 @@
+name: OpenSSF Scorecard
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # scorecard-action does not support forks; the CLI can scan this repository directly.
+      - name: Scan repository with Scorecard
+        shell: bash
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          docker run --rm --env GITHUB_AUTH_TOKEN \
+            ghcr.io/ossf/scorecard@sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f \
+            --repo="https://github.com/${GITHUB_REPOSITORY}" --show-details

@@ -30,6 +30,17 @@ if ! [ -x "$has_cargo" ]; then
 	export PATH="/usr/local/.cargo/bin:$PATH"
 fi
 
+if ! command -v rustup >/dev/null 2>&1; then
+	echo "Installing rustup..."
+	curl https://sh.rustup.rs -sSf | sh -s -- -y
+	export PATH="$HOME/.cargo/bin:/usr/local/.cargo/bin:$PATH"
+fi
+
+# rust-g 7.1.0 requires Rust 1.93.1; existing TGS installs may have an older
+# toolchain that would otherwise fail only when compiling the updated library.
+rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal
+rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION"
+
 # apt packages, libssl needed by rust-g but not included in TGS barebones install
 if ! ( [ -x "$has_git" ] && [ -x "$has_grep" ] && [ -f "/usr/lib/i386-linux-gnu/libssl.so" ] ); then
 	echo "Installing apt dependencies..."
@@ -53,17 +64,19 @@ if [ ! -d "rust-g" ]; then
 	echo "Cloning rust-g..."
 	git clone https://github.com/tgstation/rust-g
 	cd rust-g
-	rustup target add i686-unknown-linux-gnu
 else
 	echo "Fetching rust-g..."
 	cd rust-g
 	git fetch
-	rustup target add i686-unknown-linux-gnu
 fi
 
 echo "Deploying rust-g..."
+# Previous cargo update commands leave generated changes in this checkout.
+git restore --source=HEAD -- Cargo.lock
 git checkout "$RUST_G_VERSION"
-env PKG_CONFIG_ALLOW_CROSS=1 cargo build --release --target=i686-unknown-linux-gnu
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package ammonia --precise 4.2.5
+rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package url --precise 2.5.9
+env PKG_CONFIG_ALLOW_CROSS=1 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo build --release --target=i686-unknown-linux-gnu
 mv target/i686-unknown-linux-gnu/release/librust_g.so "$1/librust_g.so"
 cd ..
 

@@ -297,9 +297,11 @@
 		"custom_species_lore" = "",
 		"headshot_links" = list(),
 		"headshot_naked_links" = list(),
+		"auto_borg_headshot" = TRUE,
 		"meat_type"			= "Mammalian",
 		"body_model"		= body_model,
 		"body_size"			= RESIZE_DEFAULT_SIZE,
+		"character_height"	= CHARACTER_HEIGHT_AVERAGE,
 		"fuzzy"             = FALSE
 		))
 
@@ -610,6 +612,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 	var/old_status = target_records.fields["criminal"] // BLUEMOON ADD - логгирование
 	var/their_name = target_records.fields["name"]
 	var/their_rank = target_records.fields["rank"]
+	var/display_target = html_encode(html_decode("[their_rank] [their_name]"))
+	var/display_comment = html_encode(comment)
 	switch(criminal_status)
 		if("arrest", SEC_RECORD_STATUS_ARREST)
 			status = SEC_RECORD_STATUS_ARREST
@@ -618,8 +622,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 		if("execute", SEC_RECORD_STATUS_EXECUTE)
 			if((ACCESS_LAWYER in authcard_access) || (ACCESS_ARMORY in authcard_access))
 				status = SEC_RECORD_STATUS_EXECUTE
-				message_admins("[ADMIN_FULLMONTY(usr)] authorized <span class='warning'>EXECUTION</span> for [their_rank] [their_name], with comment: [comment]")
-				usr.investigate_log("[key_name(usr)] authorized <span class='warning'>EXECUTION</span> for [their_rank] [their_name], with comment: [comment]", INVESTIGATE_RECORDS)
+				message_admins("[ADMIN_FULLMONTY(usr)] разрешил статус <span class='warning'>EXECUTION</span> для [display_target]. Причина: [display_comment]")
+				usr.investigate_log("[key_name(usr)] разрешил статус EXECUTION для [their_rank] [their_name]. Причина: [comment]", INVESTIGATE_RECORDS)
 			else
 				return FALSE
 		if("search", SEC_RECORD_STATUS_SEARCH)
@@ -627,8 +631,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 		if("monitor", SEC_RECORD_STATUS_MONITOR)
 			status = SEC_RECORD_STATUS_MONITOR
 		if("demote", SEC_RECORD_STATUS_DEMOTE)
-			message_admins("[ADMIN_FULLMONTY(usr)] set criminal status to <span class='warning'>DEMOTE</span> for [their_rank] [their_name], with comment: [comment]")
-			usr.investigate_log("[key_name(usr)] authorized <span class='warning'>DEMOTE</span> for [their_rank] [their_name], with comment: [comment]", INVESTIGATE_RECORDS)
+			message_admins("[ADMIN_FULLMONTY(usr)] установил статус <span class='warning'>DEMOTE</span> для [display_target]. Причина: [display_comment]")
+			usr.investigate_log("[key_name(usr)] установил статус DEMOTE для [their_rank] [their_name]. Причина: [comment]", INVESTIGATE_RECORDS)
 			status = SEC_RECORD_STATUS_DEMOTE
 		if("incarcerated", SEC_RECORD_STATUS_INCARCERATED)
 			status = SEC_RECORD_STATUS_INCARCERATED
@@ -648,12 +652,14 @@ GLOBAL_LIST_EMPTY(species_datums)
 				SSdirector.bump_antag_activity(wanted_mind, DIRECTOR_ACTIVITY_WANTED)
 				break
 	log_admin("[key_name_admin(user)] set secstatus of [their_rank] [their_name] to [status], comment: [comment]")
-	target_records.fields["comments"] += "Set to [status] by [user_name || user.name] ([user_rank]) on [GLOB.current_date_string] [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)], comment: [comment]"
+	var/author = user_name || user?.name
+	var/display_author = html_encode(html_decode("[author] ([user_rank])"))
+	target_records.fields["comments"] += "Статус [status] установлен [display_author] [GLOB.current_date_string] [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)]. Причина: [display_comment]"
 	// BLUEMOON EDIT - логгирование
 	GLOB.data_core.append_sec_logs(
 		target_records.fields["id"],
-		"%%GEN_AUTH%% изменил статус с [old_status] на [target_records.fields["criminal"]]. Причина: [comment]",
-		user_name || user.name,
+		"%%GEN_AUTH%% изменил статус с [old_status] на [target_records.fields["criminal"]]. Причина: [display_comment]",
+		author,
 		user_rank
 	)
 	// BLUEMOON EDIT END

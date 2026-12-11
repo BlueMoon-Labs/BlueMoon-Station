@@ -915,8 +915,7 @@
 /turf/closed/wall,
 /area/maintenance/department/eva)
 "ahv" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/machinery/light/directional/west,
 /obj/machinery/status_display/ai{
 	pixel_x = -32
@@ -98354,7 +98353,7 @@
 /turf/closed/wall,
 /area/medical/exam_room)
 "pdw" = (
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /obj/machinery/light_switch/directional/west,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)
