@@ -666,6 +666,11 @@
 				if(pour_user && user != pour_user)
 					to_chat(user, span_warning("Разлив контролирует тот, кто запустил плавку."))
 					return TRUE
+				if(isnull(params["stage"]))
+					return TRUE
+				var/requested_stage = isnum(params["stage"]) ? params["stage"] : text2num(params["stage"])
+				if(requested_stage != pour_stage)
+					return TRUE
 				finish_pour(user)
 		if("eject")
 			eject_storage(user)

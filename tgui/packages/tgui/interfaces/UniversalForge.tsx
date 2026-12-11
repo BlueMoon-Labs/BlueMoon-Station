@@ -1643,7 +1643,10 @@ export const UniversalForge = () => {
   const closeForge = useCallback(() => dispatch(backendSuspendStart()), [dispatch]);
   const loadIngot = useCallback(() => act('load_ingot'), [act]);
   const loadComponent = useCallback(() => act('load_component'), [act]);
-  const assemblePart = useCallback((part: string) => act('assemble', { part }), [act]);
+  const assemblePart = useCallback(
+    (part: string) => act('assemble', { part, stage: assembly.step }),
+    [act, assembly.step],
+  );
   const quenchForge = useCallback(() => act('quench'), [act]);
   const ejectForge = useCallback(() => act('eject'), [act]);
   const startForge = useCallback(() => act('start'), [act]);

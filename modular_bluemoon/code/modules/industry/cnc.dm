@@ -690,7 +690,7 @@
 	update_forge_maptext()
 	SStgui.update_uis(src)
 
-/obj/machinery/forge_machine/universal_forge/proc/assemble(mob/user, part_index)
+/obj/machinery/forge_machine/universal_forge/proc/assemble(mob/user, part_index, request_stage)
 	if(!assembly_active)
 		return FALSE
 	if(!is_operational())
@@ -698,6 +698,11 @@
 		return FALSE
 	if(operator && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
+		return FALSE
+	if(isnull(request_stage))
+		return FALSE
+	var/requested_stage = isnum(request_stage) ? request_stage : text2num(request_stage)
+	if(requested_stage != assembly_step)
 		return FALSE
 	part_index = text2num(part_index)
 	if(!part_index || part_index < 1 || part_index > assembly_parts.len)
@@ -1242,7 +1247,7 @@
 		if("anvil")
 			anvil_step(user, params["action"], params["stage"])
 		if("assemble")
-			assemble(user, params["part"])
+			assemble(user, params["part"], params["stage"])
 		if("quench")
 			if(!quench_active)
 				to_chat(user, span_warning("Сначала завершите сборку изделия."))

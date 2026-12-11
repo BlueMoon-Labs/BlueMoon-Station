@@ -508,7 +508,7 @@ export const ForgeFurnace = () => {
                         className="ForgeScene__primary ForgeScene__primary--small ForgeScene__pourButton"
                         icon="tint"
                         content="ПЕРЕКРЫТЬ СТРУЮ"
-                        onClick={() => act('pour')}
+                        onClick={() => act('pour', { stage: pour.stage })}
                       />
                     </div>
                   </div>
@@ -552,7 +552,13 @@ export const ForgeFurnace = () => {
                     className="ForgeScene__primary"
                     icon={isPouring ? 'tint' : phase === 'ready' ? 'door-open' : 'fire'}
                     content={primaryLabel}
-                    onClick={() => act(primaryAction)}
+                    onClick={() => {
+                      if (primaryAction === 'pour') {
+                        act('pour', { stage: pour.stage });
+                      } else {
+                        act(primaryAction);
+                      }
+                    }}
                     disabled={primaryDisabled}
                     tooltip={primaryHint}
                   />

@@ -141,10 +141,9 @@
 		set_light(0)
 		return
 
-	else if(triggered || myarea?.fire)
+	else if(triggered)
 		icon_state = "fire1"
 		set_light(5, 0.8, COLOR_RED_LIGHT)
-		return
 
 	icon_state = "fire0"
 	set_light(2, 1, COLOR_GREEN)
@@ -153,18 +152,25 @@
 	. = ..()
 	SSvis_overlays.remove_vis_overlay(src, managed_vis_overlays)
 
-	if(triggered || myarea?.fire)
-		. += "fire_detected"
+	. += "fire_overlay"
 
-	var/security_state = "overlay_[NUM2SECLEVEL(is_station_level(z) ? GLOB.security_level : SEC_LEVEL_GREEN)]"
-	. += security_state
-	. += mutable_appearance(icon, security_state)
-	. += emissive_appearance(icon, security_state, offset_spokesman = src)
+	if(is_station_level(z))
+		. += "fire_[GLOB.security_level]"
+		. += mutable_appearance(icon, "overlay_[NUM2SECLEVEL(GLOB.security_level)]")
+		. += emissive_appearance(icon, "overlay_[NUM2SECLEVEL(GLOB.security_level)]", offset_spokesman = src)
+	else
+		. += "overlay_[NUM2SECLEVEL(SEC_LEVEL_GREEN)]"
+		. += mutable_appearance(icon, "overlay_[NUM2SECLEVEL(GLOB.security_level)]")
+		. += emissive_appearance(icon, "overlay_[NUM2SECLEVEL(GLOB.security_level)]", offset_spokesman = src)
 
 	if(obj_flags & EMAGGED)
 		. += "overlay_emagged"
 		. += mutable_appearance(icon, "overlay_emagged")
 		. += emissive_appearance(icon, "overlay_emagged", offset_spokesman = src)
+	else
+		. += "fire_on"
+		. += mutable_appearance(icon, "fire_on")
+		. += emissive_appearance(icon, "fire_on", offset_spokesman = src)
 
 /obj/machinery/firealarm/examine(mob/user)
 	. = ..()
@@ -277,9 +283,6 @@
 		return
 	var/area/A = get_base_area(src)
 	A.firealert(src, manual = !!user)
-	if(!triggered)
-		triggered = TRUE
-		A.triggered_firealarms += 1
 	if(siren_ready)
 		COOLDOWN_START(src, last_alarm, FIREALARM_COOLDOWN)
 		playsound(loc, 'goon/sound/machinery/FireAlarm.ogg', 75)
@@ -287,7 +290,6 @@
 		log_game("[user] triggered a fire alarm at [COORD(src)]")
 
 	alarm_active = TRUE
-	update_icon()
 
 /obj/machinery/firealarm/proc/reset(mob/user)
 	if(buildstage != 2 || !is_operational())
@@ -301,12 +303,11 @@
 	if(istype(here) && here.air && here.air.return_temperature() > ATMOS_HEAT_ALARM_TEMPERATURE)
 		heat_alarm_latched = TRUE
 	var/area/A = get_base_area(src)
-	A.firereset(src, manual = !!user)
+	A.firereset(manual = !!user)
 	if(user)
 		log_game("[user] reset a fire alarm at [COORD(src)]")
 
 	alarm_active = FALSE
-	update_icon()
 
 /obj/machinery/firealarm/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
 	if(buildstage != 2 || panel_open)
