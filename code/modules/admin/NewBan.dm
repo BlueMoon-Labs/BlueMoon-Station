@@ -2,6 +2,79 @@ GLOBAL_VAR(CMinutes)
 GLOBAL_DATUM(Banlist, /savefile)
 GLOBAL_PROTECT(Banlist)
 
+/// A pending ban selects an account and connection, including originally disconnected bodies.
+/proc/admin_ban_target_current(mob/target, list/expected)
+	if(QDELETED(target) || !islist(expected) || !expected["ckey"] || resolve_mob_ban_ckey(target) != expected["ckey"])
+		return FALSE
+	if(expected["has_client"] && !expected["client"])
+		return FALSE
+	return target.client == expected["client"]
+
+/datum/admins/proc/can_continue_new_ban(client/action_client, mob/target, list/expected, protect_disconnected_admins = FALSE)
+	if(!can_continue_admin_action(action_client, R_BAN) || !admin_ban_target_current(target, expected) || target.client?.holder)
+		return FALSE
+	if(protect_disconnected_admins && (GLOB.admin_datums[expected["ckey"]] || GLOB.deadmins[expected["ckey"]]))
+		return FALSE
+	return TRUE
+
+/// Serialize both stores for one account, without holding the lock during dialogs.
+/proc/run_ban_storage_change(ban_ckey, datum/callback/change)
+	var/static/list/in_progress = list()
+	UNTIL(!in_progress[ban_ckey])
+	in_progress[ban_ckey] = TRUE
+	try
+		. = change.Invoke()
+	catch(var/exception/error)
+		in_progress -= ban_ckey
+		throw error
+	in_progress -= ban_ckey
+
+/datum/admins/proc/new_ban_db_confirmation(mob/target, target_ckey)
+	var/guest_key = IsGuestKey(target.key || target.mind?.key)
+	return SSdbcore.Connect() ? confirm_ban_ckey(target_ckey, guest_key) : "DB Connect issue"
+
+/// Finish all confirmation dialogs before either storage implementation is entered.
+/datum/admins/proc/persist_new_ban(client/action_client, mob/target, list/expected, computerid, address, reason, duration, permanent = FALSE, record_ip = TRUE, protect_disconnected_admins = FALSE)
+	if(!can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+		return FALSE
+	var/admin_ckey = action_client?.ckey
+	var/target_ckey = expected["ckey"]
+	var/legacy = CONFIG_GET(flag/ban_legacy_system)
+	var/db_result = new_ban_db_confirmation(target, target_ckey)
+	if(db_result == "Canceled" || db_result == "Not enough rights" || !can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+		return FALSE
+	if(!legacy && db_result != TRUE)
+		return FALSE
+	return persist_confirmed_new_ban(action_client, target, expected, computerid, address, reason, duration, permanent, record_ip, protect_disconnected_admins, admin_ckey, legacy, db_result)
+
+/datum/admins/proc/persist_confirmed_new_ban(client/action_client, mob/target, list/expected, computerid, address, reason, duration, permanent, record_ip, protect_disconnected_admins, admin_ckey, legacy, db_result)
+	// Loading expires old entries, which takes the same account lock during removal.
+	if(!GLOB.Banlist)
+		LoadBans()
+	. = run_ban_storage_change(expected["ckey"], CALLBACK(src, PROC_REF(persist_new_ban_locked), action_client, target, expected, computerid, address, reason, duration, permanent, record_ip, protect_disconnected_admins, admin_ckey, legacy, db_result))
+	if(.)
+		// Notes can prompt for an expiry; both ban stores are already consistent.
+		create_message("note", expected["ckey"], admin_ckey, permanent ? "Permanently banned - [reason]" : "Banned for [duration] minutes - [reason]", null, null, 0, 0, null, 0, 0, dont_announce_to_events = TRUE)
+
+/// Once the authoritative store accepts a ban, finish it using captured identifiers.
+/datum/admins/proc/persist_new_ban_locked(client/action_client, mob/target, list/expected, computerid, address, reason, duration, permanent, record_ip, protect_disconnected_admins, admin_ckey, legacy, db_result)
+	if(!can_continue_new_ban(action_client, target, expected, protect_disconnected_admins))
+		return FALSE
+	var/target_ckey = expected["ckey"]
+	var/legacy_ip = permanent && record_ip ? address : null
+	if(legacy && !AddBan(target_ckey, computerid, reason, admin_ckey, !permanent, permanent ? 0 : duration, legacy_ip, create_note = FALSE))
+		return FALSE
+	// SQL is optional after a committed legacy ban; never retarget it after a wait.
+	if(!legacy || (db_result == TRUE && can_continue_new_ban(action_client, target, expected, protect_disconnected_admins)))
+		db_result = DB_ban_record(permanent ? BANTYPE_PERMA : BANTYPE_TEMP, target, permanent ? -1 : duration, reason, record_ip = record_ip, ckey_confirmed = TRUE)
+	if(!legacy && db_result != TRUE)
+		return FALSE
+	if(!legacy)
+		AddBan(target_ckey, computerid, reason, admin_ckey, !permanent, permanent ? 0 : duration, legacy_ip, create_note = FALSE)
+	else if(db_result != TRUE)
+		log_admin("[admin_ckey]'s legacy ban of [target_ckey] was saved, but its optional SQL copy failed: [db_result].")
+	return TRUE
+
 
 /proc/CheckBan(ckey, id, address)
 	if(!GLOB.Banlist)		// if Banlist cannot be located for some reason
@@ -128,7 +201,7 @@ GLOBAL_PROTECT(Banlist)
 	return TRUE
 
 
-/proc/AddBan(key, computerid, reason, bannedby, temp, minutes, address)
+/proc/AddBan(key, computerid, reason, bannedby, temp, minutes, address, create_note = TRUE)
 	if(!GLOB.Banlist)
 		LoadBans()
 		if(!GLOB.Banlist)
@@ -156,9 +229,9 @@ GLOBAL_PROTECT(Banlist)
 		WRITE_FILE(GLOB.Banlist["roundid"], GLOB.round_id)
 		if (temp)
 			WRITE_FILE(GLOB.Banlist["minutes"], bantimestamp)
-		if(!temp)
+		if(create_note && !temp)
 			create_message("note", key, bannedby, "Permanently banned - [reason]", null, null, 0, 0, null, 0, 0, dont_announce_to_events = TRUE)
-		else
+		else if(create_note)
 			create_message("note", key, bannedby, "Banned for [minutes] minutes - [reason]", null, null, 0, 0, null, 0, 0, dont_announce_to_events = TRUE)
 
 	GLOB.bot_event_sending_que += list(list(
@@ -174,7 +247,54 @@ GLOBAL_PROTECT(Banlist)
 
 	return TRUE
 
+/// Read only an existing direct legacy entry; never create a directory from an href.
+/proc/legacy_ban_entry_snapshot(savefile/banlist, foldername)
+	if(!banlist || !istext(foldername) || !length(foldername) || foldername == "." || foldername == ".." || findtext(foldername, "/") || findtext(foldername, "\\"))
+		return null
+	var/previous_directory = banlist.cd
+	banlist.cd = "/"
+	if(!("base" in banlist.dir))
+		banlist.cd = previous_directory
+		return null
+	banlist.cd = "/base"
+	if(!(foldername in banlist.dir))
+		banlist.cd = previous_directory
+		return null
+	banlist.cd = "/base/[foldername]"
+	var/list/entry = list()
+	for(var/field in list("key", "id", "ip", "reason", "bannedby", "temp", "minutes", "roundid"))
+		entry[field] = banlist[field]
+	banlist.cd = previous_directory
+	return entry
+
+/proc/legacy_ban_entry_matches(savefile/banlist, foldername, list/expected_entry)
+	if(!islist(expected_entry))
+		return FALSE
+	var/list/current_entry = legacy_ban_entry_snapshot(banlist, foldername)
+	if(!current_entry || current_entry.len != expected_entry.len)
+		return FALSE
+	for(var/field in current_entry)
+		if(current_entry[field] != expected_entry[field])
+			return FALSE
+	return TRUE
+
+/datum/admins/proc/can_continue_legacy_ban(client/action_client, savefile/banlist, foldername, list/expected_entry)
+	return can_continue_admin_action(action_client, R_BAN) && banlist == GLOB.Banlist && legacy_ban_entry_matches(banlist, foldername, expected_entry)
+
 /proc/RemoveBan(foldername)
+	var/savefile/banlist = GLOB.Banlist
+	var/list/entry = legacy_ban_entry_snapshot(banlist, foldername)
+	if(!entry)
+		return FALSE
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	return run_ban_storage_change(ckey(entry["key"]), CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_ban_locked), foldername, banlist, entry, action_client, action_holder, !!action_holder))
+
+/proc/remove_ban_locked(foldername, savefile/banlist, list/entry, client/action_client, datum/admins/action_holder, requires_authorization)
+	if(banlist != GLOB.Banlist || !legacy_ban_entry_matches(banlist, foldername, entry))
+		return FALSE
+	if(requires_authorization && !action_holder?.can_continue_admin_action(action_client, R_BAN))
+		return FALSE
 	var/key
 	var/id
 
@@ -193,13 +313,13 @@ GLOBAL_PROTECT(Banlist)
 		ban_unban_log_save("[key_name(usr)] unbanned [key]")
 		log_admin_private("[key_name(usr)] unbanned [key]")
 		message_admins("[key_name_admin(usr)] unbanned: [key]")
-		usr.client.holder.DB_ban_unban( ckey(key), BANTYPE_ANY_FULLBAN)
-	for (var/A in GLOB.Banlist.dir)
+	for (var/A in GLOB.Banlist.dir.Copy())
 		GLOB.Banlist.cd = "/base/[A]"
 		if (key == GLOB.Banlist["key"] /*|| id == Banlist["id"]*/)
 			GLOB.Banlist.cd = "/base"
 			GLOB.Banlist.dir.Remove(A)
 			continue
+	GLOB.Banlist.cd = "/base"
 
 	GLOB.bot_event_sending_que += list(list(
 		"type" = "unban",
@@ -207,6 +327,10 @@ GLOBAL_PROTECT(Banlist)
 		"admin" = usr ? usr.key : null,
 		"round" = GLOB.round_id
 	))
+
+	// Finish the local removal before SQL can suspend and other legacy entries change.
+	if(usr?.client?.holder)
+		usr.client.holder.DB_ban_unban(ckey(key), BANTYPE_ANY_FULLBAN)
 
 	return TRUE
 
@@ -226,6 +350,8 @@ GLOBAL_PROTECT(Banlist)
 		return timeleftstring
 
 /datum/admins/proc/unbanpanel()
+	if(!can_continue_admin_action(owner, R_BAN))
+		return
 	if(!GLOB.Banlist)
 		to_chat(usr, "<span class='danger'>Legacy banlist is not loaded.</span>")
 		return
@@ -250,7 +376,8 @@ GLOBAL_PROTECT(Banlist)
 		else
 			expiry = "Permaban"
 
-		dat += "<tr><td><a href='?src=[ref];unbanf=[key][id]'>(U) Unban</a> <a href='?src=[ref];unbane=[key][id]'>(E) Edit</a></td><td><b>[key]</b></td><td>[id]</td><td>[ip]</td><td>[expiry]</td><td>[by]</td><td>[reason]</td></tr>"
+		var/ban_param = url_encode("[key][id]")
+		dat += "<tr><td><a href='?src=[ref];[HrefToken()];unbanf=[ban_param]'>(Р) Разбанить</a> <a href='?src=[ref];[HrefToken()];unbane=[ban_param]'>(И) Изменить</a></td><td><b>[html_encode(key)]</b></td><td>[html_encode("[id]")]</td><td>[html_encode(ip)]</td><td>[expiry]</td><td>[html_encode(by)]</td><td>[html_encode(html_decode(reason))]</td></tr>"
 
 	if(!count)
 		dat = "<tr><td colspan='7' class='legacy-unban-empty'>No entries in the legacy banlist (data/banlist.bdb). This is normal for a fresh local server.</td></tr>"

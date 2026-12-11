@@ -16032,7 +16032,7 @@
 /turf/open/floor/plasteel/white,
 /area/service/kitchen)
 "aFb" = (
-/obj/structure/table/reinforced,
+/obj/machinery/griddle,
 /obj/item/reagent_containers/food/snacks/mint,
 /obj/item/reagent_containers/food/condiment/enzyme{
 	pixel_y = 5
@@ -17148,12 +17148,7 @@
 /turf/open/floor/plasteel/dark/side,
 /area/service/kitchen)
 "aGV" = (
-/obj/structure/table/reinforced,
-/obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
-	pixel_x = -3;
-	pixel_y = 5
-	},
+/obj/machinery/oven/range,
 /obj/machinery/airalarm{
 	dir = 1;
 	pixel_y = -22

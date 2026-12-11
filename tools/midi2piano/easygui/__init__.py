@@ -100,7 +100,7 @@ __all__ = ['ynbox'
 
 import sys, os
 import string
-import pickle
+import json
 import traceback
 
 
@@ -1637,11 +1637,11 @@ def fileopenbox(msg=None
 
         WINDOWS EXAMPLE::
             ...default="c:/myjunk/*.py"
-        will open in directory c:\myjunk\ and show all Python files.
+  will open in directory c:\\myjunk\\ and show all Python files.
 
         WINDOWS EXAMPLE::
             ...default="c:/myjunk/test*.py"
-        will open in directory c:\myjunk\ and show all Python files
+        will open in directory c:\\myjunk\\ and show all Python files
         whose names begin with "test".
 
 
@@ -1918,64 +1918,47 @@ settings.store()
 
     def restore(self):
         """
-        Set the values of whatever attributes are recoverable
-        from the pickle file.
-
-        Populate the attributes (the __dict__) of the EgStore object
-        from     the attributes (the __dict__) of the pickled object.
-
-        If the pickled object has attributes that have been initialized
-        in the EgStore object, then those attributes of the EgStore object
-        will be replaced by the values of the corresponding attributes
-        in the pickled object.
-
-        If the pickled object is missing some attributes that have
-        been initialized in the EgStore object, then those attributes
-        of the EgStore object will retain the values that they were
-        initialized with.
-
-        If the pickled object has some attributes that were not
-        initialized in the EgStore object, then those attributes
-        will be ignored.
-
-        IN SUMMARY:
-
-        After the recover() operation, the EgStore object will have all,
-        and only, the attributes that it had when it was initialized.
-
-        Where possible, those attributes will have values recovered
-        from the pickled object.
+        Restore initialized settings from a JSON object, up to 1 MiB.
+        Unknown attributes and filename are ignored. Old pickle files are
+        deliberately not migrated: loading them could execute arbitrary code.
         """
         if not os.path.exists(self.filename): return self
         if not os.path.isfile(self.filename): return self
 
         try:
-            f = open(self.filename,"rb")
-            unpickledObject = pickle.load(f)
-            f.close()
-
+            with open(self.filename, "rb") as f:
+                raw = f.read(1024 * 1024 + 1)
+            if len(raw) > 1024 * 1024:
+                return self
+            settings = json.loads(raw.decode("utf-8"))
+            if not isinstance(settings, dict):
+                return self
             for key in list(self.__dict__.keys()):
-                default = self.__dict__[key]
-                self.__dict__[key] = unpickledObject.__dict__.get(key,default)
-        except:
+                if key != "filename" and key in settings:
+                    self.__dict__[key] = settings[key]
+        except (OSError, ValueError, RecursionError):
             pass
 
         return self
 
     def store(self):
         """
-        Save the attributes of the EgStore object to a pickle file.
-        Note that if the directory for the pickle file does not already exist,
+        Save JSON-compatible settings without the filename attribute.
+        Note that if the directory for the JSON file does not already exist,
         the store operation will fail.
         """
-        f = open(self.filename, "wb")
-        pickle.dump(self, f)
-        f.close()
+        settings = {key: value for key, value in self.__dict__.items() if key != "filename"}
+        # Escapes also preserve unpaired surrogates accepted by json.loads.
+        encoded = json.dumps(settings, ensure_ascii=True).encode("utf-8")
+        if len(encoded) > 1024 * 1024:
+            raise ValueError("Settings exceed the 1 MiB limit")
+        with open(self.filename, "wb") as f:
+            f.write(encoded)
 
 
     def kill(self):
         """
-        Delete my persistent file (i.e. pickle file), if it exists.
+        Delete my persistent JSON file, if it exists.
         """
         if os.path.isfile(self.filename):
             os.remove(self.filename)

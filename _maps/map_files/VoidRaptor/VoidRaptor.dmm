@@ -27689,16 +27689,11 @@
 /turf/open/floor/circuit,
 /area/ai_monitored/turret_protected/ai)
 "gkK" = (
-/obj/structure/table,
+/obj/machinery/oven/range,
 /obj/machinery/requests_console{
 	department = "Kitchen";
 	name = "Kitchen Requests Console";
 	pixel_x = -30
-	},
-/obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
-	pixel_x = -2;
-	pixel_y = 5
 	},
 /turf/open/floor/plasteel/kitchen,
 /area/service/kitchen)
@@ -34115,7 +34110,7 @@
 /turf/open/floor/plasteel/smooth/large,
 /area/commons/storage/primary)
 "hJL" = (
-/obj/machinery/microwave,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/kitchen,
 /area/service/kitchen)
 "hJX" = (

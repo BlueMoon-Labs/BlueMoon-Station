@@ -30687,7 +30687,7 @@
 	},
 /area/hallway/primary/aft)
 "fDJ" = (
-/obj/machinery/deepfryer,
+/obj/machinery/griddle,
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/light{
 	dir = 8
@@ -78174,12 +78174,9 @@
 	departmentType = 2;
 	pixel_y = 32
 	},
-/obj/structure/table,
+/obj/machinery/oven/range,
 /obj/structure/cable{
 	icon_state = "4-8"
-	},
-/obj/machinery/microwave{
-	pixel_y = 6
 	},
 /turf/open/floor/plasteel/dark/side{
 	dir = 1

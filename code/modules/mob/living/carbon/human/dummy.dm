@@ -50,12 +50,14 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 	for(var/datum/component/size_normalized/leftover as anything in GetComponents(/datum/component/size_normalized))
 		qdel(leftover)
 	transform = matrix()
+	sprite_height_scale = 1
 	pixel_y = 0
 	resize = RESIZE_DEFAULT_SIZE
 	size_multiplier = RESIZE_NORMAL
 	maptext_height = 32
 	if(dna?.features)
 		dna.features["body_size"] = RESIZE_DEFAULT_SIZE
+		dna.features["character_height"] = CHARACTER_HEIGHT_AVERAGE
 	// cut_overlays() чистит сами оверлеи, но не послойный кэш, из которого apply_overlay()
 	// раскладывает их обратно - иначе слои предыдущего персонажа доезжают до следующего.
 	for(var/index in 1 to length(overlays_standing))

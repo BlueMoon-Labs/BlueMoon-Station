@@ -230,7 +230,8 @@ SUBSYSTEM_DEF(dbcore)
 /*
 Takes a list of rows (each row being an associated list of column => value) and inserts them via a single mass query.
 Rows missing columns present in other rows will resolve to SQL NULL
-You are expected to do your own escaping of the data, and expected to provide your own quotes for strings.
+Row values are bound as SQL parameters. Pass raw values without quotes or escaping.
+Table and column names, special column expressions and custom duplicate-key clauses are SQL syntax and must come from trusted code.
 The duplicate_key arg can be true to automatically generate this part of the query
 	or set to a string that is appended to the end of the query
 Ignore_errors instructes mysql to continue inserting rows if some of them have errors.

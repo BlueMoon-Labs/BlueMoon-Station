@@ -112,8 +112,8 @@ Note: Must be placed within 3 tiles of the R&D Console
 				differences[i] = value
 		if(length(worths) && !length(differences))
 			return FALSE
-		var/choice = input("Are you sure you want to destroy [loaded_item] to [!length(worths) ? "reveal [TN.display_name]" : "boost [TN.display_name] by [json_encode(differences)] point\s"]?") in list("Proceed", "Cancel")
-		if(choice == "Cancel" || !choice)
+		var/choice = tgui_alert(user, "Вы уверены, что хотите уничтожить [loaded_item], чтобы [!length(worths) ? "открыть исследование «[TN.display_name]»" : "повысить прогресс исследования «[TN.display_name]» на [json_encode(differences)] очков"]?", "Подтверждение уничтожения", list("Продолжить", "Отмена"))
+		if(choice == "Отмена" || !choice)
 			return FALSE
 		if(QDELETED(loaded_item) || QDELETED(linked_console) || !user.Adjacent(linked_console) || QDELETED(src))
 			return FALSE
@@ -127,11 +127,11 @@ Note: Must be placed within 3 tiles of the R&D Console
 			point_value = list()
 		var/user_mode_string = ""
 		if(length(point_value))
-			user_mode_string = " for [json_encode(point_value)] points"
+			user_mode_string = " за [json_encode(point_value)] очков"
 		else if(length(loaded_item.custom_materials))
-			user_mode_string = " for material reclamation"
-		var/choice = input("Are you sure you want to destroy [loaded_item][user_mode_string]?") in list("Proceed", "Cancel")
-		if(choice != "Proceed")
+			user_mode_string = " для извлечения материалов"
+		var/choice = tgui_alert(user, "Вы уверены, что хотите уничтожить [loaded_item][user_mode_string]?", "Подтверждение уничтожения", list("Продолжить", "Отмена"))
+		if(choice != "Продолжить")
 			return FALSE
 		if(QDELETED(loaded_item) || QDELETED(linked_console) || !user.Adjacent(linked_console) || QDELETED(src))
 			return FALSE

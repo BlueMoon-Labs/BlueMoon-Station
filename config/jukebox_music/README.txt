@@ -10,6 +10,10 @@ Naming Conventions:
 
 Every sound you add must have a unique name. Avoid using the plus sign "+" and the period "." in names, as these are used internally to classify sounds.
 
-Sound names must be in the format of [song name]+[length in deciseconds]+[beat in deciseconds].ogg
+Sound names use the format [song name]+[length in deciseconds]+[beat in deciseconds]+[id]+[group].ogg
+
+The group is optional. Tracks without a group appear under "Без группы" in the jukebox browser. Older names without an id or group are still supported.
+
+For example: shadowraze - showdown+1200+500+2805+Андерграунд.ogg
 
 A three minute song title "SS13" that lasted 3 minutes would have a file name SS13+1800+5.ogg

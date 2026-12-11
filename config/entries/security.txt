@@ -36,3 +36,7 @@ MINUTE_TOPIC_LIMIT 100
 SECOND_CLICK_LIMIT 15
 
 MINUTE_CLICK_LIMIT 400
+
+## World.Topic API tokens: repeat for each secret token and its comma-separated commands.
+## Configure real tokens only on the host; see modular_bluemoon/code/controllers/topic.dm.
+#TOPIC_TOKENS replace-with-a-private-token status

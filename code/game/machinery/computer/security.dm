@@ -391,7 +391,7 @@
 			var/new_status = params["status"]
 			if(!(new_status in list(SEC_RECORD_STATUS_NONE, SEC_RECORD_STATUS_ARREST, SEC_RECORD_STATUS_EXECUTE, SEC_RECORD_STATUS_INCARCERATED, SEC_RECORD_STATUS_RELEASED, SEC_RECORD_STATUS_PAROLLED, SEC_RECORD_STATUS_DEMOTE, SEC_RECORD_STATUS_SEARCH, SEC_RECORD_STATUS_MONITOR, SEC_RECORD_STATUS_DISCHARGED)))
 				return
-			var/reason = params["reason"] || ""
+			var/reason = istext(params["reason"]) ? params["reason"] : ""
 			if(new_status in list(SEC_RECORD_STATUS_EXECUTE, SEC_RECORD_STATUS_DEMOTE))
 				if(!length(reason))
 					set_temp("Необходимо указать причину для данного статуса!", "danger")
@@ -661,7 +661,8 @@
 			var/counter = 1
 			while(active2.fields["com_[counter]"])
 				counter++
-			active2.fields["com_[counter]"] = "Made by [login_state.name] ([login_state.rank]) on [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)] [time2text(world.realtime, "MMM DD")] [GLOB.year_integer]<BR>[t1]"
+			var/comment_author = html_encode(html_decode("[login_state.name] ([login_state.rank])"))
+			active2.fields["com_[counter]"] = "Made by [comment_author] on [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)] [time2text(world.realtime, "MMM DD")] [GLOB.year_integer]<BR>[t1]"
 		if("delete_comment")
 			if(!logged_in || !active2)
 				return

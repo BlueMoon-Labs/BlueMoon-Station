@@ -34,6 +34,8 @@
 	var/initial_inline_css
 
 	var/list/oversized_payloads = list()
+	/// One completed transfer stays available for an acknowledgement retry in this window session.
+	var/list/last_completed_payload
 
 /**
  * public
@@ -239,6 +241,7 @@
  * optional ui /datum/tgui
  */
 /datum/tgui_window/proc/acquire_lock(datum/tgui/ui)
+	drop_oversized_payloads()
 	locked = TRUE
 	locked_by = ui
 
@@ -248,6 +251,7 @@
  * Release the window lock.
  */
 /datum/tgui_window/proc/release_lock()
+	drop_oversized_payloads()
 	// Clean up assets sent by tgui datum which requested the lock
 	if(locked)
 		sent_assets = list()
@@ -306,7 +310,6 @@
 	visible = FALSE
 	status = TGUI_WINDOW_CLOSED
 	message_queue = null
-	drop_oversized_payloads()
 	// Do not close the window to give user some time
 	// to read the error message.
 	if(!fatally_errored)
@@ -480,7 +483,9 @@
 		if("close")
 			close(can_be_suspended = FALSE)
 		if("openLink")
-			client << link(href_list["url"])
+			var/url = href_list["url"]
+			if(is_browser_web_link(url))
+				client << link(url)
 		if("cacheReloaded")
 			// Reinitialize
 			initialize(
@@ -540,12 +545,21 @@
 			window = src)
 
 /datum/tgui_window/proc/create_oversized_payload(payload_id, message_type, chunk_count)
+	if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64 || !istext(message_type) || length(message_type) > TGUI_MESSAGE_TYPE_MAX_LENGTH)
+		return FALSE
+	// Only actions and saved panel state use chunks; transport controls go through tgui_Topic.
+	if(message_type != "panel/state_set" && (copytext(message_type, 1, 5) != "act/" || length(message_type) <= 4))
+		return FALSE
+	if(!isnum(chunk_count) || chunk_count < 1 || chunk_count != round(chunk_count) || chunk_count > CONFIG_GET(number/tgui_max_chunk_count))
+		return FALSE
 	// Limit concurrent in-flight payloads to prevent memory exhaustion
 	if(length(oversized_payloads) >= 3)
 		return FALSE
 	if(oversized_payloads[payload_id])
 		stack_trace("Attempted to create oversized tgui payload with duplicate ID.")
 		return FALSE
+	if(last_completed_payload?["id"] == payload_id)
+		last_completed_payload = null
 	oversized_payloads[payload_id] = list(
 		"type" = message_type,
 		"count" = chunk_count,
@@ -563,9 +577,12 @@
 /// chunk_index - номер чанка с единицы. Повтор уже принятого чанка подтверждается без записи:
 /// WebView2 умеет доставить топик дважды, а дубль в склейке ломал JSON всей передачи.
 /datum/tgui_window/proc/append_payload_chunk(payload_id, chunk, chunk_index)
+	if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64 || !isnum(chunk_index) || chunk_index < 1 || chunk_index != round(chunk_index))
+		return FALSE
 	var/list/oversized_payload = oversized_payloads[payload_id]
 	if(!oversized_payload)
-		return FALSE // Payload was timed out or never existed — signal caller
+		// The browser may repeat the final chunk while waiting for its acknowledgement.
+		return last_completed_payload?["id"] == payload_id && last_completed_payload["index"] == chunk_index && last_completed_payload["chunk"] == chunk
 	var/list/chunks = oversized_payload["chunks"]
 	if(isnum(chunk_index) && chunk_index <= length(chunks))
 		return TRUE
@@ -583,12 +600,11 @@
 	var/message_type = oversized_payload["type"]
 	var/final_payload = chunks.Join("")
 	remove_oversized_payload(payload_id)
-	var/decoded_payload
-	try
-		decoded_payload = json_decode(final_payload)
-	catch
+	var/list/decoded_payload = tgui_decode_payload(final_payload, CONFIG_GET(number/tgui_max_chunk_count) * TGUI_PAYLOAD_CHUNK_MAX_BYTES)
+	if(!islist(decoded_payload))
 		log_tgui(client, "[id]/payload [payload_id] is not valid JSON, [length(final_payload)] chars", window = src)
 		return FALSE
+	last_completed_payload = list("id" = payload_id, "index" = chunk_index, "chunk" = chunk)
 	on_message(message_type, decoded_payload, list("type" = message_type, "payload" = final_payload, "tgui" = TRUE, "window_id" = id))
 	return TRUE
 
@@ -599,8 +615,9 @@
 	oversized_payloads -= payload_id
 
 /datum/tgui_window/proc/drop_oversized_payloads()
-	for(var/payload_id in oversized_payloads)
-		remove_oversized_payload(payload_id)
+	last_completed_payload = null
+	while(length(oversized_payloads))
+		remove_oversized_payload(oversized_payloads[1])
 
 /// Клиент не узнавал о брошенной передаче и держал её очередь до конца раунда.
 /datum/tgui_window/proc/expire_oversized_payload(payload_id)

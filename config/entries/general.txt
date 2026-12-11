@@ -17,8 +17,6 @@ ROUND_END_COUNTDOWN 150
 ID_CONSOLE_JOBSLOT_DELAY 30
 
 
-## disables calling del(src) on newmobs if they logout before spawnin in
-# DONT_DEL_NEWMOB
 
 ## In-game features
 ##Toggle for having jobs load up from the .txt
@@ -28,6 +26,9 @@ ID_CONSOLE_JOBSLOT_DELAY 30
 ## Uncomment to allow special 'Easter-egg' events on special holidays such as seasonal holidays and stuff like 'Talk Like a Pirate Day' :3 YAARRR
 ALLOW_HOLIDAYS
 
+## Allow player metadata.
+#ALLOW_METADATA 0
+
 ## Uncomment to show the names of the admin sending a pm from IRC instead of showing as a stealthmin.
 #SHOW_IRC_NAME
 
@@ -36,6 +37,12 @@ ALLOW_HOLIDAYS
 ##	For reference, Goonstation uses a resolution of 21x15 for it's widescreen mode.
 ##	Do note that changing this value will affect the title screen. The title screen will have to be updated manually if this is changed.
 DEFAULT_VIEW 21x15
+
+## Alternate square view size.
+#DEFAULT_VIEW_SQUARE 15x15
+
+## Enable minimaps.
+#MINIMAPS_ENABLED 1
 
 ## HEALTH ###
 
@@ -395,6 +402,7 @@ ROUNDSTART_SUICIDE_TIME_LIMIT 30
 #NO_SUMMON_GUNS
 #NO_SUMMON_MAGIC
 #NO_SUMMON_EVENTS
+#NO_SUMMON_TRAUMAS 0
 
 ## Comment this out for "normal" explosions, which ignore obstacles
 ## Uncomment for explosions that react to doors and walls
@@ -522,11 +530,43 @@ ALLOW_CUSTOM_SKINTONES
 ## Allows pAI custom holoforms
 PAI_CUSTOM_HOLOFORMS
 
+## Clockwork marauders: delay between off-Reebe summons, in deciseconds.
+#MARAUDER_DELAY_NON_REEBE 1800
+#ALLOW_CLOCKWORK_MARAUDER_ON_STATION 1
+
+## Limits for player-created shuttles: count and size in tiles.
+#MAX_SHUTTLE_COUNT 6
+#MAX_SHUTTLE_SIZE 500
+
+## Wound roll defaults. Optional custom balance is in wounds.txt; see config.txt.
+#WOUND_EXPONENT 1.2
+#WOUND_DAMAGE_MULTIPLIER 0.4
+
 ## How long in seconds after which a hard delete is treated as causing lag. This can be a float and supports a precision as low as nanoseconds.
 #HARD_DELETES_OVERRUN_THRESHOLD 0.5
 
 ## Once a typepath causes overrun from hard deletes this many times, stop hard deleting it on garbage collection failures. (set to 0 to disable)
 #HARD_DELETES_OVERRUN_LIMIT 0
+
+## Garbage collection: normal hard-delete budget in milliseconds and count per fire.
+#GC_HARDDEL_BUDGET_MIN_MS 18
+#GC_HARDDEL_BUDGET_MAX_MS 30
+#GC_HARDDEL_HOLD_MAX_PER_FIRE 3
+#GC_HARDDEL_MAX_PER_FIRE 5
+
+## Queue recovery: size threshold, target queue change per second, and hysteresis samples.
+#GC_HARDDEL_RECOVER_THRESHOLD 1200
+#GC_HARDDEL_TARGET_Q3_DELTA_PER_SECOND -0.1
+#GC_HARDDEL_MODE_HYSTERESIS_SAMPLES 2
+
+## Overflow mode: queue size threshold, budget in milliseconds, and count per fire.
+#GC_HARDDEL_OVERFLOW_THRESHOLD 4000
+#GC_HARDDEL_OVERFLOW_BUDGET_MAX_MS 60
+#GC_HARDDEL_OVERFLOW_MAX_PER_FIRE 8
+
+## Lobby hard-delete budget in milliseconds and count per fire.
+#GC_HARDDEL_LOBBY_BUDGET_MS 200
+#GC_HARDDEL_LOBBY_MAX_PER_FIRE 50
 
 ## Утечку при игроках не удаляем через del(), а перепроверяем каждые 15 секунд, если харддел её типа в этом раунде ещё не мерили
 ## или хоть раз он был дороже стольких мс: держатель часто отпускает сам, а del() стоит до 400 мс фриза. Без клиентов, в лобби
@@ -536,8 +576,22 @@ PAI_CUSTOM_HOLOFORMS
 ## Сколько таких отложенных хардделов может ждать одновременно; сверх этого удаляем обычным путём.
 #GC_HARDDEL_DEFER_MAX 200
 
+## Automatic reference scans: 0 = off, 1 = flagged types, 2 = all warnfail types.
+#GC_REFTRACK_MODE 0
+
+## Evacuate before the process exhausts its address space; forecast lead time in minutes.
+#MEMORY_PRESSURE_EVAC 1
+#MEMORY_PRESSURE_EVAC_LEAD_MINUTES 40
+
+## Reference scan cooldown in seconds and maximum scans per round.
+#GC_REFTRACK_AUTOSCAN_COOLDOWN_SECONDS 30
+#GC_REFTRACK_AUTOSCAN_MAX_PER_ROUND 20
+
 ## Enables monstermos/"equalization" step in atmos.
 # ATMOS_EQUALIZE_ENABLED
+
+## Skip gas comparisons on unchanged neighboring turfs.
+#ATMOS_SLEEPING_EDGES 1
 
 ## Heat conduction through walls, windows and conductive materials. Enabled by default;
 ## set to 0 to disable. Turfs only register above 493 K, so an ordinary station pays nothing.
@@ -551,6 +605,9 @@ ATMOS_SPEED_MULTIPLIER 1
 
 ## Do station renames from the station charter require admin approval to pass, as opposed to autoapproving if not denied.
 STATION_NAME_NEEDS_APPROVAL
+
+## Maximum ambitions stored by one mind.
+#MAX_AMBITIONS 5
 
 INITIAL_GEAR_POINTS 12
 SUBSCRIBER_EXTRA_GEAR_POINTS 4
@@ -579,3 +636,10 @@ TOAST_NOTIFICATION_ON_INIT
 
 ## Fraction of joined players polled for end-of-round hearts when the evacuation shuttle leaves (0 disables).
 # COMMENDATION_PERCENT_POLL 0.1
+
+## Maximum chunks per tgui payload (roughly 512 URL-encoded characters per chunk).
+## Keep enough space for circuit saves with Cyrillic labels.
+TGUI_MAX_CHUNK_COUNT 2048
+
+## Player count for automatic lag reduction, with an admin veto window; 0 disables it.
+#AUTO_LAG_SWITCH_POP 0

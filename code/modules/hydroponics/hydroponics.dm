@@ -27,6 +27,7 @@
 	var/rating = 1
 	var/unwrenchable = TRUE
 	var/recent_bee_visit = FALSE //Have we been visited by a bee recently, so bees dont overpollinate one plant
+	var/being_pollinated = FALSE
 	/// Слабая ссылка на последнего, кто подлил в лоток реагенты. Нужна только для
 	/// логов и on_hydroponics_apply; жёсткая держала тело весь раунд - лоток живёт
 	/// до конца смены, а обнуления у поля не было ни одного.
@@ -98,9 +99,6 @@
 	else if(istype(Proj , /obj/item/projectile/energy/florayield))
 		return myseed.bullet_act(Proj)
 	else if(istype(Proj , /obj/item/projectile/energy/florarevolution))
-		if(myseed)
-			if(myseed.mutatelist.len > 0)
-				myseed.instability = (myseed.instability/2)
 		mutatespecie()
 		return BULLET_ACT_HIT
 	else
@@ -227,20 +225,18 @@
 			if(weedlevel >= 5 && !is_weed_hardy)
 				adjustHealth(-1 / rating)
 
-//This is where stability mutations exist now.
+			pollinate()
+
+//Instability mutations//////////////////////////////////////////////////
 			if(myseed.instability >= 80)
-				var/mutation_chance = myseed.instability - 75
-				mutate(0, 0, 0, 0, 0, 0, 0, mutation_chance, 0) //Scaling odds of a random trait or chemical
-			if(myseed.instability >= 60)
-				if(prob((myseed.instability)/2) && !self_sustaining && length(myseed.mutatelist)) //Minimum 30%, Maximum 50% chance of mutating every age tick when not on autogrow.
-					mutatespecie()
-					myseed.instability = myseed.instability/2
-			if(myseed.instability >= 40)
-				if(prob(myseed.instability))
-					hardmutate()
-			if(myseed.instability >= 20 )
-				if(prob(myseed.instability))
-					mutate()
+				myseed.mutate_traits(myseed.instability - 75)
+			if(myseed.instability >= 60 && !self_sustaining && prob(myseed.instability / 2) && mutatespecie())
+				myseed.set_instability(round(myseed.instability / 2))
+			if(myseed.instability >= 20 && prob(myseed.instability))
+				if(myseed.instability >= 40)
+					hardmutate(stabmut = myseed.instability >= 80 ? 5 : 0)
+				else
+					mutate(stabmut = 0)
 
 //Health & Age///////////////////////////////////////////////////////////
 
@@ -361,6 +357,10 @@
 			. += span_info("Урожай готов к сбору.")
 		else if (plant_health <= (myseed.endurance / 2))
 			. += span_warning("Растение выглядит нездоровым.")
+		if(!dead && being_pollinated)
+			. += span_notice("Растение переопыляется с соседними лотками.")
+		if(harvest && !myseed.graft_taken)
+			. += span_notice("Вторым действием культиватором можно срезать черенок.")
 	else
 		. += span_info("Лоток пуст.")
 
@@ -376,6 +376,7 @@
 
 /obj/machinery/hydroponics/proc/weedinvasion() // If a weed growth is sufficient, this happens.
 	dead = 0
+	being_pollinated = FALSE
 	var/oldPlantName
 	if(myseed) // In case there's nothing in the tray beforehand
 		oldPlantName = myseed.plantname
@@ -414,39 +415,36 @@
 	else
 		desc = initial(desc)
 
-/obj/machinery/hydroponics/proc/mutate(lifemut = 2, endmut = 5, productmut = 1, yieldmut = 2, potmut = 25, wrmut = 2, wcmut = 5, traitmut = 0) // Mutates the current seed
+/obj/machinery/hydroponics/proc/mutate(lifemut = 2, endmut = 5, productmut = 1, yieldmut = 2, potmut = 25, wrmut = 2, wcmut = 5, traitmut = 0, stabmut = 3)
 	if(!myseed)
 		return
-	myseed.mutate(lifemut, endmut, productmut, yieldmut, potmut, wrmut, wcmut, traitmut)
+	myseed.mutate(lifemut, endmut, productmut, yieldmut, potmut, wrmut, wcmut, traitmut, stabmut)
 
-/obj/machinery/hydroponics/proc/hardmutate()
-	mutate(4, 10, 2, 4, 50, 4, 10, 3)
+/obj/machinery/hydroponics/proc/hardmutate(stabmut = 3)
+	mutate(4, 10, 2, 4, 50, 4, 10, 3, stabmut)
 
 /obj/machinery/hydroponics/proc/mutatespecie() // Mutagent produced a new plant!
-	set waitfor = FALSE
 	if(!myseed || dead)
-		return
-
-	var/oldPlantName = myseed.plantname
-	if(myseed.mutatelist.len > 0)
-		var/mutantseed = pick(myseed.mutatelist)
-		qdel(myseed)
-		myseed = null
-		myseed = new mutantseed
-	else
-		return
-
+		return FALSE
+	var/mutant_type = myseed.select_mutation()
+	if(!mutant_type)
+		return FALSE
+	var/old_plant_name = myseed.plantname
+	qdel(myseed)
+	myseed = new mutant_type(src)
 	hardmutate()
 	age = 0
+	lastproduce = 0
 	plant_health = myseed.endurance
 	lastcycle = world.time
-	harvest = 0
-	weedlevel = 0 // Reset
-
-	sleep(5) // Wait a while
-	update_icon()
-	visible_message(span_warning("[oldPlantName] внезапно мутирует в [myseed.plantname]!"))
+	harvest = FALSE
+	being_pollinated = FALSE
+	weedlevel = 0
 	TRAY_NAME_UPDATE
+	desc = myseed.product ? initial(myseed.product.desc) : initial(desc)
+	update_icon()
+	visible_message(span_warning("[old_plant_name] внезапно мутирует в [myseed.plantname]!"))
+	return TRUE
 
 /obj/machinery/hydroponics/proc/mutateweed() // If the weeds gets the mutagent instead. Mind you, this pretty much destroys the old plant
 	if( weedlevel > 5 )
@@ -454,19 +452,21 @@
 			qdel(myseed)
 			myseed = null
 		var/newWeed = pick(/obj/item/seeds/liberty, /obj/item/seeds/angel, /obj/item/seeds/nettle/death, /obj/item/seeds/kudzu)
-		myseed = new newWeed
+		myseed = new newWeed(src)
 		dead = 0
 		hardmutate()
 		age = 0
+		lastproduce = 0
 		plant_health = myseed.endurance
 		lastcycle = world.time
-		harvest = 0
+		harvest = FALSE
+		being_pollinated = FALSE
 		weedlevel = 0 // Reset
 
-		sleep(5) // Wait a while
+		TRAY_NAME_UPDATE
+		desc = myseed.product ? initial(myseed.product.desc) : initial(desc)
 		update_icon()
 		visible_message(span_warning("Мутировавшие сорняки в [src] порождают [myseed.plantname]!"))
-		TRAY_NAME_UPDATE
 	else
 		to_chat(usr, span_warning("Немногочисленные сорняки в [src], кажется, реагируют, но лишь на мгновение..."))
 
@@ -480,6 +480,7 @@
 	harvest = FALSE
 	pestlevel = 0 // Pests die
 	lastproduce = 0
+	being_pollinated = FALSE
 	if(!dead)
 		update_icon()
 		dead = TRUE
@@ -580,6 +581,9 @@
 			to_chat(user, span_warning("В [src] уже что-то посажено!"))
 			return
 
+	else if(istype(O, /obj/item/plant_graft))
+		return use_graft(O, user)
+
 	else if(istype(O, /obj/item/plant_analyzer))
 		var/obj/item/plant_analyzer/P_analyzer = O
 		var/msg = ""
@@ -633,6 +637,7 @@
 			if(myseed) //Could be that they're just using it as a de-weeder
 				age = 0
 				plant_health = 0
+				being_pollinated = FALSE
 				if(harvest)
 					harvest = FALSE //To make sure they can't just put in another seed and insta-harvest it
 				qdel(myseed)
@@ -642,33 +647,8 @@
 			weedlevel = 0 //Has a side effect of cleaning up those nasty weeds
 			update_icon()
 	else if(istype(O, /obj/item/gun/energy/floragun))
-		var/obj/item/gun/energy/floragun/flowergun = O
-		if(flowergun.cell.charge < flowergun.cell.maxcharge)
-			to_chat(user, span_notice("Для фиксации мутации [flowergun] необходимо полностью зарядить!"))
-			return
-		if(!myseed)
-			to_chat(user, span_warning("В [src] ничего не посажено!"))
-			return
-		if(myseed.endurance <= 20)
-			to_chat(user, span_warning("Выносливости [myseed.plantname] недостаточно для секвенирования мутации!"))
-			return
-		if(!myseed.mutatelist)
-			to_chat(user, span_warning("[myseed.plantname] больше не во что мутировать!"))
-			return
-		else
-			var/list/fresh_mut_list = list()
-			for(var/muties in myseed.mutatelist)
-				var/obj/item/seeds/another_mut = new muties
-				fresh_mut_list[another_mut.plantname] =  muties
-			var/locked_mutation = (input(user, "Выберите мутацию для фиксации.", "Фиксация мутации растения") as null|anything in sort_list(fresh_mut_list))
-			if(!user.canUseTopic(src, BE_CLOSE) || !locked_mutation)
-				return
-			myseed.mutatelist = list(fresh_mut_list[locked_mutation])
-			myseed.endurance = (myseed.endurance/2)
-			flowergun.cell.use(flowergun.cell.charge)
-			flowergun.update_icon()
-			to_chat(user, span_notice("Мутация [myseed.plantname] зафиксирована: [locked_mutation]. Заряд [flowergun] полностью израсходован!"))
-			return
+		lock_mutation(O, user)
+		return TRUE
 	else
 		return ..()
 
@@ -730,6 +710,7 @@
 		qdel(myseed)
 		myseed = null
 		dead = FALSE
+		being_pollinated = FALSE
 		name = initial(name)
 		desc = initial(desc)
 		TRAY_NAME_UPDATE

@@ -10,6 +10,7 @@
 	if(prefs.muted & MUTE_DEADCHAT)
 		to_chat(src, "<span class='danger'>You cannot send DSAY messages (muted).</span>", confidential = TRUE)
 		return
+	var/datum/admins/action_holder = holder
 
 	var/message = msg
 	if(!message)
@@ -17,6 +18,8 @@
 			message = tgui_input_text(src, "", "Dsay", "", MAX_MESSAGE_LEN, encode = TRUE)
 		else
 			message = stripped_input(mob, "", "Dsay")
+	if(!action_holder?.can_continue_admin_action(src, 0) || !mob || (prefs.muted & MUTE_DEADCHAT))
+		return
 
 	if (handle_spam_prevention(message,MUTE_DEADCHAT))
 		return
