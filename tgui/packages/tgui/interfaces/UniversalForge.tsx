@@ -1,10 +1,11 @@
 import './UniversalForge.scss';
 import './UniversalForgeSkin.scss';
 
+import { useDispatch } from 'common/redux';
 import type { MouseEvent, MutableRefObject } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useBackend } from '../backend';
+import { backendSuspendStart, useBackend } from '../backend';
 import { Button, Icon, Tooltip } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
@@ -1558,6 +1559,7 @@ const hasAnvilMiss = (minigame: any) => (minigame.results || []).includes(-1);
 
 export const UniversalForge = () => {
   const { act, data } = useBackend<any>();
+  const dispatch = useDispatch();
   const {
     selected,
     skill = 0,
@@ -1628,17 +1630,17 @@ export const UniversalForge = () => {
 
   const performAnvil = useCallback(
     (action: string) => {
-      act('anvil', { action });
+      act('anvil', { action, stage: minigame.stage });
       setStriking(true);
       if (strikeTimer.current !== null) {
         window.clearTimeout(strikeTimer.current);
       }
       strikeTimer.current = window.setTimeout(() => setStriking(false), 220);
     },
-    [act],
+    [act, minigame.stage],
   );
 
-  const closeForge = useCallback(() => act('close'), [act]);
+  const closeForge = useCallback(() => dispatch(backendSuspendStart()), [dispatch]);
   const loadIngot = useCallback(() => act('load_ingot'), [act]);
   const loadComponent = useCallback(() => act('load_component'), [act]);
   const assemblePart = useCallback((part: string) => act('assemble', { part }), [act]);

@@ -1,9 +1,10 @@
 import './ForgeGrindstone.scss';
 
+import { useDispatch } from 'common/redux';
 import type { MouseEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
-import { useBackend } from '../backend';
+import { backendSuspendStart, useBackend } from '../backend';
 import { Button } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
@@ -145,6 +146,7 @@ const GrindstoneArt = ({ angle, active }: { angle: number; active: boolean }) =>
 
 export const ForgeGrindstone = () => {
   const { act, data } = useBackend<any>();
+  const dispatch = useDispatch();
   const {
     active = false,
     progress = 0,
@@ -158,6 +160,7 @@ export const ForgeGrindstone = () => {
     last_result = 0,
     accuracy = 0,
     weapon = null,
+    can_operate = true,
   } = data;
 
   const [angle, setAngle] = useState(50);
@@ -170,12 +173,16 @@ export const ForgeGrindstone = () => {
     if (!holding) {
       return;
     }
+    if (!can_operate) {
+      setHolding(false);
+      return;
+    }
     const timer = window.setInterval(() => {
       act('start');
       act('grind', { angle: Math.round(angleRef.current) });
     }, 250);
     return () => window.clearInterval(timer);
-  }, [holding]);
+  }, [holding, can_operate]);
 
   useEffect(() => {
     if (holding && (finished || weapon?.sharpened)) {
@@ -219,7 +226,7 @@ export const ForgeGrindstone = () => {
   };
 
   const beginGrind = () => {
-    if (!weapon || finished || active || weapon.sharpened) {
+    if (!can_operate || !weapon || finished || active || weapon.sharpened) {
       return;
     }
     setHolding(true);
@@ -283,7 +290,7 @@ export const ForgeGrindstone = () => {
               </i>
             </div>
             <span className="ForgeGrindstone__dragGrip" />
-            <Button className="ForgeGrindstone__close" icon="xmark" onClick={() => act('close')} />
+            <Button className="ForgeGrindstone__close" icon="xmark" onClick={() => dispatch(backendSuspendStart())} />
           </header>
 
           <main className="ForgeGrindstone__layout">
@@ -389,14 +396,14 @@ export const ForgeGrindstone = () => {
                   }}
                   onMouseUp={endGrind}
                   onMouseLeave={endGrind}
-                  disabled={!weapon || finished || weapon.sharpened}
+                  disabled={!can_operate || !weapon || finished || weapon.sharpened}
                 />
                 <Button
                   className="ForgeGrindstone__ghost"
                   icon="eject"
                   content="СНЯТЬ КЛИНОК"
                   onClick={() => act('eject')}
-                  disabled={!weapon}
+                  disabled={!can_operate || !weapon}
                 />
               </div>
             </aside>

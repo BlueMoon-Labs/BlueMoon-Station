@@ -854,7 +854,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 			emitter_source = Proj.firer
 		if(is_supermatter_beam_emitter(emitter_source))
 			emitter_source.last_shot_hit_sm = src
-			if(!forge_shard_dropped && prob(0.1))
+			if(power_changes && !forge_shard_dropped && prob(0.1))
 				forge_shard_dropped = TRUE
 				new /obj/item/forge_component/sm_shard(get_turf(src))
 			if(power_changes)

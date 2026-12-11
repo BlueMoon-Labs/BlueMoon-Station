@@ -1,10 +1,11 @@
 import './ForgeFurnace.scss';
 import './ForgeFurnaceSkin.scss';
 
+import { useDispatch } from 'common/redux';
 import type { MouseEvent } from 'react';
 import { memo, useRef, useState } from 'react';
 
-import { useBackend } from '../backend';
+import { backendSuspendStart, useBackend } from '../backend';
 import { Button } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
@@ -208,6 +209,7 @@ const MoldIcon = ({ form }: { form: string }) => (
 // eslint-disable-next-line complexity
 export const ForgeFurnace = () => {
   const { act, data } = useBackend<any>();
+  const dispatch = useDispatch();
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const {
     progress = 0,
@@ -390,7 +392,7 @@ export const ForgeFurnace = () => {
             </div>
 
             <span className="ForgeScene__dragGrip" />
-            <Button className="ForgeScene__close" icon="xmark" onClick={() => act('close')} />
+            <Button className="ForgeScene__close" icon="xmark" onClick={() => dispatch(backendSuspendStart())} />
           </header>
 
           <main className="ForgeScene__layout">

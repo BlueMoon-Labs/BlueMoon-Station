@@ -2,7 +2,7 @@
 	name = "forge whetstone"
 	desc = "Мелкозернистый камень для доводки кромки кованого оружия. После работы покрывается металлической пылью."
 	increment = 3
-	max = 55
+	max = FORGE_MAX_WEAPON_FORCE
 	prefix = "honed"
 	requires_sharpness = TRUE
 
@@ -88,7 +88,7 @@
 /obj/structure/forge_grindstone/proc/can_accept_weapon(obj/item/melee/forge/weapon, mob/user)
 	if(!weapon)
 		return FALSE
-	if(weapon.force >= 55)
+	if(weapon.force >= FORGE_MAX_WEAPON_FORCE)
 		to_chat(user, span_warning("Кромка [weapon] уже не выдержит дальнейшей заточки."))
 		return FALSE
 	if(!weapon.get_sharpness())
@@ -273,13 +273,17 @@
 		last_message = "Кромка доведена до зеркального блеска."
 	else
 		last_message = "Кромка аккуратно доведена на камне."
+	var/max_force = FORGE_MAX_WEAPON_FORCE
 	var/old_force = weapon.force
-	weapon.force = min(55, weapon.force + gain)
-	weapon.throwforce = min(35, weapon.throwforce + 1)
+	var/force_gain = min(gain, max(0, max_force - weapon.force))
+	weapon.force += force_gain
+	weapon.throwforce += min(1, max(0, FORGE_MAX_THROW_FORCE - weapon.throwforce))
 	var/datum/component/two_handed/grip = weapon.GetComponent(/datum/component/two_handed)
 	if(grip && grip.force_wielded)
-		grip.force_unwielded = min(55, grip.force_unwielded + gain)
-		grip.force_wielded = min(55, grip.force_wielded + gain)
+		grip.force_unwielded += force_gain
+		grip.force_wielded += min(gain, max(0, max_force - grip.force_wielded))
+		if(grip.sharpened_increase && grip.force_wielded <= max_force)
+			grip.sharpened_increase = min(grip.sharpened_increase, max(0, max_force - grip.force_wielded))
 	weapon.sharpness = SHARP_EDGED
 	weapon.edge_sharpened = TRUE
 	if(!findtext(weapon.name, "sharpened"))
@@ -313,7 +317,8 @@
 /obj/structure/forge_grindstone/ui_close(mob/user, datum/tgui/ui)
 	if(operator && operator != user)
 		return
-	INVOKE_ASYNC(src, PROC_REF(eject_weapon), user)
+	var/mob/nearby_user = (user && !QDELETED(user) && in_range(src, user)) ? user : null
+	INVOKE_ASYNC(src, PROC_REF(eject_weapon), nearby_user)
 
 /obj/structure/forge_grindstone/ui_data(mob/user)
 	. = list()
@@ -329,12 +334,13 @@
 	.["finished"] = finished
 	.["last_result"] = last_result
 	.["accuracy"] = grind_ticks ? clamp(round((grind_accuracy / grind_ticks) * 100), 0, 100) : 0
+	.["can_operate"] = !operator || operator == user
 	.["weapon"] = null
 	if(stored_weapon)
 		.["weapon"] = list(
 			"name" = stored_weapon.name,
 			"force" = stored_weapon.force,
-			"max_force" = 55,
+			"max_force" = FORGE_MAX_WEAPON_FORCE,
 			"quality" = forge_quality_name(stored_weapon.quality),
 			"quality_color" = forge_quality_color(stored_weapon.quality),
 			"sharpened" = stored_weapon.edge_sharpened,

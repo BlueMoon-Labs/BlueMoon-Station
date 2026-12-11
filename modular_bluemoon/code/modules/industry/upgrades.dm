@@ -50,7 +50,7 @@
 
 /obj/item/forge_module/tool_upgrade
 	name = "tool acceleration module"
-	desc = "Кузнечный модуль для инструментов. Ускоряет выполнение действий на 33%."
+	desc = "Кузнечный модуль для инструментов. Сокращает время работы до 33%, пока инструмент не упрётся в предел скорости."
 	icon_state = "micro_mani"
 	color = "#8ee08e"
 
@@ -62,10 +62,16 @@
 	if(target.forge_tool_upgrade)
 		to_chat(user, span_warning("На [target] уже установлен модуль ускорения."))
 		return TRUE
+	var/old_speed = target.toolspeed
+	var/new_speed = max(0.05, old_speed * 0.67)
+	if(new_speed >= old_speed)
+		to_chat(user, span_warning("[target] уже работает на пределе скорости: модуль не даст ускорения."))
+		return TRUE
 	target.forge_tool_upgrade = TRUE
-	target.toolspeed = max(0.05, target.toolspeed * 0.67)
+	target.toolspeed = new_speed
 	target.desc += " Установлен кузнечный модуль ускорения."
-	to_chat(user, span_notice("Вы устанавливаете [src] в [target]. Инструмент работает на 33% быстрее."))
+	var/time_reduction = round((1 - new_speed / old_speed) * 100)
+	to_chat(user, span_notice("Вы устанавливаете [src] в [target]. Время работы инструмента сокращается примерно на [time_reduction]%."))
 	playsound(src, 'sound/items/deconstruct.ogg', 30, TRUE)
 	qdel(src)
 	return TRUE

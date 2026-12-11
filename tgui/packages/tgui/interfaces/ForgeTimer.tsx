@@ -23,7 +23,7 @@ export const ForgeTimer = ({
 }: ForgeTimerProps) => {
   const initial = Math.max(0, source.current.timeLeft || 0);
   const [display, setDisplay] = useState(initial);
-  const anchor = useRef({ value: initial, at: performance.now(), running: initial > 0 });
+  const anchor = useRef({ value: initial, at: source.current.snapshotAt, running: initial > 0 });
   const lastSnapshot = useRef(source.current.snapshotAt);
   const lastReset = useRef(source.current.resetKey);
   const lastServer = useRef(initial);
@@ -41,14 +41,14 @@ export const ForgeTimer = ({
       if (isNewStage) {
         lastReset.current = snapshot.resetKey;
         lastServer.current = left;
-        anchor.current = { value: left, at: now, running: left > 0 };
+        anchor.current = { value: left, at: snapshot.snapshotAt, running: left > 0 };
       } else if (isNewSnapshot) {
         const delta = lastServer.current - left;
         const restarted = delta < -0.05;
         lastServer.current = left;
         anchor.current = {
           value: left,
-          at: now,
+          at: snapshot.snapshotAt,
           running: (restarted || delta > 0.05) && left > 0,
         };
       }

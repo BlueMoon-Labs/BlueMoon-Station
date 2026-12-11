@@ -219,6 +219,22 @@
 		return TRUE
 	return ..()
 
+/obj/machinery/forge_machine/screwdriver_act(mob/living/user, obj/item/I)
+	if(is_forge_busy())
+		balloon_alert(user, "Занято!")
+		return STOP_ATTACK_PROC_CHAIN
+	if(default_deconstruction_screwdriver(user, icon_state, icon_state, I))
+		return STOP_ATTACK_PROC_CHAIN
+	return ..()
+
+/obj/machinery/forge_machine/crowbar_act(mob/living/user, obj/item/I)
+	if(is_forge_busy())
+		balloon_alert(user, "Занято!")
+		return STOP_ATTACK_PROC_CHAIN
+	if(default_deconstruction_crowbar(I))
+		return STOP_ATTACK_PROC_CHAIN
+	return ..()
+
 /obj/machinery/forge_machine/proc/insert_item(obj/item/I, mob/user)
 	if(is_forge_busy())
 		to_chat(user, span_warning("Нельзя загружать материалы во время работы [src]."))

@@ -1,3 +1,9 @@
+#define FORGE_WASH_VAT_BASE_VOLUME 600
+#define FORGE_WASH_VAT_MAX_INGOTS 3
+#define FORGE_WASH_VAT_WATER_PER_INGOT 20
+#define FORGE_WASH_VAT_CLEANER_COST 5
+#define FORGE_WASH_VAT_PUMP_COOLDOWN (0.2 SECONDS)
+
 /obj/machinery/forge_machine/wash_vat
 	name = "forge wash vat"
 	desc = "Чугунная ванна с мешалкой и сливным краном. Вымывает шлак и углеродную взвесь из горячих слитков перед ковкой."
@@ -20,14 +26,14 @@
 /obj/machinery/forge_machine/wash_vat/Initialize(mapload)
 	. = ..()
 	if(reagents)
-		reagents.maximum_volume = 600 + part_capacity
+		reagents.maximum_volume = FORGE_WASH_VAT_BASE_VOLUME + part_capacity
 	last_ui_update = world.time
 	update_appearance()
 
 /obj/machinery/forge_machine/wash_vat/RefreshParts()
 	. = ..()
 	if(reagents)
-		reagents.maximum_volume = 600 + part_capacity
+		reagents.maximum_volume = FORGE_WASH_VAT_BASE_VOLUME + part_capacity
 
 /obj/machinery/forge_machine/wash_vat/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
@@ -47,8 +53,8 @@
 
 /obj/machinery/forge_machine/wash_vat/examine(mob/user)
 	. = ..()
-	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b> / 3.")
-	. += span_notice("Вода: <b>[reagents ? round(reagents.total_volume) : 0]</b> / [reagents ? reagents.maximum_volume : 0] ед.")
+	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b> / [FORGE_WASH_VAT_MAX_INGOTS].")
+	. += span_notice("Вода: <b>[reagents ? round(reagents.get_reagent_amount(/datum/reagent/water)) : 0]</b> / [reagents ? reagents.maximum_volume : 0] ед.")
 	. += span_notice("Промывка требует воды и давления в зелёной зоне. Клик открывает панель ванны.")
 
 /obj/machinery/forge_machine/wash_vat/proc/get_forge_user_skill(mob/user)
@@ -58,7 +64,7 @@
 
 /obj/machinery/forge_machine/wash_vat/proc/get_wash_stats(mob/user)
 	var/skill = get_forge_user_skill(user || operator)
-	var/use_cleaner = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
+	var/use_cleaner = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	var/half_width = clamp(9 + (skill * 0.65) + (part_precision * 2), 9, 24)
 	var/leak = clamp(7.5 - (skill * 0.12) - (part_precision * 0.4), 3.5, 7.5)
 	var/gain = clamp(4.5 + (skill * 0.16), 4.5, 7.5)
@@ -75,7 +81,7 @@
 	)
 
 /obj/machinery/forge_machine/wash_vat/proc/get_water_cost()
-	return loaded_ingots.len * 20
+	return loaded_ingots.len * FORGE_WASH_VAT_WATER_PER_INGOT
 
 /obj/machinery/forge_machine/wash_vat/proc/get_loaded_purity()
 	if(!loaded_ingots.len)
@@ -116,8 +122,8 @@
 	if(wash_active)
 		to_chat(user, span_warning("Ванна уже работает."))
 		return TRUE
-	if(loaded_ingots.len >= 3)
-		to_chat(user, span_warning("В ванну помещается не больше трёх слитков."))
+	if(loaded_ingots.len >= FORGE_WASH_VAT_MAX_INGOTS)
+		to_chat(user, span_warning("В ванну помещается не больше [FORGE_WASH_VAT_MAX_INGOTS] слитков."))
 		return TRUE
 	if(!user.transferItemToLoc(ingot, src))
 		return TRUE
@@ -181,7 +187,7 @@
 	var/used_cleaner = stats["cleaner"]
 	reagents.remove_reagent(/datum/reagent/water, get_water_cost())
 	if(used_cleaner)
-		reagents.remove_reagent(/datum/reagent/space_cleaner, 5)
+		reagents.remove_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	operator = user
 	wash_active = TRUE
 	wash_cleaner_active = used_cleaner
@@ -206,7 +212,7 @@
 	if(operator && operator != user && operator_available())
 		to_chat(user, span_warning("Ванной уже управляет другой кузнец."))
 		return FALSE
-	if(world.time < last_pump_at + 2)
+	if(world.time < last_pump_at + FORGE_WASH_VAT_PUMP_COOLDOWN)
 		return FALSE
 	if(!operator_available())
 		operator = user
@@ -281,10 +287,10 @@
 	var/datum/forge_codex/forge_codex = get_forge_codex(user)
 	.["points"] = forge_codex ? forge_codex.forge_points : 0
 	.["message"] = last_message
-	.["water"] = reagents ? round(reagents.total_volume) : 0
+	.["water"] = reagents ? round(reagents.get_reagent_amount(/datum/reagent/water)) : 0
 	.["water_max"] = reagents ? reagents.maximum_volume : 0
 	.["water_cost"] = get_water_cost()
-	.["cleaner"] = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, 5)
+	.["cleaner"] = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	.["purity"] = get_loaded_purity()
 	.["max_purity"] = FORGE_PURITY_MAX
 	.["can_start"] = can_start_wash(user)

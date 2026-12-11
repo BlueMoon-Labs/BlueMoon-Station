@@ -177,6 +177,8 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 /datum/forge_recipe/proc/get_purity_required()
 	if(purity_required)
 		return clamp(purity_required, 0, FORGE_PURITY_MAX)
+	if(category == FORGE_CATEGORY_INGOT)
+		return 0
 	return unique ? FORGE_PURITY_MAX : 0
 
 

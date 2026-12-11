@@ -658,7 +658,7 @@
   color: #d9f6f7;
 }
 
-.ForgeWorkbench__hud--quench .ForgeWorkbench__strike.Button:hover:not(:disabled) {
+.ForgeWorkbench__hud--quench .ForgeWorkbench__strike.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #4f7d80, #2d4a4c);
   box-shadow: 0 0 18px rgba(129, 211, 218, 0.24);
 }
@@ -1159,7 +1159,7 @@
   letter-spacing: 0.9px;
 }
 
-.ForgeWorkbench__strike.Button:hover:not(:disabled) {
+.ForgeWorkbench__strike.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #8b7746, #494830);
   box-shadow: 0 0 18px rgba(235, 198, 108, 0.24);
 }
@@ -1307,12 +1307,12 @@
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.2), 0 0 18px rgba(218, 179, 80, 0.14);
 }
 
-.ForgeWorkbench__primary.Button:hover:not(:disabled) {
+.ForgeWorkbench__primary.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #7e8754, #484d35);
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.28), 0 0 24px rgba(236, 193, 89, 0.24);
 }
 
-.ForgeWorkbench__primary.Button:disabled {
+.ForgeWorkbench__primary.Button.Button--disabled {
   cursor: default;
   opacity: 0.4;
 }

@@ -39,6 +39,8 @@
 /obj/item/forge_lootbox/proc/open_box(mob/user)
 	if(QDELETED(src))
 		return
+	if(QDELETED(user))
+		user = null
 	var/list/materials = list()
 	for(var/material_id in GLOB.forge_materials)
 		var/datum/forge_material/material = GLOB.forge_materials[material_id]

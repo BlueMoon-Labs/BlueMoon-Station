@@ -733,12 +733,12 @@
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.24), 0 0 18px rgba(218, 149, 61, 0.16);
 }
 
-.ForgeScene__primary.Button:hover:not(:disabled) {
+.ForgeScene__primary.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #a86f34, #5d3e25);
   box-shadow: inset 0 1px rgba(255, 235, 184, 0.3), 0 0 24px rgba(236, 169, 77, 0.28);
 }
 
-.ForgeScene__primary.Button:disabled {
+.ForgeScene__primary.Button.Button--disabled {
   cursor: default;
   opacity: 0.4;
 }

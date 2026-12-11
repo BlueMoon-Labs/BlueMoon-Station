@@ -548,7 +548,7 @@
   text-align: center;
 }
 
-.ForgeGrindstone__primary.Button:hover:not(:disabled) {
+.ForgeGrindstone__primary.Button:hover:not(.Button--disabled) {
   border-color: #d1a35f;
   background: linear-gradient(180deg, #5d4228, #342416);
 }
@@ -561,7 +561,7 @@
   text-align: center;
 }
 
-.ForgeGrindstone__ghost.Button:hover:not(:disabled) {
+.ForgeGrindstone__ghost.Button:hover:not(.Button--disabled) {
   background: rgba(120, 80, 40, 0.1);
   color: #3f2a14;
 }

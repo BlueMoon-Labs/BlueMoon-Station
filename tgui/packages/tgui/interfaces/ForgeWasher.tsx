@@ -1,9 +1,10 @@
 import './ForgeWasher.scss';
 
+import { useDispatch } from 'common/redux';
 import type { MouseEvent } from 'react';
 import { useState } from 'react';
 
-import { useBackend } from '../backend';
+import { backendSuspendStart, useBackend } from '../backend';
 import { Button } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
@@ -166,6 +167,7 @@ const WasherArt = ({
 
 export const ForgeWasher = () => {
   const { act, data } = useBackend<any>();
+  const dispatch = useDispatch();
   const {
     active = false,
     pressure = 50,
@@ -250,7 +252,7 @@ export const ForgeWasher = () => {
             </div>
 
             <span className="ForgeWasher__dragGrip" />
-            <Button className="ForgeWasher__close" icon="xmark" onClick={() => act('close')} />
+            <Button className="ForgeWasher__close" icon="xmark" onClick={() => dispatch(backendSuspendStart())} />
           </header>
 
           <main className="ForgeWasher__layout">

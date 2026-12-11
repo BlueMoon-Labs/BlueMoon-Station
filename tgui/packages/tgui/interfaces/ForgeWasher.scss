@@ -521,12 +521,12 @@
   box-shadow: inset 0 1px rgba(224, 251, 245, 0.18);
 }
 
-.ForgeWasher__primary.Button:hover:not(:disabled) {
+.ForgeWasher__primary.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #55928f, #2b5654);
   box-shadow: 0 0 18px rgba(104, 203, 193, 0.24);
 }
 
-.ForgeWasher__primary.Button:disabled {
+.ForgeWasher__primary.Button.Button--disabled {
   opacity: 0.42;
 }
 
@@ -540,7 +540,7 @@
   text-align: center;
 }
 
-.ForgeWasher__ghost.Button:hover:not(:disabled) {
+.ForgeWasher__ghost.Button:hover:not(.Button--disabled) {
   border-color: #d2ad6d;
   color: #f5deb2;
 }

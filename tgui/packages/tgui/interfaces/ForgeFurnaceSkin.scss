@@ -383,7 +383,7 @@
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34);
 }
 
-.ForgeScene__primary.Button:hover:not(:disabled) {
+.ForgeScene__primary.Button:hover:not(.Button--disabled) {
   border-color: #d1a35f;
   background: linear-gradient(180deg, #5d4228, #342416);
   box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
@@ -426,7 +426,7 @@
   text-underline-offset: 3px;
 }
 
-.ForgeScene__ghost.Button:hover:not(:disabled) {
+.ForgeScene__ghost.Button:hover:not(.Button--disabled) {
   background: none;
   color: #e2c99b;
 }

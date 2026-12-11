@@ -23,7 +23,7 @@ export const useLiveSmoothNeedle = (source: MutableRefObject<SmoothNeedleSource>
     marker: initial,
     speed: source.current.speed || 0,
     direction: source.current.direction || 1,
-    at: performance.now(),
+    at: source.current.snapshotAt,
     snapshotAt: source.current.snapshotAt,
   });
 
@@ -37,7 +37,7 @@ export const useLiveSmoothNeedle = (source: MutableRefObject<SmoothNeedleSource>
           marker: clampPct(snapshot.marker),
           speed: snapshot.speed || 0,
           direction: snapshot.direction || 1,
-          at: now,
+          at: snapshot.snapshotAt,
           snapshotAt: snapshot.snapshotAt,
         };
       }

@@ -164,6 +164,7 @@
 	set_current(null)
 	set_enslaved_to(null)
 	soulOwner = null
+	QDEL_NULL(forge_codex)
 	return ..()
 
 /datum/mind/proc/set_assigned_heirloom(obj/item/new_heirloom)

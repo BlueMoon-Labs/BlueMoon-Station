@@ -1,3 +1,8 @@
+#define FORGE_AFFIX_MASTERWORK_CHANCE 8
+#define FORGE_AFFIX_MASTERWORK_STEP 8
+#define FORGE_AFFIX_COMBO_CHANCE 8
+#define FORGE_AFFIX_QUENCH_CHANCE 7
+
 GLOBAL_LIST_INIT(forge_affixes, init_forge_affixes())
 
 /proc/init_forge_affixes()
@@ -16,12 +21,12 @@ GLOBAL_LIST_INIT(forge_affixes, init_forge_affixes())
 	if(!product)
 		return null
 	var/chance = 0
-	if(quality >= 3)
-		chance += 8 + (quality - 3) * 8
+	if(quality >= FORGE_QUALITY_MASTERWORK)
+		chance += FORGE_AFFIX_MASTERWORK_CHANCE + (quality - FORGE_QUALITY_MASTERWORK) * FORGE_AFFIX_MASTERWORK_STEP
 	if(best_combo >= FORGE_CNC_STAGES)
-		chance += 8
+		chance += FORGE_AFFIX_COMBO_CHANCE
 	if(quench_bonus > 0)
-		chance += 7
+		chance += FORGE_AFFIX_QUENCH_CHANCE
 	var/datum/forge_codex/codex = get_forge_codex(user)
 	if(codex)
 		chance += codex.get_affix_bonus()
@@ -65,7 +70,7 @@ GLOBAL_LIST_INIT(forge_affixes, init_forge_affixes())
 	id = "searing"
 	name = "Пламенный"
 	item_name = "Searing"
-	desc = "Каждый двенадцатый удар поджигает цель."
+	desc = "Каждый удар с вероятностью 12% поджигает цель."
 	color = "#ff8a4c"
 	kind = "weapon"
 

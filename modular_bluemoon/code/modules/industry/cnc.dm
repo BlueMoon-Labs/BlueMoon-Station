@@ -7,6 +7,7 @@
 	circuit = /obj/item/circuitboard/machine/universal_forge
 
 	var/list/loaded_ingots = list()
+	var/max_ingots = 3
 	var/selected_recipe_id
 	var/datum/forge_recipe/selected_recipe
 	var/active = FALSE
@@ -58,6 +59,8 @@
 
 	var/loaded_gloves_type
 	var/loaded_shoes_type
+	var/list/loaded_gloves_snapshot
+	var/list/loaded_shoes_snapshot
 	var/datum/forge_material/current_material
 	var/current_quality = 0
 	var/current_purity = 0
@@ -80,7 +83,7 @@
 
 /obj/machinery/forge_machine/universal_forge/examine(mob/user)
 	. = ..()
-	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b>. Максимум: 3.")
+	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b>. Максимум: [max_ingots].")
 	if(loaded_ingots.len)
 		var/datum/forge_material/material = get_loaded_material()
 		. += span_notice("Материал: <b>[material ? material.name : "смешанный"]</b>.")
@@ -252,6 +255,9 @@
 		return FALSE
 	if(is_forge_busy())
 		to_chat(user, span_warning("[src] сейчас работает."))
+		return TRUE
+	if(loaded_ingots.len >= max_ingots)
+		to_chat(user, span_warning("Лоток [src] уже заполнен: максимум [max_ingots] слитка."))
 		return TRUE
 	if(!user.transferItemToLoc(I, src))
 		return TRUE
@@ -459,6 +465,82 @@
 		))
 	return .
 
+/obj/machinery/forge_machine/universal_forge/proc/snapshot_gloves(obj/item/clothing/gloves/source)
+	var/list/snapshot = list(
+		"siemens_coefficient" = source.siemens_coefficient,
+		"max_heat_protection_temperature" = source.max_heat_protection_temperature,
+		"heat_protection" = source.heat_protection,
+		"cold_protection" = source.cold_protection,
+		"min_cold_protection_temperature" = source.min_cold_protection_temperature,
+		"clothing_flags" = source.clothing_flags,
+	)
+	if(istype(source, /obj/item/clothing/gloves/tackler))
+		var/obj/item/clothing/gloves/tackler/tackler = source
+		snapshot["tackler"] = list(
+			"stamina_cost" = tackler.tackle_stam_cost,
+			"base_knockdown" = tackler.base_knockdown,
+			"range" = tackler.tackle_range,
+			"min_distance" = tackler.min_distance,
+			"speed" = tackler.tackle_speed,
+			"skill_mod" = tackler.skill_mod,
+		)
+	return snapshot
+
+/obj/machinery/forge_machine/universal_forge/proc/apply_gloves_snapshot(obj/item/clothing/gloves/target, list/snapshot)
+	if(!target || !snapshot)
+		return
+	target.siemens_coefficient = snapshot["siemens_coefficient"]
+	target.max_heat_protection_temperature = snapshot["max_heat_protection_temperature"]
+	target.heat_protection = snapshot["heat_protection"]
+	target.cold_protection = snapshot["cold_protection"]
+	target.min_cold_protection_temperature = snapshot["min_cold_protection_temperature"]
+	target.clothing_flags = snapshot["clothing_flags"]
+	if(istype(target, /obj/item/clothing/gloves/tackler) && snapshot["tackler"])
+		var/obj/item/clothing/gloves/tackler/tackler = target
+		var/list/tackle = snapshot["tackler"]
+		tackler.tackle_stam_cost = tackle["stamina_cost"]
+		tackler.base_knockdown = tackle["base_knockdown"]
+		tackler.tackle_range = tackle["range"]
+		tackler.min_distance = tackle["min_distance"]
+		tackler.tackle_speed = tackle["speed"]
+		tackler.skill_mod = tackle["skill_mod"]
+
+/obj/machinery/forge_machine/universal_forge/proc/snapshot_shoes(obj/item/clothing/shoes/source)
+	var/list/snapshot = list(
+		"clothing_flags" = source.clothing_flags,
+		"permeability_coefficient" = source.permeability_coefficient,
+		"heat_protection" = source.heat_protection,
+		"cold_protection" = source.cold_protection,
+		"max_heat_protection_temperature" = source.max_heat_protection_temperature,
+		"min_cold_protection_temperature" = source.min_cold_protection_temperature,
+		"slowdown" = source.slowdown,
+	)
+	if(istype(source, /obj/item/clothing/shoes/bhop))
+		var/obj/item/clothing/shoes/bhop/bhop = source
+		snapshot["bhop"] = list(
+			"jumpdistance" = bhop.jumpdistance,
+			"jumpspeed" = bhop.jumpspeed,
+			"recharging_rate" = bhop.recharging_rate,
+		)
+	return snapshot
+
+/obj/machinery/forge_machine/universal_forge/proc/apply_shoes_snapshot(obj/item/clothing/shoes/target, list/snapshot)
+	if(!target || !snapshot)
+		return
+	target.clothing_flags = snapshot["clothing_flags"]
+	target.permeability_coefficient = snapshot["permeability_coefficient"]
+	target.heat_protection = snapshot["heat_protection"]
+	target.cold_protection = snapshot["cold_protection"]
+	target.max_heat_protection_temperature = snapshot["max_heat_protection_temperature"]
+	target.min_cold_protection_temperature = snapshot["min_cold_protection_temperature"]
+	target.slowdown = snapshot["slowdown"]
+	if(istype(target, /obj/item/clothing/shoes/bhop) && snapshot["bhop"])
+		var/obj/item/clothing/shoes/bhop/bhop = target
+		var/list/jump = snapshot["bhop"]
+		bhop.jumpdistance = jump["jumpdistance"]
+		bhop.jumpspeed = jump["jumpspeed"]
+		bhop.recharging_rate = jump["recharging_rate"]
+
 /obj/machinery/forge_machine/universal_forge/proc/consume_recipe_inputs(datum/forge_recipe/recipe)
 	for(var/stack_path in recipe.stacks)
 		consume_stack(stack_path, recipe.stacks[stack_path])
@@ -469,8 +551,10 @@
 		if(component)
 			if(istype(component, /obj/item/clothing/gloves))
 				loaded_gloves_type = component.type
+				loaded_gloves_snapshot = snapshot_gloves(component)
 			else if(istype(component, /obj/item/clothing/shoes))
 				loaded_shoes_type = component.type
+				loaded_shoes_snapshot = snapshot_shoes(component)
 		consume_component(component_path, recipe.components[component_path])
 
 /obj/machinery/forge_machine/universal_forge/proc/consume_ingots(list/ingots)
@@ -492,6 +576,8 @@
 	current_purity = get_ingot_list_purity(used_ingots)
 	loaded_gloves_type = null
 	loaded_shoes_type = null
+	loaded_gloves_snapshot = null
+	loaded_shoes_snapshot = null
 	consume_recipe_inputs(recipe)
 	consume_ingots(used_ingots)
 
@@ -572,7 +658,7 @@
 	assembly_sequence = list()
 	for(var/index in 1 to assembly_total)
 		assembly_sequence += index
-	shuffle(assembly_sequence)
+	assembly_sequence = shuffle(assembly_sequence)
 	assembly_results.Cut()
 	assembly_deadline = world.time + 12 SECONDS
 	last_message = "Ковка завершена. Установите детали: [jointext(assembly_parts, " · ")]."
@@ -710,7 +796,7 @@
 	quench_active = FALSE
 	complete_item()
 
-/obj/machinery/forge_machine/universal_forge/proc/anvil_step(mob/user, action_id)
+/obj/machinery/forge_machine/universal_forge/proc/anvil_step(mob/user, action_id, request_stage)
 	if(!minigame_active)
 		return FALSE
 	if(!is_operational())
@@ -718,6 +804,13 @@
 		return FALSE
 	if(operator && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
+		return FALSE
+	if(isnull(request_stage))
+		return FALSE
+	var/requested_stage = isnum(request_stage) ? request_stage : text2num(request_stage)
+	if(requested_stage != stage)
+		// Запрос пришёл после тайм-аута этапа: он относится к уже показанному
+		// игроку этапу и не должен менять счёт, комбо или stage_results.
 		return FALSE
 	if(stage < 1 || stage > anvil_sequence.len)
 		return FALSE
@@ -806,6 +899,7 @@
 			var/obj/item/clothing/gloves/source_gloves
 			if(loaded_gloves_type)
 				source_gloves = new loaded_gloves_type()
+				apply_gloves_snapshot(source_gloves, loaded_gloves_snapshot)
 			gloves.configure(material, quality, source_gloves)
 			if(source_gloves)
 				qdel(source_gloves)
@@ -814,6 +908,7 @@
 			var/obj/item/clothing/shoes/source_boots
 			if(loaded_shoes_type)
 				source_boots = new loaded_shoes_type()
+				apply_shoes_snapshot(source_boots, loaded_shoes_snapshot)
 			boots.configure(material, quality, source_boots)
 			if(source_boots)
 				qdel(source_boots)
@@ -918,6 +1013,8 @@
 	operator = null
 	loaded_gloves_type = null
 	loaded_shoes_type = null
+	loaded_gloves_snapshot = null
+	loaded_shoes_snapshot = null
 	current_material = null
 	current_quality = 0
 	current_purity = 0
@@ -1143,7 +1240,7 @@
 			else
 				start_forging(user)
 		if("anvil")
-			anvil_step(user, params["action"])
+			anvil_step(user, params["action"], params["stage"])
 		if("assemble")
 			assemble(user, params["part"])
 		if("quench")

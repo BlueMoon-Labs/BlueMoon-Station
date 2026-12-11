@@ -18,7 +18,7 @@
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the quartermaster"
+	supervisors = "квартирмейстера"
 	selection_color = "#ca8f55"
 	exp_type_department = EXP_TYPE_SUPPLY
 

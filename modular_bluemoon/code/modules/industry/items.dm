@@ -305,7 +305,7 @@
 	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
 	if(grip)
 		grip.force_unwielded = force
-		grip.force_wielded = max(force, round(force * 3))
+		grip.force_wielded = min(FORGE_MAX_WEAPON_FORCE, max(force, round(force * 3)))
 	toolspeed = clamp(1 - quality * 0.1, 0.6, 1.1)
 
 /obj/item/melee/forge/hammer_axe/examine(mob/user)
@@ -661,7 +661,11 @@
 	. = ..()
 	if(!tackler_enabled || slot != ITEM_SLOT_GLOVES || !ishuman(user))
 		return
+	if(tackler_component)
+		return
 	var/mob/living/carbon/human/wearer = user
+	if(wearer.GetComponent(/datum/component/tackler))
+		return
 	tackler_component = wearer.AddComponent(/datum/component/tackler, stamina_cost = tackle_stam_cost, base_knockdown = tackle_base_knockdown, range = tackle_range, speed = tackle_speed, skill_mod = tackle_skill_mod, min_distance = tackle_min_distance)
 
 /obj/item/clothing/gloves/forge/dropped(mob/user)

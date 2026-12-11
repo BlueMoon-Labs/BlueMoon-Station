@@ -450,7 +450,7 @@
   box-shadow: none;
 }
 
-.ForgeWorkbench__strike.Button:hover:not(:disabled) {
+.ForgeWorkbench__strike.Button:hover:not(.Button--disabled) {
   background: linear-gradient(180deg, #5d4228, #342416);
   box-shadow: 0 0 0 1px rgba(200, 155, 91, 0.14);
 }
@@ -602,7 +602,7 @@
   text-underline-offset: 3px;
 }
 
-.ForgeWorkbench__ghost.Button:hover:not(:disabled) {
+.ForgeWorkbench__ghost.Button:hover:not(.Button--disabled) {
   background: none;
   color: #e2c99b;
 }
@@ -618,7 +618,7 @@
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34);
 }
 
-.ForgeWorkbench__primary.Button:hover:not(:disabled) {
+.ForgeWorkbench__primary.Button:hover:not(.Button--disabled) {
   border-color: #d1a35f;
   background: linear-gradient(180deg, #5d4228, #342416);
   box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
@@ -1623,7 +1623,7 @@
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
 }
 
-.ForgeWorkbench__ghost.Button:hover:not(:disabled) {
+.ForgeWorkbench__ghost.Button:hover:not(.Button--disabled) {
   border-color: #a97d45;
   background: linear-gradient(180deg, #4a3520, #2a1d12);
   color: #f1ddb3;
