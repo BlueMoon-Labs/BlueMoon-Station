@@ -15,11 +15,8 @@
 	icon_state = "vox_lungs"
 	vox_origin = TRUE // Bluemoon ADD
 	breathing_class = BREATH_NITROGEN
+	safe_breath_max = 50 // Bluemoon EDIT: Station air has ~80 kPa nitrogen; regulated tank gas at 17 kPa is safe.
 	maxHealth = INFINITY
-
-/obj/item/organ/lungs/vox/populate_gas_info()
-	..()
-	gas_max -= BREATH_NITROGEN // Bluemoon EDIT: The parent keys the pressure limit by breathing class, not gas ID.
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
