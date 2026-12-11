@@ -12,6 +12,11 @@ sudo apt-get update
 sudo apt-get install -y gcc-multilib pkg-config:i386 libssl-dev:i386
 
 git clone --quiet --depth 1 --branch "$RUST_G_VERSION" https://github.com/tgstation/rust-g.git "$build_dir/rust-g"
+actual_commit="$(git -C "$build_dir/rust-g" rev-parse HEAD)"
+if [[ "$actual_commit" != "$RUST_G_COMMIT" ]]; then
+	echo "::error::rust-g $RUST_G_VERSION points to $actual_commit, expected $RUST_G_COMMIT (dependencies.sh)."
+	exit 1
+fi
 rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal
 rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION"
 cd "$build_dir/rust-g"

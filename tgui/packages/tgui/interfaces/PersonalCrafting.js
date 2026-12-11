@@ -540,6 +540,7 @@ function FullRecipe(props) {
   const safeMax = Math.max(1, Number(maxCrafts) || 1);
   const safeCount = Math.max(1, Math.min(count, safeMax));
   const hasMultiple = !!(canCraft && safeMax > 1);
+  const craftLabel = recipe.cooking_preparation ? 'Подготовить' : 'Создать';
 
   return (
     <Section>
@@ -560,6 +561,11 @@ function FullRecipe(props) {
               {!!recipe.desc && (
                 <Box color="gray" mb={0.5}>
                   {recipe.desc}
+                </Box>
+              )}
+              {!!recipe.cooking && (
+                <Box color="label" mb={0.5}>
+                  {recipe.cooking}
                 </Box>
               )}
               {recipe.reqs_detail?.length > 0 && (
@@ -657,27 +663,29 @@ function FullRecipe(props) {
                         </Stack.Item>
                       </>
                     )}
-                    <Stack.Item>
-                      <Button
-                        lineHeight={2.5}
-                        align="center"
-                        disabled={!canCraft}
-                        icon="cog"
-                        color={canCraft ? 'green' : 'default'}
-                        tooltip={!canCraft && craftError ? craftError : undefined}
-                        tooltipPosition="top"
-                        onClick={() =>
-                          hasMultiple
-                            ? act('make_multiple', {
-                                recipe: recipe.ref,
-                                count: safeCount,
-                              })
-                            : act('make', { recipe: recipe.ref })
-                        }
-                      >
-                        {hasMultiple ? 'Создать x' + safeCount : 'Создать'}
-                      </Button>
-                    </Stack.Item>
+                    {!recipe.cooking_station_only && (
+                      <Stack.Item>
+                        <Button
+                          lineHeight={2.5}
+                          align="center"
+                          disabled={!canCraft}
+                          icon="cog"
+                          color={canCraft ? 'green' : 'default'}
+                          tooltip={!canCraft && craftError ? craftError : undefined}
+                          tooltipPosition="top"
+                          onClick={() =>
+                            hasMultiple
+                              ? act('make_multiple', {
+                                  recipe: recipe.ref,
+                                  count: safeCount,
+                                })
+                              : act('make', { recipe: recipe.ref })
+                          }
+                        >
+                          {hasMultiple ? craftLabel + ' x' + safeCount : craftLabel}
+                        </Button>
+                      </Stack.Item>
+                    )}
                   </Stack>
                 </Stack.Item>
                 {!!recipe.complexity && (
@@ -703,6 +711,10 @@ function CompactRecipe(props) {
   const safeMax = Math.max(1, Number(maxCrafts) || 1);
   const safeCount = Math.max(1, Math.min(count, safeMax));
   const hasMultiple = !!(canCraft && safeMax > 1);
+  const craftLabel = recipe.cooking_preparation ? 'Подготовить' : 'Создать';
+  const nameColor = recipe.cooking_station_only
+    ? 'label'
+    : canCraft ? 'good' : 'bad';
 
   return (
     <LabeledList.Item
@@ -715,72 +727,72 @@ function CompactRecipe(props) {
             </Stack.Item>
           )}
           <Stack.Item>
-            <Box
-              color={canCraft ? 'good' : 'bad'}
-              inline
-            >
+            <Box color={nameColor} inline>
               {recipe.name}
             </Box>
           </Stack.Item>
         </Stack>
       }
       buttons={
-        <Box>
-          {!!hasMultiple && (
-            <>
-              <Button
-                icon="minus"
-                disabled={safeCount <= 1}
-                onClick={() => setCount(Math.max(1, count - 1))}
-                tooltipPosition="top"
-              />
-              <Box
-                inline
-                mx={0.5}
-                style={{
-                  minWidth: '18px',
-                  textAlign: 'center',
-                  fontWeight: 'bold',
-                }}
-              >
-                {safeCount}
-              </Box>
-              <Button
-                icon="plus"
-                disabled={safeCount >= safeMax}
-                onClick={() => setCount(Math.min(safeMax, count + 1))}
-                tooltipPosition="top"
-              />
-            </>
-          )}
-          <Button
-            icon="cog"
-            content={hasMultiple ? 'x' + safeCount : 'Создать'}
-            disabled={!canCraft}
-            color={canCraft ? 'green' : 'default'}
-            tooltip={
-              !canCraft && craftError
-                ? craftError
-                : recipe.tool_text
-                  ? 'Инструменты: ' + recipe.tool_text
-                  : undefined
-            }
-            tooltipPosition={!canCraft ? 'top' : 'left'}
-            onClick={() =>
-              hasMultiple
-                ? act('make_multiple', {
-                    recipe: recipe.ref,
-                    count: safeCount,
-                  })
-                : act('make', { recipe: recipe.ref })
-            }
-          />
-        </Box>
+        !recipe.cooking_station_only && (
+          <Box>
+            {!!hasMultiple && (
+              <>
+                <Button
+                  icon="minus"
+                  disabled={safeCount <= 1}
+                  onClick={() => setCount(Math.max(1, count - 1))}
+                  tooltipPosition="top"
+                />
+                <Box
+                  inline
+                  mx={0.5}
+                  style={{
+                    minWidth: '18px',
+                    textAlign: 'center',
+                    fontWeight: 'bold',
+                  }}
+                >
+                  {safeCount}
+                </Box>
+                <Button
+                  icon="plus"
+                  disabled={safeCount >= safeMax}
+                  onClick={() => setCount(Math.min(safeMax, count + 1))}
+                  tooltipPosition="top"
+                />
+              </>
+            )}
+            <Button
+              icon="cog"
+              content={hasMultiple ? craftLabel + ' x' + safeCount : craftLabel}
+              disabled={!canCraft}
+              color={canCraft ? 'green' : 'default'}
+              tooltip={
+                !canCraft && craftError
+                  ? craftError
+                  : recipe.tool_text
+                    ? 'Инструменты: ' + recipe.tool_text
+                    : undefined
+              }
+              tooltipPosition={!canCraft ? 'top' : 'left'}
+              onClick={() =>
+                hasMultiple
+                  ? act('make_multiple', {
+                      recipe: recipe.ref,
+                      count: safeCount,
+                    })
+                  : act('make', { recipe: recipe.ref })
+              }
+            />
+          </Box>
+        )
       }
     >
       <Box color="gray" inline>
         {recipe.req_text}
       </Box>
+      {!!recipe.cooking && <Box color="label">{recipe.cooking}</Box>}
     </LabeledList.Item>
   );
 }

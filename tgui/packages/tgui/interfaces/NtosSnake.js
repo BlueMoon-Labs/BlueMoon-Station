@@ -1,8 +1,8 @@
 import { Component } from 'react';
 
 import { useBackend } from '../backend';
-import { Button } from '../components';
-import { NtosWindow } from '../layouts';
+import { Box, Button } from '../components';
+import { NtosWindow, Window } from '../layouts';
 
 const SNAKE_DIR_UP = 1;
 const SNAKE_DIR_DOWN = 2;
@@ -24,6 +24,9 @@ class SnakeGame extends Component {
   }
 
   _keyHandler(e) {
+    if (e.defaultPrevented) {
+      return;
+    }
     const { act, game_active, paused } = this.props;
     const key = e.key;
 
@@ -198,10 +201,27 @@ export const NtosSnake = (props) => {
     body = [],
     food = {},
   } = data;
+  const GameWindow = data.arcade ? Window : NtosWindow;
 
   return (
-    <NtosWindow width={480} height={560}>
-      <NtosWindow.Content>
+    <GameWindow width={480} height={data.arcade ? 640 : 560}>
+      <GameWindow.Content>
+        {!!data.arcade && (
+          <Box mb={1} textAlign="center">
+            {'Приз за каждые ' + data.points_per_prize
+              + ' очков, до ' + data.max_prizes
+              + ' за партию. Заберите призы перед новой игрой.'}
+            {!game_active && data.prize_count > 0 && (
+              <Button
+                icon="gift"
+                color="good"
+                fluid
+                onClick={() => act('claim_prize')}>
+                {'Забрать призы: ' + data.prize_count}
+              </Button>
+            )}
+          </Box>
+        )}
         <SnakeGame
           act={act}
           game_active={game_active}
@@ -214,7 +234,7 @@ export const NtosSnake = (props) => {
           body={body}
           food={food}
         />
-      </NtosWindow.Content>
-    </NtosWindow>
+      </GameWindow.Content>
+    </GameWindow>
   );
 };

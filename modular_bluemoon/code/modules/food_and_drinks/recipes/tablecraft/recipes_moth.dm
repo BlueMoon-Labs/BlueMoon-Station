@@ -13,6 +13,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_grilled_cheese
+	cooking_method = COOK_GRIDDLE
 	name = "Grilled cheese (mothic)"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/cheesewedge = 2,
@@ -32,6 +33,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/toasted_seeds
+	cooking_method = COOK_OVEN
 	name = "Toasted seeds"
 	reqs = list(
 		/obj/item/seeds/sunflower = 1,
@@ -65,6 +67,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/squeaking_stir_fry
+	cooking_method = COOK_GRIDDLE
 	name = "Skeklitmischtpoppl (Squeaking stir fry)"
 	reqs = list(
 		/obj/item/reagent_containers/glass/bowl = 1,
@@ -103,6 +106,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_baked_cheese
+	cooking_method = COOK_OVEN
 	name = "Baked cheese wheel"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/store/cheesewheel = 1,
@@ -145,6 +149,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_oven_baked_corn
+	cooking_method = COOK_OVEN
 	name = "Oven-baked corn"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
@@ -163,6 +168,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/fiesta_corn_skillet
+	cooking_method = COOK_GRIDDLE
 	name = "Fiesta corn skillet"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/moth/oven_baked_corn = 1,
@@ -188,6 +194,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/mozzarella_sticks
+	cooking_method = COOK_FRYER
 	name = "Mozzarella sticks"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/cheesewedge = 1,
@@ -220,6 +227,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/mac_balls
+	cooking_method = COOK_FRYER
 	name = "Macheronirölen (Mac balls)"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/boiledspaghetti = 1,
@@ -242,6 +250,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/hua_mulan_congee
+	cooking_method = COOK_STOVE
 	name = "Hua Mulan congee"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/moth/rice_porridge = 1,
@@ -252,6 +261,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/fried_eggplant_polenta
+	cooking_method = COOK_GRIDDLE
 	name = "Fried eggplant and polenta"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/moth/cornmeal_porridge = 1,
@@ -400,6 +410,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_cheese_cakes
+	cooking_method = COOK_OVEN
 	name = "Ælorölen (Cheesecake balls)"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/curd_cheese = 1,
@@ -423,6 +434,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moffin
+	cooking_method = COOK_OVEN
 	name = "Moffin"
 	reqs = list(
 		/datum/reagent/consumable/milk = 5,
@@ -434,6 +446,7 @@
 
 // Soup recipes follow the existing BlueMoon bowl crafting convention.
 /datum/crafting_recipe/food/moth_cotton_soup
+	cooking_method = COOK_STOVE
 	name = "Flöfrölenmæsch (Cottonball soup)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -448,6 +461,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_cheese_soup
+	cooking_method = COOK_STOVE
 	name = "Ælosterrmæsch (Cheese soup)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -462,6 +476,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_seed_soup
+	cooking_method = COOK_STOVE
 	name = "Misklmæsch (Seed soup)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -475,6 +490,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_bean_stew
+	cooking_method = COOK_STOVE
 	name = "Prickeldröndolhaskl (Spicy bean stew)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -490,6 +506,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_oat_stew
+	cooking_method = COOK_STOVE
 	name = "Häfmisklhaskl (Oat stew)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -502,6 +519,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_fire_soup
+	cooking_method = COOK_STOVE
 	name = "Tömpröttkrakklmæsch (Heartburn soup)"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -515,6 +533,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_rice_porridge
+	cooking_method = COOK_STOVE
 	name = "Rice porridge"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -526,6 +545,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_toechtauese_rice_porridge
+	cooking_method = COOK_STOVE
 	name = "Töchtaüse rice porridge"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/moth/rice_porridge = 1,
@@ -537,6 +557,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_red_porridge
+	cooking_method = COOK_STOVE
 	name = "Eltsløsk ül a priktæolk (Red porridge and yoghurt)"
 	reqs = list(
 		/obj/item/reagent_containers/glass/bowl = 1,
@@ -549,6 +570,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_cornmeal_porridge
+	cooking_method = COOK_STOVE
 	name = "Cornmeal porridge"
 	reqs = list(
 		/datum/reagent/water = 10,
@@ -560,6 +582,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_cheesy_porridge
+	cooking_method = COOK_STOVE
 	name = "Cheesy porridge"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/moth/cornmeal_porridge = 1,
@@ -572,6 +595,7 @@
 	subcategory = CAT_MOTH
 
 /datum/crafting_recipe/food/moth_chili_sin_carne
+	cooking_method = COOK_STOVE
 	name = "Chili Sin Carne (Vegetarian chili)"
 	reqs = list(
 		/datum/reagent/water = 10,

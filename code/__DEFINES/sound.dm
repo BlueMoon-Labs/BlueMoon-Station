@@ -49,6 +49,7 @@
 #define SILENCED_SOUND_EXTRARANGE -11
 ///Percentage of sound's range where no falloff is applied
 #define SOUND_DEFAULT_FALLOFF_DISTANCE 1 //For a normal sound this would be 1 tile of no falloff
+#define CALCULATE_SOUND_VOLUME_RATIO(volume, distance, max_distance, falloff_distance, falloff_exponent) ((max(distance - falloff_distance, 0) / (max(max_distance, distance) - falloff_distance)) ** (1 / falloff_exponent))
 ///The default exponent of sound falloff
 #define SOUND_FALLOFF_EXPONENT 7.5
 /// Default distance multiplier for sounds
@@ -180,6 +181,7 @@
 
 //default byond sound environments
 #define SOUND_ENVIRONMENT_NONE -1
+#define SOUND_ENVIRONMENT_OFF -2
 #define SOUND_ENVIRONMENT_GENERIC 0
 #define SOUND_ENVIRONMENT_PADDED_CELL 1
 #define SOUND_ENVIRONMENT_ROOM 2

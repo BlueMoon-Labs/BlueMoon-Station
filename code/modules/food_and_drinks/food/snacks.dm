@@ -60,6 +60,8 @@ All foods are distributed among various categories. Use common sense.
 	var/slices_num
 	var/eatverb
 	var/cooked_type = null  //for microwave cooking. path of the resulting item after microwaving
+	/// Time spent on a hot cooking surface, including heat before removal.
+	var/seconds_heated = 0
 	var/filling_color = "#FFFFFF" //color to use when added to custom food.
 	var/custom_food_type = null  //for food customizing. path of the custom food to create
 	var/junkiness = 0  //for junk food. used to lower human satiety.
@@ -93,12 +95,28 @@ All foods are distributed among various categories. Use common sense.
 	return ..()
 
 /// This proc handles the microwave component. Overwrite if you want special microwave results.
-/// By default, all food is microwavable. However, they will be microwaved into a bad recipe (burnt mess).
+/// Only dedicated microwave conversions attach the element; other dishes use their appliance or reheat.
 /obj/item/reagent_containers/food/snacks/proc/make_microwaveable()
+	if(raw_food_heat_method(type, cooked_type))
+		return // Raw dishes belong in their designated kitchen appliance.
 	if(!cooked_type)
-		AddElement(/datum/element/microwavable, /obj/item/reagent_containers/food/snacks/badrecipe, bad_recipe = TRUE)
-	else
-		AddElement(/datum/element/microwavable, cooked_type)
+		return // Finished food can be reheated without becoming a burnt mess.
+	AddElement(/datum/element/microwavable, cooked_type)
+
+#define MICROWAVE_REHEAT_TEMPERATURE (T0C + 80)
+
+/obj/item/reagent_containers/food/snacks/microwave_act(obj/machinery/microwave/microwave_source, mob/microwaver, randomize_pixel_offset)
+	var/heat_method = raw_food_heat_method(type, cooked_type)
+	if(heat_method)
+		if(microwaver)
+			to_chat(microwaver, span_warning(cooking_method_instructions(heat_method, direct = TRUE)))
+		return NONE
+	if(!cooked_type)
+		reagents.expose_temperature(MICROWAVE_REHEAT_TEMPERATURE)
+		return COMPONENT_MICROWAVE_SUCCESS
+	return ..()
+
+#undef MICROWAVE_REHEAT_TEMPERATURE
 
 ///This proc handles processable elements, overwrite this if you want to add behavior such as slicing, forking, spooning, whatever, to turn the item into something else
 /obj/item/reagent_containers/food/snacks/proc/make_processable()
@@ -221,6 +239,9 @@ All foods are distributed among various categories. Use common sense.
 
 /obj/item/reagent_containers/food/snacks/examine(mob/user)
 	. = ..()
+	var/direct_method = raw_food_heat_method(type, cooked_type)
+	if(direct_method)
+		. += span_notice(cooking_method_instructions(direct_method, direct = TRUE))
 	if(food_quality >= 70)
 		. += "It is of a high quality."
 	else

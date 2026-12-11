@@ -12,8 +12,8 @@
 	var/key = "zzdonatordatabaseprobe"
 	TEST_ASSERT(!(key in TIER_1_DONATORS) && !(key in TIER_2_DONATORS) && !(key in TIER_3_DONATORS), "Probe must not have legacy grants")
 	var/list/legacy_subscribers = TIER_1_DONATORS
-	var/list/legacy_sponsors = TIER_2_DONATORS
 	legacy_subscribers = legacy_subscribers.Copy()
+	var/list/legacy_sponsors = TIER_2_DONATORS
 	legacy_sponsors = legacy_sponsors.Copy()
 	GLOB.donator_db_roles = list()
 	GLOB.donator_db_roles[key] = "sponsor"

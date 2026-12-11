@@ -29834,7 +29834,7 @@
 /obj/machinery/power/apc/auto_name{
 	pixel_x = 30
 	},
-/obj/structure/table,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)
 "bwe" = (
@@ -29872,7 +29872,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
-/obj/structure/table,
+/obj/machinery/griddle,
 /obj/item/kitchen/rollingpin,
 /obj/item/book/manual/wiki/cooking_to_serve_man,
 /turf/open/floor/plasteel/cafeteria,

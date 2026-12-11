@@ -164,20 +164,35 @@ describe('message filter', () => {
     expect(renderer.messages[0].filterReason).toBeNull();
   });
 
-  test('a player is found by character name or by ckey', () => {
+  test('character names match in speech, emotes and LOOC, BYOND keys are ignored', () => {
     const renderer = createReadyRenderer();
-    renderer.setMessageFilter(filter({ filterNames: 'Боб, foobar' }));
+    renderer.setMessageFilter(filter({
+      filterNames: 'Боб, foobar', filterWords: 'foobar, спойлер',
+    }));
     renderer.processBatch([
       say('[Общий] Боб Смит', 'привет'),
       say('Бобби', 'привет'),
-      ooc('Foo Bar', 'привет'),
       { html: '<span class="emote"><b>Боб Смит</b> кивает.</span>' },
+      { html: '<span class="looc"><span class="prefix">LOOC:</span> '
+        + '<em>Боб Смит:</em> <span class="message">привет</span></span>' },
+      { html: '<font color="#6699cc"><b>'
+        + '(<a href="?_src_=holder;adminplayerobservefollow=1">FLW</a>) '
+        + '<span class="prefix">LOOC:</span> <em>foobar/Боб Смит:</em> '
+        + '<span class="message">привет</span></b></font>' },
+      { html: '<span class="looc">'
+        + '(<a href="?_src_=holder;adminplayerobservefollow=1">FLW</a>) '
+        + '<span class="prefix">LOOC:</span> <em>foobar/Ева:</em> '
+        + '<span class="message">привет</span></span>' },
+      ooc('Foo Bar', 'привет'),
+      ooc('foobar', 'привет'),
+      { html: '<font color="#002eb8"><b><span class="prefix">Antag OOC:</span> '
+        + '<em>foobar:</em> <span class="message">привет</span></b></font>' },
+      ooc('foobar', 'тут спойлер'),
     ]);
-    expect(renderer.messages.map(message => !!message.filterReason))
-      .toEqual([true, false, true, true]);
-    expect(renderer.messages[0].node
-      .querySelector('.ChatMessage__filteredLabel').textContent)
-      .toBe('скрыто (игрок Боб)');
+    expect(renderer.messages.map(message => message.filterReason)).toEqual([
+      'игрок Боб', null, 'игрок Боб', 'игрок Боб', 'игрок Боб', null,
+      null, null, null, 'слово «спойлер»',
+    ]);
   });
 
   test('hide mode removes the message without a line', () => {

@@ -1,11 +1,28 @@
 /datum/crafting_recipe/food
 	var/real_parts
+	/// NONE keeps a recipe on the table. Null chooses the default for its category.
+	var/cooking_method
+	/// More specific requirements are matched before their parent types.
+	var/list/cooking_requirements
 	category = CAT_FOOD
 	time = 5
 
 /datum/crafting_recipe/food/New()
+	. = ..()
 	real_parts = parts.Copy()
 	parts |= reqs
+	if(isnull(cooking_method))
+		cooking_method = default_cooking_method()
+	if(!cooking_method)
+		return
+	cooking_requirements = list()
+	for(var/requirement in reqs)
+		var/index = 1
+		for(var/other_requirement in cooking_requirements)
+			if(ispath(requirement, other_requirement))
+				break
+			index++
+		cooking_requirements.Insert(index, requirement)
 
 //////////////////////////////////////////FOOD MIXTURES////////////////////////////////////
 /datum/chemical_reaction/food

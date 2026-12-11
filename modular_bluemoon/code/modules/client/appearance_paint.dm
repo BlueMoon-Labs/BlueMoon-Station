@@ -224,8 +224,8 @@
 
 /proc/appearance_paint_accessory_parts()
 	var/static/list/parts = list(
-		"horns", "ears", "mam_ears",
-		"tail_human", "tail_lizard", "mam_tail", "xenotail",
+		"horns", "ears", "mam_ears", "xenohead",
+		"tail_human", "tail_lizard", "mam_tail", "xenotail", "taur",
 		"deco_wings", "wings", "insect_wings", "insect_markings",
 	)
 	return parts
@@ -242,7 +242,8 @@
 	appearance_paint_apply(sprite, paint, add_pixels)
 
 /proc/appearance_paint_matches(list/paint, mob/living/carbon/human/character, style)
-	return paint && paint["style"] == style && paint["species"] == "[character.dna.species.type]" && paint["model"] == (character.dna.features["body_model"] == FEMALE ? FEMALE : MALE) && !appearance_paint_banned(resolve_mob_ban_ckey(character))
+	// Рисунок привязан к виду и стилю части тела и сохраняется при смене пола или модели тела.
+	return paint && paint["style"] == style && paint["species"] == "[character.dna.species.type]" && !appearance_paint_banned(resolve_mob_ban_ckey(character))
 
 /proc/appearance_paint_record(list/paint, list/styles)
 	if(!islist(paint) || !istext(paint["style"]) || !styles?[paint["style"]] || !istext(paint["species"]) || !ispath(text2path(paint["species"]), /datum/species))

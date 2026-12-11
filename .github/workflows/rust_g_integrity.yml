@@ -1,4 +1,4 @@
-name: rust-g integrity
+name: Binary integrity
 
 on:
   pull_request:
@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify tracked DLLs
+      - name: Verify pinned release and tracked DLLs
         shell: bash
         env:
           # Update together from the official rust_g.dll release asset when bumping rust-g.
@@ -29,18 +29,23 @@ jobs:
           RUST_G_RELEASE: '7.1.0'
           RUST_G_DLL_SHA256: 'a28404dae18f77ab91ec3408c9584871d576bd62c72a982412cb0acc3763c0bb'
         run: |
+          # Read the pins as data instead of sourcing a script from the PR.
+          release=$(git show HEAD:dependencies.sh | sed -n 's/^export RUST_G_VERSION=//p')
+          if [[ "$release" != "$RUST_G_RELEASE" ]]; then
+            echo '::error::Update the official rust_g.dll checksum for the version in dependencies.sh.'
+            exit 1
+          fi
+          dll_sha256=$(git show HEAD:dependencies.sh | sed -n 's/^export RUST_G_DLL_SHA256=//p')
+          if [[ "$dll_sha256" != "$RUST_G_DLL_SHA256" ]]; then
+            echo '::error::RUST_G_DLL_SHA256 in dependencies.sh must match this workflow.'
+            exit 1
+          fi
+
           dll_paths="$RUNNER_TEMP/rust-g-dll-paths"
           git ls-files -z -- ':(icase,glob)**/rust_g.dll' > "$dll_paths"
           if [[ ! -s "$dll_paths" ]]; then
             echo 'No tracked rust_g.dll files.'
             exit 0
-          fi
-
-          # Read the version as data instead of sourcing a script from the PR.
-          release=$(git show HEAD:dependencies.sh | sed -n 's/^export RUST_G_VERSION=//p')
-          if [[ "$release" != "$RUST_G_RELEASE" ]]; then
-            echo '::error::Update the official rust_g.dll checksum for the version in dependencies.sh.'
-            exit 1
           fi
 
           while IFS= read -r -d '' dll; do
@@ -55,3 +60,18 @@ jobs:
             fi
             printf 'Verified %q against tgstation/rust-g %s.\n' "$dll" "$RUST_G_RELEASE"
           done < "$dll_paths"
+
+  binaries:
+    name: Verify tracked binaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Every PE/ELF/Mach-O file and every file with an executable extension must match
+      # .github/binary_checksums.txt; the script reads committed blobs, not the working tree.
+      - name: Verify executables against the checksum manifest
+        run: python3 tools/ci/verify_binaries.py
+

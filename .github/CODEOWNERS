@@ -1,40 +1,227 @@
-# This list auto requests reviews from the specified org members
-# when a PR that modifies the file in question is opened
-# This list is alphabetized by User -> Filename KEEP IT THAT WAY
-# In the event that multiple org members are to be informed of changes
-# to the same file or dir, add them to the end under Multiple Owners
+# Code owners: changes to these paths need an approving review from the owner
+# (enforced by the "Protect master" ruleset, rule require_code_owner_review).
+# The last matching line wins. CODEOWNERS patterns are case-sensitive, so extensions
+# are listed in every letter case.
 
-#deathride58
-/modular_citadel/ @deathride58
-
-#LetterJay 
-/modular_citadel/code/modules/client/loadout/__donator.dm @LetterJay 
-/SQL/database_changelog.txt @LetterJay
-
-# bobbahbrown
-/code/datums/chatmessage.dm @bobbahbrown
-
-# Repository security. Keep these last so they override broader path owners.
+# Repository automation, rulesets, this file and the checksum manifest
 /.github/ @SmiLeYre
-/dependencies.sh @SmiLeYre
-# CODEOWNERS patterns are case-sensitive and do not support character classes.
-*.dll @SmiLeYre
-*.dlL @SmiLeYre
-*.dLl @SmiLeYre
-*.dLL @SmiLeYre
-*.Dll @SmiLeYre
-*.DlL @SmiLeYre
-*.DLl @SmiLeYre
+
+# Native code and other executables: any new or changed file must also match
+# .github/binary_checksums.txt (tools/ci/verify_binaries.py)
 *.DLL @SmiLeYre
-*.so @SmiLeYre
-*.sO @SmiLeYre
-*.So @SmiLeYre
+*.DLl @SmiLeYre
+*.DlL @SmiLeYre
+*.Dll @SmiLeYre
+*.dLL @SmiLeYre
+*.dLl @SmiLeYre
+*.dlL @SmiLeYre
+*.dll @SmiLeYre
 *.SO @SmiLeYre
-*.exe @SmiLeYre
-*.exE @SmiLeYre
-*.eXe @SmiLeYre
-*.eXE @SmiLeYre
-*.Exe @SmiLeYre
-*.ExE @SmiLeYre
-*.EXe @SmiLeYre
+*.So @SmiLeYre
+*.sO @SmiLeYre
+*.so @SmiLeYre
 *.EXE @SmiLeYre
+*.EXe @SmiLeYre
+*.ExE @SmiLeYre
+*.Exe @SmiLeYre
+*.eXE @SmiLeYre
+*.eXe @SmiLeYre
+*.exE @SmiLeYre
+*.exe @SmiLeYre
+*.DYLIB @SmiLeYre
+*.DYLIb @SmiLeYre
+*.DYLiB @SmiLeYre
+*.DYLib @SmiLeYre
+*.DYlIB @SmiLeYre
+*.DYlIb @SmiLeYre
+*.DYliB @SmiLeYre
+*.DYlib @SmiLeYre
+*.DyLIB @SmiLeYre
+*.DyLIb @SmiLeYre
+*.DyLiB @SmiLeYre
+*.DyLib @SmiLeYre
+*.DylIB @SmiLeYre
+*.DylIb @SmiLeYre
+*.DyliB @SmiLeYre
+*.Dylib @SmiLeYre
+*.dYLIB @SmiLeYre
+*.dYLIb @SmiLeYre
+*.dYLiB @SmiLeYre
+*.dYLib @SmiLeYre
+*.dYlIB @SmiLeYre
+*.dYlIb @SmiLeYre
+*.dYliB @SmiLeYre
+*.dYlib @SmiLeYre
+*.dyLIB @SmiLeYre
+*.dyLIb @SmiLeYre
+*.dyLiB @SmiLeYre
+*.dyLib @SmiLeYre
+*.dylIB @SmiLeYre
+*.dylIb @SmiLeYre
+*.dyliB @SmiLeYre
+*.dylib @SmiLeYre
+*.PYD @SmiLeYre
+*.PYd @SmiLeYre
+*.PyD @SmiLeYre
+*.Pyd @SmiLeYre
+*.pYD @SmiLeYre
+*.pYd @SmiLeYre
+*.pyD @SmiLeYre
+*.pyd @SmiLeYre
+*.NODE @SmiLeYre
+*.NODe @SmiLeYre
+*.NOdE @SmiLeYre
+*.NOde @SmiLeYre
+*.NoDE @SmiLeYre
+*.NoDe @SmiLeYre
+*.NodE @SmiLeYre
+*.Node @SmiLeYre
+*.nODE @SmiLeYre
+*.nODe @SmiLeYre
+*.nOdE @SmiLeYre
+*.nOde @SmiLeYre
+*.noDE @SmiLeYre
+*.noDe @SmiLeYre
+*.nodE @SmiLeYre
+*.node @SmiLeYre
+*.JAR @SmiLeYre
+*.JAr @SmiLeYre
+*.JaR @SmiLeYre
+*.Jar @SmiLeYre
+*.jAR @SmiLeYre
+*.jAr @SmiLeYre
+*.jaR @SmiLeYre
+*.jar @SmiLeYre
+*.MSI @SmiLeYre
+*.MSi @SmiLeYre
+*.MsI @SmiLeYre
+*.Msi @SmiLeYre
+*.mSI @SmiLeYre
+*.mSi @SmiLeYre
+*.msI @SmiLeYre
+*.msi @SmiLeYre
+*.SYS @SmiLeYre
+*.SYs @SmiLeYre
+*.SyS @SmiLeYre
+*.Sys @SmiLeYre
+*.sYS @SmiLeYre
+*.sYs @SmiLeYre
+*.syS @SmiLeYre
+*.sys @SmiLeYre
+*.SCR @SmiLeYre
+*.SCr @SmiLeYre
+*.ScR @SmiLeYre
+*.Scr @SmiLeYre
+*.sCR @SmiLeYre
+*.sCr @SmiLeYre
+*.scR @SmiLeYre
+*.scr @SmiLeYre
+
+# Archives can carry executables past the checksum check: review what is inside
+*.ZIP @SmiLeYre
+*.ZIp @SmiLeYre
+*.ZiP @SmiLeYre
+*.Zip @SmiLeYre
+*.zIP @SmiLeYre
+*.zIp @SmiLeYre
+*.ziP @SmiLeYre
+*.zip @SmiLeYre
+*.7Z @SmiLeYre
+*.7z @SmiLeYre
+*.RAR @SmiLeYre
+*.RAr @SmiLeYre
+*.RaR @SmiLeYre
+*.Rar @SmiLeYre
+*.rAR @SmiLeYre
+*.rAr @SmiLeYre
+*.raR @SmiLeYre
+*.rar @SmiLeYre
+*.GZ @SmiLeYre
+*.Gz @SmiLeYre
+*.gZ @SmiLeYre
+*.gz @SmiLeYre
+*.TGZ @SmiLeYre
+*.TGz @SmiLeYre
+*.TgZ @SmiLeYre
+*.Tgz @SmiLeYre
+*.tGZ @SmiLeYre
+*.tGz @SmiLeYre
+*.tgZ @SmiLeYre
+*.tgz @SmiLeYre
+*.XZ @SmiLeYre
+*.Xz @SmiLeYre
+*.xZ @SmiLeYre
+*.xz @SmiLeYre
+*.CAB @SmiLeYre
+*.CAb @SmiLeYre
+*.CaB @SmiLeYre
+*.Cab @SmiLeYre
+*.cAB @SmiLeYre
+*.cAb @SmiLeYre
+*.caB @SmiLeYre
+*.cab @SmiLeYre
+
+# Scripts that run on developer machines, CI runners or the game server
+*.BAT @SmiLeYre
+*.BAt @SmiLeYre
+*.BaT @SmiLeYre
+*.Bat @SmiLeYre
+*.bAT @SmiLeYre
+*.bAt @SmiLeYre
+*.baT @SmiLeYre
+*.bat @SmiLeYre
+*.CMD @SmiLeYre
+*.CMd @SmiLeYre
+*.CmD @SmiLeYre
+*.Cmd @SmiLeYre
+*.cMD @SmiLeYre
+*.cMd @SmiLeYre
+*.cmD @SmiLeYre
+*.cmd @SmiLeYre
+*.PS1 @SmiLeYre
+*.Ps1 @SmiLeYre
+*.pS1 @SmiLeYre
+*.ps1 @SmiLeYre
+*.PSM1 @SmiLeYre
+*.PSm1 @SmiLeYre
+*.PsM1 @SmiLeYre
+*.Psm1 @SmiLeYre
+*.pSM1 @SmiLeYre
+*.pSm1 @SmiLeYre
+*.psM1 @SmiLeYre
+*.psm1 @SmiLeYre
+*.SH @SmiLeYre
+*.Sh @SmiLeYre
+*.sH @SmiLeYre
+*.sh @SmiLeYre
+*.VBS @SmiLeYre
+*.VBs @SmiLeYre
+*.VbS @SmiLeYre
+*.Vbs @SmiLeYre
+*.vBS @SmiLeYre
+*.vBs @SmiLeYre
+*.vbS @SmiLeYre
+*.vbs @SmiLeYre
+/Build.sh @SmiLeYre
+/Build.bat @SmiLeYre
+/Dockerfile @SmiLeYre
+/dependencies.sh @SmiLeYre
+
+# Build, CI and server tooling
+/tools/ci/ @SmiLeYre
+/tools/build/ @SmiLeYre
+/tools/bootstrap/ @SmiLeYre
+/tools/LinuxOneShot/ @SmiLeYre
+/tgstation-server/ @SmiLeYre
+
+# Package managers and lockfiles: a changed dependency runs code on every machine that installs it
+/tgui/package.json @SmiLeYre
+/tgui/yarn.lock @SmiLeYre
+/tgui/.yarnrc.yml @SmiLeYre
+/tgui/.yarn/ @SmiLeYre
+requirements*.txt @SmiLeYre
+
+# Editor and git settings that can run commands or change how files are checked out
+/.vscode/ @SmiLeYre
+/.gitattributes @SmiLeYre
+/.gitmodules @SmiLeYre

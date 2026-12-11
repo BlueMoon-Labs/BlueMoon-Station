@@ -87455,12 +87455,7 @@
 /turf/open/floor/plasteel/dark,
 /area/service/bar)
 "pbm" = (
-/obj/structure/table/reinforced,
-/obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
-	pixel_x = -3;
-	pixel_y = 5
-	},
+/obj/machinery/oven/range,
 /obj/effect/turf_decal/bot/yellow,
 /turf/open/floor/plasteel,
 /area/service/kitchen)
@@ -127714,7 +127709,7 @@
 /turf/open/floor/plasteel/freezer,
 /area/security/prison/shower)
 "xyw" = (
-/obj/structure/table/reinforced,
+/obj/machinery/griddle,
 /obj/effect/turf_decal/bot/yellow,
 /turf/open/floor/plasteel,
 /area/service/kitchen)

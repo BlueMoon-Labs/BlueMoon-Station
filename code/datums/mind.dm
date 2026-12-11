@@ -140,6 +140,9 @@
 	var/list/headshot_links = list()
 	var/list/headshot_naked_links = list()
 	var/syndimatic_owner_account
+	var/syndimatic_character_id
+	var/list/syndimatic_owner_link
+	var/syndimatic_shared_post_limit
 
 /datum/mind/New(key)
 	skill_holder = new(src)
