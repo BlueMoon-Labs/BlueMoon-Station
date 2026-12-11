@@ -242,6 +242,7 @@
 #include "chem_dispenser_payload.dm"
 #include "client_connect_probe.dm"
 #include "climbing_hook.dm"
+#include "cloak_concealment.dm"
 #include "connect_probe_attribution.dm"
 #include "roundstart_handoff_probe.dm"
 #include "title_splash_icon.dm"

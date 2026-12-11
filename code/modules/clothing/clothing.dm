@@ -88,6 +88,11 @@
 
 /obj/item/clothing/Initialize(mapload)
 	. = ..()
+	if(can_conceal)
+		// Preserve subtype actions, including the hood toggle.
+		new /datum/action/item_action/cloak_concealment/back(src)
+		new /datum/action/item_action/cloak_concealment/tail(src)
+		new /datum/action/item_action/cloak_concealment/wings(src)
 	if((clothing_flags & VOICEBOX_TOGGLABLE))
 		actions_types += /datum/action/item_action/toggle_voice_box
 	if(ispath(pocket_storage_component_path))

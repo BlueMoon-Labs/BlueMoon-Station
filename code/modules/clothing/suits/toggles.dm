@@ -33,6 +33,8 @@
 	ToggleHood()
 
 /obj/item/clothing/suit/hooded/item_action_slot_check(slot, mob/user, datum/action/A)
+	if(istype(A, /datum/action/item_action/cloak_concealment))
+		return ..()
 	if(slot == ITEM_SLOT_OCLOTHING || slot == ITEM_SLOT_NECK)
 		return TRUE
 
