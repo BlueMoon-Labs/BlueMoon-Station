@@ -296,7 +296,7 @@
 	progress = 0
 	smelt_fuel_quality = batch_fuel_quality
 	cycle_time = max(5, recipe.time / 20) * part_speed * (1 - (smelt_fuel_quality * 0.08))
-	temperature = 250
+	temperature = max(temperature, 250)
 	target_temperature = 680 + (recipe.difficulty * 60)
 	draft = 1
 	thermal_quality = 0
