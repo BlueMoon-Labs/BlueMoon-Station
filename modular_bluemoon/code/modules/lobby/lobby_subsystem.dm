@@ -1,7 +1,9 @@
 SUBSYSTEM_DEF(title_bm)
 	name = "BlueMoon Title Screen"
-	flags = SS_NO_FIRE
+	flags = SS_BACKGROUND
 	init_order = INIT_ORDER_TITLE - 1
+	runlevels = RUNLEVEL_LOBBY | RUNLEVELS_DEFAULT
+	wait = BM_LOBBY_IMAGE_ROTATION_INTERVAL
 
 	var/current_image
 	var/list/sfw_images = list()
@@ -67,6 +69,22 @@ SUBSYSTEM_DEF(title_bm)
 	_build_static_html()
 
 	return ..()
+
+/datum/controller/subsystem/title_bm/fire(resumed)
+	if(!SSticker || SSticker.current_state < GAME_STATE_PREGAME || !length(GLOB.new_player_list))
+		return
+	var/old_sfw_image = current_sfw_image
+	var/old_nsfw_image = current_nsfw_image
+	_rotate_current_images()
+	if(current_sfw_image == old_sfw_image && current_nsfw_image == old_nsfw_image)
+		return
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		if(!player.client || !player.bm_lobby_ready || player.spawning || player.new_character)
+			continue
+		// Админское медиа остаётся на экране; игроки с отключённым медиа видят ротацию.
+		if((current_image || current_video_payload) && (!player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg))
+			continue
+		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_background))
 
 /datum/controller/subsystem/title_bm/Destroy()
 	UnregisterSignal(SSticker, list(COMSIG_TICKER_ENTER_PREGAME, COMSIG_TICKER_ENTER_SETTING_UP))
@@ -151,12 +169,16 @@ SUBSYSTEM_DEF(title_bm)
 	return pick(pool)
 
 /datum/controller/subsystem/title_bm/proc/_rotate_current_images()
-	if(LAZYLEN(sfw_images))
-		current_sfw_image = pick(sfw_images)
-	if(LAZYLEN(nsfw_images))
-		current_nsfw_image = pick(nsfw_images)
-	else
-		current_nsfw_image = current_sfw_image
+	current_sfw_image = _pick_next_image(sfw_images, current_sfw_image)
+	current_nsfw_image = _pick_next_image(nsfw_images, current_nsfw_image) || current_sfw_image
+
+/datum/controller/subsystem/title_bm/proc/_pick_next_image(list/images, previous_image)
+	if(!LAZYLEN(images))
+		return null
+	if(length(images) == 1)
+		return images[1]
+	var/list/candidates = images - previous_image
+	return length(candidates) ? pick(candidates) : images[1]
 
 /datum/controller/subsystem/title_bm/proc/set_video(payload)
 	current_video_payload = payload
@@ -245,8 +267,9 @@ SUBSYSTEM_DEF(title_bm)
 
 /datum/controller/subsystem/title_bm/proc/_on_enter_pregame()
 	SIGNAL_HANDLER
-	_rotate_current_images()  // выбираем случайную картинку один раз при старте прегейма
+	_rotate_current_images()
 	change_image(null)
+	update_nextfire(TRUE)
 	if(SSticker?.login_music)
 		for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
 			if(!player.bm_lobby_ready || !player.client || player.bm_lobby_music_path)
