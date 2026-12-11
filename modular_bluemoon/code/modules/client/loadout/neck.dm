@@ -67,3 +67,38 @@
 /datum/gear/neck/aristocratic_uniform_cape
 	name = "Aristocratic uniform cape"
 	path = /obj/item/clothing/neck/bm/aristocratic_uniform_cape
+
+/datum/gear/neck/xylix_cloak
+	name = "Antique Xylix Cloak (Colorable)"
+	path = /obj/item/clothing/neck/cloak/xylix
+	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
+	loadout_initial_colors = list("#787878", "#ABE2DC", "#F5D54A")
+	item_icon_state = "xylixcloak_preview"
+
+/datum/gear/neck/antique_short_cloak
+	name = "Antique Short Cloak (Colorable)"
+	path = /obj/item/clothing/neck/cloak/antique_short
+	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
+	loadout_initial_colors = list("#777777", "#FFFFCC", "#66FFFF")
+	item_icon_state = "shortcloak_preview"
+
+/datum/gear/neck/antique_seecloak
+	name = "Antique Seecloak (Colorable)"
+	path = /obj/item/clothing/neck/cloak/antique_see
+	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
+	loadout_initial_colors = list("#4D4D4D", "#FFFF99")
+	item_icon_state = "seecloak_preview"
+
+/datum/gear/neck/antique_seecloak_trimmed
+	name = "Antique Seecloak, Trimmed (Colorable)"
+	path = /obj/item/clothing/neck/cloak/antique_see/trimmed
+	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
+	loadout_initial_colors = list("#4D4D4D", "#FFFF99")
+	item_icon_state = "seecloak_trimonly_preview"
+
+/datum/gear/neck/antique_matron_cloak
+	name = "Antique Matron Cloak (Colorable)"
+	path = /obj/item/clothing/neck/cloak/antique_matron
+	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
+	loadout_initial_colors = list("#777777", "#FFFFCC", "#66FFFF")
+	item_icon_state = "matroncloak_preview"
