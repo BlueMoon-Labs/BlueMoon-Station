@@ -275,6 +275,7 @@
 				CL_suit.taur_types_icon_whitelist = PCL_suit.taur_types_icon_whitelist.Copy()
 				CL_suit.taur_mob_worn_overlay = PCL_suit.taur_mob_worn_overlay
 
+		CL.set_cloak_concealment_available(PCL.can_conceal)
 		qdel(PCL)
 	chameleon_item.update_icon()
 	on_change?.Invoke(picked_item)
@@ -678,6 +679,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/stamp/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/neck/cloak/chameleon)
 	name = "black tie"
+	can_conceal = FALSE // Enabled when its selected disguise is a cloak.
 	desc = "A neosilk clip-on tie."
 	icon = 'icons/obj/clothing/neck.dmi'
 	icon_state = "blacktie"

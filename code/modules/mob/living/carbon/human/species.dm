@@ -1009,7 +1009,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/datum/action/found_action = search_coiling_action(H)
 	grant_of_remove_coiling_action(H, found_action, tauric)
 
+	var/obj/item/clothing/neck_cloak = H.wear_neck
+	var/obj/item/clothing/suit_cloak = H.wear_suit
 	for(var/mutant_part in mutant_bodyparts)
+		if((istype(neck_cloak) && neck_cloak.conceals_mutant_part(mutant_part)) || (istype(suit_cloak) && suit_cloak.conceals_mutant_part(mutant_part)))
+			bodyparts_to_add -= mutant_part
+			continue
 		var/reference_list = GLOB.mutant_reference_list[mutant_part]
 		if(reference_list)
 			var/datum/sprite_accessory/S
