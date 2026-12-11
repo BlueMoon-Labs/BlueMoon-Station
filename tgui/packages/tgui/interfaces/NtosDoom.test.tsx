@@ -17,7 +17,11 @@ beforeEach(() => {
   jest.mocked(readWad).mockResolvedValue(undefined);
   jest.mocked(readSaves).mockResolvedValue([]);
   jest.mocked(writeSaves).mockResolvedValue([]);
-  (global as any).Byond = { winset: jest.fn(), topic: jest.fn() };
+  (global as any).Byond = {
+    winset: jest.fn(),
+    winget: jest.fn().mockResolvedValue(undefined),
+    topic: jest.fn(),
+  };
 });
 
 const setup = (arcade = false) => {
@@ -97,4 +101,45 @@ test('only the current engine frame can persist bounded native save slots', asyn
   expect(writeSaves).toHaveBeenCalledWith('doom-shareware-1.9', [
     { name: 'doomsav0.dsg', bytes: save.bytes },
   ]);
+});
+
+test.each([false, true])('cabinet playtime respects pauses with arcade=%s', async (arcade) => {
+  const ui = setup(arcade);
+  const topic = (global as any).Byond.topic;
+  const playingCalls = () =>
+    topic.mock.calls.filter(([message]) => message.type === 'act/playing').length;
+  const play = ui.getByRole('button', { name: 'Играть в DOOM Shareware' });
+  await waitFor(() => expect(play.getAttribute('aria-disabled')).toBeNull());
+  fireEvent.click(play);
+  await waitFor(() =>
+    expect(ui.container.querySelector('iframe')).not.toBeNull()
+  );
+  expect(playingCalls()).toBe(0);
+  const source = ui.container.querySelector('iframe')!.contentWindow!;
+  const send = (data: object) =>
+    act(() => {
+      window.dispatchEvent(new MessageEvent('message', { source, data }));
+    });
+  jest.useFakeTimers();
+  try {
+    send({ doom: 'running' });
+    expect(playingCalls()).toBe(arcade ? 1 : 0);
+    act(() => jest.advanceTimersByTime(10000));
+    expect(playingCalls()).toBe(arcade ? 2 : 0);
+    send({ doom: 'paused', value: true });
+    if (arcade) {
+      expect(topic).toHaveBeenLastCalledWith(
+        expect.objectContaining({ type: 'act/stop_playing' })
+      );
+    }
+    act(() => jest.advanceTimersByTime(30000));
+    expect(playingCalls()).toBe(arcade ? 2 : 0);
+    send({ doom: 'paused', value: false });
+    expect(playingCalls()).toBe(arcade ? 3 : 0);
+    ui.unmount();
+    act(() => jest.advanceTimersByTime(30000));
+    expect(playingCalls()).toBe(arcade ? 3 : 0);
+  } finally {
+    jest.useRealTimers();
+  }
 });

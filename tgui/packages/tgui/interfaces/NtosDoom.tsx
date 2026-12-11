@@ -14,16 +14,23 @@ import {
 } from './NtosDoom/storage';
 import { MAX_WAD_SIZE, validateWad, wadFilename } from './NtosDoom/wad';
 
-type Data = { arcade?: boolean | number };
+type Data = { arcade?: boolean | number; prize_interval?: number };
 type Session = { wad?: DoomWad; saves: DoomSave[]; id: string };
 
 export const NtosDoom = () => {
   const { data } = useBackend<Data>();
   // Switching between a cabinet and a PDA starts a fresh interface session.
-  return <DoomApplication key={String(!!data.arcade)} arcade={!!data.arcade} />;
+  return (
+    <DoomApplication
+      key={String(!!data.arcade)}
+      arcade={!!data.arcade}
+      prize_interval={data.prize_interval}
+    />
+  );
 };
 
-const DoomApplication = ({ arcade }: Data) => {
+const DoomApplication = ({ arcade, prize_interval }: Data) => {
+  const { act } = useBackend<Data>();
   const frame = useRef<HTMLIFrameElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [wad, setWad] = useState<DoomWad>();
@@ -39,6 +46,17 @@ const DoomApplication = ({ arcade }: Data) => {
   const title = 'DOOM';
   const GameWindow = arcade ? Window : NtosWindow;
   const GameContent = arcade ? Window.Content : NtosWindow.Content;
+  const reportPlaytime = !!arcade && !!session && running && !paused;
+
+  useEffect(() => {
+    if (!reportPlaytime) return;
+    act('playing');
+    const timer = setInterval(() => act('playing'), 10000);
+    return () => {
+      clearInterval(timer);
+      act('stop_playing');
+    };
+  }, [act, reportPlaytime]);
 
   useEffect(() => {
     let alive = true;
@@ -203,6 +221,12 @@ const DoomApplication = ({ arcade }: Data) => {
       <GameContent scrollable>
         {error && <NoticeBox danger>{error}</NoticeBox>}
         {storageWarning && <NoticeBox warning>{storageWarning}</NoticeBox>}
+        {!!arcade && (
+          <NoticeBox>
+            Приз за каждые {(prize_interval || 180) / 60} минуты игры.
+            Пауза окна и время в меню приложения не учитываются.
+          </NoticeBox>
+        )}
         <Section title={title}>
           {session ? (
             <>
