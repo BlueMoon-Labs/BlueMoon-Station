@@ -11,6 +11,9 @@
 	resistance_flags = FIRE_PROOF
 	var/max_ingredients = 24
 	var/obj/item/reagent_containers/food/snacks/cooked_dish
+	/// Each portion consumes a full set of recipe ingredients.
+	var/list/obj/item/reagent_containers/food/snacks/cooked_portions = list()
+	var/max_portions = 6
 	var/seconds_heated = 0
 	var/recipe_checked = FALSE
 	var/cooking_batch = FALSE
@@ -19,11 +22,11 @@
 /obj/item/reagent_containers/glass/soup_pot/examine(mob/user)
 	. = ..()
 	. += examine_contents()
-	. += span_notice("Второе действие пустой рукой достаёт последний ингредиент. Второе действие с пустой миской разливает готовое блюдо.")
+	. += span_notice("Можно сварить до [max_portions] порций за один цикл: положите несколько полных наборов ингредиентов. ПКМ пустой рукой достаёт последний ингредиент. Пустая миска разливает готовое блюдо.")
 
 /obj/item/reagent_containers/glass/soup_pot/proc/examine_contents()
 	if(cooked_dish)
-		return span_notice("В кастрюле готовое блюдо: [cooked_dish.name]. Подайте его в пустой миске.")
+		return span_notice("В кастрюле готовое блюдо: [cooked_dish.name]. Осталось порций: [length(cooked_portions)]. Подайте в пустой миске.")
 	if(length(contents) || reagents.total_volume)
 		return span_notice("В кастрюле: [length(contents) ? english_list(contents) : "нет твёрдых ингредиентов"]; жидкости [round(reagents.total_volume, 0.1)] ед.")
 	return span_notice("Кастрюля пуста.")
@@ -35,7 +38,10 @@
 /obj/item/reagent_containers/glass/soup_pot/Exited(atom/movable/gone, direction)
 	. = ..()
 	if(gone == cooked_dish)
-		cooked_dish = null
+		cooked_portions -= gone
+		cooked_dish = length(cooked_portions) ? cooked_portions[1] : null
+	else
+		cooked_portions -= gone
 	contents_changed()
 
 /obj/item/reagent_containers/glass/soup_pot/on_reagent_change(changetype)
@@ -56,6 +62,8 @@
 	return list()
 
 /obj/item/reagent_containers/glass/soup_pot/attackby(obj/item/item, mob/user, params)
+	if(cooked_dish && istype(item, /obj/item/reagent_containers/glass/bowl))
+		return altattackby(item, user, params)
 	if(load_ingredient(item, user))
 		return TRUE
 	return ..()
@@ -63,6 +71,8 @@
 /obj/item/reagent_containers/glass/soup_pot/proc/load_ingredient(obj/item/item, mob/user, on_stove = FALSE)
 	if(user.a_intent == INTENT_HARM)
 		return FALSE
+	if(cooked_dish && istype(item, /obj/item/reagent_containers/glass/bowl))
+		return altattackby(item, user)
 	if(istype(item, /obj/item/reagent_containers) && item.is_drainable())
 		var/obj/item/reagent_containers/container = item
 		if(!on_stove)
@@ -156,25 +166,38 @@
 		load_recipes()
 	var/datum/crafting_recipe/food/best_recipe
 	var/list/best_plan
+	var/best_batches = 0
 	var/list/liquids = list(reagents)
 	for(var/datum/crafting_recipe/food/recipe as anything in pot_recipes)
 		if(!recipe.always_availible && !(recipe.type in cook?.mind?.learned_recipes))
 			continue
 		if(best_recipe && length(recipe.reqs) < length(best_recipe.reqs))
 			continue
-		var/list/plan = recipe.plan_cooking(cook, contents, liquids, in_pot = TRUE)
+		var/list/plan
+		var/batches = max_portions
+		while(batches > 0)
+			plan = recipe.plan_cooking(cook, contents, liquids, in_pot = TRUE, batches = batches)
+			if(plan)
+				break
+			batches--
 		if(!plan)
 			continue
 		if(best_recipe && length(recipe.reqs) == length(best_recipe.reqs) && plan["exact_matches"] <= best_plan["exact_matches"])
 			continue
 		best_recipe = recipe
 		best_plan = plan
+		best_batches = batches
 	if(!best_recipe)
 		balloon_alert_to_viewers("состав не подходит для супа")
 		return FALSE
 	cooking_batch = TRUE
-	var/list/ingredients = best_recipe.take_cooking_ingredients(best_plan, src)
-	cooked_dish = best_recipe.finish_cooking(src, ingredients, cook?.mind ? REF(cook.mind) : null)
+	for(var/batch in 1 to best_batches)
+		// The scaled reservation proved that every portion fits. Consume one at a
+		// time to preserve the original recipe's nutrition and ingredient parts.
+		var/list/portion_plan = best_recipe.plan_cooking(cook, contents - cooked_portions, liquids, in_pot = TRUE, allow_extra = TRUE)
+		var/list/ingredients = best_recipe.take_cooking_ingredients(portion_plan, src)
+		cooked_portions += best_recipe.finish_cooking(src, ingredients, cook?.mind ? REF(cook.mind) : null)
+	cooked_dish = cooked_portions[1]
 	cooking_batch = FALSE
 	playsound(src, 'sound/machines/ding.ogg', 35, TRUE)
 	balloon_alert_to_viewers("блюдо готово")

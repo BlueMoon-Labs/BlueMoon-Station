@@ -95,12 +95,24 @@ All foods are distributed among various categories. Use common sense.
 	return ..()
 
 /// This proc handles the microwave component. Overwrite if you want special microwave results.
-/// By default, all food is microwavable. However, they will be microwaved into a bad recipe (burnt mess).
+/// Only dedicated microwave conversions attach the element; other dishes use their appliance or reheat.
 /obj/item/reagent_containers/food/snacks/proc/make_microwaveable()
+	if(raw_food_heat_method(type, cooked_type))
+		return // Raw dishes belong in their designated kitchen appliance.
 	if(!cooked_type)
-		AddElement(/datum/element/microwavable, /obj/item/reagent_containers/food/snacks/badrecipe, bad_recipe = TRUE)
+		return // Finished food can be reheated without becoming a burnt mess.
 	else
 		AddElement(/datum/element/microwavable, cooked_type)
+
+/obj/item/reagent_containers/food/snacks/microwave_act(obj/machinery/microwave/microwave_source, mob/microwaver, randomize_pixel_offset)
+	if(raw_food_heat_method(type, cooked_type))
+		if(microwaver)
+			to_chat(microwaver, span_warning(cooking_method_instructions(raw_food_heat_method(type, cooked_type), direct = TRUE)))
+		return NONE
+	if(!cooked_type)
+		reagents.expose_temperature(T0C + 80)
+		return COMPONENT_MICROWAVE_SUCCESS
+	return ..()
 
 ///This proc handles processable elements, overwrite this if you want to add behavior such as slicing, forking, spooning, whatever, to turn the item into something else
 /obj/item/reagent_containers/food/snacks/proc/make_processable()

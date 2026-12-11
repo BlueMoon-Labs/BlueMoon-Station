@@ -13,6 +13,7 @@
 	var/max_items = 8
 	var/list/obj/item/griddle_items = list()
 	var/datum/looping_sound/grill/grill_loop
+	var/steam_cooldown = 0
 
 /obj/machinery/griddle/Initialize(mapload)
 	. = ..()
@@ -70,7 +71,7 @@
 		. += span_notice("<b>Нагрев включён.</b> [length(griddle_items) ? "Блюда на поверхности готовятся." : "Поверхность готова к жарке. Положите на неё продукты."]")
 	else
 		. += span_notice("<b>Нагрев выключен.</b> Блюда на поверхности не готовятся.")
-	. += span_notice("ПКМ пустой рукой включает и выключает нагрев, ЛКМ пустой рукой снимает блюдо. Противнем можно загрузить сразу несколько блюд, а ПКМ с противнем — снять их.")
+	. += span_notice("ПКМ пустой рукой открывает меню управления нагревом и снятия блюд. ЛКМ пустой рукой снимает блюдо. Противнем можно загрузить сразу несколько блюд, а ПКМ с противнем — снять их.")
 	if(length(griddle_items))
 		. += span_notice("На поверхности: [english_list(griddle_items)].")
 
@@ -94,6 +95,10 @@
 	if(!on || !anchored || !is_operational() || !length(griddle_items))
 		update_heating()
 		return machine_sleep()
+	steam_cooldown -= delta_time
+	if(steam_cooldown <= 0)
+		steam_cooldown = 3
+		new /obj/effect/temp_visual/cooking_steam(get_turf(src), 0, 18)
 	for(var/obj/item/food as anything in griddle_items.Copy())
 		if(food.loc != src)
 			continue
@@ -140,9 +145,26 @@
 	return TRUE
 
 /obj/machinery/griddle/secondary_action_hint(mob/living/user, obj/item/held_item)
-	return on ? "Выключить нагрев" : "Включить нагрев"
+	return "Управление готовкой"
 
 /obj/machinery/griddle/alt_attack_hand(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK) || panel_open)
+		return TRUE
+	var/heat_action = on ? "Выключить нагрев" : "Включить нагрев"
+	var/list/options = list()
+	options[heat_action] = image('icons/mob/radial.dmi', "radial_use")
+	if(length(griddle_items))
+		options["Снять блюдо"] = image('icons/mob/radial.dmi', "radial_eject")
+	var/choice = show_radial_menu(user, src, options, require_near = TRUE)
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK) || panel_open)
+		return TRUE
+	if(choice == heat_action)
+		toggle_heat(user)
+	else if(choice == "Снять блюдо")
+		on_attack_hand(user)
+	return TRUE
+
+/obj/machinery/griddle/proc/toggle_heat(mob/user)
 	if(!anchored)
 		balloon_alert(user, "гриль не закреплён!")
 		return TRUE

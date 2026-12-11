@@ -55,6 +55,7 @@
 	//make space and tranfer reagents if it has any, also let any bad result handle removing or converting the transferred reagents on its own terms
 	if(result.reagents && source.reagents && !bad_recipe)
 		result.reagents.clear_reagents()
+		result.reagents.maximum_volume = max(result.reagents.maximum_volume, source.reagents.total_volume)
 		source.reagents.trans_to(result, source.reagents.total_volume)
 		if(added_reagents) // Add any new reagents that should be added
 			result.reagents.add_reagent_list(added_reagents)

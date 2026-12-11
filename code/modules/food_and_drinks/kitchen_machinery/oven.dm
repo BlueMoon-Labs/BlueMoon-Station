@@ -16,6 +16,9 @@
 	var/obj/item/storage/bag/tray/oven/used_tray
 	var/obj/item/reagent_containers/glass/soup_pot/pot
 	var/datum/weakref/cook_ref
+	var/datum/looping_sound/oven/oven_loop
+	var/datum/looping_sound/boiling/boiling_loop
+	var/steam_cooldown = 0
 
 /obj/machinery/oven/range
 	name = "cooking range"
@@ -27,11 +30,18 @@
 
 /obj/machinery/oven/Initialize(mapload)
 	. = ..()
+	oven_loop = new(src, FALSE)
+	boiling_loop = new(src, FALSE)
 	if(mapload)
 		set_tray(new /obj/item/storage/bag/tray/oven(src))
 		if(has_burner)
 			pot = new(src)
 	update_appearance()
+
+/obj/machinery/oven/Destroy()
+	QDEL_NULL(oven_loop)
+	QDEL_NULL(boiling_loop)
+	return ..()
 
 /obj/machinery/oven/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -49,11 +59,11 @@
 
 /obj/machinery/oven/examine(mob/user)
 	. = ..()
-	. += span_notice("ЛКМ открывает и закрывает дверцу. Загрузите противень через открытую дверцу. ПКМ по открытой духовке пустой рукой достаёт противень, а с подносом — перекладывает на него блюда.")
+	. += span_notice("ЛКМ открывает и закрывает дверцу. ПКМ пустой рукой открывает меню управления. Загрузите противень через открытую дверцу, ПКМ с подносом перекладывает на него блюда.")
 	if(used_tray)
 		. += span_notice("На противне: [length(used_tray.contents)] шт.")
 	if(has_burner)
-		. += span_notice("Второе действие при закрытой дверце переключает конфорку. Alt-клик снимает кастрюлю.")
+		. += span_notice("Меню по ПКМ управляет конфоркой и снимает кастрюлю. Alt-клик также снимает кастрюлю.")
 		if(pot)
 			. += pot.examine_contents()
 
@@ -107,6 +117,14 @@
 	use_power = heating ? ACTIVE_POWER_USE : IDLE_POWER_USE
 	if(heating)
 		machine_wake()
+	if(is_baking())
+		oven_loop?.start()
+	else
+		oven_loop?.stop()
+	if(is_boiling() && !pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume))
+		boiling_loop?.start()
+	else
+		boiling_loop?.stop()
 	update_appearance()
 
 /obj/machinery/oven/on_stat_update(old_value)
@@ -132,7 +150,16 @@
 				else
 					playsound(src, 'sound/machines/ding.ogg', 35, TRUE)
 	if(is_boiling())
+		if(!pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume))
+			boiling_loop.start()
 		pot.heat_on_stove(delta_time, cook_ref?.resolve())
+		if(pot.cooked_dish)
+			boiling_loop.stop()
+	steam_cooldown -= delta_time
+	if(steam_cooldown <= 0)
+		steam_cooldown = 3
+		if(is_boiling() && !pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume))
+			new /obj/effect/temp_visual/cooking_steam(get_turf(src), -6, 23)
 
 /obj/machinery/oven/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
 	if(act_intent == INTENT_HARM || panel_open)
@@ -143,24 +170,45 @@
 	return TRUE
 
 /obj/machinery/oven/secondary_action_hint(mob/living/user, obj/item/held_item)
-	if(door_open && used_tray)
-		return "Достать противень"
-	if(!door_open && has_burner && pot)
-		return burner_on ? "Выключить конфорку" : "Включить конфорку"
-	return ..()
+	return "Управление готовкой"
 
 /obj/machinery/oven/alt_attack_hand(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK) || panel_open)
+		return TRUE
+	var/door_action = door_open ? "Закрыть дверцу" : "Открыть дверцу"
+	var/burner_action = burner_on ? "Выключить конфорку" : "Включить конфорку"
+	var/list/options = list()
+	options[door_action] = image('icons/mob/radial.dmi', "radial_use")
 	if(door_open && used_tray)
+		options["Достать противень"] = image(used_tray.icon, used_tray.icon_state)
+	if(has_burner && pot)
+		options[burner_action] = image('icons/mob/radial.dmi', "radial_use")
+		options["Снять кастрюлю"] = image(pot.icon, pot.icon_state)
+		if(!pot.cooked_dish && length(pot.contents))
+			options["Достать ингредиент"] = image('icons/mob/radial.dmi', "radial_eject")
+	var/choice = show_radial_menu(user, src, options, require_near = TRUE)
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK) || panel_open)
+		return TRUE
+	if(choice == door_action)
+		on_attack_hand(user)
+	else if(choice == "Достать противень" && door_open && used_tray)
 		var/obj/item/tray = used_tray
 		tray.forceMove(drop_location())
 		user.put_in_hands(tray)
-		return TRUE
-	if(door_open || !has_burner)
-		return ..()
+	else if(choice == burner_action)
+		toggle_burner(user)
+	else if(choice == "Снять кастрюлю")
+		AltClick(user)
+	else if(choice == "Достать ингредиент")
+		pot?.alt_attack_hand(user)
+	return TRUE
+
+/obj/machinery/oven/proc/toggle_burner(mob/user)
 	if(!pot || !anchored || !is_operational())
 		balloon_alert(user, "нужна кастрюля и питание!")
 		return TRUE
 	burner_on = !burner_on
+	playsound(src, 'sound/machines/click.ogg', 30, TRUE)
 	cook_ref = burner_on ? WEAKREF(user) : null
 	balloon_alert(user, burner_on ? "конфорка включена" : "конфорка выключена")
 	update_heating()

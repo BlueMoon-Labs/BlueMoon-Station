@@ -265,6 +265,7 @@
 	cooking_method = COOK_OVEN
 
 /datum/crafting_recipe/food/futomaki_sushi_roll
+	cooking_method = NONE // Served raw.
 	name = "Futomaki sushi roll"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/sea_weed = 1,
@@ -277,6 +278,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/philadelphia_sushi_roll
+	cooking_method = NONE // Served raw.
 	name = "Philadelphia sushi roll"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/sea_weed = 1,

@@ -255,9 +255,7 @@
 		return ", missing component."
 	var/atom/location = get_turf(cook)
 	var/list/ingredients = recipe.take_cooking_ingredients(plan, location)
-	if(!ismob(cook)) // The cooking crafter already provides the heat.
-		return recipe.finish_cooking(location, ingredients)
-	var/mob/crafter = cook
+	var/mob/crafter = ismob(cook) ? cook : null
 	var/obj/item/cooking_preparation/preparation = new(location, recipe, crafter)
 	preparation.CheckParts(ingredients, recipe)
 	return preparation

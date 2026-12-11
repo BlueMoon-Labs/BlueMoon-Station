@@ -104,6 +104,10 @@
 			return NONE
 		if(/obj/item/reagent_containers/food/snacks/meatball, /obj/item/reagent_containers/food/snacks/toastedsandwich)
 			return COOK_GRIDDLE
+	if(ispath(raw_type, /obj/item/food/fishmeat) || ispath(cooked_type, /obj/item/food/grilled_moonfish) || ispath(cooked_type, /obj/item/food/grilled_octopus))
+		if(ispath(cooked_type, /obj/item/food/cooked_fish/jellyfish))
+			return COOK_STOVE
+		return COOK_GRIDDLE
 	if(ispath(raw_type, /obj/item/reagent_containers/food/snacks/grown))
 		return NONE // Keep crop-specific interactions, such as popping corn in a microwave.
 	if(ispath(cooked_type, /obj/item/reagent_containers/food/snacks/meat))
@@ -144,3 +148,17 @@
 		foodtype |= FRIED
 		reagents.add_reagent(/datum/reagent/consumable/char, 1)
 	return null
+
+/// Small cosmetic steam puffs shared by the griddle and stovetop.
+/obj/effect/temp_visual/cooking_steam
+	icon_state = "smoke"
+	color = "#ffffff"
+	alpha = 100
+	duration = 2 SECONDS
+
+/obj/effect/temp_visual/cooking_steam/Initialize(mapload, offset_x = 0, offset_y = 0)
+	. = ..()
+	pixel_x = offset_x
+	pixel_y = offset_y
+	transform = matrix() * 0.35
+	animate(src, pixel_y = offset_y + 10, alpha = 0, time = duration)
