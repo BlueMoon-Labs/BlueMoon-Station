@@ -923,6 +923,8 @@
 		else if(istype(product, /obj/item/shovel/forge))
 			var/obj/item/shovel/forge/shovel = product
 			shovel.configure(material, quality)
+		else
+			forge_configure_smithing(product, material, quality)
 
 		if(istype(product, /obj/item/melee/forge))
 			affix = roll_forge_affix(quality, best_combo, quench_bonus, "weapon", product, operator)

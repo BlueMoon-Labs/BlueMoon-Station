@@ -103,6 +103,7 @@
 	var/quality = 0
 	var/unique_item = FALSE
 	var/edge_sharpened = FALSE
+	var/forge_overlay_state
 
 /obj/item/melee/forge/examine(mob/user)
 	. = ..()
@@ -121,6 +122,10 @@
 
 /obj/item/melee/forge/Initialize(mapload)
 	. = ..()
+	if(forge_overlay_state)
+		var/mutable_appearance/forge_overlay = mutable_appearance(icon, forge_overlay_state)
+		forge_overlay.appearance_flags = RESET_COLOR
+		add_overlay(forge_overlay)
 	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
 
 /obj/item/melee/forge/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
@@ -339,6 +344,104 @@
 	sharpness = SHARP_POINTY
 	slot_flags = ITEM_SLOT_BELT
 
+/obj/item/melee/forge/katana
+	name = "forged katana"
+	base_name = "katana"
+	desc = "Изогнутый кованый клинок с длинной рукоятью. Быстрый и хорошо пробивает броню."
+	icon = 'icons/obj/weapons/sword.dmi'
+	icon_state = "katana"
+	item_state = "katana"
+	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
+	force = 14
+	throwforce = 8
+	armour_penetration = 14
+	w_class = WEIGHT_CLASS_NORMAL
+	slot_flags = ITEM_SLOT_BELT
+	sharpness = SHARP_EDGED
+	attack_verb = list("режет", "рубит", "рассекает")
+
+/obj/item/melee/forge/rapier
+	name = "forged rapier"
+	base_name = "rapier"
+	desc = "Тонкий кованый клинок для точных уколов. Почти не встречает брони."
+	icon = 'icons/obj/items_and_weapons.dmi'
+	icon_state = "rapier"
+	item_state = "rapier"
+	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
+	force = 10
+	throwforce = 6
+	armour_penetration = 22
+	w_class = WEIGHT_CLASS_NORMAL
+	slot_flags = ITEM_SLOT_BELT
+	sharpness = SHARP_POINTY
+	attack_verb = list("колет", "пронзает")
+
+/obj/item/melee/forge/maul
+	name = "forged maul"
+	base_name = "maul"
+	desc = "Тяжёлая кузнечная кувалда. В двух руках дробит броню и кости."
+	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
+	icon_state = "sledgehammer"
+	item_state = "sledgehammer"
+	lefthand_file = 'modular_bluemoon/kovac_shitcode/icons/mob/weapons/weapons_l.dmi'
+	righthand_file = 'modular_bluemoon/kovac_shitcode/icons/mob/weapons/weapons_r.dmi'
+	force = 10
+	throwforce = 8
+	armour_penetration = 12
+	wound_bonus = 10
+	w_class = WEIGHT_CLASS_HUGE
+	slot_flags = ITEM_SLOT_BACK
+	attack_speed = CLICK_CD_MELEE * 1.2
+	sharpness = SHARP_NONE
+	hitsound = 'sound/weapons/genhit.ogg'
+	attack_verb = list("дробит", "ломает", "вбивает")
+
+/obj/item/melee/forge/maul/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/two_handed, force_unwielded = 10, force_wielded = 26)
+
+/obj/item/melee/forge/maul/configure(datum/forge_material/material, new_quality = 0)
+	. = ..()
+	if(!material)
+		return
+	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
+	if(grip)
+		grip.force_unwielded = force
+		grip.force_wielded = min(FORGE_MAX_WEAPON_FORCE, max(force, round(force * 2.2)))
+
+/obj/item/melee/forge/scythe
+	name = "forged war scythe"
+	base_name = "war scythe"
+	desc = "Длинная коса с усиленным лезвием. В двух руках оставляет глубокие раны."
+	icon = 'modular_bluemoon/icons/obj/weapons/scythe.dmi'
+	icon_state = "scythe_t1"
+	item_state = "scythe_t1"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/scythe/scythe_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/scythe/scythe_righthand.dmi'
+	force = 12
+	throwforce = 6
+	armour_penetration = 12
+	wound_bonus = 15
+	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_BACK
+	sharpness = SHARP_EDGED
+	attack_verb = list("косит", "режет", "потрошит")
+
+/obj/item/melee/forge/scythe/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/two_handed, force_unwielded = 12, force_wielded = 24)
+
+/obj/item/melee/forge/scythe/configure(datum/forge_material/material, new_quality = 0)
+	. = ..()
+	if(!material)
+		return
+	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
+	if(grip)
+		grip.force_unwielded = force
+		grip.force_wielded = min(FORGE_MAX_WEAPON_FORCE, max(force, round(force * 2)))
+
 /obj/item/pickaxe/forge
 	name = "forged pickaxe"
 	desc = "Кирка, выкованная из универсального слитка."
@@ -525,6 +628,56 @@
 		do_teleport(victim, pick(valid_turfs), 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
 
 
+/obj/item/melee/forge/molot_maul
+	name = "Molot gravity maul"
+	base_name = "Molot gravity maul"
+	desc = "Кузнечный шедевр: кувалда с осколком суперматерии в сердечнике. Пространство вокруг головы слегка прогибается."
+	icon = 'icons/obj/items_and_weapons.dmi'
+	icon_state = "singularity_hammer0"
+	item_state = "singularity_hammer0"
+	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
+	force = 20
+	throwforce = 10
+	armour_penetration = 20
+	wound_bonus = 15
+	bare_wound_bonus = 20
+	w_class = WEIGHT_CLASS_HUGE
+	slot_flags = ITEM_SLOT_BACK
+	unique_item = TRUE
+	sharpness = SHARP_NONE
+	hitsound = 'sound/weapons/genhit.ogg'
+	light_color = LIGHT_COLOR_BLUE
+	light_range = 1
+
+/obj/item/melee/forge/molot_maul/Initialize(mapload)
+	. = ..()
+	set_light(1, 1, LIGHT_COLOR_BLUE)
+
+/obj/item/melee/forge/molot_maul/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/two_handed, force_unwielded = 20, force_wielded = 35)
+
+/obj/item/melee/forge/molot_maul/configure(datum/forge_material/material, new_quality = 0)
+	. = ..()
+	if(!material)
+		return
+	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
+	if(grip)
+		grip.force_unwielded = force
+		grip.force_wielded = min(FORGE_MAX_WEAPON_FORCE, max(force, round(force * 1.8)))
+
+/obj/item/melee/forge/molot_maul/apply_hit_effects(mob/living/victim, mob/living/user)
+	. = ..()
+	if(!prob(15) || QDELETED(victim) || victim.anchored)
+		return
+	var/turf/target = get_edge_target_turf(victim, get_dir(user, victim))
+	if(!target)
+		return
+	victim.throw_at(target, 2, 2, user, spin = FALSE)
+	playsound(victim, 'sound/weapons/punch3.ogg', 40, TRUE)
+
+
 /obj/item/clothing/head/helmet/forge
 	name = "monolithic helmet"
 	desc = "Шлем из цельного листа металла."
@@ -537,10 +690,37 @@
 	clothing_flags = THICKMATERIAL
 	flags_cover = HEADCOVERSEYES
 	flags_inv = HIDEHAIR|HIDEEARS
+	var/forge_base_name = "monolithic helmet"
 
 /obj/item/clothing/head/helmet/forge/proc/configure(datum/forge_material/material, new_quality = 0)
 	if(material)
-		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), "monolithic helmet")
+		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), forge_base_name)
+
+/obj/item/clothing/head/helmet/forge/crusader
+	name = "crusader helmet"
+	desc = "Тяжёлый шлем крестоносца: цельный металл, узкие прорези и толстая подкладка."
+	forge_base_name = "crusader helmet"
+	icon = 'icons/obj/clothing/hats.dmi'
+	icon_state = "crusader"
+	item_state = "helmet"
+	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
+	armor = list(MELEE = 45, BULLET = 40, LASER = 35, ENERGY = 30, BOMB = 35, BIO = 10, RAD = 10, FIRE = 45, ACID = 45)
+	resistance_flags = FIRE_PROOF
+	clothing_flags = THICKMATERIAL
+	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDESNOUT
+	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
+
+/obj/item/clothing/head/helmet/forge/knight
+	name = "knight helmet"
+	desc = "Классический рыцарский шлем. Материал задаёт цвет и прочность."
+	forge_base_name = "knight helmet"
+	icon = 'icons/obj/clothing/hats.dmi'
+	icon_state = "knight_greyscale"
+	item_state = "helmet"
+	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
+	armor = list(MELEE = 40, BULLET = 35, LASER = 30, ENERGY = 25, BOMB = 30, BIO = 10, RAD = 10, FIRE = 25, ACID = 30)
+	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDESNOUT
+	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
 
 /obj/item/clothing/head/helmet/forge/blob
 	name = "spore-bearing helmet"
@@ -596,10 +776,37 @@
 	resistance_flags = FIRE_PROOF
 	clothing_flags = THICKMATERIAL
 	slowdown = 0.15
+	var/forge_base_name = "monolithic chestplate"
 
 /obj/item/clothing/suit/armor/forge/proc/configure(datum/forge_material/material, new_quality = 0)
 	if(material)
-		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), "monolithic chestplate")
+		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), forge_base_name)
+
+/obj/item/clothing/suit/armor/forge/crusader
+	name = "crusader chestplate"
+	desc = "Тяжёлая кованая кираса крестоносца с наплечниками и длинной юбкой."
+	forge_base_name = "crusader chestplate"
+	icon = 'icons/obj/clothing/suits.dmi'
+	icon_state = "crusader"
+	item_state = "armor"
+	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
+	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
+	armor = list(MELEE = 50, BULLET = 45, LASER = 40, ENERGY = 30, BOMB = 45, BIO = 10, RAD = 10, FIRE = 50, ACID = 50)
+	resistance_flags = FIRE_PROOF
+	clothing_flags = THICKMATERIAL
+	slowdown = 0.35
+
+/obj/item/clothing/suit/armor/forge/knight
+	name = "knight chestplate"
+	desc = "Классическая рыцарская кираса. Наследует цвет и защитные свойства материала."
+	forge_base_name = "knight chestplate"
+	icon = 'icons/obj/clothing/suits.dmi'
+	icon_state = "knight_greyscale"
+	item_state = "armor"
+	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
+	armor = list(MELEE = 45, BULLET = 40, LASER = 35, ENERGY = 25, BOMB = 35, BIO = 10, RAD = 10, FIRE = 25, ACID = 30)
+	slowdown = 0.3
 
 /obj/item/clothing/suit/armor/forge/lava
 	name = "lava chestplate"
@@ -628,6 +835,7 @@
 	armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 15, BOMB = 10, BIO = 10, RAD = 10, FIRE = 15, ACID = 20)
 	siemens_coefficient = 0.2
 	resistance_flags = FIRE_PROOF
+	var/forge_base_name = "monolithic gloves"
 	var/tackler_enabled = FALSE
 	var/tackle_stam_cost = 25
 	var/tackle_base_knockdown = 1 SECONDS
@@ -639,7 +847,7 @@
 
 /obj/item/clothing/gloves/forge/proc/configure(datum/forge_material/material, new_quality = 0, obj/item/clothing/gloves/source)
 	if(material)
-		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), "monolithic gloves")
+		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), forge_base_name)
 	if(source)
 		siemens_coefficient = source.siemens_coefficient
 		max_heat_protection_temperature = source.max_heat_protection_temperature
@@ -672,6 +880,27 @@
 	. = ..()
 	QDEL_NULL(tackler_component)
 
+/obj/item/clothing/gloves/forge/crusader
+	name = "crusader gauntlets"
+	desc = "Тяжёлые кованые рукавицы крестоносца."
+	forge_base_name = "crusader gauntlets"
+	icon = 'icons/obj/clothing/gloves.dmi'
+	icon_state = "crusader"
+	item_state = "epaulettes"
+	mob_overlay_icon = 'icons/mob/clothing/hands.dmi'
+	armor = list(MELEE = 30, BULLET = 30, LASER = 25, ENERGY = 20, BOMB = 20, BIO = 10, RAD = 10, FIRE = 30, ACID = 30)
+	resistance_flags = FIRE_PROOF
+
+/obj/item/clothing/gloves/forge/knight
+	name = "knight gauntlets"
+	desc = "Кованые рыцарские перчатки. Материал задаёт цвет и прочность."
+	forge_base_name = "knight gauntlets"
+	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
+	icon_state = "knight_gloves"
+	item_state = "epaulettes"
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
+	armor = list(MELEE = 25, BULLET = 25, LASER = 20, ENERGY = 15, BOMB = 15, BIO = 10, RAD = 10, FIRE = 20, ACID = 20)
+
 /obj/item/clothing/shoes/forge
 	name = "monolithic boots"
 	desc = "Тяжёлые ботинки из кованого металла."
@@ -682,6 +911,7 @@
 	armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 15, BOMB = 10, BIO = 10, RAD = 10, FIRE = 15, ACID = 20)
 	resistance_flags = FIRE_PROOF
 	slowdown = SHOES_SLOWDOWN + 0.2
+	var/forge_base_name = "monolithic boots"
 	var/bhop_enabled = FALSE
 	var/jumpdistance = 5
 	var/jumpspeed = 3
@@ -691,7 +921,7 @@
 
 /obj/item/clothing/shoes/forge/proc/configure(datum/forge_material/material, new_quality = 0, obj/item/clothing/shoes/source)
 	if(material)
-		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), "monolithic boots")
+		material.apply_to_armor(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX), forge_base_name)
 	if(source)
 		clothing_flags = source.clothing_flags
 		permeability_coefficient = source.permeability_coefficient
@@ -722,6 +952,29 @@
 	playsound(src, 'sound/effects/stealthoff.ogg', 50, TRUE)
 	user.visible_message(span_warning("[user] резко срывается вперёд."))
 	return TRUE
+
+/obj/item/clothing/shoes/forge/crusader
+	name = "crusader sabatons"
+	desc = "Тяжёлые кованые сабатоны крестоносца."
+	forge_base_name = "crusader sabatons"
+	icon = 'icons/obj/clothing/shoes.dmi'
+	icon_state = "crusader"
+	item_state = "shoes"
+	mob_overlay_icon = 'icons/mob/clothing/feet.dmi'
+	armor = list(MELEE = 30, BULLET = 30, LASER = 25, ENERGY = 20, BOMB = 20, BIO = 10, RAD = 10, FIRE = 30, ACID = 30)
+	resistance_flags = FIRE_PROOF
+	slowdown = SHOES_SLOWDOWN + 0.25
+
+/obj/item/clothing/shoes/forge/knight
+	name = "knight sabatons"
+	desc = "Кованые рыцарские сабатоны. Материал задаёт цвет и прочность."
+	forge_base_name = "knight sabatons"
+	icon = 'icons/obj/clothing/shoes.dmi'
+	icon_state = "crusader"
+	item_state = "shoes"
+	mob_overlay_icon = 'icons/mob/clothing/feet.dmi'
+	armor = list(MELEE = 25, BULLET = 25, LASER = 20, ENERGY = 15, BOMB = 15, BIO = 10, RAD = 10, FIRE = 20, ACID = 20)
+	slowdown = SHOES_SLOWDOWN + 0.2
 
 /obj/item/forge_handbook
 	name = "Forge Handbook"

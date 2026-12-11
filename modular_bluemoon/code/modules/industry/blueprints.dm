@@ -2,6 +2,7 @@ GLOBAL_LIST_INIT(forge_blueprint_recipes, list(
 	"star_breaker",
 	"living_sword",
 	"komar_knife",
+	"molot_maul",
 ))
 
 /obj/item/forge_blueprint

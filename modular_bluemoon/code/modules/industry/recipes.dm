@@ -438,6 +438,65 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	xp = 240
 	difficulty = 1
 
+/datum/forge_recipe/weapon/katana
+	id = "forge_katana"
+	name = "Кованая катана"
+	desc = "Изогнутый клинок с длинной рукоятью. Быстрый, с высоким пробитием брони."
+	category = FORGE_CATEGORY_WEAPON
+	product_type = /obj/item/melee/forge/katana
+	required_form = "blade"
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 4
+	stacks = list(/obj/item/stack/rods = 1)
+	time = 26 SECONDS
+	xp = 680
+	difficulty = 3
+
+/datum/forge_recipe/weapon/rapier
+	id = "forge_rapier"
+	name = "Кованая рапира"
+	desc = "Тонкий клинок для точных уколов. Лёгкий, с огромным пробитием брони."
+	category = FORGE_CATEGORY_WEAPON
+	product_type = /obj/item/melee/forge/rapier
+	required_form = "blade"
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 4
+	stacks = list(/obj/item/stack/rods = 1)
+	time = 24 SECONDS
+	xp = 640
+	difficulty = 3
+
+/datum/forge_recipe/weapon/maul
+	id = "forge_maul"
+	name = "Кованая кувалда"
+	desc = "Тяжёлый двуручный молот. Дробит броню и кости."
+	category = FORGE_CATEGORY_WEAPON
+	product_type = /obj/item/melee/forge/maul
+	required_form = "billet"
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(/obj/item/stack/rods = 2, /obj/item/stack/sheet/metal = 1)
+	time = 30 SECONDS
+	xp = 760
+	difficulty = 4
+
+/datum/forge_recipe/weapon/scythe
+	id = "forge_scythe"
+	name = "Кованая боевая коса"
+	desc = "Длинная коса с усиленным лезвием. В двух руках оставляет глубокие раны."
+	category = FORGE_CATEGORY_WEAPON
+	product_type = /obj/item/melee/forge/scythe
+	required_form = "blade"
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(/obj/item/stack/rods = 2, /obj/item/stack/sheet/cloth = 1)
+	time = 30 SECONDS
+	xp = 760
+	difficulty = 4
 
 /datum/forge_recipe/tool/forge_pickaxe
 	id = "forge_pickaxe"
@@ -538,6 +597,164 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	time = 24 SECONDS
 	xp = 520
 	difficulty = 2
+
+/datum/forge_recipe/armor/crusader_helmet
+	id = "crusader_helmet"
+	name = "Шлем крестоносца"
+	desc = "Тяжёлый кованый шлем с узкими прорезями. Высокая защита от ударов и пуль."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/head/helmet/forge/crusader
+	ingot_cost = 2
+	tier_label = "IV"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(
+		/obj/item/stack/sheet/leather = 2,
+		/obj/item/stack/sheet/cloth = 1,
+		/obj/item/stack/sheet/metal = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 30 SECONDS
+	xp = 780
+	difficulty = 4
+
+/datum/forge_recipe/armor/crusader_chest
+	id = "crusader_chest"
+	name = "Кираса крестоносца"
+	desc = "Тяжёлая кованая кираса с наплечниками и длинной юбкой. Защищает почти всё тело."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/suit/armor/forge/crusader
+	ingot_cost = 3
+	tier_label = "IV"
+	tech_required = "industrial_smithing"
+	skill_required = 6
+	stacks = list(
+		/obj/item/stack/sheet/leather = 4,
+		/obj/item/stack/sheet/cloth = 3,
+		/obj/item/stack/sheet/metal = 2,
+	)
+	reagents = list(/datum/reagent/carbon = 30)
+	time = 38 SECONDS
+	xp = 920
+	difficulty = 4
+
+/datum/forge_recipe/armor/crusader_gloves
+	id = "crusader_gloves"
+	name = "Рукавицы крестоносца"
+	desc = "Тяжёлые кованые рукавицы. Хорошо держат удары и жар."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/gloves/forge/crusader
+	ingot_cost = 2
+	tier_label = "IV"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(
+		/obj/item/stack/sheet/leather = 2,
+		/obj/item/stack/sheet/cloth = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 26 SECONDS
+	xp = 700
+	difficulty = 3
+
+/datum/forge_recipe/armor/crusader_boots
+	id = "crusader_boots"
+	name = "Сабатоны крестоносца"
+	desc = "Тяжёлые кованые сабатоны. Замедляют, но надёжно закрывают ноги."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/shoes/forge/crusader
+	ingot_cost = 2
+	tier_label = "IV"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(
+		/obj/item/stack/sheet/leather = 2,
+		/obj/item/stack/sheet/cloth = 1,
+		/obj/item/stack/sheet/metal = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 26 SECONDS
+	xp = 700
+	difficulty = 3
+
+/datum/forge_recipe/armor/knight_helmet
+	id = "knight_helmet"
+	name = "Рыцарский шлем"
+	desc = "Классический кованый шлем. Наследует цвет и защитные свойства материала."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/head/helmet/forge/knight
+	ingot_cost = 2
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 4
+	stacks = list(
+		/obj/item/stack/sheet/leather = 1,
+		/obj/item/stack/sheet/cloth = 1,
+		/obj/item/stack/sheet/metal = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 28 SECONDS
+	xp = 700
+	difficulty = 3
+
+/datum/forge_recipe/armor/knight_chest
+	id = "knight_chest"
+	name = "Рыцарская кираса"
+	desc = "Классическая кованая кираса. Наследует цвет и защитные свойства материала."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/suit/armor/forge/knight
+	ingot_cost = 3
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 5
+	stacks = list(
+		/obj/item/stack/sheet/leather = 3,
+		/obj/item/stack/sheet/cloth = 2,
+		/obj/item/stack/sheet/metal = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 34 SECONDS
+	xp = 820
+	difficulty = 4
+
+/datum/forge_recipe/armor/knight_gloves
+	id = "knight_gloves"
+	name = "Рыцарские перчатки"
+	desc = "Кованые рыцарские перчатки. Материал задаёт цвет и прочность."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/gloves/forge/knight
+	ingot_cost = 2
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 4
+	stacks = list(
+		/obj/item/stack/sheet/leather = 1,
+		/obj/item/stack/sheet/cloth = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 24 SECONDS
+	xp = 640
+	difficulty = 3
+
+/datum/forge_recipe/armor/knight_boots
+	id = "knight_boots"
+	name = "Рыцарские сабатоны"
+	desc = "Кованые рыцарские сабатоны. Материал задаёт цвет и прочность."
+	category = FORGE_CATEGORY_ARMOR
+	product_type = /obj/item/clothing/shoes/forge/knight
+	ingot_cost = 2
+	tier_label = "III"
+	tech_required = "industrial_smithing"
+	skill_required = 4
+	stacks = list(
+		/obj/item/stack/sheet/leather = 1,
+		/obj/item/stack/sheet/cloth = 1,
+		/obj/item/stack/sheet/metal = 1,
+	)
+	reagents = list(/datum/reagent/carbon = 20)
+	time = 24 SECONDS
+	xp = 640
+	difficulty = 3
 
 
 /datum/forge_recipe/unique/star_breaker
@@ -666,6 +883,27 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	reagents = list(/datum/reagent/bluespace = 20, /datum/reagent/forge_stabilizer = 10)
 	time = 42 SECONDS
 	xp = 4500
+	difficulty = 5
+	unique = TRUE
+
+/datum/forge_recipe/unique/molot_maul
+	id = "molot_maul"
+	name = "Гравитационная кувалда «Молот»"
+	blueprint_required = TRUE
+	desc = "Кузнечный шедевр с осколком суперматерии. Отбрасывает цели и гнёт пространство."
+	category = FORGE_CATEGORY_UNIQUE
+	product_type = /obj/item/melee/forge/molot_maul
+	required_material_id = "military_steel"
+	required_form = "billet"
+	tier_label = "VI"
+	tech_required = "advanced_metallurgy"
+	tech_label = "Продвинутая металлургия"
+	skill_required = 8
+	purity_required = 1
+	components = list(/obj/item/forge_component/sm_shard = 1)
+	reagents = list(/datum/reagent/bluespace = 20, /datum/reagent/forge_stabilizer = 10)
+	time = 45 SECONDS
+	xp = 5200
 	difficulty = 5
 	unique = TRUE
 
