@@ -1,3 +1,26 @@
+/// Select a radial entry without a client, exercising the real action and choice mapping.
+/datum/action/item_action/cloak_concealment/test_menu
+	var/menu_choice = 1
+	var/remove_during_menu = FALSE
+	var/mob/transfer_during_menu
+	var/list/last_choices
+
+/datum/action/item_action/cloak_concealment/test_menu/choose_concealment(mob/user, list/choices)
+	last_choices = choices.Copy()
+	if(transfer_during_menu)
+		var/obj/item/clothing/cloak = target
+		var/slot = cloak.current_equipped_slot
+		user.dropItemToGround(cloak)
+		transfer_during_menu.equip_to_slot_if_possible(cloak, slot)
+	else if(remove_during_menu)
+		user.dropItemToGround(target)
+	return menu_choice ? choices[menu_choice] : null
+
+/datum/unit_test/proc/mock_cloak_menu(obj/item/clothing/cloak)
+	var/datum/action/item_action/cloak_concealment/original = locate() in cloak.actions
+	qdel(original)
+	return new /datum/action/item_action/cloak_concealment/test_menu(cloak)
+
 /// Concealment follows the worn cloak, and never removes an implant's concealment.
 /datum/unit_test/cloak_concealment_backwear/Run()
 	check_cloak(/obj/item/clothing/neck/cloak, ITEM_SLOT_NECK)
@@ -7,8 +30,7 @@
 	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
 	var/obj/item/storage/backpack/backpack = allocate(/obj/item/storage/backpack)
 	var/obj/item/clothing/cloak = allocate(cloak_type)
-	var/datum/action/item_action/cloak_concealment/back/toggle = locate() in cloak.actions
-	TEST_ASSERT_NOTNULL(toggle, "Cloak has no backwear toggle.")
+	var/datum/action/item_action/cloak_concealment/test_menu/toggle = mock_cloak_menu(cloak)
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, ITEM_SLOT_BACK), "Cannot equip backpack.")
 	TEST_ASSERT(wearer.put_in_hands(cloak), "Cannot hold cloak.")
 	TEST_ASSERT_NULL(toggle.owner, "Holding a cloak grants its concealment action.")
@@ -60,11 +82,8 @@
 	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
 	wearer.set_species(/datum/species/mammal)
 	var/obj/item/clothing/cloak = allocate(cloak_type)
+	var/datum/action/item_action/cloak_concealment/test_menu/toggle = mock_cloak_menu(cloak)
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, slot), "Cannot equip [cloak_type].")
-	var/datum/action/item_action/cloak_concealment/tail/tail_toggle = locate() in cloak.actions
-	var/datum/action/item_action/cloak_concealment/wings/wing_toggle = locate() in cloak.actions
-	TEST_ASSERT_NOTNULL(tail_toggle, "Cloak subtype has no tail toggle.")
-	TEST_ASSERT_NOTNULL(wing_toggle, "Cloak subtype has no wing toggle.")
 	var/list/tail_parts = list("tail_lizard", "waggingtail_lizard", "mam_tail", "mam_waggingtail", "xenotail", "spines", "waggingspines")
 	var/list/wing_parts = list("wings", "wingsopen", "deco_wings", "insect_wings", "xenodorsal")
 	for(var/part in tail_parts + wing_parts)
@@ -86,7 +105,7 @@
 		wearer.dna.species.mutant_bodyparts[part] = wearer.dna.features[feature]
 		wearer.update_mutant_bodyparts()
 		TEST_ASSERT(has_accessory(wearer, accessory, part), "[part] is not visible before concealment.")
-		var/datum/action/item_action/cloak_concealment/toggle = (part in tail_parts) ? tail_toggle : wing_toggle
+		toggle.menu_choice = (part in tail_parts) ? 2 : 3
 		TEST_ASSERT(toggle.Trigger(), "Cannot conceal [part].")
 		TEST_ASSERT(!has_accessory(wearer, accessory, part), "[part] remains rendered under cloak.")
 		wearer.update_mutant_bodyparts()
@@ -131,19 +150,22 @@
 			count++
 			TEST_ASSERT(!cloak.item_action_slot_check(ITEM_SLOT_HANDS, wearer, action), "[cloak_type] grants concealment from hands.")
 			TEST_ASSERT(cloak.item_action_slot_check(ITEM_SLOT_OCLOTHING, wearer, action), "[cloak_type] does not grant concealment from outerwear slot.")
-		TEST_ASSERT_EQUAL(count, 3, "[cloak_type] does not have all three concealment actions.")
+		TEST_ASSERT_EQUAL(count, 1, "[cloak_type] must have exactly one concealment menu action.")
 
 	var/obj/item/clothing/suit/hooded/cloak/red_cloak = allocate(/obj/item/clothing/suit/hooded/cloak/david)
+	var/datum/action/item_action/cloak_concealment/test_menu/menu = mock_cloak_menu(red_cloak)
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(red_cloak, ITEM_SLOT_OCLOTHING), "Cannot equip red cloak.")
 	var/datum/action/item_action/toggle_hood/hood_toggle = locate() in red_cloak.actions
 	TEST_ASSERT_NOTNULL(hood_toggle, "Red cloak lost its hood action.")
-	for(var/datum/action/item_action/cloak_concealment/action in red_cloak.actions)
-		TEST_ASSERT(action.Trigger(), "Red cloak concealment toggle failed.")
+	for(var/choice in 1 to 3)
+		menu.menu_choice = choice
+		TEST_ASSERT(menu.Trigger(), "Red cloak concealment menu selection failed.")
 	TEST_ASSERT_NULL(wearer.head, "Concealment buttons unexpectedly raised the hood.")
 	TEST_ASSERT(hood_toggle.Trigger(), "Original hood toggle failed.")
 	TEST_ASSERT_EQUAL(wearer.head, red_cloak.hood, "Original hood button did not raise the hood.")
-	for(var/datum/action/item_action/cloak_concealment/action in red_cloak.actions)
-		TEST_ASSERT(action.Trigger(), "Concealment does not work with hood raised.")
+	for(var/choice in 1 to 3)
+		menu.menu_choice = choice
+		TEST_ASSERT(menu.Trigger(), "Concealment does not work with hood raised.")
 	TEST_ASSERT_EQUAL(wearer.head, red_cloak.hood, "Concealment buttons unexpectedly lowered the hood.")
 
 	var/obj/item/clothing/suit/hooded/wintercoat/coat = allocate(/obj/item/clothing/suit/hooded/wintercoat)
@@ -155,11 +177,11 @@
 	var/obj/item/storage/backpack/backpack = allocate(/obj/item/storage/backpack)
 	var/obj/item/clothing/neck/cloak/neck_cloak = allocate(/obj/item/clothing/neck/cloak)
 	var/obj/item/clothing/suit/hooded/cloak/suit_cloak = allocate(/obj/item/clothing/suit/hooded/cloak/david)
+	var/datum/action/item_action/cloak_concealment/test_menu/neck_toggle = mock_cloak_menu(neck_cloak)
+	var/datum/action/item_action/cloak_concealment/test_menu/suit_toggle = mock_cloak_menu(suit_cloak)
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, ITEM_SLOT_BACK), "Cannot equip backpack.")
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(neck_cloak, ITEM_SLOT_NECK), "Cannot equip neck cloak.")
 	TEST_ASSERT(wearer.equip_to_slot_if_possible(suit_cloak, ITEM_SLOT_OCLOTHING), "Cannot equip suit cloak.")
-	var/datum/action/item_action/cloak_concealment/back/neck_toggle = locate() in neck_cloak.actions
-	var/datum/action/item_action/cloak_concealment/back/suit_toggle = locate() in suit_cloak.actions
 	TEST_ASSERT(neck_toggle.Trigger(), "Cannot conceal backpack with neck cloak.")
 	TEST_ASSERT(suit_toggle.Trigger(), "Cannot conceal backpack with suit cloak.")
 	TEST_ASSERT(neck_toggle.Trigger(), "Cannot disable neck cloak concealment.")
@@ -172,3 +194,36 @@
 	TEST_ASSERT_NULL(wearer.overlays_standing[BACK_LAYER], "Removing neck cloak revealed backwear concealed by suit cloak.")
 	TEST_ASSERT(suit_toggle.Trigger(), "Cannot disable last active source.")
 	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Disabling last active source did not reveal backwear.")
+
+/// Cancelling, removing or transferring the cloak during a radial selection must not apply it.
+/datum/unit_test/cloak_concealment_radial_menu/Run()
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/neck/cloak/cloak = allocate(/obj/item/clothing/neck/cloak)
+	var/datum/action/item_action/cloak_concealment/test_menu/menu = mock_cloak_menu(cloak)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, ITEM_SLOT_NECK), "Cannot equip cloak.")
+	menu.menu_choice = 0
+	TEST_ASSERT(!menu.Trigger(), "Cancelling the menu applied a selection.")
+	TEST_ASSERT_EQUAL(length(menu.last_choices), 3, "Radial menu must offer three choices.")
+	TEST_ASSERT("Спрятать снаряжение на спине" in menu.last_choices, "Missing backwear entry.")
+	TEST_ASSERT("Спрятать хвост" in menu.last_choices, "Missing tail entry.")
+	TEST_ASSERT("Спрятать крылья" in menu.last_choices, "Missing wings entry.")
+	TEST_ASSERT(!cloak.conceal_back && !cloak.conceal_tail && !cloak.conceal_wings, "Cancelling changed concealment.")
+	menu.menu_choice = 2
+	TEST_ASSERT(menu.Trigger(), "Cannot select tail concealment.")
+	TEST_ASSERT(cloak.conceal_tail && !cloak.conceal_back && !cloak.conceal_wings, "Tail selection changed other settings.")
+	menu.menu_choice = 0
+	TEST_ASSERT(!menu.Trigger(), "Cancelling changed an existing setting.")
+	TEST_ASSERT("Показать хвост" in menu.last_choices, "Menu does not reflect tail concealment.")
+	TEST_ASSERT(cloak.conceal_tail, "Cancelling revealed the tail.")
+	menu.menu_choice = 3
+	menu.remove_during_menu = TRUE
+	TEST_ASSERT(!menu.Trigger(), "Selection applied after removing cloak during menu.")
+	TEST_ASSERT(!cloak.conceal_wings, "Removed cloak changed wings setting.")
+	TEST_ASSERT_NULL(menu.owner, "Removed cloak retained the menu action.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, ITEM_SLOT_NECK), "Cannot re-equip cloak.")
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	menu.remove_during_menu = FALSE
+	menu.transfer_during_menu = recipient
+	TEST_ASSERT(!menu.Trigger(), "Previous wearer applied a menu choice after transferring cloak.")
+	TEST_ASSERT_EQUAL(menu.owner, recipient, "Cloak menu did not transfer to its new wearer.")
+	TEST_ASSERT(!cloak.conceal_wings, "Transferring cloak applied the previous wearer's selection.")

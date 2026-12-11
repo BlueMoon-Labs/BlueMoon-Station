@@ -53,23 +53,25 @@
 	var/mob/living/carbon/human/wearer = user
 	return wearer.wear_neck == src || wearer.wear_suit == src
 
-/obj/item/clothing/proc/toggle_cloak_concealment(mob/user, datum/action/item_action/cloak_concealment/action)
+/obj/item/clothing/proc/toggle_cloak_concealment(mob/user, part)
 	if(!is_concealment_wearer(user) || user.incapacitated())
 		return FALSE
 	var/mob/living/carbon/human/wearer = user
-	switch(action.type)
-		if(/datum/action/item_action/cloak_concealment/back)
+	switch(part)
+		if("back")
 			conceal_back = !conceal_back
 			wearer.update_inv_back()
 			to_chat(wearer, span_notice("Вы [conceal_back ? "прячете снаряжение на спине под плащом" : "открываете снаряжение на спине"]."))
-		if(/datum/action/item_action/cloak_concealment/tail)
+		if("tail")
 			conceal_tail = !conceal_tail
 			wearer.update_mutant_bodyparts()
 			to_chat(wearer, span_notice("Вы [conceal_tail ? "прячете хвост под плащом" : "выпускаете хвост из-под плаща"]."))
-		if(/datum/action/item_action/cloak_concealment/wings)
+		if("wings")
 			conceal_wings = !conceal_wings
 			wearer.update_mutant_bodyparts()
 			to_chat(wearer, span_notice("Вы [conceal_wings ? "прячете крылья и отростки на спине под плащом" : "открываете крылья и отростки на спине"]."))
+		else
+			return FALSE
 	return TRUE
 
 /// Keep animated variants and the spines accompanying a tail concealed too.
@@ -82,6 +84,10 @@
 		if("wings", "wingsopen", "deco_wings", "insect_wings", "xenodorsal")
 			return conceal_wings
 	return FALSE
+
+/datum/action/item_action/cloak_concealment
+	name = "Настроить плащ"
+	desc = "Открыть радиальное меню, чтобы скрыть или показать снаряжение на спине, хвост и крылья."
 
 /datum/action/item_action/cloak_concealment/IsAvailable(silent = FALSE)
 	if(!..())
@@ -96,25 +102,27 @@
 		return FALSE
 	// Hooded and toggleable suits use ui_action_click for their own existing actions.
 	var/obj/item/clothing/cloak = target
-	return cloak.toggle_cloak_concealment(owner, src)
+	var/mob/user = owner
+	var/back_label = "[cloak.conceal_back ? "Показать" : "Спрятать"] снаряжение на спине"
+	var/tail_label = "[cloak.conceal_tail ? "Показать" : "Спрятать"] хвост"
+	var/wings_label = "[cloak.conceal_wings ? "Показать" : "Спрятать"] крылья"
+	var/list/choices = list(
+		"[back_label]" = image(icon = cloak.conceal_back ? 'modular_splurt/icons/obj/storage.dmi' : 'icons/obj/storage.dmi', icon_state = cloak.conceal_back ? "backpack_faded" : "backpack"),
+		"[tail_label]" = image(icon = 'icons/obj/surgery.dmi', icon_state = "severedtail"),
+		"[wings_label]" = image(icon = 'icons/mob/actions/actions_items.dmi', icon_state = "flight"),
+	)
+	var/list/parts = list("[back_label]" = "back", "[tail_label]" = "tail", "[wings_label]" = "wings")
+	var/choice = choose_concealment(user, choices)
+	// The cloak may have been removed, transferred or deleted while the menu was open.
+	if(!choice || !can_use_menu(user))
+		return FALSE
+	return cloak.toggle_cloak_concealment(user, parts[choice])
 
-/datum/action/item_action/cloak_concealment/back
-	name = "Скрыть/показать снаряжение на спине"
-	desc = "Спрятать рюкзак или другое снаряжение на спине под плащом либо показать его."
-	icon_icon = 'modular_splurt/icons/obj/storage.dmi'
-	button_icon_state = "backpack_faded"
+/datum/action/item_action/cloak_concealment/proc/can_use_menu(mob/user)
+	return !QDELETED(src) && !QDELETED(target) && owner == user && IsAvailable(TRUE)
 
-/datum/action/item_action/cloak_concealment/tail
-	name = "Скрыть/показать хвост"
-	desc = "Спрятать хвост и его шипы под плащом либо выпустить их наружу."
-	icon_icon = 'icons/obj/surgery.dmi'
-	button_icon_state = "severedtail"
-
-/datum/action/item_action/cloak_concealment/wings
-	name = "Скрыть/показать крылья"
-	desc = "Спрятать крылья и отростки на спине под плащом либо показать их."
-	icon_icon = 'icons/mob/actions/actions_items.dmi'
-	button_icon_state = "flight"
+/datum/action/item_action/cloak_concealment/proc/choose_concealment(mob/user, list/choices)
+	return show_radial_menu(user, target, choices, custom_check = CALLBACK(src, PROC_REF(can_use_menu), user), require_near = TRUE, tooltips = TRUE)
 
 /obj/item/clothing/neck/cloak/chronos
 	name = "new mecca cape"
