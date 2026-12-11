@@ -35,7 +35,7 @@
 
 /// Gamemode config tags that are banned from respawning
 /datum/config_entry/keyed_list/respawn_chaos_gamemodes
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_FLAG
 
 /datum/config_entry/keyed_list/respawn_chaos_gamemodes/ValidateListEntry(key_name, key_value)

@@ -248,12 +248,9 @@
 				decorations |= list(
 					/obj/item/decoration/garland/new_year,
 					/obj/item/decoration/tinsel/new_year,
-					/obj/item/decoration/snowflake,
-					/obj/item/decoration/wreath,
 				)
 			if(HALLOWEEN)
 				decorations |= list(
-					/obj/item/decoration/halloween,
 					/obj/item/decoration/garland/halloween,
 					/obj/item/decoration/tinsel/halloween,
 				)

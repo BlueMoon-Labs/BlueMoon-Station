@@ -95,12 +95,17 @@ cd "$original_dir"
 if [ ! -d "../GameStaticFiles/config" ]; then
 	echo "Creating initial config..."
 	cp -r "$1/config" "../GameStaticFiles/config"
-	# Restrict the credential file without changing permissions of other config.
-	if [ -f "../GameStaticFiles/config/dbconfig.txt" ]; then
-		chmod 600 "../GameStaticFiles/config/dbconfig.txt"
+	# BlueMoon loads entries/dbconfig.txt through config.txt.
+	db_config_file="../GameStaticFiles/config/entries/dbconfig.txt"
+	if [ ! -d "../GameStaticFiles/config/entries" ]; then
+		db_config_file="../GameStaticFiles/config/dbconfig.txt"
 	fi
-	(umask 077; printf 'SQL_ENABLED\nFEEDBACK_TABLEPREFIX SS13_\nADDRESS mariadb\nPORT 3306\nFEEDBACK_DATABASE ss13_db\nFEEDBACK_LOGIN root\nFEEDBACK_PASSWORD %s\nASYNC_QUERY_TIMEOUT 10\nBLOCKING_QUERY_TIMEOUT 5\nBSQL_THREAD_LIMIT 50\n' "$MYSQL_ROOT_PASSWORD" > "../GameStaticFiles/config/dbconfig.txt")
-	chmod 600 "../GameStaticFiles/config/dbconfig.txt"
+	# Restrict the credential file without changing permissions of other config.
+	if [ -f "$db_config_file" ]; then
+		chmod 600 "$db_config_file"
+	fi
+	(umask 077; printf 'SQL_ENABLED\nFEEDBACK_TABLEPREFIX SS13_\nADDRESS mariadb\nPORT 3306\nFEEDBACK_DATABASE ss13_db\nFEEDBACK_LOGIN root\nFEEDBACK_PASSWORD %s\nASYNC_QUERY_TIMEOUT 10\nBLOCKING_QUERY_TIMEOUT 5\nBSQL_THREAD_LIMIT 50\n' "$MYSQL_ROOT_PASSWORD" > "$db_config_file")
+	chmod 600 "$db_config_file"
 	echo "$TGS_ADMIN_CKEY = Host" > "../GameStaticFiles/config/admins.txt"
 fi
 
@@ -109,7 +114,8 @@ if [ "$DATABASE_EXISTS" != "ss13_db" ]; then
     MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 -e 'CREATE DATABASE IF NOT EXISTS ss13_db;'
 	cat "$1/$TGS_PREFIXED_SCHEMA_FILE"
     MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 ss13_db < "$1/$TGS_PREFIXED_SCHEMA_FILE"
-    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 ss13_db -e "INSERT INTO \`SS13_schema_revision\` (\`major\`, \`minor\`) VALUES ($TGS_SCHEMA_MAJOR_VERSION, $TGS_SCHEMA_MINOR_VERSION)"
+    # Current schemas seed their own revision. Retain compatibility with older ones.
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root -h mariadb -P 3306 ss13_db -e "INSERT INTO \`SS13_schema_revision\` (\`major\`, \`minor\`) SELECT $TGS_SCHEMA_MAJOR_VERSION, $TGS_SCHEMA_MINOR_VERSION WHERE NOT EXISTS (SELECT 1 FROM \`SS13_schema_revision\`)"
 fi
 
 # compile tgui

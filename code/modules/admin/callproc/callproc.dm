@@ -164,7 +164,8 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		log_admin("[key_name(usr)] attempted to call world/proc/[procname] with arguments: [english_list(arguments)]")
 
 /proc/IsAdminAdvancedProcCall(include_unattributed = FALSE)
-	if(usr?.client)
+	// Some background callbacks inherit a numeric usr; ?. only guards null.
+	if(ismob(usr) && usr.client)
 		return GLOB.AdminProcCaller == usr.client.ckey
 	return include_unattributed && GLOB.AdminProcCallCount > 0
 

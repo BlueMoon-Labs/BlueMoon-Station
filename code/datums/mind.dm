@@ -218,6 +218,8 @@
 		set_naga_locomotion(HAS_TRAIT(original_human, TRAIT_NAGA_ANATOMY))
 
 /datum/mind/proc/transfer_to(mob/new_character, var/force_key_move = 0)
+	if(!ismob(new_character) || QDELETED(new_character))
+		return FALSE
 	if(current && new_character && current.training_origin != new_character.training_origin)
 		if(current.training_origin || new_character.training_origin)
 			return FALSE

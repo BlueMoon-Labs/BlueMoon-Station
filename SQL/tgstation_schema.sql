@@ -464,6 +464,8 @@ CREATE TABLE `schema_revision` (
   PRIMARY KEY (`major`, `minor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+INSERT INTO `schema_revision` (`major`, `minor`) VALUES (5, 13);
+
 --
 -- Table structure for table `stickyban`
 --

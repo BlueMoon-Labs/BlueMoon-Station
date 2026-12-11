@@ -516,6 +516,8 @@ GLOBAL_LIST_EMPTY(ghost_records)
 			gear = C.get_all_gear()
 
 		for(var/obj/item/item_content as anything in gear)
+			if(QDELETED(item_content))
+				continue
 			if(!istype(item_content) || HAS_TRAIT(item_content, TRAIT_NODROP))
 				destroying += item_content
 				continue
@@ -526,6 +528,9 @@ GLOBAL_LIST_EMPTY(ghost_records)
 			// destroying stays in mob for a bit
 			if(pod)
 				item_content.forceMove(pod)
+				// Stacks may merge and delete themselves in Entered().
+				if(QDELETED(item_content))
+					continue
 
 				// WEE WOO SNOWFLAKE TIME
 				if(istype(item_content, /obj/item/modular_computer/pda))
@@ -552,7 +557,8 @@ GLOBAL_LIST_EMPTY(ghost_records)
 		O.real_name = mob_occupant.real_name
 		for(var/i in storing)
 			var/obj/item/I = i
-			I.forceMove(O)
+			if(!QDELETED(I))
+				I.forceMove(O)
 		O.forceMove(drop_to_ground ? mob_occupant.drop_location() : control_computer) //BLUEMOON CHANGE было control_computer.drop_location (не работало при отсутсвии контроль компьютера)
 		if((control_computer == control_computer) && !drop_to_ground)
 			control_computer.stored_packages += O

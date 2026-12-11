@@ -411,9 +411,12 @@
 		// replace any handler this mob already holds on the target (hostile enemy tracking).
 		var/examined_ref = REF(A)
 		if(isnull(client.recent_examines[examined_ref]) || client.recent_examines[examined_ref] < world.time)
+			var/client/examining_client = client
 			result = A.examine(src)
-			if(!client)
+			if(!client || client != examining_client || QDELETED(src) || QDELETED(A))
 				return
+			// examine() may transfer the mind and clear this client's cache.
+			LAZYINITLIST(client.recent_examines)
 			client.recent_examines[examined_ref] = world.time + EXAMINE_MORE_TIME // set the value to when the examine cooldown ends
 			addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), examined_ref), EXAMINE_MORE_TIME)
 			handle_eye_contact(A)

@@ -638,6 +638,7 @@
 #include "round_10476_fixes.dm"
 #include "round_10483_10486_fixes.dm"
 #include "round_10543_10547_fixes.dm"
+#include "round_10947_fixes.dm"
 #include "roundtype_rotation.dm"
 #include "runechat_display.dm"
 #include "runechat_fx.dm"

@@ -6,9 +6,14 @@
 	var/detected = IsAdminAdvancedProcCall(include_unattributed = TRUE)
 	GLOB.AdminProcCallCount = 0
 	var/false_positive = IsAdminAdvancedProcCall(include_unattributed = TRUE)
+	usr = 0
+	GLOB.AdminProcCallCount = 1
+	var/numeric_detected = IsAdminAdvancedProcCall(include_unattributed = TRUE)
+	var/numeric_background = IsAdminAdvancedProcCall()
 	GLOB.AdminProcCallCount = previous_count
 	usr = previous_usr
 	TEST_ASSERT(detected && !false_positive, "ProcCall detection must work in release and TESTING builds")
+	TEST_ASSERT(numeric_detected && !numeric_background, "Numeric background usr must not crash or bypass unattributed ProcCall detection")
 	TEST_ASSERT_NULL(text2path("/client/verb/changerank"), "A testing build must not expose an unchecked rank-changing verb to players")
 	TEST_ASSERT_NULL(text2path("/client/verb/changerights"), "A testing build must not expose an unchecked rights-changing verb to players")
 

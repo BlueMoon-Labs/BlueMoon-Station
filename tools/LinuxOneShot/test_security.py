@@ -55,11 +55,11 @@ class PrecompileCredentialsTests(unittest.TestCase):
             repository = root / "repository"
             work = root / "instance/Configuration"
             commands = root / "commands"
-            for directory in (repository / "config", repository / "SQL", work,
+            for directory in (repository / "config/entries", repository / "SQL", work,
                               root / "instance/GameStaticFiles", commands):
                 directory.mkdir(parents=True, exist_ok=True)
             (repository / "dependencies.sh").write_text("RUST_G_VERSION=test\n")
-            (repository / "config/dbconfig.txt").write_text("old config\n")
+            (repository / "config/entries/dbconfig.txt").write_text("old config\n")
             (repository / "SQL/schema.sql").write_text("-- fixture\n")
             bootstrap = repository / "tools/bootstrap/node"
             bootstrap.parent.mkdir(parents=True)
@@ -109,7 +109,7 @@ class PrecompileCredentialsTests(unittest.TestCase):
             self.assertEqual(len(arguments.splitlines()), 4)
             self.assertNotIn(password, arguments)
             self.assertNotIn("--password", arguments)
-            config = root / "instance/GameStaticFiles/config/dbconfig.txt"
+            config = root / "instance/GameStaticFiles/config/entries/dbconfig.txt"
             self.assertIn("FEEDBACK_PASSWORD " + password + "\n", config.read_text())
             if os.name != "nt":
                 self.assertEqual(config.stat().st_mode & 0o777, 0o600)

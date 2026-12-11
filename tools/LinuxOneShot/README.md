@@ -6,8 +6,9 @@ This requires Docker with the `docker-compose` command to be installed on your s
 
 Some basic configuration options in `docker-compose.yml` before starting:
 - Change TGS_ADMIN_CKEY to your ckey so you may have initial control over the server.
-- Change TGS_SCHEMA_MAJOR_VERSION to your repo's latest schema major version.
-- Change TGS_SCHEMA_MINOR_VERSION to your repo's latest schema minor version.
+- TGS_SCHEMA_MAJOR_VERSION and TGS_SCHEMA_MINOR_VERSION are fallback values for
+  older schemas without an initial revision row. Current BlueMoon schemas seed
+  version 5.13 themselves. Existing databases require their actual migrations.
 - Copy `.env.example` to `.env` and set `MYSQL_ROOT_PASSWORD` to a private random
   hexadecimal password (for example, `python3 -c "import secrets; print(secrets.token_hex(32))"`).
   Compose requires this value and uses it consistently for MariaDB and TGS.
@@ -29,6 +30,11 @@ Some basic configuration options in `docker-compose.yml` before starting:
 	- The third (5000) is bound to localhost for the TGS API. Use an HTTPS reverse
       proxy if remote administration is required.
 - Change TGS_REPO to set the repository used. Note, this must be a /tg/ derivative from at least 2019 that implements the latest TGS [DreamMaker API](https://github.com/tgstation/tgstation-server#integrating). Repositories that follow tgstation/tgstation will have this automatically. It also must contain a prefixed SQL schema setup file.
+
+The TGS service includes `SYS_PTRACE` so `gcore` can attach to DreamDaemon for
+watchdog dumps. Existing containers must be recreated to gain the capability:
+`docker compose up -d --no-deps --force-recreate tgs` (this interrupts the game).
+See [dump troubleshooting](../../docs/server-recovery.md) if attachment still fails.
 
 To launch, change to this directory and run `docker-compose up`. The initial setup will take a long time. If that fails, Ctrl+C out, run `docker-compose down`, remove `./TGS_Instances` and `./Database`, and try again. Once setup is complete, you can either leave the terminal running, or `Ctrl+C` out (this will stop DreamDaemon) and run `docker-compose -d` to run it in the background.
 
@@ -111,8 +117,9 @@ In that active `entries/dbconfig.txt`, uncomment `SQL_ENABLED` and set
 Set `FEEDBACK_PASSWORD` to the rotated `MYSQL_ROOT_PASSWORD` from `.env`;
 preserve any other credentials your deployment needs. Use the actual host,
 database, user and table prefix if you customized them. `PreCompile.sh` writes
-`config/dbconfig.txt`, which this repository's `config.txt` does not include;
-copy the required connection settings into the active `entries/dbconfig.txt`.
+`entries/dbconfig.txt` for new BlueMoon installations. Older installed copies may
+still write the unused `config/dbconfig.txt`; copy those settings into the active
+`entries/dbconfig.txt` and update the installed script.
 Then recreate TGS with `docker-compose up -d --force-recreate tgs`
 to load the new database credentials from `.env` before resuming builds. A plain
 container restart does not update its environment.

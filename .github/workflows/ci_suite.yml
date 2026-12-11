@@ -82,6 +82,11 @@ jobs:
           for schema in tgstation_schema tgstation_schema_prefixed; do
             mysql -u root -proot -e "CREATE DATABASE $schema;"
             mysql -u root -proot "$schema" < "SQL/$schema.sql"
+            prefix=""
+            [ "$schema" != tgstation_schema_prefixed ] || prefix="SS13_"
+            revision=$(mysql -u root -proot -N -B "$schema" -e "SELECT CONCAT(major, '.', minor) FROM ${prefix}schema_revision;")
+            [ "$revision" = "5.13" ] || exit 1
+            mysql -u root -proot "$schema" -e "SELECT ckey FROM ${prefix}whitelist LIMIT 0;"
           done
       - name: Lint and test TGUI
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
