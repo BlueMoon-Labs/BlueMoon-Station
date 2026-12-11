@@ -1,0 +1,5 @@
+/datum/unit_test/byond_ci_download_uses_https/Run()
+	var/source = read_source_file("tools/ci/install_byond.sh")
+	TEST_ASSERT(length(source), "The BYOND installer must be readable")
+	TEST_ASSERT(!findtext(source, "http://www.byond.com/download/") && findtext(source, "https://www.byond.com/download/"), "The BYOND archive must not have a plaintext download fallback")
+	TEST_ASSERT(findtext(source, "--proto '=https'") && findtext(source, "--proto-redir '=https'"), "The downloader must require HTTPS for both initial URLs and redirects")

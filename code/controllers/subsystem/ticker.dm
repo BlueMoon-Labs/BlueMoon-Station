@@ -10,6 +10,8 @@ SUBSYSTEM_DEF(ticker)
 
 	var/current_state = GAME_STATE_STARTUP	//state of current round (used by process()) Use the defines GAME_STATE_* !
 	var/force_ending = 0					//Round was ended by admin intervention
+	/// До этого момента сценарный финал откладывает обычные проверки конца раунда.
+	var/scheduled_round_end_at = 0 // Bluemoon ADD
 	// If true, there is no lobby phase, the game starts immediately.
 	var/start_immediately = FALSE
 	var/setup_done = FALSE //All game setup done including mode post setup and
@@ -33,6 +35,7 @@ SUBSYSTEM_DEF(ticker)
 	SCRIPTURE_APPLICATION = FALSE) //list of clockcult scripture states for announcements
 
 	var/delay_end = 0						//if set true, the round will not restart on it's own
+	var/delay_end_revision = 0
 	var/admin_delay_notice = ""				//a message to display to anyone who tries to restart the world after a delay
 	var/ready_for_reboot = FALSE			//all roundend preparation done with, all that's left is reboot
 
@@ -87,6 +90,15 @@ SUBSYSTEM_DEF(ticker)
 	var/graceful_ending_unrecoreded = FALSE
 
 	// BLUEMOON ADD END
+
+/// Reject even an on/off cycle that restored the boolean while a dialog was open.
+/datum/controller/subsystem/ticker/proc/round_end_delay_current(expected_delay, expected_revision)
+	return delay_end == expected_delay && delay_end_revision == expected_revision
+
+/datum/controller/subsystem/ticker/proc/set_round_end_delay(delayed, notice)
+	delay_end_revision++
+	admin_delay_notice = notice
+	delay_end = delayed
 
 /datum/controller/subsystem/ticker/Initialize(timeofday)
 	load_mode()
@@ -281,7 +293,13 @@ SUBSYSTEM_DEF(ticker)
 			scripture_states = scripture_unlock_alert(scripture_states)
 			//SSshuttle.autoEnd()
 
-			if(!roundend_check_paused && mode.check_finished(force_ending) || force_ending)
+			// Bluemoon ADD START
+			var/waiting_for_round_end = scheduled_round_end_at > world.time
+			if(scheduled_round_end_at && !waiting_for_round_end)
+				force_ending = TRUE
+			// Bluemoon ADD END
+			if((!roundend_check_paused && !waiting_for_round_end && mode.check_finished(force_ending)) || force_ending) // Bluemoon EDIT
+				scheduled_round_end_at = 0 // Bluemoon ADD
 				current_state = GAME_STATE_FINISHED
 				toggle_ooc(TRUE) // Turn it on
 				toggle_aooc(TRUE) // Turn it on
@@ -709,6 +727,7 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/Recover()
 	current_state = SSticker.current_state
 	force_ending = SSticker.force_ending
+	scheduled_round_end_at = SSticker.scheduled_round_end_at // Bluemoon ADD
 	hide_mode = SSticker.hide_mode
 	mode = SSticker.mode
 	event_time = SSticker.event_time
@@ -724,6 +743,7 @@ SUBSYSTEM_DEF(ticker)
 	availablefactions = SSticker.availablefactions
 
 	delay_end = SSticker.delay_end
+	delay_end_revision = SSticker.delay_end_revision + 1
 
 	triai = SSticker.triai
 	tipped = SSticker.tipped

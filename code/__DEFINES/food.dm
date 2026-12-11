@@ -44,3 +44,12 @@
 
 #define BLACKBOX_LOG_FOOD_MADE(food) SSblackbox.record_feedback("tally", "food_made", 1, food)
 
+/// Heat required by a prepared dish or an existing raw ingredient.
+#define COOK_OVEN 1
+#define COOK_GRIDDLE 2
+#define COOK_FRYER 3
+#define COOK_STOVE 4
+
+/// Delay between cosmetic steam puffs from kitchen appliances.
+#define COOKING_STEAM_INTERVAL (3 SECONDS)
+

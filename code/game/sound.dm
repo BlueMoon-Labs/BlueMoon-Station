@@ -110,9 +110,13 @@ sound_id - Категория громкости/тумблера из GLOB.soun
 		vol *= sfx.get_volume_multiplier()
 		if(vary && !frequency && (sfx.pitch_min != 100 || sfx.pitch_max != 100))
 			frequency = sfx.get_frequency(null)
+	if(vary && !frequency)
+		frequency = get_rand_frequency()
 	var/sound/S = sound(get_sfx(soundin))
 	var/source_pressure
-	var/list/source_echo = sound_echo_for(envdry, use_reverb && envwet == -10000 ? 0 : envwet)
+	var/list/source_echo
+	if(envwet != -10000 || envdry != 0)
+		source_echo = sound_echo_for(envdry, envwet, envwet)
 	if(pressure_affected)
 		var/datum/gas_mixture/source_env = turf_source.return_air()
 		source_pressure = source_env ? source_env.return_pressure() : 0
@@ -122,25 +126,25 @@ sound_id - Категория громкости/тумблера из GLOB.soun
 		// поэтому без этого фильтра слышало каждый позиционный звук рядом с точкой старта.
 		if(isnewplayer(M))
 			continue
-		var/dist = get_dist(M, turf_source)
+		var/dist = sound_euclidean_distance(M, turf_source)
 		if(dist <= maxdistance)
 			M.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, dist <= distance_multiplier_min_range? 1 : distance_multiplier, envwet, envdry, null, source_pressure, source_echo, excluded_listeners, use_reverb, sound_id)
 	for(var/mob/M as anything in extra_listeners_1)
 		if(isnewplayer(M))
 			continue
-		var/dist = get_dist(M, turf_source)
+		var/dist = sound_euclidean_distance(M, turf_source)
 		if(dist <= maxdistance)
 			M.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, dist <= distance_multiplier_min_range? 1 : distance_multiplier, envwet, envdry, null, source_pressure, source_echo, excluded_listeners, use_reverb, sound_id)
 	for(var/mob/M as anything in extra_listeners_2)
 		if(isnewplayer(M))
 			continue
-		var/dist = get_dist(M, turf_source)
+		var/dist = sound_euclidean_distance(M, turf_source)
 		if(dist <= maxdistance)
 			M.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, dist <= distance_multiplier_min_range? 1 : distance_multiplier, envwet, envdry, null, source_pressure, source_echo, excluded_listeners, use_reverb, sound_id)
 	for(var/mob/M as anything in extra_dead_listeners)
 		if(isnewplayer(M) || (M in listeners)) //уже получил звук из канала CLIENTS (был в поле зрения)
 			continue
-		var/dist = get_dist(M, turf_source)
+		var/dist = sound_euclidean_distance(M, turf_source)
 		if(dist <= maxdistance)
 			M.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, dist <= distance_multiplier_min_range? 1 : distance_multiplier, envwet, envdry, null, source_pressure, source_echo, excluded_listeners, use_reverb, sound_id)
 
@@ -249,114 +253,20 @@ GLOBAL_LIST_INIT(sound_category_toggles, list(
 		return base_volume
 	return prefs_sound_volume(C.prefs, sound_id, base_volume)
 
-/// EAX Room для звука. При выключенном ревербе -10000 глушит комнату; при
-/// включённом дефолтный -10000 надо поднять до 0, иначе opt-in ничего не даст.
-/proc/sound_effective_envwet(use_reverb, envwet)
-	if(use_reverb && envwet == -10000)
+/proc/sound_euclidean_distance(atom/first, atom/second)
+	if(!first || !second)
 		return 0
-	return envwet
+	var/dx = first.x - second.x
+	var/dy = first.y - second.y
+	return sqrt(dx ** 2 + dy ** 2)
 
-/// Environment для позиционного звука. По умолчанию реверба нет, area/override
-/// читаются только при явном use_reverb, чтобы не вернуть прежний concert hall.
 /proc/sound_environment_for(mob/hearer, use_reverb)
 	if(!use_reverb || !hearer || !client_allows_reverb(hearer.client))
 		return SOUND_ENVIRONMENT_NONE
-	var/environment = hearer.sound_environment_override
-	if(environment != SOUND_ENVIRONMENT_NONE)
-		return environment
+	if(hearer.sound_environment_override != SOUND_ENVIRONMENT_NONE)
+		return hearer.sound_environment_override
 	var/area/hearer_area = get_area(hearer)
-	if(hearer_area)
-		return hearer_area.sound_environment
-	return SOUND_ENVIRONMENT_NONE
-
-/**
- * Reverb-профили для каждой зоны
- */
-GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
-	SOUND_ENVIRONMENT_NONE = list(-10000, -10000),
-	SOUND_ENVIRONMENT_GENERIC = list(-600, -900),
-	SOUND_ENVIRONMENT_PADDED_CELL = list(-1800, -2400),
-	SOUND_ENVIRONMENT_ROOM = list(-500, -900),
-	SOUND_ENVIRONMENT_BATHROOM = list(-120, -400),
-	SOUND_ENVIRONMENT_LIVINGROOM = list(-800, -1300),
-	SOUND_ENVIRONMENT_STONEROOM = list(-80, -300),
-	SOUND_ENVIRONMENT_AUDITORIUM = list(0, -100),
-	SOUND_ENVIRONMENT_CONCERT_HALL = list(0, -50),
-	SOUND_ENVIRONMENT_CAVE = list(0, -200),
-	SOUND_ENVIRONMENT_ARENA = list(0, -100),
-	SOUND_ENVIRONMENT_HANGAR = list(-100, -300),
-	SOUND_ENVIRONMENT_CARPETED_HALLWAY = list(-900, -1400),
-	SOUND_ENVIRONMENT_HALLWAY = list(-250, -550),
-	SOUND_ENVIRONMENT_STONE_CORRIDOR = list(-60, -250),
-	SOUND_ENVIRONMENT_ALLEY = list(-300, -600),
-	SOUND_ENVIRONMENT_FOREST = list(-1200, -1700),
-	SOUND_ENVIRONMENT_CITY = list(-400, -800),
-	SOUND_ENVIRONMENT_MOUNTAINS = list(-700, -1100),
-	SOUND_ENVIRONMENT_QUARRY = list(-150, -450),
-	SOUND_ENVIRONMENT_PLAIN = list(-1500, -2000),
-	SOUND_ENVIRONMENT_PARKING_LOT = list(-350, -700),
-	SOUND_ENVIRONMENT_SEWER_PIPE = list(-60, -250),
-	SOUND_ENVIRONMENT_UNDERWATER = list(0, -150),
-	SOUND_ENVIRONMENT_DRUGGED = list(-200, -500),
-	SOUND_ENVIRONMENT_DIZZY = list(-400, -800),
-	SOUND_ENVIRONMENT_PSYCHOTIC = list(0, -150),
-))
-
-/proc/sound_reverb_profile(environment)
-	var/list/profile = GLOB.sound_reverb_profiles[environment]
-	if(profile)
-		return profile
-	return GLOB.sound_reverb_profiles[SOUND_ENVIRONMENT_GENERIC]
-
-/**
- * Целевой реверб
- */
-/client/proc/refresh_reverb_state(mob/hearer)
-	var/use_reverb = prefs_allows_reverb(prefs)
-	var/turf/hearer_turf = hearer ? get_turf(hearer) : null
-	var/override = hearer?.sound_environment_override
-
-	if(hearer_turf == sound_reverb_last_loc && override == sound_reverb_last_override && use_reverb == sound_reverb_last_use)
-		return
-	sound_reverb_last_loc = hearer_turf
-	sound_reverb_last_override = override
-	sound_reverb_last_use = use_reverb
-
-	if(!use_reverb)
-		if(sound_reverb_target_environment == SOUND_ENVIRONMENT_NONE)
-			return
-		sound_reverb_target_environment = SOUND_ENVIRONMENT_NONE
-		sound_reverb_target_room = -10000
-		sound_reverb_target_hf = -10000
-		return
-
-	var/environment = override
-	if(environment == SOUND_ENVIRONMENT_NONE)
-		var/area/hearer_area = hearer ? get_area(hearer) : null
-		environment = hearer_area?.sound_environment || SOUND_ENVIRONMENT_NONE
-	if(environment == sound_reverb_target_environment)
-		return
-	sound_reverb_target_environment = environment
-	var/list/profile = sound_reverb_profile(environment)
-	sound_reverb_target_room = profile[1]
-	sound_reverb_target_hf = profile[2]
-
-/client/proc/get_reverb_echo(mob/hearer)
-	refresh_reverb_state(hearer)
-	var/elapsed = max(world.time - sound_reverb_last_update, 0)
-	if(elapsed > 0)
-		sound_reverb_last_update = world.time
-		var/alpha = clamp(elapsed / 30, 0, 1)
-		sound_reverb_room = LERP(sound_reverb_room, sound_reverb_target_room, alpha)
-		sound_reverb_hf = LERP(sound_reverb_hf, sound_reverb_target_hf, alpha)
-
-	var/room = round(sound_reverb_room)
-	var/hf = round(sound_reverb_hf)
-	if(isnull(sound_reverb_echo) || room != sound_reverb_echo_room || hf != sound_reverb_echo_hf)
-		sound_reverb_echo_room = room
-		sound_reverb_echo_hf = hf
-		sound_reverb_echo = sound_echo_for(0, room, hf)
-	return sound_reverb_echo
+	return hearer_area?.sound_environment || SOUND_ENVIRONMENT_NONE
 
 /**
  * Список из восемнадцати слотов для sound.echo.
@@ -395,8 +305,13 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	if(QDELETED(src) || (excluded_listeners && (src in excluded_listeners)))
 		return
 	if(audiovisual_redirect)
-		if(audiovisual_redirect == src || audiovisual_redirect.audiovisual_redirect == src)
-			return
+		var/list/redirect_chain = list(src)
+		var/mob/redirect_target = audiovisual_redirect
+		while(redirect_target)
+			if(QDELETED(redirect_target) || (redirect_target in redirect_chain))
+				return
+			redirect_chain += redirect_target
+			redirect_target = redirect_target.audiovisual_redirect
 		var/turf/redirect_hearer = virtual_hearer || get_turf(src)
 		audiovisual_redirect.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, redirect_hearer, source_pressure, source_echo, excluded_listeners, use_reverb, sound_id)
 		//No return here, as we want to deliberately support the possibility of shenanigans in which mobs with clients can have active AV redirects to completely different players
@@ -430,31 +345,34 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	S.channel = channel
 	S.volume = vol
 
-	// Реверб area-based
 	var/reverb_active = use_reverb && isturf(turf_source) && client_allows_reverb(client)
-	// GENERIC
-	S.environment = reverb_active ? SOUND_ENVIRONMENT_GENERIC : SOUND_ENVIRONMENT_NONE
-	S.echo = reverb_active ? client.get_reverb_echo(src) : sound_echo_dry()
+	if(source_echo)
+		S.environment = SOUND_ENVIRONMENT_OFF
+		S.echo = source_echo
+	else
+		S.environment = sound_environment_for(src, reverb_active)
+		if(S.environment == SOUND_ENVIRONMENT_NONE)
+			S.environment = SOUND_ENVIRONMENT_OFF
+			S.echo = sound_echo_dry()
 
 	if(vary)
 		if(frequency)
 			S.frequency = frequency
 		else
-			S.frequency = get_rand_frequency_medium_range()
+			S.frequency = get_rand_frequency()
 
 	if(isturf(turf_source))
 		var/turf/T = virtual_hearer || get_turf(src)
 
 		//sound volume falloff with distance
-		var/distance = get_dist(T, turf_source)
+		var/dx_distance = T.x - turf_source.x
+		var/dy_distance = T.y - turf_source.y
+		var/distance = sqrt(dx_distance ** 2 + dy_distance ** 2)
 
 		distance *= distance_multiplier
 
-		if(max_distance) //If theres no max_distance we're not a 3D sound, so no falloff.
-			var/denom = max(max_distance, distance) - falloff_distance
-			if(denom > 0 && falloff_exponent > 0)
-				S.volume -= (max(distance - falloff_distance, 0) ** (1 / falloff_exponent)) / (denom ** (1 / falloff_exponent)) * S.volume
-			//https://www.desmos.com/calculator/sqdfl8ipgf
+		if(max_distance && max_distance > falloff_distance && falloff_exponent > 0)
+			S.volume -= CALCULATE_SOUND_VOLUME_RATIO(vol, distance, max_distance, falloff_distance, falloff_exponent) * max(vol - 5, 0)
 
 		if(pressure_affected)
 			//Atmosphere affects sound

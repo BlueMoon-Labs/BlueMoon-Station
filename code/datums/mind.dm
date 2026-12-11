@@ -136,9 +136,13 @@
 	var/ooc_notes
 	var/flavor_text
 	var/silicon_flavor_text
+	var/auto_borg_headshot = TRUE
 	var/list/headshot_links = list()
 	var/list/headshot_naked_links = list()
 	var/syndimatic_owner_account
+	var/syndimatic_character_id
+	var/list/syndimatic_owner_link
+	var/syndimatic_shared_post_limit
 
 /datum/mind/New(key)
 	skill_holder = new(src)
@@ -2026,6 +2030,7 @@ GLOBAL_LIST(objective_choices)
 		mind.ooc_notes = client?.prefs.features["ooc_notes"]
 		mind.flavor_text = client?.prefs.features["flavor_text"]
 		mind.silicon_flavor_text = client?.prefs.features["silicon_flavor_text"]
+		mind.auto_borg_headshot = !!client?.prefs.features["auto_borg_headshot"]
 
 		var/list/temp = client?.prefs.features["headshot_links"]
 		mind.headshot_links = LAZYCOPY(temp)

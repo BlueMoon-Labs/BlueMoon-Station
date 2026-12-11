@@ -69,7 +69,7 @@
 		if(!message.value)
 			return
 
-		var/msg_str = copytext(html_encode(message.value), 1, max_length)
+		var/msg_str = html_encode_limited(message.value, max_length - 1)
 
 		var/mob/living/target = brain.brainmob
 		if(!target)

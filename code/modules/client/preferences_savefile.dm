@@ -1810,6 +1810,7 @@ GLOBAL_VAR(player_save_migration_timer)
 "ipc_antenna" = "None",
 "flavor_text" = "",
 "silicon_flavor_text" = "",
+"auto_borg_headshot" = TRUE,
 "ooc_notes" = "",
 "ass_photo" = "",
 "meat_type" = "Mammalian",
@@ -1863,6 +1864,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
 	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
+	READ_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	READ_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
 	READ_PLAYER_SAVE(S, document, "age", age)
@@ -2128,6 +2130,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Flavor texts, Made into a standard.
 	READ_PLAYER_SAVE(S, document, "feature_flavor_text", features["flavor_text"])
 	READ_PLAYER_SAVE(S, document, "feature_silicon_flavor_text", features["silicon_flavor_text"])
+	READ_PLAYER_SAVE(S, document, "feature_auto_borg_headshot", features["auto_borg_headshot"])
 	READ_PLAYER_SAVE(S, document, "feature_ooc_notes", features["ooc_notes"])
 	READ_PLAYER_SAVE(S, document, "feature_ass_photo", features["ass_photo"])
 
@@ -2406,6 +2409,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(!size_max)
 		size_max = CONFIG_GET(number/body_size_max)
 	features["body_size"] = sanitize_num_clamp(features["body_size"], size_min, size_max, RESIZE_DEFAULT_SIZE, 0.0001)
+	features["character_height"] = sanitize_inlist(features["character_height"], GLOB.character_height_presets, CHARACTER_HEIGHT_AVERAGE)
 	features["normalized_size"] = sanitize_num_clamp(features["normalized_size"], max(size_min, 0.81), min(size_max, 1.2), RESIZE_NORMAL, 0.0001)
 
 	var/static/list/B_sizes
@@ -2488,6 +2492,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["custom_deathgasp"] = copytext_char(features["custom_deathgasp"], 1, MAX_DEATHGASP_LEN) // BLUEMOON ADD - пользовательский эмоут смерти
 	features["custom_deathsound"] = copytext_char(features["custom_deathsound"], 1, MAX_DEATHGASP_LEN) // BLUEMOON ADD - пользовательский эмоут смерти
 	features["silicon_flavor_text"] = copytext_char(features["silicon_flavor_text"], 1, MAX_FLAVOR_LEN)
+	features["auto_borg_headshot"] = sanitize_integer(features["auto_borg_headshot"], FALSE, TRUE, TRUE)
 	features["custom_species_lore"] = copytext_char(features["custom_species_lore"], 1, MAX_FLAVOR_LEN) //SPLURT edit
 	features["ooc_notes"] = copytext_char(features["ooc_notes"], 1, MAX_FLAVOR_LEN)
 	features["ass_photo"] = sanitize_text(features["ass_photo"])
@@ -2709,9 +2714,8 @@ GLOBAL_VAR(player_save_migration_timer)
 /// Публикует удаление в корне, не пересохраняя остальные анкеты.
 /// Если удаляется текущий слот, переключается на первый непустой, а вместо последнего создаёт нового.
 /datum/preferences/proc/delete_character(slot)
-	if(!path)
+	if(!path || !isnum(slot) || !(slot >= 1 && slot <= max_save_slots) || slot != round(slot))
 		return FALSE
-	slot = sanitize_integer(slot, 1, max_save_slots, 1)
 	var/datum/player_save_document/root = open_player_document()
 	if(!root)
 		return FALSE
@@ -2764,7 +2768,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	if(slot == default_slot)
 		var/list/names = player_character_names()
 		if(!islist(names))
-			return FALSE
+			// Deletion was committed; the editor must still refresh after an index error.
+			return TRUE
 		var/new_slot = 0
 		// Ищем ближайший непустой слот
 		for(var/i in 1 to max_save_slots)
@@ -2858,6 +2863,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
+	WRITE_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
 	WRITE_PLAYER_SAVE(S, document, "feature_fuzzy", features["fuzzy"])
 	WRITE_PLAYER_SAVE(S, document, "age", age)
@@ -3030,6 +3036,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 
 	WRITE_PLAYER_SAVE(S, document, "feature_ooc_notes", features["ooc_notes"])
+	WRITE_PLAYER_SAVE(S, document, "feature_auto_borg_headshot", features["auto_borg_headshot"])
 	WRITE_PLAYER_SAVE(S, document, "feature_ass_photo", features["ass_photo"])
 
 	WRITE_PLAYER_SAVE(S, document, "feature_color_scheme", features["color_scheme"])

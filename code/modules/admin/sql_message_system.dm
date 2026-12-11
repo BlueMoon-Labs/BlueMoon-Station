@@ -1,4 +1,23 @@
-/proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE)
+/// Messages contain plain text, including legacy entries saved with HTML entities.
+/proc/format_admin_message_text(text)
+	return replacetext(html_encode(html_decode(text || "")), "\n", "<br>")
+
+/proc/admin_message_type_label(type)
+	switch(type)
+		if("note")
+			return "заметку"
+		if("message", "message sent")
+			return "сообщение"
+		if("watchlist entry")
+			return "запись в список наблюдения"
+	return type
+
+/proc/create_message(type, target_key, admin_ckey, text, timestamp, server, secret, logged = 1, browse, expiry, note_severity, dont_announce_to_events = FALSE, required_rights = 0)
+	// Interactive staff callers opt in; fully supplied system and ban notes keep their caller authorization.
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -7,6 +26,8 @@
 	var/target_ckey = ckey(target_key)
 	if(!target_key && (type == "note" || type == "message" || type == "watchlist entry"))
 		var/new_key = input(usr,"Who would you like to create a [type] for?","Enter a key or ckey",null) as null|text
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
 		if(!new_key)
 			return
 		var/new_ckey = ckey(new_key)
@@ -17,11 +38,16 @@
 		if(!query_find_ckey.warn_execute())
 			qdel(query_find_ckey)
 			return
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			qdel(query_find_ckey)
+			return
 		if(!query_find_ckey.NextRow())
 			if(alert(usr, "[new_key]/([new_ckey]) has not been seen before, are you sure you want to create a [type] for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
 				qdel(query_find_ckey)
 				return
 		qdel(query_find_ckey)
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
 		target_ckey = new_ckey
 		target_key = new_key
 	if(QDELETED(usr))
@@ -38,6 +64,8 @@
 		text = input(usr,"Write your [type]","Create [type]") as null|message
 		if(!text)
 			return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(!timestamp)
 		timestamp = SQLtime()
 	if(!server)
@@ -52,9 +80,16 @@
 				secret = 0
 			else
 				return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(isnull(expiry))
-		if(alert(usr, "Set an expiry time? Expired messages are hidden like deleted ones.", "Expiry time?", "Yes", "No", "Cancel") == "Yes")
+		var/set_expiry = alert(usr, "Set an expiry time? Expired messages are hidden like deleted ones.", "Expiry time?", "Yes", "No", "Cancel")
+		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+			return
+		if(set_expiry == "Yes")
 			var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons.", "Set expiry time", SQLtime()) as null|text
+			if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+				return
 			if(!expire_time)
 				return
 			var/datum/db_query/query_validate_expire_time = SSdbcore.NewQuery(
@@ -72,10 +107,14 @@
 					return
 				expiry = query_validate_expire_time.item[1]
 			qdel(query_validate_expire_time)
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	if(type == "note" && isnull(note_severity))
 		note_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
 		if(!note_severity)
 			return
+	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
+		return
 	var/datum/db_query/query_create_message = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("messages")] (type, targetckey, adminckey, text, timestamp, server, server_ip, server_port, round_id, secret, expire_timestamp, severity)
 		VALUES (:type, :target_ckey, :admin_ckey, :text, :timestamp, :server, INET_ATON(:internet_address), :port, :round_id, :secret, :expiry, :note_severity)
@@ -105,22 +144,27 @@
 		))
 
 	var/pm = "[key_name(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""]: [text]"
-	var/header = "[key_name_admin(usr)] has created a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""]"
+	var/header = "[key_name_admin(usr)] создал [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""]"
 	if(!query_create_message.warn_execute())
 		qdel(query_create_message)
 		return
 	qdel(query_create_message)
 	if(logged)
 		log_admin_private(pm)
-		message_admins("[header]:<br>[text]")
+		var/display_text = format_admin_message_text(text)
+		message_admins("[header]:<br>[display_text]")
 		admin_ticket_log(target_ckey, "<font color='blue'>[header]</font>")
-		admin_ticket_log(target_ckey, text)
+		admin_ticket_log(target_ckey, display_text)
 		if(browse)
 			browse_messages("[type]")
 		else
 			browse_messages(target_ckey = target_ckey, agegate = TRUE)
 
 /proc/delete_message(message_id, logged = 1, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -145,6 +189,8 @@
 		target_key = query_find_del_message.item[2]
 		text = query_find_del_message.item[3]
 	qdel(query_find_del_message)
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	var/datum/db_query/query_del_message = SSdbcore.NewQuery(
 		"UPDATE [format_table_name("messages")] SET deleted = 1, deleted_ckey = :deleted_ckey WHERE id = :id",
 		list("deleted_ckey" = deleted_by_ckey, "id" = message_id)
@@ -155,7 +201,7 @@
 	qdel(query_del_message)
 	if(logged)
 		var/m1 = "[user_key_name] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]: [text]"
-		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]:<br>[text]"
+		var/m2 = "[user_name_admin] удалил [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для" : " автора"] [html_encode(target_key)]:<br>[format_admin_message_text(text)]"
 		log_admin_private(m1)
 		message_admins(m2)
 		if(browse)
@@ -164,6 +210,10 @@
 			browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 
 /proc/edit_message(message_id, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -186,16 +236,19 @@
 	if(!query_find_edit_message.warn_execute())
 		qdel(query_find_edit_message)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_message)
+		return
 	if(query_find_edit_message.NextRow())
 		var/type = query_find_edit_message.item[1]
 		var/target_key = query_find_edit_message.item[2]
 		var/admin_key = query_find_edit_message.item[3]
 		var/old_text = query_find_edit_message.item[4]
 		var/new_text = input("Input new [type]", "New [type]", "[old_text]") as null|message
-		if(!new_text)
+		if(!new_text || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_message)
 			return
-		var/edit_text = "Edited by [editor_key] on [SQLtime()] from<br>[old_text]<br>to<br>[new_text]<hr>"
+		var/edit_text = "Изменено [editor_key] [SQLtime()]:<br>Было:<br>[old_text]<br>Стало:<br>[new_text]<hr>"
 		var/datum/db_query/query_edit_message = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
 			SET text = :text, lasteditor = :lasteditor, edits = CONCAT(IFNULL(edits,''),:edit_text)
@@ -203,10 +256,11 @@
 		"}, list("text" = new_text, "lasteditor" = editor_ckey, "edit_text" = edit_text, "id" = message_id))
 		if(!query_edit_message.warn_execute())
 			qdel(query_edit_message)
+			qdel(query_find_edit_message)
 			return
 		qdel(query_edit_message)
 		log_admin_private("[kn] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_text] to [new_text]")
-		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from<br>[old_text]<br>to<br>[new_text]")
+		message_admins("[kna] изменил [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""] автора [html_encode(admin_key)]:<br>Было:<br>[format_admin_message_text(old_text)]<br>Стало:<br>[format_admin_message_text(new_text)]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -214,6 +268,10 @@
 	qdel(query_find_edit_message)
 
 /proc/edit_message_expiry(message_id, browse)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -236,6 +294,9 @@
 	if(!query_find_edit_expiry_message.warn_execute())
 		qdel(query_find_edit_expiry_message)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_expiry_message)
+		return
 	if(query_find_edit_expiry_message.NextRow())
 		var/type = query_find_edit_expiry_message.item[1]
 		var/target_key = query_find_edit_expiry_message.item[2]
@@ -243,7 +304,7 @@
 		var/old_expiry = query_find_edit_expiry_message.item[4]
 		var/new_expiry
 		var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons. Enter -1 to remove expiry time.", "Set expiry time", old_expiry) as null|text
-		if(!expire_time)
+		if(!expire_time || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_expiry_message)
 			return
 		if(expire_time == "-1")
@@ -265,7 +326,10 @@
 					return
 				new_expiry = query_validate_expire_time_edit.item[1]
 			qdel(query_validate_expire_time_edit)
-		var/edit_text = "Expiration time edited by [editor_key] on [SQLtime()] from [old_expiry] to [new_expiry]<hr>"
+		if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+			qdel(query_find_edit_expiry_message)
+			return
+		var/edit_text = "Срок действия изменён [editor_key] [SQLtime()]: с [old_expiry] на [new_expiry]<hr>"
 		var/datum/db_query/query_edit_message_expiry = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
 			SET expire_timestamp = :expire_time, lasteditor = :lasteditor, edits = CONCAT(IFNULL(edits,''),:edit_text)
@@ -277,7 +341,7 @@
 			return
 		qdel(query_edit_message_expiry)
 		log_admin_private("[kn] has edited the expiration time of a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_expiry] to [new_expiry]")
-		message_admins("[kna] has edited the expiration time of a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_expiry] to [new_expiry]")
+		message_admins("[kna] изменил срок действия [admin_message_type_label(type)][(type == "note" || type == "message" || type == "watchlist entry") ? " для [html_encode(target_key)]" : ""] автора [html_encode(admin_key)]: с [old_expiry] на [new_expiry]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -285,6 +349,10 @@
 	qdel(query_find_edit_expiry_message)
 
 /proc/edit_message_severity(message_id)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -305,6 +373,9 @@
 	if(!query_find_edit_note_severity.warn_execute())
 		qdel(query_find_edit_note_severity)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_edit_note_severity)
+		return
 	if(query_find_edit_note_severity.NextRow())
 		var/type = query_find_edit_note_severity.item[1]
 		var/target_key = query_find_edit_note_severity.item[2]
@@ -315,7 +386,7 @@
 		var/editor_key = usr.key
 		var/editor_ckey = usr.ckey
 		var/new_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("high", "medium", "minor", "none") //lowercase for edit log consistency
-		if(!new_severity)
+		if(!new_severity || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_note_severity)
 			return
 		new_severity = new_severity
@@ -327,15 +398,19 @@
 		"}, list("severity" = new_severity, "lasteditor" = editor_ckey, "edit_text" = edit_text, "id" = message_id))
 		if(!query_edit_note_severity.warn_execute(async = TRUE))
 			qdel(query_edit_note_severity)
-			qdel(qdel(query_find_edit_note_severity))
+			qdel(query_find_edit_note_severity)
 			return
 		qdel(query_edit_note_severity)
 		log_admin_private("[kn] has edited the severity of a [type] for [target_key] made by [admin_key] from [old_severity] to [new_severity]")
-		message_admins("[kna] has edited the severity time of a [type] for [target_key] made by [admin_key] from [old_severity] to [new_severity]")
+		message_admins("[kna] изменил важность [admin_message_type_label(type)] для [html_encode(target_key)] от [html_encode(admin_key)]: с [old_severity] на [new_severity]")
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_edit_note_severity)
 
 /proc/toggle_message_secrecy(message_id)
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
@@ -358,6 +433,9 @@
 	if(!query_find_message_secret.warn_execute())
 		qdel(query_find_message_secret)
 		return
+	if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+		qdel(query_find_message_secret)
+		return
 	if(query_find_message_secret.NextRow())
 		var/type = query_find_message_secret.item[1]
 		var/target_key = query_find_message_secret.item[2]
@@ -375,12 +453,23 @@
 			return
 		qdel(query_message_secret)
 		log_admin_private("[kn] has toggled [target_key]'s [type] made by [admin_key] to [secret ? "not secret" : "secret"]")
-		message_admins("[kna] has toggled [target_key]'s [type] made by [admin_key] to [secret ? "not secret" : "secret"]")
+		message_admins("[kna] сделал [admin_message_type_label(type)] игрока [html_encode(target_key)] от [html_encode(admin_key)] [secret ? "публичным" : "секретным"]")
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_message_secret)
 
+/// Own-account views retain their existing access; other views belong to the original sensitive-data session.
+/proc/can_continue_message_browse(client/action_client, datum/admins/action_holder, own_account)
+	if(!action_client || QDELETED(usr) || usr.client != action_client)
+		return FALSE
+	if(own_account)
+		return TRUE
+	return action_holder?.can_continue_admin_action(action_client, R_SENSITIVE)
+
 /proc/browse_messages(type, target_ckey, index, linkless = FALSE, filter, agegate = FALSE)
-	if((!usr || (target_ckey != usr.ckey)) && !check_rights(R_SENSITIVE))
+	var/client/action_client = usr?.client
+	var/datum/admins/action_holder = action_client?.holder
+	var/own_account = action_client && target_ckey == action_client.ckey
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
 		return
 	if(!SSdbcore.Connect())
 		to_chat(usr, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
@@ -394,7 +483,7 @@
 	navbar += "<br><form method='GET' name='search' action='?'>\
 	<input type='hidden' name='_src_' value='holder'>\
 	[HrefTokenFormField()]\
-	<input type='text' name='searchmessages' value='[index]'>\
+	<input type='text' name='searchmessages' value=\"[html_encode("[index]")]\">\
 	<input type='submit' value='Search'></form>"
 	if(!linkless)
 		output = navbar
@@ -427,8 +516,12 @@
 		if(!query_get_type_messages.warn_execute())
 			qdel(query_get_type_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_get_type_messages)
+			return
 		while(query_get_type_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_get_type_messages)
 				return
 			var/id = query_get_type_messages.item[1]
 			var/t_key = query_get_type_messages.item[2]
@@ -448,12 +541,12 @@
 			if(expire_timestamp)
 				output += " | Expires [expire_timestamp]"
 			output += "</b>"
-			output += " <a href='?_src_=holder;[HrefToken()];editmessageexpiryempty=[id]'>Change Expiry Time</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];deletemessageempty=[id]'>Delete</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Edit</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];editmessageexpiryempty=[id]'>Изменить срок действия</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];deletemessageempty=[id]'>Удалить</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Изменить</a>"
 			if(editor_key)
 				output += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
-			output += "<br>[text]<hr style='background:#000000; border:0; height:1px'>"
+			output += "<br>[format_admin_message_text(text)]<hr style='background:#000000; border:0; height:1px'>"
 		qdel(query_get_type_messages)
 	if(target_ckey)
 		var/target_key
@@ -477,12 +570,16 @@
 		if(!query_get_messages.warn_execute())
 			qdel(query_get_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_get_messages)
+			return
 		var/list/messagedata = list()
 		var/list/watchdata = list()
 		var/list/notedata = list()
 		var/skipped = 0
 		while(query_get_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_get_messages)
 				return
 			type = query_get_messages.item[1]
 			if(type == "memo")
@@ -539,7 +636,7 @@
 				if(editor_key)
 					data += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
 			data += "</div></center>"
-			data += "<p style='[alphatext]'>[text]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
+			data += "<p style='[alphatext]'>[format_admin_message_text(text)]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
 			switch(type)
 				if("message")
 					messagedata += data
@@ -557,17 +654,21 @@
 			if(!query_get_message_key.warn_execute())
 				qdel(query_get_message_key)
 				return
+			if(!can_continue_message_browse(action_client, action_holder, own_account))
+				qdel(query_get_message_key)
+				return
 			if(query_get_message_key.NextRow())
 				target_key = query_get_message_key.item[1]
 			qdel(query_get_message_key)
-		output += "<h2><center>[target_key]</center></h2><center>"
+		output += "<h2><center>[html_encode(target_key)]</center></h2><center>"
 		if(!linkless)
-			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_key]'>Add note</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_key]'>Add message</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_key]'>Add to watchlist</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Refresh page</a></center>"
+			var/target_param = url_encode(target_key)
+			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_param]'>Добавить заметку</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_param]'>Добавить сообщение</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_param]'>Добавить в список наблюдения</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Обновить</a></center>"
 		else
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Refresh page</a></center>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Обновить</a></center>"
 		output += ruler
 		if(messagedata)
 			output += "<h2>Messages</h2>"
@@ -588,7 +689,7 @@
 					output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Hide Old</a></center>"
 	if(index)
 		var/search
-		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
+		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Добавить сообщение</a> <a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Добавить в список наблюдения</a> <a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Добавить заметку</a></center>"
 		output += ruler
 		switch(index)
 			if(1)
@@ -611,8 +712,12 @@
 		if(!query_list_messages.warn_execute())
 			qdel(query_list_messages)
 			return
+		if(!can_continue_message_browse(action_client, action_holder, own_account))
+			qdel(query_list_messages)
+			return
 		while(query_list_messages.NextRow())
 			if(QDELETED(usr))
+				qdel(query_list_messages)
 				return
 			var/index_ckey = query_list_messages.item[1]
 			var/index_key = query_list_messages.item[2]
@@ -621,12 +726,17 @@
 			output += "<a href='?_src_=holder;[HrefToken()];showmessageckey=[index_ckey]'>[index_key]</a><br>"
 		qdel(query_list_messages)
 	else if(!type && !target_ckey && !index)
-		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
+		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Добавить сообщение</a> <a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Добавить в список наблюдения</a> <a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Добавить заметку</a></center>"
 		output += ruler
-	var/datum/browser/browser = new(usr, "Note panel", "Manage player notes", 1000, 500)
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
+		return
+	var/datum/browser/browser = new(action_client, "Note panel", "Manage player notes", 1000, 500)
 	var/datum/asset/notes_assets = get_asset_datum(/datum/asset/simple/notes)
-	notes_assets.send(usr.client)
+	notes_assets.send(action_client)
 	browser.set_content(jointext(output, ""))
+	if(!can_continue_message_browse(action_client, action_holder, own_account))
+		qdel(browser)
+		return
 	browser.open()
 
 /proc/get_message_output(type, target_ckey)
@@ -656,12 +766,13 @@
 		var/message_id = query_get_message_output.item[1]
 		var/admin_key = query_get_message_output.item[2]
 		var/text = query_get_message_output.item[3]
+		var/display_text = format_admin_message_text(text)
 		var/timestamp = query_get_message_output.item[4]
 		var/editor_key = query_get_message_output.item[5]
 		switch(type)
 			if("message")
 				output += "<font color='red' size='3'><b>Admin message left by <span class='prefix'>[admin_key]</span> on [timestamp]</b></font>"
-				output += "<br><font color='red'>[text]</font><br>"
+				output += "<br><font color='red'>[display_text]</font><br>"
 				var/datum/db_query/query_message_read = SSdbcore.NewQuery(
 					"UPDATE [format_table_name("messages")] SET type = 'message sent' WHERE id = :id",
 					list("id" = message_id)
@@ -672,13 +783,13 @@
 					return
 				qdel(query_message_read)
 			if("watchlist entry")
-				message_admins(span_admindanger("<B>Notice:</B> ")+span_blue("[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [text]"))
+				message_admins(span_admindanger("<B>Notice:</B> ")+span_blue("[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [display_text]"))
 				send2tgs_adminless_only("Watchlist", "[key_name(target_ckey)] is on the watchlist and has just connected - Reason: [text]")
 			if("memo")
 				output += "<span class='memo'>Memo by <span class='prefix'>[admin_key]</span> on [timestamp]"
 				if(editor_key)
 					output += "<br><span class='memoedit'>Last edit by [editor_key] <A href='?_src_=holder;[HrefToken()];messageedits=[message_id]'>(Click here to see edit log)</A></span>"
-				output += "<br>[text]</span><br>"
+				output += "<br>[display_text]</span><br>"
 	qdel(query_get_message_output)
 	return output
 

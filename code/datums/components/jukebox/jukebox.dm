@@ -213,6 +213,10 @@
 /datum/component/jukebox/ui_static_data(mob/user)
 	var/list/data = list()
 	data["songs"] = SSjukeboxes.song_names
+	var/list/song_groups = list()
+	for(var/datum/track/track in SSjukeboxes.songs)
+		song_groups[track.song_name] = track.song_group
+	data["song_groups"] = song_groups
 	return data
 
 /datum/component/jukebox/ui_data(mob/user)

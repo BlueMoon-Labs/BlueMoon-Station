@@ -5,7 +5,7 @@
 
 /mob/living/verb/layershift_up()
 	set name = "Shift Layer Upwards"
-	set category = "IC.Layer Shifting"
+	set category = "IC.Person"
 
 	if(incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))
@@ -22,7 +22,7 @@
 
 /mob/living/verb/layershift_down()
 	set name = "Shift Layer Downwards"
-	set category = "IC.Layer Shifting"
+	set category = "IC.Person"
 
 	if(incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))
@@ -39,7 +39,7 @@
 
 /mob/living/verb/layershift_reset() //SPLURT ADDITION
 	set name = "Reset Layer Priority"
-	set category = "IC.Layer Shifting"
+	set category = "IC.Person"
 
 	if(incapacitated())
 		to_chat(src, span_warning("You can't do that right now!"))

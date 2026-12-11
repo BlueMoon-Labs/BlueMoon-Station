@@ -552,6 +552,15 @@
 	icon_state = "silver_cuffs"
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/ears.dmi'
 	alternate_worn_layer = ABOVE_BODY_FRONT_LAYER
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"Alt" = list(
+			RESKIN_ICON_STATE = "silver_cuffs_alt",
+		),
+		"Normal" = list(
+			RESKIN_ICON_STATE = "silver_cuffs",
+		),
+	)
 
 /obj/item/clothing/ears/earring/silver_cuffs/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
 	// Ушные слоты по умолчанию используют общий атлас вместо иконки предмета.

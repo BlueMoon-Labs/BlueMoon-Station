@@ -35,6 +35,7 @@ God bless America.
 	var/fry_speed = 1 //How quickly we fry food
 	var/frying_fried //If the object has been fried; used for messages
 	var/frying_burnt //If the object has been burnt
+	var/cooked_recipe = FALSE // A finished recipe already has its own appearance and taste.
 	var/grease_level = 0
 	/// The chance (%) of grease_level increase on process()
 	var/grease_increase_chance = 50
@@ -94,6 +95,9 @@ God bless America.
 	– Выкипает <b>[oil_use*10]</b>u масла в секунду."
 
 /obj/machinery/deepfryer/attackby(obj/item/I, mob/user)
+	if(istype(I, /obj/item/cooking_preparation) && !I.can_cook_on(COOK_FRYER))
+		balloon_alert(user, "нужен другой прибор!")
+		return TRUE
 	if(istype(I, /obj/item/reagent_containers/pill))
 		if(!reagents.total_volume)
 			to_chat(user, span_warning("Внутри [I] ничего нет, чтобы растворить!"))
@@ -134,13 +138,27 @@ God bless America.
 			icon_state = "fryer_on"
 			fry_loop.start()
 
-/obj/machinery/deepfryer/process()
+/obj/machinery/deepfryer/process(delta_time)
 	..()
+	if(frying && frying.loc != src)
+		reset_frying()
 	var/datum/reagent/consumable/cooking_oil/C = reagents.has_reagent(/datum/reagent/consumable/cooking_oil)
 	if(!C)
 		return
 	reagents.chem_temp = C.fry_temperature
-	if(!frying)
+	if(!frying || machine_stat & (NOPOWER | BROKEN | MAINT))
+		return
+	if(frying.can_cook_on(COOK_FRYER))
+		reagents.remove_reagent(/datum/reagent/consumable/cooking_oil, oil_use * delta_time)
+		var/obj/item/result = frying.apply_cooking_heat(COOK_FRYER, delta_time * fry_speed, src)
+		if(result)
+			frying = result
+			cooked_recipe = TRUE
+			var/obj/item/reagent_containers/food/snacks/dish = result
+			dish.foodtype |= FRIED
+			cook_time = 30
+			frying_fried = TRUE
+			playsound(src, 'sound/machines/ding.ogg', 50, TRUE)
 		return
 
 	reagents.trans_to(frying, oil_use, multiplier = fry_speed * 3) //Fried foods gain more of the reagent thanks to space magic
@@ -162,18 +180,12 @@ God bless America.
 	if(frying)
 		if(frying.loc == src)
 			to_chat(user, span_notice("Вы вытаскиваете [frying] из [src]."))
-			frying.fry(cook_time)
-			flick("fryer_stop", src)
-			icon_state = "fryer_off"
-			update_appearance(UPDATE_OVERLAYS)
+			if((!cooked_recipe && !frying.can_cook_on(COOK_FRYER)) || frying_burnt)
+				frying.fry(cook_time)
 			frying.forceMove(drop_location())
 			if(Adjacent(user) && !issilicon(user))
 				user.put_in_hands(frying)
-			frying = null
-			cook_time = 0
-			frying_fried = FALSE
-			frying_burnt = FALSE
-			fry_loop.stop()
+			reset_frying()
 			return
 	else if(user.pulling && user.a_intent == "grab" && iscarbon(user.pulling) && reagents.total_volume)
 		if(!user.CheckActionCooldown(CLICK_CD_MELEE))
@@ -189,6 +201,17 @@ God bless America.
 		C.DefaultCombatKnockdown(60)
 		user.DelayNextAction()
 	return ..()
+
+/obj/machinery/deepfryer/proc/reset_frying()
+	frying = null
+	cook_time = 0
+	frying_fried = FALSE
+	frying_burnt = FALSE
+	cooked_recipe = FALSE
+	flick("fryer_stop", src)
+	icon_state = "fryer_off"
+	update_appearance(UPDATE_OVERLAYS)
+	fry_loop.stop()
 
 /obj/machinery/deepfryer/proc/on_cleaned(obj/source_component, obj/source)
 	SIGNAL_HANDLER

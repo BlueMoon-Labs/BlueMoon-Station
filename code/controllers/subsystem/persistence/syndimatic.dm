@@ -2,7 +2,9 @@
 #define SYNDIMATIC_POSTS "[SYNDIMATIC_DIRECTORY]posts/"
 #define SYNDIMATIC_PROFILES "[SYNDIMATIC_DIRECTORY]profiles/"
 #define SYNDIMATIC_FOLLOWS "[SYNDIMATIC_DIRECTORY]follows/"
+#define SYNDIMATIC_OWNERS_FILE "[SYNDIMATIC_DIRECTORY]owners.json"
 #define SYNDIMATIC_BLOCKS_FILE "[SYNDIMATIC_DIRECTORY]blocks.json"
+#define SYNDIMATIC_WARNINGS "[SYNDIMATIC_DIRECTORY]warnings/"
 // Временные параметры для публикаций без ключа аккаунта. Удалить после истечения их срока.
 #define SYNDIMATIC_LEGACY_ROUND_FILE "[SYNDIMATIC_DIRECTORY]round.json"
 #define SYNDIMATIC_LEGACY_POST_LIFETIME 5
@@ -29,6 +31,9 @@
 	var/list/syndimatic_follows = list()
 	var/list/syndimatic_follower_counts = list()
 	var/syndimatic_post_index_version = 0
+	var/list/syndimatic_warnings = list()
+	var/list/syndimatic_profile_owners = list()
+	var/list/syndimatic_profiles_deleting = list()
 
 /datum/controller/subsystem/persistence/proc/get_syndimatic_ranked_comments(id, list/comments)
 	if(!syndimatic_ranked_comments[id])
@@ -40,6 +45,9 @@
 
 /datum/controller/subsystem/persistence/proc/load_syndimatic()
 	syndimatic_blocks = read_syndimatic_record(SYNDIMATIC_BLOCKS_FILE) || list()
+	// Резервная копия привязок может содержать уже отозванный доступ.
+	var/list/owners = fexists(SYNDIMATIC_OWNERS_FILE) ? safe_json_decode(file2text(SYNDIMATIC_OWNERS_FILE), null) : null
+	syndimatic_profile_owners = islist(owners) ? owners : list()
 	var/static/regex/post_file = regex("^(\[0-9a-f-\]{36})\\.json(\\.bak)?$")
 	var/list/ids = list()
 	for(var/filename in flist(SYNDIMATIC_POSTS))
@@ -202,21 +210,31 @@
 /datum/controller/subsystem/persistence/proc/get_syndimatic_profile(id)
 	if(!id)
 		return null
+	if(id == SYNDIMATIC_ADMIN_PROFILE_ID)
+		var/static/list/admin_profile = list(
+			"name" = SYNDIMATIC_ADMIN_PROFILE_NAME,
+			"description" = "Официальный профиль администрации Syndimatic.",
+			"avatar" = list("image" = icon2base64(icon('icons/obj/contraband.dmi', "poster_syndicate"))),
+		)
+		return admin_profile
 	if(!(id in syndimatic_profiles))
-		var/static/regex/profile_key = regex("^\[0-9a-f\]{64}$")
-		if(!profile_key.Find(id))
+		if(!valid_syndimatic_profile_id(id))
 			return null
 		var/list/profile = read_syndimatic_record("[SYNDIMATIC_PROFILES][id].json")
 		if(profile)
 			syndimatic_profiles[id] = profile
 	return syndimatic_profiles[id]
 
-/datum/controller/subsystem/persistence/proc/set_syndimatic_block(id, kind, blocked)
+/proc/syndimatic_block_field(list/blocks, kind, field)
+	var/list/block = blocks?[kind]
+	return islist(block) ? block[field] : null
+
+/datum/controller/subsystem/persistence/proc/set_syndimatic_block(id, kind, blocked, reason, moderator_key)
 	var/list/updated = syndimatic_blocks.Copy()
 	var/list/blocks = syndimatic_blocks[id]
 	blocks = blocks?.Copy() || list()
 	if(blocked)
-		blocks[kind] = TRUE
+		blocks[kind] = list("reason" = reason, "moderator_key" = moderator_key)
 	else
 		blocks -= kind
 	if(length(blocks))
@@ -231,13 +249,240 @@
 	return TRUE
 
 /datum/controller/subsystem/persistence/proc/save_syndimatic_profile(id, list/profile)
+	if(id == SYNDIMATIC_ADMIN_PROFILE_ID || syndimatic_profiles_deleting[id] || syndimatic_profile_name_reserved(profile["name"]))
+		return FALSE
 	if(!write_syndimatic_record("[SYNDIMATIC_PROFILES][id].json", profile))
 		return FALSE
 	syndimatic_profiles[id] = profile
 	return TRUE
 
+/datum/controller/subsystem/persistence/proc/valid_syndimatic_profile_id(id)
+	var/static/regex/profile_key = regex("^\[0-9a-f\]{64}$")
+	return istext(id) && profile_key.Find(id)
+
+/datum/controller/subsystem/persistence/proc/syndimatic_co_owner_character(id)
+	for(var/character_id in syndimatic_profile_owners)
+		var/list/owner_link = syndimatic_profile_owners[character_id]
+		if(islist(owner_link) && owner_link["profile"] == id)
+			return character_id
+	return null
+
+// Привязка проверяется при появлении указанного персонажа в игре. Enc1 остаётся в исходном виде.
+/datum/controller/subsystem/persistence/proc/add_syndimatic_profile_owner(id, owner_key, character_id, replace_existing = FALSE)
+	if(!valid_syndimatic_profile_id(id) || syndimatic_profiles_deleting[id] || !get_syndimatic_profile(id))
+		return "Профиль не найден или удаляется."
+	var/account = get_syndimatic_profile_account(id)
+	if(!account)
+		return "Исходный профиль ещё не привязан к аккаунту."
+
+	var/static/regex/character_key = regex("^(\[0-9a-f\]{8}-\[0-9a-f\]{4}-\[0-9a-f\]{4}-\[0-9a-f\]{4}-\[0-9a-f\]{12}|\[0-9a-f\]{64})$")
+	if(!istext(character_id) || !character_key.Find(character_id))
+		return "Укажите syndimatic_character_id персонажа совладельца."
+	if(!istext(owner_key) || !length(owner_key) || length(owner_key) > 1408)
+		return "Укажите сикей или ID enc1."
+	if(findtext(owner_key, ":"))
+		var/static/regex/encoded_key = regex("^enc1:\[A-Za-z0-9_-\]+$")
+		if(!encoded_key.Find(owner_key))
+			return "Неверный формат ID enc1."
+	else
+		owner_key = ckey(owner_key)
+		if(!owner_key || syndimatic_account_id(owner_key) == account)
+			return "Укажите сикей второго владельца."
+
+	var/list/existing = syndimatic_profile_owners[character_id]
+	if(existing)
+		if(!islist(existing) || existing["profile"] != id)
+			return "У этого персонажа уже есть привязка к другому профилю."
+		var/list/existing_keys = existing["keys"]
+		if(islist(existing_keys) && (owner_key in existing_keys))
+			return TRUE
+	var/previous_character_id = syndimatic_co_owner_character(id)
+	if(previous_character_id && !replace_existing)
+		return "У профиля уже есть совладелец. Для замены укажите replace_existing = TRUE."
+
+	var/list/updated = syndimatic_profile_owners.Copy()
+	if(previous_character_id)
+		updated -= previous_character_id
+	updated[character_id] = list("profile" = id, "keys" = list(owner_key))
+	if(!write_syndimatic_record(SYNDIMATIC_OWNERS_FILE, updated))
+		return "Не удалось сохранить привязку."
+	syndimatic_profile_owners = updated
+	return TRUE
+
+/datum/controller/subsystem/persistence/proc/get_syndimatic_owner_link(character_id, owner_key, owner_account)
+	var/list/owner_link = syndimatic_profile_owners[character_id]
+	if(!islist(owner_link))
+		return null
+	var/list/keys = owner_link["keys"]
+	var/id = owner_link["profile"]
+	if(!islist(keys) || !length(keys) || !valid_syndimatic_profile_id(id) || syndimatic_profiles_deleting[id] || !get_syndimatic_profile(id))
+		return null
+	var/account = get_syndimatic_profile_account(id)
+	if(account && account != owner_account && is_key_in_whitelist(owner_key, keys) && syndimatic_profile_owners[character_id] == owner_link && !syndimatic_profiles_deleting[id])
+		return owner_link
+	return null
+
+/datum/controller/subsystem/persistence/proc/get_shared_syndimatic_post_limit(account)
+	// В первый донатный уровень входят все остальные. Поиск нужен только при входе совладельца.
+	for(var/owner_key in GLOB.donators_by_group[DONATOR_GROUP_TIER_1])
+		if(syndimatic_account_id(owner_key) == account)
+			return syndimatic_post_limit(owner_key)
+	return SYNDIMATIC_ACCOUNT_LIMIT
+
+// Удаляет профиль и его публикации. Предупреждения, блокировки и записи других профилей сохраняются.
+/datum/controller/subsystem/persistence/proc/delete_syndimatic_profile(id)
+	if(!valid_syndimatic_profile_id(id) || syndimatic_profiles_deleting[id])
+		return "Неверный ID профиля или удаление уже выполняется."
+	var/path = "[SYNDIMATIC_PROFILES][id].json"
+	if(!syndimatic_profiles[id] && !fexists(path) && !fexists("[path].bak") && !length(syndimatic_posts_by_author[id]))
+		return "Профиль не найден."
+
+	syndimatic_profiles_deleting[id] = TRUE
+	var/deleted_posts = 0
+	var/failure
+	try
+		var/list/posts = syndimatic_posts_by_author[id]
+		while(length(posts))
+			if(!delete_syndimatic_post(posts[length(posts)]))
+				failure = "Не удалось удалить одну из публикаций."
+				break
+			deleted_posts++
+			CHECK_TICK
+		if(!failure)
+			var/character_id = syndimatic_co_owner_character(id)
+			if(character_id)
+				var/list/updated = syndimatic_profile_owners.Copy()
+				updated -= character_id
+				if(write_syndimatic_record(SYNDIMATIC_OWNERS_FILE, updated))
+					syndimatic_profile_owners = updated
+				else
+					failure = "Не удалось удалить привязку совладельца."
+		if(!failure)
+			if(delete_pda_cloud_photo(path))
+				syndimatic_profiles -= id
+			else
+				failure = "Не удалось удалить файл профиля."
+	catch(var/exception/error)
+		log_game("Syndimatic: ошибка удаления профиля [id]: [error.name]")
+		failure = "Удаление профиля прервано."
+	syndimatic_profiles_deleting -= id
+	notify_syndimatic_viewers(profile_id = id)
+	return failure ? "[failure] Удалено публикаций: [deleted_posts]." : TRUE
+
 /proc/syndimatic_account_id(account_ckey)
 	return rustg_hash_string(RUSTG_HASH_SHA256, "syndimatic/account/[account_ckey]")
+
+/proc/syndimatic_profile_name_reserved(profile_name)
+	return istext(profile_name) && lowertext(trim(profile_name)) == lowertext(SYNDIMATIC_ADMIN_PROFILE_NAME)
+
+/datum/controller/subsystem/persistence/proc/get_syndimatic_profile_account(id)
+	var/list/profile = get_syndimatic_profile(id)
+	if(profile?["account"])
+		return profile["account"]
+	// Ранее ключ аккаунта сохранялся только в публикациях.
+	for(var/post_id in syndimatic_posts_by_author[id])
+		var/list/post = syndimatic_posts[post_id]
+		if(post["account"])
+			return post["account"]
+	return null
+
+/datum/controller/subsystem/persistence/proc/get_syndimatic_warnings(scope)
+	if(!(scope in syndimatic_warnings))
+		var/list/warnings = read_syndimatic_record("[SYNDIMATIC_WARNINGS][scope].json")
+		if(warnings)
+			syndimatic_warnings[scope] = warnings
+	return syndimatic_warnings[scope]
+
+/datum/controller/subsystem/persistence/proc/save_syndimatic_warnings(scope, list/warnings)
+	if(!write_syndimatic_record("[SYNDIMATIC_WARNINGS][scope].json", warnings))
+		return FALSE
+	syndimatic_warnings[scope] = warnings
+	return TRUE
+
+/proc/merge_syndimatic_warnings(list/account_warnings, list/pending)
+	var/list/merged = account_warnings?.Copy() || list()
+	// При незавершённом переносе запись аккаунта может уже содержать отметку об удалении.
+	for(var/id in pending)
+		if(!(id in merged))
+			merged[id] = pending[id]
+	sortTim(merged, GLOBAL_PROC_REF(cmp_text_dsc))
+	return merged
+
+/datum/controller/subsystem/persistence/proc/claim_syndimatic_warnings(profile_id, account)
+	var/profile_scope = "profile-[profile_id]"
+	var/list/pending = get_syndimatic_warnings(profile_scope)
+	if(!length(pending))
+		return
+	var/list/current = get_syndimatic_warnings(account)
+	var/list/merged = merge_syndimatic_warnings(current, pending)
+	if(!save_syndimatic_warnings(account, merged))
+		return
+	if(delete_pda_cloud_photo("[SYNDIMATIC_WARNINGS][profile_scope].json"))
+		syndimatic_warnings -= profile_scope
+
+/datum/controller/subsystem/persistence/proc/syndimatic_warning_scope(profile_id, account)
+	if(profile_id == SYNDIMATIC_ADMIN_PROFILE_ID)
+		return account
+	account = account || get_syndimatic_profile_account(profile_id)
+	if(!account)
+		// До первого входа владельца старого профиля сохраняем варн за персонажем.
+		return "profile-[profile_id]"
+	var/list/profile = get_syndimatic_profile(profile_id)
+	if(profile && !profile["account"])
+		var/list/updated = profile.Copy()
+		updated["account"] = account
+		save_syndimatic_profile(profile_id, updated)
+	claim_syndimatic_warnings(profile_id, account)
+	return account
+
+/datum/controller/subsystem/persistence/proc/syndimatic_warning_rows(profile_id, account, for_admin)
+	var/list/warnings = account ? get_syndimatic_warnings(account) : null
+	var/list/pending = get_syndimatic_warnings("profile-[profile_id]")
+	if(length(pending))
+		warnings = merge_syndimatic_warnings(warnings, pending)
+	. = list()
+	for(var/id in warnings)
+		var/list/warning = warnings[id]
+		if(warning["removed_at"] && !for_admin)
+			continue
+		var/list/row = list("id" = id, "reason" = warning["reason"], "date" = warning["date"])
+		if(for_admin)
+			row["issuedBy"] = warning["issued_by"]
+			row["removedBy"] = warning["removed_by"]
+			row["removedAt"] = warning["removed_at"]
+		. += list(row)
+
+/datum/controller/subsystem/persistence/proc/issue_syndimatic_warning(scope, reason, moderator_key)
+	var/list/current = get_syndimatic_warnings(scope)
+	var/list/updated = current?.Copy() || list()
+	var/id = rustg_generate_uuid_v7()
+	updated.Insert(1, id)
+	updated[id] = list("id" = id, "reason" = reason, "date" = time2text(world.realtime, "YYYY-MM-DD hh:mm"), "issued_by" = moderator_key)
+	return save_syndimatic_warnings(scope, updated) ? id : null
+
+/datum/controller/subsystem/persistence/proc/remove_syndimatic_warning(profile_id, id, moderator_key)
+	var/scope = get_syndimatic_profile_account(profile_id)
+	var/list/warnings = scope ? get_syndimatic_warnings(scope) : null
+	if(!warnings?[id])
+		scope = "profile-[profile_id]"
+		warnings = get_syndimatic_warnings(scope)
+	var/list/warning = warnings?[id]
+	if(!warning || warning["removed_at"])
+		return FALSE
+	var/list/updated = warnings.Copy()
+	var/list/removed = warning.Copy()
+	removed["removed_by"] = moderator_key
+	removed["removed_at"] = time2text(world.realtime, "YYYY-MM-DD hh:mm")
+	updated[id] = removed
+	return save_syndimatic_warnings(scope, updated)
+
+/datum/controller/subsystem/persistence/proc/revoke_syndimatic_warning(scope, id)
+	var/list/current = get_syndimatic_warnings(scope)
+	if(!current?[id])
+		return TRUE
+	var/list/updated = current.Copy()
+	updated -= id
+	return save_syndimatic_warnings(scope, updated)
 
 /datum/controller/subsystem/persistence/proc/set_syndimatic_follow(account, target_id, following)
 	var/list/follows = syndimatic_follows[account]
@@ -286,12 +531,15 @@
 	var/list/avatar = actor.syndimatic_first_portrait ? list("url" = actor.syndimatic_first_portrait) : null
 	return save_syndimatic_profile(id, list(
 		"name" = actor.syndimatic_character_name,
+		"account" = actor.syndimatic_owner_account,
 		"description" = "",
 		"avatar" = avatar,
 	))
 
 /datum/controller/subsystem/persistence/proc/save_syndimatic_post(id, list/post, datum/mind/new_activity)
 	var/profile_id = new_activity?.syndimatic_profile_id
+	if(syndimatic_profiles_deleting[post["author"]] || (new_activity && !new_activity.has_syndimatic_access()))
+		return FALSE
 	var/created_profile = profile_id && !get_syndimatic_profile(profile_id)
 	if(created_profile && !ensure_syndimatic_profile(new_activity))
 		return FALSE
@@ -324,9 +572,8 @@
 	return TRUE
 
 /datum/controller/subsystem/persistence/proc/publish_syndimatic_post(datum/mind/actor, datum/picture/photo, caption, photo_hash, preferred_limit)
-	var/account_ckey = actor.syndimatic_owner_ckey
-	var/account = syndimatic_account_id(account_ckey)
-	if(syndimatic_accounts_pruning[account])
+	var/account = actor.syndimatic_owner_account
+	if(syndimatic_accounts_pruning[account] || !actor.has_syndimatic_access())
 		return null
 	var/id = rustg_generate_uuid_v7()
 	var/path = "[SYNDIMATIC_POSTS][id].sav"
@@ -348,7 +595,7 @@
 		"thumbnail" = thumbnail,
 		"thumbnailUrl" = photo.picture_url ? html_decode(photo.picture_url) : null,
 	)
-	var/limit = syndimatic_effective_post_limit(syndimatic_post_limit(account_ckey), preferred_limit)
+	var/limit = actor.syndimatic_shared_post_limit || syndimatic_effective_post_limit(syndimatic_post_limit(actor.syndimatic_owner_ckey), preferred_limit)
 	if(!prune_syndimatic_account_posts(account, limit))
 		// Если старый пост не удалился, откатываем новый, чтобы не превысить квоту.
 		if(!syndimatic_posts[id] || delete_syndimatic_post(id))
@@ -386,7 +633,7 @@
 	var/author_name = html_encode(post["name"])
 	for(var/datum/weakref/subscriber as anything in syndimatic_subscribers)
 		var/datum/mind/recipient = subscriber.resolve()
-		if(!recipient || recipient.syndimatic_owner_account == author_account)
+		if(!recipient || recipient.syndimatic_owner_account == author_account || !recipient.has_syndimatic_access())
 			continue
 		var/mob/living/holder = recipient.current
 		if(!isliving(holder) || holder.client?.ckey != recipient.syndimatic_owner_ckey)
@@ -497,7 +744,9 @@
 #undef SYNDIMATIC_POSTS
 #undef SYNDIMATIC_PROFILES
 #undef SYNDIMATIC_FOLLOWS
+#undef SYNDIMATIC_OWNERS_FILE
 #undef SYNDIMATIC_BLOCKS_FILE
+#undef SYNDIMATIC_WARNINGS
 #undef SYNDIMATIC_LEGACY_ROUND_FILE
 #undef SYNDIMATIC_LEGACY_POST_LIFETIME
 #undef SYNDIMATIC_MEDIA_CACHE_SIZE

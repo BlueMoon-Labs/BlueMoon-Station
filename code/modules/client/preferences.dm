@@ -336,6 +336,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "flavor_text" = "",
 "naked_flavor_text" = "", //SPLURT edit
 "silicon_flavor_text" = "",
+"auto_borg_headshot" = TRUE,
 "custom_species_lore" = "",
 "custom_deathgasp" = "застывает и падает без сил, глаза мертвы и безжизненны...", // BLUEMOON ADD - пользовательский эмоут смерти
 "custom_deathsound" = "По умолчанию", // BLUEMOON ADD - пользовательский эмоут смерти
@@ -347,6 +348,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
 "vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
+"character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
@@ -1540,6 +1542,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.give_genitals(TRUE) //character.update_genitals() is already called on genital.update_appearance()
 
 	character.update_size(get_size(character), old_size)
+	character.update_sprite_height()
 
 	//speech stuff
 	if(custom_tongue != "default")

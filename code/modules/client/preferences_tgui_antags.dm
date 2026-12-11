@@ -21,6 +21,7 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_HK47 = list("Дроид HK-47", "Дроид-ассасин, который выполняет контракты и служит своему хозяину."),
 	ROLE_MONKEY = list("Обезьяна", "Участник режима с распространением обезьяньей инфекции."),
 	ROLE_REVENANT = list("Ревенант", "Бестелесный дух, который питается жизненной энергией и мешает экипажу."),
+	ROLE_VOIDWALKER = list("Скиталец пустоты", "Стеклоподобное существо, которое похищает живых в космос и возвращает изменёнными."),
 	ROLE_RAT_KING = list("Крысиный король", "Собирает выводок и расширяет своё крысиное королевство."),
 	ROLE_ABDUCTOR = list("Абдуктор", "Вместе с напарником похищает членов экипажа для инопланетных экспериментов."),
 	ROLE_DEVIL = list("Дьявол", "Предлагает сделки и собирает души по контрактам."),
@@ -47,6 +48,7 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		ROLE_ALIEN, ROLE_ABDUCTOR, ROLE_DEVIL, ROLE_NINJA, ROLE_HK47, ROLE_REVENANT, ROLE_RAT_KING,
 		ROLE_SLAVER, ROLE_SYNDICATE_MONKEY, ROLE_SPACE_DRAGON, ROLE_TERROR_SPIDER,
 		ROLE_NIGHTMARE, ROLE_FUGITIVE, ROLE_SWARMER, ROLE_MASS_SHOOTER, ROLE_GLITCH,
+		ROLE_VOIDWALKER,
 	),
 	"Позднее прибытие" = list(ROLE_TRAITOR, ROLE_REV, ROLE_HERETIC, ROLE_CHANGELING),
 	"Классические режимы" = list(ROLE_OVERTHROW, ROLE_BLOODSUCKER),
@@ -61,6 +63,7 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	// https://github.com/BlueMoon-Labs/WhiteMoon-Station/tree/933164596cc3156ba7a333d1047c72e3339878d3
 	// Imported portraits retain their original frames; BlueMoon humanoids use
 	// WhiteMoon's finish_preview_icon framing (115px, west 8px, south 30px, 96px crop).
+	// Voidwalker portrait: NovaSector, CC BY-SA 3.0; see the voidwalker module README.
 	for(var/role in GLOB.antag_preference_cards)
 		var/sprite_key = ckey(role)
 		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', sprite_key))

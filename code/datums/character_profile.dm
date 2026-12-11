@@ -396,13 +396,24 @@ GLOBAL_LIST_EMPTY(cached_previews)
 
 /datum/description_profile/robot/ui_static_data(mob/user, datum/tgui/ui, datum/ui_state/state)
 	var/data[0]
+	data["auto_headshot_url"] = null
 	var/mob/living/M = host.resolve()
 	if(!M || !istype(M))
 		return
 	if(M.mind)
 		data["silicon_flavor_text"] = format_text("silicon_flavor_text", M.mind.silicon_flavor_text)
 		data["oocnotes"] = format_text("oocnotes", M.mind.ooc_notes)
-		data["headshot_links"] = M.mind.headshot_links.Copy() || list()
+		var/list/headshot_links
+		if(M.mind.auto_borg_headshot)
+			headshot_links = list()
+			if(user?.client)
+				var/auto_headshot = costly_icon2html(M, user.client, sourceonly = TRUE)
+				if(auto_headshot)
+					headshot_links += auto_headshot
+					data["auto_headshot_url"] = auto_headshot
+		else
+			headshot_links = M.mind.headshot_links.Copy() || list()
+		data["headshot_links"] = headshot_links
 	if(M.client?.prefs)
 		var/datum/preferences/prefs = M.client.prefs
 		data["vore_tag"] = prefs.vorepref

@@ -3,6 +3,23 @@
 /// живость каталога для пересборки архива.
 /datum/unit_test/admin_log_viewer_helpers
 
+/// Exercise page serialization without weakening the production session guard.
+/datum/admin_log_viewer/unit_test_authorized/can_read_logs(client/requester)
+	return TRUE
+
+/datum/unit_test/admin_log_viewer_revalidates_session/Run()
+	var/source = read_source_file("modular_bluemoon/code/modules/admin/log_viewer/log_viewer_panel.dm")
+	var/permission = _extract_proc_body(source, "/datum/admin_log_viewer/proc/can_read_logs(", "\n/datum/")
+	TEST_ASSERT(permission && findtext(permission, "requester == owner") && findtext(permission, "R_SENSITIVE"), "Log reads require the current owner and sensitive permission")
+	for(var/archive_proc in list("download_archive", "download_selected"))
+		var/body = _extract_proc_body(source, "/datum/admin_log_viewer/proc/[archive_proc](", "\n/datum/")
+		TEST_ASSERT_NOTNULL(body, "The archive action must be readable")
+		var/started = findtext(body, "WEAKREF(owner)")
+		var/archive_wait = findtext(body, "world.shelleo(cmd)")
+		var/rechecked = findtext(body, "!can_read_logs(requester_ref.resolve())")
+		var/send = findtext(body, "ftp(file(out)")
+		TEST_ASSERT(started && archive_wait > started && rechecked > archive_wait && send > rechecked, "Archive delivery must revalidate the original session after the shell returns")
+
 /datum/unit_test/admin_log_viewer_helpers/Run()
 	// Валидация сегментов
 	TEST_ASSERT(admin_log_valid_segment("game.log"), "game.log должен быть валидным сегментом")
@@ -134,5 +151,10 @@
 	viewer.page_content = "строка лога"
 	var/list/file_data = viewer.ui_data(null)["file"]
 	TEST_ASSERT(!("content" in file_data), "обычное обновление окна не должно нести текст страницы")
-	TEST_ASSERT_EQUAL(viewer.ui_static_data(null)["fileContent"], "строка лога", "текст страницы должен приходить статикой")
+	TEST_ASSERT_EQUAL(length(viewer.ui_static_data(null)), 0, "запрос без клиента не должен получать текст страницы")
 	qdel(viewer)
+	var/datum/admin_log_viewer/authorized = new /datum/admin_log_viewer/unit_test_authorized(null)
+	authorized.current_file = "game.log"
+	authorized.page_content = "строка лога"
+	TEST_ASSERT_EQUAL(authorized.ui_static_data(null)["fileContent"], "строка лога", "авторизованный запрос должен получать текст страницы статикой")
+	qdel(authorized)

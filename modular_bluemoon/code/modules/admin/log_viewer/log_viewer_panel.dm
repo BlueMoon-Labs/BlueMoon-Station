@@ -80,10 +80,21 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 	owner = null
 	return ..()
 
+/// File logs require both the admin UI role and the sensitive-data permission for this session.
+/datum/admin_log_viewer/proc/can_read_logs(client/requester)
+	return requester && requester == owner && check_rights_for(requester, R_ADMIN) && check_rights_for(requester, R_SENSITIVE)
+
 /datum/admin_log_viewer/ui_state(mob/user)
 	return GLOB.admin_state
 
+/datum/admin_log_viewer/ui_status(mob/user, datum/ui_state/state)
+	if(!can_read_logs(user?.client))
+		return UI_CLOSE
+	return ..()
+
 /datum/admin_log_viewer/ui_interact(mob/user, datum/tgui/ui)
+	if(!can_read_logs(user?.client))
+		return
 	refresh_listing()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -274,7 +285,7 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 
 /datum/admin_log_viewer/proc/tail_tick()
 	tail_timer = null
-	if(!tail_active || isnull(current_file) || isnull(owner))
+	if(!tail_active || isnull(current_file) || !can_read_logs(owner))
 		tail_active = FALSE
 		return
 	var/new_size = admin_log_file_size(current_file_path())
@@ -319,8 +330,9 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 
 /// Скачать текущий каталог одним архивом (рекурсивно): раунд, день или месяц целиком.
 /datum/admin_log_viewer/proc/download_archive()
-	if(!length(path_segments)) // корень - это все логи сервера разом, такое не архивируем
+	if(!can_read_logs(usr?.client) || !length(path_segments)) // корень - это все логи сервера разом, такое не архивируем
 		return
+	var/datum/weakref/requester_ref = WEAKREF(owner)
 	var/dir_path = current_dir_path()
 	if(!is_safe_path_for_admin_shell(dir_path))
 		to_chat(owner, span_warning("Путь каталога содержит небезопасные символы - архивация недоступна."), confidential = TRUE)
@@ -362,7 +374,7 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 		GLOB.admin_log_archive_builds[rel] = world.time
 	// TTL перевзводится на каждую выдачу, не только на пересборку - иначе кэш-хит может исчезнуть под ftp
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(admin_log_delete_archive), out), ADMIN_LOG_ARCHIVE_TTL, TIMER_UNIQUE | TIMER_OVERRIDE)
-	if(QDELETED(src) || isnull(owner)) // админ мог уйти, пока tar работал - архив собран и закэширован, но слать некому
+	if(QDELETED(src) || !can_read_logs(requester_ref.resolve()))
 		return
 	message_admins("[key_name_admin(owner)] downloaded log archive: [rel]")
 	log_admin("[key_name(owner)] downloaded log archive [rel]")
@@ -386,8 +398,9 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 /// Скачать несколько выбранных файлов текущего каталога: один - напрямую через ftp,
 /// несколько - одноразовым архивом (уникальное имя, без кэша и лока сборки).
 /datum/admin_log_viewer/proc/download_selected(list/names)
-	if(!islist(names) || !length(names))
+	if(!can_read_logs(usr?.client) || !islist(names) || !length(names))
 		return
+	var/datum/weakref/requester_ref = WEAKREF(owner)
 	if(length(names) > ADMIN_LOG_MULTI_SELECT_MAX)
 		to_chat(owner, span_warning("За раз можно скачать не больше [ADMIN_LOG_MULTI_SELECT_MAX] файлов - целый каталог удобнее скачать архивом."), confidential = TRUE)
 		return
@@ -446,7 +459,7 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 			to_chat(owner, span_warning("Не удалось собрать архив (код [so[SHELLEO_ERRORLEVEL]])."), confidential = TRUE)
 		return
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(admin_log_delete_archive), out), ADMIN_LOG_ARCHIVE_TTL, TIMER_UNIQUE | TIMER_OVERRIDE)
-	if(QDELETED(src) || isnull(owner)) // админ мог уйти, пока tar работал
+	if(QDELETED(src) || !can_read_logs(requester_ref.resolve()))
 		return
 	message_admins("[key_name_admin(owner)] downloaded [length(picked)] selected log files from [rel]")
 	log_admin("[key_name(owner)] downloaded selected log files from [rel]: [jointext(picked, ", ")]")
@@ -465,6 +478,8 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 		fdel("[ADMIN_LOG_ARCHIVE_DIR][leftover]")
 
 /datum/admin_log_viewer/ui_data(mob/user)
+	if(!can_read_logs(user?.client))
+		return list()
 	var/list/data = list()
 	data["crumbs"] = path_segments
 	data["osUnix"] = (world.system_type == UNIX)
@@ -491,13 +506,15 @@ GLOBAL_LIST_EMPTY(admin_log_archive_building)
 
 // Текст страницы весит сотни КиБ: уходит только при смене страницы, а не с каждым действием в окне.
 /datum/admin_log_viewer/ui_static_data(mob/user)
+	if(!can_read_logs(user?.client))
+		return list()
 	return list("fileContent" = page_content)
 
 /datum/admin_log_viewer/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
 		return
-	if(!check_rights(R_SENSITIVE))
+	if(!can_read_logs(ui?.user?.client))
 		return
 	switch(action)
 		if("navigate")

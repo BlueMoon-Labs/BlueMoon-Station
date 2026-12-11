@@ -13,6 +13,9 @@
 
 #define BM_LOBBY_LOADING_GIF "config/title_screens/cyberpunk_cityscape.gif"
 
+/// Интервал автоматической смены фоновых изображений лобби.
+#define BM_LOBBY_IMAGE_ROTATION_INTERVAL (5 MINUTES)
+
 /// Потолок веса картинки лобби. Фон уходит `browse()`-ом по игровому соединению отдельной
 /// копией каждому клиенту, поэтому 25-мегабайтный `cyberpunk_cityscape.gif`, который лежал
 /// в пуле на проде, - это около 3 ГБ исходящего за первую минуту раунда на сотню входов,

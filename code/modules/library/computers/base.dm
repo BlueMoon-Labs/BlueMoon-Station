@@ -28,36 +28,14 @@
 	user.set_machine(src)
 	return 0
 
-/obj/machinery/computer/library/proc/get_page(var/page_num)
-	var/searchquery = ""
-	var/where = 0
+/obj/machinery/computer/library/proc/get_page(var/page_num, datum/library_query/search_query)
 	var/list/sql_params = list()
-	if(query)
-		if(query.title && query.title != "")
-			searchquery += " WHERE title LIKE :title"
-			sql_params["title"] = "%[query.title]%"
-			where = 1
-		if(query.author && query.author != "")
-			searchquery += " [!where ? "WHERE" : "AND"] author LIKE :author"
-			sql_params["author"] = "%[query.author]%"
-			where = 1
-		if(query.category && query.category != "")
-			searchquery += " [!where ? "WHERE" : "AND"] category LIKE :cat"
-			sql_params["cat"] = "%[query.category]%"
-			if(query.category == "Fiction")
-				searchquery += " AND category NOT LIKE '%Non-Fiction%'"
-			where = 1
-
-	// This one doesnt take player input directly, so it doesnt require params
-	searchquery += " [!where ? "WHERE" : "AND"] flagged < [MAX_BOOK_FLAGS]"
-	// This does though
-	var/sql = "SELECT id, author, title, category, ckey, flagged FROM [format_table_name("library")] [searchquery] LIMIT :lowerlimit, :upperlimit"
-	sql_params["lowerlimit"] = text2num((page_num - 1) * LIBRARY_BOOKS_PER_PAGE)
+	var/searchquery = get_search_query(sql_params, search_query)
+	var/sql = "SELECT id, author, title, category, ckey, flagged FROM [format_table_name("library")] [searchquery] ORDER BY id LIMIT :lowerlimit, :upperlimit"
+	sql_params["lowerlimit"] = (page_num - 1) * LIBRARY_BOOKS_PER_PAGE
 	sql_params["upperlimit"] = LIBRARY_BOOKS_PER_PAGE
 
-	// Pagination
 	var/datum/db_query/select_query = SSdbcore.NewQuery(sql, sql_params)
-
 	if(!select_query.warn_execute())
 		qdel(select_query)
 		return
@@ -66,21 +44,47 @@
 	while(select_query.NextRow())
 		var/datum/cachedbook/CB = new()
 		CB.LoadFromRow(list(
-			"id"      =select_query.item[1],
-			"author"  =select_query.item[2],
-			"title"   =select_query.item[3],
-			"category"=select_query.item[4],
-			"ckey"    =select_query.item[5],
-			"flagged" =text2num(select_query.item[6])
+			"id" = select_query.item[1],
+			"author" = select_query.item[2],
+			"title" = select_query.item[3],
+			"category" = select_query.item[4],
+			"ckey" = select_query.item[5],
+			"flagged" = text2num(select_query.item[6])
 		))
 		results += CB
 	qdel(select_query)
 	return results
 
-/obj/machinery/computer/library/proc/get_num_results()
-	var/sql = "SELECT COUNT(id) FROM [format_table_name("library")]"
+/obj/machinery/computer/library/proc/get_search_query(list/sql_params, datum/library_query/search_query)
+	if(isnull(search_query))
+		search_query = query
+	var/searchquery = ""
+	var/where = 0
+	if(search_query)
+		if(search_query.title && search_query.title != "")
+			searchquery += " WHERE title LIKE :title"
+			sql_params["title"] = "%[search_query.title]%"
+			where = 1
+		if(search_query.author && search_query.author != "")
+			searchquery += " [!where ? "WHERE" : "AND"] author LIKE :author"
+			sql_params["author"] = "%[search_query.author]%"
+			where = 1
+		if(search_query.category && search_query.category != "")
+			searchquery += " [!where ? "WHERE" : "AND"] category LIKE :cat"
+			sql_params["cat"] = "%[search_query.category]%"
+			if(search_query.category == "Fiction")
+				searchquery += " AND category NOT LIKE '%Non-Fiction%'"
+			where = 1
 
-	var/datum/db_query/count_query = SSdbcore.NewQuery(sql)
+	searchquery += " [!where ? "WHERE" : "AND"] flagged < [MAX_BOOK_FLAGS]"
+	return searchquery
+
+/obj/machinery/computer/library/proc/get_num_results(datum/library_query/search_query)
+	var/list/sql_params = list()
+	var/searchquery = get_search_query(sql_params, search_query)
+	var/sql = "SELECT COUNT(id) FROM [format_table_name("library")] [searchquery]"
+
+	var/datum/db_query/count_query = SSdbcore.NewQuery(sql, sql_params)
 	if(!count_query.warn_execute())
 		qdel(count_query)
 		return

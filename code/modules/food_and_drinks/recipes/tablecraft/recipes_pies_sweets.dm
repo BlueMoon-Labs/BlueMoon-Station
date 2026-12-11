@@ -244,6 +244,7 @@
 ////////////////////////////////////////////SWEETS////////////////////////////////////////////
 
 /datum/crafting_recipe/food/candiedapple
+	cooking_method = NONE
 	name = "Candied apple"
 	reqs = list(/datum/reagent/water = 5,
 		/datum/reagent/consumable/sugar = 5,
@@ -253,6 +254,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/chococoin
+	cooking_method = NONE
 	name = "Choco coin"
 	reqs = list(
 		/obj/item/coin = 1,
@@ -262,6 +264,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/chocoorange
+	cooking_method = NONE
 	name = "Choco orange"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/citrus/orange = 1,
@@ -271,6 +274,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/chocolatebunny
+	cooking_method = NONE
 	name = "Chocolate bunny"
 	reqs = list(
 		/datum/reagent/consumable/sugar = 2,
@@ -280,6 +284,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/chocolatestrawberry
+	cooking_method = NONE
 	name = "Chocolate Strawberry"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/chocolatebar = 1,
@@ -289,6 +294,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/fudgedice
+	cooking_method = NONE
 	name = "Fudge dice"
 	reqs = list(
 		/obj/item/dice = 1,
@@ -298,6 +304,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/honeybar
+	cooking_method = NONE
 	name = "Honey nut bar"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/oat = 1,
@@ -307,6 +314,7 @@
 	subcategory = CAT_PIE
 
 /datum/crafting_recipe/food/spiderlollipop
+	cooking_method = NONE
 	name = "Spider Lollipop"
 	reqs = list(/obj/item/stack/rods = 1,
 		/datum/reagent/consumable/sugar = 5,

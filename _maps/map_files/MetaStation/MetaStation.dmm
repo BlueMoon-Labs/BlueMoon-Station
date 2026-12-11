@@ -85440,8 +85440,7 @@
 	},
 /area/maintenance/port/fore)
 "usd" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/effect/turf_decal/tile/red/opposingcorners{
 	dir = 1
 	},
@@ -89416,7 +89415,7 @@
 	dir = 8
 	},
 /obj/machinery/light/directional/south,
-/obj/structure/table,
+/obj/machinery/griddle,
 /obj/effect/turf_decal/tile/red/opposingcorners{
 	dir = 1
 	},

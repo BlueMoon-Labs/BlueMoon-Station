@@ -66,17 +66,19 @@ GLOBAL_PROTECT(mentor_href_token)
 	qdel(src)
 
 /datum/mentors/proc/CheckMentorHREF(href, href_list)
+	return check_mentor_href_token(href, href_list, href_token)
+
+/// Ordinary players may reply through broadcast links without a mentor datum.
+/proc/check_mentor_href_token(href, list/href_list, local_token)
 	var/auth = href_list["mentor_token"]
-	. = auth && (auth == href_token || auth == GLOB.mentor_href_token)
-	if(.)
-		return
+	if(auth && (auth == local_token || auth == GLOB.mentor_href_token))
+		return TRUE
 	var/msg = !auth ? "no" : "a bad"
 	message_admins("[key_name_admin(usr)] clicked an href with [msg] authorization key!")
+	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key!")
 	if(CONFIG_GET(flag/debug_admin_hrefs))
-		message_admins("Debug mode enabled, call not blocked. Please ask your coders to review this round's logs.")
-		log_world("UAH: [href]")
-		return TRUE
-	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key! [href]")
+		log_world("UAH: Rejected mentor href from [key_name(usr)] ([length(href)] bytes, [msg] authorization key).")
+	return FALSE
 
 /proc/RawMentorHrefToken(forceGlobal = FALSE)
 	var/tok = GLOB.mentor_href_token
