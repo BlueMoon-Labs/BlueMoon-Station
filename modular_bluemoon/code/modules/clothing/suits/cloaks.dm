@@ -53,6 +53,28 @@
 	var/mob/living/carbon/human/wearer = user
 	return wearer.wear_neck == src || wearer.wear_suit == src
 
+/// Chameleon clothing gains or loses the menu along with its selected disguise.
+/obj/item/clothing/proc/set_cloak_concealment_available(enabled)
+	can_conceal = enabled
+	var/datum/action/item_action/cloak_concealment/menu = locate() in actions
+	if(can_conceal)
+		if(!menu)
+			menu = new /datum/action/item_action/cloak_concealment(src)
+	else
+		conceal_back = FALSE
+		conceal_tail = FALSE
+		conceal_wings = FALSE
+		QDEL_NULL(menu)
+
+	var/mob/living/carbon/human/wearer = loc
+	if(!istype(wearer) || (wearer.wear_neck != src && wearer.wear_suit != src))
+		return
+	if(menu && item_action_slot_check(current_equipped_slot, wearer, menu))
+		menu.Grant(wearer)
+	// update_item() also handles randomisation, without calling update_look().
+	wearer.update_inv_back()
+	wearer.update_mutant_bodyparts()
+
 /obj/item/clothing/proc/toggle_cloak_concealment(mob/user, part)
 	if(!is_concealment_wearer(user) || user.incapacitated())
 		return FALSE

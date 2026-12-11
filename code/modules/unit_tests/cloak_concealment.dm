@@ -3,6 +3,7 @@
 	var/menu_choice = 1
 	var/remove_during_menu = FALSE
 	var/mob/transfer_during_menu
+	var/disguise_during_menu
 	var/list/last_choices
 
 /datum/action/item_action/cloak_concealment/test_menu/choose_concealment(mob/user, list/choices)
@@ -14,6 +15,10 @@
 		transfer_during_menu.equip_to_slot_if_possible(cloak, slot)
 	else if(remove_during_menu)
 		user.dropItemToGround(target)
+	else if(disguise_during_menu)
+		var/obj/item/clothing/cloak = target
+		var/datum/action/item_action/chameleon/change/change = locate() in cloak.actions
+		change.update_look(user, disguise_during_menu)
 	return menu_choice ? choices[menu_choice] : null
 
 /datum/unit_test/proc/mock_cloak_menu(obj/item/clothing/cloak)
@@ -227,3 +232,64 @@
 	TEST_ASSERT(!menu.Trigger(), "Previous wearer applied a menu choice after transferring cloak.")
 	TEST_ASSERT_EQUAL(menu.owner, recipient, "Cloak menu did not transfer to its new wearer.")
 	TEST_ASSERT(!cloak.conceal_wings, "Transferring cloak applied the previous wearer's selection.")
+
+/// A chameleon scarf/tie or suit gets one menu only while disguised as a cloak.
+/datum/unit_test/cloak_concealment_chameleon/Run()
+	check_disguise(/obj/item/clothing/neck/cloak/chameleon, /obj/item/clothing/neck/scarf, /obj/item/clothing/neck/cloak, /obj/item/clothing/neck/cloak/hos, ITEM_SLOT_NECK)
+	check_disguise(/obj/item/clothing/suit/chameleon, /obj/item/clothing/suit/hooded/wintercoat, /obj/item/clothing/suit/hooded/cloak/david, /obj/item/clothing/suit/hooded/cloak/goliath, ITEM_SLOT_OCLOTHING)
+
+/datum/unit_test/cloak_concealment_chameleon/proc/check_disguise(chameleon_type, ordinary_disguise, cloak_disguise, next_cloak_disguise, slot)
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	wearer.set_species(/datum/species/mammal)
+	wearer.dna.species.mutant_bodyparts = list("mam_tail" = "Cat", "deco_wings" = "Bat")
+	wearer.dna.features["mam_tail"] = "Cat"
+	wearer.dna.features["deco_wings"] = "Bat"
+	wearer.dna.features["wings"] = "None"
+	wearer.update_mutant_bodyparts()
+	var/obj/item/storage/backpack/backpack = allocate(/obj/item/storage/backpack)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, ITEM_SLOT_BACK), "Cannot equip backpack.")
+	var/obj/item/clothing/chameleon = allocate(chameleon_type)
+	TEST_ASSERT(!chameleon.can_conceal, "[chameleon_type] conceals things before selecting a cloak disguise.")
+	TEST_ASSERT(!(locate(/datum/action/item_action/cloak_concealment) in chameleon.actions), "Non-cloak default disguise has a cloak menu.")
+	var/datum/action/item_action/chameleon/change/change = locate() in chameleon.actions
+	TEST_ASSERT_NOTNULL(change, "Missing chameleon action.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(chameleon, slot), "Cannot equip chameleon clothing.")
+	change.update_look(wearer, cloak_disguise)
+	var/datum/action/item_action/cloak_concealment/menu = locate() in chameleon.actions
+	TEST_ASSERT_NOTNULL(menu, "Cloak disguise did not gain a menu.")
+	TEST_ASSERT_EQUAL(menu.owner, wearer, "Worn cloak disguise did not immediately grant its menu.")
+	for(var/part in list("back", "tail", "wings"))
+		TEST_ASSERT(chameleon.toggle_cloak_concealment(wearer, part), "Cloak disguise cannot conceal [part].")
+	TEST_ASSERT_NULL(wearer.overlays_standing[BACK_LAYER], "Chameleon cloak did not hide backpack.")
+	TEST_ASSERT_EQUAL(length(wearer.overlays_standing[BODY_BEHIND_LAYER]), 0, "Chameleon cloak did not hide tail and wings.")
+	change.update_look(wearer, next_cloak_disguise)
+	TEST_ASSERT_EQUAL(locate(/datum/action/item_action/cloak_concealment) in chameleon.actions, menu, "Switching cloak disguises replaced the menu.")
+	TEST_ASSERT(chameleon.conceal_back && chameleon.conceal_tail && chameleon.conceal_wings, "Switching cloak disguises lost concealment settings.")
+	// Direct update_item covers randomisation as well as manual disguise changes.
+	change.update_item(ordinary_disguise)
+	TEST_ASSERT(!chameleon.can_conceal, "Ordinary disguise retained concealment capability.")
+	TEST_ASSERT(QDELETED(menu), "Ordinary disguise retained its cloak menu.")
+	TEST_ASSERT(!(locate(/datum/action/item_action/cloak_concealment) in chameleon.actions), "Ordinary disguise still exposes the cloak menu.")
+	TEST_ASSERT(!chameleon.conceal_back && !chameleon.conceal_tail && !chameleon.conceal_wings, "Ordinary disguise retained active concealment.")
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Ordinary disguise left backpack hidden.")
+	TEST_ASSERT(length(wearer.overlays_standing[BODY_BEHIND_LAYER]) >= 2, "Ordinary disguise left tail or wings hidden.")
+	TEST_ASSERT_EQUAL(change.owner, wearer, "Changing disguise removed the appearance action.")
+	TEST_ASSERT(wearer.dropItemToGround(chameleon), "Cannot remove chameleon clothing.")
+	TEST_ASSERT(wearer.put_in_hands(chameleon), "Cannot hold chameleon clothing.")
+	change.update_look(wearer, cloak_disguise)
+	menu = locate() in chameleon.actions
+	TEST_ASSERT_NOTNULL(menu, "Cloak disguise in hands did not prepare its menu.")
+	TEST_ASSERT_NULL(menu.owner, "Cloak disguise in hands granted its menu.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(chameleon, slot), "Cannot wear cloak disguise after changing it in hands.")
+	TEST_ASSERT_EQUAL(menu.owner, wearer, "Cloak disguise did not grant its menu on equip.")
+	change.update_look(wearer, cloak_disguise)
+	var/menu_count = 0
+	for(var/datum/action/item_action/cloak_concealment/action in chameleon.actions)
+		menu_count++
+	TEST_ASSERT_EQUAL(menu_count, 1, "Repeated cloak disguise creates duplicate menus.")
+
+	var/datum/action/item_action/cloak_concealment/test_menu/pending_menu = mock_cloak_menu(chameleon)
+	pending_menu.Grant(wearer)
+	pending_menu.disguise_during_menu = ordinary_disguise
+	TEST_ASSERT(!pending_menu.Trigger(), "Pending menu applied a choice after changing to an ordinary disguise.")
+	TEST_ASSERT(!chameleon.can_conceal && !chameleon.conceal_back, "Stale menu enabled concealment for an ordinary disguise.")
