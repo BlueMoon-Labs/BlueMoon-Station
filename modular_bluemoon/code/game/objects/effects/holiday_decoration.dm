@@ -246,11 +246,9 @@
 		switch(holiday_name)
 			if(NEW_YEAR, CHRISTMAS, FESTIVE_SEASON)
 				decorations |= list(
-					/obj/item/decoration,
 					/obj/item/decoration/garland/new_year,
 					/obj/item/decoration/tinsel/new_year,
 					/obj/item/decoration/snowflake,
-					/obj/item/decoration/snowman,
 					/obj/item/decoration/wreath,
 				)
 			if(HALLOWEEN)
