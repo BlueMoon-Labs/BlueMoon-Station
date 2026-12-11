@@ -41,34 +41,22 @@
 /obj/item/clothing/suit/donator/bm/lightning_holocloak
 	can_conceal = TRUE
 
-/obj/item/clothing/item_action_slot_check(slot, mob/user, datum/action/action)
-	if(istype(action, /datum/action/item_action/cloak_concealment))
-		return can_conceal && ishuman(user) && (slot == ITEM_SLOT_NECK || slot == ITEM_SLOT_OCLOTHING) && (slot_flags & slot)
-	return ..()
-
 /obj/item/clothing/proc/is_concealment_wearer(mob/user)
 	if(!can_conceal || !ishuman(user))
 		return FALSE
 	var/mob/living/carbon/human/wearer = user
 	return wearer.wear_neck == src || wearer.wear_suit == src
 
-/// Chameleon clothing gains or loses the menu along with its selected disguise.
+/// Chameleon clothing gains or loses concealment along with its selected disguise.
 /obj/item/clothing/proc/set_cloak_concealment_available(enabled)
 	can_conceal = enabled
-	var/datum/action/item_action/cloak_concealment/menu = locate() in actions
-	if(can_conceal)
-		if(!menu)
-			menu = new /datum/action/item_action/cloak_concealment(src)
-	else
+	if(!can_conceal)
 		conceal_tail = FALSE
 		conceal_wings = FALSE
-		QDEL_NULL(menu)
 
 	var/mob/living/carbon/human/wearer = loc
 	if(!istype(wearer) || (wearer.wear_neck != src && wearer.wear_suit != src))
 		return
-	if(menu && item_action_slot_check(current_equipped_slot, wearer, menu))
-		menu.Grant(wearer)
 	// update_item() also handles randomisation, without calling update_look().
 	wearer.update_mutant_bodyparts()
 
@@ -100,42 +88,37 @@
 			return conceal_wings
 	return FALSE
 
-/datum/action/item_action/cloak_concealment
-	name = "Настроить плащ"
-	desc = "Открыть радиальное меню, чтобы скрыть или показать хвост и крылья."
+/mob/living/carbon/human/verb/toggle_cloak_tail()
+	set name = "Скрыть/показать хвост"
+	set category = "IC.Person"
+	set desc = "Спрятать хвост и его шипы под надетым плащом или выпустить их наружу."
+	return toggle_worn_cloak_part("tail")
 
-/datum/action/item_action/cloak_concealment/IsAvailable(silent = FALSE)
-	if(!..())
-		return FALSE
-	var/obj/item/clothing/cloak = target
-	return istype(cloak) && cloak.is_concealment_wearer(owner)
+/mob/living/carbon/human/verb/toggle_cloak_wings()
+	set name = "Скрыть/показать крылья"
+	set category = "IC.Person"
+	set desc = "Спрятать крылья и спинные отростки под надетым плащом или показать их."
+	return toggle_worn_cloak_part("wings")
 
-/datum/action/item_action/cloak_concealment/Trigger(trigger_flags)
-	if(!IsAvailable())
+/// One character verb controls both worn cloaks, including mixed concealment states.
+/mob/living/carbon/human/proc/toggle_worn_cloak_part(part)
+	if(incapacitated() || restrained() || !(part in list("tail", "wings")))
 		return FALSE
-	if(SEND_SIGNAL(src, COMSIG_ACTION_TRIGGER, target, owner) & COMPONENT_ACTION_BLOCK_TRIGGER)
+	var/list/cloaks = list()
+	var/was_concealed = FALSE
+	for(var/obj/item/clothing/cloak in list(wear_neck, wear_suit))
+		if(!cloak.is_concealment_wearer(src))
+			continue
+		cloaks += cloak
+		was_concealed = was_concealed || (part == "tail" ? cloak.conceal_tail : cloak.conceal_wings)
+	if(!length(cloaks))
+		to_chat(src, span_warning("Чтобы спрятать хвост или крылья, нужно надеть плащ."))
 		return FALSE
-	// Hooded and toggleable suits use ui_action_click for their own existing actions.
-	var/obj/item/clothing/cloak = target
-	var/mob/user = owner
-	var/tail_label = "[cloak.conceal_tail ? "Показать" : "Спрятать"] хвост"
-	var/wings_label = "[cloak.conceal_wings ? "Показать" : "Спрятать"] крылья"
-	var/list/choices = list(
-		"[tail_label]" = image(icon = 'icons/obj/surgery.dmi', icon_state = "severedtail"),
-		"[wings_label]" = image(icon = 'icons/mob/actions/actions_items.dmi', icon_state = "flight"),
-	)
-	var/list/parts = list("[tail_label]" = "tail", "[wings_label]" = "wings")
-	var/choice = choose_concealment(user, choices)
-	// The cloak may have been removed, transferred or deleted while the menu was open.
-	if(!choice || !can_use_menu(user))
-		return FALSE
-	return cloak.toggle_cloak_concealment(user, parts[choice])
-
-/datum/action/item_action/cloak_concealment/proc/can_use_menu(mob/user)
-	return !QDELETED(src) && !QDELETED(target) && owner == user && IsAvailable(TRUE)
-
-/datum/action/item_action/cloak_concealment/proc/choose_concealment(mob/user, list/choices)
-	return show_radial_menu(user, target, choices, custom_check = CALLBACK(src, PROC_REF(can_use_menu), user), require_near = TRUE, tooltips = TRUE)
+	for(var/obj/item/clothing/cloak as anything in cloaks)
+		var/is_concealed = part == "tail" ? cloak.conceal_tail : cloak.conceal_wings
+		if(is_concealed == was_concealed)
+			cloak.toggle_cloak_concealment(src, part)
+	return TRUE
 
 /obj/item/clothing/neck/cloak/chronos
 	name = "new mecca cape"
