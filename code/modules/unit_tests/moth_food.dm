@@ -182,6 +182,43 @@
 	TEST_ASSERT_NULL(pot.cooked_dish, "The empty batch can still serve a portion")
 	TEST_ASSERT_EQUAL(length(pot.cooked_portions), 0, "Served portions stayed in the pot")
 
+/// Real bowl clicks must serve food objects, both on the range and on the pot itself.
+/datum/unit_test/stovetop_soup_serving_clicks/Run()
+	for(var/on_stove in list(FALSE, TRUE))
+		for(var/secondary_click in list(FALSE, TRUE))
+			var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+			var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+			var/atom/target = pot
+			if(on_stove)
+				var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+				pot.forceMove(oven)
+				oven.pot = pot
+				target = oven
+			for(var/index in 1 to 4)
+				allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, pot)
+			pot.reagents.add_reagent(/datum/reagent/water, 25)
+			pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+			TEST_ASSERT_EQUAL(length(pot.cooked_portions), 2, "The serving test did not prepare two portions")
+			for(var/index in 1 to 2)
+				var/obj/item/reagent_containers/food/snacks/soup/tomato/soup = pot.cooked_dish
+				TEST_ASSERT(istype(soup), "The next portion is not tomato soup")
+				allocated += soup
+				var/expected_volume = soup.reagents.total_volume
+				var/obj/item/reagent_containers/glass/bowl/bowl = allocate(/obj/item/reagent_containers/glass/bowl)
+				TEST_ASSERT(chef.put_in_active_hand(bowl), "The chef could not hold the empty bowl")
+				TEST_ASSERT(bowl.CheckAttackCooldown(chef, target), "The serving test was blocked by click cooldown")
+				if(secondary_click)
+					bowl.rightclick_melee_attack_chain(chef, target)
+				else
+					bowl.melee_attack_chain(chef, target)
+				TEST_ASSERT(QDELETED(bowl), "The serving click did not consume the empty bowl (stove=[on_stove], secondary=[secondary_click])")
+				TEST_ASSERT_EQUAL(chef.get_active_held_item(), soup, "The serving click did not replace the bowl with soup")
+				TEST_ASSERT_EQUAL(length(pot.cooked_portions), 2 - index, "The serving click took the wrong number of portions")
+				TEST_ASSERT_EQUAL(soup.reagents.total_volume, expected_volume, "Serving changed the portion's nutrition")
+				TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 5, "Serving transferred the leftover cooking water")
+				chef.dropItemToGround(soup)
+			TEST_ASSERT_NULL(pot.cooked_dish, "The soup stayed in the pot after both serving clicks")
+
 /// Emptying a pot on an active burner must stop its boiling sound.
 /datum/unit_test/stovetop_empty_pot_sound/Run()
 	var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
