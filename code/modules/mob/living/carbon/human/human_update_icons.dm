@@ -867,7 +867,6 @@ There are several things that need to be remembered:
 		update_mutant_bodyparts(block_recursive_calls)
 
 		apply_overlay(SUIT_LAYER)
-		update_inv_back() // Suit-slot cloaks can also conceal backwear.
 
 /mob/living/carbon/human/update_inv_pockets()
 	if(client && hud_used)

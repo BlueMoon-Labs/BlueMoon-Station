@@ -2,7 +2,6 @@
 	/// Explicitly enabled for cloaks and capes, regardless of their equipment slot.
 	var/can_conceal = FALSE
 	/// These settings belong to the cloak and only affect its wearer.
-	var/conceal_back = FALSE
 	var/conceal_tail = FALSE
 	var/conceal_wings = FALSE
 
@@ -61,7 +60,6 @@
 		if(!menu)
 			menu = new /datum/action/item_action/cloak_concealment(src)
 	else
-		conceal_back = FALSE
 		conceal_tail = FALSE
 		conceal_wings = FALSE
 		QDEL_NULL(menu)
@@ -72,7 +70,6 @@
 	if(menu && item_action_slot_check(current_equipped_slot, wearer, menu))
 		menu.Grant(wearer)
 	// update_item() also handles randomisation, without calling update_look().
-	wearer.update_inv_back()
 	wearer.update_mutant_bodyparts()
 
 /obj/item/clothing/proc/toggle_cloak_concealment(mob/user, part)
@@ -80,10 +77,6 @@
 		return FALSE
 	var/mob/living/carbon/human/wearer = user
 	switch(part)
-		if("back")
-			conceal_back = !conceal_back
-			wearer.update_inv_back()
-			to_chat(wearer, span_notice("Вы [conceal_back ? "прячете снаряжение на спине под плащом" : "открываете снаряжение на спине"]."))
 		if("tail")
 			conceal_tail = !conceal_tail
 			wearer.update_mutant_bodyparts()
@@ -109,7 +102,7 @@
 
 /datum/action/item_action/cloak_concealment
 	name = "Настроить плащ"
-	desc = "Открыть радиальное меню, чтобы скрыть или показать снаряжение на спине, хвост и крылья."
+	desc = "Открыть радиальное меню, чтобы скрыть или показать хвост и крылья."
 
 /datum/action/item_action/cloak_concealment/IsAvailable(silent = FALSE)
 	if(!..())
@@ -125,15 +118,13 @@
 	// Hooded and toggleable suits use ui_action_click for their own existing actions.
 	var/obj/item/clothing/cloak = target
 	var/mob/user = owner
-	var/back_label = "[cloak.conceal_back ? "Показать" : "Спрятать"] снаряжение на спине"
 	var/tail_label = "[cloak.conceal_tail ? "Показать" : "Спрятать"] хвост"
 	var/wings_label = "[cloak.conceal_wings ? "Показать" : "Спрятать"] крылья"
 	var/list/choices = list(
-		"[back_label]" = image(icon = cloak.conceal_back ? 'modular_splurt/icons/obj/storage.dmi' : 'icons/obj/storage.dmi', icon_state = cloak.conceal_back ? "backpack_faded" : "backpack"),
 		"[tail_label]" = image(icon = 'icons/obj/surgery.dmi', icon_state = "severedtail"),
 		"[wings_label]" = image(icon = 'icons/mob/actions/actions_items.dmi', icon_state = "flight"),
 	)
-	var/list/parts = list("[back_label]" = "back", "[tail_label]" = "tail", "[wings_label]" = "wings")
+	var/list/parts = list("[tail_label]" = "tail", "[wings_label]" = "wings")
 	var/choice = choose_concealment(user, choices)
 	// The cloak may have been removed, transferred or deleted while the menu was open.
 	if(!choice || !can_use_menu(user))
