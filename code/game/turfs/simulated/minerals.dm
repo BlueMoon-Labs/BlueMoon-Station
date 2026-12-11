@@ -154,9 +154,10 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 	var/flags = NONE
 	if(defer_change) // TODO: make the defer change var a var for any changeturf flag
 		flags = CHANGETURF_DEFER_CHANGE
-	ScrapeAway(null, flags)
-	addtimer(CALLBACK(src, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
-	playsound(src, 'sound/effects/break_stone.ogg', 50, TRUE) //beautiful destruction
+	var/turf/new_turf = ScrapeAway(flags = flags)
+	if(new_turf && (flags & CHANGETURF_DEFER_CHANGE))
+		addtimer(CALLBACK(new_turf, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
+	playsound(new_turf || src, 'sound/effects/break_stone.ogg', 50, TRUE) //beautiful destruction
 
 /turf/closed/mineral/attack_animal(mob/living/simple_animal/user, list/modifiers)
 	if((user.environment_smash & ENVIRONMENT_SMASH_WALLS) || (user.environment_smash & ENVIRONMENT_SMASH_RWALLS))
@@ -620,8 +621,9 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 	var/flags = NONE
 	if(defer_change)
 		flags = CHANGETURF_DEFER_CHANGE
-	ScrapeAway(null, flags)
-	addtimer(CALLBACK(src, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
+	var/turf/new_turf = ScrapeAway(flags = flags)
+	if(new_turf && (flags & CHANGETURF_DEFER_CHANGE))
+		addtimer(CALLBACK(new_turf, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
 
 
 /turf/closed/mineral/gibtonite/volcanic
@@ -677,9 +679,10 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 	var/flags = NONE
 	if(defer_change) // TODO: make the defer change var a var for any changeturf flag
 		flags = CHANGETURF_DEFER_CHANGE
-	ScrapeAway(flags=flags)
-	addtimer(CALLBACK(src, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
-	playsound(src, 'sound/effects/break_stone.ogg', 50, TRUE) //beautiful destruction
+	var/turf/new_turf = ScrapeAway(flags = flags)
+	if(new_turf && (flags & CHANGETURF_DEFER_CHANGE))
+		addtimer(CALLBACK(new_turf, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
+	playsound(new_turf || src, 'sound/effects/break_stone.ogg', 50, TRUE) //beautiful destruction
 	// H.mind?.adjust_experience(/datum/skill/mining, 100) //yay!
 
 /turf/closed/mineral/strong/proc/drop_ores()

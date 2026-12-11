@@ -306,7 +306,7 @@ export const ForgeFurnace = () => {
   };
   pourNeedle.current = {
     marker: pour.position || 0,
-    active: phase === 'pouring',
+    active: !!pour.active,
     speed: pour.speed || 50,
     direction: pour.direction || 1,
     snapshotAt: snapshotAt.current,

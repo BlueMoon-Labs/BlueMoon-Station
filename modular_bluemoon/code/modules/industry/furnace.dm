@@ -13,11 +13,11 @@
 	var/mob/living/pour_user
 	var/pour_state = FORGE_POUR_IDLE
 	var/pour_position = 0
-	var/pour_started_at = 0
+	var/pour_active_elapsed = 0
+	var/pour_active_since = 0
 	var/pour_speed = 50
 	var/pour_target_min = 40
 	var/pour_target_max = 60
-	var/pour_deadline = 0
 	var/pour_stage = 0
 	var/list/pour_results = list()
 	var/temperature = 20
@@ -178,11 +178,14 @@
 
 	if(pour_state == FORGE_POUR_ACTIVE)
 		if(is_operational())
-			pour_position = get_live_pour()
-			if(world.time >= pour_deadline)
+			if(!pour_active_since)
+				pour_active_since = world.time
+			if(get_pour_elapsed() >= FORGE_POUR_TIMEOUT)
 				finish_pour(null, TRUE)
+			else
+				pour_position = get_live_pour()
 		else
-			pour_deadline += (seconds_per_tick * 10)
+			pause_pour_clock()
 			last_message = "Разлив приостановлен: нет питания."
 
 	update_forge_maptext()
@@ -338,7 +341,6 @@
 	pour_state = FORGE_POUR_ACTIVE
 	pour_results.Cut()
 	pour_stage = 1
-	pour_deadline = world.time + FORGE_POUR_TIMEOUT
 	prepare_pour_stage()
 	use_power = ACTIVE_POWER_USE
 	update_machine_icon()
@@ -359,12 +361,23 @@
 	pour_target_max = clamp(center + half_width, 0, 100)
 	pour_speed = clamp(34 + (recipe.difficulty * 7) - (skill * 1.8) + mold["speed"], 10, 110)
 	pour_position = 0
-	pour_started_at = world.time
+	pour_active_elapsed = 0
+	pour_active_since = world.time
 	last_message = "Заполните форму и перекройте струю."
-	pour_deadline = world.time + FORGE_POUR_TIMEOUT
+
+/obj/machinery/forge_machine/forge_furnace/proc/pause_pour_clock()
+	if(!pour_active_since)
+		return
+	pour_active_elapsed += max(0, world.time - pour_active_since)
+	pour_active_since = 0
+
+/obj/machinery/forge_machine/forge_furnace/proc/get_pour_elapsed()
+	if(!pour_active_since)
+		return pour_active_elapsed
+	return pour_active_elapsed + max(0, world.time - pour_active_since)
 
 /obj/machinery/forge_machine/forge_furnace/proc/get_live_pour()
-	var/elapsed = max(0, (world.time - pour_started_at) / 10)
+	var/elapsed = max(0, get_pour_elapsed() / 10)
 	var/distance = pour_speed * elapsed
 	var/phase = distance % 200
 	if(phase <= 100)
@@ -372,7 +385,7 @@
 	return 200 - phase
 
 /obj/machinery/forge_machine/forge_furnace/proc/get_live_pour_direction()
-	var/elapsed = max(0, (world.time - pour_started_at) / 10)
+	var/elapsed = max(0, get_pour_elapsed() / 10)
 	var/phase = (pour_speed * elapsed) % 200
 	return phase <= 100 ? 1 : -1
 
@@ -394,6 +407,8 @@
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!recipe)
 		pour_state = FORGE_POUR_IDLE
+		pour_active_since = 0
+		pour_active_elapsed = 0
 		return
 
 	if(timed_out)
@@ -464,6 +479,8 @@
 	pour_state = FORGE_POUR_IDLE
 	pour_stage = 0
 	pour_results.Cut()
+	pour_active_since = 0
+	pour_active_elapsed = 0
 	progress = 0
 	pour_user = null
 	use_power = IDLE_POWER_USE
@@ -532,16 +549,16 @@
 	.["held_action"] = held_item ? get_held_action(held_item) : null
 	.["phase"] = pour_state == FORGE_POUR_ACTIVE ? "pouring" : (pour_state == FORGE_POUR_READY ? "ready" : (active ? "smelting" : "idle"))
 	.["pour"] = list(
-		"active" = (pour_state == FORGE_POUR_ACTIVE),
+		"active" = (pour_state == FORGE_POUR_ACTIVE) && is_operational(),
 		"stage" = pour_stage,
 		"stages" = FORGE_POUR_STAGES,
 		"results" = pour_results,
-		"position" = round(pour_position, 0.1),
+		"position" = (pour_state == FORGE_POUR_ACTIVE) ? round(get_live_pour(), 0.1) : round(pour_position, 0.1),
 		"speed" = pour_speed,
 		"direction" = get_live_pour_direction(),
 		"target_min" = pour_target_min,
 		"target_max" = pour_target_max,
-		"time_left" = (pour_state == FORGE_POUR_ACTIVE) ? max(0, round((pour_deadline - world.time) / 10, 0.1)) : 0,
+		"time_left" = (pour_state == FORGE_POUR_ACTIVE) ? max(0, round((FORGE_POUR_TIMEOUT - get_pour_elapsed()) / 10, 0.1)) : 0,
 		"time_total" = FORGE_POUR_TIMEOUT / 10,
 	)
 	var/datum/forge_recipe/selected = get_selected_recipe()

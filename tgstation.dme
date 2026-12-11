@@ -2633,6 +2633,7 @@
 #include "code\modules\cargo\bounties\botany.dm"
 #include "code\modules\cargo\bounties\chef.dm"
 #include "code\modules\cargo\bounties\engineering.dm"
+#include "code\modules\cargo\bounties\forge.dm"
 #include "code\modules\cargo\bounties\gardencook.dm"
 #include "code\modules\cargo\bounties\item.dm"
 #include "code\modules\cargo\bounties\mech.dm"
