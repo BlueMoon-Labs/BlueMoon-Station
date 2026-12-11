@@ -870,7 +870,7 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 	if(!A || A.alpha <= 0)
 		return BLANK
 	if(photo_transform)
-		if(is_camera_chat_appearance(A))
+		if(is_camera_hidden_appearance(A))
 			return null
 		if(isnull(icon_offsets))
 			icon_offsets = list("x" = 0, "y" = 0)
@@ -1017,14 +1017,15 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				if(photo_transform)
 					pixel_left += I.pixel_w - child_offsets["x"]
 					pixel_bottom += I.pixel_z - child_offsets["y"]
-					curblend = I.blend_mode || defblend
+					// Режим родителя применяется к готовой иконке при наложении на сцену.
+					curblend = I.blend_mode || BLEND_OVERLAY
 				else if(child_offsets)
 					pixel_left -= child_offsets["x"]
 					pixel_bottom -= child_offsets["y"]
 			if(add && layer_offsets && !(I in untransformed_layers))
 				layer_offsets["x"] = -pixel_left
 				layer_offsets["y"] = -pixel_bottom
-				add = call(photo_transform)(add, pose, layer_offsets, pivot_x, pivot_y)
+				add = call(photo_transform)(add, pose, layer_offsets, pivot_x, pivot_y, A.appearance_flags & PIXEL_SCALE)
 				pixel_left = -layer_offsets["x"]
 				pixel_bottom = -layer_offsets["y"]
 			if(!add)
@@ -1058,6 +1059,8 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				rc_overlays += blendMode2iconMode(curblend)
 				rc_overlays += pixel_left
 				rc_overlays += pixel_bottom
+			else if(photo_transform)
+				flat.blend_camera_layer(add, blendMode2iconMode(curblend), pixel_left + 2 - flatX1, pixel_bottom + 2 - flatY1)
 			else
 				flat.Blend(add, blendMode2iconMode(curblend), pixel_left + 2 - flatX1, pixel_bottom + 2 - flatY1)
 
@@ -1073,7 +1076,10 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 		// Применение RESET_COLOR overlays ПОСЛЕ parent color/alpha
 		if(rc_overlays)
 			for(var/rc_i = 1, rc_i <= rc_overlays.len, rc_i += 4)
-				flat.Blend(rc_overlays[rc_i], rc_overlays[rc_i+1], rc_overlays[rc_i+2] + 2 - flatX1, rc_overlays[rc_i+3] + 2 - flatY1)
+				if(photo_transform)
+					flat.blend_camera_layer(rc_overlays[rc_i], rc_overlays[rc_i+1], rc_overlays[rc_i+2] + 2 - flatX1, rc_overlays[rc_i+3] + 2 - flatY1)
+				else
+					flat.Blend(rc_overlays[rc_i], rc_overlays[rc_i+1], rc_overlays[rc_i+2] + 2 - flatX1, rc_overlays[rc_i+3] + 2 - flatY1)
 
 		if(no_anim)
 			. = icon(flat, "", SOUTH, FLAT_ICON_FIRST_FRAME, FALSE)
@@ -1092,7 +1098,7 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				pivot_y = base_icon.Height() / 2 - A.icon_z
 
 	if(pose && .)
-		. = call(photo_transform)(., pose, icon_offsets, pivot_x, pivot_y)
+		. = call(photo_transform)(., pose, icon_offsets, pivot_x, pivot_y, A.appearance_flags & PIXEL_SCALE)
 
 	//Clear defines
 	#undef flatX1
