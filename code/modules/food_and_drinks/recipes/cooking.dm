@@ -15,10 +15,19 @@
 		if(CAT_DONUT)
 			if(/obj/item/reagent_containers/food/snacks/pastrybase in reqs)
 				return COOK_FRYER
+	// Category defaults miss dishes in modular and mixed categories. A ready dish
+	// made from an ingredient requiring heat must also pass through an appliance.
+	for(var/ingredient_type in reqs)
+		if(!ispath(ingredient_type, /obj/item/reagent_containers/food/snacks))
+			continue
+		var/obj/item/reagent_containers/food/snacks/ingredient = ingredient_type
+		var/heat_method = raw_food_heat_method(ingredient_type, initial(ingredient.cooked_type))
+		if(heat_method)
+			return heat_method
 	return NONE
 
 /// Check and reserve specific ingredients before moving anything out of the player's reach.
-/datum/crafting_recipe/food/proc/plan_cooking(atom/cook, list/available_items, list/datum/reagents/liquid_sources, in_pot = FALSE)
+/datum/crafting_recipe/food/proc/plan_cooking(atom/cook, list/available_items, list/datum/reagents/liquid_sources, in_pot = FALSE, batches = 1, allow_extra = FALSE)
 	var/list/items = list()
 	var/list/liquids = list()
 	var/list/instances = list()
@@ -26,7 +35,7 @@
 	for(var/requirement in cooking_requirements)
 		if(in_pot && requirement == /obj/item/reagent_containers/glass/bowl)
 			continue // Supplied when the soup is ladled out.
-		var/needed = reqs[requirement]
+		var/needed = reqs[requirement] * batches
 		if(ispath(requirement, /datum/reagent))
 			for(var/datum/reagents/holder as anything in liquid_sources)
 				for(var/datum/reagent/chemical as anything in holder.reagent_list)
@@ -64,9 +73,13 @@
 		if(needed > 0)
 			return null
 
-	if(in_pot && length(items) != length(available_items))
+	if(in_pot && !allow_extra && length(items) != length(available_items))
 		return null // Extra solids must not be ignored (e.g. wish soup instead of stew).
-	if(in_pot && !length(items))
+	if(in_pot && !allow_extra)
+		for(var/obj/item/stack/stack in available_items)
+			if(items[stack] != stack.get_amount())
+				return null
+	if(in_pot && !allow_extra && !length(items))
 		var/datum/reagents/pot_liquids = liquid_sources[1]
 		if(length(liquids) != length(pot_liquids.reagent_list))
 			return null // A liquid-only recipe must account for every kind of liquid in the pot.
@@ -120,5 +133,5 @@
 		if(COOK_FRYER)
 			return direct ? "Обжарьте во фритюрнице." : "Соберите заготовку и обжарьте её во фритюрнице."
 		if(COOK_STOVE)
-			return direct ? "Сварите в кастрюле на плите." : "Положите твёрдые ингредиенты в кастрюлю и влейте реагенты. Сварите на плите, подайте в пустой миске."
+			return direct ? "Сварите в кастрюле на плите." : "Положите ингредиенты в кастрюлю и влейте реагенты. Можно загрузить до шести наборов рецепта и сварить их за один цикл. Разлейте готовые порции в пустые миски."
 	return null

@@ -500,6 +500,9 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 	for(var/datum/crafting_recipe/potential_recipe as anything in GLOB.crafting_recipes)
 		if(!is_food_recipe(potential_recipe))
 			continue
+		var/datum/crafting_recipe/food/food_recipe = astype(potential_recipe, /datum/crafting_recipe/food)
+		if(food_recipe?.cooking_method == COOK_STOVE)
+			continue // Stove recipes must be assembled from ingredients in a soup pot.
 		if(!is_craftable_item(potential_recipe))
 			continue
 		if(!craftsman.is_recipe_available(potential_recipe, user))

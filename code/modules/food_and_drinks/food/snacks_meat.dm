@@ -18,7 +18,8 @@
 /obj/item/reagent_containers/food/snacks/carpmeat
 	name = "carp fillet"
 	desc = "A fillet of spess carp meat."
-	icon_state = "fishfillet"
+	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
+	icon_state = "fishfillet_carp"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/toxin/carpotoxin = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	bitesize = 6
 	filling_color = "#FA8072"
@@ -31,10 +32,12 @@
 	eatverb = pick("bite","chew","choke down","gnaw","swallow","chomp")
 
 /obj/item/reagent_containers/food/snacks/carpmeat/imitation
+	icon_state = "fishfillet_imitation"
 	name = "imitation carp fillet"
 	desc = "Almost just like the real thing, kinda."
 
 /obj/item/reagent_containers/food/snacks/fishfingers
+	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	name = "fish fingers"
 	desc = "A finger of fish."
 	icon_state = "fishfingers"
@@ -46,6 +49,7 @@
 	foodtype = MEAT | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/fishandchips
+	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	name = "fish and chips"
 	desc = "I do say so myself chap."
 	icon_state = "fishandchips"
@@ -56,9 +60,10 @@
 	foodtype = MEAT | VEGETABLES | FRIED | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/fishfry
+	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	name = "fish fry"
 	desc = "All that and no bag of chips..."
-	icon_state = "fish_fry"
+	icon_state = "fishfry"
 	list_reagents = list (/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 3)
 	filling_color = "#ee7676"
 	tastes = list("fish" = 1, "pan seared vegtables" = 1)
