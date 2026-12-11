@@ -58,10 +58,6 @@ export const compileHighlightSets = sets => {
   return compiled;
 };
 
-export const toCkey = text => String(text || '')
-  .toLowerCase()
-  .replace(/[^a-z0-9@]/g, '');
-
 export const compileMessageFilter = ({ filterWords, filterNames, filterMode }) => {
   const words = splitTerms(filterWords);
   const names = splitTerms(filterNames);
@@ -72,7 +68,6 @@ export const compileMessageFilter = ({ filterWords, filterNames, filterMode }) =
     hide: filterMode === FILTER_MODE_HIDE,
     wordRegex: buildTermsRegex(words, { matchWord: true }),
     nameRegex: buildTermsRegex(names, { matchWord: true }),
-    nameKeys: new Set(names.map(toCkey).filter(Boolean)),
   };
 };
 
@@ -117,13 +112,39 @@ export const getMessageText = node => {
   return text;
 };
 
-// Имя говорящего: речь и рация (.name), эмоут (<b> в .emote), OOC и LOOC (<em>).
-const AUTHOR_SELECTOR = '.name, .emote > b, .ooc em, .looc em, .antagooc em,'
-  + ' .oocplain em';
-
-export const getMessageAuthor = node => {
-  const author = node.querySelector(AUTHOR_SELECTOR);
+const getCharacterName = node => {
+  const author = node.querySelector('.name, .emote > b');
   return author ? author.textContent.replace(/:\s*$/, '').trim() : '';
+};
+
+const cacheOocFilterFacts = (facts, node) => {
+  // Эта разметка общая для OOC, AOOC и LOOC, в том числе с особым цветом.
+  const body = node.querySelector('.prefix + em + .message');
+  facts.wordText = facts.text;
+  if (!body) {
+    return;
+  }
+  const author = body.previousElementSibling;
+  const prefix = author.previousElementSibling;
+  const channel = prefix.textContent;
+  if (!channel.endsWith('OOC:')) {
+    return;
+  }
+  facts.author = '';
+  facts.wordText = body.textContent;
+  if (channel !== 'LOOC:') {
+    return;
+  }
+  const name = author.textContent.replace(/:\s*$/, '').trim();
+  // В LOOC со ссылкой наблюдения перед именем персонажа указан ключ BYOND.
+  if (prefix.previousElementSibling?.matches('a[href*="adminplayerobservefollow="]')) {
+    facts.author = name.slice(name.indexOf('/') + 1);
+    facts.wordText = `${facts.author}: ${body.textContent}`;
+  }
+  else {
+    facts.author = name;
+    facts.wordText = facts.text;
+  }
 };
 
 /**
@@ -149,20 +170,20 @@ export const getFilterReason = (filter, message, node) => {
   if (facts.isProtected) {
     return null;
   }
-  if (filter.nameRegex || filter.nameKeys.size) {
+  if (facts.wordText === undefined) {
+    cacheOocFilterFacts(facts, node);
+  }
+  if (filter.nameRegex) {
     if (facts.author === undefined) {
-      facts.author = getMessageAuthor(node);
+      facts.author = getCharacterName(node);
     }
     const { author } = facts;
-    const byName = author && filter.nameRegex?.exec(author);
+    const byName = author && filter.nameRegex.exec(author);
     if (byName) {
       return 'игрок ' + byName[0];
     }
-    if (author && filter.nameKeys.has(toCkey(author))) {
-      return 'игрок ' + author;
-    }
   }
-  const byWord = filter.wordRegex?.exec(facts.text);
+  const byWord = filter.wordRegex?.exec(facts.wordText);
   if (byWord) {
     return 'слово «' + byWord[0] + '»';
   }

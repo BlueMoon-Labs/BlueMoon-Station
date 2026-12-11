@@ -151,7 +151,7 @@ export const SettingsFilters = (props) => {
           <TermEditor
             value={filterNames}
             max={FILTER_TEXT_MAX}
-            placeholder="имя персонажа или ckey"
+            placeholder="имя персонажа"
             onChange={text => dispatch(updateSettings({
               filterNames: text,
             }))} />
@@ -171,10 +171,9 @@ export const SettingsFilters = (props) => {
           </div>
         </div>
         <Box className="SettingsNote" mt={1}>
-          Ищутся целые слова. Игрок - имя персонажа в речи,
-          эмоутах и LOOC или ckey в OOC. Тикеты, ПМ, админские сообщения
-          и объявления не скрываются никогда. Скрытое не звучит и не
-          считается непрочитанным.
+          Ищутся целые слова. Фильтр по игрокам ищет имя персонажа в речи,
+          эмоутах и LOOC. Тикеты, ПМ, админские сообщения и объявления
+          не скрываются никогда. Скрытое не звучит и не считается непрочитанным.
         </Box>
       </Section>
     </>
