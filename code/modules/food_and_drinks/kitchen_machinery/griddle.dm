@@ -95,9 +95,9 @@
 	if(!on || !anchored || !is_operational() || !length(griddle_items))
 		update_heating()
 		return machine_sleep()
-	steam_cooldown -= delta_time
+	steam_cooldown -= delta_time SECONDS
 	if(steam_cooldown <= 0)
-		steam_cooldown = 3
+		steam_cooldown = COOKING_STEAM_INTERVAL
 		new /obj/effect/temp_visual/cooking_steam(get_turf(src), 0, 18)
 	for(var/obj/item/food as anything in griddle_items.Copy())
 		if(food.loc != src)

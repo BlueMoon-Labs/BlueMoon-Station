@@ -41,6 +41,11 @@
 /obj/machinery/oven/Destroy()
 	QDEL_NULL(oven_loop)
 	QDEL_NULL(boiling_loop)
+	if(used_tray)
+		UnregisterSignal(used_tray, COMSIG_ATOM_UPDATED_ICON)
+	used_tray = null
+	pot = null
+	cook_ref = null
 	return ..()
 
 /obj/machinery/oven/Exited(atom/movable/gone, direction)
@@ -150,15 +155,16 @@
 				else
 					playsound(src, 'sound/machines/ding.ogg', 35, TRUE)
 	if(is_boiling())
-		if(!pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume))
-			boiling_loop.start()
 		pot.heat_on_stove(delta_time, cook_ref?.resolve())
-		if(pot.cooked_dish)
-			boiling_loop.stop()
-	steam_cooldown -= delta_time
+	var/steaming = is_boiling() && !pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume)
+	if(steaming)
+		boiling_loop.start()
+	else
+		boiling_loop.stop()
+	steam_cooldown -= delta_time SECONDS
 	if(steam_cooldown <= 0)
-		steam_cooldown = 3
-		if(is_boiling() && !pot.cooked_dish && (length(pot.contents) || pot.reagents.total_volume))
+		steam_cooldown = COOKING_STEAM_INTERVAL
+		if(steaming)
 			new /obj/effect/temp_visual/cooking_steam(get_turf(src), -6, 23)
 
 /obj/machinery/oven/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)

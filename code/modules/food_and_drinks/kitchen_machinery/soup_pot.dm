@@ -19,6 +19,11 @@
 	var/cooking_batch = FALSE
 	var/static/list/datum/crafting_recipe/food/pot_recipes
 
+/obj/item/reagent_containers/glass/soup_pot/Destroy()
+	. = ..()
+	cooked_dish = null
+	cooked_portions = null
+
 /obj/item/reagent_containers/glass/soup_pot/examine(mob/user)
 	. = ..()
 	. += examine_contents()

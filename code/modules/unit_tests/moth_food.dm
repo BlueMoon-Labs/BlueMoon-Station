@@ -182,6 +182,37 @@
 	TEST_ASSERT_NULL(pot.cooked_dish, "The empty batch can still serve a portion")
 	TEST_ASSERT_EQUAL(length(pot.cooked_portions), 0, "Served portions stayed in the pot")
 
+/// Emptying a pot on an active burner must stop its boiling sound.
+/datum/unit_test/stovetop_empty_pot_sound/Run()
+	var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot, oven)
+	oven.set_machine_stat(0)
+	oven.pot = pot
+	oven.burner_on = TRUE
+	pot.reagents.add_reagent(/datum/reagent/water, 5)
+	oven.process(1)
+	TEST_ASSERT_NOTNULL(oven.boiling_loop.timerid, "A filled pot did not start the boiling sound")
+	pot.reagents.clear_reagents()
+	oven.process(1)
+	TEST_ASSERT_NULL(oven.boiling_loop.timerid, "The empty pot kept its boiling sound running")
+
+/// A machine cannot turn stove ingredients into an unusable preparation.
+/datum/unit_test/stovetop_machine_crafting/Run()
+	var/obj/machinery/power/manufacturing/crafter/cooker/cooker = allocate(/obj/machinery/power/manufacturing/crafter/cooker)
+	var/turf/kitchen = get_turf(cooker)
+	var/datum/crafting_recipe/food/tomatosoup/recipe = allocate(/datum/crafting_recipe/food/tomatosoup)
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/first_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, kitchen)
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/second_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, kitchen)
+	var/obj/item/reagent_containers/glass/beaker/water = allocate(/obj/item/reagent_containers/glass/beaker, kitchen)
+	allocate(/obj/item/reagent_containers/glass/bowl, kitchen)
+	water.reagents.add_reagent(/datum/reagent/water, 10)
+	TEST_ASSERT(cooker.craftsman.check_contents(cooker, recipe, cooker.craftsman.get_surroundings(cooker)), "The cooker could not find the complete soup ingredients")
+	var/result = cooker.craftsman.construct_item(cooker, recipe)
+	TEST_ASSERT(istext(result), "The cooker created a preparation that cannot be boiled")
+	TEST_ASSERT_EQUAL(first_tomato.loc, kitchen, "Rejecting the recipe consumed a tomato")
+	TEST_ASSERT_EQUAL(second_tomato.loc, kitchen, "Rejecting the recipe consumed a tomato")
+	TEST_ASSERT_EQUAL(water.reagents.get_reagent_amount(/datum/reagent/water), 10, "Rejecting the recipe consumed water")
+
 /// Microwave reheating must not replace the oven, griddle or stovetop.
 /datum/unit_test/kitchen_microwave_separation/Run()
 	for(var/raw_type in list(/obj/item/reagent_containers/food/snacks/dough, /obj/item/reagent_containers/food/snacks/meat/slab, /obj/item/reagent_containers/food/snacks/egg, /obj/item/food/fishmeat))

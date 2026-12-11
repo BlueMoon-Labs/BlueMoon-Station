@@ -67,7 +67,7 @@
 
 /datum/looping_sound/oven
 	mid_sounds = list('sound/machines/grill/grillsizzle.ogg' = 1)
-	mid_length = 18
+	mid_length = 1.8 SECONDS
 	volume = 15
 
 /datum/looping_sound/boiling
