@@ -4,12 +4,12 @@
 	name = "tumor bread"
 	desc = "I have done nothing but teleport bread for three days."
 	icon_state = "tumorbread"
-	health = 1
-	maxHealth = 1
+	health = 60
+	maxHealth = 60
 	turns_per_move = 5  //this isn't player speed =|
 	speed = 2  //this is player speed
-	melee_damage_lower = 1
-	melee_damage_upper = 2
+	melee_damage_lower = 12
+	melee_damage_upper = 20
 	obj_damage = 0
 	loot = list(/obj/item/reagent_containers/food/snacks/store/bread/tumor_bread)
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)

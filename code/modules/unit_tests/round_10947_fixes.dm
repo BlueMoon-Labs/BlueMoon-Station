@@ -42,17 +42,20 @@
 	)
 	for(var/entry_type in entry_types)
 		var/datum/config_entry/keyed_list/entry = config.entries_by_type[entry_type]
-		var/list/previous_value = entry.config_entry_value.Copy()
+		var/list/current_value = entry.config_entry_value
+		var/list/previous_value = current_value.Copy()
 		var/is_flag = entry.value_mode == VALUE_MODE_FLAG
 		var/accepted = entry.ValidateAndSet(is_flag ? "EXTENDED" : "EXTENDED 0")
-		var/list/result = entry.config_entry_value.Copy()
+		current_value = entry.config_entry_value
+		var/list/result = current_value.Copy()
 		var/rejected = !entry.ValidateAndSet(is_flag ? "nonexistent_mode" : "nonexistent_mode 1")
 		entry.config_entry_value = previous_value
 		TEST_ASSERT(accepted && rejected, "[entry_type] must accept Extended and reject unknown modes")
 		TEST_ASSERT("Extended" in result, "[entry_type] must use the registered tag, not its lowercased spelling")
 		TEST_ASSERT_EQUAL(result["Extended"], is_flag ? TRUE : 0, "[entry_type] must preserve flag and zero-valued settings")
 	var/datum/config_entry/keyed_list/respawn_chaos_gamemodes/respawn_entry = CONFIG_GET_ENTRY(keyed_list/respawn_chaos_gamemodes)
-	var/list/previous_respawn_modes = respawn_entry.config_entry_value.Copy()
+	var/list/respawn_modes = respawn_entry.config_entry_value
+	var/list/previous_respawn_modes = respawn_modes.Copy()
 	var/respawn_accepted = respawn_entry.ValidateAndSet("EXTENDED")
 	var/respawn_blocked = respawn_entry.config_entry_value["extended"]
 	respawn_entry.config_entry_value = previous_respawn_modes

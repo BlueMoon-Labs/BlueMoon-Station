@@ -27,6 +27,8 @@
 
 	// NEW VARS
 	var/list/properties = list()
+	/// Минимальные характеристики аномальных штаммов; сохраняются при передаче и Refresh().
+	var/list/property_minimums = list()
 	var/list/symptoms = list() // The symptoms of the disease.
 	var/id = ""
 	var/processing = FALSE
@@ -148,6 +150,7 @@
 	for(var/datum/symptom/S in symptoms)
 		A.symptoms += S.Copy()
 	A.properties = properties.Copy()
+	A.property_minimums = property_minimums.Copy()
 	A.id = id
 	A.mutable = mutable
 	A.oldres = oldres
@@ -236,6 +239,8 @@
 		properties["transmittable"] += S.transmittable
 		if(!S.neutered)
 			properties["severity"] = max(properties["severity"], S.severity) // severity is based on the highest severity non-neutered symptom
+	for(var/property in property_minimums)
+		properties[property] = max(properties[property], property_minimums[property])
 
 // Assign the properties that are in the list.
 /datum/disease/advance/proc/AssignProperties()
@@ -361,6 +366,9 @@
 				L += "[S.id]N"
 			else
 				L += S.id
+		// Усиленный и обычный штаммы с одинаковыми симптомами не должны делить архив и иммунитет.
+		for(var/property in property_minimums)
+			L += "[property]=[property_minimums[property]]"
 		L = sort_list(L) // Sort the list so it doesn't matter which order the symptoms are in.
 		var/result = jointext(L, ":")
 		id = result

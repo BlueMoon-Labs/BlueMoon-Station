@@ -14,3 +14,35 @@
 
 /datum/effect_system/smoke_spread/aphrodisiac
 	effect_type = /obj/effect/particle_effect/smoke/aphrodisiac
+
+GLOBAL_LIST_EMPTY(samosbor_smoke)
+
+/obj/effect/particle_effect/smoke/chem/samosbor
+	name = "purple fog"
+	desc = "Густой фиолетовый туман, пахнущий сырым мясом."
+	color = "#9933CC"
+
+/obj/effect/particle_effect/smoke/chem/samosbor/Initialize(mapload)
+	. = ..()
+	GLOB.samosbor_smoke += src
+
+/obj/effect/particle_effect/smoke/chem/samosbor/Destroy()
+	GLOB.samosbor_smoke -= src
+	return ..()
+
+/obj/effect/particle_effect/smoke/chem/samosbor/smoke_mob(mob/living/carbon/victim)
+	if(!istype(victim) || HAS_TRAIT(victim, TRAIT_NOBREATH))
+		return FALSE
+	. = ..()
+	if(!.)
+		return FALSE
+	if(victim.get_smell_sensitivity() > 0 && (victim.last_smell_text != "raw meat" || victim.last_smell_time + 10 SECONDS <= world.time))
+		to_chat(victim, span_warning("Вы чувствуете запах сырого мяса."))
+		victim.last_smell_text = "raw meat"
+		victim.last_smell_time = world.time
+	var/datum/reagent/samosbor/mist = reagents.has_reagent(/datum/reagent/samosbor)
+	if(mist && ishuman(victim))
+		mist.infect_mob(victim)
+
+/datum/effect_system/smoke_spread/chem/samosbor
+	effect_type = /obj/effect/particle_effect/smoke/chem/samosbor
