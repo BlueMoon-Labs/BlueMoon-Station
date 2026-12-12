@@ -284,6 +284,13 @@ All foods are distributed among various categories. Use common sense.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
 	..()
 	reagents.clear_reagents()
+	// Combining ingredients must not discard their contents at the snack's default capacity.
+	var/required_volume = 0
+	for(var/obj/item/reagent_containers/ingredient in contents)
+		required_volume += ingredient.reagents?.total_volume
+	for(var/reagent_type in bonus_reagents)
+		required_volume += bonus_reagents[reagent_type]
+	reagents.maximum_volume = max(reagents.maximum_volume, required_volume)
 	for(var/obj/item/reagent_containers/RC in contents)
 		RC.reagents.trans_to(reagents, RC.reagents.maximum_volume)
 	if(istype(R))

@@ -6,8 +6,8 @@
 	layer = 4.1
 
 /obj/item/decoration/attack_hand(mob/user)
-	var/choice = input("Do you want to take \the [src]?") in list("Yes", "Cancel")
-	if(choice == "Yes" && get_dist(src, user) <= 1)
+	var/choice = tgui_alert(user, "Хотите забрать это украшение?", "Праздничное украшение", list("Да", "Отмена"))
+	if(choice == "Да" && get_dist(src, user) <= 1)
 		..()
 
 /obj/item/decoration/afterattack(atom/target, mob/user, proximity, params)
