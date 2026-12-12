@@ -545,6 +545,7 @@
 #include "mc_pacing.dm"
 #include "mapload_space_verification.dm"	// BLUEMOON EDIT: Invalid Space Turfs
 #include "mapping.dm"						// BLUEMOON EDIT: Invalid Space Turfs
+#include "master_spark.dm"
 #include "mc_state.dm"
 #include "medical_wounds.dm"
 #include "megafauna_drake_mech.dm"
