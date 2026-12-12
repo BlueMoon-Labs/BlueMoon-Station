@@ -11,7 +11,6 @@
 
 // Основа куклы здоровья наги и состояния хвоста хранятся в общем атласе.
 #define NAGA_DOLL_ICON 'icons/mob/naga_healthdoll.dmi'
-#define DECORATIVE_TAIL_DOLL_ICON 'modular_bluemoon/icons/mob/hud/decorative_tail.dmi' // Bluemoon ADD
 
 // Consider these images/atoms as part of the UI/HUD (apart of the appearance_flags)
 /// Used for progress bars and chat messages

@@ -870,46 +870,6 @@
 		return 2
 	return 1
 
-/// A cosmetic tail accessory is not a damageable body part or a tauric body.
-/mob/living/carbon/human/proc/has_decorative_tail_for_healthdoll() // Bluemoon ADD
-	var/list/parts = dna?.species?.mutant_bodyparts
-	if(!parts || !dna.features || isvox(src) || HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) || have_tauric_body())
-		return FALSE
-	var/static/list/tail_parts = list("mam_tail", "mam_waggingtail", "tail_lizard", "waggingtail_lizard", "xenotail")
-	for(var/tail_part in tail_parts)
-		if(!parts[tail_part])
-			continue
-		var/feature = GLOB.mutant_transform_list[tail_part] || tail_part
-		var/tail_name = dna.features[feature]
-		if(!tail_name || tail_name == "None")
-			continue
-		var/list/styles = GLOB.mutant_reference_list[tail_part]
-		var/datum/sprite_accessory/tail_style = styles?[tail_name]
-		if(tail_style?.icon_state && length(tail_style.relevant_layers))
-			return TRUE
-	return FALSE
-
-/// Cosmetic tails follow overall HP, not limb damage or the health bar's stamina penalty.
-/mob/living/carbon/human/proc/get_decorative_tail_doll_state() // Bluemoon ADD
-	if(!has_decorative_tail_for_healthdoll())
-		return FALSE
-	if(stat == DEAD || hal_screwyhud == SCREWYHUD_CRIT || hal_screwyhud == SCREWYHUD_DEAD)
-		return "decorative_tail_red"
-	if(hal_screwyhud == SCREWYHUD_HEALTHY || health >= maxHealth)
-		return "decorative_tail_blue"
-	if(health > maxHealth * 0.8)
-		return "decorative_tail_green"
-	if(health > maxHealth * 0.6)
-		return "decorative_tail_yellow"
-	if(health > maxHealth * 0.2)
-		return "decorative_tail_orange"
-	return "decorative_tail_red"
-
-/mob/living/carbon/human/proc/refresh_decorative_tail_healthdoll() // Bluemoon ADD
-	var/atom/movable/screen/healthdoll/doll = hud_used?.healthdoll
-	if(client && doll && doll.shows_decorative_tail != has_decorative_tail_for_healthdoll())
-		update_health_hud()
-
 /// Compact description of everything the healthdoll renderer reads. Equal keys
 /// must imply an identical overlay set — see healthdoll_memo.dm.
 ///
@@ -917,29 +877,18 @@
 /// disabled) pairs over `bodyparts`, so one walk covers all three of the
 /// renderer's loops without paying for get_missing_limbs()/get_disabled_limbs()
 /// and their twelve get_bodypart() scans.
-/mob/living/carbon/human/proc/get_healthdoll_cache_key(ui_style, decorative_tail_state) // Bluemoon EDIT
-	if(isnull(decorative_tail_state))
-		decorative_tail_state = get_decorative_tail_doll_state()
+/mob/living/carbon/human/proc/get_healthdoll_cache_key(ui_style)
 	if(stat == DEAD)
-		if(get_bodypart(BODY_ZONE_TAIL))
-			return "dead-vox-tail"
-		return decorative_tail_state ? "dead-[decorative_tail_state]" : "dead"
+		return get_bodypart(BODY_ZONE_TAIL) ? "dead-vox-tail" : "dead" // Bluemoon EDIT
 	var/hide_damage = (hal_screwyhud == SCREWYHUD_HEALTHY)
 	var/list/limb_states = list()
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
 		limb_states += "[limb.body_zone][hide_damage ? 0 : limb.get_healthdoll_state()][limb.disabled ? "!" : ""]"
-	var/doll_key = "[ui_style]|[HAS_TRAIT(src, TRAIT_NAGA_ANATOMY)]|[jointext(limb_states, "/")]"
-	if(decorative_tail_state)
-		doll_key += "|[decorative_tail_state]"
-	return doll_key
+	return "[ui_style]|[HAS_TRAIT(src, TRAIT_NAGA_ANATOMY)]|[jointext(limb_states, "/")]"
 
 /// Builds the doll's overlay list for the given HUD style.
-/mob/living/carbon/human/proc/build_healthdoll_overlays(ui_style, decorative_tail_state) // Bluemoon EDIT
+/mob/living/carbon/human/proc/build_healthdoll_overlays(ui_style)
 	. = list()
-	if(isnull(decorative_tail_state))
-		decorative_tail_state = get_decorative_tail_doll_state()
-	if(decorative_tail_state)
-		. += get_healthdoll_appearance(DECORATIVE_TAIL_DOLL_ICON, decorative_tail_state)
 	var/doll_icons = ui_style_modular(ui_style, "health")
 	var/hide_damage = (hal_screwyhud == SCREWYHUD_HEALTHY)
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
@@ -972,14 +921,11 @@
 	// сдвинулась с прошлого вызова, перерисовывать нечего.
 	var/stamina_amount = getStaminaLoss()
 	var/hud_signature = "[health];[maxHealth];[stamina_amount];[stat];[hal_screwyhud];[hud_used.ui_style]"
-	var/atom/movable/screen/healthdoll/existing_doll = hud_used.healthdoll // Bluemoon EDIT
-	var/decorative_tail_state = existing_doll ? get_decorative_tail_doll_state() : FALSE // Bluemoon ADD
 	if(isvox(src)) // Bluemoon ADD: Losing a healthy tail does not change the total health signature.
 		hud_signature += ";[get_vox_tail_hud_state()]"
-	else if(decorative_tail_state) // Bluemoon ADD
-		hud_signature += ";[decorative_tail_state]"
 	//пустой doll_cache_key = хелсдолл только что создан (пересборка HUD) и обязан
 	//быть отрисован, даже если цифры не менялись
+	var/atom/movable/screen/healthdoll/existing_doll = hud_used.healthdoll
 	if(hud_signature == cached_health_hud_signature && (isnull(existing_doll) || existing_doll.doll_cache_key))
 		return
 	cached_health_hud_signature = hud_signature
@@ -1001,12 +947,12 @@
 				hud_used.healths_synth.icon_state = hud_used.healths.icon_state
 
 		if(hud_used.healthdoll)
-			// Most health changes leave limb states and the decorative tail's color unchanged.
+			// The doll has six states per limb, so almost every health change
+			// leaves it looking exactly the same. Only redraw when it wouldn't.
 			var/atom/movable/screen/healthdoll/doll = hud_used.healthdoll
-			var/doll_key = get_healthdoll_cache_key(hud_used.ui_style, decorative_tail_state) // Bluemoon EDIT
+			var/doll_key = get_healthdoll_cache_key(hud_used.ui_style)
 			if(doll.doll_cache_key != doll_key)
 				doll.doll_cache_key = doll_key
-				doll.shows_decorative_tail = !!decorative_tail_state // Bluemoon ADD
 				doll.cut_overlays()
 				if(stat != DEAD)
 					if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
@@ -1020,7 +966,7 @@
 					else
 						doll.icon = ui_style_modular(hud_used.ui_style, "health")
 					doll.icon_state = "healthdoll_OVERLAY"
-					var/list/doll_overlays = build_healthdoll_overlays(hud_used.ui_style, decorative_tail_state) // Bluemoon EDIT
+					var/list/doll_overlays = build_healthdoll_overlays(hud_used.ui_style)
 					if(length(doll_overlays))
 						doll.add_overlay(doll_overlays)
 				else
@@ -1029,8 +975,6 @@
 					var/obj/item/bodypart/vox_tail/tail = get_bodypart(BODY_ZONE_TAIL) // Bluemoon ADD
 					if(istype(tail))
 						doll.add_overlay(tail.get_doll_overlay(dead = TRUE))
-					else if(decorative_tail_state) // Bluemoon ADD
-						doll.add_overlay(get_healthdoll_appearance(DECORATIVE_TAIL_DOLL_ICON, decorative_tail_state))
 
 		hud_used.staminas?.update_icon_state()
 		hud_used.staminabuffer?.mark_dirty()
