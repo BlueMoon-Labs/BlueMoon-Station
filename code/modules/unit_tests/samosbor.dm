@@ -126,3 +126,64 @@
 	cough.Activate(virus)
 	TEST_ASSERT_EQUAL(tool.loc, get_turf(victim), "При стойкости 11 кашель не выбил мелкий предмет")
 	qdel(virus)
+
+/// Запуск после задержки должен выбрасывать химдым из всех трёх типов вентиляции, включая заваренную.
+/datum/unit_test/samosbor_vent_emission
+	var/datum/space_level/test_level
+	var/list/saved_traits
+	var/list/smoke_before
+
+/datum/unit_test/samosbor_vent_emission/Destroy()
+	for(var/obj/effect/particle_effect/smoke/chem/samosbor/smoke as anything in GLOB.samosbor_smoke.Copy())
+		if(!(smoke in smoke_before))
+			qdel(smoke)
+	if(test_level)
+		test_level.traits = saved_traits
+	return ..()
+
+/datum/unit_test/samosbor_vent_emission/Run()
+	test_level = SSmapping.get_level(run_loc_floor_bottom_left.z)
+	saved_traits = test_level.traits
+	test_level.traits = saved_traits.Copy()
+	test_level.traits[ZTRAIT_STATION] = TRUE
+	smoke_before = GLOB.samosbor_smoke.Copy()
+	var/datum/round_event/door_runtime/event = allocate(/datum/round_event/door_runtime, FALSE)
+	var/index = 0
+	for(var/vent_type in list(/obj/machinery/atmospherics/components/unary/vent_pump, /obj/machinery/atmospherics/components/unary/vent_scrubber, /obj/machinery/atmospherics/components/binary/dp_vent_pump))
+		var/turf/vent_turf = locate(run_loc_floor_bottom_left.x + index * 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+		var/obj/machinery/atmospherics/vent = allocate(vent_type, vent_turf)
+		vent.machine_stat |= NOPOWER
+		if(istype(vent, /obj/machinery/atmospherics/components/unary))
+			var/obj/machinery/atmospherics/components/unary/unary_vent = vent
+			unary_vent.welded = TRUE
+		var/list/vents = event.get_samosbor_vents()
+		TEST_ASSERT(vent in vents, "Самосбор пропустил обесточенный/заваренный [vent_type]")
+		event.emit_vent_smoke(vent)
+		var/obj/effect/particle_effect/smoke/chem/samosbor/smoke = locate() in vent_turf
+		TEST_ASSERT_NOTNULL(smoke, "Из [vent_type] не вышел фиолетовый дым")
+		TEST_ASSERT(smoke.reagents.has_reagent(/datum/reagent/samosbor), "Дым из [vent_type] потерял реагент")
+		TEST_ASSERT_EQUAL(lowertext(smoke.color), "#9933cc", "Дым потерял фиолетовый цвет")
+		index++
+	event.kill()
+
+/// Директор должен сохранять событие и запускать выбросы даже при задержке таймеров.
+/datum/unit_test/samosbor_director_fallback/Run()
+	var/datum/round_event/door_runtime/event = allocate(/datum/round_event/door_runtime, FALSE)
+	event.secret_mode = TRUE
+	event.samosbor_ends_at = world.time + 90 SECONDS
+	event.announce()
+	TEST_ASSERT_EQUAL(event.samosbor_starts_at, world.time + 5 SECONDS, "Выброс назначен не через пять секунд от музыки")
+	event.start_samosbor()
+	TEST_ASSERT_NULL(event.samosbor_vents, "Выброс начался до пятисекундной задержки")
+	event.samosbor_vents = list()
+	event.processing = TRUE
+	event.activeFor = 1
+	event.process()
+	TEST_ASSERT(event in SSdirector.running, "Директор убрал самосбор до начала выбросов")
+	event.samosbor_starts_at = world.time
+	event.tick()
+	TEST_ASSERT(event.next_samosbor_emission > world.time, "Директор не запустил волну при задержавшемся таймере")
+	var/next_emission = event.next_samosbor_emission
+	event.tick()
+	TEST_ASSERT_EQUAL(event.next_samosbor_emission, next_emission, "Таймер и директор создали повторную волну раньше срока")
+	event.kill()

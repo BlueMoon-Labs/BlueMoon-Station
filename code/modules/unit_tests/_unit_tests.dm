@@ -660,6 +660,7 @@
 #include "shuttle_move_atmos_exposure.dm"
 #include "sight_equipment_recalc.dm"
 #include "signal_teardown.dm"
+#include "sky_event_pacifism.dm"
 // #include "siunit.dm"
 #include "slippery_worn_items.dm"
 #include "sort_tim.dm"

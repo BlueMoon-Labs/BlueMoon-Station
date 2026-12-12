@@ -12,10 +12,16 @@
 	admin_setup = list(/datum/event_admin_setup/door_runtime_secret_mode)
 
 /datum/round_event/door_runtime
+	// Событие остаётся у директора до завершения отложенных выбросов и перезагрузки.
+	end_when = 100
 	var/force_secret_mode = FALSE
 	var/secret_mode = FALSE
-	/// Таймеры выбросов живут дольше обработки самого Door Runtime.
+	/// Абсолютные сроки не зависят от числа тиков директора.
 	var/samosbor_ends_at = 0
+	var/samosbor_starts_at = 0
+	var/next_samosbor_emission = 0
+	var/emitting_samosbor = FALSE
+	var/rebooted = FALSE
 	var/list/samosbor_vents
 	var/samosbor_mobs_remaining = 0
 	var/list/samosbor_mob_types = list(
@@ -28,14 +34,18 @@
 
 /datum/round_event/door_runtime/announce()
 	if(secret_mode)
-		sound_to_playing_players('modular_bluemoon/sound/effects/samosbor.ogg', volume = 25)
-		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 5 SECONDS)
 		priority_announce("Шлюзы закрываются, вентиляция дрожит от давления: вы в ловушке. Слышны только сирены самосбора. Будьте внимательны - это не учения.", "ВНИМАНИЕ: АНОМАЛИЯ")
+		for(var/mob/listener as anything in GLOB.player_list)
+			if((listener.client?.prefs?.toggles & SOUND_MIDI) && is_station_level(listener.z))
+				listener.playsound_local(listener, 'modular_bluemoon/sound/effects/samosbor.ogg', 25, FALSE, channel = CHANNEL_EVENT_MUSIC, pressure_affected = FALSE)
+		samosbor_starts_at = world.time + 5 SECONDS
+		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 5 SECONDS)
 	else
 		priority_announce("Вредоносное программное обеспечение обнаружено в системе контроля шлюзов. Задействованы протоколы изоляции. Пожалуйста, сохраняйте спокойствие.", "ВНИМАНИЕ: УЯЗВИМОСТЬ СЕТИ.")
 
 /datum/round_event/door_runtime/start()
 	secret_mode = force_secret_mode || (triggered_randomly && prob(10))
+	end_when = CEILING(90 SECONDS / SSdirector.wait, 1) + 1
 	if(secret_mode)
 		samosbor_ends_at = world.time + 90 SECONDS
 	// Станционных шлюзов тысячи: локдаун всех одним тиком - это секундный фриз,
@@ -58,12 +68,31 @@
 	if(C)
 		C.post_status("alert", "lockdown")
 
+/datum/round_event/door_runtime/tick()
+	// Страховка от задержавшегося таймера: директор также ведёт начало и волны выбросов.
+	if(!secret_mode || rebooted || !samosbor_starts_at || world.time < samosbor_starts_at)
+		return
+	if(isnull(samosbor_vents))
+		start_samosbor()
+	else if(world.time >= next_samosbor_emission)
+		emit_samosbor()
+
+/datum/round_event/door_runtime/end()
+	reboot()
+
 /datum/round_event/door_runtime/proc/start_samosbor()
-	if(!secret_mode || !samosbor_ends_at || world.time >= samosbor_ends_at)
+	if(!secret_mode || !samosbor_starts_at || world.time < samosbor_starts_at || world.time >= samosbor_ends_at || !isnull(samosbor_vents))
 		return
 	// Лимит общий на событие, а не на вентиль или волну. Каждая четвёрка содержит все четыре типа.
 	samosbor_mobs_remaining = clamp(round(current_players / 5), 8, 24)
-	samosbor_vents = list()
+	samosbor_vents = get_samosbor_vents()
+	if(!length(samosbor_vents))
+		message_admins("Самосбор: на станционных уровнях не найдено вентиляций или скрабберов для выброса тумана.")
+		log_game("Samosbor: no station vents found for smoke emission.")
+	emit_samosbor()
+
+/datum/round_event/door_runtime/proc/get_samosbor_vents()
+	var/list/vents = list()
 	for(var/vent_type in list(
 		/obj/machinery/atmospherics/components/unary/vent_pump,
 		/obj/machinery/atmospherics/components/unary/vent_scrubber,
@@ -72,33 +101,42 @@
 		for(var/obj/machinery/atmospherics/vent as anything in SSmachines.get_machines_by_type_and_subtypes(vent_type))
 			// Самосбор аномален: питание, трубы и сварка не препятствуют выбросам.
 			if(!QDELETED(vent) && is_station_level(vent.z))
-				samosbor_vents += vent
-	emit_samosbor()
+				vents += vent
+	return vents
 
 /datum/round_event/door_runtime/proc/emit_samosbor()
 	set waitfor = FALSE
-	if(world.time >= samosbor_ends_at)
+	if(emitting_samosbor || world.time < next_samosbor_emission || world.time >= samosbor_ends_at)
 		return
+	emitting_samosbor = TRUE
+	next_samosbor_emission = world.time + 15 SECONDS
 	for(var/obj/machinery/atmospherics/vent as anything in samosbor_vents)
 		if(world.time >= samosbor_ends_at)
-			return
+			break
 		if(QDELETED(vent) || !is_station_level(vent.z))
 			continue
-		var/turf/open/source = get_turf(vent)
-		if(!istype(source))
-			continue
-		var/datum/reagents/chemicals = new(100)
-		chemicals.my_atom = vent
-		chemicals.add_reagent(/datum/reagent/samosbor, 100)
-		var/datum/effect_system/smoke_spread/chem/samosbor/smoke = new
-		// Как у Aphrodisiac Flood: небольшой бюджет распространения и без спама админам.
-		smoke.set_up(chemicals, 5, source, TRUE)
-		smoke.start()
-		qdel(chemicals)
+		emit_vent_smoke(vent)
 		CHECK_TICK
+	emitting_samosbor = FALSE
+	if(world.time >= samosbor_ends_at)
+		return
 	// Сначала видимое облако, спустя три секунды из него выходят существа.
 	addtimer(CALLBACK(src, PROC_REF(spawn_samosbor_mobs)), 3 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(emit_samosbor)), 15 SECONDS)
+
+/// Самостоятельная процедура выброса, чтобы проверять её на настоящих вентилях без локдауна станции.
+/datum/round_event/door_runtime/proc/emit_vent_smoke(obj/machinery/atmospherics/vent)
+	var/turf/open/source = get_turf(vent)
+	if(!istype(source))
+		return
+	var/datum/reagents/chemicals = new(100)
+	chemicals.my_atom = vent
+	chemicals.add_reagent(/datum/reagent/samosbor, 100)
+	var/datum/effect_system/smoke_spread/chem/samosbor/smoke = new
+	// Как у Aphrodisiac Flood: небольшой бюджет распространения и без спама админам.
+	smoke.set_up(chemicals, 5, source, TRUE)
+	smoke.start()
+	qdel(chemicals)
 
 /datum/round_event/door_runtime/proc/spawn_samosbor_mobs()
 	if(world.time >= samosbor_ends_at || samosbor_mobs_remaining <= 0)
@@ -146,7 +184,11 @@
 		CHECK_TICK
 
 /datum/round_event/door_runtime/proc/reboot()
+	if(rebooted)
+		return
+	rebooted = TRUE
 	samosbor_ends_at = 0
+	samosbor_starts_at = 0
 	samosbor_vents = null
 	priority_announce("Автоматическая перезагрузка системы завершена. Хорошего вам дня.","ПЕРЕЗАГРУЗКА СЕТИ:")
 
