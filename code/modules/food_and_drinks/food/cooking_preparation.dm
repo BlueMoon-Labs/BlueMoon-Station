@@ -129,7 +129,10 @@
 			return null
 		var/obj/item/reagent_containers/food/snacks/cooked = new cooked_type(location)
 		cooked.reagents.clear_reagents()
-		cooked.reagents.maximum_volume = max(cooked.reagents.maximum_volume, reagents.total_volume)
+		var/required_volume = reagents.total_volume
+		for(var/reagent_type in cooked.bonus_reagents)
+			required_volume += cooked.bonus_reagents[reagent_type]
+		cooked.reagents.maximum_volume = max(cooked.reagents.maximum_volume, required_volume)
 		reagents.trans_to(cooked, reagents.total_volume)
 		for(var/chef_source in status_traits?[TRAIT_FOOD_CHEF_MADE])
 			ADD_TRAIT(cooked, TRAIT_FOOD_CHEF_MADE, chef_source)
