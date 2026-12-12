@@ -195,6 +195,7 @@
 		ban["unbantime"] = query_search.item[12]
 		ban["edits"] = query_search.item[13]
 		ban["round_id"] = query_search.item[14]
+		ban["hours_left"] = SSdismissal_terms?.hours_left_for_ban(ban["id"]) // BLUEMOON ADD - остаток срока отстранения
 		. += list(ban)
 	qdel(query_search)
 
