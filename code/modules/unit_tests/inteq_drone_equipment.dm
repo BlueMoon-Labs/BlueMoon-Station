@@ -24,30 +24,55 @@
 	controller.stop_camera()
 	TEST_ASSERT(!controller.is_operator(operator), "A deleted drone cannot authorize camera access.")
 
-/// Death and revival must not bypass the cannon's reload, and invalid targets must not consume it.
+/// The launcher fires a real grenade and regenerates exactly one round without bypasses.
 /datum/unit_test/inteq_drone_cannon_reload/Run()
 	var/mob/living/simple_animal/drone/syndrone/badass/inteq/drone = allocate(/mob/living/simple_animal/drone/syndrone/badass/inteq)
-	var/datum/action/cooldown/inteq_drone_cannon/cannon = locate() in drone.actions
-	TEST_ASSERT_NOTNULL(cannon, "The cannon is granted as a built-in ability.")
-	TEST_ASSERT(!cannon.Activate(null), "A missing target cannot fire the cannon.")
-	TEST_ASSERT(!cannon.Activate(drone), "The cannon cannot be fired at its own tile.")
-	TEST_ASSERT(cannon.IsAvailable(), "Invalid targets do not start the reload.")
+	var/obj/item/gun/grenadelauncher/inteq_drone/cannon = drone.cannon
+	var/datum/action/innate/inteq_drone_cannon/deploy = locate() in drone.actions
+	TEST_ASSERT_NOTNULL(cannon, "The drone has a built-in grenade launcher.")
+	TEST_ASSERT_NOTNULL(deploy, "The drone can deploy and retract its launcher.")
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 1, "The launcher starts with one grenade.")
+	TEST_ASSERT(deploy.Activate() && drone.is_holding(cannon), "Deploying puts the launcher in a manipulator.")
+	TEST_ASSERT(!drone.dropItemToGround(cannon), "The built-in launcher cannot be dropped.")
+	TEST_ASSERT(!cannon.process_fire(null, drone), "A missing target does not fire the launcher.")
 	var/turf/aim = get_step(get_step(drone, EAST), EAST)
 	ADD_TRAIT(drone, TRAIT_PACIFISM, TRAIT_GENERIC)
-	TEST_ASSERT(!cannon.Activate(aim), "Pacifism prevents firing an explosive capsule.")
+	TEST_ASSERT(!cannon.process_fire(aim, drone), "Pacifism prevents firing an explosive grenade.")
 	REMOVE_TRAIT(drone, TRAIT_PACIFISM, TRAIT_GENERIC)
-	var/fired = cannon.Activate(aim)
-	// Remove the live capsule before the projectile subsystem can explode the test room.
-	var/obj/item/projectile/inteq_water_potassium/shot = locate() in range(7, drone)
-	var/shot_firer = shot?.firer
-	qdel(shot)
-	TEST_ASSERT(fired, "A valid target fires the cannon.")
-	TEST_ASSERT_EQUAL(shot_firer, drone, "The capsule is attributed to its drone.")
-	var/reload_end = cannon.next_use_time
-	TEST_ASSERT_EQUAL(reload_end, world.time + 1 MINUTES, "The reload lasts one minute.")
-	TEST_ASSERT(!cannon.IsAvailable(), "The cannon cannot fire while reloading.")
-	TEST_ASSERT(!cannon.Activate(aim), "Repeated activation cannot bypass the reload.")
+	var/obj/item/grenade/chem_grenade/inteq_drone/grenade = cannon.grenades[1]
+	TEST_ASSERT_EQUAL(length(grenade.beakers), 2, "The water and potassium are held in separate beakers.")
+	var/fired = cannon.process_fire(aim, drone)
+	var/was_armed = grenade.active
+	var/mob/living/shot_firer = grenade.primed_by
+	var/left_launcher = grenade.loc != cannon
+	// Delete the launched grenade before its normal 1.5-second fuse expires.
+	qdel(grenade)
+	TEST_ASSERT(fired && was_armed && left_launcher, "Firing launches and arms a real grenade.")
+	TEST_ASSERT_EQUAL(shot_firer, drone, "The grenade is attributed to its drone.")
+	var/reload_end = cannon.next_grenade_time
+	TEST_ASSERT_EQUAL(reload_end, world.time + 1 MINUTES, "Regeneration is scheduled one minute after the shot.")
+	TEST_ASSERT(!cannon.can_shoot(), "The launcher is empty after firing.")
+	TEST_ASSERT(!cannon.process_fire(aim, drone), "An empty launcher cannot fire a second grenade.")
+	var/obj/item/grenade/spare = allocate(/obj/item/grenade)
+	drone.put_in_hands(spare)
+	cannon.attackby(spare, drone)
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 0, "Manual loading cannot bypass regeneration while the launcher is empty.")
+	TEST_ASSERT(drone.is_holding(spare), "The manually supplied grenade is not consumed.")
+	drone.dropItemToGround(spare)
+	cannon.regenerate_grenade()
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 0, "Regeneration cannot complete early.")
+	TEST_ASSERT(deploy.Activate() && !drone.is_holding(cannon), "The launcher can be retracted while regenerating.")
+	TEST_ASSERT(deploy.Activate() && drone.is_holding(cannon), "The same launcher can be deployed again.")
+	TEST_ASSERT_EQUAL(cannon.next_grenade_time, reload_end, "Retracting and deploying do not reset regeneration.")
 	drone.death()
 	TEST_ASSERT(drone.revive(full_heal = TRUE), "The test drone revives.")
-	TEST_ASSERT_EQUAL(cannon.next_use_time, reload_end, "Reactivation must preserve the remaining reload.")
-	TEST_ASSERT(!cannon.IsAvailable(), "Reactivation must not make the cannon immediately available.")
+	TEST_ASSERT_EQUAL(drone.cannon, cannon, "Reactivation preserves the built-in launcher.")
+	TEST_ASSERT_EQUAL(cannon.next_grenade_time, reload_end, "Reactivation must preserve the regeneration deadline.")
+	TEST_ASSERT(!cannon.can_shoot(), "Reactivation must not regenerate ammunition early.")
+	cannon.next_grenade_time = world.time
+	cannon.regenerate_grenade()
+	cannon.regenerate_grenade()
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 1, "Regeneration creates exactly one grenade, even if called twice.")
+	var/obj/item/grenade/regenerated = cannon.grenades[1]
+	qdel(drone)
+	TEST_ASSERT(QDELETED(cannon) && QDELETED(regenerated), "Deleting the drone cleans up its launcher and remaining ammunition.")

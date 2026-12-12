@@ -84,45 +84,100 @@
 	name = "Камера дрона"
 	desc = "Включить или выключить изображение с камеры связанного дрона InteQ. Движение прерывает просмотр."
 
-/datum/action/cooldown/inteq_drone_cannon
+/datum/action/innate/inteq_drone_cannon
 	name = "Водокалиевая пушка"
-	desc = "Выстрелить взрывной водокалиевой капсулой по выбранной цели. Дальность — 7 тайлов, перезарядка — одна минута. Взрыв может задеть союзников."
-	icon_icon = 'icons/obj/projectiles.dmi'
-	button_icon_state = "bolter"
+	desc = "Выдвинуть или убрать встроенный гранатомёт. Стрельба — обычным кликом по цели. Вмещает одну водокалиевую гранату, которая восстанавливается через минуту после выстрела."
+	icon_icon = 'icons/obj/guns/projectile.dmi'
+	button_icon_state = "riotgun"
 	check_flags = AB_CHECK_CONSCIOUS | AB_CHECK_RESTRAINED | AB_CHECK_STUN
-	cooldown_time = 1 MINUTES
-	click_to_activate = TRUE
 
-/datum/action/cooldown/inteq_drone_cannon/Activate(atom/target)
-	if(!IsAvailable() || !istype(owner, /mob/living/simple_animal/drone/syndrone/badass/inteq) || !isturf(owner.loc))
+/datum/action/innate/inteq_drone_cannon/Activate()
+	var/obj/item/gun/grenadelauncher/inteq_drone/cannon = target
+	if(!IsAvailable() || QDELETED(cannon) || cannon.drone_ref?.resolve() != owner)
+		return FALSE
+	if(owner.is_holding(cannon))
+		return owner.transferItemToLoc(cannon, owner, force = TRUE)
+	if(!length(owner.get_empty_held_indexes()))
+		to_chat(owner, span_warning("Для выдвижения пушки нужен свободный манипулятор."))
+		return FALSE
+	return owner.put_in_hands(cannon)
+
+/// A built-in version of the normal launcher, with one regenerating chemical grenade.
+/obj/item/gun/grenadelauncher/inteq_drone
+	name = "InteQ water-potassium launcher"
+	desc = "Встроенный гранатомёт дрона InteQ. Вмещает одну водокалиевую гранату и восстанавливает её через минуту после выстрела. Граната взрывается через 1,5 секунды после запуска."
+	max_grenades = 1
+	pin = null
+	no_pin_required = TRUE
+	clumsy_check = FALSE
+	can_turret = FALSE
+	can_circuit = FALSE
+	can_emitter = FALSE
+	var/datum/weakref/drone_ref
+	var/next_grenade_time = 0
+	var/regeneration_timer
+
+/obj/item/gun/grenadelauncher/inteq_drone/Initialize(mapload)
+	. = ..()
+	if(istype(loc, /mob/living/simple_animal/drone/syndrone/badass/inteq))
+		drone_ref = WEAKREF(loc)
+	ADD_TRAIT(src, TRAIT_NODROP, INNATE_TRAIT)
+	regenerate_grenade()
+
+/obj/item/gun/grenadelauncher/inteq_drone/Destroy()
+	drone_ref = null
+	if(regeneration_timer)
+		deltimer(regeneration_timer)
+	regeneration_timer = null
+	QDEL_LIST(grenades)
+	return ..()
+
+/obj/item/gun/grenadelauncher/inteq_drone/examine(mob/user)
+	. = ..()
+	if(next_grenade_time > world.time)
+		. += span_notice("До восстановления гранаты: [DisplayTimeText(next_grenade_time - world.time)].")
+
+/obj/item/gun/grenadelauncher/inteq_drone/attackby(obj/item/item, mob/user, params)
+	if(istype(item, /obj/item/grenade))
+		to_chat(user, span_warning("Встроенный гранатомёт сам синтезирует боеприпасы и не поддерживает ручное заряжание."))
+		return
+	return ..()
+
+/obj/item/gun/grenadelauncher/inteq_drone/can_trigger_gun(mob/living/user)
+	if(QDELETED(user) || user != drone_ref?.resolve())
+		return FALSE
+	if(HAS_TRAIT(user, TRAIT_PACIFISM))
+		to_chat(user, span_warning("Пацифизм не позволяет вам стрелять взрывными гранатами!"))
+		return FALSE
+	return ..()
+
+/obj/item/gun/grenadelauncher/inteq_drone/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, stam_cost = 0)
+	if(!target || !can_shoot() || !can_trigger_gun(user) || user.incapacitated() || !user.is_holding(src) || !isturf(user.loc))
 		return FALSE
 	var/turf/target_turf = get_turf(target)
-	var/turf/start = get_turf(owner)
-	if(!target_turf || target_turf == start || target_turf.z != start.z || get_dist(start, target_turf) > 7 || !(target in view(7, owner)))
+	if(!target_turf || target_turf.z != user.z)
 		return FALSE
-	if(HAS_TRAIT(owner, TRAIT_PACIFISM))
-		to_chat(owner, span_warning("Пацифизм не позволяет вам стрелять взрывными капсулами!"))
-		return FALSE
-	StartCooldown()
-	var/obj/item/projectile/inteq_water_potassium/shot = new(start)
-	shot.firer = owner
-	shot.fingerprintslast = owner.ckey
-	shot.preparePixelProjectile(target, owner)
-	playsound(owner, 'sound/weapons/blastcannon.ogg', 75, TRUE)
-	owner.visible_message(span_danger("[owner] стреляет водокалиевой капсулой!"))
-	log_game("[key_name(owner)] fired an InteQ drone water-potassium capsule at [target] at [AREACOORD(target)].")
-	shot.fire()
+	var/obj/item/grenade/grenade = grenades[1]
+	grenade.primed_by = user
+	grenade.add_fingerprint(user)
+	// The parent throws and arms the real grenade with its normal 1.5-second fuse.
+	..()
+	next_grenade_time = world.time + 1 MINUTES
+	regeneration_timer = addtimer(CALLBACK(src, PROC_REF(regenerate_grenade)), 1 MINUTES, TIMER_STOPPABLE)
 	return TRUE
 
-/obj/item/projectile/inteq_water_potassium
-	name = "water-potassium capsule"
-	icon_state = "bolter"
-	damage = 0
-	range = 7
+/obj/item/gun/grenadelauncher/inteq_drone/proc/regenerate_grenade()
+	if(QDELETED(src) || length(grenades) || world.time < next_grenade_time)
+		return
+	if(regeneration_timer)
+		deltimer(regeneration_timer)
+	regeneration_timer = null
+	next_grenade_time = 0
+	grenades += new /obj/item/grenade/chem_grenade/inteq_drone(src)
 
-/obj/item/projectile/inteq_water_potassium/on_hit(atom/target, blocked = FALSE)
+/obj/item/gun/grenadelauncher/inteq_drone/dropped(mob/user)
 	. = ..()
-	// Keep the reagents separate until impact, then use the normal chemical reaction.
-	create_reagents(20)
-	reagents.add_reagent(/datum/reagent/water, 10)
-	reagents.add_reagent(/datum/reagent/potassium, 10)
+	var/mob/living/simple_animal/drone/syndrone/badass/inteq/drone = drone_ref?.resolve()
+	if(!QDELETED(drone) && loc != drone)
+		forceMove(drone)
+		return ITEM_RELOCATED_BY_DROPPED
