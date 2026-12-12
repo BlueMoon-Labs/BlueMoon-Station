@@ -61,28 +61,32 @@ const PALETTES: Record<string, Palette> = {
 };
 
 const FRAME_ADDRESS =
-  /^https:\/\/[a-z0-9.-]{4,64}\/i\/[a-f0-9]{32}\/[a-z0-9][a-z0-9-]{0,62}$/;
+  /^https:\/\/[a-z0-9.-]{4,64}\/r\/[a-f0-9]{32}\/[a-z0-9][a-z0-9-]{0,62}$/;
 const FRAME_SITE = /^[a-f0-9]{32}$/;
 const FRAME_SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
-const FRAME_SANDBOX = 'allow-scripts';
-const FRAME_POLICY_VERSION = 3;
+const FRAME_SANDBOX = 'allow-scripts allow-pointer-lock';
+const FRAME_POLICY_VERSION = 4;
 const SANDBOX_MIRROR = 'https://sandbox-ru.wiki-ss13.space';
+const MEDIA_ORIGINS =
+  'https://media.wiki-ss13.space https://media-ru.wiki-ss13.space';
+// Скрипты автора исполняет раннер песочницы в воркере из blob: и пускает
+// к странице только через свой мост, поэтому воркер, eval и blob: нужны ему.
 const framePolicy = (url: string) =>
   [
     "default-src 'none'",
-    "script-src 'unsafe-inline'",
+    "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:",
+    'worker-src blob:',
     "style-src 'unsafe-inline'",
-    'img-src https: data:',
-    'media-src https:',
-    "font-src data:",
-    `connect-src ${url.slice(0, url.indexOf('/', 'https://'.length))} ${SANDBOX_MIRROR}`,
+    `img-src ${MEDIA_ORIGINS} data: blob:`,
+    `media-src ${MEDIA_ORIGINS} data: blob:`,
+    'font-src data:',
+    `connect-src ${url.slice(0, url.indexOf('/', 'https://'.length))} ${SANDBOX_MIRROR} ${MEDIA_ORIGINS} data: blob:`,
     "form-action 'none'",
     "frame-src 'none'",
     "child-src 'none'",
-    "worker-src 'none'",
     "object-src 'none'",
     "base-uri 'none'",
-    'sandbox allow-scripts',
+    'sandbox allow-scripts allow-pointer-lock',
   ].join('; ');
 const PROBE_TIMEOUT = 700;
 const LAG_TICK = 1000;
@@ -175,6 +179,9 @@ const tokenRequest = (value: any) =>
   value && typeof value === 'object' && value.ntnet === 'token'
     ? { renew: value.renew === true }
     : null;
+
+const unsupportedNotice = (value: any) =>
+  !!value && typeof value === 'object' && value.ntnet === 'unsupported';
 
 type SitePage = {
   slug: string;
@@ -990,6 +997,10 @@ const PageFrame = (props: FrameProps) => {
         } else {
           act('token');
         }
+        return;
+      }
+      if (unsupportedNotice(event.data)) {
+        setAllowed(false);
         return;
       }
       const request = navigationRequest(event.data);
