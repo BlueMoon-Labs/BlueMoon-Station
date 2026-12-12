@@ -34,12 +34,12 @@
 
 /datum/round_event/door_runtime/announce()
 	if(secret_mode)
-		priority_announce("Шлюзы закрываются, вентиляция дрожит от давления: вы в ловушке. Слышны только сирены самосбора. Будьте внимательны - это не учения.", "ВНИМАНИЕ: АНОМАЛИЯ")
+		priority_announce("Шлюзы закрываются, вентиляция дрожит от давления: вы в ловушке. Спрячьтесь и защитите свои органы дыхания. Будьте внимательны - это не учения.", "САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР")
 		for(var/mob/listener as anything in GLOB.player_list)
 			if((listener.client?.prefs?.toggles & SOUND_MIDI) && is_station_level(listener.z))
 				listener.playsound_local(listener, 'modular_bluemoon/sound/effects/samosbor.ogg', 25, FALSE, channel = CHANNEL_EVENT_MUSIC, pressure_affected = FALSE)
 		samosbor_starts_at = world.time + 5 SECONDS
-		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 5 SECONDS)
+		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 15 SECONDS)
 	else
 		priority_announce("Вредоносное программное обеспечение обнаружено в системе контроля шлюзов. Задействованы протоколы изоляции. Пожалуйста, сохраняйте спокойствие.", "ВНИМАНИЕ: УЯЗВИМОСТЬ СЕТИ.")
 
@@ -83,8 +83,10 @@
 /datum/round_event/door_runtime/proc/start_samosbor()
 	if(!secret_mode || !samosbor_starts_at || world.time < samosbor_starts_at || world.time >= samosbor_ends_at || !isnull(samosbor_vents))
 		return
-	// Лимит общий на событие, а не на вентиль или волну. Каждая четвёрка содержит все четыре типа.
-	samosbor_mobs_remaining = clamp(round(current_players / 5), 8, 24)
+	// По два существа на живого активного игрока со станционной должностью за всё событие.
+	for(var/mob/crew_member as anything in GLOB.player_list)
+		if(crew_member.client && !crew_member.client.is_afk() && is_effective_crew_mob(crew_member))
+			samosbor_mobs_remaining += 2
 	samosbor_vents = get_samosbor_vents()
 	if(!length(samosbor_vents))
 		message_admins("Самосбор: на станционных уровнях не найдено вентиляций или скрабберов для выброса тумана.")
@@ -152,7 +154,7 @@
 		seen_turfs[gas_turf] = TRUE
 		candidates += gas_turf
 		CHECK_TICK
-	var/mobs_to_spawn = min(4, samosbor_mobs_remaining, length(candidates))
+	var/mobs_to_spawn = min(samosbor_mobs_remaining, length(candidates))
 	for(var/i in 1 to mobs_to_spawn)
 		if(world.time >= samosbor_ends_at || samosbor_mobs_remaining <= 0)
 			return

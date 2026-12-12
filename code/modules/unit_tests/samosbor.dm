@@ -59,6 +59,12 @@
 	var/obj/effect/particle_effect/smoke/chem/samosbor/smoke = allocate(/obj/effect/particle_effect/smoke/chem/samosbor)
 	smoke.reagents.add_reagent(/datum/reagent/samosbor, 100)
 	var/mob/living/carbon/human/exposed = allocate(/mob/living/carbon/human)
+	TEST_ASSERT_EQUAL(smoke.infection_chance, 10, "Шанс заражения за вдох отличается от 10%")
+	smoke.infection_chance = 0
+	TEST_ASSERT(smoke.smoke_mob(exposed), "Незащищённый человек не вдохнул дым")
+	TEST_ASSERT(!length(exposed.diseases), "Вдох заразил при нулевом шансе")
+	exposed.smoke_delay = 0
+	smoke.infection_chance = 100
 	TEST_ASSERT(smoke.smoke_mob(exposed), "Незащищённый человек не вдохнул дым")
 	TEST_ASSERT_EQUAL(length(exposed.diseases), 1, "Вдох не заразил одной болезнью")
 	var/datum/disease/infection = exposed.diseases[1]
