@@ -696,8 +696,8 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 	name = "medicated suture"
 	icon_state = "suture_purp"
 	desc = "Нить, смоченная в лекарствах, помогающих в заживлении самых тяжёлых рваных ран."
-	heal_brute = 20
-	stop_bleeding = 1
+	heal_brute = 26
+	stop_bleeding = 1.2
 	grind_results = list(/datum/reagent/medicine/polypyr = 2)
 	heal_dead = TRUE
 	heal_dead_multiplier = 0.65
