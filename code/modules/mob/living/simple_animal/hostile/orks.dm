@@ -12,6 +12,7 @@
 	attack_verb_continuous = "рубит"
 	attack_verb_simple = "рубит"
 	attack_sound = 'sound/weapons/bladeslice.ogg'
+	death_sound = SFX_ORK_DEATH
 	obj_damage = 0
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	can_damage_objects = FALSE
@@ -21,3 +22,8 @@
 /mob/living/simple_animal/hostile/ork/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/lifesteal, 25)
+
+/mob/living/simple_animal/hostile/ork/play_melee_hit_sound(mob/living/victim)
+	. = ..()
+	if(prob(80))
+		playsound(src, SFX_ORK_HIT, 50, TRUE, 1)

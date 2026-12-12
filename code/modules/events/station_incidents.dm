@@ -20,6 +20,7 @@
 	var/list/allowed_area_types
 	var/effect_radius = 3
 	var/announcement_title = "Станционная служба оповещения"
+	var/announcement_sound
 
 /datum/round_event_control/station_incident/proc/valid_area(area/location)
 	if(allowed_area_types)
@@ -128,7 +129,7 @@
 	if(!affected_count)
 		return
 	var/datum/round_event_control/station_incident/incident = control
-	priority_announce("[incident.incident_message] Отсек: [incident_area_name].", incident.announcement_title)
+	priority_announce("[incident.incident_message] Отсек: [incident_area_name].", incident.announcement_title, sound = incident.announcement_sound)
 
 /datum/round_event/station_incident/proc/apply_effect(atom/target)
 	if(shipment_type)
@@ -387,16 +388,44 @@
 
 /datum/round_event_control/station_incident/orks
 	name = "Ork Raid"
-	description = "В одном из технических тоннелей станции появляется до четырёх орков с тесаками."
+	description = "В одном из технических тоннелей станции появляется отряд из 4–10 орков с тесаками."
 	typepath = /datum/round_event/station_incident/orks
 	category = EVENT_CATEGORY_ENTITIES
 	severity = DIRECTOR_SEVERITY_MODERATE
 	earliest_start = 30 MINUTES
 	min_players = 15
 	allowed_area_types = list(/area/maintenance)
-	target_count = 4
+	target_count = 10
+	effect_radius = 6
 	announcement_title = "Предупреждение о вторжении"
+	announcement_sound = 'sound/creatures/orks/announcement.ogg'
 	incident_message = "Биосканеры обнаружили присутствие орков в технических тоннелях. Экипажу следует покинуть опасную зону. Службе безопасности поручено устранить угрозу."
+	var/min_orks = 4
+
+/datum/round_event_control/station_incident/orks/get_candidates(first_only = FALSE)
+	var/raid_size = first_only ? min_orks : rand(min_orks, target_count)
+	var/list/areas = first_only ? GLOB.sortedAreas : shuffle(get_areas(/area/maintenance))
+	var/list/best = list()
+	// start() выбирает эпицентром любую из найденных клеток, поэтому ограничиваем диаметр всей группы.
+	var/spawn_radius = FLOOR(effect_radius / 2, 1)
+	for(var/area/maintenance/tunnel in areas)
+		for(var/turf/open/floor/center in tunnel)
+			if(!valid_target(center))
+				continue
+			var/list/spots = list()
+			for(var/turf/open/floor/spot in range(spawn_radius, center))
+				if(get_area(spot) == tunnel && valid_target(spot))
+					spots += spot
+			if(length(spots) >= raid_size)
+				if(first_only)
+					return list(center)
+				shuffle_inplace(spots)
+				spots.len = raid_size
+				return spots
+			if(length(spots) >= min_orks && length(spots) > length(best))
+				best = spots
+			CHECK_TICK
+	return best
 
 /datum/round_event/station_incident/orks
 	announce_when = 2
