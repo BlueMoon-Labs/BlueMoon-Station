@@ -609,6 +609,8 @@ GLOBAL_LIST_EMPTY(cable_cut_ends)
 		else
 			robotic_healing_in_process = FALSE
 			use(1)
+	else
+		robotic_healing_in_process = FALSE
 
 /obj/item/stack/cable_coil/update_icon_state()
 	icon_state = "[initial(item_state)][amount < 3 ? amount : ""]"
