@@ -142,4 +142,4 @@
 	base_armor_type = /datum/armor/hardsuit_ert_and_hos
 
 /datum/armor/syndicate_elite_and_inteq
-	base_armor_type = /datum/armor/carp_and_syndicate_elite
+	base_armor_type = /datum/armor/syndicate_elite

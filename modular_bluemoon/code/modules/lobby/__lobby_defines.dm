@@ -36,6 +36,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Co
 #bm-sidebar{position:fixed;top:0;right:0;height:100%;width:clamp(200px,28vmin,340px);z-index:15;display:flex;flex-direction:column;justify-content:center;background:rgba(5,10,40,0.88);border-left:1px solid rgba(100,160,255,0.25)}
 .bm-btn{display:block;width:100%;background:none;border:none;text-decoration:none;color:#cce;font-family:'Courier New',monospace;font-size:clamp(10px,1.8vmin,18px);padding:1vmin 1vmin 1vmin 2.5vmin;cursor:pointer;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .bm-btn:hover{color:#ffe}.bm-btn .bm-checked{color:#4f4}.bm-btn .bm-unchecked{color:#f44}
+#bm-slide-controls{padding:1vmin;flex-shrink:0}#bm-next-slide{display:block;min-height:44px;padding:12px 4px;text-align:center;text-decoration:none;color:#9cceff;background:rgba(0,70,160,0.2);border:1px solid #468;border-radius:4px}
 @keyframes bm-ms-rainbow{0%{filter:hue-rotate(0deg);color:#8cf}100%{filter:hue-rotate(360deg);color:#fc8}}
 .bm-metashop{font-weight:bold}
 .bm-ms-rainbow{animation:bm-ms-rainbow 5s linear infinite}

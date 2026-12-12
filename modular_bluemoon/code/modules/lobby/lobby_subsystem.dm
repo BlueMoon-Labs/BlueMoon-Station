@@ -82,7 +82,11 @@ SUBSYSTEM_DEF(title_bm)
 		if(!player.client || !player.bm_lobby_ready || player.spawning || player.new_character)
 			continue
 		// Админское медиа остаётся на экране; игроки с отключённым медиа видят ротацию.
-		if((current_image || current_video_payload) && (!player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg))
+		var/show_nsfw = player.client.prefs?.bm_lobby_show_nsfw || FALSE
+		var/show_admin_bg = !player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg
+		if(player.bm_lobby_image)
+			player.bm_lobby_image = get_next_image_for_player(show_nsfw, player.bm_lobby_image)
+		else if((current_image || current_video_payload) && show_admin_bg)
 			continue
 		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_background))
 
@@ -100,8 +104,6 @@ SUBSYSTEM_DEF(title_bm)
 /datum/controller/subsystem/title_bm/Recover()
 	current_image         = SStitle_bm.current_image
 	loading_image         = SStitle_bm.loading_image
-	sfw_images            = SStitle_bm.sfw_images
-	nsfw_images           = SStitle_bm.nsfw_images
 	current_notice        = SStitle_bm.current_notice
 	if(fexists(BM_LOBBY_HTML_FILE))
 		lobby_html = _parse_lobby_html(file2text(BM_LOBBY_HTML_FILE))
@@ -110,8 +112,8 @@ SUBSYSTEM_DEF(title_bm)
 	cached_static_html      = SStitle_bm.cached_static_html
 	cached_js_url           = SStitle_bm.cached_js_url
 	cached_notice_js        = SStitle_bm.cached_notice_js
-	current_sfw_image   = SStitle_bm.current_sfw_image
-	current_nsfw_image  = SStitle_bm.current_nsfw_image
+	_load_title_images()
+	_rotate_current_images()
 
 /datum/controller/subsystem/title_bm/proc/_build_static_html()
 	var/list/parts = list()
@@ -122,16 +124,18 @@ SUBSYSTEM_DEF(title_bm)
 	parts += {"<div id=\"bm-disclaimer-btn\" onclick=\"bmShowDisclaimer()\" title=\"Правила сервера\">&#9888;</div>"}
 	cached_static_html = parts.Join("")
 
-/datum/controller/subsystem/title_bm/proc/_load_images_from_dir(dir_path, list/target_list)
+/datum/controller/subsystem/title_bm/proc/_load_images_from_dir(dir_path)
+	var/list/images = list()
 	if(!fexists(dir_path))
-		return
+		return images
 	var/list/files = flist(dir_path)
 	if(!islist(files))
-		return
+		return images
 	for(var/filename in files)
 		if(filename == "exclude" || filename == "blank.png")
 			continue
-		if(copytext(filename, length(filename)) == "/")
+		// Только файлы непосредственно в этом каталоге, без вложенных путей.
+		if(findtext(filename, "/") || findtext(filename, "\\"))
 			continue
 		var/lower = lowertext(filename)
 		var/len = length(lower)
@@ -147,15 +151,27 @@ SUBSYSTEM_DEF(title_bm)
 		if(image_size > BM_LOBBY_IMAGE_MAX_BYTES)
 			log_world("## MEMORY: картинка лобби [full_path] весит [round(image_size / (1024 * 1024), 0.1)] МБ и пропущена (потолок [round(BM_LOBBY_IMAGE_MAX_BYTES / (1024 * 1024), 0.1)] МБ: она уходит отдельной копией каждому клиенту)")
 			continue
-		target_list += fcopy_rsc(full_path)
+		var/image_resource = fcopy_rsc(full_path)
+		if(!image_resource)
+			log_game("[name]: не удалось загрузить картинку [full_path].")
+			continue
+		images += image_resource
+		log_game("[name]: загружена картинка из [dir_path]: [full_path].")
+	return images
 
-/datum/controller/subsystem/title_bm/proc/_load_title_images()
-	_load_images_from_dir(BM_LOBBY_IMAGES_SFW, sfw_images)
-	_load_images_from_dir(BM_LOBBY_IMAGES_NSFW, nsfw_images)
+/datum/controller/subsystem/title_bm/proc/_load_title_images(sfw_dir = BM_LOBBY_IMAGES_SFW, nsfw_dir = BM_LOBBY_IMAGES_NSFW)
+	// Собираем новые независимые списки: повторная загрузка не сохраняет старые файлы.
+	sfw_images = _load_images_from_dir(sfw_dir)
+	nsfw_images = _load_images_from_dir(nsfw_dir)
+	current_sfw_image = null
+	current_nsfw_image = null
+	log_game("[name]: SFW-пул ([sfw_dir]): [length(sfw_images)]; NSFW-пул ([nsfw_dir]): [length(nsfw_images)].")
 
-/datum/controller/subsystem/title_bm/proc/get_image_for_player(show_nsfw = FALSE, show_admin_bg = TRUE)
+/datum/controller/subsystem/title_bm/proc/get_image_for_player(show_nsfw = FALSE, show_admin_bg = TRUE, preferred_image)
 	if(loading_image && current_image == loading_image)
 		return loading_image
+	if(preferred_image && (preferred_image == BM_LOBBY_DEFAULT_IMAGE || (preferred_image in sfw_images) || (show_nsfw && (preferred_image in nsfw_images))))
+		return preferred_image
 	if(show_admin_bg && current_image)
 		return current_image
 	if(show_nsfw && current_nsfw_image)
@@ -167,6 +183,10 @@ SUBSYSTEM_DEF(title_bm)
 	if(!LAZYLEN(pool))
 		return BM_LOBBY_DEFAULT_IMAGE
 	return pick(pool)
+
+/datum/controller/subsystem/title_bm/proc/get_next_image_for_player(show_nsfw = FALSE, previous_image)
+	var/list/pool = show_nsfw && LAZYLEN(nsfw_images) ? nsfw_images : sfw_images
+	return _pick_next_image(pool, previous_image) || BM_LOBBY_DEFAULT_IMAGE
 
 /datum/controller/subsystem/title_bm/proc/_rotate_current_images()
 	current_sfw_image = _pick_next_image(sfw_images, current_sfw_image)

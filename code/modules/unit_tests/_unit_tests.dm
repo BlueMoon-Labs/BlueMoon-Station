@@ -525,6 +525,7 @@
 #include "lighting_update_queue.dm"
 #include "loadout_ckey_id.dm"
 #include "loadout_polychromic_colors.dm"
+#include "lobby_backgrounds.dm"
 #include "maptext_surface_budget.dm"
 #include "icon_cache_ref_reuse.dm"
 #include "light_range_cap.dm"

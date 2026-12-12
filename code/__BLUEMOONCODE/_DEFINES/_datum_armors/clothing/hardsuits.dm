@@ -234,7 +234,7 @@
 	magic = 0
 	wound = 50
 
-/datum/armor/carp_and_syndicate_elite
+/datum/armor/syndicate_elite
 	melee = 40
 	bullet = 80
 	laser = 40
