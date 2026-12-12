@@ -1,0 +1,118 @@
+/// Потеря и возврат действия сохраняют ту же кнопку и её место среди соседей.
+/datum/unit_test/action_buttons_pinned_restore/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new(user)
+	user.set_hud_used(hud)
+	var/datum/action/action = allocate(/datum/action, user)
+	var/datum/action/neighbor = allocate(/datum/action, user)
+	action.Grant(user)
+	neighbor.Grant(user)
+	var/atom/movable/screen/movable/action_button/button = action.viewers[hud]
+	button.set_pinned(TRUE)
+	var/saved_position = button.screen_loc
+	var/saved_index = hud.listed_actions.index_of(button)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(!button.can_use(other), "Чужой моб не может менять закреплённую кнопку.")
+
+	action.Remove(user)
+	TEST_ASSERT(!QDELETED(button), "Снятие действия не удаляет закреплённую кнопку.")
+	TEST_ASSERT_NULL(button.linked_action, "Неактивная кнопка отпускает действие.")
+	TEST_ASSERT(!length(action.viewers), "Действие отпускает HUD неактивной кнопки.")
+	TEST_ASSERT(!(action in user.actions), "Закрепление не сохраняет право использовать действие.")
+	TEST_ASSERT_EQUAL(button.screen_loc, saved_position, "Позиция неактивной кнопки сохраняется.")
+	TEST_ASSERT(button.can_use(user), "Владелец может открепить неактивную кнопку.")
+	TEST_ASSERT(!button.can_use(other), "Неактивная кнопка также недоступна чужому мобу.")
+
+	action.Grant(user)
+	TEST_ASSERT_EQUAL(action.viewers[hud], button, "Возврат действия использует прежнюю кнопку.")
+	TEST_ASSERT_EQUAL(button.linked_action, action, "Кнопка снова связана с действием.")
+	TEST_ASSERT_EQUAL(hud.listed_actions.index_of(button), saved_index, "Порядок кнопок сохраняется.")
+	TEST_ASSERT_EQUAL(button.screen_loc, saved_position, "Возврат действия не перемещает кнопку.")
+
+	button.set_pinned(FALSE)
+	action.Remove(user)
+	TEST_ASSERT(QDELETED(button), "После открепления снятие действия снова удаляет кнопку.")
+
+/// Удалённый предмет не удерживается кнопкой; подходящее новое действие занимает её место.
+/datum/unit_test/action_buttons_pinned_recreate/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new(user)
+	user.set_hud_used(hud)
+	var/obj/item/item = allocate(/obj/item)
+	var/datum/action/item_action/toggle_light/action = allocate(/datum/action/item_action/toggle_light, item)
+	action.Grant(user)
+	var/atom/movable/screen/movable/action_button/button = action.viewers[hud]
+	button.set_pinned(TRUE)
+	var/saved_position = button.screen_loc
+	qdel(item)
+	TEST_ASSERT(QDELETED(action), "Удаление предмета удаляет его действие.")
+	TEST_ASSERT(!QDELETED(button), "Кнопка переживает удаление предмета.")
+	TEST_ASSERT_NULL(button.linked_action, "Кнопка не удерживает удалённое действие.")
+	TEST_ASSERT_NULL(button.appearance_cache, "Кнопка отпускает кэш внешности предмета.")
+	TEST_ASSERT_EQUAL(button.screen_loc, saved_position, "Удаление предмета не сдвигает кнопку.")
+
+	var/obj/item/pen/different_item = allocate(/obj/item/pen)
+	var/datum/action/item_action/toggle_light/same_name = allocate(/datum/action/item_action/toggle_light, different_item)
+	same_name.Grant(user)
+	var/atom/movable/screen/movable/action_button/same_name_button = same_name.viewers[hud]
+	TEST_ASSERT_NOTEQUAL(same_name_button, button, "Одинаковое название не заменяет кнопку другого типа предмета.")
+	TEST_ASSERT_NOTEQUAL(same_name_button.id, button.id, "Неактивная кнопка сохраняет свой ID при появлении тёзки.")
+
+	var/obj/item/other_item = allocate(/obj/item)
+	var/datum/action/item_action/toggle_hood/unrelated = allocate(/datum/action/item_action/toggle_hood, other_item)
+	unrelated.Grant(user)
+	TEST_ASSERT_NOTEQUAL(unrelated.viewers[hud], button, "Другое действие не занимает закреплённую кнопку.")
+	var/datum/action/item_action/toggle_light/replacement = allocate(/datum/action/item_action/toggle_light, other_item)
+	replacement.Grant(user)
+	TEST_ASSERT_EQUAL(replacement.viewers[hud], button, "Новое подходящее действие восстанавливает старую кнопку.")
+	TEST_ASSERT_EQUAL(button.screen_loc, saved_position, "Восстановление не меняет позицию.")
+	var/datum/action/item_action/toggle_light/duplicate = allocate(/datum/action/item_action/toggle_light, other_item)
+	duplicate.Grant(user)
+	TEST_ASSERT_NOTEQUAL(duplicate.viewers[hud], button, "Второе действие не крадёт занятую кнопку.")
+	var/atom/movable/screen/movable/action_button/duplicate_button = duplicate.viewers[hud]
+	TEST_ASSERT_NOTEQUAL(duplicate_button.id, button.id, "Одинаковые действия сохраняют разные ID кнопок.")
+
+/// Передача предмета другому мобу не оживляет кнопку прежнего владельца.
+/datum/unit_test/action_buttons_pinned_transfer/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new(user)
+	var/datum/hud/other_hud = new(other)
+	user.set_hud_used(hud)
+	other.set_hud_used(other_hud)
+	var/datum/action/action = allocate(/datum/action, user)
+	action.Grant(user)
+	var/atom/movable/screen/movable/action_button/button = action.viewers[hud]
+	button.set_pinned(TRUE)
+	action.Grant(other)
+	TEST_ASSERT_NULL(button.linked_action, "Передача действия оставляет прежнюю кнопку неактивной.")
+	TEST_ASSERT_NOTEQUAL(action.viewers[other_hud], button, "Новый владелец получает собственную кнопку.")
+	TEST_ASSERT(!action.viewers[hud], "Прежний HUD больше не получает обновлений действия.")
+	action.Grant(user)
+	TEST_ASSERT_EQUAL(action.viewers[hud], button, "Возврат прежнему владельцу восстанавливает его кнопку.")
+
+/// Неактивные кнопки доступны в палитре и удаляются при откреплении или уничтожении HUD.
+/datum/unit_test/action_buttons_pinned_cleanup/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new(user)
+	user.set_hud_used(hud)
+	var/datum/action/action = allocate(/datum/action, user)
+	action.Grant(user)
+	var/atom/movable/screen/movable/action_button/button = action.viewers[hud]
+	button.set_pinned(TRUE)
+	hud.position_action(button, SCRN_OBJ_IN_PALETTE)
+	action.Remove(user)
+	hud.palette_actions.refresh_actions()
+	TEST_ASSERT_NOTNULL(hud.toggle_palette.screen_loc, "Палитра остаётся доступной, когда в ней только неактивная кнопка.")
+	button.set_pinned(FALSE)
+	TEST_ASSERT(QDELETED(button), "Открепление неактивной кнопки удаляет её.")
+	TEST_ASSERT(!length(hud.pinned_action_buttons), "HUD отпускает откреплённую кнопку.")
+
+	action.Grant(user)
+	button = action.viewers[hud]
+	button.set_pinned(TRUE)
+	hud.position_action(button, "WEST:6,NORTH:-6")
+	action.Remove(user)
+	qdel(hud)
+	TEST_ASSERT(QDELETED(button), "Удаление HUD очищает неактивную плавающую кнопку.")
+	TEST_ASSERT_NULL(button.our_hud, "Удалённая кнопка отпускает HUD.")

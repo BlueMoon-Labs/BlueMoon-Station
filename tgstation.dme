@@ -4757,6 +4757,7 @@
 #include "modular_bluemoon\code\_HELPERS\text.dm"
 #include "modular_bluemoon\code\_onclick\hud\ammo_counter.dm"
 #include "modular_bluemoon\code\_onclick\hud\drones.dm"
+#include "modular_bluemoon\code\_onclick\hud\pinned_actions.dm"
 #include "modular_bluemoon\code\controllers\topic.dm"
 #include "modular_bluemoon\code\controllers\configuration\entries\antag_opt_in.dm"
 #include "modular_bluemoon\code\controllers\configuration\entries\bluemoon_config_entries.dm"

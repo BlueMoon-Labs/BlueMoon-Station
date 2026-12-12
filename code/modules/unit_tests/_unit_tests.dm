@@ -75,6 +75,7 @@
 #define PORTED_STATION_MAPS list("Tramstation", "NorthStar", "Void Raptor", "Ice Box Station", "Blueshift", "NebulaStation", "Catwalk Station", "Wawastation", "Biodome", "Ouroboros", "Kilo Station")
 
 #include "action_button_positions.dm"
+#include "action_buttons_pinned.dm"
 #include "advanced_locator.dm"
 #include "ai_aim_prediction.dm"
 #include "ai_boss_cleanup.dm"
