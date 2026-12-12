@@ -1,0 +1,92 @@
+/// Маска 64x64 не меняет размер проекции и не обрезает большие части тела.
+/datum/unit_test/mod_hardlight_icon_bounds/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	var/icon/mask = icon('icons/effects/effects.dmi', "nothing")
+	mask.Scale(64, 64)
+	mask.DrawBox("#ffffff", 1, 1, 64, 64)
+	effect.pre_build_icon = mask
+	for(var/size in list(32, 96))
+		var/icon/source = new
+		for(var/direction in GLOB.cardinals)
+			var/icon/frame = icon('icons/effects/effects.dmi', "nothing")
+			frame.Scale(size, size)
+			frame.DrawBox("#808080", size - 1, size - 1)
+			source.Insert(frame, "", direction, 1, FALSE)
+		var/icon/projection = human.get_overlayed_icon(source, effect)
+		TEST_ASSERT_EQUAL(projection.Width(), size, "Маска изменила ширину части тела [size]x[size]")
+		TEST_ASSERT_EQUAL(projection.Height(), size, "Маска изменила высоту части тела [size]x[size]")
+		for(var/direction in GLOB.cardinals)
+			TEST_ASSERT_EQUAL(projection.GetPixel(size - 1, size - 1, "", direction), "#ffffff", "Маска не покрыла край крупной части тела")
+			var/outside = projection.GetPixel(1, 1, "", direction)
+			TEST_ASSERT(!outside || copytext(outside, 8) == "00", "Проекция вышла за силуэт части тела")
+	TEST_ASSERT_EQUAL(mask.Width(), 64, "Пересборка проекции изменила общую маску эффекта")
+	TEST_ASSERT_EQUAL(mask.Height(), 64, "Пересборка проекции изменила общую маску эффекта")
+
+/// Проекция сохраняет локальную геометрию, даже при повторном использовании кэша.
+/datum/unit_test/mod_hardlight_part_geometry/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	var/mutable_appearance/source = mutable_appearance('icons/mob/human_parts.dmi', "default_human_chest")
+	source.transform = matrix().Scale(1.25, 0.75).Translate(3, -2)
+	source.pixel_x = -16
+	source.pixel_y = 4
+	source.pixel_w = 2
+	source.pixel_z = -3
+	source.dir = WEST
+	var/list/params = list(BODY_ZONE_CHEST, null, effect)
+	var/mutable_appearance/projection = human.use_effect_by_params(source, params, BODY_HARDLIGHT_LAYER)
+	check_transform(projection.transform, source.transform)
+	TEST_ASSERT_EQUAL(projection.pixel_x, source.pixel_x, "Проекция потеряла горизонтальное смещение")
+	TEST_ASSERT_EQUAL(projection.pixel_y, source.pixel_y, "Проекция потеряла вертикальное смещение")
+	TEST_ASSERT_EQUAL(projection.pixel_w, source.pixel_w, "Проекция потеряла pixel_w")
+	TEST_ASSERT_EQUAL(projection.pixel_z, source.pixel_z, "Проекция потеряла pixel_z")
+	TEST_ASSERT_EQUAL(projection.dir, source.dir, "Проекция потеряла направление")
+
+	source.transform = matrix().Scale(0.5, 1.5)
+	source.pixel_y = -7
+	var/mutable_appearance/cached_projection = human.use_effect_by_params(source, params, BODY_HARDLIGHT_LAYER)
+	TEST_ASSERT_EQUAL(cached_projection.icon, projection.icon, "Одинаковые спрайты не используют общий кэш")
+	check_transform(cached_projection.transform, source.transform)
+	TEST_ASSERT_EQUAL(cached_projection.pixel_y, -7, "Кэш оставил смещение предыдущей проекции")
+	human.clear_bodypart_overlays()
+
+/datum/unit_test/mod_hardlight_part_geometry/proc/check_transform(matrix/actual, matrix/expected)
+	var/list/actual_values = list(actual.a, actual.b, actual.c, actual.d, actual.e, actual.f)
+	var/list/expected_values = list(expected.a, expected.b, expected.c, expected.d, expected.e, expected.f)
+	for(var/index in 1 to length(expected_values))
+		TEST_ASSERT_EQUAL(actual_values[index], expected_values[index], "Проекция потеряла элемент [index] матрицы части тела")
+
+/// Скрытые ноги тавра не должны вновь появляться при включении hardlight.
+/datum/unit_test/mod_hardlight_hidden_legs/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	human.set_species(/datum/species/mammal)
+	human.dna.features["taur"] = /datum/sprite_accessory/taur/naga::name
+	human.dna.species.mutant_bodyparts["taur"] = human.dna.features["taur"]
+	human.apply_bodypart_overlays(list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG), effect_datum = effect)
+	TEST_ASSERT(!length(human.overlays_standing[BODY_HARDLIGHT_LAYER]), "Проекция нарисовала скрытые ноги наги")
+	human.dna.features["taur"] = /datum/sprite_accessory/taur/none::name
+	human.update_body_hardlight()
+	TEST_ASSERT(length(human.overlays_standing[BODY_HARDLIGHT_LAYER]), "Проекция обычных ног пропала после смены тела")
+	human.clear_bodypart_overlays()
+
+/// Масштабирование предпросмотра сохраняет рост, размер и опору персонажа.
+/datum/unit_test/mod_hardlight_preview_height/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	human.dna.features["character_height"] = "Tallest"
+	human.update_sprite_height()
+	var/matrix/pose = matrix(human.transform)
+	var/atom/movable/screen/map_view/mod_hardlight/preview = allocate(/atom/movable/screen/map_view/mod_hardlight)
+	preview.snapshot(human, effect)
+	preview.set_view(WEST, 2)
+	var/matrix/actual = preview.body.transform
+	TEST_ASSERT_EQUAL(actual.a, pose.a * 2, "Превью сбросило ширину персонажа")
+	TEST_ASSERT_EQUAL(actual.e, pose.e * 2, "Превью сбросило рост персонажа")
+	TEST_ASSERT_EQUAL(actual.f, pose.f * 2, "Превью сместило опору персонажа")
+	preview.set_view(SOUTH, 1)
+	actual = preview.body.transform
+	TEST_ASSERT_EQUAL(actual.a, pose.a, "Горизонтальный масштаб превью накапливается")
+	TEST_ASSERT_EQUAL(actual.e, pose.e, "Вертикальный масштаб превью накапливается")
+	TEST_ASSERT_EQUAL(actual.f, pose.f, "Смещение превью накапливается")

@@ -78,7 +78,7 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		GLOB.mutant_overlays_cache.Cut(1, MUTANT_OVERLAY_CACHE_EVICT + 1)
 
 /mob/living/carbon/human/proc/generate_accessory_cache_key(mutable_appearance/accessory_overlay, datum/overlay_effect/effect_datum)
-	return "[accessory_overlay?.icon][accessory_overlay?.icon_state][effect_datum?.name][effect_datum?.color]"
+	return "[accessory_overlay?.icon]|[accessory_overlay?.icon_state]|[effect_datum?.type]|[effect_datum?.color]|[effect_datum?.need_use_color]"
 
 /mob/living/carbon/human/proc/get_overlay_from_cache(key)
 	return GLOB.mutant_overlays_cache[key]
@@ -101,6 +101,9 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	if(effect_datum.icon) //Может накладывать любой эффект по форме спрайта
 		var/icon/alpha_mask = effect_datum.pre_build_icon
 		var/icon/M = new(alpha_mask)
+		// Размер маски не должен менять границы и центр исходного спрайта.
+		// В том числе покрываем целиком крупные хвосты и крылья, а не только 64x64.
+		M.Scale(flat_icon.Width(), flat_icon.Height())
 		flat_icon.Blend(M, ICON_ADD)
 	return flat_icon
 
@@ -120,6 +123,11 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		MA_layer += layer_bump
 
 	var/mutable_appearance/overlay_MA = mutable_appearance(icon = template, layer = MA_layer, plane = accessory_overlay.plane, alpha = LIGHTING_PLANE_ALPHA_VISIBLE, appearance_flags = accessory_overlay.appearance_flags, color = effect_datum.color, pixel_x = accessory_overlay.pixel_x, pixel_y = accessory_overlay.pixel_y, blend_mode=BLEND_OVERLAY)
+	// Локальная геометрия принадлежит части тела; рост и поза наследуются от моба.
+	overlay_MA.transform = accessory_overlay.transform
+	overlay_MA.pixel_w = accessory_overlay.pixel_w
+	overlay_MA.pixel_z = accessory_overlay.pixel_z
+	overlay_MA.dir = accessory_overlay.dir
 	overlay_MA.name = "[layer_name]_[accessory_overlay.icon_state]"
 	overlay_MA.hardlight_icon = accessory_overlay.icon
 	overlay_MA.hardlight_state = accessory_overlay.icon_state
@@ -154,8 +162,12 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	if(!length(overlays_standing[BODY_HARDLIGHT_LAYER]) && !layers_for_apply_effect[HAIR_APPEARANCE] && !has_common_layer(layers_for_apply_effect, GLOB.body_hardlight_layers))
 		return
 	remove_overlay(BODY_HARDLIGHT_LAYER)
+	var/datum/sprite_accessory/taur/taur = dna?.species?.mutant_bodyparts["taur"] ? GLOB.taur_list[dna.features["taur"]] : null
 	for(var/obj/item/bodypart/part as anything in bodyparts)
 		if(arms_bound_behind_back && (part.body_part & ARMS))
+			continue
+		// У наги/тавра ноги скрыты базовым рендером; не проецируем их поверх хвоста.
+		if(taur?.hide_legs && (part.body_zone == BODY_ZONE_L_LEG || part.body_zone == BODY_ZONE_R_LEG))
 			continue
 		var/list/params = layers_for_apply_effect[part.body_zone]
 		if(!params)

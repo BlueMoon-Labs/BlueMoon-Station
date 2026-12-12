@@ -83,6 +83,7 @@
 /atom/movable/screen/map_view/mod_hardlight
 	name = "hardlight preview"
 	var/mutable_appearance/body
+	var/matrix/body_transform
 	var/list/base_overlays
 	var/list/sources
 	var/list/styles = list()
@@ -93,6 +94,7 @@
 
 /atom/movable/screen/map_view/mod_hardlight/Destroy()
 	body = null
+	body_transform = null
 	base_overlays = null
 	sources = null
 	styles = null
@@ -113,6 +115,7 @@
 /atom/movable/screen/map_view/mod_hardlight/proc/snapshot(mob/living/carbon/human/human, datum/overlay_effect/effect)
 	body = new()
 	body.appearance = human.appearance
+	body_transform = matrix(human.transform)
 	body.pixel_x = 0
 	body.pixel_y = 0
 	base_overlays = human.get_overlays_copy(list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
@@ -138,7 +141,7 @@
 
 /atom/movable/screen/map_view/mod_hardlight/proc/set_view(direction, zoom)
 	body.setDir(direction)
-	body.transform = matrix().Scale(zoom)
+	body.transform = matrix(body_transform).Scale(zoom)
 	overlays = list(body)
 
 /atom/movable/screen/map_view/mod_hardlight/proc/update_preview(mob/living/carbon/human/human, new_color, effect_type, direction, zoom)
