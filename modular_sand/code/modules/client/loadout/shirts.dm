@@ -39,6 +39,8 @@
 	path = /obj/item/clothing/underwear/shirt/bowling
 
 /datum/gear/shirt/bra
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Bra"
 	path = /obj/item/clothing/underwear/shirt/bra
 
@@ -155,6 +157,8 @@
 	path = /obj/item/clothing/underwear/shirt/commie
 
 /datum/gear/shirt/corset
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Corset"
 	path = /obj/item/clothing/underwear/shirt/corset
 
@@ -279,6 +283,8 @@
 	path = /obj/item/clothing/underwear/shirt/tanktop/alt
 
 /datum/gear/shirt/tanktop/midriff
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Midriff Tanktop Shirt"
 	path = /obj/item/clothing/underwear/shirt/tanktop/midriff
 
@@ -301,6 +307,12 @@
 /datum/gear/shirt/tiedye
 	name = "Tie Dye Shirt"
 	path = /obj/item/clothing/underwear/shirt/tiedye
+
+/datum/gear/shirt/top
+	name = null
+	path = /obj/item/clothing/underwear/shirt/top
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 
 /datum/gear/shirt/top/shibari
 	name = "Shibari Ropes"

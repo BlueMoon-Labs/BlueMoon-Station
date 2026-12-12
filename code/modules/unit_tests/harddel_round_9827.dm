@@ -397,7 +397,7 @@
 	TEST_ASSERT_NULL(panties.owner, "Трусики удержали удалённого носителя")
 	return record
 
-/// ХардСпейс-бра: тот же паттерн, слот рубашки.
+/// ХардСпейс-бра: тот же паттерн, слот топа.
 /datum/unit_test/cryo_path_releases_wearer/proc/hardspace_bra()
 	var/turf/floor = run_loc_floor_bottom_left
 	var/obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra/bra = new(floor)
@@ -405,7 +405,7 @@
 	var/obj/item/storage/box/package = new(floor)
 
 	bra.forceMove(wearer)
-	bra.equipped(wearer, ITEM_SLOT_SHIRT)
+	bra.equipped(wearer, ITEM_SLOT_TOP)
 	TEST_ASSERT_EQUAL(bra.owner, wearer, "Бра не запомнило носителя")
 
 	bra.forceMove(package)

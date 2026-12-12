@@ -26,6 +26,7 @@
 	var/protection = 0
 	var/coverage_flags = zone2body_parts_covered_complicated(def_zone.get_clothing_zone()) | def_zone.body_part
 	var/list/body_parts = list(head, wear_mask, wear_suit, w_uniform, w_underwear, w_socks, w_shirt, back, gloves, wrists, shoes, belt, s_store, glasses, ears, ears_extra, wear_id, wear_neck) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor) //skyrat edit
+	body_parts += w_top
 	for(var/bp in body_parts)
 		if(!bp)
 			continue

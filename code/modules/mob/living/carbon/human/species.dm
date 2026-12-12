@@ -1513,6 +1513,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			if( !(I.slot_flags & ITEM_SLOT_SHIRT) )
 				return FALSE
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
+		if(ITEM_SLOT_TOP)
+			if(H.w_top)
+				return FALSE
+			if(!(I.slot_flags & ITEM_SLOT_TOP))
+				return FALSE
+			return equip_delay_self_check(I, H, bypass_equip_delay_self)
 		//
 		if(ITEM_SLOT_ICLOTHING)
 			if(H.w_uniform)
@@ -2143,6 +2149,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			target.w_socks.add_fingerprint(user)
 		else if(target.w_shirt)
 			target.w_shirt.add_fingerprint(user)
+		else if(target.w_top)
+			target.w_top.add_fingerprint(user)
 		//
 		//var/randomized_zone = ran_zone(user.zone_selected) CIT CHANGE - comments out to prevent compiling errors
 		SEND_SIGNAL(target, COMSIG_HUMAN_DISARM_HIT, user, user.zone_selected)
@@ -2345,6 +2353,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 					if(H.w_shirt)
 						H.w_shirt.add_mob_blood(H)
 						H.update_inv_w_shirt()
+					if(H.w_top)
+						H.w_top.add_mob_blood(H)
+						H.update_inv_w_top()
 					//
 
 				if(bloody)
@@ -2442,6 +2453,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		//skyrat edit
 		else if(target.w_shirt)
 			target.w_shirt.add_fingerprint(user)
+		else if(target.w_top)
+			target.w_top.add_fingerprint(user)
 		else if(target.w_socks)
 			target.w_socks.add_fingerprint(user)
 		else if(target.w_underwear)
@@ -2812,6 +2825,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			chest_clothes = H.w_underwear
 		if(H.w_socks && (H.w_socks.body_parts_covered & CHEST))
 			chest_clothes = H.w_socks
+		if(H.w_top && (H.w_top.body_parts_covered & CHEST))
+			chest_clothes = H.w_top
 		if(H.w_shirt && (H.w_shirt.body_parts_covered & CHEST))
 			chest_clothes = H.w_shirt
 		//
@@ -2832,6 +2847,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			arm_clothes = H.w_underwear
 		if(H.w_socks && (H.w_socks.body_parts_covered & ARMS))
 			arm_clothes = H.w_socks
+		if(H.w_top && (H.w_top.body_parts_covered & ARMS))
+			arm_clothes = H.w_top
 		if(H.w_shirt && (H.w_shirt.body_parts_covered & ARMS))
 			arm_clothes = H.w_shirt
 		//
@@ -2851,6 +2868,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			leg_clothes = H.w_underwear
 		if(H.w_socks && (H.w_socks.body_parts_covered & LEGS))
 			leg_clothes = H.w_socks
+		if(H.w_top && (H.w_top.body_parts_covered & LEGS))
+			leg_clothes = H.w_top
 		if(H.w_shirt && (H.w_shirt.body_parts_covered & LEGS))
 			leg_clothes = H.w_shirt
 		//

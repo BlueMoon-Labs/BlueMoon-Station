@@ -73,6 +73,7 @@
 	w_underwear = null
 	w_socks = null
 	w_shirt = null
+	w_top = null
 	wrists = null
 	gloves = null
 	glasses = null
@@ -498,6 +499,7 @@
 		if(wear_suit.flags_inv & HIDEJUMPSUIT)
 			LAZYOR(., ITEM_SLOT_ICLOTHING)
 			LAZYOR(., ITEM_SLOT_SHIRT)
+			LAZYOR(., ITEM_SLOT_TOP)
 			LAZYOR(., ITEM_SLOT_UNDERWEAR)
 		if(wear_suit.flags_inv & HIDESHOES)
 			LAZYOR(., ITEM_SLOT_FEET)
@@ -510,6 +512,8 @@
 	if(shoes)
 		if(socks_hidden())
 			LAZYOR(., ITEM_SLOT_SOCKS)
+	if(top_hidden())
+		LAZYOR(., ITEM_SLOT_TOP)
 
 /mob/living/carbon/human/assess_threat(judgement_criteria, lasercolor = "", datum/callback/weaponcheck=null)
 	if(judgement_criteria & JUDGE_EMAGGED)

@@ -24,6 +24,7 @@
 	icon_state = "undershirt_bee"
 
 /obj/item/clothing/underwear/shirt/corset
+	slot_flags = ITEM_SLOT_TOP
 	name = "corset"
 	desc = "A support garment commonly worn to hold and train the torso into a desired shape, traditionally a smaller waist or larger bottom, for aesthetic or medical purposes, or support the breasts."
 	body_parts_covered = CHEST
@@ -50,6 +51,7 @@
 	icon_state = "undershirt_bowling_pink"
 
 /obj/item/clothing/underwear/shirt/bra
+	slot_flags = ITEM_SLOT_TOP
 	name = "bra"
 	desc = "A bra."
 	body_parts_covered = CHEST
@@ -106,6 +108,11 @@
 /obj/item/clothing/underwear/shirt/bra/bikini/red
 	name = "red bikini"
 	icon_state = "swimming_red"
+
+/obj/item/clothing/underwear/shirt/top
+	name = "top"
+	desc = "A top."
+	slot_flags = ITEM_SLOT_TOP
 
 /obj/item/clothing/underwear/shirt/top/bra_binder
 	name = "Bra (binder)"
@@ -345,6 +352,7 @@
 	icon_state = "undershirt_tanktop_fire"
 
 /obj/item/clothing/underwear/shirt/tanktop/midriff
+	slot_flags = ITEM_SLOT_TOP
 	name = "midriff tanktop shirt"
 	icon_state = "undershirt_tanktop_midriff"
 

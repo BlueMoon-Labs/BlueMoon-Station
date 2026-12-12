@@ -60,6 +60,8 @@
 			return w_socks
 		if(ITEM_SLOT_SHIRT)
 			return w_shirt
+		if(ITEM_SLOT_TOP)
+			return w_top
 		//
 		if(ITEM_SLOT_LPOCKET)
 			return l_store
@@ -90,6 +92,7 @@
 		w_underwear,
 		w_socks,
 		w_shirt,
+		w_top,
 		) //skyrat edit
 
 /mob/living/carbon/human/proc/get_head_slots()
@@ -194,6 +197,9 @@
 		if(ITEM_SLOT_SHIRT)
 			w_shirt = I
 			update_inv_w_shirt()
+		if(ITEM_SLOT_TOP)
+			w_top = I
+			update_inv_w_top()
 		//
 		if(ITEM_SLOT_LPOCKET)
 			l_store = I
@@ -269,6 +275,10 @@
 		w_shirt = null
 		if(!QDELETED(src))
 			update_inv_w_shirt()
+	else if(I == w_top)
+		w_top = null
+		if(!QDELETED(src))
+			update_inv_w_top()
 	else if(I == wrists)
 		wrists = null
 		if(!QDELETED(src))

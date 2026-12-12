@@ -660,6 +660,7 @@
 // #include "security_officer_distribution.dm"
 // #include "serving_tray.dm"
 #include "shared_list_diet.dm"
+#include "shirt_top_slots.dm"
 #include "shuttle_dock_state.dm"
 #include "shuttle_move_atmos_exposure.dm"
 #include "sight_equipment_recalc.dm"

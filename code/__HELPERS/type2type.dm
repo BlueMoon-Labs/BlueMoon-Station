@@ -711,6 +711,8 @@
 			return "Socks"
 		if(ITEM_SLOT_SHIRT)
 			return "Shirt"
+		if(ITEM_SLOT_TOP)
+			return "Топ"
 		if(ITEM_SLOT_WRISTS)
 			return "Wrist"
 		//

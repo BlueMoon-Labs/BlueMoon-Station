@@ -30,6 +30,10 @@
 			return TRUE
 	return FALSE
 
+/// Tops are also hidden by shirts covering the chest.
+/mob/living/carbon/human/proc/top_hidden()
+	return undershirt_hidden() || (w_shirt && ((w_shirt.body_parts_covered & CHEST) || (w_shirt.flags_inv & HIDEUNDERWEAR)))
+
 ///Proc to check if underwear is hidden.
 /mob/living/carbon/human/proc/underwear_hidden()
 	for(var/obj/item/I in list(w_uniform, wear_suit))

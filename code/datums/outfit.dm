@@ -112,8 +112,10 @@
 	var/underwear = null
 	///Slot for socks, yes, the thing that usually goes before your shoes
 	var/socks = null
-	///Slot for the undershirt (which is quite a foreign concept to me) or bras
+	///Slot for shirts
 	var/shirt = null
+	///Slot for tops and bras
+	var/top = null
 	///Slot for the opposite ear.
 	var/ears_extra = null
 	///Slot for the part of your arms that isn't quite hands yet.
@@ -202,7 +204,10 @@
 	if(socks)
 		H.equip_to_slot_or_del(new socks(H), ITEM_SLOT_SOCKS, TRUE)
 	if(shirt)
-		H.equip_to_slot_or_del(new shirt(H), ITEM_SLOT_SHIRT, TRUE)
+		var/obj/item/shirt_item = new shirt(H)
+		H.equip_to_slot_or_del(shirt_item, (shirt_item.slot_flags & ITEM_SLOT_TOP) ? ITEM_SLOT_TOP : ITEM_SLOT_SHIRT, TRUE)
+	if(top)
+		H.equip_to_slot_or_del(new top(H), ITEM_SLOT_TOP, TRUE)
 	if(wrists)
 		H.equip_to_slot_or_del(new wrists(H), ITEM_SLOT_WRISTS, TRUE)
 	//
@@ -343,6 +348,8 @@
 		H.w_underwear.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.w_shirt)
 		H.w_shirt.add_fingerprint(H, ignoregloves = TRUE)
+	if(H.w_top)
+		H.w_top.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.ears_extra)
 		H.ears_extra.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.ears)
@@ -401,6 +408,7 @@
 	.["underwear"] = underwear
 	.["socks"] = socks
 	.["shirt"] = shirt
+	.["top"] = top
 	.["ears_extra"] = ears_extra
 	.["wrists"] = wrists
 
@@ -433,6 +441,7 @@
 	underwear = target.underwear
 	socks = target.socks
 	shirt = target.shirt
+	top = target.top
 	ears_extra = target.ears_extra
 	wrists = target.wrists
 
@@ -472,6 +481,7 @@
 	underwear = outfit_data["underwear"]
 	socks = outfit_data["socks"]
 	shirt = outfit_data["shirt"]
+	top = text2path(outfit_data["top"])
 	ears_extra = outfit_data["ears_extra"]
 	wrists = outfit_data["wrists"]
 	var/list/backpack = outfit_data["backpack_contents"]

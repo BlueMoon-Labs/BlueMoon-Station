@@ -290,7 +290,7 @@
 		if(isnull(T.wear_suit) && isnull(T.w_uniform)) // who honestly puts all of their effort into tackling a naked guy?
 			defense_mod += 2
 			//skyrat edit
-			if(isnull(T.w_underwear) && isnull(T.w_socks) && isnull(T.w_shirt))
+			if(isnull(T.w_underwear) && isnull(T.w_socks) && isnull(T.w_shirt) && isnull(T.w_top))
 				defense_mod += 1
 			//
 		if(suit_slot && (istype(suit_slot,/obj/item/clothing/suit/space/hardsuit)))
