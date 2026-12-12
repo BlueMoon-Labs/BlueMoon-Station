@@ -267,7 +267,7 @@ SUBSYSTEM_DEF(ntnet)
 /datum/controller/subsystem/ntnet/proc/frame_address(address)
 	if(!istext(address) || length(address) > NTNET_MAX_FRAME_URL)
 		return FALSE
-	var/static/regex/frame = regex(@"^https://([a-z0-9.-]{4,64})/i/[a-f0-9]{32}/[a-z0-9][a-z0-9-]{0,62}$")
+	var/static/regex/frame = regex(@"^https://([a-z0-9.-]{4,64})/r/[a-f0-9]{32}/[a-z0-9][a-z0-9-]{0,62}$")
 	if(!frame.Find(address))
 		return FALSE
 	return frame.group[1] == CONFIG_GET(string/ntnet_sandbox_host)

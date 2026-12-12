@@ -29,19 +29,29 @@
 	SIGNAL_HANDLER
 	var/mob/living/carbon/human/H = source
 	var/obj/item/organ/genital/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
-	if(B?.is_exposed() || H.is_chest_exposed())
-		H.update_inv_w_shirt()
+	var/list/covering_items = H.get_equipped_items()
+	covering_items -= src
+	if(current_equipped_slot == ITEM_SLOT_SHIRT)
+		covering_items -= H.w_top
+	if(B?.is_exposed() || H.is_chest_exposed(covering_items))
+		if(current_equipped_slot == ITEM_SLOT_TOP)
+			H.update_inv_w_top()
+		else
+			H.update_inv_w_shirt()
 	else if(!HAS_TRAIT(H, TRAIT_HUMAN_NO_RENDER))
-		H.remove_overlay(SHIRT_LAYER)
+		H.remove_overlay(current_equipped_slot == ITEM_SLOT_TOP ? TOP_LAYER : SHIRT_LAYER)
 
 /obj/item/clothing/underwear/shirt/adjustable/update_icon_state()
 	. = ..()
-	if(current_equipped_slot == ITEM_SLOT_SHIRT && istype(loc, /mob/living/carbon/human))
+	if((current_equipped_slot == ITEM_SLOT_SHIRT || current_equipped_slot == ITEM_SLOT_TOP) && istype(loc, /mob/living/carbon/human))
 		var/mob/living/carbon/human/H = loc
 		var/obj/item/organ/genital/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
 		var/suffix = get_breasts_suffix(H)
 		icon_state = "[initial(icon_state)][suittoggled ? "_t" : ""]_[B?.size || 0][suffix]"
-		H.update_inv_w_shirt()
+		if(current_equipped_slot == ITEM_SLOT_TOP)
+			H.update_inv_w_top()
+		else
+			H.update_inv_w_shirt()
 	else
 		icon_state = "[initial(icon_state)]"
 
@@ -50,13 +60,13 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		UnregisterSignal(H, list(COMSIG_MOB_ITEM_EQUIPPED, COMSIG_MOB_UNEQUIPPED_ITEM))
-		if(slot == ITEM_SLOT_SHIRT)
+		if(slot == ITEM_SLOT_SHIRT || slot == ITEM_SLOT_TOP)
 			RegisterSignal(H, COMSIG_MOB_ITEM_EQUIPPED, PROC_REF(update_sprite_visibility))
 			RegisterSignal(H, COMSIG_MOB_UNEQUIPPED_ITEM, PROC_REF(update_sprite_visibility))
 	update_icon()
 
 /obj/item/clothing/underwear/shirt/adjustable/dropped(mob/user)
-	var/was_shirt = (current_equipped_slot == ITEM_SLOT_SHIRT)
+	var/was_shirt = (current_equipped_slot == ITEM_SLOT_SHIRT || current_equipped_slot == ITEM_SLOT_TOP)
 	. = ..()
 	if(was_shirt && ishuman(user))
 		var/mob/living/carbon/human/H = user
@@ -113,11 +123,12 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/underwear/shirt/adjustable/bra
+	slot_flags = ITEM_SLOT_TOP
 	name = "adjustable bra"
 	desc = "A bra that adjusts its size to fit your breasts"
 	icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	icon_state = "bra"
-	alternate_worn_layer = BELT_LAYER
+	alternate_worn_layer = TOP_WORN_LAYER
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	polychromic = TRUE

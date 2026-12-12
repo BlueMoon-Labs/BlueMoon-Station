@@ -50,6 +50,9 @@
 		if(H.w_shirt && !H.wear_suit && !H.w_uniform)
 			if(!(H.w_shirt.mutantrace_variation & STYLE_DIGITIGRADE))
 				should_be_squished = TRUE
+		if(H.w_top && !H.wear_suit && !H.w_uniform && !H.w_shirt)
+			if(!(H.w_top.mutantrace_variation & STYLE_DIGITIGRADE))
+				should_be_squished = TRUE
 		if(B_part.use_digitigrade == FULL_DIGITIGRADE && should_be_squished)
 			B_part.use_digitigrade = SQUISHED_DIGITIGRADE
 			update_needed = TRUE

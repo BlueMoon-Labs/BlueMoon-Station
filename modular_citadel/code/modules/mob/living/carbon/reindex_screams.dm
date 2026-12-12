@@ -30,6 +30,8 @@
 		add_screams(w_socks.alternate_screams)
 	if(w_shirt)
 		add_screams(w_shirt.alternate_screams)
+	if(w_top)
+		add_screams(w_top.alternate_screams)
 	//
 	if(glasses)
 		add_screams(glasses.alternate_screams)

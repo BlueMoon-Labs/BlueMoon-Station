@@ -97,8 +97,14 @@ const SLOTS: Record<
 > = {
 
   undershirt: {
-    displayName: "shirt",
+    displayName: "футболка / рубашка",
     gridSpot: getGridSpotKey([0, 0]),
+    image: "inventory-undershirt.png",
+  },
+
+  top: {
+    displayName: "топ / бюстгальтер",
+    gridSpot: getGridSpotKey([3, 0]),
     image: "inventory-undershirt.png",
   },
 
@@ -265,8 +271,14 @@ const SLOTS_LONG: Record<
 > = {
 
   undershirt: {
-    displayName: "shirt",
+    displayName: "футболка / рубашка",
     gridSpot: getGridSpotKey([0, 0]),
+    image: "inventory-undershirt.png",
+  },
+
+  top: {
+    displayName: "топ / бюстгальтер",
+    gridSpot: getGridSpotKey([0, 1]),
     image: "inventory-undershirt.png",
   },
 

@@ -123,7 +123,7 @@ There are several things that need to be remembered:
 			update_body_parts()
 			if(w_uniform)
 				update_inv_w_uniform()
-			if(w_shirt)
+			if(w_shirt || w_top)
 				update_inv_w_shirt()
 			if(wear_suit)
 				update_inv_wear_suit()
@@ -378,20 +378,27 @@ There are several things that need to be remembered:
 		update_mutant_bodyparts(block_recursive_calls)
 
 /mob/living/carbon/human/update_inv_w_shirt(block_recursive_calls = FALSE)
+	update_shirt_overlay(w_shirt, ITEM_SLOT_SHIRT, SHIRT_LAYER, SHIRT_LAYER, ui_shirt, block_recursive_calls)
+	update_inv_w_top(block_recursive_calls)
+
+/mob/living/carbon/human/update_inv_w_top(block_recursive_calls = FALSE)
+	update_shirt_overlay(w_top, ITEM_SLOT_TOP, TOP_LAYER, TOP_WORN_LAYER, ui_top, block_recursive_calls)
+
+/mob/living/carbon/human/proc/update_shirt_overlay(obj/item/clothing/underwear/shirt, slot, cache_layer, worn_layer, screen_location, block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
-		remove_overlay(SHIRT_LAYER)
+		remove_overlay(cache_layer)
 
 		if(client && hud_used)
-			var/atom/movable/screen/inventory/inv = hud_used.inv_slots[TOBITSHIFT(ITEM_SLOT_SHIRT) + 1]
-			inv.update_icon()
+			var/atom/movable/screen/inventory/inv = hud_used.inv_slots[TOBITSHIFT(slot) + 1]
+			inv?.update_icon()
 
-		if(istype(w_shirt, /obj/item/clothing/underwear))
-			var/obj/item/clothing/underwear/U = w_shirt
-			U.screen_loc = ui_shirt
+		if(istype(shirt))
+			var/obj/item/clothing/underwear/U = shirt
+			U.screen_loc = screen_location
 			if(client && hud_used && hud_used.hud_shown && hud_used.extra_shown)
 				if(hud_used.inventory_shown)
-					client.screen += w_shirt
-			update_observer_view(w_shirt,1)
+					client.screen += shirt
+			update_observer_view(shirt,1)
 
 			if(w_uniform && (w_uniform.flags_inv & HIDEUNDERWEAR))
 				return
@@ -416,14 +423,14 @@ There are several things that need to be remembered:
 			var/gendered = (dna?.species.sexes && dna.features["body_model"] == FEMALE) ? U.fitted : NO_FEMALE_UNIFORM
 			if(arms_bound_behind_back)
 				mask = get_bound_arms_clothing_mask(mask)
-			underwear_overlay = U.build_worn_icon(SHIRT_LAYER, alt_worn, FALSE, gendered, null, variant_flag, FALSE, mask)
+			underwear_overlay = U.build_worn_icon(worn_layer, alt_worn, FALSE, gendered, null, variant_flag, FALSE, mask)
 
-			if(OFFSET_UNDERWEAR in dna.species.offset_features)
+			if(OFFSET_SHIRT in dna.species.offset_features)
 				underwear_overlay.pixel_x += dna.species.offset_features[OFFSET_SHIRT][1]
 				underwear_overlay.pixel_y += dna.species.offset_features[OFFSET_SHIRT][2]
-			overlays_standing[SHIRT_LAYER] = underwear_overlay
+			overlays_standing[cache_layer] = underwear_overlay
 
-		apply_overlay(SHIRT_LAYER)
+		apply_overlay(cache_layer)
 		update_mutant_bodyparts(block_recursive_calls)
 //
 

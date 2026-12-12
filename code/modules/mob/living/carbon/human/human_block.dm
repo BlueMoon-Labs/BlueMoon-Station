@@ -16,6 +16,9 @@
 	if(w_shirt)
 		if(!.[w_shirt])
 			.[w_shirt] = w_shirt.block_priority
+	if(w_top)
+		if(!.[w_top])
+			.[w_top] = w_top.block_priority
 	if(wrists)
 		if(!.[wrists])
 			.[wrists] = wrists.block_priority

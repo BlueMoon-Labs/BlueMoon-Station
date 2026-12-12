@@ -89,7 +89,10 @@ Will print: "/mob/living/carbon/human/death" (you can optionally embed it in a s
 #define FIRE_LAYER                 1
 
 #define BODY_HARDLIGHT_LAYER       50
-#define TOTAL_LAYERS              50
+#define TOP_LAYER                  51
+#define TOTAL_LAYERS              51
+/// Tops have a separate overlay cache, but render just underneath shirts.
+#define TOP_WORN_LAYER (SHIRT_LAYER + 0.1)
 
 /// Задняя половина составной конечности без своего слоя рисуется на столько глубже передней.
 #define BEHIND_LIMB_LAYER_OFFSET 0.1

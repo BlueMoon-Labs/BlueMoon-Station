@@ -546,6 +546,7 @@
 #include "mc_pacing.dm"
 #include "mapload_space_verification.dm"	// BLUEMOON EDIT: Invalid Space Turfs
 #include "mapping.dm"						// BLUEMOON EDIT: Invalid Space Turfs
+#include "master_spark.dm"
 #include "mc_state.dm"
 #include "medical_wounds.dm"
 #include "megafauna_drake_mech.dm"
@@ -563,6 +564,7 @@
 #include "minor_incidents_service.dm"
 #include "mob_elements.dm"
 #include "mob_logout_signal.dm"
+#include "mod_hardlight_alignment.dm"
 #include "multiz_ai_floor_controls.dm"
 #include "multiz_camera_console_floors.dm"
 #include "multiz_camera_popup_lighting.dm"
@@ -638,6 +640,7 @@
 #include "resource_host_probe.dm"
 #include "riding_mount_and_vehicle_limits.dm"
 #include "riot_shield_implant.dm"
+#include "robotic_cable_healing.dm"
 #include "round_10458_10462_runtimes.dm"
 #include "round_10463_10470_runtimes.dm"
 #include "round_10466_runtimes.dm"
@@ -664,6 +667,7 @@
 // #include "security_officer_distribution.dm"
 // #include "serving_tray.dm"
 #include "shared_list_diet.dm"
+#include "shirt_top_slots.dm"
 #include "shuttle_dock_state.dm"
 #include "shuttle_move_atmos_exposure.dm"
 #include "sight_equipment_recalc.dm"
