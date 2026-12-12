@@ -310,7 +310,7 @@
 			var/list/data = econ_payed_ert(id)
 			var/datum/economy_department/cargo/cargo = SSeconomy.get_department(ACCOUNT_CAR)
 			if (data && cargo?.pay_ert(id, usr))
-				minor_announce("[econ_public_name(usr)] вызвал [data["name"]] за [data["price"]] кредитов")
+				minor_announce("[econ_public_name(usr)] вызывает [data["name"]] за [data["price"]] кредитов")
 				message_admins("[ADMIN_LOOKUPFLW(usr)] purchased ERT: [data["name"]].")
 				SSblackbox.record_feedback("text", "ert_purchase", 1, data["name"])
 				state = STATE_MAIN
