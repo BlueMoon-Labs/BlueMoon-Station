@@ -847,6 +847,8 @@ GLOBAL_LIST_EMPTY(sfx_datum_by_key)
 #define SFX_SUIT_STEP "suitstep"
 #define SFX_SWING_HIT "swing_hit"
 #define SFX_HISS "hiss"
+#define SFX_ORK_HIT "ork_hit"
+#define SFX_ORK_DEATH "ork_death"
 #define SFX_PAGE_TURN "pageturn"
 #define SFX_GUNSHOT "gunshot"
 #define SFX_RICOCHET "ricochet"

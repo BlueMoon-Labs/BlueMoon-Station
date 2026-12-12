@@ -472,8 +472,7 @@
 		if(mob_run_block(M, damage, "the [M.name]", ATTACK_TYPE_MELEE, M.armour_penetration, M, check_zone(M.zone_selected), return_list) & BLOCK_SUCCESS)
 			return FALSE
 		damage = block_calculate_resultant_damage(damage, return_list)
-		if(M.attack_sound)
-			playsound(src, M.attack_sound, 50, 1, 1)
+		M.play_melee_hit_sound(src)
 		M.do_attack_animation(src)
 		visible_message("<span class='danger'>\The [M] [M.attack_verb_continuous] [src]!</span>", \
 						"<span class='userdanger'>\The [M] [M.attack_verb_continuous] you!</span>", null, COMBAT_MESSAGE_RANGE, null,
