@@ -291,6 +291,8 @@
 							<br>
 							<b>Дрон InteQ</b>: Поздравляем, ведь в своё пользование вы получили максимально удобную для использования машинку со своеобразным радиоуправлением. Постарайтесь обойтись с ней как можно более аккуратно, ибо дрона легко уничтожить.<br>
 							<br>
+							Пульт из комплекта показывает направление, район и координаты связанного дрона, включая отключённый корпус. Кнопка «Камера дрона» включает и выключает изображение; движение оператора или потеря пульта прерывают просмотр.<br>
+							Отключённого дрона можно перезапустить отвёрткой, если его сознание доступно. Встроенная водокалиевая пушка стреляет по выбранной цели раз в минуту; взрыв опасен и для союзников.<br>
 						"}
 
 /mob/living/proc/hasenslaved()
@@ -344,17 +346,20 @@
 	D.flags_1 |= (flags_1 & ADMIN_SPAWNED_1)
 	D.key = key
 	D.mind.enslave_mind_to_creator(user)
+	var/obj/item/pinpointer/inteq_drone/controller = new(get_turf(user))
+	controller.set_target(D)
+	user.put_in_hands(controller)
 	if(!locate(/datum/action/innate/inteq_drone_comm) in user.actions)
 		var/datum/action/innate/inteq_drone_comm/comm_action = new(user)
 		comm_action.Grant(user)
 	log_game("[key_name(user)] призвал [key_name(D)] — дрона InteQ.")
-	to_chat(user, "<span class='holoparasite'><b>[D.real_name]</b> активирован! Используй кнопку «Связаться с дроном» для связи.</span>")
+	to_chat(user, "<span class='holoparasite'><b>[D.real_name]</b> активирован! Используй кнопку «Связаться с дроном» для связи и выданный пульт для поиска дрона и просмотра его камеры.</span>")
 	to_chat(D, "<span class='holoparasite'>Ты — <b>[D.real_name]</b>, связанный с [user.real_name]. [user.real_name] — твой Мастер. Используй кнопку «Связаться с Мастером» для связи.</span>")
 	qdel(src)
 
 /datum/uplink_item/bundles_tc/inteq_drone
 	name = "InteQ Drone Kit"
-	desc = "Боевой дрон ИнтеКью. Шестнадцать кредитов в его личном Аплинке. При активации предложит гостам заселиться в дрона с миндальной связью с вами."
+	desc = "Боевой дрон ИнтеКью со встроенной водокалиевой пушкой (выстрел раз в минуту) и шестнадцатью кредитами в личном аплинке. При активации предложит гостам заселиться в связанного с вами дрона и выдаст пульт с локатором и камерой. Локатор позволяет найти отключённый корпус для перезапуска отвёрткой."
 	item = /obj/item/storage/box/inteq_kit/inteq_drone
 	cost = 15
 	purchasable_from = UPLINK_TRAITORS
@@ -389,6 +394,8 @@
 	. = ..()
 	var/datum/action/innate/inteq_drone_communicate/comm_action = new(src)
 	comm_action.Grant(src)
+	var/datum/action/cooldown/inteq_drone_cannon/cannon_action = new(src)
+	cannon_action.Grant(src)
 
 /mob/living/simple_animal/drone/syndrone/badass/inteq/death(gibbed)
 	var/mob/living/master = mind?.enslaved_to
