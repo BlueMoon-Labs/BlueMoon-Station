@@ -5,7 +5,7 @@
 ## Точки входа
 
 - `build/` — Juke/Node-сборка, обёртки Windows и Unix; версия runtime берётся из `/dependencies.sh`. Запускай цели из корня и следуй `build/README.md`.
-- `bootstrap/` — закреплённые Node/Python и зависимости; Windows: `.bat` → PowerShell, Unix: shell-обёртка. Первый запуск может скачать runtime и пакеты. Не заменяй bootstrap системным интерпретатором без проверки версии и import paths.
+- `bootstrap/` — обёртки Node/Python и зависимостей; Windows: `.bat` → PowerShell, Unix: shell-обёртка. На Linux без `TG_BOOTSTRAP_NODE_LINUX` используется системный `node` без сверки версии с `dependencies.sh`; для выбора закреплённого Linux x64 Node задай `TG_BOOTSTRAP_NODE_LINUX=1`, например `TG_BOOTSTRAP_NODE_LINUX=1 tools/build/build --help`. Первый запуск может скачать runtime и пакеты. При системном интерпретаторе проверяй версию и import paths.
 - `ci/` — линтеры, аннотации, безопасность и отчёт о тестах; реальное использование — `.github/workflows/ci_suite.yml`.
 - `mapmerge2/`, `maplint/`, `dmi/`, `asset_lint/`, `nanomaps/`, `jukebox_metadata/` — обработка и проверка игровых ресурсов. Команды Python вида `-m dmi.test` и `-m asset_lint` используют import path, настроенный bootstrap; при прямом Python нужно обеспечить доступность `tools/`.
 - `loadout_crypto/` — runtime bridge Node crypto; `player_saves/` — проверки/конвертация копий сохранений. Их контракты описаны в собственных README.
@@ -24,7 +24,7 @@
 
 - `loadout_crypto`: AES-256-GCM, формат `enc1:`, аутентификация и серверный ключ; не меняй формат/ключ как побочное исправление. При ошибке доступ закрывается. Настоящие secret/request/response-файлы не используй как фикстуры и не печатай.
 - `player_saves`: работай с копиями. Сохраняй неизвестные поля, поколения, recovery и совместимость; audit может компилировать отдельный мир. Не запускай над живыми production-сейвами в обычной проверке.
-- `WebhookProcessor`: сохраняй проверку подписи, авторизацию, ограничения пути и защиту от повторов. Тестируй на локальных синтетических payload.
+- `WebhookProcessor`: сохраняй проверку подписи, авторизацию и ограничения пути. Защита от повторной обработки доставок не реализована: повторный подписанный `pull_request` может снова отправить уведомления. Учитывай это ограничение при изменениях; тестируй на локальных синтетических payload.
 - `LinuxOneShot`: не запускай установку/Compose против рабочего сервера ради проверки исходника. Сборка установщика и его security tests отделены от развёртывания.
 
 ## Выбор проверки
@@ -34,8 +34,8 @@
 ```text
 node --test tools/loadout_crypto/crypto.test.cjs
 node --test tools/nanomaps/ci.test.cjs
-python -m unittest tools.maplint.source.test_baseline
-python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
+tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
+tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
 php tools/WebhookProcessor/test_security.php
 python tools/WebhookProcessor/test_webhook.py
 ```

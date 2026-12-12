@@ -53,6 +53,7 @@ OpenCode объединяет инструкции; они не являются
 | `.coderabbit.yaml`: `QDEL_LIST_ASSOC` как общая очистка списка | Реализация удаляет и ключи, и значения; при владении только значениями нужен `QDEL_LIST_ASSOC_VAL`. Проверять модель владения |
 | Список возможных GC hints ограничен несколькими значениями | В `qdel.dm` есть дополнительные hints и изменённые очереди; для обычного `Destroy()` возвращать родителя, специальные hints выбирать по реализации |
 | `.coderabbit.yaml` объединяет `?.` и `?:` как null-safe возможности | Они не равны запрещённому `object:member`, но их точная DM-семантика не должна подменяться значением похожего оператора JS/C# |
+| `.coderabbit.yaml`: `world.Profile()` может вернуть строку `"over"` | `"over"` — заголовок столбца плоского списка профиля proc. Вызов возвращает данные профиля или `null`; для числового сравнения сначала извлечь значение строки либо декодировать JSON и выбрать поле записи |
 | `tgui/README.md`: собранный JS нужно хранить в Git | Bundles — результаты сборки. Проверять `.gitignore`/`git ls-files`; редактировать исходники и не добавлять игнорируемые bundles принудительно |
 | Старое руководство DM-тестов: включить define в `_compile_options.dm` | Использовать текущие `dm-test-build`/`dm-test-run`, profiles и `--test-list`, не сохранять локальные defines |
 | Корневой README: `SQL/tgstation_schema_prefix.sql` | Файл называется `SQL/tgstation_schema_prefixed.sql` |
@@ -62,7 +63,7 @@ OpenCode объединяет инструкции; они не являются
 
 ## Команды проверки
 
-Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1689 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
+Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1689 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. На Linux Node-обёртка по умолчанию использует системный `node` без проверки версии; проверь её самостоятельно или задай `TG_BOOTSTRAP_NODE_LINUX=1` для закреплённого Linux x64 Node. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
 
 | Цель | Windows PowerShell/CMD | Bash/Linux |
 | --- | --- | --- |
@@ -75,7 +76,7 @@ OpenCode объединяет инструкции; они не являются
 | Тесты станции | `tools\build\build.bat dm-test-run --unit-test-profile=full-map --maps=metastation` | `tools/build/build dm-test-run --unit-test-profile=full-map --maps=metastation` |
 | Сборка всех карт | `tools\build\build.bat --ci dm-test-build -DCITESTING -DALL_MAPS --warnings-as-errors` | `tools/build/build --ci dm-test-build -DCITESTING -DALL_MAPS --warnings-as-errors` |
 | Сборка всех шаблонов | Предыдущая команда с `-DALL_TEMPLATES` | Предыдущая команда с `-DALL_TEMPLATES` |
-| NanoMap | `node tools/build/build.js nanomaps` | `node tools/build/build.js nanomaps` |
+| NanoMap | `tools\build\build.bat nanomaps` | `tools/build/build nanomaps` |
 | Bootstrap Python | `tools\bootstrap\python.bat <args>` | `tools/bootstrap/python <args>` |
 
 Справка не компилирует игру, но сборка/test run может запустить компилятор, скачивание зависимостей, генерацию ресурсов и DreamDaemon. Не используйте эту таблицу как разрешение обходить активные запреты. Для проверки документации достаточно read-only команд, ссылок и `git diff --check`.
