@@ -7,5 +7,7 @@
 #define STRIPPABLE_ITEM_SOCKS "socks"
 /// Undershirt strippable slot
 #define STRIPPABLE_ITEM_UNDERSHIRT "undershirt"
+/// Top and bra strippable slot
+#define STRIPPABLE_ITEM_TOP "top"
 /// Underwear strippable slot
 #define STRIPPABLE_ITEM_UNDERWEAR "underwear"

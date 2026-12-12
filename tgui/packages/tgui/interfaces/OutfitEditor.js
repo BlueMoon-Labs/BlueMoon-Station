@@ -77,7 +77,8 @@ export const OutfitEditor = (props) => {
             <Stack mb={2}>
               <OutfitSlot name="Suit" icon="user-astronaut" slot="suit" />
               <OutfitSlot name="Uniform" icon="user-tie" slot="uniform" />
-              <OutfitSlot name="Shirt" icon="tshirt" slot="shirt" />
+              <OutfitSlot name="Футболка / рубашка" icon="tshirt" slot="shirt" />
+              <OutfitSlot name="Топ / бюстгальтер" icon="tshirt" slot="top" />
             </Stack>
             <Stack mb={2}>
               <OutfitSlot name="Suit Storage" icon="briefcase-medical" slot="suit_store" />

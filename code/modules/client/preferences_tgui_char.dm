@@ -1771,7 +1771,9 @@
 		if(LOADOUT_SUBCATEGORY_UNDERWEAR)
 			return "Бельё"
 		if(LOADOUT_SUBCATEGORY_SHIRT)
-			return "Рубашки"
+			return "Футболки и рубашки"
+		if(LOADOUT_SUBCATEGORY_TOP)
+			return "Топы и бюстгальтеры"
 		if(LOADOUT_SUBCATEGORY_SOCKS)
 			return "Носки"
 		if(LOADOUT_SUBCATEGORY_WATCHES)

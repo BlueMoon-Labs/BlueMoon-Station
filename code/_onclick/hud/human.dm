@@ -346,12 +346,21 @@
 	extra_inventory += inv_box
 
 	inv_box = new /atom/movable/screen/inventory(null, src)
-	inv_box.name = "Рубашка"
+	inv_box.name = "Футболка / рубашка"
 	inv_box.icon = ui_style_modular(ui_style)
 	inv_box.icon_state = "shirt"
 	inv_box.icon_full = "template"
 	inv_box.screen_loc = ui_shirt
 	inv_box.slot_id = ITEM_SLOT_SHIRT // Sandstorm edit
+	extra_inventory += inv_box
+
+	inv_box = new /atom/movable/screen/inventory(null, src)
+	inv_box.name = "Топ / бюстгальтер"
+	inv_box.icon = ui_style_modular(ui_style)
+	inv_box.icon_state = "shirt"
+	inv_box.icon_full = "template"
+	inv_box.screen_loc = ui_top
+	inv_box.slot_id = ITEM_SLOT_TOP
 	extra_inventory += inv_box
 
 	inv_box = new /atom/movable/screen/inventory(null, src)
@@ -597,6 +606,9 @@
 		if(H.w_shirt)
 			H.w_shirt.screen_loc = ui_shirt
 			screenmob.client.screen += H.w_shirt
+		if(H.w_top)
+			H.w_top.screen_loc = ui_top
+			screenmob.client.screen += H.w_top
 		if(H.wrists)
 			H.wrists.screen_loc = ui_wrists
 			screenmob.client.screen += H.wrists
@@ -609,6 +621,8 @@
 			screenmob.client.screen -= H.w_socks
 		if(H.w_shirt)
 			screenmob.client.screen -= H.w_shirt
+		if(H.w_top)
+			screenmob.client.screen -= H.w_top
 		if(H.wrists)
 			screenmob.client.screen -= H.wrists
 //

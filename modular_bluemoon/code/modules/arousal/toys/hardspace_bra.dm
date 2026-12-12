@@ -128,14 +128,15 @@
 
 /obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra/equipped(mob/living/carbon/human/M, slot)
 	.=..()
-	if(slot == ITEM_SLOT_SHIRT)
+	if(slot == ITEM_SLOT_TOP)
 		on_equip(M)
 		return
 	on_unequip(M)
 
 /obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra/dropped(mob/user)
+	var/was_top = current_equipped_slot == ITEM_SLOT_TOP
 	. = ..()
-	if(current_equipped_slot == ITEM_SLOT_SHIRT)
+	if(was_top)
 		on_unequip(user)
 
 /obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra/proc/on_equip(mob/user)

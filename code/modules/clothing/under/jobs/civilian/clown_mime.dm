@@ -154,6 +154,7 @@
 	icon_state = "harley_shorts"
 
 /obj/item/clothing/underwear/shirt/harley
+	slot_flags = ITEM_SLOT_TOP
 	name = "Harley Bra"
 	desc = "Я ничего не боюсь."
 	icon_state = "harley_bra"

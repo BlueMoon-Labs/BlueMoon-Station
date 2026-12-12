@@ -135,7 +135,7 @@
 	var/obj/item/target_item
 	switch(target_slot)
 		if(TARGET_CHEST)
-			target_item = target.w_shirt
+			target_item = target.w_shirt || target.w_top
 		if(TARGET_PANTIES)
 			target_item = target.w_underwear
 		if(TARGET_SOCKS)
@@ -146,7 +146,7 @@
 		for(var/obj/item/clothing/underwear/UW in contents)
 			switch(target_slot)
 				if(TARGET_CHEST)
-					if(UW.slot_flags & ITEM_SLOT_SHIRT)
+					if(UW.slot_flags & (ITEM_SLOT_SHIRT | ITEM_SLOT_TOP))
 						item_from_book = UW
 						break
 				if(TARGET_PANTIES)
@@ -184,7 +184,8 @@
 	use_cooldown = world.time
 	target.transferItemToLoc(target_item, src, force = TRUE, silent = TRUE)
 	if(item_from_book)
-		target.equip_to_slot_if_possible(item_from_book, target_slot == 1 ? ITEM_SLOT_SHIRT : target_slot == 2 ? ITEM_SLOT_UNDERWEAR : ITEM_SLOT_SOCKS)
+		var/equip_slot = target_slot == TARGET_CHEST ? ((item_from_book.slot_flags & ITEM_SLOT_TOP) ? ITEM_SLOT_TOP : ITEM_SLOT_SHIRT) : target_slot == TARGET_PANTIES ? ITEM_SLOT_UNDERWEAR : ITEM_SLOT_SOCKS
+		target.equip_to_slot_if_possible(item_from_book, equip_slot)
 
 #undef TARGET_CHEST
 #undef TARGET_PANTIES

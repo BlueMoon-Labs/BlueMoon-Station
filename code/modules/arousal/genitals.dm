@@ -557,6 +557,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 						under_check = (istype(w_underwear, /obj/item/clothing) ? w_underwear : null)
 				else if(G.zone == BODY_ZONE_CHEST)
 					under_check = (istype(w_shirt, /obj/item/clothing) ? w_shirt : null)
+					if(!under_check?.keep_genitals_below)
+						under_check = astype(w_top, /obj/item/clothing)
 
 				if(under_check && under_check.keep_genitals_below)
 					should_promote = FALSE

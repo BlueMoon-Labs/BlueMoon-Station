@@ -22,7 +22,7 @@
 			return
 
 	var/disrobed = FALSE
-	for(var/current_slot in list(ITEM_SLOT_UNDERWEAR, ITEM_SLOT_SOCKS, ITEM_SLOT_SHIRT))
+	for(var/current_slot in list(ITEM_SLOT_UNDERWEAR, ITEM_SLOT_SOCKS, ITEM_SLOT_SHIRT, ITEM_SLOT_TOP))
 		var/obj/item/I = C.get_item_by_slot(current_slot)
 		if(isnull(I)) // спасибо, что dropItemToGround приравнивает null к успеху от чего происходят ложные срабатывания drop_success
 			continue

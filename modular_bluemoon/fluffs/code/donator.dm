@@ -1069,7 +1069,7 @@
 
 /datum/gear/donator/bm/kladmen_bra
 	name = "Bra - A bra"
-	slot = ITEM_SLOT_OCLOTHING
+	slot = ITEM_SLOT_TOP
 	path = /obj/item/clothing/underwear/shirt/bra/kladmen_bra
 	ckeywhitelist = list("kladmenuwu", "scramblescream")
 
@@ -1087,7 +1087,7 @@
 
 /datum/gear/donator/bm/troubleneko_bra
 	name = "Laced lingerie bra"
-	slot = ITEM_SLOT_OCLOTHING
+	slot = ITEM_SLOT_TOP
 	path = /obj/item/clothing/underwear/shirt/bra/troubleneko_bra
 	ckeywhitelist = list("troubleneko17th", "tblkba")
 
