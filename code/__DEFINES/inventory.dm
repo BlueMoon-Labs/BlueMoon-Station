@@ -54,14 +54,14 @@
 /// Wrist slot
 #define ITEM_SLOT_WRISTS (1<<22)
 // -- End edit --
-/// Handcuff slot
-#define ITEM_SLOT_HANDCUFFED (1<<23)
+/// Top and bra slot, worn underneath shirts. Keep wearable slots within DM's 24-bit masks.
+#define ITEM_SLOT_TOP (1<<23)
 /// Legcuff slot (bolas, beartraps)
 #define ITEM_SLOT_LEGCUFFED (1<<24)
 /// To attach to a jumpsuit
 #define ITEM_SLOT_ACCESSORY (1<<25)
-/// Top and bra slot, worn underneath shirts.
-#define ITEM_SLOT_TOP (1<<26)
+/// Handcuff slot ID, compared directly rather than used in slot_flags. Do not bit-shift beyond bit 23.
+#define ITEM_SLOT_HANDCUFFED (2**26)
 
 /// Total amount of slots
 #define SLOTS_AMT 27 // Keep this up to date!
