@@ -6,7 +6,8 @@
 	volume = 200
 	amount_per_transfer_from_this = 10
 	possible_transfer_amounts = list(5, 10, 20, 50, 100, 200)
-	reagent_flags = OPENCONTAINER
+	// Keep recipe liquids intact: milk and water otherwise react into virus food.
+	reagent_flags = OPENCONTAINER | NO_REACT
 	w_class = WEIGHT_CLASS_BULKY
 	resistance_flags = FIRE_PROOF
 	var/max_ingredients = 24
@@ -160,7 +161,12 @@
 		recipe_checked = TRUE
 		if(cook_soup(cook))
 			return
-	if(!reagents.has_reagent(/datum/reagent/water, 5) || reagents.chem_temp < T0C + 100)
+	if(reagents.chem_temp < T0C + 100)
+		return
+	var/water_volume = 0
+	for(var/datum/reagent/water/water in reagents.reagent_list)
+		water_volume += water.volume
+	if(water_volume < COOKING_MIN_BOILING_WATER)
 		return
 	for(var/obj/item/ingredient in contents.Copy())
 		if(ingredient.loc == src && ingredient.apply_cooking_heat(COOK_STOVE, delta_time, src))
@@ -187,8 +193,11 @@
 			batches--
 		if(!plan)
 			continue
-		if(best_recipe && length(recipe.reqs) == length(best_recipe.reqs) && plan["exact_matches"] <= best_plan["exact_matches"])
-			continue
+		if(best_recipe && length(recipe.reqs) == length(best_recipe.reqs))
+			if(plan["exact_matches"] < best_plan["exact_matches"])
+				continue
+			if(plan["exact_matches"] == best_plan["exact_matches"] && plan["reagent_volume"] <= best_plan["reagent_volume"])
+				continue // Prefer the complete, richer recipe (e.g. miso over milo soup).
 		best_recipe = recipe
 		best_plan = plan
 		best_batches = batches
