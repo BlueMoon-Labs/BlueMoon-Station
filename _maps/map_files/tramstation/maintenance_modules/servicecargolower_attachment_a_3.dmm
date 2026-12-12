@@ -57,7 +57,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/starboard/greater)
 "o" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "q" = (
 /obj/effect/decal/cleanable/dirt,

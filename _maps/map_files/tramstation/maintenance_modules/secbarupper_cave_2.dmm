@@ -9,7 +9,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "p" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "t" = (
 /obj/item/shovel,
@@ -27,7 +27,7 @@
 /turf/closed/wall,
 /area/maintenance/department/security)
 "y" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/security)
 "B" = (
 /obj/structure/closet/crate/miningcar{

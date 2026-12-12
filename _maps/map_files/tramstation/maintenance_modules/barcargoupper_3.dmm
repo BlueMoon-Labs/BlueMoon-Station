@@ -221,7 +221,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/cargo)
 "nZ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "oV" = (
 /obj/modular_map_root/tramstation{
@@ -602,7 +602,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/cargo)
 "WA" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "WV" = (
 /obj/effect/turf_decal/weather/sand/plating,
@@ -633,7 +633,7 @@
 /turf/open/floor/plating/asteroid,
 /area/maintenance/department/cargo)
 "XY" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/cargo)
 "Yn" = (
 /obj/structure/cable/yellow{

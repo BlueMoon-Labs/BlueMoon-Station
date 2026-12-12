@@ -14342,7 +14342,7 @@
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/security/eva)
 "dal" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/space/nearstation)
 "dan" = (
 /obj/effect/turf_decal/siding/wood{
@@ -113700,7 +113700,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/engineering/main)
 "yfo" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/science/test_area)
 "yfq" = (
 /obj/effect/spawner/structure/window/reinforced,

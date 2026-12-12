@@ -51,7 +51,7 @@
 /area/virtual_domain/safehouse)
 "s" = (
 /obj/modular_map_connector,
-/turf/closed/mineral/asteroid/redstone,
+/turf/closed/mineral/asteroid,
 /area/virtual_domain/safehouse)
 "u" = (
 /obj/effect/turf_decal/siding/yellow{
@@ -66,13 +66,13 @@
 /turf/open/floor/plating,
 /area/virtual_domain/safehouse)
 "A" = (
-/turf/closed/wall/rock/redstone,
+/turf/closed/wall/rock,
 /area/virtual_domain/safehouse)
 "B" = (
 /turf/open/floor/plating/asteroid,
 /area/virtual_domain/safehouse)
 "H" = (
-/turf/closed/mineral/asteroid/redstone,
+/turf/closed/mineral/asteroid,
 /area/virtual_domain/safehouse)
 "I" = (
 /obj/machinery/door/airlock/maintenance/glass,

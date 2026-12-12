@@ -611,7 +611,7 @@
 /turf/template_noop,
 /area/template_noop)
 "SM" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Ts" = (
 /obj/effect/decal/cleanable/dirt,

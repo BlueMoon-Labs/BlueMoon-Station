@@ -444,7 +444,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/central/greater)
 "rs" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/asteroid/tramstation)
 "rR" = (
 /obj/structure/cable/yellow{
@@ -660,7 +660,7 @@
 /turf/open/floor/plating,
 /area/maintenance/central/greater)
 "yv" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "yy" = (
 /obj/effect/decal/cleanable/dirt,

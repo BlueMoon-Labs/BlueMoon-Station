@@ -200,7 +200,7 @@
 	},
 /area/maintenance/department/science)
 "X" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Z" = (
 /obj/structure/rack,

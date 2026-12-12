@@ -59,7 +59,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "m" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "o" = (
 /obj/structure/ore_box,
@@ -67,7 +67,7 @@
 /turf/open/floor/plating,
 /area/asteroid/tramstation)
 "p" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "r" = (
 /obj/item/shovel{
@@ -97,7 +97,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "x" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/asteroid/tramstation)
 "A" = (
 /obj/item/stack/ore/glass,
@@ -139,7 +139,7 @@
 	},
 /area/asteroid/tramstation)
 "K" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/cargo)
 "M" = (
 /obj/effect/turf_decal/weather/sand/plating,

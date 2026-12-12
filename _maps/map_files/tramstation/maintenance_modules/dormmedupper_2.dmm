@@ -543,7 +543,7 @@
 /turf/open/openspace,
 /area/maintenance/department/crew_quarters/dorms)
 "YG" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Zw" = (
 /turf/closed/wall,

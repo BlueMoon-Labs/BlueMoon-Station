@@ -189,7 +189,7 @@
 /turf/closed/wall,
 /area/maintenance/central/lesser)
 "V" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "X" = (
 /obj/modular_map_connector,

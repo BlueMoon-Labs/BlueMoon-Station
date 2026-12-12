@@ -92,7 +92,7 @@
 /turf/open/floor/plasteel,
 /area/maintenance/department/science)
 "y" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "z" = (
 /obj/effect/decal/cleanable/dirt,

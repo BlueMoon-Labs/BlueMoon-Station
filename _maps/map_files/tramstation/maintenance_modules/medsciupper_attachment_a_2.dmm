@@ -22,7 +22,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/science)
 "g" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/science)
 "i" = (
 /obj/structure/cable/yellow{
@@ -33,7 +33,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/science)
 "j" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/science)
 "n" = (
 /obj/effect/landmark/blobstart,

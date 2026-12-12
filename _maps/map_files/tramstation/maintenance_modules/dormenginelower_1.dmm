@@ -336,7 +336,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/central/lesser)
 "pI" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/central/lesser)
 "qi" = (
 /obj/effect/decal/cleanable/dirt,
@@ -527,7 +527,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/crew_quarters/dorms)
 "AR" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Bk" = (
 /obj/modular_map_root/tramstation{

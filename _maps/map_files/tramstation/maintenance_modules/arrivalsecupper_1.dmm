@@ -100,7 +100,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/eva)
 "A" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "B" = (
 /obj/effect/decal/cleanable/dirt,

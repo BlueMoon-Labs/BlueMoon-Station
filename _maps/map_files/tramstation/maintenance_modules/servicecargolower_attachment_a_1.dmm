@@ -114,7 +114,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/starboard/greater)
 "E" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "F" = (
 /obj/effect/decal/cleanable/dirt,

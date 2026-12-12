@@ -25,7 +25,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/starboard/central)
 "z" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "A" = (
 /obj/effect/decal/cleanable/dirt,

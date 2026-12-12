@@ -15,7 +15,7 @@
 /turf/open/floor/plating/asteroid,
 /area/maintenance/department/security)
 "j" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/security)
 "k" = (
 /obj/effect/turf_decal/weather/sand/plating,
@@ -118,7 +118,7 @@
 /turf/closed/wall,
 /area/maintenance/department/security)
 "V" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "W" = (
 /obj/effect/turf_decal/weather/sand/plating,

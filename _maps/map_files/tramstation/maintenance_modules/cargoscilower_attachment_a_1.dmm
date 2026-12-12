@@ -65,7 +65,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/starboard/central)
 "S" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "U" = (
 /obj/effect/decal/cleanable/dirt,

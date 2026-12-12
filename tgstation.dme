@@ -4993,7 +4993,6 @@
 #include "modular_bluemoon\code\game\objects\structures\signs\signs_flags.dm"
 #include "modular_bluemoon\code\game\turfs\closed.dm"
 #include "modular_bluemoon\code\game\turfs\open.dm"
-#include "modular_bluemoon\code\game\turfs\redstone.dm"
 #include "modular_bluemoon\code\game\turfs\space.dm"
 #include "modular_bluemoon\code\game\turfs\simulated\floor\moon.dm"
 #include "modular_bluemoon\code\game\turfs\simulated\floor\plasteel_floor.dm"

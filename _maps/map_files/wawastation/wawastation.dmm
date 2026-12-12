@@ -7863,7 +7863,7 @@
 /obj/structure/sign/warning{
 	pixel_y = -32
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -12196,7 +12196,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
 "ddu" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/port/greater)
 "ddD" = (
 /obj/structure/cable/yellow{
@@ -13261,7 +13261,7 @@
 /obj/structure/sign/warning{
 	pixel_y = 32
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -15501,7 +15501,7 @@
 /turf/open/floor/plasteel,
 /area/engineering/break_room)
 "dXV" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/hallway/secondary/entry)
@@ -18118,7 +18118,7 @@
 /turf/open/floor/plating,
 /area/science/xenobiology)
 "eHN" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/department/medical)
@@ -19351,7 +19351,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/treatment_center)
 "eZv" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/cargo/miningoffice)
 "eZy" = (
 /obj/effect/landmark/start/shaft_miner,
@@ -24651,7 +24651,7 @@
 /area/science/storage)
 "gql" = (
 /obj/item/reagent_containers/glass/bottle/fake_gbs,
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -28411,7 +28411,7 @@
 /turf/open/floor/plasteel/freezer,
 /area/commons/toilet/restrooms)
 "hqI" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/hallway/primary/starboard)
 "hqK" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -29695,7 +29695,7 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/science/xenobiology)
 "hLl" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/port/greater)
@@ -30149,7 +30149,7 @@
 /obj/structure/sign/warning{
 	pixel_x = 32
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -33061,7 +33061,7 @@
 /turf/open/floor/plasteel,
 /area/engineering/main)
 "iIf" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/science)
 "iIi" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -38603,7 +38603,7 @@
 /turf/open/floor/plating/airless,
 /area/solars/port/fore)
 "kcR" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/department/cargo)
@@ -40816,7 +40816,7 @@
 /turf/open/floor/engine/n2,
 /area/engineering/atmos)
 "kGm" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/medical)
 "kGn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -41342,7 +41342,7 @@
 /turf/open/floor/catwalk_floor/iron_white,
 /area/science/xenobiology)
 "kNE" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "kNI" = (
 /obj/structure/rack,
@@ -43075,7 +43075,7 @@
 /turf/open/floor/plasteel/grimy,
 /area/security/detectives_office/private_investigators_office)
 "ljp" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/central/greater)
 "ljD" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted,
@@ -44235,7 +44235,7 @@
 /turf/open/floor/catwalk_floor/iron_white,
 /area/medical/treatment_center)
 "lzS" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/disposal/incinerator)
 "lzZ" = (
 /turf/closed/wall,
@@ -46620,7 +46620,7 @@
 /obj/structure/sign/warning{
 	pixel_x = -32
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -48579,7 +48579,7 @@
 /turf/open/floor/plating,
 /area/maintenance/solars/port)
 "mGh" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/department/science)
@@ -54628,7 +54628,7 @@
 /turf/open/floor/carpet/red,
 /area/cargo/qm)
 "ohw" = (
-/turf/closed/mineral/asteroid/redstone,
+/turf/closed/mineral/asteroid,
 /area/space/nearstation)
 "ohA" = (
 /obj/machinery/door/firedoor,
@@ -57559,7 +57559,7 @@
 /turf/open/floor/plasteel,
 /area/cargo/storage)
 "oYd" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/cargo/miningoffice)
@@ -59809,7 +59809,7 @@
 /turf/open/floor/plasteel,
 /area/service/hydroponics)
 "pFI" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/asteroid/tramstation)
 "pFQ" = (
 /obj/machinery/camera/autoname{
@@ -61417,7 +61417,7 @@
 /turf/open/floor/plasteel,
 /area/hallway/primary/starboard)
 "qdd" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/central/greater)
@@ -62359,7 +62359,7 @@
 /turf/open/openspace,
 /area/security/prison)
 "qrw" = (
-/turf/closed/mineral/random/stationside/asteroid/redstone,
+/turf/closed/mineral/random/stationside/asteroid,
 /area/asteroid/tramstation)
 "qrA" = (
 /obj/machinery/camera/autoname{
@@ -64737,7 +64737,7 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/medical/treatment_center)
 "rbA" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/science/mixing)
 "rbD" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -65640,7 +65640,7 @@
 /turf/open/floor/plating,
 /area/security/warden)
 "roQ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "rpx" = (
 /obj/structure/cable/yellow{
@@ -65737,7 +65737,7 @@
 /turf/open/floor/engine,
 /area/hallway/secondary/entry)
 "rqR" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/maintenance/disposal/incinerator)
@@ -66796,7 +66796,7 @@
 /turf/open/floor/wood,
 /area/service/lawoffice)
 "rFZ" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/space/nearstation)
 "rGe" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
@@ -74068,7 +74068,7 @@
 /area/science/xenobiology)
 "tAo" = (
 /obj/machinery/holopad,
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "tAu" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer4{
@@ -80991,7 +80991,7 @@
 	},
 /area/maintenance/department/medical/central)
 "vsX" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/medical/medbay/factory)
 "vsY" = (
 /obj/machinery/disposal/bin,
@@ -81252,7 +81252,7 @@
 /turf/open/floor/plasteel/white,
 /area/science/research/lobby)
 "vwA" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone{
+/turf/closed/mineral/random/stationside/asteroid/porus{
 	mineralChance = 20
 	},
 /area/asteroid/tramstation)
@@ -82031,7 +82031,7 @@
 /turf/open/floor/plasteel/showroomfloor,
 /area/maintenance/department/engine)
 "vHl" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/engineering/supermatter_room)
 "vHo" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -87497,7 +87497,7 @@
 /turf/open/floor/plasteel,
 /area/construction/mining/aux_base)
 "xbM" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/hallway/secondary/entry)
 "xbS" = (
 /obj/effect/turf_decal/stripes{
@@ -90988,7 +90988,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/science)
 "xZl" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/science)
 "xZm" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer2{

@@ -273,7 +273,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/crew_quarters/dorms)
 "xH" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/crew_quarters/dorms)
 "ys" = (
 /obj/structure/flora/ausbushes/ppflowers,
@@ -341,7 +341,7 @@
 /turf/open/floor/plasteel,
 /area/commons/fitness/recreation)
 "Gt" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "GI" = (
 /obj/effect/turf_decal/weather/sand/plating,
@@ -411,7 +411,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/crew_quarters/dorms)
 "KW" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/crew_quarters/dorms)
 "Lc" = (
 /obj/structure/chair/pew/right{
@@ -563,7 +563,7 @@
 /turf/open/floor/plating,
 /area/commons/fitness/recreation)
 "YL" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/medical)
 "ZB" = (
 /obj/effect/turf_decal/stripes/yellow/end,

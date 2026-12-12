@@ -101,7 +101,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/central/greater)
 "A" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "I" = (
 /obj/effect/decal/cleanable/dirt,

@@ -54,7 +54,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "o" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/cargo)
 "q" = (
 /obj/machinery/conveyor{
@@ -202,7 +202,7 @@
 	},
 /area/asteroid/tramstation)
 "P" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Q" = (
 /turf/template_noop,
@@ -230,7 +230,7 @@
 /turf/open/floor/plating,
 /area/asteroid/tramstation)
 "W" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "X" = (
 /obj/machinery/mineral/processing_unit_console,

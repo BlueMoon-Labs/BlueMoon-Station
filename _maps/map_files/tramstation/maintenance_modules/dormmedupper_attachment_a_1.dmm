@@ -10,7 +10,7 @@
 /turf/template_noop,
 /area/template_noop)
 "n" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "o" = (
 /obj/effect/decal/cleanable/dirt,

@@ -49,7 +49,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/crew_quarters/dorms)
 "A" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "D" = (
 /obj/structure/closet/cardboard,

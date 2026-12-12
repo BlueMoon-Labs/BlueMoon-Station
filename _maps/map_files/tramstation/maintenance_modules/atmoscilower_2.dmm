@@ -108,7 +108,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/starboard/lesser)
 "oc" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "oi" = (
 /obj/effect/spawner/lootdrop/syndicate_present,
@@ -183,7 +183,7 @@
 /turf/template_noop,
 /area/template_noop)
 "wq" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/starboard/lesser)
 "wv" = (
 /obj/item/stack/ore/glass,
@@ -558,7 +558,7 @@
 /turf/closed/wall,
 /area/maintenance/starboard/lesser)
 "QK" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/starboard/lesser)
 "QR" = (
 /obj/effect/decal/cleanable/dirt,

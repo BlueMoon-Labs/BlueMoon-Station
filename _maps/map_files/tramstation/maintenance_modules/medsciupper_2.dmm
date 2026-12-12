@@ -375,7 +375,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/medical)
 "AZ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Bg" = (
 /obj/effect/decal/cleanable/dirt,

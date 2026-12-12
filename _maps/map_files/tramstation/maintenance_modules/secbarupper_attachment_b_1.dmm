@@ -15,7 +15,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/security)
 "p" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "x" = (
 /obj/effect/decal/cleanable/dirt,

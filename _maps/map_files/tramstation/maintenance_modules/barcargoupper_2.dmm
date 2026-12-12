@@ -314,7 +314,7 @@
 /turf/open/openspace,
 /area/maintenance/department/cargo)
 "vf" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "vr" = (
 /obj/structure/flora/ausbushes/sparsegrass,

@@ -260,7 +260,7 @@
 /turf/open/openspace,
 /area/maintenance/department/crew_quarters/dorms)
 "Ak" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Bk" = (
 /obj/effect/turf_decal/weather/sand/plating,
@@ -415,7 +415,7 @@
 /turf/open/floor/plating/asteroid,
 /area/maintenance/department/crew_quarters/dorms)
 "QN" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/crew_quarters/dorms)
 "QY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -423,7 +423,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/crew_quarters/dorms)
 "Si" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/crew_quarters/dorms)
 "Sj" = (
 /obj/effect/turf_decal/weather/sand/plating,

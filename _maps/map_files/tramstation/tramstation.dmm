@@ -6318,7 +6318,7 @@
 /turf/open/floor/plating,
 /area/cargo/sorting)
 "bGQ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/medical/chemistry)
 "bGZ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -9504,7 +9504,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/tram/mid)
 "cEX" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/engineering/atmos)
 "cEZ" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
@@ -12624,7 +12624,7 @@
 /turf/open/floor/wood/wood_large,
 /area/service/theater)
 "dyP" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/medical/chemistry)
 "dza" = (
 /obj/effect/turf_decal/trimline/yellow/filled/line{
@@ -15317,7 +15317,7 @@
 /turf/open/floor/plating,
 /area/commons/fitness)
 "eny" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/security/prison/workout)
 "enE" = (
 /obj/machinery/vending/snack/blue,
@@ -25534,7 +25534,7 @@
 /turf/open/floor/plasteel,
 /area/security/checkpoint/customs)
 "hjq" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/engineering/supermatter_room)
 "hjr" = (
 /obj/effect/turf_decal/trimline/green/filled/line{
@@ -28480,7 +28480,7 @@
 /turf/open/floor/engine,
 /area/engineering/supermatter_room)
 "hZx" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/crew_quarters/dorms)
 "hZB" = (
 /obj/machinery/conveyor{
@@ -29632,7 +29632,7 @@
 /turf/open/floor/wood,
 /area/commons/dorms)
 "iqL" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/science)
 "iqN" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
@@ -53226,7 +53226,7 @@
 /turf/open/floor/plasteel/dark,
 /area/engineering/storage/tech)
 "oPN" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/asteroid/tramstation)
 "oPR" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -59231,7 +59231,7 @@
 /turf/open/floor/plasteel,
 /area/hallway/secondary/service)
 "qux" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/science/explab)
 "quM" = (
 /obj/structure/railing{
@@ -66868,7 +66868,7 @@
 /turf/open/floor/plating,
 /area/escapepodbay)
 "svt" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/science/explab)
 "svE" = (
 /obj/structure/lattice/catwalk,
@@ -68390,7 +68390,7 @@
 /turf/open/floor/plasteel/freezer,
 /area/commons/toilet)
 "sQZ" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/science/xenobiology)
 "sRa" = (
 /obj/effect/turf_decal/trimline/red/filled/corner{
@@ -71778,7 +71778,7 @@
 /turf/open/floor/plasteel,
 /area/hallway/secondary/entry)
 "tLR" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/engineering/main)
 "tLS" = (
 /obj/structure/cable/yellow{
@@ -79082,7 +79082,7 @@
 /turf/closed/wall,
 /area/hallway/secondary/construction/engineering)
 "vGH" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/engineering/atmos)
 "vGL" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -81008,7 +81008,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/treatment_center)
 "whD" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "whF" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -83824,7 +83824,7 @@
 /turf/open/floor/plasteel/dark,
 /area/hallway/secondary/entry)
 "wUd" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/security/prison)
 "wUr" = (
 /obj/structure/table/glass,

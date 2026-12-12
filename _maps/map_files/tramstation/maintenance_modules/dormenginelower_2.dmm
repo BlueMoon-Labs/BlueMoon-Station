@@ -453,7 +453,7 @@
 /turf/open/floor/plating/airless,
 /area/maintenance/department/crew_quarters/dorms)
 "nA" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "oi" = (
 /obj/item/stack/ore/iron,

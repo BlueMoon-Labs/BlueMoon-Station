@@ -208,7 +208,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/port/central)
 "Q" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "R" = (
 /obj/effect/turf_decal/weather/sand/plating,

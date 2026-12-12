@@ -140,7 +140,7 @@
 /turf/open/floor/grass,
 /area/asteroid/tramstation)
 "oQ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "pK" = (
 /obj/effect/decal/cleanable/dirt,
@@ -172,7 +172,7 @@
 /turf/open/floor/plating/asteroid,
 /area/maintenance/department/security)
 "rJ" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/security)
 "ta" = (
 /obj/structure/cable/yellow{
@@ -191,7 +191,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/security)
 "uQ" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/security)
 "wR" = (
 /obj/structure/cable/yellow{

@@ -716,7 +716,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/port/central)
 "KF" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "Ln" = (
 /obj/structure/cable/yellow{

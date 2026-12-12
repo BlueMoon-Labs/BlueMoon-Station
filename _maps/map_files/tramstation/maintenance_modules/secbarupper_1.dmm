@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "al" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "aI" = (
 /obj/modular_map_root/tramstation{
@@ -463,7 +463,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/security)
 "Lo" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/security)
 "MK" = (
 /obj/machinery/door/airlock/external{
@@ -482,7 +482,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/security)
 "Py" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/security)
 "PL" = (
 /turf/closed/wall/r_wall,

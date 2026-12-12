@@ -631,7 +631,6 @@
 // #include "reagent_mod_procs.dm"
 #include "reagent_recipe_collisions.dm"
 #include "recursive_hotpaths.dm"
-#include "redstone_smoothing.dm"
 #include "refactor_changeturf.dm"
 #include "refactor_living.dm"
 #include "refactor_linda.dm"

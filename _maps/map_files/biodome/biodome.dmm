@@ -5706,7 +5706,7 @@
 /turf/open/floor/plating,
 /area/cargo/miningfoundry)
 "bAi" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "bAA" = (
 /obj/structure/chair/wood,
@@ -14271,7 +14271,7 @@
 /turf/open/floor/plasteel,
 /area/hallway/primary/starboard)
 "dHl" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/starboard)
 "dHG" = (
 /obj/machinery/firealarm/directional/west,
@@ -16815,7 +16815,7 @@
 /turf/open/floor/plasteel/dark,
 /area/medical/genetics)
 "eos" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/science)
 "eoP" = (
 /obj/machinery/airalarm/directional/north,
@@ -19577,7 +19577,7 @@
 /turf/open/floor/plasteel/dark,
 /area/science/cytology)
 "eYh" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/fore)
 "eYs" = (
 /obj/machinery/door/poddoor/preopen{
@@ -23527,7 +23527,7 @@
 /turf/open/floor/plasteel,
 /area/science/xenobiology)
 "gcK" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/aft/upper)
 "gcO" = (
 /obj/machinery/portable_atmospherics/canister/carbon_dioxide,
@@ -26717,7 +26717,7 @@
 /area/maintenance/department/bridge)
 "gTW" = (
 /obj/item/reagent_containers/food/snacks/grown/moonflower,
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "gUc" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
@@ -40594,7 +40594,7 @@
 /obj/machinery/newscaster{
 	pixel_x = 30
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "kJk" = (
 /obj/machinery/status_display/evac{
@@ -49689,7 +49689,7 @@
 /area/hallway/primary/fore)
 "ncJ" = (
 /obj/machinery/light/small/directional/north,
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "ncK" = (
 /obj/structure/cable/yellow{
@@ -50973,7 +50973,7 @@
 /turf/open/floor/wood/wood_tiled,
 /area/service/bar)
 "nwF" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/port)
 "nwI" = (
 /obj/structure/cable/yellow{
@@ -64802,7 +64802,7 @@
 /area/medical/medbay/central)
 "rei" = (
 /obj/structure/barricade/wooden,
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "res" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -74097,7 +74097,7 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 4
 	},
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "tEJ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,

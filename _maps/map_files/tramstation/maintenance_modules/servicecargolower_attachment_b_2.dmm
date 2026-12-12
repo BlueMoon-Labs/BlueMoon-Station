@@ -4,7 +4,7 @@
 /turf/closed/wall,
 /area/maintenance/starboard/greater)
 "c" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "d" = (
 /turf/closed/wall,

@@ -208,7 +208,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/security)
 "nS" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "pc" = (
 /obj/machinery/door/airlock/external{

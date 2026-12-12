@@ -29,7 +29,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "m" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "n" = (
 /turf/template_noop,
@@ -68,7 +68,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "v" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "z" = (
 /obj/item/stack/ore/glass,
@@ -114,7 +114,7 @@
 /turf/open/floor/plating/asteroid,
 /area/asteroid/tramstation)
 "M" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/cargo)
 "N" = (
 /obj/machinery/light/small/directional/north,

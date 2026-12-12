@@ -24,7 +24,7 @@
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "g" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "i" = (
 /obj/effect/decal/cleanable/dirt,

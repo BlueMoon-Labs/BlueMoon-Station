@@ -172,7 +172,7 @@
 /turf/closed/wall/r_wall,
 /area/command/gateway)
 "F" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "G" = (
 /obj/effect/decal/cleanable/dirt,

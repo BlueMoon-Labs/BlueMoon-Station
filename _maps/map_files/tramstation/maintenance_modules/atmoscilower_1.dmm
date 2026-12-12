@@ -548,7 +548,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/starboard/lesser)
 "Z" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 
 (1,1,1) = {"

@@ -18,7 +18,7 @@
 /turf/open/floor/plasteel/rivets,
 /area/maintenance/department/cargo)
 "ct" = (
-/turf/closed/mineral/asteroid/porous/redstone,
+/turf/closed/mineral/asteroid/porous,
 /area/maintenance/department/cargo)
 "cy" = (
 /obj/effect/decal/cleanable/dirt,
@@ -224,7 +224,7 @@
 /turf/open/floor/plating,
 /area/maintenance/department/cargo)
 "uG" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/maintenance/department/cargo)
 "uI" = (
 /obj/structure/flora/ausbushes/sparsegrass,
@@ -244,7 +244,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/department/cargo)
 "vY" = (
-/turf/closed/mineral/random/stationside/asteroid/porus/redstone,
+/turf/closed/mineral/random/stationside/asteroid/porus,
 /area/asteroid/tramstation)
 "wA" = (
 /obj/structure/cable/yellow{
