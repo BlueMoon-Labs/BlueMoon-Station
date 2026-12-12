@@ -529,14 +529,14 @@ describe('NtosWallet', () => {
   });
 
   test('лотерея: условия, выигрыш и покупка билетов', () => {
-    const lottery = { price: 100, house_share: 30, per_account: 10, sold: 12, prize: 840, minutes_left: 7, mine: 6 };
+    const lottery = { price: 100, per_account: 10, sold: 12, prize: 1200, minutes_left: 7, mine: 6 };
     const { container, getByText, topic } = setup({ lottery });
     const content = text(container);
     expect(content).toContain('Лотерея сектора');
     expect(content).toContain('ваших 6 из 10');
-    expect(content).toContain('840 кр.');
+    expect(content).toContain('1 200 кр.');
     expect(content).toContain('через 7 мин.');
-    expect(content).toContain('70% всех продаж, 30% забирает NT');
+    expect(content).toContain('100% всех продаж');
     fireEvent.click(getByText('Купить билет'));
     expect(sent(topic, 'lottery_buy')).toEqual([{ count: 1 }]);
     expect(getByText('Купить 5').closest('.Button')?.className).toContain('Button--disabled');

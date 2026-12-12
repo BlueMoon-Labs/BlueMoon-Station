@@ -510,7 +510,7 @@
 		burn_text += "[reason] [crew_burns[reason]]"
 	result["crew_burns"] = jointext(burn_text, ", ") + (lottery_drawn_at ? "" : ", лотерея не разыграна")
 	var/list/sources = list()
-	for(var/reason in list(ECON_GRANT, ECON_WORK, ECON_WORK_PREMIUM, ECON_CONTRACT, ECON_WAGE_FLOOR, ECON_IMPORT, ECON_VEND_WHOLESALE, ECON_PERSONAL_CATALOG, ECON_GAMBLING, ECON_LOTTERY_HOUSE, ECON_TAX_NT, ECON_BUDGET_RETURN, ECON_WAGE, ECON_TAX))
+	for(var/reason in list(ECON_GRANT, ECON_WORK, ECON_WORK_PREMIUM, ECON_CONTRACT, ECON_WAGE_FLOOR, ECON_IMPORT, ECON_VEND_WHOLESALE, ECON_PERSONAL_CATALOG, ECON_GAMBLING, ECON_TAX_NT, ECON_BUDGET_RETURN, ECON_WAGE, ECON_TAX))
 		sources += "[reason] [SSeconomy.ledger.by_reason[reason] - reasons_before[reason]]"
 	result["sources"] = jointext(sources, ", ")
 	var/list/flow_text = list()
