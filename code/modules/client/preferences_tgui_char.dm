@@ -1847,6 +1847,8 @@
 				continue
 			if(gear.donoritem && !gear.donator_ckey_check(prefs.parent?.key))
 				continue
+			if(!gear.is_species_allowed(prefs.pref_species))
+				continue
 			LAZYADD(conflicts_by_slot["[gear.slot]"], list(list("type" = gear.type, "name" = entry[LOADOUT_CUSTOM_NAME] || gear.name)))
 	data["selectedCount"] = selected_count
 
@@ -1942,6 +1944,8 @@
 	var/availability_reason
 	if(gear.donoritem && !gear.donator_ckey_check(prefs.parent?.key))
 		availability_reason = "Нет доступа к донатному предмету."
+	else if(!gear.is_species_allowed(prefs.pref_species))
+		availability_reason = gear.restricted_desc || "Предмет недоступен для выбранной расы."
 	else if(!unlocked)
 		availability_reason = "Не выполнены условия разблокировки. Прогресс: [row["progress"]]."
 	else if(!entry && !prefs.is_loadout_slot_available(gear.category))
@@ -1964,7 +1968,7 @@
 				continue
 			conflicts += other["name"]
 		row["conflicts"] = conflicts
-	if(row["roleMismatch"])
+	if(row["roleMismatch"] || !gear.is_species_allowed(prefs.pref_species))
 		row["conflicts"] = list()
 
 	if(!entry)
@@ -2077,6 +2081,9 @@
 		return
 	if(gear.donoritem && !gear.donator_ckey_check(user?.key))
 		to_chat(user, span_danger("Эта вещь доступна только донорам."))
+		return
+	if(!gear.is_species_allowed(prefs.pref_species))
+		to_chat(user, span_danger(gear.restricted_desc || "Предмет недоступен для выбранной расы."))
 		return
 	if(istype(gear, /datum/gear/unlockable) && !prefs.can_use_unlockable(gear))
 		to_chat(user, span_danger("Чтобы взять эту вещь, нужно выполнить условия её разблокировки."))

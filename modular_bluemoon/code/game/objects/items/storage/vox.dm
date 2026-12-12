@@ -30,3 +30,13 @@
 	icon_state = "duffel_vox"
 	item_state = "duffel_vox"
 	resistance_flags = FIRE_PROOF
+
+/obj/item/storage/backpack/duffelbag/syndie/vox // Bluemoon ADD: Vox appearance, standard Syndicate bag properties.
+	name = "Syndicate Vox duffel bag"
+	desc = "Зелёная дорожная сумка воксов из синтетического волокна, усиленная для переноски тактического снаряжения."
+	icon = 'modular_bluemoon/icons/obj/clothing/vox/storage.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/vox/back.dmi'
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/vox/storage_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/vox/storage_righthand.dmi'
+	icon_state = "duffel_vox"
+	item_state = "duffel_vox"
