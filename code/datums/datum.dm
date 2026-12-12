@@ -136,7 +136,9 @@
 	if(dc)
 		var/all_components = dc[/datum/component]
 		if(length(all_components))
-			for(var/I in all_components)
+			var/list/components_snapshot = all_components
+			components_snapshot = components_snapshot.Copy()
+			for(var/I in components_snapshot)
 				var/datum/component/C = I
 				qdel(C, FALSE, TRUE)
 		else
@@ -146,10 +148,11 @@
 
 	var/list/lookup = comp_lookup
 	if(lookup)
-		for(var/sig in lookup)
+		// UnregisterSignal удаляет ключи и слушателей из этих же списков.
+		for(var/sig in lookup.Copy())
 			var/list/comps = lookup[sig]
 			if(length(comps))
-				for(var/i in comps)
+				for(var/i in comps.Copy())
 					var/datum/component/comp = i
 					if(!comp)
 						continue
@@ -160,8 +163,10 @@
 					comp.UnregisterSignal(src, sig)
 		comp_lookup = lookup = null
 
-	for(var/target in signal_procs)
-		UnregisterSignal(target, signal_procs[target])
+	if(signal_procs)
+		for(var/target in signal_procs.Copy())
+			UnregisterSignal(target, signal_procs[target])
+		signal_procs = null
 	//END: ECS SHIT
 
 	return QDEL_HINT_QUEUE

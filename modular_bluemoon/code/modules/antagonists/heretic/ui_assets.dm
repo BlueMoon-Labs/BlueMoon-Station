@@ -1,3 +1,13 @@
+/datum/asset/json/heretic_catalog
+	// Собирается при первом открытии книги, когда реестр путей готов.
+	_abstract = /datum/asset/json/heretic_catalog
+	name = "heretic_catalog"
+
+/datum/asset/json/heretic_catalog/generate()
+	var/obj/item/forbidden_book/book = new(null)
+	. = book.catalog_data()
+	qdel(book)
+
 /datum/asset/simple/heretic_book
 	assets = list(
 		"heretic-ash.webp" = 'tgui/packages/tgui/assets/heretic-ash.webp',

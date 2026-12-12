@@ -18,9 +18,13 @@
 
 /datum/buildmode_mode/advanced/change_settings(client/c)
 	var/target_path = input(c, "Enter typepath:", "Typepath", "/obj/structure/closet")
+	if(QDELETED(src) || QDELETED(BM) || !c?.mob || isnull(target_path))
+		return
 	objholder = text2path(target_path)
 	if(!ispath(objholder))
 		objholder = pick_closest_path(target_path)
+		if(QDELETED(src) || QDELETED(BM) || !c?.mob)
+			return
 		if(!objholder)
 			alert("No path was selected")
 			return

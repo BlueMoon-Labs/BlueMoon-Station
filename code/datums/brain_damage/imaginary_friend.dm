@@ -118,7 +118,7 @@
 	human_image = get_flat_human_icon(null, pick(SSjob.occupations))
 
 /mob/camera/imaginary_friend/proc/Show()
-	if(!client) //nobody home
+	if(QDELETED(src) || !client) //nobody home
 		return
 
 	//Remove old image from owner and friend
@@ -149,6 +149,11 @@
 	if(client)
 		client.images.Remove(current_image)
 	current_image = null
+	human_image = null
+	trauma = null
+	owner = null
+	join = null
+	hide = null
 	return ..()
 
 /mob/camera/imaginary_friend/say(message, bubble_type, var/list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)

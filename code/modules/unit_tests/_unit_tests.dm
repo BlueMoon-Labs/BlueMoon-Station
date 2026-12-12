@@ -364,6 +364,7 @@
 #include "hair_style_picker_cache.dm"
 #include "healium_nerf.dm"
 #include "harddel_round_10417.dm"
+#include "harddel_round_10956.dm"
 #include "harddel_round_9813.dm"
 #include "harddel_round_9824.dm"
 #include "harddel_round_9827.dm"
