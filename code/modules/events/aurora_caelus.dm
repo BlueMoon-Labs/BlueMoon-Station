@@ -185,7 +185,8 @@
 			RegisterSignal(subject, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_changed))
 			RegisterSignal(subject, COMSIG_MOVABLE_ENTERED_NULLSPACE, PROC_REF(on_nullspace))
 			RegisterSignal(subject, COMSIG_PARENT_QDELETING, PROC_REF(on_mob_deleted))
-		update_mob(subject, get_turf(subject)?.z)
+		var/turf/subject_turf = get_turf(subject)
+		update_mob(subject, subject_turf?.z)
 
 /datum/station_event_pacifism/proc/update_mob(mob/subject, destination_z)
 	if(destination_z && is_station_level(destination_z))
@@ -196,7 +197,8 @@
 /datum/station_event_pacifism/proc/on_z_changed(mob/source, old_z, new_z)
 	SIGNAL_HANDLER
 	// Другой обработчик мог уже перенести моба повторно: читаем его фактическое положение.
-	update_mob(source, get_turf(source)?.z)
+	var/turf/source_turf = get_turf(source)
+	update_mob(source, source_turf?.z)
 
 /datum/station_event_pacifism/proc/on_nullspace(mob/source)
 	SIGNAL_HANDLER
