@@ -10,4 +10,3 @@
 /datum/config_entry/string/ntnet_sandbox_host
 
 /datum/config_entry/flag/ntnet_interactive
-	default = TRUE

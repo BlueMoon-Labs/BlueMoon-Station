@@ -1,12 +1,15 @@
 /datum/unit_test/ntnet_responses
 	var/list/saved_state
 	var/saved_host
+	var/interactive_was
 
 /datum/unit_test/ntnet_responses/Destroy()
 	for(var/var_name in saved_state)
 		SSntnet.vars[var_name] = saved_state[var_name]
 	saved_state = null
 	CONFIG_SET(string/ntnet_sandbox_host, saved_host)
+	if(!isnull(interactive_was))
+		CONFIG_SET(flag/ntnet_interactive, interactive_was)
 	return ..()
 
 /datum/unit_test/ntnet_responses/Run()
@@ -46,15 +49,23 @@
 	TEST_ASSERT_NULL(cached_page["frame"], "Missing interactive field was invented")
 	TEST_ASSERT_EQUAL(cached_page["text"], "hello", "Fallback text was not collected")
 
-	var/address = "https://sandbox.wiki-ss13.space/i/0123456789abcdef0123456789abcdef/index"
+	var/address = "https://sandbox.wiki-ss13.space/r/0123456789abcdef0123456789abcdef/index"
 	document["interactive"] = list("url" = address)
+	interactive_was = CONFIG_GET(flag/ntnet_interactive)
+	CONFIG_SET(flag/ntnet_interactive, FALSE)
+	network.pages -= cache_key
+	network.page_retry -= cache_key
+	network.on_page("test", "index", list("status_code" = 200, "body" = json_encode(document)))
+	cached_page = network.pages[cache_key]
+	TEST_ASSERT_NULL(cached_page["frame"], "Frame address was kept while interactive pages are off")
+	CONFIG_SET(flag/ntnet_interactive, TRUE)
 	network.pages -= cache_key
 	network.page_retry -= cache_key
 	network.on_page("test", "index", list("status_code" = 200, "body" = json_encode(document)))
 	cached_page = network.pages[cache_key]
 	TEST_ASSERT_EQUAL(cached_page["frame"], address, "Sandbox address was not kept")
 
-	document["interactive"] = list("url" = "https://evil.example/i/0123456789abcdef0123456789abcdef/index")
+	document["interactive"] = list("url" = "https://evil.example/r/0123456789abcdef0123456789abcdef/index")
 	network.pages -= cache_key
 	network.page_retry -= cache_key
 	network.on_page("test", "index", list("status_code" = 200, "body" = json_encode(document)))
@@ -91,7 +102,13 @@
 	for(var/bad_body in list("oops", json_encode(list("token" = "a.b", "expires_in" = 60)), json_encode(list("token" = "a.b.c", "expires_in" = 3600)), json_encode(list("token" = "a'.b", "expires_in" = 3600))))
 		TEST_ASSERT_NULL(network.viewer_token_value(list("status_code" = 201, "body" = bad_body)), "Malformed viewer token was accepted")
 
-	for(var/bad_address in list("byond://?src=admin", "javascript:alert(1)", "http://sandbox.wiki-ss13.space/i/0123456789abcdef0123456789abcdef/index"))
+	var/list/bad_addresses = list("byond://?src=admin", "javascript:alert(1)")
+	bad_addresses += "http://sandbox.wiki-ss13.space/r/0123456789abcdef0123456789abcdef/index"
+	bad_addresses += "https://sandbox.wiki-ss13.space/r/0123456789abcdef0123456789abcdef/index?x=1"
+	bad_addresses += "https://sandbox.wiki-ss13.space/r/short/index"
+	bad_addresses += "https://sandbox.wiki-ss13.space/i/0123456789abcdef0123456789abcdef/index"
+	bad_addresses += "https://sandbox.wiki-ss13.space.evil.example/r/0123456789abcdef0123456789abcdef/index"
+	for(var/bad_address in bad_addresses)
 		TEST_ASSERT(!(network.frame_address(bad_address)), "Junk frame address [bad_address] was accepted")
 
 	TEST_ASSERT(network.media_address("https://media.wiki-ss13.space/0123456789abcdef0123456789abcdef/0123456789abcdef.png"), "Media address was rejected")
