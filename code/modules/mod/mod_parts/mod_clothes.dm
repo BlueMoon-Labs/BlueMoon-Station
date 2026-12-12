@@ -156,7 +156,8 @@
 	. = ..()
 
 /obj/item/clothing/mod_part/gloves/proc/clear_mod_tackler_component()
-	qdel(gloves_tackler)
+	if(!QDELETED(gloves_tackler)) // Bluemoon EDIT: Only release the profile owned by these gauntlets.
+		gloves_tackler.release_tackle_equipment(src)
 	gloves_tackler = null
 
 /obj/item/clothing/mod_part/gloves/use_clothing_features_through_overslot()
@@ -173,7 +174,7 @@
 		return
 
 	var/obj/item/clothing/gloves/tackler/G = gloves_in_overslot
-	gloves_tackler = mod.wearer.AddComponent(/datum/component/tackler, stamina_cost=G.tackle_stam_cost, base_knockdown = G.base_knockdown, range = G.tackle_range, speed = G.tackle_speed, skill_mod = G.skill_mod, min_distance = G.min_distance)
+	gloves_tackler = G.grant_tackler_component(mod.wearer, src) // Bluemoon EDIT
 
 /obj/item/clothing/mod_part/gloves/restore_normal_features()
 	. = ..()

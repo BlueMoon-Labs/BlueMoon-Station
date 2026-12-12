@@ -1,3 +1,5 @@
+#define SPECIES_VOX "vox" // Bluemoon ADD
+
 GLOBAL_LIST_INIT(mob_sizes, list(
 	NAME_WEIGHT_LIGHT = "большой размер не влияет на скорость, но и плюсов от него нет, увеличивает допустимый порог размера для части вещей",
 	NAME_WEIGHT_NORMAL = "Минусов или плюсов нет, вес не слишком большой",

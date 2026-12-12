@@ -793,6 +793,7 @@ SUBSYSTEM_DEF(job)
 		return
 	if(!ishuman(M))//no silicons allowed
 		return
+	var/mob/living/carbon/human/loadout_wearer = M
 	for(var/i in chosen_gear)
 		if(!islist(i))
 			continue
@@ -813,6 +814,8 @@ SUBSYSTEM_DEF(job)
 		if(!bypass_prereqs && G.restricted_roles && G.restricted_roles.len && M.mind && !(M.mind.assigned_role in G.restricted_roles))
 			permitted = FALSE
 		if(G.donoritem && !G.donator_ckey_check(prefs.parent?.key))
+			permitted = FALSE
+		if(!G.is_species_allowed(loadout_wearer.dna?.species))
 			permitted = FALSE
 		if(G.handle_post_equip)
 			permitted = FALSE
@@ -957,6 +960,7 @@ SUBSYSTEM_DEF(job)
 		return
 	if(!ishuman(M))//no silicons allowed
 		return
+	var/mob/living/carbon/human/loadout_wearer = M
 	for(var/i in chosen_gear)
 		if(!islist(i))
 			continue
@@ -977,6 +981,8 @@ SUBSYSTEM_DEF(job)
 		if(!bypass_prereqs && G.restricted_roles && G.restricted_roles.len && M.mind && !(M.mind.assigned_role in G.restricted_roles))
 			permitted = FALSE
 		if(G.donoritem && !G.donator_ckey_check(prefs.parent?.key))
+			permitted = FALSE
+		if(!G.is_species_allowed(loadout_wearer.dna?.species))
 			permitted = FALSE
 		if(!G.handle_post_equip)
 			permitted = FALSE

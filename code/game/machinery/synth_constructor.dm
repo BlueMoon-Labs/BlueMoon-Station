@@ -166,7 +166,7 @@
 	data["size_max"] = CONFIG_GET(number/body_size_max)
 	data["size_default"] = RESIZE_DEFAULT_SIZE
 	data["hair_styles"] = sort_list(assoc_to_keys(GLOB.hair_styles_list))
-	data["facial_styles"] = sort_list(assoc_to_keys(GLOB.facial_hair_styles_list))
+	data["facial_styles"] = sort_list(assoc_to_keys(filter_facial_hair_by_species(GLOB.facial_hair_styles_list, null))) // Bluemoon EDIT
 	data["gender_options"] = list(list("value" = MALE, "displayText" = "Он"), list("value" = FEMALE, "displayText" = "Она"))
 	return data
 
@@ -374,7 +374,8 @@
 			return TRUE
 
 		if("set_facial")
-			selected_facial_style = sanitize_inlist("[params["style"]]", GLOB.facial_hair_styles_list, "Shaved")
+			var/list/styles = filter_facial_hair_by_species(GLOB.facial_hair_styles_list, null) // Bluemoon ADD
+			selected_facial_style = sanitize_inlist("[params["style"]]", styles, "Shaved") // Bluemoon EDIT
 			return TRUE
 
 		if("set_gender")

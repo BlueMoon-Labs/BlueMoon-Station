@@ -178,7 +178,7 @@ Behavior that's still missing from this component that original food items had t
 	var/covered = ""
 	if(C.is_mouth_covered(head_only = 1))
 		covered = "шлем"
-	else if(C.is_mouth_covered(mask_only = 1))
+	else if(C.is_mouth_covered(mask_only = 1, for_food = TRUE)) // Bluemoon EDIT
 		covered = "намордник"
 	if(covered)
 		var/who = (isnull(feeder) || eater == feeder) ? "мой" : "[eater.ru_ego()]"

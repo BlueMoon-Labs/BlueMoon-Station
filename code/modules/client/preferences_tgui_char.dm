@@ -475,6 +475,10 @@
 	fields += list(ff("be_random_body", "Всегда случайное тело", FEATURE_BOOL, FEATURE_SCOPE_PREF))
 
 	fields += list(color_ff("mcolor", "Основной цвет тела", FEATURE_COLOR_MUTANT))
+	var/list/vox_color = color_ff("vox_body_color", "Цвет чешуи", FEATURE_COLOR_PLAIN) // Bluemoon ADD
+	vox_color["hint"] = "Цвет модели BlueMoon. Естественная окраска — #[VOX_BODY_COLOR_DEFAULT]."
+	fields += list(vox_color)
+	fields += list(list_ff("vox_paradise_skin_tone", "Тон кожи Paradise", get_vox_paradise_skin_tone_options(), hint = "Готовые оттенки модели Paradise. Стиль хвоста выбирается отдельно.")) // Bluemoon ADD
 	fields += list(color_ff("mcolor2", "Вторичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
@@ -744,6 +748,9 @@
 	data["skinToneOptions"] = skin_tone_options()
 	data["skinToneCustom"] = !!CONFIG_GET(flag/allow_custom_skintones)
 	data["hasMutantColors"] = (MUTCOLORS in species.species_traits) || (MUTCOLORS_PARTSONLY in species.species_traits)
+	data["canChangeVoxBodyColor"] = can_dye_vox_body(species, prefs.features["vox_body_model"]) // Bluemoon ADD
+	data["canChangeVoxParadiseSkinTone"] = can_choose_vox_paradise_skin_tone(species, prefs.features["vox_body_model"]) // Bluemoon ADD
+	data["canChangeBodySize"] = data["hasMutantColors"] || species.allow_custom_body_size // Bluemoon ADD
 
 	data["hasEyes"] = !(NOEYES in species.species_traits)
 	data["hasEyecolor"] = (EYECOLOR in species.species_traits)
@@ -753,11 +760,11 @@
 
 	data["hasHair"] = (HAIR in species.species_traits)
 	data["hairStyle"] = prefs.hair_style
-	data["facialHairStyle"] = prefs.facial_hair_style
+	data["facialHairStyle"] = facial_hair_matches_species(prefs.facial_hair_style, species.id) ? prefs.facial_hair_style : "Shaved" // Bluemoon EDIT
 	data["gradStyle"] = prefs.grad_style
 	data["hairOptions"] = list(
 		"hair" = hair_style_options(GLOB.hair_styles_list, user?.ckey),
-		"facial" = hair_style_options(GLOB.facial_hair_styles_list, user?.ckey),
+		"facial" = hair_style_options(filter_facial_hair_by_species(GLOB.facial_hair_styles_list, species.id), user?.ckey), // Bluemoon EDIT
 		"grad" = hair_style_options(GLOB.hair_gradients_list, user?.ckey),
 	)
 
@@ -765,8 +772,12 @@
 
 	data["genitals"] = build_genitals_data()
 
-	data["bodySprite"] = prefs.chosen_limb_id
-	data["bodySprites"] = species.allowed_limb_ids ? species.allowed_limb_ids.Copy() : list()
+	if(istype(species, /datum/species/mammal/vox)) // Bluemoon ADD: Change the look without changing the species or anatomy.
+		data["bodySprite"] = resolve_vox_body_model(prefs.features["vox_body_model"])
+		data["bodySprites"] = assoc_to_keys(GLOB.vox_body_models)
+	else
+		data["bodySprite"] = prefs.chosen_limb_id
+		data["bodySprites"] = species.allowed_limb_ids ? species.allowed_limb_ids.Copy() : list()
 
 	var/weight_locked = !!prefs.all_quirks.Find(/datum/quirk/bluemoon_devourer::name)
 	data["bodyWeight"] = weight_locked ? NAME_WEIGHT_NORMAL : prefs.body_weight
@@ -835,9 +846,12 @@
 		return options
 
 	var/needs_species_filter = !prefs.show_mismatched_markings
+	var/vox_tail = part == "mam_tail" && istype(prefs.pref_species, /datum/species/mammal/vox) // Bluemoon ADD
 	for(var/option_name in reference)
 		var/datum/sprite_accessory/accessory = reference[option_name]
 		if(!istype(accessory))
+			continue
+		if(vox_tail && !istype(accessory, /datum/sprite_accessory/tails/mam_tails/vox)) // Bluemoon ADD: Only offer styles the Vox anatomy can use.
 			continue
 		if(needs_species_filter && accessory.recommended_species && !accessory.recommended_species.Find(prefs.pref_species.id))
 			continue
@@ -1833,6 +1847,8 @@
 				continue
 			if(gear.donoritem && !gear.donator_ckey_check(prefs.parent?.key))
 				continue
+			if(!gear.is_species_allowed(prefs.pref_species))
+				continue
 			LAZYADD(conflicts_by_slot["[gear.slot]"], list(list("type" = gear.type, "name" = entry[LOADOUT_CUSTOM_NAME] || gear.name)))
 	data["selectedCount"] = selected_count
 
@@ -1928,6 +1944,8 @@
 	var/availability_reason
 	if(gear.donoritem && !gear.donator_ckey_check(prefs.parent?.key))
 		availability_reason = "Нет доступа к донатному предмету."
+	else if(!gear.is_species_allowed(prefs.pref_species))
+		availability_reason = gear.restricted_desc || "Предмет недоступен для выбранной расы."
 	else if(!unlocked)
 		availability_reason = "Не выполнены условия разблокировки. Прогресс: [row["progress"]]."
 	else if(!entry && !prefs.is_loadout_slot_available(gear.category))
@@ -1950,7 +1968,7 @@
 				continue
 			conflicts += other["name"]
 		row["conflicts"] = conflicts
-	if(row["roleMismatch"])
+	if(row["roleMismatch"] || !gear.is_species_allowed(prefs.pref_species))
 		row["conflicts"] = list()
 
 	if(!entry)
@@ -2063,6 +2081,9 @@
 		return
 	if(gear.donoritem && !gear.donator_ckey_check(user?.key))
 		to_chat(user, span_danger("Эта вещь доступна только донорам."))
+		return
+	if(!gear.is_species_allowed(prefs.pref_species))
+		to_chat(user, span_danger(gear.restricted_desc || "Предмет недоступен для выбранной расы."))
 		return
 	if(istype(gear, /datum/gear/unlockable) && !prefs.can_use_unlockable(gear))
 		to_chat(user, span_danger("Чтобы взять эту вещь, нужно выполнить условия её разблокировки."))
@@ -2302,7 +2323,7 @@
 		parts += list(list(
 			"key" = part,
 			"label" = part_label,
-			"value" = prefs.features[part] || "",
+			"value" = mutant_part_value(part) || "", // Bluemoon EDIT
 			"options" = mutant_part_options(part),
 			"glowKey" = emissive_key,
 			"hasGlow" = (emissive_key in GLOB.emissive_parts_list),
@@ -2311,6 +2332,12 @@
 			"colors" = mutant_part_colors(part),
 		))
 	return parts
+
+/datum/character_setup/proc/mutant_part_value(part) // Bluemoon ADD
+	var/value = prefs.features[part]
+	if(part == "mam_tail" && istype(prefs.pref_species, /datum/species/mammal/vox))
+		return resolve_vox_tail_style(value)
+	return value
 
 /datum/character_setup/proc/mutant_part_colors(part)
 	var/list/rows = list()
@@ -2435,19 +2462,22 @@
 	if(!value || value == "None")
 		return
 	var/list/features = prefs.features
+	var/is_vox = istype(prefs.pref_species, /datum/species/mammal/vox) // Bluemoon ADD: The anatomical Vox tail is only hidden by a taur body.
 	switch(part)
 		if("tail_lizard")
 			features["taur"] = "None"
 			features["mam_tail"] = "None"
 		if("mam_tail")
-			features["taur"] = "None"
+			if(!is_vox) // Bluemoon EDIT
+				features["taur"] = "None"
 			features["tail_lizard"] = "None"
 		if("xenotail")
 			features["mam_tail"] = "None"
 			features["taur"] = "None"
 			features["tail_lizard"] = "None"
 		if("taur")
-			features["mam_tail"] = "None"
+			if(!is_vox) // Bluemoon EDIT
+				features["mam_tail"] = "None"
 			features["xenotail"] = "None"
 			features["tail_lizard"] = "None"
 			features["arachnid_spinneret"] = "None"
@@ -2504,6 +2534,10 @@
 /datum/character_setup/proc/set_feature(list/params)
 	var/key = params["key"]
 	if(!istext(key))
+		return
+	if(key == "vox_body_color" && !can_dye_vox_body(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
+		return
+	if(key == "vox_paradise_skin_tone" && !can_choose_vox_paradise_skin_tone(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
 		return
 	var/list/field
 	for(var/list/candidate in get_feature_fields())
@@ -2596,6 +2630,8 @@
 			var/new_color = sanitize_color_value(isnull(raw) ? params["color"] : raw, field["colorCheck"], null, current)
 			if(isnull(new_color))
 				return
+			if(key == "vox_body_color") // Bluemoon ADD
+				new_color = sanitize_vox_body_color(new_color)
 			write_feature(key, new_color, scope)
 
 		if(FEATURE_CYCLE)
@@ -2701,7 +2737,7 @@
 		return
 	var/is_cycle = !isnull(params["dir"])
 	var/list/options = mutant_part_options(part, is_cycle)
-	var/new_value = is_cycle ? cycle_choice(prefs.features[part], options, params["dir"]) : params["value"]
+	var/new_value = is_cycle ? cycle_choice(mutant_part_value(part), options, params["dir"]) : params["value"] // Bluemoon EDIT
 	if(!istext(new_value) || !(new_value in options))
 		return
 	prefs.features[part] = new_value
@@ -2734,7 +2770,7 @@
 			reference = GLOB.hair_styles_list
 		if("facial")
 			pref_key = "facial_hair_style"
-			reference = GLOB.facial_hair_styles_list
+			reference = filter_facial_hair_by_species(GLOB.facial_hair_styles_list, prefs.pref_species.id) // Bluemoon EDIT
 			required_trait = FACEHAIR
 		if("grad")
 			pref_key = "grad_style"
@@ -4551,9 +4587,14 @@
 			var/new_sprite = params["value"]
 			if(!istext(new_sprite) || !prefs.pref_species)
 				return
-			if(!(new_sprite in prefs.pref_species.allowed_limb_ids))
-				return
-			prefs.chosen_limb_id = new_sprite
+			if(istype(prefs.pref_species, /datum/species/mammal/vox)) // Bluemoon ADD
+				if(!(new_sprite in GLOB.vox_body_models))
+					return
+				prefs.features["vox_body_model"] = new_sprite
+			else
+				if(!(new_sprite in prefs.pref_species.allowed_limb_ids))
+					return
+				prefs.chosen_limb_id = new_sprite
 			preview_dirty = TRUE
 			return TRUE
 

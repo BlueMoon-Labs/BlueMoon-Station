@@ -6,6 +6,8 @@
 	buildable_sign = FALSE
 	custom_materials = null
 	var/item_flag = /obj/item/sign/flag
+	/// Optional standing form that the folded item can deploy on a floor tile.
+	var/floor_banner_type // Bluemoon ADD
 
 /obj/structure/sign/flag/wrench_act(mob/living/user, obj/item/wrench/I)
 	return
@@ -25,6 +27,10 @@
 		TransferComponents(flag_item)
 		usr.put_in_hands(flag_item)
 		qdel(src)
+
+/obj/structure/sign/flag/floor_banner // Bluemoon ADD
+	plane = GAME_PLANE
+	layer = BELOW_OBJ_LAYER
 
 /obj/structure/sign/flag/ssc
 	name = "flag of the Kingdom of Agurkrral"
@@ -230,6 +236,38 @@
 /obj/item/sign/flag/welder_act(mob/living/user, obj/item/I)
 	return
 
+/obj/item/sign/flag/proc/get_floor_banner_type() // Bluemoon ADD
+	var/obj/structure/sign/flag/flag_type = sign_path
+	if(ispath(flag_type, /obj/structure/sign/flag))
+		return initial(flag_type.floor_banner_type)
+
+/obj/item/sign/flag/examine(mob/user) // Bluemoon ADD
+	. = ..()
+	if(get_floor_banner_type())
+		. += span_notice("Чтобы развернуть флаг, используйте его на стене или на свободной плитке пола.")
+
+/obj/item/sign/flag/afterattack(atom/target, mob/user, proximity_flag, click_parameters) // Bluemoon ADD
+	. = ..() // Wall mounting stays in /obj/item/sign.
+	if(!proximity_flag || !isfloorturf(target) || QDELETED(src) || user.get_active_held_item() != src)
+		return
+	var/banner_type = get_floor_banner_type()
+	if(!banner_type)
+		return
+	var/turf/open/floor/placement = target
+	if(placement.is_blocked_turf(exclude_mobs = TRUE) || (locate(/obj/structure/sign/flag/floor_banner) in placement))
+		to_chat(user, span_warning("Здесь нет места для баннера."))
+		return
+	if(!user.temporarilyRemoveItemFromInventory(src))
+		return
+
+	var/obj/structure/sign/flag/floor_banner/banner = new banner_type(placement)
+	banner.set_custom_materials(custom_materials)
+	banner.add_fingerprint(user)
+	TransferComponents(banner)
+	user.visible_message(span_notice("[user] разворачивает флаг и ставит его на пол."), span_notice("Вы разворачиваете флаг и ставите его на пол."))
+	playsound(placement, "rustle", 45, TRUE)
+	qdel(src)
+
 /obj/item/sign/flag/nanotrasen
 	name = "folded flag of the Nanotrasen"
 	desc = "The folded flag of the Nanotrasen."
@@ -384,3 +422,61 @@
 	desc = "The folded flag of the SAARE."
 	icon_state = "folded_saare"
 	sign_path = /obj/structure/sign/flag/saareflag
+
+// Bluemoon ADD: Sprites from ss220-space/Paradise via Scrubby (https://creativecommons.org/licenses/by-sa/3.0/).
+/obj/structure/sign/flag/vox // Bluemoon ADD
+	name = "Vox flag"
+	desc = "Флаг с эмблемой воксов."
+	icon_state = "flag_vox"
+	item_flag = /obj/item/sign/flag/vox
+	floor_banner_type = /obj/structure/sign/flag/floor_banner/vox // Bluemoon ADD
+
+/obj/item/sign/flag/vox // Bluemoon ADD
+	name = "folded Vox flag"
+	desc = "Свёрнутый флаг воксов."
+	icon_state = "folded_vox"
+	sign_path = /obj/structure/sign/flag/vox
+	unique_reskin = null // Bluemoon ADD
+
+/obj/structure/sign/flag/vox_raider // Bluemoon ADD
+	name = "Vox raider flag"
+	desc = "Флаг одной из группировок рейдеров-воксов, промышляющих грабежами в космосе."
+	icon_state = "flag_vox_raider"
+	item_flag = /obj/item/sign/flag/vox_raider
+	floor_banner_type = /obj/structure/sign/flag/floor_banner/vox_raider // Bluemoon ADD
+
+/obj/item/sign/flag/vox_raider // Bluemoon ADD
+	name = "folded Vox raider flag"
+	desc = "Свёрнутый флаг рейдеров-воксов."
+	icon_state = "folded_vox_raider"
+	sign_path = /obj/structure/sign/flag/vox_raider
+	unique_reskin = null // Bluemoon ADD
+
+/obj/structure/sign/flag/floor_banner/vox // Bluemoon ADD
+	name = "Vox banner"
+	desc = "Флаг с эмблемой воксов на напольной подставке."
+	icon_state = "flag_vox" // This sprite already includes the stand.
+	item_flag = /obj/item/sign/flag/vox
+
+/obj/structure/sign/flag/floor_banner/vox_raider // Bluemoon ADD
+	name = "Vox raider banner"
+	desc = "Флаг рейдеров-воксов на напольной подставке."
+	icon_state = "banner_vox_raider"
+	item_flag = /obj/item/sign/flag/vox_raider
+
+/datum/crafting_recipe/vox_flag // Bluemoon ADD
+	name = "Vox Flag"
+	result = /obj/item/sign/flag/vox
+	time = 4 SECONDS
+	reqs = list(
+		/obj/item/toy/plush/bm/vox = 1,
+		/obj/item/stack/rods = 2,
+	)
+	category = CAT_FURNITURE
+
+/datum/crafting_recipe/vox_flag/raider // Bluemoon ADD
+	name = "Vox Raider Flag"
+	result = /obj/item/sign/flag/vox_raider
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/vox, 32) // Bluemoon ADD
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/vox_raider, 32) // Bluemoon ADD

@@ -480,8 +480,21 @@ There are several things that need to be remembered:
 			if(arms_bound_behind_back)
 				return
 			var/species_icon = dna.species.species_worn_icon(dna.species.icon_hands, gloves.item_state || gloves.icon_state)
-			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', use_mob_overlay_icon = !species_icon)
+			var/vox_glove_state // Bluemoon ADD: Only the worn sprite changes; item icons and glove effects stay intact.
+			if(isvox(src))
+				var/static/list/yellow_vox_gloves = typecacheof(list(
+					/obj/item/clothing/gloves/color/yellow,
+					/obj/item/clothing/gloves/color/fyellow,
+					/obj/item/clothing/gloves/color/red/insulated,
+					/obj/item/clothing/gloves/color/latex,
+					/obj/item/clothing/gloves/vox/insulated,
+				))
+				species_icon = 'modular_bluemoon/icons/mob/clothing/vox/gloves.dmi'
+				vox_glove_state = is_type_in_typecache(gloves, yellow_vox_gloves) ? "gloves-vox-insulated" : "gloves-vox"
+			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', override_state = vox_glove_state, use_mob_overlay_icon = !species_icon)
 			gloves_overlay = overlays_standing[GLOVES_LAYER]
+			if(vox_glove_state)
+				gloves_overlay.color = null // Keep the yellow/black bracers even when the original gloves are tinted.
 			if(OFFSET_GLOVES in dna.species.offset_features)
 				gloves_overlay.pixel_x += dna.species.offset_features[OFFSET_GLOVES][1]
 				gloves_overlay.pixel_y += dna.species.offset_features[OFFSET_GLOVES][2]
@@ -1088,6 +1101,16 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 //produces a key based on the human's limbs
 /mob/living/carbon/human/generate_icon_render_key(plane_offset = LIMB_PLANE_OFFSET(src))
 	. = "[dna.species.mutant_bodyparts["limbs_id"]]"
+	if(isvox(src)) // Bluemoon ADD: Invalidate the cached limbs when the selected model changes.
+		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
+		if(vox_model != "BlueMoon")
+			. += "-vox-model=[vox_model]"
+			if(vox_model == "Paradise") // Bluemoon ADD
+				. += "-vox-tone=[resolve_vox_paradise_skin_tone(dna.features["vox_paradise_skin_tone"])]"
+		else
+			var/vox_dye = get_vox_body_dye(dna.features) // Bluemoon ADD
+			if(vox_dye)
+				. += "-vox-dye=[vox_dye]"
 	if(arms_bound_behind_back)
 		. += "-arms-bound"
 	if(plane_offset)
@@ -1133,6 +1156,8 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 				. += "-[BP.digitigrade_type]"
 		if(BP.dmg_overlay_type)
 			. += "-[BP.dmg_overlay_type]"
+		if(BP.species_id == "vox" && BP.original_owner && !IS_WEAKREF_OF(src, BP.original_owner)) // Bluemoon ADD: Grafted limbs keep their actual art.
+			. += "-foreign-vox=[BP.base_bp_icon]-[BP.vox_body_dye]" // Bluemoon EDIT
 		if(BP.body_markings_list?.len)
 			. += "-[BP.body_markings_render_key()]"
 		// Импланты рисуются на конечности: без них тело с трубкой и без неё делили одну запись кэша

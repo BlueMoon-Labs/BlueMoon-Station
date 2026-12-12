@@ -118,7 +118,7 @@
 		var/datum/species/S = H.dna?.species
 		if(S)
 			//Facial hair
-			if(H.facial_hair_style && (FACEHAIR in S.species_traits))
+			if(H.facial_hair_style && (FACEHAIR in S.species_traits) && facial_hair_matches_species(H.facial_hair_style, S.id)) // Bluemoon EDIT
 				facial_hair_style = H.facial_hair_style
 				if(S.hair_color)
 					if(S.hair_color == "mutcolor")
@@ -235,19 +235,23 @@
 		if(eyes || ignore_brain)
 			var/left_state = DEFAULT_LEFT_EYE_STATE
 			var/right_state = DEFAULT_RIGHT_EYE_STATE
-			if(owner && owner.dna && owner.dna.species)
-				var/eye_type = owner.dna.species.eye_type
-				if(GLOB.eye_types[eye_type])
-					left_state = eye_type + "_left_eye"
-					right_state = eye_type + "_right_eye"
+			var/eye_type = owner?.dna?.species?.eye_type
+			if(eye_type in GLOB.eye_types)
+				left_state = eye_type + "_left_eye"
+				right_state = eye_type + "_right_eye"
+			var/eye_icon = 'icons/mob/hair.dmi' // Bluemoon ADD
+			if((!eye_type || eye_type == "vox") && is_organic_limb() && is_vox_body_model_icon(base_bp_icon)) // Bluemoon ADD
+				eye_icon = base_bp_icon
+				left_state = "vox_left_eye"
+				right_state = "vox_right_eye"
 			if(left_state != DEFAULT_NO_EYE_STATE)
-				var/mutable_appearance/left_eye = mutable_appearance('icons/mob/hair.dmi', left_state, -BODY_LAYER, SOUTH)
+				var/mutable_appearance/left_eye = mutable_appearance(eye_icon, left_state, -BODY_LAYER, SOUTH) // Bluemoon EDIT
 				left_eye.category = "HEAD"
 				if(eyes?.left_eye_color)
 					left_eye.color = "#" + eyes.left_eye_color
 				. += left_eye
 			if(right_state != DEFAULT_NO_EYE_STATE)
-				var/mutable_appearance/right_eye = mutable_appearance('icons/mob/hair.dmi', right_state, -BODY_LAYER, SOUTH)
+				var/mutable_appearance/right_eye = mutable_appearance(eye_icon, right_state, -BODY_LAYER, SOUTH) // Bluemoon EDIT
 				right_eye.category = "HEAD"
 				if(eyes?.right_eye_color)
 					right_eye.color = "#" + eyes.right_eye_color
