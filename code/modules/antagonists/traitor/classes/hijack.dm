@@ -4,6 +4,7 @@
 	weight = 3
 	chaos = 5
 	threat = 3
+	TC = 30
 	min_players = 25
 	uplink_filters = list(/datum/uplink_item/stealthy_weapons/romerol_kit)
 
@@ -24,6 +25,7 @@
 /datum/traitor_class/human/hijack/team_based
 	name = "InteQ Evacuation Saboteur"
 	employer = "Admiral Brown's Evacuation Sabotage Division"
+	TC = 20
 	min_players = INFINITY // Назначается только рулсетом саботажника.
 
 /datum/traitor_class/human/hijack/team_based/forge_objectives(datum/antagonist/traitor/T)

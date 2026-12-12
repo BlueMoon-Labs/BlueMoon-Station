@@ -77,7 +77,7 @@
 	desc = "Улучшенная, элитная версия хардсьюита Канцелярии Адмирала Брауна. Обладает огнеупорностью, \
 			а также превосходной бронёй и мобильностью по сравнению со стандартным хардсьюитом InteQ."
 	item = /obj/item/clothing/suit/space/hardsuit/syndi/elite/inteq
-	cost = 8
+	cost = 15
 	purchasable_from = UPLINK_NUKE_OPS
 
 /datum/uplink_item/suits/hardsuit/shielded

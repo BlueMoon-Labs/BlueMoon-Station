@@ -483,8 +483,9 @@
  * arguments:
  * * silent: if this should send a message to the mind getting the uplink. traitors do not use this silence, but the silence var on their antag datum.
  * * antag_datum: the antag datum of the uplink owner, for storing it in antag memory. optional!
+ * * starting_tc: optional class budget, including for implanted uplinks.
  */
-/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum)
+/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum, starting_tc = null)
 	if(!current)
 		return
 	var/mob/living/carbon/human/traitor_mob = current
@@ -528,14 +529,18 @@
 
 	if(implant)
 		var/obj/item/implant/uplink/starting/new_implant = new(traitor_mob)
+		if(!isnull(starting_tc))
+			var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
+			implant_uplink.telecrystals = starting_tc
 		new_implant.implant(traitor_mob, null, silent = TRUE)
 		if(!silent)
-			to_chat(traitor_mob, span_boldnotice("Your Uplink has been cunningly implanted in you, for a small CR fee. Simply trigger the uplink to access it."))
+			var/fee_text = isnull(starting_tc) ? ", for a small CR fee" : ""
+			to_chat(traitor_mob, span_boldnotice("Your Uplink has been cunningly implanted in you[fee_text]. Simply trigger the uplink to access it."))
 		return new_implant
 
 	. = uplink_loc
 	var/unlock_text
-	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key)
+	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key, TRUE, FALSE, UPLINK_TRAITORS, isnull(starting_tc) ? TELECRYSTALS_DEFAULT : starting_tc)
 	if(!new_uplink)
 		CRASH("Uplink creation failed.")
 	new_uplink.setup_unlock_code()

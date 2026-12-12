@@ -45,11 +45,17 @@
 	purchasable_from = ~(UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW)
 
 /datum/uplink_item/suits/iron_tombstone
-	name = "Iron tombstone"
-	desc = "Древний, но от этого не менее грозный бронекостюм. Представляет невероятную защиту от пуль и осколков, но сковывает движения. Или так было до того, как технический отдел не приделал под основу пассивный экзоскелет.\
-			Теперь эта пятнадцати килограммовая пластина сбережёт твоё личико от недружественного огня."
+	name = "Iron Tombstone"
+	desc = "Древний, но от этого не менее грозный бронекостюм. Представляет невероятную защиту от пуль и осколков."
 	item = /obj/item/clothing/suit/space/hardsuit/iron_tombstone
-	cost = 10
+	cost = 8
+	purchasable_from = ~(UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW)
+
+/datum/uplink_item/suits/cybersun
+	name = "Cybersun Hardsuit"
+	desc = "Прототип бронескафандра Cybersun с экспериментальными бронепластинами, обеспечивающими высокую защиту от лазерного оружия."
+	item = /obj/item/clothing/suit/space/hardsuit/cybersun
+	cost = 8
 	purchasable_from = ~(UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW)
 
 /datum/uplink_item/suits/quet

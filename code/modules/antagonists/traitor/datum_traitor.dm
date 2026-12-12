@@ -253,7 +253,7 @@
 	killer.add_malf_picker()
 
 /datum/antagonist/traitor/proc/equip(var/silent = FALSE)
-	owner.equip_traitor(traitor_kind, silent, src)
+	owner.equip_traitor(silent, src, traitor_kind.TC)
 
 /datum/antagonist/traitor/proc/assign_exchange_role()
 	//set faction

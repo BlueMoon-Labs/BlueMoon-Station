@@ -275,9 +275,9 @@
 	righthand_file = 'modular_bluemoon/Ren/Icons/Mob/inhand_r.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	base_icon_state = "shield"
-	melee_block = 50
-	bullet_block = 50
-	laser_block = 50
+	melee_block = 30
+	bullet_block = 0
+	laser_block = 100
 	var/on_force = 10
 	var/on_throwforce = 8
 	var/on_throw_speed = 2

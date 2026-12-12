@@ -222,9 +222,9 @@
 // ANTAGS //
 
 /datum/armor/hardsuit_syndi
-	melee = 50
+	melee = 30
 	bullet = 70
-	laser = 40
+	laser = 30
 	energy = 50
 	bomb = 50
 	bio = 100
@@ -235,9 +235,9 @@
 	wound = 50
 
 /datum/armor/carp_and_syndicate_elite
-	melee = 60
+	melee = 40
 	bullet = 80
-	laser = 50
+	laser = 40
 	energy = 75
 	bomb = 75
 	bio = 100
