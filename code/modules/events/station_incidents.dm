@@ -138,7 +138,7 @@
 
 /// Груз проходит обычную анимацию доставки и остаётся упакованным после открытия капсулы.
 /datum/round_event/station_incident/proc/deliver_shipment(turf/target)
-	var/obj/structure/closet/supplypod/centcompod/pod = make_shipment()
+	var/obj/structure/closet/supplypod/pod = make_shipment()
 	new /obj/effect/pod_landingzone(target, pod)
 	return TRUE
 
@@ -430,10 +430,14 @@
 /datum/round_event/station_incident/orks
 	announce_when = 2
 	end_when = 3
+	shipment_type = /mob/living/simple_animal/hostile/ork
 
-/datum/round_event/station_incident/orks/apply_effect(turf/open/floor/target)
-	new /mob/living/simple_animal/hostile/ork(target)
-	return TRUE
+/datum/round_event/station_incident/orks/make_shipment()
+	var/obj/structure/closet/supplypod/ork/pod = new()
+	// Весь отряд садится рядом, поэтому звуки посадки проигрывает только первая капсула.
+	pod.effectQuiet = affected_count > 0
+	new shipment_type(pod)
+	return pod
 
 /datum/round_event_control/station_incident/hay_fever
 	name = "Pollen Exposure"
