@@ -61,7 +61,7 @@
 	amount = 50
 	},
 /obj/item/stack/sheet/mineral/plasma{
-	amount = 10
+	amount = 50
 	},
 /turf/open/floor/plasteel,
 /area/engineering/main)
@@ -158,6 +158,12 @@
 /obj/structure/closet/radiation,
 /turf/open/floor/plasteel,
 /area/engineering/main)
+"ja" = (
+/obj/effect/turf_decal/arrows{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/engineering/main)
 "jl" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -208,6 +214,10 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
+/turf/open/floor/plasteel,
+/area/engineering/main)
+"nw" = (
+/obj/machinery/light/floor,
 /turf/open/floor/plasteel,
 /area/engineering/main)
 "nx" = (
@@ -514,6 +524,19 @@
 	},
 /turf/open/floor/plasteel,
 /area/engineering/main)
+"KZ" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/machinery/light/floor,
+/turf/open/floor/plasteel,
+/area/engineering/main)
 "Le" = (
 /obj/structure/lattice/catwalk,
 /turf/open/space/basic,
@@ -534,6 +557,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
 	},
+/obj/machinery/light/floor,
 /turf/open/floor/plasteel,
 /area/engineering/main)
 "NP" = (
@@ -696,6 +720,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
+/obj/machinery/light/floor,
 /turf/open/floor/plasteel,
 /area/engineering/main)
 "XX" = (
@@ -1008,15 +1033,15 @@ zS
 NP
 Sn
 Jv
+nw
 Un
+nw
 Un
+nw
 Un
+nw
 Un
-Un
-Un
-Un
-Un
-Un
+nw
 Un
 to
 tw
@@ -1204,9 +1229,9 @@ zS
 CB
 eq
 MD
-TR
+KZ
 qj
-TR
+KZ
 WU
 WX
 WU
@@ -1400,15 +1425,15 @@ zS
 CB
 ur
 Cc
+nw
 Un
+nw
 Un
+nw
 Un
+nw
 Un
-Un
-Un
-Un
-Un
-Un
+nw
 Un
 CB
 tw
@@ -1433,11 +1458,11 @@ to
 to
 to
 Un
-Un
-Un
-Un
-Un
-Un
+ja
+ja
+ja
+ja
+ja
 CB
 tw
 yf
@@ -1461,11 +1486,11 @@ nL
 CB
 Un
 Un
-Un
-Un
-Un
-Un
-Un
+ja
+ja
+ja
+ja
+ja
 CB
 tw
 yf

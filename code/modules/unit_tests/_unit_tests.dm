@@ -88,6 +88,7 @@
 #include "ai_law_rendering.dm"
 #include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
+#include "ai_roundstart_shells.dm"
 #include "ai_target_threat.dm"
 #include "ambition_objectives.dm"
 #include "anchored_mobs.dm"

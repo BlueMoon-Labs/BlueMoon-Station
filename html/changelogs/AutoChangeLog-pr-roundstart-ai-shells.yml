@@ -1,0 +1,4 @@
+author: "BlueMoon contributors"
+delete-after: true
+changes:
+  - bugfix: "ИИ снова может управлять оболочками киборгов, создаваемыми в начале раунда настройкой ROUNDSTART_AI_SHELLS."

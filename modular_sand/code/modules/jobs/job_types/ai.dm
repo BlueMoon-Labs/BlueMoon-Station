@@ -5,6 +5,9 @@
 	if(latejoin)
 		return
 
+	spawn_roundstart_shells(AI)
+
+/datum/job/ai/proc/spawn_roundstart_shells(mob/living/silicon/ai/AI)
 	var/free_shells = CONFIG_GET(number/roundstart_ai_shells)
 	if(!free_shells)
 		return
@@ -16,6 +19,9 @@
 
 	// Creating AI shells for the AI.
 	for(var/iteration in 1 to free_shells)
-		var/mob/living/silicon/robot/free_borg = new(where)
-		free_borg.shell = TRUE
+		var/mob/living/silicon/robot/shell/roundstart/free_borg = new(where)
 		free_borg.TryConnectToAI(AI)
+
+/mob/living/silicon/robot/shell/roundstart
+	// Обычная оболочка получает батарею из рамы; стартовая должна появиться уже с ней.
+	cell = /obj/item/stock_parts/cell/high
