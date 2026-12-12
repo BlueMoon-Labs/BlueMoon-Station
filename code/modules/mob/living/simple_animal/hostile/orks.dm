@@ -1,0 +1,23 @@
+/mob/living/simple_animal/hostile/ork
+	name = "Ork"
+	desc = "Здоровенный зеленокожий громила с зазубренным тесаком. На клёпаном наплечнике красуются жёлто-чёрные шашки."
+	icon = 'icons/mob/orks.dmi'
+	icon_state = "ork"
+	icon_living = "ork"
+	icon_dead = "ork_dead"
+	health = 260
+	maxHealth = 260
+	melee_damage_lower = 25
+	melee_damage_upper = 35
+	attack_verb_continuous = "рубит"
+	attack_verb_simple = "рубит"
+	attack_sound = 'sound/weapons/bladeslice.ogg'
+	obj_damage = 0
+	environment_smash = ENVIRONMENT_SMASH_NONE
+	can_damage_objects = FALSE
+	robust_searching = TRUE
+	faction = list("orks")
+
+/mob/living/simple_animal/hostile/ork/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/lifesteal, 25)

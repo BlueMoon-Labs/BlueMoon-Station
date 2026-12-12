@@ -385,6 +385,27 @@
 /datum/round_event/station_incident/slimes
 	shipment_type = /obj/structure/closet/crate/incident_shipment/slimes
 
+/datum/round_event_control/station_incident/orks
+	name = "Ork Raid"
+	description = "В одном из технических тоннелей станции появляется до четырёх орков с тесаками."
+	typepath = /datum/round_event/station_incident/orks
+	category = EVENT_CATEGORY_ENTITIES
+	severity = DIRECTOR_SEVERITY_MODERATE
+	earliest_start = 30 MINUTES
+	min_players = 15
+	allowed_area_types = list(/area/maintenance)
+	target_count = 4
+	announcement_title = "Предупреждение о вторжении"
+	incident_message = "Биосканеры обнаружили присутствие орков в технических тоннелях. Экипажу следует покинуть опасную зону. Службе безопасности поручено устранить угрозу."
+
+/datum/round_event/station_incident/orks
+	announce_when = 2
+	end_when = 3
+
+/datum/round_event/station_incident/orks/apply_effect(turf/open/floor/target)
+	new /mob/living/simple_animal/hostile/ork(target)
+	return TRUE
+
 /datum/round_event_control/station_incident/hay_fever
 	name = "Pollen Exposure"
 	description = "Готовое к сбору растение начинает усиленно пылить. Через полминуты пыльца раздражает дыхательные пути стоящих рядом сотрудников. Сбор урожая или удаление растения прекращает выброс; маски защищают."
