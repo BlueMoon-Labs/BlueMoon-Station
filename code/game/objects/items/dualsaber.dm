@@ -28,6 +28,7 @@
 	block_parry_data = /datum/block_parry_data/dual_esword
 	block_chance = 75
 	var/hacked = FALSE
+	var/can_hack = TRUE
 	/// Can this reflect all energy projectiles?
 	var/can_reflect = TRUE
 	var/brightness_on = 6 //TWICE AS BRIGHT AS A REGULAR ESWORD
@@ -87,11 +88,11 @@
 /obj/item/dualsaber/run_block(mob/living/owner, atom/object, damage, attack_text, attack_type, armour_penetration, mob/attacker, def_zone, final_block_chance, list/block_return)
 	if(!wielded)
 		return NONE
-	if(can_reflect && is_energy_reflectable_projectile(object) && (attack_type & ATTACK_TYPE_PROJECTILE))
+	if(attack_type & ATTACK_TYPE_PROJECTILE)
+		if(!can_reflect || !is_energy_reflectable_projectile(object) || !prob(block_chance))
+			return BLOCK_NONE
 		block_return[BLOCK_RETURN_REDIRECT_METHOD] = REDIRECT_METHOD_RETURN_TO_SENDER			//no you
 		return BLOCK_SHOULD_REDIRECT | BLOCK_SUCCESS | BLOCK_REDIRECTED
-	if((attack_type & ATTACK_TYPE_PROJECTILE) && !is_energy_reflectable_projectile(object))
-		return BLOCK_NONE
 	return ..()
 
 /obj/item/dualsaber/Initialize(mapload)
@@ -121,6 +122,7 @@
 /// Triggered on wield of two handed item
 /// Specific hulk checks due to reflection chance for balance issues and switches hitsounds.
 /obj/item/dualsaber/proc/on_wield(obj/item/source, mob/living/carbon/user)
+	SIGNAL_HANDLER
 	if(user.has_dna() && user.dna.check_mutation(HULK))
 		to_chat(user, "<span class='warning'>You lack the grace to wield this!</span>")
 		return COMPONENT_TWOHANDED_BLOCK_WIELD
@@ -138,6 +140,7 @@
 /// Triggered on unwield of two handed item
 /// switch hitsounds
 /obj/item/dualsaber/proc/on_unwield(obj/item/source, mob/living/carbon/user)
+	SIGNAL_HANDLER
 	sharpness = initial(sharpness)
 	w_class = initial(w_class)
 	total_mass = initial(total_mass)
@@ -253,7 +256,7 @@
 	possible_colors = list("purple")
 
 /obj/item/dualsaber/attackby(obj/item/W, mob/user, params)
-	if(W.tool_behaviour == TOOL_MULTITOOL)
+	if(can_hack && W.tool_behaviour == TOOL_MULTITOOL)
 		if(!hacked)
 			hacked = TRUE
 			to_chat(user, "<span class='warning'>2XRNBW_ENGAGE</span>")

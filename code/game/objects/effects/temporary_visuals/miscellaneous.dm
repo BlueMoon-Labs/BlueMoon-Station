@@ -156,6 +156,9 @@
 			icon_state = "beam_splash_w"
 		if(EAST)
 			icon_state = "beam_splash_e"
+		if(NORTH)
+			icon_state = "beam_splash_e"
+			transform = matrix().Turn(-90)
 
 /obj/effect/temp_visual/wizard
 	name = "water"

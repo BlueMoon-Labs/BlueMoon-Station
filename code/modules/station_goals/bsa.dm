@@ -12,6 +12,9 @@
 #define BSA_SYSTEM_CHARGE_CAPACITORS "SYSTEM CHARGING CAPACITORS"
 #define BSA_RELOAD_TIME 20 SECONDS
 #define BSA_FIRE_POWER_THRESHOLD 1000000 // 1 MW minimum to fire
+#define BSA_FRONT_LENGTH 6
+#define BSA_BACK_LENGTH 4
+#define BSA_HALF_WIDTH 1
 
 /datum/station_goal/bluespace_cannon
 	name = "Bluespace Artillery"
@@ -76,7 +79,7 @@
 
 /obj/machinery/bsa/middle
 	name = "Bluespace Artillery Fusor"
-	desc = "Contents classified by Nanotrasen Naval Command. Needs to be linked with the other BSA parts using multitool."
+	desc = "Содержимое засекречено командованием флота Нанотрейзен. Соедините с остальными частями БСА мультитулом. Ствол и генератор должны находиться по разные стороны от фузора: на одной горизонтали либо стволом на север, генератором на юг."
 	icon_state = "fuel_chamber"
 	var/obj/machinery/bsa/back/back
 	var/obj/machinery/bsa/front/front
@@ -99,37 +102,43 @@
 	return TRUE
 
 /obj/machinery/bsa/middle/proc/check_completion()
-	if(!front || !back)
-		return "No linked parts detected!"
+	if(QDELETED(front) || QDELETED(back))
+		return "Не обнаружены связанные части БСА!"
 	if(!front.anchored || !back.anchored || !anchored)
-		return "Linked parts unwrenched!"
-	if(front.y != y || back.y != y || !(front.x > x && back.x < x || front.x < x && back.x > x) || front.z != z || back.z != z)
-		return "Parts misaligned!"
+		return "Закрепите все связанные части БСА!"
+	if(!get_cannon_direction())
+		return "Части БСА должны стоять на одной линии, стволом на восток, запад или север!"
 	if(!has_space())
-		return "Not enough free space!"
+		return "Недостаточно свободного места для БСА!"
 
 /obj/machinery/bsa/middle/proc/has_space()
 	var/cannon_dir = get_cannon_direction()
-	var/x_min
-	var/x_max
-	switch(cannon_dir)
-		if(EAST)
-			x_min = x - 4 //replace with defines later
-			x_max = x + 6
-		if(WEST)
-			x_min = x + 4
-			x_max = x - 6
-
-	for(var/turf/T in block(locate(x_min,y-1,z),locate(x_max,y+1,z)))
-		if(T.density || isspaceturf(T))
+	if(!cannon_dir)
+		return FALSE
+	var/forward_x = cannon_dir == EAST ? 1 : (cannon_dir == WEST ? -1 : 0)
+	var/forward_y = cannon_dir == NORTH ? 1 : 0
+	var/side_x = forward_y * BSA_HALF_WIDTH
+	var/side_y = abs(forward_x) * BSA_HALF_WIDTH
+	var/turf/back_corner = locate(x - forward_x * BSA_BACK_LENGTH - side_x, y - forward_y * BSA_BACK_LENGTH - side_y, z)
+	var/turf/front_corner = locate(x + forward_x * BSA_FRONT_LENGTH + side_x, y + forward_y * BSA_FRONT_LENGTH + side_y, z)
+	if(!back_corner || !front_corner)
+		return FALSE
+	for(var/turf/tile in block(back_corner, front_corner))
+		if(tile.density || isspaceturf(tile))
 			return FALSE
 	return TRUE
 
 /obj/machinery/bsa/middle/proc/get_cannon_direction()
-	if(front.x > x && back.x < x)
-		return EAST
-	else if(front.x < x && back.x > x)
-		return WEST
+	if(QDELETED(front) || QDELETED(back) || front.z != z || back.z != z)
+		return NONE
+	if(front.y == y && back.y == y)
+		if(front.x > x && back.x < x)
+			return EAST
+		if(front.x < x && back.x > x)
+			return WEST
+	if(front.x == x && back.x == x && front.y > y && back.y < y)
+		return NORTH
+	return NONE
 
 
 /obj/machinery/bsa/full
@@ -145,7 +154,6 @@
 	appearance_flags = NONE
 	max_integrity = 2000
 
-	var/static/mutable_appearance/top_layer
 	var/capacitor_power = 0
 	var/power_suck_cap = 1000000
 	var/target_power = 1000000
@@ -155,19 +163,30 @@
 
 /obj/machinery/bsa/full/Initialize(mapload, cannon_direction = WEST)
 	. = ..()
-	top_layer = top_layer || mutable_appearance(icon, layer = ABOVE_MOB_LAYER)
+	var/top_icon_state
 	switch(cannon_direction)
 		if(WEST)
 			setDir(WEST)
-			top_layer.icon_state = "top_west"
+			top_icon_state = "top_west"
 			icon_state = "cannon_west"
 		if(EAST)
 			setDir(EAST)
 			pixel_x = -128
 			bound_x = -128
-			top_layer.icon_state = "top_east"
+			top_icon_state = "top_east"
 			icon_state = "cannon_east"
-	add_overlay(top_layer)
+		if(NORTH)
+			setDir(NORTH)
+			icon = 'icons/obj/lavaland/cannon_north.dmi'
+			icon_state = "cannon_nort"
+			pixel_x = -22 // Center the 76 px sprite on the 32 px collision column.
+			pixel_y = -128
+			bound_x = 0
+			bound_y = -128
+			bound_width = world.icon_size
+			bound_height = (BSA_FRONT_LENGTH + BSA_BACK_LENGTH + 1) * world.icon_size
+	if(top_icon_state)
+		add_overlay(mutable_appearance(icon, top_icon_state, ABOVE_MOB_LAYER))
 	reload()
 
 /obj/machinery/bsa/full/Destroy()
@@ -183,6 +202,8 @@
 			return locate(x - 7,y,z)
 		if(EAST)
 			return locate(x + 7,y,z)
+		if(NORTH)
+			return locate(x,y + BSA_FRONT_LENGTH + 1,z)
 	return get_turf(src)
 
 /obj/machinery/bsa/full/proc/get_back_turf()
@@ -191,6 +212,8 @@
 			return locate(x + 5,y,z)
 		if(EAST)
 			return locate(x - 5,y,z)
+		if(NORTH)
+			return locate(x,y - BSA_BACK_LENGTH - 1,z)
 	return get_turf(src)
 
 /obj/machinery/bsa/full/proc/get_target_turf()
@@ -199,6 +222,8 @@
 			return locate(1,y,z)
 		if(EAST)
 			return locate(world.maxx,y,z)
+		if(NORTH)
+			return locate(x,world.maxy,z)
 	return get_turf(src)
 
 /// Pull from APC cell into capacitor; amount_watts is in powernet watts (same as powersink/add_delayedload).
@@ -359,7 +384,7 @@
 			break
 		else
 			iterating_turf.ex_act(EXPLODE_DEVASTATE)
-	point.Beam(target, icon_state = "bsa_beam", time = 5 SECONDS, maxdistance = world.maxx)
+	point.Beam(target, icon_state = "bsa_beam", time = 5 SECONDS, maxdistance = max(world.maxx, world.maxy))
 	new /obj/effect/temp_visual/bsa_splash(point, dir)
 
 	if(!blocker)
