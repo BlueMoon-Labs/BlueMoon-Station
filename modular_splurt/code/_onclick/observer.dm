@@ -9,6 +9,8 @@
 // I'm putting this here because honestly i'm too lazy to find the thing i need
 /mob/living/proc/do_ass_slap(mob/dead/observer/user)
 	var/mob/living/carbon/human/H = src
+	if(!istype(H))
+		return
 	if(src.client?.prefs.cit_toggles & NO_ASS_SLAP)
 		to_chat(user, "Your ethereal hand phases through \The [src].")
 		return

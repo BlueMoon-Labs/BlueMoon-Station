@@ -210,11 +210,15 @@
 	if(self_message)
 		hearers -= src
 
+	var/is_emote = runechat_popup || !isnull(rune_msg)
 	for(var/mob/M in hearers)
-		if(!M.client && !M.audiovisual_redirect)
+		if(!M.client && !M.audiovisual_redirect && !is_emote)
 			continue
 		if(omni)
-			M.show_message(message)
+			if(is_emote)
+				M.receive_emote(src, message, rune_msg, chat_popup = runechat_popup, allow_relay = !local_only)
+			else
+				M.show_message(message)
 			continue
 		//This entire if/else chain could be in two lines but isn't for readibilties sake.
 		var/msg = message
@@ -227,8 +231,9 @@
 			msg = blind_message
 		if(!msg)
 			continue
-		if(runechat_popup && M.client?.prefs.chat_on_map && (M.client.prefs.see_chat_non_mob || ismob(src)) && M.client.prefs.see_chat_emotes) //SKYRAT CHANGE
-			M.create_chat_message(src, null, rune_msg ? rune_msg : msg, list("emote", "italics"), null)
+		if(is_emote)
+			M.receive_emote(src, msg, msg == message ? rune_msg : msg, MSG_VISUAL, in_range(T, M) ? msg : blind_message, MSG_AUDIBLE, runechat_popup, !local_only)
+			continue
 		if(visible_message_flags & EMOTE_MESSAGE && !M.is_blind())
 			M.create_chat_message(src, raw_message = raw_msg)
 
@@ -238,12 +243,13 @@
 /mob/visible_message(message, self_message, blind_message, vision_distance = DEFAULT_MESSAGE_RANGE, list/ignored_mobs, mob/target, target_message, omni = FALSE, runechat_popup, rune_msg, visible_message_flags = NONE, separation = " ")
 	. = ..()
 	if(self_message && target != src)
+		if(runechat_popup || !isnull(rune_msg))
+			receive_emote(src, self_message, rune_msg, omni || !blind_message ? null : MSG_VISUAL, blind_message, MSG_AUDIBLE, runechat_popup, !(visible_message_flags & LOCAL_ONLY_MESSAGE))
+			return
 		if(omni || !blind_message)
 			show_message(self_message)
 		else
 			show_message(self_message, MSG_VISUAL, blind_message, MSG_AUDIBLE)
-		if(runechat_popup && client?.prefs.chat_on_map && client.prefs.see_chat_emotes) //SKYRAT CHANGE
-			create_chat_message(src, null, rune_msg ? rune_msg : self_message, list("emote", "italics"), null) //Skyrat change
 
 /**
   * Show a message to all mobs in earshot of this atom
@@ -269,8 +275,9 @@
 	if(self_message)
 		hearers -= src
 	for(var/mob/M in hearers)
-		if(runechat_popup && M.client?.prefs.chat_on_map && (M.client.prefs.see_chat_non_mob || ismob(src)) && M.client.prefs.see_chat_emotes) //SKYRAT CHANGE
-			M.create_chat_message(src, null, rune_msg ? rune_msg : message, list("emote", "italics"), null) //Skyrat change
+		if(runechat_popup || !isnull(rune_msg))
+			M.receive_emote(src, message, rune_msg, MSG_AUDIBLE, deaf_message, MSG_VISUAL, runechat_popup, !local_only)
+			continue
 		M.show_message(message, MSG_AUDIBLE, deaf_message, MSG_VISUAL) //SKYRAT CHANGE
 
 /**
@@ -288,9 +295,21 @@
 /mob/audible_message(message, deaf_message, hearing_distance = DEFAULT_MESSAGE_RANGE, self_message, list/ignored_mobs, runechat_popup, rune_msg, local_only = FALSE)
 	. = ..()
 	if(self_message)
-		if(runechat_popup && client?.prefs.chat_on_map && client.prefs.see_chat_emotes) //SKYRAT CHANGE
-			create_chat_message(src, null, rune_msg ? rune_msg : self_message, list("emote", "italics"), null) //Skyrat change
+		if(runechat_popup || !isnull(rune_msg))
+			receive_emote(src, self_message, rune_msg, MSG_AUDIBLE, deaf_message, MSG_VISUAL, runechat_popup, !local_only)
+			return
 		show_message(self_message, MSG_AUDIBLE, deaf_message, MSG_VISUAL)
+
+/// Delivers an emote to an already selected recipient; raw_message is used only for their runechat.
+/mob/proc/receive_emote(atom/movable/speaker, message, raw_message, message_type, alt_message, alt_type, chat_popup = TRUE, allow_relay = TRUE)
+	show_message(message, message_type, alt_message, alt_type)
+	if(!chat_popup || !client?.prefs.chat_on_map || !client.prefs.see_chat_emotes)
+		return
+	if(!client.prefs.see_chat_non_mob && !ismob(speaker))
+		return
+	if(stat == UNCONSCIOUS || ((message_type & MSG_VISUAL) && is_blind()) || ((message_type & MSG_AUDIBLE) && !can_hear()))
+		return
+	create_chat_message(speaker, null, isnull(raw_message) ? message : raw_message, list("emote", "italics"))
 
 /mob/proc/get_item_by_slot(slot_id)
 	return null

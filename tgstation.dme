@@ -5066,6 +5066,7 @@
 #include "modular_bluemoon\code\modules\ghostcafe_spawner.dm"
 #include "modular_bluemoon\code\modules\admin\admin_ticket_stats_panel.dm"
 #include "modular_bluemoon\code\modules\admin\loadout_crypto_debug.dm"
+#include "modular_bluemoon\code\modules\admin\portals.dm"
 #include "modular_bluemoon\code\modules\admin\tetris_records.dm"
 #include "modular_bluemoon\code\modules\admin\tgs_donator.dm"
 #include "modular_bluemoon\code\modules\admin\tgs_metadollars.dm"

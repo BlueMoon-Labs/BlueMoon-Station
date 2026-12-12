@@ -520,6 +520,8 @@
 		AM.layer = initial(AM.layer)
 
 /datum/component/riding/human/get_offsets(pass_index)
+	if(length(riding_offsets))
+		return ..()
 	var/static/list/offsets_by_type = list(
 		RIDING_FACE_TO_FACE			= list(TEXT_NORTH = list(0, 4), TEXT_SOUTH = list(0, 4), TEXT_EAST = list(8, 4), TEXT_WEST = list(-8, 4)),
 		RIDING_PRINCESS				= list(TEXT_NORTH = list(6, 0), TEXT_SOUTH = list(-6, 0), TEXT_EAST = list(6, 0), TEXT_WEST = list(-6, 0)),

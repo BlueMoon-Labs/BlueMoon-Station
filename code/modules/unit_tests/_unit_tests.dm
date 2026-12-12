@@ -90,6 +90,7 @@
 #include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
 #include "ai_roundstart_shells.dm"
+#include "ai_shell_emotes.dm"
 #include "ai_target_threat.dm"
 #include "ambition_objectives.dm"
 #include "anchored_mobs.dm"
@@ -604,6 +605,7 @@
 #include "overlay_lighting_floor.dm"
 // #include "pills.dm"
 // #include "plantgrowth_tests.dm"
+#include "parrot_player_controls.dm"
 #include "perf_log_columns.dm"
 #include "ping_diagnostics_rows.dm"
 #include "plane_master_backdrop.dm"
@@ -750,6 +752,7 @@
 
 /// BLUEMOON TESTS
 #include "admin_log_viewer.dm"
+#include "admin_portals.dm"
 #include "staff_href_security.dm"
 #include "staff_ban_security.dm"
 #include "staff_sound_security.dm"

@@ -2518,6 +2518,10 @@
 			return
 		M.mind_initialize()
 
+	else if(href_list["portals_panel"])
+		usr.client.portals_panel()
+		return
+
 	else if(href_list["spawn_panel"])
 		if(!check_rights(R_SPAWN))
 			return
