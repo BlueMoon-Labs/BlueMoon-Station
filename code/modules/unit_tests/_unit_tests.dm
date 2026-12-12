@@ -885,6 +885,7 @@
 #include "simple_animal_buckets.dm"
 #include "simple_animal_icon_states.dm"
 #include "simple_animal_nanotrasen_del_on_death.dm"
+#include "simple_animal_necromorph_death.dm"
 #include "astro_sensor.dm"
 #include "space_sectors.dm"
 #include "space_weather_effects.dm"
