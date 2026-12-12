@@ -602,6 +602,7 @@
 #include "overlay_lighting_floor.dm"
 // #include "pills.dm"
 // #include "plantgrowth_tests.dm"
+#include "parrot_player_controls.dm"
 #include "perf_log_columns.dm"
 #include "ping_diagnostics_rows.dm"
 #include "plane_master_backdrop.dm"
