@@ -304,24 +304,21 @@
 		to_chat(action_target, span_notice("[action_owner]'s gaze is broken prematurely, freeing you from any potential effects."))
 		return
 
-	// Define blank response
-	var/input_consent
-
 	// Check for non-consensual setting
 	if(action_target.client?.prefs.nonconpref != "Yes")
 		// Non-consensual is NOT enabled
 		// Define warning suffix
-		var/warning_target = (mode_brainwash ? "You will become a brainwashed victim, and be required to follow all orders given. [action_owner] accepts all responsibility for antagonistic orders." : "These are only suggestions, and you may disobey cases that strongly violate your character.")
+		var/warning_target = (mode_brainwash ? "Вы подвергнетесь промывке мозгов и будете обязаны выполнять все приказы. [action_owner] несёт полную ответственность за приказы антагонистического характера." : "Это лишь внушения: вы можете не подчиняться, если они сильно противоречат характеру вашего персонажа.")
 
 		// Prompt target for consent response
-		input_consent = alert(action_target, "Will you fall into a hypnotic stupor? This will allow [action_owner] to issue hypnotic [term_suggest]s. [warning_target]", "Hypnosis", "Yes", "No")
+		var/input_consent = tgui_alert(action_target, "Вы хотите погрузиться в гипнотический транс? Это позволит [action_owner] давать вам гипнотические [mode_brainwash ? "приказы" : "внушения"]. [warning_target]", "Гипноз", list("Да", "Нет"))
 
-	// When consent is denied
-	if(input_consent == "No")
-		// Warn the users, then return
-		to_chat(action_owner, span_warning("[action_target]'s attention breaks, despite the attempt to [term_hypno] [action_target.p_them()]! [action_target.p_they()] clearly don't want this!"))
-		to_chat(action_target, span_notice("Your concentration breaks as you realize you have no interest in following [action_owner]'s words!"))
-		return
+		// When consent is denied or the prompt is closed
+		if(input_consent != "Да")
+			// Warn the users, then return
+			to_chat(action_owner, span_warning("[action_target]'s attention breaks, despite the attempt to [term_hypno] [action_target.p_them()]! [action_target.p_they()] clearly don't want this!"))
+			to_chat(action_target, span_notice("Your concentration breaks as you realize you have no interest in following [action_owner]'s words!"))
+			return
 
 	// Display local message
 	action_target.visible_message(span_warning("[action_target] falls into a deep slumber!"), span_danger("Your eyelids gently shut as you fall into a deep slumber. All you can hear is [action_owner]'s voice as you commit to following all of their [term_suggest]s."))
