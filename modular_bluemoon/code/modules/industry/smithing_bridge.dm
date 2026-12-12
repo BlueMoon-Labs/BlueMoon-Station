@@ -1,0 +1,42 @@
+/// Мост особых предметов
+
+/proc/forge_configure_smithing(obj/item/product, datum/forge_material/material, new_quality)
+	if(!product || !material)
+		return FALSE
+	var/q = clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX)
+	var/list/forge_materials = list()
+	forge_materials[material.material_path] = FORGE_ITEM_MATERIAL_AMOUNT
+
+	if(istype(product, /obj/item/mining_scanner/prospector))
+		var/obj/item/mining_scanner/prospector/scanner = product
+		scanner.set_custom_materials(forge_materials)
+		scanner.color = material.color
+		scanner.range = 2 + max(0, q)
+		scanner.cooldown = q > 0 ? 100 / q : initial(scanner.cooldown)
+		scanner.name = "[forge_quality_item_name(q)] [material.item_prefix] prospector's pickaxe"
+		scanner.desc = "Кованый шахтёрский инструмент из [material.genitive]. Качество: [forge_quality_name(q)]."
+		return TRUE
+
+	if(istype(product, /obj/item/melee/baton/stunsword/smithed))
+		var/obj/item/melee/baton/stunsword/smithed/stunsword = product
+		stunsword.set_custom_materials(forge_materials)
+		stunsword.color = material.color
+		stunsword.force = max(1, round(initial(stunsword.force) * material.damage_mult + q * 1.5))
+		stunsword.stamina_loss_amount += q
+		stunsword.name = "[forge_quality_item_name(q)] [material.item_prefix] stundildo"
+		stunsword.desc = "Кованое изделие из [material.genitive]. Качество: [forge_quality_name(q)]."
+		return TRUE
+
+	if(istype(product, /obj/item/melee/smith/coiled_sword))
+		var/obj/item/melee/smith/coiled_sword/coiled = product
+		coiled.set_custom_materials(forge_materials)
+		coiled.color = material.color
+		coiled.quality = q
+		coiled.force = max(1, round(initial(coiled.force) * material.damage_mult + q * 1.5))
+		coiled.armour_penetration = max(0, round(initial(coiled.armour_penetration) * material.penetration_mult + q * 1.5))
+		coiled.flame_power = max(1, 1 + q)
+		coiled.name = "[forge_quality_item_name(q)] [material.item_prefix] coiled sword"
+		coiled.desc = "Кованый витой меч из [material.genitive]. Качество: [forge_quality_name(q)]."
+		return TRUE
+
+	return FALSE

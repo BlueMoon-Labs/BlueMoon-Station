@@ -1,0 +1,2254 @@
+.Window:has(.ForgeWorkbench) {
+  background: #050809;
+  border: 1px solid rgba(137, 176, 168, 0.4);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78);
+}
+
+.Window:has(.ForgeWorkbench) .TitleBar {
+  display: none;
+}
+
+.Window:has(.ForgeWorkbench) .Window__rest,
+.Window:has(.ForgeWorkbench) .Window__content {
+  height: 100%;
+  padding: 0;
+}
+
+.ForgeWorkbench {
+  --amber: #efb25f;
+  --amber-deep: #b87832;
+  --ink: #e6e0cf;
+  --muted: #94a39c;
+  --line: rgba(151, 190, 179, 0.23);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px;
+  background:
+    radial-gradient(ellipse at 26% 30%, rgba(62, 136, 143, 0.18), transparent 42%),
+    radial-gradient(ellipse at 68% 64%, rgba(212, 112, 46, 0.12), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(107, 150, 148, 0.026) 0, rgba(107, 150, 148, 0.026) 1px, transparent 1px, transparent 36px),
+    linear-gradient(140deg, #141d20, #070b0d 74%);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.ForgeWorkbench__rail {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 4px 10px;
+}
+
+.ForgeWorkbench__brand {
+  display: flex;
+  min-width: 250px;
+  align-items: center;
+  gap: 12px;
+}
+
+.ForgeWorkbench__brandMark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid #7f9b91;
+  color: #e4d39a;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(111, 179, 168, 0.24), transparent 64%),
+    linear-gradient(145deg, #31423f, #111a1b 76%);
+  box-shadow: inset 0 0 18px rgba(126, 190, 178, 0.16);
+}
+
+.ForgeWorkbench__brandMark svg {
+  width: 29px;
+  height: 29px;
+}
+
+.ForgeWorkbench__brand small {
+  display: block;
+  color: #9ba59e;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.ForgeWorkbench__brand b {
+  display: block;
+  margin-top: 4px;
+  color: #f0eee2;
+  font: 500 24px/1.05 Georgia, serif;
+}
+
+.ForgeWorkbench__gauges {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.ForgeWorkbench__gaugeCell {
+  display: flex;
+  min-width: 102px;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid rgba(151, 190, 179, 0.14);
+  padding: 7px 10px;
+  background: rgba(7, 12, 13, 0.44);
+}
+
+.ForgeWorkbench__gaugeCell span {
+  color: #8f9d95;
+  font: 700 11px/1.1 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.ForgeWorkbench__gaugeCell b {
+  color: #dcd9b2;
+  font: 700 19px/1 Arial, sans-serif;
+}
+
+.ForgeWorkbench__gaugeCell b small {
+  color: #7e8b84;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.ForgeWorkbench__gaugeCell > small {
+  color: #7f8b84;
+  font: 10px Arial, sans-serif;
+}
+
+.ForgeWorkbench__gaugeCell--material {
+  min-width: 158px;
+}
+
+.ForgeWorkbench__gaugeCell--material b {
+  overflow: hidden;
+  max-width: 150px;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__gaugeCell--material small {
+  overflow: hidden;
+  max-width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__combo {
+  min-width: 158px;
+}
+
+.ForgeWorkbench__combo b {
+  color: #a9b3a3;
+}
+
+.ForgeWorkbench__combo em {
+  color: #7f8b84;
+  font: normal 10px Arial, sans-serif;
+}
+
+.ForgeWorkbench__combo.is-warm {
+  border-color: rgba(221, 177, 91, 0.45);
+  background: rgba(91, 68, 31, 0.22);
+}
+
+.ForgeWorkbench__combo.is-warm b {
+  color: #f1d18f;
+}
+
+.ForgeWorkbench__combo.is-hot {
+  border-color: rgba(236, 173, 76, 0.72);
+  background: rgba(112, 73, 28, 0.34);
+  box-shadow: 0 0 16px rgba(236, 173, 76, 0.16);
+}
+
+.ForgeWorkbench__combo.is-hot b {
+  color: #ffe3a0;
+}
+
+.ForgeWorkbench__combo.is-hot em {
+  color: #e3c17b;
+}
+
+.ForgeWorkbench__close.Button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  background: #182120;
+  color: #b9c8bd;
+}
+
+.ForgeWorkbench__layout {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  gap: 11px;
+  padding-top: 11px;
+  animation: uf-scene-in 0.3s ease-out;
+}
+
+.ForgeWorkbench__stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, #162326, #070b0d 76%);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.56);
+}
+
+.ForgeWorkbench__steps {
+  display: flex;
+  gap: 5px;
+  border-bottom: 1px solid rgba(151, 190, 179, 0.13);
+  padding: 6px 12px;
+  background: rgba(6, 10, 11, 0.32);
+}
+
+.ForgeWorkbench__step {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(137, 160, 152, 0.14);
+  padding: 4px 7px;
+  color: #697871;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.9px;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.ForgeWorkbench__step i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid #4b5a54;
+  border-radius: 50%;
+  color: #7f8e84;
+  font: 700 11px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__step.is-active {
+  border-color: rgba(224, 172, 91, 0.56);
+  background: rgba(112, 76, 34, 0.22);
+  color: #f2d99f;
+}
+
+.ForgeWorkbench__step.is-active i {
+  border-color: #e3b16b;
+  color: #ffe6b4;
+}
+
+.ForgeWorkbench__step.is-done {
+  border-color: rgba(112, 157, 120, 0.34);
+  color: #a9c3ab;
+}
+
+.ForgeWorkbench__step.is-done i {
+  border-color: #6c9a76;
+  color: #b9dcbd;
+}
+
+.ForgeWorkbench__canvas {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ForgeWorkbench__canvas::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 48% 46%, transparent 46%, rgba(0, 0, 0, 0.46) 100%),
+    linear-gradient(180deg, rgba(4, 7, 8, 0.24), transparent 18%, transparent 78%, rgba(4, 7, 8, 0.34));
+  content: '';
+}
+
+.ForgeWorkbench__art {
+  width: min(100%, 1020px);
+  height: 100%;
+  max-height: 640px;
+  overflow: visible;
+}
+
+.ForgeWorkbench__backProps {
+  opacity: 0.82;
+}
+
+.ForgeWorkbench__ambientGlow {
+  opacity: 0.18;
+  animation: uf-idle-glow 3.8s ease-in-out infinite alternate;
+  transition: opacity 0.25s ease;
+}
+
+.ForgeWorkbench__floorGlow {
+  opacity: 0.12;
+}
+
+.ForgeWorkbench__workpiece {
+  filter: saturate(0.7);
+  opacity: 0.7;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.ForgeWorkbench__workpieceShape {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.ForgeWorkbench__workpieceShape.is-on {
+  opacity: 1;
+}
+
+.ForgeWorkbench__workpieceEdge {
+  stroke: rgba(255, 247, 199, 0.72);
+  stroke-width: 1.5;
+  animation: uf-edge-in 0.3s ease-out;
+}
+
+.ForgeWorkbench__workpieceCrack {
+  stroke: #3c2117;
+  stroke-width: 2;
+  opacity: 0.88;
+}
+
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__workpiece.is-stage-2 {
+  filter: saturate(1.8) brightness(1.34) drop-shadow(0 0 12px rgba(255, 158, 66, 0.7));
+}
+
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__workpiece.is-stage-3 {
+  filter: saturate(1.9) brightness(1.42) drop-shadow(0 0 15px rgba(255, 180, 83, 0.78));
+}
+
+.ForgeWorkbench__hammer {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.ForgeWorkbench__gear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ForgeWorkbench__spark,
+.ForgeWorkbench__steam {
+  opacity: 0;
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__workpiece,
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__workpiece {
+  filter: saturate(1.7) brightness(1.28) drop-shadow(0 0 10px rgba(255, 155, 64, 0.62));
+  opacity: 1;
+}
+
+.ForgeWorkbench__art.is-assembly .ForgeWorkbench__workpiece {
+  filter: saturate(1.4) brightness(1.18) drop-shadow(0 0 9px rgba(255, 189, 92, 0.55));
+  opacity: 1;
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__ambientGlow,
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__ambientGlow {
+  animation: uf-ambient 1.15s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+
+.ForgeWorkbench__art.is-assembly .ForgeWorkbench__ambientGlow {
+  animation: uf-ambient 1.5s ease-in-out infinite alternate;
+  opacity: 0.38;
+}
+
+.ForgeWorkbench__art.is-quenching .ForgeWorkbench__workpiece {
+  filter: saturate(0.7) brightness(1.08) drop-shadow(0 0 12px rgba(126, 205, 214, 0.58));
+  opacity: 1;
+}
+
+.ForgeWorkbench__art.is-quenching .ForgeWorkbench__ambientGlow {
+  animation: uf-ambient 1s ease-in-out infinite alternate;
+  opacity: 0.34;
+  filter: hue-rotate(145deg) saturate(0.8);
+}
+
+.ForgeWorkbench__art.is-quenching .ForgeWorkbench__steam {
+  animation: uf-steam 1s ease-out infinite;
+  opacity: 1;
+}
+
+.ForgeWorkbench__art.is-quenching .ForgeWorkbench__quenchWater {
+  animation: uf-water 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes uf-feedback {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.94);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@keyframes uf-low-time {
+  from {
+    box-shadow: 0 0 0 rgba(226, 100, 67, 0);
+  }
+  to {
+    box-shadow: 0 0 12px rgba(226, 100, 67, 0.38);
+  }
+}
+
+@keyframes uf-edge-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uf-water {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__spark,
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__spark {
+  animation: uf-spark 1.15s ease-out infinite;
+}
+
+.ForgeWorkbench__spark--two {
+  animation-delay: 0.26s !important;
+}
+.ForgeWorkbench__spark--three {
+  animation-delay: 0.55s !important;
+}
+.ForgeWorkbench__spark--four {
+  animation-delay: 0.78s !important;
+}
+.ForgeWorkbench__spark--five {
+  animation-delay: 0.96s !important;
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__gear,
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__gear {
+  animation: uf-gear 4s linear infinite;
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__hammer {
+  animation: uf-press 1.8s cubic-bezier(0.36, 0.05, 0.19, 0.97) infinite alternate;
+}
+
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__hammer {
+  animation: uf-press 0.66s cubic-bezier(0.36, 0.05, 0.19, 0.97) infinite alternate;
+}
+
+.ForgeWorkbench__art.is-processing .ForgeWorkbench__steam,
+.ForgeWorkbench__art.is-forging .ForgeWorkbench__steam {
+  animation: uf-steam 2.4s ease-out infinite;
+  opacity: 1;
+}
+
+.ForgeWorkbench.is-striking {
+  animation: uf-shake 0.18s ease-out;
+}
+
+.ForgeWorkbench__art.is-striking .ForgeWorkbench__hammer {
+  animation: uf-strike 0.18s cubic-bezier(0.24, 0.02, 0.18, 1);
+}
+
+.ForgeWorkbench__impact {
+  position: absolute;
+  top: 44%;
+  left: 43%;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 136, 0.34), rgba(255, 151, 61, 0.08) 36%, transparent 66%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.ForgeWorkbench__impact.is-active {
+  animation: uf-impact 0.22s ease-out;
+}
+
+.ForgeWorkbench__looseParts {
+  filter: drop-shadow(0 0 6px rgba(239, 183, 85, 0.6));
+  animation: uf-parts 1.2s ease-in-out infinite alternate;
+}
+
+.ForgeWorkbench__zone {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  min-width: 118px;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgba(150, 193, 177, 0.42);
+  padding: 7px 9px;
+  background: rgba(8, 15, 16, 0.8);
+  color: #dce7da;
+  cursor: pointer;
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ForgeWorkbench__zone:hover:not(:disabled) {
+  border-color: #f0bf6b;
+  background: rgba(37, 78, 70, 0.9);
+  box-shadow: 0 0 20px rgba(91, 202, 183, 0.22);
+  transform: translateY(-2px);
+}
+
+.ForgeWorkbench__zone:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+
+.ForgeWorkbench__zone span {
+  color: #e3f2e3;
+  font: 700 13px/1.1 Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+.ForgeWorkbench__zone small {
+  color: #93aaa0;
+  font: 11px/1.1 Arial, sans-serif;
+}
+
+.ForgeWorkbench__zone--tray {
+  top: 69%;
+  left: 4%;
+  width: 20%;
+}
+.ForgeWorkbench__zone--component {
+  top: 61%;
+  left: 70%;
+  width: 25%;
+}
+
+.ForgeWorkbench__trayStrip {
+  position: absolute;
+  top: 78%;
+  left: 25%;
+  z-index: 4;
+  display: flex;
+  gap: 5px;
+  width: 49%;
+  pointer-events: none;
+}
+
+.ForgeWorkbench__ingot {
+  display: flex;
+  height: 34px;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px dashed rgba(143, 174, 160, 0.3);
+  background: rgba(8, 14, 15, 0.72);
+  color: #75817b;
+}
+
+.ForgeWorkbench__ingot.is-loaded {
+  border-style: solid;
+  background: rgba(17, 28, 27, 0.86);
+}
+
+.ForgeWorkbench__ingot b {
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 3px;
+  color: #8e9d92;
+  font: 600 10px Arial, sans-serif;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__ingot.is-loaded b {
+  color: #e1dfba;
+}
+.ForgeWorkbench__ingot small {
+  color: #89968d;
+  font: 9px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__ingot em {
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 3px;
+  color: #b8cfa9;
+  font: 9px Arial, sans-serif;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__hud {
+  position: absolute;
+  right: 3.5%;
+  bottom: 14px;
+  left: 3.5%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid rgba(213, 184, 114, 0.6);
+  padding: 11px 13px;
+  background: rgba(8, 13, 14, 0.96);
+  box-shadow: 0 0 38px rgba(224, 166, 71, 0.17);
+  animation: uf-rise 0.2s ease-out;
+}
+
+.ForgeWorkbench__hud--assembly {
+  border-color: rgba(232, 195, 118, 0.68);
+}
+
+.ForgeWorkbench__hud--quench {
+  border-color: rgba(126, 190, 196, 0.68);
+  box-shadow: 0 0 38px rgba(94, 171, 180, 0.2);
+}
+
+.ForgeWorkbench__hud--quench .ForgeWorkbench__trackTarget {
+  border-color: #a9dde0;
+  background: linear-gradient(90deg, rgba(67, 132, 138, 0.24), rgba(118, 197, 202, 0.58), rgba(67, 132, 138, 0.24));
+}
+
+.ForgeWorkbench__hud--quench .ForgeWorkbench__trackPerfect {
+  border-color: rgba(190, 244, 247, 0.72);
+  background: linear-gradient(90deg, rgba(94, 178, 186, 0.18), rgba(187, 245, 248, 0.72), rgba(94, 178, 186, 0.18));
+  box-shadow: inset 0 0 10px rgba(166, 238, 242, 0.44);
+}
+
+.ForgeWorkbench__hud--quench .ForgeWorkbench__strike.Button {
+  border-color: #91ccd0;
+  background: linear-gradient(180deg, #3d6568, #243b3d);
+  color: #d9f6f7;
+}
+
+.ForgeWorkbench__hud--quench .ForgeWorkbench__strike.Button:hover:not(.Button--disabled) {
+  background: linear-gradient(180deg, #4f7d80, #2d4a4c);
+  box-shadow: 0 0 18px rgba(129, 211, 218, 0.24);
+}
+
+.ForgeWorkbench__hudHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ForgeWorkbench__hudHead > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ForgeWorkbench__hudHead span {
+  color: #9aa79d;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.ForgeWorkbench__hudHead b {
+  overflow: hidden;
+  color: #efdb9f;
+  font: 600 15px Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__comboBadge {
+  display: flex;
+  min-width: 86px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  border: 1px solid rgba(146, 170, 156, 0.28);
+  padding: 3px 7px;
+}
+
+.ForgeWorkbench__comboBadge span {
+  color: #8e9b92;
+  font: 700 10px Arial, sans-serif;
+}
+
+.ForgeWorkbench__comboBadge b {
+  color: #c8d4c5;
+  font: 700 17px/1 Arial, sans-serif;
+}
+
+.ForgeWorkbench__comboBadge.is-warm {
+  border-color: rgba(222, 179, 94, 0.55);
+  background: rgba(92, 68, 31, 0.24);
+}
+
+.ForgeWorkbench__comboBadge.is-warm b {
+  color: #f0cd88;
+}
+
+.ForgeWorkbench__comboBadge.is-hot {
+  border-color: rgba(238, 179, 83, 0.78);
+  background: rgba(116, 76, 29, 0.36);
+  box-shadow: 0 0 14px rgba(238, 179, 83, 0.2);
+}
+
+.ForgeWorkbench__comboBadge.is-hot b {
+  color: #ffe3a0;
+}
+
+.ForgeWorkbench__forecast {
+  display: flex;
+  min-width: 96px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  border: 1px solid rgba(146, 170, 156, 0.28);
+  padding: 3px 7px;
+}
+
+.ForgeWorkbench__forecast span {
+  color: #8e9b92;
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: 0.6px;
+}
+
+.ForgeWorkbench__forecast b {
+  font: 700 15px Arial, sans-serif;
+}
+
+.ForgeWorkbench__instruction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-left: 2px solid #d7b66c;
+  padding: 2px 0 2px 8px;
+}
+
+.ForgeWorkbench__instruction span {
+  color: #f2e5c4;
+  font: 700 13px Arial, sans-serif;
+}
+
+.ForgeWorkbench__instruction em {
+  color: #c7ae72;
+  font: normal 11px Arial, sans-serif;
+}
+
+.ForgeWorkbench__sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ForgeWorkbench__sequence span {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(142, 160, 148, 0.24);
+  padding: 4px 6px;
+  background: rgba(17, 27, 26, 0.86);
+  color: #8f9d94;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__sequence span i {
+  display: grid;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  place-items: center;
+  border: 1px solid #4e5d55;
+  border-radius: 50%;
+  color: #73867c;
+  font: 700 10px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__sequence span.is-active {
+  border-color: #e0ba70;
+  background: linear-gradient(180deg, rgba(112, 82, 39, 0.8), rgba(52, 42, 25, 0.9));
+  color: #ffe7b0;
+  box-shadow: 0 0 14px rgba(224, 178, 89, 0.2);
+}
+
+.ForgeWorkbench__sequence span.is-active i {
+  border-color: #e8c47c;
+  color: #ffe9b4;
+}
+
+.ForgeWorkbench__sequence span.is-done {
+  border-color: rgba(115, 156, 119, 0.4);
+  color: #9fba9e;
+}
+
+.ForgeWorkbench__sequence span.is-done i {
+  border-color: #6d946f;
+  color: #b7d5b2;
+}
+
+.ForgeWorkbench__anvilActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ForgeWorkbench__anvilAction {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgba(195, 160, 101, 0.42);
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #27302b, #171e1c);
+  color: #f0dfb5;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.ForgeWorkbench__anvilAction:hover:not(:disabled) {
+  border-color: #e0bd78;
+  background: linear-gradient(180deg, #4d432b, #2a2b22);
+  box-shadow: 0 0 16px rgba(226, 181, 93, 0.22);
+}
+
+.ForgeWorkbench__anvilAction:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ForgeWorkbench__anvilAction b {
+  color: #f7e7bd;
+  font: 700 12px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.8px;
+}
+
+.ForgeWorkbench__anvilAction small {
+  overflow: hidden;
+  color: #9c9e8c;
+  font: 10px Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__anvilHint {
+  color: #bda66f;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__trackLabels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -3px;
+}
+
+.ForgeWorkbench__trackLabels span {
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.7px;
+}
+
+.ForgeWorkbench__trackLabels .is-good {
+  color: #9fc58d;
+}
+
+.ForgeWorkbench__trackLabels .is-perfect {
+  color: #f8e29a;
+}
+
+.ForgeWorkbench__feedback {
+  position: absolute;
+  top: 48%;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  color: #e7dfbd;
+  font: 700 17px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 2px;
+  text-align: center;
+  text-shadow: 0 0 14px currentColor;
+  pointer-events: none;
+  animation: uf-feedback 0.7s ease-out both;
+}
+
+.ForgeWorkbench__feedback.is-2 {
+  color: #ffe28f;
+}
+
+.ForgeWorkbench__feedback.is-1 {
+  color: #b7dd9d;
+}
+
+.ForgeWorkbench__feedback.is-0 {
+  color: #d9a46a;
+}
+
+.ForgeWorkbench__feedback.is--1 {
+  color: #ef8161;
+}
+
+.ForgeWorkbench__track {
+  position: relative;
+  height: 30px;
+  overflow: hidden;
+  border: 1px solid #4f5e54;
+  background:
+    repeating-linear-gradient(90deg, #0d1313 0, #0d1313 9.4%, #222b25 10%),
+    #0d1313;
+}
+
+.ForgeWorkbench__trackTarget {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-right: 1px solid #cfdd98;
+  border-left: 1px solid #cfdd98;
+  background: linear-gradient(90deg, rgba(82, 136, 82, 0.24), rgba(177, 198, 114, 0.62), rgba(82, 136, 82, 0.24));
+}
+
+.ForgeWorkbench__trackPerfect {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-right: 1px solid rgba(234, 255, 181, 0.72);
+  border-left: 1px solid rgba(234, 255, 181, 0.72);
+  background: linear-gradient(90deg, rgba(178, 213, 112, 0.16), rgba(238, 255, 174, 0.72), rgba(178, 213, 112, 0.16));
+  box-shadow: inset 0 0 10px rgba(221, 255, 157, 0.46);
+}
+
+.ForgeWorkbench__trackNeedle {
+  position: absolute;
+  top: -3px;
+  width: 4px;
+  height: 36px;
+  background: #fff2bb;
+  box-shadow: 0 0 12px #eac96e;
+  will-change: left;
+}
+
+.ForgeWorkbench__reveal {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(220, 192, 126, 0.72);
+  padding: 14px 28px 16px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(224, 174, 79, 0.24), transparent 64%),
+    rgba(8, 13, 14, 0.95);
+  box-shadow: 0 0 48px rgba(227, 177, 82, 0.24);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: uf-reveal 3s ease-out both;
+}
+
+.ForgeWorkbench__reveal::before {
+  position: absolute;
+  z-index: -1;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 200, 112, 0.16), transparent 64%);
+  content: '';
+}
+
+.ForgeWorkbench__reveal > span {
+  color: #b9aa86;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.ForgeWorkbench__revealArt {
+  display: grid;
+  width: 126px;
+  height: 126px;
+  place-items: center;
+}
+
+.ForgeWorkbench__revealArt img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 16px rgba(244, 192, 99, 0.42));
+}
+
+.ForgeWorkbench__reveal > b {
+  max-width: 460px;
+  overflow: hidden;
+  color: #ffe8b8;
+  font: 600 20px Georgia, serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__reveal > em {
+  color: #d5a456;
+  font: normal 21px/1 Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.ForgeWorkbench__reveal > em small {
+  color: #bdb18e;
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+.ForgeWorkbench__revealStats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 460px;
+}
+
+.ForgeWorkbench__revealStats i {
+  display: inline-flex;
+  gap: 4px;
+  border: 1px solid rgba(187, 169, 125, 0.28);
+  padding: 2px 6px;
+  color: #e4dab8;
+  font: normal 11px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__revealStats span {
+  color: #9d9580;
+}
+
+.ForgeWorkbench__revealAffix {
+  max-width: 500px;
+  color: #d9b36c;
+  font: 11px/1.3 Arial, sans-serif;
+  text-align: center;
+}
+
+
+
+.ForgeWorkbench__trackTicks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 4.7%, rgba(223, 235, 203, 0.18) 5%);
+}
+
+.ForgeWorkbench__trackFoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ForgeWorkbench__countdown {
+  position: relative;
+  display: block;
+  min-width: 130px;
+  flex: 1;
+  height: 20px;
+  overflow: hidden;
+  border: 1px solid #4d5647;
+  background: #0b0f0f;
+}
+
+.ForgeWorkbench__countdown i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #4a6d4e, #9cb06b, #e0a854);
+  transition: width 0.22s linear;
+}
+
+.ForgeWorkbench__countdown em {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  color: #eaf0cf;
+  font: 700 12px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__countdown.is-low {
+  border-color: rgba(224, 108, 77, 0.7);
+  animation: uf-low-time 0.7s ease-in-out infinite alternate;
+}
+
+.ForgeWorkbench__countdown.is-low i {
+  background: linear-gradient(90deg, #8f3227, #e26443);
+}
+
+.ForgeWorkbench__pips {
+  display: flex;
+  gap: 5px;
+}
+
+.ForgeWorkbench__pips i {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid #4e594d;
+  border-radius: 50%;
+  color: #889789;
+  font: 12px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__pips i[data-result='1'],
+.ForgeWorkbench__pips i[data-result='2'] {
+  border-color: #bca55f;
+  color: #f4d68b;
+}
+
+.ForgeWorkbench__pips i[data-result='-1'] {
+  border-color: #9a5e4b;
+  color: #ea8c69;
+}
+
+.ForgeWorkbench__strike.Button {
+  min-width: 168px;
+  height: 34px;
+  border: 1px solid #d8b96e;
+  background: linear-gradient(180deg, #70643e, #3a3d2c);
+  color: #ffefb8;
+  font: 700 13px Arial, sans-serif;
+  letter-spacing: 0.9px;
+}
+
+.ForgeWorkbench__strike.Button:hover:not(.Button--disabled) {
+  background: linear-gradient(180deg, #8b7746, #494830);
+  box-shadow: 0 0 18px rgba(235, 198, 108, 0.24);
+}
+
+.ForgeWorkbench__parts {
+  display: flex;
+  gap: 8px;
+}
+
+.ForgeWorkbench__part {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px dashed rgba(157, 184, 158, 0.38);
+  padding: 8px 9px;
+  background: rgba(22, 34, 32, 0.84);
+  color: #b9c6b6;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.ForgeWorkbench__part:hover {
+  border-color: #dfc37a;
+  background: rgba(52, 65, 48, 0.92);
+  transform: translateY(-1px);
+}
+
+.ForgeWorkbench__part span {
+  overflow: hidden;
+  color: #e3e5c7;
+  font: 700 14px Arial, sans-serif;
+  letter-spacing: 0.7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__part small {
+  color: #8e9f91;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.ForgeWorkbench__part.is-target {
+  border-style: solid;
+  border-color: #f0bf6b;
+  background: rgba(121, 84, 37, 0.94);
+  box-shadow: 0 0 22px rgba(236, 174, 75, 0.38);
+  animation: uf-pulse 1.1s ease-in-out infinite alternate;
+}
+
+.ForgeWorkbench__part.is-target span {
+  color: #fff0bc;
+}
+
+.ForgeWorkbench__hintChip {
+  color: #9ba99c;
+  font: 11px Arial, sans-serif;
+}
+
+.ForgeWorkbench__bar {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid #45564a;
+  background: #0b0f10;
+}
+
+.ForgeWorkbench__bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #50695a, #acb573, #f0ab54);
+  box-shadow: 0 0 10px rgba(159, 185, 115, 0.45);
+  transition: width 0.5s linear;
+}
+
+.ForgeWorkbench__progressValue {
+  color: #e3d59b;
+  font: 700 15px Arial, sans-serif;
+}
+
+.ForgeWorkbench__hud--processing small {
+  color: #9aa79d;
+  font: 12px Arial, sans-serif;
+}
+
+.ForgeWorkbench__console {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid rgba(151, 190, 179, 0.16);
+  padding: 8px 13px;
+  background: rgba(5, 9, 10, 0.44);
+}
+
+.ForgeWorkbench__consoleCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ForgeWorkbench__consoleCopy span {
+  overflow: hidden;
+  color: #b6b8aa;
+  font: 13px/1.3 Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__consoleCopy em {
+  overflow: hidden;
+  color: #d2c793;
+  font: normal 12px Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__consoleActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ForgeWorkbench__ghost.Button {
+  min-width: 118px;
+  border: 1px solid rgba(155, 178, 160, 0.24);
+  background: #17201f;
+  color: #c1cbbc;
+  font: 700 13px Arial, sans-serif;
+}
+
+.ForgeWorkbench__primary.Button {
+  min-width: 226px;
+  height: 50px;
+  border: 1px solid #d8c078;
+  background: linear-gradient(180deg, #687147, #3a3f2d);
+  color: #ffefb8;
+  font: 700 13px Arial, sans-serif;
+  letter-spacing: 0.8px;
+  box-shadow: inset 0 1px rgba(255, 235, 184, 0.2), 0 0 18px rgba(218, 179, 80, 0.14);
+}
+
+.ForgeWorkbench__primary.Button:hover:not(.Button--disabled) {
+  background: linear-gradient(180deg, #7e8754, #484d35);
+  box-shadow: inset 0 1px rgba(255, 235, 184, 0.28), 0 0 24px rgba(236, 193, 89, 0.24);
+}
+
+.ForgeWorkbench__primary.Button.Button--disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.ForgeWorkbench__book {
+  display: flex;
+  width: 392px;
+  min-width: 350px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #4e6b67;
+  background:
+    repeating-linear-gradient(0deg, rgba(32, 62, 64, 0.032) 0, rgba(32, 62, 64, 0.032) 1px, transparent 1px, transparent 23px),
+    linear-gradient(164deg, #d9e3dd, #b9cbc4);
+  color: #203032;
+  box-shadow: inset 7px 0 14px rgba(29, 60, 62, 0.12), 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.ForgeWorkbench__bookHead {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(34, 71, 72, 0.45);
+  padding: 9px 12px;
+  background: linear-gradient(180deg, #294542, #172a29);
+  color: #e9f0e4;
+}
+
+.ForgeWorkbench__bookHead > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ForgeWorkbench__bookHead span {
+  color: #9bb5ad;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.ForgeWorkbench__bookHead b {
+  color: #edf4e9;
+  font: 500 19px Georgia, serif;
+}
+
+.ForgeWorkbench__bookHead em {
+  border: 1px solid rgba(195, 222, 211, 0.24);
+  padding: 3px 7px;
+  color: #bcd2c7;
+  font: 700 11px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__filter {
+  border: 1px solid rgba(183, 216, 204, 0.28);
+  padding: 4px 7px;
+  background: rgba(225, 244, 236, 0.06);
+  color: #b7cfc3;
+  cursor: pointer;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.7px;
+}
+
+.ForgeWorkbench__filter:hover {
+  border-color: rgba(203, 232, 219, 0.6);
+  color: #e4f2e8;
+}
+
+.ForgeWorkbench__filter.is-active {
+  border-color: #a9c9b5;
+  background: rgba(159, 197, 176, 0.18);
+  color: #e8f4e8;
+}
+
+.ForgeWorkbench__tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid rgba(34, 71, 72, 0.22);
+  padding: 6px 7px;
+  background: rgba(255, 255, 245, 0.16);
+}
+
+.ForgeWorkbench__tabs button {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  padding: 5px 4px;
+  background: transparent;
+  color: #4a6661;
+  cursor: pointer;
+  font: 700 11px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.7px;
+}
+
+.ForgeWorkbench__tabs button span {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__tabs button:hover {
+  color: #243f3b;
+}
+
+.ForgeWorkbench__tabs button.is-active {
+  border-color: rgba(53, 100, 96, 0.5);
+  background: rgba(57, 111, 106, 0.17);
+  color: #1f3b37;
+}
+
+.ForgeWorkbench__tabs button.is-active svg {
+  color: #2f5f57;
+}
+
+.ForgeWorkbench__recipes {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 7px;
+}
+
+.ForgeWorkbench__recipes::-webkit-scrollbar {
+  width: 6px;
+}
+.ForgeWorkbench__recipes::-webkit-scrollbar-track {
+  background: rgba(38, 73, 70, 0.08);
+}
+.ForgeWorkbench__recipes::-webkit-scrollbar-thumb {
+  background: #769088;
+}
+
+.ForgeWorkbench__recipe {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+  border: 1px solid rgba(42, 78, 76, 0.2);
+  padding: 8px;
+  background: rgba(255, 255, 245, 0.3);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.ForgeWorkbench__recipe:hover:not(:disabled) {
+  border-color: #467a75;
+  background: rgba(255, 255, 245, 0.62);
+  transform: translateX(1px);
+}
+
+.ForgeWorkbench__recipe:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+
+.ForgeWorkbench__recipe.is-selected {
+  border-color: #765a2e;
+  background: linear-gradient(100deg, rgba(135, 100, 51, 0.3), rgba(249, 244, 222, 0.58));
+  box-shadow: inset 4px 0 #765a2e;
+}
+
+.ForgeWorkbench__recipe.is-locked .ForgeWorkbench__recipeCopy em {
+  color: #8b4e3c;
+}
+
+.ForgeWorkbench__recipeMark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  place-items: center;
+  border: 1px solid #64857e;
+  border-radius: 50%;
+  color: #2c5350;
+  background: radial-gradient(circle, #d7e4de, #9fb8b3);
+}
+
+.ForgeWorkbench__recipeMark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ForgeWorkbench__recipeCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ForgeWorkbench__recipeCopy b {
+  overflow: hidden;
+  color: #1e3031;
+  font: 600 15px Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__recipeCopy small {
+  overflow: hidden;
+  color: #4d6561;
+  font: 12px/1.3 Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__recipeCopy em {
+  overflow: hidden;
+  color: #856532;
+  font: normal 11px/1.3 Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__recipeCost {
+  color: #705027;
+  font: 700 15px Arial, sans-serif;
+  text-align: right;
+}
+
+.ForgeWorkbench__recipeCost small {
+  display: block;
+  color: #73867f;
+  font: 9px Arial, sans-serif;
+}
+
+.ForgeWorkbench__codex {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ForgeWorkbench__codexHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(52, 97, 91, 0.38);
+  padding: 8px 9px;
+  background: linear-gradient(100deg, rgba(92, 143, 129, 0.22), rgba(255, 255, 244, 0.36));
+}
+
+.ForgeWorkbench__codexHero span {
+  color: #4b6260;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.ForgeWorkbench__codexHero b {
+  display: block;
+  margin-top: 2px;
+  color: #1e3a34;
+  font: 600 18px Georgia, serif;
+}
+
+.ForgeWorkbench__codexHero em {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid #5f857b;
+  border-radius: 50%;
+  color: #2f5c52;
+  font: 700 13px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__codexStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ForgeWorkbench__codexStats i {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid rgba(52, 97, 91, 0.26);
+  padding: 4px 6px;
+  color: #5d746c;
+  font: normal 10px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__codexStats b {
+  color: #21423a;
+  font: 700 14px Arial, sans-serif;
+}
+
+.ForgeWorkbench__codexBar {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(52, 97, 91, 0.38);
+  background: rgba(22, 45, 40, 0.12);
+}
+
+.ForgeWorkbench__codexBar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #4f7f6c, #9fc58d, #d8b76e);
+  box-shadow: 0 0 8px rgba(120, 187, 155, 0.35);
+  transition: width 0.25s ease;
+}
+
+.ForgeWorkbench__codexSection {
+  border-bottom: 1px solid rgba(52, 97, 91, 0.24);
+  padding-bottom: 2px;
+  color: #4b6260;
+  font: 700 10px 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.3px;
+}
+
+.ForgeWorkbench__milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ForgeWorkbench__milestone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(52, 97, 91, 0.2);
+  padding: 4px 6px;
+  background: rgba(255, 255, 245, 0.24);
+}
+
+.ForgeWorkbench__milestone > i {
+  display: grid;
+  width: 30px;
+  height: 22px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid rgba(76, 121, 108, 0.4);
+  color: #3e665b;
+  font: 700 9px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__milestone.is-done {
+  border-color: rgba(75, 133, 93, 0.48);
+  background: rgba(117, 169, 111, 0.16);
+}
+
+.ForgeWorkbench__milestone.is-done > i {
+  border-color: #4c875e;
+  color: #2f6f45;
+}
+
+.ForgeWorkbench__milestone div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ForgeWorkbench__milestone b {
+  color: #24453c;
+  font: 600 13px Georgia, serif;
+}
+
+.ForgeWorkbench__milestone small {
+  overflow: hidden;
+  color: #5d746c;
+  font: 10px Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__milestone em {
+  color: #87672f;
+  font: normal 10px Arial, sans-serif;
+}
+
+.ForgeWorkbench__affixList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ForgeWorkbench__affix {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(52, 97, 91, 0.16);
+  padding: 4px 6px;
+  background: rgba(255, 255, 245, 0.18);
+  opacity: 0.62;
+}
+
+.ForgeWorkbench__affix.is-seen {
+  opacity: 1;
+  background: rgba(255, 255, 245, 0.34);
+}
+
+.ForgeWorkbench__affix b {
+  min-width: 106px;
+  color: #3f5b53;
+  font: 600 13px Georgia, serif;
+}
+
+.ForgeWorkbench__affix small {
+  flex: 1;
+  color: #5d746c;
+  font: 10px/1.25 Arial, sans-serif;
+}
+
+.ForgeWorkbench__affix em {
+  color: #6f5a32;
+  font: normal 10px Arial, sans-serif;
+}
+
+.ForgeWorkbench__codexRecipes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ForgeWorkbench__codexRecipe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(52, 97, 91, 0.13);
+  border-left: 3px solid rgba(52, 97, 91, 0.2);
+  padding: 3px 5px;
+  opacity: 0.58;
+}
+
+.ForgeWorkbench__codexRecipe.is-known {
+  opacity: 1;
+  background: rgba(255, 255, 245, 0.24);
+}
+
+.ForgeWorkbench__codexRecipe > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ForgeWorkbench__codexRecipe b {
+  overflow: hidden;
+  color: #24443b;
+  font: 600 12px Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__codexRecipe small {
+  color: #72877f;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.ForgeWorkbench__codexRecipe em {
+  font: 700 11px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__codexRecipe > i {
+  width: 24px;
+  color: #6c8078;
+  font: 700 10px Arial, sans-serif;
+  font-style: normal;
+  text-align: right;
+}
+
+.ForgeWorkbench__affixBadge {
+  border: 1px solid rgba(135, 103, 47, 0.4);
+  padding: 2px 5px;
+  font: normal 10px/1.3 Arial, sans-serif;
+}
+
+.ForgeWorkbench__techLock {
+  color: #8b4e3c;
+  font: normal 700 10px Arial, sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.ForgeWorkbench__empty {
+  border: 1px dashed rgba(46, 89, 82, 0.32);
+  padding: 14px 10px;
+  color: #4d6561;
+  font: 13px/1.35 Arial, sans-serif;
+  text-align: center;
+}
+
+.ForgeWorkbench__result {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid rgba(34, 71, 72, 0.24);
+  padding: 9px;
+  background: rgba(255, 255, 245, 0.16);
+}
+
+.ForgeWorkbench__result.has-item {
+  animation: uf-result-in 0.36s ease-out;
+}
+
+.ForgeWorkbench__resultArt {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  place-items: center;
+  border: 1px solid rgba(50, 88, 88, 0.33);
+  background: radial-gradient(circle at 50% 45%, rgba(178, 129, 55, 0.18), rgba(219, 231, 224, 0.54));
+  color: #56736d;
+}
+
+.ForgeWorkbench__resultArt svg {
+  width: 36px;
+  height: 36px;
+}
+
+.ForgeWorkbench__resultArt img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 8px rgba(179, 134, 61, 0.2));
+}
+
+.ForgeWorkbench__resultCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ForgeWorkbench__resultCopy > span {
+  color: #4b6260;
+  font: 700 11px/1.2 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 1.1px;
+}
+
+.ForgeWorkbench__resultCopy > b {
+  overflow: hidden;
+  color: #1e3031;
+  font: 600 15px Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__resultStars {
+  color: #a47a35;
+  font: normal 17px/1 Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.ForgeWorkbench__resultStars small {
+  color: #4b6260;
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: 0.8px;
+}
+
+.ForgeWorkbench__resultCopy > small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #526a67;
+  font: 11px/1.3 Arial, sans-serif;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ForgeWorkbench__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.ForgeWorkbench__stats i {
+  display: inline-flex;
+  gap: 5px;
+  border: 1px solid rgba(46, 82, 82, 0.25);
+  padding: 2px 5px;
+  color: #344f4b;
+  font: normal 11px Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__stats em {
+  color: #6a7f79;
+  font-style: normal;
+}
+
+.ForgeWorkbench.has-held .ForgeWorkbench__zone--tray:not(:disabled),
+.ForgeWorkbench.has-held .ForgeWorkbench__zone--component:not(:disabled) {
+  animation: uf-zone 1.5s ease-in-out infinite;
+}
+
+@keyframes uf-press {
+  from {
+    transform: rotate(-5deg) translateY(-5px);
+  }
+  to {
+    transform: rotate(3deg) translateY(9px);
+  }
+}
+
+@keyframes uf-strike {
+  0% {
+    transform: rotate(-8deg) translateY(-12px);
+  }
+  62% {
+    transform: rotate(4deg) translateY(17px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes uf-impact {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+@keyframes uf-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  24% {
+    transform: translate(-2px, 1px);
+  }
+  48% {
+    transform: translate(2px, -1px);
+  }
+  72% {
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes uf-idle-glow {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.24;
+  }
+}
+
+@keyframes uf-ambient {
+  from {
+    opacity: 0.26;
+  }
+  to {
+    opacity: 0.76;
+  }
+}
+
+@keyframes uf-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes uf-gear {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uf-steam {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.7);
+  }
+  25% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -34px) scale(1.5);
+  }
+}
+
+@keyframes uf-parts {
+  from {
+    opacity: 0.68;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uf-pulse {
+  from {
+    box-shadow: 0 0 10px rgba(236, 174, 75, 0.22);
+  }
+  to {
+    box-shadow: 0 0 26px rgba(236, 174, 75, 0.5);
+  }
+}
+
+@keyframes uf-zone {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(91, 202, 183, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(91, 202, 183, 0.34);
+  }
+}
+
+@keyframes uf-reveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+@keyframes uf-result-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(5px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes uf-scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ForgeWorkbench__ambientGlow,
+  .ForgeWorkbench__art.is-forging .ForgeWorkbench__hammer,
+  .ForgeWorkbench__art.is-processing .ForgeWorkbench__hammer,
+  .ForgeWorkbench__art.is-forging .ForgeWorkbench__spark,
+  .ForgeWorkbench__art.is-processing .ForgeWorkbench__spark,
+  .ForgeWorkbench__art.is-forging .ForgeWorkbench__gear,
+  .ForgeWorkbench__art.is-processing .ForgeWorkbench__gear,
+  .ForgeWorkbench__art.is-forging .ForgeWorkbench__steam,
+  .ForgeWorkbench__art.is-processing .ForgeWorkbench__steam,
+  .ForgeWorkbench__art.is-quenching .ForgeWorkbench__steam,
+  .ForgeWorkbench__art.is-quenching .ForgeWorkbench__ambientGlow,
+  .ForgeWorkbench__art.is-quenching .ForgeWorkbench__quenchWater,
+  .ForgeWorkbench__looseParts,
+  .ForgeWorkbench__part.is-target,
+  .ForgeWorkbench.is-striking,
+  .ForgeWorkbench__impact.is-active,
+  .ForgeWorkbench__result.has-item,
+  .ForgeWorkbench__feedback,
+  .ForgeWorkbench__countdown.is-low,
+  .ForgeWorkbench__hud,
+  .ForgeWorkbench.has-held .ForgeWorkbench__zone--tray,
+  .ForgeWorkbench.has-held .ForgeWorkbench__zone--component {
+    animation: none;
+  }
+
+  .ForgeWorkbench__reveal {
+    animation: uf-reveal-fade 3s linear forwards;
+  }
+}
+
+@keyframes uf-reveal-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  82% {
+    opacity: 1;
+  }
+}
+
+
+.ForgeWorkbench__recipeTooltip {
+  display: flex;
+  max-width: 340px;
+  flex-direction: column;
+  gap: 4px;
+  color: #ece5d4;
+}
+
+.ForgeWorkbench__recipeTooltip b {
+  color: #fff3d6;
+  font: 700 14px Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeTooltip small {
+  color: #cfc6b2;
+  font: 12px/1.35 Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeTooltip em {
+  color: #b9b09e;
+  font: 11px/1.3 Arial, sans-serif;
+  font-style: normal;
+}
+
+.ForgeWorkbench__recipeReqList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 5px;
+}
+
+.ForgeWorkbench__recipeReqList span {
+  color: #e2dac8;
+  font: 12px/1.3 Arial, sans-serif;
+}
+
+.ForgeWorkbench__recipeReqList span.is-missing,
+.ForgeWorkbench__recipeTooltip em.is-missing {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+
+.ForgeWorkbench__trayStrip {
+  flex-wrap: wrap;
+  max-height: 82px;
+  overflow-y: auto;
+}
+
+.ForgeWorkbench__ingot {
+  flex: 0 0 calc(33.333% - 4px);
+}
+
+.ForgeWorkbench__guide {
+  margin: 8px 16px 0;
+  border-left: 3px solid #b8874a;
+  padding: 7px 10px;
+  background: rgba(20, 28, 25, 0.72);
+  color: #e2d7bf;
+  font: 13px/1.35 Arial, sans-serif;
+}
+
+.ForgeWorkbench__guide.is-ready {
+  border-left-color: #71c96b;
+  background: rgba(39, 84, 35, 0.42);
+  color: #ddffd4;
+  box-shadow: 0 0 16px rgba(95, 220, 95, 0.18);
+}
+
+.ForgeWorkbench__selectedReq {
+  margin: 6px 8px 0;
+  border: 1px solid rgba(80, 60, 35, 0.3);
+  padding: 6px 8px;
+  background: rgba(255, 250, 235, 0.3);
+  color: #2f2c26;
+}
+
+.ForgeWorkbench__selectedReq > b {
+  display: block;
+  margin-bottom: 4px;
+  color: #1e1c18;
+  font: 700 13px Arial, sans-serif;
+}
+
+.ForgeWorkbench__selectedReq > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.ForgeWorkbench__selectedReq span {
+  color: #454139;
+  font: 11.5px/1.3 Arial, sans-serif;
+}
+
+.ForgeWorkbench__selectedReq span.is-missing {
+  color: #a51f18;
+  font-weight: 700;
+}
+
+.ForgeWorkbench__primary.Button.is-ready {
+  border-color: #86d47a;
+  background: linear-gradient(180deg, #4d7f43, #294522);
+  box-shadow: 0 0 20px rgba(107, 221, 99, 0.38);
+}

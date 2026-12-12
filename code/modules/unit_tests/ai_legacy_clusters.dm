@@ -23,6 +23,8 @@
 		if(istype(candidate_area, /area/space))
 			continue
 		for(var/turf/open/area_turf in get_area_turfs(candidate_area.type))
+			if(istype(area_turf, /turf/open/openspace))
+				continue
 			if(!is_station_level(area_turf.z) || area_turf.is_blocked_turf())
 				continue
 			return area_turf

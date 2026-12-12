@@ -16,6 +16,7 @@ GLOBAL_LIST_INIT(econ_bounty_department, list(
 	/datum/bounty/item/chef = ACCOUNT_SRV,
 	/datum/bounty/item/gardencook = ACCOUNT_SRV,
 	/datum/bounty/item/mining = ACCOUNT_CAR,
+	/datum/bounty/item/forge = ACCOUNT_CAR,
 	/datum/bounty/item/security = ACCOUNT_SEC,
 	/datum/bounty/item/assistant = ACCOUNT_CIV,
 	/datum/bounty/item/silly = ACCOUNT_CIV,
