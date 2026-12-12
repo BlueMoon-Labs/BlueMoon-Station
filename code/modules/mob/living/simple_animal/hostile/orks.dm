@@ -17,6 +17,7 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	can_damage_objects = FALSE
 	robust_searching = TRUE
+	stat_attack = UNCONSCIOUS
 	faction = list("orks")
 
 /mob/living/simple_animal/hostile/ork/Initialize(mapload)
