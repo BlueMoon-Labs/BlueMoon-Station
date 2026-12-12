@@ -597,14 +597,22 @@
 		/obj/item/storage/backpack/duffelbag/syndie/inteq,
 		/obj/item/storage/backpack/satchel/inteq,
 		/obj/item/storage/belt/military/inteq,
-		/obj/item/clothing/under/inteq
+		/obj/item/clothing/under/inteq,
+		/obj/item/kinetic_crusher,
+		/obj/item/gun/energy/kinetic_accelerator,
+		/obj/item/lava_staff,
+		/obj/item/hierophant_club,
+		/obj/item/clothing/suit/hooded/cloak/drake,
+		/obj/item/clothing/suit/space/hardsuit/cult,
+		/obj/item/clothing/suit/space/hardsuit/ert/paranormal/beserker/old,
+		/obj/item/clothing/suit/space/hardsuit/ert/paranormal/inquisitor/old
 	)
 
 	var/static/list/special_equip_checks = list(/obj/item/clothing/head/wizard = "check_magic_flag")
 
 	// main check
 	var/illegal_equipment = FALSE
-	var/list/equipped_items = get_equipped_items(FALSE)
+	var/list/equipped_items = get_equipped_items(FALSE) + held_items
 	var/list/obscured_slots = check_obscured_slots()
 	for(var/obj/item/I in equipped_items)
 		if(I.current_equipped_slot in obscured_slots)
