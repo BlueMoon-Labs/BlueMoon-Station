@@ -547,26 +547,42 @@ Contains:
 	mutantrace_variation = NONE
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 	var/datum/action/innate/lesser_carp_rift/teleport
+	/// Only remove the carp faction if this helmet added it.
+	var/carp_faction_added = FALSE
 
 /obj/item/clothing/head/helmet/space/hardsuit/carp/Initialize(mapload)
 	. = ..()
 	teleport = new()
 
+/obj/item/clothing/head/helmet/space/hardsuit/carp/Destroy()
+	remove_carp_effects(teleport?.owner)
+	. = ..()
+	QDEL_NULL(teleport)
+
 /obj/item/clothing/head/helmet/space/hardsuit/carp/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
-	ADD_TRAIT(user, TRAIT_HEALS_FROM_CARP_RIFTS, INNATE_TRAIT)
+	if(slot != ITEM_SLOT_HEAD || QDELETED(src))
+		return
+	ADD_TRAIT(user, TRAIT_HEALS_FROM_CARP_RIFTS, REF(src))
 	teleport.Grant(user)
 
-	if(slot == ITEM_SLOT_HEAD)
-		user.faction |= "carp"
+	if(!("carp" in user.faction))
+		user.faction += "carp"
+		carp_faction_added = TRUE
 
 /obj/item/clothing/head/helmet/space/hardsuit/carp/dropped(mob/living/carbon/human/user)
 	. = ..()
-	REMOVE_TRAIT(user, TRAIT_HEALS_FROM_CARP_RIFTS, INNATE_TRAIT)
-	if(teleport)
-		QDEL_NULL(teleport)
-	if(user.head == src)
+	remove_carp_effects(user)
+
+/obj/item/clothing/head/helmet/space/hardsuit/carp/proc/remove_carp_effects(mob/living/carbon/human/user)
+	if(!user || teleport?.owner != user)
+		return
+	REMOVE_TRAIT(user, TRAIT_HEALS_FROM_CARP_RIFTS, REF(src))
+	// Keep the action and its cooldown for the next time the helmet is deployed.
+	teleport.Remove(user)
+	if(carp_faction_added)
 		user.faction -= "carp"
+	carp_faction_added = FALSE
 
 /obj/item/clothing/suit/space/hardsuit/carp
 	name = "carp space suit"
