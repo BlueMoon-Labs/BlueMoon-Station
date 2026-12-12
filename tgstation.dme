@@ -5282,6 +5282,7 @@
 #include "modular_bluemoon\code\modules\antagonists\ships\syndicate_ships.dm"
 #include "modular_bluemoon\code\modules\antagonists\warmongers\medival_warmongers.dm"
 #include "modular_bluemoon\code\modules\antagonists\warmongers\warmongers.dm"
+#include "modular_bluemoon\code\modules\antagonists\wizard\master_spark.dm"
 #include "modular_bluemoon\code\modules\apc_arcing\apc.dm"
 #include "modular_bluemoon\code\modules\arousal\arousal_robot.dm"
 #include "modular_bluemoon\code\modules\arousal\bm_knotting.dm"
