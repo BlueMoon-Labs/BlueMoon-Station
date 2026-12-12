@@ -480,8 +480,21 @@ There are several things that need to be remembered:
 			if(arms_bound_behind_back)
 				return
 			var/species_icon = dna.species.species_worn_icon(dna.species.icon_hands, gloves.item_state || gloves.icon_state)
-			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', use_mob_overlay_icon = !species_icon)
+			var/vox_glove_state // Bluemoon ADD: Only the worn sprite changes; item icons and glove effects stay intact.
+			if(isvox(src))
+				var/static/list/yellow_vox_gloves = typecacheof(list(
+					/obj/item/clothing/gloves/color/yellow,
+					/obj/item/clothing/gloves/color/fyellow,
+					/obj/item/clothing/gloves/color/red/insulated,
+					/obj/item/clothing/gloves/color/latex,
+					/obj/item/clothing/gloves/vox/insulated,
+				))
+				species_icon = 'modular_bluemoon/icons/mob/clothing/vox/gloves.dmi'
+				vox_glove_state = is_type_in_typecache(gloves, yellow_vox_gloves) ? "gloves-vox-insulated" : "gloves-vox"
+			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', override_state = vox_glove_state, use_mob_overlay_icon = !species_icon)
 			gloves_overlay = overlays_standing[GLOVES_LAYER]
+			if(vox_glove_state)
+				gloves_overlay.color = null // Keep the yellow/black bracers even when the original gloves are tinted.
 			if(OFFSET_GLOVES in dna.species.offset_features)
 				gloves_overlay.pixel_x += dna.species.offset_features[OFFSET_GLOVES][1]
 				gloves_overlay.pixel_y += dna.species.offset_features[OFFSET_GLOVES][2]
