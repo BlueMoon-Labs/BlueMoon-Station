@@ -161,6 +161,7 @@
 		body.overlays = base_overlays + colored
 		current_effect = effect_type
 		current_color = new_color
+	body_transform = matrix(human.transform)
 	set_view(direction, clamp(zoom, MOD_HARDLIGHT_PREVIEW_MIN_ZOOM, MOD_HARDLIGHT_PREVIEW_MAX_ZOOM))
 	return TRUE
 

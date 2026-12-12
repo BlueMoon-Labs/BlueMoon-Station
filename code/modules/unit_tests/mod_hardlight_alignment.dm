@@ -90,3 +90,37 @@
 	TEST_ASSERT_EQUAL(actual.a, pose.a, "Горизонтальный масштаб превью накапливается")
 	TEST_ASSERT_EQUAL(actual.e, pose.e, "Вертикальный масштаб превью накапливается")
 	TEST_ASSERT_EQUAL(actual.f, pose.f, "Смещение превью накапливается")
+
+/datum/unit_test/mod_hardlight_preview_pose/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	effect.apply_color(COLOR_WHITE)
+	human.dna.features["character_height"] = "Tallest"
+	human.update_sprite_height()
+	human.lying = 90
+	human.update_transform(FALSE)
+	human.lying_prev = human.lying
+	var/atom/movable/screen/map_view/mod_hardlight/preview = allocate(/atom/movable/screen/map_view/mod_hardlight)
+	preview.snapshot(human, effect)
+
+	human.lying = 0
+	human.update_transform(FALSE)
+	human.lying_prev = human.lying
+	var/matrix/standing_transform = matrix(human.transform)
+	TEST_ASSERT(preview.update_preview(human, effect.color, effect.type, WEST, 2), "Не удалось обновить превью после вставания")
+	check_transform(preview.body.transform, matrix(standing_transform).Scale(2))
+	TEST_ASSERT(preview.update_preview(human, effect.color, effect.type, SOUTH, 1), "Не удалось сбросить масштаб превью после вставания")
+	check_transform(preview.body.transform, standing_transform)
+	check_transform(human.transform, standing_transform)
+
+	human.lying = 270
+	human.update_transform(FALSE)
+	human.lying_prev = human.lying
+	TEST_ASSERT(preview.update_preview(human, effect.color, effect.type, NORTH, 1), "Не удалось обновить превью после смены позы")
+	check_transform(preview.body.transform, human.transform)
+
+/datum/unit_test/mod_hardlight_preview_pose/proc/check_transform(matrix/actual, matrix/expected)
+	var/list/actual_values = list(actual.a, actual.b, actual.c, actual.d, actual.e, actual.f)
+	var/list/expected_values = list(expected.a, expected.b, expected.c, expected.d, expected.e, expected.f)
+	for(var/index in 1 to length(expected_values))
+		TEST_ASSERT_EQUAL(actual_values[index], expected_values[index], "Превью сохранило устаревший элемент [index] матрицы позы")
