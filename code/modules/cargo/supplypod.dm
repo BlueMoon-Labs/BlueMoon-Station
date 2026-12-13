@@ -82,7 +82,6 @@
 
 /obj/structure/closet/supplypod/ork
 	style = STYLE_ORK
-	bluespace = TRUE
 	explosionSize = list(0, 0, 0, 0)
 
 /obj/structure/closet/supplypod/Initialize(mapload, customStyle = FALSE)
