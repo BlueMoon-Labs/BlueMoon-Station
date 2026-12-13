@@ -50,7 +50,7 @@ def make_sprite(frame, size=8, grip='middle'):
 
 
 def poses(icon):
-    """Предпросмотр generated_inhand_icon в порядке DMI — юг, север, восток, запад."""
+    """Строит позы по ракурсам DMI: юг, север, восток, запад."""
     # Кисти human_l_hand и human_l_hand_behind из human_parts_greyscale.dmi.
     # На виде сзади отражение идёт относительно x=15, на боковых — x=15.5.
     left = []
@@ -70,7 +70,7 @@ def poses(icon):
 
 
 def mirror_hand(frames):
-    """Отражение с обменом боковых ракурсов, без переноса пикселей через край."""
+    """Отражает спрайты и меняет местами боковые ракурсы без сдвига за край."""
     right = []
     for index in (0, 1, 3, 2):
         image = ImageOps.mirror(frames[index])
