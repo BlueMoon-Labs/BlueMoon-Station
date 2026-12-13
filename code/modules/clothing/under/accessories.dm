@@ -46,7 +46,9 @@
 	mob_overlay_icon = 'icons/mob/clothing/accessories.dmi'
 	//
 	icon_state = "plasma"
-	item_state = ""	//no inhands
+	item_state = ""
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 	slot_flags = ITEM_SLOT_ACCESSORY
 	var/accessory_slot = ITEM_SLOT_ICLOTHING
 	slot_equipment_priority = list(ITEM_SLOT_ACCESSORY)
