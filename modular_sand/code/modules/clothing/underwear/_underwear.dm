@@ -4,6 +4,8 @@
 	desc = "If you're reading this, something went wrong."
 	icon = 'modular_sand/icons/mob/clothing/underwear.dmi' //if someone is willing to make proper inventory sprites that'd be very cash money
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/underwear.dmi'
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 	anthro_mob_worn_overlay = 'modular_sand/icons/mob/clothing/underwear_digi.dmi'
 	body_parts_covered = GROIN
 	permeability_coefficient = 0.9

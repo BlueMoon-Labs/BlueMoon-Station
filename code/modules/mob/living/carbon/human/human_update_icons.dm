@@ -1048,6 +1048,10 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		standing = mutable_appearance(file2use, t_state, -layer2use)
 	if(!standing)
 		return
+	if(isinhands && t_state && file2use && !icon_exists(file2use, t_state))
+		var/icon/held_sprite = generated_inhand_icon(t_state, file2use == righthand_file)
+		if(held_sprite)
+			standing.icon = held_sprite
 
 	//Get the overlays for this item when it's being worn
 	//eg: ammo counters, primed grenade flashes, etc.
@@ -1072,6 +1076,57 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 
 	return standing
 
+#define INHAND_ICON_CACHE_MAX 512
+
+/obj/item/proc/generated_inhand_icon(state, right_hand)
+	var/static/list/cache = list()
+	var/atlas = 'icons/mob/inhands/miniatures.dmi'
+	var/key = "[lefthand_file]|[state]"
+	if(!icon_exists(atlas, key))
+		return
+	var/cache_key = "[key]|[right_hand]"
+	var/icon/result = cache[cache_key]
+	if(result)
+		return result
+	var/icon/miniature = icon(atlas, key, SOUTH, 1)
+	result = new /icon()
+	for(var/facing in GLOB.cardinals)
+		var/icon/pose = new /icon(miniature)
+		// Координаты от нижнего левого угла, начиная с 1. Хват миниатюры — (6, 8).
+		var/grip_x
+		switch(facing)
+			if(SOUTH)
+				grip_x = 23
+			if(NORTH)
+				grip_x = 9
+			if(EAST)
+				grip_x = 21
+			if(WEST)
+				grip_x = 18
+		var/flip = facing == NORTH || facing == WEST
+		if(flip)
+			pose.Flip(EAST)
+		var/left = (flip ? 7 : 6) - grip_x + 1
+		// Большой палец дальней руки на пиксель выше, чем у ближней.
+		var/bottom = facing == EAST ? -3 : -2
+		pose.Crop(left, bottom, left + 31, bottom + 31)
+		if(facing == EAST)
+			pose.DrawBox(null, 1, 1, 20, 32)
+		else
+			pose.DrawBox(null, grip_x - 1, 12, grip_x, 13)
+		var/output_dir = facing
+		if(right_hand)
+			pose.Flip(EAST)
+			if(facing == EAST || facing == WEST)
+				output_dir = turn(facing, 180)
+			else
+				pose.Shift(WEST, 1)
+		result.Insert(pose, icon_state = state, dir = output_dir)
+	if(length(cache) >= INHAND_ICON_CACHE_MAX)
+		cache.Cut(1, (INHAND_ICON_CACHE_MAX / 4) + 1)
+	cache[cache_key] = result
+	return result
+#undef INHAND_ICON_CACHE_MAX
 
 /obj/item/proc/get_held_offsets()
 	var/list/L
