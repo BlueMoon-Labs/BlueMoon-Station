@@ -13,6 +13,7 @@
 /datum/unit_test/lobby_background/Destroy()
 	if(fixture_dir)
 		fdel("[fixture_dir]same.dmi")
+		fdel("[fixture_dir]duplicate.dmi")
 		fdel("[fixture_dir]NSFW/same.dmi")
 		fdel("[fixture_dir]NSFW/")
 		fdel(fixture_dir)
@@ -30,11 +31,12 @@
 	nsfw_icon.DrawBox("#ff0000", 1, 1, 1, 1)
 	TEST_ASSERT(fcopy(sfw_icon, "[fixture_dir]same.dmi"), "Не создана картинка корневого SFW-каталога")
 	TEST_ASSERT(fcopy(nsfw_icon, "[fixture_dir]NSFW/same.dmi"), "Не создана картинка вложенного NSFW-каталога")
+	TEST_ASSERT(fcopy("[fixture_dir]NSFW/same.dmi", "[fixture_dir]duplicate.dmi"), "Не создана копия NSFW-картинки в корне")
 	var/sfw_resource = fcopy_rsc("[fixture_dir]same.dmi")
 	var/nsfw_resource = fcopy_rsc("[fixture_dir]NSFW/same.dmi")
 	TEST_ASSERT(sfw_resource != nsfw_resource, "Разные картинки с одинаковым именем смешались в кэше ресурсов")
 	title._load_title_images(fixture_dir, "[fixture_dir]NSFW/")
-	TEST_ASSERT_EQUAL(length(title.sfw_images), 1, "SFW-загрузчик захватил файлы вложенного каталога")
+	TEST_ASSERT_EQUAL(length(title.sfw_images), 1, "В SFW-пул попала NSFW-картинка или её копия из корня")
 	TEST_ASSERT_EQUAL(title.sfw_images[1], sfw_resource, "В SFW-пул попала картинка из NSFW-каталога")
 	TEST_ASSERT_EQUAL(length(title.nsfw_images), 1, "NSFW-пул загружен неверно")
 	TEST_ASSERT_EQUAL(title.nsfw_images[1], nsfw_resource, "NSFW-загрузчик выбрал файл из корня")
@@ -48,6 +50,25 @@
 	TEST_ASSERT_EQUAL(length(title.sfw_images), 0, "После перечитывания в SFW-пуле остался удалённый из корня файл")
 	TEST_ASSERT_EQUAL(length(title.nsfw_images), 1, "Перечитывание SFW-пула изменило NSFW-пул")
 	TEST_ASSERT_NULL(title.current_sfw_image, "Перечитывание сохранило устаревший текущий SFW-слайд")
+
+/datum/unit_test/lobby_background/admin_nsfw/Run()
+	var/datum/controller/subsystem/title_bm/title = SStitle_bm
+	title.loading_image = null
+	title.sfw_images = list("sfw_a", "sfw_b")
+	title.nsfw_images = list("nsfw_a", "nsfw_b")
+	title.current_sfw_image = "sfw_a"
+	title.current_nsfw_image = "nsfw_a"
+	title.current_image = "nsfw_b"
+	TEST_ASSERT_EQUAL(title.get_image_for_player(TRUE, TRUE), "nsfw_b", "Закреплённый NSFW-фон скрыт при разрешённых NSFW и медиа")
+	TEST_ASSERT_EQUAL(title.get_image_for_player(TRUE, FALSE), "nsfw_a", "Закреплённая картинка обошла запрет медиа от админов")
+	TEST_ASSERT_EQUAL(title.get_image_for_player(FALSE, TRUE), "sfw_a", "Медиа от админов обошли запрет NSFW")
+	title._rotate_current_images()
+	TEST_ASSERT_EQUAL(title.get_image_for_player(FALSE, TRUE, "nsfw_a"), "sfw_b", "Личный или закреплённый NSFW-фон перекрыл SFW-ротацию")
+	title.sfw_images.Cut()
+	title._rotate_current_images()
+	TEST_ASSERT_EQUAL(title.get_image_for_player(FALSE, TRUE), 'icons/runtime/default_title.dmi', "Пустой SFW-пул открыл закреплённый NSFW-фон")
+	title.current_image = "admin_image"
+	TEST_ASSERT_EQUAL(title.get_image_for_player(FALSE, TRUE), "admin_image", "Фильтр NSFW отключил обычные медиа от админов")
 
 /datum/unit_test/lobby_background/personal_slides/Run()
 	var/datum/controller/subsystem/title_bm/title = SStitle_bm
