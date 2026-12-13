@@ -59,7 +59,7 @@
 
 /mob/living/simple_animal/hostile/blob/proc/blob_chat(msg)
 	var/spanned_message = say_quote(msg)
-	var/rendered = "<font color=\"#EE4000\"><b>\[Blob Telepathy\] [real_name]</b> [spanned_message]</font>"
+	var/rendered = "<font color=\"#EE4000\"><b>\[Телепатия блоба\] [span_speech_name(real_name)]</b> [spanned_message]</font>"
 	for(var/mob/M as anything in GLOB.mob_list)
 		if((isovermind(M) || istype(M, /mob/living/simple_animal/hostile/blob)) && M.training_origin == training_origin)
 			to_chat(M, rendered)

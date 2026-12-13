@@ -51,3 +51,42 @@
 	qdel(dog)
 	for(var/obj/item/pinpointer/ian/pinpointer as anything in pinpointers)
 		TEST_ASSERT_NULL(pinpointer.target, "Every Ian pinpointer must release a qdeleted dog synchronously")
+
+/// Очистка таблиц сигналов не пропускает каждый второй изменяемый элемент.
+/datum/unit_test/signal_destroy_releases_all_registrations/Run()
+	var/datum/unit_test_signal_listener/listener = allocate(/datum/unit_test_signal_listener)
+	var/list/emitters = list()
+	for(var/index in 1 to 4)
+		var/datum/emitter = allocate(/datum)
+		emitters += emitter
+		listener.RegisterSignal(emitter, "teardown_[index]", TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+	qdel(listener)
+	for(var/datum/emitter as anything in emitters)
+		TEST_ASSERT(!length(emitter.comp_lookup), "Удалённый слушатель остаётся в таблице одного из источников.")
+	TEST_ASSERT(!length(listener.signal_procs), "Удалённый слушатель удерживает источники.")
+
+	var/datum/emitter = allocate(/datum)
+	var/list/listeners = list()
+	for(var/index in 1 to 4)
+		var/datum/unit_test_signal_listener/receiver = allocate(/datum/unit_test_signal_listener)
+		listeners += receiver
+		receiver.RegisterSignal(emitter, "shared_teardown", TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+		receiver.RegisterSignal(emitter, "separate_teardown_[index]", TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+	qdel(emitter)
+	for(var/datum/unit_test_signal_listener/receiver as anything in listeners)
+		TEST_ASSERT(!(emitter in receiver.signal_procs), "Удалённый источник удерживается одним из слушателей.")
+
+/datum/component/unit_test_cleanup
+	dupe_mode = COMPONENT_DUPE_ALLOWED
+
+/// Каждый компонент снимает себя из списка родителя: обход исходника пропускал соседей.
+/datum/unit_test/component_destroy_releases_all_children/Run()
+	var/datum/parent = allocate(/datum)
+	var/list/components = list()
+	for(var/index in 1 to 4)
+		components += parent.AddComponent(/datum/component/unit_test_cleanup)
+	TEST_ASSERT_EQUAL(length(components), 4, "Созданы четыре отдельных компонента.")
+	qdel(parent)
+	for(var/datum/component/component as anything in components)
+		TEST_ASSERT(QDELETED(component), "Один из компонентов пропущен при удалении родителя.")
+		TEST_ASSERT_NULL(component.parent, "Компонент удерживает удалённого родителя.")

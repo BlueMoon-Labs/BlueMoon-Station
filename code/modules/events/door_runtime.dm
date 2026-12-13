@@ -1,3 +1,6 @@
+#define DOOR_RUNTIME_DURATION (90 SECONDS)
+#define SAMOSBOR_START_DELAY (15 SECONDS)
+
 /datum/round_event_control/door_runtime
 	name = "Door Runtime"
 	typepath = /datum/round_event/door_runtime
@@ -34,22 +37,28 @@
 
 /datum/round_event/door_runtime/announce()
 	if(secret_mode)
-		priority_announce("Шлюзы закрываются, вентиляция дрожит от давления: вы в ловушке. Спрячьтесь и защитите свои органы дыхания. Будьте внимательны - это не учения.", "САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР")
+		priority_announce("Через [SAMOSBOR_START_DELAY / (1 SECONDS)] секунд шлюзы закроются и из вентиляции хлынет фиолетовый газ. Спрячьтесь и защитите органы дыхания. Это не учения.", "САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР")
 		for(var/mob/listener as anything in GLOB.player_list)
 			if((listener.client?.prefs?.toggles & SOUND_MIDI) && is_station_level(listener.z))
 				listener.playsound_local(listener, 'modular_bluemoon/sound/effects/samosbor.ogg', 25, FALSE, channel = CHANNEL_EVENT_MUSIC, pressure_affected = FALSE)
-		samosbor_starts_at = world.time + 5 SECONDS
-		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 15 SECONDS)
 	else
 		priority_announce("Вредоносное программное обеспечение обнаружено в системе контроля шлюзов. Задействованы протоколы изоляции. Пожалуйста, сохраняйте спокойствие.", "ВНИМАНИЕ: УЯЗВИМОСТЬ СЕТИ.")
 
 /datum/round_event/door_runtime/start()
 	secret_mode = force_secret_mode || (triggered_randomly && prob(10))
-	end_when = CEILING(90 SECONDS / SSdirector.wait, 1) + 1
+	end_when = CEILING(DOOR_RUNTIME_DURATION / SSdirector.wait, 1) + 1
+	addtimer(CALLBACK(src, PROC_REF(reboot)), DOOR_RUNTIME_DURATION)
 	if(secret_mode)
-		samosbor_ends_at = world.time + 90 SECONDS
+		// Песня начинается в этот же тик. При тихом запуске администратором announce() пропускается.
+		samosbor_ends_at = world.time + DOOR_RUNTIME_DURATION
+		samosbor_starts_at = world.time + SAMOSBOR_START_DELAY
+		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), SAMOSBOR_START_DELAY)
+		return
+	start_lockdown(DOOR_RUNTIME_DURATION)
+
+/datum/round_event/door_runtime/proc/start_lockdown(duration)
 	// Станционных шлюзов тысячи: локдаун всех одним тиком - это секундный фриз,
-	// а по персональному таймеру на дверь - залп из тысяч колбеков в один тик через 90с.
+	// а по персональному таймеру на дверь - залп из тысяч колбеков при разблокировке.
 	// Поэтому обе волны идут одним списком через чанкованные глобальные проки,
 	// не привязанные к времени жизни события.
 	var/list/station_doors = list()
@@ -62,8 +71,7 @@
 				continue
 		station_doors += door
 	door_runtime_set_lockdown(station_doors, TRUE)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), 90 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(reboot)), 90 SECONDS)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), duration)
 	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
 	if(C)
 		C.post_status("alert", "lockdown")
@@ -86,8 +94,9 @@
 	// По два существа на живого активного игрока со станционной должностью за всё событие.
 	for(var/mob/crew_member as anything in GLOB.player_list)
 		if(crew_member.client && !crew_member.client.is_afk() && is_effective_crew_mob(crew_member))
-			samosbor_mobs_remaining += 2
+			samosbor_mobs_remaining += 1
 	samosbor_vents = get_samosbor_vents()
+	start_lockdown(samosbor_ends_at - world.time)
 	if(!length(samosbor_vents))
 		message_admins("Самосбор: на станционных уровнях не найдено вентиляций или скрабберов для выброса тумана.")
 		log_game("Samosbor: no station vents found for smoke emission.")
@@ -205,3 +214,6 @@
 
 /datum/event_admin_setup/door_runtime_secret_mode/apply_to_event(datum/round_event/door_runtime/event)
 	event.force_secret_mode = chose_secret
+
+#undef SAMOSBOR_START_DELAY
+#undef DOOR_RUNTIME_DURATION

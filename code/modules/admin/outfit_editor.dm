@@ -195,8 +195,12 @@
 			options = typesof(/obj/item/radio/headset)
 		if("wrists")
 			options = typesof(/obj/item/clothing/wrists)
-		if("shirt")
-			options = typesof(/obj/item/clothing/underwear/shirt)
+		if("shirt", "top")
+			options = list()
+			var/required_slot = slot == "top" ? ITEM_SLOT_TOP : ITEM_SLOT_SHIRT
+			for(var/obj/item/clothing/underwear/shirt/shirt_type as anything in typesof(/obj/item/clothing/underwear/shirt))
+				if(initial(shirt_type.slot_flags) & required_slot)
+					options += shirt_type
 		if("underwear")
 			options = typesof(/obj/item/clothing/underwear/briefs)
 		if("socks")

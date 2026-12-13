@@ -34,7 +34,6 @@ require only minor tweaks.
 #define ZTRAIT_SPACE_RUINS "Space Ruins"
 #define ZTRAIT_LAVA_RUINS "Lava Ruins"
 #define ZTRAIT_LAVA_JUNGLE_RUINS "Lava Jungle Ruins" //Skyrat change
-#define ZTRAIT_PACT_SIEGE "PACT Siege"
 
 #define ZTRAIT_ICE_RUINS "Ice Ruins"
 #define ZTRAIT_ICE_RUINS_UNDERGROUND "Ice Ruins Underground"
@@ -120,7 +119,6 @@ require only minor tweaks.
 	ZTRAIT_BASETURF = /turf/open/lava/smooth/lava_land_surface)
 #define ZTRAITS_REEBE list(ZTRAIT_REEBE = TRUE, ZTRAIT_BOMBCAP_MULTIPLIER = 0.5)
 #define ZTRAITS_VR list(ZTRAIT_VIRTUAL_REALITY = TRUE, ZTRAIT_AWAY = TRUE)
-#define ZTRAITS_PACT_SIEGE list(ZTRAIT_PACT_SIEGE = TRUE)
 
 #define DL_NAME "name"
 #define DL_TRAITS "traits"
@@ -139,8 +137,7 @@ require only minor tweaks.
 	DECLARE_LEVEL("CentCom", ZTRAITS_CENTCOM),\
 	DECLARE_LEVEL("CentComEvent1", ZTRAITS_CENTCOM_EVENT1),\
 	DECLARE_LEVEL("CentComEvent2", ZTRAITS_CENTCOM_EVENT2),\
-	DECLARE_LEVEL("CentComEvent3", ZTRAITS_CENTCOM_EVENT3),\
-	DECLARE_LEVEL("InteQ Siege Base", ZTRAITS_PACT_SIEGE))
+	DECLARE_LEVEL("CentComEvent3", ZTRAITS_CENTCOM_EVENT3))
 #endif
 
 // Camera lock flags

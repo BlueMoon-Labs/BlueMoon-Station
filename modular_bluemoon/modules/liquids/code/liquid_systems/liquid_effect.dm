@@ -87,15 +87,17 @@
 		var/turf/old_turf = my_turf
 		UnregisterSignal(my_turf, list(COMSIG_ATOM_ENTERED, COMSIG_TURF_MOB_FALL, COMSIG_PARENT_EXAMINE, COMSIG_TURF_MAKE_DRY))
 		UnregisterSignal(src, COMSIG_ATOM_EXPOSE_REAGENTS)
-		if(my_turf.lgroup)
+		if(my_turf?.lgroup)
 			my_turf.lgroup.remove_from_group(my_turf)
 		if(SSliquids.evaporation_queue[my_turf])
 			SSliquids.evaporation_queue -= my_turf
 		if(SSliquids.processing_fire[my_turf])
 			SSliquids.processing_fire -= my_turf
 		//Is added because it could invoke a change to neighboring liquids
-		SSliquids.add_active_turf(my_turf)
-		my_turf.liquids = null
+		if(my_turf)
+			SSliquids.add_active_turf(my_turf)
+		if(my_turf?.liquids == src)
+			my_turf.liquids = null
 		my_turf = null
 		queue_smooth_neighbors(old_turf)
 	else

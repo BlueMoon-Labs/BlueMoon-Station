@@ -15,6 +15,9 @@
 	COOLDOWN_DECLARE(bm_ready_cd)
 	var/bm_lobby_music_path = ""
 	var/bm_lobby_track_name = ""
+	/// Личный слайд: не меняет фон остальных игроков и имеет приоритет над админским медиа.
+	var/bm_lobby_image
+	COOLDOWN_DECLARE(bm_slide_cd)
 
 /mob/dead/new_player/Login()
 	. = ..()
@@ -76,7 +79,7 @@
 /mob/dead/new_player/proc/_bm_get_current_image()
 	var/show_nsfw = client?.prefs?.bm_lobby_show_nsfw || FALSE
 	var/show_admin_bg = !client?.prefs || client.prefs.bm_lobby_show_admin_bg
-	return SStitle_bm?.get_image_for_player(show_nsfw, show_admin_bg)
+	return SStitle_bm?.get_image_for_player(show_nsfw, show_admin_bg, bm_lobby_image)
 
 /mob/dead/new_player/proc/bm_hide_lobby()
 	if(!client)
@@ -107,11 +110,10 @@
 	if(!client || !bm_lobby_ready)
 		return
 	var/show_admin_bg = !client.prefs || client.prefs.bm_lobby_show_admin_bg
-	if(SStitle_bm?.current_video_payload && show_admin_bg)
+	if(!bm_lobby_image && SStitle_bm?.current_video_payload && show_admin_bg)
 		client << output(SStitle_bm.current_video_payload, "bm_lobby_browser:bm_set_background")
 		return
-	var/show_nsfw = client.prefs?.bm_lobby_show_nsfw || FALSE
-	var/img_to_send = SStitle_bm?.get_image_for_player(show_nsfw, show_admin_bg)
+	var/img_to_send = _bm_get_current_image()
 	if(!img_to_send)
 		return
 	// Картинка не изменилась (сменилось уведомление, зашёл новый игрок, админ дёрнул
@@ -215,6 +217,9 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 </div>"}
 	parts += {"<div id=\"bm-countdown-row\" style=\"display:none\">
   <span class=\"bm-countdown-label\">ДО СТАРТА</span>&nbsp;<span id=\"bm-countdown-val\">—</span>
+</div>"}
+	parts += {"<div id=\"bm-slide-controls\">
+  <a id=\"bm-next-slide\" href='?src=[R];bm_lobby_action=next_slide' title=\"Сменить фон только у себя\">СЛЕДУЮЩИЙ СЛАЙД &#9654;</a>
 </div>"}
 	parts += {"<div id=\"bm-audio-bar\">
   <div id=\"bm-audio-row\">
@@ -388,8 +393,19 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 				client << output(antag_on, "bm_lobby_browser:bm_toggle_antag")
 			return
 
+		if("next_slide")
+			if(!bm_lobby_ready || spawning || new_character || !SStitle_bm || !SSticker || SSticker.current_state <= GAME_STATE_STARTUP)
+				return
+			if(!COOLDOWN_FINISHED(src, bm_slide_cd))
+				return
+			COOLDOWN_START(src, bm_slide_cd, 2 SECONDS)
+			bm_lobby_image = SStitle_bm.get_next_image_for_player(client.prefs?.bm_lobby_show_nsfw || FALSE, client.bm_lobby_bg_rsc)
+			bm_push_background()
+			return
+
 		if("toggle_nsfw")
 			if(client?.prefs)
+				bm_lobby_image = null
 				client.prefs.bm_lobby_show_nsfw = !client.prefs.bm_lobby_show_nsfw
 				client.prefs.save_pref_var("bm_lobby_show_nsfw")
 				client << output(client.prefs.bm_lobby_show_nsfw, "bm_lobby_browser:bm_update_nsfw_indicator")
@@ -398,6 +414,7 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 
 		if("toggle_admin_bg")
 			if(client?.prefs)
+				bm_lobby_image = null
 				client.prefs.bm_lobby_show_admin_bg = !client.prefs.bm_lobby_show_admin_bg
 				client.prefs.save_pref_var("bm_lobby_show_admin_bg")
 				client << output(client.prefs.bm_lobby_show_admin_bg, "bm_lobby_browser:bm_update_admin_bg_indicator")

@@ -52,9 +52,6 @@
 /obj/effect/landmark/awaystart/Initialize(mapload)
 	. = ..()
 	var/turf/spawn_turf = get_turf(src)
-	/// PACT siege maps use /datum/gateway_destination/point/pact_siege_battle instead.
-	if(spawn_turf && is_pact_siege_level(spawn_turf.z))
-		return
 	var/datum/gateway_destination/point/current
 	for(var/datum/gateway_destination/point/D in GLOB.gateway_destinations)
 		if(D.id == id)
@@ -75,12 +72,10 @@
 
 /// Away /gateway/away destinations must respect the same calibration delay as awaystarts on that z-level.
 /proc/sync_away_gateway_calibration_wait(z)
-	if(!z || is_pact_siege_level(z))
+	if(!z)
 		return
 	var/wait = CONFIG_GET(number/gateway_delay)
 	for(var/datum/gateway_destination/point/D as anything in GLOB.gateway_destinations)
-		if(istype(D, /datum/gateway_destination/point/pact_siege_battle) || istype(D, /datum/gateway_destination/point/pact_siege_station_return))
-			continue
 		var/found = FALSE
 		for(var/turf/T as anything in D.target_turfs)
 			if(T?.z == z)

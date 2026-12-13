@@ -1,4 +1,6 @@
 /obj/item/clothing/underwear/shirt/adjustable/toggle/black_tape
+	slot_flags = ITEM_SLOT_TOP
+	alternate_worn_layer = TOP_WORN_LAYER
 	name = "Black Sticky Tape Top"
 	desc = "Идеальна для закрытия протечек."
 	icon = 'modular_bluemoon/icons/obj/clothing/tape_underwear.dmi'
@@ -9,12 +11,12 @@
 
 /obj/item/clothing/underwear/shirt/adjustable/toggle/black_tape/equipped(mob/user, slot)
 	. = ..()
-	if(slot == ITEM_SLOT_SHIRT && ishuman(user))
+	if(slot == ITEM_SLOT_TOP && ishuman(user))
 		var/mob/living/carbon/human/H = user
 		H.handle_post_sex(5, null, H)
 
 /obj/item/clothing/underwear/shirt/adjustable/toggle/black_tape/dropped(mob/user)
-	var/was_shirt = (current_equipped_slot == ITEM_SLOT_SHIRT)
+	var/was_shirt = (current_equipped_slot == ITEM_SLOT_TOP)
 	. = ..()
 	if(was_shirt && ishuman(user))
 		var/mob/living/carbon/human/H = user

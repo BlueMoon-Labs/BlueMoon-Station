@@ -1,0 +1,4 @@
+author: "BlueMoon contributors"
+delete-after: true
+changes:
+  - bugfix: "Исправлена невозможность надеть топы и бюстгальтеры в отдельный слот после разделения с футболками."

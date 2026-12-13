@@ -178,9 +178,13 @@
 	SStgui.update_uis(src)
 
 /obj/item/forbidden_book/ui_assets(mob/user)
-	return list(get_asset_datum(/datum/asset/simple/heretic_book))
+	return list(get_asset_datum(/datum/asset/simple/heretic_book), get_asset_datum(/datum/asset/json/heretic_catalog))
 
 /obj/item/forbidden_book/ui_static_data(mob/user)
+	var/datum/asset/json/heretic_catalog/catalog_asset = get_asset_datum(/datum/asset/json/heretic_catalog)
+	return list("catalog_asset" = "[catalog_asset.name].json")
+
+/obj/item/forbidden_book/proc/catalog_data()
 	var/static/list/catalog
 	if(catalog)
 		return catalog

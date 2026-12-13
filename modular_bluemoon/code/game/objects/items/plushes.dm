@@ -15,6 +15,12 @@
 	icon_state = "penguin"
 	item_state = "penguin"
 
+/obj/item/toy/plush/bm/snow_leopard
+	name = "Плюшевый ирбис"
+	desc = "Мягкий снежный барс с пятнистой шёрсткой, огромными тёмными глазками и пушистым хвостом. Поднятая лапка с чёрными подушечками словно просит об объятиях."
+	icon_state = "snow_leopard"
+	item_state = "snow_leopard"
+
 /obj/item/toy/plush/bm/shark
 	name = "Shark Plushie"
 	desc = "A soft shark plushie for soft men. Mostly known as 'Blahaj', but some call it 'The IKEA shark'."

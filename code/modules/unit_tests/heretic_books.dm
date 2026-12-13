@@ -119,7 +119,14 @@
 /datum/unit_test/heretic_book_ui_assets/Run()
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
 	var/list/assets = book.ui_assets()
-	TEST_ASSERT_EQUAL(length(assets), 1, "Книга должна передавать один набор ресурсов.")
+	TEST_ASSERT_EQUAL(length(assets), 2, "Книга передаёт оформление и JSON-каталог.")
+	var/datum/asset/json/heretic_catalog/catalog_asset = assets[2]
+	TEST_ASSERT(istype(catalog_asset), "Каталог передаётся отдельным JSON-ассетом.")
+	var/datum/asset_cache_item/catalog_file = SSassets.cache["[catalog_asset.name].json"]
+	TEST_ASSERT_NOTNULL(catalog_file, "Файл каталога зарегистрирован.")
+	var/list/received_catalog = json_decode(file2text(catalog_file.resource))
+	var/list/expected_catalog = book.catalog_data()
+	TEST_ASSERT_EQUAL(json_encode(received_catalog), json_encode(expected_catalog), "Файл содержит полный каталог без потери описаний и рецептов.")
 	var/datum/asset/simple/heretic_book/book_assets = assets[1]
 	TEST_ASSERT(istype(book_assets), "TGUI ожидает экземпляр набора ресурсов, а не путь типа.")
 	var/list/mappings = book_assets.get_url_mappings()
@@ -205,7 +212,11 @@
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	var/mob/living/reader = heretic.owner.current
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data(reader)
+	var/list/transport_data = book.ui_static_data(reader)
+	TEST_ASSERT(length(json_encode(transport_data)) < 1024, "TGUI должен получать имя ассета, а не многомегабайтный каталог.")
+	TEST_ASSERT_NULL(transport_data["knowledge"], "Описания знаний не должны ехать внутри сообщения TGUI.")
+	TEST_ASSERT(SSassets.cache[transport_data["catalog_asset"]], "JSON-каталог должен быть зарегистрирован в транспорте ассетов.")
+	var/list/static_data = book.catalog_data()
 	var/list/data = book.ui_data(reader)
 	var/list/catalog_knowledge = static_data["knowledge"]
 	var/expected_knowledge = length(GLOB.heretic_start_knowledge) + length(GLOB.heretic_side_knowledge)

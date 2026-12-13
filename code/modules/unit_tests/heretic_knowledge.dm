@@ -172,7 +172,7 @@
 	var/obj/item/forbidden_book/replacement = allocate(/obj/item/forbidden_book)
 	var/list/replacement_data = replacement.ui_data(first.owner.current)
 	TEST_ASSERT_EQUAL(replacement_data["points"], 7, "Уничтожение книги не уничтожает прогресс.")
-	var/list/static_data = replacement.ui_static_data(first.owner.current)
+	var/list/static_data = replacement.catalog_data()
 	var/list/paths = static_data["paths"]
 	TEST_ASSERT_EQUAL(length(paths), length(GLOB.heretic_paths), "Статический каталог новой книги содержит все пути.")
 	for(var/list/path_data as anything in paths)

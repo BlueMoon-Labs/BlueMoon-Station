@@ -483,7 +483,7 @@ export class ChatRenderer {
     const compiled = compileHighlightSets(sets);
     this.highlightSoundEnabled = compiled.some(set => set.sound);
     const signature = compiled
-      .map(set => set.regex.source + '/' + set.regex.flags + '/' + set.color)
+      .map(set => `${set.regex}/${set.color}/${set.speechOnly}`)
       .join('\n');
     this.highlightSets = compiled;
     if (signature !== this.highlightSignature) {
@@ -537,7 +537,7 @@ export class ChatRenderer {
   }
 
   highlightMessage(message, node) {
-    if (message.avoidHighlighting) {
+    if (message.avoidHighlighting || !this.highlightSets.length) {
       return false;
     }
     const { matched, sound } = applyHighlights(node, this.highlightSets,
@@ -565,18 +565,14 @@ export class ChatRenderer {
 
   /** Совпал бы набор со звуком; для склейки, где узел не строится. */
   messageWouldHighlight(message) {
-    if (message.avoidHighlighting) {
-      return false;
-    }
-    const soundSets = this.highlightSets.filter(set => set.sound);
-    if (!soundSets.length) {
+    if (message.avoidHighlighting || !this.highlightSoundEnabled) {
       return false;
     }
     const node = createHighlightProbeNode(message);
     if (!node) {
       return false;
     }
-    return applyHighlights(node, soundSets).matched;
+    return applyHighlights(node, this.highlightSets, undefined, false).sound;
   }
 
   playHighlightSound() {

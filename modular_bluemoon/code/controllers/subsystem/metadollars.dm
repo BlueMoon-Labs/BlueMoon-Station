@@ -618,8 +618,6 @@ SUBSYSTEM_DEF(metadollars)
 			lines += "Цели антагониста: <b>[E["antag"]]</b> М$"
 		if(E["voucher"])
 			lines += "Получено обменом: <b>[E["voucher"]]</b> М$"
-		if(E["pact_siege"])
-			lines += "Протокол осады InteQ/ПАКТ: <b>[E["pact_siege"]]</b> М$"
 		if(E["relief"])
 			lines += "Вход в пустой отдел: <b>[E["relief"]]</b> М$"
 		if(E["ruin_vip"])

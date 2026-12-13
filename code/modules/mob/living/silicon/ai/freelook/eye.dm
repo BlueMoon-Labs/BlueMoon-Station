@@ -315,17 +315,21 @@
 // MARK: SeeEmote
 // (C) Pe4henika | Возможность видеть эмоуты через камеры для ИИ
 /mob/camera/aiEye/proc/SeeEmote(mob/living/speaker, emote_message)
-    if(!relay_emote || !speaker || !ai || speaker == ai)
-        return
-    var/turf/speaker_turf = get_turf(speaker)
-    if(!speaker_turf)
-        return
-    for(var/obj/machinery/camera/cam in active_cameras)
-        if(!cam.can_use())
-            continue
-        if(speaker_turf in cam.get_visible_turfs())
-            ai.relay_emote(speaker, emote_message)
-            return
+	if(!relay_emote || !speaker || !ai || speaker == ai)
+		return
+	// Owned BORIS shells deliver their local emotes, including runechat, directly.
+	for(var/mob/living/silicon/robot/shell as anything in ai.connected_robots)
+		if(shell.can_relay_shell_emote(ai, speaker))
+			return
+	var/turf/speaker_turf = get_turf(speaker)
+	if(!speaker_turf)
+		return
+	for(var/obj/machinery/camera/cam in active_cameras)
+		if(!cam.can_use())
+			continue
+		if(speaker_turf in cam.get_visible_turfs())
+			ai.relay_emote(speaker, emote_message)
+			return
 // --
 /obj/effect/overlay/ai_detect_hud
 	name = ""

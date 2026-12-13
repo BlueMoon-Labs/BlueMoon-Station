@@ -75,6 +75,7 @@
 #define PORTED_STATION_MAPS list("Tramstation", "NorthStar", "Void Raptor", "Ice Box Station", "Blueshift", "NebulaStation", "Catwalk Station", "Wawastation", "Biodome", "Ouroboros", "Kilo Station")
 
 #include "action_button_positions.dm"
+#include "action_buttons_pinned.dm"
 #include "advanced_locator.dm"
 #include "ai_aim_prediction.dm"
 #include "ai_boss_cleanup.dm"
@@ -89,6 +90,7 @@
 #include "ai_pack_morale.dm"
 #include "ai_path_savings.dm"
 #include "ai_roundstart_shells.dm"
+#include "ai_shell_emotes.dm"
 #include "ai_target_threat.dm"
 #include "ambition_objectives.dm"
 #include "anchored_mobs.dm"
@@ -363,6 +365,7 @@
 #include "hair_style_picker_cache.dm"
 #include "healium_nerf.dm"
 #include "harddel_round_10417.dm"
+#include "harddel_round_10956.dm"
 #include "harddel_round_9813.dm"
 #include "harddel_round_9824.dm"
 #include "harddel_round_9827.dm"
@@ -525,6 +528,7 @@
 #include "lighting_update_queue.dm"
 #include "loadout_ckey_id.dm"
 #include "loadout_polychromic_colors.dm"
+#include "lobby_backgrounds.dm"
 #include "maptext_surface_budget.dm"
 #include "icon_cache_ref_reuse.dm"
 #include "light_range_cap.dm"
@@ -601,6 +605,7 @@
 #include "overlay_lighting_floor.dm"
 // #include "pills.dm"
 // #include "plantgrowth_tests.dm"
+#include "parrot_player_controls.dm"
 #include "perf_log_columns.dm"
 #include "ping_diagnostics_rows.dm"
 #include "plane_master_backdrop.dm"
@@ -666,6 +671,7 @@
 // #include "security_officer_distribution.dm"
 // #include "serving_tray.dm"
 #include "shared_list_diet.dm"
+#include "shirt_top_slots.dm"
 #include "shuttle_dock_state.dm"
 #include "shuttle_move_atmos_exposure.dm"
 #include "sight_equipment_recalc.dm"
@@ -746,6 +752,7 @@
 
 /// BLUEMOON TESTS
 #include "admin_log_viewer.dm"
+#include "admin_portals.dm"
 #include "staff_href_security.dm"
 #include "staff_ban_security.dm"
 #include "staff_sound_security.dm"
@@ -883,6 +890,7 @@
 #include "simple_animal_buckets.dm"
 #include "simple_animal_icon_states.dm"
 #include "simple_animal_nanotrasen_del_on_death.dm"
+#include "simple_animal_necromorph_death.dm"
 #include "astro_sensor.dm"
 #include "space_sectors.dm"
 #include "space_weather_effects.dm"
