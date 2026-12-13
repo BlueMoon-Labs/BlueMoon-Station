@@ -22,38 +22,47 @@
 			mannequin.equip_to_slot_if_possible(I, ITEM_SLOT_HANDS, TRUE, TRUE, TRUE, TRUE)
 
 
-	// Прод-раунд 10151: на второй стороне Insert() падал "bad icon operation", и рантайм
-	// обрывал прок ДО unset_busy_human_dummy - манекен голоформа оставался занятым, и
-	// каждый следующий выбор облика ждал его вечно. Точный триггер отказа воспроизвести
-	// не удалось (разные размеры сторон, разное число кадров, иконки из разных файлов
-	// Insert принимает - проверено юнит-тестом), поэтому защита двойная: каждая сторона
-	// снимается и вставляется под try/catch, а стороны предварительно добиваются до
-	// общего размера. Провал одной стороны стоит одной стороны, а не всего облика.
+	// Плоские снимки обрезают прозрачные края, поэтому сохраняем их смещение относительно
+	// исходного тайла и размещаем все направления на общем холсте. Иначе асимметричные
+	// детали спрайта могут сместиться или обрезаться при переключении направления.
 	var/list/captures = list()
-	var/capture_width = world.icon_size
-	var/capture_height = world.icon_size
+	var/list/capture_offsets = list()
+	var/min_x = 1
+	var/min_y = 1
+	var/max_x = world.icon_size
+	var/max_y = world.icon_size
 	for(var/direction in GLOB.cardinals)
 		mannequin.setDir(direction)
 		CHECK_TICK
 		var/icon/capture
+		var/list/icon_offsets = list("x" = 0, "y" = 0)
 		try
-			capture = getFlatIcon(mannequin)
+			capture = getFlatIcon(mannequin, icon_offsets = icon_offsets)
 		catch(var/exception/capture_error)
 			stack_trace("custom holoform: съёмка стороны [direction] не удалась: [capture_error]")
 		CHECK_TICK
 		if(!capture)
 			continue
 		captures["[direction]"] = capture
-		capture_width = max(capture_width, capture.Width())
-		capture_height = max(capture_height, capture.Height())
+		var/capture_x = 1 - icon_offsets["x"]
+		var/capture_y = 1 - icon_offsets["y"]
+		capture_offsets["[direction]"] = list(capture_x, capture_y)
+		min_x = min(min_x, capture_x)
+		min_y = min(min_y, capture_y)
+		max_x = max(max_x, capture_x + capture.Width() - 1)
+		max_y = max(max_y, capture_y + capture.Height() - 1)
 
 	var/icon/combined = new
+	var/capture_width = max_x - min_x + 1
+	var/capture_height = max_y - min_y + 1
 	for(var/direction_key in captures)
 		var/icon/capture = captures[direction_key]
+		var/list/offset = capture_offsets[direction_key]
+		var/icon/aligned_capture = new
 		try
-			if(capture.Width() != capture_width || capture.Height() != capture_height)
-				capture.Crop(1, 1, capture_width, capture_height)
-			combined.Insert(capture, dir = text2num(direction_key))
+			aligned_capture.Crop(1, 1, capture_width, capture_height)
+			aligned_capture.Blend(capture, ICON_OVERLAY, offset[1] - min_x + 1, offset[2] - min_y + 1)
+			combined.Insert(aligned_capture, dir = text2num(direction_key))
 		catch(var/exception/insert_error)
 			stack_trace("custom holoform: вставка стороны [direction_key] не удалась: [insert_error]")
 		CHECK_TICK
