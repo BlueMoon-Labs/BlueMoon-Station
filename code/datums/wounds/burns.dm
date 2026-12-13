@@ -1,4 +1,5 @@
-
+#define WIRING_PER_CABLE 2
+#define WIRING_TREATMENT "Выберите повреждённую часть тела. Замените проводку мотком кабеля и нанесите одну дозу наногеля. Можно также провести операцию «Замена проводки»."
 
 // TODO: well, a lot really, but specifically I want to add potential fusing of clothing/equipment on the affected area, and limb infections, though those may go in body part code
 /datum/wound/burn
@@ -34,16 +35,7 @@
 	var/short_circuit_risk = 0      // риск короткого замыкания
 	var/internal_damage = 0         // внутренние повреждения цепей (требуют наногеля)
 	var/nanogel_active = FALSE      // Активен ли наногель на этой ране
-	var/nanogel_potency = 0         // Оставшаяся "сила" наногеля (лечебный потенциал)
 	// BLUEMOON ADD END
-
-/datum/wound/burn/wound_injury(datum/wound/burn/old_wound = null)
-	. = ..()
-	// BLUEMOON ADD START - определяем режим по типу конечности (а не расе жертвы)
-	if(limb && limb.is_robotic_limb())
-		synthetic_mode = TRUE
-		exposed_wiring = flesh_damage * 2
-		internal_damage = flesh_damage
 
 /datum/wound/burn/handle_process()
 	. = ..()
@@ -148,6 +140,14 @@
 
 // BLUEMOON ADD START - процесс обработки ожогов для синтетических конечностей (проводка + наногель)
 /datum/wound/burn/proc/handle_process_synthetic()
+	// Наногель изолирует цепи на время ремонта, даже если они уже отключились.
+	if(nanogel_active)
+		internal_damage = max(0, internal_damage - 1)
+		if(!internal_damage)
+			to_chat(victim, span_notice("Проводка полностью восстановлена ([limb.ru_name])."))
+			qdel(src)
+		return
+
 	if(strikes_to_lose_limb == 0)
 		victim.adjustToxLoss(0.3)
 		if(prob(2))
@@ -168,38 +168,6 @@
 		// Повязка временно снижает риск КЗ
 		short_circuit_risk = max(0, short_circuit_risk - 0.2)
 		limb.seep_gauze(WOUND_BURN_SANITIZATION_RATE * 0.3)
-
-	// Естественное "остывание" не восстанавливает проводку
-	if(flesh_healing > 0)
-		var/bandage_factor = (limb.current_gauze ? limb.current_gauze.splint_factor : 1)
-		flesh_damage = max(0, flesh_damage - 1)
-		exposed_wiring = max(0, exposed_wiring - bandage_factor)
-		flesh_healing = max(0, flesh_healing - bandage_factor)
-
-	if(nanogel_active && nanogel_potency > 0)
-		// Постепенное восстановление внутренних цепей
-		internal_damage = max(0, internal_damage - 0.25)
-		flesh_healing += 0.15
-		short_circuit_risk = max(0, short_circuit_risk - 0.1)
-		flesh_damage = max(0, flesh_damage - 0.1)
-
-		// Расходуем потенциал наногеля
-		nanogel_potency -= 0.25
-
-		// Визуальный эффект при активном лечении
-		if(prob(5) && nanogel_potency > 5)
-			victim.visible_message("<span class='notice'>Наногель на [limb.ru_name_v] мягко светится, восстанавливая цепи.</span>")
-
-		// Наногель закончился
-		if(nanogel_potency <= 0)
-			nanogel_active = FALSE
-			victim.visible_message("<span class='notice'>Наногель на [limb.ru_name_v] полностью исчерпан.</span>")
-
-	// Проверка на "починку": нет оголённых проводов + низкий риск КЗ + нет внутренних повреждений
-	if((flesh_damage <= 0) && (exposed_wiring <= 0) && (short_circuit_risk <= 1) && (internal_damage <= 0))
-		to_chat(victim, "<span class='green'>Повреждённая проводка на [limb.ru_name_v] полностью восстановлена!</span>")
-		qdel(src)
-		return
 
 	// Санитизация = очистка контактов от нагара/окислов
 	if(sanitization > 0)
@@ -287,6 +255,8 @@
 
 // BLUEMOON ADD START - описание для синтетических конечностей (проводка + наногель)
 /datum/wound/burn/proc/get_examine_description_synthetic(mob/user, anonymous = FALSE)
+	if(nanogel_active)
+		return span_notice("На поверхности виден светящийся наногель. Идёт восстановление проводки ([limb.ru_name]).")
 	if(strikes_to_lose_limb <= 0)
 		return "<span class='deadsay'><B>Системы управления [anonymous ? "его" : victim.ru_ego()] [limb.ru_name_v] полностью отключены.</B></span>"
 
@@ -306,21 +276,12 @@
 		if(WOUND_INFECTION_CRITICAL to INFINITY)
 			return "<span class='deadsay'><B>[limb.ru_name] представляет собой клубок обгоревших проводов с постоянными короткими замыканиями. Требуется замена проводки!</B></span>"
 
-	// Визуальные признаки активности наногеля
-	if(nanogel_active)
-		if(nanogel_potency > 8)
-			condition += ", <span class='notice'>покрыта светящимся гелем с активными нанитами</span>"
-		else if(nanogel_potency > 4)
-			condition += ", <span class='notice'>покрыта гелем, который постепенно тускнеет</span>"
-		else
-			condition += ", <span class='notice'>покрыта почти высохшим гелем</span>"
-
 	condition += "!"
 	return "<B>[condition.Join()]</B>"
 // BLUEMOON ADD END
 
 /datum/wound/burn/get_scanner_description(mob/user)
-	if(strikes_to_lose_limb == 0)
+	if(!synthetic_mode && strikes_to_lose_limb == 0)
 		var/oopsie = "Тип: [name]\nТяжесть: [severity_text()]"
 		oopsie += "<div class='ml-3'>Степень инфекции: <span class='deadsay'>Полное заражение. Конечность утрачена. Немедленно ампутируйте или аугментируйте её.</span></div>"
 		return oopsie
@@ -354,88 +315,23 @@
 	. += "</div>"
 
 /datum/wound/burn/proc/get_synthetic_scanner_description(mob/user)
-	. += "<b>▓ Диагностика синтетической конечности</b>\n"
-	. += "─────────────────────────────────\n"
-
-	// Общий статус
-	if(exposed_wiring <= 0 && short_circuit_risk <= 1 && internal_damage <= 0 && !nanogel_active)
-		. += "<span class='notice'>Статус:</span> <span class='green'>● Исправно. Ремонт завершён.</span>\n"
-	else if(nanogel_active && internal_damage > 0)
-		. += "<span class='notice'>Статус:</span> <span class='notice'>● Восстановление в процессе</span>\n"
-	else
-		. += "<span class='notice'>Статус:</span> <span class='danger'>● Требует ремонта</span>\n"
-
-	. += "─────────────────────────────────\n"
-
-	// Параметр 1: Оголённые провода
-	. += "<b>Параметр: Внешняя проводка</b>\n"
-	if(exposed_wiring <= 0)
-		. += "  <span class='notice'>Состояние:</span> <span class='green'>[exposed_wiring] ед. (Норма)</span>\n"
-	else if(exposed_wiring <= 4)
-		. += "  <span class='notice'>Состояние:</span> <span class='warning'>[exposed_wiring] ед. (Повреждена)</span>\n"
-	else
-		. += "  <span class='notice'>Состояние:</span> <span class='danger'>[exposed_wiring] ед. (Критично)</span>\n"
-	. += "  <span class='notice'>Решение:</span> <span class='notice'>Замена кабелей</span>\n"
-
-	. += "─────────────────────────────────\n"
-
-	// Параметр 2: Риск короткого замыкания
-	. += "<b>Параметр: Контакты</b>\n"
-	if(short_circuit_risk <= 1)
-		. += "  <span class='notice'>Состояние:</span> <span class='green'>[round(short_circuit_risk, 0.1)] ед. (Норма)</span>\n"
-	else if(short_circuit_risk <= 3)
-		. += "  <span class='notice'>Состояние:</span> <span class='warning'>[round(short_circuit_risk, 0.1)] ед. (Загрязнены)</span>\n"
-	else
-		. += "  <span class='notice'>Состояние:</span> <span class='danger'>[round(short_circuit_risk, 0.1)] ед. (Критично)</span>\n"
-	. += "  <span class='notice'>Решение:</span> <span class='notice'>Кислота или Мультитул</span>\n"
-
-	. += "─────────────────────────────────\n"
-
-	// Параметр 3: Внутренние повреждения цепей
-	. += "<b>Параметр: Внутренние цепи</b>\n"
-	if(internal_damage <= 0)
-		. += "  <span class='notice'>Состояние:</span> <span class='green'>[round(internal_damage, 0.1)] ед. (Норма)</span>\n"
-		if(nanogel_active)
-			. += "  <span class='notice'>Статус:</span> <span class='green'>● Наногель завершил работу</span>\n"
-	else
-		. += "  <span class='notice'>Состояние:</span> <span class='danger'>[round(internal_damage, 0.1)] ед. (Повреждены)</span>\n"
-		if(nanogel_active)
-			. += "  <span class='notice'>Статус:</span> <span class='notice'>● Наногель активен ([round(nanogel_potency, 0.1)] ед. осталось, ~[round(nanogel_potency * 4)] сек)</span>\n"
-		else
-			. += "  <span class='notice'>Статус:</span> <span class='warning'>● Требуется нанесение наногеля</span>\n"
-	. += "  <span class='notice'>Решение:</span> <span class='notice'>Наногель</span>\n"
-
-	. += "─────────────────────────────────\n"
-
-	// Рекомендации по лечению (приоритизированные)
-	. += "<b>▓ Рекомендации по ремонту</b>\n"
-	var/list/recommendations = list()
-	var/step = 1
-
+	. = "<b>Диагностика синтетической конечности</b>\n"
+	if(nanogel_active)
+		. += span_notice("Наногель восстанавливает внутренние цепи. Осталось примерно [ceil(internal_damage * SSMOBS_DT)] сек. Повторное нанесение не требуется.")
+		if(limb.burn_dam > 0)
+			. += "\nОставшиеся ожоги можно устранить мотком кабеля."
+		return . + "</div>"
+	if(strikes_to_lose_limb <= 0)
+		. += span_danger("Цепи отключены. Ремонт возможен.") + "\n"
+	. += "Повреждение внутренних цепей — [internal_damage] ед. Риск короткого замыкания — [round(short_circuit_risk, 0.1)] ед.\n"
 	if(exposed_wiring > 0)
-		recommendations += "[step]. Заменить кабели — [exposed_wiring] ед."
-		step++
-
-	if(short_circuit_risk > 1)
-		recommendations += "[step]. Очистить контакты:</span>"
-		recommendations += "   • Кислота — быстро ([round(short_circuit_risk / 1.2, 1)] применений), есть риск повреждения"
-		recommendations += "   • Мультитул — безопасно ([round(short_circuit_risk / 0.3, 1)] применений), дольше"
-		step++
-
-	if(internal_damage > 0 && exposed_wiring <= 0)
-		if(!nanogel_active)
-			recommendations += "[step]. Нанести наногель — [ceil(internal_damage / 3)] ед."
-		else
-			recommendations += "[step]. Ожидать завершения работы наногеля (~[round(nanogel_potency * 4)] сек)"
-		step++
-
-	if(recommendations.len > 0)
-		. += "[recommendations.Join("\n")]\n"
+		. += "Для замены внешней проводки потребуется [ceil(exposed_wiring / WIRING_PER_CABLE)] ед. кабеля."
+	else if(limb.threshhold_burn_passed && limb.burn_dam > limb.threshhold_passed_mindamage)
+		. += "Внешняя проводка заменена. Продолжайте устранять ожоги кабелем до нанесения наногеля."
 	else
-		. += "<span class='green'>● Дальнейшие действия не требуются</span>\n"
-
+		. += "Внешняя проводка восстановлена. Нанесите одну дозу наногеля."
 	. += "</div>"
-	return .
+
 /*
 	new burn common procs
 */
@@ -505,27 +401,46 @@
 
 // BLUEMOON ADD START - процедуры лечения для синтетических конечностей (ПРОВОДКА + НАНОГЕЛЬ)
 
+// После замены проводки моток должен попадать в обычный ремонт ожогов, в том числе пока работает гель.
+/datum/wound/burn/try_treating(obj/item/I, mob/user)
+	if(synthetic_mode && exposed_wiring <= 0 && limb?.burn_dam > 0 && istype(I, /obj/item/stack/cable_coil))
+		return FALSE
+	return ..()
+
+/datum/wound/burn/proc/can_finish_repair(mob/living/carbon/patient, obj/item/tool, mob/user)
+	if(QDELETED(src) || QDELETED(patient) || QDELETED(limb) || QDELETED(tool) || QDELETED(user))
+		return FALSE
+	if(victim != patient || limb.owner != patient || patient.get_bodypart(user.zone_selected) != limb || !limb.is_robotic_limb())
+		return FALSE
+	return !nanogel_active && user.get_active_held_item() == tool && check_armor_for_treatment(tool, user)
+
 /// Замена/восстановление проводки
 /datum/wound/burn/proc/replace_wiring(obj/item/stack/cable_coil/I, mob/user)
 	if(exposed_wiring <= 0)
-		to_chat(user, "<span class='notice'>На [limb.ru_name_v] нет оголённых проводов для замены!</span>")
+		to_chat(user, span_notice("Внешняя проводка восстановлена. Теперь нанесите наногель."))
 		return
+	var/mob/living/carbon/patient = victim
 	var/self_penalty_mult = (user == victim ? 1.3 : 1)
 	user.visible_message("<span class='notice'>[user] аккуратно заменяет повреждённые провода на [limb.ru_name_v] персонажа [victim]...</span>",
 						"<span class='notice'>Вы заменяете повреждённые провода на [user == victim ? "своей конечности" : "конечности персонажа [victim]"]...</span>")
 	if(!do_after(user, base_treat_time * self_penalty_mult, target=victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 		return
-	if(exposed_wiring <= 0) // повторная проверка после do_after
-		to_chat(user, "<span class='notice'>Проводка уже восстановлена!</span>")
+	if(!can_finish_repair(patient, I, user) || exposed_wiring <= 0)
 		return
-	user.visible_message("<span class='green'>[user] завершает замену проводки на [limb.ru_name_v] персонажа [victim].</span>",
-						"<span class='green'>Вы завершаете замену проводки.</span>")
-	I.use(1)
-	exposed_wiring = max(0, exposed_wiring - 2)
-	flesh_healing += 1.5
-	short_circuit_risk = max(0, short_circuit_risk - 0.5)
-	if(exposed_wiring <= 0)
-		victim.visible_message("<span class='notice'>Искры на [limb.ru_name_v] персонажа [victim] прекращаются.</span>")
+	var/cable_used = min(I.get_amount(), ceil(exposed_wiring / WIRING_PER_CABLE))
+	if(cable_used <= 0 || !I.use(cable_used))
+		return
+	exposed_wiring = max(0, exposed_wiring - cable_used * WIRING_PER_CABLE)
+	limb.repair_burn_with_cable(cable_used)
+	if(exposed_wiring > 0)
+		to_chat(user, span_notice("Часть проводки заменена. Нужно ещё [ceil(exposed_wiring / WIRING_PER_CABLE)] ед. кабеля."))
+		return
+	short_circuit_risk = 0
+	user.visible_message(span_notice("[user] завершает замену проводки у [victim] ([limb.ru_name])."), span_notice("Внешняя проводка заменена."))
+	if(limb.threshhold_burn_passed && limb.burn_dam > limb.threshhold_passed_mindamage)
+		to_chat(user, span_notice("Продолжайте ремонт ожогов мотком кабеля, затем нанесите наногель."))
+	else
+		to_chat(user, span_notice("Нанесите одну дозу наногеля для восстановления внутренних цепей."))
 
 /// Очистка контактов кислотой
 /datum/wound/burn/proc/clean_contacts_acid(obj/item/I, mob/user)
@@ -591,37 +506,34 @@
 		short_circuit_risk += 0.5
 		victim.visible_message("<span class='warning'>При пайке задета соседняя цепь на [limb.ru_name_v]!</span>")
 
+/datum/wound/burn/proc/ready_for_nanogel(mob/user)
+	if(exposed_wiring > 0)
+		to_chat(user, span_warning("Сначала замените внешнюю проводку. Нужно [ceil(exposed_wiring / WIRING_PER_CABLE)] ед. кабеля."))
+		return FALSE
+	if(limb.threshhold_burn_passed && limb.burn_dam > limb.threshhold_passed_mindamage)
+		to_chat(user, span_warning("Сначала устраните внешние ожоги мотком кабеля."))
+		return FALSE
+	return !nanogel_active
+
 /// Наногель для внутренних повреждений (одноразовое применение + HoT)
 /datum/wound/burn/proc/nanogel_treatment(obj/item/stack/medical/nanogel/I, mob/user)
-    // Нельзя применить, если наногель уже активен
-    if(nanogel_active)
-        to_chat(user, "<span class='notice'>Наногель уже активен на [limb.ru_name_v]!</span>")
-        return
-
-    // Сначала нужно починить внешнюю проводку
-    if(exposed_wiring > 0)
-        to_chat(user, "<span class='warning'>Сначала восстановите внешнюю проводку! Наногель не проникнет к внутренним цепям через оголённые провода.</span>")
-        return
-
-    var/self_penalty_mult = (user == victim ? 1.2 : 1)
-    user.visible_message("<span class='notice'>[user] наносит наногель на [limb.ru_name_v] персонажа [victim]...</span>",
-                        "<span class='notice'>Вы наносите наногель на [user == victim ? "свою конечность" : "конечность персонажа [victim]"]...</span>")
-    if(!do_after(user, base_treat_time * self_penalty_mult, target=victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
-        return
-
-    user.visible_message("<span class='green'>[user] завершает обработку наногелем.</span>",
-                        "<span class='green'>Вы завершаете обработку наногелем.</span>")
-    I.use(1)
-
-    // Активируем наногель с запасом прочности
-    nanogel_active = TRUE
-    nanogel_potency = 12  // ~48 тиков лечения при расходе 0.25/тик
-
-    victim.visible_message("<span class='notice'>Наногель проникает в микроповреждения цепей на [limb.ru_name_v] и начинает восстановительный процесс.</span>")
-
-    // Мгновенный небольшой эффект при нанесении
-    internal_damage = max(0, internal_damage - 1)
-    short_circuit_risk = max(0, short_circuit_risk - 0.5)
+	if(!ready_for_nanogel(user))
+		return
+	var/mob/living/carbon/patient = victim
+	var/self_penalty_mult = (user == victim ? 1.2 : 1)
+	user.visible_message(span_notice("[user] наносит наногель на повреждённые цепи у [victim] ([limb.ru_name])..."), span_notice("Вы наносите наногель на повреждённые цепи..."))
+	if(!do_after(user, base_treat_time * self_penalty_mult, target = patient, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
+		return
+	if(!can_finish_repair(patient, I, user) || !ready_for_nanogel(user) || !I.use(1))
+		return
+	nanogel_active = TRUE
+	treatable_by -= /obj/item/stack/medical/nanogel
+	short_circuit_risk = 0
+	limb.threshhold_burn_passed = FALSE
+	if(limb.burn_dam > 0)
+		to_chat(user, span_notice("Оставшиеся ожоги можно устранить мотком кабеля, пока работает наногель."))
+	treat_text = "Дождитесь завершения работы наногеля."
+	user.visible_message(span_notice("Наногель восстанавливает внутренние цепи у [victim] ([limb.ru_name])."), span_notice("Наногель начал восстанавливать цепи. Дождитесь завершения ремонта."))
 
 /datum/wound/burn/treat(obj/item/I, mob/user)
 	if(!check_armor_for_treatment(I, user))
@@ -641,6 +553,9 @@
 
 // BLUEMOON ADD START - обработка лечения для синтетических конечностей (ПРОВОДКА + НАНОГЕЛЬ)
 /datum/wound/burn/proc/treat_synthetic(obj/item/I, mob/user)
+	if(nanogel_active)
+		to_chat(user, span_notice("Наногель уже восстанавливает проводку. Дождитесь завершения ремонта."))
+		return
 
 	// Основной метод: кабели для внешней проводки
 	if(istype(I, /obj/item/stack/cable_coil))
@@ -705,7 +620,7 @@
 		ru_name = "Повреждение изоляции проводки"
 		ru_name_r = "повреждения изоляции проводки"
 		desc = "Изоляция проводов частично оплавлена, видны оголённые контакты. Риск лёгкого искрения."
-		treat_text = "Заменить повреждённые кабели, очистить контакты кислотой, затем применить наногель для внутренних цепей."
+		treat_text = WIRING_TREATMENT
 		examine_desc = "оплавлена, видны оголённые провода с лёгким искрением"
 		occur_text = "шипит от перегрева, изоляция плавится, пробегает слабая искра"
 		infestation_rate = 0.02
@@ -744,7 +659,7 @@
 		ru_name = "Критическое повреждение проводки"
 		ru_name_r = "критического повреждения проводки"
 		desc = "Множество проводов оголено и повреждено. Частые короткие замыкания, нестабильная работа сервоприводов."
-		treat_text = "Срочная замена кабелей, очистка контактов кислотой, затем наногель для внутренних цепей."
+		treat_text = WIRING_TREATMENT
 		examine_desc = "обуглена, из трещин видны искрящие пучки проводов"
 		occur_text = "вспыхивает короткими замыканиями, разбрызгивая расплавленную изоляцию"
 		infestation_rate = 0.04
@@ -784,7 +699,7 @@
 		ru_name = "Полный отказ проводки"
 		ru_name_r = "полного отказа проводки"
 		desc = "Проводка полностью выгорела. Постоянные короткие замыкания, конечность практически неработоспособна."
-		treat_text = "Полная замена кабельной системы, капитальный ремонт цепей кислотой, наногель для восстановления. Только в мастерской."
+		treat_text = WIRING_TREATMENT
 		examine_desc = "представляет собой обгоревший клубок проводов с постоянными вспышками КЗ"
 		occur_text = "взрывается каскадом коротких замыканий, разбрасывая искры и расплавленный пластик"
 		infestation_rate = 0.08
@@ -798,3 +713,6 @@
 		synthetic_mode = TRUE
 	return ..()
 // BLUEMOON ADD END
+
+#undef WIRING_TREATMENT
+#undef WIRING_PER_CABLE

@@ -287,7 +287,7 @@
 	var/allowed = FALSE
 
 	// check if we have a valid treatable tool (or, if cauteries are allowed, if we have something hot)
-	if((I.tool_behaviour == treatable_tool) || (I.tool_behaviour in also_treatable_tools) || (treatable_tool == TOOL_CAUTERY && I.get_temperature()))
+	if((treatable_tool && I.tool_behaviour == treatable_tool) || (I.tool_behaviour in also_treatable_tools) || (treatable_tool == TOOL_CAUTERY && I.get_temperature()))
 		allowed = TRUE
 	// failing that, see if we're aggro grabbing them and if we have an item that works for aggro grabs only
 	else if(user.pulling == victim && user.grab_state >= GRAB_AGGRESSIVE && check_grab_treatments(I, user))
