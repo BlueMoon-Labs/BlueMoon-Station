@@ -616,6 +616,10 @@ GLOBAL_LIST_EMPTY(cable_cut_ends)
 		return FALSE
 	if(heal_damage(burn = heal_amount, only_robotic = TRUE, only_organic = FALSE))
 		owner.update_damage_overlays()
+	if(surgical && burn_dam < damage_before)
+		// Даже после замены цепей на туловище может остаться урон выше порога.
+		burn_circuits_repaired = burn_dam >= easy_heal_threshhold
+		threshhold_burn_passed = FALSE
 	return burn_dam < damage_before
 
 #undef BURN_REPAIR_PER_CABLE

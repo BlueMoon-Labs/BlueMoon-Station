@@ -194,13 +194,19 @@
 /datum/surgery_step/replace_wires/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	if(QDELETED(surgery) || surgery.target != target || user.get_active_held_item() != tool)
 		return FALSE
-	var/datum/wound/burn/wiring = surgery.operated_wound
 	var/obj/item/bodypart/limb = surgery.operated_bodypart
 	if(QDELETED(limb) || limb.owner != target || surgery.get_target_bodypart(target, target_zone) != limb || !limb.is_robotic_limb())
 		return FALSE
-	if(QDELETED(wiring) || !istype(wiring) || !wiring.synthetic_mode || wiring.nanogel_active || wiring != limb.get_wound_type(/datum/wound/burn))
+	// За время операции ожог мог усилиться, и replace_wound() заменил исходную рану.
+	var/datum/wound/burn/wiring = limb.get_wound_type(/datum/wound/burn)
+	if(QDELETED(wiring) || !wiring.synthetic_mode || wiring.nanogel_active)
 		to_chat(user, span_notice("Замена проводки больше не требуется. Закройте панель."))
 		return TRUE
+	if(wiring != surgery.operated_wound)
+		if(surgery.operated_wound?.attached_surgery == surgery)
+			surgery.operated_wound.attached_surgery = null
+		surgery.operated_wound = wiring
+		wiring.attached_surgery = surgery
 	var/obj/item/stack/cable_coil/coil = tool
 	if(QDELETED(coil) || !istype(coil) || !coil.use(cableamount))
 		to_chat(user, span_warning("Для замены проводки нужно [cableamount] ед. кабеля."))
