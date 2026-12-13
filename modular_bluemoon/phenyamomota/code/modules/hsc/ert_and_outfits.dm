@@ -80,10 +80,17 @@
 	)
 	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
 
+/obj/item/defibrillator/compact/loaded_ert/hsc
+	name = "upgraded compact defibrillator"
+	healdisk = TRUE
+	pullshocksafely = TRUE
+	primetime = 1 SECONDS
+	timedeath = 20
+
 /datum/outfit/hsc/medic
 	name = "HSC Medic"
 	gloves = /obj/item/clothing/gloves/color/latex/nitrile/hsc
-	belt = /obj/item/defibrillator/compact/loaded_ert
+	belt = /obj/item/defibrillator/compact/loaded_ert/hsc
 	id = /obj/item/card/id/ert/hsc/medic
 	suit = /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc/medical
 	backpack_contents = list(/obj/item/storage/box/survival/centcom=1,\
@@ -128,6 +135,10 @@
 	if(visualsOnly)
 		return
 	ADD_TRAIT(H, TRAIT_SURGEON, TRAIT_GENERIC)
+
+	var/obj/item/organ/cyberimp/arm/janitor/janitor_implant = new
+	janitor_implant.set_arm_zone(BODY_ZONE_L_ARM)
+	janitor_implant.Insert(H, TRUE, FALSE)
 
 	var/obj/item/implant/mindshield/L = new
 	L.implant(H, null, 1)
