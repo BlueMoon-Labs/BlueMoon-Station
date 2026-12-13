@@ -27,7 +27,7 @@
 	name = "Box"
 	desc = "Самая обыкновенная коробка."
 	icon_state = "box"
-	item_state = "syringe_kit"
+	item_state = "box"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	resistance_flags = FLAMMABLE

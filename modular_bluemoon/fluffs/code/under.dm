@@ -129,7 +129,7 @@
 	icon_state = "monolith"
 	item_state = "monolith"
 	can_adjust = FALSE
-	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 
 /obj/item/clothing/under/donator/bm/SATT_combat_uniform

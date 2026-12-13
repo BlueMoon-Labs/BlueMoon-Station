@@ -488,6 +488,7 @@
 #include "heretic_preparation.dm"
 #include "heretic_onboarding.dm"
 #include "inducer_magazine.dm"
+#include "inhand_sprites.dm"
 #include "integrated_circuit_list_refs.dm"
 #include "interaction_contained_mobs.dm"
 #include "interaction_menu_payload.dm"
