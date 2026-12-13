@@ -1186,34 +1186,39 @@
 	set category = "AI Commands"
 	set name = "Deploy to Shell"
 
-	if(incapacitated())
+	if(!mind || deployed_shell || incapacitated())
 		return
 	if(control_disabled)
-		to_chat(src, "<span class='warning'>Wireless networking module is offline.</span>")
+		to_chat(src, span_warning("Модуль беспроводной связи отключён."))
 		return
 
-	var/list/possible = list()
+	if(!target)
+		var/list/possible = list()
+		for(var/mob/living/silicon/robot/candidate as anything in GLOB.available_ai_shells)
+			if(can_deploy_to_shell(candidate))
+				possible += candidate
+		if(!length(possible))
+			to_chat(src, span_warning("Нет доступных оболочек ИИ."))
+			return
+		if(length(possible) == 1)
+			target = possible[1]
+		else
+			target = input(src, "Какой оболочкой управлять?") as null|anything in possible
+			if(!target || QDELETED(src) || !mind || deployed_shell || incapacitated() || control_disabled)
+				return
 
-	for(var/borgie in GLOB.available_ai_shells)
-		var/mob/living/silicon/robot/R = borgie
-		if(R.shell && !R.deployed && (R.stat != DEAD) && (!R.connected_ai ||(R.connected_ai == src)))
-			possible += R
-
-	if(!LAZYLEN(possible))
-		to_chat(src, "No usable AI shell beacons detected.")
-
-	if(!target || !(target in possible)) //If the AI is looking for a new shell, or its pre-selected shell is no longer valid
-		target = input(src, "Which body to control?") as null|anything in possible
-
-	if (!target || target.stat == DEAD || target.deployed || !(!target.connected_ai ||(target.connected_ai == src)))
+	if(!(target in GLOB.available_ai_shells) || !can_deploy_to_shell(target))
+		to_chat(src, span_warning("Эта оболочка больше недоступна."))
 		return
 
-	else if(mind)
-		RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(disconnect_shell))
-		deployed_shell = target
-		target.deploy_init(src)
-		mind.transfer_to(target)
+	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(disconnect_shell))
+	deployed_shell = target
+	target.deploy_init(src)
+	mind.transfer_to(target)
 	diag_hud_set_deployed()
+
+/mob/living/silicon/ai/proc/can_deploy_to_shell(mob/living/silicon/robot/target)
+	return !QDELETED(target) && target.shell && !target.deployed && target.stat != DEAD && (!target.connected_ai || target.connected_ai == src)
 
 /datum/action/innate/deploy_shell
 	name = "Deploy to AI Shell"
