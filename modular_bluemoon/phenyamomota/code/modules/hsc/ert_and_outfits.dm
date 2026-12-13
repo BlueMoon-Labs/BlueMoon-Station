@@ -130,15 +130,12 @@
 		/obj/item/organ/cyberimp/chest/nutrimentextreme,
 		/obj/item/organ/cyberimp/chest/chem_implant,
 		/obj/item/organ/cyberimp/arm/surgery,
+		/obj/item/organ/cyberimp/arm/janitor{zone=BODY_ZONE_L_ARM},
 	)
 /datum/outfit/hsc/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	if(visualsOnly)
 		return
 	ADD_TRAIT(H, TRAIT_SURGEON, TRAIT_GENERIC)
-
-	var/obj/item/organ/cyberimp/arm/janitor/janitor_implant = new
-	janitor_implant.set_arm_zone(BODY_ZONE_L_ARM)
-	janitor_implant.Insert(H, TRUE, FALSE)
 
 	var/obj/item/implant/mindshield/L = new
 	L.implant(H, null, 1)
