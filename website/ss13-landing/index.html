@@ -4,44 +4,55 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#080b15">
-	<meta name="description" content="BlueMoon — русскоязычный сервер Space Station 13. Присоединяйтесь к экипажу, найдите свою историю и выходите на смену.">
+	<meta name="description" content="Bluemoon — русскоязычный сервер Space Station 13. Выходи на смену в туманности «Синие Луны», где НТ и Синдикат стали союзниками.">
 	<meta property="og:type" content="website">
-	<meta property="og:title" content="BlueMoon — твоя смена начинается здесь">
-	<meta property="og:description" content="Русскоязычный сервер Space Station 13. Место на орбите уже ждёт.">
+	<meta property="og:title" content="Bluemoon — Space Station 13">
+	<meta property="og:description" content="Вступай в экипаж научно-исследовательской авангардной космической станции ПАКТа в туманности «Синие Луны». Русскоязычный сервер Space Station 13.">
 	<meta property="og:url" content="https://ss-13.ru/">
-	<title>BlueMoon — твоя смена начинается здесь</title>
+	<title>Bluemoon — Space Station 13</title>
 	<link rel="canonical" href="https://ss-13.ru/">
 	<link rel="icon" type="image/svg+xml" href="assets/favicon.v1.svg">
-	<link rel="preconnect" href="https://cdn.ss-13.ru" crossorigin>
-	<link rel="stylesheet" href="assets/styles.v1.css">
+	<link rel="stylesheet" href="assets/styles.v2.css">
+	<script src="assets/controls.v2.js" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#main">К основному содержимому</a>
+	<div class="space" aria-hidden="true"><div></div></div>
+	<audio id="music" src="assets/clown.wmv.ogg" preload="none" loop></audio>
 	<div class="site-shell">
 		<header class="topbar">
-			<a class="wordmark" href="/" aria-label="BlueMoon — главная">
+			<a class="wordmark" href="/" aria-label="Bluemoon — главная">
 				<span class="wordmark-mark" aria-hidden="true">
 					<svg viewBox="0 0 38 38" fill="none">
 						<path d="M26.6 26.8A14.8 14.8 0 0 1 11.2 6.4 15.5 15.5 0 1 0 32 27.2c-1.7.3-3.5.2-5.4-.4Z" fill="currentColor"/>
 						<path d="m27 6 .9 2.7 2.7.9-2.7.9L27 13.2l-.9-2.7-2.7-.9 2.7-.9L27 6Z" fill="#DDFB9B"/>
 					</svg>
 				</span>
-				<span class="wordmark-type">BLUE<span>MOON</span></span>
+				<span class="wordmark-type">Bluemoon</span>
 			</a>
 
 			<div class="topbar-meta">
-				<span class="status-dot" aria-hidden="true"></span>
-				<span>РУССКОЯЗЫЧНЫЙ СЕРВЕР</span>
+				<button id="motion" type="button" hidden>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="resume" d="m7 5 11 7-11 7Z"/></svg>
+				</button>
+				<button id="sound" type="button" aria-pressed="false" hidden>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="playing" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+					<span>Звук</span>
+				</button>
 			</div>
 		</header>
 
 		<main id="main" class="hero">
 			<section class="hero-copy" aria-labelledby="hero-title">
-				<p class="eyebrow"><span>SPACE STATION 13</span><span class="eyebrow-divider" aria-hidden="true"></span><span>BLUE MOON</span></p>
+				<p class="eyebrow"><span>SPACE STATION 13</span><span class="eyebrow-divider" aria-hidden="true"></span><span>РУССКИЙ СЕРВЕР · 18+</span></p>
 
-				<h1 id="hero-title">Станция ждёт.<br><span>И ты ей нужен.</span></h1>
+				<h1 id="hero-title">Bluemoon</h1>
 
-				<p class="hero-description">Новая история — на расстоянии одного клика. Присоединяйся к экипажу BlueMoon и найди своё место среди звёзд.</p>
+				<div class="hero-description">
+					<p>Твоя смена начинается на научно-исследовательской авангардной космической станции ПАКТа в туманности <strong>«Синие Луны»</strong>.</p>
+					<p>Эксперимент с блюспейс-кристаллами открыл аномалию «Синие Луны» — проход в пятое измерение, где мысли обретают форму. Там учёные создали космопорт. Через его врата экспедиции уходят в другие вселенные.</p>
+					<p><strong class="allies">Nanotrasen (НТ) и Синдикат</strong> — союзники по ПАКТу. Их общий враг — наёмники <strong class="enemy">ИнтеКью (InteQ)</strong>.</p>
+				</div>
 
 				<div class="actions">
 					<div class="play-group">
@@ -64,33 +75,26 @@
 						</a>
 						<a class="button button-secondary" href="https://wiki.ss-13.ru/" target="_blank" rel="noopener noreferrer">
 							<svg class="community-icon wiki-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h5.1c1.2 0 2.2 1 2.2 2.2v11c0-1.2-1-2.2-2.2-2.2H4v-11Zm16 0h-5.1c-1.2 0-2.2 1-2.2 2.2v11c0-1.2 1-2.2 2.2-2.2H20v-11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.6v11.1" stroke="currentColor" stroke-width="1.5"/></svg>
-							<span>Википедия</span>
+							<span>Вики</span>
 							<svg class="button-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</a>
 					</div>
 				</div>
-
-				<div class="hero-note">
-					<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 17.2 6v4.8c0 3.1-2.5 5.5-7.2 7-4.7-1.5-7.2-3.9-7.2-7V6L10 2.5Z" stroke="currentColor" stroke-width="1.35"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					<span>Своя команда. Своя история. Своя станция.</span>
-				</div>
 			</section>
 
-			<div class="hero-art" role="img" aria-label="Голубоватая Луна в глубоком космосе">
+			<div class="hero-art" role="group" aria-label="Голубоватая Луна в глубоком космосе">
 				<div class="art-glow" aria-hidden="true"></div>
 				<div class="orbit orbit-one" aria-hidden="true"><span></span></div>
 				<div class="orbit orbit-two" aria-hidden="true"></div>
 				<div class="planet-halo" aria-hidden="true"></div>
 				<div class="planet" aria-hidden="true"><img src="assets/luna.v1.webp" alt="" fetchpriority="high"></div>
-				<div class="planet-index" aria-hidden="true"><span>ЛУНА</span><i></i><span>01 / 01</span></div>
-				<div class="coordinate coordinate-top" aria-hidden="true">BLUEMOON<br><span>46° 32′ 12.8″ N</span></div>
-				<div class="coordinate coordinate-bottom" aria-hidden="true"><span class="coordinate-line"></span>ОДНА СМЕНА — ЦЕЛАЯ ВСЕЛЕННАЯ</div>
+				<div class="planet-index">Дата основания ПАКТ - 2022.12.12</div>
+				<div class="coordinate coordinate-top" aria-hidden="true">ТУМАННОСТЬ<br><span>«СИНИЕ ЛУНЫ»</span></div>
 			</div>
 		</main>
 
 		<footer class="footer">
-			<span class="footer-brand">BLUE<span>MOON</span><b> · </b>SPACE STATION 13</span>
-			<span class="image-credit">Лунная поверхность — NASA / JPL / USGS</span>
+			<a class="image-credit" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2747763740" target="_blank" rel="noopener noreferrer">Параллакс — NanoTrasen / tgstation ↗</a>
 		</footer>
 	</div>
 </body>

@@ -56,35 +56,59 @@
 }
 
 html {
-	min-width: 320px;
 	min-height: 100%;
 	background: var(--background);
 	scroll-behavior: smooth;
 }
 
 body {
-	min-width: 320px;
 	min-height: 100vh;
+	overflow-x: clip;
 	margin: 0;
 	color: var(--foreground);
 	background-color: var(--background);
-	background-image:
-		linear-gradient(180deg, rgb(6 9 18 / 10%), rgb(6 9 18 / 45%)),
-		url("stars.v1.webp"),
-		radial-gradient(ellipse at 74% 46%, #121c33 0, #0b1020 40%, #080b15 78%);
-	background-position: center, center 43%, center;
-	background-size: auto, 1200px 933px, cover;
+	background-image: radial-gradient(ellipse at 74% 46%, #182949, #0b1020 45%, #060911 80%);
 	font-size: 15px;
 	font-weight: 500;
 }
 
-body::before {
+.space {
 	position: fixed;
-	z-index: 0;
 	inset: 0;
-	background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(178 203 241 / 1.1%) 4px);
-	content: "";
+	overflow: hidden;
 	pointer-events: none;
+	mask-image: linear-gradient(90deg, rgb(0 0 0 / 38%) 25%, #000 70%);
+}
+
+/* Три слоя Space Station 13 Parallax от NanoTrasen. Сдвиг на ширину тайла даёт бесшовный цикл. */
+.space::before,
+.space > div,
+.space::after {
+	content: "";
+	position: absolute;
+	inset: 0 -480px 0 0;
+	background: url('space-bg.webp') repeat;
+	animation: drift 60s linear infinite;
+}
+
+.space > div {
+	background-image: url('stars-bg.webp');
+	animation-duration: 30s;
+}
+
+.space::after {
+	background-image: url('specs-bg.webp');
+	animation-duration: 15s;
+}
+
+@keyframes drift {
+	to { transform: translateX(-480px); }
+}
+
+.space.paused::before,
+.space.paused > div,
+.space.paused::after {
+	animation-play-state: paused;
 }
 
 a {
@@ -92,7 +116,7 @@ a {
 	text-decoration: none;
 }
 
-a:focus-visible {
+:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 5px;
 }
@@ -150,19 +174,12 @@ a:focus-visible {
 	height: 100%;
 }
 
-.wordmark-type,
-.footer-brand {
-	font-size: 14px;
+.wordmark-type {
+	font-size: 20px;
 	font-weight: 700;
-	letter-spacing: .16em;
+	letter-spacing: -.025em;
 }
 
-.wordmark-type > span,
-.footer-brand > span {
-	color: #abb8d2;
-}
-
-.topbar-meta,
 .eyebrow,
 .planet-index,
 .coordinate {
@@ -179,13 +196,39 @@ a:focus-visible {
 	color: #adb6c9;
 }
 
-.status-dot {
-	position: relative;
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: var(--accent);
-	box-shadow: 0 0 11px rgb(200 243 156 / 70%);
+.topbar-meta button:not([hidden]) {
+	display: inline-flex;
+	min-width: 42px;
+	height: 42px;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	border: 1px solid rgb(182 197 226 / 22%);
+	border-radius: 10px;
+	background: rgb(11 18 35 / 85%);
+	color: #e5e9f2;
+	font: 700 13px Manrope, sans-serif;
+	cursor: pointer;
+}
+
+#sound {
+	padding-inline: 15px;
+}
+
+.topbar-meta button:hover,
+.topbar-meta button[aria-pressed="true"] {
+	color: var(--accent);
+	border-color: currentColor;
+}
+
+.topbar-meta svg {
+	width: 18px;
+	height: 18px;
+}
+
+[aria-pressed="false"] .playing,
+[aria-pressed="true"] .muted {
+	display: none;
 }
 
 .hero {
@@ -201,14 +244,14 @@ a:focus-visible {
 .hero-copy {
 	position: relative;
 	z-index: 2;
-	padding: 4px 0 22px 22px;
+	padding: 44px 0 48px 22px;
 }
 
 .eyebrow {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	margin: 0 0 25px;
+	margin: 0 0 16px;
 	color: #a8b3cb;
 }
 
@@ -225,22 +268,35 @@ a:focus-visible {
 h1 {
 	max-width: 650px;
 	margin: 0;
-	font-size: clamp(46px, 4.6vw, 64px);
+	font-size: clamp(58px, 7.2vw, 100px);
 	font-weight: 700;
-	letter-spacing: -.075em;
+	letter-spacing: -.055em;
 	line-height: 1.12;
 }
 
-h1 > span {
+.hero-description {
+	max-width: 490px;
+	margin: 23px 0 30px;
+	color: #c6cede;
+	font-size: 15px;
+	line-height: 1.65;
+	text-wrap: pretty;
+}
+
+.hero-description p {
+	margin: 0 0 14px;
+}
+
+.hero-description strong {
+	color: #edf5ff;
+}
+
+.hero-description .allies {
 	color: var(--accent);
 }
 
-.hero-description {
-	max-width: 450px;
-	margin: 23px 0 30px;
-	color: #a6aec0;
-	font-size: 15px;
-	line-height: 1.9;
+.hero-description .enemy {
+	color: #ffa595;
 }
 
 .actions {
@@ -248,8 +304,9 @@ h1 > span {
 }
 
 .play-group {
-	display: grid;
-	justify-items: start;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
 	gap: 12px;
 }
 
@@ -274,7 +331,7 @@ h1 > span {
 }
 
 .button-play {
-	min-width: 206px;
+	min-width: calc(50% - 5px);
 	padding: 0 21px;
 	color: #11160d;
 	background: var(--accent);
@@ -334,7 +391,7 @@ h1 > span {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 10px;
-	margin-top: 23px;
+	margin-top: 12px;
 }
 
 .button-secondary {
@@ -371,21 +428,6 @@ h1 > span {
 	width: 16px;
 	height: 16px;
 	color: #9ca7ba;
-}
-
-.hero-note {
-	display: flex;
-	align-items: center;
-	gap: 9px;
-	margin-top: 29px;
-	color: #8d98ac;
-	font-size: 11px;
-}
-
-.hero-note svg {
-	width: 18px;
-	height: 18px;
-	color: #aabe94;
 }
 
 .hero-art {
@@ -535,21 +577,6 @@ h1 > span {
 	right: 7%;
 }
 
-.coordinate-bottom {
-	bottom: 15%;
-	left: 2%;
-	display: flex;
-	align-items: center;
-	gap: 9px;
-	font-size: 8px;
-}
-
-.coordinate-line {
-	width: 30px;
-	height: 1px;
-	background: #8b98ad;
-}
-
 .footer {
 	display: flex;
 	min-height: 66px;
@@ -557,20 +584,13 @@ h1 > span {
 	justify-content: space-between;
 	gap: 16px;
 	border-top: 1px solid var(--line);
-	color: #7f8a9e;
-	font-size: 9px;
+	color: #a9b6cd;
+	font-size: 11px;
 	letter-spacing: .12em;
 }
 
-.footer-brand {
-	font-size: 9px;
-	letter-spacing: .13em;
-}
-
-.footer-brand b {
-	padding-inline: 3px;
-	color: #566177;
-	font-weight: 500;
+a.image-credit:hover {
+	color: var(--accent);
 }
 
 .image-credit {
@@ -618,19 +638,14 @@ h1 > span {
 		right: 1%;
 	}
 
-	.coordinate-bottom {
-		left: 0;
-		font-size: 7px;
-	}
-
 	.planet-index {
 		right: 0;
 	}
 }
 
-@media (max-width: 640px) {
-	body {
-		background-size: auto, 820px 637px, cover;
+@media (max-width: 740px) {
+	.space {
+		mask-image: linear-gradient(#000, rgb(0 0 0 / 35%) 20% 60%, #000);
 	}
 
 	.site-shell {
@@ -652,13 +667,11 @@ h1 > span {
 	}
 
 	.wordmark-type {
-		font-size: 12px;
+		font-size: 17px;
 	}
 
 	.topbar-meta {
 		gap: 8px;
-		font-size: 8px;
-		letter-spacing: .12em;
 	}
 
 	.hero {
@@ -669,7 +682,7 @@ h1 > span {
 	}
 
 	.hero-copy {
-		padding: 51px 0 0;
+		padding: 36px 0 0;
 	}
 
 	.eyebrow {
@@ -679,16 +692,13 @@ h1 > span {
 
 	h1 {
 		max-width: 520px;
-		font-size: clamp(43px, 11vw, 62px);
-		letter-spacing: -.075em;
+		font-size: clamp(47px, 14vw, 70px);
 		line-height: 1.15;
 	}
 
 	.hero-description {
-		max-width: 405px;
 		margin: 17px 0 22px;
-		font-size: 13px;
-		line-height: 1.8;
+		font-size: 14px;
 	}
 
 	.actions {
@@ -700,7 +710,7 @@ h1 > span {
 	}
 
 	.button-play {
-		min-width: min(100%, 230px);
+		padding-inline: 14px;
 		min-height: 55px;
 	}
 
@@ -726,14 +736,9 @@ h1 > span {
 		height: 15px;
 	}
 
-	.hero-note {
-		margin-top: 17px;
-		font-size: 10px;
-	}
-
 	.hero-art {
 		min-height: 350px;
-		margin: -3px -10px 4px;
+		margin: -3px 0 4px;
 	}
 
 	.art-glow {
@@ -772,39 +777,39 @@ h1 > span {
 		font-size: 7px;
 	}
 
-	.coordinate-bottom {
-		bottom: 11%;
-		left: 0;
-		font-size: 7px;
-	}
-
 	.footer {
 		min-height: 57px;
-		font-size: 8px;
-	}
-
-	.footer-brand {
-		font-size: 8px;
+		font-size: 10px;
 	}
 
 	.image-credit {
 		max-width: 140px;
-		text-align: right;
 		line-height: 1.5;
+	}
+
+	span.image-credit {
+		text-align: right;
 	}
 }
 
-@media (max-width: 370px) {
+@media (max-width: 390px) {
 	.site-shell {
 		width: calc(100% - 32px);
 	}
 
-	.topbar-meta {
-		font-size: 7px;
+	.byond-link {
+		gap: 6px;
+		padding: 0 3px;
+		font-size: 11px;
 	}
 
-	h1 {
-		font-size: 41px;
+	#sound {
+		padding-inline: 9px;
+	}
+
+	.eyebrow {
+		gap: 7px;
+		letter-spacing: .1em;
 	}
 
 	.button-secondary {
