@@ -120,8 +120,10 @@
 	var/sort_column = params["sort_column"] || "admin_name"
 	var/sort_order = params["sort_order"] || "ASC"
 
-	if(!start_date || !end_date)
+	if(!istext(start_date) || !istext(end_date) || !length(start_date) || !length(end_date))
 		return list("error" = "Start and end dates are required")
+	if(!istext(admin_filter) || !islist(selected_columns) || !istext(sort_column) || !istext(sort_order))
+		return list("error" = "Некорректные фильтры отчёта")
 
 	return generate_report(start_date, end_date, admin_filter, grouping, selected_columns, sort_column, sort_order)
 
@@ -164,7 +166,12 @@
 		return list("error" = "No columns selected")
 
 	var/main_query = ""
-	var/date_condition = "t.timestamp BETWEEN '[start_date]' AND '[end_date]'"
+	var/list/query_args = list("start_date" = start_date, "end_date" = end_date)
+	var/date_condition = "t.timestamp BETWEEN :start_date AND :end_date"
+	var/admin_condition = ""
+	if(length(admin_filter))
+		admin_condition = " AND a.ckey LIKE :admin_filter"
+		query_args["admin_filter"] = "%[admin_filter]%"
 
 	if(grouping == "none")
 				// Optimized query without grouping using single JOIN
@@ -177,10 +184,7 @@
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action = 'IC Issue' THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS IC_Issue_count, "
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action = 'Interaction' THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS Interaction_count "
 		main_query += "FROM [format_table_name("admin")] a LEFT JOIN [format_table_name("ticket")] t ON CAST(t.sender AS CHAR) = CAST(a.ckey AS CHAR) AND [date_condition] "
-		main_query += "WHERE a.rank != 'NEW ADMIN'"
-
-		if(admin_filter && admin_filter != "")
-			main_query += " AND a.ckey LIKE '%[admin_filter]%'"
+		main_query += "WHERE a.rank != 'NEW ADMIN'[admin_condition]"
 
 		main_query += " GROUP BY a.ckey, a.rank"
 		main_query += sql_order_clause(sort_column, sort_order, grouping)
@@ -193,6 +197,8 @@
 				period_field = "DATE_FORMAT(t.timestamp, '%Y-%m-%d')"
 			if("month")
 				period_field = "DATE_FORMAT(t.timestamp, '%Y-%m')"
+			else
+				return list("error" = "Некорректная группировка отчёта")
 
 		main_query = "SELECT [period_field] AS period_group, a.ckey AS admin_name, a.rank AS admin_rank, "
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action IN ('Rejected', 'Resolved', 'Closed', 'IC Issue') THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS Total_tickets, "
@@ -203,20 +209,17 @@
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action = 'IC Issue' THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS IC_Issue_count, "
 		main_query += "CAST(COALESCE(SUM(CASE WHEN t.action = 'Interaction' THEN 1 ELSE 0 END), 0) AS UNSIGNED) AS Interaction_count "
 		main_query += "FROM [format_table_name("admin")] a LEFT JOIN [format_table_name("ticket")] t ON CAST(t.sender AS CHAR) = CAST(a.ckey AS CHAR) AND [date_condition] "
-		main_query += "WHERE a.rank != 'NEW ADMIN'"
-
-		if(admin_filter && admin_filter != "")
-			main_query += " AND a.ckey LIKE '%[admin_filter]%'"
+		main_query += "WHERE a.rank != 'NEW ADMIN'[admin_condition]"
 
 		main_query += " GROUP BY [period_field], a.ckey, a.rank"
 		main_query += " HAVING period_group IS NOT NULL"
 		main_query += sql_order_clause(sort_column, sort_order, grouping)
 
-	var/datum/db_query/query = SSdbcore.NewQuery(main_query)
+	var/datum/db_query/query = SSdbcore.NewQuery(main_query, query_args)
 
 	if(!query.warn_execute())
 		qdel(query)
-		return list("error" = "Database query failed: [query.ErrorMsg()]")
+		return list("error" = "Не удалось выполнить запрос к базе данных")
 
 	var/list/results = list()
 	while(query.NextRow())

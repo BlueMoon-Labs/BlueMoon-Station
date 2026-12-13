@@ -114,7 +114,10 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 	if(!circuit)
 		var/list/gameodds = list(/obj/item/circuitboard/computer/arcade/battle = 50,
 								/obj/item/circuitboard/computer/arcade/orion_trail = 50,
+								/obj/item/circuitboard/computer/arcade/doom = 50,
+								/obj/item/circuitboard/computer/arcade/snake = 50,
 								/obj/item/circuitboard/computer/arcade/tetris = 50,	//Sandstorm change
+								/obj/item/circuitboard/computer/arcade/minesweeper = 50,
 								/obj/item/circuitboard/computer/arcade/amputation = 2)
 		var/thegame = pickweight(gameodds)
 		var/obj/item/circuitboard/CB = new thegame()
@@ -135,8 +138,8 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 		if(prob(0.001))
 			new /obj/item/gun/energy/pulse/prize(src)
 			visible_message("<span class='notice'>[src] dispenses.. woah, a gun! Way past cool.</span>", "<span class='notice'>You hear a chime and a shot.</span>")
-			user.client.give_award(/datum/award/achievement/misc/pulse, user)
-			return
+			user.client?.give_award(/datum/award/achievement/misc/pulse, user)
+			continue
 
 		var/prizeselect
 		if(prize_override)

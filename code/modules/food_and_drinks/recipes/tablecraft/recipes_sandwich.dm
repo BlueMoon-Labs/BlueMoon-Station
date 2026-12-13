@@ -17,6 +17,7 @@
 	subcategory = CAT_SANDWICH
 
 /datum/crafting_recipe/food/grilledcheesesandwich
+	cooking_method = COOK_GRIDDLE
 	name = "Grilled cheese sandwich"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/breadslice/plain = 2,

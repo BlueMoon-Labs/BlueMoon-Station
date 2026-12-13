@@ -1,6 +1,6 @@
 import { BooleanLike } from 'common/react';
 import { decodeHtmlEntities } from 'common/string';
-import { CSSProperties, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, CSSProperties, ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -94,6 +94,7 @@ type Preparation = {
 };
 
 export type ForbiddenLoreData = {
+  catalog_asset?: string;
   points: number;
   side_points?: number;
   total_sacrifices: number;
@@ -143,10 +144,14 @@ export type ForbiddenLoreData = {
   };
 };
 
+type LoreCatalog = Pick<ForbiddenLoreData, 'paths' | 'knowledge' | 'rituals'>;
+const LoreCatalogContext = createContext<LoreCatalog | null>(null);
+
 const useLoreBackend = () => {
   const backend = useBackend<ForbiddenLoreData>();
-  const { data } = backend;
-  if (!data.knowledge_state && !data.passive_upgrades) return backend;
+  const catalog = useContext(LoreCatalogContext);
+  const data = catalog ? { ...backend.data, ...catalog } : backend.data;
+  if (!data.knowledge_state && !data.passive_upgrades) return { ...backend, data };
   return {
     ...backend,
     data: {
@@ -223,7 +228,7 @@ const bookFontFaces = () => (['roman', 'italic'] as const).flatMap((style) => ([
   + `src:url("${resolveAsset(`heretic-garamond-${style}-${subset}.woff2`)}") format("woff2");unicode-range:${fontRanges[subset]}}`
 ))).join('');
 
-const plainText = (text?: string | null) => decodeHtmlEntities(sanitizeText((text || '').replace(/<br\s*\/?>/gi, '\n'), false, []));
+const plainText = (text?: string | null) => decodeHtmlEntities(String(sanitizeText((text || '').replace(/<br\s*\/?>/gi, '\n'), false, [])));
 
 const InfluenceSchedule = ({ hunt }: { hunt: ForbiddenLoreData['hunt'] }) => {
   const initial = hunt.influence_initial_count ?? 3;
@@ -1226,6 +1231,42 @@ const Ledger = ({ openHunt }: { openHunt: () => void }) => {
 };
 
 export const ForbiddenLoreContent = () => {
+  const { data } = useBackend<ForbiddenLoreData>();
+  const [loaded, setLoaded] = useState<{ name: string; catalog: LoreCatalog } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const assetName = data.catalog_asset;
+  useEffect(() => {
+    if (!assetName || loaded?.name === assetName) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+    setFailed(false);
+    const load = (attempt: number) => {
+      fetch(resolveAsset(assetName))
+        .then((response) => response.json())
+        .then((catalog: LoreCatalog) => {
+          if (!Array.isArray(catalog.paths) || !Array.isArray(catalog.knowledge) || !Array.isArray(catalog.rituals)) {
+            throw new Error('Invalid heretic catalog');
+          }
+          if (!cancelled) setLoaded({ name: assetName, catalog });
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (attempt < 11) timer = setTimeout(() => load(attempt + 1), 150 + attempt * 150);
+          else setFailed(true);
+        });
+    };
+    load(0);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [assetName, loaded?.name, retry]);
+  if (!assetName) return <ForbiddenLorePages />;
+  if (loaded?.name !== assetName) {
+    return <div role="status">{failed ? <>Не удалось загрузить каталог книги. <button type="button" onClick={() => setRetry((value) => value + 1)}>Повторить загрузку</button></> : 'Загрузка каталога книги…'}</div>;
+  }
+  return <LoreCatalogContext.Provider value={loaded.catalog}><ForbiddenLorePages /></LoreCatalogContext.Provider>;
+};
+
+const ForbiddenLorePages = () => {
   const { data, config, act } = useLoreBackend();
   const retargetDeadline = useMemo(() => Date.now() + data.hunt.retarget_seconds * 1000, [data.hunt]);
   const reading = useBookPresentation(config.client?.ckey);
@@ -1325,6 +1366,6 @@ export const ForbiddenLoreContent = () => {
 };
 
 export const ForbiddenLore = () => {
-  const { data } = useLoreBackend();
+  const { data } = useBackend<ForbiddenLoreData>();
   return <Window width={960} height={800} title={data.book?.title || 'Кодекс Рубцов'} theme="heretic"><Window.Content fitted><ForbiddenLoreContent /></Window.Content></Window>;
 };

@@ -330,10 +330,9 @@
 
 	id = /obj/item/card/id/nri
 	suit = /obj/item/clothing/suit/space/hardsuit/ert/alert/nri
-	//head = /obj/item/clothing/head/helmet/alt
 	uniform = /obj/item/clothing/under/rank/security/officer/nri_military
 	mask = /obj/item/clothing/mask/gas/syndicate/ds/mouth
-	glasses = /obj/item/clothing/glasses/hud/security/sunglasses
+	glasses = /obj/item/clothing/glasses/hud/security/night
 	back = /obj/item/storage/backpack/hecu/black/ert
 	belt = /obj/item/storage/belt/military/russianweb
 	ears = /obj/item/radio/headset/nri/bowman
@@ -367,10 +366,9 @@
 
 	id = /obj/item/card/id/nri
 	suit = /obj/item/clothing/suit/space/hardsuit/ert/alert/nri/adv
-	//head = /obj/item/clothing/head/helmet/alt
 	uniform = /obj/item/clothing/under/rank/security/officer/nri_military
 	mask = /obj/item/clothing/mask/gas/syndicate/ds/mouth
-	glasses = /obj/item/clothing/glasses/hud/security/sunglasses
+	glasses = /obj/item/clothing/glasses/hud/security/night
 	back = /obj/item/storage/backpack/rucksack/ert
 	belt = /obj/item/storage/belt/military/russianweb
 	ears = /obj/item/radio/headset/nri/bowman
@@ -407,7 +405,7 @@
 	head = /obj/item/clothing/head/HoS/beret/nri
 	uniform = /obj/item/clothing/under/rank/security/officer/nri_military
 	mask = /obj/item/clothing/mask/gas/syndicate/ds/mouth
-	glasses = /obj/item/clothing/glasses/hud/security/sunglasses
+	glasses = /obj/item/clothing/glasses/hud/security/night
 	back = /obj/item/storage/backpack/hecu/black/ert
 	belt = /obj/item/storage/belt/grenade/full
 	l_pocket = /obj/item/melee/transforming/energy/sword/saber

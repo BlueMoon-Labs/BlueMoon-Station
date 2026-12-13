@@ -201,6 +201,8 @@
 				return
 			if(tearSlot(M, ITEM_SLOT_SHIRT))
 				return
+			if(tearSlot(M, ITEM_SLOT_TOP))
+				return
 			if(tearSlot(M, ITEM_SLOT_UNDERWEAR))
 				return
 
@@ -212,6 +214,8 @@
 			if(tearSlot(M, ITEM_SLOT_ICLOTHING))
 				return
 			if(tearSlot(M, ITEM_SLOT_SHIRT))
+				return
+			if(tearSlot(M, ITEM_SLOT_TOP))
 				return
 			if(tearSlot(M, ITEM_SLOT_UNDERWEAR))
 				return
@@ -228,6 +232,8 @@
 			if(tearSlot(M, ITEM_SLOT_ICLOTHING))
 				return
 			if(tearSlot(M, ITEM_SLOT_SHIRT))
+				return
+			if(tearSlot(M, ITEM_SLOT_TOP))
 				return
 			if(tearSlot(M, ITEM_SLOT_UNDERWEAR))
 				return

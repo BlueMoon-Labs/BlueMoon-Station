@@ -29,11 +29,13 @@
 			else //no bodypart, we deal damage with a more general method.
 				adjustBruteLoss(damage_amount, forced = forced)
 		if(BURN)
+			var/burn_before = getFireLoss()
 			if(BP)
 				if(BP.receive_damage(0, damage_amount, wound_bonus = wound_bonus, bare_wound_bonus = bare_wound_bonus, sharpness = sharpness))
 					update_damage_overlays()
 			else
 				adjustFireLoss(damage_amount, forced = forced)
+			burn_blood(getFireLoss() - burn_before)
 		if(TOX)
 			adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
@@ -53,6 +55,12 @@
 		if(LUST_DAMAGE)
 			handle_post_sex(damage_amount, null, null)
 	return TRUE
+
+/mob/living/carbon/proc/burn_blood(damage_amount)
+	if(damage_amount <= 0 || blood_volume <= 0 || !get_blood_id() || HAS_TRAIT(src, TRAIT_NOBLOOD))
+		return
+	// Одна единица фактически полученного ожогового урона выжигает одну единицу крови.
+	blood_volume = max(blood_volume - round(damage_amount), 0)
 
 
 

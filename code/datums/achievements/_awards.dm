@@ -100,7 +100,7 @@
 
 /datum/award/score/proc/LoadHighScores()
 	var/datum/db_query/Q = SSdbcore.NewQuery(
-		"SELECT ckey,value FROM [format_table_name("achievements")] WHERE achievement_key = :achievement_key ORDER BY value DESC LIMIT 50",
+		"SELECT ckey,value FROM [format_table_name("achievements")] WHERE achievement_key = :achievement_key ORDER BY CAST(value AS SIGNED) DESC LIMIT 50",
 		list("achievement_key" = database_id)
 	)
 	if(!Q.Execute(async = TRUE))

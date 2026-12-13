@@ -14,14 +14,27 @@
  */
 
 /proc/format_table_name(table as text)
-	return CONFIG_GET(string/feedback_database) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database), "[CONFIG_GET(string/feedback_tableprefix)][table]")
 
 /proc/format_table_name_whitelist(table as text)
-	return CONFIG_GET(string/feedback_database_whitelist) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database_whitelist), "[CONFIG_GET(string/feedback_tableprefix)][table]", legacy_quoted_database = TRUE)
+
+/// Database and table are separate MariaDB identifiers. A literal backtick is doubled inside each one.
+/proc/format_qualified_sql_table(database, table, legacy_quoted_database = FALSE)
+	if(legacy_quoted_database)
+		// The whitelist database is SQL-only; existing installs could supply one already quoted name.
+		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`\\z")
+		if(quoted_identifier.Find(database))
+			database = replacetextEx(copytext(database, 2, length(database)), "``", "`")
+	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
 /*
  * Text sanitization
  */
+
+/// Truncate the user's text before generating HTML entities.
+/proc/html_encode_limited(text, max_characters)
+	return html_encode(copytext_char(text, 1, max_characters + 1))
 
 //Simply removes < and > and limits the length of the message
 /proc/strip_html_simple(t,limit=MAX_MESSAGE_LEN)
@@ -133,6 +146,13 @@
 			continue
 		cleaned += char
 	return jointext(cleaned, "")
+
+/// Only web URLs are handed off to BYOND's external link handler by browser windows.
+/proc/is_browser_web_link(url)
+	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
+		return FALSE
+	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*\\z", "i")
+	return web_url.Find(url) == 1
 
 /// Rebuilds a flat associative list with control characters stripped from every
 /// text key, so saved data keyed by user text cannot be made permanently

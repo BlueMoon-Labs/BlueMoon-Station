@@ -93,7 +93,7 @@ export const SearchSettings = () => {
       const general = GENERAL_GROUPS[field.key];
       const group = general || genital || (
         /hair|grad|eye/.test(field.key) ? 'Глаза и волосы' :
-          /mcolor|size|fuzzy|skintone/.test(field.key) ? 'Цвет тела и размер' : 'Тело'
+          /mcolor|size|height|fuzzy|skintone/.test(field.key) ? 'Цвет тела и размер' : 'Тело'
       );
       result.push({ tab: general ? 0 : 2, group, label: field.label, id: field.key, keywords: field.hint });
     }

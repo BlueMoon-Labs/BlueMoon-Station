@@ -52,6 +52,15 @@ const advTag = ['img', 'video', 'source', 'track'];
 // Attributes that are explicitly forbidden (removed even if tag is allowed)
 const defAttr = ['class', 'style'];
 
+export const sanitizeHtml = (html, options) => {
+  if (DOMPurify.isSupported) {
+    return DOMPurify.sanitize(html || '', options);
+  }
+  const text = document.createElement('span');
+  text.textContent = html || '';
+  return text.innerHTML;
+};
+
 const paperAttrs = [
   'align', 'bgcolor', 'border', 'cellpadding', 'cellspacing', 'color',
   'colspan', 'face', 'height', 'rowspan', 'size', 'start', 'valign', 'width',
@@ -113,13 +122,8 @@ const ticketLinks = {
 };
 
 export const sanitizeTicketHtml = (html, role = '') => {
-  if (!DOMPurify.isSupported) {
-    const text = document.createElement('span');
-    text.textContent = html || '';
-    return text.innerHTML;
-  }
   const links = ticketLinks[role];
-  return DOMPurify.sanitize(html || '', {
+  return sanitizeHtml(html, {
     ALLOWED_TAGS: links ? defTag.concat('a') : defTag,
     ALLOWED_ATTR: links ? paperAttrs.concat('href') : paperAttrs,
     ALLOWED_URI_REGEXP: links,
@@ -154,7 +158,7 @@ export const sanitizeText = (
     forbidAttr = [];
   }
 
-  return DOMPurify.sanitize(input, {
+  return sanitizeHtml(input, {
     ALLOWED_TAGS: tags,
     FORBID_ATTR: forbidAttr,
   });

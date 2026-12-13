@@ -27,6 +27,8 @@
 
 /datum/component/temporary_body/UnregisterFromParent()
 	UnregisterSignal(parent, COMSIG_QDELETING)
+	if(delete_on_death)
+		UnregisterSignal(parent, COMSIG_LIVING_DEATH)
 
 /**
  * Возвращает разум в прежнее тело.
@@ -36,7 +38,14 @@
 /datum/component/temporary_body/proc/on_parent_destroy()
 	SIGNAL_HANDLER
 	var/datum/mind/old_mind = old_mind_ref?.resolve()
-	var/mob/living/old_body = old_body_ref?.resolve() || old_mind.current
+	var/mob/living/old_body = old_body_ref?.resolve() || old_mind?.current
+	if(QDELETED(old_body))
+		old_body = null
+	// Death and deletion may both signal this component. Return the player once.
+	old_mind_ref = null
+	old_body_ref = null
+	if(old_body)
+		REMOVE_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 
 	if(!old_mind)
 		return
@@ -48,13 +57,10 @@
 	if(!ghost)
 		CRASH("[src], принадлежащий [parent], не смог найти призрака для возвращения в тело!")
 	ghost.mind = old_mind
-	if(old_body?.stat != DEAD)
+	if(old_body && !QDELETED(old_body) && old_body.stat != DEAD)
 		old_mind.transfer_to(old_body, force_key_move = TRUE)
 	else
 		old_mind.set_current(old_body)
-
-	if(old_body)
-		REMOVE_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 
 	old_mind = null
 	old_body = null

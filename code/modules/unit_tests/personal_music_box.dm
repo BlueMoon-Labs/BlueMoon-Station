@@ -203,3 +203,77 @@
 
 	fdel(PERSONAL_MUSIC_BOX_UPLOAD_DIR)
 	TEST_ASSERT(!fexists(stored_path), "fdel каталога загрузок, как в /world/New(), не снёс залитый трек")
+
+/datum/unit_test/personal_music_box_lyrics
+	requires_full_map = FALSE
+	var/test_ckey = "unittestmusicboxlyrics"
+
+/datum/unit_test/personal_music_box_lyrics/Destroy()
+	GLOB.personal_music_boxes_library -= test_ckey
+	return ..()
+
+/datum/unit_test/personal_music_box_lyrics/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	user.ckey = test_ckey
+	other.ckey = "unittestmusicboxlistener"
+	var/obj/item/personal_music_box/box = allocate(/obj/item/personal_music_box)
+	TEST_ASSERT(user.put_in_hands(box), "Шкатулка не легла в руки")
+	var/list/first = list("name" = "Первая", "path" = "sound/machines/ping.ogg", "length" = 1 MINUTES)
+	var/list/second = list("name" = "Вторая", "path" = "sound/ambience/ambigen1.ogg", "length" = 1 MINUTES)
+	GLOB.personal_music_boxes_library[test_ckey] = list(first, second)
+	box.load_track(first)
+	var/list/lines = list(list("time" = 0, "text" = "%Начало"), list("time" = 1.5, "text" = ";Припев"), list("time" = 20, "text" = "Финал"))
+	var/legacy = json_encode(list("format" = "personal-music-box-lyrics", "version" = 1, "lines" = lines))
+	TEST_ASSERT(box.import_lyrics_json(user, box.lyrics_revision, legacy), "Старый JSON с префиксом пения не загрузился")
+	var/list/saved = box.lyrics
+	var/first_revision = box.lyrics_revision
+	TEST_ASSERT_EQUAL(box.take_due_lyric(0), "%Начало", "Префикс пения продублировался")
+	TEST_ASSERT_NULL(box.take_due_lyric(1 SECONDS), "Припев прозвучал раньше срока")
+	var/chorus = box.take_due_lyric(1.5 SECONDS)
+	TEST_ASSERT_EQUAL(user.get_message_mode(chorus), MODE_SING, "Текст переключил речь на другой канал")
+	TEST_ASSERT_NULL(box.take_due_lyric(25 SECONDS), "После задержки прозвучала устаревшая строка")
+	TEST_ASSERT(!box.import_lyrics_json(user, first_revision, "{broken"), "Повреждённый JSON принят")
+	for(var/invalid in list(-1, 0.9, 60, "5"))
+		var/list/bad_lines = list(lines[1], list("time" = invalid, "text" = "Ошибка"))
+		TEST_ASSERT(!box.save_lyrics(user, first_revision, bad_lines, 2), "Принято недопустимое время [invalid]")
+	TEST_ASSERT(!box.save_lyrics(user, first_revision, list(list("time" = 1, "text" = "Раз\nДва")), 2), "В одну фразу попали две строки")
+	TEST_ASSERT_EQUAL(box.lyrics, saved, "Неудачная правка затёрла разметку")
+	var/list/private_data = box.ui_static_data(other)
+	TEST_ASSERT(!length(private_data["lyrics"]), "Текст попал в чужое окно")
+	TEST_ASSERT(!findtext(json_encode(box.ui_static_data(user)), first["path"]), "В интерфейс ушёл путь к файлу")
+	box.load_track(second)
+	TEST_ASSERT(!box.save_lyrics(user, first_revision, lines, 2), "Старое действие изменило другой трек")
+	var/bard = json_encode(list("phrases" = lines, "spacing_seconds" = 2.5, "file" = first["path"]))
+	TEST_ASSERT(box.import_lyrics_json(user, box.lyrics_revision, bard), "Экспорт Twilight Axis не загрузился")
+	TEST_ASSERT_EQUAL(box.curfile_path, second["path"], "Из JSON подменён аудиофайл")
+	TEST_ASSERT_EQUAL(second["spacing"], 2.5, "Потерян интервал из JSON")
+	box.load_track(first)
+	TEST_ASSERT_EQUAL(box.lyrics, saved, "При возврате к треку потерян текст")
+	var/datum/component/jukebox/personal_music_box/jukebox = box.get_jukebox_component()
+	jukebox.active = TRUE
+	box.on_music_toggle(TRUE)
+	box.playback_started_at -= 5 SECONDS
+	TEST_ASSERT(box.toggle_singing(user, box.lyrics_revision), "Не удалось вступить посреди трека")
+	TEST_ASSERT_EQUAL(box.next_lyric, 3, "Пение началось с прошедшего куплета")
+	TEST_ASSERT_NOTNULL(box.lyrics_timer, "Для финала не завёлся таймер")
+	TEST_ASSERT(!box.save_lyrics(user, box.lyrics_revision, list(), 2), "Поменялся текст во время исполнения")
+	box.on_music_toggle(TRUE)
+	TEST_ASSERT_EQUAL(box.next_lyric, 1, "При повторе песни пропущена первая строка")
+	TEST_ASSERT_EQUAL(box.take_due_lyric(1.5 SECONDS), "%;Припев", "После задержки выбран не последний актуальный текст")
+	TEST_ASSERT_NULL(box.take_due_lyric(1.5 SECONDS), "За один момент прозвучало две строки")
+	user.set_stat(UNCONSCIOUS)
+	TEST_ASSERT_NULL(box.lyrics_timer, "Без сознания продолжает работать таймер пения")
+	user.set_stat(CONSCIOUS)
+	TEST_ASSERT_NULL(box.singer_ref, "Пение возобновилось без согласия")
+	TEST_ASSERT(box.toggle_singing(user, box.lyrics_revision), "Не удалось возобновить пение")
+	box.halt_playback(user)
+	TEST_ASSERT_NULL(box.lyrics_timer, "Стоп не отменил таймер")
+	jukebox.active = FALSE
+	box.on_music_toggle(FALSE)
+	TEST_ASSERT(box.toggle_singing(user, box.lyrics_revision), "Не удалось включить пение до запуска")
+	user.dropItemToGround(box)
+	TEST_ASSERT_NULL(box.singer_ref, "После потери шкатулки остался исполнитель")
+	TEST_ASSERT(other.put_in_hands(box), "Не удалось передать шкатулку")
+	TEST_ASSERT(!box.toggle_singing(other, box.lyrics_revision), "Новый держатель поёт чужой текст")
+	TEST_ASSERT(!box.save_lyrics(other, box.lyrics_revision, list(), 2), "Новый держатель изменил чужую библиотеку")

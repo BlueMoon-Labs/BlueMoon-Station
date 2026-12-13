@@ -89,7 +89,13 @@ Will print: "/mob/living/carbon/human/death" (you can optionally embed it in a s
 #define FIRE_LAYER                 1
 
 #define BODY_HARDLIGHT_LAYER       50
-#define TOTAL_LAYERS              50
+#define TOP_LAYER                  51
+#define TOTAL_LAYERS              51
+/// Tops have a separate overlay cache, but render just underneath shirts.
+#define TOP_WORN_LAYER (SHIRT_LAYER + 0.1)
+/// При Always visible грудь и регулируемый бюстгальтер образуют пару над верхней одеждой.
+#define EXPOSED_BREASTS_LAYER (SUIT_LAYER - 0.1)
+#define EXPOSED_BRA_LAYER (SUIT_LAYER - 0.2)
 
 /// Задняя половина составной конечности без своего слоя рисуется на столько глубже передней.
 #define BEHIND_LIMB_LAYER_OFFSET 0.1
@@ -622,6 +628,9 @@ GLOBAL_LIST_INIT(payed_ert, list(
 #define SYNDIMATIC_ACCOUNT_LIMIT 30
 #define SYNDIMATIC_TIER_1_LIMIT 60
 #define SYNDIMATIC_TIER_2_LIMIT 120
+#define SYNDIMATIC_ADMIN_PROFILE_ID "administration"
+#define SYNDIMATIC_ADMIN_PROFILE_NAME "Администрация Syndimatic"
+#define SYNDIMATIC_REASON_LIMIT 512
 
 // Значение 1 соответствует подпискам, сохранённым до появления уведомлений.
 #define SYNDIMATIC_FOLLOW_NOTIFY_DEFAULT 1

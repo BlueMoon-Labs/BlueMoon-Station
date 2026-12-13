@@ -95,6 +95,7 @@
 #define CAT_MEAT	"Мясо"
 #define CAT_MEXICAN	"Мексиканское"
 #define CAT_MISCFOOD	"Разная еда"
+#define CAT_MOTH	"Кухня мотыльков"
 #define CAT_PASTRY	"Выпечка"
 #define CAT_PIE	"Пироги и сладости"
 #define CAT_PIZZA	"Пицца"

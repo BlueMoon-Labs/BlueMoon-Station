@@ -18,10 +18,10 @@ jobs:
       BRANCH: tgs-dmapi-update
     steps:
     - name: Clone
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Apply DMAPI update
-      uses: tgstation/tgs-dmapi-updater@v2
+      uses: tgstation/tgs-dmapi-updater@2d9aee17f0e997a985e8be39ecfd197ac52e2b7a # v2.1.2
       with:
         header-path: 'code/__DEFINES/tgs.dm'
         library-path: 'code/modules/tgs'

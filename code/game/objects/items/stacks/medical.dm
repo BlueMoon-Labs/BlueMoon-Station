@@ -696,8 +696,8 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 	name = "medicated suture"
 	icon_state = "suture_purp"
 	desc = "Нить, смоченная в лекарствах, помогающих в заживлении самых тяжёлых рваных ран."
-	heal_brute = 20
-	stop_bleeding = 1
+	heal_brute = 26
+	stop_bleeding = 1.2
 	grind_results = list(/datum/reagent/medicine/polypyr = 2)
 	heal_dead = TRUE
 	heal_dead_multiplier = 0.65
@@ -902,25 +902,45 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 /obj/item/stack/medical/nanogel/one
 	amount = 1
 
-/obj/item/stack/medical/nanogel/try_heal_checks(mob/living/patient, mob/living/user, healed_zone, silent = FALSE)
-	if(!iscarbon(patient))
-		if(!silent)
-			to_chat(user, "<span class='warning'>Оно не поможет [patient]!</span>")
+// Гель наносят только на выбранный участок. Общий подбор зоны ищет органические повреждения.
+/obj/item/stack/medical/nanogel/begin_heal_loop(mob/living/patient, mob/living/user, auto_change_zone = TRUE)
+	if(INTERACTING_WITH(user, patient))
 		return FALSE
-	return ..()
+	var/zone = check_zone(user.zone_selected)
+	if(!try_heal_checks(patient, user, zone))
+		return FALSE
+	var/obj/item/bodypart/limb = patient.get_bodypart(zone)
+	to_chat(user, span_notice("Вы наносите наногель на повреждённый участок ([limb.ru_name])."))
+	var/delay = (user == patient ? self_delay : other_delay) * get_heal_delay_multiplier(patient, zone)
+	if(!do_mob(user, patient, delay, extra_checks = CALLBACK(src, PROC_REF(can_heal), patient, user, zone, TRUE)))
+		return FALSE
+	if(QDELETED(src) || QDELETED(limb) || patient.get_bodypart(zone) != limb || user.get_active_held_item() != src || check_zone(user.zone_selected) != zone)
+		return FALSE
+	if(!try_heal_checks(patient, user, zone) || get_amount() < 1 || !heal_carbon_new(patient, user, zone))
+		return FALSE
+	return use(1)
+
+/obj/item/stack/medical/nanogel/try_heal_checks(mob/living/patient, mob/living/user, healed_zone, silent = FALSE)
+	if(!iscarbon(patient) || (!heal_dead && patient.stat == DEAD && !HAS_TRAIT(patient, TRAIT_UNDEAD)))
+		if(!silent)
+			to_chat(user, span_warning("Наногель не поможет [patient]!"))
+		return FALSE
+	if(!can_heal(patient, user, healed_zone, silent))
+		return FALSE
+	var/obj/item/bodypart/limb = patient.get_bodypart(healed_zone)
+	if(!limb?.is_robotic_limb() || (!limb.threshhold_burn_passed && !limb.threshhold_brute_passed))
+		if(!silent)
+			to_chat(user, span_notice("На выбранном участке нет внутренних повреждений для обработки наногелем."))
+		return FALSE
+	if((limb.threshhold_burn_passed && limb.burn_dam == limb.threshhold_passed_mindamage) || (limb.threshhold_brute_passed && limb.brute_dam == limb.threshhold_passed_mindamage))
+		return TRUE
+	if(!silent)
+		to_chat(user, span_warning("Сначала устраните внешние повреждения. Для ожогов используйте кабель, для вмятин — сварку."))
+	return FALSE
 
 /obj/item/stack/medical/nanogel/heal_carbon_new(mob/living/carbon/C, mob/user, healed_zone)
-	if(!C)
-		return FALSE
-	var/obj/item/bodypart/affecting = C.get_bodypart(healed_zone)
-	if(!affecting) // Отсутствует конечность?
-		to_chat(user, span_warning("У [C] отсутствует [get_heal_zone_name(C, healed_zone)]!"))
-		return FALSE
-	if(!affecting.is_robotic_limb())
-		to_chat(user, "<span class='warning'>Это не поможет нероботическим конечностям!</span>")
-		return FALSE
-	if(!affecting.threshhold_brute_passed && !affecting.threshhold_burn_passed)
-		to_chat(user, "<span class='warning'>Нет нужды намазывать гель на [affecting].</span>")
+	var/obj/item/bodypart/affecting = C?.get_bodypart(healed_zone)
+	if(!affecting?.is_robotic_limb())
 		return FALSE
 	if(affecting.threshhold_brute_passed && affecting.brute_dam == affecting.threshhold_passed_mindamage)
 		. = TRUE
@@ -929,8 +949,4 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 		. = TRUE
 		affecting.threshhold_burn_passed = FALSE
 	if(.)
-		user.visible_message("<span class='green'>Наногель вступает в реакцию на теле [C], ремонтируя внутренние повреждения [affecting].</span>", "<span class='green'>Вы наблюдаете как наногель начинает работу по ремонту внутренних повреждений [affecting]</span>")
-		return TRUE
-	// Если дошли сюда: Провал, давайте скажем пользователю почему.
-	to_chat(user, "<span class='warning'>[src] терпит неудачу в с [affecting] из-за остаточного урона [(affecting.threshhold_brute_passed && affecting.threshhold_burn_passed) ? "травм и ожогов" : "[affecting.threshhold_burn_passed ? "ожогами" : "травмами"]"]! Проведите внешне обслуживание перед применением.</span>")
-	return FALSE
+		user.visible_message(span_notice("Наногель устраняет внутренние повреждения у [C] ([affecting.ru_name])."), span_notice("Внутренние повреждения устранены. Завершите ремонт ожогов кабелем, а вмятин — сваркой."))

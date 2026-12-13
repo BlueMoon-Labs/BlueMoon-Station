@@ -261,7 +261,8 @@
 	. = TRUE
 
 	user.log_message(message, LOG_SUBTLER)
-	message = "<span class='emote'><b>[user]</b> <i>[user.say_emphasis(message)]</i></span>"
+	var/raw_message = user.say_emphasis(message)
+	message = "<span class='emote'><b>[user]</b> <i>[raw_message]</i></span>"
 
 	var/list/ignored_mobs_list = LAZYCOPY(GLOB.dead_mob_list)
 	var/see_invis = user.see_invisible
@@ -291,7 +292,7 @@
 				if(MV.contents && MV.contents.len)
 					stack += MV.contents
 
-	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE)
+	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = TRUE, rune_msg = raw_message)
 
 ///////////////// SUBTLE 3: DARE DICE /////////////////
 
@@ -355,7 +356,8 @@
 	. = TRUE
 
 	user.log_message("[message] (TABLE-WRAPPING)", LOG_SUBTLER)
-	message = "<span class='emote'><b>[user]</b> <i>[user.say_emphasis(message)]</i></span>"
+	var/raw_message = user.say_emphasis(message)
+	message = "<span class='emote'><b>[user]</b> <i>[raw_message]</i></span>"
 
 	var/list/show_to = list(user)
 	var/list/processed = list()
@@ -369,7 +371,7 @@
 
 	for(var/i in show_to)
 		var/mob/M = i
-		M.show_message(message)
+		M.receive_emote(user, message, raw_message)
 
 ///////////////// SUBTLE 4: TARGET /////////////////
 
@@ -480,18 +482,19 @@
 		to_chat(user, message)
 		return FALSE
 
-	message = "<span class='emote'><b>[user]</b> <i>[user.say_emphasis(message)]</i></span>"
+	var/raw_message = user.say_emphasis(message)
+	message = "<span class='emote'><b>[user]</b> <i>[raw_message]</i></span>"
 
 	// Отправка сообщений
 	if(!QDELETED(target) && get_dist(user, target) <= work_distance)
-		to_chat(target, "[span_nicegreen("Ты замечаешь, как")] [message]")
+		target.receive_emote(user, "[span_nicegreen("Ты замечаешь, как")] [message]", raw_message)
 		// Логи
 		user.log_message("[message] (SUBTLER-TARGET to [target.name])", LOG_SUBTLER)
 	else
 		to_chat(user, span_alert("[target_name] удали[target.ru_sya()] слишком далеко и не увидел[target.ru_a()] твои действия."))
 		// Логи
 		user.log_message("[message] (SUBTLER-TARGET to [target.name] (unheard))", LOG_SUBTLER)
-	to_chat(user, message)
+	user.receive_emote(user, message, raw_message)
 
 ///////////////// NARRATE /////////////////
 /datum/emote/sound/human/narrate
@@ -572,8 +575,9 @@
 			if(M.stat == DEAD && (M.client.prefs.chat_toggles & CHAT_GHOSTSIGHT) && !(M in viewers(T, null)))
 				M.show_message("[FOLLOW_LINK(M, user)] " + message)
 
-	message = "<span class='name'>([user])</span> <span class='pnarrate'>[user.say_emphasis(message)]</span>"
-	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE)
+	var/raw_message = user.say_emphasis(message)
+	message = "<span class='name'>([user])</span> <span class='pnarrate'>[raw_message]</span>"
+	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = TRUE, rune_msg = raw_message)
 
 /datum/emote/sound/human/narrate/subtler
 	key = "narrate_subtler"

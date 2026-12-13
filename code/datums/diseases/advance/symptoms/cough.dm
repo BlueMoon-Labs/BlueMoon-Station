@@ -38,17 +38,19 @@ BONUS
 	)
 /datum/symptom/cough/Start(datum/disease/advance/A)
 	if(!..())
-		return
-	if(A.properties["stealth"] >= 4)
-		suppress_warning = TRUE
-	if(A.spread_flags &= DISEASE_SPREAD_AIRBORNE) //infect bystanders
-		infective = TRUE
-	if(A.properties["resistance"] >= 3) //strong enough to drop items
+		return FALSE
+	// Refresh() может поменять характеристики уже активной болезни: сбрасываем старые усиления.
+	suppress_warning = A.properties["stealth"] >= 4
+	infective = A.properties["transmittable"] >= 7
+	power = 1
+	symptom_delay_max = initial(symptom_delay_max)
+	if(A.properties["resistance"] >= 11) //strong enough to drop items
 		power = 1.5
-	if(A.properties["resistance"] >= 10) //strong enough to stun (rarely)
+	if(A.properties["resistance"] >= 15) //strong enough to stun (rarely)
 		power = 2
 	if(A.properties["stage_rate"] >= 6) //cough more often
 		symptom_delay_max = 10
+	return TRUE
 
 /datum/symptom/cough/Activate(datum/disease/advance/A)
 	if(!..() || HAS_TRAIT(A.affected_mob,TRAIT_NOBREATH))
@@ -62,7 +64,7 @@ BONUS
 			M.emote("cough")
 			if(power >= 1.5)
 				var/obj/item/I = M.get_active_held_item()
-				if(I && I.w_class == WEIGHT_CLASS_TINY)
+				if(I && I.w_class <= WEIGHT_CLASS_SMALL)
 					M.dropItemToGround(I)
 			if(power >= 2 && prob(10))
 				to_chat(M, "<span notice='userdanger'>[pick("У вас приступ кашля!", "Вы не можете перестать кашлять!")]</span>")
@@ -72,5 +74,5 @@ BONUS
 				addtimer(CALLBACK(M, TYPE_PROC_REF(/mob, emote), "cough"), 12)
 				addtimer(CALLBACK(M, TYPE_PROC_REF(/mob, emote), "cough"), 18)
 			if(infective && M.CanSpreadAirborneDisease())
-				A.spread(1)
+				A.spread(2)
 

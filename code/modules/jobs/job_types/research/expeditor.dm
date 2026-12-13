@@ -30,6 +30,9 @@
 		"Space Diver",
 		"Gateway Diver",
 		"Exploration Mercenary",
+		"Paw-Licking Vanguard Operative",
+		"Paw-Slut Vanguard Operative",
+		"Paw Slave Vanguard Operative",
 		"Vanguard Recruit",
 		"Ranger",
 		"Expeditor"

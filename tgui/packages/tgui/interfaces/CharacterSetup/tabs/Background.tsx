@@ -22,6 +22,7 @@ interface BackgroundData {
   medicalRecords: string;
   headshots: (string | null)[];
   nakedHeadshots: (string | null)[];
+  autoBorgHeadshot: boolean;
   headshotMaxLen: number;
   assPhoto: string;
   flavorMaxLen: number;
@@ -211,6 +212,15 @@ export const BackgroundTab = () => {
 
       <Stack.Item grow basis={0}>
         <Section fill scrollable title="Фотографии">
+          <Button.Checkbox
+            checked={!!background.autoBorgHeadshot}
+            onClick={() => act('toggle_auto_borg_headshot')}
+          >
+            Автопортрет борга
+          </Button.Checkbox>
+          <Box color="label" mb={1}>
+            При включённой настройке в профиле показывается только спрайт борга. Обычные хедшоты показываются, когда настройка отключена.
+          </Box>
           <HeadshotGrid
             title="Фотографии"
             listKind="regular"

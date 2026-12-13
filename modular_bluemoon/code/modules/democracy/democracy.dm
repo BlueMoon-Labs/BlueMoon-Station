@@ -1,7 +1,7 @@
 /**
  * Democracy polls.
  *
- * Long-running polls that are shown to players when they connect. Unlike the
+ * Long-running polls that are shown to players once per round. Unlike the
  * round vote subsystem these polls can live for several rounds or for real
  * time, can be created in any number and keep their results in an admin panel.
  */
@@ -43,7 +43,7 @@
 	var/duration_type = DEMOCRACY_DURATION_REALTIME
 	/// Original duration for real-time polls, in deciseconds (BYOND time units).
 	var/duration_ds = 0
-	/// Deadline for real-time polls, world.realtime seconds.
+	/// Deadline for real-time polls, in world.realtime deciseconds.
 	var/end_realtime = 0
 
 	/// Round-based polls: how many rounds the poll should live for.
@@ -89,30 +89,29 @@
 		return "[left] [round_word(left)]"
 	return DisplayTimeText(max(0, end_realtime - world.realtime))
 
+/datum/democracy_poll/proc/is_valid_option(option)
+	return IS_FINITE(option) && ISINTEGER(option) && ISINRANGE(option, 1, length(options))
+
 /datum/democracy_poll/proc/register_vote(ckey, option)
-	if(!ckey || !is_active())
-		return FALSE
-	if(option < 1 || option > length(options))
+	if(!ckey || !is_active() || !is_valid_option(option))
 		return FALSE
 	votes[ckey] = option
 	return TRUE
 
 /datum/democracy_poll/proc/get_results()
-	var/list/counts = list()
+	var/list/counts = new /list(length(options))
 	for(var/i in 1 to length(options))
-		counts += 0
-
-	for(var/voter in votes)
-		var/index = text2num("[votes[voter]]")
-		if(index >= 1 && index <= length(counts))
-			counts[index]++
+		counts[i] = 0
 
 	var/total = 0
 	var/max_count = 0
-	for(var/count in counts)
-		total += count
-		if(count > max_count)
-			max_count = count
+	for(var/voter in votes)
+		var/index = votes[voter]
+		if(!is_valid_option(index))
+			continue
+		counts[index]++
+		total++
+		max_count = max(max_count, counts[index])
 
 	var/list/entries = list()
 	for(var/i in 1 to length(options))
@@ -132,15 +131,16 @@
 		"max" = max_count,
 	)
 
-/datum/democracy_poll/proc/winner_text()
-	var/list/results = get_results()
+/datum/democracy_poll/proc/winner_text(list/results)
+	if(!results)
+		results = get_results()
+	if(!results["total"])
+		return "нет голосов"
 	var/list/leaders = list()
 	for(var/list/entry as anything in results["entries"])
 		if(entry["leader"])
 			leaders += entry["text"]
 
-	if(!results["total"])
-		return "нет голосов"
 	if(length(leaders) == 1)
 		return leaders[1]
 	return "ничья: [jointext(leaders, ", ")]"
@@ -148,13 +148,15 @@
 /datum/democracy_poll/proc/poll_ui_data(ckey, include_results = FALSE)
 	var/list/options_data = list()
 	var/my_vote = ckey ? votes[ckey] : null
+	if(!is_valid_option(my_vote))
+		my_vote = 0
 	var/list/results = include_results ? get_results() : null
 
 	for(var/i in 1 to length(options))
 		var/list/option_data = list(
 			"index" = i,
-			"text" = options[i],
-			"selected" = !isnull(my_vote) && text2num("[my_vote]") == i,
+			"text" = html_decode(options[i]),
+			"selected" = my_vote == i,
 		)
 		if(results)
 			var/list/entry = results["entries"][i]
@@ -165,20 +167,20 @@
 
 	var/list/data = list(
 		"id" = id,
-		"question" = question,
+		"question" = html_decode(question),
 		"creator" = creator_name,
 		"created" = time2text(created_realtime, "DD.MM.YYYY hh:mm"),
 		"duration" = duration_text(),
 		"remaining" = time_left_text(),
 		"status" = status,
-		"voter_count" = length(votes),
+		"voter_count" = results ? results["total"] : length(votes),
 		"is_rounds" = duration_type == DEMOCRACY_DURATION_ROUNDS,
 		"rounds_total" = rounds_total,
 		"rounds_completed" = rounds_completed,
 		"rounds_left" = rounds_left(),
-		"voted" = !isnull(my_vote),
-		"voted_index" = !isnull(my_vote) ? text2num("[my_vote]") : 0,
-		"voted_text" = !isnull(my_vote) && text2num("[my_vote]") >= 1 && text2num("[my_vote]") <= length(options) ? options[text2num("[my_vote]")] : null,
+		"voted" = !!my_vote,
+		"voted_index" = my_vote,
+		"voted_text" = my_vote ? html_decode(options[my_vote]) : null,
 		"options" = options_data,
 	)
 
@@ -189,7 +191,7 @@
 
 	if(results)
 		data["total_votes"] = results["total"]
-		data["winner"] = winner_text()
+		data["winner"] = html_decode(winner_text(results))
 
 	return data
 
@@ -233,6 +235,8 @@ SUBSYSTEM_DEF(democracy)
 			SSticker.OnRoundend(CALLBACK(src, PROC_REF(on_round_end)))
 
 	RegisterSignal(SSdcs, COMSIG_GLOB_CLIENT_CONNECT, PROC_REF(on_client_connect))
+	for(var/client/connected in GLOB.clients)
+		queue_player_panel(connected)
 	return ..()
 
 /// Гарантированно сбрасываем голоса на диск при любом рестарте мира.
@@ -266,18 +270,20 @@ SUBSYSTEM_DEF(democracy)
 
 /datum/controller/subsystem/democracy/proc/on_client_connect(datum/source, client/connected)
 	SIGNAL_HANDLER
-	if(!istype(connected))
+	queue_player_panel(connected)
+
+/datum/controller/subsystem/democracy/proc/queue_player_panel(client/connected)
+	if(!connected?.player_details || connected.player_details.democracy_panel_shown)
 		return
 	addtimer(CALLBACK(src, PROC_REF(try_show_player_panel), WEAKREF(connected)), DEMOCRACY_LOGIN_DELAY, TIMER_UNIQUE)
 
 /datum/controller/subsystem/democracy/proc/try_show_player_panel(datum/weakref/client_ref)
-	var/client/C = client_ref?.resolve()
-	if(!C?.mob || !length(get_active_polls()))
+	set waitfor = FALSE
+	var/client/viewer = client_ref?.resolve()
+	if(!viewer?.mob || viewer.player_details?.democracy_panel_shown || !length(get_active_polls()))
 		return
-	var/datum/democracy_panel/panel = C.get_democracy_panel()
-	if(!panel)
-		return
-	INVOKE_ASYNC(panel, TYPE_PROC_REF(/datum, ui_interact), C.mob)
+	var/datum/democracy_panel/panel = viewer.get_democracy_panel()
+	panel.ui_interact(viewer.mob)
 
 /datum/controller/subsystem/democracy/proc/get_active_polls()
 	var/list/result = list()
@@ -301,6 +307,21 @@ SUBSYSTEM_DEF(democracy)
 			return poll
 	return null
 
+/// Одинаковый вопрос и набор ответов не должны одновременно собирать голоса в двух опросах.
+/datum/controller/subsystem/democracy/proc/find_active_duplicate(question, list/option_keys)
+	var/question_key = lowertext(question)
+	for(var/datum/democracy_poll/poll as anything in polls)
+		if(!poll.is_active() || lowertext(poll.question) != question_key || length(poll.options) != length(option_keys))
+			continue
+		var/matches = TRUE
+		for(var/option in poll.options)
+			if(!option_keys[lowertext(option)])
+				matches = FALSE
+				break
+		if(matches)
+			return poll
+	return null
+
 /**
  * Creates a poll. Returns list("ok" = TRUE/FALSE, "message" = "...", "poll" = datum).
  * Titles and options are sanitized here so both TGUI and future callers are safe.
@@ -312,13 +333,14 @@ SUBSYSTEM_DEF(democracy)
 		result["message"] = "Нет активного клиента."
 		return result
 
-	question = trim(sanitize(question || ""))
+	question = istext(question) ? trim(question) : ""
 	if(!length(question))
 		result["message"] = "Вопрос не может быть пустым."
 		return result
-	if(length(question) > DEMOCRACY_MAX_QUESTION_LENGTH)
+	if(length_char(question) > DEMOCRACY_MAX_QUESTION_LENGTH)
 		result["message"] = "Вопрос длиннее [DEMOCRACY_MAX_QUESTION_LENGTH] символов."
 		return result
+	question = sanitize(question)
 
 	if(!islist(option_texts))
 		result["message"] = "Не переданы варианты ответа."
@@ -327,12 +349,15 @@ SUBSYSTEM_DEF(democracy)
 	var/list/clean_options = list()
 	var/list/seen_options = list()
 	for(var/raw_option in option_texts)
-		var/option = trim(sanitize("[raw_option]"))
+		if(!istext(raw_option))
+			continue
+		var/option = trim(raw_option)
 		if(!length(option))
 			continue
-		if(length(option) > DEMOCRACY_MAX_OPTION_LENGTH)
+		if(length_char(option) > DEMOCRACY_MAX_OPTION_LENGTH)
 			result["message"] = "Вариант длиннее [DEMOCRACY_MAX_OPTION_LENGTH] символов."
 			return result
+		option = sanitize(option)
 		var/key = lowertext(option)
 		if(seen_options[key])
 			result["message"] = "Вариант «[option]» повторяется."
@@ -345,6 +370,11 @@ SUBSYSTEM_DEF(democracy)
 		return result
 	if(length(clean_options) > DEMOCRACY_MAX_OPTIONS)
 		result["message"] = "Можно указать не больше [DEMOCRACY_MAX_OPTIONS] вариантов."
+		return result
+
+	var/datum/democracy_poll/duplicate = find_active_duplicate(question, seen_options)
+	if(duplicate)
+		result["message"] = "Такое голосование уже активно (№[duplicate.id])."
 		return result
 
 	if(!(duration_type in list(DEMOCRACY_DURATION_ROUNDS, DEMOCRACY_DURATION_REALTIME)))
@@ -424,8 +454,9 @@ SUBSYSTEM_DEF(democracy)
 	poll.close_reason = reason
 
 	var/list/results = poll.get_results()
-	message_admins(span_adminnotice("Демократическое голосование «[poll.question]» завершено ([reason]). Победитель: [poll.winner_text()]. Всего голосов: [results["total"]]."))
-	log_admin("Democracy poll #[poll.id] closed by [closed_by]: [reason]. Winner: [poll.winner_text()]. Votes: [results["total"]]")
+	var/winner = poll.winner_text(results)
+	message_admins(span_adminnotice("Демократическое голосование «[poll.question]» завершено ([reason]). Победитель: [winner]. Всего голосов: [results["total"]]."))
+	log_admin("Democracy poll #[poll.id] closed by [closed_by]: [reason]. Winner: [winner]. Votes: [results["total"]]")
 	save_polls()
 	return TRUE
 
@@ -564,9 +595,12 @@ SUBSYSTEM_DEF(democracy)
 		var/list/raw_votes = poll_data["votes"]
 		if(islist(raw_votes))
 			for(var/voter in raw_votes)
+				var/voter_key = istext(voter) ? ckey(voter) : null
+				if(!voter_key)
+					continue
 				var/index = text2num("[raw_votes[voter]]")
-				if(index)
-					poll.votes["[voter]"] = index
+				if(poll.is_valid_option(index))
+					poll.votes[voter_key] = index
 
 		if(!length(poll.options) || poll.status != DEMOCRACY_STATUS_ACTIVE)
 			if(poll.status == DEMOCRACY_STATUS_ACTIVE)

@@ -21,7 +21,10 @@ describe('highlight sets migration', () => {
       text: 'Боб, капитан',
       color: '#ff0000',
       sound: true,
+      speechOnly: false,
       matchWord: true,
+      matchStart: false,
+      matchEnd: false,
       matchCase: false,
     }]);
     for (const key of LEGACY_HIGHLIGHT_KEYS) {
@@ -34,6 +37,17 @@ describe('highlight sets migration', () => {
     const state = load({ version: 1, highlightText: 'медбей' });
     expect(state.highlightSets[0].text).toBe('медбей');
     expect(state.highlightSets[0].color).toBe('#ffdd44');
+  });
+
+  test('настройки речи и границ сохраняются отдельно для каждого набора', () => {
+    const state = load({ version: 8, highlightSets: [
+      { id: 1, text: 'кот', speechOnly: 1, matchStart: 1, matchEnd: 0 },
+      { id: 2, text: 'кот', speechOnly: 0, matchStart: 0, matchEnd: 1 },
+    ] });
+    expect(state.highlightSets).toMatchObject([
+      { speechOnly: true, matchStart: true, matchEnd: false },
+      { speechOnly: false, matchStart: false, matchEnd: true },
+    ]);
   });
 
   test('a load without highlight keys keeps the sets', () => {

@@ -327,13 +327,13 @@
 	category = list("Medical Designs")
 
 /datum/design/cloning_disk
-	name = "Cloning Data Disk"
-	desc = "Produce additional disks for storing genetic data."
+	name = "DNA data disk"
+	desc = "Дискета для хранения генетических данных и мутаций."
 	id = "cloning_disk"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100, /datum/material/silver=50)
 	build_path = /obj/item/disk/data
-	category = list("Electronics")
+	category = list("Medical Designs")
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SCIENCE
 
 /datum/design/organbox

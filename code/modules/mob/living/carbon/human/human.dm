@@ -73,6 +73,7 @@
 	w_underwear = null
 	w_socks = null
 	w_shirt = null
+	w_top = null
 	wrists = null
 	gloves = null
 	glasses = null
@@ -251,12 +252,12 @@
 											return
 										var/list/minor_entries = list()
 										for(var/datum/data/crime/c in R.fields["mi_crim"])
-											minor_entries += "<b>[c.crimeName]</b><br>[c.crimeDetails]<br><span class='examine_meta'>Добавившее лицо: [c.author]. Время: [c.time]</span>"
+											minor_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
 										var/list/major_entries = list()
 										for(var/datum/data/crime/c in R.fields["ma_crim"])
-											major_entries += "<b>[c.crimeName]</b><br>[c.crimeDetails]<br><span class='examine_meta'>Добавившее лицо: [c.author]. Время: [c.time]</span>"
+											major_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
 										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
-										to_chat(usr, examine_box("Записи СБ: [R.fields["name"]]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
+										to_chat(usr, examine_box("Записи СБ: [html_encode(R.fields["name"])]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
 									switch(alert("Какое правонарушение будет добавлено?","HUD, СБ","Малое","Крупное","Отмена"))
@@ -498,6 +499,7 @@
 		if(wear_suit.flags_inv & HIDEJUMPSUIT)
 			LAZYOR(., ITEM_SLOT_ICLOTHING)
 			LAZYOR(., ITEM_SLOT_SHIRT)
+			LAZYOR(., ITEM_SLOT_TOP)
 			LAZYOR(., ITEM_SLOT_UNDERWEAR)
 		if(wear_suit.flags_inv & HIDESHOES)
 			LAZYOR(., ITEM_SLOT_FEET)
@@ -510,6 +512,8 @@
 	if(shoes)
 		if(socks_hidden())
 			LAZYOR(., ITEM_SLOT_SOCKS)
+	if(top_hidden())
+		LAZYOR(., ITEM_SLOT_TOP)
 
 /mob/living/carbon/human/assess_threat(judgement_criteria, lasercolor = "", datum/callback/weaponcheck=null)
 	if(judgement_criteria & JUDGE_EMAGGED)
@@ -597,14 +601,22 @@
 		/obj/item/storage/backpack/duffelbag/syndie/inteq,
 		/obj/item/storage/backpack/satchel/inteq,
 		/obj/item/storage/belt/military/inteq,
-		/obj/item/clothing/under/inteq
+		/obj/item/clothing/under/inteq,
+		/obj/item/kinetic_crusher,
+		/obj/item/gun/energy/kinetic_accelerator,
+		/obj/item/lava_staff,
+		/obj/item/hierophant_club,
+		/obj/item/clothing/suit/hooded/cloak/drake,
+		/obj/item/clothing/suit/space/hardsuit/cult,
+		/obj/item/clothing/suit/space/hardsuit/ert/paranormal/beserker/old,
+		/obj/item/clothing/suit/space/hardsuit/ert/paranormal/inquisitor/old
 	)
 
 	var/static/list/special_equip_checks = list(/obj/item/clothing/head/wizard = "check_magic_flag")
 
 	// main check
 	var/illegal_equipment = FALSE
-	var/list/equipped_items = get_equipped_items(FALSE)
+	var/list/equipped_items = get_equipped_items(FALSE) + held_items
 	var/list/obscured_slots = check_obscured_slots()
 	for(var/obj/item/I in equipped_items)
 		if(I.current_equipped_slot in obscured_slots)
@@ -1065,25 +1077,25 @@
 			return
 		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
 			return
-		usr.client.holder.Topic("vv_override", list("monkeyone"=href_list[VV_HK_TARGET]))
+		usr?.client?.holder?.Topic("vv_override", list("monkeyone" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_CYBORG])
 		if(!check_rights(R_SPAWN))
 			return
 		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
 			return
-		usr.client.holder.Topic("vv_override", list("makerobot"=href_list[VV_HK_TARGET]))
+		usr?.client?.holder?.Topic("vv_override", list("makerobot" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_ALIEN])
 		if(!check_rights(R_SPAWN))
 			return
 		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
 			return
-		usr.client.holder.Topic("vv_override", list("makealien"=href_list[VV_HK_TARGET]))
+		usr?.client?.holder?.Topic("vv_override", list("makealien" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_SLIME])
 		if(!check_rights(R_SPAWN))
 			return
 		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
 			return
-		usr.client.holder.Topic("vv_override", list("makeslime"=href_list[VV_HK_TARGET]))
+		usr?.client?.holder?.Topic("vv_override", list("makeslime" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_SET_SPECIES])
 		if(!check_rights(R_SPAWN))
 			return
@@ -1681,19 +1693,24 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 
 	if(I.tool_behaviour == TOOL_SCREWDRIVER)
 		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		var/panel_zone = open_head ? BODY_ZONE_HEAD : BODY_ZONE_CHEST
 		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
-		if(!target_open)
-			if(open_head)
-				if(!synth_radio)
-					to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
-					return TRUE
-				if(head)
-					to_chat(user, span_warning("Сначала снимите головной убор."))
-					return TRUE
-			else if(w_uniform || wear_suit)
-				to_chat(user, span_warning("Снимите униформу и внешний костюм, чтобы открыть панель батареи."))
-				return TRUE
+		if(!target_open && open_head && !synth_radio)
+			to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
+			return TRUE
 		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
+			return TRUE
+		if(QDELETED(src) || QDELETED(user) || !isrobotic(src) || (lying && surgeries.len))
+			return TRUE
+		if(target_open != (open_head ? synth_head_panel_open : battery_panel_open))
+			return TRUE
+		if(!target_open && open_head && !synth_radio)
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
 			return TRUE
 		if(open_head)
 			synth_head_panel_open = !synth_head_panel_open

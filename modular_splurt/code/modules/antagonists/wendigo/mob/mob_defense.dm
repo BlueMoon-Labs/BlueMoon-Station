@@ -97,8 +97,8 @@
 /mob/living/carbon/wendigo/Stun(amount, updating, ignore_canstun)
 	return ..(amount*physiology.stun_mod, updating, ignore_canstun)
 
-/mob/living/carbon/wendigo/Knockdown(amount, updating, ignore_canknockdown, override_hardstun, override_stamdmg)
-	return ..(amount*physiology.stun_mod, updating, ignore_canknockdown, override_hardstun, override_stamdmg)
+/mob/living/carbon/wendigo/Knockdown(amount, updating = TRUE, ignore_canstun = FALSE)
+	return ..(amount*physiology.stun_mod, updating, ignore_canstun)
 
 /mob/living/carbon/wendigo/Unconscious(amount, updating, ignore_canunconscious)
 	return ..(amount*physiology.stun_mod, updating, ignore_canunconscious)

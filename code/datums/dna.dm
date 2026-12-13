@@ -78,6 +78,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		SSquirks.AssignQuirks(destination, destination.client, TRUE, TRUE, null, FALSE, destination)
 	if(ishuman(destination))
 		var/mob/living/carbon/human/H = destination
+		H.update_sprite_height()
 		H.give_genitals(TRUE)//This gives the body the genitals of this DNA. Used for any transformations based on DNA
 		if(ishuman(holder) && !QDELETED(holder))
 			var/mob/living/carbon/human/source = holder

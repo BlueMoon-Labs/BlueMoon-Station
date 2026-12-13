@@ -71132,7 +71132,7 @@
 /area/science/storage)
 "iQk" = (
 /obj/effect/turf_decal/tile/dark/diagonal_centre,
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -160890,7 +160890,7 @@
 /area/cargo/lobby)
 "tWU" = (
 /obj/effect/turf_decal/tile/dark/diagonal_centre,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/white/smooth/diagonal,
 /area/service/kitchen)
 "tXb" = (

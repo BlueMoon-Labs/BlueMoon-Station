@@ -65,6 +65,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/shrimpskewer
+	cooking_method = COOK_GRIDDLE
 	name = "Shrimp skewer"
 	reqs = list(
 		/obj/item/stack/rods = 1,

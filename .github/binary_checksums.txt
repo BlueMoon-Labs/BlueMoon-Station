@@ -1,0 +1,27 @@
+# SHA-256 of every native executable tracked in the repository (PE, ELF, Mach-O, Java/.NET packages).
+# tools/ci/verify_binaries.py fails CI when an executable is missing from this list, when its bytes
+# do not match, or when a listed file no longer exists. Changes here need a code owner review.
+#
+# Adding or updating a binary: link the upstream source and release in the PR, check the hash
+# against the published release asset, then write the line below. Never copy a hash from the PR itself.
+#
+# Format: <sha256>  <path relative to the repository root>
+# The rust_g.dll pin lives in .github/workflows/rust_g_integrity.yml and dependencies.sh.
+
+# auxmos (atmospherics), last changed 2026-03-20 / 2026-03-17
+71c5eb3b569ebb8a226a0a29b5e03e9cc679951108e5317bdb76a1ac38d98779  auxmos.dll
+ac67ced93c5c5d77184c071b297c1f53f97338fd149a378ab2c98a182b8f6c46  libauxmos.so
+
+# byond-tracy profiler, last changed 2024-10-24
+4c7b20e0e9a5d7346cfbceee5ebd309c1df795c3208f9dadf2b3f3db9f30e9e6  prof.dll
+
+# yt-dlp for the jukebox, last changed 2026-03-07
+b8e200170ecbd2d74910d1f8030989e23c1d8ef96737ffcba66c4f68778c4db2  tools/bin/yt-dlp.exe
+
+# Legacy developer tools (2016-2017), not used by the server
+6e45f4682b20e3c28ddfe8c70908e612d23bc056244f8116e537d4adf2e7af8c  tools/CreditsTool/CreditsTool.exe
+5165c97e80bc7b419db4ac4f37256552b144e4c7f500be3dfaff637ff9f7922a  tools/DM Line counter.exe
+0b845aec3743ccd8f010e631cccdd90fc94ccd32aa6f77dc677c2e15a907e971  tools/dmifonts/DmiFonts.exe
+c1d223ad88068e6cca3020a03bda17a634bae9dd7da988a4822e2c05388812bf  tools/UnstandardnessTestForDM/UnstandardnessTestForDM/bin/Debug/UnstandardnessTestForDM.exe
+4c9f9b9de2ffeea9ccc6524d05ea5b78a14c1642cecc189fe40e7a57a6c294b3  tools/UnstandardnessTestForDM/UnstandardnessTestForDM/bin/Debug/UnstandardnessTestForDM.vshost.exe
+c1d223ad88068e6cca3020a03bda17a634bae9dd7da988a4822e2c05388812bf  tools/UnstandardnessTestForDM/UnstandardnessTestForDM/obj/x86/Debug/UnstandardnessTestForDM.exe

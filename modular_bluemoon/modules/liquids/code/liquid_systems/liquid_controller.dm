@@ -107,7 +107,8 @@ SUBSYSTEM_DEF(liquids)
 		if(fire_counter >= REQUIRED_FIRE_PROCESSES)
 			for(var/t in processing_fire.Copy())
 				var/turf/T = t
-				if(!T.liquids)
+				if(!T?.liquids)
+					processing_fire -= t
 					continue
 				T.liquids.process_fire()
 				if(MC_TICK_CHECK)

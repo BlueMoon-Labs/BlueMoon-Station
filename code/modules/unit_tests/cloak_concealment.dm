@@ -1,0 +1,152 @@
+/// The implant's action remains available after removing or deleting either kind of cloak.
+/datum/unit_test/cloak_concealment_backwear/Run()
+	check_cloak(/obj/item/clothing/neck/cloak, ITEM_SLOT_NECK)
+	check_cloak(/obj/item/clothing/suit/hooded/cloak/david, ITEM_SLOT_OCLOTHING)
+
+/datum/unit_test/cloak_concealment_backwear/proc/check_cloak(cloak_type, slot)
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	var/obj/item/storage/backpack/backpack = allocate(/obj/item/storage/backpack)
+	var/obj/item/clothing/cloak = allocate(cloak_type)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, ITEM_SLOT_BACK), "Cannot equip backpack.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, slot), "Cannot equip cloak.")
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Cloak hides backpack without implant.")
+	var/obj/item/implant/hide_backpack/implant = allocate(/obj/item/implant/hide_backpack)
+	TEST_ASSERT(implant.implant(wearer, null, TRUE), "Cannot implant storage concealment.")
+	var/datum/action/item_action/hide_backpack/toggle = locate() in implant.actions
+	TEST_ASSERT_NOTNULL(toggle, "Implant lost its standalone action.")
+	toggle.cooldown = 0
+	toggle.Trigger()
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Implant cannot reveal backpack while wearing cloak.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Cannot use tail verb.")
+	TEST_ASSERT(wearer.toggle_cloak_wings(), "Cannot use wings verb.")
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Person verbs hide backpack despite disabled implant.")
+	toggle.Trigger()
+	TEST_ASSERT_NULL(wearer.overlays_standing[BACK_LAYER], "Implant cannot hide backpack.")
+	TEST_ASSERT(wearer.dropItemToGround(cloak), "Cannot remove cloak.")
+	TEST_ASSERT_EQUAL(toggle.owner, wearer, "Removing cloak removed implant action.")
+	TEST_ASSERT(toggle in wearer.actions, "Implant action disappears after removing cloak.")
+	TEST_ASSERT(toggle.IsAvailable(TRUE), "Implant action unavailable without cloak.")
+	toggle.Trigger()
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Implant cannot reveal backpack without cloak.")
+	qdel(cloak)
+	toggle.Trigger()
+	TEST_ASSERT_NULL(wearer.overlays_standing[BACK_LAYER], "Deleting cloak broke implant concealment.")
+	qdel(implant)
+	TEST_ASSERT_NOTNULL(wearer.overlays_standing[BACK_LAYER], "Removing implant left backpack hidden.")
+
+/// Exercise the Person verbs against rendered overlays for every tail and wing family.
+/datum/unit_test/cloak_concealment_bodyparts/Run()
+	check_cloak(/obj/item/clothing/neck/cloak/alt/boatcloak/polychromic, ITEM_SLOT_NECK)
+	check_cloak(/obj/item/clothing/suit/hooded/cloak/david, ITEM_SLOT_OCLOTHING)
+
+/datum/unit_test/cloak_concealment_bodyparts/proc/check_cloak(cloak_type, slot)
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	wearer.set_species(/datum/species/mammal)
+	var/obj/item/clothing/cloak = allocate(cloak_type)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, slot), "Cannot equip cloak.")
+	var/list/tail_parts = list("tail_lizard", "waggingtail_lizard", "mam_tail", "mam_waggingtail", "xenotail", "spines", "waggingspines")
+	var/list/wing_parts = list("wings", "wingsopen", "deco_wings", "insect_wings", "xenodorsal")
+	for(var/part in tail_parts + wing_parts)
+		var/feature = GLOB.mutant_transform_list[part] || part
+		wearer.dna.species.mutant_bodyparts = list()
+		wearer.dna.features["wings"] = "None"
+		var/list/choices = GLOB.mutant_reference_list[part]
+		var/datum/sprite_accessory/accessory
+		for(var/style in choices)
+			var/datum/sprite_accessory/candidate = choices[style]
+			if(!length(candidate.relevant_layers) || !candidate.icon_state || lowertext(candidate.icon_state) == "none")
+				continue
+			wearer.dna.features[feature] = style
+			if(candidate.is_not_visible(wearer, FALSE))
+				continue
+			accessory = candidate
+			break
+		TEST_ASSERT_NOTNULL(accessory, "No visible accessory found for [part].")
+		wearer.dna.species.mutant_bodyparts[part] = wearer.dna.features[feature]
+		wearer.update_mutant_bodyparts()
+		TEST_ASSERT(has_accessory(wearer, accessory, part), "[part] is not visible before concealment.")
+		TEST_ASSERT((part in tail_parts) ? wearer.toggle_cloak_tail() : wearer.toggle_cloak_wings(), "Person verb cannot conceal [part].")
+		TEST_ASSERT(!has_accessory(wearer, accessory, part), "[part] remains visible under cloak.")
+		wearer.update_mutant_bodyparts()
+		TEST_ASSERT(!has_accessory(wearer, accessory, part), "Redrawing reveals [part].")
+		TEST_ASSERT_EQUAL(wearer.dna.features[feature], accessory.name, "Concealment changed selected [part].")
+		TEST_ASSERT(!((part in tail_parts) ? cloak.conceal_wings : cloak.conceal_tail), "Tail and wings are coupled.")
+		TEST_ASSERT(wearer.dropItemToGround(cloak), "Cannot remove cloak.")
+		TEST_ASSERT(has_accessory(wearer, accessory, part), "Removing cloak did not reveal [part].")
+		TEST_ASSERT(wearer.equip_to_slot_if_possible(cloak, slot), "Cannot re-equip cloak.")
+		TEST_ASSERT(!has_accessory(wearer, accessory, part), "Re-equipping lost concealment of [part].")
+		TEST_ASSERT((part in tail_parts) ? wearer.toggle_cloak_tail() : wearer.toggle_cloak_wings(), "Person verb cannot show [part].")
+		TEST_ASSERT(has_accessory(wearer, accessory, part), "[part] did not reappear.")
+
+/datum/unit_test/cloak_concealment_bodyparts/proc/has_accessory(mob/living/carbon/human/wearer, datum/sprite_accessory/accessory, part)
+	var/part_string = accessory.mutant_part_string || part
+	for(var/layer in accessory.relevant_layers)
+		for(var/mutable_appearance/overlay as anything in wearer.overlays_standing[layer])
+			if(overlay.icon == accessory.icon && findtext(overlay.icon_state, "_[part_string]_[accessory.icon_state]_"))
+				return TRUE
+	return FALSE
+
+/// Character verbs require a worn cloak, preserve hood controls and reconcile both slots.
+/datum/unit_test/cloak_concealment_person_controls/Run()
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(!wearer.toggle_cloak_tail() && !wearer.toggle_cloak_wings(), "Verbs conceal parts without a cloak.")
+	var/obj/item/clothing/neck/cloak/neck_cloak = allocate(/obj/item/clothing/neck/cloak)
+	var/obj/item/clothing/suit/hooded/cloak/suit_cloak = allocate(/obj/item/clothing/suit/hooded/cloak/david)
+	TEST_ASSERT(wearer.put_in_hands(neck_cloak), "Cannot hold cloak.")
+	TEST_ASSERT(!wearer.toggle_cloak_tail(), "Cloak in hands allows concealment.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(neck_cloak, ITEM_SLOT_NECK), "Cannot equip neck cloak.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Cannot conceal tail with neck cloak.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(suit_cloak, ITEM_SLOT_OCLOTHING), "Cannot equip suit cloak.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Cannot reveal tail with mixed cloak states.")
+	TEST_ASSERT(!neck_cloak.conceal_tail && !suit_cloak.conceal_tail, "Second cloak prevents revealing tail.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Cannot conceal tail with both cloaks.")
+	TEST_ASSERT(neck_cloak.conceal_tail && suit_cloak.conceal_tail, "Both cloaks did not conceal tail.")
+	TEST_ASSERT(wearer.toggle_cloak_wings(), "Cannot conceal wings.")
+	TEST_ASSERT(neck_cloak.conceal_wings && suit_cloak.conceal_wings, "Wings verb did not affect both cloaks.")
+	TEST_ASSERT_NULL(wearer.head, "Person verbs raised hood.")
+	var/datum/action/item_action/toggle_hood/hood_toggle = locate() in suit_cloak.actions
+	TEST_ASSERT_NOTNULL(hood_toggle, "Cloak lost hood action.")
+	TEST_ASSERT(hood_toggle.Trigger(), "Hood action failed.")
+	TEST_ASSERT_EQUAL(wearer.head, suit_cloak.hood, "Hood did not rise.")
+	TEST_ASSERT(wearer.toggle_cloak_wings(), "Person verb fails with raised hood.")
+	TEST_ASSERT_EQUAL(wearer.head, suit_cloak.hood, "Person verb lowered hood.")
+	TEST_ASSERT(!neck_cloak.conceal_wings && !suit_cloak.conceal_wings, "Wings remain hidden.")
+	TEST_ASSERT(wearer.dropItemToGround(suit_cloak), "Cannot remove suit cloak.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Cannot reveal tail with remaining cloak.")
+	TEST_ASSERT(!neck_cloak.conceal_tail, "Remaining cloak did not reveal tail.")
+	TEST_ASSERT(wearer.dropItemToGround(neck_cloak), "Cannot remove neck cloak.")
+	TEST_ASSERT(!wearer.toggle_cloak_tail(), "Verbs allow concealment after removing both cloaks.")
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(recipient.equip_to_slot_if_possible(neck_cloak, ITEM_SLOT_NECK), "Cannot transfer cloak.")
+	TEST_ASSERT(recipient.toggle_cloak_tail(), "New wearer cannot use Person verb.")
+	TEST_ASSERT(!wearer.toggle_cloak_tail(), "Previous wearer can still control transferred cloak.")
+
+/// Chameleon disguise changes enable the same character verbs without granting HUD actions.
+/datum/unit_test/cloak_concealment_chameleon/Run()
+	check_disguise(/obj/item/clothing/neck/cloak/chameleon, /obj/item/clothing/neck/scarf, /obj/item/clothing/neck/cloak, ITEM_SLOT_NECK)
+	check_disguise(/obj/item/clothing/suit/chameleon, /obj/item/clothing/suit/hooded/wintercoat, /obj/item/clothing/suit/hooded/cloak/david, ITEM_SLOT_OCLOTHING)
+
+/datum/unit_test/cloak_concealment_chameleon/proc/check_disguise(chameleon_type, ordinary_disguise, cloak_disguise, slot)
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/chameleon = allocate(chameleon_type)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(chameleon, slot), "Cannot equip chameleon clothing.")
+	TEST_ASSERT(!wearer.toggle_cloak_tail(), "Ordinary default disguise allows concealment.")
+	var/datum/action/item_action/chameleon/change/change = locate() in chameleon.actions
+	TEST_ASSERT_NOTNULL(change, "Chameleon lost appearance action.")
+	var/action_count = length(chameleon.actions)
+	change.update_look(wearer, cloak_disguise)
+	TEST_ASSERT(wearer.toggle_cloak_tail() && wearer.toggle_cloak_wings(), "Cloak disguise does not enable Person verbs.")
+	TEST_ASSERT(chameleon.conceal_tail && chameleon.conceal_wings, "Disguised cloak did not conceal parts.")
+	TEST_ASSERT_EQUAL(length(chameleon.actions), action_count, "Cloak disguise added a HUD action.")
+	change.update_look(wearer, cloak_disguise)
+	TEST_ASSERT(chameleon.conceal_tail && chameleon.conceal_wings, "Changing cloak disguise lost settings.")
+	change.update_item(ordinary_disguise)
+	TEST_ASSERT(!chameleon.can_conceal && !chameleon.conceal_tail && !chameleon.conceal_wings, "Ordinary disguise retained concealment.")
+	TEST_ASSERT(!wearer.toggle_cloak_tail() && !wearer.toggle_cloak_wings(), "Person verbs accept ordinary disguise.")
+	TEST_ASSERT_EQUAL(change.owner, wearer, "Appearance action lost its owner.")
+	TEST_ASSERT(wearer.dropItemToGround(chameleon), "Cannot remove chameleon clothing.")
+	TEST_ASSERT(wearer.put_in_hands(chameleon), "Cannot hold chameleon clothing.")
+	change.update_look(wearer, cloak_disguise)
+	TEST_ASSERT(!wearer.toggle_cloak_tail(), "Cloak disguise in hands enables concealment.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(chameleon, slot), "Cannot equip cloak disguise.")
+	TEST_ASSERT(wearer.toggle_cloak_tail(), "Equipping cloak disguise did not enable Person verb.")

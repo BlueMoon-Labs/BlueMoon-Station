@@ -1,15 +1,15 @@
-pygit2==1.19.0
-bidict==0.22.1
-Pillow==10.3.0
+pygit2==1.21.0
+bidict==0.24.1
+Pillow==13.0.0
 
 # changelogs
-PyYaml==6.0.1
-beautifulsoup4==4.9.3
+PyYaml==6.0.4
+beautifulsoup4==4.15.0
 
 # ezdb
-mysql-connector-python==8.0.33
+mysql-connector-python==26.10.0
 
 # icon cutter
-numpy==1.26.0
+numpy==2.5.5
 # jukebox metadata fallback decoder (ffmpeg preferred)
-soundfile>=0.12
+soundfile==0.14.0

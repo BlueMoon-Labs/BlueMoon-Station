@@ -37,7 +37,7 @@
 			В комплекте планшет с контрактным аплинком, спецскафандр, хамелеон-комбинезон и маска, \
 			спецдубинка контрактора и три случайных недорогих предмета. Может включать экзотику."
 	item = /obj/item/storage/box/syndie_kit/contract_kit
-	cost = 30
+	cost = 20
 	player_minimum = 50
 	purchasable_from = ~(UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SYNDICATE_PACT_CREW)
 	restricted = TRUE

@@ -74,7 +74,7 @@
 			if(!Mo)
 				to_chat(usr, "Mob doesn't exist anymore", confidential = TRUE)
 				return
-			holder.Topic(href, list("humanone"=href_list["makehuman"]))
+			holder?.Topic(href, list("humanone" = href_list["makehuman"], "admin_token" = href_list["admin_token"]))
 
 		else if(href_list["adjustDamage"] && href_list["mobToDamage"])
 			if(!check_rights(NONE))

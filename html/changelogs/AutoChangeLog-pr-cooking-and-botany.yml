@@ -1,0 +1,12 @@
+author: "BlueMoon contributors; /tg/station, NovaSector and Bubberstation"
+# Upstream artwork and mechanics: MrMelbert (soup/stove) and Kryson (pot sprite, tgstation#74205),
+# ArcaneMusic (hydroponics/grafts, tgstation#50001), AnywayFarus (cucumber, tgstation#69639),
+# MidoriWroth (olives, tgstation#67239) and LordVollkorn (plums, tgstation#68193).
+# DMI states extracted from tgstation/tgstation at 40130f65d01c264dcf4e0a83968c8f49418b1f00 (CC BY-SA 3.0).
+delete-after: true
+changes:
+  - rscadd: "На кухнях появились духовки с противнями, конфорки с кастрюлями и жарочные поверхности. Способ приготовления существующих блюд указан в меню крафта."
+  - map: "На кухнях DS-1 и DS-2 установлены плиты с духовками и жарочные поверхности."
+  - rscadd: "Перенесены 23 рецепта из NovaSector и Bubberstation: греческий салат, фалафель, мусака, вареники, карбонара, говядина Веллингтон, роллы и другие."
+  - rscadd: "Соседние грядки переопыляются, а с созревших растений можно срезать черенки для прививки. В MegaSeed появились огурцы, оливки и сливы."
+  - tweak: "Фиксация мутаций соматолучом и сканирование растений учитывают выбранный вариант."

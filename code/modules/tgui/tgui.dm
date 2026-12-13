@@ -489,6 +489,8 @@
 /datum/tgui/proc/on_message(type, list/payload, list/href_list)
 	// Pass act type messages to ui_act
 	if(type && copytext(type, 1, 5) == "act/")
+		if(!user || usr != user || closing || QDELETED(src_object) || !islist(payload))
+			return FALSE
 		var/act_type = copytext(type, 5)
 		// Dedup: WebView2 can deliver the same Topic() call twice
 		var/seq = text2num(href_list["seq"])
@@ -500,6 +502,8 @@
 		log_tgui(user, "Action: [act_type] [href_list["payload"]], Window: [window.id], Source: [src_object]")
 		#endif
 		process_status()
+		if(status != UI_INTERACTIVE || QDELETED(src_object))
+			return FALSE
 		if(src_object.ui_act(act_type, payload, src, state))
 			SStgui.update_uis(src_object)
 		return FALSE
@@ -520,11 +524,11 @@
 			if(href_list["fatal"])
 				close(can_be_suspended = FALSE)
 		if("setSharedState")
-			if(status != UI_INTERACTIVE)
+			if(!user || usr != user || closing || QDELETED(src_object))
 				return
-			LAZYINITLIST(src_object.tgui_shared_states)
-			src_object.tgui_shared_states[href_list["key"]] = href_list["value"]
-			SStgui.update_uis(src_object)
+			process_status()
+			if(status == UI_INTERACTIVE && !QDELETED(src_object) && src_object.tgui_set_shared_state(href_list["key"], href_list["value"]))
+				SStgui.update_uis(src_object)
 		if("renderByondUi")
 			var/byond_ui_id = payload ? payload["renderByondUi"] : null
 			if(!byond_ui_id || LAZYLEN(open_byondui_elements) >= TGUI_MANAGED_BYONDUI_LIMIT)

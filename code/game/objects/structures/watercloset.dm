@@ -496,6 +496,8 @@
 				H.update_inv_w_socks()
 			else if(H.w_underwear && wash_obj(H.w_shirt))
 				H.update_inv_w_shirt()
+			else if(H.w_top && wash_obj(H.w_top))
+				H.update_inv_w_top()
 			//
 			if(washgloves)
 				H.clean_blood()

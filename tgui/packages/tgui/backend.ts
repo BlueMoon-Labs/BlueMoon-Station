@@ -28,6 +28,7 @@ const logger = createLogger('backend');
 
 export const backendUpdate = createAction('backend/update');
 export const backendSetSharedState = createAction('backend/setSharedState');
+export const backendSetLocalState = createAction('backend/setLocalState');
 export const backendSuspendStart = createAction('backend/suspendStart');
 export const backendCreatePayloadQueue = createAction(
   'backend/createPayloadQueue',
@@ -60,6 +61,7 @@ const initialState = {
   config: {},
   data: {},
   shared: {},
+  local: {},
   outgoingPayloadQueues: {} as Record<string, OutgoingPayloadQueue>,
   // Start as suspended
   suspended: Date.now(),
@@ -81,8 +83,9 @@ export const backendReducer = (state = initialState, action) => {
       ...payload.static_data,
       ...payload.data,
     };
-    // Merge shared states
-    const shared = { ...state.shared };
+    // The server sends a full snapshot. Drop evicted keys as well, otherwise
+    // rotating through keys grows every viewer's state beyond the server limit.
+    const shared = payload.shared ? {} : { ...state.shared };
     if (payload.shared) {
       for (let key of Object.keys(payload.shared)) {
         const value = payload.shared[key];
@@ -115,6 +118,17 @@ export const backendReducer = (state = initialState, action) => {
     };
   }
 
+  if (type === 'backend/setLocalState') {
+    const { key, nextState } = payload;
+    return {
+      ...state,
+      local: {
+        ...state.local,
+        [key]: nextState,
+      },
+    };
+  }
+
   if (type === 'backend/suspendStart') {
     return {
       ...state,
@@ -128,6 +142,7 @@ export const backendReducer = (state = initialState, action) => {
       ...state,
       data: {},
       shared: {},
+      local: {},
       config: {
         ...state.config,
         title: '',
@@ -519,6 +534,7 @@ type BackendState<TData> = {
   },
   data: TData,
   shared: Record<string, any>,
+  local: Record<string, any>,
   outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
   suspending: boolean,
   suspended: boolean,
@@ -571,14 +587,14 @@ export const useLocalState = <T>(
   initialState: T,
 ): StateWithSetter<T> => {
   const state = selectBackend(globalStore.getState());
-  const sharedStates = state.shared ?? {};
+  const sharedStates = state.local ?? {};
   const sharedState = (key in sharedStates)
     ? sharedStates[key]
     : initialState;
   return [
     sharedState,
     nextState => {
-      globalStore.dispatch(backendSetSharedState({
+      globalStore.dispatch(backendSetLocalState({
         key,
         nextState: (
           typeof nextState === 'function'

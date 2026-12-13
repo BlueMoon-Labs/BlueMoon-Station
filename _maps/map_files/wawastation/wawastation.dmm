@@ -5576,8 +5576,7 @@
 /turf/open/floor/plasteel,
 /area/commons/locker)
 "buI" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/structure/window{
 	dir = 1
 	},
@@ -38419,7 +38418,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/exam_room)
 "kaK" = (
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/kitchen,
 /area/service/kitchen)
 "kaP" = (

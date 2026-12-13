@@ -468,16 +468,16 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	if(customsayverb)
 		input = capitalize(copytext(input, customsayverb + length(input[customsayverb])))
 	if(input)
-		return "[message_spans_start(spans)][input]</span>"
+		return "[message_spans_start(spans, ismob(src))][input]</span>"
 	else
 		return
 
-/proc/message_spans_start(list/spans)
+/proc/message_spans_start(list/spans, character_speech)
 	var/output = "<span class='"
 	for(var/S in spans)
 		output = "[output][S] "
-	output = "[output]'>"
-	return output
+	// Устройства тоже вызывают say(). Сохраняем первый класс для старого чата.
+	return "[output][character_speech ? "speech" : "device_speech"]'>"
 
 /proc/say_test(text)
 	var/ending = copytext_char(text, -1)

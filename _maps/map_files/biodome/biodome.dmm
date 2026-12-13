@@ -67442,8 +67442,7 @@
 	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
 	pixel_x = -32
 	},
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/white,
 /area/service/kitchen)
 "rRp" = (
@@ -86015,8 +86014,7 @@
 "wJJ" = (
 /obj/effect/turf_decal/tile/dark_green/opposingcorners,
 /obj/machinery/light/warm/directional/west,
-/obj/machinery/microwave,
-/obj/structure/table,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/white,
 /area/service/kitchen)
 "wJL" = (

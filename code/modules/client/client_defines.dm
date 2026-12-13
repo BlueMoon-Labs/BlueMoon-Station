@@ -89,23 +89,6 @@
 	/// Токен последнего ducking-таймера
 	var/ambience_duck_token = 0
 	var/ambience_duck_gain = 1
-	/// Текущий и целевой reverb-профиль клиента.
-	var/sound_reverb_room = -10000
-	var/sound_reverb_hf = -10000
-	var/sound_reverb_target_room = -10000
-	var/sound_reverb_target_hf = -10000
-	var/sound_reverb_last_update = 0
-	/// Кэш echo-списка
-	var/list/sound_reverb_echo = null
-	var/sound_reverb_echo_room = null
-	var/sound_reverb_echo_hf = null
-	/// Последняя зона
-	var/sound_reverb_target_environment = null
-	/// Кэш входа refresh_reverb_state: не дёргаем get_area() на каждый звук,
-	/// если слушатель не сдвинулся и настройки не менялись.
-	var/atom/sound_reverb_last_loc = null
-	var/sound_reverb_last_override = null
-	var/sound_reverb_last_use = null
 		////////////
 		//SECURITY//
 		////////////

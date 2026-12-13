@@ -16,6 +16,30 @@
 /datum/reagent/pax/catnip
 	color = "#009900"
 
+/// Админский реагент самосбора: без рецепта и без попадания в случайный пул химии.
+/datum/reagent/samosbor
+	parent_type = /datum/reagent/consumable/condensedcapsaicin
+	name = "Samosbor Mist"
+	description = "Аномальный фиолетовый туман с запахом сырого мяса. Раздражает лицо как перцовый баллончик; при вдыхании заражает тяжёлой случайной болезнью."
+	reagent_state = GAS
+	color = "#9933CC"
+	taste_description = "raw meat"
+	can_synth = FALSE
+	value = REAGENT_VALUE_NONE
+	nutriment_factor = 0
+	chemical_flags = REAGENT_ORGANIC_PROCESS | REAGENT_DONOTSPLIT
+
+/// Вызывается только дымом после проверки защиты от вдыхания, а не при касании или инъекции.
+/datum/reagent/samosbor/proc/infect_mob(mob/living/carbon/human/victim)
+	if(!ishuman(victim) || victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_NOBREATH) || HAS_TRAIT(victim, TRAIT_VIRUSIMMUNE))
+		return FALSE
+	// Повторные вдохи поддерживают перцовый эффект, но не выдают новый штамм каждый тик.
+	for(var/datum/disease/disease as anything in victim.diseases)
+		if(disease.strain_data["samosbor"])
+			return FALSE
+	var/datum/disease/advance/random/samosbor/disease = new(TRUE, rand(4, VIRUS_SYMPTOM_LIMIT))
+	return victim.ForceContractDisease(disease, make_copy = FALSE, del_on_fail = TRUE)
+
 /datum/reagent/consumable/organicprecursor
 	name = "Organic Precursor"
 	description = "A very simple precursor-alike chemical that can be used in the creation of any specific liquids."

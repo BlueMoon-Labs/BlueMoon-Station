@@ -4,50 +4,17 @@ import { useBackend } from '../backend';
 import {
   Box,
   Button,
-  Divider,
   Icon,
   Input,
   NoticeBox,
   NumberInput,
-  ProgressBar,
   Section,
   Stack,
   Tabs,
   TextArea,
 } from '../components';
 import { Window } from '../layouts';
-
-type PollOption = {
-  index: number;
-  text: string;
-  selected: boolean;
-  votes?: number;
-  percent?: number;
-  leader?: boolean;
-};
-
-type DemocracyPoll = {
-  id: number;
-  question: string;
-  creator: string;
-  created: string;
-  duration: string;
-  remaining: string;
-  status: string;
-  voter_count: number;
-  is_rounds: boolean;
-  rounds_total: number;
-  rounds_completed: number;
-  rounds_left: number;
-  voted: boolean;
-  voted_text: string | null;
-  options: PollOption[];
-  total_votes?: number;
-  winner?: string;
-  closed_at?: string;
-  closed_by?: string;
-  close_reason?: string;
-};
+import { type DemocracyPoll, DemocracyPollResults, pluralVotes } from './common/DemocracyPoll';
 
 type Limits = {
   min_options: number;
@@ -67,18 +34,6 @@ type AdminData = {
 };
 
 type Tab = 'active' | 'archive' | 'create';
-
-const pluralVotes = (count: number) => {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) {
-    return 'голос';
-  }
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) {
-    return 'голоса';
-  }
-  return 'голосов';
-};
 
 const pluralRounds = (count: number) => {
   const mod10 = count % 10;
@@ -144,12 +99,13 @@ export const DemocracyAdmin = () => {
           }>
           <Box color="label">
             Запускайте опросы для экипажа, следите за явкой и результатами.
-            Активные голосования автоматически показываются игрокам при входе.
+            Активные голосования автоматически показываются игрокам один раз за раунд.
           </Box>
           {!!data.message && (
             <Stack align="center" mt={1}>
               <Stack.Item grow>
                 <NoticeBox
+                  className="Democracy__text"
                   mb={0}
                   color={
                     data.message_type === 'bad'
@@ -191,16 +147,16 @@ export const DemocracyAdmin = () => {
             Создать
           </Tabs.Tab>
         </Tabs>
-        <Box display={tab === 'active' ? 'block' : 'none'}>
+        <div hidden={tab !== 'active'}>
           <ActiveTab polls={active} />
-        </Box>
-        <Box display={tab === 'archive' ? 'block' : 'none'}>
+        </div>
+        <div hidden={tab !== 'archive'}>
           <ArchiveTab polls={archive} />
-        </Box>
+        </div>
         {!!limits && (
-          <Box display={tab === 'create' ? 'block' : 'none'}>
+          <div hidden={tab !== 'create'}>
             <CreateTab limits={limits} />
-          </Box>
+          </div>
         )}
       </Window.Content>
     </Window>
@@ -223,53 +179,13 @@ const PollMeta = (props: { poll: DemocracyPoll }) => {
         <Icon name="hourglass-half" mr={0.5} />
         {poll.duration}
       </Stack.Item>
-      <Stack.Item mr={2}>
-        <Icon name="users" mr={0.5} />
-        {poll.voter_count} {pluralVotes(poll.voter_count)}
-      </Stack.Item>
-      {poll.is_rounds && (
+      {!!poll.is_rounds && (
         <Stack.Item>
           <Icon name="redo" mr={0.5} />
           Раунды: {poll.rounds_completed} / {poll.rounds_total}
         </Stack.Item>
       )}
     </Stack>
-  );
-};
-
-const ResultBars = (props: { poll: DemocracyPoll }) => {
-  const { poll } = props;
-  return (
-    <>
-      {poll.options.map((option) => (
-        <Box key={option.index} mb={0.75}>
-          <Stack align="center" mb={0.25}>
-            <Stack.Item grow>
-              <Box bold={!!option.leader} color={option.leader ? 'good' : undefined}>
-                {option.leader ? <Icon name="trophy" mr={0.5} /> : null}
-                {option.text}
-              </Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Box color={option.leader ? 'good' : 'label'} bold={!!option.leader}>
-                {option.votes ?? 0} · {option.percent ?? 0}%
-              </Box>
-            </Stack.Item>
-          </Stack>
-          <ProgressBar
-            value={(option.percent ?? 0) / 100}
-            color={option.leader ? 'good' : 'average'}
-          />
-        </Box>
-      ))}
-      <Divider />
-      <Box mt={1}>
-        Всего голосов: <b>{poll.total_votes ?? 0}</b>. Победитель:{' '}
-        <Box inline bold color="good">
-          {poll.winner || 'нет голосов'}
-        </Box>
-      </Box>
-    </>
   );
 };
 
@@ -292,17 +208,17 @@ const PollSelector = (props: {
             selected={selected}
             textAlign="left"
             onClick={() => onSelect(poll.id)}>
-            <Box bold color={selected ? 'white' : 'label'} mb={0.25}>
+            <Box className="Democracy__text" bold color={selected ? 'white' : 'label'} mb={0.25}>
               {poll.question}
             </Box>
-            <Stack align="center" color="label" fontSize="11px">
+            <Stack align="center" wrap color="label" fontSize="11px">
               <Stack.Item>
                 <Icon name={archive ? 'flag-checkered' : 'hourglass-half'} mr={0.5} />
                 {poll.remaining}
               </Stack.Item>
               <Stack.Item>
                 <Icon name="users" mr={0.5} />
-                {poll.voter_count}
+                {poll.voter_count} {pluralVotes(poll.voter_count)}
               </Stack.Item>
             </Stack>
           </Button>
@@ -329,34 +245,34 @@ const ActiveTab = (props: { polls: DemocracyPoll[] }) => {
   const selected = polls.find((poll) => poll.id === selectedId) || polls[0];
 
   return (
-    <Stack mt={1}>
-      <Stack.Item width="320px">
-        <PollSelector
-          polls={polls}
-          selectedId={selected.id}
-          onSelect={setSelectedId}
-        />
-      </Stack.Item>
-      <Stack.Item grow>
-        <Section
-          title="Активное голосование"
-          buttons={
-            <Button.Confirm
-              color="bad"
-              icon="stop"
-              content="Завершить"
-              confirmContent="Завершить голосование досрочно?"
-              onClick={() => act('close', { poll: selected.id })}
-            />
-          }>
-          <Box fontSize="16px" bold mb={0.5}>
-            {selected.question}
-          </Box>
-          <PollMeta poll={selected} />
-          <ResultBars poll={selected} />
-        </Section>
-      </Stack.Item>
-    </Stack>
+    <div className="Democracy__poll-layout">
+      <PollSelector
+        polls={polls}
+        selectedId={selected.id}
+        onSelect={setSelectedId}
+      />
+      <Section
+        title="Активное голосование"
+        buttons={
+          <Button.Confirm
+            key={selected.id}
+            color="bad"
+            icon="stop"
+            content="Завершить"
+            confirmContent="Завершить досрочно?"
+            onClick={() => act('close', { poll: selected.id })}
+          />
+        }>
+        <Box className="Democracy__text" fontSize="16px" bold mb={0.5}>
+          {selected.question}
+        </Box>
+        <PollMeta poll={selected} />
+        <Box color="label" mb={1}>
+          До завершения: <b>{selected.remaining}</b>
+        </Box>
+        <DemocracyPollResults poll={selected} />
+      </Section>
+    </div>
   );
 };
 
@@ -377,42 +293,39 @@ const ArchiveTab = (props: { polls: DemocracyPoll[] }) => {
   const selected = polls.find((poll) => poll.id === selectedId) || polls[0];
 
   return (
-    <Stack mt={1}>
-      <Stack.Item width="320px">
-        <PollSelector
-          polls={polls}
-          selectedId={selected.id}
-          onSelect={setSelectedId}
-          archive
-        />
-      </Stack.Item>
-      <Stack.Item grow>
-        <Section
-          title="Результаты"
-          buttons={
-            <Button.Confirm
-              color="bad"
-              icon="trash"
-              content="Удалить"
-              confirmContent="Удалить результаты безвозвратно?"
-              onClick={() => act('delete', { poll: selected.id })}
-            />
-          }>
-          <Box fontSize="16px" bold mb={0.5}>
-            {selected.question}
+    <div className="Democracy__poll-layout">
+      <PollSelector
+        polls={polls}
+        selectedId={selected.id}
+        onSelect={setSelectedId}
+        archive
+      />
+      <Section
+        title="Результаты"
+        buttons={
+          <Button.Confirm
+            key={selected.id}
+            color="bad"
+            icon="trash"
+            content="Удалить"
+            confirmContent="Удалить безвозвратно?"
+            onClick={() => act('delete', { poll: selected.id })}
+          />
+        }>
+        <Box className="Democracy__text" fontSize="16px" bold mb={0.5}>
+          {selected.question}
+        </Box>
+        <PollMeta poll={selected} />
+        {!!selected.closed_at && (
+          <Box color="label" fontSize="12px" mb={1}>
+            Завершено: {selected.closed_at}
+            {selected.closed_by ? ` · ${selected.closed_by}` : ''}
+            {selected.close_reason ? ` · ${selected.close_reason}` : ''}
           </Box>
-          <PollMeta poll={selected} />
-          {!!selected.closed_at && (
-            <Box color="label" fontSize="12px" mb={1}>
-              Завершено: {selected.closed_at}
-              {selected.closed_by ? ` · ${selected.closed_by}` : ''}
-              {selected.close_reason ? ` · ${selected.close_reason}` : ''}
-            </Box>
-          )}
-          <ResultBars poll={selected} />
-        </Section>
-      </Stack.Item>
-    </Stack>
+        )}
+        <DemocracyPollResults poll={selected} />
+      </Section>
+    </div>
   );
 };
 

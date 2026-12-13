@@ -26,3 +26,6 @@ OVERDRAW_PENALTY_FACTOR 1.5
 ## Completely disable stamina combat by giving people infinite buffers.
 ## Has serious balance implications.
 # DISABLE_STAMBUFFER
+
+## Fraction of maximum stamina charged when shoving upward.
+#PERCENT_STAMINA_COST_SHOVE_UP 0.2

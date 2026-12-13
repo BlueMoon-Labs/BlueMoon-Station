@@ -9,6 +9,9 @@
 /// Метка частичной копии старого .sav, которую нельзя записывать.
 #define PLAYER_SAVE_LEGACY_VIEW_KEY "__legacy_view"
 
+/// Рост без изменения пропорций спрайта.
+#define CHARACTER_HEIGHT_AVERAGE "Average"
+
 //Preference toggles
 #define SOUND_ADMINHELP		        (1<<0)
 #define SOUND_MIDI				    (1<<1)

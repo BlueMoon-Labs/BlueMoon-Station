@@ -19,9 +19,11 @@
 				/obj/item/seeds/grape = 3,		//	 Grape
 				/obj/item/seeds/lemon = 3,		//	 Lemon
 				/obj/item/seeds/lime = 3,		//	 Lime
+				/obj/item/seeds/olive = 3,
 				/obj/item/seeds/orange = 3,		//	 Orange
 				/obj/item/seeds/peach = 3,		//	 Peach
 				/obj/item/seeds/pineapple = 3,	//	 Pineapple
+				/obj/item/seeds/plum = 3,
 				/obj/item/seeds/strawberry = 3,	//	 Strawberry
 				/obj/item/seeds/watermelon = 3,	//	 Watermelon
 				/obj/item/seeds/melon = 3,		//	 Melon || BLUEMOON ADD
@@ -36,6 +38,7 @@
 				/obj/item/seeds/carrot = 3,			//	 Carrot
 				/obj/item/seeds/chili = 3,			//	 Chili
 				/obj/item/seeds/corn = 3,			//	 Corn
+				/obj/item/seeds/cucumber = 3,
 				/obj/item/seeds/eggplant = 3,		//	 Eggplant
 				/obj/item/seeds/garlic = 3,			//	 Garlic
 				/obj/item/seeds/onion = 3,			//	 Onion

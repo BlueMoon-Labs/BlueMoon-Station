@@ -30,6 +30,7 @@ export const Jukebox = (props) => {
     crossfade = true,
     random_mode,
     songs = [],
+    song_groups = {},
     queued_tracks = [],
     favorite_tracks = [],
     playlists = {},
@@ -46,6 +47,8 @@ export const Jukebox = (props) => {
   const [inFavoritesMode, setinFavoritesMode] = useSharedState('inFavoritesMode', false);
   const [inputPage, setInputPage] = useSharedState('inputPage', page);
   const [playlist, setPlaylist] = useState('');
+  const [showGroups, setShowGroups] = useSharedState('showGroups', true);
+  const [selectedGroup, setSelectedGroup] = useSharedState('selectedGroup', '');
 
   const songsPerPage = 25;
 
@@ -53,6 +56,14 @@ export const Jukebox = (props) => {
     ? tracks.filter((track) => typeof track === 'string')
     : [];
   const songList = normalizeTracks(songs);
+  const songGroupMap = song_groups
+    && typeof song_groups === 'object'
+    && !Array.isArray(song_groups)
+    ? song_groups
+    : {};
+  const getSongGroup = (track) => songGroupMap[track] || 'Без группы';
+  const groupNames = [...new Set(songList.map(getSongGroup))]
+    .sort((a, b) => a.localeCompare(b, 'ru'));
   const favoriteTrackList = normalizeTracks(favorite_tracks);
   const playlistMap = playlists
     && typeof playlists === 'object'
@@ -72,9 +83,10 @@ export const Jukebox = (props) => {
     baseIndexByTrack[baseTracks[idx]] = idx;
   }
 
-  const filteredSongs = !query
-    ? baseTracks
-    : baseTracks.filter(name => name.toLowerCase().includes(query.toLowerCase()));
+  const filteredSongs = baseTracks.filter(name => (
+    (!selectedGroup || getSongGroup(name) === selectedGroup)
+    && (!query || name.toLowerCase().includes(query.toLowerCase()))
+  ));
 
   const totalPages = Math.max(1, Math.ceil(filteredSongs.length / songsPerPage));
   const safePage = Math.max(1, Math.min(page, totalPages));
@@ -106,7 +118,7 @@ export const Jukebox = (props) => {
   };
 
   return (
-    <Window width={560} height={680} theme={theme}>
+    <Window width={740} height={680} theme={theme}>
       <Window.Content scrollable>
         <Section title="Настройки" buttons={
           <Box>
@@ -320,163 +332,217 @@ export const Jukebox = (props) => {
 
         {(tab === 'tracks' || isPlaylistMode) && (
           <Section>
-            <Input
-              fluid
-              placeholder="Найти треки..."
-              value={query}
-              onInput={(e, value) => setQuery(value)}
-            />
+            <Stack align="flex-start">
+              {showGroups && (
+                <Stack.Item width={14} shrink={0}>
+                  <Box bold mb={1}>Группы</Box>
+                  <Tabs vertical>
+                    <Tabs.Tab
+                      selected={!selectedGroup}
+                      onClick={() => {
+                        setSelectedGroup('');
+                        setPage(1);
+                        setInputPage(1);
+                      }}>
+                      Всё
+                    </Tabs.Tab>
+                    {groupNames.map(group => (
+                      <Tabs.Tab
+                        key={group}
+                        selected={selectedGroup === group}
+                        onClick={() => {
+                          setSelectedGroup(group);
+                          setPage(1);
+                          setInputPage(1);
+                        }}>
+                        <Box style={{ overflowWrap: 'anywhere' }}>
+                          {group}
+                        </Box>
+                      </Tabs.Tab>
+                    ))}
+                  </Tabs>
+                </Stack.Item>
+              )}
+              <Stack.Item grow minWidth={0}>
+                <Stack mb={1}>
+                  <Stack.Item>
+                    <Button
+                      icon={showGroups ? 'chevron-left' : 'chevron-right'}
+                      content="Группы"
+                      selected={showGroups}
+                      tooltip={showGroups ? 'Скрыть группы' : 'Показать группы'}
+                      onClick={() => setShowGroups(!showGroups)}
+                    />
+                  </Stack.Item>
+                  <Stack.Item grow>
+                    <Input
+                      fluid
+                      placeholder="Найти треки..."
+                      value={query}
+                      onInput={(e, value) => {
+                        setQuery(value);
+                        setPage(1);
+                        setInputPage(1);
+                      }}
+                    />
+                  </Stack.Item>
+                </Stack>
 
-            {currentSongs.length === 0 ? (
-              <Box textAlign="center" color="gray" mt={2}>
-                Нет треков
-              </Box>
-            ) : (
-              currentSongs.map((track, i) => {
-                const isAvailable = songList.includes(track);
-                const isFavorite = favoriteTrackList.includes(track);
-                const inPlaylist = playlist && playlistTracks.includes(track);
-                const showIndexInput = isPlaylistMode || inFavoritesMode;
-                const onIndexChange = isPlaylistMode
-                  ? (value) => act('set_playlist_index', { track, playlist, index: value })
-                  : (value) => act('set_favorite_index', { track, index: value });
-                const baseIndex = baseIndexByTrack[track]+1;
+                {currentSongs.length === 0 ? (
+                  <Box textAlign="center" color="gray" mt={2}>
+                    Нет треков
+                  </Box>
+                ) : (
+                  currentSongs.map((track, i) => {
+                    const isAvailable = songList.includes(track);
+                    const isFavorite = favoriteTrackList.includes(track);
+                    const inPlaylist = playlist && playlistTracks.includes(track);
+                    const showIndexInput = isPlaylistMode || inFavoritesMode;
+                    const onIndexChange = isPlaylistMode
+                      ? (value) => act('set_playlist_index', { track, playlist, index: value })
+                      : (value) => act('set_favorite_index', { track, index: value });
+                    const baseIndex = baseIndexByTrack[track]+1;
 
-                let actions = null;
-                if (isPlaylistMode) {
-                  actions = (
-                    <>
-                      <Button
-                        icon="up-long"
-                        tooltip="Переместить выше"
-                        color="label"
-                        onClick={() => act('move_playlist', { track, playlist, up: true })}
-                        disabled={!has_access}
-                      />
-                      <Button
-                        icon="down-long"
-                        tooltip="Переместить ниже"
-                        color="label"
-                        onClick={() => act('move_playlist', { track, playlist, up: false })}
-                        disabled={!has_access}
-                      />
-                      <Button
-                        icon="trash"
-                        color="bad"
-                        tooltip="Удалить из плейлиста"
-                        onClick={() => act('to_playlist', { track, playlist, remove: true })}
-                      />
-                    </>
-                  );
-                } else {
-                  actions = (
-                    <>
-                      <Button
-                        icon={inPlaylist ? 'trash' : 'plus'}
-                        color={inPlaylist ? 'bad' : 'label'}
-                        disabled={!playlist}
-                        tooltip={inPlaylist ? 'Удалить из плейлиста' : 'Добавить в текущий плейлист'}
-                        onClick={() => act('to_playlist', { track, playlist, remove: inPlaylist })}
-                      />
-
-                      {inFavoritesMode && (
+                    let actions = null;
+                    if (isPlaylistMode) {
+                      actions = (
                         <>
                           <Button
                             icon="up-long"
-                            color="green"
-                            tooltip="Вверх в избранном"
-                            onClick={() => act('move_favorite', { track, up: true })}
+                            tooltip="Переместить выше"
+                            color="label"
+                            onClick={() => act('move_playlist', { track, playlist, up: true })}
+                            disabled={!has_access}
                           />
                           <Button
                             icon="down-long"
-                            color="green"
-                            tooltip="Вниз в избранном"
-                            onClick={() => act('move_favorite', { track, up: false })}
+                            tooltip="Переместить ниже"
+                            color="label"
+                            onClick={() => act('move_playlist', { track, playlist, up: false })}
+                            disabled={!has_access}
+                          />
+                          <Button
+                            icon="trash"
+                            color="bad"
+                            tooltip="Удалить из плейлиста"
+                            onClick={() => act('to_playlist', { track, playlist, remove: true })}
                           />
                         </>
-                      )}
-                    </>
-                  );
-                }
-
-                return (
-                  <Stack key={track} mb={1} align="center">
-                    {showIndexInput && (
-                      <Stack.Item mr={1}>
-                        <NumberInput
-                          width="40px"
-                          textAlign="center"
-                          value={baseIndex}
-                          showBar={false}
-                          minValue={-1}
-                          maxValue={baseTracks.length + 1}
-                          onChange={(e, value) => onIndexChange(value)}
-                        />
-                      </Stack.Item>
-                    )}
-                    <Stack.Item grow>
-                      <Box
-                        color={isAvailable ? "gray" : "red"}
-                        style={!isAvailable ? { textDecoration: 'line-through' } : null}>
-                        {truncate(track, 50)}
-                      </Box>
-                    </Stack.Item>
-                    <Stack.Item>
-                      {actions}
-                      {isAvailable && (
+                      );
+                    } else {
+                      actions = (
                         <>
                           <Button
-                            icon="up-long"
-                            tooltip="В начало очереди"
-                            onClick={() => act('add_to_queue', { track, up: true })}
+                            icon={inPlaylist ? 'trash' : 'plus'}
+                            color={inPlaylist ? 'bad' : 'label'}
+                            disabled={!playlist}
+                            tooltip={inPlaylist ? 'Удалить из плейлиста' : 'Добавить в текущий плейлист'}
+                            onClick={() => act('to_playlist', { track, playlist, remove: inPlaylist })}
                           />
-                          <Button
-                            icon="down-long"
-                            tooltip="В конец очереди"
-                            onClick={() => act('add_to_queue', { track, up: false })}
-                          />
-                        </>
-                      )}
-                      <Button
-                        icon="star"
-                        color="transparent"
-                        selected={isFavorite}
-                        onClick={() => act('toggle_favorite', { track })}
-                      />
-                    </Stack.Item>
-                  </Stack>
-                );
-              })
-            )}
 
-            {totalPages > 1 && (
-              <Box textAlign="center" mt={2}>
-                <Button icon="chevron-left"
-                  onClick={() => setPage(safePage - 1)}
-                  disabled={safePage <= 1}
-                />
-                <Box inline ml={2} mr={2}>
-                  Страница {safePage}/{totalPages}
-                </Box>
-                <Button icon="chevron-right"
-                  onClick={() => setPage(safePage + 1)}
-                  disabled={safePage >= totalPages}
-                />
-                <Box inline ml={2}>
-                  <Button
-                    content="Перейти к"
-                    onClick={handlePageChange}
-                  />
-                  <Input
-                    inline
-                    width="50px"
-                    textAlign="center"
-                    value={inputPage}
-                    onInput={(e, value) => setInputPage(value)}
-                  />
-                </Box>
-              </Box>
-            )}
+                          {inFavoritesMode && (
+                            <>
+                              <Button
+                                icon="up-long"
+                                color="green"
+                                tooltip="Вверх в избранном"
+                                onClick={() => act('move_favorite', { track, up: true })}
+                              />
+                              <Button
+                                icon="down-long"
+                                color="green"
+                                tooltip="Вниз в избранном"
+                                onClick={() => act('move_favorite', { track, up: false })}
+                              />
+                            </>
+                          )}
+                        </>
+                      );
+                    }
+
+                    return (
+                      <Stack key={track} mb={1} align="center">
+                        {showIndexInput && (
+                          <Stack.Item mr={1}>
+                            <NumberInput
+                              width="40px"
+                              textAlign="center"
+                              value={baseIndex}
+                              showBar={false}
+                              minValue={-1}
+                              maxValue={baseTracks.length + 1}
+                              onChange={(e, value) => onIndexChange(value)}
+                            />
+                          </Stack.Item>
+                        )}
+                        <Stack.Item grow minWidth={0}>
+                          <Box
+                            color={isAvailable ? "gray" : "red"}
+                            style={{
+                              overflowWrap: 'anywhere',
+                              textDecoration: !isAvailable ? 'line-through' : undefined,
+                            }}>
+                            {truncate(track, 50)}
+                          </Box>
+                        </Stack.Item>
+                        <Stack.Item>
+                          {actions}
+                          {isAvailable && (
+                            <>
+                              <Button
+                                icon="up-long"
+                                tooltip="В начало очереди"
+                                onClick={() => act('add_to_queue', { track, up: true })}
+                              />
+                              <Button
+                                icon="down-long"
+                                tooltip="В конец очереди"
+                                onClick={() => act('add_to_queue', { track, up: false })}
+                              />
+                            </>
+                          )}
+                          <Button
+                            icon="star"
+                            color="transparent"
+                            selected={isFavorite}
+                            onClick={() => act('toggle_favorite', { track })}
+                          />
+                        </Stack.Item>
+                      </Stack>
+                    );
+                  })
+                )}
+
+                {totalPages > 1 && (
+                  <Box textAlign="center" mt={2}>
+                    <Button icon="chevron-left"
+                      onClick={() => setPage(safePage - 1)}
+                      disabled={safePage <= 1}
+                    />
+                    <Box inline ml={2} mr={2}>
+                      Страница {safePage}/{totalPages}
+                    </Box>
+                    <Button icon="chevron-right"
+                      onClick={() => setPage(safePage + 1)}
+                      disabled={safePage >= totalPages}
+                    />
+                    <Box inline ml={2}>
+                      <Button
+                        content="Перейти к"
+                        onClick={handlePageChange}
+                      />
+                      <Input
+                        inline
+                        width="50px"
+                        textAlign="center"
+                        value={inputPage}
+                        onInput={(e, value) => setInputPage(value)}
+                      />
+                    </Box>
+                  </Box>
+                )}
+              </Stack.Item>
+            </Stack>
           </Section>
         )}
 

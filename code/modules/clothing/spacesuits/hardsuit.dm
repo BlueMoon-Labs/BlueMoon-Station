@@ -428,7 +428,9 @@
 	item_state = "syndie_helm"
 	hardsuit_type = "syndi"
 	armor_type = /datum/armor/hardsuit_syndi
-	on = FALSE
+	on = TRUE
+	/// Whether the EVA penalty is already included in this helmet and its linked suit.
+	var/eva_armor_penalty_applied = FALSE
 	var/obj/item/clothing/suit/space/hardsuit/syndi/linkedsuit = null
 	actions_types = list(/datum/action/item_action/toggle_helmet_mode)
 	visor_flags_inv = HIDEMASK|HIDEEYES|HIDEFACE|HIDEFACIALHAIR
@@ -442,6 +444,7 @@
 	. = ..()
 	if(istype(loc, /obj/item/clothing/suit/space/hardsuit/syndi))
 		linkedsuit = loc
+	update_mode_armor()
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/Destroy()
 	linkedsuit = null
@@ -453,7 +456,7 @@
 		return
 	on = !on
 	if(on || force)
-		to_chat(user, "<span class='notice'>You switch your hardsuit to EVA mode, sacrificing speed for space protection.</span>")
+		to_chat(user, "<span class='notice'>You switch your hardsuit to EVA mode, sacrificing speed and 20 points of bullet armor for space protection.</span>")
 		name = initial(name)
 		desc = initial(desc)
 		set_light(brightness_on)
@@ -462,7 +465,7 @@
 		flags_inv |= visor_flags_inv
 		cold_protection |= HEAD
 	else
-		to_chat(user, "<span class='notice'>You switch your hardsuit to combat mode and can now run at full speed.</span>")
+		to_chat(user, "<span class='notice'>You switch your hardsuit to combat mode, restoring full bullet armor and movement speed.</span>")
 		name += " (combat)"
 		desc = alt_desc
 		set_light(0)
@@ -482,6 +485,7 @@
 		A.UpdateButtons()
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/proc/toggle_hardsuit_mode(mob/user) //Helmet Toggles Suit Mode
+	update_mode_armor()
 	if(linkedsuit)
 		if(on)
 			linkedsuit.name = initial(linkedsuit.name)
@@ -501,6 +505,15 @@
 		user.update_inv_wear_suit()
 		user.update_inv_w_uniform()
 		user.update_equipment_speed_mods()
+
+/obj/item/clothing/head/helmet/space/hardsuit/syndi/proc/update_mode_armor()
+	if(on == eva_armor_penalty_applied)
+		return
+	var/bullet_modifier = on ? -20 : 20
+	normal_set_armor(armor.modifyRating(bullet = bullet_modifier))
+	if(linkedsuit)
+		linkedsuit.normal_set_armor(linkedsuit.armor.modifyRating(bullet = bullet_modifier))
+	eva_armor_penalty_applied = on
 
 /obj/item/clothing/suit/space/hardsuit/syndi
 	name = "blood-red hardsuit"
@@ -526,7 +539,7 @@
 	alt_desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit0-syndielite"
 	hardsuit_type = "syndielite"
-	armor_type = /datum/armor/carp_and_syndicate_elite
+	armor_type = /datum/armor/syndicate_elite
 	heat_protection = HEAD
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -545,7 +558,7 @@
 	tail_state = "syndicate-elite"
 	hardsuit_type = "syndielite"
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite
-	armor_type = /datum/armor/carp_and_syndicate_elite
+	armor_type = /datum/armor/syndicate_elite
 	brc_mitigation_bonus = 20  // BLUEMOON ADD
 	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT

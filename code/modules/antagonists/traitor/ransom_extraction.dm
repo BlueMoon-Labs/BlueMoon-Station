@@ -136,7 +136,7 @@
 		for(var/obj/item/worn in entered)
 			if(ishuman(entered))
 				var/mob/living/carbon/human/hu = entered
-				if(worn == hu.w_uniform || worn == hu.shoes || worn == hu.w_underwear || worn == hu.w_socks || worn == hu.w_shirt)
+				if(worn == hu.w_uniform || worn == hu.shoes || worn == hu.w_underwear || worn == hu.w_socks || worn == hu.w_shirt || worn == hu.w_top)
 					continue
 			entered.transferItemToLoc(worn)
 			victim_belongings += worn
@@ -233,7 +233,7 @@
 		for(var/obj/item/held in returning)
 			if(ishuman(returning))
 				var/mob/living/carbon/human/ret_h = returning
-				if(held == ret_h.w_uniform || held == ret_h.shoes || held == ret_h.w_underwear || held == ret_h.w_socks || held == ret_h.w_shirt)
+				if(held == ret_h.w_uniform || held == ret_h.shoes || held == ret_h.w_underwear || held == ret_h.w_socks || held == ret_h.w_shirt || held == ret_h.w_top)
 					continue
 			returning.dropItemToGround(held)
 		for(var/obj/item/stow in victim_belongings)

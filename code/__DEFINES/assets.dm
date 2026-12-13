@@ -1,3 +1,5 @@
+#define ASSET_CACHE_PRELOAD_MAX_LENGTH (64 * 1024)
+
 /**
  * Каталог собранных спрайтшитов (png/css) и их кросс-раундового кэша.
  *

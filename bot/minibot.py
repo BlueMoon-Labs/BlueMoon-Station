@@ -5,7 +5,7 @@
 from config import *
 import collections
 import time
-import pickle
+from nudge import receive_nudge
 import socket
 import sys
 import threading
@@ -73,7 +73,7 @@ def setup_irc_socket():
 
 def setup_nudge_socket():
 	s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-	s.bind(("", 45678))  # localhost:nudge_port
+	s.bind(("127.0.0.1", 45678))
 	s.listen(5)
 	logger.info("Nudge socket up and listening")
 	return s
@@ -93,16 +93,20 @@ def nudge_handler():
 				logger.exception("Nudge socket lost, attempting to reopen.")
 				nudge = setup_nudge_socket()
 				continue
-			rawdata = s.recv(1024)
-			s.close()
-			data = pickle.loads(rawdata)
+			try:
+				with s:
+					data = receive_nudge(s)
+			except (ValueError, UnicodeError, RecursionError, OSError):
+				logger.warning("Rejected malformed nudge message")
+				continue
 			logger.debug(data)
 			if data["ip"][0] == "#":
 				message = "{0} :AUTOMATIC ANNOUNCEMENT : {1}\r\n".format(data["ip"], str(" ".join(data["data"])))
 			else:
 				message = "{0} :AUTOMATIC ANNOUNCEMENT : {1} | {2}\r\n".format(defaultchannel, data["ip"], str(" ".join(data["data"])))
 		try:
-			irc.send(bytes("PRIVMSG {0}".format(message), "UTF-8"))
+			line = ("PRIVMSG {0}".format(message).rstrip("\r\n")).encode("UTF-8")[:510]
+			irc.sendall(line.decode("UTF-8", errors="ignore").encode("UTF-8") + b"\r\n")
 		except:
 			logger.exception("Nudge received without IRC socket, appending to queue.")
 			logger.debug("Message: {0}".format(message))

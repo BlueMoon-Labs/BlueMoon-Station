@@ -37,6 +37,25 @@
 	friend.trauma = null
 	qdel(trauma)
 
+/// Удалённый слот гостроли не удерживает друга и его хозяина до сборки самого слота.
+/datum/unit_test/imaginary_friend_spawner_cleanup/Run()
+	var/mob/living/carbon/human/host = allocate(/mob/living/carbon/human)
+	var/datum/brain_trauma/special/imaginary_friend/trauma = new
+	trauma.owner = host
+	var/mob/camera/imaginary_friend/trapped/friend = allocate(/mob/camera/imaginary_friend/trapped, run_loc_floor_bottom_left, trauma)
+	trauma.friend = friend
+	var/obj/effect/mob_spawn/imaginary_friend/spawner = allocate(/obj/effect/mob_spawn/imaginary_friend, friend, trauma)
+	qdel(spawner)
+	TEST_ASSERT_NULL(spawner.friend, "Удалённый слот не удерживает воображаемого друга.")
+	TEST_ASSERT_NULL(spawner.trauma, "Удалённый слот не удерживает травму и её хозяина.")
+	qdel(friend)
+	TEST_ASSERT_NULL(friend.owner, "Удалённый друг не удерживает хозяина.")
+	TEST_ASSERT_NULL(friend.trauma, "Удалённый друг не удерживает травму.")
+	TEST_ASSERT_NULL(friend.current_image, "Удалённый друг освобождает изображение.")
+	trauma.owner = null
+	trauma.friend = null
+	qdel(trauma)
+
 /// Мёртвые мобы пропускали общий хук регистрации слуха: LOOC (и его рунчат)
 /// ищет слушателей только через get_hearers_in_view и переставал видеть гостов.
 /datum/unit_test/observer_hearing/Run()

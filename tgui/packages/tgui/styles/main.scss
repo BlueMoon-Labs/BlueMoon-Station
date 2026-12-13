@@ -61,6 +61,7 @@
 @include meta.load-css('./interfaces/CameraConsole.scss');
 @include meta.load-css('./interfaces/NtTerminal.scss');
 @include meta.load-css('./interfaces/Changelog.scss');
+@include meta.load-css('./interfaces/Democracy.scss');
 @include meta.load-css('./interfaces/ArcadeOrionTrail.scss');
 @include meta.load-css('./interfaces/ArcadeTetris.scss');
 @include meta.load-css('./interfaces/NtosSnake.scss');
@@ -84,6 +85,7 @@
 @include meta.load-css('./interfaces/DirectorPanel.scss');
 @include meta.load-css('./interfaces/CheckAntagonists.scss');
 @include meta.load-css('./interfaces/PersonalCrafting');
+@include meta.load-css('./interfaces/PersonalMusicBox.scss');
 @include meta.load-css('./interfaces/AdminLogViewer.scss');
 @include meta.load-css('./interfaces/Hypertorus.scss');
 @include meta.load-css('./interfaces/HKContractTerminal.scss');

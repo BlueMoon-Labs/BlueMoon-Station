@@ -57301,7 +57301,7 @@
 /turf/open/floor/plating/rust,
 /area/maintenance/department/security/upper)
 "tNN" = (
-/obj/machinery/deepfryer,
+/obj/machinery/griddle,
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
@@ -61644,10 +61644,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/genetics)
 "vlj" = (
-/obj/structure/table,
-/obj/machinery/microwave{
-	pixel_y = 6
-	},
+/obj/machinery/oven/range,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 5
 	},

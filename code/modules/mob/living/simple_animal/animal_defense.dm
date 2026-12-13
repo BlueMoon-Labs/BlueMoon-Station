@@ -99,6 +99,10 @@
 		// Иммунитет к стамине не отменяет ожог и опрокидывание от незаблокированного удара свармера.
 		return isswarmer(M) ? damage : damage_applied
 
+/mob/living/simple_animal/proc/play_melee_hit_sound(mob/living/victim)
+	if(attack_sound)
+		playsound(victim, attack_sound, 50, TRUE, 1)
+
 /mob/living/simple_animal/attack_slime(mob/living/simple_animal/slime/M)
 	. = ..()
 	if(.) //successful slime shock

@@ -7,6 +7,7 @@
 /client/proc/callproc_blocking(list/get_retval)
 	if(!check_rights(R_DEBUG))
 		return
+	var/datum/admins/action_holder = holder
 
 	var/datum/target
 	var/targetselected = FALSE
@@ -49,7 +50,7 @@
 			return
 
 	var/list/lst = get_callproc_args()
-	if(!lst)
+	if(!lst || !action_holder?.can_continue_admin_action(src, R_DEBUG))
 		return
 
 	if(targetselected)
@@ -163,13 +164,10 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		log_admin("[key_name(usr)] attempted to call world/proc/[procname] with arguments: [english_list(arguments)]")
 
 /proc/IsAdminAdvancedProcCall(include_unattributed = FALSE)
-#ifdef TESTING
-	return FALSE
-#else
-	if(usr?.client)
+	// Some background callbacks inherit a numeric usr; ?. only guards null.
+	if(ismob(usr) && usr.client)
 		return GLOB.AdminProcCaller == usr.client.ckey
 	return include_unattributed && GLOB.AdminProcCallCount > 0
-#endif
 
 /client/proc/callproc_datum(datum/A as null|area|mob|obj|turf)
 	set category = "Debug.6) Tweak"
@@ -178,6 +176,7 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 
 	if(!check_rights(R_DEBUG))
 		return
+	var/datum/admins/action_holder = holder
 
 	var/procname = input("Proc name, eg: fake_blood","Proc:", null) as text|null
 	if(!procname)
@@ -186,7 +185,7 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		to_chat(usr, "<font color='red'>Error: callproc_datum(): type [A.type] has no proc named [procname].</font>", confidential = TRUE)
 		return
 	var/list/lst = get_callproc_args()
-	if(!lst)
+	if(!lst || !action_holder?.can_continue_admin_action(src, R_DEBUG))
 		return
 
 	if(!A || !IsValidSrc(A))

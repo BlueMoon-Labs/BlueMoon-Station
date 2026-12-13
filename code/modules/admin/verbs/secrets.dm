@@ -62,7 +62,7 @@
 		if("admin_log")
 			var/dat = "<B>Admin Log<HR></B>"
 			for(var/l in GLOB.admin_log_entries)
-				dat += "<li>[l]</li>"
+				dat += "<li>[format_admin_message_text(l)]</li>"
 			if(!GLOB.admin_log_entries.len)
 				dat += "No-one has done anything this round!"
 			var/datum/browser/popup = new(holder, "admin_log", "Admin Log")
@@ -73,14 +73,14 @@
 			if(GLOB.admin_datums)
 				for(var/ckey in GLOB.admin_datums)
 					var/datum/admins/D = GLOB.admin_datums[ckey]
-					dat += "[ckey] - [D.rank.name]<br>"
+					dat += "[ckey] - [html_encode(D.rank.name)]<br>"
 				var/datum/browser/popup = new(holder, "showadmins", "Current Admins", 600, 500)
 				popup.set_content(dat)
 				popup.open(FALSE)
 		if("mentor_log")
 			var/dat = "<B>Mentor Log<HR></B>"
 			for(var/l in GLOB.mentorlog)
-				dat += "<li>[l]</li>"
+				dat += "<li>[format_admin_message_text(l)]</li>"
 
 			if(!GLOB.mentorlog.len)
 				dat += "No mentors have done anything this round!"

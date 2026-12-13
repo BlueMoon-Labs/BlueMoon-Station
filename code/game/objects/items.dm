@@ -881,6 +881,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		owner.update_inv_w_socks()
 	if(flags & ITEM_SLOT_SHIRT)
 		owner.update_inv_w_shirt()
+	if(flags & ITEM_SLOT_TOP)
+		owner.update_inv_w_top()
 	if(flags & ITEM_SLOT_EARS)
 		owner.update_inv_ears_extra()
 	if(flags & ITEM_SLOT_WRISTS)

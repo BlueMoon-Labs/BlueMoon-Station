@@ -311,6 +311,7 @@
 	prefs.features["balls_cum_rate"] = 5
 	prefs.features["balls_cum_max"] = 50
 	prefs.features["normalized_size"] = 1.1
+	prefs.features["character_height"] = "Tall"
 	prefs.innate_features = list(INNATE_NAGA_TAIL)
 	prefs.loadout_data = list("SAVE_[LOADOUT_PRESET_SLOT]" = list())
 	TEST_ASSERT(prefs.save_character(TRUE, TRUE), "не записан персонаж")
@@ -326,6 +327,7 @@
 	prefs.features["balls_cum_rate"] = CUM_RATE
 	prefs.features["balls_cum_max"] = 0
 	prefs.features["normalized_size"] = RESIZE_NORMAL
+	prefs.features["character_height"] = CHARACTER_HEIGHT_AVERAGE
 	prefs.innate_features = list()
 	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитаны настройки JSON")
 	TEST_ASSERT_EQUAL(prefs.multiz_performance, 1, "JSON потерял multiz_performance")
@@ -340,6 +342,7 @@
 	TEST_ASSERT_EQUAL(prefs.features["balls_cum_rate"], 5, "JSON потерял balls_cum_rate")
 	TEST_ASSERT_EQUAL(prefs.features["balls_cum_max"], 50, "JSON потерял balls_cum_max")
 	TEST_ASSERT_EQUAL(prefs.features["normalized_size"], 1.1, "JSON потерял normalized_size")
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], "Tall", "JSON потерял выбранный рост")
 	TEST_ASSERT(INNATE_NAGA_TAIL in prefs.innate_features, "JSON потерял innate_features")
 	var/savefile/readback = prefs.open_player_save()
 	readback.cd = "/character1"
@@ -733,6 +736,7 @@
 	allocated += prefs
 	prefs.path = test_path
 	prefs.real_name = "Public Character"
+	prefs.features["character_height"] = "Short"
 	prefs.modified_limbs = list(BODY_ZONE_L_ARM = list(LOADOUT_LIMB_PROSTHETIC, "prosthetic"))
 	prefs.features["ooc_notes"] = "PRIVATE_OOC"
 	prefs.features["headshot_links"] = list("https://private.invalid/image")
@@ -759,9 +763,12 @@
 	prefs.tcg_cards["protected card"] = 5 // ещё не записанная награда тоже должна сохраниться
 	var/list/document = json_decode(exported)
 	var/list/fields = document["fields"]
+	TEST_ASSERT_EQUAL(fields["character_height"], "Short", "Рост не попал в экспорт")
 	fields["real_name"] = "Imported Character"
+	fields["character_height"] = "Taller"
 	TEST_ASSERT(prefs.import_character_json(json_encode(document)), "импорт не выполнен: [prefs.player_transfer_error]")
 	TEST_ASSERT_EQUAL(prefs.real_name, "Imported Character", "имя не перенесено")
+	TEST_ASSERT_EQUAL(prefs.features["character_height"], "Taller", "Рост не перенесён при импорте")
 	TEST_ASSERT_EQUAL(prefs.modified_limbs[BODY_ZONE_L_ARM][1], LOADOUT_LIMB_PROSTHETIC, "не перенесён протез")
 	TEST_ASSERT_EQUAL(prefs.tcg_cards["protected card"], 5, "импорт изменил коллекцию")
 	TEST_ASSERT_EQUAL(prefs.metadollar_minute_pool, 123, "импорт изменил выплату")
@@ -1801,6 +1808,11 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	var/child_generation = child.generation
 	var/before_hash = rustg_hash_file(RUSTG_HASH_MD5, child.active_path)
 	prefs.default_slot = 1
+	for(var/invalid_slot in list(null, 0, -1, 1.5, prefs.max_save_slots + 1))
+		TEST_ASSERT(!prefs.delete_character(invalid_slot), "Некорректный номер не должен удалять существующий слот")
+	var/datum/player_save_document/after_refusals = account.snapshot()
+	TEST_ASSERT("character1" in after_refusals.tree, "Отказ сохранил первый слот")
+	TEST_ASSERT("character2" in after_refusals.tree, "Отказ сохранил второй слот")
 	TEST_ASSERT(prefs.delete_character(1), "не удалён первый слот")
 	TEST_ASSERT_EQUAL(prefs.default_slot, 2, "удаление активного слота не выбрало оставшегося персонажа")
 	TEST_ASSERT("character1" in before.tree, "удаление изменило старый снимок")
@@ -1813,6 +1825,29 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT(prefs.delete_character(2), "не удалён последний активный слот")
 	TEST_ASSERT_EQUAL(prefs.default_slot, 1, "удаление последнего слота не выбрало слот 1")
 	TEST_ASSERT(!prefs.delete_character(2), "повторно удалён отсутствующий слот")
+
+/datum/preferences/unit_test_delete_index_failure
+	var/fail_character_names = FALSE
+
+/datum/preferences/unit_test_delete_index_failure/player_character_names()
+	if(fail_character_names)
+		return null
+	return ..()
+
+/datum/unit_test/player_save_json/delete_refreshes_after_index_failure/Run()
+	prepare()
+	var/datum/preferences/unit_test_delete_index_failure/prefs = new
+	owned_preferences = prefs
+	allocated += prefs
+	prefs.path = test_path
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "не создан корень")
+	prefs.real_name = "Deleted before index failure"
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE), "не создан удаляемый слот")
+	prefs.fail_character_names = TRUE
+	TEST_ASSERT(prefs.delete_character(1), "опубликованное удаление должно обновить редактор даже после ошибки индекса")
+	var/datum/player_save_document/root = prefs.open_player_document()
+	TEST_ASSERT(!("character1" in root.tree), "удаление должно остаться опубликованным")
+	TEST_ASSERT(!prefs.delete_character(0), "неверный номер по-прежнему отклоняется до удаления")
 
 /datum/unit_test/player_save_json/deleted_document_recovery/Run()
 	prepare()

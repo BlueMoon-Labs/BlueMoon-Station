@@ -31,7 +31,11 @@
 		"Head of Engineering",
 		"Magos",
 		"Magos Biologis",
+		"Master of Paw Engineering",
 		"Mother Destroyer",
+		"Paw-Licking Chief Engineer",
+		"Paw-Slut Chief Engineer",
+		"Paw Slave Chief Engineer",
 		"Power Plant Director",
 		"Project Manager"
 		)

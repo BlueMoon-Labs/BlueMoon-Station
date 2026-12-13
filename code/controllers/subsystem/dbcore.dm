@@ -68,12 +68,11 @@ SUBSYSTEM_DEF(dbcore)
 	if(IsConnected())
 		return TRUE
 
-	if(failed_connection_timeout <= world.time) //it's been more than 5 seconds since we failed to connect, reset the counter
+	if(failed_connection_timeout)
+		if(world.time < failed_connection_timeout)
+			return FALSE
+		failed_connection_timeout = 0
 		failed_connections = 0
-
-	if(failed_connections > 5)	//If it failed to establish a connection more than 5 times in a row, don't bother attempting to connect for 5 seconds.
-		failed_connection_timeout = world.time + 50
-		return FALSE
 
 	if(!CONFIG_GET(flag/sql_enabled))
 		return FALSE
@@ -100,11 +99,19 @@ SUBSYSTEM_DEF(dbcore)
 	InvalidateConnectedCache()
 	if (.)
 		connection = result["handle"]
+		failed_connections = 0
+		failed_connection_timeout = 0
+		last_error = null
 	else
 		connection = null
-		last_error = result["data"]
-		log_sql("Connect() failed | [last_error]")
-		++failed_connections
+		ReportConnectionFailure(result["data"])
+
+/datum/controller/subsystem/dbcore/proc/ReportConnectionFailure(error)
+	ReportError(error)
+	log_sql("Connect() failed | [last_error]")
+	++failed_connections
+	if(failed_connections >= 6 && !failed_connection_timeout)
+		failed_connection_timeout = world.time + 5 SECONDS
 
 /datum/controller/subsystem/dbcore/proc/CheckSchemaVersion()
 	if(CONFIG_GET(flag/sql_enabled))
@@ -160,6 +167,7 @@ SUBSYSTEM_DEF(dbcore)
 
 /datum/controller/subsystem/dbcore/proc/Disconnect()
 	failed_connections = 0
+	failed_connection_timeout = 0
 	if (connection)
 		rustg_sql_disconnect_pool(connection)
 	connection = null
@@ -230,7 +238,8 @@ SUBSYSTEM_DEF(dbcore)
 /*
 Takes a list of rows (each row being an associated list of column => value) and inserts them via a single mass query.
 Rows missing columns present in other rows will resolve to SQL NULL
-You are expected to do your own escaping of the data, and expected to provide your own quotes for strings.
+Row values are bound as SQL parameters. Pass raw values without quotes or escaping.
+Table and column names, special column expressions and custom duplicate-key clauses are SQL syntax and must come from trusted code.
 The duplicate_key arg can be true to automatically generate this part of the query
 	or set to a string that is appended to the end of the query
 Ignore_errors instructes mysql to continue inserting rows if some of them have errors.
@@ -353,6 +362,7 @@ Delayed insert mode was removed in mysql 7 and only works with MyISAM type table
 
 	if(!SSdbcore.IsConnected())
 		last_error = "No connection!"
+		SSdbcore.ReportError(last_error)
 		return FALSE
 
 	var/start_time
@@ -360,6 +370,8 @@ Delayed insert mode was removed in mysql 7 and only works with MyISAM type table
 		start_time = REALTIMEOFDAY
 	Close()
 	. = run_query(async)
+	if(!.)
+		SSdbcore.ReportError(last_error)
 	var/timed_out = !. && findtext(last_error, "Operation timed out")
 	if(!. && log_error)
 		log_sql("[last_error] | Query used: [sql] | Arguments: [json_encode(arguments)]")

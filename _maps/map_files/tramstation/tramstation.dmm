@@ -35387,7 +35387,7 @@
 /turf/open/floor/plasteel/cafeteria,
 /area/science/breakroom)
 "jSY" = (
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/white/side{
 	dir = 4
 	},
@@ -60799,8 +60799,7 @@
 /turf/open/floor/plating/airless,
 /area/solars/starboard/fore/asteroid)
 "qPb" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/machinery/light/cold/directional/north,
 /turf/open/floor/plasteel/white/side,
 /area/service/kitchen)

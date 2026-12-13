@@ -1958,13 +1958,9 @@
 /turf/open/floor/plasteel,
 /area/commons/locker)
 "aha" = (
-/obj/structure/table,
+/obj/machinery/oven/range,
 /obj/machinery/light{
 	dir = 1
-	},
-/obj/machinery/microwave{
-	pixel_x = -3;
-	pixel_y = 6
 	},
 /obj/machinery/button/door{
 	id = "kitchenwindowshutters";
@@ -55547,7 +55543,7 @@
 /turf/closed/wall,
 /area/engineering/atmospherics_engine)
 "eTY" = (
-/obj/structure/table,
+/obj/machinery/griddle,
 /obj/item/reagent_containers/food/snacks/grown/tomato,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)

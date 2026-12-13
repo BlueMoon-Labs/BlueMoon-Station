@@ -136,6 +136,7 @@
 		held_items[i] = null
 	QDEL_NULL(module)
 	eye_lights = null
+	shell_connection_overlay = null
 	QDEL_NULL(inv1)
 	QDEL_NULL(inv2)
 	QDEL_NULL(inv3)
@@ -191,7 +192,7 @@
 	if(BORG_SEC_AVAILABLE || CONFIG_GET(flag/bypass_secborg_code))
 		modulelist["Security"] = /obj/item/robot_module/security
 
-	var/input_module = input(src, "Please, select a module!", "Robot", null) as null|anything in sort_list(modulelist)
+	var/input_module = tgui_input_list(src, "Выберите рабочий модуль.", "Выбор модуля борга", sort_list(modulelist))
 	if(!input_module || !client || QDELETED(module) || module.type != /obj/item/robot_module)
 		return
 
@@ -1171,6 +1172,7 @@
 		builtInCamera.c_tag = real_name //update the camera name too
 	diag_hud_set_aishell()
 	notify_ai(AI_SHELL)
+	set_ssd_indicator(FALSE)
 
 /**
  * revert_shell: Reverts AI shell back into a normal cyborg unit
@@ -1190,6 +1192,7 @@
 	if(!QDELETED(builtInCamera))
 		builtInCamera.c_tag = real_name
 	diag_hud_set_aishell()
+	set_ssd_indicator(!client)
 
 /**
  * deploy_init: Deploys AI unit into AI shell
@@ -1204,6 +1207,7 @@
 		builtInCamera.c_tag = real_name	//update the camera name too
 	mainframe = AI
 	deployed = TRUE
+	show_shell_connection(TRUE)
 	set_connected_ai(mainframe)
 	mainframe.connected_robots |= src
 	lawupdate = TRUE
@@ -1271,6 +1275,7 @@
 	mainframe.redeploy_action.last_used_shell = src
 	mind.transfer_to(mainframe)
 	deployed = FALSE
+	show_shell_connection(FALSE)
 	mainframe.deployed_shell = null
 	undeployment_action.Remove(src)
 	if(radio) //Return radio to normal

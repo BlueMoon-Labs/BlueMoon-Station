@@ -8712,8 +8712,7 @@
 /turf/open/floor/catwalk_floor,
 /area/maintenance/floor2/starboard/aft)
 "bJZ" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/structure/sign/poster/random{
 	pixel_y = 32
 	},
@@ -33316,7 +33315,7 @@
 /turf/open/floor/wood,
 /area/service/bar/atrium)
 "gvj" = (
-/obj/structure/table,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/kitchen,
 /area/service/kitchen)
 "gvy" = (

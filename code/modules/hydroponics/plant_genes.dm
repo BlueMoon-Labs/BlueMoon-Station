@@ -193,6 +193,18 @@
 			return FALSE
 	return TRUE
 
+/// Prosophobic Inclination: the species stays the same, even at high instability.
+/datum/plant_gene/trait/never_mutate
+	name = "Prosophobic Inclination"
+
+/// Symbiotic Resilience: protects growth stats from instability, but permits new traits.
+/datum/plant_gene/trait/stable_stats
+	name = "Symbiotic Resilience"
+
+/// A plant with this trait doesn't inherit instability from neighboring plants.
+/datum/plant_gene/trait/safe_instability
+	name = "Insulated Instability"
+
 /datum/plant_gene/trait/proc/on_new(obj/item/reagent_containers/food/snacks/grown/G, newloc)
 	return
 

@@ -64,8 +64,8 @@ SUBSYSTEM_DEF(ambience)
 	if(isnull(pref_vol))
 		pref_vol = volume
 	new_sound = sound(new_sound, repeat = 0, wait = 0, volume = pref_vol, channel = CHANNEL_AMBIENCE)
-	new_sound.environment = SOUND_ENVIRONMENT_GENERIC
-	new_sound.echo = M.client ? M.client.get_reverb_echo(M) : sound_echo_for(0, 0)
+	new_sound.environment = SOUND_ENVIRONMENT_OFF
+	new_sound.echo = sound_echo_dry()
 	if(M.client)
 		M.client.play_ambience_crossfade(M, new_sound, pref_vol, 6 SECONDS)
 	else

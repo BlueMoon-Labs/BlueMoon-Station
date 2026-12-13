@@ -14,8 +14,8 @@
 	can_move_superheavy_characters = TRUE
 	buckle_lying = 270
 
-/obj/structure/bed/roller/heavy/post_buckle_mob(mob/living/M)
-	M.pixel_x = initial(M.pixel_x)+16
+/obj/structure/bed/roller/heavy/post_buckle_mob(mob/living/target)
+	target.pixel_x = initial(target.pixel_x)
 	return ..()
 
 /obj/item/roller/heavy

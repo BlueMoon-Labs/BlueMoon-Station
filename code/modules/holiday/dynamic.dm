@@ -6,4 +6,4 @@
 	return lowertext(ddd) in days
 
 /datum/holiday/dynamic/celebrate()
-	GLOB.dynamic_forced_threat_level = rand(50, 100)
+	GLOB.dynamic_forced_threat_level = rand(90, 100)

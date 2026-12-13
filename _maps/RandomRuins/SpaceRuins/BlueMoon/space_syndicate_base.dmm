@@ -4253,6 +4253,14 @@
 	pixel_x = -8;
 	pixel_y = 10
 	},
+/obj/effect/spawner/lootdrop/pizzaparty{
+	loot = list(/obj/item/pizzabox/margherita=2,/obj/item/pizzabox/meat=2,/obj/item/pizzabox/mushroom=2,/obj/item/pizzabox/pineapple=2,/obj/item/pizzabox/vegetable=2);
+	pixel_y = 9
+	},
+/obj/effect/spawner/lootdrop/pizzaparty{
+	loot = list(/obj/item/pizzabox/margherita=2,/obj/item/pizzabox/meat=2,/obj/item/pizzabox/mushroom=2,/obj/item/pizzabox/pineapple=2,/obj/item/pizzabox/vegetable=2);
+	pixel_y = 9
+	},
 /turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/diner)
 "qI" = (
@@ -8187,19 +8195,11 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/security/armory)
 "Hh" = (
-/obj/structure/table,
+/obj/machinery/oven/range,
 /obj/machinery/light/dim/directional/east,
 /obj/machinery/airalarm/syndicate{
 	dir = 8;
 	pixel_x = 24
-	},
-/obj/effect/spawner/lootdrop/pizzaparty{
-	loot = list(/obj/item/pizzabox/margherita=2,/obj/item/pizzabox/meat=2,/obj/item/pizzabox/mushroom=2,/obj/item/pizzabox/pineapple=2,/obj/item/pizzabox/vegetable=2);
-	pixel_y = 9
-	},
-/obj/effect/spawner/lootdrop/pizzaparty{
-	loot = list(/obj/item/pizzabox/margherita=2,/obj/item/pizzabox/meat=2,/obj/item/pizzabox/mushroom=2,/obj/item/pizzabox/pineapple=2,/obj/item/pizzabox/vegetable=2);
-	pixel_y = 9
 	},
 /turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/diner)
@@ -11956,7 +11956,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/atmos)
 "Vw" = (
 /obj/machinery/light/dim/directional/south,
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/diner)
 "Vy" = (

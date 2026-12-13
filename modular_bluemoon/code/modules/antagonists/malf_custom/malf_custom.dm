@@ -408,14 +408,17 @@
 	var/next_resistance_message = 0
 	var/repaired = FALSE
 	var/fullscreen_category
+	/// Судный день уже уложил цель на пол до применения взлома.
+	var/skip_reboot = FALSE // Bluemoon ADD
 	/// Красная иконка связи с ИИ: видна ИИ, киборгам и самой взломанной цели.
 	var/image/link_image
 	var/list/clients_with_link = list()
 
-/datum/status_effect/malf_protocol_breach/on_creation(mob/living/new_owner, shielded = FALSE, ai_name = "неизвестного ИИ", mob/living/silicon/ai/controller)
+/datum/status_effect/malf_protocol_breach/on_creation(mob/living/new_owner, shielded = FALSE, ai_name = "неизвестного ИИ", mob/living/silicon/ai/controller, already_rebooted = FALSE) // Bluemoon EDIT
 	mindshielded = shielded
 	master_name = html_encode(ai_name)
 	master_ai = controller
+	skip_reboot = already_rebooted // Bluemoon ADD
 	fullscreen_category = "malf_protocol_breach_[REF(src)]"
 	if(mindshielded)
 		duration = 5 MINUTES
@@ -431,10 +434,11 @@
 		examine_text = "<span class='warning'><b>Монитор горит ярко-красным светом, придавая [owner.ru_ego(FALSE)] зловещий вид.</b></span>"
 	else
 		examine_text = "<span class='warning'><b>Глаза горят ярко-красным огнём, придавая [owner.ru_ego(FALSE)] зловещий вид.</b></span>"
-	owner.emote("tremble")
-	playsound(get_turf(owner), 'modular_bluemoon/sound/voice/synth_breach_scream.ogg', 75, TRUE, pressure_affected = FALSE, ignore_walls = FALSE)
-	owner.Knockdown(3 SECONDS)
-	owner.Unconscious(3 SECONDS)
+	if(!skip_reboot) // Bluemoon EDIT
+		owner.emote("tremble")
+		playsound(get_turf(owner), 'modular_bluemoon/sound/voice/synth_breach_scream.ogg', 75, TRUE, pressure_affected = FALSE, ignore_walls = FALSE)
+		owner.Knockdown(3 SECONDS)
+		owner.Unconscious(3 SECONDS)
 	owner.overlay_fullscreen(fullscreen_category, /atom/movable/screen/fullscreen/tiled/malf_protocol_breach, 1)
 	addtimer(CALLBACK(owner, TYPE_PROC_REF(/mob, clear_fullscreen), fullscreen_category, 0), 30)
 	update_link_icon()

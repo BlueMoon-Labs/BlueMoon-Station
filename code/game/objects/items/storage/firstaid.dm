@@ -199,13 +199,13 @@
 	if(empty)
 		return
 	new /obj/item/healthanalyzer/advanced(src)
-	new /obj/item/bonesetter(src)
-	new /obj/item/stack/medical/gauze(src)
-	new /obj/item/reagent_containers/medspray/sterilizine(src)
 	new /obj/item/pinpointer/crew(src)
 	new /obj/item/sensor_device(src)
-	new /obj/item/stack/medical/mesh/advanced(src)
+	new /obj/item/bonesetter(src)
+	new /obj/item/reagent_containers/medspray/sterilizine(src)
+	new /obj/item/stack/medical/bone_gel(src)
 	new /obj/item/stack/medical/gauze/adv(src)
+	new /obj/item/stack/medical/suture/medicated(src)
 
 /obj/item/storage/firstaid/tactical/ert_second
 	name = "Advanced tactical first-aid kit c2"

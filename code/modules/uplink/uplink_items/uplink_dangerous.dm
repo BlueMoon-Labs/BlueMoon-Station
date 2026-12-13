@@ -194,7 +194,7 @@
 	item = /obj/item/shield/inteq_energy
 	cost = 16
 	surplus = 20
-	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
+	purchasable_from = UPLINK_NUKE_OPS
 
 /datum/uplink_item/dangerous/rapier
 	name = "Rapier"

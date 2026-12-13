@@ -116,7 +116,7 @@
 			HideFrom(hud.mymob)
 		// HideFrom ищет кнопку по mymob.hud_used; если HUD мобу успели заменить,
 		// поиск промахнётся и кнопка переживёт экшен. Добиваем по снимку.
-		if(!QDELETED(button))
+		if(!QDELETED(button) && button.linked_action == src)
 			qdel(button) // Mob destroyed; remove orphaned button to prevent GC failure
 	LAZYREMOVE(remove_from?.actions, src) // We aren't always properly inserted into the viewers list, gotta make sure that action's cleared
 	viewers = list()
@@ -216,6 +216,7 @@
 		button.button_overlay = mutable_appearance(icon = 'icons/mob/actions.dmi', icon_state = button_overlay_state)
 		button.add_overlay(button.button_overlay)
 
+	button.update_pinned_marker()
 	if(!IsAvailable(TRUE))
 		button.color = transparent_when_unavailable ? rgb(128,0,0,128) : rgb(128,0,0)
 	else
@@ -273,15 +274,24 @@
 	if(!our_hud || viewers[our_hud]) // There's no point in this if you have no hud in the first place
 		return
 
-	var/atom/movable/screen/movable/action_button/button = CreateButton()
-	SetId(button, viewer)
+	var/atom/movable/screen/movable/action_button/button = our_hud.find_pinned_action(src)
+	var/restoring_pinned = !isnull(button)
+	if(!button)
+		button = CreateButton()
+		SetId(button, viewer)
+	else
+		button.linked_action = src
+		button.actiontooltipstyle = buttontooltipstyle
 
 	button.our_hud = our_hud
 	viewers[our_hud] = button
 	if(viewer.client)
 		viewer.client.screen += button
 
-	button.load_position(viewer)
+	if(restoring_pinned)
+		UpdateButton(button, force = TRUE)
+	else
+		button.load_position(viewer)
 	viewer.update_action_buttons()
 
 /// Removes our action from the passed viewer.
@@ -290,10 +300,14 @@
 	var/atom/movable/screen/movable/action_button/button = viewers[our_hud]
 	LAZYREMOVE(viewer.actions, src)
 	if(button)
-		qdel(button)
+		if(button.pinned && viewer == owner && !QDELETED(viewer) && !QDELETED(our_hud))
+			button.detach_pinned_action()
+		else
+			qdel(button)
 
 /datum/action/proc/CreateButton()
 	var/atom/movable/screen/movable/action_button/button = new()
+	button.name = name
 	button.linked_action = src
 	button.actiontooltipstyle = buttontooltipstyle
 	if(desc)
@@ -309,6 +323,10 @@
 		var/atom/movable/screen/movable/action_button/button = action.viewers[owner.hud_used]
 		if(action.name == name && button?.id)
 			bitfield |= button.id
+
+	for(var/atom/movable/screen/movable/action_button/pinned_button as anything in owner.hud_used.pinned_action_buttons)
+		if(pinned_button.name == name)
+			bitfield |= pinned_button.id
 
 	bitfield = ~bitfield // Flip our possible ids, so we can check if we've found a unique one
 	for(var/i in 0 to 23) // We get 24 possible bitflags in dm

@@ -112,98 +112,100 @@
 	ejectItem()
 	. = ..(O)
 
-/obj/machinery/rnd/experimentor/ui_interact(mob/user)
-	var/list/dat = list("<center>")
-	if(!linked_console)
-		dat += "<b><a href='byond://?src=[REF(src)];function=search'>Найти консоль R&D</A></b>"
-	if(loaded_item)
-		dat += "<b>Загруженный предмет:</b> [loaded_item]"
+/obj/machinery/rnd/experimentor/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Experimentor", name)
+		ui.open()
 
-		dat += "<div>Доступные тесты:"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_POKE]'>Ткнуть</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_IRRADIATE];'>Облучить</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_GAS]'>Газ</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_HEAT]'>Нагреть</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_COLD]'>Заморозить</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_OBLITERATE]'>Уничтожить</A></b></div>"
-		if(istype(loaded_item,/obj/item/relic))
-			dat += "<b><a href='byond://?src=[REF(src)];item=[REF(loaded_item)];function=[SCANTYPE_DISCOVER]'>Изучить</A></b>"
-		dat += "<b><a href='byond://?src=[REF(src)];function=eject'>Извлечь</A>"
-		var/list/listin = techweb_item_boost_check(src)
-		if(listin)
-			var/list/output = list("<b><font color='purple'>Данные об ускорении исследований:</font></b>")
-			var/list/res = list("<b><font color='blue'>Уже исследовано:</font></b>")
-			var/list/boosted = list("<b><font color='red'>Уже ускорено:</font></b>")
-			for(var/node_id in listin)
-				if(!node_id)
-					continue
-				var/datum/techweb_node/N = SSresearch.techweb_node_by_id(node_id)
-				if(!N)
-					continue
-				var/str = "<b>[N.display_name]</b>: очков — [listin[node_id]].</b>"
-				if(SSresearch.science_tech.researched_nodes[N.id])
-					res += str
-				else if(SSresearch.science_tech.boosted_nodes[N.id])
-					boosted += str
-				if(SSresearch.science_tech.visible_nodes[N.id])	//JOY OF DISCOVERY!
-					output += str
-			output += boosted + res
-			dat += output
-		dat += "<b><a href='byond://?src=[REF(src)];function=recalibrate'>Рекалибровать алгоритм</A></b>"
-	else
-		dat += "<b>Ничего не загружено.</b>"
-	dat += "<a href='byond://?src=[REF(src)];function=refresh'>Обновить</A>"
-	dat += "<a href='byond://?src=[REF(src)];close=1'>Закрыть</A></center>"
-	var/datum/browser/popup = new(user, "experimentor","Экспериментатор", 700, 400, src)
-	popup.set_content(dat.Join("<br>"))
-	popup.open()
-	onclose(user, "experimentor")
-
-/obj/machinery/rnd/experimentor/Topic(href, href_list)
-	if(..())
+/obj/machinery/rnd/experimentor/ui_data(mob/user)
+	. = list()
+	.["linked_console"] = !!linked_console
+	.["loaded_item"] = loaded_item ? loaded_item.name : null
+	.["loaded_item_ref"] = loaded_item ? REF(loaded_item) : null
+	.["is_relic"] = istype(loaded_item, /obj/item/relic)
+	.["recently_experimented"] = !!recentlyExperimented
+	.["boost_data"] = list()
+	if(!loaded_item)
 		return
-	usr.set_machine(src)
-
-	var/scantype = href_list["function"]
-	var/obj/item/process = locate(href_list["item"]) in src
-
-	if(href_list["close"])
-		usr << browse(null, "window=experimentor")
+	var/list/listin = techweb_item_boost_check(loaded_item)
+	if(!listin)
 		return
-	if(scantype == "search")
-		var/obj/machinery/computer/rdconsole/D = locate(/obj/machinery/computer/rdconsole) in oview(3,src)
-		if(D)
-			linked_console = D
-	else if(scantype == "eject")
-		ejectItem()
-	else if(scantype == "recalibrate") //SPLURT EDIT - RECALIBRATE SCAN TYPES
-		SetTypeReactions()
-		to_chat(usr, span_notice("Выполнена рекалибровка [src]: выбраны новые возможные алгоритмы сканирования."))
-	else if(scantype == "refresh")
-		updateUsrDialog()
-	else
-		if(recentlyExperimented)
-			to_chat(usr, span_warning("Слишком рано для повторного использования [src]!"))
-		else if(!loaded_item)
-			to_chat(usr, span_warning("В [src] ничего не загружено!"))
-		else if(!process || process != loaded_item) //Interface exploit protection (such as hrefs or swapping items with interface set to old item)
-			to_chat(usr, span_danger("В интерфейсе [src] обнаружен сбой. Попробуйте ещё раз."))
-		else
+	for(var/node_id in listin)
+		if(!node_id)
+			continue
+		var/datum/techweb_node/node = SSresearch.techweb_node_by_id(node_id)
+		if(!node)
+			continue
+		var/status = "available"
+		if(SSresearch.science_tech?.researched_nodes[node.id])
+			status = "researched"
+		else if(SSresearch.science_tech?.boosted_nodes[node.id])
+			status = "boosted"
+		else if(!SSresearch.science_tech?.visible_nodes[node.id])	//JOY OF DISCOVERY!
+			continue
+		.["boost_data"] += list(list(
+			"name" = node.display_name,
+			"points" = node.boost_item_paths[loaded_item.type],
+			"status" = status,
+		))
+
+/obj/machinery/rnd/experimentor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	var/mob/user = usr
+	if(!istype(user))
+		return FALSE
+	switch(action)
+		if("search")
+			var/obj/machinery/computer/rdconsole/console = locate(/obj/machinery/computer/rdconsole) in oview(3, src)
+			if(console)
+				linked_console = console
+			return TRUE
+		if("eject")
+			ejectItem()
+			return TRUE
+		if("recalibrate") //SPLURT EDIT - RECALIBRATE SCAN TYPES
+			SetTypeReactions()
+			to_chat(user, span_notice("Выполнена рекалибровка [src]: выбраны новые возможные алгоритмы сканирования."))
+			return TRUE
+		if("refresh")
+			return TRUE
+		if("close")
+			ui.close()
+			return FALSE
+		if("experiment")
+			if(recentlyExperimented)
+				to_chat(user, span_warning("Слишком рано для повторного использования [src]!"))
+				return FALSE
+			if(!loaded_item)
+				to_chat(user, span_warning("В [src] ничего не загружено!"))
+				return FALSE
+			var/scantype = text2num(params["scan_type"])
+			if(!scantype || scantype < SCANTYPE_POKE || scantype > SCANTYPE_DISCOVER)
+				return FALSE
+			if(scantype == SCANTYPE_DISCOVER && !istype(loaded_item, /obj/item/relic))
+				return FALSE
+			var/obj/item/process = loaded_item
+			if(!params["item_ref"] || locate(params["item_ref"]) != process)
+				return FALSE
+			var/list/nodes = techweb_item_boost_check(process)
+			var/process_type = process.type
 			var/dotype
-			if(text2num(scantype) == SCANTYPE_DISCOVER)
+			if(scantype == SCANTYPE_DISCOVER)
 				dotype = SCANTYPE_DISCOVER
 			else
-				dotype = matchReaction(process,scantype)
-			experiment(dotype,process)
+				dotype = matchReaction(process, "[scantype]")
+			experiment(dotype, process)
 			use_power(750)
 			if(dotype != FAIL)
-				var/list/nodes = techweb_item_boost_check(process)
 				var/picked = length(nodes) ? pickweight(nodes) : null
 				if(picked && linked_console && !QDELETED(linked_console) && linked_console.stored_research)	//BLUEMOON ADD: !QDELETED — консоль могла быть уничтожена; && stored_research — консоль без подключённой сети
 					var/datum/techweb_node/boost_node = SSresearch.techweb_node_by_id(picked)
 					if(boost_node)
-						linked_console.stored_research.boost_with_path(boost_node, process.type)
-	updateUsrDialog()
+						linked_console.stored_research.boost_with_path(boost_node, process_type)
+			return TRUE
 
 /obj/machinery/rnd/experimentor/proc/matchReaction(matching,reaction)
 	var/obj/item/D = matching
@@ -517,6 +519,7 @@
 /obj/machinery/rnd/experimentor/proc/reset_exp()
 	update_icon()
 	recentlyExperimented = FALSE
+	SStgui.update_uis(src)
 
 /obj/machinery/rnd/experimentor/update_icon_state()
 	icon_state = "h_lathe"

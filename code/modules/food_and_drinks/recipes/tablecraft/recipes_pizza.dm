@@ -93,6 +93,7 @@
 //////Special Pizzas/////
 
 /datum/crafting_recipe/food/pineapplepizza/anomaly
+	cooking_method = NONE
 	name = "Anomaly Hawaiian pizza"
 	reqs = list(
 	/obj/item/assembly/signaler/anomaly = 1,

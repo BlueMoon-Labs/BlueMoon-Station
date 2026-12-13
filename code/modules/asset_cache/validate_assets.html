@@ -4,6 +4,21 @@
 </head>
 	<body>
 		<script>
+			// Older clients may have an unbounded inventory. Keep a readable subset.
+			function boundedInventory(text) {
+				var inventory = JSON.parse(text);
+				var entries = [];
+				var bytes = 2;
+				for (var key in inventory) {
+					if (!Object.prototype.hasOwnProperty.call(inventory, key)) continue;
+					var entry = JSON.stringify(key) + ':' + JSON.stringify(inventory[key]);
+					var entryBytes = encodeURIComponent(entry).replace(/%[0-9a-f]{2}/gi, 'x').length + (entries.length ? 1 : 0);
+					if (bytes + entryBytes > %ASSET_CACHE_PRELOAD_MAX_LENGTH%) continue;
+					entries.push(entry);
+					bytes += entryBytes;
+				}
+				return '{' + entries.join(',') + '}';
+			}
 			function sendbyond(text) {
 				var xhr = new XMLHttpRequest();
 				xhr.open('GET', '?'+text, true);
@@ -16,7 +31,11 @@
 				if (xhr.readyState === 4) {
 					var status = xhr.status;
     				if (status >= 200 && status < 400) {
-						sendbyond('asset_cache_preload_data=' + encodeURIComponent(xhr.responseText));
+						try {
+							sendbyond('asset_cache_preload_data=' + encodeURIComponent(boundedInventory(xhr.responseText)));
+						} catch (error) {
+							// An unreadable file will be replaced by the server's next inventory.
+						}
 					}
 				}
 			};

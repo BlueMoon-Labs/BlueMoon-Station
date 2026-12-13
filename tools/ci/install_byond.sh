@@ -57,15 +57,15 @@ download_byond_zip() {
   local user_agent="BlueMoon-Station/1.0 CI Script"
   local -a urls=(
     "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
-    "http://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
     "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond.zip"
-    "http://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond.zip"
   )
 
   for url in "${urls[@]}"; do
     attempted_urls+=("${url}")
     echo "Attempting BYOND download: ${url}"
     if curl -L -f \
+      --proto '=https' \
+      --proto-redir '=https' \
       --retry "${BYOND_CURL_RETRIES}" \
       --retry-all-errors \
       --retry-delay 2 \

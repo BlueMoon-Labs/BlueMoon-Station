@@ -26944,11 +26944,17 @@
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{
 	dir = 1
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/open/floor/plasteel,
 /area/engineering/main)
 "cet" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{
+	dir = 4
+	},
+/obj/machinery/light{
 	dir = 4
 	},
 /turf/open/floor/plasteel,
@@ -34547,11 +34553,7 @@
 /turf/open/floor/plasteel/white,
 /area/medical/storage)
 "cLR" = (
-/obj/structure/table,
-/obj/machinery/microwave{
-	pixel_x = -3;
-	pixel_y = 6
-	},
+/obj/machinery/oven/range,
 /obj/effect/turf_decal/siding/thinplating/dark/end{
 	dir = 4
 	},
@@ -42574,7 +42576,7 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/command/bridge)
 "fKU" = (
-/obj/structure/table,
+/obj/machinery/griddle,
 /obj/item/sharpener{
 	pixel_x = 10
 	},

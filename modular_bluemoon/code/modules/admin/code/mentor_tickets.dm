@@ -130,7 +130,7 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	if(!ref_src)
 		ref_src = "[REF(src)]"
 	var/link = CONFIG_GET(flag/mentors_mobname_only) && initiator?.mob ? REF(initiator.mob) : initiator_ckey
-	return "<A HREF='?_src_=mentor;mentor_msg=[link]'>[initiator_key_name]</A>"
+	return "<A HREF='?_src_=mentor;mentor_msg=[link];[MentorHrefToken(TRUE)]'>[initiator_key_name]</A>"
 
 /datum/mentor_ticket/proc/TicketHref(msg, ref_src, action = "mentorticket")
 	if(!ref_src)

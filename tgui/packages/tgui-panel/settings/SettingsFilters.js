@@ -57,10 +57,30 @@ const HighlightSetRow = (props) => {
             Звук
           </Button.Checkbox>
           <Button.Checkbox
+            checked={set.speechOnly}
+            tooltip="Искать в имени говорящего и его реплике, включая шёпот, рацию и телепатию. Пропускать /me, действия и уведомления."
+            onClick={() => onPatch({ speechOnly: !set.speechOnly })}>
+            Только речь
+          </Button.Checkbox>
+          <Button.Checkbox
             checked={set.matchWord}
-            tooltip="«кот» не найдётся в «который»"
+            tooltip="Проверять обе границы слова. «Кот» не найдётся в «котёнок» и «бойкот»."
             onClick={() => onPatch({ matchWord: !set.matchWord })}>
             Целое слово
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchWord || set.matchStart}
+            disabled={set.matchWord}
+            tooltip="«Кот» найдётся в «котёнок», но не в «бойкот»."
+            onClick={() => onPatch({ matchStart: !set.matchStart })}>
+            Начало слова
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchWord || set.matchEnd}
+            disabled={set.matchWord}
+            tooltip="«Кот» найдётся в «бойкот», но не в «котёнок»."
+            onClick={() => onPatch({ matchEnd: !set.matchEnd })}>
+            Конец слова
           </Button.Checkbox>
           <Button.Checkbox
             checked={set.matchCase}
@@ -151,7 +171,7 @@ export const SettingsFilters = (props) => {
           <TermEditor
             value={filterNames}
             max={FILTER_TEXT_MAX}
-            placeholder="имя персонажа или ckey"
+            placeholder="имя персонажа"
             onChange={text => dispatch(updateSettings({
               filterNames: text,
             }))} />
@@ -171,10 +191,9 @@ export const SettingsFilters = (props) => {
           </div>
         </div>
         <Box className="SettingsNote" mt={1}>
-          Ищутся целые слова. Игрок - имя персонажа в речи,
-          эмоутах и LOOC или ckey в OOC. Тикеты, ПМ, админские сообщения
-          и объявления не скрываются никогда. Скрытое не звучит и не
-          считается непрочитанным.
+          Ищутся целые слова. Фильтр по игрокам ищет имя персонажа в речи,
+          эмоутах и LOOC. Тикеты, ПМ, админские сообщения и объявления
+          не скрываются никогда. Скрытое не звучит и не считается непрочитанным.
         </Box>
       </Section>
     </>

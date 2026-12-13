@@ -8,21 +8,22 @@ export const SpaceHeater = (props) => {
   const { act, data } = useBackend();
   return (
     <Window
-      width={400}
+      title="Обогреватель"
+      width={500}
       height={305}>
       <Window.Content>
         <Section
-          title="Power"
+          title="Питание"
           buttons={(
             <>
               <Button
                 icon="eject"
-                content="Eject Cell"
+                content="Извлечь батарею"
                 disabled={!data.hasPowercell || !data.open}
                 onClick={() => act('eject')} />
               <Button
                 icon={data.on ? 'power-off' : 'times'}
-                content={data.on ? 'On' : 'Off'}
+                content={data.on ? 'Включено' : 'Выключено'}
                 selected={data.on}
                 disabled={!data.hasPowercell}
                 onClick={() => act('power')} />
@@ -30,7 +31,7 @@ export const SpaceHeater = (props) => {
           )}>
           <LabeledList>
             <LabeledList.Item
-              label="Cell"
+              label="Батарея"
               color={!data.hasPowercell && 'bad'}>
               {data.hasPowercell && (
                 <ProgressBar
@@ -42,13 +43,13 @@ export const SpaceHeater = (props) => {
                   }}>
                   {data.powerLevel + '%'}
                 </ProgressBar>
-              ) || 'None'}
+              ) || 'Нет'}
             </LabeledList.Item>
           </LabeledList>
         </Section>
-        <Section title="Thermostat">
+        <Section title="Термостат">
           <LabeledList>
-            <LabeledList.Item label="Current Temperature">
+            <LabeledList.Item label="Текущая температура">
               <Box
                 fontSize="18px"
                 color={Math.abs(data.targetTemp - data.currentTemp) > 50
@@ -56,10 +57,10 @@ export const SpaceHeater = (props) => {
                   : Math.abs(data.targetTemp - data.currentTemp) > 20
                     ? 'average'
                     : 'good'}>
-                {data.currentTemp}°C
+                {data.currentTemp === 'N/A' ? 'Нет данных' : `${data.currentTemp}°C`}
               </Box>
             </LabeledList.Item>
-            <LabeledList.Item label="Target Temperature">
+            <LabeledList.Item label="Целевая температура">
               {data.open && (
                 <NumberInput
                   animated
@@ -75,26 +76,26 @@ export const SpaceHeater = (props) => {
                 data.targetTemp + '°C'
               )}
             </LabeledList.Item>
-            <LabeledList.Item label="Mode">
-              {!data.open && 'Auto' || (
+            <LabeledList.Item label="Режим">
+              {!data.open && 'Авто' || (
                 <>
                   <Button
                     icon="thermometer-half"
-                    content="Auto"
+                    content="Авто"
                     selected={data.mode === 'auto'}
                     onClick={() => act('mode', {
                       mode: "auto",
                     })} />
                   <Button
                     icon="fire-alt"
-                    content="Heat"
+                    content="Нагрев"
                     selected={data.mode === 'heat'}
                     onClick={() => act('mode', {
                       mode: "heat",
                     })} />
                   <Button
                     icon="fan"
-                    content="Cool"
+                    content="Охлаждение"
                     selected={data.mode === 'cool'}
                     onClick={() => act('mode', {
                       mode: 'cool',

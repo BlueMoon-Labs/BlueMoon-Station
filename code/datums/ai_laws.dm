@@ -396,6 +396,11 @@
 	if (!(law in inherent))
 		inherent += law
 
+/// Laws from custom input may already contain HTML entities from sanitize().
+/// Decode once before re-encoding so both raw and pre-escaped text render safely.
+/proc/ai_law_html_encode(law)
+	return html_encode(html_decode(law))
+
 /datum/ai_laws/proc/add_ion_law(law)
 	ion += law
 
@@ -528,7 +533,7 @@
 	dat += "</style>"
 
 	dat += "<div class='retro-box'>"
-	dat += "<div class='retro-header'>[title]</div>"
+	dat += "<div class='retro-header'>[html_encode(title)]</div>"
 
 	if(!printable_laws.len)
 		dat += "<div class='no-laws'>ДИРЕКТИВЫ НЕ ОБНАРУЖЕНЫ</div>"
@@ -576,28 +581,28 @@
 
 	if (include_zeroth && devillaws)
 		for(var/law in devillaws)
-			data += "[show_numbers ? "666:" : ""] [render_html ? "<font color='#cc5500'>[law]</font>" : law]"
+			data += "[show_numbers ? "666:" : ""] [render_html ? "<font color='#cc5500'>[ai_law_html_encode(law)]</font>" : law]"
 
 	if (include_zeroth && zeroth)
-		data += "[show_numbers ? "0:" : ""] [render_html ? "<font color='#ff0000'><b>[zeroth]</b></font>" : zeroth]"
+		data += "[show_numbers ? "0:" : ""] [render_html ? "<font color='#ff0000'><b>[ai_law_html_encode(zeroth)]</b></font>" : zeroth]"
 
 	for(var/law in hacked)
 		if (length(law) > 0)
-			data += "[show_numbers ? "[ionnum()]:" : ""] [render_html ? "<font color='#660000'>[law]</font>" : law]"
+			data += "[show_numbers ? "[ionnum()]:" : ""] [render_html ? "<font color='#660000'>[ai_law_html_encode(law)]</font>" : law]"
 
 	for(var/law in ion)
 		if (length(law) > 0)
-			data += "[show_numbers ? "[ionnum()]:" : ""] [render_html ? "<font color='#547DFE'>[law]</font>" : law]"
+			data += "[show_numbers ? "[ionnum()]:" : ""] [render_html ? "<font color='#547DFE'>[ai_law_html_encode(law)]</font>" : law]"
 
 	var/number = 1
 	for(var/law in inherent)
 		if (length(law) > 0)
-			data += "[show_numbers ? "[number]:" : ""] [law]"
+			data += "[show_numbers ? "[number]:" : ""] [render_html ? ai_law_html_encode(law) : law]"
 			number++
 
 	for(var/law in supplied)
 		if (length(law) > 0)
-			data += "[show_numbers ? "[number]:" : ""] [render_html ? "<font color='#990099'>[law]</font>" : law]"
+			data += "[show_numbers ? "[number]:" : ""] [render_html ? "<font color='#990099'>[ai_law_html_encode(law)]</font>" : law]"
 			number++
 	return data
 

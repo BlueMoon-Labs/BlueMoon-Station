@@ -37,9 +37,9 @@
 		to_chat(H, span_notice("You resist the watch — enable \"Lewd Hypno\" in game prefs to use this."))
 		return
 
-	var/response = alert(H, "Do you wish to fall into a hypnotic sleep? (This will allow [user] to issue hypnotic suggestions)", "Hypnosis", "Yes", "No")
+	var/response = tgui_alert(H, "Вы хотите погрузиться в гипнотический сон? Это позволит [user] давать вам гипнотические внушения.", "Гипноз", list("Да", "Нет"))
 
-	if(response == "Yes")
+	if(response == "Да")
 		H.visible_message("<span class='warning'>[H] falls into a deep slumber!</span>", "<span class ='danger'>Your eyelids gently shut as you fall into a deep slumber. All you can hear is [user]'s voice as you commit to following all of their suggestions</span>")
 
 		// ignore_canstun: иначе TRAIT_SLEEPIMMUNE / блоки сна не дают статусу сна — ui_status сбрасывает subject и TGUI не открывается.

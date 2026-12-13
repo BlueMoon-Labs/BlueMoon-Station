@@ -1,7 +1,4 @@
-// ═══════════════════════════════════════════════════
-//  NtosMinesweeper — Сапёр для планшета TGUI
-//  Flexbox-based rows
-// ═══════════════════════════════════════════════════
+// Shared Minesweeper board for NTOS and arcade machines.
 
 .NtosMinesweeper {
   display: flex;
@@ -81,8 +78,8 @@
   // ── Field ──
   &__field-wrap {
     flex: 1;
+    min-height: 0;
     display: flex;
-    justify-content: center;
     align-items: flex-start;
     overflow: auto;
     padding: 4px;
@@ -95,6 +92,8 @@
     border-radius: 3px;
     background: #333;
     padding: 1px;
+    margin: 0 auto;
+    flex-shrink: 0;
   }
 
   &__row {
@@ -104,6 +103,9 @@
 
   // ── Cells ──
   &__cell {
+    appearance: none;
+    border-radius: 0;
+    font-family: inherit;
     width: 30px;
     height: 30px;
     display: flex;
@@ -118,16 +120,25 @@
     padding: 0;
     flex-shrink: 0;
 
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffd700;
+      outline-offset: -2px;
+    }
+
     &--hidden {
       background: #556;
       border: 1px solid rgba(255, 255, 255, 0.15);
 
-      &:hover {
+      &:hover:enabled {
         background: #667;
         border-color: rgba(255, 255, 255, 0.3);
       }
 
-      &:active {
+      &:active:enabled {
         background: #445;
       }
     }
@@ -158,14 +169,30 @@
     font-weight: bold;
     font-size: 16px;
 
-    &--n1 { color: #4444ff; }
-    &--n2 { color: #008200; }
-    &--n3 { color: #ff0000; }
-    &--n4 { color: #000084; }
-    &--n5 { color: #840000; }
-    &--n6 { color: #008284; }
-    &--n7 { color: #840084; }
-    &--n8 { color: #757575; }
+    &--n1 {
+      color: #8888ff;
+    }
+    &--n2 {
+      color: #66cc66;
+    }
+    &--n3 {
+      color: #ff6666;
+    }
+    &--n4 {
+      color: #aaaaff;
+    }
+    &--n5 {
+      color: #dd8888;
+    }
+    &--n6 {
+      color: #66cccc;
+    }
+    &--n7 {
+      color: #dd88dd;
+    }
+    &--n8 {
+      color: #bbbbbb;
+    }
   }
 
   // ── Hint ──

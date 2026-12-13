@@ -6034,7 +6034,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen)
 "alW" = (
@@ -18597,7 +18597,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen)
 "aKU" = (

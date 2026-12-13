@@ -274,7 +274,7 @@
 	for(var/turf/T as anything in turfs)
 		for(var/mob/M in T)
 			if(camera_can_render_subject(M, see_ghosts))
-				mobs += M
+				mobs |= M
 		if(locate(/obj/item/areaeditor/blueprints) in T)
 			blueprints = TRUE
 	if(!length(turfs))

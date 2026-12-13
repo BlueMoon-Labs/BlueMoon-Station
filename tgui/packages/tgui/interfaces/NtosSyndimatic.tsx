@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useBackend } from '../backend';
-import { Box, Button, Icon, NoticeBox, Section, Stack, TextArea, Tooltip } from '../components';
+import { Box, Button, Collapsible, Icon, Modal, NoticeBox, Section, Stack, TextArea, Tooltip } from '../components';
 import { NtosWindow } from '../layouts';
 import { PhotoActionMenu, PhotoGallery, PhotoGalleryPagination, PhotoTile } from './common/PhotoGallery';
 import { type PhotoMedia, PhotoPreview } from './PhotoViewer';
@@ -44,16 +44,36 @@ type FollowProfile = Pick<Profile, 'name' | 'avatar'> & {
   available: ByondFlag;
 };
 
+type SyndimaticWarning = {
+  id: string;
+  reason: string;
+  date: string;
+  issuedBy?: string | null;
+  removedBy?: string | null;
+  removedAt?: string | null;
+};
+
+type ModerationRequest =
+  | { action: 'delete_post' | 'give_warning'; id: string }
+  | { action: 'delete_comment'; id: string; comment: string }
+  | { action: 'set_block'; id: string; kind: 'publish' | 'comment' };
+
+type RequestModeration = (request: ModerationRequest) => void;
+
 type SyndimaticData = {
   view: 'feed' | 'gallery' | 'subscriptions' | 'profile' | 'post' | 'compose' | 'avatar' | 'blocks';
   canWrite: ByondFlag;
+  canComment: ByondFlag;
   canSetNotifications: ByondFlag;
   notifications: ByondFlag;
   followNotifications?: ByondFlag;
   isAdmin: ByondFlag;
+  hasAdminAccess: ByondFlag;
   ownPost?: ByondFlag;
   publishBlocked: ByondFlag;
   commentBlocked: ByondFlag;
+  publishBlockReason?: string | null;
+  commentBlockReason?: string | null;
   commentsDisabled?: ByondFlag;
   profileId?: string;
   viewerProfileId?: string | null;
@@ -64,10 +84,17 @@ type SyndimaticData = {
   followListOpen?: ByondFlag;
   profilePublishBlocked?: ByondFlag;
   profileCommentBlocked?: ByondFlag;
+  profilePublishBlockReason?: string | null;
+  profileCommentBlockReason?: string | null;
+  profilePublishBlockKey?: string | null;
+  profileCommentBlockKey?: string | null;
+  profileWarnings?: SyndimaticWarning[] | null;
+  administrationProfile?: ByondFlag;
   blocks?: { id: string; name: string }[];
   myProfile: ByondFlag;
   captionLimit: number;
   descriptionLimit: number;
+  reasonLimit: number;
   posts?: Post[];
   feedIds?: string[];
   feedLimit: number;
@@ -101,6 +128,71 @@ const commentSortOptions = [
   { value: 'newest', displayText: 'Сначала новые' },
   { value: 'popular', displayText: 'По лайкам' },
 ];
+
+const publishBlockedMessage = (reason?: string | null) => reason
+  ? `Вам заблокировано создание публикаций. Причина — ${reason}`
+  : 'Вам заблокировано создание публикаций.';
+
+const ModerationDialog = ({ request, onClose }: {
+  request: ModerationRequest;
+  onClose: () => void;
+}) => {
+  const { act, data } = useBackend<SyndimaticData>();
+  const [reason, setReason] = useState('');
+  const { action, ...params } = request;
+  const warning = action === 'give_warning';
+  const deleting = action === 'delete_post' || action === 'delete_comment';
+  const title = {
+    give_warning: 'Выдать предупреждение',
+    delete_post: 'Удалить публикацию',
+    delete_comment: 'Удалить комментарий',
+    set_block: request.action === 'set_block' && request.kind === 'comment'
+      ? 'Заблокировать комментарии' : 'Заблокировать профиль',
+  }[action];
+
+  return (
+    <Modal
+      width="min(30rem, 90vw)"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          onClose();
+        }
+      }}
+    >
+      <Section title={title}>
+        {deleting && (
+          <Box mb={1}>Если указать причину, автор получит предупреждение.</Box>
+        )}
+        <TextArea
+          autoFocus
+          dontUseTabForIndent
+          fluid
+          height={4}
+          maxLength={data.reasonLimit}
+          placeholder={warning ? 'Причина предупреждения' : 'Причина (необязательно)'}
+          value={reason}
+          onInput={(_, value) => setReason(value)}
+        />
+        <Box mt={1}>
+          <Button
+            color="bad"
+            disabled={warning && !reason.trim()}
+            onClick={() => {
+              act(action, { ...params, reason, ...(action === 'set_block' && { blocked: 1 }) });
+              onClose();
+            }}
+          >
+            {warning ? 'Выдать' : deleting ? 'Удалить' : 'Заблокировать'}
+          </Button>
+          <Button onClick={onClose}>Отмена</Button>
+        </Box>
+      </Section>
+    </Modal>
+  );
+};
 
 const ProfileAvatar = ({ avatar, size }: { avatar?: PhotoMedia | null; size: number }) => (
   <Box
@@ -487,9 +579,12 @@ const CommentForm = ({ id }: { id: string }) => {
   );
 };
 
-const Comments = ({ id }: { id: string }) => {
+const Comments = ({ id, requestModeration }: { id: string; requestModeration: RequestModeration }) => {
   const { act, data } = useBackend<SyndimaticData>();
-  const { canWrite, comments, commentSerial, commentSort, commentBlocked, commentsDisabled, isAdmin, page, pages } = data;
+  const {
+    canComment, canWrite, comments, commentSerial, commentSort, commentBlocked,
+    commentBlockReason, commentsDisabled, isAdmin, page, pages,
+  } = data;
   return (
     <Section
       title="Комментарии"
@@ -509,8 +604,11 @@ const Comments = ({ id }: { id: string }) => {
       {commentsDisabled ? (
         <NoticeBox>Автор закрыл комментарии к публикации.</NoticeBox>
       ) : commentBlocked ? (
-        <NoticeBox>Вам заблокировано комментирование.</NoticeBox>
-      ) : !!canWrite && <CommentForm key={`${id}:${commentSerial}`} id={id} />}
+        <NoticeBox>
+          Вам заблокировано комментирование.
+          {!!commentBlockReason && <Box mt={0.5} style={multiline}>{commentBlockReason}</Box>}
+        </NoticeBox>
+      ) : !!canComment && <CommentForm key={`${id}:${commentSerial}`} id={id} />}
       {comments?.length ? (
         <Stack vertical mt={1}>
           {comments.map(({ id: commentId, author, authorId, avatar, text, likes, dislikes, vote, ownComment }) => (
@@ -521,14 +619,13 @@ const Comments = ({ id }: { id: string }) => {
                 </Stack.Item>
                 {!!isAdmin && (
                   <Stack.Item>
-                    <Button.Confirm
+                    <Button
                       icon="trash"
                       color="bad"
                       tooltip={`${adminAction} — удалить комментарий`}
                       role="button"
                       aria-label="Удалить комментарий"
-                      confirmContent="Удалить?"
-                      onClick={() => act('delete_comment', { id, comment: commentId })}
+                      onClick={() => requestModeration({ action: 'delete_comment', id, comment: commentId })}
                     />
                   </Stack.Item>
                 )}
@@ -579,7 +676,7 @@ const Comments = ({ id }: { id: string }) => {
   );
 };
 
-const PostPage = ({ post }: { post: Post }) => {
+const PostPage = ({ post, requestModeration }: { post: Post; requestModeration: RequestModeration }) => {
   const { act, data } = useBackend<SyndimaticData>();
   const { commentsOpen, commentsDisabled, isAdmin, ownPost, liked, media } = data;
   const { id, authorId, author, avatar, caption, likes, comments } = post;
@@ -593,11 +690,19 @@ const PostPage = ({ post }: { post: Post }) => {
               <PostAuthor authorId={authorId} author={author} avatar={avatar} />
             </Stack.Item>
             <Stack.Item shrink={0}>
-              {(!!ownPost || !!isAdmin) && (
+              {isAdmin ? (
+                <Button
+                  icon="trash"
+                  color="bad"
+                  tooltip={`${adminAction} — удалить публикацию`}
+                  role="button"
+                  aria-label="Удалить публикацию"
+                  onClick={() => requestModeration({ action: 'delete_post', id })}
+                />
+              ) : !!ownPost && (
                 <Button.Confirm
                   icon="trash"
-                  color={isAdmin ? 'bad' : undefined}
-                  tooltip={isAdmin ? `${adminAction} — удалить публикацию` : 'Удалить публикацию'}
+                  tooltip="Удалить публикацию"
                   role="button"
                   aria-label="Удалить публикацию"
                   confirmContent="Удалить?"
@@ -636,7 +741,7 @@ const PostPage = ({ post }: { post: Post }) => {
           )}
         </Stack>
       </Section>
-      {!!commentsOpen && <Comments id={id} />}
+      {!!commentsOpen && <Comments id={id} requestModeration={requestModeration} />}
     </>
   );
 };
@@ -665,10 +770,14 @@ const EditProfile = ({ profile }: { profile: Profile }) => {
   );
 };
 
-const ProfilePage = ({ profile }: { profile: Profile }) => {
+const ProfilePage = ({ profile, requestModeration }: { profile: Profile; requestModeration: RequestModeration }) => {
   const { act, data } = useBackend<SyndimaticData>();
-  const { ownProfile, canWrite, editingProfile, isAdmin, profileId, followerCount,
-    profilePublishBlocked, profileCommentBlocked, photoLimit, photoLimitOptions, canSetPhotoLimit } = data;
+  const {
+    administrationProfile, ownProfile, canWrite, editingProfile, isAdmin, profileId, followerCount,
+    profilePublishBlocked, profilePublishBlockReason, profilePublishBlockKey,
+    profileCommentBlocked, profileCommentBlockReason, profileCommentBlockKey,
+    profileWarnings, photoLimit, photoLimitOptions, canSetPhotoLimit,
+  } = data;
   return (
     <>
       <Section>
@@ -687,9 +796,9 @@ const ProfilePage = ({ profile }: { profile: Profile }) => {
               <Stack.Item minWidth={0}>
                 <Box bold fontSize={1.25} style={multiline}>{profile.name}</Box>
               </Stack.Item>
-              {profileId && <FollowButton id={profileId} />}
+              {!administrationProfile && profileId && <FollowButton id={profileId} />}
             </Stack>
-            <Box mt={0.5} color="label">Подписчики: {followerCount ?? 0}</Box>
+            {!administrationProfile && <Box mt={0.5} color="label">Подписчики: {followerCount ?? 0}</Box>}
             {!!profile.description && <Box mt={0.5} style={multiline}>{profile.description}</Box>}
             {!!ownProfile && !!canWrite && !editingProfile && (
               <Box mt={1}>
@@ -704,7 +813,7 @@ const ProfilePage = ({ profile }: { profile: Profile }) => {
                 <Button icon="pen" onClick={() => act('edit_profile')}>Изменить описание</Button>
               </Box>
             )}
-            {!!ownProfile && !editingProfile && photoLimitOptions && (
+            {!!ownProfile && !administrationProfile && !editingProfile && photoLimitOptions && (
               <Box mt={1}>
                 <Tooltip content="Общий для всех персонажей. При следующей публикации самые старые фото сверх лимита удалятся.">
                   <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -721,32 +830,92 @@ const ProfilePage = ({ profile }: { profile: Profile }) => {
                 </Tooltip>
               </Box>
             )}
+            {!!isAdmin && !!administrationProfile && (
+              <Box mt={1}>
+                <Button icon="ban" onClick={() => act('blocks')}>Заблокированные профили</Button>
+              </Box>
+            )}
           </Stack.Item>
         </Stack>
       </Section>
-      {!!isAdmin && (
+      {!!isAdmin && !administrationProfile && profileId && (
         <Section title="Модерация профиля">
-          {[
-            { kind: 'publish', blocked: profilePublishBlocked, label: 'публикации' },
+          <Button icon="exclamation-triangle" onClick={() => requestModeration({ action: 'give_warning', id: profileId })}>
+            Выдать предупреждение
+          </Button>
+          {([
+            { kind: 'publish', blocked: profilePublishBlocked, label: 'профиль' },
             { kind: 'comment', blocked: profileCommentBlocked, label: 'комментарии' },
-          ].map(({ kind, blocked, label }) => (
+          ] as const).map(({ kind, blocked, label }) => blocked ? (
             <Button.Confirm
-              key={`${profileId}:${kind}:${!!blocked}`}
-              icon={blocked ? 'unlock' : 'ban'}
-              color="bad"
-              tooltip={`${adminAction} — ${blocked ? 'разрешить' : 'заблокировать'} ${label}`}
-              content={`${blocked ? 'Разрешить' : 'Заблокировать'} ${label}`}
+              key={kind}
+              icon="unlock"
+              color="good"
+              content={kind === 'publish' ? 'Разблокировать профиль' : 'Разрешить комментарии'}
               confirmContent="Подтвердить"
-              onClick={() => act('set_block', { id: profileId, kind, blocked: blocked ? 0 : 1 })}
+              onClick={() => act('set_block', { id: profileId, kind, blocked: 0 })}
             />
+          ) : (
+            <Button
+              key={kind}
+              icon="ban"
+              color="bad"
+              onClick={() => requestModeration({ action: 'set_block', id: profileId, kind })}
+            >
+              Заблокировать {label}
+            </Button>
           ))}
         </Section>
       )}
+      {!!profileCommentBlocked && (
+        <NoticeBox>
+          Комментирование заблокировано.
+          {!!isAdmin && !!profileCommentBlockKey && <Box mt={0.5}>Заблокировал {profileCommentBlockKey}</Box>}
+          {!!profileCommentBlockReason && <Box mt={0.5} style={multiline}>{profileCommentBlockReason}</Box>}
+        </NoticeBox>
+      )}
+      {profileWarnings && profileWarnings.length > 0 && (
+        <Collapsible title={`Предупреждения (${profileWarnings.length})`}>
+          {profileWarnings.map(({ id, date, reason, issuedBy, removedBy, removedAt }) => (
+            <Stack key={id} align="baseline" mb={0.25}>
+              <Stack.Item grow minWidth={0} style={multiline}>
+                <Box as="span" color="label" style={{ whiteSpace: 'nowrap' }}>{date}</Box>
+                {' · '}
+                {isAdmin && removedAt ? <s>{reason}</s> : reason}
+                {!!isAdmin && !!issuedBy && <Box as="span" color="label">{' · Выдал '}{issuedBy}</Box>}
+                {!!isAdmin && !!removedAt && (
+                  <Box as="span" color="label">{' · Удалено · '}{removedBy}{' · '}{removedAt}</Box>
+                )}
+              </Stack.Item>
+              {!!isAdmin && !removedAt && profileId && (
+                <Stack.Item shrink={0}>
+                  <Button.Confirm
+                    compact
+                    icon="trash"
+                    color="bad"
+                    role="button"
+                    aria-label="Удалить предупреждение"
+                    tooltip="Удалить предупреждение"
+                    confirmContent="Удалить?"
+                    onClick={() => act('remove_warning', { id: profileId, warning: id })}
+                  />
+                </Stack.Item>
+              )}
+            </Stack>
+          ))}
+        </Collapsible>
+      )}
       {editingProfile ? (
         <EditProfile profile={profile} />
-      ) : (
+      ) : !administrationProfile && (
         <Section title="Публикации">
-          {profilePublishBlocked ? <NoticeBox>Профиль заблокирован.</NoticeBox> : <PostGallery />}
+          {profilePublishBlocked ? (
+            <NoticeBox>
+              Профиль заблокирован.
+              {!!isAdmin && !!profilePublishBlockKey && <Box mt={0.5}>Заблокировал {profilePublishBlockKey}</Box>}
+              {!!profilePublishBlockReason && <Box mt={0.5} style={multiline}>{profilePublishBlockReason}</Box>}
+            </NoticeBox>
+          ) : <PostGallery />}
         </Section>
       )}
     </>
@@ -785,7 +954,7 @@ const PhotoDraft = ({ id, avatar }: { id: string; avatar: boolean }) => {
             icon="paper-plane"
             color="good"
             disabled={!!data.publishBlocked}
-            tooltip={data.publishBlocked ? 'Вам заблокировано создание публикаций.' : undefined}
+            tooltip={data.publishBlocked ? publishBlockedMessage(data.publishBlockReason) : undefined}
             onClick={() => act('publish', { id, caption })}
           >
             Опубликовать
@@ -880,10 +1049,20 @@ const NotificationOptions = () => {
 
 export const NtosSyndimatic = () => {
   const { act, data } = useBackend<SyndimaticData>();
-  const { blocks, canWrite, draftId, isAdmin, myProfile, ownProfile, post, profile, publishBlocked, view } = data;
+  const {
+    blocks, canWrite, draftId, hasAdminAccess, isAdmin, myProfile, ownProfile,
+    post, profile, profileId, publishBlocked, publishBlockReason, view,
+  } = data;
+  const [moderation, setModeration] = useState<ModerationRequest | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const feedPosition = useRef({ id: '', offset: 0, scrollTop: 0 });
   const viewedPostId = view === 'post' ? post?.id : undefined;
+  const viewedProfileId = view === 'profile' ? profileId : undefined;
+  const administrationLabel = isAdmin ? 'Выйти из профиля администрации' : 'Войти в профиль администрации';
+
+  useEffect(() => {
+    setModeration(null);
+  }, [isAdmin, viewedPostId, viewedProfileId]);
 
   const rememberFeedPosition = () => {
     const content = scrollRef.current;
@@ -957,15 +1136,17 @@ export const NtosSyndimatic = () => {
                 >
                   Галерея
                 </Button>
-                <Button
-                  icon="user-friends"
-                  selected={view === 'subscriptions'}
-                  role="button"
-                  aria-pressed={view === 'subscriptions'}
-                  onClick={() => act('subscriptions')}
-                >
-                  Подписки
-                </Button>
+                {!isAdmin && (
+                  <Button
+                    icon="user-friends"
+                    selected={view === 'subscriptions'}
+                    role="button"
+                    aria-pressed={view === 'subscriptions'}
+                    onClick={() => act('subscriptions')}
+                  >
+                    Подписки
+                  </Button>
+                )}
                 <Button
                   icon="user"
                   selected={view === 'profile' && !!ownProfile}
@@ -976,30 +1157,34 @@ export const NtosSyndimatic = () => {
                   tooltip={!myProfile ? 'Профиль появится после первой публикации, комментария или отметки «Нравится».' : undefined}
                   onClick={() => act('profile')}
                 >
-                  Мой профиль
+                  {isAdmin ? 'Профиль администрации' : 'Мой профиль'}
                 </Button>
               </Stack.Item>
               <Stack.Item>
-                {!!isAdmin && (
+                {!!hasAdminAccess && (
                   <Button
-                    icon="ban"
-                    color="bad"
+                    icon={isAdmin ? 'sign-out-alt' : 'shield-alt'}
+                    selected={!!isAdmin}
                     role="button"
-                    aria-label="Блокировки"
-                    tooltip={`${adminAction} — открыть список блокировок`}
-                    onClick={() => act('blocks')}
+                    aria-label={administrationLabel}
+                    tooltip={administrationLabel}
+                    onClick={() => act('toggle_administration')}
                   />
                 )}
-                <NotificationOptions />
-                <Button
-                  icon="plus"
-                  color="good"
-                  disabled={!canWrite || !!publishBlocked}
-                  tooltip={publishBlocked ? 'Вам заблокировано создание публикаций.' : undefined}
-                  onClick={() => act('pick_post')}
-                >
-                  Новый пост
-                </Button>
+                {!isAdmin && (
+                  <>
+                    <NotificationOptions />
+                    <Button
+                      icon="plus"
+                      color="good"
+                      disabled={!canWrite || !!publishBlocked}
+                      tooltip={publishBlocked ? publishBlockedMessage(publishBlockReason) : undefined}
+                      onClick={() => act('pick_post')}
+                    >
+                      Новый пост
+                    </Button>
+                  </>
+                )}
               </Stack.Item>
             </Stack>
           </Stack.Item>
@@ -1026,14 +1211,21 @@ export const NtosSyndimatic = () => {
                   )) : <NoticeBox>Активных блокировок нет.</NoticeBox>}
                 </Section>
               )}
-              {view === 'profile' && profile && <ProfilePage profile={profile} />}
-              {view === 'post' && post && <PostPage key={post.id} post={post} />}
+              {view === 'profile' && profile && (
+                <ProfilePage key={profileId} profile={profile} requestModeration={setModeration} />
+              )}
+              {view === 'post' && post && (
+                <PostPage key={post.id} post={post} requestModeration={setModeration} />
+              )}
               {(view === 'compose' || view === 'avatar') && draftId && (
                 <PhotoDraft key={draftId} id={draftId} avatar={view === 'avatar'} />
               )}
             </Section>
           </Stack.Item>
         </Stack>
+        {!!isAdmin && moderation && (
+          <ModerationDialog request={moderation} onClose={() => setModeration(null)} />
+        )}
       </NtosWindow.Content>
     </NtosWindow>
   );

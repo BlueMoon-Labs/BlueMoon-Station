@@ -49,6 +49,7 @@
 #define SILENCED_SOUND_EXTRARANGE -11
 ///Percentage of sound's range where no falloff is applied
 #define SOUND_DEFAULT_FALLOFF_DISTANCE 1 //For a normal sound this would be 1 tile of no falloff
+#define CALCULATE_SOUND_VOLUME_RATIO(volume, distance, max_distance, falloff_distance, falloff_exponent) ((max(distance - falloff_distance, 0) / (max(max_distance, distance) - falloff_distance)) ** (1 / falloff_exponent))
 ///The default exponent of sound falloff
 #define SOUND_FALLOFF_EXPONENT 7.5
 /// Default distance multiplier for sounds
@@ -180,6 +181,7 @@
 
 //default byond sound environments
 #define SOUND_ENVIRONMENT_NONE -1
+#define SOUND_ENVIRONMENT_OFF -2
 #define SOUND_ENVIRONMENT_GENERIC 0
 #define SOUND_ENVIRONMENT_PADDED_CELL 1
 #define SOUND_ENVIRONMENT_ROOM 2
@@ -310,7 +312,9 @@ GLOBAL_LIST_INIT(deathgasp_sounds, list(
 	"Бандит 1" =			'modular_bluemoon/sound/voice/death_gasps/bandit1.ogg',
 	"Бандит 2" =			'modular_bluemoon/sound/voice/death_gasps/bandit2.ogg',
 	"Смерть в богатстве" =	'modular_bluemoon/sound/voice/death_gasps/richstalker.ogg',
-	"Зомбированный сталкер" =	'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg'
+	"Зомбированный сталкер" =	'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg',
+	"Конец игры (Casualties Unknown)" = 'modular_bluemoon/sound/voice/death_gasps/casualties_unknown.ogg',
+	"Тайлер1" = 'modular_bluemoon/sound/voice/death_gasps/tyler1.ogg'
 	))
 
 GLOBAL_LIST_INIT(otherworld_sounds, list(
@@ -771,6 +775,7 @@ GLOBAL_LIST_INIT(otherworld_sounds, list(
 		'modular_bluemoon/sound/voice/death_gasps/richstalker.ogg',
 		'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg',
 		'modular_bluemoon/sound/voice/death_gasps/susie.ogg',
+		'modular_bluemoon/sound/voice/death_gasps/tyler1.ogg',
 		// modular_bluemoon: voice/vox_sounds_alliance (*.ogg)
 		'modular_bluemoon/sound/voice/vox_sounds_alliance/f_anticitizenreport_spkr.ogg',
 		'modular_bluemoon/sound/voice/vox_sounds_alliance/f_anticivil1_5_spkr.ogg',
@@ -845,6 +850,8 @@ GLOBAL_LIST_EMPTY(sfx_datum_by_key)
 #define SFX_SUIT_STEP "suitstep"
 #define SFX_SWING_HIT "swing_hit"
 #define SFX_HISS "hiss"
+#define SFX_ORK_HIT "ork_hit"
+#define SFX_ORK_DEATH "ork_death"
 #define SFX_PAGE_TURN "pageturn"
 #define SFX_GUNSHOT "gunshot"
 #define SFX_RICOCHET "ricochet"

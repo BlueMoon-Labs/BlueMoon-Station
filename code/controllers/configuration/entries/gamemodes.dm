@@ -5,50 +5,65 @@
 /datum/config_entry/number/chaos_exponent
 	default = 1
 
-/datum/config_entry/keyed_list/probability
+/// Accept configuration casing while preserving registered tags such as "Extended".
+/datum/config_entry/keyed_list/game_mode
+	abstract_type = /datum/config_entry/keyed_list/game_mode
 	key_mode = KEY_MODE_TEXT
+	lowercase_key = FALSE
+
+/datum/config_entry/keyed_list/game_mode/ValidateAndSet(str_val)
+	str_val = trim(str_val)
+	var/key_pos = findtext(str_val, splitter)
+	var/key_name = lowertext(copytext(str_val, 1, key_pos))
+	for(var/mode in config.modes)
+		if(lowertext(mode) == key_name)
+			return ..("[mode][key_pos ? copytext(str_val, key_pos) : ""]")
+	return FALSE
+
+/datum/config_entry/keyed_list/probability
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_NUM
 
 /datum/config_entry/keyed_list/probability/ValidateListEntry(key_name)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/chaos_level
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_NUM
 
 /datum/config_entry/keyed_list/chaos_level/ValidateListEntry(key_name)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/max_pop
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_NUM
 
 /datum/config_entry/keyed_list/max_pop/ValidateListEntry(key_name)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/min_pop
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_NUM
 
 /datum/config_entry/keyed_list/min_pop/ValidateListEntry(key_name, key_value)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/continuous	// which roundtypes continue if all antagonists die
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_FLAG
 
 /datum/config_entry/keyed_list/continuous/ValidateListEntry(key_name, key_value)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/midround_antag	// which roundtypes use the midround antagonist system
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_FLAG
 
 /datum/config_entry/keyed_list/midround_antag/ValidateListEntry(key_name, key_value)
 	return key_name in config.modes
 
 /datum/config_entry/keyed_list/force_antag_count
-	key_mode = KEY_MODE_TEXT
+	parent_type = /datum/config_entry/keyed_list/game_mode
 	value_mode = VALUE_MODE_FLAG
 
 /datum/config_entry/keyed_list/force_antag_count/ValidateListEntry(key_name, key_value)

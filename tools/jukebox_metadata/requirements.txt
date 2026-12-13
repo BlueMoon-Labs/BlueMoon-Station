@@ -1,2 +1,2 @@
-numpy>=1.23
-soundfile>=0.12
+numpy>=2.5.5
+soundfile>=0.14.0

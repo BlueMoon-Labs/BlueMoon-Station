@@ -154,31 +154,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (!asset_cache_job)
 			return
 
-	// Tgui Topic middleware — exempt from rate limiting.
-	// tgui messages (ready, ping, UI interactions) must not be dropped
-	// during connection burst when many asset/stat topics fire at once.
-	var/log_tgui_ingress = href_list["tgui"] && CONFIG_GET(flag/emergency_tgui_logging) \
-		&& TGUI_LOGGED_MESSAGE_TYPE(href_list["type"])
-	if(log_tgui_ingress)
-		var/topic_type = href_list["type"]
-		var/window_id = href_list["window_id"]
-		var/payload_len = length(href_list["payload"])
-		var/href_preview = href
-		if(length(href_preview) > 256)
-			href_preview = "[copytext(href_preview, 1, 257)]..."
-		log_tgui(src,
-			"ingress usr=[usr] usr_eq_mob=[usr == mob] type=[topic_type] window_id=[window_id] payload_len=[payload_len] href=[href_preview]",
-			context = "client/Topic")
+	// TGUI has its own admission checks before logging and decoding, with
+	// independent budgets for control messages, actions and payload chunks.
 	if(tgui_Topic(href_list))
 		record_slow_topic(ckey, topic_started, topic_started_time, href, "tgui")
-		return
-
-	if(href_list["legacy_zoom_set"])
-		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
-		return
-
-	if(href_list["statbrowser_zoom_save"])
-		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
 		return
 
 	// Rate limiting
@@ -213,6 +192,15 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (topiclimiter[SECOND_COUNT] > stl)
 			to_chat(src, "<span class='danger'>Your previous action was ignored because you've done too many in a second</span>")
 			return
+
+	if(href_list["legacy_zoom_set"])
+		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
+		return
+
+	if(href_list["statbrowser_zoom_save"])
+		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
+		return
+
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["statbrowser_pick_color"])
@@ -303,7 +291,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	switch(href_list["action"])
 		if("openLink")
-			src << link(href_list["link"])
+			var/url = href_list["link"]
+			if(is_browser_web_link(url))
+				src << link(url)
 	if (hsrc)
 		var/datum/real_src = hsrc
 		if(QDELETED(real_src))
@@ -546,7 +536,6 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 /client/New(TopicData)
 	last_activity = world.time
-	world.SetConfig("APP/admin", ckey, "role=admin")
 	var/tdata = TopicData //save this for later use
 	TopicData = null							//Prevent calls to client.Topic from connect
 
@@ -597,15 +586,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	//Admin Authorisation
 	var/connecting_admin = FALSE //because de-admined admins connecting should be treated like admins.
 	holder = GLOB.admin_datums[ckey]
-	var/debug_tools_allowed = FALSE			//CITADEL EDIT
 	if(holder)
 		connecting_admin = TRUE
 		GLOB.admins |= src
 		holder.owner = src
-		//CITADEL EDIT
-		if(check_rights_for(src, R_DEBUG))
-			debug_tools_allowed = TRUE
-		//END CITADEL EDIT
 		if(prefs.deadmin & DEADMIN_ONLOGIN)
 			holder.auto_deadmin()
 	else if(GLOB.deadmins[ckey])
@@ -622,17 +606,12 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 				to_chat(world, "Autoadmin rank not found")
 			else
 				new /datum/admins(autorank, ckey)
-	//CITADEL EDIT
-	if(check_rights_for(src, R_DEBUG))	//check if autoadmin gave us it
-		debug_tools_allowed = TRUE
-	if(!debug_tools_allowed)
-		world.SetConfig("APP/admin", ckey, null)
-	//END CITADEL EDIT
 	if(CONFIG_GET(flag/enable_localhost_rank) && !connecting_admin)
 		var/localhost_addresses = list("127.0.0.1", "::1")
 		if(isnull(address) || (address in localhost_addresses))
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
+	sync_admin_debug_access()
 
 	// tgui-снимок может существовать без старого HTML-отчёта (и наоборот).
 	if(fexists(roundend_report_file()) || fexists(roundend_report_tgui_file()))
@@ -786,8 +765,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	if(holder)
 		add_admin_verbs()
+		var/datum/admins/memo_holder = holder
 		var/admin_memo_note = get_message_output("memo")
-		if(admin_memo_note)
+		if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)
 			to_chat(src, admin_memo_note)
 		adminGreet()
 
@@ -954,7 +934,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	if(!window_key)
 		return ""
 
-	var/key_json = json_encode("[window_key]")
+	// JSON-строка внутри HTML не должна закрывать тег script.
+	var/key_json = replacetextEx(json_encode("[window_key]"), "<", "\\u003c")
 	var/topic_base_json = json_encode("?src=_legacybrowser_;legacy_zoom_set=1")
 	var/initial_zoom = get_ui_zoom(window_key)
 	return {"
@@ -1836,7 +1817,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	spawn (10) //removing this spawn causes all clients to not get verbs.
 
 		//load info on what assets the client has
-		src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
+		var/validator = replacetext(file2text('code/modules/asset_cache/validate_assets.html'), "%ASSET_CACHE_PRELOAD_MAX_LENGTH%", "[ASSET_CACHE_PRELOAD_MAX_LENGTH]")
+		src << browse(validator, "window=asset_cache_browser")
 
 		// Предзагрузка ассетов ждёт статпанель: очередь browse() у клиента одна, и мегабайты
 		// перед statbrowser.html держат игрока на "Downloading resources".

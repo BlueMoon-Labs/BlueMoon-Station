@@ -16,6 +16,15 @@ import {
   Tooltip,
 } from '../components';
 import { NtosWindow } from '../layouts';
+import { sanitizeHtml } from '../sanitize';
+
+const MESSAGE_MARKUP = {
+  ALLOWED_TAGS: ['img'],
+  ALLOWED_ATTR: ['alt', 'class', 'src'],
+  ALLOWED_URI_REGEXP: /^data:image\/png;base64,/i,
+  ALLOW_ARIA_ATTR: false,
+  ALLOW_DATA_ATTR: false,
+};
 
 export const NtosMessenger = (props) => {
   const { data } = useBackend();
@@ -941,7 +950,7 @@ const ChatMessage = (props) => {
   return (
     <Box className={`NtosChatMessage${outgoing ? '_outgoing' : ''}`}>
       <Box className="NtosChatMessage__content">
-        <Box as="span" dangerouslySetInnerHTML={{ __html: message }} />
+        <Box as="span" dangerouslySetInnerHTML={{ __html: sanitizeHtml(message, MESSAGE_MARKUP) }} />
         <Tooltip content={timestamp} position={outgoing ? 'left' : 'right'}>
           <Icon
             className="NtosChatMessage__timestamp"

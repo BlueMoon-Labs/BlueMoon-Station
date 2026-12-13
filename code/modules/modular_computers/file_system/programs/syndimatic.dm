@@ -6,19 +6,34 @@
 /datum/mind/proc/set_syndimatic_character(datum/preferences/prefs, account_key, mob/living/carbon/human/character)
 	if(!prefs.path || !account_key)
 		return
-	var/character_id = prefs.syndimatic_character_id
-	if(!character_id)
+	syndimatic_character_id = prefs.syndimatic_character_id
+	if(!syndimatic_character_id)
 		// Старые резервные копии могут не успеть получить поле при штатном пересохранении.
-		character_id = rustg_hash_string(RUSTG_HASH_SHA256, "syndimatic/[prefs.path]/[prefs.default_slot]")
-	syndimatic_profile_id = rustg_hash_string(RUSTG_HASH_SHA256, "[account_key]/[character_id]")
+		syndimatic_character_id = rustg_hash_string(RUSTG_HASH_SHA256, "syndimatic/[prefs.path]/[prefs.default_slot]")
+	syndimatic_profile_id = rustg_hash_string(RUSTG_HASH_SHA256, "[account_key]/[syndimatic_character_id]")
 	syndimatic_owner_ckey = account_key
 	syndimatic_owner_account = syndimatic_account_id(account_key)
 	syndimatic_character_name = character.real_name
+	syndimatic_shared_post_limit = null
+	syndimatic_first_portrait = null
+	syndimatic_owner_link = SSpersistence.get_syndimatic_owner_link(syndimatic_character_id, account_key, syndimatic_owner_account)
+	if(syndimatic_owner_link)
+		syndimatic_profile_id = syndimatic_owner_link["profile"]
+		syndimatic_owner_account = SSpersistence.get_syndimatic_profile_account(syndimatic_profile_id)
+		var/list/shared_profile = SSpersistence.get_syndimatic_profile(syndimatic_profile_id)
+		syndimatic_character_name = shared_profile["name"]
+		syndimatic_shared_post_limit = SSpersistence.get_shared_syndimatic_post_limit(syndimatic_owner_account)
+	SSpersistence.claim_syndimatic_warnings(syndimatic_profile_id, syndimatic_owner_account)
 	set_syndimatic_notifications(prefs.syndimatic_notifications)
 	for(var/portrait in character.dna.headshot_links)
 		syndimatic_first_portrait = html_decode(sanitize_headshot_link(html_decode(portrait)))
 		if(syndimatic_first_portrait)
 			break
+
+/datum/mind/proc/has_syndimatic_access()
+	if(!syndimatic_profile_id || SSpersistence.syndimatic_profiles_deleting[syndimatic_profile_id])
+		return FALSE
+	return !syndimatic_owner_link || SSpersistence.syndimatic_profile_owners[syndimatic_character_id] == syndimatic_owner_link
 
 /datum/mind/proc/set_syndimatic_notifications(enabled)
 	syndimatic_notifications = enabled
@@ -64,6 +79,7 @@
 	var/cached_follow_post_version = -1
 	var/list/follow_authors
 	var/list/follow_posts
+	var/administration_mode = FALSE
 
 /datum/computer_file/program/syndimatic/Destroy()
 	close_syndimatic_window()
@@ -87,6 +103,8 @@
 
 /datum/computer_file/program/syndimatic/ui_status(mob/user, datum/ui_state/state)
 	if(!user?.client || viewer_ref?.resolve() != user || computer?.active_program != src || !computer.enabled)
+		return UI_CLOSE
+	if(administration_mode && !check_rights_for(user.client, R_ADMIN))
 		return UI_CLOSE
 	var/datum/mind/actor = get_syndimatic_actor(user)
 	if(viewer_profile_id != actor?.syndimatic_profile_id)
@@ -154,7 +172,7 @@
 
 /datum/computer_file/program/syndimatic/proc/get_syndimatic_actor(mob/user)
 	var/datum/mind/actor = user?.mind
-	if(actor?.syndimatic_profile_id && user.client?.ckey == actor.syndimatic_owner_ckey)
+	if(actor?.syndimatic_owner_ckey && user.client?.ckey == actor.syndimatic_owner_ckey && actor.has_syndimatic_access())
 		return actor
 	return null
 
@@ -164,9 +182,13 @@
 	viewer_profile_id = actor?.syndimatic_profile_id
 	viewer_account_id = actor?.syndimatic_owner_account
 	var/list/profile = SSpersistence.get_syndimatic_profile(viewer_profile_id)
-	if(profile && profile["name"] != actor.syndimatic_character_name)
+	if(actor && syndimatic_profile_name_reserved(actor.syndimatic_character_name))
+		to_chat(user, span_warning("Это имя зарезервировано для профиля администрации Syndimatic."))
+	if(profile && !actor.syndimatic_owner_link && (profile["name"] != actor.syndimatic_character_name || profile["account"] != viewer_account_id))
 		var/list/updated_profile = profile.Copy()
-		updated_profile["name"] = actor.syndimatic_character_name
+		if(!syndimatic_profile_name_reserved(actor.syndimatic_character_name))
+			updated_profile["name"] = actor.syndimatic_character_name
+		updated_profile["account"] = viewer_account_id
 		if(SSpersistence.save_syndimatic_profile(viewer_profile_id, updated_profile))
 			SSpersistence.notify_syndimatic_viewers(src, profile_id = viewer_profile_id)
 	var/datum/tgui/ui = new(user, src, tgui_id, filedesc)
@@ -224,6 +246,7 @@
 	cached_follow_post_version = -1
 	follow_authors = null
 	follow_posts = null
+	administration_mode = FALSE
 	clear_syndimatic_draft()
 
 /datum/computer_file/program/syndimatic/proc/clear_syndimatic_draft()
@@ -267,16 +290,22 @@
 	return list(
 		"captionLimit" = PHOTO_CAPTION_LIMIT,
 		"descriptionLimit" = PHOTO_DESCRIPTION_LIMIT,
+		"reasonLimit" = SYNDIMATIC_REASON_LIMIT,
 	)
 
 /datum/computer_file/program/syndimatic/ui_data(mob/user)
 	var/list/data = get_header_data()
 	var/datum/mind/actor = get_syndimatic_actor(user)
-	var/is_admin = check_rights_for(user?.client, R_ADMIN)
-	add_syndimatic_profile_status(data)
-	data["isAdmin"] = !!is_admin
-	data["canSetNotifications"] = !!actor
-	data["notifications"] = !!actor?.syndimatic_notifications
+	var/has_admin_access = check_rights_for(user?.client, R_ADMIN)
+	var/is_admin = administration_mode && has_admin_access
+	add_syndimatic_profile_status(data, actor)
+	data["isAdmin"] = is_admin
+	data["hasAdminAccess"] = !!has_admin_access
+	data["profileWarnings"] = null
+	data["profilePublishBlockKey"] = null
+	data["profileCommentBlockKey"] = null
+	data["canSetNotifications"] = !!actor && !administration_mode
+	data["notifications"] = !administration_mode && !!actor?.syndimatic_notifications
 	data["view"] = browse_view
 	if(viewing_blocks && is_admin)
 		var/list/rows = list()
@@ -297,11 +326,11 @@
 		if(post)
 			data["view"] = "post"
 			data["post"] = syndimatic_post_summary(post_id, post, include_avatar = TRUE)
-			data["ownPost"] = viewer_profile_id == post["author"]
+			data["ownPost"] = !administration_mode && viewer_profile_id == post["author"]
 			data["commentsDisabled"] = !!post["comments_disabled"]
 			data["media"] = post_media
 			var/list/likes = post["likes"]
-			data["liked"] = viewer_profile_id && !!likes[viewer_profile_id]
+			data["liked"] = !administration_mode && viewer_profile_id && !!likes[viewer_profile_id]
 			data["commentsOpen"] = comment_page > 0
 			if(comment_page)
 				var/list/comments = post["comments"]
@@ -316,7 +345,7 @@
 					var/list/author_profile = SSpersistence.get_syndimatic_profile(comment["author"])
 					var/list/comment_likes = comment["likes"]
 					var/list/comment_dislikes = comment["dislikes"]
-					var/vote = viewer_profile_id ? (comment_likes?[viewer_profile_id] ? 1 : (comment_dislikes?[viewer_profile_id] ? -1 : 0)) : 0
+					var/vote = (!administration_mode && viewer_profile_id) ? (comment_likes?[viewer_profile_id] ? 1 : (comment_dislikes?[viewer_profile_id] ? -1 : 0)) : 0
 					rows += list(list(
 						"id" = comment["id"],
 						"authorId" = comment["author"],
@@ -326,7 +355,7 @@
 						"likes" = length(comment_likes),
 						"dislikes" = length(comment_dislikes),
 						"vote" = vote,
-						"ownComment" = viewer_profile_id == comment["author"],
+						"ownComment" = (is_admin ? SYNDIMATIC_ADMIN_PROFILE_ID : viewer_profile_id) == comment["author"],
 					))
 				data["comments"] = rows
 				data["commentSerial"] = comment_serial
@@ -341,20 +370,34 @@
 		var/list/profile = SSpersistence.get_syndimatic_profile(profile_id)
 		if(profile)
 			data["view"] = "profile"
-			data["profile"] = profile
-			data["ownProfile"] = profile_id == viewer_profile_id
+			data["profile"] = list("name" = profile["name"], "description" = profile["description"], "avatar" = profile["avatar"])
+			var/is_administration_profile = profile_id == SYNDIMATIC_ADMIN_PROFILE_ID
+			var/owns_profile = !administration_mode && profile_id == viewer_profile_id
+			var/account
+			if(!is_administration_profile)
+				account = owns_profile ? viewer_account_id : SSpersistence.get_syndimatic_profile_account(profile_id)
+			var/can_view_moderation = !is_administration_profile && (owns_profile || is_admin || (account && account == viewer_account_id))
+			data["administrationProfile"] = is_administration_profile
+			data["ownProfile"] = owns_profile || (is_admin && is_administration_profile)
+			if(can_view_moderation)
+				data["profileWarnings"] = SSpersistence.syndimatic_warning_rows(profile_id, account, is_admin)
 			data["followerCount"] = SSpersistence.syndimatic_follower_counts[profile_id] || 0
-			if(actor && profile_id == viewer_profile_id)
+			if(actor && owns_profile)
 				var/datum/preferences/prefs = user.client?.prefs
-				var/maximum = syndimatic_post_limit(actor.syndimatic_owner_ckey)
-				data["photoLimit"] = syndimatic_effective_post_limit(maximum, prefs?.syndimatic_photo_limit)
+				var/maximum = actor.syndimatic_shared_post_limit || syndimatic_post_limit(actor.syndimatic_owner_ckey)
+				data["photoLimit"] = actor.syndimatic_shared_post_limit || syndimatic_effective_post_limit(maximum, prefs?.syndimatic_photo_limit)
 				data["photoLimitOptions"] = syndimatic_post_limit_options(maximum)
-				data["canSetPhotoLimit"] = maximum > SYNDIMATIC_ACCOUNT_LIMIT && !!prefs?.path && !prefs.player_save_blocked
+				data["canSetPhotoLimit"] = !actor.syndimatic_owner_link && maximum > SYNDIMATIC_ACCOUNT_LIMIT && !!prefs?.path && !prefs.player_save_blocked
 			data["editingProfile"] = editing_profile
 			var/list/profile_blocks = SSpersistence.syndimatic_blocks[profile_id]
 			data["profileId"] = profile_id
 			data["profilePublishBlocked"] = !!profile_blocks?["publish"]
-			data["profileCommentBlocked"] = !!profile_blocks?["comment"]
+			data["profileCommentBlocked"] = can_view_moderation && !!profile_blocks?["comment"]
+			data["profilePublishBlockReason"] = can_view_moderation ? syndimatic_block_field(profile_blocks, "publish", "reason") : null
+			data["profileCommentBlockReason"] = can_view_moderation ? syndimatic_block_field(profile_blocks, "comment", "reason") : null
+			if(is_admin)
+				data["profilePublishBlockKey"] = syndimatic_block_field(profile_blocks, "publish", "moderator_key")
+				data["profileCommentBlockKey"] = syndimatic_block_field(profile_blocks, "comment", "moderator_key")
 			if(editing_profile || profile_blocks?["publish"])
 				return data
 		else
@@ -395,14 +438,18 @@
 	data["pages"] = pages
 	return data
 
-/datum/computer_file/program/syndimatic/proc/add_syndimatic_profile_status(list/data)
-	var/list/blocks = viewer_profile_id ? SSpersistence.syndimatic_blocks[viewer_profile_id] : null
-	data["canWrite"] = !!viewer_profile_id && SSticker.HasRoundStarted()
+/datum/computer_file/program/syndimatic/proc/add_syndimatic_profile_status(list/data, datum/mind/actor)
+	var/list/blocks = (!administration_mode && viewer_profile_id) ? SSpersistence.syndimatic_blocks[viewer_profile_id] : null
+	var/can_write = !administration_mode && !!actor && SSticker.HasRoundStarted() && !syndimatic_profile_name_reserved(actor.syndimatic_character_name)
+	data["canWrite"] = can_write
+	data["canComment"] = administration_mode || can_write
 	data["publishBlocked"] = !!blocks?["publish"]
 	data["commentBlocked"] = !!blocks?["comment"]
-	data["myProfile"] = !!SSpersistence.get_syndimatic_profile(viewer_profile_id)
-	data["viewerProfileId"] = viewer_profile_id
-	data["followedProfiles"] = viewer_account_id ? SSpersistence.syndimatic_follows[viewer_account_id] : null
+	data["publishBlockReason"] = syndimatic_block_field(blocks, "publish", "reason")
+	data["commentBlockReason"] = syndimatic_block_field(blocks, "comment", "reason")
+	data["myProfile"] = administration_mode || !!SSpersistence.get_syndimatic_profile(viewer_profile_id)
+	data["viewerProfileId"] = administration_mode ? null : viewer_profile_id
+	data["followedProfiles"] = (!administration_mode && viewer_account_id) ? SSpersistence.syndimatic_follows[viewer_account_id] : null
 
 /datum/computer_file/program/syndimatic/proc/refresh_syndimatic_follows(list/follows)
 	var/post_version = SSpersistence.syndimatic_post_index_version
@@ -464,7 +511,7 @@
 /datum/computer_file/program/syndimatic/proc/syndimatic_feed_post(id, list/post)
 	var/list/summary = syndimatic_post_summary(id, post, include_avatar = TRUE)
 	var/list/likes = post["likes"]
-	summary["liked"] = viewer_profile_id && !!likes[viewer_profile_id]
+	summary["liked"] = !administration_mode && viewer_profile_id && !!likes[viewer_profile_id]
 	return summary
 
 /datum/computer_file/program/syndimatic/proc/update_syndimatic_view(changed_post_id, changed_profile_id)
@@ -488,7 +535,7 @@
 		var/list/post = SSpersistence.get_visible_syndimatic_post(changed_post_id)
 		if(post)
 			data["feedPost:[changed_post_id]"] = syndimatic_feed_post(changed_post_id, post)
-	add_syndimatic_profile_status(data)
+	add_syndimatic_profile_status(data, get_syndimatic_actor(ui.user))
 	ui.send_update(data)
 
 /datum/computer_file/program/syndimatic/proc/syndimatic_post_summary(id, list/post, include_avatar = FALSE)
@@ -517,18 +564,37 @@
 	var/datum/mind/actor = get_syndimatic_actor(user)
 	if(viewer_profile_id != actor?.syndimatic_profile_id)
 		return FALSE
+	var/is_admin = administration_mode && check_rights_for(user.client, R_ADMIN)
+	if(administration_mode)
+		var/static/list/admin_actions = list(
+			"toggle_administration", "feed", "gallery", "profile", "blocks", "feed_more", "feed_photo",
+			"open_post", "back", "page", "show_comments", "sort_comments", "comment",
+			"delete_post", "delete_comment", "set_block", "give_warning", "remove_warning",
+		)
+		if(!is_admin || !(action in admin_actions))
+			return FALSE
+	var/can_write = actor && SSticker.HasRoundStarted() && !syndimatic_profile_name_reserved(actor.syndimatic_character_name)
 	var/is_feed = is_viewing_syndimatic_feed()
 	var/target_id = post_id
 	if(action == "like" && is_feed && istext(params["id"]))
 		target_id = params["id"]
 	var/list/post = target_id ? SSpersistence.get_visible_syndimatic_post(target_id) : null
 	switch(action)
+		if("toggle_administration")
+			if(!check_rights_for(user.client, R_ADMIN))
+				return FALSE
+			administration_mode = !administration_mode
+			reset_syndimatic_navigation()
+			browse_view = "feed"
+			showing_follow_list = FALSE
+			comment_serial++
+			profile_id = administration_mode ? SYNDIMATIC_ADMIN_PROFILE_ID : (SSpersistence.get_syndimatic_profile(viewer_profile_id) ? viewer_profile_id : null)
 		if("feed", "gallery", "subscriptions", "profile", "blocks")
-			if(action == "blocks" && !check_rights_for(user.client, R_ADMIN))
+			if(action == "blocks" && !is_admin)
 				return FALSE
 			var/id
 			if(action == "profile")
-				id = params["id"] || viewer_profile_id
+				id = params["id"] || (is_admin ? SYNDIMATIC_ADMIN_PROFILE_ID : viewer_profile_id)
 				if(!istext(id) || !SSpersistence.get_syndimatic_profile(id))
 					return FALSE
 			reset_syndimatic_navigation()
@@ -632,7 +698,7 @@
 			var/list/blocks = viewer_profile_id ? SSpersistence.syndimatic_blocks[viewer_profile_id] : null
 			if(blocks?["publish"])
 				return FALSE
-			return actor && SSticker.HasRoundStarted() && open_syndimatic_picker(user, "compose")
+			return can_write && open_syndimatic_picker(user, "compose")
 		if("pick_avatar", "pick_avatar_url")
 			if(!actor || !SSticker.HasRoundStarted() || profile_id != viewer_profile_id || post_id || draft_photo || editing_profile || !SSpersistence.get_syndimatic_profile(profile_id))
 				return FALSE
@@ -653,13 +719,15 @@
 				return FALSE
 			editing_profile = TRUE
 		if("publish", "save_avatar", "save_profile", "like", "comment")
-			return actor && SSticker.HasRoundStarted() && change_syndimatic_data(action, params, user, actor, post, target_id)
+			return (is_admin || can_write) && change_syndimatic_data(action, params, user, actor, post, target_id)
 		if("vote_comment")
-			return actor && SSticker.HasRoundStarted() && vote_on_syndimatic_comment(params, user, post, actor)
-		if("delete_post", "delete_comment", "set_comments", "set_block")
-			return moderate_syndimatic(action, params, user, post)
+			return can_write && vote_on_syndimatic_comment(params, user, post, actor)
+		if("set_block", "give_warning", "remove_warning")
+			return is_admin && moderate_syndimatic_profile(action, params, user)
+		if("delete_post", "delete_comment", "set_comments")
+			return moderate_syndimatic_post(action, params, user, post, is_admin)
 		if("set_photo_limit")
-			if(!actor || profile_id != viewer_profile_id || post_id || draft_photo || editing_profile)
+			if(!actor || actor.syndimatic_owner_link || profile_id != viewer_profile_id || post_id || draft_photo || editing_profile)
 				return FALSE
 			var/maximum = syndimatic_post_limit(actor.syndimatic_owner_ckey)
 			var/limit = params["limit"]
@@ -708,6 +776,9 @@
 	if(photo && !SSticker.HasRoundStarted())
 		return FALSE
 	if(photo && kind == "compose")
+		if(syndimatic_profile_name_reserved(actor.syndimatic_character_name))
+			to_chat(user, span_warning("Это имя зарезервировано для профиля администрации Syndimatic."))
+			return FALSE
 		var/list/blocks = SSpersistence.syndimatic_blocks[actor.syndimatic_profile_id]
 		if(blocks?["publish"])
 			to_chat(user, span_warning("Публикация в Syndimatic заблокирована."))
@@ -737,7 +808,7 @@
 	draft_kind = kind
 
 /datum/computer_file/program/syndimatic/proc/change_syndimatic_data(action, list/params, mob/user, datum/mind/actor, list/post, target_id)
-	var/actor_id = actor.syndimatic_profile_id
+	var/actor_id = administration_mode ? SYNDIMATIC_ADMIN_PROFILE_ID : actor.syndimatic_profile_id
 	var/list/blocks = SSpersistence.syndimatic_blocks[actor_id]
 	var/changed_post
 	var/changed_profile
@@ -791,7 +862,7 @@
 			if(!post || params["id"] != target_id || SSpersistence.get_visible_syndimatic_post(target_id) != post)
 				return FALSE
 			var/list/updated_post = post.Copy()
-			var/datum/mind/new_activity = actor
+			var/datum/mind/new_activity = administration_mode ? null : actor
 			if(action == "like")
 				var/liked = params["liked"]
 				if(!isnum(liked) || (liked != TRUE && liked != FALSE))
@@ -821,7 +892,8 @@
 				comments.Insert(1, list(list(
 					"id" = rustg_generate_uuid_v7(),
 					"author" = actor_id,
-					"name" = actor.syndimatic_character_name,
+					"name" = administration_mode ? SYNDIMATIC_ADMIN_PROFILE_NAME : actor.syndimatic_character_name,
+					"account" = administration_mode ? syndimatic_account_id(user.client.ckey) : actor.syndimatic_owner_account,
 					"text" = message,
 				)))
 				updated_post["comments"] = comments
@@ -830,6 +902,8 @@
 			if(saved && creates_profile)
 				changed_profile = actor_id
 			if(saved && action == "comment")
+				if(administration_mode)
+					log_admin_private("[key_name(user)] оставил комментарий от профиля администрации Syndimatic к публикации [target_id].")
 				if(comment_sort == "oldest")
 					comment_page = CEILING(length(updated_post["comments"]) / SYNDIMATIC_COMMENT_PAGE_SIZE, 1)
 				else if(comment_sort == "newest")
@@ -899,61 +973,112 @@
 	SSpersistence.notify_syndimatic_viewers(src, post_id, creates_profile ? viewer_profile_id : null)
 	return TRUE
 
-/datum/computer_file/program/syndimatic/proc/moderate_syndimatic(action, list/params, mob/user, list/post)
-	var/is_admin = check_rights_for(user.client, R_ADMIN)
+/datum/computer_file/program/syndimatic/proc/moderate_syndimatic_profile(action, list/params, mob/user)
+	if(!profile_id || profile_id == SYNDIMATIC_ADMIN_PROFILE_ID || post_id || profile_id != params["id"])
+		return FALSE
+	var/list/profile = SSpersistence.get_syndimatic_profile(profile_id)
+	if(!profile)
+		return FALSE
+	var/reason = syndimatic_moderation_reason(params["reason"])
+	var/moderator_key = user.client.key
 	var/saved = FALSE
 	if(action == "set_block")
 		var/kind = params["kind"]
 		var/blocked = params["blocked"]
-		if(!is_admin || !profile_id || post_id || profile_id != params["id"] || (kind != "publish" && kind != "comment") || !isnum(blocked) || (blocked != TRUE && blocked != FALSE))
+		if((kind != "publish" && kind != "comment") || !isnum(blocked) || (blocked != TRUE && blocked != FALSE) || (blocked && isnull(reason)))
 			return FALSE
-		var/list/profile = SSpersistence.get_syndimatic_profile(profile_id)
-		if(!profile)
+		var/list/blocks = SSpersistence.syndimatic_blocks[profile_id]
+		if(!!blocks?[kind] == blocked)
 			return FALSE
-		saved = SSpersistence.set_syndimatic_block(profile_id, kind, blocked)
+		saved = SSpersistence.set_syndimatic_block(profile_id, kind, blocked, reason, moderator_key)
 		if(saved)
-			log_admin("[key_name(user)] изменил блокировку Syndimatic ([kind], [blocked]) для [profile["name"]] ([profile_id]).")
-			SSpersistence.notify_syndimatic_viewers(src, profile_id = profile_id)
+			log_admin_private("[key_name(user)] изменил блокировку Syndimatic ([kind], [blocked]) для [profile["name"]] ([profile_id]). Причина: [json_encode(reason)].")
+	else if(action == "remove_warning")
+		var/warning_id = params["warning"]
+		if(!istext(warning_id))
+			return FALSE
+		saved = SSpersistence.remove_syndimatic_warning(profile_id, warning_id, moderator_key)
+		if(saved)
+			log_admin_private("[key_name(user)] удалил предупреждение Syndimatic [warning_id] для [profile["name"]] ([profile_id]).")
 	else
-		if(!post || post_id != params["id"])
+		if(!length_char(reason))
 			return FALSE
-		var/own_post = viewer_profile_id == post["author"]
-		var/id = post_id
-		switch(action)
-			if("delete_post")
-				if(!own_post && !is_admin)
-					return FALSE
-				saved = SSpersistence.delete_syndimatic_post(id)
-				if(saved && is_admin && !own_post)
-					log_admin("[key_name(user)] удалил публикацию Syndimatic [id], автор [post["author"]].")
-			if("set_comments")
-				var/disabled = params["disabled"]
-				if(!own_post || !isnum(disabled) || (disabled != TRUE && disabled != FALSE))
-					return FALSE
-				var/list/updated = post.Copy()
-				updated["comments_disabled"] = disabled
-				saved = SSpersistence.save_syndimatic_post(id, updated)
-			if("delete_comment")
-				var/comment_id = params["comment"]
-				if(!is_admin || !comment_page)
-					return FALSE
-				var/list/comments = post["comments"]
-				var/index = syndimatic_comment_index(comments, comment_id)
-				if(!index)
-					return FALSE
-				var/list/comment = comments[index]
-				var/list/updated = post.Copy()
-				var/list/remaining_comments = comments.Copy()
-				remaining_comments.Cut(index, index + 1)
-				updated["comments"] = remaining_comments
-				saved = SSpersistence.save_syndimatic_post(id, updated)
-				if(saved)
-					log_admin("[key_name(user)] удалил комментарий Syndimatic [comment_id] к публикации [id], автор [comment["author"]].")
+		var/scope = SSpersistence.syndimatic_warning_scope(profile_id)
+		saved = !!SSpersistence.issue_syndimatic_warning(scope, reason, moderator_key)
 		if(saved)
-			SSpersistence.notify_syndimatic_viewers(src, action == "delete_post" ? null : id)
+			log_admin_private("[key_name(user)] выдал предупреждение Syndimatic для [profile["name"]] ([profile_id]). Причина: [json_encode(reason)].")
 	if(!saved)
 		to_chat(user, span_warning("Не удалось сохранить изменения в Syndimatic."))
-	return saved
+		return FALSE
+	SSpersistence.notify_syndimatic_viewers(src, profile_id = profile_id)
+	return TRUE
+
+/datum/computer_file/program/syndimatic/proc/moderate_syndimatic_post(action, list/params, mob/user, list/post, is_admin)
+	if(!post || post_id != params["id"])
+		return FALSE
+	var/own_post = !administration_mode && viewer_profile_id == post["author"]
+	if(!own_post && !is_admin)
+		return FALSE
+	if(action == "set_comments")
+		var/disabled = params["disabled"]
+		if(!own_post || !isnum(disabled) || (disabled != TRUE && disabled != FALSE))
+			return FALSE
+		var/list/updated = post.Copy()
+		updated["comments_disabled"] = disabled
+		if(!SSpersistence.save_syndimatic_post(post_id, updated))
+			to_chat(user, span_warning("Не удалось сохранить изменения в Syndimatic."))
+			return FALSE
+		SSpersistence.notify_syndimatic_viewers(src, post_id)
+		return TRUE
+	var/list/comments = post["comments"]
+	var/index = 0
+	var/list/removed = post
+	if(action == "delete_comment")
+		if(!is_admin || !comment_page)
+			return FALSE
+		index = syndimatic_comment_index(comments, params["comment"])
+		if(!index)
+			return FALSE
+		removed = comments[index]
+	var/author = removed["author"]
+	var/reason = is_admin ? syndimatic_moderation_reason(params["reason"]) : null
+	if(is_admin && isnull(reason))
+		return FALSE
+	var/warning_scope
+	var/warning_id
+	if(length_char(reason))
+		warning_scope = SSpersistence.syndimatic_warning_scope(author, removed["account"])
+		if(warning_scope)
+			warning_id = SSpersistence.issue_syndimatic_warning(warning_scope, reason, user.client.key)
+		if(!warning_id)
+			to_chat(user, span_warning("Не удалось сохранить предупреждение в Syndimatic. Удаление отменено."))
+			return FALSE
+	var/saved
+	if(index)
+		var/list/updated = post.Copy()
+		var/list/remaining_comments = comments.Copy()
+		remaining_comments.Cut(index, index + 1)
+		updated["comments"] = remaining_comments
+		saved = SSpersistence.save_syndimatic_post(post_id, updated)
+	else
+		saved = SSpersistence.delete_syndimatic_post(post_id)
+	if(!saved)
+		if(warning_id && !SSpersistence.revoke_syndimatic_warning(warning_scope, warning_id))
+			log_admin_private("Syndimatic: не удалось отменить предупреждение [warning_id] для [author] после ошибки удаления.")
+			to_chat(user, span_warning("Не удалось удалить запись и отменить предупреждение в Syndimatic."))
+		else
+			to_chat(user, span_warning("Не удалось удалить запись в Syndimatic."))
+		return FALSE
+	if(is_admin)
+		var/target = index ? "комментарий [removed["id"]] к публикации [post_id]" : "публикацию [post_id]"
+		log_admin_private("[key_name(user)] удалил [target] в Syndimatic, автор [author]. Причина: [json_encode(reason)].")
+	SSpersistence.notify_syndimatic_viewers(src, index ? post_id : null, warning_id ? author : null)
+	return TRUE
+
+/proc/syndimatic_moderation_reason(value)
+	if(istext(value) && length_char(value) <= SYNDIMATIC_REASON_LIMIT)
+		return trim(strip_control_chars(value))
+	return null
 
 #undef SYNDIMATIC_PAGE_SIZE
 #undef SYNDIMATIC_FEED_BATCH_SIZE

@@ -41,6 +41,7 @@
 	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/chocolateegg
+	cooking_method = NONE
 	name = "Chocolate egg"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/boiledegg = 1,
@@ -50,6 +51,7 @@
 	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/eggsbenedict
+	cooking_method = NONE
 	name = "Eggs benedict"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/friedegg = 1,
@@ -71,6 +73,7 @@
 	subcategory = CAT_EGG
 
 /datum/crafting_recipe/food/scotchegg
+	cooking_method = COOK_FRYER
 	name = "Scotch egg"
 	reqs = list(
 		/datum/reagent/consumable/sodiumchloride = 1,
