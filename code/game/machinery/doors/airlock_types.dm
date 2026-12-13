@@ -533,11 +533,12 @@
 		if(L && !stealthy)
 			new /obj/effect/temp_visual/cult/sac(loc)
 			var/atom/throwtarget
-			throwtarget = get_edge_target_turf(src, get_dir(src, get_step_away(L, src)))
+			throwtarget = get_edge_target_turf(L, get_dir(src, L))
 			SEND_SOUND(L, sound(pick('sound/hallucinations/turn_around1.ogg','sound/hallucinations/turn_around2.ogg'),0,1,50))
 			flash_color(L, flash_color="#960000", flash_time=20)
 			L.DefaultCombatKnockdown(40)
-			L.throw_at(throwtarget, 5, 1)
+			// Отбрасывание обрабатывается подсистемой, вне текущего Bump().
+			L.throw_at(throwtarget, 5, 1, quickstart = FALSE)
 		return FALSE
 
 /obj/machinery/door/airlock/cult/proc/conceal()

@@ -151,8 +151,9 @@
 			  /mob/living/simple_animal/parrot/proc/steal_from_mob, \
 			  /mob/living/simple_animal/parrot/verb/drop_held_item_player, \
 			  /mob/living/simple_animal/parrot/proc/perch_player, \
-			  /mob/living/simple_animal/parrot/proc/toggle_mode,
-			  /mob/living/simple_animal/parrot/proc/perch_mob_player))
+			  /mob/living/simple_animal/parrot/proc/toggle_mode, \
+			  /mob/living/simple_animal/parrot/proc/perch_mob_player, \
+			  /mob/living/proc/lay_down))
 
 /mob/living/simple_animal/parrot/Destroy()
 	if(ears)
@@ -441,6 +442,20 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		parrot_state = PARROT_WANDER
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
+		update_icon_state()
+
+/mob/living/simple_animal/parrot/update_mobility(value_otherwise = MOBILITY_FLAGS_DEFAULT)
+	. = ..()
+	update_icon_state()
+
+/mob/living/simple_animal/parrot/update_icon_state()
+	if(stat == DEAD)
+		icon_state = corpse_icon_state()
+	else if(resting || !CHECK_MOBILITY(src, MOBILITY_STAND) || buckled || parrot_state == PARROT_PERCH)
+		icon_state = icon_sit
+	else
+		icon_state = icon_living
+	return ..()
 
 //-----SPEECH
 	/* Parrot speech mimickry!
@@ -453,12 +468,10 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 
 /mob/living/simple_animal/parrot/handle_automated_movement()
+	if(client)
+		return
 	if(!isturf(loc) || !CHECK_MOBILITY(src, MOBILITY_MOVE)  || buckled)
 		return //If it can't move, dont let it move. (The buckled check probably isn't necessary thanks to canmove)
-
-	if(client && stat == CONSCIOUS && parrot_state != icon_living)
-		icon_state = icon_living
-		//Because the most appropriate place to set icon_state is movement_delay(), clearly
 
 //-----SLEEPING
 	if(parrot_state == PARROT_PERCH)
@@ -914,49 +927,61 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/Moved(oldLoc, dir)
 	. = ..()
-	if(. && !stat && client && parrot_state == PARROT_PERCH)
+	if(. && !stat && !buckled && parrot_state == PARROT_PERCH)
 		parrot_state = PARROT_WANDER
-		icon_state = icon_living
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
+	update_icon_state()
+
+/mob/living/simple_animal/parrot/MouseDrop(atom/movable/target as mob|obj)
+	if(usr == src && client && ishuman(target) && perch_on_human(target))
+		return
+	return ..()
 
 /mob/living/simple_animal/parrot/proc/perch_mob_player()
-	set name = "Sit on Human's Shoulder"
+	set name = "Сесть на плечо"
 	set category = "Parrot"
-	set desc = "Sit on a nice comfy human being!"
+	set desc = "Сесть на плечо соседнего персонажа или слезть с него."
 
 	if(stat || !client)
 		return
 
 	if(!buckled)
-		for(var/mob/living/carbon/human/H in view(src,1))
-			if(H.has_buckled_mobs() && H.buckled_mobs.len >= H.max_buckled_mobs) //Already has a parrot, or is being eaten by a slime
-				continue
-			perch_on_human(H)
-			return
-		to_chat(src, "<span class='warning'>There is nobody nearby that you can sit on!</span>")
+		for(var/mob/living/carbon/human/target in view(1, src))
+			if(perch_on_human(target))
+				return
+		to_chat(src, span_warning("Рядом нет никого, кому можно сесть на плечо!"))
 	else
-		icon_state = icon_living
 		parrot_state = PARROT_WANDER
-		if(buckled)
-			to_chat(src, "<span class='notice'>You are no longer sitting on [buckled]'s shoulder.</span>")
-			buckled.unbuckle_mob(src, TRUE)
-		buckled = null
+		to_chat(src, span_notice("Вы слезаете с плеча [buckled]."))
+		buckled.unbuckle_mob(src, TRUE)
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
 
 
 
-/mob/living/simple_animal/parrot/proc/perch_on_human(mob/living/carbon/human/H)
-	if(!H)
-		return
-	forceMove(get_turf(H))
-	if(H.buckle_mob(src, TRUE))
-		pixel_y = 9
-		pixel_x = pick(-8,8) //pick left or right shoulder
-		icon_state = icon_sit
-		parrot_state = PARROT_PERCH
-		to_chat(src, "<span class='notice'>You sit on [H]'s shoulder.</span>")
+/mob/living/simple_animal/parrot/proc/perch_on_human(mob/living/carbon/human/target)
+	if(QDELETED(target) || stat || resting || buckled || !isturf(loc) || !Adjacent(target))
+		return FALSE
+	if(target.buckled || LAZYLEN(target.buckled_mobs) >= target.max_buckled_mobs)
+		return FALSE
+	if(!target.buckle_mob(src, TRUE))
+		return FALSE
+	pulledby?.stop_pulling()
+	walk(src, 0)
+	parrot_state = PARROT_PERCH
+	pixel_y = 9
+	pixel_x = pick(-8, 8)
+	var/datum/component/riding/human/riding = target.GetComponent(/datum/component/riding/human)
+	riding.set_riding_offsets(RIDING_OFFSET_ALL, list(
+		TEXT_NORTH = list(pixel_x, pixel_y),
+		TEXT_SOUTH = list(pixel_x, pixel_y),
+		TEXT_EAST = list(pixel_x, pixel_y),
+		TEXT_WEST = list(pixel_x, pixel_y),
+	))
+	update_icon_state()
+	to_chat(src, span_notice("Вы садитесь на плечо [target]."))
+	return TRUE
 
 
 /mob/living/simple_animal/parrot/proc/toggle_mode()
@@ -983,7 +1008,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	name = "Polly"
 	desc = "Polly the Parrot. An expert on quantum cracker theory."
 	gold_core_spawnable = NO_SPAWN
-	speak_chance = 3
+	speak_chance = 20
 	spawns_with_headset = TRUE
 	playable_by_ghost = TRUE // как у станционных питомцев: призрак может вселиться через контекстное меню
 	/// Callback to save our memory at the end of the round.

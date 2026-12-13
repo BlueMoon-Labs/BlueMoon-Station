@@ -73,7 +73,7 @@
 	var/datum/eldritch_knowledge/spell/basic/sacrifice = allocate(/datum/eldritch_knowledge/spell/basic)
 	TEST_ASSERT_EQUAL(sacrifice.ritual_menu_name(), sacrifice.name, "Обряд без предмета называется как прежде.")
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data()
+	var/list/static_data = book.catalog_data()
 	var/found_blade = FALSE
 	for(var/list/ritual as anything in static_data["rituals"])
 		if(ritual["id"] == "[/datum/eldritch_knowledge/base_cosmic]")

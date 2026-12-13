@@ -160,6 +160,26 @@ GLOBAL_LIST_INIT(sound_effect_jitter, list(
 		'sound/voice/hiss4.ogg'
 	)
 
+/datum/sound_effect/ork_hit
+	key = SFX_ORK_HIT
+	file_paths = list(
+		'sound/creatures/orks/hit_1.ogg',
+		'sound/creatures/orks/hit_2.ogg',
+		'sound/creatures/orks/hit_3.ogg',
+		'sound/creatures/orks/hit_4.ogg',
+		'sound/creatures/orks/hit_5.ogg',
+		'sound/creatures/orks/hit_6.ogg',
+	)
+
+/datum/sound_effect/ork_death
+	key = SFX_ORK_DEATH
+	file_paths = list(
+		'sound/creatures/orks/die_1.ogg',
+		'sound/creatures/orks/die_2.ogg',
+		'sound/creatures/orks/die_3.ogg',
+		'sound/creatures/orks/die_4.ogg',
+	)
+
 /datum/sound_effect/page_turn
 	key = SFX_PAGE_TURN
 	file_paths = list(

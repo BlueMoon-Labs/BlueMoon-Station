@@ -5,6 +5,8 @@ import {
   getWindowPosition,
   getWindowSize,
   recallWindowGeometry,
+  resetInitialGeometryReady,
+  waitForInitialGeometryReady,
 } from './drag';
 import {
   constraintPosition,
@@ -609,5 +611,42 @@ describe('parseWingetSize', () => {
     expect(parseWingetSize('950')).toBe(null);
     expect(parseWingetSize('wide x tall')).toBe(null);
     expect(parseWingetSize({ x: 950 })).toBe(null);
+  });
+});
+
+describe('initial geometry reveal', () => {
+  test('reveals a window whose size Windows clamps to the monitor', async () => {
+    jest.useFakeTimers();
+    const originalByond = global.Byond;
+    storage.get = jest.fn(async () => undefined);
+    setWindowProp('devicePixelRatio', 1);
+    setWindowProp('innerWidth', 400);
+    setWindowProp('innerHeight', 600);
+    setWindowProp('screen', { availWidth: 1600, availHeight: 860 });
+    global.Byond = {
+      winset: jest.fn((_id, properties) => {
+        if (properties.size) {
+          setWindowProp('innerWidth', 1584);
+          setWindowProp('innerHeight', 821);
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 10);
+        }
+      }),
+      winget: jest.fn(async () => ({ x: 1584, y: 821 })),
+      topic: jest.fn(),
+    };
+    try {
+      resetInitialGeometryReady();
+      let revealed = false;
+      waitForInitialGeometryReady().then(() => { revealed = true; });
+      const recalling = recallWindowGeometry({ scale: 1, size: [1600, 860] });
+      await jest.advanceTimersByTimeAsync(1600);
+      await recalling;
+      expect(revealed).toBe(true);
+      expect(getWindowSize()).toEqual([1584, 821]);
+      expect(global.Byond.winset).toHaveBeenLastCalledWith(window.__windowId__, { pos: '8,20' });
+    } finally {
+      global.Byond = originalByond;
+      jest.useRealTimers();
+    }
   });
 });

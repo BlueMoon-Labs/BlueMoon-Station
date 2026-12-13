@@ -14,6 +14,7 @@
 	update_fire()
 
 	SEND_SIGNAL(src, COMSIG_ROBOT_UPDATE_ICONS)
+	update_shell_connection_indicator()
 
 /// Sets the base icon file, icon_state and any module-defined transform.
 /mob/living/silicon/robot/proc/update_base_icon()

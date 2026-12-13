@@ -80,6 +80,49 @@ const renderBook = async () => {
 };
 
 describe('Гримуар еретика', () => {
+  test('загружает каталог из ассета и сохраняет личную доступность знаний', async () => {
+    const catalog = makeData();
+    const { paths, knowledge, rituals, ...dynamicData } = catalog;
+    const originalFetch = global.fetch;
+    let resolveCatalog: (value: unknown) => void = () => {};
+    const response = new Promise((resolve) => { resolveCatalog = resolve; });
+    global.fetch = jest.fn(() => response) as unknown as typeof fetch;
+    try {
+      setupStore({
+        ...dynamicData,
+        selected_path: 'Ash',
+        catalog_asset: 'heretic_catalog.json',
+        knowledge_state: { [knowledge[0].id]: { known: true, available: false, reason: '' } },
+      } as ForbiddenLoreData);
+      const view = render(<ForbiddenLoreContent />);
+      expect(screen.getByRole('status').textContent).toBe('Загрузка каталога книги…');
+      await act(async () => { resolveCatalog({ json: async () => ({ paths, knowledge, rituals }) }); });
+      await waitFor(() => expect(view.container.querySelector('[data-book-view]')).toBeTruthy());
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole('tab', { name: 'Знания' }));
+      expect(screen.getByRole('button', { name: /Обет: Пепел.*изучено/ })).toBeTruthy();
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
+  test('повторяет загрузку каталога, если ассет ещё не доставлен', async () => {
+    const { paths, knowledge, rituals, ...dynamicData } = makeData();
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn()
+      .mockRejectedValueOnce(new Error('Cannot find heretic_catalog.json'))
+      .mockResolvedValue({ json: async () => ({ paths, knowledge, rituals }) });
+    try {
+      setupStore({ ...dynamicData, catalog_asset: 'heretic_catalog.json' } as ForbiddenLoreData);
+      const view = render(<ForbiddenLoreContent />);
+      await waitFor(() => expect(view.container.querySelector('[data-book-view]')).toBeTruthy());
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
   test('подготовка показывает реальные вещи и вызывает сердце из главы охоты', async () => {
     const { topic } = setupStore(makeData({
       selected_path: 'Blade',

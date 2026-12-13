@@ -8,7 +8,7 @@ Some basic configuration options in `docker-compose.yml` before starting:
 - Change TGS_ADMIN_CKEY to your ckey so you may have initial control over the server.
 - TGS_SCHEMA_MAJOR_VERSION and TGS_SCHEMA_MINOR_VERSION are fallback values for
   older schemas without an initial revision row. Current BlueMoon schemas seed
-  version 5.13 themselves. Existing databases require their actual migrations.
+  version 5.14 themselves. Existing databases require their actual migrations.
 - Copy `.env.example` to `.env` and set `MYSQL_ROOT_PASSWORD` to a private random
   hexadecimal password (for example, `python3 -c "import secrets; print(secrets.token_hex(32))"`).
   Compose requires this value and uses it consistently for MariaDB and TGS.

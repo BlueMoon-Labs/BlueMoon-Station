@@ -15,6 +15,12 @@
 #define PERSONAL_MUSIC_BOX_DEFAULT_VOLUME 100
 /// Страховка флага открытого диалога: рантайм или обрыв связи во время input() не дают снять его штатно
 #define PERSONAL_MUSIC_BOX_UPLOAD_LOCK_TIMEOUT (5 MINUTES)
+#define PERSONAL_MUSIC_BOX_MAX_LYRICS 300
+#define PERSONAL_MUSIC_BOX_MAX_LYRIC_LENGTH 300
+#define PERSONAL_MUSIC_BOX_MAX_LYRICS_FILE_SIZE (512 * 1024)
+#define PERSONAL_MUSIC_BOX_LYRICS_INTERVAL (0.2 SECONDS)
+#define PERSONAL_MUSIC_BOX_LYRICS_GRACE (2 SECONDS)
+#define PERSONAL_MUSIC_BOX_MIN_LYRIC_SPACING 1
 
 GLOBAL_VAR_INIT(personal_music_boxes_last_upload, 0)
 GLOBAL_VAR_INIT(personal_music_boxes_last_play, 0)
@@ -104,6 +110,31 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 	/// Файл текущего трека на диске сервера
 	var/curfile_path
 	var/song_name
+	/// Запись библиотеки хранит текст вместе с треком до конца раунда.
+	var/list/track_entry
+	var/datum/weakref/singer_ref
+	var/singer_ckey
+	var/lyrics_timer
+	var/lyrics_started_at
+	/// Снимок строк на запуск: другая шкатулка может редактировать ту же запись библиотеки.
+	var/list/playback_lyrics
+	var/next_lyric = 1
+	var/importing_lyrics = FALSE
+
+/obj/item/personal_music_box/Destroy()
+	stop_singing()
+	track_entry = null
+	playback_lyrics = null
+	return ..()
+
+/obj/item/personal_music_box/dropped(mob/user, silent = FALSE)
+	stop_singing()
+	return ..()
+
+/obj/item/personal_music_box/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(slot != ITEM_SLOT_HANDS)
+		stop_singing()
 
 /obj/item/personal_music_box/ComponentInitialize()
 	. = ..()
@@ -118,6 +149,18 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 
 /obj/item/personal_music_box/proc/on_music_toggle(active)
 	update_icon()
+	if(!active)
+		stop_singing()
+		playback_lyrics = null
+		return
+	if(lyrics_timer)
+		deltimer(lyrics_timer)
+		lyrics_timer = null
+	lyrics_started_at = REALTIMEOFDAY
+	playback_lyrics = track_entry?["lyrics"]
+	next_lyric = 1
+	if(singer_ref)
+		lyrics_timer = addtimer(CALLBACK(src, PROC_REF(sing_next_lyric)), PERSONAL_MUSIC_BOX_LYRICS_INTERVAL, TIMER_STOPPABLE | TIMER_CLIENT_TIME)
 
 /obj/item/personal_music_box/update_icon_state()
 	. = ..()
@@ -161,11 +204,19 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 	data["track_name"] = song_name
 	data["track_duration"] = jukebox?.custom_track ? DisplayTimeText(jukebox.custom_track.song_length) : null
 	data["volume"] = jukebox ? jukebox.volume : PERSONAL_MUSIC_BOX_DEFAULT_VOLUME
-	data["in_hand"] = loc == user
+	data["in_hand"] = !!user?.is_holding(src)
 	data["upload_ready"] = isnull(upload_block_reason)
 	data["upload_block_reason"] = upload_block_reason
 	data["play_ready"] = isnull(play_block_reason)
 	data["play_block_reason"] = play_block_reason
+	data["track_id"] = curfile_path
+	data["track_seconds"] = jukebox?.custom_track?.song_length / (1 SECONDS)
+	data["lyrics"] = track_entry?["lyrics"] || list()
+	data["lyrics_max"] = PERSONAL_MUSIC_BOX_MAX_LYRICS
+	data["lyric_max_length"] = PERSONAL_MUSIC_BOX_MAX_LYRIC_LENGTH
+	data["singing"] = !!singer_ref
+	data["singing_self"] = singer_ref?.resolve() == user
+	data["importing_lyrics"] = importing_lyrics
 
 	var/list/library = user?.ckey ? GLOB.personal_music_boxes_library[user.ckey] : null
 	var/list/library_data = list()
@@ -189,6 +240,17 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 		return
 	var/mob/living/living_user = usr
 	switch(action)
+		if("toggle_singing")
+			return toggle_singing(living_user)
+		if("save_lyric", "remove_lyric")
+			return change_lyric(living_user, params["track_id"], params["index"], params["time"], params["text"], action == "remove_lyric")
+		if("import_lyrics")
+			if(!can_edit_lyrics(living_user, params["track_id"]) || importing_lyrics)
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(import_lyrics), living_user)
+			return TRUE
+		if("export_lyrics")
+			return export_lyrics(living_user)
 		if("toggle")
 			toggle_playback(living_user)
 			return TRUE
@@ -330,6 +392,9 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 	return TRUE
 
 /obj/item/personal_music_box/proc/load_track(list/entry)
+	stop_singing()
+	playback_lyrics = null
+	track_entry = entry
 	curfile_path = entry["path"]
 	song_name = entry["name"]
 	var/datum/component/jukebox/personal_music_box/jukebox = get_jukebox_component()
@@ -372,6 +437,7 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 	user.log_message("played personal music box track: [curfile_path]", LOG_GAME)
 
 /obj/item/personal_music_box/proc/halt_playback(mob/living/user)
+	stop_singing()
 	var/datum/component/jukebox/personal_music_box/jukebox = get_jukebox_component()
 	if(!jukebox || (!jukebox.active && !jukebox.playing))
 		return
@@ -405,6 +471,160 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 	track_label = trim(strip_html_simple(track_label), PERSONAL_MUSIC_BOX_MAX_TRACK_NAME_LEN + 1)
 	return length(track_label) ? track_label : "Свой трек"
 
+/obj/item/personal_music_box/proc/can_edit_lyrics(mob/living/user, track_id)
+	return !QDELETED(user) && user.is_holding(src) && user.canUseTopic(src, BE_CLOSE, no_tk = TRUE) && !is_playing() && track_entry && track_id == curfile_path
+
+/// При ошибке возвращает null; пустой массив является допустимым текстом песни.
+/proc/validate_personal_music_box_lyrics(candidate, track_length)
+	if(!islist(candidate) || !IS_FINITE(track_length) || track_length <= 0)
+		return null
+	var/list/lines = candidate
+	if(length(lines) > PERSONAL_MUSIC_BOX_MAX_LYRICS)
+		return null
+	var/list/validated = list()
+	var/previous_time = -PERSONAL_MUSIC_BOX_MIN_LYRIC_SPACING
+	for(var/line in lines)
+		if(!islist(line))
+			return null
+		var/list/entry = line
+		var/time = entry["time"]
+		var/text = entry["text"]
+		if(!IS_FINITE(time) || time < 0 || time >= track_length / (1 SECONDS) || time < previous_time + PERSONAL_MUSIC_BOX_MIN_LYRIC_SPACING)
+			return null
+		if(!istext(text) || !length(trimtext(text)) || length_char(text) > PERSONAL_MUSIC_BOX_MAX_LYRIC_LENGTH || strip_control_chars(text) != text)
+			return null
+		if(trimtext(text) == MODE_SING)
+			return null
+		validated += list(list("time" = time, "text" = text))
+		previous_time = time
+	return validated
+
+/obj/item/personal_music_box/proc/change_lyric(mob/living/user, track_id, index, time, text, remove = FALSE)
+	if(!can_edit_lyrics(user, track_id))
+		return FALSE
+	var/list/lines = track_entry["lyrics"] || list()
+	if(!IS_FINITE(index) || index != round(index) || index < 0 || index > length(lines) || (remove && !index))
+		return FALSE
+	var/list/updated = lines.Copy()
+	if(index)
+		updated.Cut(index, index + 1)
+	if(!remove)
+		var/list/new_line = list("time" = time, "text" = text)
+		var/position = 1
+		for(var/list/line as anything in updated)
+			if(!IS_FINITE(time) || time < line["time"])
+				break
+			position++
+		updated.Insert(position, list(new_line))
+	var/list/validated = validate_personal_music_box_lyrics(updated, track_entry["length"])
+	if(isnull(validated))
+		to_chat(user, span_warning("Проверьте текст и время: не более [PERSONAL_MUSIC_BOX_MAX_LYRICS] строк по [PERSONAL_MUSIC_BOX_MAX_LYRIC_LENGTH] символов, интервал от секунды, время в пределах трека."))
+		return FALSE
+	track_entry["lyrics"] = validated
+	return TRUE
+
+/obj/item/personal_music_box/proc/import_lyrics(mob/living/user)
+	var/track_id = curfile_path
+	var/user_ckey = user.ckey
+	importing_lyrics = TRUE
+	var/upload = input(user, "Выберите JSON текста песни (до 512 КиБ). Текущие строки будут заменены.", "Импорт текста песни") as null|file
+	if(QDELETED(src))
+		return
+	importing_lyrics = FALSE
+	if(!upload || !can_edit_lyrics(user, track_id) || user.ckey != user_ckey)
+		return
+	if(length(upload) > PERSONAL_MUSIC_BOX_MAX_LYRICS_FILE_SIZE)
+		to_chat(user, span_warning("Размер JSON превышает 512 КиБ."))
+		return
+	if(!import_lyrics_json(user, track_id, file2text(upload)))
+		to_chat(user, span_warning("Не удалось импортировать текст: проверьте формат JSON, длительность трека и интервал между строками."))
+
+/obj/item/personal_music_box/proc/import_lyrics_json(mob/living/user, track_id, text)
+	if(!can_edit_lyrics(user, track_id) || !istext(text) || length(text) > PERSONAL_MUSIC_BOX_MAX_LYRICS_FILE_SIZE)
+		return FALSE
+	var/list/document
+	try
+		document = json_decode(text)
+	catch
+		return FALSE
+	if(!islist(document) || document["format"] != "personal-music-box-lyrics" || document["version"] != 1)
+		return FALSE
+	var/list/validated = validate_personal_music_box_lyrics(document["lines"], track_entry["length"])
+	if(isnull(validated))
+		return FALSE
+	track_entry["lyrics"] = validated
+	return TRUE
+
+/obj/item/personal_music_box/proc/export_lyrics(mob/living/user)
+	if(QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE, no_tk = TRUE) || !track_entry)
+		return FALSE
+	var/document = json_encode(list("format" = "personal-music-box-lyrics", "version" = 1, "track" = song_name, "lines" = track_entry["lyrics"] || list()))
+	var/static/sequence = 0
+	var/path = "[PERSONAL_MUSIC_BOX_UPLOAD_DIR]lyrics_[++sequence].json"
+	fdel(path)
+	if(!text2file(document, path))
+		to_chat(user, span_warning("Не удалось создать файл экспорта."))
+		return FALSE
+	var/resource = fcopy_rsc(path)
+	fdel(path)
+	user << ftp(resource, "music-box-lyrics.json")
+	return TRUE
+
+/obj/item/personal_music_box/proc/toggle_singing(mob/living/user)
+	if(QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE, no_tk = TRUE) || !user.ckey)
+		return FALSE
+	if(singer_ref)
+		stop_singing()
+		return TRUE
+	if(!length(is_playing() ? playback_lyrics : track_entry?["lyrics"]))
+		return FALSE
+	singer_ref = WEAKREF(user)
+	singer_ckey = user.ckey
+	if(is_playing())
+		// Включение посреди композиции пропускает уже прошедшие строки.
+		var/elapsed = (REALTIMEOFDAY - lyrics_started_at) / (1 SECONDS)
+		var/list/lines = playback_lyrics
+		next_lyric = 1
+		while(next_lyric <= length(lines))
+			var/list/line = lines[next_lyric]
+			if(line["time"] >= elapsed)
+				break
+			next_lyric++
+		lyrics_timer = addtimer(CALLBACK(src, PROC_REF(sing_next_lyric)), PERSONAL_MUSIC_BOX_LYRICS_INTERVAL, TIMER_STOPPABLE | TIMER_CLIENT_TIME)
+	return TRUE
+
+/obj/item/personal_music_box/proc/stop_singing()
+	if(lyrics_timer)
+		deltimer(lyrics_timer)
+		lyrics_timer = null
+	singer_ref = null
+	singer_ckey = null
+
+/obj/item/personal_music_box/proc/sing_next_lyric()
+	lyrics_timer = null
+	var/mob/living/singer = singer_ref?.resolve()
+	var/datum/component/jukebox/personal_music_box/jukebox = get_jukebox_component()
+	if(QDELETED(singer) || !singer.client || singer.ckey != singer_ckey || !singer.is_holding(src) || singer.stat != CONSCIOUS || singer.InCritical() || !jukebox?.active || !jukebox.stop)
+		stop_singing()
+		return
+	var/list/lines = playback_lyrics
+	var/elapsed = REALTIMEOFDAY - lyrics_started_at
+	if(elapsed >= jukebox.custom_track.song_length)
+		return
+	while(next_lyric <= length(lines))
+		var/list/line = lines[next_lyric]
+		var/due = line["time"] * (1 SECONDS)
+		if(due > elapsed)
+			break
+		next_lyric++
+		// После задержки сервера не отправляем весь пропущенный куплет разом.
+		if(elapsed - due > PERSONAL_MUSIC_BOX_LYRICS_GRACE)
+			continue
+		singer.say(line["text"])
+		break
+	if(next_lyric <= length(lines))
+		lyrics_timer = addtimer(CALLBACK(src, PROC_REF(sing_next_lyric)), PERSONAL_MUSIC_BOX_LYRICS_INTERVAL, TIMER_STOPPABLE | TIMER_CLIENT_TIME)
+
 #undef PERSONAL_MUSIC_BOX_MAX_UPLOADS_PER_ROUND
 #undef PERSONAL_MUSIC_BOX_PLAYER_UPLOAD_COOLDOWN
 #undef PERSONAL_MUSIC_BOX_UPLOAD_COOLDOWN
@@ -414,3 +634,9 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 #undef PERSONAL_MUSIC_BOX_TRACK_BEAT
 #undef PERSONAL_MUSIC_BOX_DEFAULT_VOLUME
 #undef PERSONAL_MUSIC_BOX_UPLOAD_LOCK_TIMEOUT
+#undef PERSONAL_MUSIC_BOX_MAX_LYRICS
+#undef PERSONAL_MUSIC_BOX_MAX_LYRIC_LENGTH
+#undef PERSONAL_MUSIC_BOX_MAX_LYRICS_FILE_SIZE
+#undef PERSONAL_MUSIC_BOX_LYRICS_INTERVAL
+#undef PERSONAL_MUSIC_BOX_LYRICS_GRACE
+#undef PERSONAL_MUSIC_BOX_MIN_LYRIC_SPACING

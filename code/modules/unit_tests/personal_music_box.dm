@@ -203,3 +203,61 @@
 
 	fdel(PERSONAL_MUSIC_BOX_UPLOAD_DIR)
 	TEST_ASSERT(!fexists(stored_path), "fdel каталога загрузок, как в /world/New(), не снёс залитый трек")
+
+/// Тексты привязаны к трекам; ошибочный импорт и устаревшие действия не меняют сохранённые строки.
+/datum/unit_test/personal_music_box_lyrics
+	requires_full_map = FALSE
+
+/datum/unit_test/personal_music_box_lyrics/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other_user = allocate(/mob/living/carbon/human)
+	user.ckey = "unittestmusicboxlyrics"
+	var/obj/item/personal_music_box/box = allocate(/obj/item/personal_music_box)
+	TEST_ASSERT(user.put_in_hands(box), "Шкатулка не легла в руки")
+	var/list/first_track = list("path" = "sound/machines/ping.ogg", "name" = "Первая", "length" = 1 MINUTES)
+	var/list/second_track = list("path" = "sound/ambience/ambigen1.ogg", "name" = "Вторая", "length" = 1 MINUTES)
+	box.load_track(first_track)
+	TEST_ASSERT(box.change_lyric(user, box.curfile_path, 0, 10, "%Припев"), "Первая строка не сохранилась")
+	TEST_ASSERT(box.change_lyric(user, box.curfile_path, 0, 0, "%Начало"), "Ранняя строка не сохранилась")
+	var/list/lines = first_track["lyrics"]
+	var/list/first_line = lines[1]
+	TEST_ASSERT_EQUAL(first_line["text"], "%Начало", "Строки не отсортированы по времени")
+	TEST_ASSERT(!box.change_lyric(user, box.curfile_path, 0, 0.5, "%Слишком рано"), "Прошёл интервал меньше секунды")
+	TEST_ASSERT(!box.change_lyric(other_user, box.curfile_path, 1, 0, "%Подмена"), "Посторонний изменил текст чужой шкатулки")
+	TEST_ASSERT(!box.change_lyric(user, box.curfile_path, 0, 60, "%За концом"), "Строка за концом трека принята")
+
+	var/exported = json_encode(list("format" = "personal-music-box-lyrics", "version" = 1, "track" = "Первая", "lines" = lines))
+	box.load_track(second_track)
+	TEST_ASSERT(!length(box.track_entry["lyrics"]), "Вторая песня получила строки первой")
+	TEST_ASSERT(!box.change_lyric(user, first_track["path"], 1, 0, "%Устаревшее действие"), "Действие от предыдущего трека изменило новый")
+	TEST_ASSERT(box.import_lyrics_json(user, box.curfile_path, exported), "Экспортированный JSON не импортируется")
+	TEST_ASSERT_EQUAL(json_encode(second_track["lyrics"]), json_encode(lines), "Импорт изменил строки или время")
+	TEST_ASSERT(!box.import_lyrics_json(user, box.curfile_path, "{broken"), "Повреждённый JSON принят")
+	var/bad_document = json_encode(list("format" = "personal-music-box-lyrics", "version" = 1, "lines" = list(list("time" = -1, "text" = "%Ошибка"))))
+	TEST_ASSERT(!box.import_lyrics_json(user, box.curfile_path, bad_document), "Отрицательное время принято")
+	TEST_ASSERT_EQUAL(json_encode(second_track["lyrics"]), json_encode(lines), "Неудачный импорт затёр текст")
+	TEST_ASSERT(box.change_lyric(user, box.curfile_path, 1, 0, "%Изменено"), "Изменение строки не сохранилось")
+	TEST_ASSERT(box.change_lyric(user, box.curfile_path, 2, null, null, remove = TRUE), "Удаление строки не сработало")
+	TEST_ASSERT_EQUAL(length(second_track["lyrics"]), 1, "Удалена не одна строка")
+	TEST_ASSERT_EQUAL(length(first_track["lyrics"]), 2, "Правка импортированной песни изменила исходник")
+	box.load_track(first_track)
+	TEST_ASSERT_EQUAL(box.track_entry["lyrics"], lines, "Возврат к песне потерял сохранённый текст")
+
+	var/datum/component/jukebox/personal_music_box/jukebox = box.get_jukebox_component()
+	jukebox.active = TRUE
+	TEST_ASSERT(!box.change_lyric(user, box.curfile_path, 1, 0, "%Во время пения"), "Текст изменился во время воспроизведения")
+	jukebox.active = FALSE
+	TEST_ASSERT(box.toggle_singing(user), "Не удалось включить пение")
+	TEST_ASSERT_EQUAL(box.singer_ref?.resolve(), user, "Исполнителем стал другой персонаж")
+	box.on_music_toggle(TRUE)
+	TEST_ASSERT_NOTNULL(box.lyrics_timer, "Запуск трека не создал таймер пения")
+	box.next_lyric = 2
+	box.on_music_toggle(TRUE)
+	TEST_ASSERT_EQUAL(box.next_lyric, 1, "Повтор трека не вернул пение к первой строке")
+	box.on_music_toggle(FALSE)
+	TEST_ASSERT_NULL(box.lyrics_timer, "Остановка музыки не отменила таймер пения")
+	TEST_ASSERT_NULL(box.singer_ref, "Остановка музыки оставила исполнителя")
+	TEST_ASSERT(box.toggle_singing(user), "Не удалось повторно включить пение")
+	user.dropItemToGround(box)
+	TEST_ASSERT_NULL(box.singer_ref, "После потери шкатулки персонаж продолжает петь")
+	TEST_ASSERT_NULL(box.lyrics_timer, "После потери шкатулки остался таймер пения")
