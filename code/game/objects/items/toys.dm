@@ -41,7 +41,7 @@
 // У фильтра импульсов знак смещения обратен фильтру линзы сингулярности.
 /atom/movable/singularity_lens/toy
 	icon_state = "gravitational_anti_lens"
-	plane = GRAVITY_PULSE_PLANE
+	plane = TOY_SINGULARITY_PLANE
 	pixel_x = -128
 	pixel_y = -128
 	alpha = 96

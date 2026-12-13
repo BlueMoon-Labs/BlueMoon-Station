@@ -614,6 +614,10 @@ There are several things that need to be remembered:
 		apply_overlay(EAR_RIGHT_LAYER)
 
 /mob/living/carbon/human/update_inv_shoes()
+	if(client && hud_used)
+		for(var/plane_id in TRUE_PLANE_TO_OFFSETS(GRAVITY_PULSE_PLANE))
+			var/atom/movable/screen/plane_master/master = hud_used.get_plane_master(plane_id)
+			master?.refresh_backdrop(src)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
 		remove_overlay(SHOES_LAYER)
 

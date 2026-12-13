@@ -53,7 +53,9 @@
 /proc/singularity_vortex(turf/center, mob/exempt = null, physical_targets_only = FALSE)
 	if(!center)
 		return
-	for(var/atom/movable/target in orange(SINGULARITY_VORTEX_RADIUS, center))
+	// У волчка под импульс попадает и тот, кто держит его в момент срабатывания.
+	var/list/targets = physical_targets_only ? range(SINGULARITY_VORTEX_RADIUS, center) : orange(SINGULARITY_VORTEX_RADIUS, center)
+	for(var/atom/movable/target in targets)
 		if(QDELETED(target) || target == exempt)
 			continue
 		if(physical_targets_only)
@@ -63,8 +65,7 @@
 				continue
 		if(ishuman(target))
 			var/mob/living/carbon/human/human = target
-			var/obj/item/clothing/shoes/magboots/boots = astype(human.shoes, /obj/item/clothing/shoes/magboots)
-			if(boots?.magpulse)
+			if(human.has_active_magboots())
 				continue
 			human.apply_effect(2 SECONDS, EFFECT_KNOCKDOWN)
 		else if(target.anchored)
