@@ -129,6 +129,34 @@
 	icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	icon_state = "bra"
-	alternate_worn_layer = TOP_WORN_LAYER
+	alternate_worn_layer = NONE
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	polychromic = TRUE
+
+/mob/living/carbon/human/proc/show_bra_over_clothes()
+	if(!istype(w_top, /obj/item/clothing/underwear/shirt/adjustable/bra))
+		return FALSE
+	if((w_uniform?.flags_inv | wear_suit?.flags_inv) & HIDEUNDERWEAR)
+		return FALSE
+	var/obj/item/organ/genital/breasts/breasts = getorganslot(ORGAN_SLOT_BREASTS)
+	return (breasts?.genital_flags & GENITAL_THROUGH_CLOTHES) && !(breasts.genital_flags & GENITAL_CHASTENED) && breasts.is_exposed()
+
+/obj/item/clothing/underwear/shirt/adjustable/bra/equipped(mob/user, slot)
+	. = ..()
+	UnregisterSignal(user, COMSIG_MOB_UPDATE_GENITALS)
+	if(slot == ITEM_SLOT_TOP && ishuman(user))
+		RegisterSignal(user, COMSIG_MOB_UPDATE_GENITALS, PROC_REF(sync_bra_visibility))
+
+/obj/item/clothing/underwear/shirt/adjustable/bra/dropped(mob/user)
+	UnregisterSignal(user, COMSIG_MOB_UPDATE_GENITALS)
+	return ..()
+
+/// В меню видимость меняется без переодевания. Перерисовываем топ только при смене слоя.
+/obj/item/clothing/underwear/shirt/adjustable/bra/proc/sync_bra_visibility(mob/living/carbon/human/wearer)
+	SIGNAL_HANDLER
+	if(wearer.w_top != src || HAS_TRAIT(wearer, TRAIT_HUMAN_NO_RENDER))
+		return
+	var/mutable_appearance/bra_overlay = wearer.overlays_standing[TOP_LAYER]
+	var/above_clothes = bra_overlay && bra_overlay.layer > -SUIT_LAYER
+	if(above_clothes != wearer.show_bra_over_clothes())
+		update_sprite_visibility(wearer)

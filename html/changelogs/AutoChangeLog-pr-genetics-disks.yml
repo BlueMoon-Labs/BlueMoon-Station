@@ -1,0 +1,5 @@
+author: "BlueMoon contributors"
+delete-after: true
+changes:
+  - rscadd: "В медицинском разделе карго, в том числе на ДС-1, можно заказать коробку из семи дисков для генетиков."
+  - qol: "После исследования Genetic Engineering ищите диск на протолате в разделе Medical Designs по названию DNA data disk."

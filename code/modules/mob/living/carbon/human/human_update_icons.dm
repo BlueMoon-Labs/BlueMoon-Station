@@ -382,7 +382,8 @@ There are several things that need to be remembered:
 	update_inv_w_top(block_recursive_calls)
 
 /mob/living/carbon/human/update_inv_w_top(block_recursive_calls = FALSE)
-	update_shirt_overlay(w_top, ITEM_SLOT_TOP, TOP_LAYER, TOP_WORN_LAYER, ui_top, block_recursive_calls)
+	var/worn_layer = show_bra_over_clothes() ? EXPOSED_BRA_LAYER : TOP_WORN_LAYER
+	update_shirt_overlay(w_top, ITEM_SLOT_TOP, TOP_LAYER, worn_layer, ui_top, block_recursive_calls)
 
 /mob/living/carbon/human/proc/update_shirt_overlay(obj/item/clothing/underwear/shirt, slot, cache_layer, worn_layer, screen_location, block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
@@ -400,7 +401,7 @@ There are several things that need to be remembered:
 					client.screen += shirt
 			update_observer_view(shirt,1)
 
-			if(w_uniform && (w_uniform.flags_inv & HIDEUNDERWEAR))
+			if((w_uniform?.flags_inv & HIDEUNDERWEAR) || (slot == ITEM_SLOT_TOP && (wear_suit?.flags_inv & HIDEUNDERWEAR)))
 				return
 
 			var/alt_worn = U.mob_overlay_icon || 'modular_sand/icons/mob/clothing/underwear.dmi'

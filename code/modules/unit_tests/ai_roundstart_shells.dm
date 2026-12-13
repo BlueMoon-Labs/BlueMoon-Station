@@ -1,7 +1,12 @@
 /datum/unit_test/ai_roundstart_shells/Run()
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
 	donor.mind_initialize()
-	var/mob/living/silicon/ai/core = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left, null, donor)
+	var/turf/center = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	var/mob/living/silicon/ai/core = allocate(/mob/living/silicon/ai, center, null, donor)
+	core.requires_power = NONE
+	// В тесной камере все соседние клетки ядра могут быть заняты.
+	for(var/direction as anything in GLOB.alldirs)
+		allocate(/obj/structure/closet/crate, get_step(center, direction))
 	var/datum/mind/ai_mind = core.mind
 	var/datum/job/ai/job = allocate(/datum/job/ai)
 	var/list/shells_before = GLOB.available_ai_shells.Copy()
@@ -13,7 +18,12 @@
 	allocated += new_shells
 
 	TEST_ASSERT_EQUAL(length(new_shells), 2, "Стартовые оболочки регистрируются в количестве, заданном конфигурацией.")
+	var/list/spawn_turfs = list()
 	for(var/mob/living/silicon/robot/shell as anything in new_shells)
+		var/turf/spot = get_turf(shell)
+		TEST_ASSERT_EQUAL(get_dist(core, shell), 2, "Оболочка появляется за занятыми клетками рядом с ядром.")
+		TEST_ASSERT(!spot.is_blocked_turf(ignore_atoms = list(shell)), "Место оболочки свободно от препятствий и других боргов.")
+		spawn_turfs |= spot
 		TEST_ASSERT(shell.shell && !shell.deployed, "Новый борг является свободной оболочкой ИИ.")
 		TEST_ASSERT_EQUAL(shell.connected_ai, core, "Оболочка привязана к своему ИИ.")
 		TEST_ASSERT(shell in core.connected_robots, "ИИ знает о своей оболочке.")
@@ -24,11 +34,19 @@
 		shell.set_ssd_indicator(TRUE)
 		TEST_ASSERT(!(GLOB.ssd_indicator.appearance in shell.overlays), "Оболочка не показывает обычный SSD-индикатор.")
 
+	TEST_ASSERT_EQUAL(length(spawn_turfs), 2, "При наличии места оболочки появляются на разных клетках.")
 	var/mob/living/silicon/robot/shell = new_shells[1]
-	core.deploy_to_shell(shell)
-	TEST_ASSERT_EQUAL(core.deployed_shell, shell, "ИИ может войти в стартовую оболочку.")
+	shell.attack_ai(core)
+	TEST_ASSERT_EQUAL(core.deployed_shell, shell, "ИИ может войти в стартовую оболочку кликом по боргу.")
 	TEST_ASSERT_EQUAL(ai_mind.current, shell, "Разум ИИ перенесён в оболочку.")
 	TEST_ASSERT(shell.deployed && shell.mainframe == core, "Оболочка управляется своим ИИ.")
+	TEST_ASSERT(CHECK_MOBILITY(shell, MOBILITY_MOVE), "После подключения ИИ может двигаться в оболочке.")
+	var/turf/start = get_turf(shell)
+	for(var/turf/open/floor/destination in get_adjacent_open_turfs(shell))
+		if(!destination.is_blocked_turf())
+			shell.Move(destination, get_dir(shell, destination))
+			break
+	TEST_ASSERT(get_turf(shell) != start, "Оболочка может выехать со стартовой клетки.")
 	TEST_ASSERT_EQUAL(shell.shell_connection_overlay?.icon_state, "connect", "При входе ИИ показывается подключение Wi-Fi.")
 	shell.update_icons()
 	TEST_ASSERT(shell.shell_connection_overlay.appearance in shell.overlays, "Обновление спрайта сохраняет анимацию подключения.")
@@ -40,7 +58,7 @@
 	TEST_ASSERT_EQUAL(ai_mind.current, core, "ИИ может вернуться из оболочки в ядро.")
 	TEST_ASSERT(!shell.deployed && !core.deployed_shell, "Выход освобождает оболочку.")
 	TEST_ASSERT_EQUAL(shell.shell_connection_overlay?.icon_state, "disconnect", "При выходе ИИ показывается отключение Wi-Fi.")
-	core.deploy_to_shell(shell)
+	core.redeploy_action.Trigger()
 	TEST_ASSERT_EQUAL(shell.shell_connection_overlay?.icon_state, "connect", "Быстрое возвращение заменяет анимацию отключения.")
 	shell.undeploy()
 	animation_deadline = world.time + 5 SECONDS
@@ -58,8 +76,13 @@
 	shell.death()
 	TEST_ASSERT_NULL(shell.shell_connection_overlay, "Разрушенная оболочка не показывает загрузку.")
 	var/mob/living/silicon/robot/other_shell = new_shells[2]
+	core.deploy_action.Trigger()
+	TEST_ASSERT_EQUAL(ai_mind.current, other_shell, "Кнопка управления сразу подключает ИИ к единственной рабочей оболочке.")
+	other_shell.undeploy()
 	other_shell.show_shell_connection(TRUE)
 	other_shell.revert_shell()
+	core.deploy_to_shell(other_shell)
+	TEST_ASSERT_EQUAL(ai_mind.current, core, "После снятия BORIS подключиться к боргу нельзя.")
 	TEST_ASSERT_NULL(other_shell.shell_connection_overlay, "Снятие BORIS убирает значок оболочки.")
 	TEST_ASSERT_NULL(other_shell.shell_connection_timer, "Снятие BORIS отменяет анимацию подключения.")
 	TEST_ASSERT(GLOB.ssd_indicator.appearance in other_shell.overlays, "Обычный киборг после снятия BORIS снова использует SSD-индикатор.")

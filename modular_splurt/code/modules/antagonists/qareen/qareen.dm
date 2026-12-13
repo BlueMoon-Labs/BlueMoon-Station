@@ -161,7 +161,7 @@
 	if(!message)
 		return
 	src.log_talk(message, LOG_SAY)
-	var/rendered = "<span class='revennotice'><b>[src]</b> says, \"[message]\"</span>"
+	var/rendered = span_revennotice("<b>[span_speech_name("[src]")]</b> говорит, \"[span_speech(message)]\"")
 	for(var/mob/M in GLOB.mob_list)
 		if(isqareen(M))
 			to_chat(M, rendered)

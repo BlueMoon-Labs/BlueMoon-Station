@@ -651,6 +651,23 @@
 	order = SSshuttle.shoppinglist[length(SSshuttle.shoppinglist)]
 	TEST_ASSERT_NULL(order.partner_id, "Партнёр без металла не принят")
 
+/datum/unit_test/economy_ui_cargo/dna_disks/Run()
+	var/datum/supply_pack/pack = SSshuttle.supply_packs[/datum/supply_pack/medical/dna_disks]
+	TEST_ASSERT_NOTNULL(pack, "Поставка дисков для генетиков не зарегистрирована")
+	var/obj/machinery/computer/cargo/express/ds/console = allocate(/obj/machinery/computer/cargo/express/ds)
+	var/mob/living/carbon/human/user = make_staff(ACCOUNT_DS, list(ACCESS_SYNDICATE_LEADER))
+	TEST_ASSERT_NOTNULL(catalog_entry(console.ui_static_data(user)["supplies"], pack), "На ДС-1 нет дисков для генетиков в каталоге")
+	TEST_ASSERT(!econ_pack_unavailable(pack), "В начале смены нет поставщика дисков для генетиков")
+
+	var/obj/structure/closet/crate/crate = pack.generate(run_loc_floor_bottom_left)
+	allocated += crate
+	var/obj/item/storage/box/disks/box = locate() in crate
+	TEST_ASSERT_NOTNULL(box, "В поставке нет коробки с дисками для генетиков")
+	var/disk_count = 0
+	for(var/obj/item/disk/data/disk in box)
+		disk_count++
+	TEST_ASSERT_EQUAL(disk_count, 7, "В коробке должно быть семь дисков для консоли генетики")
+
 /// Эксклюзив партнёра закрыт до его 2-й ступени, везёт его только он, НТ Логистика - никогда; окно знает, у кого и с какой ступени.
 /datum/unit_test/economy_ui_cargo/exclusive_packs/Run()
 	var/datum/supply_pack/pack = SSshuttle.supply_packs[/datum/supply_pack/medical/veymed_surgery]

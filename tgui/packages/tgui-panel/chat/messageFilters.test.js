@@ -69,6 +69,16 @@ describe('highlight set matching', () => {
     expect(firstTest(word, 'котёнок')).toBe(false);
   });
 
+  test.each([
+    [{ matchStart: true }, [true, true, false, false]],
+    [{ matchEnd: true }, [true, false, true, false]],
+    [{ matchStart: true, matchEnd: true }, [true, false, false, false]],
+  ])('границы слова для %o', (options, expected) => {
+    const sets = [set('кот', options)];
+    expect(['«Кот!»', 'котёнок', 'бойкот', 'бойкотировать']
+      .map(text => firstTest(sets, text))).toEqual(expected);
+  });
+
   test('case is ignored unless asked', () => {
     expect(firstTest([set('Боб')], 'БОБ')).toBe(true);
     expect(firstTest([set('Боб', { matchCase: true })], 'боб')).toBe(false);
@@ -76,6 +86,99 @@ describe('highlight set matching', () => {
 });
 
 describe('highlight sets in chat', () => {
+  test('только речь учитывает имя говорящего, даже если в реплике нет совпадения', () => {
+    const renderer = createReadyRenderer();
+    const play = jest.spyOn(renderer, 'playHighlightSound').mockImplementation(() => {});
+    renderer.setHighlightSets([set('Тест', { speechOnly: true, sound: true })]);
+    renderer.processBatch([{
+      html: '<span class="game say"><span class="name">Тестовый Образец</span> '
+        + '<span class="message">говорит, "<span class="speech">Мяу</span>"</span></span>',
+    }]);
+    const node = nodeOf(renderer);
+    expect(node.querySelector('.name .Chat__highlight').textContent).toBe('Тест');
+    expect(node.textContent).toBe('Тестовый Образец говорит, "Мяу"');
+    expect(play).toHaveBeenCalledTimes(1);
+    renderer.setHighlightSets([set('Тест', { speechOnly: true, matchEnd: true })]);
+    expect(node.querySelector('.Chat__highlight')).toBeNull();
+  });
+
+  test('по рации учитывается имя, без должности и названия канала', () => {
+    const renderer = createReadyRenderer();
+    renderer.setHighlightSets([set('Тест, Охрана, Офицер', { speechOnly: true })]);
+    for (const author of ['Тестовый Образец',
+      '<span class="radiojob">[Офицер] </span><a href="#">'
+        + '<span class="radiojob-name">Тестовый Образец</span></a>']) {
+      renderer.processBatch([{
+        html: `<span class="secradio"><span class="name">[Охрана] ${author}</span> `
+          + '<span class="message">говорит, "<span class="speech">Мяу</span>"</span></span>',
+      }]);
+      expect([...nodeOf(renderer).querySelectorAll('.Chat__highlight')]
+        .map(mark => mark.textContent)).toEqual(['Тест']);
+    }
+  });
+
+  test('только имена говорящих и реплики, без действий, эмоций и оповещений', () => {
+    const renderer = createReadyRenderer();
+    const play = jest.spyOn(renderer, 'playHighlightSound').mockImplementation(() => {});
+    renderer.setHighlightSets([set('Боб, машет', { speechOnly: true, sound: true })]);
+    renderer.processBatch([
+      ooc('Боб', 'Боб'),
+      { html: '<span class="emote"><span class="name">Боб</span> машет.</span>' },
+      { html: '<span class="notice"><span class="name">Боб</span> хлопает вас по плечу.</span>' },
+      { html: '<span class="radio">Боб подключился.</span>' },
+      { html: '<span class="comradio"><span class="name">Боб</span> <span class="message">сообщает, '
+        + '"<span class="robot device_speech">Боб</span>"</span></span>' },
+      { html: '<span class="game say"><span class="name">Боб</span> <span class="message">машет.</span></span>' },
+    ]);
+    expect(play).not.toHaveBeenCalled();
+    expect(renderer.messages.some(m => m.node.querySelector('.Chat__highlight')))
+      .toBe(false);
+    for (const channel of ['game say', 'secradio radio_loudspeaker', 'binarysay', 'alien']) {
+      renderer.processBatch([{
+        html: `<span class="${channel}"><span class="name">Боб</span> `
+          + '<span class="message">машет, "<span class="speech">Привет, Боб!</span>"</span></span>',
+      }]);
+      expect(nodeOf(renderer).querySelectorAll('.Chat__highlight')).toHaveLength(2);
+      expect(nodeOf(renderer).querySelector('.name .Chat__highlight').textContent)
+        .toBe('Боб');
+      expect(nodeOf(renderer).querySelector('.speech .Chat__highlight').textContent)
+        .toBe('Боб');
+    }
+    expect(play).toHaveBeenCalledTimes(4);
+  });
+
+  test('переключение режима речи перекрашивает историю без звука', () => {
+    const renderer = createReadyRenderer();
+    const play = jest.spyOn(renderer, 'playHighlightSound').mockImplementation(() => {});
+    renderer.processBatch([say('Боб', 'Боб, привет!')]);
+    renderer.setHighlightSets([set('Боб, говорит', { sound: true })]);
+    const marks = () => nodeOf(renderer).querySelectorAll('.Chat__highlight');
+    expect(marks()).toHaveLength(3);
+    renderer.setHighlightSets([set('Боб, говорит', { sound: true, speechOnly: true })]);
+    expect(marks()).toHaveLength(2);
+    expect(marks()[0].closest('.name')).not.toBeNull();
+    expect(marks()[1].closest('.message')).not.toBeNull();
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  test('форматирование и верхний набор не создают ложную границу', () => {
+    const renderer = createReadyRenderer();
+    renderer.setHighlightSets([set('бой'), set('кот', { matchStart: true })]);
+    renderer.processBatch([say('Анна', 'бойкот, <b>бой</b>&#8203;кот, котёнок')]);
+    expect([...nodeOf(renderer).querySelectorAll('.Chat__highlight')]
+      .map(mark => mark.textContent)).toEqual(['бой', 'бой', 'кот']);
+  });
+
+  test('склейка повторов учитывает приоритет тихого набора', () => {
+    const renderer = createReadyRenderer();
+    const play = jest.spyOn(renderer, 'playHighlightSound').mockImplementation(() => {});
+    renderer.setHighlightSets([set('кот', { speechOnly: true }),
+      set('кот', { sound: true })]);
+    renderer.processBatch([say('Анна', 'кот'), say('Анна', 'кот')]);
+    expect(renderer.messages[0].times).toBe(2);
+    expect(play).not.toHaveBeenCalled();
+  });
+
   test('the first set in the list wins a shared word', () => {
     const renderer = createReadyRenderer();
     renderer.setHighlightSets([

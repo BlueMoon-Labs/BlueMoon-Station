@@ -399,7 +399,7 @@
 	effect_radius = 6
 	announcement_title = "Предупреждение о вторжении"
 	announcement_sound = 'sound/creatures/orks/announcement.ogg'
-	incident_message = "Биосканеры обнаружили присутствие орков в технических тоннелях. Экипажу следует покинуть опасную зону. Службе безопасности поручено устранить угрозу."
+	incident_message = "Внимание, высадка орков в технических тоннелях! Экипажу следует покинуть опасную зону. Службе безопасности поручено устранить угрозу."
 	var/min_orks = 4
 
 /datum/round_event_control/station_incident/orks/get_candidates(first_only = FALSE)

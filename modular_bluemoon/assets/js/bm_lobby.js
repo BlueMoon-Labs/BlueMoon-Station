@@ -161,7 +161,13 @@ function bm_toggle_antag(val) {
 
 function bm_update_nsfw_indicator(val) {
   var el = document.getElementById('bm-s-nsfw');
-  if (el) el.textContent = Number(val) ? '\u0412\u041a\u041b' : '\u0412\u042b\u041a\u041b';
+  var hidden = !Number(val);
+  if (el) el.textContent = hidden ? '☑' : '☐';
+  // Убираем текущий слайд сразу, пока новый файл ещё передаётся.
+  var bg = document.getElementById('bm-bg');
+  if (hidden && bg && (bg.getAttribute('src') || '').startsWith('bm_nsfw_')) {
+    bg.removeAttribute('src');
+  }
 }
 
 function bm_update_admin_bg_indicator(val) {
@@ -258,8 +264,6 @@ function bm_set_background(data) {
     bm_show_volume_panel('video');
   } else if (type === 'iframe') {
     if (bg.tagName === 'IFRAME' && bg.getAttribute('data-bm-src') === url) return;
-    var _prev_bg = bg.cloneNode(false);
-    var _prev_media_type = bg.tagName === 'VIDEO' ? 'video' : (bg.tagName === 'IFRAME' ? 'iframe' : null);
     var fr = document.createElement('iframe');
     fr.id = 'bm-bg';
     fr.className = 'bg-video';
@@ -275,14 +279,10 @@ function bm_set_background(data) {
         if (d.event === 'infoDelivery' && d.info && d.info.error) {
           if (d.info.error === 101 || d.info.error === 150) {
             window.removeEventListener('message', _yt_msg_handler);
+            if (document.getElementById('bm-bg') !== fr) return;
             _bm_video_confirm_dismiss();
-            var cur = document.getElementById('bm-bg');
-            if (cur && cur.tagName === 'IFRAME') {
-              var img = document.createElement('img');
-              img.id = 'bm-bg'; img.className = 'bg'; img.src = 'loading_screen.gif';
-              cur.parentNode.replaceChild(img, cur);
-            }
-            bm_show_volume_panel(null);
+            // Фон при входе мог быть NSFW. Запрашиваем слайд с актуальными настройками.
+            location.href = '?src=' + (window._BM_SRC || '') + ';bm_lobby_action=video_unavailable';
             bm_show_toast('Видео недоступно для встраивания', 'warning', 6000);
           }
         }
@@ -293,12 +293,10 @@ function bm_set_background(data) {
     bm_show_volume_panel('iframe');
     // Показываем диалог подтверждения сразу только для админов
     if (_bm_is_admin) _bm_video_confirm_show(function() {
-      // «Нет» — откатываем к предыдущему фону
+      // Сервер сам разошлёт подходящий фон каждому игроку.
+      if (document.getElementById('bm-bg') !== fr) return;
       location.href = '?src=' + (window._BM_SRC || '') + ';bm_lobby_action=video_reject';
       window.removeEventListener('message', _yt_msg_handler);
-      var cur2 = document.getElementById('bm-bg');
-      if (cur2) cur2.parentNode.replaceChild(_prev_bg, cur2);
-      bm_show_volume_panel(_prev_media_type);
     });
   }
 }
