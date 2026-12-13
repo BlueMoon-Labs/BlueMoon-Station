@@ -137,6 +137,8 @@
 	. = TRUE
 
 	switch (action)
+		if ("requestAiControlCode")
+			return issue_ai_control_code(usr)
 		if ("answerMessage")
 			if (!authenticated(usr))
 				return
@@ -538,6 +540,7 @@
 
 	var/has_connection = has_communication()
 	data["hasConnection"] = has_connection
+	data["canIssueAiControlCode"] = can_issue_ai_control_code(user)
 
 	// if(!SSjob.assigned_captain && !SSjob.safe_code_requested && SSid_access.spare_id_safe_code && has_connection)
 	// 	data["canRequestSafeCode"] = TRUE
