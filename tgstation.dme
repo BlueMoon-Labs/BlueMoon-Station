@@ -5078,6 +5078,7 @@
 #include "modular_bluemoon\code\modules\admin\log_viewer\log_viewer_io.dm"
 #include "modular_bluemoon\code\modules\admin\log_viewer\log_viewer_panel.dm"
 #include "modular_bluemoon\code\modules\admin\smites\psydon_gib.dm"
+#include "modular_bluemoon\code\modules\admin\verbs\copy_tracked_playtime.dm"
 #include "modular_bluemoon\code\modules\admin\verbs\loud_say.dm"
 #include "modular_bluemoon\code\modules\admin\verbs\multiz_debug.dm"
 #include "modular_bluemoon\code\modules\admin\verbs\one_click_antag.dm"
