@@ -13,6 +13,9 @@
 	program_icon = "laptop-code"
 	/// Variable dictating if we are in the process of restoring the AI in the inserted intellicard
 	var/restoring = FALSE
+	var/obj/item/computer_hardware/ai_slot/restoring_slot
+	var/obj/item/aicard/restoring_card
+	var/mob/living/silicon/ai/restoring_ai
 
 /datum/computer_file/program/aidiag/proc/get_ai(cardcheck)
 
@@ -24,7 +27,7 @@
 	if(computer && ai_slot?.check_functionality())
 		if(cardcheck == 1)
 			return ai_slot
-		if(ai_slot.enabled && ai_slot.stored_card)
+		if(ai_slot.enabled && ai_slot.stored_card?.loc == ai_slot)
 			if(cardcheck == 2)
 				return ai_slot.stored_card
 			if(ai_slot.stored_card.AI)
@@ -38,43 +41,31 @@
 		return
 
 	var/mob/living/silicon/ai/A = get_ai()
-	if(!A)
-		restoring = FALSE
+	var/obj/item/computer_hardware/ai_slot/slot = get_ai(1)
+	var/obj/item/aicard/card = get_ai(2)
 
 	switch(action)
 		if("PRG_beginReconstruction")
-			if(A && (A.health < 100 || A.stat == DEAD))
-				restoring = TRUE
-				A.notify_ghost_cloning("Your core files are being restored!", source = computer)
+			if(restoring || !slot || slot.locked || !card || card.flush || QDELETED(A) || A.loc != card || (A.health >= 100 && A.stat != DEAD))
+				return FALSE
+			restoring = TRUE
+			restoring_ai = A
+			restoring_card = card
+			restoring_slot = slot
+			slot.locked = TRUE
+			A.notify_ghost_cloning("Ваши системные файлы восстанавливаются!", source = computer)
 			return TRUE
 		if("PRG_eject")
-			if(computer.all_components[MC_AI])
-				var/obj/item/computer_hardware/ai_slot/ai_slot = computer.all_components[MC_AI]
-				if(ai_slot?.stored_card)
-					ai_slot.try_eject(usr)
-					return TRUE
+			return slot?.try_eject(usr)
 
 /datum/computer_file/program/aidiag/process_tick()
 	. = ..()
 	if(!restoring) //Put the check here so we don't check for an ai all the time
 		return
-	var/obj/item/aicard/cardhold = get_ai(2)
-
-	var/obj/item/computer_hardware/ai_slot/ai_slot = get_ai(1)
-
-
-	var/mob/living/silicon/ai/A = get_ai()
-	if(!A || !cardhold)
-		restoring = FALSE // If the AI was removed, stop the restoration sequence.
-		if(ai_slot)
-			ai_slot.locked = FALSE
+	var/mob/living/silicon/ai/A = restoring_ai
+	if(QDELETED(A) || QDELETED(restoring_card) || QDELETED(restoring_slot) || get_ai(1) != restoring_slot || get_ai(2) != restoring_card || A.loc != restoring_card || restoring_card.AI != A || restoring_card.flush || !restoring_slot.locked)
+		stop_restoring()
 		return
-
-	if(cardhold.flush)
-		ai_slot.locked = FALSE
-		restoring = FALSE
-		return
-	ai_slot.locked = TRUE
 	A.adjustOxyLoss(-5, FALSE, FALSE)
 	A.adjustFireLoss(-5, FALSE, FALSE)
 	A.adjustBruteLoss(-5, FALSE)
@@ -84,12 +75,11 @@
 
 	if(A.health >= 0 && A.stat == DEAD)
 		if(A.revive(full_heal = FALSE, admin_revive = FALSE, medical_revive = TRUE))
-			cardhold.update_appearance()
+			restoring_card.update_appearance()
 
 	// Finished restoring
 	if(A.health >= 100)
-		ai_slot.locked = FALSE
-		restoring = FALSE
+		stop_restoring()
 
 	return TRUE
 
@@ -101,17 +91,18 @@
 	var/obj/item/aicard/aicard = get_ai(2)
 
 	data["ejectable"] = TRUE
+	data["card_present"] = !!aicard
 	data["AI_present"] = FALSE
 	data["error"] = null
 	if(!aicard)
-		data["error"] = "Please insert an intelliCard."
+		data["error"] = "Вставьте intelliCard."
 	else
 		if(!AI)
-			data["error"] = "No AI located"
+			data["error"] = "На карте нет ИИ."
 		else
 			var/obj/item/aicard/cardhold = AI.loc
 			if(cardhold.flush)
-				data["error"] = "Flush in progress"
+				data["error"] = "Выполняется очистка карты."
 			else
 				data["AI_present"] = TRUE
 				data["name"] = AI.name
@@ -123,5 +114,17 @@
 	return data
 
 /datum/computer_file/program/aidiag/kill_program(forced)
-	restoring = FALSE
+	stop_restoring()
 	return ..()
+
+/datum/computer_file/program/aidiag/Destroy()
+	stop_restoring()
+	return ..()
+
+/datum/computer_file/program/aidiag/proc/stop_restoring()
+	if(!QDELETED(restoring_slot) && restoring_slot.stored_card == restoring_card)
+		restoring_slot.locked = FALSE
+	restoring = FALSE
+	restoring_slot = null
+	restoring_card = null
+	restoring_ai = null
