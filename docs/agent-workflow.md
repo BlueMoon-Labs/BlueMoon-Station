@@ -15,7 +15,7 @@
 
 OpenCode поддерживает этот способ без изменения `opencode.json`. Не загружайте все вложенные файлы через `instructions: ["**/AGENTS.md"]`: правила несвязанных областей попадут в каждый запрос. Не меняйте разрешения, провайдера, модель, MCP и CLI-настройки ради подключения документации. Текущий `opencode.json` сохранён.
 
-OpenCode объединяет инструкции; они не являются системой автоматического разрешения конфликтов. Для утилит с иным поведением imports/вложенных файлов сначала убедитесь, что они прочитаны. Адаптеры не расширяют разрешения инструмента. В текущей конфигурации есть запреты вызова компилятора; вызов через обёртку не отменяет запрет.
+OpenCode объединяет инструкции без автоматического разрешения конфликтов. Для других утилит проверьте загрузку вложенных правил. Перед сборкой сверьтесь с `opencode.json` и активными разрешениями среды. Если вызов компилятора запрещён, это относится и к запуску через обёртки.
 
 Актуальное описание OpenCode V2: [Instructions](https://opencode.ai/docs/rules/). При изменении только вложенных правил в уже работающем сеансе учитывайте механизм обновления клиента: ранее загруженный вложенный файл OpenCode может требовать нового сеанса для применения новой редакции.
 
@@ -40,26 +40,21 @@ OpenCode объединяет инструкции; они не являются
 | Модульные карты/секторы | `modular_splurt/code/modules/mapping/modular_map_loader/README.md`, `modular_bluemoon/code/modules/mapping/space_sectors/README.md`, `strings/modular_maps/` |
 | Ассеты | `tools/asset_lint/__main__.py`, `tools/asset_lint/allowlist.txt`, `tools/dmi/`, `.gitattributes`, `goon/README.md` |
 | SQL | `SQL/database_changelog.txt`, `SQL/tgstation_schema.sql`, `SQL/tgstation_schema_prefixed.sql`, `code/controllers/subsystem/dbcore.dm` |
-| Сохранения/whitelist | `tools/player_saves/README.md`, `tools/loadout_crypto/README.md`, `code/modules/client/player_save*` |
+| Сохранения/whitelist | `tools/player_saves/README.md`, `tools/loadout_crypto/README.md`, `code/modules/client/player_save*`, `code/modules/client/preferences_savefile.dm` и модульные переопределения миграций |
 | Внешний API/эксплуатация | `docs/external-topic-api.md`, `docs/server-recovery.md`, `tgstation-server/`, `tools/LinuxOneShot/README.md` |
 
 ## Известные расхождения
 
 | Указание в старом источнике | Фактическое состояние и рабочее правило |
 | --- | --- |
-| `.coderabbit.yaml` и `tgui/README.md`: Inferno, запрет `useMemo`/`useCallback` | `package.json` содержит React 19, renderer использует `react-dom/client`, JSX компилируется для React. Использовать текущий React API; не переносить Inferno обратно |
+| `tgui/README.md` описывает Inferno | `tgui/package.json` содержит React 19, renderer использует `react-dom/client`. Доступны React hooks, включая `useMemo` и `useCallback` |
 | Состояние TGUI описано как обычные hooks Inferno/React | `useBackend`/`useLocalState` в `backend.ts` работают через глобальный store; для нового локального состояния предпочтителен React `useState`. Запись в store при render по-прежнему опасна |
-| `.coderabbit.yaml`: `QDEL_IN` выбирает WEAKREF после пяти минут | Макрос сравнивает с `GC_FILTER_QUEUE`, сейчас это две минуты. Пользоваться константой и проверять её при задаче |
-| `.coderabbit.yaml`: `QDEL_LIST_ASSOC` как общая очистка списка | Реализация удаляет и ключи, и значения; при владении только значениями нужен `QDEL_LIST_ASSOC_VAL`. Проверять модель владения |
-| Список возможных GC hints ограничен несколькими значениями | В `qdel.dm` есть дополнительные hints и изменённые очереди; для обычного `Destroy()` возвращать родителя, специальные hints выбирать по реализации |
-| `.coderabbit.yaml` объединяет `?.` и `?:` как null-safe возможности | Они не равны запрещённому `object:member`, но их точная DM-семантика не должна подменяться значением похожего оператора JS/C# |
-| `.coderabbit.yaml`: `world.Profile()` может вернуть строку `"over"` | `"over"` — заголовок столбца плоского списка профиля proc. Вызов возвращает данные профиля или `null`; для числового сравнения сначала извлечь значение строки либо декодировать JSON и выбрать поле записи |
 | `tgui/README.md`: собранный JS нужно хранить в Git | Bundles — результаты сборки. Проверять `.gitignore`/`git ls-files`; редактировать исходники и не добавлять игнорируемые bundles принудительно |
-| Старое руководство DM-тестов: включить define в `_compile_options.dm` | Использовать текущие `dm-test-build`/`dm-test-run`, profiles и `--test-list`, не сохранять локальные defines |
+| Старое руководство DM-тестов предлагает включить define в `_compile_options.dm` | Для локального прогона готовой тестовой сборки используйте `dm-test-run --prebuilt`, нужный профиль и `--test-list`. Не сохраняйте локальные defines |
 | Корневой README: `SQL/tgstation_schema_prefix.sql` | Файл называется `SQL/tgstation_schema_prefixed.sql` |
 | `tools/ci/check_changelogs.sh` выглядит как обычная проверка | Он вызывает генерацию changelog и может менять файлы. После запуска нужен просмотр diff |
 
-Эти расхождения зафиксированы в инструкциях; сами `.coderabbit.yaml` и существующие README не изменялись. Правила русского текста, допустимых английских `name`/`desc` и взрослого контента сохранены. Не копируйте устаревшее техническое утверждение только потому, что оно находится в файле review-настроек.
+Правила локализации находятся в [AGENTS.md](../AGENTS.md) и применяются при ревью в `.coderabbit.yaml`. Новые и изменяемые тексты для игроков, включая `desc`, пишите по-русски. Сохраняйте исходный язык значений `name`, включая `set name`, если пользователь явно не попросил иное. Сохраняйте программные идентификаторы.
 
 ## Команды проверки
 
@@ -68,18 +63,22 @@ OpenCode объединяет инструкции; они не являются
 | Цель | Windows PowerShell/CMD | Bash/Linux |
 | --- | --- | --- |
 | Справка build | `tools\build\build.bat --help` | `tools/build/build --help` |
-| Полная штатная сборка | `tools\build\build.bat` | `tools/build/build` |
+| Проверочная компиляция DM | `tools\build\build.bat dm -DLOWMEMORYMODE` | `tools/build/build dm -DLOWMEMORYMODE` |
+| Полная финальная сборка по явному запросу | `tools\build\build.bat` | `tools/build/build` |
 | Только TGUI и шрифт | `tools\build\build.bat tgui tg-font` | `tools/build/build tgui tg-font` |
 | Frontend ESLint + tsc + Jest | `tools\build\build.bat --ci lint` | `tools/build/build --ci lint` |
-| DM test build | `tools\build\build.bat dm-test-build --unit-test-profile=hermetic --warnings-as-errors` | `tools/build/build dm-test-build --unit-test-profile=hermetic --warnings-as-errors` |
-| Выбранные тесты | `tools\build\build.bat dm-test-run --unit-test-profile=hermetic --test-list=<file>` | `tools/build/build dm-test-run --unit-test-profile=hermetic --test-list=<file>` |
-| Тесты станции | `tools\build\build.bat dm-test-run --unit-test-profile=full-map --maps=metastation` | `tools/build/build dm-test-run --unit-test-profile=full-map --maps=metastation` |
-| Сборка всех карт | `tools\build\build.bat --ci dm-test-build -DCITESTING -DALL_MAPS --warnings-as-errors` | `tools/build/build --ci dm-test-build -DCITESTING -DALL_MAPS --warnings-as-errors` |
-| Сборка всех шаблонов | Предыдущая команда с `-DALL_TEMPLATES` | Предыдущая команда с `-DALL_TEMPLATES` |
+| Выбранные тесты на готовой сборке | `tools\build\build.bat dm-test-run --prebuilt --unit-test-profile=hermetic --test-list=<file>` | `tools/build/build dm-test-run --prebuilt --unit-test-profile=hermetic --test-list=<file>` |
+| Тесты станции на готовой сборке | `tools\build\build.bat dm-test-run --prebuilt --unit-test-profile=full-map --maps=metastation` | `tools/build/build dm-test-run --prebuilt --unit-test-profile=full-map --maps=metastation` |
 | NanoMap | `tools\build\build.bat nanomaps` | `tools/build/build nanomaps` |
 | Bootstrap Python | `tools\bootstrap\python.bat <args>` | `tools/bootstrap/python <args>` |
 
-Справка не компилирует игру, но сборка/test run может запустить компилятор, скачивание зависимостей, генерацию ресурсов и DreamDaemon. Не используйте эту таблицу как разрешение обходить активные запреты. Для проверки документации достаточно read-only команд, ссылок и `git diff --check`.
+Для локальной проверочной компиляции используйте `-DLOWMEMORYMODE`, если пользователь явно не указал иное в текущем диалоге. После успешной компиляции оставьте `tgstation.dmb` и `tgstation.rsc` в рабочей папке. Не создавайте дополнительные копии проекта или сборки ради проверки.
+
+Для локальных DM-тестов проверьте наличие и актуальность тестовой сборки нужного профиля. `--prebuilt` отключает пересборку, но не проверяет соответствие исходникам. Если подходящей сборки нет, укажите пропуск прогона и выполните доступные проверки. Подробности приведены в [правилах DM-тестов](../code/modules/unit_tests/AGENTS.md).
+
+В тесты и CI не передавайте `-DLOWMEMORYMODE` вручную. Профиль `hermetic` включает его автоматически. В [CI](../.github/workflows/ci_suite.yml) используются `dm-test-build` и отдельные артефакты `tgstation.test.*`, в том числе для проверок `ALL_MAPS` и `ALL_TEMPLATES`. Не запускайте такие сборки ради самостоятельной локальной проверки.
+
+Сборка и тесты могут скачивать зависимости, генерировать ресурсы и запускать BYOND. Для проверки документации достаточно проверки ссылок, команд по исходникам и `git diff --check`.
 
 Простые независимые проверки:
 
