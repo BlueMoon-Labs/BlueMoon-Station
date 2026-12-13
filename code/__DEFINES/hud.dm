@@ -157,6 +157,7 @@
 #define ui_borg_camera "CENTER+3:21,SOUTH:5"
 #define ui_borg_alerts "CENTER+4:21,SOUTH:5"
 #define ui_borg_language_menu "CENTER+4:21,SOUTH+1:5"
+#define ui_borg_vore "CENTER+4:5,SOUTH+1:5"
 #define ui_borg_pda_send "CENTER+5:21,SOUTH:5" // To the right of the alert panel
 #define ui_borg_pda_log "CENTER+5:21,SOUTH+1:5"
 #define ui_borg_movi "CENTER+7:21,SOUTH:5"
