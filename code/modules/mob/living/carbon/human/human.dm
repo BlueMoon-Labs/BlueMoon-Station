@@ -1693,19 +1693,24 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 
 	if(I.tool_behaviour == TOOL_SCREWDRIVER)
 		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		var/panel_zone = open_head ? BODY_ZONE_HEAD : BODY_ZONE_CHEST
 		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
-		if(!target_open)
-			if(open_head)
-				if(!synth_radio)
-					to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
-					return TRUE
-				if(head)
-					to_chat(user, span_warning("Сначала снимите головной убор."))
-					return TRUE
-			else if(w_uniform || wear_suit)
-				to_chat(user, span_warning("Снимите униформу и внешний костюм, чтобы открыть панель батареи."))
-				return TRUE
+		if(!target_open && open_head && !synth_radio)
+			to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
+			return TRUE
 		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
+			return TRUE
+		if(QDELETED(src) || QDELETED(user) || !isrobotic(src) || (lying && surgeries.len))
+			return TRUE
+		if(target_open != (open_head ? synth_head_panel_open : battery_panel_open))
+			return TRUE
+		if(!target_open && open_head && !synth_radio)
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
 			return TRUE
 		if(open_head)
 			synth_head_panel_open = !synth_head_panel_open
