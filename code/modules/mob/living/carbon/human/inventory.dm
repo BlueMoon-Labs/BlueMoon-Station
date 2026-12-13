@@ -262,6 +262,9 @@
 		update_suit_sensors()
 		if(!QDELETED(src))
 			update_inv_w_uniform()
+			// Сигнал снятия приходит до очистки w_uniform, когда топ ещё скрыт.
+			if(w_top && (I.flags_inv & HIDEUNDERWEAR))
+				update_inv_w_top()
 	//skyrat edit
 	else if(I == w_underwear)
 		w_underwear = null

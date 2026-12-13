@@ -1,3 +1,7 @@
+/obj/item/clothing/underwear/shirt
+	/// Топ повторяет форму груди и должен рисоваться поверх неё даже при Always visible.
+	var/covers_exposed_breasts = FALSE
+
 /obj/item/clothing/underwear/shirt/adjustable
 	icon = null
 	var/polychromic = FALSE
@@ -124,6 +128,7 @@
 
 /obj/item/clothing/underwear/shirt/adjustable/bra
 	slot_flags = ITEM_SLOT_TOP
+	covers_exposed_breasts = TRUE
 	name = "adjustable bra"
 	desc = "A bra that adjusts its size to fit your breasts"
 	icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'

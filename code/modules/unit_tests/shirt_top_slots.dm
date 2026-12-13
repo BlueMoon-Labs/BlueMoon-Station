@@ -49,19 +49,19 @@
 		TEST_ASSERT(top.slot_flags & ITEM_SLOT_TOP, "Флаг топа должен сохраняться при битовой проверке во время игры")
 		TEST_ASSERT(human.put_in_active_hand(top), "Бюстгальтер должен помещаться в активную руку")
 		TEST_ASSERT(human.attack_ui(ITEM_SLOT_TOP), "Бюстгальтер должен надеваться из руки через слот инвентаря")
-		TEST_ASSERT_EQUAL(human.w_top, top)
+		TEST_ASSERT_EQUAL(human.w_top, top, "Надетый бюстгальтер должен занимать слот топа")
 		TEST_ASSERT_NULL(human.get_active_held_item(), "Надетый бюстгальтер должен освобождать руку")
 		TEST_ASSERT(human.put_in_active_hand(shirt), "Рубашка должна помещаться в активную руку")
 		TEST_ASSERT(human.attack_ui(ITEM_SLOT_SHIRT), "Рубашка должна надеваться через инвентарь поверх бюстгальтера")
-		TEST_ASSERT_EQUAL(human.w_shirt, shirt)
-		TEST_ASSERT_EQUAL(human.get_item_by_slot(ITEM_SLOT_TOP), top)
+		TEST_ASSERT_EQUAL(human.w_shirt, shirt, "Надетая рубашка должна занимать свой слот")
+		TEST_ASSERT_EQUAL(human.get_item_by_slot(ITEM_SLOT_TOP), top, "Рубашка не должна вытеснять бюстгальтер")
 		TEST_ASSERT(human.equip_to_slot_if_possible(cuffs, ITEM_SLOT_HANDCUFFED), "Слот наручников должен оставаться доступен при надетом топе")
-		TEST_ASSERT_EQUAL(human.get_item_by_slot(ITEM_SLOT_HANDCUFFED), cuffs)
+		TEST_ASSERT_EQUAL(human.get_item_by_slot(ITEM_SLOT_HANDCUFFED), cuffs, "Наручники должны занимать свой слот")
 		TEST_ASSERT_EQUAL(human.get_item_by_slot(ITEM_SLOT_TOP), top, "Наручники не должны занимать слот топа")
 		TEST_ASSERT(human.dropItemToGround(cuffs), "Наручники должны сниматься отдельно от топа")
 		TEST_ASSERT(human.dropItemToGround(shirt), "Рубашка должна сниматься отдельно от топа")
 		TEST_ASSERT(human.dropItemToGround(top), "Бюстгальтер должен сниматься из нового слота")
-		TEST_ASSERT_NULL(human.w_top)
+		TEST_ASSERT_NULL(human.w_top, "Снятие бюстгальтера должно освободить слот топа")
 
 /datum/unit_test/shirt_top_outer_clothing/Run()
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
@@ -88,8 +88,8 @@
 		human.regenerate_icons()
 		TEST_ASSERT_EQUAL(human.w_uniform, uniform, "Обновление бюстгальтера не должно снимать комбинезон")
 		TEST_ASSERT_EQUAL(human.wear_suit, suit, "Обновление бюстгальтера не должно снимать верхнюю одежду")
-		TEST_ASSERT_EQUAL(uniform.loc, human)
-		TEST_ASSERT_EQUAL(suit.loc, human)
+		TEST_ASSERT_EQUAL(uniform.loc, human, "Комбинезон должен оставаться у персонажа")
+		TEST_ASSERT_EQUAL(suit.loc, human, "Халат должен оставаться у персонажа")
 		TEST_ASSERT_NOTNULL(human.overlays_standing[UNIFORM_LAYER], "Спрайт комбинезона не должен исчезать")
 		TEST_ASSERT_NOTNULL(human.overlays_standing[SUIT_LAYER], "Спрайт верхней одежды не должен исчезать")
 		TEST_ASSERT(!(ITEM_SLOT_ICLOTHING in human.check_obscured_slots()), "Бюстгальтер не должен блокировать слот комбинезона")
@@ -137,6 +137,55 @@
 	TEST_ASSERT_EQUAL(human.w_shirt, shirt, "Снятие регулируемого топа должно сохранять надетую рубашку")
 	TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "После снятия регулируемого топа его оверлей должен исчезнуть")
 	TEST_ASSERT_NOTNULL(human.overlays_standing[SHIRT_LAYER], "Removing the bra must preserve the adjustable shirt overlay")
+
+/datum/unit_test/adjustable_bra_layers/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/underwear/shirt/adjustable/bra/top = allocate(/obj/item/clothing/underwear/shirt/adjustable/bra)
+	var/obj/item/clothing/underwear/shirt/shirt = allocate(/obj/item/clothing/underwear/shirt)
+	var/obj/item/clothing/under/uniform = allocate(/obj/item/clothing/under)
+	uniform.flags_inv |= HIDEUNDERWEAR
+	human.dna.features["has_breasts"] = TRUE
+	human.dna.features["breasts_shape"] = DEF_BREASTS_SHAPE
+	human.dna.features["breasts_size"] = "c"
+	human.dna.features["breasts_visibility"] = GEN_VISIBLE_ALWAYS
+	human.dna.features["breasts_nipples"] = TRUE
+	for(var/variant in list("New", "Old"))
+		human.dna.features["breasts_sprite_variant"] = variant
+		human.give_genitals(TRUE)
+		TEST_ASSERT(human.equip_to_slot_if_possible(top, ITEM_SLOT_TOP, bypass_equip_delay_self = TRUE), "Бюстгальтер должен надеваться для варианта [variant]")
+		var/mutable_appearance/bra_overlay = human.overlays_standing[TOP_LAYER]
+		TEST_ASSERT_NOTNULL(bra_overlay, "Пропал спрайт бюстгальтера для [variant]")
+		TEST_ASSERT_EQUAL(bra_overlay.icon_state, variant == "Old" ? "bra_3_old" : "bra_3", "Бюстгальтер должен соответствовать размеру и варианту груди")
+		var/mutable_appearance/chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_NOTNULL(chest, "Грудь должна оставаться видимой под бюстгальтером")
+		TEST_ASSERT(chest.layer < bra_overlay.layer, "При Always visible грудь перекрывает бюстгальтер [variant]")
+		if(variant == "New")
+			var/mutable_appearance/nipples = find_exposed_overlay(human, "nipples_")
+			TEST_ASSERT_EQUAL(nipples?.layer, chest.layer, "Дополнительный спрайт груди должен оставаться под бельём")
+
+		TEST_ASSERT(human.equip_to_slot_if_possible(shirt, ITEM_SLOT_SHIRT, bypass_equip_delay_self = TRUE), "Футболка должна надеваться поверх бюстгальтера")
+		human.regenerate_icons()
+		var/mutable_appearance/shirt_overlay = human.overlays_standing[SHIRT_LAYER]
+		bra_overlay = human.overlays_standing[TOP_LAYER]
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT(chest && bra_overlay && shirt_overlay && chest.layer < bra_overlay.layer && bra_overlay.layer < shirt_overlay.layer, "После перерисовки бюстгальтер должен быть между грудью и футболкой")
+		TEST_ASSERT(human.dropItemToGround(shirt), "Футболка должна сниматься")
+		TEST_ASSERT(human.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING, bypass_equip_delay_self = TRUE), "Форма должна надеваться поверх белья")
+		TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "Форма с HIDEUNDERWEAR должна скрывать бюстгальтер")
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_EQUAL(chest?.layer, -GENITALS_EXPOSED_LAYER, "Скрытое бельё не должно менять видимость груди")
+		TEST_ASSERT(human.dropItemToGround(uniform), "Форма должна сниматься")
+		bra_overlay = human.overlays_standing[TOP_LAYER]
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT(chest && bra_overlay && chest.layer < bra_overlay.layer, "После снятия формы бюстгальтер должен сразу появиться поверх груди")
+		TEST_ASSERT(human.dropItemToGround(top), "Бюстгальтер должен сниматься")
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_EQUAL(chest?.layer, -GENITALS_EXPOSED_LAYER, "Снятие бюстгальтера должно вернуть исходный слой груди")
+
+/datum/unit_test/adjustable_bra_layers/proc/find_exposed_overlay(mob/living/carbon/human/human, prefix)
+	for(var/mutable_appearance/overlay as anything in human.overlays_standing[GENITALS_EXPOSED_LAYER])
+		if(findtext(overlay.icon_state, prefix) == 1)
+			return overlay
 
 /datum/unit_test/shirt_top_hardspace/Run()
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
