@@ -105,6 +105,13 @@
 					/obj/item/defibrillator/loaded)
 	crate_name = "defibrillator crate"
 
+/datum/supply_pack/medical/dna_disks
+	name = "Диски для генетиков"
+	desc = "Коробка с семью пустыми дискетами для хранения генетических данных и мутаций."
+	cost = 800
+	contains = list(/obj/item/storage/box/disks)
+	crate_name = "ящик с дисками для генетиков"
+
 /datum/supply_pack/medical/iv_drip
 	name = "IV Drip Crate"
 	desc = "Содержит три подставки для капельницы."
