@@ -23,8 +23,13 @@
 	return ..()
 
 /datum/species/jelly/roundstartslime/Cannibalize_Body(mob/living/carbon/human/slime)
-	// У стартовых конечностей Bubberstation есть BIO_FLESH и BIO_BLOODED, но нет BIO_JELLY.
-	slime.losebreath++
+	// Дефицит желе вызывает гипоксию, но слайм должен по-прежнему вдыхать плазму.
+	if(HAS_TRAIT(slime, TRAIT_NOBREATH))
+		return
+	if(slime.health >= slime.crit_threshold)
+		slime.adjustOxyLoss(HUMAN_MAX_OXYLOSS)
+	else if(!HAS_TRAIT(slime, TRAIT_NOCRITDAMAGE))
+		slime.adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
 
 /obj/item/organ/tongue/jelly
 	name = "jelly tongue"

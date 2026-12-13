@@ -253,9 +253,12 @@
 	var/rank = target.mind?.assigned_role || target.job
 	if(!pref_species.qualifies_for_rank(rank, features))
 		return FALSE
+	// Замена органов разрушает связь Дуллахана с отделённой головой.
+	if(HAS_TRAIT(target, TRAIT_DULLAHAN) && pref_species.type != target.dna.species.type)
+		return FALSE
 	if(!CONFIG_GET(flag/roundstart_traits))
 		return TRUE
-	if(quirk_balance() < 0 || GetPositiveQuirkCount() > MAX_QUIRKS || SSquirks.check_blacklist_conflicts(all_quirks))
+	if(!can_change_slime_quirks(target) || quirk_balance() < 0 || GetPositiveQuirkCount() > MAX_QUIRKS || SSquirks.check_blacklist_conflicts(all_quirks))
 		return FALSE
 	var/datum/job/job = rank ? SSjob.GetJob(rank) : null
 	var/list/blocked = pref_species.blacklisted_quirks.Copy()
@@ -272,28 +275,64 @@
 	// Бонусы за ампутации из слота не применяются к существующим конечностям.
 	return balance >= 0
 
+/// Этим особенностям нужны стартовые on_spawn/post_add либо у них нет полного remove().
+/// Сохраняем существующие эффекты, не выдавая снаряжение и не повторяя старт раунда.
+/datum/preferences/proc/can_change_slime_quirks(mob/living/carbon/human/target)
+	var/static/list/fixed_quirks = list(
+		/datum/quirk/dullahan, /datum/quirk/hydra, /datum/quirk/paraplegic, /datum/quirk/nearsighted,
+		/datum/quirk/hypnotic_stupor, /datum/quirk/phobia, /datum/quirk/monophobia, /datum/quirk/depression,
+		/datum/quirk/beastspirit, /datum/quirk/bloodfledge, /datum/quirk/werewolf,
+		/datum/quirk/family_heirloom, /datum/quirk/longtimer, /datum/quirk/nudist, /datum/quirk/overweight,
+		/datum/quirk/nt_employee, /datum/quirk/syndi_employee, /datum/quirk/nt_debt, /datum/quirk/bluemoon_criminal,
+		/datum/quirk/sheltered, /datum/quirk/bluemoon_shower_need, /datum/quirk/headpat_hater, /datum/quirk/bluemoon_devourer,
+		/datum/quirk/nanites_immunity, /datum/quirk/restorative_nanobots, /datum/quirk/syscleaner,
+		/datum/quirk/biogenerator, /datum/quirk/coolant_generator, /datum/quirk/powersaving, /datum/quirk/powersharing,
+		/datum/quirk/emp_vulnerability, /datum/quirk/high_quality_maintenance, /datum/quirk/water_vulnerability,
+	)
+	for(var/datum/quirk/quirk_type as anything in fixed_quirks)
+		if(target.has_quirk(quirk_type) != (initial(quirk_type.name) in all_quirks))
+			return FALSE
+	return TRUE
+
 // Меняем вид на самой цели: при превращении в другой вид исходное действие удаляется.
 // copy_to() предназначен для спавна и переносит в том числе личные настройки владельца слота.
 /mob/living/carbon/human/proc/apply_slime_character(datum/preferences/profile)
 	var/mob/living/carbon/human/target = src
 	target.apply_status_effect(/datum/status_effect/slime_transformed)
+	if(CONFIG_GET(flag/roundstart_traits))
+		// Новый профиль уже проверен. Не восстанавливаем старые особенности при потере вида
+		// и не даём балансировке нового вида удалить оставшиеся вместе с несовместимыми.
+		dna.species.removed_quirks.Cut()
+		for(var/datum/quirk/quirk as anything in roundstart_quirks.Copy())
+			if(!(quirk.name in profile.all_quirks))
+				qdel(quirk)
 	if(dna.species.type != profile.pref_species.type)
 		var/list/organ_damage = list()
 		for(var/obj/item/organ/organ as anything in internal_organs)
 			if(organ.damage > 0 && organ.slot)
 				organ_damage[organ.slot] = organ.damage
 		var/old_volume = blood_volume
+		// Владелец травм не меняется. Отделяем их до Remove/Destroy старого мозга,
+		// чтобы сохранить эффекты, сигналы и внутреннее состояние без повторного on_gain().
+		var/obj/item/organ/brain/brain = getorganslot(ORGAN_SLOT_BRAIN)
+		var/list/traumas = brain?.traumas
+		if(length(traumas))
+			brain.traumas = list()
 		set_species(profile.pref_species.type, icon_update = FALSE)
+		if(length(traumas))
+			brain = getorganslot(ORGAN_SLOT_BRAIN)
+			if(brain)
+				for(var/datum/brain_trauma/trauma as anything in traumas)
+					trauma.brain = brain
+				brain.traumas |= traumas
+			else
+				QDEL_LIST(traumas)
 		if(!(NOBLOOD in dna.species.species_traits))
 			blood_volume = old_volume
 		for(var/slot in organ_damage)
 			if(getorganslot(slot))
 				setOrganLoss(slot, organ_damage[slot])
 	if(CONFIG_GET(flag/roundstart_traits))
-		dna.species.removed_quirks.Cut()
-		for(var/datum/quirk/quirk as anything in roundstart_quirks.Copy())
-			if(!(quirk.name in profile.all_quirks))
-				qdel(quirk)
 		for(var/quirk_name in profile.all_quirks)
 			var/quirk_type = SSquirks.quirks[quirk_name]
 			if(quirk_type && !has_quirk(quirk_type))
@@ -322,12 +361,25 @@
 	for(var/key in list("body_model", "mcolor", "mcolor2", "mcolor3", "wings_color", "horns_color"))
 		if(profile.features[key])
 			features[key] = profile.features[key]
+	var/advanced = profile.features["color_scheme"] == ADVANCED_CHARACTER_COLORING
+	features["color_scheme"] = advanced ? ADVANCED_CHARACTER_COLORING : OLD_CHARACTER_COLORING
+	var/static/list/color_channels = list("primary" = "mcolor", "secondary" = "mcolor2", "tertiary" = "mcolor3")
 	for(var/key in list("mam_ears", "mam_snouts", "mam_tail", "taur", "deco_wings", "horns", "frills", "spines"))
 		if(!target.dna.species.mutant_bodyparts[key] || (HAS_TRAIT(target, TRAIT_NAGA_ANATOMY) && (key == "mam_tail" || key == "taur")))
 			continue
 		var/list/catalog = GLOB.mutant_reference_list[key]
 		var/datum/sprite_accessory/part = catalog?[profile.features[key]]
-		features[key] = part && !part.locked && !part.ignore && part.is_allowed_for(target.ckey) ? part.name : "None"
+		if(!part || part.locked || part.ignore || !part.is_allowed_for(target.ckey) || part.name == "None")
+			features[key] = "None"
+			continue
+		features[key] = part.name
+		var/color_part = part.mutant_part_string || key
+		if(color_part == "tailwag")
+			color_part = "tail"
+		for(var/channel in color_channels)
+			var/color_key = "[color_part]_[channel]"
+			var/color_value = profile.features[color_key]
+			features[color_key] = advanced && istext(color_value) && length(color_value) ? sanitize_hexcolor(color_value, 6) : features[color_channels[channel]]
 	var/list/markings = list()
 	for(var/list/entry in profile.features["mam_body_markings"])
 		if(length(entry) < 3)

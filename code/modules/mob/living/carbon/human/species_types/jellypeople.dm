@@ -104,6 +104,8 @@
 /datum/species/jelly/roundstartslime/handle_blood(mob/living/carbon/human/slime, delta_time, times_fired)
 	if(slime.stat == DEAD)
 		return FALSE
+	// Остаток переливания учитывается в functional_blood() до полного усвоения.
+	slime.integrate_blood()
 	// В BlueMoon малокровие не обрабатывается SSquirks. Учитываем его в тике регенерации.
 	if(slime.has_quirk(/datum/quirk/blooddeficiency))
 		slime.blood_volume = max(0, slime.blood_volume - (SLIME_JELLY_REGEN_RATE + SLIME_JELLY_DEFICIENCY) * delta_time)

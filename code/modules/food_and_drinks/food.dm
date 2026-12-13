@@ -26,6 +26,15 @@
 /obj/item/reagent_containers/food/proc/adjust_food_quality(new_quality)
 	food_quality = clamp(new_quality,0,100)
 
+/// У блюда и компонента edible могут быть разные наборы категорий.
+/proc/add_foodtype(obj/dish, category)
+	var/obj/item/reagent_containers/food/food = dish
+	if(istype(food))
+		food.foodtype |= category
+	var/datum/component/edible/edible = dish.GetComponent(/datum/component/edible)
+	if(edible)
+		edible.foodtypes |= category
+
 /obj/item/reagent_containers/food/proc/checkLiked(var/fraction, mob/M)
 	if(last_check_time + 50 < world.time)
 		if(ishuman(M))
