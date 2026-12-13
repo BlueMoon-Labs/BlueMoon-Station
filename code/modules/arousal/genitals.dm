@@ -387,7 +387,26 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			var/tooltip_content = "[ru_name_capital] имеет: [item_names.Join(", ")]"
 			. += " [span_tooltip(tooltip_content, "\[+\]", "", "bold", "color:#ff42a6")]"
 
+// Справочники форм общие для отрисовки, редактора и загрузки рисунков.
+/proc/genital_sprite_lists()
+	var/static/list/shapes
+	if(shapes)
+		return shapes
+	shapes = list(
+		ORGAN_SLOT_PENIS = GLOB.cock_shapes_list,
+		ORGAN_SLOT_TESTICLES = GLOB.balls_shapes_list,
+		ORGAN_SLOT_VAGINA = GLOB.vagina_shapes_list,
+		ORGAN_SLOT_BREASTS = GLOB.breasts_shapes_list,
+		ORGAN_SLOT_BUTT = GLOB.butt_shapes_list,
+		ORGAN_SLOT_BELLY = GLOB.belly_shapes_list,
+		ORGAN_SLOT_ANUS = GLOB.anus_shapes_list,
+	)
+	return shapes
+
 /mob/living/carbon/human/proc/update_genitals()
+	render_genital_overlays()
+
+/mob/living/carbon/human/proc/render_genital_overlays(obj/item/organ/genital/edit_organ, list/editable)
 	if(QDELETED(src))
 		return
 	var/static/list/relevant_layers = list("[GENITALS_BEHIND_LAYER]" = "BEHIND", "[GENITALS_FRONT_LAYER]" = "FRONT")
@@ -411,7 +430,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 		//SPLURT edit
 		if(CHECK_BITFIELD(G.genital_flags, GENITAL_CHASTENED)) //Checks if the genital's chastened
 			continue
-		if(G.is_exposed() || is_genital_forced_visible(G.slot))
+		if(G == edit_organ || G.is_exposed() || is_genital_forced_visible(G.slot))
 			LAZYADD(gen_index[G.layer_index], G)
 	if(has_strapon() == HAS_EXPOSED_GENITAL)
 		LAZYADD(gen_index[PENIS_LAYER_INDEX], get_strapon())
@@ -422,6 +441,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 		return
 	var/mutant_string
 	var/forced_by_hardlight
+	var/list/shapes = genital_sprite_lists()
+	var/list/paintings = dna.features["appearance_paint"]
 	//Now we added all genitals that aren't internal and should be rendered
 	//start applying overlays
 	for(var/layer in relevant_layers)
@@ -453,24 +474,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				continue
 
 			var/obj/item/organ/genital/G = A
-			var/datum/sprite_accessory/S
+			var/datum/sprite_accessory/S = shapes[G.slot]?[G.shape]
 			var/size = G.size_to_state()
-
-			switch(G.type)
-				if(/obj/item/organ/genital/penis)
-					S = GLOB.cock_shapes_list[G.shape]
-				if(/obj/item/organ/genital/testicles)
-					S = GLOB.balls_shapes_list[G.shape]
-				if(/obj/item/organ/genital/vagina)
-					S = GLOB.vagina_shapes_list[G.shape]
-				if(/obj/item/organ/genital/breasts)
-					S = GLOB.breasts_shapes_list[G.shape]
-				if(/obj/item/organ/genital/butt)
-					S = GLOB.butt_shapes_list[G.shape]
-				if(/obj/item/organ/genital/belly)
-					S = GLOB.belly_shapes_list[G.shape]
-				if(/obj/item/organ/genital/anus)
-					S = GLOB.anus_shapes_list[G.shape]
 
 			if(!S || S.icon_state == "none")
 				continue
@@ -508,7 +513,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			else
 				overlay_state = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_[layertext]"
 
-			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layer)
+			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layers_num[layer])
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
 
@@ -538,11 +543,24 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				&& dna.features["breasts_sprite_variant"] != "Old" \
 				&& S.icon_state == "pair" \
 				&& size != "плоского")
-				nipples_overlay = mutable_appearance(accessory_icon, layer = -layer)
+				nipples_overlay = mutable_appearance(accessory_icon, layer = -layers_num[layer])
 				if(do_center)
 					nipples_overlay = center_image(nipples_overlay, dim_x, dim_y)
 				nipples_overlay.color = "#[dna.features["breasts_nipples_color"]]"
 				nipples_overlay.icon_state = "nipples_[S.icon_state]_[size]_[aroused_state]_[layertext]"
+
+			// В редакторе отдаём исходные слои отдельно от фона, без рисунка и свечения.
+			if(G == edit_organ)
+				if(!icon_exists(accessory_icon, overlay_state))
+					continue
+				editable += genital_overlay
+				if(nipples_overlay && icon_exists(accessory_icon, nipples_overlay.icon_state))
+					editable += nipples_overlay
+				continue
+			if(length(paintings))
+				var/list/paint = paintings[genital_paint_key(G.slot, aroused_state)]
+				if(paint && appearance_paint_matches(paint, src, G.shape))
+					apply_genital_paint(genital_overlay, nipples_overlay, paint)
 			// BLUEMOON ADD
 
 			// Check if the flag is on, or the genitals are exposed with no uniform on (except for gear harness)

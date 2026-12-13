@@ -9,6 +9,12 @@
 	var/datum/hair_paint_editor/setup/accessory/editor = new(src, part)
 	show_paint_editor(user, editor)
 
+/datum/character_setup/proc/open_genital_paint_editor(mob/user, part)
+	if(!can_open_paint_editor(user) || !istext(part) || !(part in genital_sprite_lists()))
+		return
+	var/datum/hair_paint_editor/setup/accessory/genital/editor = new(src, part)
+	show_paint_editor(user, editor)
+
 /datum/character_setup/proc/open_marking_paint_editor(mob/user, index)
 	if(!can_open_paint_editor(user) || !isnum(index) || index != round(index))
 		return
@@ -42,14 +48,19 @@
 /datum/hair_paint_editor/setup/accessory/prepare_preview(mob/living/carbon/human/character)
 	var/list/editable = list()
 	character.dna.species.handle_mutant_bodyparts(character, block_recursive_calls = TRUE, edit_part = part, editable = editable)
+	return prepare_accessory_preview(character, editable, character.dna.features[part])
+
+/datum/hair_paint_editor/setup/accessory/proc/prepare_accessory_preview(mob/living/carbon/human/character, list/editable, style, sprite)
 	if(!length(editable))
 		return FALSE
 	appearance_snapshot = appearance_paint_canvas(editable)
 	if(!appearance_snapshot)
 		return FALSE
-	appearance_snapshot["style"] = character.dna.features[part]
+	appearance_snapshot["style"] = style
 	appearance_snapshot["species"] = "[character.dna.species.type]"
 	appearance_snapshot["model"] = character.dna.features["body_model"] == FEMALE ? FEMALE : MALE
+	if(sprite)
+		appearance_snapshot["sprite"] = sprite
 	var/image/body = image(character)
 	body.overlays -= editable
 	draw_behind = TRUE
@@ -58,7 +69,7 @@
 			draw_behind = FALSE
 			break
 	var/list/paint = get_paint(setup.prefs)
-	return build_paint_preview(body, editable, appearance_paint_matches(paint, character, appearance_snapshot["style"]) ? paint : null)
+	return build_paint_preview(body, editable, appearance_paint_matches(paint, character, style) && paint["sprite"] == sprite ? paint : null)
 
 /datum/hair_paint_editor/setup/accessory/get_paint(datum/preferences/prefs)
 	return prefs.features["appearance_paint"]?[part]
@@ -74,6 +85,74 @@
 		prefs.features["appearance_paint"] = records
 	else
 		prefs.features -= "appearance_paint"
+
+/datum/hair_paint_editor/setup/accessory/genital
+	var/organ_slot
+
+/datum/hair_paint_editor/setup/accessory/genital/New(datum/character_setup/setup, part)
+	organ_slot = part
+	var/has_poses = part == ORGAN_SLOT_PENIS || part == ORGAN_SLOT_VAGINA
+	..(setup, genital_paint_key(part, has_poses && setup.preview_aroused))
+
+/datum/hair_paint_editor/setup/accessory/genital/current_character_state()
+	var/datum/preferences/prefs = setup?.prefs
+	if(!prefs?.pref_species || prefs.be_random_body || (NOGENITALS in prefs.pref_species.species_traits))
+		return null
+	var/list/features = prefs.features
+	var/list/slot_features = get_genital_slot_dna_features()
+	if(!features[slot_features[organ_slot]] || (organ_slot == ORGAN_SLOT_ANUS && !features["has_butt"]))
+		return null
+	var/list/state = list(
+		prefs.pref_species.type, prefs.chosen_limb_id, prefs.skin_tone, prefs.use_custom_skin_tone,
+		features["genitals_use_skintone"], features["body_model"], features["taur"], REF(get_paint(prefs)),
+	)
+	switch(organ_slot)
+		if(ORGAN_SLOT_PENIS)
+			state += list(setup.preview_aroused, features["cock_shape"], features["cock_color"], features["cock_taur"], features["cock_dynamic_size"])
+			if(!features["cock_dynamic_size"])
+				state += list(features["cock_length"], features["cock_sprite_size"])
+			else if(setup.preview_aroused)
+				state += list(features["cock_erect_length"], features["cock_erect_sprite_size"])
+			else
+				state += list(features["cock_flaccid_length"], features["cock_flaccid_sprite_size"])
+		if(ORGAN_SLOT_VAGINA)
+			state += list(setup.preview_aroused, features["vag_shape"], features["vag_color"])
+		if(ORGAN_SLOT_TESTICLES)
+			state += list(features["balls_shape"], features["balls_size"], features["balls_color"])
+		if(ORGAN_SLOT_BREASTS)
+			state += list(
+				features["breasts_shape"], features["breasts_size"], features["breasts_color"],
+				features["breasts_sprite_variant"], features["breasts_nipples"], features["breasts_nipples_color"],
+			)
+		if(ORGAN_SLOT_BUTT)
+			state += list(features["butt_size"], features["butt_color"])
+		if(ORGAN_SLOT_BELLY)
+			state += list(features["belly_size"], features["belly_color"])
+		if(ORGAN_SLOT_ANUS)
+			state += list(features["anus_shape"], features["butt_size"], features["anus_color"])
+	return json_encode(state)
+
+/datum/hair_paint_editor/setup/accessory/genital/prepare_preview(mob/living/carbon/human/character)
+	var/mob/living/carbon/human/dummy/mannequin = character
+	if(!istype(mannequin))
+		return FALSE
+	mannequin.set_preview_genital_pose(setup.preview_aroused)
+	var/obj/item/organ/genital/organ = mannequin.getorganslot(organ_slot)
+	if(!istype(organ))
+		return FALSE
+	var/list/shapes = genital_sprite_lists()
+	var/datum/sprite_accessory/accessory = shapes[organ_slot][organ.shape]
+	if(!accessory?.is_allowed_for(setup.prefs.parent.ckey))
+		return FALSE
+	var/list/editable = list()
+	mannequin.render_genital_overlays(organ, editable)
+	if(!length(editable))
+		return FALSE
+	title = "Попиксельная раскраска: [organ.ru_name_capital]"
+	if(accessory.alt_aroused)
+		title += setup.preview_aroused ? " (возбуждённое состояние)" : " (спокойное состояние)"
+	var/image/base = editable[1]
+	return prepare_accessory_preview(mannequin, editable, organ.shape, "[base.icon]|[genital_paint_state_prefix(base.icon_state)]")
 
 /datum/hair_paint_editor/setup/marking
 	var/index
