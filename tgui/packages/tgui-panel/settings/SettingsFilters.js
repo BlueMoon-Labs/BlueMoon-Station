@@ -57,10 +57,30 @@ const HighlightSetRow = (props) => {
             Звук
           </Button.Checkbox>
           <Button.Checkbox
+            checked={set.speechOnly}
+            tooltip="Искать в имени говорящего и его реплике, включая шёпот, рацию и телепатию. Пропускать /me, действия и уведомления."
+            onClick={() => onPatch({ speechOnly: !set.speechOnly })}>
+            Только речь
+          </Button.Checkbox>
+          <Button.Checkbox
             checked={set.matchWord}
-            tooltip="«кот» не найдётся в «который»"
+            tooltip="Проверять обе границы слова. «Кот» не найдётся в «котёнок» и «бойкот»."
             onClick={() => onPatch({ matchWord: !set.matchWord })}>
             Целое слово
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchWord || set.matchStart}
+            disabled={set.matchWord}
+            tooltip="«Кот» найдётся в «котёнок», но не в «бойкот»."
+            onClick={() => onPatch({ matchStart: !set.matchStart })}>
+            Начало слова
+          </Button.Checkbox>
+          <Button.Checkbox
+            checked={set.matchWord || set.matchEnd}
+            disabled={set.matchWord}
+            tooltip="«Кот» найдётся в «бойкот», но не в «котёнок»."
+            onClick={() => onPatch({ matchEnd: !set.matchEnd })}>
+            Конец слова
           </Button.Checkbox>
           <Button.Checkbox
             checked={set.matchCase}
