@@ -94,6 +94,8 @@
 	var/threshhold_passed_mindamage = 0 //If the threshhold got passed, what is the minimum damage this limb can be healed to? Loses the threshhold-passed state healing is started while below mindamage.
 	var/threshhold_brute_passed = FALSE
 	var/threshhold_burn_passed = FALSE //Ugly but neccessary vars that might get replaced with a flag lateron maybe sometime.
+	/// После замены цепей остаточные ожоги можно убрать кабелем до следующего ожога.
+	var/burn_circuits_repaired = FALSE
 
 	/// The wounds currently afflicting this body part
 	var/list/wounds
@@ -356,6 +358,8 @@
 
 	brute_dam += brute
 	burn_dam += burn
+	if(burn > 0)
+		burn_circuits_repaired = FALSE
 
 	//We've dealt the physical damages, if there's room lets apply the stamina damage.
 	var/current_damage = get_damage(TRUE)		//This time around, count stamina loss too.
@@ -661,6 +665,8 @@
 /obj/item/bodypart/proc/change_bodypart_status(new_limb_status, heal_limb, change_icon_to_default, no_update = FALSE)
 	var/old_status = status
 	status = new_limb_status
+	if(old_status != status || heal_limb)
+		burn_circuits_repaired = FALSE
 	if(heal_limb)
 		burn_dam = 0
 		brute_dam = 0
@@ -707,7 +713,8 @@
 	if(burn)
 		if(burn_dam < threshhold_passed_mindamage || easy_heal_threshhold < 0)
 			threshhold_burn_passed = FALSE
-		else if(burn_dam >= easy_heal_threshhold)
+			burn_circuits_repaired = FALSE
+		else if(!burn_circuits_repaired && burn_dam >= easy_heal_threshhold)
 			threshhold_burn_passed = TRUE
 
 //we inform the bodypart of the changes that happened to the owner, or give it the informations from a source mob.
