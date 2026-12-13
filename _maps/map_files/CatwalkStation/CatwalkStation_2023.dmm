@@ -20782,7 +20782,6 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
 	},
-/obj/effect/landmark/start/cargo_technician,
 /turf/open/floor/plasteel/dark/textured/large,
 /area/cargo/den)
 "exb" = (
@@ -25061,7 +25060,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/old,
-/obj/effect/landmark/start/cargo_technician,
 /turf/open/floor/plasteel/dark/textured/half,
 /area/cargo/den)
 "fpL" = (
@@ -33545,7 +33543,6 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
-/obj/effect/landmark/start/cargo_technician,
 /turf/open/floor/plasteel/dark/textured/edge{
 	dir = 4
 	},
@@ -39935,6 +39932,7 @@
 	pixel_y = -2
 	},
 /obj/structure/lattice/catwalk,
+/obj/effect/landmark/start/cargo_technician,
 /turf/open/openspace,
 /area/cargo/storage)
 "iGg" = (
@@ -69703,6 +69701,13 @@
 /obj/effect/spawner/structure/window/plasma/reinforced,
 /turf/open/floor/plating,
 /area/engineering/supermatter_room/upper)
+"oSn" = (
+/obj/effect/turf_decal/trimline/brown/filled/line{
+	dir = 5
+	},
+/obj/effect/landmark/start/cargo_technician,
+/turf/open/floor/plasteel,
+/area/cargo/storage)
 "oSr" = (
 /obj/item/toy/plush/mothplushie{
 	name = "Moff #1";
@@ -83058,6 +83063,16 @@
 /obj/item/pickaxe,
 /turf/open/floor/plasteel/dark/textured/large,
 /area/maintenance/port/greater)
+"rGf" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
+/obj/structure/disposalpipe/segment,
+/obj/effect/landmark/start/cargo_technician,
+/turf/open/floor/plasteel,
+/area/cargo/storage)
 "rGm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
@@ -157051,7 +157066,7 @@ eDf
 uXv
 qIq
 xuM
-xuM
+rGf
 xuM
 qQH
 dJy
@@ -221290,7 +221305,7 @@ hhl
 tSW
 aat
 gMP
-xyW
+oSn
 wPQ
 soa
 oGt
