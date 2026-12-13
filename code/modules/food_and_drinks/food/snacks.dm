@@ -314,6 +314,10 @@ All foods are distributed among various categories. Use common sense.
 /obj/item/reagent_containers/food/snacks/OnCreatedFromProcessing(mob/living/user, obj/item/work_tool, list/chosen_option, atom/original_atom)
 	..()
 
+	var/obj/item/reagent_containers/food/original_food = original_atom
+	if(istype(original_food) && (original_food.foodtype & FOOD_SILVER_SLIME))
+		add_foodtype(src, FOOD_SILVER_SLIME)
+
 	if(!original_atom.reagents)
 		return
 
