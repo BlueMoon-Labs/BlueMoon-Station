@@ -32,6 +32,9 @@ GLOBAL_LIST_EMPTY(samosbor_smoke)
 	GLOB.samosbor_smoke -= src
 	return ..()
 
+/obj/effect/particle_effect/smoke/chem/samosbor/can_spread_to(turf/target)
+	return !is_samosbor_excluded_area(target.loc)
+
 /obj/effect/particle_effect/smoke/chem/samosbor/smoke_mob(mob/living/carbon/victim)
 	if(!istype(victim) || HAS_TRAIT(victim, TRAIT_NOBREATH))
 		return FALSE

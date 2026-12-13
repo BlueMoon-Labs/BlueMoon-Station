@@ -194,18 +194,18 @@
 	var/datum/round_event/door_runtime/test_countdown/event = allocate(/datum/round_event/door_runtime/test_countdown, TRUE)
 	event.force_secret_mode = TRUE
 	event.process()
-	TEST_ASSERT_EQUAL(event.samosbor_starts_at, world.time + 15 SECONDS, "Самосбор должен начаться через 15 секунд от музыки")
+	TEST_ASSERT_EQUAL(event.samosbor_starts_at, world.time + 30 SECONDS, "Самосбор должен начаться через 30 секунд после начала музыки")
 	event.start_samosbor()
 	event.process()
 	TEST_ASSERT_EQUAL(event.lockdown_count, 0, "Шлюзы заблокированы до конца предупреждения")
 	TEST_ASSERT_NULL(event.samosbor_vents, "Выброс начался до конца предупреждения")
 	TEST_ASSERT(event in SSdirector.running, "Директор убрал самосбор до начала выбросов")
-	// Переносим оба срока на 15 секунд назад, имитируя опоздание таймера без sleep().
-	event.samosbor_starts_at -= 15 SECONDS
-	event.samosbor_ends_at -= 15 SECONDS
+	// Переносим оба срока на 30 секунд назад, имитируя опоздание таймера без sleep().
+	event.samosbor_starts_at -= 30 SECONDS
+	event.samosbor_ends_at -= 30 SECONDS
 	event.tick()
 	TEST_ASSERT_EQUAL(event.lockdown_count, 1, "Директор не заблокировал шлюзы при первом выбросе")
-	TEST_ASSERT_EQUAL(event.lockdown_duration, 75 SECONDS, "Блокировка должна завершиться на 90-й секунде от музыки")
+	TEST_ASSERT_EQUAL(event.lockdown_duration, 60 SECONDS, "Блокировка должна завершиться на 90-й секунде от музыки")
 	TEST_ASSERT(event.next_samosbor_emission > world.time, "Директор не запустил волну при задержавшемся таймере")
 	var/next_emission = event.next_samosbor_emission
 	event.start_samosbor()
@@ -226,4 +226,4 @@
 	samosbor.announce_chance = 0
 	samosbor.process()
 	TEST_ASSERT_EQUAL(samosbor.lockdown_count, 0, "При тихом Самосборе шлюзы закрылись сразу")
-	TEST_ASSERT_EQUAL(samosbor.samosbor_starts_at, world.time + 15 SECONDS, "При тихом Самосборе потеряна задержка в 15 секунд")
+	TEST_ASSERT_EQUAL(samosbor.samosbor_starts_at, world.time + 30 SECONDS, "При тихом Самосборе потеряна задержка в 30 секунд")
