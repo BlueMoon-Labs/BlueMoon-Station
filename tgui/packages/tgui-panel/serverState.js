@@ -178,6 +178,22 @@ const buildStateJson = (store) => {
 
   // Strip theme (has its own persistence) and view (transient UI state)
   const { theme, view, ...settingsToSave } = settings;
+  // В десяти наборах флаги занимают заметную долю лимита в 16 КБ.
+  // При загрузке sanitizeSet восстановит пропущенные значения по умолчанию.
+  if (Array.isArray(settings.highlightSets)) {
+    settingsToSave.highlightSets = settings.highlightSets.map(set => ({
+      id: set.id,
+      text: set.text,
+      color: set.color,
+      enabled: set.enabled === false ? false : undefined,
+      sound: set.sound ? 1 : undefined,
+      speechOnly: set.speechOnly ? 1 : undefined,
+      matchWord: set.matchWord ? 1 : undefined,
+      matchStart: set.matchStart ? 1 : undefined,
+      matchEnd: set.matchEnd ? 1 : undefined,
+      matchCase: set.matchCase ? 1 : undefined,
+    }));
+  }
 
   // Compact format: remap UUID page IDs to short indices to save ~600 bytes.
   // BYOND's HTTP transport URL-encodes query params; UUIDs are 36 chars each

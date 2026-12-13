@@ -84,6 +84,15 @@ test('filter mode buttons send the mode', () => {
   expect(last()).toEqual({ filterMode: 'collapse' });
 });
 
+test('условия подсветки меняются только у выбранного набора', () => {
+  const { button, click, last } = render({ highlightSets: TWO_SETS });
+  for (const [label, key] of [['Только речь', 'speechOnly'],
+    ['Начало слова', 'matchStart'], ['Конец слова', 'matchEnd']]) {
+    click(button(label));
+    expect(last().highlightSets).toEqual([{ ...TWO_SETS[0], [key]: true }, TWO_SETS[1]]);
+  }
+});
+
 test('the panel warns about a refused server save until it clears', () => {
   const view = { visible: true, activeTab: 'filters', serverSaveError: 20000 };
   const { container } = render({ view });
