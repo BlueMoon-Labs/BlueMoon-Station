@@ -1,0 +1,4 @@
+author: "BlueMoon Station"
+delete-after: true
+changes:
+  - soundadd: "В настройках персонажа на вкладке «Речь» можно выбрать звук смерти «Конец игры (Casualties Unknown)»."
