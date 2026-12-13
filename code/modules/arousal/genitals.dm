@@ -572,10 +572,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			// While still keeping the option to render them underneath the clothing when needed
 			if(layers_num[layer] == GENITALS_FRONT_LAYER && should_promote)
 				genital_overlay.layer = -GENITALS_EXPOSED_LAYER
-				if(G.slot == ORGAN_SLOT_BREASTS && !(w_uniform?.flags_inv & HIDEUNDERWEAR))
-					var/obj/item/clothing/underwear/shirt/top = astype(w_top, /obj/item/clothing/underwear/shirt)
-					if(top?.covers_exposed_breasts)
-						genital_overlay.layer = -GENITALS_FRONT_LAYER
+				if(G.slot == ORGAN_SLOT_BREASTS && show_bra_over_clothes())
+					genital_overlay.layer = -EXPOSED_BREASTS_LAYER
 				dna.species.update_overlay_by_key(mutant_string, src, genital_overlay)
 				LAZYADD(fully_exposed, genital_overlay)
 				if(has_emissive_part(dna.features, G.slot))

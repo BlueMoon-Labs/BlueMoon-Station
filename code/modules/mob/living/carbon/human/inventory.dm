@@ -248,6 +248,8 @@
 			if(I.flags_inv & HIDEJUMPSUIT)
 				update_inv_w_uniform()
 			update_inv_wear_suit()
+			if(w_top && (I.flags_inv & HIDEUNDERWEAR))
+				update_inv_w_top()
 	else if(I == w_uniform)
 		if(invdrop)
 			if(r_store)
