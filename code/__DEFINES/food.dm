@@ -16,6 +16,7 @@
 #define SEAFOOD 	(1<<15) //BLUEMOON ADD
 #define NUTS 		(1<<16) //BLUEMOON ADD
 #define SAUCE 		(1<<17) //BLUEMOON ADD
+#define FOOD_SILVER_SLIME (1<<18)
 
 #define DRINK_NICE	1
 #define DRINK_GOOD	2

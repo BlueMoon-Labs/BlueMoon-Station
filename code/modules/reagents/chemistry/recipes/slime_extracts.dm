@@ -176,6 +176,12 @@
 		var/obj/B = new chosen(T)
 		if(prob(5))//Fry it!
 			B.fry() // actually set the name and colour it
+		var/obj/item/reagent_containers/food/food = B
+		if(istype(food))
+			food.foodtype |= FOOD_SILVER_SLIME
+		var/datum/component/edible/edible = B.GetComponent(/datum/component/edible)
+		if(edible)
+			edible.foodtypes |= FOOD_SILVER_SLIME
 		if(prob(50))
 			for(var/j in 1 to rand(1, 3))
 				step(B, pick(NORTH,SOUTH,EAST,WEST))
