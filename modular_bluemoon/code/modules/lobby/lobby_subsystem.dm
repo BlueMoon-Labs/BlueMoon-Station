@@ -58,6 +58,8 @@ SUBSYSTEM_DEF(title_bm)
 		loading_image = null
 	else if(loading_size)
 		loading_image = fcopy_rsc(loading_image)
+		if(loading_image in nsfw_images)
+			loading_image = null
 	else
 		log_game("[name]: Файл загрузочного GIF '[loading_image]' не найден. Фон лобби будет пустым до подбора картинки.")
 		loading_image = null
@@ -86,7 +88,7 @@ SUBSYSTEM_DEF(title_bm)
 		var/show_admin_bg = !player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg
 		if(player.bm_lobby_image)
 			player.bm_lobby_image = get_next_image_for_player(show_nsfw, player.bm_lobby_image)
-		else if((current_image || current_video_payload) && show_admin_bg)
+		else if(show_admin_bg && (current_video_payload || can_show_admin_image(show_nsfw)))
 			continue
 		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_background))
 
@@ -113,11 +115,13 @@ SUBSYSTEM_DEF(title_bm)
 	cached_js_url           = SStitle_bm.cached_js_url
 	cached_notice_js        = SStitle_bm.cached_notice_js
 	_load_title_images()
+	// Если закреплённый NSFW-файл исчез, он больше не опознаётся по новому списку.
+	if((current_image in SStitle_bm.nsfw_images) && !(current_image in nsfw_images))
+		current_image = null
 	_rotate_current_images()
 
 /datum/controller/subsystem/title_bm/proc/_build_static_html()
 	var/list/parts = list()
-	parts += {"<img id=\"bm-bg\" class=\"bg\" src=\"loading_screen.gif\" alt=\"\">"}
 	parts += {"<div id=\"bm-overlay\"></div>"}
 	parts += {"<div id=\"bm-toasts\"></div>"}
 	parts += {"<div id=\"bm-toggle-btn\" onclick=\"bmToggleSidebar()\" title=\"Свернуть/развернуть меню\">&#9654;</div>"}
@@ -155,7 +159,7 @@ SUBSYSTEM_DEF(title_bm)
 		if(!image_resource)
 			log_game("[name]: не удалось загрузить картинку [full_path].")
 			continue
-		images += image_resource
+		images |= image_resource
 		log_game("[name]: загружена картинка из [dir_path]: [full_path].")
 	return images
 
@@ -163,16 +167,21 @@ SUBSYSTEM_DEF(title_bm)
 	// Собираем новые независимые списки: повторная загрузка не сохраняет старые файлы.
 	sfw_images = _load_images_from_dir(sfw_dir)
 	nsfw_images = _load_images_from_dir(nsfw_dir)
+	// При совпадении содержимого в обоих каталогах приоритет у NSFW.
+	sfw_images -= nsfw_images
 	current_sfw_image = null
 	current_nsfw_image = null
 	log_game("[name]: SFW-пул ([sfw_dir]): [length(sfw_images)]; NSFW-пул ([nsfw_dir]): [length(nsfw_images)].")
+
+/datum/controller/subsystem/title_bm/proc/can_show_admin_image(show_nsfw)
+	return current_image && (show_nsfw || !(current_image in nsfw_images))
 
 /datum/controller/subsystem/title_bm/proc/get_image_for_player(show_nsfw = FALSE, show_admin_bg = TRUE, preferred_image)
 	if(loading_image && current_image == loading_image)
 		return loading_image
 	if(preferred_image && (preferred_image == BM_LOBBY_DEFAULT_IMAGE || (preferred_image in sfw_images) || (show_nsfw && (preferred_image in nsfw_images))))
 		return preferred_image
-	if(show_admin_bg && current_image)
+	if(show_admin_bg && can_show_admin_image(show_nsfw))
 		return current_image
 	if(show_nsfw && current_nsfw_image)
 		return current_nsfw_image

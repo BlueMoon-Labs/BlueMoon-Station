@@ -54,21 +54,18 @@
 		var/loading_rsc = SStitle_bm?.loading_image
 		if(loading_rsc)
 			_bm_send_background(loading_rsc, "bm_stub_bg.gif")
-		src << browse(_bm_build_loading_stub(), "window=bm_lobby_browser")
+		src << browse(_bm_build_loading_stub(loading_rsc), "window=bm_lobby_browser")
 		winset(client, "bm_lobby_browser", "is-visible=true")
 		return
 
-	var/img_to_send = _bm_get_current_image()
-	if(img_to_send)
-		_bm_send_background(img_to_send, "loading_screen.gif")
-	src << browse(_bm_build_html(), "window=bm_lobby_browser")
+	bm_update_lobby_html()
 	winset(client, "bm_lobby_browser", "is-visible=true")
 
 /mob/dead/new_player/proc/bm_update_lobby_html()
 	if(!client)
 		return
 	bm_lobby_ready = FALSE
-	src << browse(_bm_build_html(), "window=bm_lobby_browser")
+	src << browse(_bm_build_html(_bm_prepare_background()), "window=bm_lobby_browser")
 
 /mob/dead/new_player/proc/bm_push_menu_update(ingame = FALSE)
 	if(!client || !bm_lobby_ready)
@@ -106,27 +103,30 @@
 	client.bm_lobby_bg_file = filename
 	return filename
 
-/mob/dead/new_player/proc/bm_push_background()
-	if(!client || !bm_lobby_ready)
-		return
-	var/show_admin_bg = !client.prefs || client.prefs.bm_lobby_show_admin_bg
-	if(!bm_lobby_image && SStitle_bm?.current_video_payload && show_admin_bg)
-		client << output(SStitle_bm.current_video_payload, "bm_lobby_browser:bm_set_background")
-		return
+/// И при сборке HTML, и при смене слайда выбираем фон с текущими настройками игрока.
+/mob/dead/new_player/proc/_bm_prepare_background()
 	var/img_to_send = _bm_get_current_image()
 	if(!img_to_send)
 		return
-	// Картинка не изменилась (сменилось уведомление, зашёл новый игрок, админ дёрнул
-	// обновление) - перенацеливаем браузер на уже лежащий в кэше файл вместо повторной
-	// отправки мегабайтов. Слот при этом НЕ переключаем: браузеру нужен тот же src.
 	if(client.bm_lobby_bg_rsc == img_to_send && client.bm_lobby_bg_file)
-		client << output(client.bm_lobby_bg_file, "bm_lobby_browser:bm_set_background")
-		return
+		return client.bm_lobby_bg_file
+	// Браузер не должен подставить старый NSFW-слайд из кэша по имени SFW-файла.
+	var/prefix = (img_to_send in SStitle_bm.nsfw_images) ? "bm_nsfw" : "bm_sfw"
 	bm_bg_slot = bm_bg_slot ? 0 : 1
-	var/filename = _bm_send_background(img_to_send, "bm_bg_[bm_bg_slot].gif")
-	client << output(filename, "bm_lobby_browser:bm_set_background")
+	return _bm_send_background(img_to_send, "[prefix]_[bm_bg_slot].gif")
 
-/mob/dead/new_player/proc/_bm_build_loading_stub()
+/mob/dead/new_player/proc/bm_push_background(skip_video = FALSE)
+	if(!client || !bm_lobby_ready)
+		return
+	var/show_admin_bg = !client.prefs || client.prefs.bm_lobby_show_admin_bg
+	if(!skip_video && !bm_lobby_image && SStitle_bm?.current_video_payload && show_admin_bg)
+		client << output(SStitle_bm.current_video_payload, "bm_lobby_browser:bm_set_background")
+		return
+	var/filename = _bm_prepare_background()
+	if(filename)
+		client << output(filename, "bm_lobby_browser:bm_set_background")
+
+/mob/dead/new_player/proc/_bm_build_loading_stub(loading_rsc)
 	// Фон — bm_stub_bg.gif, отправленный через browse() до этого вызова.
 	// Прогресс-бар в том же стиле, но с процентностью (width 0%→100% + цифра справа)
 	var/pct = Master?.loading_progress || 0
@@ -151,7 +151,7 @@ body,html{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Co
 @keyframes bm-ray{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
 </style></head>
 <body>
-<img class='bg' src='bm_stub_bg.gif' alt=''>
+[loading_rsc ? "<img class='bg' src='bm_stub_bg.gif' alt=''>" : ""]
 <div class='overlay'></div>
 <div class='wrap'>
   <div class='top'>
@@ -169,17 +169,18 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 </script>
 </body></html>"}
 
-/mob/dead/new_player/proc/_bm_build_html()
+/mob/dead/new_player/proc/_bm_build_html(background_file)
 	var/R = REF(src)
 	var/list/parts = list()
+	var/show_nsfw = client?.prefs?.bm_lobby_show_nsfw || FALSE
 
 	parts += SStitle_bm?.lobby_html || BM_DEFAULT_LOBBY_HTML_PREAMBLE
 
-	// статические части (bg, overlay, toasts, toggle-btn) из кеша подсистемы
+	parts += {"<img id="bm-bg" class="bg" src="[background_file]" alt="">"}
+	// статические части (overlay, toasts, toggle-btn) из кеша подсистемы
 	if(SStitle_bm?.cached_static_html != "")
 		parts += SStitle_bm.cached_static_html
 	else
-		parts += {"<img id="bm-bg" class="bg" src="loading_screen.gif" alt=\"\">"}
 		parts += {"<div id=\"bm-overlay\"></div>"}
 		parts += {"<div id=\"bm-toasts\"></div>"}
 		parts += {"<div id=\"bm-toggle-btn\" onclick=\"bmToggleSidebar()\" title=\"Свернуть/развернуть меню\">&#9664;</div>"}
@@ -193,8 +194,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
   <div id=\"bm-settings-panel\">
     <div class=\"bm-settings-title\">НАСТРОЙКИ ЛОББИ</div>
     <a class="bm-settings-row" href='?src=[R];bm_lobby_action=toggle_nsfw' style="cursor:pointer">
-      <span class="bm-s-label">NSFW КОНТЕНТ</span>
-      <span class="bm-s-value" id="bm-s-nsfw">ВЫКЛ</span>
+      <span class="bm-s-label">СКРЫТЬ NSFW</span>
+      <span class="bm-s-value" id="bm-s-nsfw">[show_nsfw ? "☐" : "☑"]</span>
     </a>
     <a class="bm-settings-row" href='?src=[R];bm_lobby_action=toggle_admin_bg' style="cursor:pointer">
       <span class="bm-s-label">МЕДИА ОТ АДМИНОВ</span>
@@ -236,7 +237,6 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 </div>
 <audio id=\"bm-audio\" loop></audio></div>"}
 
-	var/show_nsfw = client?.prefs?.bm_lobby_show_nsfw || FALSE
 	var/show_admin_bg = !client?.prefs || client.prefs.bm_lobby_show_admin_bg
 	var/notice_js = SStitle_bm?.cached_notice_js || ""
 	var/admin_js = "bm_set_admin([check_rights_for(client, R_SERVER) ? 1 : 0]);"
@@ -257,7 +257,6 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
   var _src='[R]';
   function __bm_init(){
     window._BM_SRC=_src;
-    bm_update_nsfw_indicator([show_nsfw ? 1 : 0]);
     bm_update_admin_bg_indicator([show_admin_bg ? 1 : 0]);
     [admin_js]
     [registered_js]
@@ -500,6 +499,11 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 			SSticker.start_immediately = TRUE
 			log_admin("[key_name(src)] запустил раунд через HTML-лобби.")
 			message_admins("[key_name_admin(src)] запустил раунд через HTML-лобби.")
+			return
+
+		if("video_unavailable")
+			if(SStitle_bm?.current_video_payload)
+				bm_push_background(skip_video = TRUE)
 			return
 
 		if("video_reject")
