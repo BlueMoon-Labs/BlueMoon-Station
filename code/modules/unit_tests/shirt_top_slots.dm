@@ -138,6 +138,78 @@
 	TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "После снятия регулируемого топа его оверлей должен исчезнуть")
 	TEST_ASSERT_NOTNULL(human.overlays_standing[SHIRT_LAYER], "Removing the bra must preserve the adjustable shirt overlay")
 
+/datum/unit_test/adjustable_bra_layers/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/underwear/shirt/adjustable/bra/top = allocate(/obj/item/clothing/underwear/shirt/adjustable/bra)
+	var/obj/item/clothing/underwear/shirt/shirt = allocate(/obj/item/clothing/underwear/shirt)
+	var/obj/item/clothing/under/color/grey/jumpsuit = allocate(/obj/item/clothing/under/color/grey)
+	var/obj/item/clothing/suit/toggle/labcoat/coat = allocate(/obj/item/clothing/suit/toggle/labcoat)
+	var/obj/item/clothing/suit/baroness/dress = allocate(/obj/item/clothing/suit/baroness)
+	var/obj/item/clothing/under/uniform = allocate(/obj/item/clothing/under)
+	uniform.flags_inv |= HIDEUNDERWEAR
+	human.dna.features["has_breasts"] = TRUE
+	human.dna.features["breasts_shape"] = DEF_BREASTS_SHAPE
+	human.dna.features["breasts_size"] = "c"
+	human.dna.features["breasts_visibility"] = GEN_VISIBLE_ALWAYS
+	human.dna.features["breasts_nipples"] = TRUE
+	for(var/variant in list("New", "Old"))
+		human.dna.features["breasts_sprite_variant"] = variant
+		human.give_genitals(TRUE)
+		TEST_ASSERT(human.equip_to_slot_if_possible(top, ITEM_SLOT_TOP, bypass_equip_delay_self = TRUE), "Бюстгальтер должен надеваться для варианта [variant]")
+		var/mutable_appearance/bra_overlay = human.overlays_standing[TOP_LAYER]
+		TEST_ASSERT_NOTNULL(bra_overlay, "Пропал спрайт бюстгальтера для [variant]")
+		TEST_ASSERT_EQUAL(bra_overlay.icon_state, variant == "Old" ? "bra_3_old" : "bra_3", "Бюстгальтер должен соответствовать размеру и варианту груди")
+		var/mutable_appearance/chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_NOTNULL(chest, "Грудь должна оставаться видимой под бюстгальтером")
+		TEST_ASSERT(chest.layer < bra_overlay.layer, "При Always visible грудь перекрывает бюстгальтер [variant]")
+		if(variant == "New")
+			var/mutable_appearance/nipples = find_exposed_overlay(human, "nipples_")
+			TEST_ASSERT_EQUAL(nipples?.layer, chest.layer, "Дополнительный спрайт груди должен оставаться под бельём")
+
+		TEST_ASSERT(human.equip_to_slot_if_possible(shirt, ITEM_SLOT_SHIRT, bypass_equip_delay_self = TRUE), "Футболка должна надеваться вместе с бюстгальтером")
+		TEST_ASSERT(human.equip_to_slot_if_possible(jumpsuit, ITEM_SLOT_ICLOTHING, bypass_equip_delay_self = TRUE), "Комбинезон должен надеваться поверх футболки")
+		TEST_ASSERT(human.equip_to_slot_if_possible(coat, ITEM_SLOT_OCLOTHING, bypass_equip_delay_self = TRUE), "Халат должен надеваться поверх комбинезона")
+		human.regenerate_icons()
+		check_visible_pair(human)
+
+		var/obj/item/organ/genital/breasts/breasts = human.getorganslot(ORGAN_SLOT_BREASTS)
+		breasts.toggle_visibility(GEN_VISIBLE_NO_CLOTHES)
+		TEST_ASSERT_NULL(find_exposed_overlay(human, "breasts_"), "Одежда должна скрывать грудь после отключения Always visible")
+		TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "Бюстгальтер не должен оставаться поверх одежды при выключении Always visible")
+		breasts.toggle_visibility(GEN_VISIBLE_ALWAYS)
+		check_visible_pair(human)
+		TEST_ASSERT(human.dropItemToGround(coat), "Халат должен сниматься")
+		TEST_ASSERT(human.dropItemToGround(jumpsuit), "Комбинезон должен сниматься")
+		TEST_ASSERT(human.dropItemToGround(shirt), "Футболка должна сниматься")
+		TEST_ASSERT(human.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING, bypass_equip_delay_self = TRUE), "Форма должна надеваться поверх белья")
+		TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "Форма с HIDEUNDERWEAR должна скрывать бюстгальтер")
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_EQUAL(chest?.layer, -GENITALS_EXPOSED_LAYER, "Скрытое бельё не должно менять видимость груди")
+		TEST_ASSERT(human.dropItemToGround(uniform), "Форма должна сниматься")
+		TEST_ASSERT_NOTNULL(human.overlays_standing[TOP_LAYER], "После снятия формы бюстгальтер должен появиться сразу")
+		TEST_ASSERT(human.equip_to_slot_if_possible(dress, ITEM_SLOT_OCLOTHING, bypass_equip_delay_self = TRUE), "Платье должно надеваться поверх белья")
+		TEST_ASSERT_NULL(human.overlays_standing[TOP_LAYER], "Платье с HIDEUNDERWEAR должно скрывать бюстгальтер")
+		TEST_ASSERT(human.dropItemToGround(dress), "Платье должно сниматься")
+		bra_overlay = human.overlays_standing[TOP_LAYER]
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT(chest && bra_overlay && chest.layer < bra_overlay.layer, "После снятия платья бюстгальтер должен сразу появиться поверх груди")
+		TEST_ASSERT(human.dropItemToGround(top), "Бюстгальтер должен сниматься")
+		chest = find_exposed_overlay(human, "breasts_")
+		TEST_ASSERT_EQUAL(chest?.layer, -GENITALS_EXPOSED_LAYER, "Снятие бюстгальтера должно вернуть исходный слой груди")
+
+/datum/unit_test/adjustable_bra_layers/proc/check_visible_pair(mob/living/carbon/human/human)
+	var/mutable_appearance/chest = find_exposed_overlay(human, "breasts_")
+	var/mutable_appearance/bra = human.overlays_standing[TOP_LAYER]
+	TEST_ASSERT(chest && bra && chest.layer < bra.layer, "Бюстгальтер должен быть виден поверх груди")
+	for(var/clothing_layer in list(SHIRT_LAYER, UNIFORM_LAYER, SUIT_LAYER))
+		var/mutable_appearance/clothing = human.overlays_standing[clothing_layer]
+		TEST_ASSERT(clothing && clothing.layer < chest.layer, "При Always visible одежда на слое [clothing_layer] не должна перекрывать грудь с бюстгальтером")
+
+/datum/unit_test/adjustable_bra_layers/proc/find_exposed_overlay(mob/living/carbon/human/human, prefix)
+	for(var/mutable_appearance/overlay as anything in human.overlays_standing[GENITALS_EXPOSED_LAYER])
+		if(findtext(overlay.icon_state, prefix) == 1)
+			return overlay
+
 /datum/unit_test/shirt_top_hardspace/Run()
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
 	var/obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra/top = allocate(/obj/item/clothing/underwear/shirt/adjustable/bra/hardspace_bra)

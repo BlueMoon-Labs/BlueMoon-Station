@@ -572,6 +572,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			// While still keeping the option to render them underneath the clothing when needed
 			if(layers_num[layer] == GENITALS_FRONT_LAYER && should_promote)
 				genital_overlay.layer = -GENITALS_EXPOSED_LAYER
+				if(G.slot == ORGAN_SLOT_BREASTS && show_bra_over_clothes())
+					genital_overlay.layer = -EXPOSED_BREASTS_LAYER
 				dna.species.update_overlay_by_key(mutant_string, src, genital_overlay)
 				LAZYADD(fully_exposed, genital_overlay)
 				if(has_emissive_part(dna.features, G.slot))
@@ -579,7 +581,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					LAZYADD(fully_exposed, genital_emissive)
 				// BLUEMOON ADD
 				if(nipples_overlay)
-					nipples_overlay.layer = -GENITALS_EXPOSED_LAYER
+					nipples_overlay.layer = genital_overlay.layer
 					LAZYADD(fully_exposed, nipples_overlay)
 					if(has_emissive_part(dna.features, G.slot))
 						LAZYADD(fully_exposed, emissive_copy(nipples_overlay, offset_spokesman = src))
