@@ -417,6 +417,12 @@
 			if(is_cleanable(E))
 				qdel(E)
 
+/mob/living/carbon/proc/wash_pepper_residue()
+	if(!fullscreens[/atom/movable/screen/fullscreen/scaled/pepper_residue])
+		return
+	clear_fullscreen(/atom/movable/screen/fullscreen/scaled/pepper_residue, 0.5 SECONDS)
+	to_chat(src, span_notice("Вы смыли перцовую смесь. Оптика снова чистая."))
+
 /obj/machinery/shower/proc/wash_mob(mob/living/L)
 	SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
 	L.clear_fingerprints()
@@ -427,6 +433,7 @@
 	SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "shower", /datum/mood_event/nice_shower)
 	if(iscarbon(L))
 		var/mob/living/carbon/M = L
+		M.wash_pepper_residue()
 		. = TRUE
 		check_heat(M)
 		for(var/obj/item/I in M.held_items)
@@ -646,6 +653,8 @@
 	user.visible_message("<span class='notice'>[user] washes [user.ru_ego()] [washing_face ? "face" : "hands"] using [src].</span>", \
 						"<span class='notice'>You wash your [washing_face ? "face" : "hands"] using [src].</span>")
 	if(washing_face)
+		var/mob/living/carbon/washed_user = user
+		washed_user.wash_pepper_residue()
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
 			H.clean_lips() //Washes off lipstick
