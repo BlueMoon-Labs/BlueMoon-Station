@@ -71,7 +71,7 @@
 	icon_state = "ataraxia_mask"
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/maskhalt)
+	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'sound/voice/complionator/justice.ogg',
 		'sound/voice/complionator/halt.ogg',
@@ -79,7 +79,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ataraxia_mask/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/maskhalt))
-		use_hailer(user)
+		return use_hailer(user)
 	return ..()
 
 /obj/item/clothing/mask/gas/syndicate/ataraxia_mask/verb/maskhalt()
@@ -251,7 +251,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	icon_state = "hahun_mask"
 	item_state = "hahun_mask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/masktakedown)
+	actions_types = list(/datum/action/item_action/masktakedown, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'modular_bluemoon/sound/effects/hahun_halt.ogg',
 		'modular_bluemoon/sound/effects/hahun_dontmove.ogg',
@@ -261,7 +261,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/masktakedown))
-		masktakedown()
+		return masktakedown()
+	return ..()
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/verb/masktakedown()
 	set category = "Object"
@@ -373,10 +374,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/adjust)
-	visor_flags = BLOCK_GAS_SMOKE_EFFECT|ALLOWINTERNALS
-	visor_flags_cover = MASKCOVERSMOUTH
-	visor_flags_inv = HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
 	always_reskinnable = TRUE
 	unique_reskin = list(
 		"Officer" = list(RESKIN_ICON_STATE = "syndicate_officer"),
@@ -385,34 +382,3 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 		"Cyber Circle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_circle"),
 		"Cyber Triangle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_triangle")
 	)
-
-/obj/item/clothing/mask/gas/syndicate/officer/attack_self(mob/user)
-	. = ..()
-	if(!user.is_holding(src))
-		return adjustmask(user)
-	// Регулировка запасной маски в руке не должна отключать баллон надетой маски.
-	if(user.incapacitated() || !adjustmask())
-		return FALSE
-	user.update_inv_hands()
-	update_action_buttons()
-	return TRUE
-
-/obj/item/clothing/mask/gas/syndicate/officer/adjustmask(mob/living/user)
-	. = ..()
-	if(!. || mask_adjusted || !current_skin)
-		return
-	// При закрытии родитель возвращает начальный спрайт независимо от выбранного скина.
-	icon_state = unique_reskin[current_skin][RESKIN_ICON_STATE]
-	if(user)
-		update_slot_icon()
-		update_action_buttons()
-
-/obj/item/clothing/mask/gas/syndicate/officer/reskin_obj(mob/user)
-	. = ..()
-	if(mask_adjusted)
-		icon_state = "[icon_state]_up"
-	update_action_buttons()
-	if(ismob(loc))
-		var/mob/owner = loc
-		if(owner.is_holding(src))
-			owner.update_inv_hands()

@@ -653,7 +653,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "syndicate_cool"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/maskhalt)
+	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'modular_bluemoon/fluffs/code/modules/catcrin/sounds/misc/catcrin_halt0.ogg',
 		'modular_bluemoon/fluffs/code/modules/catcrin/sounds/misc/catcrin_halt1.ogg',
@@ -663,8 +663,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/maskhalt))
-		maskhalt()
-	..()
+		return maskhalt()
+	return ..()
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/verb/maskhalt()
 	set category = "Object"
