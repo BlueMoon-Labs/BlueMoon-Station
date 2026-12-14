@@ -63,8 +63,9 @@ OpenCode объединяет инструкции без автоматичес
 | Цель | Windows PowerShell/CMD | Bash/Linux |
 | --- | --- | --- |
 | Справка build | `tools\build\build.bat --help` | `tools/build/build --help` |
-| Проверочная компиляция DM | `tools\build\build.bat dm -DLOWMEMORYMODE` | `tools/build/build dm -DLOWMEMORYMODE` |
-| Полная финальная сборка по явному запросу | `tools\build\build.bat` | `tools/build/build` |
+| Статический анализ DM (DreamChecker в `PATH`) | `dreamchecker -e tgstation.dme` | `dreamchecker -e tgstation.dme` |
+| Сборка после правок DM (Runtime Station) | `tools\build\build.bat dm -DLOWMEMORYMODE` | `tools/build/build dm -DLOWMEMORYMODE` |
+| Полная сборка по запросу, включая TGUI и шрифт | `tools\build\build.bat` | `tools/build/build` |
 | Только TGUI и шрифт | `tools\build\build.bat tgui tg-font` | `tools/build/build tgui tg-font` |
 | Frontend ESLint + tsc + Jest | `tools\build\build.bat --ci lint` | `tools/build/build --ci lint` |
 | Выбранные тесты на готовой сборке | `tools\build\build.bat dm-test-run --prebuilt --unit-test-profile=hermetic --test-list=<file>` | `tools/build/build dm-test-run --prebuilt --unit-test-profile=hermetic --test-list=<file>` |
@@ -72,7 +73,15 @@ OpenCode объединяет инструкции без автоматичес
 | NanoMap | `tools\build\build.bat nanomaps` | `tools/build/build nanomaps` |
 | Bootstrap Python | `tools\bootstrap\python.bat <args>` | `tools/bootstrap/python <args>` |
 
-Для локальной проверочной компиляции используйте `-DLOWMEMORYMODE`, если пользователь явно не указал иное в текущем диалоге. После успешной компиляции оставьте `tgstation.dmb` и `tgstation.rsc` в рабочей папке. Не создавайте дополнительные копии проекта или сборки ради проверки.
+### Проверка изменений DM
+
+1. По ходу работы используйте DreamChecker для быстрой проверки. Он проверяет в том числе [аннотации SpacemanDMM](../code/__DEFINES/spaceman_dmm.dm), например `SHOULD_CALL_PARENT` и `SHOULD_NOT_SLEEP`.
+2. После последней правки DM-кода или включений `tgstation.dme` запустите DreamChecker, если он ещё не проверял текущие исходники. Затем один раз вызовите штатную сборку DM. При недоступности одного инструмента выполните доступную проверку и сообщите о пропуске. Исправив ошибки, повторите затронутые проверки.
+3. По умолчанию используйте `-DLOWMEMORYMODE`. Этот флаг [выбирает Runtime Station](../code/_compile_options.dm). Если пользователь запросил другой профиль или полную сборку, сразу используйте запрошенный вариант. Оставьте `tgstation.dmb` и `tgstation.rsc` в корне проекта. Запускайте игровой сервер через `server` только по запросу пользователя.
+
+[Цель `dm`](../tools/build/build.js) через Node.js [вызывает компилятор BYOND](../tools/build/lib/byond.js), когда нужна пересборка. При `Skipping 'dm' (up to date)` укажите, что сборщик использовал актуальные файлы. При успешной компиляции достаточно указать профиль, число ошибок и предупреждений. При сбое сохраните код возврата и изучите полный лог.
+
+### Локальные тесты и другие проверки
 
 Для локальных DM-тестов проверьте наличие и актуальность тестовой сборки нужного профиля. `--prebuilt` отключает пересборку, но не проверяет соответствие исходникам. Если подходящей сборки нет, укажите пропуск прогона и выполните доступные проверки. Подробности приведены в [правилах DM-тестов](../code/modules/unit_tests/AGENTS.md).
 
@@ -104,7 +113,7 @@ tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
 
 На Windows используйте `.bat`-вариант. `--why <path>` помогает найти пользователя ассета; `--states` — эвристика, а не доказательство отсутствия динамического использования. Скрипты Bash `check_grep.sh`, `check_filedirs.sh` и `check_changelogs.sh` требуют Bash и соответствующих Unix-инструментов; PowerShell не является их интерпретатором.
 
-Для DreamChecker CI устанавливает закреплённый инструмент и выполняет `dreamchecker -e tgstation.dme` (в CI бинарник находится в домашнем каталоге). Перед прямой DM-компиляцией/DreamChecker на чистом дереве могут потребоваться сгенерированные ресурсы; штатная сборка знает зависимости. Если разрешения не позволяют подготовку/компиляцию, укажите ограничение вместо изменения проекта ради обхода.
+В [CI](../.github/workflows/ci_suite.yml) закреплённая версия DreamChecker запускается из домашнего каталога. На чистом дереве для анализа могут потребоваться сгенерированные ресурсы. Если их не хватает, подготовьте их штатными целями сборки и повторите анализ.
 
 ## Достаточность проверки
 
@@ -116,9 +125,9 @@ SQL-схема 5.14 хранит `achievements.value` как `MEDIUMTEXT` для
 | Изменение | Что подтвердить |
 | --- | --- |
 | Инструкции/документация | Ссылки и пути существуют, примеры соответствуют скриптам, LF/UTF-8, нет лишних изменений; игровой мир не нужен |
-| DM-поведение | Типы/override/жизненный цикл, регистрация файла, связанные регрессионные тесты; compile/DreamChecker при доступности |
+| DM-поведение | Типы, переопределения, жизненный цикл, регистрация файла, связанные регрессионные тесты, [DreamChecker и сборка DM](#проверка-изменений-dm) |
 | Подсистема/оптимизация | Дополнительно resume/yield, очистка участника, пустая очередь, запуск мира; для заявления об ускорении — сопоставимые замеры |
-| TGUI | Затронутый ESLint, tsc, связанные Jest, production build; визуальное/игровое поведение проверяется отдельно |
+| TGUI | ESLint для затронутых файлов, tsc, связанные тесты Jest и production-сборка клиента. Проверки DM нужны при изменении серверного кода. Визуальное и игровое поведение проверяется отдельно |
 | Карта/ассеты | MapMerge/TGM, maplint или asset_lint, пути/состояния; JSON и загрузка станции, если затронута; актуальность NanoMap |
 | SQL | Обе начальные схемы в пустых временных БД и миграция копии старой БД; версии в DM/CI/installer |
 | Инструмент/CI | Собственные тесты затронутого инструмента, переносимость, exit code; workflow и его доверительные границы |
