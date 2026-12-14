@@ -178,6 +178,13 @@
 /atom/movable/screen/fullscreen/scaled/scope
 	icon_state = "scope"
 
+/atom/movable/screen/fullscreen/scaled/pepper_residue
+	icon = 'icons/screen/fullscreen/pepper_residue.dmi'
+	icon_state = "pepper"
+	layer = UI_DAMAGE_LAYER
+	severity_min = 1
+	severity_max = 1
+
 /atom/movable/screen/fullscreen/scaled/brute
 	icon_state = "brutedamageoverlay"
 	layer = UI_DAMAGE_LAYER

@@ -78,14 +78,8 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		GLOB.mutant_overlays_cache.Cut(1, MUTANT_OVERLAY_CACHE_EVICT + 1)
 
 /mob/living/carbon/human/proc/generate_accessory_cache_key(mutable_appearance/accessory_overlay, datum/overlay_effect/effect_datum)
-	return "[accessory_overlay?.icon]|[accessory_overlay?.icon_state]|[effect_datum?.type]|[effect_datum?.color]|[effect_datum?.need_use_color]"
-
-/mob/living/carbon/human/proc/get_overlay_from_cache(key)
-	return GLOB.mutant_overlays_cache[key]
-
-/mob/living/carbon/human/proc/write_overlay_icon_in_GLOB_cache(icon/overlayed_icon, cache_key)
-	GLOB.mutant_overlays_cache[cache_key] = overlayed_icon
-	clear_old_cache_if_it_need()
+	// У слоёв из редактора одинаковое текстовое имя и пустой icon_state.
+	return "\ref[accessory_overlay.icon]|[accessory_overlay.icon_state]|[effect_datum.type]|[effect_datum.color]|[effect_datum.need_use_color]"
 
 //---MARK: HUMAN PROCS
 /mob/living/carbon/human
@@ -111,11 +105,15 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	var/datum/overlay_effect/effect_datum = overlay_params[OVERLAYS_EFFECT_DATUM_INDEX]
 	var/layer_name = overlay_params[OVERLAYS_LAYER_NAME_KEY_INDEX]
 	var/cache_list_key = generate_accessory_cache_key(accessory_overlay, effect_datum)
-	var/icon/template = get_overlay_from_cache(cache_list_key)
-
-	if(!template)
+	var/list/cached = GLOB.mutant_overlays_cache[cache_list_key]
+	var/icon/template
+	if(cached && cached[1] == accessory_overlay.icon)
+		template = cached[2]
+	else
 		template = fcopy_rsc(get_overlayed_icon(icon(accessory_overlay.icon, accessory_overlay.icon_state), effect_datum))
-		write_overlay_icon_in_GLOB_cache(template, cache_list_key)
+		// Держим исходный ресурс до вытеснения записи, чтобы BYOND не переиспользовал его ссылку.
+		GLOB.mutant_overlays_cache[cache_list_key] = list(accessory_overlay.icon, template)
+		clear_old_cache_if_it_need()
 
 	var/MA_layer = accessory_overlay.layer
 	var/layer_bump = GLOB.mutant_overlay_layer_bumps[layer_name]
