@@ -41,7 +41,7 @@
 	..()
 	return owner == C
 
-/obj/item/bodypart/vox_tail/drop_limb(special, dismembered)
+/obj/item/bodypart/vox_tail/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/human/old_owner = owner
 	reset_wagging() // Bluemoon ADD: The parent redraws after detaching.
 	. = ..()
