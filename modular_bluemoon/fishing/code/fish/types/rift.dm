@@ -644,7 +644,7 @@
 		screeched.adjust_eye_blur(affect_time)
 		if(iscarbon(screeched))
 			var/mob/living/carbon/carbon_screeched = screeched
-			carbon_screeched.vomit(MOB_VOMIT_MESSAGE)
+			carbon_screeched.vomit(vomit_type = VOMIT_PURPLE)
 			carbon_screeched.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10)
 
 	var/affected = 0

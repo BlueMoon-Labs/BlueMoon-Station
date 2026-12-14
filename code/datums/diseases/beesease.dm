@@ -14,10 +14,14 @@
 
 /datum/disease/beesease/stage_act()
 	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
+		return
 	switch(stage)
-		if(2) //also changes say, see say.dm
+		if(2)
 			if(prob(2))
-				to_chat(affected_mob, "<span class='notice'>Вы чувствуете мёд во рту.</span>")
+				to_chat(affected_mob, span_notice("Вы чувствуете во рту привкус мёда."))
+			if(stage == max_stages && prob(1))
+				affected_mob.audible_message(span_notice("Где-то поблизости жужжит пчела."), hearing_distance = 2, self_message = span_notice("У вас в животе что-то тихонько жужжит."))
 		if(3)
 			if(prob(10))
 				to_chat(affected_mob, "<span class='notice'>Ваш живот урчит.</span>")

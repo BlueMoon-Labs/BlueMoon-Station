@@ -187,6 +187,11 @@
 		var/mob/living/carbon/human/H = user
 		if(isflyperson(H))
 			playsound(get_turf(src), 'sound/items/drink.ogg', 50, 1) //slurp
+			for(var/datum/component/infective/infection in GetComponents(/datum/component/infective))
+				var/datum/disease/nebula_nausea/disease = locate() in infection.diseases
+				if(disease)
+					H.ForceContractDisease(disease)
+					break
 			H.visible_message("<span class='alert'>[H] extends a small proboscis into the vomit pool, sucking it with a slurping sound.</span>")
 			if(reagents)
 				for(var/datum/reagent/consumable/R in reagents.reagent_list)

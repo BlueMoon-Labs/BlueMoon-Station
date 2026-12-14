@@ -3,8 +3,8 @@
 	name = "Parasitic Infection"
 	max_stages = 4
 	cure_text = "Хирургическое удаление печени."
-	agent = "Употребление живых паразитов"
-	spread_text = "Не биологический"
+	agent = "Печёночный паразит"
+	spread_text = "При употреблении сырых морепродуктов"
 	viable_mobtypes = list(/mob/living/carbon/human)
 	permeability_mod = 1
 	desc = "Если не лечить, субъект будет пассивно терять питательные вещества, а в конце концов потеряет печень."
@@ -15,8 +15,8 @@
 	bypasses_immunity = TRUE
 
 /datum/disease/parasite/stage_act()
-	. = ..()
-	if(!.)
+	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 
 	switch(stage)
@@ -40,11 +40,14 @@
 						to_chat(affected_mob, span_warning("Кажется, тело быстро теряет вес!"))
 					affected_mob.adjust_nutrition(-12)
 				else
-					to_chat(affected_mob, span_warning("Вы чувствуете себя намного, НАМНОГО легче!"))
+					to_chat(affected_mob, span_warning("Вы чувствуете себя намного НАМНОГО легче!"))
 					affected_mob.vomit(20, TRUE)
 					var/obj/item/organ/liver/affected_liver = affected_mob.getorganslot(ORGAN_SLOT_LIVER)
-					if(affected_liver)
-						affected_liver.Remove(affected_mob)
-						affected_liver.forceMove(get_turf(affected_mob))
-					cure()
+					if(!affected_liver)
+						cure(FALSE)
+						return FALSE
+					// При удалении печени болезнь снимается и теряет ссылку на пациента.
+					var/turf/drop_turf = get_turf(affected_mob)
+					affected_liver.Remove()
+					affected_liver.forceMove(drop_turf)
 					return FALSE

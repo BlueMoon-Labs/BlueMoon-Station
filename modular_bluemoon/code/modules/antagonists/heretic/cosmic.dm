@@ -415,6 +415,16 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 			best_distance = distance
 			. = star
 
+// После рывка оставляем одну лужу без дополнительного оглушения и потери реагентов.
+/datum/eldritch_knowledge/base_cosmic/proc/nebula_sickness(mob/living/victim)
+	if(QDELETED(victim) || !iscarbon(victim) || victim.stat == DEAD || !isturf(victim.loc))
+		return
+	if(HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM) || HAS_TRAIT(victim, TRAIT_NOHUNGER))
+		return
+	var/turf/landing = victim.loc
+	landing.add_vomit_floor(victim, VOMIT_NEBULA, purge_ratio = 0)
+	victim.visible_message(span_warning("[victim] откашливает мерцающую туманность!"), span_warning("От резкого рывка вас мутит. Вы откашливаете россыпь звёзд."))
+
 /datum/eldritch_knowledge/base_cosmic/proc/mark_pull(mob/living/victim)
 	if(QDELETED(victim) || victim.stat == DEAD || !isturf(victim.loc))
 		return FALSE
@@ -425,6 +435,8 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 		return FALSE
 	var/obj/effect/temp_visual/heretic_vfx/thread/pull = heretic_vfx_thread(from, star, heretic_path_ink(PATH_COSMIC), HERETIC_COSMIC_PULL_FLASH)
 	pull?.reel(HERETIC_COSMIC_PULL_FLASH)
+	if(victim.loc != from)
+		nebula_sickness(victim)
 	return TRUE
 
 /datum/eldritch_knowledge/base_cosmic/proc/leash_holds(mob/living/holder, mob/living/victim)
@@ -529,6 +541,7 @@ GLOBAL_LIST_INIT(heretic_cosmic_thread_sounds, list(
 	if(!orbit || QDELETED(orbit))
 		return FALSE
 	log_combat(user, victim, "выводит на звёздную орбиту")
+	nebula_sickness(victim)
 	return TRUE
 
 /datum/eldritch_knowledge/base_cosmic/proc/pull_to_star(mob/living/victim, atom/movable/star)

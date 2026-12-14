@@ -2674,7 +2674,7 @@
 			var/mob/living/body = usr?.mind?.current
 			if(isliving(body))
 				message_admins("[usr.ckey]/[body.real_name] [ADMIN_FLW(body)][body.stat == DEAD ? " (DEAD)" : ""] меняет Non-Con с [old_value] на [new_value].")
-				log_admin("[usr.ckey]/[body.real_name][body.stat == DEAD ? " (DEAD)" : ""] меняет Non-Con с [old_value] на [new_value].")
+				log_game("[usr.ckey]/[body.real_name][body.stat == DEAD ? " (DEAD)" : ""] меняет Non-Con с [old_value] на [new_value].")
 				body.balloon_alert_to_viewers("Non-Con: [old_value] -> [new_value]")
 
 /datum/character_setup/proc/set_part_color(list/params)

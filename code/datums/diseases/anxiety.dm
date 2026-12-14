@@ -13,12 +13,19 @@
 
 /datum/disease/anxiety/stage_act()
 	..()
-	if(!affected_mob)
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 	switch(stage)
-		if(2) //also changes say, see say.dm
-			if(prob(5))
-				to_chat(affected_mob, "<span class='notice'>Вы чувствуете тревогу.</span>")
+		if(2)
+			if(stage < max_stages)
+				if(prob(5))
+					to_chat(affected_mob, span_notice("Вы чувствуете тревогу."))
+				return
+			if(affected_mob.stat != CONSCIOUS || !prob(1))
+				return
+			to_chat(affected_mob, span_notice("В животе порхают бабочки. Кажется, одна вылетела наружу!"))
+			if(isturf(affected_mob.loc))
+				new /obj/effect/temp_visual/fluttering_butterfly(affected_mob.loc)
 		if(3)
 			if(prob(10))
 				to_chat(affected_mob, "<span class='notice'>Ваш живот трепещет.</span>")
@@ -41,3 +48,14 @@
 				new /mob/living/simple_animal/butterfly(affected_mob.loc)
 				new /mob/living/simple_animal/butterfly(affected_mob.loc)
 	return
+
+/obj/effect/temp_visual/fluttering_butterfly
+	name = "butterfly"
+	icon = 'icons/mob/animal.dmi'
+	icon_state = "butterfly"
+	duration = 2 SECONDS
+
+/obj/effect/temp_visual/fluttering_butterfly/Initialize(mapload)
+	. = ..()
+	color = rgb(rand(100, 255), rand(100, 255), rand(100, 255))
+	animate(src, pixel_x = rand(-16, 16), pixel_y = 32, alpha = 0, time = duration)

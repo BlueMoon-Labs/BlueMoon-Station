@@ -746,20 +746,24 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/proc/add_vomit_floor(mob/living/M, toxvomit = NONE, purge_ratio = 0.1)
 
 	var/obj/effect/decal/cleanable/vomit/V = new /obj/effect/decal/cleanable/vomit(src, M.get_static_viruses())
-	//if the vomit combined, apply toxicity and reagents to the old vomit
-	if (QDELETED(V))
-		V = locate() in src
-	if(!V) //the decal was spawned on a wall or groundless turf and promptly qdeleted.
+	// При слиянии декалей выбираем лужу того же типа, чтобы не затронуть следы Пустотника или засохшую рвоту.
+	if(QDELETED(V))
+		for(var/obj/effect/decal/cleanable/vomit/pool in src)
+			if(pool.type == /obj/effect/decal/cleanable/vomit && !QDELETED(pool))
+				V = pool
+				break
+	if(QDELETED(V))
 		return
-	// Apply the proper icon set based on vomit type
-	if(toxvomit == VOMIT_PURPLE)
-		V.icon_state = "vomitpurp_[pick(1,4)]"
+	if(toxvomit == VOMIT_NEBULA)
+		V.icon_state = "vomitnebula_[rand(1, 4)]"
+	else if(toxvomit == VOMIT_PURPLE)
+		V.icon_state = "vomitpurp_[rand(1, 4)]"
 	else if (toxvomit == VOMIT_TOXIC)
-		V.icon_state = "vomittox_[pick(1,4)]"
+		V.icon_state = "vomittox_[rand(1, 4)]"
 	else if (toxvomit == VOMIT_NANITE)
 		V.name = "metallic slurry"
 		V.desc = "A puddle of metallic slurry that looks vaguely like very fine sand. It almost seems like it's moving..."
-		V.icon_state = "vomitnanite_[pick(1,4)]"
+		V.icon_state = "vomitnanite_[rand(1, 4)]"
 	if (purge_ratio && iscarbon(M))
 		clear_reagents_to_vomit_pool(M, V, purge_ratio)
 

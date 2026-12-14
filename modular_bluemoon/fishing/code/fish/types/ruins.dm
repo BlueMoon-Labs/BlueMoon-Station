@@ -120,7 +120,7 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/human_user = user
 		human_user.setDir(yeet_direction)
-		human_user.vomit(distance = yeet_distance)
+		human_user.vomit(distance = yeet_distance, vomit_type = VOMIT_PURPLE)
 	soulbox.throw_at(get_edge_target_turf(get_turf(user), yeet_direction), yeet_distance, 2, user, spin = TRUE)
 	soulbox.AddElement(/datum/element/haunted, haunt_color = "#124CD5")
 	if(prob(86)) // шанс один из семи остаться

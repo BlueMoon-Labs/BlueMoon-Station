@@ -11,6 +11,8 @@
 
 /datum/disease/cold/stage_act()
 	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
+		return
 	switch(stage)
 		if(2)
 			if(affected_mob.lying && prob(40))  //changed FROM prob(10) until sleeping is fixed

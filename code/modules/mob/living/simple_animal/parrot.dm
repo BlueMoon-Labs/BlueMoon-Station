@@ -1011,15 +1011,25 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	speak_chance = 20
 	spawns_with_headset = TRUE
 	playable_by_ghost = TRUE // как у станционных питомцев: призрак может вселиться через контекстное меню
+	active_without_players = TRUE
+	vocal_bark_id = null
 	/// Callback to save our memory at the end of the round.
 	var/datum/callback/roundend_callback = null
 	var/memory_saved = FALSE
 	var/rounds_survived = 0
 	var/longest_survival = 0
 	var/longest_deathstreak = 0
+	var/tts_voice
+	var/tts_pending = FALSE
+	COOLDOWN_DECLARE(tts_cooldown)
+	COOLDOWN_DECLARE(tts_retry)
 
 /mob/living/simple_animal/parrot/Polly/Initialize(mapload)
 	. = ..() // сначала регистрация в GLOB.simple_animals и выдача вербов, иначе Поли не получает AI
+	// Родитель уже выбрал случайный пол. Вселение игрока голос не меняет.
+	if(!istype(src, /mob/living/simple_animal/parrot/Polly/ghost))
+		tts_voice = gender == FEMALE ? "ru_ekaterina" : "ru_igor"
+		RegisterSignal(src, COMSIG_MOVABLE_QUEUE_BARK, PROC_REF(on_polly_speech))
 	ears = new /obj/item/radio/headset/headset_eng(src)
 	available_channels = list(":e")
 	Read_Memory()
@@ -1036,8 +1046,13 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		roundend_callback = null
 	return ..()
 
-/// Built-in lines plus everything Polly remembered from players.
-/// Voice/pitch metadata is intentionally skipped: this codebase has no TTS subsystem.
+/mob/living/simple_animal/parrot/Polly/sentience_act()
+	// Пул уже пропускает мобов с ckey. После освобождения роли Поли снова нужен ИИ.
+	if(active_without_players && ckey)
+		return
+	return ..()
+
+// Встроенные и запомненные фразы звучат голосом текущего Поли.
 /mob/living/simple_animal/parrot/Polly/proc/get_static_list_of_phrases()
 	// Не static: память Поли перечитывается каждый раунд, кэш первого раунда её перезаписывал бы.
 	var/list/phrases_to_return = list()
@@ -1091,6 +1106,133 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	. = ..()
 	if(. && !client && prob(5) && prob(5) && CONFIG_GET(string/chat_squawk_tag)) //Only the one true bird may speak across dimensions.
 		send2chat(new /datum/tgs_message_content("Поли опять что-то кричит... \"[message]\""), CONFIG_GET(string/chat_squawk_tag))
+
+#define POLLY_TTS_URL "http://127.0.0.1:17843/polly"
+#define POLLY_TTS_TIMEOUT (2 SECONDS)
+#define POLLY_TTS_BACKOFF (30 SECONDS)
+#define POLLY_TTS_MAX_CHARS 160
+#define POLLY_TTS_MAX_BYTES (256 * 1024)
+#define POLLY_TTS_MAX_DURATION (10 SECONDS)
+#define POLLY_TTS_PLAYBACK_RATE 1.4
+
+// Звук выбираем сами, чтобы общий обработчик не запускал барки одновременно с TTS.
+/mob/living/simple_animal/parrot/Polly/proc/on_polly_speech(mob/living/speaker, list/hearers, list/speech_args)
+	SIGNAL_HANDLER
+	if(tts_pending || !COOLDOWN_FINISHED(src, tts_cooldown))
+		return NONE
+	var/retrying = !COOLDOWN_FINISHED(src, tts_retry)
+	var/message = html_decode(speech_args[BARK_SPEECH_MESSAGE])
+	if(!length(message) || (!retrying && length_char(message) > POLLY_TTS_MAX_CHARS))
+		return NONE
+	var/turf/origin = get_turf(src)
+	if(!origin)
+		return NONE
+	var/message_range = speech_args[BARK_SPEECH_RANGE]
+	var/language = speech_args[BARK_SPEECH_LANGUAGE]
+	var/mode = speech_args[BARK_SPEECH_MODE]
+	var/whisper = mode == MODE_WHISPER || mode == MODE_WHISPER_CRIT
+	var/yell = !whisper && say_test(speech_args[BARK_SPEECH_MESSAGE]) == "2"
+	var/distance = message_range * (yell ? BARK_YELL_RANGE_MULTIPLIER : 1)
+	var/list/recipients = list()
+	for(var/mob/living/listener in hearers)
+		if(!polly_hearing_range(listener, origin, distance, language, whisper))
+			continue
+		// Фиксируем пару моб-клиент до ожидания. Новые слушатели старую фразу не получают.
+		recipients[WEAKREF(listener)] = WEAKREF(listener.client)
+	if(!length(recipients))
+		return NONE
+	if(retrying)
+		play_polly_voice(null, recipients, origin, distance, language, whisper, yell)
+		return NONE
+	tts_pending = TRUE
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(request_polly_speech), WEAKREF(src), tts_voice, message, recipients, origin, distance, language, whisper, yell)
+	return NONE
+
+/mob/living/simple_animal/parrot/Polly/proc/polly_hearing_range(mob/living/listener, turf/origin, distance, language, whisper)
+	if(QDELETED(listener) || !listener.client || listener.stat == DEAD || listener.stat == UNCONSCIOUS || listener.audiovisual_redirect)
+		return FALSE
+	if(!client_allows_sound_category(listener.client, "bark") || !resolve_sound_volume(listener.client, "bark"))
+		return FALSE
+	if(!listener.can_hear() || listener.get_hearing_deprivation_strength() || (language && !listener.has_language(language)))
+		return FALSE
+	var/turf/target = get_turf(listener)
+	if(!target || target.z != origin.z)
+		return FALSE
+	// На краю шёпота в hearers есть и те, кому достались только звёздочки.
+	if(whisper)
+		distance = clear_whisper_range(listener, distance)
+	return get_dist(origin, target) <= distance ? distance : 0
+
+/datum/http_request/polly/build_options()
+	// Ограничиваем сам запрос в rust-g, чтобы после таймаута не осталось фоновой записи в файл.
+	return json_encode(list("output_filename" = output_file, "timeout_seconds" = POLLY_TTS_TIMEOUT / (1 SECONDS)))
+
+// Запрос завершается и временный файл удаляется, даже если птицу уже удалили.
+/proc/request_polly_speech(datum/weakref/bird_ref, voice, message, list/recipients, turf/origin, distance, language, whisper, yell)
+	var/path = "tmp/polly_[rustg_generate_uuid_v4()].ogg"
+	var/datum/http_request/polly/request = new
+	request.prepare(RUSTG_HTTP_METHOD_POST, POLLY_TTS_URL, json_encode(list("voice" = voice, "text" = message)), list("Content-Type" = "application/json"), path)
+	request.begin_async()
+	while(!request.is_complete())
+		stoplag()
+	var/datum/http_response/response = request.into_response()
+	var/audio
+	var/duration
+	if(fexists(path))
+		var/size = length(file(path))
+		if(!response.errored && response.status_code == 200 && size > 0 && size <= POLLY_TTS_MAX_BYTES)
+			var/list/headers = list()
+			for(var/header in response.headers)
+				headers[lowertext(header)] = response.headers[header]
+			duration = text2num(headers["x-duration-ms"]) MILLISECONDS
+			if(headers["content-type"] == "audio/ogg" && duration > 0 && duration <= POLLY_TTS_MAX_DURATION && size == text2num(headers["content-length"]))
+				audio = fcopy_rsc(file(path))
+		fdel(path)
+	var/mob/living/simple_animal/parrot/Polly/bird = bird_ref.resolve()
+	if(!bird)
+		return
+	bird.tts_pending = FALSE
+	// 204 означает, что конкретная фраза не подходит для синтеза, но сервис работает.
+	if(response.status_code == 204)
+		return
+	if(audio)
+		COOLDOWN_START(bird, tts_cooldown, duration / POLLY_TTS_PLAYBACK_RATE)
+	else
+		COOLDOWN_START(bird, tts_retry, POLLY_TTS_BACKOFF)
+	bird.play_polly_voice(audio, recipients, origin, distance, language, whisper, yell)
+
+/mob/living/simple_animal/parrot/Polly/proc/play_polly_voice(audio, list/recipients, turf/origin, distance, language, whisper, yell)
+	if(!origin || stat == DEAD)
+		return
+	var/sound/clip
+	if(audio)
+		clip = sound(audio)
+		// В BYOND частота одновременно меняет высоту тона и скорость воспроизведения.
+		clip.frequency = POLLY_TTS_PLAYBACK_RATE
+	else
+		if(!CONFIG_GET(flag/enable_global_barks))
+			return
+		// Локальный звук не меняет vocal_bark и не запускает барки при восстановлении TTS.
+		var/datum/bark/fallback = /datum/bark/banjoc4
+		clip = sound(initial(fallback.soundpath))
+		clip.frequency = BARK_DO_VARY(vocal_pitch, vocal_pitch_range)
+	var/volume = min(100, vocal_volume * (yell ? BARK_YELL_VOLUME_MULTIPLIER : 1))
+	for(var/datum/weakref/listener_ref as anything in recipients)
+		var/mob/living/listener = listener_ref.resolve()
+		var/datum/weakref/client_ref = recipients[listener_ref]
+		if(!listener || listener.client != client_ref?.resolve())
+			continue
+		var/audible_range = polly_hearing_range(listener, origin, distance, language, whisper)
+		if(audible_range)
+			listener.playsound_local(origin, vol = volume, S = clip, max_distance = audible_range + 1, distance_multiplier = 1, sound_id = "bark")
+
+#undef POLLY_TTS_URL
+#undef POLLY_TTS_TIMEOUT
+#undef POLLY_TTS_BACKOFF
+#undef POLLY_TTS_MAX_CHARS
+#undef POLLY_TTS_MAX_BYTES
+#undef POLLY_TTS_MAX_DURATION
+#undef POLLY_TTS_PLAYBACK_RATE
 
 /mob/living/simple_animal/parrot/Polly/death(gibbed)
 	if(!memory_saved)
