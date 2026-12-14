@@ -74,7 +74,7 @@ GLOBAL_LIST_INIT(modular_limb_zones, list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY
 		return
 	if(get_bodypart(zone) != limb)
 		return
-	limb.drop_limb()
+	limb.drop_limb(voluntary = TRUE)
 	update_equipment_speed_mods()
 	modular_limb_message(user, "ловко отсоединяет", "ловко отсоединяете", "у", zone)
 

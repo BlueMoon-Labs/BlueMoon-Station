@@ -213,9 +213,9 @@ GLOBAL_LIST_INIT(onelife_death_forms, init_onelife_death_forms())
 		return
 	return ..()
 
-/obj/item/bodypart/drop_limb(special, dismembered)
+/obj/item/bodypart/drop_limb(special, dismembered, voluntary)
 	var/destroy_limb = FALSE
-	if(!special && owner && HAS_TRAIT(owner, TRAIT_ONELIFE) && !is_pseudopart)
+	if(!special && !voluntary && owner && HAS_TRAIT(owner, TRAIT_ONELIFE) && !is_pseudopart)
 		destroy_limb = TRUE
 	. = ..()
 	if(destroy_limb && !QDELETED(src))
