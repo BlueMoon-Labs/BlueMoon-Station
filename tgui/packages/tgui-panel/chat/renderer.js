@@ -483,7 +483,7 @@ export class ChatRenderer {
     const compiled = compileHighlightSets(sets);
     this.highlightSoundEnabled = compiled.some(set => set.sound);
     const signature = compiled
-      .map(set => `${set.regex}/${set.color}/${set.speechOnly}`)
+      .map(set => `${set.regex}/${set.color}/${set.speechOnly}/${set.messageOnly}`)
       .join('\n');
     this.highlightSets = compiled;
     if (signature !== this.highlightSignature) {

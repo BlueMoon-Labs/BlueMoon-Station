@@ -256,7 +256,7 @@
 										var/list/major_entries = list()
 										for(var/datum/data/crime/c in R.fields["ma_crim"])
 											major_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
-										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
+										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", R.formatted_notes(), 100))
 										to_chat(usr, examine_box("Записи СБ: [html_encode(R.fields["name"])]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
@@ -372,7 +372,7 @@
 				"ДНК" = examine_record_text(R.fields["b_dna"]),
 				"Незнач. ограничения" = "[examine_record_text(R.fields["mi_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["mi_dis_d"]))]",
 				"Серьёзные ограничения" = "[examine_record_text(R.fields["ma_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["ma_dis_d"]))]",
-				"Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
+				"Заметки" = examine_spoiler("Показать", R.formatted_notes(), 100))
 			to_chat(usr, examine_box("Медицинская запись", "<div class='examine_medical_record'>[examine_table(record_rows)]</div><div class='examine_record_actions'><a href='?src=[UID()];medrecordComment=`'>\[Просмотреть комментарии\]</a></div>"))
 
 	if(href_list["medrecordComment"])
@@ -891,7 +891,7 @@
 /// and their twelve get_bodypart() scans.
 /mob/living/carbon/human/proc/get_healthdoll_cache_key(ui_style)
 	if(stat == DEAD)
-		return "dead"
+		return get_bodypart(BODY_ZONE_TAIL) ? "dead-vox-tail" : "dead" // Bluemoon EDIT
 	var/hide_damage = (hal_screwyhud == SCREWYHUD_HEALTHY)
 	var/list/limb_states = list()
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
@@ -907,6 +907,10 @@
 		var/icon_num = hide_damage ? 0 : limb.get_healthdoll_state()
 		if(istype(limb, /obj/item/bodypart/l_leg/naga_tail))
 			continue
+		if(istype(limb, /obj/item/bodypart/vox_tail)) // Bluemoon ADD
+			var/obj/item/bodypart/vox_tail/tail = limb
+			. += tail.get_doll_overlay(hide_damage)
+			continue
 		if(icon_num)
 			. += get_healthdoll_appearance(doll_icons, "[limb.body_zone][icon_num]")
 	for(var/zone in get_missing_limbs())
@@ -914,6 +918,8 @@
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]6")
 	for(var/zone in get_disabled_limbs())
+		if(zone == BODY_ZONE_TAIL) // Bluemoon ADD: Draw the disabled tail through the tail-specific overlay above.
+			continue
 		if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) && (zone == BODY_ZONE_L_LEG || zone == BODY_ZONE_R_LEG))
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]7")
@@ -927,6 +933,8 @@
 	// сдвинулась с прошлого вызова, перерисовывать нечего.
 	var/stamina_amount = getStaminaLoss()
 	var/hud_signature = "[health];[maxHealth];[stamina_amount];[stat];[hal_screwyhud];[hud_used.ui_style]"
+	if(isvox(src)) // Bluemoon ADD: Losing a healthy tail does not change the total health signature.
+		hud_signature += ";[get_vox_tail_hud_state()]"
 	//пустой doll_cache_key = хелсдолл только что создан (пересборка HUD) и обязан
 	//быть отрисован, даже если цифры не менялись
 	var/atom/movable/screen/healthdoll/existing_doll = hud_used.healthdoll
@@ -976,6 +984,9 @@
 				else
 					doll.icon = HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) ? NAGA_DOLL_ICON : ui_style_modular(hud_used.ui_style, "health")
 					doll.icon_state = "healthdoll_DEAD"
+					var/obj/item/bodypart/vox_tail/tail = get_bodypart(BODY_ZONE_TAIL) // Bluemoon ADD
+					if(istype(tail))
+						doll.add_overlay(tail.get_doll_overlay(dead = TRUE))
 
 		hud_used.staminas?.update_icon_state()
 		hud_used.staminabuffer?.mark_dirty()

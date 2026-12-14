@@ -90,6 +90,30 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/my_
 #undef TRANSFER_ATOM_VAR
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+/obj/item/modkit/orbital_crossbow
+	name = "Orbital Crossbow ModKit"
+	desc = "Набор для оформления MCR-01, MCR-01 Disabler или Vanguard MCR-01 Lance в виде большого энергетического арбалета с белым крестом госпитальеров."
+	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
+	icon_state = "kitsuitcase"
+	fromitem = list(/obj/item/gun/microfusion/mcr01, /obj/item/gun/microfusion/mcr01/disabler, /obj/item/gun/microfusion/mcr01/advanced/vanguard_sniper)
+
+// Меняем только внешний вид, чтобы сохранить тип МКР и установленные модули.
+/obj/item/modkit/orbital_crossbow/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	if(!proximity_flag || QDELETED(target))
+		return
+	if(!(target.type in fromitem))
+		to_chat(user, span_warning("Набор подходит только для MCR-01, MCR-01 Disabler и Vanguard MCR-01 Lance."))
+		return
+	var/obj/item/gun/microfusion/mcr01/rifle = target
+	if(rifle.icon_state == "orbital_crossbow")
+		to_chat(user, span_warning("Арбалет уже оформлен в стиле госпитальеров."))
+		return
+	rifle.icon_state = "orbital_crossbow"
+	rifle.item_state = rifle.icon_state
+	rifle.update_appearance()
+	to_chat(user, span_notice("Теперь [rifle] выглядит как энергетический арбалет госпитальеров."))
+	qdel(src)
+
 /obj/item/modkit/Kovac_Kit
 	name = "Kovac Gun Kit"
 	desc = "A modkit for making a Enforcer Gun into a Kovac Gun."

@@ -5,7 +5,8 @@ import { Button, Flex, Section } from 'tgui/components';
 import { useSettings } from '../settings/hooks';
 import { useEmotes } from './hooks';
 
-const emoteColors = { 1: 'blue', 2: 'purple', 3: 'orange' };
+const SPEECH_MANNER = 5;
+const emoteColors = { 1: 'blue', 2: 'purple', 3: 'orange', [SPEECH_MANNER]: 'teal' };
 
 export const EmotePanel = () => {
   const { list, order, revision, slot, syncEnabled } = useEmotes();
@@ -130,8 +131,10 @@ export const EmotePanel = () => {
         onLostPointerCapture={cancelDrag}>
         {names.map(name => {
           const { type, key, message_override, message } = list[name];
-          const tooltip = type === 3 ? `"${message}"`
-            : type === 2 ? `*${key} | "${message_override}"` : `*${key}`;
+          const tooltip = type === SPEECH_MANNER
+            ? `Манера речи «${message}». Нажмите ещё раз, чтобы говорить как обычно.`
+            : type === 3 ? `"${message}"`
+              : type === 2 ? `*${key} | "${message_override}"` : `*${key}`;
           return (
             <Flex.Item mx={0.5} mt={1} key={name}>
               <Button
@@ -161,6 +164,7 @@ export const EmotePanel = () => {
           <Button
             icon="plus"
             color="green"
+            tooltip="Добавить эмоцию или манеру речи"
             onClick={() => sendMessage({ type: 'emotes/create' })}
           />
           <Button

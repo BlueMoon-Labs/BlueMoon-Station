@@ -110,7 +110,7 @@
 		pain_stam_pct = pain_stam_pct,\
 		embed_chance_turf_mod = embed_chance_turf_mod)
 
-	return TRUE
+	return COMPONENT_MOVABLE_IMPACT_EMBEDDED // Bluemoon EDIT
 
 /// We need the hit_zone if we're embedding into a human, so this proc only handles if we're embedding into a turf
 /datum/element/embed/proc/checkEmbedOther(obj/item/weapon, turf/closed/hit, datum/thrownthing/throwingdatum, forced=FALSE)

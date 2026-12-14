@@ -1,13 +1,4 @@
-#define SPECIES_VOX		"vox"
-
-///Костыли. Морда невидима, как и хвост, который изначально привязан к телу.
-/datum/sprite_accessory/tails/mam_tails/vox
-	name = "Vox"
-	icon_state = "vox_tail"
-	icon = 'modular_bluemoon/kovac_shitcode/icons/species/vox_body.dmi'
-	color_src = MUTCOLORS
-	recommended_species = list("vox")
-
+///Костыль: морда уже нарисована на голове. // Bluemoon EDIT: Хвост вынесен в модуль спрайтов вокса.
 /datum/sprite_accessory/snouts/mam_snouts/vox
 	name = "Vox"
 	icon_state = "vox_snout"
@@ -22,29 +13,16 @@
 	name = "vox lungs"
 	desc = "A regular Vox usually needs nitrogen instead of oxygen."
 	icon_state = "vox_lungs"
+	vox_origin = TRUE // Bluemoon ADD
 	breathing_class = BREATH_NITROGEN
+	safe_breath_max = 50 // Bluemoon EDIT: Station air has ~80 kPa nitrogen; regulated tank gas at 17 kPa is safe.
 	maxHealth = INFINITY
-
-/obj/item/organ/lungs/vox/populate_gas_info()
-	..()
-	gas_max -= GAS_N2
-
-/datum/breathing_class/nitrogen
-	gases = list(
-		GAS_N2 = 1
-	)
-	products = list(
-		GAS_CO2 = 1
-	)
-	low_alert_category = "too_much_nitro"
-	low_alert_datum = /atom/movable/screen/alert/too_much_nitro
-	high_alert_category = "not_enough_nitro"
-	high_alert_datum = /atom/movable/screen/alert/not_enough_nitro
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
 	desc = "Generic Vox tongue."
 	icon_state = "vox_tongue"
+	vox_origin = TRUE // Bluemoon ADD
 	say_mod = "shrieks"
 	taste_sensitivity = 101
 	maxHealth = 75
@@ -54,21 +32,25 @@
 	name = "vox heart"
 	desc = "Vox hearts are placed in groin."
 	icon_state = "vox_heart"
+	vox_origin = TRUE // Bluemoon ADD
 	zone = BODY_ZONE_PRECISE_GROIN
 
 /obj/item/organ/liver/vox
 	name = "vox liver"
 	icon_state = "vox_liver"
+	vox_origin = TRUE // Bluemoon ADD
 
 /obj/item/organ/stomach/vox
 	name = "vox stomach"
 	icon_state = "vox_stomach"
+	vox_origin = TRUE // Bluemoon ADD
 
 /obj/item/organ/brain/vox
 	name = "cortical stack"
 	desc = "What is this?"
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "stack"
+	vox_origin = TRUE // Bluemoon ADD
 
 //Собственно раса
 /////////////////////////////////////////////////////////////////////////////////
@@ -79,8 +61,9 @@
 	say_mod = "говорит"
 	eye_type = "vox"
 	mutant_bodyparts = list("mcolor" = "F8F8F8", "mcolor2" = "F8F8F8", "mcolor3" = "F8F8F8", "mam_snouts" = "Vox",  "mam_tail" = "Vox", "deco_wings" = "None",
-						"horns" = "None", "legs" = "Digitigrade", "meat_type" = "Mammalian", "mam_body_markings" = list())
+						"horns" = "None", "legs" = "Digitigrade", "taur" = "None", "meat_type" = "Mammalian", "mam_body_markings" = list()) // Bluemoon EDIT: Enable taur bodies in the Vox editor.
 	allowed_limb_ids = null
+	allow_custom_body_size = TRUE // Bluemoon ADD
 
 	limbs_id = SPECIES_VOX
 	icon_limbs = 'modular_splurt/icons/mob/human_parts_greyscale.dmi'
@@ -102,6 +85,7 @@
 	mutantliver = /obj/item/organ/liver/vox
 	mutantstomach = /obj/item/organ/stomach/vox
 	mutantappendix = null // аппендикс? убран!
+	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox // Bluemoon ADD
 
 	disliked_food = null
 	liked_food = GROSS | TOXIC | MEAT | RAW // Пофиг чё жрать, хоть от мусора кайфуйте
@@ -111,34 +95,33 @@
 	icon_mask = 'icons/mob/clothing/mask_vox.dmi'
 
 //Вокс получает пиздюлей сильнее
-	burnmod = 1.3
-	heatmod = 1.3
-	brutemod = 1.3
+	burnmod = 1.1
+	heatmod = 1.1
+	brutemod = 1.1
 //Но и лапками дерёт морды в кровь
 	punchdamagelow = 5
 	punchdamagehigh = 10
 	punchstunthreshold = 10
 	punchwoundbonus = 3
+	punch_bare_wound_bonus = 5 // Bluemoon ADD: Let natural claws score a cut on a healthy, unprotected limb.
 
 	attack_verb = "claw"
 	attack_sound = 'sound/weapons/slash.ogg'
 	miss_sound = 'sound/weapons/slashmiss.ogg'
 
 	//languagewhitelist = list("Vox-Pidgin")
-	no_equip = list(ITEM_SLOT_GLOVES) // Запрещаем носить перчатки - ручища не позволяют
-	siemens_coeff = 0.6 // Изолирующие перчатки не надеть: ток бьёт слабее, но оглушает как обычно
+	no_equip = list() // Bluemoon EDIT: Разрешаем перчатки и развёртывание рукавиц MOD.
 	species_language_holder = /datum/language_holder/vox // Воксы изначально знают свой язык
 
-	species_traits = list(HAS_BONE,HAS_FLESH,EYECOLOR,LIPS,HAIR,NOAROUSAL)
+	species_traits = list(HAS_BONE,HAS_FLESH,EYECOLOR,LIPS,HAIR,FACEHAIR,NOAROUSAL) // Bluemoon EDIT
 	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_STABLEHEART,TRAIT_STABLELIVER,TRAIT_EASYDISMEMBER,TRAIT_SILENT_STEP,TRAIT_DNC_ORDER) //Сердце и печень не гниют, устойчивость к холоду, тихий шаг. Вдобавок к минусам выше - конечности проще отрываются
 ///25.08.2023 - убрана защита от космоса, но не баланса ради - воксов тупо невозможно содержать в местах навроде пермабрига. В компенсанцию снижены множителя урона по воксам.
 
 	ass_image = 'icons/ass/asslizard.png'
 
-//Форсим стандартные цвета, кривые ноги и морду с хвостом на случай чего. Добавляем такл.
+//Форсим стандартные цвета, кривые ноги и морду.
 /datum/species/mammal/vox/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
-	if((C.dna.features["mam_tail"] != "Vox"))
-		C.dna.features["mam_tail"] = "Vox"
+	C.dna.features["mam_tail"] = resolve_vox_tail_style(C.dna.features["mam_tail"]) // Bluemoon EDIT
 	if(C.dna.features["legs"] != "Digitigrade")
 		C.dna.features["legs"] = "Digitigrade"
 	if(C.dna.features["mam_snouts"] != "Vox")
@@ -150,26 +133,32 @@
 	C.dna.features["mcolor2"] = "F8F8F8"
 	C.dna.features["mcolor3"] = "F8F8F8"
 
+	if(ishuman(C) && !istype(old_species, /datum/species/mammal/vox)) // Bluemoon ADD: Reapplying the same race does not regrow an amputated tail.
+		C.grow_vox_tail()
 	C.update_body()
 
-	var/datum/component/tackler/T = C.LoadComponent(/datum/component/tackler)
-	T.stamina_cost = 25
-	T.base_knockdown = 2.5 SECONDS
-	T.range = 4
-	T.speed = 0.9
-	T.skill_mod = 1 // как у перчаток-хватателей: воксам их не надеть
-	T.max_roll = 4 // без мгновенного агрессивного захвата даже с бронёй и против пьяных
-	T.min_distance = 2
-	C.physiology.siemens_coeff *= siemens_coeff
+	C.AddComponent(/datum/component/vox_junk_diet) // Bluemoon ADD
 	return ..()
 
-/datum/species/mammal/vox/on_species_loss(mob/living/carbon/C)
-
-	qdel(C.GetComponent(/datum/component/tackler))
-	if(ishuman(C))
-		var/mob/living/carbon/human/H = C
-		H.physiology?.siemens_coeff /= siemens_coeff // при удалении моба physiology уже снята
+/datum/species/mammal/vox/on_species_loss(mob/living/carbon/C, datum/species/new_species, pref_load) // Bluemoon EDIT
+	if(!istype(new_species, /datum/species/mammal/vox)) // Bluemoon ADD
+		qdel(C.get_bodypart(BODY_ZONE_TAIL))
+	qdel(C.GetComponent(/datum/component/vox_junk_diet)) // Bluemoon ADD
 	return ..()
+
+/datum/species/mammal/vox/get_unarmed_attack_sharpness(mob/living/carbon/human/user, attack_verb) // Bluemoon ADD
+	if(attack_verb != ATTACK_EFFECT_CLAW || user.gloves)
+		return SHARP_NONE
+	var/obj/item/bodypart/arm = user.get_active_hand()
+	return arm && !arm.disabled && arm.is_organic_limb() ? SHARP_EDGED : SHARP_NONE
+
+/datum/species/mammal/vox/can_wag_tail(mob/living/carbon/human/H) // Bluemoon ADD
+	return H?.get_bodypart(BODY_ZONE_TAIL) && ..()
+
+/datum/species/mammal/vox/start_wagging_tail(mob/living/carbon/human/H) // Bluemoon ADD
+	// Mood effects can request a wag without going through the emote.
+	if(can_wag_tail(H))
+		return ..()
 
 /datum/species/mammal/vox/random_name(gender,unique,lastname)
 	if(unique)

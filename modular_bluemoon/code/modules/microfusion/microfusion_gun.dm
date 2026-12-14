@@ -198,23 +198,29 @@
 
 /obj/item/gun/microfusion/update_overlays()
 	. = ..()
+	var/is_crossbow = icon_state == "orbital_crossbow"
+	var/base_state = is_crossbow ? initial(icon_state) : icon_state
 	if(!phase_emitter || !cell)
-		. += "[icon_state]_phase_emitter_missing"
+		. += "[base_state]_phase_emitter_missing"
 	else if(phase_emitter.damaged)
-		. += "[icon_state]_phase_emitter_damaged"
+		. += "[base_state]_phase_emitter_damaged"
 	else if(!can_shoot())
-		. += "[icon_state]_empty"
+		. += "[base_state]_empty"
 	else
 		var/charge_section = CEILING(cell.charge * 4 / cell.maxcharge, 1)
-		. += "[icon_state]_charge[charge_section]_[phase_emitter.icon_state]"
+		. += "[base_state]_charge[charge_section]_[phase_emitter.icon_state]"
 	for(var/obj/item/microfusion_gun_attachment/attachment as anything in attachments)
-		. += "[icon_state]_[attachment.overlay_state]"
+		// Корпус Lance и прицел уже нарисованы на основной иконке арбалета.
+		if(is_crossbow && (attachment.overlay_state == "attachment_lance" || attachment.overlay_state == "attachment_scope"))
+			continue
+		var/overlay_base = attachment.overlay_state == "attachment_disabler" ? icon_state : base_state
+		. += "[overlay_base]_[attachment.overlay_state]"
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
 
 /obj/item/gun/microfusion/worn_overlays(isinhands, icon_file, used_state, style_flags = NONE)
 	. = ..()
-	if(isinhands && used_state == "mcr01" && lens?.projectile_type == /obj/item/projectile/beam/microfusion_disabler)
-		. += mutable_appearance(icon_file, "mcr01_attachment_disabler")
+	if((used_state == "orbital_crossbow" || (isinhands && used_state == "mcr01")) && lens?.projectile_type == /obj/item/projectile/beam/microfusion_disabler)
+		. += mutable_appearance(icon_file, "[used_state]_attachment_disabler")
 
 /obj/item/gun/microfusion/get_gunlight_overlay()
 	if(gun_light)

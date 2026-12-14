@@ -1,6 +1,27 @@
 /datum/keybinding/client/communication
 	category = CATEGORY_COMMUNICATION
 
+/datum/keybinding/living/speech_manner
+	category = CATEGORY_SPEECH_MANNER
+	var/datum/speech_manner/manner
+
+// Бинды создаются из реестра манер в init_keybindings(). Без манеры бинд снимает текущую.
+/datum/keybinding/living/speech_manner/New(datum/speech_manner/manner)
+	. = ..()
+	src.manner = manner
+	if(!manner)
+		name = "speech_manner_clear"
+		full_name = "Обычная речь"
+		description = "Снять текущую манеру. Это можно сделать и повторным нажатием её клавиши."
+		return
+	name = "speech_manner_[manner.id]"
+	full_name = manner.name
+
+/datum/keybinding/living/speech_manner/down(client/user)
+	var/mob/living/speaker = user.mob
+	speaker.toggle_speech_manner(manner)
+	return TRUE
+
 /datum/keybinding/client/communication/say
 	hotkey_keys = list("CtrlT")
 	classic_keys = list("Unbound")

@@ -643,6 +643,19 @@
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
 
+/obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
+	name = "Orbital Hospitaller's winter coat"
+	desc = "Длинная чёрная куртка бригмедика с бордовой подкладкой и пластинчатыми наручами. Под воротником из белого меха поблёскивает алая застёжка. Между лопатками вышит белый крест."
+	icon_state = "orbital_hospitaller_coat"
+	item_state = "orbital_hospitaller_coat"
+	hoodtype = /obj/item/clothing/head/hooded/winterhood/bm/donator/orbital_hospitaller
+	no_t = TRUE
+
+/obj/item/clothing/head/hooded/winterhood/bm/donator/orbital_hospitaller
+	name = "Orbital Hospitaller's winter hood"
+	desc = "Глубокий чёрный капюшон с алой каймой и серебристой отделкой. Острый мыс нависает над глазами, оставляя лицо в тени."
+	icon_state = "orbital_hospitaller_hood"
+
 ///////////////////////////////////////////////////
 
 /obj/item/clothing/suit/donator/bm/ranger_coat
