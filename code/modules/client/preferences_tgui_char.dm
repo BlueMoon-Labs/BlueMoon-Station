@@ -4024,6 +4024,7 @@
 
 		if("randomize")
 			prefs.random_character()
+			character_revision++
 			preview_dirty = TRUE
 			return TRUE
 
