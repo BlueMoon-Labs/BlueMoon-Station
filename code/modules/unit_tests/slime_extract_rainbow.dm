@@ -1,3 +1,5 @@
+/// Стабильный радужный экстракт должен срабатывать при входе носителя в крит,
+/// а не при смерти, и допускать повторную зарядку после каждого срабатывания.
 /datum/unit_test/stabilized_rainbow_recharge/Run()
 	var/mob/living/carbon/human/holder = allocate(/mob/living/carbon/human)
 	var/obj/item/storage/backpack/bag = allocate(/obj/item/storage/backpack)
@@ -18,8 +20,24 @@
 			STOP_PROCESSING(SSobj, extract)
 		var/datum/status_effect/stabilized/rainbow/effect = holder.has_status_effect(/datum/status_effect/stabilized/rainbow)
 		TEST_ASSERT_NOTNULL(effect, "Заряд №[cycle] не дал носителю эффект.")
-		holder.setOxyLoss(holder.maxHealth)
+		// Крит начинается на crit_threshold, а не на нуле здоровья.
+		holder.setOxyLoss(holder.maxHealth - holder.crit_threshold + 1)
+		TEST_ASSERT(holder.stat != DEAD && holder.health <= holder.crit_threshold, "Премиса: носитель должен быть в крите, но жив.")
 		effect.tick()
-		TEST_ASSERT(holder.health > HEALTH_THRESHOLD_CRIT, "Заряд №[cycle] не вылечил носителя.")
+		TEST_ASSERT(holder.health > holder.crit_threshold, "Заряд №[cycle] не вывел носителя из крита.")
 		TEST_ASSERT(QDELETED(charge) && !QDELETED(extract), "При срабатывании должен расходоваться только заряд.")
 		TEST_ASSERT_NULL(holder.has_status_effect(/datum/status_effect/stabilized/rainbow), "Использованный экстракт продолжает занимать эффект.")
+
+	// Мёртвого экстракт не оживляет, но и не тратит заряд: он снова сработает после возвращения в крит.
+	var/obj/item/slimecross/regenerative/grey/last_charge = allocate(/obj/item/slimecross/regenerative/grey)
+	TEST_ASSERT(holder.put_in_hands(last_charge), "Не удалось взять последний заряд.")
+	extract.attackby(last_charge, holder)
+	if(extract.process() == PROCESS_KILL)
+		STOP_PROCESSING(SSobj, extract)
+	var/datum/status_effect/stabilized/rainbow/dead_effect = holder.has_status_effect(/datum/status_effect/stabilized/rainbow)
+	TEST_ASSERT_NOTNULL(dead_effect, "Заряд перед смертью не дал носителю эффект.")
+	holder.setOxyLoss(holder.maxHealth - HEALTH_THRESHOLD_DEAD + 10)
+	TEST_ASSERT_EQUAL(holder.stat, DEAD, "Премиса: носитель должен быть мёртв.")
+	dead_effect.tick()
+	TEST_ASSERT(!QDELETED(last_charge), "Мёртвому носителю нельзя тратить заряд.")
+	TEST_ASSERT(!QDELETED(extract), "Экстракт не должен удаляться при смерти носителя.")

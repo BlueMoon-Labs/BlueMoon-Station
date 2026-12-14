@@ -1073,7 +1073,8 @@
 
 /datum/status_effect/stabilized/rainbow/tick()
 	. = ..()
-	if(QDELETED(src) || owner.stat == DEAD || owner.health > HEALTH_THRESHOLD_CRIT)
+	// Порог крита берём у самого моба: у отдельных видов он отличается от общего.
+	if(QDELETED(src) || owner.stat == DEAD || owner.health > owner.crit_threshold)
 		return
 	var/obj/item/slimecross/stabilized/rainbow/extract = linked_extract
 	if(!istype(extract) || QDELETED(extract.regencore))
