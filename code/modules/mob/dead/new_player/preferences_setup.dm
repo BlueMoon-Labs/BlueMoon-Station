@@ -15,7 +15,7 @@
 	use_custom_skin_tone = FALSE
 	skin_tone = random_skin_tone()
 	hair_style = random_hair_style(gender)
-	facial_hair_style = random_facial_hair_style(gender)
+	facial_hair_style = random_facial_hair_style(gender, pref_species?.id) // Bluemoon EDIT
 	hair_color = random_short_color()
 	facial_hair_color = random_short_color()
 	var/random_eye_color = random_eye_color()

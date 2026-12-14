@@ -3,10 +3,15 @@
 
 /datum/emote/sound/human_emote/laugh/run_emote(mob/living/user, params)
 	. = ..()
-	if(!.)
+	if(!. || isvox(user)) // Bluemoon EDIT: The shared sound-emote path handles the Vox laugh.
 		return
 	var/laugh_sound = pick(get_laugh_sound(user.get_laugh_token(), key == "laugh_soft" ? TRUE : FALSE))
 	playsound(user, laugh_sound, 50, 1)
+
+/datum/emote/sound/human_emote/laugh/get_sound(mob/living/user) // Bluemoon ADD
+	if(isvox(user))
+		return pick(get_laugh_sound(user.get_laugh_token(), key == "laugh_soft"))
+	return ..()
 
 /mob/living/proc/get_laugh_token()
 	return null
@@ -54,7 +59,7 @@
 		if("Insect")
 			choosen_sound += 'sound/voice/moth/mothlaugh.ogg'
 		if("Vox")
-			choosen_sound += 'modular_bluemoon/kovac_shitcode/sound/species/voxrustle.ogg'
+			choosen_sound += 'modular_bluemoon/sound/emotes/vox/vox_laugh.ogg' // Bluemoon EDIT
 		if("Slime Cat")
 			choosen_sound = list('sound/voice/jelly/nyahaha1.ogg',
 							'sound/voice/jelly/nyahaha2.ogg',

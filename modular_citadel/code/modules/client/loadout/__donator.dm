@@ -37,6 +37,12 @@
 	path = /obj/item/storage/backpack/duffelbag/syndie
 	cost = 6
 
+/datum/gear/donator/t2/syndicate_duffel/vox // Bluemoon ADD
+	name = "Syndicate Duffel Bag (Vox)"
+	path = /obj/item/storage/backpack/duffelbag/syndie/vox
+	restricted_species = list(SPECIES_VOX)
+	restricted_desc = "Только для расы Vox."
+
 /datum/gear/donator/t2/foam_lmg
 	name = "Foam LMG"
 	slot = ITEM_SLOT_BACKPACK
