@@ -1,3 +1,14 @@
+/obj/item/clothing/mask/gas/orbital_hospitaller
+	name = "Orbital Hospitaller's pulse mask"
+	desc = "Полнолицевая маска бригмедика «Полярис». За тёмным стеклом визора пульсирует алая звезда. От золотой оправы поднимаются и гаснут крошечные искры."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	icon_state = "orbital_hospitaller_mask"
+	item_state = "orbital_hospitaller_mask"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 /obj/item/clothing/mask/magickitsune
 	name = "Magical Kitsune Mask"
 	desc = "An oriental styled porcelain mask, this one is white and red. You can feel ancient power emitting from it!"

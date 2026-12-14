@@ -2881,3 +2881,33 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/dh_18
 	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/orbital_hospitaller_mask
+	name = "Orbital Hospitaller's pulse mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_coat
+	name = "Orbital Hospitaller's winter coat"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_gloves
+	name = "Orbital Hospitaller's gloves"
+	slot = ITEM_SLOT_GLOVES
+	path = /obj/item/clothing/gloves/color/latex/nitrile/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_cloak
+	name = "Orbital Hospitaller's cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_crossbow
+	name = "Orbital Crossbow ModKit"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/orbital_crossbow
+	ckeywhitelist = list("pe4henika")
