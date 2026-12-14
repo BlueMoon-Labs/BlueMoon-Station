@@ -48,6 +48,8 @@
 	var/list/clothings = list(wear_suit, w_uniform, belt, w_underwear, w_socks, w_shirt, wrists, wear_neck)
 	clothings += w_top
 	for(var/obj/item/clothing/clothpiece in clothings)
+		if(clothpiece.transparent) // Невидимая одежда не мешает показывать обнажённое тело
+			continue
 		if(clothpiece.body_parts_covered & (GROIN | CHEST))
 			return FALSE
 	return TRUE
