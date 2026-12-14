@@ -654,6 +654,23 @@
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS|HANDS|FEET
 	flags_inv = HIDEJUMPSUIT|HIDEGLOVES|HIDESHOES|HIDETAUR|HIDETAIL
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"On" = list(
+			RESKIN_ICON_STATE = "crimson_circuit",
+			RESKIN_ITEM_STATE = "crimson_circuit"
+		),
+		"Off" = list(
+			RESKIN_ICON_STATE = "crimson_circuit_off",
+			RESKIN_ITEM_STATE = "crimson_circuit_off"
+		)
+	)
+
+/obj/item/clothing/suit/donator/bm/crimson_circuit/reskin_obj(mob/user)
+	. = ..()
+	var/mob/holder = astype(loc, /mob)
+	if(holder?.is_holding(src))
+		holder.update_inv_hands()
 
 /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
 	name = "Orbital Hospitaller's winter coat"
