@@ -364,6 +364,9 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	item_state = "wypmcgasmask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
+// Блик виден над блокером маски, но его может закрыть головной убор.
+#define OFFICER_MASK_GLOW_OFFSET 0.05
+
 /obj/item/clothing/mask/gas/syndicate/officer
 	name = "Officer Syndicate Mask"
 	desc = "Тактическая маска офицеров Синдиката. Под чёрной оправой пульсирует красный свет визора. Маска плотно прилегает к лицу и подключается к баллону. Нижнюю секцию можно сдвинуть, чтобы сделать глоток, не снимая маску."
@@ -382,3 +385,47 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 		"Cyber Circle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_circle"),
 		"Cyber Triangle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_triangle")
 	)
+
+/obj/item/clothing/mask/gas/syndicate/officer/Initialize(mapload)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/mask/gas/syndicate/officer/update_overlays()
+	. = ..()
+	add_visor_glow(., icon, icon_state)
+
+/obj/item/clothing/mask/gas/syndicate/officer/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	var/glow_layer = isinhands ? -HANDS_LAYER : -FACEMASK_LAYER
+	add_visor_glow(., icon_file, used_state, glow_layer + OFFICER_MASK_GLOW_OFFSET)
+
+/obj/item/clothing/mask/gas/syndicate/officer/proc/add_visor_glow(list/target_overlays, icon_file, used_state, glow_layer = FLOAT_LAYER)
+	// У обоих положений общий цикл блика. В паузах кадры свечения прозрачны.
+	var/glow_state = "[replacetext(used_state, "_up", "")]_emissive"
+	if(icon_exists(icon_file, glow_state))
+		target_overlays += emissive_appearance(icon_file, glow_state, layer = glow_layer, offset_spokesman = src)
+
+/obj/item/clothing/mask/gas/syndicate/officer/adjustmask(mob/living/user)
+	. = ..()
+	if(.)
+		update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/mask/gas/syndicate/officer/reskin_obj(mob/user)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+	update_action_buttons()
+
+// При смене этажа пересобираем вложенное свечение на плоскости носителя.
+/obj/item/clothing/mask/gas/syndicate/officer/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc))
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
+	else if(current_equipped_slot == ITEM_SLOT_MASK)
+		holder.update_inv_wear_mask()
+
+#undef OFFICER_MASK_GLOW_OFFSET
