@@ -2917,3 +2917,9 @@
 	slot = ITEM_SLOT_MASK
 	path = /obj/item/clothing/mask/gas/syndicate/officer
 	ckeywhitelist = list("enc1:l-71YgDIigcrRTNWuWsjX9zQhneA_F9aCBBdlX_0ODUyyu6cPicd4w", "enc1:t2-43MdlrCVOnJKKpBNJHbOJCDCczCalqpXY4sUG81qlVnbW", "enc1:NZvDI5C7vZ9QqH2edgRxgNnf39Ac47mmtJ1WwcR6D9qJGfE")
+
+/datum/gear/donator/bm/crimson_circuit
+	name = "Crimson Circuit Suit"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/donator/bm/crimson_circuit
+	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")

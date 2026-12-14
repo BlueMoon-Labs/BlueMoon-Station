@@ -643,6 +643,18 @@
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
 
+/obj/item/clothing/suit/donator/bm/crimson_circuit
+	name = "Crimson Circuit Suit"
+	desc = "Облегающий чёрный костюм с графитовыми вставками. По алым полосам от плеч вниз пробегают огоньки, а между лопатками светится тонкое кольцо."
+	icon_state = "crimson_circuit"
+	item_state = "crimson_circuit"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	taur_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/large-worn-icons/32x64/suit_taur.dmi'
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS|HANDS|FEET
+	flags_inv = HIDEJUMPSUIT|HIDEGLOVES|HIDESHOES|HIDETAUR|HIDETAIL
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
+
 /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
 	name = "Orbital Hospitaller's winter coat"
 	desc = "Длинная чёрная куртка бригмедика с бордовой подкладкой и пластинчатыми наручами. Под воротником из белого меха поблёскивает алая застёжка. Между лопатками вышит белый крест."
