@@ -42,7 +42,12 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/threat_level = "neutral"
 	var/passive_reputation_timer
 	var/next_reroll = 0
+	var/next_comms_perk = 0
+	var/next_recruit_perk = 0
+	var/next_alert_perk = 0
+	var/next_evac_perk = 0
 	var/list/active_contracts = list()
+	var/list/contract_pool = list()
 	var/static/list/reputation_tiers = list(
 		list("threshold" = 150, "bonus_tc" = 4, "threat_level" = "caution", "label" = "Повышенная настороженность"),
 		list("threshold" = 300, "bonus_tc" = 6, "threat_level" = "warning", "label" = "Подозрение подтверждено"),
@@ -63,6 +68,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	if(owner_input)
 		owner_ref = WEAKREF(owner_input)
 		generate_contract_set()
+		generate_action_contract_pool()
 	schedule_passive_reputation()
 
 /datum/traitor_reputation_system/Destroy()
@@ -128,6 +134,112 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	threat_level = current_tier ? current_tier["threat_level"] : "neutral"
 	return threat_level
 
+/datum/traitor_reputation_system/proc/has_perk(perk_name)
+	switch(perk_name)
+		if("agent_chat")
+			return reputation >= 150
+		if("comms_blackout", "crew_recruit")
+			return reputation >= 300
+		if("false_alert")
+			return reputation >= 600
+		if("evac_priority")
+			return reputation >= 1000
+	return FALSE
+
+/datum/traitor_reputation_system/proc/send_agent_chat(mob/living/user, message)
+	if(!has_perk("agent_chat"))
+		return FALSE
+	if(!istext(message))
+		return FALSE
+	message = trim(sanitize(copytext_char(message, 1, 201)))
+	if(!length(message))
+		return FALSE
+	var/datum/antagonist/traitor/owner = get_owner()
+	var/sender_name = owner?.owner?.name || "Агент"
+	for(var/datum/mind/mind as anything in SSticker.mode.traitors)
+		var/datum/antagonist/traitor/traitor_datum = mind?.has_antag_datum(/datum/antagonist/traitor)
+		if(traitor_datum?.reputation_system)
+			to_chat(mind.current, span_notice("[sender_name] по защищённому каналу: [message]"))
+	return TRUE
+
+/datum/traitor_reputation_system/proc/activate_comms_blackout(mob/living/user)
+	if(!has_perk("comms_blackout"))
+		return FALSE
+	if(world.time < next_comms_perk)
+		return FALSE
+	next_comms_perk = world.time + TRAITOR_REPUTATION_COMMS_COOLDOWN
+	var/list/disabled = list()
+	for(var/obj/machinery/telecomms/machine as anything in GLOB.telecomms_list)
+		if(machine.toggled)
+			disabled += machine
+			machine.toggled = FALSE
+			machine.update_power()
+	if(!length(disabled))
+		return FALSE
+	addtimer(CALLBACK(src, PROC_REF(restore_comms), disabled), 90 SECONDS, TIMER_STOPPABLE)
+	to_chat(user, span_notice("Защищённый канал отключит телекоммуникации на 90 секунд."))
+	minor_announce("Кратковременное нарушение работы телекоммуникационной сети.", "Система связи")
+	return TRUE
+
+/datum/traitor_reputation_system/proc/restore_comms(list/disabled)
+	for(var/obj/machinery/telecomms/machine as anything in disabled)
+		if(!QDELETED(machine))
+			machine.toggled = TRUE
+			machine.update_power()
+
+/datum/traitor_reputation_system/proc/send_false_head_alert(mob/living/user)
+	if(!has_perk("false_alert"))
+		return FALSE
+	if(world.time < next_alert_perk)
+		return FALSE
+	next_alert_perk = world.time + TRAITOR_REPUTATION_ALERT_COOLDOWN
+	var/list/heads = SSjob.get_living_heads()
+	if(!length(heads))
+		return FALSE
+	for(var/datum/mind/head as anything in heads)
+		if(head.current)
+			to_chat(head.current, span_warning("В документах отдела обнаружено несоответствие штатному составу. Проверьте кадровые записи."))
+	to_chat(user, span_notice("Канал InteQ отправил руководителям ложное кадровое уведомление."))
+	return TRUE
+
+/datum/traitor_reputation_system/proc/recruit_crew(mob/living/user, target_ref)
+	if(!has_perk("crew_recruit"))
+		return FALSE
+	if(world.time < next_recruit_perk)
+		return FALSE
+	if(!istext(target_ref))
+		return FALSE
+	var/mob/living/carbon/human/target = locate(target_ref)
+	if(!ishuman(target) || QDELETED(target) || target.stat == DEAD || !target.mind || target.mind.antag_datums.len)
+		return FALSE
+	INVOKE_ASYNC(src, PROC_REF(offer_recruitment), user, target)
+	next_recruit_perk = world.time + TRAITOR_REPUTATION_RECRUIT_COOLDOWN
+	return TRUE
+
+/datum/traitor_reputation_system/proc/offer_recruitment(mob/living/user, mob/living/carbon/human/target)
+	if(!target?.mind)
+		return
+	to_chat(target, span_warning("Вам поступило предложение скрытого сотрудничества с InteQ."))
+	if(tgui_alert(target, "Присоединиться к агентам InteQ?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
+		return
+	target.mind.add_antag_datum(/datum/antagonist/traitor)
+	to_chat(user, span_notice("Контакт [target.real_name] принял предложение InteQ."))
+
+/datum/traitor_reputation_system/proc/activate_evac_priority(mob/living/user)
+	if(!has_perk("evac_priority"))
+		return FALSE
+	if(world.time < next_evac_perk)
+		return FALSE
+	var/obj/docking_port/mobile/emergency/shuttle = SSshuttle.emergency
+	if(!shuttle || shuttle.mode != SHUTTLE_CALL)
+		to_chat(user, span_warning("Экстренное ускорение доступно только после вызова эвакуационного шаттла."))
+		return FALSE
+	next_evac_perk = world.time + TRAITOR_REPUTATION_EVAC_COOLDOWN
+	shuttle.setTimer(min(shuttle.timeLeft(), 2 MINUTES))
+	minor_announce("В эвакуационной программе обнаружено вмешательство. Отправление ускорено.", "Система эвакуации")
+	to_chat(user, span_notice("InteQ ускорил отправление эвакуационного шаттла."))
+	return TRUE
+
 /datum/traitor_reputation_system/proc/minimum_reputation_for_item(datum/uplink_item/item)
 	if(!item || !(item.purchasable_from & UPLINK_TRAITORS))
 		return 0
@@ -147,6 +259,87 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	for(var/list/template as anything in contract_templates)
 		generate_contract(template)
 
+/datum/traitor_reputation_system/proc/generate_action_contract_pool()
+	contract_pool.Cut()
+	var/list/targets = list()
+	for(var/mob/living/carbon/human/target as anything in GLOB.human_list)
+		if(QDELETED(target) || target.stat == DEAD || !target.mind || !target.client)
+			continue
+		if(target.mind == get_owner()?.owner)
+			continue
+		if(target.mind.antag_datums.len)
+			continue
+		targets += target
+	if(!length(targets))
+		return
+	var/list/pool_types = list("steal_id", "break_arm", "steal_pda")
+	for(var/i = 1, i <= length(pool_types), i++)
+		var/mob/living/carbon/human/target = pick(targets)
+		var/event_type = pool_types[i]
+		var/datum/traitor_reputation_contract/contract = new
+		contract.contract_id = REF(src) + "-pool-[world.time]-[i]-[rand(1, 999999)]"
+		contract.contract_type = event_type
+		contract.target_ref = WEAKREF(target)
+		contract.target_name = target.real_name
+		contract.target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
+		contract.target_role = target.mind.assigned_role?.title || "экипаж"
+		switch(event_type)
+			if("steal_id")
+				var/obj/item/card/id/id_card = target.get_item_by_slot(ITEM_SLOT_ID)?.GetID()
+				if(!id_card)
+					contract.description = "Выберите подходящую цель для перехвата служебного документа."
+					continue
+				contract.required_item_ref = WEAKREF(id_card)
+				contract.required_item_name = "ID-карта [target.real_name]"
+				contract.required_item_owner_name = target.real_name
+				contract.title = "Перехват удостоверения"
+				contract.description = "Украдите и сохраните у себя действующую ID-карту [target.real_name]."
+				contract.reward_tc = 4
+				contract.reputation_reward = 70
+			if("break_arm")
+				contract.title = "Физическое давление"
+				contract.description = "Причините перелом руки [target.real_name]. Это должно выглядеть как одиночная RP-ситуация, не массовое избиение."
+				contract.reward_tc = 5
+				contract.reputation_reward = 90
+			if("steal_pda")
+				var/obj/item/modular_computer/pda/pda
+				for(var/obj/item/modular_computer/pda/candidate as anything in target.get_all_contents())
+					pda = candidate
+					break
+				if(!pda)
+					contract.description = "Выберите подходящую цель с переносным КПК."
+					continue
+				contract.required_item_ref = WEAKREF(pda)
+				contract.required_item_name = "КПК [target.real_name]"
+				contract.required_item_owner_name = target.real_name
+				contract.title = "Перехват личного КПК"
+				contract.description = "Украдите КПК [target.real_name] и сохраните его у себя."
+				contract.reward_tc = 4
+				contract.reputation_reward = 75
+		contract.location = "Станция"
+		contract_pool += contract
+
+/datum/traitor_reputation_system/proc/activate_contract(contract_id)
+	if(length(active_contracts) >= 3)
+		return FALSE
+	var/datum/traitor_reputation_contract/contract
+	for(var/datum/traitor_reputation_contract/candidate as anything in contract_pool)
+		if(candidate.contract_id == contract_id)
+			contract = candidate
+			break
+	if(!contract)
+		return FALSE
+	contract_pool -= contract
+	active_contracts += contract
+	new /datum/traitor_reputation_action_tracker(contract, src)
+	if(uplink_owner())
+		SStgui.update_uis(uplink_owner())
+	return TRUE
+
+/datum/traitor_reputation_system/proc/uplink_owner()
+	var/datum/antagonist/traitor/owner = get_owner()
+	return owner?.uplink
+
 /datum/traitor_reputation_system/proc/generate_contract(list/template)
 	var/datum/traitor_reputation_contract/contract = new
 	contract.Initialize(
@@ -165,6 +358,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		return FALSE
 	next_reroll = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
 	generate_contract_set()
+	generate_action_contract_pool()
 	return TRUE
 
 /datum/traitor_reputation_system/proc/can_spawn_repeated_event(event_type)
@@ -338,6 +532,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 
 /datum/traitor_reputation_system/proc/build_tgui_payload(available_tc = 0)
 	var/list/contracts = list()
+	var/list/contract_pool = list()
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
 		contracts += list(list(
 			"contract_id" = contract.contract_id,
@@ -355,8 +550,32 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			"theft_completed" = contract.theft_completed,
 			"quality_grade" = contract.quality_grade,
 		))
+	for(var/datum/traitor_reputation_contract/contract as anything in src.contract_pool)
+		contract_pool += list(list(
+			"contract_id" = contract.contract_id,
+			"title" = contract.title,
+			"description" = contract.description,
+			"contract_type" = contract.contract_type,
+			"target_name" = contract.target_name,
+			"target_role" = contract.target_role,
+			"required_item_name" = contract.required_item_name,
+			"reward_tc" = contract.reward_tc,
+			"reputation_reward" = contract.reputation_reward,
+		))
 	var/list/current_tier = get_current_tier()
 	var/list/next_tier = get_next_tier()
+	var/list/recruit_candidates = list()
+	if(reputation >= 300)
+		for(var/mob/living/carbon/human/candidate as anything in GLOB.human_list)
+			if(QDELETED(candidate) || candidate.stat == DEAD || !candidate.mind || !candidate.client)
+				continue
+			if(candidate.mind.antag_datums.len)
+				continue
+			recruit_candidates += list(list(
+				"ref" = REF(candidate),
+				"name" = candidate.real_name,
+				"role" = candidate.mind.assigned_role?.title || "экипаж",
+			))
 	var/threat_label = "Нет подтверждённых признаков"
 	if(current_tier)
 		threat_label = current_tier["label"]
@@ -380,9 +599,101 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		"threat_label" = threat_label,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
 		"contracts" = contracts,
+		"contract_pool" = contract_pool,
 		"reroll_ready" = world.time >= next_reroll,
 		"pvp_enabled" = pvp_events_enabled(),
+		"perks" = list(
+			"agent_chat" = has_perk("agent_chat"),
+			"comms_blackout" = has_perk("comms_blackout"),
+			"crew_recruit" = has_perk("crew_recruit"),
+			"false_alert" = has_perk("false_alert"),
+			"evac_priority" = has_perk("evac_priority"),
+		),
+		"perk_cooldowns" = list(
+			"comms" = max(next_comms_perk - world.time, 0),
+			"recruit" = max(next_recruit_perk - world.time, 0),
+			"alert" = max(next_alert_perk - world.time, 0),
+			"evac" = max(next_evac_perk - world.time, 0),
+		),
+		"recruit_candidates" = recruit_candidates,
 	)
+
+/datum/traitor_reputation_action_tracker
+	var/datum/weakref/target_ref
+	var/datum/weakref/system_ref
+	var/datum/weakref/contract_ref
+	var/datum/weakref/required_item_ref
+
+/datum/traitor_reputation_action_tracker/New(datum/traitor_reputation_contract/contract, datum/traitor_reputation_system/system)
+	. = ..()
+	contract_ref = WEAKREF(contract)
+	system_ref = WEAKREF(system)
+	var/mob/living/carbon/human/target = contract.target_ref?.resolve()
+	target_ref = WEAKREF(target)
+	if(target)
+		RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_target_damage))
+	var/obj/item/required_item = contract.required_item_ref?.resolve()
+	if(required_item)
+		required_item_ref = WEAKREF(required_item)
+		RegisterSignal(required_item, COMSIG_ITEM_PICKUP, PROC_REF(on_required_item_pickup))
+
+/datum/traitor_reputation_action_tracker/Destroy()
+	var/mob/living/carbon/human/target = target_ref?.resolve()
+	if(target)
+		UnregisterSignal(target, COMSIG_MOB_APPLY_DAMAGE)
+	var/obj/item/required_item = required_item_ref?.resolve()
+	if(required_item)
+		UnregisterSignal(required_item, COMSIG_ITEM_PICKUP)
+	target_ref = null
+	system_ref = null
+	contract_ref = null
+	required_item_ref = null
+	return ..()
+
+/datum/traitor_reputation_action_tracker/proc/on_target_damage(datum/source, damage, damagetype, def_zone)
+	SIGNAL_HANDLER
+	if(damagetype != BRUTE)
+		return
+	if(def_zone != BODY_ZONE_L_ARM && def_zone != BODY_ZONE_R_ARM)
+		return
+	if(damage <= 0)
+		return
+	complete_action()
+
+/datum/traitor_reputation_action_tracker/proc/on_required_item_pickup(datum/source, mob/living/picker)
+	SIGNAL_HANDLER
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	if(!system || !contract || picker?.ckey != owner?.owner?.key)
+		return
+	contract.theft_completed = TRUE
+	complete_action()
+
+/datum/traitor_reputation_action_tracker/proc/complete_action()
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	if(!system || !contract)
+		qdel(src)
+		return
+	system.active_contracts -= contract
+	system.completed_goals += 1
+	system.quality_contracts += 1
+	system.quality_score = round(((system.quality_score * (system.quality_contracts - 1)) + 85) / system.quality_contracts)
+	system.add_reputation(contract.reputation_reward)
+	system.earned_tc += contract.reward_tc
+	var/datum/antagonist/traitor/owner = system.get_owner()
+	if(owner?.uplink)
+		owner.uplink.telecrystals += contract.reward_tc
+		SStgui.update_uis(owner.uplink)
+	var/mob/living/owner_mob = owner?.owner?.current
+	if(owner_mob)
+		to_chat(owner_mob, span_notice("Контракт «[contract.title]» выполнен: [contract.reputation_reward] репутации и [contract.reward_tc] ТК."))
+		var/turf/evidence_turf = get_turf(owner_mob)
+		var/obj/item/traitor_reputation_evidence/evidence = new(evidence_turf)
+		evidence.configure(system, contract, owner_mob)
+	qdel(contract)
+	qdel(src)
 
 /obj/item/traitor_reputation_evidence
 	name = "аномальная служебная улика"
