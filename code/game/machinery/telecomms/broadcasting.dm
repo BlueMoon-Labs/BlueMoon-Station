@@ -97,6 +97,7 @@
 	var/datum/language/language
 	/// Сигнал с тренировочного полигона слышат только радио полигона, сигнал со станции - только радио вне его.
 	var/from_antag_training = FALSE
+	var/datum/polly_speech/polly_speech
 
 /datum/signal/subspace/vocal/New(
 	obj/source,  // the originating radio
@@ -110,6 +111,9 @@
 	src.frequency = frequency
 	src.language = language
 	virt = speaker
+	var/mob/living/simple_animal/parrot/Polly/bird = speaker?.source
+	if(istype(bird))
+		polly_speech = bird.current_speech
 	var/datum/language/lang_instance = language ? GLOB.language_datum_instances[language] : null
 	data = list(
 		"name" = speaker?.name,
@@ -129,6 +133,7 @@
 	copy.data = data.Copy()
 	copy.levels = levels
 	copy.from_antag_training = from_antag_training
+	copy.polly_speech = polly_speech
 	return copy
 
 /// Спаны вещания: при сжатии сигнала добавляет помехи, исходный список не мутирует.
@@ -243,6 +248,12 @@
 			hearer.Hear(amplified_rendered, virt, language, message, frequency, amplified_spans)
 		else
 			hearer.Hear(rendered, virt, language, message, frequency, spans)
+
+	// Не раскрываем исходную фразу, если в эфир попал искажённый текст или шёпот со звёздочками.
+	if(polly_speech && !compression && message == polly_speech.message && language == polly_speech.language)
+		var/mob/living/simple_animal/parrot/Polly/bird = virt.source
+		if(istype(bird))
+			bird.queue_polly_voice(polly_speech, receive, TRUE)
 
 	// This following recording is intended for research and feedback in the use of department radio channels
 	if(length(receive))
