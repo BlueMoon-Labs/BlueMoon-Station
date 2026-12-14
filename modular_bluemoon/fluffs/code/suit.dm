@@ -656,11 +656,11 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
 	always_reskinnable = TRUE
 	unique_reskin = list(
-		"On" = list(
+		"Active" = list(
 			RESKIN_ICON_STATE = "crimson_circuit",
 			RESKIN_ITEM_STATE = "crimson_circuit"
 		),
-		"Off" = list(
+		"Deactive" = list(
 			RESKIN_ICON_STATE = "crimson_circuit_off",
 			RESKIN_ITEM_STATE = "crimson_circuit_off"
 		)
