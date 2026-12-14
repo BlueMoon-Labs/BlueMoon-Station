@@ -7,7 +7,7 @@ Slimecrossing Armor
 //Rebreather mask - Chilling Blue
 /obj/item/clothing/mask/nobreath
 	name = "rebreather mask"
-	desc = "A transparent mask, resembling a conventional breath mask, but made of bluish slime. Seems to lack any air supply tube, though."
+	desc = "Прозрачная полумаска из голубоватой слизи. Позволяет обходиться без воздуха, пока закрывает рот."
 	icon_state = "slime"
 	item_state = "slime"
 	body_parts_covered = NONE
@@ -15,20 +15,47 @@ Slimecrossing Armor
 	gas_transfer_coefficient = 0
 	permeability_coefficient = 0.5
 	flags_cover = MASKCOVERSMOUTH
+	visor_flags_cover = MASKCOVERSMOUTH
 	resistance_flags = NONE
+	actions_types = list(/datum/action/item_action/adjust)
 
-/obj/item/clothing/mask/nobreath/equipped(mob/living/carbon/human/user, slot)
+/obj/item/clothing/mask/nobreath/attack_self(mob/user)
+	adjustmask(user)
+
+/obj/item/clothing/mask/nobreath/AltClick(mob/user)
 	. = ..()
-	if(slot == ITEM_SLOT_MASK)
-		ADD_TRAIT(user, TRAIT_NOBREATH, "breathmask_[REF(src)]")
+	if(. || loc != user || !user.canUseTopic(src, BE_CLOSE, ismonkey(user)))
+		return
+	return adjustmask(user)
+
+/obj/item/clothing/mask/nobreath/adjustmask(mob/living/user)
+	. = ..()
+	if(!.)
+		return
+	var/mob/living/carbon/wearer = astype(loc, /mob/living/carbon)
+	if(wearer?.wear_mask == src)
+		set_rebreathing(wearer, !mask_adjusted)
+
+/obj/item/clothing/mask/nobreath/equipped(mob/user, slot)
+	. = ..()
+	if(slot == ITEM_SLOT_MASK && !mask_adjusted && iscarbon(user))
+		set_rebreathing(user, TRUE)
+
+/obj/item/clothing/mask/nobreath/dropped(mob/user)
+	. = ..()
+	if(iscarbon(user))
+		set_rebreathing(user, FALSE)
+
+/obj/item/clothing/mask/nobreath/proc/set_rebreathing(mob/living/carbon/user, enabled)
+	var/trait_source = "breathmask_[REF(src)]"
+	if(enabled)
+		ADD_TRAIT(user, TRAIT_NOBREATH, trait_source)
 		user.failed_last_breath = FALSE
 		user.clear_alert("not_enough_oxy")
 		user.apply_status_effect(/datum/status_effect/rebreathing)
-
-/obj/item/clothing/mask/nobreath/dropped(mob/living/carbon/human/user)
-	..()
-	REMOVE_TRAIT(user, TRAIT_NOBREATH, "breathmask_[REF(src)]")
-	user.remove_status_effect(/datum/status_effect/rebreathing)
+	else if(HAS_TRAIT_FROM(user, TRAIT_NOBREATH, trait_source))
+		REMOVE_TRAIT(user, TRAIT_NOBREATH, trait_source)
+		user.remove_status_effect(/datum/status_effect/rebreathing)
 
 /obj/item/clothing/glasses/prism_glasses
 	name = "prism glasses"
