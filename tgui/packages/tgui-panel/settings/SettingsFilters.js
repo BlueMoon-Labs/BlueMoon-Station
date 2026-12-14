@@ -63,6 +63,12 @@ const HighlightSetRow = (props) => {
             Только речь
           </Button.Checkbox>
           <Button.Checkbox
+            checked={set.messageOnly}
+            tooltip="Искать только в тексте сообщения, пропуская имя отправителя. Вместе с «Только речь» искать только в репликах персонажей."
+            onClick={() => onPatch({ messageOnly: !set.messageOnly })}>
+            Только текст
+          </Button.Checkbox>
+          <Button.Checkbox
             checked={set.matchWord}
             tooltip="Проверять обе границы слова. «Кот» не найдётся в «котёнок» и «бойкот»."
             onClick={() => onPatch({ matchWord: !set.matchWord })}>

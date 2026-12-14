@@ -22,6 +22,7 @@ describe('highlight sets migration', () => {
       color: '#ff0000',
       sound: true,
       speechOnly: false,
+      messageOnly: false,
       matchWord: true,
       matchStart: false,
       matchEnd: false,
