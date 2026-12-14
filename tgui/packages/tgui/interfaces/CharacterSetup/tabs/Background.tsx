@@ -20,8 +20,6 @@ interface FormattedFields {
 }
 
 interface BackgroundData extends FormattedFields {
-  previewField?: keyof FormattedFields;
-  previewHtml?: string;
   tasteText: string;
   smellText: string;
   deathgasp: string;
@@ -37,7 +35,6 @@ interface BackgroundData extends FormattedFields {
 
 interface BackgroundContext {
   background: BackgroundData;
-  defaultSlot: number;
 }
 
 const FORMAT_HINT =
@@ -102,10 +99,7 @@ export const BackgroundTab = () => {
     value: background[field],
     tooltip: FORMAT_HINT,
     maxLength: flavorLen,
-    preview: {
-      html: background.previewField === field ? background.previewHtml : undefined,
-      toggle: () => act('preview_background', { field, character_slot: data.defaultSlot }),
-    },
+    preview: true,
   });
 
   return (
