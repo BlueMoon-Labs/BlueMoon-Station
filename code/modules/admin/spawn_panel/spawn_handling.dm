@@ -21,6 +21,10 @@
 		obj_dir = null
 
 	var/where = spawn_params["where"] || WHERE_FLOOR_BELOW_MOB
+	var/through_portal = where == WHERE_PORTAL_BELOW_MOB || where == WHERE_TARGETED_LOCATION_PORTAL
+	if(through_portal && (ispath(path, /turf) || ispath(path, /obj/effect)))
+		to_chat(user, span_warning("Через портал можно доставить мобов и предметы, но не турфы и эффекты."))
+		return
 	var/offset_type = spawn_params["offset_type"] || OFFSET_RELATIVE
 	var/offset_x = text2num(spawn_params["offsetX"]) || 0
 	var/offset_y = text2num(spawn_params["offsetY"]) || 0
@@ -31,7 +35,7 @@
 	var/obj/structure/closet/supplypod/centcompod/pod = null
 	var/area/pod_storage_area = null
 
-	if(where == WHERE_FLOOR_BELOW_MOB)
+	if(where == WHERE_FLOOR_BELOW_MOB || where == WHERE_PORTAL_BELOW_MOB)
 		var/turf/user_turf = get_turf(user)
 		if(offset_type == OFFSET_ABSOLUTE)
 			target = locate(offset_x, offset_y, offset_z)
@@ -74,7 +78,7 @@
 			return
 		target = marked2
 
-	else if(where == WHERE_TARGETED_LOCATION)
+	else if(where == WHERE_TARGETED_LOCATION || where == WHERE_TARGETED_LOCATION_PORTAL)
 		var/turf/click_turf = spawn_params["targetTurf"]
 		if(!click_turf)
 			to_chat(user, span_warning("SpawnPanel: No targeted location set."))
@@ -108,6 +112,14 @@
 
 	if(!target)
 		target = get_turf(user)
+	if(through_portal && (!isturf(target) || target.density || target.is_transition_turf() || (locate(/obj/effect/portal) in target)))
+		to_chat(user, span_warning("Для доставки через портал выберите клетку без стены, другого портала и перехода между уровнями."))
+		return
+	var/obj/effect/portal/admin_spawn/delivery_portal
+	var/obj/effect/admin_portal_staging/staging
+	if(through_portal)
+		delivery_portal = new(target, 0, null, FALSE, target)
+		staging = new(target)
 
 	for(var/i in 1 to amount)
 		if(ispath(path, /turf))
@@ -120,6 +132,8 @@
 			var/atom/movable/O
 			if(pod)
 				O = new path(pod)
+			else if(staging)
+				O = new path(staging)
 			else
 				O = new path(target)
 			if(!QDELETED(O))
@@ -134,6 +148,9 @@
 						M.real_name = obj_name
 				if(obj_desc)
 					O.desc = obj_desc
+				if(delivery_portal)
+					if(!delivery_portal.teleport(O, TRUE) && !QDELETED(O))
+						O.forceMove(target)
 				if(where == WHERE_MOB_HAND && isliving(user) && isitem(O))
 					var/mob/living/L = user
 					var/obj/item/I = O
@@ -166,10 +183,13 @@
 					do_teleport(O, get_turf(user), channel = TELEPORT_CHANNEL_FREE, no_effects = TRUE)
 					do_sparks(5, FALSE, get_turf(O))
 
+	QDEL_NULL(staging)
+	if(!QDELETED(delivery_portal))
+		QDEL_IN(delivery_portal, 3 SECONDS)
 	if(pod)
 		new /obj/effect/pod_landingzone(get_turf(target), pod)
 
 	if(amount == 1)
-		log_admin("[key_name(user)] created a [path] at [AREACOORD(user)]")
+		log_admin("[key_name(user)] created a [path] at [AREACOORD(target)] using [where]")
 	else
-		log_admin("[key_name(user)] created [amount]x [path] at [AREACOORD(user)]")
+		log_admin("[key_name(user)] created [amount]x [path] at [AREACOORD(target)] using [where]")

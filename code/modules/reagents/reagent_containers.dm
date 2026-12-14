@@ -91,7 +91,7 @@
 	var/covered = ""
 	if(C.is_mouth_covered(head_only = 1))
 		covered = "headgear"
-	else if(C.is_mouth_covered(mask_only = 1))
+	else if(C.is_mouth_covered(mask_only = 1, for_food = istype(src, /obj/item/reagent_containers/food))) // Bluemoon EDIT
 		covered = "mask"
 	if(covered)
 		var/who = (isnull(user) || eater == user) ? "your" : "[eater.ru_ego()]"

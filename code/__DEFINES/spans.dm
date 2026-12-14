@@ -115,6 +115,8 @@
 #define span_smalldanger(str) ("<span class='smalldanger'>" + (str) + "</span>")
 #define span_smallnotice(str) ("<span class='smallnotice'>" + (str) + "</span>")
 #define span_smallnoticeital(str) ("<span class='smallnoticeital'>" + (str) + "</span>")
+#define span_speech(str) ("<span class='speech'>" + (str) + "</span>")
+#define span_speech_name(str) ("<span class='speech_name'>" + (str) + "</span>")
 #define span_spider(str) ("<span class='spider'>" + (str) + "</span>")
 #define span_suicide(str) ("<span class='suicide'>" + (str) + "</span>")
 #define span_suppradio(str) ("<span class='suppradio'>" + (str) + "</span>")

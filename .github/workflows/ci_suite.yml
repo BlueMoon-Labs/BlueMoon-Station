@@ -85,8 +85,11 @@ jobs:
             prefix=""
             [ "$schema" != tgstation_schema_prefixed ] || prefix="SS13_"
             revision=$(mysql -u root -proot -N -B "$schema" -e "SELECT CONCAT(major, '.', minor) FROM ${prefix}schema_revision;")
-            [ "$revision" = "5.13" ] || exit 1
+            [ "$revision" = "5.14" ] || exit 1
             mysql -u root -proot "$schema" -e "SELECT ckey FROM ${prefix}whitelist LIMIT 0;"
+            mysql -u root -proot "$schema" -e "INSERT INTO ${prefix}achievements (ckey, achievement_key, value) VALUES ('schema_test', 'Fish Score', ''), ('schema_test_fish', 'Fish Score', 'carp=125,salmon=450'), ('schema_test_a', 'numeric_order', '9'), ('schema_test_b', 'numeric_order', '100'), ('schema_test_c', 'numeric_order', '20');"
+            scores=$(mysql -u root -proot -N -B "$schema" -e "SELECT GROUP_CONCAT(value ORDER BY CAST(value AS SIGNED) DESC) FROM ${prefix}achievements WHERE achievement_key = 'numeric_order';")
+            [ "$scores" = "100,20,9" ] || exit 1
           done
       - name: Lint and test TGUI
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}

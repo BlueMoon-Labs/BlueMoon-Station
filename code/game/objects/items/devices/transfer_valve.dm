@@ -240,9 +240,6 @@
 */
 /obj/item/transfer_valve/proc/toggle_valve()
 	var/turf/bombturf = get_turf(src)
-	if (bombturf && is_pact_siege_level(bombturf.z))
-		balloon_alert(src.loc, "You cannot detonate this bomb in SIEGE territory!")
-		return
 	if(!valve_open && tank_one && tank_two)
 		valve_open = TRUE
 

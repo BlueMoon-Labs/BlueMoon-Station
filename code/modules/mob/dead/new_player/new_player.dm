@@ -48,6 +48,7 @@
 	//очередь ожидания на вход при переполнении - тот же случай
 	if(SSticker)
 		SSticker.queued_players -= src
+	new_character = null
 
 	return ..()
 
@@ -55,6 +56,8 @@
 	return
 
 /mob/dead/new_player/proc/age_gate()
+	if(QDELETED(src) || !client)
+		return
 	var/list/dat = list("<center>")
 	dat += "Enter your date of birth here, to confirm that you are over 18.<BR>"
 	dat += "<b>Your date of birth is not saved, only the fact that you are over/under 18 is.</b><BR>"
@@ -85,10 +88,14 @@
 	popup.open(FALSE)
 	onclose(src, "age_gate")
 
-	while(age_gate_result == null)
+	while(isnull(age_gate_result) && !QDELETED(src) && client)
 		stoplag(1)
 
-	popup.close()
+	if(!QDELETED(src) && client)
+		popup.close()
+	qdel(popup)
+	if(QDELETED(src) || !client)
+		return
 
 	return age_gate_result
 
@@ -108,6 +115,8 @@
 			return TRUE
 
 		var/age_verification = age_gate()
+		if(QDELETED(src) || !client)
+			return FALSE
 		//ban them and kick them
 		if(age_verification != 1)
 			// this isn't code, this is paragraphs.

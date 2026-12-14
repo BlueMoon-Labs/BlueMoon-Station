@@ -5,6 +5,19 @@
 	icon = 'icons/mob/hair.dmi'
 	gender = MALE // barf (unless you're a dorf, dorfs dig chix w/ beards :P)
 	mutable_category = "HEAD"
+	/// Species ID for styles that only fit one species; null leaves the style available to everyone.
+	var/required_species // Bluemoon ADD
+
+/proc/facial_hair_matches_species(style, species_id) // Bluemoon ADD
+	var/datum/sprite_accessory/facial_hair/accessory = GLOB.facial_hair_styles_list[style]
+	return !accessory?.required_species || accessory.required_species == species_id
+
+/// Retains both the style datums in an associative list and plain choices such as "Shaved".
+/proc/filter_facial_hair_by_species(list/styles, species_id) // Bluemoon ADD
+	. = styles.Copy()
+	for(var/style in styles)
+		if(!facial_hair_matches_species(style, species_id))
+			. -= style
 
 // please make sure they're sorted alphabetically and categorized
 /datum/sprite_accessory/facial_hair/shaved //this is exempt from the alphabetical sort

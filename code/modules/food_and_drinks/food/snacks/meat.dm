@@ -61,7 +61,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/cooking_oil = 3)
 	filling_color = "#EAD079"
 	tastes = list("raw crab" = 1)
-	foodtype = RAW | MEAT
+	foodtype = RAW | MEAT | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/meat/crab
 	name = "crab meat"

@@ -17,7 +17,7 @@
 /datum/saymode/changeling/handle_message(mob/living/user, message, datum/language/language)
 	switch(user.lingcheck())
 		if(LINGHIVE_LINK)
-			var/msg = span_changeling_hivemind("<b>[user.mind]:</b> [message]")
+			var/msg = span_changeling_hivemind("<b>[span_speech_name("[user.mind]")]:</b> [span_speech(message)]")
 			for(var/_M in GLOB.player_list)
 				var/mob/M = _M
 				if(M in GLOB.dead_mob_list)
@@ -41,7 +41,7 @@
 				to_chat(user, "<span class='warning'>The poison in the air hinders our ability to interact with the hivemind.</span>")
 				return FALSE
 			var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
-			var/msg = span_changeling_hivemind("<b>[changeling.changelingID]:</b> [message]")
+			var/msg = span_changeling_hivemind("<b>[span_speech_name(changeling.changelingID)]:</b> [span_speech(message)]")
 			user.log_talk(message, LOG_SAY, tag="changeling [changeling.changelingID]")
 			for(var/_M in GLOB.player_list)
 				var/mob/M = _M

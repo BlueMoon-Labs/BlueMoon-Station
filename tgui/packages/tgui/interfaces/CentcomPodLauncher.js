@@ -217,6 +217,8 @@ const STYLES = [
   { title: 'Invisible' },
   { title: 'Gondola' },
   { title: 'Seethrough' },
+  { title: 'Капсула свармеров' },
+  { title: 'Десантная капсула орков' },
 ];
 
 const BAYS = [

@@ -13,6 +13,12 @@
 
 /datum/disease/pierrot_throat/stage_act()
 	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
+		return
+	if(severity == DISEASE_SEVERITY_MINOR)
+		if(prob(1))
+			to_chat(affected_mob, span_notice("При каждом глотке в горле тихонько пищит клаксон."))
+		return
 	switch(stage)
 		if(1)
 			if(prob(10))
@@ -31,20 +37,23 @@
 	RegisterSignal(affected_mob, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 
 /datum/disease/pierrot_throat/proc/handle_speech(datum/source, list/speech_args)
-	var/message = speech_args[SPEECH_MESSAGE]
-	var/list/split_message = splittext(message, " ") //List each word in the message
+	SIGNAL_HANDLER
+	if(carrier)
+		return
+	var/list/split_message = splittext(speech_args[SPEECH_MESSAGE], " ")
+	var/minor = severity == DISEASE_SEVERITY_MINOR
+	var/replacement_limit = minor ? 1 : stage + 2
 	var/applied = 0
-	for (var/i in 1 to length(split_message))
-		if(prob(3 * stage)) //Stage 1: 3% Stage 2: 6% Stage 3: 9% Stage 4: 12%
-			if(findtext(split_message[i], "*") || findtext(split_message[i], ";") || findtext(split_message[i], ":"))
-				continue
-			split_message[i] = "HONK"
-			if (applied++ > stage)
-				break
-	if (applied)
-		speech_args[SPEECH_SPANS] |= SPAN_CLOWN // a little bonus
-	message = jointext(split_message, " ")
-	speech_args[SPEECH_MESSAGE] = message
+	for(var/i in 1 to length(split_message))
+		var/word = split_message[i]
+		if(!word || !prob(3 * stage) || findtext(word, "*") || findtext(word, ";") || findtext(word, ":"))
+			continue
+		split_message[i] = minor ? "ХОНК" : "HONK"
+		if(++applied >= replacement_limit)
+			break
+	if(applied)
+		speech_args[SPEECH_SPANS] |= SPAN_CLOWN
+		speech_args[SPEECH_MESSAGE] = jointext(split_message, " ")
 
 /datum/disease/pierrot_throat/Destroy()
 	UnregisterSignal(affected_mob, COMSIG_MOB_SAY)

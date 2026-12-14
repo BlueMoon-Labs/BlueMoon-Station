@@ -16,8 +16,8 @@
 	bypasses_immunity = TRUE
 
 /datum/disease/adrenal_crisis/stage_act()
-	. = ..()
-	if(!.)
+	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 
 	switch(stage)

@@ -344,6 +344,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
@@ -430,6 +433,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/fullscreen = TRUE
 
 	var/ambientocclusion = TRUE
+	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE

@@ -387,6 +387,13 @@ export const CreateObjectSettings = (props: any) => {
         </Stack.Item>
       </Stack>
 
+      {where_target_type.includes('через портал') && (
+        <Box mt={1} color="label">
+          Мобы и предметы появятся из портала ручного телепортера.
+          Он закроется через 3 секунды и не перенесёт окружающих. Турфы и эффекты недоступны.
+        </Box>
+      )}
+
       {/* ─── Precise mode indicator ─── */}
       {precise_mode !== PRECISE_MODE_OFF && (
         <Box

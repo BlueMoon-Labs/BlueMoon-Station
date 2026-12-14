@@ -1,7 +1,7 @@
 /// Каждый путь бесплатно выдаёт свою черту и описывает её в книге.
 /datum/unit_test/heretic_innates/Run()
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/catalog = book.ui_static_data(null)
+	var/list/catalog = book.catalog_data()
 	var/list/innate_types = list()
 	for(var/path_id in GLOB.heretic_paths)
 		var/datum/heretic_path/path = GLOB.heretic_paths[path_id]

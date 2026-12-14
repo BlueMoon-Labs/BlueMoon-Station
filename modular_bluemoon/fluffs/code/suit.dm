@@ -234,6 +234,8 @@
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	icon_state = "mark40k_armor"
 	item_state = "mark40k_armor"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 	blood_overlay_type = "armor"
 	body_parts_covered = CHEST
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -245,6 +247,8 @@
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	icon_state = "mark50k_armor"
 	item_state = "mark50k_armor"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 	blood_overlay_type = "armor"
 	body_parts_covered = CHEST
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -638,6 +642,19 @@
 
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
+
+/obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
+	name = "Orbital Hospitaller's winter coat"
+	desc = "Длинная чёрная куртка бригмедика с бордовой подкладкой и пластинчатыми наручами. Под воротником из белого меха поблёскивает алая застёжка. Между лопатками вышит белый крест."
+	icon_state = "orbital_hospitaller_coat"
+	item_state = "orbital_hospitaller_coat"
+	hoodtype = /obj/item/clothing/head/hooded/winterhood/bm/donator/orbital_hospitaller
+	no_t = TRUE
+
+/obj/item/clothing/head/hooded/winterhood/bm/donator/orbital_hospitaller
+	name = "Orbital Hospitaller's winter hood"
+	desc = "Глубокий чёрный капюшон с алой каймой и серебристой отделкой. Острый мыс нависает над глазами, оставляя лицо в тени."
+	icon_state = "orbital_hospitaller_hood"
 
 ///////////////////////////////////////////////////
 

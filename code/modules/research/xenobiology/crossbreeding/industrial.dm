@@ -7,6 +7,7 @@ Industrial extracts:
 	desc = "A gel-like, sturdy extract, fond of plasma and industry."
 	effect = "industrial"
 	icon_state = "industrial_still"
+	layer = LOW_ITEM_LAYER
 	var/plasmarequired = 2 //Units of plasma required to be consumed to produce item.
 	var/itempath = /obj/item //The item produced by the extract.
 	var/plasmaabsorbed = 0 //Units of plasma aborbed by the extract already. Absorbs at a rate of 2u/obj tick.

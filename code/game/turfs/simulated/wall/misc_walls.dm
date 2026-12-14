@@ -239,10 +239,10 @@
 
 /turf/closed/mineral/random/stationside/asteroid
 	name = "iron rock"
-	icon_state = "red_brick"
-	icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
-	smooth_icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
-	base_icon_state = "red_brick"
+	icon_state = "red_rock"
+	icon = 'modular_bluemoon/icons/turf/station_rock.dmi'
+	smooth_icon = 'modular_bluemoon/icons/turf/station_rock.dmi'
+	base_icon_state = "red_rock"
 
 /turf/closed/mineral/random/stationside/asteroid/porus
 	name = "porous iron rock"

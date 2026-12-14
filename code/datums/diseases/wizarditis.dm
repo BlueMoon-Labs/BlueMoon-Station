@@ -25,20 +25,21 @@ STI KALY - blind
 
 /datum/disease/wizarditis/stage_act()
 	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
+		return
 
 	switch(stage)
 		if(2)
 			if(prob(1)&&prob(50))
-				affected_mob.say(pick("You shall not pass!", "Expeliarmus!", "By Merlins beard!", "Feel the power of the Dark Side!"), forced = "wizarditis")
+				affected_mob.say(pick("Ты не пройдёшь!", "Экспеллиармус!", "Клянусь бородой Мерлина!", "Познай мощь тёмной стороны!"), forced = "wizarditis")
 			if(prob(1)&&prob(50))
-				to_chat(affected_mob, "<span class='danger'>Вы чувствуете [pick("что у вас не хватает маны", "что ветры магии исчезли", "тягу призвать фамильяра")].</span>")
-
+				to_chat(affected_mob, span_notice(pick("Вам не хватает маны.", "Куда подевались ветры магии?", "Вам хочется призвать фамильяра.")))
 
 		if(3)
 			if(prob(1)&&prob(50))
 				affected_mob.say(pick("NEC CANTIO!","AULIE OXIN FIERA!", "STI KALY!", "TARCOL MINTI ZHERI!"), forced = "wizarditis")
 			if(prob(1)&&prob(50))
-				to_chat(affected_mob, "<span class='danger'>Вы чувствуете [pick("магию, бурлящую в венах","что это место даёт +1 к INT","тягу призвать фамильяра")].</span>")
+				to_chat(affected_mob, span_notice(pick("В ваших венах бурлит магия.", "Кажется, это место даёт +1 к интеллекту.", "Вам хочется призвать фамильяра.")))
 
 		if(4)
 

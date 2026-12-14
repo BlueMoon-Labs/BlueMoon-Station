@@ -70,6 +70,8 @@
 
 /obj/item/organ/liver/Remove(special = FALSE)
 	if(!QDELETED(owner))
+		for(var/datum/disease/parasite/infection in owner.diseases)
+			infection.cure(FALSE)
 		owner.remove_movespeed_modifier(/datum/movespeed_modifier/liver_cirrhosis)
 		sizeMoveMod(1, owner)
 	return ..()

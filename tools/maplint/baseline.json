@@ -151,42 +151,6 @@
 			"/obj/structure/table": 2
 		}
 	},
-	"_maps/RandomRuins/SpaceRuins/BlueMoon/siege/Inteq_base.dmm": {
-		"barricade_stacking": {
-			"/obj/structure/barricade/wooden": 5
-		},
-		"grille_stacking": {
-			"/obj/structure/grille": 15
-		},
-		"multiple_airlocks": {
-			"/obj/machinery/door/airlock/external": 2,
-			"/obj/machinery/door/airlock/grunge": 2,
-			"/obj/machinery/door/airlock/public/glass": 2
-		},
-		"multiple_chairs": {
-			"/obj/structure/chair/office/light": 1,
-			"/obj/structure/chair/wood/wings": 1
-		},
-		"multiple_lattice": {
-			"/obj/structure/lattice": 59,
-			"/obj/structure/lattice/catwalk": 17
-		},
-		"multiple_machinery": {
-			"/obj/machinery/door/airlock/grunge": 2
-		},
-		"smartfridges_in_walls": {
-			"/obj/machinery/smartfridge/organ": 1
-		},
-		"wall_stacking": {
-			"/turf/closed/indestructible/syndicate": 15,
-			"/turf/closed/mineral/random": 7,
-			"/turf/closed/mineral/random/high_chance": 2,
-			"/turf/closed/wall/r_wall": 5
-		},
-		"window_spawner": {
-			"/obj/effect/spawner/structure/window/plastitanium": 2
-		}
-	},
 	"_maps/RandomRuins/SpaceRuins/BlueMoon/sol_ship.dmm": {
 		"multiple_windows": {
 			"/obj/structure/window/reinforced/survival_pod": 2

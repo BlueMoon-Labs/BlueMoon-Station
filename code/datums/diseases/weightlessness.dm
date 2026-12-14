@@ -16,8 +16,8 @@
 
 
 /datum/disease/weightlessness/stage_act()
-	. = ..()
-	if(!.)
+	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 
 	switch(stage)
@@ -38,6 +38,9 @@
 				affected_mob.reagents.add_reagent(/datum/reagent/gravitum, 5)
 
 /datum/disease/weightlessness/cure(add_resistance)
+	var/mob/living/carbon/patient = affected_mob
 	. = ..()
-	affected_mob.vomit(95, FALSE, TRUE, 1, TRUE, purge_ratio = 0.4)
-	to_chat(affected_mob, span_danger("Вы падаете на пол, когда тело перестаёт отвергать гравитацию."))
+	if(QDELETED(patient))
+		return
+	patient.vomit(95, vomit_type = VOMIT_PURPLE, purge_ratio = 0.4)
+	to_chat(patient, span_danger("Вы падаете на пол, когда тело перестаёт отвергать гравитацию."))

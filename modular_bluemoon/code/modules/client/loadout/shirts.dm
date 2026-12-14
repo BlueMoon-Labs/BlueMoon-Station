@@ -3,10 +3,14 @@
 	path = /obj/item/clothing/underwear/shirt/shoulderless_shirt
 
 /datum/gear/shirt/garland_bra
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "garland bra"
 	path = /obj/item/clothing/underwear/shirt/garland_bra
 
 /datum/gear/shirt/harley_bra
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Harley Bra"
 	path = /obj/item/clothing/underwear/shirt/harley
 
@@ -15,10 +19,14 @@
 	path = /obj/item/clothing/underwear/shirt/blouse_female
 
 /datum/gear/shirt/longsleeve_croptop
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "longsleeve croptop"
 	path = /obj/item/clothing/underwear/shirt/longsleeve_croptop
 
 /datum/gear/shirt/longsleeve_croptop_female
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "feminie longsleeve croptop"
 	path = /obj/item/clothing/underwear/shirt/longsleeve_croptop_female
 
@@ -43,10 +51,14 @@
 	path = /obj/item/clothing/underwear/shirt/formalshirt_light
 
 /datum/gear/shirt/transparent_top
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "transparent top"
 	path = /obj/item/clothing/underwear/shirt/transparent_top
 
 /datum/gear/shirt/poly_corset
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "polychromic corset"
 	path = /obj/item/clothing/underwear/shirt/poly_corset
 
@@ -55,6 +67,8 @@
 	path = /obj/item/clothing/underwear/shirt/revealing_shirt
 
 /datum/gear/shirt/poly_shortertop
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "polychromic short top"
 	path = /obj/item/clothing/underwear/shirt/poly_shortertop
 
@@ -63,6 +77,8 @@
 	path = /obj/item/clothing/underwear/shirt/formalshirt_thin
 
 /datum/gear/shirt/poly_mesh
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "polychromic mesh top"
 	path = /obj/item/clothing/underwear/shirt/poly_mesh
 
@@ -83,10 +99,14 @@
 	path = /obj/item/clothing/underwear/shirt/poly_keyholesweater
 
 /datum/gear/shirt/cheese
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Cheese-Kini Bra"
 	path = /obj/item/clothing/underwear/shirt/cheese
 
 /datum/gear/shirt/swimsuit
+	slot = ITEM_SLOT_TOP
+	subcategory = LOADOUT_SUBCATEGORY_TOP
 	name = "Polychromic Swimsuit"
 	path = /obj/item/clothing/underwear/shirt/bra/bikini/swimsuit
 	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY

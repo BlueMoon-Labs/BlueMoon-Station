@@ -214,6 +214,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 
 	/// Used if we want to have a custom verb text for throwing. "John Spaceman flicks the ciggerate" for example.
 	var/throw_verb
+	/// Whether a successful embed still inflicts the normal damage of the throw.
+	var/throw_damage_on_embed = FALSE // Bluemoon ADD
 
 /obj/item/Initialize(mapload)
 
@@ -881,6 +883,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		owner.update_inv_w_socks()
 	if(flags & ITEM_SLOT_SHIRT)
 		owner.update_inv_w_shirt()
+	if(flags & ITEM_SLOT_TOP)
+		owner.update_inv_w_top()
 	if(flags & ITEM_SLOT_EARS)
 		owner.update_inv_ears_extra()
 	if(flags & ITEM_SLOT_WRISTS)

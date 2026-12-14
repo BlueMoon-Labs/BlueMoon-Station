@@ -123,7 +123,7 @@ There are several things that need to be remembered:
 			update_body_parts()
 			if(w_uniform)
 				update_inv_w_uniform()
-			if(w_shirt)
+			if(w_shirt || w_top)
 				update_inv_w_shirt()
 			if(wear_suit)
 				update_inv_wear_suit()
@@ -378,22 +378,30 @@ There are several things that need to be remembered:
 		update_mutant_bodyparts(block_recursive_calls)
 
 /mob/living/carbon/human/update_inv_w_shirt(block_recursive_calls = FALSE)
+	update_shirt_overlay(w_shirt, ITEM_SLOT_SHIRT, SHIRT_LAYER, SHIRT_LAYER, ui_shirt, block_recursive_calls)
+	update_inv_w_top(block_recursive_calls)
+
+/mob/living/carbon/human/update_inv_w_top(block_recursive_calls = FALSE)
+	var/worn_layer = show_bra_over_clothes() ? EXPOSED_BRA_LAYER : TOP_WORN_LAYER
+	update_shirt_overlay(w_top, ITEM_SLOT_TOP, TOP_LAYER, worn_layer, ui_top, block_recursive_calls)
+
+/mob/living/carbon/human/proc/update_shirt_overlay(obj/item/clothing/underwear/shirt, slot, cache_layer, worn_layer, screen_location, block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
-		remove_overlay(SHIRT_LAYER)
+		remove_overlay(cache_layer)
 
 		if(client && hud_used)
-			var/atom/movable/screen/inventory/inv = hud_used.inv_slots[TOBITSHIFT(ITEM_SLOT_SHIRT) + 1]
-			inv.update_icon()
+			var/atom/movable/screen/inventory/inv = hud_used.inv_slots[TOBITSHIFT(slot) + 1]
+			inv?.update_icon()
 
-		if(istype(w_shirt, /obj/item/clothing/underwear))
-			var/obj/item/clothing/underwear/U = w_shirt
-			U.screen_loc = ui_shirt
+		if(istype(shirt))
+			var/obj/item/clothing/underwear/U = shirt
+			U.screen_loc = screen_location
 			if(client && hud_used && hud_used.hud_shown && hud_used.extra_shown)
 				if(hud_used.inventory_shown)
-					client.screen += w_shirt
-			update_observer_view(w_shirt,1)
+					client.screen += shirt
+			update_observer_view(shirt,1)
 
-			if(w_uniform && (w_uniform.flags_inv & HIDEUNDERWEAR))
+			if((w_uniform?.flags_inv & HIDEUNDERWEAR) || (slot == ITEM_SLOT_TOP && (wear_suit?.flags_inv & HIDEUNDERWEAR)))
 				return
 
 			var/alt_worn = U.mob_overlay_icon || 'modular_sand/icons/mob/clothing/underwear.dmi'
@@ -416,14 +424,14 @@ There are several things that need to be remembered:
 			var/gendered = (dna?.species.sexes && dna.features["body_model"] == FEMALE) ? U.fitted : NO_FEMALE_UNIFORM
 			if(arms_bound_behind_back)
 				mask = get_bound_arms_clothing_mask(mask)
-			underwear_overlay = U.build_worn_icon(SHIRT_LAYER, alt_worn, FALSE, gendered, null, variant_flag, FALSE, mask)
+			underwear_overlay = U.build_worn_icon(worn_layer, alt_worn, FALSE, gendered, null, variant_flag, FALSE, mask)
 
-			if(OFFSET_UNDERWEAR in dna.species.offset_features)
+			if(OFFSET_SHIRT in dna.species.offset_features)
 				underwear_overlay.pixel_x += dna.species.offset_features[OFFSET_SHIRT][1]
 				underwear_overlay.pixel_y += dna.species.offset_features[OFFSET_SHIRT][2]
-			overlays_standing[SHIRT_LAYER] = underwear_overlay
+			overlays_standing[cache_layer] = underwear_overlay
 
-		apply_overlay(SHIRT_LAYER)
+		apply_overlay(cache_layer)
 		update_mutant_bodyparts(block_recursive_calls)
 //
 
@@ -480,8 +488,21 @@ There are several things that need to be remembered:
 			if(arms_bound_behind_back)
 				return
 			var/species_icon = dna.species.species_worn_icon(dna.species.icon_hands, gloves.item_state || gloves.icon_state)
-			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', use_mob_overlay_icon = !species_icon)
+			var/vox_glove_state // Bluemoon ADD: Only the worn sprite changes; item icons and glove effects stay intact.
+			if(isvox(src))
+				var/static/list/yellow_vox_gloves = typecacheof(list(
+					/obj/item/clothing/gloves/color/yellow,
+					/obj/item/clothing/gloves/color/fyellow,
+					/obj/item/clothing/gloves/color/red/insulated,
+					/obj/item/clothing/gloves/color/latex,
+					/obj/item/clothing/gloves/vox/insulated,
+				))
+				species_icon = 'modular_bluemoon/icons/mob/clothing/vox/gloves.dmi'
+				vox_glove_state = is_type_in_typecache(gloves, yellow_vox_gloves) ? "gloves-vox-insulated" : "gloves-vox"
+			overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = species_icon || 'icons/mob/clothing/hands.dmi', override_state = vox_glove_state, use_mob_overlay_icon = !species_icon)
 			gloves_overlay = overlays_standing[GLOVES_LAYER]
+			if(vox_glove_state)
+				gloves_overlay.color = null // Keep the yellow/black bracers even when the original gloves are tinted.
 			if(OFFSET_GLOVES in dna.species.offset_features)
 				gloves_overlay.pixel_x += dna.species.offset_features[OFFSET_GLOVES][1]
 				gloves_overlay.pixel_y += dna.species.offset_features[OFFSET_GLOVES][2]
@@ -606,6 +627,10 @@ There are several things that need to be remembered:
 		apply_overlay(EAR_RIGHT_LAYER)
 
 /mob/living/carbon/human/update_inv_shoes()
+	if(client && hud_used)
+		for(var/plane_id in TRUE_PLANE_TO_OFFSETS(GRAVITY_PULSE_PLANE))
+			var/atom/movable/screen/plane_master/master = hud_used.get_plane_master(plane_id)
+			master?.refresh_backdrop(src)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
 		remove_overlay(SHOES_LAYER)
 
@@ -1040,6 +1065,10 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		standing = mutable_appearance(file2use, t_state, -layer2use)
 	if(!standing)
 		return
+	if(isinhands && t_state && file2use && !icon_exists(file2use, t_state))
+		var/icon/held_sprite = generated_inhand_icon(t_state, file2use == righthand_file)
+		if(held_sprite)
+			standing.icon = held_sprite
 
 	//Get the overlays for this item when it's being worn
 	//eg: ammo counters, primed grenade flashes, etc.
@@ -1064,6 +1093,57 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 
 	return standing
 
+#define INHAND_ICON_CACHE_MAX 512
+
+/obj/item/proc/generated_inhand_icon(state, right_hand)
+	var/static/list/cache = list()
+	var/atlas = 'icons/mob/inhands/miniatures.dmi'
+	var/key = "[lefthand_file]|[state]"
+	if(!icon_exists(atlas, key))
+		return
+	var/cache_key = "[key]|[right_hand]"
+	var/icon/result = cache[cache_key]
+	if(result)
+		return result
+	var/icon/miniature = icon(atlas, key, SOUTH, 1)
+	result = new /icon()
+	for(var/facing in GLOB.cardinals)
+		var/icon/pose = new /icon(miniature)
+		// Координаты от нижнего левого угла, начиная с 1. Хват миниатюры — (6, 8).
+		var/grip_x
+		switch(facing)
+			if(SOUTH)
+				grip_x = 23
+			if(NORTH)
+				grip_x = 9
+			if(EAST)
+				grip_x = 21
+			if(WEST)
+				grip_x = 18
+		var/flip = facing == NORTH || facing == WEST
+		if(flip)
+			pose.Flip(EAST)
+		var/left = (flip ? 7 : 6) - grip_x + 1
+		// Большой палец дальней руки на пиксель выше, чем у ближней.
+		var/bottom = facing == EAST ? -3 : -2
+		pose.Crop(left, bottom, left + 31, bottom + 31)
+		if(facing == EAST)
+			pose.DrawBox(null, 1, 1, 20, 32)
+		else
+			pose.DrawBox(null, grip_x - 1, 12, grip_x, 13)
+		var/output_dir = facing
+		if(right_hand)
+			pose.Flip(EAST)
+			if(facing == EAST || facing == WEST)
+				output_dir = turn(facing, 180)
+			else
+				pose.Shift(WEST, 1)
+		result.Insert(pose, icon_state = state, dir = output_dir)
+	if(length(cache) >= INHAND_ICON_CACHE_MAX)
+		cache.Cut(1, (INHAND_ICON_CACHE_MAX / 4) + 1)
+	cache[cache_key] = result
+	return result
+#undef INHAND_ICON_CACHE_MAX
 
 /obj/item/proc/get_held_offsets()
 	var/list/L
@@ -1088,6 +1168,16 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 //produces a key based on the human's limbs
 /mob/living/carbon/human/generate_icon_render_key(plane_offset = LIMB_PLANE_OFFSET(src))
 	. = "[dna.species.mutant_bodyparts["limbs_id"]]"
+	if(isvox(src)) // Bluemoon ADD: Invalidate the cached limbs when the selected model changes.
+		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
+		if(vox_model != "BlueMoon")
+			. += "-vox-model=[vox_model]"
+			if(vox_model == "Paradise") // Bluemoon ADD
+				. += "-vox-tone=[resolve_vox_paradise_skin_tone(dna.features["vox_paradise_skin_tone"])]"
+		else
+			var/vox_dye = get_vox_body_dye(dna.features) // Bluemoon ADD
+			if(vox_dye)
+				. += "-vox-dye=[vox_dye]"
 	if(arms_bound_behind_back)
 		. += "-arms-bound"
 	if(plane_offset)
@@ -1133,6 +1223,8 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 				. += "-[BP.digitigrade_type]"
 		if(BP.dmg_overlay_type)
 			. += "-[BP.dmg_overlay_type]"
+		if(BP.species_id == "vox" && BP.original_owner && !IS_WEAKREF_OF(src, BP.original_owner)) // Bluemoon ADD: Grafted limbs keep their actual art.
+			. += "-foreign-vox=[BP.base_bp_icon]-[BP.vox_body_dye]" // Bluemoon EDIT
 		if(BP.body_markings_list?.len)
 			. += "-[BP.body_markings_render_key()]"
 		// Импланты рисуются на конечности: без них тело с трубкой и без неё делили одну запись кэша

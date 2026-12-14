@@ -28,7 +28,10 @@
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
 	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
 	var/mutable_appearance/source = mutable_appearance('icons/mob/human_parts.dmi', "default_human_chest")
-	source.transform = matrix().Scale(1.25, 0.75).Translate(3, -2)
+	var/matrix/source_transform = matrix()
+	source_transform.Scale(1.25, 0.75)
+	source_transform.Translate(3, -2)
+	source.transform = source_transform
 	source.pixel_x = -16
 	source.pixel_y = 4
 	source.pixel_w = 2

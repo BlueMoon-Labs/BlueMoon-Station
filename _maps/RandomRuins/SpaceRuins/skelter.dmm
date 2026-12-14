@@ -3878,10 +3878,7 @@
 /area/ruin/space/has_grav/skelter/comms)
 "iP" = (
 /obj/structure/rack,
-/obj/item/book/granter/martial/cqc{
-	name = "dusty manual";
-	used = 1
-	},
+/obj/item/gun/ballistic/automatic/pistol,
 /turf/open/floor/plasteel/dark,
 /area/ruin/space/has_grav/skelter/sec)
 "iQ" = (

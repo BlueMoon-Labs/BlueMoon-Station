@@ -24,7 +24,7 @@
 	center = TRUE
 	dimension_x = 64
 	color_src = MATRIXED
-	recommended_species = list("human", "lizard", "insect", "mammal", "xeno", "jelly", "slimeperson", "podweak", "undead_mammal", "undead_insect", "ghoul_lizard")
+	recommended_species = list("human", "lizard", "insect", "mammal", "vox", "xeno", "jelly", "slimeperson", "podweak", "undead_mammal", "undead_insect", "ghoul_lizard") // Bluemoon EDIT
 	relevant_layers = list(BODY_ADJ_UPPER_LAYER, BODY_FRONT_LAYER)
 	var/taur_mode = NONE //Must be a single specific tauric suit variation bitflag. Don't do FLAG_1|FLAG_2
 	var/alt_taur_mode = NONE //Same as above.

@@ -149,7 +149,7 @@
 					wieldsound='modular_bluemoon/Ren/Sound/2.1.ogg', unwieldsound='modular_bluemoon/Ren/Sound/2.1.ogg')
 
 /obj/item/plasmascythe/on_wield(obj/item/source, mob/living/carbon/user)
-	SIGNAL_HANDLER
+	// SIGNAL_HANDLER наследуется от /obj/item/dualsaber/proc/on_wield.
 	. = ..()
 	if(. & COMPONENT_TWOHANDED_BLOCK_WIELD)
 		return
@@ -158,7 +158,7 @@
 	do_sparks(5, TRUE, src)
 
 /obj/item/plasmascythe/on_unwield(obj/item/source, mob/living/carbon/user)
-	SIGNAL_HANDLER
+	// SIGNAL_HANDLER наследуется от /obj/item/dualsaber/proc/on_unwield.
 	. = ..()
 	heat = initial(heat)
 

@@ -3,7 +3,7 @@
 	name = "\improper Security First-Aid Kit"
 	desc = "Individual first-aid trauma kit, containing essential life-saving remedy. Designated to soldiers and security officers."
 	icon_state = "ifak"
-	item_state = "firstaid"
+	item_state = "ifak"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	throw_speed = 3

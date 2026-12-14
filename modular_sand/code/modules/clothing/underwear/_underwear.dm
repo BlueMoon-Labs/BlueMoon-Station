@@ -4,6 +4,8 @@
 	desc = "If you're reading this, something went wrong."
 	icon = 'modular_sand/icons/mob/clothing/underwear.dmi' //if someone is willing to make proper inventory sprites that'd be very cash money
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/underwear.dmi'
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 	anthro_mob_worn_overlay = 'modular_sand/icons/mob/clothing/underwear_digi.dmi'
 	body_parts_covered = GROIN
 	permeability_coefficient = 0.9
@@ -29,6 +31,10 @@
 		if(istype(I) && ((I.body_parts_covered & CHEST) || (I.flags_inv & HIDEUNDERWEAR)))
 			return TRUE
 	return FALSE
+
+/// Tops are also hidden by shirts covering the chest.
+/mob/living/carbon/human/proc/top_hidden()
+	return undershirt_hidden() || (w_shirt && ((w_shirt.body_parts_covered & CHEST) || (w_shirt.flags_inv & HIDEUNDERWEAR)))
 
 ///Proc to check if underwear is hidden.
 /mob/living/carbon/human/proc/underwear_hidden()

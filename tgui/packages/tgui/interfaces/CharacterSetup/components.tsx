@@ -508,6 +508,25 @@ export const TextRow = (props: {
   );
 };
 
+const PREVIEW_INTERVAL = 200;
+
+// Индексы в DM считаются в символах Unicode, а не в кодовых единицах UTF-16.
+const previewChange = (source: string, draft: string) => {
+  const before = Array.from(source);
+  const after = Array.from(draft);
+  const limit = Math.min(before.length, after.length);
+  let prefix = 0;
+  let suffix = 0;
+  while (prefix < limit && before[prefix] === after[prefix]) {
+    prefix++;
+  }
+  while (suffix < limit - prefix
+    && before[before.length - suffix - 1] === after[after.length - suffix - 1]) {
+    suffix++;
+  }
+  return { prefix, suffix, text: after.slice(prefix, after.length - suffix).join('') };
+};
+
 export const TextAreaRow = (props: {
   label: string;
   value: string | null | undefined;
@@ -517,8 +536,14 @@ export const TextAreaRow = (props: {
   tooltip?: string;
   placeholder?: string;
   editField?: string;
+  preview?: boolean;
 }) => {
-  const { act, data } = useBackend<{ defaultSlot: number }>();
+  const { act, data } = useBackend<{
+    defaultSlot: number;
+    characterRevision: number;
+    previewField: string | null;
+    previewVersion: number;
+  }>();
   const {
     label,
     value,
@@ -528,15 +553,35 @@ export const TextAreaRow = (props: {
     tooltip,
     placeholder,
     editField,
+    preview,
   } = props;
+  const previewOpen = preview && data.previewField === editField;
+  const previewParams = {
+    field: editField,
+    character_slot: data.defaultSlot,
+    revision: data.characterRevision,
+    version: data.previewVersion,
+  };
   const [expanded, setExpanded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const previewTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const draft = useRef('');
   const lastSent = useRef(value || '');
   const cancelled = useRef(false);
+  const cancelPreviewTimer = () => {
+    clearTimeout(previewTimer.current);
+    previewTimer.current = undefined;
+  };
+  useEffect(() => cancelPreviewTimer, [previewOpen, data.previewVersion]);
+  useEffect(() => {
+    lastSent.current = value || '';
+  }, [value]);
   useEffect(() => () => clearTimeout(timer.current), []);
   const commit = (text: string) => {
     clearTimeout(timer.current);
+    cancelPreviewTimer();
     if (text === lastSent.current) {
+      if (previewOpen) act('update_background_preview', { ...previewParams, reset: true });
       return;
     }
     lastSent.current = text;
@@ -549,6 +594,8 @@ export const TextAreaRow = (props: {
       onKeyDownCapture={(event) => {
         if (event.key === 'Escape') {
           clearTimeout(timer.current);
+          cancelPreviewTimer();
+          if (previewOpen) act('update_background_preview', { ...previewParams, reset: true });
           cancelled.current = true;
         }
       }}
@@ -557,6 +604,19 @@ export const TextAreaRow = (props: {
         <Stack.Item grow>
           <Box title={tooltip}>{label}</Box>
         </Stack.Item>
+        {preview && (
+          <Stack.Item>
+            <Button
+              compact
+              icon={previewOpen ? 'eye-slash' : 'eye'}
+              tooltip={previewOpen ? 'Закрыть предпросмотр' : 'Предпросмотр в отдельном окне'}
+              aria-label={`Предпросмотр — ${label}`}
+              aria-pressed={previewOpen}
+              selected={previewOpen}
+              onClick={() => act('preview_background', previewParams)}
+            />
+          </Stack.Item>
+        )}
         {editField && (
           <Stack.Item>
             <Button
@@ -592,6 +652,17 @@ export const TextAreaRow = (props: {
           cancelled.current = false;
           clearTimeout(timer.current);
           timer.current = setTimeout(() => commit(next), 600);
+          if (!previewOpen) return;
+          draft.current = next;
+          if (previewTimer.current !== undefined) return;
+          previewTimer.current = setTimeout(() => {
+            previewTimer.current = undefined;
+            const change = previewChange(value || '', draft.current);
+            // Большая вставка дойдёт штатным действием после паузы, без второй очереди чанков.
+            if (encodeURIComponent(JSON.stringify(change)).length <= 1500) {
+              act('update_background_preview', { ...previewParams, ...change });
+            }
+          }, PREVIEW_INTERVAL);
         }}
         onChange={(event, next) => {
           if (!cancelled.current) commit(next);

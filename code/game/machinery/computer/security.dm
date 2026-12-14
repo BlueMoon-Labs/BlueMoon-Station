@@ -150,7 +150,7 @@
 				if(istype(active2, /datum/data/record) && GLOB.data_core.security.Find(active2))
 					security["empty"] = FALSE
 					security["criminal"] = active2.fields["criminal"]
-					security["notes"] = html_decode(active2.fields["notes"])
+					security["notes"] = active2.formatted_notes()
 
 					var/list/minor_crimes = list()
 					for(var/datum/data/crime/c in active2.fields["mi_crim"])
@@ -404,7 +404,7 @@
 				return
 			var/field = params["field"]
 			var/new_value = params["value"]
-			if(!field || !length(new_value))
+			if(!field || (field != "notes" && !length(new_value)))
 				return
 			switch(field)
 				if("name")
@@ -501,12 +501,18 @@
 					GLOB.data_core.append_sec_logs(active1.fields["id"], "%%GEN_AUTH%% сменил поле \"отпечаток\" с [active1.fields["fingerprint"]] на [new_value]", login_state.name, login_state.rank)
 					active1.fields["fingerprint"] = new_value
 				if("notes")
-					if(!active2)
+					if(!active1 || !active2)
 						return
-					new_value = tgui_input_text(usr, "Введите заметки:", "Записи безопасности", html_decode(active2.fields["notes"]), max_length = 8192, multiline = TRUE, encode = TRUE)
-					if(!length(new_value) || !can_use_console(usr))
+					var/datum/data/record/record = active2
+					var/previous_notes = record.fields["notes"]
+					new_value = tgui_input_text(usr, "Введите заметки", "Записи безопасности", html_decode(previous_notes), max_length = MAX_MESSAGE_LEN, multiline = TRUE)
+					if(!istext(new_value) || !length(new_value) || length_char(new_value) > MAX_MESSAGE_LEN || QDELETED(src) || QDELETED(usr))
 						return
-					active2.fields["notes"] = new_value
+					if((machine_stat & (NOPOWER|BROKEN)) || !can_use_console(usr) || !active1)
+						return
+					if(QDELETED(record) || record != active2 || !(record in GLOB.data_core.security) || record.fields["notes"] != previous_notes)
+						return
+					record.fields["notes"] = html_encode_readable(new_value)
 					GLOB.data_core.append_sec_logs(active1.fields["id"], "%%GEN_AUTH%% изменил служебные заметки субъекта", login_state.name, login_state.rank)
 				if("rank")
 					if(!active1 || !((ACCESS_CAPTAIN in login_state.access) || (ACCESS_HOP in login_state.access) || (ACCESS_CENT_GENERAL in login_state.access)))
@@ -847,7 +853,7 @@
 		report_text += "<BR>Major Crimes:<BR>"
 		for(var/datum/data/crime/c in active2.fields["ma_crim"])
 			report_text += "- [c.crimeName]: [c.crimeDetails] (by [c.author] at [c.time])<BR>"
-		report_text += "<BR>Important Notes: [active2.fields["notes"]]<BR>"
+		report_text += "<BR>Важные заметки:[active2.paper_notes()]"
 		report_text += "<BR><CENTER><B>Comments/Log</B></CENTER><BR>"
 		var/counter = 1
 		while(active2.fields["com_[counter]"])

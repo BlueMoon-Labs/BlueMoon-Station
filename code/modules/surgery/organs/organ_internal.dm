@@ -122,6 +122,8 @@
 /obj/item/organ/proc/Remove(special = FALSE)
 	var/list/taken_slots = get_organ_slots()
 	if(owner)
+		if(isvox(owner)) // Bluemoon ADD: Shared organ types also keep their Vox donor.
+			vox_origin = TRUE
 		owner.internal_organs -= src
 		owner.invalidate_life_processing_organs()
 		for(var/organ_slot in taken_slots)

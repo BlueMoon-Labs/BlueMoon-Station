@@ -155,7 +155,6 @@
 	var/extra = ""
 	if(C)
 		extra += SSmetadollars?.personal_roundend_html(C) || ""
-		extra += GLOB.inteq_pact_siege?.personal_roundend_html(C) || ""
 	data["personal_extra_html"] = extra
 
 	return data

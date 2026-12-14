@@ -62,6 +62,8 @@
 		equip_slots["Носки"] = w_socks.get_examine_string(user)
 	if(w_shirt && !shirt_hidden)
 		equip_slots["Рубашка"] = w_shirt.get_examine_string(user)
+	if(w_top && !top_hidden())
+		equip_slots["Топ"] = w_top.get_examine_string(user)
 	//Wrist slot because you're epic
 	if(wrists && !(ITEM_SLOT_WRISTS in obscured))
 		equip_slots["На запястьях"] = wrists.get_examine_string(user)

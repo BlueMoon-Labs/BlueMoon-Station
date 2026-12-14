@@ -19,7 +19,8 @@ export const splitTerms = text => String(text || '')
   .map(term => term.trim())
   .filter(term => term.length > 1);
 
-export const buildTermsRegex = (terms, { matchWord, matchCase, global }) => {
+export const buildTermsRegex = (terms, options) => {
+  const { matchWord, matchStart, matchEnd, matchCase, global } = options;
   if (!terms.length) {
     return null;
   }
@@ -28,9 +29,8 @@ export const buildTermsRegex = (terms, { matchWord, matchCase, global }) => {
     .sort((a, b) => b.length - a.length)
     .map(escapeRegex)
     .join('|');
-  const pattern = matchWord
-    ? WORD_START + '(?:' + body + ')' + WORD_END
-    : '(?:' + body + ')';
+  const pattern = (matchWord || matchStart ? WORD_START : '')
+    + '(?:' + body + ')' + (matchWord || matchEnd ? WORD_END : '');
   return new RegExp(pattern,
     (global ? 'g' : '') + 'u' + (matchCase ? '' : 'i'));
 };
@@ -42,15 +42,16 @@ export const compileHighlightSets = sets => {
     if (!set || set.enabled === false || !set.color) {
       continue;
     }
-    const terms = splitTerms(set.text);
-    const options = { matchWord: set.matchWord, matchCase: set.matchCase };
-    const regex = buildTermsRegex(terms, { ...options, global: true });
+    const terms = splitTerms(String(set.text || '').replace(/\u200b/g, ''));
+    const regex = buildTermsRegex(terms, { ...set, global: true });
     if (!regex) {
       continue;
     }
     compiled.push({
       regex,
-      test: buildTermsRegex(terms, options),
+      test: new RegExp(regex.source, regex.flags.replace('g', '')),
+      speechOnly: !!set.speechOnly,
+      messageOnly: !!set.messageOnly,
       color: set.color,
       sound: !!set.sound,
     });
@@ -236,71 +237,174 @@ const createHighlightNode = (text, color) => {
   return node;
 };
 
-const highlightTextNode = (textNode, regex, color) => {
-  const text = textNode.textContent;
-  regex.lastIndex = 0;
-  let match;
-  let lastIndex = 0;
-  let fragment = null;
-  let count = 0;
-  // eslint-disable-next-line no-cond-assign
-  while (match = regex.exec(text)) {
-    if (!match[0]) {
-      regex.lastIndex++;
+// В старой истории say_quote заключал реплику в кавычки и отдельный span
+// без метки speech. Глагол и действие через ! лежат в .message вне кавычек.
+const legacySpeech = node => {
+  if (node.tagName !== 'SPAN') {
+    return false;
+  }
+  const quoted = node.previousSibling?.nodeValue?.endsWith('"')
+    && node.nextSibling?.nodeValue?.startsWith('"');
+  if (!quoted && !(node.classList.contains('message')
+    && /^\s*".*"\s*$/s.test(node.textContent))) {
+    return false;
+  }
+  const body = node.closest('.message, .binarysay .command');
+  const channel = body?.parentElement?.closest(
+    '.say, .binarysay, .alien, .terror, .game, [class*="radio"]');
+  return !!channel && !channel.firstChild?.nodeValue?.startsWith('Relayed Emote:');
+};
+
+// Собираем позиции до окраски. Ни разметка внутри слова, ни уже найденное
+// совпадение верхнего набора не должны создавать новую границу слова.
+const collectParts = (root, checkSpeech, checkMessage) => {
+  const parts = [];
+  const speechRanges = [];
+  const messageRanges = [];
+  let speaker;
+  let offset = 0;
+  const walk = (node, blocked) => {
+    for (let child = node.firstChild; child; child = child.nextSibling) {
+      if (child.nodeType === Node.TEXT_NODE && child.length) {
+        const end = offset + child.length;
+        parts.push({ node: child, start: offset, end });
+        offset = end;
+      }
+      else if (child.nodeType === Node.ELEMENT_NODE && !isServiceNode(child)) {
+        const start = offset;
+        const messageCount = messageRanges.length;
+        if (blocked || child.matches(
+          '.emote, .relayed_emote, .device_speech, .ooc, .looc, .filter_looc')) {
+          walk(child, true);
+        }
+        else if (child.matches('.name, .radiojob-name, .speech_name')) {
+          // В рации .name включает частоту и должность. Вложенное имя
+          // уточняет диапазон, а без тега должности убираем только частоту.
+          const prefix = child.classList.contains('name')
+            && node.matches('[class*="radio"]')
+            && child.firstChild?.nodeValue?.match(/^\[[^\]]+\]\s*/);
+          const name = { start: start + (prefix ? prefix[0].length : 0) };
+          speaker = name;
+          walk(child, false);
+          name.end = offset;
+        }
+        else if (child.classList.contains('speech') || legacySpeech(child)) {
+          walk(child, true);
+          // Имя встречается и у действий через !, и у устройств. Учитываем
+          // его только при наличии следующей за ним реплики персонажа.
+          if (offset > start) {
+            if (speaker) {
+              speechRanges.push(speaker);
+              speaker = null;
+            }
+            const speech = { start, end: offset };
+            speechRanges.push(speech);
+            messageRanges.push(speech);
+          }
+        }
+        else {
+          walk(child, false);
+        }
+        // В речи берём вложенную реплику без глагола, в OOC и других
+        // сообщениях без отдельной реплики — весь текст .message.
+        if (checkMessage && messageRanges.length === messageCount
+          && child.classList.contains('message')) {
+          messageRanges.push({ start, end: offset });
+        }
+      }
+    }
+  };
+  walk(root, !checkSpeech && !checkMessage);
+  return { parts, speechRanges, messageRanges };
+};
+
+const paintMatches = (parts, matches) => {
+  let first = 0;
+  for (const { node, start, end } of parts) {
+    while (first < matches.length && matches[first].end <= start) {
+      first++;
+    }
+    if (first === matches.length) {
+      break;
+    }
+    if (matches[first].start >= end) {
       continue;
     }
-    fragment = fragment || document.createDocumentFragment();
-    if (match.index > lastIndex) {
-      fragment.appendChild(document.createTextNode(
-        text.substring(lastIndex, match.index)));
+    const fragment = document.createDocumentFragment();
+    let pos = 0;
+    for (let i = first; i < matches.length && matches[i].start < end; i++) {
+      const match = matches[i];
+      const from = Math.max(0, match.start - start);
+      if (from > pos) {
+        fragment.append(node.data.slice(pos, from));
+      }
+      pos = Math.min(end, match.end) - start;
+      fragment.append(createHighlightNode(node.data.slice(from, pos), match.color));
     }
-    fragment.appendChild(createHighlightNode(match[0], color));
-    lastIndex = match.index + match[0].length;
-    count++;
-  }
-  if (fragment) {
-    if (lastIndex < text.length) {
-      fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+    if (pos < node.length) {
+      fragment.append(node.data.slice(pos));
     }
-    textNode.parentNode.replaceChild(fragment, textNode);
+    node.replaceWith(fragment);
   }
-  return count;
 };
 
-// Обходит текст, кроме служебных узлов и уже подсвеченного набором выше.
-const highlightIn = (node, regex, color) => {
-  let count = 0;
-  for (const child of [...node.childNodes]) {
-    if (child.nodeType === 3) {
-      count += highlightTextNode(child, regex, color);
-    }
-    else if (child.nodeType === 1 && !isServiceNode(child)
-      && !child.classList.contains(HIGHLIGHT_CLASS)) {
-      count += highlightIn(child, regex, color);
-    }
-  }
-  return count;
-};
-
-/**
- * Подсвечивает наборами по порядку: совпадение верхнего набора уже
- * обёрнуто, нижние его не перекрашивают.
- * @returns {{ matched: boolean, sound: boolean }}
- */
-export const applyHighlights = (node, sets, text) => {
+export const applyHighlights = (node, sets, text, paint = true) => {
   const result = { matched: false, sound: false };
   if (!sets.length) {
     return result;
   }
   text = text ?? getMessageText(node);
+  // say_emphasis вставляет невидимый разделитель сразу после выделения.
+  let offsets;
+  if (text.includes('\u200b')) {
+    offsets = [];
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] !== '\u200b') {
+        offsets.push(i);
+      }
+    }
+    text = text.replace(/\u200b/g, '');
+  }
+  let content;
+  const matches = [];
   for (const set of sets) {
     if (!set.test.test(text)) {
       continue;
     }
-    if (highlightIn(node, set.regex, set.color) > 0) {
+    content = content || collectParts(node, sets.some(item => item.speechOnly),
+      sets.some(item => item.messageOnly));
+    const higher = matches.length;
+    let previous = 0;
+    for (const match of text.matchAll(set.regex)) {
+      const start = offsets ? offsets[match.index] : match.index;
+      const last = match.index + match[0].length - 1;
+      const end = (offsets ? offsets[last] : last) + 1;
+      if (set.speechOnly && !content.speechRanges.some(range =>
+        range.start <= start && range.end >= end)) {
+        continue;
+      }
+      if (set.messageOnly && !content.messageRanges.some(range =>
+        range.start <= start && range.end >= end)) {
+        continue;
+      }
+      if (higher) {
+        while (previous < higher && matches[previous].end <= start) {
+          previous++;
+        }
+        if (previous < higher && matches[previous].start < end) {
+          continue;
+        }
+      }
+      matches.push({ start, end, color: set.color });
       result.matched = true;
       result.sound = result.sound || set.sound;
     }
+    if (higher && matches.length > higher) {
+      matches.sort((a, b) => a.start - b.start);
+    }
+  }
+  if (paint && result.matched) {
+    paintMatches(content.parts, matches);
   }
   return result;
 };

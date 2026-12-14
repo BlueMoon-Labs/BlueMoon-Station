@@ -78,6 +78,17 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 
+/obj/item/clothing/neck/cloak/orbital_hospitaller
+	name = "Orbital Hospitaller's cloak"
+	desc = "Длинный чёрный плащ бригмедика ниспадает с левого плеча. Из-под красной каймы выглядывает бордовая подкладка. На плече золотой нитью вышита орбита вокруг белого креста."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
+	icon_state = "orbital_hospitaller_cloak"
+	item_state = "orbital_hospitaller_cloak"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	body_parts_covered = NECK|HAND_LEFT|ARM_LEFT|CHEST
+
 /obj/item/clothing/neck/cloak/wintercape
 	name = "Winter Cape"
 	desc = "The cape is made of fairly thick fabric and trimmed with gold. The cape itself is designed in a wintery style, with icy accents and prominent gold shoulder straps."
