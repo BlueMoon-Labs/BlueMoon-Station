@@ -2921,5 +2921,5 @@
 /datum/gear/donator/bm/crimson_circuit
 	name = "Crimson Circuit Suit"
 	slot = ITEM_SLOT_OCLOTHING
-	path = /obj/item/clothing/suit/donator/bm/crimson_circuit
+	path = /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
 	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")

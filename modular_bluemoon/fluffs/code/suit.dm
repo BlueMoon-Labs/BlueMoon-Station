@@ -643,17 +643,17 @@
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
 
-/obj/item/clothing/suit/donator/bm/crimson_circuit
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
 	name = "Crimson Circuit Suit"
-	desc = "Облегающий чёрный костюм с графитовыми вставками. По алым полосам от плеч вниз пробегают огоньки, а между лопатками светится тонкое кольцо."
+	desc = "Облегающий чёрный костюм с графитовыми вставками и глубоким капюшоном. По алым полосам и тонкому кольцу между лопатками можно пустить бегущие огоньки."
 	icon_state = "crimson_circuit"
 	item_state = "crimson_circuit"
-	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
-	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 	taur_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/large-worn-icons/32x64/suit_taur.dmi'
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS|HANDS|FEET
 	flags_inv = HIDEJUMPSUIT|HIDEGLOVES|HIDESHOES|HIDETAUR|HIDETAIL
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
+	hoodtype = /obj/item/clothing/head/hooded/bm/donator/crimson_circuit
+	no_t = TRUE
 	always_reskinnable = TRUE
 	unique_reskin = list(
 		"Active" = list(
@@ -666,11 +666,22 @@
 		)
 	)
 
-/obj/item/clothing/suit/donator/bm/crimson_circuit/reskin_obj(mob/user)
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/reskin_obj(mob/user)
 	. = ..()
+	if(!QDELETED(hood))
+		hood.icon_state = "hood_[icon_state]"
+		hood.update_slot_icon()
+	update_action_buttons()
 	var/mob/holder = astype(loc, /mob)
 	if(holder?.is_holding(src))
 		holder.update_inv_hands()
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit
+	name = "Crimson Circuit Hood"
+	desc = "Глубокий чёрный капюшон. Алая полоса обрамляет лицо, а от неё через макушку к затылку тянутся две световые дорожки."
+	icon_state = "hood_crimson_circuit"
+	item_state = null
+	flags_inv = HIDEHAIR|HIDEEARS
 
 /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
 	name = "Orbital Hospitaller's winter coat"
