@@ -1,10 +1,9 @@
 #define SURGERY_MOTION_FRAMES 8
 
-// Кадры инструмента видит только хирург. Клиент проигрывает их за время текущего do_after.
+// Анимация привязана к пациенту и видна всем, кто его видит во время шага.
 /datum/surgery_animation
-	var/client/viewer
-	var/image/instrument
-	var/image/cut
+	var/obj/effect/overlay/vis/instrument
+	var/obj/effect/overlay/vis/cut
 
 /datum/surgery_animation/New(mob/user, datum/surgery/operation, datum/surgery_step/step, obj/item/tool, duration)
 	..()
@@ -14,8 +13,9 @@
 	var/obj/item/bodypart/part = operation.operated_bodypart
 	if(part && (QDELETED(part) || part.owner != patient || (part.body_part & patient.hidden_injury_parts())))
 		return
-	viewer = user.client
 	RegisterSignal(user, list(COMSIG_MOB_CLIENT_LOGOUT, COMSIG_PARENT_QDELETING), PROC_REF(stop_motion))
+	if(patient != user)
+		RegisterSignal(patient, COMSIG_PARENT_QDELETING, PROC_REF(stop_motion))
 	RegisterSignal(operation, COMSIG_PARENT_QDELETING, PROC_REF(stop_motion))
 	var/site = "[operation.surgery_silhouette()]_[operation.surgery_site()]"
 	var/frame_time = duration / SURGERY_MOTION_FRAMES
@@ -58,12 +58,15 @@
 	return "implant"
 
 /datum/surgery_animation/proc/play_frames(mob/living/carbon/patient, sprite_file, prefix, frame_time, draw_layer, tint)
-	var/image/effect = image(sprite_file, patient, "[prefix]_0", draw_layer, 0)
-	effect.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/obj/effect/overlay/vis/effect = new(null)
+	effect.icon = sprite_file
+	effect.icon_state = "[prefix]_0"
+	effect.layer = draw_layer
+	effect.vis_flags = VIS_INHERIT_DIR | VIS_INHERIT_PLANE
 	effect.appearance_flags = RESET_COLOR | PIXEL_SCALE
 	if(tint)
 		effect.color = tint
-	viewer.images += effect
+	patient.vis_contents += effect
 	animate(effect, time = frame_time)
 	for(var/frame in 1 to SURGERY_MOTION_FRAMES - 1)
 		animate(icon_state = "[prefix]_[frame]", time = 0)
@@ -75,12 +78,6 @@
 	qdel(src)
 
 /datum/surgery_animation/Destroy()
-	if(viewer)
-		if(instrument)
-			viewer.images -= instrument
-		if(cut)
-			viewer.images -= cut
-	viewer = null
 	QDEL_NULL(instrument)
 	QDEL_NULL(cut)
 	return ..()
