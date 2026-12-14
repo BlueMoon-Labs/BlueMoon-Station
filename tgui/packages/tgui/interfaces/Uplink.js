@@ -82,7 +82,7 @@ const ReputationDossier = (props) => {
           content="Получить кейс" />
       }>
         <Box color="label">
-          События доступны в Dynamic Medium и выше при онлайне от {profile?.pvp_min_population || 'требуемого'} игроков.
+          Получите задание на скрытую ликвидацию с дополнительным сценарием.
         </Box>
       </Section>
       <Section title="Контракты" buttons={

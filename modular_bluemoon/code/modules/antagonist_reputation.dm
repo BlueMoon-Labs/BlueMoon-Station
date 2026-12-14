@@ -155,8 +155,6 @@
 	return TRUE
 
 /datum/traitor_reputation_system/proc/pvp_events_enabled()
-	if(length(GLOB.joined_player_list) < TRAITOR_REPUTATION_PVP_MIN_POP)
-		return FALSE
 	if(GLOB.round_type == ROUNDTYPE_DYNAMIC_MEDIUM)
 		return TRUE
 	if(GLOB.round_type == ROUNDTYPE_DYNAMIC_HARD)
@@ -167,7 +165,7 @@
 
 /datum/traitor_reputation_system/proc/spawn_pvp_contract()
 	if(!pvp_events_enabled())
-		to_chat(get_owner()?.owner?.current, span_warning("PVP-досье доступны только в Dynamic Medium и выше при онлайне от [TRAITOR_REPUTATION_PVP_MIN_POP] игроков."))
+		to_chat(get_owner()?.owner?.current, span_warning("PVP-досье недоступно в текущем режиме."))
 		return FALSE
 	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
 		if(active_contract.contract_type == "pvp_dropcase")
@@ -201,8 +199,8 @@
 	contract.target_species = target_species_name
 	contract.target_role = target_role_name
 	contract.location = "Промежуточная точка станции"
-	contract.reward_tc = 8
-	contract.reputation_reward = 180
+	contract.reward_tc = 6
+	contract.reputation_reward = 120
 	active_contracts += contract
 	var/obj/item/storage/briefcase/traitor_reputation/dropcase = new(owner.owner.current)
 	dropcase.configure(src, contract, target)
@@ -290,7 +288,6 @@
 		"contracts" = contracts,
 		"reroll_ready" = world.time >= next_reroll,
 		"pvp_enabled" = pvp_events_enabled(),
-		"pvp_min_population" = TRAITOR_REPUTATION_PVP_MIN_POP,
 	)
 
 /obj/item/storage/briefcase/traitor_reputation

@@ -22,7 +22,7 @@
 	intensity = 15
 	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT) // BLUEMOON ADD
 	requirements = list(101,10,10,10,10,10,10,10,10,10) //BLUEMOON CHANGES
-	antag_cap = list("denominator" = 20) //BLUEMOON CHANGES
+	antag_cap = list("denominator" = 18, "offset" = 1) // BLUEMOON CHANGE
 
 /datum/dynamic_ruleset/roundstart/traitor/pre_execute(population)
 	. = ..()
