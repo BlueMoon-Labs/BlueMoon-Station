@@ -22,7 +22,12 @@
 	. = ..()
 	if(!isinhands)
 		if(damaged_clothes)
-			. += mutable_appearance('icons/effects/item_damage.dmi', "damaged[blood_overlay_type]")
+			var/mutable_appearance/damage = mutable_appearance('icons/effects/item_damage.dmi', "damaged[blood_overlay_type]")
+			if(style_flags & STYLE_ALL_TAURIC)
+				// Рисунок повреждений занимает один тайл в центре двухтайлового костюма.
+				damage.pixel_x = world.icon_size / 2
+				damage.blend_mode = BLEND_INSET_OVERLAY
+			. += damage
 		if(blood_DNA)
 			var/file2use = (style_flags & STYLE_ALL_TAURIC) ? 'modular_citadel/icons/mob/64x32_effects.dmi' : 'icons/effects/blood.dmi'
 			. += mutable_appearance(file2use, "[blood_overlay_type]blood", color = blood_DNA_to_color(), blend_mode = blood_DNA_to_blend())
