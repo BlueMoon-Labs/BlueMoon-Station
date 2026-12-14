@@ -912,6 +912,13 @@ GLOBAL_LIST_EMPTY(world_distortion_masters)
 	blend_mode = BLEND_OVERLAY
 
 
+/atom/movable/screen/plane_master/toy_singularity
+	name = "toy singularity plane"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = TOY_SINGULARITY_PLANE
+	render_target = TOY_SINGULARITY_RENDER_TARGET
+	multiz_scaled = FALSE
+
 /atom/movable/screen/plane_master/gravpulse
 	name = "gravpulse plane"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -919,3 +926,13 @@ GLOBAL_LIST_EMPTY(world_distortion_masters)
 	render_target = GRAVITY_PULSE_RENDER_TARGET
 	blend_mode = BLEND_ADD
 	render_relay_planes = list()
+	eye_floor_filters = list("toy_singularity")
+
+// Добавляем линзы только в карту смещения зрителя без активных магботинок.
+/atom/movable/screen/plane_master/gravpulse/backdrop(mob/mymob)
+	var/mob/living/carbon/human/viewer = astype(mymob, /mob/living/carbon/human)
+	if(viewer?.has_active_magboots())
+		remove_filter("toy_singularity")
+		return
+	if(!LAZYACCESS(filter_data, "toy_singularity") && !LAZYACCESS(stashed_floor_filters, "toy_singularity"))
+		add_filter("toy_singularity", 1, layering_filter(render_source = OFFSET_RENDER_TARGET(TOY_SINGULARITY_RENDER_TARGET, offset), blend_mode = BLEND_OVERLAY))
