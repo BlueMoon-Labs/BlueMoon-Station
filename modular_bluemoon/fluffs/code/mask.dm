@@ -351,3 +351,57 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	icon_state = "wypmcgasmask"
 	item_state = "wypmcgasmask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
+/obj/item/clothing/mask/gas/syndicate/officer
+	name = "Officer Syndicate Mask"
+	desc = "Тактическая маска офицеров Синдиката. Под чёрной оправой пульсирует красный свет визора. Маска плотно прилегает к лицу и подключается к баллону. Нижнюю секцию можно сдвинуть, чтобы сделать глоток, не снимая маску."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
+	icon_state = "syndicate_officer"
+	item_state = null
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	actions_types = list(/datum/action/item_action/adjust)
+	visor_flags = BLOCK_GAS_SMOKE_EFFECT|ALLOWINTERNALS
+	visor_flags_cover = MASKCOVERSMOUTH
+	visor_flags_inv = HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"Officer" = list(RESKIN_ICON_STATE = "syndicate_officer"),
+		"Heavy" = list(RESKIN_ICON_STATE = "syndicate_officer_heavy"),
+		"Agent" = list(RESKIN_ICON_STATE = "syndicate_officer_agent"),
+		"Cyber Circle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_circle"),
+		"Cyber Triangle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_triangle")
+	)
+
+/obj/item/clothing/mask/gas/syndicate/officer/attack_self(mob/user)
+	. = ..()
+	if(!user.is_holding(src))
+		return adjustmask(user)
+	// Регулировка запасной маски в руке не должна отключать баллон надетой маски.
+	if(user.incapacitated() || !adjustmask())
+		return FALSE
+	user.update_inv_hands()
+	update_action_buttons()
+	return TRUE
+
+/obj/item/clothing/mask/gas/syndicate/officer/adjustmask(mob/living/user)
+	. = ..()
+	if(!. || mask_adjusted || !current_skin)
+		return
+	// При закрытии родитель возвращает начальный спрайт независимо от выбранного скина.
+	icon_state = unique_reskin[current_skin][RESKIN_ICON_STATE]
+	if(user)
+		update_slot_icon()
+		update_action_buttons()
+
+/obj/item/clothing/mask/gas/syndicate/officer/reskin_obj(mob/user)
+	. = ..()
+	if(mask_adjusted)
+		icon_state = "[icon_state]_up"
+	update_action_buttons()
+	if(ismob(loc))
+		var/mob/owner = loc
+		if(owner.is_holding(src))
+			owner.update_inv_hands()
