@@ -85,6 +85,7 @@
 	// Graphics toggles
 	.["parallax"] = parallax
 	.["ambient_occlusion"] = ambientocclusion
+	.["ash_storm_particles"] = ash_storm_particles
 	.["multiz_parallax"] = multiz_parallax
 	.["widescreen"] = widescreenpref
 	.["fullscreen"] = fullscreen
@@ -387,6 +388,12 @@
 					if(user?.hud_used)
 						var/datum/hud/H = user.hud_used
 						H.refresh_plane_backdrops(user, list(GAME_PLANE, ABOVE_WALL_PLANE, WALL_PLANE, FLOOR_PLANE, LIGHTING_PLANE, CHAT_PLANE))
+				if("ash_storm_particles")
+					ash_storm_particles = !ash_storm_particles
+					dirty_var = "ash_storm_particles"
+					// Вид пересобирается сразу: настройка меняет только частицы, урон бури остаётся.
+					for(var/datum/weather/ash_storm/storm in SSweather.processing)
+						storm.update_particle_viewer(user.client)
 				if("multiz_parallax")
 					multiz_parallax = !multiz_parallax
 					rebuild_multiz_planes(user)

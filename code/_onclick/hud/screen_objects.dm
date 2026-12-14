@@ -527,7 +527,7 @@
 		overlay_object = new
 		overlay_object.icon_state = "[choice]"
 		hover_overlays_cache[choice] = overlay_object
-	overlay_object.icon = overlay_icon
+	overlay_object.icon = get_zone_overlay_icon(choice) // Bluemoon EDIT
 	vis_contents += overlay_object
 
 /obj/effect/overlay/zone_sel
@@ -543,6 +543,8 @@
 		hovering = null
 
 /atom/movable/screen/zone_sel/proc/get_zone_at(icon_x, icon_y)
+	if((icon_x in 23 to 29) && (icon_y in 4 to 9)) // Bluemoon ADD
+		return BODY_ZONE_TAIL
 	switch(icon_y)
 		if(1 to 9) //Legs
 			switch(icon_x)
@@ -594,7 +596,10 @@
 	. = ..()
 	if(!hud?.mymob)
 		return
-	. += mutable_appearance(overlay_icon, "[hud.mymob.zone_selected]")
+	var/zone = hud.mymob.zone_selected // Bluemoon EDIT
+	if(zone != BODY_ZONE_TAIL) // Bluemoon ADD: Show where the tail can be selected even when another zone is active.
+		. += mutable_appearance(get_zone_overlay_icon(BODY_ZONE_TAIL), BODY_ZONE_TAIL, alpha = 72)
+	. += mutable_appearance(get_zone_overlay_icon(zone), zone) // Bluemoon EDIT
 
 /atom/movable/screen/zone_sel/alien
 	icon = 'icons/mob/screen_alien.dmi'

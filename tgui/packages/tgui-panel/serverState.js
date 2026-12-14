@@ -188,6 +188,7 @@ const buildStateJson = (store) => {
       enabled: set.enabled === false ? false : undefined,
       sound: set.sound ? 1 : undefined,
       speechOnly: set.speechOnly ? 1 : undefined,
+      messageOnly: set.messageOnly ? 1 : undefined,
       matchWord: set.matchWord ? 1 : undefined,
       matchStart: set.matchStart ? 1 : undefined,
       matchEnd: set.matchEnd ? 1 : undefined,

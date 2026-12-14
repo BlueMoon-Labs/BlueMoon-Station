@@ -101,6 +101,8 @@
 		return
 	var/atom/Tsec = owner.drop_location()
 	var/mob/living/carbon/C = owner
+	if(isvox(C)) // Bluemoon ADD: Record the donor even if this limb uses another species' sprites.
+		vox_origin = TRUE
 	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)
 	SEND_SIGNAL(src, COMSIG_PROTEAN_LIMB_REMOVED, special)
 	update_limb(1)

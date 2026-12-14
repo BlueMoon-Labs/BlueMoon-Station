@@ -8,6 +8,7 @@ type GraphicsData = {
   parallax: number;
   clientfps: number;
   ambient_occlusion: boolean;
+  ash_storm_particles: boolean;
   widescreen: boolean;
   fullscreen: boolean;
   fit_viewport: boolean;
@@ -175,6 +176,7 @@ const UI_STYLE_OPTIONS = ['Midnight', 'Retro', 'Plasmafire', 'Slimecore', 'Opera
 
 const GFX_TOGGLES: ToggleDef[] = [
   { key: 'ambient_occlusion', label: 'Объёмное затенение (AO)', flag: 'ambient_occlusion', tooltip: 'Эффект затенения в углах и стыках объектов для более реалистичной картинки. Влияет на производительность' },
+  { key: 'ash_storm_particles', label: 'Частицы пепельной бури', flag: 'ash_storm_particles', tooltip: 'Показывать летящий пепел и искры на Лаваленде. Если падает FPS, отключите эту опцию. Сама буря останется видна.' },
   { key: 'multiz_parallax', label: 'Глубина нижних этажей', flag: 'multiz_parallax', tooltip: 'Сжимать этажи, которые видно в дыру в полу. Это и даёт ощущение высоты; выключите, если укачивает' },
   { key: 'widescreen', label: 'Широкоэкранный режим', flag: 'widescreen' },
   { key: 'fullscreen', label: 'Полноэкранный режим', flag: 'fullscreen' },

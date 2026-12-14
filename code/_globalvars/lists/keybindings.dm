@@ -5,6 +5,9 @@
 		if(!initial(keybinding.hotkey_keys))
 			continue
 		add_keybinding(new keybinding)
+	add_keybinding(new /datum/keybinding/living/speech_manner())
+	for(var/id in GLOB.speech_manners)
+		add_keybinding(new /datum/keybinding/living/speech_manner(GLOB.speech_manners[id]))
 	// init_emote_keybinds() - Disabled - I don't particularly want this.
 
 /// Adds an instanced keybinding to the global tracker

@@ -12,6 +12,7 @@
 	 * `emotes["вздох"] = list("type" = 1, "key" = "sigh")`
  	 * `emotes["вздох"] = list("type" = 2, "key" = "sigh", "message_override" = "круто по-кастомну вздыхает")`
 	 * `emotes["вздох"] = list("type" = 3, "message" = "круто по-кастомну вздыхает")`
+	 * `emotes["сонно"] = list("type" = 5, "key" = "sleepy", "message" = "Сонно")` — манера речи по id, название для подсказки.
 	Где 1, 2 и 3 - TGUI_PANEL_EMOTE_TYPE_DEFAULT, TGUI_PANEL_EMOTE_TYPE_CUSTOM и TGUI_PANEL_EMOTE_TYPE_ME соответственно.
 	В чём отличие между вторым и третьим вариантом? Во втором варианте всё ещё будет звук от "sigh". Особенно актуально в
 	случае эмоутов с особыми эффектами (щелчками, маниакальным смехом и т.д.)
@@ -110,6 +111,14 @@
 			var/mob/living/L = client.mob
 
 			switch (emote_type)
+				if(TGUI_PANEL_EMOTE_TYPE_SPEECH_MANNER)
+					var/id = entry["key"]
+					var/datum/speech_manner/manner = istext(id) ? GLOB.speech_manners[id] : null
+					if(!manner)
+						to_chat(L, span_warning("Эта манера речи больше недоступна."))
+						return TRUE
+					L.toggle_speech_manner(manner)
+
 				if (TGUI_PANEL_EMOTE_TYPE_DEFAULT)
 					var/emote_key = entry["key"]
 					L.emote(emote_key, intentional = TRUE)
@@ -148,16 +157,31 @@
 			var/mob/user = client.mob
 			var/list/emote = list()
 
-			var/emote_type_string = tgui_alert(client.mob, "Какую эмоцию добавить в панель?", "Выбор типа эмоции", list("Обычная", "С кастомным текстом", "*me"))
+			var/emote_type_string = tgui_input_list(user, "Что добавить на панель?", "Добавить кнопку", list("Обычная эмоция", "Эмоция со своим текстом", "*me", "Манера речи"))
 			if(!emotes_panel_is_current(panel, user, from_statpanel))
 				return
 			if (!emote_type_string)
-				to_chat(client, span_warning("Добавление эмоции отменено."))
+				to_chat(client, span_warning("Добавление кнопки отменено."))
 				return
 
 			var/suggested_name = ""
 			switch (emote_type_string)
-				if ("Обычная")
+				if("Манера речи")
+					var/list/manner_ids = list()
+					for(var/id in GLOB.speech_manners)
+						var/datum/speech_manner/manner = GLOB.speech_manners[id]
+						manner_ids[manner.name] = id
+					var/choice = tgui_input_list(user, "Выберите манеру. Повторное нажатие кнопки вернёт обычную речь.", "Манера речи", manner_ids)
+					if(!emotes_panel_is_current(panel, user, from_statpanel) || !istext(choice) || !(choice in manner_ids))
+						return
+					suggested_name = choice
+					emote = list(
+						"type" = TGUI_PANEL_EMOTE_TYPE_SPEECH_MANNER,
+						"key" = manner_ids[choice],
+						"message" = choice,
+					)
+
+				if ("Обычная эмоция")
 					var/emote_key = tgui_input_list(client.mob, "Какую эмоцию добавить в панель?", "Выбор эмоции", all_emotes)
 					if(!emotes_panel_is_current(panel, user, from_statpanel))
 						return
@@ -175,7 +199,7 @@
 						"key" = emote_key,
 					)
 
-				if ("С кастомным текстом")
+				if ("Эмоция со своим текстом")
 					var/emote_key = tgui_input_list(client.mob, "Какую эмоцию добавить в панель?", "Выбор эмоции", all_emotes)
 					if(!emotes_panel_is_current(panel, user, from_statpanel))
 						return
@@ -215,7 +239,7 @@
 						"message" = message,
 					)
 
-			var/emote_name = strip_control_chars(tgui_input_text(client.mob, "Какое название эмоции будет в панели?", "Название эмоции", suggested_name, TGUI_PANEL_MAX_EMOTE_NAME_LENGTH, FALSE, TRUE))
+			var/emote_name = strip_control_chars(tgui_input_text(user, "Как назвать кнопку на панели?", "Название кнопки", suggested_name, TGUI_PANEL_MAX_EMOTE_NAME_LENGTH, FALSE, TRUE))
 			if(!emotes_panel_is_current(panel, user, from_statpanel))
 				return
 			if (!emote_name)
@@ -263,8 +287,10 @@
 
 			var/list/actions = list()
 			switch (emote_type)
-				if (TGUI_PANEL_EMOTE_TYPE_DEFAULT, TGUI_PANEL_EMOTE_TYPE_CUSTOM, TGUI_PANEL_EMOTE_TYPE_ME)
-					actions.Add("Переименовать", emote_type == TGUI_PANEL_EMOTE_TYPE_DEFAULT ? "Кастомизировать" : "Изменить текст")
+				if (TGUI_PANEL_EMOTE_TYPE_DEFAULT, TGUI_PANEL_EMOTE_TYPE_CUSTOM, TGUI_PANEL_EMOTE_TYPE_ME, TGUI_PANEL_EMOTE_TYPE_SPEECH_MANNER)
+					actions += "Переименовать"
+					if(emote_type != TGUI_PANEL_EMOTE_TYPE_SPEECH_MANNER)
+						actions += emote_type == TGUI_PANEL_EMOTE_TYPE_DEFAULT ? "Кастомизировать" : "Изменить текст"
 					if(from_statpanel)
 						actions += "Цвет кнопки"
 						if(entry["color"])
@@ -274,7 +300,7 @@
 			actions += "Удалить"
 
 			var/mob/user = client.mob
-			var/prompt = "Что вы хотите сделать с эмоцией «[emote_name]»?"
+			var/prompt = "Что вы хотите сделать с кнопкой «[emote_name]»?"
 			var/action = from_statpanel ? tgui_input_list(user, prompt, "Выбор действия", actions) : tgui_alert(user, prompt, "Выбор действия", actions)
 			if(!emotes_panel_is_current(panel, user, from_statpanel) || !(emote_name in panel) || panel[emote_name] != entry)
 				return TRUE
@@ -341,7 +367,7 @@
 	var/mob/user = client.mob
 	var/list/panel = emotes_get_panel(from_statpanel)
 	var/entry = panel[emote_name]
-	var/new_emote_name = strip_control_chars(tgui_input_text(user, "Выберите новое название эмоции [emote_name]:", "Название эмоции", emote_name, TGUI_PANEL_MAX_EMOTE_NAME_LENGTH, FALSE, TRUE))
+	var/new_emote_name = strip_control_chars(tgui_input_text(user, "Как переименовать кнопку «[emote_name]»?", "Название кнопки", emote_name, TGUI_PANEL_MAX_EMOTE_NAME_LENGTH, FALSE, TRUE))
 	if (!new_emote_name || !emotes_panel_is_current(panel, user, from_statpanel) || panel[emote_name] != entry)
 		return FALSE
 	if (new_emote_name == emote_name)
@@ -364,7 +390,7 @@
 	var/mob/user = client.mob
 	var/list/panel = emotes_get_panel(from_statpanel)
 	var/entry = panel[emote_name]
-	var/confirmation = tgui_alert(user, "Удалить эмоцию «[emote_name]» из панели?", "Подтверждение", list("Удалить", "Отмена"))
+	var/confirmation = tgui_alert(user, "Удалить кнопку «[emote_name]» с панели?", "Подтверждение", list("Удалить", "Отмена"))
 	if (confirmation != "Удалить" || !emotes_panel_is_current(panel, user, from_statpanel) || panel[emote_name] != entry)
 		return FALSE
 	if(!panel.Remove(emote_name))
@@ -696,7 +722,11 @@
 			continue // a cleaned name already claimed this slot - drop the duplicate
 		var/list/emote = panel[emote_name]
 		if(islist(emote))
-			if(emote["message"])
+			if(emote["type"] == TGUI_PANEL_EMOTE_TYPE_SPEECH_MANNER)
+				var/id = emote["key"]
+				var/datum/speech_manner/manner = istext(id) ? GLOB.speech_manners[id] : null
+				emote["message"] = manner?.name || "Недоступна"
+			else if(emote["message"])
 				emote["message"] = strip_control_chars(emote["message"])
 			if(istext(emote["message_override"]) && length(emote["message_override"]))
 				emote["message_override"] = strip_control_chars(emote["message_override"])

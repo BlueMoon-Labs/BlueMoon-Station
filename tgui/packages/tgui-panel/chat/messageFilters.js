@@ -51,6 +51,7 @@ export const compileHighlightSets = sets => {
       regex,
       test: new RegExp(regex.source, regex.flags.replace('g', '')),
       speechOnly: !!set.speechOnly,
+      messageOnly: !!set.messageOnly,
       color: set.color,
       sound: !!set.sound,
     });
@@ -256,9 +257,10 @@ const legacySpeech = node => {
 
 // Собираем позиции до окраски. Ни разметка внутри слова, ни уже найденное
 // совпадение верхнего набора не должны создавать новую границу слова.
-const collectParts = (root, checkSpeech) => {
+const collectParts = (root, checkSpeech, checkMessage) => {
   const parts = [];
   const speechRanges = [];
+  const messageRanges = [];
   let speaker;
   let offset = 0;
   const walk = (node, blocked) => {
@@ -269,13 +271,13 @@ const collectParts = (root, checkSpeech) => {
         offset = end;
       }
       else if (child.nodeType === Node.ELEMENT_NODE && !isServiceNode(child)) {
+        const start = offset;
+        const messageCount = messageRanges.length;
         if (blocked || child.matches(
           '.emote, .relayed_emote, .device_speech, .ooc, .looc, .filter_looc')) {
           walk(child, true);
-          continue;
         }
-        const start = offset;
-        if (child.matches('.name, .radiojob-name, .speech_name')) {
+        else if (child.matches('.name, .radiojob-name, .speech_name')) {
           // В рации .name включает частоту и должность. Вложенное имя
           // уточняет диапазон, а без тега должности убираем только частоту.
           const prefix = child.classList.contains('name')
@@ -295,17 +297,25 @@ const collectParts = (root, checkSpeech) => {
               speechRanges.push(speaker);
               speaker = null;
             }
-            speechRanges.push({ start, end: offset });
+            const speech = { start, end: offset };
+            speechRanges.push(speech);
+            messageRanges.push(speech);
           }
         }
         else {
           walk(child, false);
         }
+        // В речи берём вложенную реплику без глагола, в OOC и других
+        // сообщениях без отдельной реплики — весь текст .message.
+        if (checkMessage && messageRanges.length === messageCount
+          && child.classList.contains('message')) {
+          messageRanges.push({ start, end: offset });
+        }
       }
     }
   };
-  walk(root, !checkSpeech);
-  return { parts, speechRanges };
+  walk(root, !checkSpeech && !checkMessage);
+  return { parts, speechRanges, messageRanges };
 };
 
 const paintMatches = (parts, matches) => {
@@ -361,7 +371,8 @@ export const applyHighlights = (node, sets, text, paint = true) => {
     if (!set.test.test(text)) {
       continue;
     }
-    content = content || collectParts(node, sets.some(item => item.speechOnly));
+    content = content || collectParts(node, sets.some(item => item.speechOnly),
+      sets.some(item => item.messageOnly));
     const higher = matches.length;
     let previous = 0;
     for (const match of text.matchAll(set.regex)) {
@@ -369,6 +380,10 @@ export const applyHighlights = (node, sets, text, paint = true) => {
       const last = match.index + match[0].length - 1;
       const end = (offsets ? offsets[last] : last) + 1;
       if (set.speechOnly && !content.speechRanges.some(range =>
+        range.start <= start && range.end >= end)) {
+        continue;
+      }
+      if (set.messageOnly && !content.messageRanges.some(range =>
         range.start <= start && range.end >= end)) {
         continue;
       }

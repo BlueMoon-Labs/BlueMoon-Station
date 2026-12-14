@@ -111,8 +111,9 @@
 	return TRUE
 
 /// Закрыты ли кисти одеждой: лак под ней не красят и не смывают.
+/// Слот запястий не учитывается: часы, браслеты и наручи не закрывают ногти.
 /mob/living/carbon/human/proc/nail_polish_hands_covered(hand_bits = HANDS)
-	for(var/obj/item/worn as anything in list(gloves, wear_suit, w_uniform, wrists, w_shirt, w_top))
+	for(var/obj/item/worn as anything in list(gloves, wear_suit, w_uniform, w_shirt, w_top))
 		if(worn?.body_parts_covered & hand_bits)
 			return TRUE
 	return FALSE

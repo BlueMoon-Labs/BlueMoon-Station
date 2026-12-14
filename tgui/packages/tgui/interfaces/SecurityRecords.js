@@ -16,6 +16,7 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 import { sanitizeHtml } from '../sanitize';
+import { FlavorText } from './common/FlavorText';
 import { LoginInfo } from './common/LoginInfo';
 import { LoginScreen } from './common/LoginScreen';
 
@@ -605,11 +606,11 @@ const ViewSecurity = (_properties) => {
         <Box mt="0.75rem">
           <LabeledList>
             <LabeledList.Item label="Заметки">
-              {security.notes}
+              <FlavorText html={security.notes} />
               <Button
                 icon="pen"
                 ml="0.5rem"
-                onClick={() => act('edit_field', { field: 'notes', value: security.notes })}
+                onClick={() => act('edit_field', { field: 'notes' })}
               />
             </LabeledList.Item>
           </LabeledList>
