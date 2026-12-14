@@ -27,6 +27,7 @@ import {
   safeHex,
   uppercaseHexInput,
 } from '../../components/ColorPicker';
+import { FlavorText } from '../common/FlavorText';
 
 export type AppearanceSubTab = 'body' | 'parts' | 'genitals';
 
@@ -517,6 +518,7 @@ export const TextAreaRow = (props: {
   tooltip?: string;
   placeholder?: string;
   editField?: string;
+  preview?: { html?: string; toggle: () => void };
 }) => {
   const { act, data } = useBackend<{ defaultSlot: number }>();
   const {
@@ -528,11 +530,22 @@ export const TextAreaRow = (props: {
     tooltip,
     placeholder,
     editField,
+    preview,
   } = props;
+  const previewOpen = preview?.html !== undefined;
+  const previewRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastSent = useRef(value || '');
   const cancelled = useRef(false);
+  useLayoutEffect(() => {
+    if (previewOpen) {
+      previewRef.current?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }, [previewOpen]);
+  useEffect(() => {
+    lastSent.current = value || '';
+  }, [value]);
   useEffect(() => () => clearTimeout(timer.current), []);
   const commit = (text: string) => {
     clearTimeout(timer.current);
@@ -557,6 +570,19 @@ export const TextAreaRow = (props: {
         <Stack.Item grow>
           <Box title={tooltip}>{label}</Box>
         </Stack.Item>
+        {preview && (
+          <Stack.Item>
+            <Button
+              compact
+              icon={previewOpen ? 'eye-slash' : 'eye'}
+              tooltip={previewOpen ? 'Скрыть предпросмотр' : 'Предпросмотр'}
+              aria-label={`Предпросмотр — ${label}`}
+              aria-pressed={previewOpen}
+              selected={previewOpen}
+              onClick={() => preview.toggle()}
+            />
+          </Stack.Item>
+        )}
         {editField && (
           <Stack.Item>
             <Button
@@ -598,6 +624,23 @@ export const TextAreaRow = (props: {
           cancelled.current = false;
         }}
       />
+      {previewOpen && (
+        <Box
+          ref={previewRef}
+          mt={0.5}
+          p={1}
+          maxHeight={expanded ? '400px' : '220px'}
+          overflowY="auto"
+          backgroundColor="rgba(0, 0, 0, 0.15)"
+        >
+          <Box color="label" mb={0.5}>Предпросмотр</Box>
+          {preview.html ? (
+            <FlavorText html={preview.html} />
+          ) : (
+            <Box color="label">Введите текст для предпросмотра.</Box>
+          )}
+        </Box>
+      )}
     </Box>
   );
 };

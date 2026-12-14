@@ -62,6 +62,7 @@
 	var/preview_reference = FALSE
 	var/preview_background_style = "texture"
 	var/heavy_static_ready = FALSE
+	var/background_preview_field
 
 /datum/character_setup/New(datum/preferences/new_prefs)
 	prefs = new_prefs
@@ -386,6 +387,7 @@
 	LAZYREMOVE(viewer_screens, user)
 	qdel(viewer_screen)
 	if(!length(viewer_screens))
+		background_preview_field = null
 		QDEL_NULL(hair_paint_editor)
 		stop_sound_preview()
 
@@ -3676,6 +3678,11 @@
 	data["securityRecords"] = html_decode(prefs.security_records)
 	data["medicalRecords"] = html_decode(prefs.medical_records)
 
+	// Разбираем только открытый предпросмотр, всегда из текущего слота.
+	if(background_preview_field)
+		data["previewField"] = background_preview_field
+		data["previewHtml"] = format_flavor_for_tgui(data[background_preview_field])
+
 	data["headshots"] = build_headshot_slots(prefs.features["headshot_links"], MAX_HEADSHOTS)
 	data["nakedHeadshots"] = build_headshot_slots(prefs.features["headshot_naked_links"], MAX_HEADSHOTS_NAKED)
 	data["autoBorgHeadshot"] = !!prefs.features["auto_borg_headshot"]
@@ -3821,6 +3828,7 @@
 			if(isnull(new_tab) || new_tab < GENERAL_CHAR_TAB || new_tab > INNATE_CHAR_TAB)
 				return
 			prefs.character_settings_tab = new_tab
+			background_preview_field = null
 			return TRUE
 
 		if("set_theme")
@@ -4145,6 +4153,15 @@
 
 		if("open_jobs")
 			prefs.SetChoices(usr)
+			return TRUE
+
+		if("preview_background")
+			if(prefs.character_settings_tab != BACKGROUND_CHAR_TAB)
+				return
+			var/field = params["field"]
+			if(!istext(field) || !(field in list("flavorText", "nakedFlavorText", "siliconFlavorText", "speciesLore", "oocNotes", "securityRecords", "medicalRecords")))
+				return
+			background_preview_field = (background_preview_field == field) ? null : field
 			return TRUE
 
 		if("edit_text")
