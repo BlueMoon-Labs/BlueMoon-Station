@@ -78,6 +78,8 @@
 	icon_state = "jacket_transparent"
 	item_state = "jacket_transparent"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	// Невидимый плащ не считается одеждой в проверках наготы, пока не переключён в бронированный вид.
+	transparent = TRUE
 	var/current_mode = "jacket_transparent"
 
 /obj/item/clothing/suit/toggle/captains_parade/hos_formal/ac/invisible/AltClick(mob/user)
@@ -92,6 +94,7 @@
 		icon_state = "concord_armored_coat_[breast_size]"
 		item_state = "concord_armored_coat_[breast_size]"
 		current_mode = "concord_armored_coat"
+		transparent = FALSE
 		update_icon()
 	else
 		name = "Invisible Armored Coat"
@@ -99,9 +102,14 @@
 		icon_state = "jacket_transparent"
 		item_state = "jacket_transparent"
 		current_mode = "jacket_transparent"
+		transparent = TRUE
 		update_icon()
 	user.update_inv_wear_suit()
 	user.update_body()
+	// Смена режима меняет видимость плаща, поэтому сразу пересчитываем состояние наготы и настроение.
+	if(ishuman(loc))
+		var/mob/living/carbon/human/coat_wearer = loc
+		coat_wearer.update_genitals()
 
 /obj/item/clothing/suit/toggle/captains_parade/hos_formal/ac/invisible/equipped(mob/user, slot) //оверрайдим этот прок, дабы у нас вызывалась обнова иконки в момент одевания
 	. = ..()
