@@ -7348,3 +7348,4 @@
 #include "modular_splurt\code\modules\vending\wardrobes.dm"
 #include "tools\Redirector\textprocs.dm"
 // END_INCLUDE
+#include "modular_bluemoon\ai_overhaul\_ai_overhaul.dme"

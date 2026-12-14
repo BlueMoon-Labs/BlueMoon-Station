@@ -643,6 +643,9 @@
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
 
+// Свечение рисуется над блокером своей вещи, но под одеждой следующего слоя.
+#define CRIMSON_CIRCUIT_GLOW_OFFSET 0.05
+
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
 	name = "Crimson Circuit Suit"
 	desc = "Облегающий чёрный костюм с графитовыми вставками и глубоким капюшоном. По алым полосам и тонкому кольцу между лопатками можно пустить бегущие огоньки."
@@ -666,15 +669,59 @@
 		)
 	)
 
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/Initialize(mapload)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/update_overlays()
+	. = ..()
+	if(icon_state == initial(icon_state))
+		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+// Маска открывает световые дорожки, а цвет бегущих огоньков задаёт анимация самого костюма.
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	if(!. || icon_state != initial(icon_state))
+		return
+	var/mutable_appearance/worn = .
+	var/glow_state = "[override_state || item_state || icon_state]_emissive"
+	var/glow_icon = (!isinhands && use_mob_overlay_icon && mob_overlay_icon) ? mob_overlay_icon : default_icon_file
+	if(!icon_exists(glow_icon, glow_state))
+		return
+	if(alpha_mask || femaleuniform)
+		// Обрезаем свечение вместе со скрытыми рукавами или отсутствующим хвостом наги.
+		var/mutable_appearance/masked = wear_alpha_masked_version(glow_state, glow_icon, default_layer, femaleuniform, alpha_mask)
+		glow_icon = masked.icon
+		glow_state = ""
+	if(glow_icon)
+		worn.overlays += emissive_appearance(glow_icon, glow_state, layer = worn.layer + CRIMSON_CIRCUIT_GLOW_OFFSET, offset_spokesman = src)
+
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/reskin_obj(mob/user)
 	. = ..()
+	update_icon(UPDATE_OVERLAYS)
 	if(!QDELETED(hood))
 		hood.icon_state = "hood_[icon_state]"
+		hood.update_icon(UPDATE_OVERLAYS)
 		hood.update_slot_icon()
 	update_action_buttons()
 	var/mob/holder = astype(loc, /mob)
 	if(holder?.is_holding(src))
 		holder.update_inv_hands()
+
+// При переходе между этажами движок оставляет вложенные оверлеи одежды на старой плоскости.
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || icon_state != initial(icon_state))
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
+	else if(current_equipped_slot == ITEM_SLOT_OCLOTHING)
+		holder.update_inv_wear_suit()
+		if(suittoggled)
+			holder.update_inv_head()
 
 /obj/item/clothing/head/hooded/bm/donator/crimson_circuit
 	name = "Crimson Circuit Hood"
@@ -682,6 +729,25 @@
 	icon_state = "hood_crimson_circuit"
 	item_state = null
 	flags_inv = HIDEHAIR|HIDEEARS
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/Initialize(mapload)
+	. = ..()
+	var/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/suit = loc
+	if(istype(suit))
+		icon_state = "hood_[suit.icon_state]"
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/update_overlays()
+	. = ..()
+	if(icon_state == initial(icon_state))
+		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(!isinhands && used_state == initial(icon_state))
+		. += emissive_appearance(icon_file, "[used_state]_emissive", layer = -HEAD_LAYER + CRIMSON_CIRCUIT_GLOW_OFFSET, offset_spokesman = src)
+
+#undef CRIMSON_CIRCUIT_GLOW_OFFSET
 
 /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
 	name = "Orbital Hospitaller's winter coat"
