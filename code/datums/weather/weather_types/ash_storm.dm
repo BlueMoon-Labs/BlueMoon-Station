@@ -15,6 +15,7 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	screen_loc = "CENTER,CENTER"
 	plane = FULLSCREEN_PLANE
 	layer = FULLSCREEN_LAYER
+	clear_with_screen = FALSE
 	/// Клиент, на экране которого висит якорь: моб мог смениться, а снимать надо с него.
 	var/client/owner_client
 
