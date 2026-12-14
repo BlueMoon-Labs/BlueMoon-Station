@@ -1306,12 +1306,6 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
-"ano" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 8
-	},
-/turf/open/floor/engine,
-/area/science/xenobiology)
 "anp" = (
 /obj/item/clipboard,
 /obj/item/cartridge/quartermaster,
@@ -134032,7 +134026,7 @@ oPz
 bPJ
 bDb
 bEm
-ano
+apb
 bRU
 bDb
 bEm
