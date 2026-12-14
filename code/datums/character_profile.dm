@@ -268,11 +268,15 @@ GLOBAL_LIST_EMPTY(cached_previews)
 /proc/format_flavor_for_tgui(text)
 	if(!text)
 		return ""
-	// html_encode + markdown + цвет -=RRGGBB=- + \n -> <br> (ссылки отключены)
 	var/encoded = html_encode(text)
 	var/parsed = parsemarkdown_basic(encoded, hyperlink = FALSE)
-	parsed = replacetext(parsed, "\n", "<br>")
-	return parsed
+	// Заголовки, разделители и списки уже имеют отступы. Сохраняем переносы внутри обычного текста.
+	var/static/regex/before_block = regex(@"\n{1,2}(?=<(?:h[2-5]|hr|ul|/ul|li)>)", "g")
+	var/static/regex/after_block = regex(@"(</h[2-5]>|<hr>|</ul>)\n{1,2}", "g")
+	parsed = replacetext(parsed, before_block, "")
+	parsed = replacetext(parsed, after_block, "$1")
+	parsed = replacetext(parsed, "</center>\n", "</center>")
+	return replacetext(parsed, "\n", "<br>")
 
 /datum/description_profile/proc/format_text(field, text)
 	if(!text)

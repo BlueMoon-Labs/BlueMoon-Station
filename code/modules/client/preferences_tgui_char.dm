@@ -62,6 +62,8 @@
 	var/preview_reference = FALSE
 	var/preview_background_style = "texture"
 	var/heavy_static_ready = FALSE
+	var/datum/character_background_preview/background_preview
+	var/background_preview_version = 0
 
 /datum/character_setup/New(datum/preferences/new_prefs)
 	prefs = new_prefs
@@ -69,6 +71,7 @@
 
 /datum/character_setup/Destroy(force, ...)
 	stop_sound_preview()
+	QDEL_NULL(background_preview)
 	QDEL_NULL(hair_paint_editor)
 	SStgui.close_uis(src)
 	QDEL_LIST_ASSOC_VAL(viewer_screens)
@@ -386,10 +389,13 @@
 	LAZYREMOVE(viewer_screens, user)
 	qdel(viewer_screen)
 	if(!length(viewer_screens))
+		QDEL_NULL(background_preview)
 		QDEL_NULL(hair_paint_editor)
 		stop_sound_preview()
 
 /datum/character_setup/ui_interact(mob/user, datum/tgui/ui)
+	if(background_preview && !background_preview.is_current())
+		QDEL_NULL(background_preview)
 	var/atom/movable/screen/map_view/character_setup_screen/viewer_screen = LAZYACCESS(viewer_screens, user)
 	if(!viewer_screen)
 		viewer_screen = new
@@ -3075,6 +3081,8 @@
 	data["slotNameReplace"] = prefs.character_slot_name_replace
 	data["defaultSlot"] = prefs.default_slot
 	data["characterRevision"] = character_revision
+	data["previewField"] = background_preview?.field
+	data["previewVersion"] = background_preview_version
 	data["characterName"] = prefs.real_name
 	data["speciesName"] = prefs.pref_species.name
 	data["tab"] = prefs.character_settings_tab
@@ -3660,43 +3668,141 @@
 			prefs.features["custom_deathgasp"] = strip_html_simple("[text]", MAX_DEATHGASP_LEN)
 		else
 			return FALSE
+	if(background_preview?.field == field && background_preview.is_current())
+		var/list/config = text_field_config(field)
+		background_preview.set_source(config[2])
 	return TRUE
 
-/datum/character_setup/proc/edit_text_field(list/params)
-	var/field = "[params["field"]]"
-	var/list/config
+// Заголовок, текущий текст, ограничение длины и поддержка форматирования.
+/datum/character_setup/proc/text_field_config(field)
 	switch(field)
 		if("flavor_text")
-			config = list("Описание при осмотре", prefs.features["flavor_text"], MAX_FLAVOR_LEN)
+			return list("Описание при осмотре", prefs.features["flavor_text"], MAX_FLAVOR_LEN, TRUE)
 		if("naked_flavor_text")
-			config = list("Описание без одежды", prefs.features["naked_flavor_text"], MAX_FLAVOR_LEN)
+			return list("Описание без одежды", prefs.features["naked_flavor_text"], MAX_FLAVOR_LEN, TRUE)
 		if("silicon_flavor_text")
-			config = list("Описание силикона", prefs.features["silicon_flavor_text"], MAX_FLAVOR_LEN)
+			return list("Описание силикона", prefs.features["silicon_flavor_text"], MAX_FLAVOR_LEN, TRUE)
 		if("taste")
-			config = list("Описание вкуса", prefs.vore_taste, MAX_TASTE_LEN)
+			return list("Описание вкуса", prefs.vore_taste, MAX_TASTE_LEN, FALSE)
 		if("smell")
-			config = list("Описание запаха", prefs.vore_smell, MAX_TASTE_LEN)
+			return list("Описание запаха", prefs.vore_smell, MAX_TASTE_LEN, FALSE)
 		if("species_lore")
-			config = list("Предыстория вида", prefs.features["custom_species_lore"], MAX_FLAVOR_LEN)
+			return list("Предыстория вида", prefs.features["custom_species_lore"], MAX_FLAVOR_LEN, TRUE)
 		if("ooc_notes")
-			config = list("OOC-заметки", prefs.features["ooc_notes"], MAX_FLAVOR_LEN)
+			return list("OOC-заметки", prefs.features["ooc_notes"], MAX_FLAVOR_LEN, TRUE)
 		if("security_records")
-			config = list("Охранные записи", html_decode(prefs.security_records), MAX_FLAVOR_LEN)
+			return list("Охранные записи", html_decode(prefs.security_records), MAX_FLAVOR_LEN, TRUE)
 		if("medical_records")
-			config = list("Медицинские записи", html_decode(prefs.medical_records), MAX_FLAVOR_LEN)
+			return list("Медицинские записи", html_decode(prefs.medical_records), MAX_FLAVOR_LEN, TRUE)
 		if("deathgasp")
-			config = list("Эмоут смерти", prefs.features["custom_deathgasp"], MAX_DEATHGASP_LEN)
-		else
-			return
+			return list("Эмоут смерти", prefs.features["custom_deathgasp"], MAX_DEATHGASP_LEN, FALSE)
+
+/datum/character_setup/proc/edit_text_field(list/params)
+	var/field = params["field"]
+	var/list/config = text_field_config(field)
+	if(!config)
+		return
 	var/opened_slot = prefs.default_slot
 	var/mob/user = prefs.parent?.mob
-	var/hint = (field == "taste" || field == "smell" || field == "deathgasp") ? null : format_help_text()
+	var/hint = config[4] ? format_help_text() : null
 	var/new_text = tgui_input_text(user, "", config[1], config[2], config[3], multiline = TRUE, hint = hint)
-	if(isnull(new_text))
-		return TRUE
-	if(prefs.default_slot != opened_slot)
+	if(isnull(new_text) || QDELETED(src) || !prefs || user?.client?.prefs != prefs || prefs.default_slot != opened_slot)
 		return TRUE
 	return apply_text_edit(field, new_text)
+
+/datum/character_background_preview
+	var/datum/character_setup/setup
+	var/datum/tgui/preview_ui
+	var/slot
+	var/revision
+	var/field
+	var/label
+	var/source_text
+	var/display_text
+	var/preview_html
+
+/datum/character_background_preview/New(datum/character_setup/setup)
+	..()
+	src.setup = setup
+	slot = setup.prefs.default_slot
+	revision = setup.character_revision
+
+/datum/character_background_preview/Destroy(force, ...)
+	if(setup?.background_preview == src)
+		setup.background_preview = null
+	setup = null
+	preview_ui?.close()
+	preview_ui = null
+	return ..()
+
+/datum/character_background_preview/proc/is_current()
+	var/datum/preferences/prefs = setup?.prefs
+	return prefs && prefs.character_settings_tab == BACKGROUND_CHAR_TAB && prefs.default_slot == slot && setup.character_revision == revision
+
+/datum/character_background_preview/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/character_background_preview/ui_status(mob/user, datum/ui_state/state)
+	if(!is_current() || user?.client?.prefs != setup.prefs)
+		return UI_CLOSE
+	return ..()
+
+/datum/character_background_preview/ui_close(mob/user, datum/tgui/ui)
+	. = ..()
+	preview_ui = null
+	if(!ui.parent_ui?.closing && user?.client?.prefs == setup.prefs)
+		ui.parent_ui?.send_update(list("previewField" = null))
+	qdel(src)
+
+/datum/character_background_preview/ui_data(mob/user)
+	return list("label" = label, "html" = preview_html)
+
+/datum/character_background_preview/proc/show_field(datum/tgui/parent_ui, new_field, list/config)
+	field = new_field
+	label = config[1]
+	display_text = null
+	set_source(config[2])
+	if(preview_ui)
+		return
+	preview_ui = new(parent_ui.user, src, "CharacterBackgroundPreview", "Предпросмотр", parent_ui)
+	preview_ui.window_key = "CharacterBackgroundPreview"
+	preview_ui.set_autoupdate(FALSE)
+	if(!preview_ui.open() && !QDELETED(src))
+		qdel(src)
+
+/datum/character_background_preview/proc/set_source(text)
+	// Запоздалые фрагменты от предыдущей версии текста больше не применимы.
+	setup.background_preview_version++
+	source_text = text || ""
+	update_text(source_text)
+
+/datum/character_background_preview/proc/update_text(text)
+	if(display_text == text)
+		return
+	display_text = text
+	preview_html = format_flavor_for_tgui(text)
+	if(preview_ui?.initialized)
+		preview_ui.send_update()
+	else if(preview_ui)
+		preview_ui.update_on_ready = TRUE
+
+/datum/character_background_preview/proc/update_draft(list/params)
+	if(params["version"] != setup.background_preview_version)
+		return
+	if(params["reset"])
+		update_text(source_text)
+		return
+	// Каждый фрагмент отсчитывается от подтверждённого текста, независимо от предыдущих правок.
+	var/prefix = params["prefix"]
+	var/suffix = params["suffix"]
+	var/inserted = params["text"]
+	if(!istext(inserted) || !isnum(prefix) || !isnum(suffix) || prefix < 0 || suffix < 0 || prefix != round(prefix) || suffix != round(suffix))
+		return
+	var/source_length = length_char(source_text)
+	if(prefix + suffix > source_length || prefix + suffix + length_char(inserted) > MAX_FLAVOR_LEN)
+		return
+	var/draft = copytext_char(source_text, 1, prefix + 1) + inserted + copytext_char(source_text, source_length - suffix + 1)
+	update_text(setup.clip_text(draft, MAX_FLAVOR_LEN))
 
 /datum/character_setup/proc/build_background_data()
 	var/list/data = list()
@@ -3811,7 +3917,7 @@
 			viewer_screen.update_character(viewer_screen.cached_source, prefs.bgstate, preview_auto_fit, prefs.character_setup_single_view, preview_direction, preview_zoom, preview_reference, preview_background_style)
 	push_preview_update(character_changed)
 
-/datum/character_setup/ui_act(action, list/params)
+/datum/character_setup/ui_act(action, list/params, datum/tgui/ui)
 	. = ..()
 	if(. || !prefs)
 		return
@@ -3954,6 +4060,7 @@
 
 		if("randomize")
 			prefs.random_character()
+			character_revision++
 			preview_dirty = TRUE
 			return TRUE
 
@@ -4181,6 +4288,27 @@
 
 		if("open_jobs")
 			prefs.SetChoices(usr)
+			return TRUE
+
+		if("preview_background", "update_background_preview")
+			if(prefs.character_settings_tab != BACKGROUND_CHAR_TAB || params["character_slot"] != prefs.default_slot || params["revision"] != character_revision)
+				return
+			var/field = params["field"]
+			if(!istext(field))
+				return
+			if(action == "update_background_preview")
+				if(background_preview && background_preview.field == field && background_preview.is_current())
+					background_preview.update_draft(params)
+				return
+			var/list/config = text_field_config(field)
+			if(!config || !config[4])
+				return
+			if(background_preview?.field == field)
+				QDEL_NULL(background_preview)
+				return TRUE
+			if(!background_preview)
+				background_preview = new(src)
+			background_preview.show_field(ui, field, config)
 			return TRUE
 
 		if("edit_text")
