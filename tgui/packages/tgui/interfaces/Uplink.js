@@ -78,7 +78,7 @@ const ReputationDossier = (props) => {
           {' · '}Оценённых заданий: {profile?.quality_contracts || 0}
         </Box>
       </Section>
-      <Section title="PVP-досье" buttons={
+      <Section title="InteQ PVP-досье" buttons={
         <Button
           icon="crosshairs"
           disabled={!profile?.pvp_enabled}
@@ -103,8 +103,8 @@ const ReputationDossier = (props) => {
             key={contract.contract_id}
             title={contract.title}
             buttons={
-              contract.contract_type === 'pvp_dropcase'
-                ? <Button icon="location-arrow" disabled content="Кейс выдан" />
+              contract.contract_type === 'pvp_contract'
+                ? <Button icon="crosshairs" disabled content="Цель назначена" />
                 : <Button
                   icon="check"
                   onClick={() => act('traitor_reputation_action', {
@@ -114,9 +114,11 @@ const ReputationDossier = (props) => {
                   content="Сдать" />
             }>
             <Box>{contract.description}</Box>
-            {contract.contract_type === 'pvp_dropcase' && (
+            {contract.contract_type === 'pvp_contract' && (
               <Box mt={0.5} color="average">
                 Цель: {contract.target_name} · Вид: {contract.target_species} · Должность: {contract.target_role}
+                {' · '}Вещь: {contract.required_item_name || 'не указана'}
+                {' · '}Воровство: {contract.theft_completed ? 'выполнено' : 'не выполнено'}
               </Box>
             )}
             <Box mt={0.5} color="label">
