@@ -73,6 +73,10 @@ const ReputationDossier = (props) => {
           <Box mr={2}>Получено ТК: {profile?.earned_tc || 0}</Box>
           <Box>Потрачено ТК: {profile?.spent_tc || 0}</Box>
         </Stack>
+        <Box mt={1} color={profile?.quality_score >= 90 ? 'good' : 'label'}>
+          Качество работы: {profile?.quality_score || 0}/100
+          {' · '}Оценённых заданий: {profile?.quality_contracts || 0}
+        </Box>
       </Section>
       <Section title="PVP-досье" buttons={
         <Button

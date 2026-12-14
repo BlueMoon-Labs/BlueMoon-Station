@@ -12,6 +12,7 @@
 	var/target_name
 	var/target_species
 	var/target_role
+	var/quality_grade = "Стандарт"
 
 /datum/traitor_reputation_contract/proc/Initialize(contract_id_input, title_input, description_input, required_item_input, reward_tc_input, reputation_reward_input)
 	contract_id = contract_id_input
@@ -29,6 +30,8 @@
 	var/earned_tc = 0
 	var/spent_tc = 0
 	var/completed_goals = 0
+	var/quality_score = 0
+	var/quality_contracts = 0
 	var/threat_level = "neutral"
 	var/passive_reputation_timer
 	var/next_reroll = 0
@@ -230,19 +233,51 @@
 		to_chat(user, span_warning("Для этого контракта у вас нет требуемого предмета."))
 		return FALSE
 	contract.completed = TRUE
+	var/quality_grade = get_contract_quality(turned_in)
+	var/quality_multiplier = 1
+	var/quality_bonus_tc = 0
+	switch(quality_grade)
+		if("Безупречно")
+			quality_multiplier = 1.25
+			quality_bonus_tc = 1
+		if("Надёжно")
+			quality_multiplier = 1
+		else
+			quality_multiplier = 0.75
+	contract.quality_grade = quality_grade
+	var/reputation_reward = round(contract.reputation_reward * quality_multiplier)
+	var/tc_reward = contract.reward_tc + quality_bonus_tc
 	qdel(turned_in)
-	add_reputation(contract.reputation_reward)
+	add_reputation(reputation_reward)
 	completed_goals += 1
+	quality_contracts += 1
+	quality_score = round(((quality_score * (quality_contracts - 1)) + (quality_grade == "Безупречно" ? 100 : quality_grade == "Надёжно" ? 75 : 50)) / quality_contracts)
 	var/datum/antagonist/traitor/owner = get_owner()
 	if(owner?.uplink)
-		owner.uplink.telecrystals += contract.reward_tc
-		earned_tc += contract.reward_tc
+		owner.uplink.telecrystals += tc_reward
+		earned_tc += tc_reward
 		SStgui.update_uis(owner.uplink)
 	active_contracts -= contract
 	generate_contract(contract_templates[rand(1, length(contract_templates))])
-	to_chat(user, span_notice("Контракт «[contract.title]» выполнен. Начислено [contract.reputation_reward] репутации и [contract.reward_tc] ТК."))
+	to_chat(user, span_notice("Контракт «[contract.title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] ТК."))
 	qdel(contract)
 	return TRUE
+
+/datum/traitor_reputation_system/proc/get_contract_quality(obj/item/item)
+	if(!item)
+		return "Обычно"
+	if(istype(item, /obj/item/stack))
+		var/obj/item/stack/stack = item
+		if(stack.amount >= 20)
+			return "Безупречно"
+		if(stack.amount >= 10)
+			return "Надёжно"
+		return "Обычно"
+	if(item.max_integrity > 0 && item.obj_integrity >= item.max_integrity)
+		return "Безупречно"
+	if(item.max_integrity > 0 && item.obj_integrity >= item.max_integrity * 0.75)
+		return "Надёжно"
+	return "Обычно"
 
 /datum/traitor_reputation_system/proc/record_purchase(amount)
 	if(amount > 0)
@@ -262,6 +297,7 @@
 			"target_name" = contract.target_name,
 			"target_species" = contract.target_species,
 			"target_role" = contract.target_role,
+			"quality_grade" = contract.quality_grade,
 		))
 	var/list/current_tier = get_current_tier()
 	var/list/next_tier = get_next_tier()
@@ -282,6 +318,8 @@
 		"earned_tc" = earned_tc,
 		"spent_tc" = spent_tc,
 		"completed_goals" = completed_goals,
+		"quality_score" = quality_score,
+		"quality_contracts" = quality_contracts,
 		"threat_level" = threat_level,
 		"threat_label" = threat_label,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
@@ -372,16 +410,35 @@
 		return
 	system.active_contracts -= contract
 	system.completed_goals += 1
-	system.add_reputation(contract.reputation_reward)
-	system.earned_tc += contract.reward_tc
+	var/witness_free = TRUE
+	for(var/mob/living/carbon/human/witness as anything in GLOB.human_list)
+		if(QDELETED(witness) || witness == target || witness.stat == DEAD || !witness.client)
+			continue
+		if(get_dist(witness, deployed_turf) <= 7)
+			witness_free = FALSE
+			break
+	var/quality_reputation = contract.reputation_reward
+	var/quality_tc = contract.reward_tc
+	var/quality_grade = "Надёжно"
+	if(witness_free)
+		quality_reputation = round(quality_reputation * 1.25)
+		quality_tc += 2
+		quality_grade = "Безупречно"
+	else if(get_dist(target, deployed_turf) <= 1)
+		quality_grade = "Официально"
+	contract.quality_grade = quality_grade
+	system.add_reputation(quality_reputation)
+	system.quality_contracts += 1
+	system.quality_score = round(((system.quality_score * (system.quality_contracts - 1)) + (witness_free ? 100 : 75)) / system.quality_contracts)
+	system.earned_tc += quality_tc
 	var/datum/antagonist/traitor/owner = owner_ref?.resolve()
 	if(owner?.uplink)
-		owner.uplink.telecrystals += contract.reward_tc
+		owner.uplink.telecrystals += quality_tc
 		SStgui.update_uis(owner.uplink)
 	var/mob/living/owner_mob = owner?.owner?.current
 	if(owner_mob)
 		owner_mob.playsound_local(owner_mob, 'sound/machines/uplinkpurchase.ogg', 50, FALSE)
-		to_chat(owner_mob, span_notice("PVP-досье выполнено: [contract.reputation_reward] репутации и [contract.reward_tc] ТК."))
+		to_chat(owner_mob, span_notice("PVP-досье выполнено с оценкой «[quality_grade]»: [quality_reputation] репутации и [quality_tc] ТК."))
 	qdel(contract)
 	qdel(src)
 
