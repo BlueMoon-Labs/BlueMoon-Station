@@ -4267,6 +4267,10 @@
 			open_accessory_paint_editor(usr, params["part"])
 			return TRUE
 
+		if("open_genital_paint")
+			open_genital_paint_editor(usr, params["part"])
+			return TRUE
+
 		if("open_marking_paint")
 			open_marking_paint_editor(usr, num_param(params["index"]))
 			return TRUE
