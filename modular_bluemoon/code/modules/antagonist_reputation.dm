@@ -15,6 +15,7 @@
 	var/datum/weakref/required_item_ref
 	var/required_item_name
 	var/required_item_owner_name
+	var/datum/weakref/required_owner_ref
 	var/theft_completed = FALSE
 	var/quality_grade = "Стандарт"
 
@@ -272,7 +273,15 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		targets += target
 	if(!length(targets))
 		return
-	var/list/pool_types = list("steal_id", "break_arm", "steal_pda")
+	var/list/pool_types = list(
+		"steal_id",
+		"break_arm",
+		"steal_pda",
+		"steal_headset",
+		"steal_backpack",
+		"break_leg",
+		"knock_out",
+	)
 	for(var/i = 1, i <= length(pool_types), i++)
 		var/mob/living/carbon/human/target = pick(targets)
 		var/event_type = pool_types[i]
@@ -292,6 +301,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 				contract.required_item_ref = WEAKREF(id_card)
 				contract.required_item_name = "ID-карта [target.real_name]"
 				contract.required_item_owner_name = target.real_name
+				contract.required_owner_ref = WEAKREF(target)
 				contract.title = "Перехват удостоверения"
 				contract.description = "Украдите и сохраните у себя действующую ID-карту [target.real_name]."
 				contract.reward_tc = 4
@@ -301,6 +311,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 				contract.description = "Причините перелом руки [target.real_name]. Это должно выглядеть как одиночная RP-ситуация, не массовое избиение."
 				contract.reward_tc = 5
 				contract.reputation_reward = 90
+				contract.required_owner_ref = WEAKREF(target)
 			if("steal_pda")
 				var/obj/item/modular_computer/pda/pda
 				for(var/obj/item/modular_computer/pda/candidate as anything in target.get_all_contents())
@@ -312,10 +323,49 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 				contract.required_item_ref = WEAKREF(pda)
 				contract.required_item_name = "КПК [target.real_name]"
 				contract.required_item_owner_name = target.real_name
+				contract.required_owner_ref = WEAKREF(target)
 				contract.title = "Перехват личного КПК"
 				contract.description = "Украдите КПК [target.real_name] и сохраните его у себя."
 				contract.reward_tc = 4
 				contract.reputation_reward = 75
+			if("steal_headset")
+				var/obj/item/headset = target.get_item_by_slot(ITEM_SLOT_EARS_LEFT) || target.get_item_by_slot(ITEM_SLOT_EARS_RIGHT)
+				if(!headset)
+					contract.description = "Выберите подходящую цель с гарнитурой."
+					continue
+				contract.required_item_ref = WEAKREF(headset)
+				contract.required_item_name = "Гарнитура [target.real_name]"
+				contract.required_item_owner_name = target.real_name
+				contract.required_owner_ref = WEAKREF(target)
+				contract.title = "Кража гарнитуры"
+				contract.description = "Украдите гарнитуру [target.real_name] и сохраните её у себя."
+				contract.reward_tc = 3
+				contract.reputation_reward = 55
+			if("steal_backpack")
+				var/obj/item/backpack = target.get_item_by_slot(ITEM_SLOT_BACK)
+				if(!backpack)
+					contract.description = "Выберите подходящую цель с рюкзаком."
+					continue
+				contract.required_item_ref = WEAKREF(backpack)
+				contract.required_item_name = "Рюкзак [target.real_name]"
+				contract.required_item_owner_name = target.real_name
+				contract.required_owner_ref = WEAKREF(target)
+				contract.title = "Кража личного рюкзака"
+				contract.description = "Заберите рюкзак [target.real_name] и сохраните его у себя."
+				contract.reward_tc = 4
+				contract.reputation_reward = 65
+			if("break_leg")
+				contract.title = "Ограничить движение"
+				contract.description = "Причините цель [target.real_name] тяжёлое повреждение ноги в одиночной драке."
+				contract.reward_tc = 5
+				contract.reputation_reward = 85
+				contract.required_owner_ref = WEAKREF(target)
+			if("knock_out")
+				contract.title = "Вынести из строя"
+				contract.description = "Оглушите [target.real_name] в прямой схватке и удержите без летального исхода."
+				contract.reward_tc = 6
+				contract.reputation_reward = 100
+				contract.required_owner_ref = WEAKREF(target)
 		contract.location = "Станция"
 		contract_pool += contract
 
@@ -623,6 +673,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/weakref/system_ref
 	var/datum/weakref/contract_ref
 	var/datum/weakref/required_item_ref
+	var/last_attacker_ckey
 
 /datum/traitor_reputation_action_tracker/New(datum/traitor_reputation_contract/contract, datum/traitor_reputation_system/system)
 	. = ..()
@@ -632,6 +683,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	target_ref = WEAKREF(target)
 	if(target)
 		RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_target_damage))
+		RegisterSignal(target, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_target_attacker_set))
+		RegisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS, PROC_REF(on_target_unconscious))
 	var/obj/item/required_item = contract.required_item_ref?.resolve()
 	if(required_item)
 		required_item_ref = WEAKREF(required_item)
@@ -641,6 +694,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/mob/living/carbon/human/target = target_ref?.resolve()
 	if(target)
 		UnregisterSignal(target, COMSIG_MOB_APPLY_DAMAGE)
+		UnregisterSignal(target, COMSIG_LIVING_ATTACKER_SET)
+		UnregisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS)
 	var/obj/item/required_item = required_item_ref?.resolve()
 	if(required_item)
 		UnregisterSignal(required_item, COMSIG_ITEM_PICKUP)
@@ -648,17 +703,36 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	system_ref = null
 	contract_ref = null
 	required_item_ref = null
+	last_attacker_ckey = null
 	return ..()
+
+/datum/traitor_reputation_action_tracker/proc/on_target_attacker_set(datum/source, mob/living/attacker)
+	SIGNAL_HANDLER
+	last_attacker_ckey = attacker?.ckey
 
 /datum/traitor_reputation_action_tracker/proc/on_target_damage(datum/source, damage, damagetype, def_zone)
 	SIGNAL_HANDLER
-	if(damagetype != BRUTE)
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	if(!contract || last_attacker_ckey != owner?.owner?.key)
 		return
-	if(def_zone != BODY_ZONE_L_ARM && def_zone != BODY_ZONE_R_ARM)
+	if(damagetype != BRUTE)
 		return
 	if(damage <= 0)
 		return
-	complete_action()
+	if(contract.contract_type == "break_arm" && damage >= 15 && (def_zone == BODY_ZONE_L_ARM || def_zone == BODY_ZONE_R_ARM))
+		complete_action()
+	if(contract.contract_type == "break_leg" && damage >= 15 && (def_zone == BODY_ZONE_L_LEG || def_zone == BODY_ZONE_R_LEG))
+		complete_action()
+
+/datum/traitor_reputation_action_tracker/proc/on_target_unconscious(datum/source, amount, updating, ignore_canstun)
+	SIGNAL_HANDLER
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	if(contract?.contract_type == "knock_out" && amount >= 30 && last_attacker_ckey == owner?.owner?.key)
+		complete_action()
 
 /datum/traitor_reputation_action_tracker/proc/on_required_item_pickup(datum/source, mob/living/picker)
 	SIGNAL_HANDLER
@@ -666,6 +740,9 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
 	if(!system || !contract || picker?.ckey != owner?.owner?.key)
+		return
+	var/mob/living/carbon/human/required_owner = contract.required_owner_ref?.resolve()
+	if(required_owner && required_owner.stat == DEAD)
 		return
 	contract.theft_completed = TRUE
 	complete_action()
