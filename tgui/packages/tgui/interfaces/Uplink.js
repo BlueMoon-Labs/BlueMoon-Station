@@ -9,12 +9,14 @@ import { Window } from '../layouts';
 const MAX_SEARCH_RESULTS = 25;
 
 export const Uplink = () => {
-  const { data } = useBackend();
+  const { act, data } = useBackend();
   const {
     theme,
     telecrystals,
     currencySymbol,
+    reputationProfile,
   } = data;
+  const [showDossier, setShowDossier] = useState(false);
 
   return (
     <Window
@@ -22,11 +24,104 @@ export const Uplink = () => {
       height={580}
       theme={theme || 'syndicate'}>
       <Window.Content overflow="auto">
-        <GenericUplink
-          currencyAmount={telecrystals}
-          currencySymbol={currencySymbol || 'TC'} />
+        {!!reputationProfile && (
+          <Button
+            mb={1}
+            icon={showDossier ? 'box-open' : 'user-secret'}
+            selected={showDossier}
+            onClick={() => {
+              act('traitor_reputation_action', { subaction: 'menu_dossier' });
+              setShowDossier(!showDossier);
+            }}
+            content={showDossier ? 'Вернуться в аплинк' : 'Досье агента'} />
+        )}
+        {showDossier ? (
+          <ReputationDossier
+            profile={reputationProfile}
+            act={act} />
+        ) : (
+          <GenericUplink
+            currencyAmount={telecrystals}
+            currencySymbol={currencySymbol || 'TC'} />
+        )}
       </Window.Content>
     </Window>
+  );
+};
+
+const ReputationDossier = (props) => {
+  const { profile, act } = props;
+  const contracts = profile?.contracts || [];
+  const nextThreshold = profile?.next_threshold || 0;
+  const nextText = nextThreshold
+    ? `До следующего уровня: ${Math.max(nextThreshold - (profile.reputation || 0), 0)} репутации`
+    : 'Максимальный уровень репутации достигнут';
+
+  return (
+    <Stack vertical fill>
+      <Section title="Досье агента">
+        <Box fontSize="18px" fontWeight="bold">{profile?.name || 'Агент'}</Box>
+        <Box color="label">Автор адаптации: {profile?.author || 'motespeck'}</Box>
+        <Box color="label">Репутация: {profile?.reputation || 0}</Box>
+        <Box color="label">Уровень: {profile?.threat_label || 'Нет подтверждённых признаков'}</Box>
+        <Box color="label">Доступно ТК: {profile?.available_tc || 0}</Box>
+        <Box mt={1}>{nextText}</Box>
+      </Section>
+      <Section title="Статистика">
+        <Stack>
+          <Box mr={2}>Выполнено контракты: {profile?.completed_goals || 0}</Box>
+          <Box mr={2}>Получено ТК: {profile?.earned_tc || 0}</Box>
+          <Box>Потрачено ТК: {profile?.spent_tc || 0}</Box>
+        </Stack>
+      </Section>
+      <Section title="PVP-досье" buttons={
+        <Button
+          icon="crosshairs"
+          disabled={!profile?.pvp_enabled}
+          onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
+          content="Получить кейс" />
+      }>
+        <Box color="label">
+          События доступны в Dynamic Medium и выше при онлайне от {profile?.pvp_min_population || 'требуемого'} игроков.
+        </Box>
+      </Section>
+      <Section title="Контракты" buttons={
+        <Button
+          icon="rotate"
+          disabled={!profile?.reroll_ready}
+          onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
+          content="Обновить" />
+      }>
+        {contracts.length === 0 ? (
+          <NoticeBox>Активных контрактов нет.</NoticeBox>
+        ) : contracts.map(contract => (
+          <Section
+            key={contract.contract_id}
+            title={contract.title}
+            buttons={
+              contract.contract_type === 'pvp_dropcase'
+                ? <Button icon="location-arrow" disabled content="Кейс выдан" />
+                : <Button
+                  icon="check"
+                  onClick={() => act('traitor_reputation_action', {
+                    subaction: 'submit_contract',
+                    contract_id: contract.contract_id,
+                  })}
+                  content="Сдать" />
+            }>
+            <Box>{contract.description}</Box>
+            {contract.contract_type === 'pvp_dropcase' && (
+              <Box mt={0.5} color="average">
+                Цель: {contract.target_name} · Вид: {contract.target_species} · Должность: {contract.target_role}
+              </Box>
+            )}
+            <Box mt={0.5} color="label">
+              Место: {contract.location} · Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
+            </Box>
+          </Section>
+        ))}
+      </Section>
+    </Stack>
   );
 };
 
@@ -142,7 +237,10 @@ export const GenericUplink = (props) => {
                     lineHeight={2}
                     icon="lock"
                     tooltip="Lock"
-                    onClick={() => act('lock')} />
+                    onClick={() => {
+                      act('traitor_reputation_action', { subaction: 'menu_category' });
+                      act('lock');
+                    }} />
                 </Stack.Item>
               )}
             </Stack>
@@ -165,6 +263,7 @@ export const GenericUplink = (props) => {
                       fluid
                       color={selected ? 'red' : 'default'}
                       onClick={() => {
+                        act('traitor_reputation_action', { subaction: 'menu_category' });
                         setSelectedCategory(category.name);
                         if (searchText.length > 0) {
                           setSearchText('');
@@ -224,7 +323,7 @@ const ItemList = (props) => {
     const notSameItem = hoveredItem && hoveredItem.name !== item.name;
     const notEnoughHovered = currencyAmount - hoveredCost < item.cost;
     const disabledDueToHovered = notSameItem && notEnoughHovered;
-    const disabled = currencyAmount < item.cost || disabledDueToHovered;
+    const disabled = item.locked || currencyAmount < item.cost || disabledDueToHovered;
     return {
       ...item,
       disabled,
@@ -234,7 +333,7 @@ const ItemList = (props) => {
     <Button
       width="55px"
       textAlign="center"
-      content={formatMoney(item.cost) + ' ' + currencySymbol}
+      content={item.locked ? '???' : formatMoney(item.cost) + ' ' + currencySymbol}
       disabled={item.disabled}
       tooltip={item.desc}
       tooltipPosition="left"
@@ -250,7 +349,9 @@ const ItemList = (props) => {
         <Stack vertical>
           {items.map(item => (
             <Stack.Item key={item.name} mt={0.5}>
-              <Section fitted>
+              <Section
+                fitted
+                className={item.locked ? 'uplink--locked' : undefined}>
                 <Stack align="center">
                   <Stack.Item>
                     <Box width="32px" height="32px" m="2px" mr={1}>
@@ -311,6 +412,7 @@ const ItemList = (props) => {
         {items.map(item => (
           <Stack.Item key={item.name}>
             <Section
+              className={item.locked ? 'uplink--locked' : undefined}
               style={{
                 background: 'rgba(0, 0, 0, 0.3)',
                 border: 'none',
