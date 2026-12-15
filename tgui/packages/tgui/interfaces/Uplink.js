@@ -294,13 +294,15 @@ const ReputationDossier = (props) => {
             )}
             <Box mt={0.5} color="label">
               Где взять: {contract.location}
-              {contract.dropoff_location && <> · Пункт передачи: {contract.dropoff_location}</>}
+              {contract.dropoff_location && (
+                <> · Пункт сдачи: {contract.dropoff_location}{contract.dropoff_direction ? ` (${contract.dropoff_direction})` : ''}</>
+              )}
               {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
             </Box>
           </Section>
         ))}
       </Section>
-      <ActionContractPool profile={profile} act={act} />
+        {null}
     </Stack>
   );
 };

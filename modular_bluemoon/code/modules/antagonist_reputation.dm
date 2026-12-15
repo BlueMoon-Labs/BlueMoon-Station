@@ -824,12 +824,22 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/contract_pool = list()
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
 		var/pod_inbound = !!contract.delivery_pod_ref?.resolve()
+		var/dropoff_dir = ""
+		if(user && (contract.contract_type == "item_retrieval" || contract.contract_type == "steal_item"))
+			var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
+			if(dropoff_area)
+				var/turf/user_turf = get_turf(user)
+				var/turf/dropoff_turf = locate() in dropoff_area
+				if(user_turf && dropoff_turf)
+					var/raw_dir = get_dir(user_turf, dropoff_turf)
+					dropoff_dir = dir2text(raw_dir) || ""
 		contracts += list(list(
 			"contract_id" = contract.contract_id,
 			"title" = contract.title,
 			"description" = contract.description,
 			"location" = get_contract_source_location(contract),
 			"dropoff_location" = contract.dropoff_location,
+			"dropoff_direction" = dropoff_dir,
 			"reward_tc" = contract.reward_tc,
 			"reputation_reward" = contract.reputation_reward,
 			"contract_type" = contract.contract_type,
@@ -1258,6 +1268,34 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	damage = 0
 	RegisterSignal(src, COMSIG_ATOM_ENTERED, PROC_REF(on_item_entered))
 	timeout_timer = addtimer(CALLBACK(src, PROC_REF(expire_if_unloaded)), 2 MINUTES, TIMER_STOPPABLE)
+
+/obj/structure/closet/supplypod/extractionpod/inteq/attackby(obj/item/item, mob/living/user, params)
+	if(!istype(item))
+		return
+	var/obj/item/expected = delivery_item_ref?.resolve()
+	if(!expected)
+		to_chat(user, span_warning("Капсула не ожидает груза."))
+		return
+	if(item != expected)
+		to_chat(user, span_warning("Капсула принимает только: [expected.name]."))
+		return
+	user.transferItemToLoc(item, src)
+
+/obj/structure/closet/supplypod/extractionpod/inteq/MouseDrop(over_object, src_location, over_location)
+	if(!istype(over_object, /obj/structure/closet/supplypod/extractionpod/inteq))
+		return ..()
+	var/obj/item/item = src
+	if(!istype(item))
+		return ..()
+	var/obj/structure/closet/supplypod/extractionpod/inteq/pod = over_object
+	var/mob/living/user = usr
+	if(!istype(user) || user.get_active_held_item() != item)
+		return ..()
+	var/obj/item/expected = pod.delivery_item_ref?.resolve()
+	if(!expected || item != expected)
+		to_chat(user, span_warning("Капсула принимает только: [expected?.name || "назначенный предмет"]."))
+		return
+	user.transferItemToLoc(item, pod)
 
 /obj/structure/closet/supplypod/extractionpod/inteq/Destroy()
 	if(timeout_timer)
