@@ -234,15 +234,15 @@ const ReputationDossier = (props) => {
         </Box>
       </Section>
       <ReputationPerks profile={profile} act={act} />
-      <Section title="InteQ PVP-досье" buttons={
+      <Section title="Цели на ликвидацию" buttons={
         <Button
           icon="crosshairs"
           disabled={!profile?.pvp_enabled}
           onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
-          content="Получить досье" />
+          content="Получить цель" />
       }>
         <Box color="label">
-          Получите задание на скрытую ликвидацию с дополнительным сценарием.
+          Получите задание на скрытую ликвидацию цели.
         </Box>
       </Section>
       <Section title="Контракты" buttons={

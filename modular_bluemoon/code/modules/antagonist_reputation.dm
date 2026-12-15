@@ -641,7 +641,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/generate_contract(list/template)
 	var/area/dropoff_area = GLOB.traitor_reputation_dropoff_area
 	if(!dropoff_area)
-		stack_trace("InteQ item contract cannot be generated without a station drop-off area.")
+		if(!GLOB.traitor_reputation_dropoff_area)
+			GLOB.traitor_reputation_dropoff_area = get_random_traitor_reputation_dropoff_area()
+		dropoff_area = GLOB.traitor_reputation_dropoff_area
+	if(!dropoff_area)
+		log_game("InteQ: no maintenance area found for dropoff, skipping item contract generation.")
 		return null
 	var/datum/traitor_reputation_contract/contract = new
 	contract.Initialize(
@@ -1457,4 +1461,5 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/objective/inteq/quality/check_completion()
 	var/datum/traitor_reputation_system/system = get_reputation_system()
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85
+
 
