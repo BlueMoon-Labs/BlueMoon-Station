@@ -71,7 +71,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return issued_dossiers + reserved_dossiers < TRAITOR_REPUTATION_EVENT_MAX_OCCURRENCES
 
 /datum/traitor_reputation_system
-	var/static/author = "motespeck"
+	var/static/author = ""
 	var/datum/weakref/owner_ref
 	var/reputation = 0
 	var/earned_tc = 0

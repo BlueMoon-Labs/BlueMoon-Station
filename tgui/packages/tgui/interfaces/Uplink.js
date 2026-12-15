@@ -216,7 +216,6 @@ const ReputationDossier = (props) => {
     <Stack vertical fill>
       <Section title="Досье агента">
         <Box fontSize="18px" fontWeight="bold">{profile?.name || 'Агент'}</Box>
-        <Box color="label">Автор адаптации: {profile?.author || 'motespeck'}</Box>
         <Box color="label">Репутация: {profile?.reputation || 0}</Box>
         <Box color="label">Уровень: {profile?.threat_label || 'Нет подтверждённых признаков'}</Box>
         <Box color="label">Доступно CR: {profile?.available_tc || 0}</Box>
