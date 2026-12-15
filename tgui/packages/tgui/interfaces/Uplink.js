@@ -71,7 +71,7 @@ const ActionContractPool = (props) => {
                 <Box>{contract.description}</Box>
                 <Box mt={0.5} color="label">
                   Цель: {contract.target_name} · {contract.target_role}
-                  {' · '}Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
+                  {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
                 </Box>
                 {contract.contract_type === 'steal_item' && (
                   <Box mt={0.5} color="label">
@@ -216,14 +216,14 @@ const ReputationDossier = (props) => {
         <Box color="label">Автор адаптации: {profile?.author || 'motespeck'}</Box>
         <Box color="label">Репутация: {profile?.reputation || 0}</Box>
         <Box color="label">Уровень: {profile?.threat_label || 'Нет подтверждённых признаков'}</Box>
-        <Box color="label">Доступно ТК: {profile?.available_tc || 0}</Box>
+        <Box color="label">Доступно CR: {profile?.available_tc || 0}</Box>
         <Box mt={1}>{nextText}</Box>
       </Section>
       <Section title="Статистика">
         <Stack>
           <Box mr={2}>Выполнено контракты: {profile?.completed_goals || 0}</Box>
-          <Box mr={2}>Получено ТК: {profile?.earned_tc || 0}</Box>
-          <Box>Потрачено ТК: {profile?.spent_tc || 0}</Box>
+          <Box mr={2}>Получено CR: {profile?.earned_tc || 0}</Box>
+          <Box>Потрачено CR: {profile?.spent_tc || 0}</Box>
         </Stack>
         <Box mt={1} color={profile?.quality_score >= 90 ? 'good' : 'label'}>
           Качество работы: {profile?.quality_score || 0}/100
@@ -373,7 +373,7 @@ const ReputationDossier = (props) => {
             <Box mt={0.5} color="label">
               Где взять: {contract.location}
               {contract.dropoff_location && <> · Пункт передачи: {contract.dropoff_location}</>}
-              {' · '}Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
+              {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
             </Box>
           </Section>
         ))}
