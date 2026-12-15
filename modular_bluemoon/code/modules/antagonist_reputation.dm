@@ -18,6 +18,9 @@
 	var/datum/weakref/required_owner_ref
 	var/theft_completed = FALSE
 	var/quality_grade = "Стандарт"
+	var/required_zone
+	var/required_damage_type
+	var/required_damage = 0
 
 /datum/traitor_reputation_contract/proc/Initialize(contract_id_input, title_input, description_input, required_item_input, reward_tc_input, reputation_reward_input)
 	contract_id = contract_id_input
@@ -261,113 +264,108 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		generate_contract(template)
 
 /datum/traitor_reputation_system/proc/generate_action_contract_pool()
+	for(var/datum/traitor_reputation_contract/old_contract as anything in contract_pool)
+		qdel(old_contract)
 	contract_pool.Cut()
+	var/datum/antagonist/traitor/owning_antag = get_owner()
 	var/list/targets = list()
 	for(var/mob/living/carbon/human/target as anything in GLOB.human_list)
 		if(QDELETED(target) || target.stat == DEAD || !target.mind || !target.client)
 			continue
-		if(target.mind == get_owner()?.owner)
+		if(target.mind == owning_antag?.owner)
 			continue
 		if(target.mind.antag_datums.len)
 			continue
 		targets += target
 	if(!length(targets))
 		return
-	var/list/pool_types = list(
-		"steal_id",
-		"break_arm",
-		"steal_pda",
-		"steal_headset",
-		"steal_backpack",
-		"break_leg",
-		"knock_out",
+	var/list/generated_contracts = list()
+	var/list/body_zones = list(
+		list("zone" = BODY_ZONE_HEAD, "name" = "головы"),
+		list("zone" = BODY_ZONE_CHEST, "name" = "груди"),
+		list("zone" = BODY_ZONE_PRECISE_GROIN, "name" = "паха"),
+		list("zone" = BODY_ZONE_L_ARM, "name" = "левой руки"),
+		list("zone" = BODY_ZONE_R_ARM, "name" = "правой руки"),
+		list("zone" = BODY_ZONE_L_LEG, "name" = "левой ноги"),
+		list("zone" = BODY_ZONE_R_LEG, "name" = "правой ноги"),
 	)
-	for(var/i = 1, i <= length(pool_types), i++)
-		var/mob/living/carbon/human/target = pick(targets)
-		var/event_type = pool_types[i]
-		var/datum/traitor_reputation_contract/contract = new
-		contract.contract_id = REF(src) + "-pool-[world.time]-[i]-[rand(1, 999999)]"
-		contract.contract_type = event_type
-		contract.target_ref = WEAKREF(target)
-		contract.target_name = target.real_name
-		contract.target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
-		contract.target_role = target.mind.assigned_role?.title || "экипаж"
-		switch(event_type)
-			if("steal_id")
-				var/obj/item/card/id/id_card = target.get_item_by_slot(ITEM_SLOT_ID)?.GetID()
-				if(!id_card)
-					contract.description = "Выберите подходящую цель для перехвата служебного документа."
-					continue
-				contract.required_item_ref = WEAKREF(id_card)
-				contract.required_item_name = "ID-карта [target.real_name]"
-				contract.required_item_owner_name = target.real_name
-				contract.required_owner_ref = WEAKREF(target)
-				contract.title = "Перехват удостоверения"
-				contract.description = "Украдите и сохраните у себя действующую ID-карту [target.real_name]."
-				contract.reward_tc = 4
-				contract.reputation_reward = 70
-			if("break_arm")
-				contract.title = "Физическое давление"
-				contract.description = "Причините перелом руки [target.real_name]. Это должно выглядеть как одиночная RP-ситуация, не массовое избиение."
-				contract.reward_tc = 5
-				contract.reputation_reward = 90
-				contract.required_owner_ref = WEAKREF(target)
-			if("steal_pda")
-				var/obj/item/modular_computer/pda/pda
-				for(var/obj/item/modular_computer/pda/candidate as anything in target.get_all_contents())
-					pda = candidate
-					break
-				if(!pda)
-					contract.description = "Выберите подходящую цель с переносным КПК."
-					continue
-				contract.required_item_ref = WEAKREF(pda)
-				contract.required_item_name = "КПК [target.real_name]"
-				contract.required_item_owner_name = target.real_name
-				contract.required_owner_ref = WEAKREF(target)
-				contract.title = "Перехват личного КПК"
-				contract.description = "Украдите КПК [target.real_name] и сохраните его у себя."
-				contract.reward_tc = 4
-				contract.reputation_reward = 75
-			if("steal_headset")
-				var/obj/item/headset = target.get_item_by_slot(ITEM_SLOT_EARS_LEFT) || target.get_item_by_slot(ITEM_SLOT_EARS_RIGHT)
-				if(!headset)
-					contract.description = "Выберите подходящую цель с гарнитурой."
-					continue
-				contract.required_item_ref = WEAKREF(headset)
-				contract.required_item_name = "Гарнитура [target.real_name]"
-				contract.required_item_owner_name = target.real_name
-				contract.required_owner_ref = WEAKREF(target)
-				contract.title = "Кража гарнитуры"
-				contract.description = "Украдите гарнитуру [target.real_name] и сохраните её у себя."
-				contract.reward_tc = 3
-				contract.reputation_reward = 55
-			if("steal_backpack")
-				var/obj/item/backpack = target.get_item_by_slot(ITEM_SLOT_BACK)
-				if(!backpack)
-					contract.description = "Выберите подходящую цель с рюкзаком."
-					continue
-				contract.required_item_ref = WEAKREF(backpack)
-				contract.required_item_name = "Рюкзак [target.real_name]"
-				contract.required_item_owner_name = target.real_name
-				contract.required_owner_ref = WEAKREF(target)
-				contract.title = "Кража личного рюкзака"
-				contract.description = "Заберите рюкзак [target.real_name] и сохраните его у себя."
-				contract.reward_tc = 4
-				contract.reputation_reward = 65
-			if("break_leg")
-				contract.title = "Ограничить движение"
-				contract.description = "Причините цель [target.real_name] тяжёлое повреждение ноги в одиночной драке."
-				contract.reward_tc = 5
-				contract.reputation_reward = 85
-				contract.required_owner_ref = WEAKREF(target)
-			if("knock_out")
-				contract.title = "Вынести из строя"
-				contract.description = "Оглушите [target.real_name] в прямой схватке и удержите без летального исхода."
-				contract.reward_tc = 6
-				contract.reputation_reward = 100
-				contract.required_owner_ref = WEAKREF(target)
-		contract.location = "Станция"
-		contract_pool += contract
+	var/list/damage_profiles = list(
+		list("type" = BRUTE, "label" = "Удар", "name" = "ударного урона"),
+		list("type" = BURN, "label" = "Ожог", "name" = "ожогового урона"),
+		list("type" = STAMINA, "label" = "Выносливость", "name" = "урона выносливости"),
+	)
+	var/list/damage_thresholds = list(5, 10, 15)
+	var/contract_index = 0
+	for(var/mob/living/carbon/human/target as anything in shuffle(targets))
+		var/datum/job/target_job = SSjob.GetJob(target.mind.assigned_role)
+		var/target_role = target_job?.title || target.mind.assigned_role || "экипаж"
+		var/target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
+		for(var/obj/item/item as anything in target.GetAllContents())
+			if(QDELETED(item))
+				continue
+			contract_index++
+			var/datum/traitor_reputation_contract/theft_contract = new
+			theft_contract.contract_id = REF(src) + "-pool-[world.time]-[contract_index]-[rand(1, 999999)]"
+			theft_contract.contract_type = "steal_item"
+			theft_contract.target_ref = WEAKREF(target)
+			theft_contract.target_name = target.real_name
+			theft_contract.target_species = target_species
+			theft_contract.target_role = target_role
+			theft_contract.required_item_ref = WEAKREF(item)
+			theft_contract.required_item_name = item.name
+			theft_contract.required_item_owner_name = target.real_name
+			theft_contract.required_owner_ref = WEAKREF(target)
+			theft_contract.title = "Изъятие: [item.name]"
+			theft_contract.description = "Незаметно заберите [item.name] у [target.real_name] и сохраните предмет."
+			theft_contract.reward_tc = 3
+			theft_contract.reputation_reward = 55
+			theft_contract.location = "Станция"
+			generated_contracts += theft_contract
+
+		for(var/list/body_zone as anything in body_zones)
+			for(var/list/damage_profile as anything in damage_profiles)
+				for(var/damage_threshold in damage_thresholds)
+					contract_index++
+					var/datum/traitor_reputation_contract/damage_contract = new
+					damage_contract.contract_id = REF(src) + "-pool-[world.time]-[contract_index]-[rand(1, 999999)]"
+					damage_contract.contract_type = "injure_zone"
+					damage_contract.target_ref = WEAKREF(target)
+					damage_contract.target_name = target.real_name
+					damage_contract.target_species = target_species
+					damage_contract.target_role = target_role
+					damage_contract.required_zone = body_zone["zone"]
+					damage_contract.required_damage_type = damage_profile["type"]
+					damage_contract.required_damage = damage_threshold
+					damage_contract.title = "[damage_profile["label"]]: [body_zone["name"]] — [damage_threshold]"
+					damage_contract.description = "Нанесите [damage_threshold] единиц [damage_profile["name"]] в область [body_zone["name"]] персонажа [target.real_name]. Урон суммируется только от агента."
+					damage_contract.reward_tc = 3 + round(damage_threshold / 10)
+					damage_contract.reputation_reward = 45 + (damage_threshold * 3)
+					damage_contract.location = "Станция"
+					generated_contracts += damage_contract
+
+		contract_index++
+		var/datum/traitor_reputation_contract/knockout_contract = new
+		knockout_contract.contract_id = REF(src) + "-pool-[world.time]-[contract_index]-[rand(1, 999999)]"
+		knockout_contract.contract_type = "knock_out"
+		knockout_contract.target_ref = WEAKREF(target)
+		knockout_contract.target_name = target.real_name
+		knockout_contract.target_species = target_species
+		knockout_contract.target_role = target_role
+		knockout_contract.title = "Вывести из строя: [target.real_name]"
+		knockout_contract.description = "Оглушите [target.real_name] в прямом столкновении, не убивая цель."
+		knockout_contract.reward_tc = 5
+		knockout_contract.reputation_reward = 85
+		knockout_contract.location = "Станция"
+		generated_contracts += knockout_contract
+
+	shuffle_inplace(generated_contracts)
+	var/selected_contracts = 0
+	for(var/datum/traitor_reputation_contract/contract as anything in generated_contracts)
+		if(selected_contracts < 50)
+			contract_pool += contract
+			selected_contracts++
+		else
+			qdel(contract)
 
 /datum/traitor_reputation_system/proc/activate_contract(contract_id)
 	if(length(active_contracts) >= 3)
@@ -379,6 +377,14 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			break
 	if(!contract)
 		return FALSE
+	var/mob/living/carbon/human/target = contract.target_ref?.resolve()
+	if(!target || target.stat == DEAD)
+		return FALSE
+	if(contract.contract_type == "steal_item")
+		var/obj/item/required_item = contract.required_item_ref?.resolve()
+		var/mob/living/carbon/human/required_owner = contract.required_owner_ref?.resolve()
+		if(!required_item || !required_owner || !(required_item in required_owner.GetAllContents()))
+			return FALSE
 	contract_pool -= contract
 	active_contracts += contract
 	new /datum/traitor_reputation_action_tracker(contract, src)
@@ -431,19 +437,21 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	return FALSE
 
 /datum/traitor_reputation_system/proc/spawn_pvp_contract()
+	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	var/mob/living/owner_mob = owner_mind?.current
+	if(!owner_mob)
+		return FALSE
 	if(!pvp_events_enabled())
-		to_chat(get_owner()?.owner?.current, span_warning("PVP-досье недоступно в текущем режиме."))
+		to_chat(owner_mob, span_warning("PVP-досье недоступно в текущем режиме."))
 		return FALSE
 	if(!can_spawn_repeated_event("pvp_contract"))
-		to_chat(get_owner()?.owner?.current, span_warning("Лимит PVP-досье на эту смену исчерпан."))
+		to_chat(owner_mob, span_warning("Лимит PVP-досье на эту смену исчерпан."))
 		return FALSE
 	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
 		if(active_contract.contract_type == "pvp_contract")
-			to_chat(get_owner()?.owner?.current, span_warning("Активное PVP-досье уже получено."))
+			to_chat(owner_mob, span_warning("Активное PVP-досье уже получено."))
 			return FALSE
-	var/datum/antagonist/traitor/owner = get_owner()
-	if(!owner?.owner?.current)
-		return FALSE
 	var/list/targets = list()
 	for(var/mob/living/carbon/human/target as anything in GLOB.human_list)
 		if(QDELETED(target) || target.stat == DEAD || !target.mind || !target.client)
@@ -454,11 +462,12 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			continue
 		targets += target
 	if(!length(targets))
-		to_chat(owner.owner.current, span_warning("Для PVP-досье сейчас нет подходящей цели."))
+		to_chat(owner_mob, span_warning("Для PVP-досье сейчас нет подходящей цели."))
 		return FALSE
 	var/mob/living/carbon/human/target = pick(targets)
 	var/target_species_name = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
-	var/target_role_name = target.mind.assigned_role?.title || "экипаж"
+	var/datum/job/target_job = SSjob.GetJob(target.mind.assigned_role)
+	var/target_role_name = target_job?.title || target.mind.assigned_role || "экипаж"
 	var/list/target_slots = list(
 		ITEM_SLOT_OCLOTHING,
 		ITEM_SLOT_ICLOTHING,
@@ -481,9 +490,9 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		if(equipment)
 			target_items += equipment
 	if(!length(target_items))
-		target_items += target.get_held_items()
+		target_items += target.GetAllContents()
 	if(!length(target_items))
-		to_chat(owner.owner.current, span_warning("На цели нет подходящей вещи для PVP-досье."))
+		to_chat(owner_mob, span_warning("На цели нет подходящей вещи для PVP-досье."))
 		return FALSE
 	var/obj/item/required_item = pick(target_items)
 	var/datum/traitor_reputation_contract/contract = new
@@ -504,8 +513,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	active_contracts += contract
 	register_repeated_event("pvp_contract")
 	new /datum/traitor_reputation_kill_tracker(target, src, contract)
-	to_chat(owner.owner.current, span_notice("Цель PVP-досье получена: [contract.target_name], [contract.target_role]."))
-	owner.owner.current.playsound_local(owner.owner.current, 'sound/machines/uplinkpurchase.ogg', 50, FALSE)
+	to_chat(owner_mob, span_notice("Цель PVP-досье получена: [contract.target_name], [contract.target_role]."))
+	owner_mob.playsound_local(owner_mob, 'sound/machines/uplinkpurchase.ogg', 50, FALSE)
 	SStgui.update_uis(owner.uplink)
 	return TRUE
 
@@ -520,7 +529,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	if(!contract)
 		return FALSE
 	var/obj/item/turned_in
-	for(var/obj/item/item as anything in user.get_all_contents())
+	for(var/obj/item/item as anything in user.GetAllContents())
 		if(istype(item, contract.required_item))
 			turned_in = item
 			break
@@ -621,10 +630,11 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 				continue
 			if(candidate.mind.antag_datums.len)
 				continue
+			var/datum/job/candidate_job = SSjob.GetJob(candidate.mind.assigned_role)
 			recruit_candidates += list(list(
 				"ref" = REF(candidate),
 				"name" = candidate.real_name,
-				"role" = candidate.mind.assigned_role?.title || "экипаж",
+				"role" = candidate_job?.title || candidate.mind.assigned_role || "экипаж",
 			))
 	var/threat_label = "Нет подтверждённых признаков"
 	if(current_tier)
@@ -674,6 +684,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/weakref/contract_ref
 	var/datum/weakref/required_item_ref
 	var/last_attacker_ckey
+	var/damage_progress = 0
 
 /datum/traitor_reputation_action_tracker/New(datum/traitor_reputation_contract/contract, datum/traitor_reputation_system/system)
 	. = ..()
@@ -685,6 +696,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_target_damage))
 		RegisterSignal(target, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_target_attacker_set))
 		RegisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS, PROC_REF(on_target_unconscious))
+		RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_target_death))
+		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
 	var/obj/item/required_item = contract.required_item_ref?.resolve()
 	if(required_item)
 		required_item_ref = WEAKREF(required_item)
@@ -696,6 +709,7 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		UnregisterSignal(target, COMSIG_MOB_APPLY_DAMAGE)
 		UnregisterSignal(target, COMSIG_LIVING_ATTACKER_SET)
 		UnregisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS)
+		UnregisterSignal(target, list(COMSIG_LIVING_DEATH, COMSIG_PARENT_QDELETING))
 	var/obj/item/required_item = required_item_ref?.resolve()
 	if(required_item)
 		UnregisterSignal(required_item, COMSIG_ITEM_PICKUP)
@@ -715,7 +729,15 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
-	if(!contract || last_attacker_ckey != owner?.owner?.key)
+	var/datum/mind/owner_mind = owner?.owner
+	if(!contract || last_attacker_ckey != owner_mind?.key)
+		return
+	if(contract.contract_type == "injure_zone")
+		if(def_zone != contract.required_zone || damagetype != contract.required_damage_type || damage <= 0)
+			return
+		damage_progress += damage
+		if(damage_progress >= contract.required_damage)
+			complete_action()
 		return
 	if(damagetype != BRUTE)
 		return
@@ -731,18 +753,50 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
-	if(contract?.contract_type == "knock_out" && amount >= 30 && last_attacker_ckey == owner?.owner?.key)
+	var/datum/mind/owner_mind = owner?.owner
+	if(contract?.contract_type == "knock_out" && amount >= 30 && last_attacker_ckey == owner_mind?.key)
 		complete_action()
+
+/datum/traitor_reputation_action_tracker/proc/on_target_death(mob/living/target, gibbed)
+	SIGNAL_HANDLER
+	expire_contract()
+
+/datum/traitor_reputation_action_tracker/proc/on_target_deleted(datum/source)
+	SIGNAL_HANDLER
+	expire_contract()
+
+/datum/traitor_reputation_action_tracker/proc/expire_contract()
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	if(system && contract)
+		system.active_contracts -= contract
+		qdel(contract)
+		var/datum/antagonist/traitor/owner = system.get_owner()
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
+	qdel(src)
 
 /datum/traitor_reputation_action_tracker/proc/on_required_item_pickup(datum/source, mob/living/picker)
 	SIGNAL_HANDLER
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
-	if(!system || !contract || picker?.ckey != owner?.owner?.key)
+	var/datum/mind/owner_mind = owner?.owner
+	if(!system || !contract || !owner_mind?.key || picker?.ckey != owner_mind.key)
 		return
 	var/mob/living/carbon/human/required_owner = contract.required_owner_ref?.resolve()
-	if(required_owner && required_owner.stat == DEAD)
+	var/obj/item/required_item = required_item_ref?.resolve()
+	if(!required_owner || required_owner.stat == DEAD || !required_item || !(required_item in required_owner.GetAllContents()))
+		return
+	addtimer(CALLBACK(src, PROC_REF(confirm_required_item_pickup), picker), 0)
+
+/datum/traitor_reputation_action_tracker/proc/confirm_required_item_pickup(mob/living/picker)
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	var/obj/item/required_item = required_item_ref?.resolve()
+	if(!system || !contract || !owner_mind?.key || picker?.ckey != owner_mind.key || !required_item || !(required_item in picker.GetAllContents()))
 		return
 	contract.theft_completed = TRUE
 	complete_action()
@@ -760,10 +814,11 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	system.add_reputation(contract.reputation_reward)
 	system.earned_tc += contract.reward_tc
 	var/datum/antagonist/traitor/owner = system.get_owner()
+	var/datum/mind/owner_mind = owner?.owner
 	if(owner?.uplink)
 		owner.uplink.telecrystals += contract.reward_tc
 		SStgui.update_uis(owner.uplink)
-	var/mob/living/owner_mob = owner?.owner?.current
+	var/mob/living/owner_mob = owner_mind?.current
 	if(owner_mob)
 		to_chat(owner_mob, span_notice("Контракт «[contract.title]» выполнен: [contract.reputation_reward] репутации и [contract.reward_tc] ТК."))
 		var/turf/evidence_turf = get_turf(owner_mob)
@@ -837,14 +892,29 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
-	if(!contract || !owner?.owner?.key)
+	var/datum/mind/owner_mind = owner?.owner
+	if(!contract || !owner_mind?.key)
 		return
-	if(picker?.ckey != owner.owner.key)
+	if(picker?.ckey != owner_mind.key)
 		to_chat(picker, span_warning("Эта вещь числится по назначенному InteQ-досье другого агента."))
+		return
+	var/mob/living/carbon/human/target = target_ref?.resolve()
+	var/obj/item/required_item = required_item_ref?.resolve()
+	if(!target || !required_item || !(required_item in target.GetAllContents()))
+		return
+	addtimer(CALLBACK(src, PROC_REF(confirm_required_item_pickup), picker), 0)
+
+/datum/traitor_reputation_kill_tracker/proc/confirm_required_item_pickup(mob/living/picker)
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	var/obj/item/required_item = required_item_ref?.resolve()
+	if(!contract || !owner_mind?.key || picker?.ckey != owner_mind.key || !required_item || !(required_item in picker.GetAllContents()))
 		return
 	contract.theft_completed = TRUE
 	to_chat(picker, span_notice("Предмет [contract.required_item_name] изъят с владельца [contract.required_item_owner_name]. Ликвидируйте цель, чтобы закрыть досье."))
-	var/mob/living/owner_mob = owner.owner.current
+	var/mob/living/owner_mob = owner_mind.current
 	if(owner_mob)
 		owner_mob.playsound_local(owner_mob, 'sound/machines/terminal_off.ogg', 40, FALSE)
 		if(owner.uplink)
@@ -858,22 +928,37 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		qdel(src)
 		return
 	var/datum/antagonist/traitor/owner = system.get_owner()
-	if(!owner?.owner?.key || target.lastattackerckey != owner.owner.key)
+	var/datum/mind/owner_mind = owner?.owner
+	var/mob/living/owner_mob = owner_mind?.current
+	if(!owner_mind?.key || !owner_mob || target.lastattackerckey != owner_mind.key)
+		system.active_contracts -= contract
+		qdel(contract)
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
 		qdel(src)
 		return
 	if(!contract.theft_completed)
-		to_chat(owner.owner.current, span_warning("PVP-досье не завершено: сначала украдите [contract.required_item_name] с цели [contract.required_item_owner_name]."))
+		to_chat(owner_mob, span_warning("PVP-досье не завершено: сначала украдите [contract.required_item_name] с цели [contract.required_item_owner_name]."))
+		system.active_contracts -= contract
+		qdel(contract)
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
+		qdel(src)
 		return
 	var/obj/item/required_item = contract.required_item_ref?.resolve()
 	var/item_in_agent = FALSE
 	if(required_item)
-		for(var/obj/item/owned_item as anything in owner.owner.current.get_all_contents())
+		for(var/obj/item/owned_item as anything in owner_mob.GetAllContents())
 			if(owned_item == required_item)
 				item_in_agent = TRUE
 				break
 	if(!item_in_agent)
-		to_chat(owner.owner.current, span_warning("Вещь [contract.required_item_name] не находится у вас. Верните украденный предмет к себе."))
-		contract.theft_completed = FALSE
+		to_chat(owner_mob, span_warning("Предмет [contract.required_item_name] не был у вас при ликвидации. Досье закрыто без награды."))
+		system.active_contracts -= contract
+		qdel(contract)
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
+		qdel(src)
 		return
 	system.active_contracts -= contract
 	system.completed_goals += 1
@@ -897,11 +982,9 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	system.quality_contracts += 1
 	system.quality_score = round(((system.quality_score * (system.quality_contracts - 1)) + (witness_free ? 100 : 75)) / system.quality_contracts)
 	system.earned_tc += quality_tc
-	var/datum/antagonist/traitor/owner = system.get_owner()
 	if(owner?.uplink)
 		owner.uplink.telecrystals += quality_tc
 		SStgui.update_uis(owner.uplink)
-	var/mob/living/owner_mob = owner?.owner?.current
 	if(owner_mob)
 		owner_mob.playsound_local(owner_mob, 'sound/machines/uplinkpurchase.ogg', 50, FALSE)
 		to_chat(owner_mob, span_notice("PVP-досье выполнено с оценкой «[quality_grade]»: [quality_reputation] репутации и [quality_tc] ТК."))

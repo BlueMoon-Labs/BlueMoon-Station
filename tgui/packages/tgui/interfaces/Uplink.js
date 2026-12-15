@@ -332,8 +332,11 @@ const ReputationDossier = (props) => {
             key={contract.contract_id}
             title={contract.title}
             buttons={
-              contract.contract_type === 'pvp_contract'
-                ? <Button icon="crosshairs" disabled content="Цель назначена" />
+              contract.contract_type !== 'item_retrieval'
+                ? <Button
+                  icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
+                  disabled
+                  content={contract.contract_type === 'pvp_contract' ? 'Цель назначена' : 'Выполняется'} />
                 : <Button
                   icon="check"
                   onClick={() => act('traitor_reputation_action', {
