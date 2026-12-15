@@ -56,6 +56,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/earned_tc = 0
 	var/spent_tc = 0
 	var/completed_goals = 0
+	var/recruited_agents = 0
 	var/quality_score = 0
 	var/quality_contracts = 0
 	var/threat_level = "neutral"
@@ -239,12 +240,17 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return TRUE
 
 /datum/traitor_reputation_system/proc/offer_recruitment(mob/living/user, mob/living/carbon/human/target)
-	if(!target?.mind)
+	if(!target?.mind || target.stat == DEAD || target.mind.antag_datums.len)
 		return
 	to_chat(target, span_warning("Вам поступило предложение скрытого сотрудничества с InteQ."))
 	if(tgui_alert(target, "Присоединиться к агентам InteQ?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
 		return
-	target.mind.add_antag_datum(/datum/antagonist/traitor)
+	if(QDELETED(target) || !target.mind || target.stat == DEAD || target.mind.antag_datums.len)
+		return
+	var/datum/antagonist/traitor/recruited_agent = target.mind.add_antag_datum(/datum/antagonist/traitor)
+	if(!recruited_agent)
+		return
+	recruited_agents++
 	to_chat(user, span_notice("Контакт [target.real_name] принял предложение InteQ."))
 
 /datum/traitor_reputation_system/proc/activate_evac_priority(mob/living/user)
@@ -298,7 +304,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!length(targets))
 		return
 	var/list/generated_contracts = list()
-	var/static/list/theft_relic_types = typecacheof(HK47_THEFT_RELICS)
 	var/list/body_zones = list(
 		list("zone" = BODY_ZONE_HEAD, "name" = "головы"),
 		list("zone" = BODY_ZONE_CHEST, "name" = "груди"),
@@ -320,7 +325,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/target_role = target_job?.title || target.mind.assigned_role || "экипаж"
 		var/target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
 		for(var/obj/item/item as anything in target.GetAllContents())
-			if(QDELETED(item) || !is_type_in_typecache(item, theft_relic_types))
+			if(QDELETED(item))
 				continue
 			contract_index++
 			var/datum/traitor_reputation_contract/theft_contract = new
@@ -1111,3 +1116,28 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(owner.uplink)
 			SStgui.update_uis(owner.uplink)
 	startExitSequence(src)
+
+/datum/objective/inteq
+	name = "Задание InteQ"
+
+/datum/objective/inteq/complete_contracts
+	name = "Выполнить 20 контрактов"
+	explanation_text = "Выполните 20 контрактов InteQ."
+	target_amount = 20
+
+/datum/objective/inteq/complete_contracts/check_completion()
+	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
+	if(!agent?.reputation_system)
+		return FALSE
+	return agent.reputation_system.completed_goals >= target_amount
+
+/datum/objective/inteq/recruit_agent
+	name = "Завербовать агента"
+	explanation_text = "Завербуйте одного члена экипажа в InteQ."
+	target_amount = 1
+
+/datum/objective/inteq/recruit_agent/check_completion()
+	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
+	if(!agent?.reputation_system)
+		return FALSE
+	return agent.reputation_system.recruited_agents >= target_amount

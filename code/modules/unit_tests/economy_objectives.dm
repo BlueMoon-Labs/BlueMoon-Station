@@ -371,7 +371,7 @@
 	SSmarket.refund_auction_bid(lot)
 	TEST_ASSERT_EQUAL(objective.drained, 800, "Перебитая ставка самого главы сняла выкачанное антагонистом")
 
-/// Задания предателя: при шансе 100 в Лайте только мирные экономические цели без повторов, в Харде выпадают и остальные, при шансе 0 - ни одной.
+/// Обычные цели предателя заменены заданиями InteQ; генератор экономических целей отдельно проверяется ниже.
 /datum/unit_test/economy_objectives/forge/Run()
 	var/datum/antag_opt_in_test_world/world_state = allocate(/datum/antag_opt_in_test_world)
 	world_state.set_hard_round(src)
@@ -383,6 +383,10 @@
 	head_body.account_id = head_account.account_id
 	world_state.set_crew(list(traitor.mind, head))
 	traitor.mind.assigned_role = "Cargo Technician"
+	var/list/inteq_objective_types = list(
+		/datum/objective/inteq/recruit_agent,
+		/datum/objective/inteq/complete_contracts,
+	)
 	var/list/light_types = list(/datum/objective/economy/hoard, /datum/objective/economy/stock_profit)
 	SSeconomy.settings.traitor_econ_objective_chance = 100
 	GLOB.round_type = ROUNDTYPE_DYNAMIC_LIGHT
@@ -401,15 +405,26 @@
 	for(var/datum/objective/objective as anything in antag.objectives)
 		if(istype(objective, /datum/objective/escape))
 			continue
-		TEST_ASSERT(objective.type in light_types, "В Лайте выдано [objective.type]")
+		TEST_ASSERT(objective.type in inteq_objective_types, "В Лайте выдано стандартное задание [objective.type]")
 		TEST_ASSERT(!(objective.type in forged), "Повтор цели [objective.type]")
 		TEST_ASSERT(length(objective.explanation_text), "Цель без текста")
 		forged += objective.type
-	TEST_ASSERT_EQUAL(length(forged), min(CONFIG_GET(number/traitor_objectives_amount), length(light_types)), "Задания не экономические")
-	var/with_progress = 0
-	for(var/list/entry as anything in antag.get_objectives())
-		with_progress += !!findtext(entry["explanation"], "Сейчас:")
-	TEST_ASSERT_EQUAL(with_progress, length(forged), "Окно антага не показывает прогресс экономических целей")
+	TEST_ASSERT(locate(/datum/objective/escape) in antag.objectives, "Стандартная цель выхода не выдана")
+	TEST_ASSERT_EQUAL(length(forged), min(CONFIG_GET(number/traitor_objectives_amount), length(inteq_objective_types)), "Не выдано нужное число заданий InteQ")
+	var/datum/objective/inteq/complete_contracts/contracts_objective = locate(/datum/objective/inteq/complete_contracts) in antag.objectives
+	var/datum/objective/inteq/recruit_agent/recruit_objective = locate(/datum/objective/inteq/recruit_agent) in antag.objectives
+	if(contracts_objective)
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание на 20 выполнений засчитано заранее")
+		antag.reputation_system.completed_goals = 19
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано до 20 выполнений")
+		antag.reputation_system.completed_goals = 20
+		TEST_ASSERT(contracts_objective.check_completion(), "Задание не засчитано после 20 выполнений")
+		antag.reputation_system.completed_goals = 0
+	if(recruit_objective)
+		TEST_ASSERT(!recruit_objective.check_completion(), "Задание на привлечение агента засчитано заранее")
+		antag.reputation_system.recruited_agents = 1
+		TEST_ASSERT(recruit_objective.check_completion(), "Задание не засчитано после привлечения агента")
+		antag.reputation_system.recruited_agents = 0
 	QDEL_LIST(antag.objectives)
 	traitor.mind.remove_antag_datum(/datum/antagonist/traitor)
 	for(var/kind in saved_weights)
