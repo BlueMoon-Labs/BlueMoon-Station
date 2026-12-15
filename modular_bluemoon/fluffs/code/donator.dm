@@ -2929,3 +2929,9 @@
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/cloak/cybersun/civil/officer
 	ckeywhitelist = list("enc1:3v7JnHUthgoR9ZOfAQw5RmMUvLrkm002wHyleLErReakybTNcwbF5Q", "enc1:RCcUFgLpx8dSqmUPoksWLu6VALcVZmaB7FrX0nUiZCMUjJKy", "enc1:ITtYNtuASw_0HXgoFwemYkiIpiW7TNe7YsgeCOop_cwRkjs")
+
+/datum/gear/donator/bm/npc_label_hat
+	name = "NPC label hat"
+	slot = ITEM_SLOT_HEAD
+	path = /obj/item/clothing/head/donator/bm/npc_label_hat
+	ckeywhitelist = list("freakowo")

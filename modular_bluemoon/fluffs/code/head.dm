@@ -849,3 +849,159 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	flags_inv = HIDEFACIALHAIR|HIDEFACE|HIDEEYES|HIDEEARS|HIDEHAIR|HIDESNOUT
+
+/obj/item/clothing/head/donator/bm/npc_label_hat
+	name = "NPC label hat"
+	desc = "Шляпа с большой надписью в стиле NPC. Кнопка действия меняет надпись, вторая — цвет: статичный или радужный перелив. Alt-клик открывает выбор цвета. В лодауте можно задать своё название и описание."
+	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
+	icon_state = "text_hey"
+	item_state = "that"
+	actions_types = list(
+		/datum/action/item_action/npc_label_hat,
+		/datum/action/item_action/npc_hat_color,
+	)
+	var/list/label_states = list(
+		"Hey" = "text_hey",
+		"Huh" = "text_huh",
+		"UwU" = "text_uwu",
+		"OwO" = "text_owo",
+		"Kill" = "text_kill",
+		"Rape" = "text_rape",
+		"Heal" = "text_heal",
+	)
+	var/static_color = "#FFCC00"
+	var/display_color = "#FFCC00"
+	var/rainbow_active = FALSE
+	var/rainbow_angle = 0
+	var/rainbow_timer_id
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/Destroy()
+	stop_rainbow_timer()
+	return ..()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(rainbow_active && (slot & ITEM_SLOT_HEAD))
+		start_rainbow_timer()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/dropped(mob/user, silent = FALSE)
+	. = ..()
+	stop_rainbow_timer()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/update_overlays()
+	. = ..()
+	var/state = "[icon_state]-1"
+	if(!icon_exists(icon, state))
+		return
+	var/mutable_appearance/label = mutable_appearance(icon, state)
+	label.color = display_color
+	. += label
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(isinhands || !used_state)
+		return
+	var/state = "[used_state]-1"
+	if(!icon_exists(icon_file, state))
+		return
+	var/mutable_appearance/label = mutable_appearance(icon_file, state)
+	label.color = display_color
+	. += label
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/update_hat_icons()
+	update_icon()
+	if(ishuman(loc))
+		var/mob/living/carbon/human/wearer = loc
+		if(wearer.head == src)
+			wearer.update_inv_head()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/set_display_color(new_color)
+	display_color = new_color
+	update_hat_icons()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/start_rainbow_timer()
+	if(rainbow_timer_id)
+		return
+	rainbow_tick()
+	rainbow_timer_id = addtimer(CALLBACK(src, PROC_REF(rainbow_tick)), 0.1 SECONDS, TIMER_LOOP | TIMER_STOPPABLE)
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/stop_rainbow_timer()
+	if(rainbow_timer_id)
+		deltimer(rainbow_timer_id)
+		rainbow_timer_id = null
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/rainbow_tick()
+	if(!rainbow_active || QDELETED(src))
+		return
+	rainbow_angle = (rainbow_angle + 15) % 360
+	set_display_color(HSVtoRGB(hsv(AngleToHue(rainbow_angle), 255, 255)))
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/stop_rainbow()
+	rainbow_active = FALSE
+	stop_rainbow_timer()
+	set_display_color(static_color)
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/start_rainbow()
+	if(rainbow_active)
+		return
+	rainbow_active = TRUE
+	if(ishuman(loc))
+		var/mob/living/carbon/human/wearer = loc
+		if(wearer.head == src)
+			start_rainbow_timer()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/change_label(mob/user)
+	var/choice = tgui_input_list(user, "Выберите надпись на шляпе.", "Надпись на шляпе", label_states)
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	var/new_state = label_states[choice]
+	if(!new_state || new_state == icon_state)
+		return
+	icon_state = new_state
+	update_hat_icons()
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/choose_color(mob/user)
+	var/choice = tgui_input_list(user, "Выберите режим цвета.", "Цвет шляпы", list("Статичный цвет", "Радужный перелив"))
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	if(choice == "Радужный перелив")
+		if(rainbow_active)
+			stop_rainbow()
+		else
+			start_rainbow()
+		return
+	var/new_color = tgui_input_color(user, "Выберите цвет шляпы.", "Цвет шляпы", static_color)
+	if(!new_color || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	if(rainbow_active)
+		stop_rainbow()
+	static_color = sanitize_hexcolor(new_color, 6, TRUE, static_color)
+	set_display_color(static_color)
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/AltClick(mob/user)
+	. = ..()
+	if(. || !user?.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	choose_color(user)
+
+/datum/action/item_action/npc_label_hat
+	name = "Change label"
+
+/datum/action/item_action/npc_hat_color
+	name = "Change color"
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/ui_action_click(mob/user, action)
+	if(!user || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	if(istype(action, /datum/action/item_action/npc_label_hat))
+		change_label(user)
+		return
+	if(istype(action, /datum/action/item_action/npc_hat_color))
+		choose_color(user)
+		return
+	return ..()
