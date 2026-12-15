@@ -2,7 +2,7 @@
 	name = "Pierrot's Throat"
 	max_stages = 4
 	spread_text = "Воздушно-капельный"
-	cure_text = "Банановые продукты, особенно банановый хлеб."
+	cure_text = "Banana products, especially banana bread."
 	cures = list(/datum/reagent/consumable/banana)
 	cure_chance = 75
 	agent = "H0NI<42 Virus"

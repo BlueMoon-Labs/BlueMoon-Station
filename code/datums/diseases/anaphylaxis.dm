@@ -3,7 +3,7 @@
 	name = "Anaphylaxis"
 	desc = "Пациент переживает угрожающую жизни аллергическую реакцию и умрёт, если не лечить."
 	max_stages = 3
-	cure_text = "Эпинефрин"
+	cure_text = "Epinephrine"
 	cures = list(/datum/reagent/medicine/epinephrine)
 	cure_chance = 20
 	agent = "Аллергия"

@@ -2,7 +2,7 @@
 	form = "Condition"
 	name = "Appendicitis"
 	max_stages = 3
-	cure_text = "Хирургия"
+	cure_text = "Surgery"
 	agent = "Плохой аппендикс"
 	viable_mobtypes = list(/mob/living/carbon/human)
 	permeability_mod = 1

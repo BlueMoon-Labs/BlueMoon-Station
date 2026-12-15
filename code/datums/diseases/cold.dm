@@ -1,7 +1,7 @@
 /datum/disease/cold
 	name = "The Cold"
 	max_stages = 3
-	cure_text = "Отдых и спейсациллин"
+	cure_text = "Rest & Spaceacillin"
 	cures = list(/datum/reagent/medicine/spaceacillin)
 	agent = "XY-rhinovirus"
 	viable_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
