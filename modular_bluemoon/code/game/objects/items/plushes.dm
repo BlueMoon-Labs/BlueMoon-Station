@@ -21,21 +21,22 @@
 	icon_state = "snow_leopard"
 	item_state = "snow_leopard"
 
+/obj/item/toy/plush/bm/black_fox
+	name = "Плюшевый чернобур"
+	desc = "Мягкий чернобур в тёмной мантии с фиолетово-золотой брошью и большим пушистым хвостом. Если сжать его, довольно урчит по-лисьи."
+	icon_state = "black_fox"
+	item_state = "black_fox"
+	squeak_override = list(
+		'sound/fox/Voice/fox_trill.ogg' = 1,
+		'sound/fox/Voice/fox_trill_2.ogg' = 1
+	)
+
 /obj/item/toy/plush/bm/velvet_moth
 	name = "Velvet Moth Plushie"
 	desc = "Пушистая ночная моль с загнутыми усиками. На тёмных бархатных крыльях вышиты алые полоски и две крошечные луны."
 	icon_state = "velvet_moth"
 	item_state = "velvet_moth"
 	squeak_override = list('modular_citadel/sound/voice/mothsqueak.ogg' = 1)
-
-/obj/item/toy/plush/bm/black_fox
-	name = "Плюшевый чернобур"
-	desc = "Мягкая игрушка в виде чёрной лисы с высокими ушами и белыми кисточками, светящимися циановыми глазами и пушистым хвостом. На ней тёмная мантия с красной полосой, оранжевой оторочкой и круглой фиолетово-золотой брошью. При сжатии игрушка тихо урчит по-лисьи — с переливчатым трелькающим окончанием."
-	icon_state = "black_fox"
-	item_state = "black_fox"
-	attack_verb = list("trilled", "yipped", "purr-nibbled")
-	squeak_override = list('modular_bluemoon/sound/plush/black_fox_purr1.ogg' = 1, 'modular_bluemoon/sound/plush/black_fox_purr2.ogg' = 1)
-	can_you_fuck_plush = FALSE // Именная игрушка по образу персонажа.
 
 /obj/item/toy/plush/bm/shark
 	name = "Shark Plushie"
