@@ -472,7 +472,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			theft_contract.description = "Незаметно заберите [item.name] у [target.real_name] и доставьте её дропподом."
 			theft_contract.reward_tc = 3
 			theft_contract.reputation_reward = 55
-			theft_contract.location = get_area(target)?.name || "Местоположение цели неизвестно"
+			var/area/theft_area = get_area(target)
+			theft_contract.location = theft_area ? theft_area.name : "Местоположение цели неизвестно"
 			if(assign_dropoff_location(theft_contract))
 				generated_contracts += theft_contract
 			else
@@ -731,7 +732,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	contract.target_name = target.real_name
 	contract.target_species = target_species_name
 	contract.target_role = target_role_name
-	contract.location = get_area(target)?.name || "Станция"
+	var/area/pvp_area = get_area(target)
+	contract.location = pvp_area ? pvp_area.name : "Станция"
 	contract.reward_tc = 6
 	contract.reputation_reward = 120
 	active_contracts += contract
