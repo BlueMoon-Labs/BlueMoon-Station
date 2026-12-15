@@ -7,7 +7,7 @@
 	infectable_biotypes = MOB_ORGANIC | MOB_MINERAL | MOB_ROBOTIC
 	process_dead = TRUE
 	stage_prob = 0.25
-	cure_text = "Сансуфентанил"
+	cure_text = "Sansufentanyl"
 	cures = list(/datum/reagent/medicine/sansufentanyl)
 	infectivity = 0
 	agent = "Квантовая запутанность"

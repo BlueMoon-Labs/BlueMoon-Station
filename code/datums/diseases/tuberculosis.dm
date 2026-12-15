@@ -3,7 +3,7 @@
 	name = "Fungal tuberculosis"
 	max_stages = 5
 	spread_text = "Воздушно-капельный"
-	cure_text = "Спейсациллин и сальбутамол"
+	cure_text = "Spaceacillin & Salbutamol"
 	cures = list(/datum/reagent/medicine/spaceacillin, /datum/reagent/medicine/salbutamol)
 	agent = "Fungal Tubercle bacillus Cosmosis"
 	viable_mobtypes = list(/mob/living/carbon/human)

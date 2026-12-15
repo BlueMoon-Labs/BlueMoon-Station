@@ -2,7 +2,7 @@
 	form = "Condition"
 	name = "Adrenal Crisis"
 	max_stages = 2
-	cure_text = "Травма"
+	cure_text = "Trauma"
 	cures = list(/datum/reagent/determination)
 	cure_chance = 10
 	agent = "Плохие надпочечники"

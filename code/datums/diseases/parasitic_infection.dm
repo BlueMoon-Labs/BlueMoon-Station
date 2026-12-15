@@ -2,7 +2,7 @@
 	form = "Parasite"
 	name = "Parasitic Infection"
 	max_stages = 4
-	cure_text = "Хирургическое удаление печени."
+	cure_text = "Surgical removal of the liver."
 	agent = "Печёночный паразит"
 	spread_text = "При употреблении сырых морепродуктов"
 	viable_mobtypes = list(/mob/living/carbon/human)
