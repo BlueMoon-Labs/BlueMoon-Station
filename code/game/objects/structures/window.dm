@@ -783,6 +783,7 @@
 	canSmoothWith = list(
 		/turf/closed/wall,
 		/turf/closed/wall/r_wall,
+		/turf/closed/wall/mineral/silver,
 		/obj/structure/falsewall,
 		/obj/structure/falsewall/brass,
 		/obj/structure/falsewall/reinforced,

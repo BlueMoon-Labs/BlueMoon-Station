@@ -22,7 +22,7 @@
 	icon = 'icons/turf/walls/silver_wall.dmi'
 	icon_state = "silver"
 	sheet_type = /obj/item/stack/sheet/mineral/silver
-	canSmoothWith = list(/turf/closed/wall/mineral/silver, /obj/structure/falsewall/silver)
+	canSmoothWith = list(/turf/closed/wall/mineral/silver, /obj/structure/falsewall/silver, /obj/structure/window/fulltile, /obj/structure/window/reinforced/fulltile, /obj/structure/window/reinforced/tinted/fulltile, /obj/structure/window/shuttle)
 
 /turf/closed/wall/mineral/diamond
 	name = "diamond wall"
