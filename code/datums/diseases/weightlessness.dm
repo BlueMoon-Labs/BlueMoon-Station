@@ -3,7 +3,7 @@
 	max_stages = 4
 	spread_text = "При контакте"
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_SKIN | DISEASE_SPREAD_CONTACT_FLUIDS
-	cure_text = "Жидкая тёмная материя"
+	cure_text = "Liquid Dark Matter"
 	cures = list(/datum/reagent/liquid_dark_matter)
 	agent = "Sub-quantum DNA Repulsion"
 	viable_mobtypes = list(/mob/living/carbon/human)

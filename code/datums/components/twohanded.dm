@@ -137,7 +137,11 @@
 	if(ismonkey(user))
 		to_chat(user, "<span class='warning'>Слишком тяжело: в обе руки не взять.</span>")
 		return
-	if(user.get_inactive_held_item())
+	var/hand_index = user.get_held_index_of_item(parent)
+	if(!hand_index)
+		hand_index = user.active_hand_index
+	var/offhand_index = user.get_inactive_hand_index(hand_index)
+	if(!offhand_index || user.get_item_for_held_index(offhand_index) || !user.has_hand_for_held_index(offhand_index))
 		if(require_twohands)
 			to_chat(user, "<span class='notice'>[parent] не удержать одной рукой!</span>")
 			user.dropItemToGround(parent, force=TRUE)
@@ -187,7 +191,7 @@
 	// Оффхенд умеет самоудаляться (equipped в не-руку) - без сигнала компонент
 	// оставался с висящей ссылкой на удалённый оффхенд.
 	RegisterSignal(offhand_item, COMSIG_PARENT_QDELETING, PROC_REF(on_offhand_deleted))
-	user.put_in_inactive_hand(offhand_item)
+	user.put_in_hand(offhand_item, offhand_index)
 
 /**
  * Unwield the two handed item

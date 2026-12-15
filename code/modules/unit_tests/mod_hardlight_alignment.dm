@@ -127,3 +127,44 @@
 	var/list/expected_values = list(expected.a, expected.b, expected.c, expected.d, expected.e, expected.f)
 	for(var/index in 1 to length(expected_values))
 		TEST_ASSERT_EQUAL(actual_values[index], expected_values[index], "Превью сохранило устаревший элемент [index] матрицы позы")
+
+/// Two separated pixels must survive in all four directions, including a 32px sprite.
+/// A repeated mask must cover both sides of a wide/tall sprite, without changing its dimensions.
+/datum/unit_test/hardlight_mask_tiled_coverage/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	var/icon/mask = icon('icons/effects/effects.dmi', "nothing")
+	mask.Scale(64, 64)
+	mask.DrawBox("#ffffff", 1, 1, 64, 64)
+	// A distinctive pixel also checks that the second tile is repeated, not stretched.
+	mask.DrawBox("#000000", 2, 2)
+	effect.pre_build_icon = mask
+	for(var/list/dims as anything in list(list(32, 32), list(64, 64), list(96, 32), list(32, 96), list(96, 96), list(128, 64)))
+		var/w = dims[1]
+		var/h = dims[2]
+		var/icon/source = new
+		for(var/direction in GLOB.cardinals)
+			var/icon/frame = icon('icons/effects/effects.dmi', "nothing")
+			frame.Scale(w, h)
+			frame.DrawBox("#808080", 2, 2)
+			frame.DrawBox("#808080", w - 1, h - 1)
+			if(w > 64)
+				frame.DrawBox("#808080", 66, 2)
+			if(h > 64)
+				frame.DrawBox("#808080", 2, 66)
+			source.Insert(frame, "", direction, 1, FALSE)
+		var/icon/projection = human.get_overlayed_icon(source, effect)
+		TEST_ASSERT_EQUAL(projection.Width(), w, "Hardlight changed source width")
+		TEST_ASSERT_EQUAL(projection.Height(), h, "Hardlight changed source height")
+		for(var/direction in GLOB.cardinals)
+			TEST_ASSERT_EQUAL(projection.GetPixel(2, 2, "", direction), "#808080", "Hardlight changed the original mask pixel")
+			TEST_ASSERT_EQUAL(projection.GetPixel(w - 1, h - 1, "", direction), "#ffffff", "Hardlight lost the far side of a sprite")
+			if(w > 64)
+				TEST_ASSERT_EQUAL(projection.GetPixel(66, 2, "", direction), "#808080", "Horizontal tile pattern is wrong")
+			if(h > 64)
+				TEST_ASSERT_EQUAL(projection.GetPixel(2, 66, "", direction), "#808080", "Vertical tile pattern is wrong")
+			var/outside = projection.GetPixel(1, 1, "", direction)
+			TEST_ASSERT(!outside || copytext(outside, 8) == "00", "Hardlight escaped the source silhouette")
+	TEST_ASSERT_EQUAL(mask.Width(), 64, "Shared mask was resized")
+	TEST_ASSERT_EQUAL(mask.Height(), 64, "Shared mask was resized")
+	TEST_ASSERT_EQUAL(mask.GetPixel(2, 2), "#000000", "Shared mask was modified")

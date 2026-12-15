@@ -869,13 +869,13 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 
 /mob/proc/swap_hand()
 	var/obj/item/held_item = get_active_held_item()
+	SEND_SIGNAL(src, COMSIG_MOB_SWAP_HANDS, held_item)
 	if(!held_item)
 		return TRUE
 	var/datum/component/two_handed/comp = held_item.GetComponent(/datum/component/two_handed)
-	if(comp)
-		if(comp.require_twohands && !calculate_emply_hand_slots())
-			to_chat(src, "<span class='warning'>Вторая рука слишком занята, удерживая [held_item].</span>")
-			return FALSE
+	if(comp && !get_next_swap_hand_index())
+		to_chat(src, "<span class='warning'>Вторая рука слишком занята, удерживая [held_item].</span>")
+		return FALSE
 	return TRUE
 
 /mob/proc/activate_hand(selhand)

@@ -954,10 +954,8 @@
 	if(dropped)
 		image_dir = SOUTH
 		if(dmg_overlay_type)
-			if(brutestate)
-				. += image('icons/mob/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER, image_dir)
-			if(burnstate)
-				. += image('icons/mob/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_0[burnstate]", -DAMAGE_LAYER, image_dir)
+			var/mob/living/carbon/donor = original_owner?.resolve()
+			add_damage_images(., wound_color_matrix(donor?.get_wound_color()), image_dir)
 
 		if(!isnull(body_markings))
 			for(var/list/marking_list in body_markings_list)
@@ -1222,13 +1220,22 @@
   */
 /obj/item/bodypart/proc/update_wounds(replaced = FALSE)
 	var/dam_mul = 1 //initial(wound_damage_multiplier)
-	// we can only have one wound per type, but remember there's multiple types
-	// we can (normally) only have one wound per type, but remember there's multiple types (smites like :B:loodless can generate multiple cuts on a limb)
-	for(var/i in wounds)
-		var/datum/wound/iter_wound = i
+	var/datum/wound/new_trauma
+	var/new_burn = NONE
+	// Перелом, порез и прокол могут совпасть на одной конечности. Порядок получения не важен.
+	for(var/datum/wound/iter_wound as anything in wounds)
 		dam_mul *= iter_wound.damage_mulitplier_penalty
+		if(iter_wound.wound_type == WOUND_BURN)
+			new_burn = max(new_burn, iter_wound.severity)
+		if(iter_wound.overlay_priority > new_trauma?.overlay_priority)
+			new_trauma = iter_wound
 
 	wound_damage_multiplier = dam_mul
+	if(new_trauma?.trauma_state != trauma_state || new_burn != wound_burn_stage)
+		trauma_state = new_trauma?.trauma_state
+		wound_burn_stage = new_burn
+		if(!QDELETED(owner))
+			owner.update_damage_overlays()
 	update_disabled()
 	update_part_wound_overlay()
 
@@ -1272,7 +1279,11 @@
 		return FALSE
 
 	var/bleed_rate = get_bleed_rate() || 0
+	var/old_bleed_icon = bleed_overlay_icon
 	if(SEND_SIGNAL(src, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY, bleed_rate) & COMPONENT_PREVENT_WOUND_OVERLAY_UPDATE)
+		if(bleed_overlay_icon != old_bleed_icon)
+			owner.update_wound_overlays()
+			return TRUE
 		return FALSE
 
 	var/new_bleed_icon = null

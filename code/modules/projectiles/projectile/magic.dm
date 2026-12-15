@@ -340,10 +340,10 @@
 /obj/item/projectile/magic/arcane_barrage
 	name = "arcane bolt"
 	icon_state = "arcane_barrage"
-	damage = 30
+	damage = 50
 	damage_type = BURN
 	nodamage = 0
-	armour_penetration = 30
+	armour_penetration = 10
 	flag = MAGIC
 	hitsound = 'sound/weapons/barragespellhit.ogg'
 

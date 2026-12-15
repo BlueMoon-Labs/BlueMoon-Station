@@ -176,6 +176,10 @@
 /obj/item/clothing/mask/proc/can_adjust_in_place(mob/user)
 	return iscarbon(user) && loc == user && (/datum/action/item_action/adjust in actions_types)
 
+/obj/item/clothing/mask/gas/syndicate/can_adjust_in_place(mob/user)
+	// После Initialize список actions_types очищен, проверяем созданное действие.
+	return iscarbon(user) && loc == user && (locate(/datum/action/item_action/adjust) in actions)
+
 // Свет: фонарик в кармане или на поясе, фонарь каски, фонарь на оружии
 
 /obj/item/flashlight/alt_attack_hand(mob/user)

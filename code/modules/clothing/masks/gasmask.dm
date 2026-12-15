@@ -87,17 +87,57 @@
 
 /obj/item/clothing/mask/gas/syndicate
 	name = "Syndicate Mask"
-	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	desc = "Плотно прилегающая тактическая маска с разъёмом для баллона. Нижнюю секцию можно сдвинуть, чтобы сделать глоток."
 	icon_state = "syndicate"
 	strip_delay = 60
 	item_state = "syndicate_gasmask"
 	w_class = WEIGHT_CLASS_SMALL
+	actions_types = list(/datum/action/item_action/adjust)
+	visor_flags_cover = MASKCOVERSMOUTH
+
+/obj/item/clothing/mask/gas/syndicate/attack_self(mob/user)
+	. = ..()
+	return adjustmask(user)
+
+/obj/item/clothing/mask/gas/syndicate/adjustmask(mob/living/user)
+	// Только надетая маска управляет баллоном, в том числе при регулировке через контекстное меню.
+	var/worn = user && user.get_item_by_slot(ITEM_SLOT_MASK) == src
+	if(user && !worn && user.incapacitated())
+		return FALSE
+	if(!mask_adjusted)
+		// При закрытии возвращаем только те флаги, которые действительно были у этой маски.
+		visor_flags = clothing_flags & (BLOCK_GAS_SMOKE_EFFECT|ALLOWINTERNALS)
+		visor_flags_inv = flags_inv & (HIDEFACE|HIDEFACIALHAIR|HIDESNOUT)
+	. = ..(worn ? user : null)
+	if(!.)
+		return
+	if(initial(item_state))
+		item_state = mask_adjusted ? "[initial(item_state)]_up" : initial(item_state)
+	if(!mask_adjusted && current_skin)
+		// При закрытии родитель сбрасывает спрайт на начальный.
+		icon_state = unique_reskin[current_skin][RESKIN_ICON_STATE]
+		if(worn)
+			update_slot_icon()
+			update_action_buttons()
+	if(user && !worn)
+		if(user.is_holding(src))
+			user.update_inv_hands()
+		update_action_buttons()
+
+/obj/item/clothing/mask/gas/syndicate/reskin_obj(mob/user)
+	. = ..()
+	if(mask_adjusted)
+		icon_state = "[icon_state]_up"
+	update_action_buttons()
+	if(ismob(loc))
+		var/mob/owner = loc
+		if(owner.is_holding(src))
+			owner.update_inv_hands()
 
 /obj/item/clothing/mask/gas/syndicate/blackcool_version
 	name = "CFIS Gasmask"
 	desc = "Tactical gasmask for Catcrin Foreign Intelligence Service operatives. The compact mask has dark glass and small filters in the front part of the mask with breath venting."
 	icon_state = "syndicate_blackcool"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/syndicate/yekitezh
 	name = "M1062"
@@ -305,7 +345,6 @@
 	item_state = "hunter"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	flags_inv = HIDEFACIALHAIR|HIDEFACE|HIDEEYES|HIDEEARS|HIDEHAIR
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/driscoll
 	name = "driscoll mask"
@@ -319,10 +358,8 @@
 	name = "CFIS Gasmask"
 	desc = "Tactical gasmask for Catcrin Foreign Intelligence Service operatives. The compact mask has dark glass and small filters in the front part of the mask with breath venting."
 	icon_state = "syndicate_blackcool"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/syndicate/ranger_gasmask
 	name = "Ranger Gasmask"
 	desc = "A specialized gas mask for special police units. It is a fairly good individual means of protection for the respiratory system, eyes, and face from toxic substances, radioactive dust, and combustion products."
 	icon_state = "ranger_gasmask"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON

@@ -1032,7 +1032,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				S = reference_list[H.dna.features[transformed_part]]
 			else
 				S = reference_list[H.dna.features[mutant_part]]
-			if(!S || S.is_not_visible(H, tauric) && !((S.mutant_part_string || transformed_part || mutant_part) in H.layers_for_apply_effect))
+			if(!S || S.is_not_visible(H, tauric) && !H.get_bodypart_effect_params(S.mutant_part_string || transformed_part || mutant_part))
 				bodyparts_to_add -= mutant_part
 
 	if(handle_digitigrade(H.bodyparts, H, tauric)) //Если хоть один бодипарт будет digi, то true. Если ни один - false

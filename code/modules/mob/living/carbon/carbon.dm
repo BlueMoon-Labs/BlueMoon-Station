@@ -114,11 +114,11 @@
 /mob/living/carbon/swap_hand(held_index)
 	. = ..()
 	if(!.)
-		var/obj/item/held_item = get_active_held_item()
-		to_chat(usr, "<span class='warning'>Your other hand is too busy holding [held_item].</span>")
-		return
+		return FALSE
 	if(!held_index)
-		held_index = (active_hand_index % held_items.len)+1
+		held_index = get_next_swap_hand_index()
+	if(!can_swap_to_hand_index(held_index))
+		return FALSE
 	var/oindex = active_hand_index
 	active_hand_index = held_index
 	if(hud_used)
@@ -129,6 +129,7 @@
 		H = hud_used.hand_slots["[held_index]"]
 		if(H)
 			H.update_icon()
+	return TRUE
 
 
 /mob/living/carbon/activate_hand(selhand) //l/r OR 1-held_items.len

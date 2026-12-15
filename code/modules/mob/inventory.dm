@@ -24,14 +24,18 @@
 
 //Finds the opposite index for the active one (eg: upper left arm will find the item in upper right arm)
 //So we're treating each "pair" of limbs as a team, so "both" refers to them
-/mob/proc/get_inactive_hand_index()
+/mob/proc/get_inactive_hand_index(hand_index = active_hand_index)
 	var/other_hand = 0
-	if(!(active_hand_index % 2))
-		other_hand = active_hand_index-1 //finding the matching "left" limb
+	if(!(hand_index % 2))
+		other_hand = hand_index - 1 //finding the matching "left" limb
 	else
-		other_hand = active_hand_index+1 //finding the matching "right" limb
+		other_hand = hand_index + 1 //finding the matching "right" limb
 	if(other_hand < 0 || other_hand > length(held_items))
-		other_hand = 0
+		// Непарная верхняя левая рука (например, третья при трёх руках) берёт ближайшую правую.
+		if(hand_index % 2)
+			other_hand = length(held_items) - (length(held_items) % 2)
+		else
+			other_hand = 0
 	return other_hand
 
 /mob/proc/get_item_for_held_index(i)
@@ -107,6 +111,34 @@
 				L = list()
 			L += i
 	return L
+
+/// Можно ли переключить активную руку на этот слот: рука существует и это не
+/// заглушка второго хвата двуручного предмета.
+/mob/proc/can_swap_to_hand_index(hand_index)
+	if(!isnum(hand_index) || hand_index < 1 || hand_index > length(held_items))
+		return FALSE
+	if(!has_hand_for_held_index(hand_index))
+		return FALSE
+	if(istype(get_item_for_held_index(hand_index), /obj/item/offhand))
+		return FALSE
+	return TRUE
+
+/// Следующая доступная рука по кругу. Возвращает 0, если переключаться некуда:
+/// например, у двуручного предмета вторая рука занята заглушкой.
+/mob/proc/get_next_swap_hand_index()
+	var/hands_count = length(held_items)
+	if(hands_count <= 1)
+		return 0
+	var/start_index = active_hand_index
+	if(start_index < 1 || start_index > hands_count)
+		start_index = 1
+	for(var/step in 1 to hands_count)
+		var/hand_index = ((start_index - 1 + step) % hands_count) + 1
+		if(hand_index == active_hand_index)
+			continue
+		if(can_swap_to_hand_index(hand_index))
+			return hand_index
+	return 0
 
 /mob/proc/get_held_index_of_item(obj/item/I)
 	return held_items.Find(I)

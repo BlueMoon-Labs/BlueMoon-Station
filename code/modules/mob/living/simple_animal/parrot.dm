@@ -1030,9 +1030,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/Polly/Initialize(mapload)
 	. = ..() // сначала регистрация в GLOB.simple_animals и выдача вербов, иначе Поли не получает AI
 	// Родитель уже выбрал случайный пол. Вселение игрока голос не меняет.
-	if(!istype(src, /mob/living/simple_animal/parrot/Polly/ghost))
-		tts_voice = gender == FEMALE ? "ru_ekaterina" : "ru_igor"
-		RegisterSignal(src, COMSIG_MOVABLE_QUEUE_BARK, PROC_REF(on_polly_speech))
+	// Призрак Полли тоже озвучивается через TTS.
+	tts_voice = gender == FEMALE ? "ru_ekaterina" : "ru_igor"
+	RegisterSignal(src, COMSIG_MOVABLE_QUEUE_BARK, PROC_REF(on_polly_speech))
 	ears = new /obj/item/radio/headset/headset_eng(src)
 	available_channels = list(":e")
 	Read_Memory()
@@ -1192,7 +1192,8 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	if(QDELETED(listener) || !listener.client || listener.audiovisual_redirect)
 		return FALSE
 	if(isobserver(listener))
-		if(!via_radio || !(listener.client.prefs.chat_toggles & CHAT_GHOSTRADIO))
+		// Радио призраки слышат по настройке чата, а местную речь — как обычный слушатель в hearers.
+		if(via_radio && !(listener.client.prefs.chat_toggles & CHAT_GHOSTRADIO))
 			return FALSE
 	else if(!isliving(listener) || listener.stat == DEAD || listener.stat == UNCONSCIOUS)
 		return FALSE
@@ -1202,7 +1203,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		return FALSE
 	if(!listener.can_hear() || listener.get_hearing_deprivation_strength() || (speech.language && !listener.has_language(speech.language)))
 		return FALSE
-	if(via_radio)
+	if(via_radio || isobserver(listener))
 		return TRUE
 	var/turf/target = get_turf(listener)
 	if(!target || target.z != speech.origin.z)
@@ -1267,8 +1268,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		clip = sound(initial(fallback.soundpath))
 		clip.frequency = BARK_DO_VARY(vocal_pitch, vocal_pitch_range)
 	var/volume = min(100, vocal_volume * (speech.yell ? BARK_YELL_VOLUME_MULTIPLIER : 1))
-	// playsound_local меняет координаты звука, поэтому у радио отдельная копия без позиции.
+	// playsound_local меняет координаты звука, поэтому у радио и призраков отдельная копия без позиции.
 	var/sound/radio_clip = LAZYLEN(speech.radio_clients) ? sound(clip) : null
+	var/sound/observer_clip
 	for(var/datum/weakref/client_ref as anything in speech.recipients)
 		var/datum/weakref/listener_ref = speech.recipients[client_ref]
 		var/mob/listener = listener_ref.resolve()
@@ -1280,6 +1282,10 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 			continue
 		if(via_radio)
 			listener.playsound_local(null, vol = volume, S = radio_clip, sound_id = "bark")
+		else if(isobserver(listener))
+			if(!observer_clip)
+				observer_clip = sound(clip)
+			listener.playsound_local(null, vol = volume, S = observer_clip, sound_id = "bark")
 		else
 			listener.playsound_local(speech.origin, vol = volume, S = clip, max_distance = audible_range + 1, distance_multiplier = 1, sound_id = "bark")
 		LAZYADD(speech.played, client_ref)

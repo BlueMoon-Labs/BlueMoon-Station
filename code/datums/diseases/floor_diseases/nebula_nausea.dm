@@ -3,7 +3,7 @@
 	desc = "Вы не можете сдержать красочную красоту космоса внутри."
 	form = "Condition"
 	agent = "Stars"
-	cure_text = "Космический очиститель"
+	cure_text = "Space cleaner"
 	cures = list(/datum/reagent/space_cleaner)
 	viable_mobtypes = list(/mob/living/carbon/human)
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_FLUIDS
@@ -82,7 +82,7 @@
 	severity = DISEASE_SEVERITY_MINOR
 	disease_flags = CURABLE
 	cures = list(/datum/reagent/water)
-	cure_text = "Вода"
+	cure_text = "Water"
 	cure_chance = 100
 
 /datum/disease/stardust_allergy/stage_act()
