@@ -74,9 +74,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("threshold" = 1000, "bonus_tc" = 13, "threat_level" = "critical", "label" = "Критическая угроза"),
 	)
 	var/static/list/contract_templates = list(
-		list("title" = "Кодовый квантовый ключ", "description" = "Достаньте рабочий мультитул из инженерной сети и доставьте его дропподом.", "location" = "Инженерный отдел", "item" = /obj/item/multitool, "tc" = 3, "rep" = 55),
-		list("title" = "Промышленные следы", "description" = "Извлеките пласталь из защищённого хранилища станции и доставьте её дропподом.", "location" = "Защищённое хранилище", "item" = /obj/item/stack/sheet/plasteel, "tc" = 5, "rep" = 85),
-		list("title" = "Архивовая распечатка ядра", "description" = "Перехватите диск ядерной аутентификации и доставьте его дропподом.", "location" = "Хранилище ядерной аутентификации", "item" = /obj/item/disk/nuclear, "tc" = 8, "rep" = 140),
+		list("title" = "Антикварный лазерный пистолет капитана", "description" = "Изымите редкий лазерный пистолет капитана и передайте его InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain, "tc" = 8, "rep" = 140),
+		list("title" = "Ручной телепортатор", "description" = "Найдите ручной телепортатор и передайте его InteQ.", "location" = "Инженерный отдел", "item" = /obj/item/hand_tele, "tc" = 7, "rep" = 120),
+		list("title" = "Многофазный энергетический пистолет", "description" = "Изымите служебный энергетический пистолет главы службы безопасности и передайте его InteQ.", "location" = "Кабинет главы службы безопасности", "item" = /obj/item/gun/energy/e_gun/hos, "tc" = 7, "rep" = 120),
 	)
 
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
@@ -298,6 +298,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!length(targets))
 		return
 	var/list/generated_contracts = list()
+	var/static/list/theft_relic_types = typecacheof(HK47_THEFT_RELICS)
 	var/list/body_zones = list(
 		list("zone" = BODY_ZONE_HEAD, "name" = "головы"),
 		list("zone" = BODY_ZONE_CHEST, "name" = "груди"),
@@ -319,7 +320,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/target_role = target_job?.title || target.mind.assigned_role || "экипаж"
 		var/target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
 		for(var/obj/item/item as anything in target.GetAllContents())
-			if(QDELETED(item))
+			if(QDELETED(item) || !is_type_in_typecache(item, theft_relic_types))
 				continue
 			contract_index++
 			var/datum/traitor_reputation_contract/theft_contract = new
