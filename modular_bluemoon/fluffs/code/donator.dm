@@ -2927,5 +2927,5 @@
 /datum/gear/donator/bm/cybersun_officer_cloak
 	name = "Cybersun Officer Cloak"
 	slot = ITEM_SLOT_NECK
-	path = /obj/item/clothing/neck/cloak/cybersun/officer
+	path = /obj/item/clothing/neck/cloak/cybersun/civil/officer
 	ckeywhitelist = list("enc1:3v7JnHUthgoR9ZOfAQw5RmMUvLrkm002wHyleLErReakybTNcwbF5Q", "enc1:RCcUFgLpx8dSqmUPoksWLu6VALcVZmaB7FrX0nUiZCMUjJKy", "enc1:ITtYNtuASw_0HXgoFwemYkiIpiW7TNe7YsgeCOop_cwRkjs")
