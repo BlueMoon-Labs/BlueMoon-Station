@@ -96,7 +96,16 @@
 		if(!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums) // гост роли и обученный персонал могут оперировать таких синтов
 			if(HAS_TRAIT(user.mind, TRAIT_GUIDED_ROBOTIC_MAINTER))
 				delay = delay * 4
-	if(do_after(user, delay, target = target))
+	var/datum/surgery_animation/motion
+	if(user?.client && delay > 0 && !QDELETED(surgery) && surgery.target == target)
+		motion = new(user, surgery, src, tool, delay * user.cached_multiplicative_actions_slowdown)
+	var/finished = do_after(user, delay, target = target)
+	QDEL_NULL(motion)
+	if(QDELETED(surgery) || QDELETED(target) || QDELETED(user))
+		if(!QDELETED(surgery))
+			surgery.step_in_progress = FALSE
+		return FALSE
+	if(finished)
 		var/prob_chance = get_chance(target, user, surgery = surgery, silent = FALSE)
 		/*
 		if(implement_type)	//this means it isn't a require hand or any item step.
@@ -124,6 +133,8 @@
 
 		if((prob(prob_chance) || (iscyborg(user) && !silicons_obey_prob)) && chem_check(target) && !try_to_fail)
 			if(success(user, target, target_zone, tool, surgery))
+				if(!isnull(incision_stage) && !QDELETED(surgery) && !QDELETED(target))
+					surgery.update_incision(incision_stage)
 				play_success_sound(user, target, target_zone, tool, surgery)
 				var/multi = (delay/SKILL_GAIN_DELAY_DIVISOR)
 				if(repeatable)
