@@ -849,3 +849,40 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	flags_inv = HIDEFACIALHAIR|HIDEFACE|HIDEEYES|HIDEEARS|HIDEHAIR|HIDESNOUT
+
+/obj/item/clothing/head/donator/bm/npc_label_hat
+	name = "NPC label hat"
+	desc = "Шляпа с большой надписью в стиле NPC. Кнопка действия меняет надпись, Alt-клик — цвет. В лодауте можно задать своё название и описание."
+	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
+	icon_state = "text_hey"
+	item_state = "that"
+	actions_types = list(/datum/action/item_action/npc_label_hat)
+	var/list/label_states = list(
+		"Hey" = "text_hey",
+		"Huh" = "text_huh",
+		"Kill" = "text_kill",
+		"Rape" = "text_rape",
+		"Heal" = "text_heal",
+	)
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/ComponentInitialize()
+	. = ..()
+	AddElement(/datum/element/polychromic, list("#FFCC00"), 1)
+
+/datum/action/item_action/npc_label_hat
+	name = "Change label"
+
+/obj/item/clothing/head/donator/bm/npc_label_hat/ui_action_click(mob/user, action)
+	if(!istype(action, /datum/action/item_action/npc_label_hat))
+		return ..()
+	if(!user || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	var/choice = tgui_input_list(user, "Выберите надпись на шляпе.", "Надпись на шляпе", label_states)
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
+		return
+	var/new_state = label_states[choice]
+	if(!new_state || new_state == icon_state)
+		return
+	icon_state = new_state
+	update_icon()
