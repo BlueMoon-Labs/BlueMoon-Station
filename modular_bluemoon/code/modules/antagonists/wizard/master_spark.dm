@@ -1,7 +1,7 @@
 // Ported from ASSCENES/DarkParadise, commit 7213335a726a667914cf175d150e4d3ef21feab1 (AGPL-3.0).
 #define MASTER_SPARK_RANGE 40
 #define MASTER_SPARK_CHARGE_TIME (1 SECONDS)
-#define MASTER_SPARK_MOB_DPS 60
+#define MASTER_SPARK_MOB_DPS 120
 #define MASTER_SPARK_OBJ_DPS 200
 #define MASTER_SPARK_THEME_DELAY (0.3 SECONDS)
 #define MASTER_SPARK_THEME_LENGTH (5.1 SECONDS)
@@ -11,7 +11,7 @@
 #define MASTER_SPARK_SEGMENT 3
 #define MASTER_SPARK_COOLDOWN (30 SECONDS)
 #define MASTER_SPARK_FIRE_DURATION (20 SECONDS)
-#define MASTER_SPARK_FIRE_STACKS 3
+#define MASTER_SPARK_FIRE_STACKS 20
 #define MASTER_SPARK_FADE_TIME (0.4 SECONDS)
 #define MASTER_SPARK_TEX_SIZE 96
 #define MASTER_SPARK_TEX_FRAMES 8
@@ -28,7 +28,7 @@ GLOBAL_DATUM(master_spark_flare, /icon)
 	limit = 1
 
 /obj/item/master_spark_card
-	name = "спеллкарта «Final Master Spark»"
+	name = "Spellcard «Final Master Spark»"
 	desc = "Сияющая карта, исписанная звёздами и формулами. От неё пахнет озоном и грибами."
 	gender = FEMALE
 	icon = 'modular_bluemoon/icons/obj/master_spark_spellcard.dmi'

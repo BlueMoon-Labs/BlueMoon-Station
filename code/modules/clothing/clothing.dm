@@ -85,6 +85,9 @@
 	// Отдельно 2 типа оверлея: один применяется на одежду, второй - на спрайт моба. Хранить нужно оба и отдельно.
 	var/list/mutable_appearance/accessory_item_overlays = list()
 	var/list/mutable_appearance/accessory_mob_overlays = list()
+	// Невидимая (полностью прозрачная) одежда не скрывает тело в проверках наготы, хотя защиту и биты покрытия сохраняет.
+	// Полупрозрачные вещи этот флаг не выставляют и считаются обычной одеждой.
+	var/transparent = FALSE
 
 /obj/item/clothing/Initialize(mapload)
 	. = ..()

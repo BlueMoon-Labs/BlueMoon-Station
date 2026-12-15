@@ -87,11 +87,52 @@
 
 /obj/item/clothing/mask/gas/syndicate
 	name = "Syndicate Mask"
-	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	desc = "Плотно прилегающая тактическая маска с разъёмом для баллона. Нижнюю секцию можно сдвинуть, чтобы сделать глоток."
 	icon_state = "syndicate"
 	strip_delay = 60
 	item_state = "syndicate_gasmask"
 	w_class = WEIGHT_CLASS_SMALL
+	actions_types = list(/datum/action/item_action/adjust)
+	visor_flags_cover = MASKCOVERSMOUTH
+
+/obj/item/clothing/mask/gas/syndicate/attack_self(mob/user)
+	. = ..()
+	return adjustmask(user)
+
+/obj/item/clothing/mask/gas/syndicate/adjustmask(mob/living/user)
+	// Только надетая маска управляет баллоном, в том числе при регулировке через контекстное меню.
+	var/worn = user && user.get_item_by_slot(ITEM_SLOT_MASK) == src
+	if(user && !worn && user.incapacitated())
+		return FALSE
+	if(!mask_adjusted)
+		// При закрытии возвращаем только те флаги, которые действительно были у этой маски.
+		visor_flags = clothing_flags & (BLOCK_GAS_SMOKE_EFFECT|ALLOWINTERNALS)
+		visor_flags_inv = flags_inv & (HIDEFACE|HIDEFACIALHAIR|HIDESNOUT)
+	. = ..(worn ? user : null)
+	if(!.)
+		return
+	if(initial(item_state))
+		item_state = mask_adjusted ? "[initial(item_state)]_up" : initial(item_state)
+	if(!mask_adjusted && current_skin)
+		// При закрытии родитель сбрасывает спрайт на начальный.
+		icon_state = unique_reskin[current_skin][RESKIN_ICON_STATE]
+		if(worn)
+			update_slot_icon()
+			update_action_buttons()
+	if(user && !worn)
+		if(user.is_holding(src))
+			user.update_inv_hands()
+		update_action_buttons()
+
+/obj/item/clothing/mask/gas/syndicate/reskin_obj(mob/user)
+	. = ..()
+	if(mask_adjusted)
+		icon_state = "[icon_state]_up"
+	update_action_buttons()
+	if(ismob(loc))
+		var/mob/owner = loc
+		if(owner.is_holding(src))
+			owner.update_inv_hands()
 
 /obj/item/clothing/mask/gas/syndicate/blackcool_version
 	name = "CFIS Gasmask"

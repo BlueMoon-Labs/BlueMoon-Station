@@ -117,6 +117,7 @@
 	var/dir_recoil_amp = 10
 
 	var/can_shoot_yourself = TRUE
+	var/mouth_shot_time_multiplier = 1
 
 /obj/item/gun/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/toggle_firemode))
@@ -910,7 +911,7 @@
 
 	busy_action = TRUE
 
-	if(!bypass_timer && (!do_mob(user, target, time_to_kill) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
+	if(!bypass_timer && (!do_mob(user, target, time_to_kill * mouth_shot_time_multiplier) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
 		if(user)
 			if(user == target)
 				user.visible_message(span_notice("[user] решил[user.ru_a()] не стрелять."))

@@ -679,6 +679,7 @@
 #include "signal_teardown.dm"
 #include "sky_event_pacifism.dm"
 // #include "siunit.dm"
+#include "slime_extract_rainbow.dm"
 #include "slippery_worn_items.dm"
 #include "sort_tim.dm"
 #include "sound_file_formats.dm"

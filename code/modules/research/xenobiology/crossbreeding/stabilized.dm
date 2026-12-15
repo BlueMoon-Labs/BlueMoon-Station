@@ -174,14 +174,51 @@ Stabilized extracts:
 	colour = "adamantine"
 
 /obj/item/slimecross/stabilized/rainbow
+	desc = "Автоматически применяет вставленный регенеративный экстракт, когда носитель впадает в критическое состояние. Мёртвого не оживит, но заряд сохранится до возвращения в крит. После срабатывания можно зарядить снова."
 	colour = "rainbow"
 	var/obj/item/slimecross/regenerative/regencore
 
-/obj/item/slimecross/stabilized/rainbow/attackby(obj/item/O, mob/user)
-	var/obj/item/slimecross/regenerative/regen = O
-	if(istype(regen) && !regencore)
-		to_chat(user, "<span class='notice'>You place the [O] in the [src], prepping the extract for automatic application!</span>")
-		regencore = regen
-		regen.forceMove(src)
+/obj/item/slimecross/stabilized/rainbow/process()
+	// Пустой экстракт не должен занимать единственный радужный эффект носителя.
+	if(QDELETED(regencore))
+		return PROCESS_KILL
+	var/mob/living/carbon/human/holder = get_held_mob()
+	if(!istype(holder) || holder.has_status_effect(/datum/status_effect/stabilized/rainbow))
 		return
-	return ..()
+	linked_effect = holder.apply_status_effect(/datum/status_effect/stabilized/rainbow, src)
+	if(linked_effect)
+		return PROCESS_KILL
+
+/obj/item/slimecross/stabilized/rainbow/examine(mob/user)
+	. = ..()
+	if(regencore)
+		. += span_notice("Заряжен. Внутри [regencore].")
+	else
+		. += span_warning("Пуст. Вставьте регенеративный экстракт.")
+
+/obj/item/slimecross/stabilized/rainbow/update_overlays()
+	. = ..()
+	if(regencore)
+		. += mutable_appearance(icon, "regenerative", color = COLOR_VIBRANT_LIME)
+
+/obj/item/slimecross/stabilized/rainbow/attackby(obj/item/O, mob/user)
+	if(!istype(O, /obj/item/slimecross/regenerative))
+		return ..()
+	if(regencore)
+		to_chat(user, span_warning("[src] уже заряжен."))
+		return STOP_ATTACK_PROC_CHAIN
+	if(user.transferItemToLoc(O, src) && O.loc == src)
+		regencore = O
+		START_PROCESSING(SSobj, src)
+		update_appearance(UPDATE_OVERLAYS)
+		to_chat(user, span_notice("Вы вставляете [O] в [src]. Экстракт готов к применению."))
+	return STOP_ATTACK_PROC_CHAIN
+
+/obj/item/slimecross/stabilized/rainbow/Exited(atom/movable/gone, atom/new_loc)
+	. = ..()
+	if(gone != regencore)
+		return
+	regencore = null
+	QDEL_NULL(linked_effect)
+	if(!QDELETED(src))
+		update_appearance(UPDATE_OVERLAYS)
