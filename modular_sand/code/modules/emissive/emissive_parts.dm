@@ -68,7 +68,7 @@ GLOBAL_LIST_INIT(emissive_blocked_layers, list(
 // В руках и вне слоёв одежды нет отдельного блокера, к которому можно привязать свечение.
 #define WORN_GLOW_LAYER_OFFSET 0.05
 
-/obj/item/clothing/proc/with_worn_glow(mutable_appearance/worn, glow_icon, glow_state, slot_layer)
+/obj/item/proc/with_worn_glow(mutable_appearance/worn, glow_icon, glow_state, slot_layer)
 	if(!icon_exists(glow_icon, glow_state))
 		return worn
 	// Блокер хранится по слою слота, даже когда предмет рисуется на другом слое.
