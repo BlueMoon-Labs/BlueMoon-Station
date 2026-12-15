@@ -15,6 +15,7 @@ import {
   Stack,
   TextArea,
   Tooltip,
+  Icon,
 } from '../../components';
 
 export interface VoreContent {
@@ -110,6 +111,9 @@ export interface BellyState {
   absorbedrename_name: string;
   belly_fullscreen: string | null;
   fullscreen_color: string | null;
+  fullscreen_color2: string | null;
+  fullscreen_color3: string | null;
+  fullscreen_color4: string | null;
   fullscreen_alpha: number;
   show_liquids: boolean;
   show_liq_fullness: boolean;
@@ -179,7 +183,7 @@ export interface VorePanelData {
   export_text?: string | null;
   vore_taste?: string;
   vore_smell?: string;
-  belly_vfx?: Array<{ id: string; asset: string }>;
+  belly_vfx?: Array<{ id: string}>;
 
   // Заглушки под будущие секции
   soulcatcher?: { name?: string } | null;

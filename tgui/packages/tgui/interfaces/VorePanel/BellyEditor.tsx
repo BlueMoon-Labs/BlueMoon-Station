@@ -1,7 +1,7 @@
 import { toFixed } from 'common/math';
 import type { ComponentType } from 'react';
 import { useState } from 'react';
-
+import { classes } from 'common/react';
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
 import {
@@ -15,6 +15,7 @@ import {
   Tabs,
   Tooltip,
   ColorPicker,
+  Icon,
 } from '../../components';
 import {
   ADDON_RU,
@@ -829,13 +830,46 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
             }>
           {active ? (
             <Stack align="flex-start" spacing={1} wrap>
-              <Stack.Item>
-                <img
-                  src={resolveAsset(active.asset)}
-                  width="200"
-                  height="200"
-                  style={{ borderRadius: '4px', opacity: Math.max(alpha / 255, 0.15) }}
-                />
+              <Stack.Item height="240px" width="240px">
+                <Box
+                  className={classes(['vore120x120', 'base-' + active.id])}
+                  name= {active.id}
+                  style={{
+                    borderRadius: '4px',
+                    opacity: Math.max(alpha / 255, 0.15),
+                    transformOrigin: '0 0',
+                    transform:"scale(2)",
+                    position: 'relative',
+                  }}
+                  >
+                  <Box
+                  className={classes(['vore120x120', 'layer1-' + active.id])}
+                  name= {active.id}
+                  style={{
+                    borderRadius: '4px',
+                    opacity: Math.max(alpha / 255, 0.15),
+                    position: 'absolute',
+                  }}
+                  />
+                  <Box
+                  className={classes(['vore120x120', 'layer2-' + active.id])}
+                  name= {active.id}
+                  style={{
+                    borderRadius: '4px',
+                    opacity: Math.max(alpha / 255, 0.15),
+                    position: 'absolute',
+                  }}
+                  />
+                  <Box
+                  className={classes(['vore120x120', 'layer3-' + active.id])}
+                  name= {active.id}
+                  style={{
+                    borderRadius: '4px',
+                    opacity: Math.max(alpha / 255, 0.15),
+                    position: 'absolute',
+                  }}
+                  />
+                </Box>
               </Stack.Item>
               <Stack.Item grow basis="0" minWidth={0}>
                 <Box color="label">
@@ -848,8 +882,29 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                       value={belly.fullscreen_color}
                       width="44px"
                       height="22px"
-                      tooltip={"Цвет наложения"}
-                      onCommit={value => act('set_field', { field: 'fullscreen_color', value })}
+                      tooltip={"Цвет наложения 1 слоя"}
+                      onCommit={value => act('set_field', { field: 'fullscreen_color1', value })}
+                    />
+                    <ColorPicker
+                      value={belly.fullscreen_color2}
+                      width="44px"
+                      height="22px"
+                      tooltip={"Цвет наложения 2 слоя"}
+                      onCommit={value => act('set_field', { field: 'fullscreen_color2', value })}
+                    />
+                    <ColorPicker
+                      value={belly.fullscreen_color3}
+                      width="44px"
+                      height="22px"
+                      tooltip={"Цвет наложения 3 слоя"}
+                      onCommit={value => act('set_field', { field: 'fullscreen_color3', value })}
+                    />
+                    <ColorPicker
+                      value={belly.fullscreen_color4}
+                      width="44px"
+                      height="22px"
+                      tooltip={"Цвет наложения 4 слоя"}
+                      onCommit={value => act('set_field', { field: 'fullscreen_color4', value })}
                     />
                   </LabeledList.Item>
                   <LabeledList.Item label={<TipLabel text="Прозрачность оверлея" tip="Значения меньше 40 визуально будут отличаться в превью и в игре" />}>
@@ -877,7 +932,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
           <Box
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
               gap: '0.5em',
             }}>
             <Box style={{ gridColumn: '1 / -1' }}>
@@ -895,16 +950,50 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                 p={0}
                 selected={selected === style.id}
                 onClick={() => act('set_field', { field: 'belly_fullscreen', value: style.id })}>
-                <img
-                  src={resolveAsset(style.asset)}
+                <Box
+                  className={classes(['vore120x120', 'base-'+style.id])}
                   style={{
-                    width: '100%',
-                    height: '84px',
+                    width: '120px',
+                    height: '120px',
                     objectFit: 'cover',
                     display: 'block',
                     borderRadius: '3px',
+                    position: 'relative',
+                  }}>
+                <Box
+                  className={classes(['vore120x120', 'layer1-'+style.id])}
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    objectFit: 'cover',
+                    display: 'block',
+                    borderRadius: '3px',
+                    position: 'absolute',
                   }}
                 />
+                <Box
+                  className={classes(['vore120x120', 'layer2-'+style.id])}
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    objectFit: 'cover',
+                    display: 'block',
+                    borderRadius: '3px',
+                    position: 'absolute',
+                  }}
+                />
+                <Box
+                  className={classes(['vore120x120', 'layer3-'+style.id])}
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    objectFit: 'cover',
+                    display: 'block',
+                    borderRadius: '3px',
+                    position: 'absolute',
+                  }}
+                />
+                </Box>
               </Button>
             ))}
           </Box>

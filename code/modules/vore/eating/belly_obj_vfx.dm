@@ -17,8 +17,24 @@
 	fullscreen_overlay.alpha = fullscreen_alpha
 	fullscreen_overlay.icon = file("icons/mob/vore_fullscreens/[belly_fullscreen].dmi")
 	fullscreen_overlay.cut_overlays()
-	var/image/overlay_image = image(fullscreen_overlay.icon, "base") //Would be cool if overlay_image could just include color and alpha in the image define so we don't have to copy paste
-	overlay_image.color = fullscreen_color || null
+	// 1 слой
+	var/image/overlay_image = image(fullscreen_overlay.icon, belly_fullscreen) //Would be cool if overlay_image could just include color and alpha in the image define so we don't have to copy paste
+	overlay_image.color = fullscreen_color
+	overlay_image.alpha = alpha
+	fullscreen_overlay.add_overlay(overlay_image)
+	// 2 слой
+	overlay_image = image(fullscreen_overlay.icon, belly_fullscreen+"-2")
+	overlay_image.color = fullscreen_color2
+	overlay_image.alpha = alpha
+	fullscreen_overlay.add_overlay(overlay_image)
+	// 3 слой
+	overlay_image = image(fullscreen_overlay.icon, belly_fullscreen+"-3")
+	overlay_image.color = fullscreen_color3
+	overlay_image.alpha = alpha
+	fullscreen_overlay.add_overlay(overlay_image)
+	// 4 слой
+	overlay_image = image(fullscreen_overlay.icon, belly_fullscreen+"-4")
+	overlay_image.color = fullscreen_color4
 	overlay_image.alpha = alpha
 	fullscreen_overlay.add_overlay(overlay_image)
 

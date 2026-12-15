@@ -54,16 +54,18 @@
 	return GLOB.ui_vorepanel_state
 
 // Превью полноэкранных стилей
-/datum/asset/simple/vore_previews
-	assets = list(
-		"vore_preview_dark.png" = 'html/vore_previews/vore_preview_dark.png',
-		"vore_preview_blue.png" = 'html/vore_previews/vore_preview_blue.png',
-		"vore_preview_flesh.png" = 'html/vore_previews/vore_preview_flesh.png',
-	)
+/datum/asset/spritesheet_batched/vore_previews
+	name = "vore"
+
+/datum/asset/spritesheet_batched/vore_previews/create_spritesheets()
+	insert_all_icons("base", 'icons/mob/vore_fullscreens/ui_lists/screen_full_vore_list_base.dmi')
+	insert_all_icons("layer1", 'icons/mob/vore_fullscreens/ui_lists/screen_full_vore_list_layer1.dmi')
+	insert_all_icons("layer2", 'icons/mob/vore_fullscreens/ui_lists/screen_full_vore_list_layer2.dmi')
+	insert_all_icons("layer3", 'icons/mob/vore_fullscreens/ui_lists/screen_full_vore_list_layer3.dmi')
 
 /datum/vore_look/ui_assets(mob/user)
 	. = ..() || list()
-	. += get_asset_datum(/datum/asset/simple/vore_previews)
+	. += get_asset_datum(/datum/asset/spritesheet_batched/vore_previews)
 
 /datum/vore_look
 	var/static/list/nom_icons
@@ -185,6 +187,9 @@
 		"absorbedrename_name" = B.absorbedrename_name,
 		"belly_fullscreen" = B.belly_fullscreen,
 		"fullscreen_color" = B.fullscreen_color,
+		"fullscreen_color2" = B.fullscreen_color2,
+		"fullscreen_color3" = B.fullscreen_color3,
+		"fullscreen_color4" = B.fullscreen_color4,
 		"fullscreen_alpha" = B.fullscreen_alpha,
 	)
 
@@ -270,7 +275,6 @@
 	for(var/vfx in GLOB.belly_vfx)
 		vfx_options.Add(list(list(
 			"id" = vfx,
-			"asset" = "[GLOB.belly_vfx[vfx]]",
 		)))
 	data["belly_vfx"] = vfx_options
 
@@ -799,11 +803,12 @@
 		if("fullscreen_alpha")
 			B.fullscreen_alpha = clamp(num_value, 0, 255)
 			B.update_fullscreen()
-		if("fullscreen_color")
+		if("fullscreen_color1", "fullscreen_color2", "fullscreen_color3", "fullscreen_color4")
+			var/changed_var = text2num(replacetext(field, "fullscreen_color", ""))
 			if(!length(new_value) || new_value == "none")
-				B.fullscreen_color = null
+				B.vars["fullscreen_color[changed_var == 1 ? "" : changed_var]"] = null
 			else if(length(new_value) == 7 && copytext(new_value, 1, 2) == "#" && isnum(hex2num(copytext(new_value, 2, 8))))
-				B.fullscreen_color = new_value
+				B.vars["fullscreen_color[changed_var == 1 ? "" : changed_var]"] = new_value
 			else
 				return FALSE
 			B.update_fullscreen()
@@ -984,6 +989,9 @@
 		"absorbedrename_name" = B.absorbedrename_name,
 		"belly_fullscreen" = B.belly_fullscreen,
 		"fullscreen_color" = B.fullscreen_color,
+		"fullscreen_color2" = B.fullscreen_color2,
+		"fullscreen_color3" = B.fullscreen_color3,
+		"fullscreen_color4" = B.fullscreen_color4,
 		"fullscreen_alpha" = B.fullscreen_alpha,
 		"show_liquids" = B.show_liquids,
 		"show_liq_fullness" = B.show_liq_fullness,
@@ -1123,6 +1131,12 @@
 		B.belly_fullscreen = data["belly_fullscreen"]
 	if(istext(data["fullscreen_color"]) && length(data["fullscreen_color"]) == 7 && copytext(data["fullscreen_color"], 1, 2) == "#")
 		B.fullscreen_color = data["fullscreen_color"]
+	if(istext(data["fullscreen_color2"]) && length(data["fullscreen_color2"]) == 7 && copytext(data["fullscreen_color2"], 1, 2) == "#")
+		B.fullscreen_color2 = data["fullscreen_color2"]
+	if(istext(data["fullscreen_color3"]) && length(data["fullscreen_color3"]) == 7 && copytext(data["fullscreen_color3"], 1, 2) == "#")
+		B.fullscreen_color3 = data["fullscreen_color3"]
+	if(istext(data["fullscreen_color4"]) && length(data["fullscreen_color4"]) == 7 && copytext(data["fullscreen_color4"], 1, 2) == "#")
+		B.fullscreen_color4 = data["fullscreen_color4"]
 
 	B.sound_volume = import_num(data, "sound_volume", B.sound_volume, 0, 100)
 	B.noise_freq = import_num(data, "noise_freq", B.noise_freq, 0, 100000)

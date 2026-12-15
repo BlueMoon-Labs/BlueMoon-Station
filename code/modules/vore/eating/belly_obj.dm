@@ -100,7 +100,12 @@
 	var/absorbedrename_name = "%pred's %belly" // Шаблон имени поглощённой добычи
 	var/save_digest_mode = FALSE			// Сохранять текущий режим нутра между раундами
 	var/belly_fullscreen					// Стиль полноэкранного оверлея добычи (dark/blue/flesh)
+
+// Я извиняюсь перед всем чеченским народом за то, что мне приходится совершать и делать копипаст вместо нормальной реализации
 	var/fullscreen_color					// Цвет наложения (hex) или null
+	var/fullscreen_color2
+	var/fullscreen_color3
+	var/fullscreen_color4
 	var/fullscreen_alpha = 255				// Прозрачность оверлея (0-255)
 
 	//I don't think we've ever altered these lists. making them static until someone actually overrides them somewhere.
@@ -243,6 +248,9 @@
 		"save_digest_mode",
 		"belly_fullscreen",
 		"fullscreen_color",
+		"fullscreen_color2",
+		"fullscreen_color3",
+		"fullscreen_color4",
 		"fullscreen_alpha",
 		)
 
@@ -987,6 +995,9 @@
 	dupe.save_digest_mode = save_digest_mode
 	dupe.belly_fullscreen = belly_fullscreen
 	dupe.fullscreen_color = fullscreen_color
+	dupe.fullscreen_color2 = fullscreen_color2
+	dupe.fullscreen_color3 = fullscreen_color3
+	dupe.fullscreen_color4 = fullscreen_color4
 	dupe.fullscreen_alpha = fullscreen_alpha
 	if(save_digest_mode)
 		dupe.digest_mode = digest_mode
