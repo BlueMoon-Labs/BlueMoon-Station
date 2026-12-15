@@ -471,7 +471,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 /obj/item/storage/box/wardrobe_box
 	name = "Wardrobe Box"
-	desc = "Дорожная коробка с аккуратно упакованными вещами."
+	desc = "Дорожная коробка с аккуратно упакованными вещами. Выглядит технологично, но это просто картон с голограммой."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "wardrobe_box"
 	item_state = "wardrobe_box"
