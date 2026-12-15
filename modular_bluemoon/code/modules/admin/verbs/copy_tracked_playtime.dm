@@ -94,7 +94,7 @@
 
 	// Начисленные за раунд минуты попадают в prefs.exp до пакетной записи в БД.
 	var/deadline = world.time + PLAYTIME_REFRESH_TIMEOUT
-	while(length(GLOB.exp_to_update) || SSblackbox.exp_writes_in_progress)
+	while(player?.prefs?.pending_exp_rows)
 		if(world.time >= deadline)
 			to_chat(admin, span_warning("Сохранение времени ещё не завершено. Повторите Refresh tracked playtime позже."), confidential = TRUE)
 			return FALSE
@@ -102,8 +102,12 @@
 		if(!can_continue_admin_action(admin, R_DEBUG))
 			return FALSE
 	if(!player || GLOB.directory[target_ckey] != player || player.set_exp_from_db() != TRUE)
-		if(can_continue_admin_action(admin, R_DEBUG))
-			to_chat(admin, span_warning("Не удалось обновить время [target_ckey]. Проверьте подключение игрока и базы данных, затем повторите Refresh tracked playtime."), confidential = TRUE)
+		if(!can_continue_admin_action(admin, R_DEBUG))
+			return FALSE
+		if(player && GLOB.directory[target_ckey] == player && LAZYLEN(player.prefs?.unconfirmed_exp_jobs))
+			to_chat(admin, span_warning("БД не подтвердила сохранение части времени [target_ckey]. Время в игре осталось без изменений. Сверьте минуты по ролям перед повтором Refresh tracked playtime. Не повторяйте копирование."), confidential = TRUE)
+			return FALSE
+		to_chat(admin, span_warning("Не удалось обновить время [target_ckey]. Проверьте подключение игрока и базы данных, затем повторите Refresh tracked playtime."), confidential = TRUE)
 		return FALSE
 
 	if(!QDELETED(player.prefs.job_menu))
