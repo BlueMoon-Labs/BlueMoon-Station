@@ -90,6 +90,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/disabled_comms_machines
 	var/next_reroll = 0
 	var/next_item_contract = 0
+	var/next_item_contract_timer
 	var/next_comms_perk = 0
 	var/next_recruit_perk = 0
 	var/next_alert_perk = 0
@@ -139,9 +140,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Карапас капитана", "description" = "Раздобудьте броневой карапас капитана и передайте через дроппод.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/armor/vest/capcarapace, "tc" = 9, "rep" = 150, "min_rep" = 300),
 		list("title" = "Plate carrier главы безопасности", "description" = "Добудьте усиленный plate carrier HoS и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos/platecarrier, "tc" = 9, "rep" = 150, "min_rep" = 300),
 
-		// === Критический риск (min_rep = 600) — только с капитана лично, ядерный диск ===
+		// === Критический риск (min_rep = 600) — только лично с командиров ===
 		list("title" = "Ядерный диск аутентификации", "description" = "Перехватите диск ядерной аутентификации и передайте через дроппод. Работайте незаметно.", "location" = "Капитанский мостик", "item" = /obj/item/disk/nuclear, "tc" = 12, "rep" = 200, "min_rep" = 600),
-		list("title" = "Лазерный пистолет-рассеиватель капитана", "description" = "Изъмите модифицированный рассеивающий лазер капитана и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain/scattershot, "tc" = 11, "rep" = 185, "min_rep" = 600),
 		list("title" = "Парадный мундир капитана", "description" = "Изъмите парадный мундир капитана с мостика и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/toggle/captains_parade, "tc" = 9, "rep" = 160, "min_rep" = 600),
 		list("title" = "Шлем-берет HoS", "description" = "Добудьте фирменный берет главы безопасности и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/head/HoS/beret, "tc" = 8, "rep" = 150, "min_rep" = 600),
 		list("title" = "Шляпа капитана", "description" = "Снимите шляпу капитана и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/head/caphat, "tc" = 9, "rep" = 155, "min_rep" = 600),
@@ -149,7 +149,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Хардсьют капитана", "description" = "Добудьте космический хардсьют капитана и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/space/hardsuit/captain, "tc" = 11, "rep" = 180, "min_rep" = 600),
 		list("title" = "Хардсьют HoS", "description" = "Добудьте боевой хардсьют главы безопасности и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/space/hardsuit/security/hos, "tc" = 11, "rep" = 185, "min_rep" = 600),
 		list("title" = "Хардсьют медика", "description" = "Добудьте медицинский хардсьют главврача и передайте InteQ.", "location" = "Медицинский отдел", "item" = /obj/item/clothing/suit/space/hardsuit/medical, "tc" = 9, "rep" = 155, "min_rep" = 600),
-		list("title" = "Кинетический ускоритель", "description" = "Добудьте кинетический ускоритель шахтёров и передайте InteQ.", "location" = "Шахтёрская база", "item" = /obj/item/gun/energy/kinetic_accelerator, "tc" = 8, "rep" = 150, "min_rep" = 600),
 	)
 
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
@@ -170,6 +169,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(comms_restore_timer)
 		deltimer(comms_restore_timer)
 		comms_restore_timer = null
+	if(next_item_contract_timer)
+		deltimer(next_item_contract_timer)
+		next_item_contract_timer = null
 	restore_comms()
 	clear_active_contracts()
 	for(var/datum/traitor_reputation_contract/contract as anything in contract_pool.Copy())
@@ -370,6 +372,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		generate_contract(template)
 
 /datum/traitor_reputation_system/proc/generate_next_item_contract()
+	next_item_contract_timer = null
 	if(QDELETED(src))
 		return
 	var/list/template = pick_available_contract_template()
@@ -782,7 +785,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	active_contracts -= contract
 	if(contract.contract_type == "item_retrieval")
 		next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
-		addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
+		next_item_contract_timer = addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
 	var/completed_title = contract.title
 	to_chat(user, span_notice("Дроппод забрал предмет. Контракт «[completed_title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] CR."))
 	qdel(contract)
