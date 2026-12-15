@@ -61,6 +61,8 @@ SUBSYSTEM_DEF(overlays)
 	return build_overlays
 
 /atom/proc/cut_overlays()
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	STAT_START_STOPWATCH
 	overlays = null
 //	POST_OVERLAY_CHANGE(src)
@@ -68,6 +70,8 @@ SUBSYSTEM_DEF(overlays)
 	STAT_LOG_ENTRY(SSoverlays.stats, type)
 
 /atom/proc/cut_overlay(list/remove_overlays)
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	if(!overlays)
 		return
 	STAT_START_STOPWATCH
@@ -77,6 +81,8 @@ SUBSYSTEM_DEF(overlays)
 	STAT_LOG_ENTRY(SSoverlays.stats, type)
 
 /atom/proc/add_overlay(list/add_overlays)
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	if(!overlays)
 		return
 	STAT_START_STOPWATCH
@@ -87,6 +93,8 @@ SUBSYSTEM_DEF(overlays)
 	STAT_LOG_ENTRY(SSoverlays.stats, type)
 
 /atom/proc/copy_overlays(atom/other, cut_old) //copys our_overlays from another atom
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	if(!other)
 		if(cut_old)
 			cut_overlays()

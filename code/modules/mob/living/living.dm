@@ -723,6 +723,8 @@
 
 
 /mob/living/proc/updatehealth()
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	if(status_flags & GODMODE)
 		return
 	health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss()

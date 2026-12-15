@@ -366,6 +366,8 @@ GLOBAL_LIST(topic_status_cache)
 	// Таймеры сброса после ребута не фиерят - буферы одиночных префов сбрасываем здесь.
 	flush_pending_single_prefs()
 	if (reason || fast_track) //special reboot, do none of the normal stuff
+		if(SSreplay?.recording)
+			SSreplay.Shutdown()
 		if (usr)
 			log_admin("[key_name(usr)] Has requested an immediate world restart via client side debugging tools")
 			message_admins("[key_name_admin(usr)] Has requested an immediate world restart via client side debugging tools")

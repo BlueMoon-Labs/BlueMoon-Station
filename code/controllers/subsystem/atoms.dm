@@ -189,6 +189,8 @@ SUBSYSTEM_DEF(atoms)
 		BadInitializeCalls[the_type] |= BAD_INIT_DIDNT_INIT
 	else
 		SEND_SIGNAL(A,COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+		if(SSreplay?.recording)
+			SSreplay.mark(A)
 
 	return qdeleted || QDELING(A)
 

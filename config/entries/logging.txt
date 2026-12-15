@@ -4,6 +4,9 @@ LOG_OOC
 ## log client Say
 LOG_SAY
 
+## Запись мира, инвентаря и игровых событий в replay.bmr за раунд
+LOG_REPLAY
+
 ## log admin actions
 @LOG_ADMIN
 

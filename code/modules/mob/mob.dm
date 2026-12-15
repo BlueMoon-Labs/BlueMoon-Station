@@ -1280,6 +1280,11 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 		return
 	. = stat
 	stat = new_stat
+	if(SSreplay?.recording && isliving(src))
+		if(new_stat == DEAD)
+			SSreplay.event(src, "Death", "Персонаж погиб.")
+		else if(. == DEAD)
+			SSreplay.event(src, "Revive", "Персонаж вернулся к жизни.")
 	SEND_SIGNAL(src, COMSIG_MOB_STATCHANGE, new_stat, .)
 
 /**

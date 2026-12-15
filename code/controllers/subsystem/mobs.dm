@@ -86,6 +86,9 @@ SUBSYSTEM_DEF(mobs)
 				profile_note(item_type, max(0, TICK_DELTA_TO_MS(TICK_USAGE - item_start_usage)), L, world.time != item_start_time)
 			else
 				L.Life(seconds, times_fired)
+			// Часть механик меняет поля напрямую, минуя обновление внешности и здоровья.
+			if(SSreplay?.recording && L?.client)
+				SSreplay.mark(L)
 		else
 			GLOB.mob_living_list.Remove(L)
 		if (MC_TICK_CHECK)
