@@ -21,7 +21,6 @@
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/mask_muzzled.dmi'
 	flags_inv = HIDEFACE|HIDEFACIALHAIR|HIDEEARS|HIDEHAIR
 	visor_flags_inv = HIDEFACE|HIDEFACIALHAIR
-	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON
 	clothing_flags = ALLOWINTERNALS
 	actions_types = list(/datum/action/item_action/adjust)
 	var/list/poly_colors = list("#ffffff")
