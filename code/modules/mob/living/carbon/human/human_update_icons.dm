@@ -355,6 +355,10 @@ There are several things that need to be remembered:
 			if((DIGITIGRADE in dna.species.species_traits) && U.mutantrace_variation & STYLE_DIGITIGRADE && !(U.mutantrace_variation & STYLE_NO_ANTHRO_ICON))
 				alt_worn = U.anthro_mob_worn_overlay || 'modular_sand/icons/mob/clothing/underwear_digi.dmi'
 				variant_flag |= STYLE_DIGITIGRADE
+			else if(dna.species.mutant_bodyparts["limbs_id"] in list("moth", "moth_not_greyscale"))
+				var/moth_socks = 'modular_bluemoon/icons/mob/clothing/socks_moth.dmi'
+				if(icon_exists(moth_socks, U.item_state || U.icon_state))
+					alt_worn = moth_socks
 
 			var/mask
 			if(dna.species.mutant_bodyparts["taur"])
