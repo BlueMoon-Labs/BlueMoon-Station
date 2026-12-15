@@ -57,6 +57,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/spent_tc = 0
 	var/completed_goals = 0
 	var/recruited_agents = 0
+	var/completed_item_contracts = 0
+	var/completed_theft_contracts = 0
+	var/completed_action_contracts = 0
+	var/completed_pvp_contracts = 0
 	var/quality_score = 0
 	var/quality_contracts = 0
 	var/threat_level = "neutral"
@@ -609,6 +613,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item")
 		return FALSE
 	contract.completed = TRUE
+	completed_item_contracts++
+	if(contract.contract_type == "steal_item")
+		completed_theft_contracts++
 	var/quality_grade = contract.contract_type == "item_retrieval" ? get_contract_quality(delivered_item) : "Надёжно"
 	var/quality_multiplier = 1
 	var/quality_bonus_tc = 0
@@ -893,6 +900,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	system.active_contracts -= contract
 	system.completed_goals += 1
+	system.completed_action_contracts++
 	system.quality_contracts += 1
 	system.quality_score = round(((system.quality_score * (system.quality_contracts - 1)) + 85) / system.quality_contracts)
 	system.add_reputation(contract.reputation_reward)
@@ -981,6 +989,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	system.active_contracts -= contract
 	system.completed_goals += 1
+	system.completed_pvp_contracts++
 	var/witness_free = TRUE
 	var/turf/event_turf = get_turf(target)
 	for(var/mob/living/carbon/human/witness as anything in GLOB.human_list)
@@ -1120,24 +1129,100 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/objective/inteq
 	name = "Задание InteQ"
 
+/datum/objective/inteq/proc/get_reputation_system()
+	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
+	return agent?.reputation_system
+
 /datum/objective/inteq/complete_contracts
 	name = "Выполнить 20 контрактов"
 	explanation_text = "Выполните 20 контрактов InteQ."
 	target_amount = 20
 
+/datum/objective/inteq/complete_contracts/update_explanation_text()
+	explanation_text = "Выполните [target_amount] контрактов InteQ."
+
 /datum/objective/inteq/complete_contracts/check_completion()
-	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
-	if(!agent?.reputation_system)
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	if(!system)
 		return FALSE
-	return agent.reputation_system.completed_goals >= target_amount
+	return system.completed_goals >= target_amount
 
 /datum/objective/inteq/recruit_agent
 	name = "Завербовать агента"
 	explanation_text = "Завербуйте одного члена экипажа в InteQ."
 	target_amount = 1
 
+/datum/objective/inteq/recruit_agent/update_explanation_text()
+	explanation_text = "Завербуйте одного члена экипажа в InteQ."
+
 /datum/objective/inteq/recruit_agent/check_completion()
-	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
-	if(!agent?.reputation_system)
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	if(!system)
 		return FALSE
-	return agent.reputation_system.recruited_agents >= target_amount
+	return system.recruited_agents >= target_amount
+
+/datum/objective/inteq/item_deliveries
+	name = "Передать предметы InteQ"
+	target_amount = 3
+
+/datum/objective/inteq/item_deliveries/update_explanation_text()
+	explanation_text = "Передайте дропподом не менее [target_amount] предметов по контрактам InteQ."
+
+/datum/objective/inteq/item_deliveries/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.completed_item_contracts >= target_amount
+
+/datum/objective/inteq/theft_contract
+	name = "Изъятие имущества"
+	target_amount = 1
+
+/datum/objective/inteq/theft_contract/update_explanation_text()
+	explanation_text = "Завершите поручение по изъятию предмета у члена экипажа."
+
+/datum/objective/inteq/theft_contract/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.completed_theft_contracts >= target_amount
+
+/datum/objective/inteq/action_contracts
+	name = "Силовые поручения"
+	target_amount = 3
+
+/datum/objective/inteq/action_contracts/update_explanation_text()
+	explanation_text = "Выполните не менее [target_amount] силовых поручений InteQ, не убивая цель."
+
+/datum/objective/inteq/action_contracts/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.completed_action_contracts >= target_amount
+
+/datum/objective/inteq/pvp_contract
+	name = "Заказ на устранение"
+	target_amount = 1
+
+/datum/objective/inteq/pvp_contract/update_explanation_text()
+	explanation_text = "Выполните заказ на устранение по досье InteQ."
+
+/datum/objective/inteq/pvp_contract/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.completed_pvp_contracts >= target_amount
+
+/datum/objective/inteq/reputation
+	name = "Укрепить влияние"
+	target_amount = 600
+
+/datum/objective/inteq/reputation/update_explanation_text()
+	explanation_text = "Накопите [target_amount] репутации InteQ."
+
+/datum/objective/inteq/reputation/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.reputation >= target_amount
+
+/datum/objective/inteq/quality
+	name = "Безупречная работа"
+	target_amount = 3
+
+/datum/objective/inteq/quality/update_explanation_text()
+	explanation_text = "Завершите не менее [target_amount] контрактов со средней оценкой не ниже 85."
+
+/datum/objective/inteq/quality/check_completion()
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system && system.quality_contracts >= target_amount && system.quality_score >= 85

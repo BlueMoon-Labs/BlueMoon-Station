@@ -12,16 +12,35 @@
 			T.assign_exchange_role(SSticker.mode.exchange_red)
 			T.assign_exchange_role(SSticker.mode.exchange_blue)
 		objective_count += 1					//Exchange counts towards number of objectives
-	var/toa = CONFIG_GET(number/traitor_objectives_amount)
-	var/list/available_objectives = list(
+	var/objective_slots = max(CONFIG_GET(number/traitor_objectives_amount), 4) - objective_count
+	var/list/required_objectives = list(
 		/datum/objective/inteq/recruit_agent,
 		/datum/objective/inteq/complete_contracts,
 	)
-	for(var/i = objective_count, i < toa && length(available_objectives), i++)
-		var/objective_type = pick_n_take(available_objectives)
-		var/datum/objective/objective = new objective_type()
-		objective.owner = T.owner
-		T.add_objective(objective)
+	for(var/required_type in required_objectives)
+		if(objective_slots <= 0)
+			break
+		var/datum/objective/required_objective = new required_type()
+		required_objective.owner = T.owner
+		required_objective.update_explanation_text()
+		T.add_objective(required_objective)
+		objective_slots--
+	var/list/optional_objectives = list(
+		/datum/objective/inteq/item_deliveries,
+		/datum/objective/inteq/theft_contract,
+		/datum/objective/inteq/action_contracts,
+		/datum/objective/inteq/reputation,
+		/datum/objective/inteq/quality,
+	)
+	if(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED))
+		optional_objectives += /datum/objective/inteq/pvp_contract
+	while(objective_slots > 0 && length(optional_objectives))
+		var/optional_type = pick_n_take(optional_objectives)
+		var/datum/objective/optional_objective = new optional_type()
+		optional_objective.owner = T.owner
+		optional_objective.update_explanation_text()
+		T.add_objective(optional_objective)
+		objective_slots--
 	if(!(locate(/datum/objective/escape) in T.objectives))
 		var/datum/objective/escape/escape_objective = new
 		escape_objective.owner = T.owner
