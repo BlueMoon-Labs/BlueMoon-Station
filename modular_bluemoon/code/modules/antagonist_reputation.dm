@@ -3,6 +3,7 @@
 	var/title
 	var/description
 	var/location = "Станция"
+	var/dropoff_location
 	var/reward_tc = 0
 	var/reputation_reward = 0
 	var/required_item
@@ -13,6 +14,9 @@
 	var/target_species
 	var/target_role
 	var/datum/weakref/required_item_ref
+	var/datum/weakref/delivery_item_ref
+	var/datum/weakref/dropoff_area_ref
+	var/datum/weakref/delivery_pod_ref
 	var/required_item_name
 	var/required_item_owner_name
 	var/datum/weakref/required_owner_ref
@@ -33,6 +37,17 @@
 
 GLOBAL_LIST_INIT(traitor_reputation_event_occurrences, list())
 GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
+GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
+
+/proc/get_random_traitor_reputation_dropoff_area()
+	var/list/candidate_areas = list()
+	for(var/area/maintenance/maintenance_area as anything in GLOB.maintenance_areas)
+		for(var/turf/open/floor/floor_turf in maintenance_area.contents)
+			if(!is_station_level(floor_turf.z))
+				continue
+			candidate_areas += maintenance_area
+			break
+	return length(candidate_areas) ? pick(candidate_areas) : null
 
 /datum/traitor_reputation_system
 	var/static/author = "motespeck"
@@ -59,9 +74,9 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		list("threshold" = 1000, "bonus_tc" = 13, "threat_level" = "critical", "label" = "Критическая угроза"),
 	)
 	var/static/list/contract_templates = list(
-		list("title" = "Кодовый квантовый ключ", "description" = "Достаньте рабочий мультитул из инженерной сети и передайте через аплинк.", "item" = /obj/item/multitool, "tc" = 3, "rep" = 55),
-		list("title" = "Промышленные следы", "description" = "Извлеките пласталь из защищённого хранилища станции.", "item" = /obj/item/stack/sheet/plasteel, "tc" = 5, "rep" = 85),
-		list("title" = "Архивовая распечатка ядра", "description" = "Перехватите диск ядерной аутентификации. Контроль станции не должен узнать о передаче.", "item" = /obj/item/disk/nuclear, "tc" = 8, "rep" = 140),
+		list("title" = "Кодовый квантовый ключ", "description" = "Достаньте рабочий мультитул из инженерной сети и доставьте его дропподом.", "location" = "Инженерный отдел", "item" = /obj/item/multitool, "tc" = 3, "rep" = 55),
+		list("title" = "Промышленные следы", "description" = "Извлеките пласталь из защищённого хранилища станции и доставьте её дропподом.", "location" = "Защищённое хранилище", "item" = /obj/item/stack/sheet/plasteel, "tc" = 5, "rep" = 85),
+		list("title" = "Архивовая распечатка ядра", "description" = "Перехватите диск ядерной аутентификации и доставьте его дропподом.", "location" = "Хранилище ядерной аутентификации", "item" = /obj/item/disk/nuclear, "tc" = 8, "rep" = 140),
 	)
 
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
@@ -69,6 +84,9 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	if(GLOB.traitor_reputation_event_round != SSticker.round_start_time)
 		GLOB.traitor_reputation_event_round = SSticker.round_start_time
 		GLOB.traitor_reputation_event_occurrences.Cut()
+		GLOB.traitor_reputation_dropoff_area = get_random_traitor_reputation_dropoff_area()
+	if(!GLOB.traitor_reputation_dropoff_area)
+		GLOB.traitor_reputation_dropoff_area = get_random_traitor_reputation_dropoff_area()
 	if(owner_input)
 		owner_ref = WEAKREF(owner_input)
 		generate_contract_set()
@@ -316,11 +334,14 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			theft_contract.required_item_owner_name = target.real_name
 			theft_contract.required_owner_ref = WEAKREF(target)
 			theft_contract.title = "Изъятие: [item.name]"
-			theft_contract.description = "Незаметно заберите [item.name] у [target.real_name] и сохраните предмет."
+			theft_contract.description = "Незаметно заберите [item.name] у [target.real_name] и доставьте её дропподом."
 			theft_contract.reward_tc = 3
 			theft_contract.reputation_reward = 55
-			theft_contract.location = "Станция"
-			generated_contracts += theft_contract
+			theft_contract.location = get_area(target)?.name || "Местоположение цели неизвестно"
+			if(assign_dropoff_location(theft_contract))
+				generated_contracts += theft_contract
+			else
+				qdel(theft_contract)
 
 		for(var/list/body_zone as anything in body_zones)
 			for(var/list/damage_profile as anything in damage_profiles)
@@ -396,7 +417,89 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/antagonist/traitor/owner = get_owner()
 	return owner?.uplink
 
+/datum/traitor_reputation_system/proc/assign_dropoff_location(datum/traitor_reputation_contract/contract)
+	var/area/dropoff_area = GLOB.traitor_reputation_dropoff_area
+	if(!contract || !dropoff_area)
+		return FALSE
+	contract.dropoff_area_ref = WEAKREF(dropoff_area)
+	contract.dropoff_location = dropoff_area.name
+	return TRUE
+
+/datum/traitor_reputation_system/proc/get_contract_source_location(datum/traitor_reputation_contract/contract)
+	if(contract?.contract_type == "steal_item")
+		var/mob/living/carbon/human/target = contract.target_ref?.resolve()
+		if(target)
+			var/area/target_area = get_area(target)
+			if(target_area)
+				return "[target.real_name] · [target_area.name]"
+		return "Местоположение цели неизвестно"
+	return contract?.location || "Местоположение неизвестно"
+
+/datum/traitor_reputation_system/proc/find_delivery_item(mob/living/user, datum/traitor_reputation_contract/contract)
+	if(!user || !contract)
+		return null
+	if(contract.contract_type == "steal_item")
+		if(!contract.theft_completed)
+			return null
+		var/obj/item/required_item = contract.required_item_ref?.resolve()
+		return required_item && (required_item in user.GetAllContents()) ? required_item : null
+	for(var/obj/item/item as anything in user.GetAllContents())
+		if(istype(item, contract.required_item))
+			return item
+	return null
+
+/datum/traitor_reputation_system/proc/can_call_delivery_pod(mob/living/user, datum/traitor_reputation_contract/contract)
+	if(!user || user.stat == DEAD || !contract || !(contract in active_contracts))
+		return FALSE
+	if(contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item")
+		return FALSE
+	var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
+	if(!dropoff_area || get_area(user) != dropoff_area || contract.delivery_pod_ref?.resolve())
+		return FALSE
+	return !!find_delivery_item(user, contract)
+
+/datum/traitor_reputation_system/proc/call_delivery_pod(mob/living/user, contract_id)
+	if(!user || user.stat == DEAD)
+		return FALSE
+	var/datum/antagonist/traitor/owner = get_owner()
+	if(!owner || owner.owner?.current != user)
+		return FALSE
+	var/datum/traitor_reputation_contract/contract
+	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
+		if(active_contract.contract_id == contract_id)
+			contract = active_contract
+			break
+	if(!contract || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item"))
+		return FALSE
+	var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
+	if(!dropoff_area || get_area(user) != dropoff_area)
+		to_chat(user, span_warning("Доставьте предмет в точку передачи InteQ: [contract.dropoff_location]."))
+		return FALSE
+	if(contract.delivery_pod_ref?.resolve())
+		to_chat(user, span_warning("Дроппод для этого контракта уже вызван."))
+		return FALSE
+	var/obj/item/delivery_item = find_delivery_item(user, contract)
+	if(!delivery_item)
+		to_chat(user, span_warning("У вас нет требуемого предмета для передачи."))
+		return FALSE
+	contract.delivery_item_ref = WEAKREF(delivery_item)
+	var/obj/structure/closet/supplypod/extractionpod/inteq/pod = new
+	pod.system_ref = WEAKREF(src)
+	pod.contract_ref = WEAKREF(contract)
+	pod.delivery_item_ref = WEAKREF(delivery_item)
+	pod.owner_ckey = user.ckey
+	contract.delivery_pod_ref = WEAKREF(pod)
+	new /obj/effect/pod_landingzone(get_turf(user), pod)
+	to_chat(user, span_notice("Дроппод вызван. Поместите [delivery_item.name] внутрь после приземления."))
+	if(owner.uplink)
+		SStgui.update_uis(owner.uplink)
+	return TRUE
+
 /datum/traitor_reputation_system/proc/generate_contract(list/template)
+	var/area/dropoff_area = GLOB.traitor_reputation_dropoff_area
+	if(!dropoff_area)
+		stack_trace("InteQ item contract cannot be generated without a station drop-off area.")
+		return null
 	var/datum/traitor_reputation_contract/contract = new
 	contract.Initialize(
 		REF(src) + "-[world.time]-[rand(1, 999999)]",
@@ -406,6 +509,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		template["tc"],
 		template["rep"],
 	)
+	contract.location = template["location"] || "Станция"
+	assign_dropoff_location(contract)
 	active_contracts += contract
 	return contract
 
@@ -468,48 +573,18 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/target_species_name = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
 	var/datum/job/target_job = SSjob.GetJob(target.mind.assigned_role)
 	var/target_role_name = target_job?.title || target.mind.assigned_role || "экипаж"
-	var/list/target_slots = list(
-		ITEM_SLOT_OCLOTHING,
-		ITEM_SLOT_ICLOTHING,
-		ITEM_SLOT_GLOVES,
-		ITEM_SLOT_EYES,
-		ITEM_SLOT_MASK,
-		ITEM_SLOT_HEAD,
-		ITEM_SLOT_FEET,
-		ITEM_SLOT_BELT,
-		ITEM_SLOT_BACK,
-		ITEM_SLOT_NECK,
-		ITEM_SLOT_UNDERWEAR,
-		ITEM_SLOT_SOCKS,
-		ITEM_SLOT_SHIRT,
-		ITEM_SLOT_TOP,
-	)
-	var/list/target_items = list()
-	for(var/slot in target_slots)
-		var/obj/item/equipment = target.get_item_by_slot(slot)
-		if(equipment)
-			target_items += equipment
-	if(!length(target_items))
-		target_items += target.GetAllContents()
-	if(!length(target_items))
-		to_chat(owner_mob, span_warning("На цели нет подходящей вещи для PVP-досье."))
-		return FALSE
-	var/obj/item/required_item = pick(target_items)
 	var/datum/traitor_reputation_contract/contract = new
 	contract.contract_id = REF(src) + "-pvp-[world.time]-[rand(1, 999999)]"
 	contract.contract_type = "pvp_contract"
-	contract.title = "Целевая ликвидация"
-	contract.description = "Украдите указанную вещь с цели и ликвидируйте цель."
+	contract.title = "Ликвидация цели"
+	contract.description = "Ликвидируйте [target.real_name]. Кража предмета оформляется отдельным контрактом."
 	contract.target_ref = WEAKREF(target)
 	contract.target_name = target.real_name
 	contract.target_species = target_species_name
 	contract.target_role = target_role_name
-	contract.location = "Промежуточная точка станции"
+	contract.location = get_area(target)?.name || "Станция"
 	contract.reward_tc = 6
 	contract.reputation_reward = 120
-	contract.required_item_ref = WEAKREF(required_item)
-	contract.required_item_name = required_item.name
-	contract.required_item_owner_name = target.real_name
 	active_contracts += contract
 	register_repeated_event("pvp_contract")
 	new /datum/traitor_reputation_kill_tracker(target, src, contract)
@@ -518,26 +593,17 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	SStgui.update_uis(owner.uplink)
 	return TRUE
 
-/datum/traitor_reputation_system/proc/submit_item_contract(mob/living/user, contract_id)
-	if(!user || user.stat == DEAD)
+/datum/traitor_reputation_system/proc/complete_item_delivery(mob/living/user, datum/traitor_reputation_contract/contract, obj/item/delivered_item)
+	if(!user || user.stat == DEAD || !contract || !(contract in active_contracts) || !delivered_item)
 		return FALSE
-	var/datum/traitor_reputation_contract/contract
-	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
-		if(active_contract.contract_id == contract_id)
-			contract = active_contract
-			break
-	if(!contract)
+	if(contract.delivery_item_ref?.resolve() != delivered_item)
 		return FALSE
-	var/obj/item/turned_in
-	for(var/obj/item/item as anything in user.GetAllContents())
-		if(istype(item, contract.required_item))
-			turned_in = item
-			break
-	if(!turned_in)
-		to_chat(user, span_warning("Для этого контракта у вас нет требуемого предмета."))
+	if(contract.contract_type == "steal_item" && !contract.theft_completed)
+		return FALSE
+	if(contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item")
 		return FALSE
 	contract.completed = TRUE
-	var/quality_grade = get_contract_quality(turned_in)
+	var/quality_grade = contract.contract_type == "item_retrieval" ? get_contract_quality(delivered_item) : "Надёжно"
 	var/quality_multiplier = 1
 	var/quality_bonus_tc = 0
 	switch(quality_grade)
@@ -551,11 +617,11 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	contract.quality_grade = quality_grade
 	var/reputation_reward = round(contract.reputation_reward * quality_multiplier)
 	var/tc_reward = contract.reward_tc + quality_bonus_tc
-	qdel(turned_in)
 	add_reputation(reputation_reward)
 	completed_goals += 1
 	quality_contracts += 1
-	quality_score = round(((quality_score * (quality_contracts - 1)) + (quality_grade == "Безупречно" ? 100 : quality_grade == "Надёжно" ? 75 : 50)) / quality_contracts)
+	var/quality_value = quality_grade == "Безупречно" ? 100 : quality_grade == "Надёжно" ? 75 : 50
+	quality_score = round(((quality_score * (quality_contracts - 1)) + quality_value) / quality_contracts)
 	var/obj/item/traitor_reputation_evidence/evidence = new(get_turf(user))
 	evidence.configure(src, contract, user)
 	var/datum/antagonist/traitor/owner = get_owner()
@@ -564,8 +630,10 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		earned_tc += tc_reward
 		SStgui.update_uis(owner.uplink)
 	active_contracts -= contract
-	generate_contract(contract_templates[rand(1, length(contract_templates))])
-	to_chat(user, span_notice("Контракт «[contract.title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] ТК."))
+	if(contract.contract_type == "item_retrieval")
+		generate_contract(contract_templates[rand(1, length(contract_templates))])
+	var/completed_title = contract.title
+	to_chat(user, span_notice("Дроппод забрал предмет. Контракт «[completed_title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] ТК."))
 	qdel(contract)
 	return TRUE
 
@@ -589,15 +657,17 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	if(amount > 0)
 		spent_tc += amount
 
-/datum/traitor_reputation_system/proc/build_tgui_payload(available_tc = 0)
+/datum/traitor_reputation_system/proc/build_tgui_payload(available_tc = 0, mob/user)
 	var/list/contracts = list()
 	var/list/contract_pool = list()
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
+		var/pod_inbound = !!contract.delivery_pod_ref?.resolve()
 		contracts += list(list(
 			"contract_id" = contract.contract_id,
 			"title" = contract.title,
 			"description" = contract.description,
-			"location" = contract.location,
+			"location" = get_contract_source_location(contract),
+			"dropoff_location" = contract.dropoff_location,
 			"reward_tc" = contract.reward_tc,
 			"reputation_reward" = contract.reputation_reward,
 			"contract_type" = contract.contract_type,
@@ -608,6 +678,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			"required_item_owner_name" = contract.required_item_owner_name,
 			"theft_completed" = contract.theft_completed,
 			"quality_grade" = contract.quality_grade,
+			"can_call_drop_pod" = can_call_delivery_pod(user, contract),
+			"delivery_pending" = pod_inbound,
 		))
 	for(var/datum/traitor_reputation_contract/contract as anything in src.contract_pool)
 		contract_pool += list(list(
@@ -617,6 +689,8 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 			"contract_type" = contract.contract_type,
 			"target_name" = contract.target_name,
 			"target_role" = contract.target_role,
+			"location" = get_contract_source_location(contract),
+			"dropoff_location" = contract.dropoff_location,
 			"required_item_name" = contract.required_item_name,
 			"reward_tc" = contract.reward_tc,
 			"reputation_reward" = contract.reputation_reward,
@@ -799,7 +873,11 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	if(!system || !contract || !owner_mind?.key || picker?.ckey != owner_mind.key || !required_item || !(required_item in picker.GetAllContents()))
 		return
 	contract.theft_completed = TRUE
-	complete_action()
+	var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
+	to_chat(picker, span_notice("Предмет изъят. Доставьте его в точку передачи InteQ: [dropoff_area?.name || contract.dropoff_location], затем вызовите дроппод."))
+	if(owner.uplink)
+		SStgui.update_uis(owner.uplink)
+	qdel(src)
 
 /datum/traitor_reputation_action_tracker/proc/complete_action()
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
@@ -860,7 +938,6 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/weakref/target_ref
 	var/datum/weakref/system_ref
 	var/datum/weakref/contract_ref
-	var/datum/weakref/required_item_ref
 
 /datum/traitor_reputation_kill_tracker/New(mob/living/carbon/human/target, datum/traitor_reputation_system/system, datum/traitor_reputation_contract/contract)
 	. = ..()
@@ -869,56 +946,15 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	contract_ref = WEAKREF(contract)
 	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_target_death))
 	RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
-	var/obj/item/required_item = contract.required_item_ref?.resolve()
-	if(required_item)
-		required_item_ref = WEAKREF(required_item)
-		RegisterSignal(required_item, COMSIG_ITEM_PICKUP, PROC_REF(on_required_item_pickup))
 
 /datum/traitor_reputation_kill_tracker/Destroy()
 	var/mob/living/carbon/human/target = target_ref?.resolve()
 	if(target)
 		UnregisterSignal(target, list(COMSIG_LIVING_DEATH, COMSIG_PARENT_QDELETING))
-	var/obj/item/required_item = required_item_ref?.resolve()
-	if(required_item)
-		UnregisterSignal(required_item, COMSIG_ITEM_PICKUP)
 	system_ref = null
 	contract_ref = null
 	target_ref = null
-	required_item_ref = null
 	return ..()
-
-/datum/traitor_reputation_kill_tracker/proc/on_required_item_pickup(datum/source, mob/living/picker)
-	SIGNAL_HANDLER
-	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/traitor_reputation_system/system = system_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
-	var/datum/mind/owner_mind = owner?.owner
-	if(!contract || !owner_mind?.key)
-		return
-	if(picker?.ckey != owner_mind.key)
-		to_chat(picker, span_warning("Эта вещь числится по назначенному InteQ-досье другого агента."))
-		return
-	var/mob/living/carbon/human/target = target_ref?.resolve()
-	var/obj/item/required_item = required_item_ref?.resolve()
-	if(!target || !required_item || !(required_item in target.GetAllContents()))
-		return
-	addtimer(CALLBACK(src, PROC_REF(confirm_required_item_pickup), picker), 0)
-
-/datum/traitor_reputation_kill_tracker/proc/confirm_required_item_pickup(mob/living/picker)
-	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/traitor_reputation_system/system = system_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
-	var/datum/mind/owner_mind = owner?.owner
-	var/obj/item/required_item = required_item_ref?.resolve()
-	if(!contract || !owner_mind?.key || picker?.ckey != owner_mind.key || !required_item || !(required_item in picker.GetAllContents()))
-		return
-	contract.theft_completed = TRUE
-	to_chat(picker, span_notice("Предмет [contract.required_item_name] изъят с владельца [contract.required_item_owner_name]. Ликвидируйте цель, чтобы закрыть досье."))
-	var/mob/living/owner_mob = owner_mind.current
-	if(owner_mob)
-		owner_mob.playsound_local(owner_mob, 'sound/machines/terminal_off.ogg', 40, FALSE)
-		if(owner.uplink)
-			SStgui.update_uis(owner.uplink)
 
 /datum/traitor_reputation_kill_tracker/proc/on_target_death(mob/living/carbon/human/target, gibbed)
 	SIGNAL_HANDLER
@@ -931,29 +967,6 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/datum/mind/owner_mind = owner?.owner
 	var/mob/living/owner_mob = owner_mind?.current
 	if(!owner_mind?.key || !owner_mob || target.lastattackerckey != owner_mind.key)
-		system.active_contracts -= contract
-		qdel(contract)
-		if(owner?.uplink)
-			SStgui.update_uis(owner.uplink)
-		qdel(src)
-		return
-	if(!contract.theft_completed)
-		to_chat(owner_mob, span_warning("PVP-досье не завершено: сначала украдите [contract.required_item_name] с цели [contract.required_item_owner_name]."))
-		system.active_contracts -= contract
-		qdel(contract)
-		if(owner?.uplink)
-			SStgui.update_uis(owner.uplink)
-		qdel(src)
-		return
-	var/obj/item/required_item = contract.required_item_ref?.resolve()
-	var/item_in_agent = FALSE
-	if(required_item)
-		for(var/obj/item/owned_item as anything in owner_mob.GetAllContents())
-			if(owned_item == required_item)
-				item_in_agent = TRUE
-				break
-	if(!item_in_agent)
-		to_chat(owner_mob, span_warning("Предмет [contract.required_item_name] не был у вас при ликвидации. Досье закрыто без награды."))
 		system.active_contracts -= contract
 		qdel(contract)
 		if(owner?.uplink)
@@ -1005,3 +1018,95 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
 	qdel(src)
+
+/obj/structure/closet/supplypod/extractionpod/inteq
+	name = "InteQ Extraction Pod"
+	desc = "Скрытый дроппод InteQ. Положите внутрь указанный предмет — капсула заберёт его."
+	var/datum/weakref/system_ref
+	var/datum/weakref/contract_ref
+	var/datum/weakref/delivery_item_ref
+	var/owner_ckey
+	var/timeout_timer
+
+/obj/structure/closet/supplypod/extractionpod/inteq/Initialize(mapload)
+	. = ..()
+	name = initial(name)
+	desc = initial(desc)
+	reversing = TRUE
+	stay_after_drop = TRUE
+	explosionSize = list(0, 0, 0, 0)
+	damage = 0
+	RegisterSignal(src, COMSIG_ATOM_ENTERED, PROC_REF(on_item_entered))
+	timeout_timer = addtimer(CALLBACK(src, PROC_REF(expire_if_unloaded)), 2 MINUTES, TIMER_STOPPABLE)
+
+/obj/structure/closet/supplypod/extractionpod/inteq/Destroy()
+	if(timeout_timer)
+		deltimer(timeout_timer)
+		timeout_timer = null
+	UnregisterSignal(src, COMSIG_ATOM_ENTERED)
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	if(contract?.delivery_pod_ref?.resolve() == src)
+		contract.delivery_pod_ref = null
+		contract.delivery_item_ref = null
+	system_ref = null
+	contract_ref = null
+	delivery_item_ref = null
+	owner_ckey = null
+	return ..()
+
+/obj/structure/closet/supplypod/extractionpod/inteq/proc/on_item_entered(datum/source, atom/movable/entered)
+	SIGNAL_HANDLER
+	if(!istype(entered, /obj/item))
+		addtimer(CALLBACK(src, PROC_REF(reject_contents), entered), 0)
+		return
+	var/obj/item/item = entered
+	if(item != delivery_item_ref?.resolve())
+		addtimer(CALLBACK(src, PROC_REF(reject_contents), item), 0)
+		return
+	addtimer(CALLBACK(src, PROC_REF(confirm_item_received), item), 0)
+
+/obj/structure/closet/supplypod/extractionpod/inteq/proc/confirm_item_received(obj/item/item)
+	if(QDELETED(src) || QDELETED(item) || item.loc != src)
+		return
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/mob/living/owner_mob = owner?.owner?.current
+	if(!system || !contract || !owner_mob || owner_mob.ckey != owner_ckey || !system.complete_item_delivery(owner_mob, contract, item))
+		reject_contents(item)
+		return
+	if(timeout_timer)
+		deltimer(timeout_timer)
+		timeout_timer = null
+	startExitSequence(src)
+
+/obj/structure/closet/supplypod/extractionpod/inteq/proc/reject_contents(atom/movable/entered)
+	if(entered && entered.loc == src)
+		entered.forceMove(get_turf(src))
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/mob/living/owner_mob = owner?.owner?.current
+	if(owner_mob?.ckey == owner_ckey)
+		to_chat(owner_mob, span_warning("Капсула принимает только назначенный предмет."))
+
+/obj/structure/closet/supplypod/extractionpod/inteq/proc/expire_if_unloaded()
+	timeout_timer = null
+	if(QDELETED(src) || !reversing)
+		return
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/contract_is_active = FALSE
+	if(contract && system)
+		contract_is_active = contract in system.active_contracts
+	if(contract?.delivery_pod_ref?.resolve() == src)
+		contract.delivery_pod_ref = null
+		contract.delivery_item_ref = null
+	for(var/atom/movable/entered in contents)
+		entered.forceMove(get_turf(src))
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/mob/living/owner_mob = owner?.owner?.current
+	if(contract_is_active && owner_mob?.ckey == owner_ckey)
+		to_chat(owner_mob, span_warning("Дроппод ушёл без груза. Контракт остаётся активным."))
+		if(owner.uplink)
+			SStgui.update_uis(owner.uplink)
+	startExitSequence(src)

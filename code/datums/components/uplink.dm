@@ -258,7 +258,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	data["categories"] = build_uplink_shop_categories(user)
 	var/datum/antagonist/traitor/traitor_datum = user.mind.has_antag_datum(/datum/antagonist/traitor)
 	if(traitor_datum?.reputation_system)
-		data["reputationProfile"] = traitor_datum.reputation_system.build_tgui_payload(telecrystals)
+		data["reputationProfile"] = traitor_datum.reputation_system.build_tgui_payload(telecrystals, user)
 	return data
 
 /// Список категорий для TGUI: без позиций, недоступных из‑за hijack_only, blocked_round_types, роли и вида.
@@ -324,8 +324,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 		if(!reputation_system)
 			return TRUE
 		switch(params["subaction"])
-			if("submit_contract")
-				reputation_system.submit_item_contract(usr, params["contract_id"])
+			if("call_drop_pod")
+				reputation_system.call_delivery_pod(usr, params["contract_id"])
 			if("reroll_contract")
 				reputation_system.reroll_contract()
 				usr?.playsound_local(usr, 'sound/machines/terminal_off.ogg', 50, FALSE)

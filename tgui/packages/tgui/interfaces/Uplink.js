@@ -73,6 +73,11 @@ const ActionContractPool = (props) => {
                   Цель: {contract.target_name} · {contract.target_role}
                   {' · '}Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
                 </Box>
+                {contract.contract_type === 'steal_item' && (
+                  <Box mt={0.5} color="label">
+                    Где взять: {contract.location} · Пункт передачи: {contract.dropoff_location}
+                  </Box>
+                )}
               </Section>
             ))}
           </Section>
@@ -332,29 +337,43 @@ const ReputationDossier = (props) => {
             key={contract.contract_id}
             title={contract.title}
             buttons={
-              contract.contract_type !== 'item_retrieval'
+              contract.contract_type === 'item_retrieval' || contract.contract_type === 'steal_item'
                 ? <Button
+                  icon="box"
+                  disabled={!contract.can_call_drop_pod || contract.delivery_pending}
+                  onClick={() => act('traitor_reputation_action', {
+                    subaction: 'call_drop_pod',
+                    contract_id: contract.contract_id,
+                  })}
+                  content={
+                    contract.delivery_pending
+                      ? 'Дроппод вызван'
+                      : contract.contract_type === 'steal_item' && !contract.theft_completed
+                        ? 'Сначала украдите предмет'
+                        : 'Вызвать дроппод'
+                  } />
+                : <Button
                   icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
                   disabled
                   content={contract.contract_type === 'pvp_contract' ? 'Цель назначена' : 'Выполняется'} />
-                : <Button
-                  icon="check"
-                  onClick={() => act('traitor_reputation_action', {
-                    subaction: 'submit_contract',
-                    contract_id: contract.contract_id,
-                  })}
-                  content="Сдать" />
             }>
             <Box>{contract.description}</Box>
             {contract.contract_type === 'pvp_contract' && (
               <Box mt={0.5} color="average">
                 Цель: {contract.target_name} · Вид: {contract.target_species} · Должность: {contract.target_role}
+              </Box>
+            )}
+            {contract.contract_type === 'steal_item' && (
+              <Box mt={0.5} color="average">
+                Цель: {contract.target_name} · Должность: {contract.target_role}
                 {' · '}Вещь: {contract.required_item_name || 'не указана'}
-                {' · '}Воровство: {contract.theft_completed ? 'выполнено' : 'не выполнено'}
+                {' · '}Кража: {contract.theft_completed ? 'выполнена' : 'не выполнена'}
               </Box>
             )}
             <Box mt={0.5} color="label">
-              Место: {contract.location} · Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
+              Где взять: {contract.location}
+              {contract.dropoff_location && <> · Пункт передачи: {contract.dropoff_location}</>}
+              {' · '}Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
             </Box>
           </Section>
         ))}
