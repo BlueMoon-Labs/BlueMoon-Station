@@ -103,9 +103,35 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("threshold" = 1000, "bonus_tc" = 13, "threat_level" = "critical", "label" = "Критическая угроза"),
 	)
 	var/static/list/contract_templates = list(
-		list("title" = "Антикварный лазерный пистолет капитана", "description" = "Изымите редкий лазерный пистолет капитана и передайте его InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain, "tc" = 8, "rep" = 140),
-		list("title" = "Ручной телепортатор", "description" = "Найдите ручной телепортатор и передайте его InteQ.", "location" = "Инженерный отдел", "item" = /obj/item/hand_tele, "tc" = 7, "rep" = 120),
-		list("title" = "Многофазный энергетический пистолет", "description" = "Изымите служебный энергетический пистолет главы службы безопасности и передайте его InteQ.", "location" = "Кабинет главы службы безопасности", "item" = /obj/item/gun/energy/e_gun/hos, "tc" = 7, "rep" = 120),
+		// === Низкий риск (min_rep = 0) — стандартное снаряжение, всегда доступно ===
+		list("title" = "Бронежилет охраны", "description" = "Добудьте бронежилет офицера безопасности и передайте через дроппод.", "location" = "Пост безопасности", "item" = /obj/item/clothing/suit/armor/vest, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Шлем охраны", "description" = "Раздобудьте шлем офицера безопасности и передайте через дроппод.", "location" = "Пост безопасности", "item" = /obj/item/clothing/head/helmet/sec, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Дробовик охраны", "description" = "Изъмите дробовик из оружейной и доставьте его InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/shotgun/riot, "tc" = 4, "rep" = 65, "min_rep" = 0),
+		list("title" = "Пистолет детектива", "description" = "Добудьте служебный revolverдетектива и передайте через дроппод.", "location" = "Кабинет детектива", "item" = /obj/item/gun/ballistic/revolver/detective, "tc" = 3, "rep" = 55, "min_rep" = 0),
+		list("title" = "Дезинтегратор", "description" = "Изъмите дизейблер из поста охраны и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/energy/disabler, "tc" = 3, "rep" = 55, "min_rep" = 0),
+		list("title" = "Бронежилет детектива", "description" = "Достаньте скрытый бронежилет детектива и передайте его InteQ.", "location" = "Кабинет детектива", "item" = /obj/item/clothing/suit/armor/vest/det_suit, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Боевой нож", "description" = "Добудьте боевой нож и передайте его InteQ.", "location" = "Оружейная", "item" = /obj/item/knife/combat, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Ручной телепортатор", "description" = "Найдите ручной телепортатор и передайте его InteQ.", "location" = "Инженерный отдел", "item" = /obj/item/hand_tele, "tc" = 7, "rep" = 120, "min_rep" = 0),
+
+		// === Средний риск (min_rep = 150) — спецснаряжение командования ===
+		list("title" = "Автоматическая винтовка C-20r", "description" = "Изъмите штурмовую винтовку C-20r из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/c20r, "tc" = 6, "rep" = 100, "min_rep" = 150),
+		list("title" = "Продвинутый тазер", "description" = "Добудьте продвинутый тазер офицера и передайте через дроппод.", "location" = "Пост безопасности", "item" = /obj/item/gun/energy/e_gun/advtaser, "tc" = 5, "rep" = 90, "min_rep" = 150),
+		list("title" = "Бронежилет вардена", "description" = "Добудьте бронированный жилет вардена и передайте через дроппод.", "location" = "Кабинет вардена", "item" = /obj/item/clothing/suit/armor/vest/warden, "tc" = 5, "rep" = 90, "min_rep" = 150),
+		list("title" = "Пластинчатый бронежилет", "description" = "Изъмите усиленный бронежилет из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/suit/armor/bulletproof, "tc" = 6, "rep" = 100, "min_rep" = 150),
+		list("title" = "Многофазный энергетический пистолет", "description" = "Изымите служебный энергетический пистолет главы службы безопасности и передайте его InteQ.", "location" = "Кабинет главы службы безопасности", "item" = /obj/item/gun/energy/e_gun/hos, "tc" = 7, "rep" = 120, "min_rep" = 150),
+		list("title" = "Пульсер", "description" = "Добудьте рентгеновский лазер и передайте InteQ.", "location" = "Научный отдел", "item" = /obj/item/gun/energy/xray, "tc" = 6, "rep" = 100, "min_rep" = 150),
+
+		// === Высокий риск (min_rep = 300) — командирское и редкое снаряжение ===
+		list("title" = "Бронежилет главы безопасности", "description" = "Изъмите бронежилет главы безопасности и передайте через дроппод.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos, "tc" = 8, "rep" = 130, "min_rep" = 300),
+		list("title" = "Антикварный лазерный пистолет капитана", "description" = "Изымите редкий лазерный пистолет капитана и передайте его InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain, "tc" = 8, "rep" = 140, "min_rep" = 300),
+		list("title" = "Карапас капитана", "description" = "Раздобудьте броневой карапас капитана и передайте через дроппод.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/armor/vest/capcarapace, "tc" = 9, "rep" = 150, "min_rep" = 300),
+		list("title" = "Снайперская винтовка", "description" = "Добудьте снайперскую винтовку из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/sniper_rifle, "tc" = 8, "rep" = 130, "min_rep" = 300),
+		list("title" = "Противопехотная автоматическая винтовка", "description" = "Изъмите пулемёт L6 SAW из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/l6_saw, "tc" = 9, "rep" = 140, "min_rep" = 300),
+
+		// === Критический риск (min_rep = 600) — стратегические объекты ===
+		list("title" = "Ядерный диск аутентификации", "description" = "Перехватите диск ядерной аутентификации и передайте через дроппод. Работайте незаметно.", "location" = "Капитанский мостик", "item" = /obj/item/disk/nuclear, "tc" = 12, "rep" = 200, "min_rep" = 600),
+		list("title" = "Пластинчатый бронежилет HoS", "description" = "Добудьте усиленный plate carrier главы безопасности и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos/platecarrier, "tc" = 11, "rep" = 180, "min_rep" = 600),
+		list("title" = "Ядерное многофазное орудие", "description" = "Изъмите энергетическое оружие ядерного агента и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/energy/e_gun/nuclear, "tc" = 12, "rep" = 200, "min_rep" = 600),
 	)
 
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
@@ -321,15 +347,27 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_system/proc/generate_contract_set()
 	clear_active_contracts()
-	generate_contract(contract_templates[rand(1, length(contract_templates))])
+	var/list/template = pick_available_contract_template()
+	if(template)
+		generate_contract(template)
 
 /datum/traitor_reputation_system/proc/generate_next_item_contract()
 	if(QDELETED(src))
 		return
-	generate_contract(contract_templates[rand(1, length(contract_templates))])
+	var/list/template = pick_available_contract_template()
+	if(template)
+		generate_contract(template)
 	var/datum/antagonist/traitor/owner = get_owner()
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
+
+/datum/traitor_reputation_system/proc/pick_available_contract_template()
+	var/list/available = list()
+	for(var/list/template as anything in contract_templates)
+		var/min_rep = template["min_rep"] || 0
+		if(reputation >= min_rep)
+			available += list(template)
+	return length(available) ? pick(available) : contract_templates[1]
 
 /datum/traitor_reputation_system/proc/clear_active_contracts()
 	var/list/contracts_to_clear = active_contracts.Copy()
