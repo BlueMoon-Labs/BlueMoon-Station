@@ -40,7 +40,7 @@
 	melee_damage_upper = 30
 	wound_bonus = 10
 	bare_wound_bonus = 15
-	armour_penetration = 30
+	armour_penetration = MELEE_AP_ANTAGONIST
 	sharpness = SHARP_EDGED
 	see_in_dark = 8
 	blood_volume = 0 //No bleeding on getting shot, for skeddadles
