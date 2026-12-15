@@ -795,18 +795,13 @@ const SoundsTab = (props: { belly: BellyState; edit: boolean }) => {
   );
 };
 
-const FULLSCREEN_PREVIEWS = [
-  { id: 'dark', label: 'Тёмный', asset: 'vore_preview_dark.png' },
-  { id: 'blue', label: 'Синий', asset: 'vore_preview_blue.png' },
-  { id: 'flesh', label: 'Плоть', asset: 'vore_preview_flesh.png' },
-];
-
 /** Визуал полноэкранные оверлеи добычи + свёрнутые FX-заглушки. */
 const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
-  const { act } = useBackend<VorePanelData>();
+  const { act, data } = useBackend<VorePanelData>();
   const { belly, edit } = props;
   const selected = belly.belly_fullscreen || '';
-  const active = FULLSCREEN_PREVIEWS.find((style) => style.id === selected);
+  const options = data.belly_vfx || [];
+  const active = options.find((style) => style.id === selected);
   const alpha = belly.fullscreen_alpha;
 
   return (
@@ -839,12 +834,10 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   src={resolveAsset(active.asset)}
                   width="200"
                   height="200"
-                  alt={active.label}
                   style={{ borderRadius: '4px', opacity: Math.max(alpha / 255, 0.15) }}
                 />
               </Stack.Item>
               <Stack.Item grow basis="0" minWidth={0}>
-                <Box bold>{active.label}</Box>
                 <Box color="label">
                   Этот стиль увидит добыча внутри нутра.
                 </Box>
@@ -895,17 +888,15 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                 Отключено
               </Button>
             </Box>
-            {FULLSCREEN_PREVIEWS.map((style) => (
+            {options.map((style) => (
               <Button
                 key={style.id}
                 fluid
                 p={0}
                 selected={selected === style.id}
-                tooltip={`Стиль «${style.label}».`}
                 onClick={() => act('set_field', { field: 'belly_fullscreen', value: style.id })}>
                 <img
                   src={resolveAsset(style.asset)}
-                  alt={style.label}
                   style={{
                     width: '100%',
                     height: '84px',

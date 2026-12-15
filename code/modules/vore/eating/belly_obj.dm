@@ -302,31 +302,6 @@
 		S.frequency = noise_freq
 	return S
 
-// Полноэкранный оверлей добычи (Vore FX)
-/atom/movable/screen/fullscreen/scaled/vore
-	icon = 'icons/mob/vore_fullscreens/belly_overlays.dmi'
-	icon_state = "flesh"
-	layer = VORE_LAYER
-
-/obj/belly/proc/apply_fullscreen(mob/living/L, fullscreen_category = "vore_belly")
-	if(!istype(L) || !L.client)
-		return
-	if(!belly_fullscreen)
-		L.clear_fullscreen(fullscreen_category, 0)
-		return
-	var/atom/movable/screen/fullscreen/scaled/vore/S = L.overlay_fullscreen(fullscreen_category, /atom/movable/screen/fullscreen/scaled/vore)
-	if(!S)
-		return
-	S.icon_state = belly_fullscreen
-	S.alpha = fullscreen_alpha
-	S.color = fullscreen_color || null
-
-/obj/belly/proc/update_fullscreen()
-	for(var/mob/living/M in contents)
-		apply_fullscreen(M)
-	if(owner.fullscreens["vore_belly_self"])
-		apply_fullscreen(owner, "vore_belly_self")
-
 // Подстановка переменных в сообщения нутра (%pred/%prey/%belly/%count/%countprey)
 /obj/belly/proc/apply_message_vars(var/text, var/mob/living/prey)
 	var/count_prey = 0

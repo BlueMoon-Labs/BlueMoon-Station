@@ -68,6 +68,12 @@ GLOBAL_LIST_INIT(vore_liquid_reagents, list(
 	"Мёд" = /datum/reagent/consumable/honey,
 ))
 
+GLOBAL_LIST_INIT(belly_vfx, list(
+	"dark" = "vore_preview_dark.png",
+	"blue" = "vore_preview_blue.png",
+	"flesh" = "vore_preview_flesh.png",
+))
+
 #define isbelly(A) istype(A, /obj/belly)
 
 #define QDEL_NULL_LIST(x) if(x) { for(var/y in x) { qdel(y) } ; x = null }

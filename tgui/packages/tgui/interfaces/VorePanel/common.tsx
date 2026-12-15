@@ -179,6 +179,7 @@ export interface VorePanelData {
   export_text?: string | null;
   vore_taste?: string;
   vore_smell?: string;
+  belly_vfx?: Array<{ id: string; asset: string }>;
 
   // Заглушки под будущие секции
   soulcatcher?: { name?: string } | null;

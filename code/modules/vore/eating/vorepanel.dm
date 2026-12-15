@@ -266,6 +266,13 @@
 			"path" = "[GLOB.vore_liquid_reagents[liquid_name]]",
 		)))
 	data["liquid_options"] = liquid_options
+	var/list/vfx_options = list()
+	for(var/vfx in GLOB.belly_vfx)
+		vfx_options.Add(list(list(
+			"id" = vfx,
+			"asset" = "[GLOB.belly_vfx[vfx]]",
+		)))
+	data["belly_vfx"] = vfx_options
 
 	// Секция "Внутри", где мы сейчас находимся
 	var/atom/hostloc = host.loc
@@ -784,7 +791,7 @@
 		if("belly_fullscreen")
 			if(new_value == "" || new_value == "none")
 				B.belly_fullscreen = null
-			else if(new_value in list("dark", "blue", "flesh"))
+			else if(new_value in GLOB.belly_vfx)
 				B.belly_fullscreen = new_value
 			else
 				return FALSE
@@ -1112,7 +1119,7 @@
 		if(import_reagent && (import_reagent in GLOB.chemical_reagents_list))
 			B.liquid_reagent = data["liquid_reagent"]
 	B.liquid_rate = round(import_num(data, "liquid_rate", B.liquid_rate, 0, 10))
-	if(istext(data["belly_fullscreen"]) && (data["belly_fullscreen"] in list("dark", "blue", "flesh")))
+	if(istext(data["belly_fullscreen"]) && (data["belly_fullscreen"] in GLOB.belly_vfx))
 		B.belly_fullscreen = data["belly_fullscreen"]
 	if(istext(data["fullscreen_color"]) && length(data["fullscreen_color"]) == 7 && copytext(data["fullscreen_color"], 1, 2) == "#")
 		B.fullscreen_color = data["fullscreen_color"]
