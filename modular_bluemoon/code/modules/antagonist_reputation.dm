@@ -89,6 +89,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/comms_restore_timer
 	var/list/disabled_comms_machines
 	var/next_reroll = 0
+	var/next_item_contract = 0
 	var/next_comms_perk = 0
 	var/next_recruit_perk = 0
 	var/next_alert_perk = 0
@@ -320,8 +321,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_system/proc/generate_contract_set()
 	clear_active_contracts()
-	for(var/list/template as anything in contract_templates)
-		generate_contract(template)
+	generate_contract(contract_templates[rand(1, length(contract_templates))])
+
+/datum/traitor_reputation_system/proc/generate_next_item_contract()
+	if(QDELETED(src))
+		return
+	generate_contract(contract_templates[rand(1, length(contract_templates))])
+	var/datum/antagonist/traitor/owner = get_owner()
+	if(owner?.uplink)
+		SStgui.update_uis(owner.uplink)
 
 /datum/traitor_reputation_system/proc/clear_active_contracts()
 	var/list/contracts_to_clear = active_contracts.Copy()
@@ -717,7 +725,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		earned_tc += tc_reward
 	active_contracts -= contract
 	if(contract.contract_type == "item_retrieval")
-		generate_contract(contract_templates[rand(1, length(contract_templates))])
+		next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
+		addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
 	var/completed_title = contract.title
 	to_chat(user, span_notice("Дроппод забрал предмет. Контракт «[completed_title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] CR."))
 	qdel(contract)
@@ -823,6 +832,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"contracts" = contracts,
 		"contract_pool" = contract_pool,
 		"reroll_ready" = world.time >= next_reroll,
+		"next_item_contract_in" = next_item_contract > world.time ? round((next_item_contract - world.time) / (1 SECONDS)) : 0,
 		"pvp_enabled" = pvp_events_enabled(),
 		"perks" = list(
 			"agent_chat" = has_perk("agent_chat"),
