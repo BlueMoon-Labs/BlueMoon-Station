@@ -3199,7 +3199,9 @@
 	data["bloodColor"] = prefs.blood_color
 	data["bloodType"] = prefs.blood_type
 	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
-	data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
+	// Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+	// data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
+	data["hardsuitWithTail"] = FALSE // Compatibility with cached old TGUI clients.
 
 	data["secDept"] = prefs.prefered_security_department
 	data["aiCoreDisplay"] = prefs.preferred_ai_core_display
@@ -4211,10 +4213,13 @@
 			prefs.custom_blood_color = TRUE
 			return TRUE
 
+		// Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+		// if("toggle_hardsuit_with_tail")
+		// 	prefs.features["hardsuit_with_tail"] = !prefs.features["hardsuit_with_tail"]
+		// 	preview_dirty = TRUE
+		// 	return TRUE
 		if("toggle_hardsuit_with_tail")
-			prefs.features["hardsuit_with_tail"] = !prefs.features["hardsuit_with_tail"]
-			preview_dirty = TRUE
-			return TRUE
+			return FALSE // Ignore stale TGUI actions without changing saved preferences.
 
 		if("set_sec_dept")
 			var/new_dept = params["value"]
