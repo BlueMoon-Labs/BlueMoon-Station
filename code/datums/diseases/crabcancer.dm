@@ -2,7 +2,7 @@
 	name = "Crab Cancer"
 	form = "Рак кожи"
 	max_stages = 3
-	cure_text = "Мутадон"
+	cure_text = "Mutadone"
 	spread_text = "Не заразно"
 	cures = list(/datum/reagent/medicine/mutadone)
 	agent = "Carcinisoprojection Jelly"

@@ -1,3 +1,66 @@
+/datum/unit_test/surgery_panel_lifecycle/Run()
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
+	var/obj/item/bodypart/arm = patient.get_bodypart(BODY_ZONE_L_ARM)
+	arm.change_bodypart_status(BODYPART_ROBOTIC, TRUE, TRUE)
+	var/datum/surgery/operation = allocate(/datum/surgery/organ_manipulation/mechanic/soft, patient, BODY_ZONE_L_ARM, arm)
+	var/datum/surgery_step/open_hatch/hatch = allocate(/datum/surgery_step/open_hatch)
+	operation.update_incision(hatch.incision_stage)
+	var/list/panels = patient.overlays_standing[LOWER_MEDICINE_LAYER]
+	TEST_ASSERT_EQUAL(length(panels), 1, "На протезе нет открытой панели.")
+	var/image/panel = panels[1]
+	TEST_ASSERT_EQUAL(panel.icon, 'modular_bluemoon/icons/mob/human/service_panels.dmi', "На протезе появился органический разрез.")
+	TEST_ASSERT_EQUAL(panel.icon_state, "human_l_arm_open", "Панель открылась не на левой руке.")
+	var/datum/surgery_step/mechanic_close/close_panel = allocate(/datum/surgery_step/mechanic_close)
+	operation.update_incision(close_panel.incision_stage)
+	TEST_ASSERT_NULL(patient.overlays_standing[LOWER_MEDICINE_LAYER], "После сборки осталась открытая панель.")
+
+/datum/unit_test/wound_overlay_lifecycle/Run()
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/obj/item/bodypart/arm = patient.get_bodypart(BODY_ZONE_R_ARM)
+	var/datum/wound/blunt/critical/fracture = allocate(/datum/wound/blunt/critical)
+	fracture.apply_wound(arm, silent = TRUE)
+	check_injury(patient, "human_r_arm_fracture")
+	var/datum/wound/slash/moderate/cut = allocate(/datum/wound/slash/moderate)
+	cut.apply_wound(arm, silent = TRUE)
+	check_injury(patient, "human_r_arm_fracture")
+
+	var/datum/surgery/operation = allocate(/datum/surgery/repair_bone_compound, patient, BODY_ZONE_R_ARM, arm)
+	operation.success_multiplier = 2
+	ADD_TRAIT(patient, CAN_BE_OPERATED_WITHOUT_PAIN, TRAIT_SOURCE_UNIT_TESTS)
+	var/datum/surgery_step/incise/incision = allocate(/datum/surgery_step/incise)
+	incision.time = 0
+	incision.initiate(surgeon, patient, BODY_ZONE_R_ARM, null, operation, try_to_fail = TRUE)
+	TEST_ASSERT_NULL(patient.overlays_standing[LOWER_MEDICINE_LAYER], "Неудачный этап оставил разрез.")
+	check_injury(patient, "human_r_arm_fracture")
+	incision.initiate(surgeon, patient, BODY_ZONE_R_ARM, null, operation)
+	check_injury(patient, "human_r_arm_incision", LOWER_MEDICINE_LAYER)
+	var/datum/surgery_step/clamp_bleeders/clamp_step = allocate(/datum/surgery_step/clamp_bleeders)
+	clamp_step.time = 0
+	clamp_step.initiate(surgeon, patient, BODY_ZONE_R_ARM, null, operation)
+	check_injury(patient, "human_r_arm_incision", LOWER_MEDICINE_LAYER)
+	var/datum/surgery_step/retract_skin/retract = allocate(/datum/surgery_step/retract_skin)
+	retract.time = 0
+	retract.initiate(surgeon, patient, BODY_ZONE_R_ARM, null, operation)
+	check_injury(patient, "human_r_arm_open", LOWER_MEDICINE_LAYER)
+	patient.regenerate_icons()
+	check_injury(patient, "human_r_arm_open", LOWER_MEDICINE_LAYER)
+	check_injury(patient, "human_r_arm_fracture")
+	qdel(operation)
+	TEST_ASSERT_NULL(patient.overlays_standing[LOWER_MEDICINE_LAYER], "Отмена операции оставила разрез.")
+	check_injury(patient, "human_r_arm_fracture")
+	qdel(fracture)
+	check_injury(patient, "human_r_arm_slash")
+	qdel(cut)
+	TEST_ASSERT_NULL(patient.overlays_standing[DAMAGE_LAYER], "После лечения остался спрайт травмы.")
+
+/datum/unit_test/wound_overlay_lifecycle/proc/check_injury(mob/living/carbon/human/patient, expected_state, layer_index = DAMAGE_LAYER)
+	var/list/images = patient.overlays_standing[layer_index]
+	TEST_ASSERT_EQUAL(length(images), 1, "Ожидался один спрайт травмы [expected_state].")
+	var/image/injury = images[1]
+	TEST_ASSERT_EQUAL(injury.icon_state, expected_state, "Неверная травма на правой руке.")
+	TEST_ASSERT(icon_exists(injury.icon, expected_state), "В DMI нет состояния [expected_state].")
+
 /// This test is used to make sure a flesh-and-bone base human can suffer all the types of wounds, and that suffering more severe wounds removes and replaces the lesser wound. Also tests that [/mob/living/carbon/proc/fully_heal] removes all wounds
 /datum/unit_test/test_human_base/Run()
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)

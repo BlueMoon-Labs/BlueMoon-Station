@@ -4,7 +4,7 @@
 	form = "Condition"
 	spread_text = "Неизвестно"
 	max_stages = 3
-	cure_text = "Анацея"
+	cure_text = "Anacea"
 	cures = list(/datum/reagent/toxin/anacea)
 	cure_chance = 4
 	agent = "неправильное поедание Смертельного сэндвича"

@@ -21,6 +21,13 @@
 	icon_state = "snow_leopard"
 	item_state = "snow_leopard"
 
+/obj/item/toy/plush/bm/velvet_moth
+	name = "Velvet Moth Plushie"
+	desc = "Пушистая ночная моль с загнутыми усиками. На тёмных бархатных крыльях вышиты алые полоски и две крошечные луны."
+	icon_state = "velvet_moth"
+	item_state = "velvet_moth"
+	squeak_override = list('modular_citadel/sound/voice/mothsqueak.ogg' = 1)
+
 /obj/item/toy/plush/bm/shark
 	name = "Shark Plushie"
 	desc = "A soft shark plushie for soft men. Mostly known as 'Blahaj', but some call it 'The IKEA shark'."
