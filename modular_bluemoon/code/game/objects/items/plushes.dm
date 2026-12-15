@@ -28,6 +28,15 @@
 	item_state = "velvet_moth"
 	squeak_override = list('modular_citadel/sound/voice/mothsqueak.ogg' = 1)
 
+/obj/item/toy/plush/bm/black_fox
+	name = "Плюшевый чернобур"
+	desc = "Мягкая игрушка в виде чёрной лисы с высокими ушами и белыми кисточками, светящимися циановыми глазами и пушистым хвостом. На ней тёмная мантия с красной полосой, оранжевой оторочкой и круглой фиолетово-золотой брошью. При сжатии игрушка тихо урчит по-лисьи — с переливчатым трелькающим окончанием."
+	icon_state = "black_fox"
+	item_state = "black_fox"
+	attack_verb = list("trilled", "yipped", "purr-nibbled")
+	squeak_override = list('modular_bluemoon/sound/plush/black_fox_purr1.ogg' = 1, 'modular_bluemoon/sound/plush/black_fox_purr2.ogg' = 1)
+	can_you_fuck_plush = FALSE // Именная игрушка по образу персонажа.
+
 /obj/item/toy/plush/bm/shark
 	name = "Shark Plushie"
 	desc = "A soft shark plushie for soft men. Mostly known as 'Blahaj', but some call it 'The IKEA shark'."
