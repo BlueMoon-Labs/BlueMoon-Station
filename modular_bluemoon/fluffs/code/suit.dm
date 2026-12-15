@@ -665,6 +665,7 @@
 			RESKIN_ITEM_STATE = "crimson_circuit_off"
 		)
 	)
+	actions_types = list(/datum/action/item_action/toggle_hood, /datum/action/item_action/polychromic/circuit)
 	var/list/stripe_tint
 
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/Initialize(mapload)
