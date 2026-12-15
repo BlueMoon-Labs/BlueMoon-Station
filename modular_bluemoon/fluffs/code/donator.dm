@@ -2916,6 +2916,4 @@
 	name = "NPC label hat"
 	slot = ITEM_SLOT_HEAD
 	path = /obj/item/clothing/head/donator/bm/npc_label_hat
-	// Пустой ckeywhitelist в этом слое означает доступ всем. Плейсхолдер "!" после ckey() не совпадает
-	// ни с одним реальным ключом, поэтому до вписывания ckey покупателя предмет недоступен.
-	ckeywhitelist = list("!")
+	ckeywhitelist = list("freakowo")
