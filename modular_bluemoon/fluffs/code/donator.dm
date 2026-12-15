@@ -2935,3 +2935,9 @@
 	slot = ITEM_SLOT_HEAD
 	path = /obj/item/clothing/head/donator/bm/npc_label_hat
 	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/black_fox_plush
+	name = "Плюшевый Кицуне"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/toy/plush/bm/black_fox
+	ckeywhitelist = list("kigachan", "dagran")

@@ -22,8 +22,8 @@
 	item_state = "snow_leopard"
 
 /obj/item/toy/plush/bm/black_fox
-	name = "Плюшевый чернобур"
-	desc = "Мягкий чернобур в тёмной мантии с фиолетово-золотой брошью и большим пушистым хвостом. Если сжать его, довольно урчит по-лисьи."
+	name = "Плюшевый Кицуне"
+	desc = "Soft to touch"
 	icon_state = "black_fox"
 	item_state = "black_fox"
 	squeak_override = list(
