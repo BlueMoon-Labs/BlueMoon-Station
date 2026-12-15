@@ -1,6 +1,8 @@
 // Перенос с старых работ, подробнее лс - pingva
 #define CHARACTER_SETUP_INTERFACE "CharacterSetup"
 #define CHARACTER_SETUP_HEADSHOT_MAX_LEN 400
+// Сколько раз повторять сборку превью после сбоя, прежде чем ждать нового действия игрока.
+#define CHARACTER_PREVIEW_UPDATE_RETRIES 3
 #define FEATURE_BOOL "bool"
 #define FEATURE_NUM "num"
 #define FEATURE_LIST "list"
@@ -37,6 +39,7 @@
 	var/datum/hair_paint_editor/setup/hair_paint_editor
 	var/tmp/preview_dirty = TRUE
 	var/tmp/preview_update_pending = FALSE
+	var/tmp/preview_update_failures = 0
 	var/list/feature_field_cache
 	var/list/marking_options_cache
 	var/list/language_icons_cache
@@ -397,15 +400,21 @@
 	if(background_preview && !background_preview.is_current())
 		QDEL_NULL(background_preview)
 	var/atom/movable/screen/map_view/character_setup_screen/viewer_screen = LAZYACCESS(viewer_screens, user)
+	var/new_viewer_screen = FALSE
 	if(!viewer_screen)
 		viewer_screen = new
 		viewer_screen.generate_view("character_setup_[REF(src)]_[REF(user)]_map")
 		LAZYSET(viewer_screens, user, viewer_screen)
 		preview_dirty = TRUE
+		preview_update_failures = 0
+		new_viewer_screen = TRUE
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, CHARACTER_SETUP_INTERFACE, "Создание персонажа")
 		ui.open()
+	if(new_viewer_screen)
+		// Как и в других TGUI-превью, карта регистрируется только после показа окна.
+		viewer_screen.display_to(user, ui.window)
 	// Справочники отправляем отдельно; повторное открытие использует уже готовый кэш.
 	if(!heavy_static_ready && !heavy_static_pending)
 		heavy_static_pending = TRUE
@@ -3843,13 +3852,9 @@
 	if(!preview_dirty || preview_update_pending)
 		return
 	prune_viewer_screens()
-	var/viewport_ready = FALSE
-	for(var/viewer in viewer_screens)
-		var/atom/movable/screen/map_view/character_setup_screen/viewer_screen = viewer_screens[viewer]
-		if(viewer_screen.viewport_width)
-			viewport_ready = TRUE
-			break
-	if(!viewport_ready)
+	// Размер карты нужен только для кадра: саму внешность можно собрать и до замера.
+	// Иначе пропущенный onResize от ByondUi оставляет редактор без модели навсегда.
+	if(!length(viewer_screens))
 		return
 	preview_update_pending = TRUE
 	addtimer(CALLBACK(src, PROC_REF(run_preview_update)), SSjob.initialized ? 0.1 SECONDS : 1 SECONDS)
@@ -3861,7 +3866,12 @@
 		preview_dirty = TRUE
 		preview_update_pending = FALSE
 		stack_trace("Ошибка сборки превью персонажа: [error]")
+		// Один сбой не должен оставлять окно без модели до следующего действия игрока.
+		if(preview_update_failures < CHARACTER_PREVIEW_UPDATE_RETRIES && !QDELETED(src))
+			preview_update_failures++
+			addtimer(CALLBACK(src, PROC_REF(schedule_preview_update)), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return
+	preview_update_failures = 0
 	preview_update_pending = FALSE
 	if(!QDELETED(src))
 		schedule_preview_update()
@@ -4148,8 +4158,7 @@
 			if(!viewer_screen.set_viewport_size(width, height))
 				return
 			if(!was_ready)
-				// Замер приходит после winset из ByondUi: подкарту уже создали, можно регистрировать плоскости.
-				viewer_screen.display_to_client(usr.client)
+				// Первый замер приходит после winset из ByondUi: перерисовываем кадр с учётом его сторон.
 				push_preview_update()
 			schedule_preview_update()
 			return FALSE
