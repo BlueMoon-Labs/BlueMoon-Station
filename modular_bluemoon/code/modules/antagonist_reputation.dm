@@ -982,7 +982,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		deltimer(pending_knockout_timer)
 		pending_knockout_timer = null
 		pending_knockout_attacker_ckey = null
-	if(system && contract && contract in system.active_contracts && contract.contract_type == "knock_out" && damagetype == STAMINA && damage > 0 && attacker_ckey == owner_mind?.key)
+	if(system && contract && (contract in system.active_contracts) && contract.contract_type == "knock_out" && damagetype == STAMINA && damage > 0 && attacker_ckey == owner_mind?.key)
 		if(pending_knockout_timer)
 			deltimer(pending_knockout_timer)
 		pending_knockout_attacker_ckey = attacker_ckey
@@ -1028,7 +1028,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		deltimer(pending_knockout_timer)
 		pending_knockout_timer = null
 	pending_knockout_attacker_ckey = null
-	if(system && contract && contract in system.active_contracts && contract.contract_type == "knock_out" && amount >= 30 && attacker_ckey == owner_mind?.key)
+	if(system && contract && (contract in system.active_contracts) && contract.contract_type == "knock_out" && amount >= 30 && attacker_ckey == owner_mind?.key)
 		complete_action()
 
 /datum/traitor_reputation_action_tracker/proc/on_target_death(mob/living/target, gibbed)
@@ -1042,7 +1042,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_action_tracker/proc/expire_contract()
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	if(system && contract && contract in system.active_contracts)
+	if(system && contract && (contract in system.active_contracts))
 		system.active_contracts -= contract
 		contract.tracker_ref = null
 		qdel(contract)
@@ -1063,7 +1063,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/antagonist/traitor/owner = system?.get_owner()
 	var/obj/item/required_item = required_item_ref?.resolve()
 	var/mob/living/picker = owner?.owner?.current
-	if(required_item && picker && required_item in picker.GetAllContents())
+	if(required_item && picker && (required_item in picker.GetAllContents()))
 		record_required_item_transfer(required_owner, picker)
 
 /datum/traitor_reputation_action_tracker/proc/on_required_item_stripped(datum/source, mob/previous_owner, mob/living/stripper)
@@ -1226,7 +1226,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	SIGNAL_HANDLER
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	if(system && contract && contract in system.active_contracts)
+	if(system && contract && (contract in system.active_contracts))
 		system.active_contracts -= contract
 		contract.tracker_ref = null
 		qdel(contract)
@@ -1262,7 +1262,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	UnregisterSignal(src, COMSIG_ATOM_ENTERED)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/contract_was_active = system && contract && contract in system.active_contracts
+	var/contract_was_active = system && contract && (contract in system.active_contracts)
 	if(contract?.delivery_pod_ref?.resolve() == src)
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
@@ -1410,7 +1410,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/dossier_reserved = FALSE
 
 /datum/objective/inteq/pvp_contract/proc/reserve_dossier()
-	if(dossier_reserved && src in GLOB.traitor_reputation_pvp_objective_reservations)
+	if(dossier_reserved && (src in GLOB.traitor_reputation_pvp_objective_reservations))
 		return TRUE
 	dossier_reserved = FALSE
 	if(!traitor_reputation_has_pvp_dossier_slot())
@@ -1457,3 +1457,4 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/objective/inteq/quality/check_completion()
 	var/datum/traitor_reputation_system/system = get_reputation_system()
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85
+
