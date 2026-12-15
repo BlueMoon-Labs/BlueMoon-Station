@@ -27,6 +27,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	var/failsafe_code
 	var/compact_mode = FALSE
 	var/debug = FALSE
+	var/uplink_catalog_seed = 0
 	/// Traitor contract rerolls used this round; first is free, then 1 TC each.
 	var/traitor_contract_rerolls = 0
 	///Instructions on how to access the uplink based on location
@@ -41,6 +42,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	is_syndicate = syndicate
 	if(!isitem(parent))
 		return COMPONENT_INCOMPATIBLE
+	uplink_catalog_seed = rand(1, 999999)
 
 
 	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(OnAttackBy))
@@ -128,6 +130,12 @@ GLOBAL_LIST_EMPTY(uplinks)
 /datum/component/uplink/proc/is_uplink_item_visible_to_user(mob/user, datum/uplink_item/I)
 	if(!I || I.limited_stock == 0 || (I.type in blocked_uplink_items))
 		return FALSE
+	var/datum/antagonist/traitor/traitor_datum = user?.mind?.has_antag_datum(/datum/antagonist/traitor)
+	var/datum/traitor_reputation_system/reputation_system = traitor_datum?.reputation_system
+	if(reputation_system)
+		var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
+		if(reputation_system.reputation < minimum_reputation)
+			return FALSE
 	if(I.hijack_only && !can_access_hijack_uplink_items(user))
 		return FALSE
 	if(LAZYLEN(I.blocked_round_types) && (GLOB.round_type in I.blocked_round_types))
@@ -248,24 +256,57 @@ GLOBAL_LIST_EMPTY(uplinks)
 	data["theme"] = uplink_theme || (is_syndicate ? "syndicate" : "inteq")
 	data["currencySymbol"] = is_syndicate ? "TC" : "CR"
 	data["categories"] = build_uplink_shop_categories(user)
+	var/datum/antagonist/traitor/traitor_datum = user.mind.has_antag_datum(/datum/antagonist/traitor)
+	if(traitor_datum?.reputation_system)
+		data["reputationProfile"] = traitor_datum.reputation_system.build_tgui_payload(telecrystals)
 	return data
 
 /// Список категорий для TGUI: без позиций, недоступных из‑за hijack_only, blocked_round_types, роли и вида.
 /datum/component/uplink/proc/build_uplink_shop_categories(mob/user)
 	var/list/out = list()
+	var/datum/antagonist/traitor/traitor_datum = user?.mind?.has_antag_datum(/datum/antagonist/traitor)
+	var/datum/traitor_reputation_system/reputation_system = traitor_datum?.reputation_system
 	for(var/category in uplink_items)
 		var/list/cat = list(
 			"name" = category,
 			"items" = (category == selected_cat ? list() : null))
+		var/has_locked_item = FALSE
+		var/item_index = 0
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/I = uplink_items[category][item]
-			if(!is_uplink_item_visible_to_user(user, I))
+			item_index++
+			if(reputation_system)
+				var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
+				if(reputation_system.reputation < minimum_reputation)
+					if(!has_locked_item)
+						cat["items"] += list(list(
+							"name" = "Зашифрованная позиция",
+							"cost" = 0,
+							"desc" = "Сигнал ненадёжен. Требуется репутация: [minimum_reputation].",
+							"icon" = null,
+							"locked" = TRUE,
+						))
+						has_locked_item = TRUE
+					continue
+				var/item_cost = get_purchase_cost(I)
+				var/catalog_rotation = uplink_catalog_seed + item_index + round(world.time / TRAITOR_REPUTATION_CATALOG_ROTATION)
+				var/catalog_chance = 100
+				if(item_cost >= 30)
+					catalog_chance = 35
+				else if(item_cost >= 20)
+					catalog_chance = 50
+				else if(item_cost >= 10)
+					catalog_chance = 65
+				if((catalog_rotation % 100) >= catalog_chance)
+					continue
+			else if(!is_uplink_item_visible_to_user(user, I))
 				continue
 			cat["items"] += list(list(
 				"name" = I.name,
 				"cost" = get_purchase_cost(I),
 				"desc" = I.desc,
 				"icon" = get_item_icon(I.icon_state_override || I.item),
+				"locked" = FALSE,
 			))
 		out += list(cat)
 	return out
@@ -277,6 +318,38 @@ GLOBAL_LIST_EMPTY(uplinks)
 	. = ..()
 	if(.)
 		return
+	if(action == "traitor_reputation_action")
+		var/datum/antagonist/traitor/traitor_datum = usr?.mind?.has_antag_datum(/datum/antagonist/traitor)
+		var/datum/traitor_reputation_system/reputation_system = traitor_datum?.reputation_system
+		if(!reputation_system)
+			return TRUE
+		switch(params["subaction"])
+			if("submit_contract")
+				reputation_system.submit_item_contract(usr, params["contract_id"])
+			if("reroll_contract")
+				reputation_system.reroll_contract()
+				usr?.playsound_local(usr, 'sound/machines/terminal_off.ogg', 50, FALSE)
+			if("activate_contract")
+				reputation_system.activate_contract(params["contract_id"])
+			if("spawn_pvp_contract")
+				reputation_system.spawn_pvp_contract()
+				return TRUE
+			if("menu_dossier")
+				usr?.playsound_local(usr, 'sound/machines/uplinkpurchase.ogg', 35, FALSE)
+			if("menu_category")
+				usr?.playsound_local(usr, 'sound/machines/twobeep.ogg', 25, FALSE)
+			if("agent_chat")
+				reputation_system.send_agent_chat(usr, params["message"])
+			if("comms_blackout")
+				reputation_system.activate_comms_blackout(usr)
+			if("false_alert")
+				reputation_system.send_false_head_alert(usr)
+			if("crew_recruit")
+				reputation_system.recruit_crew(usr, params["target_ref"])
+			if("evac_priority")
+				reputation_system.activate_evac_priority(usr)
+		SStgui.update_uis(src)
+		return TRUE
 	switch(action)
 		if("lock")
 			active = FALSE
@@ -337,6 +410,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 
 	U.purchase(user, src)
 	record_purchase(U, purchase_cost)
+	var/datum/antagonist/traitor/traitor_datum = user?.mind?.has_antag_datum(/datum/antagonist/traitor)
+	traitor_datum?.reputation_system?.record_purchase(purchase_cost)
 	return TRUE
 
 /// Счётчик рероллов, остаток лимита и статистика раунда после покупки.

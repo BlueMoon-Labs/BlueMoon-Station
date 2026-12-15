@@ -18,6 +18,7 @@
 
 	///reference to the uplink this traitor was given, if they were.
 	var/datum/component/uplink/uplink
+	var/datum/traitor_reputation_system/reputation_system
 
 	var/datum/contractor_hub/contractor_hub
 	/// Экономическое задание уже заменено на обычное: второй замены и новых экономических заданий не будет
@@ -77,6 +78,8 @@
 	assign_traitor_kind()
 	finalize_traitor()
 	uplink = owner.find_syndicate_uplink()
+	if(!istype(src, /datum/antagonist/traitor/training))
+		reputation_system = new(src)
 	return ..()
 
 /// Класс по весам раунда и учёт в режиме; учебный подтип ставит выбранный класс без учёта.
@@ -98,6 +101,7 @@
 	traitor_kind.on_removal(src)
 	SSticker.mode.traitors -= owner
 	owner.special_role = null
+	QDEL_NULL(reputation_system)
 	return ..()
 
 /datum/antagonist/traitor/proc/handle_hearing(datum/source, list/hearing_args)

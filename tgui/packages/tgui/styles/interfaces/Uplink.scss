@@ -1,0 +1,34 @@
+.uplink--locked {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 3px,
+        rgba(220, 236, 255, 0.22) 4px,
+        transparent 5px
+      );
+    animation: uplink-signal-scan 7s linear infinite;
+  }
+
+  > * {
+    filter: saturate(0.35) contrast(0.88);
+  }
+}
+
+@keyframes uplink-signal-scan {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 18px;
+  }
+}

@@ -54,7 +54,7 @@
 /obj/machinery/evidence_locker/attackby(obj/item/thing, mob/living/user, params)
 	if(user.a_intent == INTENT_HARM)
 		return ..()
-	if(!econ_is_contraband(thing) && (thing.tool_behaviour || istype(thing, /obj/item/storage/part_replacer)))
+	if(!econ_is_contraband(thing) && !istype(thing, /obj/item/traitor_reputation_evidence) && (thing.tool_behaviour || istype(thing, /obj/item/storage/part_replacer)))
 		return ..()
 	if(store(thing, user))
 		return TRUE
@@ -88,6 +88,14 @@
 	if(!allowed(user))
 		deny(user)
 		return FALSE
+	if(istype(thing, /obj/item/traitor_reputation_evidence))
+		if(!user.transferItemToLoc(thing, src))
+			return FALSE
+		stored += thing
+		locker_feedback("locker_accept", 'sound/economy/locker_confirm.ogg')
+		to_chat(user, span_notice("Следственная улика помещена в хранилище и отмечена для сопоставления отпечатков."))
+		log_game("[key_name(user)] поместил следственную улику ([thing.type]) в хранилище улик в [AREACOORD(src)]")
+		return TRUE
 	if(!GLOB.econ_contraband_built)
 		to_chat(user, span_warning("[src] ещё сверяет каталог NT, попробуйте позже."))
 		return FALSE
