@@ -847,7 +847,6 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   name= {active.id}
                   style={{
                     borderRadius: '4px',
-                    opacity: Math.max(alpha / 255, 0.15),
                     position: 'absolute',
                   }}
                   />
@@ -856,7 +855,6 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   name= {active.id}
                   style={{
                     borderRadius: '4px',
-                    opacity: Math.max(alpha / 255, 0.15),
                     position: 'absolute',
                   }}
                   />
@@ -865,7 +863,6 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   name= {active.id}
                   style={{
                     borderRadius: '4px',
-                    opacity: Math.max(alpha / 255, 0.15),
                     position: 'absolute',
                   }}
                   />

@@ -121,7 +121,6 @@ GLOBAL_LIST_INIT(belly_vfx, list(
 	"VBOanim_taurbelly1",
 	"a_tumby",
 	"another_tumby",
-	"base",
 	"brown_internals",
 	"brown_internals_hole",
 	"da_tumby",
