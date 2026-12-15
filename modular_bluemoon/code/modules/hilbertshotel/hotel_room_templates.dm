@@ -158,7 +158,7 @@
 	landingZoneRelativeY = 2
 	category = GHC_STATION
 
-/datum/map_template/hilbertshotel/apartment/donator_holiday1
+/datum/map_template/hilbertshotel/apartment/donator_holiday
 	name = "Apartment-Holiday"
 	mappath = '_maps/templates/hilbertshotel/apartment_donator_holiday.dmm'
 	landingZoneRelativeX = 15
@@ -166,7 +166,7 @@
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
 
-/datum/map_template/hilbertshotel/apartment/donator_longe1
+/datum/map_template/hilbertshotel/apartment/donator_longe
 	name = "Apartment-Lounge"
 	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
 	landingZoneRelativeX = 16
