@@ -581,6 +581,10 @@
 	var/obj/structure/closet/supplypod/pod //The supplyPod that will be landing ontop of this pod_landingzone
 	var/obj/effect/pod_landingzone_effect/helper
 	var/list/smoke_effects = new /list(13)
+	var/transit_timer
+	var/falling_sound_timer
+	var/end_launch_timer
+	var/cancelled = FALSE
 
 /obj/effect/pod_landingzone/Initialize(mapload, podParam, single_order = null, clientman)
 	. = ..()
@@ -614,19 +618,53 @@
 	if (soundStartTime < 0)
 		soundStartTime = 1
 	if (!pod.effectQuiet && !(pod.pod_flags & FIRST_SOUNDS))
-		addtimer(CALLBACK(src, PROC_REF(playFallingSound)), soundStartTime)
-	addtimer(CALLBACK(src, PROC_REF(beginLaunch), pod.effectCircle), pod.delays[POD_TRANSIT])
+		falling_sound_timer = addtimer(CALLBACK(src, PROC_REF(playFallingSound)), soundStartTime, TIMER_STOPPABLE)
+	transit_timer = addtimer(CALLBACK(src, PROC_REF(beginLaunch), pod.effectCircle), pod.delays[POD_TRANSIT], TIMER_STOPPABLE)
 
 /obj/effect/pod_landingzone/Destroy()
+	cancel_launch_timers()
+	if(pod && !QDELETED(pod))
+		for(var/mob/living/mob_in_pod in pod)
+			mob_in_pod.reset_perspective(null)
+	QDEL_NULL(helper)
 	for(var/obj/effect/supplypod_smoke/smoke_part in smoke_effects)
 		smoke_part.zone = null
+		if(cancelled)
+			qdel(smoke_part)
 	smoke_effects = null
+	pod = null
 	return ..()
 
+/obj/effect/pod_landingzone/proc/cancel_launch_timers()
+	if(transit_timer)
+		deltimer(transit_timer)
+		transit_timer = null
+	if(falling_sound_timer)
+		deltimer(falling_sound_timer)
+		falling_sound_timer = null
+	if(end_launch_timer)
+		deltimer(end_launch_timer)
+		end_launch_timer = null
+
+/obj/effect/pod_landingzone/proc/cancel_launch()
+	cancelled = TRUE
+	cancel_launch_timers()
+	if(pod && !QDELETED(pod))
+		for(var/mob/living/mob_in_pod in pod)
+			mob_in_pod.reset_perspective(null)
+	QDEL_NULL(helper)
+	for(var/obj/effect/supplypod_smoke/smoke_part in smoke_effects)
+		smoke_part.zone = null
+		qdel(smoke_part)
+	smoke_effects = null
+	qdel(src)
+
 /obj/effect/pod_landingzone/proc/playFallingSound()
+	falling_sound_timer = null
 	playsound(src, pod.fallingSound, pod.soundVolume, TRUE, 6)
 
 /obj/effect/pod_landingzone/proc/beginLaunch(effectCircle) //Begin the animation for the pod falling. The effectCircle param determines whether the pod gets to come in from any descent angle
+	transit_timer = null
 	pod.addGlow()
 	pod.update_icon()
 	if (pod.style != STYLE_INVISIBLE)
@@ -644,7 +682,7 @@
 	if (pod.style != STYLE_INVISIBLE)
 		animate(pod.get_filter("motionblur"), y = 0, time = pod.delays[POD_FALLING], flags = ANIMATION_PARALLEL)
 		animate(pod, pixel_z = -1 * abs(sin(rotation))*4, pixel_x = SUPPLYPOD_X_OFFSET + (sin(rotation) * 20), time = pod.delays[POD_FALLING], easing = LINEAR_EASING, flags = ANIMATION_PARALLEL) //Make the pod fall! At an angle!
-	addtimer(CALLBACK(src, PROC_REF(endLaunch)), pod.delays[POD_FALLING], TIMER_CLIENT_TIME) //Go onto the last step after a very short falling animation
+	end_launch_timer = addtimer(CALLBACK(src, PROC_REF(endLaunch)), pod.delays[POD_FALLING], TIMER_CLIENT_TIME | TIMER_STOPPABLE) //Go onto the last step after a very short falling animation
 
 /obj/effect/pod_landingzone/proc/setupSmoke(rotation)
 	if (pod.style == STYLE_INVISIBLE || pod.style == STYLE_SEETHROUGH)
@@ -672,6 +710,7 @@
 		animate(smoke_part.get_filter("smoke_blur"), size = 6, time = 15, easing = CUBIC_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
 
 /obj/effect/pod_landingzone/proc/endLaunch()
+	end_launch_timer = null
 	pod.tryMakeRubble(drop_location())
 	pod.layer = initial(pod.layer)
 	pod.endGlow()

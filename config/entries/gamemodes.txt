@@ -153,9 +153,9 @@ ABDUCTOR_SCALING_COEFF 15
 ## Set to 0 to disable scaling and use default numbers instead.
 SECURITY_SCALING_COEFF 8
 
-## Ordinary agents receive at least four objectives, capped by the available objective types.
-## Other traitor classes may interpret this setting differently.
-## Does not include escaping or hijacking.
+## Обычный агент получает не менее четырёх целей, но не больше доступного числа типов целей.
+## Другие классы предателей могут трактовать эту настройку иначе.
+## Цели на побег и угон шаттла не учитываются.
 TRAITOR_OBJECTIVES_AMOUNT 4
 
 ## Antag opt-in: how far a character agrees to be an antagonist objective target.

@@ -97,6 +97,8 @@
 /datum/antagonist/traitor/on_removal()
 	if(!silent && owner.current)
 		to_chat(owner.current,span_userdanger("You are no longer the [job_rank]!"))
+	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
+		pvp_objective.release_dossier_reservation()
 	//Remove malf powers.
 	traitor_kind.on_removal(src)
 	SSticker.mode.traitors -= owner

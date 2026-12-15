@@ -114,6 +114,9 @@ const ReputationPerks = (props) => {
   const recruitCandidates = profile?.recruit_candidates || [];
   const [agentMessage, setAgentMessage] = useState('');
   const [selectedRecruit, setSelectedRecruit] = useState(recruitCandidates[0]?.ref);
+  const selectedRecruitRef = recruitCandidates.some(candidate => candidate.ref === selectedRecruit)
+    ? selectedRecruit
+    : recruitCandidates[0]?.ref;
 
   return (
     <Section title="Способности InteQ">
@@ -155,7 +158,7 @@ const ReputationPerks = (props) => {
             <Stack>
               <Stack.Item grow>
                 <select
-                  value={selectedRecruit}
+                  value={selectedRecruitRef}
                   onChange={event => setSelectedRecruit(event.target.value)}
                   style={{ width: '100%' }}>
                   {recruitCandidates.map(candidate => (
@@ -171,7 +174,7 @@ const ReputationPerks = (props) => {
                   disabled={(perkCooldowns.recruit || 0) > 0}
                   onClick={() => act('traitor_reputation_action', {
                     subaction: 'crew_recruit',
-                    target_ref: selectedRecruit,
+                    target_ref: selectedRecruitRef,
                   })}
                   content="Предложить" />
               </Stack.Item>

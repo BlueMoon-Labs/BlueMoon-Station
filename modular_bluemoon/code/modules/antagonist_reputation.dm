@@ -17,6 +17,7 @@
 	var/datum/weakref/delivery_item_ref
 	var/datum/weakref/dropoff_area_ref
 	var/datum/weakref/delivery_pod_ref
+	var/datum/weakref/delivery_landing_zone_ref
 	var/required_item_name
 	var/required_item_owner_name
 	var/datum/weakref/required_owner_ref
@@ -326,14 +327,25 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/contracts_to_clear = active_contracts.Copy()
 	active_contracts.Cut()
 	for(var/datum/traitor_reputation_contract/contract as anything in contracts_to_clear)
-		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
-		if(pod)
-			qdel(pod)
+		delete_delivery_pod(contract)
 		var/datum/tracker = contract.tracker_ref?.resolve()
 		if(tracker)
 			qdel(tracker)
 		contract.tracker_ref = null
 		qdel(contract)
+
+/datum/traitor_reputation_system/proc/delete_delivery_pod(datum/traitor_reputation_contract/contract)
+	if(!contract)
+		return
+	var/obj/effect/pod_landingzone/landing_zone = contract.delivery_landing_zone_ref?.resolve()
+	if(landing_zone)
+		landing_zone.cancel_launch()
+	var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
+	if(pod)
+		qdel(pod)
+	contract.delivery_landing_zone_ref = null
+	contract.delivery_pod_ref = null
+	contract.delivery_item_ref = null
 
 /datum/traitor_reputation_system/proc/generate_action_contract_pool()
 	for(var/datum/traitor_reputation_contract/old_contract as anything in contract_pool)
@@ -374,7 +386,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/datum/job/target_job = SSjob.GetJob(target.mind.assigned_role)
 		var/target_role = target_job?.title || target.mind.assigned_role || "экипаж"
 		var/target_species = target.dna?.custom_species || target.dna?.species?.name || "не установлена"
-		for(var/obj/item/item as anything in target.GetAllContents())
+		for(var/obj/item/item in target.GetAllContents())
 			if(QDELETED(item))
 				continue
 			contract_index++
@@ -551,7 +563,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	pod.delivery_item_ref = WEAKREF(delivery_item)
 	pod.owner_ckey = user.ckey
 	contract.delivery_pod_ref = WEAKREF(pod)
-	new /obj/effect/pod_landingzone(get_turf(user), pod)
+	var/obj/effect/pod_landingzone/landing_zone = new(get_turf(user), pod)
+	contract.delivery_landing_zone_ref = WEAKREF(landing_zone)
 	to_chat(user, span_notice("Дроппод вызван. Поместите [delivery_item.name] внутрь после приземления."))
 	if(owner.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -614,7 +627,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!pvp_events_enabled())
 		to_chat(owner_mob, span_warning("PVP-досье недоступно в текущем режиме."))
 		return FALSE
-	var/datum/objective/inteq/pvp_contract/pvp_objective = locate(/datum/objective/inteq/pvp_contract) in owner_mind.objectives
+	var/datum/objective/inteq/pvp_contract/pvp_objective = locate(/datum/objective/inteq/pvp_contract) in owner.objectives
 	if(!traitor_reputation_has_pvp_dossier_slot(pvp_objective))
 		to_chat(owner_mob, span_warning("Лимит PVP-досье на эту смену исчерпан или зарезервирован для другой цели."))
 		return FALSE
@@ -890,25 +903,27 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_action_tracker/proc/on_target_damage(datum/source, damage, damagetype, def_zone)
 	SIGNAL_HANDLER
 	var/attacker_ckey = last_attacker_ckey
-	last_attacker_ckey = null
-	if(last_attacker_timer)
-		deltimer(last_attacker_timer)
-		last_attacker_timer = null
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
-	if(pending_knockout_timer)
+	if(pending_knockout_timer && attacker_ckey && attacker_ckey != pending_knockout_attacker_ckey)
 		deltimer(pending_knockout_timer)
 		pending_knockout_timer = null
-	pending_knockout_attacker_ckey = null
+		pending_knockout_attacker_ckey = null
 	if(system && contract && contract in system.active_contracts && contract.contract_type == "knock_out" && damagetype == STAMINA && damage > 0 && attacker_ckey == owner_mind?.key)
+		if(pending_knockout_timer)
+			deltimer(pending_knockout_timer)
 		pending_knockout_attacker_ckey = attacker_ckey
 		pending_knockout_timer = addtimer(CALLBACK(src, PROC_REF(clear_pending_knockout_attacker)), 0, TIMER_STOPPABLE)
 	if(!system || !contract || !(contract in system.active_contracts) || attacker_ckey != owner_mind?.key)
 		return
 	if(contract.contract_type == "injure_zone")
-		if(def_zone != contract.required_zone || damagetype != contract.required_damage_type || damage <= 0)
+		var/damage_zone = def_zone
+		if(istype(def_zone, /obj/item/bodypart))
+			var/obj/item/bodypart/bodypart = def_zone
+			damage_zone = bodypart.body_zone
+		if(damage_zone != contract.required_zone || damagetype != contract.required_damage_type || damage <= 0)
 			return
 		damage_progress += damage
 		if(damage_progress >= contract.required_damage)
