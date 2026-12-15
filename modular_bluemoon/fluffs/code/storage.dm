@@ -467,12 +467,37 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 ///////////////////////////////////////////
 
-#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt
+#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt, /obj/item/clothing/mask/gas/syndicate/officer, /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit, /obj/item/clothing/neck/cloak/cybersun/officer
 
 /obj/item/storage/box/wardrobe_box
 	name = "Wardrobe Box"
-	desc = "Коробка для путешествий с аккуратно упакованными вещами."
-	icon_state = "box_brown"
+	desc = "Дорожная коробка с аккуратно упакованными вещами. Выглядит технологично, но это просто картон с голограммой."
+	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
+	icon_state = "wardrobe_box"
+	item_state = "wardrobe_box"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_righthand.dmi'
+	illustration = null
+
+/obj/item/storage/box/wardrobe_box/update_overlays()
+	. = ..()
+	. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+/obj/item/storage/box/wardrobe_box/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	var/mutable_appearance/worn = .
+	if(isinhands && worn?.icon_state)
+		return with_worn_glow(worn, worn.icon, "[worn.icon_state]_emissive", default_layer)
+
+/obj/item/storage/box/wardrobe_box/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc))
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
 
 /obj/item/storage/box/wardrobe_box/ComponentInitialize()
 	. = ..()

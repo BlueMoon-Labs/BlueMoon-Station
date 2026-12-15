@@ -643,6 +643,131 @@
 /obj/item/clothing/head/hooded/winterhood/bm/donator/long_wintercoat
 	icon_state = "long_winterhood"
 
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
+	name = "Crimson Circuit Suit"
+	desc = "Облегающий чёрный костюм с графитовыми вставками и глубоким капюшоном. По алым полосам и тонкому кольцу между лопатками можно пустить бегущие огоньки."
+	icon_state = "crimson_circuit"
+	item_state = "crimson_circuit"
+	taur_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/large-worn-icons/32x64/suit_taur.dmi'
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS|HANDS|FEET
+	flags_inv = HIDEJUMPSUIT|HIDEGLOVES|HIDESHOES|HIDETAUR|HIDETAIL
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
+	hoodtype = /obj/item/clothing/head/hooded/bm/donator/crimson_circuit
+	no_t = TRUE
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"Active" = list(
+			RESKIN_ICON_STATE = "crimson_circuit",
+			RESKIN_ITEM_STATE = "crimson_circuit"
+		),
+		"Deactive" = list(
+			RESKIN_ICON_STATE = "crimson_circuit_off",
+			RESKIN_ITEM_STATE = "crimson_circuit_off"
+		)
+	)
+	actions_types = list(/datum/action/item_action/toggle_hood, /datum/action/item_action/polychromic/circuit)
+	var/list/stripe_tint
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/Initialize(mapload)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/item_action_slot_check(slot, mob/user, datum/action/A)
+	if(slot == ITEM_SLOT_HANDS && istype(A, /datum/action/item_action/polychromic/circuit))
+		return TRUE
+	return ..()
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/ui_action_click(mob/user, action)
+	var/datum/action/item_action/polychromic/circuit/picker = action
+	if(!istype(picker))
+		return ..()
+	if(!picker.choose_color(user))
+		return
+	stripe_tint = picker.build_tint_matrix()
+	update_circuit(refresh_slot = TRUE)
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/update_overlays()
+	. = ..()
+	if(stripe_tint)
+		. += mutable_appearance(icon, icon_state, color = stripe_tint)
+	if(icon_state == initial(icon_state))
+		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+// Дорожки сохраняют цвет и при выключенных огоньках.
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	if(!.)
+		return
+	var/mutable_appearance/worn = .
+	if(stripe_tint)
+		worn.add_circuit_tint(stripe_tint)
+	if(icon_state != initial(icon_state))
+		return
+	var/glow_state = "[override_state || item_state || icon_state]_emissive"
+	var/glow_icon = (!isinhands && use_mob_overlay_icon && mob_overlay_icon) ? mob_overlay_icon : default_icon_file
+	return with_worn_glow(worn, glow_icon, glow_state, default_layer)
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/reskin_obj(mob/user)
+	. = ..()
+	update_circuit()
+
+// При смене скина слот костюма обновит сам элемент object_reskinning.
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/proc/update_circuit(refresh_slot = FALSE)
+	update_icon(UPDATE_OVERLAYS)
+	var/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/circuit_hood = hood
+	if(istype(circuit_hood) && !QDELETED(circuit_hood))
+		circuit_hood.icon_state = "hood_[icon_state]"
+		circuit_hood.stripe_tint = stripe_tint
+		circuit_hood.update_icon(UPDATE_OVERLAYS)
+		circuit_hood.update_slot_icon()
+	var/mob/holder = astype(loc, /mob)
+	if(holder?.is_holding(src))
+		holder.update_inv_hands()
+	else if(refresh_slot)
+		update_slot_icon()
+
+// Свечение на теле переезжает вместе с блокерами, в руках оно вложено в спрайт предмета.
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || icon_state != initial(icon_state))
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit
+	name = "Crimson Circuit Hood"
+	desc = "Глубокий чёрный капюшон. Цветная полоса обрамляет лицо, а от неё через макушку к затылку тянутся две световые дорожки."
+	icon_state = "hood_crimson_circuit"
+	item_state = null
+	flags_inv = HIDEHAIR|HIDEEARS
+	var/list/stripe_tint
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/Initialize(mapload)
+	. = ..()
+	var/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/suit = loc
+	if(istype(suit))
+		icon_state = "hood_[suit.icon_state]"
+		stripe_tint = suit.stripe_tint
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/update_overlays()
+	. = ..()
+	if(stripe_tint)
+		. += mutable_appearance(icon, icon_state, color = stripe_tint)
+	if(icon_state == initial(icon_state))
+		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	var/mutable_appearance/worn = .
+	if(stripe_tint && worn)
+		worn.add_circuit_tint(stripe_tint)
+	if(!isinhands && worn?.icon_state == initial(icon_state))
+		return with_worn_glow(worn, worn.icon, "[worn.icon_state]_emissive", default_layer)
+
 /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
 	name = "Orbital Hospitaller's winter coat"
 	desc = "Длинная чёрная куртка бригмедика с бордовой подкладкой и пластинчатыми наручами. Под воротником из белого меха поблёскивает алая застёжка. Между лопатками вышит белый крест."

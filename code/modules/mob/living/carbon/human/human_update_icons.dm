@@ -818,11 +818,10 @@ There are several things that need to be remembered:
 
 			var/worn_state = wear_suit.icon_state
 			var/worn_icon = dna.species.species_worn_icon(dna.species.icon_suit, worn_state) || wear_suit.mob_overlay_icon || 'icons/mob/clothing/suit.dmi'
-			if(istype(S, /obj/item/clothing/suit))
-				var/obj/item/clothing/suit/suit = S
-				if(suit.taur_flags_inv_changed)
-					suit.flags_inv |= suit.taur_flags_inv_changed
-					suit.taur_flags_inv_changed = NONE
+			var/obj/item/clothing/suit/suit = astype(S, /obj/item/clothing/suit)
+			if(suit?.taur_flags_inv_changed)
+				suit.flags_inv |= suit.taur_flags_inv_changed
+				suit.taur_flags_inv_changed = NONE
 			var/center = FALSE
 			var/dimension_x = 32
 			var/dimension_y = 32
@@ -838,13 +837,13 @@ There are several things that need to be remembered:
 
 				var/taur_builded = FALSE
 
-				if(T && istype(S, /obj/item/clothing/suit))
-					var/obj/item/clothing/suit/suit = S
+				if(T && suit)
 					if(!isemptylist(suit.taur_types_icon_whitelist))
 						for(var/special_taur_icon in suit.taur_types_icon_whitelist)
 							if(dna.features["taur"] in suit.taur_types_icon_whitelist[special_taur_icon])
 								worn_icon = 'modular_bluemoon/icons/mob/clothing/taur_custom_clothing.dmi'
 								worn_state += special_taur_icon
+								variation_flag = T.taur_mode
 								center = !isnull(T) ? T.center : TRUE
 								dimension_x = T?.dimension_x || 64
 								dimension_y = T?.dimension_y || 32
@@ -880,13 +879,15 @@ There are several things that need to be remembered:
 			var/sleeve_mask = missing_naga_tail ? "taur_mask_naga" : null
 			if(arms_bound_behind_back)
 				sleeve_mask = get_bound_arms_clothing_mask(sleeve_mask)
-			overlays_standing[SUIT_LAYER] = S.build_worn_icon(SUIT_LAYER, worn_icon, FALSE, NO_FEMALE_UNIFORM, worn_state, variation_flag, FALSE, sleeve_mask)
-			var/mutable_appearance/suit_overlay = overlays_standing[SUIT_LAYER]
+			var/mutable_appearance/suit_overlay = S.build_worn_icon(SUIT_LAYER, worn_icon, FALSE, NO_FEMALE_UNIFORM, worn_state, variation_flag, FALSE, sleeve_mask)
+			if(center)
+				suit_overlay = center_image(suit_overlay, dimension_x, dimension_y)
+			// Обрезаем повреждения по костюму до наложения на тело тавра.
+			if((variation_flag & STYLE_ALL_TAURIC) && suit?.damaged_clothes)
+				suit_overlay.appearance_flags |= KEEP_TOGETHER
 			if(OFFSET_SUIT in dna.species.offset_features)
 				suit_overlay.pixel_x += dna.species.offset_features[OFFSET_SUIT][1]
 				suit_overlay.pixel_y += dna.species.offset_features[OFFSET_SUIT][2]
-			if(center)
-				suit_overlay = center_image(suit_overlay, dimension_x, dimension_y)
 			overlays_standing[SUIT_LAYER] = suit_overlay
 		update_hair()
 		update_mutant_bodyparts(block_recursive_calls)

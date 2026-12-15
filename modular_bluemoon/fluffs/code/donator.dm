@@ -2911,3 +2911,21 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/orbital_crossbow
 	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/officer_syndicate_mask
+	name = "Officer Syndicate Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/officer
+	ckeywhitelist = list("enc1:l-71YgDIigcrRTNWuWsjX9zQhneA_F9aCBBdlX_0ODUyyu6cPicd4w", "enc1:t2-43MdlrCVOnJKKpBNJHbOJCDCczCalqpXY4sUG81qlVnbW", "enc1:NZvDI5C7vZ9QqH2edgRxgNnf39Ac47mmtJ1WwcR6D9qJGfE")
+
+/datum/gear/donator/bm/crimson_circuit
+	name = "Crimson Circuit Suit"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
+	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")
+
+/datum/gear/donator/bm/cybersun_officer_cloak
+	name = "Cybersun Officer Cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/cybersun/officer
+	ckeywhitelist = list("enc1:3v7JnHUthgoR9ZOfAQw5RmMUvLrkm002wHyleLErReakybTNcwbF5Q", "enc1:RCcUFgLpx8dSqmUPoksWLu6VALcVZmaB7FrX0nUiZCMUjJKy", "enc1:ITtYNtuASw_0HXgoFwemYkiIpiW7TNe7YsgeCOop_cwRkjs")
