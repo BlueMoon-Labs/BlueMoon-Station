@@ -58,7 +58,7 @@
 /datum/action/item_action/polychromic/circuit/cloak
 	desc = "Изменить цвет световых полос плаща."
 
-/obj/item/clothing/neck/cloak/cybersun/officer
+/obj/item/clothing/neck/cloak/cybersun/civil/officer
 	name = "Cybersun Officer Cloak"
 	desc = "Плащ из графитовой ткани со световыми полосами. Выпущен по спецзаказу Cybersun Industries."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
@@ -79,15 +79,15 @@
 	var/glow_enabled = TRUE
 	var/list/stripe_tint
 
-/obj/item/clothing/neck/cloak/cybersun/officer/Initialize(mapload)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/Initialize(mapload)
 	. = ..()
 	update_icon(UPDATE_OVERLAYS)
 
-/obj/item/clothing/neck/cloak/cybersun/officer/examine(mob/user)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/examine(mob/user)
 	. = ..()
 	. += span_notice("Ctrl-клик по плащу в инвентаре, чтобы [glow_enabled ? "выключить" : "включить"] подсветку и анимацию.")
 
-/obj/item/clothing/neck/cloak/cybersun/officer/CtrlClick(mob/user)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/CtrlClick(mob/user)
 	if(isturf(loc))
 		return ..()
 	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK))
@@ -102,7 +102,7 @@
 	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку плаща."))
 	return TRUE
 
-/obj/item/clothing/neck/cloak/cybersun/officer/ui_action_click(mob/user, action)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/ui_action_click(mob/user, action)
 	var/datum/action/item_action/polychromic/circuit/cloak/picker = action
 	if(!istype(picker))
 		return ..()
@@ -111,12 +111,12 @@
 	stripe_tint = picker.build_tint_matrix()
 	update_circuit()
 
-/obj/item/clothing/neck/cloak/cybersun/officer/reskin_obj(mob/user)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/reskin_obj(mob/user)
 	. = ..()
 	// Слот шеи обновит сам элемент object_reskinning.
 	update_circuit(refresh_slot = FALSE)
 
-/obj/item/clothing/neck/cloak/cybersun/officer/proc/update_circuit(refresh_slot = TRUE)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/proc/update_circuit(refresh_slot = TRUE)
 	icon_state = current_skin ? unique_reskin[current_skin][RESKIN_ICON_STATE] : initial(icon_state)
 	if(!glow_enabled)
 		icon_state = "[icon_state]_off"
@@ -127,14 +127,14 @@
 	else if(refresh_slot)
 		update_slot_icon()
 
-/obj/item/clothing/neck/cloak/cybersun/officer/update_overlays()
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/update_overlays()
 	. = ..()
 	if(stripe_tint)
 		. += mutable_appearance(icon, icon_state, color = stripe_tint)
 	if(glow_enabled)
 		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
 
-/obj/item/clothing/neck/cloak/cybersun/officer/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
 	. = ..()
 	var/mutable_appearance/worn = .
 	if(!worn?.icon_state)
@@ -144,7 +144,7 @@
 	if(glow_enabled)
 		return with_worn_glow(worn, worn.icon, "[worn.icon_state]_emissive", default_layer)
 
-/obj/item/clothing/neck/cloak/cybersun/officer/onTransitZ(old_z, new_z)
+/obj/item/clothing/neck/cloak/cybersun/civil/officer/onTransitZ(old_z, new_z)
 	. = ..()
 	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || !glow_enabled)
 		return
