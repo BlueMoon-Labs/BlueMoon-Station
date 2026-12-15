@@ -116,6 +116,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Лазерный пистолет", "description" = "Добудьте стандартный лазерный пистолет и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/energy/laser, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Риот-шлем", "description" = "Раздобудьте противоударный шлем из оружейной и передайте через дроппод.", "location" = "Оружейная", "item" = /obj/item/clothing/head/helmet/riot, "tc" = 4, "rep" = 60, "min_rep" = 0),
 
+		// 0 — ещё 3 добивки до 14
+		list("title" = "Баллистический шлем", "description" = "Добудьте тактический шлем из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/head/helmet/alt, "tc" = 4, "rep" = 60, "min_rep" = 0),
+		list("title" = "Наручники", "description" = "Добудьте металлические наручники с поста безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/restraints/handcuffs, "tc" = 2, "rep" = 40, "min_rep" = 0),
+		list("title" = "Флэшбанг", "description" = "Добудьте коробку со светошумовыми гранатами из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/storage/box/flashbangs, "tc" = 3, "rep" = 50, "min_rep" = 0),
+
 		// === Средний риск (min_rep = 150) — спецснаряжение и арсенал ===
 		list("title" = "Риот-броня", "description" = "Изъмите полный риот-костюм из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/suit/armor/riot, "tc" = 5, "rep" = 85, "min_rep" = 150),
 		list("title" = "Пуленепробиваемый бронежилет", "description" = "Изъмите усиленный бронежилет из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/suit/armor/bulletproof, "tc" = 6, "rep" = 100, "min_rep" = 150),
@@ -126,6 +131,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Дробовик-пистолет вардена", "description" = "Изъмите компактный дробовик вардена и передайте InteQ.", "location" = "Кабинет вардена", "item" = /obj/item/gun/energy/pumpaction/defender, "tc" = 5, "rep" = 90, "min_rep" = 150),
 		list("title" = "Ионная винтовка", "description" = "Добудьте ионную винтовку из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/energy/ionrifle, "tc" = 6, "rep" = 100, "min_rep" = 150),
 		list("title" = "Ручной телепортатор", "description" = "Найдите ручной телепортатор и передайте его InteQ.", "location" = "Инженерный отдел", "item" = /obj/item/hand_tele, "tc" = 7, "rep" = 120, "min_rep" = 150),
+		// 150 — ещё 1 добивка до 10
+		list("title" = "Телескопическая дубинка", "description" = "Добудьте телескопическую дубинку у офицера или вардена и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/melee/classic_baton/telescopic, "tc" = 4, "rep" = 75, "min_rep" = 150),
 
 		// === Высокий риск (min_rep = 300) — командирское снаряжение ===
 		list("title" = "Бронежилет главы безопасности", "description" = "Изъмите фирменный бронежилет HoS и передайте через дроппод.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos/trenchcoat, "tc" = 8, "rep" = 130, "min_rep" = 300),
@@ -134,11 +141,24 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Снайперская винтовка", "description" = "Добудьте снайперскую винтовку из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/sniper_rifle, "tc" = 8, "rep" = 130, "min_rep" = 300),
 		list("title" = "Пулемёт L6 SAW", "description" = "Изъмите пулемёт L6 SAW из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/l6_saw, "tc" = 9, "rep" = 140, "min_rep" = 300),
 		list("title" = "Антикварный лазерный пистолет капитана", "description" = "Изымите редкий лазерный пистолет капитана и передайте его InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain, "tc" = 8, "rep" = 140, "min_rep" = 300),
+		// 300 — ещё 4 добивки до 10
+		list("title" = "Боевые перчатки HoS", "description" = "Добудьте боевые перчатки главы безопасности и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/gloves/combat, "tc" = 5, "rep" = 90, "min_rep" = 300),
+		list("title" = "Автоматическое ружьё Bulldog", "description" = "Изъмите автоматический дробовик Bulldog из арсенала и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/ballistic/automatic/shotgun/bulldog, "tc" = 8, "rep" = 130, "min_rep" = 300),
+		list("title" = "Рентгеновский лазер", "description" = "Добудьте рентгеновский лазер из исследовательского отдела и передайте InteQ.", "location" = "Научный отдел", "item" = /obj/item/gun/energy/xray, "tc" = 7, "rep" = 120, "min_rep" = 300),
+		list("title" = "Костюм HoS с полной защитой", "description" = "Изъмите жилет командира охраны и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos, "tc" = 8, "rep" = 130, "min_rep" = 300),
 
 		// === Критический риск (min_rep = 600) — стратегические объекты командования ===
 		list("title" = "Карапас капитана", "description" = "Раздобудьте броневой карапас капитана и передайте через дроппод.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/armor/vest/capcarapace, "tc" = 10, "rep" = 170, "min_rep" = 600),
 		list("title" = "Plate carrier главы безопасности", "description" = "Добудьте усиленный plate carrier HoS и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/suit/armor/hos/platecarrier, "tc" = 11, "rep" = 180, "min_rep" = 600),
 		list("title" = "Ядерный диск аутентификации", "description" = "Перехватите диск ядерной аутентификации и передайте через дроппод. Работайте незаметно.", "location" = "Капитанский мостик", "item" = /obj/item/disk/nuclear, "tc" = 12, "rep" = 200, "min_rep" = 600),
+		// 600 — ещё 7 добивок до 10
+		list("title" = "Лазерный пистолет капитана (рассеиватель)", "description" = "Изъмите модифицированный лазер капитана и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/gun/energy/laser/captain/scattershot, "tc" = 11, "rep" = 180, "min_rep" = 600),
+		list("title" = "Лазерная пушка", "description" = "Добудьте тяжёлую лазерную пушку и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/energy/lasercannon, "tc" = 11, "rep" = 175, "min_rep" = 600),
+		list("title" = "Парадный мундир капитана", "description" = "Изъмите парадный мундир капитана с мостика и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/suit/toggle/captains_parade, "tc" = 9, "rep" = 160, "min_rep" = 600),
+		list("title" = "Шлем-берет HoS", "description" = "Добудьте фирменный берет главы безопасности и передайте InteQ.", "location" = "Кабинет главы безопасности", "item" = /obj/item/clothing/head/HoS/beret, "tc" = 8, "rep" = 150, "min_rep" = 600),
+		list("title" = "Шляпа капитана", "description" = "Снимите шляпу капитана и передайте InteQ.", "location" = "Капитанский мостик", "item" = /obj/item/clothing/head/caphat, "tc" = 9, "rep" = 160, "min_rep" = 600),
+		list("title" = "Ускоритель частиц", "description" = "Добудьте кинетический ускоритель шахтёров и передайте InteQ.", "location" = "Шахтёрская база", "item" = /obj/item/gun/energy/kinetic_accelerator, "tc" = 10, "rep" = 165, "min_rep" = 600),
+		list("title" = "Экзокостюм инженера (элитный)", "description" = "Изъмите элитный хардсьют главного инженера и передайте InteQ.", "location" = "Инженерный отдел", "item" = /obj/item/clothing/suit/space/hardsuit/engine/elite, "tc" = 12, "rep" = 190, "min_rep" = 600),
 	)
 
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
