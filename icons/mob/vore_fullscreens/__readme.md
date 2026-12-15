@@ -44,10 +44,8 @@ For assets to be loaded into the game, the following steps need to be followed:
   `screen_full_vore_list_layer1.dmi`,
   `screen_full_vore_list_layer2.dmi`,
   `screen_full_vore_list_layer3.dmi`.
-  Across all files, the name needs to match the `VBO_xxxxxxx` name exactly.
 
-- Inside the `code/modules/asset_cache/assets/belly_assets.dm` file, a new asset datum needs to be created.
-  The name must match the `vbo_xxxxxxx` name exactly, but entirely lowercase.
+- Inside the `code/__DEFINES/voreconstants.dm` file, a new asset needs to be created in belly_vfx.
 
 ## Example
 
@@ -62,14 +60,4 @@ The following is a quick example demonstration for `VBO_maw13`:
   `screen_full_vore_list_layer2.dmi`,
   `screen_full_vore_list_layer3.dmi`.
 
-- The asset datum used to load the file into the game, located in
-  `code/modules/asset_cache/assets/belly_assets.dm`, looks like this:
-
-```text
-/datum/belly_overlays/vbo_maw13
-	belly_icon = 'icons/mob/vore_fullscreens/VBO_maw13.dmi'
-```
-
-## Notes
-
-Violations of licensing will result in a repo ban.
+- The global list used to load the file into the game, located in `code/__DEFINES/voreconstants.dm`
