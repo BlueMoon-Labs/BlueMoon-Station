@@ -27,15 +27,16 @@ Stabilized extracts:
 	QDEL_NULL(linked_effect)
 	return ..()
 
+/// Контейнер, внутри которого стабилизированный экстракт считается носимым.
+/// Работают только рюкзаки (включая сумки и вещмешки) и модсуит-хранилище:
+/// коробки, био-мешки и прочая тара эффект не дают.
+/obj/item/slimecross/stabilized/proc/is_valid_holder_container(atom/container)
+	return istype(container, /obj/item/storage/backpack) || istype(container, /obj/item/mod/module/storage)
+
 /obj/item/slimecross/stabilized/process()
-	var/humanfound = null
-	if(ishuman(loc))
-		humanfound = loc
-	if(ishuman(loc.loc)) //Check if in backpack.
-		humanfound = (loc.loc)
-	if(!humanfound)
+	var/mob/living/carbon/human/H = astype(get_held_mob(), /mob/living/carbon/human)
+	if(!H)
 		return
-	var/mob/living/carbon/human/H = humanfound
 	var/effectpath = /datum/status_effect/stabilized
 	var/static/list/effects = subtypesof(/datum/status_effect/stabilized)
 	for(var/X in effects)
@@ -49,7 +50,7 @@ Stabilized extracts:
 		S.linked_extract = src
 		STOP_PROCESSING(SSobj,src)
 
-/// Returns the mob that is currently holding us if we are either in their inventory or a backpack analogue.
+/// Returns the mob that is currently holding us if we are in their inventory or inside an allowed container.
 /// Returns null if it's in an invalid location, so that we can check explicitly for null later.
 /obj/item/slimecross/stabilized/proc/get_held_mob()
 	if(isnull(loc))
@@ -61,8 +62,10 @@ Stabilized extracts:
 		var/obj/item/mod/module/storage/mod_backpack = loc
 		var/mob/living/modsuit_wearer = mod_backpack.mod?.wearer
 		return modsuit_wearer ? modsuit_wearer : null
-	var/nested_loc = loc.loc
-	if (isliving(nested_loc))
+	if(!is_valid_holder_container(loc))
+		return null
+	var/atom/nested_loc = loc.loc
+	if(isliving(nested_loc))
 		return nested_loc
 	return null
 

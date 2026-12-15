@@ -579,17 +579,21 @@
 	required_other = TRUE
 
 /datum/chemical_reaction/slime/slimestop/on_reaction(datum/reagents/holder)
-	addtimer(CALLBACK(src, PROC_REF(slime_stop), holder), 5 SECONDS)
+	// Запоминаем место активации сразу: через три секунды ядро уже могут унести.
+	var/turf/activation_turf = get_turf(holder.my_atom)
+	addtimer(CALLBACK(src, PROC_REF(slime_stop), holder, activation_turf), 3 SECONDS)
 
-/datum/chemical_reaction/slime/slimestop/proc/slime_stop(datum/reagents/holder)
+/datum/chemical_reaction/slime/slimestop/proc/slime_stop(datum/reagents/holder, turf/activation_turf)
+	if(QDELETED(holder))
+		return
+	// Таймстоп появляется там, где активировали ядро, а не там, куда его успели унести.
+	if(activation_turf && !QDELETED(activation_turf))
+		new /obj/effect/timestop(activation_turf, null, null, null)
 	var/obj/item/slime_extract/sepia/extract = holder.my_atom
-	var/turf/T = get_turf(holder.my_atom)
-	new /obj/effect/timestop(T, null, null, null)
-	if(istype(extract))
-		if(extract?.Uses > 0) //	BLUEMOON EDIT: TODO:runtime
-			var/mob/lastheld = get_mob_by_key(holder.my_atom.fingerprintslast)
-			if(lastheld && !lastheld.equip_to_slot_if_possible(extract, ITEM_SLOT_HANDS, disable_warning = TRUE))
-				extract.forceMove(get_turf(lastheld))
+	if(istype(extract) && extract.Uses > 0)
+		var/mob/lastheld = get_mob_by_key(extract.fingerprintslast)
+		if(lastheld && !lastheld.equip_to_slot_if_possible(extract, ITEM_SLOT_HANDS, disable_warning = TRUE))
+			extract.forceMove(get_turf(lastheld))
 	use_slime_core(holder)
 
 /datum/chemical_reaction/slime/slimecamera
