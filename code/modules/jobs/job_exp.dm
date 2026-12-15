@@ -153,23 +153,30 @@ GLOBAL_PROTECT(exp_to_update)
 	else
 		return "0 ч"
 
+/datum/controller/subsystem/blackbox/var/exp_writes_in_progress = 0
+
 /datum/controller/subsystem/blackbox/proc/update_exp_db()
 	set waitfor = FALSE
 	var/list/old_minutes = GLOB.exp_to_update
 	GLOB.exp_to_update = null
+	exp_writes_in_progress++
 	SSdbcore.MassInsert(format_table_name("role_time"), old_minutes, duplicate_key = "ON DUPLICATE KEY UPDATE minutes = minutes + VALUES(minutes)")
+	exp_writes_in_progress--
 
-//resets a client's exp to what was in the db.
+// Запоздалый ответ БД не должен затереть более свежую загрузку или начисление.
+/client/var/exp_revision = 0
+
 /client/proc/set_exp_from_db()
-	if(!CONFIG_GET(flag/use_exp_tracking))
+	if(IsAdminAdvancedProcCall() || !CONFIG_GET(flag/use_exp_tracking))
 		return -1
 	if(!SSdbcore.Connect())
 		return -1
+	var/read_revision = ++exp_revision
 	var/datum/db_query/exp_read = SSdbcore.NewQuery(
 		"SELECT job, minutes FROM [format_table_name("role_time")] WHERE ckey = :ckey",
 		list("ckey" = ckey)
 	)
-	if(!exp_read.Execute(async = TRUE))
+	if(!exp_read.Execute(async = TRUE) || !src || GLOB.directory[ckey] != src || QDELETED(prefs) || read_revision != exp_revision)
 		qdel(exp_read)
 		return -1
 	var/list/play_records = list()
@@ -185,6 +192,7 @@ GLOBAL_PROTECT(exp_to_update)
 			play_records[rtype] = 0
 
 	prefs.exp = play_records
+	return TRUE
 
 //updates player db flags
 /client/proc/update_flag_db(newflag, state = FALSE)
@@ -262,6 +270,8 @@ GLOBAL_PROTECT(exp_to_update)
 		play_records[EXP_TYPE_GHOST] += minutes
 		if(announce_changes)
 			to_chat(src, span_notice("Начислено [minutes] [ru_plural(minutes, "минута", "минуты", "минут")] Ghost EXP!"))
+	if(length(play_records) && length(prefs.exp))
+		exp_revision++
 	for(var/jtype in play_records)
 		var/jvalue = play_records[jtype]
 		if (!jvalue)
