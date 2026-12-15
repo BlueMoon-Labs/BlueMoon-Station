@@ -118,6 +118,9 @@
 /obj/machinery/evidence_locker/proc/hand_over(obj/item/thing, mob/living/user)
 	if(!(thing in stored) || !allowed(user))
 		return 0
+	if(istype(thing, /obj/item/traitor_reputation_evidence))
+		to_chat(user, span_warning("Следственные улики нельзя передать NT; их можно только забрать из хранилища."))
+		return 0
 	if(!pays_here())
 		to_chat(user, span_warning("Вне станции NT улики не принимает."))
 		return 0
@@ -160,9 +163,15 @@
 			COOLDOWN_START(src, value_cache_cooldown, EVIDENCE_VALUE_CACHE)
 			value_cache.Cut()
 		for(var/obj/item/thing as anything in stored)
-			if(isnull(value_cache[thing]))
+			var/is_investigative_evidence = istype(thing, /obj/item/traitor_reputation_evidence)
+			if(!is_investigative_evidence && isnull(value_cache[thing]))
 				value_cache[thing] = payout_for(thing)
-			items += list(list("ref" = REF(thing), "name" = thing.name, "value" = value_cache[thing]))
+			items += list(list(
+				"ref" = REF(thing),
+				"name" = thing.name,
+				"value" = is_investigative_evidence ? 0 : value_cache[thing],
+				"is_investigative_evidence" = is_investigative_evidence,
+			))
 	return list(
 		"can_use" = can_use,
 		"pays_here" = pays_here(),

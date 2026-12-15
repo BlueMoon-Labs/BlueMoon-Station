@@ -9,6 +9,7 @@ type Evidence = {
   ref: string;
   name: string;
   value: number;
+  is_investigative_evidence: BooleanLike;
 };
 
 export type EvidenceLockerData = {
@@ -71,15 +72,21 @@ export const EvidenceLockerContent = () => {
               <Table.Row key={item.ref} className="candystripe">
                 <Table.Cell>{item.name}</Table.Cell>
                 <Table.Cell collapsing textAlign="right" nowrap>
-                  <Credits amount={item.value} />
+                  {item.is_investigative_evidence ? (
+                    <Box color="average">Следственная улика</Box>
+                  ) : (
+                    <Credits amount={item.value} />
+                  )}
                 </Table.Cell>
                 <Table.Cell collapsing nowrap>
-                  <Button
-                    icon="truck"
-                    content="Передать NT"
-                    disabled={!pays_here || item.value > cap_left}
-                    onClick={() => act('hand_over', { ref: item.ref })}
-                  />
+                  {!item.is_investigative_evidence && (
+                    <Button
+                      icon="truck"
+                      content="Передать NT"
+                      disabled={!pays_here || item.value > cap_left}
+                      onClick={() => act('hand_over', { ref: item.ref })}
+                    />
+                  )}
                   <Button icon="eject" content="Забрать" onClick={() => act('eject', { ref: item.ref })} />
                 </Table.Cell>
               </Table.Row>

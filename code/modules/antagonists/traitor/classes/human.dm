@@ -32,11 +32,16 @@
 		/datum/objective/inteq/reputation,
 		/datum/objective/inteq/quality,
 	)
-	if(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED))
+	if(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED) && traitor_reputation_has_pvp_dossier_slot())
 		optional_objectives += /datum/objective/inteq/pvp_contract
 	while(objective_slots > 0 && length(optional_objectives))
 		var/optional_type = pick_n_take(optional_objectives)
 		var/datum/objective/optional_objective = new optional_type()
+		if(istype(optional_objective, /datum/objective/inteq/pvp_contract))
+			var/datum/objective/inteq/pvp_contract/pvp_objective = optional_objective
+			if(!pvp_objective.reserve_dossier())
+				qdel(optional_objective)
+				continue
 		optional_objective.owner = T.owner
 		optional_objective.update_explanation_text()
 		T.add_objective(optional_objective)

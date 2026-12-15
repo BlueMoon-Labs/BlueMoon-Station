@@ -153,9 +153,10 @@ ABDUCTOR_SCALING_COEFF 15
 ## Set to 0 to disable scaling and use default numbers instead.
 SECURITY_SCALING_COEFF 8
 
-## The number of objectives traitors get.
-## Not including escaping/hijacking.
-TRAITOR_OBJECTIVES_AMOUNT 2
+## Ordinary agents receive at least four objectives, capped by the available objective types.
+## Other traitor classes may interpret this setting differently.
+## Does not include escaping or hijacking.
+TRAITOR_OBJECTIVES_AMOUNT 4
 
 ## Antag opt-in: how far a character agrees to be an antagonist objective target.
 ## 0 - not a target, 1 - temporary inconvenience, 2 - can be killed, 3 - can be removed from the round.

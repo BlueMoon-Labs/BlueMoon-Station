@@ -98,7 +98,7 @@ const ActionContractPool = (props) => {
               }
             }}>
             <NoticeBox>
-              Перетащите сюда карточку контракта. Активно одновременно до 3 заданий.
+              Перетащите сюда карточку контракта. Одновременно можно выполнять до трёх поручений; редкие поставки и досье эти места не занимают.
             </NoticeBox>
           </Section>
         </Stack.Item>
@@ -230,88 +230,7 @@ const ReputationDossier = (props) => {
           {' · '}Оценённых заданий: {profile?.quality_contracts || 0}
         </Box>
       </Section>
-      <Section title="Способности InteQ">
-        {!!perks.agent_chat && (
-          <Section title="Защищённый канал" level={2}>
-            <Input
-              fluid
-              value={agentMessage}
-              placeholder="Сообщение другим агентам"
-              onInput={(event, value) => setAgentMessage(value)}
-              mb={1} />
-            <Button
-              icon="satellite-dish"
-              disabled={!agentMessage}
-              onClick={() => {
-                act('traitor_reputation_action', {
-                  subaction: 'agent_chat',
-                  message: agentMessage,
-                });
-                setAgentMessage('');
-              }}
-              content="Передать" />
-          </Section>
-        )}
-        {!!perks.comms_blackout && (
-          <Section title="Отключение связи" level={2} buttons={
-            <Button
-              icon="tower-broadcast"
-              disabled={(perkCooldowns.comms || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'comms_blackout' })}
-              content={perkCooldowns.comms > 0 ? 'Перезарядка' : 'Отключить на 90 секунд'} />
-          } />
-        )}
-        {!!perks.crew_recruit && (
-          <Section title="Агентский контакт" level={2}>
-            {recruitCandidates.length === 0 ? (
-              <Box color="label">Подходящих членов экипажа нет.</Box>
-            ) : (
-              <Stack>
-                <Stack.Item grow>
-                  <select
-                    value={selectedRecruit}
-                    onChange={event => setSelectedRecruit(event.target.value)}
-                    style={{ width: '100%' }}>
-                    {recruitCandidates.map(candidate => (
-                      <option key={candidate.ref} value={candidate.ref}>
-                        {candidate.name} · {candidate.role}
-                      </option>
-                    ))}
-                  </select>
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    icon="handshake"
-                    disabled={(perkCooldowns.recruit || 0) > 0}
-                    onClick={() => act('traitor_reputation_action', {
-                      subaction: 'crew_recruit',
-                      target_ref: selectedRecruit,
-                    })}
-                    content="Предложить" />
-                </Stack.Item>
-              </Stack>
-            )}
-          </Section>
-        )}
-        {!!perks.false_alert && (
-          <Section title="Кадровая тревога" level={2} buttons={
-            <Button
-              icon="file-circle-exclamation"
-              disabled={(perkCooldowns.alert || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'false_alert' })}
-              content={perkCooldowns.alert > 0 ? 'Перезарядка' : 'Отправить уведомление'} />
-          } />
-        )}
-        {!!perks.evac_priority && (
-          <Section title="Приоритет эвакуации" level={2} buttons={
-            <Button
-              icon="rocket"
-              disabled={(perkCooldowns.evac || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'evac_priority' })}
-              content={perkCooldowns.evac > 0 ? 'Перезарядка' : 'Ускорить шаттл'} />
-          } />
-        )}
-      </Section>
+      <ReputationPerks profile={profile} act={act} />
       <Section title="InteQ PVP-досье" buttons={
         <Button
           icon="crosshairs"
@@ -378,6 +297,7 @@ const ReputationDossier = (props) => {
           </Section>
         ))}
       </Section>
+      <ActionContractPool profile={profile} act={act} />
     </Stack>
   );
 };
