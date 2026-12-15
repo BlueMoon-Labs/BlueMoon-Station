@@ -1134,9 +1134,12 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return agent?.reputation_system
 
 /datum/objective/inteq/complete_contracts
-	name = "Выполнить 20 контрактов"
-	explanation_text = "Выполните 20 контрактов InteQ."
-	target_amount = 20
+	name = "Выполнить контракты"
+	explanation_text = "Выполните контракты InteQ."
+
+/datum/objective/inteq/complete_contracts/New()
+	target_amount = rand(10, 20)
+	return ..()
 
 /datum/objective/inteq/complete_contracts/update_explanation_text()
 	explanation_text = "Выполните [target_amount] контрактов InteQ."

@@ -421,11 +421,12 @@
 	TEST_ASSERT(contracts_objective, "Основная цель на выполнение контрактов не выдана")
 	TEST_ASSERT(recruit_objective, "Основная цель на вербовку не выдана")
 	if(contracts_objective)
-		TEST_ASSERT(!contracts_objective.check_completion(), "Задание на 20 выполнений засчитано заранее")
-		antag.reputation_system.completed_goals = 19
-		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано до 20 выполнений")
-		antag.reputation_system.completed_goals = 20
-		TEST_ASSERT(contracts_objective.check_completion(), "Задание не засчитано после 20 выполнений")
+		TEST_ASSERT(contracts_objective.target_amount >= 10 && contracts_objective.target_amount <= 20, "Случайная цель вышла за диапазон 10-20")
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано заранее")
+		antag.reputation_system.completed_goals = contracts_objective.target_amount - 1
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано раньше заданного числа контрактов")
+		antag.reputation_system.completed_goals = contracts_objective.target_amount
+		TEST_ASSERT(contracts_objective.check_completion(), "Задание не засчитано после нужного числа контрактов")
 		antag.reputation_system.completed_goals = 0
 	if(recruit_objective)
 		TEST_ASSERT(!recruit_objective.check_completion(), "Задание на привлечение агента засчитано заранее")
