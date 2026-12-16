@@ -343,6 +343,8 @@
 #define TRAIT_MOBILITY_NOREST		"mobility_norest"
 
 #define TRAIT_SWIMMING			"swimming"			//only applied by /datum/element/swimming, for checking
+#define TRAIT_IMMERSED			"immersed"
+#define TRAIT_IMMERSE_STOPPED	"immerse_stopped"
 
 /**
   * COMBAT MODE/SPRINT MODE TRAITS

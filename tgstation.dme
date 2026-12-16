@@ -1099,6 +1099,7 @@
 #include "code\datums\elements\item_scaling.dm"
 #include "code\datums\elements\mob_holder.dm"
 #include "code\datums\elements\movetype_handler.dm"
+#include "code\datums\elements\immerse.dm"
 #include "code\datums\elements\object_reskinning.dm"
 #include "code\datums\elements\pet_bonus.dm"
 #include "code\datums\elements\photosynthesis.dm"

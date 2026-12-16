@@ -3,6 +3,8 @@
 	var/obj/effect/abstract/liquid_turf/liquids
 	var/liquid_height = 0
 	var/turf_height = 0
+	/// Глубина маски погружения в пикселях для текущей жидкости; 0 — погружение не нужно.
+	var/liquid_immersion_depth = 0
 
 /mob/living
 	COOLDOWN_DECLARE(last_height_alert)
@@ -28,6 +30,36 @@
 /// Called when liquids flow or otherwise update - intercept COMSIG_TURF_LIQUIDS_CHANGE to react.
 /turf/proc/liquids_change(new_state)
 	SEND_SIGNAL(src, COMSIG_TURF_LIQUIDS_CHANGE, new_state)
+	update_liquid_immersion()
+
+/// Возвращает глубину перекрытия спрайта в пикселях для текущего состояния жидкости.
+/turf/proc/get_liquid_immersion_depth()
+	if(!liquids || QDELETED(liquids))
+		return 0
+	if(istype(src, /turf/open/water) || istype(src, /turf/open/floor/plating/beach/water))
+		return 0
+	switch(liquids.liquid_state)
+		if(LIQUID_STATE_ANKLES)
+			return round(world.icon_size * 0.25)
+		if(LIQUID_STATE_WAIST)
+			return round(world.icon_size * 0.5)
+		if(LIQUID_STATE_SHOULDERS)
+			return round(world.icon_size * 0.72)
+		if(LIQUID_STATE_FULLTILE)
+			return world.icon_size
+	return 0
+
+/// Включает, обновляет или снимает визуальную маску погружения в зависимости от глубины жидкости.
+/turf/proc/update_liquid_immersion()
+	var/new_depth = get_liquid_immersion_depth()
+	if(new_depth == liquid_immersion_depth)
+		return
+	var/old_depth = liquid_immersion_depth
+	liquid_immersion_depth = new_depth
+	if(old_depth)
+		RemoveElement(/datum/element/immerse, "immerse", 180, old_depth)
+	if(new_depth)
+		AddElement(/datum/element/immerse, "immerse", 180, new_depth)
 
 /obj/effect/abstract/liquid_turf/proc/liquid_simple_delete_flat(flat_amount)
 	if(flat_amount >= total_reagents)
