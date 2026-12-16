@@ -1,5 +1,9 @@
 #define REPLAY_BATCH_SIZE 512
 #define REPLAY_APPEARANCE_LIMIT 32768
+#define REPLAY_CRYPTO_CHUNK 32768
+#define REPLAY_CRYPTO_MAX_SEQUENCE 16777215
+#define REPLAY_CRYPTO_QUEUE_LIMIT 16777216
+#define REPLAY_SHUTDOWN_TIMEOUT (10 SECONDS)
 // У клетки постоянный адрес. Мобильные объекты могут повторно получить адрес удалённого объекта.
 #define REPLAY_ID(A) (ismovable(A) ? A.UID() : "\ref[A]")
 
@@ -21,6 +25,15 @@ SUBSYSTEM_DEF(replay)
 	var/next_flush = 0
 	// Только недавно изменённые объекты. Ссылок на атомы здесь нет.
 	var/list/recent_states = list()
+	var/crypto_id
+	var/crypto_secret
+	var/crypto_server
+	var/crypto_previous
+	var/crypto_sequence = 0
+	var/list/access_keys = list()
+	var/list/crypto_queue = list()
+	var/crypto_queued_size = 0
+	var/crypto_offset = 1
 
 /datum/controller/subsystem/replay/Initialize(start_timeofday)
 	if(!CONFIG_GET(flag/log_replay) || !GLOB.log_directory)
@@ -30,6 +43,77 @@ SUBSYSTEM_DEF(replay)
 	var/part = 1
 	while(fexists(output_path))
 		output_path = "[GLOB.log_directory]/replay-[++part].bmr"
+	// Список доверенных задаёт оператор. Секреты создаются существующим rust-g.
+	var/list/trusted
+	var/list/access_config
+	try
+		trusted = read_access_config("config/replay_trusted.json", "\[")
+		if(fexists("config/replay_access.json"))
+			access_config = read_access_config("config/replay_access.json", "{")
+		else
+			access_config = list("server" = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32), "administrators" = list())
+	catch
+		log_game("Запись реплея отключена: некорректная конфигурация доступа")
+		can_fire = FALSE
+		return ..()
+	if(!islist(trusted) || !length(trusted) || length(trusted) > 128 || !islist(access_config) || !islist(access_config["administrators"]))
+		log_game("Запись реплея отключена: нужны от 1 до 128 доверенных ckey и корректное хранилище ключей")
+		can_fire = FALSE
+		return ..()
+	crypto_server = access_config["server"]
+	if(!valid_crypto_hex(crypto_server, 64))
+		log_game("Запись реплея отключена: неверный идентификатор сервера")
+		can_fire = FALSE
+		return ..()
+	access_keys = access_config["administrators"]
+	var/list/administrators = list()
+	for(var/admin_ckey in trusted)
+		if(!istext(admin_ckey) || !length(admin_ckey) || length(admin_ckey) > 64 || admin_ckey != ckey(admin_ckey))
+			can_fire = FALSE
+			return ..()
+		var/datum/admins/holder = GLOB.admin_datums[admin_ckey]
+		if(!holder)
+			holder = GLOB.deadmins[admin_ckey]
+		var/required_rights = R_ADMIN | R_SENSITIVE
+		if(holder?.rank && (holder.rank.rights & required_rights) == required_rights)
+			if(isnull(access_keys[admin_ckey]))
+				access_keys[admin_ckey] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
+			if(!valid_crypto_hex(access_keys[admin_ckey], 64))
+				can_fire = FALSE
+				return ..()
+			administrators += admin_ckey
+	if(!length(administrators))
+		log_game("Запись реплея отключена: нет ключей администраторов с R_ADMIN и R_SENSITIVE")
+		can_fire = FALSE
+		return ..()
+	// Копию открытых событий на диск не пишем. Сохраняем только секретный конфиг.
+	rustg_file_write(json_encode(access_config), "config/replay_access.json")
+	if(file2text("config/replay_access.json") != json_encode(access_config))
+		log_game("Запись реплея отключена: не удалось сохранить ключи доступа")
+		can_fire = FALSE
+		return ..()
+	crypto_id = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
+	crypto_secret = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
+	if(!valid_crypto_hex(crypto_id, 64) || !valid_crypto_hex(crypto_secret, 64))
+		can_fire = FALSE
+		return ..()
+	var/list/wrapped = list()
+	try
+		for(var/admin_ckey in administrators)
+			wrapped[admin_ckey] = crypt_text(crypto_secret, "BlueMoonReplayWrap/[access_keys[admin_ckey]]/[crypto_id]/[admin_ckey]")
+	catch
+		log_game("Запись реплея отключена: не удалось защитить ключ раунда")
+		can_fire = FALSE
+		return ..()
+	var/wrapped_json = json_encode(wrapped)
+	var/signature = crypto_tag("BMRSEC02/[crypto_id]/[crypto_server]/[wrapped_json]", "header")
+	if(!valid_crypto_hex(signature, 32))
+		can_fire = FALSE
+		return ..()
+	crypto_previous = rustg_hash_string(RUSTG_HASH_SHA256, signature)
+	if(!text2file(json_encode(list("BMRSEC02", crypto_id, crypto_server, wrapped_json, signature)), output_path))
+		can_fire = FALSE
+		return ..()
 	write_record(list("BMR", GLOB.round_id, world.maxx, world.maxy, world.maxz, world.icon_size))
 	// Начальный снимок выполняется до запуска игры. Время снимка всегда нулевое.
 	recording = TRUE
@@ -37,10 +121,14 @@ SUBSYSTEM_DEF(replay)
 		if(!recording)
 			return ..()
 		capture(entry)
+		drain_crypto()
 		CHECK_TICK
 	start_time = world.time
 	write_record(list("ready", 0))
 	flush_records()
+	while(length(crypto_queue) && can_fire)
+		drain_crypto()
+		CHECK_TICK
 	return ..()
 
 /datum/controller/subsystem/replay/Recover()
@@ -57,26 +145,187 @@ SUBSYSTEM_DEF(replay)
 	recent_states = SSreplay.recent_states
 	next_flush = SSreplay.next_flush
 	can_fire = SSreplay.can_fire
+	crypto_id = SSreplay.crypto_id
+	crypto_secret = SSreplay.crypto_secret
+	crypto_server = SSreplay.crypto_server
+	crypto_previous = SSreplay.crypto_previous
+	crypto_sequence = SSreplay.crypto_sequence
+	access_keys = SSreplay.access_keys
+	crypto_queue = SSreplay.crypto_queue
+	crypto_queued_size = SSreplay.crypto_queued_size
+	crypto_offset = SSreplay.crypto_offset
+
+/datum/controller/subsystem/replay/proc/read_access_config(path, root_character)
+	var/raw = file2text(path)
+	if(!istext(raw) || !length(raw))
+		log_game("Конфигурация реплея [path]: файл отсутствует, пуст или недоступен для чтения")
+		return null
+	// Редакторы Windows могут добавлять UTF-8 BOM, который json_decode не принимает.
+	var/bom = ascii2text(65279)
+	if(copytext(raw, 1, length(bom) + 1) == bom)
+		raw = copytext(raw, length(bom) + 1)
+	raw = trim(raw)
+	if(!length(raw) || copytext(raw, 1, 2) != root_character || !rustg_json_is_valid(raw))
+		log_game("Конфигурация реплея [path]: ожидается корректный JSON UTF-8, начинающийся с [root_character]. Проверьте кодировку, кавычки и отсутствие комментариев")
+		return null
+	try
+		return json_decode(raw)
+	catch
+		// Не включаем содержимое файла в ошибку: конфиг доступа содержит секреты.
+		log_game("Конфигурация реплея [path]: JSON не поддерживается декодером BYOND")
+		return null
+
+/datum/controller/subsystem/replay/proc/valid_crypto_hex(value, size)
+	if(!istext(value) || length(value) != size)
+		return FALSE
+	for(var/index in 1 to size)
+		if(!findtext("0123456789abcdef", copytext(value, index, index + 1)))
+			return FALSE
+	return TRUE
+
+/datum/controller/subsystem/replay/proc/crypt_text(data, seed)
+	var/stream = rustg_prng_chacha20_seeded(RUSTG_RNG_FORMAT_HEX, length(data), seed)
+	if(!valid_crypto_hex(stream, length(data) * 2))
+		CRASH("Не удалось получить поток шифрования реплея")
+	var/list/result = list()
+	for(var/index in 1 to length(data))
+		result += num2hex(text2ascii(data, index) ^ hex2num(copytext(stream, index * 2 - 1, index * 2 + 1)), 2)
+	return lowertext(result.Join())
+
+/datum/controller/subsystem/replay/proc/crypto_tag(message, sequence)
+	// Для каждого блока свой одноразовый ключ Poly1305; вход — SHA-256 сообщения в hex.
+	var/key = rustg_prng_chacha20_seeded(RUSTG_RNG_FORMAT_HEX, 32, "BlueMoonReplayTag/[crypto_secret]/[crypto_id]/[sequence]")
+	if(!valid_crypto_hex(key, 64))
+		CRASH("Не удалось создать ключ проверки целостности реплея")
+	return poly1305(rustg_hash_string(RUSTG_HASH_SHA256, message), key)
+
+/datum/controller/subsystem/replay/proc/poly1305(message, key)
+	// RFC 8439, раздел 2.5. Основание 256: промежуточные числа точно помещаются в DM float.
+	var/list/multiplier = list()
+	var/list/accumulator = list()
+	multiplier.len = 16
+	accumulator.len = 17
+	for(var/index in 1 to 17)
+		accumulator[index] = 0
+		if(index <= 16)
+			var/value = hex2num(copytext(key, index * 2 - 1, index * 2 + 1))
+			if(index == 4 || index == 8 || index == 12 || index == 16)
+				value &= 15
+			if(index == 5 || index == 9 || index == 13)
+				value &= 252
+			multiplier[index] = value
+	for(var/offset = 1; offset <= length(message); offset += 16)
+		var/chunk_size = min(16, length(message) - offset + 1)
+		for(var/index in 1 to chunk_size)
+			accumulator[index] += text2ascii(message, offset + index - 1)
+		accumulator[chunk_size + 1] += 1
+		var/list/product = list()
+		product.len = 34
+		for(var/index in 1 to 34)
+			product[index] = 0
+		for(var/left in 1 to 17)
+			for(var/right in 1 to 16)
+				product[left + right - 1] += accumulator[left] * multiplier[right]
+		for(var/index in 1 to 33)
+			product[index + 1] += round(product[index] / 256)
+			product[index] %= 256
+		// 256^17 = 2^136 = 320 (mod 2^130 - 5).
+		for(var/index = 34; index >= 18; index--)
+			product[index - 17] += product[index] * 320
+		for(var/index in 1 to 17)
+			accumulator[index] = product[index]
+		while(TRUE)
+			for(var/index in 1 to 16)
+				accumulator[index + 1] += round(accumulator[index] / 256)
+				accumulator[index] %= 256
+			var/overflow = round(accumulator[17] / 4)
+			accumulator[17] %= 4
+			if(!overflow)
+				break
+			accumulator[1] += overflow * 5
+		var/subtract_modulus = accumulator[17] == 3 && accumulator[1] >= 251
+		for(var/index in 2 to 16)
+			if(accumulator[index] != 255)
+				subtract_modulus = FALSE
+		if(subtract_modulus)
+			accumulator[1] -= 251
+			for(var/index in 2 to 17)
+				accumulator[index] = 0
+	var/list/result = list()
+	var/carry = 0
+	for(var/index in 1 to 16)
+		var/value = accumulator[index] + hex2num(copytext(key, 32 + index * 2 - 1, 32 + index * 2 + 1)) + carry
+		carry = round(value / 256)
+		result += num2hex(value % 256, 2)
+	return lowertext(result.Join())
+
+/datum/controller/subsystem/replay/proc/write_crypto_block(data, final_frame = 0)
+	if(!can_fire)
+		return
+	try
+		if(crypto_sequence > REPLAY_CRYPTO_MAX_SEQUENCE)
+			CRASH("Исчерпан счётчик блоков реплея")
+		var/cipher = length(data) ? crypt_text(data, "BlueMoonReplayData/[crypto_secret]/[crypto_id]/[num2text(crypto_sequence, 20)]") : ""
+		var/signature = crypto_tag("BMRSEC02/[crypto_id]/[num2text(crypto_sequence, 20)]/[final_frame]/[crypto_previous]/[cipher]", num2text(crypto_sequence, 20))
+		if(!valid_crypto_hex(signature, 32) || !text2file(json_encode(list("block", num2text(crypto_sequence, 20), final_frame, cipher, signature)), output_path))
+			CRASH("Не удалось сохранить зашифрованный блок реплея")
+		crypto_previous = rustg_hash_string(RUSTG_HASH_SHA256, signature)
+		crypto_sequence++
+	catch
+		stop_recording("ошибка шифрования или записи блока")
+
+/datum/controller/subsystem/replay/proc/stop_recording(reason)
+	recording = FALSE
+	can_fire = FALSE
+	buffer.Cut()
+	dirty.Cut()
+	pending.Cut()
+	appearances.Cut()
+	sprite_queue.Cut()
+	recent_states.Cut()
+	crypto_queue.Cut()
+	crypto_queued_size = 0
+	crypto_offset = 1
+	crypto_secret = null
+	log_game("Запись реплея остановлена: [reason]")
 
 /datum/controller/subsystem/replay/proc/write_record(list/record)
+	if(!can_fire)
+		return
 	buffer += json_encode(record)
 	if(length(buffer) >= REPLAY_BATCH_SIZE)
 		flush_records()
 
 /datum/controller/subsystem/replay/proc/flush_records()
 	if(length(buffer))
-		var/error = rustg_log_write(output_path, "[buffer.Join("\n")]\n", "false")
+		// Base64 переносит UTF-8 через DM без двоичных строк и нулевых байтов.
+		var/data = rustg_encode_base64("[buffer.Join("\n")]\n")
 		buffer.Cut()
-		if(error)
-			recording = FALSE
-			can_fire = FALSE
-			dirty = list()
-			pending = list()
-			appearances.Cut()
-			sprite_queue.Cut()
-			recent_states.Cut()
-			log_game("Не удалось записать [output_path]: [error]")
+		if(!length(data) || length(data) > REPLAY_CRYPTO_QUEUE_LIMIT - crypto_queued_size)
+			stop_recording("очередь шифрования переполнена или ошибка base64")
+			return
+		crypto_queue += list(data)
+		crypto_queued_size += length(data)
 	next_flush = world.time + 1 SECONDS
+
+/datum/controller/subsystem/replay/proc/drain_crypto()
+	// Внутри блока нет сна. Номер и MAC фиксируются до уступки бюджету подсистемы.
+	while(length(crypto_queue) && can_fire)
+		var/data = crypto_queue[1]
+		write_crypto_block(copytext(data, crypto_offset, crypto_offset + REPLAY_CRYPTO_CHUNK))
+		if(!can_fire)
+			return FALSE
+		crypto_offset += REPLAY_CRYPTO_CHUNK
+		if(crypto_offset > length(data))
+			crypto_queue.Cut(1, 2)
+			crypto_queued_size -= length(data)
+			crypto_offset = 1
+		if(MC_TICK_CHECK)
+			break
+	if(!can_fire)
+		crypto_queue.Cut()
+		crypto_queued_size = 0
+	return can_fire && !length(crypto_queue)
 
 /datum/controller/subsystem/replay/proc/mark(atom/entry)
 	if(!QDELETED(entry) && !isarea(entry))
@@ -188,6 +437,8 @@ SUBSYSTEM_DEF(replay)
 	if(world.time >= next_flush)
 		write_record(list("time", world.time - start_time))
 		flush_records()
+	if(!drain_crypto())
+		return
 	if(!length(pending))
 		pending = dirty
 		dirty = list()
@@ -214,6 +465,17 @@ SUBSYSTEM_DEF(replay)
 		recording = FALSE
 		write_record(list("end", world.time - start_time))
 		flush_records()
+		var/deadline = world.time + REPLAY_SHUTDOWN_TIMEOUT
+		while(length(crypto_queue) && can_fire && world.time <= deadline)
+			drain_crypto()
+			CHECK_TICK
+		if(length(crypto_queue))
+			can_fire = FALSE
+			log_game("Реплей остался незавершённым: шифрование не успело обработать очередь при остановке")
+		write_crypto_block("", 1)
+		crypto_queue.Cut()
+		crypto_queued_size = 0
+		crypto_secret = null
 		pending.Cut()
 		dirty.Cut()
 		appearances.Cut()
@@ -222,4 +484,104 @@ SUBSYSTEM_DEF(replay)
 
 #undef REPLAY_BATCH_SIZE
 #undef REPLAY_APPEARANCE_LIMIT
+#undef REPLAY_CRYPTO_CHUNK
+#undef REPLAY_CRYPTO_MAX_SEQUENCE
+#undef REPLAY_CRYPTO_QUEUE_LIMIT
+#undef REPLAY_SHUTDOWN_TIMEOUT
 #undef REPLAY_ID
+
+/client/proc/replay_access()
+	set name = "Replay Access"
+	set category = "Admin"
+	set desc = "Получить личный доступ к автономному просмотрщику реплеев."
+	var/denial = SSreplay.access_denial(src)
+	if(denial)
+		log_admin("ReplaySystem: [key_name(src)] — отказ в открытии доступа: [denial] (раунд [GLOB.round_id])")
+		to_chat(src, span_warning("Доступ к реплеям не выдан: [denial]."))
+		return
+	var/datum/replay_access_panel/panel = new(src)
+	panel.ui_interact(mob)
+
+/datum/controller/subsystem/replay/proc/access_denial(client/user)
+	var/required_rights = R_ADMIN | R_SENSITIVE
+	if(!user?.holder?.rank || (user.holder.rank.rights & required_rights) != required_rights)
+		return "необходимы права R_ADMIN и R_SENSITIVE"
+	var/list/trusted = read_access_config("config/replay_trusted.json", "\[")
+	if(!islist(trusted))
+		return "список доверенных недоступен или некорректен"
+	if(!(user.ckey in trusted))
+		return "ckey отсутствует в списке доверенных"
+	if(!valid_crypto_hex(access_keys[user.ckey], 64) || !valid_crypto_hex(crypto_server, 64))
+		return "ключ доступа ещё не подготовлен; обратитесь к оператору и начните новый раунд"
+	return null
+
+/datum/replay_access_panel
+	var/datum/weakref/owner
+	var/revealed = FALSE
+
+/datum/replay_access_panel/New(client/user)
+	. = ..()
+	owner = WEAKREF(user)
+
+/datum/replay_access_panel/Destroy()
+	SStgui.close_uis(src)
+	owner = null
+	revealed = FALSE
+	return ..()
+
+/datum/replay_access_panel/ui_state(mob/user)
+	return GLOB.admin_state
+
+/datum/replay_access_panel/ui_status(mob/user, datum/ui_state/state)
+	var/required_rights = R_ADMIN | R_SENSITIVE
+	if(!user?.client || user.client != owner?.resolve() || !user.client.holder?.rank || (user.client.holder.rank.rights & required_rights) != required_rights)
+		return UI_CLOSE
+	return UI_INTERACTIVE
+
+/datum/replay_access_panel/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(ui)
+		return
+	ui = new(user, src, "ReplayAccess", "Доступ к ReplaySystem")
+	ui.set_autoupdate(FALSE)
+	if(!ui.open())
+		if(!QDELETED(ui))
+			qdel(ui)
+		if(!QDELETED(src))
+			qdel(src)
+		return
+	log_admin("ReplaySystem: [key_name(user)] открыл окно личного доступа (раунд [GLOB.round_id])")
+
+/datum/replay_access_panel/ui_data(mob/user)
+	if(ui_status(user, null) != UI_INTERACTIVE)
+		return list()
+	var/denial = SSreplay.access_denial(user.client)
+	var/list/data = list("ckey" = user.ckey, "error" = denial, "code" = "")
+	if(revealed && !denial)
+		data["code"] = json_encode(list("version" = 2, "ckey" = user.ckey, "secret" = SSreplay.access_keys[user.ckey], "server" = SSreplay.crypto_server))
+	return data
+
+/datum/replay_access_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action != "reveal" && action != "hide")
+		return
+	var/mob/user = ui.user
+	if(usr != user || ui_status(user, state) != UI_INTERACTIVE)
+		log_admin("ReplaySystem: [key_name(usr)] — отказ в действии окна доступа: неверный владелец или недостаточно прав (раунд [GLOB.round_id])")
+		return TRUE
+	if(action == "hide")
+		revealed = FALSE
+		return TRUE
+	var/denial = SSreplay.access_denial(user.client)
+	if(denial)
+		revealed = FALSE
+		log_admin("ReplaySystem: [key_name(user)] — отказ в получении кода: [denial] (раунд [GLOB.round_id])")
+		return TRUE
+	revealed = TRUE
+	log_admin("ReplaySystem: [key_name(user)] получил свой личный код доступа (раунд [GLOB.round_id])")
+	return TRUE
+
+/datum/replay_access_panel/ui_close(mob/user, datum/tgui/ui)
+	qdel(src)
