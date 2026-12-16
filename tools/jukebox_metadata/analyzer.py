@@ -875,10 +875,22 @@ def analyze_many(tasks, jobs: int, quiet: bool, covers_dir: str | None = None) -
     return results
 
 
+def cover_file_missing(entry, covers_dir: str) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    cover = entry.get("cover")
+    return (
+        isinstance(cover, str)
+        and bool(cover)
+        and not os.path.isfile(os.path.join(covers_dir, cover))
+    )
+
+
 def title_has_valid_entry(entry) -> bool:
     return (
         isinstance(entry, dict)
         and entry.get("analyzer") == TITLE_ANALYZER_VERSION
+        and "error" not in entry
         and isinstance(entry.get("size"), int)
         and isinstance(entry.get("mtime_ns"), int)
         and isinstance(entry.get("sha256"), str)
@@ -982,26 +994,48 @@ def update_title_library(sounds_dir: str, metadata_path: str, covers_dir: str, f
     except Exception as exc:  # noqa: BLE001 - user-facing error
         print(f"ERROR: cannot read title metadata: {exc}", file=sys.stderr)
         return 2
-    old_tracks = old["tracks"]
-    current = scan_tracks(sounds_dir, extensions=TITLE_AUDIO_EXTENSIONS)
-    if not current:
-        if os.path.isdir(sounds_dir):
-            print(f"Title music metadata unchanged: {metadata_path}")
-            return 0
+    if not os.path.isdir(sounds_dir):
         print(f"Title music directory not found ({sounds_dir}); skipped.")
         return 0
+    old_tracks = old["tracks"]
+    current = scan_tracks(sounds_dir, extensions=TITLE_AUDIO_EXTENSIONS)
     reused, to_analyze, removed = plan_title_update(old_tracks, current, force)
     tracks = dict(reused)
-    for name, info in to_analyze:
-        metadata = None
+    for name, entry in list(reused.items()):
+        if not cover_file_missing(entry, covers_dir):
+            continue
+        info = current.get(name)
+        if not info:
+            continue
+        info = dict(info)
+        info["sha256"] = entry.get("sha256") or sha256_file(info["path"])
         try:
             metadata = extract_track_metadata(info["path"])
         except Exception as exc:  # noqa: BLE001 - report per track
             print(f"WARNING title track {name}: {exc}", file=sys.stderr)
+            continue
+        tracks[name] = _title_entry(info, entry, metadata, covers_dir)
+    for name, info in to_analyze:
+        try:
+            metadata = extract_track_metadata(info["path"])
+        except Exception as exc:  # noqa: BLE001 - report per track
+            print(f"WARNING title track {name}: {exc}", file=sys.stderr)
+            old_entry = old_tracks.get(name)
+            if title_has_valid_entry(old_entry):
+                tracks[name] = old_entry
+            else:
+                tracks[name] = {
+                    "analyzer": TITLE_ANALYZER_VERSION,
+                    "size": info["size"],
+                    "mtime_ns": info["mtime_ns"],
+                    "sha256": info.get("sha256") or sha256_file(info["path"]),
+                    "error": repr(exc),
+                }
+            continue
         tracks[name] = _title_entry(info, old_tracks.get(name), metadata, covers_dir)
         print(f"Title music: {name}")
-    stale_covers = cleanup_covers(covers_dir, tracks)
     changed = save_metadata(metadata_path, tracks, TITLE_SCHEMA_VERSION)
+    stale_covers = cleanup_covers(covers_dir, tracks)
     print(
         f"Title music: {len(tracks)} tracks, analysed: {len(to_analyze)}, "
         f"reused: {len(reused)}, removed: {len(removed)}, "
@@ -1032,7 +1066,9 @@ def check_title_library(sounds_dir: str, metadata_path: str, covers_dir: str) ->
             missing.append(name)
             continue
         if entry["size"] != info["size"] or entry["mtime_ns"] != info["mtime_ns"]:
-            changed.append(name)
+            digest = sha256_file(info["path"])
+            if entry.get("sha256") != digest:
+                changed.append(name)
     removed = sorted(set(tracks) - set(current))
     for name in missing:
         print(f"ERROR: no title metadata for {name}", file=sys.stderr)
@@ -1144,16 +1180,24 @@ def update_jukebox_library(
         )
     refreshed_tags = 0
     for name, entry in list(reused.items()):
-        if not isinstance(entry, dict) or entry.get("embedded_analyzer") == EMBEDDED_ANALYZER_VERSION:
+        if not isinstance(entry, dict):
+            continue
+        needs_tags = entry.get("embedded_analyzer") != EMBEDDED_ANALYZER_VERSION
+        needs_cover = cover_file_missing(entry, covers_dir)
+        if not needs_tags and not needs_cover:
             continue
         info = current.get(name)
-        metadata = None
-        if info:
-            try:
-                metadata = extract_track_metadata(info["path"])
-            except Exception as exc:  # noqa: BLE001 - report per track
-                print(f"WARNING {name}: {exc}", file=sys.stderr)
-        reused[name] = apply_embedded_metadata(dict(entry), metadata, covers_dir)
+        if not info:
+            continue
+        try:
+            metadata = extract_track_metadata(info["path"])
+        except Exception as exc:  # noqa: BLE001 - report per track
+            print(f"WARNING {name}: {exc}", file=sys.stderr)
+            continue
+        updated = apply_embedded_metadata(dict(entry), metadata, covers_dir)
+        if not updated.get("cover"):
+            updated.pop("cover", None)
+        reused[name] = updated
         refreshed_tags += 1
     if refreshed_tags and not quiet:
         print(f"Extracted embedded metadata for {refreshed_tags} reused tracks.")
@@ -1178,10 +1222,10 @@ def update_jukebox_library(
     tracks = {}
     tracks.update(reused)
     tracks.update(analyzed)
+    changed = save_metadata(metadata_path, tracks)
     stale_covers = cleanup_covers(covers_dir, tracks)
     if stale_covers:
         print(f"Removed stale covers: {stale_covers}")
-    changed = save_metadata(metadata_path, tracks)
     if changed:
         print(f"Wrote {metadata_path}: {len(tracks)} tracks.")
     else:
