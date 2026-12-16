@@ -1145,6 +1145,11 @@
 /obj/machinery/light/small/dim/directional/south,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_reward)
+"DN" = (
+/obj/structure/flora/bush/ferny/style_random,
+/obj/machinery/power/floodlight/urbanismlight/mesamisc,
+/turf/open/floor/grass,
+/area/virtual_domain/ancient_milsim/loot_camp)
 "DO" = (
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/atrium)
@@ -1519,6 +1524,10 @@
 /obj/structure/table/wood,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
+"NC" = (
+/obj/machinery/power/floodlight/urbanismlight/mesamisc,
+/turf/open/floor/grass,
+/area/virtual_domain/ancient_milsim/snpc_ground)
 "NJ" = (
 /obj/effect/baseturf_helper/virtual_domain,
 /turf/open/floor/grass,
@@ -1707,7 +1716,7 @@
 /area/virtual_domain/ancient_milsim/snpc_bar)
 "RP" = (
 /obj/effect/mapping_helpers,
-/obj/vehicle/sealed/mecha/combat/gygax,
+/obj/vehicle/sealed/mecha/combat/gygax/loaded,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/carrier)
 "RU" = (
@@ -1977,6 +1986,10 @@
 /obj/effect/landmark/bitrunning/mob_segment,
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/loot_camp)
+"ZN" = (
+/obj/structure/bonfire/prelit,
+/turf/open/floor/plating/dirt,
+/area/virtual_domain/ancient_milsim/snpc_ground)
 "ZQ" = (
 /obj/structure/sign/flag/hc/directional/east,
 /turf/open/floor/carpet/red,
@@ -2245,7 +2258,7 @@ JG
 Wr
 Cd
 Cd
-Cd
+NC
 Cd
 Cd
 eF
@@ -2284,7 +2297,7 @@ nu
 nu
 Uz
 qn
-qn
+ZN
 JG
 qn
 qn
@@ -2897,8 +2910,8 @@ wr
 cF
 ob
 uZ
-jS
 Zd
+jS
 rT
 sX
 sX
@@ -2987,7 +3000,7 @@ Cd
 Cd
 Cd
 Cd
-Cd
+NC
 Cd
 Cd
 Cd
@@ -3673,7 +3686,7 @@ Uz
 Vl
 Vl
 Vl
-qC
+DN
 Vl
 Vl
 QP
@@ -3706,9 +3719,9 @@ Hd
 Hd
 Hd
 Hd
-Yl
-qZ
 Hd
+Hd
+qZ
 Hd
 sY
 PS
@@ -3993,7 +4006,7 @@ wh
 go
 Pt
 Hd
-Hd
+Yl
 Hd
 Hd
 Hd
@@ -4166,8 +4179,8 @@ pY
 go
 go
 oe
-Ek
 Jj
+Ek
 KN
 Ku
 Ku
@@ -4688,8 +4701,8 @@ dd
 dd
 Ku
 ba
-CJ
 OZ
+CJ
 VO
 Ku
 Ku
