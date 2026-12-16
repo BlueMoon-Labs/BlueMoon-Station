@@ -216,7 +216,7 @@
 "SN" = (/obj/effect/turf_decal/weather/snow/corner,/obj/effect/turf_decal/weather/dirt{dir = 1},/turf/open/floor/brick,/area/hilbertshotel)
 "Tc" = (/obj/effect/turf_decal/weather/dirt,/turf/open/floor/brick,/area/hilbertshotel)
 "Tf" = (/obj/effect/snowfall_visual,/obj/effect/turf_decal/siding/thinplating_new{dir = 8},/obj/effect/turf_decal/siding/thinplating_new/corner{dir = 1; pixel_y = -27},/turf/open/floor/plating/asteroid/snow{initial_gas_mix = "o2=21.78;n2=82.36;TEMP=275"},/area/hilbertshotel)
-"Uk" = (/obj/structure/window/spawner,/obj/effect/turf_decal/siding/wideplating/dark{dir = 6},/obj/structure/table/wood/fancy/royalblack,/obj/item/storage/belt/gold_tasset{pixel_y = 5; anchored = 1},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
+"Uk" = (/obj/structure/window/spawner,/obj/effect/turf_decal/siding/wideplating/dark{dir = 6},/obj/structure/table/wood/fancy/royalblack,/obj/structure/decorative{icon_state = "goldtasset"; icon = 'icons/obj/clothing/belts.dmi'; name = "tasseted gold belt"; desc = "A fine leather belt that's been sleeved within many segments of steel, and further reinforced with the tassets of a fluted cuirass."; pixel_y = 5},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "Ut" = (/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/effect/turf_decal/siding/wood/corner,/turf/open/floor/wood/wood_11,/area/hilbertshotel)
 "Uu" = (/obj/effect/turf_decal/siding/dark_red{dir = 9},/turf/open/floor/carpet,/area/hilbertshotel)
 "Uy" = (/turf/open/space/bluespace,/area/hilbertshotel)
@@ -252,9 +252,9 @@ UyUyrrrrrrrrrrrrrrrrrrrrrrrrrrUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
 UyrrrrSzSzSzSzSzSzSzSzSzSzSzrrUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
 rrrrSzSznZnZnZnZsbXEinnZnZSzrrUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
 rrSzSznZnZnZaQYGFeslnZnZnZSzrrUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
-rrSznZnZnZYGnZsbXEinnZYGnZSzrrgMgMgMUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
-rrSznZvYnZBDdNbpinYGELeVnZSzrrgMPSgMUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
-rrSznZnZsbXEwbdxWHAvAvAvdLSzrrNmgMgMUyUyUyUyUyUyUyrrrrrrrrrrrrrrrrrr
+rrSznZnZnZYGnZsbXEinnZYGnZSzrrUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
+rrSznZvYnZBDdNbpinYGELeVnZSzrrgMPSUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUyUy
+rrSznZnZsbXEwbdxWHAvAvAvdLSzrrNmgMUyUyUyUyUyUyUyUyrrrrrrrrrrrrrrrrrr
 rrSznZsbXEhamZMxMxfmfmMxMxSzrrrrrrrrrrrrrrrrrrrrrrSzSzSzSzSzSzSzSzrr
 rrSzsbXEinYGtjMxjgvXOkIDMxrrMxMxfSMxMxrrMxMxtWMxMxSzionZnZnZnZnZSzrr
 rrSzXEinmVeVtjMxPiHEHESvMxMxMxmpVcqiMxMxMxnhRLUkMxMxwRnZYGaQnZYGSzrr
