@@ -31,6 +31,7 @@
 	server_ref = WEAKREF(server)
 	self_ref = WEAKREF(src)
 	server.avatar_connection_refs.Add(self_ref)
+	linked_damage_multiplier = get_linked_damage_multiplier(server.generated_domain)
 
 	var/mob/living/carbon/human/human_avatar
 	if(copy_body && ishuman(avatar) && ishuman(old_body))
@@ -252,7 +253,12 @@
 	if(damage > 30 && prob(30))
 		INVOKE_ASYNC(old_body, TYPE_PROC_REF(/mob/living, emote), "scream")
 
-	INVOKE_ASYNC(src, PROC_REF(apply_linked_damage), old_body, damage, damage_type, def_zone, blocked)
+	var/zone = def_zone
+	if(isbodypart(def_zone))
+		var/obj/item/bodypart/avatar_bodypart = def_zone
+		zone = avatar_bodypart.body_zone
+
+	INVOKE_ASYNC(src, PROC_REF(apply_linked_damage), old_body, damage, damage_type, zone, blocked)
 
 	nohit = FALSE
 
@@ -336,6 +342,20 @@
 	SIGNAL_HANDLER
 
 	full_avatar_disconnect(cause_damage = TRUE, source = source)
+
+/datum/component/avatar_connection/proc/get_linked_damage_multiplier(datum/lazy_template/virtual_domain/domain)
+	if(isnull(domain))
+		return 0.5
+	if(domain.cost >= BITRUNNER_COST_EXTREME)
+		return 1.1
+	switch(domain.difficulty)
+		if(BITRUNNER_DIFFICULTY_NONE, BITRUNNER_DIFFICULTY_LOW)
+			return 0.5
+		if(BITRUNNER_DIFFICULTY_MEDIUM)
+			return 0.8
+		if(BITRUNNER_DIFFICULTY_HIGH)
+			return 1
+	return 1.1
 
 /datum/component/avatar_connection/proc/domain_has_no_linked_damage()
 	var/obj/machinery/quantum_server/server = server_ref?.resolve()
