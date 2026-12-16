@@ -106,6 +106,12 @@
 	QDEL_NULL(reputation_system)
 	return ..()
 
+/datum/antagonist/traitor/Destroy()
+	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
+		pvp_objective.release_dossier_reservation()
+	QDEL_NULL(reputation_system)
+	return ..()
+
 /datum/antagonist/traitor/proc/handle_hearing(datum/source, list/hearing_args)
 	var/message = hearing_args[HEARING_RAW_MESSAGE]
 	message = GLOB.syndicate_code_phrase_regex.Replace(message, "<span class='blue'>$1</span>")

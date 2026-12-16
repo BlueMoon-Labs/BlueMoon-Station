@@ -53,6 +53,13 @@ const ActionContractPool = (props) => {
   const { profile, act } = props;
   const pool = profile?.contract_pool || [];
   const [draggedContract, setDraggedContract] = useState('');
+  const activateContract = (contractId) => {
+    act('traitor_reputation_action', {
+      subaction: 'activate_contract',
+      contract_id: contractId,
+    });
+    setDraggedContract('');
+  };
 
   return (
     <Section title="Пул контрактов">
@@ -65,6 +72,12 @@ const ActionContractPool = (props) => {
               <Section
                 key={contract.contract_id}
                 title={contract.title}
+                buttons={
+                  <Button
+                    icon="check"
+                    onClick={() => activateContract(contract.contract_id)}
+                    content="Принять" />
+                }
                 draggable
                 onDragStart={() => setDraggedContract(contract.contract_id)}
                 style={{ cursor: 'grab' }}>
@@ -90,11 +103,7 @@ const ActionContractPool = (props) => {
             onDragOver={event => event.preventDefault()}
             onDrop={() => {
               if (draggedContract) {
-                act('traitor_reputation_action', {
-                  subaction: 'activate_contract',
-                  contract_id: draggedContract,
-                });
-                setDraggedContract('');
+                activateContract(draggedContract);
               }
             }}>
             <NoticeBox>

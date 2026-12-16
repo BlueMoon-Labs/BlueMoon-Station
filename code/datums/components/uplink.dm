@@ -272,10 +272,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 			"name" = category,
 			"items" = (category == selected_cat ? list() : null))
 		var/has_locked_item = FALSE
-		var/item_index = 0
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/I = uplink_items[category][item]
-			item_index++
 			if(!is_uplink_item_visible_to_user(user, I, FALSE))
 				continue
 			if(reputation_system)
@@ -292,7 +290,9 @@ GLOBAL_LIST_EMPTY(uplinks)
 						has_locked_item = TRUE
 					continue
 				var/item_cost = get_purchase_cost(I)
-				var/catalog_rotation = uplink_catalog_seed + item_index + round(world.time / TRAITOR_REPUTATION_CATALOG_ROTATION)
+				var/rotation_window = round(world.time / TRAITOR_REPUTATION_CATALOG_ROTATION)
+				var/catalog_hash = md5("[uplink_catalog_seed]|[I.type]|[rotation_window]")
+				var/catalog_rotation = text2num(copytext(catalog_hash, 1, 7), 16)
 				var/catalog_chance = 100
 				if(item_cost >= 30)
 					catalog_chance = 35

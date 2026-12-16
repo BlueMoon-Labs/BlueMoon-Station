@@ -394,10 +394,6 @@
 /// Обычные цели предателя заменены заданиями InteQ; генератор экономических целей отдельно проверяется ниже.
 /datum/unit_test/economy_objectives/forge/Run()
 	saved_antag_opt_in_command_min = CONFIG_GET(number/antag_opt_in_command_min)
-	saved_traitor_class_weights = list()
-	for(var/kind in GLOB.traitor_classes)
-		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
-		saved_traitor_class_weights[kind] = class.weight
 	var/datum/antag_opt_in_test_world/world_state = allocate(/datum/antag_opt_in_test_world)
 	world_state.set_hard_round(src)
 	CONFIG_SET(number/antag_opt_in_command_min, ANTAG_OPT_IN_NOT_TARGET)
@@ -422,6 +418,10 @@
 	SSeconomy.settings.traitor_econ_objective_chance = 100
 	GLOB.round_type = ROUNDTYPE_DYNAMIC_LIGHT
 	forged_antag = new
+	saved_traitor_class_weights = list()
+	for(var/kind in GLOB.traitor_classes)
+		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
+		saved_traitor_class_weights[kind] = class.weight
 	var/datum/antagonist/traitor/antag = forged_antag
 	forged_traitor_mind = traitor.mind
 	var/datum/traitor_class/human/subterfuge = GLOB.traitor_classes[/datum/traitor_class/human/subterfuge]
