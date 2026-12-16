@@ -3,6 +3,7 @@
 #define REPLAY_CRYPTO_CHUNK 32768
 #define REPLAY_CRYPTO_MAX_SEQUENCE 16777215
 #define REPLAY_CRYPTO_QUEUE_LIMIT 16777216
+#define REPLAY_SPRITE_RETRY_LIMIT 3
 #define REPLAY_SHUTDOWN_TIMEOUT (10 SECONDS)
 // У клетки постоянный адрес. Мобильные объекты могут повторно получить адрес удалённого объекта.
 #define REPLAY_ID(A) (ismovable(A) ? A.UID() : "\ref[A]")
@@ -21,6 +22,7 @@ SUBSYSTEM_DEF(replay)
 	var/list/pending = list()
 	var/list/appearances = list()
 	var/list/sprite_queue = list()
+	var/list/sprite_retries = list()
 	var/next_sprite = 0
 	var/next_flush = 0
 	// Только недавно изменённые объекты. Ссылок на атомы здесь нет.
@@ -47,9 +49,9 @@ SUBSYSTEM_DEF(replay)
 	var/list/trusted
 	var/list/access_config
 	try
-		trusted = read_access_config("config/replay_trusted.json", "\[")
-		if(fexists("config/replay_access.json"))
-			access_config = read_access_config("config/replay_access.json", "{")
+		trusted = read_access_config("[global.config.directory]/replay_trusted.json", "\[")
+		if(fexists("[global.config.directory]/replay_access.json"))
+			access_config = read_access_config("[global.config.directory]/replay_access.json", "{")
 		else
 			access_config = list("server" = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32), "administrators" = list())
 	catch
@@ -87,8 +89,8 @@ SUBSYSTEM_DEF(replay)
 		can_fire = FALSE
 		return ..()
 	// Копию открытых событий на диск не пишем. Сохраняем только секретный конфиг.
-	rustg_file_write(json_encode(access_config), "config/replay_access.json")
-	if(file2text("config/replay_access.json") != json_encode(access_config))
+	rustg_file_write(json_encode(access_config), "[global.config.directory]/replay_access.json")
+	if(file2text("[global.config.directory]/replay_access.json") != json_encode(access_config))
 		log_game("Запись реплея отключена: не удалось сохранить ключи доступа")
 		can_fire = FALSE
 		return ..()
@@ -141,6 +143,7 @@ SUBSYSTEM_DEF(replay)
 	pending = SSreplay.pending
 	appearances = SSreplay.appearances
 	sprite_queue = SSreplay.sprite_queue
+	sprite_retries = SSreplay.sprite_retries
 	next_sprite = SSreplay.next_sprite
 	recent_states = SSreplay.recent_states
 	next_flush = SSreplay.next_flush
@@ -282,6 +285,7 @@ SUBSYSTEM_DEF(replay)
 	pending.Cut()
 	appearances.Cut()
 	sprite_queue.Cut()
+	sprite_retries.Cut()
 	recent_states.Cut()
 	crypto_queue.Cut()
 	crypto_queued_size = 0
@@ -328,6 +332,9 @@ SUBSYSTEM_DEF(replay)
 	return can_fire && !length(crypto_queue)
 
 /datum/controller/subsystem/replay/proc/mark(atom/entry)
+	// Остановка записи очищает очереди; не возвращаем в них ссылки на атомы.
+	if(!recording)
+		return
 	if(!QDELETED(entry) && !isarea(entry))
 		dirty[entry] = TRUE
 
@@ -363,7 +370,7 @@ SUBSYSTEM_DEF(replay)
 		write_record(list("a", world.time - start_time, REPLAY_ID(entry), shift_x, shift_y, angle))
 
 /datum/controller/subsystem/replay/proc/record_effect(atom/target, image/visual, kind, list/path)
-	if(isnull(start_time) || QDELETED(target) || !visual)
+	if(!recording || isnull(start_time) || QDELETED(target) || !visual)
 		return
 	var/key = "fx:\ref[visual.appearance]:[visual.dir]"
 	var/list/cached = appearances[key]
@@ -376,7 +383,8 @@ SUBSYSTEM_DEF(replay)
 	write_record(list("fx", world.time - start_time, REPLAY_ID(target), cached[1], kind, path))
 
 /datum/controller/subsystem/replay/proc/capture(atom/entry, defer_sprite = FALSE)
-	if(QDELETED(entry) || isarea(entry) || istype(entry, /atom/movable/lighting_object) || istype(entry, /atom/movable/screen))
+	// Событие могло остановить запись уже после входа в составную операцию.
+	if(!recording || QDELETED(entry) || isarea(entry) || istype(entry, /atom/movable/lighting_object) || istype(entry, /atom/movable/screen))
 		return
 	var/elapsed = isnull(start_time) ? 0 : world.time - start_time
 	var/atom/container = entry.loc
@@ -419,12 +427,23 @@ SUBSYSTEM_DEF(replay)
 	snapshot.dir = cached[3]
 	var/list/offsets = list()
 	var/png
+	var/failure
 	try
 		var/icon/flat = getFlatIcon(snapshot, no_anim = TRUE, icon_offsets = offsets)
 		if(flat)
 			png = icon2base64(flat)
+			// Пустая строка не PNG: icon2base64 так сообщает об ошибке сохранения.
+			if(!istext(png) || !length(png))
+				failure = "пустой PNG"
 	catch(var/exception/problem)
-		log_game("Ошибка спрайта реплея [cached[1]]: [problem]")
+		failure = problem
+	if(failure)
+		cached[4] = (isnum(cached[4]) ? cached[4] : 0) + 1
+		if(cached[4] <= REPLAY_SPRITE_RETRY_LIMIT)
+			// ID уже мог попасть в записанные ссылки: успешный повтор даст им PNG.
+			sprite_retries += list(cached)
+			return
+		log_game("Ошибка спрайта реплея [cached[1]]: [failure] (повторы исчерпаны)")
 	var/matrix/pose = snapshot.transform
 	var/list/transform_values = pose ? list(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f) : null
 	write_record(list("s", cached[1], istext(png) ? png : "", snapshot.plane, snapshot.layer, \
@@ -438,6 +457,13 @@ SUBSYSTEM_DEF(replay)
 		write_record(list("time", world.time - start_time))
 		flush_records()
 	if(!drain_crypto())
+		return
+	// Повторяем неудачные сборки по одной за проход, чтобы файловая операция успела восстановиться.
+	if(length(sprite_retries))
+		var/list/cached = sprite_retries[length(sprite_retries)]
+		sprite_retries.len--
+		write_sprite(cached)
+	if(!recording)
 		return
 	if(!length(pending))
 		pending = dirty
@@ -460,6 +486,10 @@ SUBSYSTEM_DEF(replay)
 		for(var/list/cached as anything in sprite_queue)
 			write_sprite(cached)
 		sprite_queue.Cut()
+		while(length(sprite_retries))
+			var/list/cached = sprite_retries[length(sprite_retries)]
+			sprite_retries.len--
+			write_sprite(cached)
 		for(var/atom/entry as anything in pending | dirty)
 			capture(entry)
 		recording = FALSE
@@ -487,6 +517,7 @@ SUBSYSTEM_DEF(replay)
 #undef REPLAY_CRYPTO_CHUNK
 #undef REPLAY_CRYPTO_MAX_SEQUENCE
 #undef REPLAY_CRYPTO_QUEUE_LIMIT
+#undef REPLAY_SPRITE_RETRY_LIMIT
 #undef REPLAY_SHUTDOWN_TIMEOUT
 #undef REPLAY_ID
 
@@ -506,7 +537,7 @@ SUBSYSTEM_DEF(replay)
 	var/required_rights = R_ADMIN | R_SENSITIVE
 	if(!user?.holder?.rank || (user.holder.rank.rights & required_rights) != required_rights)
 		return "необходимы права R_ADMIN и R_SENSITIVE"
-	var/list/trusted = read_access_config("config/replay_trusted.json", "\[")
+	var/list/trusted = read_access_config("[global.config.directory]/replay_trusted.json", "\[")
 	if(!islist(trusted))
 		return "список доверенных недоступен или некорректен"
 	if(!(user.ckey in trusted))
