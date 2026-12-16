@@ -339,16 +339,61 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			earned_tc += tier["bonus_tc"]
 			owner.uplink.uplink_catalog_seed = rand(1, 999999)
 			SStgui.update_uis(owner.uplink)
+		// Собираем данные агента для постепенного раскрытия
+		var/mob/living/carbon/human/agent_mob = owner_mind_ref?.resolve()?.current
+		var/agent_gender = "неустановленного"
+		var/agent_dept = "неизвестного отдела"
+		var/agent_species = "неизвестной расы"
+		var/agent_job = "неустановленной должности"
+		var/agent_name = "личность не установлена"
+		if(ishuman(agent_mob))
+			var/mob/living/carbon/human/H = agent_mob
+			agent_gender = H.gender == MALE ? "мужского" : H.gender == FEMALE ? "женского" : "неопределённого"
+			agent_species = H.dna?.species?.name || "неизвестной расы"
+			if(H.mind?.assigned_role)
+				var/datum/job/J = SSjob.GetJob(H.mind.assigned_role)
+				agent_job = H.mind.assigned_role
+				if(J)
+					var/depts = J.departments
+					if(depts & DEPARTMENT_BITFLAG_COMMAND)
+						agent_dept = "командования"
+					else if(depts & DEPARTMENT_BITFLAG_SECURITY)
+						agent_dept = "службы безопасности"
+					else if(depts & DEPARTMENT_BITFLAG_ENGINEERING)
+						agent_dept = "инженерного отдела"
+					else if(depts & DEPARTMENT_BITFLAG_MEDICAL)
+						agent_dept = "медицинского отдела"
+					else if(depts & DEPARTMENT_BITFLAG_SCIENCE)
+						agent_dept = "научного отдела"
+					else if(depts & DEPARTMENT_BITFLAG_SUPPLY)
+						agent_dept = "отдела снабжения"
+					else if(depts & DEPARTMENT_BITFLAG_SERVICE)
+						agent_dept = "сервисного отдела"
+			var/obj/item/card/id/card = agent_mob.wear_id?.GetID() || agent_mob.wear_neck?.GetID()
+			agent_name = card?.registered_name || agent_mob.real_name || "личность не установлена"
+
 		var/announce_text = ""
 		switch(tier["threat_level"])
 			if("caution")
-				announce_text = "Мы зафиксировали признаки враждебной активности на станции. Отделу кадров и службе безопасности рекомендуется повысить бдительность. Подлец будет найден!"
+				announce_text = "Уважаемый персонал! Центральному командованию стало известно о враждебной активности на борту станции. \
+По предварительным данным, нарушитель является сотрудником [agent_dept] [agent_gender] пола. \
+Отделу кадров и службе безопасности — повысить бдительность и проверить личный состав соответствующего отдела. \
+Подлец будет найден — ожидайте дальнейших обновлений!"
 			if("warning")
-				announce_text = "Угроза подтверждена: вражеский агент активно действует на станции. Служба безопасности, усильте патрулирование. Мы найдём его до конца смены!"
+				announce_text = "Внимание, персонал! Угроза подтверждена и расследование продвигается. \
+Вражеский агент предположительно является представителем расы «[agent_species]» из [agent_dept]. \
+Пол: [agent_gender]. Служба безопасности — немедленно усилить патрулирование и проверить сотрудников по данным признакам. \
+Дополнительные сведения будут переданы по мере поступления. Не расслабляться!"
 			if("high_alert")
-				announce_text = "Внимание всему персоналу! Агент противника представляет серьёзную угрозу для станции. Служба безопасности переходит в режим активного розыска."
+				announce_text = "ВНИМАНИЕ ВСЕМУ ПЕРСОНАЛУ! Режим повышенной угрозы. \
+Вражеский агент идентифицирован как сотрудник должности «[agent_job]», раса «[agent_species]», [agent_gender] пол, из [agent_dept]. \
+Служба безопасности — немедленно перейти в режим активного розыска и проверить всех лиц, соответствующих описанию. \
+Гражданскому персоналу — сохранять спокойствие, немедленно сообщать о подозрительных действиях коллег!"
 			if("critical")
-				announce_text = "КРИТИЧЕСКАЯ УГРОЗА. Вражеский агент вышел на новый уровень опасности. Всем службам — максимальная готовность. Нейтрализация — приоритет номер один."
+				announce_text = "КРИТИЧЕСКАЯ УГРОЗА — ВСЕМ СЛУЖБАМ СТАНЦИИ! \
+Личность вражеского агента установлена: [agent_name], должность «[agent_job]», раса «[agent_species]», [agent_gender] пол, [agent_dept]. \
+Центральное командование требует немедленного задержания. Нейтрализация — приоритет номер один. \
+Гражданскому персоналу — укрыться в безопасных зонах и не вступать в контакт с подозреваемым. Это не учения!"
 		if(announce_text)
 			minor_announce(announce_text, "Центральное командование", TRUE)
 	return reputation
