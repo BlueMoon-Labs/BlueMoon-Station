@@ -18,6 +18,7 @@
 	mutanteyes = /obj/item/organ/eyes/protean
 	mutantears = /obj/item/organ/ears/protean
 	mutanttongue = /obj/item/organ/tongue/cybernetic/protean
+	blacklisted_quirks = list(/datum/quirk/biogenerator)
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	inherent_traits = list(TRAIT_NOBREATH, TRAIT_NOHUNGER, TRAIT_NOTHIRST, TRAIT_STABLEHEART, TRAIT_LIMBATTACHMENT,
 		TRAIT_GENELESS, TRAIT_TOXIMMUNE, TRAIT_NEVER_WOUNDED, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
