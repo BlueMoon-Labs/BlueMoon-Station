@@ -114,28 +114,34 @@
 		var/failed_to_place = TRUE
 		var/target_z = 0
 		var/turf/placed_turf //Where the ruin ended up if we succeeded
-		outer:
-			while(placement_tries > 0)
-				placement_tries--
-				target_z = pick(z_levels)
-				if(forced_z)
-					target_z = forced_z
-				if(current_pick.always_spawn_with) //If the ruin has part below, make sure that z exists.
-					for(var/v in current_pick.always_spawn_with)
-						if(current_pick.always_spawn_with[v] == PLACE_BELOW)
-							var/turf/T = locate(1,1,target_z)
-							if(!SSmapping.get_turf_below(T))
-								if(forced_z)
-									continue outer
-								else
-									break outer
+		while(placement_tries > 0)
+			placement_tries--
+			target_z = pick(z_levels)
+			if(forced_z)
+				target_z = forced_z
+			var/retry_z = FALSE
+			var/abort_placement = FALSE
+			if(current_pick.always_spawn_with) //If the ruin has part below, make sure that z exists.
+				for(var/v in current_pick.always_spawn_with)
+					if(current_pick.always_spawn_with[v] == PLACE_BELOW)
+						var/turf/T = locate(1,1,target_z)
+						if(!SSmapping.get_turf_below(T))
+							if(forced_z)
+								retry_z = TRUE
+							else
+								abort_placement = TRUE
+							break
+			if(abort_placement)
+				break
+			if(retry_z)
+				continue
 
-				placed_turf = current_pick.try_to_place(target_z,whitelist,forced_turf)
-				if(!placed_turf)
-					continue
-				else
-					failed_to_place = FALSE
-					break
+			placed_turf = current_pick.try_to_place(target_z,whitelist,forced_turf)
+			if(!placed_turf)
+				continue
+			else
+				failed_to_place = FALSE
+				break
 
 		//That's done remove from priority even if it failed
 		if(forced)
