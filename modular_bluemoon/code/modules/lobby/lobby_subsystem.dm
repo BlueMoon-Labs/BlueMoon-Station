@@ -17,6 +17,8 @@ SUBSYSTEM_DEF(title_bm)
 	var/cached_notice_js = ""        // JS-вызов для текущего объявления — кешируется в set_notice
 	var/current_sfw_image
 	var/current_nsfw_image
+	var/list/title_music_meta = list()
+	var/title_music_meta_loaded = FALSE
 
 /// Перечитывает BM_LOBBY_HTML_FILE с диска и пересылает свежий HTML всем игрокам в лобби.
 /// Возвращает количество обновлённых клиентов.
@@ -114,6 +116,7 @@ SUBSYSTEM_DEF(title_bm)
 	cached_static_html      = SStitle_bm.cached_static_html
 	cached_js_url           = SStitle_bm.cached_js_url
 	cached_notice_js        = SStitle_bm.cached_notice_js
+	title_music_meta_loaded = FALSE
 	_load_title_images()
 	// Если закреплённый NSFW-файл исчез, он больше не опознаётся по новому списку.
 	if((current_image in SStitle_bm.nsfw_images) && !(current_image in nsfw_images))
@@ -172,6 +175,38 @@ SUBSYSTEM_DEF(title_bm)
 	current_sfw_image = null
 	current_nsfw_image = null
 	log_game("[name]: SFW-пул ([sfw_dir]): [length(sfw_images)]; NSFW-пул ([nsfw_dir]): [length(nsfw_images)].")
+
+/// Ранний вход может прийти до Initialize(): loading_image ещё строка пути, а browse() ждёт ресурс.
+/datum/controller/subsystem/title_bm/proc/get_loading_image_rsc()
+	if(initialized)
+		return loading_image
+	var/path = loading_image
+	if(!istext(path) || !fexists(path))
+		return null
+	var/image_size = length(file(path))
+	if(image_size <= 0 || image_size > BM_LOBBY_IMAGE_MAX_BYTES)
+		return null
+	return fcopy_rsc(path)
+
+/datum/controller/subsystem/title_bm/proc/get_title_music_metadata(music_path)
+	if(!music_path)
+		return null
+	if(!title_music_meta_loaded)
+		title_music_meta_loaded = TRUE
+		if(fexists(BM_TITLE_MUSIC_METADATA))
+			var/raw = file2text(BM_TITLE_MUSIC_METADATA)
+			var/list/parsed = raw ? safe_json_decode(raw, null) : null
+			var/list/tracks = islist(parsed) ? parsed["tracks"] : null
+			if(islist(tracks))
+				title_music_meta = tracks
+			else
+				log_game("[name]: не удалось разобрать [BM_TITLE_MUSIC_METADATA].")
+	var/track_file = "[music_path]"
+	var/last_slash = findlasttext(track_file, "/")
+	if(last_slash)
+		track_file = copytext(track_file, last_slash + 1)
+	var/list/entry = title_music_meta[track_file]
+	return islist(entry) ? entry : null
 
 /datum/controller/subsystem/title_bm/proc/can_show_admin_image(show_nsfw)
 	return current_image && (show_nsfw || !(current_image in nsfw_images))

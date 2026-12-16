@@ -7,6 +7,9 @@
 	/// ровно столько же, сколько подключение, и на реконнекте честно начинается с нуля.
 	var/bm_lobby_bg_rsc
 	var/bm_lobby_bg_file
+	var/bm_lobby_music_cover_rsc
+	var/bm_lobby_music_cover_file
+	var/bm_lobby_music_cover_seq = 0
 
 /mob/dead/new_player
 	var/bm_lobby_ready = FALSE
@@ -51,7 +54,7 @@
 		lobby_asset.send(src)
 
 	if(!SSticker || SSticker.current_state <= GAME_STATE_STARTUP)
-		var/loading_rsc = SStitle_bm?.loading_image
+		var/loading_rsc = SStitle_bm?.get_loading_image_rsc()
 		if(loading_rsc)
 			_bm_send_background(loading_rsc, "bm_stub_bg.gif")
 		src << browse(_bm_build_loading_stub(loading_rsc), "window=bm_lobby_browser")
@@ -201,6 +204,10 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
       <span class="bm-s-label">МЕДИА ОТ АДМИНОВ</span>
       <span class="bm-s-value" id="bm-s-adminbg">ВКЛ</span>
     </a>
+    <a class="bm-settings-row" href='?src=[R];bm_lobby_action=next_slide' title="Сменить фон только у себя">
+      <span class="bm-s-label">СЛАЙД</span>
+      <span class="bm-s-value">&#9654;</span>
+    </a>
   </div>
   <div id=\"bm-player-count\">&#183; &#183; &#183;</div>
 </div>"}
@@ -219,15 +226,25 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	parts += {"<div id=\"bm-countdown-row\" style=\"display:none\">
   <span class=\"bm-countdown-label\">ДО СТАРТА</span>&nbsp;<span id=\"bm-countdown-val\">—</span>
 </div>"}
-	parts += {"<div id=\"bm-slide-controls\">
-  <a id=\"bm-next-slide\" href='?src=[R];bm_lobby_action=next_slide' title=\"Сменить фон только у себя\">СЛЕДУЮЩИЙ СЛАЙД &#9654;</a>
-</div>"}
 	parts += {"<div id=\"bm-audio-bar\">
-  <div id=\"bm-audio-row\">
-    <button class=\"bm-audio-btn\" id=\"bm-btn-play\" onclick=\"bmAudioPlay()\">&#9654;</button>
-    <div id=\"bm-audio-track\">нет трека</div>
-    <button class=\"bm-audio-btn\" id=\"bm-btn-mute\" onclick=\"bmAudioMute()\">&#128264;</button>
-    <input type=\"range\" id=\"bm-audio-vol\" min=\"0\" max=\"100\" value=\"35\" oninput=\"bmAudioVolume(this.value)\" onchange=\"bmAudioVolume(this.value)\" title=\"Громкость\">
+  <div id=\"bm-audio-player\">
+  <div id=\"bm-album-stage\">
+  <div id=\"bm-vinyl\" onclick=\"bmAudioPlay()\" title=\"Нажмите на обложку или пластинку, чтобы поставить паузу\">
+  <div id=\"bm-vinyl-disc\"></div>
+  </div>
+  <div id=\"bm-album-sleeve\" onclick=\"bmAudioPlay()\" title=\"Нажмите на обложку или пластинку, чтобы поставить паузу\">
+  <img id=\"bm-album-cover\" alt=\"\">
+  <div id=\"bm-album-placeholder\">&#9835;</div>
+  </div>
+  </div>
+  <div id=\"bm-audio-info\">
+  <div id=\"bm-audio-track\">нет трека</div>
+  <div id=\"bm-audio-artist\"></div>
+  <div id=\"bm-audio-controls\">
+  <button class=\"bm-audio-btn\" id=\"bm-btn-mute\" onclick=\"bmAudioMute()\">&#128264;</button>
+  <input type=\"range\" id=\"bm-audio-vol\" min=\"0\" max=\"100\" value=\"35\" oninput=\"bmAudioVolume(this.value)\" onchange=\"bmAudioVolume(this.value)\" title=\"Громкость\">
+  </div>
+  </div>
   </div>
   <div id=\"bm-video-row\" style=\"display:none\">
     <button class=\"bm-audio-btn\" id=\"bm-btn-video-mute\" onclick=\"bmVideoMute()\">&#128263;</button>

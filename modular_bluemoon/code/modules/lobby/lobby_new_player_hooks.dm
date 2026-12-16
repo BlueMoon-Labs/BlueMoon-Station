@@ -46,10 +46,45 @@
 		track_name = replacetext(replacetext(track_name, "_", " "), "-", " ")
 		// Сохраняем имя трека для повторных вызовов
 		player.bm_lobby_track_name = track_name
+
+	var/artist = ""
+	var/cover_file = ""
+	var/list/meta = SStitle_bm?.get_title_music_metadata(music_path)
+	if(islist(meta))
+		if(istext(meta["title"]) && meta["title"])
+			track_name = meta["title"]
+		if(istext(meta["artist"]))
+			artist = meta["artist"]
+		var/cover_name = meta["cover"]
+		if(istext(cover_name) && cover_name && !findtext(cover_name, "/") && !findtext(cover_name, "\\") && !findtext(cover_name, ".."))
+			var/lower_cover = lowertext(cover_name)
+			var/cover_ext = ""
+			if(copytext(lower_cover, length(lower_cover) - 3) == ".jpg")
+				cover_ext = ".jpg"
+			else if(copytext(lower_cover, length(lower_cover) - 4) == ".jpeg")
+				cover_ext = ".jpeg"
+			else if(copytext(lower_cover, length(lower_cover) - 3) == ".png")
+				cover_ext = ".png"
+			if(cover_ext)
+				var/cover_path = "[BM_TITLE_MUSIC_COVERS][cover_name]"
+				if(fexists(cover_path))
+					var/cover_rsc = fcopy_rsc(cover_path)
+					if(cover_rsc)
+						if(bm_lobby_music_cover_rsc == cover_rsc && bm_lobby_music_cover_file)
+							cover_file = bm_lobby_music_cover_file
+						else
+							bm_lobby_music_cover_seq++
+							cover_file = "bm_album_cover_[bm_lobby_music_cover_seq][cover_ext]"
+							src << browse(cover_rsc, "file=[cover_file];display=0")
+							bm_lobby_music_cover_rsc = cover_rsc
+							bm_lobby_music_cover_file = cover_file
+
 	src << browse(fcopy_rsc(music_path), "file=bm_lobby_music.ogg;display=0")
 	src << output("bm_lobby_music.ogg", "bm_lobby_browser:bm_load_audio")
 	if(track_name)
 		src << output(track_name, "bm_lobby_browser:bm_set_audio_track")
+	src << output(artist, "bm_lobby_browser:bm_set_audio_artist")
+	src << output(cover_file, "bm_lobby_browser:bm_set_audio_cover")
 
 /client/playtitlemusic(vol = 85)
 	if(!istype(mob, /mob/dead/new_player))
