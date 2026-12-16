@@ -250,12 +250,35 @@
 	ears = /obj/item/radio/headset/syndicate
 	mask = /obj/item/clothing/mask/balaclava
 	head = /obj/item/clothing/head/helmet/russian_green_helmet
+	glasses = /obj/item/clothing/glasses/night
 	back = /obj/item/storage/backpack/security
-	backpack_contents = list(
-		/obj/item/gun/ballistic/automatic/miecz = 1,
-		/obj/item/ammo_box/magazine/miecz = 2,
-	)
 	id = /obj/item/card/id/advanced
+
+/datum/outfit/cin_soldier_player/pre_equip(mob/living/carbon/human/user, visuals_only)
+	back = pick_ancient_milsim_backpack()
+
+/proc/pick_ancient_milsim_backpack()
+	return pick(
+		/obj/item/storage/backpack/security/milsim/ak47,
+		/obj/item/storage/backpack/security/milsim/aa12,
+		/obj/item/storage/backpack/security/milsim/uzi,
+	)
+
+/obj/item/storage/backpack/security/milsim/ak47/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/ak47(src)
+	new /obj/item/ammo_box/magazine/ak47(src)
+	new /obj/item/ammo_box/magazine/ak47(src)
+
+/obj/item/storage/backpack/security/milsim/aa12/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/shotgun/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12/drum(src)
+
+/obj/item/storage/backpack/security/milsim/uzi/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/mini_uzi(src)
+	new /obj/item/ammo_box/magazine/uzim9mm(src)
+	new /obj/item/ammo_box/magazine/uzim9mm(src)
 
 /datum/modular_mob_segment/cin_mobs
 	max = 3
@@ -1068,6 +1091,11 @@
 	head = /obj/item/clothing/head/HoS/beret/sol
 	id = /obj/item/card/id/advanced
 
+/datum/outfit/solfed_bitrun/pre_equip(mob/living/carbon/human/user, visuals_only)
+	// generate_avatar() обнуляет glasses до вызова equipOutfit(), поэтому ПНВ выдаём здесь.
+	back = pick_ancient_milsim_backpack()
+	glasses = /obj/item/clothing/glasses/night
+
 /datum/outfit/solfed_bitrun/post_equip(mob/living/carbon/human/user, visuals_only)
 	. = ..()
 	var/obj/item/card/id/id_card = user.wear_id
@@ -1180,6 +1208,11 @@
 /turf/open/lava/plasma/virtual_domain
 	name = "plasma lake"
 	initial_gas_mix = FROZEN_ATMOS
+
+// Рудные стены боссовых доменов при разрушении переходят в неуязвимый пол.
+/turf/closed/mineral/volcanic/lava_land_surface/virtual_domain
+	turf_type = /turf/open/indestructible/basalt
+	baseturfs = /turf/open/indestructible/basalt
 
 /datum/outfit/job/virtual_domain_iceclimber
 	name = "Ice Climber"

@@ -383,12 +383,11 @@
 		//считать ли стекло и решётку укрытием (см. threat_model.dm). Пишем и для
 		//дружественного огня: знать тип снаряда полезно независимо от обиды.
 		ai_controller?.note_incoming_projectile(P.firer, P)
-		if(get_dist(src, P.firer) <= aggro_vision_range)
-			//A stray allied projectile must not turn an entire squad against itself.
-			//Direct melee attacks still use RetaliateAgainst() and preserve grudges.
-			var/friendly_fire = isliving(P.firer) && faction_check_mob(P.firer) && !attack_same && (!foes || !foes[P.firer])
-			if(!friendly_fire)
-				RetaliateAgainst(P.firer)
+		//A stray allied projectile must not turn an entire squad against itself.
+		//Direct melee attacks still use RetaliateAgainst() and preserve grudges.
+		var/friendly_fire = isliving(P.firer) && faction_check_mob(P.firer) && !attack_same && (!foes || !foes[P.firer])
+		if(!friendly_fire)
+			RetaliateAgainst(P.firer)
 	return ..()
 
 /// Focus aggro on whoever just hurt us, even if we already had another target.

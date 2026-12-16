@@ -5,6 +5,7 @@
 	taste_description = "strange metallic"
 	metabolization_rate = 10 * REAGENTS_METABOLISM
 	overdose_threshold = 30
+	chemical_flags = REAGENT_ALL_PROCESS
 	can_synth = FALSE
 	value = REAGENT_VALUE_RARE
 
@@ -12,12 +13,12 @@
 	if(!M)
 		return
 
-	if(M.getFireLoss_nonProsthetic() > 0)
-		M.heal_bodypart_damage(0, 10)
+	if(M.getFireLoss() > 0)
+		M.heal_overall_damage(0, 10, 0, only_robotic = FALSE, only_organic = FALSE)
 
-	if(M.getBruteLoss_nonProsthetic() > 0)
-		M.heal_bodypart_damage(10, 0)
-	M.adjustToxLoss(-10, 0, TRUE)
+	if(M.getBruteLoss() > 0)
+		M.heal_overall_damage(10, 0, 0, only_robotic = FALSE, only_organic = FALSE)
+	M.adjustToxLoss(-10, 0, TRUE, toxins_type = TOX_OMNI)
 
 	// Перекрываем кровотечение по всему телу - как коагулянт, только сразу.
 	// Иначе пациент истекает кровью быстрее, чем реагент его поднимает.

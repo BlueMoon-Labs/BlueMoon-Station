@@ -1185,7 +1185,7 @@
 	var/obj/item/storage/backpack/bag = avatar.back
 	if(istype(bag))
 		new /obj/item/storage/box/survival(bag)
-		new /obj/item/storage/firstaid/regular(bag)
+		new /obj/item/stack/medical/mesa_tactical(bag)
 		new /obj/item/flashlight(bag)
 		if(!istype(avatar.belt, /obj/item/bitrunning_host_monitor))
 			new /obj/item/bitrunning_host_monitor(bag)
