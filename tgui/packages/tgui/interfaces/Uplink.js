@@ -1,5 +1,5 @@
 import { createSearch, decodeHtmlEntities } from 'common/string';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Box, Button, Icon, Input, NoticeBox, ProgressBar, Section, Stack, Tooltip } from '../components';
@@ -226,6 +226,17 @@ const ReputationDossier = (props) => {
   const activeActionContracts = contracts.filter(c =>
     c.contract_type !== 'item_retrieval' && c.contract_type !== 'pvp_contract'
   ).length;
+  const nextActionContractIn = profile?.next_action_contract_in || 0;
+  const [actionCooldown, setActionCooldown] = useState(nextActionContractIn);
+  useEffect(() => {
+    setActionCooldown(nextActionContractIn);
+  }, [nextActionContractIn]);
+  useEffect(() => {
+    if (actionCooldown <= 0) return;
+    const timer = setTimeout(() => setActionCooldown(c => Math.max(0, c - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [actionCooldown]);
+  const actionContractBlocked = activeActionContracts >= 1 || actionCooldown > 0;
 
   return (
     <Stack vertical fill>
@@ -434,7 +445,7 @@ const ReputationDossier = (props) => {
       {/* Вкладка: Задания (пул) */}
       {tab === 'pool' && (
         <Section
-          title={`Доступные задания · слоты: ${activeActionContracts}/3`}
+          title={`Доступные задания · слот: ${activeActionContracts}/1`}
           buttons={
             <Button
               icon="rotate"
@@ -442,6 +453,11 @@ const ReputationDossier = (props) => {
               onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
               content="Обновить пул" />
           }>
+          {actionCooldown > 0 && (
+            <NoticeBox>
+              Следующее задание доступно через {Math.floor(actionCooldown / 60)}:{String(actionCooldown % 60).padStart(2, '0')}
+            </NoticeBox>
+          )}
           {contractPool.length === 0 ? (
             <NoticeBox>Новых заданий пока нет.</NoticeBox>
           ) : contractPool.map(contract => (
@@ -461,12 +477,12 @@ const ReputationDossier = (props) => {
                 <Stack.Item>
                   <Button
                     icon="check"
-                    disabled={activeActionContracts >= 3}
+                    disabled={actionContractBlocked}
                     onClick={() => act('traitor_reputation_action', {
                       subaction: 'activate_contract',
                       contract_id: contract.contract_id,
                     })}
-                    content={activeActionContracts >= 3 ? 'Слоты заняты' : 'Принять'} />
+                    content={activeActionContracts >= 1 ? 'Слот занят' : nextActionContractIn > 0 ? 'Перезарядка...' : 'Принять'} />
                 </Stack.Item>
               </Stack>
               <Box color="label" fontSize="11px">{contract.description}</Box>

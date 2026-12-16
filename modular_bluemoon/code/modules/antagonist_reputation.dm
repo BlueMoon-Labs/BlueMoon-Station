@@ -151,6 +151,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/next_reroll = 0
 	var/next_item_contract = 0
 	var/next_item_contract_timer
+	var/next_action_contract = 0
 	var/next_comms_perk = 0
 	var/next_alert_perk = 0
 	var/next_evac_perk = 0
@@ -997,7 +998,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
 		if(active_contract.contract_type != "item_retrieval" && active_contract.contract_type != "pvp_contract")
 			active_action_contracts++
-	if(active_action_contracts >= 3)
+	if(active_action_contracts >= 1)
+		return FALSE
+	if(world.time < next_action_contract)
 		return FALSE
 	var/datum/traitor_reputation_contract/contract
 	for(var/datum/traitor_reputation_contract/candidate as anything in contract_pool)
@@ -1420,6 +1423,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"contract_pool" = contract_pool,
 		"reroll_ready" = world.time >= next_reroll,
 		"next_item_contract_in" = next_item_contract > world.time ? round((next_item_contract - world.time) / (1 SECONDS)) : 0,
+		"next_action_contract_in" = next_action_contract > world.time ? round((next_action_contract - world.time) / (1 SECONDS)) : 0,
 		"pvp_enabled" = pvp_events_enabled(),
 		"recruit_offer_used" = recruit_offer_used,
 		"perks" = list(
@@ -1574,6 +1578,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		system.active_contracts -= contract
 		contract.tracker_ref = null
 		qdel(contract)
+		system.next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
 		var/datum/antagonist/traitor/owner = system.get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
@@ -1621,6 +1626,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	system.quality_contracts += 1
 	system.quality_score += 85
 	system.add_reputation(contract.reputation_reward)
+	system.next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
 	var/datum/antagonist/traitor/owner = system.get_owner()
 	var/base_tc_awarded = owner?.uplink && prob(TRAITOR_REPUTATION_BASE_TC_CHANCE)
 	var/bonus_tc = base_tc_awarded ? system.roll_contract_bonus_tc() : 0
