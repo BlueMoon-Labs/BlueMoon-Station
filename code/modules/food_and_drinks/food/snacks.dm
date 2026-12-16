@@ -306,13 +306,11 @@ All foods are distributed among various categories. Use common sense.
 	for(var/obj/item/reagent_containers/RC in contents)
 		RC.reagents.trans_to(reagents, RC.reagents.maximum_volume)
 	if(istype(R))
-		for(var/A in contents)
-			var/matched_part = FALSE
-			for(var/B in R.real_parts)
-				if(istype(A, B))
-					matched_part = TRUE
-					break
-			if(!matched_part)
+		contents_loop:
+			for(var/A in contents)
+				for(var/B in R.real_parts)
+					if(istype(A, B))
+						continue contents_loop
 				qdel(A)
 	SSblackbox.record_feedback("tally", "food_made", 1, type)
 
