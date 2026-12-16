@@ -154,6 +154,10 @@ GLOBAL_LIST_EMPTY(uplinks)
 			var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
 			if(reputation_system.reputation < minimum_reputation)
 				return FALSE
+		else if(traitor_datum && !traitor_datum.should_have_reputation_system)
+			var/item_cost = initial(I.cost)
+			if(item_cost >= 5)
+				return FALSE
 	return TRUE
 
 /datum/component/uplink/proc/LoadTC(mob/user, obj/item/stack/telecrystal/TC, silent = FALSE)

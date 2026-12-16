@@ -330,16 +330,19 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/old_reputation = reputation
 	reputation += amount
 	update_threat_level()
+	var/datum/antagonist/traitor/owner = get_owner()
+	if(owner?.uplink)
+		SStgui.update_uis(owner.uplink)
 	for(var/list/tier as anything in reputation_tiers)
 		var/threshold = tier["threshold"]
 		if(old_reputation >= threshold || reputation < threshold)
 			continue
-		var/datum/antagonist/traitor/owner = get_owner()
-		if(owner?.uplink)
-			owner.uplink.telecrystals += tier["bonus_tc"]
+		var/datum/antagonist/traitor/tier_owner = get_owner()
+		if(tier_owner?.uplink)
+			tier_owner.uplink.telecrystals += tier["bonus_tc"]
 			earned_tc += tier["bonus_tc"]
-			owner.uplink.uplink_catalog_seed = rand(1, 999999)
-			SStgui.update_uis(owner.uplink)
+			tier_owner.uplink.uplink_catalog_seed = rand(1, 999999)
+			SStgui.update_uis(tier_owner.uplink)
 		// Собираем данные агента для постепенного раскрытия
 		var/mob/living/carbon/human/agent_mob = owner_mind_ref?.resolve()?.current
 		var/agent_gender = "неустановленного"
@@ -371,7 +374,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 					else if(depts & DEPARTMENT_BITFLAG_SERVICE)
 						agent_dept = "сервисного отдела"
 			var/obj/item/card/id/card = agent_mob.wear_id?.GetID() || agent_mob.wear_neck?.GetID()
-			agent_name = card?.registered_name || agent_mob.real_name || "личность не установлена"
+			agent_name = agent_mob.real_name || card?.registered_name || "личность не установлена"
 
 		var/announce_text = ""
 		switch(tier["threat_level"])
@@ -564,12 +567,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(QDELETED(machine))
 			continue
 		UnregisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE)
-		// Если машина сломана или обесточена — не включаем: она сама возобновит
-		// работу при следующем update_power после устранения неисправности.
-		// EMPED — временный флаг: сохраняем намерение включиться, даже если прямо
-		// сейчас машина под ЭМИ; update_power() завершит включение когда флаг спадёт.
-		if(machine.machine_stat & (BROKEN|NOPOWER))
-			continue
 		machine.toggled = TRUE
 		machine.update_power()
 	disabled_comms_machines = null
@@ -1767,6 +1764,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			system.reputation = new_rep
 			system.update_threat_level()
 			var/datum/antagonist/traitor/owner = system.get_owner()
+			if(owner?.uplink)
+				SStgui.update_uis(owner.uplink)
 			if(owner?.owner?.current)
 				var/mob/living/owner_mob = owner.owner.current
 				to_chat(owner_mob, span_warning("Ваши следы обнаружены на улике InteQ. Репутация понижена на [delta]."))
@@ -1778,8 +1777,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			var/mob/living/carbon/human/human_user = user
 			var/datum/job/user_job = SSjob.GetJob(human_user.mind?.assigned_role)
 			if(user_job && (ACCESS_SECURITY in user_job.access || ACCESS_FORENSICS_LOCKERS in user_job.access))
-				SSeconomy.record_work(ACCOUNT_SEC, WORK_SEC_CONTRABAND, 2, user, "Анализ улики InteQ")
-				to_chat(user, span_notice("За анализ улики начислена премия."))
+				if(SSeconomy.record_work(ACCOUNT_SEC, WORK_SEC_CONTRABAND, 2, user, "Анализ улики InteQ"))
+					to_chat(user, span_notice("За анализ улики начислена премия."))
 		
 		for(var/mob/living/carbon/human/sec_officer in GLOB.human_list)
 			if(sec_officer.stat == DEAD || !sec_officer.client || sec_officer == user)
@@ -2257,7 +2256,12 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(analyzed)
 		to_chat(user, span_warning("Консоль занята: анализ этой улики уже выполнен."))
 		return DISCARD_LAST_ACTION
-	analyze_evidence(user)
+	var/datum/job/user_job = ishuman(user) ? SSjob.GetJob(user.mind?.assigned_role) : null
+	if(!user_job || !(ACCESS_SECURITY in user_job.access || ACCESS_FORENSICS_LOCKERS in user_job.access))
+		to_chat(user, span_warning("Анализ следственных улик InteQ доступен только сотрудникам службы безопасности."))
+		return DISCARD_LAST_ACTION
+	if(!analyze_evidence(user))
+		return DISCARD_LAST_ACTION
 	// Отправляем подсказку в рацию медотдела консоли
 	if(!QDELETED(src))
 		var/mob/living/agent = agent_ref?.resolve()
