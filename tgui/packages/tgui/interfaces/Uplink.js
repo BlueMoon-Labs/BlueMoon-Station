@@ -361,7 +361,7 @@ const ReputationDossier = (props) => {
                             ? 'Сначала украдите предмет'
                             : 'Вызвать дроппод'
                       } />
-                    {!!contract.delivery_pending && (
+                    {!!contract.delivery_pending && !contract.delivery_received && (
                       <Button
                         icon="xmark"
                         color="bad"

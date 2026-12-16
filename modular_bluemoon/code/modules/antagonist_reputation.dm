@@ -687,8 +687,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!owner || owner.owner?.current != user)
 		return FALSE
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
-		if(contract.contract_id != contract_id || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item") || !contract.delivery_pod_ref?.resolve())
+		if(contract.contract_id != contract_id || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item"))
 			continue
+		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
+		if(!pod)
+			continue
+		if(pod.delivery_received)
+			to_chat(user, span_warning("Груз уже принят; отменить возвратный рейс нельзя."))
+			return FALSE
 		active_contracts -= contract
 		delete_delivery_pod(contract)
 		var/datum/tracker = contract.tracker_ref?.resolve()
@@ -930,10 +936,12 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		to_chat(user, span_warning("У вас нет требуемого предмета для передачи."))
 		return FALSE
 	contract.delivery_item_ref = WEAKREF(delivery_item)
+	var/turf/delivery_origin_turf = get_turf(user)
 	var/obj/structure/closet/supplypod/extractionpod/inteq/pod = new
 	pod.system_ref = WEAKREF(src)
 	pod.contract_ref = WEAKREF(contract)
 	pod.delivery_item_ref = WEAKREF(delivery_item)
+	pod.delivery_origin_turf_ref = delivery_origin_turf ? WEAKREF(delivery_origin_turf) : null
 	pod.owner_ckey = user.ckey
 	contract.delivery_pod_ref = WEAKREF(pod)
 	var/obj/effect/pod_landingzone/landing_zone = new(get_turf(user), pod)
@@ -1147,7 +1155,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/contracts = list()
 	var/list/contract_pool = list()
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
-		var/pod_inbound = !!contract.delivery_pod_ref?.resolve()
+		var/obj/structure/closet/supplypod/extractionpod/inteq/delivery_pod = contract.delivery_pod_ref?.resolve()
+		var/pod_inbound = !!delivery_pod
 		var/dropoff_dir = ""
 		if(user && (contract.contract_type == "item_retrieval" || contract.contract_type == "steal_item"))
 			var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
@@ -1177,6 +1186,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			"quality_grade" = contract.quality_grade,
 			"can_call_drop_pod" = can_call_delivery_pod(user, contract),
 			"delivery_pending" = pod_inbound,
+			"delivery_received" = !!delivery_pod?.delivery_received,
 		))
 	for(var/datum/traitor_reputation_contract/contract as anything in src.contract_pool)
 		contract_pool += list(list(
@@ -1405,31 +1415,27 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_action_tracker/proc/on_required_item_moved(datum/source, atom/old_loc, direction, forced)
 	SIGNAL_HANDLER
-	var/datum/traitor_reputation_system/system = system_ref?.resolve()
-	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	if(!system || !contract || !(contract in system.active_contracts))
-		return
-	var/mob/living/carbon/human/required_owner = contract.required_owner_ref?.resolve()
-	if(!required_owner || (old_loc != required_owner && !(old_loc in required_owner.GetAllContents())))
-		return
-	record_required_item_transfer(required_owner)
+	record_required_item_transfer()
 
 /datum/traitor_reputation_action_tracker/proc/on_required_item_stripped(datum/source, mob/previous_owner, mob/living/stripper)
 	SIGNAL_HANDLER
-	record_required_item_transfer(previous_owner)
+	record_required_item_transfer(previous_owner, stripper)
 
-/datum/traitor_reputation_action_tracker/proc/record_required_item_transfer(mob/previous_owner)
+/datum/traitor_reputation_action_tracker/proc/record_required_item_transfer(mob/previous_owner = null, mob/living/stripper = null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/mob/living/carbon/human/required_owner = contract?.required_owner_ref?.resolve()
 	var/obj/item/required_item = required_item_ref?.resolve()
-	if(!system || !contract || !(contract in system.active_contracts) || contract.theft_completed || !owner_mind?.key || !required_owner || previous_owner != required_owner || required_owner.stat == DEAD || !required_item || (required_item in required_owner.GetAllContents()))
+	if(!system || !contract || !(contract in system.active_contracts) || contract.theft_completed || !owner_mind?.key || !required_owner || (previous_owner && previous_owner != required_owner) || required_owner.stat == DEAD || !required_item || (required_item in required_owner.GetAllContents()))
+		return
+	var/mob/living/owner_mob = owner_mind.current
+	var/item_in_agent_inventory = owner_mob && (required_item in owner_mob.GetAllContents())
+	if(!item_in_agent_inventory && (!stripper || stripper != owner_mob))
 		return
 	contract.theft_completed = TRUE
 	var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
-	var/mob/living/owner_mob = owner_mind.current
 	if(owner_mob)
 		to_chat(owner_mob, span_notice("Предмет изъят. Доставьте его в точку передачи InteQ: [dropoff_area?.name || contract.dropoff_location], затем вызовите дроппод."))
 	if(owner.uplink)
@@ -1609,6 +1615,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/weakref/system_ref
 	var/datum/weakref/contract_ref
 	var/datum/weakref/delivery_item_ref
+	var/datum/weakref/delivery_origin_turf_ref
 	var/datum/weakref/return_landing_zone_ref
 	var/owner_ckey
 	var/timeout_timer
@@ -1638,7 +1645,40 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	user.transferItemToLoc(item, src)
 
+/obj/structure/closet/supplypod/extractionpod/inteq/proc/recover_delivered_item()
+	if(!delivery_received)
+		return FALSE
+	var/obj/item/delivered_item = delivery_item_ref?.resolve()
+	if(!delivered_item || delivered_item.loc != src)
+		return FALSE
+	var/turf/recovery_turf = delivery_origin_turf_ref?.resolve()
+	if(!recovery_turf || !is_station_level(recovery_turf.z))
+		var/turf/current_turf = get_turf(src)
+		if(current_turf && is_station_level(current_turf.z))
+			recovery_turf = current_turf
+	if(!recovery_turf || !is_station_level(recovery_turf.z))
+		var/datum/traitor_reputation_system/system = system_ref?.resolve()
+		var/datum/antagonist/traitor/owner = system?.get_owner()
+		var/turf/owner_turf = get_turf(owner?.owner?.current)
+		if(owner_turf && is_station_level(owner_turf.z))
+			recovery_turf = owner_turf
+	if(!recovery_turf || !is_station_level(recovery_turf.z))
+		var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+		var/area/dropoff_area = contract?.dropoff_area_ref?.resolve() || GLOB.traitor_reputation_dropoff_area
+		if(dropoff_area)
+			for(var/turf/open/floor/floor_turf in dropoff_area.contents)
+				if(!is_station_level(floor_turf.z))
+					continue
+				recovery_turf = floor_turf
+				break
+	if(!recovery_turf || !is_station_level(recovery_turf.z))
+		log_game("Капсула InteQ не смогла вернуть принятый груз на станцию.")
+		return FALSE
+	delivered_item.forceMove(recovery_turf)
+	return TRUE
+
 /obj/structure/closet/supplypod/extractionpod/inteq/Destroy()
+	recover_delivered_item()
 	if(timeout_timer)
 		deltimer(timeout_timer)
 		timeout_timer = null
@@ -1661,6 +1701,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	system_ref = null
 	contract_ref = null
 	delivery_item_ref = null
+	delivery_origin_turf_ref = null
 	owner_ckey = null
 	delivery_received = FALSE
 	return ..()
@@ -1705,11 +1746,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		deltimer(timeout_timer)
 		timeout_timer = null
 	to_chat(owner_mob, span_notice("Груз принят. Дроппод отправляет его на базу InteQ."))
+	if(owner.uplink)
+		SStgui.update_uis(owner.uplink)
 	startExitSequence(src)
 
 /obj/structure/closet/supplypod/extractionpod/inteq/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE, landing_zone_id = null)
 	var/obj/item/delivered_item = delivery_item_ref?.resolve()
 	var/return_arrival = holder && landing_zone_id && landing_zone_id == return_landing_zone_id && bluespace && !reversing && delivery_received && !broken && delivered_item?.loc == src
+	if(delivery_received && !return_arrival)
+		if(broken)
+			recover_delivered_item()
+			return ..()
+		return
 	if(return_arrival)
 		return_landing_zone_ref = null
 		return_landing_zone_id = null
