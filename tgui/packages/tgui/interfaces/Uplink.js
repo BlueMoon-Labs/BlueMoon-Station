@@ -482,7 +482,7 @@ const ReputationDossier = (props) => {
                       subaction: 'activate_contract',
                       contract_id: contract.contract_id,
                     })}
-                    content={activeActionContracts >= 1 ? 'Слот занят' : nextActionContractIn > 0 ? 'Перезарядка...' : 'Принять'} />
+                    content={activeActionContracts >= 1 ? 'Слот занят' : actionCooldown > 0 ? 'Перезарядка...' : 'Принять'} />
                 </Stack.Item>
               </Stack>
               <Box color="label" fontSize="11px">{contract.description}</Box>

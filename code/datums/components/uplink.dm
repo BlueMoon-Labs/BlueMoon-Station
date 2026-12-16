@@ -154,7 +154,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 			var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
 			if(reputation_system.reputation < minimum_reputation)
 				return FALSE
-		else if(traitor_datum && !traitor_datum.should_have_reputation_system)
+		else if(traitor_datum && !traitor_datum.should_have_reputation_system && (I.purchasable_from & UPLINK_TRAITORS))
 			var/item_cost = initial(I.cost)
 			if(item_cost >= 5)
 				return FALSE
@@ -306,6 +306,17 @@ GLOBAL_LIST_EMPTY(uplinks)
 					catalog_chance = 65
 				if((catalog_rotation % 100) >= catalog_chance)
 					continue
+			else if(traitor_datum && !traitor_datum.should_have_reputation_system && (I.purchasable_from & UPLINK_TRAITORS) && initial(I.cost) >= 5)
+				if(!has_locked_item)
+					cat["items"] += list(list(
+						"name" = "Недоступная позиция",
+						"cost" = 0,
+						"desc" = "Эта позиция недоступна завербованным агентам.",
+						"icon" = null,
+						"locked" = TRUE,
+					))
+					has_locked_item = TRUE
+				continue
 			cat["items"] += list(list(
 				"name" = I.name,
 				"cost" = get_purchase_cost(I),

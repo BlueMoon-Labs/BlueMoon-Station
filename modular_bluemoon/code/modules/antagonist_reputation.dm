@@ -543,6 +543,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	disabled_comms_machines = disabled
 	for(var/obj/machinery/telecomms/machine as anything in disabled_comms_machines)
 		RegisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE, PROC_REF(on_comms_machine_manual_toggle))
+		RegisterSignals(machine, list(
+			COMSIG_MACHINERY_POWER_LOST,
+			COMSIG_MACHINERY_BROKEN,
+		), PROC_REF(on_comms_machine_failure))
 	comms_restore_timer = addtimer(CALLBACK(src, PROC_REF(restore_comms)), 90 SECONDS, TIMER_STOPPABLE)
 	next_comms_perk = world.time + TRAITOR_REPUTATION_COMMS_COOLDOWN
 	for(var/obj/machinery/telecomms/machine as anything in disabled_comms_machines)
@@ -557,6 +561,19 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/on_comms_machine_manual_toggle(datum/source, mob/user, new_state)
 	SIGNAL_HANDLER
 	disabled_comms_machines -= source
+	UnregisterSignals(source, list(
+		COMSIG_TELECOMMS_MANUAL_TOGGLE,
+		COMSIG_MACHINERY_POWER_LOST,
+		COMSIG_MACHINERY_BROKEN,
+	))
+
+/datum/traitor_reputation_system/proc/on_comms_machine_failure(datum/source)
+	SIGNAL_HANDLER
+	disabled_comms_machines -= source
+	UnregisterSignals(source, list(
+		COMSIG_MACHINERY_POWER_LOST,
+		COMSIG_MACHINERY_BROKEN,
+	))
 	UnregisterSignal(source, COMSIG_TELECOMMS_MANUAL_TOGGLE)
 
 /datum/traitor_reputation_system/proc/restore_comms()
@@ -566,7 +583,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/obj/machinery/telecomms/machine = machine_entry
 		if(QDELETED(machine))
 			continue
-		UnregisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE)
+		UnregisterSignals(machine, list(
+			COMSIG_TELECOMMS_MANUAL_TOGGLE,
+			COMSIG_MACHINERY_POWER_LOST,
+			COMSIG_MACHINERY_BROKEN,
+		))
 		machine.toggled = TRUE
 		machine.update_power()
 	disabled_comms_machines = null
@@ -1287,6 +1308,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(contract.contract_type == "item_retrieval")
 		next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
 		next_item_contract_timer = addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
+	else
+		next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
 	var/completed_title = contract.title
 	if(user)
 		var/bonus_reward_message = bonus_tc ? " (бонус: +[bonus_tc] CR)" : ""
@@ -2262,15 +2285,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return DISCARD_LAST_ACTION
 	if(!analyze_evidence(user))
 		return DISCARD_LAST_ACTION
-	// Отправляем подсказку в рацию медотдела консоли
+	// Не передаём результаты анализа в общий медицинский канал.
 	if(!QDELETED(src))
-		var/mob/living/agent = agent_ref?.resolve()
-		var/radio_hint = "Консоль учёта завершила анализ улики. Категория: [event_description]."
-		if(agent && ishuman(agent))
-			var/mob/living/carbon/human/human_agent = agent
-			var/species_hint = human_agent.dna?.species?.name || "неизвестная раса"
-			var/gender_hint = human_agent.gender == MALE ? "мужской" : human_agent.gender == FEMALE ? "женский" : "неопределённый"
-			radio_hint = "Консоль учёта завершила анализ улики InteQ. Категория: [event_description]. Агент [gender_hint] пола, раса: [species_hint]."
-		console.radioAnnounce(radio_hint)
+		console.radioAnnounce("Криминалистический анализ улики завершён.")
 		qdel(src)
 	return DISCARD_LAST_ACTION
