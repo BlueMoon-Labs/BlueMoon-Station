@@ -100,10 +100,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/active_contracts = list()
 	var/list/contract_pool = list()
 	var/static/list/reputation_tiers = list(
-		list("threshold" = 150, "bonus_tc" = 4, "threat_level" = "caution", "label" = "Повышенная настороженность"),
-		list("threshold" = 300, "bonus_tc" = 6, "threat_level" = "warning", "label" = "Подозрение подтверждено"),
-		list("threshold" = 600, "bonus_tc" = 10, "threat_level" = "high_alert", "label" = "Активная охота"),
-		list("threshold" = 1000, "bonus_tc" = 13, "threat_level" = "critical", "label" = "Критическая угроза"),
+		list("threshold" = 150, "bonus_tc" = 4, "bonus_tc_chance" = 15, "threat_level" = "caution", "label" = "Повышенная настороженность"),
+		list("threshold" = 300, "bonus_tc" = 6, "bonus_tc_chance" = 20, "threat_level" = "warning", "label" = "Подозрение подтверждено"),
+		list("threshold" = 600, "bonus_tc" = 10, "bonus_tc_chance" = 25, "threat_level" = "high_alert", "label" = "Активная охота"),
+		list("threshold" = 1000, "bonus_tc" = 13, "bonus_tc_chance" = 25, "threat_level" = "critical", "label" = "Критическая угроза"),
 	)
 	var/static/list/contract_templates = list(
 		// === Низкий риск (min_rep = 0) — у офицеров СБ, в локерах, легко достать ===
@@ -258,6 +258,13 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(reputation < tier["threshold"])
 			return tier
 	return null
+
+/datum/traitor_reputation_system/proc/roll_contract_bonus_tc()
+	var/list/current_tier = get_current_tier()
+	var/bonus_chance = current_tier ? current_tier["bonus_tc_chance"] : 10
+	if(!prob(bonus_chance))
+		return 0
+	return rand(1, 2)
 
 /datum/traitor_reputation_system/proc/add_reputation(amount)
 	if(amount < 0)
@@ -867,6 +874,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/reputation_reward = round(contract.reputation_reward * quality_multiplier)
 	var/tc_reward = contract.reward_tc + quality_bonus_tc
 	add_reputation(reputation_reward)
+	var/datum/antagonist/traitor/owner = get_owner()
+	var/bonus_tc = owner?.uplink ? roll_contract_bonus_tc() : 0
+	tc_reward += bonus_tc
 	completed_goals += 1
 	quality_contracts += 1
 	var/quality_value = quality_grade == "Безупречно" ? 100 : quality_grade == "Надёжно" ? 75 : 50
@@ -881,7 +891,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(isliving(user))
 		agent = user
 	evidence.configure(src, contract, agent)
-	var/datum/antagonist/traitor/owner = get_owner()
 	if(owner?.uplink)
 		owner.uplink.telecrystals += tc_reward
 		earned_tc += tc_reward
@@ -891,7 +900,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		next_item_contract_timer = addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
 	var/completed_title = contract.title
 	if(user)
-		to_chat(user, span_notice("Дроппод доставил предмет. Контракт «[completed_title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] CR."))
+		var/bonus_reward_message = bonus_tc ? " (бонус: +[bonus_tc] CR)" : ""
+		to_chat(user, span_notice("Дроппод доставил предмет. Контракт «[completed_title]» выполнен с оценкой «[quality_grade]». Начислено [reputation_reward] репутации и [tc_reward] CR[bonus_reward_message]."))
 	qdel(contract)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -1213,14 +1223,17 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	system.quality_contracts += 1
 	system.quality_score += 85
 	system.add_reputation(contract.reputation_reward)
-	system.earned_tc += contract.reward_tc
 	var/datum/antagonist/traitor/owner = system.get_owner()
+	var/bonus_tc = owner?.uplink ? system.roll_contract_bonus_tc() : 0
+	var/tc_reward = contract.reward_tc + bonus_tc
+	system.earned_tc += tc_reward
 	var/datum/mind/owner_mind = owner?.owner
 	if(owner?.uplink)
-		owner.uplink.telecrystals += contract.reward_tc
+		owner.uplink.telecrystals += tc_reward
 	var/mob/living/owner_mob = owner_mind?.current
 	if(owner_mob)
-		to_chat(owner_mob, span_notice("Контракт «[contract.title]» выполнен: [contract.reputation_reward] репутации и [contract.reward_tc] CR."))
+		var/bonus_reward_message = bonus_tc ? " (бонус: +[bonus_tc] CR)" : ""
+		to_chat(owner_mob, span_notice("Контракт «[contract.title]» выполнен: [contract.reputation_reward] репутации и [tc_reward] CR[bonus_reward_message]."))
 		var/turf/evidence_turf = get_turf(owner_mob)
 		var/obj/item/traitor_reputation_evidence/evidence = new(evidence_turf)
 		evidence.configure(system, contract, owner_mob)
@@ -1324,6 +1337,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		quality_grade = "Безупречно"
 	contract.quality_grade = quality_grade
 	system.add_reputation(quality_reputation)
+	var/bonus_tc = owner?.uplink ? system.roll_contract_bonus_tc() : 0
+	quality_tc += bonus_tc
 	system.quality_contracts += 1
 	system.quality_score += (witness_free ? 100 : 75)
 	system.earned_tc += quality_tc
@@ -1332,7 +1347,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		SStgui.update_uis(owner.uplink)
 	if(owner_mob)
 		owner_mob.playsound_local(owner_mob, 'sound/machines/uplinkpurchase.ogg', 50, FALSE)
-		to_chat(owner_mob, span_notice("Заказ на устранение выполнен с оценкой «[quality_grade]»: [quality_reputation] репутации и [quality_tc] CR."))
+		var/bonus_reward_message = bonus_tc ? " (бонус: +[bonus_tc] CR)" : ""
+		to_chat(owner_mob, span_notice("Заказ на устранение выполнен с оценкой «[quality_grade]»: [quality_reputation] репутации и [quality_tc] CR[bonus_reward_message]."))
 	var/obj/item/traitor_reputation_evidence/evidence = new(event_turf)
 	evidence.configure(system, contract, owner_mob)
 	qdel(contract)
