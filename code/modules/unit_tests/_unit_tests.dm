@@ -596,6 +596,7 @@
 #include "monowire_shield.dm"
 #include "nightshift.dm"
 #include "northstar.dm"
+#include "npc_label_hat.dm"
 #include "ntnet_responses.dm"
 // #include "ntnetwork_tests.dm"
 // #include "outfit_sanity.dm"

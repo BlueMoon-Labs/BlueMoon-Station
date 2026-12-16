@@ -852,7 +852,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 
 /obj/item/clothing/head/donator/bm/npc_label_hat
 	name = "NPC label hat"
-	desc = "Шляпа с большой надписью в стиле NPC. Кнопка действия меняет надпись, вторая — цвет: статичный или радужный перелив. Alt-клик открывает выбор цвета. В лодауте можно задать своё название и описание."
+	desc = "Шляпа с большой надписью в стиле NPC. Кнопка действия меняет надпись, вторая — цвет: статичный или радужный перелив. Alt-клик открывает выбор цвета. Надпись светится в темноте и рисуется поверх объектов. В лодауте можно задать своё название и описание."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
 	icon_state = "text_hey"
@@ -893,14 +893,30 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 	. = ..()
 	stop_rainbow_timer()
 
+// Плоскости светящихся копий привязаны к этажу носителя при сборке, поэтому после перехода между этажами пересобираем надпись в руках, на голове или на полу.
+/obj/item/clothing/head/donator/bm/npc_label_hat/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z)
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = astype(loc, /mob)
+	if(!holder)
+		update_icon(UPDATE_OVERLAYS)
+		return
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
+	else if(ishuman(holder))
+		var/mob/living/carbon/human/wearer = holder
+		if(wearer.head == src)
+			wearer.update_inv_head()
+
 /obj/item/clothing/head/donator/bm/npc_label_hat/update_overlays()
 	. = ..()
 	var/state = "[icon_state]-1"
 	if(!icon_exists(icon, state))
 		return
-	var/mutable_appearance/label = mutable_appearance(icon, state)
-	label.color = display_color
-	. += label
+	. += label_appearances(icon, state)
 
 /obj/item/clothing/head/donator/bm/npc_label_hat/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
 	. = ..()
@@ -909,9 +925,21 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 	var/state = "[used_state]-1"
 	if(!icon_exists(icon_file, state))
 		return
-	var/mutable_appearance/label = mutable_appearance(icon_file, state)
+	. += label_appearances(icon_file, state)
+
+// Обычная надпись на игровом плане плюс её светящиеся копии. Эмиссивная копия вырезает тьму
+// и даёт блум, а копия на надсветовой плоскости рисуется настоящим цветом поверх всех объектов
+// игрового плана, поэтому надпись не гаснет в темноте и не проваливается под цветы и растения.
+// Слои копий выше блокеров головы на эмиссивном плане и свечения флоры на надсветовом.
+// Собирает все три копии надписи в цвете display_color на этаже носителя src.
+/obj/item/clothing/head/donator/bm/npc_label_hat/proc/label_appearances(icon_file, label_state)
+	var/mutable_appearance/label = mutable_appearance(icon_file, label_state)
 	label.color = display_color
-	. += label
+	var/mutable_appearance/glow = emissive_appearance(icon_file, label_state, layer = EMISSIVE_LAYER, appearance_flags = PIXEL_SCALE, offset_spokesman = src)
+	var/mutable_appearance/above = mutable_appearance(icon_file, label_state, ABOVE_LIGHTING_LAYER + 0.5, ABOVE_LIGHTING_PLANE, appearance_flags = KEEP_APART | PIXEL_SCALE)
+	SET_PLANE_EXPLICIT(above, ABOVE_LIGHTING_PLANE, src)
+	above.color = display_color
+	return list(label, glow, above)
 
 /obj/item/clothing/head/donator/bm/npc_label_hat/proc/update_hat_icons()
 	update_icon()
@@ -995,13 +1023,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 /datum/action/item_action/npc_hat_color
 	name = "Change color"
 
-/obj/item/clothing/head/donator/bm/npc_label_hat/ui_action_click(mob/user, action)
+/obj/item/clothing/head/donator/bm/npc_label_hat/ui_action_click(mob/user, actiontype)
 	if(!user || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY))
 		return
-	if(istype(action, /datum/action/item_action/npc_label_hat))
+	if(istype(actiontype, /datum/action/item_action/npc_label_hat))
 		change_label(user)
 		return
-	if(istype(action, /datum/action/item_action/npc_hat_color))
+	if(istype(actiontype, /datum/action/item_action/npc_hat_color))
 		choose_color(user)
 		return
 	return ..()
