@@ -339,7 +339,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			earned_tc += tier["bonus_tc"]
 			owner.uplink.uplink_catalog_seed = rand(1, 999999)
 			SStgui.update_uis(owner.uplink)
-		minor_announce("Уровень активности вражеского агента повышен до «[tier["label"]]».", "Центральное командование", TRUE)
+		var/announce_text = ""
+		switch(tier["threat_level"])
+			if("caution")
+				announce_text = "Мы зафиксировали признаки враждебной активности на станции. Отделу кадров и службе безопасности рекомендуется повысить бдительность. Подлец будет найден!"
+			if("warning")
+				announce_text = "Угроза подтверждена: вражеский агент активно действует на станции. Служба безопасности, усильте патрулирование. Мы найдём его до конца смены!"
+			if("high_alert")
+				announce_text = "Внимание всему персоналу! Агент противника представляет серьёзную угрозу для станции. Служба безопасности переходит в режим активного розыска."
+			if("critical")
+				announce_text = "КРИТИЧЕСКАЯ УГРОЗА. Вражеский агент вышел на новый уровень опасности. Всем службам — максимальная готовность. Нейтрализация — приоритет номер один."
+		if(announce_text)
+			minor_announce(announce_text, "Центральное командование", TRUE)
 	return reputation
 
 /datum/traitor_reputation_system/proc/update_threat_level()
