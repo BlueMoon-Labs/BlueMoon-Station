@@ -127,6 +127,10 @@
 /datum/species/protean/proc/handle_item(mob/living/carbon/human/target, obj/item/item, mob/living/user)
 	if(user.a_intent == INTENT_HARM)
 		return FALSE
+	// Во время операции пациент не ест инструменты хирурга: кабель на этапе
+	// замены проводки, листы на этапе панелей и т.п. должны уйти в операцию.
+	if(length(target.surgeries))
+		return FALSE
 	// Сварка и кабель чинят гибридные конечности обычным роботизированным
 	// ремонтом, а не перехватываются здесь: кабель при ожогах важнее корма.
 	if(istype(item, /obj/item/stack/cable_coil) && target.getFireLoss() > 0)
