@@ -1,10 +1,11 @@
 /turf/open/floor/glass
 	name = "Glass floor"
-	desc = "Dont jump on it, or do, I'm not your mom."
+	desc = "Прозрачный стеклянный пол: сквозь него видны коммуникации под полом, а кромка мягко светится."
 	icon = 'icons/turf/floors/glass.dmi'
 	icon_state = "floor_glass"
 	baseturfs = /turf/open/openspace
-	turf_flags = TURF_FLAGS_FLOOR
+	// Стекло не считается целым полом: трубы и кабели под ним остаются видимыми.
+	turf_flags = TURF_FLAGS_FLOOR & ~TURF_INTACT
 	smooth = SMOOTH_MORE
 	canSmoothWith = list(/turf/open/floor/glass, /turf/open/floor/glass/reinforced)
 	footstep = FOOTSTEP_PLATING
@@ -12,6 +13,10 @@
 	clawfootstep = FOOTSTEP_HARD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	floor_tile = /obj/item/stack/sheet/glass
+	// Свет исходит от самого турфа: его не гасит «Великая тьма» кошмара.
+	light_range = 2
+	light_power = 0.8
+	light_color = LIGHT_COLOR_CYAN
 
 // /turf/open/floor/glass/setup_broken_states()
 // 	return list("glass-damaged1", "glass-damaged2", "glass-damaged3")
@@ -42,7 +47,7 @@
 
 /turf/open/floor/glass/reinforced
 	name = "Reinforced glass floor"
-	desc = "Do jump on it, it can take it."
+	desc = "Усиленный стеклянный пол с сеткой из прутьев: сквозь него видны коммуникации, а сам он мягко светится."
 	icon = 'icons/turf/floors/reinf_glass.dmi'
 	icon_state = "floor_glass"
 	base_icon_state = "reinf_glass"
