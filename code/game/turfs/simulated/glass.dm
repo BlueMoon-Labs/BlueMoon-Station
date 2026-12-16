@@ -1,11 +1,10 @@
 /turf/open/floor/glass
 	name = "Glass floor"
-	desc = "Прозрачный стеклянный пол: сквозь него видны коммуникации под полом, а кромка мягко светится."
+	desc = "Прозрачный стеклянный пол."
 	icon = 'icons/turf/floors/glass.dmi'
 	icon_state = "floor_glass"
 	baseturfs = /turf/open/openspace
-	// Стекло не считается целым полом: трубы и кабели под ним остаются видимыми.
-	turf_flags = TURF_FLAGS_FLOOR & ~TURF_INTACT
+	turf_flags = TURF_FLAGS_FLOOR
 	smooth = SMOOTH_MORE
 	canSmoothWith = list(/turf/open/floor/glass, /turf/open/floor/glass/reinforced)
 	footstep = FOOTSTEP_PLATING
@@ -47,7 +46,7 @@
 
 /turf/open/floor/glass/reinforced
 	name = "Reinforced glass floor"
-	desc = "Усиленный стеклянный пол с сеткой из прутьев: сквозь него видны коммуникации, а сам он мягко светится."
+	desc = "Усиленный стеклянный пол с сеткой из прутьев."
 	icon = 'icons/turf/floors/reinf_glass.dmi'
 	icon_state = "floor_glass"
 	base_icon_state = "reinf_glass"
