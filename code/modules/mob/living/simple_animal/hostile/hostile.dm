@@ -484,6 +484,8 @@
 		var/mob/M = the_target
 		if(M.status_flags & GODMODE)
 			return FALSE
+		if(HAS_TRAIT(M, TRAIT_NPC_FRIENDLY))
+			return FALSE
 
 	if(see_invisible < the_target.invisibility)//Target's invisible to us, forget it
 		return FALSE

@@ -646,11 +646,14 @@
 
 	previous_factions = player.get_faction()
 	player.add_faction(npc_factions)
+	ADD_TRAIT(player, TRAIT_NPC_FRIENDLY, REF(src))
 
 /datum/component/npc_friendly/Destroy(force)
 	var/mob/living/player = parent
-	if(!QDELETED(player) && !isnull(previous_factions))
-		player.set_faction(previous_factions)
+	if(!QDELETED(player))
+		REMOVE_TRAIT(player, TRAIT_NPC_FRIENDLY, REF(src))
+		if(!isnull(previous_factions))
+			player.set_faction(previous_factions)
 	return ..()
 
 /datum/component/heretic_sacrifice

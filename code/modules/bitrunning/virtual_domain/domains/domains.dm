@@ -957,7 +957,7 @@
 /datum/lazy_template/virtual_domain/pirates
 	name = "Corsair Cove"
 	announce_to_ghosts = TRUE
-	ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain/pirate
+	ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain/pirate/corsair
 	ghost_spawn_limit = 2
 	cost = BITRUNNER_COST_MEDIUM
 	desc = "Пробивайтесь к спрятанному сокровищу, забирайте добычу и уходите, пока пираты не переломили ход боя."

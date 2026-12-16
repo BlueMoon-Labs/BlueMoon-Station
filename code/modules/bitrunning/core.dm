@@ -650,6 +650,9 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		spawned_mob.mind.add_antag_datum(/datum/antagonist/domain_ghost_actor)
 		spawned_mob.mind.assigned_role = ROLE_GLITCH
 
+	if(!spawned_mob.GetComponent(/datum/component/npc_friendly))
+		spawned_mob.AddComponent(/datum/component/npc_friendly)
+
 	if(ishuman(spawned_mob))
 		var/mob/living/carbon/human/spawned_human = spawned_mob
 		var/obj/item/clothing/under/ghost_uniform = spawned_human.w_uniform
@@ -742,6 +745,12 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 /obj/effect/mob_spawn/human/virtual_domain/pirate
 	outfit = /datum/outfit/virtual_pirate
+
+/datum/outfit/virtual_pirate/corsair
+	r_hand = /obj/item/gun/energy/laser/musket
+
+/obj/effect/mob_spawn/human/virtual_domain/pirate/corsair
+	outfit = /datum/outfit/virtual_pirate/corsair
 
 /obj/effect/mob_spawn/human/virtual_domain/pirate/special(mob/living/spawned_mob)
 	. = ..()

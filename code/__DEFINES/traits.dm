@@ -1010,6 +1010,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// Трейты битраннинга и виртуальных доменов.
 #define TRAIT_ACT_AS_HERETIC "act_as_heretic"
+#define TRAIT_NPC_FRIENDLY "npc_friendly"
 #define TRAIT_MIND_TEMPORARILY_GONE "mind_temporarily_gone"
 #define TRAIT_NO_AUGMENTS "no_augments"
 #define TRAIT_NO_DNA_COPY "no_dna_copy"
