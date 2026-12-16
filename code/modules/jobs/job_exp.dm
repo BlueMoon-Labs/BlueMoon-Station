@@ -153,23 +153,40 @@ GLOBAL_PROTECT(exp_to_update)
 	else
 		return "0 ч"
 
+// Состояние записи остаётся вместе с exp при переподключении игрока.
+/datum/preferences/var/tmp/pending_exp_rows = 0
+/datum/preferences/var/tmp/list/unconfirmed_exp_jobs
+
 /datum/controller/subsystem/blackbox/proc/update_exp_db()
 	set waitfor = FALSE
 	var/list/old_minutes = GLOB.exp_to_update
+	if(!length(old_minutes))
+		return
 	GLOB.exp_to_update = null
-	SSdbcore.MassInsert(format_table_name("role_time"), old_minutes, duplicate_key = "ON DUPLICATE KEY UPDATE minutes = minutes + VALUES(minutes)")
+	var/saved = SSdbcore.MassInsert(format_table_name("role_time"), old_minutes, duplicate_key = "ON DUPLICATE KEY UPDATE minutes = minutes + VALUES(minutes)")
+	for(var/list/record as anything in old_minutes)
+		var/datum/preferences/player_prefs = GLOB.preferences_datums[record["ckey"]]
+		if(QDELETED(player_prefs) || !player_prefs.pending_exp_rows)
+			continue
+		player_prefs.pending_exp_rows--
+		// При потере ответа БД повторная отправка может удвоить начисление.
+		if(!saved)
+			LAZYSET(player_prefs.unconfirmed_exp_jobs, record["job"], TRUE)
 
-//resets a client's exp to what was in the db.
+// Запоздалый ответ БД не должен затереть более свежую загрузку или начисление.
+/client/var/exp_revision = 0
+
 /client/proc/set_exp_from_db()
-	if(!CONFIG_GET(flag/use_exp_tracking))
+	if(IsAdminAdvancedProcCall() || !CONFIG_GET(flag/use_exp_tracking) || QDELETED(prefs) || prefs.pending_exp_rows)
 		return -1
 	if(!SSdbcore.Connect())
 		return -1
+	var/read_revision = ++exp_revision
 	var/datum/db_query/exp_read = SSdbcore.NewQuery(
 		"SELECT job, minutes FROM [format_table_name("role_time")] WHERE ckey = :ckey",
 		list("ckey" = ckey)
 	)
-	if(!exp_read.Execute(async = TRUE))
+	if(!exp_read.Execute(async = TRUE) || !src || GLOB.directory[ckey] != src || QDELETED(prefs) || read_revision != exp_revision)
 		qdel(exp_read)
 		return -1
 	var/list/play_records = list()
@@ -184,7 +201,14 @@ GLOBAL_PROTECT(exp_to_update)
 		if(!play_records[rtype])
 			play_records[rtype] = 0
 
+	// Успех следующего пакета не подтверждает предыдущий. Сверяем каждую затронутую роль.
+	if(LAZYLEN(prefs.unconfirmed_exp_jobs))
+		for(var/job in prefs.unconfirmed_exp_jobs)
+			if(play_records[job] != prefs.exp[job])
+				return -1
+		prefs.unconfirmed_exp_jobs = null
 	prefs.exp = play_records
+	return TRUE
 
 //updates player db flags
 /client/proc/update_flag_db(newflag, state = FALSE)
@@ -273,7 +297,9 @@ GLOBAL_PROTECT(exp_to_update)
 			"job" = jtype,
 			"ckey" = ckey,
 			"minutes" = jvalue)))
+		prefs.pending_exp_rows++
 		prefs.exp[jtype] += jvalue
+		exp_revision++
 	addtimer(CALLBACK(SSblackbox, TYPE_PROC_REF(/datum/controller/subsystem/blackbox, update_exp_db)),20,TIMER_OVERRIDE|TIMER_UNIQUE)
 
 

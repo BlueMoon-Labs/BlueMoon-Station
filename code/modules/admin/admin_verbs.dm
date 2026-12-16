@@ -188,6 +188,7 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/open_ai_debug_lab,
 	/client/proc/inspect_player_saves,
 	/client/proc/copy_tracked_playtime,
+	/client/proc/refresh_tracked_playtime,
 	/client/proc/restart_controller,
 	/client/proc/cmd_admin_list_open_jobs,
 	/client/proc/Debug2,

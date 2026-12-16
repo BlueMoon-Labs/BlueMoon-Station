@@ -1,4 +1,5 @@
 #define PLAYTIME_CKEY_LENGTH 32
+#define PLAYTIME_REFRESH_TIMEOUT (10 SECONDS)
 
 /client/proc/copy_tracked_playtime()
 	set name = "Copy tracked playtime"
@@ -57,6 +58,67 @@
 		return FALSE
 
 	log_admin("[admin_name] скопировал наигранное время [source_ckey] на [target_ckey].")
+	if(can_continue_admin_action(admin, R_DEBUG))
+		to_chat(admin, span_notice("Время [source_ckey] прибавлено к времени [target_ckey]. Не повторяйте копирование для обновления доступа."), confidential = TRUE)
+		refresh_tracked_playtime(target_ckey)
 	return TRUE
 
+/client/proc/refresh_tracked_playtime()
+	set name = "Refresh tracked playtime"
+	set category = "Debug.6) Tweak"
+	set desc = "Перечитать время игрока из базы и обновить доступ к профессиям без повторного начисления."
+
+	var/datum/admins/action_holder = holder
+	if(IsAdminAdvancedProcCall() || !action_holder?.can_continue_admin_action(src, R_DEBUG))
+		return
+	var/target_key = tgui_input_text(usr, "Введите ckey игрока на сервере.", "Обновление наигранного времени", max_length = PLAYTIME_CKEY_LENGTH)
+	if(!target_key || !action_holder?.can_continue_admin_action(src, R_DEBUG))
+		return
+	return action_holder.refresh_tracked_playtime(target_key)
+
+/datum/admins/proc/refresh_tracked_playtime(target_key)
+	var/client/admin = owner
+	if(IsAdminAdvancedProcCall() || !can_continue_admin_action(admin, R_DEBUG))
+		return FALSE
+	var/target_ckey = istext(target_key) ? ckey(target_key) : null
+	if(!target_ckey || length(target_ckey) > PLAYTIME_CKEY_LENGTH)
+		to_chat(admin, span_warning("Укажите корректный ckey."), confidential = TRUE)
+		return FALSE
+	if(!CONFIG_GET(flag/use_exp_tracking))
+		to_chat(admin, span_warning("Учёт наигранного времени отключён."), confidential = TRUE)
+		return FALSE
+	var/client/player = GLOB.directory[target_ckey]
+	if(!player)
+		to_chat(admin, span_notice("[target_ckey] не в сети. Время загрузится при входе в лобби."), confidential = TRUE)
+		return FALSE
+
+	// Начисленные за раунд минуты попадают в prefs.exp до пакетной записи в БД.
+	var/deadline = world.time + PLAYTIME_REFRESH_TIMEOUT
+	while(player?.prefs?.pending_exp_rows)
+		if(world.time >= deadline)
+			to_chat(admin, span_warning("Сохранение времени ещё не завершено. Повторите Refresh tracked playtime позже."), confidential = TRUE)
+			return FALSE
+		stoplag()
+		if(!can_continue_admin_action(admin, R_DEBUG))
+			return FALSE
+	if(!player || GLOB.directory[target_ckey] != player || player.set_exp_from_db() != TRUE)
+		if(!can_continue_admin_action(admin, R_DEBUG))
+			return FALSE
+		if(player && GLOB.directory[target_ckey] == player && LAZYLEN(player.prefs?.unconfirmed_exp_jobs))
+			to_chat(admin, span_warning("БД не подтвердила сохранение части времени [target_ckey]. Время в игре осталось без изменений. Сверьте минуты по ролям перед повтором Refresh tracked playtime. Не повторяйте копирование."), confidential = TRUE)
+			return FALSE
+		to_chat(admin, span_warning("Не удалось обновить время [target_ckey]. Проверьте подключение игрока и базы данных, затем повторите Refresh tracked playtime."), confidential = TRUE)
+		return FALSE
+
+	if(!QDELETED(player.prefs.job_menu))
+		SStgui.update_uis(player.prefs.job_menu)
+	var/mob/dead/new_player/lobby_player = player?.mob
+	if(istype(lobby_player) && !QDELETED(lobby_player.job_menu))
+		SStgui.update_uis(lobby_player.job_menu)
+	if(can_continue_admin_action(admin, R_DEBUG))
+		log_admin("[key_name(admin)] обновил наигранное время [target_ckey] из БД.")
+		to_chat(admin, span_notice("Время [target_ckey] загружено из БД. Доступ к профессиям учитывает новые данные. Требования к стажу в днях и другие ограничения сохранены."), confidential = TRUE)
+	return TRUE
+
+#undef PLAYTIME_REFRESH_TIMEOUT
 #undef PLAYTIME_CKEY_LENGTH
