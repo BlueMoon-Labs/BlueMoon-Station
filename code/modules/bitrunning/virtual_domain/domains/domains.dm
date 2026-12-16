@@ -145,6 +145,8 @@
 
 /obj/effect/mine/explosive/light/ancient_milsim
 	name = "low-yield landmine"
+	icon = 'icons/obj/grenade.dmi'
+	icon_state = "landmine"
 	range_devastation = 0
 	range_heavy = 0
 	range_light = 1
@@ -153,6 +155,8 @@
 /obj/item/minespawner/ancient_milsim
 	name = "deactivated low-yield landmine"
 	desc = "При активации через короткую задержку развернёт маломощную взрывную мину — идеально для ловушек в узких коридорах."
+	icon = 'icons/obj/grenade.dmi'
+	icon_state = "landmine-inactive"
 	mine_type = /obj/effect/mine/explosive/light/ancient_milsim
 
 // Спавнеры добычи
