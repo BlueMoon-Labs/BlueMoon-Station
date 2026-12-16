@@ -95,6 +95,10 @@
 		locker_feedback("locker_accept", 'sound/economy/locker_confirm.ogg')
 		to_chat(user, span_notice("Следственная улика помещена в хранилище и отмечена для сопоставления отпечатков."))
 		log_game("[key_name(user)] поместил следственную улику ([thing.type]) в хранилище улик в [AREACOORD(src)]")
+		// Сдача в хранилище запускает криминалистический анализ — агент получает штраф репутации
+		var/obj/item/traitor_reputation_evidence/evidence = thing
+		if(!evidence.analyzed)
+			evidence.analyze_evidence(user)
 		return TRUE
 	if(!GLOB.econ_contraband_built)
 		to_chat(user, span_warning("[src] ещё сверяет каталог NT, попробуйте позже."))

@@ -63,6 +63,20 @@ export const Uplink = () => {
 };
 
 
+const PerkRow = ({ icon, title, children }) => (
+  <Box mb={1} p={1} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '3px', borderLeft: '2px solid rgba(91,170,216,0.4)' }}>
+    <Stack align="center" mb={0.5}>
+      <Stack.Item>
+        <Icon name={icon} color="teal" mr={0.5} />
+      </Stack.Item>
+      <Stack.Item grow>
+        <Box bold>{title}</Box>
+      </Stack.Item>
+    </Stack>
+    {children}
+  </Box>
+);
+
 const ReputationPerks = (props) => {
   const { profile, act } = props;
   const perks = profile?.perks || {};
@@ -76,20 +90,6 @@ const ReputationPerks = (props) => {
   const selectedRecruitRef = candidatesInScope.some(c => c.ref === selectedRecruit)
     ? selectedRecruit
     : candidatesInScope[0]?.ref;
-
-  const PerkRow = ({ icon, title, children }) => (
-    <Box mb={1} p={1} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '3px', borderLeft: '2px solid rgba(91,170,216,0.4)' }}>
-      <Stack align="center" mb={0.5}>
-        <Stack.Item>
-          <Icon name={icon} color="teal" mr={0.5} />
-        </Stack.Item>
-        <Stack.Item grow>
-          <Box bold>{title}</Box>
-        </Stack.Item>
-      </Stack>
-      {children}
-    </Box>
-  );
 
   return (
     <Box>

@@ -92,8 +92,13 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			break
 	
 	// Добавляем другие варианты для разнообразия
-	for(var/area/station_area as anything in GLOB.the_station_areas)
-		if(!is_station_level(station_area.z))
+	// GLOB.the_station_areas хранит типы (пути); экземпляр берём через areas_by_type
+	for(var/area_type as anything in GLOB.the_station_areas)
+		var/area/station_area = GLOB.areas_by_type[area_type]
+		if(!station_area)
+			continue
+		var/turf/first_turf = station_area.contents[1]
+		if(!first_turf || !is_station_level(first_turf.z))
 			continue
 		if(istype(station_area, /area/maintenance))
 			candidate_areas += station_area
@@ -502,11 +507,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(QDELETED(machine))
 			continue
 		UnregisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE)
-		// Восстанавливаем только если машина не сломана и не обесточена —
-		// иначе InteQ обошёл бы её собственное правило оставаться выключенной.
-		if(!(machine.machine_stat & (BROKEN|NOPOWER|EMPED)))
-			machine.toggled = TRUE
-			machine.update_power()
+		// Если машина сломана или обесточена — не включаем: она сама возобновит
+		// работу при следующем update_power после устранения неисправности.
+		// EMPED — временный флаг: сохраняем намерение включиться, даже если прямо
+		// сейчас машина под ЭМИ; update_power() завершит включение когда флаг спадёт.
+		if(machine.machine_stat & (BROKEN|NOPOWER))
+			continue
+		machine.toggled = TRUE
+		machine.update_power()
 	disabled_comms_machines = null
 	comms_restore_timer = null
 
@@ -1193,9 +1201,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if("Безупречно")
 			quality_multiplier = 1.25
 			quality_bonus_tc = 1
-		if("Надёжно")
-			quality_multiplier = 1
-		else
+		if("Обычно")
 			quality_multiplier = 0.75
 	contract.quality_grade = quality_grade
 	var/reputation_reward = round(contract.reputation_reward * quality_multiplier)
@@ -1603,6 +1609,29 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		add_fingerprint(agent)
 		add_hiddenprint(agent)
 	icon_state = "fingerprint1"
+	// С шансом 30% — анонимный факс в СБ о подозрительной активности
+	if(prob(30))
+		send_evidence_fax_to_security()
+
+/obj/item/traitor_reputation_evidence/proc/send_evidence_fax_to_security()
+	var/obj/item/paper/fax_paper = new()
+	fax_paper.name = "Анонимное уведомление службы безопасности"
+	var/location_hint = ""
+	var/turf/T = get_turf(src)
+	if(T)
+		var/area/A = get_area(T)
+		if(A)
+			location_hint = " Предполагаемое место активности: [A.name]."
+	var/fax_text = jointext(list(
+		"<b>АНОНИМНОЕ УВЕДОМЛЕНИЕ</b><br><br>",
+		"В ходе мониторинга зафиксирована подозрительная активность, связанная с операцией InteQ.<br>",
+		"Категория инцидента: <b>[event_description]</b>.[location_hint]<br><br>",
+		"Вещественные улики оставлены на месте. Рекомендуется криминалистический анализ через консоль учёта экипажа.<br><br>",
+		"<i>Источник сигнала не установлен.</i>"
+	), "")
+	fax_paper.add_raw_text(fax_text)
+	fax_paper.update_appearance()
+	send_fax_to_area(fax_paper, /area/security, "Анонимный источник")
 
 /obj/item/traitor_reputation_evidence/examine(mob/user)
 	. = ..()
@@ -1635,10 +1664,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!system)
 		to_chat(user, span_warning("Не удалось связать улику с системой репутации."))
 		return FALSE
-	
-	analyzed = TRUE
-	icon_state = "fingerprint2"
-	
+
 	var/hint_message = ""
 	
 	if(agent && ishuman(agent))
@@ -1671,13 +1697,20 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		
 		hint_message = "Анализ улики InteQ: агент [gender_hint] пола, раса [species_hint], вероятно из [dept_hint]."
 		to_chat(user, span_green(hint_message))
-		
-		system.add_reputation(-75)
-		
-		var/datum/antagonist/traitor/owner = system.get_owner()
-		if(owner?.owner?.current)
-			var/mob/living/owner_mob = owner.owner.current
-			to_chat(owner_mob, span_warning("Ваши следы обнаружены на улике InteQ. Репутация понижена на 75."))
+
+		// Снижение репутации через отдельную операцию с нижней границей 0
+		var/new_rep = max(0, system.reputation - 75)
+		var/delta = system.reputation - new_rep
+		if(delta > 0)
+			system.reputation = new_rep
+			system.update_threat_level()
+			var/datum/antagonist/traitor/owner = system.get_owner()
+			if(owner?.owner?.current)
+				var/mob/living/owner_mob = owner.owner.current
+				to_chat(owner_mob, span_warning("Ваши следы обнаружены на улике InteQ. Репутация понижена на [delta]."))
+
+		analyzed = TRUE
+		icon_state = "fingerprint2"
 		
 		if(ishuman(user))
 			var/mob/living/carbon/human/human_user = user
@@ -2135,29 +2168,43 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85 * system.quality_contracts
 
 
-// ������� ����� ������� ��������� ����� InteQ ��� ������������������� �������.
-// ��������� ������������ ����� � �������, ����� do_after ���������� ������.
-/obj/machinery/computer/crew/attackby(obj/item/item, mob/living/user, params)
-	if(!istype(item, /obj/item/traitor_reputation_evidence))
+// Уликой по консоли мониторинга — attack_obj перехватывает удар до базового
+// attack_obj, запускает анализ, удаляет улику и даёт подсказку в рацию.
+/obj/item/traitor_reputation_evidence/attack_obj(obj/O, mob/living/user)
+	if(!istype(O, /obj/machinery/computer/crew))
 		return ..()
+	var/obj/machinery/computer/crew/console = O
 	if(!user || user.stat == DEAD || !isliving(user))
 		return ..()
-	if(machine_stat & (BROKEN|NOPOWER))
-		to_chat(user, span_warning("������� �� ��������."))
-		return TRUE
-	var/obj/item/traitor_reputation_evidence/evidence = item
-	if(evidence.analyzed)
-		to_chat(user, span_warning("��� ����� ��� ���� ����������������."))
-		return TRUE
-	to_chat(user, span_notice("������������� ����� � ������� ����� �������... ��� ������ ����������."))
+	if(console.machine_stat & (BROKEN|NOPOWER))
+		to_chat(user, span_warning("Консоль неисправна и не может провести анализ."))
+		return DISCARD_LAST_ACTION
+	if(analyzed)
+		to_chat(user, span_warning("Эта улика уже была проанализирована ранее."))
+		return DISCARD_LAST_ACTION
+	to_chat(user, span_notice("Начинается криминалистический анализ улики... Не прерывайте процесс."))
 	user.visible_message(
-		span_notice("[user] ������������ ����� � [src]."),
-		span_notice("��� ������ � ����� ����� �������...")
+		span_notice("[user] вставляет улику в [console]."),
+		span_notice("Идёт сканирование улики через консоль...")
 	)
-	if(!do_after(user, 6 SECONDS, target = src))
-		to_chat(user, span_warning("������ �������."))
-		return TRUE
-	if(QDELETED(src) || QDELETED(evidence) || (machine_stat & (BROKEN|NOPOWER)))
-		return TRUE
-	evidence.analyze_evidence(user)
-	return TRUE
+	if(!do_after(user, 6 SECONDS, target = console))
+		to_chat(user, span_warning("Анализ прерван."))
+		return DISCARD_LAST_ACTION
+	if(QDELETED(console) || QDELETED(src) || (console.machine_stat & (BROKEN|NOPOWER)))
+		return DISCARD_LAST_ACTION
+	if(analyzed)
+		to_chat(user, span_warning("Консоль занята: анализ этой улики уже выполнен."))
+		return DISCARD_LAST_ACTION
+	analyze_evidence(user)
+	// Отправляем подсказку в рацию медотдела консоли
+	if(!QDELETED(src))
+		var/mob/living/agent = agent_ref?.resolve()
+		var/radio_hint = "Консоль учёта завершила анализ улики. Категория: [event_description]."
+		if(agent && ishuman(agent))
+			var/mob/living/carbon/human/human_agent = agent
+			var/species_hint = human_agent.dna?.species?.name || "неизвестная раса"
+			var/gender_hint = human_agent.gender == MALE ? "мужской" : human_agent.gender == FEMALE ? "женский" : "неопределённый"
+			radio_hint = "Консоль учёта завершила анализ улики InteQ. Категория: [event_description]. Агент [gender_hint] пола, раса: [species_hint]."
+		console.radioAnnounce(radio_hint)
+		qdel(src)
+	return DISCARD_LAST_ACTION
