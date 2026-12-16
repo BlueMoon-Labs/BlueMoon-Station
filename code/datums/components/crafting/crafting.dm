@@ -192,15 +192,14 @@
 
 	possible_tools |= contents["other"]
 
-	for(var/A in R.tools)
-		if(A in present_qualities)
-			continue
-		var/tool_found = FALSE
-		for(var/I in possible_tools)
-			if(ispath(I, A))
-				tool_found = TRUE
-				break
-		if(!tool_found)
+	main_loop:
+		for(var/A in R.tools)
+			if(A in present_qualities)
+				continue
+			else
+				for(var/I in possible_tools)
+					if(ispath(I, A))
+						continue main_loop
 			return FALSE
 	return TRUE
 
@@ -291,77 +290,78 @@
 	. = list()
 	var/data
 	var/amt
-	for(var/A in R.reqs)
-		amt = R.reqs[A]
-		surroundings = get_environment(a, R.blacklist)
-		surroundings -= Deletion
-		if(ispath(A, /datum/reagent))
-			var/datum/reagent/RG = new A
-			var/datum/reagent/RGNT
-			while(amt > 0)
-				var/obj/item/reagent_containers/RC = locate() in surroundings
-				if(!RC)
-					return null
-				if(!RC.reagents)
-					surroundings -= RC
-					continue
-				RG = RC.reagents.get_reagent(A)
-				if(RG)
-					if(!locate(RG.type) in Deletion)
-						Deletion += new RG.type()
-					if(RG.volume > amt)
-						RG.volume -= amt
-						data = RG.data
-						RC.reagents.conditional_update(RC)
-						RG = locate(RG.type) in Deletion
-						RG.volume = amt
-						RG.data += data
-						break
+	main_loop:
+		for(var/A in R.reqs)
+			amt = R.reqs[A]
+			surroundings = get_environment(a, R.blacklist)
+			surroundings -= Deletion
+			if(ispath(A, /datum/reagent))
+				var/datum/reagent/RG = new A
+				var/datum/reagent/RGNT
+				while(amt > 0)
+					var/obj/item/reagent_containers/RC = locate() in surroundings
+					if(!RC)
+						return null
+					if(!RC.reagents)
+						surroundings -= RC
+						continue
+					RG = RC.reagents.get_reagent(A)
+					if(RG)
+						if(!locate(RG.type) in Deletion)
+							Deletion += new RG.type()
+						if(RG.volume > amt)
+							RG.volume -= amt
+							data = RG.data
+							RC.reagents.conditional_update(RC)
+							RG = locate(RG.type) in Deletion
+							RG.volume = amt
+							RG.data += data
+							continue main_loop
+						else
+							surroundings -= RC
+							amt -= RG.volume
+							RC.reagents.reagent_list -= RG
+							RC.reagents.conditional_update(RC)
+							RGNT = locate(RG.type) in Deletion
+							RGNT.volume += RG.volume
+							RGNT.data += RG.data
+							qdel(RG)
+						RC.on_reagent_change()
 					else
 						surroundings -= RC
-						amt -= RG.volume
-						RC.reagents.reagent_list -= RG
-						RC.reagents.conditional_update(RC)
-						RGNT = locate(RG.type) in Deletion
-						RGNT.volume += RG.volume
-						RGNT.data += RG.data
-						qdel(RG)
-					RC.on_reagent_change()
-				else
-					surroundings -= RC
-		else if(ispath(A, /obj/item/stack))
-			var/obj/item/stack/S
-			var/obj/item/stack/SD
-			while(amt > 0)
-				S = locate(A) in surroundings
-				if(!S)
-					return null
-				if(S.amount >= amt)
-					if(!locate(S.type) in Deletion)
-						SD = new S.type()
-						Deletion += SD
-					S.use(amt)
-					SD = locate(S.type) in Deletion
-					SD.amount += amt
-					break
-				else
-					amt -= S.amount
-					if(!locate(S.type) in Deletion)
-						Deletion += S
+			else if(ispath(A, /obj/item/stack))
+				var/obj/item/stack/S
+				var/obj/item/stack/SD
+				while(amt > 0)
+					S = locate(A) in surroundings
+					if(!S)
+						return null
+					if(S.amount >= amt)
+						if(!locate(S.type) in Deletion)
+							SD = new S.type()
+							Deletion += SD
+						S.use(amt)
+						SD = locate(S.type) in Deletion
+						SD.amount += amt
+						continue main_loop
 					else
-						data = S.amount
-						S = locate(S.type) in Deletion
-						S.add(data)
-					surroundings -= S
-		else
-			var/atom/movable/I
-			while(amt > 0)
-				I = locate(A) in surroundings
-				if(!I)
-					return null
-				Deletion += I
-				surroundings -= I
-				amt--
+						amt -= S.amount
+						if(!locate(S.type) in Deletion)
+							Deletion += S
+						else
+							data = S.amount
+							S = locate(S.type) in Deletion
+							S.add(data)
+						surroundings -= S
+			else
+				var/atom/movable/I
+				while(amt > 0)
+					I = locate(A) in surroundings
+					if(!I)
+						return null
+					Deletion += I
+					surroundings -= I
+					amt--
 	var/list/partlist = list(R.parts.len)
 	for(var/M in R.parts)
 		partlist[M] = R.parts[M]

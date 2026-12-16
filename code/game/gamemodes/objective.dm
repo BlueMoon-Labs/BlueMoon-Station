@@ -772,17 +772,14 @@ GLOBAL_LIST_EMPTY(possible_items)
 /datum/objective/steal/find_target(dupe_search_range, blacklist)
 	var/list/datum/mind/owners = get_owners()
 	var/list/possible_targets = list()
-	for(var/datum/objective_item/possible_item in GLOB.possible_items)
-		if(!is_unique_objective(possible_item.targetitem))
-			continue
-		var/excluded = FALSE
-		for(var/datum/mind/M in owners)
-			if(M.current.mind.assigned_role in possible_item.excludefromjob)
-				excluded = TRUE
-				break
-		if(excluded)
-			continue
-		possible_targets += possible_item
+	check_items:
+		for(var/datum/objective_item/possible_item in GLOB.possible_items)
+			if(!is_unique_objective(possible_item.targetitem))
+				continue
+			for(var/datum/mind/M in owners)
+				if(M.current.mind.assigned_role in possible_item.excludefromjob)
+					continue check_items
+			possible_targets += possible_item
 	while(length(possible_targets))
 		var/datum/objective_item/possible_item = pick_n_take(possible_targets)
 		if(possible_item.ExtraCheck())
@@ -1308,18 +1305,19 @@ GLOBAL_LIST_EMPTY(possible_items_special)
 
 	//Check each staff member has been replaced, by cross referencing changeling minds, changeling current dna, the staff minds and their original DNA names
 	var/success = 0
-	for(var/datum/mind/changeling in get_antag_minds(/datum/antagonist/changeling,TRUE))
-		if(success >= department_minds.len) //We did it, stop here!
-			return TRUE
-		if(ishuman(changeling.current))
-			var/mob/living/carbon/human/H = changeling.current
-			var/turf/cloc = get_turf(changeling.current)
-			if(cloc && cloc.onCentCom() && (changeling.current.stat != DEAD)) //Living changeling on centcom....
-				for(var/name in check_names) //Is he (disguised as) one of the staff?
-					if(H.dna.real_name == name)
-						check_names -= name //This staff member is accounted for, remove them, so the team don't succeed by escape as 7 of the same engineer
-						success++ //A living changeling staff member made it to centcom
-						break
+	changelings:
+		for(var/datum/mind/changeling in get_antag_minds(/datum/antagonist/changeling,TRUE))
+			if(success >= department_minds.len) //We did it, stop here!
+				return TRUE
+			if(ishuman(changeling.current))
+				var/mob/living/carbon/human/H = changeling.current
+				var/turf/cloc = get_turf(changeling.current)
+				if(cloc && cloc.onCentCom() && (changeling.current.stat != DEAD)) //Living changeling on centcom....
+					for(var/name in check_names) //Is he (disguised as) one of the staff?
+						if(H.dna.real_name == name)
+							check_names -= name //This staff member is accounted for, remove them, so the team don't succeed by escape as 7 of the same engineer
+							success++ //A living changeling staff member made it to centcom
+							continue changelings
 
 	if(success >= department_minds.len)
 		return TRUE
@@ -1424,17 +1422,14 @@ GLOBAL_LIST_EMPTY(possible_sabotages)
 /datum/objective/sabotage/find_target(dupe_search_range, blacklist)
 	var/list/datum/mind/owners = get_owners()
 	var/approved_targets = list()
-	for(var/datum/sabotage_objective/possible_sabotage in GLOB.possible_sabotages)
-		if(!is_unique_objective(possible_sabotage.sabotage_type) || possible_sabotage.check_conditions() || !possible_sabotage.can_run())
-			continue
-		var/excluded = FALSE
-		for(var/datum/mind/M in owners)
-			if(M.current.mind.assigned_role in possible_sabotage.excludefromjob)
-				excluded = TRUE
-				break
-		if(excluded)
-			continue
-		approved_targets += possible_sabotage
+	check_sabotages:
+		for(var/datum/sabotage_objective/possible_sabotage in GLOB.possible_sabotages)
+			if(!is_unique_objective(possible_sabotage.sabotage_type) || possible_sabotage.check_conditions() || !possible_sabotage.can_run())
+				continue
+			for(var/datum/mind/M in owners)
+				if(M.current.mind.assigned_role in possible_sabotage.excludefromjob)
+					continue check_sabotages
+			approved_targets += possible_sabotage
 	return set_target(safepick(approved_targets))
 
 /datum/objective/sabotage/proc/set_target(datum/sabotage_objective/sabo)
