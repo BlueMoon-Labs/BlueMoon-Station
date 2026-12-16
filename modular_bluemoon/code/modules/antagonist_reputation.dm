@@ -81,6 +81,27 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			break
 	return length(candidate_areas) ? pick(candidate_areas) : null
 
+/proc/get_random_dropoff_location()
+	var/list/candidate_areas = list()
+	// Технические помещения (стандартное)
+	for(var/area/maintenance/maintenance_area as anything in GLOB.maintenance_areas)
+		for(var/turf/open/floor/floor_turf in maintenance_area.contents)
+			if(!is_station_level(floor_turf.z))
+				continue
+			candidate_areas += maintenance_area
+			break
+	
+	// Добавляем другие варианты для разнообразия
+	for(var/area/station_area as anything in GLOB.the_station_areas)
+		if(!is_station_level(station_area.z))
+			continue
+		if(istype(station_area, /area/maintenance))
+			candidate_areas += station_area
+		else if(prob(20)) // Шанс добавить нестандартную зону
+			candidate_areas += station_area
+	
+	return length(candidate_areas) ? pick(candidate_areas) : null
+
 /proc/prepare_traitor_reputation_round()
 	if(GLOB.traitor_reputation_event_round == SSticker.round_start_time)
 		return
@@ -90,7 +111,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	GLOB.traitor_reputation_recruitment_offer_ckeys.Cut()
 	GLOB.traitor_reputation_agent_chat_messages.Cut()
 	GLOB.traitor_reputation_agent_chat_members.Cut()
-	GLOB.traitor_reputation_dropoff_area = null
 
 /proc/traitor_reputation_has_pvp_dossier_slot(datum/objective/inteq/pvp_contract/reservation)
 	prepare_traitor_reputation_round()
@@ -131,6 +151,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/next_evac_perk = 0
 	var/list/active_contracts = list()
 	var/list/contract_pool = list()
+	var/list/used_contracts_in_tier = list()
+	var/current_tier_index = 0
 	var/static/list/reputation_tiers = list(
 		list("threshold" = 150, "bonus_tc" = 4, "bonus_tc_chance" = 15, "threat_level" = "caution", "label" = "Повышенная настороженность"),
 		list("threshold" = 300, "bonus_tc" = 6, "bonus_tc_chance" = 20, "threat_level" = "warning", "label" = "Подозрение подтверждено"),
@@ -188,8 +210,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
 	. = ..()
 	prepare_traitor_reputation_round()
-	if(!GLOB.traitor_reputation_dropoff_area)
-		GLOB.traitor_reputation_dropoff_area = get_random_traitor_reputation_dropoff_area()
 	if(owner_input)
 		owner_ref = WEAKREF(owner_input)
 		var/datum/mind/owner_mind = owner_input.owner
@@ -482,8 +502,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(QDELETED(machine))
 			continue
 		UnregisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE)
-		machine.toggled = TRUE
-		machine.update_power()
+		// Восстанавливаем только если машина не сломана и не обесточена —
+		// иначе InteQ обошёл бы её собственное правило оставаться выключенной.
+		if(!(machine.machine_stat & (BROKEN|NOPOWER|EMPED)))
+			machine.toggled = TRUE
+			machine.update_power()
 	disabled_comms_machines = null
 	comms_restore_timer = null
 
@@ -642,13 +665,90 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
 
+/datum/traitor_reputation_system/proc/get_current_tier_index()
+	var/current_tier = 0
+	if(reputation >= 1000)
+		current_tier = 4
+	else if(reputation >= 600)
+		current_tier = 3
+	else if(reputation >= 300)
+		current_tier = 2
+	else if(reputation >= 150)
+		current_tier = 1
+	else
+		current_tier = 0
+	return current_tier
+
+// Возвращает максимальный допустимый min_rep для шаблонов данного тира.
+// Тир 0 → 0, тир 1 → 150, тир 2 → 300, тир 3 и выше → 600.
+/datum/traitor_reputation_system/proc/get_tier_threshold(tier_index)
+	switch(tier_index)
+		if(0)
+			return 0
+		if(1)
+			return 150
+		if(2)
+			return 300
+		else
+			return 600
+
 /datum/traitor_reputation_system/proc/pick_available_contract_template()
-	var/list/available = list()
+	var/current_tier = get_current_tier_index()
+
+	if(current_tier != current_tier_index)
+		current_tier_index = current_tier
+		used_contracts_in_tier.Cut()
+
+	var/tier_min_rep = get_tier_threshold(current_tier)
+
+	// Собираем шаблоны строго текущего тира (min_rep совпадает с порогом тира).
+	var/list/available_in_tier = list()
 	for(var/list/template as anything in contract_templates)
 		var/min_rep = template["min_rep"] || 0
-		if(reputation >= min_rep)
-			available += list(template)
-	return length(available) ? pick(available) : contract_templates[1]
+		if(min_rep != tier_min_rep)
+			continue
+		var/template_id = "[template["title"]]-[template["item"]]"
+		if(!(template_id in used_contracts_in_tier))
+			available_in_tier += list(template)
+
+	// Если все шаблоны тира использованы — сбрасываем историю и берём снова.
+	if(!length(available_in_tier))
+		used_contracts_in_tier.Cut()
+		for(var/list/template as anything in contract_templates)
+			var/min_rep = template["min_rep"] || 0
+			if(min_rep != tier_min_rep)
+				continue
+			available_in_tier += list(template)
+
+	// Крайний случай: в шаблонах нет ни одного для этого тира — берём тир 0.
+	if(!length(available_in_tier))
+		for(var/list/template as anything in contract_templates)
+			if((template["min_rep"] || 0) == 0)
+				available_in_tier += list(template)
+
+	if(!length(available_in_tier))
+		return contract_templates[1]
+
+	var/list/selected_template = pick(available_in_tier)
+	var/template_id = "[selected_template["title"]]-[selected_template["item"]]"
+	used_contracts_in_tier += template_id
+
+	return selected_template
+
+/datum/traitor_reputation_system/proc/mark_contract_used(datum/traitor_reputation_contract/contract)
+	if(!contract || contract.contract_type != "item_retrieval")
+		return
+	
+	var/list/found_template = null
+	for(var/list/template as anything in contract_templates)
+		if(template["title"] == contract.title && template["item"] == contract.required_item)
+			found_template = template
+			break
+	
+	if(found_template)
+		var/template_id = "[found_template["title"]]-[found_template["item"]]"
+		if(!(template_id in used_contracts_in_tier))
+			used_contracts_in_tier += template_id
 
 /datum/traitor_reputation_system/proc/clear_active_contracts(preserve_pvp = FALSE, preserve_delivery_pods = FALSE)
 	var/list/contracts_to_clear = list()
@@ -691,7 +791,17 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			continue
 		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
 		if(!pod)
-			continue
+			// Капсула ушла пустой и уже удалилась — контракт завис, чистим его.
+			active_contracts -= contract
+			var/datum/tracker = contract.tracker_ref?.resolve()
+			if(tracker)
+				qdel(tracker)
+			contract.tracker_ref = null
+			qdel(contract)
+			to_chat(user, span_notice("Капсула уже ушла. Контракт снят."))
+			if(owner.uplink)
+				SStgui.update_uis(owner.uplink)
+			return TRUE
 		if(pod.delivery_received)
 			to_chat(user, span_warning("Груз уже принят; отменить возвратный рейс нельзя."))
 			return FALSE
@@ -854,8 +964,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return owner?.uplink
 
 /datum/traitor_reputation_system/proc/assign_dropoff_location(datum/traitor_reputation_contract/contract)
-	var/area/dropoff_area = GLOB.traitor_reputation_dropoff_area
-	if(!contract || !dropoff_area)
+	if(!contract)
+		return FALSE
+	var/area/dropoff_area = get_random_dropoff_location()
+	if(!dropoff_area)
 		return FALSE
 	contract.dropoff_area_ref = WEAKREF(dropoff_area)
 	contract.dropoff_location = dropoff_area.name
@@ -952,14 +1064,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return TRUE
 
 /datum/traitor_reputation_system/proc/generate_contract(list/template)
-	var/area/dropoff_area = GLOB.traitor_reputation_dropoff_area
-	if(!dropoff_area)
-		if(!GLOB.traitor_reputation_dropoff_area)
-			GLOB.traitor_reputation_dropoff_area = get_random_traitor_reputation_dropoff_area()
-		dropoff_area = GLOB.traitor_reputation_dropoff_area
-	if(!dropoff_area)
-		log_game("InteQ: no maintenance area found for dropoff, skipping item contract generation.")
-		return null
 	var/datum/traitor_reputation_contract/contract = new
 	contract.Initialize(
 		REF(src) + "-[world.time]-[rand(1, 999999)]",
@@ -1478,7 +1582,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /obj/item/traitor_reputation_evidence
 	name = "аномальная служебная улика"
-	desc = "Запечатанный предмет с клеймом канала InteQ. На поверхности сохраняются следы прикосновения."
+	desc = "Запечатанный предмет с клеймом канала InteQ. На поверхности сохраняются следы прикосновения. Приложите к консоли учёта экипажа для криминалистического анализа."
 	icon = 'icons/obj/card.dmi'
 	icon_state = "fingerprint0"
 	w_class = WEIGHT_CLASS_TINY
@@ -1486,6 +1590,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/weakref/system_ref
 	var/datum/weakref/contract_ref
 	var/event_description
+	var/analyzed = FALSE
+	var/analysis_cooldown = 0
 
 /obj/item/traitor_reputation_evidence/proc/configure(datum/traitor_reputation_system/system, datum/traitor_reputation_contract/contract, mob/living/agent)
 	system_ref = WEAKREF(system)
@@ -1502,10 +1608,95 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	. = ..()
 	var/mob/living/agent = agent_ref?.resolve()
 	. += span_notice("Тип события: [event_description].")
-	if(agent)
-		. += span_warning("Криминалистический анализ может связать улику с отпечатком или ДНК агента.")
+	if(analyzed)
+		. += span_green("Улика уже проанализирована. Следы агента идентифицированы.")
 	else
+		. += span_warning("Криминалистический анализ может связать улику с отпечатком или ДНК агента.")
+	if(!agent)
 		. += span_warning("Источник отпечатка уже недоступен для сопоставления.")
+
+/obj/item/traitor_reputation_evidence/attackby(obj/item/item, mob/user, params)
+	return ..()
+
+/obj/item/traitor_reputation_evidence/proc/analyze_evidence(mob/user)
+	if(analyzed)
+		to_chat(user, span_warning("Эта улика уже проанализирована."))
+		return FALSE
+	
+	if(world.time < analysis_cooldown)
+		to_chat(user, span_warning("Анализ уже проводился недавно."))
+		return FALSE
+	
+	analysis_cooldown = world.time + 30 SECONDS
+	
+	var/mob/living/agent = agent_ref?.resolve()
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	
+	if(!system)
+		to_chat(user, span_warning("Не удалось связать улику с системой репутации."))
+		return FALSE
+	
+	analyzed = TRUE
+	icon_state = "fingerprint2"
+	
+	var/hint_message = ""
+	
+	if(agent && ishuman(agent))
+		var/mob/living/carbon/human/human_agent = agent
+		
+		var/species_hint = human_agent.dna?.species?.name || "неизвестная раса"
+		var/gender_hint = human_agent.gender == MALE ? "мужской" : human_agent.gender == FEMALE ? "женский" : "неопределённый"
+		var/dept_hint = "неизвестный отдел"
+		
+		if(human_agent.mind?.assigned_role)
+			var/datum/job/agent_job = SSjob.GetJob(human_agent.mind.assigned_role)
+			if(agent_job)
+				var/job_depts = agent_job.departments
+				if(job_depts & DEPARTMENT_BITFLAG_COMMAND)
+					dept_hint = "командование"
+				else if(job_depts & DEPARTMENT_BITFLAG_SECURITY)
+					dept_hint = "отдел безопасности"
+				else if(job_depts & DEPARTMENT_BITFLAG_ENGINEERING)
+					dept_hint = "инженерный отдел"
+				else if(job_depts & DEPARTMENT_BITFLAG_MEDICAL)
+					dept_hint = "медицинский отдел"
+				else if(job_depts & DEPARTMENT_BITFLAG_SCIENCE)
+					dept_hint = "научный отдел"
+				else if(job_depts & DEPARTMENT_BITFLAG_SUPPLY)
+					dept_hint = "отдел снабжения"
+				else if(job_depts & DEPARTMENT_BITFLAG_SERVICE)
+					dept_hint = "сервисный отдел"
+				else
+					dept_hint = "неизвестный отдел"
+		
+		hint_message = "Анализ улики InteQ: агент [gender_hint] пола, раса [species_hint], вероятно из [dept_hint]."
+		to_chat(user, span_green(hint_message))
+		
+		system.add_reputation(-75)
+		
+		var/datum/antagonist/traitor/owner = system.get_owner()
+		if(owner?.owner?.current)
+			var/mob/living/owner_mob = owner.owner.current
+			to_chat(owner_mob, span_warning("Ваши следы обнаружены на улике InteQ. Репутация понижена на 75."))
+		
+		if(ishuman(user))
+			var/mob/living/carbon/human/human_user = user
+			var/datum/job/user_job = SSjob.GetJob(human_user.mind?.assigned_role)
+			if(user_job && (ACCESS_SECURITY in user_job.access || ACCESS_FORENSICS_LOCKERS in user_job.access))
+				SSeconomy.record_work(ACCOUNT_SEC, WORK_SEC_CONTRABAND, 2, user, "Анализ улики InteQ")
+				to_chat(user, span_notice("За анализ улики начислена премия."))
+		
+		for(var/mob/living/carbon/human/sec_officer in GLOB.human_list)
+			if(sec_officer.stat == DEAD || !sec_officer.client || sec_officer == user)
+				continue
+			var/datum/job/officer_job = SSjob.GetJob(sec_officer.mind?.assigned_role)
+			if(officer_job && (ACCESS_SECURITY in officer_job.access))
+				to_chat(sec_officer, span_info("[hint_message]"))
+	else
+		hint_message = "Анализ улики InteQ: отпечатки повреждены или устарели."
+		to_chat(user, span_warning(hint_message))
+	
+	return TRUE
 
 /datum/traitor_reputation_kill_tracker
 	var/datum/weakref/target_ref
@@ -1664,7 +1855,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			recovery_turf = owner_turf
 	if(!recovery_turf || !is_station_level(recovery_turf.z))
 		var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-		var/area/dropoff_area = contract?.dropoff_area_ref?.resolve() || GLOB.traitor_reputation_dropoff_area
+		var/area/dropoff_area = contract?.dropoff_area_ref?.resolve()
 		if(dropoff_area)
 			for(var/turf/open/floor/floor_turf in dropoff_area.contents)
 				if(!is_station_level(floor_turf.z))
@@ -1752,17 +1943,31 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /obj/structure/closet/supplypod/extractionpod/inteq/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE, landing_zone_id = null)
 	var/obj/item/delivered_item = delivery_item_ref?.resolve()
-	var/return_arrival = holder && landing_zone_id && landing_zone_id == return_landing_zone_id && bluespace && !reversing && delivery_received && !broken && delivered_item?.loc == src
-	if(delivery_received && !return_arrival)
+	// Настоящее возвратное прибытие: посадочная зона совпадает, груз принят, капсула летит обратно.
+	var/actual_return = holder && landing_zone_id && landing_zone_id == return_landing_zone_id && bluespace && !reversing && delivery_received && !broken
+	if(delivery_received && !actual_return)
 		if(broken)
 			recover_delivered_item()
 			return ..()
 		return
-	if(return_arrival)
+	if(actual_return)
 		return_landing_zone_ref = null
 		return_landing_zone_id = null
 	. = ..()
-	if(!return_arrival || !delivered_item)
+	if(!actual_return)
+		return
+	// Груза нет — снимаем контракт без награды, капсула всё равно чистится через ..().
+	if(!delivered_item)
+		var/datum/traitor_reputation_system/system = system_ref?.resolve()
+		var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+		var/datum/antagonist/traitor/owner = system?.get_owner()
+		var/mob/owner_mob = owner?.owner?.current
+		if(system && contract && (contract in system.active_contracts))
+			system.active_contracts -= contract
+			contract.tracker_ref = null
+			qdel(contract)
+		if(owner_mob?.ckey == owner_ckey)
+			to_chat(owner_mob, span_warning("Груз не обнаружен в капсуле при возврате. Контракт снят без награды."))
 		return
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
@@ -1929,3 +2134,30 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = get_reputation_system()
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85 * system.quality_contracts
 
+
+// ������� ����� ������� ��������� ����� InteQ ��� ������������������� �������.
+// ��������� ������������ ����� � �������, ����� do_after ���������� ������.
+/obj/machinery/computer/crew/attackby(obj/item/item, mob/living/user, params)
+	if(!istype(item, /obj/item/traitor_reputation_evidence))
+		return ..()
+	if(!user || user.stat == DEAD || !isliving(user))
+		return ..()
+	if(machine_stat & (BROKEN|NOPOWER))
+		to_chat(user, span_warning("������� �� ��������."))
+		return TRUE
+	var/obj/item/traitor_reputation_evidence/evidence = item
+	if(evidence.analyzed)
+		to_chat(user, span_warning("��� ����� ��� ���� ����������������."))
+		return TRUE
+	to_chat(user, span_notice("������������� ����� � ������� ����� �������... ��� ������ ����������."))
+	user.visible_message(
+		span_notice("[user] ������������ ����� � [src]."),
+		span_notice("��� ������ � ����� ����� �������...")
+	)
+	if(!do_after(user, 6 SECONDS, target = src))
+		to_chat(user, span_warning("������ �������."))
+		return TRUE
+	if(QDELETED(src) || QDELETED(evidence) || (machine_stat & (BROKEN|NOPOWER)))
+		return TRUE
+	evidence.analyze_evidence(user)
+	return TRUE

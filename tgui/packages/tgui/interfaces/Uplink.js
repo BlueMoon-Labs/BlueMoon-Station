@@ -20,20 +20,33 @@ export const Uplink = () => {
 
   return (
     <Window
-      width={620}
-      height={580}
+      width={700}
+      height={620}
       theme={theme || 'syndicate'}>
       <Window.Content overflow="auto">
         {!!reputationProfile && (
-          <Button
-            mb={1}
-            icon={showDossier ? 'box-open' : 'user-secret'}
-            selected={showDossier}
-            onClick={() => {
-              act('traitor_reputation_action', { subaction: 'menu_dossier' });
-              setShowDossier(!showDossier);
-            }}
-            content={showDossier ? 'Вернуться в аплинк' : 'Досье агента'} />
+          <Stack mb={1}>
+            <Stack.Item>
+              <Button
+                selected={!showDossier}
+                icon="store"
+                onClick={() => {
+                  act('traitor_reputation_action', { subaction: 'menu_dossier' });
+                  setShowDossier(false);
+                }}
+                content="Аплинк" />
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                selected={showDossier}
+                icon="user-secret"
+                onClick={() => {
+                  act('traitor_reputation_action', { subaction: 'menu_dossier' });
+                  setShowDossier(true);
+                }}
+                content="Досье InteQ" />
+            </Stack.Item>
+          </Stack>
         )}
         {showDossier ? (
           <ReputationDossier
@@ -49,194 +62,158 @@ export const Uplink = () => {
   );
 };
 
-const ActionContractPool = (props) => {
-  const { profile, act } = props;
-  const pool = profile?.contract_pool || [];
-  const [draggedContract, setDraggedContract] = useState('');
-  const activateContract = (contractId) => {
-    act('traitor_reputation_action', {
-      subaction: 'activate_contract',
-      contract_id: contractId,
-    });
-    setDraggedContract('');
-  };
-
-  return (
-    <Section title="Пул контрактов">
-      <Stack>
-        <Stack.Item width="55%">
-          <Section title="Доступные задания" level={2}>
-            {pool.length === 0 ? (
-              <NoticeBox>Новых контрактов пока нет.</NoticeBox>
-            ) : pool.map(contract => (
-              <Section
-                key={contract.contract_id}
-                title={contract.title}
-                buttons={
-                  <Button
-                    icon="check"
-                    onClick={() => activateContract(contract.contract_id)}
-                    content="Принять" />
-                }
-                draggable
-                onDragStart={() => setDraggedContract(contract.contract_id)}
-                style={{ cursor: 'grab' }}>
-                <Box>{contract.description}</Box>
-                <Box mt={0.5} color="label">
-                  Цель: {contract.target_name} · {contract.target_role}
-                  {' · '}Базовая награда: {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} репутации
-                </Box>
-                {contract.contract_type === 'steal_item' && (
-                  <Box mt={0.5} color="label">
-                    Где взять: {contract.location} · Пункт передачи: {contract.dropoff_location}
-                  </Box>
-                )}
-              </Section>
-            ))}
-          </Section>
-        </Stack.Item>
-        <Stack.Item grow>
-          <Section
-            title="Активные задания"
-            level={2}
-            style={{ minHeight: '180px' }}
-            onDragOver={event => event.preventDefault()}
-            onDrop={() => {
-              if (draggedContract) {
-                activateContract(draggedContract);
-              }
-            }}>
-            <NoticeBox>
-              Перетащите сюда карточку контракта. Одновременно можно выполнять до трёх поручений; редкие поставки и досье эти места не занимают.
-            </NoticeBox>
-          </Section>
-        </Stack.Item>
-      </Stack>
-    </Section>
-  );
-};
 
 const ReputationPerks = (props) => {
   const { profile, act } = props;
   const perks = profile?.perks || {};
   const perkCooldowns = profile?.perk_cooldowns || {};
   const recruitCandidates = profile?.recruit_candidates || [];
-  const nearbyRecruitCandidates = recruitCandidates.filter(candidate => candidate.nearby);
+  const nearbyRecruitCandidates = recruitCandidates.filter(c => c.nearby);
   const recruitOfferUsed = !!profile?.recruit_offer_used;
   const [showNearbyRecruits, setShowNearbyRecruits] = useState(false);
   const [selectedRecruit, setSelectedRecruit] = useState(recruitCandidates[0]?.ref);
   const candidatesInScope = showNearbyRecruits ? nearbyRecruitCandidates : recruitCandidates;
-  const selectedRecruitRef = candidatesInScope.some(candidate => candidate.ref === selectedRecruit)
+  const selectedRecruitRef = candidatesInScope.some(c => c.ref === selectedRecruit)
     ? selectedRecruit
     : candidatesInScope[0]?.ref;
 
+  const PerkRow = ({ icon, title, children }) => (
+    <Box mb={1} p={1} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '3px', borderLeft: '2px solid rgba(91,170,216,0.4)' }}>
+      <Stack align="center" mb={0.5}>
+        <Stack.Item>
+          <Icon name={icon} color="teal" mr={0.5} />
+        </Stack.Item>
+        <Stack.Item grow>
+          <Box bold>{title}</Box>
+        </Stack.Item>
+      </Stack>
+      {children}
+    </Box>
+  );
+
   return (
-    <Section title="Способности InteQ">
-      <Section title="Связь агентуры" level={2}>
-        <Box color="label" mb={1}>
-          Откройте защищённый канал, чтобы присоединиться к общей группе агентов.
-        </Box>
-        <Button
-          icon="comments"
-          color="teal"
-          onClick={() => act('traitor_reputation_action', { subaction: 'open_agent_chat' })}
-          content="Открыть групповой чат" />
-      </Section>
+    <Box>
+      <PerkRow icon="comments" title="Связь агентуры">
+        <Stack align="center">
+          <Stack.Item grow>
+            <Box color="label" fontSize="11px">Защищённый канал с другими агентами InteQ.</Box>
+          </Stack.Item>
+          <Stack.Item>
+            <Button
+              icon="comments"
+              color="teal"
+              onClick={() => act('traitor_reputation_action', { subaction: 'open_agent_chat' })}
+              content="Открыть чат" />
+          </Stack.Item>
+        </Stack>
+      </PerkRow>
       {!!perks.comms_blackout && (
-        <Section title="Отключение связи" level={2} buttons={
-          <Button
-            icon="tower-broadcast"
-            disabled={(perkCooldowns.comms || 0) > 0}
-            onClick={() => act('traitor_reputation_action', { subaction: 'comms_blackout' })}
-            content={perkCooldowns.comms > 0 ? 'Перезарядка' : 'Отключить на 90 секунд'} />
-        } />
+        <PerkRow icon="tower-broadcast" title="Отключение связи">
+          <Stack align="center">
+            <Stack.Item grow>
+              <Box color="label" fontSize="11px">Глушит телекоммуникации станции на 90 сек.</Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="tower-broadcast"
+                disabled={(perkCooldowns.comms || 0) > 0}
+                onClick={() => act('traitor_reputation_action', { subaction: 'comms_blackout' })}
+                content={(perkCooldowns.comms || 0) > 0 ? 'Перезарядка' : 'Активировать'} />
+            </Stack.Item>
+          </Stack>
+        </PerkRow>
       )}
       {!!perks.crew_recruit && (
-        <Section title="Агентский контакт" level={2}>
+        <PerkRow icon="handshake" title="Вербовка экипажа">
           {recruitOfferUsed && (
-            <NoticeBox mb={1}>Предложение уже отправлено в этом раунде.</NoticeBox>
+            <Box color="average" mb={0.5} fontSize="11px">Предложение уже отправлено в этом раунде.</Box>
           )}
           {recruitCandidates.length === 0 ? (
-            <Box color="label">Подходящих членов экипажа нет.</Box>
+            <Box color="label" fontSize="11px">Подходящих кандидатов нет.</Box>
           ) : (
-            <>
-              <Stack mb={1}>
-                <Stack.Item>
-                  <Button
-                    selected={!showNearbyRecruits}
-                    onClick={() => setShowNearbyRecruits(false)}
-                    content={`Все доступные (${recruitCandidates.length})`} />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    selected={showNearbyRecruits}
-                    onClick={() => {
-                      setShowNearbyRecruits(true);
-                      act('traitor_reputation_action', {
-                        subaction: 'refresh_recruit_candidates',
-                      });
-                    }}
-                    content={`Поблизости (${nearbyRecruitCandidates.length})`} />
-                </Stack.Item>
-              </Stack>
-              {candidatesInScope.length === 0 ? (
-                <NoticeBox>Подходящих кандидатов поблизости нет.</NoticeBox>
-              ) : (
-                <Stack>
-                  <Stack.Item grow>
-                    <select
-                      value={selectedRecruitRef}
-                      onChange={event => setSelectedRecruit(event.target.value)}
-                      style={{ width: '100%' }}>
-                      {candidatesInScope.map(candidate => (
-                        <option key={candidate.ref} value={candidate.ref}>
-                          {candidate.name} · {candidate.role}
-                          {candidate.nearby ? ' · рядом' : ''}
-                        </option>
-                      ))}
-                    </select>
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button
-                      icon="handshake"
-                      disabled={recruitOfferUsed || !selectedRecruitRef}
-                      onClick={() => act('traitor_reputation_action', {
-                        subaction: 'crew_recruit',
-                        target_ref: selectedRecruitRef,
-                      })}
-                      content={recruitOfferUsed ? 'Использовано в раунде' : 'Предложить'} />
-                  </Stack.Item>
-                </Stack>
-              )}
-            </>
+            <Stack align="center">
+              <Stack.Item>
+                <Button
+                  compact
+                  selected={!showNearbyRecruits}
+                  onClick={() => setShowNearbyRecruits(false)}
+                  content={`Все (${recruitCandidates.length})`} />
+                <Button
+                  compact
+                  selected={showNearbyRecruits}
+                  onClick={() => {
+                    setShowNearbyRecruits(true);
+                    act('traitor_reputation_action', { subaction: 'refresh_recruit_candidates' });
+                  }}
+                  content={`Рядом (${nearbyRecruitCandidates.length})`} />
+              </Stack.Item>
+              <Stack.Item grow>
+                {candidatesInScope.length === 0 ? (
+                  <Box color="label" fontSize="11px">Поблизости нет.</Box>
+                ) : (
+                  <select
+                    value={selectedRecruitRef}
+                    onChange={e => setSelectedRecruit(e.target.value)}
+                    style={{ width: '100%' }}>
+                    {candidatesInScope.map(c => (
+                      <option key={c.ref} value={c.ref}>
+                        {c.name} · {c.role}{c.nearby ? ' · рядом' : ''}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="handshake"
+                  disabled={recruitOfferUsed || !selectedRecruitRef || candidatesInScope.length === 0}
+                  onClick={() => act('traitor_reputation_action', { subaction: 'crew_recruit', target_ref: selectedRecruitRef })}
+                  content={recruitOfferUsed ? 'Использовано' : 'Предложить'} />
+              </Stack.Item>
+            </Stack>
           )}
-        </Section>
+        </PerkRow>
       )}
       {!!perks.false_alert && (
-        <Section title="Кадровая тревога" level={2} buttons={
-          <Button
-            icon="file-circle-exclamation"
-            disabled={(perkCooldowns.alert || 0) > 0}
-            onClick={() => act('traitor_reputation_action', { subaction: 'false_alert' })}
-            content={perkCooldowns.alert > 0 ? 'Перезарядка' : 'Отправить уведомление'} />
-        } />
+        <PerkRow icon="file-circle-exclamation" title="Ложная тревога">
+          <Stack align="center">
+            <Stack.Item grow>
+              <Box color="label" fontSize="11px">Отправляет командованию ложное кадровое уведомление.</Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="file-circle-exclamation"
+                disabled={(perkCooldowns.alert || 0) > 0}
+                onClick={() => act('traitor_reputation_action', { subaction: 'false_alert' })}
+                content={(perkCooldowns.alert || 0) > 0 ? 'Перезарядка' : 'Активировать'} />
+            </Stack.Item>
+          </Stack>
+        </PerkRow>
       )}
       {!!perks.evac_priority && (
-        <Section title="Приоритет эвакуации" level={2} buttons={
-          <Button
-            icon="rocket"
-            disabled={(perkCooldowns.evac || 0) > 0}
-            onClick={() => act('traitor_reputation_action', { subaction: 'evac_priority' })}
-            content={perkCooldowns.evac > 0 ? 'Перезарядка' : 'Ускорить шаттл'} />
-        } />
+        <PerkRow icon="rocket" title="Приоритет эвакуации">
+          <Stack align="center">
+            <Stack.Item grow>
+              <Box color="label" fontSize="11px">Ускоряет отправление эвакуационного шаттла.</Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="rocket"
+                disabled={(perkCooldowns.evac || 0) > 0}
+                onClick={() => act('traitor_reputation_action', { subaction: 'evac_priority' })}
+                content={(perkCooldowns.evac || 0) > 0 ? 'Перезарядка' : 'Активировать'} />
+            </Stack.Item>
+          </Stack>
+        </PerkRow>
       )}
-    </Section>
+    </Box>
   );
 };
 
 const ReputationDossier = (props) => {
   const { profile, act } = props;
   const contracts = profile?.contracts || [];
+  const contractPool = profile?.contract_pool || [];
   const reputation = profile?.reputation || 0;
   const currentThreshold = profile?.current_threshold || 0;
   const nextThreshold = profile?.next_threshold || 0;
@@ -244,164 +221,277 @@ const ReputationDossier = (props) => {
     ? Math.min(Math.max((reputation - currentThreshold) / (nextThreshold - currentThreshold), 0), 1)
     : 1;
   const qualityScore = profile?.quality_score || 0;
-  const nextText = nextThreshold
-    ? `До следующего уровня: ${Math.max(nextThreshold - reputation, 0)} репутации`
-    : 'Максимальный уровень репутации достигнут';
+  const [tab, setTab] = useState('contracts');
+
+  const activeActionContracts = contracts.filter(c =>
+    c.contract_type !== 'item_retrieval' && c.contract_type !== 'pvp_contract'
+  ).length;
 
   return (
     <Stack vertical fill>
-      <Section title="Досье агента">
-        <Box
-          p={1}
-          style={{
-            background: 'linear-gradient(120deg, rgba(24, 42, 58, 0.95), rgba(18, 22, 30, 0.95))',
-            border: '1px solid rgba(91, 170, 216, 0.4)',
-            borderRadius: '4px',
-            boxShadow: '0 0 14px rgba(55, 152, 207, 0.12)',
-          }}>
-          <Stack>
-            <Stack.Item grow>
-              <Box fontSize="20px" bold>{profile?.name || 'Агент'}</Box>
-              <Box mt={0.5} color="teal">
-                <Icon name="shield-halved" mr={0.5} />
-                {profile?.threat_label || 'Нет подтверждённых признаков'}
-              </Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Icon name="user-secret" size={2} color="teal" />
-            </Stack.Item>
-          </Stack>
-          <ProgressBar value={reputationProgress} color="teal" mt={1}>
-            {nextThreshold
-              ? `Репутация ${reputation} / ${nextThreshold}`
-              : `Максимальная репутация · ${reputation}`}
-          </ProgressBar>
-          <Stack mt={0.5}>
-            <Stack.Item grow>
-              <Box color="label">{nextText}</Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Box bold color="good">
-                <Icon name="coins" mr={0.5} />
-                {profile?.available_tc || 0} CR
-              </Box>
-            </Stack.Item>
-          </Stack>
-        </Box>
-      </Section>
-      <Section title="Статистика">
-        <Stack>
-          <Stack.Item grow>
-            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
-              <Box color="label"><Icon name="check-circle" mr={0.5} />Выполнено</Box>
-              <Box fontSize="18px" bold>{profile?.completed_goals || 0}</Box>
-            </Box>
+      {/* Шапка */}
+      <Section>
+        <Stack align="center">
+          <Stack.Item>
+            <Icon name="user-secret" size={2} color="teal" mr={1} />
           </Stack.Item>
           <Stack.Item grow>
-            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
-              <Box color="label"><Icon name="coins" mr={0.5} />Получено CR</Box>
-              <Box fontSize="18px" bold>{profile?.earned_tc || 0}</Box>
+            <Box fontSize="16px" bold>{profile?.name || 'Агент'}</Box>
+            <Box color="teal" fontSize="11px">
+              <Icon name="shield-halved" mr={0.5} />
+              {profile?.threat_label || 'Нет подтверждённых признаков'}
             </Box>
           </Stack.Item>
-          <Stack.Item grow>
-            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
-              <Box color="label"><Icon name="cart-shopping" mr={0.5} />Потрачено CR</Box>
-              <Box fontSize="18px" bold>{profile?.spent_tc || 0}</Box>
-            </Box>
+          <Stack.Item>
+            <Stack>
+              <Stack.Item>
+                <Box textAlign="center" color="label" fontSize="10px">Выполнено</Box>
+                <Box textAlign="center" bold fontSize="15px">{profile?.completed_goals || 0}</Box>
+              </Stack.Item>
+              <Stack.Item ml={1}>
+                <Box textAlign="center" color="label" fontSize="10px">Получено CR</Box>
+                <Box textAlign="center" bold color="good" fontSize="15px">{profile?.earned_tc || 0}</Box>
+              </Stack.Item>
+              <Stack.Item ml={1}>
+                <Box textAlign="center" color="label" fontSize="10px">Доступно CR</Box>
+                <Box textAlign="center" bold color="good" fontSize="15px">{profile?.available_tc || 0}</Box>
+              </Stack.Item>
+            </Stack>
           </Stack.Item>
         </Stack>
-        <ProgressBar
-          value={qualityScore / 100}
-          color={qualityScore >= 85 ? 'good' : 'teal'}
-          mt={1}>
-          Качество работы: {qualityScore}/100
-          {' · '}Оценено заданий: {profile?.quality_contracts || 0}
+        <ProgressBar value={reputationProgress} color="teal" mt={1}>
+          {nextThreshold
+            ? `Репутация ${reputation} / ${nextThreshold} · осталось ${Math.max(nextThreshold - reputation, 0)}`
+            : `Максимальная репутация · ${reputation}`}
         </ProgressBar>
+        {qualityScore > 0 && (
+          <ProgressBar
+            value={qualityScore / 100}
+            color={qualityScore >= 85 ? 'good' : 'teal'}
+            mt={0.5}>
+            Качество: {qualityScore}/100 · оценено заданий: {profile?.quality_contracts || 0}
+          </ProgressBar>
+        )}
       </Section>
-      <ReputationPerks profile={profile} act={act} />
-      <Section title="Цели на ликвидацию" buttons={
-        <Button
-          icon="crosshairs"
-          disabled={!profile?.pvp_enabled}
-          onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
-          content="Получить цель" />
-      }>
-        <Box color="label">
-          Получите задание на скрытую ликвидацию цели.
-        </Box>
-      </Section>
-      <Section title="Контракты" buttons={
-        <Button
-          icon="rotate"
-          disabled={!profile?.reroll_ready}
-          onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
-          content="Обновить" />
-      }>
-        {contracts.length === 0 ? (
-          <NoticeBox>Активных контрактов нет.</NoticeBox>
-        ) : contracts.map(contract => (
+
+      {/* Вкладки */}
+      <Stack mb={1}>
+        <Stack.Item>
+          <Button
+            selected={tab === 'contracts'}
+            icon="scroll"
+            onClick={() => setTab('contracts')}
+            content={`Контракты${contracts.length > 0 ? ` (${contracts.length})` : ''}`} />
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            selected={tab === 'pool'}
+            icon="list-check"
+            onClick={() => setTab('pool')}
+            content={`Задания${contractPool.length > 0 ? ` (${contractPool.length})` : ''}`} />
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            selected={tab === 'perks'}
+            icon="bolt"
+            onClick={() => setTab('perks')}
+            content="Способности" />
+        </Stack.Item>
+      </Stack>
+
+      {/* Вкладка: Контракты */}
+      {tab === 'contracts' && (
+        <Stack vertical fill>
           <Section
-            key={contract.contract_id}
-            title={contract.title}
+            title="Активные контракты"
             buttons={
-              contract.contract_type === 'item_retrieval' || contract.contract_type === 'steal_item'
-                ? (
-                  <>
-                    <Button
-                      icon="box"
-                      disabled={!contract.can_call_drop_pod || contract.delivery_pending}
-                      onClick={() => act('traitor_reputation_action', {
-                        subaction: 'call_drop_pod',
-                        contract_id: contract.contract_id,
-                      })}
-                      content={
-                        contract.delivery_pending
-                          ? 'Дроппод вызван'
-                          : contract.contract_type === 'steal_item' && !contract.theft_completed
-                            ? 'Сначала украдите предмет'
-                            : 'Вызвать дроппод'
-                      } />
-                    {!!contract.delivery_pending && !contract.delivery_received && (
-                      <Button
-                        icon="xmark"
-                        color="bad"
-                        onClick={() => act('traitor_reputation_action', {
-                          subaction: 'decline_delivery',
-                          contract_id: contract.contract_id,
-                        })}
-                        content="Отказаться" />
-                    )}
-                  </>
-                )
-                : <Button
-                  icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
-                  disabled
-                  content={contract.contract_type === 'pvp_contract' ? 'Цель назначена' : 'Выполняется'} />
+              <Stack>
+                <Stack.Item>
+                  <Button
+                    icon="crosshairs"
+                    disabled={!profile?.pvp_enabled}
+                    tooltip="Получить заказ на ликвидацию цели"
+                    onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
+                    content="PVP-досье" />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="rotate"
+                    disabled={!profile?.reroll_ready}
+                    tooltip="Обновить поставочный контракт"
+                    onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
+                    content="Обновить" />
+                </Stack.Item>
+              </Stack>
             }>
-            <Box>{contract.description}</Box>
-            {contract.contract_type === 'pvp_contract' && (
-              <Box mt={0.5} color="average">
-                Цель: {contract.target_name} · Вид: {contract.target_species} · Должность: {contract.target_role}
+            {contracts.length === 0 ? (
+              <NoticeBox>Активных контрактов нет. Примите задания из вкладки «Задания».</NoticeBox>
+            ) : contracts.map(contract => (
+              <Box
+                key={contract.contract_id}
+                mb={1}
+                p={1}
+                style={{
+                  background: 'rgba(255,255,255,0.03)',
+                  borderRadius: '3px',
+                  borderLeft: `2px solid ${
+                    contract.contract_type === 'pvp_contract'
+                      ? 'rgba(220,50,50,0.6)'
+                      : contract.contract_type === 'steal_item'
+                        ? 'rgba(220,180,50,0.6)'
+                        : 'rgba(91,170,216,0.4)'
+                  }`,
+                }}>
+                <Stack align="center" mb={0.5}>
+                  <Stack.Item grow>
+                    <Box bold>
+                      <Icon
+                        name={
+                          contract.contract_type === 'pvp_contract' ? 'crosshairs'
+                            : contract.contract_type === 'steal_item' ? 'hand'
+                              : 'box'
+                        }
+                        mr={0.5}
+                        color={
+                          contract.contract_type === 'pvp_contract' ? 'bad'
+                            : contract.contract_type === 'steal_item' ? 'average'
+                              : 'teal'
+                        }
+                      />
+                      {contract.title}
+                    </Box>
+                  </Stack.Item>
+                  <Stack.Item>
+                    {(contract.contract_type === 'item_retrieval' || contract.contract_type === 'steal_item') ? (
+                      <Stack>
+                        <Stack.Item>
+                          <Button
+                            icon="box"
+                            disabled={!contract.can_call_drop_pod || contract.delivery_pending}
+                            onClick={() => act('traitor_reputation_action', {
+                              subaction: 'call_drop_pod',
+                              contract_id: contract.contract_id,
+                            })}
+                            content={
+                              contract.delivery_pending
+                                ? 'Дроппод вызван'
+                                : contract.contract_type === 'steal_item' && !contract.theft_completed
+                                  ? 'Украдите предмет'
+                                  : 'Вызвать дроппод'
+                            } />
+                        </Stack.Item>
+                        {!!contract.delivery_pending && !contract.delivery_received && (
+                          <Stack.Item>
+                            <Button
+                              icon="xmark"
+                              color="bad"
+                              onClick={() => act('traitor_reputation_action', {
+                                subaction: 'decline_delivery',
+                                contract_id: contract.contract_id,
+                              })}
+                              content="Отмена" />
+                          </Stack.Item>
+                        )}
+                      </Stack>
+                    ) : (
+                      <Button
+                        icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
+                        disabled
+                        content={contract.contract_type === 'pvp_contract' ? 'Цель назначена' : 'Выполняется'} />
+                    )}
+                  </Stack.Item>
+                </Stack>
+                <Box color="label" fontSize="11px">{contract.description}</Box>
+                {contract.contract_type === 'pvp_contract' && (
+                  <Box mt={0.5} color="average" fontSize="11px">
+                    <Icon name="crosshairs" mr={0.5} />
+                    {contract.target_name} · {contract.target_role} · {contract.target_species}
+                  </Box>
+                )}
+                {contract.contract_type === 'steal_item' && (
+                  <Box mt={0.5} color="average" fontSize="11px">
+                    <Icon name="hand" mr={0.5} />
+                    {contract.target_name} · {contract.required_item_name || '—'}
+                    {' · '}кража: {contract.theft_completed ? '✓ выполнена' : '✗ не выполнена'}
+                  </Box>
+                )}
+                <Box mt={0.5} color="label" fontSize="11px">
+                  {contract.location && <><Icon name="location-dot" mr={0.3} />{contract.location}</>}
+                  {contract.dropoff_location && (
+                    <> · <Icon name="flag" mr={0.3} />{contract.dropoff_location}
+                      {contract.dropoff_direction ? ` (${contract.dropoff_direction})` : ''}
+                    </>
+                  )}
+                  {' · '}<Icon name="coins" mr={0.3} />
+                  {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} реп.
+                </Box>
               </Box>
-            )}
-            {contract.contract_type === 'steal_item' && (
-              <Box mt={0.5} color="average">
-                Цель: {contract.target_name} · Должность: {contract.target_role}
-                {' · '}Вещь: {contract.required_item_name || 'не указана'}
-                {' · '}Кража: {contract.theft_completed ? 'выполнена' : 'не выполнена'}
-              </Box>
-            )}
-            <Box mt={0.5} color="label">
-              Где взять: {contract.location}
-              {contract.dropoff_location && (
-                <> · Пункт сдачи: {contract.dropoff_location}{contract.dropoff_direction ? ` (${contract.dropoff_direction})` : ''}</>
-              )}
-              {' · '}Базовая награда: {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} репутации
-            </Box>
+            ))}
           </Section>
-        ))}
-      </Section>
-      <ActionContractPool profile={profile} act={act} />
+        </Stack>
+      )}
+
+      {/* Вкладка: Задания (пул) */}
+      {tab === 'pool' && (
+        <Section
+          title={`Доступные задания · слоты: ${activeActionContracts}/3`}
+          buttons={
+            <Button
+              icon="rotate"
+              disabled={!profile?.reroll_ready}
+              onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
+              content="Обновить пул" />
+          }>
+          {contractPool.length === 0 ? (
+            <NoticeBox>Новых заданий пока нет.</NoticeBox>
+          ) : contractPool.map(contract => (
+            <Box
+              key={contract.contract_id}
+              mb={1}
+              p={1}
+              style={{
+                background: 'rgba(255,255,255,0.03)',
+                borderRadius: '3px',
+                borderLeft: '2px solid rgba(91,170,216,0.3)',
+              }}>
+              <Stack align="center" mb={0.5}>
+                <Stack.Item grow>
+                  <Box bold fontSize="12px">{contract.title}</Box>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="check"
+                    disabled={activeActionContracts >= 3}
+                    onClick={() => act('traitor_reputation_action', {
+                      subaction: 'activate_contract',
+                      contract_id: contract.contract_id,
+                    })}
+                    content={activeActionContracts >= 3 ? 'Слоты заняты' : 'Принять'} />
+                </Stack.Item>
+              </Stack>
+              <Box color="label" fontSize="11px">{contract.description}</Box>
+              <Box mt={0.5} color="label" fontSize="11px">
+                <Icon name="user" mr={0.3} />{contract.target_name} · {contract.target_role}
+                {' · '}<Icon name="coins" mr={0.3} />
+                {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} реп.
+              </Box>
+              {contract.contract_type === 'steal_item' && (
+                <Box mt={0.3} color="label" fontSize="11px">
+                  <Icon name="location-dot" mr={0.3} />{contract.location}
+                  {' · '}<Icon name="flag" mr={0.3} />{contract.dropoff_location}
+                </Box>
+              )}
+            </Box>
+          ))}
+        </Section>
+      )}
+
+      {/* Вкладка: Способности */}
+      {tab === 'perks' && (
+        <Section title="Способности InteQ">
+          <ReputationPerks profile={profile} act={act} />
+        </Section>
+      )}
     </Stack>
   );
 };
