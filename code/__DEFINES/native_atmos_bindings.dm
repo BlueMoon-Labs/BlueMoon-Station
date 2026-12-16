@@ -1647,40 +1647,44 @@
 	// Давление считается лениво и не больше одного раза за react(): реакций с
 	// порогом по давлению в игре единицы, а цикл проходят все кандидаты подряд.
 	var/reaction_pressure = -1
-	reaction_loop:
-		for(var/datum/gas_reaction/reaction as anything in candidates)
-			var/list/min_reqs = reaction.min_requirements
-			if(min_reqs["TEMP"] && temp < min_reqs["TEMP"])
+	for(var/datum/gas_reaction/reaction as anything in candidates)
+		var/list/min_reqs = reaction.min_requirements
+		if(min_reqs["TEMP"] && temp < min_reqs["TEMP"])
+			continue
+		if(min_reqs["ENER"])
+			if(ener < 0)
+				ener = thermal_energy()
+			if(ener < min_reqs["ENER"])
 				continue
-			if(min_reqs["ENER"])
-				if(ener < 0)
-					ener = thermal_energy()
-				if(ener < min_reqs["ENER"])
-					continue
-			if(min_reqs["MAX_TEMP"] && temp > min_reqs["MAX_TEMP"])
+		if(min_reqs["MAX_TEMP"] && temp > min_reqs["MAX_TEMP"])
+			continue
+		if(min_reqs[REACTION_REQ_MIN_PRESSURE])
+			if(reaction_pressure < 0)
+				reaction_pressure = return_pressure()
+			if(reaction_pressure < min_reqs[REACTION_REQ_MIN_PRESSURE])
 				continue
-			if(min_reqs[REACTION_REQ_MIN_PRESSURE])
-				if(reaction_pressure < 0)
-					reaction_pressure = return_pressure()
-				if(reaction_pressure < min_reqs[REACTION_REQ_MIN_PRESSURE])
-					continue
-			for(var/id in min_reqs)
-				if(id == "TEMP" || id == "ENER" || id == "MAX_TEMP" || id == REACTION_REQ_MIN_PRESSURE)
-					continue
-				if(id == "FIRE_REAGENTS")
-					// Оба прока тут - чистый гейт "хватает ли", поэтому берут порог
-					// и выходят на первом же газе, который его перекрыл.
-					if(get_oxidation_power(temp, min_reqs[id]) < min_reqs[id] || get_fuel_amount(temp, min_reqs[id]) < min_reqs[id])
-						continue reaction_loop
-					continue
-				if((cached_gases[id] || 0) < min_reqs[id])
-					continue reaction_loop
-			var/reaction_result = reaction.react(src, holder)
-			. |= reaction_result
-			// Первый за раунд синтез газа платит очками науки. Флаг взводится
-			// после первой выплаты, поэтому дальше это одно чтение переменной, а
-			// не поиск по списку техвеба на каждом активном турфе.
-			if(!reaction.synthesis_reported && (reaction_result & REACTING) && !reaction.synthesis_self_reported)
-				reaction.report_synthesis()
-			if(. & STOP_REACTIONS)
+		var/requirements_failed = FALSE
+		for(var/id in min_reqs)
+			if(id == "TEMP" || id == "ENER" || id == "MAX_TEMP" || id == REACTION_REQ_MIN_PRESSURE)
+				continue
+			if(id == "FIRE_REAGENTS")
+				// Оба прока тут - чистый гейт "хватает ли", поэтому берут порог
+				// и выходят на первом же газе, который его перекрыл.
+				if(get_oxidation_power(temp, min_reqs[id]) < min_reqs[id] || get_fuel_amount(temp, min_reqs[id]) < min_reqs[id])
+					requirements_failed = TRUE
+					break
+				continue
+			if((cached_gases[id] || 0) < min_reqs[id])
+				requirements_failed = TRUE
 				break
+		if(requirements_failed)
+			continue
+		var/reaction_result = reaction.react(src, holder)
+		. |= reaction_result
+		// Первый за раунд синтез газа платит очками науки. Флаг взводится
+		// после первой выплаты, поэтому дальше это одно чтение переменной, а
+		// не поиск по списку техвеба на каждом активном турфе.
+		if(!reaction.synthesis_reported && (reaction_result & REACTING) && !reaction.synthesis_self_reported)
+			reaction.report_synthesis()
+		if(. & STOP_REACTIONS)
+			break
