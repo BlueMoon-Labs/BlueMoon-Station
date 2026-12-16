@@ -113,7 +113,7 @@
 			shell.director_intensity = source_action.intensity / SWARMER_POD_SHELL_COUNT
 			shell.director_refund_cost = refund_cost / SWARMER_POD_SHELL_COUNT
 
-/obj/structure/closet/supplypod/swarmer/preOpen()
+/obj/structure/closet/supplypod/swarmer/preOpen(landing_zone_id)
 	var/turf/landing_turf = get_turf(src)
 	if(landing_turf)
 		for(var/mob/living/victim in range(SWARMER_POD_IMPACT_RADIUS, landing_turf))
@@ -130,7 +130,7 @@
 		if(!QDELETED(team))
 			// Даём волне отбросить мобов за границу щита до его появления.
 			landing_shield_timer = addtimer(CALLBACK(src, PROC_REF(deploy_landing_shield)), 1 SECONDS, TIMER_STOPPABLE)
-	return ..()
+	return ..(landing_zone_id)
 
 /obj/structure/closet/supplypod/swarmer/proc/deploy_landing_shield()
 	landing_shield_timer = null

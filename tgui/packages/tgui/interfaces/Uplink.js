@@ -84,7 +84,7 @@ const ActionContractPool = (props) => {
                 <Box>{contract.description}</Box>
                 <Box mt={0.5} color="label">
                   Цель: {contract.target_name} · {contract.target_role}
-                  {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
+                  {' · '}Базовая награда: {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} репутации
                 </Box>
                 {contract.contract_type === 'steal_item' && (
                   <Box mt={0.5} color="label">
@@ -170,8 +170,12 @@ const ReputationPerks = (props) => {
                 <Stack.Item>
                   <Button
                     selected={showNearbyRecruits}
-                    disabled={nearbyRecruitCandidates.length === 0}
-                    onClick={() => setShowNearbyRecruits(true)}
+                    onClick={() => {
+                      setShowNearbyRecruits(true);
+                      act('traitor_reputation_action', {
+                        subaction: 'refresh_recruit_candidates',
+                      });
+                    }}
                     content={`Поблизости (${nearbyRecruitCandidates.length})`} />
                 </Stack.Item>
               </Stack>
@@ -341,20 +345,34 @@ const ReputationDossier = (props) => {
             title={contract.title}
             buttons={
               contract.contract_type === 'item_retrieval' || contract.contract_type === 'steal_item'
-                ? <Button
-                  icon="box"
-                  disabled={!contract.can_call_drop_pod || contract.delivery_pending}
-                  onClick={() => act('traitor_reputation_action', {
-                    subaction: 'call_drop_pod',
-                    contract_id: contract.contract_id,
-                  })}
-                  content={
-                    contract.delivery_pending
-                      ? 'Дроппод вызван'
-                      : contract.contract_type === 'steal_item' && !contract.theft_completed
-                        ? 'Сначала украдите предмет'
-                        : 'Вызвать дроппод'
-                  } />
+                ? (
+                  <>
+                    <Button
+                      icon="box"
+                      disabled={!contract.can_call_drop_pod || contract.delivery_pending}
+                      onClick={() => act('traitor_reputation_action', {
+                        subaction: 'call_drop_pod',
+                        contract_id: contract.contract_id,
+                      })}
+                      content={
+                        contract.delivery_pending
+                          ? 'Дроппод вызван'
+                          : contract.contract_type === 'steal_item' && !contract.theft_completed
+                            ? 'Сначала украдите предмет'
+                            : 'Вызвать дроппод'
+                      } />
+                    {!!contract.delivery_pending && (
+                      <Button
+                        icon="xmark"
+                        color="bad"
+                        onClick={() => act('traitor_reputation_action', {
+                          subaction: 'decline_delivery',
+                          contract_id: contract.contract_id,
+                        })}
+                        content="Отказаться" />
+                    )}
+                  </>
+                )
                 : <Button
                   icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
                   disabled
@@ -378,7 +396,7 @@ const ReputationDossier = (props) => {
               {contract.dropoff_location && (
                 <> · Пункт сдачи: {contract.dropoff_location}{contract.dropoff_direction ? ` (${contract.dropoff_direction})` : ''}</>
               )}
-              {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
+              {' · '}Базовая награда: {contract.reward_tc} CR ({contract.reward_tc_chance}% шанс) / {contract.reputation_reward} репутации
             </Box>
           </Section>
         ))}

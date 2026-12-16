@@ -1,3 +1,4 @@
+import { decodeHtmlEntities } from 'common/string';
 import { useState } from 'react';
 
 import { useBackend } from '../backend';
@@ -74,7 +75,7 @@ export const AgentChat = () => {
                 pl={1}
                 style={{ borderLeft: '2px solid rgba(91, 170, 216, 0.7)' }}>
                 <Box bold color="teal">{entry.sender_ckey}</Box>
-                <Box>{entry.message}</Box>
+                <Box>{decodeHtmlEntities(entry.message)}</Box>
               </Box>
             )) : (
               <Box color="label">Сообщений пока нет.</Box>
@@ -86,6 +87,7 @@ export const AgentChat = () => {
                 <Input
                   fluid
                   value={message}
+                  maxLength={200}
                   placeholder="Написать сообщение"
                   onInput={(event, value) => setMessage(value)}
                   onEnter={sendMessage} />

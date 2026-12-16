@@ -467,7 +467,7 @@ GLOBAL_LIST_INIT(hk47_upgrades, hk47_build_upgrades())
 	on_open = null
 	return ..()
 
-/obj/structure/closet/supplypod/hk47/reinforcement/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE)
+/obj/structure/closet/supplypod/hk47/reinforcement/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE, landing_zone_id = null)
 	. = ..()
 	if(!opened || !on_open)
 		return

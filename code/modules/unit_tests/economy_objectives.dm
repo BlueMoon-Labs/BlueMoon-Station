@@ -481,9 +481,9 @@
 	antag.reputation_system.reputation = 600
 	TEST_ASSERT(reputation_objective.check_completion(), "Достигнутый порог репутации не засчитан")
 	antag.reputation_system.quality_contracts = 3
-	antag.reputation_system.quality_score = 84
+	antag.reputation_system.quality_score = 84 * 3
 	TEST_ASSERT(!quality_objective.check_completion(), "Недостаточная оценка засчитана")
-	antag.reputation_system.quality_score = 85
+	antag.reputation_system.quality_score = 85 * 3
 	TEST_ASSERT(quality_objective.check_completion(), "Достаточная оценка не засчитана")
 	antag.reputation_system.reputation = 0
 	antag.reputation_system.quality_contracts = 0
