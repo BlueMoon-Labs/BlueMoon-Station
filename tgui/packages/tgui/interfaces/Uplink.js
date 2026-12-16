@@ -121,10 +121,14 @@ const ReputationPerks = (props) => {
   const perks = profile?.perks || {};
   const perkCooldowns = profile?.perk_cooldowns || {};
   const recruitCandidates = profile?.recruit_candidates || [];
+  const nearbyRecruitCandidates = recruitCandidates.filter(candidate => candidate.nearby);
+  const recruitOfferUsed = !!profile?.recruit_offer_used;
+  const [showNearbyRecruits, setShowNearbyRecruits] = useState(false);
   const [selectedRecruit, setSelectedRecruit] = useState(recruitCandidates[0]?.ref);
-  const selectedRecruitRef = recruitCandidates.some(candidate => candidate.ref === selectedRecruit)
+  const candidatesInScope = showNearbyRecruits ? nearbyRecruitCandidates : recruitCandidates;
+  const selectedRecruitRef = candidatesInScope.some(candidate => candidate.ref === selectedRecruit)
     ? selectedRecruit
-    : recruitCandidates[0]?.ref;
+    : candidatesInScope[0]?.ref;
 
   return (
     <Section title="Способности InteQ">
@@ -149,33 +153,58 @@ const ReputationPerks = (props) => {
       )}
       {!!perks.crew_recruit && (
         <Section title="Агентский контакт" level={2}>
+          {recruitOfferUsed && (
+            <NoticeBox mb={1}>Предложение уже отправлено в этом раунде.</NoticeBox>
+          )}
           {recruitCandidates.length === 0 ? (
             <Box color="label">Подходящих членов экипажа нет.</Box>
           ) : (
-            <Stack>
-              <Stack.Item grow>
-                <select
-                  value={selectedRecruitRef}
-                  onChange={event => setSelectedRecruit(event.target.value)}
-                  style={{ width: '100%' }}>
-                  {recruitCandidates.map(candidate => (
-                    <option key={candidate.ref} value={candidate.ref}>
-                      {candidate.name} · {candidate.role}
-                    </option>
-                  ))}
-                </select>
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  icon="handshake"
-                  disabled={(perkCooldowns.recruit || 0) > 0}
-                  onClick={() => act('traitor_reputation_action', {
-                    subaction: 'crew_recruit',
-                    target_ref: selectedRecruitRef,
-                  })}
-                  content="Предложить" />
-              </Stack.Item>
-            </Stack>
+            <>
+              <Stack mb={1}>
+                <Stack.Item>
+                  <Button
+                    selected={!showNearbyRecruits}
+                    onClick={() => setShowNearbyRecruits(false)}
+                    content={`Все доступные (${recruitCandidates.length})`} />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    selected={showNearbyRecruits}
+                    disabled={nearbyRecruitCandidates.length === 0}
+                    onClick={() => setShowNearbyRecruits(true)}
+                    content={`Поблизости (${nearbyRecruitCandidates.length})`} />
+                </Stack.Item>
+              </Stack>
+              {candidatesInScope.length === 0 ? (
+                <NoticeBox>Подходящих кандидатов поблизости нет.</NoticeBox>
+              ) : (
+                <Stack>
+                  <Stack.Item grow>
+                    <select
+                      value={selectedRecruitRef}
+                      onChange={event => setSelectedRecruit(event.target.value)}
+                      style={{ width: '100%' }}>
+                      {candidatesInScope.map(candidate => (
+                        <option key={candidate.ref} value={candidate.ref}>
+                          {candidate.name} · {candidate.role}
+                          {candidate.nearby ? ' · рядом' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      icon="handshake"
+                      disabled={recruitOfferUsed || !selectedRecruitRef}
+                      onClick={() => act('traitor_reputation_action', {
+                        subaction: 'crew_recruit',
+                        target_ref: selectedRecruitRef,
+                      })}
+                      content={recruitOfferUsed ? 'Использовано в раунде' : 'Предложить'} />
+                  </Stack.Item>
+                </Stack>
+              )}
+            </>
           )}
         </Section>
       )}

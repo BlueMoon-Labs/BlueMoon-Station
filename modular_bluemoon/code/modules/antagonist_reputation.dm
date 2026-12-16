@@ -39,6 +39,7 @@
 
 GLOBAL_LIST_INIT(traitor_reputation_event_occurrences, list())
 GLOBAL_LIST_INIT(traitor_reputation_pvp_objective_reservations, list())
+GLOBAL_LIST_EMPTY(traitor_reputation_recruitment_offer_ckeys)
 GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_messages)
 GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_members)
 GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
@@ -60,6 +61,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	GLOB.traitor_reputation_event_round = SSticker.round_start_time
 	GLOB.traitor_reputation_event_occurrences.Cut()
 	GLOB.traitor_reputation_pvp_objective_reservations.Cut()
+	GLOB.traitor_reputation_recruitment_offer_ckeys.Cut()
 	GLOB.traitor_reputation_agent_chat_messages.Cut()
 	GLOB.traitor_reputation_agent_chat_members.Cut()
 	GLOB.traitor_reputation_dropoff_area = null
@@ -99,7 +101,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/next_item_contract = 0
 	var/next_item_contract_timer
 	var/next_comms_perk = 0
-	var/next_recruit_perk = 0
 	var/next_alert_perk = 0
 	var/next_evac_perk = 0
 	var/list/active_contracts = list()
@@ -465,15 +466,20 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/recruit_crew(mob/living/user, target_ref)
 	if(!has_perk("crew_recruit"))
 		return FALSE
-	if(world.time < next_recruit_perk)
+	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	var/recruiter_ckey = owner_mind?.key ? ckey(owner_mind.key) : null
+	if(!recruiter_ckey || !user?.mind || user.mind != owner_mind || owner_mind?.current != user || !user.ckey || ckey(user.ckey) != recruiter_ckey)
+		return FALSE
+	if(recruiter_ckey in GLOB.traitor_reputation_recruitment_offer_ckeys)
 		return FALSE
 	if(!istext(target_ref))
 		return FALSE
 	var/mob/living/carbon/human/target = locate(target_ref)
 	if(!ishuman(target) || QDELETED(target) || target.stat == DEAD || !target.mind || target.mind.antag_datums.len)
 		return FALSE
+	GLOB.traitor_reputation_recruitment_offer_ckeys += recruiter_ckey
 	INVOKE_ASYNC(src, PROC_REF(offer_recruitment), user, target)
-	next_recruit_perk = world.time + TRAITOR_REPUTATION_RECRUIT_COOLDOWN
 	return TRUE
 
 /datum/traitor_reputation_system/proc/offer_recruitment(mob/living/user, mob/living/carbon/human/target)
@@ -1068,6 +1074,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/current_tier = get_current_tier()
 	var/list/next_tier = get_next_tier()
 	var/list/recruit_candidates = list()
+	var/list/nearby_candidates = list()
+	if(user?.client)
+		for(var/mob/living/carbon/human/nearby_candidate in view(user.client.view, user))
+			nearby_candidates[nearby_candidate] = TRUE
 	if(reputation >= 300)
 		for(var/mob/living/carbon/human/candidate as anything in GLOB.human_list)
 			if(QDELETED(candidate) || candidate.stat == DEAD || !candidate.mind || !candidate.client)
@@ -1079,14 +1089,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 				"ref" = REF(candidate),
 				"name" = candidate.real_name,
 				"role" = candidate_job?.title || candidate.mind.assigned_role || "экипаж",
+				"nearby" = !!nearby_candidates[candidate],
 			))
 	var/threat_label = "Нет подтверждённых признаков"
 	if(current_tier)
 		threat_label = current_tier["label"]
 	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	var/recruit_offer_used = FALSE
+	if(owner_mind?.key)
+		recruit_offer_used = ckey(owner_mind.key) in GLOB.traitor_reputation_recruitment_offer_ckeys
 	var/owner_name = "Агент"
 	if(owner)
-		var/datum/mind/owner_mind = owner.owner
 		if(owner_mind)
 			owner_name = owner_mind.name
 	return list(
@@ -1108,6 +1122,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"reroll_ready" = world.time >= next_reroll,
 		"next_item_contract_in" = next_item_contract > world.time ? round((next_item_contract - world.time) / (1 SECONDS)) : 0,
 		"pvp_enabled" = pvp_events_enabled(),
+		"recruit_offer_used" = recruit_offer_used,
 		"perks" = list(
 			"agent_chat" = has_perk("agent_chat"),
 			"comms_blackout" = has_perk("comms_blackout"),
@@ -1117,7 +1132,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		),
 		"perk_cooldowns" = list(
 			"comms" = max(next_comms_perk - world.time, 0),
-			"recruit" = max(next_recruit_perk - world.time, 0),
 			"alert" = max(next_alert_perk - world.time, 0),
 			"evac" = max(next_evac_perk - world.time, 0),
 		),
