@@ -12,6 +12,7 @@
 	var/give_objectives = TRUE
 	var/should_give_codewords = TRUE
 	var/should_equip = TRUE
+	var/should_have_reputation_system = TRUE
 
 	///special datum about what kind of employer the trator has
 	var/datum/traitor_class/traitor_kind
@@ -78,7 +79,7 @@
 	assign_traitor_kind()
 	finalize_traitor()
 	uplink = owner.find_syndicate_uplink()
-	if(!istype(src, /datum/antagonist/traitor/training))
+	if(should_have_reputation_system && !istype(src, /datum/antagonist/traitor/training))
 		reputation_system = new(src)
 	return ..()
 

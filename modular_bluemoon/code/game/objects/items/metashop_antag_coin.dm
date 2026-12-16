@@ -130,16 +130,7 @@
 	return "Жетон недоступен для командования и службы безопасности."
 
 /obj/item/coin/antagtoken/metashop/proc/metashop_traitor_mode_restricted_jobs()
-	var/datum/game_mode/traitor/checker = new
-	. = checker.restricted_jobs.Copy()
-	metashop_append_traitor_protected_jobs(., checker)
-	qdel(checker)
-
-/obj/item/coin/antagtoken/metashop/proc/metashop_append_traitor_protected_jobs(list/jobs, datum/game_mode/traitor/checker)
-	if(CONFIG_GET(flag/protect_roles_from_antagonist))
-		jobs += checker.protected_jobs
-	if(CONFIG_GET(flag/protect_assistant_from_antagonist))
-		jobs += "Assistant"
+	return traitor_mode_antag_protected_jobs()
 
 /obj/item/coin/antagtoken/metashop/traitor
 	name = "Traitor Radio"

@@ -45,6 +45,28 @@ GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_members)
 GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
+/proc/traitor_mode_antag_protected_jobs()
+	var/datum/game_mode/traitor/traitor_mode = new
+	. = traitor_mode.restricted_jobs.Copy()
+	if(CONFIG_GET(flag/protect_roles_from_antagonist))
+		. += traitor_mode.protected_jobs
+		var/datum/dynamic_ruleset/midround/autotraitor/traitor_ruleset = new
+		. += traitor_ruleset.protected_roles
+		qdel(traitor_ruleset)
+	if(CONFIG_GET(flag/protect_assistant_from_antagonist))
+		. += "Assistant"
+	qdel(traitor_mode)
+
+/proc/traitor_reputation_candidate_is_protected(datum/mind/candidate_mind, list/protected_jobs)
+	if(!candidate_mind)
+		return TRUE
+	if(candidate_mind.assigned_role in GLOB.command_positions || candidate_mind.assigned_role in GLOB.security_positions)
+		return TRUE
+	if(candidate_mind.assigned_role in protected_jobs || candidate_mind.unconvertable || candidate_mind.is_ghost_role())
+		return TRUE
+	var/mob/living/current = candidate_mind.current
+	return current && HAS_TRAIT(current, TRAIT_MINDSHIELD)
+
 /proc/get_random_traitor_reputation_dropoff_area()
 	var/list/candidate_areas = list()
 	for(var/area/maintenance/maintenance_area as anything in GLOB.maintenance_areas)
@@ -478,6 +500,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/mob/living/carbon/human/target = locate(target_ref)
 	if(!ishuman(target) || QDELETED(target) || target.stat == DEAD || !target.mind || target.mind.antag_datums.len)
 		return FALSE
+	var/list/protected_jobs = traitor_mode_antag_protected_jobs()
+	if(traitor_reputation_candidate_is_protected(target.mind, protected_jobs))
+		return FALSE
 	GLOB.traitor_reputation_recruitment_offer_ckeys += recruiter_ckey
 	INVOKE_ASYNC(src, PROC_REF(offer_recruitment), user, target)
 	return TRUE
@@ -485,12 +510,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/offer_recruitment(mob/living/user, mob/living/carbon/human/target)
 	if(!target?.mind || target.stat == DEAD || target.mind.antag_datums.len)
 		return
+	var/list/protected_jobs = traitor_mode_antag_protected_jobs()
+	if(traitor_reputation_candidate_is_protected(target.mind, protected_jobs))
+		return
 	to_chat(target, span_warning("Вам поступило предложение скрытого сотрудничества с InteQ."))
 	if(tgui_alert(target, "Присоединиться к агентам InteQ?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
 		return
-	if(QDELETED(src) || !get_owner() || QDELETED(target) || !target.mind || target.stat == DEAD || target.mind.antag_datums.len)
+	if(QDELETED(src) || !get_owner() || QDELETED(target) || !target.mind || target.stat == DEAD || target.mind.antag_datums.len || traitor_reputation_candidate_is_protected(target.mind, protected_jobs))
 		return
-	var/datum/antagonist/traitor/recruited_agent = new
+	var/datum/antagonist/traitor/recruited_agent = new /datum/antagonist/traitor/recruited
 	if(recruited_agent.is_banned(target))
 		qdel(recruited_agent)
 		to_chat(target, span_warning("Вы не можете принять роль InteQ из-за действующего запрета."))
@@ -500,6 +528,50 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	recruited_agents++
 	to_chat(user, span_notice("Контакт [target.real_name] принял предложение InteQ."))
+
+/datum/objective/inteq/recruit_support
+	completable = FALSE
+	explanation_text = "Ролевая задача: помогайте своему нанимателю из InteQ выполнять его цели."
+
+/datum/antagonist/traitor/recruited
+	name = "InteQ Recruit"
+	job_rank = ROLE_TRAITOR
+	give_objectives = FALSE
+	should_have_reputation_system = FALSE
+
+/datum/antagonist/traitor/recruited/can_be_owned(datum/mind/new_owner)
+	. = ..()
+	if(!.)
+		return FALSE
+	var/datum/mind/candidate_mind = new_owner || owner
+	if(!ishuman(candidate_mind?.current))
+		return FALSE
+	return !traitor_reputation_candidate_is_protected(candidate_mind, traitor_mode_antag_protected_jobs())
+
+/datum/antagonist/traitor/recruited/assign_traitor_kind()
+	set_traitor_kind(/datum/traitor_class/human)
+	SSticker.mode.traitors += owner
+	var/datum/objective/inteq/recruit_support/support_objective = new
+	support_objective.owner = owner
+	objectives += support_objective
+
+/datum/antagonist/traitor/recruited/equip(var/silent = FALSE)
+	owner.equip_traitor(silent, src, 10)
+
+/datum/antagonist/traitor/recruited/greet()
+	to_chat(owner.current, span_notice("Вы завербованы агентом InteQ. Ваша единственная цель — помогать нанимателю. Аплинк содержит 10 ТК; отдельная система репутации и дополнительные цели недоступны."))
+	owner.announce_objectives()
+	if(should_give_codewords)
+		give_codewords()
+
+/datum/antagonist/traitor/recruited/ui_static_data(mob/user)
+	var/list/data = ..()
+	data["intro"] = "Вы завербованы в InteQ для поддержки своего нанимателя."
+	data["allies"] = "Сотрудничайте со своим нанимателем и помогайте ему выполнять цели."
+	data["goal"] = "Ваша единственная задача — помогать нанимателю."
+	if(uplink)
+		data["uplink_intro"] = "Ваш аплинк ограничен 10 ТК."
+	return data
 
 /datum/traitor_reputation_system/proc/activate_evac_priority(mob/living/user)
 	if(!has_perk("evac_priority"))
@@ -1079,10 +1151,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		for(var/mob/living/carbon/human/nearby_candidate in view(user.client.view, user))
 			nearby_candidates[nearby_candidate] = TRUE
 	if(reputation >= 300)
+		var/list/protected_jobs = traitor_mode_antag_protected_jobs()
 		for(var/mob/living/carbon/human/candidate as anything in GLOB.human_list)
 			if(QDELETED(candidate) || candidate.stat == DEAD || !candidate.mind || !candidate.client)
 				continue
-			if(candidate.mind.antag_datums.len)
+			if(candidate.mind.antag_datums.len || traitor_reputation_candidate_is_protected(candidate.mind, protected_jobs))
 				continue
 			var/datum/job/candidate_job = SSjob.GetJob(candidate.mind.assigned_role)
 			recruit_candidates += list(list(
