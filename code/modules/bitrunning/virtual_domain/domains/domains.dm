@@ -582,9 +582,9 @@
 
 /datum/reagent/gondola_mutation_toxin
 	name = "Tranquility"
-	description = "A highly mutative liquid of unknown origin."
+	description = "Высокомутирующая жидкость неизвестного происхождения."
 	color = "#c8a2c8"
-	taste_description = "inner peace"
+	taste_description = "внутреннее спокойствие"
 	can_synth = FALSE
 	value = REAGENT_VALUE_GLORIOUS
 

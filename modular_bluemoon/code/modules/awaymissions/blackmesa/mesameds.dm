@@ -18,7 +18,7 @@
 
 	if(M.getBruteLoss() > 0)
 		M.heal_overall_damage(10, 0, 0, only_robotic = FALSE, only_organic = FALSE)
-	M.adjustToxLoss(-10, 0, TRUE, toxins_type = TOX_OMNI)
+	M.adjustToxLoss(-10, TRUE, TRUE, toxins_type = TOX_OMNI)
 
 	// Перекрываем кровотечение по всему телу - как коагулянт, только сразу.
 	// Иначе пациент истекает кровью быстрее, чем реагент его поднимает.
@@ -46,8 +46,8 @@
 	item_state = "basicmed"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
-	amount = 1
-	max_amount = 1
+	amount = 15
+	max_amount = 15
 	self_delay = 50
 	other_delay = 50
 	merge_type = null // Prevent stacking
@@ -60,19 +60,10 @@
 	bypass_armor = TRUE
 
 	var/healing_solution_amount = 20
-	var/used = FALSE
 
 /obj/item/stack/medical/mesa_tactical/Initialize(mapload, new_amount, merge = TRUE)
 	. = ..()
 	update_icon()
-
-/obj/item/stack/medical/mesa_tactical/update_icon_state()
-	if(used)
-		icon_state = "basicmed-empty"
-		item_state = "basicmed-empty"
-	else
-		icon_state = "basicmed"
-		item_state = "basicmed"
 
 /obj/item/stack/medical/mesa_tactical/has_healable_damage(mob/living/carbon/patient)
 	if(patient.getBruteLoss() > 0 || patient.getFireLoss() > 0 || patient.getToxLoss() > 0)
@@ -141,9 +132,6 @@
 
 	if(healed_something)
 		user.visible_message("<span class='green'>[user] наносит \the [src] на [ru_kogo_zone(affecting.name)] [C].</span>", "<span class='green'>Вы наносите \the [src] на [ru_kogo_zone(affecting.name)] [C].</span>")
-		// The empty state is visual only; the tactical medkit remains usable.
-		used = TRUE
-		update_icon()
 		playsound(loc, 'modular_bluemoon/sound/creatures/mesa/meds/medkit.ogg', 50, TRUE)
 
 	return healed_something
