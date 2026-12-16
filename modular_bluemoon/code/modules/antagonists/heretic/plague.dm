@@ -461,7 +461,6 @@ GLOBAL_LIST_INIT(heretic_plague_sounds, list(
 	icon = HERETIC_PLAGUE_ICON
 	icon_state = "plague_mask"
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/heretic_plague_mask_worn.dmi'
-	mutantrace_variation = NONE
 
 /obj/effect/temp_visual/heretic_plague
 	icon = HERETIC_PLAGUE_FX_ICON

@@ -189,7 +189,6 @@
 	max_heat_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	cold_protection = HEAD
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
-	mutantrace_variation = NONE
 
 /obj/item/clothing/suit/bio_suit/interdyne
 	name = "interdyne paramedic suit"

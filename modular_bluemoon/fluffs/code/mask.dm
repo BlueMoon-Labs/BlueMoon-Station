@@ -7,7 +7,6 @@
 	item_state = "orbital_hospitaller_mask"
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/magickitsune
 	name = "Magical Kitsune Mask"
@@ -70,7 +69,6 @@
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	icon_state = "ataraxia_mask"
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'sound/voice/complionator/justice.ogg',
@@ -151,7 +149,6 @@
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "winter_mask"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	alternate_worn_layer = GLASSES_LAYER
 
 /obj/item/clothing/mask/gas/sechailer/star_dust
@@ -250,7 +247,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 	icon_state = "hahun_mask"
 	item_state = "hahun_mask"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	actions_types = list(/datum/action/item_action/masktakedown, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'modular_bluemoon/sound/effects/hahun_halt.ogg',
@@ -300,7 +296,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask/legion.dmi'
 	icon_state = "frank"
 	item_state = null
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	unique_reskin = list(
 		"Snout" = list(RESKIN_ICON_STATE = "frank_snout"),
 		"Basic" = list(RESKIN_ICON_STATE = "frank")
@@ -337,7 +332,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	item_state = null
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR
 
 /obj/item/clothing/mask/gas/syndicate/pmc_skull_mask
@@ -348,7 +342,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	clothing_flags = ALLOWINTERNALS
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDEEARS
 	unique_reskin = list(
 		"Blood" = list(RESKIN_ICON_STATE = "pmc_skull_mask_blood"),
@@ -362,7 +355,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "wypmcgasmask"
 	item_state = "wypmcgasmask"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /datum/action/item_action/polychromic/circuit
 	name = "Цвет полос"
@@ -425,7 +417,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	always_reskinnable = TRUE
 	unique_reskin = list(
 		"Officer" = list(RESKIN_ICON_STATE = "syndicate_officer"),

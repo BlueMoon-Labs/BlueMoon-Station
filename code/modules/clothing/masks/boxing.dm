@@ -23,7 +23,6 @@
 	desc = "Mask that looks like a weird bear."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "goal"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/screammask
 	name = "Scream Mask"
@@ -45,7 +44,6 @@
 			"name" = "Freak Scream Mask"
 		)
 	)
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 //Bluemoon donator add end
 

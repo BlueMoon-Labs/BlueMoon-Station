@@ -875,7 +875,6 @@
 	desc = "Such a grand and intoxicating innocence."
 	icon = 'modular_sand/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/mask.dmi'
-	anthro_mob_worn_overlay  = 'modular_sand/icons/mob/clothing/head_muzzled.dmi'
 	icon_state = "dagoth"
 	item_state = "dagoth"
 	actions_types = list(/datum/action/item_action/ashstorm)
@@ -885,7 +884,7 @@
 	var/storm_type = /datum/weather/ash_storm
 	var/storm_cooldown = 0
 	w_class = WEIGHT_CLASS_BULKY //its a fucking full metal mask man
-	mutantrace_variation = STYLE_MUZZLE | STYLE_NO_ANTHRO_ICON
+	mutantrace_variation = STYLE_MUZZLE
 
 /datum/action/item_action/ashstorm
 	name = "Summon Ash Storm"

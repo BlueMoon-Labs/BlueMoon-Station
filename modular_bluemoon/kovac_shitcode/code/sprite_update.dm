@@ -100,7 +100,6 @@
 	icon_state = "nri_gas"
 	item_state = "nri_gas"
 	flags_inv = HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/rus/mob_rus.dmi'
 

@@ -19,7 +19,6 @@
 	visor_flags_inv = HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
 	flags_cover = MASKCOVERSMOUTH
 	visor_flags_cover = MASKCOVERSMOUTH
-	mutantrace_variation = NONE
 
 /obj/item/clothing/mask/facescarf/attack_self(mob/user)
 	adjustmask(user)

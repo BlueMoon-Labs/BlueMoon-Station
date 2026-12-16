@@ -58,7 +58,6 @@
 	flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR
 	flags_cover = HEADCOVERSMOUTH|HEADCOVERSEYES
 	visor_flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR
-	mutantrace_variation = NONE
 	clothing_flags = PLASMAMAN_HELMET_EXEMPT
 
 /obj/item/clothing/head/helmet/space/plasmaman/examine()

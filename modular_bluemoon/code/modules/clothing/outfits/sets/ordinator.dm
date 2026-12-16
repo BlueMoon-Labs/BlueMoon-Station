@@ -49,7 +49,8 @@
 	desc = "A face-covering mask that can be connected to an air supply. filters harmful gases from the air."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
-	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON
+	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/mask_muzzled.dmi'
+	mutantrace_variation = STYLE_MUZZLE
 	icon_state = "gas_mask"
 	item_state = "gas_mask"
 
@@ -66,7 +67,6 @@
 	desc = "Standard issue helmet worn by Tribunal Ordinators. Theft of Tribunal equipment is punishable by death."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
-	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON
 	icon_state = "ordinator_helmet"
 	item_state = "ordinator_helmet"
 	armor_type = /datum/armor/head_ordinator

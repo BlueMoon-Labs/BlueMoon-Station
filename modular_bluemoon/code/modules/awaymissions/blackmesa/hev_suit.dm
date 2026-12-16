@@ -16,7 +16,6 @@
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/head/helmet.dmi'
 	icon_state = "hev"
 	item_state = "hev"
-	mutantrace_variation = NONE
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL | BLOCK_GAS_SMOKE_EFFECT | ALLOWINTERNALS
 	armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 20, BOMB = 30, BIO = 40, RAD = 50, FIRE = 40, ACID = 40, WOUND = 40)
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT

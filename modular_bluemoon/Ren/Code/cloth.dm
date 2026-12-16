@@ -144,7 +144,6 @@
 	alternate_screams = SPASEMAR_SCREAMS
 	armor_type = /datum/armor/darktemplar_spacesuit
 	equip_sound = 'modular_bluemoon/Ren/Sound/equp1.ogg'
-	mutantrace_variation = NONE
 	unique_reskin = list("Dark Power Armour helmet holy patern" = list(RESKIN_ICON_STATE = "darktemplar_chaplai_helm"), "Dark Power Armour helmet InteQ patern MKI" = list(RESKIN_ICON_STATE = "darktemplar_helm_inteq"), "Dark Power Armour helmet InteQ patern MKII" = list(RESKIN_ICON_STATE = "darktemplar_helm_inteq_alt"))
 
 /obj/item/clothing/head/helmet/space/syndicate/darktemplar/equipped(mob/living/carbon/human/user, slot)
@@ -258,7 +257,6 @@
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	flash_protect = 2
-	mutantrace_variation = NONE
 
 /obj/item/clothing/head/helmet/hank/equipped(mob/user, slot)
 	..()

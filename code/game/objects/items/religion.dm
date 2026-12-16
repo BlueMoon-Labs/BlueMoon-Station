@@ -218,6 +218,7 @@
 	desc = "A religious-looking hat."
 	icon_state = "prophet"
 	mob_overlay_icon = 'icons/mob/large-worn-icons/64x64/head.dmi'
+	anthro_mob_worn_overlay = 'icons/mob/large-worn-icons/64x64/head_muzzled.dmi'
 	flags_1 = NONE
 	armor_type = /datum/armor/prophet
 	worn_x_dimension = 64
