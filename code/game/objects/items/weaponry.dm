@@ -1091,6 +1091,12 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	weight_class_on = WEIGHT_CLASS_HUGE
 	total_mass = TOTAL_MASS_NORMAL_ITEM
 
+/obj/item/melee/baseball_bat/telescopic/generated_inhand_icon(state, right_hand)
+	// Сложенная бита не должна отображаться в руках.
+	if(!on)
+		return null
+	return ..()
+
 /obj/item/melee/baseball_bat/telescopic/attack_self(mob/user)
 	on = !on
 	var/list/desc = get_on_description()

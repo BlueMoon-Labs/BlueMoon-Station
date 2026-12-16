@@ -523,6 +523,12 @@
 	sword_point = FALSE
 	var/silent = FALSE
 
+/obj/item/melee/classic_baton/telescopic/generated_inhand_icon(state, right_hand)
+	// Сложенная дубинка не должна отображаться в руках.
+	if(!on)
+		return null
+	return ..()
+
 /obj/item/melee/classic_baton/telescopic/suicide_act(mob/user)
 	var/mob/living/carbon/human/H = user
 	var/obj/item/organ/brain/B = H.getorgan(/obj/item/organ/brain)
