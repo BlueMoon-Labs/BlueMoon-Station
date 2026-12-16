@@ -26,43 +26,39 @@
 	var/temp = gasmix.return_temperature()
 	var/ener = -1
 	var/candidate_pressure = -1
-	for(var/datum/gas_reaction/reaction as anything in SSair.gas_reactions)
-		var/list/min_reqs = reaction.min_requirements
-		// Реакция без условий не индексируется SSair.auxtools_update_reactions()
-		// и до смесей не доходит, так что кандидатом её не считаем.
-		if(!length(min_reqs))
-			continue
-		if(min_reqs["TEMP"] && temp < min_reqs["TEMP"])
-			continue
-		if(min_reqs["ENER"])
-			if(ener < 0)
-				ener = gasmix.thermal_energy()
-			if(ener < min_reqs["ENER"])
+	candidate_loop:
+		for(var/datum/gas_reaction/reaction as anything in SSair.gas_reactions)
+			var/list/min_reqs = reaction.min_requirements
+			// Реакция без условий не индексируется SSair.auxtools_update_reactions()
+			// и до смесей не доходит, так что кандидатом её не считаем.
+			if(!length(min_reqs))
 				continue
-		if(min_reqs["MAX_TEMP"] && temp > min_reqs["MAX_TEMP"])
-			continue
-		if(min_reqs[REACTION_REQ_MIN_PRESSURE])
-			if(candidate_pressure < 0)
-				candidate_pressure = gasmix.return_pressure()
-			if(candidate_pressure < min_reqs[REACTION_REQ_MIN_PRESSURE])
+			if(min_reqs["TEMP"] && temp < min_reqs["TEMP"])
 				continue
-		var/requirements_failed = FALSE
-		for(var/id in min_reqs)
-			if(id == "TEMP" || id == "ENER" || id == "MAX_TEMP" || id == REACTION_REQ_MIN_PRESSURE)
+			if(min_reqs["ENER"])
+				if(ener < 0)
+					ener = gasmix.thermal_energy()
+				if(ener < min_reqs["ENER"])
+					continue
+			if(min_reqs["MAX_TEMP"] && temp > min_reqs["MAX_TEMP"])
 				continue
-			if(id == "FIRE_REAGENTS")
-				if(gasmix.get_oxidation_power(temp, min_reqs[id]) < min_reqs[id] || gasmix.get_fuel_amount(temp, min_reqs[id]) < min_reqs[id])
-					requirements_failed = TRUE
-					break
-				continue
-			if((cached_gases[id] || 0) < min_reqs[id])
-				requirements_failed = TRUE
-				break
-		if(requirements_failed)
-			continue
-		// Третьим элементом донор кладёт "сколько прошло" из reaction_results.
-		// У нас такого числа нет - null, фронт рисует запись как "возможна".
-		. += list(list(reaction.id, reaction.name, null))
+			if(min_reqs[REACTION_REQ_MIN_PRESSURE])
+				if(candidate_pressure < 0)
+					candidate_pressure = gasmix.return_pressure()
+				if(candidate_pressure < min_reqs[REACTION_REQ_MIN_PRESSURE])
+					continue
+			for(var/id in min_reqs)
+				if(id == "TEMP" || id == "ENER" || id == "MAX_TEMP" || id == REACTION_REQ_MIN_PRESSURE)
+					continue
+				if(id == "FIRE_REAGENTS")
+					if(gasmix.get_oxidation_power(temp, min_reqs[id]) < min_reqs[id] || gasmix.get_fuel_amount(temp, min_reqs[id]) < min_reqs[id])
+						continue candidate_loop
+					continue
+				if((cached_gases[id] || 0) < min_reqs[id])
+					continue candidate_loop
+			// Третьим элементом донор кладёт "сколько прошло" из reaction_results.
+			// У нас такого числа нет - null, фронт рисует запись как "возможна".
+			. += list(list(reaction.id, reaction.name, null))
 
 /** Превращает газовую смесь в структуру для интерфейсов.
  *
