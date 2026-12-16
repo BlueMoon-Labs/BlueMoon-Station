@@ -13,7 +13,6 @@
 # Downloaded and checksum-verified by the build on first run.
 /rust_g.dll
 /rust_g.dll.*.download
-/bmr_security.dll
 /config/replay_recipients.json
 /config/replay_writer.token
 /config/replay_trusted.json
