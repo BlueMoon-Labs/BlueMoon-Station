@@ -301,7 +301,7 @@ const ReputationDossier = (props) => {
           </Section>
         ))}
       </Section>
-        {null}
+      <ActionContractPool profile={profile} act={act} />
     </Stack>
   );
 };

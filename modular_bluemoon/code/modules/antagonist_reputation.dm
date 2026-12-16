@@ -107,7 +107,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		// === Низкий риск (min_rep = 0) — у офицеров СБ, в локерах, легко достать ===
 		list("title" = "Бронежилет офицера", "description" = "Добудьте служебный бронежилет офицера безопасности и передайте через дроппод.", "location" = "Шкафчик безопасности", "item" = /obj/item/clothing/suit/armor/vest/alt, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Шлем офицера", "description" = "Раздобудьте шлем офицера безопасности и передайте через дроппод.", "location" = "Шкафчик безопасности", "item" = /obj/item/clothing/head/helmet/sec, "tc" = 3, "rep" = 50, "min_rep" = 0),
-		list("title" = "Боевой нож", "description" = "Добудьте боевой нож и передайте его InteQ.", "location" = "Пост безопасности", "item" = /obj/item/knife/combat, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Боевой нож", "description" = "Добудьте боевой нож и передайте его InteQ.", "location" = "Пост безопасности", "item" = /obj/item/kitchen/knife/combat, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Наручники", "description" = "Добудьте металлические наручники с поста безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/restraints/handcuffs, "tc" = 2, "rep" = 40, "min_rep" = 0),
 		list("title" = "Скрытый бронежилет детектива", "description" = "Достаньте скрытый бронежилет детектива и передайте его InteQ.", "location" = "Кабинет детектива", "item" = /obj/item/clothing/suit/armor/vest/det_suit, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Револьвер детектива", "description" = "Добудьте служебный револьвер детектива и передайте через дроппод.", "location" = "Кабинет детектива", "item" = /obj/item/gun/ballistic/revolver/detective, "tc" = 3, "rep" = 55, "min_rep" = 0),
@@ -577,6 +577,17 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return "Местоположение цели неизвестно"
 	return contract?.location || "Местоположение неизвестно"
 
+/datum/traitor_reputation_system/proc/is_valid_delivery_item(obj/item/item, datum/traitor_reputation_contract/contract)
+	if(!item || !contract || !istype(item, contract.required_item))
+		return FALSE
+	if(contract.required_item == /obj/item/restraints/handcuffs && istype(item, /obj/item/restraints/handcuffs/cable))
+		return FALSE
+	if(contract.required_item == /obj/item/storage/box/flashbangs)
+		for(var/obj/item/grenade/flashbang/flashbang as anything in item.contents)
+			return TRUE
+		return FALSE
+	return TRUE
+
 /datum/traitor_reputation_system/proc/find_delivery_item(mob/living/user, datum/traitor_reputation_contract/contract)
 	if(!user || !contract)
 		return null
@@ -584,9 +595,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(!contract.theft_completed)
 			return null
 		var/obj/item/required_item = contract.required_item_ref?.resolve()
-		return required_item && (required_item in user.GetAllContents()) ? required_item : null
+		return required_item && (required_item in user.GetAllContents()) && is_valid_delivery_item(required_item, contract) ? required_item : null
 	for(var/obj/item/item as anything in user.GetAllContents())
-		if(istype(item, contract.required_item))
+		if(is_valid_delivery_item(item, contract))
 			return item
 	return null
 
@@ -758,6 +769,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(contract.contract_type == "steal_item" && !contract.theft_completed)
 		return FALSE
 	if(contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item")
+		return FALSE
+	if(!is_valid_delivery_item(delivered_item, contract))
 		return FALSE
 	contract.completed = TRUE
 	completed_item_contracts++
@@ -1499,5 +1512,4 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/objective/inteq/quality/check_completion()
 	var/datum/traitor_reputation_system/system = get_reputation_system()
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85
-
 
