@@ -2941,3 +2941,4 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/black_fox
 	ckeywhitelist = list("kigachan", "dagran")
+	donator_group_id = null
