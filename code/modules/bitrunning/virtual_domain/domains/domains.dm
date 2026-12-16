@@ -557,7 +557,7 @@
 
 // Ящик выглядит тяжёлым, но его можно тащить к цели.
 /obj/structure/closet/crate/secure/bitrunning/encrypted/gondola
-	move_resist = MOVE_FORCE_NORMAL
+	move_resist = MOVE_FORCE_STRONG
 
 /mob/living/simple_animal/pet/gondola/virtual_domain
 	health = 50
@@ -578,10 +578,21 @@
 
 /datum/reagent/gondola_mutation_toxin
 	name = "Tranquility"
+	description = "A highly mutative liquid of unknown origin."
 	color = "#c8a2c8"
+	taste_description = "inner peace"
+	can_synth = FALSE
+	value = REAGENT_VALUE_GLORIOUS
+
+	var/datum/disease/transformation/gondola_disease = /datum/disease/transformation/gondola
+
+/datum/reagent/gondola_mutation_toxin/reaction_mob(mob/living/L, method=TOUCH, reac_volume, show_message = 1, touch_protection = 0, affected_bodypart)
+	if(method==PATCH || method==INGEST || method==INJECT || (method == VAPOR && prob(min(reac_volume,100)*(1 - touch_protection))))
+		L.ForceContractDisease(new gondola_disease(), FALSE, TRUE)
 
 /datum/reagent/gondola_mutation_toxin/virtual_domain
 	name = "Advanced Tranquility"
+	gondola_disease = /datum/disease/transformation/gondola/virtual_domain
 
 /datum/disease/transformation/gondola/virtual_domain
 	stage_prob = 9
@@ -625,7 +636,7 @@
 	map_name = "heretic_hunt"
 	reward_points = BITRUNNER_REWARD_LOW
 
-// В Heretical Hunt очки начисляются за убийства: старые простые мобы не таскают трупы на руну.
+// В Heretical Hunt мобы оставляют переносимое тело, а очки начисляет heretic_sacrifice только после доставки тела на руну.
 /datum/lazy_template/virtual_domain/heretic_hunt/setup_domain(list/created_atoms)
 	for(var/mob/living/simple_animal/hostile/target in created_atoms)
 		if(istype(target, /mob/living/simple_animal/hostile/fake_crewman) || \
@@ -637,6 +648,12 @@
 			target.melee_damage_lower = min(target.melee_damage_lower, 5)
 			target.melee_damage_upper = min(target.melee_damage_upper, 8)
 			target.faction = list("vdom_fake_crew")
+			var/list/loot_without_corpses = list()
+			for(var/loot_entry in target.loot)
+				if(ispath(loot_entry, /obj/effect/mob_spawn/human/corpse) || ispath(loot_entry, /obj/effect/gibspawner))
+					continue
+				loot_without_corpses += loot_entry
+			target.loot = loot_without_corpses
 			RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_crew_death))
 
 	var/obj/effect/heretic_rune/big/rune = locate(/obj/effect/heretic_rune/big) in created_atoms
@@ -649,33 +666,48 @@
 		prophet.melee_damage_lower = 3
 		prophet.melee_damage_upper = 6
 
-/datum/lazy_template/virtual_domain/heretic_hunt/proc/on_crew_death(datum/source)
+/datum/lazy_template/virtual_domain/heretic_hunt/proc/on_crew_death(datum/source, gibbed)
 	SIGNAL_HANDLER
 
-	var/mob/living/simple_animal/hostile/dead_crewman = source
-	if(istype(dead_crewman, /mob/living/simple_animal/hostile/fake_crewman))
-		var/mob/living/simple_animal/hostile/fake_crewman/fake = dead_crewman
-		spawn_sacrifice_body(fake)
+	if(gibbed)
 		return
 
-	var/points = 1
-	if(istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen/ranged/smg) || \
-		istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate/ranged/smg))
-		points = 2
-	add_points(points)
+	var/mob/living/simple_animal/hostile/dead_crewman = source
+	if(!istype(dead_crewman))
+		return
+	spawn_sacrifice_body(dead_crewman)
 
-/datum/lazy_template/virtual_domain/heretic_hunt/proc/spawn_sacrifice_body(mob/living/simple_animal/hostile/fake_crewman/fake)
-	var/turf/death_turf = get_turf(fake)
+/datum/lazy_template/virtual_domain/heretic_hunt/proc/spawn_sacrifice_body(mob/living/simple_animal/hostile/dead_crewman)
+	var/turf/death_turf = get_turf(dead_crewman)
 	if(isnull(death_turf))
 		return
 
+	var/body_name = "crewmember"
+	var/outfit_type = /datum/outfit/job/assistant
+	var/points_value = 1
+	if(istype(dead_crewman, /mob/living/simple_animal/hostile/fake_crewman))
+		var/mob/living/simple_animal/hostile/fake_crewman/fake = dead_crewman
+		body_name = fake.body_name
+		outfit_type = fake.body_outfit
+		points_value = fake.points_value
+	else if(istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen))
+		body_name = dead_crewman.name
+		outfit_type = /datum/outfit/nanotrasensoldiercorpse2
+		points_value = istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen/ranged/smg) ? 2 : 1
+	else if(istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate))
+		body_name = dead_crewman.name
+		outfit_type = /datum/outfit/syndicatesoldiercorpse
+		points_value = istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate/ranged/smg) ? 2 : 1
+	else
+		return
+
 	var/mob/living/carbon/human/body = new /mob/living/carbon/human(death_turf)
-	body.real_name = fake.body_name
+	body.real_name = body_name
 	body.name = body.real_name
-	if(fake.body_outfit)
-		body.equipOutfit(new fake.body_outfit())
+	if(outfit_type)
+		body.equipOutfit(new outfit_type())
 	body.death(FALSE)
-	body.AddComponent(/datum/component/heretic_sacrifice, src, fake.points_value)
+	body.AddComponent(/datum/component/heretic_sacrifice, src, points_value)
 
 /datum/outfit/virtual_domain_heretic
 	name = "Virtual Domain Heretic"
@@ -692,10 +724,12 @@
 /obj/effect/heretic_rune/big
 	name = "ritual rune"
 	desc = "Кровавый ритуальный круг."
-	icon = 'icons/effects/blood.dmi'
-	icon_state = "floor1"
+	icon = 'icons/effects/96x96.dmi'
+	icon_state = "transmutation_rune"
+	pixel_x = -32
+	pixel_y = -32
 	anchored = TRUE
-	layer = LOW_OBJ_LAYER
+	layer = SIGIL_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/heretic_rune/big/proc/set_greyscale(new_color)
