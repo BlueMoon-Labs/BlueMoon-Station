@@ -76,7 +76,7 @@
 	name = "horns of blue flame"
 	slot = ITEM_SLOT_HEAD
 	path = /obj/item/clothing/head/donator/bm/blueflame
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/gorka
 	name = "Gorka"
@@ -94,7 +94,7 @@
 	name = "lightning holo-cloak"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/lightning_holocloak
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/modern_suit
 	name = "Modern Suit"
