@@ -7,7 +7,52 @@
 /mutable_appearance
 	var/category // listen i want to store some meta information on mutable appearances don't judge me
 
-/mutable_appearance/New()
+/mutable_appearance/New(source)
+	if(istype(source, /mutable_appearance))
+		// BYOND 516.1690 фикс версии. Штатный копи портил часть копий. Копируем вручную. Люммокс, сука.
+		var/mutable_appearance/from = source
+		..(null)
+		icon = from.icon
+		icon_state = from.icon_state
+		layer = from.layer
+		plane = from.plane
+		alpha = from.alpha
+		color = from.color
+		blend_mode = from.blend_mode
+		dir = from.dir
+		pixel_x = from.pixel_x
+		pixel_y = from.pixel_y
+		pixel_w = from.pixel_w
+		pixel_z = from.pixel_z
+		appearance_flags = from.appearance_flags
+		maptext = from.maptext
+		maptext_width = from.maptext_width
+		maptext_height = from.maptext_height
+		maptext_x = from.maptext_x
+		maptext_y = from.maptext_y
+		transform = from.transform
+		if(from.overlays)
+			overlays = from.overlays.Copy()
+		if(from.underlays)
+			underlays = from.underlays.Copy()
+		filters = from.filters
+		render_source = from.render_source
+		render_target = from.render_target
+		mouse_opacity = from.mouse_opacity
+		invisibility = from.invisibility
+		icon_w = from.icon_w
+		icon_z = from.icon_z
+		screen_loc = from.screen_loc
+		override = from.override
+		luminosity = from.luminosity
+		opacity = from.opacity
+		density = from.density
+		mouse_over_pointer = from.mouse_over_pointer
+		mouse_drag_pointer = from.mouse_drag_pointer
+		mouse_drop_pointer = from.mouse_drop_pointer
+		mouse_drop_zone = from.mouse_drop_zone
+		animate_movement = from.animate_movement
+		return
 	..()
 	plane = FLOAT_PLANE // No clue why this is 0 by default yet images are on FLOAT_PLANE
 						// And yes this does have to be in the constructor, BYOND ignores it if you set it as a normal var
