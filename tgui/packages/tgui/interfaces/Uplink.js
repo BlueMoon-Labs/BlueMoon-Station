@@ -2,7 +2,7 @@ import { createSearch, decodeHtmlEntities } from 'common/string';
 import { useState } from 'react';
 
 import { useBackend } from '../backend';
-import { Box, Button, Icon, Input, NoticeBox, Section, Stack, Tooltip } from '../components';
+import { Box, Button, Icon, Input, NoticeBox, ProgressBar, Section, Stack, Tooltip } from '../components';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
 
@@ -121,7 +121,6 @@ const ReputationPerks = (props) => {
   const perks = profile?.perks || {};
   const perkCooldowns = profile?.perk_cooldowns || {};
   const recruitCandidates = profile?.recruit_candidates || [];
-  const [agentMessage, setAgentMessage] = useState('');
   const [selectedRecruit, setSelectedRecruit] = useState(recruitCandidates[0]?.ref);
   const selectedRecruitRef = recruitCandidates.some(candidate => candidate.ref === selectedRecruit)
     ? selectedRecruit
@@ -129,27 +128,16 @@ const ReputationPerks = (props) => {
 
   return (
     <Section title="Способности InteQ">
-      {!!perks.agent_chat && (
-        <Section title="Защищённый канал" level={2}>
-          <Input
-            fluid
-            value={agentMessage}
-            placeholder="Сообщение другим агентам"
-            onInput={(event, value) => setAgentMessage(value)}
-            mb={1} />
-          <Button
-            icon="satellite-dish"
-            disabled={!agentMessage}
-            onClick={() => {
-              act('traitor_reputation_action', {
-                subaction: 'agent_chat',
-                message: agentMessage,
-              });
-              setAgentMessage('');
-            }}
-            content="Передать" />
-        </Section>
-      )}
+      <Section title="Связь агентуры" level={2}>
+        <Box color="label" mb={1}>
+          Откройте защищённый канал, чтобы присоединиться к общей группе агентов.
+        </Box>
+        <Button
+          icon="comments"
+          color="teal"
+          onClick={() => act('traitor_reputation_action', { subaction: 'open_agent_chat' })}
+          content="Открыть групповой чат" />
+      </Section>
       {!!perks.comms_blackout && (
         <Section title="Отключение связи" level={2} buttons={
           <Button
@@ -216,30 +204,86 @@ const ReputationPerks = (props) => {
 const ReputationDossier = (props) => {
   const { profile, act } = props;
   const contracts = profile?.contracts || [];
+  const reputation = profile?.reputation || 0;
+  const currentThreshold = profile?.current_threshold || 0;
   const nextThreshold = profile?.next_threshold || 0;
+  const reputationProgress = nextThreshold
+    ? Math.min(Math.max((reputation - currentThreshold) / (nextThreshold - currentThreshold), 0), 1)
+    : 1;
+  const qualityScore = profile?.quality_score || 0;
   const nextText = nextThreshold
-    ? `До следующего уровня: ${Math.max(nextThreshold - (profile.reputation || 0), 0)} репутации`
+    ? `До следующего уровня: ${Math.max(nextThreshold - reputation, 0)} репутации`
     : 'Максимальный уровень репутации достигнут';
 
   return (
     <Stack vertical fill>
       <Section title="Досье агента">
-        <Box fontSize="18px" fontWeight="bold">{profile?.name || 'Агент'}</Box>
-        <Box color="label">Репутация: {profile?.reputation || 0}</Box>
-        <Box color="label">Уровень: {profile?.threat_label || 'Нет подтверждённых признаков'}</Box>
-        <Box color="label">Доступно CR: {profile?.available_tc || 0}</Box>
-        <Box mt={1}>{nextText}</Box>
+        <Box
+          p={1}
+          style={{
+            background: 'linear-gradient(120deg, rgba(24, 42, 58, 0.95), rgba(18, 22, 30, 0.95))',
+            border: '1px solid rgba(91, 170, 216, 0.4)',
+            borderRadius: '4px',
+            boxShadow: '0 0 14px rgba(55, 152, 207, 0.12)',
+          }}>
+          <Stack>
+            <Stack.Item grow>
+              <Box fontSize="20px" bold>{profile?.name || 'Агент'}</Box>
+              <Box mt={0.5} color="teal">
+                <Icon name="shield-halved" mr={0.5} />
+                {profile?.threat_label || 'Нет подтверждённых признаков'}
+              </Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Icon name="user-secret" size={2} color="teal" />
+            </Stack.Item>
+          </Stack>
+          <ProgressBar value={reputationProgress} color="teal" mt={1}>
+            {nextThreshold
+              ? `Репутация ${reputation} / ${nextThreshold}`
+              : `Максимальная репутация · ${reputation}`}
+          </ProgressBar>
+          <Stack mt={0.5}>
+            <Stack.Item grow>
+              <Box color="label">{nextText}</Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Box bold color="good">
+                <Icon name="coins" mr={0.5} />
+                {profile?.available_tc || 0} CR
+              </Box>
+            </Stack.Item>
+          </Stack>
+        </Box>
       </Section>
       <Section title="Статистика">
         <Stack>
-          <Box mr={2}>Выполнено контракты: {profile?.completed_goals || 0}</Box>
-          <Box mr={2}>Получено CR: {profile?.earned_tc || 0}</Box>
-          <Box>Потрачено CR: {profile?.spent_tc || 0}</Box>
+          <Stack.Item grow>
+            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
+              <Box color="label"><Icon name="check-circle" mr={0.5} />Выполнено</Box>
+              <Box fontSize="18px" bold>{profile?.completed_goals || 0}</Box>
+            </Box>
+          </Stack.Item>
+          <Stack.Item grow>
+            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
+              <Box color="label"><Icon name="coins" mr={0.5} />Получено CR</Box>
+              <Box fontSize="18px" bold>{profile?.earned_tc || 0}</Box>
+            </Box>
+          </Stack.Item>
+          <Stack.Item grow>
+            <Box p={1} style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: '3px' }}>
+              <Box color="label"><Icon name="cart-shopping" mr={0.5} />Потрачено CR</Box>
+              <Box fontSize="18px" bold>{profile?.spent_tc || 0}</Box>
+            </Box>
+          </Stack.Item>
         </Stack>
-        <Box mt={1} color={profile?.quality_score >= 90 ? 'good' : 'label'}>
-          Качество работы: {profile?.quality_score || 0}/100
-          {' · '}Оценённых заданий: {profile?.quality_contracts || 0}
-        </Box>
+        <ProgressBar
+          value={qualityScore / 100}
+          color={qualityScore >= 85 ? 'good' : 'teal'}
+          mt={1}>
+          Качество работы: {qualityScore}/100
+          {' · '}Оценено заданий: {profile?.quality_contracts || 0}
+        </ProgressBar>
       </Section>
       <ReputationPerks profile={profile} act={act} />
       <Section title="Цели на ликвидацию" buttons={

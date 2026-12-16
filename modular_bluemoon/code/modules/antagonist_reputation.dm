@@ -39,6 +39,8 @@
 
 GLOBAL_LIST_INIT(traitor_reputation_event_occurrences, list())
 GLOBAL_LIST_INIT(traitor_reputation_pvp_objective_reservations, list())
+GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_messages)
+GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_members)
 GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
@@ -58,6 +60,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	GLOB.traitor_reputation_event_round = SSticker.round_start_time
 	GLOB.traitor_reputation_event_occurrences.Cut()
 	GLOB.traitor_reputation_pvp_objective_reservations.Cut()
+	GLOB.traitor_reputation_agent_chat_messages.Cut()
+	GLOB.traitor_reputation_agent_chat_members.Cut()
 	GLOB.traitor_reputation_dropoff_area = null
 
 /proc/traitor_reputation_has_pvp_dossier_slot(datum/objective/inteq/pvp_contract/reservation)
@@ -72,6 +76,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_system
 	var/static/author = ""
+	var/static/agent_chat_history_limit = 50
 	var/datum/weakref/owner_ref
 	var/datum/weakref/owner_mind_ref
 	var/datum/weakref/owner_mob_ref
@@ -302,21 +307,106 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			return reputation >= 1000
 	return FALSE
 
-/datum/traitor_reputation_system/proc/send_agent_chat(mob/living/user, message)
-	if(!has_perk("agent_chat"))
+/datum/traitor_reputation_system/proc/get_agent_chat_member_ckey(mob/user)
+	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	if(!user?.mind || user.mind != owner_mind || owner_mind?.current != user || !owner_mind.key || !user.ckey)
+		return null
+	var/datum/antagonist/traitor/current_antag = owner_mind.has_antag_datum(/datum/antagonist/traitor)
+	if(current_antag != owner || current_antag.reputation_system != src)
+		return null
+	var/member_ckey = ckey(owner_mind.key)
+	if(!length(member_ckey) || ckey(user.ckey) != member_ckey)
+		return null
+	return member_ckey
+
+/datum/traitor_reputation_system/proc/is_agent_chat_member(mob/user)
+	var/member_ckey = get_agent_chat_member_ckey(user)
+	return member_ckey && (member_ckey in GLOB.traitor_reputation_agent_chat_members)
+
+/datum/traitor_reputation_system/proc/open_agent_chat(mob/user)
+	var/member_ckey = get_agent_chat_member_ckey(user)
+	if(!member_ckey)
 		return FALSE
+	if(!(member_ckey in GLOB.traitor_reputation_agent_chat_members))
+		GLOB.traitor_reputation_agent_chat_members += member_ckey
+		update_agent_chat_uis()
+	ui_interact(user)
+	return TRUE
+
+/datum/traitor_reputation_system/proc/send_agent_chat(mob/user, message)
+	if(!has_perk("agent_chat") || !is_agent_chat_member(user))
+		return FALSE
+	var/member_ckey = get_agent_chat_member_ckey(user)
 	if(!istext(message))
 		return FALSE
 	message = trim(sanitize(copytext_char(message, 1, 201)))
 	if(!length(message))
 		return FALSE
-	var/datum/antagonist/traitor/owner = get_owner()
-	var/sender_name = owner?.owner?.name || "Агент"
+	var/chat_history_length = length(GLOB.traitor_reputation_agent_chat_messages)
+	GLOB.traitor_reputation_agent_chat_messages += list(list(
+		"sender_ckey" = member_ckey,
+		"message" = message,
+	))
+	if(chat_history_length >= agent_chat_history_limit)
+		GLOB.traitor_reputation_agent_chat_messages.Cut(1, chat_history_length - agent_chat_history_limit + 2)
+	update_agent_chat_uis()
+	return TRUE
+
+/datum/traitor_reputation_system/proc/update_agent_chat_uis()
+	if(!SSticker?.mode)
+		return
 	for(var/datum/mind/mind as anything in SSticker.mode.traitors)
+		var/member_ckey = mind?.key ? ckey(mind.key) : null
+		if(!member_ckey || !(member_ckey in GLOB.traitor_reputation_agent_chat_members))
+			continue
 		var/datum/antagonist/traitor/traitor_datum = mind?.has_antag_datum(/datum/antagonist/traitor)
 		if(traitor_datum?.reputation_system)
-			to_chat(mind.current, span_notice("[sender_name] по защищённому каналу: [message]"))
-	return TRUE
+			traitor_datum.reputation_system.ui_update()
+
+/datum/traitor_reputation_system/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/traitor_reputation_system/ui_status(mob/user, datum/ui_state/state)
+	if(!is_agent_chat_member(user))
+		return UI_CLOSE
+	return UI_INTERACTIVE
+
+/datum/traitor_reputation_system/ui_interact(mob/user, datum/tgui/ui)
+	if(!is_agent_chat_member(user))
+		return
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "AgentChat", "Агентская сеть")
+		ui.open()
+
+/datum/traitor_reputation_system/ui_data(mob/user)
+	if(!is_agent_chat_member(user))
+		return list()
+	var/list/members = list()
+	if(SSticker?.mode)
+		for(var/datum/mind/mind as anything in SSticker.mode.traitors)
+			var/member_ckey = mind?.key ? ckey(mind.key) : null
+			var/datum/antagonist/traitor/traitor_datum = mind?.has_antag_datum(/datum/antagonist/traitor)
+			if(member_ckey in GLOB.traitor_reputation_agent_chat_members && traitor_datum?.reputation_system)
+				members += member_ckey
+	return list(
+		"messages" = GLOB.traitor_reputation_agent_chat_messages.Copy(),
+		"members" = members,
+		"can_send" = has_perk("agent_chat"),
+		"member_ckey" = get_agent_chat_member_ckey(user),
+	)
+
+/datum/traitor_reputation_system/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(!is_agent_chat_member(usr))
+		return TRUE
+	if(action == "send_message")
+		send_agent_chat(usr, params["message"])
+		return TRUE
+	return FALSE
 
 /datum/traitor_reputation_system/proc/activate_comms_blackout(mob/living/user)
 	if(!has_perk("comms_blackout"))
@@ -1011,6 +1101,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"quality_contracts" = quality_contracts,
 		"threat_level" = threat_level,
 		"threat_label" = threat_label,
+		"current_threshold" = current_tier ? current_tier["threshold"] : 0,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
 		"contracts" = contracts,
 		"contract_pool" = contract_pool,
