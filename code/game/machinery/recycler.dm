@@ -138,6 +138,8 @@
 	for(var/obj/item/nommed as anything in nom)
 		if(QDELETED(nommed)) // qdel контейнера раньше по списку удаляет и вложения (почта с письмами)
 			continue
+		if(istype(nommed, /obj/item/mod/control/pre_equipped/protean)) // BLUEMOON EDIT: встроенный МОД Protean — часть живого тела, в переработку не идёт
+			continue
 		recycle_item(nommed)
 	if(nom.len && sound)
 		playsound(src, item_recycle_sound, (50 + nom.len*5), TRUE, nom.len, ignore_walls = (nom.len - 10)) // As a substitute for playing 50 sounds at once.
@@ -149,6 +151,8 @@
 	else // Lets not move a mob to nullspace and qdel it, yes?
 		for(var/i in AM0.contents)
 			var/atom/movable/content = i
+			if(istype(content, /obj/item/mod/control/pre_equipped/protean)) // BLUEMOON EDIT: МОД Protean остаётся на владельце даже под ЭМАГ-переработчиком
+				continue
 			content.moveToNullspace()
 			qdel(content)
 

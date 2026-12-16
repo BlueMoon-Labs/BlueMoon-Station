@@ -998,6 +998,7 @@
 	description = "A painkiller that allows the patient to move at full speed even in bulky objects. Causes drowsiness and eventually unconsciousness in high doses. Overdose will cause a variety of effects, ranging from minor to lethal."
 	reagent_state = LIQUID
 	color = "#A9FBFB"
+	chemical_flags = REAGENT_ALL_PROCESS // BLUEMOON EDIT: обезболиватель должен метаболизироваться и у роботизированных пациентов (Protean, синтетики)
 	metabolization_rate = 0.1
 	overdose_threshold = 20
 	addiction_threshold = 25

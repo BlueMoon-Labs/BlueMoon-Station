@@ -57,7 +57,7 @@
 	return TRUE
 
 /mob/living/carbon/proc/burn_blood(damage_amount)
-	if(damage_amount <= 0 || blood_volume <= 0 || !get_blood_id() || HAS_TRAIT(src, TRAIT_NOBLOOD))
+	if(damage_amount <= 0 || blood_volume <= 0 || !get_blood_id() || HAS_TRAIT(src, TRAIT_NOBLOOD) || isprotean(src)) // BLUEMOON EDIT: наниты Protean не теряют гидравлику от ожогов
 		return
 	// Одна единица фактически полученного ожогового урона выжигает одну единицу крови.
 	blood_volume = max(blood_volume - round(damage_amount), 0)

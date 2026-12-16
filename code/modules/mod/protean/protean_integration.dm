@@ -45,7 +45,10 @@
 	if(slot != ITEM_SLOT_BACK || !isprotean(human))
 		return FALSE
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
-	if(QDELETED(suit) || human.back != suit || item == suit)
+	// Слот спины у Protean занят собственным МОДом на всём пути спавна:
+	// лодаутная сумка уходит внутрь костюма независимо от того, успел ли
+	// аутфит вернуть МОД на спину к моменту выдачи лодаута.
+	if(QDELETED(suit) || item == suit)
 		return FALSE
 	if(!SEND_SIGNAL(suit, COMSIG_TRY_STORAGE_INSERT, item, null, TRUE, TRUE))
 		item.forceMove(suit)
@@ -72,10 +75,16 @@
 	if(backpack)
 		human.temporarilyRemoveItemFromInventory(backpack, force = TRUE)
 	equip_modsuit(human)
+	if(human.back != suit && !QDELETED(suit))
+		suit.forceMove(human)
+		human.equip_to_slot_if_possible(suit, ITEM_SLOT_BACK, disable_warning = TRUE)
 	ADD_TRAIT(suit, TRAIT_NODROP, PROTEAN_TRAIT)
 	if(job_suit)
 		job_suit.forceMove(human)
-		suit.assimilate_modsuit(human, job_suit, TRUE)
+		if(!suit.assimilate_modsuit(human, job_suit, TRUE) && !QDELETED(job_suit))
+			// Поглощение не удалось — прячем чужой МОД внутрь своего костюма,
+			// а не оставляем его невидимо болтаться в содержимом тела.
+			job_suit.forceMove(suit)
 	else if(backpack)
 		qdel(backpack)
 	for(var/atom/movable/item in saved_contents)
