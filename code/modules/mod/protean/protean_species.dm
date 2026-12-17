@@ -4,6 +4,7 @@
 	id = SPECIES_PROTEAN
 	limbs_id = SPECIES_MAMMAL
 	species_category = SPECIES_CATEGORY_ROBOT
+	species_language_holder = /datum/language_holder/protean
 	siemens_coeff = 1.5
 	exotic_bloodtype = "FE"
 	exotic_blood = /datum/reagent/iron
@@ -26,6 +27,35 @@
 		CAN_BE_OPERATED_WITHOUT_PAIN)
 	var/list/abilities = list()
 	var/list/form_abilities = list()
+	// Косметика: скин встроенного МОДа под профессию (темы suit storage юнитов), без изменения темы и характеристик.
+	var/static/list/job_skins = list(
+		"Captain" = "corporate",
+		"Head of Personnel" = "magnate",
+		"Blueshield" = "praetorian",
+		"Chief Engineer" = "advanced",
+		"Research Director" = "research",
+		"Chief Medical Officer" = "rescue",
+		"Head of Security" = "safeguard",
+		"Quartermaster" = "loader",
+		"Station Engineer" = "engineering",
+		"Atmospheric Technician" = "atmospheric",
+		"Medical Doctor" = "medical",
+		"Paramedic" = "medical",
+		"Chemist" = "medical",
+		"Virologist" = "medical",
+		"Psychologist" = "medical",
+		"Brig Physician" = "medical",
+		"Security Officer" = "security",
+		"Warden" = "security",
+		"Detective" = "security",
+		"Peacekeeper" = "security",
+		"Scientist" = "research",
+		"Geneticist" = "research",
+		"Roboticist" = "research",
+		"Vanguard Operative" = "vanguard",
+		"Cargo Technician" = "loader",
+		"Shaft Miner" = "mining",
+	)
 	var/datum/action/protean/busy_action
 	var/static/list/protean_verbs = list(
 		/mob/living/carbon/proc/protean_ui,
@@ -61,6 +91,7 @@
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/reform)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_starvation)
+	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
 	if(human.remote_control == get_protean_modsuit(human))
 		human.remote_control = null
 	var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
@@ -125,7 +156,8 @@
 		stomach.on_damage(damage, damagetype, sharpness)
 
 /datum/species/protean/proc/handle_item(mob/living/carbon/human/target, obj/item/item, mob/living/user)
-	if(user.a_intent == INTENT_HARM)
+	// Себя кормить можно с любым интентом: клик по себе едой — не атака, иначе вместо еды персонаж бьёт сам себя.
+	if(user.a_intent == INTENT_HARM && user != target)
 		return FALSE
 	// Во время операции пациент не ест инструменты хирурга: кабель на этапе
 	// замены проводки, листы на этапе панелей и т.п. должны уйти в операцию.
