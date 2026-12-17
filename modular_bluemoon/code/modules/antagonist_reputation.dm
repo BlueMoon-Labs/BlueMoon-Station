@@ -1967,19 +1967,19 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/obj/item/delivered_item = delivery_item_ref?.resolve()
 	if(!delivered_item || delivered_item.loc != src)
 		return FALSE
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/turf/recovery_turf = delivery_origin_turf_ref?.resolve()
 	if(!recovery_turf || !is_station_level(recovery_turf.z))
 		var/turf/current_turf = get_turf(src)
 		if(current_turf && is_station_level(current_turf.z))
 			recovery_turf = current_turf
 	if(!recovery_turf || !is_station_level(recovery_turf.z))
-		var/datum/traitor_reputation_system/system = system_ref?.resolve()
 		var/datum/antagonist/traitor/owner = system?.get_owner()
 		var/turf/owner_turf = get_turf(owner?.owner?.current)
 		if(owner_turf && is_station_level(owner_turf.z))
 			recovery_turf = owner_turf
 	if(!recovery_turf || !is_station_level(recovery_turf.z))
-		var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 		var/area/dropoff_area = contract?.dropoff_area_ref?.resolve()
 		if(dropoff_area)
 			for(var/turf/open/floor/floor_turf in dropoff_area.contents)
@@ -1991,10 +1991,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		log_game("Капсула InteQ не смогла вернуть принятый груз на станцию.")
 		return FALSE
 	delivered_item.forceMove(recovery_turf)
+	delivery_received = FALSE
+	if(system && contract && (contract in system.active_contracts) && contract.delivery_pod_ref?.resolve() == src)
+		contract.delivery_received = FALSE
+		contract.delivery_pod_ref = null
+		contract.delivery_item_ref = null
+		var/datum/antagonist/traitor/owner = system.get_owner()
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
 	return TRUE
 
 /obj/structure/closet/supplypod/extractionpod/inteq/Destroy()
-	recover_delivered_item()
+	var/delivery_recovered = recover_delivered_item()
 	if(timeout_timer)
 		deltimer(timeout_timer)
 		timeout_timer = null
@@ -2007,10 +2015,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/contract_was_active = system && contract && (contract in system.active_contracts)
-	if(contract?.delivery_pod_ref?.resolve() == src)
+	var/contract_was_linked = contract?.delivery_pod_ref?.resolve() == src
+	if(contract_was_linked)
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
-	if(contract_was_active)
+	if(contract_was_active && contract_was_linked && !delivery_recovered)
 		var/datum/antagonist/traitor/owner = system.get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
