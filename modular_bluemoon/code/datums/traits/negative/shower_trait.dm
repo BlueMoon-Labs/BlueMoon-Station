@@ -163,7 +163,10 @@
 				return
 
 		if(holder.back) // мыться с рюкзаком нельзя
-			return
+			// Встроенный МОД Protean — часть тела: с неактивным собственным костюмом на спине мыться можно.
+			var/obj/item/mod/control/pre_equipped/protean/protean_suit = astype(holder.back, /obj/item/mod/control/pre_equipped/protean)
+			if(!protean_suit || protean_suit.is_active() || protean_suit.get_protean() != holder)
+				return
 
 		if(holder.gloves) // мыться в перчатках нельзя
 			if(!(holder.gloves.type in typesof(/obj/item/clothing/accessory/ring))) // с кольцами можно

@@ -15,6 +15,14 @@
 	var/datum/action/innate/ability/slime_blobform/protean/puddle = locate() in form_abilities
 	return puddle?.is_puddle
 
+// Множитель базового расхода металла по форме: применяется в метаболизме желудка к базовому голоду,
+// а не к metabolism_modifier органа, чтобы не масштабировать стоимость регенерации и не терять фактор при замене желудка.
+/datum/species/protean/proc/get_form_metabolism_factor()
+	if(!is_puddle())
+		return 1
+	var/datum/action/innate/ability/slime_blobform/protean/blobform = locate() in form_abilities
+	return blobform?.beast_state ? PROTEAN_BEAST_METABOLISM_FACTOR : PROTEAN_PUDDLE_METABOLISM_FACTOR
+
 /datum/action/innate/ability/humanoid_customization/protean
 	name = "Изменить тело"
 	desc = "Изменить внешность своего тела."
@@ -35,7 +43,7 @@
 
 /datum/action/innate/ability/slime_blobform/protean
 	name = "Форма лужи"
-	desc = "Превратиться в лужу нанитов или восстановить тело."
+	desc = "Превратиться в лужу нанитов или восстановить тело. В луже: входящий урон снижен на 25%, расход металла вдвое ниже, но руки не работают и скорость низкая. Гуманоидная форма этих эффектов не имеет."
 	background_icon_state = "bg_tech_blue"
 	puddle_icon = PROTEAN_ORGAN_SPRITE
 	puddle_state = PROTEAN_PUDDLE_STATE
@@ -51,6 +59,56 @@
 
 /datum/action/innate/ability/slime_blobform/protean
 	var/beast_state
+	// Какая форма сейчас применена к телу: PROTEAN_FORM_PUDDLE, PROTEAN_FORM_BEAST или null (гуманоид).
+	var/applied_form_state
+
+/datum/action/innate/ability/slime_blobform/protean/Activate()
+	. = ..()
+	apply_form_effects()
+
+/datum/action/innate/ability/slime_blobform/protean/reset_form()
+	var/mob/living/carbon/human/human = owner
+	. = ..()
+	remove_form_effects(human)
+
+// Синхронизирует бафы/дебафы с текущей формой: гуманоид без модификаторов,
+// лужа прочнее и экономнее, зверь быстрее лужи, но уязвимее и прожорливее.
+// Идемпотентно: повторный вызов в той же форме ничего не меняет.
+/datum/action/innate/ability/slime_blobform/protean/proc/apply_form_effects()
+	var/mob/living/carbon/human/human = owner
+	if(!human || QDELETED(human))
+		return
+	var/new_state = !is_puddle ? null : (beast_state ? PROTEAN_FORM_BEAST : PROTEAN_FORM_PUDDLE)
+	if(new_state == applied_form_state)
+		return
+	remove_form_effects(human)
+	applied_form_state = new_state
+	if(!new_state)
+		return
+	if(new_state == PROTEAN_FORM_BEAST)
+		human.physiology.damage_resistance -= PROTEAN_BEAST_DAMAGE_VULNERABILITY
+		human.add_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
+		to_chat(human, span_warning("Форма зверя: вы быстрее лужи, но получаете на [PROTEAN_BEAST_DAMAGE_VULNERABILITY]% больше урона и расходуете металл в полтора раза быстрее."))
+	else
+		human.physiology.damage_resistance += PROTEAN_PUDDLE_DAMAGE_RESISTANCE
+		to_chat(human, span_notice("Форма лужи: входящий урон снижен на [PROTEAN_PUDDLE_DAMAGE_RESISTANCE]%, расход металла вдвое ниже. Руки не работают, скорость низкая."))
+
+/datum/action/innate/ability/slime_blobform/protean/proc/remove_form_effects(mob/living/carbon/human/human)
+	if(!applied_form_state)
+		return
+	var/removed_state = applied_form_state
+	applied_form_state = null
+	if(!human || QDELETED(human))
+		return
+	if(removed_state == PROTEAN_FORM_BEAST)
+		human.physiology.damage_resistance += PROTEAN_BEAST_DAMAGE_VULNERABILITY
+		human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
+	else
+		human.physiology.damage_resistance -= PROTEAN_PUDDLE_DAMAGE_RESISTANCE
+
+/datum/movespeed_modifier/protean_beastform
+	multiplicative_slowdown = -PROTEAN_BEAST_SPEEDUP
+	blacklisted_movetypes = FLYING | FLOATING
 
 /datum/action/innate/ability/slime_blobform/protean/get_puddle_color(mob/living/carbon/human/human)
 	if(beast_state)
@@ -79,6 +137,7 @@
 	tracked_overlay = puddle_overlay
 	human.add_overlay(puddle_overlay)
 	human.update_antag_overlays()
+	apply_form_effects()
 
 /datum/action/innate/ability/slime_blobform/protean/proc/build_puddle_icon()
 	var/icon/animation = icon(PROTEAN_ORGAN_SPRITE, PROTEAN_PUDDLE_STATE)
@@ -102,7 +161,7 @@
 
 /datum/action/innate/ability/protean_beastform
 	name = "Форма зверя"
-	desc = "Выбрать спрайт зверя вместо лужи нанитов, как у ПАИ, или вернуться в лужу."
+	desc = "Выбрать спрайт зверя вместо лужи нанитов, как у ПАИ, или вернуться в лужу. Зверь быстрее лужи, но получает на 25% больше входящего урона и расходует металл в полтора раза быстрее."
 	background_icon_state = "bg_tech_blue"
 	var/static/list/beast_choices = list(
 		"Лужа нанитов" = null,
