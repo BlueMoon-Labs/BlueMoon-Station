@@ -79,6 +79,8 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/song_artist = null
 	var/song_cover = null
 	var/cover_asset_name = null
+	var/cover_asset_url = null
+	var/cover_asset_hash = null
 	/// BPM из metadata.json.
 	var/bpm = 0
 	var/bpm_confidence = 0
@@ -424,6 +426,8 @@ SUBSYSTEM_DEF(jukeboxes)
 		T.metadata_loaded = TRUE
 		T.recompute_play_window()
 
+/client/var/jukebox_cover_sent_key
+
 /datum/controller/subsystem/jukeboxes/proc/get_track_cover_url(datum/track/T, client/C)
 	if(!T?.song_cover)
 		return null
@@ -434,10 +438,22 @@ SUBSYSTEM_DEF(jukeboxes)
 		var/dot_pos = findlasttext(T.song_cover, ".")
 		var/cover_ext = dot_pos ? copytext(T.song_cover, dot_pos) : ".jpg"
 		T.cover_asset_name = "jukebox_cover_[md5(T.song_cover)][cover_ext]"
-		SSassets.transport.register_asset(T.cover_asset_name, file(cover_path))
+		var/cover_hash = null
+		if(copytext(T.song_cover, 1, 6) == "auto_")
+			var/hash_end = findtext(T.song_cover, ".", 6)
+			if(hash_end > 6)
+				cover_hash = copytext(T.song_cover, 6, hash_end)
+		if(!cover_hash)
+			cover_hash = rustg_hash_file(RUSTG_HASH_MD5, cover_path)
+		T.cover_asset_hash = cover_hash || md5(T.song_cover)
+		SSassets.transport.register_asset(T.cover_asset_name, file(cover_path), T.cover_asset_hash)
+		T.cover_asset_url = SSassets.transport.get_asset_url(T.cover_asset_name)
 	if(C)
-		SSassets.transport.send_assets(C, T.cover_asset_name)
-	return SSassets.transport.get_asset_url(T.cover_asset_name)
+		var/sent_key = "[T.cover_asset_name]:[T.cover_asset_hash]"
+		if(C.jukebox_cover_sent_key != sent_key)
+			SSassets.transport.send_assets(C, T.cover_asset_name)
+			C.jukebox_cover_sent_key = sent_key
+	return T.cover_asset_url
 
 /// Creates audio channels for jukeboxes to use, run first to prevent init failing to fill this
 /datum/controller/subsystem/jukeboxes/proc/init_channels()
