@@ -328,7 +328,7 @@ const ReputationDossier = (props) => {
                 <Stack.Item>
                   <Button
                     icon="rotate"
-                    disabled={!profile?.reroll_ready}
+                    disabled={!profile?.reroll_ready || activeActionContracts >= 1}
                     tooltip="Обновить поставочный контракт"
                     onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
                     content="Обновить" />
@@ -449,7 +449,7 @@ const ReputationDossier = (props) => {
           buttons={
             <Button
               icon="rotate"
-              disabled={!profile?.reroll_ready}
+              disabled={!profile?.reroll_ready || activeActionContracts >= 1}
               onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
               content="Обновить пул" />
           }>

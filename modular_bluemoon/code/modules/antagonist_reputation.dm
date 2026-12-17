@@ -174,7 +174,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Скрытый бронежилет детектива", "description" = "Достаньте скрытый бронежилет детектива и передайте его InteQ.", "location" = "Кабинет детектива", "item" = /obj/item/clothing/suit/armor/vest/det_suit, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Револьвер детектива", "description" = "Добудьте служебный револьвер детектива и передайте через дроппод.", "location" = "Кабинет детектива", "item" = /obj/item/gun/ballistic/revolver/detective, "tc" = 3, "rep" = 55, "min_rep" = 0),
 		list("title" = "Дизейблер", "description" = "Изъмите дизейблер из поста безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/energy/disabler, "tc" = 3, "rep" = 55, "min_rep" = 0),
-		list("title" = "Лазерный пистолет", "description" = "Добудьте стандартный лазерный пистолет из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/gun/energy/laser, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Пистолет Enforcer", "description" = "Добудьте служебный пистолет Enforcer офицера безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Флэшбанги", "description" = "Добудьте коробку со светошумовыми гранатами из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/storage/box/flashbangs, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Баллистический шлем", "description" = "Добудьте тактический шлем из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/head/helmet/alt, "tc" = 4, "rep" = 60, "min_rep" = 0),
 
@@ -536,7 +536,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/obj/machinery/telecomms/machine = machine_entry
 		if(QDELETED(machine) || !is_station_level(machine.z))
 			continue
-		if(machine.toggled)
+		if(machine.toggled && !(machine.machine_stat & (BROKEN|NOPOWER)))
 			disabled += machine
 	if(!length(disabled))
 		return FALSE
@@ -561,7 +561,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/on_comms_machine_manual_toggle(datum/source, mob/user, new_state)
 	SIGNAL_HANDLER
 	disabled_comms_machines -= source
-	UnregisterSignals(source, list(
+	UnregisterSignal(source, list(
 		COMSIG_TELECOMMS_MANUAL_TOGGLE,
 		COMSIG_MACHINERY_POWER_LOST,
 		COMSIG_MACHINERY_BROKEN,
@@ -570,7 +570,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/on_comms_machine_failure(datum/source)
 	SIGNAL_HANDLER
 	disabled_comms_machines -= source
-	UnregisterSignals(source, list(
+	UnregisterSignal(source, list(
 		COMSIG_MACHINERY_POWER_LOST,
 		COMSIG_MACHINERY_BROKEN,
 	))
@@ -583,7 +583,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/obj/machinery/telecomms/machine = machine_entry
 		if(QDELETED(machine))
 			continue
-		UnregisterSignals(machine, list(
+		UnregisterSignal(machine, list(
 			COMSIG_TELECOMMS_MANUAL_TOGGLE,
 			COMSIG_MACHINERY_POWER_LOST,
 			COMSIG_MACHINERY_BROKEN,
@@ -1166,6 +1166,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/reroll_contract()
 	if(world.time < next_reroll)
 		return FALSE
+	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
+		if(active_contract.contract_type != "item_retrieval" && active_contract.contract_type != "pvp_contract")
+			return FALSE
 	next_reroll = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
 	generate_contract_set()
 	generate_action_contract_pool()

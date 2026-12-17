@@ -175,11 +175,10 @@
 		remote_msgs.Cut(1, trim_count + 1)
 		remote_msgs_trimmed += trim_count
 
-/// Пишет дистанционное управление дверью (пульты, ИИ, борги, NTOS) во все серверы
-/// сообщений — для вкладки "Remote Logs" в Message Monitor Console.
+// Пишет дистанционное управление дверью (пульты, ИИ, борги, NTOS) во все серверы
+// сообщений — для вкладки "Remote Logs" в Message Monitor Console. Аудит сохраняется
+// и при выключенной связи, чтобы отключение сервера не скрывало уже совершённые действия.
 /obj/machinery/telecomms/message_server/proc/log_remote_door(mob/user, obj/machinery/door/door, action, device)
-	if(!toggled)
-		return
 	remote_msgs += new /datum/data_remote_msg(user?.real_name || user?.name || "Unspecified", "[action] [door.name]", xyz_coords(user), TIME_STAMP("hh:mm:ss", FALSE), device)
 	trim_remote_msgs()
 
