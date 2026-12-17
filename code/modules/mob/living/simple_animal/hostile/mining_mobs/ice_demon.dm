@@ -49,6 +49,8 @@
 	temperature = -75
 
 /mob/living/simple_animal/hostile/asteroid/ice_demon/OpenFire()
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return
 	if(teleport_distance <= 0)
 		return ..()
 	var/list/possible_ends = list()
