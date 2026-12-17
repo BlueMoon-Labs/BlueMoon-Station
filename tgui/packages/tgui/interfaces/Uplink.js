@@ -391,7 +391,7 @@ const ReputationDossier = (props) => {
                                   : 'Вызвать дроппод'
                             } />
                         </Stack.Item>
-                        {!!contract.delivery_pending && !contract.delivery_received && (
+                        {!contract.delivery_received && (contract.contract_type === 'steal_item' || !!contract.delivery_pending) && (
                           <Stack.Item>
                             <Button
                               icon="xmark"
@@ -400,7 +400,7 @@ const ReputationDossier = (props) => {
                                 subaction: 'decline_delivery',
                                 contract_id: contract.contract_id,
                               })}
-                              content="Отмена" />
+                              content={contract.delivery_pending ? 'Отмена' : 'Отказаться'} />
                           </Stack.Item>
                         )}
                       </Stack>

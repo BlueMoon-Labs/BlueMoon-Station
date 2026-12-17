@@ -17,6 +17,7 @@
 	var/target_role
 	var/datum/weakref/required_item_ref
 	var/datum/weakref/delivery_item_ref
+	var/delivery_received = FALSE
 	var/datum/weakref/dropoff_area_ref
 	var/datum/weakref/delivery_pod_ref
 	var/datum/weakref/delivery_landing_zone_ref
@@ -174,7 +175,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Скрытый бронежилет детектива", "description" = "Достаньте скрытый бронежилет детектива и передайте его InteQ.", "location" = "Кабинет детектива", "item" = /obj/item/clothing/suit/armor/vest/det_suit, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Револьвер детектива", "description" = "Добудьте служебный револьвер детектива и передайте через дроппод.", "location" = "Кабинет детектива", "item" = /obj/item/gun/ballistic/revolver/detective, "tc" = 3, "rep" = 55, "min_rep" = 0),
 		list("title" = "Дизейблер", "description" = "Изъмите дизейблер из поста безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/energy/disabler, "tc" = 3, "rep" = 55, "min_rep" = 0),
-		list("title" = "Пистолет Enforcer", "description" = "Добудьте служебный пистолет Enforcer офицера безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, "tc" = 3, "rep" = 50, "min_rep" = 0),
+		list("title" = "Пистолет Enforcer", "description" = "Добудьте служебный пистолет Enforcer офицера безопасности и передайте InteQ.", "location" = "Пост безопасности", "item" = /obj/item/gun/ballistic/automatic/pistol/enforcer, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Флэшбанги", "description" = "Добудьте коробку со светошумовыми гранатами из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/storage/box/flashbangs, "tc" = 3, "rep" = 50, "min_rep" = 0),
 		list("title" = "Баллистический шлем", "description" = "Добудьте тактический шлем из оружейной и передайте InteQ.", "location" = "Оружейная", "item" = /obj/item/clothing/head/helmet/alt, "tc" = 4, "rep" = 60, "min_rep" = 0),
 
@@ -543,10 +544,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	disabled_comms_machines = disabled
 	for(var/obj/machinery/telecomms/machine as anything in disabled_comms_machines)
 		RegisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE, PROC_REF(on_comms_machine_manual_toggle))
-		RegisterSignals(machine, list(
-			COMSIG_MACHINERY_POWER_LOST,
-			COMSIG_MACHINERY_BROKEN,
-		), PROC_REF(on_comms_machine_failure))
+		if(istype(machine, /obj/machinery/telecomms/message_server))
+			RegisterSignal(machine, COMSIG_MESSAGE_SERVER_PROCESS_FAILURE, PROC_REF(on_comms_machine_failure))
 	comms_restore_timer = addtimer(CALLBACK(src, PROC_REF(restore_comms)), 90 SECONDS, TIMER_STOPPABLE)
 	next_comms_perk = world.time + TRAITOR_REPUTATION_COMMS_COOLDOWN
 	for(var/obj/machinery/telecomms/machine as anything in disabled_comms_machines)
@@ -563,18 +562,13 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	disabled_comms_machines -= source
 	UnregisterSignal(source, list(
 		COMSIG_TELECOMMS_MANUAL_TOGGLE,
-		COMSIG_MACHINERY_POWER_LOST,
-		COMSIG_MACHINERY_BROKEN,
+		COMSIG_MESSAGE_SERVER_PROCESS_FAILURE,
 	))
 
 /datum/traitor_reputation_system/proc/on_comms_machine_failure(datum/source)
 	SIGNAL_HANDLER
 	disabled_comms_machines -= source
-	UnregisterSignal(source, list(
-		COMSIG_MACHINERY_POWER_LOST,
-		COMSIG_MACHINERY_BROKEN,
-	))
-	UnregisterSignal(source, COMSIG_TELECOMMS_MANUAL_TOGGLE)
+	UnregisterSignal(source, list(COMSIG_MESSAGE_SERVER_PROCESS_FAILURE, COMSIG_TELECOMMS_MANUAL_TOGGLE))
 
 /datum/traitor_reputation_system/proc/restore_comms()
 	for(var/machine_entry as anything in disabled_comms_machines)
@@ -585,9 +579,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			continue
 		UnregisterSignal(machine, list(
 			COMSIG_TELECOMMS_MANUAL_TOGGLE,
-			COMSIG_MACHINERY_POWER_LOST,
-			COMSIG_MACHINERY_BROKEN,
+			COMSIG_MESSAGE_SERVER_PROCESS_FAILURE,
 		))
+		if(machine.machine_stat & (BROKEN|NOPOWER))
+			continue
 		machine.toggled = TRUE
 		machine.update_power()
 	disabled_comms_machines = null
@@ -739,6 +734,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_system/proc/generate_next_item_contract()
 	next_item_contract_timer = null
+	next_item_contract = 0
 	if(QDELETED(src))
 		return
 	var/list/template = pick_available_contract_template()
@@ -872,16 +868,19 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
 		if(contract.contract_id != contract_id || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item"))
 			continue
+		if(contract.delivery_received)
+			to_chat(user, span_warning("Груз уже принят; отменить контракт нельзя."))
+			return FALSE
 		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
 		if(!pod)
-			// Капсула ушла пустой и уже удалилась — контракт завис, чистим его.
+			// Без действующей капсулы снимаем контракт, в том числе если предмет утрачен.
 			active_contracts -= contract
 			var/datum/tracker = contract.tracker_ref?.resolve()
 			if(tracker)
 				qdel(tracker)
 			contract.tracker_ref = null
 			qdel(contract)
-			to_chat(user, span_notice("Капсула уже ушла. Контракт снят."))
+			to_chat(user, span_notice("Контракт снят."))
 			if(owner.uplink)
 				SStgui.update_uis(owner.uplink)
 			return TRUE
@@ -1169,6 +1168,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	for(var/datum/traitor_reputation_contract/active_contract as anything in active_contracts)
 		if(active_contract.contract_type != "item_retrieval" && active_contract.contract_type != "pvp_contract")
 			return FALSE
+	if(next_item_contract_timer)
+		deltimer(next_item_contract_timer)
+		next_item_contract_timer = null
+	next_item_contract = 0
 	next_reroll = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
 	generate_contract_set()
 	generate_action_contract_pool()
@@ -1309,6 +1312,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		earned_tc += tc_reward
 	active_contracts -= contract
 	if(contract.contract_type == "item_retrieval")
+		if(next_item_contract_timer)
+			deltimer(next_item_contract_timer)
 		next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
 		next_item_contract_timer = addtimer(CALLBACK(src, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
 	else
@@ -1378,7 +1383,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			"quality_grade" = contract.quality_grade,
 			"can_call_drop_pod" = can_call_delivery_pod(user, contract),
 			"delivery_pending" = pod_inbound,
-			"delivery_received" = !!delivery_pod?.delivery_received,
+			"delivery_received" = contract.delivery_received || !!delivery_pod?.delivery_received,
 		))
 	for(var/datum/traitor_reputation_contract/contract as anything in src.contract_pool)
 		contract_pool += list(list(
@@ -2053,6 +2058,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		reject_contents(item)
 		return
 	delivery_received = TRUE
+	contract.delivery_received = TRUE
 	if(timeout_timer)
 		deltimer(timeout_timer)
 		timeout_timer = null
@@ -2282,8 +2288,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(analyzed)
 		to_chat(user, span_warning("Консоль занята: анализ этой улики уже выполнен."))
 		return DISCARD_LAST_ACTION
-	var/datum/job/user_job = ishuman(user) ? SSjob.GetJob(user.mind?.assigned_role) : null
-	if(!user_job || !(ACCESS_SECURITY in user_job.access || ACCESS_FORENSICS_LOCKERS in user_job.access))
+	if(!ishuman(user))
+		to_chat(user, span_warning("Анализ следственных улик InteQ доступен только сотрудникам службы безопасности с действующим удостоверением."))
+		return DISCARD_LAST_ACTION
+	var/mob/living/carbon/human/human_user = user
+	var/list/user_access = human_user.get_active_held_item()?.GetAccess()
+	if(!user_access || !(ACCESS_SECURITY in user_access))
+		user_access = human_user.wear_id?.GetAccess()
+	if(!user_access || !(ACCESS_SECURITY in user_access))
+		user_access = human_user.wear_neck?.GetAccess()
+	if(!user_access || !(ACCESS_SECURITY in user_access))
 		to_chat(user, span_warning("Анализ следственных улик InteQ доступен только сотрудникам службы безопасности."))
 		return DISCARD_LAST_ACTION
 	if(!analyze_evidence(user))

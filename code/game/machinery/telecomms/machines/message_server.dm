@@ -123,8 +123,10 @@
 	return newKey
 
 /obj/machinery/telecomms/message_server/process()
-	if(toggled && (machine_stat & (BROKEN|NOPOWER)))
-		toggled = FALSE
+	if(machine_stat & (BROKEN|NOPOWER))
+		if(toggled)
+			toggled = FALSE
+		SEND_SIGNAL(src, COMSIG_MESSAGE_SERVER_PROCESS_FAILURE)
 	update_icon()
 
 /obj/machinery/telecomms/message_server/receive_information(datum/signal/subspace/pda/signal, obj/machinery/telecomms/machine_from)

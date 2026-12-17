@@ -537,6 +537,8 @@
 #define COMSIG_MACHINERY_BROKEN "machinery_broken"
 // При ручном переключении телекоммуникационной машины: (mob/user, new_state)
 #define COMSIG_TELECOMMS_MANUAL_TOGGLE "telecomms_manual_toggle"
+/// При обработке сервера сообщений обнаружена поломка или потеря питания.
+#define COMSIG_MESSAGE_SERVER_PROCESS_FAILURE "message_server_process_failure"
 ///from /obj/machinery/door/airlock/proc/unbolt(): ()
 #define COMSIG_AIRLOCK_UNBOLTED "airlock_unbolted"
 
