@@ -47,6 +47,7 @@
 		return
 	receiver.SetStun(0)
 	RegisterSignal(receiver, COMSIG_LIVING_DEATH, PROC_REF(on_owner_death))
+	RegisterSignal(receiver, COMSIG_LIVING_REVIVE, PROC_REF(on_owner_revive))
 	RegisterSignal(receiver, COMSIG_MOVABLE_MOVED, PROC_REF(on_owner_moved))
 	RegisterSignal(receiver, COMSIG_PROTEAN_LIMB_ATTACHED, PROC_REF(on_limb_attached))
 	RegisterSignal(receiver, COMSIG_MOB_GHOSTIZE, PROC_REF(on_owner_dnr))
@@ -80,7 +81,7 @@
 		brain_owner.remote_control = null
 	if(isprotean(brain_owner) && !QDELING(brain_owner) && !special)
 		brain_owner.Stun(INFINITY, ignore_canstun = TRUE)
-	UnregisterSignal(brain_owner, list(COMSIG_LIVING_DEATH, COMSIG_MOVABLE_MOVED, COMSIG_PROTEAN_LIMB_ATTACHED, COMSIG_MOB_GHOSTIZE))
+	UnregisterSignal(brain_owner, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_REVIVE, COMSIG_MOVABLE_MOVED, COMSIG_PROTEAN_LIMB_ATTACHED, COMSIG_MOB_GHOSTIZE))
 
 /obj/item/organ/brain/protean/proc/on_owner_dnr(mob/living/source, can_reenter)
 	SIGNAL_HANDLER
@@ -118,6 +119,18 @@
 		var/list/value = limb.vars[visual_var]
 		data[visual_var] = islist(value) ? value.Copy() : value
 	return data
+
+// Обычный revive (дефибриллятор, админское оживление) не знает про кастомный флаг dead:
+// без сброса здесь тело живо, но мозг всё ещё мёртв — действия недоступны и из костюма не выйти.
+/obj/item/organ/brain/protean/proc/on_owner_revive(mob/living/source)
+	SIGNAL_HANDLER
+	if(!dead)
+		return
+	dead = FALSE
+	deltimer(revive_timer_id)
+	revive_timer_id = null
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	suit?.set_distress_signal(FALSE)
 
 /obj/item/organ/brain/protean/proc/on_owner_death(mob/living/source, gibbed)
 	SIGNAL_HANDLER
