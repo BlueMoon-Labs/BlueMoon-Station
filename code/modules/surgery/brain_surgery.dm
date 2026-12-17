@@ -29,7 +29,7 @@
 
 /datum/surgery/brain_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
 	var/obj/item/organ/brain/B = target.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!B || istype(B, /obj/item/organ/brain/ipc))
+	if(!B || istype(B, /obj/item/organ/brain/ipc) || istype(B, /obj/item/organ/brain/protean))
 		return FALSE
 	return TRUE
 
