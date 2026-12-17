@@ -34,7 +34,8 @@
 /obj/item/choice_beacon/fauna
 	name = "маяк призыва фауны"
 	desc = "Одноразовый маяк: призывает пацифицированную фауну. Существо ручное и не наносит урона, а на крупном можно кататься."
-	icon_state = "gangtool-green"
+	icon = 'modular_bluemoon/icons/obj/fauna_beacons.dmi'
+	icon_state = "fauna_beacon_space"
 	/// Список доступной фауны: отображаемое имя -> тип существа
 	var/list/fauna_list = list()
 
@@ -51,6 +52,7 @@
 
 /obj/item/choice_beacon/fauna/space
 	name = "маяк призыва: фауна космоса"
+	icon_state = "fauna_beacon_space"
 	desc = "Одноразовый маяк. Призывает пацифицированную космическую фауну: ручную, неопасную и без урона. Людей, боссов и огромных тварей не призывает."
 	fauna_list = list(
 		"Космический карп" = /mob/living/simple_animal/hostile/carp,
@@ -68,6 +70,7 @@
 /// привязан к своей цели и без неё самоуничтожается.
 /obj/item/choice_beacon/fauna/lavaland
 	name = "маяк призыва: фауна Лавленда"
+	icon_state = "fauna_beacon_lavaland"
 	desc = "Одноразовый маяк. Призывает пацифицированную фауну Лавленда: ручную, неопасную и без урона. Тендрилов, боссов и людей не призывает. На голиафе можно кататься."
 	fauna_list = list(
 		"Золотогриб" = /mob/living/simple_animal/hostile/asteroid/goldgrub,
