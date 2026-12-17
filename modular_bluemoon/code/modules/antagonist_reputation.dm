@@ -2272,8 +2272,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return system && system.quality_contracts >= target_amount && system.quality_score >= 85 * system.quality_contracts
 
 
-// Уликой по консоли мониторинга — attack_obj перехватывает удар до базового
-// attack_obj, запускает анализ, удаляет улику и даёт подсказку в рацию.
+// Уликой по консоли мониторинга экипажа — attack_obj перехватывает удар улики по консоли.
 /obj/item/traitor_reputation_evidence/attack_obj(obj/O, mob/living/user)
 	if(!istype(O, /obj/machinery/computer/crew))
 		return ..()
@@ -2297,24 +2296,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(QDELETED(console) || QDELETED(src) || (console.machine_stat & (BROKEN|NOPOWER)))
 		return DISCARD_LAST_ACTION
 	if(analyzed)
-		to_chat(user, span_warning("Консоль занята: анализ этой улики уже выполнен."))
+		to_chat(user, span_warning("Анализ этой улики уже выполнен."))
 		return DISCARD_LAST_ACTION
-	if(!ishuman(user))
-		to_chat(user, span_warning("Анализ следственных улик InteQ доступен только сотрудникам службы безопасности с действующим удостоверением."))
-		return DISCARD_LAST_ACTION
-	var/mob/living/carbon/human/human_user = user
-	var/list/user_access = human_user.get_active_held_item()?.GetAccess()
-	if(!user_access || !(ACCESS_SECURITY in user_access))
-		user_access = human_user.wear_id?.GetAccess()
-	if(!user_access || !(ACCESS_SECURITY in user_access))
-		user_access = human_user.wear_neck?.GetAccess()
-	if(!user_access || !(ACCESS_SECURITY in user_access))
-		to_chat(user, span_warning("Анализ следственных улик InteQ доступен только сотрудникам службы безопасности."))
-		return DISCARD_LAST_ACTION
-	if(!analyze_evidence(user))
-		return DISCARD_LAST_ACTION
-	// Не передаём результаты анализа в общий медицинский канал.
-	if(!QDELETED(src))
-		console.radioAnnounce("Криминалистический анализ улики завершён.")
-		qdel(src)
+	analyze_evidence(user)
 	return DISCARD_LAST_ACTION
