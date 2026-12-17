@@ -223,6 +223,19 @@
 		if(istype(headset) && headset.amplified_frequencies && (frequency in headset.amplified_frequencies) && ismob(headset.loc) && (headset.loc in radio_hearers))
 			LAZYOR(amplified_receivers, headset.loc)
 
+	// Воображаемый друг слышит гарнитуру владельца: у гарнитуры canhear_range = 0,
+	// и на её тайле друг обычно не стоит, хотя сидит буквально в голове владельца.
+	var/list/friend_hearers
+	for(var/mob/hearer in receive)
+		if(!iscarbon(hearer))
+			continue
+		var/mob/living/carbon/carbon_hearer = hearer
+		var/datum/brain_trauma/special/imaginary_friend/trauma = carbon_hearer.has_trauma_type(/datum/brain_trauma/special/imaginary_friend, TRAUMA_RESILIENCE_ABSOLUTE)
+		if(trauma?.friend && !QDELETED(trauma.friend))
+			LAZYADD(friend_hearers, trauma.friend)
+	if(friend_hearers)
+		receive |= friend_hearers
+
 	// Cut out mobs with clients who are admins and have radio chatter disabled.
 	for(var/mob/R in receive)
 		if (R.client && R.client.holder && !(R.client.prefs.chat_toggles & CHAT_RADIO))
