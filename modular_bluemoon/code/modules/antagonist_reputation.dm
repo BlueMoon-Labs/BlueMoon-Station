@@ -1308,9 +1308,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		agent = user
 	var/datum/weakref/system_weakref = WEAKREF(src)
 	var/datum/weakref/agent_weakref = agent ? WEAKREF(agent) : null
-	var/datum/weakref/turf_weakref = evidence_turf ? WEAKREF(evidence_turf) : null
+
 	var/saved_title = contract.title
-	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, system_weakref, agent_weakref, turf_weakref, saved_title), 1 MINUTES)
+	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, system_weakref, agent_weakref, evidence_turf?.x, evidence_turf?.y, evidence_turf?.z, saved_title), 1 MINUTES)
 	if(owner?.uplink)
 		owner.uplink.telecrystals += tc_reward
 		earned_tc += tc_reward
@@ -1685,9 +1685,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		// Улика появляется с задержкой — агент успевает покинуть место.
 		var/datum/weakref/sys_ref = WEAKREF(system)
 		var/datum/weakref/mob_ref = WEAKREF(owner_mob)
-		var/datum/weakref/turf_ref = evidence_turf ? WEAKREF(evidence_turf) : null
+
 		var/saved_title = contract.title
-		addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, turf_ref, saved_title), 1 MINUTES)
+		addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, evidence_turf?.x, evidence_turf?.y, evidence_turf?.z, saved_title), 1 MINUTES)
 	qdel(contract)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -1921,9 +1921,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	// Улика появляется с задержкой — агент успевает уйти с места.
 	var/datum/weakref/sys_ref = WEAKREF(system)
 	var/datum/weakref/mob_ref = owner_mob ? WEAKREF(owner_mob) : null
-	var/datum/weakref/turf_ref = event_turf ? WEAKREF(event_turf) : null
+
 	var/saved_title = contract.title
-	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, turf_ref, saved_title), 1 MINUTES)
+	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, event_turf?.x, event_turf?.y, event_turf?.z, saved_title), 1 MINUTES)
 	qdel(contract)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -2324,8 +2324,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 // ���������� ����� ����� InteQ � ���������� ����� 1 ������ ����� ���������� ���������.
 // � ����� ������� contract � system ����� ���� ��� �������, ������� ��������� ������ weakref-�.
-/proc/spawn_inteq_evidence_delayed(datum/weakref/system_ref, datum/weakref/agent_ref, datum/weakref/turf_ref, event_title)
-	var/turf/spawn_turf = turf_ref?.resolve()
+/proc/spawn_inteq_evidence_delayed(datum/weakref/system_ref, datum/weakref/agent_ref, spawn_x, spawn_y, spawn_z, event_title)
+	// Координаты turf передаём явно — ChangeTurf заменяет объект и weakref протухает.
+	var/turf/spawn_turf = locate(spawn_x, spawn_y, spawn_z)
 	if(!spawn_turf || !isturf(spawn_turf) || !is_station_level(spawn_turf.z))
 		return
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
