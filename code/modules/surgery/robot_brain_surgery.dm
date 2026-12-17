@@ -22,7 +22,7 @@
 
 /datum/surgery/robot_brain_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
 	var/obj/item/organ/brain/B = target.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!B || !istype(B, /obj/item/organ/brain/ipc)) //No cheating!
+	if(!B || !(istype(B, /obj/item/organ/brain/ipc) || istype(B, /obj/item/organ/brain/protean))) //No cheating!
 		return FALSE
 	return TRUE
 
