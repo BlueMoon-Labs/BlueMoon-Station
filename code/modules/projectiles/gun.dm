@@ -30,6 +30,8 @@
 	var/can_suppress = FALSE
 	var/can_unsuppress = TRUE
 	var/recoil = 0						//boom boom shake the room
+	/// Сила отбрасывания цели при выстреле в упор, в тайлах
+	var/pb_knockback = 0
 	var/clumsy_check = TRUE
 	var/obj/item/ammo_casing/chambered = null
 	trigger_guard = TRIGGER_GUARD_NORMAL	//trigger guard on the weapon, hulks can't fire them with their big meaty fingers
@@ -311,7 +313,35 @@
 			else
 				user.visible_message("<span class='danger'>[user] стреляет из [src]!</span>", null, null, COMBAT_MESSAGE_RANGE)
 
+	if(pointblank && isliving(pbtarget))
+		apply_pointblank_knockback(pbtarget, user)
+
 	muzzle_smoke_fx(user, pbtarget)
+
+/obj/item/gun/proc/apply_pointblank_knockback(mob/living/victim, mob/living/user)
+	if(pb_knockback <= 0 || QDELETED(victim) || !isturf(victim.loc))
+		return
+	var/obj/item/ammo_casing/casing = chambered
+	// Отбрасывают только дробовые патроны с несколькими пулями, одиночные слаги не откидывают
+	if(!casing || casing.pellets <= 1)
+		return
+	var/knockback_dir = user ? get_dir(user, victim) : 0
+	if(!knockback_dir)
+		knockback_dir = user?.dir || victim.dir
+	if(!knockback_dir)
+		return
+	var/atom/throw_target = get_edge_target_turf(victim, knockback_dir)
+	if(!throw_target)
+		return
+	RegisterSignal(victim, COMSIG_MOVABLE_IMPACT, PROC_REF(on_pointblank_wall_impact))
+	if(!victim.safe_throw_at(throw_target, pb_knockback, 2))
+		UnregisterSignal(victim, COMSIG_MOVABLE_IMPACT)
+
+/obj/item/gun/proc/on_pointblank_wall_impact(mob/living/source, atom/hit_atom, datum/thrownthing/throwingdatum)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_MOVABLE_IMPACT)
+	if(!QDELETED(source) && hit_atom?.density && isturf(hit_atom))
+		source.Stun(1 SECONDS)
 
 /obj/item/gun/proc/muzzle_smoke_fx(mob/living/user, mob/pbtarget)
 	if(!(gun_flags & GUN_SMOKE_PARTICLES))

@@ -551,7 +551,7 @@
 	if(only_robotic && !is_robotic_limb()) //This makes organic limbs not heal when the proc is in Robotic mode.
 		return
 
-	if(only_organic && !is_organic_limb(FALSE)) //This makes robolimbs and hybridlimbs not healable by chems.
+	if(only_organic && !is_organic_limb(FALSE) && !GetComponent(/datum/component/protean_limb)) //This makes robolimbs and hybridlimbs not healable by chems. // BLUEMOON EDIT: конечности Protean лечат химией вместе с органикой
 		return
 
 	var/brute_was = brute_dam

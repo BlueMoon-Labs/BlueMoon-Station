@@ -8,6 +8,7 @@
 	theme = /datum/mod_theme/protean
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo)
 	var/modlocked = FALSE
 	COOLDOWN_DECLARE(movement_cooldown)
@@ -19,6 +20,7 @@
 
 /obj/item/mod/control/pre_equipped/protean/Initialize(mapload, new_theme, new_skin)
 	. = ..()
+	resistance_flags |= INDESTRUCTIBLE // тема перезаписывает флаги при setup_theme, возвращаем защиту корпуса
 	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 	AddElement(/datum/element/strippable/protean, GLOB.strippable_human_items)
 
@@ -29,12 +31,25 @@
 		if(human.remote_control == src)
 			human.remote_control = null
 		if(human.loc == src)
-			human.forceMove(drop_location())
-			human.SetStun(0)
 			var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 			if(istype(brain))
 				brain.set_transform_traits(FALSE)
+			human.forceMove(drop_location())
+			human.SetStun(0)
+			// Свёрнутый Protean не переживает уничтожение своего корпуса:
+			// наниты внутри разлетаются вместе с костюмом, а не выбрасываются живыми.
+			if(istype(brain) && !brain.dead)
+				brain.dead = TRUE
+				qdel(human.getorganslot(ORGAN_SLOT_STOMACH))
+				human.visible_message(span_warning("[human] разлетается облаком нанитов вместе с уничтоженным корпусом!"))
+				human.death()
 		set_protean_modsuit(human, null)
+		// Живой Protean вне костюма восстанавливает корпус из наномассы:
+		// МОД нельзя навсегда потерять уничтожением слота сумки.
+		var/obj/item/organ/brain/protean/live_brain = human.getorganslot(ORGAN_SLOT_BRAIN)
+		if(!QDELING(human) && human.stat != DEAD && isprotean(human) && istype(live_brain) && !live_brain.dead)
+			var/datum/species/protean/species = human.dna?.species
+			species?.equip_modsuit(human)
 	var/obj/item/mod/control/other = release_stored_modsuit()
 	other?.forceMove(drop_location())
 	for(var/obj/item/mod/module/module in take_cached_modules())
@@ -181,7 +196,9 @@
 	remove_hardlight()
 	QDEL_NULL(hardlight_effect)
 	theme = new_theme
+	visual_skin = null // косметический скин профессии не должен перекрывать новую тему
 	theme.setup_theme(src, new_skin)
+	resistance_flags |= INDESTRUCTIBLE // смена темы снова перезаписала флаги частей
 	for(var/obj/item/mod/module/armor/plate in armor_modules)
 		if(theme.compatible_with_armor_modules)
 			install(plate)

@@ -112,6 +112,9 @@
 	if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
 		if(R.chemical_flags & REAGENT_ROBOTIC_PROCESS)
 			return FALSE
+		// BLUEMOON EDIT: Protean лечат обычные лекарства, как органиков (конечности у него гибридные)
+		if(isprotean(owner) && istype(R, /datum/reagent/medicine))
+			return FALSE
 		// Биогенератор даёт синтетику полноценное пищеварение: еда метаболизируется как у органиков.
 		if(istype(R, /datum/reagent/consumable) && !HAS_TRAIT(owner, TRAIT_NO_PROCESS_FOOD))
 			if(istype(owner.getorganslot(ORGAN_SLOT_STOMACH), /obj/item/organ/stomach/ipc/biogenerator))

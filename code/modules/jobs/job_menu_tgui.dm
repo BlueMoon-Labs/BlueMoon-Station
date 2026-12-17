@@ -63,6 +63,14 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 		job_menu = new(JOB_MENU_PREFS, src)
 	job_menu.ui_interact(user)
 
+// В обоих меню отключено автообновление, а доступ к профессиям может измениться при открытом окне.
+/client/proc/refresh_job_menus()
+	if(!QDELETED(prefs?.job_menu))
+		SStgui.update_uis(prefs.job_menu)
+	var/mob/dead/new_player/lobby_player = src?.mob
+	if(istype(lobby_player) && !QDELETED(lobby_player.job_menu))
+		SStgui.update_uis(lobby_player.job_menu)
+
 // Основные стейты для УИ, подсасывает старые значения не меняя их
 /datum/job_menu/ui_state(mob/user)
 	switch(mode)

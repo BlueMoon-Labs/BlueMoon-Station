@@ -316,7 +316,7 @@
 	melee = 60
 	bullet = 50
 	laser = 30
-	energy = 25
+	energy = 50
 	bomb = 30
 	bio = 100
 	rad = 50

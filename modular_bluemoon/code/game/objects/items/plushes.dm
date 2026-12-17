@@ -21,6 +21,16 @@
 	icon_state = "snow_leopard"
 	item_state = "snow_leopard"
 
+/obj/item/toy/plush/bm/black_fox
+	name = "Плюшевый Кицуне"
+	desc = "Soft to touch"
+	icon_state = "black_fox"
+	item_state = "black_fox"
+	squeak_override = list(
+		'sound/fox/Voice/fox_trill.ogg' = 1,
+		'sound/fox/Voice/fox_trill_2.ogg' = 1
+	)
+
 /obj/item/toy/plush/bm/velvet_moth
 	name = "Velvet Moth Plushie"
 	desc = "Пушистая ночная моль с загнутыми усиками. На тёмных бархатных крыльях вышиты алые полоски и две крошечные луны."
