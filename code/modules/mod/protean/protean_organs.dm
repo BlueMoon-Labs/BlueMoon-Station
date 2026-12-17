@@ -56,8 +56,8 @@
 	icon_state = "refactory"
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
-	var/metal_max = 10
-	var/metal = 10
+	var/metal_max = PROTEAN_METAL_MAX
+	var/metal = PROTEAN_METAL_MAX
 	var/metabolism_modifier = 1
 	var/feeding_time = 1 SECONDS
 	COOLDOWN_DECLARE(starving_message)
@@ -65,7 +65,7 @@
 
 /obj/item/organ/stomach/protean/Initialize(mapload)
 	. = ..()
-	metal = rand(10 / 2, 10)
+	metal = rand(metal_max / 2, metal_max)
 
 /obj/item/organ/stomach/protean/Insert(mob/living/carbon/receiver, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
@@ -99,7 +99,7 @@
 	var/hunger = metabolism_modifier
 	if(metal > PROTEAN_REGEN_THRESHOLD)
 		hunger = regenerate_mass(seconds_per_tick, hunger)
-	metal = max(0, metal - 10 / PROTEAN_METABOLISM_RATE * hunger * seconds_per_tick)
+	metal = max(0, metal - metal_max / PROTEAN_METABOLISM_RATE * hunger * seconds_per_tick)
 
 /obj/item/organ/stomach/protean/proc/regenerate_mass(seconds_per_tick, hunger)
 	if(seconds_per_tick <= 0)
@@ -134,12 +134,9 @@
 /obj/item/organ/stomach/protean/proc/on_damage(damage, damage_type, sharpness)
 	if(damage <= 0)
 		return
+	// Живые наниты не кровоточат гидравликой: раны на них не накладываются,
+	// регенерация просто уходит на восстановление после паузы.
 	COOLDOWN_START(src, damage_delay, PROTEAN_REGEN_TIME)
-	if(damage_type != BRUTE || !sharpness || !owner || owner.stat == DEAD)
-		return
-	owner.blood_volume = max(0, owner.blood_volume - damage * PROTEAN_BLEED_FACTOR)
-	if(damage >= PROTEAN_SPRAY_DAMAGE)
-		owner.spray_blood(pick(GLOB.cardinals), clamp(round(damage / PROTEAN_SPRAY_DIVISOR), 1, PROTEAN_SPRAY_MAX))
 
 /obj/item/organ/stomach/protean/proc/get_resource_nutrition(obj/item/stack/resource)
 	if(!istype(resource) || QDELETED(resource) || resource.is_cyborg || resource.get_amount() <= 0)

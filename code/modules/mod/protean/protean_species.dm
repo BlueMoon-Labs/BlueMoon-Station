@@ -22,7 +22,8 @@
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	inherent_traits = list(TRAIT_NOBREATH, TRAIT_NOHUNGER, TRAIT_NOTHIRST, TRAIT_STABLEHEART, TRAIT_LIMBATTACHMENT,
 		TRAIT_GENELESS, TRAIT_TOXIMMUNE, TRAIT_NEVER_WOUNDED, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
-		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED)
+		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
+		CAN_BE_OPERATED_WITHOUT_PAIN)
 	var/list/abilities = list()
 	var/list/form_abilities = list()
 	var/datum/action/protean/busy_action
@@ -72,6 +73,8 @@
 			human.SetStun(0)
 		suit.unassimilate_modsuit(human, TRUE)
 		suit.drop_suit()
+		var/obj/item/mod/core/protean/protean_core = suit.core
+		protean_core?.set_linked_protean(null)
 		qdel(suit)
 	for(var/obj/item/bodypart/limb in human.bodyparts)
 		qdel(limb.GetComponent(/datum/component/protean_limb))
@@ -92,6 +95,10 @@
 /datum/species/protean/proc/on_limb_attached(mob/living/carbon/human/human, obj/item/bodypart/limb)
 	SIGNAL_HANDLER
 	limb.AddComponent(/datum/component/protean_limb)
+	if(limb.body_zone == BODY_ZONE_CHEST && !get_protean_modsuit(human))
+		var/obj/item/mod/control/pre_equipped/protean/back_suit = human.get_item_by_slot(ITEM_SLOT_BACK)
+		if(istype(back_suit))
+			set_protean_modsuit(human, back_suit)
 
 /datum/species/protean/proc/on_organ_inserted(mob/living/carbon/human/human, obj/item/organ/organ, special)
 	SIGNAL_HANDLER
@@ -120,12 +127,17 @@
 /datum/species/protean/proc/handle_item(mob/living/carbon/human/target, obj/item/item, mob/living/user)
 	if(user.a_intent == INTENT_HARM)
 		return FALSE
+	// Во время операции пациент не ест инструменты хирурга: кабель на этапе
+	// замены проводки, листы на этапе панелей и т.п. должны уйти в операцию.
+	if(length(target.surgeries))
+		return FALSE
+	// Сварка и кабель чинят гибридные конечности обычным роботизированным
+	// ремонтом, а не перехватываются здесь: кабель при ожогах важнее корма.
+	if(istype(item, /obj/item/stack/cable_coil) && target.getFireLoss() > 0)
+		return FALSE
 	var/obj/item/organ/stomach/protean/stomach = target.getorganslot(ORGAN_SLOT_STOMACH)
 	if(istype(stomach) && istype(item, /obj/item/stack) && stomach.get_resource_nutrition(item))
 		return stomach.eat_resource(item, user)
-	if(istype(item, /obj/item/weldingtool) || istype(item, /obj/item/stack/cable_coil))
-		to_chat(user, span_warning("Nanomachine limbs cannot be repaired with [item]."))
-		return TRUE
 	return FALSE
 
 /mob/living/carbon/human/protean/Initialize(mapload)

@@ -224,7 +224,8 @@
 		TEST_ASSERT(unarmored_damage > 0 && armored_damage > 0, "Оба удара дошли до цели.")
 		TEST_ASSERT(armored_damage < unarmored_damage * 0.5, "Капюшон уменьшает урон посоха, а не пробивается полностью.")
 
-/// Защита служебных ролей действует на все способы назначения еретика.
+/// Защита служебных ролей действует на все способы назначения еретика и культиста: священник остаётся контрролей и не уходит антагом.
+/// Капеллан в protected у всех рулсетов ниже (у мидраунд-культов был с детства, у раундстартов и ереси добавлен по обращению с сервера).
 /datum/unit_test/heretic_dynamic_role_protection
 	var/previous_protection
 
@@ -240,7 +241,12 @@
 			var/datum/dynamic_ruleset/ruleset = allocate(ruleset_type)
 			SSdirector.apply_role_protection(ruleset)
 			TEST_ASSERT_EQUAL(("Vanguard Operative" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты оперативников.")
+			TEST_ASSERT_EQUAL(("Chaplain" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты священника.")
 			TEST_ASSERT(!("Scientist" in ruleset.restricted_roles), "Защита оперативников не запрещает обычную профессию экипажа.")
+		for(var/ruleset_type in list(/datum/dynamic_ruleset/roundstart/bloodcult, /datum/dynamic_ruleset/roundstart/clockcult, /datum/dynamic_ruleset/roundstart/cultwar, /datum/dynamic_ruleset/midround/narsie_awakening, /datum/dynamic_ruleset/midround/ratvar_awakening))
+			var/datum/dynamic_ruleset/ruleset = allocate(ruleset_type)
+			SSdirector.apply_role_protection(ruleset)
+			TEST_ASSERT_EQUAL(("Chaplain" in ruleset.restricted_roles), protection_enabled, "Назначение культиста [ruleset.type] учитывает настройку защиты священника.")
 
 /// Ранняя хватка запускает горение и сбор угольков, сохраняя перезарядку и защиту от магии.
 /datum/unit_test/heretic_ash_grasp_ignition/Run()

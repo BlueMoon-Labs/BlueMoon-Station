@@ -168,6 +168,9 @@
 	else if(!do_mob(user, H, 5))
 		robotic_healing_in_process = FALSE
 		return
+	if(affecting != H.get_bodypart(check_zone(user.zone_selected)))
+		robotic_healing_in_process = FALSE
+		return
 	damage = affecting.brute_dam
 	affecting.update_threshhold_state(burn = FALSE)
 	if(affecting.threshhold_brute_passed)

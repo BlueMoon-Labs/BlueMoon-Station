@@ -266,7 +266,7 @@
 
 /obj/item/mod/module/protean_servo
 	name = "protean MOD servo module"
-	desc = "The folded Protean can assist a second wearer with movement, medicine, or construction."
+	desc = "Свёрнутый Protean может помогать второму носителю с перемещением, медициной или строительством. С активным сервомодулем Protean также может вести тело носителя, пока тот надет."
 	icon_state = "no_baton"
 	complexity = 0
 	use_power_cost = DEFAULT_CHARGE_DRAIN

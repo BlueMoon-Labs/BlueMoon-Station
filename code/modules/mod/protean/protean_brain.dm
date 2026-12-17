@@ -238,6 +238,7 @@
 	body.Stun(INFINITY, ignore_canstun = TRUE)
 	set_transform_traits(TRUE)
 	body.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
+	suit.retract_parts()
 	suit.drop_suit()
 	body.forceMove(suit)
 	sleep(transform_animation)
@@ -292,6 +293,10 @@
 	if(dead || body.loc != suit || !get_turf(suit))
 		end_transform(cycle)
 		return FALSE
+	// Части костюма убираем синхронно ДО дропа с носителя: отложенный
+	// conceal из dropped() зависит от wearer, который к тому моменту уже
+	// обнулён, и развёрнутые части остаются на бывшем носителе.
+	suit.retract_parts()
 	suit.drop_suit()
 	var/datum/component/storage/storage = suit.loc?.GetComponent(/datum/component/storage)
 	storage?.remove_from_storage(suit, get_turf(suit))
