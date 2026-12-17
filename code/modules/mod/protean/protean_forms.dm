@@ -15,6 +15,14 @@
 	var/datum/action/innate/ability/slime_blobform/protean/puddle = locate() in form_abilities
 	return puddle?.is_puddle
 
+// Множитель базового расхода металла по форме: применяется в метаболизме желудка к базовому голоду,
+// а не к metabolism_modifier органа, чтобы не масштабировать стоимость регенерации и не терять фактор при замене желудка.
+/datum/species/protean/proc/get_form_metabolism_factor()
+	if(!is_puddle())
+		return 1
+	var/datum/action/innate/ability/slime_blobform/protean/blobform = locate() in form_abilities
+	return blobform?.beast_state ? PROTEAN_BEAST_METABOLISM_FACTOR : PROTEAN_PUDDLE_METABOLISM_FACTOR
+
 /datum/action/innate/ability/humanoid_customization/protean
 	name = "Изменить тело"
 	desc = "Изменить внешность своего тела."
@@ -53,7 +61,6 @@
 	var/beast_state
 	// Какая форма сейчас применена к телу: PROTEAN_FORM_PUDDLE, PROTEAN_FORM_BEAST или null (гуманоид).
 	var/applied_form_state
-	var/datum/weakref/form_stomach_ref
 
 /datum/action/innate/ability/slime_blobform/protean/Activate()
 	. = ..()
@@ -78,19 +85,12 @@
 	applied_form_state = new_state
 	if(!new_state)
 		return
-	var/obj/item/organ/stomach/protean/stomach = human.getorganslot(ORGAN_SLOT_STOMACH)
-	if(istype(stomach))
-		form_stomach_ref = WEAKREF(stomach)
 	if(new_state == PROTEAN_FORM_BEAST)
 		human.physiology.damage_resistance -= PROTEAN_BEAST_DAMAGE_VULNERABILITY
 		human.add_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
-		if(istype(stomach))
-			stomach.metabolism_modifier *= PROTEAN_BEAST_METABOLISM_FACTOR
 		to_chat(human, span_warning("Форма зверя: вы быстрее лужи, но получаете на [PROTEAN_BEAST_DAMAGE_VULNERABILITY]% больше урона и расходуете металл в полтора раза быстрее."))
 	else
 		human.physiology.damage_resistance += PROTEAN_PUDDLE_DAMAGE_RESISTANCE
-		if(istype(stomach))
-			stomach.metabolism_modifier *= PROTEAN_PUDDLE_METABOLISM_FACTOR
 		to_chat(human, span_notice("Форма лужи: входящий урон снижен на [PROTEAN_PUDDLE_DAMAGE_RESISTANCE]%, расход металла вдвое ниже. Руки не работают, скорость низкая."))
 
 /datum/action/innate/ability/slime_blobform/protean/proc/remove_form_effects(mob/living/carbon/human/human)
@@ -98,19 +98,13 @@
 		return
 	var/removed_state = applied_form_state
 	applied_form_state = null
-	var/obj/item/organ/stomach/protean/stomach = form_stomach_ref?.resolve()
-	form_stomach_ref = null
 	if(!human || QDELETED(human))
 		return
 	if(removed_state == PROTEAN_FORM_BEAST)
 		human.physiology.damage_resistance += PROTEAN_BEAST_DAMAGE_VULNERABILITY
 		human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
-		if(stomach)
-			stomach.metabolism_modifier /= PROTEAN_BEAST_METABOLISM_FACTOR
 	else
 		human.physiology.damage_resistance -= PROTEAN_PUDDLE_DAMAGE_RESISTANCE
-		if(stomach)
-			stomach.metabolism_modifier /= PROTEAN_PUDDLE_METABOLISM_FACTOR
 
 /datum/movespeed_modifier/protean_beastform
 	multiplicative_slowdown = -PROTEAN_BEAST_SPEEDUP

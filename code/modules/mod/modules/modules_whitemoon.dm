@@ -2414,6 +2414,7 @@
 	var/activated = on_use()
 	if(activated)
 		to_chat(user, span_notice("Модуль \"[name]\" активирован"))
+	SEND_SIGNAL(mod, COMSIG_MOD_MODULE_SELECTED, src)
 	return activated
 
 /obj/item/mod/module/chameleon/on_use()
