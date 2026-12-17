@@ -4,6 +4,7 @@
 	id = SPECIES_PROTEAN
 	limbs_id = SPECIES_MAMMAL
 	species_category = SPECIES_CATEGORY_ROBOT
+	species_language_holder = /datum/language_holder/protean
 	siemens_coeff = 1.5
 	exotic_bloodtype = "FE"
 	exotic_blood = /datum/reagent/iron
