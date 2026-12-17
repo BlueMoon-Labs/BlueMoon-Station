@@ -653,23 +653,32 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|STYLE_PAW_TAURIC|STYLE_SNEK_TAURIC
 	hoodtype = /obj/item/clothing/head/hooded/bm/donator/crimson_circuit
 	no_t = TRUE
-	always_reskinnable = TRUE
-	unique_reskin = list(
-		"Active" = list(
-			RESKIN_ICON_STATE = "crimson_circuit",
-			RESKIN_ITEM_STATE = "crimson_circuit"
-		),
-		"Deactive" = list(
-			RESKIN_ICON_STATE = "crimson_circuit_off",
-			RESKIN_ITEM_STATE = "crimson_circuit_off"
-		)
-	)
 	actions_types = list(/datum/action/item_action/toggle_hood, /datum/action/item_action/polychromic/circuit)
+	var/glow_enabled = TRUE
 	var/list/stripe_tint
 
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/Initialize(mapload)
 	. = ..()
 	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/examine(mob/user)
+	. = ..()
+	. += span_notice("Ctrl-клик по костюму в инвентаре, чтобы [glow_enabled ? "выключить" : "включить"] подсветку и анимацию костюма и капюшона.")
+
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/CtrlClick(mob/user)
+	if(isturf(loc))
+		return ..()
+	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
+		return
+	var/atom/movable/holder = get_atom_on_turf(src, /mob)
+	if(holder != user && (ismob(holder) || !user.CanReach(src)))
+		return
+	glow_enabled = !glow_enabled
+	icon_state = glow_enabled ? initial(icon_state) : "[initial(icon_state)]_off"
+	item_state = icon_state
+	update_circuit()
+	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку костюма и капюшона."))
+	return TRUE
 
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/item_action_slot_check(slot, mob/user, datum/action/A)
 	if(slot == ITEM_SLOT_HANDS && istype(A, /datum/action/item_action/polychromic/circuit))
@@ -683,13 +692,13 @@
 	if(!picker.choose_color(user))
 		return
 	stripe_tint = picker.build_tint_matrix()
-	update_circuit(refresh_slot = TRUE)
+	update_circuit()
 
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/update_overlays()
 	. = ..()
 	if(stripe_tint)
 		. += mutable_appearance(icon, icon_state, color = stripe_tint)
-	if(icon_state == initial(icon_state))
+	if(glow_enabled)
 		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
 
 // Дорожки сохраняют цвет и при выключенных огоньках.
@@ -700,35 +709,31 @@
 	var/mutable_appearance/worn = .
 	if(stripe_tint)
 		worn.add_circuit_tint(stripe_tint)
-	if(icon_state != initial(icon_state))
+	if(!glow_enabled)
 		return
 	var/glow_state = "[override_state || item_state || icon_state]_emissive"
 	var/glow_icon = (!isinhands && use_mob_overlay_icon && mob_overlay_icon) ? mob_overlay_icon : default_icon_file
 	return with_worn_glow(worn, glow_icon, glow_state, default_layer)
 
-/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/reskin_obj(mob/user)
-	. = ..()
-	update_circuit()
-
-// При смене скина слот костюма обновит сам элемент object_reskinning.
-/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/proc/update_circuit(refresh_slot = FALSE)
-	update_icon(UPDATE_OVERLAYS)
+/obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/proc/update_circuit()
 	var/obj/item/clothing/head/hooded/bm/donator/crimson_circuit/circuit_hood = hood
 	if(istype(circuit_hood) && !QDELETED(circuit_hood))
 		circuit_hood.icon_state = "hood_[icon_state]"
 		circuit_hood.stripe_tint = stripe_tint
 		circuit_hood.update_icon(UPDATE_OVERLAYS)
 		circuit_hood.update_slot_icon()
+	update_icon(UPDATE_OVERLAYS)
+	update_action_buttons()
 	var/mob/holder = astype(loc, /mob)
 	if(holder?.is_holding(src))
 		holder.update_inv_hands()
-	else if(refresh_slot)
+	else
 		update_slot_icon()
 
 // Свечение на теле переезжает вместе с блокерами, в руках оно вложено в спрайт предмета.
 /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit/onTransitZ(old_z, new_z)
 	. = ..()
-	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || icon_state != initial(icon_state))
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || !glow_enabled)
 		return
 	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
 		return

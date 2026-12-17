@@ -90,12 +90,10 @@
 /obj/item/clothing/neck/cloak/cybersun/civil/officer/CtrlClick(mob/user)
 	if(isturf(loc))
 		return ..()
-	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK))
+	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
 		return
 	var/atom/movable/holder = get_atom_on_turf(src, /mob)
-	if(ismob(holder) && holder != user)
-		return
-	if(holder != user && !user.CanReach(src))
+	if(holder != user && (ismob(holder) || !user.CanReach(src)))
 		return
 	glow_enabled = !glow_enabled
 	update_circuit()
@@ -121,6 +119,7 @@
 	if(!glow_enabled)
 		icon_state = "[icon_state]_off"
 	update_icon(UPDATE_OVERLAYS)
+	update_action_buttons()
 	var/mob/holder = astype(loc, /mob)
 	if(holder?.is_holding(src))
 		holder.update_inv_hands()
