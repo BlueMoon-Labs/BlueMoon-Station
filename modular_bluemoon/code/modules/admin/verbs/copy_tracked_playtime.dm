@@ -154,8 +154,13 @@
 			return FALSE
 		to_chat(admin, span_warning("Не удалось обновить время [target_ckey]. Проверьте подключение игрока и базы данных, затем повторите Refresh tracked playtime."), confidential = TRUE)
 		return FALSE
+	if(!date_only)
+		player.refresh_job_menus()
 
 	if(!can_continue_admin_action(admin, R_DEBUG) || IsAdminAdvancedProcCall())
+		return FALSE
+	if(!player || GLOB.directory[target_ckey] != player)
+		to_chat(admin, span_warning("Подключение [target_ckey] изменилось. Повторите Refresh tracked playtime."), confidential = TRUE)
 		return FALSE
 	if(!SSdbcore.Connect())
 		to_chat(admin, span_warning("Не удалось загрузить дату первого входа. Повторите Refresh tracked playtime после восстановления связи с БД."), confidential = TRUE)
@@ -175,11 +180,7 @@
 	player.player_join_date = age_data[1]
 	player.apply_job_age(text2num(age_data[2]))
 	var/job_age = player.player_age
-	if(!QDELETED(player.prefs.job_menu))
-		SStgui.update_uis(player.prefs.job_menu)
-	var/mob/dead/new_player/lobby_player = player?.mob
-	if(istype(lobby_player) && !QDELETED(lobby_player.job_menu))
-		SStgui.update_uis(lobby_player.job_menu)
+	player.refresh_job_menus()
 	if(can_continue_admin_action(admin, R_DEBUG))
 		log_admin("[key_name(admin)] обновил [date_only ? "стаж" : "время и стаж"] [target_ckey] из БД.")
 		to_chat(admin, span_notice("Доступ к профессиям [target_ckey] обновлён. Стаж для ролей — [job_age] [ru_plural(job_age, "день", "дня", "дней")]."), confidential = TRUE)
