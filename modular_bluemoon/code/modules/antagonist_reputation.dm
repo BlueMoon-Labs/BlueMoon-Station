@@ -1302,11 +1302,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		evidence_turf = get_turf(user)
 	if(!evidence_turf)
 		evidence_turf = get_turf(delivered_item)
-	var/obj/item/traitor_reputation_evidence/evidence = new(evidence_turf)
+	// РЈР»РёРєР° РїРѕСЏРІР»СЏРµС‚СЃСЏ СЃ Р·Р°РґРµСЂР¶РєРѕР№ вЂ” Р°РіРµРЅС‚ СѓСЃРїРµРІР°РµС‚ РїРѕРєРёРЅСѓС‚СЊ РјРµСЃС‚Рѕ РїРµСЂРµРґР°С‡Рё.
 	var/mob/living/agent
 	if(isliving(user))
 		agent = user
-	evidence.configure(src, contract, agent)
+	var/datum/weakref/system_weakref = WEAKREF(src)
+	var/datum/weakref/agent_weakref = agent ? WEAKREF(agent) : null
+	var/datum/weakref/turf_weakref = evidence_turf ? WEAKREF(evidence_turf) : null
+	var/saved_title = contract.title
+	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, system_weakref, agent_weakref, turf_weakref, saved_title), 1 MINUTES)
 	if(owner?.uplink)
 		owner.uplink.telecrystals += tc_reward
 		earned_tc += tc_reward
@@ -1669,8 +1673,12 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/base_tc_message = owner?.uplink && !base_tc_awarded ? " Р‘Р°Р·РѕРІР°СЏ РІС‹РїР»Р°С‚Р° РЅРµ РІС‹РїР°Р»Р° (С€Р°РЅСЃ [TRAITOR_REPUTATION_BASE_TC_CHANCE]%)." : ""
 		to_chat(owner_mob, span_notice("РљРѕРЅС‚СЂР°РєС‚ В«[contract.title]В» РІС‹РїРѕР»РЅРµРЅ: [contract.reputation_reward] СЂРµРїСѓС‚Р°С†РёРё Рё [tc_reward] CR[bonus_reward_message].[base_tc_message]"))
 		var/turf/evidence_turf = get_turf(owner_mob)
-		var/obj/item/traitor_reputation_evidence/evidence = new(evidence_turf)
-		evidence.configure(system, contract, owner_mob)
+		// РЈР»РёРєР° РїРѕСЏРІР»СЏРµС‚СЃСЏ СЃ Р·Р°РґРµСЂР¶РєРѕР№ вЂ” Р°РіРµРЅС‚ СѓСЃРїРµРІР°РµС‚ РїРѕРєРёРЅСѓС‚СЊ РјРµСЃС‚Рѕ.
+		var/datum/weakref/sys_ref = WEAKREF(system)
+		var/datum/weakref/mob_ref = WEAKREF(owner_mob)
+		var/datum/weakref/turf_ref = evidence_turf ? WEAKREF(evidence_turf) : null
+		var/saved_title = contract.title
+		addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, turf_ref, saved_title), 1 MINUTES)
 	qdel(contract)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -1901,8 +1909,12 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/bonus_reward_message = bonus_tc ? " (Р±РѕРЅСѓСЃ: +[bonus_tc] CR)" : ""
 		var/base_tc_message = owner?.uplink && !base_tc_awarded ? " Р‘Р°Р·РѕРІР°СЏ РІС‹РїР»Р°С‚Р° РЅРµ РІС‹РїР°Р»Р° (С€Р°РЅСЃ [TRAITOR_REPUTATION_BASE_TC_CHANCE]%)." : ""
 		to_chat(owner_mob, span_notice("Р—Р°РєР°Р· РЅР° СѓСЃС‚СЂР°РЅРµРЅРёРµ РІС‹РїРѕР»РЅРµРЅ СЃ РѕС†РµРЅРєРѕР№ В«[quality_grade]В»: [quality_reputation] СЂРµРїСѓС‚Р°С†РёРё Рё [quality_tc] CR[bonus_reward_message].[base_tc_message]"))
-	var/obj/item/traitor_reputation_evidence/evidence = new(event_turf)
-	evidence.configure(system, contract, owner_mob)
+	// РЈР»РёРєР° РїРѕСЏРІР»СЏРµС‚СЃСЏ СЃ Р·Р°РґРµСЂР¶РєРѕР№ вЂ” Р°РіРµРЅС‚ СѓСЃРїРµРІР°РµС‚ СѓР№С‚Рё СЃ РјРµСЃС‚Р°.
+	var/datum/weakref/sys_ref = WEAKREF(system)
+	var/datum/weakref/mob_ref = owner_mob ? WEAKREF(owner_mob) : null
+	var/datum/weakref/turf_ref = event_turf ? WEAKREF(event_turf) : null
+	var/saved_title = contract.title
+	addtimer(CALLBACK(GLOBAL_PROC, /proc/spawn_inteq_evidence_delayed, sys_ref, mob_ref, turf_ref, saved_title), 1 MINUTES)
 	qdel(contract)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
@@ -2300,3 +2312,24 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return DISCARD_LAST_ACTION
 	analyze_evidence(user)
 	return DISCARD_LAST_ACTION
+
+// Отложенный спавн улики InteQ — вызывается через 1 минуту после завершения контракта.
+// К этому моменту contract и system могут быть уже удалены, поэтому принимаем только weakref-ы.
+/proc/spawn_inteq_evidence_delayed(datum/weakref/system_ref, datum/weakref/agent_ref, datum/weakref/turf_ref, event_title)
+	var/turf/spawn_turf = turf_ref?.resolve()
+	if(!spawn_turf || !isturf(spawn_turf) || !is_station_level(spawn_turf.z))
+		return
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/mob/living/agent = agent_ref?.resolve()
+	var/obj/item/traitor_reputation_evidence/evidence = new(spawn_turf)
+	// Вручную настраиваем улику без датума контракта — он уже удалён.
+	if(system)
+		evidence.system_ref = WEAKREF(system)
+	if(agent)
+		evidence.agent_ref = WEAKREF(agent)
+		evidence.add_fingerprint(agent)
+		evidence.add_hiddenprint(agent)
+	evidence.event_description = event_title || "неизвестное задание"
+	evidence.icon_state = "fingerprint1"
+	if(prob(30))
+		evidence.send_evidence_fax_to_security()
