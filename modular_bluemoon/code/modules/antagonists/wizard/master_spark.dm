@@ -1,15 +1,15 @@
 // Ported from ASSCENES/DarkParadise, commit 7213335a726a667914cf175d150e4d3ef21feab1 (AGPL-3.0).
 #define MASTER_SPARK_RANGE 40
 #define MASTER_SPARK_CHARGE_TIME (1 SECONDS)
-#define MASTER_SPARK_MOB_DPS 120
+#define MASTER_SPARK_MOB_DPS 60
 #define MASTER_SPARK_OBJ_DPS 200
 #define MASTER_SPARK_THEME_DELAY (0.3 SECONDS)
 #define MASTER_SPARK_THEME_LENGTH (5.1 SECONDS)
 #define MASTER_SPARK_DURATION (MASTER_SPARK_THEME_DELAY + MASTER_SPARK_THEME_LENGTH)
-#define MASTER_SPARK_KNOCKDOWN_TIME (3 SECONDS)
+#define MASTER_SPARK_KNOCKDOWN_TIME (5 SECONDS)
 #define MASTER_SPARK_KNOCKBACK_RANGE 5
 #define MASTER_SPARK_SEGMENT 3
-#define MASTER_SPARK_COOLDOWN (30 SECONDS)
+#define MASTER_SPARK_COOLDOWN (60 SECONDS)
 #define MASTER_SPARK_FIRE_DURATION (20 SECONDS)
 #define MASTER_SPARK_FIRE_STACKS 20
 #define MASTER_SPARK_FADE_TIME (0.4 SECONDS)
@@ -127,7 +127,7 @@ GLOBAL_DATUM(master_spark_flare, /icon)
 		REMOVE_TRAIT(caster, TRAIT_IMMOBILIZED, REF(src))
 		if(recoil && !QDELETED(caster) && caster.stat != DEAD)
 			caster.Knockdown(MASTER_SPARK_KNOCKDOWN_TIME)
-			to_chat(caster, span_warning("Отдача заклинания сбивает вас с ног!"))
+			to_chat(caster, span_warning("Сила использованного заклинания забирает у вас все силы!"))
 	caster = null
 	if(active_spark)
 		active_spark.card = null
@@ -240,7 +240,7 @@ GLOBAL_DATUM(master_spark_flare, /icon)
 	var/turf/throw_target = get_ranged_target_turf(victim, beam_dir, MASTER_SPARK_KNOCKBACK_RANGE)
 	if(throw_target && !victim.anchored)
 		victim.throw_at(throw_target, MASTER_SPARK_KNOCKBACK_RANGE, 2, caster, quickstart = FALSE)
-	victim.Knockdown(MASTER_SPARK_KNOCKDOWN_TIME)
+	victim.AllImmobility(MASTER_SPARK_KNOCKDOWN_TIME)
 
 /obj/effect/master_spark/proc/finish()
 	if(finished)
