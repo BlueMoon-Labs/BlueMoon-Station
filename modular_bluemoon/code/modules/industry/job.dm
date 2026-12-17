@@ -98,6 +98,11 @@
 		/obj/item/forge_handbook = 1,
 		/obj/item/reagent_containers/glass/beaker = 1,
 		/obj/item/weldingtool/mini = 1,
+		/obj/item/choice_beacon/forge_machine/forge_vendor = 1,
+		/obj/item/choice_beacon/forge_machine/grindstone = 1,
+		/obj/item/choice_beacon/forge_machine/universal_forge = 1,
+		/obj/item/choice_beacon/forge_machine/wash_vat = 1,
+		/obj/item/choice_beacon/forge_machine/forge_furnace = 1,
 	)
 
 
