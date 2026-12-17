@@ -716,13 +716,13 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!item || !(item.purchasable_from & UPLINK_TRAITORS))
 		return 0
 	var/item_cost = initial(item.cost)
-	if(item_cost >= 30)
+	if(item_cost >= 25)
 		return 1000
-	if(item_cost >= 20)
+	if(item_cost >= 15)
 		return 600
-	if(item_cost >= 10)
+	if(item_cost >= 8)
 		return 300
-	if(item_cost >= 5)
+	if(item_cost >= 3)
 		return 150
 	return 0
 
@@ -2313,8 +2313,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	analyze_evidence(user)
 	return DISCARD_LAST_ACTION
 
-// Отложенный спавн улики InteQ — вызывается через 1 минуту после завершения контракта.
-// К этому моменту contract и system могут быть уже удалены, поэтому принимаем только weakref-ы.
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ InteQ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ 1 пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+// пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ contract пїЅ system пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ weakref-пїЅ.
 /proc/spawn_inteq_evidence_delayed(datum/weakref/system_ref, datum/weakref/agent_ref, datum/weakref/turf_ref, event_title)
 	var/turf/spawn_turf = turf_ref?.resolve()
 	if(!spawn_turf || !isturf(spawn_turf) || !is_station_level(spawn_turf.z))
@@ -2322,14 +2322,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/mob/living/agent = agent_ref?.resolve()
 	var/obj/item/traitor_reputation_evidence/evidence = new(spawn_turf)
-	// Вручную настраиваем улику без датума контракта — он уже удалён.
+	// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
 	if(system)
 		evidence.system_ref = WEAKREF(system)
 	if(agent)
 		evidence.agent_ref = WEAKREF(agent)
 		evidence.add_fingerprint(agent)
 		evidence.add_hiddenprint(agent)
-	evidence.event_description = event_title || "неизвестное задание"
+	evidence.event_description = event_title || "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ"
 	evidence.icon_state = "fingerprint1"
 	if(prob(30))
 		evidence.send_evidence_fax_to_security()
