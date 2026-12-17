@@ -2160,6 +2160,18 @@
 	ckeywhitelist = list("freakowo")
 	handle_post_equip = TRUE
 
+/datum/gear/donator/bm/blorble_box
+	name = "Blorble Blorble Box"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/storage/box/survival/blorble
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/command_gift_case
+	name = "Command Gift Case"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/storage/backpack/case/command/gift
+	ckeywhitelist = list("freakowo")
+
 /datum/gear/donator/bm/fire_blossom
 	name = "Fire blossom"
 	slot = ITEM_SLOT_HEAD

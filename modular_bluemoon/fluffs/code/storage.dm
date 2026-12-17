@@ -511,3 +511,22 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 #undef WARDROBE_BOX_ITEMS
 
 ///////////////////////////////////////////
+// Принадлежит freakowo
+
+/obj/item/storage/box/survival/blorble
+	name = "Blorble Blorble Box"
+	desc = "Коробка для выживания с тремя гранатами «Blorble Blorble». Судя по маркировке, внутри должно быть ровно три штуки — и ни одной лишней."
+
+/obj/item/storage/box/survival/blorble/PopulateContents()
+	for(var/i in 1 to 3)
+		new /obj/item/grenade/clusterbuster/slime(src)
+
+/obj/item/storage/backpack/case/command/gift
+	name = "Command Gift Case"
+	desc = "Командный кейс, внутри которого лежит набор случайных подарков — от пяти до десяти штук, разных размеров. Что именно попадётся при распаковке, заранее не знает никто."
+
+/obj/item/storage/backpack/case/command/gift/PopulateContents()
+	for(var/i in 1 to rand(5, 10))
+		new /obj/item/a_gift(src)
+
+///////////////////////////////////////////
