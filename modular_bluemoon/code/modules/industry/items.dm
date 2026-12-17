@@ -116,7 +116,7 @@
 	if(forge_material.desc)
 		. += span_notice(forge_material.desc)
 	var/skill = user?.mind ? user.mind.get_skill_level(FORGE_SKILL) : 0
-	var/professional = skill >= 5 || (user?.mind?.assigned_role in list("Captain", "Warden", "Universal Machine Operator"))
+	var/professional = skill >= 5 || (user?.mind?.assigned_role in list("Captain", "Warden", "Blacksmith"))
 	if(professional)
 		. += span_notice("Проф. оценка: сила <b>[force]</b>, бросок <b>[throwforce]</b>, пробитие <b>[armour_penetration]</b>, бонус к травмам <b>+[wound_bonus]</b>.")
 

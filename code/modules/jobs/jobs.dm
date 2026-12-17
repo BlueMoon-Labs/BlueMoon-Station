@@ -42,7 +42,7 @@ GLOBAL_LIST_INIT(supply_positions, list(
 	"Cargo Technician",
 	"Shaft Miner",
 	"Bitrunner",
-	"Universal Machine Operator"))
+	"Blacksmith"))
 
 GLOBAL_LIST_INIT(civilian_positions, list(
 	"Head of Personnel",

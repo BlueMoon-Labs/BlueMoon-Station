@@ -11,7 +11,7 @@
 		value_mod = skill_datum.get_skill_level_value(level_mod)
 
 /datum/job/blacksmith
-	title = "Universal Machine Operator"
+	title = "Blacksmith"
 	flag = BLACKSMITHING_JOB
 	department_head = list("Quartermaster")
 	department_flag = CIVILIAN
@@ -51,7 +51,7 @@
 	)
 
 	alt_titles = list(
-		"Blacksmith",
+		"Universal Machine Operator",
 		"Forge Master",
 		"CNC Operator",
 		"Foundry Operator",
@@ -76,7 +76,7 @@
 	)
 
 /datum/outfit/job/blacksmith
-	name = "Universal Machine Operator"
+	name = "Blacksmith"
 	jobtype = /datum/job/blacksmith
 
 	belt = /obj/item/storage/belt/utility/full
@@ -107,5 +107,5 @@
 
 
 /obj/effect/landmark/start/blacksmith
-	name = "Universal Machine Operator"
+	name = "Blacksmith"
 	icon_state = "Cargo Technician"
