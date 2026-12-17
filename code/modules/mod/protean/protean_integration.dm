@@ -105,6 +105,31 @@
 	access = ACCESS_ROBOTICS
 	crate_type = /obj/structure/closet/crate/secure/science
 
+// Печать протеанских органов доступна после исследования Upgraded Cybernetic Organs:
+// рефактори и оркестратор — то, что нужно для реанимации свёрнутого Protean;
+// остальные органы мозг восстанавливает сам.
+/datum/design/protean_refactory
+	name = "Protean Refactory"
+	desc = "Рефактори протеана: перерабатывает материалы в массу нанитов и нужен для ремонта свёрнутого Protean."
+	id = "protean_refactory"
+	build_type = PROTOLATHE | MECHFAB
+	construction_time = 50
+	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
+	build_path = /obj/item/organ/stomach/protean
+	category = list("Cybernetics", "Organs")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
+
+/datum/design/protean_orchestrator
+	name = "Protean Orchestrator"
+	desc = "Оркестратор протеана: небольшой компьютер для высокопараллельных вычислений, управляющий телом Protean."
+	id = "protean_orchestrator"
+	build_type = PROTOLATHE | MECHFAB
+	construction_time = 50
+	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
+	build_path = /obj/item/organ/heart/protean
+	category = list("Cybernetics", "Organs")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
+
 /datum/supply_pack/science/protean_vessel
 	name = "Protean Vessel"
 	desc = "A blank Protean body ready to receive a core and an orchestrator module."
