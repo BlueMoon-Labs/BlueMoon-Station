@@ -87,8 +87,19 @@
 			job_suit.forceMove(suit)
 	else if(backpack)
 		qdel(backpack)
+	if(!job_suit && !QDELETED(suit))
+		apply_job_skin(human, suit)
 	for(var/atom/movable/item in saved_contents)
 		item.forceMove(suit)
+
+// Чисто косметика: красим встроенный МОД в скин профессии, тему/характеристики не трогаем.
+// Вызывается только когда профессия не выдала настоящий МОД для ассимиляции.
+/datum/species/protean/proc/apply_job_skin(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
+	if(QDELETED(suit) || suit.is_active() || suit.stored_modsuit)
+		return
+	var/skin = job_skins[human.mind?.assigned_role]
+	if(skin)
+		suit.set_visual_skin(skin)
 
 /mob/living/carbon/human/protean/empty/Initialize(mapload)
 	. = ..()
