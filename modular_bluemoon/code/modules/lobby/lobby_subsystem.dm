@@ -15,12 +15,18 @@ SUBSYSTEM_DEF(title_bm)
 	var/cached_static_html = ""
 	var/cached_js_url = ""           // URL JS-библиотеки — вычисляется один раз в _build_static_html
 	var/cached_notice_js = ""        // JS-вызов для текущего объявления — кешируется в set_notice
+	var/cached_notice_escaped = ""
 	var/current_sfw_image
 	var/current_nsfw_image
 	var/list/title_music_meta = list()
 	var/title_music_meta_loaded = FALSE
 	var/list/image_cache_names = list()
 	var/list/lobby_bg_queue = list()
+	var/list/lobby_show_queue = list()
+	var/list/lobby_music_queue = list()
+	var/lobby_notice_pending = FALSE
+	var/lobby_counts_pending = FALSE
+	var/lobby_html_reload_pending = FALSE
 	var/lobby_bg_queue_timer
 	var/player_counts_timer
 
@@ -37,6 +43,42 @@ SUBSYSTEM_DEF(title_bm)
 	return SStime_track.time_dilation_current >= BM_LOBBY_OVERLOAD_TD_CURRENT \
 		|| SStime_track.time_dilation_avg_fast >= BM_LOBBY_OVERLOAD_TD_AVG_FAST
 
+/datum/controller/subsystem/title_bm/proc/_has_pending_lobby_work()
+	return length(lobby_show_queue) || length(lobby_bg_queue) || length(lobby_music_queue) \
+		|| lobby_notice_pending || lobby_counts_pending || lobby_html_reload_pending
+
+/datum/controller/subsystem/title_bm/proc/_schedule_lobby_work()
+	if(QDELETED(src) || lobby_bg_queue_timer || !_has_pending_lobby_work())
+		return
+	var/delay = is_lobby_overloaded() ? BM_LOBBY_OVERLOAD_RETRY_INTERVAL : BM_LOBBY_BG_QUEUE_INTERVAL
+	lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), delay, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/datum/controller/subsystem/title_bm/proc/queue_lobby_show(mob/dead/new_player/player)
+	if(QDELETED(player) || !islist(lobby_show_queue) || (player in lobby_show_queue))
+		return
+	lobby_show_queue += player
+	_schedule_lobby_work()
+
+/datum/controller/subsystem/title_bm/proc/queue_lobby_bg_refresh(mob/dead/new_player/player)
+	if(QDELETED(player) || !islist(lobby_bg_queue) || (player in lobby_bg_queue))
+		return
+	lobby_bg_queue += player
+	_schedule_lobby_work()
+
+/datum/controller/subsystem/title_bm/proc/queue_lobby_music(client/C)
+	if(QDELETED(C) || !islist(lobby_music_queue) || (C in lobby_music_queue))
+		return
+	lobby_music_queue += C
+	_schedule_lobby_work()
+
+/datum/controller/subsystem/title_bm/proc/_broadcast_current_notice()
+	if(!current_notice)
+		return
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		if(!player.bm_can_receive_lobby_updates())
+			continue
+		player.client << output("'[cached_notice_escaped]','error'", "bm_lobby_browser:bm_show_notice")
+
 /// Перечитывает BM_LOBBY_HTML_FILE с диска и пересылает свежий HTML всем игрокам в лобби.
 /// Возвращает количество обновлённых клиентов.
 /datum/controller/subsystem/title_bm/proc/reload_lobby_html()
@@ -47,6 +89,8 @@ SUBSYSTEM_DEF(title_bm)
 		log_game("[name]: файл лобби [BM_LOBBY_HTML_FILE] не найден — используется запасная преамбула из кода.")
 	var/refreshed = 0
 	if(is_lobby_overloaded())
+		lobby_html_reload_pending = TRUE
+		_schedule_lobby_work()
 		return refreshed
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
 		if(!player.bm_is_lobby_viewer())
@@ -118,32 +162,80 @@ SUBSYSTEM_DEF(title_bm)
 	_queue_lobby_bg_pushes(push_players)
 
 /datum/controller/subsystem/title_bm/proc/_queue_lobby_bg_pushes(list/players)
-	if(!LAZYLEN(players))
+	if(!LAZYLEN(players) || !islist(lobby_bg_queue))
 		return
-	if(is_lobby_overloaded())
-		lobby_bg_queue.Cut()
-		return
-	lobby_bg_queue = players.Copy()
-	if(lobby_bg_queue_timer)
-		return
-	lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), BM_LOBBY_BG_QUEUE_INTERVAL, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
+	for(var/mob/dead/new_player/player as anything in players)
+		if(QDELETED(player) || (player in lobby_bg_queue))
+			continue
+		lobby_bg_queue += player
+	_schedule_lobby_work()
+
+/datum/controller/subsystem/title_bm/proc/_prune_lobby_queues()
+	if(islist(lobby_show_queue))
+		for(var/i = length(lobby_show_queue), i >= 1, i--)
+			var/mob/dead/new_player/player = lobby_show_queue[i]
+			if(QDELETED(player) || !player.client || player.client.mob != player || player.spawning || player.new_character)
+				lobby_show_queue.Cut(i, i + 1)
+	if(islist(lobby_bg_queue))
+		for(var/i = length(lobby_bg_queue), i >= 1, i--)
+			var/mob/dead/new_player/player = lobby_bg_queue[i]
+			if(QDELETED(player) || !player.client || player.client.mob != player)
+				lobby_bg_queue.Cut(i, i + 1)
+	if(islist(lobby_music_queue))
+		for(var/i = length(lobby_music_queue), i >= 1, i--)
+			var/client/C = lobby_music_queue[i]
+			if(QDELETED(C) || !C.mob || !istype(C.mob, /mob/dead/new_player))
+				lobby_music_queue.Cut(i, i + 1)
 
 /datum/controller/subsystem/title_bm/proc/_process_lobby_bg_queue()
 	lobby_bg_queue_timer = null
-	if(QDELETED(src) || is_lobby_overloaded() || !islist(lobby_bg_queue) || !length(lobby_bg_queue))
-		if(islist(lobby_bg_queue))
-			lobby_bg_queue.Cut()
+	if(QDELETED(src))
 		return
-	var/sent = 0
-	while(length(lobby_bg_queue) && sent < BM_LOBBY_BG_QUEUE_BATCH)
-		var/mob/dead/new_player/player = lobby_bg_queue[1]
-		lobby_bg_queue.Cut(1, 2)
-		sent++
-		if(QDELETED(player) || !player.bm_can_receive_lobby_updates())
+	_prune_lobby_queues()
+	if(is_lobby_overloaded())
+		_schedule_lobby_work()
+		return
+	var/did_work = FALSE
+	while(length(lobby_show_queue))
+		var/mob/dead/new_player/player = lobby_show_queue[1]
+		lobby_show_queue.Cut(1, 2)
+		if(QDELETED(player) || !player.client || player.client.mob != player)
 			continue
-		player.bm_push_background()
-	if(length(lobby_bg_queue))
-		lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), BM_LOBBY_BG_QUEUE_INTERVAL, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
+		player.bm_show_lobby()
+		did_work = TRUE
+		break
+	if(!did_work)
+		while(length(lobby_bg_queue))
+			var/mob/dead/new_player/player = lobby_bg_queue[1]
+			lobby_bg_queue.Cut(1, 2)
+			if(QDELETED(player) || !player.bm_can_receive_lobby_updates())
+				continue
+			player.bm_push_background()
+			did_work = TRUE
+			break
+	if(!did_work)
+		while(length(lobby_music_queue))
+			var/client/C = lobby_music_queue[1]
+			lobby_music_queue.Cut(1, 2)
+			if(QDELETED(C) || !C.mob)
+				continue
+			var/mob/dead/new_player/player = C.mob
+			if(!istype(player) || !player.bm_is_lobby_viewer())
+				continue
+			C.bm_push_lobby_music()
+			did_work = TRUE
+			break
+	if(lobby_notice_pending)
+		lobby_notice_pending = FALSE
+		_broadcast_current_notice()
+	if(lobby_counts_pending)
+		lobby_counts_pending = FALSE
+		update_player_counts_all()
+	if(lobby_html_reload_pending)
+		lobby_html_reload_pending = FALSE
+		reload_lobby_html()
+	if(_has_pending_lobby_work())
+		_schedule_lobby_work()
 
 /datum/controller/subsystem/title_bm/Destroy()
 	UnregisterSignal(SSticker, list(COMSIG_TICKER_ENTER_PREGAME, COMSIG_TICKER_ENTER_SETTING_UP))
@@ -157,11 +249,17 @@ SUBSYSTEM_DEF(title_bm)
 	nsfw_images = null
 	image_cache_names = null
 	lobby_bg_queue = null
+	lobby_show_queue = null
+	lobby_music_queue = null
+	lobby_notice_pending = FALSE
+	lobby_counts_pending = FALSE
+	lobby_html_reload_pending = FALSE
 	current_sfw_image = null
 	current_nsfw_image = null
 	cached_static_html = ""
 	cached_js_url = ""
 	cached_notice_js = ""
+	cached_notice_escaped = ""
 	return ..();
 
 /datum/controller/subsystem/title_bm/Recover()
@@ -315,13 +413,18 @@ SUBSYSTEM_DEF(title_bm)
 /datum/controller/subsystem/title_bm/proc/set_video(payload)
 	current_video_payload = payload
 	current_image = null
-	if(is_lobby_overloaded())
-		return
+	var/overloaded = is_lobby_overloaded()
+	var/list/pending_players = list()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.bm_can_receive_lobby_updates())
+		if(!player.bm_is_lobby_viewer() || !player.bm_lobby_ready)
 			continue
-		if(!player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg)
+		if(player.client.prefs && !player.client.prefs.bm_lobby_show_admin_bg)
+			continue
+		if(overloaded)
+			pending_players += player
+		else
 			player.client << output(payload, "bm_lobby_browser:bm_set_background")
+	_queue_lobby_bg_pushes(pending_players)
 
 /datum/controller/subsystem/title_bm/proc/change_image(file_or_icon)
 	current_video_payload = null
@@ -332,8 +435,6 @@ SUBSYSTEM_DEF(title_bm)
 
 	// Готовым — только меняем картинку через JS (без перезагрузки HTML → музыка не прерывается)
 	// Не готовым — полный показ лобби с нуля
-	if(is_lobby_overloaded())
-		return
 	var/list/push_players = list()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
 		if(!player.bm_is_lobby_viewer())
@@ -345,8 +446,6 @@ SUBSYSTEM_DEF(title_bm)
 	_queue_lobby_bg_pushes(push_players)
 
 /datum/controller/subsystem/title_bm/proc/show_to_all()
-	if(is_lobby_overloaded())
-		return
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
 		if(!player.bm_is_lobby_viewer())
 			continue
@@ -363,13 +462,12 @@ SUBSYSTEM_DEF(title_bm)
 		cached_notice_js = "bm_show_notice('[escaped]');"
 	else
 		cached_notice_js = ""
-	var/toast_type = current_notice ? "'error'" : "'info'"
+	cached_notice_escaped = escaped
 	if(is_lobby_overloaded())
+		lobby_notice_pending = !!current_notice
+		_schedule_lobby_work()
 		return
-	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.bm_can_receive_lobby_updates())
-			continue
-		player.client << output("'[escaped]',[toast_type]", "bm_lobby_browser:bm_show_notice")
+	_broadcast_current_notice()
 
 /datum/controller/subsystem/title_bm/proc/update_character_name(mob/dead/new_player/user, name)
 	if(!(istype(user) && user.bm_can_receive_lobby_updates()))
@@ -398,18 +496,30 @@ SUBSYSTEM_DEF(title_bm)
 	return "[counts[1]],[counts[2]],[counts[3]],[timer_s],[is_pregame]"
 
 /datum/controller/subsystem/title_bm/proc/push_player_count_to(mob/dead/new_player/player)
-	if(!(istype(player) && player.bm_can_receive_lobby_updates()))
+	if(!(istype(player) && player.bm_is_lobby_viewer() && player.bm_lobby_ready))
+		return
+	if(is_lobby_overloaded())
+		lobby_counts_pending = TRUE
+		_schedule_lobby_work()
 		return
 	player.client << output(_build_counts_payload(), "bm_lobby_browser:bm_update_counts")
 
 /datum/controller/subsystem/title_bm/proc/update_player_counts_all()
-	if(player_counts_timer || is_lobby_overloaded())
+	if(player_counts_timer)
+		return
+	if(is_lobby_overloaded())
+		lobby_counts_pending = TRUE
+		_schedule_lobby_work()
 		return
 	player_counts_timer = addtimer(CALLBACK(src, PROC_REF(_flush_player_counts_update)), 0.5 SECONDS, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /datum/controller/subsystem/title_bm/proc/_flush_player_counts_update()
 	player_counts_timer = null
-	if(QDELETED(src) || is_lobby_overloaded())
+	if(QDELETED(src))
+		return
+	if(is_lobby_overloaded())
+		lobby_counts_pending = TRUE
+		_schedule_lobby_work()
 		return
 	var/payload = _build_counts_payload()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)

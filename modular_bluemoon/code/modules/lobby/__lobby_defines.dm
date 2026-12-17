@@ -27,6 +27,8 @@
 /// Пороги перегрузки, при которых лобби временно не шлёт ничего клиентам.
 #define BM_LOBBY_OVERLOAD_TD_CURRENT 35
 #define BM_LOBBY_OVERLOAD_TD_AVG_FAST 20
+/// Как часто проверять снятие перегрузки, пока отложенные обновления ждут отправки.
+#define BM_LOBBY_OVERLOAD_RETRY_INTERVAL (2 SECONDS)
 /// Не учитываем нагрузку первых секунд раунда
 #define BM_LOBBY_OVERLOAD_ROUND_START_GRACE (1 MINUTES)
 

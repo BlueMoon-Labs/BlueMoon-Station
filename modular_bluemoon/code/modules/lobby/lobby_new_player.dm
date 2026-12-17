@@ -52,10 +52,13 @@
 	return ..()
 
 /mob/dead/new_player/proc/bm_show_lobby()
-	if(!client || client.mob != src || SStitle_bm?.is_lobby_overloaded())
+	if(!client || client.mob != src)
 		return
 	if(spawning || new_character)
 		bm_lobby_visible = FALSE
+		return
+	if(SStitle_bm?.is_lobby_overloaded())
+		SStitle_bm.queue_lobby_show(src)
 		return
 
 	winset(client, null, "map.is-visible=false;status_bar.is-visible=false;bm_lobby_browser.is-disabled=false;bm_lobby_browser.is-visible=false")
@@ -79,7 +82,10 @@
 	bm_lobby_visible = TRUE
 
 /mob/dead/new_player/proc/bm_update_lobby_html()
-	if(!client || client.mob != src || SStitle_bm?.is_lobby_overloaded())
+	if(!client || client.mob != src)
+		return
+	if(SStitle_bm?.is_lobby_overloaded())
+		SStitle_bm.queue_lobby_show(src)
 		return
 	bm_lobby_ready = FALSE
 	src << browse(_bm_build_html(_bm_prepare_background()), "window=bm_lobby_browser")
@@ -112,7 +118,11 @@
  * ссылку, у одинаковой картинки одинаковую.
  */
 /mob/dead/new_player/proc/_bm_send_background(img_rsc, filename)
-	if(!client || !img_rsc || SStitle_bm?.is_lobby_overloaded())
+	if(!client || !img_rsc)
+		return filename
+	if(SStitle_bm?.is_lobby_overloaded())
+		if(bm_is_lobby_viewer() && bm_lobby_ready)
+			SStitle_bm.queue_lobby_bg_refresh(src)
 		return filename
 	if(client.bm_lobby_sent_bg[img_rsc] != filename)
 		src << browse(img_rsc, "file=[filename];display=0")
@@ -133,6 +143,8 @@
 
 /mob/dead/new_player/proc/bm_push_background(skip_video = FALSE)
 	if(!bm_can_receive_lobby_updates())
+		if(bm_is_lobby_viewer() && bm_lobby_ready && SStitle_bm?.is_lobby_overloaded())
+			SStitle_bm.queue_lobby_bg_refresh(src)
 		return
 	var/show_admin_bg = !client.prefs || client.prefs.bm_lobby_show_admin_bg
 	if(!skip_video && !bm_lobby_image && SStitle_bm?.current_video_payload && show_admin_bg)
@@ -449,6 +461,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 				client.prefs.bm_lobby_show_admin_bg = !client.prefs.bm_lobby_show_admin_bg
 				client.prefs.save_pref_var("bm_lobby_show_admin_bg")
 				client << output(client.prefs.bm_lobby_show_admin_bg, "bm_lobby_browser:bm_update_admin_bg_indicator")
+				if(!client.prefs.bm_lobby_show_admin_bg)
+					client << output("1", "bm_lobby_browser:bm_clear_admin_media")
 				bm_push_background()
 			return
 

@@ -79,7 +79,6 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/song_artist = null
 	var/song_cover = null
 	var/cover_asset_name = null
-	var/cover_asset_url = null
 	var/cover_asset_hash = null
 	/// BPM из metadata.json.
 	var/bpm = 0
@@ -447,13 +446,13 @@ SUBSYSTEM_DEF(jukeboxes)
 			cover_hash = rustg_hash_file(RUSTG_HASH_MD5, cover_path)
 		T.cover_asset_hash = cover_hash || md5(T.song_cover)
 		SSassets.transport.register_asset(T.cover_asset_name, file(cover_path), T.cover_asset_hash)
-		T.cover_asset_url = SSassets.transport.get_asset_url(T.cover_asset_name)
+	var/transport_key = "[SSassets.transport.type]:[SSassets.transport.dont_mutate_filenames]:[CONFIG_GET(string/asset_cdn_url)]:[CONFIG_GET(string/asset_cdn_webroot)]"
 	if(C)
-		var/sent_key = "[T.cover_asset_name]:[T.cover_asset_hash]"
+		var/sent_key = "[T.cover_asset_name]:[T.cover_asset_hash]:[transport_key]"
 		if(C.jukebox_cover_sent_key != sent_key)
 			SSassets.transport.send_assets(C, T.cover_asset_name)
 			C.jukebox_cover_sent_key = sent_key
-	return T.cover_asset_url
+	return SSassets.transport.get_asset_url(T.cover_asset_name)
 
 /// Creates audio channels for jukeboxes to use, run first to prevent init failing to fill this
 /datum/controller/subsystem/jukeboxes/proc/init_channels()

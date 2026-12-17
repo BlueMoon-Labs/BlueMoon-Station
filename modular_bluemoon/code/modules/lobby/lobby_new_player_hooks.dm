@@ -25,7 +25,13 @@
 
 /client/proc/bm_push_lobby_music()
 	var/mob/dead/new_player/player = mob
-	if(!istype(player) || !player.bm_is_lobby_viewer() || SStitle_bm?.is_lobby_overloaded())
+	if(!istype(player))
+		return
+	if(SStitle_bm?.is_lobby_overloaded())
+		if(player.bm_is_lobby_viewer())
+			SStitle_bm.queue_lobby_music(src)
+		return
+	if(!player.bm_is_lobby_viewer())
 		return
 	if(!(prefs?.toggles & SOUND_LOBBY))
 		return

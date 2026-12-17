@@ -229,6 +229,20 @@ function bm_show_invite(text) {
   });
 }
 
+function bm_clear_admin_media() {
+  var bg = document.getElementById('bm-bg');
+  if (!bg) return;
+  if (bg.tagName === 'VIDEO' || bg.tagName === 'IFRAME') {
+    if (bg.tagName === 'VIDEO' && bg.pause) bg.pause();
+    bg.removeAttribute('src');
+    var img = document.createElement('img');
+    img.id = 'bm-bg'; img.className = 'bg'; img.alt = '';
+    bg.parentNode.replaceChild(img, bg);
+    bm_show_volume_panel(null);
+    _bm_video_confirm_dismiss();
+  }
+}
+
 function bm_set_background(data) {
   var bg = document.getElementById('bm-bg');
   if (!bg) return;
