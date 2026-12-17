@@ -1122,7 +1122,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return FALSE
 	var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
 	if(!dropoff_area || get_area(user) != dropoff_area)
-		to_chat(user, span_warning("Доставьте предмет в точку передачи InteQ: [contract.dropoff_location]."))
+		to_chat(user, span_warning("Доставьте предмет в зону передачи InteQ: [contract.dropoff_location]."))
 		return FALSE
 	if(contract.delivery_pod_ref?.resolve())
 		to_chat(user, span_warning("Дроппод для этого контракта уже вызван."))
@@ -1363,9 +1363,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
 			if(dropoff_area)
 				var/turf/user_turf = get_turf(user)
-				var/turf/dropoff_turf = locate() in dropoff_area
-				if(user_turf && dropoff_turf)
-					var/raw_dir = get_dir(user_turf, dropoff_turf)
+				// Ищем ближайший тайл зоны к игроку, а не первый попавшийся.
+				var/turf/closest_turf = null
+				var/closest_dist = INFINITY
+				for(var/turf/open/floor/floor_turf in dropoff_area.contents)
+					if(!is_station_level(floor_turf.z))
+						continue
+					var/d = get_dist(user_turf, floor_turf)
+					if(d < closest_dist)
+						closest_dist = d
+						closest_turf = floor_turf
+				if(user_turf && closest_turf)
+					var/raw_dir = get_dir(user_turf, closest_turf)
 					dropoff_dir = dir2text(raw_dir) || ""
 		contracts += list(list(
 			"contract_id" = contract.contract_id,
