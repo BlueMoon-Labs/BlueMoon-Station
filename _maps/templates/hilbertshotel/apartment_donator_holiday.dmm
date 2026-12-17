@@ -11,6 +11,7 @@
 "co" = (/obj/structure/railing{dir = 8; pixel_y = -3; color = "#683d21"; pixel_x = -2},/obj/structure/railing{dir = 4; pixel_y = -8; color = "#683d21"},/turf/open/floor/plasteel/stairs/medium{color = "#5d341f"},/area/hilbertshotel)
 "cx" = (/obj/structure/closet/crate/bin{name = "zak timeout box"; pixel_y = 7; pixel_x = -2},/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 6},/obj/structure/decorative{icon = 'modular_bluemoon/icons/obj/heretic_spirit.dmi'; icon_state = "spirit_lantern"; name = "lantern"; pixel_y = 20; anchored = 1; layer = 3.1},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 4},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "cO" = (/obj/effect/turf_decal/siding/wood{dir = 9},/obj/effect/turf_decal/siding/wood/corner,/obj/structure/decorative{icon = 'modular_bluemoon/icons/obj/heretic_spirit.dmi'; icon_state = "spirit_lantern"; name = "lantern"; pixel_y = 20; anchored = 1; layer = 3},/obj/structure/bookcase{icon_state = "case-1"},/obj/structure/decorative{icon = 'icons/obj/bookcase.dmi'; icon_state = "book-4"; anchored = 1},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 4},/turf/open/floor/carpet/green,/area/hilbertshotel)
+"cP" = (/obj/effect/turf_decal/siding/dark_red{dir = 8},/obj/structure/chair/wood{dir = 4; pixel_y = -12},/turf/open/floor/carpet,/area/hilbertshotel)
 "cX" = (/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#5b92b3"; light_range = 6},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "dt" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 10},/obj/structure/decorative{icon = 'modular_bluemoon/icons/obj/heretic_spirit.dmi'; icon_state = "spirit_lantern"; name = "lantern"; pixel_y = 20; anchored = 1; layer = 4.2},/obj/item/kirbyplants{icon_state = "plant-22"; pixel_y = -1; pixel_x = 1},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 4},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "dx" = (/obj/effect/turf_decal/weather/snow/corner{dir = 6},/obj/effect/snowfall_visual,/obj/effect/turf_decal/siding/thinplating_new,/turf/open/floor/plating/asteroid/snow{initial_gas_mix = "o2=21.78;n2=82.36;TEMP=275"},/area/hilbertshotel)
@@ -146,6 +147,7 @@
 "Eg" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/effect/turf_decal/siding/wood/thin{dir = 1},/turf/open/floor/wood/wood_5,/area/hilbertshotel)
 "Ej" = (/obj/effect/snowfall_visual,/obj/structure/railing,/obj/effect/turf_decal/weather/snow/corner,/obj/effect/turf_decal/siding/wideplating_new{dir = 1},/turf/open/floor/brick/steel/pattern3,/area/hilbertshotel)
 "El" = (/obj/effect/snowfall_visual,/obj/effect/turf_decal/weather/snow/corner{dir = 5},/obj/effect/turf_decal/weather/snow/corner{dir = 6},/turf/open/floor/brick,/area/hilbertshotel)
+"Em" = (/obj/effect/turf_decal/siding/dark_red{dir = 4},/obj/structure/chair/wood{dir = 8; pixel_y = -12},/turf/open/floor/carpet,/area/hilbertshotel)
 "EL" = (/obj/effect/snowfall_visual,/mob/living/simple_animal/hostile/asteroid/wolf{dir = 4; faction = list("neutral")},/turf/open/floor/plating/asteroid/snow{initial_gas_mix = "o2=21.78;n2=82.36;TEMP=275"},/area/hilbertshotel)
 "Fe" = (/obj/effect/turf_decal/weather/snow/corner{dir = 8},/obj/effect/snowfall_visual,/turf/open/floor/plating/ice/temperate{initial_gas_mix = "o2=21.78;n2=82.36;TEMP=275"},/area/hilbertshotel)
 "Fm" = (/obj/effect/turf_decal/weather/snow/corner{dir = 9},/obj/effect/snowfall_visual,/turf/open/floor/brick,/area/hilbertshotel)
@@ -204,7 +206,7 @@
 "Rs" = (/obj/structure/decorative{icon_state = "giftdeliverypackage1"; icon = 'icons/obj/storage.dmi'; name = "gift"; anchored = 1; pixel_y = 21; pixel_x = -13; desc = "Подъёлочный подарок, интересно что внутри!"},/obj/effect/turf_decal/siding/wideplating_new{dir = 6},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "Rz" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 4},/obj/effect/turf_decal/siding/wood/thin{dir = 4},/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 8},/obj/effect/turf_decal/siding/wood/thin/corner,/obj/effect/turf_decal/siding/wood/thin/corner{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "RB" = (/obj/effect/turf_decal/siding/dark_red{dir = 10},/turf/open/floor/carpet,/area/hilbertshotel)
-"RC" = (/obj/effect/turf_decal/siding/dark_red{dir = 1},/turf/open/floor/carpet,/area/hilbertshotel)
+"RC" = (/obj/effect/turf_decal/siding/dark_red{dir = 1},/obj/structure/chair/sofa/corp{color = "#DE3A3A"},/turf/open/floor/carpet,/area/hilbertshotel)
 "RL" = (/obj/structure/window/spawner,/obj/effect/turf_decal/siding/wideplating/dark,/obj/structure/table/wood/fancy/royalblack,/obj/structure/decorative{icon_state = "veil_crystal"; icon = 'modular_bluemoon/icons/obj/heretic_veil_crystal.dmi'; name = "veil crystal"; desc = "Друза тёмных кристаллов в бронзовом когте"; pixel_y = 7; anchored = 1; pixel_x = -7; layer = 3.2},/obj/item/melee/rapier{pixel_y = 6; pixel_x = 13; layer = 3.1; anchored = 1},/obj/structure/alien_artifact/protector{pixel_y = 16; pixel_x = 5; layer = 3.1},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "RQ" = (/obj/effect/turf_decal/siding/wideplating_new/dark/corner{dir = 4},/obj/effect/turf_decal/siding/wood/thin/corner{dir = 4},/obj/structure/railing/corner{color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 10},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "RR" = (/obj/effect/snowfall_visual,/obj/structure/railing{dir = 8},/obj/effect/turf_decal/weather/snow/corner{dir = 8},/obj/effect/turf_decal/siding/wideplating_new{dir = 4},/turf/open/floor/brick/steel/pattern3,/area/hilbertshotel)
@@ -220,6 +222,7 @@
 "Ut" = (/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/effect/turf_decal/siding/wood/corner,/turf/open/floor/wood/wood_11,/area/hilbertshotel)
 "Uu" = (/obj/effect/turf_decal/siding/dark_red{dir = 9},/turf/open/floor/carpet,/area/hilbertshotel)
 "Uy" = (/turf/open/space/bluespace,/area/hilbertshotel)
+"UD" = (/obj/effect/turf_decal/siding/dark_red{dir = 1},/obj/structure/chair/sofa/corp/right{color = "#DE3A3A"},/turf/open/floor/carpet,/area/hilbertshotel)
 "UI" = (/obj/structure/toilet{dir = 4; pixel_y = 6},/obj/effect/turf_decal/siding/wideplating_new/dark/end{dir = 8},/obj/effect/turf_decal/siding/dark/end{dir = 8},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#5b92b3"; light_range = 6},/turf/open/floor/brick,/area/hilbertshotel)
 "Vc" = (/obj/effect/turf_decal/siding/wideplating/dark,/obj/machinery/jukebox{req_one_access = null},/turf/open/floor/brick/steel/pattern9,/area/hilbertshotel)
 "Vp" = (/obj/effect/turf_decal/siding/wood{dir = 8},/obj/effect/turf_decal/siding/wood{dir = 4},/turf/open/floor/carpet/green,/area/hilbertshotel)
@@ -237,7 +240,7 @@
 "XE" = (/obj/effect/snowfall_visual,/turf/open/floor/plating/ice/temperate{initial_gas_mix = "o2=21.78;n2=82.36;TEMP=275"},/area/hilbertshotel)
 "XN" = (/obj/structure/table/wood/fancy,/obj/structure/decorative{icon = 'icons/obj/food/containers.dmi'; icon_state = "plate"; pixel_y = 5; name = "plate"},/obj/item/reagent_containers/food/drinks/trophy{pixel_y = 10; pixel_x = 15},/obj/structure/decorative{icon_state = "dance_light"; icon = 'modular_bluemoon/icons/obj/heretic_mansus.dmi'; name = "candlestick"; pixel_y = -2; layer = 3.1},/turf/open/floor/carpet,/area/hilbertshotel)
 "XS" = (/obj/effect/turf_decal/weather/snow/corner{dir = 1},/turf/open/floor/brick,/area/hilbertshotel)
-"Ym" = (/obj/structure/chair/wood,/obj/effect/turf_decal/siding/dark_red{dir = 1},/turf/open/floor/carpet,/area/hilbertshotel)
+"Ym" = (/obj/effect/turf_decal/siding/dark_red{dir = 1},/obj/structure/chair/sofa/corp/left{color = "#DE3A3A"},/turf/open/floor/carpet,/area/hilbertshotel)
 "Yp" = (/obj/effect/turf_decal/siding/wideplating_new/dark,/obj/effect/turf_decal/siding/wood/thin,/obj/structure/chair/sofa/corp{dir = 1; color = "#fbe8bd"},/turf/open/floor/wood/wood_5,/area/hilbertshotel)
 "Yq" = (/turf/open/floor/wood/wood_1,/area/hilbertshotel)
 "YC" = (/obj/effect/turf_decal/siding/wood/thin{dir = 4; pixel_x = 3},/obj/effect/turf_decal/siding/wood/thin{dir = 8; pixel_x = -2},/obj/structure/flora/junglebush/c{pixel_y = -4},/obj/effect/turf_decal/siding/wood/thin{dir = 1; pixel_y = -1},/obj/structure/window/spawner/directional/north,/mob/living/simple_animal/hostile/carp{icon_state = "carp_ny"; faction = list("neutral"); name = "holiday carp"; desc = "Свирепое существо в смешной шапочке."},/obj/structure/window/spawner/directional/east{pixel_x = 4},/obj/structure/window/spawner/directional/west{pixel_x = -4},/turf/open/floor/plating/beach/water,/area/hilbertshotel)
@@ -259,8 +262,8 @@ rrSznZsbXEhamZMxMxfmfmMxMxSzrrrrrrrrrrrrrrrrrrrrrrSzSzSzSzSzSzSzSzrr
 rrSzsbXEinYGtjMxjgvXOkIDMxrrMxMxfSMxMxrrMxMxtWMxMxSzionZnZnZnZnZSzrr
 rrSzXEinmVeVtjMxPiHEHESvMxMxMxmpVcqiMxMxMxnhRLUkMxMxwRnZYGaQnZYGSzrr
 rrSzinYGnZnZtjfmiqiGzYiJHVMxcxnBIRvHdEkIJbVQjEoSdtMxwRaQnZnZnZnZSzrr
-rrSznZnZnZeVtjfmxIJEZizYUttvhxRnlCUuYmRCYmCRPXSojmfmZhnZnZnZYGnZSzrr
-rrSznZnZYGnZaiMxmcelpoArngMxzuYCRzDvXNGMftkvPTrIWKfmwRvYYGnZnZnZSzrr
+rrSznZnZnZeVtjfmxIJEZizYUttvhxRnlCUuYmRCUDCRPXSojmfmZhnZnZnZYGnZSzrr
+rrSznZnZYGnZaiMxmcelpoArngMxzuYCRzcPXNGMftEmPTrIWKfmwRvYYGnZnZnZSzrr
 rrSzSzSzSzSzSzMxMxMxesMxMxMxqhFWhDDvVtyTmEkvCqzNayfmuGnZmVoknZnZSzrr
 rrrrrrrrMxMxMxMxLfkTCcJsMxhlRVdzRmRBHYBvHYbzKbIURsfmwRnZnZvYYGnZSzrr
 UyUyUyrrMxUIuVxrsjWXplzDMxPpEgCfRQPWPlbkgriEzowduPMxwRYGnZnZnZnZSzrr
