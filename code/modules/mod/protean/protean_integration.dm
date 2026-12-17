@@ -45,7 +45,10 @@
 	if(slot != ITEM_SLOT_BACK || !isprotean(human))
 		return FALSE
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
-	if(QDELETED(suit) || human.back != suit || item == suit)
+	// Слот спины у Protean занят собственным МОДом на всём пути спавна:
+	// лодаутная сумка уходит внутрь костюма независимо от того, успел ли
+	// аутфит вернуть МОД на спину к моменту выдачи лодаута.
+	if(QDELETED(suit) || item == suit)
 		return FALSE
 	if(!SEND_SIGNAL(suit, COMSIG_TRY_STORAGE_INSERT, item, null, TRUE, TRUE))
 		item.forceMove(suit)
@@ -72,10 +75,16 @@
 	if(backpack)
 		human.temporarilyRemoveItemFromInventory(backpack, force = TRUE)
 	equip_modsuit(human)
+	if(human.back != suit && !QDELETED(suit))
+		suit.forceMove(human)
+		human.equip_to_slot_if_possible(suit, ITEM_SLOT_BACK, disable_warning = TRUE)
 	ADD_TRAIT(suit, TRAIT_NODROP, PROTEAN_TRAIT)
 	if(job_suit)
 		job_suit.forceMove(human)
-		suit.assimilate_modsuit(human, job_suit, TRUE)
+		if(!suit.assimilate_modsuit(human, job_suit, TRUE) && !QDELETED(job_suit))
+			// Поглощение не удалось — прячем чужой МОД внутрь своего костюма,
+			// а не оставляем его невидимо болтаться в содержимом тела.
+			job_suit.forceMove(suit)
 	else if(backpack)
 		qdel(backpack)
 	for(var/atom/movable/item in saved_contents)
@@ -95,6 +104,31 @@
 	crate_name = "protean organs"
 	access = ACCESS_ROBOTICS
 	crate_type = /obj/structure/closet/crate/secure/science
+
+// Печать протеанских органов доступна после исследования Upgraded Cybernetic Organs:
+// рефактори и оркестратор — то, что нужно для реанимации свёрнутого Protean;
+// остальные органы мозг восстанавливает сам.
+/datum/design/protean_refactory
+	name = "Protean Refactory"
+	desc = "Рефактори протеана: перерабатывает материалы в массу нанитов и нужен для ремонта свёрнутого Protean."
+	id = "protean_refactory"
+	build_type = PROTOLATHE | MECHFAB
+	construction_time = 50
+	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
+	build_path = /obj/item/organ/stomach/protean
+	category = list("Cybernetics", "Organs")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
+
+/datum/design/protean_orchestrator
+	name = "Protean Orchestrator"
+	desc = "Оркестратор протеана: небольшой компьютер для высокопараллельных вычислений, управляющий телом Protean."
+	id = "protean_orchestrator"
+	build_type = PROTOLATHE | MECHFAB
+	construction_time = 50
+	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
+	build_path = /obj/item/organ/heart/protean
+	category = list("Cybernetics", "Organs")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
 
 /datum/supply_pack/science/protean_vessel
 	name = "Protean Vessel"
