@@ -1992,7 +1992,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return FALSE
 	delivered_item.forceMove(recovery_turf)
 	delivery_received = FALSE
-	if(system && contract && (contract in system.active_contracts) && contract.delivery_pod_ref?.resolve() == src)
+	if(system && contract && (contract in system.active_contracts) && IS_WEAKREF_OF(src, contract.delivery_pod_ref))
 		contract.delivery_received = FALSE
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
@@ -2015,8 +2015,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/contract_was_active = system && contract && (contract in system.active_contracts)
-	var/contract_was_linked = contract?.delivery_pod_ref?.resolve() == src
+	var/contract_was_linked = IS_WEAKREF_OF(src, contract?.delivery_pod_ref)
 	if(contract_was_linked)
+		if(delivery_recovered)
+			contract.delivery_received = FALSE
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
 	if(contract_was_active && contract_was_linked && !delivery_recovered)
