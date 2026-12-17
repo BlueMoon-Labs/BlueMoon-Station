@@ -20,6 +20,7 @@
 
 /obj/item/mod/control/pre_equipped/protean/Initialize(mapload, new_theme, new_skin)
 	. = ..()
+	resistance_flags |= INDESTRUCTIBLE // тема перезаписывает флаги при setup_theme, возвращаем защиту корпуса
 	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 	AddElement(/datum/element/strippable/protean, GLOB.strippable_human_items)
 
@@ -196,6 +197,7 @@
 	QDEL_NULL(hardlight_effect)
 	theme = new_theme
 	theme.setup_theme(src, new_skin)
+	resistance_flags |= INDESTRUCTIBLE // смена темы снова перезаписала флаги частей
 	for(var/obj/item/mod/module/armor/plate in armor_modules)
 		if(theme.compatible_with_armor_modules)
 			install(plate)

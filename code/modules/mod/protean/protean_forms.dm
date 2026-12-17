@@ -146,7 +146,7 @@
 	var/datum/species/protean/species = target
 	if(!istype(species) || !species.is_puddle())
 		return FALSE
-	var/mob/living/buckled_mob = owner?.buckled
+	var/mob/living/buckled_mob = astype(owner?.buckled, /mob/living)
 	if(buckled_mob?.stat == DEAD)
 		return ..()
 	return ..() && species.body_form_available(owner)
@@ -157,12 +157,12 @@
 	var/datum/species/protean/species = target
 	if(!human || !istype(species) || !species.is_puddle())
 		return
-	var/mob/living/carbon/corpse = human.buckled
-	if(iscarbon(corpse) && corpse.stat == DEAD)
+	var/mob/living/carbon/human/corpse = astype(human.buckled, /mob/living/carbon/human)
+	if(corpse?.stat == DEAD)
 		corpse.unbuckle_mob(human, force = TRUE)
 		human.visible_message(span_notice("[human] спускается с трупа."))
 		return
-	for(var/mob/living/carbon/candidate in range(1, human))
+	for(var/mob/living/carbon/human/candidate in range(1, human))
 		if(candidate.stat == DEAD && candidate != human)
 			corpse = candidate
 			break
@@ -173,10 +173,12 @@
 	sleep(1 SECONDS)
 	if(QDELETED(src) || QDELETED(human) || QDELETED(corpse) || !species.is_puddle() || corpse.stat != DEAD || !human.Adjacent(corpse) || human.buckled)
 		return
-	corpse.buckle_mob(human, TRUE, TRUE, buckle_type = RIDING_PIGGYBACK, auto_by_type = TRUE)
+	corpse.buckle_mob(human, TRUE, TRUE, hands_needed = 0, target_hands_needed = 0, buckle_type = RIDING_PIGGYBACK)
 
 /obj/item/mod/control/pre_equipped/protean/relaymove(mob/living/carbon/human/user, direction)
-	if(user != get_protean() || user.loc != src || !isturf(loc) || anchored || !direction || user.stat != CONSCIOUS)
+	if(user != get_protean() || user.loc != src || anchored || !direction || user.stat != CONSCIOUS)
+		return FALSE
+	if(wearer ? !isturf(wearer.loc) : !isturf(loc))
 		return FALSE
 	var/obj/item/organ/brain/protean/brain = user.getorganslot(ORGAN_SLOT_BRAIN)
 	if(!istype(brain) || brain.dead || brain.transform_user || brain.rebuilding || !COOLDOWN_FINISHED(src, movement_cooldown))

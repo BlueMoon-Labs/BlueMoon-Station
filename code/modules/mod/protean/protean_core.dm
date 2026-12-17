@@ -44,17 +44,18 @@
 		return null
 	if(!istype(brain) || brain.dead)
 		return null
-	return stomach.metal
+	return stomach.metal / PROTEAN_CHARGE_METAL_PER_UNIT
 
 /obj/item/mod/core/protean/max_charge_amount()
-	return PROTEAN_METAL_MAX
+	return PROTEAN_METAL_MAX / PROTEAN_CHARGE_METAL_PER_UNIT
 
 /obj/item/mod/core/protean/add_charge(amount)
 	var/obj/item/organ/stomach/protean/stomach = charge_source()
 	if(!istype(stomach) || amount <= 0)
-		return FALSE
+		return 0
+	var/old_metal = stomach.metal
 	stomach.metal = min(stomach.metal_max, stomach.metal + amount * PROTEAN_CHARGE_METAL_PER_UNIT)
-	return TRUE
+	return (stomach.metal - old_metal) / PROTEAN_CHARGE_METAL_PER_UNIT
 
 /obj/item/mod/core/protean/subtract_charge(amount)
 	var/obj/item/organ/stomach/protean/stomach = charge_source()
