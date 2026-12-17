@@ -3,7 +3,7 @@
 /datum/round_event_control/zombie_infestation
 	name = "ROMEROL Pathogen Outbreak"
 	typepath = /datum/round_event/zombie_infestation
-	weight = 1
+	weight = 5
 	earliest_start = 60 MINUTES
 	max_occurrences = 1
 	min_players = 50
@@ -11,6 +11,7 @@
 	severity = DIRECTOR_SEVERITY_MAJOR
 	intensity = 60
 	description = "Случайные члены экипажа на станции получают скрытую ромерол-инфекцию."
+	required_round_type = list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT) // Только не в Эксту.
 
 /datum/round_event/zombie_infestation
 	announce_when = 120

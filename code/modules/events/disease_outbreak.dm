@@ -38,6 +38,7 @@ GLOBAL_LIST_INIT(minor_outbreak_diseases, list(
 	disruption = DIRECTOR_DISRUPTION_DISRUPTIVE
 	description = "Заражает 4–8 человек активной болезнью со второй стадии. В 50% случаев — общий усиленный штамм с 4–6 вредными симптомами."
 	admin_setup = list(/datum/event_admin_setup/disease_outbreak)
+	required_round_type = list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT) // Только не в Эксту.
 
 /datum/round_event_control/disease_outbreak/minor
 	name = "Minor Disease Outbreak"
@@ -46,6 +47,7 @@ GLOBAL_LIST_INIT(minor_outbreak_diseases, list(
 	severity = DIRECTOR_SEVERITY_MINOR
 	disruption = DIRECTOR_DISRUPTION_MILD
 	alert_observers = FALSE
+	required_round_type = null
 
 /datum/round_event/disease_outbreak
 	announce_when	= 15
