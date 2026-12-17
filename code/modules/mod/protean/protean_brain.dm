@@ -22,6 +22,7 @@
 	var/rebuilding = FALSE
 
 	var/revive_timer_id
+	var/revive_check_timer_id
 
 	var/retreat_timer_id
 
@@ -34,6 +35,7 @@
 	end_transform()
 	set_transform_traits(FALSE)
 	deltimer(revive_timer_id)
+	deltimer(revive_check_timer_id)
 	deltimer(retreat_timer_id)
 	limb_cache = null
 	return ..()
@@ -71,8 +73,10 @@
 	if(istype(brain_owner?.loc, /obj/item/mod/control/pre_equipped/protean))
 		UnregisterSignal(brain_owner.loc, COMSIG_MOVABLE_MOVED)
 	deltimer(revive_timer_id)
+	deltimer(revive_check_timer_id)
 	deltimer(retreat_timer_id)
 	revive_timer_id = null
+	revive_check_timer_id = null
 	retreat_timer_id = null
 	. = ..()
 	if(!brain_owner)
@@ -120,11 +124,18 @@
 		data[visual_var] = islist(value) ? value.Copy() : value
 	return data
 
-// Обычный revive (дефибриллятор, админское оживление) не знает про кастомный флаг dead:
-// без сброса здесь тело живо, но мозг всё ещё мёртв — действия недоступны и из костюма не выйти.
+// Обычный revive (дефибриллятор, админское оживление) не знает про кастомный флаг dead.
+// Сигнал приходит до проверки успеха: откладываем сброс на следующий тик, чтобы неудачная
+// попытка (например, Revival при здоровье ниже -100) не делала мозг «живым» у мёртвого тела.
 /obj/item/organ/brain/protean/proc/on_owner_revive(mob/living/source)
 	SIGNAL_HANDLER
-	if(!dead)
+	if(!dead || revive_check_timer_id)
+		return
+	revive_check_timer_id = addtimer(CALLBACK(src, PROC_REF(finish_owner_revive), source), 0, TIMER_STOPPABLE)
+
+/obj/item/organ/brain/protean/proc/finish_owner_revive(mob/living/source)
+	revive_check_timer_id = null
+	if(QDELETED(src) || QDELETED(source) || source != owner || !dead || source.stat == DEAD)
 		return
 	dead = FALSE
 	deltimer(revive_timer_id)
