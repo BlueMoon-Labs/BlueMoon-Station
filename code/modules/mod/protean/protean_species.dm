@@ -61,6 +61,7 @@
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/reform)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_starvation)
+	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
 	if(human.remote_control == get_protean_modsuit(human))
 		human.remote_control = null
 	var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
