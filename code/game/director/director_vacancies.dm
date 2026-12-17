@@ -71,7 +71,7 @@ GLOBAL_LIST_INIT(director_vacancy_departments, list(
 			continue
 		if(isnewplayer(player))
 			var/mob/dead/new_player/lobby_player = player
-			if(!lobby_player.bm_lobby_ready || lobby_player.spawning)
+			if(!lobby_player.bm_lobby_ready || lobby_player.spawning || SStitle_bm?.is_lobby_overloaded())
 				continue
 			player_client << output(url_encode("[missing_text] Нажмите, чтобы войти в смену."), "bm_lobby_browser:bm_show_invite")
 		else if(isobserver(player))

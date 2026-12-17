@@ -19,6 +19,23 @@ SUBSYSTEM_DEF(title_bm)
 	var/current_nsfw_image
 	var/list/title_music_meta = list()
 	var/title_music_meta_loaded = FALSE
+	var/list/image_cache_names = list()
+	var/list/lobby_bg_queue = list()
+	var/lobby_bg_queue_timer
+	var/player_counts_timer
+
+/datum/controller/subsystem/title_bm/proc/is_lobby_overloaded()
+	if(!initialized)
+		return FALSE
+	if(!SSticker || !SSticker.initialized || SSticker.current_state <= GAME_STATE_SETTING_UP)
+		return FALSE
+	if(SSticker.current_state == GAME_STATE_PLAYING && SSticker.round_start_time \
+		&& world.time - SSticker.round_start_time < BM_LOBBY_OVERLOAD_ROUND_START_GRACE)
+		return FALSE
+	if(!SStime_track || !SStime_track.initialized)
+		return FALSE
+	return SStime_track.time_dilation_current >= BM_LOBBY_OVERLOAD_TD_CURRENT \
+		|| SStime_track.time_dilation_avg_fast >= BM_LOBBY_OVERLOAD_TD_AVG_FAST
 
 /// Перечитывает BM_LOBBY_HTML_FILE с диска и пересылает свежий HTML всем игрокам в лобби.
 /// Возвращает количество обновлённых клиентов.
@@ -29,8 +46,10 @@ SUBSYSTEM_DEF(title_bm)
 		lobby_html = ""
 		log_game("[name]: файл лобби [BM_LOBBY_HTML_FILE] не найден — используется запасная преамбула из кода.")
 	var/refreshed = 0
+	if(is_lobby_overloaded())
+		return refreshed
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.client)
+		if(!player.bm_is_lobby_viewer())
 			continue
 		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_update_lobby_html))
 		refreshed++
@@ -77,13 +96,16 @@ SUBSYSTEM_DEF(title_bm)
 /datum/controller/subsystem/title_bm/fire(resumed)
 	if(!SSticker || SSticker.current_state < GAME_STATE_PREGAME || !length(GLOB.new_player_list))
 		return
+	if(is_lobby_overloaded())
+		return
 	var/old_sfw_image = current_sfw_image
 	var/old_nsfw_image = current_nsfw_image
 	_rotate_current_images()
 	if(current_sfw_image == old_sfw_image && current_nsfw_image == old_nsfw_image)
 		return
+	var/list/push_players = list()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.client || !player.bm_lobby_ready || player.spawning || player.new_character)
+		if(!player.bm_can_receive_lobby_updates())
 			continue
 		// Админское медиа остаётся на экране; игроки с отключённым медиа видят ротацию.
 		var/show_nsfw = player.client.prefs?.bm_lobby_show_nsfw || FALSE
@@ -92,12 +114,49 @@ SUBSYSTEM_DEF(title_bm)
 			player.bm_lobby_image = get_next_image_for_player(show_nsfw, player.bm_lobby_image)
 		else if(show_admin_bg && (current_video_payload || can_show_admin_image(show_nsfw)))
 			continue
-		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_background))
+		push_players += player
+	_queue_lobby_bg_pushes(push_players)
+
+/datum/controller/subsystem/title_bm/proc/_queue_lobby_bg_pushes(list/players)
+	if(!LAZYLEN(players))
+		return
+	if(is_lobby_overloaded())
+		lobby_bg_queue.Cut()
+		return
+	lobby_bg_queue = players.Copy()
+	if(lobby_bg_queue_timer)
+		return
+	lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), BM_LOBBY_BG_QUEUE_INTERVAL, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/datum/controller/subsystem/title_bm/proc/_process_lobby_bg_queue()
+	lobby_bg_queue_timer = null
+	if(QDELETED(src) || is_lobby_overloaded() || !islist(lobby_bg_queue) || !length(lobby_bg_queue))
+		if(islist(lobby_bg_queue))
+			lobby_bg_queue.Cut()
+		return
+	var/sent = 0
+	while(length(lobby_bg_queue) && sent < BM_LOBBY_BG_QUEUE_BATCH)
+		var/mob/dead/new_player/player = lobby_bg_queue[1]
+		lobby_bg_queue.Cut(1, 2)
+		sent++
+		if(QDELETED(player) || !player.bm_can_receive_lobby_updates())
+			continue
+		player.bm_push_background()
+	if(length(lobby_bg_queue))
+		lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), BM_LOBBY_BG_QUEUE_INTERVAL, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /datum/controller/subsystem/title_bm/Destroy()
 	UnregisterSignal(SSticker, list(COMSIG_TICKER_ENTER_PREGAME, COMSIG_TICKER_ENTER_SETTING_UP))
+	if(lobby_bg_queue_timer)
+		deltimer(lobby_bg_queue_timer)
+		lobby_bg_queue_timer = null
+	if(player_counts_timer)
+		deltimer(player_counts_timer)
+		player_counts_timer = null
 	sfw_images = null
 	nsfw_images = null
+	image_cache_names = null
+	lobby_bg_queue = null
 	current_sfw_image = null
 	current_nsfw_image = null
 	cached_static_html = ""
@@ -162,12 +221,21 @@ SUBSYSTEM_DEF(title_bm)
 		if(!image_resource)
 			log_game("[name]: не удалось загрузить картинку [full_path].")
 			continue
+		image_cache_names[image_resource] = copytext(rustg_hash_file(RUSTG_HASH_MD5, full_path), 1, 17)
 		images |= image_resource
 		log_game("[name]: загружена картинка из [dir_path]: [full_path].")
 	return images
 
+/datum/controller/subsystem/title_bm/proc/get_image_cache_filename(img_rsc)
+	var/prefix = (img_rsc in nsfw_images) ? "bm_nsfw" : "bm_sfw"
+	var/hash = image_cache_names[img_rsc]
+	if(!hash)
+		hash = md5("[img_rsc]")
+	return "[prefix]_[hash].gif"
+
 /datum/controller/subsystem/title_bm/proc/_load_title_images(sfw_dir = BM_LOBBY_IMAGES_SFW, nsfw_dir = BM_LOBBY_IMAGES_NSFW)
 	// Собираем новые независимые списки: повторная загрузка не сохраняет старые файлы.
+	image_cache_names = list()
 	sfw_images = _load_images_from_dir(sfw_dir)
 	nsfw_images = _load_images_from_dir(nsfw_dir)
 	// При совпадении содержимого в обоих каталогах приоритет у NSFW.
@@ -247,8 +315,10 @@ SUBSYSTEM_DEF(title_bm)
 /datum/controller/subsystem/title_bm/proc/set_video(payload)
 	current_video_payload = payload
 	current_image = null
+	if(is_lobby_overloaded())
+		return
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.bm_lobby_ready || !player.client)
+		if(!player.bm_can_receive_lobby_updates())
 			continue
 		if(!player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg)
 			player.client << output(payload, "bm_lobby_browser:bm_set_background")
@@ -262,17 +332,23 @@ SUBSYSTEM_DEF(title_bm)
 
 	// Готовым — только меняем картинку через JS (без перезагрузки HTML → музыка не прерывается)
 	// Не готовым — полный показ лобби с нуля
+	if(is_lobby_overloaded())
+		return
+	var/list/push_players = list()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(player.spawning || player.new_character)
+		if(!player.bm_is_lobby_viewer())
 			continue
 		if(player.bm_lobby_ready)
-			INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_background))
+			push_players += player
 		else
 			INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_show_lobby))
+	_queue_lobby_bg_pushes(push_players)
 
 /datum/controller/subsystem/title_bm/proc/show_to_all()
+	if(is_lobby_overloaded())
+		return
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(player.spawning || player.new_character)
+		if(!player.bm_is_lobby_viewer())
 			continue
 		INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_show_lobby))
 
@@ -288,24 +364,28 @@ SUBSYSTEM_DEF(title_bm)
 	else
 		cached_notice_js = ""
 	var/toast_type = current_notice ? "'error'" : "'info'"
+	if(is_lobby_overloaded())
+		return
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.bm_lobby_ready || !player.client)
+		if(!player.bm_can_receive_lobby_updates())
 			continue
 		player.client << output("'[escaped]',[toast_type]", "bm_lobby_browser:bm_show_notice")
 
 /datum/controller/subsystem/title_bm/proc/update_character_name(mob/dead/new_player/user, name)
-	if(!(istype(user) && user.bm_lobby_ready && user.client))
+	if(!(istype(user) && user.bm_can_receive_lobby_updates()))
 		return
 	user.client << output(name, "bm_lobby_browser:bm_update_character")
 
 /datum/controller/subsystem/title_bm/proc/_get_player_counts()
 	var/ready = 0
+	var/lobby = 0
 	for(var/mob/dead/new_player/np as anything in GLOB.new_player_list)
-		if(QDELETED(np))
+		if(QDELETED(np) || !np.client || np.client.mob != np)
 			continue
+		lobby++
 		if(np.ready)
 			ready++
-	return list(length(GLOB.clients), length(GLOB.new_player_list), ready)
+	return list(length(GLOB.clients), lobby, ready)
 
 /// Вызывается при изменении ready-статуса игрока. Пересчитывает счётчик и рассылает payload.
 /datum/controller/subsystem/title_bm/proc/on_player_ready_change(delta)
@@ -318,14 +398,22 @@ SUBSYSTEM_DEF(title_bm)
 	return "[counts[1]],[counts[2]],[counts[3]],[timer_s],[is_pregame]"
 
 /datum/controller/subsystem/title_bm/proc/push_player_count_to(mob/dead/new_player/player)
-	if(!(istype(player) && player.bm_lobby_ready && player.client))
+	if(!(istype(player) && player.bm_can_receive_lobby_updates()))
 		return
 	player.client << output(_build_counts_payload(), "bm_lobby_browser:bm_update_counts")
 
 /datum/controller/subsystem/title_bm/proc/update_player_counts_all()
+	if(player_counts_timer || is_lobby_overloaded())
+		return
+	player_counts_timer = addtimer(CALLBACK(src, PROC_REF(_flush_player_counts_update)), 0.5 SECONDS, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/datum/controller/subsystem/title_bm/proc/_flush_player_counts_update()
+	player_counts_timer = null
+	if(QDELETED(src) || is_lobby_overloaded())
+		return
 	var/payload = _build_counts_payload()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(QDELETED(player) || !player.bm_lobby_ready || !player.client)
+		if(!player.bm_can_receive_lobby_updates())
 			continue
 		player.client << output(payload, "bm_lobby_browser:bm_update_counts")
 
@@ -336,14 +424,14 @@ SUBSYSTEM_DEF(title_bm)
 	update_nextfire(TRUE)
 	if(SSticker?.login_music)
 		for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-			if(!player.bm_lobby_ready || !player.client || player.bm_lobby_music_path)
+			if(!player.bm_can_receive_lobby_updates() || player.bm_lobby_music_path)
 				continue
 			INVOKE_ASYNC(player.client, TYPE_PROC_REF(/client, bm_push_lobby_music))
 
 /datum/controller/subsystem/title_bm/proc/_on_enter_setting_up()
 	SIGNAL_HANDLER
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(player.spawning || player.new_character || !player.client)
+		if(!player.bm_is_lobby_viewer())
 			continue
 		if(player.bm_lobby_ready)
 			INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_push_menu_update), TRUE)

@@ -20,6 +20,16 @@
 /// Интервал автоматической смены фоновых изображений лобби.
 #define BM_LOBBY_IMAGE_ROTATION_INTERVAL (5 MINUTES)
 
+/// Сколько клиентов получают новый фон за один шаг очереди, чтобы не забивать канал всем сразу.
+#define BM_LOBBY_BG_QUEUE_BATCH 1
+#define BM_LOBBY_BG_QUEUE_INTERVAL (0.5 SECONDS)
+
+/// Пороги перегрузки, при которых лобби временно не шлёт ничего клиентам.
+#define BM_LOBBY_OVERLOAD_TD_CURRENT 35
+#define BM_LOBBY_OVERLOAD_TD_AVG_FAST 20
+/// Не учитываем нагрузку первых секунд раунда
+#define BM_LOBBY_OVERLOAD_ROUND_START_GRACE (1 MINUTES)
+
 /// Потолок веса картинки лобби. Фон уходит `browse()`-ом по игровому соединению отдельной
 /// копией каждому клиенту, поэтому 25-мегабайтный `cyberpunk_cityscape.gif`, который лежал
 /// в пуле на проде, - это около 3 ГБ исходящего за первую минуту раунда на сотню входов,

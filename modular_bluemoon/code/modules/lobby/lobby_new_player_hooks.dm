@@ -14,15 +14,18 @@
 
 /mob/dead/new_player/Logout()
 	bm_assets_sent = FALSE
+	bm_lobby_visible = FALSE
 	bm_lobby_ready = FALSE
 	bm_lobby_music_path = ""
+	bm_lobby_music_rsc = null
+	bm_lobby_music_rsc_path = ""
 	bm_lobby_track_name = ""
 	SStitle_bm?.update_player_counts_all()
 	return ..()
 
 /client/proc/bm_push_lobby_music()
 	var/mob/dead/new_player/player = mob
-	if(!istype(player))
+	if(!istype(player) || !player.bm_is_lobby_viewer() || SStitle_bm?.is_lobby_overloaded())
 		return
 	if(!(prefs?.toggles & SOUND_LOBBY))
 		return
@@ -79,7 +82,12 @@
 							bm_lobby_music_cover_rsc = cover_rsc
 							bm_lobby_music_cover_file = cover_file
 
-	src << browse(fcopy_rsc(music_path), "file=bm_lobby_music.ogg;display=0")
+	if(player.bm_lobby_music_rsc_path != music_path || !player.bm_lobby_music_rsc)
+		player.bm_lobby_music_rsc = fcopy_rsc(music_path)
+		player.bm_lobby_music_rsc_path = music_path
+	if(player.bm_lobby_music_rsc && bm_lobby_music_sent_rsc != player.bm_lobby_music_rsc)
+		src << browse(player.bm_lobby_music_rsc, "file=bm_lobby_music.ogg;display=0")
+		bm_lobby_music_sent_rsc = player.bm_lobby_music_rsc
 	src << output("bm_lobby_music.ogg", "bm_lobby_browser:bm_load_audio")
 	if(track_name)
 		src << output(track_name, "bm_lobby_browser:bm_set_audio_track")
