@@ -78,19 +78,15 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		GLOB.mutant_overlays_cache.Cut(1, MUTANT_OVERLAY_CACHE_EVICT + 1)
 
 /mob/living/carbon/human/proc/generate_accessory_cache_key(mutable_appearance/accessory_overlay, datum/overlay_effect/effect_datum)
-	return "[accessory_overlay?.icon][accessory_overlay?.icon_state][effect_datum?.name][effect_datum?.color]"
-
-/mob/living/carbon/human/proc/get_overlay_from_cache(key)
-	return GLOB.mutant_overlays_cache[key]
-
-/mob/living/carbon/human/proc/write_overlay_icon_in_GLOB_cache(icon/overlayed_icon, cache_key)
-	GLOB.mutant_overlays_cache[cache_key] = overlayed_icon
-	clear_old_cache_if_it_need()
+	// У слоёв из редактора одинаковое текстовое имя и пустой icon_state.
+	return "\ref[accessory_overlay.icon]|[accessory_overlay.icon_state]|[effect_datum.type]|[effect_datum.color]|[effect_datum.need_use_color]"
 
 //---MARK: HUMAN PROCS
 /mob/living/carbon/human
 	var/list/mutant_part_appearances = list() //Хранит списки по ключам слоя. tail = list(tail_FRONT, tail_ADJ). Содержимое это mutable_apperance
 	var/list/layers_for_apply_effect = list()
+	var/list/rig_bodypart_effect_layers = list()
+	var/datum/overlay_effect/rig_hardlight_source
 
 //По сути, просто берёт иконку, красит её в цвет, в половину меняет прозрачность и накладывает эффект через блэнд.
 //Правит иконку на месте, поэтому кормить его можно только свежесозданной.
@@ -101,6 +97,21 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	if(effect_datum.icon) //Может накладывать любой эффект по форме спрайта
 		var/icon/alpha_mask = effect_datum.pre_build_icon
 		var/icon/M = new(alpha_mask)
+		// Never shrink the mask: PR #4605's Scale() causes incomplete projections.
+		// Preserve the original texture and animation; repeat it only for oversized sprites.
+		var/source_width = flat_icon.Width()
+		var/source_height = flat_icon.Height()
+		var/mask_width = M.Width()
+		var/mask_height = M.Height()
+		if(mask_width > 0 && mask_height > 0 && (source_width > mask_width || source_height > mask_height))
+			var/icon/tile = new(M)
+			M.Crop(1, 1, source_width, source_height)
+			for(var/x = 1, x <= source_width, x += mask_width)
+				for(var/y = 1, y <= source_height, y += mask_height)
+					if(x == 1 && y == 1)
+						continue
+					// OR preserves pixels already drawn in the other tiles.
+					M.Blend(tile, ICON_OR, x, y)
 		flat_icon.Blend(M, ICON_ADD)
 	return flat_icon
 
@@ -108,11 +119,15 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	var/datum/overlay_effect/effect_datum = overlay_params[OVERLAYS_EFFECT_DATUM_INDEX]
 	var/layer_name = overlay_params[OVERLAYS_LAYER_NAME_KEY_INDEX]
 	var/cache_list_key = generate_accessory_cache_key(accessory_overlay, effect_datum)
-	var/icon/template = get_overlay_from_cache(cache_list_key)
-
-	if(!template)
+	var/list/cached = GLOB.mutant_overlays_cache[cache_list_key]
+	var/icon/template
+	if(cached && cached[1] == accessory_overlay.icon)
+		template = cached[2]
+	else
 		template = fcopy_rsc(get_overlayed_icon(icon(accessory_overlay.icon, accessory_overlay.icon_state), effect_datum))
-		write_overlay_icon_in_GLOB_cache(template, cache_list_key)
+		// Держим исходный ресурс до вытеснения записи, чтобы BYOND не переиспользовал его ссылку.
+		GLOB.mutant_overlays_cache[cache_list_key] = list(accessory_overlay.icon, template)
+		clear_old_cache_if_it_need()
 
 	var/MA_layer = accessory_overlay.layer
 	var/layer_bump = GLOB.mutant_overlay_layer_bumps[layer_name]
@@ -120,6 +135,11 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		MA_layer += layer_bump
 
 	var/mutable_appearance/overlay_MA = mutable_appearance(icon = template, layer = MA_layer, plane = accessory_overlay.plane, alpha = LIGHTING_PLANE_ALPHA_VISIBLE, appearance_flags = accessory_overlay.appearance_flags, color = effect_datum.color, pixel_x = accessory_overlay.pixel_x, pixel_y = accessory_overlay.pixel_y, blend_mode=BLEND_OVERLAY)
+	// Локальная геометрия принадлежит части тела; рост и поза наследуются от моба.
+	overlay_MA.transform = accessory_overlay.transform
+	overlay_MA.pixel_w = accessory_overlay.pixel_w
+	overlay_MA.pixel_z = accessory_overlay.pixel_z
+	overlay_MA.dir = accessory_overlay.dir
 	overlay_MA.name = "[layer_name]_[accessory_overlay.icon_state]"
 	overlay_MA.hardlight_icon = accessory_overlay.icon
 	overlay_MA.hardlight_state = accessory_overlay.icon_state
@@ -130,9 +150,9 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 
 //MARK: Обновление и применение
 /datum/species/proc/update_overlay_by_key(key, mob/living/carbon/human/H, mutable_appearance/accessory_overlay)
-	if(!H.layers_for_apply_effect[key])
+	var/list/overlay_params = H.get_bodypart_effect_params(key)
+	if(!overlay_params)
 		return FALSE
-	var/overlay_params = H.layers_for_apply_effect[key]
 	accessory_overlay = H.use_effect_by_params(accessory_overlay, overlay_params)
 
 //Обновляем только те проходы, которых коснулась правка. null = оба.
@@ -141,7 +161,7 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		update_hair()
 	else if(has_common_layer(changed_layers, GLOB.body_hardlight_layers))
 		update_body_hardlight()
-	if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_layers))
+	if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_layers) || has_common_layer(changed_layers, list("ipc_antenna", "xenodorsal", "spines", "deco_wings")))
 		update_mutant_bodyparts()
 	if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_genital_layers))
 		update_genitals()
@@ -151,13 +171,17 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	update_body_hardlight()
 
 /mob/living/carbon/human/proc/update_body_hardlight()
-	if(!length(overlays_standing[BODY_HARDLIGHT_LAYER]) && !layers_for_apply_effect[HAIR_APPEARANCE] && !has_common_layer(layers_for_apply_effect, GLOB.body_hardlight_layers))
+	if(!length(overlays_standing[BODY_HARDLIGHT_LAYER]) && !get_bodypart_effect_params(HAIR_APPEARANCE) && !has_common_layer(layers_for_apply_effect, GLOB.body_hardlight_layers) && !has_common_layer(rig_bodypart_effect_layers, GLOB.body_hardlight_layers))
 		return
 	remove_overlay(BODY_HARDLIGHT_LAYER)
+	var/datum/sprite_accessory/taur/taur = dna?.species?.mutant_bodyparts["taur"] ? GLOB.taur_list[dna.features["taur"]] : null
 	for(var/obj/item/bodypart/part as anything in bodyparts)
 		if(arms_bound_behind_back && (part.body_part & ARMS))
 			continue
-		var/list/params = layers_for_apply_effect[part.body_zone]
+		// У наги/тавра ноги скрыты базовым рендером; не проецируем их поверх хвоста.
+		if(taur?.hide_legs && (part.body_zone == BODY_ZONE_L_LEG || part.body_zone == BODY_ZONE_R_LEG))
+			continue
+		var/list/params = get_bodypart_effect_params(part.body_zone)
 		if(!params)
 			continue
 		for(var/image/limb_icon as anything in part.get_limb_icon())
@@ -168,7 +192,7 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	apply_overlay(BODY_HARDLIGHT_LAYER)
 
 /mob/living/carbon/human/proc/add_hair_hardlight()
-	var/list/params = layers_for_apply_effect[HAIR_APPEARANCE]
+	var/list/params = get_bodypart_effect_params(HAIR_APPEARANCE)
 	if(!params)
 		return
 	for(var/mutable_appearance/hair as anything in overlays_standing[HAIR_LAYER])
@@ -219,6 +243,33 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 
 /mob/living/carbon/human/proc/remove_overlay_by_bodypart_key(key, need_update_body)
 	return clear_bodypart_overlays(need_update_body, key)
+
+// Sealed clothing fields use a separate channel. Existing MOD overlay APIs retain their semantics.
+/mob/living/carbon/human/proc/get_bodypart_effect_params(key)
+	var/list/params = layers_for_apply_effect[key]
+	if(params)
+		return params
+	return rig_bodypart_effect_layers[key]
+
+/mob/living/carbon/human/proc/set_rig_hardlight(list/layers, datum/overlay_effect/effect_datum)
+	if(QDELETED(src) || QDELETED(effect_datum))
+		return
+	var/list/changed_layers = rig_bodypart_effect_layers.Copy() | layers
+	rig_bodypart_effect_layers = list()
+	rig_hardlight_source = length(layers) ? effect_datum : null
+	for(var/key in layers)
+		rig_bodypart_effect_layers[key] = list(key, color, effect_datum)
+	if(length(changed_layers))
+		update_overlayed_parts(changed_layers)
+
+/mob/living/carbon/human/proc/clear_rig_hardlight(datum/overlay_effect/effect_datum)
+	if(!effect_datum || rig_hardlight_source != effect_datum)
+		return
+	var/list/changed_layers = rig_bodypart_effect_layers.Copy()
+	rig_bodypart_effect_layers = list()
+	rig_hardlight_source = null
+	if(!QDELETED(src) && length(changed_layers))
+		update_overlayed_parts(changed_layers)
 
 #undef MUTANT_OVERLAY_CACHE_MAX
 #undef MUTANT_OVERLAY_CACHE_EVICT

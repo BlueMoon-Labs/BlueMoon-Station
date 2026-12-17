@@ -6,8 +6,8 @@
 	layer = 4.1
 
 /obj/item/decoration/attack_hand(mob/user)
-	var/choice = input("Do you want to take \the [src]?") in list("Yes", "Cancel")
-	if(choice == "Yes" && get_dist(src, user) <= 1)
+	var/choice = tgui_alert(user, "Хотите забрать это украшение?", "Праздничное украшение", list("Да", "Отмена"))
+	if(choice == "Да" && get_dist(src, user) <= 1)
 		..()
 
 /obj/item/decoration/afterattack(atom/target, mob/user, proximity, params)
@@ -239,29 +239,30 @@
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
 	icon_state = "wreath"
 
-/// Union prevents overlapping winter holidays from adding the same decorations twice.
+/// Один вид украшений на весь раунд; пересекающиеся праздники не дублируют варианты.
 /proc/get_holiday_decoration_types(list/holidays)
+	var/static/decoration_family = pick(/obj/item/decoration/garland, /obj/item/decoration/tinsel)
 	var/list/decorations = list()
 	for(var/holiday_name in holidays)
 		switch(holiday_name)
 			if(NEW_YEAR, CHRISTMAS, FESTIVE_SEASON)
 				decorations |= list(
-					/obj/item/decoration,
 					/obj/item/decoration/garland/new_year,
 					/obj/item/decoration/tinsel/new_year,
-					/obj/item/decoration/snowflake,
-					/obj/item/decoration/snowman,
-					/obj/item/decoration/wreath,
 				)
 			if(HALLOWEEN)
 				decorations |= list(
-					/obj/item/decoration/halloween,
 					/obj/item/decoration/garland/halloween,
 					/obj/item/decoration/tinsel/halloween,
 				)
 			if(MASLENITSA)
 				decorations |= list(/obj/item/decoration/tinsel/maslenitsa)
-	return decorations
+	var/list/selected_decorations = list()
+	for(var/decoration_type in decorations)
+		if(ispath(decoration_type, decoration_family))
+			selected_decorations += decoration_type
+	// У Масленицы есть только мишура-флажки: используем её при любом выборе раунда.
+	return length(selected_decorations) ? selected_decorations : decorations
 
 /// Called only for mapped fulltile windows; built and directional windows stay bare.
 /obj/structure/window/proc/decorate_for_holiday()

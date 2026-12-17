@@ -102,8 +102,10 @@
 
 /obj/effect/abstract/turf_fire/Destroy()
 	if(open_turf)
-		open_turf.turf_fire = null
+		if(open_turf.turf_fire == src)
+			open_turf.turf_fire = null
 		UnregisterSignal(open_turf, COMSIG_ATOM_ENTERED)
+	open_turf = null
 	STOP_PROCESSING(SSturf_fire, src)
 	return ..()
 
@@ -174,6 +176,7 @@
 	UpdateFireState()
 
 /obj/effect/abstract/turf_fire/proc/on_entered(datum/source, atom/movable/AM)
+	SIGNAL_HANDLER
 	if(open_turf.active_hotspot) //If we have an active hotspot, let it do the damage instead
 		return
 	AM.fire_act(TURF_FIRE_TEMP_BASE + (TURF_FIRE_TEMP_INCREMENT_PER_POWER*fire_power), TURF_FIRE_VOLUME)

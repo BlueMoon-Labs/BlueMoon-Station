@@ -16,7 +16,7 @@
 
 /obj/machinery/microwave//SKYRAT EDIT - ICON OVERRIDEN BY AESTHETICS - SEE MODULE
 	name = "microwave oven"
-	desc = "Готовит и подогревает вещи."
+	desc = "Разогревает готовую еду, донк-покеты и попкорн. Сырые блюда готовят в духовке, на жарочной поверхности или в кастрюле."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "map_icon"
 	appearance_flags = KEEP_TOGETHER | LONG_GLIDE | PIXEL_SCALE

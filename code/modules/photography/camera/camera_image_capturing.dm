@@ -1,11 +1,26 @@
-/proc/is_camera_chat_appearance(image/visual)
-	return visual.icon in GLOB.speech_bubble_icons
+/proc/is_camera_hidden_appearance(image/visual)
+	var/visual_icon = visual.icon
+	return visual_icon == GLOB.combat_indicator.icon || (visual_icon == /obj/effect/overlay/emote_popup::icon && visual.icon_state == "combat") || (visual_icon in GLOB.speech_bubble_icons)
 
 /proc/camera_can_render_subject(atom/movable/subject, see_ghosts = FALSE)
 	if(!subject.alpha || (subject.invisibility && !(see_ghosts && isobserver(subject))))
 		return FALSE
 	// Служебные объекты рисуются отдельно от спрайтов сцены.
 	return !(istype(subject, /atom/movable/lighting_object) || (subject.appearance_flags & PLANE_MASTER) || (subject.render_target && copytext(subject.render_target, 1, 2) == "*"))
+
+/icon/proc/blend_camera_layer(icon/source, blend_mode, x, y)
+	switch(blend_mode)
+		if(ICON_ADD, ICON_MULTIPLY, ICON_SUBTRACT)
+			// Нейтральная подложка сохраняет фон под прозрачными пикселями и учитывает альфу слоя.
+			var/icon/mask = icon(source)
+			mask.Blend(blend_mode == ICON_MULTIPLY ? COLOR_WHITE : COLOR_BLACK, ICON_UNDERLAY)
+			if(blend_mode == ICON_ADD)
+				// ICON_OR сохраняет покрытие блика и спрайта, а RGB блика уже учитывает его альфу.
+				mask.AddAlphaMask(source)
+				blend_mode = ICON_OR
+			Blend(mask, blend_mode, x, y)
+		else
+			Blend(source, blend_mode, x, y)
 
 /datum/camera_frame_entry
 	var/image/visual
@@ -45,7 +60,7 @@
 		flat_icon_cache[appearance_key] = rendered
 	var/icon/flattened = rendered["icon"]
 	if(flattened)
-		frame.Blend(flattened, blend_mode, pixel_left - rendered["x"], pixel_bottom - rendered["y"])
+		frame.blend_camera_layer(flattened, blend_mode, pixel_left - rendered["x"], pixel_bottom - rendered["y"])
 
 /proc/cmp_camera_frame_entry(datum/camera_frame_entry/left, datum/camera_frame_entry/right)
 	if(left.render_plane != right.render_plane)
@@ -102,6 +117,7 @@
 /atom/movable/screen/map_view/photo_viewfinder/proc/update_frame(turf/center, mob/user, radius_x, radius_y, flash_enabled)
 	var/list/turfs = camera_frame_turfs(center, user, radius_x, radius_y, flash_enabled)
 	var/list/scene = frame_buffer
+	var/list/off_anchor_subjects
 	for(var/turf/tile as anything in turfs)
 		var/x = (tile.x - center.x + radius_x) * world.icon_size
 		var/y = (tile.y - center.y + radius_y) * world.icon_size
@@ -116,13 +132,27 @@
 			scene += tile.lighting_object.appearance
 			scene += x
 			scene += y
+		var/obj/effect/abstract/liquid_turf/liquid = tile.liquids
+		if(liquid?.immutable && camera_can_render_subject(liquid))
+			scene += liquid.appearance
+			scene += x
+			scene += y
 		// vis_contents турфа показал бы и невидимое содержимое. Передаём только внешности, разрешённые для снимка.
 		for(var/atom/movable/subject as anything in tile.contents)
-			if(!camera_can_render_subject(subject) || is_camera_chat_appearance(subject))
+			if(!camera_can_render_subject(subject) || is_camera_hidden_appearance(subject))
 				continue
+			var/subject_x = x
+			var/subject_y = y
+			if(subject.loc != tile)
+				var/turf/anchor = subject.loc
+				if(LAZYACCESS(off_anchor_subjects, subject) || ((anchor in turfs) && (subject in anchor.contents)))
+					continue
+				LAZYSET(off_anchor_subjects, subject, TRUE)
+				subject_x += (subject.x - tile.x) * world.icon_size
+				subject_y += (subject.y - tile.y) * world.icon_size
 			scene += subject.appearance
-			scene += x + subject.step_x
-			scene += y + subject.step_y
+			scene += subject_x + subject.step_x
+			scene += subject_y + subject.step_y
 
 	var/offset = GET_TURF_PLANE_OFFSET(center)
 	popup_plane_group.ensure_popup_depth(offset)
@@ -137,6 +167,7 @@
 	frame_buffer.Cut()
 	frame_appearances = scene
 	var/list/sprites = list()
+	var/combat_indicator = GLOB.combat_indicator.appearance
 	for(var/index = 1, index <= length(scene), index += 3)
 		var/image/source_appearance = scene[index]
 		// Передаём dir в конструктор image, чтобы слой не наследовал направление экрана.
@@ -144,6 +175,7 @@
 		sprite.pixel_x += scene[index + 1]
 		sprite.pixel_y += scene[index + 2]
 		sprite.maptext = null
+		sprite.cut_overlay(combat_indicator)
 		sprites += sprite
 	overlays = sprites
 	return TRUE
@@ -159,10 +191,24 @@
 		/atom/movable/screen/plane_master/chat_messages,
 	)
 
+/proc/add_camera_liquid_entries(list/entries, obj/effect/abstract/liquid_turf/liquid, tile_left, tile_bottom)
+	entries += new /datum/camera_frame_entry(liquid, tile_left, tile_bottom)
+	// Слои глубины и пламя сортируются вместе с мебелью и персонажами на игровой плоскости.
+	for(var/image/overlay as anything in liquid.overlays)
+		if(!overlay.alpha || overlay.plane == FLOAT_PLANE || overlay.plane == liquid.plane || PLANE_TO_TRUE(overlay.plane) != GAME_PLANE)
+			continue
+		var/image/visual = image(overlay, dir = overlay.dir)
+		if(!(visual.appearance_flags & RESET_COLOR))
+			visual.color = liquid.color
+		if(!(visual.appearance_flags & RESET_ALPHA))
+			visual.alpha = round(visual.alpha * liquid.alpha / 255)
+		entries += new /datum/camera_frame_entry(liquid, tile_left, tile_bottom, visual.appearance)
+
 /proc/render_camera_frame(list/turf/turfs, turf/center, psize_x, psize_y, use_scene_lighting, see_ghosts)
 	var/list/entries = list()
 	var/list/tile_lights
 	var/list/overlay_lights
+	var/list/off_anchor_subjects
 	var/overlay_light_plane = use_scene_lighting ? MUTATE_PLANE(O_LIGHTING_VISUAL_PLANE, center) : null
 	var/x_origin = round((psize_x - world.icon_size) / 2) + 1
 	var/y_origin = round((psize_y - world.icon_size) / 2) + 1
@@ -181,14 +227,28 @@
 			entries += new /datum/camera_frame_entry(tile.loc, tile_left, tile_bottom)
 		if(use_scene_lighting && tile.lighting_object)
 			LAZYADD(tile_lights, new /datum/camera_frame_entry(tile.lighting_object, tile_left, tile_bottom))
+		// Общая неизменяемая жидкость привязана к тайлу через vis_contents.
+		var/obj/effect/abstract/liquid_turf/liquid = tile.liquids
+		if(liquid && camera_can_render_subject(liquid))
+			add_camera_liquid_entries(entries, liquid, tile_left, tile_bottom)
 		for(var/atom/movable/subject as anything in tile.contents)
-			if(!camera_can_render_subject(subject, see_ghosts))
+			if(subject == liquid || !camera_can_render_subject(subject, see_ghosts))
 				continue
-			entries += new /datum/camera_frame_entry(subject, tile_left, tile_bottom)
+			// Многотайловый объект присутствует в contents каждого занятого тайла.
+			var/subject_left = tile_left
+			var/subject_bottom = tile_bottom
+			if(subject.loc != tile)
+				var/turf/anchor = subject.loc
+				if(LAZYACCESS(off_anchor_subjects, subject) || ((anchor in turfs) && (subject in anchor.contents)))
+					continue
+				LAZYSET(off_anchor_subjects, subject, TRUE)
+				subject_left += (subject.x - tile.x) * world.icon_size
+				subject_bottom += (subject.y - tile.y) * world.icon_size
+			entries += new /datum/camera_frame_entry(subject, subject_left, subject_bottom)
 			if(use_scene_lighting)
 				for(var/image/light_overlay as anything in subject.underlays)
 					if(light_overlay.plane == overlay_light_plane && light_overlay.alpha)
-						LAZYADD(overlay_lights, new /datum/camera_frame_entry(subject, tile_left, tile_bottom, light_overlay))
+						LAZYADD(overlay_lights, new /datum/camera_frame_entry(subject, subject_left, subject_bottom, light_overlay))
 
 	var/icon/result = icon('icons/effects/camera_image_base.dmi', "")
 	result.Scale(psize_x, psize_y)
@@ -223,7 +283,7 @@
 
 #define CAMERA_RASTER_SIDE_LIMIT 2048
 
-/proc/transform_camera_icon(icon/source, matrix/pose, list/offsets, pivot_x, pivot_y)
+/proc/transform_camera_icon(icon/source, matrix/pose, list/offsets, pivot_x, pivot_y, pixel_scale = FALSE)
 	var/source_x = -offsets["x"] - pivot_x
 	var/source_y = -offsets["y"] - pivot_y
 	var/width = source.Width()
@@ -253,12 +313,13 @@
 	offsets["x"] = -left
 	offsets["y"] = -bottom
 
-	// Перенос и масштабирование без поворота обрабатываем средствами /icon.
-	if(!b && !d && new_width <= CAMERA_RASTER_SIDE_LIMIT && new_height <= CAMERA_RASTER_SIDE_LIMIT)
+	// Scale() сглаживает пиксели. Для PIXEL_SCALE применяем выборку ближайшего пикселя.
+	if(!b && !d && (!pixel_scale || (abs(a) == 1 && abs(e) == 1)) && new_width <= CAMERA_RASTER_SIDE_LIMIT && new_height <= CAMERA_RASTER_SIDE_LIMIT)
 		if(a == 1 && e == 1)
 			return source
 		var/icon/scaled = icon(source)
-		scaled.Scale(new_width, new_height)
+		if(new_width != width || new_height != height)
+			scaled.Scale(new_width, new_height)
 		if(a < 0)
 			scaled.Flip(EAST)
 		if(e < 0)

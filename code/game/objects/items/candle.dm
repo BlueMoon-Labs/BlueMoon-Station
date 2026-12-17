@@ -29,7 +29,7 @@
 		return
 	var/msg = W.ignition_effect(src, user)
 	if(msg)
-		light(msg)
+		light(msg, user)
 
 /obj/item/candle/fire_act(exposed_temperature, exposed_volume)
 	if(!lit)
@@ -39,11 +39,14 @@
 /obj/item/candle/get_temperature()
 	return lit * heat * heats_space
 
-/obj/item/candle/proc/light(show_message)
+/obj/item/candle/proc/light(show_message, mob/user)
 	if(!lit)
 		lit = TRUE
 		if(show_message)
-			usr.visible_message(show_message)
+			if(user)
+				user.visible_message(show_message)
+			else
+				visible_message(show_message)
 		set_light(CANDLE_LUMINOSITY)
 		START_PROCESSING(SSobj, src)
 		update_icon()

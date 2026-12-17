@@ -139,6 +139,7 @@
 	subcategory = CAT_MISCFOOD
 
 /datum/crafting_recipe/food/mashedpotato
+	cooking_method = COOK_STOVE
 	name = "Mashed potato"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/potato = 1,

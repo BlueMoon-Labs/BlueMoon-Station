@@ -402,7 +402,6 @@
 #define ECON_GAMBLING_WIN "gambling_win"
 #define ECON_LOTTERY "lottery"
 #define ECON_LOTTERY_PRIZE "lottery_prize"
-#define ECON_LOTTERY_HOUSE "lottery_house"
 #define ECON_AUCTION_BID "auction_bid"
 #define ECON_AUCTION_REFUND "auction_refund"
 #define ECON_AUCTION "auction"

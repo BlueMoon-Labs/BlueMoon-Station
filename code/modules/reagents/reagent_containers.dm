@@ -56,7 +56,7 @@
 	set name = "Set Transfer Amount"
 	set category = "Object"
 	set waitfor = FALSE
-	var/N = input("Объём переливания:","[src]") as null|anything in possible_transfer_amounts
+	var/N = tgui_input_list(usr, "Объём переливания:", "[src]", possible_transfer_amounts)
 	if(N)
 		amount_per_transfer_from_this = N
 		to_chat(usr, "<span class='notice'>[src] теперь переливает [amount_per_transfer_from_this]u за раз.</span>")
@@ -91,7 +91,7 @@
 	var/covered = ""
 	if(C.is_mouth_covered(head_only = 1))
 		covered = "headgear"
-	else if(C.is_mouth_covered(mask_only = 1))
+	else if(C.is_mouth_covered(mask_only = 1, for_food = istype(src, /obj/item/reagent_containers/food))) // Bluemoon EDIT
 		covered = "mask"
 	if(covered)
 		var/who = (isnull(user) || eater == user) ? "your" : "[eater.ru_ego()]"

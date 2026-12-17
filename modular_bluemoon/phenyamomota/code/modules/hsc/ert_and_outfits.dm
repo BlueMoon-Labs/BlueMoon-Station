@@ -80,10 +80,17 @@
 	)
 	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
 
+/obj/item/defibrillator/compact/loaded_ert/hsc
+	name = "upgraded compact defibrillator"
+	healdisk = TRUE
+	pullshocksafely = TRUE
+	primetime = 1 SECONDS
+	timedeath = 20
+
 /datum/outfit/hsc/medic
 	name = "HSC Medic"
 	gloves = /obj/item/clothing/gloves/color/latex/nitrile/hsc
-	belt = /obj/item/defibrillator/compact/loaded_ert
+	belt = /obj/item/defibrillator/compact/loaded_ert/hsc
 	id = /obj/item/card/id/ert/hsc/medic
 	suit = /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc/medical
 	backpack_contents = list(/obj/item/storage/box/survival/centcom=1,\
@@ -123,6 +130,7 @@
 		/obj/item/organ/cyberimp/chest/nutrimentextreme,
 		/obj/item/organ/cyberimp/chest/chem_implant,
 		/obj/item/organ/cyberimp/arm/surgery,
+		/obj/item/organ/cyberimp/arm/janitor{zone=BODY_ZONE_L_ARM},
 	)
 /datum/outfit/hsc/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	if(visualsOnly)

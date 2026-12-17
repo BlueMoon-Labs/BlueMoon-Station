@@ -61,6 +61,11 @@ export const SpeechManner = (props) => {
               </Button.Checkbox>
             </Stack.Item>
           </Stack>
+          <Box mt={1} color="label">
+            Добавьте манеру через «+» на панели эмоций или назначьте клавишу
+            в настройках «Горячие клавиши → Манера речи». Повторное нажатие
+            вернёт обычную речь.
+          </Box>
         </Section>
         {groups.map((group) => (
           <Section key={group} title={group}>

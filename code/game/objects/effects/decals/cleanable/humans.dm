@@ -28,8 +28,9 @@
 	..()
 	update_icon()
 
-/obj/effect/decal/cleanable/blood/transfer_mob_blood_dna()
+/obj/effect/decal/cleanable/blood/transfer_mob_blood_dna(mob/living/L)
 	. = ..()
+	add_nebula_nausea(L.diseases)
 	update_icon()
 
 /obj/effect/decal/cleanable/blood/update_icon()

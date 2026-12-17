@@ -40,6 +40,7 @@
 			if(!LAZYLEN(SStitle_bm.sfw_images))
 				to_chat(user, span_warning("SFW-пул картинок пустой! Добавьте файлы в config/title_screens/"))
 				return
+			SStitle_bm._rotate_current_images()
 			SStitle_bm.change_image(null)
 			message_admins("[key_name_admin(user)] выбрал случайную SFW-картинку лобби.")
 

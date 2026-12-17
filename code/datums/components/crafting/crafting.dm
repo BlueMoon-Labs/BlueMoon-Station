@@ -209,7 +209,7 @@
 	var/datum/crafting_recipe/food/food_recipe = R
 	if(istype(food_recipe) && food_recipe.cooking_method && !ispath(R.result, /obj/item/reagent_containers/food/snacks))
 		return ", invalid food recipe."
-	if(istype(food_recipe) && food_recipe.cooking_method == COOK_STOVE && ismob(a))
+	if(istype(food_recipe) && food_recipe.cooking_method == COOK_STOVE)
 		return ", это блюдо готовят в кастрюле на плите."
 	var/list/contents = get_surroundings(a)
 	var/send_feedback = 1
@@ -255,9 +255,7 @@
 		return ", missing component."
 	var/atom/location = get_turf(cook)
 	var/list/ingredients = recipe.take_cooking_ingredients(plan, location)
-	if(!ismob(cook)) // The cooking crafter already provides the heat.
-		return recipe.finish_cooking(location, ingredients)
-	var/mob/crafter = cook
+	var/mob/crafter = astype(cook, /mob)
 	var/obj/item/cooking_preparation/preparation = new(location, recipe, crafter)
 	preparation.CheckParts(ingredients, recipe)
 	return preparation

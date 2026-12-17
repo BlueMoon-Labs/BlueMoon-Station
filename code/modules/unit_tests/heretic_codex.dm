@@ -51,10 +51,8 @@
 
 /// Каталог книги передаёт лид, факты и роль знаний в допустимой форме, а ритуал не повторяет описание.
 /datum/unit_test/heretic_codex_payload/Run()
-	var/datum/antagonist/heretic/heretic = allocate_heretic()
-	var/mob/living/reader = heretic.owner.current
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data(reader)
+	var/list/static_data = book.catalog_data()
 	var/list/roles = heretic_codex_roles()
 	var/list/knowledge_by_id = list()
 	for(var/list/entry as anything in static_data["knowledge"])
@@ -209,7 +207,7 @@
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	var/mob/living/reader = heretic.owner.current
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data(reader)
+	var/list/static_data = book.catalog_data()
 	var/list/rituals_by_id = list()
 	for(var/list/recipe as anything in static_data["rituals"])
 		rituals_by_id[recipe["id"]] = recipe
@@ -291,7 +289,7 @@
 	var/list/order = heretic_paths_in_choice_order()
 	TEST_ASSERT_EQUAL(length(order), length(GLOB.heretic_paths), "Порядок выбора содержит каждый путь ровно раз.")
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data(null)
+	var/list/static_data = book.catalog_data()
 	var/list/paths_data = static_data["paths"]
 	TEST_ASSERT_EQUAL(length(paths_data), length(order), "Кодекс отдаёт все пути.")
 	for(var/index in 1 to length(paths_data))

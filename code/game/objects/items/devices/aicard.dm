@@ -10,6 +10,8 @@
 	slot_flags = ITEM_SLOT_BELT
 	item_flags = NOBLUDGEON
 	var/flush = FALSE
+	/// Номер текущего цикла очистки; отмена не позволяет старому циклу продолжиться.
+	var/wipe_generation = 0
 	var/mob/living/silicon/ai/AI
 
 /obj/item/aicard/aitater
@@ -31,13 +33,33 @@
 	if(!proximity || !target)
 		return
 	if(AI) //AI is on the card, implies user wants to upload it.
-		log_combat(user, AI, "carded", src)
-		target.transfer_ai(AI_TRANS_FROM_CARD, user, AI, src)
+		upload_ai(target, user)
 	else //No AI on the card, therefore the user wants to download one.
 		target.transfer_ai(AI_TRANS_TO_CARD, user, null, src)
 		if(AI)
 			log_combat(user, AI, "carded", src)
 	update_icon() //Whatever happened, update the card's state (icon, name) to match.
+
+/obj/item/aicard/proc/upload_ai(atom/target, mob/user)
+	var/mob/living/silicon/ai/occupant = AI
+	if(QDELETED(target) || QDELETED(occupant) || occupant.loc != src || flush)
+		return FALSE
+	target.transfer_ai(AI_TRANS_FROM_CARD, user, occupant, src)
+	if(AI == occupant || occupant.loc == src)
+		return FALSE
+	log_combat(user, occupant, "uploaded", src)
+	update_icon()
+	return TRUE
+
+/obj/item/aicard/proc/capture_ai(mob/living/silicon/ai/target, mob/user)
+	if(QDELETED(target) || AI || flush)
+		return FALSE
+	target.transfer_ai(AI_TRANS_TO_CARD, user, null, src)
+	if(AI != target || target.loc != src)
+		return FALSE
+	log_combat(user, target, "carded", src)
+	update_icon()
+	return TRUE
 
 /obj/item/aicard/update_icon()
 	cut_overlays()
@@ -64,7 +86,7 @@
 		ui.open()
 
 /obj/item/aicard/ui_data()
-	var/list/data = list()
+	var/list/data = list("AI_present" = !QDELETED(AI) && AI.loc == src)
 	if(AI)
 		data["name"] = AI.name
 		data["laws"] = AI.laws.get_law_list(include_zeroth = TRUE, render_html = FALSE)
@@ -76,27 +98,31 @@
 	data["wiping"] = flush
 	return data
 
-/obj/item/aicard/ui_act(action,params)
+
+/obj/item/aicard/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
-		return
+		return TRUE
+	var/mob/living/silicon/ai/target = AI
+	if(QDELETED(target) || target.loc != src)
+		return FALSE
 	switch(action)
 		if("wipe")
 			if(flush)
 				flush = FALSE
+				wipe_generation++
 			else
-				var/confirm = alert("Are you sure you want to wipe this card's memory?", name, "Yes", "No")
-				if(confirm == "Yes" && !..())
-					flush = TRUE
-					if(AI && AI.loc == src)
-						to_chat(AI, "<span class='userdanger'>Your core files are being wiped!</span>")
-						while(AI.stat != DEAD && flush)
-							AI.adjustOxyLoss(5)
-							AI.updatehealth()
-							sleep(5)
-						flush = FALSE
+				if(target.stat == DEAD)
+					return FALSE
+				var/mob/user = ui.user
+				var/confirmation = tgui_alert(user, "Очистка повредит нейроструктуру и приведёт к гибели [target.name]. Остановка не восстановит нанесённый ущерб. Начать?", name, list("Да", "Нет"))
+				if(confirmation != "Да" || QDELETED(ui) || ui.user != user || ui.status != UI_INTERACTIVE || !can_start_wipe(user, target))
+					return FALSE
+				flush = TRUE
+				wipe_generation++
+				wipe_ai(target, wipe_generation)
 			. = TRUE
 		if("wireless")
-			AI.control_disabled = !AI.control_disabled
+			AI.set_control_disabled(!AI.control_disabled)
 			to_chat(AI, "<span class='warning'>[src]'s wireless port has been [AI.control_disabled ? "disabled" : "enabled"]!</span>")
 			. = TRUE
 		if("radio")
@@ -104,3 +130,16 @@
 			to_chat(AI, "<span class='warning'>Your Subspace Transceiver has been [AI.radio_enabled ? "enabled" : "disabled"]!</span>")
 			. = TRUE
 	update_icon()
+
+/obj/item/aicard/proc/can_start_wipe(mob/user, mob/living/silicon/ai/target)
+	return !QDELETED(src) && !QDELETED(user) && !QDELETED(target) && AI == target && target.loc == src && target.stat != DEAD && !flush && ui_status(user, ui_state(user)) == UI_INTERACTIVE
+
+/obj/item/aicard/proc/wipe_ai(mob/living/silicon/ai/target, generation)
+	set waitfor = FALSE
+	to_chat(target, span_userdanger("ВАШИ СИСТЕМНЫЕ ФАЙЛЫ УДАЛЯЮТСЯ!"))
+	while(!QDELETED(src) && !QDELETED(target) && AI == target && target.loc == src && target.stat != DEAD && flush && wipe_generation == generation)
+		target.adjustOxyLoss(5)
+		sleep(0.5 SECONDS)
+	if(!QDELETED(src) && wipe_generation == generation)
+		flush = FALSE
+		update_icon()

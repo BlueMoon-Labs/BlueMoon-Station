@@ -310,7 +310,9 @@ GLOBAL_LIST_INIT(deathgasp_sounds, list(
 	"Бандит 1" =			'modular_bluemoon/sound/voice/death_gasps/bandit1.ogg',
 	"Бандит 2" =			'modular_bluemoon/sound/voice/death_gasps/bandit2.ogg',
 	"Смерть в богатстве" =	'modular_bluemoon/sound/voice/death_gasps/richstalker.ogg',
-	"Зомбированный сталкер" =	'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg'
+	"Зомбированный сталкер" =	'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg',
+	"Конец игры (Casualties Unknown)" = 'modular_bluemoon/sound/voice/death_gasps/casualties_unknown.ogg',
+	"Тайлер1" = 'modular_bluemoon/sound/voice/death_gasps/tyler1.ogg'
 	))
 
 GLOBAL_LIST_INIT(otherworld_sounds, list(
@@ -771,6 +773,7 @@ GLOBAL_LIST_INIT(otherworld_sounds, list(
 		'modular_bluemoon/sound/voice/death_gasps/richstalker.ogg',
 		'modular_bluemoon/sound/voice/death_gasps/stalkerzombie.ogg',
 		'modular_bluemoon/sound/voice/death_gasps/susie.ogg',
+		'modular_bluemoon/sound/voice/death_gasps/tyler1.ogg',
 		// modular_bluemoon: voice/vox_sounds_alliance (*.ogg)
 		'modular_bluemoon/sound/voice/vox_sounds_alliance/f_anticitizenreport_spkr.ogg',
 		'modular_bluemoon/sound/voice/vox_sounds_alliance/f_anticivil1_5_spkr.ogg',
@@ -845,6 +848,8 @@ GLOBAL_LIST_EMPTY(sfx_datum_by_key)
 #define SFX_SUIT_STEP "suitstep"
 #define SFX_SWING_HIT "swing_hit"
 #define SFX_HISS "hiss"
+#define SFX_ORK_HIT "ork_hit"
+#define SFX_ORK_DEATH "ork_death"
 #define SFX_PAGE_TURN "pageturn"
 #define SFX_GUNSHOT "gunshot"
 #define SFX_RICOCHET "ricochet"

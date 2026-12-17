@@ -151,8 +151,9 @@
 			  /mob/living/simple_animal/parrot/proc/steal_from_mob, \
 			  /mob/living/simple_animal/parrot/verb/drop_held_item_player, \
 			  /mob/living/simple_animal/parrot/proc/perch_player, \
-			  /mob/living/simple_animal/parrot/proc/toggle_mode,
-			  /mob/living/simple_animal/parrot/proc/perch_mob_player))
+			  /mob/living/simple_animal/parrot/proc/toggle_mode, \
+			  /mob/living/simple_animal/parrot/proc/perch_mob_player, \
+			  /mob/living/proc/lay_down))
 
 /mob/living/simple_animal/parrot/Destroy()
 	if(ears)
@@ -441,6 +442,20 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		parrot_state = PARROT_WANDER
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
+		update_icon_state()
+
+/mob/living/simple_animal/parrot/update_mobility(value_otherwise = MOBILITY_FLAGS_DEFAULT)
+	. = ..()
+	update_icon_state()
+
+/mob/living/simple_animal/parrot/update_icon_state()
+	if(stat == DEAD)
+		icon_state = corpse_icon_state()
+	else if(resting || !CHECK_MOBILITY(src, MOBILITY_STAND) || buckled || parrot_state == PARROT_PERCH)
+		icon_state = icon_sit
+	else
+		icon_state = icon_living
+	return ..()
 
 //-----SPEECH
 	/* Parrot speech mimickry!
@@ -453,12 +468,10 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 
 /mob/living/simple_animal/parrot/handle_automated_movement()
+	if(client)
+		return
 	if(!isturf(loc) || !CHECK_MOBILITY(src, MOBILITY_MOVE)  || buckled)
 		return //If it can't move, dont let it move. (The buckled check probably isn't necessary thanks to canmove)
-
-	if(client && stat == CONSCIOUS && parrot_state != icon_living)
-		icon_state = icon_living
-		//Because the most appropriate place to set icon_state is movement_delay(), clearly
 
 //-----SLEEPING
 	if(parrot_state == PARROT_PERCH)
@@ -700,8 +713,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	if(!isnull(phrase))
 		say(phrase, forced = "parrot oneliner on attack")
 
-/// Eats a cracker, heals a bit and makes the bird chattier. The giver becomes an ally.
+// Крекер немного лечит попугая, делает его разговорчивее и помогает с ним подружиться.
 /mob/living/simple_animal/parrot/proc/consume_cracker(mob/living/user)
+	playsound(src, 'sound/items/eatfood.ogg', rand(10, 50), TRUE)
 	if(health < maxHealth)
 		adjustBruteLoss(-10)
 	speak_chance *= 1.27 // 20 crackers to go from 1% to 100%
@@ -709,7 +723,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	if(iscarbon(user))
 		poly_allies |= "[REF(user)]"
 	if(user)
-		to_chat(user, "<span class='notice'>[src] eagerly devours the cracker.</span>")
+		to_chat(user, span_notice("[src] с аппетитом съедает крекер."))
 
 /// Hoard spot: an open, unblocked, non-space tile close to the parrot.
 /mob/living/simple_animal/parrot/proc/is_valid_hoard_turf(turf/candidate, list/ignore_atoms)
@@ -870,11 +884,12 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 //parrots will eat crackers instead of dropping them
 	if(istype(held_item, /obj/item/reagent_containers/food/snacks/cracker) && (drop_gently))
+		playsound(src, 'sound/items/eatfood.ogg', rand(10, 50), TRUE)
 		qdel(held_item)
 		held_item = null
 		if(health < maxHealth)
 			adjustBruteLoss(-10)
-		emote("me", EMOTE_VISIBLE, "[src] eagerly downs the cracker.")
+		emote("me", EMOTE_VISIBLE, "[src] с аппетитом съедает крекер." )
 		return TRUE
 
 
@@ -914,49 +929,61 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/Moved(oldLoc, dir)
 	. = ..()
-	if(. && !stat && client && parrot_state == PARROT_PERCH)
+	if(. && !stat && !buckled && parrot_state == PARROT_PERCH)
 		parrot_state = PARROT_WANDER
-		icon_state = icon_living
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
+	update_icon_state()
+
+/mob/living/simple_animal/parrot/MouseDrop(atom/movable/target as mob|obj)
+	if(usr == src && client && ishuman(target) && perch_on_human(target))
+		return
+	return ..()
 
 /mob/living/simple_animal/parrot/proc/perch_mob_player()
-	set name = "Sit on Human's Shoulder"
+	set name = "Сесть на плечо"
 	set category = "Parrot"
-	set desc = "Sit on a nice comfy human being!"
+	set desc = "Сесть на плечо соседнего персонажа или слезть с него."
 
 	if(stat || !client)
 		return
 
 	if(!buckled)
-		for(var/mob/living/carbon/human/H in view(src,1))
-			if(H.has_buckled_mobs() && H.buckled_mobs.len >= H.max_buckled_mobs) //Already has a parrot, or is being eaten by a slime
-				continue
-			perch_on_human(H)
-			return
-		to_chat(src, "<span class='warning'>There is nobody nearby that you can sit on!</span>")
+		for(var/mob/living/carbon/human/target in view(1, src))
+			if(perch_on_human(target))
+				return
+		to_chat(src, span_warning("Рядом нет никого, кому можно сесть на плечо!"))
 	else
-		icon_state = icon_living
 		parrot_state = PARROT_WANDER
-		if(buckled)
-			to_chat(src, "<span class='notice'>You are no longer sitting on [buckled]'s shoulder.</span>")
-			buckled.unbuckle_mob(src, TRUE)
-		buckled = null
+		to_chat(src, span_notice("Вы слезаете с плеча [buckled]."))
+		buckled.unbuckle_mob(src, TRUE)
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
 
 
 
-/mob/living/simple_animal/parrot/proc/perch_on_human(mob/living/carbon/human/H)
-	if(!H)
-		return
-	forceMove(get_turf(H))
-	if(H.buckle_mob(src, TRUE))
-		pixel_y = 9
-		pixel_x = pick(-8,8) //pick left or right shoulder
-		icon_state = icon_sit
-		parrot_state = PARROT_PERCH
-		to_chat(src, "<span class='notice'>You sit on [H]'s shoulder.</span>")
+/mob/living/simple_animal/parrot/proc/perch_on_human(mob/living/carbon/human/target)
+	if(QDELETED(target) || stat || resting || buckled || !isturf(loc) || !Adjacent(target))
+		return FALSE
+	if(target.buckled || LAZYLEN(target.buckled_mobs) >= target.max_buckled_mobs)
+		return FALSE
+	if(!target.buckle_mob(src, TRUE))
+		return FALSE
+	pulledby?.stop_pulling()
+	walk(src, 0)
+	parrot_state = PARROT_PERCH
+	pixel_y = 9
+	pixel_x = pick(-8, 8)
+	var/datum/component/riding/human/riding = target.GetComponent(/datum/component/riding/human)
+	riding.set_riding_offsets(RIDING_OFFSET_ALL, list(
+		TEXT_NORTH = list(pixel_x, pixel_y),
+		TEXT_SOUTH = list(pixel_x, pixel_y),
+		TEXT_EAST = list(pixel_x, pixel_y),
+		TEXT_WEST = list(pixel_x, pixel_y),
+	))
+	update_icon_state()
+	to_chat(src, span_notice("Вы садитесь на плечо [target]."))
+	return TRUE
 
 
 /mob/living/simple_animal/parrot/proc/toggle_mode()
@@ -983,18 +1010,29 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	name = "Polly"
 	desc = "Polly the Parrot. An expert on quantum cracker theory."
 	gold_core_spawnable = NO_SPAWN
-	speak_chance = 3
+	speak_chance = 20
 	spawns_with_headset = TRUE
 	playable_by_ghost = TRUE // как у станционных питомцев: призрак может вселиться через контекстное меню
+	active_without_players = TRUE
+	vocal_bark_id = null
 	/// Callback to save our memory at the end of the round.
 	var/datum/callback/roundend_callback = null
 	var/memory_saved = FALSE
 	var/rounds_survived = 0
 	var/longest_survival = 0
 	var/longest_deathstreak = 0
+	var/tts_voice
+	var/tts_pending = FALSE
+	COOLDOWN_DECLARE(tts_cooldown)
+	COOLDOWN_DECLARE(tts_retry)
+	var/datum/polly_speech/current_speech
 
 /mob/living/simple_animal/parrot/Polly/Initialize(mapload)
 	. = ..() // сначала регистрация в GLOB.simple_animals и выдача вербов, иначе Поли не получает AI
+	// Родитель уже выбрал случайный пол. Вселение игрока голос не меняет.
+	// Призрак Полли тоже озвучивается через TTS.
+	tts_voice = gender == FEMALE ? "ru_ekaterina" : "ru_igor"
+	RegisterSignal(src, COMSIG_MOVABLE_QUEUE_BARK, PROC_REF(on_polly_speech))
 	ears = new /obj/item/radio/headset/headset_eng(src)
 	available_channels = list(":e")
 	Read_Memory()
@@ -1006,13 +1044,19 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		SSticker.OnRoundend(roundend_callback)
 
 /mob/living/simple_animal/parrot/Polly/Destroy()
+	current_speech = null
 	if(roundend_callback)
 		SSticker.round_end_events -= roundend_callback
 		roundend_callback = null
 	return ..()
 
-/// Built-in lines plus everything Polly remembered from players.
-/// Voice/pitch metadata is intentionally skipped: this codebase has no TTS subsystem.
+/mob/living/simple_animal/parrot/Polly/sentience_act()
+	// Пул уже пропускает мобов с ckey. После освобождения роли Поли снова нужен ИИ.
+	if(active_without_players && ckey)
+		return
+	return ..()
+
+// Встроенные и запомненные фразы звучат голосом текущего Поли.
 /mob/living/simple_animal/parrot/Polly/proc/get_static_list_of_phrases()
 	// Не static: память Поли перечитывается каждый раунд, кэш первого раунда её перезаписывал бы.
 	var/list/phrases_to_return = list()
@@ -1066,6 +1110,194 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 	. = ..()
 	if(. && !client && prob(5) && prob(5) && CONFIG_GET(string/chat_squawk_tag)) //Only the one true bird may speak across dimensions.
 		send2chat(new /datum/tgs_message_content("Поли опять что-то кричит... \"[message]\""), CONFIG_GET(string/chat_squawk_tag))
+
+#define POLLY_TTS_URL "http://127.0.0.1:17843/polly"
+#define POLLY_TTS_TIMEOUT (2 SECONDS)
+#define POLLY_TTS_BACKOFF (30 SECONDS)
+#define POLLY_TTS_MAX_CHARS 160
+#define POLLY_TTS_MAX_BYTES (256 * 1024)
+#define POLLY_TTS_MAX_DURATION (10 SECONDS)
+#define POLLY_TTS_PLAYBACK_RATE 1.4
+
+// Одна реплика на местную речь и все копии радиосигнала. Радио может прийти даже после синтеза.
+/datum/polly_speech
+	var/message
+	var/language
+	var/turf/origin
+	var/distance
+	var/whisper
+	var/yell
+	var/list/recipients = list()
+	var/list/radio_clients
+	var/list/played
+	var/started = FALSE
+	var/ready = FALSE
+	var/audio
+
+// radio() вызывается до send_speech(), ещё до создания виртуального говорящего.
+/mob/living/simple_animal/parrot/Polly/radio(message, message_mode, list/spans, language)
+	current_speech = null
+	if(tts_voice && !tts_pending && COOLDOWN_FINISHED(src, tts_cooldown) && length(message))
+		if(!COOLDOWN_FINISHED(src, tts_retry) || length_char(html_decode(message)) <= POLLY_TTS_MAX_CHARS)
+			current_speech = new
+			current_speech.message = message
+			current_speech.language = language
+	return ..()
+
+/mob/living/simple_animal/parrot/Polly/proc/on_polly_speech(mob/living/speaker, list/hearers, list/speech_args)
+	SIGNAL_HANDLER
+	var/datum/polly_speech/speech = current_speech
+	current_speech = null
+	if(!speech || speech.message != speech_args[BARK_SPEECH_MESSAGE] || speech.language != speech_args[BARK_SPEECH_LANGUAGE])
+		return NONE
+	speech.origin = get_turf(src)
+	if(!speech.origin)
+		return NONE
+	var/mode = speech_args[BARK_SPEECH_MODE]
+	speech.whisper = mode == MODE_WHISPER || mode == MODE_WHISPER_CRIT
+	speech.yell = !speech.whisper && say_test(speech.message) == "2"
+	speech.distance = speech_args[BARK_SPEECH_RANGE] * (speech.yell ? BARK_YELL_RANGE_MULTIPLIER : 1)
+	queue_polly_voice(speech, hearers, FALSE)
+	return NONE
+
+/mob/living/simple_animal/parrot/Polly/proc/queue_polly_voice(datum/polly_speech/speech, list/hearers, via_radio)
+	if(stat == DEAD || (!speech.started && (tts_pending || !COOLDOWN_FINISHED(src, tts_cooldown))))
+		return
+	for(var/mob/listener in hearers)
+		if(!polly_hearing_range(listener, speech, via_radio))
+			continue
+		var/datum/weakref/client_ref = WEAKREF(listener.client)
+		if(LAZYFIND(speech.played, client_ref))
+			continue
+		speech.recipients[client_ref] = WEAKREF(listener)
+		if(via_radio)
+			LAZYOR(speech.radio_clients, client_ref)
+	// При синхронном вещании местные слушатели добавятся в конце send_speech().
+	if(!speech.origin || !length(speech.recipients))
+		return
+	if(speech.ready)
+		play_polly_voice(speech)
+		return
+	if(speech.started)
+		return
+	speech.started = TRUE
+	if(!COOLDOWN_FINISHED(src, tts_retry))
+		speech.ready = TRUE
+		play_polly_voice(speech)
+		return
+	tts_pending = TRUE
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(request_polly_speech), WEAKREF(src), tts_voice, speech)
+
+/mob/living/simple_animal/parrot/Polly/proc/polly_hearing_range(mob/listener, datum/polly_speech/speech, via_radio)
+	if(QDELETED(listener) || !listener.client || listener.audiovisual_redirect)
+		return FALSE
+	if(isobserver(listener))
+		// Радио призраки слышат по настройке чата, а местную речь — как обычный слушатель в hearers.
+		if(via_radio && !(listener.client.prefs.chat_toggles & CHAT_GHOSTRADIO))
+			return FALSE
+	else if(!isliving(listener) || listener.stat == DEAD || listener.stat == UNCONSCIOUS)
+		return FALSE
+	else if(via_radio && listener.client.holder && !(listener.client.prefs.chat_toggles & CHAT_RADIO))
+		return FALSE
+	if(!client_allows_sound_category(listener.client, "bark") || !resolve_sound_volume(listener.client, "bark"))
+		return FALSE
+	if(!listener.can_hear() || listener.get_hearing_deprivation_strength() || (speech.language && !listener.has_language(speech.language)))
+		return FALSE
+	if(via_radio || isobserver(listener))
+		return TRUE
+	var/turf/target = get_turf(listener)
+	if(!target || target.z != speech.origin.z)
+		return FALSE
+	// На краю шёпота в hearers есть и те, кому достались только звёздочки.
+	var/distance = speech.whisper ? clear_whisper_range(listener, speech.distance) : speech.distance
+	return get_dist(speech.origin, target) <= distance ? distance : 0
+
+/datum/http_request/polly/build_options()
+	// Ограничиваем сам запрос в rust-g, чтобы после таймаута не осталось фоновой записи в файл.
+	return json_encode(list("output_filename" = output_file, "timeout_seconds" = POLLY_TTS_TIMEOUT / (1 SECONDS)))
+
+// Запрос завершается и временный файл удаляется, даже если птицу уже удалили.
+/proc/request_polly_speech(datum/weakref/bird_ref, voice, datum/polly_speech/speech)
+	var/path = "tmp/polly_[rustg_generate_uuid_v4()].ogg"
+	var/datum/http_request/polly/request = new
+	request.prepare(RUSTG_HTTP_METHOD_POST, POLLY_TTS_URL, json_encode(list("voice" = voice, "text" = html_decode(speech.message))), list("Content-Type" = "application/json"), path)
+	request.begin_async()
+	while(!request.is_complete())
+		stoplag()
+	var/datum/http_response/response = request.into_response()
+	var/audio
+	var/duration
+	if(fexists(path))
+		var/size = length(file(path))
+		if(!response.errored && response.status_code == 200 && size > 0 && size <= POLLY_TTS_MAX_BYTES)
+			var/list/headers = list()
+			for(var/header in response.headers)
+				headers[lowertext(header)] = response.headers[header]
+			duration = text2num(headers["x-duration-ms"]) MILLISECONDS
+			if(headers["content-type"] == "audio/ogg" && duration > 0 && duration <= POLLY_TTS_MAX_DURATION && size == text2num(headers["content-length"]))
+				audio = fcopy_rsc(file(path))
+		fdel(path)
+	var/mob/living/simple_animal/parrot/Polly/bird = bird_ref.resolve()
+	if(!bird)
+		return
+	bird.tts_pending = FALSE
+	// 204 означает, что конкретная фраза не подходит для синтеза, но сервис работает.
+	if(response.status_code == 204)
+		return
+	if(audio)
+		COOLDOWN_START(bird, tts_cooldown, duration / POLLY_TTS_PLAYBACK_RATE)
+	else
+		COOLDOWN_START(bird, tts_retry, POLLY_TTS_BACKOFF)
+	speech.audio = audio
+	speech.ready = TRUE
+	bird.play_polly_voice(speech)
+
+/mob/living/simple_animal/parrot/Polly/proc/play_polly_voice(datum/polly_speech/speech)
+	if(!speech.origin || stat == DEAD)
+		return
+	var/sound/clip
+	if(speech.audio)
+		clip = sound(speech.audio)
+		// В BYOND частота одновременно меняет высоту тона и скорость воспроизведения.
+		clip.frequency = POLLY_TTS_PLAYBACK_RATE
+	else
+		if(!CONFIG_GET(flag/enable_global_barks))
+			return
+		// Локальный звук не меняет vocal_bark и не запускает барки при восстановлении TTS.
+		var/datum/bark/fallback = /datum/bark/banjoc4
+		clip = sound(initial(fallback.soundpath))
+		clip.frequency = BARK_DO_VARY(vocal_pitch, vocal_pitch_range)
+	var/volume = min(100, vocal_volume * (speech.yell ? BARK_YELL_VOLUME_MULTIPLIER : 1))
+	// playsound_local меняет координаты звука, поэтому у радио и призраков отдельная копия без позиции.
+	var/sound/radio_clip = LAZYLEN(speech.radio_clients) ? sound(clip) : null
+	var/sound/observer_clip
+	for(var/datum/weakref/client_ref as anything in speech.recipients)
+		var/datum/weakref/listener_ref = speech.recipients[client_ref]
+		var/mob/listener = listener_ref.resolve()
+		if(!listener || listener.client != client_ref.resolve())
+			continue
+		var/via_radio = LAZYFIND(speech.radio_clients, client_ref)
+		var/audible_range = polly_hearing_range(listener, speech, via_radio)
+		if(!audible_range)
+			continue
+		if(via_radio)
+			listener.playsound_local(null, vol = volume, S = radio_clip, sound_id = "bark")
+		else if(isobserver(listener))
+			if(!observer_clip)
+				observer_clip = sound(clip)
+			listener.playsound_local(null, vol = volume, S = observer_clip, sound_id = "bark")
+		else
+			listener.playsound_local(speech.origin, vol = volume, S = clip, max_distance = audible_range + 1, distance_multiplier = 1, sound_id = "bark")
+		LAZYADD(speech.played, client_ref)
+	speech.recipients.Cut()
+
+#undef POLLY_TTS_URL
+#undef POLLY_TTS_TIMEOUT
+#undef POLLY_TTS_BACKOFF
+#undef POLLY_TTS_MAX_CHARS
+#undef POLLY_TTS_MAX_BYTES
+#undef POLLY_TTS_MAX_DURATION
+#undef POLLY_TTS_PLAYBACK_RATE
 
 /mob/living/simple_animal/parrot/Polly/death(gibbed)
 	if(!memory_saved)

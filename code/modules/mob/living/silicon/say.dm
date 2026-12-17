@@ -9,7 +9,8 @@
 	var/message_a = say_quote(message)
 	var/is_ai = isAI(src)
 
-	var/rendered_name = is_ai ? "<font size=3><b>[name]</b></font>" : "<span class='name'>[name]</span>"
+	var/speaker_name = span_speech_name(name)
+	var/rendered_name = is_ai ? "<font size=3><b>[speaker_name]</b></font>" : span_name(name)
 	var/rendered_msg = is_ai ? "<font size=3><span class='command'><b>[message_a]</b></span></font>" : "<span class='message'>[message_a]</span>"
 
 	var/header = "<span class='binarysay'>Robotic Talk,</span>"
@@ -20,7 +21,7 @@
 			continue
 		if(M.binarycheck())
 			if(isAI(M))
-				var/ai_name_link = is_ai ? "<font size=3><a href='?src=[REF(M)];track=[html_encode(name)]'><b>[name] ([desig])</b></a></font>" : "<a href='?src=[REF(M)];track=[html_encode(name)]'><span class='name'>[name] ([desig])</span></a>"
+				var/ai_name_link = is_ai ? "<font size=3><a href='?src=[REF(M)];track=[html_encode(name)]'><b>[speaker_name] ([desig])</b></a></font>" : "<a href='?src=[REF(M)];track=[html_encode(name)]'><span class='name'>[speaker_name] ([desig])</span></a>"
 				to_chat(M, "<span class='binarysay'>[header] [ai_name_link] [rendered_msg]</span>")
 			else
 				to_chat(M, "<span class='binarysay'>[header] [rendered_name] [rendered_msg]</span>")

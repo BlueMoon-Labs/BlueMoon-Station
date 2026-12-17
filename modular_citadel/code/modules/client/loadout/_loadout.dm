@@ -88,6 +88,8 @@ GLOBAL_LIST_EMPTY(loadout_whitelist_ids)
 	//END
 
 	var/list/restricted_roles
+	/// Species IDs allowed to select and receive this gear. Empty means unrestricted.
+	var/list/restricted_species
 
 	// Display keys, normalized ckeys and reversible enc1: IDs.
 	var/list/ckeywhitelist
@@ -165,3 +167,6 @@ GLOBAL_LIST_EMPTY(loadout_whitelist_ids)
 	if(donator_group_id && !IS_CKEY_DONATOR_GROUP(key, donator_group_id))
 		return FALSE
 	return is_key_in_whitelist(key, ckeywhitelist)
+
+/datum/gear/proc/is_species_allowed(datum/species/species)
+	return !length(restricted_species) || (species && (species.id in restricted_species))

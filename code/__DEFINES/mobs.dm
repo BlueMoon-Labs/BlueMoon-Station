@@ -81,6 +81,8 @@
 #define DEFAULT_BODYPART_ICON 'icons/mob/human_parts.dmi'
 #define DEFAULT_BODYPART_ICON_ORGANIC 'modular_bluemoon/icons/mob/human/species.dmi' // BLUEMOON CHANGES - was 'icons/mob/human_parts_greyscale.dmi'
 #define DEFAULT_BODYPART_ICON_ROBOTIC 'icons/mob/augmentation/augments.dmi'
+#define VOX_BODY_COLOR_DEFAULT "526D29" // Bluemoon ADD: Choosing the natural shade uses the original, unmodified body art.
+#define VOX_PARADISE_SKIN_TONE_DEFAULT "green" // Bluemoon ADD
 
 #define MONKEY_BODYPART  "monkey"
 #define ALIEN_BODYPART   "alien"

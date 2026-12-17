@@ -1,0 +1,4 @@
+author: "BlueMoon Station"
+delete-after: true
+changes:
+  - imageadd: "Станционная железная скала и её пористый вариант используют спрайт скалы из NovaSector."

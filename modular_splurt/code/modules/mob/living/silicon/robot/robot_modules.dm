@@ -4,11 +4,7 @@
 /obj/item/robot_module/syndicatejack
 	added_channels = list(RADIO_CHANNEL_SYNDICATE = 1) // Probably already handled by other code when spawned with pre-set module, but whatever.
 
-/obj/item/robot_module/standard/be_transformed_to(obj/item/robot_module/old_module)
-	var/mob/living/silicon/robot/R = loc
-	if(!R?.client)
-		return ..() // Spawn with the default skin, no radial UI.
-	// BORGV5: previews and appearance are defined together in this skin catalog.
+/proc/borg_standard_skin_profiles()
 	var/static/list/stand_skin_profiles
 	if(!stand_skin_profiles)
 		stand_skin_profiles = list(
@@ -121,6 +117,13 @@
 				"preview" = image(icon = 'modular_splurt/icons/mob/robots_32x64.dmi', icon_state = "dullahanclown")
 			)
 		)
+	return stand_skin_profiles
+
+/obj/item/robot_module/standard/be_transformed_to(obj/item/robot_module/old_module)
+	var/mob/living/silicon/robot/R = loc
+	if(!R?.client)
+		return ..()
+	var/list/stand_skin_profiles = borg_standard_skin_profiles()
 	var/static/list/stand_icons
 	if(!stand_icons)
 		stand_icons = get_borg_skin_preview_icons(stand_skin_profiles)
@@ -138,11 +141,7 @@
 		apply_borg_skin_profile(skin_profile)
 	return ..()
 
-/obj/item/robot_module/clown/be_transformed_to(obj/item/robot_module/old_module)
-	var/mob/living/silicon/robot/R = loc
-	if(!R?.client)
-		return ..() // Spawn with the default skin, no radial UI.
-	// BORGV5: previews and appearance are defined together in this skin catalog.
+/proc/borg_clown_skin_profiles()
 	var/static/list/clown_skin_profiles
 	if(!clown_skin_profiles)
 		clown_skin_profiles = list(
@@ -215,6 +214,13 @@
 				"preview" = image(icon = 'modular_bluemoon/icons/mob/robot/kitty_clown.dmi', icon_state = "kittyclown")
 			)
 		)
+	return clown_skin_profiles
+
+/obj/item/robot_module/clown/be_transformed_to(obj/item/robot_module/old_module)
+	var/mob/living/silicon/robot/R = loc
+	if(!R?.client)
+		return ..()
+	var/list/clown_skin_profiles = borg_clown_skin_profiles()
 	var/static/list/clown_icons
 	if(!clown_icons)
 		clown_icons = get_borg_skin_preview_icons(clown_skin_profiles)
@@ -261,11 +267,7 @@
 	moduleselect_alternate_icon = 'modular_splurt/icons/mob/screen_cyborg.dmi'
 	hat_offset = 3
 
-/obj/item/robot_module/cargo/be_transformed_to(obj/item/robot_module/old_module)
-	var/mob/living/silicon/robot/R = loc
-	if(!R?.client)
-		return ..() // Spawn with the default skin, no radial UI.
-	// BORGV5: previews and appearance are defined together in this skin catalog.
+/proc/borg_cargo_skin_profiles()
 	var/static/list/cargo_skin_profiles
 	if(!cargo_skin_profiles)
 		cargo_skin_profiles = list(
@@ -405,6 +407,13 @@
 				"preview" = image(icon = 'modular_bluemoon/icons/mob/robot/dullahan_taur.dmi', icon_state = "dullahantaurcargo")
 			)
 		)
+	return cargo_skin_profiles
+
+/obj/item/robot_module/cargo/be_transformed_to(obj/item/robot_module/old_module)
+	var/mob/living/silicon/robot/R = loc
+	if(!R?.client)
+		return ..()
+	var/list/cargo_skin_profiles = borg_cargo_skin_profiles()
 	var/static/list/cargo_icons
 	if(!cargo_icons)
 		cargo_icons = get_borg_skin_preview_icons(cargo_skin_profiles)

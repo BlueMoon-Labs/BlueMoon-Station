@@ -1,6 +1,7 @@
 import { useBackend, useLocalState } from '../backend';
 import { Box, Button, Icon, Input, LabeledList, NoticeBox, ProgressBar, Section, Stack, Table } from '../components';
 import { Window } from '../layouts';
+import { FlavorText } from './common/FlavorText';
 
 export const PaiSoftware = (props) => {
   const { act, data } = useBackend();
@@ -353,7 +354,9 @@ const MedicalRecordScreen = (props) => {
               <LabeledList.Item label="Подробности">{medical_active2.alg_d}</LabeledList.Item>
               <LabeledList.Item label="Текущие болезни">{medical_active2.cdi}</LabeledList.Item>
               <LabeledList.Item label="Подробности">{medical_active2.cdi_d}</LabeledList.Item>
-              <LabeledList.Item label="Примечания">{medical_active2.notes}</LabeledList.Item>
+              <LabeledList.Item label="Примечания">
+                <FlavorText html={medical_active2.notes} />
+              </LabeledList.Item>
             </LabeledList>
           </>
         )}
@@ -406,7 +409,9 @@ const SecurityRecordScreen = (props) => {
               <LabeledList.Item label="Подробности">{security_active2.mi_crim_d}</LabeledList.Item>
               <LabeledList.Item label="Серьёзные преступления">{security_active2.ma_crim}</LabeledList.Item>
               <LabeledList.Item label="Подробности">{security_active2.ma_crim_d}</LabeledList.Item>
-              <LabeledList.Item label="Примечания">{security_active2.notes}</LabeledList.Item>
+              <LabeledList.Item label="Примечания">
+                <FlavorText html={security_active2.notes} />
+              </LabeledList.Item>
             </LabeledList>
           </>
         )}

@@ -38,6 +38,15 @@
 		size = "monster"
 	. += "It contains [ingredients.len?"[ingredients_listed]":"no ingredient, "]making a [size]-sized [initial(name)]."
 
+// В сборном блюде флаги сырого мяса и готовой рыбы могут принадлежать разным ингредиентам.
+/obj/item/reagent_containers/food/snacks/customizable/is_raw_seafood()
+	if(!..())
+		return FALSE
+	for(var/obj/item/reagent_containers/food/snacks/ingredient in ingredients)
+		if(ingredient.is_raw_seafood())
+			return TRUE
+	return FALSE
+
 /obj/item/reagent_containers/food/snacks/customizable/attackby(obj/item/I, mob/user, params)
 	if(!istype(I, /obj/item/reagent_containers/food/snacks/customizable) && istype(I, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/S = I

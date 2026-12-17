@@ -74,3 +74,14 @@
 	TEST_ASSERT(number_input.title == "Заголовок" && number_input.max_value == INFINITY && isnull(number_input.timeout), "tgui_input_number/async раскладывает аргументы не по местам")
 	qdel(number_input)
 	qdel(probe)
+
+/// После выхода клиента или смены тела старый usr больше не может открыть выбор.
+/datum/unit_test/tgui_list_input_without_client/Run()
+	var/mob/dead/observer/user = allocate(/mob/dead/observer)
+	TEST_ASSERT_NULL(tgui_input_list(user, "Выбор типа", "Режим строительства", list("а", "б")), "Выбор без клиента должен сразу отменяться.")
+	TEST_ASSERT_NULL(tgui_input_list(user, "Выбор типа", "Режим строительства", list("а", "б"), strict_modern = TRUE), "Принудительный TGUI также требует клиента.")
+	tgui_input_list_async(user, "Выбор типа", "Режим строительства", list("а", "б"))
+	var/atom/movable/screen/buildmode/mode/button = new
+	allocated += button
+	button.update_icon()
+	button.Click(null, null, "right=1")

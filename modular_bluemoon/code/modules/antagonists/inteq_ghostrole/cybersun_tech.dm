@@ -11,7 +11,7 @@
 	hardsuit_type = "cybersun"
 
 	armor_type = /datum/armor/cybersun
-	strip_delay = 600
+	strip_delay = 60
 	actions_types = list()
 	mutantrace_variation = STYLE_MUZZLE
 	unique_reskin = null
@@ -28,8 +28,8 @@
 	hardsuit_type = "cybersun"
 
 	armor_type = /datum/armor/cybersun
-	strip_delay = 600
-	slowdown = 0
+	strip_delay = 60
+	slowdown = 0.25
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/cybersun
 	actions_types = list(/datum/action/item_action/toggle_helmet)
 	jetpack = /obj/item/tank/jetpack/suit

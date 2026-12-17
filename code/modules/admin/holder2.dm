@@ -35,6 +35,7 @@ GLOBAL_PROTECT(href_token)
 
 	/// Cached spawn panel datum; created on first use
 	var/datum/spawnpanel/spawn_panel_instance
+	var/datum/admin_portal_panel/portal_panel_instance
 
 	var/following = null
 
@@ -76,6 +77,7 @@ GLOBAL_PROTECT(href_token)
 		alert_to_permissions_elevation_attempt(usr)
 		return QDEL_HINT_LETMELIVE
 	QDEL_NULL(spawn_panel_instance)
+	QDEL_NULL(portal_panel_instance)
 	QDEL_NULL(log_viewer)
 	. = ..()
 

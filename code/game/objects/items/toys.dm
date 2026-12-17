@@ -38,14 +38,119 @@
 
 // Balloons — see toy_balloons.dm
 
-/*
- * Fake singularity
- */
+// У фильтра импульсов знак смещения обратен фильтру линзы сингулярности.
+/atom/movable/singularity_lens/toy
+	icon_state = "gravitational_anti_lens"
+	plane = TOY_SINGULARITY_PLANE
+	pixel_x = -128
+	pixel_y = -128
+	alpha = 96
+
+#define TOY_SINGULARITY_DELAY (3 SECONDS)
+
 /obj/item/toy/spinningtoy
 	name = "gravitational singularity"
-	desc = "\"Singulo\" brand spinning toy."
+	desc = "Волчок «Сингуло». Пока он крутится, кажется, будто всё вокруг затягивает в его центр."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "singularity_s11"
+	var/atom/movable/singularity_lens/toy/lens
+	var/armed = FALSE
+
+/obj/item/toy/spinningtoy/Initialize(mapload)
+	. = ..()
+	update_lens()
+
+/obj/item/toy/spinningtoy/Destroy()
+	remove_lens()
+	return ..()
+
+/obj/item/toy/spinningtoy/emag_act(mob/user)
+	if(obj_flags & EMAGGED)
+		return FALSE
+	obj_flags |= EMAGGED
+	to_chat(user, span_notice("Вы отключили ограничитель волчка. Активируйте его в руке, и через [DisplayTimeText(TOY_SINGULARITY_DELAY)] он притянет всё вокруг и сгорит."))
+	return TRUE
+
+/obj/item/toy/spinningtoy/examine(mob/user)
+	. = ..()
+	if(armed)
+		. += span_danger("Волчок быстро набирает обороты!")
+	else if(obj_flags & EMAGGED)
+		. += span_warning("Ограничитель отключён. Волчок создаст гравитационный импульс через [DisplayTimeText(TOY_SINGULARITY_DELAY)] после активации в руке.")
+
+/obj/item/toy/spinningtoy/interact(mob/user)
+	. = ..()
+	if(!(obj_flags & EMAGGED) || armed || QDELETED(src) || QDELETED(user) || loc != user || !user.is_holding(src))
+		return
+	armed = TRUE
+	addtimer(CALLBACK(src, PROC_REF(release_vortex)), TOY_SINGULARITY_DELAY)
+	log_grief("[key_name(user)] активировал игрушечную сингулярность в [AREACOORD(user)].")
+	if(iscarbon(user))
+		var/mob/living/carbon/thrower = user
+		thrower.throw_mode_on()
+	playsound(src, 'sound/weapons/armbomb.ogg', 60, TRUE)
+	to_chat(user, span_warning("Вы раскрутили волчок! До гравитационного импульса [DisplayTimeText(TOY_SINGULARITY_DELAY)]!"))
+
+/obj/item/toy/spinningtoy/proc/release_vortex()
+	if(!armed || QDELETED(src))
+		return
+	var/turf/center = get_turf(src)
+	if(center)
+		log_grief("Игрушечная сингулярность сработала в [AREACOORD(center)].")
+		playsound(center, 'sound/weapons/marauder.ogg', 50, TRUE)
+		new /obj/effect/temp_visual/gravpush(center)
+		singularity_vortex(center, physical_targets_only = TRUE)
+	qdel(src)
+
+#undef TOY_SINGULARITY_DELAY
+
+/obj/item/toy/spinningtoy/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	. = ..()
+	if(!isturf(OldLoc) || !isturf(loc))
+		update_lens()
+
+/obj/item/toy/spinningtoy/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	update_lens()
+
+/obj/item/toy/spinningtoy/dropped(mob/user, silent = FALSE)
+	. = ..()
+	update_lens()
+
+/obj/item/toy/spinningtoy/onEnteredNullspace(old_z)
+	. = ..()
+	update_lens()
+
+/obj/item/toy/spinningtoy/proc/update_lens()
+	if(QDELETED(src))
+		return
+	// В руке сама игрушка рисуется на HUD, поэтому линзу переносим на персонажа.
+	var/atom/movable/host
+	if(isturf(loc))
+		host = src
+	else if(ismob(loc))
+		var/mob/holder = loc
+		if(LAZYFIND(holder.held_items, src))
+			host = holder
+	if(QDELETED(host))
+		remove_lens()
+		return
+	if(lens)
+		if(host in lens.vis_locs)
+			return
+		lens.vis_locs = null
+	else
+		lens = new(null)
+		lens.transform = matrix().Scale(0.5)
+		animate(lens, alpha = 255, time = 1 SECONDS, easing = SINE_EASING, loop = -1)
+		animate(alpha = initial(lens.alpha), time = 1 SECONDS, easing = SINE_EASING)
+	host.add_vis_on_floor(lens)
+
+/obj/item/toy/spinningtoy/proc/remove_lens()
+	if(!lens)
+		return
+	animate(lens)
+	QDEL_NULL(lens)
 
 /*
  * Toy gun: Why isnt this an /obj/item/gun?

@@ -4,6 +4,7 @@
 	weight = 2
 	chaos = 5
 	threat = 5
+	TC = 30
 	min_players = 20
 	population_weight_penalty_threshold = 25
 	population_weight_penalty_multiplier = 0.25

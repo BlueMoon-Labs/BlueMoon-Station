@@ -475,6 +475,16 @@
 	category = list("Tool Designs")
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SCIENCE
 
+/datum/design/bluespace_floor_replacer
+	name = "Bluespace Floor Replacer"
+	desc = "Устройство для дистанционной замены напольного покрытия загруженной плиткой."
+	id = "bluespace_floor_replacer"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 10000, /datum/material/glass = 5000, /datum/material/silver = 2500, /datum/material/bluespace = 1000)
+	build_path = /obj/item/storage/floor_replacer
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SERVICE
+
 /datum/design/m_warp_beacon
 	name = "Machine warp beacon"
 	desc = "Устройство позволяющее телепортировать уже собранную машину, по сигнатуре платы, что в нее установили. Не подходит для машин, требующих сложных в производстве деталей."

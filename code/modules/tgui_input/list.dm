@@ -25,6 +25,8 @@
 			user = client.mob
 		else
 			return
+	if (QDELETED(user) || !user.client)
+		return
 	/// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_input_mode && !strict_modern)
 		var/mob/prompt_mob = begin_native_prompt(user)
@@ -192,6 +194,8 @@
 			user = client.mob
 		else
 			return
+	if (QDELETED(user) || !user.client)
+		return
 	var/datum/tgui_list_input/async/input = new(user, message, title, items, default, callback, timeout)
 	input.ui_interact(user)
 

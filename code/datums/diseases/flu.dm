@@ -2,7 +2,7 @@
 	name = "The Flu"
 	max_stages = 3
 	spread_text = "Воздушно-капельный"
-	cure_text = "Спейсациллин"
+	cure_text = "Spaceacillin"
 	cures = list(/datum/reagent/medicine/spaceacillin)
 	cure_chance = 10
 	agent = "H13N1 flu virion"

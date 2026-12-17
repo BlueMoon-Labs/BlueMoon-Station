@@ -63,18 +63,18 @@
 	magic = 0
 	wound = 90
 
-/datum/armor/suit_clockwork
-	melee = 60
-	bullet = 70
+/datum/armor/clockwork
+	melee = 50
+	bullet = 50
 	laser = 50
 	energy = 50
-	bomb = 60
-	bio = 0
-	rad = 0
+	bomb = 50
+	bio = 50
+	rad = 50
 	fire = 100
 	acid = 100
-	magic = 60
-	wound = 65
+	magic = 50
+	wound = 50
 
 /datum/armor/heavy
 	melee = 80

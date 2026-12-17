@@ -55,7 +55,7 @@
 		return FALSE
 
 	// Can't use
-	if(!user.canUseTopic(to_reskin, BE_CLOSE, NO_DEXTERY, NO_TK))
+	if(!user.canUseTopic(to_reskin, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
 		return FALSE
 
 	// Get our choices

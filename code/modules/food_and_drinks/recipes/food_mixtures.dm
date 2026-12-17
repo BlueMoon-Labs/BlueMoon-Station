@@ -4,6 +4,8 @@
 	var/cooking_method
 	/// More specific requirements are matched before their parent types.
 	var/list/cooking_requirements
+	/// Extra seasoning may stay in the pot unless this is a fallback recipe.
+	var/allow_extra_cooking_reagents = TRUE
 	category = CAT_FOOD
 	time = 5
 

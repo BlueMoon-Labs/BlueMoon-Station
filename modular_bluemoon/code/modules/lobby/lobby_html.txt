@@ -397,6 +397,20 @@ body.style-bluemoon .bm-btn.bm-btn-admin:hover {
 .bm-countdown-label { color: #335577; }
 #bm-countdown-val { color: #22aaff; font-weight: 700; font-size: clamp(8px,1.2vmin,13px); }
 
+/* Личное переключение фоновых слайдов */
+#bm-slide-controls { padding: 0.6vmin 1vmin; flex-shrink: 0; }
+#bm-next-slide {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 44px; padding: 1vmin 0.5vmin;
+  border: 1px solid rgba(80,160,255,0.45); border-radius: 4px;
+  background: rgba(0,70,160,0.2); color: #9cceff;
+  font-size: clamp(10px,1.4vmin,15px); text-align: center;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+#bm-next-slide:hover, #bm-next-slide:focus-visible { background: rgba(0,100,220,0.35); color: #fff; }
+#bm-next-slide:active { background: rgba(0,120,255,0.45); }
+
 /* Аудио-плеер */
 #bm-audio-bar {
   display: flex; flex-direction: column; gap: 0;

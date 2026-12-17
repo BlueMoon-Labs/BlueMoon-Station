@@ -87,6 +87,7 @@
 
 /datum/round_event/stray_cargo/zombie
 	possible_pack_types = list(/datum/supply_pack/misc/zombie)
+	unlock_crate = FALSE
 
 /datum/round_event/stray_cargo/zombie/make_pod()
 	var/area/pod_storage_area = locate(/area/centcom/supplypod/podStorage) in GLOB.sortedAreas

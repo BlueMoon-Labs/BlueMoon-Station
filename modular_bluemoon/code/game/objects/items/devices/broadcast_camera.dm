@@ -70,4 +70,5 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/devices_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/devices_righthand.dmi'
 	icon_state = "microphone"
+	item_state = "microphone"
 	canhear_range = 3

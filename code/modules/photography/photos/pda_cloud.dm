@@ -102,6 +102,39 @@
 	var/backup = "[path].bak"
 	return (!fexists(backup) || fdel(backup)) && (!fexists(path) || fdel(path))
 
+// Разовое копирование облачных снимков с сохранением их идентификаторов.
+/datum/controller/subsystem/persistence/proc/copy_pda_photo_cloud(source_key, destination_key)
+	if(!istext(source_key) || !istext(destination_key) || findtext(source_key, ":") || findtext(destination_key, ":"))
+		return "Укажите два обычных сикея."
+	var/source_directory = pda_photo_cloud_path(source_key)
+	var/destination_directory = pda_photo_cloud_path(destination_key)
+	if(!source_directory || !destination_directory || source_directory == destination_directory)
+		return "Укажите два разных сикея."
+
+	var/copied = 0
+	var/skipped = 0
+	var/failed = 0
+	var/list/photo_ids = pda_photo_cloud_ids(source_directory, sort_ids = FALSE)
+	for(var/id in photo_ids)
+		CHECK_TICK
+		var/destination_path = "[destination_directory][id].sav"
+		if(fexists(destination_path) || fexists("[destination_path].bak"))
+			skipped++
+			continue
+		var/datum/picture/photo = read_pda_cloud_photo("[source_directory][id].sav", TRUE)
+		if(!photo)
+			failed++
+			continue
+		if(save_pda_cloud_photo(destination_path, photo, null))
+			copied++
+		else
+			// Если запись оборвалась, убираем неполную копию для повторного вызова.
+			delete_pda_cloud_photo(destination_path)
+			failed++
+		qdel(photo)
+
+	return list("Скопировано" = copied, "Пропущено" = skipped, "Ошибок" = failed)
+
 /proc/migrate_personal_album_to_pda_cloud(account_key)
 	var/owner_ckey = ckey(account_key)
 	if(!owner_ckey)

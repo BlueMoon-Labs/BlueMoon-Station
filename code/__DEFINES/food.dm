@@ -50,3 +50,9 @@
 #define COOK_FRYER 3
 #define COOK_STOVE 4
 
+/// Delay between cosmetic steam puffs from kitchen appliances.
+#define COOKING_STEAM_INTERVAL (3 SECONDS)
+
+/// Minimum water volume for boiling individual ingredients, including water subtypes.
+#define COOKING_MIN_BOILING_WATER 5
+

@@ -9197,6 +9197,10 @@
 /obj/machinery/light/warm/directional/west,
 /turf/open/floor/plating/beach/sand,
 /area/centcom/holding)
+"byP" = (
+/obj/effect/mob_spawn/qareen/wendigo,
+/turf/open/indestructible/boss/air,
+/area/horny_antags/qareen)
 "bzX" = (
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/indestructible/hotelwood,
@@ -49773,7 +49777,7 @@ aaa
 wIy
 ylX
 pha
-qWG
+byP
 qWG
 mZW
 wIy

@@ -1,0 +1,61 @@
+/datum/unit_test/bsa_construction
+	var/datum/turf_reservation/arena
+
+/datum/unit_test/bsa_construction/Destroy()
+	. = ..()
+	QDEL_NULL(arena)
+
+/datum/unit_test/bsa_construction/Run()
+	arena = SSmapping.RequestBlockReservation(19, 19, turf_type_override = /turf/open/floor/plasteel, border_type_override = /turf/closed/wall)
+	TEST_ASSERT_NOTNULL(arena, "Нужна площадка для сборки БСА.")
+	var/turf/center = locate(arena.bottom_left_coords[1] + 9, arena.bottom_left_coords[2] + 9, arena.bottom_left_coords[3])
+	var/obj/machinery/computer/bsa_control/control = allocate(/obj/machinery/computer/bsa_control, center)
+	for(var/direction in list(EAST, WEST, NORTH))
+		var/obj/machinery/bsa/middle/middle = allocate(/obj/machinery/bsa/middle, center)
+		var/obj/machinery/bsa/front/front = allocate(/obj/machinery/bsa/front, get_step(center, direction))
+		var/obj/machinery/bsa/back/back = allocate(/obj/machinery/bsa/back, get_step(center, REVERSE_DIR(direction)))
+		middle.front = front
+		middle.back = back
+		TEST_ASSERT_EQUAL(middle.get_cannon_direction(), direction, "Направление определяется расположением связанных частей.")
+		TEST_ASSERT_NULL(middle.check_completion(), "БСА собирается на свободной площадке в направлении [direction].")
+
+		var/turf/side_turf = get_step(center, turn(direction, 90))
+		front.forceMove(side_turf)
+		TEST_ASSERT(middle.check_completion(), "Несоосные части не должны собираться.")
+		front.forceMove(get_step(center, direction))
+		back.forceMove(get_step(front, direction))
+		TEST_ASSERT(middle.check_completion(), "Генератор и ствол по одну сторону фузора не должны собираться.")
+		back.forceMove(get_step(center, REVERSE_DIR(direction)))
+		back.set_anchored(FALSE)
+		TEST_ASSERT(middle.check_completion(), "Незакреплённый генератор не должен собираться.")
+		back.set_anchored(TRUE)
+
+		var/turf/edge = get_step(get_ranged_target_turf(center, direction, 6), turn(direction, 90))
+		edge = edge.ChangeTurf(/turf/closed/wall)
+		TEST_ASSERT(!middle.has_space(), "Стена у дальнего края площадки блокирует сборку в направлении [direction].")
+		edge = edge.ChangeTurf(/turf/open/space)
+		TEST_ASSERT(!middle.has_space(), "Космос у дальнего края площадки блокирует сборку в направлении [direction].")
+		edge.ChangeTurf(/turf/open/floor/plasteel)
+
+		control.deploy()
+		var/obj/machinery/bsa/full/cannon = control.connected_cannon?.resolve()
+		TEST_ASSERT_NOTNULL(cannon, "Консоль разворачивает БСА в направлении [direction].")
+		allocated += cannon
+		TEST_ASSERT(QDELETED(middle) && QDELETED(front) && QDELETED(back), "При сборке части заменяются готовой установкой.")
+		TEST_ASSERT_EQUAL(cannon.dir, direction, "Готовая БСА сохраняет направление сборки.")
+		TEST_ASSERT_EQUAL(cannon.get_front_turf(), get_ranged_target_turf(center, direction, 7), "Выстрел начинается перед дулом.")
+		TEST_ASSERT_EQUAL(cannon.get_back_turf(), get_ranged_target_turf(center, REVERSE_DIR(direction), 5), "Задняя сторона соответствует направлению установки.")
+		TEST_ASSERT_EQUAL(cannon.get_target_turf(), get_ranged_target_turf(center, direction, max(world.maxx, world.maxy)), "Линия выстрела идёт к соответствующему краю карты.")
+		TEST_ASSERT(cannon.icon_state in icon_states(cannon.icon), "В DMI есть спрайт для направления [direction].")
+		var/obj/effect/temp_visual/bsa_splash/splash = allocate(/obj/effect/temp_visual/bsa_splash, cannon.get_front_turf(), direction)
+		TEST_ASSERT(splash.icon_state in icon_states(splash.icon), "Для направления [direction] есть эффект выстрела.")
+		if(direction == NORTH)
+			TEST_ASSERT_EQUAL(cannon.bound_width, world.icon_size, "Северная БСА занимает одну колонку столкновений.")
+			TEST_ASSERT_EQUAL(cannon.bound_height, 11 * world.icon_size, "Северная БСА занимает одиннадцать рядов столкновений.")
+			TEST_ASSERT_EQUAL(cannon.bound_y, -4 * world.icon_size, "Границы северной БСА совпадают с площадкой сборки.")
+		qdel(cannon)
+
+	var/obj/machinery/bsa/middle/south_middle = allocate(/obj/machinery/bsa/middle, center)
+	south_middle.front = allocate(/obj/machinery/bsa/front, get_step(center, SOUTH))
+	south_middle.back = allocate(/obj/machinery/bsa/back, get_step(center, NORTH))
+	TEST_ASSERT(south_middle.check_completion(), "Сборка стволом на юг не поддерживается имеющимися спрайтами.")

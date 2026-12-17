@@ -3,7 +3,7 @@
 	max_stages = 3
 	spread_text = "При контакте"
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_SKIN | DISEASE_SPREAD_CONTACT_FLUIDS
-	cure_text = "Антитела простуды и спейсациллин"
+	cure_text = "Common Cold Anti-bodies & Spaceacillin"
 	cures = list(/datum/reagent/medicine/spaceacillin)
 	agent = "ICE9-rhinovirus"
 	viable_mobtypes = list(/mob/living/carbon/human)

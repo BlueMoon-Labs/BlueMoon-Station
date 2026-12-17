@@ -7,6 +7,7 @@
 	var/obj/effect/decal/cleanable/milk/S = locate() in T
 	if(!S)
 		S = new(T)
+	S.add_nebula_nausea(data?["viruses"])
 
 /obj/effect/decal/cleanable/milk
 	name = "milk"

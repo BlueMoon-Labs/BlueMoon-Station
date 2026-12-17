@@ -19,9 +19,10 @@ services:
       TGS_ADMIN_CKEY: <YOUR BYOND USERNAME HERE>
       TGS_PREFIXED_SCHEMA_FILE: SQL/tgstation_schema_prefixed.sql
       TGS_SCHEMA_MAJOR_VERSION: 5
-      TGS_SCHEMA_MINOR_VERSION: 9
+      TGS_SCHEMA_MINOR_VERSION: 13
     cap_add:
       - SYS_NICE
+      - SYS_PTRACE
     image: "tgstation/server:latest@sha256:0013a1ba96d0fb3379d608eb7a867c79bf8ba08c079b943313fe135082971c3f"
     depends_on:
       - mariadb

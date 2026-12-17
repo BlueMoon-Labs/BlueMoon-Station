@@ -84,6 +84,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/cheesynachos
+	cooking_method = COOK_FRYER
 	name ="Cheesy nachos"
 	reqs = list(
 		/datum/reagent/consumable/sodiumchloride = 1,
@@ -94,6 +95,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/cubannachos
+	cooking_method = COOK_FRYER
 	name ="Cuban nachos"
 	reqs = list(
 		/datum/reagent/consumable/ketchup = 5,

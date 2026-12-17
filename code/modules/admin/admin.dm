@@ -280,6 +280,7 @@
 	dat += {"
 		<BR>
 		<A href='?src=[REF(src)];[HrefToken()];spawn_panel=1'>Spawn Panel</A><br>
+		<A href='?src=[REF(src)];[HrefToken()];portals_panel=1'>Portals</A><br>
 		"}
 
 	if(marked_datum && istype(marked_datum, /atom))

@@ -1,4 +1,4 @@
-/// Exercise the port through snack crafting, microwave conversion and real slicing.
+/// Exercise the port through snack crafting, appliance cooking and real slicing.
 /datum/unit_test/moth_food_preparation/Run()
 	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
 	var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
@@ -20,14 +20,13 @@
 		TEST_ASSERT(dish.icon_state in icon_states(dish.icon), "Missing sprite on [dish.type]")
 		if(dish.cooked_type)
 			var/cooked_type = dish.cooked_type
-			var/result = SEND_SIGNAL(dish, COMSIG_ITEM_MICROWAVE_ACT)
-			TEST_ASSERT(result & COMPONENT_MICROWAVE_SUCCESS, "[dish.type] cannot be microwaved")
-			var/obj/item/reagent_containers/food/snacks/cooked = locate(cooked_type) in kitchen
-			TEST_ASSERT_NOTNULL(cooked, "Microwave did not produce [cooked_type]")
+			var/method = raw_food_heat_method(dish.type, cooked_type)
+			var/obj/item/reagent_containers/food/snacks/cooked = dish.apply_cooking_heat(method, cooking_seconds_needed(method), kitchen)
+			TEST_ASSERT_NOTNULL(cooked, "Kitchen appliance did not produce [cooked_type]")
 			allocated += cooked
 			dish = cooked
-			TEST_ASSERT(!(dish.foodtype & RAW), "[dish.type] is still raw after microwaving")
-			TEST_ASSERT(dish.reagents.total_volume > 0, "[dish.type] lost its reagents when microwaved")
+			TEST_ASSERT(!(dish.foodtype & RAW), "[dish.type] is still raw after cooking")
+			TEST_ASSERT(dish.reagents.total_volume > 0, "[dish.type] lost its reagents when cooked")
 			TEST_ASSERT(dish.icon_state in icon_states(dish.icon), "Missing cooked sprite on [dish.type]")
 		if(dish.slice_path)
 			var/slice_type = dish.slice_path
@@ -106,7 +105,7 @@
 			qdel(container)
 		qdel(result)
 
-/// A topped-up raw pizza must not lose any of its contents when microwaved.
+/// A topped-up raw pizza must not lose any of its contents when baked.
 /datum/unit_test/moth_pizza_reagent_capacity/Run()
 	var/turf/kitchen = run_loc_floor_bottom_left
 	var/pizzas_checked = 0
@@ -124,9 +123,8 @@
 			contents[reagent.type] = reagent.volume
 		var/expected_volume = raw.reagents.total_volume
 		var/cooked_type = raw.cooked_type
-		TEST_ASSERT(SEND_SIGNAL(raw, COMSIG_ITEM_MICROWAVE_ACT) & COMPONENT_MICROWAVE_SUCCESS, "[raw_type] could not be microwaved")
-		var/obj/item/reagent_containers/food/snacks/cooked = locate(cooked_type) in kitchen
-		TEST_ASSERT_NOTNULL(cooked, "Microwaving [raw_type] did not produce a pizza")
+		var/obj/item/reagent_containers/food/snacks/cooked = raw.apply_cooking_heat(COOK_OVEN, cooking_seconds_needed(COOK_OVEN), kitchen)
+		TEST_ASSERT_NOTNULL(cooked, "Baking [raw_type] did not produce a pizza")
 		allocated += cooked
 		TEST_ASSERT_EQUAL(cooked.reagents.total_volume, expected_volume, "[cooked_type] lost reagents when cooked at capacity")
 		for(var/reagent_type in contents)
@@ -161,6 +159,370 @@
 	pot.altattackby(bowl, chef)
 	TEST_ASSERT_NULL(pot.cooked_dish, "The served dish could be ladled out again")
 	TEST_ASSERT_EQUAL(soup.loc, chef, "The cook didn't receive the bowl of soup")
+
+/// Multiple complete ingredient sets cook together, without free portions or nutrition.
+/datum/unit_test/stovetop_soup_batch/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+	for(var/index in 1 to 4)
+		allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, pot)
+	pot.reagents.add_reagent(/datum/reagent/water, 20)
+	pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+	TEST_ASSERT_EQUAL(length(pot.cooked_portions), 2, "Four tomatoes must cook two full portions in one cycle")
+	TEST_ASSERT_EQUAL(pot.reagents.total_volume, 0, "The batch did not consume exactly two recipe sets")
+	for(var/index in 1 to 2)
+		var/obj/item/reagent_containers/food/snacks/soup/tomato/soup = pot.cooked_dish
+		TEST_ASSERT(istype(soup), "The batch changed its recipe while serving")
+		allocated += soup
+		var/obj/item/reagent_containers/glass/bowl/bowl = allocate(/obj/item/reagent_containers/glass/bowl)
+		chef.put_in_hands(bowl)
+		pot.attackby(bowl, chef)
+		TEST_ASSERT_EQUAL(soup.loc, chef, "The bowl did not serve the next portion")
+		soup.forceMove(get_turf(chef))
+	TEST_ASSERT_NULL(pot.cooked_dish, "The empty batch can still serve a portion")
+	TEST_ASSERT_EQUAL(length(pot.cooked_portions), 0, "Served portions stayed in the pot")
+
+/// Real bowl clicks must serve food objects, both on the range and on the pot itself.
+/datum/unit_test/stovetop_soup_serving_clicks/Run()
+	for(var/on_stove in list(FALSE, TRUE))
+		for(var/secondary_click in list(FALSE, TRUE))
+			var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+			var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+			var/atom/target = pot
+			if(on_stove)
+				var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+				pot.forceMove(oven)
+				oven.pot = pot
+				target = oven
+			for(var/index in 1 to 4)
+				allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, pot)
+			pot.reagents.add_reagent(/datum/reagent/water, 25)
+			pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+			TEST_ASSERT_EQUAL(length(pot.cooked_portions), 2, "The serving test did not prepare two portions")
+			for(var/index in 1 to 2)
+				var/obj/item/reagent_containers/food/snacks/soup/tomato/soup = pot.cooked_dish
+				TEST_ASSERT(istype(soup), "The next portion is not tomato soup")
+				allocated += soup
+				var/expected_volume = soup.reagents.total_volume
+				var/obj/item/reagent_containers/glass/bowl/bowl = allocate(/obj/item/reagent_containers/glass/bowl)
+				TEST_ASSERT(chef.put_in_active_hand(bowl), "The chef could not hold the empty bowl")
+				TEST_ASSERT(bowl.CheckAttackCooldown(chef, target), "The serving test was blocked by click cooldown")
+				if(secondary_click)
+					bowl.rightclick_melee_attack_chain(chef, target)
+				else
+					bowl.melee_attack_chain(chef, target)
+				TEST_ASSERT(QDELETED(bowl), "The serving click did not consume the empty bowl (stove=[on_stove], secondary=[secondary_click])")
+				TEST_ASSERT_EQUAL(chef.get_active_held_item(), soup, "The serving click did not replace the bowl with soup")
+				TEST_ASSERT_EQUAL(length(pot.cooked_portions), 2 - index, "The serving click took the wrong number of portions")
+				TEST_ASSERT_EQUAL(soup.reagents.total_volume, expected_volume, "Serving changed the portion's nutrition")
+				TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 5, "Serving transferred the leftover cooking water")
+				chef.dropItemToGround(soup)
+			TEST_ASSERT_NULL(pot.cooked_dish, "The soup stayed in the pot after both serving clicks")
+
+/// Emptying a pot on an active burner must stop its boiling sound.
+/datum/unit_test/stovetop_empty_pot_sound/Run()
+	var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot, oven)
+	oven.set_machine_stat(0)
+	oven.pot = pot
+	oven.burner_on = TRUE
+	pot.reagents.add_reagent(/datum/reagent/water, 5)
+	oven.process(1)
+	TEST_ASSERT_NOTNULL(oven.boiling_loop.timerid, "A filled pot did not start the boiling sound")
+	pot.reagents.clear_reagents()
+	oven.process(1)
+	TEST_ASSERT_NULL(oven.boiling_loop.timerid, "The empty pot kept its boiling sound running")
+
+/// A machine cannot turn stove ingredients into an unusable preparation.
+/datum/unit_test/stovetop_machine_crafting/Run()
+	var/obj/machinery/power/manufacturing/crafter/cooker/cooker = allocate(/obj/machinery/power/manufacturing/crafter/cooker)
+	var/turf/kitchen = get_turf(cooker)
+	var/datum/crafting_recipe/food/tomatosoup/recipe = allocate(/datum/crafting_recipe/food/tomatosoup)
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/first_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, kitchen)
+	var/obj/item/reagent_containers/food/snacks/grown/tomato/second_tomato = allocate(/obj/item/reagent_containers/food/snacks/grown/tomato, kitchen)
+	var/obj/item/reagent_containers/glass/beaker/water = allocate(/obj/item/reagent_containers/glass/beaker, kitchen)
+	allocate(/obj/item/reagent_containers/glass/bowl, kitchen)
+	water.reagents.add_reagent(/datum/reagent/water, 10)
+	TEST_ASSERT(cooker.craftsman.check_contents(cooker, recipe, cooker.craftsman.get_surroundings(cooker)), "The cooker could not find the complete soup ingredients")
+	var/result = cooker.craftsman.construct_item(cooker, recipe)
+	TEST_ASSERT(istext(result), "The cooker created a preparation that cannot be boiled")
+	TEST_ASSERT_EQUAL(first_tomato.loc, kitchen, "Rejecting the recipe consumed a tomato")
+	TEST_ASSERT_EQUAL(second_tomato.loc, kitchen, "Rejecting the recipe consumed a tomato")
+	TEST_ASSERT_EQUAL(water.reagents.get_reagent_amount(/datum/reagent/water), 10, "Rejecting the recipe consumed water")
+
+/// Microwave reheating must not replace the oven, griddle or stovetop.
+/datum/unit_test/kitchen_microwave_separation/Run()
+	for(var/raw_type in list(/obj/item/reagent_containers/food/snacks/dough, /obj/item/reagent_containers/food/snacks/meat/slab, /obj/item/reagent_containers/food/snacks/egg, /obj/item/food/fishmeat))
+		var/obj/item/reagent_containers/food/snacks/raw = allocate(raw_type)
+		var/expected_volume = raw.reagents.total_volume
+		TEST_ASSERT(!(raw.microwave_act() & COMPONENT_MICROWAVE_SUCCESS), "Microwave cooked [raw_type] without its designated appliance")
+		TEST_ASSERT(!QDELETED(raw), "Microwave destroyed the raw ingredient")
+		TEST_ASSERT_EQUAL(raw.reagents.total_volume, expected_volume, "Microwave changed the raw ingredient's contents")
+		TEST_ASSERT(!(SEND_SIGNAL(raw, COMSIG_ITEM_MICROWAVE_ACT) & COMPONENT_MICROWAVE_SUCCESS), "A microwave signal bypassed the appliance requirement")
+	var/obj/item/reagent_containers/food/snacks/meat/steak/plain/steak = allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain)
+	var/expected_volume = steak.reagents.total_volume
+	TEST_ASSERT(steak.microwave_act() & COMPONENT_MICROWAVE_SUCCESS, "Microwave cannot reheat a cooked steak")
+	TEST_ASSERT(!QDELETED(steak), "Reheating destroyed a finished dish")
+	TEST_ASSERT_EQUAL(steak.reagents.total_volume, expected_volume, "Reheating changed the dish's nutrition")
+
+/// Combining full ingredients must preserve every reagent and leave room for the cooking bonus.
+/datum/unit_test/kitchen_combined_reagent_capacity/Run()
+	var/datum/crafting_recipe/food/kebab/recipe = allocate(/datum/crafting_recipe/food/kebab)
+	var/list/ingredients = list(allocate(/obj/item/stack/rods, run_loc_floor_bottom_left, 1, FALSE))
+	var/expected_volume = 0
+	for(var/index in 1 to 2)
+		var/obj/item/reagent_containers/food/snacks/meat/steak/plain/steak = allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain)
+		steak.reagents.clear_reagents()
+		steak.reagents.add_reagent(/datum/reagent/consumable/nutriment, steak.reagents.maximum_volume)
+		expected_volume += steak.reagents.total_volume
+		ingredients += steak
+	var/obj/item/reagent_containers/food/snacks/dish = recipe.finish_cooking(run_loc_floor_bottom_left, ingredients)
+	allocated += dish
+	for(var/reagent_type in dish.bonus_reagents)
+		expected_volume += dish.bonus_reagents[reagent_type]
+	TEST_ASSERT_EQUAL(dish.reagents.total_volume, expected_volume, "Cooking discarded reagents from a full ingredient")
+
+/// A full raw ingredient must still receive its cooked result's nutrition bonus.
+/datum/unit_test/kitchen_raw_reagent_capacity/Run()
+	var/obj/item/reagent_containers/food/snacks/meat/slab/meat = allocate(/obj/item/reagent_containers/food/snacks/meat/slab)
+	meat.reagents.clear_reagents()
+	meat.reagents.add_reagent(/datum/reagent/consumable/nutriment, meat.reagents.maximum_volume)
+	var/expected_volume = meat.reagents.total_volume
+	var/obj/item/reagent_containers/food/snacks/dish = meat.apply_cooking_heat(COOK_GRIDDLE, cooking_seconds_needed(COOK_GRIDDLE), run_loc_floor_bottom_left)
+	TEST_ASSERT_NOTNULL(dish, "The griddle did not cook a full meat slab")
+	allocated += dish
+	for(var/reagent_type in dish.bonus_reagents)
+		expected_volume += dish.bonus_reagents[reagent_type]
+	TEST_ASSERT_EQUAL(dish.reagents.total_volume, expected_volume, "A full raw ingredient lost its cooking bonus")
+
+/// Salt water is still water when boiling individual ingredients.
+/datum/unit_test/kitchen_saltwater_boiling/Run()
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+	var/obj/item/reagent_containers/food/snacks/egg/egg = allocate(/obj/item/reagent_containers/food/snacks/egg, pot)
+	pot.reagents.add_reagent(/datum/reagent/water/salt, 10)
+	pot.reagents.chem_temp = T0C + 100
+	pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE))
+	TEST_ASSERT(QDELETED(egg), "Boiling salt water did not cook an egg")
+	var/obj/item/reagent_containers/food/snacks/boiledegg/boiled_egg = locate() in pot
+	TEST_ASSERT_NOTNULL(boiled_egg, "The pot did not contain a boiled egg")
+	allocated += boiled_egg
+
+/// All appliance preparations must consume a complete ingredient set and produce their named dish.
+/datum/unit_test/kitchen_preparation_recipes/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	var/obj/machinery/oven/oven = allocate(/obj/machinery/oven)
+	var/obj/item/storage/bag/tray/oven/tray = allocate(/obj/item/storage/bag/tray/oven, oven)
+	oven.set_machine_stat(0)
+	oven.set_tray(tray)
+	var/obj/machinery/griddle/griddle = allocate(/obj/machinery/griddle)
+	griddle.set_machine_stat(0)
+	griddle.on = TRUE
+	var/obj/machinery/deepfryer/fryer = allocate(/obj/machinery/deepfryer)
+	fryer.set_machine_stat(0)
+	var/recipes_checked = 0
+	for(var/datum/crafting_recipe/food/recipe in GLOB.crafting_recipes)
+		if(!recipe.cooking_method || recipe.cooking_method == COOK_STOVE)
+			continue
+		recipes_checked++
+		var/list/ingredients = list()
+		for(var/requirement in recipe.reqs)
+			var/amount = recipe.reqs[requirement]
+			if(ispath(requirement, /datum/reagent))
+				var/obj/item/reagent_containers/glass/beaker/container = allocate(/obj/item/reagent_containers/glass/beaker)
+				container.reagents.maximum_volume = max(container.reagents.maximum_volume, amount)
+				container.reagents.add_reagent(requirement, amount)
+				ingredients += container
+			else if(ispath(requirement, /obj/item/stack))
+				ingredients += allocate(requirement, get_turf(chef), amount, FALSE)
+			else
+				for(var/index in 1 to amount)
+					ingredients += allocate(requirement)
+		for(var/catalyst in recipe.chem_catalysts)
+			var/obj/item/reagent_containers/glass/beaker/container = allocate(/obj/item/reagent_containers/glass/beaker)
+			container.reagents.add_reagent(catalyst, recipe.chem_catalysts[catalyst])
+			ingredients += container
+		var/result = crafting.construct_cooking_item(chef, recipe)
+		if(!istype(result, /obj/item/cooking_preparation))
+			TEST_FAIL("[recipe.type] could not prepare its complete ingredient set: [result]")
+		else
+			var/obj/item/cooking_preparation/preparation = result
+			allocated += preparation
+			chef.put_in_active_hand(preparation)
+			var/atom/output_location
+			switch(recipe.cooking_method)
+				if(COOK_OVEN)
+					oven.door_open = TRUE
+					oven.attackby(preparation, chef)
+					oven.door_open = FALSE
+					oven.process(cooking_seconds_needed(COOK_OVEN))
+					output_location = tray
+				if(COOK_GRIDDLE)
+					griddle.attackby(preparation, chef)
+					griddle.process(cooking_seconds_needed(COOK_GRIDDLE))
+					output_location = griddle
+				if(COOK_FRYER)
+					fryer.reagents.add_reagent(/datum/reagent/consumable/cooking_oil, fryer.reagents.maximum_volume)
+					fryer.attackby(preparation, chef)
+					fryer.process(cooking_seconds_needed(COOK_FRYER))
+					output_location = fryer
+			var/obj/item/reagent_containers/food/snacks/dish = locate(recipe.result) in output_location
+			if(!istype(dish, recipe.result))
+				TEST_FAIL("[recipe.type] did not produce [recipe.result] in its appliance")
+			else if(!dish.reagents.total_volume)
+				TEST_FAIL("[recipe.type] produced an empty dish")
+			qdel(dish)
+			qdel(preparation)
+			if(recipe.cooking_method == COOK_FRYER)
+				fryer.reset_frying()
+		for(var/obj/item/ingredient as anything in ingredients)
+			qdel(ingredient)
+	TEST_ASSERT(recipes_checked > 0, "No preparation recipes were checked")
+
+/// The fryer must finish a recipe only while powered, then serve the actual dish.
+/datum/unit_test/kitchen_fryer_cooking/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	var/datum/crafting_recipe/food/fishandchips/recipe = allocate(/datum/crafting_recipe/food/fishandchips)
+	allocate(/obj/item/reagent_containers/food/snacks/fries)
+	allocate(/obj/item/reagent_containers/food/snacks/carpmeat)
+	var/obj/item/cooking_preparation/preparation = crafting.construct_cooking_item(chef, recipe)
+	TEST_ASSERT(istype(preparation), "Could not prepare fish and chips")
+	allocated += preparation
+	var/obj/machinery/deepfryer/fryer = allocate(/obj/machinery/deepfryer)
+	fryer.set_machine_stat(0)
+	chef.put_in_active_hand(preparation)
+	fryer.attackby(preparation, chef)
+	TEST_ASSERT_EQUAL(fryer.frying, preparation, "The fryer did not accept its preparation")
+	fryer.process(cooking_seconds_needed(COOK_FRYER) - 1)
+	TEST_ASSERT(!QDELETED(preparation), "The fryer finished the recipe too early")
+	fryer.set_machine_stat(NOPOWER)
+	fryer.process(cooking_seconds_needed(COOK_FRYER))
+	TEST_ASSERT(!QDELETED(preparation), "The fryer cooked during a power outage")
+	fryer.set_machine_stat(0)
+	fryer.process(1)
+	var/obj/item/reagent_containers/food/snacks/dish = fryer.frying
+	TEST_ASSERT(istype(dish, recipe.result), "The fryer did not produce fish and chips")
+	allocated += dish
+	TEST_ASSERT(dish.foodtype & FRIED, "The dish did not receive the fried food flag")
+	fryer.on_attack_hand(chef)
+	TEST_ASSERT_EQUAL(chef.get_active_held_item(), dish, "The fryer did not serve the finished dish")
+	TEST_ASSERT_NULL(dish.GetComponent(/datum/component/fried), "Serving replaced the recipe with generic fried food")
+	TEST_ASSERT_NULL(fryer.frying, "Serving left a stale frying item")
+
+/// A stuck ingredient must not produce a preparation while remaining in the chef's hand.
+/datum/unit_test/kitchen_stuck_ingredient/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/datum/component/personal_crafting/crafting = chef.GetComponent(/datum/component/personal_crafting)
+	var/datum/crafting_recipe/food/corgiburger/recipe = allocate(/datum/crafting_recipe/food/corgiburger)
+	var/obj/item/reagent_containers/food/snacks/meat/slab/corgi/meat = allocate(/obj/item/reagent_containers/food/snacks/meat/slab/corgi)
+	var/obj/item/reagent_containers/food/snacks/bun/bun = allocate(/obj/item/reagent_containers/food/snacks/bun)
+	chef.put_in_active_hand(meat)
+	ADD_TRAIT(meat, TRAIT_NODROP, TRAIT_SOURCE_UNIT_TESTS)
+	var/result = crafting.construct_cooking_item(chef, recipe)
+	if(isatom(result))
+		allocated += result
+	TEST_ASSERT(istext(result), "A preparation was created without consuming the stuck meat")
+	TEST_ASSERT_EQUAL(meat.loc, chef, "Rejecting preparation moved the stuck meat")
+	TEST_ASSERT(!QDELETED(bun), "Rejecting preparation consumed the bun")
+
+/// Extra seasoning must not block rice, and incomplete rice must not become wish soup.
+/datum/unit_test/kitchen_seasoned_rice/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+	pot.reagents.add_reagent(/datum/reagent/water, 40)
+	pot.reagents.add_reagent(/datum/reagent/consumable/rice, 5)
+	pot.reagents.add_reagent(/datum/reagent/consumable/sodiumchloride, 1)
+	pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+	TEST_ASSERT_NULL(pot.cooked_dish, "Incomplete rice turned into wish soup")
+	TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 40, "Incomplete rice consumed its water")
+	pot.reagents.add_reagent(/datum/reagent/consumable/rice, 5)
+	pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+	TEST_ASSERT(istype(pot.cooked_dish, /obj/item/reagent_containers/food/snacks/sushi_rice), "Seasoning blocked the complete sushi rice recipe")
+
+/// Real rice-sack clicks must cook and serve sushi rice on the range.
+/datum/unit_test/kitchen_sushi_rice_clicks/Run()
+	for(var/on_stove in list(FALSE, TRUE))
+		var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+		var/obj/machinery/oven/range/oven = allocate(/obj/machinery/oven/range)
+		var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+		var/atom/target = pot
+		if(on_stove)
+			pot.forceMove(oven)
+			oven.pot = pot
+			target = oven
+		var/obj/item/reagent_containers/food/condiment/rice/rice = allocate(/obj/item/reagent_containers/food/condiment/rice)
+		rice.amount_per_transfer_from_this = 10
+		chef.put_in_active_hand(rice)
+		rice.melee_attack_chain(chef, target)
+		TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/consumable/rice), 10, "Rice-sack click failed (on_stove=[on_stove])")
+		chef.dropItemToGround(rice)
+		var/obj/item/reagent_containers/glass/beaker/water = allocate(/obj/item/reagent_containers/glass/beaker)
+		water.reagents.add_reagent(/datum/reagent/water, 40)
+		water.amount_per_transfer_from_this = 40
+		chef.put_in_active_hand(water)
+		water.melee_attack_chain(chef, target)
+		TEST_ASSERT_EQUAL(pot.reagents.get_reagent_amount(/datum/reagent/water), 40, "Water click failed (on_stove=[on_stove])")
+		chef.dropItemToGround(water)
+		if(!on_stove)
+			chef.put_in_active_hand(pot)
+			oven.attackby(pot, chef)
+		oven.set_machine_stat(0)
+		oven.toggle_burner(chef)
+		for(var/second in 1 to cooking_seconds_needed(COOK_STOVE))
+			oven.process(1)
+		TEST_ASSERT(istype(pot.cooked_dish, /obj/item/reagent_containers/food/snacks/sushi_rice), "The range failed to cook sushi rice (on_stove=[on_stove])")
+		var/obj/item/reagent_containers/glass/bowl/bowl = allocate(/obj/item/reagent_containers/glass/bowl)
+		chef.put_in_active_hand(bowl)
+		bowl.melee_attack_chain(chef, oven)
+		TEST_ASSERT(istype(chef.get_active_held_item(), /obj/item/reagent_containers/food/snacks/sushi_rice), "The bowl failed to serve sushi rice")
+		qdel(chef.get_active_held_item())
+		qdel(oven)
+		qdel(chef)
+		qdel(rice)
+		qdel(water)
+
+/// Exercise every registered stovetop recipe, including liquid-only sushi rice.
+/datum/unit_test/kitchen_stovetop_recipes/Run()
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)
+	var/recipes_checked = 0
+	for(var/datum/crafting_recipe/food/recipe in GLOB.crafting_recipes)
+		if(recipe.cooking_method != COOK_STOVE || length(recipe.tools) || !recipe.always_availible)
+			continue
+		recipes_checked++
+		var/obj/item/reagent_containers/glass/soup_pot/pot = allocate(/obj/item/reagent_containers/glass/soup_pot)
+		for(var/requirement in recipe.reqs)
+			var/amount = recipe.reqs[requirement]
+			if(ispath(requirement, /datum/reagent))
+				pot.reagents.add_reagent(requirement, amount)
+			else if(requirement == /obj/item/reagent_containers/glass/bowl)
+				continue
+			else if(ispath(requirement, /obj/item/stack))
+				allocate(requirement, pot, amount, FALSE)
+			else
+				for(var/index in 1 to amount)
+					allocate(requirement, pot)
+		for(var/catalyst in recipe.chem_catalysts)
+			pot.reagents.add_reagent(catalyst, recipe.chem_catalysts[catalyst])
+		pot.heat_on_stove(cooking_seconds_needed(COOK_STOVE), chef)
+		if(!istype(pot.cooked_dish, recipe.result))
+			TEST_FAIL("[recipe.type] produced [pot.cooked_dish?.type] instead of [recipe.result]")
+		else
+			TEST_ASSERT_EQUAL(length(pot.cooked_portions), 1, "[recipe.type] did not cook exactly one portion")
+			TEST_ASSERT(pot.cooked_dish.reagents.total_volume > 0, "[recipe.type] produced an empty dish")
+			if(istype(pot.cooked_dish, /obj/item/reagent_containers/food/snacks/soup/mystery))
+				var/obj/item/reagent_containers/food/snacks/soup/mystery/soup = pot.cooked_dish
+				TEST_ASSERT(soup.reagents.has_reagent(soup.extra_reagent, 5), "Mystery soup lost its random reagent when crafted")
+		qdel(pot)
+	TEST_ASSERT(recipes_checked > 0, "No stovetop recipes were checked")
+
+/datum/unit_test/kitchen_recipe_heat_requirements/Run()
+	var/datum/crafting_recipe/food/corgiburger/burger = allocate(/datum/crafting_recipe/food/corgiburger)
+	TEST_ASSERT_EQUAL(burger.cooking_method, COOK_GRIDDLE, "A burger made from raw meat bypasses the griddle")
+	var/datum/crafting_recipe/food/sushi_rice/rice = allocate(/datum/crafting_recipe/food/sushi_rice)
+	TEST_ASSERT_EQUAL(rice.cooking_method, COOK_STOVE, "Sushi rice bypasses boiling")
+	var/datum/crafting_recipe/food/sashimi/sashimi = allocate(/datum/crafting_recipe/food/sashimi)
+	TEST_ASSERT_EQUAL(sashimi.cooking_method, NONE, "Sashimi must remain a raw dish")
 
 /datum/unit_test/oven_cooking/Run()
 	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human)

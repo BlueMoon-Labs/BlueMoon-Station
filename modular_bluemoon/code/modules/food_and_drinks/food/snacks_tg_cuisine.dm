@@ -249,7 +249,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/nutriment/vitamin = 4)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("рис" = 2, "рыба" = 2, "яйцо" = 1, "огурец" = 1, "водоросли" = 1)
-	foodtype = GRAIN | VEGETABLES | MEAT | SEAFOOD
+	foodtype = GRAIN | VEGETABLES | MEAT | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/futomaki_sushi_roll/slice
 	name = "slice of futomaki"
@@ -269,7 +269,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/nutriment/vitamin = 8)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("рис" = 2, "рыба" = 2, "сливочный сыр" = 1, "огурец" = 1)
-	foodtype = GRAIN | VEGETABLES | DAIRY | SEAFOOD
+	foodtype = GRAIN | VEGETABLES | DAIRY | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/philadelphia_sushi_roll/slice
 	name = "slice of Philadelphia roll"

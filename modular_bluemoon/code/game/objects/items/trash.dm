@@ -73,3 +73,13 @@ GLOBAL_LIST_INIT(gauze_trash_icon_kinds, list(
 
 /obj/item/trash/gauze/machine_wash(obj/machinery/washing_machine/WM)
 	wash_into_improvised()
+
+/obj/item/trash/fried_vox // Bluemoon ADD
+	name = "\improper Kentucky Fried Vox bucket"
+	desc = "An empty Kentucky Fried Vox bucket. You could wear it as a hat."
+	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
+	icon_state = "fried_vox_empty"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/misc/vox_food_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/misc/vox_food_righthand.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/head/vox_food.dmi'
+	slot_flags = ITEM_SLOT_HEAD

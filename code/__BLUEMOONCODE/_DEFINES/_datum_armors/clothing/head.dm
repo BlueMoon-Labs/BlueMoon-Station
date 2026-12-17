@@ -167,19 +167,6 @@
 	magic = 0
 	wound = 0
 
-/datum/armor/head_clockwork
-	melee = 50
-	bullet = 70
-	laser = 50
-	energy = 50
-	bomb = 60
-	bio = 0
-	rad = 0
-	fire = 100
-	acid = 100
-	magic = 60
-	wound = 65
-
 /datum/armor/head_goner
 	melee = 40
 	bullet = 30

@@ -63,5 +63,5 @@
 	description = "Для лентяев на станции."
 	informing_radio_channels = list(RADIO_CHANNEL_SERVICE)
 	prereq_ids = list("comptech")
-	design_ids = list("arcade_battle", "arcade_orion", "slotmachine", "autoylathe")
+	design_ids = list("arcade_battle", "arcade_orion", "arcade_minesweeper", "slotmachine", "autoylathe")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 1000)

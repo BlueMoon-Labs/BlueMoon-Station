@@ -343,6 +343,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	recoil = 1
+	pb_knockback = 3 // У двустволки отбрасывание в упор сильнее
 	force = 10
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BACK

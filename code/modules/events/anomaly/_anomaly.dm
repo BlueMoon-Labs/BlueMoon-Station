@@ -2,7 +2,7 @@
 	name = "Anomaly: Energetic Flux"
 	typepath = /datum/round_event/anomaly
 
-	min_players = 1
+	min_players = 30
 	// База аномалий - одновременно живое событие: слабый флюкс (harmful-тайминги вместо
 	// dangerous у Hyper-Energetic). В tg заглушена max_occurrences = 0, у нас включена по
 	// просьбе прода; подтипы всё равно ставят enabled явно (наследование не полагается на базу).
@@ -24,6 +24,8 @@
 	var/obj/effect/anomaly/anomaly_path = /obj/effect/anomaly/flux
 	///The admin-chosen spawn location.
 	var/turf/spawn_location
+	// Повышать зелёный код до оранжевого при появлении аномалии.
+	var/raise_orange_alert = FALSE
 
 /datum/round_event/anomaly/announce(fake)
 	// False Alarm creates an event and calls announce(TRUE) without start(). A
@@ -34,24 +36,26 @@
 	if(!impact_area)
 		message_admins("Объявление аномалии пропущено: подходящей зоны воздействия не нашлось.")
 		return
-	priority_announce("Обнаружен гипер-энергетический поток на [ANOMALY_ANNOUNCE_DANGEROUS_TEXT] [impact_area.name].", "ВНИМАНИЕ: АНОМАЛИЯ", 'sound/announcer/classic/anomaly/anomaly_flux.ogg')
+	priority_announce("Обнаружен гипер-энергетический поток на [ANOMALY_ANNOUNCE_DANGEROUS_TEXT] [impact_area.name].", "ВНИМАНИЕ: АРХ-АНОМАЛИЯ", 'sound/announcer/classic/anomaly/anomaly_flux.ogg')
 
 /datum/round_event/anomaly/start()
-    var/turf/anomaly_turf
-    if(spawn_location)
-        impact_area = get_area(spawn_location)
-        anomaly_turf = spawn_location
-    else
-        impact_area = placer.findValidArea()
-        anomaly_turf = placer.findValidTurf(impact_area)
+	var/turf/anomaly_turf
+	if(spawn_location)
+		impact_area = get_area(spawn_location)
+		anomaly_turf = spawn_location
+	else
+		impact_area = placer.findValidArea()
+		anomaly_turf = placer.findValidTurf(impact_area)
 
-    if(!anomaly_turf)
-        return
+	if(!anomaly_turf)
+		return
 
-    . = new anomaly_path(anomaly_turf)
-    if(.)
-        apply_anomaly_properties(.)
-        announce_to_ghosts(.)
+	. = new anomaly_path(anomaly_turf)
+	if(.)
+		if(raise_orange_alert && GLOB.security_level == SEC_LEVEL_GREEN)
+			SSsecurity_level.set_level(SEC_LEVEL_ORANGE)
+		apply_anomaly_properties(.)
+		announce_to_ghosts(.)
 
 /// Make any further post-creation modifications to the anomaly
 /datum/round_event/anomaly/proc/apply_anomaly_properties(obj/effect/anomaly/new_anomaly)

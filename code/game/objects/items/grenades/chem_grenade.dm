@@ -597,6 +597,21 @@
 	beakers += B1
 	beakers += B2
 
+/obj/item/grenade/chem_grenade/inteq_drone
+	name = "InteQ water-potassium grenade"
+	desc = "Водокалиевая граната, синтезированная встроенным гранатомётом дрона InteQ."
+	stage = READY
+	det_time = 1.5 SECONDS
+
+/obj/item/grenade/chem_grenade/inteq_drone/Initialize(mapload)
+	. = ..()
+	var/obj/item/reagent_containers/glass/beaker/water = new(src)
+	var/obj/item/reagent_containers/glass/beaker/potassium = new(src)
+	water.reagents.add_reagent(/datum/reagent/water, 10)
+	potassium.reagents.add_reagent(/datum/reagent/potassium, 10)
+	beakers += water
+	beakers += potassium
+
 #undef READY
 #undef WIRED
 #undef EMPTY

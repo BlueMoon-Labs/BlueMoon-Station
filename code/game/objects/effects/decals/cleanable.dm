@@ -41,6 +41,8 @@
 		for(var/obj/effect/decal/cleanable/C in loc)
 			if(C != src && C.type == type && !QDELETED(C))
 				if (replace_decal(C))
+					if(length(diseases) && !QDELETED(C))
+						C.add_nebula_nausea(diseases)
 					return INITIALIZE_HINT_QDEL
 		// На маплоаде кап не применяем: qdel неинициализированных соседей ломает SSatoms.
 		// Мертворождённой декали (родитель вернул QDEL) он тоже ни к чему.

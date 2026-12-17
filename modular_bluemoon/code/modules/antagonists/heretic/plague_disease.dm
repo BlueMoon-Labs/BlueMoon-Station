@@ -59,7 +59,7 @@ GLOBAL_LIST_INIT(heretic_plague_cure_pool, list(
 	desc = "Бактерия ведёт себя как паразит: жар, кашель, бубоны и бред. Сама по себе почти не убивает, но больной разносит её кашлем, рвотой и кровью."
 	agent = "Yersinia abyssi"
 	spread_text = "Касание, кровь, кашель"
-	cure_text = "Спейсацилин и второй реагент - его назовёт анализатор у больного"
+	cure_text = "Spaceacillin и второй реагент - его назовёт анализатор у больного"
 	max_stages = HERETIC_PLAGUE_MAX_STAGE
 	stage_prob = HERETIC_PLAGUE_STAGE_PROB
 	cure_chance = HERETIC_PLAGUE_CURE_CHANCE

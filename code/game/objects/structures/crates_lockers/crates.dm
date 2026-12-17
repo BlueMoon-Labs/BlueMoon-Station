@@ -187,6 +187,9 @@
 	icon = 'icons/obj/storage/freezer.dmi'
 	icon_state = "freezer"
 
+/obj/structure/closet/crate/freezer/update_icon_state()
+	icon_state = "[initial(icon_state)][opened ? "_open" : ""]"
+
 //Snowflake organ freezer code
 //Order is important, since we check source, we need to do the check whenever we have all the organs in the crate
 
@@ -211,6 +214,9 @@
 	desc = "A freezer containing packs of blood."
 	icon = 'icons/obj/crates.dmi'
 	icon_state = "surgery"
+
+/obj/structure/closet/crate/freezer/blood/update_icon_state()
+	icon_state = "[initial(icon_state)][opened ? "open" : ""]"
 
 /obj/structure/closet/crate/freezer/blood/fake
 	should_populate_contents = FALSE

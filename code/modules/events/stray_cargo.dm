@@ -17,6 +17,7 @@
 	var/turf/spawn_location
 	var/list/possible_pack_types = list() ///List of possible supply packs dropped in the pod, if empty picks from the cargo list
 	var/static/list/stray_spawnable_supply_packs = list() ///List of default spawnable supply packs, filtered from the cargo list
+	var/unlock_crate = TRUE
 
 /datum/round_event/stray_cargo/announce(fake)
 	priority_announce("На сканерах дальнего действия обнаружена бродячая капсула с товарами. Примерное место приземления: [impact_area.name].", "Опасность Столкновения", has_important_message = TRUE)
@@ -66,8 +67,9 @@
 		pack_type = pick(stray_spawnable_supply_packs)
 	var/datum/supply_pack/SP = new pack_type
 	var/obj/structure/closet/crate/crate = SP.generate(null)
-	crate.locked = FALSE //Unlock secure crates
-	crate.update_icon()
+	if(unlock_crate)
+		crate.locked = FALSE
+		crate.update_icon()
 	var/obj/structure/closet/supplypod/pod = make_pod()
 	crate.forceMove(pod)
 	new /obj/effect/pod_landingzone(LZ, pod)
