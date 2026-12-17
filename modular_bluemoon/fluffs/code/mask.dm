@@ -435,11 +435,29 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 		"Cyber Triangle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_triangle")
 	)
 	actions_types = list(/datum/action/item_action/adjust, /datum/action/item_action/polychromic/circuit/visor)
+	var/glow_enabled = TRUE
 	var/list/visor_tint
 
 /obj/item/clothing/mask/gas/syndicate/officer/Initialize(mapload)
 	. = ..()
 	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/mask/gas/syndicate/officer/examine(mob/user)
+	. = ..()
+	. += span_notice("Ctrl-клик по маске в инвентаре, чтобы [glow_enabled ? "выключить" : "включить"] подсветку и анимацию.")
+
+/obj/item/clothing/mask/gas/syndicate/officer/CtrlClick(mob/user)
+	if(isturf(loc))
+		return ..()
+	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
+		return
+	var/atom/movable/holder = get_atom_on_turf(src, /mob)
+	if(holder != user && (ismob(holder) || !user.CanReach(src)))
+		return
+	glow_enabled = !glow_enabled
+	update_circuit()
+	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку маски."))
+	return TRUE
 
 /obj/item/clothing/mask/gas/syndicate/officer/ui_action_click(mob/user, action)
 	var/datum/action/item_action/polychromic/circuit/visor/picker = action
@@ -448,16 +466,29 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	if(!picker.choose_color(user))
 		return
 	visor_tint = picker.build_tint_matrix()
+	update_circuit()
+
+/obj/item/clothing/mask/gas/syndicate/officer/proc/update_circuit(refresh_slot = TRUE)
+	icon_state = current_skin ? unique_reskin[current_skin][RESKIN_ICON_STATE] : initial(icon_state)
+	if(!glow_enabled)
+		icon_state = "[icon_state]_off"
+	// Родитель при открытии маски добавляет _up в конец имени.
+	if(mask_adjusted)
+		icon_state = "[icon_state]_up"
 	update_icon(UPDATE_OVERLAYS)
-	if(user.is_holding(src))
-		user.update_inv_hands()
-	else
+	update_action_buttons()
+	var/mob/holder = astype(loc, /mob)
+	if(holder?.is_holding(src))
+		holder.update_inv_hands()
+	else if(refresh_slot)
 		update_slot_icon()
 
 /obj/item/clothing/mask/gas/syndicate/officer/update_overlays()
 	. = ..()
 	if(visor_tint)
 		. += mutable_appearance(icon, icon_state, color = visor_tint)
+	if(!glow_enabled)
+		return
 	var/glow_state = visor_glow_state(icon_state)
 	if(icon_exists(icon, glow_state))
 		. += emissive_appearance(icon, glow_state, offset_spokesman = src)
@@ -469,7 +500,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 		return
 	if(visor_tint)
 		worn.add_circuit_tint(visor_tint)
-	return with_worn_glow(worn, worn.icon, visor_glow_state(worn.icon_state), default_layer)
+	if(glow_enabled)
+		return with_worn_glow(worn, worn.icon, visor_glow_state(worn.icon_state), default_layer)
 
 /obj/item/clothing/mask/gas/syndicate/officer/proc/visor_glow_state(used_state)
 	// У обоих положений общий цикл блика. В паузах кадры свечения прозрачны.
@@ -477,18 +509,22 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/officer/adjustmask(mob/living/user)
 	. = ..()
-	if(.)
+	if(!.)
+		return
+	// При закрытии родитель восстанавливает исходное состояние выбранного скина.
+	if(!glow_enabled && !mask_adjusted)
+		update_circuit()
+	else
 		update_icon(UPDATE_OVERLAYS)
 
 /obj/item/clothing/mask/gas/syndicate/officer/reskin_obj(mob/user)
 	. = ..()
-	update_icon(UPDATE_OVERLAYS)
-	update_action_buttons()
+	update_circuit(refresh_slot = FALSE)
 
 // На лице плоскость обновляет блокер маски, в руках пересобираем вложенный блик.
 /obj/item/clothing/mask/gas/syndicate/officer/onTransitZ(old_z, new_z)
 	. = ..()
-	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc))
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || !glow_enabled)
 		return
 	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
 		return
