@@ -682,9 +682,23 @@
 			animate(time = duration)
 			animate(alpha = 0, time = 0)
 
+// Скрывают ли глаза надетые вещи с флагом HIDEEYES (шлем скафандра, маска, костюм с капюшоном).
+// Иначе веко видно прямо на визоре скафандра поверх него.
+/obj/item/organ/eyes/proc/clothing_hides_eyes()
+	if(!ishuman(owner))
+		return FALSE
+	var/mob/living/carbon/human/H = owner
+	if(H.head && (H.head.flags_inv & HIDEEYES))
+		return TRUE
+	if(H.wear_mask && (H.wear_mask.flags_inv & HIDEEYES))
+		return TRUE
+	if(H.wear_suit && (H.wear_suit.flags_inv & HIDEEYES))
+		return TRUE
+	return FALSE
+
 /// Моргает по текущим настройкам стиля.
 /obj/item/organ/eyes/proc/blink(duration = BLINK_DURATION)
-	if(!blink_enabled || !blink_animation || !client_allows_blinking() || isnull(eyelid_left) || isnull(eyelid_right))
+	if(!blink_enabled || !blink_animation || !client_allows_blinking() || clothing_hides_eyes() || isnull(eyelid_left) || isnull(eyelid_right))
 		return
 	var/brain_loss = owner?.getOrganLoss(ORGAN_SLOT_BRAIN) || 0
 	var/sync_blinking = synchronized_blinking && (brain_loss < BRAIN_DAMAGE_ASYNC_BLINKING)
