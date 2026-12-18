@@ -38,7 +38,7 @@
 	var/lighting_cutoff = null
 	var/list/color_cutoffs = null
 	var/eye_damaged	= FALSE	//indicates that our eyes are undergoing some level of negative effect
-	/// Могут ли эти глаза моргать вообще (у роботических век нет).
+	/// Могут ли эти глаза моргать вообще; отключается только у типов без век.
 	var/blink_animation = TRUE
 	/// Включено ли моргание в настройках персонажа.
 	var/blink_enabled = TRUE
@@ -725,7 +725,7 @@
 
 /// Готовит веки под текущий спрайт глаз и возвращает два relay-оверлея для слоя тела.
 /obj/item/organ/eyes/proc/get_eyelid_overlays(mob/living/carbon/human/parent, mutable_appearance/eye_left, mutable_appearance/eye_right, lid_color)
-	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled || IS_ROBOTIC_ORGAN(src))
+	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled)
 		clear_eyelids(parent)
 		return
 
