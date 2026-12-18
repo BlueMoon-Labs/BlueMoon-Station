@@ -91,14 +91,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown
 	name = "Отключение АПЦ"
 	desc = "Способность ветки «Скрытность»: временно отключает выбранный АПЦ."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/grenade.dmi'
+	button_icon_state = "emp"
 	ability_branch = "stealth"
 	ability_cooldown_seconds = 30
 
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps
 	name = "Бесшумный шаг"
 	desc = "Способность ветки «Скрытность» уровня 300, вдохновлённая имплантом бесшумного передвижения."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/clothing/shoes.dmi'
+	button_icon_state = "sneakboots"
 	ability_branch = "stealth"
 	ability_threshold = 300
 	ability_kind = "passive"
@@ -106,7 +108,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision
 	name = "Тепловое зрение"
 	desc = "Способность ветки «Скрытность» уровня 300, вдохновлённая имплантом термального зрения."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/clothing/glasses.dmi'
+	button_icon_state = "thermal"
 	ability_branch = "stealth"
 	ability_threshold = 300
 	ability_kind = "passive"
@@ -114,14 +117,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/area_blackout
 	name = "Затемнение зоны"
 	desc = "Способность ветки «Скрытность»: временно отключает свет в выбранной зоне."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/lighting.dmi'
+	button_icon_state = "flashlight"
 	ability_branch = "stealth"
 	ability_cooldown_seconds = 90
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	name = "Камуфляжный кокон"
 	desc = "Способность ветки «Скрытность» уровня 600, вдохновлённая стелс-имплантом."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/device.dmi'
+	button_icon_state = "shield0"
 	ability_branch = "stealth"
 	ability_threshold = 600
 	ability_cooldown_seconds = 90
@@ -129,7 +134,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/warp_recall
 	name = "Возвратный скачок"
 	desc = "Способность ветки «Скрытность» уровня 600, вдохновлённая варп-имплантом."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "warp"
 	ability_branch = "stealth"
 	ability_threshold = 600
 	ability_cooldown_seconds = 60
@@ -137,7 +143,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision
 	name = "Рентгеновское зрение"
 	desc = "Способность ветки «Скрытность» уровня 1000, вдохновлённая имплантом рентгеновского зрения."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/clothing/glasses.dmi'
+	button_icon_state = "meson"
 	ability_branch = "stealth"
 	ability_threshold = 1000
 	ability_kind = "passive"
@@ -145,7 +152,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite
 	name = "Оптический комплекс"
 	desc = "Способность ветки «Скрытность» уровня 1000, вдохновлённая имплантом военной оптики."
-	button_icon_state = "ash_shift"
+	icon_icon = 'icons/obj/clothing/glasses.dmi'
+	button_icon_state = "nvgmeson"
 	ability_branch = "stealth"
 	ability_threshold = 1000
 	ability_kind = "passive"
@@ -153,14 +161,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield
 	name = "Поддельный майндшилд"
 	desc = "Способность ветки «Афера»: временно имитирует наличие майндшилда."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/device.dmi'
+	button_icon_state = "shield1"
 	ability_branch = "deception"
 	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/deception/freedom_pulse
 	name = "Срыв захвата"
 	desc = "Способность ветки «Афера» уровня 300, вдохновлённая имплантом освобождения."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "freedom"
 	ability_branch = "deception"
 	ability_threshold = 300
 	ability_cooldown_seconds = 60
@@ -168,7 +178,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/deception/hidden_storage
 	name = "Скрытое хранилище"
 	desc = "Способность ветки «Афера» уровня 300, вдохновлённая имплантом хранилища."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "storage"
 	ability_branch = "deception"
 	ability_threshold = 300
 	ability_cooldown_seconds = 2
@@ -176,14 +187,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/deception/door_access
 	name = "Обход проверки доступа"
 	desc = "Способность ветки «Афера»: открывает соседнюю дверь без проверки доступа."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/tools.dmi'
+	button_icon_state = "jaws_cutter"
 	ability_branch = "deception"
 	ability_cooldown_seconds = 20
 
 /datum/action/innate/inteq_renegade_ability/deception/internal_radio
 	name = "Внутреннее радио"
 	desc = "Способность ветки «Афера» уровня 600, вдохновлённая имплантом внутренней связи."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/radio.dmi'
+	button_icon_state = "headset"
 	ability_branch = "deception"
 	ability_threshold = 600
 	ability_cooldown_seconds = 120
@@ -191,14 +204,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal
 	name = "Сигнал напарнику"
 	desc = "Способность ветки «Афера» уровня 600, вдохновлённая имплантом сигнала о гибели."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/device.dmi'
+	button_icon_state = "headset_upgrade"
 	ability_branch = "deception"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver
 	name = "Биоморфная печень"
 	desc = "Способность ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/surgery.dmi'
+	button_icon_state = "liver"
 	ability_branch = "deception"
 	ability_threshold = 1000
 	ability_kind = "passive"
@@ -206,22 +221,25 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
 	name = "Биоморфные лёгкие"
 	desc = "Способность ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/surgery.dmi'
+	button_icon_state = "lungs"
 	ability_branch = "deception"
 	ability_threshold = 1000
 	ability_kind = "passive"
 
-/datum/action/innate/inteq_renegade_ability/assault/dual_wield
-	name = "Одновременный выстрел"
-	desc = "Способность ветки «Штурм»: одновременно стреляет из двух одноручных стволов."
-	button_icon_state = "rune_shatter"
+/datum/action/innate/inteq_renegade_ability/assault/shock_glove
+	name = "Электрошок"
+	desc = "Способность ветки «Штурм»: перчатка бьёт впереди стоящего врага разрядом, выматывая выносливость."
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "lighting_bolt"
 	ability_branch = "assault"
 	ability_cooldown_seconds = 10
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
 	name = "Адреналиновый рывок"
 	desc = "Способность ветки «Штурм» уровня 300, вдохновлённая адреналиновым имплантом."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "adrenal"
 	ability_branch = "assault"
 	ability_threshold = 300
 	ability_cooldown_seconds = 90
@@ -229,7 +247,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/assault/reinforced_jump
 	name = "Усиленный прыжок"
 	desc = "Способность ветки «Штурм» уровня 300, вдохновлённая имплантом усиленных сухожилий."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/clothing/shoes.dmi'
+	button_icon_state = "jetboots"
 	ability_branch = "assault"
 	ability_threshold = 300
 	ability_cooldown_seconds = 15
@@ -237,14 +256,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/assault/combat_stimulant
 	name = "Боевой стимулятор"
 	desc = "Способность ветки «Штурм»: постепенно восстанавливает здоровье и выносливость."
-	button_icon_state = "mansus_speech"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "reagents"
 	ability_branch = "assault"
 	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/assault/mantis_blade
 	name = "Клинок богомола"
 	desc = "Способность ветки «Штурм» уровня 600, вдохновлённая имплантом клинка."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/items_and_weapons.dmi'
+	button_icon_state = "sword0"
 	ability_branch = "assault"
 	ability_threshold = 600
 	ability_cooldown_seconds = 120
@@ -252,7 +273,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/assault/monowire
 	name = "Мономолекулярная струна"
 	desc = "Способность ветки «Штурм» уровня 600, вдохновлённая имплантом мононити."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/items_and_weapons.dmi'
+	button_icon_state = "wiredrod"
 	ability_branch = "assault"
 	ability_threshold = 600
 	ability_cooldown_seconds = 120
@@ -260,7 +282,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/assault/berserker
 	name = "Режим берсерка"
 	desc = "Способность ветки «Штурм» уровня 1000, вдохновлённая боевым имплантом берсерка."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/implants.dmi'
+	button_icon_state = "explosive"
 	ability_branch = "assault"
 	ability_threshold = 1000
 	ability_kind = "passive"
@@ -268,7 +291,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/assault/ballistic_processor
 	name = "Баллистический процессор"
 	desc = "Способность ветки «Штурм» уровня 1000, вдохновлённая баллистическим имплантом."
-	button_icon_state = "rune_shatter"
+	icon_icon = 'icons/obj/ammo.dmi'
+	button_icon_state = ".50mag"
 	ability_branch = "assault"
 	ability_threshold = 1000
 	ability_cooldown_seconds = 30
@@ -602,24 +626,25 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		active_biomorphed = TRUE
 		to_chat(owner_mob, span_notice("Биоморфные лёгкие включены: кислородное голодание почти не вредит."))
 
-/datum/action/innate/inteq_renegade_ability/assault/dual_wield/Activate()
+/datum/action/innate/inteq_renegade_ability/assault/shock_glove/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
 		return
-	var/turf/target_turf = get_step(owner_mob, owner_mob.dir)
-	if(!target_turf)
+	var/turf/front_turf = get_step(owner_mob, owner_mob.dir)
+	if(!front_turf)
 		return
-	var/fired = FALSE
-	for(var/obj/item/held_item in list(owner_mob.get_active_held_item(), owner_mob.get_inactive_held_item()))
-		if(!istype(held_item, /obj/item/gun))
-			continue
-		var/obj/item/gun/gun = held_item
-		gun.do_fire(target_turf, owner_mob, FALSE)
-		fired = TRUE
-	if(!fired)
-		to_chat(owner_mob, span_warning("В руках нет огнестрельного оружия."))
+	var/mob/living/target_mob
+	for(var/mob/living/living_mob in front_turf)
+		if(living_mob != owner_mob)
+			target_mob = living_mob
+			break
+	if(!target_mob)
+		to_chat(owner_mob, span_warning("Впереди никого нет."))
 		return
-	begin_cooldown(10 SECONDS)
+	playsound(get_turf(owner_mob), 'sound/weapons/egloves.ogg', 60, TRUE)
+	target_mob.apply_damage(45, STAMINA, BODY_ZONE_CHEST)
+	target_mob.visible_message(span_warning("[owner_mob] бьёт [target_mob] разрядом электрошокера!"), span_userdanger("Вас бьёт током!"))
+	begin_cooldown(20 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -818,7 +843,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal,
 		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver,
 		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs,
-		/datum/action/innate/inteq_renegade_ability/assault/dual_wield,
+		/datum/action/innate/inteq_renegade_ability/assault/shock_glove,
 		/datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge,
 		/datum/action/innate/inteq_renegade_ability/assault/reinforced_jump,
 		/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant,
