@@ -473,7 +473,7 @@ SUBSYSTEM_DEF(director)
 	for(var/mob/candidate as anything in get_eligible_ghosts_cached())
 		if(!candidate.key || !candidate.client)
 			continue
-		if(preference_flag && (!(candidate.client.prefs) || !(preference_flag in candidate.client.prefs.be_special)))
+		if(preference_flag && (!(candidate.client.prefs) || !candidate.client.prefs.antag_preference_enabled_for_stage(preference_flag, ANTAG_STAGE_MIDROUND)))
 			continue
 		if(jobban_type && (jobban_isbanned(candidate, jobban_type) || jobban_isbanned(candidate, ROLE_INTEQ)))
 			continue

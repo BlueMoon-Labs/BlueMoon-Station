@@ -697,6 +697,7 @@
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
 	READ_PLAYER_SAVE(S, document, "be_special", be_special)
+	READ_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	var/ghost_antag_preferences_initialized
 	READ_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", ghost_antag_preferences_initialized)
 	READ_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
@@ -978,6 +979,22 @@
 	ghost_others = sanitize_inlist(ghost_others, GLOB.ghost_others_options, GHOST_OTHERS_DEFAULT_OPTION)
 	menuoptions = SANITIZE_LIST(menuoptions)
 	be_special = SANITIZE_LIST(be_special)
+	// Поэтапные выключения: только известные роли и этапы, без дублей и пустых
+	// списков. У старых сейвов поля ещё нет - тогда роль включена на всех этапах.
+	be_special_stage_disabled = SANITIZE_LIST(be_special_stage_disabled)
+	for(var/disabled_role in be_special_stage_disabled.Copy())
+		var/list/disabled_stages = be_special_stage_disabled[disabled_role]
+		if(!(disabled_role in GLOB.special_roles) || !islist(disabled_stages))
+			be_special_stage_disabled -= disabled_role
+			continue
+		var/list/valid_stages = list()
+		for(var/disabled_stage in disabled_stages)
+			if(disabled_stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN) && !(disabled_stage in valid_stages))
+				valid_stages += disabled_stage
+		if(length(valid_stages))
+			be_special_stage_disabled[disabled_role] = valid_stages
+		else
+			be_special_stage_disabled -= disabled_role
 	if(!ghost_antag_preferences_initialized)
 		// Keep old accounts eligible for the same ghost polls on their first load.
 		if(ROLE_ALIEN in be_special)
@@ -1472,6 +1489,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Одиночный путь кладёт в буфер уже санитизированный список - пишем тем же видом.
 	WRITE_PLAYER_SAVE(S, document, "action_buttons_screen_locs", sanitize_action_button_positions(action_buttons_screen_locs))
 	WRITE_PLAYER_SAVE(S, document, "be_special", be_special)
+	WRITE_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	WRITE_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", TRUE)
 	WRITE_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "default_slot", default_slot)
