@@ -130,7 +130,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
-	var/sound_toggles = SOUND_BUTTONS
+	var/sound_toggles = (SOUND_BUTTONS|SOUND_TTS)
 	/// A separate variable for deadmin toggles, only deals with those.
 	var/deadmin = DEADMIN_AUTODMENTOR
 	var/mentor_toggles = SOUND_MENTORHELP
