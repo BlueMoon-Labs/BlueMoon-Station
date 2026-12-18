@@ -458,6 +458,10 @@
 	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
 	var/turf/finish = get_step(start, NORTH)
 	allocate(/obj/effect/ai_unit_test_opaque_blocker, get_step(start, EAST))
+	// Видим за углом даже на тёмном уровне резервации.
+	var/obj/item/organ/eyes/eyes = viewer.getorganslot(ORGAN_SLOT_EYES)
+	eyes.see_in_dark = 8
+	viewer.update_sight()
 	viewer.forceMove(start)
 	viewer.forceMove(finish)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
@@ -482,6 +486,7 @@
 	mask.refresh_backdrop(viewer)
 	TEST_ASSERT_NULL(mask.step_mask, "Не убрана маска движения")
 	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
+	TEST_ASSERT_NULL(mask.last_cell_revisions, "Отключённый переход удерживает ячейки обзора")
 	viewer.forceMove(finish)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
 	TEST_ASSERT_NULL(mask.step_mask, "Отключённый переход обрабатывает шаги")
@@ -490,5 +495,92 @@
 	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")
 	TEST_ASSERT_NULL(mask.get_filter("visibility_blur"), "При отключении осталось размытие")
 	TEST_ASSERT_EQUAL(length(mask.relays), 0, "После отключения осталось реле тени")
+
+/datum/unit_test/visibility_transition_cache
+	var/ride_steps = 0
+	var/turf/ride_origin
+
+/datum/unit_test/visibility_transition_cache/proc/count_ride(mob/passenger, turf/old_loc)
+	SIGNAL_HANDLER
+	ride_steps++
+	ride_origin = old_loc
+
+/datum/unit_test/visibility_transition_cache/Run()
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/finish = get_step(start, NORTH)
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, start)
+	var/datum/preferences/prefs = new
+	allocated += prefs
+	prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client.prefs = prefs
+	mask.refresh_backdrop(viewer)
+
+	// Проверяем обе точки с разной дальностью зрения. Возвращаем свет до любого выхода из теста.
+	var/turf/target = locate(start.x + 3, start.y, start.z)
+	var/area/arena = get_area(target)
+	var/old_area_light = arena.luminosity
+	var/old_tile_light = target.luminosity
+	arena.luminosity = 0
+	target.set_lighting_luminosity(0)
+	viewer.see_in_dark = 2
+	var/list/normal = mask.visible_tiles(viewer, start, viewer.mock_client.view)
+	var/list/normal_previous = mask.visible_tiles(viewer, finish, viewer.mock_client.view)
+	viewer.see_in_dark = 8
+	var/list/night = mask.visible_tiles(viewer, start, viewer.mock_client.view)
+	var/list/night_previous = mask.visible_tiles(viewer, finish, viewer.mock_client.view)
+	target.set_lighting_luminosity(old_tile_light)
+	arena.luminosity = old_area_light
+	TEST_ASSERT(!normal[target] && !normal_previous[target], "Обычное зрение увидело удалённый тёмный тайл")
+	TEST_ASSERT(night[target] && night_previous[target], "Ночное зрение не сработало в одной из позиций")
+
+	var/obj/item/organ/eyes/eyes = viewer.getorganslot(ORGAN_SLOT_EYES)
+	eyes.see_in_dark = 8
+	viewer.update_sight()
+	var/obj/effect/ai_unit_test_opaque_blocker/door = allocate(/obj/effect/ai_unit_test_opaque_blocker, get_step(start, EAST))
+	var/obj/vehicle/ridden/wheelchair/seat = allocate(/obj/vehicle/ridden/wheelchair, start)
+	TEST_ASSERT(seat.buckle_mob(viewer, force = TRUE), "Не удалось пристегнуть пассажира")
+	RegisterSignal(viewer, COMSIG_MOB_BUCKLED_MOVED, PROC_REF(count_ride))
+	step(seat, NORTH)
+	TEST_ASSERT_EQUAL(viewer.loc, finish, "Коляска не увезла пассажира")
+	TEST_ASSERT_EQUAL(mask.last_origin, finish, "Поездка не обновила кэш пассажира")
+	TEST_ASSERT_NOTNULL(mask.step_mask, "У пассажира не появилась маска у стены")
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, finish), "Свежий кэш не переиспользуется")
+
+	var/far_x = finish.x + 2 * SPATIAL_GRID_CELLSIZE
+	if(far_x > world.maxx)
+		far_x = finish.x - 2 * SPATIAL_GRID_CELLSIZE
+	var/turf/far_tile = locate(far_x, finish.y, finish.z)
+	TEST_ASSERT_NOTNULL(far_tile, "Нет удалённой ячейки для проверки кэша")
+	far_tile.reconsider_lights()
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, finish), "Далёкая дверь сбросила локальный кэш")
+	door.set_opacity(FALSE)
+	TEST_ASSERT(!mask.can_reuse_tiles(viewer, finish), "Открытие двери не сбросило кэш в том же тике")
+	step(seat, SOUTH)
+	TEST_ASSERT(mask.last_visible[target], "После открытия двери осталась старая тень")
+	door.set_opacity(TRUE)
+	TEST_ASSERT(!mask.can_reuse_tiles(viewer, start), "Закрытие двери не сбросило кэш")
+	step(seat, NORTHWEST)
+	TEST_ASSERT_EQUAL(viewer.loc, get_step(start, NORTHWEST), "Не пройдена диагональ")
+	TEST_ASSERT_EQUAL(ride_origin, start, "Диагональ отсчитана с промежуточного тайла")
+	TEST_ASSERT_EQUAL(ride_steps, 3, "Диагональная поездка посчитана дважды")
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После диагонали кэш устарел")
+	target.set_lighting_luminosity(!old_tile_light)
+	var/reused_after_light = mask.can_reuse_tiles(viewer, viewer.loc)
+	target.set_lighting_luminosity(old_tile_light)
+	TEST_ASSERT(!reused_after_light, "Смена освещённости не сбросила кэш")
+	step(seat, EAST)
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После пересчёта света кэш не восстановился")
+	viewer.see_in_dark = 2
+	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
+	TEST_ASSERT_NULL(mask.last_visible, "Смена дальности зрения оставила старый кэш")
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	step(seat, SOUTH)
+	TEST_ASSERT_NULL(mask.last_origin, "Отключённая анимация обрабатывает поездки")
+	seat.unbuckle_mob(viewer, force = TRUE)
+	viewer.mock_client = null
 
 #undef RENDER_GRAPH_TEST_KEY

@@ -83,6 +83,11 @@
 	var/last_step_time
 	var/view_radius_x
 	var/view_radius_y
+	var/list/last_cell_revisions
+	var/last_sight
+	var/last_dark_range
+	var/last_see_invisible
+	var/last_see_infrared
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/backdrop(mob/mymob)
 	if(!home?.use_render_plates || !isliving(mymob))
@@ -103,6 +108,7 @@
 	RegisterSignal(mymob, COMSIG_MOB_CLIENT_LOGOUT, PROC_REF(detach_viewer), override = TRUE)
 	if(transition)
 		RegisterSignal(mymob, COMSIG_MOB_CLIENT_MOVE, PROC_REF(on_step), override = TRUE)
+		RegisterSignal(mymob, COMSIG_MOB_BUCKLED_MOVED, PROC_REF(on_ride), override = TRUE)
 		RegisterSignal(mymob, COMSIG_MOB_CLIENT_CHANGE_VIEW, PROC_REF(clear_transition), override = TRUE)
 	else if(transition_level)
 		stop_transition(mymob)
@@ -150,15 +156,65 @@
 #define VISIBILITY_MASK_WIDTH (2 * VISIBILITY_MASK_RADIUS + 1)
 #define VISIBILITY_MASK_CACHE_TIME (0.5 SECONDS)
 
-/atom/movable/screen/plane_master/rendering_plate/visibility/proc/visible_tiles(turf/origin, view_size)
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/visible_tiles(mob/viewer, turf/origin, view_size)
+	// Для прежней позиции нужен глаз с теми же параметрами. Общий GLOB.dview_mob
+	// всегда видит в темноте, поэтому его состояние здесь не меняем.
+	var/mob/eye = viewer
+	if(origin != viewer.loc)
+		var/static/mob/dview/previous_eye = new
+		previous_eye.sight = viewer.sight
+		previous_eye.see_in_dark = viewer.see_in_dark
+		previous_eye.see_invisible = viewer.see_invisible
+		previous_eye.see_infrared = viewer.see_infrared
+		previous_eye.loc = origin
+		eye = previous_eye
 	var/list/tiles = list()
-	for(var/turf/tile in view(view_size, origin))
+	for(var/turf/tile in view(view_size, eye))
 		tiles[tile] = TRUE
+	if(eye != viewer)
+		eye.loc = null
 	return tiles
+
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/same_vision(mob/viewer)
+	return last_sight == viewer.sight && last_dark_range == viewer.see_in_dark \
+		&& last_see_invisible == viewer.see_invisible && last_see_infrared == viewer.see_infrared
+
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/can_reuse_tiles(mob/viewer, turf/old_loc)
+	if(!last_visible || last_origin != old_loc || world.time - last_step_time > VISIBILITY_MASK_CACHE_TIME || !same_vision(viewer))
+		return FALSE
+	// При отсутствии сетки безопаснее пересчитать обе позиции.
+	if(!length(last_cell_revisions))
+		return FALSE
+	for(var/datum/spatial_grid_cell/cell as anything in last_cell_revisions)
+		if(cell.visibility_revision != last_cell_revisions[cell])
+			return FALSE
+	return TRUE
+
+// При обычном шаге меняется только одна ось. Пока оба края остаются в тех же
+// ячейках, проверенный список версий можно оставить и для следующего шага.
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/same_grid_window(turf/origin)
+	if(origin.x != last_origin.x)
+		if(GET_SPATIAL_INDEX(origin.x - view_radius_x) != GET_SPATIAL_INDEX(last_origin.x - view_radius_x) \
+			|| GET_SPATIAL_INDEX(origin.x + view_radius_x) != GET_SPATIAL_INDEX(last_origin.x + view_radius_x))
+			return FALSE
+	if(origin.y != last_origin.y)
+		if(GET_SPATIAL_INDEX(origin.y - view_radius_y) != GET_SPATIAL_INDEX(last_origin.y - view_radius_y) \
+			|| GET_SPATIAL_INDEX(origin.y + view_radius_y) != GET_SPATIAL_INDEX(last_origin.y + view_radius_y))
+			return FALSE
+	return TRUE
 
 // Сигнал клиента приходит один раз и для диагонали. Не обходим карту на тиках без шага.
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/on_step(mob/viewer, client/player, direction, destination, atom/old_loc, step_delay)
 	SIGNAL_HANDLER
+	if(!viewer.buckled)
+		update_transition(viewer, old_loc, step_delay)
+
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/on_ride(mob/viewer, atom/old_loc)
+	SIGNAL_HANDLER
+	update_transition(viewer, old_loc)
+
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/update_transition(mob/viewer, atom/old_loc, step_delay = 0)
+	var/client/player = viewer.client
 	if(!transition_level || !(viewer.sight & SEE_BLACKNESS) || viewer.loc == old_loc || viewer.stat == DEAD || (player?.eye && player.eye != viewer))
 		return
 	if(!isturf(old_loc) || !isturf(viewer.loc) || old_loc.z != viewer.z || get_dist(old_loc, viewer) != 1)
@@ -179,11 +235,21 @@
 
 	var/turf/origin = viewer.loc
 	var/list/previous = last_visible
-	if(!previous || last_origin != old_loc || world.time - last_step_time > VISIBILITY_MASK_CACHE_TIME)
-		previous = visible_tiles(old_loc, view_size)
-	last_visible = visible_tiles(origin, view_size)
+	var/reuse = can_reuse_tiles(viewer, old_loc)
+	if(!reuse)
+		previous = visible_tiles(viewer, old_loc, view_size)
+		last_sight = viewer.sight
+		last_dark_range = viewer.see_in_dark
+		last_see_invisible = viewer.see_invisible
+		last_see_infrared = viewer.see_infrared
+	if(!reuse || !same_grid_window(origin))
+		last_cell_revisions = SSspatial_grid.get_cells_in_bounds(origin, view_radius_x, view_radius_y)
+		for(var/datum/spatial_grid_cell/cell as anything in last_cell_revisions)
+			last_cell_revisions[cell] = cell.visibility_revision
+	last_visible = visible_tiles(viewer, origin, view_size)
 	last_origin = origin
 	last_step_time = world.time
+	SSspatial_grid.visibility_cache_until = world.time + VISIBILITY_MASK_CACHE_TIME
 
 	// Две общие палитры маленьких одноцветных тайлов. В них нет ссылок на карту или игрока.
 	var/static/list/opening[VISIBILITY_MASK_WIDTH * VISIBILITY_MASK_WIDTH]
@@ -228,12 +294,13 @@
 	SIGNAL_HANDLER
 	last_visible = null
 	last_origin = null
+	last_cell_revisions = null
 	if(step_mask && viewer?.client)
 		viewer.client.images -= step_mask
 	QDEL_NULL(step_mask)
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/stop_transition(mob/viewer)
-	UnregisterSignal(viewer, list(COMSIG_MOB_CLIENT_MOVE, COMSIG_MOB_CLIENT_CHANGE_VIEW))
+	UnregisterSignal(viewer, list(COMSIG_MOB_CLIENT_MOVE, COMSIG_MOB_BUCKLED_MOVED, COMSIG_MOB_CLIENT_CHANGE_VIEW))
 	clear_transition(viewer)
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/Destroy()
@@ -248,6 +315,8 @@
 		clear_transition(viewer)
 		return
 	viewer.sight |= SEE_BLACKNESS
+	if(last_visible && !same_vision(viewer))
+		clear_transition(viewer)
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/detach_viewer(mob/viewer)
 	SIGNAL_HANDLER
