@@ -37,7 +37,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/my_
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/energy_whip_righthand.dmi'
 	// В icons/mob/clothing/belt.dmi нет стейтов energy_whip0/1, поэтому поясничный слой и suit storage берут спрайт отсюда
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/obj/energy_whip.dmi'
-	hit_sound = 'modular_bluemoon/fluffs/sound/weapon/electric_whip_hit.ogg'
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/electric_whip)
 
 /obj/item/melee/baton/electric_whip/update_icon_state()
