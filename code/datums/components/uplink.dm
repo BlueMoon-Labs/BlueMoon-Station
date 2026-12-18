@@ -116,11 +116,19 @@ GLOBAL_LIST_EMPTY(uplinks)
 		return
 	for (var/category in discount_categories) // Makes sure discounted items aren't renewed or replaced
 		if (uplink_items[category] != null && updated_items[category] != null)
-			// Сохраняем скидки только для товаров, проходящих действующую политику каталога.
+			// Имена скидок случайны и содержат процент: проверяем допустимость по базовому типу товара
+			// в действующем каталоге, а не по случайному имени новой выборки.
+			var/list/allowed_base_types = list()
+			for(var/updated_category in updated_items)
+				for(var/updated_name in updated_items[updated_category])
+					var/datum/uplink_item/updated_item = updated_items[updated_category][updated_name]
+					if(updated_item?.item)
+						allowed_base_types[updated_item.item] = TRUE
 			var/list/preserved_items = list()
 			for(var/item_name in uplink_items[category])
-				if(item_name in updated_items[category])
-					preserved_items[item_name] = uplink_items[category][item_name]
+				var/datum/uplink_item/old_item = uplink_items[category][item_name]
+				if(old_item?.item && allowed_base_types[old_item.item])
+					preserved_items[item_name] = old_item
 			updated_items[category] = preserved_items
 
 /// Matches purchase rules for /datum/uplink_item/var/hijack_only (nuke op, hijack, or martyr objective).

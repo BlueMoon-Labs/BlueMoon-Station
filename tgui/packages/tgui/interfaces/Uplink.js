@@ -112,24 +112,9 @@ const THREAT_LEVEL_COLORS = {
 };
 
 const ReputationPerks = (props) => {
-  const { profile, act } = props;
+  const { profile, act, perkCooldowns } = props;
   const perks = profile?.perks || {};
   const grantedAbilities = profile?.granted_abilities || [];
-  const serverPerkCooldowns = profile?.perk_cooldowns || {};
-  const [perkCooldowns, setPerkCooldowns] = useState(serverPerkCooldowns);
-  useEffect(() => {
-    setPerkCooldowns(serverPerkCooldowns);
-  }, [profile?.perk_cooldowns]);
-  useEffect(() => {
-    const hasActiveCooldown = Object.values(perkCooldowns).some(value => value > 0);
-    if (!hasActiveCooldown) return;
-    const timer = setTimeout(() => {
-      setPerkCooldowns(current => Object.fromEntries(
-        Object.entries(current).map(([name, value]) => [name, Math.max(0, value - 1)]),
-      ));
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [perkCooldowns]);
   const recruitCandidates = profile?.recruit_candidates || [];
   const nearbyRecruitCandidates = recruitCandidates.filter(c => c.nearby);
   const recruitOfferUsed = !!profile?.recruit_offer_used;
@@ -450,6 +435,21 @@ const ReputationDossier = (props) => {
     return () => clearTimeout(timer);
   }, [rerollCountdown]);
   const rerollReady = !!profile?.reroll_ready || rerollCountdown <= 0;
+  const serverPerkCooldowns = profile?.perk_cooldowns || {};
+  const [perkCooldowns, setPerkCooldowns] = useState(serverPerkCooldowns);
+  useEffect(() => {
+    setPerkCooldowns(serverPerkCooldowns);
+  }, [profile?.perk_cooldowns]);
+  useEffect(() => {
+    const hasActiveCooldown = Object.values(perkCooldowns).some(value => value > 0);
+    if (!hasActiveCooldown) return;
+    const timer = setTimeout(() => {
+      setPerkCooldowns(current => Object.fromEntries(
+        Object.entries(current).map(([name, value]) => [name, Math.max(0, value - 1)]),
+      ));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [perkCooldowns]);
 
   return (
     <Stack vertical fill>
@@ -693,7 +693,7 @@ const ReputationDossier = (props) => {
       {/* Вкладка: Способности */}
       {tab === 'perks' && (
         <Section title="Способности Renegade">
-          <ReputationPerks profile={profile} act={act} />
+          <ReputationPerks profile={profile} act={act} perkCooldowns={perkCooldowns} />
         </Section>
       )}
       <FinalMissionPanel

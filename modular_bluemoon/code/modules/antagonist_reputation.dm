@@ -1878,16 +1878,27 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	update_agent_chat_uis()
 	return TRUE
 
-/datum/traitor_reputation_system/proc/update_agent_chat_uis()
-	if(!SSticker?.mode)
-		return
-	for(var/datum/mind/mind as anything in SSticker.mode.traitors)
-		var/member_ckey = mind?.key ? ckey(mind.key) : null
-		if(!member_ckey || !(member_ckey in GLOB.traitor_reputation_agent_chat_members))
+// Действующие системы репутации участников агентского чата по реестру ключей.
+// Роли Renegade нет в SSticker.mode.traitors, поэтому список собираем по реестру и проверяем роль.
+/datum/traitor_reputation_system/proc/get_agent_chat_systems()
+	var/list/systems = list()
+	for(var/mob/player_mob in GLOB.player_list)
+		var/datum/mind/candidate_mind = player_mob.mind
+		if(!candidate_mind?.key)
 			continue
-		var/datum/antagonist/inteq_renegade/traitor_datum = mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
-		if(traitor_datum?.reputation_system)
-			traitor_datum.reputation_system.ui_update()
+		var/member_ckey = ckey(candidate_mind.key)
+		if(!(member_ckey in GLOB.traitor_reputation_agent_chat_members))
+			continue
+		var/datum/antagonist/inteq_renegade/renegade = candidate_mind.has_antag_datum(/datum/antagonist/inteq_renegade)
+		if(renegade?.reputation_system)
+			systems[member_ckey] = renegade.reputation_system
+	return systems
+
+/datum/traitor_reputation_system/proc/update_agent_chat_uis()
+	var/list/member_systems = get_agent_chat_systems()
+	for(var/member_ckey in member_systems)
+		var/datum/traitor_reputation_system/member_system = member_systems[member_ckey]
+		member_system.ui_update()
 
 /datum/traitor_reputation_system/ui_state(mob/user)
 	return GLOB.always_state
@@ -1909,12 +1920,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!is_agent_chat_member(user))
 		return list()
 	var/list/members = list()
-	if(SSticker?.mode)
-		for(var/datum/mind/mind as anything in SSticker.mode.traitors)
-			var/member_ckey = mind?.key ? ckey(mind.key) : null
-			var/datum/antagonist/inteq_renegade/traitor_datum = mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
-			if(member_ckey in GLOB.traitor_reputation_agent_chat_members && traitor_datum?.reputation_system)
-				members += member_ckey
+	for(var/member_ckey in get_agent_chat_systems())
+		members += member_ckey
 	return list(
 		"messages" = GLOB.traitor_reputation_agent_chat_messages.Copy(),
 		"members" = members,
@@ -2875,9 +2882,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			"evac_priority" = has_perk("evac_priority"),
 		),
 		"perk_cooldowns" = list(
-			"comms" = max(next_comms_perk - world.time, 0),
-			"alert" = max(next_alert_perk - world.time, 0),
-			"evac" = max(next_evac_perk - world.time, 0),
+			"comms" = round(max(next_comms_perk - world.time, 0) / (1 SECONDS)),
+			"alert" = round(max(next_alert_perk - world.time, 0) / (1 SECONDS)),
+			"evac" = round(max(next_evac_perk - world.time, 0) / (1 SECONDS)),
 		),
 		"recruit_candidates" = recruit_candidates,
 	)
@@ -3522,14 +3529,18 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 		var/mob/owner_mob = owner?.owner?.current
 		if(system && contract && (contract in system.active_contracts))
+			var/lost_contract_type = contract.contract_type
 			system.active_contracts -= contract
 			contract.tracker_ref = null
 			qdel(contract)
-			// Назначаем следующую поставку с обычной паузой, но без награды за утрату.
-			if(system.next_item_contract_timer)
-				deltimer(system.next_item_contract_timer)
-			system.next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
-			system.next_item_contract_timer = addtimer(CALLBACK(system, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
+			// Расписание зависит от типа утраченного контракта, награды за утрату нет.
+			if(lost_contract_type == "item_retrieval")
+				if(system.next_item_contract_timer)
+					deltimer(system.next_item_contract_timer)
+				system.next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
+				system.next_item_contract_timer = addtimer(CALLBACK(system, TYPE_PROC_REF(/datum/traitor_reputation_system, generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
+			else
+				system.next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
 		if(owner_mob?.ckey == owner_ckey)
 			to_chat(owner_mob, span_warning("Груз не обнаружен в капсуле при возврате. Контракт снят без награды."))
 		if(owner?.uplink)
