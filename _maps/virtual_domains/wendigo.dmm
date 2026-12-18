@@ -24,7 +24,7 @@
 	},
 /area/icemoon/underground/explored/virtual_domain)
 "ae" = (
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "ag" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -42,7 +42,7 @@
 /area/icemoon/underground/explored/virtual_domain)
 "aj" = (
 /obj/effect/mob_spawn/human/corpse,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "ak" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -57,7 +57,7 @@
 /area/icemoon/underground/explored/virtual_domain)
 "al" = (
 /obj/structure/flora/rock/pile/icy,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "am" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -80,18 +80,18 @@
 /area/icemoon/underground/explored/virtual_domain)
 "ar" = (
 /obj/structure/flora/stump,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "as" = (
 /turf/closed/indestructible/necropolis,
 /area/icemoon/underground/explored/virtual_domain)
 "au" = (
 /obj/structure/flora/rock/pile/icy,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "av" = (
 /obj/structure/flora/grass/brown,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "aw" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -205,7 +205,7 @@
 "aN" = (
 /obj/structure/flora/grass/brown,
 /obj/structure/holosign/barrier,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "aO" = (
 /obj/effect/mob_spawn/human/corpse,
@@ -216,7 +216,7 @@
 "aP" = (
 /obj/structure/flora/rock/pile/icy,
 /obj/structure/flora/grass/brown,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "aQ" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -233,7 +233,7 @@
 /obj/item/paper/crumpled/bloody{
 	default_raw_text = "for your own sake, do not enter"
 	},
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "aS" = (
 /turf/template_noop,
@@ -344,7 +344,7 @@
 /area/icemoon/underground/explored/virtual_domain)
 "yf" = (
 /obj/effect/baseturf_helper/virtual_domain,
-/turf/open/floor/plating/asteroid/snow/icemoon,
+/turf/open/indestructible/snow,
 /area/icemoon/underground/explored/virtual_domain)
 "KV" = (
 /obj/effect/turf_decal/weather/snow/corner{
