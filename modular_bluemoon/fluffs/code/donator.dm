@@ -2942,3 +2942,10 @@
 	path = /obj/item/toy/plush/bm/black_fox
 	ckeywhitelist = list("kigachan", "dagran")
 	donator_group_id = null
+
+/datum/gear/donator/bm/electric_whip
+	name = "electric whip"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/bdsm_whip/electric
+	ckeywhitelist = list("shizalrp", "avencores")
+	donator_group_id = null
