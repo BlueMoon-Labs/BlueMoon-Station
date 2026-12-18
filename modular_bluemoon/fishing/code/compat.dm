@@ -50,9 +50,6 @@
 /obj/item/proc/manual_emote(emote)
 	visible_message(span_danger("[src] [emote]"))
 
-/datum/bodypart_overlay/simple
-	var/icon_state
-
 /mob/living/proc/drop_everything(del_on_drop = FALSE, force = FALSE, del_if_nodrop = FALSE)
 	for(var/obj/item/item in get_contents())
 		dropItemToGround(item)
