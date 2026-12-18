@@ -59,7 +59,7 @@
 	.["sound_ship_ambience"] = !!(toggles & SOUND_SHIP_AMBIENCE)
 	.["sound_announcements"] = !!(toggles & SOUND_ANNOUNCEMENTS)
 	.["sound_bark"] = !!(toggles & SOUND_BARK)
-	.["sound_tts"] = !!(toggles & SOUND_TTS)
+	.["sound_tts"] = !!(sound_toggles & SOUND_TTS)
 	.["sound_emote"] = !!(toggles & SOUND_EMOTE)
 	.["sound_prayers"] = !!(toggles & SOUND_PRAYERS)
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
@@ -353,7 +353,8 @@
 				if("sound_bark")
 					toggles ^= SOUND_BARK
 				if("sound_tts")
-					toggles ^= SOUND_TTS
+					sound_toggles ^= SOUND_TTS
+					dirty_var = "sound_toggles"
 				if("sound_emote")
 					toggles ^= SOUND_EMOTE
 				if("sound_prayers")
