@@ -158,7 +158,24 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 // (ADD) Pe4henika bluemoon -- start
 // MARK: TGUI
+/// Окно выбора модулей принадлежит конкретному ИИ и не должно зависеть от камеры ядра.
+/datum/module_picker/proc/is_interactable(mob/user)
+	if(QDELETED(src) || !isAI(user))
+		return FALSE
+	var/mob/living/silicon/ai/ai_user = user
+	return ai_user.malf_picker == src && !ai_user.incapacitated() && !ai_user.control_disabled
+
+/datum/module_picker/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/module_picker/ui_status(mob/user, datum/ui_state/state)
+	if(is_interactable(user))
+		return ..()
+	return UI_CLOSE
+
 /datum/module_picker/ui_interact(mob/user, datum/tgui/ui)
+	if(!is_interactable(user))
+		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "MalfunctionModulePicker", "MALFUNCTION SYSTEM // MODULE V2.77")
@@ -192,7 +209,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	data["small_modules"] = small
 	return data
 
-/datum/module_picker/ui_act(action, list/params, datum/tgui/ui)
+/datum/module_picker/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
 
@@ -286,17 +303,20 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 		return
 	if(alert(owner, "Send arming signal? (true = arm, false = cancel)", "purge_all_life()", "confirm = TRUE;", "confirm = FALSE;") != "confirm = TRUE;")
 		return
-	if (active)
-		return //prevent the AI from activating an already active doomsday
-	if (owner_AI.shunted)
-		return //prevent AI from activating doomsday while shunted.
-	if (istype(owner.loc, /obj/item/aicard))
-		return //prevent AI from activating doomsday while carded. If the AI gets carded after doomsdaying, there's already code to stop it then.
+	if(active || !can_arm_from_core())
+		return
 	active = TRUE
 	set_us_up_the_bomb(owner)
 
+/datum/action/innate/ai/nuke_station/proc/can_arm_from_core(atom/starting_core)
+	if(!QDELETED(owner_AI) && owner_AI.stat != DEAD && !owner_AI.shunted && owner_AI.in_network_core() && (!starting_core || owner_AI.loc == starting_core))
+		return TRUE
+	active = FALSE
+	return FALSE
+
 /datum/action/innate/ai/nuke_station/proc/set_us_up_the_bomb(mob/living/owner)
 	set waitfor = FALSE
+	var/atom/starting_core = owner_AI.loc
 	// Bluemoon ADD START
 	var/static/list/terminal_messages = list(
 		"Внимание. Центральными системами станции зарегистрировано несанкционированное вмешательство в управляющую инфраструктуру.",
@@ -334,6 +354,56 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	owner.playsound_local(owner, 'sound/misc/bloblarm.ogg', 50, 0)
 	to_chat(owner, "<span class='userdanger'>!!! UNAUTHORIZED SELF-DESTRUCT ACCESS !!!</span>")
 	to_chat(owner, "<span class='boldannounce'>This is a class-3 security violation. This incident will be reported to Central Command.</span>")
+	for(var/i in 1 to 3)
+		sleep(20)
+		if(!can_arm_from_core(starting_core))
+			return
+		to_chat(owner, "<span class='boldannounce terminal_readout'>Sending security report to Central Command.....[rand(0, 9) + (rand(20, 30) * i)]%</span>")
+	sleep(3)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='small boldannounce terminal_readout'>auth 'akjv9c88asdf12nb' ******************</span>")
+	owner.playsound_local(owner, 'sound/items/timer.ogg', 50, 0)
+	sleep(30)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='boldnotice terminal_readout'>Credentials accepted. Welcome, akjv9c88asdf12nb.</span>")
+	owner.playsound_local(owner, 'sound/misc/server-ready.ogg', 50, 0)
+	sleep(5)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='boldnotice terminal_readout'>Arm self-destruct device? (Y/N)</span>")
+	owner.playsound_local(owner, 'sound/misc/compiler-stage1.ogg', 50, 0)
+	sleep(20)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='small boldannounce terminal_readout'>Y</span>")
+	sleep(15)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='boldnotice terminal_readout'>Confirm arming of self-destruct device? (Y/N)</span>")
+	owner.playsound_local(owner, 'sound/misc/compiler-stage2.ogg', 50, 0)
+	sleep(10)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='small boldannounce terminal_readout'>Y</span>")
+	sleep(rand(15, 25))
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='boldnotice terminal_readout'>Please repeat password to confirm.</span>")
+	owner.playsound_local(owner, 'sound/misc/compiler-stage2.ogg', 50, 0)
+	sleep(14)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='small boldannounce terminal_readout'>******************</span>")
+	sleep(40)
+	if(!can_arm_from_core(starting_core))
+		return
+	to_chat(owner, "<span class='boldnotice terminal_readout'>Credentials accepted. Transmitting arming signal...</span>")
+	owner.playsound_local(owner, 'sound/misc/server-ready.ogg', 50, 0)
+	sleep(30)
+	if(!can_arm_from_core(starting_core))
+		return
 	// Bluemoon EDIT START
 	for(var/message in terminal_messages)
 		sleep(2.5 SECONDS)
@@ -834,7 +904,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 		C.images -= I
 
 /mob/living/silicon/ai/proc/can_place_transformer(datum/action/innate/ai/place_transformer/action)
-	if(!eyeobj || !isturf(loc) || incapacitated() || !action)
+	if(!eyeobj || !in_network_core() || incapacitated() || !action)
 		return
 	var/turf/middle = get_turf(eyeobj)
 	var/list/turfs = list(middle, locate(middle.x - 1, middle.y, middle.z), locate(middle.x + 1, middle.y, middle.z))

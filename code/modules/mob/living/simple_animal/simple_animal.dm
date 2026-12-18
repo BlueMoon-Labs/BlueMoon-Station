@@ -301,7 +301,7 @@
 	update_pull_alert()
 
 /mob/living/simple_animal/MouseDrop_T(mob/living/M, mob/living/user)
-	if(can_buckle && tame && istype(M) && M != src && !M.buckled)
+	if(can_buckle && is_tame_for_riding() && istype(M) && M != src && !M.buckled)
 		// отказ уже объяснён; общий обработчик повторил бы попытку и сообщение
 		if(!can_carry_rider(M))
 			return
@@ -344,7 +344,7 @@
 	if(speak_chance)
 		if(prob(speak_chance) || override)
 			//реплика в пустоту - чистый расход: say()/emote() без единого слушателя рядом
-			if(!override && !has_nearby_player(9))
+			if(!override && !active_without_players && !has_nearby_player(9))
 				return
 			if(speak && speak.len)
 				if((emote_hear && emote_hear.len) || (emote_see && emote_see.len))
@@ -861,6 +861,15 @@
 		M.forceMove(get_turf(src))
 		return ..()
 
+/// Скакуном считается ручной зверь (tame: питомец, воскрешённый инжектором
+/// Лазаря), а также нейтральный зверь - дикие враждебные твари сюда не попадают.
+/mob/living/simple_animal/proc/is_tame_for_riding()
+	if(tame)
+		return TRUE
+	if(faction && ("neutral" in faction))
+		return TRUE
+	return FALSE
+
 /// Скакун не везёт седока крупнее себя, а сверхтяжёлого - только крупный зверь.
 /mob/living/simple_animal/proc/can_carry_rider(mob/living/rider)
 	if(rider.mob_size > mob_size)
@@ -873,7 +882,7 @@
 
 /mob/living/simple_animal/relaymove(mob/user, direction)
 	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
-	if(tame && riding_datum)
+	if(is_tame_for_riding() && riding_datum)
 		riding_datum.handle_ride(user, direction)
 
 /mob/living/simple_animal/buckle_mob(mob/living/buckled_mob, force = 0, check_loc = 1)

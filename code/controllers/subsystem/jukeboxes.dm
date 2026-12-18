@@ -75,6 +75,11 @@ SUBSYSTEM_DEF(jukeboxes)
 	var/song_beat = 0
 	var/song_associated_id = null
 	var/song_group = "Без группы"
+	var/song_title = null
+	var/song_artist = null
+	var/song_cover = null
+	var/cover_asset_name = null
+	var/cover_asset_hash = null
 	/// BPM из metadata.json.
 	var/bpm = 0
 	var/bpm_confidence = 0
@@ -410,8 +415,44 @@ SUBSYSTEM_DEF(jukeboxes)
 		T.tail_silence_ds = max(0, entry["tail_silence_ds"] || 0)
 		T.intro_start_ds = max(0, entry["intro_start_ds"] || 0)
 		T.outro_start_ds = max(0, entry["outro_start_ds"] || 0)
+		if(istext(entry["title"]) && entry["title"])
+			T.song_title = entry["title"]
+		if(istext(entry["artist"]) && entry["artist"])
+			T.song_artist = entry["artist"]
+		var/cover = entry["cover"]
+		if(istext(cover) && cover && !findtext(cover, "/") && !findtext(cover, "\\") && !findtext(cover, ".."))
+			T.song_cover = cover
 		T.metadata_loaded = TRUE
 		T.recompute_play_window()
+
+/client/var/jukebox_cover_sent_key
+
+/datum/controller/subsystem/jukeboxes/proc/get_track_cover_url(datum/track/T, client/C)
+	if(!T?.song_cover)
+		return null
+	if(!T.cover_asset_name)
+		var/cover_path = "config/jukebox_music/covers/[T.song_cover]"
+		if(!fexists(cover_path))
+			return null
+		var/dot_pos = findlasttext(T.song_cover, ".")
+		var/cover_ext = dot_pos ? copytext(T.song_cover, dot_pos) : ".jpg"
+		T.cover_asset_name = "jukebox_cover_[md5(T.song_cover)][cover_ext]"
+		var/cover_hash = null
+		if(copytext(T.song_cover, 1, 6) == "auto_")
+			var/hash_end = findtext(T.song_cover, ".", 6)
+			if(hash_end > 6)
+				cover_hash = copytext(T.song_cover, 6, hash_end)
+		if(!cover_hash)
+			cover_hash = rustg_hash_file(RUSTG_HASH_MD5, cover_path)
+		T.cover_asset_hash = cover_hash || md5(T.song_cover)
+		SSassets.transport.register_asset(T.cover_asset_name, file(cover_path), T.cover_asset_hash)
+	var/transport_key = "[SSassets.transport.type]:[SSassets.transport.dont_mutate_filenames]:[CONFIG_GET(string/asset_cdn_url)]:[CONFIG_GET(string/asset_cdn_webroot)]"
+	if(C)
+		var/sent_key = "[T.cover_asset_name]:[T.cover_asset_hash]:[transport_key]"
+		if(C.jukebox_cover_sent_key != sent_key)
+			SSassets.transport.send_assets(C, T.cover_asset_name)
+			C.jukebox_cover_sent_key = sent_key
+	return SSassets.transport.get_asset_url(T.cover_asset_name)
 
 /// Creates audio channels for jukeboxes to use, run first to prevent init failing to fill this
 /datum/controller/subsystem/jukeboxes/proc/init_channels()

@@ -570,47 +570,59 @@ GLOBAL_LIST_EMPTY(cable_cut_ends)
 	var/obj/item/bodypart/affecting = H.get_bodypart(check_zone(user.zone_selected))
 	if(affecting && affecting.is_robotic_limb())
 		if(robotic_healing_in_process)
-			to_chat(H, span_warning("Не так быстро!"))
+			to_chat(user, span_warning("Не так быстро!"))
 			return
 		try_heal_robotic(H, user)
 	else
 		return ..()
 
 /obj/item/stack/cable_coil/proc/try_heal_robotic(mob/living/carbon/human/H, mob/user)
-	var/heal_amount = 15
-
 	var/obj/item/bodypart/affecting = H.get_bodypart(check_zone(user.zone_selected))
-
-	if(!affecting || !affecting.is_robotic_limb())
-		robotic_healing_in_process = FALSE
+	if(!affecting?.burn_dam)
+		to_chat(user, span_notice("На выбранном участке нет ожогов."))
 		return
 	robotic_healing_in_process = TRUE
 	if(user == H)
-		user.visible_message(span_notice("[user] начинает восстанавливать проводку: [affecting.ru_name] персонажа [H]."), span_notice("Вы начинаете восстанавливать проводку: [affecting.ru_name] персонажа [H]."))
-		if(!do_mob(user, H, 20))
-			robotic_healing_in_process = FALSE
-			return
-	else if(!do_mob(user, H, 5))
-		robotic_healing_in_process = FALSE
-		return
-	var/damage = affecting.burn_dam
-	affecting.update_threshhold_state(brute = FALSE)
-	if(affecting.threshhold_burn_passed)
-		heal_amount = min(heal_amount, damage - affecting.threshhold_passed_mindamage)
-		if(!heal_amount)
-			to_chat(user, span_notice("Обнаружены сильные внутренние повреждения: [affecting.ru_name] персонажа [H]. Требуется углублённый ремонт с хирургической точностью."))
-			robotic_healing_in_process = FALSE
-			return
-	if(item_heal_robotic(H, user, 0, heal_amount))
-		if(amount > 1)
-			use(1)
-			// повторяем
-			INVOKE_ASYNC(src, PROC_REF(try_heal_robotic), H, user)
-		else
-			robotic_healing_in_process = FALSE
-			use(1)
-	else
-		robotic_healing_in_process = FALSE
+		user.visible_message(span_notice("[user] начинает восстанавливать проводку ([affecting.ru_name])."), span_notice("Вы начинаете восстанавливать проводку ([affecting.ru_name])."))
+	while(affecting.burn_dam > 0 && get_amount() >= 1)
+		if(!do_mob(user, H, user == H ? 2 SECONDS : 0.5 SECONDS))
+			break
+		if(QDELETED(src) || QDELETED(affecting) || affecting.owner != H || H.get_bodypart(check_zone(user.zone_selected)) != affecting)
+			break
+		if(user.get_active_held_item() != src || get_amount() < 1)
+			break
+		var/repaired = affecting.repair_burn_with_cable(1)
+		if(repaired)
+			user.visible_message(span_notice("[user] восстанавливает проводку у [H] ([affecting.ru_name])."), span_notice("Вы восстанавливаете проводку ([affecting.ru_name]). Осталось ожогов — [affecting.burn_dam] ед."))
+		var/needs_nanogel = affecting.threshhold_burn_passed && affecting.burn_dam == affecting.threshhold_passed_mindamage
+		if(needs_nanogel)
+			to_chat(user, span_notice("Остались внутренние повреждения ([affecting.ru_name]). Нанесите наногель и снова используйте кабель либо проведите хирургический ремонт."))
+		if(!repaired || !use(1) || QDELETED(src) || needs_nanogel)
+			break
+	robotic_healing_in_process = FALSE
+
+#define BURN_REPAIR_PER_CABLE 15
+
+/// Кабель, потраченный на замену проводки, устраняет и обычный ожог той же части тела.
+/obj/item/bodypart/proc/repair_burn_with_cable(cable_units, surgical = FALSE)
+	if(!is_robotic_limb() || !owner || !burn_dam)
+		return FALSE
+	update_threshhold_state(brute = FALSE)
+	var/damage_before = burn_dam
+	var/heal_amount = BURN_REPAIR_PER_CABLE * cable_units
+	if(threshhold_burn_passed && !surgical)
+		heal_amount = min(heal_amount, burn_dam - threshhold_passed_mindamage)
+	if(heal_amount <= 0)
+		return FALSE
+	if(heal_damage(burn = heal_amount, only_robotic = TRUE, only_organic = FALSE))
+		owner.update_damage_overlays()
+	if(surgical && burn_dam < damage_before)
+		// Даже после замены цепей на туловище может остаться урон выше порога.
+		burn_circuits_repaired = burn_dam >= easy_heal_threshhold
+		threshhold_burn_passed = FALSE
+	return burn_dam < damage_before
+
+#undef BURN_REPAIR_PER_CABLE
 
 /obj/item/stack/cable_coil/update_icon_state()
 	icon_state = "[initial(item_state)][amount < 3 ? amount : ""]"

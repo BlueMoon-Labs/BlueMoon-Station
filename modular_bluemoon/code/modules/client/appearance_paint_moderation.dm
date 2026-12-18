@@ -67,7 +67,7 @@ GLOBAL_LIST_EMPTY(appearance_paint_bans)
 			var/list/features = character.dna.features
 			if(features["hair_paint"] || features["facial_hair_paint"] || length(features["appearance_paint"]) || appearance_paint_marking_hashes(features["mam_body_markings"]))
 				character.icon_render_key = null
-				character.update_body()
+				character.update_body(!!length(features["appearance_paint"]))
 				character.update_hair()
 	var/client/player = GLOB.directory[player_ckey]
 	var/datum/character_setup/menu = player?.prefs?.character_setup_ui

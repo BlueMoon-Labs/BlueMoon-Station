@@ -30,7 +30,11 @@ export const createHighlightSet = (id, patch = {}) => ({
   text: '',
   color: DEFAULT_HIGHLIGHT_COLOR,
   sound: false,
+  speechOnly: false,
+  messageOnly: false,
   matchWord: false,
+  matchStart: false,
+  matchEnd: false,
   matchCase: false,
   ...patch,
 });
@@ -42,7 +46,11 @@ const sanitizeSet = (set, id) => createHighlightSet(id, {
   text: clampText(set.text, HIGHLIGHT_TEXT_MAX),
   color: HEX_COLOR.test(set.color) ? set.color : DEFAULT_HIGHLIGHT_COLOR,
   sound: !!set.sound,
+  speechOnly: !!set.speechOnly,
+  messageOnly: !!set.messageOnly,
   matchWord: !!set.matchWord,
+  matchStart: !!set.matchStart,
+  matchEnd: !!set.matchEnd,
   matchCase: !!set.matchCase,
 });
 

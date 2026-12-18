@@ -314,14 +314,17 @@
 		else
 			return pick(GLOB.hair_styles_list)
 
-/proc/random_facial_hair_style(gender)
+/proc/random_facial_hair_style(gender, species_id) // Bluemoon EDIT
+	var/list/styles
 	switch(gender)
 		if(MALE)
-			return pick(GLOB.facial_hair_styles_male_list)
+			styles = GLOB.facial_hair_styles_male_list
 		if(FEMALE)
-			return pick(GLOB.facial_hair_styles_female_list)
+			styles = GLOB.facial_hair_styles_female_list
 		else
-			return pick(GLOB.facial_hair_styles_list)
+			styles = GLOB.facial_hair_styles_list
+	var/list/available_styles = filter_facial_hair_by_species(styles, species_id)
+	return length(available_styles) ? pick(available_styles) : "Shaved"
 
 /proc/random_unique_name(gender, attempts_to_find_unique_name=10)
 	for(var/i in 1 to attempts_to_find_unique_name)
@@ -681,7 +684,7 @@ GLOBAL_LIST_EMPTY(species_datums)
 	H.dna.skin_tone_override = null
 	H.skin_tone = random_skin_tone()
 	H.hair_style = random_hair_style(H.gender)
-	H.facial_hair_style = random_facial_hair_style(H.gender)
+	H.facial_hair_style = random_facial_hair_style(H.gender, H.dna?.species?.id) // Bluemoon EDIT
 	H.hair_color = random_short_color()
 	H.facial_hair_color = H.hair_color
 	var/random_eye_color = random_eye_color()

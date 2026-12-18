@@ -260,6 +260,8 @@
 		var/obj/item/clothing = get_item_by_slot(item_slot)
 		if(!clothing) // Don't have this slot or not wearing anything in it
 			continue
+		if(astype(clothing, /obj/item/clothing)?.transparent) // Невидимая одежда не скрывает грудь
+			continue
 		if(clothing.body_parts_covered & CHEST)
 			return FALSE
 	// If didn't stop before, then we're topless
@@ -273,6 +275,8 @@
 			continue
 		var/obj/item/clothing = get_item_by_slot(item_slot)
 		if(!clothing) // Don't have this slot or not wearing anything in it
+			continue
+		if(astype(clothing, /obj/item/clothing)?.transparent) // Невидимая одежда не скрывает пах
 			continue
 		if(clothing.body_parts_covered & GROIN)
 			return FALSE

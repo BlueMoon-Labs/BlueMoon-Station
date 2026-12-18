@@ -60,6 +60,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	//Antag preferences
 	var/list/be_special = list(ROLE_SWARMER = ANTAG_PRIORITY_HIGH, ROLE_GLITCH = ANTAG_PRIORITY_HIGH)
+	// Этапы (ANTAG_STAGE_*), на которых роль из be_special выключена отдельно:
+	// ключ - роль, значение - список этапов. Пустой список у роли и отсутствие
+	// ключа означают одно и то же: роль включена на всех своих этапах.
+	var/list/be_special_stage_disabled = list()
 	var/tmp/old_be_special = 0			//Bitflag version of be_special, used to update old savefiles and nothing more
 										//If it's 0, that's good, if it's anything but 0, the owner of this prefs file's antag choices were,
 										//autocorrected this round, not that you'd need to check that.
@@ -227,6 +231,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/right_eye_color = "000000"
 	var/eye_type = DEFAULT_EYES_TYPE	//Eye type
 	var/split_eye_colors = FALSE
+	var/blink_enabled = FALSE		// Whether automatic blinking is enabled
+	var/blink_style = BLINK_STYLE_NORMAL	// Blinking animation style
+	var/blink_speed = BLINK_SPEED_NORMAL	// Blinking speed as a percentage of the base
+	var/eyelid_color = ""			// Eyelid color without "#"; empty means skin color
 	var/datum/species/pref_species = new /datum/species/human()	//Mutant race
 	var/list/features = list(
 "mcolor" = "FFFFFF",
@@ -344,6 +352,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
@@ -426,10 +437,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/sound_volume_fax = 100
 
 	var/parallax = PARALLAX_INSANE
+	/// Показывать анимацию моргания век.
+	var/blink_display = TRUE
 
 	var/fullscreen = TRUE
 
 	var/ambientocclusion = TRUE
+	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
@@ -1494,6 +1508,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		if(facial_hair_paint)
 			character.dna.features["facial_hair_paint"] = facial_hair_paint
 	character.dna.species.eye_type = eye_type
+	// Настройки моргания живут на самом органе глаз: set_species выше пересоздаёт органы.
+	var/obj/item/organ/eyes/blinking_eyes = character.getorganslot(ORGAN_SLOT_EYES)
+	if(blinking_eyes)
+		if(!pref_species?.can_blink_style(blink_style))
+			blink_style = pref_species?.default_blink_style || BLINK_STYLE_NORMAL
+		blinking_eyes.blink_enabled = blink_enabled
+		blinking_eyes.blink_style = blink_style
+		blinking_eyes.blink_speed = blink_speed
+		blinking_eyes.eyelid_color = eyelid_color
 	if(chosen_limb_id && (chosen_limb_id in character.dna.species.allowed_limb_ids))
 		character.dna.species.mutant_bodyparts["limbs_id"] = chosen_limb_id
 	character.dna.real_name = character.real_name

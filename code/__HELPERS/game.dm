@@ -640,7 +640,7 @@
 		else
 			candidates -= M
 
-/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null)
+/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
 	if(!isnum(poll_time) || poll_time <= 0)
 		stack_trace("pollGhostCandidates: invalid poll_time ([poll_time]) — check call site argument order; using 30 SECONDS.")
 		poll_time = 30 SECONDS
@@ -649,7 +649,7 @@
 		priority_check = GLOB.master_mode != ROUNDTYPE_EXTENDED
 	if(priority_check)
 		var/list/priority_candidates = get_all_ghost_role_eligible(priority_only = TRUE)
-		. = pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, priority_candidates, poll_header, poll_alert_pic, additional_jobban)
+		. = pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, priority_candidates, poll_header, poll_alert_pic, additional_jobban, be_special_stage)
 		var/result_len = LAZYLEN(.)
 		if(result_len >= minimum_required)
 			return .
@@ -658,7 +658,7 @@
 
 		var/const/min_low_pool_time = 6 SECONDS
 		var/low_pool_time = poll_time <= min_low_pool_time ? poll_time : max(min_low_pool_time, round(poll_time/2))
-		var/list/low_priority_candidates = pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, low_pool_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban)
+		var/list/low_priority_candidates = pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, low_pool_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban, be_special_stage)
 		if(!result_len)
 			return low_priority_candidates
 
@@ -669,9 +669,9 @@
 
 	else
 		candidates = get_all_ghost_role_eligible(priority_only = FALSE)
-		return pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban)
+		return pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban, be_special_stage)
 
-/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null)
+/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
 	var/list/result = list()
 	if(!LAZYLEN(group))
 		return result
@@ -683,7 +683,7 @@
 		if(!M.key || !M.client || (ignore_category && GLOB.poll_ignore[ignore_category] && (M.ckey in GLOB.poll_ignore[ignore_category])))
 			continue
 		if(be_special_flag)
-			if(!(M.client.prefs) || !(be_special_flag in M.client.prefs.be_special))
+			if(!(M.client.prefs) || !M.client.prefs.antag_preference_enabled_for_stage(be_special_flag, be_special_stage))
 				continue
 		if(gametypeCheck)
 			if(!gametypeCheck.age_check(M.client))

@@ -35,6 +35,9 @@
 	var/brood_type = /mob/living/simple_animal/hostile/asteroid/hivelordbrood
 
 /mob/living/simple_animal/hostile/asteroid/hivelord/OpenFire(the_target)
+	// пацифицированный хайвлорд не отколовшивает брудов, легион не размножается
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return
 	if(world.time >= ranged_cooldown)
 		var/mob/living/simple_animal/hostile/asteroid/hivelordbrood/A = new brood_type(src.loc)
 
@@ -180,11 +183,12 @@
 			if(!QDELETED(stored_mob))
 				stored_mob.forceMove(get_turf(src))
 			stored_mob = null
-		else if(fromtendril)
+		// пацифицированный легион не размножается: заражённого трупа не остаётся
+		else if(!HAS_TRAIT(src, TRAIT_PACIFISM) && fromtendril)
 			new /obj/effect/mob_spawn/human/corpse/charredskeleton(T)
-		else if(dwarf_mob)
+		else if(!HAS_TRAIT(src, TRAIT_PACIFISM) && dwarf_mob)
 			new /obj/effect/mob_spawn/human/corpse/damaged/legioninfested/dwarf(T)
-		else
+		else if(!HAS_TRAIT(src, TRAIT_PACIFISM))
 			new /obj/effect/mob_spawn/human/corpse/damaged/legioninfested(T)
 	..(gibbed)
 

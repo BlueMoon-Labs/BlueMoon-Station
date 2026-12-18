@@ -349,6 +349,9 @@
 	for(var/obj/effect/landmark/start/ai/sloc in GLOB.landmarks_list)
 		if(locate(/mob/living/silicon/ai) in sloc.loc)
 			continue
+		var/obj/machinery/ai/data_core/core = locate() in sloc.loc
+		if(core && (locate(/mob/living/silicon/ai) in core))
+			continue
 		if(sloc.primary_ai)
 			LAZYCLEARLIST(landmark_loc)
 			landmark_loc += sloc.loc

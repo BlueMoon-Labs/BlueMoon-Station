@@ -119,10 +119,13 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 /obj/effect/decal/cleanable/vomit/nebula
 	name = "nebula"
 	desc = "Клочок космоса, пульсирующий в такт далёким звёздам."
-	color = "#8045b8"
+	icon_state = "vomitnebula_1"
+	random_icon_states = list("vomitnebula_1", "vomitnebula_2", "vomitnebula_3", "vomitnebula_4")
 
 /obj/effect/decal/cleanable/vomit/nebula/Initialize(mapload)
 	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
 	GLOB.nebula_vomits += src
 	particles = new /particles/voidwalker/nebula
 

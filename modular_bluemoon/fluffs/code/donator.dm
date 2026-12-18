@@ -76,7 +76,7 @@
 	name = "horns of blue flame"
 	slot = ITEM_SLOT_HEAD
 	path = /obj/item/clothing/head/donator/bm/blueflame
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/gorka
 	name = "Gorka"
@@ -94,7 +94,7 @@
 	name = "lightning holo-cloak"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/lightning_holocloak
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/modern_suit
 	name = "Modern Suit"
@@ -2160,6 +2160,19 @@
 	ckeywhitelist = list("freakowo")
 	handle_post_equip = TRUE
 
+// Одноразовые маяки пацифицированной фауны: существо ручное, без урона, без людей и боссов
+/datum/gear/donator/bm/fauna_space_summon_beacon
+	name = "Маяк призыва: фауна космоса (одноразовый)"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/space
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/fauna_lavaland_summon_beacon
+	name = "Маяк призыва: фауна Лавленда (одноразовый)"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/lavaland
+	ckeywhitelist = list("freakowo")
+
 /datum/gear/donator/bm/fire_blossom
 	name = "Fire blossom"
 	slot = ITEM_SLOT_HEAD
@@ -2881,3 +2894,71 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/dh_18
 	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/orbital_hospitaller_mask
+	name = "Orbital Hospitaller's pulse mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_coat
+	name = "Orbital Hospitaller's winter coat"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_gloves
+	name = "Orbital Hospitaller's gloves"
+	slot = ITEM_SLOT_GLOVES
+	path = /obj/item/clothing/gloves/color/latex/nitrile/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_cloak
+	name = "Orbital Hospitaller's cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_crossbow
+	name = "Orbital Crossbow ModKit"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/orbital_crossbow
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/officer_syndicate_mask
+	name = "Officer Syndicate Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/officer
+	ckeywhitelist = list("enc1:l-71YgDIigcrRTNWuWsjX9zQhneA_F9aCBBdlX_0ODUyyu6cPicd4w", "enc1:t2-43MdlrCVOnJKKpBNJHbOJCDCczCalqpXY4sUG81qlVnbW", "enc1:NZvDI5C7vZ9QqH2edgRxgNnf39Ac47mmtJ1WwcR6D9qJGfE")
+
+/datum/gear/donator/bm/crimson_circuit
+	name = "Crimson Circuit Suit"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
+	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")
+
+/datum/gear/donator/bm/cybersun_officer_cloak
+	name = "Cybersun Officer Cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/cybersun/civil/officer
+	ckeywhitelist = list("enc1:3v7JnHUthgoR9ZOfAQw5RmMUvLrkm002wHyleLErReakybTNcwbF5Q", "enc1:RCcUFgLpx8dSqmUPoksWLu6VALcVZmaB7FrX0nUiZCMUjJKy", "enc1:ITtYNtuASw_0HXgoFwemYkiIpiW7TNe7YsgeCOop_cwRkjs")
+
+/datum/gear/donator/bm/npc_label_hat
+	name = "NPC label hat"
+	slot = ITEM_SLOT_HEAD
+	path = /obj/item/clothing/head/donator/bm/npc_label_hat
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/black_fox_plush
+	name = "Плюшевый Кицуне"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/toy/plush/bm/black_fox
+	ckeywhitelist = list("kigachan", "dagran")
+	donator_group_id = null
+
+/datum/gear/donator/bm/electric_whip
+	name = "electric whip"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/bdsm_whip/electric
+	ckeywhitelist = list("shizalrp", "avencores")
+	donator_group_id = null

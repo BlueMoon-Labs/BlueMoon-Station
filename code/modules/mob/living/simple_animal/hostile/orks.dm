@@ -9,6 +9,7 @@
 	maxHealth = 260
 	melee_damage_lower = 25
 	melee_damage_upper = 35
+	gender = MALE
 	attack_verb_continuous = "рубит"
 	attack_verb_simple = "рубит"
 	attack_sound = 'sound/weapons/bladeslice.ogg'
@@ -22,6 +23,7 @@
 
 /mob/living/simple_animal/hostile/ork/Initialize(mapload)
 	. = ..()
+	ai_controller?.pack_morale = FALSE
 	AddComponent(/datum/component/lifesteal, 25)
 
 /mob/living/simple_animal/hostile/ork/play_melee_hit_sound(mob/living/victim)

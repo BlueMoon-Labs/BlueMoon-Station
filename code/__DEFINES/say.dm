@@ -138,6 +138,7 @@ GLOBAL_PROTECT(speech_bubble_icons)
 
 //Eavesdropping
 #define EAVESDROP_EXTRA_RANGE 1 //how much past the specified message_range does the message get starred, whispering only
+#define TESHARI_WHISPER_BONUS 2
 
 // A link given to ghost alice to follow bob
 #define FOLLOW_LINK(alice, bob) "<a href=?src=[REF(alice)];[follow_href_params(bob)]>(F)</a>"
@@ -186,6 +187,8 @@ GLOBAL_PROTECT(speech_bubble_icons)
 #define BARK_SPEED_BASELINE 4 //Used to calculate delay between barks, any bark speeds below this feature higher bark density, any speeds above feature lower bark density. Keeps barking length consistent
 
 #define BARK_MAX_BARKS 128
+#define BARK_YELL_RANGE_MULTIPLIER 4
+#define BARK_YELL_VOLUME_MULTIPLIER 1.5
 #define BARK_MAX_TIME (10 SECONDS) // More or less the amount of time the above takes to process through with a bark speed of 2.
 
 #define BARK_PITCH_RAND(gend) ((gend == MALE ? rand(60, 120) : (gend == FEMALE ? rand(80, 140) : rand(60,140))) / 100) //Macro for determining random pitch based off gender

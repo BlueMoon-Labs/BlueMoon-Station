@@ -149,6 +149,8 @@ GLOBAL_VAR_INIT(miscreants_allowed, FALSE)
 		L = get_equipped_items()
 	for(var/A in L)
 		var/obj/item/I = A
+		if(astype(I, /obj/item/clothing)?.transparent)
+			continue
 		if(istype(I) && (I.body_parts_covered & GROIN))
 			return FALSE
 	return TRUE
@@ -158,6 +160,8 @@ GLOBAL_VAR_INIT(miscreants_allowed, FALSE)
 		L = get_equipped_items()
 	for(var/A in L)
 		var/obj/item/I = A
+		if(astype(I, /obj/item/clothing)?.transparent)
+			continue
 		if(I.body_parts_covered & CHEST)
 			return FALSE
 	return TRUE

@@ -225,13 +225,18 @@ All foods are distributed among various categories. Use common sense.
 				econ_food_eaten(src, M)
 				var/fraction = min(bitesize / reagents.total_volume, 1)
 				reagents.reaction(M, INGEST, fraction)
-				reagents.trans_to(M, bitesize, log = TRUE)
+				var/amount_eaten = reagents.trans_to(M, bitesize, log = TRUE)
+				if(amount_eaten > 0 && is_raw_seafood() && !(locate(/datum/disease/parasite) in M.diseases))
+					M.ForceContractDisease(new /datum/disease/parasite(), make_copy = FALSE, del_on_fail = TRUE)
 				bitecount++
 				On_Consume(M)
 				checkLiked(fraction, M)
 				return TRUE
 
 	return FALSE
+
+/obj/item/reagent_containers/food/snacks/proc/is_raw_seafood()
+	return CHECK_MULTIPLE_BITFIELDS(foodtype, RAW | SEAFOOD) && !(foodtype & FRIED)
 
 /obj/item/reagent_containers/food/snacks/CheckAttackCooldown(mob/user, atom/target)
 	var/fast = HAS_TRAIT(user, TRAIT_VORACIOUS) && (user == target)
@@ -283,6 +288,13 @@ All foods are distributed among various categories. Use common sense.
 //Called when you finish tablecrafting a snack.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
 	..()
+	// Ролл с имитацией карпа или уже обжаренным филе не содержит сырой рыбы.
+	if(istype(R) && !R.cooking_method && !cooked_type && is_raw_seafood())
+		foodtype &= ~RAW
+		for(var/obj/item/reagent_containers/food/snacks/ingredient in contents)
+			if(ingredient.is_raw_seafood())
+				foodtype |= RAW
+				break
 	reagents.clear_reagents()
 	// Combining ingredients must not discard their contents at the snack's default capacity.
 	var/required_volume = 0
@@ -313,6 +325,10 @@ All foods are distributed among various categories. Use common sense.
 ///Called when food is created through processing (Usually this means it was sliced). We use this to pass the OG items reagents.
 /obj/item/reagent_containers/food/snacks/OnCreatedFromProcessing(mob/living/user, obj/item/work_tool, list/chosen_option, atom/original_atom)
 	..()
+
+	var/obj/item/reagent_containers/food/snacks/original_food = original_atom
+	if(istype(original_food) && original_food.slice_path == type && is_raw_seafood() && !original_food.is_raw_seafood())
+		foodtype &= ~RAW
 
 	if(!original_atom.reagents)
 		return

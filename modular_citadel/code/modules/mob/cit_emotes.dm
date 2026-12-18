@@ -23,6 +23,7 @@
 		return
 	var/sound
 	var/miming = user.mind ? user.mind.miming : 0
+	var/is_vox = isvox(user) // Bluemoon ADD
 	if(iscarbon(user))
 		var/mob/living/carbon/c = user
 		c.reindex_screams()
@@ -58,8 +59,8 @@
 				sound = 'modular_citadel/sound/voice/scream_skeleton.ogg'
 			if (is_species(user, /datum/species/fly) || is_species(user, /datum/species/insect))
 				sound = 'sound/voice/scream/moth1.ogg'
-			if(is_species(user, /datum/species/mammal/vox))
-				sound = 'sound/voice/shriek1.ogg'
+			if(is_vox) // Bluemoon EDIT
+				sound = pick_vox_scream()
 			// BLUEMOON ADD START - xenohybrids_improvements - вариация крика для ксеногибридов (АДАМ, ПЕРЕПИШИ ГОВНОКОД СВЕРХУ, ПОЖАЛУЙСТА)
 			if(is_species(user, /datum/species/xeno))
 				sound = pick('sound/alien/Voice/hurt1.ogg', 'sound/alien/Voice/hurt2.ogg')
@@ -69,7 +70,8 @@
 		LAZYINITLIST(user.alternate_screams)
 		if(LAZYLEN(user.alternate_screams))
 			sound = pick(user.alternate_screams)
-		playsound(user.loc, sound, 75, 1, 4, 1.2)
+		if(!is_vox || vox_emote_audio_allowed(user)) // Bluemoon ADD
+			playsound(user.loc, sound, 75, 1, 4, 1.2, sound_id = is_vox ? "emote" : null) // Bluemoon EDIT
 		message = "кричит!"
 	else if(miming)
 		message = "изображает громкий крик."
@@ -130,14 +132,12 @@
 	restraint_check = FALSE
 	sound = 'modular_citadel/sound/voice/hiss.ogg'
 
-/datum/emote/sound/human/hiss/run_emote(mob/user, params)
+/datum/emote/sound/human/hiss/get_sound(mob/living/user) // Bluemoon EDIT
 	if(isalienadult(user))
-		sound = sound(get_sfx("hiss"))
-	else if(iscatperson(user))
-		sound = 'modular_bluemoon/sound/emotes/felinid_hiss.ogg'
-	else
-		sound = initial(sound)
-	. = ..()
+		return sound(get_sfx("hiss"))
+	if(iscatperson(user))
+		return 'modular_bluemoon/sound/emotes/felinid_hiss.ogg'
+	return ..()
 
 /datum/emote/sound/human/purr
 	name = "Мурчать"

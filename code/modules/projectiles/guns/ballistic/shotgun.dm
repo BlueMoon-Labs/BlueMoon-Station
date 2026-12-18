@@ -14,6 +14,7 @@
 	var/recentpump = 0 // to prevent spammage
 	var/pumpsound = "sound/weapons/shotgunpump.ogg"
 	weapon_weight = WEAPON_HEAVY
+	pb_knockback = 2
 	sawn_item_state = "sawnshotgun"
 
 /obj/item/gun/ballistic/shotgun/attackby(obj/item/A, mob/user, params)

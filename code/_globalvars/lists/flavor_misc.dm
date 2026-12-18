@@ -397,6 +397,26 @@ GLOBAL_LIST_INIT(nongendered_limb_types, list("fly", "zombie" ,"synth", "shadow"
 //list of eye types, corresponding to a respective left and right icon state for the set of eyes
 GLOBAL_LIST_INIT(eye_types, list("normal", "wide", "far", "big", "insect", "moth", "double", "double2", "double3", "dragon", "spider", "cyclops", "bigcyclops", "skrell", "slime", "third", "thirdbig", "spectre", "vox", "shadekin", "teshari", "noodle", "none"))
 
+//стили моргания и подписи к ним
+GLOBAL_LIST_INIT(blink_styles, list(
+	BLINK_STYLE_NORMAL = "Обычное (горизонтальное)",
+	BLINK_STYLE_VERTICAL = "Вертикальное",
+	BLINK_STYLE_FLICKER = "Мерцающее",
+	BLINK_STYLE_WINK_LEFT = "Подмигивание левым глазом",
+	BLINK_STYLE_WINK_RIGHT = "Подмигивание правым глазом",
+	BLINK_STYLE_ALTERNATING = "Попеременное",
+	BLINK_STYLE_DOUBLE = "Двойное",
+))
+
+//доступные скорости моргания (проценты от базовой)
+GLOBAL_LIST_INIT(blink_speeds, alist(
+	BLINK_SPEED_MIN = "Очень медленно (0.5×)",
+	75 = "Медленно (0.75×)",
+	BLINK_SPEED_NORMAL = "Обычно (1×)",
+	150 = "Быстро (1.5×)",
+	BLINK_SPEED_MAX = "Очень быстро (2×)",
+))
+
 //list linking bodypart bitflags to their actual names
 GLOBAL_LIST_INIT(bodypart_names, list(num2text(HEAD) = "Head", num2text(CHEST) = "Chest", num2text(LEG_LEFT) = "Left Leg", num2text(LEG_RIGHT) = "Right Leg", num2text(ARM_LEFT) = "Left Arm", num2text(ARM_RIGHT) = "Right Arm"))
 // list linking bodypart names back to the bitflags

@@ -55,6 +55,7 @@
 	var/base_bp_icon //Overrides the icon being used for this limb. This is mainly for downstreams, implemented and maintained as a favor in return for implementing synths. And also because should_draw_* for icon overrides was pretty messy. You're welcome.
 	var/should_draw_gender = FALSE
 	var/species_color = ""
+	var/vox_body_dye // Bluemoon ADD: Keeps the native scale colour on a detached or grafted Vox limb.
 	var/mutation_color = ""
 	var/no_update = 0
 	var/body_markings = ""	//for bodypart markings, deprecated
@@ -94,6 +95,8 @@
 	var/threshhold_passed_mindamage = 0 //If the threshhold got passed, what is the minimum damage this limb can be healed to? Loses the threshhold-passed state healing is started while below mindamage.
 	var/threshhold_brute_passed = FALSE
 	var/threshhold_burn_passed = FALSE //Ugly but neccessary vars that might get replaced with a flag lateron maybe sometime.
+	/// После замены цепей остаточные ожоги можно убрать кабелем до следующего ожога.
+	var/burn_circuits_repaired = FALSE
 
 	/// The wounds currently afflicting this body part
 	var/list/wounds
@@ -356,6 +359,8 @@
 
 	brute_dam += brute
 	burn_dam += burn
+	if(burn > 0)
+		burn_circuits_repaired = FALSE
 
 	//We've dealt the physical damages, if there's room lets apply the stamina damage.
 	var/current_damage = get_damage(TRUE)		//This time around, count stamina loss too.
@@ -546,7 +551,7 @@
 	if(only_robotic && !is_robotic_limb()) //This makes organic limbs not heal when the proc is in Robotic mode.
 		return
 
-	if(only_organic && !is_organic_limb(FALSE)) //This makes robolimbs and hybridlimbs not healable by chems.
+	if(only_organic && !is_organic_limb(FALSE) && !GetComponent(/datum/component/protean_limb)) //This makes robolimbs and hybridlimbs not healable by chems. // BLUEMOON EDIT: конечности Protean лечат химией вместе с органикой
 		return
 
 	var/brute_was = brute_dam
@@ -661,6 +666,8 @@
 /obj/item/bodypart/proc/change_bodypart_status(new_limb_status, heal_limb, change_icon_to_default, no_update = FALSE)
 	var/old_status = status
 	status = new_limb_status
+	if(old_status != status || heal_limb)
+		burn_circuits_repaired = FALSE
 	if(heal_limb)
 		burn_dam = 0
 		brute_dam = 0
@@ -707,7 +714,8 @@
 	if(burn)
 		if(burn_dam < threshhold_passed_mindamage || easy_heal_threshhold < 0)
 			threshhold_burn_passed = FALSE
-		else if(burn_dam >= easy_heal_threshhold)
+			burn_circuits_repaired = FALSE
+		else if(!burn_circuits_repaired && burn_dam >= easy_heal_threshhold)
 			threshhold_burn_passed = TRUE
 
 //we inform the bodypart of the changes that happened to the owner, or give it the informations from a source mob.
@@ -743,6 +751,7 @@
 	if(no_update)
 		return
 
+	vox_body_dye = null // Bluemoon ADD
 	if(!animal_origin)
 		var/mob/living/carbon/human/H = C
 		if(H.dna?.species)
@@ -815,6 +824,13 @@
 					base_bp_icon = DEFAULT_BODYPART_ICON_ORGANIC
 				else
 					base_bp_icon = DEFAULT_BODYPART_ICON
+
+			if(species_id == "vox" && is_organic_limb()) // Bluemoon ADD: Preserve the selected sheet even when the limb is later detached.
+				var/model_icon = get_vox_body_model_icon(H)
+				if(model_icon)
+					base_bp_icon = model_icon
+				else if(base_bp_icon == DEFAULT_BODYPART_ICON_ORGANIC && isvox(H)) // Bluemoon ADD: Only the native BlueMoon artwork has a scale dye mask.
+					vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)
 				color_src = mut_colors ? MUTCOLORS : ((H.dna.skin_tone_override && S.use_skintones == USE_SKINTONES_GRAYSCALE_CUSTOM) ? CUSTOM_SKINTONE : SKINTONE)
@@ -902,6 +918,8 @@
 
 /obj/item/bodypart/proc/body_marking_image(list/marking, state_name, layer = -MARKING_LAYER, direction = 0, dropped = FALSE, add_pixels = TRUE)
 	var/image/mark = image(marking[1], state_name, layer, direction)
+	if(species_id == "vox" && is_organic_limb()) // Bluemoon ADD
+		apply_vox_body_model_marking(mark, base_bp_icon, body_zone == BODY_ZONE_CHEST)
 	if(islist(marking[3]))
 		mark.color = marking[3]
 	if(!dropped)
@@ -936,10 +954,8 @@
 	if(dropped)
 		image_dir = SOUTH
 		if(dmg_overlay_type)
-			if(brutestate)
-				. += image('icons/mob/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER, image_dir)
-			if(burnstate)
-				. += image('icons/mob/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_0[burnstate]", -DAMAGE_LAYER, image_dir)
+			var/mob/living/carbon/donor = original_owner?.resolve()
+			add_damage_images(., wound_color_matrix(donor?.get_wound_color()), image_dir)
 
 		if(!isnull(body_markings))
 			for(var/list/marking_list in body_markings_list)
@@ -1000,10 +1016,18 @@
 		else
 			limb.icon_state = "[render_species_id]_[body_zone]"
 
+		if(body_zone == BODY_ZONE_CHEST && render_species_id == "vox") // Bluemoon EDIT: The tail is a separate overlay.
+			use_tailless_vox_chest(limb)
+
 		if(istype(src, /obj/item/bodypart/l_leg) || istype(src, /obj/item/bodypart/r_leg))
 			second_limb = image(layer = -(behind_mob_layer || as_mob_layer + BEHIND_LIMB_LAYER_OFFSET), dir = image_dir) // BLUEMOON CHANGES - WAS second_limb = image(layer = -BODYPARTS_LAYER, dir = image_dir) - фикс для отображения ног (РАБОТАЕТ ТОЛЬКО ЕСЛИ ИСПОЛЬЗУЕТСЯ НАШ GREYSCALE ФАЙЛ КОНЕЧНОСТЕЙ)
 			second_limb.icon = limb.icon
 			. += second_limb
+
+		if(vox_body_dye && render_species_id == "vox") // Bluemoon ADD
+			apply_vox_body_dye(limb, second_limb ? "[limb.icon_state]_front" : limb.icon_state, image_dir)
+			if(second_limb)
+				apply_vox_body_dye(second_limb, "[limb.icon_state]_behind", image_dir)
 
 		// Body markings - added as sub-overlays of limb to reduce top-level overlay count
 		if(length(body_markings_list))
@@ -1031,6 +1055,8 @@
 			for(var/I in aux_icons)
 				var/aux_layer = aux_icons[I]
 				var/image/aux_img = image(limb.icon, "[render_species_id]_[I]", -aux_layer, image_dir)
+				if(vox_body_dye && render_species_id == "vox") // Bluemoon ADD
+					apply_vox_body_dye(aux_img, aux_img.icon_state, image_dir)
 				if(species_id == "husk")
 					var/image/husk_aux_mark = image('modular_citadel/icons/mob/markings_notmammals.dmi', "husk_[I]", -aux_layer, image_dir)
 					husk_aux_mark.appearance_flags = RESET_COLOR
@@ -1156,6 +1182,7 @@
 	if(!bodypart_overlays)
 		bodypart_overlays = list()
 	bodypart_overlays |= overlay
+	overlay.added_to_limb(src)
 
 /// Removes a /datum/bodypart_overlay from this limb.
 /obj/item/bodypart/proc/remove_bodypart_overlay(datum/bodypart_overlay/overlay)
@@ -1164,6 +1191,7 @@
 	bodypart_overlays -= overlay
 	if(!length(bodypart_overlays))
 		bodypart_overlays = null
+	overlay.removed_from_limb(src)
 
 /// Returns a combined list of all images produced by every bodypart_overlay attached to this limb.
 /// Intended to be called from get_limb_icon() after body_markings are processed.
@@ -1194,13 +1222,22 @@
   */
 /obj/item/bodypart/proc/update_wounds(replaced = FALSE)
 	var/dam_mul = 1 //initial(wound_damage_multiplier)
-	// we can only have one wound per type, but remember there's multiple types
-	// we can (normally) only have one wound per type, but remember there's multiple types (smites like :B:loodless can generate multiple cuts on a limb)
-	for(var/i in wounds)
-		var/datum/wound/iter_wound = i
+	var/datum/wound/new_trauma
+	var/new_burn = NONE
+	// Перелом, порез и прокол могут совпасть на одной конечности. Порядок получения не важен.
+	for(var/datum/wound/iter_wound as anything in wounds)
 		dam_mul *= iter_wound.damage_mulitplier_penalty
+		if(iter_wound.wound_type == WOUND_BURN)
+			new_burn = max(new_burn, iter_wound.severity)
+		if(iter_wound.overlay_priority > new_trauma?.overlay_priority)
+			new_trauma = iter_wound
 
 	wound_damage_multiplier = dam_mul
+	if(new_trauma?.trauma_state != trauma_state || new_burn != wound_burn_stage)
+		trauma_state = new_trauma?.trauma_state
+		wound_burn_stage = new_burn
+		if(!QDELETED(owner))
+			owner.update_damage_overlays()
 	update_disabled()
 	update_part_wound_overlay()
 
@@ -1244,7 +1281,11 @@
 		return FALSE
 
 	var/bleed_rate = get_bleed_rate() || 0
+	var/old_bleed_icon = bleed_overlay_icon
 	if(SEND_SIGNAL(src, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY, bleed_rate) & COMPONENT_PREVENT_WOUND_OVERLAY_UPDATE)
+		if(bleed_overlay_icon != old_bleed_icon)
+			owner.update_wound_overlays()
+			return TRUE
 		return FALSE
 
 	var/new_bleed_icon = null

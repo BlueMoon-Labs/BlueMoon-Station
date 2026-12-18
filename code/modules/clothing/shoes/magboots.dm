@@ -41,6 +41,10 @@
 /obj/item/clothing/shoes/magboots/negates_gravity()
 	return clothing_flags & NOSLIP_ALL
 
+/mob/living/carbon/human/proc/has_active_magboots()
+	var/obj/item/clothing/shoes/magboots/boots = astype(shoes, /obj/item/clothing/shoes/magboots)
+	return boots?.magpulse
+
 /obj/item/clothing/shoes/magboots/examine(mob/user)
 	. = ..()
 	. += "Its mag-pulse traction system appears to be [magpulse ? "enabled" : "disabled"]."

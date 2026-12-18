@@ -134,11 +134,15 @@
 	if(prob(severity/emp_vulnerability))	//Chance of permanent effects
 		organ_flags |= ORGAN_SYNTHETIC_EMP //Starts organ faliure - gonna need replacing soon.
 
+#define SYNTH_LOW_BATTERY_PERCENT 20
+#define SYNTH_SHUTDOWN_RANGE 3
+
 /obj/item/organ/stomach/ipc
 	name = "ipc cell"
 	icon_state = "stomach-ipc"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 	var/battery_depleted = FALSE
+	var/low_battery_warned = FALSE
 
 /obj/item/organ/stomach/ipc/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
@@ -148,6 +152,7 @@
 
 /obj/item/organ/stomach/ipc/Remove(mob/living/carbon/M, special = 0)
 	UnregisterSignal(owner, COMSIG_PROCESS_BORGCHARGER_OCCUPANT)
+	low_battery_warned = FALSE
 	if(battery_depleted && owner && owner.stat != DEAD)
 		battery_depleted = FALSE
 		set_owner_unconscious(FALSE, FALSE)
@@ -156,24 +161,37 @@
 /obj/item/organ/stomach/ipc/proc/update_battery_state()
 	if(!owner || owner.stat == DEAD)
 		return
+	var/mob/living/carbon/human/human = astype(owner, /mob/living/carbon/human)
 	if(owner.nutrition > 0)
 		if(battery_depleted)
-			var/can_wake = TRUE
-			if(ishuman(owner))
-				var/mob/living/carbon/human/H = owner
-				can_wake = !!H.synth_battery
-			if(can_wake)
-				battery_depleted = FALSE
-				set_owner_unconscious(FALSE)
+			if(human && !human.synth_battery)
+				return
+			battery_depleted = FALSE
+			set_owner_unconscious(FALSE)
+		if(!human?.synth_battery)
+			return
+		var/charge_percent = human.synth_battery.percent()
+		if(charge_percent > SYNTH_LOW_BATTERY_PERCENT)
+			low_battery_warned = FALSE
+		else if(!low_battery_warned && owner.client)
+			low_battery_warned = TRUE
+			to_chat(owner, span_warning("Низкий заряд батареи ([CEILING(charge_percent, 1)]%). Подключитесь к зарядной станции."))
+			SEND_SOUND(owner, sound('sound/machines/synth_battery_low.ogg', volume = 40))
 		return
 	if(!battery_depleted)
 		battery_depleted = TRUE
+		var/battery_missing = human && !human.synth_battery
+		low_battery_warned = !battery_missing
 		owner.visible_message(
-			span_danger("[owner] падает без сознания: батарея разряжена!"),
-			span_danger("Батарея разряжена! Вы теряете сознание."),
+			span_warning(battery_missing ? "[owner] отключается без питания." : "[owner] отключается из-за разрядки батареи."),
+			span_danger(battery_missing ? "Батарея извлечена! Системы отключаются." : "Батарея разряжена! Системы отключаются."),
+			vision_distance = SYNTH_SHUTDOWN_RANGE,
 		)
-		playsound(owner, 'modular_bluemoon/sound/effects/restart-shutdown.ogg', 45, FALSE)
+		playsound(owner, 'sound/machines/synth_battery_empty.ogg', 25, FALSE, extrarange = SYNTH_SHUTDOWN_RANGE - SOUND_RANGE, ignore_walls = FALSE, local_only = TRUE)
 	set_owner_unconscious(TRUE)
+
+#undef SYNTH_LOW_BATTERY_PERCENT
+#undef SYNTH_SHUTDOWN_RANGE
 
 /obj/item/organ/stomach/ipc/proc/set_owner_unconscious(depleted, notify = TRUE)
 	if(depleted)

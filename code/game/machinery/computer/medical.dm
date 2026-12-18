@@ -48,7 +48,6 @@
 		"alg_d" = "Опишите аллергии:",
 		"cdi" = "Введите текущие заболевания:",
 		"cdi_d" = "Опишите текущие заболевания:",
-		"notes" = "Введите важные заметки:",
 	)
 	field_edit_choices = list(
 		// General
@@ -149,7 +148,7 @@
 					fields[++fields.len] = MED_FIELD("Подробности", active2.fields["alg_d"], "alg_d", TRUE)
 					fields[++fields.len] = MED_FIELD("Текущие заболевания", active2.fields["cdi"], "cdi", FALSE)
 					fields[++fields.len] = MED_FIELD("Подробности", active2.fields["cdi_d"], "cdi_d", TRUE)
-					fields[++fields.len] = MED_FIELD("Важные заметки", html_decode(active2.fields["notes"]), "notes", TRUE)
+					fields[++fields.len] = MED_FIELD("Важные заметки", active2.formatted_notes(), "notes", TRUE)
 					if(!active2.fields["comments"] || !islist(active2.fields["comments"]))
 						active2.fields["comments"] = list()
 					medical["comments"] = active2.fields["comments"]
@@ -219,6 +218,19 @@
 	if(ui_login_get().logged_in)
 		. = TRUE
 		switch(action)
+			if("edit_notes")
+				if(!active2 || screen != MED_DATA_RECORD)
+					return
+				var/datum/data/record/record = active2
+				var/previous_notes = record.fields["notes"]
+				var/new_notes = tgui_input_text(usr, "Введите важные заметки", "Медицинские записи", html_decode(previous_notes), max_length = MAX_MESSAGE_LEN, multiline = TRUE)
+				if(!istext(new_notes) || length_char(new_notes) > MAX_MESSAGE_LEN || QDELETED(src) || QDELETED(usr))
+					return
+				if((machine_stat & (NOPOWER|BROKEN)) || !ui_login_get().logged_in || !usr.canUseTopic(src, !hasSiliconAccessInArea(usr)))
+					return
+				if(QDELETED(record) || active2 != record || !(record in GLOB.data_core.medical) || record.fields["notes"] != previous_notes)
+					return
+				record.fields["notes"] = html_encode_readable(new_notes)
 			if("screen")
 				screen = clamp(text2num(params["screen"]) || 0, MED_DATA_R_LIST, MED_DATA_MEDBOT)
 				active1 = null
@@ -399,7 +411,7 @@
 						answer = new_age
 
 					if(istype(active2) && (field in active2.fields))
-						active2.fields[field] = (field == "notes") ? html_encode_readable(answer) : answer
+						active2.fields[field] = answer
 					else if(istype(active1) && (field in active1.fields))
 						active1.fields[field] = answer
 				if("add_c")
@@ -420,39 +432,41 @@
   */
 /obj/machinery/computer/med_data/proc/print_finish()
 	var/obj/item/paper/P = new /obj/item/paper(loc)
-	P.name = "paper - 'Medical Record: [active1.fields["name"]]'"
-	var/report_text = "<center></b>Medical Record</b></center><br>"
+	// Отступы многострочной строки Markdown бумаги воспринимает как блоки кода.
+	var/report_text = "<center><b>Медицинская карта</b></center>"
 	if(istype(active1, /datum/data/record) && GLOB.data_core.general.Find(active1))
-		report_text += {"Имя: [active1.fields["name"]] ИД: [active1.fields["id"]]
-		<br>\nПол: [active1.fields["gender"]]
-		<br>\nВозраст: [active1.fields["age"]]
-		<br>\nРаса: [active1.fields["species"]]
-		<br>\nОтпечатки Пальцев: [active1.fields["fingerprint"]]
-		<br>\nФизическое Состояние: [active1.fields["p_stat"]]
-		<br>\nПсихологическое Состояние: [active1.fields["m_stat"]]<br>"}
+		P.name = "paper - 'Medical Record: [active1.fields["name"]]'"
+		report_text += "Имя: [examine_record_text(active1.fields["name"])] ИД: [examine_record_text(active1.fields["id"])]<br>"
+		report_text += "Пол: [examine_record_text(active1.fields["gender"])]<br>"
+		report_text += "Возраст: [examine_record_text(active1.fields["age"])]<br>"
+		report_text += "Раса: [examine_record_text(active1.fields["species"])]<br>"
+		report_text += "Отпечатки пальцев: [examine_record_text(active1.fields["fingerprint"])]<br>"
+		report_text += "Физическое состояние: [examine_record_text(active1.fields["p_stat"])]<br>"
+		report_text += "Психологическое состояние: [examine_record_text(active1.fields["m_stat"])]<br>"
 	else
-		report_text += "</b>General Record Lost!</b><br>"
+		report_text += "<b>Общая запись утеряна.</b><br>"
 	if(istype(active2, /datum/data/record) && GLOB.data_core.medical.Find(active2))
-		report_text += {"<br>\n<center></b>Medical Data</b></center>
-		<br>\nГруппа Крови: [active2.fields["blood_type"]]
-		<br>\nДНК: [active2.fields["b_dna"]]<br>\n
-		<br>\nMinor Disabilities: [active2.fields["mi_dis"]]
-		<br>\nDetails: [active2.fields["mi_dis_d"]]<br>\n
-		<br>\nMajor Disabilities: [active2.fields["ma_dis"]]
-		<br>\nDetails: [active2.fields["ma_dis_d"]]<br>\n
-		<br>\nAllergies: [active2.fields["alg"]]
-		<br>\nDetails: [active2.fields["alg_d"]]<br>\n
-		<br>\nCurrent Diseases: [active2.fields["cdi"]] (per disease info placed in log/comment section)
-		<br>\nDetails: [active2.fields["cdi_d"]]<br>\n
-		<br>\nImportant Notes:
-		<br>\n\t[active2.fields["notes"]]<br>\n
-		<br>\n
-		<center></b>Comments/Log</b></center><br>"}
-		for(var/c in active2.fields["comments"])
-			report_text += "[c]<br>"
+		report_text += "<center><b>Медицинские данные</b></center>"
+		report_text += "Группа крови: [examine_record_text(active2.fields["blood_type"])]<br>"
+		report_text += "ДНК: [examine_record_text(active2.fields["b_dna"])]<br>"
+		report_text += "<b>Незначительные ограничения:</b> [examine_record_text(active2.fields["mi_dis"])]<br>"
+		report_text += "Подробности: [examine_record_text(active2.fields["mi_dis_d"])]<br>"
+		report_text += "<b>Серьёзные ограничения:</b> [examine_record_text(active2.fields["ma_dis"])]<br>"
+		report_text += "Подробности: [examine_record_text(active2.fields["ma_dis_d"])]<br>"
+		report_text += "<b>Аллергии:</b> [examine_record_text(active2.fields["alg"])]<br>"
+		report_text += "Подробности: [examine_record_text(active2.fields["alg_d"])]<br>"
+		report_text += "<b>Текущие заболевания:</b> [examine_record_text(active2.fields["cdi"])] (см. также комментарии)<br>"
+		report_text += "Подробности: [examine_record_text(active2.fields["cdi_d"])]<br>"
+		report_text += "<b>Важные заметки:</b>[active2.paper_notes()]"
+		report_text += "<center><b>Комментарии и журнал</b></center>"
+		for(var/comment in active2.fields["comments"])
+			if(islist(comment))
+				report_text += "<b>[examine_record_text(comment["header"])]</b><br>[examine_record_text(comment["text"])]<br>"
+			else if(istext(comment))
+				// HUD сохраняет подпись и текст одной строкой с разделителем <br>.
+				report_text += "[replacetext(examine_record_text(comment), "&lt;br&gt;", "<br>")]<br>"
 	else
-		report_text += "</b>Medical Record Lost!</b><br>"
-	report_text += "</tt>"
+		report_text += "<b>Медицинская запись утеряна.</b><br>"
 
 	P.add_raw_text(report_text)
 	P.update_appearance()

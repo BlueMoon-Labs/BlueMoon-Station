@@ -23,7 +23,12 @@ type AntagRole = {
 
 type AntagData = {
   antag_roles: Record<string, AntagRole>;
-  antag_groups: { name: string; roles: string[] }[];
+  antag_groups: {
+    name: string;
+    stage: string;
+    roles: string[];
+    priorities: Record<string, number>;
+  }[];
   antag_ban_status: 'ready' | 'loading' | 'unavailable';
   no_antag: boolean;
   midround_antag: boolean;
@@ -34,15 +39,18 @@ type AntagData = {
 
 type AntagCardProps = {
   role: AntagRole;
+  // Приоритет на этапе этой группы: одна роль может быть включена на старте
+  // раунда и выключена в его ходе, поэтому общий приоритет роли не подходит.
+  priority: number;
   bansReady: boolean;
   onToggle: (enabled: boolean) => void;
   onPriority: (value: number) => void;
 };
 
-function AntagCard({ role, bansReady, onToggle, onPriority }: AntagCardProps) {
-  const enabled = role.priority !== DISABLED;
+function AntagCard({ role, priority, bansReady, onToggle, onPriority }: AntagCardProps) {
+  const enabled = priority !== DISABLED;
   const state = role.banned ? 'banned' : enabled ? 'on' : 'off';
-  const priorityLabel = role.priority === HIGH ? 'Высокий' : 'Низкий';
+  const priorityLabel = priority === HIGH ? 'Высокий' : 'Низкий';
   const description = role.banned
     ? 'На эту роль действует бан. Сохранённое согласие можно отозвать.'
     : role.description;
@@ -68,7 +76,7 @@ function AntagCard({ role, bansReady, onToggle, onPriority }: AntagCardProps) {
           aria-label={`Приоритет: ${role.name}`}
           disabled={!bansReady}
           tooltip="Нажмите, чтобы сменить приоритет выдачи"
-          onClick={() => onPriority(role.priority === HIGH ? LOW : HIGH)}>
+          onClick={() => onPriority(priority === HIGH ? LOW : HIGH)}>
           {priorityLabel}
         </Button>
       ) : (
@@ -91,8 +99,8 @@ export function AntagsSection() {
     return null;
   }
 
-  function setRoles(roles: string[], enabled: boolean) {
-    act('set_antags', { roles, enabled });
+  function setRoles(roles: string[], enabled: boolean, stage: string) {
+    act('set_antags', { roles, enabled, stage });
   }
 
   return (
@@ -155,8 +163,9 @@ export function AntagsSection() {
         </Stack>
       </Section>
       <Box color="label" mb={1}>
-        Нажмите на портрет, чтобы включить или выключить роль.
-        Если роль есть в нескольких группах, изменение применяется во всех её карточках.
+        Нажмите на портрет, чтобы включить или выключить роль на этом этапе раунда.
+        Карточки одной роли в разных группах независимы: отключение в ходе раунда
+        не трогает старт смены и позднее прибытие.
       </Box>
       {!!no_antag && (
         <Box color="average" mb={1}>
@@ -175,7 +184,7 @@ export function AntagsSection() {
           </Box>
         )}
       </Box>
-      {antag_groups.map(({ name, roles }) => (
+      {antag_groups.map(({ name, stage, roles, priorities }) => (
         <Section
           key={name}
           className="GamePreferences__antag-group"
@@ -185,14 +194,14 @@ export function AntagsSection() {
             <>
               <Button
                 color="good"
-                disabled={!bansReady || !roles.some((key) => !antag_roles[key].banned && antag_roles[key].priority === DISABLED)}
-                onClick={() => setRoles(roles, true)}>
+                disabled={!bansReady || !roles.some((key) => !antag_roles[key].banned && priorities[key] === DISABLED)}
+                onClick={() => setRoles(roles, true, stage)}>
                 Включить все
               </Button>
               <Button
                 color="bad"
-                disabled={!roles.some((key) => antag_roles[key].priority !== DISABLED)}
-                onClick={() => setRoles(roles, false)}>
+                disabled={!roles.some((key) => priorities[key] !== DISABLED)}
+                onClick={() => setRoles(roles, false, stage)}>
                 Выключить все
               </Button>
             </>
@@ -202,9 +211,10 @@ export function AntagsSection() {
               <AntagCard
                 key={key}
                 role={antag_roles[key]}
+                priority={priorities[key]}
                 bansReady={bansReady}
-                onToggle={(enabled) => setRoles([key], enabled)}
-                onPriority={(value) => act('set_antag_priority', { role: key, value })}
+                onToggle={(enabled) => setRoles([key], enabled, stage)}
+                onPriority={(value) => act('set_antag_priority', { role: key, value, stage })}
               />
             ))}
           </div>

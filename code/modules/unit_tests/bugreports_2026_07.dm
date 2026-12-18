@@ -118,6 +118,31 @@
 		for(var/role in group["roles"])
 			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")
 
+	// Карточки одной роли в разных группах не должны быть связаны: выключение
+	// агента InteQ в мидраунде не трогает старт раунда, и наоборот.
+	TEST_ASSERT(!(ROLE_TRAITOR in prefs.be_special), "premise: у свежего префа предатель выключен везде")
+	TEST_ASSERT(prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_HIGH), "включение на старте должно сработать")
+	TEST_ASSERT(prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), "предатель включён на старте раунда")
+	TEST_ASSERT(!prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND), "включение на старте не должно включать мидраунд")
+	TEST_ASSERT(!prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_LATEJOIN), "включение на старте не должно включать позднее прибытие")
+	TEST_ASSERT(prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH), "включение в мидраунде должно сработать")
+	TEST_ASSERT(prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_DISABLED), "выключение в мидраунде должно сработать")
+	TEST_ASSERT(!prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND), "предатель выключен в мидраунде")
+	TEST_ASSERT(prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), "выключение в мидраунде не должно трогать старт раунда")
+	TEST_ASSERT(ROLE_TRAITOR in prefs.be_special, "роль остаётся в общем списке, пока включён хоть один этап")
+	TEST_ASSERT(prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_DISABLED), "выключение на старте должно сработать")
+	TEST_ASSERT(!(ROLE_TRAITOR in prefs.be_special), "когда выключены все этапы роли, она уходит из общего списка")
+	TEST_ASSERT(!(ROLE_TRAITOR in prefs.be_special_stage_disabled), "выключенная целиком роль не должна оставлять поэтапных отметок")
+	// UI-данные по группам: приоритет карточки считается по её этапу.
+	prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_LOW)
+	var/list/stage_data = prefs.build_antag_preferences_data(null)
+	for(var/list/group as anything in stage_data["antag_groups"])
+		var/list/group_priorities = group["priorities"]
+		if(group["name"] == "Начало раунда")
+			TEST_ASSERT_EQUAL(group_priorities[ROLE_TRAITOR], ANTAG_PRIORITY_LOW, "карточка старта показывает включённую роль")
+		if(group["name"] == "В ходе раунда")
+			TEST_ASSERT_EQUAL(group_priorities[ROLE_TRAITOR], ANTAG_PRIORITY_DISABLED, "карточка мидраунда показывает выключенную роль")
+
 // "Экстрактики не кормятся" - репродуктивный экстракт нельзя было накормить
 // кубиком из био-мешка: компонент хранилища перехватывал pre_attack и уходил
 // подбирать экстракт с пола, так что attackby() экстракта не вызывался вовсе.

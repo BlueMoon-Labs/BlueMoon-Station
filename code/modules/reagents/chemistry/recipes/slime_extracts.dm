@@ -579,17 +579,20 @@
 	required_other = TRUE
 
 /datum/chemical_reaction/slime/slimestop/on_reaction(datum/reagents/holder)
-	addtimer(CALLBACK(src, PROC_REF(slime_stop), holder), 5 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(slime_stop), holder), 3 SECONDS)
 
 /datum/chemical_reaction/slime/slimestop/proc/slime_stop(datum/reagents/holder)
+	if(QDELETED(holder))
+		return
 	var/obj/item/slime_extract/sepia/extract = holder.my_atom
-	var/turf/T = get_turf(holder.my_atom)
-	new /obj/effect/timestop(T, null, null, null)
-	if(istype(extract))
-		if(extract?.Uses > 0) //	BLUEMOON EDIT: TODO:runtime
-			var/mob/lastheld = get_mob_by_key(holder.my_atom.fingerprintslast)
-			if(lastheld && !lastheld.equip_to_slot_if_possible(extract, ITEM_SLOT_HANDS, disable_warning = TRUE))
-				extract.forceMove(get_turf(lastheld))
+	// Таймстоп ставится на само ядро: активировал и бросил - поле появится там, где ядро оказалось.
+	var/turf/activation_turf = get_turf(extract)
+	if(activation_turf)
+		new /obj/effect/timestop(activation_turf, null, null, null)
+	if(istype(extract) && extract.Uses > 0)
+		var/mob/lastheld = get_mob_by_key(extract.fingerprintslast)
+		if(lastheld && !lastheld.equip_to_slot_if_possible(extract, ITEM_SLOT_HANDS, disable_warning = TRUE))
+			extract.forceMove(get_turf(lastheld))
 	use_slime_core(holder)
 
 /datum/chemical_reaction/slime/slimecamera

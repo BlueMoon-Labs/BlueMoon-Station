@@ -265,7 +265,7 @@
 	for(var/mob/living/occupant as anything in occupants)
 		if(isAI(occupant))
 			var/mob/living/silicon/ai/ai = occupant
-			if(!ai.linked_core) // we probably shouldnt gib AIs with a core
+			if(QDELETED(ai.linked_core)) // we probably shouldnt gib AIs with a core
 				unlucky_ai = occupant
 				ai.investigate_log("разорван на части при уничтожении своего меха.", INVESTIGATE_DEATHS)
 				ai.gib() //No wreck, no AI to recover
@@ -1049,7 +1049,12 @@
 			return
 
 		if(AI_MECH_HACK) //Called by AIs on the mech
-			AI.linked_core = new /obj/structure/ai_core/deactivated(AI.loc)
+			if(!AI.in_network_core())
+				return
+			if(istype(AI.loc, /obj/machinery/ai/data_core))
+				AI.linked_core = AI.loc
+			else
+				AI.linked_core = new /obj/structure/ai_core/deactivated(get_turf(AI))
 			if(AI.can_dominate_mechs && LAZYLEN(occupants)) //Oh, I am sorry, were you using that?
 				to_chat(AI, span_warning("Обнаружены пассажиры! Начата принудительная высадка!"))
 				to_chat(occupants, span_danger("Вас принудительно высадили!"))
@@ -1079,8 +1084,10 @@
 //Hack and From Card interactions share some code, so leave that here for both to use.
 /obj/vehicle/sealed/mecha/proc/ai_enter_mech(mob/living/silicon/ai/AI, interaction)
 	AI.ai_restore_power()
+	AI.ShutOffDoomsdayDevice()
 	mecha_flags |= SILICON_PILOT
 	moved_inside(AI)
+	AI.release_neural_resources()
 	AI.cancel_camera()
 	AI.controlled_equipment = src
 	AI.remote_control = src
@@ -1322,18 +1329,33 @@
 		mob_container = brain.container
 	else if(isAI(M))
 		var/mob/living/silicon/ai/AI = M
+		var/obj/machinery/ai/data_core/data_core = AI.linked_core
+		if(istype(data_core) && !QDELETED(data_core))
+			if(!data_core.transfer_AI(AI))
+				if(!forced)
+					to_chat(AI, span_warning("Физическое ядро не готово принять ИИ."))
+					return FALSE
+				AI.forceMove(get_turf(data_core) || newloc)
+			AI.linked_core = null
+			AI.controlled_equipment = null
+			AI.remote_control = null
+			AI.eyeobj?.UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+			AI.view_core()
+			mecha_flags &= ~SILICON_PILOT
+			SStgui.close_user_uis(AI, src)
+			return ..(M, silent = TRUE, randomstep = FALSE)
 		//stop listening to this signal, as the static update is now handled by the eyeobj's setLoc
 		AI.eyeobj?.UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
 		AI.eyeobj?.forceMove(newloc) //kick the eye out as well
 		if(forced)//This should only happen if there are multiple AIs in a round, and at least one is Malf.
-			if(!AI.linked_core) //if the victim AI has no core
+			if(QDELETED(AI.linked_core)) //if the victim AI has no core
 				AI.investigate_log("разорван на части при принудительном извлечении из меха другим ИИ.", INVESTIGATE_DEATHS)
 				AI.gib()  //If one Malf decides to steal a mech from another AI (even other Malfs!), they are destroyed, as they have nowhere to go when replaced.
 			AI = null
 			mecha_flags &= ~SILICON_PILOT
 			return
 		else
-			if(!AI.linked_core)
+			if(QDELETED(AI.linked_core))
 				if(!silent)
 					to_chat(AI, span_userdanger("Неактивное ядро уничтожено. Вернуться невозможно."))
 				AI.linked_core = null

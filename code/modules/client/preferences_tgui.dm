@@ -19,8 +19,12 @@
 		//чистим до конца: старые сейвы могли накопить дубли ключа
 		while(role in be_special)
 			be_special -= role
+		// Глобальное выключение снимает и поэтапные отметки: роль не включена.
+		be_special_stage_disabled -= role
 		return TRUE
 	be_special[role] = priority
+	// Глобальное включение включает роль на всех этапах.
+	be_special_stage_disabled -= role
 	return TRUE
 
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
@@ -55,6 +59,7 @@
 	.["sound_ship_ambience"] = !!(toggles & SOUND_SHIP_AMBIENCE)
 	.["sound_announcements"] = !!(toggles & SOUND_ANNOUNCEMENTS)
 	.["sound_bark"] = !!(toggles & SOUND_BARK)
+	.["sound_tts"] = !!(toggles & SOUND_TTS)
 	.["sound_emote"] = !!(toggles & SOUND_EMOTE)
 	.["sound_prayers"] = !!(toggles & SOUND_PRAYERS)
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
@@ -84,7 +89,9 @@
 
 	// Graphics toggles
 	.["parallax"] = parallax
+	.["blink_display"] = blink_display
 	.["ambient_occlusion"] = ambientocclusion
+	.["ash_storm_particles"] = ash_storm_particles
 	.["multiz_parallax"] = multiz_parallax
 	.["widescreen"] = widescreenpref
 	.["fullscreen"] = fullscreen
@@ -345,6 +352,8 @@
 					toggles ^= SOUND_ANNOUNCEMENTS
 				if("sound_bark")
 					toggles ^= SOUND_BARK
+				if("sound_tts")
+					toggles ^= SOUND_TTS
 				if("sound_emote")
 					toggles ^= SOUND_EMOTE
 				if("sound_prayers")
@@ -381,12 +390,29 @@
 			var/flag = params["flag"]
 			var/dirty_var
 			switch(flag)
+				if("blink_display")
+					blink_display = !blink_display
+					dirty_var = "blink_display"
+					if(ishuman(user))
+						var/mob/living/carbon/human/human = user
+						var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+						if(eyes)
+							if(blink_display)
+								eyes.ensure_blinking(human)
+							else
+								eyes.stop_blinking()
 				if("ambient_occlusion")
 					ambientocclusion = !ambientocclusion
 					dirty_var = "ambientocclusion"
 					if(user?.hud_used)
 						var/datum/hud/H = user.hud_used
 						H.refresh_plane_backdrops(user, list(GAME_PLANE, ABOVE_WALL_PLANE, WALL_PLANE, FLOOR_PLANE, LIGHTING_PLANE, CHAT_PLANE))
+				if("ash_storm_particles")
+					ash_storm_particles = !ash_storm_particles
+					dirty_var = "ash_storm_particles"
+					// Вид пересобирается сразу: настройка меняет только частицы, урон бури остаётся.
+					for(var/datum/weather/ash_storm/storm in SSweather.processing)
+						storm.update_particle_viewer(user.client)
 				if("multiz_parallax")
 					multiz_parallax = !multiz_parallax
 					rebuild_multiz_planes(user)

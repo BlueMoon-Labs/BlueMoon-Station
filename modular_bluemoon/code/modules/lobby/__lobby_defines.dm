@@ -11,10 +11,26 @@
 
 #define BM_LOBBY_DEFAULT_IMAGE 'icons/runtime/default_title.dmi'
 
-#define BM_LOBBY_LOADING_GIF "config/title_screens/cyberpunk_cityscape.gif"
+#define BM_TITLE_MUSIC_METADATA "config/title_music/metadata.json"
+
+#define BM_TITLE_MUSIC_COVERS "config/title_music/covers/"
+
+#define BM_LOBBY_LOADING_GIF "config/title_screens/loading/cyberpunk_cityscape.gif"
 
 /// Интервал автоматической смены фоновых изображений лобби.
 #define BM_LOBBY_IMAGE_ROTATION_INTERVAL (5 MINUTES)
+
+/// Сколько клиентов получают новый фон за один шаг очереди, чтобы не забивать канал всем сразу.
+#define BM_LOBBY_BG_QUEUE_BATCH 1
+#define BM_LOBBY_BG_QUEUE_INTERVAL (0.5 SECONDS)
+
+/// Пороги перегрузки, при которых лобби временно не шлёт ничего клиентам.
+#define BM_LOBBY_OVERLOAD_TD_CURRENT 35
+#define BM_LOBBY_OVERLOAD_TD_AVG_FAST 20
+/// Как часто проверять снятие перегрузки, пока отложенные обновления ждут отправки.
+#define BM_LOBBY_OVERLOAD_RETRY_INTERVAL (2 SECONDS)
+/// Не учитываем нагрузку первых секунд раунда
+#define BM_LOBBY_OVERLOAD_ROUND_START_GRACE (1 MINUTES)
 
 /// Потолок веса картинки лобби. Фон уходит `browse()`-ом по игровому соединению отдельной
 /// копией каждому клиенту, поэтому 25-мегабайтный `cyberpunk_cityscape.gif`, который лежал
@@ -36,7 +52,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Co
 #bm-sidebar{position:fixed;top:0;right:0;height:100%;width:clamp(200px,28vmin,340px);z-index:15;display:flex;flex-direction:column;justify-content:center;background:rgba(5,10,40,0.88);border-left:1px solid rgba(100,160,255,0.25)}
 .bm-btn{display:block;width:100%;background:none;border:none;text-decoration:none;color:#cce;font-family:'Courier New',monospace;font-size:clamp(10px,1.8vmin,18px);padding:1vmin 1vmin 1vmin 2.5vmin;cursor:pointer;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .bm-btn:hover{color:#ffe}.bm-btn .bm-checked{color:#4f4}.bm-btn .bm-unchecked{color:#f44}
-#bm-slide-controls{padding:1vmin;flex-shrink:0}#bm-next-slide{display:block;min-height:44px;padding:12px 4px;text-align:center;text-decoration:none;color:#9cceff;background:rgba(0,70,160,0.2);border:1px solid #468;border-radius:4px}
 @keyframes bm-ms-rainbow{0%{filter:hue-rotate(0deg);color:#8cf}100%{filter:hue-rotate(360deg);color:#fc8}}
 .bm-metashop{font-weight:bold}
 .bm-ms-rainbow{animation:bm-ms-rainbow 5s linear infinite}

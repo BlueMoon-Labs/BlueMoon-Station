@@ -53,7 +53,7 @@ function draw_emotes() {
 	root.addEventListener("pointercancel", cancelEmotePointer);
 	root.addEventListener("lostpointercapture", cancelEmotePointer);
 	var toolbar = el("div", "emote-toolbar");
-	toolbar.appendChild(emoteButton("+ Эмоция", "emote-control", function() {
+	toolbar.appendChild(emoteButton("+ Эмоция или манера речи", "emote-control", function() {
 		sendEmoteAction("create");
 	}));
 	toolbar.appendChild(emoteButton("+ Группа", "emote-control", function() {
@@ -176,6 +176,8 @@ function drawEmoteItem(emote, group) {
 		button.title = "*" + entry.key + " | " + entry.message_override;
 	} else if (entry && entry.type === 3) {
 		button.title = entry.message;
+	} else if (entry && entry.type === 5) {
+		button.title = "Манера речи «" + entry.message + "». Нажмите ещё раз, чтобы говорить как обычно.";
 	}
 	button.oncontextmenu = function(event) {
 		event.preventDefault();

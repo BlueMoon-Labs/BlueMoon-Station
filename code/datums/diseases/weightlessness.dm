@@ -3,7 +3,7 @@
 	max_stages = 4
 	spread_text = "При контакте"
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_SKIN | DISEASE_SPREAD_CONTACT_FLUIDS
-	cure_text = "Жидкая тёмная материя"
+	cure_text = "Liquid Dark Matter"
 	cures = list(/datum/reagent/liquid_dark_matter)
 	agent = "Sub-quantum DNA Repulsion"
 	viable_mobtypes = list(/mob/living/carbon/human)
@@ -16,8 +16,8 @@
 
 
 /datum/disease/weightlessness/stage_act()
-	. = ..()
-	if(!.)
+	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 
 	switch(stage)
@@ -38,6 +38,9 @@
 				affected_mob.reagents.add_reagent(/datum/reagent/gravitum, 5)
 
 /datum/disease/weightlessness/cure(add_resistance)
+	var/mob/living/carbon/patient = affected_mob
 	. = ..()
-	affected_mob.vomit(95, FALSE, TRUE, 1, TRUE, purge_ratio = 0.4)
-	to_chat(affected_mob, span_danger("Вы падаете на пол, когда тело перестаёт отвергать гравитацию."))
+	if(QDELETED(patient))
+		return
+	patient.vomit(95, vomit_type = VOMIT_PURPLE, purge_ratio = 0.4)
+	to_chat(patient, span_danger("Вы падаете на пол, когда тело перестаёт отвергать гравитацию."))

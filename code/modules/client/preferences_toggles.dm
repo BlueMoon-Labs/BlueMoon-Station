@@ -271,6 +271,17 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_bark)()
 /datum/verbs/menu/Settings/Sound/toggle_bark/Get_checked(client/C)
 	return C.prefs.toggles & SOUND_BARK
 
+TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_tts)()
+	set name = "Hear/Silence Text-to-Speech (TTS)"
+	set category = "Preferences.Sounds"
+	set desc = "Озвучка текста в голос (TTS), например голос Поли"
+	usr.client.prefs.toggles ^= SOUND_TTS
+	usr.client.prefs.save_pref_var("toggles")
+	to_chat(usr, "Вы [(usr.client.prefs.toggles & SOUND_TTS) ? "теперь будете слышать" : "больше не будете слышать"] озвучку TTS.")
+	SSblackbox.record_feedback("nested tally", "preferences_verb", 1, list("Toggle Text-to-Speech", "[usr.client.prefs.toggles & SOUND_TTS ? "Enabled" : "Disabled"]"))
+/datum/verbs/menu/Settings/Sound/toggle_tts/Get_checked(client/C)
+	return C.prefs.toggles & SOUND_TTS
+
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggleeatingnoise)()
 	set name = "Toggle Eating Noises"
 	set category = "Preferences.Sounds"

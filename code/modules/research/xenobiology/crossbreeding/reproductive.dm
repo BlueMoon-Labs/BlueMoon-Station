@@ -7,6 +7,7 @@ Reproductive extracts:
 	name = "reproductive extract"
 	desc = "It pulses with a strange hunger."
 	icon_state = "reproductive"
+	layer = LOW_ITEM_LAYER
 	effect = "reproductive"
 	var/extract_type = /obj/item/slime_extract/
 	var/cubes_eaten = 0

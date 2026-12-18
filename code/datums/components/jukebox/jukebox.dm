@@ -233,9 +233,15 @@
 			)
 		)
 	data["track_selected"] = null
+	data["track_title"] = null
+	data["track_artist"] = null
+	data["track_cover"] = null
 	data["track_length"] = null
 	if(playing)
 		data["track_selected"] = playing.song_name
+		data["track_title"] = playing.song_title || playing.song_name
+		data["track_artist"] = playing.song_artist
+		data["track_cover"] = SSjukeboxes.get_track_cover_url(playing, user?.client)
 		data["track_length"] = DisplayTimeText(max(1, playing.play_end_ds - playing.play_start_ds))
 	data["volume"] = volume
 	data["is_emagged"] = (box.obj_flags & EMAGGED)

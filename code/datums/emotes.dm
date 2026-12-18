@@ -244,8 +244,9 @@
 	if(. && !(user?.is_muzzled() && !muzzle_ignore))
 		if(user.client?.prefs && !(user.client.prefs.toggles & SOUND_EMOTE))
 			return TRUE
-		if(sound)
-			playsound(user.loc, sound, emote_volume, emote_pitch_variance, emote_range, emote_falloff_exponent, emote_frequency, emote_channel, emote_check_pressure, emote_ignore_walls, emote_falloff_distance, emote_wetness, emote_dryness, emote_distance_multiplier, emote_distance_multiplier_min_range, sound_id = "emote")
+		var/emote_sound = get_sound(user) // Bluemoon ADD: Resolve sound for the current speaker, as in the emote panel.
+		if(emote_sound) // Bluemoon EDIT
+			playsound(user.loc, emote_sound, emote_volume, emote_pitch_variance, emote_range, emote_falloff_exponent, emote_frequency, emote_channel, emote_check_pressure, emote_ignore_walls, emote_falloff_distance, emote_wetness, emote_dryness, emote_distance_multiplier, emote_distance_multiplier_min_range, sound_id = "emote") // Bluemoon EDIT
 
 		if(echolocation_pulse)
 			emit_echolocation_pulse(user)

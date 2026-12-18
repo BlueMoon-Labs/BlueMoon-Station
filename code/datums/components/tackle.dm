@@ -28,6 +28,8 @@
 	var/min_distance
 	///Потолок броска rollTackle(): 4 и ниже не даёт агрессивного захвата
 	var/max_roll = INFINITY
+	/// The owner of the glove profile (the gloves themselves or MOD gauntlets over them).
+	var/obj/item/tackle_equipment // Bluemoon ADD
 	///The throwdatum we're currently dealing with, if we need it
 	var/datum/thrownthing/tackle
 	///Таймер resetTackle: без deltimer в Destroy его CALLBACK держал бы компонент в SStimer
@@ -49,12 +51,19 @@
 	P.tackling = TRUE
 	reset_timer_id = addtimer(CALLBACK(src, PROC_REF(resetTackle)), base_knockdown, TIMER_STOPPABLE)
 
+/datum/component/tackler/proc/release_tackle_equipment(obj/item/source) // Bluemoon ADD
+	if(tackle_equipment != source)
+		return
+	tackle_equipment = null
+	qdel(src)
+
 /datum/component/tackler/Destroy()
 	var/mob/living/carbon/P = parent
 	to_chat(P, "<span class='notice'>You can no longer tackle.</span>")
 	P.tackling = FALSE
 	deltimer(reset_timer_id)
 	tackle = null // thrownthing живёт в SSthrowing, компоненту его не qdel-ить
+	tackle_equipment = null // Bluemoon ADD
 	return ..()
 
 /datum/component/tackler/RegisterWithParent()
