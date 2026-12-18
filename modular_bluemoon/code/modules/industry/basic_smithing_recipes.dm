@@ -217,6 +217,7 @@
 	category = FORGE_CATEGORY_WEAPON
 	product_type = /obj/item/melee/baton/stunsword/smithed
 	required_form = "billet"
+	forbid_stamina_only = TRUE
 	tier_label = "II"
 	skill_required = 4
 	stacks = list(/obj/item/stack/rods = 1, /obj/item/stack/sheet/metal = 1)
@@ -232,6 +233,7 @@
 	category = FORGE_CATEGORY_UNIQUE
 	product_type = /obj/item/melee/smith/coiled_sword
 	required_form = "blade"
+	forbid_stamina_only = TRUE
 	tier_label = "IV"
 	skill_required = 6
 	ingot_cost = 2

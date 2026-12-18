@@ -321,15 +321,15 @@
 	else
 		. += span_notice("В одной руке бьёт слабо и не вскрывает двери. Возьмите в две руки.")
 
-/obj/item/melee/forge/hammer_axe/afterattack(atom/A, mob/living/user, proximity)
+/obj/item/melee/forge/hammer_axe/on_melee_impact(datum/source, atom/target, mob/living/user)
 	. = ..()
-	if(!proximity || !wielded || IS_STAMCRIT(user))
+	if(!wielded || QDELETED(target))
 		return
-	if(istype(A, /obj/structure/window))
-		var/obj/structure/window/W = A
+	if(istype(target, /obj/structure/window))
+		var/obj/structure/window/W = target
 		W.take_damage(200, BRUTE, MELEE, 0)
-	else if(istype(A, /obj/structure/grille))
-		var/obj/structure/grille/G = A
+	else if(istype(target, /obj/structure/grille))
+		var/obj/structure/grille/G = target
 		G.take_damage(40, BRUTE, MELEE, 0)
 
 /obj/item/melee/forge/knife
@@ -875,6 +875,10 @@
 	if(wearer.GetComponent(/datum/component/tackler))
 		return
 	tackler_component = wearer.AddComponent(/datum/component/tackler, stamina_cost = tackle_stam_cost, base_knockdown = tackle_base_knockdown, range = tackle_range, speed = tackle_speed, skill_mod = tackle_skill_mod, min_distance = tackle_min_distance)
+
+/obj/item/clothing/gloves/forge/Destroy()
+	QDEL_NULL(tackler_component)
+	return ..()
 
 /obj/item/clothing/gloves/forge/dropped(mob/user)
 	. = ..()

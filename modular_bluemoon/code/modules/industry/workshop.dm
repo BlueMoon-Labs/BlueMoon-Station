@@ -15,6 +15,7 @@
 	density = TRUE
 	var/obj/item/melee/forge/stored_weapon
 	var/mob/living/operator
+	var/datum/weakref/operator_ui_ref
 	var/grind_active = FALSE
 	var/grind_progress = 0
 	var/grind_pass = 1
@@ -44,6 +45,7 @@
 		stored_weapon.forceMove(get_turf(src) || src)
 		stored_weapon = null
 	operator = null
+	operator_ui_ref = null
 	return ..()
 
 /obj/structure/forge_grindstone/update_icon_state()
@@ -151,6 +153,7 @@
 			if(stored_weapon == weapon && operator == user)
 				stored_weapon = null
 				operator = null
+				operator_ui_ref = null
 				reset_grind()
 				if(!user.put_in_hands(weapon))
 					weapon.forceMove(get_turf(src) || src)
@@ -178,6 +181,7 @@
 	var/obj/item/melee/forge/weapon = stored_weapon
 	stored_weapon = null
 	operator = null
+	operator_ui_ref = null
 	reset_grind()
 	if(user)
 		if(!user.put_in_hands(weapon))
@@ -312,10 +316,19 @@
 		ui = new(user, src, "ForgeGrindstone", "Точильный станок")
 		if(!ui.open())
 			return FALSE
+	if(operator && operator == user)
+		operator_ui_ref = WEAKREF(ui)
 	return TRUE
 
 /obj/structure/forge_grindstone/ui_close(mob/user, datum/tgui/ui)
+	var/datum/tgui/operator_ui = operator_ui_ref?.resolve()
+	var/closed_operator_ui = operator_ui && operator_ui == ui
+	if(closed_operator_ui)
+		operator_ui_ref = null
 	if(operator && operator != user)
+		if(!closed_operator_ui)
+			return
+		INVOKE_ASYNC(src, PROC_REF(eject_weapon), null)
 		return
 	var/mob/nearby_user = (user && !QDELETED(user) && in_range(src, user)) ? user : null
 	INVOKE_ASYNC(src, PROC_REF(eject_weapon), nearby_user)

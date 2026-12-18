@@ -28,15 +28,16 @@
 	var/forge_tool_upgrade = FALSE
 
 /obj/item/attackby(obj/item/I, mob/user, params)
-	if(istype(I, /obj/item/forge_module))
-		var/obj/item/forge_module/module = I
-		if(module.try_apply(src, user))
-			return TRUE
-		if(..())
-			return TRUE
-		to_chat(user, span_warning("[module] не подходит к [src]."))
-		return TRUE
-	return ..()
+	if(!istype(I, /obj/item/forge_module))
+		return ..()
+	var/obj/item/forge_module/module = I
+	if(module.try_apply(src, user))
+		return STOP_ATTACK_PROC_CHAIN
+	. = ..()
+	if(.)
+		return .
+	to_chat(user, span_warning("[module] не подходит к [src]."))
+	return STOP_ATTACK_PROC_CHAIN
 
 /obj/item/forge_module
 	name = "equipment forge module"

@@ -94,6 +94,8 @@
 /obj/machinery/forge_machine/wash_vat/proc/operator_available()
 	if(!operator || QDELETED(operator))
 		return FALSE
+	if(!operator.client)
+		return FALSE
 	if(operator.stat != CONSCIOUS)
 		return FALSE
 	return in_range(src, operator)

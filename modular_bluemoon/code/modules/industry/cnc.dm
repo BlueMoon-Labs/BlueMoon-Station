@@ -150,6 +150,8 @@
 			continue
 		if(purity_needed > 0 && ingot.purity < purity_needed)
 			continue
+		if(recipe.forbid_stamina_only && ingot.forge_material?.stamina_only)
+			continue
 		if(recipe.required_material_id)
 			if(!ingot.forge_material || ingot.forge_material.id != recipe.required_material_id)
 				continue

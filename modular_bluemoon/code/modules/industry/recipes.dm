@@ -106,6 +106,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	var/obj/item/product_type
 	var/ingot_cost = 1
 	var/required_material_id
+	var/forbid_stamina_only = FALSE
 	var/required_form
 	var/unique = FALSE
 	var/blueprint_required = FALSE
