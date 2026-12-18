@@ -158,6 +158,20 @@
 #define DEFAULT_RIGHT_EYE_STATE		"normal_right_eye"
 #define DEFAULT_NO_EYE_STATE		"no_eye"
 
+//стили моргания, доступные в настройке персонажа
+#define BLINK_STYLE_NORMAL			"normal"
+#define BLINK_STYLE_VERTICAL		"vertical"
+#define BLINK_STYLE_FLICKER			"flicker"
+#define BLINK_STYLE_WINK_LEFT		"wink_left"
+#define BLINK_STYLE_WINK_RIGHT		"wink_right"
+#define BLINK_STYLE_ALTERNATING		"alternating"
+#define BLINK_STYLE_DOUBLE			"double"
+
+//скорость моргания в процентах от базовой
+#define BLINK_SPEED_MIN				50
+#define BLINK_SPEED_NORMAL			100
+#define BLINK_SPEED_MAX				200
+
 //special species definitions
 #define MINIMUM_MUTANT_COLOR	"#000000" //this is how dark players mutant parts and skin can be
 

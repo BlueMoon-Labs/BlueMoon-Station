@@ -38,6 +38,29 @@
 	var/lighting_cutoff = null
 	var/list/color_cutoffs = null
 	var/eye_damaged	= FALSE	//indicates that our eyes are undergoing some level of negative effect
+	/// Могут ли эти глаза моргать вообще (у роботических век нет).
+	var/blink_animation = TRUE
+	/// Включено ли моргание в настройках персонажа.
+	var/blink_enabled = TRUE
+	/// Стиль моргания (BLINK_STYLE_*).
+	var/blink_style = BLINK_STYLE_NORMAL
+	/// Скорость моргания в процентах от базовой.
+	var/blink_speed = BLINK_SPEED_NORMAL
+	/// Цвет век без "#"; пусто - цвет кожи головы.
+	var/eyelid_color = ""
+	/// Синхронно ли моргают оба глаза; при повреждении мозга синхронизация пропадает.
+	var/synchronized_blinking = TRUE
+	/// Абстрактные объекты-веки, через которые проигрывается анимация моргания.
+	var/obj/effect/abstract/eyelid_effect/eyelid_left
+	var/obj/effect/abstract/eyelid_effect/eyelid_right
+	/// Добавлены ли веки в vis_contents владельца.
+	var/eyelids_visible = FALSE
+	/// ID запланированного автоматического моргания.
+	var/blink_timer
+	/// Задержка запланированного моргания, чтобы не перезапускать таймер без причины.
+	var/blink_timer_delay = 0
+	/// Какое веко моргнёт следующим в попеременном стиле.
+	var/alternating_left = TRUE
 
 /obj/item/organ/eyes/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = FALSE)
 	. = ..()
@@ -75,6 +98,7 @@
 	var/mob/living/carbon/C = .
 	if(QDELETED(C))
 		return
+	clear_eyelids(C)
 	switch(eye_damaged)
 		if(BLURRY_VISION_ONE, BLURRY_VISION_TWO)
 			C.clear_fullscreen("eye_damage")
@@ -568,3 +592,192 @@
 #undef BLURRY_VISION_ONE
 #undef BLURRY_VISION_TWO
 #undef BLIND_VISION_THREE
+
+// MARK: Моргание
+
+#define BASE_BLINKING_DELAY 5 SECONDS
+#define RAND_BLINKING_DELAY 1 SECONDS
+#define BLINK_DURATION 0.15 SECONDS
+
+/obj/item/organ/eyes/Destroy()
+	clear_eyelids(owner)
+	QDEL_NULL(eyelid_left)
+	QDEL_NULL(eyelid_right)
+	return ..()
+
+/// Убирает веки из vis_contents и останавливает автоматическое моргание.
+/obj/item/organ/eyes/proc/clear_eyelids(atom/movable/parent)
+	stop_blinking()
+	if(eyelids_visible && !QDELETED(parent))
+		parent.vis_contents -= eyelid_left
+		parent.vis_contents -= eyelid_right
+	eyelids_visible = FALSE
+
+/// Отменяет запланированное автоматическое моргание.
+/obj/item/organ/eyes/proc/stop_blinking()
+	if(blink_timer)
+		deltimer(blink_timer)
+		blink_timer = null
+		// Возвращаем веки в открытое положение, чтобы они не застыли полузакрытыми.
+		if(!isnull(eyelid_left))
+			animate(eyelid_left, alpha = 0, time = 0)
+		if(!isnull(eyelid_right))
+			animate(eyelid_right, alpha = 0, time = 0)
+	blink_timer_delay = 0
+
+/// Интервал между автоматическими морганиями с учётом скорости.
+/obj/item/organ/eyes/proc/blink_interval()
+	var/speed = blink_speed || BLINK_SPEED_NORMAL
+	return max(1, round(BASE_BLINKING_DELAY * BLINK_SPEED_NORMAL / speed))
+
+/// Разрешает ли клиент владельца показывать моргание (клиентская настройка).
+/obj/item/organ/eyes/proc/client_allows_blinking()
+	var/datum/preferences/prefs = owner?.client?.prefs
+	return isnull(prefs) ? TRUE : !!prefs.blink_display
+
+/// Планирует следующее автоматическое моргание, если оно разрешено.
+/obj/item/organ/eyes/proc/ensure_blinking(mob/living/carbon/human/parent)
+	if(QDELETED(parent) || parent != owner || !blink_animation || !blink_enabled || !client_allows_blinking() || HAS_TRAIT(parent, TRAIT_PREVENT_BLINK_LOOPS))
+		stop_blinking()
+		return
+	var/next_delay = blink_interval()
+	if(blink_timer && blink_timer_delay == next_delay)
+		return
+	stop_blinking()
+	blink_timer_delay = next_delay
+	blink_timer = addtimer(CALLBACK(src, PROC_REF(automatic_blink), parent), next_delay, TIMER_STOPPABLE)
+
+/obj/item/organ/eyes/proc/automatic_blink(mob/living/carbon/human/parent)
+	blink_timer = null
+	if(QDELETED(src) || QDELETED(parent) || QDELETED(owner))
+		return
+	blink()
+	ensure_blinking(parent)
+
+/// Анимирует одно веко в выбранном стиле.
+/obj/item/organ/eyes/proc/animate_eyelid_style(obj/effect/abstract/eyelid_effect/eyelid, style, duration = BLINK_DURATION, delay = 0)
+	if(isnull(eyelid))
+		return
+	var/base_y = eyelid.pixel_y
+	animate(eyelid, alpha = 0, time = 0)
+	if(delay)
+		animate(time = delay)
+	switch(style)
+		if(BLINK_STYLE_VERTICAL)
+			animate(alpha = 255, pixel_y = base_y + 1, time = 0)
+			animate(pixel_y = base_y, time = max(1, duration * 0.5))
+			animate(pixel_y = base_y + 1, time = max(1, duration * 0.5))
+			animate(pixel_y = base_y, alpha = 0, time = 0)
+		if(BLINK_STYLE_FLICKER)
+			for(var/i in 1 to 3)
+				animate(alpha = 200, time = 0)
+				animate(alpha = 0, time = max(1, duration * 0.33))
+		if(BLINK_STYLE_DOUBLE)
+			for(var/i in 1 to 2)
+				animate(alpha = 255, time = 0)
+				animate(time = duration)
+				animate(alpha = 0, time = 0)
+		else
+			animate(alpha = 255, time = 0)
+			animate(time = duration)
+			animate(alpha = 0, time = 0)
+
+/// Моргает по текущим настройкам стиля.
+/obj/item/organ/eyes/proc/blink(duration = BLINK_DURATION)
+	if(!blink_enabled || !blink_animation || !client_allows_blinking() || isnull(eyelid_left) || isnull(eyelid_right))
+		return
+	var/brain_loss = owner?.getOrganLoss(ORGAN_SLOT_BRAIN) || 0
+	var/sync_blinking = synchronized_blinking && (brain_loss < BRAIN_DAMAGE_ASYNC_BLINKING)
+	var/delay = sync_blinking ? 0 : rand(0, RAND_BLINKING_DELAY)
+	var/style = blink_style || BLINK_STYLE_NORMAL
+	switch(style)
+		if(BLINK_STYLE_WINK_LEFT)
+			animate_eyelid_style(eyelid_left, BLINK_STYLE_NORMAL, duration)
+			return
+		if(BLINK_STYLE_WINK_RIGHT)
+			animate_eyelid_style(eyelid_right, BLINK_STYLE_NORMAL, duration)
+			return
+		if(BLINK_STYLE_ALTERNATING)
+			alternating_left = !alternating_left
+			animate_eyelid_style(alternating_left ? eyelid_left : eyelid_right, BLINK_STYLE_NORMAL, duration)
+			return
+	// При рассинхронизации одно веко запаздывает.
+	if(prob(50))
+		animate_eyelid_style(eyelid_left, style, duration, delay)
+		animate_eyelid_style(eyelid_right, style, duration)
+	else
+		animate_eyelid_style(eyelid_right, style, duration, delay)
+		animate_eyelid_style(eyelid_left, style, duration)
+
+/// Готовит веки под текущий спрайт глаз и возвращает два relay-оверлея для слоя тела.
+/obj/item/organ/eyes/proc/get_eyelid_overlays(mob/living/carbon/human/parent, mutable_appearance/eye_left, mutable_appearance/eye_right, lid_color)
+	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled || IS_ROBOTIC_ORGAN(src))
+		clear_eyelids(parent)
+		return
+
+	if(isnull(eyelid_left))
+		eyelid_left = new(src)
+		eyelid_right = new(src)
+
+	eyelid_left.icon = eye_left.icon
+	eyelid_left.icon_state = eye_left.icon_state
+	eyelid_left.color = lid_color
+	eyelid_left.pixel_x = eye_left.pixel_x
+	eyelid_left.pixel_y = eye_left.pixel_y
+
+	eyelid_right.icon = eye_right.icon
+	eyelid_right.icon_state = eye_right.icon_state
+	eyelid_right.color = lid_color
+	eyelid_right.pixel_x = eye_right.pixel_x
+	eyelid_right.pixel_y = eye_right.pixel_y
+
+	eyelid_left.render_target = "*[REF(parent)]_eyelid_left"
+	eyelid_right.render_target = "*[REF(parent)]_eyelid_right"
+
+	// Светящиеся глаза не должны просвечивать сквозь закрытое веко.
+	if(has_emissive_part(parent.dna?.features, "eyes"))
+		eyelid_left.update_emissive_blocker(eye_left, parent)
+		eyelid_right.update_emissive_blocker(eye_right, parent)
+	else
+		eyelid_left.update_emissive_blocker(null, parent)
+		eyelid_right.update_emissive_blocker(null, parent)
+
+	if(!eyelids_visible)
+		parent.vis_contents += eyelid_left
+		parent.vis_contents += eyelid_right
+		eyelids_visible = TRUE
+
+	ensure_blinking(parent)
+
+	var/mutable_appearance/left_relay = mutable_appearance(null, layer = -BODY_LAYER + 0.1)
+	left_relay.render_source = eyelid_left.render_target
+	var/mutable_appearance/right_relay = mutable_appearance(null, layer = -BODY_LAYER + 0.1)
+	right_relay.render_source = eyelid_right.render_target
+	return list(left_relay, right_relay)
+
+/// Источник картинки века для relay-оверлеев: сам висит в vis_contents скрытым.
+/obj/effect/abstract/eyelid_effect
+	name = "eyelid"
+	layer = -1000
+	vis_flags = VIS_INHERIT_DIR | VIS_INHERIT_PLANE | VIS_INHERIT_ID
+
+/// Блокер свечения на эмиссивной плоскости: наследует прозрачность века,
+/// поэтому светящиеся глаза гаснут ровно на время закрытия.
+/obj/effect/abstract/eyelid_effect/proc/update_emissive_blocker(mutable_appearance/eye_overlay, atom/offset_spokesman)
+	overlays.Cut()
+	if(isnull(eye_overlay) || isnull(offset_spokesman))
+		return
+	var/mutable_appearance/blocker = new(eye_overlay)
+	blocker.pixel_x = 0
+	blocker.pixel_y = 0
+	blocker.overlays = null
+	blocker.plane = EMISSIVE_PLANE
+	SET_PLANE_EXPLICIT(blocker, EMISSIVE_PLANE, offset_spokesman)
+	blocker.layer = -BODY_LAYER + 0.05
+	blocker.color = GLOB.em_block_color
+	blocker.appearance_flags = (blocker.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
+	overlays += blocker
+
+#undef BASE_BLINKING_DELAY
+#undef RAND_BLINKING_DELAY
+#undef BLINK_DURATION

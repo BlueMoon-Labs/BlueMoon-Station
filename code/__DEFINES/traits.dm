@@ -109,6 +109,8 @@
 #define TRAIT_NEARSIGHT			"nearsighted"
 #define TRAIT_FAT				"fat"
 #define TRAIT_HUSK				"husk"
+/// Запрещает зацикливать анимацию моргания (нужно для ручного моргания).
+#define TRAIT_PREVENT_BLINK_LOOPS "prevent_blink_loops"
 #define TRAIT_NOCLONE			"noclone"
 #define TRAIT_CLUMSY			"clumsy"
 #define TRAIT_CHUNKYFINGERS		"chunkyfingers" //means that you can't use weapons with normal trigger guards.

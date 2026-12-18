@@ -10,10 +10,46 @@
 	key_third_person = "blinks"
 	message = "моргает."
 
+/datum/emote/sound/human/carbon/blink/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE)
+	if(iscarbon(user))
+		var/mob/living/carbon/carbon = user
+		var/obj/item/organ/eyes/eyes = carbon.getorganslot(ORGAN_SLOT_EYES)
+		if(eyes && (!eyes.blink_enabled || !eyes.blink_animation))
+			return FALSE
+	return ..()
+
+/datum/emote/sound/human/carbon/blink/run_emote(mob/user, params, type_override, intentional = FALSE, message_override = null)
+	. = ..()
+	if(!. || !ishuman(user))
+		return
+	var/mob/living/carbon/human/human = user
+	var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+	if(eyes)
+		eyes.blink()
+
 /datum/emote/sound/human/carbon/blink_r
 	name = "Быстро Моргать"
 	key = "blink3"
 	message = "быстро моргает."
+
+/datum/emote/sound/human/carbon/blink_r/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE)
+	if(iscarbon(user))
+		var/mob/living/carbon/carbon = user
+		var/obj/item/organ/eyes/eyes = carbon.getorganslot(ORGAN_SLOT_EYES)
+		if(eyes && (!eyes.blink_enabled || !eyes.blink_animation))
+			return FALSE
+	return ..()
+
+/datum/emote/sound/human/carbon/blink_r/run_emote(mob/user, params, type_override, intentional = FALSE, message_override = null)
+	. = ..()
+	if(!. || !ishuman(user))
+		return
+	var/mob/living/carbon/human/human = user
+	var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+	if(!eyes)
+		return
+	for(var/i in 1 to 5)
+		addtimer(CALLBACK(eyes, TYPE_PROC_REF(/obj/item/organ/eyes, blink), 0.1 SECONDS), i * 0.2 SECONDS)
 
 /datum/emote/sound/human/clap
 	echolocation_pulse = TRUE
