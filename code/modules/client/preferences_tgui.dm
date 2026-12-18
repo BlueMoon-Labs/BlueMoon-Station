@@ -234,6 +234,7 @@
 	.["view_pixelshift"] = view_pixelshift
 	.["lighting_blur"] = lighting_blur
 	.["visibility_fade"] = visibility_fade
+	.["visibility_transition"] = visibility_transition
 	.["multiz_performance"] = multiz_performance
 	.["lighting_brightness"] = lighting_brightness
 	.["lighting_lamp_brightness"] = lighting_lamp_brightness
@@ -761,6 +762,14 @@
 						return TRUE
 					visibility_fade = value
 					dirty_var = "visibility_fade"
+					user.hud_used?.refresh_plane_backdrops(user, list(BLACKNESS_PLANE))
+				if("visibility_transition")
+					if(user.client.prefs != src || !isnum(value) || value != sanitize_integer(value, 0, VISIBILITY_TRANSITION_MAX, null))
+						return FALSE
+					if(visibility_transition == value)
+						return TRUE
+					visibility_transition = value
+					dirty_var = "visibility_transition"
 					user.hud_used?.refresh_plane_backdrops(user, list(BLACKNESS_PLANE))
 				if("lighting_brightness")
 					lighting_brightness = clamp(text2num(value), LIGHTING_BRIGHTNESS_MIN, LIGHTING_BRIGHTNESS_MAX)

@@ -418,9 +418,10 @@
 	allocated += prefs
 	viewer.mock_client = new /datum/client_interface()
 	viewer.mock_client.prefs = prefs
-	var/atom/movable/screen/plane_master/mask = group.get_plane(BLACKNESS_PLANE)
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
 	TEST_ASSERT_NOTNULL(mask, "У нулевой плоскости BYOND нет мастера черноты")
 	prefs.visibility_fade = VISIBILITY_FADE_MAX
+	prefs.visibility_transition = 0
 	mask.refresh_backdrop(viewer)
 	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Движок не рисует скрытые тайлы на нулевой плоскости")
 	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_blur"), "На плоскости BYOND нет размытия")
@@ -432,12 +433,17 @@
 	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота закрывает термальное зрение")
 	viewer.update_sight()
 
+	prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	mask.refresh_backdrop(viewer)
 	for(var/eye_offset in list(0, SSmapping.max_plane_offset, 0))
 		group.apply_viewer_offset(eye_offset, SSmapping.max_plane_offset, MULTIZ_PERFORMANCE_DISABLE, 1)
 		var/world_plane = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, eye_offset)
 		var/atom/movable/screen/render_plane_relay/shadow = mask.get_relay_to(world_plane)
 		TEST_ASSERT_NOTNULL(shadow, "Затемнение не дошло до этажа [eye_offset]")
 		TEST_ASSERT_EQUAL(shadow.render_source, mask.render_target, "Для тени нужен вывод нулевой плоскости")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_step"], "На новом этаже отсутствует переход")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_blur"], "Переход отключил размытие")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_cover"], "Переход не закрывает скрытые движком тайлы")
 		TEST_ASSERT_EQUAL(length(mask.relays), 1, "Затемнение осталось на нескольких этажах")
 		TEST_ASSERT_EQUAL(shadow.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Тень перехватывает клики")
 		var/atom/movable/screen/plane_master/chat = group.get_plane(GET_NEW_PLANE(CHAT_PLANE, eye_offset))
@@ -448,6 +454,37 @@
 
 	prefs.visibility_fade = 0
 	mask.refresh_backdrop(viewer)
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Отключение размытия выключило анимацию")
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/finish = get_step(start, NORTH)
+	allocate(/obj/effect/ai_unit_test_opaque_blocker, get_step(start, EAST))
+	viewer.forceMove(start)
+	viewer.forceMove(finish)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	var/image/first_mask = mask.step_mask
+	TEST_ASSERT_NOTNULL(first_mask, "Шаг у стены не вызвал переход")
+	TEST_ASSERT(length(first_mask.overlays), "Маска шага у стены пуста")
+	TEST_ASSERT_EQUAL(first_mask.plane, VISIBILITY_TRANSITION_PLANE, "Маска шага попала на карту")
+	var/list/opened = list()
+	for(var/mutable_appearance/patch as anything in first_mask.overlays)
+		if(patch.color == COLOR_BLACK)
+			opened += locate(finish.x + patch.pixel_x / PIXELS, finish.y + patch.pixel_y / PIXELS, finish.z)
+	TEST_ASSERT(length(opened), "За углом не открылись новые тайлы")
+	viewer.forceMove(start)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
+	TEST_ASSERT_EQUAL(mask.step_mask, first_mask, "Для каждого шага создаётся новый объект")
+	TEST_ASSERT_EQUAL(mask.step_mask.loc, start, "После возврата осталась маска прошлого шага")
+	for(var/mutable_appearance/patch as anything in mask.step_mask.overlays)
+		if(patch.color != COLOR_BLACK)
+			opened -= locate(start.x + patch.pixel_x / PIXELS, start.y + patch.pixel_y / PIXELS, start.z)
+	TEST_ASSERT(!length(opened), "Обратный шаг не затемнил открывшиеся тайлы")
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT_NULL(mask.step_mask, "Не убрана маска движения")
+	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
+	viewer.forceMove(finish)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	TEST_ASSERT_NULL(mask.step_mask, "Отключённый переход обрабатывает шаги")
 	viewer.update_sight()
 	viewer.mock_client = null
 	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")

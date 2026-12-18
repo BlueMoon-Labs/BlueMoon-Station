@@ -30,6 +30,19 @@ test.each([
   ]);
 });
 
+test.each([
+  [0, 'Выключено', '200 мс', 4],
+  [2, '100 мс', 'Выключено', 0],
+])('время перехода при уровне %i меняется и без размытия границ', (level, current, next, value) => {
+  const topic = renderWith({ visibility_transition: level, visibility_fade: 0, lighting_quality: 0 });
+  const row = screen.getByText('Плавность изменения видимости').closest<HTMLElement>('.GamePreferences__row')!;
+  fireEvent.click(within(row).getByText(current));
+  fireEvent.click(within(row).getByText(next));
+  expect(sentActs(topic, 'set_gfx_val').map(message => JSON.parse(message.payload))).toEqual([
+    { flag: 'visibility_transition', value },
+  ]);
+});
+
 test('пример реплики отправляет действие, когда персонаж на карте', () => {
   const topic = renderWith({ runechat_font: 0, runechat_preview_available: true });
   const button = screen.getByText('Показать пример').closest('.Button');
