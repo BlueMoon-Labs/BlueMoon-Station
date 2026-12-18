@@ -229,6 +229,20 @@ function bm_show_invite(text) {
   });
 }
 
+function bm_clear_admin_media() {
+  var bg = document.getElementById('bm-bg');
+  if (!bg) return;
+  if (bg.tagName === 'VIDEO' || bg.tagName === 'IFRAME') {
+    if (bg.tagName === 'VIDEO' && bg.pause) bg.pause();
+    bg.removeAttribute('src');
+    var img = document.createElement('img');
+    img.id = 'bm-bg'; img.className = 'bg'; img.alt = '';
+    bg.parentNode.replaceChild(img, bg);
+    bm_show_volume_panel(null);
+    _bm_video_confirm_dismiss();
+  }
+}
+
 function bm_set_background(data) {
   var bg = document.getElementById('bm-bg');
   if (!bg) return;
@@ -376,6 +390,13 @@ function bmVideoMute() {
 }
 
 // === АУДИО-ПЛЕЕР ===
+function _bm_set_audio_playing(playing) {
+  _bm_audio_playing = !!playing;
+  var vinyl = document.getElementById('bm-vinyl');
+  if (vinyl) vinyl.classList.toggle('playing', _bm_audio_playing);
+  var btn = document.getElementById('bm-btn-play');
+  if (btn) btn.innerHTML = _bm_audio_playing ? '&#9646;&#9646;' : '&#9654;';
+}
 function bm_load_audio(url) {
   var audio = document.getElementById('bm-audio');
   if (!audio || !url || url === 'null') return;
@@ -384,39 +405,61 @@ function bm_load_audio(url) {
   var sl = document.getElementById('bm-audio-vol');
   if (sl) sl.value = _bm_audio_muted ? 0 : _bm_audio_vol;
   var p = audio.play();
-  if (p) p.then(function() {
-    _bm_audio_playing = true;
-    var btn = document.getElementById('bm-btn-play');
-    if (btn) btn.innerHTML = '&#9646;&#9646;';
-  }).catch(function() {
-    document.addEventListener('click', function _ap() {
-      var p2 = audio.play();
-      if (p2) p2.then(function() {
-        _bm_audio_playing = true;
-        var btn = document.getElementById('bm-btn-play');
-        if (btn) btn.innerHTML = '&#9646;&#9646;';
-      });
-    }, { once: true });
-  });
+  if (p && p.then) {
+    p.then(function() {
+      _bm_set_audio_playing(true);
+    }).catch(function() {
+      _bm_set_audio_playing(false);
+      document.addEventListener('click', function _ap() {
+        var p2 = audio.play();
+        if (p2 && p2.then) p2.then(function() {
+          _bm_set_audio_playing(true);
+        }).catch(function() {
+          _bm_set_audio_playing(false);
+        });
+        else _bm_set_audio_playing(true);
+      }, { once: true });
+    });
+  } else {
+    _bm_set_audio_playing(true);
+  }
 }
 function bm_set_audio_track(name) {
   var trel = document.getElementById('bm-audio-track');
   if (trel) trel.textContent = name || 'lobby music';
 }
+function bm_set_audio_artist(name) {
+  var arel = document.getElementById('bm-audio-artist');
+  if (arel) arel.textContent = name || '';
+}
+function bm_set_audio_cover(url) {
+  var img = document.getElementById('bm-album-cover');
+  var sleeve = document.getElementById('bm-album-sleeve');
+  if (!img || !sleeve) return;
+  sleeve.classList.remove('has-cover');
+  if (!url || url === 'null') {
+    img.removeAttribute('src');
+    return;
+  }
+  img.onload = function() { sleeve.classList.add('has-cover'); };
+  img.onerror = function() { sleeve.classList.remove('has-cover'); };
+  img.src = url;
+  if (img.complete && img.naturalWidth) sleeve.classList.add('has-cover');
+}
 function bmAudioPlay() {
   var audio = document.getElementById('bm-audio');
-  var btn   = document.getElementById('bm-btn-play');
   if (!audio || !audio.src || audio.src === window.location.href) return;
   if (_bm_audio_playing) {
-    audio.pause(); _bm_audio_playing = false; if (btn) btn.innerHTML = '&#9654;';
+    audio.pause();
+    _bm_set_audio_playing(false);
   } else {
     var p = audio.play();
-    if (p) p.then(function() {
-      _bm_audio_playing = true; if (btn) btn.innerHTML = '&#9646;&#9646;';
+    if (p && p.then) p.then(function() {
+      _bm_set_audio_playing(true);
     }).catch(function() {
-      _bm_audio_playing = false; if (btn) btn.innerHTML = '&#9654;';
+      _bm_set_audio_playing(false);
     });
-    else { _bm_audio_playing = true; if (btn) btn.innerHTML = '&#9646;&#9646;'; }
+    else _bm_set_audio_playing(true);
   }
 }
 function bmAudioVolume(val) {

@@ -5,6 +5,7 @@ import {
   Box,
   Button,
   Dropdown,
+  Icon,
   Input,
   Knob,
   LabeledList,
@@ -15,12 +16,104 @@ import {
 } from '../components';
 import { Window } from '../layouts';
 
+const JukeboxPlayer = (props) => {
+  const {
+    active,
+    track_selected,
+    track_title,
+    track_artist,
+    track_cover,
+    track_length,
+    has_access,
+    is_emagged,
+    volume,
+    act,
+  } = props;
+  return (
+    <Stack align="center">
+      <Stack.Item>
+        <Box className={`Jukebox__album${active ? ' Jukebox__album--playing' : ''}`}>
+          <Box className="Jukebox__sleeve">
+            {track_cover ? (
+              <img src={track_cover} alt="" />
+            ) : (
+              <Icon name="music" size={2} />
+            )}
+          </Box>
+          <Box
+            className={`Jukebox__vinyl${has_access ? ' Jukebox__vinyl--clickable' : ''}`}
+            title={has_access
+              ? (active ? 'Нажмите, чтобы остановить' : 'Нажмите, чтобы включить')
+              : undefined}
+            onClick={has_access ? () => act('toggle') : undefined}>
+            <Box className="Jukebox__vinyl-disc" />
+          </Box>
+        </Box>
+      </Stack.Item>
+      <Stack.Item>
+        <LabeledList>
+          <LabeledList.Item label="Текущий трек">
+            {track_title || track_selected || 'Трек не выбран'}
+          </LabeledList.Item>
+          {!!track_artist && (
+            <LabeledList.Item label="Исполнитель">
+              {track_artist}
+            </LabeledList.Item>
+          )}
+          <LabeledList.Item label="Продолжительность">
+            {track_length || 'Трек не выбран'}
+          </LabeledList.Item>
+        </LabeledList>
+      </Stack.Item>
+      <Stack.Item grow />
+      <Stack.Item>
+        <Box textAlign="center">
+          <Knob
+            size={2.4}
+            color={volume > 750 ? 'red' : 'green'}
+            value={volume}
+            unit="%"
+            minValue={0}
+            maxValue={is_emagged ? 1000 : 100}
+            step={1}
+            disabled={!has_access}
+            onDrag={(e, value) => act('set_volume', { volume: value })}
+          />
+          <Box>
+            <Button
+              color="transparent"
+              icon="undo"
+              disabled={!has_access}
+              onClick={() => act('set_volume', { volume: 'reset' })}
+            />
+            <Button
+              color="transparent"
+              icon="fast-backward"
+              disabled={!has_access}
+              onClick={() => act('set_volume', { volume: 'min' })}
+            />
+            <Button
+              color="transparent"
+              icon="fast-forward"
+              disabled={!has_access}
+              onClick={() => act('set_volume', { volume: 'max' })}
+            />
+          </Box>
+        </Box>
+      </Stack.Item>
+    </Stack>
+  );
+};
+
 export const Jukebox = (props) => {
   const { act, data, config } = useBackend();
 
   const {
     active,
     track_selected,
+    track_title,
+    track_artist,
+    track_cover,
     track_length,
     volume,
     is_emagged,
@@ -147,54 +240,18 @@ export const Jukebox = (props) => {
             />
           </Box>
         }>
-          <Stack>
-            <Stack.Item>
-              <LabeledList>
-                <LabeledList.Item label="Текущий трек">
-                  {track_selected || 'Трек не выбран'}
-                </LabeledList.Item>
-                <LabeledList.Item label="Продолжительность">
-                  {track_length || 'Трек не выбран'}
-                </LabeledList.Item>
-              </LabeledList>
-            </Stack.Item>
-            <Stack.Item grow />
-            <Stack.Item>
-              <Box textAlign="center">
-                <Knob
-                  size={2.4}
-                  color={volume > 750 ? 'red' : 'green'}
-                  value={volume}
-                  unit="%"
-                  minValue={0}
-                  maxValue={is_emagged ? 1000 : 100}
-                  step={1}
-                  disabled={!has_access}
-                  onDrag={(e, value) => act('set_volume', { volume: value })}
-                />
-                <Box>
-                  <Button
-                    color="transparent"
-                    icon="undo"
-                    disabled={!has_access}
-                    onClick={() => act('set_volume', { volume: 'reset' })}
-                  />
-                  <Button
-                    color="transparent"
-                    icon="fast-backward"
-                    disabled={!has_access}
-                    onClick={() => act('set_volume', { volume: 'min' })}
-                  />
-                  <Button
-                    color="transparent"
-                    icon="fast-forward"
-                    disabled={!has_access}
-                    onClick={() => act('set_volume', { volume: 'max' })}
-                  />
-                </Box>
-              </Box>
-            </Stack.Item>
-          </Stack>
+          <JukeboxPlayer
+            active={active}
+            track_selected={track_selected}
+            track_title={track_title}
+            track_artist={track_artist}
+            track_cover={track_cover}
+            track_length={track_length}
+            has_access={has_access}
+            is_emagged={is_emagged}
+            volume={volume}
+            act={act}
+          />
           <LabeledList>
             <LabeledList.Item label="Цена добавления в очередь">
               {has_access ? 'Бесплатно' : `${cost_for_play} CR`}
