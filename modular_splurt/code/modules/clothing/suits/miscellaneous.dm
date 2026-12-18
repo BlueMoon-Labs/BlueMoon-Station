@@ -194,7 +194,6 @@
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "corpus"
 	body_parts_covered = HEAD
-	mutantrace_variation = STYLE_MUZZLE
 	flags_inv = HIDEHAIR|HIDEEARS|HIDEFACIALHAIR|HIDEFACE|HIDEMASK|HIDESNOUT|HIDENECK //hide your ugly face with this one simple trick!
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
