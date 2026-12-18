@@ -334,8 +334,8 @@ GLOBAL_LIST_INIT(antag_training_blocked_uplink_items, list(
 /// Аплинк полигона: весь магазин без порога по онлайну, без покупок, зовущих призраков, без записей под ckey и статистики раунда.
 /datum/component/uplink/antag_training
 
-/datum/component/uplink/antag_training/Initialize(_owner, _lockable = TRUE, _enabled = FALSE, uplink_flag = UPLINK_TRAITORS, starting_tc = TELECRYSTALS_DEFAULT, syndicate = FALSE)
-	. = ..(null, _lockable, _enabled, uplink_flag, starting_tc, syndicate)
+/datum/component/uplink/antag_training/Initialize(_owner, _lockable = TRUE, _enabled = FALSE, uplink_flag = UPLINK_TRAITORS, starting_tc = TELECRYSTALS_DEFAULT, syndicate = FALSE, _allow_restricted = TRUE, _requires_renegade = FALSE)
+	. = ..(null, _lockable, _enabled, uplink_flag, starting_tc, syndicate, _allow_restricted, _requires_renegade)
 	if(. == COMPONENT_INCOMPATIBLE)
 		return
 	purchase_log = new(null, src)

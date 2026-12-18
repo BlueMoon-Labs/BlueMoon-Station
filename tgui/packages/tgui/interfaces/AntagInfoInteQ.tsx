@@ -39,6 +39,7 @@ type Info = {
   intro: string;
   code: string;
   has_uplink: BooleanLike;
+  show_codewords?: BooleanLike;
   uplink_intro: string;
   uplink_unlock_info: string;
   objectives: Objective[];
@@ -54,10 +55,10 @@ export const ObjectivePrintout = (props) => {
   return (
     <Stack vertical>
       <Stack.Item bold>
-        Your current objectives:
+        Текущие цели:
       </Stack.Item>
       <Stack.Item>
-        {!objectives && "None!"
+        {!objectives && 'Нет целей.'
         || objectives.map(objective => (
           <Stack.Item key={objective.count}>
             #{objective.count}: {objective.explanation}
@@ -101,7 +102,7 @@ const IntroductionSection = (props) => {
     intro,
   } = data;
   return (
-    <Section fill title="Intro" scrollable>
+    <Section fill title="Вводная" scrollable>
       <Stack vertical fill>
         <Stack.Item fontSize="25px">
           {intro}
@@ -123,16 +124,16 @@ const EmployerSection = (props) => {
   return (
     <Section
       fill
-      title="Employer"
+      title="Штаб InteQ"
       scrollable
       buttons={
         <Button
           icon="hammer"
           tooltip={multiline`
-            This is a gameplay suggestion for bored traitors.
-            You don't have to follow it... kinda like spacelaw!`}
+            Это дополнительные рекомендации по отыгрышу.
+            Их соблюдение не обязательно.`}
           tooltipPosition="bottom-start">
-          Policy
+          Инструкции
         </Button>
       }>
       <Stack vertical fill>
@@ -140,7 +141,7 @@ const EmployerSection = (props) => {
           <Stack vertical>
             <Stack.Item>
               <span style={allystyle}>
-                Your allegiances:<br />
+                Ваша принадлежность:<br />
               </span>
               <BlockQuote>
                 {allies}
@@ -149,7 +150,7 @@ const EmployerSection = (props) => {
             <Stack.Divider />
             <Stack.Item>
               <span style={goalstyle}>
-                Employer thoughts:<br />
+                Приказ штаба:<br />
               </span>
               <BlockQuote>
                 {goal}
@@ -172,13 +173,13 @@ const UplinkSection = (props) => {
   } = data;
   return (
     <Section
-      title="Uplink"
+      title="Аплинк"
       mb={!has_uplink && -1}>
       <Stack fill>
         {!has_uplink && (
           <Dimmer>
             <Stack.Item fontSize="18px">
-              Your Uplink in your backpack.
+              Аплинк пока не найден.
             </Stack.Item>
           </Dimmer>
         ) || (
@@ -208,17 +209,15 @@ const CodewordsSection = (props) => {
     responses,
   } = data;
   return (
-    <Section title="Codewords">
+    <Section title="Кодовые слова">
       <Stack fill>
         <Stack.Item grow basis={0}>
           <BlockQuote>
-            Due to the current circumstances in the Blue Moon Sector,
-            only we are capable of destroying the alliance
-            between the NT and the Syndicate.
-            Good luck, Agent, and remember: Kudos to Admiral Brown!.
+            В нынешней ситуации в секторе «Голубая Луна» только мы способны
+            разрушить союз НТ и Синдиката. Удачи, оперативник. Адмирал Браун
+            рассчитывает на вас.
             <span style={badstyle}>
-              &ensp;You have memorized the codewords, allowing you
-              to recognise them when heard.
+            &ensp;Вы знаете кодовые фразы и сможете узнать их в разговоре.
             </span>
           </BlockQuote>
         </Stack.Item>
@@ -226,13 +225,13 @@ const CodewordsSection = (props) => {
         <Stack.Item grow basis={0}>
           <Stack vertical>
             <Stack.Item>
-              Code Phrases:
+              Кодовые фразы:
             </Stack.Item>
             <Stack.Item bold textColor="blue">
               {phrases}
             </Stack.Item>
             <Stack.Item>
-              Code Responses:
+              Ответы:
             </Stack.Item>
             <Stack.Item bold textColor="red">
               {responses}
@@ -246,6 +245,7 @@ const CodewordsSection = (props) => {
 
 export const AntagInfoInteQ = (props) => {
   const { data } = useBackend<Info>();
+  const { show_codewords } = data;
   return (
     <Window
       width={620}
@@ -266,9 +266,11 @@ export const AntagInfoInteQ = (props) => {
           <Stack.Item>
             <UplinkSection />
           </Stack.Item>
-          <Stack.Item>
-            <CodewordsSection />
-          </Stack.Item>
+          {!!(show_codewords ?? 1) && (
+            <Stack.Item>
+              <CodewordsSection />
+            </Stack.Item>
+          )}
         </Stack>
       </Window.Content>
     </Window>

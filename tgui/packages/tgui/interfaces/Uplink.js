@@ -44,7 +44,7 @@ export const Uplink = () => {
                   act('traitor_reputation_action', { subaction: 'menu_dossier' });
                   setShowDossier(true);
                 }}
-                content="Досье InteQ" />
+                content="Досье Renegade" />
             </Stack.Item>
           </Stack>
         )}
@@ -93,20 +93,6 @@ const ReputationPerks = (props) => {
 
   return (
     <Box>
-      <PerkRow icon="comments" title="Связь агентуры">
-        <Stack align="center">
-          <Stack.Item grow>
-            <Box color="label" fontSize="11px">Защищённый канал с другими агентами InteQ.</Box>
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              icon="comments"
-              color="teal"
-              onClick={() => act('traitor_reputation_action', { subaction: 'open_agent_chat' })}
-              content="Открыть чат" />
-          </Stack.Item>
-        </Stack>
-      </PerkRow>
       {!!perks.comms_blackout && (
         <PerkRow icon="tower-broadcast" title="Отключение связи">
           <Stack align="center">
@@ -210,10 +196,52 @@ const ReputationPerks = (props) => {
   );
 };
 
+const FinalMissionTab = (props) => {
+  const { unlocked, selected, onSelect } = props;
+  if (!unlocked) {
+    return null;
+  }
+  return (
+    <Stack.Item>
+      <Button
+        selected={selected}
+        icon="flag"
+        onClick={onSelect}
+        content="Последняя миссия" />
+    </Stack.Item>
+  );
+};
+
+const FinalMissionPanel = (props) => {
+  const { unlocked, selected, mission } = props;
+  if (!unlocked || !selected) {
+    return null;
+  }
+  return (
+    <Section title="Последняя миссия">
+      <Box className="UplinkFinalMission" p={1}>
+        <Box className="UplinkFinalMission__stamp">ДОСЬЕ РАССЕКРЕЧЕНО · ДОСТУП ПОДТВЕРЖДЁН</Box>
+        {mission ? (
+          <>
+            <Box className="UplinkFinalMission__title" bold fontSize="14px" mb={0.5}>
+              {mission.title}
+            </Box>
+            <Box color="label">{mission.description}</Box>
+          </>
+        ) : (
+          <NoticeBox>Финальное задание ещё не назначено.</NoticeBox>
+        )}
+      </Box>
+    </Section>
+  );
+};
+
 const ReputationDossier = (props) => {
   const { profile, act } = props;
   const contracts = profile?.contracts || [];
   const contractPool = profile?.contract_pool || [];
+  const finalMission = profile?.final_mission;
+  const finalMissionUnlocked = !!profile?.final_mission_unlocked;
   const reputation = profile?.reputation || 0;
   const currentThreshold = profile?.current_threshold || 0;
   const nextThreshold = profile?.next_threshold || 0;
@@ -308,6 +336,13 @@ const ReputationDossier = (props) => {
             onClick={() => setTab('perks')}
             content="Способности" />
         </Stack.Item>
+        <FinalMissionTab
+          unlocked={finalMissionUnlocked}
+          selected={tab === 'final'}
+          onSelect={() => {
+            act('traitor_reputation_action', { subaction: 'activate_final_mission' });
+            setTab('final');
+          }} />
       </Stack>
 
       {/* Вкладка: Контракты */}
@@ -504,10 +539,14 @@ const ReputationDossier = (props) => {
 
       {/* Вкладка: Способности */}
       {tab === 'perks' && (
-        <Section title="Способности InteQ">
+        <Section title="Способности Renegade">
           <ReputationPerks profile={profile} act={act} />
         </Section>
       )}
+      <FinalMissionPanel
+        unlocked={finalMissionUnlocked}
+        selected={tab === 'final'}
+        mission={finalMission} />
     </Stack>
   );
 };

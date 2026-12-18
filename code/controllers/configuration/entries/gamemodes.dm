@@ -91,8 +91,12 @@
 	min_val = 1
 
 /datum/config_entry/number/traitor_objectives_amount
-	default = 4
+	default = 2
 	min_val = 0
+
+/datum/config_entry/number/inteq_renegade_objectives_amount
+	default = 4
+	min_val = 4
 
 /datum/config_entry/flag/protect_roles_from_antagonist	//If security and such can be traitor/cult/other
 

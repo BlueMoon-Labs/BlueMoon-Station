@@ -12,14 +12,12 @@
 	var/give_objectives = TRUE
 	var/should_give_codewords = TRUE
 	var/should_equip = TRUE
-	var/should_have_reputation_system = TRUE
 
 	///special datum about what kind of employer the trator has
 	var/datum/traitor_class/traitor_kind
 
 	///reference to the uplink this traitor was given, if they were.
 	var/datum/component/uplink/uplink
-	var/datum/traitor_reputation_system/reputation_system
 
 	var/datum/contractor_hub/contractor_hub
 	/// Экономическое задание уже заменено на обычное: второй замены и новых экономических заданий не будет
@@ -79,8 +77,6 @@
 	assign_traitor_kind()
 	finalize_traitor()
 	uplink = owner.find_syndicate_uplink()
-	if(should_have_reputation_system && !istype(src, /datum/antagonist/traitor/training))
-		reputation_system = new(src)
 	return ..()
 
 /// Класс по весам раунда и учёт в режиме; учебный подтип ставит выбранный класс без учёта.
@@ -98,19 +94,10 @@
 /datum/antagonist/traitor/on_removal()
 	if(!silent && owner.current)
 		to_chat(owner.current,span_userdanger("You are no longer the [job_rank]!"))
-	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
-		pvp_objective.release_dossier_reservation()
 	//Remove malf powers.
 	traitor_kind.on_removal(src)
 	SSticker.mode.traitors -= owner
 	owner.special_role = null
-	QDEL_NULL(reputation_system)
-	return ..()
-
-/datum/antagonist/traitor/Destroy()
-	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
-		pvp_objective.release_dossier_reservation()
-	QDEL_NULL(reputation_system)
 	return ..()
 
 /datum/antagonist/traitor/proc/handle_hearing(datum/source, list/hearing_args)

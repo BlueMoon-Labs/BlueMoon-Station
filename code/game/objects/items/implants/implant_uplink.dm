@@ -11,7 +11,7 @@
 
 /obj/item/implant/uplink/Initialize(mapload, _owner)
 	. = ..()
-	AddComponent(uplink_type, _owner, TRUE, FALSE, null, starting_tc)
+	AddComponent(uplink_type, _owner, TRUE, FALSE, uplink_flag || UPLINK_TRAITORS, starting_tc)
 
 /obj/item/implanter/uplink
 	name = "Implanter (uplink)"

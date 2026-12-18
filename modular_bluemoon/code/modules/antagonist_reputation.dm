@@ -1,4 +1,5 @@
 #define TRAITOR_REPUTATION_BASE_TC_CHANCE 50
+#define TRAITOR_REPUTATION_CONTRACT_REWARD_DIVISOR 3
 
 /datum/traitor_reputation_contract
 	var/contract_id
@@ -47,6 +48,365 @@ GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_messages)
 GLOBAL_LIST_EMPTY(traitor_reputation_agent_chat_members)
 GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
+
+/datum/action/innate/inteq_renegade_ability
+	check_flags = AB_CHECK_CONSCIOUS
+	icon_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
+	var/ability_branch
+	var/ability_threshold = 150
+
+/datum/action/innate/inteq_renegade_ability/Activate()
+	if(owner)
+		to_chat(owner, span_notice("Эта способность пока не реализована."))
+
+/datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown
+	name = "Отключение АПЦ"
+	desc = "Заготовка способности ветки «Скрытность»: временно отключает выбранный АПЦ."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+
+/datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps
+	name = "Бесшумный шаг"
+	desc = "Заготовка способности ветки «Скрытность» уровня 300, вдохновлённая имплантом бесшумного передвижения."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision
+	name = "Тепловое зрение"
+	desc = "Заготовка способности ветки «Скрытность» уровня 300, вдохновлённая имплантом термального зрения."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/stealth/area_blackout
+	name = "Затемнение зоны"
+	desc = "Заготовка способности ветки «Скрытность»: временно отключает свет в выбранной зоне."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
+	name = "Камуфляжный кокон"
+	desc = "Заготовка способности ветки «Скрытность» уровня 600, вдохновлённая стелс-имплантом."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/stealth/warp_recall
+	name = "Возвратный скачок"
+	desc = "Заготовка способности ветки «Скрытность» уровня 600, вдохновлённая варп-имплантом."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/stealth/xray_vision
+	name = "Рентгеновское зрение"
+	desc = "Заготовка способности ветки «Скрытность» уровня 1000, вдохновлённая имплантом рентгеновского зрения."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 1000
+
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite
+	name = "Оптический комплекс"
+	desc = "Заготовка способности ветки «Скрытность» уровня 1000, вдохновлённая имплантом военной оптики."
+	button_icon_state = "ash_shift"
+	ability_branch = "stealth"
+	ability_threshold = 1000
+
+/datum/action/innate/inteq_renegade_ability/deception/fake_mindshield
+	name = "Поддельный майндшилд"
+	desc = "Заготовка способности ветки «Афера»: временно имитирует наличие майндшилда."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+
+/datum/action/innate/inteq_renegade_ability/deception/freedom_pulse
+	name = "Срыв захвата"
+	desc = "Заготовка способности ветки «Афера» уровня 300, вдохновлённая имплантом освобождения."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/deception/hidden_storage
+	name = "Скрытое хранилище"
+	desc = "Заготовка способности ветки «Афера» уровня 300, вдохновлённая имплантом хранилища."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/deception/door_access
+	name = "Обход проверки доступа"
+	desc = "Заготовка способности ветки «Афера»: открывает соседнюю дверь без проверки доступа."
+	button_icon_state = "rune_shatter"
+	ability_branch = "deception"
+
+/datum/action/innate/inteq_renegade_ability/deception/internal_radio
+	name = "Внутреннее радио"
+	desc = "Заготовка способности ветки «Афера» уровня 600, вдохновлённая имплантом внутренней связи."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal
+	name = "Сигнал напарнику"
+	desc = "Заготовка способности ветки «Афера» уровня 600, вдохновлённая имплантом сигнала о гибели."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver
+	name = "Биоморфная печень"
+	desc = "Заготовка способности ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 1000
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
+	name = "Биоморфные лёгкие"
+	desc = "Заготовка способности ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
+	button_icon_state = "mansus_speech"
+	ability_branch = "deception"
+	ability_threshold = 1000
+
+/datum/action/innate/inteq_renegade_ability/assault/dual_wield
+	name = "Одновременный выстрел"
+	desc = "Заготовка способности ветки «Штурм»: одновременно стреляет из двух одноручных стволов."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+
+/datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
+	name = "Адреналиновый рывок"
+	desc = "Заготовка способности ветки «Штурм» уровня 300, вдохновлённая адреналиновым имплантом."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/assault/reinforced_jump
+	name = "Усиленный прыжок"
+	desc = "Заготовка способности ветки «Штурм» уровня 300, вдохновлённая имплантом усиленных сухожилий."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 300
+
+/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant
+	name = "Боевой стимулятор"
+	desc = "Заготовка способности ветки «Штурм»: постепенно восстанавливает здоровье и выносливость."
+	button_icon_state = "mansus_speech"
+	ability_branch = "assault"
+
+/datum/action/innate/inteq_renegade_ability/assault/mantis_blade
+	name = "Клинок богомола"
+	desc = "Заготовка способности ветки «Штурм» уровня 600, вдохновлённая имплантом клинка."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/assault/monowire
+	name = "Мономолекулярная струна"
+	desc = "Заготовка способности ветки «Штурм» уровня 600, вдохновлённая имплантом мононити."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 600
+
+/datum/action/innate/inteq_renegade_ability/assault/berserker
+	name = "Режим берсерка"
+	desc = "Заготовка способности ветки «Штурм» уровня 1000, вдохновлённая боевым имплантом берсерка."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 1000
+
+/datum/action/innate/inteq_renegade_ability/assault/ballistic_processor
+	name = "Баллистический процессор"
+	desc = "Заготовка способности ветки «Штурм» уровня 1000, вдохновлённая баллистическим имплантом."
+	button_icon_state = "rune_shatter"
+	ability_branch = "assault"
+	ability_threshold = 1000
+
+/datum/antagonist/inteq_renegade
+	name = "InteQ Renegade"
+	roundend_category = "InteQ Renegades"
+	antagpanel_category = "InteQ Renegade"
+	job_rank = ROLE_INTEQ
+	ui_name = "AntagInfoInteQ"
+	ui_intro = FALSE
+	antag_moodlet = /datum/mood_event/focused
+	antag_hud_type = ANTAG_HUD_TRAITOR
+	antag_hud_name = "traitor"
+	threat = 5
+	reminded_times_left = 2
+	var/should_equip = TRUE
+	var/datum/traitor_reputation_system/reputation_system
+	var/datum/component/uplink/uplink
+	var/static/list/ability_stub_types = list(
+		/datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown,
+		/datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps,
+		/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision,
+		/datum/action/innate/inteq_renegade_ability/stealth/area_blackout,
+		/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon,
+		/datum/action/innate/inteq_renegade_ability/stealth/warp_recall,
+		/datum/action/innate/inteq_renegade_ability/stealth/xray_vision,
+		/datum/action/innate/inteq_renegade_ability/stealth/optical_suite,
+		/datum/action/innate/inteq_renegade_ability/deception/fake_mindshield,
+		/datum/action/innate/inteq_renegade_ability/deception/freedom_pulse,
+		/datum/action/innate/inteq_renegade_ability/deception/hidden_storage,
+		/datum/action/innate/inteq_renegade_ability/deception/door_access,
+		/datum/action/innate/inteq_renegade_ability/deception/internal_radio,
+		/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal,
+		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver,
+		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs,
+		/datum/action/innate/inteq_renegade_ability/assault/dual_wield,
+		/datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge,
+		/datum/action/innate/inteq_renegade_ability/assault/reinforced_jump,
+		/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant,
+		/datum/action/innate/inteq_renegade_ability/assault/mantis_blade,
+		/datum/action/innate/inteq_renegade_ability/assault/monowire,
+		/datum/action/innate/inteq_renegade_ability/assault/berserker,
+		/datum/action/innate/inteq_renegade_ability/assault/ballistic_processor,
+	)
+
+/datum/antagonist/inteq_renegade/on_gain()
+	owner.special_role = job_rank
+	reputation_system = new(src)
+	forge_objectives()
+	if(should_equip && ishuman(owner.current))
+		owner.equip_traitor(silent, src, 10, UPLINK_NUKE_OPS, FALSE, TRUE)
+		uplink = owner.find_syndicate_uplink()
+	return ..()
+
+/datum/antagonist/inteq_renegade/proc/forge_objectives()
+	var/objective_slots = CONFIG_GET(number/inteq_renegade_objectives_amount)
+	var/list/required_objectives = list(
+		/datum/objective/inteq/recruit_agent,
+		/datum/objective/inteq/complete_contracts,
+	)
+	for(var/required_type in required_objectives)
+		if(objective_slots <= 0)
+			break
+		var/datum/objective/required_objective = new required_type()
+		required_objective.owner = owner
+		required_objective.update_explanation_text()
+		objectives += required_objective
+		objective_slots--
+	var/list/optional_objectives = list(
+		/datum/objective/inteq/item_deliveries,
+		/datum/objective/inteq/theft_contract,
+		/datum/objective/inteq/action_contracts,
+		/datum/objective/inteq/reputation,
+		/datum/objective/inteq/quality,
+	)
+	if(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED) && traitor_reputation_has_pvp_dossier_slot())
+		optional_objectives += /datum/objective/inteq/pvp_contract
+	while(objective_slots > 0 && length(optional_objectives))
+		var/optional_type = pick_n_take(optional_objectives)
+		var/datum/objective/optional_objective = new optional_type()
+		if(istype(optional_objective, /datum/objective/inteq/pvp_contract))
+			var/datum/objective/inteq/pvp_contract/pvp_objective = optional_objective
+			if(!pvp_objective.reserve_dossier())
+				qdel(optional_objective)
+				continue
+		optional_objective.owner = owner
+		optional_objective.update_explanation_text()
+		objectives += optional_objective
+		objective_slots--
+	if(!(locate(/datum/objective/escape) in objectives))
+		var/datum/objective/escape/escape_objective = new
+		escape_objective.owner = owner
+		objectives += escape_objective
+
+/datum/antagonist/inteq_renegade/proc/grant_ability_stub(ability_type)
+	if(!(ability_type in ability_stub_types) || !owner?.current)
+		return FALSE
+	var/datum/action/innate/inteq_renegade_ability/ability = new ability_type()
+	ability.Grant(owner.current)
+	return ability
+
+/datum/antagonist/inteq_renegade/greet()
+	to_chat(owner.current, span_big("Вы — оперативник InteQ Renegade."))
+	to_chat(owner.current, span_notice("Работайте самостоятельно: выполняйте контракты, повышайте личную репутацию и используйте её для доступа к снаряжению и способностям."))
+	owner.announce_objectives()
+
+/datum/antagonist/inteq_renegade/ui_static_data(mob/user)
+	var/list/data = list()
+	data["theme"] = "inteq"
+	data["intro"] = "Вы — оперативник InteQ Renegade."
+	data["allies"] = "Каждый оперативник действует самостоятельно."
+	data["goal"] = "Выполняйте личные контракты и сохраняйте скрытность."
+	data["show_codewords"] = FALSE
+	data["has_uplink"] = uplink ? TRUE : FALSE
+	if(uplink)
+		data["uplink_intro"] = "Аплинк использует каталог InteQ."
+		data["uplink_unlock_info"] = uplink.unlock_text
+	data["objectives"] = get_objectives()
+	return data
+
+/datum/antagonist/inteq_renegade/apply_innate_effects(mob/living/mob_override)
+	. = ..()
+	var/mob/living/current = mob_override || owner?.current
+	if(current)
+		add_antag_hud(antag_hud_type, antag_hud_name, current)
+
+/datum/antagonist/inteq_renegade/remove_innate_effects(mob/living/mob_override)
+	. = ..()
+	var/mob/living/current = mob_override || owner?.current
+	if(current)
+		remove_antag_hud(antag_hud_type, current)
+		set_antag_hud(current, null)
+
+/datum/antagonist/inteq_renegade/on_removal()
+	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
+		pvp_objective.release_dossier_reservation()
+	QDEL_NULL(reputation_system)
+	if(uplink)
+		SStgui.update_uis(uplink)
+	uplink = null
+	return ..()
+
+/datum/antagonist/inteq_renegade/Destroy()
+	for(var/datum/objective/inteq/pvp_contract/pvp_objective in objectives)
+		pvp_objective.release_dossier_reservation()
+	QDEL_NULL(reputation_system)
+	return ..()
+
+/datum/antagonist/inteq_recruit
+	name = "InteQ Recruit"
+	roundend_category = "InteQ Recruits"
+	job_rank = ROLE_INTEQ
+	ui_name = "AntagInfoInteQ"
+	ui_intro = FALSE
+	var/datum/component/uplink/uplink
+
+/datum/antagonist/inteq_recruit/can_be_owned(datum/mind/new_owner)
+	. = ..()
+	if(!.)
+		return FALSE
+	var/datum/mind/candidate_mind = new_owner || owner
+	if(!ishuman(candidate_mind?.current))
+		return FALSE
+	return !traitor_reputation_candidate_is_protected(candidate_mind, traitor_mode_antag_protected_jobs())
+
+/datum/antagonist/inteq_recruit/on_gain()
+	owner.special_role = job_rank
+	if(ishuman(owner.current))
+		owner.equip_traitor(silent, src, 10, UPLINK_TRAITORS, FALSE)
+		uplink = owner.find_syndicate_uplink()
+	var/datum/objective/inteq/recruit_support/support_objective = new
+	support_objective.owner = owner
+	objectives += support_objective
+	return ..()
+
+/datum/antagonist/inteq_recruit/greet()
+	to_chat(owner.current, span_notice("Вы завербованы оперативником InteQ. Ваша задача — помогать только своему нанимателю. Аплинк содержит 10 ТК; отдельные репутация и досье недоступны."))
+	owner.announce_objectives()
+
+/datum/antagonist/inteq_recruit/ui_static_data(mob/user)
+	return list(
+		"theme" = "inteq",
+		"intro" = "Вы завербованы в InteQ для поддержки своего нанимателя.",
+		"allies" = "Сотрудничайте только со своим нанимателем.",
+		"goal" = "Помогайте нанимателю выполнять его цели.",
+		"show_codewords" = FALSE,
+		"has_uplink" = uplink ? TRUE : FALSE,
+		"objectives" = get_objectives(),
+	)
 
 /proc/traitor_mode_antag_protected_jobs()
 	var/datum/game_mode/traitor/traitor_mode = new
@@ -159,7 +519,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/active_contracts = list()
 	var/list/contract_pool = list()
 	var/list/used_contracts_in_tier = list()
+	var/datum/objective/custom/final_mission
+	var/final_mission_activated = FALSE
 	var/current_tier_index = 0
+	var/static/list/final_mission_templates = list(
+		list("title" = "Операция «Подкрепление»", "description" = "Организуйте прибытие ядерных оперативников на станцию."),
+		list("title" = "Операция «Особый кристалл»", "description" = "Уничтожьте суперматерию, используя специальный кристалл."),
+		list("title" = "Операция «Коллекция»", "description" = "Убейте глав отделов и доставьте их головы InteQ."),
+		list("title" = "Операция «Захват»", "description" = "Захватите аварийный шаттл и уведите его от станции."),
+		list("title" = "Операция «Ядерный финал»", "description" = "Похитите диск ядерной аутентификации и взорвите ядерную боеголовку."),
+	)
 	var/static/list/reputation_tiers = list(
 		list("threshold" = 150, "bonus_tc" = 4, "bonus_tc_chance" = 15, "threat_level" = "caution", "label" = "Повышенная настороженность"),
 		list("threshold" = 300, "bonus_tc" = 6, "bonus_tc_chance" = 20, "threat_level" = "warning", "label" = "Подозрение подтверждено"),
@@ -214,7 +583,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		list("title" = "Хардсьют медика", "description" = "Добудьте медицинский хардсьют главврача и передайте InteQ.", "location" = "Медицинский отдел", "item" = /obj/item/clothing/suit/space/hardsuit/medical, "tc" = 9, "rep" = 155, "min_rep" = 600),
 	)
 
-/datum/traitor_reputation_system/New(datum/antagonist/traitor/owner_input)
+/datum/traitor_reputation_system/New(datum/antagonist/inteq_renegade/owner_input)
 	. = ..()
 	prepare_traitor_reputation_round()
 	if(owner_input)
@@ -265,7 +634,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/on_owner_mind_transfer(datum/source, mob/new_character, mob/old_character)
 	SIGNAL_HANDLER
 	set_owner_mob_watch(new_character)
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
 
@@ -282,7 +651,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/area/dropoff_area = contract.dropoff_area_ref?.resolve()
 		if(old_area != dropoff_area && new_area != dropoff_area)
 			continue
-		var/datum/antagonist/traitor/owner = get_owner()
+		var/datum/antagonist/inteq_renegade/owner = get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
 		return
@@ -300,7 +669,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	schedule_passive_reputation()
 
 /datum/traitor_reputation_system/proc/get_owner()
-	var/datum/antagonist/traitor/owner = owner_ref?.resolve()
+	var/datum/antagonist/inteq_renegade/owner = owner_ref?.resolve()
 	return owner
 
 /datum/traitor_reputation_system/proc/get_current_tier()
@@ -331,14 +700,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/old_reputation = reputation
 	reputation += amount
 	update_threat_level()
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
 	for(var/list/tier as anything in reputation_tiers)
 		var/threshold = tier["threshold"]
 		if(old_reputation >= threshold || reputation < threshold)
 			continue
-		var/datum/antagonist/traitor/tier_owner = get_owner()
+		var/datum/antagonist/inteq_renegade/tier_owner = get_owner()
 		if(tier_owner?.uplink)
 			tier_owner.uplink.telecrystals += tier["bonus_tc"]
 			earned_tc += tier["bonus_tc"]
@@ -401,7 +770,39 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 Гражданскому персоналу — укрыться в безопасных зонах и не вступать в контакт с подозреваемым. Это не учения!"
 		if(announce_text)
 			minor_announce(announce_text, "Центральное командование", TRUE)
+	if(reputation >= 1000 && !final_mission)
+		roll_final_mission()
 	return reputation
+
+/datum/traitor_reputation_system/proc/roll_final_mission()
+	if(final_mission)
+		return final_mission
+	var/datum/antagonist/inteq_renegade/renegade = get_owner()
+	if(!renegade?.owner)
+		return FALSE
+	var/list/mission_template = pick(final_mission_templates)
+	var/datum/objective/custom/mission = new
+	mission.owner = renegade.owner
+	mission.name = mission_template["title"]
+	mission.objective_name = "Финальная операция"
+	mission.explanation_text = mission_template["description"]
+	renegade.objectives += mission
+	final_mission = mission
+	if(renegade.uplink)
+		SStgui.update_uis(renegade.uplink)
+	return final_mission
+
+/datum/traitor_reputation_system/proc/activate_final_mission(mob/user)
+	var/datum/antagonist/inteq_renegade/renegade = get_owner()
+	if(!isliving(user) || user.stat == DEAD || user != renegade?.owner?.current || reputation < 1000 || !final_mission)
+		return FALSE
+	if(final_mission_activated)
+		return TRUE
+	final_mission_activated = TRUE
+	message_admins("WARNING: Player [key_name_admin(user)] activated The Last Mission.")
+	log_admin("Player [key_name(user)] activated The Last Mission.")
+	to_chat(user, span_warning("ВНИМАНИЕ: вы активировали последнюю миссию InteQ — «[final_mission.name]»."))
+	return TRUE
 
 /datum/traitor_reputation_system/proc/update_threat_level()
 	var/list/current_tier = get_current_tier()
@@ -411,7 +812,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/has_perk(perk_name)
 	switch(perk_name)
 		if("agent_chat")
-			return reputation >= 150
+			return FALSE
 		if("comms_blackout", "crew_recruit")
 			return reputation >= 300
 		if("false_alert")
@@ -421,11 +822,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return FALSE
 
 /datum/traitor_reputation_system/proc/get_agent_chat_member_ckey(mob/user)
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	if(!user?.mind || user.mind != owner_mind || owner_mind?.current != user || !owner_mind.key || !user.ckey)
 		return null
-	var/datum/antagonist/traitor/current_antag = owner_mind.has_antag_datum(/datum/antagonist/traitor)
+	var/datum/antagonist/inteq_renegade/current_antag = owner_mind.has_antag_datum(/datum/antagonist/inteq_renegade)
 	if(current_antag != owner || current_antag.reputation_system != src)
 		return null
 	var/member_ckey = ckey(owner_mind.key)
@@ -438,6 +839,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return member_ckey && (member_ckey in GLOB.traitor_reputation_agent_chat_members)
 
 /datum/traitor_reputation_system/proc/open_agent_chat(mob/user)
+	if(!has_perk("agent_chat"))
+		return FALSE
 	var/member_ckey = get_agent_chat_member_ckey(user)
 	if(!member_ckey)
 		return FALSE
@@ -473,7 +876,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/member_ckey = mind?.key ? ckey(mind.key) : null
 		if(!member_ckey || !(member_ckey in GLOB.traitor_reputation_agent_chat_members))
 			continue
-		var/datum/antagonist/traitor/traitor_datum = mind?.has_antag_datum(/datum/antagonist/traitor)
+		var/datum/antagonist/inteq_renegade/traitor_datum = mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
 		if(traitor_datum?.reputation_system)
 			traitor_datum.reputation_system.ui_update()
 
@@ -500,7 +903,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(SSticker?.mode)
 		for(var/datum/mind/mind as anything in SSticker.mode.traitors)
 			var/member_ckey = mind?.key ? ckey(mind.key) : null
-			var/datum/antagonist/traitor/traitor_datum = mind?.has_antag_datum(/datum/antagonist/traitor)
+			var/datum/antagonist/inteq_renegade/traitor_datum = mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
 			if(member_ckey in GLOB.traitor_reputation_agent_chat_members && traitor_datum?.reputation_system)
 				members += member_ckey
 	return list(
@@ -608,7 +1011,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/recruit_crew(mob/living/user, target_ref)
 	if(!has_perk("crew_recruit"))
 		return FALSE
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/recruiter_ckey = owner_mind?.key ? ckey(owner_mind.key) : null
 	if(!recruiter_ckey || !user?.mind || user.mind != owner_mind || owner_mind?.current != user || !user.ckey || ckey(user.ckey) != recruiter_ckey)
@@ -642,7 +1045,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	if(QDELETED(src) || !get_owner() || QDELETED(target) || target.mind != invitee_mind || QDELETED(invitee_mind) || invitee_mind.current != target || !target.client || ckey(target.ckey) != invitee_ckey || ckey(invitee_mind.key) != invitee_ckey || target.stat == DEAD || invitee_mind.antag_datums.len || traitor_reputation_candidate_is_protected(invitee_mind, protected_jobs))
 		return
-	var/datum/antagonist/traitor/recruited_agent = new /datum/antagonist/traitor/recruited
+	var/datum/antagonist/inteq_recruit/recruited_agent = new
 	if(recruited_agent.is_banned(target))
 		qdel(recruited_agent)
 		to_chat(target, span_warning("Вы не можете принять роль InteQ из-за действующего запрета."))
@@ -656,46 +1059,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/objective/inteq/recruit_support
 	completable = FALSE
 	explanation_text = "Ролевая задача: помогайте своему нанимателю из InteQ выполнять его цели."
-
-/datum/antagonist/traitor/recruited
-	name = "InteQ Recruit"
-	job_rank = ROLE_TRAITOR
-	give_objectives = FALSE
-	should_have_reputation_system = FALSE
-
-/datum/antagonist/traitor/recruited/can_be_owned(datum/mind/new_owner)
-	. = ..()
-	if(!.)
-		return FALSE
-	var/datum/mind/candidate_mind = new_owner || owner
-	if(!ishuman(candidate_mind?.current))
-		return FALSE
-	return !traitor_reputation_candidate_is_protected(candidate_mind, traitor_mode_antag_protected_jobs())
-
-/datum/antagonist/traitor/recruited/assign_traitor_kind()
-	set_traitor_kind(/datum/traitor_class/human)
-	SSticker.mode.traitors += owner
-	var/datum/objective/inteq/recruit_support/support_objective = new
-	support_objective.owner = owner
-	objectives += support_objective
-
-/datum/antagonist/traitor/recruited/equip(var/silent = FALSE)
-	owner.equip_traitor(silent, src, 10)
-
-/datum/antagonist/traitor/recruited/greet()
-	to_chat(owner.current, span_notice("Вы завербованы агентом InteQ. Ваша единственная цель — помогать нанимателю. Аплинк содержит 10 ТК; отдельная система репутации и дополнительные цели недоступны."))
-	owner.announce_objectives()
-	if(should_give_codewords)
-		give_codewords()
-
-/datum/antagonist/traitor/recruited/ui_static_data(mob/user)
-	var/list/data = ..()
-	data["intro"] = "Вы завербованы в InteQ для поддержки своего нанимателя."
-	data["allies"] = "Сотрудничайте со своим нанимателем и помогайте ему выполнять цели."
-	data["goal"] = "Ваша единственная задача — помогать нанимателю."
-	if(uplink)
-		data["uplink_intro"] = "Ваш аплинк ограничен 10 ТК."
-	return data
 
 /datum/traitor_reputation_system/proc/activate_evac_priority(mob/living/user)
 	if(!has_perk("evac_priority"))
@@ -713,7 +1076,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return TRUE
 
 /datum/traitor_reputation_system/proc/minimum_reputation_for_item(datum/uplink_item/item)
-	if(!item || !(item.purchasable_from & UPLINK_TRAITORS))
+	if(!item || !(item.purchasable_from & UPLINK_NUKE_OPS))
 		return 0
 	var/item_cost = initial(item.cost)
 	if(item_cost >= 25)
@@ -740,7 +1103,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/template = pick_available_contract_template()
 	if(template)
 		generate_contract(template)
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
 
@@ -862,7 +1225,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/decline_delivery(mob/living/user, contract_id)
 	if(!user || user.stat == DEAD || !istext(contract_id))
 		return FALSE
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(!owner || owner.owner?.current != user)
 		return FALSE
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
@@ -904,7 +1267,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	for(var/datum/traitor_reputation_contract/old_contract as anything in contract_pool)
 		qdel(old_contract)
 	contract_pool.Cut()
-	var/datum/antagonist/traitor/owning_antag = get_owner()
+	var/datum/antagonist/inteq_renegade/owning_antag = get_owner()
 	var/list/targets = list()
 	for(var/mob/living/carbon/human/target as anything in GLOB.human_list)
 		if(QDELETED(target) || target.stat == DEAD || !target.mind || !target.client)
@@ -957,7 +1320,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			theft_contract.title = "Изъятие: [item.name]"
 			theft_contract.description = "Незаметно заберите [item.name] у [target.real_name] и доставьте её дропподом."
 			theft_contract.reward_tc = 3
-			theft_contract.reputation_reward = 55
+			theft_contract.reputation_reward = scale_contract_reputation_reward(55)
 			var/area/theft_area = get_area(target)
 			theft_contract.location = theft_area ? theft_area.name : "Местоположение цели неизвестно"
 			if(assign_dropoff_location(theft_contract))
@@ -982,7 +1345,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 					damage_contract.title = "[damage_profile["label"]]: [body_zone["name"]] — [damage_threshold]"
 					damage_contract.description = "Нанесите [damage_threshold] единиц [damage_profile["name"]] в область [body_zone["name"]] персонажа [target.real_name]. Урон суммируется только от агента."
 					damage_contract.reward_tc = 3 + round(damage_threshold / 10)
-					damage_contract.reputation_reward = 45 + (damage_threshold * 3)
+					damage_contract.reputation_reward = scale_contract_reputation_reward(45 + (damage_threshold * 3))
 					damage_contract.location = "Станция"
 					generated_contracts += damage_contract
 
@@ -997,7 +1360,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		knockout_contract.title = "Вывести из строя: [target.real_name]"
 		knockout_contract.description = "Оглушите [target.real_name] в прямом столкновении, не убивая цель."
 		knockout_contract.reward_tc = 5
-		knockout_contract.reputation_reward = 85
+		knockout_contract.reputation_reward = scale_contract_reputation_reward(85)
 		knockout_contract.location = "Станция"
 		generated_contracts += knockout_contract
 
@@ -1044,7 +1407,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return TRUE
 
 /datum/traitor_reputation_system/proc/uplink_owner()
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	return owner?.uplink
 
 /datum/traitor_reputation_system/proc/assign_dropoff_location(datum/traitor_reputation_contract/contract)
@@ -1110,7 +1473,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/call_delivery_pod(mob/living/user, contract_id)
 	if(!user || user.stat == DEAD)
 		return FALSE
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(!owner || owner.owner?.current != user)
 		return FALSE
 	var/datum/traitor_reputation_contract/contract
@@ -1155,12 +1518,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		template["description"],
 		template["item"],
 		template["tc"],
-		template["rep"],
+		scale_contract_reputation_reward(template["rep"]),
 	)
 	contract.location = template["location"] || "Станция"
 	assign_dropoff_location(contract)
 	active_contracts += contract
 	return contract
+
+/datum/traitor_reputation_system/proc/scale_contract_reputation_reward(amount)
+	return max(round(amount / TRAITOR_REPUTATION_CONTRACT_REWARD_DIVISOR), 1)
 
 /datum/traitor_reputation_system/proc/reroll_contract()
 	if(world.time < next_reroll)
@@ -1199,7 +1565,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return FALSE
 
 /datum/traitor_reputation_system/proc/spawn_pvp_contract()
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/mob/living/owner_mob = owner_mind?.current
 	if(!owner_mob)
@@ -1248,7 +1614,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/area/pvp_area = get_area(target)
 	contract.location = pvp_area ? pvp_area.name : "Станция"
 	contract.reward_tc = 6
-	contract.reputation_reward = 120
+	contract.reputation_reward = scale_contract_reputation_reward(120)
 	active_contracts += contract
 	if(!is_replacement_dossier)
 		register_repeated_event("pvp_contract")
@@ -1289,7 +1655,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	contract.quality_grade = quality_grade
 	var/reputation_reward = round(contract.reputation_reward * quality_multiplier)
 	add_reputation(reputation_reward)
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	var/base_tc_awarded = owner?.uplink && prob(TRAITOR_REPUTATION_BASE_TC_CHANCE)
 	var/bonus_tc = base_tc_awarded ? roll_contract_bonus_tc() : 0
 	var/tc_reward = base_tc_awarded ? contract.reward_tc + quality_bonus_tc + bonus_tc : 0
@@ -1437,7 +1803,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/threat_label = "Нет подтверждённых признаков"
 	if(current_tier)
 		threat_label = current_tier["label"]
-	var/datum/antagonist/traitor/owner = get_owner()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/recruit_offer_used = FALSE
 	if(owner_mind?.key)
@@ -1460,6 +1826,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"threat_label" = threat_label,
 		"current_threshold" = current_tier ? current_tier["threshold"] : 0,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
+		"final_mission_unlocked" = reputation >= 1000,
+		"final_mission" = final_mission ? list(
+			"title" = final_mission.name,
+			"description" = final_mission.explanation_text,
+		) : null,
 		"contracts" = contracts,
 		"contract_pool" = contract_pool,
 		"reroll_ready" = world.time >= next_reroll,
@@ -1547,7 +1918,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/attacker_ckey = last_attacker_ckey
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/owner_ckey = owner_mind?.key ? ckey(owner_mind.key) : null
 	if(pending_knockout_timer && attacker_ckey && attacker_ckey != pending_knockout_attacker_ckey)
@@ -1593,7 +1964,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	SIGNAL_HANDLER
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/attacker_ckey = pending_knockout_attacker_ckey
 	var/owner_ckey = owner_mind?.key ? ckey(owner_mind.key) : null
@@ -1620,7 +1991,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		contract.tracker_ref = null
 		qdel(contract)
 		system.next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
-		var/datum/antagonist/traitor/owner = system.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
 	qdel(src)
@@ -1636,7 +2007,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_action_tracker/proc/record_required_item_transfer(mob/previous_owner = null, mob/living/stripper = null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/mob/living/carbon/human/required_owner = contract?.required_owner_ref?.resolve()
 	var/obj/item/required_item = required_item_ref?.resolve()
@@ -1668,7 +2039,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	system.quality_score += 85
 	system.add_reputation(contract.reputation_reward)
 	system.next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
-	var/datum/antagonist/traitor/owner = system.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 	var/base_tc_awarded = owner?.uplink && prob(TRAITOR_REPUTATION_BASE_TC_CHANCE)
 	var/bonus_tc = base_tc_awarded ? system.roll_contract_bonus_tc() : 0
 	var/tc_reward = base_tc_awarded ? contract.reward_tc + bonus_tc : 0
@@ -1811,7 +2182,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(delta > 0)
 			system.reputation = new_rep
 			system.update_threat_level()
-			var/datum/antagonist/traitor/owner = system.get_owner()
+			var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 			if(owner?.uplink)
 				SStgui.update_uis(owner.uplink)
 			if(owner?.owner?.current)
@@ -1869,7 +2240,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!system || !contract || !(contract in system.active_contracts))
 		qdel(src)
 		return
-	var/datum/antagonist/traitor/owner = system.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
 	var/mob/living/owner_mob = owner_mind?.current
 	if(!owner_mind?.key || !owner_mob || target.lastattackerckey != ckey(owner_mind.key))
@@ -1938,7 +2309,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		system.active_contracts -= contract
 		contract.tracker_ref = null
 		qdel(contract)
-		var/datum/antagonist/traitor/owner = system.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 		var/datum/objective/inteq/pvp_contract/pvp_objective = locate(/datum/objective/inteq/pvp_contract) in owner?.objectives
 		if(pvp_objective)
 			pvp_objective.dossier_reissue_allowed = TRUE
@@ -1996,7 +2367,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		if(current_turf && is_station_level(current_turf.z))
 			recovery_turf = current_turf
 	if(!recovery_turf || !is_station_level(recovery_turf.z))
-		var/datum/antagonist/traitor/owner = system?.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 		var/turf/owner_turf = get_turf(owner?.owner?.current)
 		if(owner_turf && is_station_level(owner_turf.z))
 			recovery_turf = owner_turf
@@ -2017,7 +2388,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		contract.delivery_received = FALSE
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
-		var/datum/antagonist/traitor/owner = system.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
 	return TRUE
@@ -2043,7 +2414,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
 	if(contract_was_active && contract_was_linked && !delivery_recovered)
-		var/datum/antagonist/traitor/owner = system.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system.get_owner()
 		if(owner?.uplink)
 			SStgui.update_uis(owner.uplink)
 	system_ref = null
@@ -2084,7 +2455,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/mob/living/owner_mob = owner?.owner?.current
 	if(!system || !contract || !(contract in system.active_contracts) || contract.delivery_item_ref?.resolve() != item || !system.is_valid_delivery_item(item, contract) || !owner_mob || owner_mob.ckey != owner_ckey)
 		reject_contents(item)
@@ -2118,7 +2489,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!delivered_item)
 		var/datum/traitor_reputation_system/system = system_ref?.resolve()
 		var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-		var/datum/antagonist/traitor/owner = system?.get_owner()
+		var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 		var/mob/owner_mob = owner?.owner?.current
 		if(system && contract && (contract in system.active_contracts))
 			system.active_contracts -= contract
@@ -2129,7 +2500,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/mob/owner_mob = owner?.owner?.current
 	if(!system || !contract || contract.delivery_pod_ref?.resolve() != src || !system.complete_item_delivery(owner_mob, contract, delivered_item))
 		if(owner_mob?.ckey == owner_ckey)
@@ -2139,7 +2510,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(entered && entered.loc == src)
 		entered.forceMove(get_turf(src))
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/mob/living/owner_mob = owner?.owner?.current
 	if(owner_mob?.ckey == owner_ckey)
 		to_chat(owner_mob, span_warning("Капсула принимает только назначенный предмет."))
@@ -2158,7 +2529,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		contract.delivery_item_ref = null
 	for(var/atom/movable/entered in contents)
 		entered.forceMove(get_turf(src))
-	var/datum/antagonist/traitor/owner = system?.get_owner()
+	var/datum/antagonist/inteq_renegade/owner = system?.get_owner()
 	var/mob/living/owner_mob = owner?.owner?.current
 	if(contract_is_active && owner_mob?.ckey == owner_ckey)
 		to_chat(owner_mob, span_warning("Дроппод ушёл без груза. Контракт остаётся активным."))
@@ -2170,7 +2541,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	name = "Задание InteQ"
 
 /datum/objective/inteq/proc/get_reputation_system()
-	var/datum/antagonist/traitor/agent = owner?.has_antag_datum(/datum/antagonist/traitor)
+	var/datum/antagonist/inteq_renegade/agent = owner?.has_antag_datum(/datum/antagonist/inteq_renegade)
 	return agent?.reputation_system
 
 /datum/objective/inteq/complete_contracts

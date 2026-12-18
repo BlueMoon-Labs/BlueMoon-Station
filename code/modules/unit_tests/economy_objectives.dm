@@ -375,11 +375,11 @@
 	var/list/saved_traitor_class_weights
 	var/saved_antag_opt_in_command_min
 	var/datum/mind/forged_traitor_mind
-	var/datum/antagonist/traitor/forged_antag
+	var/datum/antagonist/inteq_renegade/forged_antag
 
 /datum/unit_test/economy_objectives/forge/Destroy()
 	if(!QDELETED(forged_traitor_mind) && forged_antag && forged_antag in forged_traitor_mind.antag_datums)
-		forged_traitor_mind.remove_antag_datum(/datum/antagonist/traitor)
+		forged_traitor_mind.remove_antag_datum(/datum/antagonist/inteq_renegade)
 	restore_traitor_class_weights()
 	if(!isnull(saved_antag_opt_in_command_min))
 		CONFIG_SET(number/antag_opt_in_command_min, saved_antag_opt_in_command_min)
@@ -391,7 +391,7 @@
 		if(class)
 			class.weight = saved_traitor_class_weights[kind]
 
-/// Обычные цели предателя заменены заданиями InteQ; генератор экономических целей отдельно проверяется ниже.
+/// Renegade получает задания InteQ; обычные цели предателя проверяются отдельно ниже.
 /datum/unit_test/economy_objectives/forge/Run()
 	saved_antag_opt_in_command_min = CONFIG_GET(number/antag_opt_in_command_min)
 	var/datum/antag_opt_in_test_world/world_state = allocate(/datum/antag_opt_in_test_world)
@@ -422,14 +422,13 @@
 	for(var/kind in GLOB.traitor_classes)
 		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
 		saved_traitor_class_weights[kind] = class.weight
-	var/datum/antagonist/traitor/antag = forged_antag
+	var/datum/antagonist/inteq_renegade/antag = forged_antag
 	forged_traitor_mind = traitor.mind
 	var/datum/traitor_class/human/subterfuge = GLOB.traitor_classes[/datum/traitor_class/human/subterfuge]
 	var/datum/traitor_class/human/human_class = GLOB.traitor_classes[/datum/traitor_class/human]
 	antag.should_equip = FALSE
 	antag.silent = TRUE
 	traitor.mind.add_antag_datum(antag)
-	antag.set_traitor_kind(/datum/traitor_class/human/subterfuge)
 	var/list/forged = list()
 	for(var/datum/objective/objective as anything in antag.objectives)
 		if(istype(objective, /datum/objective/escape))
@@ -495,9 +494,9 @@
 	var/available_objective_types = length(inteq_objective_types)
 	if(!(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)))
 		available_objective_types--
-	TEST_ASSERT_EQUAL(length(forged), min(max(CONFIG_GET(number/traitor_objectives_amount), 4), available_objective_types), "Не выдано нужное число заданий InteQ")
+	TEST_ASSERT_EQUAL(length(forged), min(max(CONFIG_GET(number/inteq_renegade_objectives_amount), 4), available_objective_types), "Не выдано нужное число заданий InteQ")
 	QDEL_LIST(antag.objectives)
-	traitor.mind.remove_antag_datum(/datum/antagonist/traitor)
+	traitor.mind.remove_antag_datum(/datum/antagonist/inteq_renegade)
 	restore_traitor_class_weights()
 
 	var/datum/antagonist/traitor/holder = new
