@@ -242,10 +242,33 @@ GLOBAL_LIST_INIT(immerse_ignored_movable, typecacheof(list(
 	var/icon/immerse_mask = generate_immerse_mask(movable_width, target_height)
 	if(!immerse_mask)
 		return
-	movable.add_filter("immerse_mask", 1000, alpha_mask_filter(y = -floor((movable_height - world.icon_size) / 2) - movable.pixel_z, icon = immerse_mask, flags = MASK_INVERSE))
+	var/mask_y = -floor((movable_height - world.icon_size) / 2) - movable.pixel_z
+	var/mask_flags = MASK_INVERSE
+	if(isobj(movable))
+		// BYOND учитывает альфа-маску при ПКМ. Прямая маска пропускает весь силуэт
+		// объекта на любой глубине, включая выступающие за иконку слои.
+		var/padding = max(world.icon_size, movable_height - world.icon_size + abs(movable.pixel_z))
+		var/key = "object-[REF(immerse_mask)]-[padding]"
+		var/icon/object_mask = immersion_masks[key]
+		if(!object_mask)
+			object_mask = new(immerse_mask)
+			object_mask.Crop(1 - world.icon_size, 1 - padding, object_mask.Width() + world.icon_size, object_mask.Height() + padding)
+			object_mask.invert_immersion_alpha()
+			// Даже при максимальной непрозрачности воды сохраняем ненулевую альфу маски.
+			object_mask.SwapColor(null, "#ffffff01")
+			immersion_masks[key] = object_mask
+		immerse_mask = object_mask
+		mask_flags = 0
+	movable.add_filter(IMMERSE_MASK_FILTER, 1000, alpha_mask_filter(y = mask_y, icon = immerse_mask, flags = mask_flags))
+
+// Белая маска с обратной альфой сохраняет цвет исходного спрайта при умножении.
+/icon/proc/invert_immersion_alpha()
+	Blend(COLOR_BLACK, ICON_MULTIPLY)
+	Blend(COLOR_WHITE, ICON_UNDERLAY)
+	BecomeAlphaMask()
 
 /datum/element/immerse/proc/remove_immerse_overlay(atom/movable/movable)
-	movable.remove_filter("immerse_mask")
+	movable.remove_filter(IMMERSE_MASK_FILTER)
 
 /datum/element/immerse/proc/get_movable_icon_dimensions(atom/movable/movable)
 	var/static/list/icon_sizes = list()
