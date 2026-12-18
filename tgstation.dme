@@ -5927,8 +5927,8 @@
 #include "modular_bluemoon\code\modules\surgery\incision_overlays.dm"
 #include "modular_bluemoon\code\modules\surgery\robot_purge_reagents.dm"
 #include "modular_bluemoon\code\modules\surgery\surgery_animation.dm"
-#include "modular_bluemoon\code\modules\surgery\wound_overlays.dm"
 #include "modular_bluemoon\code\modules\surgery\vox_tail.dm"
+#include "modular_bluemoon\code\modules\surgery\wound_overlays.dm"
 #include "modular_bluemoon\code\modules\surgery\organs\anomalock_heart.dm"
 #include "modular_bluemoon\code\modules\surgery\organs\augments_arms.dm"
 #include "modular_bluemoon\code\modules\surgery\organs\augments_chest.dm"
@@ -7355,5 +7355,4 @@
 #include "modular_splurt\code\modules\vending\snack.dm"
 #include "modular_splurt\code\modules\vending\wardrobes.dm"
 #include "tools\Redirector\textprocs.dm"
-#include "modular_bluemoon\ai_overhaul\_ai_overhaul.dme"
 // END_INCLUDE
