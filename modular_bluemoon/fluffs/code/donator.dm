@@ -2959,6 +2959,6 @@
 /datum/gear/donator/bm/electric_whip
 	name = "electric whip"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/bdsm_whip/electric
+	path = /obj/item/modkit/electric_whip
 	ckeywhitelist = list("shizalrp", "avencores")
 	donator_group_id = null
