@@ -5768,6 +5768,7 @@
 #include "modular_bluemoon\code\modules\mob\living\silicon\robot.dm"
 #include "modular_bluemoon\code\modules\mob\living\silicon\robot\dominatrix_module.dm"
 #include "modular_bluemoon\code\modules\mob\living\silicon\robot\robot_module_components.dm"
+#include "modular_bluemoon\code\modules\mob\living\simple_animal\fauna_beacons.dm"
 #include "modular_bluemoon\code\modules\mob\living\simple_animal\simple_animal.dm"
 #include "modular_bluemoon\code\modules\mob\living\simple_animal\wendigo.dm"
 #include "modular_bluemoon\code\modules\mob\living\simple_animal\friendly\gaslamp.dm"

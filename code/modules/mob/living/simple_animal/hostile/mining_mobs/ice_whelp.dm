@@ -39,6 +39,8 @@
 	var/fire_range = 4
 
 /mob/living/simple_animal/hostile/asteroid/ice_whelp/OpenFire()
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return
 	var/turf/T = get_ranged_target_turf_direct(src, target, fire_range)
 	var/list/burn_turfs = getline(src, T) - get_turf(src)
 	dragon_fire_line(src, burn_turfs)
