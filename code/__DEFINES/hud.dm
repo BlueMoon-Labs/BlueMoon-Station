@@ -260,5 +260,6 @@
 #define PLANE_GROUP_POPUP_WINDOW(screen) "popup-[REF(screen)]"
 /// The filter name for the hover outline
 #define HOVER_OUTLINE_FILTER "hover_outline"
+#define IMMERSE_MASK_FILTER "immerse_mask"
 /// from /datum/plane_master_group/proc/set_hud(): (datum/hud/new_hud)
 #define COMSIG_GROUP_HUD_CHANGED "group_hud_changed"
