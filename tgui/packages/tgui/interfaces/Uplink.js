@@ -595,6 +595,9 @@ const ReputationDossier = (props) => {
   const [perkCooldowns, setPerkCooldowns] = useState(serverPerkCooldowns);
   const [submittedChoices, setSubmittedChoices] = useState({});
   useEffect(() => {
+    setSubmittedChoices({});
+  }, [profile?.pending_ability_choices]);
+  useEffect(() => {
     setPerkCooldowns(serverPerkCooldowns);
   }, [profile?.perk_cooldowns]);
   useEffect(() => {

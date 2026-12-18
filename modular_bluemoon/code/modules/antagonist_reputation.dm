@@ -89,6 +89,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/proc/apply_passive(mob/living/carbon/owner_mob)
 
 // Снятие эффектов при переносе тела или снятии роли: базовый вариант ничего не делает.
+/datum/action/innate/inteq_renegade_ability/proc/get_reputation_system()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	var/datum/antagonist/inteq_renegade/renegade = owner_mob?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	return renegade?.reputation_system
+
 /datum/action/innate/inteq_renegade_ability/proc/cleanup_effects(mob/living/carbon/owner_mob)
 
 /datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown
@@ -236,7 +241,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "adrenal"
 	ability_branch = "assault"
-	ability_cooldown_seconds = 10
+	ability_cooldown_seconds = 30
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
 	name = "Адреналиновый рывок"
@@ -383,23 +388,38 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob)
 		return
+	var/datum/traitor_reputation_system/system = get_reputation_system()
 	if(active_thermal)
-		owner_mob.see_infrared = prev_see_infrared
 		active_thermal = FALSE
+		if(system)
+			system.refresh_see_infrared(owner_mob)
+		else
+			owner_mob.see_infrared = prev_see_infrared
 		to_chat(owner_mob, span_notice("Тепловое зрение выключено."))
 		return
-	prev_see_infrared = owner_mob.see_infrared
-	owner_mob.see_infrared = TRUE
+	if(system)
+		system.capture_see_infrared_baseline(owner_mob)
+	else
+		prev_see_infrared = owner_mob.see_infrared
 	active_thermal = TRUE
+	if(system)
+		system.refresh_see_infrared(owner_mob)
+	else
+		owner_mob.see_infrared = TRUE
 	to_chat(owner_mob, span_notice("Тепловое зрение включено."))
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_thermal)
-		owner_mob.see_infrared = prev_see_infrared
 		active_thermal = FALSE
+		var/datum/traitor_reputation_system/system = get_reputation_system()
+		if(system)
+			system.refresh_see_infrared(owner_mob)
+		else
+			owner_mob.see_infrared = prev_see_infrared
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	var/prev_invisibility = 0
+	var/cocoon_active = FALSE
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -407,14 +427,23 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	prev_invisibility = owner_mob.invisibility
 	owner_mob.invisibility = 20
+	cocoon_active = TRUE
 	to_chat(owner_mob, span_notice("Камуфляжный кокон скрыл вас на 10 секунд."))
 	begin_cooldown(90 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(restore_invisibility)), 10 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/proc/restore_invisibility()
+	if(!cocoon_active)
+		return
+	cocoon_active = FALSE
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(owner_mob && owner_mob.invisibility == 20)
 		owner_mob.invisibility = prev_invisibility
+
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/cleanup_effects(mob/living/carbon/owner_mob)
+	if(cocoon_active && owner_mob.invisibility == 20)
+		owner_mob.invisibility = prev_invisibility
+	cocoon_active = FALSE
 
 /datum/action/innate/inteq_renegade_ability/stealth/warp_recall
 	var/turf/recall_turf
@@ -469,10 +498,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 // Снимаем только те эффекты зрения, которые добавил сам комплекс.
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/proc/deactivate_suite(mob/living/carbon/owner_mob)
 	owner_mob.see_in_dark = prev_see_in_dark
-	owner_mob.see_infrared = prev_see_infrared
 	if(!prev_see_turfs)
 		owner_mob.sight &= ~SEE_TURFS
 	active_suite = FALSE
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	if(system)
+		system.refresh_see_infrared(owner_mob)
+	else
+		owner_mob.see_infrared = prev_see_infrared
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_suite)
@@ -643,11 +676,13 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!owner_mob.reagents)
 		to_chat(owner_mob, span_warning("Организм не принимает стимулятор."))
 		return
+	if(!owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 10))
+		to_chat(owner_mob, span_warning("Имплант не смог впрыснуть адреналин: организм переполнен."))
+		return
 	system.adrenal_implant_charges--
-	owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 10)
 	owner_mob.adjustStaminaLoss(-100)
 	to_chat(owner_mob, span_notice("Имплант впрыснул адреналин. Осталось зарядов: [system.adrenal_implant_charges]."))
-	begin_cooldown(30 SECONDS)
+	begin_cooldown(ability_cooldown_seconds * (1 SECONDS))
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -752,6 +787,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	active_berserk = TRUE
 	to_chat(owner_mob, span_notice("Режим берсерка включён: сопротивление урону и скорость повышены."))
 
+/datum/action/innate/inteq_renegade_ability/assault/berserker/apply_passive(mob/living/carbon/owner_mob)
+	if(active_berserk)
+		return
+	owner_mob.add_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
+	if(ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.brute_mod = 0.4
+		human_owner.physiology.burn_mod = 0.4
+	active_berserk = TRUE
+
 /datum/action/innate/inteq_renegade_ability/assault/ballistic_processor/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
@@ -820,22 +865,36 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_thermal)
-		prev_see_infrared = owner_mob.see_infrared
-		owner_mob.see_infrared = TRUE
+		var/datum/traitor_reputation_system/system = get_reputation_system()
+		if(system)
+			system.capture_see_infrared_baseline(owner_mob)
+		else
+			prev_see_infrared = owner_mob.see_infrared
 		active_thermal = TRUE
+		if(system)
+			system.refresh_see_infrared(owner_mob)
+		else
+			owner_mob.see_infrared = TRUE
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision/apply_passive(mob/living/carbon/owner_mob)
 	ADD_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_suite)
+		var/datum/traitor_reputation_system/system = get_reputation_system()
+		if(system)
+			system.capture_see_infrared_baseline(owner_mob)
+		else
+			prev_see_infrared = owner_mob.see_infrared
 		prev_see_in_dark = owner_mob.see_in_dark
-		prev_see_infrared = owner_mob.see_infrared
 		prev_see_turfs = !!(owner_mob.sight & SEE_TURFS)
 		owner_mob.see_in_dark = 8
-		owner_mob.see_infrared = TRUE
 		owner_mob.sight |= SEE_TURFS
 		active_suite = TRUE
+		if(system)
+			system.refresh_see_infrared(owner_mob)
+		else
+			owner_mob.see_infrared = TRUE
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/apply_passive(mob/living/carbon/owner_mob)
 	ADD_TRAIT(owner_mob, TRAIT_FAKE_MINDSHIELD, "inteq_renegade_ability")
@@ -1524,7 +1583,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/threat_level = "neutral"
 	var/passive_reputation_timer
 	var/comms_restore_timer
+	var/comms_pending_timer
 	var/list/disabled_comms_machines
+	var/list/pending_comms_restore = list()
+	var/baseline_see_infrared = FALSE
+	var/datum/weakref/baseline_ir_mob_ref
 	var/next_reroll = 0
 	var/next_item_contract = 0
 	var/next_item_contract_timer
@@ -1632,6 +1695,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(comms_restore_timer)
 		deltimer(comms_restore_timer)
 		comms_restore_timer = null
+	if(comms_pending_timer)
+		deltimer(comms_pending_timer)
+		comms_pending_timer = null
 	if(next_item_contract_timer)
 		deltimer(next_item_contract_timer)
 		next_item_contract_timer = null
@@ -1640,7 +1706,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		UnregisterSignal(owner_mind, COMSIG_MIND_TRANSFER)
 	set_owner_mob_watch(null)
 	owner_mob_ref = null
-	restore_comms()
+	restore_all_comms_immediately()
 	clear_active_contracts()
 	for(var/datum/traitor_reputation_contract/contract as anything in contract_pool.Copy())
 		qdel(contract)
@@ -1908,7 +1974,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	ability_choice_history[unlock_key] = pending_choice["candidates"]
 	pending_ability_choices.Remove(unlock_key)
 	ability_unlocks_done += unlock_key
-	to_chat(user, span_notice("Выбрана способность «[granted.name]» (ветка «[get_ability_branch_label(granted.ability_branch)]», порог [threshold]). Способность добавлена в панель действий."))
+	if(granted.ability_kind == "passive")
+		to_chat(user, span_notice("Выбрана способность «[granted.name]» (ветка «[get_ability_branch_label(granted.ability_branch)]», порог [threshold]). Эффект уже действует и не требует кнопки действия."))
+	else
+		to_chat(user, span_notice("Выбрана способность «[granted.name]» (ветка «[get_ability_branch_label(granted.ability_branch)]», порог [threshold]). Способность добавлена в панель действий."))
 	if(owner.uplink)
 		SStgui.update_uis(owner.uplink)
 	return TRUE
@@ -1957,6 +2026,44 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(owner.uplink)
 		SStgui.update_uis(owner.uplink)
 	return TRUE
+
+// Базовое ИК-зрение тела до эффектов способностей: фиксируем один раз на тело,
+// чтобы источники (тепловое зрение и оптический комплекс) не затирали снимки друг друга.
+/datum/traitor_reputation_system/proc/capture_see_infrared_baseline(mob/living/carbon/owner_mob)
+	if(baseline_ir_mob_ref?.resolve() != owner_mob)
+		baseline_ir_mob_ref = WEAKREF(owner_mob)
+		baseline_see_infrared = owner_mob.see_infrared
+
+// Итоговое ИК-зрение = базовое или любой активный источник способностей.
+/datum/traitor_reputation_system/proc/refresh_see_infrared(mob/living/carbon/owner_mob)
+	if(baseline_ir_mob_ref?.resolve() != owner_mob)
+		return
+	var/ir_active = baseline_see_infrared
+	for(var/datum/action/innate/inteq_renegade_ability/granted_datum in granted_ability_datums)
+		if(istype(granted_datum, /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision))
+			var/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/thermal_datum = granted_datum
+			if(thermal_datum.active_thermal)
+				ir_active = TRUE
+		else if(istype(granted_datum, /datum/action/innate/inteq_renegade_ability/stealth/optical_suite))
+			var/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/suite_datum = granted_datum
+			if(suite_datum.active_suite)
+				ir_active = TRUE
+	owner_mob.see_infrared = ir_active
+
+// Пересчёт зрения от очков не должен сбрасывать оптический комплекс: переприменяем его после базового пересчёта.
+/mob/living/carbon/proc/update_sight(forced = TRUE)
+	..()
+	var/datum/antagonist/inteq_renegade/renegade = mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	var/datum/traitor_reputation_system/system = renegade?.reputation_system
+	if(!system)
+		return
+	for(var/datum/action/innate/inteq_renegade_ability/granted_datum in system.granted_ability_datums)
+		if(istype(granted_datum, /datum/action/innate/inteq_renegade_ability/stealth/optical_suite))
+			var/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/suite_datum = granted_datum
+			if(suite_datum.active_suite)
+				see_in_dark = 8
+				sight |= SEE_TURFS
+	system.refresh_see_infrared(src)
 
 // Снимает выданные способности с тела и удаляет датумы действий: при переносе разума и при снятии роли.
 /datum/traitor_reputation_system/proc/cleanup_granted_abilities(mob/living/carbon/mob_to_clean)
@@ -2180,6 +2287,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			disabled += machine
 	if(!length(disabled))
 		return FALSE
+	// Остатки предыдущего отключения уходят в отдельный ожидающий список:
+	// новый таймер восстановления не должен их терять или трогать раньше срока.
+	if(length(disabled_comms_machines))
+		pending_comms_restore |= disabled_comms_machines
 	disabled_comms_machines = disabled
 	for(var/obj/machinery/telecomms/machine as anything in disabled_comms_machines)
 		RegisterSignal(machine, COMSIG_TELECOMMS_MANUAL_TOGGLE, PROC_REF(on_comms_machine_manual_toggle))
@@ -2209,9 +2320,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	disabled_comms_machines -= source
 	UnregisterSignal(source, list(COMSIG_MESSAGE_SERVER_PROCESS_FAILURE, COMSIG_TELECOMMS_MANUAL_TOGGLE))
 
-/datum/traitor_reputation_system/proc/restore_comms()
+// Восстанавливает машины из списка, возвращает оставшиеся без питания. Сломанные выпадают.
+/datum/traitor_reputation_system/proc/process_comms_restore_list(list/machines)
 	var/list/still_disabled = list()
-	for(var/machine_entry as anything in disabled_comms_machines)
+	for(var/machine_entry as anything in machines)
 		if(!istype(machine_entry, /obj/machinery/telecomms))
 			continue
 		var/obj/machinery/telecomms/machine = machine_entry
@@ -2234,12 +2346,44 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		))
 		machine.toggled = TRUE
 		machine.update_power()
-	disabled_comms_machines = still_disabled
-	if(length(still_disabled))
-		comms_restore_timer = addtimer(CALLBACK(src, PROC_REF(restore_comms)), 10 SECONDS, TIMER_STOPPABLE)
-	else
-		disabled_comms_machines = null
-		comms_restore_timer = null
+	return still_disabled
+
+/datum/traitor_reputation_system/proc/restore_comms()
+	comms_restore_timer = null
+	pending_comms_restore |= process_comms_restore_list(disabled_comms_machines)
+	disabled_comms_machines = null
+	pending_comms_restore = process_comms_restore_list(pending_comms_restore)
+	if(length(pending_comms_restore))
+		comms_pending_timer = addtimer(CALLBACK(src, PROC_REF(restore_pending_comms)), 10 SECONDS, TIMER_STOPPABLE)
+
+/datum/traitor_reputation_system/proc/restore_pending_comms()
+	comms_pending_timer = null
+	pending_comms_restore = process_comms_restore_list(pending_comms_restore)
+	if(length(pending_comms_restore))
+		comms_pending_timer = addtimer(CALLBACK(src, PROC_REF(restore_pending_comms)), 10 SECONDS, TIMER_STOPPABLE)
+
+// Немедленное восстановление при удалении системы: намерение включить возвращаем сразу,
+// update_power() сам удержит узел выключенным до возврата питания.
+/datum/traitor_reputation_system/proc/restore_all_comms_immediately()
+	if(comms_pending_timer)
+		deltimer(comms_pending_timer)
+		comms_pending_timer = null
+	for(var/list/machine_list in list(disabled_comms_machines, pending_comms_restore))
+		for(var/machine_entry as anything in machine_list)
+			if(!istype(machine_entry, /obj/machinery/telecomms))
+				continue
+			var/obj/machinery/telecomms/machine = machine_entry
+			if(QDELETED(machine))
+				continue
+			UnregisterSignal(machine, list(
+				COMSIG_TELECOMMS_MANUAL_TOGGLE,
+				COMSIG_MESSAGE_SERVER_PROCESS_FAILURE,
+			))
+			if(!(machine.machine_stat & BROKEN))
+				machine.toggled = TRUE
+				machine.update_power()
+	disabled_comms_machines = null
+	pending_comms_restore = list()
 
 /datum/traitor_reputation_system/proc/send_false_head_alert(mob/living/user)
 	if(!has_perk("false_alert"))

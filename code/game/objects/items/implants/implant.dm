@@ -62,6 +62,11 @@
 			return FALSE
 
 		if(istype(imp_e, type))
+			// BLUEMOON ADD: аплинки с ограничением Renegade не сливаются — новый ставится отдельно со своим балансом.
+			var/datum/component/uplink/existing_uplink = imp_e.GetComponent(/datum/component/uplink)
+			var/datum/component/uplink/new_uplink = GetComponent(/datum/component/uplink)
+			if((existing_uplink?.requires_renegade || new_uplink?.requires_renegade) && existing_uplink?.is_syndicate == new_uplink?.is_syndicate)
+				continue
 			if(!allow_multiple)
 				if(imp_e.uses < initial(imp_e.uses)*2)
 					if(uses == -1)
