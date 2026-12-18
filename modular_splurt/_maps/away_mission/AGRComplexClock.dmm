@@ -1296,7 +1296,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/apc/auto_name/north{
-	req_access = list(0)
+	req_access = list()
 	},
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating,
@@ -9705,7 +9705,7 @@
 /area/awaymission/complex/research)
 "iia" = (
 /obj/structure/closet/secure_closet/medical1{
-	req_access = list(0)
+	req_access = list()
 	},
 /obj/item/reagent_containers/glass/bottle/kelotane,
 /obj/item/reagent_containers/glass/bottle/kelotane,
@@ -10358,7 +10358,7 @@
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/structure/closet/secure_closet/medical1{
-	req_access = list(0)
+	req_access = list()
 	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
@@ -20518,7 +20518,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
-/obj/machinery/chem_dispenser/chem_synthesizer,
+/obj/machinery/chem_dispenser,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "rDV" = (
