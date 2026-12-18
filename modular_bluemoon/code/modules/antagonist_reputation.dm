@@ -54,172 +54,627 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	icon_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	var/ability_branch
 	var/ability_threshold = 150
+	var/next_activation = 0
 
 /datum/action/innate/inteq_renegade_ability/Activate()
 	if(owner)
 		to_chat(owner, span_notice("Эта способность пока не реализована."))
 
+/datum/action/innate/inteq_renegade_ability/proc/get_carbon_owner()
+	if(iscarbon(owner))
+		return owner
+	return null
+
+/datum/action/innate/inteq_renegade_ability/proc/on_cooldown()
+	if(world.time < next_activation)
+		if(owner)
+			to_chat(owner, span_warning("Способность ещё перезаряжается."))
+		return TRUE
+	return FALSE
+
+/datum/action/innate/inteq_renegade_ability/proc/begin_cooldown(delay)
+	next_activation = world.time + delay
+
+/datum/action/innate/inteq_renegade_ability/proc/toggle_owner_trait(trait)
+	if(HAS_TRAIT(owner, trait))
+		REMOVE_TRAIT(owner, trait, "inteq_renegade_ability")
+		return FALSE
+	ADD_TRAIT(owner, trait, "inteq_renegade_ability")
+	return TRUE
+
 /datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown
 	name = "Отключение АПЦ"
-	desc = "Заготовка способности ветки «Скрытность»: временно отключает выбранный АПЦ."
+	desc = "Способность ветки «Скрытность»: временно отключает выбранный АПЦ."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps
 	name = "Бесшумный шаг"
-	desc = "Заготовка способности ветки «Скрытность» уровня 300, вдохновлённая имплантом бесшумного передвижения."
+	desc = "Способность ветки «Скрытность» уровня 300, вдохновлённая имплантом бесшумного передвижения."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision
 	name = "Тепловое зрение"
-	desc = "Заготовка способности ветки «Скрытность» уровня 300, вдохновлённая имплантом термального зрения."
+	desc = "Способность ветки «Скрытность» уровня 300, вдохновлённая имплантом термального зрения."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/stealth/area_blackout
 	name = "Затемнение зоны"
-	desc = "Заготовка способности ветки «Скрытность»: временно отключает свет в выбранной зоне."
+	desc = "Способность ветки «Скрытность»: временно отключает свет в выбранной зоне."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	name = "Камуфляжный кокон"
-	desc = "Заготовка способности ветки «Скрытность» уровня 600, вдохновлённая стелс-имплантом."
+	desc = "Способность ветки «Скрытность» уровня 600, вдохновлённая стелс-имплантом."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/stealth/warp_recall
 	name = "Возвратный скачок"
-	desc = "Заготовка способности ветки «Скрытность» уровня 600, вдохновлённая варп-имплантом."
+	desc = "Способность ветки «Скрытность» уровня 600, вдохновлённая варп-имплантом."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision
 	name = "Рентгеновское зрение"
-	desc = "Заготовка способности ветки «Скрытность» уровня 1000, вдохновлённая имплантом рентгеновского зрения."
+	desc = "Способность ветки «Скрытность» уровня 1000, вдохновлённая имплантом рентгеновского зрения."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 1000
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite
 	name = "Оптический комплекс"
-	desc = "Заготовка способности ветки «Скрытность» уровня 1000, вдохновлённая имплантом военной оптики."
+	desc = "Способность ветки «Скрытность» уровня 1000, вдохновлённая имплантом военной оптики."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 1000
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield
 	name = "Поддельный майндшилд"
-	desc = "Заготовка способности ветки «Афера»: временно имитирует наличие майндшилда."
+	desc = "Способность ветки «Афера»: временно имитирует наличие майндшилда."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 
 /datum/action/innate/inteq_renegade_ability/deception/freedom_pulse
 	name = "Срыв захвата"
-	desc = "Заготовка способности ветки «Афера» уровня 300, вдохновлённая имплантом освобождения."
+	desc = "Способность ветки «Афера» уровня 300, вдохновлённая имплантом освобождения."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/deception/hidden_storage
 	name = "Скрытое хранилище"
-	desc = "Заготовка способности ветки «Афера» уровня 300, вдохновлённая имплантом хранилища."
+	desc = "Способность ветки «Афера» уровня 300, вдохновлённая имплантом хранилища."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access
 	name = "Обход проверки доступа"
-	desc = "Заготовка способности ветки «Афера»: открывает соседнюю дверь без проверки доступа."
+	desc = "Способность ветки «Афера»: открывает соседнюю дверь без проверки доступа."
 	button_icon_state = "rune_shatter"
 	ability_branch = "deception"
 
 /datum/action/innate/inteq_renegade_ability/deception/internal_radio
 	name = "Внутреннее радио"
-	desc = "Заготовка способности ветки «Афера» уровня 600, вдохновлённая имплантом внутренней связи."
+	desc = "Способность ветки «Афера» уровня 600, вдохновлённая имплантом внутренней связи."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal
 	name = "Сигнал напарнику"
-	desc = "Заготовка способности ветки «Афера» уровня 600, вдохновлённая имплантом сигнала о гибели."
+	desc = "Способность ветки «Афера» уровня 600, вдохновлённая имплантом сигнала о гибели."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver
 	name = "Биоморфная печень"
-	desc = "Заготовка способности ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
+	desc = "Способность ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 1000
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
 	name = "Биоморфные лёгкие"
-	desc = "Заготовка способности ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
+	desc = "Способность ветки «Афера» уровня 1000, вдохновлённая биоморфным имплантируемым органом."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 1000
 
 /datum/action/innate/inteq_renegade_ability/assault/dual_wield
 	name = "Одновременный выстрел"
-	desc = "Заготовка способности ветки «Штурм»: одновременно стреляет из двух одноручных стволов."
+	desc = "Способность ветки «Штурм»: одновременно стреляет из двух одноручных стволов."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
 	name = "Адреналиновый рывок"
-	desc = "Заготовка способности ветки «Штурм» уровня 300, вдохновлённая адреналиновым имплантом."
+	desc = "Способность ветки «Штурм» уровня 300, вдохновлённая адреналиновым имплантом."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/assault/reinforced_jump
 	name = "Усиленный прыжок"
-	desc = "Заготовка способности ветки «Штурм» уровня 300, вдохновлённая имплантом усиленных сухожилий."
+	desc = "Способность ветки «Штурм» уровня 300, вдохновлённая имплантом усиленных сухожилий."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 300
 
 /datum/action/innate/inteq_renegade_ability/assault/combat_stimulant
 	name = "Боевой стимулятор"
-	desc = "Заготовка способности ветки «Штурм»: постепенно восстанавливает здоровье и выносливость."
+	desc = "Способность ветки «Штурм»: постепенно восстанавливает здоровье и выносливость."
 	button_icon_state = "mansus_speech"
 	ability_branch = "assault"
 
 /datum/action/innate/inteq_renegade_ability/assault/mantis_blade
 	name = "Клинок богомола"
-	desc = "Заготовка способности ветки «Штурм» уровня 600, вдохновлённая имплантом клинка."
+	desc = "Способность ветки «Штурм» уровня 600, вдохновлённая имплантом клинка."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/assault/monowire
 	name = "Мономолекулярная струна"
-	desc = "Заготовка способности ветки «Штурм» уровня 600, вдохновлённая имплантом мононити."
+	desc = "Способность ветки «Штурм» уровня 600, вдохновлённая имплантом мононити."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 600
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker
 	name = "Режим берсерка"
-	desc = "Заготовка способности ветки «Штурм» уровня 1000, вдохновлённая боевым имплантом берсерка."
+	desc = "Способность ветки «Штурм» уровня 1000, вдохновлённая боевым имплантом берсерка."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 1000
 
 /datum/action/innate/inteq_renegade_ability/assault/ballistic_processor
 	name = "Баллистический процессор"
-	desc = "Заготовка способности ветки «Штурм» уровня 1000, вдохновлённая баллистическим имплантом."
+	desc = "Способность ветки «Штурм» уровня 1000, вдохновлённая баллистическим имплантом."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 1000
+
+// Реализации способностей Renegade. Все эффекты построены на механиках форка: трейты, реагенты, APC, двери, физиология.
+
+/datum/movespeed_modifier/inteq_berserker
+	multiplicative_slowdown = -0.25
+
+/obj/item/melee/transforming/energy/sword/monowire
+	name = "мономолекулярная струна"
+	desc = "Струна из мономолекулярного сплава, свёрнутая в катушку. Одно касание рассекает всё, что не прочнее брони."
+	force = 30
+	throwforce = 2
+
+/datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/obj/machinery/power/apc/target_apc
+	var/best_dist = 8
+	for(var/obj/machinery/power/apc/apc as anything in orange(7, owner_mob))
+		if(!apc.operating || !apc.is_operational())
+			continue
+		var/dist = get_dist(owner_mob, apc)
+		if(dist < best_dist)
+			best_dist = dist
+			target_apc = apc
+	if(!target_apc)
+		to_chat(owner_mob, span_warning("Рядом нет работающего АПЦ."))
+		return
+	target_apc.toggle_breaker(owner_mob)
+	to_chat(owner_mob, span_notice("АПЦ выведен из строя."))
+	begin_cooldown(30 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(restore_apc), WEAKREF(target_apc)), 60 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown/proc/restore_apc(datum/weakref/apc_ref)
+	var/obj/machinery/power/apc/apc = apc_ref?.resolve()
+	if(apc && !apc.operating)
+		apc.operating = TRUE
+		apc.update()
+		apc.update_appearance()
+
+/datum/action/innate/inteq_renegade_ability/stealth/area_blackout/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/area/owner_area = get_area(owner_mob)
+	if(!owner_area)
+		return
+	var/list/obj/machinery/light/affected = list()
+	for(var/obj/machinery/light/light as anything in GLOB.machines)
+		if(get_area(light) == owner_area && light.on)
+			affected += light
+			light.seton(FALSE)
+	if(!length(affected))
+		to_chat(owner_mob, span_warning("В этой зоне нет включённого света."))
+		return
+	to_chat(owner_mob, span_notice("Свет в зоне погас."))
+	begin_cooldown(90 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(restore_lights), affected.Copy()), 30 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/stealth/area_blackout/proc/restore_lights(list/lights)
+	for(var/obj/machinery/light/light as anything in lights)
+		if(!QDELETED(light))
+			light.seton(TRUE)
+
+/datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(toggle_owner_trait(TRAIT_SILENT_FOOTSTEPS))
+		to_chat(owner_mob, span_notice("Шаги стали бесшумными."))
+	else
+		to_chat(owner_mob, span_notice("Шаги снова слышны."))
+
+/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	owner_mob.see_infrared = !owner_mob.see_infrared
+	to_chat(owner_mob, span_notice("Тепловое зрение [owner_mob.see_infrared ? "включено" : "выключено"]."))
+
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
+	var/prev_invisibility = 0
+
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	prev_invisibility = owner_mob.invisibility
+	owner_mob.invisibility = 20
+	to_chat(owner_mob, span_notice("Камуфляжный кокон скрыл вас на 10 секунд."))
+	begin_cooldown(90 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(restore_invisibility)), 10 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/proc/restore_invisibility()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(owner_mob && owner_mob.invisibility == 20)
+		owner_mob.invisibility = prev_invisibility
+
+/datum/action/innate/inteq_renegade_ability/stealth/warp_recall
+	var/turf/recall_turf
+
+/datum/action/innate/inteq_renegade_ability/stealth/warp_recall/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	if(!recall_turf)
+		recall_turf = get_turf(owner_mob)
+		to_chat(owner_mob, span_notice("Точка возврата запомнена: [get_area_name(recall_turf)]. Повторная активация вернёт вас сюда."))
+		begin_cooldown(2 SECONDS)
+		return
+	if(!do_teleport(owner_mob, recall_turf, no_effects = TRUE, channel = TELEPORT_CHANNEL_QUANTUM))
+		to_chat(owner_mob, span_warning("Телепортация не удалась."))
+		return
+	to_chat(owner_mob, span_notice("Возврат в запомненную точку."))
+	begin_cooldown(60 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/stealth/xray_vision/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(toggle_owner_trait(TRAIT_XRAY_VISION))
+		to_chat(owner_mob, span_notice("Рентгеновское зрение включено."))
+	else
+		to_chat(owner_mob, span_notice("Рентгеновское зрение выключено."))
+
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite
+	var/active_suite = FALSE
+	var/prev_see_in_dark = 0
+
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(active_suite)
+		owner_mob.see_in_dark = prev_see_in_dark
+		owner_mob.see_infrared = FALSE
+		owner_mob.sight &= ~SEE_TURFS
+		active_suite = FALSE
+		to_chat(owner_mob, span_notice("Оптический комплекс выключен."))
+		return
+	prev_see_in_dark = owner_mob.see_in_dark
+	owner_mob.see_in_dark = 8
+	owner_mob.see_infrared = TRUE
+	owner_mob.sight |= SEE_TURFS
+	active_suite = TRUE
+	to_chat(owner_mob, span_notice("Оптический комплекс включён: темнота, инфракрасное зрение и мезоны."))
+
+/datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(toggle_owner_trait(TRAIT_FAKE_MINDSHIELD))
+		to_chat(owner_mob, span_notice("Поддельный майндшилд активен: для носителей сканеров вы выглядите защищённым."))
+	else
+		to_chat(owner_mob, span_notice("Поддельный майндшилд отключён."))
+
+/datum/action/innate/inteq_renegade_ability/deception/door_access/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/obj/machinery/door/airlock/target_door
+	var/best_dist = 8
+	for(var/obj/machinery/door/airlock/door as anything in orange(7, owner_mob))
+		if(!door.density)
+			continue
+		var/dist = get_dist(owner_mob, door)
+		if(dist < best_dist)
+			best_dist = dist
+			target_door = door
+	if(!target_door)
+		to_chat(owner_mob, span_warning("Рядом нет закрытой двери."))
+		return
+	target_door.open_sesame()
+	to_chat(owner_mob, span_notice("Дверь открыта в обход проверки доступа."))
+	begin_cooldown(20 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(close_door), WEAKREF(target_door)), 6 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/deception/door_access/proc/close_door(datum/weakref/door_ref)
+	var/obj/machinery/door/airlock/door = door_ref?.resolve()
+	if(door && !QDELETED(door) && !door.density)
+		door.operating = TRUE
+		door.close()
+
+/datum/action/innate/inteq_renegade_ability/deception/freedom_pulse/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	if(!owner_mob.handcuffed && !owner_mob.legcuffed)
+		to_chat(owner_mob, span_warning("Вы не связаны."))
+		return
+	owner_mob.uncuff()
+	to_chat(owner_mob, span_notice("Оковы сброшены."))
+	begin_cooldown(60 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/deception/hidden_storage
+	var/obj/item/stored_item
+
+/datum/action/innate/inteq_renegade_ability/deception/hidden_storage/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	if(stored_item)
+		if(owner_mob.put_in_hand(stored_item))
+			to_chat(owner_mob, span_notice("Предмет извлечён из хранилища."))
+			stored_item = null
+		else
+			to_chat(owner_mob, span_warning("Руки заняты, предмет не помещается."))
+		begin_cooldown(2 SECONDS)
+		return
+	var/obj/item/held_item = owner_mob.get_active_held_item()
+	if(!held_item)
+		to_chat(owner_mob, span_warning("В активной руке нет предмета."))
+		return
+	stored_item = held_item
+	held_item.forceMove(owner_mob)
+	to_chat(owner_mob, span_notice("Предмет спрятан внутри тела."))
+	begin_cooldown(2 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/deception/internal_radio/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/obj/item/encryptionkey/syndicate/key = new(get_turf(owner_mob))
+	if(!owner_mob.put_in_hand(key))
+		qdel(key)
+		to_chat(owner_mob, span_warning("Руки заняты, ключ не помещается."))
+		return
+	to_chat(owner_mob, span_notice("Получен ключ шифрования InteQ. Вставьте его в радио, чтобы выйти на закрытый канал."))
+	begin_cooldown(120 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal
+	var/armed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(armed)
+		to_chat(owner_mob, span_warning("Сигнал уже взведён."))
+		return
+	RegisterSignal(owner_mob, COMSIG_LIVING_DEATH, PROC_REF(on_death_signal))
+	armed = TRUE
+	to_chat(owner_mob, span_notice("Сигнал взведён: при вашей гибели другие оперативники InteQ получат координаты."))
+
+/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal/proc/on_death_signal(datum/source)
+	SIGNAL_HANDLER
+	armed = FALSE
+	UnregisterSignal(source, COMSIG_LIVING_DEATH)
+	var/turf/death_turf = get_turf(source)
+	var/mob/dead_mob = source
+	var/death_message = "Сигнал агента InteQ: [dead_mob?.real_name || "неизвестный"] погиб в [get_area_name(death_turf)] ([death_turf.x], [death_turf.y], [death_turf.z])."
+	for(var/mob/player_mob as anything in GLOB.player_list)
+		var/datum/mind/candidate_mind = player_mob.mind
+		if(candidate_mind?.current && candidate_mind.current != source && candidate_mind.has_antag_datum(/datum/antagonist/inteq_renegade))
+			to_chat(candidate_mind.current, span_danger(death_message))
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver
+	var/active_biomorphed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || !ishuman(owner_mob))
+		return
+	var/mob/living/carbon/human/human_owner = owner_mob
+	if(active_biomorphed)
+		human_owner.physiology.tox_mod = 1
+		active_biomorphed = FALSE
+		to_chat(owner_mob, span_notice("Биоморфная печень отключена."))
+	else
+		human_owner.physiology.tox_mod = 0.15
+		active_biomorphed = TRUE
+		to_chat(owner_mob, span_notice("Биоморфная печень включена: токсины почти не вредят."))
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
+	var/active_biomorphed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || !ishuman(owner_mob))
+		return
+	var/mob/living/carbon/human/human_owner = owner_mob
+	if(active_biomorphed)
+		human_owner.physiology.oxy_mod = 1
+		active_biomorphed = FALSE
+		to_chat(owner_mob, span_notice("Биоморфные лёгкие отключены."))
+	else
+		human_owner.physiology.oxy_mod = 0.15
+		active_biomorphed = TRUE
+		to_chat(owner_mob, span_notice("Биоморфные лёгкие включены: кислородное голодание почти не вредит."))
+
+/datum/action/innate/inteq_renegade_ability/assault/dual_wield/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/turf/target_turf = get_step(owner_mob, owner_mob.dir)
+	if(!target_turf)
+		return
+	var/fired = FALSE
+	for(var/obj/item/held_item as anything in list(owner_mob.get_active_held_item(), owner_mob.get_inactive_held_item()))
+		if(!istype(held_item, /obj/item/gun))
+			continue
+		var/obj/item/gun/gun = held_item
+		gun.do_fire(target_turf, owner_mob, FALSE)
+		fired = TRUE
+	if(!fired)
+		to_chat(owner_mob, span_warning("В руках нет огнестрельного оружия."))
+		return
+	begin_cooldown(10 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	if(!owner_mob.reagents)
+		to_chat(owner_mob, span_warning("Организм не принимает стимулятор."))
+		return
+	owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 12)
+	owner_mob.adjustStaminaLoss(-100)
+	to_chat(owner_mob, span_notice("Адреналин: силы восстановлены."))
+	begin_cooldown(90 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/reinforced_jump/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/turf/current_turf = get_turf(owner_mob)
+	var/turf/target_turf = current_turf
+	for(var/i in 1 to 4)
+		var/turf/next_turf = get_step(target_turf, owner_mob.dir)
+		if(!next_turf || istype(next_turf, /turf/closed))
+			break
+		target_turf = next_turf
+	if(target_turf == current_turf)
+		to_chat(owner_mob, span_warning("Впереди препятствие."))
+		return
+	owner_mob.throw_at(target_turf, 4, 2)
+	begin_cooldown(15 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant
+	var/stimulant_ticks = 0
+
+/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	if(stimulant_ticks > 0)
+		to_chat(owner_mob, span_warning("Стимулятор уже действует."))
+		return
+	stimulant_ticks = 10
+	begin_cooldown(120 SECONDS)
+	to_chat(owner_mob, span_notice("Боевой стимулятор: восстановление в течение 20 секунд."))
+	addtimer(CALLBACK(src, PROC_REF(stimulant_tick)), 2 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant/proc/stimulant_tick()
+	stimulant_ticks--
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(owner_mob && isliving(owner_mob))
+		owner_mob.adjustBruteLoss(-2)
+		owner_mob.adjustFireLoss(-2)
+		owner_mob.adjustOxyLoss(-2)
+		owner_mob.adjustStaminaLoss(-10)
+	if(stimulant_ticks > 0)
+		addtimer(CALLBACK(src, PROC_REF(stimulant_tick)), 2 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/mantis_blade/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/obj/item/melee/transforming/energy/sword/blade = new(get_turf(owner_mob))
+	if(!owner_mob.put_in_hand(blade))
+		qdel(blade)
+		to_chat(owner_mob, span_warning("Руки заняты, клинок не помещается."))
+		return
+	to_chat(owner_mob, span_notice("Клинок богомола развёрнут."))
+	begin_cooldown(120 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/monowire/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/obj/item/melee/transforming/energy/sword/monowire/wire = new(get_turf(owner_mob))
+	if(!owner_mob.put_in_hand(wire))
+		qdel(wire)
+		to_chat(owner_mob, span_warning("Руки заняты, струна не помещается."))
+		return
+	to_chat(owner_mob, span_notice("Мономолекулярная струна готова."))
+	begin_cooldown(120 SECONDS)
+
+/datum/action/innate/inteq_renegade_ability/assault/berserker
+	var/active_berserk = FALSE
+
+/datum/action/innate/inteq_renegade_ability/assault/berserker/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob)
+		return
+	if(active_berserk)
+		owner_mob.remove_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
+		if(ishuman(owner_mob))
+			var/mob/living/carbon/human/human_owner = owner_mob
+			human_owner.physiology.brute_mod = 1
+			human_owner.physiology.burn_mod = 1
+		active_berserk = FALSE
+		to_chat(owner_mob, span_notice("Режим берсерка выключен."))
+		return
+	owner_mob.add_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
+	if(ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.brute_mod = 0.4
+		human_owner.physiology.burn_mod = 0.4
+	active_berserk = TRUE
+	to_chat(owner_mob, span_notice("Режим берсерка включён: сопротивление урону и скорость повышены."))
+
+/datum/action/innate/inteq_renegade_ability/assault/ballistic_processor/Activate()
+	var/mob/living/carbon/owner_mob = get_carbon_owner()
+	if(!owner_mob || on_cooldown())
+		return
+	var/reloaded = FALSE
+	for(var/obj/item/held_item as anything in owner_mob.held_items.Copy())
+		if(!istype(held_item, /obj/item/gun/ballistic))
+			continue
+		var/obj/item/gun/ballistic/gun = held_item
+		if(gun.magazine)
+			qdel(gun.magazine)
+		gun.magazine = new gun.mag_type(gun)
+		gun.chamber_round()
+		gun.update_icon()
+		reloaded = TRUE
+	if(!reloaded)
+		to_chat(owner_mob, span_warning("В руках нет баллистического оружия."))
+		return
+	to_chat(owner_mob, span_notice("Баллистический процессор мгновенно перезарядил оружие."))
+	begin_cooldown(30 SECONDS)
 
 /datum/antagonist/inteq_renegade
 	name = "InteQ Renegade"
@@ -490,6 +945,370 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		reserved_dossiers--
 	return issued_dossiers + reserved_dossiers < TRAITOR_REPUTATION_EVENT_MAX_OCCURRENCES
 
+// Финальные испытания Renegade: настоящие проверяемые цели вместо текстовых поручений.
+// Зачёт финальной миссии возможен только в Dynamic Hard — во всех подтипах ниже.
+
+// Захват шаттла как финальная операция: зачёт только в Dynamic Hard.
+/datum/objective/hijack/inteq_final/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	return ..()
+
+// Подрыв боеголовки как финальная операция: зачёт только в Dynamic Hard.
+/datum/objective/nuclear/inteq_final/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	return ..()
+
+// Кража диска как часть финальной операции: зачёт только в Dynamic Hard.
+/datum/objective/steal/inteq_final/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	return ..()
+/datum/objective/inteq/final_mission_base
+	completable = TRUE
+
+/datum/objective/inteq/final_mission_base/final_heads
+	var/list/datum/weakref/target_refs = list()
+
+/datum/objective/inteq/final_mission_base/final_heads/proc/snapshot_command_heads()
+	target_refs.Cut()
+	for(var/mob/player_mob as anything in GLOB.player_list)
+		var/datum/mind/candidate_mind = player_mob.mind
+		if(!candidate_mind || candidate_mind == owner)
+			continue
+		if(candidate_mind.assigned_role in GLOB.command_positions)
+			target_refs += WEAKREF(candidate_mind)
+
+/datum/objective/inteq/final_mission_base/final_heads/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	var/mob/living/carbon/owner_mob = owner?.current
+	if(!isliving(owner_mob))
+		return FALSE
+	var/list/obj/item/bodypart/head/carried_heads = list()
+	for(var/obj/item/bodypart/head/head as anything in owner_mob.GetAllContents())
+		carried_heads += head
+	var/list/obj/item/bodypart/head/matched_heads = list()
+	for(var/datum/weakref/target_ref in target_refs)
+		var/datum/mind/target_mind = target_ref.resolve()
+		var/mob/living/target_mob = target_mind?.current
+		if(!target_mob || target_mob.stat != DEAD)
+			return FALSE
+		if(ishuman(target_mob))
+			var/mob/living/carbon/human/target_human = target_mob
+			if(target_human.get_bodypart(BODY_ZONE_HEAD))
+				return FALSE
+		var/obj/item/bodypart/head/matched_head
+		for(var/obj/item/bodypart/head/head as anything in carried_heads)
+			if(head in matched_heads)
+				continue
+			if(head.real_name && target_mob.real_name && head.real_name == target_mob.real_name)
+				matched_head = head
+				break
+		if(!matched_head)
+			for(var/obj/item/bodypart/head/head as anything in carried_heads)
+				if(!(head in matched_heads))
+					matched_head = head
+					break
+		if(!matched_head)
+			return FALSE
+		matched_heads += matched_head
+	return TRUE
+
+/datum/objective/inteq/final_mission_base/final_reinforcement/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	if(!system?.final_mission_activated)
+		return FALSE
+	for(var/mob/player_mob as anything in GLOB.player_list)
+		var/datum/mind/candidate_mind = player_mob.mind
+		if(!candidate_mind)
+			continue
+		if(candidate_mind.has_antag_datum(/datum/antagonist/nukeop) && isliving(candidate_mind.current) && is_station_level(candidate_mind.current.z))
+			return TRUE
+	return FALSE
+
+/datum/objective/inteq/final_mission_base/final_crystal/check_completion()
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		return FALSE
+	var/datum/traitor_reputation_system/system = get_reputation_system()
+	return system?.cascade_started == TRUE
+
+#define SUPERMATTER_CASCADE_PERCENT 80
+
+// Порт каскада суперматерии с /tg/station (destabilizing_crystal, sm_delam/cascade, crystal_mass, cascade_portal).
+// Адаптации под BlueMoon: нет системы delam-стратегий (кристалл запускает каскад сразу, как локальный explode()),
+// mood-ивента cascade, флага шаттла supermatter_cascade и сигнала PRE_BULLET_ACT — эти места отмечены в коде.
+
+/obj/item/destabilizing_crystal
+	name = "дестабилизирующий кристалл"
+	desc = "Кристалл, способный дестабилизировать суперматерию и запустить резонансный каскад. Аккуратно приложите его к полностью стабильной суперматерии и начните деламинацию. Не дайте никому вас остановить."
+	icon = 'icons/obj/machines/engine/supermatter.dmi'
+	icon_state = "destabilizing_crystal"
+	w_class = WEIGHT_CLASS_NORMAL
+	item_flags = NO_PIXEL_RANDOM_DROP
+	throwforce = 5
+	throw_speed = 1
+	throw_range = 2
+
+/obj/item/destabilizing_crystal/proc/use_on_supermatter(obj/machinery/power/supermatter_crystal/sm, mob/living/user)
+	if(!sm.is_main_engine)
+		to_chat(user, span_warning("Кристалл можно применять только к главной суперматерии."))
+		return FALSE
+	if(sm.get_integrity() < SUPERMATTER_CASCADE_PERCENT)
+		to_chat(user, span_warning("Кристалл можно применять только к суперматерии с целостностью не ниже [SUPERMATTER_CASCADE_PERCENT]%."))
+		return FALSE
+	to_chat(user, span_warning("Вы начинаете прикреплять [src] к суперматерии..."))
+	if(!do_after(user, 3 SECONDS, sm))
+		return FALSE
+	message_admins("[key_name_admin(user)] прикрепил [src] к суперматерии в [ADMIN_VERBOSEJMP(sm)].")
+	user.log_message("прикрепил [src] к суперматерии", LOG_GAME)
+	user.investigate_log("прикрепил [src] к суперматерии.", INVESTIGATE_SUPERMATTER)
+	to_chat(user, span_danger("[src] щёлкает и прилипает к суперматерии."))
+	var/datum/antagonist/inteq_renegade/renegade = user.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	if(renegade?.reputation_system)
+		renegade.reputation_system.cascade_started = TRUE
+	var/datum/sm_delam/cascade/cascade = new
+	cascade.delaminate(sm)
+	qdel(src)
+	return TRUE
+
+/datum/sm_delam/cascade
+
+/datum/sm_delam/cascade/proc/delaminate(obj/machinery/power/supermatter_crystal/sm)
+	set waitfor = FALSE
+	var/turf/sm_turf = get_turf(sm)
+	message_admins("[ADMIN_VERBOSEJMP(sm)] запустил резонансный каскад.")
+	sm.investigate_log("запустил резонансный каскад.", INVESTIGATE_SUPERMATTER)
+	effect_explosion(sm)
+	effect_emergency_state(sm)
+	effect_cascade_demoralize()
+	priority_announce("Произошло событие резонансного сдвига типа C в вашем секторе. Сканирование указывает на локальный колебательный флюс, влияющий на пространственную и гравитационную подструктуры. Образовалось несколько резонансных очагов. Просьба сохранять спокойствие.", "Ассоциация наблюдения НаноТрейзен", 'sound/announcer/alarm/airraid.ogg')
+	sleep(2 SECONDS)
+	effect_strand_shuttle()
+	sleep(5 SECONDS)
+	var/obj/cascade_portal/rift = effect_evac_rift_start()
+	RegisterSignal(rift, COMSIG_QDELETING, PROC_REF(end_round_holder))
+	SSsupermatter_cascade.can_fire = TRUE
+	SSsupermatter_cascade.cascade_initiated = TRUE
+	effect_crystal_mass(sm_turf, rift)
+	qdel(sm)
+
+/datum/sm_delam/cascade/proc/calculate_explosion(obj/machinery/power/supermatter_crystal/sm)
+	return sm.explosion_power * clamp(sm.power / POWER_PENALTY_THRESHOLD, 0.205, 1)
+
+/datum/sm_delam/cascade/proc/effect_explosion(obj/machinery/power/supermatter_crystal/sm)
+	var/turf/sm_turf = get_turf(sm)
+	var/calc = calculate_explosion(sm)
+	explosion(sm_turf, calc * 0.5, calc + 2, calc + 4)
+
+/datum/sm_delam/cascade/proc/effect_emergency_state(obj/machinery/power/supermatter_crystal/sm)
+	make_maint_all_access()
+	var/turf/sm_turf = get_turf(sm)
+	for(var/obj/machinery/light/light_to_break in GLOB.machines)
+		var/turf/light_turf = get_turf(light_to_break)
+		if(sm_turf && light_turf && light_turf.z == sm_turf.z && prob(35))
+			light_to_break.break_light_tube()
+
+/datum/sm_delam/cascade/proc/effect_cascade_demoralize()
+	for(var/mob/player as anything in GLOB.player_list)
+		if(!isdead(player))
+			to_chat(player, span_bolddanger("Всё вокруг вас резонирует с мощной энергией. Это не к добру."))
+			SEND_SIGNAL(player, COMSIG_ADD_MOOD_EVENT, "delam", /datum/mood_event/delam)
+		SEND_SOUND(player, 'sound/magic/charge.ogg')
+
+// Адаптация: в форке нет флага шаттла supermatter_cascade и hostile-environment регистрации,
+// поэтому только бесконечный таймер шаттла.
+/datum/sm_delam/cascade/proc/effect_strand_shuttle()
+	SSshuttle.emergency.setTimer(INFINITY)
+	if(SSshuttle.emergency.mode == SHUTTLE_ESCAPE)
+		minor_announce("ОШИБКА: обнаружена коррупция навигационных протоколов. Соединение с транспондером потеряно. Калибровка резервного маршрута выхода...", "Аварийный шаттл", TRUE)
+		var/area/escape_area = GLOB.areas_by_type[/area/shuttle/escape]
+		if(escape_area)
+			for(var/turf/escape_turf in escape_area.contents)
+				for(var/mob/living/mob in escape_turf)
+					if(mob.buckled)
+						continue
+					if(mob.client)
+						shake_camera(mob, 3 SECONDS * 0.25, 1)
+					mob.Paralyze(3 SECONDS, TRUE)
+
+/datum/sm_delam/cascade/proc/effect_evac_rift_start()
+	var/obj/cascade_portal/rift = new /obj/cascade_portal(pick(GLOB.generic_event_spawns))
+	priority_announce("Нас поразил секторный электромагнитный импульс. Все системы тяжело повреждены, включая те, что нужны для навигации шаттла. Мы можем лишь заключить, что на станции или рядом с ней происходит каскад суперматерии.\n\nЭвакуация обычными средствами больше невозможна; однако нам удалось открыть разлом рядом с [get_area_name(rift)]. Весь персонал обязан войти в разлом любыми доступными средствами.\n\n[Gibberish("Спасение выживших будет проведено после восстановления необходимых средств.", FALSE, 5)] [Gibberish("Удачи--", FALSE, 25)]")
+	return rift
+
+/datum/sm_delam/cascade/proc/effect_crystal_mass(turf/sm_turf, avoid)
+	new /obj/crystal_mass(sm_turf)
+	var/list/possible_spawns = GLOB.generic_event_spawns.Copy()
+	for(var/i in 1 to rand(4, 6))
+		var/turf/spawn_location
+		var/attempts = 0
+		do
+			spawn_location = pick_n_take(possible_spawns)
+			attempts++
+		while(spawn_location && get_dist(spawn_location, avoid) < 30 && attempts < 20)
+		if(spawn_location)
+			new /obj/crystal_mass(get_turf(spawn_location))
+
+// Сигнальные обработчики не могут спать, поэтому уходим в асинхронный вызов.
+/datum/sm_delam/cascade/proc/end_round_holder()
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(effect_evac_rift_end))
+
+/datum/sm_delam/cascade/proc/effect_evac_rift_end()
+	priority_announce("[Gibberish("Разлом уничтожен, мы больше не можем вам помочь.", FALSE, 5)]")
+	sleep(25 SECONDS)
+	priority_announce("Сообщается о формировании кристаллических семян после резонансного сдвига. Быстрое расширение кристаллической массы пропорционально росту гравитационной силы. Предвидится полный гравитационный коллапс материи.", "Ассоциация наблюдения НаноТрейзен")
+	sleep(25 SECONDS)
+	priority_announce("[Gibberish("Все попытки эвакуации прекращены, и все активы выведены из вашего сектора. Оставшимся выжившим [station_name()] — прощайте.", FALSE, 5)]")
+	if(SSshuttle.emergency.mode == SHUTTLE_ESCAPE)
+		var/shuttle_msg = "Навигационный протокол переведён на резервный маршрут. Переориентация блюспейс-корабля на вектор выхода. ETA 15 секунд."
+		if(SSshuttle.emergency.is_hijacked())
+			shuttle_msg = Gibberish(shuttle_msg, TRUE, 15)
+		minor_announce(shuttle_msg, "Аварийный шаттл", TRUE)
+		SSshuttle.emergency.setTimer(15 SECONDS)
+		return
+	sleep(10 SECONDS)
+	SSticker.news_report = "supermatter_cascade"
+	SSticker.force_ending = TRUE
+
+/obj/crystal_mass
+	name = "кристаллическая масса"
+	desc = "Эта массивная кристаллическая масса нависает над вами, трескается и скрипит при каждом, казалось бы, случайном движении."
+	icon = 'icons/turf/crystal_cascade.dmi'
+	icon_state = "crystal_cascade_1"
+	layer = AREA_LAYER
+	opacity = FALSE
+	density = TRUE
+	anchored = TRUE
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
+	light_power = 1
+	light_range = 5
+	light_color = "#ffff66"
+	move_resist = INFINITY
+	var/list/available_dirs = list(NORTH, SOUTH, EAST, WEST, UP, DOWN)
+	COOLDOWN_DECLARE(sm_wall_cooldown)
+
+/obj/crystal_mass/Initialize(mapload, dir_to_remove)
+	. = ..()
+	icon_state = "crystal_cascade_[rand(1, 6)]"
+	START_PROCESSING(SSsupermatter_cascade, src)
+	playsound(src, 'sound/misc/cracking_crystal.ogg', 45, TRUE)
+	available_dirs -= dir_to_remove
+	var/turf/our_turf = get_turf(src)
+	if(our_turf)
+		our_turf.opacity = FALSE
+
+/obj/crystal_mass/process()
+	if(!COOLDOWN_FINISHED(src, sm_wall_cooldown))
+		return
+	if(!available_dirs || !length(available_dirs))
+		return PROCESS_KILL
+	COOLDOWN_START(src, sm_wall_cooldown, rand(0, 3 SECONDS))
+	var/picked_dir = pick_n_take(available_dirs)
+	var/turf/next_turf = get_step_multiz(src, picked_dir)
+	icon_state = "crystal_cascade_[rand(1, 6)]"
+	if(!next_turf || locate(/obj/crystal_mass) in next_turf)
+		return
+	for(var/atom/movable/checked_atom as anything in next_turf)
+		if(isliving(checked_atom))
+			var/mob/living/checked_mob = checked_atom
+			dust_checked_mob(checked_mob)
+		else if(istype(checked_atom, /obj/cascade_portal))
+			checked_atom.visible_message(span_userdanger("[checked_atom] с визгом закрывается, когда его задевает [src]! Слишком поздно!"))
+			playsound(get_turf(checked_atom), 'sound/magic/charge.ogg', 50, TRUE)
+			qdel(checked_atom)
+		else if(isitem(checked_atom))
+			playsound(get_turf(checked_atom), 'sound/effects/supermatter.ogg', 50, TRUE)
+			qdel(checked_atom)
+	new /obj/crystal_mass(next_turf, get_dir(next_turf, src))
+
+// Адаптация: в форке нет компонента supermatter_crystal и сигнала PRE_BULLET_ACT,
+// поэтому пыль — собственным проктом, а пули масса не ест.
+/obj/crystal_mass/proc/dust_checked_mob(mob/living/nom)
+	nom.visible_message(span_danger("[src] бросается на [nom], касаясь его... тело [nom.p_their()] начинает светиться ярким светом, кристаллизуясь изнутри и присоединяясь к [src]!"), span_userdanger("Кристаллическая масса бросается на вас и бьёт в грудь. Ваше зрение заполняет ослепительный свет, и вы думаете: «Вот и всё»."))
+	playsound(get_turf(src), 'sound/effects/supermatter.ogg', 50, TRUE)
+	nom.dust()
+
+/obj/crystal_mass/singularity_act()
+	return
+
+/obj/crystal_mass/attack_tk(mob/user)
+	if(!iscarbon(user))
+		return
+	var/mob/living/carbon/jedi = user
+	to_chat(jedi, span_userdanger("Это была очень плотная идея."))
+	jedi.ghostize()
+	var/obj/item/organ/brain/rip_u = locate(/obj/item/organ/brain) in jedi.internal_organs
+	if(rip_u)
+		rip_u.Remove(jedi)
+		qdel(rip_u)
+	return COMPONENT_CANCEL_ATTACK_CHAIN
+
+/obj/crystal_mass/Destroy()
+	STOP_PROCESSING(SSsupermatter_cascade, src)
+	return ..()
+
+/obj/cascade_portal
+	name = "разлом блюспейса"
+	desc = "Ваш разум начинает вращаться, пытаясь постичь то, что он видит."
+	icon = 'icons/effects/cascade_portal.dmi'
+	icon_state = "reality"
+	anchored = TRUE
+	appearance_flags = LONG_GLIDE
+	density = TRUE
+	light_color = "#ff2222"
+	light_power = 0.7
+	light_range = 15
+	move_resist = INFINITY
+	pixel_x = -96
+	pixel_y = -96
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
+
+/obj/cascade_portal/Initialize(mapload)
+	. = ..()
+	var/turf/location = get_turf(src)
+	var/area_name = get_area_name(src)
+	message_admins("Разлом выхода создан в [area_name]. [ADMIN_VERBOSEJMP(location)]")
+	log_game("Разлом выхода был создан в [area_name].")
+	investigate_log("создан в [area_name].", INVESTIGATE_SUPERMATTER)
+
+/obj/cascade_portal/Destroy(force, ...)
+	var/turf/location = get_turf(src)
+	var/area_name = get_area_name(src)
+	message_admins("Разлом выхода в [area_name] удалён. [ADMIN_VERBOSEJMP(location)]")
+	log_game("Разлом выхода в [area_name] был удалён.")
+	investigate_log("был удалён.", INVESTIGATE_SUPERMATTER)
+	return ..()
+
+/obj/cascade_portal/Bumped(atom/movable/hit_object)
+	consume(hit_object)
+	new /obj/effect/particle_effect/sparks(loc)
+	playsound(loc, 'sound/magic/charge.ogg', 50, TRUE)
+
+/obj/cascade_portal/proc/consume(atom/movable/consumed_object)
+	if(isliving(consumed_object))
+		consumed_object.visible_message(span_danger("[consumed_object] входит в [src]... Ослепительный свет накрывает тело [consumed_object.p_their()], а затем полностью исчезает!"), span_userdanger("Вы входите в [src], и ваше тело омывает мощный синий свет. Вы размышляете об этом решении, прежде чем оказаться лицом на холодном твёрдом полу."), span_hear("Вы слышите громкий треск, когда мимо проходит искажение."))
+		var/turf/arrival_turf
+		do
+			arrival_turf = get_random_station_turf()
+		while(!arrival_turf || !is_safe_turf(arrival_turf))
+		var/mob/living/consumed_mob = consumed_object
+		message_admins("[key_name_admin(consumed_mob)] вошёл в [src] [ADMIN_VERBOSEJMP(src)].")
+		investigate_log("вошёл в разлом ([key_name(consumed_mob)]).", INVESTIGATE_SUPERMATTER)
+		consumed_mob.forceMove(arrival_turf)
+		consumed_mob.Paralyze(100)
+		consumed_mob.adjustBruteLoss(30)
+		consumed_mob.flash_act(1, TRUE, TRUE)
+		new /obj/effect/particle_effect/sparks(consumed_object)
+		playsound(consumed_object, 'sound/magic/charge.ogg', 50, TRUE)
+	else if(isitem(consumed_object))
+		consumed_object.visible_message(span_danger("[consumed_object] врезается в [src] и исчезает из виду."), null, span_hear("Вы слышите громкий треск, когда мимо проходит искажение."))
+		qdel(consumed_object)
+
 /datum/traitor_reputation_system
 	var/static/author = ""
 	var/static/agent_chat_history_limit = 50
@@ -521,15 +1340,20 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/active_contracts = list()
 	var/list/contract_pool = list()
 	var/list/used_contracts_in_tier = list()
-	var/datum/objective/custom/final_mission
+	var/datum/objective/final_mission
 	var/final_mission_activated = FALSE
+	var/final_mission_type = ""
+	var/cascade_started = FALSE
+	var/list/granted_ability_types = list()
+	var/list/granted_abilities_ui = list()
+	var/list/ability_unlocks_done = list()
 	var/current_tier_index = 0
 	var/static/list/final_mission_templates = list(
-		list("title" = "Операция «Подкрепление»", "description" = "Организуйте прибытие ядерных оперативников на станцию."),
-		list("title" = "Операция «Особый кристалл»", "description" = "Уничтожьте суперматерию, используя специальный кристалл."),
-		list("title" = "Операция «Коллекция»", "description" = "Убейте глав отделов и доставьте их головы InteQ."),
-		list("title" = "Операция «Захват»", "description" = "Захватите аварийный шаттл и уведите его от станции."),
-		list("title" = "Операция «Ядерный финал»", "description" = "Похитите диск ядерной аутентификации и взорвите ядерную боеголовку."),
+		list("type" = "reinforcement", "title" = "Операция «Подкрепление»", "description" = "Организуйте прибытие ядерных оперативников на станцию."),
+		list("type" = "crystal", "title" = "Операция «Особый кристалл»", "description" = "Уничтожьте суперматерию, используя специальный кристалл InteQ: подойдите к ней вплотную и примените кристалл."),
+		list("type" = "heads", "title" = "Операция «Коллекция»", "description" = "Убейте глав отделов, обезглавьте их и носите отрубленные головы при себе."),
+		list("type" = "hijack", "title" = "Операция «Захват»", "description" = "Захватите аварийный шаттл, взломав консоль управления (ALT-ЛКМ по консоли), и уведите его от станции."),
+		list("type" = "nuclear_finale", "title" = "Операция «Ядерный финал»", "description" = "Похитите диск ядерной аутентификации и взорвите ядерную боеголовку."),
 	)
 	var/static/list/reputation_tiers = list(
 		list("threshold" = 150, "bonus_tc" = 4, "bonus_tc_chance" = 15, "threat_level" = "caution", "label" = "Повышенная настороженность"),
@@ -637,6 +1461,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	SIGNAL_HANDLER
 	set_owner_mob_watch(new_character)
 	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	if(owner)
+		for(var/ability_type in granted_ability_types)
+			owner.grant_ability_stub(ability_type)
 	if(owner?.uplink)
 		SStgui.update_uis(owner.uplink)
 
@@ -774,7 +1601,37 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			minor_announce(announce_text, "Центральное командование", TRUE)
 	if(reputation >= 1000 && !final_mission)
 		roll_final_mission()
+	check_ability_unlocks()
 	return reputation
+
+// На каждом пороге репутации в каждой ветке случайным образом выдаётся одна
+// способность из пары с этим порогом. Выдача повторяется при переносе тела.
+/datum/traitor_reputation_system/proc/check_ability_unlocks()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	if(!owner?.owner?.current)
+		return
+	for(var/branch in list("stealth", "deception", "assault"))
+		for(var/threshold in list(150, 300, 600, 1000))
+			if(reputation < threshold)
+				continue
+			var/unlock_key = "[branch]_[threshold]"
+			if(unlock_key in ability_unlocks_done)
+				continue
+			var/list/candidates = list()
+			for(var/datum/action/innate/inteq_renegade_ability/ability_type in owner.ability_stub_types)
+				if(initial(ability_type.ability_branch) == branch && initial(ability_type.ability_threshold) == threshold)
+					candidates += ability_type
+			if(!length(candidates))
+				ability_unlocks_done += unlock_key
+				continue
+			var/picked_type = pick(candidates)
+			var/datum/action/innate/inteq_renegade_ability/granted = owner.grant_ability_stub(picked_type)
+			if(!granted)
+				continue
+			granted_ability_types += picked_type
+			granted_abilities_ui += list(list("name" = granted.name, "branch" = branch, "threshold" = threshold))
+			ability_unlocks_done += unlock_key
+			to_chat(owner.owner.current, span_notice("Доступна способность «[granted.name]» (ветка «[branch]», порог [threshold]). Способность добавлена в панель действий."))
 
 /datum/traitor_reputation_system/proc/roll_final_mission()
 	if(final_mission)
@@ -783,7 +1640,32 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!renegade?.owner)
 		return FALSE
 	var/list/mission_template = pick(final_mission_templates)
-	var/datum/objective/custom/mission = new
+	final_mission_type = mission_template["type"]
+	var/datum/objective/mission
+	switch(final_mission_type)
+		if("reinforcement")
+			mission = new /datum/objective/inteq/final_mission_base/final_reinforcement
+		if("crystal")
+			mission = new /datum/objective/inteq/final_mission_base/final_crystal
+			grant_destabilizing_crystal(renegade)
+		if("heads")
+			var/datum/objective/inteq/final_mission_base/final_heads/heads_mission = new
+			heads_mission.snapshot_command_heads()
+			mission = heads_mission
+		if("hijack")
+			mission = new /datum/objective/hijack/inteq_final
+		if("nuclear_finale")
+			var/datum/objective/steal/inteq_final/disk_mission = new
+			disk_mission.steal_target = /obj/item/disk/nuclear
+			disk_mission.targetinfo = new /datum/objective_item/steal/nukedisc
+			disk_mission.name = "Операция «Ядерный финал»: диск"
+			disk_mission.objective_name = "Финальная операция"
+			disk_mission.explanation_text = "Похитите диск ядерной аутентификации и держите его при себе."
+			disk_mission.owner = renegade.owner
+			renegade.objectives += disk_mission
+			mission = new /datum/objective/nuclear/inteq_final
+		else
+			mission = new /datum/objective/custom
 	mission.owner = renegade.owner
 	mission.name = mission_template["title"]
 	mission.objective_name = "Финальная операция"
@@ -794,9 +1676,21 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		SStgui.update_uis(renegade.uplink)
 	return final_mission
 
+// Кристалл выдаётся на руки при ролле миссии «Особый кристалл».
+/datum/traitor_reputation_system/proc/grant_destabilizing_crystal(datum/antagonist/inteq_renegade/renegade)
+	var/mob/living/carbon/owner_mob = renegade.owner?.current
+	var/obj/item/destabilizing_crystal/crystal = new(get_turf(owner_mob))
+	if(isliving(owner_mob) && owner_mob.put_in_hands(crystal))
+		to_chat(owner_mob, span_notice("InteQ передан особый кристалл. Примените его к суперматерии вплотную."))
+	else if(owner_mob)
+		to_chat(owner_mob, span_notice("Особый кристалл InteQ оставлен у ваших ног. Примените его к суперматерии вплотную."))
+
 /datum/traitor_reputation_system/proc/activate_final_mission(mob/user)
 	var/datum/antagonist/inteq_renegade/renegade = get_owner()
 	if(!isliving(user) || user.stat == DEAD || user != renegade?.owner?.current || reputation < 1000 || !final_mission)
+		return FALSE
+	if(GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		to_chat(user, span_warning("Командование InteQ не санкционировало испытание: текущий уровень угрозы станции недостаточен для его проведения."))
 		return FALSE
 	if(final_mission_activated)
 		return TRUE
@@ -1828,7 +2722,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"threat_label" = threat_label,
 		"current_threshold" = current_tier ? current_tier["threshold"] : 0,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
+		"granted_abilities" = granted_abilities_ui,
 		"final_mission_unlocked" = reputation >= 1000,
+		"final_mission_blocked_medium" = GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD,
+		"final_mission_activated" = final_mission_activated,
+		"final_mission_type" = final_mission_type,
 		"final_mission" = final_mission ? list(
 			"title" = final_mission.name,
 			"description" = final_mission.explanation_text,

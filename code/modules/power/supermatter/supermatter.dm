@@ -958,6 +958,11 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 /obj/machinery/power/supermatter_crystal/attackby(obj/item/W, mob/living/user, params)
 	if(!istype(W) || (W.item_flags & ABSTRACT) || !istype(user))
 		return
+	// BLUEMOON ADD: дестабилизирующий кристалл InteQ запускает каскад суперматерии (порт с /tg).
+	if(istype(W, /obj/item/destabilizing_crystal))
+		var/obj/item/destabilizing_crystal/crystal = W
+		crystal.use_on_supermatter(src, user)
+		return COMPONENT_CANCEL_ATTACK_CHAIN
 	if(istype(W, /obj/item/melee/roastingstick))
 		return ..()
 	if(istype(W, /obj/item/clothing/mask/cigarette))
