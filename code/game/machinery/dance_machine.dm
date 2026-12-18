@@ -13,6 +13,11 @@
 	. = ..()
 	AddComponent(jukebox_type, TRUE, _on_music_toggle = CALLBACK(src, PROC_REF(on_music_toggle)))
 
+/obj/machinery/jukebox/allowed(mob/M)
+	if(istype(get_area(src), /area/hilbertshotel))
+		return TRUE
+	return ..()
+
 /obj/machinery/jukebox/wrench_act(mob/living/user, obj/item/I)
 	. = ..()
 	if(isinspace())

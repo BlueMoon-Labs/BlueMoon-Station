@@ -13,7 +13,7 @@
 
 ## Сборка и переносимость
 
-- После правок DM следуй [общему порядку проверок](../AGENTS.md#компиляция-и-тесты). Штатная команда из корня — `tools/build/build dm -DLOWMEMORYMODE` (Windows — `tools\build\build.bat dm -DLOWMEMORYMODE`). Цель `dm` вызывает DreamMaker через Node.js, если нужна пересборка. Цель `server` дополнительно запускает DreamDaemon.
+- Запускай сборку DM только в случаях, указанных в [общих правилах](../AGENTS.md#компиляция-и-тесты). Штатная команда из корня — `tools/build/build dm -DLOWMEMORYMODE` (Windows — `tools\build\build.bat dm -DLOWMEMORYMODE`). Цель `dm` вызывает DreamMaker через Node.js, если нужна пересборка. Цель `server` дополнительно запускает DreamDaemon.
 - При успехе достаточно краткой сводки с результатом цели, числом ошибок и предупреждений. Сохраняй код возврата команды и диагностику при фильтрации вывода. При сбое изучи полный лог.
 - Не добавляй `-DLOWMEMORYMODE` к командам CI и юнит-тестов. Для локального прогона DM-тестов используй [готовую сборку с `--prebuilt`](../code/modules/unit_tests/AGENTS.md). Цели, которые создают `tgstation.test.*`, для самостоятельной проверки не запускай.
 - Не обходи запрет компилятора через build target или audit-скрипт. `dm`, `dm-test*`, `server`, player-save audit и другие цели могут косвенно запускать BYOND.

@@ -43,6 +43,8 @@
 	move_force = MOVE_FORCE_VERY_STRONG
 	move_resist = MOVE_FORCE_VERY_STRONG
 	pull_force = MOVE_FORCE_VERY_STRONG
+	// ручного голиафа (инжектор Лазаря, пацифицированная фауна) можно оседлать
+	can_buckle = TRUE
 	var/pre_attack = 0
 	var/pre_attack_icon = "Goliath_preattack"
 	loot = list(/obj/item/stack/sheet/animalhide/goliath_hide)
@@ -73,6 +75,9 @@
 	..(gibbed)
 
 /mob/living/simple_animal/hostile/asteroid/goliath/OpenFire()
+	// ручная тварь щупальцами не бьёт - ни по седоку, ни по кому-либо ещё
+	if(is_tame_for_riding())
+		return
 	var/turf/tturf = get_turf(target)
 	if(!isturf(tturf))
 		return

@@ -93,6 +93,58 @@
 	icon_state = "wood_parquet"
 	floor_tile = /obj/item/stack/tile/wood/wood_parquet
 
+/turf/open/floor/wood/wood_1
+	desc = "Stylish dark wood."
+	icon_state = "wood_1"
+
+/turf/open/floor/wood/wood_2
+	desc = "Stylish dark wood."
+	icon_state = "wood_2"
+
+/turf/open/floor/wood/wood_3
+	desc = "Stylish dark wood."
+	icon_state = "wood_3"
+
+/turf/open/floor/wood/wood_4
+	desc = "Stylish dark wood."
+	icon_state = "wood_4"
+
+/turf/open/floor/wood/wood_5
+	desc = "Stylish dark wood."
+	icon_state = "wood_5"
+
+/turf/open/floor/wood/wood_6
+	desc = "Stylish dark wood."
+	icon_state = "wood_6"
+
+/turf/open/floor/wood/wood_7
+	desc = "Stylish dark wood."
+	icon_state = "wood_7"
+
+/turf/open/floor/wood/wood_8
+	desc = "Stylish dark wood."
+	icon_state = "wood_8"
+
+/turf/open/floor/wood/wood_9
+	desc = "Stylish dark wood."
+	icon_state = "wood_9"
+
+/turf/open/floor/wood/wood_10
+	desc = "Stylish dark wood."
+	icon_state = "wood_10"
+
+/turf/open/floor/wood/wood_11
+	desc = "Stylish dark wood."
+	icon_state = "wood_11"
+
+/turf/open/floor/wood/wood_12
+	desc = "Stylish dark wood."
+	icon_state = "wood_12"
+
+/turf/open/floor/wood/wood_13
+	desc = "Stylish dark wood."
+	icon_state = "wood_13"
+
 /turf/open/floor/grass
 	name = "grass patch"
 	desc = "You can't tell if this is real grass or just cheap plastic imitation."

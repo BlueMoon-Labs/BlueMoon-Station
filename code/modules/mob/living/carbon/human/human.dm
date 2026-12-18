@@ -1173,7 +1173,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		return
 	if(istype(target, /mob/living/simple_animal))
 		var/mob/living/simple_animal/rideable = target
-		if(rideable.can_buckle && rideable.tame && rideable != src && !src.buckled)
+		if(rideable.can_buckle && rideable.is_tame_for_riding() && rideable != src && !src.buckled)
 			rideable.prepare_riding()
 			if(rideable.mouse_buckle_handling(src, user))
 				return

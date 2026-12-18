@@ -7,17 +7,31 @@
 	/// ровно столько же, сколько подключение, и на реконнекте честно начинается с нуля.
 	var/bm_lobby_bg_rsc
 	var/bm_lobby_bg_file
+	var/list/bm_lobby_sent_bg = list()
+	var/bm_lobby_music_sent_rsc
+	var/bm_lobby_music_cover_rsc
+	var/bm_lobby_music_cover_file
+	var/bm_lobby_music_cover_seq = 0
 
 /mob/dead/new_player
 	var/bm_lobby_ready = FALSE
+	var/bm_lobby_visible = FALSE
 	var/bm_bg_slot = 0
 	var/bm_assets_sent = FALSE  // asset cache уже отправлен этому клиенту
 	COOLDOWN_DECLARE(bm_ready_cd)
 	var/bm_lobby_music_path = ""
+	var/bm_lobby_music_rsc
+	var/bm_lobby_music_rsc_path = ""
 	var/bm_lobby_track_name = ""
 	/// Личный слайд: не меняет фон остальных игроков и имеет приоритет над админским медиа.
 	var/bm_lobby_image
 	COOLDOWN_DECLARE(bm_slide_cd)
+
+/mob/dead/new_player/proc/bm_is_lobby_viewer()
+	return !QDELETED(src) && client && client.mob == src && bm_lobby_visible && !spawning && !new_character
+
+/mob/dead/new_player/proc/bm_can_receive_lobby_updates()
+	return bm_is_lobby_viewer() && bm_lobby_ready && !SStitle_bm?.is_lobby_overloaded()
 
 /mob/dead/new_player/Login()
 	. = ..()
@@ -38,9 +52,13 @@
 	return ..()
 
 /mob/dead/new_player/proc/bm_show_lobby()
-	if(!client)
+	if(!client || client.mob != src)
 		return
 	if(spawning || new_character)
+		bm_lobby_visible = FALSE
+		return
+	if(SStitle_bm?.is_lobby_overloaded())
+		SStitle_bm.queue_lobby_show(src)
 		return
 
 	winset(client, null, "map.is-visible=false;status_bar.is-visible=false;bm_lobby_browser.is-disabled=false;bm_lobby_browser.is-visible=false")
@@ -51,24 +69,29 @@
 		lobby_asset.send(src)
 
 	if(!SSticker || SSticker.current_state <= GAME_STATE_STARTUP)
-		var/loading_rsc = SStitle_bm?.loading_image
+		var/loading_rsc = SStitle_bm?.get_loading_image_rsc()
 		if(loading_rsc)
 			_bm_send_background(loading_rsc, "bm_stub_bg.gif")
 		src << browse(_bm_build_loading_stub(loading_rsc), "window=bm_lobby_browser")
 		winset(client, "bm_lobby_browser", "is-visible=true")
+		bm_lobby_visible = TRUE
 		return
 
 	bm_update_lobby_html()
 	winset(client, "bm_lobby_browser", "is-visible=true")
+	bm_lobby_visible = TRUE
 
 /mob/dead/new_player/proc/bm_update_lobby_html()
-	if(!client)
+	if(!client || client.mob != src)
+		return
+	if(SStitle_bm?.is_lobby_overloaded())
+		SStitle_bm.queue_lobby_show(src)
 		return
 	bm_lobby_ready = FALSE
 	src << browse(_bm_build_html(_bm_prepare_background()), "window=bm_lobby_browser")
 
 /mob/dead/new_player/proc/bm_push_menu_update(ingame = FALSE)
-	if(!client || !bm_lobby_ready)
+	if(!client || !bm_can_receive_lobby_updates())
 		return
 	client << output("[ingame ? 1 : 0]", "bm_lobby_browser:bm_rebuild_menu")
 
@@ -81,6 +104,7 @@
 /mob/dead/new_player/proc/bm_hide_lobby()
 	if(!client)
 		return
+	bm_lobby_visible = FALSE
 	bm_lobby_ready = FALSE
 	winset(client, null, "bm_lobby_browser.is-disabled=true;bm_lobby_browser.is-visible=false;map.is-visible=true;status_bar.is-visible=true")
 	client << browse(null, "window=bm_lobby_browser")
@@ -96,27 +120,31 @@
 /mob/dead/new_player/proc/_bm_send_background(img_rsc, filename)
 	if(!client || !img_rsc)
 		return filename
-	if(client.bm_lobby_bg_rsc == img_rsc && client.bm_lobby_bg_file == filename)
+	if(SStitle_bm?.is_lobby_overloaded())
+		if(bm_is_lobby_viewer() && bm_lobby_ready)
+			SStitle_bm.queue_lobby_bg_refresh(src)
 		return filename
-	src << browse(img_rsc, "file=[filename];display=0")
+	if(client.bm_lobby_sent_bg[img_rsc] != filename)
+		src << browse(img_rsc, "file=[filename];display=0")
+		client.bm_lobby_sent_bg[img_rsc] = filename
 	client.bm_lobby_bg_rsc = img_rsc
 	client.bm_lobby_bg_file = filename
 	return filename
 
-/// И при сборке HTML, и при смене слайда выбираем фон с текущими настройками игрока.
+/// И при сборке HTML, и при смене слайда выбираем фон с настройками игрока.
 /mob/dead/new_player/proc/_bm_prepare_background()
 	var/img_to_send = _bm_get_current_image()
 	if(!img_to_send)
 		return
-	if(client.bm_lobby_bg_rsc == img_to_send && client.bm_lobby_bg_file)
-		return client.bm_lobby_bg_file
-	// Браузер не должен подставить старый NSFW-слайд из кэша по имени SFW-файла.
-	var/prefix = (img_to_send in SStitle_bm.nsfw_images) ? "bm_nsfw" : "bm_sfw"
-	bm_bg_slot = bm_bg_slot ? 0 : 1
-	return _bm_send_background(img_to_send, "[prefix]_[bm_bg_slot].gif")
+	var/filename = SStitle_bm?.get_image_cache_filename(img_to_send) || "bm_lobby_bg.gif"
+	if(client.bm_lobby_bg_rsc == img_to_send && client.bm_lobby_bg_file == filename)
+		return filename
+	return _bm_send_background(img_to_send, filename)
 
 /mob/dead/new_player/proc/bm_push_background(skip_video = FALSE)
-	if(!client || !bm_lobby_ready)
+	if(!bm_can_receive_lobby_updates())
+		if(bm_is_lobby_viewer() && bm_lobby_ready && SStitle_bm?.is_lobby_overloaded())
+			SStitle_bm.queue_lobby_bg_refresh(src)
 		return
 	var/show_admin_bg = !client.prefs || client.prefs.bm_lobby_show_admin_bg
 	if(!skip_video && !bm_lobby_image && SStitle_bm?.current_video_payload && show_admin_bg)
@@ -201,6 +229,10 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
       <span class="bm-s-label">МЕДИА ОТ АДМИНОВ</span>
       <span class="bm-s-value" id="bm-s-adminbg">ВКЛ</span>
     </a>
+    <a class="bm-settings-row" href='?src=[R];bm_lobby_action=next_slide' title="Сменить фон только у себя">
+      <span class="bm-s-label">СЛАЙД</span>
+      <span class="bm-s-value">&#9654;</span>
+    </a>
   </div>
   <div id=\"bm-player-count\">&#183; &#183; &#183;</div>
 </div>"}
@@ -219,15 +251,25 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	parts += {"<div id=\"bm-countdown-row\" style=\"display:none\">
   <span class=\"bm-countdown-label\">ДО СТАРТА</span>&nbsp;<span id=\"bm-countdown-val\">—</span>
 </div>"}
-	parts += {"<div id=\"bm-slide-controls\">
-  <a id=\"bm-next-slide\" href='?src=[R];bm_lobby_action=next_slide' title=\"Сменить фон только у себя\">СЛЕДУЮЩИЙ СЛАЙД &#9654;</a>
-</div>"}
 	parts += {"<div id=\"bm-audio-bar\">
-  <div id=\"bm-audio-row\">
-    <button class=\"bm-audio-btn\" id=\"bm-btn-play\" onclick=\"bmAudioPlay()\">&#9654;</button>
-    <div id=\"bm-audio-track\">нет трека</div>
-    <button class=\"bm-audio-btn\" id=\"bm-btn-mute\" onclick=\"bmAudioMute()\">&#128264;</button>
-    <input type=\"range\" id=\"bm-audio-vol\" min=\"0\" max=\"100\" value=\"35\" oninput=\"bmAudioVolume(this.value)\" onchange=\"bmAudioVolume(this.value)\" title=\"Громкость\">
+  <div id=\"bm-audio-player\">
+  <div id=\"bm-album-stage\">
+  <div id=\"bm-vinyl\" onclick=\"bmAudioPlay()\" title=\"Нажмите на обложку или пластинку, чтобы поставить паузу\">
+  <div id=\"bm-vinyl-disc\"></div>
+  </div>
+  <div id=\"bm-album-sleeve\" onclick=\"bmAudioPlay()\" title=\"Нажмите на обложку или пластинку, чтобы поставить паузу\">
+  <img id=\"bm-album-cover\" alt=\"\">
+  <div id=\"bm-album-placeholder\">&#9835;</div>
+  </div>
+  </div>
+  <div id=\"bm-audio-info\">
+  <div id=\"bm-audio-track\">нет трека</div>
+  <div id=\"bm-audio-artist\"></div>
+  <div id=\"bm-audio-controls\">
+  <button class=\"bm-audio-btn\" id=\"bm-btn-mute\" onclick=\"bmAudioMute()\">&#128264;</button>
+  <input type=\"range\" id=\"bm-audio-vol\" min=\"0\" max=\"100\" value=\"35\" oninput=\"bmAudioVolume(this.value)\" onchange=\"bmAudioVolume(this.value)\" title=\"Громкость\">
+  </div>
+  </div>
   </div>
   <div id=\"bm-video-row\" style=\"display:none\">
     <button class=\"bm-audio-btn\" id=\"bm-btn-video-mute\" onclick=\"bmVideoMute()\">&#128263;</button>
@@ -343,6 +385,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 			return
 
 		if("page_ready")
+			if(client.mob != src)
+				return
 			bm_lobby_ready = TRUE
 			bm_push_background()
 			SStitle_bm?.push_player_count_to(src)
@@ -417,6 +461,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 				client.prefs.bm_lobby_show_admin_bg = !client.prefs.bm_lobby_show_admin_bg
 				client.prefs.save_pref_var("bm_lobby_show_admin_bg")
 				client << output(client.prefs.bm_lobby_show_admin_bg, "bm_lobby_browser:bm_update_admin_bg_indicator")
+				if(!client.prefs.bm_lobby_show_admin_bg)
+					client << output("1", "bm_lobby_browser:bm_clear_admin_media")
 				bm_push_background()
 			return
 
