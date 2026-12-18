@@ -83,6 +83,9 @@
 		ui.set_autoupdate(TRUE)
 		ui.open()
 
+/obj/item/hilbertshotel/proc/calc_donator_tier(ckey)
+	return is_donator_group(ckey, DONATOR_GROUP_TIER_1) ? DONATOR_GROUP_TIER_1 : DONATOR_GROUP_NONE
+
 /obj/item/hilbertshotel/ui_static_data(mob/user)
 	. = ..()
 
@@ -104,7 +107,7 @@
 		SShilbertshotel.user_data[user.ckey] = list(
 			"room_number" = 1,
 			"template" = SShilbertshotel.default_template,
-			"donator_tier" = is_donator_group(user.ckey, DONATOR_GROUP_TIER_2) ? DONATOR_GROUP_TIER_2 : is_donator_group(user.ckey, DONATOR_GROUP_TIER_1) ? DONATOR_GROUP_TIER_1 : DONATOR_GROUP_NONE,
+			"donator_tier" = calc_donator_tier(user.ckey),
 			"status" = STATUS_IDLE
 		)
 
@@ -168,8 +171,7 @@
 			"template" = SShilbertshotel.default_template,
 			"status" = STATUS_IDLE
 		)
-	if(SShilbertshotel.user_data[user.ckey]["donator_tier"] == null)
-		SShilbertshotel.user_data[user.ckey]["donator_tier"] = is_donator_group(user.ckey, DONATOR_GROUP_TIER_2) ? DONATOR_GROUP_TIER_2 : is_donator_group(user.ckey, DONATOR_GROUP_TIER_1) ? DONATOR_GROUP_TIER_1 : DONATOR_GROUP_NONE
+	SShilbertshotel.user_data[user.ckey]["donator_tier"] = calc_donator_tier(user.ckey)
 	if(SShilbertshotel.user_data[user.ckey]["status"] == null)
 		SShilbertshotel.user_data[user.ckey]["status"] = STATUS_IDLE
 
@@ -190,6 +192,11 @@
 				return FALSE
 			var/datum/map_template/hilbertshotel/room_template = SShilbertshotel.hotel_map_list[template_name]
 			if(!room_template.is_allowed_for(user.key))
+				return FALSE
+			//проверка тира
+			if(room_template.donator_tier > DONATOR_GROUP_NONE \
+				&& calc_donator_tier(user.ckey) < room_template.donator_tier)
+				to_chat(user, span_warning("This room requires donator tier [room_template.donator_tier]!"))
 				return FALSE
 			SShilbertshotel.user_data[user.ckey]["template"] = template_name
 			return TRUE
@@ -213,6 +220,11 @@
 				return FALSE
 			var/datum/map_template/hilbertshotel/room_template = SShilbertshotel.hotel_map_list[template]
 			if(!room_template.is_allowed_for(user.key))
+				return FALSE
+			//проверка тира
+			if(room_template.donator_tier > DONATOR_GROUP_NONE \
+				&& calc_donator_tier(user.ckey) < room_template.donator_tier)
+				to_chat(user, span_warning("This room requires donator tier [room_template.donator_tier]!"))
 				return FALSE
 			SShilbertshotel.user_data[user.ckey]["status"] = STATUS_ENTERING_ROOM
 			SShilbertshotel.user_data[user.ckey]["entering_since"] = world.time

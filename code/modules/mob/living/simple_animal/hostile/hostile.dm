@@ -472,6 +472,9 @@
 
 // Please do not add one-off mob AIs here, but override this function for your mob
 /mob/living/simple_animal/hostile/CanAttack(atom/the_target)//Can we actually attack a possible target?
+	// пацифицированная фауна не атакует никого и ни при каких условиях
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return FALSE
 	if(isturf(the_target) || !the_target) // bail out on invalids
 		return FALSE
 	if(!src.loc || QDELETED(src)) // we're being destroyed or already removed from world
@@ -880,6 +883,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 		return AI_FIRE_LANE_BLOCKED
 
 /mob/living/simple_animal/hostile/proc/OpenFire(atom/A)
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return FALSE
 	return fire_ranged_projectiles(A)
 
 /mob/living/simple_animal/hostile/proc/fire_ranged_projectiles(atom/A, params)

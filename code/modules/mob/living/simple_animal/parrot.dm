@@ -1201,6 +1201,9 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 		return FALSE
 	if(!client_allows_sound_category(listener.client, "bark") || !resolve_sound_volume(listener.client, "bark"))
 		return FALSE
+	// Отдельный тумблер TTS: игрок может выключить озвучку Поли, оставив обычные барки.
+	if(!client_allows_sound_category(listener.client, "tts"))
+		return FALSE
 	if(!listener.can_hear() || listener.get_hearing_deprivation_strength() || (speech.language && !listener.has_language(speech.language)))
 		return FALSE
 	if(via_radio || isobserver(listener))

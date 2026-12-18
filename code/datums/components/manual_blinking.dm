@@ -29,6 +29,7 @@
 	return ..()
 
 /datum/component/manual_blinking/RegisterWithParent()
+	ADD_TRAIT(parent, TRAIT_PREVENT_BLINK_LOOPS, REF(src))
 	RegisterSignal(parent, COMSIG_MOB_EMOTE, PROC_REF(check_emote))
 	RegisterSignal(parent, COMSIG_ORGAN_INSERTED, PROC_REF(check_added_organ))
 	RegisterSignal(parent, COMSIG_ORGAN_REMOVED, PROC_REF(check_removed_organ))
@@ -36,6 +37,7 @@
 	RegisterSignal(parent, COMSIG_MOB_DEATH, PROC_REF(pause))
 
 /datum/component/manual_blinking/UnregisterFromParent()
+	REMOVE_TRAIT(parent, TRAIT_PREVENT_BLINK_LOOPS, REF(src))
 	UnregisterSignal(parent, COMSIG_MOB_EMOTE)
 	UnregisterSignal(parent, COMSIG_ORGAN_INSERTED)
 	UnregisterSignal(parent, COMSIG_ORGAN_REMOVED)

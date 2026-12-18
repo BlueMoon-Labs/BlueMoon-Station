@@ -2,6 +2,18 @@
 	mood_change = 3
 	description = "<span class='nicegreen'>После одной или двух стопок всё вокруг ощущается чуточку лучше.</span>\n"
 	timeout = 3000
+	/// Оверлей румянца на лице владельца, пока он пьян
+	var/datum/bodypart_overlay/simple/emote/blush/blush_overlay
+
+/datum/mood_event/drunk/add_effects(param)
+	. = ..()
+	var/mob/living/carbon/human/owner_mob = owner_mob()
+	if(!istype(owner_mob))
+		return
+	blush_overlay = owner_mob.give_emote_overlay(/datum/bodypart_overlay/simple/emote/blush)
+
+/datum/mood_event/drunk/remove_effects()
+	QDEL_NULL(blush_overlay)
 
 // BLUEMOON ADD START - напитки для синтетиков
 /datum/mood_event/drunk_synth

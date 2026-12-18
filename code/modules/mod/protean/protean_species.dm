@@ -4,6 +4,7 @@
 	id = SPECIES_PROTEAN
 	limbs_id = SPECIES_MAMMAL
 	species_category = SPECIES_CATEGORY_ROBOT
+	species_language_holder = /datum/language_holder/protean
 	siemens_coeff = 1.5
 	exotic_bloodtype = "FE"
 	exotic_blood = /datum/reagent/iron
@@ -155,7 +156,8 @@
 		stomach.on_damage(damage, damagetype, sharpness)
 
 /datum/species/protean/proc/handle_item(mob/living/carbon/human/target, obj/item/item, mob/living/user)
-	if(user.a_intent == INTENT_HARM)
+	// Себя кормить можно с любым интентом: клик по себе едой — не атака, иначе вместо еды персонаж бьёт сам себя.
+	if(user.a_intent == INTENT_HARM && user != target)
 		return FALSE
 	// Во время операции пациент не ест инструменты хирурга: кабель на этапе
 	// замены проводки, листы на этапе панелей и т.п. должны уйти в операцию.

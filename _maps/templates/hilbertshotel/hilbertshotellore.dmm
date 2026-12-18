@@ -263,7 +263,7 @@
 /area/hilbertshotel)
 "aW" = (
 /obj/machinery/jukebox{
-	req_access = null
+	req_one_access = null
 	},
 /turf/open/indestructible/hotelwood,
 /area/hilbertshotel)

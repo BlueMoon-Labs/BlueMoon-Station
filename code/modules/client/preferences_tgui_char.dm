@@ -88,6 +88,7 @@
 		"hide_ckey", "custom_blood_color", "blood_color", "blood_type", "prefered_security_department", "preferred_ai_core_display",
 		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style",
 		"features", "skin_tone", "use_custom_skin_tone", "eye_type", "split_eye_colors", "left_eye_color", "right_eye_color",
+		"blink_enabled", "blink_style", "blink_speed", "eyelid_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
 		"hair_paint", "facial_hair_paint",
 		"modified_limbs", "organ_mods", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
@@ -721,6 +722,22 @@
 	field["options"] = cycle
 	return field
 
+/// Доступные текущей расе стили моргания для выпадающего списка.
+/datum/character_setup/proc/blink_style_options()
+	var/list/options = list()
+	for(var/style in GLOB.blink_styles)
+		if(prefs.pref_species && !prefs.pref_species.can_blink_style(style))
+			continue
+		options += list(list("value" = style, "label" = GLOB.blink_styles[style]))
+	return options
+
+/// Варианты скорости моргания для выпадающего списка.
+/datum/character_setup/proc/blink_speed_options()
+	var/list/options = list()
+	for(var/speed in GLOB.blink_speeds)
+		options += list(list("value" = speed, "label" = GLOB.blink_speeds[speed]))
+	return options
+
 /datum/character_setup/proc/build_appearance_data(mob/user, full = TRUE)
 	var/list/data = list()
 	var/datum/species/species = prefs.pref_species
@@ -772,6 +789,13 @@
 	data["eyeType"] = prefs.eye_type
 	data["eyeTypes"] = GLOB.eye_types.Copy()
 	data["eyesGlow"] = emissive_part_enabled(prefs.features, "eyes")
+	data["blinkEnabled"] = !!prefs.blink_enabled
+	data["blinkStyle"] = prefs.blink_style
+	data["blinkStyles"] = blink_style_options()
+	data["blinkSpeed"] = prefs.blink_speed
+	data["blinkSpeeds"] = blink_speed_options()
+	data["eyelidColor"] = length(prefs.eyelid_color) ? "#[prefs.eyelid_color]" : (SKINTONE2HEX(prefs.skin_tone) || "#FFFFFF")
+	data["eyelidColorAuto"] = !length(prefs.eyelid_color)
 
 	data["hasHair"] = (HAIR in species.species_traits)
 	data["hairStyle"] = prefs.hair_style
@@ -2838,6 +2862,8 @@
 
 	recheck_mutant_colors()
 	prefs.eye_type = prefs.pref_species.eye_type
+	if(!prefs.pref_species.can_blink_style(prefs.blink_style))
+		prefs.blink_style = prefs.pref_species.default_blink_style
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/recheck_mutant_colors()
@@ -4712,6 +4738,47 @@
 				return
 			prefs.left_eye_color = new_eye_color
 			prefs.right_eye_color = new_eye_color
+			preview_dirty = TRUE
+			return TRUE
+
+		if("toggle_blinking")
+			prefs.blink_enabled = !prefs.blink_enabled
+			preview_dirty = TRUE
+			return TRUE
+
+		if("set_blink_style")
+			var/list/allowed_styles = list()
+			for(var/style in GLOB.blink_styles)
+				if(prefs.pref_species?.can_blink_style(style))
+					allowed_styles += style
+			var/new_style = isnull(params["dir"]) ? params["value"] : cycle_choice(prefs.blink_style, allowed_styles, params["dir"])
+			if(!(new_style in allowed_styles))
+				return
+			prefs.blink_style = new_style
+			preview_dirty = TRUE
+			return TRUE
+
+		if("set_blink_speed")
+			var/list/speed_options = list()
+			for(var/speed in GLOB.blink_speeds)
+				speed_options += speed
+			var/new_speed = isnull(params["dir"]) ? num_param(params["value"]) : cycle_choice(prefs.blink_speed, speed_options, params["dir"])
+			if(!(new_speed in speed_options))
+				return
+			prefs.blink_speed = new_speed
+			preview_dirty = TRUE
+			return TRUE
+
+		if("set_eyelid_color")
+			var/new_eyelid_color = sanitize_color_value(params["color"], FEATURE_COLOR_PLAIN, null, prefs.eyelid_color)
+			if(isnull(new_eyelid_color))
+				return
+			prefs.eyelid_color = new_eyelid_color
+			preview_dirty = TRUE
+			return TRUE
+
+		if("reset_eyelid_color")
+			prefs.eyelid_color = ""
 			preview_dirty = TRUE
 			return TRUE
 
