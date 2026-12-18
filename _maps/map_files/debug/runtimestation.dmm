@@ -47,10 +47,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plasteel,
 /area/service/hydroponics)
-"an" = (
-/obj/effect/spawner/structure/window/reinforced,
-/turf/open/floor/plasteel,
-/area/construction)
 "ao" = (
 /obj/machinery/computer/quantum_console,
 /turf/open/floor/plasteel/dark,
@@ -7381,9 +7377,9 @@ bE
 cN
 mJ
 dm
-dn
-dn
-dn
+dy
+dy
+dy
 dy
 dy
 gG
@@ -7775,7 +7771,7 @@ al
 al
 cN
 cN
-an
+al
 al
 al
 al
@@ -8023,7 +8019,7 @@ dU
 bE
 bE
 cR
-cN
+cY
 dn
 dn
 dn
