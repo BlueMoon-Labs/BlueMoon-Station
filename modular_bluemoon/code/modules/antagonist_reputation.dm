@@ -1885,7 +1885,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!granted)
 		return FALSE
 	granted_ability_types += chosen_type
-	for(var/entry_index in granted_abilities_ui.len down to 1)
+	for(var/entry_index = length(granted_abilities_ui), entry_index >= 1, entry_index--)
 		var/list/existing_entry = granted_abilities_ui[entry_index]
 		if(existing_entry["threshold"] == threshold)
 			granted_abilities_ui.Cut(entry_index, entry_index + 1)
@@ -1911,7 +1911,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/unlock_key = "[threshold]"
 	var/list/granted_entry
 	var/entry_index_to_remove = 0
-	for(var/entry_index in 1 to length(granted_abilities_ui))
+	for(var/entry_index = 1, entry_index <= length(granted_abilities_ui), entry_index++)
 		var/list/candidate_entry = granted_abilities_ui[entry_index]
 		if(candidate_entry["threshold"] == threshold)
 			granted_entry = candidate_entry
