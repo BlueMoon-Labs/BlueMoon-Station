@@ -249,8 +249,11 @@ There are several things that need to be remembered:
 			var/variant_flag = NONE
 
 			if((DIGITIGRADE in dna.species.species_traits) && U.mutantrace_variation & STYLE_DIGITIGRADE && !(U.mutantrace_variation & STYLE_NO_ANTHRO_ICON))
-				alt_worn = U.anthro_mob_worn_overlay || 'icons/mob/clothing/uniform_digi.dmi'
-				variant_flag |= STYLE_DIGITIGRADE
+				var/digi_worn = U.anthro_mob_worn_overlay || 'icons/mob/clothing/uniform_digi.dmi'
+				// Не оставляем персонажа без формы, если для вещи не нарисован дигиградный спрайт.
+				if(icon_exists(digi_worn, target_overlay))
+					alt_worn = digi_worn
+					variant_flag |= STYLE_DIGITIGRADE
 
 			var/mask
 			if(dna.species.mutant_bodyparts["taur"])
@@ -273,9 +276,10 @@ There are several things that need to be remembered:
 			overlays_standing[UNIFORM_LAYER] = uniform_overlay
 
 			//SPLURT EDIT
-			if(has_penis() || has_strapon())
+			// Оверлеи есть только у части формы из extra.dmi: без спрайта BYOND показывает имя отсутствующего стейта вместо вещи.
+			if((has_penis() || has_strapon()) && icon_exists('modular_splurt/icons/mob/clothing/extra.dmi', "[U.icon_state]_penis"))
 				uniform_overlay.add_overlay(mutable_appearance('modular_splurt/icons/mob/clothing/extra.dmi', "[U.icon_state]_penis"))
-			if(has_breasts())
+			if(has_breasts() && icon_exists('modular_splurt/icons/mob/clothing/extra.dmi', "[U.icon_state]_breasts"))
 				uniform_overlay.add_overlay(mutable_appearance('modular_splurt/icons/mob/clothing/extra.dmi', "[U.icon_state]_breasts"))
 			//SPLURT EDIT END
 
