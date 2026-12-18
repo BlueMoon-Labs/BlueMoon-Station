@@ -124,6 +124,10 @@ If not set, defaults to check_completion instead. Set it. It's used by cryo.
 				return FALSE
 	return TRUE
 
+/// Дополнительная проверка кандидата при автоподборе цели: цели, с которыми задание невыполнимо, не подходят.
+/datum/objective/proc/target_candidate_valid(datum/mind/candidate)
+	return TRUE
+
 /datum/objective/proc/get_target()
 	return target
 
@@ -146,7 +150,7 @@ If not set, defaults to check_completion instead. Set it. It's used by cryo.
 		if(O.late_joiner)
 			try_target_late_joiners = TRUE
 	for(var/datum/mind/possible_target in get_crewmember_minds())
-		if(!(possible_target in owners) && ishuman(possible_target.current) && (possible_target.current.stat != DEAD) && is_unique_objective(possible_target) && !possible_target.is_ghost_role() && opt_in_valid(possible_target))
+		if(!(possible_target in owners) && ishuman(possible_target.current) && (possible_target.current.stat != DEAD) && is_unique_objective(possible_target) && !possible_target.is_ghost_role() && opt_in_valid(possible_target) && target_candidate_valid(possible_target))
 			if(!(possible_target in blacklist))
 				// BLUEMOON ADD START - если персонаж сверхтяжёлый и установлена настройка, что сверхтяжёлые персонажи не могут быть по заданию, персонажа не добавляет в пулл
 				if(!(!include_superheavy_character && possible_target.current.mob_weight > MOB_WEIGHT_HEAVY))
@@ -170,7 +174,7 @@ If not set, defaults to check_completion instead. Set it. It's used by cryo.
 /datum/objective/proc/find_target_by_role(role, role_type=0, invert=0)//Option sets either to check assigned role or special role. Default to assigned., invert inverts the check, eg: "Don't choose a Ling"
 	var/list/datum/mind/owners = get_owners()
 	for(var/datum/mind/possible_target in get_crewmember_minds())
-		if(!(possible_target in owners) && ishuman(possible_target.current) && !possible_target.is_ghost_role() && opt_in_valid(possible_target))
+		if(!(possible_target in owners) && ishuman(possible_target.current) && !possible_target.is_ghost_role() && opt_in_valid(possible_target) && target_candidate_valid(possible_target))
 			var/is_role = 0
 			if(role_type)
 				if(possible_target.special_role == role)
@@ -654,6 +658,13 @@ If not set, defaults to check_completion instead. Set it. It's used by cryo.
 	name = "escape with identity"
 	var/target_real_name // Has to be stored because the target's real_name can change over the course of the round
 	var/target_missing_id
+
+/// Генокрад не может поглотить ДНК синтетика, поэтому кража его личности невыполнима.
+/datum/objective/escape/escape_with_identity/target_candidate_valid(datum/mind/candidate)
+	var/mob/living/carbon/human/target_mob = candidate?.current
+	if(!ishuman(target_mob) || !target_mob.has_dna() || HAS_TRAIT(target_mob, TRAIT_NOCLONE))
+		return FALSE
+	return !isrobotic(target_mob) && !(NO_DNA_COPY in target_mob.dna?.species?.species_traits)
 
 /datum/objective/escape/escape_with_identity/find_target(dupe_search_range, blacklist)
 	target = ..()
