@@ -227,11 +227,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	ability_threshold = 1000
 	ability_kind = "passive"
 
-/datum/action/innate/inteq_renegade_ability/assault/shock_glove
-	name = "Электрошок"
-	desc = "Способность ветки «Штурм»: перчатка бьёт впереди стоящего врага разрядом, выматывая выносливость."
+/datum/action/innate/inteq_renegade_ability/assault/adrenal_implant
+	name = "Адреналиновый имплант"
+	desc = "Способность ветки «Штурм»: имплант впрыскивает адреналин и восстанавливает выносливость. Заряда хватает на 5 применений за раунд."
 	icon_icon = 'icons/obj/implants.dmi'
-	button_icon_state = "lighting_bolt"
+	button_icon_state = "adrenal"
 	ability_branch = "assault"
 	ability_cooldown_seconds = 10
 
@@ -626,25 +626,25 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		active_biomorphed = TRUE
 		to_chat(owner_mob, span_notice("Биоморфные лёгкие включены: кислородное голодание почти не вредит."))
 
-/datum/action/innate/inteq_renegade_ability/assault/shock_glove/Activate()
+/datum/action/innate/inteq_renegade_ability/assault/adrenal_implant/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
 		return
-	var/turf/front_turf = get_step(owner_mob, owner_mob.dir)
-	if(!front_turf)
+	var/datum/antagonist/inteq_renegade/renegade = owner_mob.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	var/datum/traitor_reputation_system/system = renegade?.reputation_system
+	if(!system)
 		return
-	var/mob/living/target_mob
-	for(var/mob/living/living_mob in front_turf)
-		if(living_mob != owner_mob)
-			target_mob = living_mob
-			break
-	if(!target_mob)
-		to_chat(owner_mob, span_warning("Впереди никого нет."))
+	if(system.adrenal_implant_charges <= 0)
+		to_chat(owner_mob, span_warning("Адреналиновый имплант разряжен."))
 		return
-	playsound(get_turf(owner_mob), 'sound/weapons/egloves.ogg', 60, TRUE)
-	target_mob.apply_damage(45, STAMINA, BODY_ZONE_CHEST)
-	target_mob.visible_message(span_warning("[owner_mob] бьёт [target_mob] разрядом электрошокера!"), span_userdanger("Вас бьёт током!"))
-	begin_cooldown(20 SECONDS)
+	if(!owner_mob.reagents)
+		to_chat(owner_mob, span_warning("Организм не принимает стимулятор."))
+		return
+	system.adrenal_implant_charges--
+	owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 10)
+	owner_mob.adjustStaminaLoss(-100)
+	to_chat(owner_mob, span_notice("Имплант впрыснул адреналин. Осталось зарядов: [system.adrenal_implant_charges]."))
+	begin_cooldown(30 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -843,7 +843,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal,
 		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver,
 		/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs,
-		/datum/action/innate/inteq_renegade_ability/assault/shock_glove,
+		/datum/action/innate/inteq_renegade_ability/assault/adrenal_implant,
 		/datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge,
 		/datum/action/innate/inteq_renegade_ability/assault/reinforced_jump,
 		/datum/action/innate/inteq_renegade_ability/assault/combat_stimulant,
@@ -1496,6 +1496,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/cascade_started = FALSE
 	var/list/granted_ability_types = list()
 	var/list/granted_ability_datums = list()
+	var/adrenal_implant_charges = 5
 	var/list/claimed_tier_thresholds = list()
 	var/list/granted_abilities_ui = list()
 	var/list/ability_unlocks_done = list()
