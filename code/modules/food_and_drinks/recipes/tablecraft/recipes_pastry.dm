@@ -127,6 +127,7 @@
 ////////////////////////////////////////////////WAFFLES AND PANCAKES////////////////////////////////////////////////
 
 /datum/crafting_recipe/food/waffles
+	cooking_method = COOK_GRIDDLE
 	time = 15
 	name = "Waffles"
 	reqs = list(
@@ -156,6 +157,7 @@
 
 
 /datum/crafting_recipe/food/rofflewaffles
+	cooking_method = COOK_GRIDDLE
 	name = "Roffle waffles"
 	reqs = list(
 		/datum/reagent/drug/mushroomhallucinogen = 5,
@@ -165,6 +167,7 @@
 	subcategory = CAT_PASTRY
 
 /datum/crafting_recipe/food/pancakes
+	cooking_method = COOK_GRIDDLE
 	name = "Pancake"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/pastrybase = 1
@@ -173,6 +176,7 @@
 	subcategory = CAT_PASTRY
 
 /datum/crafting_recipe/food/bbpancakes
+	cooking_method = COOK_GRIDDLE
 	name = "Blueberry pancake"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/pastrybase = 1,
@@ -182,6 +186,7 @@
 	subcategory = CAT_PASTRY
 
 /datum/crafting_recipe/food/ccpancakes
+	cooking_method = COOK_GRIDDLE
 	name = "Chocolate chip pancake"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/pastrybase = 1,

@@ -637,18 +637,26 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/input = input(usr, "Enter a priority announcement. Ensure it makes sense IC.", "What?", "") as message|null
-	if(!input)
+	var/message = tgui_input_text(usr, "Введите текст приоритетного объявления. Для вложений можно использовать теги <img> и <video>.", "Приоритетное объявление", multiline = TRUE)
+	if(!message || !check_rights(R_ADMIN))
 		return
 
-	var/title = input(src, "What should the title be?", "What?","") as text|null
+	var/message_html = sanitize_announcement_media(message)
+	if(!isnull(message_html) && !length(message_html))
+		return
 
-	var/special_name = input(src, "Who is making the announcement?", "Who?", "") as text|null
-	priority_announce(input, title, sender_override = special_name)
+	var/title = tgui_input_text(usr, "Введите заголовок объявления.", "Заголовок объявления")
+	if(!check_rights(R_ADMIN))
+		return
+	var/special_name = tgui_input_text(usr, "Укажите, кто делает объявление.", "Отправитель объявления")
+	if(!check_rights(R_ADMIN))
+		return
 
-	log_admin("[key_name(src)] has sent a priority announcement: [input]")
-	message_admins("[key_name_admin(src)] has made a priority announcement")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Make Priority Announcement") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+	priority_announce(message, title, sender_override = special_name, body_html = message_html)
+
+	log_admin("[key_name(src)] отправил приоритетное объявление: [isnull(message_html) ? message : message_html]")
+	message_admins("[key_name_admin(src)] отправил приоритетное объявление.")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Make Priority Announcement")
 
 /client/proc/cmd_change_command_name()
 	set category = "Admin.Events"

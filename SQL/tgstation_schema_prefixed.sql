@@ -463,6 +463,8 @@ CREATE TABLE `SS13_schema_revision` (
   PRIMARY KEY (`major`,`minor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+INSERT INTO `SS13_schema_revision` (`major`, `minor`) VALUES (5, 14);
+
 --
 -- Table structure for table `SS13_stickyban`
 --
@@ -519,7 +521,7 @@ DROP TABLE IF EXISTS `SS13_achievements`;
 CREATE TABLE `SS13_achievements` (
 	`ckey` VARCHAR(32) NOT NULL,
 	`achievement_key` VARCHAR(32) NOT NULL,
-	`value` INT NULL,
+	`value` MEDIUMTEXT NULL,
 	`last_updated` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`ckey`,`achievement_key`)
 ) ENGINE=InnoDB;
@@ -590,6 +592,14 @@ CREATE TABLE `SS13_discord_links` (
 	`timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	`one_time_token` VARCHAR(100) NOT NULL,
 	`valid` BOOLEAN NOT NULL DEFAULT FALSE,
+	PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+-- Keep the prefixed installation equivalent to tgstation_schema.sql.
+DROP TABLE IF EXISTS `SS13_whitelist`;
+CREATE TABLE `SS13_whitelist` (
+	`id` int(11) NOT NULL AUTO_INCREMENT,
+	`ckey` VARCHAR(32) NOT NULL,
 	PRIMARY KEY (`id`)
 ) ENGINE=InnoDB;
 

@@ -1014,6 +1014,9 @@
 	if(w_shirt && !undershirt_hidden())
 		w_shirt.add_blood_DNA(blood_dna, diseases)
 		update_inv_w_shirt()
+	if(w_top && !top_hidden())
+		w_top.add_blood_DNA(blood_dna, diseases)
+		update_inv_w_top()
 	var/wrists_cover_flags = wear_suit?.flags_inv | w_uniform?.flags_inv | gloves?.flags_inv
 	if(wrists && !(wrists_cover_flags & HIDEWRISTS) && !(wear_suit && (wear_suit.flags_inv & HIDEGLOVES)))
 		wrists.add_blood_DNA(blood_dna, diseases)
@@ -1119,7 +1122,7 @@
 /atom/proc/handle_atom_del(atom/A)
 	SEND_SIGNAL(src, COMSIG_ATOM_CONTENTS_DEL, A)
 
-/// Called by ChangeTurf on the new turf, which passes it on only to decals and transport modules lying on it.
+// Вызывается после замены турфа, чтобы его содержимое могло отреагировать на замену.
 /atom/proc/HandleTurfChange(turf/T)
 	return
 
@@ -1185,20 +1188,26 @@
 	Resets the atom's color to null, and then sets it to the highest priority
 	colour available
 */
+/// Матрица в color хранит прозрачность в себе и при смене сбрасывает её, поэтому alpha возвращается вручную.
 /atom/proc/update_atom_colour()
 	if(!atom_colours)
 		atom_colours = list()
 		atom_colours.len = COLOUR_PRIORITY_AMOUNT //four priority levels currently.
+	var/kept_alpha = alpha
+	var/matrix_applied = FALSE
 	color = null
 	for(var/C in atom_colours)
 		if(islist(C))
 			var/list/L = C
 			if(L.len)
 				color = L
-				return
+				matrix_applied = TRUE
+				break
 		else if(C)
 			color = C
-			return
+			break
+	if(matrix_applied || alpha != kept_alpha)
+		alpha = kept_alpha
 
 /atom/vv_edit_var(var_name, var_value)
 	if(!GLOB.Debug2)

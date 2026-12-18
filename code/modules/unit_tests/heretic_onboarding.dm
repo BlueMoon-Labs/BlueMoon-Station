@@ -64,15 +64,16 @@
 		TEST_ASSERT_EQUAL(base.ritual_result_name(), "клинок", "База [path_id] делает клинок.")
 		TEST_ASSERT_EQUAL(base.ritual_menu_name(), "[base.name] → клинок", "Меню руны [path_id] называет клинок.")
 		var/recipe_line = 0
+		var/first_ingredient = heretic_ritual_ingredient_name(base.required_atoms[1])
 		for(var/index in 1 to min(length(base.details), 4))
-			if(findtext(base.details[index], "Нож"))
+			if(findtext(base.details[index], "Нож") || findtext(base.details[index], first_ingredient))
 				recipe_line = index
 				break
 		TEST_ASSERT(recipe_line, "Рецепт клинка [path_id] в первых четырёх строках: [jointext(base.details, " | ")]")
 	var/datum/eldritch_knowledge/spell/basic/sacrifice = allocate(/datum/eldritch_knowledge/spell/basic)
 	TEST_ASSERT_EQUAL(sacrifice.ritual_menu_name(), sacrifice.name, "Обряд без предмета называется как прежде.")
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data()
+	var/list/static_data = book.catalog_data()
 	var/found_blade = FALSE
 	for(var/list/ritual as anything in static_data["rituals"])
 		if(ritual["id"] == "[/datum/eldritch_knowledge/base_cosmic]")

@@ -1,5 +1,6 @@
 /mob/living/Login()
 	..()
+	check_speech_manner_owner()
 	//Mind updates
 	sync_mind()
 //ambition start

@@ -109,7 +109,7 @@
 		user.client.give_award(/datum/award/achievement/misc/selfouch, user)
 
 	user.do_attack_animation(M)
-	M.attacked_by(src, user, attackchain_flags, damage_multiplier)
+	var/hit_landed = M.attacked_by(src, user, attackchain_flags, damage_multiplier)
 
 	log_combat(user, M, "attacked", src.name, "(INTENT: [uppertext(user.a_intent)]) (DAMTYPE: [uppertext(damtype)])")
 	add_fingerprint(user)
@@ -125,6 +125,9 @@
 					if(!CHECK_MOBILITY(M, MOBILITY_MOVE))
 						shake_camera(M, ((force - 10) * 0.015 + 1), ((force - 10) * 0.015))
 
+	if(hit_landed)
+		SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, M, user)
+
 //the equivalent of the standard version of attack() but for object targets.
 /obj/item/proc/attack_obj(obj/O, mob/living/user)
 	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ, O, user) & COMPONENT_NO_ATTACK_OBJ)
@@ -137,6 +140,8 @@
 	O.attacked_by(src, user)
 	if(force >= 20)
 		shake_camera(user, (min(0.75, (force - 15) * 0.01) + 1), (min(0.75, (force - 15) * 0.01)))
+
+	SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, O, user)
 
 /obj/item/proc/get_damage_to_obj(obj/O, mob/living/user)
 	return force

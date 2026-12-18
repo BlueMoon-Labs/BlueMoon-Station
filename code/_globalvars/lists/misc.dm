@@ -1,4 +1,6 @@
 GLOBAL_LIST_EMPTY(donators_by_group)	//group id = donator list of ckeys
+GLOBAL_LIST_EMPTY(donator_db_roles) // normalized ckey -> sub/sponsor; independent of config grants
+GLOBAL_VAR_INIT(donator_db_busy, FALSE) // serialize DB reads and TGS writes across sleeping queries
 
 GLOBAL_LIST_INIT(flirts, list("Roses are red / Violets are good / One day while Andy...",
 		"My love for you is like the singularity. It cannot be contained.",

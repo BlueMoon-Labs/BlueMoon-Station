@@ -24,7 +24,7 @@
 	var/list/data = list()
 	var/list/options = params2list(possible_destinations)
 	var/obj/docking_port/mobile/M = SSshuttle.getShuttle(shuttleId)
-	data["docked_location"] = M ? M.get_status_text_tgui() : "Unknown"
+	data["docked_location"] = M ? M.get_status_text_tgui() : "Неизвестно"
 	data["locations"] = list()
 	data["locked"] = FALSE
 	data["timer_str"] = M ? M.getTimerStr() : "00:00"

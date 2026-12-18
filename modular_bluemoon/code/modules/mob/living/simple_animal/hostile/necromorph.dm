@@ -23,7 +23,13 @@
 	mob_size = MOB_SIZE_LARGE
 	force_threshold = 10
 	AIStatus = AI_ON
-	loot = list(/obj/effect/gibspawner/xeno/bodypartless, /obj/effect/gibspawner/generic, /obj/effect/gibspawner/generic/animal, /obj/effect/gibspawner/human/bodypartless, /obj/effect/gibspawner/human)
+	del_on_death = TRUE
+	loot = list(
+		/obj/effect/gibspawner/generic,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+	)
 
 /////////////////Leaper///////////////
 /mob/living/simple_animal/hostile/brute/leaper
@@ -44,6 +50,11 @@
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	attack_sound = 'modular_bluemoon/sound/creatures/necros/leaper_attack_5.ogg'
 	mob_size = MOB_SIZE_HUMAN
+	loot = list(
+		/obj/effect/gibspawner/generic,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+	)
 
 /////////////////Ubermorph///////////////
 /mob/living/simple_animal/hostile/brute/uber
@@ -89,7 +100,12 @@
 	mob_size = MOB_SIZE_HUMAN
 	force_threshold = 10
 	AIStatus = AI_ON
-	loot = list(/obj/effect/gibspawner/xeno/bodypartless, /obj/effect/gibspawner/generic, /obj/effect/gibspawner/generic/animal, /obj/effect/gibspawner/human/bodypartless, /obj/effect/gibspawner/human)
+	del_on_death = TRUE
+	loot = list(
+		/obj/effect/gibspawner/generic,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+	)
 
 /////////////////Spider///////////////
 /mob/living/simple_animal/hostile/spider
@@ -116,7 +132,11 @@
 	mob_size = MOB_SIZE_SMALL
 	force_threshold = 10
 	AIStatus = AI_ON
-	loot = list(/obj/effect/gibspawner/xeno/bodypartless, /obj/effect/gibspawner/generic, /obj/effect/gibspawner/generic/animal, /obj/effect/gibspawner/human/bodypartless, /obj/effect/gibspawner/human)
+	del_on_death = TRUE
+	loot = list(
+		/obj/effect/gibspawner/generic,
+		/obj/item/reagent_containers/food/snacks/meat/slab/xeno,
+	)
 
 /proc/roll_necromorph_biomass(mob/living/simple_animal/hostile/source)
 	var/common_chance = 30

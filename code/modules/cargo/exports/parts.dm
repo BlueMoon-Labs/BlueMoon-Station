@@ -69,7 +69,7 @@
 	cost = 5
 	unit_name = "power cell"
 	export_types = list(/obj/item/stock_parts/cell)
-	exclude_types = list(/obj/item/stock_parts/cell/upgraded, /obj/item/stock_parts/cell/high, /obj/item/stock_parts/cell/super, /obj/item/stock_parts/cell/hyper, /obj/item/stock_parts/cell/bluespace)
+	exclude_types = list(/obj/item/stock_parts/cell/upgraded, /obj/item/stock_parts/cell/high, /obj/item/stock_parts/cell/super, /obj/item/stock_parts/cell/hyper, /obj/item/stock_parts/cell/bluespace, /obj/item/stock_parts/cell/bluespacereactor/reactor_leak)
 	include_subtypes = TRUE
 
 /datum/export/cellupgraded

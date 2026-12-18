@@ -25,6 +25,7 @@ $include entries/fetish_content.txt
 $include entries/gamemodes.txt
 $include entries/general.txt
 $include entries/jexp.txt
+$include entries/lighting_effects.txt
 $include entries/logging.txt
 $include entries/movespeed.txt
 $include entries/persistence.txt
@@ -60,22 +61,5 @@ $include bluemoon/discord.txt
 $include bluemoon/hilberts_hotel.txt
 $include bluemoon/ntnet.txt
 
-## Tgui payloads larger than the 2kb limit for BYOND topic requests are split into roughly 512
-## url-encoded characters per chunk and sent in sequence. This option caps how many chunks the
-## server will accept for one payload.
-##
-## Шестьдесят четыре чанка - это 32768 url-кодированных символов, а кириллица при
-## url-кодировании раздувается почти в шесть раз: JSON схемы интегральной сборки с русскими
-## подписями упирался в потолок уже на пяти тысячах символов, и сервер молча отказывал.
-## Значение здесь перебивало код-дефолт, поэтому поднятие лимита в самом коде (PR #3044) не
-## работало вовсе. Память защищена другими границами: не больше трёх одновременных сборок и
-## тридцатисекундный таймер на каждую.
-TGUI_MAX_CHUNK_COUNT 2048
-
-## yt-dlp Play Internet Sound
-# Set this per-environment, examples:
-# INVOKE_YOUTUBEDL /usr/bin/yt-dlp
-# INVOKE_YOUTUBEDL C:\Python\Scripts\yt-dlp.exe
-# On Linux the server's PreCompile.sh installs yt-dlp automatically via pip3.
-# Default uses the bundled Windows binary for local development:
-INVOKE_YOUTUBEDL tools\bin\yt-dlp.exe
+## Optional wound balance overrides. Without this include, code defaults apply.
+$include wounds.txt

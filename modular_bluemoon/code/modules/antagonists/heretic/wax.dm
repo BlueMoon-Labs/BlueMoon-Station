@@ -2,10 +2,13 @@
 #define HERETIC_WAX_RELEASE_RANGE 3
 #define HERETIC_WAX_RECOVERY (10 SECONDS)
 #define HERETIC_WAX_HARVEST (6 SECONDS)
+#define HERETIC_WAX_ASCENDED_CAPACITY 10
 #define HERETIC_WAX_SHELL_COST 2
 #define HERETIC_WAX_SHELL_CAPACITY 45
 #define HERETIC_WAX_HEAL_LIMIT 25
 #define HERETIC_WAX_IMPRINT_DAMAGE 14
+#define HERETIC_WAX_MARK_DAMAGE 8
+#define HERETIC_WAX_SHATTER_RANGE 1
 #define HERETIC_WAX_EFFIGY_CAPACITY 30
 #define HERETIC_WAX_EFFIGY_SEALED_CAPACITY 45
 #define HERETIC_WAX_EFFIGY_HIT_LIMIT 15
@@ -74,16 +77,16 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	id = PATH_WAX
 	deed_type = /datum/heretic_deed/wax
 	name = "Воск"
-	tagline = "Лепит кукол по отпечаткам пальцев, усыпляет по кукле и протекает под дверью."
-	craft_summary = "Хватка в «Помощи» по вещи с отпечатками, ID-карте или КПК лепит куклу; держатся 2 куклы."
+	tagline = "Лепит куклу по отпечаткам, колет её издали и усыпляет жертву, растопив воск."
+	craft_summary = "Хватка в «Помощи» по вещи с отпечатками, ID или КПК лепит куклу; держатся 2 куклы (у Кукольника 3)."
 	capture_summary = "Растопите куклу 5 секунд - цель охоты в 9 клетках уснёт на 8 секунд, и кукла утянет её в изнанку."
 	escape_summary = "Протечь: 4 секунды вы неуязвимой лужицей ползёте под дверями и шлюзами; из изнанки выходите к своей свече."
 	strength_points = list(
 		"Кукла усыпляет человека в 9 клетках даже за стеной, а укол куклой роняет вещь, сбивает шаг или немит.",
 		"Спящую цель охоты кукла в руке утягивает в изнанку, не подходя к ней.",
-		"Протечь уводит под закрытым шлюзом, даже на болтах, и вырывает из чужих рук.",
+		"Протечь уводит под шлюзом даже на болтах и вырывает из рук; Свечник выходит из неё у другой своей свечи.",
 		"Волна ранит и замедляет врагов в 3 клетках, оттиск и двойник - в 5; выброс оболочки бьёт на 5 без замедления.",
-		"Оболочка принимает удары, канделябр переплавляет принятое в лечение.",
+		"Оболочка принимает удары, канделябр лечит принятое, а взрыв метки бесплатно снимает оттиск.",
 		"Вознёсшийся раз в 5 минут встаёт из крита у одной из трёх своих свечей.",
 	)
 	weakness_points = list(
@@ -91,6 +94,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		"Жар гаснет от воды, нулевого жезла или ухода дальше 9 клеток; спящего будит жезл, его растолкают за 2 секунды.",
 		"Лужица не проходит сквозь стены, окна, гермозаслоны и неразрушимые двери и сама ничего не может.",
 		"Связь с двойником рвётся за стеной или дальше 5 клеток от него или еретика; самого двойника можно разбить.",
+		"Свечи Свечника тёплые и бьются любым ударом; слепок выдаёт осмотр, а нулевой жезл гасит его без брызг.",
 		"Свечи вознёсшегося видны призракам, его возврат тянет след воска: разбейте их ударом или огнём.",
 	)
 	knowledge = list(
@@ -111,12 +115,11 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	summary = "Лепит кукол по чужим отпечаткам и колет их, отливает свечи из бумаги и бьёт веером воска за 1 Воск."
 	details = list(
 		"Нож и свеча на руне дают восковой клинок.",
-		"Хватка в «Помощи» по вещи с отпечатками живого человека с разумом, его ID-карте или КПК лепит его куклу в руку.",
-		"Держатся 2 куклы, новая вытесняет старую; потерянную опознают по бирке, огонь и нулевой жезл её губят.",
+		"Хватка в «Помощи» по вещи с отпечатками, ID или КПК лепит куклу: цель охоты сразу, иначе меню; отмена тратит Хватку.",
+		"Держатся 2 куклы (у Кукольника 3), новая вытесняет старую; потерянную опознают по бирке, огонь и нулевой жезл её губят.",
 		"Используйте куклу в руке: человек на вашем уровне чувствует укол и сторону, где кукла; перезарядка 30 секунд.",
 		"Укол по прицелу: ноги - шаг вбок, рука - роняет вещь, голова - кружение, рот - немота на 3 секунды.",
-		"Хватка по листу бумаги на полу отливает свечу за 1 Воск, куклу из бумаги не слепить; из изнанки выходите к своей свече.",
-		"«Снять печать» за 1 Воск бьёт веером на 3 клетки: 18 ушибов, 20 выносливости, замедление на 2 секунды.",
+		"Хватка по листу бумаги на полу отливает свечу за 1 Воск; из изнанки выходите к своей свече.",
 	)
 	role = HERETIC_ROLE_CRAFT
 	ritual_hint = "Нет свечи? Положите лист бумаги на пол и коснитесь его Хваткой Мансуса: лист и 1 Воск превратятся в обычную свечу. Это доступно сразу после выбора пути."
@@ -128,11 +131,11 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	combat_resource_max = 5
 	combat_resource_name = "Воск"
 	resource_rules = list(
-		"Запас 3 из 5; пока воска меньше 2, единица возвращается каждые 10 секунд.",
-		"Единицу даёт попадание по живому разумному врагу клинком, хваткой, волной, оттиском, процессией или взрывом метки, не чаще раза в 6 секунд.",
+		"Запас 3 из 5, после вознесения до 10; пока воска меньше 2, единица возвращается каждые 10 секунд.",
+		"Единицу раз в 6 секунд даёт попадание по живому разумному врагу: клинок, Хватка, волна, оттиск, процессия, метка.",
 		"Животные и союзники воск не дают; новое дело пути даёт единицу.",
-		"Волна, оттиск и отливка свечи стоят 1, оболочка и процессия - 2.",
-		"Смерть и смена тела гасят свечи и обнуляют запас; куклы остаются.",
+		"Волна, оттиск и отливка свечи стоят 1, оболочка, процессия и Слепок - 2.",
+		"Смерть гасит свечи и обнуляет запас; куклы остаются.",
 	)
 	combat_resource_action = /obj/effect/proc_holder/spell/self/heretic_wax/release
 	grasp_visual = /obj/effect/temp_visual/heretic_wax/grasp
@@ -148,7 +151,10 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/list/obj/item/heretic_wax_puppet/puppets = list()
 	var/list/datum/status_effect/heretic_wax_melting/meltings = list()
 	var/datum/status_effect/heretic_wax_leak/leak
+	var/obj/structure/heretic_wax_likeness/likeness
 	var/wax_failure
+	/// Подсказки, которые еретик уже видел: каждая показывается один раз.
+	var/list/taught_hints = list()
 	COOLDOWN_DECLARE(wax_recovery)
 	COOLDOWN_DECLARE(wax_harvest)
 
@@ -193,12 +199,21 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	puppets.Cut()
 	return ..()
 
+/// Короткая подсказка при первом знакомстве с приёмом: каждая показывается один раз за роль.
+/datum/eldritch_knowledge/base_wax/proc/teach(mob/living/user, key, message)
+	if(!user || (key in taught_hints))
+		return FALSE
+	taught_hints += key
+	to_chat(user, span_notice("Подсказка Воска: [message]"))
+	return TRUE
+
 /datum/eldritch_knowledge/base_wax/proc/clear_wax()
 	QDEL_LIST(effects)
 	QDEL_LIST(marks)
 	QDEL_LIST(visuals)
 	QDEL_LIST(meltings)
 	QDEL_NULL(leak)
+	QDEL_NULL(likeness)
 
 /datum/eldritch_knowledge/base_wax/proc/clear_knowledge_effects(datum/eldritch_knowledge/required)
 	for(var/datum/status_effect/heretic_wax/effect as anything in effects.Copy())
@@ -207,7 +222,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/base_wax/proc/can_use(mob/living/user, allow_incapacitated = FALSE, ignore_grab = FALSE, ignore_leak = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	return !QDELETED(src) && user && user == wax_body && (ignore_leak || !leak) && user.stat != DEAD && (allow_incapacitated || !user.incapacitated(ignore_grab = ignore_grab)) && isturf(user.loc) && heretic?.selected_path == PATH_WAX && !heretic.role_removed && heretic.get_knowledge(type) == src
+	return !QDELETED(src) && user && user == wax_body && (ignore_leak || !leak) && user.stat != DEAD && (allow_incapacitated || !heretic_incapacitated(user, ignore_grab)) && isturf(user.loc) && heretic?.selected_path == PATH_WAX && !heretic.role_removed && heretic.get_knowledge(type) == src
 
 /datum/eldritch_knowledge/base_wax/proc/line_clear(atom/start, atom/target, distance = HERETIC_WAX_RANGE)
 	var/turf/origin = get_turf(start)
@@ -224,14 +239,31 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		previous = tile
 	return TRUE
 
+/datum/eldritch_knowledge/base_wax/proc/puppet_limit()
+	return subpath_is(HERETIC_SUBPATH_WAX_PUPPETEER) ? HERETIC_WAX_PUPPETEER_PUPPET_LIMIT : HERETIC_WAX_PUPPET_LIMIT
+
+/datum/eldritch_knowledge/base_wax/proc/sleep_range()
+	return subpath_is(HERETIC_SUBPATH_WAX_PUPPETEER) ? HERETIC_WAX_PUPPETEER_SLEEP_RANGE : HERETIC_WAX_PUPPET_SLEEP_RANGE
+
+/datum/eldritch_knowledge/base_wax/proc/anchor_limit()
+	return subpath_is(HERETIC_SUBPATH_WAX_CHANDLER) ? HERETIC_WAX_CHANDLER_ANCHORS : HERETIC_WAX_PHYLACTERY_ANCHORS
+
+/datum/eldritch_knowledge/base_wax/proc/leak_duration()
+	return subpath_is(HERETIC_SUBPATH_WAX_CHANDLER) ? HERETIC_WAX_CHANDLER_LEAK_DURATION : HERETIC_WAX_LEAK_DURATION
+
+/// Свечи, что держат жизнь вознёсшегося: только последние отлитые, даже если Свечник держит больше.
+/datum/eldritch_knowledge/base_wax/proc/phylactery_candles()
+	var/count = length(anchor_candles)
+	return count > HERETIC_WAX_PHYLACTERY_ANCHORS ? anchor_candles.Copy(count - HERETIC_WAX_PHYLACTERY_ANCHORS + 1) : anchor_candles.Copy()
+
 /datum/eldritch_knowledge/base_wax/proc/add_anchor(obj/item/candle/candle)
-	if(length(anchor_candles) >= HERETIC_WAX_PHYLACTERY_ANCHORS)
+	while(length(anchor_candles) >= anchor_limit())
 		release_anchor(anchor_candles[1])
 	anchor_candles += candle
 	RegisterSignal(candle, COMSIG_PARENT_QDELETING, PROC_REF(on_anchor_deleted))
 	RegisterSignal(candle, COMSIG_PARENT_EXAMINE, PROC_REF(on_anchor_examine))
 	RegisterSignal(candle, COMSIG_PARENT_ATTACKBY, PROC_REF(on_anchor_attacked))
-	mark_anchor(candle)
+	update_anchor_marks()
 
 /datum/eldritch_knowledge/base_wax/proc/release_anchor(obj/item/candle/candle)
 	anchor_candles -= candle
@@ -239,8 +271,13 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	candle.remove_filter(HERETIC_WAX_ANCHOR_FILTER)
 	snuff_anchor(candle)
 
+/datum/eldritch_knowledge/base_wax/proc/trim_anchors()
+	while(length(anchor_candles) > anchor_limit())
+		release_anchor(anchor_candles[1])
+	update_anchor_marks()
+
 /datum/eldritch_knowledge/base_wax/proc/mark_anchor(obj/item/candle/candle)
-	if(!ascension_active)
+	if(!ascension_active || !(candle in phylactery_candles()))
 		candle.remove_filter(HERETIC_WAX_ANCHOR_FILTER)
 		snuff_anchor(candle)
 	else if(!candle.get_filter(HERETIC_WAX_ANCHOR_FILTER))
@@ -257,12 +294,16 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/base_wax/proc/on_anchor_examine(obj/item/candle/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	if(ascension_active)
-		examine_list += span_warning("Бледный воск этой свечи держит жизнь вознёсшегося еретика: упав в крит или умерев, он поднимется у неё. Свеча действует, только пока стоит на полу или столе внутри станции: в руках, в ящике, под шкафом или другим плотным предметом, на решётке, в космосе или снаружи под открытым небом она ничего не держит. Разбейте её любым ударом, зажигалкой или нулевым жезлом, прежде чем его валить.")
+	if(!(source in phylactery_candles()) || !ascension_active)
+		if(subpath_is(HERETIC_SUBPATH_WAX_CHANDLER))
+			examine_list += span_notice("Свеча из бледного воска не горит, но фитиль у неё тёплый. Разбить её можно любым ударом, огнём или нулевым жезлом.")
+		return
+	examine_list += span_warning("Бледный воск этой свечи держит жизнь вознёсшегося еретика: упав в крит или умерев, он поднимется у неё. Свеча действует, только пока стоит на полу или столе внутри станции: в руках, в ящике, под шкафом или другим плотным предметом, на решётке, в космосе или снаружи под открытым небом она ничего не держит. Разбейте её любым ударом, зажигалкой или нулевым жезлом, прежде чем его валить.")
 
 /datum/eldritch_knowledge/base_wax/proc/on_anchor_attacked(obj/item/candle/source, obj/item/weapon, mob/living/user, params)
 	SIGNAL_HANDLER
-	if(!ascension_active || user == wax_body || (weapon.force <= 0 && !weapon.get_temperature() && !istype(weapon, /obj/item/nullrod)))
+	var/fragile = (ascension_active && (source in phylactery_candles())) || subpath_is(HERETIC_SUBPATH_WAX_CHANDLER)
+	if(!fragile || user == wax_body || (weapon.force <= 0 && !weapon.get_temperature() && !istype(weapon, /obj/item/nullrod)))
 		return NONE
 	source.visible_message(span_warning("[user] разбивает восковую свечу, и бледный воск рассыпается крошкой."))
 	heretic_wax_sound(source, "break", 50, TRUE)
@@ -284,31 +325,51 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 /datum/eldritch_knowledge/base_wax/proc/nearest_anchor(atom/origin)
 	var/turf/center = get_turf(origin)
 	var/best_distance = INFINITY
-	for(var/obj/item/candle/candle as anything in anchor_candles)
-		if(!anchor_holds(candle, center) || get_dist(center, candle) >= best_distance)
+	for(var/obj/item/candle/candle as anything in phylactery_candles())
+		if(!anchor_holds(candle, center) || get_dist(center, candle) >= best_distance || teleport_blocked(origin, center, candle))
 			continue
 		best_distance = get_dist(center, candle)
 		. = candle
 
+/// Протечь и возвращение к свече не идут из зон, закрытых для телепортации, и в них, и не уносят того, кого держит на месте.
+/datum/eldritch_knowledge/base_wax/proc/teleport_blocked(atom/mover, atom/origin, atom/destination)
+	if(HAS_TRAIT(mover, TRAIT_NO_TELEPORT))
+		return TRUE
+	for(var/atom/place as anything in list(origin, destination))
+		var/area/place_area = get_area(place)
+		if(!place_area || (place_area.area_flags & NOTELEPORT))
+			return TRUE
+	return FALSE
+
 /datum/eldritch_knowledge/base_wax/proc/count_anchors(atom/origin)
 	. = 0
 	var/turf/center = get_turf(origin)
-	for(var/obj/item/candle/candle as anything in anchor_candles)
+	for(var/obj/item/candle/candle as anything in phylactery_candles())
 		if(anchor_holds(candle, center))
 			.++
 
 /datum/eldritch_knowledge/base_wax/proc/tile_open(turf/tile)
 	return isopenturf(tile) && !tile.is_blocked_turf(exclude_mobs = TRUE)
 
+/// Оболочка, которую сейчас выбросит «Снять печать» в «Разоружении».
+/datum/eldritch_knowledge/base_wax/proc/releasable_shell(mob/living/user)
+	var/datum/status_effect/heretic_wax/shell/shell = user?.has_status_effect(/datum/status_effect/heretic_wax/shell)
+	return (!QDELETED(shell) && shell.wax_ref?.resolve() == src && shell.capacity > 0) ? shell : null
+
 /datum/eldritch_knowledge/base_wax/get_combat_resource_data()
 	var/list/data = ..()
-	data["name"] = wax_body?.a_intent == INTENT_DISARM ? "Воск: выброс оболочки" : "Воск: волна"
+	data["name"] = (wax_body?.a_intent == INTENT_DISARM && releasable_shell(wax_body)) ? "Воск: выброс оболочки" : "Воск: волна"
 	return data
 
 /datum/eldritch_knowledge/base_wax/combat_resource_state()
 	var/datum/status_effect/heretic_wax/shell/shell = wax_body?.has_status_effect(/datum/status_effect/heretic_wax/shell)
-	. = "Кукол: [length(puppets)] из [HERETIC_WAX_PUPPET_LIMIT]. "
-	. += wax_body?.a_intent == INTENT_DISARM ? "Сейчас «Снять печать» расходует оставшуюся оболочку и её лечение, создавая веер в пяти клетках. Чтобы выпустить обычную волну за 1 воск, смените намерение «Разоружить»." : "Сейчас «Снять печать» выпускает волну за 1 воск в трёх клетках перед вами. В намерении «Разоружить» вместо неё расходуется оболочка."
+	. = "Кукол: [length(puppets)] из [puppet_limit()]. "
+	if(wax_body?.a_intent != INTENT_DISARM)
+		. += "Сейчас «Снять печать» выпускает волну за 1 воск в трёх клетках перед вами. В намерении «Разоружить» вместо неё расходуется оболочка, если она на вас."
+	else if(releasable_shell(wax_body))
+		. += "Сейчас «Снять печать» расходует оставшуюся оболочку и её лечение, создавая веер в пяти клетках. Чтобы выпустить обычную волну за 1 воск, смените намерение «Разоружить»."
+	else
+		. += "Оболочки нет, поэтому «Снять печать» и в «Разоружении» выпустит обычную волну за 1 воск."
 	. += " Оболочка: [shell?.capacity || 0] защиты."
 	if(!QDELETED(active_effigy) && !QDELETED(active_effigy.effigy))
 		. += " Двойник: [active_effigy.owner.real_name], осталось [active_effigy.effigy.obj_integrity] переносимого урона и [round(max(0, active_effigy.duration - world.time) / (1 SECONDS), 0.1)] с. Бейте его своим восковым клинком."
@@ -345,7 +406,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 /datum/eldritch_knowledge/base_wax/proc/update_temper(ignore_temper = FALSE)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(wax_body)
 	var/datum/eldritch_knowledge/wax_temper/temper = heretic?.get_knowledge(/datum/eldritch_knowledge/wax_temper)
-	combat_resource_max = ascension_active ? 8 : !ignore_temper && !QDELETED(temper) ? temper.passive_values[temper.passive_level] : initial(combat_resource_max)
+	combat_resource_max = ascension_active ? HERETIC_WAX_ASCENDED_CAPACITY : !ignore_temper && !QDELETED(temper) ? temper.passive_values[temper.passive_level] : initial(combat_resource_max)
 	combat_resource = min(combat_resource, combat_resource_max)
 	notify_resource_changed()
 
@@ -371,11 +432,14 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		return FALSE
 	var/release_range = HERETIC_WAX_RELEASE_RANGE
 	var/damage = 18
-	if(consume_shell)
-		var/datum/status_effect/heretic_wax/shell/shell = user.has_status_effect(/datum/status_effect/heretic_wax/shell)
-		if(QDELETED(shell) || shell.wax_ref?.resolve() != src || shell.capacity <= 0)
-			wax_failure = "Для выброса нужна неповреждённая часть погребальной оболочки."
+	var/datum/status_effect/heretic_wax/shell/shell = consume_shell ? releasable_shell(user) : null
+	if(consume_shell && !shell)
+		consume_shell = FALSE
+		if(combat_resource < 1)
+			wax_failure = "Оболочки для выброса нет, а обычной волне нужен 1 Воск; сейчас [combat_resource]. Оболочку на [HERETIC_WAX_SHELL_COST] Воска даёт «Погребальная оболочка»."
 			return FALSE
+		to_chat(user, span_notice("Оболочки нет, поэтому вместо выброса вышла обычная волна за 1 Воск."))
+	if(consume_shell)
 		damage = min(HERETIC_WAX_SHELL_RELEASE_LIMIT, shell.capacity * HERETIC_WAX_SHELL_RELEASE_FRACTION)
 		release_range = HERETIC_WAX_RANGE
 		qdel(shell)
@@ -412,23 +476,46 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	QDEL_NULL(old_shell)
 	user.apply_status_effect(/datum/status_effect/heretic_wax/shell, src, required)
 	heretic_wax_sound(user, "shell", 55, TRUE)
+	lesson_event("shell", user)
+	teach(user, "shell", "в намерении «Разоружить» «Снять печать» выбросит оболочку веером на [HERETIC_WAX_RANGE] клеток, а канделябр в руке переплавит принятые ею удары разумных врагов в лечение.")
 	return TRUE
 
-/datum/eldritch_knowledge/base_wax/proc/imprint(mob/living/user, mob/living/victim)
+/// Тройной фитиль: оболочка, разбитая ударами, облепляет осколками всех врагов вплотную.
+/datum/eldritch_knowledge/base_wax/proc/shatter_shell(mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
-	var/datum/eldritch_knowledge/required = heretic?.get_knowledge(/datum/eldritch_knowledge/spell/wax_imprint)
-	if(!can_use(user) || QDELETED(required) || !isturf(victim?.loc) || !line_clear(user, victim) || !heretic_can_affect(user, victim, chargecost = 0) || combat_resource < 1)
+	var/datum/eldritch_knowledge/wax_temper/temper = heretic?.get_knowledge(/datum/eldritch_knowledge/wax_temper)
+	if(QDELETED(temper) || !can_use(user))
 		return FALSE
-	if(!heretic_can_affect(user, victim))
+	. = FALSE
+	for(var/mob/living/victim in range(HERETIC_WAX_SHATTER_RANGE, user))
+		if(victim == user || !line_clear(user, victim, HERETIC_WAX_SHATTER_RANGE) || !heretic_can_affect(user, victim, chargecost = 0))
+			continue
+		seal(victim)
+		hinder(victim, temper)
+		new /obj/effect/temp_visual/heretic_wax/burst(get_turf(victim), src)
+		log_combat(user, victim, "облепляет осколками разбитой оболочки")
+		. = TRUE
+	if(.)
+		user.visible_message(span_danger("Восковая оболочка [user] лопается, и липкие осколки облепляют всех вокруг!"))
+
+/// free_source - знание, которое снимает оттиск бесплатно (взрыв метки): без цены, с малым уроном, печать идёт только на крепость двойника.
+/datum/eldritch_knowledge/base_wax/proc/imprint(mob/living/user, mob/living/victim, datum/eldritch_knowledge/free_source)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/required = free_source || heretic?.get_knowledge(/datum/eldritch_knowledge/spell/wax_imprint)
+	if(!can_use(user) || QDELETED(required) || !isturf(victim?.loc) || !line_clear(user, victim) || !heretic_can_affect(user, victim, chargecost = 0) || (!free_source && combat_resource < 1))
 		return FALSE
-	spend_combat_resource()
+	if(!free_source)
+		if(!heretic_can_affect(user, victim))
+			return FALSE
+		spend_combat_resource()
 	var/datum/status_effect/heretic_wax/seal/sealed = victim.has_status_effect(/datum/status_effect/heretic_wax/seal)
-	var/damage = HERETIC_WAX_IMPRINT_DAMAGE
+	var/damage = free_source ? HERETIC_WAX_MARK_DAMAGE : HERETIC_WAX_IMPRINT_DAMAGE
 	var/effigy_capacity = HERETIC_WAX_EFFIGY_CAPACITY
 	if(sealed?.wax_ref?.resolve() == src)
-		damage += 12
 		effigy_capacity = HERETIC_WAX_EFFIGY_SEALED_CAPACITY
-		victim.adjustStaminaLoss(25)
+		if(!free_source)
+			damage += 12
+			victim.adjustStaminaLoss(25)
 		qdel(sealed)
 	victim.adjustBruteLoss(damage)
 	if(!can_use(user) || QDELETED(victim))
@@ -441,6 +528,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	notify_resource_changed()
 	new /obj/effect/temp_visual/heretic_wax/burst(get_turf(victim), src)
 	heretic_wax_sound(victim, "impact", 55, TRUE)
+	lesson_event("imprint", victim, effigy_capacity == HERETIC_WAX_EFFIGY_SEALED_CAPACITY)
 	return TRUE
 
 /datum/eldritch_knowledge/base_wax/proc/procession(mob/living/user, crown = FALSE)
@@ -467,7 +555,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		return isturf(target.loc) && user.Adjacent(target) && cast_candle(user, target)
 	if(user.a_intent != INTENT_HELP || !isitem(target) || istype(target, /obj/item/melee/touch_attack))
 		return FALSE
-	if(target.loc != user && (!isturf(target.loc) || !user.Adjacent(target)))
+	if(!puppet_source_reachable(user, target))
 		return FALSE
 	return make_puppet(user, target)
 
@@ -515,37 +603,81 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 			return puppet
 	return null
 
+/// Кого можно слепить с вещи, по порядку: цель охоты, новые для дела люди, уже засчитанные; print -> подпись в меню.
+/datum/eldritch_knowledge/base_wax/proc/puppet_options(obj/item/source, mob/living/user, datum/antagonist/heretic/heretic)
+	. = list()
+	var/list/models = puppet_models(source, user)
+	if(!length(models))
+		grasp_failure_reason = "На [source] нет отпечатков или имени живого человека с разумом: свои отпечатки и имя не годятся."
+		return
+	var/list/hunted = list()
+	var/list/fresh = list()
+	var/list/counted = list()
+	var/wait_reason
+	for(var/print in models)
+		var/mob/living/carbon/human/candidate = models[print]
+		if(puppet_of(candidate))
+			continue
+		var/countable = heretic.deed && !(print in heretic.deed.counted_keys)
+		if(candidate.mind && candidate.mind == heretic.hunt_target)
+			hunted[print] = "[candidate.real_name] - цель охоты"
+		else if(!countable)
+			counted[print] = "[candidate.real_name] - уже в деле"
+		else if(heretic.deed_wait_reason(print))
+			wait_reason ||= heretic.deed_wait_reason(print)
+		else
+			fresh[print] = "[candidate.real_name] - новое лицо для дела"
+	. = hunted + fresh + counted
+	if(!length(.))
+		grasp_failure_reason = wait_reason || "Куклы всех, чьи отпечатки есть на [source], уже у вас."
+
+/// Меню нужно, когда выбирать есть из кого и первой не идёт цель охоты.
+/datum/eldritch_knowledge/base_wax/proc/puppet_menu_needed(mob/living/user, list/options, list/models, datum/antagonist/heretic/heretic)
+	var/mob/living/carbon/human/first_model = models[options[1]]
+	return length(options) > 1 && user.client && !(first_model.mind && first_model.mind == heretic.hunt_target)
+
+/// Цель охоты лепится сразу, из нескольких других игрок выбирает в круговом меню.
+/datum/eldritch_knowledge/base_wax/proc/choose_puppet_print(mob/living/user, obj/item/source, list/options, list/models, datum/antagonist/heretic/heretic)
+	if(!puppet_menu_needed(user, options, models, heretic))
+		return options[1]
+	var/list/choices = list()
+	var/list/prints_by_label = list()
+	for(var/print in options)
+		choices[options[print]] = image(icon = HERETIC_WAX_ITEMS_ICON, icon_state = "wax_puppet")
+		prints_by_label[options[print]] = print
+	var/label = show_radial_menu(user, source.loc == user ? user : source, choices, custom_check = CALLBACK(src, PROC_REF(puppet_source_reachable), user, source), require_near = TRUE, tooltips = TRUE)
+	return label ? prints_by_label[label] : null
+
+/// Хватка уже раскрыла в меню чужие отпечатки: без куклы она всё равно уходит.
+/datum/eldritch_knowledge/base_wax/proc/puppet_menu_wasted(mob/living/user, menu, reason)
+	if(!menu)
+		grasp_failure_reason = reason
+		return FALSE
+	to_chat(user, span_warning("[reason] Хватка ушла в воск впустую."))
+	return TRUE
+
+/datum/eldritch_knowledge/base_wax/proc/puppet_source_reachable(mob/living/user, obj/item/source)
+	return can_use(user) && !QDELETED(source) && (source.loc == user || (isturf(source.loc) && user.Adjacent(source)))
+
 /datum/eldritch_knowledge/base_wax/proc/make_puppet(mob/living/user, obj/item/source)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	if(!heretic || istype(source, /obj/item/heretic_wax_puppet))
 		return FALSE
+	var/list/options = puppet_options(source, user, heretic)
+	if(!length(options))
+		return FALSE
 	var/list/models = puppet_models(source, user)
-	if(!length(models))
-		grasp_failure_reason = "На [source] нет отпечатков или имени живого человека с разумом: свои отпечатки и имя не годятся."
-		return FALSE
-	var/fresh_print
-	var/counted_print
-	for(var/candidate_print in models)
-		if(puppet_of(models[candidate_print]))
-			continue
-		if(heretic.deed && !(candidate_print in heretic.deed.counted_keys))
-			fresh_print ||= candidate_print
-		else
-			counted_print ||= candidate_print
-	if(!fresh_print && !counted_print)
-		grasp_failure_reason = "Куклы всех, чьи отпечатки есть на [source], уже у вас."
-		return FALSE
-	var/print = fresh_print || counted_print
-	if(fresh_print)
-		var/wait_reason = heretic.deed_wait_reason(fresh_print)
-		if(wait_reason)
-			if(!counted_print)
-				grasp_failure_reason = wait_reason
-				return FALSE
-			print = counted_print
-	var/fresh = print == fresh_print
-	var/mob/living/carbon/human/model = models[print]
-	while(length(puppets) >= HERETIC_WAX_PUPPET_LIMIT)
+	var/menu = puppet_menu_needed(user, options, models, heretic)
+	var/print = choose_puppet_print(user, source, options, models, heretic)
+	if(!print)
+		return puppet_menu_wasted(user, menu, "Кукла не выбрана.")
+	// Меню ждёт игрока: за это время вещь, человек или пауза дела могли измениться.
+	options = puppet_options(source, user, heretic)
+	if(!(print in options) || !puppet_source_reachable(user, source))
+		return puppet_menu_wasted(user, menu, grasp_failure_reason || "Пока вы выбирали, вещь или человек стали недоступны.")
+	var/mob/living/carbon/human/model = puppet_models(source, user)[print]
+	var/fresh = heretic.deed && !(print in heretic.deed.counted_keys)
+	while(length(puppets) >= puppet_limit())
 		var/obj/item/heretic_wax_puppet/oldest = puppets[1]
 		puppets -= oldest
 		log_game("[key_name(user)] теряет восковую куклу [oldest.model_name]: её вытеснила новая.")
@@ -557,11 +689,13 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	puppets += puppet
 	user.put_in_hands(puppet)
 	new /obj/effect/temp_visual/heretic_wax/grasp(place, src)
-	user.visible_message(span_warning("[user] сминает в ладони комок бледного воска, и тот принимает форму маленькой фигурки."), span_eldritch("Воск запомнил отпечатки [model.real_name]: кукла у вас в руках. Кукол: [length(puppets)] из [HERETIC_WAX_PUPPET_LIMIT]."))
+	user.visible_message(span_warning("[user] сминает в ладони комок бледного воска, и тот принимает форму маленькой фигурки."), span_eldritch("Воск запомнил отпечатки [model.real_name]: кукла у вас в руках. Кукол: [length(puppets)] из [puppet_limit()]."))
 	log_game("[key_name(user)] лепит восковую куклу [key_name(model)] по [by_prints ? "отпечаткам" : "имени"] на [source] ([source.type]) в [AREACOORD(place)].")
 	if(fresh)
 		heretic.advance_deed(print, place)
+	teach(user, "puppet", "используйте куклу в руке, чтобы уколоть человека по зоне прицела. «Растопить куклу» сама достанет её из сумки, с пояса или с пола рядом. Бирку с именем видят все, огонь куклу губит.")
 	notify_resource_changed()
+	lesson_event("puppet", model)
 	return TRUE
 
 /datum/eldritch_knowledge/base_wax/on_craft_removed(atom/crafted, craft_id)
@@ -597,6 +731,9 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/feeling = prick_zone(model, zone)
 	to_chat(model, span_warning("[feeling] У самого уха кто-то шепчет: «Ты у меня в ладонях». [heretic_wax_puppet_hint(model, puppet)]"))
 	to_chat(user, span_eldritch("Вы колете куклу [heretic_wax_prick_place(zone)], и [model.real_name] вздрагивает от укола."))
+	if(zone == BODY_ZONE_CHEST && subpath_is(HERETIC_SUBPATH_WAX_PUPPETEER))
+		user.apply_status_effect(/datum/status_effect/heretic_lead, model, HERETIC_WAX_PUPPETEER_LEAD_TIME, "Нить куклы", "Нить от куклы тянется к [model.real_name]")
+		to_chat(user, span_eldritch("От иглы в груди куклы тянется нить: [DisplayTimeText(HERETIC_WAX_PUPPETEER_LEAD_TIME)] вы чуете, в какой стороне [model.real_name] и далеко ли."))
 	new /obj/effect/temp_visual/heretic_wax/prick(get_turf(model), src)
 	new /obj/effect/temp_visual/heretic_wax/prick(here, src)
 	heretic_wax_sound(model, "prick", 30, TRUE, SILENCED_SOUND_EXTRARANGE)
@@ -706,42 +843,104 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	name = "Игла в губы"
 	desc = "Еретик уколол вашу восковую куклу в губы: 3 секунды вы не можете говорить. Кукла у него в руках - найдите его, пока он не уколол снова."
 
-/datum/eldritch_knowledge/base_wax/proc/held_puppet(mob/living/user)
-	var/obj/item/heretic_wax_puppet/active = user.get_active_held_item()
-	if(istype(active) && (active in puppets))
-		return active
-	for(var/obj/item/heretic_wax_puppet/puppet in user.held_items)
-		if(puppet in puppets)
-			return puppet
-	return null
+/// Кукла при еретике: в руках, на поясе, в карманах и сумках или на соседней клетке.
+/datum/eldritch_knowledge/base_wax/proc/puppet_within_reach(mob/living/user, obj/item/heretic_wax_puppet/puppet)
+	if(QDELETED(puppet))
+		return FALSE
+	if(isturf(puppet.loc))
+		return user.Adjacent(puppet)
+	var/atom/holder = puppet.loc
+	while(holder && !isturf(holder))
+		if(holder == user)
+			return TRUE
+		holder = holder.loc
+	return FALSE
 
-/datum/eldritch_knowledge/base_wax/proc/puppet_sleep_block_reason(mob/living/user)
+/// Куклы для Сна по порядку: кукла цели охоты в руке, затем при себе, затем остальные так же.
+/datum/eldritch_knowledge/base_wax/proc/sleep_puppets(mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/list/ranks = list(list(), list(), list(), list())
+	for(var/obj/item/heretic_wax_puppet/puppet as anything in puppets)
+		if(!puppet_within_reach(user, puppet))
+			continue
+		var/mob/living/model = puppet.model_ref?.resolve()
+		var/hunted = model?.mind && model.mind == heretic?.hunt_target
+		var/list/rank = ranks[(hunted ? 1 : 3) + (user.is_holding(puppet) ? 0 : 1)]
+		rank += puppet
+	. = list()
+	for(var/list/rank as anything in ranks)
+		. += rank
+
+/datum/eldritch_knowledge/base_wax/proc/find_sleep_puppet(mob/living/user)
+	wax_failure = null
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/required = heretic?.get_knowledge(/datum/eldritch_knowledge/spell/wax_puppet_sleep)
 	if(!can_use(user) || QDELETED(required))
-		return "Способность недоступна вашему пути или текущему телу."
-	var/obj/item/heretic_wax_puppet/puppet = held_puppet(user)
-	if(!puppet)
-		return "Возьмите в руку свою восковую куклу."
+		wax_failure = "Способность недоступна вашему пути или текущему телу."
+		return null
+	var/list/candidates = sleep_puppets(user)
+	if(!length(candidates))
+		wax_failure = length(puppets) ? "Ваших кукол нет при вас: держите куклу в руке, на поясе, в кармане или сумке либо встаньте рядом с ней." : "У вас нет восковой куклы: слепите её Хваткой в «Помощи» по вещи с отпечатками, ID-карте или КПК человека."
+		return null
+	for(var/obj/item/heretic_wax_puppet/puppet as anything in candidates)
+		var/reason = puppet_model_block_reason(user, puppet)
+		if(!reason)
+			return puppet
+		wax_failure ||= reason
+	return null
+
+/datum/eldritch_knowledge/base_wax/proc/puppet_sleep_block_reason(mob/living/user)
+	return find_sleep_puppet(user) ? null : wax_failure
+
+/datum/eldritch_knowledge/base_wax/proc/puppet_model_block_reason(mob/living/user, obj/item/heretic_wax_puppet/puppet)
 	var/mob/living/carbon/human/model = puppet.model_ref?.resolve()
 	var/reason = heretic_capture_block_reason(user, model, HERETIC_WAX_CAPTURE)
 	if(reason)
 		return reason
 	var/turf/here = get_turf(user)
 	var/turf/there = get_turf(model)
-	if(!here || !there || here.z != there.z || get_dist(here, there) > HERETIC_WAX_PUPPET_SLEEP_RANGE)
-		return "[model.real_name] должен быть на вашем уровне не дальше [HERETIC_WAX_PUPPET_SLEEP_RANGE] клеток."
+	if(!here || !there || here.z != there.z || get_dist(here, there) > sleep_range())
+		return "[model.real_name] должен быть на вашем уровне не дальше [sleep_range()] клеток."
 	if(model.has_status_effect(/datum/status_effect/heretic_wax_melting))
 		return "Кукла [model.real_name] уже тает."
 	if(heretic_wax_doused(model))
 		return "Вода на коже или в крови [model.real_name] не даёт воску растаять."
 	return null
 
-/datum/eldritch_knowledge/base_wax/proc/melt_puppet(mob/living/user)
-	wax_failure = puppet_sleep_block_reason(user)
-	if(wax_failure)
+/// Достаёт куклу в свободную руку: таять она может только в руке.
+/datum/eldritch_knowledge/base_wax/proc/take_puppet(mob/living/user, obj/item/heretic_wax_puppet/puppet)
+	if(!length(user.get_empty_held_indexes()))
+		wax_failure = "Освободите руку: кукла [puppet.model_name] при вас, но таять она может только в руке."
 		return FALSE
-	var/obj/item/heretic_wax_puppet/puppet = held_puppet(user)
+	if(puppet.loc == user && !user.temporarilyRemoveItemFromInventory(puppet))
+		wax_failure = "Кукла [puppet.model_name] не снимается. Возьмите её в руку сами."
+		return FALSE
+	if(!user.put_in_hands(puppet))
+		wax_failure = "Куклу [puppet.model_name] не удалось взять в руку."
+		return FALSE
+	to_chat(user, span_notice("Вы достаёте восковую куклу [puppet.model_name]."))
+	return TRUE
+
+/// Первая по порядку годная кукла, которую можно взять в руку: кукла в сумке при занятых руках уступает кукле в руке.
+/datum/eldritch_knowledge/base_wax/proc/ready_sleep_puppet(mob/living/user)
+	if(!find_sleep_puppet(user))
+		return null
+	var/take_failure
+	for(var/obj/item/heretic_wax_puppet/puppet as anything in sleep_puppets(user))
+		if(puppet_model_block_reason(user, puppet))
+			continue
+		if(user.is_holding(puppet))
+			return puppet
+		if(length(user.get_empty_held_indexes()) && take_puppet(user, puppet))
+			return puppet
+		take_failure ||= length(user.get_empty_held_indexes()) ? wax_failure : "Освободите руку: кукла [puppet.model_name] при вас, но таять она может только в руке."
+	wax_failure = take_failure
+	return null
+
+/datum/eldritch_knowledge/base_wax/proc/melt_puppet(mob/living/user)
+	var/obj/item/heretic_wax_puppet/puppet = ready_sleep_puppet(user)
+	if(!puppet)
+		return FALSE
 	var/mob/living/carbon/human/model = puppet.model_ref.resolve()
 	if(!model.apply_status_effect(/datum/status_effect/heretic_wax_melting, src, puppet))
 		wax_failure = "Кукла не поддалась жару."
@@ -759,8 +958,8 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		return "Кукольный дом закрыт: [puppet.model_name] уже не спит от этой куклы."
 	var/turf/here = get_turf(user)
 	var/turf/there = get_turf(model)
-	if(!here || !there || here.z != there.z || get_dist(here, there) > HERETIC_WAX_PUPPET_SLEEP_RANGE)
-		return "[model.real_name] должен быть на вашем уровне не дальше [HERETIC_WAX_PUPPET_SLEEP_RANGE] клеток."
+	if(!here || !there || here.z != there.z || get_dist(here, there) > sleep_range())
+		return "[model.real_name] должен быть на вашем уровне не дальше [sleep_range()] клеток."
 	return null
 
 /datum/eldritch_knowledge/base_wax/proc/dollhouse_holds(mob/living/user, obj/item/heretic_wax_puppet/puppet)
@@ -808,6 +1007,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(!can_use(user, ignore_grab = TRUE) || QDELETED(required))
 		wax_failure = "Протечь недоступна: нужно изучить её, быть в сознании, на полу и в своём теле еретика."
 		return FALSE
+	user.remove_status_effect(/datum/status_effect/heretic_wax_glide)
 	if(!user.apply_status_effect(/datum/status_effect/heretic_wax_leak, src))
 		wax_failure = "Воск не растёкся."
 		return FALSE
@@ -823,7 +1023,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	desc = "Лепите Хваткой Мансуса в намерении «Помощь» кукол по чужим отпечаткам пальцев на предметах или по ID-карте и КПК с именем владельца. Каждый человек засчитывается один раз."
 	craft_wait_place = "куклу нового человека"
 	craft_wait = "не слепить"
-	hint = "Кружки, инструменты, ручки и оружие хранят отпечатки тех, кто их держал, а ID-карта и КПК - имя владельца; бумага идёт на свечи. Держатся 2 куклы, новая вытесняет самую старую. Потерянную куклу экипаж узнает по бирке, огонь или нулевой жезл её уничтожают."
+	hint = "Кружки, инструменты, ручки и оружие хранят отпечатки тех, кто их держал, а ID-карта и КПК - имя владельца; бумага идёт на свечи. Держатся 2 куклы (у Кукольника 3), новая вытесняет самую старую. Потерянную куклу экипаж узнает по бирке, огонь или нулевой жезл её уничтожают."
 	trace_name = "wax seal"
 	trace_desc = "Бледный воск застыл в форме ладони с шестью пальцами."
 	trace_state = "trace_wax"
@@ -932,9 +1132,16 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(!..())
 		return FALSE
 	var/datum/eldritch_knowledge/base_wax/wax = wax_ref.resolve()
-	var/turf/position = get_step(wax.wax_body, get_dir(wax.wax_body, owner))
-	if(!wax.tile_open(position))
-		position = get_turf(wax.wax_body)
+	var/direction = get_dir(wax.wax_body, owner)
+	var/turf/position = get_step(wax.wax_body, direction)
+	if(position == get_turf(owner) || !wax.tile_open(position))
+		position = null
+		for(var/side in list(turn(direction, 90), turn(direction, -90), turn(direction, 180)))
+			var/turf/spot = get_step(wax.wax_body, side)
+			if(spot && wax.tile_open(spot))
+				position = spot
+				break
+		position ||= get_turf(wax.wax_body)
 	effigy = new(position, src, effigy_capacity)
 	to_chat(wax.wax_body, span_eldritch("Рядом с вами появился золотистый двойник [owner.real_name]. Бейте его своим восковым клинком: до [HERETIC_WAX_EFFIGY_HIT_LIMIT] урона за удар, всего [effigy_capacity], в течение 8 секунд. Сохраняйте открытую линию к цели в пяти клетках."))
 	to_chat(owner, span_userdanger("Рядом с еретиком застыл ваш восковой двойник! Его клинок может ранить и замедлить вас через оттиск. Разбейте двойника, скройтесь за преградой или отойдите дальше пяти клеток от него или еретика!"))
@@ -1158,7 +1365,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 /datum/status_effect/heretic_wax/shell/proc/absorb_attack(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
 	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
-	if(!real_attack || capacity <= 0 || !length(candles) || !wax?.can_use(source, allow_incapacitated = TRUE) || !(attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED | ATTACK_TYPE_PROJECTILE | ATTACK_TYPE_THROWN)))
+	if(!real_attack || return_list?[HERETIC_BLOCK_ABSORBED] || capacity <= 0 || !length(candles) || !wax?.can_use(source, allow_incapacitated = TRUE) || !(attack_type & (ATTACK_TYPE_MELEE | ATTACK_TYPE_UNARMED | ATTACK_TYPE_PROJECTILE | ATTACK_TYPE_THROWN)))
 		return BLOCK_NONE
 	if(istype(object, /obj/item/nullrod))
 		qdel(src)
@@ -1185,11 +1392,14 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/final_damage = remaining_damage - absorbed
 	return_list[BLOCK_RETURN_SET_DAMAGE_TO] = final_damage
 	return_list[BLOCK_RETURN_MITIGATION_PERCENT] = 100 * (1 - final_damage / damage)
+	if(final_damage <= 0)
+		return_list[HERETIC_BLOCK_ABSORBED] = TRUE
 	if(capacity <= 0)
 		source.remove_movespeed_modifier(/datum/movespeed_modifier/heretic_wax_shell)
 		wax_overlay.alpha = 90
 		source.update_icon()
 		heretic_wax_sound(source, "break", HERETIC_WAX_BREAK_VOLUME, TRUE)
+		wax.shatter_shell(source)
 	else
 		heretic_wax_sound(source, "absorb", 40, TRUE)
 	return BLOCK_SHOULD_CHANGE_DAMAGE | (final_damage <= 0 ? BLOCK_SUCCESS : BLOCK_NONE)
@@ -1353,10 +1563,12 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		UnregisterSignal(required, COMSIG_PARENT_QDELETING)
 	return ..()
 
+/// Взрыв метки бесплатно снимает оттиск; если линии нет, бьёт и запечатывает, как прежде.
 /datum/status_effect/eldritch/wax/on_effect()
 	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
-	if(wax?.can_use(wax.wax_body) && heretic_can_affect(wax.wax_body, owner, chargecost = 0))
-		owner.adjustBruteLoss(8)
+	var/datum/eldritch_knowledge/required = knowledge_ref?.resolve()
+	if(wax?.can_use(wax.wax_body) && !QDELETED(required) && heretic_can_affect(wax.wax_body, owner, chargecost = 0) && !wax.imprint(wax.wax_body, owner, required) && !QDELETED(owner))
+		owner.adjustBruteLoss(HERETIC_WAX_MARK_DAMAGE)
 		wax.seal(owner)
 	return ..()
 
@@ -1572,7 +1784,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		return FALSE
 	var/turf/here = get_turf(caster)
 	var/turf/there = get_turf(owner)
-	return here && there && here.z == there.z && get_dist(here, there) <= HERETIC_WAX_PUPPET_SLEEP_RANGE && heretic_can_affect(caster, owner, chargecost = 0)
+	return here && there && here.z == there.z && get_dist(here, there) <= wax.sleep_range() && heretic_can_affect(caster, owner, chargecost = 0)
 
 /datum/status_effect/heretic_wax_melting/proc/check_hold(datum/source)
 	SIGNAL_HANDLER
@@ -1623,6 +1835,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 			log_combat(caster, owner, "усыпляет восковой куклой")
 			to_chat(caster, span_eldritch(wax.doll_sleep_notice(caster, owner)))
 			puppet.bind_sleep(owner.apply_status_effect(/datum/status_effect/heretic_capture_knockout/wax_doll, wax, HERETIC_WAX_CAPTURE, sleep_time))
+			wax.lesson_event("sleep", owner)
 		heretic_capture_release(owner, HERETIC_WAX_CAPTURE, sleep_time, fell_asleep ? INFINITY : heretic_capture_held_for(held_since))
 	steam = null
 	caster = null
@@ -1676,10 +1889,16 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/saved_alpha
 	var/granted_godmode = FALSE
 	var/applied = FALSE
+	/// Свечник: лужица уходит в свою свечу и выходит у другой.
+	var/ferrying = FALSE
 
 /datum/status_effect/heretic_wax_leak/on_creation(mob/living/new_owner, datum/eldritch_knowledge/base_wax/wax)
 	wax_ref = WEAKREF(wax)
-	return ..()
+	if(wax)
+		duration = wax.leak_duration()
+	. = ..()
+	if(. && linked_alert && wax && wax.leak_duration() != HERETIC_WAX_LEAK_DURATION)
+		linked_alert.desc = replacetext(linked_alert.desc, "на [HERETIC_WAX_LEAK_DURATION / (1 SECONDS)] секунды", "на [round((duration - world.time) / (1 SECONDS))] секунд")
 
 /datum/status_effect/heretic_wax_leak/on_apply()
 	. = ..()
@@ -1697,12 +1916,14 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	slip_free()
 	owner.update_mobility()
 	RegisterSignal(owner, COMSIG_MOB_CLICKON, PROC_REF(block_click))
+	if(wax.subpath_is(HERETIC_SUBPATH_WAX_CHANDLER))
+		RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_leak_moved))
 	if(isturf(owner.loc))
 		new /obj/effect/temp_visual/heretic_wax_melt(owner.loc, owner.appearance)
 	puddle = new(null, owner)
 	saved_alpha = owner.alpha
 	owner.alpha = 0
-	owner.visible_message(span_danger("[owner] оплывает и растекается по полу лужицей тёплого воска!"), span_eldritch("Вы растекаетесь воском: [HERETIC_WAX_LEAK_DURATION / (1 SECONDS)] секунды вас не ранить и не удержать, а двери вам не помеха."))
+	owner.visible_message(span_danger("[owner] оплывает и растекается по полу лужицей тёплого воска!"), span_eldritch("Вы растекаетесь воском: [duration / (1 SECONDS)] [duration == HERETIC_WAX_LEAK_DURATION ? "секунды" : "секунд"] вас не ранить и не удержать, а двери вам не помеха."))
 	heretic_wax_sound(owner, "leak", 50, TRUE)
 	return TRUE
 
@@ -1714,6 +1935,90 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	owner.buckled?.unbuckle_mob(owner, TRUE)
 	owner.unbuckle_all_mobs(TRUE)
 	owner.stop_pulling()
+
+/datum/status_effect/heretic_wax_leak/proc/on_leak_moved(atom/movable/source, atom/old_loc, direction, forced)
+	SIGNAL_HANDLER
+	if(ferrying || forced)
+		return
+	var/obj/item/candle/entry = ferry_entry()
+	if(entry && length(ferry_exits(entry)))
+		INVOKE_ASYNC(src, PROC_REF(offer_ferry), entry)
+
+/// Своя свеча Свечника под лужицей.
+/datum/status_effect/heretic_wax_leak/proc/ferry_entry()
+	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
+	if(!wax?.subpath_is(HERETIC_SUBPATH_WAX_CHANDLER) || !isturf(owner.loc))
+		return null
+	for(var/obj/item/candle/candle in owner.loc)
+		if((candle in wax.anchor_candles) && wax.anchor_holds(candle, owner.loc))
+			return candle
+	return null
+
+/datum/status_effect/heretic_wax_leak/proc/ferry_exits(obj/item/candle/entry)
+	. = list()
+	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
+	var/turf/entry_turf = get_turf(entry)
+	if(!wax || !entry_turf)
+		return
+	for(var/obj/item/candle/candle as anything in wax.anchor_candles)
+		if(candle != entry && get_turf(candle) != entry_turf && wax.anchor_holds(candle, entry_turf) && !wax.teleport_blocked(owner, entry_turf, candle))
+			. += candle
+
+/datum/status_effect/heretic_wax_leak/proc/offer_ferry(obj/item/candle/entry)
+	var/list/choices = list()
+	var/list/exits_by_label = list()
+	for(var/obj/item/candle/exit as anything in ferry_exits(entry))
+		var/label = "Свеча - [get_area_name(exit, TRUE)]"
+		var/index = 1
+		while(exits_by_label[label])
+			label = "Свеча - [get_area_name(exit, TRUE)] ([++index])"
+		choices[label] = image(icon = exit.icon, icon_state = exit.icon_state)
+		exits_by_label[label] = exit
+	var/choice = show_radial_menu(owner, owner, choices, uniqueid = "heretic_wax_ferry_[REF(owner)]", custom_check = CALLBACK(src, PROC_REF(ferry_menu_holds), entry), tooltips = TRUE)
+	// Меню ждёт игрока: лужица могла собраться, уползти, а свеча - погаснуть.
+	var/obj/item/candle/exit = choice ? exits_by_label[choice] : null
+	if(QDELETED(src) || QDELETED(exit) || ferrying || ferry_entry() != entry || !(exit in ferry_exits(entry)))
+		return
+	start_ferry(entry, exit)
+
+/datum/status_effect/heretic_wax_leak/proc/ferry_menu_holds(obj/item/candle/entry)
+	return !QDELETED(src) && !ferrying && ferry_entry() == entry
+
+/datum/status_effect/heretic_wax_leak/proc/start_ferry(obj/item/candle/entry, obj/item/candle/exit)
+	if(ferrying || QDELETED(exit))
+		return FALSE
+	ferrying = TRUE
+	duration = max(duration, world.time + HERETIC_WAX_CHANDLER_FERRY_TIME + 1 SECONDS)
+	ADD_TRAIT(owner, TRAIT_MOBILITY_NOMOVE, HERETIC_WAX_LEAK_TRAIT)
+	owner.update_mobility()
+	heretic_wax_sound(owner, "leak", HERETIC_WAX_SMALL_VOLUME, TRUE)
+	to_chat(owner, span_eldritch("Лужица уходит в фитиль: через [replacetext("[HERETIC_WAX_CHANDLER_FERRY_TIME / (1 SECONDS)]", ".", ",")] секунды вы выступите у свечи в [get_area_name(exit, TRUE)]."))
+	addtimer(CALLBACK(src, PROC_REF(finish_ferry), WEAKREF(entry), WEAKREF(exit)), HERETIC_WAX_CHANDLER_FERRY_TIME, TIMER_DELETE_ME)
+	return TRUE
+
+/datum/status_effect/heretic_wax_leak/proc/finish_ferry(datum/weakref/entry_ref, datum/weakref/exit_ref)
+	ferrying = FALSE
+	REMOVE_TRAIT(owner, TRAIT_MOBILITY_NOMOVE, HERETIC_WAX_LEAK_TRAIT)
+	owner.update_mobility()
+	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
+	var/obj/item/candle/entry = entry_ref?.resolve()
+	var/obj/item/candle/exit = exit_ref?.resolve()
+	if(!wax || QDELETED(exit) || !(exit in wax.anchor_candles) || !wax.anchor_holds(exit, get_turf(owner)))
+		to_chat(owner, span_warning("Свеча-выход погасла, и лужица остаётся на месте."))
+		return FALSE
+	if(wax.teleport_blocked(owner, owner, exit))
+		to_chat(owner, span_warning("Что-то держит лужицу на месте: в фитиль она не уходит."))
+		return FALSE
+	var/turf/from = get_turf(owner)
+	var/turf/destination = get_turf(exit)
+	owner.forceMove(destination)
+	new /obj/effect/temp_visual/heretic_wax/burst(destination, wax)
+	heretic_wax_sound(destination, "leak", HERETIC_WAX_SMALL_VOLUME, TRUE)
+	log_game("[key_name(owner)] протекает от свечи в [AREACOORD(from)] к свече в [AREACOORD(destination)].")
+	if(!QDELETED(entry))
+		entry.visible_message(span_warning("[entry] оплывает и рассыпается тёплой крошкой."))
+		qdel(entry)
+	return TRUE
 
 /datum/status_effect/heretic_wax_leak/proc/block_click(datum/source, atom/target, params)
 	SIGNAL_HANDLER
@@ -1741,8 +2046,8 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(wax?.leak == src)
 		wax.leak = null
 	if(applied)
-		UnregisterSignal(owner, COMSIG_MOB_CLICKON)
-		for(var/trait in list(TRAIT_UNPULLABLE, TRAIT_MOBILITY_NOUSE, TRAIT_MOBILITY_NOPICKUP, HERETIC_WAX_LEAK_TRAIT))
+		UnregisterSignal(owner, list(COMSIG_MOB_CLICKON, COMSIG_MOVABLE_MOVED))
+		for(var/trait in list(TRAIT_UNPULLABLE, TRAIT_MOBILITY_NOUSE, TRAIT_MOBILITY_NOPICKUP, TRAIT_MOBILITY_NOMOVE, HERETIC_WAX_LEAK_TRAIT))
 			REMOVE_TRAIT(owner, trait, HERETIC_WAX_LEAK_TRAIT)
 		owner.remove_movespeed_modifier(/datum/movespeed_modifier/heretic_wax_leak)
 		if(granted_godmode)
@@ -1836,7 +2141,8 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/datum/eldritch_knowledge/base_wax/wax = heretic?.get_knowledge(/datum/eldritch_knowledge/base_wax)
 	if(!proximity_flag || !wax?.can_use(user) || !user.Adjacent(target) || !heretic_can_affect(user, target, chargecost = 0))
 		return FALSE
-	wax.seal(target)
+	if(wax.seal(target))
+		wax.teach(user, "seal", "печать на враге держится 12 секунд: ваше Снятие оттиска по нему ударит сильнее и даст крепкого двойника.")
 	wax.harvest(user, target)
 	return TRUE
 
@@ -1848,9 +2154,8 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		"У ног горит свеча на 25 прочности: её разрушение или телепортация снимают оболочку.",
 		"Нулевой жезл проходит насквозь и гасит оболочку. Повтор за 2 воска даёт свежую, перезарядка 18 секунд.",
 		"«Снять печать» в «Разоружении» тратит оболочку на веер в 5 клеток: 2/3 её остатка, но не больше 30 ушибов.",
-		"Свеча и лист серебра на руне дают канделябр, он один на путь.",
+		"Свеча и лист серебра на руне дают канделябр, он один на путь; перезарядка 20 секунд.",
 		"Канделябр в руке съедает оболочку и лечит половину урона, принятого ею от разумных врагов, до 25.",
-		"Перезарядка канделябра 20 секунд; неизрасходованная защита не лечит.",
 	)
 	role = HERETIC_ROLE_DEFENSE
 	ritual_hint = "Свечу можно отлить из листа бумаги на полу Хваткой Мансуса за 1 Воск."
@@ -1875,9 +2180,11 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/wax_mark
 	name = "Метка Воска"
-	summary = "Хватка ставит метку на 15 секунд, удар восковым клинком её взрывает."
+	summary = "Хватка ставит метку на 15 секунд; удар восковым клинком взрывает её и бесплатно снимает оттиск."
 	details = list(
-		"Взрыв наносит 8 ушибов и оставляет восковую печать.",
+		"Взрыв наносит 8 ушибов, замедляет на 2 секунды и ставит рядом с вами двойника цели на 8 секунд без траты воска.",
+		"Печать от Хватки взрыв тратит на крепкого двойника: 45 урона вместо 30. Новый оттиск заменяет старого двойника.",
+		"Нет прямой линии до цели - взрыв лишь бьёт на 8 ушибов и ставит печать.",
 		"Взрыв по живому разумному врагу даёт единицу воска, общая задержка с боевыми попаданиями 6 секунд.",
 	)
 	role = HERETIC_ROLE_MARK
@@ -1899,18 +2206,18 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/datum/eldritch_knowledge/base_wax/wax = heretic?.get_knowledge(/datum/eldritch_knowledge/base_wax)
 	if(wax)
 		QDEL_LIST(wax.marks)
+		wax.clear_knowledge_effects(src)
 
 /datum/eldritch_knowledge/spell/wax_puppet_sleep
 	name = "Сон по кукле"
-	summary = "Со своей куклой в руке растопите её 5 секунд: цель охоты в 9 клетках уснёт на 8 секунд."
+	summary = "Кукла сама ляжет в руку: растопите её 5 секунд, и цель охоты в 9 клетках уснёт на 8 секунд."
 	details = list(
-		"Человек должен быть на вашем уровне не дальше 9 клеток; стены не мешают. Кто не цель охоты, лишь задремлет на 3 секунды.",
-		"Он сразу чувствует жар, над ним шипит пар и шепчет кукла; кукла всё это время должна быть у вас в руке.",
-		"Жар срывается, если человек уйдёт дальше 9 клеток, намокнет, выпьет воды или его либо вас тронут нулевым жезлом.",
+		"Человек должен быть на вашем уровне не дальше 9 клеток, стены не мешают; кто не цель охоты, лишь задремлет на 3 секунды.",
+		"Кукла цели охоты берётся первой; руки заняты - тает та, что в руке. Перезарядка 60 секунд.",
+		"Жар рвут: кукла не в руке, уход дальше 9 клеток, вода на коже или в крови, нулевой жезл по вам или по нему.",
 		"Уснувший готов к обряду. Его можно разбудить нулевым жезлом или растолкать за 2 секунды; вода сон уже не рвёт.",
 		"Спящую цель охоты кукла в руке за 1,5 секунды утягивает в изнанку из 9 клеток; когда спящий проснётся, кукла треснет.",
-		"После попытки человек до 60 секунд невосприимчив к Сну и 15 секунд к любому захвату; если уснул - считая с пробуждения.",
-		"Защита от магии спасает. Перезарядка 60 секунд.",
+		"После попытки человек до 60 секунд невосприимчив к Сну и 15 секунд к любому захвату; защита от магии спасает.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Воск помнил тепло чужих пальцев. Стоило его согреть, и хозяин пальцев засыпал."
@@ -1933,8 +2240,6 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 		"Проходит под дверями, шлюзами даже на болтах, пожарными заслонками и стеклянными дверцами.",
 		"Стены, окна, гермозаслоны, ставни, неразрушимые и кодовые двери лужицу не пускают.",
 		"Работает и в чужом захвате: лужица выскальзывает из рук, её не схватить.",
-		"Если лужица застыла в проёме двери, вы выходите на соседнюю свободную клетку.",
-		"Обычная процессия под лужицей гаснет, Бессмертная процессия горит дальше.",
 		"Наручники и щит разума не дают растечься. Перезарядка 60 секунд.",
 	)
 	role = HERETIC_ROLE_ESCAPE
@@ -1955,7 +2260,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	summary = "За 1 Воск бьёт цель в 5 клетках на 14 ушибов и ставит рядом с вами её двойника на 8 секунд."
 	details = list(
 		"Цель замедляется на 2 секунды; удар вашего клинка по двойнику переносит на неё до 15 ушибов.",
-		"Двойник переносит всего 30 урона; если на цели ваша печать - 45, а оттиск бьёт ещё на 12 ушибов и 25 выносливости.",
+		"Двойник переносит всего 30 урона, с вашей печатью на цели - 45.",
 		"Двойник один: новый оттиск заменяет старый. Пока связь держится, цель обведена тёплым восковым контуром.",
 		"Связь рвётся за стеной, от антимагии или если цель отойдёт дальше 5 клеток от вас или двойника.",
 		"Двойника может разбить кто угодно, нулевой жезл гасит его сразу. Перезарядка 14 секунд.",
@@ -1975,18 +2280,21 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/wax_temper
 	name = "Тройной фитиль"
-	summary = "Запас воска растёт до 6, новые оболочки принимают 55 урона."
+	summary = "Запас воска до 6, оболочка на 55 урона, а разбитая ударами оболочка облепляет врагов вплотную."
 	details = list(
+		"Когда удары разбивают оболочку до нуля, осколки ставят печать и замедляют на 2 секунды всех врагов вплотную.",
+		"Здесь же развилка «Фитиль»: Кукольник, Свечник или Слепок, выбор один до конца раунда.",
+		"Выброс оболочки, канделябр и истёкший срок осколков не дают; оглушённого фитиль не спасает.",
 		"Улучшение не заполняет запас и не чинит уже созданную оболочку.",
-		"Уровни: вместимость 6 / 7 / 8, оболочка 55 / 65 / 75.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Я сплёл фитили так, чтобы ни один не мог догореть в одиночестве."
 	cost = 2
 	route = PATH_WAX
 	passive_values = list(6, 7, 8)
-	passive_desc = "Вместимость 6 / 7 / 8, поглощение новых оболочек 55 / 65 / 75. Уже созданная защита не восстанавливается."
+	passive_desc = "Вместимость 6 / 7 / 8, поглощение новых оболочек 55 / 65 / 75."
 	var/datum/weakref/wax_ref
+	var/obj/effect/proc_holder/spell/self/heretic_wax/likeness/likeness_power
 
 /datum/eldritch_knowledge/wax_temper/on_body_gain(mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -2008,6 +2316,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
 	wax?.update_temper(ignore_temper = TRUE)
 	wax_ref = null
+	QDEL_NULL(likeness_power)
 	return ..()
 
 /datum/eldritch_knowledge/spell/wax_procession
@@ -2034,14 +2343,13 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /datum/eldritch_knowledge/final_eldritch/wax_final
 	name = "Последний плакальщик"
-	summary = "Стойкость вознесения, запас воска 8, Бессмертная процессия, а свечи держат вашу жизнь."
+	summary = "Стойкость вознесения, запас воска 10, Бессмертная процессия, а свечи держат вашу жизнь."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; обряд длится 30 секунд.",
-		"Запас вмещает 8 и возвращается по единице каждые 4 секунды.",
+		"Запас воска растёт по единице за 4 секунды.",
 		"Бессмертная процессия бесплатна: 5 свечей по 18 ушибов и 15 выносливости в 2 клетках, перезарядка 45 секунд.",
 		"Раз в 5 минут в крите или при смерти вы встаёте у ближайшей из 3 последних бумажных свечей с половиной здоровья.",
-		"Свеча держит жизнь, только если стоит на полу или столе внутри станции на вашем уровне; тело должно лежать на полу.",
-		"На месте падения тает кукла, к вам тянется след воска; разорванное или без мозга, сердца, лёгких тело не встаёт.",
+		"Свеча держит жизнь на полу или столе станции на вашем уровне; разорванное или без мозга и сердца тело не встаёт.",
 		"Свечи-якоря становятся погребальными в золотом контуре и видны призракам; их бьют ударом, огнём или жезлом.",
 	)
 	role = HERETIC_ROLE_ASCENSION
@@ -2233,7 +2541,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_wax/release
 	name = "Снять печать"
-	desc = "За единицу воска немедленно поразите веер в трёх клетках перед собой: 18 ушибов, 20 выносливости, замедление на 2 секунды и восковая печать. В намерении «Разоружить» вместо заряда расходует всю погребальную оболочку: веер достигает пяти клеток и наносит две трети оставшейся прочности, до 30 ушибов, без печати и замедления. Запас лечения оболочки также теряется."
+	desc = "За единицу воска сразу бейте веером на три клетки перед собой: 18 ушибов, 20 выносливости, замедление на 2 секунды и восковая печать. В «Разоружить» вместо этого тратит всю оболочку: веер на пять клеток на две трети её остатка, до 30 ушибов, без печати и замедления; без оболочки выходит обычная волна."
 	summary = "За 1 Воск бьёт веером на 3 клетки: 18 ушибов, замедление и печать; в «Разоружении» тратит оболочку."
 	action_icon_state = "wax_release"
 	charge_max = 10 SECONDS
@@ -2259,8 +2567,8 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_wax/puppet_sleep
 	name = "Растопить куклу"
-	desc = "Держите в руке свою восковую куклу: человек в 9 клетках на вашем уровне 5 секунд чувствует жар и затем спит 8 секунд, если это цель охоты, иначе дремлет 3 секунды. Жар обрывается, если человек намокнет, выпьет воды, уйдёт дальше 9 клеток или его либо вас тронут нулевым жезлом. Спящего можно разбудить нулевым жезлом или растолкать за 2 секунды, вода сон уже не рвёт. Пока человек спит, кукла цела: спящую цель охоты она в руке за 1,5 секунды утянет в изнанку и рассыплется, а иначе треснет, когда он проснётся. Перезарядка 60 секунд."
-	summary = "Кукла в руке: через 5 секунд жара цель охоты в 9 клетках спит 8 секунд, другие дремлют 3."
+	desc = "Своя восковая кукла сама ляжет в свободную руку, первой - кукла цели охоты; если руки заняты, тает та, что в руке. Человек в 9 клетках (у Кукольника в 11) на вашем уровне 5 секунд чувствует жар и затем спит 8 секунд, если это цель охоты, иначе дремлет 3 секунды. Жар рвут вода, уход дальше 9 клеток, кукла не в руке и нулевой жезл. Спящего можно разбудить нулевым жезлом или растолкать за 2 секунды, вода сон уже не рвёт. Спящую цель охоты кукла в руке за 1,5 секунды утянет в изнанку. Перезарядка 60 секунд."
+	summary = "Кукла сама ляжет в руку: через 5 секунд жара цель охоты в 9 клетках спит 8 секунд, другие дремлют 3."
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "wax_puppet"
 	charge_max = HERETIC_WAX_PUPPET_SLEEP_COOLDOWN
@@ -2273,7 +2581,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /obj/effect/proc_holder/spell/self/heretic_wax/leak
 	name = "Протечь"
-	desc = "На 4 секунды станьте лужицей воска: вы неуязвимы и медленнее, проходите под закрытыми дверями и шлюзами, но не сквозь стены, окна, гермозаслоны и неразрушимые двери, и ничего не можете делать. Работает в чужом захвате, но не в наручниках и не под щитом разума. Перезарядка 60 секунд."
+	desc = "На 4 секунды (Свечнику на 5) станьте лужицей воска: вы неуязвимы и медленнее, проходите под закрытыми дверями и шлюзами, но не сквозь стены, окна, гермозаслоны и неразрушимые двери, и ничего не можете делать. Работает в чужом захвате, но не в наручниках и не под щитом разума. Перезарядка 60 секунд."
 	summary = "4 секунды вы неуязвимая лужица воска и проползаете под дверями и шлюзами."
 	action_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	action_icon_state = "wax_leak"
@@ -2319,7 +2627,7 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 
 /obj/effect/proc_holder/spell/pointed/heretic_wax/imprint
 	name = "Снятие оттиска"
-	desc = "За единицу воска нанесите 14 ушибов и создайте двойника на 8 секунд. Цель замедляется на 2 секунды. Удары вашего воскового клинка по двойнику переносят до 15 ушибов за удар, до 30 суммарно, и обновляют замедление. Печать добавляет 12 ушибов и 25 выносливости сразу и укрепляет двойника до 45. Двойника можно разбить; стены, антимагия и расстояние больше пяти клеток рвут связь."
+	desc = "За единицу воска нанесите цели 14 ушибов, замедлите её на 2 секунды и создайте её двойника на 8 секунд. Удары клинком по двойнику переносят до 15 ушибов за удар, до 30 суммарно; с вашей печатью двойник крепче, а удар сильнее. Двойника можно разбить; стены, антимагия и расстояние больше пяти клеток рвут связь."
 	summary = "За 1 Воск бьёт цель в 5 клетках на 14 ушибов и ставит её двойника рядом с вами на 8 секунд."
 	clothes_req = FALSE
 	invocation_type = "none"
@@ -2336,7 +2644,21 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 /obj/effect/proc_holder/spell/pointed/heretic_wax/imprint/can_target(atom/target, mob/user, silent)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
 	var/datum/eldritch_knowledge/base_wax/wax = heretic?.get_knowledge(/datum/eldritch_knowledge/base_wax)
-	return heretic_check(user, wax?.can_use(user) && wax.combat_resource >= 1 && wax.line_clear(user, target) && heretic_can_affect(user, target, chargecost = 0), silent, "Нужны 1 Воск и видимый противник без защиты от магии; стены перекрывают путь.", target = target)
+	var/reason = wax ? wax.imprint_block_reason(user, target) : "Способность недоступна вашему пути или текущему телу."
+	return heretic_check(user, !reason, silent, reason, target = target)
+
+/datum/eldritch_knowledge/base_wax/proc/imprint_block_reason(mob/living/user, atom/target)
+	if(!can_use(user))
+		return "Способность недоступна вашему пути или текущему телу."
+	if(combat_resource < 1)
+		return "Нужен 1 Воск; сейчас [combat_resource]. Запас вернётся сам или от ударов по врагам."
+	if(!isliving(target))
+		return "Укажите живого противника, а не предмет или пол."
+	if(!line_clear(user, target))
+		return "До цели больше [HERETIC_WAX_RANGE] клеток или путь перекрывает стена, окно или дверь."
+	if(!heretic_can_affect(user, target, chargecost = 0))
+		return "Цель под защитой от магии."
+	return null
 
 /obj/effect/proc_holder/spell/pointed/heretic_wax/imprint/cast(list/targets, mob/living/user)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -2344,14 +2666,181 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	if(!length(targets) || !isliving(targets[1]) || !wax?.imprint(user, targets[1]))
 		heretic_revert_cast(user)
 
+/datum/eldritch_knowledge/wax_temper/extra_combat_spells()
+	return list(likeness_power)
+
+/datum/heretic_subpath/wax/puppeteer/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+	if(!wax)
+		return
+	while(length(wax.puppets) > wax.puppet_limit())
+		qdel(wax.puppets[1])
+	wax.notify_resource_changed()
+
+/datum/heretic_subpath/wax/chandler/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+	wax?.trim_anchors()
+
+/datum/heretic_subpath/wax/likeness/on_chosen(datum/antagonist/heretic/heretic, mob/living/user)
+	var/datum/eldritch_knowledge/wax_temper/temper = heretic.get_knowledge(/datum/eldritch_knowledge/wax_temper)
+	if(!temper || !QDELETED(temper.likeness_power))
+		return
+	temper.likeness_power = new
+	heretic.owner.AddSpell(temper.likeness_power)
+	heretic.swap_ability_hotkey(/obj/effect/proc_holder/spell/self/heretic_subpath_choice, /obj/effect/proc_holder/spell/self/heretic_wax/likeness)
+
+/datum/heretic_subpath/wax/likeness/on_lost(datum/antagonist/heretic/heretic, mob/living/body)
+	var/datum/eldritch_knowledge/wax_temper/temper = heretic.get_knowledge(/datum/eldritch_knowledge/wax_temper)
+	if(temper)
+		QDEL_NULL(temper.likeness_power)
+	var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+	if(wax)
+		QDEL_NULL(wax.likeness)
+
+/// Слепок: восковая копия на месте еретика, а сам он ненадолго скользит полупрозрачным.
+/datum/eldritch_knowledge/base_wax/proc/cast_likeness(mob/living/user)
+	wax_failure = null
+	if(!can_use(user) || !subpath_is(HERETIC_SUBPATH_WAX_LIKENESS))
+		wax_failure = "Слепок недоступен: нужно быть в сознании, на полу и в своём теле еретика."
+		return FALSE
+	if(!spend_wax(HERETIC_WAX_LIKENESS_COST))
+		return FALSE
+	QDEL_NULL(likeness)
+	likeness = new(get_turf(user), src, user)
+	user.apply_status_effect(/datum/status_effect/heretic_wax_glide)
+	heretic_wax_sound(user, "shell", HERETIC_WAX_SMALL_VOLUME, TRUE)
+	log_game("[key_name(user)] оставляет восковой слепок в [AREACOORD(user)].")
+	notify_resource_changed()
+	return TRUE
+
+/obj/structure/heretic_wax_likeness
+	name = "wax figure"
+	desc = "Восковая фигура в человеческий рост: издали её не отличить от живого. Воск ещё тёплый и мягкий."
+	anchored = TRUE
+	density = TRUE
+	max_integrity = HERETIC_WAX_LIKENESS_INTEGRITY
+	var/datum/weakref/wax_ref
+	var/crack_stage = 0
+	var/mutable_appearance/crack_overlay
+	var/shattered = FALSE
+
+/obj/structure/heretic_wax_likeness/Initialize(mapload, datum/eldritch_knowledge/base_wax/wax, mob/living/model)
+	. = ..()
+	if(QDELETED(wax) || QDELETED(model))
+		return INITIALIZE_HINT_QDEL
+	wax_ref = WEAKREF(wax)
+	appearance = model.appearance
+	name = model.name
+	desc = initial(desc)
+	alpha = 255
+	invisibility = 0
+	mouse_opacity = MOUSE_OPACITY_OPAQUE
+	addtimer(CALLBACK(src, PROC_REF(melt)), HERETIC_WAX_LIKENESS_TIME, TIMER_DELETE_ME)
+
+/obj/structure/heretic_wax_likeness/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)
+	. = ..()
+	if(!. || QDELETED(src))
+		return
+	heretic_vfx_burst(src, /particles/heretic_ascension/wax/chip, HERETIC_WAX_CHIP_TIME, FALSE)
+	var/stage = 0
+	for(var/step in 1 to HERETIC_WAX_CRACK_STAGES)
+		if(obj_integrity <= max_integrity * (1 - step / (HERETIC_WAX_CRACK_STAGES + 1)))
+			stage = step
+	if(stage == crack_stage)
+		return
+	crack_stage = stage
+	cut_overlay(crack_overlay)
+	crack_overlay = mutable_appearance(HERETIC_WAX_ITEMS_ICON, "wax_crack_[crack_stage]")
+	crack_overlay.appearance_flags = RESET_COLOR | KEEP_APART
+	add_overlay(crack_overlay)
+
+/// Разбитая уроном копия облепляет всех врагов вплотную печатью и замедлением.
+/obj/structure/heretic_wax_likeness/obj_destruction(damage_flag)
+	shattered = TRUE
+	heretic_vfx_burst(src, /particles/heretic_ascension/wax/chip, HERETIC_WAX_CHIP_TIME, FALSE)
+	heretic_wax_sound(src, "break", HERETIC_WAX_BREAK_VOLUME, TRUE)
+	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
+	var/mob/living/owner = wax?.wax_body
+	if(owner)
+		for(var/mob/living/victim in range(HERETIC_WAX_SHATTER_RANGE, src))
+			if(victim == owner || !victim.Adjacent(src) || !heretic_can_affect(owner, victim, chargecost = 0))
+				continue
+			if(!wax.seal(victim))
+				continue
+			wax.hinder(victim, null)
+			new /obj/effect/temp_visual/heretic_wax/burst(get_turf(victim), wax)
+			log_combat(owner, victim, "облепляет осколками разбитого слепка")
+	visible_message(span_danger("Восковая фигура лопается, и липкие осколки разлетаются во все стороны!"))
+	return ..()
+
+/obj/structure/heretic_wax_likeness/attackby(obj/item/weapon, mob/living/user, params, attackchain_flags = NONE, damage_multiplier = 1)
+	if(istype(weapon, /obj/item/nullrod))
+		visible_message(span_warning("[user] касается восковой фигуры нулевым жезлом, и она бесшумно оплывает."))
+		qdel(src)
+		return STOP_ATTACK_PROC_CHAIN
+	return ..()
+
+/obj/structure/heretic_wax_likeness/proc/melt()
+	qdel(src)
+
+/obj/structure/heretic_wax_likeness/Destroy()
+	if(!shattered && isturf(loc))
+		new /obj/effect/temp_visual/heretic_wax_melt(loc, appearance)
+	var/datum/eldritch_knowledge/base_wax/wax = wax_ref?.resolve()
+	if(wax?.likeness == src)
+		wax.likeness = null
+	wax_ref = null
+	crack_overlay = null
+	return ..()
+
+/datum/status_effect/heretic_wax_glide
+	id = "heretic_wax_glide"
+	duration = HERETIC_WAX_LIKENESS_GLIDE
+	tick_interval = -1
+	status_type = STATUS_EFFECT_REPLACE
+	alert_type = null
+	var/saved_alpha
+
+/datum/status_effect/heretic_wax_glide/on_apply()
+	saved_alpha = owner.alpha
+	owner.alpha = HERETIC_WAX_LIKENESS_ALPHA
+	owner.add_movespeed_modifier(/datum/movespeed_modifier/heretic_wax_glide)
+	return ..()
+
+/datum/status_effect/heretic_wax_glide/on_remove()
+	if(owner.alpha == HERETIC_WAX_LIKENESS_ALPHA)
+		owner.alpha = saved_alpha
+	owner.remove_movespeed_modifier(/datum/movespeed_modifier/heretic_wax_glide)
+	return ..()
+
+/datum/movespeed_modifier/heretic_wax_glide
+	multiplicative_slowdown = -HERETIC_WAX_LEAK_SLOWDOWN
+
+/obj/effect/proc_holder/spell/self/heretic_wax/likeness
+	name = "Слепок"
+	desc = "За 2 Воска оставьте на своём месте восковую копию себя на 8 секунд, а сами 2 секунды скользите полупрозрачным и быстрее. Копия плотная: она принимает пули и удары и выдерживает 40 урона. Разбитая уроном, она облепляет всех врагов вплотную печатью и замедлением; нулевой жезл гасит её без брызг. Перезарядка 30 секунд."
+	summary = "За 2 Воска копия на 8 секунд на вашем месте, а вы 2 секунды полупрозрачны и быстрее."
+	action_icon = HERETIC_SUBPATH_ICON
+	action_icon_state = "wax_likeness"
+	charge_max = HERETIC_WAX_LIKENESS_COOLDOWN
+
+/obj/effect/proc_holder/spell/self/heretic_wax/likeness/cast(list/targets, mob/living/user)
+	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
+	var/datum/eldritch_knowledge/base_wax/wax = heretic?.get_knowledge(/datum/eldritch_knowledge/base_wax)
+	if(!wax?.cast_likeness(user))
+		heretic_revert_cast(user, wax?.wax_failure)
+
 #undef HERETIC_WAX_RANGE
 #undef HERETIC_WAX_RELEASE_RANGE
 #undef HERETIC_WAX_RECOVERY
 #undef HERETIC_WAX_HARVEST
+#undef HERETIC_WAX_ASCENDED_CAPACITY
 #undef HERETIC_WAX_SHELL_COST
 #undef HERETIC_WAX_SHELL_CAPACITY
 #undef HERETIC_WAX_HEAL_LIMIT
 #undef HERETIC_WAX_IMPRINT_DAMAGE
+#undef HERETIC_WAX_MARK_DAMAGE
+#undef HERETIC_WAX_SHATTER_RANGE
 #undef HERETIC_WAX_EFFIGY_CAPACITY
 #undef HERETIC_WAX_EFFIGY_SEALED_CAPACITY
 #undef HERETIC_WAX_EFFIGY_HIT_LIMIT

@@ -6,6 +6,52 @@
   animation: none !important;
 }
 
+// Подложка сообщений: тень внутрь ложится поверх фона стиля и под текст.
+// Цвет - фон чата или стиля; без --chat-msg-backing тени нет. Оттенок
+// канала и наведения (--msg-tint) - верхней тенью, иначе подложка их скроет.
+.Chat {
+  --msg-backing-base: #000;
+}
+
+.theme-light .Chat {
+  --msg-backing-base: #fff;
+}
+
+.Chat.Chat--style-ntfax {
+  --msg-backing-base: #f3efe4;
+}
+
+.Chat.Chat--style-blackbox {
+  --msg-backing-base: #060504;
+}
+
+// Фоны стилей с прозрачностью - уже наложенные на фон панели.
+$backing-bases: (
+  'terminal' #161c16 #e2e4e2,
+  'retro' #030303 #fefef0,
+  'cyberpunk' #0b0215 #f0ebf9,
+  'sakura' #27151a #fef5f7,
+  'space' #09061e #ebebfe,
+  'vaporwave' #150228 #f9f0fe,
+);
+
+@each $id, $dark, $light in $backing-bases {
+  .Chat.Chat--style-#{$id} {
+    --msg-backing-base: #{$dark};
+  }
+
+  .theme-light .Chat.Chat--style-#{$id} {
+    --msg-backing-base: #{$light};
+  }
+}
+
+.Chat > .ChatMessage {
+  --msg-backing-color: color-mix(in srgb,
+    var(--chat-bg, var(--st-bg, var(--msg-backing-base))) var(--chat-msg-backing), transparent);
+  box-shadow: inset 0 0 0 100vmax var(--msg-tint, transparent),
+    inset 0 0 0 100vmax var(--msg-backing-color);
+}
+
 // Факс НТ: бумага и чернила, для светлой темы.
 .Chat--style-ntfax {
   background-color: var(--chat-bg, #f3efe4);
@@ -21,7 +67,7 @@
 
 .Chat--style-ntfax .Chat__badge {
   background-color: var(--chat-accent, #1f2a44);
-  color: #f3efe4;
+  color: var(--chat-accent-text, #f3efe4);
 }
 
 // Свои цвета стилей в --st-*, у светлой темы своя палитра: иначе
@@ -100,7 +146,7 @@
 
 .Chat--style-pda .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Бортжурнал: плотная таблица, время колонкой.
@@ -225,7 +271,7 @@
 
 .Chat--style-bridge .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Медотсек: чистый текст, бирюзовая полоска слева.
@@ -266,7 +312,7 @@
 
 .Chat--style-medbay .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Инженерия: тёмная сталь, слева узкая жёлто-чёрная штриховка.
@@ -313,7 +359,7 @@
 
 .Chat--style-engineering .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: #141414;
+  color: var(--chat-accent-text, #141414);
 }
 
 // Снабжение: накладная на картоне.
@@ -358,7 +404,7 @@
 
 .Chat--style-cargo .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // ЦентКом: официальный бланк, двойная золотая черта полей.
@@ -404,7 +450,7 @@
 
 .Chat--style-centcom .Chat__badge {
   background-color: var(--chat-accent, var(--st-line));
-  color: var(--st-bg);
+  color: var(--chat-accent-text, var(--st-bg));
 }
 
 // Чёрный ящик: бортовой самописец, только для тёмной темы.
@@ -433,11 +479,249 @@
 
 .Chat--style-blackbox .Chat__badge {
   background-color: var(--chat-accent, #f0901f);
-  color: #060504;
+  color: var(--chat-accent-text, #060504);
 }
 
-// Станционные анимации появления. Телетайп и шлюз режут блок clip-path,
-// остальные - transform/opacity/filter.
+// Голопроектор: голубая проекция, тонкие строки развёртки на фоне.
+.Chat--style-holo {
+  --st-bg: #07141c;
+  --st-text: #bfeaf5;
+  --st-line: #3cc8e6;
+  --st-scan: rgba(60, 200, 230, 0.05);
+  --st-glow: rgba(60, 200, 230, 0.08);
+}
+
+.theme-light .Chat--style-holo {
+  --st-bg: #e4f2f6;
+  --st-text: #0b3342;
+  --st-line: #127a96;
+  --st-scan: rgba(18, 122, 150, 0.05);
+  --st-glow: rgba(18, 122, 150, 0.07);
+}
+
+.Chat--style-holo,
+.theme-light .Chat.Chat--style-holo {
+  background-color: var(--chat-bg, var(--st-bg));
+  min-height: 100%;
+  color: var(--chat-text, var(--st-text));
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-image: repeating-linear-gradient(0deg,
+    var(--st-scan) 0 1px, transparent 1px 3px);
+}
+
+.Chat--style-holo > .ChatMessage {
+  padding: 2px 6px;
+  margin-bottom: var(--chat-msg-spacing, 2px);
+  background-image: linear-gradient(90deg, var(--st-glow), transparent 55%);
+}
+
+.Chat--style-holo > .ChatMessage:not(.ChatMessage--highlighted) {
+  --type-stripe-pad: 4px;
+  border-left: 1px solid
+    color-mix(in srgb, var(--chat-accent, var(--st-line)) 80%, transparent);
+}
+
+.Chat.Chat--style-holo > .ChatMessage--highlighted {
+  padding-left: calc(7px - 1em / 6);
+}
+
+.Chat--style-holo .ChatMessage__timestamp {
+  color: var(--chat-accent, var(--st-line));
+}
+
+.Chat--style-holo .Chat__badge {
+  background-color: var(--chat-accent, var(--st-line));
+  color: var(--chat-accent-text, var(--st-bg));
+}
+
+// Аварийный свет: красное дежурное освещение, без мигания.
+.Chat--style-emergency {
+  --st-bg: #1a0b0a;
+  --st-text: #f1d9d3;
+  --st-line: #d2452f;
+  --st-glow: rgba(210, 69, 47, 0.1);
+}
+
+.theme-light .Chat--style-emergency {
+  --st-bg: #f7ebe8;
+  --st-text: #3a1410;
+  --st-line: #b3321f;
+  --st-glow: rgba(179, 50, 31, 0.07);
+}
+
+.Chat--style-emergency,
+.theme-light .Chat.Chat--style-emergency {
+  background-color: var(--chat-bg, var(--st-bg));
+  min-height: 100%;
+  color: var(--chat-text, var(--st-text));
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+}
+
+.Chat--style-emergency > .ChatMessage {
+  padding: 2px 6px;
+  margin-bottom: var(--chat-msg-spacing, 1px);
+  background-image: linear-gradient(90deg, var(--st-glow), transparent 45%);
+}
+
+.Chat--style-emergency > .ChatMessage:not(.ChatMessage--highlighted) {
+  --type-stripe-pad: 6px;
+  border-left: 3px solid
+    color-mix(in srgb, var(--chat-accent, var(--st-line)) 60%, transparent);
+}
+
+.Chat.Chat--style-emergency > .ChatMessage--highlighted {
+  padding-left: calc(9px - 1em / 6);
+}
+
+.Chat--style-emergency .ChatMessage__timestamp {
+  color: var(--chat-accent, var(--st-line));
+}
+
+.Chat--style-emergency .Chat__badge {
+  background-color: var(--chat-accent, var(--st-line));
+  color: var(--chat-accent-text, #fff);
+}
+
+// Ночная смена: приглушённый индиго, мягкий текст для долгой игры.
+.Chat--style-nightshift {
+  --st-bg: #0c0f1a;
+  --st-text: #b4bbd2;
+  --st-line: #5a6aa0;
+  --st-rule: rgba(120, 135, 190, 0.09);
+}
+
+.theme-light .Chat--style-nightshift {
+  --st-bg: #dfe2ea;
+  --st-text: #1c2236;
+  --st-line: #4d5d8f;
+  --st-rule: rgba(40, 50, 90, 0.1);
+}
+
+.Chat--style-nightshift,
+.theme-light .Chat.Chat--style-nightshift {
+  background-color: var(--chat-bg, var(--st-bg));
+  min-height: 100%;
+  color: var(--chat-text, var(--st-text));
+}
+
+.Chat--style-nightshift > .ChatMessage {
+  border-bottom: 1px solid var(--st-rule);
+  padding: 2px 6px 3px;
+  line-height: 1.35;
+}
+
+.Chat.Chat--style-nightshift > .ChatMessage--highlighted {
+  padding-left: calc(6px - 1em / 6);
+}
+
+.Chat--style-nightshift .ChatMessage__timestamp {
+  color: var(--chat-accent, var(--st-line));
+}
+
+.Chat--style-nightshift .Chat__badge {
+  background-color: var(--chat-accent, var(--st-line));
+  color: var(--chat-accent-text, #fff);
+}
+
+// Капелла: свечи и витраж, золотая черта, книжный шрифт.
+.Chat--style-chapel {
+  --st-bg: #16111b;
+  --st-text: #e9e0cf;
+  --st-line: #c99a4e;
+  --st-glass: rgba(130, 80, 170, 0.09);
+}
+
+.theme-light .Chat--style-chapel {
+  --st-bg: #f5f0e6;
+  --st-text: #2b1d33;
+  --st-line: #8c5d22;
+  --st-glass: rgba(110, 60, 150, 0.06);
+}
+
+.Chat--style-chapel,
+.theme-light .Chat.Chat--style-chapel {
+  background-color: var(--chat-bg, var(--st-bg));
+  min-height: 100%;
+  color: var(--chat-text, var(--st-text));
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+
+.Chat--style-chapel > .ChatMessage {
+  padding: 3px 8px;
+  line-height: 1.4;
+  background-image: linear-gradient(90deg, var(--st-glass), transparent 60%);
+}
+
+.Chat--style-chapel > .ChatMessage:not(.ChatMessage--highlighted) {
+  --type-stripe-pad: 7px;
+  border-left: 2px solid
+    color-mix(in srgb, var(--chat-accent, var(--st-line)) 70%, transparent);
+}
+
+.Chat.Chat--style-chapel > .ChatMessage--highlighted {
+  padding-left: calc(10px - 1em / 6);
+}
+
+.Chat--style-chapel .ChatMessage__timestamp {
+  color: var(--chat-accent, var(--st-line));
+  font-style: italic;
+}
+
+.Chat--style-chapel .Chat__badge {
+  background-color: var(--chat-accent, var(--st-line));
+  color: var(--chat-accent-text, var(--st-bg));
+}
+
+// Бар: тёмное дерево стойки и розовая неоновая вывеска.
+.Chat--style-bar {
+  --st-bg: #1c1411;
+  --st-text: #f0e3d2;
+  --st-line: #e0569a;
+  --st-rule: rgba(224, 162, 74, 0.13);
+  --st-time: #e0a24a;
+}
+
+.theme-light .Chat--style-bar {
+  --st-bg: #f4ece3;
+  --st-text: #2e1d14;
+  --st-line: #b02a6e;
+  --st-rule: rgba(140, 90, 30, 0.16);
+  --st-time: #8a5a1c;
+}
+
+.Chat--style-bar,
+.theme-light .Chat.Chat--style-bar {
+  background-color: var(--chat-bg, var(--st-bg));
+  min-height: 100%;
+  color: var(--chat-text, var(--st-text));
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+.Chat--style-bar > .ChatMessage {
+  border-bottom: 1px solid var(--st-rule);
+  padding: 2px 6px;
+}
+
+.Chat--style-bar > .ChatMessage:not(.ChatMessage--highlighted) {
+  --type-stripe-pad: 5px;
+  border-left: 2px solid var(--chat-accent, var(--st-line));
+}
+
+.Chat.Chat--style-bar > .ChatMessage--highlighted {
+  padding-left: calc(8px - 1em / 6);
+}
+
+.Chat--style-bar .ChatMessage__timestamp {
+  color: var(--st-time);
+}
+
+.Chat--style-bar .Chat__badge {
+  background-color: var(--chat-accent, var(--st-line));
+  color: var(--chat-accent-text, var(--st-bg));
+}
+
+// Станционные анимации появления. Телетайп, шлюз и гермозатвор режут блок
+// clip-path, остальные - transform/opacity/filter.
 .ChatMessage--anim-teletype {
   animation: chatTeletype min(var(--chat-anim-speed, 320ms) * 1.5, 600ms) linear;
   --enter-anim: chatTeletype min(var(--chat-anim-speed, 320ms) * 1.5, 600ms) linear;
@@ -673,6 +957,205 @@
   100% {
     opacity: 1;
     filter: brightness(1);
+  }
+}
+
+.ChatMessage--anim-pneumo {
+  animation: chatPneumo var(--chat-anim-speed, 320ms) cubic-bezier(0.2, 0.8, 0.3, 1);
+  --enter-anim: chatPneumo var(--chat-anim-speed, 320ms) cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+// Капсула пневмопочты влетает справа и чуть отскакивает от упора.
+@keyframes chatPneumo {
+  0% {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(-3px, 0, 0);
+  }
+  78% {
+    transform: translate3d(1px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ChatMessage--anim-shutter {
+  animation: chatShutter var(--chat-anim-speed, 320ms) cubic-bezier(0.55, 0, 0.25, 1);
+  --enter-anim: chatShutter var(--chat-anim-speed, 320ms) cubic-bezier(0.55, 0, 0.25, 1);
+}
+
+// Гермозатвор уходит вверх и открывает строку снизу, в конце - толчок упора.
+@keyframes chatShutter {
+  0% {
+    opacity: 0.6;
+    clip-path: inset(100% 0 0 0);
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+  90% {
+    transform: translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+.ChatMessage--anim-stamp {
+  animation: chatStamp var(--chat-anim-speed, 320ms) linear;
+  --enter-anim: chatStamp var(--chat-anim-speed, 320ms) linear;
+}
+
+// Штамп опускается на лист: строка крупнее и садится с отдачей.
+// Сдвиг на (масштаб - 1) / 2 держит левый край на месте.
+@keyframes chatStamp {
+  0% {
+    opacity: 0;
+    transform: translate3d(6%, 0, 0) scale(1.12);
+  }
+  30% {
+    opacity: 0.7;
+    transform: translate3d(3.5%, 0, 0) scale(1.07);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(-0.75%, 0, 0) scale(0.985);
+  }
+  62% {
+    transform: translate3d(0.3%, 0, 0) scale(1.006);
+  }
+  80% {
+    transform: translate3d(-0.1%, 0, 0) scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ChatMessage--anim-hologram {
+  animation: chatHologram var(--chat-anim-speed, 320ms) linear;
+  --enter-anim: chatHologram var(--chat-anim-speed, 320ms) linear;
+}
+
+// Проекция голубая и неровная, потом ловит фокус и обретает цвет.
+@keyframes chatHologram {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.82);
+    filter: sepia(1) hue-rotate(150deg) saturate(2.4) brightness(1.45);
+  }
+  22% {
+    opacity: 0.75;
+    transform: scaleY(1.04);
+  }
+  32% {
+    opacity: 0.4;
+    transform: scaleY(0.97);
+  }
+  48% {
+    opacity: 0.9;
+    transform: scaleY(1.01);
+    filter: sepia(1) hue-rotate(150deg) saturate(2.4) brightness(1.45);
+  }
+  58% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: sepia(0) hue-rotate(0deg) saturate(1) brightness(1);
+  }
+}
+
+.ChatMessage--anim-swing {
+  animation: chatSwing var(--chat-anim-speed, 320ms) cubic-bezier(0.3, 0.6, 0.4, 1);
+  --enter-anim: chatSwing var(--chat-anim-speed, 320ms) cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+
+// Качели на левом крае: сдвиги на полширины переносят ось поворота туда.
+@keyframes chatSwing {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) rotate(-2.2deg) translate3d(50%, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) rotate(1.1deg) translate3d(50%, 0, 0);
+  }
+  68% {
+    transform: translate3d(-50%, 0, 0) rotate(-0.45deg) translate3d(50%, 0, 0);
+  }
+  86% {
+    transform: translate3d(-50%, 0, 0) rotate(0.15deg) translate3d(50%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) rotate(0deg) translate3d(50%, 0, 0);
+  }
+}
+
+.ChatMessage--anim-flap {
+  animation: chatFlap var(--chat-anim-speed, 320ms) cubic-bezier(0.35, 0.7, 0.4, 1);
+  --enter-anim: chatFlap var(--chat-anim-speed, 320ms) cubic-bezier(0.35, 0.7, 0.4, 1);
+}
+
+// Табло прибытия: пластина откидывается вниз на оси верхнего края.
+@keyframes chatFlap {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) translate3d(0, -50%, 0) rotateX(-88deg) translate3d(0, 50%, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(600px) translate3d(0, -50%, 0) rotateX(14deg) translate3d(0, 50%, 0);
+  }
+  78% {
+    transform: perspective(600px) translate3d(0, -50%, 0) rotateX(-5deg) translate3d(0, 50%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) translate3d(0, -50%, 0) rotateX(0deg) translate3d(0, 50%, 0);
+  }
+}
+
+.ChatMessage--anim-heartbeat {
+  animation: chatHeartbeat var(--chat-anim-speed, 320ms) linear;
+  --enter-anim: chatHeartbeat var(--chat-anim-speed, 320ms) linear;
+}
+
+// Два удара пульса, второй слабее; левый край на месте.
+@keyframes chatHeartbeat {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(2%, 0, 0) scale(1.04);
+  }
+  32% {
+    transform: none;
+  }
+  50% {
+    transform: translate3d(1.25%, 0, 0) scale(1.025);
+  }
+  70% {
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
   }
 }
 

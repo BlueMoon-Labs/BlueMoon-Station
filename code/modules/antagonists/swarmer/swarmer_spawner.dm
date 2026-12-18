@@ -63,7 +63,7 @@
 /proc/poll_swarmer_ghosts(mutable_appearance/mega_icon)
 	var/question = mega_icon ? "Хотите сыграть за мегасвармера?" : "Хотите сыграть за свармера?"
 	var/header = mega_icon ? "Мегасвармер" : null
-	return pollGhostCandidates(question, ROLE_ALIEN, null, poll_time = 10 SECONDS, ignore_category = POLL_IGNORE_SWARMER, priority_check = FALSE, poll_header = header, poll_alert_pic = mega_icon)
+	return pollGhostCandidates(question, ROLE_ALIEN, null, be_special_flag = ROLE_SWARMER, poll_time = 10 SECONDS, ignore_category = POLL_IGNORE_SWARMER, priority_check = FALSE, poll_header = header, poll_alert_pic = mega_icon)
 
 /obj/effect/mob_spawn/swarmer/create(ckey, name, load_character, spawn_type)
 	var/turf/spawn_turf = get_turf(src)

@@ -94,8 +94,11 @@ GLOBAL_LIST_INIT(tendrils, list())
 	for(var/mob/M in range(7,src))
 		shake_camera(M, 15, 1)
 	playsound(get_turf(src),'sound/effects/explosionfar.ogg', 200, 1)
-	visible_message("<span class='boldannounce'>Тендрил возвращается в глубины, а земля вокруг него расширяется, превращаясь в зияющую пропасть!</span>")
+	visible_message("<span class='boldannounce'>Тендрил исчезает, а поверхность вокруг него проваливается!</span>")
 	for(var/turf/T in range(2,src))
 		if(!T.density)
-			T.TerraformTurf(/turf/open/chasm/lavaland, /turf/open/chasm/lavaland, flags = CHANGETURF_INHERIT_AIR)
+			// Station tendrils tear through the hull to the map's actual bottom layer.
+			// Lavaland's chasm deletes its victims and must stay on mining levels.
+			var/collapse_turf = is_station_level(T.z) ? T.get_z_base_turf() : /turf/open/chasm/lavaland
+			T.TerraformTurf(collapse_turf, collapse_turf, flags = CHANGETURF_INHERIT_AIR)
 	qdel(src)

@@ -18,6 +18,7 @@
 /obj/item/computer_hardware/ai_slot/Exited(atom/movable/gone, direction)
 	if(stored_card == gone)
 		stored_card = null
+		locked = FALSE
 	return ..()
 
 /obj/item/computer_hardware/ai_slot/examine(mob/user)

@@ -3,6 +3,7 @@
 ///////////////////////Sushi Components///////////////////////////
 
 /datum/crafting_recipe/food/sushi_rice
+	cooking_method = COOK_STOVE
 	name = "Sushi Rice"
 	reqs = list(
 		/datum/reagent/water  = 40,
@@ -24,6 +25,7 @@
 //////////////////////////Sushi/////////////////////////////////
 
 /datum/crafting_recipe/food/sashimi
+	cooking_method = NONE // Served raw.
 	name = "Sashimi"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 5,
@@ -54,6 +56,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/sushie_basic
+	cooking_method = NONE // Served raw.
 	name = "Funa Hosomaki"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 3,
@@ -65,6 +68,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/sushie_adv
+	cooking_method = NONE // Served raw.
 	name = "Funa Nigiri"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 5,
@@ -75,6 +79,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/sushie_pro
+	cooking_method = NONE // Served raw.
 	name = "Well made Funa Nigiri"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 10,
@@ -98,6 +103,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/crab_rangoon
+	cooking_method = COOK_FRYER
 	name = "Crab Rangoon"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/doughslice = 1,
@@ -109,6 +115,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/cubancarp
+	cooking_method = COOK_GRIDDLE
 	name = "Cuban carp"
 	reqs = list(
 		/datum/reagent/consumable/flour = 5,
@@ -119,6 +126,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishfingers
+	cooking_method = COOK_FRYER
 	name = "Fish fingers"
 	reqs = list(
 		/datum/reagent/consumable/flour = 5,
@@ -129,6 +137,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishandchips
+	cooking_method = COOK_FRYER
 	name = "Fish and chips"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/fries = 1,
@@ -138,6 +147,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fishfry
+	cooking_method = COOK_FRYER
 	name = "Fish fry"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
@@ -160,6 +170,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/spicyfiletroll
+	cooking_method = NONE // Served raw.
 	name ="Spicy filet sushi roll"
 	reqs = list(
 		/datum/reagent/consumable/soysauce = 3,
@@ -187,6 +198,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/fish_poke
+	cooking_method = NONE // Served raw.
 	name ="Fish poke"
 	reqs = list(
 		/obj/item/reagent_containers/glass/bowl = 1,
@@ -200,6 +212,7 @@
 	subcategory = CAT_SEAFOOD
 
 /datum/crafting_recipe/food/sushi_feline
+	cooking_method = NONE // Served raw.
 	name = "Neko roll"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/sushi_rice = 1,

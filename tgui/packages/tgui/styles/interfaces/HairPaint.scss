@@ -1,0 +1,106 @@
+.HairPaint__drawing > .Section__rest {
+  min-height: 0;
+
+  > .Section__content {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.HairPaint__canvas {
+  position: relative;
+}
+
+.HairPaint__viewport {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  container-type: size;
+}
+
+.HairPaint__stage {
+  position: relative;
+  flex: none;
+  margin: auto;
+  width: calc(100% * var(--hair-paint-zoom));
+  height: calc(100% * var(--hair-paint-zoom));
+  background-color: #17212b;
+
+  @supports (width: 1cqw) {
+    width: calc(min(100cqw, 100cqh * var(--hair-paint-ratio)) * var(--hair-paint-zoom));
+    height: auto;
+    aspect-ratio: var(--hair-paint-ratio);
+  }
+}
+
+.HairPaint__surface,
+.HairPaint__body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.HairPaint__surface {
+  z-index: 1;
+  cursor: crosshair;
+}
+
+.HairPaint__body {
+  pointer-events: none;
+}
+
+.HairPaint__body--front {
+  z-index: 2;
+}
+
+.HairPaint__viewport--panning .HairPaint__surface {
+  cursor: grabbing;
+}
+
+.HairPaint__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+}
+
+.HairPaint__brushColor {
+  position: relative;
+
+  .HairPaint__brushColorIcon {
+    position: absolute;
+    right: 0.2em;
+    bottom: 0.2em;
+    padding: 0.2em;
+    border-radius: 0.2em;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+}
+
+.HairPaint__palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  max-height: calc(4.5em + 8px);
+  padding: 4px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.HairPaint__swatch {
+  display: inline-flex;
+
+  &--selected {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}

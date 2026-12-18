@@ -14,7 +14,7 @@
 	sleep(rand(100,600))
 	var/sound/sound = sound(pick('modular_bluemoon/sound/hallucinations/shizoshroom/Gazeblya1.ogg','modular_bluemoon/sound/hallucinations/shizoshroom/Gazeblya2.ogg', \
 	'modular_bluemoon/sound/hallucinations/shizoshroom/Gazeblya3.ogg'), TRUE)
-	sound.environment = 35
+	sound.environment = SOUND_ENVIRONMENT_DRUGGED
 	sound.volume = 75
 	SEND_SOUND(M.client, sound)
 	M.sound_environment_override = SOUND_ENVIRONMENT_DRUGGED

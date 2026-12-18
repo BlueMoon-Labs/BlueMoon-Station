@@ -1,5 +1,6 @@
 #define KS23_HEAD_GIB_CLOSE_RANGE 2
 #define KS23_HEAD_GIB_CHANCE 30
+#define KS23_HEAD_GIB_ARMOR_THRESHOLD 50
 #define KS23_RUBBER_HEAD_EFFECT_CHANCE 25
 
 // КС-23 слаг — BR4, огромный калибр
@@ -7,17 +8,25 @@
 	name = "23 shotgun slug"
 	damage = 70
 	stamina = 70
-	armour_penetration = BULLET_BR14
+	armour_penetration = BULLET_BR10
 	sharpness = SHARP_POINTY
 	wound_bonus = 5
 
-/obj/item/projectile/bullet/slug23/on_hit(atom/target, blocked = FALSE, pierce_hit)
+/obj/item/projectile/bullet/slug23/on_hit(atom/target, blocked = 0)
+	if(isobj(target) && (blocked != 100))
+		var/obj/O = target
+		O.take_damage(80, BRUTE, BULLET, FALSE)
 	. = ..()
 	if(blocked >= 100)
 		return .
 	if(iscarbon(target))
 		var/mob/living/carbon/C = target
-		if(def_zone == BODY_ZONE_HEAD && starting && get_dist(starting, get_turf(C)) <= KS23_HEAD_GIB_CLOSE_RANGE && prob(KS23_HEAD_GIB_CHANCE))
+		if(def_zone != BODY_ZONE_HEAD || !starting || get_dist(starting, get_turf(C)) > KS23_HEAD_GIB_CLOSE_RANGE)
+			return .
+		var/obj/item/bodypart/head_bp = C.get_bodypart(BODY_ZONE_HEAD)
+		if(head_bp && C.getarmor(head_bp, BULLET) >= KS23_HEAD_GIB_ARMOR_THRESHOLD)
+			return .
+		if(prob(KS23_HEAD_GIB_CHANCE))
 			C.gib_head()
 	return .
 

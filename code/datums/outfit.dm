@@ -112,8 +112,10 @@
 	var/underwear = null
 	///Slot for socks, yes, the thing that usually goes before your shoes
 	var/socks = null
-	///Slot for the undershirt (which is quite a foreign concept to me) or bras
+	///Slot for shirts
 	var/shirt = null
+	///Slot for tops and bras
+	var/top = null
 	///Slot for the opposite ear.
 	var/ears_extra = null
 	///Slot for the part of your arms that isn't quite hands yet.
@@ -164,6 +166,7 @@
  * If visualsOnly is true, you can omit any work that doesn't visually appear on the character sprite
  */
 /datum/outfit/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
+	H.synth_outfit_equipping = TRUE
 	pre_equip(H, visualsOnly, preference_source)
 
 	//Start with uniform,suit,backpack for additional slots
@@ -181,8 +184,11 @@
 		H.equip_to_slot_or_del(new shoes(H), ITEM_SLOT_FEET, TRUE)
 	if(head)
 		H.equip_to_slot_or_del(new head(H), ITEM_SLOT_HEAD, TRUE)
-	if(mask)
-		H.equip_to_slot_or_del(new mask(H), ITEM_SLOT_MASK, TRUE)
+	var/mask_to_equip = mask // Bluemoon EDIT: Use the Vox default without replacing specialized outfit masks.
+	if(isvox(H) && (!mask_to_equip || mask_to_equip == /obj/item/clothing/mask/breath))
+		mask_to_equip = /obj/item/clothing/mask/vox
+	if(mask_to_equip)
+		H.equip_to_slot_or_del(new mask_to_equip(H), ITEM_SLOT_MASK, TRUE)
 	if(neck)
 		H.equip_to_slot_or_del(new neck(H), ITEM_SLOT_NECK, TRUE)
 	if(ears)
@@ -201,14 +207,15 @@
 	if(socks)
 		H.equip_to_slot_or_del(new socks(H), ITEM_SLOT_SOCKS, TRUE)
 	if(shirt)
-		H.equip_to_slot_or_del(new shirt(H), ITEM_SLOT_SHIRT, TRUE)
+		var/obj/item/shirt_item = new shirt(H)
+		H.equip_to_slot_or_del(shirt_item, (shirt_item.slot_flags & ITEM_SLOT_TOP) ? ITEM_SLOT_TOP : ITEM_SLOT_SHIRT, TRUE)
+	if(top)
+		H.equip_to_slot_or_del(new top(H), ITEM_SLOT_TOP, TRUE)
 	if(wrists)
 		H.equip_to_slot_or_del(new wrists(H), ITEM_SLOT_WRISTS, TRUE)
 	//
 
-	//BlueMoon. Надеваем маску и даем баллону в руку, если иных опций изначально не предусмотрено
-	if(!mask && isvox(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath, ITEM_SLOT_MASK, TRUE)
+	// Bluemoon EDIT: Азотный баллон выдаётся, если левая рука не занята снаряжением.
 	if(!l_hand && isvox(H))
 		H.put_in_l_hand(new /obj/item/tank/internals/emergency_nitrogen)
 
@@ -265,6 +272,9 @@
 	// BLUEMOON ADD END
 
 	post_equip(H, visualsOnly, preference_source)
+	H.synth_outfit_equipping = FALSE
+	if(isrobotic(H))
+		H.dna.species.migrate_synth_headset_keys(H)
 
 	if(!visualsOnly)
 		apply_fingerprints(H)
@@ -339,6 +349,8 @@
 		H.w_underwear.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.w_shirt)
 		H.w_shirt.add_fingerprint(H, ignoregloves = TRUE)
+	if(H.w_top)
+		H.w_top.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.ears_extra)
 		H.ears_extra.add_fingerprint(H, ignoregloves = TRUE)
 	if(H.ears)
@@ -397,6 +409,7 @@
 	.["underwear"] = underwear
 	.["socks"] = socks
 	.["shirt"] = shirt
+	.["top"] = top
 	.["ears_extra"] = ears_extra
 	.["wrists"] = wrists
 
@@ -429,6 +442,7 @@
 	underwear = target.underwear
 	socks = target.socks
 	shirt = target.shirt
+	top = target.top
 	ears_extra = target.ears_extra
 	wrists = target.wrists
 
@@ -468,6 +482,7 @@
 	underwear = outfit_data["underwear"]
 	socks = outfit_data["socks"]
 	shirt = outfit_data["shirt"]
+	top = text2path(outfit_data["top"])
 	ears_extra = outfit_data["ears_extra"]
 	wrists = outfit_data["wrists"]
 	var/list/backpack = outfit_data["backpack_contents"]

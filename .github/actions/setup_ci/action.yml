@@ -1,7 +1,10 @@
 name: Set up CI tools
-description: Node, BYOND and rust-g of the versions pinned in dependencies.sh, with caches.
+description: Node, Python, BYOND and rust-g of the versions pinned in dependencies.sh, with caches.
 
 inputs:
+  python:
+    description: Install the pinned Python for repository tools.
+    default: 'false'
   byond:
     description: Install BYOND and put it on PATH.
     default: 'false'
@@ -22,24 +25,31 @@ runs:
         source dependencies.sh
         echo "node=$NODE_VERSION_LTS" >> "$GITHUB_OUTPUT"
         echo "byond=$BYOND_MAJOR.$BYOND_MINOR" >> "$GITHUB_OUTPUT"
+        echo "python=$PYTHON_VERSION" >> "$GITHUB_OUTPUT"
 
     - name: Set up Node
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ steps.versions.outputs.node }}
         package-manager-cache: false
 
     - name: Restore Yarn cache
       if: inputs.yarn-cache == 'true'
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: tgui/.yarn/cache
         key: ${{ runner.os }}-yarn-${{ hashFiles('tgui/yarn.lock') }}
         restore-keys: ${{ runner.os }}-yarn-
 
+    - name: Set up Python
+      if: inputs.python == 'true'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ steps.versions.outputs.python }}
+
     - name: Restore BYOND cache
       if: inputs.byond == 'true'
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/BYOND
         key: ${{ runner.os }}-byond-${{ steps.versions.outputs.byond }}

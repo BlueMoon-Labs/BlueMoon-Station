@@ -38,6 +38,17 @@
 	spawn_probability_per_process = 6
 	self_destruct_when_empty = TRUE
 
+/datum/shuttle_event/simple_spawner/projectile/heavy_mg_barrage
+	name = "Обстрел из крупнокалиберного пулемёта"
+	event_probability = 8
+	activation_fraction = 0.4
+	spawning_list = list(/obj/item/projectile/bullet/p50/penetrator/shuttle = 1)
+	angle_spread = 14
+	spawns_per_spawn = 10
+	spawning_flags = SHUTTLE_EVENT_HIT_SHUTTLE
+	spawn_probability_per_process = 4
+	self_destruct_when_empty = TRUE
+
 /// Syndicate turret sweep plus ricocheting shrapnel pellets.
 /datum/shuttle_event/simple_spawner/projectile/syndicate_strafe
 	name = "Синдикатский зачисточный огонь"

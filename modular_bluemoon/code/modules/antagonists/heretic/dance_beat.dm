@@ -17,6 +17,8 @@
 #define DANCE_SLIP_MIN_PROGRESS 2
 #define DANCE_PHRASE_FILL 7
 #define DANCE_PHRASE_ENTRY 8
+#define DANCE_HUM_VOLUME 18
+#define DANCE_HUM_RANGE 1
 
 GLOBAL_LIST_INIT(heretic_dance_styles, init_heretic_dance_styles())
 /// Период тактов стиля: куплет 1-4, вариация 5, ответ 6, сбивка 7 возвращает к началу. Такт 8 с тишиной на сильной доле - вступление.
@@ -330,6 +332,88 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 /datum/heretic_dance_style/macabre/flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
 	return dance.start_horovod(user, 3 SECONDS, 3, HERETIC_DANCE_FIGURE_HOROVOD_RANGE)
 
+/// Финт Солиста: третий подряд удар шпилькой в долю по одной цели.
+/datum/heretic_dance_style/proc/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	return
+
+/// Фигура схемы Балетмейстера: стиль схемы, а не текущий.
+/datum/heretic_dance_style/proc/diagram_flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
+	return flourish(dance, user)
+
+/datum/heretic_dance_style/waltz/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	heretic_dance_turn_partner(user, victim)
+	victim.confused = max(victim.confused, HERETIC_DANCE_SOLO_CONFUSION)
+
+/datum/heretic_dance_style/tango/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	var/obj/item/held = victim.get_active_held_item()
+	if(held && victim.dropItemToGround(held))
+		victim.visible_message(span_warning("[user] выбивает [held] из руки [victim]!"), span_userdanger("Резкий выпад выбивает [held] у вас из руки!"))
+
+/datum/heretic_dance_style/tarantella/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	for(var/bite in 1 to HERETIC_DANCE_SOLO_VENOM)
+		if(QDELETED(victim))
+			return
+		victim.apply_status_effect(/datum/status_effect/heretic_dance/tarantism, dance)
+
+/datum/heretic_dance_style/tarantella/diagram_flourish(datum/eldritch_knowledge/base_dance/dance, mob/living/user)
+	var/mob/living/victim = dance.nearest_enemy(user)
+	if(!victim)
+		return FALSE
+	victim.apply_status_effect(/datum/status_effect/heretic_dance/frenzy, dance, 3 SECONDS)
+	return TRUE
+
+/datum/heretic_dance_style/cancan/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	heretic_dance_kick(user, victim)
+	victim.Knockdown(HERETIC_DANCE_SOLO_KNOCKDOWN)
+	if(victim.anchored || victim.buckled || !isturf(victim.loc))
+		return
+	victim.throw_at(get_ranged_target_turf(victim, get_dir(user, victim) || user.dir, HERETIC_DANCE_SOLO_KICK), HERETIC_DANCE_SOLO_KICK, 1, user, spin = FALSE)
+
+/datum/heretic_dance_style/macabre/solo_finisher(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
+	victim.Immobilize(dance.beat_ds * 2)
+	victim.apply_status_effect(/datum/status_effect/heretic_dance_dread)
+
+/datum/eldritch_knowledge/base_dance/proc/diagram_limit()
+	return subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) ? HERETIC_DANCE_CHOREO_DIAGRAMS : HERETIC_DANCE_DIAGRAM_LIMIT
+
+/datum/eldritch_knowledge/base_dance/proc/diagram_charges()
+	return subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) ? HERETIC_DANCE_CHOREO_CHARGES : HERETIC_DANCE_DIAGRAM_CHARGES
+
+/datum/eldritch_knowledge/base_dance/proc/masquerade_dancers()
+	return subpath_is(HERETIC_SUBPATH_DANCE_MASKER) ? HERETIC_DANCE_MASKER_DANCERS : HERETIC_DANCE_MASQUERADE_DANCERS
+
+/// Солист один на один: на виду нет никого другого враждебного в сознании; защита от магии врага не прячет.
+/datum/eldritch_knowledge/base_dance/proc/solo_against(mob/living/user, mob/living/victim)
+	if(!subpath_is(HERETIC_SUBPATH_DANCE_SOLOIST))
+		return FALSE
+	for(var/mob/living/other in view(HERETIC_DANCE_SOLO_RANGE, user))
+		if(other == user || other == victim || other.stat != CONSCIOUS || !(other.mind || other.client))
+			continue
+		if(!heretic_mansus_ally(user, other))
+			return FALSE
+	return TRUE
+
+/datum/eldritch_knowledge/base_dance/proc/solo_finisher(mob/living/user, mob/living/victim)
+	if(QDELETED(victim) || !can_use(user))
+		return FALSE
+	var/datum/heretic_dance_style/style = current_style()
+	style.solo_finisher(src, user, victim)
+	accent_fx(user, victim, style)
+	user.balloon_alert(user, "финт")
+	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "solo", victim)
+	return TRUE
+
+/// Балетмейстер в бою, ступив на свою схему, сразу исполняет её фигуру; схема тратится.
+/datum/eldritch_knowledge/base_dance/proc/diagram_figure(mob/living/user, obj/effect/heretic_dance_diagram/diagram)
+	if(QDELETED(diagram) || !subpath_is(HERETIC_SUBPATH_DANCE_CHOREOGRAPHER) || !in_combat() || !can_use(user) || beat_total < figure_ready_beat)
+		return FALSE
+	var/datum/heretic_dance_style/style = GLOB.heretic_dance_styles[diagram.style_id]
+	if(!style?.diagram_flourish(src, user) || QDELETED(diagram))
+		return FALSE
+	finish_figure(user, style)
+	diagram.fade()
+	return TRUE
+
 /datum/movespeed_modifier/heretic_dance_waltz
 	multiplicative_slowdown = -0.25
 
@@ -410,8 +494,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	animate(dancer, pixel_z = lift, pixel_w = sway, time = 1, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_RELATIVE | ANIMATION_PARALLEL)
 	animate(pixel_z = -lift, pixel_w = -sway, time = strong ? 3 : 2, easing = BOUNCE_EASING, flags = ANIMATION_RELATIVE)
 
-/// Один шаг к цели, без прохода сквозь стены и без шага в пропасть.
-/proc/heretic_dance_step_toward(mob/living/walker, atom/goal)
+/// Один шаг к цели, без прохода сквозь стены и без шага в пропасть; ведомого не заводит в огонь и на мины, сам еретик идёт куда хочет.
+/proc/heretic_dance_step_toward(mob/living/walker, atom/goal, avoid_hazards = TRUE)
 	var/turf/here = get_turf(walker)
 	var/turf/there = get_turf(goal)
 	if(!here || !there || here.z != there.z || get_dist(here, there) <= 1 || !isturf(walker.loc) || walker.buckled || walker.anchored || walker.pulledby)
@@ -419,9 +503,10 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/direction = get_dir(here, there)
 	for(var/step_direction in list(direction, turn(direction, 45), turn(direction, -45)))
 		var/turf/next = get_step(here, step_direction)
-		if(!next || isgroundlessturf(next) || get_dist(next, there) >= get_dist(here, there) || next.is_blocked_turf(exclude_mobs = TRUE))
+		if(!next || isgroundlessturf(next) || !heretic_diagonal_step_safe(here, step_direction) || get_dist(next, there) >= get_dist(here, there) || next.is_blocked_turf(exclude_mobs = TRUE) || (avoid_hazards && heretic_step_hazard(here, next, step_direction, walker)))
 			continue
-		if(walker.Move(next, step_direction))
+		walker.Move(next, step_direction)
+		if(walker.loc != here)
 			return TRUE
 	return FALSE
 
@@ -475,6 +560,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/signed_offset = elapsed - nearest * beat_ds
 	var/offset = abs(signed_offset)
 	last_timing_beat = nearest
+	last_timing_offset = signed_offset
 	last_timing_early = signed_offset < 0
 	last_timing_strong = (nearest % meter) == 0
 	var/datum/heretic_dance_style/style = current_style()
@@ -620,14 +706,74 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 /proc/heretic_dance_seconds(ds)
 	return replacetext("[round(ds / (1 SECONDS), 0.1)]", ".", ",")
 
-/// Ни боя, ни Такта, ни партнёров, ни Болеро: звучит только сердце, шаги не складываются в фигуры.
+/// Ни боя, ни Такта, ни партнёров, ни Болеро, ни Напева: звучит только сердце, шаги не складываются в фигуры.
 /datum/eldritch_knowledge/base_dance/proc/music_silent()
+	return !humming && music_idle()
+
+/// Танцу нечем звучать в полную силу: ни боя, ни Такта, ни партнёров, ни Болеро.
+/datum/eldritch_knowledge/base_dance/proc/music_idle()
 	if(in_combat() || combat_resource > 0 || bolero_active())
 		return FALSE
 	for(var/mob/living/dancer as anything in dancers)
 		if(!QDELETED(dancer))
 			return FALSE
 	return TRUE
+
+/// Без сознания, во сне, немым или с кляпом не напеть.
+/datum/eldritch_knowledge/base_dance/proc/hum_blocked(mob/living/user)
+	return user.stat != CONSCIOUS || HAS_TRAIT(user, TRAIT_MUTE) || user.is_muzzled()
+
+/datum/eldritch_knowledge/base_dance/proc/toggle_hum(mob/living/user)
+	if(!humming && !can_use(user, ignore_grab = TRUE))
+		return FALSE
+	if(!humming && hum_blocked(user))
+		user.balloon_alert(user, "нечем напевать")
+		return FALSE
+	set_humming(user, !humming)
+	return TRUE
+
+/// Напев: тихая музыка вне боя для вас и соседних клеток; фигуры можно собрать заранее, но соседи вас слышат.
+/datum/eldritch_knowledge/base_dance/proc/set_humming(mob/living/user, on)
+	if(humming == on)
+		return
+	humming = on
+	if(on)
+		RegisterSignal(user, COMSIG_PARENT_EXAMINE, PROC_REF(on_hum_examine))
+		user.audible_message(span_notice("[user] тихо напевает навязчивый мотив."), hearing_distance = DANCE_HUM_RANGE, self_message = span_eldritch("Вы напеваете вполголоса: шаги снова складываются в фигуры, но те, кто стоит вплотную, слышат мотив."))
+		user.balloon_alert(user, "напев")
+		log_game("[key_name(user)] напевает мотив Пляски в [AREACOORD(user)].")
+		tip(user, "hum", "Напев не даёт Такта и не заменяет бой: собранная без цели фигура подождёт [DANCE_FIGURE_HOLD_BEATS] доли. Выключается там же, в меню стилей.")
+	else
+		UnregisterSignal(user, COMSIG_PARENT_EXAMINE)
+		if(user.stat != DEAD)
+			user.balloon_alert(user, "напев стих")
+	refresh_hints()
+	update_cue()
+	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "hum", user, on)
+
+/datum/eldritch_knowledge/base_dance/proc/on_hum_examine(mob/living/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	if(!humming || !QDELETED(masquerade) || !music_idle() || hum_blocked(source))
+		return
+	if(user != source && (get_dist(user, source) > DANCE_HUM_RANGE || user.z != source.z))
+		return
+	var/datum/heretic_dance_style/style = current_style()
+	examine_list += span_notice("Тихо напевает навязчивый мотив, похожий на [lowertext(style.name)].")
+
+/// Соседи напевающего слышат его мотив: живые, если слышат, и призраки.
+/datum/eldritch_knowledge/base_dance/proc/hum_listeners()
+	. = list()
+	for(var/mob/listener in range(DANCE_HUM_RANGE, dance_body))
+		if(listener != dance_body && listener.client && (isobserver(listener) || heretic_dance_can_hear(listener)))
+			. += listener
+
+/datum/eldritch_knowledge/base_dance/proc/hum_bar(datum/heretic_dance_style/style)
+	var/sound_file = next_phrase(style)
+	var/channel = dance_channel()
+	var/turf/stage = get_turf(dance_body)
+	dance_body.playsound_local(stage, sound_file, heretic_dance_music_volume(dance_body, DANCE_HUM_VOLUME), FALSE, channel = channel)
+	for(var/mob/listener as anything in hum_listeners())
+		listener.playsound_local(stage, sound_file, heretic_dance_music_volume(listener, DANCE_HUM_VOLUME), FALSE, channel = channel)
 
 /datum/eldritch_knowledge/base_dance/proc/open_style_menu(mob/living/user)
 	if(!can_use(user, ignore_grab = TRUE))
@@ -636,11 +782,15 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/list/choices = list()
 	for(var/label in styles)
 		choices[label] = image(icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi', icon_state = "dance_style_[styles[label]]")
+	var/hum_choice = humming ? "Замолчать" : "Напевать вполголоса: фигуры вне боя, но соседи слышат"
+	choices[hum_choice] = image(icon = 'modular_bluemoon/icons/obj/heretic_dance_marks.dmi', icon_state = "dance_invite_note")
 	var/hints_choice = beat_hints ? "Скрыть подсказки такта" : "Показать подсказки такта"
 	choices[hints_choice] = image(icon = 'modular_bluemoon/icons/obj/heretic_dance_marks.dmi', icon_state = "dance_next_step")
 	var/choice = show_radial_menu(user, user, choices, tooltips = TRUE)
 	if(!choice)
 		return FALSE
+	if(choice == hum_choice)
+		return toggle_hum(user)
 	if(choice == hints_choice)
 		toggle_hints(user)
 		return TRUE
@@ -747,10 +897,16 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	for(var/mob/living/dancer as anything in dancers)
 		if(!QDELETED(dancer))
 			listeners |= dancer
-	if(music_silent())
+	if(music_idle())
+		if(humming && hum_blocked(dance_body))
+			set_humming(dance_body, FALSE)
+		if(humming)
+			hum_bar(style)
+			return
 		music_entry = TRUE
 		dance_body.playsound_local(get_turf(dance_body), 'modular_bluemoon/sound/heretic/dance/beat.ogg', heretic_dance_music_volume(dance_body, DANCE_BEAT_VOLUME), FALSE)
 		return
+	tip(dance_body, "music", "Музыка играет, пока идёт бой или держится Такт. Бейте, когда кольцо у ног сомкнётся: в долю Такт растёт быстрее, а удар в сильную долю (двойное кольцо, «1» на барабане справа) даёт акцент стиля.")
 	var/sound_file = bolero_active() ? bolero_phrase() : next_phrase(style)
 	var/channel = dance_channel()
 	for(var/mob/living/listener as anything in listeners)
@@ -801,6 +957,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/crescendo = blade && accuracy != HERETIC_DANCE_MISS ? max(0, combat_resource - HERETIC_DANCE_PASSIVE_TAKT) : 0
 	if(crescendo)
 		victim.adjustBruteLoss(crescendo)
+	if(blade && accuracy != HERETIC_DANCE_MISS && solo_against(user, victim))
+		victim.adjustBruteLoss(HERETIC_DANCE_SOLO_BONUS)
 	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "strike", victim, accuracy)
 	if(accuracy == HERETIC_DANCE_MISS)
 		user.balloon_alert(user, last_timing_early ? "раньше доли" : "позже доли")
@@ -841,6 +999,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	if(active)
 		style.passive_on(src, dance_body)
 		show_aura()
+		tip(dance_body, "passive", "С [HERETIC_DANCE_PASSIVE_TAKT] Такта работает пассивка стиля «[style.name]»: [style.passive_text]. Без боя Такт тает, и она гаснет.")
 	else
 		style.passive_off(src, dance_body)
 		hide_aura()
@@ -850,6 +1009,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	if(!can_use(user) || !direction)
 		return
 	if(music_silent())
+		tip(user, "silent_step", "Вне боя играет только сердце, и шаги не складываются в фигуры. Чтобы собрать фигуру заранее, включите Напев в меню стилей (клик по барабану справа), но стоящие вплотную его услышат.")
 		SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "step_silent", user, direction)
 		return
 	if(timing(user) == HERETIC_DANCE_MISS)
@@ -869,6 +1029,9 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	last_step_beat = step_beat
 	last_step_kept = place_step(user, direction, progress)
 	var/new_progress = figure_progress()
+	if(new_progress == 1 && !progress)
+		var/datum/heretic_dance_style/figure_style = current_style()
+		tip(user, "figure_step", "Начата фигура «[figure_style.figure_name]»: [figure_style.figure_text]. Шагайте по одному в каждую долю туда, куда ведёт медный след; ромбы под ногами считают шаги.")
 	if(old_loc)
 		for(var/datum/heretic_dance_style/step_style as anything in passive_styles() | current_style())
 			step_style.on_step(src, user, old_loc, direction)
@@ -960,6 +1123,11 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 /datum/eldritch_knowledge/base_dance/proc/timed_beat_total(accuracy)
 	return beat_total + (accuracy != HERETIC_DANCE_MISS && last_timing_early ? 1 : 0)
 
+/// Сколько дс от последнего timing() до доли с номером number по beat_total.
+/datum/eldritch_knowledge/base_dance/proc/time_to_beat(number)
+	var/since_sounded = last_timing_early ? beat_ds + last_timing_offset : last_timing_offset
+	return max((number - beat_total) * beat_ds - since_sounded, 1)
+
 /datum/eldritch_knowledge/base_dance/proc/check_figure(mob/living/user)
 	var/datum/heretic_dance_style/style = current_style()
 	var/list/pattern = style.figure
@@ -1016,6 +1184,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	figure_ready_beat = beat_total + DANCE_FIGURE_COOLDOWN_BEATS
 	flourish_fx(user, style)
 	SEND_SIGNAL(src, COMSIG_HERETIC_DANCE_EVENT, "figure", user, TRUE)
+	tip(user, "figure", "Фигура сработала и остывает [DANCE_FIGURE_COOLDOWN_BEATS] долей, в этом стиле [heretic_dance_seconds(figure_cooldown_ds())] с: пока ромбы серые, новая не сработает.")
 	open_routine(user, style)
 	refresh_hints()
 
@@ -1067,7 +1236,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 
 /atom/movable/screen/alert/heretic_dance_beat
 	name = "Такт"
-	desc = "Барабан Пляски бьёт долю. Нажмите, чтобы сменить стиль; Ctrl+клик - вернуться к прошлому стилю."
+	desc = "Барабан Пляски бьёт долю. Нажмите, чтобы сменить стиль или включить Напев; Ctrl+клик - вернуться к прошлому стилю."
 	icon = 'modular_bluemoon/icons/obj/heretic_dance_marks.dmi'
 	icon_state = "dance_hud_drum"
 	var/datum/weakref/dance_ref
@@ -1081,7 +1250,7 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 	var/datum/heretic_dance_routine/offered = dance.offered_routine()
 	var/datum/heretic_dance_style/offered_style = offered && GLOB.heretic_dance_styles[offered.to_style]
 	color = style.color
-	desc = "[style.name], доля [heretic_dance_seconds(dance.beat_ds)] с, [dance.meter] в такте, сейчас [count]-я. Такт [dance.combat_resource] из [HERETIC_DANCE_TAKT_MAX].[pending ? " С сильной доли вступит [pending.name]." : ""][length(style.figure) ? " Фигура [figure_wait ? "готова через [heretic_dance_seconds(figure_wait * dance.beat_ds)] с" : "готова"]." : ""] Приглашение [dance.invite_reach_text()].[offered ? " Номер «[offered.name]»: связка в [offered_style.name]." : ""] Нажмите, чтобы сменить стиль; Ctrl+клик - прошлый стиль."
+	desc = "[style.name], доля [heretic_dance_seconds(dance.beat_ds)] с, [dance.meter] в такте, сейчас [count]-я. Такт [dance.combat_resource] из [HERETIC_DANCE_TAKT_MAX].[pending ? " С сильной доли вступит [pending.name]." : ""][length(style.figure) ? " Фигура [figure_wait ? "готова через [heretic_dance_seconds(figure_wait * dance.beat_ds)] с" : "готова"]." : ""] Приглашение [dance.invite_reach_text()].[offered ? " Номер «[offered.name]»: связка в [offered_style.name]." : ""][dance.humming ? " Вы напеваете: соседи слышат мотив." : ""] Нажмите, чтобы сменить стиль или включить Напев; Ctrl+клик - прошлый стиль."
 	cut_overlays()
 	var/mutable_appearance/counter = mutable_appearance(appearance_flags = RESET_COLOR | RESET_TRANSFORM | KEEP_APART)
 	counter.maptext = MAPTEXT("<span style='color:[on_strong ? "#ffe9b0" : "#d8c8b8"]'>[on_strong ? "<b>[count]</b>" : count]/[dance.meter]</span>")
@@ -1209,6 +1378,8 @@ GLOBAL_LIST_INIT(heretic_dance_phrase_period, list(1, 2, 3, 4, 5, 6, 7))
 #undef DANCE_SLIP_MIN_PROGRESS
 #undef DANCE_PHRASE_FILL
 #undef DANCE_PHRASE_ENTRY
+#undef DANCE_HUM_VOLUME
+#undef DANCE_HUM_RANGE
 #undef DANCE_SPECTATOR_VOLUME
 #undef DANCE_SPECTATOR_RANGE
 #undef DANCE_SPECTATOR_FULL_RANGE

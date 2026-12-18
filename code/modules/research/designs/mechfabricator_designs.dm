@@ -66,6 +66,17 @@
 	category = list("Cybernetics")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
+/datum/design/ipc_radio
+	name = "IPC radio module"
+	desc = "Встроенная радиосистема синтетика с панелью для ключей шифрования."
+	id = "ipc_radio"
+	build_type = MECHFAB
+	construction_time = 40
+	materials = list(/datum/material/iron = 900, /datum/material/glass = 300, /datum/material/silver = 400)
+	build_path = /obj/item/organ/synthetic_radio
+	category = list("Cybernetics")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
+
 /datum/design/ipc_heart
 	name = "IPC hydraulic pump"
 	desc = "Экранированный гидравлический насос, поддерживающий давление по всему корпусу IPC."
@@ -980,6 +991,15 @@
 	build_path = /obj/item/borg/upgrade/advhealth
 	materials = list(/datum/material/iron=7500, /datum/material/glass=7500, /datum/material/silver=1000, /datum/material/gold=1000, /datum/material/titanium=2000)
 	construction_time = 100
+	category = list("Cyborg Upgrade Modules")
+
+/datum/design/borg_upgrade_ion_shield
+	name = "Cyborg Upgrade (Ion Shielding Module)"
+	id = "borg_upgrade_ion_shield"
+	build_type = MECHFAB
+	build_path = /obj/item/borg/upgrade/ion_shield
+	materials = list(/datum/material/iron = 7500, /datum/material/glass = 3500, /datum/material/gold = 1500, /datum/material/silver = 800)
+	construction_time = 120
 	category = list("Cyborg Upgrade Modules")
 
 //Misc

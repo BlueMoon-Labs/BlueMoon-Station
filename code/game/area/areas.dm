@@ -713,7 +713,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		L.client.ambience_playing = 0
 		if(L.client && !L.client.ambience_playing)
 			L.client.ambience_playing = 1
-			var/buzz_vol = L.client?.prefs?.get_sound_volume("ship_ambience") || 35
+			var/buzz_vol = round(L.client?.get_ambience_volume("ship_ambience", 35) * L.client.ambience_duck_gain)
 			SEND_SOUND(L, sound(my_area.shipambience, repeat = 1, wait = 0, volume = buzz_vol, channel = CHANNEL_BUZZ))
 
 	if(!(L.client && (L.client.prefs.toggles & SOUND_AMBIENCE)))

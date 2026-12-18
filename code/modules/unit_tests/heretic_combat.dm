@@ -98,7 +98,7 @@
 	QDEL_LIST(barriers)
 	ADD_TRAIT(user, TRAIT_NO_TELEPORT, TRAIT_SOURCE_UNIT_TESTS)
 	TEST_ASSERT(!upgrade.on_ranged_attack_eldritch_blade(victim, user), "Запрет телепортации останавливает сдвиг.")
-	TEST_ASSERT(findtext(upgrade.blink_failure_reason, "Перемещение заблокировано"), "Отказ объясняет запрет перемещения.")
+	TEST_ASSERT(findtext(upgrade.blink_failure_reason, "закреплено"), "Отказ объясняет запрет перемещения: [upgrade.blink_failure_reason]")
 	TEST_ASSERT(COOLDOWN_FINISHED(upgrade, blink_cooldown), "Отказы не расходуют перезарядку.")
 	TEST_ASSERT_EQUAL(get_turf(user), origin, "Отказы не перемещают владельца.")
 	TEST_ASSERT_EQUAL(victim.getBruteLoss() + victim.getFireLoss(), 0, "Отказы не ранят цель.")
@@ -1367,3 +1367,22 @@
 /datum/heretic_feast_probe/Destroy()
 	worm = null
 	return ..()
+
+/// Без огня Возрождение не нажимается: шёпот заклинания не звучит впустую; горящий враг рядом открывает его.
+/datum/unit_test/heretic_ash_rebirth_silent_without_fire/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/flame_birth)
+	var/datum/eldritch_knowledge/spell/flame_birth/knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/spell/flame_birth)
+	var/obj/effect/proc_holder/spell/targeted/fiery_rebirth/rebirth = knowledge.granted_spell
+	TEST_ASSERT_NOTNULL(rebirth, "Знание даёт Возрождение.")
+	TEST_ASSERT(!rebirth.can_cast(user, FALSE, TRUE), "Без огня Возрождение не начинается.")
+	TEST_ASSERT(findtext(rebirth.heretic_failure_reason, "пламени"), "Отказ называет огонь: [rebirth.heretic_failure_reason]")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	var/datum/component/anti_magic/protection = victim.AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, null, 5)
+	victim.adjust_fire_stacks(2)
+	victim.IgniteMob()
+	TEST_ASSERT(!rebirth.can_cast(user, FALSE, TRUE), "Горящий враг под защитой от магии жара не даёт.")
+	TEST_ASSERT_EQUAL(protection.charges, 5, "Проверка кнопки не тратит защиту цели.")
+	qdel(protection)
+	TEST_ASSERT(rebirth.can_cast(user, FALSE, TRUE), "Горящий враг рядом открывает Возрождение: [rebirth.heretic_failure_reason]")

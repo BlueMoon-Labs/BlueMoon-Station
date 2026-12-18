@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 import { useBackend, useSharedState } from '../backend';
-import { AnimatedNumber, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Tabs } from '../components';
+import { AnimatedNumber, Box, Button, Divider, LabeledList, NoticeBox, ProgressBar, Section, Stack, Tabs } from '../components';
 import { Window } from '../layouts';
 
 const damageTypes = [
@@ -31,7 +31,7 @@ export const OperatingComputer = (props) => {
   const [tab, setTab] = useSharedState('tab', 1);
   return (
     <Window
-      width={350}
+      width={420}
       height={470}
       resizable>
       <Window.Content overflow="auto">
@@ -55,6 +55,36 @@ export const OperatingComputer = (props) => {
         )}
       </Window.Content>
     </Window>
+  );
+};
+
+const ToolList = (props) => {
+  const { tools = [] } = props;
+  if (!tools.length) {
+    return null;
+  }
+  return (
+    <Stack wrap>
+      {tools.map((tool, i) => (
+        <Stack.Item key={`${tool.name}-${i}`} mr={1.5} mb={0.5}>
+          <Stack align="center">
+            {tool.icon && (
+              <Stack.Item>
+                <Box
+                  as="img"
+                  src={`data:image/png;base64,${tool.icon}`}
+                  alt=""
+                  width="24px"
+                  height="24px"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </Stack.Item>
+            )}
+            <Stack.Item>{tool.name}</Stack.Item>
+          </Stack>
+        </Stack.Item>
+      ))}
+    </Stack>
   );
 };
 
@@ -123,7 +153,7 @@ const PatientStateView = (props) => {
             </LabeledList.Item>
             {procedure.next_step_tools.length > 0 && (
               <LabeledList.Item label={`Инструмент${procedure.next_step_tools.length > 1 ? 'ы' : ''}`}>
-                {procedure.next_step_tools.join(', ')}
+                <ToolList tools={procedure.next_step_tools} />
               </LabeledList.Item>
             )}
             {procedure.chems_needed && (
@@ -141,8 +171,8 @@ const PatientStateView = (props) => {
                   {procedure.alternative_step}
                 </LabeledList.Item>
                 {procedure.alternative_step_tools.length > 0 && (
-                  <LabeledList.Item label={`Инструмент${procedure.next_step_tools.length > 1 ? 'ы' : ''}`}>
-                    {procedure.alternative_step_tools.join(', ')}
+                  <LabeledList.Item label={`Инструмент${procedure.alternative_step_tools.length > 1 ? 'ы' : ''}`}>
+                    <ToolList tools={procedure.alternative_step_tools} />
                   </LabeledList.Item>
                 )}
                 {procedure.alt_chems_needed && (

@@ -910,6 +910,8 @@
 
 /datum/status_effect/stabilized/pink/tick()
 	for(var/mob/living/simple_animal/M in view(7,get_turf(owner)))
+		if(istype(M, /mob/living/simple_animal/hostile/infected))
+			continue
 		if(!(M in mobs))
 			mobs += M
 			M.apply_status_effect(/datum/status_effect/pinkdamagetracker)
@@ -1070,14 +1072,22 @@
 	colour = "rainbow"
 
 /datum/status_effect/stabilized/rainbow/tick()
-	if(owner.health <= 0)
-		var/obj/item/slimecross/stabilized/rainbow/X = linked_extract
-		if(istype(X))
-			if(X.regencore)
-				X.regencore.afterattack(owner,owner,TRUE)
-				X.regencore = null
-				owner.visible_message("<span class='warning'>[owner] flashes a rainbow of colors, and [owner.ru_ego()] skin is coated in a milky regenerative goo!</span>")
-				qdel(src)
-				qdel(linked_extract)
+	. = ..()
+	// Порог крита берём у самого моба: у отдельных видов он отличается от общего.
+	if(QDELETED(src) || owner.stat == DEAD || owner.health > owner.crit_threshold)
+		return
+	var/obj/item/slimecross/stabilized/rainbow/extract = linked_extract
+	if(!istype(extract) || QDELETED(extract.regencore))
+		qdel(src)
+		return
+	owner.visible_message(span_warning("[owner] переливается всеми цветами радуги и покрывается молочно-белой регенерирующей слизью!"))
+	// При расходе заряда Exited() снимает эффект и освобождает место для следующего экстракта.
+	extract.regencore.afterattack(owner, owner, TRUE)
+
+/datum/status_effect/stabilized/rainbow/Destroy()
+	var/obj/item/slimecross/stabilized/rainbow/extract = linked_extract
+	if(istype(extract) && !QDELETED(extract) && extract.linked_effect == src)
+		extract.linked_effect = null
+		if(!QDELETED(extract.regencore))
+			START_PROCESSING(SSobj, extract)
 	return ..()
-//

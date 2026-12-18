@@ -207,6 +207,24 @@ GLOBAL_LIST_EMPTY(record_photos_in_flight)
 	var/locked_security_reason
 	/// Ленивый источник фотографии, общий у general- и locked-записи; пуст у записей с консоли.
 	var/datum/record_photo_source/photo_source
+	var/tmp/notes_source
+	var/tmp/notes_html
+
+// Записи могут меняться и вне консоли. При повторном просмотре сверяем сам исходник.
+/datum/data/record/proc/formatted_notes()
+	var/notes = fields["notes"]
+	if(!istext(notes) || !length(notes))
+		notes_source = null
+		notes_html = null
+		return ""
+	if(notes_source != notes)
+		notes_source = notes
+		notes_html = format_flavor_for_tgui(html_decode(notes))
+	return notes_html
+
+// Отдельный HTML-блок не даёт Markdown бумаги повторно разобрать текст и экранированные символы.
+/datum/data/record/proc/paper_notes()
+	return "\n\n<div>[formatted_notes()]</div>\n\n"
 
 /// All gameplay status changes must preserve permanent arrest warrants.
 /datum/data/record/proc/set_security_status(status)
@@ -656,13 +674,15 @@ GLOBAL_LIST_EMPTY(record_photos_in_flight)
 			return logs
 
 /datum/datacore/proc/append_sec_logs(id, log, auth_name, auth_rank)
+	var/display_name = html_encode(html_decode(auth_name))
+	var/display_rank = html_encode(html_decode(auth_rank))
 	for(var/datum/data/record/R in security)
 		if(R.fields["id"] == id)
 			var/timestamp = "\[[STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)]\]"
 			var/log_text = "<b>[timestamp]</b> [log]"
-			log_text = replacetext(log_text, "%%RANK%%", "<u>[auth_rank]</u>")
-			log_text = replacetext(log_text, "%%AUTH%%", "<u>[auth_name]</u>")
-			log_text = replacetext(log_text, "%%GEN_AUTH%%", "<u>[auth_name] ([auth_rank])</u>")
+			log_text = replacetext(log_text, "%%RANK%%", "<u>[display_rank]</u>")
+			log_text = replacetext(log_text, "%%AUTH%%", "<u>[display_name]</u>")
+			log_text = replacetext(log_text, "%%GEN_AUTH%%", "<u>[display_name] ([display_rank])</u>")
 			R.fields["actions_logs"] += log_text
 
 // отдельная запись квирков когда они реально записаны
@@ -861,7 +881,7 @@ GLOBAL_LIST_EMPTY(manifest_head_cache)
 		M.fields["alg_d"]		= "Аллергии не были обнаружены на момент записи."
 		M.fields["cdi"]			= "Отсутствуют"
 		M.fields["cdi_d"]		= "Болезни не диагностировались на момент записи."
-		M.fields["notes"]		= "[prefs.medical_records]"
+		M.fields["notes"]		= normalize_character_record(prefs.medical_records)
 		medical += M
 		medical_by_name[H.real_name] = M
 		medical_by_id[id] = M
@@ -881,7 +901,7 @@ GLOBAL_LIST_EMPTY(manifest_head_cache)
 		S.fields["ma_crim"]		= list()
 		S.fields["ma_crim_d"]	= "No major crime convictions."
 		S.fields["fines"] = list() // CATCRINGE ADD - штрафы
-		S.fields["notes"]		= prefs.security_records || "No notes."
+		S.fields["notes"]		= normalize_character_record(prefs.security_records) || "No notes."
 		// BLUEMOON ADD START - логи
 		S.fields["actions_logs"] = list(
 			"<u>[GLOB.current_date_string] | [STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)] ЗАПИСЬ НАЧАТА. СУБЪЕКТ - [H.real_name] | [assignment] | [id];</u><br>"

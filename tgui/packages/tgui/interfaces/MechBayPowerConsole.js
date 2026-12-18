@@ -9,7 +9,7 @@ export const MechBayPowerConsole = (props) => {
   const cell = mech && mech.cell;
   return (
     <Window
-      width={400}
+      width={520}
       height={200}>
       <Window.Content>
         <Section

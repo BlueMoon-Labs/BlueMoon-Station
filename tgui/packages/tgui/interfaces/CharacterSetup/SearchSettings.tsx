@@ -22,7 +22,9 @@ interface SearchData {
 }
 
 const GROUPS: [number, string, string[]][] = [
-  [0, 'Личность', ['Имя', 'Возраст', 'Без имени', 'Всегда случайное имя', 'Скрывать ckey', 'Свой цвет крови', 'Цвет крови', 'Скафандры имеют хвост']],
+  // Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+  // [0, 'Личность', ['Имя', 'Возраст', 'Без имени', 'Всегда случайное имя', 'Скрывать ckey', 'Свой цвет крови', 'Цвет крови', 'Скафандры имеют хвост']],
+  [0, 'Личность', ['Имя', 'Возраст', 'Без имени', 'Всегда случайное имя', 'Скрывать ckey', 'Свой цвет крови', 'Цвет крови']],
   [0, 'Профессии', ['Настройка профессий', 'Отдел охраны', 'Экран ядра ИИ']],
   [0, 'Особые имена', ['Запасное', 'Клоун', 'Мим', 'Киборг', 'ИИ', 'Религия', 'Божество']],
   [0, 'КПК', ['Цвет интерфейса КПК', 'Стиль КПК', 'Модель КПК', 'Рингтон КПК', 'Тема КПК']],
@@ -93,7 +95,7 @@ export const SearchSettings = () => {
       const general = GENERAL_GROUPS[field.key];
       const group = general || genital || (
         /hair|grad|eye/.test(field.key) ? 'Глаза и волосы' :
-          /mcolor|size|fuzzy|skintone/.test(field.key) ? 'Цвет тела и размер' : 'Тело'
+          /mcolor|size|height|fuzzy|skintone/.test(field.key) ? 'Цвет тела и размер' : 'Тело'
       );
       result.push({ tab: general ? 0 : 2, group, label: field.label, id: field.key, keywords: field.hint });
     }

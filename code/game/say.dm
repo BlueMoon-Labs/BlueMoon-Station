@@ -57,8 +57,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	volume = min(volume, 100)
 	var/turf/T = get_turf(src)
 	for(var/mob/M in hearers)
-		var/bark_vol = round((M.client?.prefs?.get_sound_volume("bark")) * volume / 100)
-		M.playsound_local(T, vol = bark_vol, vary = TRUE, frequency = pitch, max_distance = distance, falloff_distance = 0, falloff_exponent = BARK_SOUND_FALLOFF_EXPONENT(distance), S = vocal_bark, distance_multiplier = 1)
+		M.playsound_local(T, vol = volume, vary = TRUE, frequency = pitch, max_distance = distance, falloff_distance = 0, falloff_exponent = BARK_SOUND_FALLOFF_EXPONENT(distance), S = vocal_bark, distance_multiplier = 1, sound_id = "bark")
 
 /atom/movable/proc/can_speak()
 	return TRUE
@@ -97,8 +96,13 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	if(!source)
 		source = speaker
 	//This proc uses text() because it is faster than appending strings. Thanks BYOND.
-	//Basic span
-	var/spanpart1 = "<span class='[radio_freq ? get_radio_span(radio_freq) : "game say"]'>"
+	var/message_class = "game say"
+	if(radio_freq)
+		message_class = get_radio_span(radio_freq)
+		var/atom/movable/virtualspeaker/radio_speaker = speaker
+		if(istype(radio_speaker) && radio_speaker.radio_loudspeaker)
+			message_class += " radio_loudspeaker"
+	var/spanpart1 = "<span class='[message_class]'>"
 	//Start name span.
 	var/spanpart2 = "<span class='name'>"
 	//Radio freq/name display
@@ -464,16 +468,16 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	if(customsayverb)
 		input = capitalize(copytext(input, customsayverb + length(input[customsayverb])))
 	if(input)
-		return "[message_spans_start(spans)][input]</span>"
+		return "[message_spans_start(spans, ismob(src))][input]</span>"
 	else
 		return
 
-/proc/message_spans_start(list/spans)
+/proc/message_spans_start(list/spans, character_speech)
 	var/output = "<span class='"
 	for(var/S in spans)
 		output = "[output][S] "
-	output = "[output]'>"
-	return output
+	// Устройства тоже вызывают say(). Сохраняем первый класс для старого чата.
+	return "[output][character_speech ? "speech" : "device_speech"]'>"
 
 /proc/say_test(text)
 	var/ending = copytext_char(text, -1)
@@ -509,6 +513,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	var/list/job_style
 	var/atom/movable/source
 	var/obj/item/radio/radio
+	var/radio_loudspeaker = FALSE
 
 INITIALIZE_IMMEDIATE(/atom/movable/virtualspeaker)
 /atom/movable/virtualspeaker/Initialize(mapload, atom/movable/M, obj/item/radio/new_radio)

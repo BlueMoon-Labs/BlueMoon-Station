@@ -100,8 +100,8 @@ GLOBAL_LIST_INIT(antag_training_equipment, list(
 	"tactical_kit" = list("name" = "Тактическая аптечка", "category" = "Медицина", "desc" = "Боевой дефибриллятор и гипоспреи.", "type" = /obj/item/storage/firstaid/tactical),
 	"roller" = list("name" = "Каталка", "category" = "Медицина", "desc" = "Перевозка лежачего пациента.", "type" = /obj/item/roller),
 	"bodybag" = list("name" = "Мешок для тела", "category" = "Медицина", "type" = /obj/item/bodybag),
-	"nullrod" = list("name" = "Нуль-жезл", "category" = "Контрмеры", "desc" = "Защищает владельца от магии.", "type" = /obj/item/nullrod),
-	"holywater" = list("name" = "Святая вода", "category" = "Контрмеры", "desc" = "Выпитая смывает мелодию Пляски и выводит из стазиса Песка.", "type" = /obj/item/reagent_containers/food/drinks/bottle/holywater),
+	"nullrod" = list("name" = "Нуль-жезл", "category" = "Контрмеры", "desc" = "Защищает владельца от магии, снимает заговор Свинца с оружия и свинцовую тяжесть.", "type" = /obj/item/nullrod),
+	"holywater" = list("name" = "Святая вода", "category" = "Контрмеры", "desc" = "Выпитая смывает мелодию Пляски, выводит из стазиса Песка и снимает свинцовую тяжесть; плеск на оружие снимает заговор Свинца.", "type" = /obj/item/reagent_containers/food/drinks/bottle/holywater),
 	"foilhat" = list("name" = "Шапочка из фольги", "category" = "Контрмеры", "desc" = "Держит только ментальные чары.", "type" = /obj/item/clothing/head/foilhat),
 	"earmuffs" = list("name" = "Наушники-заглушки", "category" = "Контрмеры", "desc" = "Глушат такт Пляски.", "type" = /obj/item/clothing/ears/earmuffs),
 	"flashbang" = list("name" = "Светошумовая граната", "category" = "Контрмеры", "desc" = "Ослепляет и оглушает. В Болеро - фальшивая нота, сбивающая ступень.", "type" = /obj/item/grenade/flashbang),
@@ -176,6 +176,7 @@ GLOBAL_LIST_INIT(antag_training_creatures, list(
 	"human" = list("name" = "Человек без брони", "type" = /mob/living/carbon/human),
 	"runner" = list("name" = "Бегущий человек", "type" = /mob/living/carbon/human, "runner" = TRUE),
 	"armored" = list("name" = "Человек в бронежилете", "type" = /mob/living/carbon/human, "armored" = TRUE),
+	"armed" = list("name" = "Человек с пистолетом", "type" = /mob/living/carbon/human, "armed" = /obj/item/gun/ballistic/automatic/pistol/antag_training, "shooter" = TRUE),
 	"corpse" = list("name" = "Тело для ритуала", "type" = /mob/living/carbon/human, "dead" = TRUE),
 	"carp" = list("name" = "Космический карп", "type" = /mob/living/simple_animal/hostile/carp),
 	"bear" = list("name" = "Медведь", "type" = /mob/living/simple_animal/hostile/bear),
@@ -452,16 +453,19 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	return null
 
 /datum/antag_training_arena/proc/spawn_creature(template_id, zone_id, active = FALSE, datum/antag_training_session/creator, turf/near)
+	if(!istext(template_id) || !istext(zone_id))
+		return null
 	var/list/template = GLOB.antag_training_creatures[template_id]
 	var/list/zone = zones[zone_id] || hub?.pad_zone(zone_id, creator)
-	prune_targets()
-	if(!template || !zone || zone_id == "hub" || finished || resetting || length(targets) >= limit_for(ANTAG_TRAINING_TARGET_LIMIT, creator))
+	if(!template || !zone || zone_id == "hub" || finished || resetting)
 		return null
 	if(zone_id == "melee" && duel && duel.phase != "invite")
 		return null
 	var/booked_refusal = booked_zone_refusal(zone_id, creator)
 	if(booked_refusal)
 		creator.practice_message(booked_refusal)
+		return null
+	if(!has_target_room(1, creator))
 		return null
 	var/turf/location = free_spot(near, zone["bounds"]) || free_spot(zone["target"], zone["bounds"]) || zone["target"]
 	var/mob_type = template["type"]
@@ -477,6 +481,11 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(template["armored"])
 			human.equip_to_slot_or_del(new /obj/item/clothing/suit/armor/vest, ITEM_SLOT_OCLOTHING)
 			human.equip_to_slot_or_del(new /obj/item/clothing/head/helmet, ITEM_SLOT_HEAD)
+		if(template["armed"])
+			var/gun_type = template["armed"]
+			var/obj/item/gun/gun = new gun_type(location)
+			human.put_in_hands(gun)
+			human.AddComponent(/datum/component/antag_training_shooter, src, gun, active && template["shooter"])
 		if(template["dead"])
 			human.death()
 		if(template["runner"])
@@ -512,12 +521,62 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	RegisterSignal(thing, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
 	return TRUE
 
-/datum/antag_training_arena/proc/has_target_room(count = 1, datum/antag_training_session/session)
+/// reclaim: освободить место, убрав залежавшиеся мёртвые цели; без него только ответ, нашлось бы место или нет.
+/datum/antag_training_arena/proc/has_target_room(count = 1, datum/antag_training_session/session, reclaim = TRUE)
 	prune_targets()
-	return length(targets) + count <= limit_for(ANTAG_TRAINING_TARGET_LIMIT, session)
+	var/excess = length(targets) + count - limit_for(ANTAG_TRAINING_TARGET_LIMIT, session)
+	if(excess <= 0)
+		return TRUE
+	var/list/stale = stale_dead_targets()
+	if(length(stale) < excess)
+		return FALSE
+	if(reclaim)
+		for(var/index in 1 to excess)
+			reclaim_target(stale[index])
+	return TRUE
+
+/// Мёртвые цели, пролежавшие ANTAG_TRAINING_DEAD_TARGET_GRACE и ничем не занятые, от старых к новым.
+/datum/antag_training_arena/proc/stale_dead_targets()
+	var/list/stale = list()
+	for(var/mob/living/body in targets)
+		if(body.stat != DEAD || world.time - body.timeofdeath < ANTAG_TRAINING_DEAD_TARGET_GRACE || target_in_use(body, TRUE))
+			continue
+		var/position = 1
+		while(position <= length(stale))
+			var/mob/living/older = stale[position]
+			if(older.timeofdeath > body.timeofdeath)
+				break
+			position++
+		stale.Insert(position, body)
+	return stale
+
+/// Тело ещё нужно: его держат руки, руна (в обряде или в клетке от неё), упражнение, практика или сценарий; при reclaiming ещё охота еретика и контейнер.
+/datum/antag_training_arena/proc/target_in_use(mob/living/body, reclaiming = FALSE)
+	if(GLOB.heretic_ritual_reservations[body] || body.pulledby || body.buckled || length(body.buckled_mobs) || session_of(body))
+		return TRUE
+	if(isturf(body.loc) && (locate(/obj/effect/eldritch) in range(1, body)))
+		return TRUE
+	if(reclaiming && !isturf(body.loc))
+		return TRUE
+	for(var/datum/antag_training_session/member as anything in members)
+		var/datum/antag_training_exercise_run/run = member.exercise_run
+		if((run && !run.ended && (body in run.props)) || member.practice_target?.resolve() == body || member.squad?.scenario?.has_prop(body))
+			return TRUE
+		var/datum/antagonist/heretic/heretic = reclaiming && body.mind ? IS_HERETIC(member.current_body) : null
+		if(heretic && heretic.hunt_target == body.mind && !(body.mind in heretic.sacrificed_minds))
+			return TRUE
+	return FALSE
+
+/datum/antag_training_arena/proc/reclaim_target(mob/living/body)
+	var/datum/antag_training_session/owner = body.training_owner?.resolve()
+	if(owner?.current_body)
+		to_chat(owner.current_body, span_notice("[body.name] пролежала мёртвой дольше [DisplayTimeText(ANTAG_TRAINING_DEAD_TARGET_GRACE)] и убрана: на полигоне понадобилось место под новую цель."))
+	log_game("Полигон: мёртвая цель [key_name(body)] пролежала [DisplayTimeText(world.time - body.timeofdeath)] и убрана под новую цель.")
+	QDEL_NULL(body.mind)
+	qdel(body)
 
 /datum/antag_training_arena/proc/target_limit_refusal()
-	return "На полигоне уже [ANTAG_TRAINING_TARGET_LIMIT] целей - это предел. Удалите лишние в разделе «Цели» пульта или очистите свои объекты."
+	return "На полигоне уже [ANTAG_TRAINING_TARGET_LIMIT] целей - это предел. Мёртвая цель сама уступает место через [DisplayTimeText(ANTAG_TRAINING_DEAD_TARGET_GRACE)] после смерти, если её не держат руки, руна, упражнение или охота. Уберите свои в разделе «Цели» пульта: кнопкой «Убрать моих мёртвых» или корзиной у цели."
 
 /datum/antag_training_arena/proc/on_target_deleted(atom/movable/source)
 	SIGNAL_HANDLER
@@ -564,6 +623,146 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	runner = null
 	arena = null
 	return ..()
+
+/// Хвост к отказу Свинца без стрелков: телу полигона - где взять стреляющую цель, а при firing = FALSE - цель с пистолетом в руках.
+/proc/antag_training_shooter_hint(mob/user, count = 1, firing = TRUE)
+	if(!antag_training_body_session(user))
+		return ""
+	var/target_name = GLOB.antag_training_creatures["armed"]["name"]
+	if(!firing)
+		return " На полигоне пистолет в руках у цели «[target_name]»: пульт, вкладка «Цели»."
+	var/how_many = count > 1 ? "[count] цели «[target_name]»" : "цель «[target_name]»"
+	return " На полигоне стреляет [how_many] с галочкой «Стреляет»: пульт, вкладка «Цели»."
+
+/// «Человек с пистолетом»: помнит выданный пистолет и подбирает его с пола; с галочкой «Стреляет» бьёт учебными пулями по создателю цели и его отряду, пока видит их на полигоне.
+/datum/component/antag_training_shooter
+	var/datum/weakref/arena_ref
+	var/datum/weakref/gun_ref
+	var/gun_type
+	var/shot_timer
+
+/datum/component/antag_training_shooter/Initialize(datum/antag_training_arena/arena, obj/item/gun/gun, firing = TRUE)
+	if(!ishuman(parent) || !istype(arena) || !istype(gun))
+		return COMPONENT_INCOMPATIBLE
+	arena_ref = WEAKREF(arena)
+	gun_ref = WEAKREF(gun)
+	gun_type = gun.type
+	if(firing)
+		shot_timer = addtimer(CALLBACK(src, PROC_REF(volley)), ANTAG_TRAINING_SHOOTER_DELAY, TIMER_STOPPABLE | TIMER_LOOP)
+
+/datum/component/antag_training_shooter/Destroy(force, silent)
+	deltimer(shot_timer)
+	shot_timer = null
+	var/obj/item/gun/gun = gun_ref?.resolve()
+	if(gun && !get(gun.loc, /mob))
+		qdel(gun)
+	gun_ref = null
+	return ..()
+
+/// Выданный пистолет, если он ещё есть и его не унёс кто-то другой.
+/datum/component/antag_training_shooter/proc/own_gun()
+	var/obj/item/gun/gun = gun_ref?.resolve()
+	if(QDELETED(gun))
+		return null
+	var/mob/holder = get(gun.loc, /mob)
+	return (!holder || holder == parent) ? gun : null
+
+/// «Исцелить» в пульте: пистолет снова в руке - свой, если его не унесли, иначе новый.
+/datum/component/antag_training_shooter/proc/rearm()
+	var/mob/living/carbon/human/shooter = parent
+	var/obj/item/gun/gun = own_gun()
+	if(gun && (gun in shooter.held_items))
+		return gun
+	if(gun)
+		if(gun.loc == shooter)
+			shooter.temporarilyRemoveItemFromInventory(gun, TRUE)
+		gun.forceMove(shooter.drop_location())
+	else
+		gun = new gun_type(shooter.drop_location())
+		gun_ref = WEAKREF(gun)
+	shooter.put_in_hands(gun)
+	return gun
+
+/// Сбитая с ног цель роняет пистолет: вставшая подбирает его, если он лежит рядом.
+/datum/component/antag_training_shooter/proc/pick_up_gun()
+	var/mob/living/carbon/human/shooter = parent
+	var/obj/item/gun/gun = own_gun()
+	if(!gun || !isturf(gun.loc) || !CHECK_MOBILITY(shooter, MOBILITY_PICKUP) || !shooter.Adjacent(gun) || !shooter.put_in_hands(gun))
+		return null
+	return gun
+
+/// Ближайшее видимое тело создателя или его отряда: живое, в сознании, не SSD, на полигоне вне центра.
+/datum/component/antag_training_shooter/proc/pick_target(datum/antag_training_arena/arena)
+	var/mob/living/carbon/human/shooter = parent
+	var/datum/antag_training_session/creator = shooter.training_owner?.resolve()
+	if(!creator || creator.finished)
+		return null
+	var/turf/from = get_turf(shooter)
+	var/mob/living/best
+	for(var/datum/antag_training_session/member as anything in arena.members)
+		var/mob/living/body = member.current_body
+		if(member.finished || !creator.same_squad(member) || !isliving(body) || body.stat != CONSCIOUS || (member.connected && !body.client))
+			continue
+		var/turf/spot = get_turf(body)
+		if(spot?.z != from.z || !arena.owns_area(get_area(spot)) || arena.match_zone(spot) == "hub")
+			continue
+		var/distance = get_dist(from, spot)
+		if(distance > ANTAG_TRAINING_SHOOTER_RANGE || (best && distance >= get_dist(from, best)) || !can_see(shooter, body, ANTAG_TRAINING_SHOOTER_RANGE))
+			continue
+		best = body
+	return best
+
+/// Один выстрел; возвращает тело, в которое ушла пуля, или null.
+/datum/component/antag_training_shooter/proc/volley()
+	var/mob/living/carbon/human/shooter = parent
+	var/datum/antag_training_arena/arena = arena_ref?.resolve()
+	if(!shot_timer || !arena || arena.finished || arena.resetting || shooter.client || shooter.stat != CONSCIOUS || shooter.handcuffed || !isturf(shooter.loc) || !arena.owns_area(get_area(shooter)))
+		return null
+	var/obj/item/gun/ballistic/automatic/pistol/antag_training/gun = (locate() in shooter.held_items) || pick_up_gun()
+	var/mob/living/target = gun && pick_target(arena)
+	if(!target)
+		return null
+	shooter.face_atom(target)
+	return gun.process_fire(target, shooter) ? target : null
+
+/obj/item/gun/ballistic/automatic/pistol/antag_training
+	name = "training pistol"
+	desc = "Пистолет полигона на учебных патронах: пуля не ранит, только чуть сбивает дыхание. Пустой магазин сам пополняется, а чужие патроны и магазины в него не лезут."
+	mag_type = /obj/item/ammo_box/magazine/m10mm/antag_training
+
+/obj/item/gun/ballistic/automatic/pistol/antag_training/process_chamber(mob/living/user, empty_chamber = 1)
+	if(istype(chambered, /obj/item/ammo_casing/c10mm/antag_training) && !chambered.BB)
+		QDEL_NULL(chambered)
+	if(istype(magazine, /obj/item/ammo_box/magazine/m10mm/antag_training) && !magazine.ammo_count())
+		for(var/round in 1 to magazine.max_ammo)
+			magazine.give_round(new /obj/item/ammo_casing/c10mm/antag_training(magazine))
+	return ..()
+
+/obj/item/ammo_box/magazine/m10mm/antag_training
+	name = "training pistol magazine"
+	desc = "Магазин учебного пистолета полигона с безвредными патронами."
+	ammo_type = /obj/item/ammo_casing/c10mm/antag_training
+	caliber = "antag_training"
+
+/obj/item/ammo_casing/c10mm/antag_training
+	name = "training bullet casing"
+	desc = "Учебный патрон полигона: пуля без ран."
+	caliber = "antag_training"
+	projectile_type = /obj/item/projectile/bullet/antag_training
+	can_be_printed = FALSE
+
+/// Для Свинца и Ловли это обычная пуля врага, но вместо раны она едва сбивает дыхание; в лог боя идут только попадания.
+/obj/item/projectile/bullet/antag_training
+	name = "training bullet"
+	damage = ANTAG_TRAINING_SHOT_STAMINA
+	damage_type = STAMINA
+	sharpness = SHARP_NONE
+	shrapnel_type = null
+	embedding = null
+	wound_bonus = CANT_WOUND
+	bare_wound_bonus = 0
+	candink = FALSE
+	log_override = TRUE
 
 /// once_per_tick - для окон пульта: все пульты в одном проходе SStgui видят один и тот же счёт.
 /datum/antag_training_arena/proc/prune_supplies(once_per_tick = FALSE)
@@ -624,7 +823,7 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	return null
 
 /datum/antag_training_session/proc/build_structure(structure_id, mob/user)
-	var/list/template = GLOB.antag_training_structures[structure_id]
+	var/list/template = istext(structure_id) ? GLOB.antag_training_structures[structure_id] : null
 	if(!can_control(user) || !template || world.time < next_supply_at)
 		return null
 	arena.prune_supplies()
@@ -693,7 +892,7 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	return states
 
 /datum/antag_training_session/proc/issue_equipment(equipment_id, mob/user)
-	var/list/equipment = GLOB.antag_training_equipment[equipment_id]
+	var/list/equipment = istext(equipment_id) ? GLOB.antag_training_equipment[equipment_id] : null
 	if(!can_control(user) || !equipment || world.time < next_supply_at)
 		return FALSE
 	next_supply_at = world.time + 1 SECONDS
@@ -847,6 +1046,30 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	var/datum/antag_training_session/creator = target.training_owner?.resolve()
 	return !creator || same_squad(creator)
 
+/// Свои мёртвые цели, которые можно убрать разом: тела в руках, на руне, в упражнении, практике и сценарии остаются.
+/datum/antag_training_session/proc/own_dead_targets()
+	. = list()
+	for(var/mob/living/body in arena.targets)
+		if(body.stat == DEAD && can_manage_target(body) && !arena.target_in_use(body))
+			. += body
+
+/// Удаление своей цели где угодно, кроме случаев, когда внутри неё игрок или участник или она идёт в обряд еретика.
+/datum/antag_training_session/proc/delete_target(atom/movable/target)
+	for(var/atom/movable/inside as anything in target.GetAllContents())
+		if(GLOB.heretic_ritual_reservations[inside])
+			practice_message("[target.name] сейчас лежит в обряде на руне еретика. Дождитесь конца обряда или прервите его, потом удаляйте цель.")
+			return FALSE
+		var/mob/living/held = inside
+		if(inside != target && isliving(held) && (held.key || arena.session_of(held)))
+			practice_message("Внутри [target.name] - [held.name]. Сначала выпустите его, потом удаляйте цель.")
+			return FALSE
+	log_game("Полигон: [key_name(current_body)] удаляет учебную цель [target.name].")
+	if(isliving(target))
+		var/mob/living/body = target
+		QDEL_NULL(body.mind)
+	qdel(target)
+	return TRUE
+
 /datum/antag_training_session/proc/clear_personal_entities()
 	if(finished || cleaning_personal || arena.finished || arena.resetting)
 		return FALSE
@@ -876,6 +1099,9 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 		if(protected)
 			continue
 		for(var/atom/movable/content as anything in entity.GetAllContents())
+			if(GLOB.heretic_ritual_reservations[content])
+				protected = TRUE
+				break
 			var/datum/antag_training_session/creator = content.training_owner?.resolve()
 			if(creator && content.training_owner != owner_ref)
 				if(!active_owner)

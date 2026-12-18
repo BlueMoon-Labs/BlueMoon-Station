@@ -63,6 +63,7 @@
 		/obj/item/clothing/accessory/SATTdogtag,
 		/obj/item/clothing/accessory/indiv_number,
 		/obj/item/love_offer,
+		/obj/item/nail_file,
 		))
 	STR.cant_hold = wallet_cant_hold
 	STR.can_hold = wallet_can_hold

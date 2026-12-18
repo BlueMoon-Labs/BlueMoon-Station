@@ -17,6 +17,8 @@
 
 	var/static/list/allowed_devices = typecacheof(list(
 		/obj/item/gun/energy,
+		/obj/item/gun/microfusion,
+		/obj/item/stock_parts/cell/microfusion,
 		/obj/item/melee/baton,
 		/obj/item/ammo_box/magazine/recharge,
 		/obj/item/modular_computer,
@@ -99,6 +101,12 @@
 				var/obj/item/gun/energy/E = G
 				if(!E.can_charge)
 					to_chat(user, span_notice("Ваше оружие не имеет внешнего зарядного разъёма."))
+					return TRUE
+
+			if(istype(G, /obj/item/gun/microfusion) || istype(G, /obj/item/stock_parts/cell/microfusion))
+				var/obj/item/stock_parts/cell/microfusion/cell = G.get_cell()
+				if(!cell?.parent_gun || cell.chargerate <= 0)
+					to_chat(user, span_notice("Ячейка Microfusion заряжается только в совместимой винтовке."))
 					return TRUE
 
 			if(!user.transferItemToLoc(G, src))
@@ -208,6 +216,9 @@
 			var/obj/item/gun/energy/E = charging
 			if(E.cell)
 				E.cell.emp_act(severity)
+
+		else if(istype(charging, /obj/item/gun/microfusion))
+			charging.emp_act(severity)
 
 		else if(istype(charging, /obj/item/melee/baton))
 			var/obj/item/melee/baton/B = charging

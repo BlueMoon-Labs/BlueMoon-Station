@@ -29,11 +29,11 @@ jobs:
     name: NanoMaps on Debian 12
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    container: debian:12
+    container: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
     env:
       TG_BOOTSTRAP_NODE_LINUX: '1'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install renderer build dependencies
         run: |
           apt-get update

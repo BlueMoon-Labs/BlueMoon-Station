@@ -39,6 +39,7 @@
 	deathmessage = "collapses in a shattered heap."
 	hud_type = /datum/hud/constructs
 	blood_volume = 0
+	armour_penetration = 20
 	var/list/construct_spells = list()
 	var/playstyle_string = "<span class='big bold'>You are a generic construct!</span><b> Your job is to not exist, and you should probably adminhelp this.</b>"
 	var/master = null

@@ -7720,9 +7720,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "cca" = (
 /obj/item/clothing/suit/hazardvest,
@@ -12578,9 +12576,7 @@
 /turf/open/floor/carpet/red,
 /area/service/theater)
 "dnW" = (
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "dnZ" = (
 /obj/machinery/recharger,
@@ -29486,41 +29482,6 @@
 "hFJ" = (
 /obj/effect/turf_decal/stripes,
 /obj/structure/safe/floor/syndi/armory,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/gun/ballistic/automatic/wt550{
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/ballistic/automatic/wt550{
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/ballistic/automatic/wt550{
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/storage/firstaid/brute,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/regular,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
 /turf/open/floor/plasteel/rivets/large,
 /area/ai_monitored/security/armory)
 "hFR" = (
@@ -31164,9 +31125,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg2"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "icl" = (
 /obj/structure/window/reinforced{
@@ -42693,9 +42652,7 @@
 /turf/open/floor/carpet,
 /area/service/chapel)
 "lmD" = (
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "lmJ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -43258,9 +43215,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg3"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "ltj" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -46483,9 +46438,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "mkc" = (
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -47703,9 +47656,7 @@
 	icon_state = "4-8"
 	},
 /obj/item/shard,
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg1"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "mAw" = (
 /obj/effect/turf_decal/siding/blue/end{
@@ -62577,9 +62528,7 @@
 /area/medical/cryo)
 "qzF" = (
 /obj/item/shard,
-/turf/open/floor/plating/reinforced{
-	icon_state = "platingdmg2"
-	},
+/turf/open/floor/plating/reinforced,
 /area/maintenance/aft)
 "qzL" = (
 /obj/structure/cable/yellow{
@@ -67493,8 +67442,7 @@
 	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
 	pixel_x = -32
 	},
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/white,
 /area/service/kitchen)
 "rRp" = (
@@ -86066,8 +86014,7 @@
 "wJJ" = (
 /obj/effect/turf_decal/tile/dark_green/opposingcorners,
 /obj/machinery/light/warm/directional/west,
-/obj/machinery/microwave,
-/obj/structure/table,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/white,
 /area/service/kitchen)
 "wJL" = (
@@ -223160,3 +223107,4 @@ nnm
 nnm
 nnm
 "}
+

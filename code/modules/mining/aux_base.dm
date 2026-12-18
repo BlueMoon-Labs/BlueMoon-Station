@@ -32,112 +32,117 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 	. = ..()
 	locator = new(src)
 
-/obj/machinery/computer/auxillary_base/ui_interact(mob/user)
-	. = ..()
+/obj/machinery/computer/auxillary_base/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "AuxiliaryBase", "Управление вспомогательной базой")
+		ui.open()
+
+/obj/machinery/computer/auxillary_base/ui_data(mob/user)
+	var/list/data = list()
 	var/list/options = params2list(possible_destinations)
 	var/obj/docking_port/mobile/M = SSshuttle.getShuttle(shuttleId)
-	var/dat = "[is_station_level(z) ? "Docking clamps engaged. Standing by." : "Mining Shuttle Uplink: [M ? M.getStatusText() : "*OFFLINE*"]"]<br>"
+	data["has_access"] = allowed(user)
+	data["on_station"] = is_station_level(z)
+	data["mining_mode"] = shuttleId == "mining"
+	data["shuttle_available"] = !!M
+	data["shuttle_status"] = M ? M.get_status_text_tgui() : "Нет связи"
+	data["timer"] = M ? M.getTimerStr() : "00:00"
+	data["destinations"] = list()
 	if(M)
-		var/destination_found
 		for(var/obj/docking_port/stationary/S in SSshuttle.stationary)
 			if(!options.Find(S.shuttle_id))
 				continue
 			if(!M.check_dock(S, silent=TRUE))
 				continue
-			destination_found = 1
-			dat += "<A href='?src=[REF(src)];move=[S.shuttle_id]'>Send to [S.name]</A><br>"
-		if(!destination_found && is_station_level(z)) //Only available if miners are lazy and did not set an LZ using the remote.
-			dat += "<A href='?src=[REF(src)];random=1'>Prepare for blind drop? (Dangerous)</A><br>"
-	if(LAZYLEN(turrets))
-		dat += "<br><b>Perimeter Defense System:</b> <A href='?src=[REF(src)];turrets_power=on'>Enable All</A> / <A href='?src=[REF(src)];turrets_power=off'>Disable All</A><br> \
-		Units connected: [LAZYLEN(turrets)]<br>\
-		Unit | Condition | Status | Direction | Distance<br>"
-		for(var/PDT in turrets)
-			var/obj/machinery/porta_turret/aux_base/T = PDT
-			var/integrity = max((T.obj_integrity-T.integrity_failure * T.max_integrity)/(T.max_integrity-T.integrity_failure * max_integrity)*100, 0)
-			var/status
-			if(T.machine_stat & BROKEN)
-				status = "<span class='bad'>ERROR</span>"
-			else if(!T.on)
-				status = "Disabled"
-			else if(T.raised)
-				status = "<span class='average'><b>Firing</b></span>"
-			else
-				status = "<span class='good'>All Clear</span>"
-			dat += "[T.name] | [integrity]% | [status] | [dir2text(get_dir(src, T))] | [get_dist(src, T)]m <A href='?src=[REF(src)];single_turret_power=[REF(T)]'>Toggle Power</A><br>"
+			data["destinations"] += list(list("id" = S.shuttle_id, "name" = S.name))
+	data["can_blind_drop"] = M && is_station_level(z) && shuttleId == "colony_drop" && !possible_destinations
+	data["turrets"] = list()
+	for(var/obj/machinery/porta_turret/aux_base/T in turrets)
+		var/integrity = clamp((T.obj_integrity - T.integrity_failure * T.max_integrity) / (T.max_integrity * (1 - T.integrity_failure)) * 100, 0, 100)
+		var/status = "clear"
+		if(T.machine_stat & BROKEN)
+			status = "broken"
+		else if(!T.on)
+			status = "disabled"
+		else if(T.raised)
+			status = "firing"
+		data["turrets"] += list(list(
+			"ref" = REF(T),
+			"name" = T.name == initial(T.name) ? "Турель защиты периметра" : T.name,
+			"integrity" = round(integrity),
+			"status" = status,
+			"on" = T.on,
+			"direction" = dir2text_ru(get_dir(src, T)) || "Здесь",
+			"distance" = get_dist(src, T),
+		))
+	return data
 
-
-	dat += "<a href='?src=[REF(user)];mach_close=computer'>Close</a>"
-
-	var/datum/browser/popup = new(user, "computer", "base management", 550, 300) //width, height
-	popup.set_content("<center>[dat]</center>")
-	popup.open()
-
-
-/obj/machinery/computer/auxillary_base/Topic(href, href_list)
-	if(..())
+/obj/machinery/computer/auxillary_base/ui_act(action, list/params)
+	. = ..()
+	if(.)
 		return
-	usr.set_machine(src)
-	add_fingerprint(usr)
 	if(!allowed(usr))
 		to_chat(usr, "<span class='danger'>Доступ запрещён.</span>")
 		return
 
-	if(href_list["move"])
-		if(!is_station_level(z) && shuttleId == "colony_drop")
-			to_chat(usr, "<span class='warning'>You can't move the base again!</span>")
-			return
-		var/shuttle_error = SSshuttle.moveShuttle(shuttleId, href_list["move"], 1)
-		if(launch_warning)
-			say("<span class='danger'>Launch sequence activated! Prepare for drop!!</span>")
-			playsound(loc, 'sound/machines/warning-buzzer.ogg', 70, 0)
-			launch_warning = FALSE
-			log_shuttle("[key_name(usr)] has launched the auxillary base.")
-		else if(!shuttle_error)
-			say("Shuttle request uploaded. Please stand away from the doors.")
-		else
-			say("Shuttle interface failed.")
-
-	if(href_list["random"] && !possible_destinations)
-		var/list/all_mining_turfs = list()
-		for (var/z_level in SSmapping.levels_by_trait(ZTRAIT_MINING))
-			all_mining_turfs += Z_TURFS(z_level)
-		var/turf/LZ = safepick(all_mining_turfs) //Pick a random mining Z-level turf
-		if(!ismineralturf(LZ) && !istype(LZ, /turf/open/floor/plating/asteroid))
-		//Find a suitable mining turf. Reduces chance of landing in a bad area
-			to_chat(usr, "<span class='warning'>Landing zone scan failed. Please try again.</span>")
-			updateUsrDialog()
-			return
-		if(set_landing_zone(LZ, usr) != ZONE_SET)
-			to_chat(usr, "<span class='warning'>Landing zone unsuitable. Please recalculate.</span>")
-			updateUsrDialog()
-			return
-
-
-	if(LAZYLEN(turrets))
-		if(href_list["turrets_power"])
+	switch(action)
+		if("move")
+			if(!is_station_level(z) && shuttleId == "colony_drop")
+				to_chat(usr, "<span class='warning'>Повторное перемещение базы невозможно!</span>")
+				return
+			var/list/options = params2list(possible_destinations)
+			var/obj/docking_port/mobile/M = SSshuttle.getShuttle(shuttleId)
+			var/obj/docking_port/stationary/S = SSshuttle.getDock(params["destination"])
+			if(!M || !S || !(S.shuttle_id in options) || !M.check_dock(S, silent = TRUE))
+				return
+			if(SSshuttle.moveShuttle(shuttleId, S.shuttle_id, 1))
+				say("Ошибка связи с шаттлом.")
+				return
+			if(launch_warning)
+				say("<span class='danger'>Последовательность запуска активирована! Приготовьтесь к сбросу!</span>")
+				playsound(loc, 'sound/machines/warning-buzzer.ogg', 70, 0)
+				launch_warning = FALSE
+				log_shuttle("[key_name(usr)] has launched the auxillary base.")
+			else
+				say("Запрос на отправку шаттла принят. Отойдите от дверей.")
+			return TRUE
+		if("random")
+			if(possible_destinations || !is_station_level(z) || shuttleId != "colony_drop" || !SSshuttle.getShuttle(shuttleId))
+				return
+			var/list/all_mining_turfs = list()
+			for(var/z_level in SSmapping.levels_by_trait(ZTRAIT_MINING))
+				all_mining_turfs += Z_TURFS(z_level)
+			var/turf/LZ = safepick(all_mining_turfs) //Pick a random mining Z-level turf
+			if(!ismineralturf(LZ) && !istype(LZ, /turf/open/floor/plating/asteroid))
+				to_chat(usr, "<span class='warning'>Не удалось просканировать зону посадки. Повторите попытку.</span>")
+				return
+			if(set_landing_zone(LZ, usr) != ZONE_SET)
+				to_chat(usr, "<span class='warning'>Зона посадки непригодна. Повторите расчёт.</span>")
+			return TRUE
+		if("turrets_power")
+			if(!(params["power"] in list("on", "off")))
+				return
 			for(var/obj/machinery/porta_turret/aux_base/T in turrets)
-				if(href_list["turrets_power"] == "on")
-					T.on = TRUE
-				else
-					T.on = FALSE
-		if(href_list["single_turret_power"])
-			var/obj/machinery/porta_turret/aux_base/T = locate(href_list["single_turret_power"]) in turrets
+				T.on = params["power"] == "on"
+			return TRUE
+		if("single_turret_power")
+			var/obj/machinery/porta_turret/aux_base/T = locate(params["ref"]) in turrets
 			if(istype(T))
 				T.on = !T.on
-
-	updateUsrDialog()
+				return TRUE
 
 /obj/machinery/computer/auxillary_base/proc/set_mining_mode()
 	if(is_mining_level(z)) //The console switches to controlling the mining shuttle once landed.
 		req_one_access = list()
 		shuttleId = "mining" //The base can only be dropped once, so this gives the console a new purpose.
 		possible_destinations = "mining_home;mining_away;landing_zone_dock;mining_public"
+		SStgui.update_uis(src)
 
 /obj/machinery/computer/auxillary_base/proc/set_landing_zone(turf/T, mob/user, no_restrictions)
 	var/obj/docking_port/mobile/auxillary_base/base_dock = locate(/obj/docking_port/mobile/auxillary_base) in SSshuttle.mobile
 	if(!base_dock) //Not all maps have an Aux base. This object is useless in that case.
-		to_chat(user, "<span class='warning'>This station is not equipped with an auxillary base. Please contact your Nanotrasen contractor.</span>")
+		to_chat(user, "<span class='warning'>На этой станции нет вспомогательной базы. Обратитесь к представителю Нанотрейзен.</span>")
 		return
 	if(!no_restrictions)
 		var/static/list/disallowed_turf_types = typecacheof(list(
@@ -168,7 +173,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 
 	var/obj/docking_port/stationary/landing_zone = new /obj/docking_port/stationary(T)
 	landing_zone.shuttle_id = "colony_drop([REF(src)])"
-	landing_zone.name = "Landing Zone ([T.x], [T.y])"
+	landing_zone.name = "Зона посадки ([T.x], [T.y])"
 	landing_zone.dwidth = base_dock.dwidth
 	landing_zone.dheight = base_dock.dheight
 	landing_zone.width = base_dock.width
@@ -181,6 +186,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 //Serves as a nice mechanic to people get ready for the launch.
 	minor_announce("Координаты посадочной зоны вспомогательной базы были установлены на: [A]. Доступна команда на запуск!")
 	to_chat(user, "<span class='notice'>Установлена зона посадки.</span>")
+	SStgui.update_uis(src)
 	return ZONE_SET
 
 

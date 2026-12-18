@@ -30,6 +30,8 @@
 #define COMSIG_GLOB_PRE_RANDOM_EVENT "!pre_random_event"
 	/// Do not allow this random event to continue.
 	#define CANCEL_PRE_RANDOM_EVENT (1<<0)
+/// a gun has fired its shot: (obj/item/gun/gun, mob/living/user, atom/target, projectile_type) - projectile_type is the chambered bullet's type before the shot, or null
+#define COMSIG_GLOB_GUN_FIRED "!gun_fired"
 
 /// a weather event of some kind occured
 #define COMSIG_WEATHER_TELEGRAPH(event_type) "!weather_telegraph [event_type]"
@@ -259,6 +261,7 @@
 	#define COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH 1			///if true, flip if the impact will push what it hits
 	#define COMPONENT_MOVABLE_IMPACT_NEVERMIND 2			///return true if you destroyed whatever it was you're impacting and there won't be anything for hitby() to run on
 #define COMSIG_MOVABLE_IMPACT_ZONE "item_impact_zone"			//from base of mob/living/hitby(): (mob/living/target, hit_zone)
+	#define COMPONENT_MOVABLE_IMPACT_EMBEDDED (1<<1) // Bluemoon ADD: The item embedded itself; defer to its throw damage policy.
 #define COMSIG_MOVABLE_BUCKLE "buckle"							//from base of atom/movable/buckle_mob(): (mob, force)
 #define COMSIG_MOVABLE_UNBUCKLE "unbuckle"						//from base of atom/movable/unbuckle_mob(): (mob, force)
 #define COMSIG_MOVABLE_PRE_THROW "movable_pre_throw"			//from base of atom/movable/throw_at(): (list/args)
@@ -278,7 +281,12 @@
 	#define HEARING_MESSAGE_MODE 7
 //	#define HEARING_SOURCE 8
 #define COMSIG_MOVABLE_BARK "movable_bark"						//from base of atom/movable/proc/bark(): (list/hearers, distance, volume, pitch)
-#define COMSIG_MOVABLE_QUEUE_BARK "movable_queue_bark"			//from base of atom/movable/proc/send_speech(): (list/hearers, message, range, atom/movable/source, bubble_type, list/spans, datum/language/message_language, message_mode)
+// Из send_speech() передаются список слушателей и список аргументов речи.
+#define COMSIG_MOVABLE_QUEUE_BARK "movable_queue_bark"
+	#define BARK_SPEECH_MESSAGE 1
+	#define BARK_SPEECH_RANGE 2
+	#define BARK_SPEECH_LANGUAGE 6
+	#define BARK_SPEECH_MODE 7
 #define COMSIG_MOVABLE_DISPOSING "movable_disposing"			//called when the movable is added to a disposal holder object for disposal movement: (obj/structure/disposalholder/holder, obj/machinery/disposal/source)
 #define COMSIG_MOVABLE_TELEPORTED "movable_teleported"			//from base of do_teleport(): (channel, turf/origin, turf/destination)
 #define COMSIG_MOVABLE_CHASM_DROP "movable_chasm_drop"			//from base of /datum/component/chasm/drop() (/datum/component/chasm)
@@ -366,6 +374,9 @@
 #define COMSIG_GUN_AUTOFIRE_SELECTED "gun_autofire_selected"
 ///When a gun is switched off of automatic fire mode
 #define COMSIG_GUN_AUTOFIRE_DESELECTED "gun_autofire_deselected"
+///from base of /obj/item/gun/proc/process_fire() before the shot: (mob/living/user, atom/target)
+#define COMSIG_GUN_TRY_FIRE "gun_try_fire"
+	#define COMPONENT_CANCEL_GUN_FIRE (1<<0)
 ///The gun needs to update the gun hud!
 #define COMSIG_UPDATE_AMMO_HUD "update_ammo_hud"
 
@@ -539,6 +550,8 @@
 	#define COMPONENT_NO_INTERACT 1
 #define COMSIG_ITEM_ATTACK_OBJ "item_attack_obj"				//from base of obj/item/attack_obj(): (/obj, /mob)
 	#define COMPONENT_NO_ATTACK_OBJ 1
+// После обработки удара предметом или укола в глаза: (atom/target, mob/living/user).
+#define COMSIG_ITEM_MELEE_IMPACT "item_melee_impact"
 #define COMSIG_ITEM_PRE_ATTACK "item_pre_attack"				//from base of obj/item/pre_attack(): (atom/target, mob/user, params)
 	#define COMPONENT_NO_ATTACK 1
 #define COMSIG_ITEM_AFTERATTACK "item_afterattack"				//from base of obj/item/afterattack(): (atom/target, mob/user, params)

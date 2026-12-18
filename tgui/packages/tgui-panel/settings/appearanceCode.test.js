@@ -65,6 +65,23 @@ test('unknown preset ids fall back to defaults', () => {
   expect(result.settings.chatBgAnimation).toBe('none');
 });
 
+// Код, выданный до подложки и новых стилей, читается как раньше.
+test('an older code reads the same', () => {
+  const old = 'BMCHAT1:eyJjaGF0U3R5bGUiOiJicmlkZ2UiLCJjaGF0QW5pbWF0aW9uIjoibGFtcCIsImNoYXRCZ0FuaW1hdGlvbiI6Im1ldGVvcnMiLCJib3JkZXJSYWRpdXMiOjQsIm1lc3NhZ2VTcGFjaW5nIjozLCJ0eXBlT3ZlcnJpZGVzIjp7InJhZGlvIjp7ImJvcmRlciI6IiM2YjdhOGYifX19';
+  expect(decodeAppearance(old)).toEqual({ ok: true, settings: {
+    chatStyle: 'bridge', chatAnimation: 'lamp', chatBgAnimation: 'meteors',
+    borderRadius: 4, messageSpacing: 3,
+    typeOverrides: { radio: { border: '#6b7a8f' } },
+  } });
+});
+
+test('new styles, animations, backgrounds and backing travel in the code', () => {
+  const settings = { chatStyle: 'chapel', chatAnimation: 'flap',
+    chatBgAnimation: 'bluespace', messageBacking: 40,
+    typeOverrides: { ooc: { anim: 'stamp' } } };
+  expect(roundTrip(settings)).toEqual({ ok: true, settings });
+});
+
 test('non-object override maps are dropped', () => {
   const code = encodeAppearance({ typeOverrides: 'x', styleOverrides: [1] });
   const result = decodeAppearance(code);
@@ -99,6 +116,7 @@ const UI_LIMITS = {
   fontWeight: [100, 900],
   letterSpacing: [-0.5, 3],
   borderRadius: [0, 16],
+  messageBacking: [0, 80],
 };
 
 test('numbers at the edges of the controls are kept', () => {
@@ -347,6 +365,20 @@ describe('AppearanceCode block', () => {
     click(buttonOf(container, 'Применить код'));
     expect(dispatched).toHaveLength(1);
     expect(dispatched[0].payload).toEqual(roundTrip(sample).settings);
+  });
+
+  test('a pasted code goes to my presets without applying', () => {
+    const existing = [{ id: 4, name: 'Старый', data: {} }];
+    const { container, dispatched } = renderWith({ chatStyle: 'classic',
+      appearancePresets: existing });
+    const input = container.querySelector('textarea:not([readonly])');
+    typeInto(input, encodeAppearance({ chatStyle: 'pda', fontSize: 16 }));
+    click(buttonOf(container, 'В мои пресеты'));
+    expect(dispatched).toHaveLength(1);
+    expect(Object.keys(dispatched[0].payload)).toEqual(['appearancePresets']);
+    expect(dispatched[0].payload.appearancePresets).toEqual([...existing,
+      { id: 5, name: 'Из кода', data: { chatStyle: 'pda', fontSize: 16 } }]);
+    expect(container.textContent).toContain('Код сохранён в «Мои пресеты»');
   });
 
   test('a bad code shows an error and changes nothing', () => {

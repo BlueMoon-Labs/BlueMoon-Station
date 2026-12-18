@@ -136,6 +136,7 @@
 #define VV_HK_SET_SPECIES "setspecies"
 #define VV_HK_PURRBATION "purrbation"
 #define VV_HK_APPLY_PREFS "applyprefs"
+#define VV_HK_HAIR_PAINT "hair_paint" // BLUEMOON ADDITION - in-round pixel paint via VV
 
 // misc
 #define VV_HK_SPACEVINE_PURGE "spacevine_purge"

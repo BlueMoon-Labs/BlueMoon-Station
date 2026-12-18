@@ -251,3 +251,7 @@
 /datum/gear/uniform/aristocratic_uniform
 	name = "Aristocratic uniform"
 	path = /obj/item/clothing/under/bm/aristocratic_uniform
+
+/datum/gear/uniform/pants/cargo
+	name = "Cargo pants"
+	path = /obj/item/clothing/under/pants/cargo

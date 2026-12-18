@@ -20,6 +20,16 @@
 	src.duration = duration
 	return ..()
 
+///Край площадной атаки босса на время её каста
+/obj/effect/temp_visual/telegraphing/boss_area
+	icon = 'icons/mob/telegraphing/telegraph.dmi'
+	icon_state = "target_circle"
+
+/obj/effect/temp_visual/telegraphing/boss_area/Initialize(mapload, telegraph_duration)
+	if(telegraph_duration)
+		duration = telegraph_duration
+	return ..()
+
 ///Прицеливание перед тяжёлым залпом: окно, за которое можно уйти за укрытие.
 /obj/effect/temp_visual/telegraphing/ranged_burst
 	icon = 'icons/mob/telegraphing/telegraph.dmi'

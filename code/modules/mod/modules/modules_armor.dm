@@ -5,12 +5,12 @@
 	каждая такая плитка имеет вес и, следовательно, повысит энергопотребление MOD ввиду нагрузки на сервоприводы."
 	module_type = MODULE_ARMOR
 	var/armor_module_type //MELEE, BULLET, LASER
-	var/armor_bonus = 15
+	var/armor_bonus = 10
 	var/need_sheets = 10
-	var/slowdown_bonus = 0.25
+	var/slowdown_bonus = 0.1
 	var/list/material_to_armor_list
 	incompatible_modules = list(/obj/item/mod/module/anomaly_locked/antigrav)
-	complexity = 2
+	complexity = 1
 
 /obj/item/mod/module/armor/Initialize(mapload)
 	. = ..()
@@ -102,10 +102,12 @@
 		armor_module_type = null
 		return
 	if(do_after(user, 2 SECONDS, src))
+		if(!material.use(need_sheets))
+			armor_module_type = null
+			return
 		name = "[armor_module_type] MOD armor"
 		icon_state = "armor-[armor_module_type]"
 		desc = "Завершенный модуль брони для MOD, который защищает от [vocabulary_to_ru(GLOB.armor_rating_genitive_ru, armor_module_type)]."
-		material.use(need_sheets)
 	else
 		armor_module_type = null
 

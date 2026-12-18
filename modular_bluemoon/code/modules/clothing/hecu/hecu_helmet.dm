@@ -7,6 +7,7 @@
 	icon_state = "hecu_helm"
 	item_state = "hecu_helm"
 	mutantrace_variation = STYLE_MUZZLE
+	flash_protect = 1
 	flags_cover = null // Doesn't cover eyes.
 	unique_reskin = list(
 		"Basic" = list(
@@ -33,7 +34,6 @@
 	icon_state = "m38_mask"
 	item_state = "m38_mask"
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/soviet
 	name = "Soviet Gas Mask"
@@ -42,7 +42,6 @@
 	icon_state = "gp5_mask"
 	item_state = "gp5_mask"
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDEHAIR|HIDESNOUT
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/hecu
 	name = "M40 gas mask"

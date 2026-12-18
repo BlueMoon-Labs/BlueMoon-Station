@@ -88,7 +88,6 @@
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "kN" = (
-/obj/machinery/sleeper,
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "lC" = (
@@ -139,7 +138,7 @@
 /area/virtual_domain)
 "rw" = (
 /obj/structure/table/abductor,
-/obj/item/toy/plush{
+/obj/item/toy/plush/abductor{
 	pixel_x = 10;
 	pixel_y = 8
 	},
@@ -224,7 +223,7 @@
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "AG" = (
-/obj/item/shell/server,
+/obj/item/abductor/gizmo,
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "Bj" = (
@@ -272,7 +271,7 @@
 /area/space/virtual_domain)
 "Lz" = (
 /obj/structure/table/abductor,
-/obj/item/melee/baton{
+/obj/item/melee/baton/abductor{
 	desc = "Even aliens can see the use of a good old-fashioned beating stick.";
 	pixel_x = 6;
 	pixel_y = -5
@@ -296,7 +295,7 @@
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "NW" = (
-/obj/structure/server,
+/obj/machinery/abductor/console,
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
 "PB" = (
@@ -989,7 +988,7 @@ pL
 lN
 KX
 KX
-xB
+Rd
 xB
 uD
 ZM
@@ -1026,7 +1025,7 @@ pL
 lN
 KX
 KX
-xB
+Rd
 Ne
 WS
 WS
@@ -1063,7 +1062,7 @@ pL
 lN
 KX
 KX
-xB
+Rd
 Lz
 WS
 WS
@@ -1100,7 +1099,7 @@ pL
 lN
 KX
 KX
-xB
+Rd
 Ne
 WS
 WS
@@ -1137,7 +1136,7 @@ pL
 lN
 KX
 KX
-xB
+Rd
 xB
 uD
 Ub

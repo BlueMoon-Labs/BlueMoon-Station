@@ -29,7 +29,7 @@
 /datum/action/innate/ability/humanoid_customization/proc/change_form()
 	var/mob/living/carbon/human/H = owner
 
-	var/select_alteration = tgui_input_list(owner, "Select what part of your form to alter", "Form Alteration", list("Body Color", "Eye Color","Hair Style", "Genitals", "Tail", "Snout", "Wings", "Markings", "Ears", "Taur body", "Penis", "Testicles", "Vagina", "Penis Length", "Breast Size", "Breast Shape", "Testicles Size", "Butt Size", "Belly Size", "Body Size", "Genital Color", "Horns", "Skin Tone (Non-Mutant)", "Gender & Lewd", "Legs"))
+	var/select_alteration = tgui_input_list(owner, "Select what part of your form to alter", "Form Alteration", list("Body Color", "Eye Color","Hair Style", "Genitals", "Tail", "Snout", "Wings", "Markings", "Ears", "Taur body", "Penis", "Testicles", "Vagina", "Penis Length", "Размер спрайта пениса", "Breast Size", "Breast Shape", "Testicles Size", "Butt Size", "Belly Size", "Body Size", "Genital Color", "Horns", "Skin Tone (Non-Mutant)", "Gender & Lewd", "Legs"))
 
 	if(select_alteration == "Body Color")
 		var/new_color = tgui_input_color(owner, "Choose your skin color:", "Race change","#"+H.dna.features["mcolor"])
@@ -238,6 +238,9 @@
 		H.apply_overlay()
 		H.give_genital(/obj/item/organ/genital/penis)
 
+	else if(select_alteration == "Размер спрайта пениса")
+		change_penis_sprite_size(H)
+
 	else if (select_alteration == "Breast Size")
 		for(var/obj/item/organ/genital/breasts/X in H.internal_organs)
 			qdel(X)
@@ -429,6 +432,51 @@
 			H.update_body()
 
 /// SPLURT EDIT END
+
+/datum/action/innate/ability/humanoid_customization/proc/change_penis_sprite_size(mob/living/carbon/human/H)
+	if(QDELETED(H) || owner != H || !H.client || !H.dna || !IsAvailable(silent = TRUE) || iszombie_infectious(H))
+		return
+	var/obj/item/organ/genital/penis/penis = H.getorganslot(ORGAN_SLOT_PENIS)
+	if(!penis)
+		to_chat(H, span_warning("У вас нет пениса."))
+		return
+
+	var/datum/weakref/penis_ref = WEAKREF(penis)
+	var/dynamic_size = penis.dynamic_size
+	var/feature = "cock_sprite_size"
+	var/current_size = penis.sprite_size
+	var/aroused
+	if(dynamic_size)
+		penis = null
+		var/state = tgui_alert(H, "Для какого состояния изменить размер спрайта?", "Изменение тела", list("Спокойное", "Возбуждённое"))
+		penis = penis_ref.resolve()
+		if(!state || QDELETED(H) || owner != H || !H.client || !H.dna || penis?.owner != H || !penis.dynamic_size)
+			return
+		if(state == "Возбуждённое")
+			aroused = TRUE
+			feature = "cock_erect_sprite_size"
+			current_size = penis.erect_sprite_size
+		else
+			aroused = FALSE
+			feature = "cock_flaccid_sprite_size"
+			current_size = penis.flaccid_sprite_size
+
+	var/list/profile = penis.get_sprite_size_profile(aroused)
+	var/list/size_labels = profile["size_labels"]
+	var/default_size = size_labels[current_size] || COCK_SPRITE_SIZE_AUTO
+	penis = null
+	var/new_size = tgui_input_list(H, "Выберите размер спрайта пениса.", "Изменение тела", profile["options"], default_size)
+	penis = penis_ref.resolve()
+	if(isnull(new_size) || QDELETED(H) || owner != H || !H.client || !H.dna || penis?.owner != H || penis.dynamic_size != dynamic_size || !IsAvailable(silent = TRUE) || iszombie_infectious(H))
+		return
+	profile = penis.get_sprite_size_profile(aroused)
+	if(!(new_size in profile["options"]))
+		return
+
+	H.dna.features[feature] = new_size
+	penis.get_sprite_size_features(H.dna.features)
+	penis.update_appearance()
+	H.update_genitals()
 
 /datum/action/innate/ability/humanoid_customization/proc/apply_hair_style(mob/living/carbon/human/H, new_style, tab)
 	if(owner != H || !IsAvailable() || iszombie_infectious(H))

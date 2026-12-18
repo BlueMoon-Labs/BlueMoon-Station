@@ -26,11 +26,15 @@
 		"Chief Constable",
 		"Chief of Security",
 		"Chief Security Officer",
+		"Commander of Paws",
 		"Commander of the Guard",
 		"Commissioner of Security",
 		"Division Leader",
 		"Head of Slutcurity",
 		"Head of Studcurity",
+		"Paw-Licking Head of Security",
+		"Paw-Slut Head of Security",
+		"Paw Slave Head of Security",
 		"Praetor",
 		"SAARE Commissioner",
 		"Safeguard Manager",
@@ -83,7 +87,7 @@
 	//suit_store = /obj/item/gun/energy/e_gun
 	r_pocket = /obj/item/folder/biscuit/confidential/spare_id_safe_code
 	l_pocket = /obj/item/storage/bag/security
-	backpack_contents = list(/obj/item/storage/box/sec_kit, /obj/item/choice_beacon/hos_new_weapon = 1, /obj/item/modular_computer/tablet/preset/advanced/command)
+	backpack_contents = list(/obj/item/storage/box/sec_kit, /obj/item/choice_beacon/hos_new_weapon = 1, /obj/item/modular_computer/tablet/preset/advanced/command, /obj/item/paper/guides/economy/budget = 1)
 	box = /obj/item/storage/box/survival/command
 	accessory = list(/obj/item/clothing/accessory/permit/special/head_of_sec, /obj/item/clothing/accessory/badge)
 

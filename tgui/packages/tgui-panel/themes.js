@@ -14,12 +14,14 @@ const COLOR_DARK_BG_DARKER = '#171717';
 const COLOR_DARK_TEXT = '#a4bad6';
 */
 /* CIT SPECIFIC DEFINES. */
-const COLOR_DARK_INFO_BUTTONS_BG = "#40628A";
+const COLOR_DARK_INFO_BUTTONS_BG = "#33445A";
+const COLOR_DARK_INFO_BUTTONS_TEXT = "#EDF3FF";
 const COLOR_DARK_BG = "#272727";
 const COLOR_DARK_DARKBG = "#242424";
 const COLOR_DARK_TEXT = "#E0E0E0";
 
-const COLOR_WHITE_INFO_BUTTONS_BG = "#90B3DD";
+const COLOR_WHITE_INFO_BUTTONS_BG = "#C8D7EC";
+const COLOR_WHITE_INFO_BUTTONS_TEXT = "#213650";
 const COLOR_WHITE_BG = "#F0F0F0";
 const COLOR_WHITE_DARKBG = "#E6E6E6";
 const COLOR_WHITE_TEXT = "#000000";
@@ -60,17 +62,17 @@ export const setClientTheme = name => {
       'split.background-color': COLOR_WHITE_BG,
       // Buttons
       'changelog.background-color': COLOR_WHITE_INFO_BUTTONS_BG,
-      'changelog.text-color': COLOR_WHITE_TEXT,
+      'changelog.text-color': COLOR_WHITE_INFO_BUTTONS_TEXT,
       'rules.background-color': COLOR_WHITE_INFO_BUTTONS_BG,
-      'rules.text-color': COLOR_WHITE_TEXT,
+      'rules.text-color': COLOR_WHITE_INFO_BUTTONS_TEXT,
       'wiki.background-color': COLOR_WHITE_INFO_BUTTONS_BG,
-      'wiki.text-color': COLOR_WHITE_TEXT,
+      'wiki.text-color': COLOR_WHITE_INFO_BUTTONS_TEXT,
       'discord.background-color': COLOR_WHITE_INFO_BUTTONS_BG,
-      'discord.text-color': COLOR_WHITE_TEXT,
+      'discord.text-color': COLOR_WHITE_INFO_BUTTONS_TEXT,
       'github.background-color': COLOR_WHITE_INFO_BUTTONS_BG,
-      'github.text-color': COLOR_WHITE_TEXT,
-      'report-issue.background-color': '#EF7F7F',
-      'report-issue.text-color': COLOR_WHITE_TEXT,
+      'github.text-color': COLOR_WHITE_INFO_BUTTONS_TEXT,
+      'report-issue.background-color': '#F2CAD1',
+      'report-issue.text-color': '#672638',
       // Status and verb tabs
       'output.background-color': COLOR_WHITE_BG,
       'output.text-color': COLOR_WHITE_TEXT,
@@ -110,17 +112,17 @@ export const setClientTheme = name => {
       'split.background-color': COLOR_DARK_BG,
       // Buttons
       'changelog.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'changelog.text-color': COLOR_DARK_TEXT,
+      'changelog.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'rules.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'rules.text-color': COLOR_DARK_TEXT,
+      'rules.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'wiki.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'wiki.text-color': COLOR_DARK_TEXT,
+      'wiki.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'discord.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'discord.text-color': COLOR_DARK_TEXT,
+      'discord.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'github.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'github.text-color': COLOR_DARK_TEXT,
-      'report-issue.background-color': '#A92C2C',
-      'report-issue.text-color': COLOR_DARK_TEXT,
+      'github.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
+      'report-issue.background-color': '#633746',
+      'report-issue.text-color': '#FFE3E8',
       // Status and verb tabs
       'output.background-color': COLOR_DARK_BG,
       'output.text-color': COLOR_DARK_TEXT,
@@ -160,17 +162,17 @@ export const setClientTheme = name => {
       'split.background-color': COLOR_DARK_BG,
       // Buttons
       'changelog.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'changelog.text-color': COLOR_DARK_TEXT,
+      'changelog.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'rules.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'rules.text-color': COLOR_DARK_TEXT,
+      'rules.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'wiki.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'wiki.text-color': COLOR_DARK_TEXT,
+      'wiki.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'discord.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'discord.text-color': COLOR_DARK_TEXT,
+      'discord.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
       'github.background-color': COLOR_DARK_INFO_BUTTONS_BG,
-      'github.text-color': COLOR_DARK_TEXT,
-      'report-issue.background-color': '#A92C2C',
-      'report-issue.text-color': COLOR_DARK_TEXT,
+      'github.text-color': COLOR_DARK_INFO_BUTTONS_TEXT,
+      'report-issue.background-color': '#633746',
+      'report-issue.text-color': '#FFE3E8',
       // Status and verb tabs
       'output.background-color': COLOR_DARK_BG,
       'output.text-color': COLOR_DARK_TEXT,

@@ -240,9 +240,6 @@
 */
 /obj/item/transfer_valve/proc/toggle_valve()
 	var/turf/bombturf = get_turf(src)
-	if (bombturf && is_pact_siege_level(bombturf.z))
-		balloon_alert(src.loc, "You cannot detonate this bomb in SIEGE territory!")
-		return
 	if(!valve_open && tank_one && tank_two)
 		valve_open = TRUE
 
@@ -270,7 +267,7 @@
 		var/admin_bomb_message = "Bomb valve opened in [ADMIN_VERBOSEJMP(bombturf)][admin_attachment_message][admin_bomber_message]"
 		add_bomber_message(admin_bomb_message)
 		message_admins(admin_bomb_message, 0, 1)
-		log_game("Bomb valve opened in [AREACOORD(bombturf)][attachment_message][bomber_message]")
+		log_grief("TTV valve opened in [AREACOORD(bombturf)][attachment_message][bomber_message]")
 
 		merge_gases()
 		for(var/i in 1 to 6)

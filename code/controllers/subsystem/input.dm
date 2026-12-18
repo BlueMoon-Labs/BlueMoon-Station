@@ -112,13 +112,12 @@ SUBSYSTEM_DEF(input)
 		var/client/C = clients[i]
 		if(!C)
 			continue
-		var/turf/old_turf = get_turf(C.mob)
+		var/old_z = C.mob?.z
 		var/loop_started = TICK_USAGE
 		C.keyLoop()
 		var/loop_cost_ms = TICK_DELTA_TO_MS(TICK_USAGE - loop_started)
 		if(C && loop_cost_ms >= SLOW_KEYLOOP_MS)
-			var/turf/new_turf = get_turf(C?.mob)
-			note_slow_keyloop(C, loop_cost_ms, old_turf?.z != new_turf?.z)
+			note_slow_keyloop(C, loop_cost_ms, old_z != C.mob?.z)
 
 /// Копит дорогие keyLoop по клиенту и раз в SLOW_KEYLOOP_REPORT_INTERVAL пишет худшего в tick_spikes.log.
 /datum/controller/subsystem/input/proc/note_slow_keyloop(client/slow_client, cost_ms, z_changed = FALSE)

@@ -5,10 +5,10 @@
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/head.dmi'
 	icon_state = "hsc_helmet"
 	item_state = "hsc_helmet"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	actions_types = null
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc
+	rig_superheavy_pull_slowdown = -1
 	name = "HSC security suit"
 	desc = "Cool designed suit for the HSC team."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/suits.dmi'
@@ -18,7 +18,7 @@
 	item_state = "hsc_suit"
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc
 	mutantrace_variation = STYLE_DIGITIGRADE
-	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
+	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc/medical
 	name = "HSC medical unit helmet"

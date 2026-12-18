@@ -34,8 +34,10 @@
 		number += E.bang_protect
 	return number
 
-/mob/living/carbon/is_mouth_covered(head_only = 0, mask_only = 0)
-	if( (!mask_only && head && (head.flags_cover & HEADCOVERSMOUTH)) || (!head_only && wear_mask && (wear_mask.flags_cover & MASKCOVERSMOUTH)) )
+/mob/living/carbon/is_mouth_covered(head_only = 0, mask_only = 0, for_food = FALSE) // Bluemoon EDIT
+	if(!mask_only && (head?.flags_cover & HEADCOVERSMOUTH))
+		return TRUE
+	if(!head_only && (wear_mask?.flags_cover & MASKCOVERSMOUTH) && !(for_food && wear_mask.allows_food))
 		return TRUE
 
 /mob/living/carbon/is_eyes_covered(check_glasses = 1, check_head = 1, check_mask = 1)
@@ -232,6 +234,8 @@
 	for(var/X in internal_organs)
 		var/obj/item/organ/O = X
 		O.emp_act(severity)
+		if(O.organ_flags & ORGAN_SYNTHETIC_EMP)
+			O.schedule_emp_recovery()
 
 /mob/living/carbon/proc/rollback_emp_protection()
 	var/mob/living/carbon/human/H = src
@@ -516,7 +520,7 @@
 
 			if(!(client?.prefs.cit_toggles & NO_AUTO_WAG) && friendly_check)
 				if(S?.can_wag_tail(src) && !dna.species.is_wagging_tail())
-					var/static/list/many_tails = list("tail_human", "tail_lizard", "mam_tail")
+					var/static/list/many_tails = list("tail_lizard", "mam_tail")
 					for(var/T in many_tails)
 						if(S.mutant_bodyparts[T] && dna.features[T] != "None")
 							nextsoundemote = world.time - 10

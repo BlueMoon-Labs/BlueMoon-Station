@@ -20,7 +20,7 @@
 	delivery_icon = "deliverycrate"
 	material_drop = /obj/item/stack/sheet/plasteel
 	material_drop_amount = 5
-	var/obj/item/paper/fluff/jobs/cargo/manifest/manifest
+	var/obj/item/paper/manifest
 
 /obj/structure/closet/crate/Initialize(mapload)
 	. = ..()
@@ -79,7 +79,7 @@
 /obj/structure/closet/crate/open(mob/living/user, force = FALSE)
 	. = ..()
 	if(. && manifest)
-		var/obj/item/paper/fluff/jobs/cargo/manifest/torn_manifest = manifest
+		var/obj/item/paper/torn_manifest = manifest
 		set_manifest(null)
 		to_chat(user, "<span class='notice'>The manifest is torn off [src].</span>")
 		playsound(src, 'sound/items/poster_ripped.ogg', 75, TRUE)
@@ -95,7 +95,7 @@
 /obj/structure/closet/crate/proc/tear_manifest(mob/user)
 	if(!manifest)
 		return
-	var/obj/item/paper/fluff/jobs/cargo/manifest/torn_manifest = manifest
+	var/obj/item/paper/torn_manifest = manifest
 	set_manifest(null)
 	to_chat(user, "<span class='notice'>You tear the manifest off of [src].</span>")
 	playsound(src, 'sound/items/poster_ripped.ogg', 75, TRUE)
@@ -107,7 +107,7 @@
 /// Накладная лежит в contents ящика и умирает вместе с ним от взрыва - ссылка на неё
 /// обязана опускаться сама, иначе open()/tear_manifest() двигали qdel-нутую бумагу
 /// (прод-раунд 10150).
-/obj/structure/closet/crate/proc/set_manifest(obj/item/paper/fluff/jobs/cargo/manifest/new_manifest)
+/obj/structure/closet/crate/proc/set_manifest(obj/item/paper/new_manifest)
 	if(manifest == new_manifest)
 		return
 	if(manifest)
@@ -187,6 +187,9 @@
 	icon = 'icons/obj/storage/freezer.dmi'
 	icon_state = "freezer"
 
+/obj/structure/closet/crate/freezer/update_icon_state()
+	icon_state = "[initial(icon_state)][opened ? "_open" : ""]"
+
 //Snowflake organ freezer code
 //Order is important, since we check source, we need to do the check whenever we have all the organs in the crate
 
@@ -209,7 +212,11 @@
 /obj/structure/closet/crate/freezer/blood
 	name = "blood freezer"
 	desc = "A freezer containing packs of blood."
+	icon = 'icons/obj/crates.dmi'
 	icon_state = "surgery"
+
+/obj/structure/closet/crate/freezer/blood/update_icon_state()
+	icon_state = "[initial(icon_state)][opened ? "open" : ""]"
 
 /obj/structure/closet/crate/freezer/blood/fake
 	should_populate_contents = FALSE
@@ -218,17 +225,18 @@
 	. = ..()
 	new /obj/item/reagent_containers/blood(src)
 	new /obj/item/reagent_containers/blood(src)
+	new /obj/item/reagent_containers/blood/APlus(src)
 	new /obj/item/reagent_containers/blood/AMinus(src)
 	new /obj/item/reagent_containers/blood/BMinus(src)
 	new /obj/item/reagent_containers/blood/BPlus(src)
+	new /obj/item/reagent_containers/blood/ABMinus(src)
+	new /obj/item/reagent_containers/blood/ABPlus(src)
 	new /obj/item/reagent_containers/blood/OMinus(src)
 	new /obj/item/reagent_containers/blood/OPlus(src)
-	new /obj/item/reagent_containers/blood/lizard(src)
 	new /obj/item/reagent_containers/blood/jellyblood(src)
 	new /obj/item/reagent_containers/blood/insect(src)
 	new /obj/item/reagent_containers/blood/synthetics(src)
-	for(var/i in 1 to 3)
-		new /obj/item/reagent_containers/blood/random(src)
+	new /obj/item/reagent_containers/blood/random(src)
 
 /obj/structure/closet/crate/freezer/surplus_limbs
 	name = "surplus prosthetic limbs"

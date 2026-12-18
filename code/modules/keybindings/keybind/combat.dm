@@ -1,9 +1,9 @@
 /datum/keybinding/living/toggle_combat_mode
 	hotkey_keys = list("C")
 	name = "toggle_combat_mode"
-	full_name = "Toggle combat mode"
+	full_name = "Переключить боевой режим"
 	category = CATEGORY_COMBAT
-	description = "Toggles whether or not you're in combat mode."
+	description = "Включает или выключает боевой режим."
 
 /datum/keybinding/living/toggle_combat_mode/down(client/user)
 	SEND_SIGNAL(user.mob, COMSIG_TOGGLE_COMBAT_MODE)
@@ -12,9 +12,9 @@
 /datum/keybinding/living/active_block
 	hotkey_keys = list("Northwest", "F") // HOME
 	name = "active_block"
-	full_name = "Block (Hold)"
+	full_name = "Блок (удерживать)"
 	category = CATEGORY_COMBAT
-	description = "Hold down to actively block with your currently in-hand object."
+	description = "Удерживайте, чтобы отражать атаки предметом из рук (учитывается направление)"
 
 /datum/keybinding/living/active_block/down(client/user)
 	var/mob/living/L = user.mob
@@ -28,9 +28,9 @@
 /datum/keybinding/living/active_block_toggle
 	hotkey_keys = list("Unbound")
 	name = "active_block_toggle"
-	full_name = "Block (Toggle)"
+	full_name = "Блок (переключатель)"
 	category = CATEGORY_COMBAT
-	description = "Toggles active blocking system using currenet in hand object, or any found object if applicable."
+	description = "Включает или выключает активную блокировку предметом в руке (или другим найденным предметом)."
 
 /datum/keybinding/living/active_block_toggle/down(client/user)
 	var/mob/living/L = user.mob
@@ -40,9 +40,9 @@
 /datum/keybinding/living/active_parry
 	hotkey_keys = list("Insert", "G")
 	name = "active_parry"
-	full_name = "Parry"
+	full_name = "Парирование"
 	category = CATEGORY_COMBAT
-	description = "Press to initiate a parry sequence with your currently in-hand object."
+	description = "Нажмите, чтобы начать парирование (предметом, стилем боя или без оружия)"
 
 /datum/keybinding/living/active_parry/down(client/user)
 	var/mob/living/L = user.mob

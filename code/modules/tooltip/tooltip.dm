@@ -86,6 +86,8 @@ Notes:
 
 	showing = 1
 
+	if(title)
+		title = html_encode(html_decode(title))
 	if (title && content)
 		title = "<h1>[title]</h1>"
 		content = "<p>[content]</p>"

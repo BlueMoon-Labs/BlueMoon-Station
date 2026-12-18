@@ -15,8 +15,17 @@ import {
   Tabs,
 } from '../components';
 import { Window } from '../layouts';
+import { sanitizeHtml } from '../sanitize';
+import { FlavorText } from './common/FlavorText';
 import { LoginInfo } from './common/LoginInfo';
 import { LoginScreen } from './common/LoginScreen';
+
+const RECORD_MARKUP = {
+  ALLOWED_TAGS: ['b', 'br', 'strong', 'u'],
+  ALLOWED_ATTR: [],
+  ALLOW_ARIA_ATTR: false,
+  ALLOW_DATA_ATTR: false,
+};
 
 const CRIMINAL_STATUSES = [
   { value: 'Ничего', label: 'Ничего', icon: 'file', color: 'label' },
@@ -84,7 +93,7 @@ export const SecurityRecords = (properties) => {
         <LoginInfo />
         <TempNotice />
         <NavigationTabs />
-        <Section flexGrow="1">
+        <Section style={{ flexGrow: 1 }}>
           {body}
         </Section>
       </Window.Content>
@@ -328,7 +337,7 @@ const PageAllLogs = (_properties) => {
                 <Box
                   as="span"
                   color="label"
-                  dangerouslySetInnerHTML={{ __html: entry.text }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.text, RECORD_MARKUP) }}
                 />
               </Box>
             ))}
@@ -597,11 +606,11 @@ const ViewSecurity = (_properties) => {
         <Box mt="0.75rem">
           <LabeledList>
             <LabeledList.Item label="Заметки">
-              {security.notes}
+              <FlavorText html={security.notes} />
               <Button
                 icon="pen"
                 ml="0.5rem"
-                onClick={() => act('edit_field', { field: 'notes', value: security.notes })}
+                onClick={() => act('edit_field', { field: 'notes' })}
               />
             </LabeledList.Item>
           </LabeledList>
@@ -878,7 +887,7 @@ const ActionLogs = (_properties) => {
               py="0.15rem"
               color="label"
               fontSize="0.85rem"
-              dangerouslySetInnerHTML={{ __html: log }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(log, RECORD_MARKUP) }}
             />
           ))}
         </Box>
@@ -922,7 +931,7 @@ const CommentsSection = (_properties) => {
               <>
                 <Box
                   fontSize="0.85rem"
-                  dangerouslySetInnerHTML={{ __html: comment.text }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(comment.text, RECORD_MARKUP) }}
                 />
                 <Button
                   icon="trash"

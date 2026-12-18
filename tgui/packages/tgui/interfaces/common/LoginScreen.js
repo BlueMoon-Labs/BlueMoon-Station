@@ -34,7 +34,7 @@ export const LoginScreen = (_properties) => {
     isAdmin,
   } = data;
   return (
-    <Section title="Welcome" fill>
+    <Section title="Добро пожаловать" fill>
       <Flex height="100%" align="center" justify="center">
         <Flex.Item textAlign="center" mt="-2rem">
           <Box fontSize="1.5rem" bold>
@@ -44,7 +44,7 @@ export const LoginScreen = (_properties) => {
               size={3}
               mr="1rem"
             />
-            Guest
+            Гость
           </Box>
           <Box color="label" my="1rem">
             ID:
@@ -58,7 +58,7 @@ export const LoginScreen = (_properties) => {
           <Button
             icon="sign-in-alt"
             disabled={!loginState.id}
-            content="Login"
+            content="Войти"
             onClick={() => act('login_login', {
               login_type: 1,
             })}
@@ -66,7 +66,7 @@ export const LoginScreen = (_properties) => {
           {!!isAI && (
             <Button
               icon="sign-in-alt"
-              content="Login as AI"
+              content="Войти как ИИ"
               onClick={() => act('login_login', {
                 login_type: 2,
               })}
@@ -75,7 +75,7 @@ export const LoginScreen = (_properties) => {
           {!!isRobot && (
             <Button
               icon="sign-in-alt"
-              content="Login as Cyborg"
+              content="Войти как киборг"
               onClick={() => act('login_login', {
                 login_type: 3,
               })}
@@ -84,7 +84,7 @@ export const LoginScreen = (_properties) => {
           {!!isAdmin && (
             <Button
               icon="sign-in-alt"
-              content="CentComm Secure Login"
+              content="Безопасный вход ЦК"
               onClick={() => act('login_login', {
                 login_type: 4,
               })}

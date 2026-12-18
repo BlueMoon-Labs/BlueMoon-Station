@@ -299,13 +299,13 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/wizard
 	name = "battlemage armour"
-	desc = "Not all wizards are afraid of getting up close and personal."
+	desc = "Not all wizards are afraid of getting up close and personal. Enchanted fastenings hold a spellbook or wand close at hand."
 	icon_state = "battlemage"
 	item_state = "battlemage"
 	tail_state = "wizard_battle"
 	recharge_rate = 0.1
-	max_charges = 15
-	current_charges = 15
+	max_charges = 9
+	current_charges = 9
 	shield_state = "shield-red"
 	alternate_screams = SPASEMAR_SCREAMS // BLUEMOON CHANGE
 	min_cold_protection_temperature = ARMOR_MIN_TEMP_PROTECT
@@ -314,7 +314,7 @@
 	armor_type = /datum/armor/wizard_suit
 	slowdown = 0
 	resistance_flags = FIRE_PROOF | ACID_PROOF
-	allowed = list(/obj/item/teleportation_scroll, /obj/item/tank/internals)
+	allowed = list(/obj/item/teleportation_scroll, /obj/item/tank/internals, /obj/item/spellbook, /obj/item/gun/magic/wand)
 	var/magic_flags = SPELL_WIZARD_ROBE|SPELL_CULT_ARMOR
 
 
@@ -342,19 +342,3 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/wizard/attack_self(mob/user)
 	return
-
-/obj/item/wizard_armour_charge
-	name = "battlemage shield charges"
-	desc = "A powerful rune that will increase the number of hits a suit of battlemage armour can take before failing.."
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "electricity2"
-
-/obj/item/wizard_armour_charge/afterattack(obj/item/clothing/suit/space/hardsuit/shielded/wizard/W, mob/user)
-	. = ..()
-	if(!istype(W))
-		to_chat(user, "<span class='warning'>The rune can only be used on battlemage armour!</span>")
-		return
-	var/datum/component/shielded/S = GetComponent(/datum/component/shielded)
-	S.adjust_charges(8)
-	to_chat(user, "<span class='notice'>You charge \the [W]. It can now absorb [S.charges] hits.</span>")
-	qdel(src)

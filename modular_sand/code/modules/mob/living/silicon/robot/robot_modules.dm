@@ -72,9 +72,11 @@
 	hat_offset = INFINITY
 	canDispose = TRUE
 
-/obj/item/robot_module/syndicatejack/be_transformed_to(obj/item/robot_module/old_module)
-	var/mob/living/silicon/robot/R = loc
-	var/static/list/syndicatejack_icons = sort_list(list(
+/proc/borg_syndicate_skin_profiles()
+	var/static/list/profiles
+	if(profiles)
+		return profiles
+	var/list/previews = list(
 		"Saboteur" = image(icon = 'icons/mob/robots.dmi', icon_state = "synd_engi"),
 		"Medical" = image(icon = 'icons/mob/robots.dmi', icon_state = "synd_medical"),
 		"Assault" = image(icon = 'icons/mob/robots.dmi', icon_state = "synd_sec"),
@@ -98,114 +100,51 @@
 		"Dullahan (Taur)" = image(icon = 'modular_bluemoon/icons/mob/robot/dullahan_taur.dmi', icon_state = "dullahantaurninja"),
 		"Syndicate" = image(icon = 'modular_splurt/icons/mob/widerobot_synd.dmi', icon_state = "syndihounddark"),
 		"K9-Dark" = image(icon = 'modular_citadel/icons/mob/widerobot.dmi', icon_state = "k9dark")
-		))
+	)
+	profiles = list()
+	for(var/skin_name in previews)
+		var/image/preview = previews[skin_name]
+		var/list/profile = list("preview" = preview, "cyborg_base_icon" = preview.icon_state, "cyborg_icon_override" = preview.icon)
+		profiles[skin_name] = profile
+		switch(skin_name)
+			if("Meka Ninja", "FMeka Ninja", "K4 Ninja", "MMeka Ninja")
+				profile["hasrest"] = TRUE
+			if("Drakemech")
+				profile["cyborg_base_icon"] = "drake"
+				profile["sleeper_overlay"] = "drakesecsleeper"
+				profile["hat_offset"] = DRAKE_HAT_OFFSET
+				profile["hasrest"] = TRUE
+				profile["dogborg"] = TRUE
+				profile["drakerest"] = TRUE
+			if("Meka", "M-Meka", "F-Meka", "K4T", "Dullahan")
+				profile["hat_offset"] = TALL_HAT_OFFSET
+				profile["hasrest"] = TRUE
+			if("Dullahan (Taur)")
+				profile["hat_offset"] = DULLAHAN_TAUR_HAT_OFFSET
+				profile["has_snowflake_deadsprite"] = TRUE
+				profile["hasrest"] = TRUE
+			if("Syndicate", "K9-Dark")
+				profile["hat_offset"] = HOUND_HAT_OFFSET
+				profile["hasrest"] = TRUE
+				profile["dogborg"] = TRUE
+				if(skin_name == "K9-Dark")
+					profile["sleeper_overlay"] = "k9darksleeper"
+	return profiles
+
+/obj/item/robot_module/syndicatejack/be_transformed_to(obj/item/robot_module/old_module)
+	var/mob/living/silicon/robot/R = loc
+	var/list/profiles = borg_syndicate_skin_profiles()
+	var/static/list/syndicatejack_icons
+	if(!syndicatejack_icons)
+		syndicatejack_icons = get_borg_skin_preview_icons(profiles)
 	var/list/selectable_syndicatejack_icons = get_selectable_borg_icons(syndicatejack_icons, R.client)
 	var/syndiejack_icon = show_radial_menu(R, R , selectable_syndicatejack_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), R), radius = 42, require_near = TRUE)
 	if(!syndiejack_icon)
 		return FALSE
 	if(apply_donator_borg_icon(syndiejack_icon, R.client))
 		return ..()
-	switch(syndiejack_icon)
-		if("Saboteur")
-			cyborg_base_icon = "synd_engi"
-			cyborg_icon_override = 'icons/mob/robots.dmi'
-		if("Medical")
-			cyborg_base_icon = "synd_medical"
-			cyborg_icon_override = 'icons/mob/robots.dmi'
-		if("Assault")
-			cyborg_base_icon = "synd_sec"
-			cyborg_icon_override = 'icons/mob/robots.dmi'
-		if("MissM") // SPLURT Addon (Skyrat Port)
-			cyborg_base_icon = "missm_syndie"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("Heavy") // SPLURT Addon (Skyrat Port)
-			cyborg_base_icon = "syndieheavy"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("Spider") // SPLURT Addon (Skyrat Port)
-			cyborg_base_icon = "spidersyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("Chesty") // SPLURT Addon (Skyrat Port)
-			cyborg_base_icon = "chesty"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("RoboMaid") // SPLURT Addon (Old Skyrat Port)
-			cyborg_base_icon = "robomaid_synd"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("BootyNukie") // SPLURT Addon (Hyper Port)
-			cyborg_base_icon = "bootynukie"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("BootyGorlex") // SPLURT Addon (Hyper Port)
-			cyborg_base_icon = "bootygorlex"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots.dmi'
-		if("Meka Ninja") //Krashly Request
-			cyborg_base_icon = "mekaninja"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hasrest = TRUE
-		if("FMeka Ninja") //Lyoll Request (Skyrat Port)
-			cyborg_base_icon = "fmekaninja"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hasrest = TRUE
-		if("K4 Ninja") //Lyoll Request (Skyrat Port)
-			cyborg_base_icon = "k4tninja"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hasrest = TRUE
-		if("MMeka Ninja") //Lyoll Request (Skyrat Port)
-			cyborg_base_icon = "mmekaninja"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hasrest = TRUE
-		if("Drakemech") //DarkSer request by Gardelin0
-			cyborg_base_icon = "drake"
-			cyborg_icon_override = 'modular_sand/icons/mob/cyborg/drakemech.dmi'
-			sleeper_overlay = "drakesecsleeper"
-			hat_offset = DRAKE_HAT_OFFSET
-			hasrest = TRUE
-			dogborg = TRUE
-			drakerest = TRUE
-		if("Meka")
-			cyborg_base_icon = "mekasyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hat_offset = TALL_HAT_OFFSET
-			hasrest = TRUE
-		if("M-Meka")
-			cyborg_base_icon = "mmekasyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hat_offset = TALL_HAT_OFFSET
-			hasrest = TRUE
-		if("F-Meka")
-			cyborg_base_icon = "fmekasyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hat_offset = TALL_HAT_OFFSET
-			hasrest = TRUE
-		if("K4T")
-			cyborg_base_icon = "k4tsyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hat_offset = TALL_HAT_OFFSET
-			hasrest = TRUE
-		if("Dullahan")
-			cyborg_base_icon = "dullahansyndi"
-			cyborg_icon_override = 'modular_splurt/icons/mob/robots_32x64.dmi'
-			hat_offset = TALL_HAT_OFFSET
-			hasrest = TRUE
-		if("Dullahan (Taur)")
-			cyborg_base_icon = "dullahantaurninja"
-			cyborg_icon_override = 'modular_bluemoon/icons/mob/robot/dullahan_taur.dmi'
-			hat_offset = DULLAHAN_TAUR_HAT_OFFSET
-			has_snowflake_deadsprite = TRUE
-			hasrest = TRUE
-		if("Syndicate") 
-			cyborg_base_icon = "syndihounddark"
-			cyborg_icon_override = 'modular_splurt/icons/mob/widerobot_synd.dmi'
-			hat_offset = HOUND_HAT_OFFSET
-			hasrest = TRUE
-			dogborg = TRUE
-		if("K9-Dark")
-			cyborg_base_icon = "k9dark"
-			sleeper_overlay = "k9darksleeper"
-			cyborg_icon_override = 'modular_citadel/icons/mob/widerobot.dmi'
-			hat_offset = HOUND_HAT_OFFSET
-			hasrest = TRUE
-			dogborg = TRUE
-		else
-			return FALSE
+	if(!apply_borg_skin_profile(profiles[syndiejack_icon]))
+		return FALSE
 	return ..()
 
 /obj/item/robot_module/syndicatejack/rebuild_modules()

@@ -154,31 +154,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (!asset_cache_job)
 			return
 
-	// Tgui Topic middleware — exempt from rate limiting.
-	// tgui messages (ready, ping, UI interactions) must not be dropped
-	// during connection burst when many asset/stat topics fire at once.
-	var/log_tgui_ingress = href_list["tgui"] && CONFIG_GET(flag/emergency_tgui_logging) \
-		&& TGUI_LOGGED_MESSAGE_TYPE(href_list["type"])
-	if(log_tgui_ingress)
-		var/topic_type = href_list["type"]
-		var/window_id = href_list["window_id"]
-		var/payload_len = length(href_list["payload"])
-		var/href_preview = href
-		if(length(href_preview) > 256)
-			href_preview = "[copytext(href_preview, 1, 257)]..."
-		log_tgui(src,
-			"ingress usr=[usr] usr_eq_mob=[usr == mob] type=[topic_type] window_id=[window_id] payload_len=[payload_len] href=[href_preview]",
-			context = "client/Topic")
+	// TGUI has its own admission checks before logging and decoding, with
+	// independent budgets for control messages, actions and payload chunks.
 	if(tgui_Topic(href_list))
 		record_slow_topic(ckey, topic_started, topic_started_time, href, "tgui")
-		return
-
-	if(href_list["legacy_zoom_set"])
-		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
-		return
-
-	if(href_list["statbrowser_zoom_save"])
-		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
 		return
 
 	// Rate limiting
@@ -213,11 +192,23 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		if (topiclimiter[SECOND_COUNT] > stl)
 			to_chat(src, "<span class='danger'>Your previous action was ignored because you've done too many in a second</span>")
 			return
+
+	if(href_list["legacy_zoom_set"])
+		set_ui_zoom(href_list["legacy_zoom_key"], text2num(href_list["legacy_zoom_value"]))
+		return
+
+	if(href_list["statbrowser_zoom_save"])
+		set_ui_zoom("statbrowser", text2num(href_list["zoom_value"]))
+		return
+
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["statbrowser_pick_color"])
 		var/color_key = href_list["statbrowser_pick_color"]
-		var/static/list/color_keys = list("--bg-primary", "--bg-secondary", "--text-primary", "--text-secondary", "--text-muted", "--accent", "--border", "--health-good", "--health-warn", "--health-bad")
+		var/static/list/color_keys = list(
+			"--bg-primary", "--bg-secondary", "--text-primary", "--text-secondary", "--text-muted", "--accent", "--border", "--health-good", "--health-warn", "--health-bad",
+			"--emote-button-bg", "--emote-button-hover", "--emote-button-text", "--emote-button-border", "--emote-button-custom-bg", "--emote-button-me-bg", "--emote-accent",
+		)
 		if(!(color_key in color_keys))
 			return
 		var/new_color = tgui_input_color(src, "Выберите цвет оформления панели.", "Цвет панели", href_list["color"])
@@ -236,6 +227,13 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
 
 	last_activity = world.time
+
+	var/emote_action = href_list["statpanel_emotes"]
+	if(emote_action)
+		if(statbrowser_ready && prefs)
+			if(emote_action == "emotes/resetOrder" || (text2num(href_list["slot"]) == prefs.default_slot && (stat_tab == STATPANEL_EMOTES_TAB || emote_action == "emotes/setSync")))
+				tgui_panel?.emotes_handle_stat_action(href_list)
+		return
 
 	//byond bug ID:2256651
 	if (asset_cache_job && (asset_cache_job in completed_asset_jobs))
@@ -293,7 +291,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	switch(href_list["action"])
 		if("openLink")
-			src << link(href_list["link"])
+			var/url = href_list["link"]
+			if(is_browser_web_link(url))
+				src << link(url)
 	if (hsrc)
 		var/datum/real_src = hsrc
 		if(QDELETED(real_src))
@@ -394,7 +394,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		update_listed_turf_watch(T)
 		mark_listed_turf_dirty()
 		return
-	if(old_listed)
+	if(old_listed && old_listed.name != T?.name)
 		panel_tabs -= old_listed.name
 	mob.listed_turf = T
 	update_listed_turf_watch(T)
@@ -406,13 +406,24 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	listed_turf_dirty = !!T
 	listed_turf_icon_refresh_pending = FALSE
 
-/client/proc/open_listed_turf(turf/T)
+/client/proc/list_turf_from_alt_click(turf/target, atom/clicked)
+	var/mode = prefs ? prefs.alt_click_turf_mode : ALT_CLICK_TURF_ALWAYS
+	var/switch_tab = mode == ALT_CLICK_TURF_ALWAYS || (mode == ALT_CLICK_TURF_ONLY && clicked == target)
+	open_listed_turf(target, switch_tab)
+
+/client/proc/open_listed_turf(turf/T, switch_tab = TRUE)
 	if(!mob || !T)
+		return
+	var/turf/current_turf = mob.listed_turf
+	// Фоновый просмотр не заменяет тайл, вкладка которого открыта у игрока.
+	if(!switch_tab && current_turf && current_turf != T && stat_tab == current_turf.name)
 		return
 	set_listed_turf(T)
 	if(!statbrowser_ready)
+		listed_turf_switch_pending = switch_tab
 		return
-	src << output("[url_encode(json_encode(T.name))];", "statbrowser:create_listedturf")
+	listed_turf_switch_pending = FALSE
+	src << output("[url_encode(json_encode(T.name))];[switch_tab ? 1 : 0]", "statbrowser:create_listedturf")
 	SSstatpanels.refresh_listed_turf(src, force_send = TRUE)
 
 /client/proc/clear_listed_turf(send_output = TRUE)
@@ -430,6 +441,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	listed_turf_dirty = FALSE
 	listed_turf_dirty_at = 0
 	listed_turf_icon_refresh_pending = FALSE
+	listed_turf_switch_pending = FALSE
 	if(send_output && statbrowser_ready)
 		src << output("", "statbrowser:remove_listedturf")
 
@@ -524,7 +536,6 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 /client/New(TopicData)
 	last_activity = world.time
-	world.SetConfig("APP/admin", ckey, "role=admin")
 	var/tdata = TopicData //save this for later use
 	TopicData = null							//Prevent calls to client.Topic from connect
 
@@ -575,15 +586,10 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	//Admin Authorisation
 	var/connecting_admin = FALSE //because de-admined admins connecting should be treated like admins.
 	holder = GLOB.admin_datums[ckey]
-	var/debug_tools_allowed = FALSE			//CITADEL EDIT
 	if(holder)
 		connecting_admin = TRUE
 		GLOB.admins |= src
 		holder.owner = src
-		//CITADEL EDIT
-		if(check_rights_for(src, R_DEBUG))
-			debug_tools_allowed = TRUE
-		//END CITADEL EDIT
 		if(prefs.deadmin & DEADMIN_ONLOGIN)
 			holder.auto_deadmin()
 	else if(GLOB.deadmins[ckey])
@@ -600,17 +606,12 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 				to_chat(world, "Autoadmin rank not found")
 			else
 				new /datum/admins(autorank, ckey)
-	//CITADEL EDIT
-	if(check_rights_for(src, R_DEBUG))	//check if autoadmin gave us it
-		debug_tools_allowed = TRUE
-	if(!debug_tools_allowed)
-		world.SetConfig("APP/admin", ckey, null)
-	//END CITADEL EDIT
 	if(CONFIG_GET(flag/enable_localhost_rank) && !connecting_admin)
 		var/localhost_addresses = list("127.0.0.1", "::1")
 		if(isnull(address) || (address in localhost_addresses))
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
+	sync_admin_debug_access()
 
 	// tgui-снимок может существовать без старого HTML-отчёта (и наоборот).
 	if(fexists(roundend_report_file()) || fexists(roundend_report_tgui_file()))
@@ -764,8 +765,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 
 	if(holder)
 		add_admin_verbs()
+		var/datum/admins/memo_holder = holder
 		var/admin_memo_note = get_message_output("memo")
-		if(admin_memo_note)
+		if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)
 			to_chat(src, admin_memo_note)
 		adminGreet()
 
@@ -781,8 +783,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 				send2tgs_adminless_only("New-user", "[key_name(src)] is connecting for the first time!")
 	else if (isnum(cached_player_age) && cached_player_age < nnpa)
 		message_admins("New user: [key_name_admin(src)] just connected with an age of [cached_player_age] day[(player_age==1?"":"s")]")
-	if(CONFIG_GET(flag/use_account_age_for_jobs) && account_age >= 0)
-		player_age = account_age
+	apply_job_age(player_age)
 	if(account_age >= 0 && account_age < nnpa)
 		message_admins("[key_name_admin(src)] (IP: [address], ID: [computer_id]) is a new BYOND account [account_age] day[(account_age==1?"":"s")] old, created on [account_join_date].")
 		if (CONFIG_GET(flag/irc_first_connection_alert))
@@ -932,7 +933,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	if(!window_key)
 		return ""
 
-	var/key_json = json_encode("[window_key]")
+	// JSON-строка внутри HTML не должна закрывать тег script.
+	var/key_json = replacetextEx(json_encode("[window_key]"), "<", "\\u003c")
 	var/topic_base_json = json_encode("?src=_legacybrowser_;legacy_zoom_set=1")
 	var/initial_zoom = get_ui_zoom(window_key)
 	return {"
@@ -1188,9 +1190,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	// Отложенные одиночные записи префов ждут таймера склейки. Игрок уходит - дописываем
 	// их сейчас: датум префов переживёт логаут и таймер бы отработал, но настройка,
 	// изменённая в последние секунды, иначе доедет до диска только если сервер доживёт до
-	// срабатывания. Буфер уходит в журнал без открытия savefile, открытый savefile закрываем.
-	prefs?.flush_single_prefs()
-	prefs?.release_savefile()
+	// срабатывания.
+	prefs?.flush_single_prefs(TRUE)
 	// Tear down listed-turf signals and any queued icon work so we don't leak refs through the signal subsystem.
 	if(listed_turf_watched || mob?.listed_turf)
 		clear_listed_turf(send_output = FALSE)
@@ -1352,6 +1353,12 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	parts += "моб [mob ? "[mob.type]" : "нет"]"
 	parts += "инициатор: [disconnect_reason || "клиент/сеть"]"
 	return parts.Join(" | ")
+
+// После переноса первый вход на сервер может быть раньше регистрации нового аккаунта BYOND.
+/client/proc/apply_job_age(server_days)
+	player_age = server_days
+	if(CONFIG_GET(flag/use_account_age_for_jobs) && account_age >= 0)
+		player_age = max(server_days, account_age)
 
 /client/proc/set_client_age_from_db(connectiontopic)
 	if (IsGuestKey(src.key))
@@ -1815,7 +1822,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	spawn (10) //removing this spawn causes all clients to not get verbs.
 
 		//load info on what assets the client has
-		src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
+		var/validator = replacetext(file2text('code/modules/asset_cache/validate_assets.html'), "%ASSET_CACHE_PRELOAD_MAX_LENGTH%", "[ASSET_CACHE_PRELOAD_MAX_LENGTH]")
+		src << browse(validator, "window=asset_cache_browser")
 
 		// Предзагрузка ассетов ждёт статпанель: очередь browse() у клиента одна, и мегабайты
 		// перед statbrowser.html держат игрока на "Downloading resources".
@@ -1992,8 +2000,9 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	// Fallback for clients where Panel-Ready bridge callback is delayed/missing.
 	statbrowser_ready = TRUE
 	init_verbs()
+	tgui_panel?.emotes_send_sync_state()
 	if(mob?.listed_turf)
-		open_listed_turf(mob.listed_turf)
+		open_listed_turf(mob.listed_turf, switch_tab = listed_turf_switch_pending)
 
 //increment progress for an unlockable loadout item
 /client/proc/increment_progress(key, amount)

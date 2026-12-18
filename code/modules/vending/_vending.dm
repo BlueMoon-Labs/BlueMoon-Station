@@ -1207,6 +1207,10 @@ GLOBAL_LIST_EMPTY(vending_products)
 			price_to_use = 0 //returned items are free
 
 		if(price_to_use)
+			if(!econ_amount_valid(price_to_use))
+				say("Некорректная цена товара. Покупка невозможна.")
+				vend_ready = TRUE
+				return
 			if(!account?.has_money(price_to_use) || account.state == ACCOUNT_FROZEN)
 				say(account?.state == ACCOUNT_FROZEN ? "Счёт заморожен финансовым аудитом, покупка невозможна." : "Недостаточно средств для покупки [R.name].")
 				flick(icon_deny,src)

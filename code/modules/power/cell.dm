@@ -362,7 +362,8 @@
 	maxcharge = 30000
 	custom_materials = list(/datum/material/glass=1000)
 	rating = 100
-	chargerate = 30000
+	chargerate = 10000
+	self_recharge = 1
 
 /obj/item/stock_parts/cell/infinite/use()
 	return TRUE
@@ -401,6 +402,13 @@
 	rating = 5 //self-recharge makes these desirable
 	self_recharge = 1 // Infused slime cores self-recharge, over time
 	chargerate = 500
+
+/obj/item/stock_parts/cell/high/slime/hypercharged
+	name = "hypercharged slime core"
+	desc = "A charged yellow slime extract, infused with even more plasma. It almost hurts to touch."
+	rating = 7
+	maxcharge = 50000
+	chargerate = 250
 
 /obj/item/stock_parts/cell/emproof
 	name = "\improper EMP-proof cell"
@@ -481,3 +489,29 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	has_charge_overlay = FALSE
 	charging_icon = null
+
+/obj/item/stock_parts/cell/vortex
+	name = "vortex power cell"
+	desc = "A rechargeable transdimensional power cell."
+	icon = 'modular_sand/icons/obj/power.dmi'
+	icon_state = "vortexcell"
+	maxcharge = 60000
+	custom_materials = list(/datum/material/glass=600)
+	chargerate = 1500 //Recharges slowly.
+	self_recharge = 1
+	rating = 6
+
+/obj/item/stock_parts/cell/vortex/empty
+	start_charged = FALSE
+
+/obj/item/stock_parts/cell/bluespacereactor
+	name = "bluespace reactor power cell"
+	desc = "A self charging transdimensional power cell, houses a miniature reactor within its bluespace power pocket. Suffers in terms of capacity as a result and radiates while working."
+	icon_state = "bsreactorcell"
+	maxcharge = 20000
+	custom_materials = list(/datum/material/glass=600)
+	chargerate = 1000
+	rating = 5
+	self_recharge = 1
+	cell_is_radioactive = TRUE
+	rad_strength = 29

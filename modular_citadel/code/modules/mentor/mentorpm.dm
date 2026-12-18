@@ -16,6 +16,10 @@
 
 
 //takes input from cmd_mentor_pm_context, cmd_Mentor_pm_panel or /client/Topic and sends them a PM.
+/// At least one party must be a mentor; mentors can opt out of incoming mentor PMs.
+/proc/mentor_pm_allowed(sender_is_mentor, recipient_is_mentor, recipient_dementored)
+	return (sender_is_mentor || recipient_is_mentor) && !(recipient_is_mentor && recipient_dementored)
+
 //Fetching a message if needed. src is the sender and C is the target client
 /client/proc/cmd_mentor_pm(whom, msg)
 	var/client/C
@@ -31,6 +35,9 @@
 		else		mentorhelp(msg)	//Mentor we are replying to left. Mentorhelp instead(check below)
 		return
 
+	if(!mentor_pm_allowed(is_mentor(), C.is_mentor(), C.dementored))
+		to_chat(src, span_warning("Получатель недоступен для менторских сообщений. Сообщение не отправлено."))
+		return
 	if(is_mentor(whom))
 		to_chat(mentor_traffic_recipients(), "<span class='mentornotice'><font color='purple'>[src] has started replying to [whom]'s mhelp.</font></span>")
 
@@ -51,9 +58,10 @@
 				mentorhelp(msg)	//Mentor we are replying to has vanished, Mentorhelp instead (how the fuck does this work?let's hope it works,shrug)
 				return
 
-		// Neither party is a mentor, they shouldn't be PMing!
-		if (!C.is_mentor() && !is_mentor())
-			return
+	// The input can sleep while either party loses staff access or opts out.
+	if(!mentor_pm_allowed(is_mentor(), C.is_mentor(), C.dementored))
+		to_chat(src, span_warning("Получатель недоступен для менторских сообщений. Сообщение не отправлено."))
+		return
 
 	msg = sanitize(copytext_char(msg, 1, MAX_MESSAGE_LEN))
 	if(!msg)

@@ -176,6 +176,7 @@
 		"Red Panda" = /mob/living/simple_animal/pet/redpanda,
 		"Possum" = /mob/living/simple_animal/opossum)
 	var/pet_name
+	var/allow_custom_pet_name = TRUE
 
 /obj/item/choice_beacon/pet/generate_display_names()
 	return pets
@@ -196,7 +197,8 @@
 	return carrier
 
 /obj/item/choice_beacon/pet/spawn_option(atom/choice,mob/living/M)
-	pet_name = input(M, "Как бы вы хотели назвать питомца? (оставьте пустым для имени по-умолчанию)", "Кличка Питомца")
+	if(allow_custom_pet_name)
+		pet_name = input(M, "Как бы вы хотели назвать питомца? (оставьте пустым для имени по-умолчанию)", "Кличка Питомца")
 	..()
 
 //choice boxes (they just open in your hand instead of making a pod)

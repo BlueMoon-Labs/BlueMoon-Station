@@ -120,7 +120,7 @@
 
 /datum/gear/suit/invisijacket
 	name = "invisifiber jacket"
-	description = "A jacket made of transparent fibers, often used with reinforcement kits."
+	description = "Куртка из прозрачных волокон, часто используется с комплектами усиления."
 	path = /obj/item/clothing/suit/invisijacket
 	subcategory = LOADOUT_SUBCATEGORY_SUIT_JACKETS
 

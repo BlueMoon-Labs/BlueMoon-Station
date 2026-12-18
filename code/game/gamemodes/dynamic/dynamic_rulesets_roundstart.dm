@@ -102,10 +102,10 @@
 	name = "Heretics"
 	antag_flag = ROLE_HERETIC
 	antag_datum = /datum/antagonist/heretic
-	protected_roles = list("Vanguard Operative", "Prisoner", "NanoTrasen Representative", "Internal Affairs Agent", "Security Officer", "Blueshield", "Peacekeeper", "Brig Physician", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director") //BLUEMOON CHANGES
+	protected_roles = list("Vanguard Operative", "Prisoner", "NanoTrasen Representative", "Internal Affairs Agent", "Security Officer", "Blueshield", "Peacekeeper", "Brig Physician", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Chaplain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director") //BLUEMOON CHANGES
 	restricted_roles = list("AI", "Cyborg", "Positronic Brain")
 	required_candidates = 1
-	weight = 16
+	weight = 20
 	cost = 12
 	scaling_cost = 9
 	intensity = 15
@@ -113,9 +113,8 @@
 	requirements = list(101,10,10,10,10,10,10,10,10,10)
 	antag_cap = 1 //BLUEMOON CHANGES
 
-/datum/dynamic_ruleset/roundstart/heretics/scale_up(population, max_scale)
-	var/density_cap = max(0, FLOOR(population / HERETIC_CREW_PER_HERETIC, 1) - 1)
-	return ..(population, min(max_scale, max(0, length(candidates) - 1), density_cap))
+/datum/dynamic_ruleset/roundstart/heretics/max_scaled_times(population)
+	return min(..(), max(0, FLOOR(population / HERETIC_CREW_PER_HERETIC, 1) - 1))
 
 /datum/dynamic_ruleset/roundstart/heretics/pre_execute(population)
 	. = ..()
@@ -234,7 +233,7 @@
 	antag_flag = ROLE_CULTIST
 	antag_datum = /datum/antagonist/cult
 	minimum_required_age = 0 // BLUEMOON EDIT
-	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
+	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Chaplain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
 	restricted_roles = list("Cyborg", "AI", "Positronic Brain")
 	required_candidates = 2
 	weight = 5  //BLUEMOON CHANGES
@@ -470,7 +469,7 @@
 	antag_flag = ROLE_SERVANT_OF_RATVAR
 	antag_datum = /datum/antagonist/clockcult
 	minimum_required_age = 0 // BLUEMOON EDIT
-	protected_roles = list("NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
+	protected_roles = list("NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Chaplain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
 	restricted_roles = list("Cyborg", "AI", "Positronic Brain")
 	required_candidates = 2
 	weight = 3
@@ -535,7 +534,7 @@
 /datum/dynamic_ruleset/roundstart/cultwar
 	name = "Cult War"
 	minimum_required_age = 0 // BLUEMOON EDIT
-	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
+	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Chaplain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")  //BLUEMOON CHANGES
 	restricted_roles = list("Cyborg", "AI", "Positronic Brain")
 	// Базовая проверка бана и предпочтений идёт по культу; Ратвара добавляет trim_candidates/has_required_antag_preference.
 	antag_flag = "Cult War"
@@ -1250,9 +1249,9 @@ BLUEMOON REMOVAL END*/
 			continue
 		var/turf/spawn_turf = hive_turfs[i] || old_body.loc
 		var/mob/living/carbon/alien/larva/new_xeno = new(spawn_turf)
-		// transfer_to умеет отказать (training_origin, стоп-сигнал) - тогда человек остаётся
-		// человеком, и его нельзя ни убивать как оболочку, ни оставлять с ролью без тела.
-		if(!M.transfer_to(new_xeno))
+		// transfer_to() возвращает null и при успешном переносе, поэтому проверяем текущее тело разума.
+		M.transfer_to(new_xeno)
+		if(M.current != new_xeno)
 			message_admins("Рулсет [name]: разум [M] не переносится в ксеноморфа - игрок остаётся человеком.")
 			log_game("DYNAMIC: [name]: перенос разума в ксеноморфа не удался для [key_name(M)].")
 			qdel(new_xeno)
@@ -1331,7 +1330,8 @@ BLUEMOON REMOVAL END*/
 			continue
 		var/turf/spawn_turf = morph_turfs[i] || old_body.loc
 		var/mob/living/simple_animal/hostile/morph/new_morph = new(spawn_turf)
-		if(!M.transfer_to(new_morph))
+		M.transfer_to(new_morph)
+		if(M.current != new_morph)
 			message_admins("Рулсет [name]: разум [M] не переносится в морфа - игрок остаётся человеком.")
 			log_game("DYNAMIC: [name]: перенос разума в морфа не удался для [key_name(M)].")
 			qdel(new_morph)
@@ -1368,6 +1368,7 @@ BLUEMOON REMOVAL END*/
 	intensity = 15 // спящие антаги, активны только после смерти
 	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED) // BLUEMOON ADD
 	requirements = list(101,10,10,10,10,10,10,10,10,10) //BLUEMOON CHANGES
+	flags = HIGH_IMPACT_RULESET | LONE_RULESET
 	antag_cap = list("denominator" = 2) // половина экипажа
 
 /datum/dynamic_ruleset/roundstart/hidden_zombies/pre_execute(population)

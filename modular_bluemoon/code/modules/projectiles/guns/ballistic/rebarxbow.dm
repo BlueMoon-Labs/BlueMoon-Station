@@ -17,6 +17,7 @@
 	spread = 0
 	pin = null
 	no_pin_required = TRUE
+	gun_flags = 0 //арбалет не дымит порохом
 	/// Bowstring is loose; must be drawn before firing.
 	var/bowstring_loose = TRUE
 	var/draw_time = 3 SECONDS
@@ -148,5 +149,4 @@
 	mag_type = /obj/item/ammo_box/magazine/internal/boltaction/rebarxbow/syndie
 	draw_time = 1 SECONDS // syndicate model: near-instant draw
 	zoomable = TRUE
-	zoom_amt = 8
-	zoom_out_amt = 5
+	scope_range = 3

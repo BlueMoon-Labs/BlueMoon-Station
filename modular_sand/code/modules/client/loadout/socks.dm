@@ -76,7 +76,7 @@
 
 /datum/gear/socks/stir
 	name = "Polychromic Normal Stirrups"
-	description = "A type of close-fitting ladies' pant that tapers at the ankle, similar to leggings, except that the material extends to a band, or strap, that is worn under the arch of the foot to hold the pant leg in place."
+	description = "Тесные женские брюки, сужающиеся к щиколотке, похожи на леггинсы, только материал переходит в резинку-ремёшку, которая проходит под сводом стопы и удерживает штанину на месте."
 	path = /obj/item/clothing/underwear/socks/stir
 
 /datum/gear/socks/stir/knee

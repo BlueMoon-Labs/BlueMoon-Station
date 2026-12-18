@@ -1,6 +1,7 @@
 import { useBackend } from '../../../backend';
 import { Box, Button, Section, Stack } from '../../../components';
 import {
+  AppearancePaintButton,
   ColorField,
   FeatureField,
   FeatureFieldView,
@@ -24,6 +25,7 @@ export interface GenitalData {
   supported: boolean;
   colorOverride?: boolean;
   cockShape?: { value: string; options: string[] };
+  cockSpriteSizes?: Record<string, { options: string[]; value: string }>;
   parts: GenitalPart[];
   hasNeckfire: boolean;
   neckfire: boolean;
@@ -32,6 +34,7 @@ export interface GenitalData {
 interface GenitalsContext {
   appearance?: { values?: Record<string, unknown> };
   featureFields?: FeatureField[];
+  previewAroused: boolean;
 }
 
 export const GenitalsSection = (props: {
@@ -51,11 +54,24 @@ export const GenitalsSection = (props: {
     );
   }
 
+  const paintButton = (part: string, label: string) => {
+    const pose = part === 'penis' || part === 'vagina'
+      ? ` (${data.previewAroused ? 'возбуждённое' : 'спокойное'} состояние, переключается в предпросмотре)`
+      : '';
+    return (
+      <AppearancePaintButton
+        label={`Попиксельная раскраска — ${label}${pose}`}
+        onClick={() => act('open_genital_paint', { part })}
+      />
+    );
+  };
+
   const renderField = (key: string) => {
     const field = fields.find((entry) => entry.key === key);
     if (!field) {
       return null;
     }
+    const spriteSizes = genitals.cockSpriteSizes?.[key];
     if (genitals.colorOverride && field.type === 'color') {
       return (
         <ColorField
@@ -71,8 +87,8 @@ export const GenitalsSection = (props: {
     return (
       <FeatureFieldView
         key={key}
-        field={field}
-        value={values[key]}
+        field={spriteSizes ? { ...field, options: spriteSizes.options } : field}
+        value={spriteSizes?.value ?? values[key]}
         cycle={field.type === 'list' && !key.endsWith('_visibility')}
       />
     );
@@ -96,6 +112,9 @@ export const GenitalsSection = (props: {
                 <Stack.Item grow>
                   <b>{part.label}</b>
                 </Stack.Item>
+                {!!part.active && (
+                  <Stack.Item>{paintButton(part.key, part.label)}</Stack.Item>
+                )}
                 <Stack.Item>
                   <Button.Checkbox
                     className="CharacterSetup__icon-button"
@@ -140,13 +159,17 @@ export const GenitalsSection = (props: {
                 }
                 if (key === 'anus_glow') {
                   return (
-                    <ToggleRow
-                      key={key}
-                      label="Свечение ануса"
-                      value={!!part.subGlow}
-                      action="toggle_emissive_part"
-                      params={{ part: part.subGlowKey }}
-                    />
+                    <Stack key={key} align="center">
+                      <Stack.Item grow>
+                        <ToggleRow
+                          label="Свечение ануса"
+                          value={!!part.subGlow}
+                          action="toggle_emissive_part"
+                          params={{ part: part.subGlowKey }}
+                        />
+                      </Stack.Item>
+                      <Stack.Item>{paintButton('anus', 'Анус')}</Stack.Item>
+                    </Stack>
                   );
                 }
                 return <Box key={key}>{renderField(key)}</Box>;

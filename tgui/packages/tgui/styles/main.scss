@@ -49,15 +49,19 @@
 @include meta.load-css('./components/FindBar.scss');
 
 // Interfaces
+@include meta.load-css('./interfaces/HairPaint.scss');
+@include meta.load-css('../interfaces/AiOverhaul/AiOS.scss');
 @include meta.load-css('./interfaces/CharacterSetup.scss');
 @include meta.load-css('./interfaces/AntagInfoBloodBrother.scss');
 @include meta.load-css('./interfaces/AntagTraining.scss');
 @include meta.load-css('./interfaces/ListInput.scss');
 @include meta.load-css('./interfaces/IntegratedCircuit.scss');
 @include meta.load-css('./interfaces/AlertModal.scss');
+@include meta.load-css('./interfaces/Autolathe.scss');
 @include meta.load-css('./interfaces/CameraConsole.scss');
 @include meta.load-css('./interfaces/NtTerminal.scss');
 @include meta.load-css('./interfaces/Changelog.scss');
+@include meta.load-css('./interfaces/Democracy.scss');
 @include meta.load-css('./interfaces/ArcadeOrionTrail.scss');
 @include meta.load-css('./interfaces/ArcadeTetris.scss');
 @include meta.load-css('./interfaces/NtosSnake.scss');
@@ -76,10 +80,12 @@
 @include meta.load-css('./interfaces/Techweb.scss');
 @include meta.load-css('./interfaces/SecurityRecords.scss');
 @include meta.load-css('./interfaces/MedalsViewer.scss');
+@include meta.load-css('./interfaces/MetadollarShop.scss');
 @include meta.load-css('./interfaces/GamePreferences.scss');
 @include meta.load-css('./interfaces/DirectorPanel.scss');
 @include meta.load-css('./interfaces/CheckAntagonists.scss');
 @include meta.load-css('./interfaces/PersonalCrafting');
+@include meta.load-css('./interfaces/PersonalMusicBox.scss');
 @include meta.load-css('./interfaces/AdminLogViewer.scss');
 @include meta.load-css('./interfaces/Hypertorus.scss');
 @include meta.load-css('./interfaces/HKContractTerminal.scss');
@@ -88,6 +94,7 @@
 @include meta.load-css('./interfaces/ForbiddenLore.scss');
 @include meta.load-css('./interfaces/HereticBookAtmosphere.scss');
 @include meta.load-css('./interfaces/HereticBookMaterials.scss');
+@include meta.load-css('./interfaces/HereticBookWorkshop.scss');
 
 
 @include meta.load-css('./interfaces/Healthanalyzer.scss');

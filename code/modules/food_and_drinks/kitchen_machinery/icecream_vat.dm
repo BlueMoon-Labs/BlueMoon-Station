@@ -20,6 +20,7 @@
 	layer = BELOW_OBJ_LAYER
 	max_integrity = 300
 	var/list/product_types = list()
+	var/static/list/product_names = list("Ванильное", "Шоколадное", "Клубничное", "Персиковое", "Виноградное", "Синее", "Авторское", "Вафельный", "Шоколадный")
 	var/dispense_flavour = ICECREAM_VANILLA
 	var/flavour_name = "vanilla"
 	var/obj/item/reagent_containers/beaker = null
@@ -89,40 +90,53 @@
 	for(var/reagent in icecream_vat_reagents)
 		reagents.add_reagent(reagent, icecream_vat_reagents[reagent])
 
-/obj/machinery/icecream_vat/ui_interact(mob/user)
-	. = ..()
-	var/dat
-	dat += "<b>ICE CREAM</b><br><div class='statusDisplay'>"
-	dat += "<b>Dispensing: [flavour_name] icecream </b> <br><br>"
-	dat += "<b>Vanilla ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_VANILLA]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_VANILLA];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_VANILLA];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_VANILLA]] scoops left. (Ingredients: milk, ice, vanilla)<br>"
-	dat += "<b>Strawberry ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_STRAWBERRY]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_STRAWBERRY];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_STRAWBERRY];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_STRAWBERRY]] dollops left. (Ingredients: milk, ice, berry juice)<br>"
-	dat += "<b>Chocolate ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_CHOCOLATE]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_CHOCOLATE];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_CHOCOLATE];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_CHOCOLATE]] dollops left. (Ingredients: milk, ice, coco powder)<br>"
-	dat += "<b>Peach ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_PEACH]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_PEACH];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_PEACH];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_PEACH]] dollops left. (Ingredients: milk, ice, peach juice)<br>"
-	dat += "<b>Grape ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_GRAPE]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_GRAPE];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_GRAPE];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_GRAPE]] dollops left. (Ingredients: milk, ice, grape juice)<br>"
-	dat += "<b>Blue ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_BLUE]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_BLUE];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_BLUE];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_BLUE]] dollops left. (Ingredients: milk, ice, singulo)<br>"
-	dat += "<b>Custom ice cream:</b> <a href='?src=[REF(src)];select=[ICECREAM_CUSTOM]'><b>Select</b></a> <a href='?src=[REF(src)];make=[ICECREAM_CUSTOM];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[ICECREAM_CUSTOM];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[ICECREAM_CUSTOM]] dollops left. (Ingredients: milk, ice, optional flavoring)<br>"
-	dat += "<a href='?src=[REF(src)];custom_taste=1;'><b>Change custom taste: [custom_taste ? custom_taste : "Default"]</b></a>"
-	dat += "<br><a href='?src=[REF(src)];custom_color=1;'><b>Change custom color: [custom_color ? custom_color : "Default"]</b></a>"
-	dat += "<br><a href='?src=[REF(src)];reset_custom=1;'><b>Reset custom ice cream taste and color to defaults</b></a></div>"
-	dat += "<br><b>CONES</b><br><div class='statusDisplay'>"
-	dat += "<b>Waffle cones:</b> <a href='?src=[REF(src)];cone=[CONE_WAFFLE]'><b>Dispense</b></a> <a href='?src=[REF(src)];make=[CONE_WAFFLE];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[CONE_WAFFLE];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[CONE_WAFFLE]] cones left. (Ingredients: flour, sugar)<br>"
-	dat += "<b>Chocolate cones:</b> <a href='?src=[REF(src)];cone=[CONE_CHOC]'><b>Dispense</b></a> <a href='?src=[REF(src)];make=[CONE_CHOC];amount=1'><b>Make</b></a> <a href='?src=[REF(src)];make=[CONE_CHOC];amount=[ICECREAM_MAX_BATCH]'><b>x[ICECREAM_MAX_BATCH]</b></a> [product_types[CONE_CHOC]] cones left. (Ingredients: flour, sugar, coco powder)<br></div>"
-	dat += "<br>"
-	if(beaker)
-		dat += "<b>BEAKER CONTENT</b><br><div class='statusDisplay'>"
-		for(var/datum/reagent/R in beaker.reagents.reagent_list)
-			dat += "[R.name]: [R.volume]u<br>"
-		dat += "<a href='?src=[REF(src)];refill=1'><b>Refill from beaker</b></a></div>"
-	dat += "<br>"
-	dat += "<b>VAT CONTENT</b><br>"
-	for(var/datum/reagent/R in reagents.reagent_list)
-		dat += "[R.name]: [R.volume]"
-		dat += "<A href='?src=[REF(src)];disposeI=[R.type]'>Purge</A><BR>"
-	dat += "<a href='?src=[REF(src)];refresh=1'>Refresh</a> <a href='?src=[REF(src)];close=1'>Close</a>"
+/obj/machinery/icecream_vat/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "IcecreamVat", "Чан для мороженого")
+		ui.open()
 
-	var/datum/browser/popup = new(user, "icecreamvat","Icecream Vat", 700, 500, src)
-	popup.set_content(dat)
-	popup.open()
+/obj/machinery/icecream_vat/ui_data(mob/user)
+	var/list/products = list()
+	for(var/product in list(ICECREAM_VANILLA, ICECREAM_STRAWBERRY, ICECREAM_CHOCOLATE, ICECREAM_PEACH, ICECREAM_GRAPE, ICECREAM_BLUE, ICECREAM_CUSTOM, CONE_WAFFLE, CONE_CHOC))
+		var/list/ingredients = list()
+		var/available_batches = ICECREAM_MAX_BATCH
+		for(var/ingredient in get_ingredient_list(product))
+			var/datum/reagent/reagent = GLOB.chemical_reagents_list[ingredient]
+			ingredients += reagent.name
+			available_batches = min(available_batches, FLOOR(reagents.get_reagent_amount(ingredient) / 3, 1))
+		if(product == ICECREAM_CUSTOM)
+			ingredients += "ароматизатор по желанию"
+		products += list(list(
+			"id" = product,
+			"name" = product_names[product],
+			"is_cone" = product >= CONE_WAFFLE,
+			"amount" = product_types[product],
+			"ingredients" = jointext(ingredients, ", "),
+			"available_batches" = available_batches,
+		))
+	var/list/vat_contents = list()
+	for(var/datum/reagent/reagent in reagents.reagent_list)
+		vat_contents += list(list("id" = REF(reagent), "name" = reagent.name, "volume" = reagent.volume))
+	var/list/beaker_contents = list()
+	if(beaker)
+		for(var/datum/reagent/reagent in beaker.reagents.reagent_list)
+			beaker_contents += list(list("id" = REF(reagent), "name" = reagent.name, "volume" = reagent.volume))
+	return list(
+		"products" = products,
+		"selected" = dispense_flavour,
+		"flavour" = product_names[dispense_flavour],
+		"max_batch" = ICECREAM_MAX_BATCH,
+		"custom_taste" = html_decode(custom_taste),
+		"custom_color" = custom_color,
+		"vat_contents" = vat_contents,
+		"vat_volume" = reagents.total_volume,
+		"vat_capacity" = reagents.maximum_volume,
+		"beaker_loaded" = !!beaker,
+		"beaker_contents" = beaker_contents,
+		"beaker_volume" = beaker ? beaker.reagents.total_volume : 0,
+		"beaker_capacity" = beaker ? beaker.reagents.maximum_volume : 0,
+	)
 
 /obj/machinery/icecream_vat/attackby(obj/item/O, mob/user, params)
 	if(istype(O, /obj/item/reagent_containers/food/snacks/icecream))
@@ -137,7 +151,7 @@
 					I.add_ice_cream(flavour_name)
 				if(I.reagents.total_volume < 10)
 					I.reagents.add_reagent(/datum/reagent/consumable/sugar, 10 - I.reagents.total_volume)
-				updateDialog()
+				SStgui.update_uis(src)
 			else
 				to_chat(user, "<span class='warning'>There is not enough ice cream left!</span>")
 		else
@@ -150,7 +164,6 @@
 			return
 		replace_beaker(user, B)
 		to_chat(user, "<span class='notice'>You add [B] to [src].</span>")
-		updateUsrDialog()
 		update_icon()
 		return
 	else if(O.is_drainable())
@@ -164,7 +177,7 @@
 	for(var/datum/reagent/R in beaker.reagents.reagent_list)
 		if(R.type in icecream_vat_reagents)
 			beaker.reagents.trans_id_to(src, R.type, R.volume)
-			say("Internalizing reagent.")
+			say("Загружаю реагент.")
 			playsound(src, 'sound/items/drink.ogg', 25, 1)
 	return
 
@@ -179,70 +192,75 @@
 		for(var/R in get_ingredient_list(make_type))
 			reagents.remove_reagent(R, recipe_amount)
 		product_types[make_type] += amount
-		var/flavour = get_flavour_name(make_type)
 		if(make_type > 7)
-			visible_message("<span class='info'>[user] cooks up some [flavour] cones.</span>")
+			visible_message("<span class='info'>[user] готовит рожки. Вид: [product_names[make_type]].</span>")
 		else
-			visible_message("<span class='info'>[user] whips up some [flavour] icecream.</span>")
+			visible_message("<span class='info'>[user] готовит мороженое. Вкус: [product_names[make_type]].</span>")
 	else
-		to_chat(user, "<span class='warning'>You don't have the ingredients to make this!</span>")
+		to_chat(user, "<span class='warning'>Недостаточно ингредиентов для приготовления!</span>")
 
-/obj/machinery/icecream_vat/Topic(href, href_list)
+/obj/machinery/icecream_vat/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	if(href_list["select"])
-		dispense_flavour = text2num(href_list["select"])
-		flavour_name = get_flavour_name(dispense_flavour)
-		src.visible_message("<span class='notice'>[usr] sets [src] to dispense [flavour_name] flavoured ice cream.</span>")
-
-	if(href_list["cone"])
-		var/dispense_cone = text2num(href_list["cone"])
-		var/cone_name = get_flavour_name(dispense_cone)
-		if(product_types[dispense_cone] >= 1)
-			product_types[dispense_cone] -= 1
-			var/obj/item/reagent_containers/food/snacks/icecream/I = new(src.loc)
-			I.set_cone_type(cone_name)
-			src.visible_message("<span class='info'>[usr] dispenses a crunchy [cone_name] cone from [src].</span>")
+	switch(action)
+		if("select", "cone", "make")
+			var/product = params["id"]
+			if(!isnum(product) || product != round(product) || product < ICECREAM_VANILLA || product > CONE_CHOC)
+				return FALSE
+			switch(action)
+				if("select")
+					if(product >= CONE_WAFFLE)
+						return FALSE
+					dispense_flavour = product
+					flavour_name = get_flavour_name(product)
+					visible_message("<span class='notice'>[usr] выбирает мороженое в чане. Вкус: [product_names[product]].</span>")
+				if("cone")
+					if(product < CONE_WAFFLE)
+						return FALSE
+					var/cone_name = get_flavour_name(product)
+					if(product_types[product] < 1)
+						to_chat(usr, "<span class='warning'>Рожки этого вида закончились!</span>")
+						return FALSE
+					product_types[product]--
+					var/obj/item/reagent_containers/food/snacks/icecream/cone = new(drop_location())
+					cone.set_cone_type(cone_name)
+					visible_message("<span class='info'>[usr] достаёт хрустящий рожок из чана. Вид: [product_names[product]].</span>")
+				if("make")
+					var/amount = params["amount"]
+					if(!isnum(amount))
+						return FALSE
+					make(usr, product, clamp(round(amount), 1, ICECREAM_MAX_BATCH))
+		if("purge")
+			var/datum/reagent/reagent = locate(params["id"]) in reagents.reagent_list
+			if(!reagent)
+				return FALSE
+			reagents.del_reagent(reagent.type)
+		if("refill")
+			RefillFromBeaker()
+		if("eject")
+			replace_beaker(usr)
+		if("custom_taste")
+			var/new_taste = tgui_input_text(usr, "Задайте вкус авторского мороженого (до 50 символов). Оставьте поле пустым, чтобы вернуть вкус по умолчанию.", "Вкус авторского мороженого", html_decode(custom_taste), max_length = 50, encode = TRUE)
+			if(QDELETED(src) || QDELETED(usr) || ui_status(usr, state) != UI_INTERACTIVE || isnull(new_taste))
+				return FALSE
+			custom_taste = new_taste
+		if("custom_color")
+			var/new_color = tgui_input_color(usr, "Выберите цвет авторского мороженого. Нажмите «Отмена», чтобы вернуть цвет по умолчанию.", "Цвет авторского мороженого", custom_color)
+			if(QDELETED(src) || QDELETED(usr) || ui_status(usr, state) != UI_INTERACTIVE)
+				return FALSE
+			custom_color = new_color
+		if("reset_custom")
+			custom_taste = null
+			custom_color = null
 		else
-			to_chat(usr, "<span class='warning'>There are no [cone_name] cones left!</span>")
-
-	if(href_list["make"])
-		var/amount = clamp(round(text2num(href_list["amount"])), 1, ICECREAM_MAX_BATCH)
-		var/C = text2num(href_list["make"])
-		make(usr, C, amount)
-
-	if(href_list["disposeI"])
-		reagents.del_reagent(text2path(href_list["disposeI"]))
-
-	if(href_list["refill"])
-		RefillFromBeaker()
-
-	if(href_list["refresh"])
-		updateDialog()
-
-	if(href_list["close"])
-		usr.unset_machine()
-		usr << browse(null,"window=icecreamvat")
-
-	if(href_list["custom_taste"])
-		custom_taste = stripped_input(usr, "Set a custom taste for the custom icecream. 50 characters max, leave blank to go back to the default option.", max_length = 50)
-
-	if(href_list["custom_color"])
-		custom_color = tgui_input_color(usr, "Choose a color for the custom icecream. Cancel to go back to the default option.")
-
-	if(href_list["reset_custom"])
-		custom_taste = null
-		custom_color = null
-
-	updateDialog() // i have no clue why we even have refresh when this is a thing but sure
-
-	return
+			return FALSE
+	return TRUE
 
 /obj/item/reagent_containers/food/snacks/icecream
 	name = "ice cream cone"
 	desc = "Delicious waffle cone, but no ice cream."
 	icon = 'icons/obj/kitchen.dmi'
-	icon_state = "icecream_cone_waffle" //default for admin-spawned cones, href_list["cone"] should overwrite this all the time
+	icon_state = "icecream_cone_waffle" // Default for admin-spawned cones; set_cone_type overrides this when dispensed.
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
 	tastes = list("cream" = 2, "waffle" = 1)
 	var/ice_creamed = 0
@@ -343,7 +361,7 @@
 		beaker = new_beaker
 	else
 		beaker = null
-		updateDialog()
+	SStgui.update_uis(src)
 	return TRUE
 
 #undef ICECREAM_VANILLA

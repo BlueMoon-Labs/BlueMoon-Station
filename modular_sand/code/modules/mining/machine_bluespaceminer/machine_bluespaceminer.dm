@@ -173,7 +173,7 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 	if(disassembled && bs_core)
 		bs_core.forceMove(drop_location())
 		on_core_remove()
-
+	log_grief("BS Miner [src] deconstructed (disassembled=[disassembled]) at [AREACOORD(src)]")
 	return ..()
 
 /obj/machinery/mineral/bluespace_miner/Destroy()
@@ -274,6 +274,7 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 		last_core_radio_warning_50 = 0
 		last_core_radio_warning_10 = 0
 		CORE_INSERT_REG_SIGNAL
+		log_grief("BS Miner [src] core inserted by [key_name(user)] at [AREACOORD(src)]")
 
 /obj/machinery/mineral/bluespace_miner/process(delta_time)
 	update_miner_icon_if_changed()
@@ -513,6 +514,7 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 				bs_core.forceMove(get_turf(user))
 			on_core_remove()
 			to_chat(user, span_notice("Вы извлекли Bluespace ядро из машины."))
+			log_grief("BS Miner [src] core removed by [key_name(user)] at [AREACOORD(src)]")
 		return
 
 	if(no_core_damage)

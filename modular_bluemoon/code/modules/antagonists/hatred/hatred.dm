@@ -1003,27 +1003,20 @@
 	antag_datum = /datum/antagonist/hatred
 	antag_flag = ROLE_MASS_SHOOTER
 	antag_flag_override = ROLE_MASS_SHOOTER
+	additional_jobban = "pacifist"
 	// enemy_roles = list("Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain")
 	required_enemies = list(0,0,0,0,0,0,0,0,0,0)
-	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD)
+	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM)
 	required_candidates = 1
 	repeatable = FALSE // one man is enough to shake this station.
 	earliest_start = 30 MINUTES
 	weight = 9 // этот антаг имеет высокие требования к количеству живых офицеров и в нагруженные динамики это требование зачастую будет невыполено.
-	admin_only = TRUE // пока что пусть то админы срут когда захотят
 	// все что ниже ровно как у мага, т.к. для меня это какие то бессмысленные магические числа
 	cost = 15
 	intensity = 45
 	antag_heavy = TRUE
 	// requirements = list(101,101,100,60,40,20,20,20,10,10) // I'm not sure how this works and I don't trust it.
 	// var/list/spawn_locs = list()
-
-/datum/dynamic_ruleset/midround/from_ghosts/hatred/ready(forced = FALSE)
-	. = ..()
-	// временно проверка не нужна так как на данный момент антаг должен запускаться только с подачи админов
-	// if(. && !forced)
-	// 	if(length(SSjob.get_living_sec()) < 5) // я желаю достойного сопротивления.
-	// 		return FALSE
 
 /datum/dynamic_ruleset/midround/from_ghosts/hatred/generate_ruleset_body(mob/applicant)
 	// var/turf/entry_spawn_loc

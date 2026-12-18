@@ -21,6 +21,7 @@ const getTagColor = (erptag) => {
 
 interface CyborgProfileContext {
   headshot_links?: (string | null)[];
+  auto_headshot_url?: string;
   silicon_flavor_text: string;
   oocnotes: string;
   tempflavor: string;
@@ -99,6 +100,8 @@ const CyborgProfileImageElement = (props) => {
   const safeSelectedHeadshot = headshotLinks.length > 0
     ? selectedHeadshot % headshotLinks.length
     : 0;
+  const isAutoHeadshot = data.auto_headshot_url
+    && headshotLinks[safeSelectedHeadshot] === data.auto_headshot_url;
 
   if (!headshotLinks.length) {
     return null;
@@ -115,6 +118,7 @@ const CyborgProfileImageElement = (props) => {
             maxWidth: '256px',
             maxHeight: '256px',
             objectFit: 'contain',
+            imageRendering: isAutoHeadshot ? 'pixelated' : undefined,
           }}
         />
       </Box>

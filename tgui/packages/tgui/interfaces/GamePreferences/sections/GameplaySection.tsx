@@ -15,6 +15,8 @@ type GameplayData = {
   damage_screenshake: number;
   recoil_push: number;
   action_buttons_hide: boolean;
+  amplify_department_radio: boolean;
+  alt_click_turf_mode: number;
   autostand: boolean;
   long_strip_menu: boolean;
   shift_invites: boolean;
@@ -27,6 +29,12 @@ const DAMAGE_SHAKE_OPTIONS = [
   { value: 2, label: 'Только лёжа' },
 ];
 
+const ALT_CLICK_TURF_OPTIONS = [
+  'Всегда',
+  'Только по самому тайлу',
+  'Никогда',
+];
+
 const GAMEPLAY_TOGGLES: { key: string; label: string; flag: string; invert?: boolean; tooltip?: string }[] = [
   { key: 'no_antag', label: 'Разрешить роли антагонистов', flag: 'no_antag', invert: true, tooltip: 'Если включено — вы можете получать роли антагонистов при их выдаче сервером' },
   { key: 'midround_antag', label: 'Выдача антага в середине раунда', flag: 'midround_antag', tooltip: 'Если включено — разрешает получение роли антагониста после начала раунда (мидраунд)' },
@@ -34,6 +42,7 @@ const GAMEPLAY_TOGGLES: { key: string; label: string; flag: string; invert?: boo
   { key: 'arrivalrattle', label: 'Уведомления о прибытии игроков', flag: 'arrivalrattle', tooltip: 'Уведомлять о появлении новых игроков поблизости' },
   { key: 'intent_style', label: 'Прямой выбор интента', flag: 'intent_style', tooltip: 'Переключать интенты (помощь/захват/удар/толчок) последовательно, а не через веерное меню' },
   { key: 'action_buttons_hide', label: 'Скрыть кнопки действий при спавне', flag: 'action_buttons_hide', tooltip: 'Не показывать кнопки способностей и предметов в интерфейсе при старте раунда' },
+  { key: 'amplify_department_radio', label: 'Крупный текст канала отдела при спавне', flag: 'amplify_department_radio', tooltip: 'Включать крупный текст для входящих сообщений канала :р на стартовой гарнитуре' },
   { key: 'disable_combat_cursor', label: 'Отключить курсор боя', flag: 'disable_combat_cursor', tooltip: 'Не менять курсор при входе в боевой режим (harm intent)' },
   { key: 'disable_combat_mouse_lock', label: 'Отключить захват мыши в бою', flag: 'disable_combat_mouse_lock', tooltip: 'Не блокировать курсор мыши в пределах окна при входе в боевой режим' },
   { key: 'smartlink', label: 'Смартлинк (боевой HUD)', flag: 'smartlink', tooltip: 'Показывать боевой HUD со счётчиком патронов и зарядом энергии при удержании оружия в руках' },
@@ -58,6 +67,21 @@ export const GameplaySection = (props) => {
           onClick={() => act('toggle_gameplay', { flag })}
         />
       ))}
+      <Stack.Item>
+        <Stack align="center" fill className="GamePreferences__row">
+          <Stack.Item grow basis={0}>
+            <div className="GamePreferences__label">Переход к содержимому тайла по Alt-клику</div>
+          </Stack.Item>
+          <Stack.Item>
+            <Dropdown
+              width="210px"
+              options={ALT_CLICK_TURF_OPTIONS}
+              selected={ALT_CLICK_TURF_OPTIONS[data.alt_click_turf_mode ?? 0]}
+              onSelected={label => act('set_alt_click_turf_mode', { value: ALT_CLICK_TURF_OPTIONS.indexOf(label) })}
+            />
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
       <Stack.Item>
         <Stack align="center" fill className="GamePreferences__row">
           <Stack.Item grow basis={0}>

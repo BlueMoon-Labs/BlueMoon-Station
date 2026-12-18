@@ -460,3 +460,30 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 	desc = "A nasty looking shard of advanced alloy glass."
 
 //Made ashtrays craftable. - Gardelin0
+
+
+/obj/item/stack/sheet/afterattack(atom/target, mob/user, proximity, params)
+	. = ..()
+	if(!proximity || !isfloorturf(target) || user.a_intent != INTENT_HARM)
+		return
+	if(on_attack_floor(target, user, params))
+		return TRUE
+
+/obj/item/stack/sheet/proc/on_attack_floor(turf/open/floor/target, mob/user, list/modifiers)
+	if(user.a_intent != INTENT_HARM)
+		return FALSE
+	if(!shard_type)
+		return FALSE
+	if(!use(1))
+		to_chat(user, is_cyborg ? span_warning("There is not enough material in the synthesizer to produce a shard!") : span_warning("Somehow, there is not enough of [src] to shatter!"))
+		if(!is_cyborg)
+			stack_trace("A stack of sheet material was attempted to be shattered into shards while having less than 1 sheets remaining.")
+		return FALSE
+	user.do_attack_animation(target, ATTACK_EFFECT_BOOP)
+	playsound(target, SFX_SHATTER, 70, TRUE)
+	var/obj/item/new_shard = new shard_type(target)
+	new_shard.add_fingerprint(user)
+	user.visible_message(span_notice("[user] разбивает лист [name] об [target], оставляя [new_shard.name]."), \
+		span_notice("Вы разбиваете лист [name] об [target], оставляя [new_shard.name]."))
+	return TRUE
+

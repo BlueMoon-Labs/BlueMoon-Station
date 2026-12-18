@@ -59,7 +59,8 @@ SUBSYSTEM_DEF(movement)
 		if(QDELETED(loop))
 			continue
 		loop.process()
-		if(!QDELETED(loop)) //Re-Insert the loop
+		// Луп, вытесненный внутри своего шага (рывок поверх мувера), вернёт в очередь сам вытеснитель
+		if(!QDELETED(loop) && loop.running)
 			loop.timer = world.time + loop.scheduled_delay
 			queue_loop(loop)
 		if (MC_TICK_CHECK)

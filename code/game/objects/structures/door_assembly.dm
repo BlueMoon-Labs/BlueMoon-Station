@@ -272,7 +272,9 @@
 		door.req_one_access = electronics.accesses
 	else
 		door.req_access = electronics.accesses
-	if(created_name)
+	if(electronics.passed_name)
+		door.name = sanitize(electronics.passed_name)
+	else if(created_name)
 		door.name = created_name
 	else
 		door.name = base_name

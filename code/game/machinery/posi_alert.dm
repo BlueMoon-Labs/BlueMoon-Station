@@ -9,6 +9,16 @@
 	var/obj/item/radio/radio
 	var/radio_key = /obj/item/encryptionkey/headset_sci
 	var/science_channel = RADIO_CHANNEL_SCIENCE
+	/// Семь вариантов звука оповещения, чтобы консоль не надоедала одним и тем же писком.
+	var/list/bleep_sounds = list(
+		'sound/machines/posialert_bleep_1.ogg',
+		'sound/machines/posialert_bleep_2.ogg',
+		'sound/machines/posialert_bleep_3.ogg',
+		'sound/machines/posialert_bleep_4.ogg',
+		'sound/machines/posialert_bleep_5.ogg',
+		'sound/machines/posialert_bleep_6.ogg',
+		'sound/machines/posialert_bleep_7.ogg'
+	)
 
 /obj/machinery/posialert/Initialize(mapload, ndir, building)
 	. = ..()
@@ -46,10 +56,47 @@
 		return
 	inuse = TRUE
 	flick("posialertflash",src)
-	visible_message("There are positronic personalities available!")
-	radio.talk_into(src, "There are positronic personalities available!", science_channel)
-	playsound(loc, 'sound/machines/ping.ogg', 50)
+	var/alert_text = "There are positronic personalities available!"
+	var/bold_alert = "<b>" + alert_text + "</b>"
+	visible_message(bold_alert)
+	radio.talk_into(src, bold_alert, science_channel)
+	notify_roboticists(bold_alert)
+	playsound(loc, pick(bleep_sounds), 50)
 	addtimer(CALLBACK(src, PROC_REF(liftcooldown)), 300)
+
+/// Отправляет жирное оповещение на ПДА всех робототехников через мессенджер.
+/obj/machinery/posialert/proc/notify_roboticists(message)
+	var/list/datum/computer_file/program/messenger/targets = list()
+	for(var/obj/item/modular_computer/pda/pda_device in GLOB.PDAs)
+		if(pda_device.hidden || pda_device.toff)
+			continue
+		if(pda_device.ownjob != "Roboticist")
+			continue
+		var/datum/computer_file/program/messenger/messenger = locate(/datum/computer_file/program/messenger) in pda_device.get_all_files()
+		if(!messenger || messenger.invisible || !messenger.sending_and_receiving)
+			continue
+		targets += messenger
+	if(!length(targets))
+		return FALSE
+
+	var/datum/signal/subspace/messaging/tablet_message/signal = new(src, list(
+		"ref" = null,
+		"message" = message,
+		"targets" = targets,
+		"rigged" = FALSE,
+		"everyone" = FALSE,
+		"photo" = null,
+		"automated" = TRUE,
+		"fakename" = "Posi-Alert",
+		"fakejob" = "Автоматический монитор"
+	))
+	signal.data["done"] = FALSE
+	signal.data["reject"] = FALSE
+	signal.send_to_receivers()
+	if(!signal.data["done"])
+		signal.broadcast()
+		signal.mark_done()
+	return TRUE
 
 /obj/machinery/posialert/proc/liftcooldown()
 	inuse = FALSE

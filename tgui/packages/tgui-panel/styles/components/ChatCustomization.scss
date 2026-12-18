@@ -37,6 +37,7 @@
 
 .Chat--hover > .ChatMessage:hover {
   background-color: rgba(255, 255, 255, 0.04);
+  --msg-tint: rgba(255, 255, 255, 0.04);
   transition: background-color 150ms ease;
 }
 
@@ -89,7 +90,7 @@
 
 .Chat--style-terminal .Chat__badge {
   background-color: var(--chat-accent, #33ff33);
-  color: #000;
+  color: var(--chat-accent-text, #000);
 }
 
 // ============================================================
@@ -138,7 +139,7 @@
 
 .Chat--style-neon .Chat__badge {
   background-color: var(--chat-accent, #00ffff);
-  color: #000;
+  color: var(--chat-accent-text, #000);
   box-shadow: 0 0 6px var(--chat-accent, #00ffff);
 }
 
@@ -166,7 +167,7 @@
 
 .Chat--style-retro .Chat__badge {
   background-color: var(--chat-accent, #ffb000);
-  color: #000;
+  color: var(--chat-accent-text, #000);
 }
 
 // ============================================================
@@ -211,6 +212,7 @@
 
 .Chat--style-cyberpunk .Chat__badge {
   background-color: var(--chat-accent, #ff0080);
+  color: var(--chat-accent-text, #000);
   box-shadow: 0 0 6px var(--chat-accent, #ff0080);
 }
 
@@ -251,7 +253,7 @@
 
 .Chat--style-sakura .Chat__badge {
   background-color: var(--chat-accent, #ff8fa3);
-  color: #3a0a15;
+  color: var(--chat-accent-text, #3a0a15);
 }
 
 // ============================================================
@@ -337,7 +339,7 @@
 
 .Chat--style-vaporwave .Chat__badge {
   background: var(--chat-accent, linear-gradient(135deg, #ff69b4, #00d4ff));
-  color: #000;
+  color: var(--chat-accent-text, #000);
 }
 
 // ============================================================

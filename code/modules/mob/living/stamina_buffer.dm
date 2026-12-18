@@ -21,12 +21,22 @@
 	UpdateStaminaBuffer()
 	return TRUE
 
+/// Maximum action stamina used by regeneration and the stamina HUD.
+/mob/living/proc/get_stamina_buffer_max()
+	CONFIG_CACHE_ENTRY_AND_FETCH_VALUE(number/stamina_combat/buffer_max, buffer_max)
+	return buffer_max
+
+/mob/living/carbon/human/get_stamina_buffer_max()
+	. = ..()
+	if((dna?.blood_type == "B+" || dna?.blood_type == "B-") && dna.species?.can_choose_blood_type())
+		. += BLOOD_TYPE_B_STAMINA_BONUS
+
 /**
   * Updates our stamina buffer amount.
   */
 /mob/living/proc/UpdateStaminaBuffer(updating_hud = TRUE)
 	var/time = world.time - stamina_buffer_regen_last
-	CONFIG_CACHE_ENTRY_AND_FETCH_VALUE(number/stamina_combat/buffer_max, buffer_max)
+	var/buffer_max = get_stamina_buffer_max()
 	stamina_buffer_regen_last = world.time
 	if((stamina_buffer >= buffer_max) || !(combat_flags & COMBAT_FLAG_STAMINA_BUFFER))
 		stamina_buffer = buffer_max

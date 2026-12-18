@@ -44,6 +44,11 @@
 	/// ID таймера шага
 	var/step_timer = null
 
+/datum/computer_file/program/snake/Destroy()
+	game_active = FALSE
+	stop_timer()
+	return ..()
+
 /datum/computer_file/program/snake/kill_program(forced)
 	game_active = FALSE
 	stop_timer()
@@ -106,8 +111,9 @@
 	death_reason = reason
 	if(score > high_score)
 		high_score = score
-	if(computer)
-		playsound(computer.loc, 'sound/arcade/lose.ogg', 50)
+	var/atom/host = ui_host()
+	if(host)
+		playsound(host, 'sound/arcade/lose.ogg', 50)
 
 /datum/computer_file/program/snake/proc/step_game()
 	if(!game_active || paused)
@@ -143,8 +149,9 @@
 	// Проверяем еду
 	if(nx == food_pos["x"] && ny == food_pos["y"])
 		score++
-		if(computer)
-			playsound(computer.loc, 'sound/arcade/mana.ogg', 30, TRUE)
+		var/atom/host = ui_host()
+		if(host)
+			playsound(host, 'sound/arcade/mana.ogg', 30, TRUE)
 		spawn_food()
 		// Ускорение каждые 5 очков
 		if(score % 5 == 0 && speed > 2)

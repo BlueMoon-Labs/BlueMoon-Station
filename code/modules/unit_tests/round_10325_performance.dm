@@ -31,7 +31,7 @@
 	var/captured_envdry
 	var/turf/captured_virtual_hearer
 
-/mob/living/round_sound_listener/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners)
+/mob/living/round_sound_listener/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners, use_reverb = FALSE, sound_id = null)
 	captured_pressure = source_pressure
 	captured_echo = source_echo
 	captured_envwet = envwet
@@ -51,25 +51,27 @@
 	playsound(source, 'sound/machines/ping.ogg', ROUND_SOUND_TEST_VOLUME, FALSE)
 	var/datum/gas_mixture/air = source.return_air()
 	var/pressure = air.return_pressure()
-	var/list/echo = sound_echo_for(ROUND_SOUND_TEST_ENV_FULL, ROUND_SOUND_TEST_ENV_MUTED)
+	var/list/echo = sound_echo_for(ROUND_SOUND_TEST_ENV_FULL, ROUND_SOUND_TEST_ENV_FULL)
 	for(var/mob/living/round_sound_listener/listener as anything in listeners)
 		TEST_ASSERT_EQUAL(listener.captured_pressure, pressure, "Давление источника не передано")
 		TEST_ASSERT(listener.captured_echo == echo, "Список эха не переиспользован")
 	playsound(source, 'sound/machines/ping.ogg', ROUND_SOUND_TEST_VOLUME, FALSE, pressure_affected = FALSE)
 	for(var/mob/living/round_sound_listener/listener as anything in listeners)
 		TEST_ASSERT_NULL(listener.captured_pressure, "Ненужный расчёт давления")
-		TEST_ASSERT_NULL(listener.captured_echo, "Ненужный расчёт эха")
+		TEST_ASSERT_NOTNULL(listener.captured_echo, "Эхо обязано передаваться и без расчёта давления")
+		TEST_ASSERT_EQUAL(listener.captured_echo[3], ROUND_SOUND_TEST_ENV_FULL, "Area reverb обязан открывать комнату даже без расчёта давления")
 
 /// AV-перенаправление сохраняет давление источника, но меняет параметры эха.
 /datum/unit_test/sound_redirect_context/Run()
 	var/mob/body = allocate(/mob, run_loc_floor_bottom_left)
 	var/mob/living/round_sound_listener/listener = allocate(/mob/living/round_sound_listener)
+	var/list/source_echo = sound_echo_for(ROUND_SOUND_TEST_ENV_FULL, ROUND_SOUND_TEST_ENV_MUTED)
 	body.audiovisual_redirect = listener
-	body.playsound_local(run_loc_floor_bottom_left, 'sound/machines/ping.ogg', ROUND_SOUND_TEST_VOLUME, FALSE, source_pressure = ROUND_SOUND_TEST_VACUUM_PRESSURE, source_echo = sound_echo_for(ROUND_SOUND_TEST_ENV_FULL, ROUND_SOUND_TEST_ENV_MUTED))
+	body.playsound_local(run_loc_floor_bottom_left, 'sound/machines/ping.ogg', ROUND_SOUND_TEST_VOLUME, FALSE, source_pressure = ROUND_SOUND_TEST_VACUUM_PRESSURE, source_echo = source_echo)
 	TEST_ASSERT_EQUAL(listener.captured_pressure, ROUND_SOUND_TEST_VACUUM_PRESSURE, "Нулевое давление потеряно при перенаправлении")
-	TEST_ASSERT_NULL(listener.captured_echo, "Перенаправление получило исходный список эха")
-	TEST_ASSERT_EQUAL(listener.captured_envwet, ROUND_SOUND_TEST_ENV_FULL, "Параметр envwet не изменён")
-	TEST_ASSERT_EQUAL(listener.captured_envdry, ROUND_SOUND_TEST_ENV_MUTED, "Параметр envdry не изменён")
+	TEST_ASSERT(listener.captured_echo == source_echo, "Перенаправление потеряло исходный список эха")
+	TEST_ASSERT_EQUAL(listener.captured_envwet, ROUND_SOUND_TEST_ENV_MUTED, "envwet переставлен при перенаправлении")
+	TEST_ASSERT_EQUAL(listener.captured_envdry, ROUND_SOUND_TEST_ENV_FULL, "envdry переставлен при перенаправлении")
 	TEST_ASSERT_EQUAL(listener.captured_virtual_hearer, run_loc_floor_bottom_left, "Позиция виртуального слушателя потеряна")
 	body.audiovisual_redirect = null
 

@@ -56,10 +56,11 @@
 				M.real_name = fields["name"]
 				M.dna.unique_enzymes = fields["UE"]
 				M.name = M.real_name
-				M.dna.blood_type = fields["blood_type"]
+				M.dna.set_blood_type(fields["blood_type"])
 			if(fields["UI"])	//UI+UE
 				M.dna.uni_identity = merge_text(M.dna.uni_identity, fields["UI"])
-				M.updateappearance(mutations_overlay_update=1)
+				hair_paint_copy_features(fields, M.dna.features)
+				M.updateappearance(mutations_overlay_update=1, restore_hair_paint = TRUE)
 		log_attack("[log_msg] [loc_name(user)]")
 		return TRUE
 	return FALSE
@@ -527,13 +528,22 @@
 				M.real_name = fields["name"]
 				M.dna.unique_enzymes = fields["UE"]
 				M.name = M.real_name
-				M.dna.blood_type = fields["blood_type"]
+				M.dna.set_blood_type(fields["blood_type"])
 				M.dna.temporary_mutations[UE_CHANGED] = endtime
 			if(fields["UI"])	//UI+UE
+				var/list/snapshot = M.dna.previous["hair_paint_snapshot"]
 				if(!M.dna.previous["UI"])
 					M.dna.previous["UI"] = M.dna.uni_identity
+					snapshot = list()
+					hair_paint_copy_features(M.dna.features, snapshot)
+					M.dna.previous["hair_paint_snapshot"] = snapshot
+				if(snapshot && fields["hair_paint"] && ishuman(M) && !("grad_style" in snapshot))
+					var/mob/living/carbon/human/human = M
+					snapshot["grad_style"] = human.grad_style
+					snapshot["grad_color"] = human.grad_color
 				M.dna.uni_identity = merge_text(M.dna.uni_identity, fields["UI"])
-				M.updateappearance(mutations_overlay_update=1)
+				hair_paint_copy_features(fields, M.dna.features)
+				M.updateappearance(mutations_overlay_update=1, restore_hair_paint = TRUE)
 				M.dna.temporary_mutations[UI_CHANGED] = endtime
 		log_attack("[log_msg] [loc_name(user)]")
 		return TRUE

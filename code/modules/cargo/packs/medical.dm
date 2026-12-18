@@ -35,18 +35,18 @@
 
 /datum/supply_pack/medical/bloodpacks
 	name = "Blood Pack Variety Crate"
-	desc = "Содержит девять различных наборов крови для  введения пациентам, а также два универсальных набора синтетической крови."
+	desc = "Содержит пакеты всех восьми обычных групп крови, гель, гемолимфу и два пакета синтетической крови."
 	cost = 3800
 	contains = list(/obj/item/reagent_containers/blood/synthetics,
 					/obj/item/reagent_containers/blood/synthetics,
-					/obj/item/reagent_containers/blood/random,
 					/obj/item/reagent_containers/blood/APlus,
 					/obj/item/reagent_containers/blood/AMinus,
 					/obj/item/reagent_containers/blood/BPlus,
 					/obj/item/reagent_containers/blood/BMinus,
+					/obj/item/reagent_containers/blood/ABPlus,
+					/obj/item/reagent_containers/blood/ABMinus,
 					/obj/item/reagent_containers/blood/OPlus,
 					/obj/item/reagent_containers/blood/OMinus,
-					/obj/item/reagent_containers/blood/lizard,
 					/obj/item/reagent_containers/blood/jellyblood,
 					/obj/item/reagent_containers/blood/insect)
 	crate_name = "blood freezer"
@@ -105,6 +105,13 @@
 					/obj/item/defibrillator/loaded)
 	crate_name = "defibrillator crate"
 
+/datum/supply_pack/medical/dna_disks
+	name = "Диски для генетиков"
+	desc = "Коробка с семью пустыми дискетами для хранения генетических данных и мутаций."
+	cost = 800
+	contains = list(/obj/item/storage/box/disks)
+	crate_name = "ящик с дисками для генетиков"
+
 /datum/supply_pack/medical/iv_drip
 	name = "IV Drip Crate"
 	desc = "Содержит три подставки для капельницы."
@@ -117,7 +124,7 @@
 /datum/supply_pack/medical/medicalhardsuit
 	name = "Medical Hardsuits crate"
 	desc = "Есть люди, которых вынесло в космос? Пробоина в той комнате, где труп вашего товарища? Не бойтесь, теперь вы можете купить три медицинских скафандра с масками и баллонами для воздуха, чтобы спасти своих товарищей по экипажу. Требуется медицинский доступ для открытия."
-	cost = 8250
+	cost = 3000
 	access = ACCESS_MEDICAL
 	contains = list(/obj/item/tank/internals/air,
 					/obj/item/clothing/mask/gas,

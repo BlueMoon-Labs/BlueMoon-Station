@@ -60,6 +60,8 @@ All foods are distributed among various categories. Use common sense.
 	var/slices_num
 	var/eatverb
 	var/cooked_type = null  //for microwave cooking. path of the resulting item after microwaving
+	/// Time spent on a hot cooking surface, including heat before removal.
+	var/seconds_heated = 0
 	var/filling_color = "#FFFFFF" //color to use when added to custom food.
 	var/custom_food_type = null  //for food customizing. path of the custom food to create
 	var/junkiness = 0  //for junk food. used to lower human satiety.
@@ -93,12 +95,28 @@ All foods are distributed among various categories. Use common sense.
 	return ..()
 
 /// This proc handles the microwave component. Overwrite if you want special microwave results.
-/// By default, all food is microwavable. However, they will be microwaved into a bad recipe (burnt mess).
+/// Only dedicated microwave conversions attach the element; other dishes use their appliance or reheat.
 /obj/item/reagent_containers/food/snacks/proc/make_microwaveable()
+	if(raw_food_heat_method(type, cooked_type))
+		return // Raw dishes belong in their designated kitchen appliance.
 	if(!cooked_type)
-		AddElement(/datum/element/microwavable, /obj/item/reagent_containers/food/snacks/badrecipe, bad_recipe = TRUE)
-	else
-		AddElement(/datum/element/microwavable, cooked_type)
+		return // Finished food can be reheated without becoming a burnt mess.
+	AddElement(/datum/element/microwavable, cooked_type)
+
+#define MICROWAVE_REHEAT_TEMPERATURE (T0C + 80)
+
+/obj/item/reagent_containers/food/snacks/microwave_act(obj/machinery/microwave/microwave_source, mob/microwaver, randomize_pixel_offset)
+	var/heat_method = raw_food_heat_method(type, cooked_type)
+	if(heat_method)
+		if(microwaver)
+			to_chat(microwaver, span_warning(cooking_method_instructions(heat_method, direct = TRUE)))
+		return NONE
+	if(!cooked_type)
+		reagents.expose_temperature(MICROWAVE_REHEAT_TEMPERATURE)
+		return COMPONENT_MICROWAVE_SUCCESS
+	return ..()
+
+#undef MICROWAVE_REHEAT_TEMPERATURE
 
 ///This proc handles processable elements, overwrite this if you want to add behavior such as slicing, forking, spooning, whatever, to turn the item into something else
 /obj/item/reagent_containers/food/snacks/proc/make_processable()
@@ -207,7 +225,9 @@ All foods are distributed among various categories. Use common sense.
 				econ_food_eaten(src, M)
 				var/fraction = min(bitesize / reagents.total_volume, 1)
 				reagents.reaction(M, INGEST, fraction)
-				reagents.trans_to(M, bitesize, log = TRUE)
+				var/amount_eaten = reagents.trans_to(M, bitesize, log = TRUE)
+				if(amount_eaten > 0 && is_raw_seafood() && !(locate(/datum/disease/parasite) in M.diseases))
+					M.ForceContractDisease(new /datum/disease/parasite(), make_copy = FALSE, del_on_fail = TRUE)
 				bitecount++
 				On_Consume(M)
 				checkLiked(fraction, M)
@@ -215,12 +235,18 @@ All foods are distributed among various categories. Use common sense.
 
 	return FALSE
 
+/obj/item/reagent_containers/food/snacks/proc/is_raw_seafood()
+	return CHECK_MULTIPLE_BITFIELDS(foodtype, RAW | SEAFOOD) && !(foodtype & FRIED)
+
 /obj/item/reagent_containers/food/snacks/CheckAttackCooldown(mob/user, atom/target)
 	var/fast = HAS_TRAIT(user, TRAIT_VORACIOUS) && (user == target)
 	return user.CheckActionCooldown(fast? CLICK_CD_RANGE : CLICK_CD_MELEE)
 
 /obj/item/reagent_containers/food/snacks/examine(mob/user)
 	. = ..()
+	var/direct_method = raw_food_heat_method(type, cooked_type)
+	if(direct_method)
+		. += span_notice(cooking_method_instructions(direct_method, direct = TRUE))
 	if(food_quality >= 70)
 		. += "It is of a high quality."
 	else
@@ -262,7 +288,21 @@ All foods are distributed among various categories. Use common sense.
 //Called when you finish tablecrafting a snack.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
 	..()
+	// Ролл с имитацией карпа или уже обжаренным филе не содержит сырой рыбы.
+	if(istype(R) && !R.cooking_method && !cooked_type && is_raw_seafood())
+		foodtype &= ~RAW
+		for(var/obj/item/reagent_containers/food/snacks/ingredient in contents)
+			if(ingredient.is_raw_seafood())
+				foodtype |= RAW
+				break
 	reagents.clear_reagents()
+	// Combining ingredients must not discard their contents at the snack's default capacity.
+	var/required_volume = 0
+	for(var/obj/item/reagent_containers/ingredient in contents)
+		required_volume += ingredient.reagents?.total_volume
+	for(var/reagent_type in bonus_reagents)
+		required_volume += bonus_reagents[reagent_type]
+	reagents.maximum_volume = max(reagents.maximum_volume, required_volume)
 	for(var/obj/item/reagent_containers/RC in contents)
 		RC.reagents.trans_to(reagents, RC.reagents.maximum_volume)
 	if(istype(R))
@@ -286,6 +326,10 @@ All foods are distributed among various categories. Use common sense.
 /obj/item/reagent_containers/food/snacks/OnCreatedFromProcessing(mob/living/user, obj/item/work_tool, list/chosen_option, atom/original_atom)
 	..()
 
+	var/obj/item/reagent_containers/food/snacks/original_food = original_atom
+	if(istype(original_food) && original_food.slice_path == type && is_raw_seafood() && !original_food.is_raw_seafood())
+		foodtype &= ~RAW
+
 	if(!original_atom.reagents)
 		return
 
@@ -293,7 +337,10 @@ All foods are distributed among various categories. Use common sense.
 	var/volume = ROUND_UP(original_atom.reagents.maximum_volume / chosen_option[TOOL_PROCESSING_AMOUNT])
 
 	create_reagents(volume, reagents?.reagents_holder_flags)
-	original_atom.reagents.trans_to(src, original_atom.reagents.total_volume / chosen_option[TOOL_PROCESSING_AMOUNT])
+	var/reagents_per_result = chosen_option[TOOL_PROCESSING_REAGENTS_PER_RESULT]
+	if(isnull(reagents_per_result))
+		reagents_per_result = original_atom.reagents.total_volume / chosen_option[TOOL_PROCESSING_AMOUNT]
+	original_atom.reagents.trans_to(src, reagents_per_result)
 
 	if(original_atom.name != initial(original_atom.name))
 		name = "slice of [original_atom.name]"

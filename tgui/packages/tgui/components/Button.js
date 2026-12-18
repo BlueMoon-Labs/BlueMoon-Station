@@ -64,6 +64,8 @@ export const Button = props => {
         className,
       ])}
       tabIndex={disabled ? undefined : '0'}
+      role="button"
+      aria-disabled={disabled ? true : undefined}
       onClick={e => {
         if (!disabled && onClick) {
           onClick(e);

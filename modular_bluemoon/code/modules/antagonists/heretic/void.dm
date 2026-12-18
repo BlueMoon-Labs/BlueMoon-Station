@@ -25,7 +25,7 @@
 
 /datum/status_effect/heretic_void_chill
 	id = "heretic_void_chill"
-	duration = 4 SECONDS
+	duration = HERETIC_VOID_CHILL_DURATION
 	tick_interval = -1
 	status_type = STATUS_EFFECT_REFRESH
 	alert_type = /atom/movable/screen/alert/status_effect/heretic_void_chill
@@ -76,6 +76,8 @@
 	var/list/obj/machinery/light/frosted_lamps = list()
 	var/list/datum/status_effect/heretic_void_prison/prisons = list()
 	var/void_failure
+	/// Вальс: REF цели -> когда метка снова выбьет у неё вещь.
+	var/list/waltz_disarm_ready = list()
 
 /datum/eldritch_knowledge/base_void/pocket_door(mob/living/user, mob/living/victim)
 	if(!door_holds(user, victim))
@@ -130,9 +132,12 @@
 		return FALSE
 	frosted_lamps += lamp
 	RegisterSignal(lamp, COMSIG_ATOM_UPDATED_ICON, PROC_REF(on_lamp_updated))
-	while(length(frosted_lamps) > HERETIC_VOID_FROST_LIMIT)
+	while(length(frosted_lamps) > frost_limit())
 		thaw_lamp(frosted_lamps[1])
 	return TRUE
+
+/datum/eldritch_knowledge/base_void/proc/frost_limit()
+	return subpath_is(HERETIC_SUBPATH_VOID_HUSH) ? HERETIC_VOID_HUSH_FROST_LIMIT : HERETIC_VOID_FROST_LIMIT
 
 /datum/eldritch_knowledge/base_void/proc/thaw_lamp(obj/machinery/light/lamp)
 	var/datum/component/heretic_craft/craft = heretic_craft_on(lamp, HERETIC_VOID_FROST_CRAFT)
@@ -468,6 +473,16 @@
 	var/cooldown_text = COOLDOWN_FINISHED(upgrade, blink_cooldown) ? "Ищущий клинок: сдвиг готов." : "Ищущий клинок: сдвиг восстановится через [DisplayTimeText(COOLDOWN_TIMELEFT(upgrade, blink_cooldown))]."
 	. += span_notice(cooldown_text)
 
+/// Почему пространство не пустит перенос Пустоты; проверяется до применения, чтобы щелчок не пропал впустую.
+/proc/heretic_void_teleport_lock(atom/movable/mover, turf/destination, mob/user)
+	if(HAS_TRAIT(mover, TRAIT_NO_TELEPORT))
+		return "Пространство вокруг [mover == user ? "вас" : "[mover]"] закреплено: перенос не сработает, пока держится запрет телепортации."
+	for(var/turf/place in list(get_turf(mover), destination))
+		var/area/zone = get_area(place)
+		if(zone.area_flags & NOTELEPORT)
+			return "Пространство в зоне «[zone.name]» закреплено: здесь не работает никакая телепортация, как и на ЦентКоме."
+	return null
+
 /proc/heretic_void_overheated(mob/living/owner)
 	return owner.on_fire || owner.bodytemperature > BODYTEMP_NORMAL + HERETIC_VOID_HEAT_MARGIN
 
@@ -513,7 +528,7 @@
 
 /datum/component/heretic_void_storm/proc/deflect(mob/living/source, real_attack, atom/object, damage, attack_text, attack_type, armour_penetration, mob/living/attacker, def_zone, list/return_list, attack_direction)
 	SIGNAL_HANDLER
-	if(heretic_void_overheated(source))
+	if(return_list?[HERETIC_BLOCK_ABSORBED] || heretic_void_overheated(source))
 		return BLOCK_NONE
 	var/obj/item/projectile/projectile = heretic_try_deflect(source, real_attack, object, attack_type, deflect_chance)
 	if(!projectile)
@@ -524,6 +539,7 @@
 	if(COOLDOWN_FINISHED(src, deflect_visual) && heretic_vfx_watched(source))
 		COOLDOWN_START(src, deflect_visual, HERETIC_VOID_DEFLECT_THROTTLE)
 		show_deflect(source, projectile.Angle)
+	return_list?[HERETIC_BLOCK_ABSORBED] = TRUE
 	return BLOCK_SUCCESS | BLOCK_REDIRECTED
 
 /// Пространство рябит в точке попадания, иней сыплется по новому курсу снаряда, воздух вспыхивает холодом.
@@ -574,6 +590,184 @@
 	lifespan = 0.7 SECONDS
 	fade = 0.35 SECONDS
 	fadein = 0
+
+/datum/eldritch_knowledge/base_void/on_mark_detonated(mob/living/user, mob/living/target)
+	. = ..()
+	if(QDELETED(target) || target.stat == DEAD)
+		return
+	if(subpath_is(HERETIC_SUBPATH_VOID_WALTZ))
+		waltz_disarm(target)
+	else if(subpath_is(HERETIC_SUBPATH_VOID_BLIZZARD))
+		if(!heretic_void_overheated(target))
+			target.Immobilize(HERETIC_VOID_BLIZZARD_ROOT)
+			to_chat(target, span_userdanger("Иней вмораживает ваши ноги в пол!"))
+	else if(subpath_is(HERETIC_SUBPATH_VOID_HUSH))
+		target.apply_status_effect(/datum/status_effect/heretic_void_hush)
+
+/// Вальс: вещь из активной руки отлетает на соседнюю клетку, не чаще раза в 20 секунд с одной цели.
+/datum/eldritch_knowledge/base_void/proc/waltz_disarm(mob/living/target)
+	var/obj/item/held = target.get_active_held_item()
+	var/key = REF(target)
+	if(!held || iscyborg(target) || (held.item_flags & ABSTRACT) || HAS_TRAIT(held, TRAIT_NODROP) || waltz_disarm_ready[key] > world.time)
+		return FALSE
+	if(!target.dropItemToGround(held))
+		return FALSE
+	for(var/ready_key in waltz_disarm_ready.Copy())
+		if(waltz_disarm_ready[ready_key] <= world.time)
+			waltz_disarm_ready -= ready_key
+	waltz_disarm_ready[key] = world.time + HERETIC_VOID_WALTZ_DISARM_COOLDOWN
+	var/list/landings = list()
+	var/turf/origin = get_turf(target)
+	for(var/turf/open/spot in orange(1, target))
+		if(!spot.is_blocked_turf(TRUE) && !isgroundlessturf(spot) && heretic_step_open(origin, spot))
+			landings += spot
+	if(length(landings) && !QDELETED(held) && isturf(held.loc))
+		held.forceMove(pick(landings))
+	target.visible_message(span_warning("Холод сводит пальцы [target], и [held] отлетает в сторону!"), span_userdanger("Холод сводит пальцы, и [held] вылетает из руки!"))
+	return TRUE
+
+/// Белая тишина: ближайшая своя лампа в инее на виду не дальше HERETIC_VOID_HUSH_LAMP_RANGE клеток.
+/datum/eldritch_knowledge/base_void/proc/hush_lamp(mob/living/user)
+	var/best_distance = INFINITY
+	for(var/obj/machinery/light/lamp as anything in frosted_lamps)
+		if(QDELETED(lamp) || lamp.z != user.z)
+			continue
+		var/distance = get_dist(user, lamp)
+		if(distance > HERETIC_VOID_HUSH_LAMP_RANGE || distance >= best_distance || !can_see(user, lamp, HERETIC_VOID_HUSH_LAMP_RANGE))
+			continue
+		. = lamp
+		best_distance = distance
+
+/// Зимний предел по стуже: Буран шире, Белая тишина встаёт под лампой в инее.
+/proc/heretic_void_combat_zone(datum/eldritch_knowledge/base_void/void, mob/living/user)
+	var/turf/center = get_turf(user)
+	var/zone_type = /obj/effect/heretic_combat_zone/void
+	if(void.subpath_is(HERETIC_SUBPATH_VOID_BLIZZARD))
+		zone_type = /obj/effect/heretic_combat_zone/void/blizzard
+	else if(void.subpath_is(HERETIC_SUBPATH_VOID_HUSH))
+		zone_type = /obj/effect/heretic_combat_zone/void/hush
+		var/obj/machinery/light/lamp = void.hush_lamp(user)
+		if(lamp)
+			center = get_turf(lamp)
+	return new zone_type(center, user.mind)
+
+/obj/effect/heretic_combat_zone/void/blizzard
+	radius = HERETIC_VOID_BLIZZARD_RADIUS
+	duration = HERETIC_VOID_BLIZZARD_DURATION
+
+/obj/effect/heretic_combat_zone/void/hush
+	var/list/datum/weakref/dimmed_lamps = list()
+
+/obj/effect/heretic_combat_zone/void/hush/Initialize(mapload, datum/mind/master)
+	. = ..()
+	for(var/obj/machinery/light/lamp in range(radius, src))
+		if((lamp.loc in field_turfs) && heretic_dusk_dim_lamp(lamp))
+			dimmed_lamps += WEAKREF(lamp)
+
+/obj/effect/heretic_combat_zone/void/hush/Destroy()
+	for(var/datum/weakref/lamp_ref as anything in dimmed_lamps)
+		heretic_dusk_restore_lamp(lamp_ref)
+	dimmed_lamps.Cut()
+	return ..()
+
+/// Белая тишина: рация не берёт голос отмеченного.
+/datum/status_effect/heretic_void_hush
+	id = "heretic_void_hush"
+	duration = HERETIC_VOID_HUSH_RADIO_SILENCE
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = null
+	COOLDOWN_DECLARE(hush_notice)
+
+/datum/status_effect/heretic_void_hush/on_apply()
+	. = ..()
+	RegisterSignal(owner, COMSIG_MOVABLE_USING_RADIO, PROC_REF(jam_radio))
+	to_chat(owner, span_warning("В ушах звенит белая тишина: рация не возьмёт ваш голос [DisplayTimeText(duration)]."))
+
+/datum/status_effect/heretic_void_hush/on_remove()
+	UnregisterSignal(owner, COMSIG_MOVABLE_USING_RADIO)
+	return ..()
+
+/datum/status_effect/heretic_void_hush/proc/jam_radio(atom/movable/source, obj/item/radio/radio)
+	SIGNAL_HANDLER
+	if(COOLDOWN_FINISHED(src, hush_notice))
+		COOLDOWN_START(src, hush_notice, 3 SECONDS)
+		to_chat(owner, span_warning("Рация шипит инеем и не берёт голос. Кричите или пишите с КПК."))
+	return COMPONENT_CANNOT_USE_RADIO
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie
+	/// Вальс: переключение и выбор первого не снимают прицел, второй указывается следующим кликом.
+	var/waltz_keep_aim = FALSE
+	var/waltz_pair_timer
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/InterceptClickOn(mob/living/caller, params, atom/target)
+	. = ..()
+	waltz_keep_aim = FALSE
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/remove_ranged_ability(msg)
+	if(waltz_keep_aim)
+		return
+	return ..()
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_set_first(mob/living/partner, mob/living/user)
+	deltimer(waltz_pair_timer)
+	waltz_pair_timer = null
+	first_partner = partner ? WEAKREF(partner) : null
+	if(partner)
+		waltz_pair_timer = addtimer(CALLBACK(src, PROC_REF(waltz_forget_first), WEAKREF(user)), HERETIC_VOID_WALTZ_PAIR_TIME, TIMER_STOPPABLE)
+
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_forget_first(datum/weakref/user_ref)
+	waltz_pair_timer = null
+	if(!first_partner)
+		return
+	first_partner = null
+	var/mob/living/user = user_ref?.resolve()
+	if(user)
+		to_chat(user, span_warning("Пара для Аплодисментов распалась: укажите первого заново."))
+
+/// Вальс: нажатие на себя переключает обмен двух других; первый указанный ждёт второго HERETIC_VOID_WALTZ_PAIR_TIME и должен остаться в поле зрения.
+/obj/effect/proc_holder/spell/pointed/boogie_woogie/proc/waltz_cast(mob/living/target, mob/living/user)
+	if(target == user)
+		swap_others = !swap_others
+		waltz_set_first(null)
+		waltz_keep_aim = ranged_ability_user == user
+		if(action)
+			action.name = swap_others ? "[initial(name)]: двое других" : initial(name)
+			action.UpdateButtons()
+		revert_cast(user)
+		to_chat(user, span_notice(swap_others ? "Аплодисменты меняют местами двух других: укажите первого, затем второго." : "Аплодисменты снова меняют местами вас и цель."))
+		return TRUE
+	if(!swap_others)
+		return FALSE
+	var/mob/living/first = first_partner?.resolve()
+	if(QDELETED(first) || first == target || !(first in view_or_range(range, user, selection_type)) || !can_target(first, user, TRUE))
+		if(first && first != target)
+			to_chat(user, span_warning("[first] больше не годится в пару: первым становится [target]."))
+		waltz_set_first(target, user)
+		waltz_keep_aim = ranged_ability_user == user
+		revert_cast(user)
+		to_chat(user, span_notice("[target] - первый в паре. Укажите второго за [DisplayTimeText(HERETIC_VOID_WALTZ_PAIR_TIME)]."))
+		return TRUE
+	waltz_set_first(null)
+	var/turf/first_turf = get_turf(first)
+	var/turf/second_turf = get_turf(target)
+	var/lock = heretic_void_teleport_lock(first, second_turf, user) || heretic_void_teleport_lock(target, first_turf, user)
+	if(lock || !do_teleport(first, second_turf, channel = TELEPORT_CHANNEL_MAGIC))
+		heretic_revert_cast(user, lock || "Пространство здесь закреплено: телепортация не работает.")
+		return TRUE
+	if(!do_teleport(target, first_turf, channel = TELEPORT_CHANNEL_MAGIC))
+		do_teleport(first, first_turf, channel = TELEPORT_CHANNEL_MAGIC)
+		heretic_revert_cast(user, "Пространство здесь закреплено: телепортация не работает.")
+		return TRUE
+	user.emote("clap1")
+	playsound(first_turf, HERETIC_VOID_APPLAUSE_SOUND, 40, TRUE)
+	playsound(second_turf, HERETIC_VOID_APPLAUSE_SOUND, 40, TRUE)
+	new /obj/effect/temp_visual/heretic_void_swap(first_turf)
+	new /obj/effect/temp_visual/heretic_void_swap(second_turf)
+	for(var/mob/living/partner as anything in list(first, target))
+		if(heretic_can_affect(user, partner, chargecost = 0))
+			partner.apply_status_effect(/datum/status_effect/heretic_void_chill)
+	log_combat(user, first, "меняет Аплодисментами местами с [key_name(target)]")
+	return TRUE
 
 #undef HERETIC_VOID_INK
 #undef HERETIC_VOID_MOTE_RATE

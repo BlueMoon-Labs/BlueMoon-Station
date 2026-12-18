@@ -6,7 +6,7 @@
 #
 # If a python.exe installed by `python_.ps1` is present, it will be used.
 # Otherwise, this script requires a system `python3` and `pip` to be provided,
-# and will create a standard virtualenv in which to install `requirements.txt`.
+# and will create a versioned virtualenv to install `requirements.txt`.
 set -e
 
 # Convenience variables
@@ -59,7 +59,9 @@ if [ "$(uname)" = "Linux" ] || [ ! -f "$PythonExe" ]; then
 	fi
 
 	# Create a venv and activate it
-	PythonDir="$Cache/venv"
+	# An older cached interpreter cannot be upgraded by pip or by installing
+	# a newer system Python. Keep each required version in its own environment.
+	PythonDir="$Cache/venv-$PythonVersion"
 	if [ ! -d "$PythonDir" ]; then
 		echo "Creating virtualenv..."
 		"$PythonExe" -m venv "$PythonDir"

@@ -54,6 +54,7 @@
 	subcategory = CAT_EAST
 
 /datum/crafting_recipe/food/tonkatsuwurst
+	cooking_method = COOK_FRYER
 	name = "Tonkatsuwurst"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/sausage = 1,

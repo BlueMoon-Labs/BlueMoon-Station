@@ -991,11 +991,14 @@ BLUEMOON REMOVAL END */
 	if(tool.tool_behaviour == TOOL_SHOVEL || istype(tool, /obj/item/broom/liquidator))
 		radiation_pulse(get_turf(src), 1000, 5) // BLUEMOON CHANGES - более безопасная проверка на src.loc
 		to_chat(user, "<span class='notice'>You start to clear [src]...</span>")
-		if(tool.use_tool(src, user, 50, volume=100))
+		if(tool.use_tool(src, user, 50, volume=100) && !QDELETED(src))
 			to_chat(user, "<span class='notice'>You clear [src]. </span>")
-			qdel(src)
+			clear_waste()
 			return
 	. = ..()
+
+/obj/effect/decal/nuclear_waste/proc/clear_waste()
+	qdel(src)
 
 /datum/weather/nuclear_fallout
 	name = "nuclear fallout"

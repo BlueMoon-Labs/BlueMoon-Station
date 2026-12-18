@@ -84,4 +84,5 @@
 
 /mob/living/simple_animal/crab/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/pet_bonus, "довольно щёлкает клешнями!", EMOTE_AUDIBLE)
 	AddElement(/datum/element/mob_holder, worn_state = icon_state, inv_slots = mob_size <= MOB_SIZE_SMALL ? (ITEM_SLOT_HEAD | ITEM_SLOT_NECK) : NONE)

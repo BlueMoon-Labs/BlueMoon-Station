@@ -527,7 +527,7 @@
 		overlay_object = new
 		overlay_object.icon_state = "[choice]"
 		hover_overlays_cache[choice] = overlay_object
-	overlay_object.icon = overlay_icon
+	overlay_object.icon = get_zone_overlay_icon(choice) // Bluemoon EDIT
 	vis_contents += overlay_object
 
 /obj/effect/overlay/zone_sel
@@ -543,6 +543,8 @@
 		hovering = null
 
 /atom/movable/screen/zone_sel/proc/get_zone_at(icon_x, icon_y)
+	if((icon_x in 23 to 29) && (icon_y in 4 to 9)) // Bluemoon ADD
+		return BODY_ZONE_TAIL
 	switch(icon_y)
 		if(1 to 9) //Legs
 			switch(icon_x)
@@ -594,7 +596,10 @@
 	. = ..()
 	if(!hud?.mymob)
 		return
-	. += mutable_appearance(overlay_icon, "[hud.mymob.zone_selected]")
+	var/zone = hud.mymob.zone_selected // Bluemoon EDIT
+	if(zone != BODY_ZONE_TAIL) // Bluemoon ADD: Show where the tail can be selected even when another zone is active.
+		. += mutable_appearance(get_zone_overlay_icon(BODY_ZONE_TAIL), BODY_ZONE_TAIL, alpha = 72)
+	. += mutable_appearance(get_zone_overlay_icon(zone), zone) // Bluemoon EDIT
 
 /atom/movable/screen/zone_sel/alien
 	icon = 'icons/mob/screen_alien.dmi'
@@ -905,24 +910,30 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 
 /atom/movable/screen/hunger/robotic/Click(location, control, params)
 	. = ..()
-	if(isliving(usr))
-		var/mob/living/L = usr
-		var/charge_units = max(L.nutrition * 6, 0)
+	if(!ishuman(usr))
+		return
+	var/mob/living/carbon/human/H = usr
+	var/obj/item/stock_parts/cell/cell = H.synth_battery
+	var/info_text = ""
+	info_text += span_info("<div align=center><b>Диагностика энергосистем</b></div>")
+	info_text += "<hr>"
+	if(cell)
+		var/charge_percent = round(cell.percent(), 1)
 		var/charge_status
-		switch(charge_units)
-			if(0 to 1100)
+		switch(charge_percent)
+			if(0 to 20)
 				charge_status = span_danger("низкий")
-			if(1100 to 2200)
+			if(20 to 60)
 				charge_status = span_notice("средний")
 			else
 				charge_status = span_green("высокий")
-		var/info_text = ""
-		info_text += span_info("<div align=center><b>Диагностика энергосистем</b></div>")
-		info_text += "<hr>"
-		info_text += "<div style='margin-top:6px'>Уровень заряда батареи: <b>[charge_status]</b>.</div>"
-		info_text += "<div style='margin-top:6px'>Текущая доступная мощность: <b>[charge_units]W</b>.</div>"
-		info_text += "<div style='margin-top:6px'>[charge_units <= 1100 ? "Работает энергосберегающий режим. Ожидается торможение физических узлов" : "Включена защита от перезаряда"].</div>"
-		to_chat(L, examine_block(info_text))
+		info_text += "<div style='margin-top:6px'>Батарея: <b>[capitalize(cell.name)]</b>.</div>"
+		info_text += "<div style='margin-top:6px'>Уровень заряда: <b>[charge_percent]%</b> ([charge_status]).</div>"
+		info_text += "<div style='margin-top:6px'>Доступно энергии: <b>[round(cell.charge, 1)]</b> из [cell.maxcharge] GQ.</div>"
+		info_text += "<div style='margin-top:6px'>[charge_percent <= 20 ? "Работает энергосберегающий режим. Ожидается торможение физических узлов" : "Система питания в норме"].</div>"
+	else
+		info_text += "<div style='margin-top:6px'><b>Батарея не установлена.</b></div>"
+	to_chat(H, examine_block(info_text))
 /////////////////////////////////////////
 
 /atom/movable/screen/devil

@@ -55,6 +55,9 @@
 	var/nearest = ai_nearest_threat_distance(tile, threats)
 	if(nearest != INFINITY)
 		. += nearest
+	//здесь только что дальним огнём убили своего (pack_morale.dm)
+	if(shooter?.ai_controller?.in_death_zone(tile))
+		. -= AI_DEATH_ZONE_FIRE_PENALTY
 	//враги вплотную к тайлу - плохо (в шаге от нового окружения)
 	for(var/mob/living/threat as anything in threats)
 		if(QDELETED(threat))

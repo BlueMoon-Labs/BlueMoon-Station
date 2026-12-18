@@ -1,0 +1,5 @@
+author: "BlueMoon contributors, TauCetiStation"
+delete-after: True
+changes:
+  - rscadd: "На праздники станционные окна украшаются декором: зимним на Новый год и Рождество, жутким на Хэллоуин, флажками на Масленицу."
+  - imageadd: "Добавлены зимние украшения и масленичные флажки из TauCetiClassic."

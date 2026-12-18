@@ -183,6 +183,10 @@ SUBSYSTEM_DEF(director)
 
 /datum/controller/subsystem/director/proc/register_event_actions()
 	for(var/type in typesof(/datum/round_event_control))
+		// Мезовые ивенты запускает только SSblackmesa_events ( Mesa zone + living players ).
+		// В пуле директора они бы жгли бюджет MAJOR-ступени и висели в intensity_ledger.
+		if(ispath(type, /datum/round_event_control/blackmesa))
+			continue
 		var/datum/round_event_control/event_control = new type()
 		if(!event_control.typepath)
 			continue
@@ -368,18 +372,14 @@ SUBSYSTEM_DEF(director)
 /datum/controller/subsystem/director/proc/antag_target(crew)
 	return profile ? crew * profile.antag_intensity_per_crew : 0
 
-/// Актуализация копилок антаг-пулов: у пула без цели (или с протухшей - can_fire отвалился,
-/// например кончились кандидаты-призраки, либо живой вес затух до нуля) роллится новая.
-/// Валидная цель не перевыбирается - пул последовательно копит и исполняет план.
+// Копилка выбирает новую цель, если прежняя недоступна, потеряла кандидатов или её вес обнулился.
+// Пока цель доступна, пул продолжает копить на неё.
 /datum/controller/subsystem/director/proc/ensure_pool_targets(datum/director_signals/signals)
 	// Контент-код (can_fire) не должен логировать отказы при проверке плана - это не решение о запуске.
 	quiet_eval = TRUE
 	for(var/sev in list(DIRECTOR_SEVERITY_ANTAG, DIRECTOR_SEVERITY_GHOST))
 		var/datum/director_action/target = pool_saving[sev]
-		// Живой вес - часть валидности плана: у действий с изменяемым весом условие может
-		// пропасть уже после выбора цели (вес Lone Operative затухает, когда диск снова
-		// носят - nuclearbomb.dm). План с нулевым весом висел бы до исполнения, и оперативник
-		// приходил бы спустя полчаса после того, как диск унесли, - "спавн без причины".
+		// Условие может исчезнуть после выбора цели: вес Lone Operative обнуляется при смене клетки диска.
 		if(QDELETED(target) || action_recently_failed(target) || !target.can_fire(signals) || !action_preflight(target) || target.get_weight(signals) <= 0)
 			roll_pool_target(sev, signals)
 			continue
@@ -694,10 +694,11 @@ SUBSYSTEM_DEF(director)
 
 /// Неотработанная доля индивидуальной страховки. policy хранит цену, время выдачи роли и
 /// накопленную активность mind на тот момент, поэтому повторная роль того же игрока считается с нуля.
-/datum/controller/subsystem/director/proc/antag_loss_refund_value(list/policy, activity_total = 0)
+/// lost_at - когда роль потеряна: выплата после отсрочки считает возраст роли на момент потери.
+/datum/controller/subsystem/director/proc/antag_loss_refund_value(list/policy, activity_total = 0, lost_at = null)
 	if(!islist(policy) || !profile || profile.antag_loss_refund_window <= 0 || profile.antag_loss_activity_threshold <= 0)
 		return 0
-	var/age = now() - policy["at"]
+	var/age = (isnull(lost_at) ? now() : lost_at) - policy["at"]
 	if(age < 0 || age > profile.antag_loss_refund_window)
 		return 0
 	var/activity = max(0, activity_total - (policy["activity"] || 0))
@@ -720,9 +721,21 @@ SUBSYSTEM_DEF(director)
 	log_game("DIRECTOR: страховка [source_name] вернула [shown] бюджета за раннюю потерю ролей ([lost_count])")
 	return granted
 
+/// Отсрочка страховки: lost_at ставится при первой замеченной потере и снимается, если роль вернулась.
+/// TRUE - потеря продержалась DIRECTOR_ANTAG_LOSS_GRACE, полис можно закрывать.
+/datum/controller/subsystem/director/proc/antag_loss_grace_over(list/policy, lost)
+	if(!lost)
+		policy -= "lost_at"
+		return FALSE
+	if(isnull(policy["lost_at"]))
+		policy["lost_at"] = now()
+	// Сравнение с моментом окончания, а не разность: при дробном world.time разность в float теряет последний бит.
+	return now() >= policy["lost_at"] + DIRECTOR_ANTAG_LOSS_GRACE
+
 /// Одноразово страхует каждую подтверждённо выданную рулсетом роль. Стоимость уже разделена
 /// confirm_action_success() между новыми assigned, поэтому масштабированные и повторные рулсеты
 /// возвращают ровно свою фактически потраченную долю, а не текущий cost на глаз.
+/// Потеря должна продержаться DIRECTOR_ANTAG_LOSS_GRACE: роль, вернувшаяся за это время, полис не закрывает.
 /datum/controller/subsystem/director/proc/refund_lost_ruleset_antags(datum/dynamic_ruleset/rule)
 	if(!length(rule.director_loss_refund_values))
 		return 0
@@ -730,14 +743,16 @@ SUBSYSTEM_DEF(director)
 	var/lost_count = 0
 	for(var/datum/mind/assigned_mind as anything in rule.assigned)
 		var/list/policy = rule.director_loss_refund_values[assigned_mind]
-		if(!islist(policy) || !is_terminal_antag_loss(assigned_mind))
+		if(!islist(policy))
+			continue
+		if(!antag_loss_grace_over(policy, is_terminal_antag_loss(assigned_mind)))
 			continue
 		// Сначала закрываем полис: даже полная выплата не повторится после воскрешения/новой смерти,
 		// а слишком поздняя или уже отработанная роль тоже не будет проверяться бесконечно.
 		rule.director_loss_refund_values -= assigned_mind
 		rule.director_loss_accounted[assigned_mind] = TRUE
 		lost_count++
-		refund += antag_loss_refund_value(policy, assigned_mind.director_activity_total)
+		refund += antag_loss_refund_value(policy, assigned_mind.director_activity_total, policy["lost_at"])
 	return grant_antag_loss_refund(rule.action_name(), refund, lost_count)
 
 /// Текущий score активности антага с ленивым затуханием: полураспад DIRECTOR_ACTIVITY_HALF_LIFE,
@@ -897,15 +912,19 @@ SUBSYSTEM_DEF(director)
 		var/presence_sum = 0
 		var/refund = 0
 		var/lost_count = 0
+		var/pending = 0
 		for(var/datum/mind/assigned_mind as anything in minds)
 			var/mob/current = assigned_mind?.current
 			var/list/policy = refund_values?[assigned_mind]
 			var/role_removed = islist(hard_minds) && (assigned_mind in hard_minds) && !is_hard_antag_mind(assigned_mind)
-			if(!current || current.stat == DEAD || role_removed)
-				if(islist(policy))
-					refund_values -= assigned_mind
-					lost_count++
-					refund += antag_loss_refund_value(policy, assigned_mind.director_activity_total)
+			var/lost = !current || current.stat == DEAD || role_removed
+			if(islist(policy) && antag_loss_grace_over(policy, lost))
+				refund_values -= assigned_mind
+				lost_count++
+				refund += antag_loss_refund_value(policy, assigned_mind.director_activity_total, policy["lost_at"])
+			else if(lost && islist(policy))
+				pending++
+			if(lost)
 				continue
 			living++
 			if(is_antag)
@@ -918,19 +937,25 @@ SUBSYSTEM_DEF(director)
 				counted_minds[assigned_mind] = TRUE
 		for(var/datum/weakref/mob_ref as anything in mob_refs)
 			var/mob/current = mob_ref.resolve()
-			if(current && current.stat != DEAD)
-				living++
-				if(is_antag)
-					presence_sum += ghost_member_presence(current)
-				continue
+			var/lost = !current || current.stat == DEAD
 			var/list/policy = refund_values?[mob_ref]
-			if(islist(policy))
+			if(islist(policy) && antag_loss_grace_over(policy, lost))
 				refund_values -= mob_ref
 				lost_count++
-				refund += antag_loss_refund_value(policy)
+				refund += antag_loss_refund_value(policy, 0, policy["lost_at"])
+			else if(lost && islist(policy))
+				pending++
+			if(lost)
+				continue
+			living++
+			if(is_antag)
+				presence_sum += ghost_member_presence(current)
 		grant_antag_loss_refund(entry["name"], refund, lost_count)
-		if(!assigned || !living)
+		// Запись с полисами в отсрочке живёт, пока они не закроются: оживление в отсрочке полис не трогает.
+		if(!assigned || (!living && !pending))
 			live_ghost_role_spawns.Cut(i, i + 1)
+			continue
+		if(!living)
 			continue
 		if(!isnull(only_antag) && is_antag != only_antag)
 			continue
@@ -1802,11 +1827,14 @@ SUBSYSTEM_DEF(director)
 	var/was_guaranteed = pending_guaranteed
 	var/list/retry_candidates = pending_candidates
 	var/detail = selection_detail(fired_action, retry_candidates)
-	var/executed = spend_and_execute(fired_action, was_guaranteed ? "guaranteed" : "beat")
+	var/cancel_reason = fired_action.pending_cancel_reason()
+	var/executed = !cancel_reason && spend_and_execute(fired_action, was_guaranteed ? "guaranteed" : "beat")
 	var/result = was_guaranteed ? DIRECTOR_BEAT_GUARANTEED : DIRECTOR_BEAT_FIRED
+	var/skip_reason
 	if(!executed)
-		result = DIRECTOR_BEAT_FAILED
-		detail = "[execution_failure_detail(fired_action)]; [detail]"
+		result = cancel_reason ? DIRECTOR_BEAT_CANCELLED : DIRECTOR_BEAT_FAILED
+		skip_reason = cancel_reason || execution_failure_detail(fired_action)
+		detail = "[skip_reason]; [detail]"
 	else if(fired_action.director_kind == DIRECTOR_KIND_RULESET)
 		result = DIRECTOR_BEAT_SCHEDULED
 	director_log_beat(fired_signals, fired_action, result, null, detail)
@@ -1814,8 +1842,7 @@ SUBSYSTEM_DEF(director)
 	pending_candidates = null
 	pending_signals = null
 	pending_timer_id = null
-	// Кандидат мог исчезнуть за окно отмены. Не сжигаем весь бит: убираем провалившийся
-	// вариант и даём админам такое же окно отмены для следующего всё ещё готового кандидата.
+	// После отмены или ошибки повторно проверяем остальных кандидатов перед выбором замены.
 	if(!executed && length(retry_candidates))
 		retry_candidates -= fired_action
 		var/datum/director_signals/retry_signals = collect_signals()
@@ -1830,7 +1857,7 @@ SUBSYSTEM_DEF(director)
 			retry_candidates[retry] = current_candidates[retry]
 		if(length(retry_candidates))
 			var/datum/director_action/next_pick = pickweight(retry_candidates)
-			message_admins("DIRECTOR: [fired_action.action_name()] не запустился ([execution_failure_detail(fired_action)]), выбираю замену.")
+			message_admins("DIRECTOR: [fired_action.action_name()] не запустился ([skip_reason]), выбираю замену.")
 			announce_pick(next_pick, retry_candidates, was_guaranteed, retry_signals)
 
 /datum/controller/subsystem/director/Topic(href, href_list)

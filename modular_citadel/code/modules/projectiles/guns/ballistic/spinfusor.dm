@@ -45,6 +45,7 @@
 	actions_types = list()
 	casing_ejector = 0
 	automatic_burst_overlay = FALSE
+	gun_flags = 0 //магнитная пушка не дымит порохом
 
 /obj/item/gun/ballistic/automatic/spinfusor/attackby(obj/item/A, mob/user, params)
 	var/num_loaded = magazine.attackby(A, user, params, 1)

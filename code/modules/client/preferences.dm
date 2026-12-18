@@ -7,6 +7,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/default_slot = 1				//Holder so it doesn't default to slot 1, rather the last one used
 	var/max_save_slots = 40
 	var/character_slot_name = ""
+	var/syndimatic_character_id
 	var/last_ip
 	/// Last CID the person was seen on
 	var/last_id
@@ -14,7 +15,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/log_clicks = FALSE
 	/// Characters they have joined the round under - Lazylist of names
 	var/list/characters_joined_as
-	/// Slots they have joined the round under - Lazylist of numbers
+	// Слоты, которыми игрок вошёл в смену. Ключ — номер слота строкой, значение — данные для сохранения в конце смены.
 	var/list/slots_joined_as
 	/// Are we currently subject to respawn restrictions? Usually set by us using the "respawn" verb, but can be lifted by admins.
 	var/respawn_restrictions_active = FALSE
@@ -54,8 +55,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
+	//Отображение человека во вкладке Who
+	var/show_in_who = TRUE
+
 	//Antag preferences
-	var/list/be_special = list()		//Special role selection. ROLE_INTEQ being missing means they will never be antag!
+	var/list/be_special = list(ROLE_SWARMER = ANTAG_PRIORITY_HIGH, ROLE_GLITCH = ANTAG_PRIORITY_HIGH)
 	var/tmp/old_be_special = 0			//Bitflag version of be_special, used to update old savefiles and nothing more
 										//If it's 0, that's good, if it's anything but 0, the owner of this prefs file's antag choices were,
 										//autocorrected this round, not that you'd need to check that.
@@ -77,6 +81,25 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	///Whether non-mob messages will be displayed, such as machine vendor announcements. Requires chat_on_map to have effect. Boolean.
 	var/see_chat_non_mob = TRUE
 	var/runechat_anim = RUNECHAT_ANIM_RISE
+	/// Реплика над головой передаёт эффект речи движением и оттенком
+	var/runechat_speech_fx = TRUE
+	var/runechat_lifespan_percent = 100
+	var/runechat_text_size = RUNECHAT_SIZE_NORMAL
+	var/runechat_font = RUNECHAT_FONT_DEFAULT
+	var/runechat_backdrop = RUNECHAT_BACKDROP_NONE
+	var/runechat_outline = 1
+	var/runechat_outline_color = RUNECHAT_OUTLINE_BLACK
+	var/runechat_opacity = RUNECHAT_OPACITY_MAX
+	var/runechat_color_mode = RUNECHAT_COLOR_NAME
+	var/runechat_custom_color = "#ffffff"
+	var/runechat_width = RUNECHAT_WIDTH_NORMAL
+	var/runechat_exit = RUNECHAT_EXIT_FADE
+	var/runechat_stack_limit = RUNECHAT_STACK_UNLIMITED
+	var/runechat_show_whisper = TRUE
+	var/runechat_show_self = TRUE
+	/// Значки языка и рации перед репликой
+	var/runechat_show_icons = TRUE
+	COOLDOWN_DECLARE(runechat_preview_cooldown)
 	/// Custom Keybindings
 	var/list/key_bindings = list()
 	/// List with a key string associated to a list of keybindings. Unlike key_bindings, this one operates on raw key, allowing for binding a key that triggers regardless of if a modifier is depressed as long as the raw key is sent.
@@ -100,6 +123,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/adminhelp_windowflash = TRUE
 	var/windownoise = TRUE
 	var/examine_headshots = TRUE
+	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
 	var/sound_toggles = SOUND_BUTTONS
@@ -136,6 +160,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/hardsuit_tail_style = null // Пока не используется. Вскоре нужно будет бахнуть новых спрайтов.
 	var/custom_blood_color = FALSE
 	var/blood_color = BLOOD_COLOR_UNIVERSAL
+	var/blood_type = BLOOD_TYPE_RANDOM
 
 	var/uses_glasses_colour = 0
 	var/surgical_disable_radial = FALSE 		// BLUEMOON ADD
@@ -194,6 +219,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/facial_hair_color = "000000"		//Facial hair color
 	var/grad_style						//Hair gradient style
 	var/grad_color = "FFFFFF"			//Hair gradient color
+	var/list/hair_paint
+	var/list/facial_hair_paint
 	var/skin_tone = "caucasian1"		//Skin color
 	var/use_custom_skin_tone = FALSE
 	var/left_eye_color = "000000"		//Eye color
@@ -206,7 +233,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "mcolor2" = "FFFFFF",
 "mcolor3" = "FFFFFF",
 "tail_lizard" = "Smooth",
-"tail_human" = "None",
 "snout" = "Round",
 "horns" = "None",
 "horns_color" = "85615a",
@@ -243,6 +269,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "cock_length" = COCK_SIZE_DEF,
 "cock_diameter_ratio" = COCK_DIAMETER_RATIO_DEF,
 "cock_dynamic_size" = FALSE,
+"cock_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_flaccid_sprite_size" = COCK_SPRITE_SIZE_AUTO,
+"cock_erect_sprite_size" = COCK_SPRITE_SIZE_AUTO,
 "cock_flaccid_length" = COCK_SIZE_DEF,
 "cock_flaccid_width" = COCK_SIZE_DEF * COCK_DIAMETER_RATIO_DEF,
 "cock_erect_length" = COCK_SIZE_DEF,
@@ -307,6 +336,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "flavor_text" = "",
 "naked_flavor_text" = "", //SPLURT edit
 "silicon_flavor_text" = "",
+"auto_borg_headshot" = TRUE,
 "custom_species_lore" = "",
 "custom_deathgasp" = "застывает и падает без сил, глаза мертвы и безжизненны...", // BLUEMOON ADD - пользовательский эмоут смерти
 "custom_deathsound" = "По умолчанию", // BLUEMOON ADD - пользовательский эмоут смерти
@@ -314,7 +344,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
+"character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
@@ -375,6 +409,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/clientfps = 120
 
 	// Sound volume preferences
+	var/sound_reverb = TRUE
+	var/sound_volume_master = 100
+	var/sound_volume_buttons = 100
 	var/sound_volume_midi = 100
 	var/sound_volume_ambience = 27
 	var/sound_volume_ship_ambience = 35
@@ -396,6 +433,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/fullscreen = TRUE
 
 	var/ambientocclusion = TRUE
+	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
@@ -508,6 +546,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/scars_list = list("1" = "", "2" = "", "3" = "", "4" = "", "5" = "")
 	/// Which of the 5 persistent scar slots we randomly roll to load for this round, if enabled. Actually rolled in [/datum/preferences/proc/load_character(slot)]
 	var/scars_index = 1
+	// Сохранённая модель NIF и список установленных программ в JSON.
+	var/nif_persistent_data
 
 	var/hide_ckey = FALSE //pref for hiding if your ckey shows round-end or not
 
@@ -545,9 +585,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/single_pref_queue
 	/// world.time, позже которого сброс буфера одиночных записей больше не переносят.
 	var/single_pref_queue_deadline = 0
-	/// Префы живой сессии: savefile держится открытым на время пачки обращений, одиночные ключи
-	/// уходят в журнал (см. open_savefile). null - решать по наличию клиента.
-	var/tmp/session_savefile = null
 
 	var/silicon_lawset
 
@@ -601,6 +638,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/podlauncher_presets = list()
 	// Формат отчётов всех медицинских анализаторов пользователя; по умолчанию TGUI.
 	var/health_analyzer_chat = FALSE
+	var/list/custom_emote_groups = list()
+	var/list/custom_emote_chat_order = list()
+	var/amplify_department_radio = FALSE
+	// Ноль означает максимальный лимит фотографий для текущего уровня подписки.
+	var/syndimatic_photo_limit = 0
+	var/syndimatic_follow_notifications = TRUE
+	var/list/custom_emote_chat_panel = list()
+	var/custom_emote_sync = FALSE
+	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
+	var/character_setup_appearance_split_view = TRUE
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
@@ -662,7 +709,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	// в буфере что-то есть. Полную запись (pref_queue/char_queue) НЕ форсируем -
 	// она стоит сотню WRITE_FILE, а её данные и так лежат в переменных датума.
 	flush_single_prefs()
-	release_savefile()
+	GLOB.player_save_migration_queue -= src
+	// Перенос без буфера никому не нужен до следующей правки; копия .sav закрывается.
+	player_save_storage?.abort_migration()
 	if(pref_queue)
 		deltimer(pref_queue)
 		pref_queue = null
@@ -683,6 +732,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			continue
 		GLOB.preferences_datums -= registered_ckey
 		break
+	slots_joined_as = null
 	// Датум вида принадлежит только префам (все присвоения pref_species - new, мобу уходит
 	// тип, а не экземпляр), ссылок со стороны нет - хватает отпустить, рефкаунт освободит.
 	pref_species = null
@@ -1318,10 +1368,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 			.++
 
 /datum/preferences/proc/get_sound_volume(sound_id)
-	var/varname = "sound_volume_[sound_id]"
-	. = vars[varname]
-	if(isnull(.))
-		return 100
+	var/master = vars["sound_volume_master"]
+	if(!isnum(master))
+		master = 100
+	if(sound_id == "master")
+		return clamp(master, 0, 100)
+	var/volume = 100
+	if(sound_id && (sound_id in GLOB.sound_category_toggles) && !isnull(vars["sound_volume_[sound_id]"]))
+		volume = vars["sound_volume_[sound_id]"]
+	. = volume * clamp(master, 0, 100) / 100
 
 // Административная выдача пересоздаёт квирки со всеми стартовыми эффектами и вещами.
 /datum/preferences/proc/apply_spawn_quirks(mob/living/character, obj/item/new_heirloom)
@@ -1425,10 +1480,21 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		save_character()
 
 	character.dna.features = features.Copy()
+	var/can_draw = hair_paint_allowed(parent)
+	character.dna.features["mam_body_markings"] = appearance_paint_copy_markings(features["mam_body_markings"], include_paint = can_draw)
+	if(!can_draw)
+		character.dna.features -= "appearance_paint"
 	// Смена вида не должна увидеть временно пустой выбор и пересоздать повреждённую анатомию.
 	character.dna.features["innate_features"] = valid_innate_features()
 
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = TRUE)
+	if(character.dna.species.can_choose_blood_type() && (blood_type in GLOB.regular_bloods))
+		character.dna.set_blood_type(blood_type)
+	if(can_draw)
+		if(hair_paint)
+			character.dna.features["hair_paint"] = hair_paint
+		if(facial_hair_paint)
+			character.dna.features["facial_hair_paint"] = facial_hair_paint
 	character.dna.species.eye_type = eye_type
 	if(chosen_limb_id && (chosen_limb_id in character.dna.species.allowed_limb_ids))
 		character.dna.species.mutant_bodyparts["limbs_id"] = chosen_limb_id
@@ -1477,6 +1543,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.give_genitals(TRUE) //character.update_genitals() is already called on genital.update_appearance()
 
 	character.update_size(get_size(character), old_size)
+	character.update_sprite_height()
 
 	//speech stuff
 	if(custom_tongue != "default")
@@ -1518,7 +1585,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	var/list/appearance_features = features.Copy()
 	appearance_features["body_size"] = RESIZE_DEFAULT_SIZE
 	features = appearance_features
-	copy_to(character, icon_updates, roundstart_checks = FALSE)
+	copy_to(character, icon_updates, roundstart_checks = FALSE, initial_spawn = TRUE)
 	features = original_features
 
 	character.mob_weight = MOB_WEIGHT_NORMAL
@@ -1736,18 +1803,23 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
  * здесь остаётся только проверка формата и длины.
  */
 /datum/preferences/proc/validate_headshot_link(user, usr_input)
-	var/static/link_regex = regex("^https?://.*\\.(jpg|png|jpeg|gif|webm|mp4)(\[?#].*)?$", "i")
-
 	if (length(usr_input) > HEADSHOT_LINK_MAX_LENGTH)
 		to_chat(user, span_warning("The link is too long! Max length: [HEADSHOT_LINK_MAX_LENGTH] characters!"))
 		return ACTION_HEADSHOT_LINK_NOOP
 
-	if(!findtext(usr_input, link_regex))
+	var/link = sanitize_headshot_link(usr_input)
+	if(!link)
 		to_chat(user, span_warning("The link must be a direct http(s):// image/video URL ending with .png, .jpg, .jpeg, .gif, .webm, or .mp4!"))
 		return ACTION_HEADSHOT_LINK_NOOP
+	return link
 
+/// Ссылка в том виде, в каком её сохраняет редактор, или null, если редактор бы её не принял.
+/proc/sanitize_headshot_link(link)
+	var/static/link_regex = regex("^https?://.*\\.(jpg|png|jpeg|gif|webm|mp4)(\[?#].*)?$", "i")
+	if(!istext(link) || length(link) > HEADSHOT_LINK_MAX_LENGTH || !findtext(link, link_regex))
+		return null
 	var/static/list/repl_chars = list("\n"="#","\t"="#","'"="","\""=""," "="")
-	return sanitize(usr_input, repl_chars)
+	return sanitize(link, repl_chars)
 
 /proc/headshot_preview_html(link, width = 140, height = 140)
 	if(!link)

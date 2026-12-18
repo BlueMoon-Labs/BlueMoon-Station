@@ -27,34 +27,35 @@
 	QDEL_NULL(mixer)
 	return ..()
 
-/obj/machinery/food_cart/ui_interact(mob/user)
-	. = ..()
-	var/dat
-	dat += "<br><b>STORED INGREDIENTS AND DRINKS</b><br><div class='statusDisplay'>"
-	dat += "Remaining glasses: [glasses]<br>"
-	dat += "Portion: <a href='?src=[REF(src)];portion=1'>[portion]</a><br>"
-	for(var/datum/reagent/R in reagents.reagent_list)
-		dat += "[R.name]: [R.volume] "
-		dat += "<a href='?src=[REF(src)];disposeI=[R.type]'>Purge</a>"
-		if (glasses > 0)
-			dat += "<a href='?src=[REF(src)];pour=[R.type]'>Pour in a glass</a>"
-		dat += "<a href='?src=[REF(src)];mix=[R.type]'>Add to the mixer</a><br>"
-	dat += "</div><br><b>MIXER CONTENTS</b><br><div class='statusDisplay'>"
-	for(var/datum/reagent/R in mixer.reagents.reagent_list)
-		dat += "[R.name]: [R.volume] "
-		dat += "<a href='?src=[REF(src)];transfer=[R.type]'>Transfer back</a>"
-		if (glasses > 0)
-			dat += "<a href='?src=[REF(src)];m_pour=[R.type]'>Pour in a glass</a>"
-		dat += "<br>"
-	dat += "</div><br><b>STORED FOOD</b><br><div class='statusDisplay'>"
-	for(var/V in stored_food)
-		if(stored_food[V] > 0)
-			dat += "<b>[V]: [stored_food[V]]</b> <a href='?src=[REF(src)];dispense=[V]'>Dispense</a><br>"
-	dat += "</div><br><a href='?src=[REF(src)];refresh=1'>Refresh</a> <a href='?src=[REF(src)];close=1'>Close</a>"
+/obj/machinery/food_cart/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "FoodCart", "Тележка с едой")
+		ui.open()
 
-	var/datum/browser/popup = new(user, "foodcart","Food Cart", 500, 350, src)
-	popup.set_content(dat)
-	popup.open()
+/obj/machinery/food_cart/ui_data(mob/user)
+	var/list/ingredients = list()
+	for(var/datum/reagent/reagent in reagents.reagent_list)
+		ingredients += list(list("id" = REF(reagent), "name" = reagent.name, "volume" = reagent.volume))
+	var/list/mixer_contents = list()
+	for(var/datum/reagent/reagent in mixer.reagents.reagent_list)
+		mixer_contents += list(list("id" = REF(reagent), "name" = reagent.name, "volume" = reagent.volume))
+	var/list/food = list()
+	for(var/food_name in stored_food)
+		if(stored_food[food_name] > 0)
+			food += list(list("id" = food_name, "name" = html_decode(food_name), "amount" = stored_food[food_name]))
+	return list(
+		"glasses" = glasses,
+		"portion" = portion,
+		"max_portion" = 50,
+		"ingredients" = ingredients,
+		"volume" = reagents.total_volume,
+		"capacity" = reagents.maximum_volume,
+		"mixer_contents" = mixer_contents,
+		"mixer_volume" = mixer.reagents.total_volume,
+		"mixer_capacity" = mixer.reagents.maximum_volume,
+		"food" = food,
+	)
 
 /obj/machinery/food_cart/proc/isFull()
 	return food_stored >= STORAGE_CAPACITY
@@ -102,56 +103,58 @@
 		return
 	else
 		. = ..()
-	updateDialog()
+	SStgui.update_uis(src)
 
-/obj/machinery/food_cart/Topic(href, href_list)
+/obj/machinery/food_cart/ui_act(action, list/params)
 	if(..())
 		return
-
-	if(href_list["disposeI"])
-		reagents.del_reagent(text2path(href_list["disposeI"]))
-
-	if(href_list["dispense"])
-		if(stored_food[href_list["dispense"]]-- <= 0)
-			stored_food[href_list["dispense"]] = 0
+	switch(action)
+		if("portion")
+			var/amount = params["amount"]
+			if(!isnum(amount))
+				return FALSE
+			portion = clamp(round(amount), 0, 50)
+		if("dispense")
+			var/food_name = params["id"]
+			if(!istext(food_name) || !(food_name in stored_food) || stored_food[food_name] <= 0)
+				return FALSE
+			for(var/obj/item/reagent_containers/food/snacks/food in contents)
+				if(sanitize(food.name) != food_name)
+					continue
+				food.forceMove(drop_location())
+				stored_food[food_name]--
+				log_combat(usr, src, "dispensed [food] from", null, "with [stored_food[food_name]] remaining")
+				return TRUE
+			return FALSE
+		if("purge", "pour", "mix", "transfer", "m_pour")
+			var/datum/reagents/source = reagents
+			if(action == "transfer" || action == "m_pour")
+				source = mixer.reagents
+			var/datum/reagent/reagent = locate(params["id"]) in source.reagent_list
+			if(!reagent)
+				return FALSE
+			if(action == "purge")
+				source.del_reagent(reagent.type)
+				return TRUE
+			if(portion <= 0)
+				return FALSE
+			switch(action)
+				if("pour", "m_pour")
+					if(glasses <= 0)
+						to_chat(usr, "<span class='warning'>Стаканы закончились!</span>")
+						return FALSE
+					var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = new(drop_location())
+					source.trans_id_to(glass, reagent.type, portion)
+					glasses--
+				if("mix")
+					if(!source.trans_id_to(mixer, reagent.type, portion))
+						to_chat(usr, "<span class='warning'>Миксер заполнен!</span>")
+				if("transfer")
+					if(!source.trans_id_to(src, reagent.type, portion))
+						to_chat(usr, "<span class='warning'>Тележка заполнена!</span>")
 		else
-			for(var/obj/O in contents)
-				if(sanitize(O.name) == href_list["dispense"])
-					O.forceMove(drop_location())
-					break
-				log_combat(usr, src, "dispensed [O] from", null, "with [stored_food[href_list["dispense"]]] remaining")
-
-	if(href_list["portion"])
-		portion = clamp(input("How much drink do you want to dispense per glass?") as num|null, 0, 50)
-
-		if (isnull(portion))
-			return
-
-	if(href_list["pour"] || href_list["m_pour"])
-		if(glasses-- <= 0)
-			to_chat(usr, "<span class='warning'>There are no glasses left!</span>")
-			glasses = 0
-		else
-			var/obj/item/reagent_containers/food/drinks/drinkingglass/DG = new(loc)
-			if(href_list["pour"])
-				reagents.trans_id_to(DG, text2path(href_list["pour"]), portion)
-			if(href_list["m_pour"])
-				mixer.reagents.trans_id_to(DG, text2path(href_list["m_pour"]), portion)
-
-	if(href_list["mix"])
-		if(reagents.trans_id_to(mixer, text2path(href_list["mix"]), portion) == 0)
-			to_chat(usr, "<span class='warning'>[mixer] is full!</span>")
-
-	if(href_list["transfer"])
-		if(mixer.reagents.trans_id_to(src, text2path(href_list["transfer"]), portion) == 0)
-			to_chat(usr, "<span class='warning'>[src] is full!</span>")
-
-	updateDialog()
-
-	if(href_list["close"])
-		usr.unset_machine()
-		usr << browse(null,"window=foodcart")
-	return
+			return FALSE
+	return TRUE
 
 /obj/machinery/food_cart/deconstruct(disassembled = TRUE)
 	if(!(flags_1 & NODECONSTRUCT_1))

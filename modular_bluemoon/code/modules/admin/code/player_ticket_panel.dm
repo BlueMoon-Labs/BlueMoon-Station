@@ -134,6 +134,22 @@
 	.["typing_admins"] = typing
 	.["interactions"] = anonymize_interactions(MT._interactions)
 
+/datum/player_ticket_panel/proc/can_send_ticket_message(mob/user, mentor_ticket)
+	var/client/sender = user?.client
+	if(!sender?.prefs)
+		return FALSE
+	if(GLOB.say_disabled)
+		to_chat(user, "<span class='danger'>Речь отключена администратором.</span>")
+		return FALSE
+	if(sender.prefs.muted & MUTE_ADMINHELP)
+		to_chat(user, "<span class='danger'>Ошибка: Вы не можете отправлять сообщения в тикеты (мут).</span>")
+		return FALSE
+	if((mentor_ticket || !sender.holder) && jobban_isbanned(user, "ahelp"))
+		to_chat(user, "<span class='danger'>Вам запрещено использовать ахелп.</span>")
+		return FALSE
+	// A database lookup may have slept while the session or mute state changed.
+	return !QDELETED(user) && user.client == sender && sender.prefs && !GLOB.say_disabled && !(sender.prefs.muted & MUTE_ADMINHELP)
+
 /datum/player_ticket_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
@@ -141,14 +157,6 @@
 
 	switch(action)
 		if("create_ticket")
-			if(GLOB.say_disabled)
-				to_chat(usr, "<span class='danger'>Речь отключена администратором.</span>")
-				return TRUE
-
-			if(usr.client.prefs.muted & MUTE_ADMINHELP)
-				to_chat(usr, "<span class='danger'>Ошибка: Admin-PM: Вы не можете отправлять админхелпы (Мут).</span>")
-				return TRUE
-
 			var/message = params["message"]
 			var/type = params["type"]
 			if(!istext(message) || !istext(type))
@@ -156,18 +164,14 @@
 			message = trim(message)
 			if(!message)
 				return TRUE
+			if(!can_send_ticket_message(usr, type == "mentor"))
+				return TRUE
 			if(type == "mentor")
-				if(jobban_isbanned(usr.client.mob, "ahelp"))
-					to_chat(usr, "<span class='danger'>Вам запрещено использовать ахелп.</span>")
-					return TRUE
 				if(GLOB.mentor_tickets?.CKey2Ticket(usr.client.ckey))
 					to_chat(usr, "<span class='warning'>У вас уже есть открытый ментор-тикет.</span>")
 					return TRUE
 				new /datum/mentor_ticket(message, usr.client, FALSE)
 			else
-				if(!usr.client.holder && jobban_isbanned(usr.client.mob, "ahelp"))
-					to_chat(usr, "<span class='danger'>Вам запрещено использовать ахелп.</span>")
-					return TRUE
 				if(GLOB.ahelp_tickets.CKey2ActiveTicket(usr.client.ckey))
 					to_chat(usr, "<span class='warning'>У вас уже есть открытый тикет.</span>")
 					return TRUE
@@ -182,6 +186,8 @@
 				return TRUE
 			message = trim(message)
 			if(!message)
+				return TRUE
+			if(!can_send_ticket_message(usr, type == "mentor"))
 				return TRUE
 			if(type == "mentor")
 				var/datum/mentor_ticket/MT = locate(ref)

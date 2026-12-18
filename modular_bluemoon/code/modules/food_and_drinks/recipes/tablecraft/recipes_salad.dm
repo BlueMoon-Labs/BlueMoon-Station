@@ -2,6 +2,7 @@
 
 
 /datum/crafting_recipe/food/yakisoba_katsu
+	cooking_method = COOK_GRIDDLE
 	name = "Yakisoba katsu"
 	reqs = list(
 		/datum/reagent/consumable/worcestershire = 3,
@@ -16,6 +17,7 @@
 	subcategory = CAT_SALAD
 
 /datum/crafting_recipe/food/bulgogi_noodles
+	cooking_method = COOK_GRIDDLE
 	name = "Bulgogi noodles"
 	reqs = list(
 		/datum/reagent/consumable/nutriment/soup/teriyaki = 4,

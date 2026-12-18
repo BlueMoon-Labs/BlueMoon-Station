@@ -135,19 +135,23 @@
 	if(wielded)
 		return
 	if(ismonkey(user))
-		to_chat(user, "<span class='warning'>It's too heavy for you to wield fully.</span>")
+		to_chat(user, "<span class='warning'>Слишком тяжело: в обе руки не взять.</span>")
 		return
-	if(user.get_inactive_held_item())
+	var/hand_index = user.get_held_index_of_item(parent)
+	if(!hand_index)
+		hand_index = user.active_hand_index
+	var/offhand_index = user.get_inactive_hand_index(hand_index)
+	if(!offhand_index || user.get_item_for_held_index(offhand_index) || !user.has_hand_for_held_index(offhand_index))
 		if(require_twohands)
-			to_chat(user, "<span class='notice'>[parent] is too cumbersome to carry in one hand!</span>")
+			to_chat(user, "<span class='notice'>[parent] не удержать одной рукой!</span>")
 			user.dropItemToGround(parent, force=TRUE)
 		else
-			to_chat(user, "<span class='warning'>You need your other hand to be empty!</span>")
+			to_chat(user, "<span class='warning'>Вторая рука должна быть свободна!</span>")
 		return
 	if(user.calculate_emply_hand_slots() < 1)
 		if(require_twohands)
 			user.dropItemToGround(parent, force=TRUE)
-		to_chat(user, "<span class='warning'>You don't have enough intact hands.</span>")
+		to_chat(user, "<span class='warning'>Не хватает целых рук.</span>")
 		return
 
 	// wield update status
@@ -166,13 +170,13 @@
 		parent_item.force = force_wielded
 	if(sharpened_increase)
 		parent_item.force += sharpened_increase
-	parent_item.name = "[parent_item.name] (Wielded)"
-	parent_item.update_icon()
 
 	if(iscyborg(user))
-		to_chat(user, "<span class='notice'>You dedicate your module to [parent].</span>")
+		to_chat(user, "<span class='notice'>Вы целиком отдаёте модуль под [parent].</span>")
 	else
-		to_chat(user, "<span class='notice'>You grab [parent] with both hands.</span>")
+		to_chat(user, "<span class='notice'>Вы берёте [parent] в обе руки.</span>")
+	parent_item.name = "[parent_item.name] (Wielded)"
+	parent_item.update_icon()
 
 	// Play sound if one is set
 	if(wieldsound)
@@ -187,7 +191,7 @@
 	// Оффхенд умеет самоудаляться (equipped в не-руку) - без сигнала компонент
 	// оставался с висящей ссылкой на удалённый оффхенд.
 	RegisterSignal(offhand_item, COMSIG_PARENT_QDELETING, PROC_REF(on_offhand_deleted))
-	user.put_in_inactive_hand(offhand_item)
+	user.put_in_hand(offhand_item, offhand_index)
 
 /**
  * Unwield the two handed item
@@ -245,11 +249,11 @@
 	// Show message if requested
 	if(show_message)
 		if(iscyborg(user))
-			to_chat(user, "<span class='notice'>You free up your module.</span>")
+			to_chat(user, "<span class='notice'>Вы освобождаете модуль.</span>")
 		else if(require_twohands)
-			to_chat(user, "<span class='notice'>You drop [parent].</span>")
+			to_chat(user, "<span class='notice'>Вы роняете [parent].</span>")
 		else
-			to_chat(user, "<span class='notice'>You are now carrying [parent] with one hand.</span>")
+			to_chat(user, "<span class='notice'>Теперь вы держите [parent] одной рукой.</span>")
 
 	// Play sound if set
 	if(unwieldsound)

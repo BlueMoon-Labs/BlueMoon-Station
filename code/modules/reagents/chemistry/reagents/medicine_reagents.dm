@@ -153,7 +153,7 @@
 
 /datum/reagent/medicine/cryoxadone
 	name = "Cryoxadone"
-	description = "A chemical mixture with almost magical healing powers. Its main limitation is that the patient's body temperature must be under 270K for it to metabolise correctly."
+	description = "Лечит кислородное голодание, механические, ожоговые, токсические и клеточные повреждения, а также ожоговые раны органических конечностей. Для лечения пациент должен спать, а температура его тела должна быть ниже 273,15 K (0 °C). Не восстанавливает повреждённые органы и не лечит повреждения мозга."
 	color = "#0000C8"
 	taste_description = "sludge"
 //	chemical_flags = REAGENT_ALL_PROCESS (BLUEMOON REMOVAL - роботы не должны получать эффекты реагента)
@@ -998,6 +998,7 @@
 	description = "A painkiller that allows the patient to move at full speed even in bulky objects. Causes drowsiness and eventually unconsciousness in high doses. Overdose will cause a variety of effects, ranging from minor to lethal."
 	reagent_state = LIQUID
 	color = "#A9FBFB"
+	chemical_flags = REAGENT_ALL_PROCESS // BLUEMOON EDIT: обезболиватель должен метаболизироваться и у роботизированных пациентов (Protean, синтетики)
 	metabolization_rate = 0.1
 	overdose_threshold = 20
 	addiction_threshold = 25

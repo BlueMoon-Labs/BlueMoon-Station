@@ -65,6 +65,16 @@
 	mid_length = 18
 	volume = 50
 
+/datum/looping_sound/oven
+	mid_sounds = list('sound/machines/grill/grillsizzle.ogg' = 1)
+	mid_length = 1.8 SECONDS
+	volume = 15
+
+/datum/looping_sound/boiling
+	mid_sounds = list('sound/effects/bubbles.ogg' = 1)
+	mid_length = 2 SECONDS
+	volume = 25
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /datum/looping_sound/deep_fryer

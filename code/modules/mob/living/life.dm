@@ -49,7 +49,7 @@
 			life_next_fire = times_fired + LIFE_EMPTY_Z_SKIP_FIRES
 			return
 		var/list/clients_on_z = SSmobs.clients_by_zlevel
-		if(islist(clients_on_z) && our_turf.z <= length(clients_on_z))
+		if((!active_without_players || stat == DEAD) && islist(clients_on_z) && our_turf.z <= length(clients_on_z))
 			if(!length(clients_on_z[our_turf.z]))
 				// No players on this Z-level: skip everything except fire
 				if(on_fire)

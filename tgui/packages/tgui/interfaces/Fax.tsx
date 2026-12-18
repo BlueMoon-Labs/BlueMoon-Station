@@ -51,33 +51,33 @@ export const Fax = (props) => {
   return (
     <Window width={340} height={540}>
       <Window.Content scrollable>
-        <Section title="About Fax">
-          <LabeledList.Item label="Network name">
+        <Section title="О факсе">
+          <LabeledList.Item label="Название сети">
             {data.fax_name}
           </LabeledList.Item>
-          <LabeledList.Item label="Network ID">{data.fax_id}</LabeledList.Item>
-          <LabeledList.Item label="Visible to Network">
-            {data.visible ? true : false}
+          <LabeledList.Item label="ID сети">{data.fax_id}</LabeledList.Item>
+          <LabeledList.Item label="Виден в сети">
+            {data.visible ? 'Да' : 'Нет'}
           </LabeledList.Item>
         </Section>
         <Section
-          title="Paper"
+          title="Бумага"
           buttons={
             <Button
               onClick={() => act('remove')}
               disabled={data.has_paper ? false : true}>
-              Remove
+              Убрать
             </Button>
           }>
-          <LabeledList.Item label="Paper">
+          <LabeledList.Item label="Бумага">
             {data.has_paper ? (
-              <Box color="green">Paper in tray</Box>
+              <Box color="green">Бумага в лотке</Box>
             ) : (
-              <Box color="red">No paper</Box>
+              <Box color="red">Нет бумаги</Box>
             )}
           </LabeledList.Item>
         </Section>
-        <Section title="Send">
+        <Section title="Отправить">
           {faxes.length !== 0 ? (
             <Box mt={0.4}>
               {(data.syndicate_network
@@ -117,16 +117,16 @@ export const Fax = (props) => {
               ))}
             </Box>
           ) : (
-            "The fax couldn't detect any other faxes on the network."
+            "Факс не обнаружил другие факсы в сети."
           )}
         </Section>
         <Section
-          title="History"
+          title="История"
           buttons={
             <Button
               onClick={() => act('history_clear')}
               disabled={data.fax_history ? false : true}>
-              Clear
+              Очистить
             </Button>
           }>
           <Table>
@@ -139,7 +139,9 @@ export const Fax = (props) => {
                         color={
                           history.history_type === 'Send' ? 'Green' : 'Red'
                         }>
-                        {history.history_type}
+                        {history.history_type === 'Send'
+                          ? 'Отправлено'
+                          : 'Получено'}
                       </Box>
                     }
                     {history.history_fax_name} - {history.history_time}

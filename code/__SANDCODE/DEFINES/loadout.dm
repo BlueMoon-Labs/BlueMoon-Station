@@ -6,6 +6,8 @@
 #define LOADOUT_SUBCATEGORY_UNDERWEAR		"Underwear"
 /// Subcategory for shirts
 #define LOADOUT_SUBCATEGORY_SHIRT		"Shirt"
+/// Subcategory for tops and bras
+#define LOADOUT_SUBCATEGORY_TOP		"Top"
 /// Subcategory for socks
 #define LOADOUT_SUBCATEGORY_SOCKS		"Socks"
 

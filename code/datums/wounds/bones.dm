@@ -602,14 +602,20 @@
 		to_chat(user, span_warning("[user == victim ? "Ваша [limb.ru_name]" : "[limb.ru_name_capital] персонажа [victim]"] уже покрыта нано гелем!"))
 		return
 
-	user.visible_message(span_danger("[user] пытаетесь нанести [I] на [limb.ru_name] [victim]..."), span_warning("Вы пытаетесь нанести [I] на [limb.ru_name] [user == victim ? "" : "[victim]"]."))
+	var/mob/living/carbon/patient = victim
+	user.visible_message(span_notice("[user] наносит наногель на повреждённую гидравлику у [victim] ([limb.ru_name])..."), span_notice("Вы наносите наногель на повреждённую гидравлику..."))
 
 	if(!do_after(user, base_treat_time * 1.5 * (user == victim ? 1.5 : 1), target = victim, extra_checks=CALLBACK(src, PROC_REF(still_exists))))
 		return
 
-	I.use(1)
-	user.visible_message(span_notice("[user] с шипящим звуком наносит [I] на [limb.ru_name] [victim]!"), span_notice("Вы наносите [I] на [limb.ru_name] [victim]!"), ignored_mobs=victim)
-	to_chat(victim, span_userdanger("[user] наносит [I] на вашу [limb.ru_name]. Нано гель вскоре начнёт считывать данные, подбирая нужную форму для приводов."))
+	if(nano_gelled || QDELETED(I) || QDELETED(patient) || QDELETED(limb) || limb.owner != patient || victim != patient)
+		return
+	if(user.get_active_held_item() != I || patient.get_bodypart(user.zone_selected) != limb || !limb.is_robotic_limb() || !I.use(1))
+		return
+	// Следующая доза нужна для других повреждений той же части тела, например для глубокого ожога.
+	treatable_by -= /obj/item/stack/medical/nanogel
+	user.visible_message(span_notice("[user] завершает обработку гидравлики у [victim] ([limb.ru_name])."), span_notice("Вы завершаете обработку гидравлики."), ignored_mobs=victim)
+	to_chat(victim, span_notice("Наногель начинает восстанавливать гидравлику ([limb.ru_name])."))
 
 	regen_points_current = 0
 	regen_points_needed = 30 SECONDS * (user == victim ? 1.5 : 1) * (severity - 1)

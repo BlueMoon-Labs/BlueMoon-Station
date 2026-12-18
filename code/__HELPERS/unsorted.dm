@@ -226,7 +226,7 @@ Turf and target are separate in case you want to teleport some distance from a t
 /proc/active_ais(check_mind=0)
 	. = list()
 	for(var/mob/living/silicon/ai/A in GLOB.alive_mob_list)
-		if(A.stat == DEAD || A.training_origin)
+		if(A.stat == DEAD || A.training_origin || istype(get_area(A), /area/ai_debug_lab))
 			continue
 		if(A.control_disabled == 1)
 			continue
@@ -1545,6 +1545,7 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 		/obj/item/reagent_containers/food/snacks/grown/nettle, // base type
 		/obj/item/reagent_containers/food/snacks/grown/shell,
 		/obj/item/reagent_containers/food/snacks/clothing,
+		/obj/item/reagent_containers/food/snacks/moth,
 		/obj/item/reagent_containers/food/snacks/store/bread
 		)
 	blocked |= typesof(/obj/item/reagent_containers/food/snacks/customizable)

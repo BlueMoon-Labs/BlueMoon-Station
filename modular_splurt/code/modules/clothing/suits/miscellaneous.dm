@@ -194,6 +194,7 @@
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "corpus"
 	body_parts_covered = HEAD
+	mutantrace_variation = STYLE_MUZZLE
 	flags_inv = HIDEHAIR|HIDEEARS|HIDEFACIALHAIR|HIDEFACE|HIDEMASK|HIDESNOUT|HIDENECK //hide your ugly face with this one simple trick!
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
@@ -312,3 +313,5 @@
 	// I feel REALLY bad about doing this, but the default overlay is not transparent (null does not work either).
 	item_state = "jacket_transparent"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	// Куртка невидима, поэтому не должна считаться закрывающей тело даже после усиления бронепластинами.
+	transparent = TRUE

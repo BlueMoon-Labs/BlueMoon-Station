@@ -41,6 +41,7 @@ export const serializeMessage = message => ({
   type: message.type,
   text: message.text,
   html: message.html,
+  allowAnnouncementMedia: message.allowAnnouncementMedia,
   times: message.times,
   createdAt: message.createdAt,
 });

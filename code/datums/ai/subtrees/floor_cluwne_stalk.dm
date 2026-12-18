@@ -17,11 +17,10 @@
 		return FALSE
 	return !QDELETED(target) && target == creep.current_victim
 
-///Легаси-гейт Goto: явленный клувень вкопан на месте (его сценарные do_after
-///Grab/Kill не должны рваться шагами), а к жертве в недостижимой зоне пешком
-///не ходят - Life() сам телепортирует и клувня, и стадии.
+// Клоун замирает во время захвата, а после вскрытия пола остаётся на месте и во время поглощения.
+// Жертву в недостижимой зоне контроллер не преследует.
 /mob/living/simple_animal/hostile/floor_cluwne/can_ai_controller_move()
-	if(manifested)
+	if(manifested || (exposed && eating))
 		return FALSE
 	if(QDELETED(current_victim) || !is_station_level(current_victim.z))
 		return FALSE

@@ -14,6 +14,7 @@
 	var/recentpump = 0 // to prevent spammage
 	var/pumpsound = "sound/weapons/shotgunpump.ogg"
 	weapon_weight = WEAPON_HEAVY
+	pb_knockback = 2
 	sawn_item_state = "sawnshotgun"
 
 /obj/item/gun/ballistic/shotgun/attackby(obj/item/A, mob/user, params)
@@ -54,8 +55,7 @@
 
 /obj/item/gun/ballistic/shotgun/blow_up(mob/user)
 	. = 0
-	if(chambered && chambered.BB)
-		process_fire(user, user, FALSE)
+	if(chambered?.BB && process_fire(user, user, FALSE))
 		. = 1
 
 /obj/item/gun/ballistic/shotgun/proc/pump(mob/M, visible = TRUE)

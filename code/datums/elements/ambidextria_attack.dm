@@ -44,12 +44,16 @@
 		return
 	addtimer(CALLBACK(src, PROC_REF(second_attack_obj), second_blade, O, user), 0.2 SECONDS)
 
+/datum/element/ambidextria_attack/proc/can_second_attack(obj/item/second_blade, atom/target, mob/living/user)
+	// После смены рук удар активным оружием может запустить новую пару ударов.
+	return !QDELETED(second_blade) && !QDELETED(target) && !QDELETED(user) && user.get_inactive_held_item() == second_blade
+
 /datum/element/ambidextria_attack/proc/second_attack(obj/item/second_blade, mob/living/target, mob/living/user, damage_multiplier)
-	if(QDELETED(second_blade) || QDELETED(target) || QDELETED(user))
+	if(!can_second_attack(second_blade, target, user))
 		return
 	second_blade.attack(target, user, NONE, damage_multiplier)
 
 /datum/element/ambidextria_attack/proc/second_attack_obj(obj/item/second_blade, obj/target, mob/living/user)
-	if(QDELETED(second_blade) || QDELETED(target) || QDELETED(user))
+	if(!can_second_attack(second_blade, target, user))
 		return
 	second_blade.attack_obj(target, user)

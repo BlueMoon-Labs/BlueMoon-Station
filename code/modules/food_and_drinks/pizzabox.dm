@@ -139,7 +139,7 @@
 				var/message = "[ADMIN_LOOKUPFLW(user)] has trapped a [src] with [bomb] set to [bomb_timer * 2] seconds."
 				add_bomber_message(message)
 				message_admins(message)
-				log_game("[key_name(user)] has trapped a [src] with [bomb] set to [bomb_timer * 2] seconds.")
+				log_grief("[key_name(user)] trapped a [src] with [bomb] set to [bomb_timer * 2] seconds at [AREACOORD(src)]")
 				bomb.adminlog = "The [bomb.name] in [src.name] that [key_name(user)] activated has detonated!"
 
 				to_chat(user, "<span class='warning'>You trap [src] with [bomb].</span>")

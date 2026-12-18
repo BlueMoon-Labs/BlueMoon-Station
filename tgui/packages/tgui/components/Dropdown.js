@@ -165,8 +165,8 @@ export class Dropdown extends Component {
     const menuUp = over || this.state.flipUp;
 
     // options приходит из окон и не обязан быть массивом: часть вызывающих
-    // кладёт туда объект или строку (ComplexModal.js, IPCConstructor.js,
-    // MailAdminPanel.js). Раньше не-массив ронял только клик по контролу,
+    // кладёт туда объект или строку (ComplexModal.js, MailAdminPanel.js).
+    // Раньше не-массив ронял только клик по контролу,
     // теперь поиск подписи идёт в render() — и без приведения окно уходило
     // бы в белый экран на первом же рендере.
     const optionList = Array.isArray(options) ? options : [];

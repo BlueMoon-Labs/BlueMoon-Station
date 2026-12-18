@@ -21,6 +21,8 @@
 	var/move_to_lair = TRUE
 	var/outfit_type = /datum/outfit/wizard
 	var/wiz_age = WIZARD_AGE_MIN /* Wizards by nature cannot be too young. */
+	var/can_scribe = TRUE // BLUEMOON ADD - может чертить руны Великого ритуала
+	var/datum/objective/wizard_grand_ritual/ritual // BLUEMOON ADD - активный Великий ритуал, если он есть
 	show_to_ghosts = TRUE
 	reminded_times_left = 1 // BLUEMOON ADD - 1 напоминания достаточно, чтобы не играли в мирномага
 	time_needed_to_remind = 5 MINUTES // BLUEMOON ADD
@@ -38,8 +40,33 @@
 		if(load_character == "Да")
 			H.load_client_appearance(H.client, quirks = FALSE)
 	. = ..()
+	try_grant_grand_ritual_spell()
 	if(allow_rename)
 		rename_wizard()
+
+// BLUEMOON ADD START - доступ к рунам Великого ритуала для всех магов
+/datum/antagonist/wizard/proc/get_grand_ritual()
+	if(ritual && !QDELETED(ritual) && !ritual.completed)
+		return ritual
+	return get_active_wizard_grand_ritual()
+
+/datum/antagonist/wizard/proc/try_grant_grand_ritual_spell()
+	if(!can_scribe || !owner?.current)
+		return
+	var/datum/objective/wizard_grand_ritual/active_ritual = get_grand_ritual()
+	if(QDELETED(active_ritual) || active_ritual.completed)
+		return
+	if(ritual != active_ritual)
+		ritual = active_ritual
+	var/objective_added = FALSE
+	if(!(active_ritual in objectives))
+		objectives += active_ritual
+		objective_added = TRUE
+	if(!locate(/obj/effect/proc_holder/spell/self/wizard_grand_ritual) in owner.spell_list)
+		owner.AddSpell(new /obj/effect/proc_holder/spell/self/wizard_grand_ritual)
+	if(objective_added)
+		to_chat(owner, span_arcane("Вы можете чертить руны Великого ритуала. [active_ritual.explanation_text]"))
+// BLUEMOON ADD END
 
 /datum/antagonist/wizard/proc/register()
 	SSticker.mode.wizards |= owner
@@ -160,6 +187,7 @@
 	var/school = APPRENTICE_DESTRUCTION
 	outfit_type = /datum/outfit/wizard/apprentice
 	wiz_age = APPRENTICE_AGE_MIN
+	can_scribe = FALSE
 
 /datum/antagonist/wizard/apprentice/greet()
 	to_chat(owner, span_arcane("<B>Я ученик [master.current.real_name]! Из-за магического контракта я обязан следовать [master.ru_ego()] приказам и помогать [master.ru_emu()] в достижении целей.</B>"))
@@ -247,6 +275,7 @@
 	show_in_antagpanel = FALSE
 	outfit_type = /datum/outfit/wizard/academy
 	move_to_lair = FALSE
+	can_scribe = FALSE
 
 /datum/antagonist/wizard/academy/equip_wizard()
 	. = ..()

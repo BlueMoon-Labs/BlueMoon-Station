@@ -115,6 +115,7 @@
 				S.faction |= "neutral"
 				playsound(user, 'sound/effects/splat.ogg', 50, 1)
 				user.visible_message("<span class='warning'>[user] spits out [S]!</span>", "<span class='notice'>You spit out [S]!</span>")
+				log_grief("Gold slime extract (minor) by [key_name(user)] spawned [S] at [AREACOORD(user)]")
 				return 300
 
 		if(SLIME_ACTIVATE_MAJOR)
@@ -127,6 +128,7 @@
 					S.faction |= "slime"
 				playsound(user, 'sound/effects/splat.ogg', 50, 1)
 				user.visible_message("<span class='warning'>[user] spits out [S]!</span>", "<span class='warning'>You spit out [S]!</span>")
+				log_grief("Gold slime extract (major) by [key_name(user)] spawned [S] at [AREACOORD(user)]")
 				return 600
 
 /obj/item/slime_extract/silver

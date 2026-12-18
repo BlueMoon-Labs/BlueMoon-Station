@@ -669,6 +669,14 @@ There is no strict process when it comes to merging pull requests. Pull requests
 
 * After leaving reviews on an open pull request, maintainers may convert it to a draft. Once you have addressed all their comments to the best of your ability, feel free to mark the pull as `Ready for Review` again.
 
+### External dependencies
+
+Get maintainer approval before adding a new native binary or other external dependency. In the pull request, explain why it is needed, link to the reviewable upstream source and the pinned release, and document how to verify or reproduce the binary. A maintainer must agree to track security updates and keep the dependency up to date. Close proposals for dependencies the project cannot verify and maintain.
+
+When upgrading `RUST_G_VERSION` in [`dependencies.sh`](../dependencies.sh), update `RUST_G_COMMIT` (the commit of the new tag), `RUST_G_DLL_SHA256` (the published SHA-256 of the `rust_g.dll` release asset), and the release and hash in the [integrity workflow](workflows/rust_g_integrity.yml) in the same pull request. The Windows build downloads `rust_g.dll` from that release and refuses to install it unless the hash matches.
+
+Every native executable in the repository (DLL, SO, EXE and anything else that is PE, ELF or Mach-O inside, whatever its extension) must be listed with its SHA-256 in [`binary_checksums.txt`](binary_checksums.txt); CI (`Verify tracked binaries`) fails otherwise. Take the hash from the official release asset or from a build you reproduced yourself, never from the pull request. A changed hash in that file needs the same review as the binary itself.
+
 ## Porting features/sprites/sounds/tools from other codebases
 
 If you are porting features/tools from other codebases, you must give them credit where it's due. Typically, crediting them in your pull request and the changelog is the recommended way of doing it. Take note of what license they use though, porting stuff from AGPLv3 and GPLv3 codebases are allowed.

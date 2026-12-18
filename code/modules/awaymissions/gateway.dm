@@ -14,6 +14,10 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	var/enabled = TRUE /// If disabled, the destination won't be available
 	var/hidden = FALSE /// Will not show on gateway controls at all.
 
+/datum/gateway_destination/Destroy()
+	GLOB.gateway_destinations -= src
+	return ..()
+
 /* Can a gateway link to this destination right now. */
 /datum/gateway_destination/proc/is_available()
 	return enabled && (world.time - SSticker.round_start_time >= wait)
@@ -62,6 +66,10 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 /datum/gateway_destination/gateway
 	/// The gateway this destination points at
 	var/obj/machinery/gateway/target_gateway
+
+/datum/gateway_destination/gateway/Destroy()
+	target_gateway = null
+	return ..()
 
 /* We set the target gateway target to activator gateway */
 /datum/gateway_destination/gateway/activate(obj/machinery/gateway/activated)
@@ -124,6 +132,10 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	/// Used by away landmarks
 	var/id
 
+/datum/gateway_destination/point/Destroy()
+	target_turfs = null
+	return ..()
+
 /datum/gateway_destination/point/get_target_turf()
 	return pick(target_turfs)
 
@@ -175,8 +187,6 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	var/atom/movable/screen/map_view/gateway_port/portal_visuals
 	var/teleportion_possible = FALSE
 	var/transport_active = FALSE
-	/// PACT siege red-channel visuals: null, "calibrating", or "open"
-	var/pact_siege_visual = null
 
 	//SKYRAT EDIT ADDITION
 	var/requires_key = FALSE
@@ -207,10 +217,11 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	return ..()
 
 /obj/machinery/gateway/Destroy()
+	if(target)
+		deactivate()
+	QDEL_NULL(portal)
 	QDEL_NULL(portal_visuals)
-	destination.target_gateway = null
-	GLOB.gateway_destinations -= destination
-	destination = null
+	QDEL_NULL(destination)
 	return ..()
 
 /obj/machinery/gateway/proc/generate_destination()
@@ -225,9 +236,6 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 		return
 	var/turf/T = get_turf(src)
 	if(!T)
-		return
-	if(is_pact_siege_level(T.z))
-		destination.hidden = TRUE
 		return
 	if(destination_name != initial(destination_name))
 		return
@@ -293,25 +301,6 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 
 /obj/machinery/gateway/update_overlays()
 	. = ..()
-	if(pact_siege_visual)
-		/// Red channel: custom portal_light (replaces the default untinted one)
-		var/mutable_appearance/glow = mutable_appearance(icon, "portal_light")
-		glow.color = "#ff2525"
-		. += glow
-		. += emissive_appearance(icon, "portal_light", offset_spokesman = src)
-		if(pact_siege_visual == "calibrating")
-			/// Drawn last so it sits in front of the frame / red light
-			var/mutable_appearance/loading = mutable_appearance(icon, "portal_loading")
-			loading.layer = FLOAT_LAYER + 0.2
-			. += loading
-		else if(pact_siege_visual == "open")
-			var/mutable_appearance/mask = mutable_appearance(icon, "portal_mask")
-			mask.color = "#ff3030"
-			mask.alpha = 220
-			mask.layer = FLOAT_LAYER + 0.2
-			. += mask
-		. += show_light_overlays("portal_effect", transport_active)
-		return
 	. += show_light_overlays("portal_light", teleportion_possible)
 	. += show_light_overlays("portal_effect", transport_active)
 
@@ -384,7 +373,7 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 /obj/machinery/gateway/away/Initialize(mapload)
 	. = ..()
 	var/turf/T = get_turf(src)
-	if(T && SSmapping.level_trait(T.z, ZTRAIT_AWAY) && !is_pact_siege_level(T.z))
+	if(T && SSmapping.level_trait(T.z, ZTRAIT_AWAY))
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(sync_away_gateway_calibration_wait), T.z), 0)
 
 /obj/machinery/gateway/away/interact(mob/user)
@@ -412,6 +401,10 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 /obj/machinery/computer/gateway_control/Initialize(mapload, obj/item/circuitboard/C)
 	. = ..()
 	try_to_linkup()
+
+/obj/machinery/computer/gateway_control/Destroy()
+	G = null
+	return ..()
 
 /obj/machinery/computer/gateway_control/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
@@ -497,6 +490,7 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	cam_background.assigned_map = assigned_map
 
 /atom/movable/screen/map_view/gateway_port/Destroy()
+	our_destination = null
 	QDEL_NULL(cam_background)
 	return ..()
 

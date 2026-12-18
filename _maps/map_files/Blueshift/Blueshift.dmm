@@ -915,8 +915,7 @@
 /turf/closed/wall,
 /area/maintenance/department/eva)
 "ahv" = (
-/obj/structure/table,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /obj/machinery/light/directional/west,
 /obj/machinery/status_display/ai{
 	pixel_x = -32
@@ -4658,7 +4657,7 @@
 /obj/item/reagent_containers/blood/BMinus,
 /obj/item/reagent_containers/blood/APlus,
 /obj/item/reagent_containers/blood/AMinus,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABMinus,
 /obj/item/reagent_containers/blood{
 	name = "blood pack - LE";
 	labelled = 1;
@@ -29323,9 +29322,9 @@
 	dir = 10
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -30768,7 +30767,7 @@
 "eGQ" = (
 /turf/open/floor/plasteel/stairs{
 	icon_state = "stairs_wood";
-	icon = 'icons/obj/stairs.dmi'
+	icon = 'icons/turf/floors.dmi'
 	},
 /area/commons/fitness/pool)
 "eGS" = (
@@ -50313,9 +50312,9 @@
 	dir = 1
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -52203,77 +52202,6 @@
 	pixel_x = 2;
 	pixel_y = 2
 	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9/wtap{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
-	layer = 3.2;
-	name = "security PDW";
-	pixel_x = 3;
-	pixel_y = -3;
-	spawnwithmagazine = 0;
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
-	layer = 3.2;
-	name = "security PDW";
-	pixel_x = 3;
-	pixel_y = -3;
-	spawnwithmagazine = 0;
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
-	layer = 3.2;
-	name = "security PDW";
-	pixel_x = 3;
-	pixel_y = -3;
-	spawnwithmagazine = 0;
-	pin = /obj/item/firing_pin/implant/mindshield
-	},
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/storage/firstaid/brute,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/fire,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/storage/firstaid/regular,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
 /turf/open/floor/plasteel,
 /area/ai_monitored/security/armory)
 "hTz" = (
@@ -66381,9 +66309,9 @@
 	dir = 4
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -73053,9 +72981,9 @@
 	dir = 9
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -92394,9 +92322,9 @@
 	dir = 8
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -93127,9 +93055,9 @@
 	dir = 6
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -98425,7 +98353,7 @@
 /turf/closed/wall,
 /area/medical/exam_room)
 "pdw" = (
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /obj/machinery/light_switch/directional/west,
 /turf/open/floor/plasteel/cafeteria,
 /area/service/kitchen)
@@ -145141,9 +145069,9 @@
 "wlL" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -154991,9 +154919,9 @@
 	dir = 5
 	},
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -156140,9 +156068,9 @@
 "xUg" = (
 /obj/item/beacon,
 /turf/open/indestructible{
-	base_icon_state = "reinf_glass";
+	base_icon_state = "floor_glass";
 	icon = 'icons/turf/floors/reinf_glass.dmi';
-	icon_state = "reinf_glass-0";
+	icon_state = "floor_glass";
 	name = "Ultra Reinforced Glass Floor"
 	},
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -289374,3 +289302,4 @@ mHs
 mHs
 mHs
 "}
+

@@ -236,9 +236,19 @@
 			myseed.adjust_potency(-chems.get_reagent_amount(type) * 0.5)
 
 /datum/reagent/consumable/milk/reaction_mob(mob/living/M, method, reac_volume, affected_bodypart)
+	if(reac_volume > 0 && (method == TOUCH || method == VAPOR))
+		handle_nebula_nausea(data, M, method)
 	if(method == INGEST)
 		quality = (iscatperson(M)) ? DRINK_GOOD : initial(quality)
 	. = ..()
+
+/datum/reagent/consumable/milk/on_new(data)
+	. = ..()
+	handle_nebula_nausea(data, holder?.my_atom)
+
+/datum/reagent/consumable/milk/on_merge(data, amount, mob/living/carbon/M, purity)
+	. = ..()
+	handle_nebula_nausea(data, M)
 
 /datum/reagent/consumable/milk/on_mob_add(mob/living/L, amount)
 	. = ..()

@@ -27,8 +27,12 @@
 		"Healing Fleshlight Master",
 		"Healing Fleshlight Mistress",
 		"Healthcare Manager",
+		"Master of Paw Medicine",
 		"Medical Administrator",
 		"Medical Director",
+		"Paw-Licking Chief Medical Officer",
+		"Paw-Slut Chief Medical Officer",
+		"Paw Slave Chief Medical Officer",
 		)
 
 	outfit = /datum/outfit/job/cmo
@@ -84,7 +88,7 @@
 	suit = /obj/item/clothing/suit/toggle/labcoat/cmo
 	l_hand = /obj/item/storage/firstaid/regular
 	suit_store = /obj/item/flashlight/pen/paramedic
-	backpack_contents = list(/obj/item/modular_computer/tablet/preset/advanced/command = 1, /obj/item/storage/hypospraykit/regular = 1)
+	backpack_contents = list(/obj/item/modular_computer/tablet/preset/advanced/command = 1, /obj/item/storage/hypospraykit/regular = 1, /obj/item/paper/guides/economy/budget = 1)
 	box = /obj/item/storage/box/survival/command
 	accessory = list(/obj/item/clothing/accessory/permit/special/chief_medic)
 

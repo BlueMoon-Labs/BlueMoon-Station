@@ -119,12 +119,23 @@
 /datum/unit_test/heretic_book_ui_assets/Run()
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
 	var/list/assets = book.ui_assets()
-	TEST_ASSERT_EQUAL(length(assets), 1, "Книга должна передавать один набор ресурсов.")
+	TEST_ASSERT_EQUAL(length(assets), 2, "Книга передаёт оформление и JSON-каталог.")
+	var/datum/asset/json/heretic_catalog/catalog_asset = assets[2]
+	TEST_ASSERT(istype(catalog_asset), "Каталог передаётся отдельным JSON-ассетом.")
+	var/datum/asset_cache_item/catalog_file = SSassets.cache["[catalog_asset.name].json"]
+	TEST_ASSERT_NOTNULL(catalog_file, "Файл каталога зарегистрирован.")
+	var/list/received_catalog = json_decode(file2text(catalog_file.resource))
+	var/list/expected_catalog = book.catalog_data()
+	TEST_ASSERT_EQUAL(json_encode(received_catalog), json_encode(expected_catalog), "Файл содержит полный каталог без потери описаний и рецептов.")
 	var/datum/asset/simple/heretic_book/book_assets = assets[1]
 	TEST_ASSERT(istype(book_assets), "TGUI ожидает экземпляр набора ресурсов, а не путь типа.")
 	var/list/mappings = book_assets.get_url_mappings()
 	var/static/list/fonts = list("roman-cyr", "roman-lat", "italic-cyr", "italic-lat")
-	TEST_ASSERT_EQUAL(length(mappings), length(GLOB.heretic_paths) * 4 + length(fonts), "Нужны фон, гравюра, застёжка и уголок каждого пути и книжный шрифт.")
+	var/static/list/scenes = list("heretic-scene-dusk-sun.webp", "heretic-scene-dusk-shadow.webp", "heretic-scene-dusk-halo.webp", "heretic-dusk-recto.webp", "heretic-dusk-anim-blot.webp", "heretic-dusk-anim-drip.webp", "heretic-dusk-anim-ember.webp", "heretic-dusk-anim-eye.webp", "heretic-dusk-anim-line.webp", "heretic-dusk-anim-wing.webp", "heretic-lock-recto.webp", "heretic-lock-anim-key.webp", "heretic-void-recto.webp", "heretic-void-anim-frost.webp", "heretic-lead-recto.webp", "heretic-lead-anim-smoke.webp", "heretic-ash-recto.webp", "heretic-ash-anim-flame.webp", "heretic-ash-anim-ember.webp", "heretic-rust-recto.webp", "heretic-rust-anim-gear.webp", "heretic-rust-anim-drop.webp", "heretic-flesh-recto.webp", "heretic-flesh-anim-flap.webp", "heretic-flesh-anim-veins.webp", "heretic-blade-recto.webp", "heretic-blade-anim-glint.webp", "heretic-moon-recto.webp", "heretic-moon-anim-smile.webp", "heretic-cosmic-recto.webp", "heretic-cosmic-anim-pricks.webp", "heretic-tide-recto.webp", "heretic-tide-anim-flood.webp", "heretic-glass-recto.webp", "heretic-blood-recto.webp", "heretic-blood-anim-drop.webp", "heretic-echo-recto.webp", "heretic-echo-anim-staff.webp", "heretic-echo-anim-answer.webp", "heretic-sand-recto.webp", "heretic-sand-anim-trickle.webp", "heretic-sand-anim-gust.webp", "heretic-wax-recto.webp", "heretic-wax-anim-drip.webp", "heretic-wax-anim-face.webp", "heretic-spirit-recto.webp", "heretic-spirit-anim-name.webp", "heretic-spirit-anim-damp.webp", "heretic-dance-recto.webp", "heretic-dance-anim-steps.webp", "heretic-dance-anim-notes.webp", "heretic-hammer-recto.webp", "heretic-hammer-anim-glow.webp", "heretic-hammer-anim-sparks.webp", "heretic-plague-recto.webp", "heretic-plague-anim-flies.webp", "heretic-plague-anim-drip.webp")
+	TEST_ASSERT_EQUAL(length(mappings), length(GLOB.heretic_paths) * 4 + length(fonts) + length(scenes), "Нужны фон, гравюра, застёжка и уголок каждого пути, концовки-сцены, правые листы и листы событий книг со своим правым листом и книжный шрифт.")
+	for(var/scene in scenes)
+		var/datum/asset_cache_item/scene_file = book_assets.assets[scene]
+		TEST_ASSERT(istype(scene_file) && isfile(scene_file.resource) && length(mappings[scene]), "Рисунок книги [scene] должен быть зарегистрированным ресурсом с адресом для TGUI.")
 	for(var/font in fonts)
 		var/filename = "heretic-garamond-[font].woff2"
 		var/datum/asset_cache_item/font_file = book_assets.assets[filename]
@@ -201,7 +212,11 @@
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	var/mob/living/reader = heretic.owner.current
 	var/obj/item/forbidden_book/book = allocate(/obj/item/forbidden_book)
-	var/list/static_data = book.ui_static_data(reader)
+	var/list/transport_data = book.ui_static_data(reader)
+	TEST_ASSERT(length(json_encode(transport_data)) < 1024, "TGUI должен получать имя ассета, а не многомегабайтный каталог.")
+	TEST_ASSERT_NULL(transport_data["knowledge"], "Описания знаний не должны ехать внутри сообщения TGUI.")
+	TEST_ASSERT(SSassets.cache[transport_data["catalog_asset"]], "JSON-каталог должен быть зарегистрирован в транспорте ассетов.")
+	var/list/static_data = book.catalog_data()
 	var/list/data = book.ui_data(reader)
 	var/list/catalog_knowledge = static_data["knowledge"]
 	var/expected_knowledge = length(GLOB.heretic_start_knowledge) + length(GLOB.heretic_side_knowledge)

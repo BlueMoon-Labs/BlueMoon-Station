@@ -294,6 +294,8 @@
 /obj/item/card_sticker/vanguard
 	sticker_slot = STICKER_SLOT_SUFFIX
 	replaces_job_overlay = TRUE
+	special_assignment = null
+	prefix_not_allowed_with = list("Grenadier", "Feldscherer", "Shocktrooper", "Sniper")
 
 /obj/item/card_sticker/vanguard/grenadier
 	name = "vanguard grenadier sticker"
@@ -302,7 +304,6 @@
 	sticker_state = "idvanguardgrenadier"
 	aftername_suffix = "Grenadier"
 	special_assignment = "hudvanguardgrenadier"
-	prefix_not_allowed_with = list("Feldscherer", "Shocktrooper")
 
 /obj/item/card_sticker/vanguard/feldscherer
 	name = "vanguard feldscherer sticker"
@@ -311,7 +312,6 @@
 	sticker_state = "idvanguardfeldscherer"
 	aftername_suffix = "Feldscherer"
 	special_assignment = "hudvanguardfeldscherer"
-	prefix_not_allowed_with = list("Grenadier", "Shocktrooper")
 
 /obj/item/card_sticker/vanguard/shocktrooper
 	name = "vanguard shocktrooper sticker"
@@ -320,4 +320,11 @@
 	sticker_state = "idvanguardshocktrooper"
 	aftername_suffix = "Shocktrooper"
 	special_assignment = "hudvanguardshocktrooper"
-	prefix_not_allowed_with = list("Grenadier", "Feldscherer")
+
+/obj/item/card_sticker/vanguard/sniper
+	name = "vanguard sniper sticker"
+	desc = "Стикер Авангарда для ID-карты. Голубая метка обозначает снайпера эскадрона."
+	icon_state = "vanguardsnipersticker"
+	sticker_state = "idvanguardsniper"
+	aftername_suffix = "Sniper"
+	special_assignment = "hudvanguardsniper"

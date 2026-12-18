@@ -143,3 +143,14 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/gloves/tackler/hardlight_gloves)
 	icon_state = "hardlight_gloves"
 	item_state = "hardlight_gloves"
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/gloves/tackler/combat/insulated/hardlight_gloves)
+
+/obj/item/clothing/gloves/color/latex/nitrile/orbital_hospitaller
+	name = "Orbital Hospitaller's gloves"
+	desc = "Чёрные нитриловые перчатки бригмедика. Серебристая кайма обрамляет бордовые манжеты, а на тыльной стороне каждой перчатки виднеется белый крест. Встроенные наночипы помогают быстрее переносить пациентов."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
+	icon_state = "orbital_hospitaller_gloves"
+	item_state = "orbital_hospitaller_gloves"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/gloves/color/latex/nitrile/orbital_hospitaller)

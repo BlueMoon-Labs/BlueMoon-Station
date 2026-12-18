@@ -89,6 +89,7 @@ GLOBAL_LIST_INIT(jobban_panel_data, list(
 		"roles" = list(
 		"pacifist",
 		"appearance",
+		ROLE_APPEARANCE_PAINT,
 		"emote",
 		"OOC",
 		"ahelp",

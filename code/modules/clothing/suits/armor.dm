@@ -435,7 +435,7 @@
 	tail_state = ""
 	unique_reskin = null
 	taur_types_icon_whitelist = alist()
-	armor_type = /datum/armor/suit_knight
+	armor_type = /datum/armor/suit_riot
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
 	slowdown = 0.5
 	flags_inv = HIDEGLOVES|HIDESHOES

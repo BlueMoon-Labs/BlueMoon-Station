@@ -117,8 +117,12 @@
 				max_sanity = SANITY_GREAT
 
 		if("op_mode")
-			var/static/operation_modes = list("Hug" = BODY_ZONE_CHEST,"Pat" = BODY_ZONE_HEAD,"Boop" = BODY_ZONE_PRECISE_MOUTH)
-			var/target = input("Select operating mode:") as null|anything in operation_modes
+			var/static/list/operation_modes = list(
+				"Обнять" = BODY_ZONE_CHEST,
+				"Погладить" = BODY_ZONE_HEAD,
+				"Ткнуть в нос" = BODY_ZONE_PRECISE_MOUTH,
+			)
+			var/target = input("Выберите режим взаимодействия:") as null|anything in operation_modes
 			if(target)
 				zone_selected = operation_modes[target]
 
@@ -363,7 +367,7 @@
 						target_message = "<span class='notice'>[src] gives you a pat on the head to make you feel better!</span>")
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "headpat", /datum/mood_event/headpat)
 			if(S?.can_wag_tail(src) && !H.dna.species.is_wagging_tail())
-				var/static/list/many_tails = list("tail_human", "tail_lizard", "mam_tail")
+				var/static/list/many_tails = list("tail_lizard", "mam_tail")
 				for(var/T in many_tails)
 					if(S.mutant_bodyparts[T] && H.dna.features[T] != "None")
 						H.emote("wag")

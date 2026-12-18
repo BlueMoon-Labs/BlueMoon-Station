@@ -50,9 +50,9 @@
 					</tr>"}
 				for(var/datum/cachedbook/CB in get_page(page_num))
 					dat += {"<tr>
-						<td>[CB.author]</td>
-						<td>[CB.title]</td>
-						<td>[CB.category]</td>
+						<td>[html_encode(html_decode(CB.author))]</td>
+						<td>[html_encode(html_decode(CB.title))]</td>
+						<td>[html_encode(html_decode(CB.category))]</td>
 						<td>[CB.id]</td>
 						<td><A href="?src=[UID()];flag=[CB.id]">\[Flag[CB.flagged ? "ged" : ""]\]</A></td>
 					</tr>"}

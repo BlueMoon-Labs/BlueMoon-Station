@@ -2,11 +2,16 @@
 	name = "mask"
 	icon = 'icons/obj/clothing/masks.dmi'
 	body_parts_covered = HEAD
+	// По умолчанию маски используют отдельный слой для персонажей с длинной мордой.
+	// Если подходящего спрайта нет, update_inv_wear_mask() откатывается на обычный.
+	mutantrace_variation = STYLE_MUZZLE
 	slot_flags = ITEM_SLOT_MASK
 	strip_delay = 40
 	equip_delay_other = 40
 	var/modifies_speech = FALSE
 	var/mask_adjusted = FALSE
+	/// Food and drinks can pass through without disabling normal mouth coverage.
+	var/allows_food = FALSE // Bluemoon ADD
 	var/adjusted_flags = null
 	var/firstpickup = TRUE
 	var/pickupsound = TRUE

@@ -109,6 +109,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	var/old_starlight_flags = lighting_flags & (TURF_STARLIGHT_QUEUED | TURF_STARLIT)
 	var/old_shadow_weight = shadow_weight_sum
 	var/old_dynamic_lumcount = dynamic_lumcount
+	var/old_rcd_memory = rcd_memory
 
 	var/old_exl = explosion_level
 	var/old_exi = explosion_id
@@ -160,6 +161,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 		W.AfterChange(flags)
 
 	W.blueprint_data = old_bp
+	W.rcd_memory = old_rcd_memory
 
 	//LIQUIDS ADD - move liquids to the new turf
 	if(old_liquids)

@@ -133,6 +133,9 @@
 		if(64)
 			base_icon = 'icons/effects/bitrunning_64.dmi'
 
+	if(isnull(base_icon))
+		return
+
 	var/mutable_appearance/redshift = mutable_appearance(base_icon, "redshift")
 	redshift.blend_mode = BLEND_MULTIPLY
 
@@ -171,10 +174,22 @@
 		istype(thing, /obj/item/card/id) || \
 		istype(thing, /obj/item/key)
 
-/mob/living/simple_animal/hostile/megafauna/proc/make_virtual_megafauna()
+/proc/is_protected_bitrunning_objective(atom/movable/thing, mob/living/user)
+	if(!is_bitrunning_objective(thing))
+		return FALSE
+	if(istype(thing, /obj/item/card/id))
+		var/obj/item/card/id/card = thing
+		if(card.virtual_ghost_owned && (!user || card.registered_name == user.real_name))
+			return FALSE
+	return TRUE
+
+/mob/living/simple_animal/hostile/megafauna/proc/make_virtual_megafauna(obj/machinery/quantum_server/domain_server)
 	true_spawn = FALSE
 
 	loot = list(/obj/structure/closet/crate/secure/bitrunning/encrypted)
+
+	if(domain_server)
+		virtual_domain_server = WEAKREF(domain_server)
 
 /mob/living/carbon/proc/make_virtual_mob()
 	add_traits(list(

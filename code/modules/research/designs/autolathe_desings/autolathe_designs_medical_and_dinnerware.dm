@@ -45,6 +45,22 @@
 	build_path = /obj/item/storage/bag/tray/cafeteria
 	category = list("initial","Dinnerware")
 
+/datum/design/oven_tray
+	name = "Oven Tray"
+	id = "oven_tray"
+	build_type = AUTOLATHE
+	materials = list(/datum/material/iron = 3000)
+	build_path = /obj/item/storage/bag/tray/oven
+	category = list("initial", "Dinnerware")
+
+/datum/design/soup_pot
+	name = "Soup Pot"
+	id = "soup_pot"
+	build_type = AUTOLATHE
+	materials = list(/datum/material/iron = 5000)
+	build_path = /obj/item/reagent_containers/glass/soup_pot
+	category = list("initial", "Dinnerware")
+
 /datum/design/bowl
 	name = "Bowl"
 	id = "bowl"

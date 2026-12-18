@@ -12,6 +12,9 @@
 	alt_titles = list(
 		"Domain Runner",
 		"Netrunner",
+		"Paw-Licking Bitrunner",
+		"Paw-Slut Bitrunner",
+		"Paw Slave Bitrunner",
 		"Quantum Runner",
 	)
 
@@ -26,7 +29,6 @@
 		ACCESS_MINING,
 		ACCESS_MINING_STATION,
 		ACCESS_PRODUCTION_CARGO,
-		ACCESS_QM,
 	)
 	minimal_access = list(
 		ACCESS_BIT_DEN,
@@ -36,7 +38,6 @@
 		ACCESS_MINING,
 		ACCESS_MINING_STATION,
 		ACCESS_PRODUCTION_CARGO,
-		ACCESS_QM,
 	)
 
 	paycheck = PAYCHECK_MEDIUM

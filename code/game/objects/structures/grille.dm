@@ -57,9 +57,13 @@
 			return list("mode" = RCD_DECONSTRUCT, "delay" = 20, "cost" = 5)
 		if(RCD_WINDOWGRILLE)
 			if(the_rcd.window_type == /obj/structure/window/reinforced/fulltile)
-				return list("mode" = RCD_WINDOWGRILLE, "delay" = 40, "cost" = 12)
+				return rcd_result_with_memory(
+					list("mode" = RCD_WINDOWGRILLE, "delay" = 40, "cost" = 12),
+					get_turf(src), RCD_MEMORY_WINDOWGRILLE)
 			else
-				return list("mode" = RCD_WINDOWGRILLE, "delay" = 20, "cost" = 8)
+				return rcd_result_with_memory(
+					list("mode" = RCD_WINDOWGRILLE, "delay" = 20, "cost" = 8),
+					get_turf(src), RCD_MEMORY_WINDOWGRILLE)
 	return FALSE
 
 /obj/structure/grille/rcd_act(mob/user, var/obj/item/construction/rcd/the_rcd, passed_mode)

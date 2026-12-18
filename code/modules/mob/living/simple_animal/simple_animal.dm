@@ -344,7 +344,7 @@
 	if(speak_chance)
 		if(prob(speak_chance) || override)
 			//реплика в пустоту - чистый расход: say()/emote() без единого слушателя рядом
-			if(!override && !has_nearby_player(9))
+			if(!override && !active_without_players && !has_nearby_player(9))
 				return
 			if(speak && speak.len)
 				if((emote_hear && emote_hear.len) || (emote_see && emote_see.len))

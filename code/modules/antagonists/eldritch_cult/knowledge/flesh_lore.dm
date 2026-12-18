@@ -16,13 +16,23 @@
 /datum/antagonist/heretic/proc/flesh_kind_limit()
 	return flesh_ascension_active() ? HERETIC_ASCENDED_FLESH_KIND_LIMIT : HERETIC_FLESH_KIND_LIMIT
 
-/datum/antagonist/heretic/proc/can_add_servant()
-	var/servant_limit = flesh_ascension_active() ? HERETIC_ASCENDED_FLESH_SERVANT_LIMIT : HERETIC_SERVANT_LIMIT
-	var/list/servants = list()
+/datum/antagonist/heretic/proc/servant_limit()
+	if(flesh_ascension_active())
+		return HERETIC_ASCENDED_FLESH_SERVANT_LIMIT
+	if(subpath_is(HERETIC_SUBPATH_FLESH_PACK))
+		return HERETIC_FLESH_PACK_SERVANT_LIMIT
+	if(subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER))
+		return HERETIC_FLESH_BUTCHER_SERVANT_LIMIT
+	return HERETIC_SERVANT_LIMIT
+
+/datum/antagonist/heretic/proc/all_flesh_servants()
+	. = list()
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
-		servants |= knowledge.flesh_servants
-	return length(servants) < servant_limit
+		. |= knowledge.flesh_servants
+
+/datum/antagonist/heretic/proc/can_add_servant()
+	return length(all_flesh_servants()) < servant_limit()
 
 /datum/eldritch_knowledge/base_flesh
 	name = "Принцип голода"
@@ -32,7 +42,7 @@
 		"Хватка по извлечённому органу на полу поглощает его: +1 биомасса, новый вид органа идёт в дело пути.",
 		"Хватка на «Разоружении» за 2 секунды вскрывает труп и вынимает один орган; вскрытое тело - улика.",
 		"Сшивание за 1 биомассу лечит вам 10 ушибов, своим слугам в 5 клетках - по 25 ушибов и ожогов. Перезарядка 15 секунд.",
-		"Кровотечение ран у слуг слабеет вдвое; вся свита - не больше 4 слуг, как бы они ни были призваны.",
+		"Сбросить кожу: за 1 биомассу вы меняетесь местами со своим слугой в 7 клетках, оставив кожу-улику.",
 		"Готовую цель у своего гуля, мертвеца или ползуна сжатое сердце уводит в изнанку из 7 клеток за 1,5 секунды.",
 		"Увод срывается, если слугу оглушат, скуют или схватят, цель оттащат от него или вы отойдёте дальше 7 клеток.",
 	)
@@ -40,7 +50,7 @@
 	resource_rules = list(
 		"Запас до 4 биомассы.",
 		"Поглощённый хваткой орган, взрыв Метки Плоти и лоскут Иссекающей стали дают по 1 биомассе.",
-		"Сшивание, шов по слуге, гуль и игла стоят 1, ползун и Безмолвный мертвец - 2.",
+		"Сшивание, Сбросить кожу, шов по слуге, гуль и игла стоят 1, ползун и Безмолвный мертвец - 2.",
 	)
 	gain_text = "Голод оказался не недостатком, а инструментом."
 	required_atoms = list(/obj/item/kitchen/knife, /obj/effect/decal/cleanable/blood)
@@ -55,11 +65,17 @@
 /datum/eldritch_knowledge/proc/track_flesh_servant(datum/antagonist/heretic_monster/servant)
 	flesh_servants |= servant
 	RegisterSignal(servant, COMSIG_PARENT_QDELETING, PROC_REF(forget_flesh_servant))
+	var/datum/antagonist/heretic/heretic = servant.master
+	if(istype(heretic))
+		heretic.update_flesh_retinue_alert()
 
-/datum/eldritch_knowledge/proc/forget_flesh_servant(datum/source)
+/datum/eldritch_knowledge/proc/forget_flesh_servant(datum/antagonist/heretic_monster/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, COMSIG_PARENT_QDELETING)
 	flesh_servants -= source
+	var/datum/antagonist/heretic/heretic = source.master
+	if(istype(heretic))
+		heretic.update_flesh_retinue_alert()
 
 /datum/eldritch_knowledge
 	COOLDOWN_DECLARE(servant_poll_cooldown)
@@ -78,23 +94,26 @@
 	return "[no_answer_text] Позвать снова можно через [DisplayTimeText(HERETIC_SERVANT_POLL_COOLDOWN)]."
 
 /datum/eldritch_knowledge/proc/release_flesh_servants()
+	var/datum/antagonist/heretic/heretic
 	for(var/datum/antagonist/heretic_monster/servant as anything in flesh_servants.Copy())
+		heretic ||= servant.master
 		UnregisterSignal(servant, COMSIG_PARENT_QDELETING)
 		servant.owner?.remove_antag_datum(servant.type)
 	flesh_servants.Cut()
+	if(istype(heretic))
+		heretic.update_flesh_retinue_alert()
 
 /datum/eldritch_knowledge/flesh_grasp
 	parent_type = /datum/eldritch_knowledge/spell
 	name = "Хватка Плоти"
-	summary = "Хватка поднимает гулей и шьёт ползунов, Живой шов бьёт врага издали или спасает слугу."
+	summary = "Хватка поднимает гулей, на «Разоружении» шьёт ползунов; Живой шов бьёт врага издали или спасает слугу."
 	details = list(
 		"Хватка по мёртвому человеку за 1 биомассу поднимает гуля с 50 здоровья, до 2 гулей; скелеты и истощённые не встают.",
-		"Без души роль 10 секунд ждёт призрака; без отклика гуль встаёт пустым, и 90 секунд новые тела встают так же сразу.",
+		"Без души роль 10 секунд ждёт призрака, иначе гуль встаёт пустым и вдвое слабее.",
 		"Хватка в «Разоружении» по органу на полу за 2 биомассы шьёт ползуна: 40 здоровья, 6 урона раз в 2 секунды.",
 		"Ползун один, живёт 90 секунд и распадается дальше 9 клеток от вас; «Помощь» зовёт его, «Разоружение» велит ждать.",
 		"Живой шов на 5 клеток: враг получает 15 ушибов, замедление на 3 секунды, а ползун и пустые слуги бросаются на него.",
-		"Шов по слуге за 1 биомассу лечит 15 ушибов и ожогов и тянет к вам; здоровому ползуну он доступен через 30 секунд.",
-		"Пристёгнутого слугу шов лечит, но не тянет; стены и двери рвут шов. Перезарядка 15 секунд.",
+		"Шов по слуге за 1 биомассу лечит 15 ушибов и ожогов и тянет к вам; стены и двери рвут шов. Перезарядка 15 секунд.",
 	)
 	role = HERETIC_ROLE_GRASP
 	gain_text = "Одна рука не соберёт тело. Значит, нужны новые руки."
@@ -121,7 +140,7 @@
 		to_chat(user, span_warning("Мансус уже зовёт блуждающих духов. Дождитесь ответа."))
 		return FALSE
 	if(servant_poll_wait_reason())
-		to_chat(user, span_notice("Духи недавно молчали, и Мансус не зовёт их снова: тело встаёт пустым, им правит голод."))
+		to_chat(user, span_notice("Духи недавно молчали, и Мансус не зовёт их снова: тело встаёт пустым, с вдвое меньшим здоровьем, им правит голод."))
 		return raise_ghoul(user, victim, soulless = TRUE)
 	to_chat(user, span_notice("Душа этого тела не возвращается. Мансус зовёт блуждающих духов: ответ придёт через [DisplayTimeText(HERETIC_SERVANT_POLL_DURATION)]."))
 	INVOKE_ASYNC(src, PROC_REF(call_ghoul_spirit), user, victim)
@@ -153,7 +172,7 @@
 	if(!chosen?.key)
 		if(!length(candidates))
 			servant_poll_came_back_empty()
-		to_chat(user, span_notice("Ни один дух не вселился: тело встаёт пустым, им правит голод Мансуса."))
+		to_chat(user, span_notice("Ни один дух не вселился: тело встаёт пустым, с вдвое меньшим здоровьем, им правит голод Мансуса."))
 		return raise_ghoul(user, victim, soulless = TRUE)
 	victim.ghostize(FALSE)
 	victim.key = chosen.key
@@ -177,6 +196,8 @@
 	track_flesh_servant(servant)
 	if(soulless)
 		heretic_flesh_make_puppet(victim, heretic)
+	else
+		heretic_flesh_bind_servant(victim, heretic)
 	heretic_flesh_rise_fx(victim, corpse_look)
 	log_game("[key_name(user)] поднял [key_name(victim)] как [soulless ? "пустого " : ""]гуля еретика.")
 	return TRUE
@@ -190,7 +211,8 @@
 	summary = "Мёртвый человек, мак и 2 биомассы дают Безмолвного мертвеца с 90 здоровья."
 	details = list(
 		"Безмолвный мертвец подчиняется вам и не может говорить; держится до 2.",
-		"Если душа не вернётся, роль ждёт призраков; без отклика мертвец встаёт пустым и сам идёт за вами.",
+		"Если душа не вернётся, роль ждёт призраков; без отклика мертвец встаёт пустым, с половиной здоровья, и сам идёт за вами.",
+		"Призрак может вселиться в пустого слугу и позже, и тот встанет в полную силу; ушла душа - слуга снова пустой.",
 		"Пока духи молчат, следующий мертвец 90 секунд встаёт пустым сразу, без опроса.",
 		"Щит разума, синтетики, скелеты, истощённые и уже поднятые тела не подходят.",
 		"Мертвец занимает место в общей свите.",
@@ -249,7 +271,7 @@
 				soulless = TRUE
 				if(!victim.mind)
 					victim.mind_initialize()
-				to_chat(user, span_notice("Ни одна душа не вселилась: мертвец встаёт пустым, им правит голод Мансуса."))
+				to_chat(user, span_notice("Ни одна душа не вселилась: мертвец встаёт пустым, с вдвое меньшим здоровьем, им правит голод Мансуса."))
 	if(!path.spend_combat_resource(2))
 		return FALSE
 	var/corpse_look = victim.appearance
@@ -265,6 +287,8 @@
 	track_flesh_servant(servant)
 	if(soulless)
 		heretic_flesh_make_puppet(victim, heretic)
+	else
+		heretic_flesh_bind_servant(victim, heretic)
 	heretic_flesh_rise_fx(victim, corpse_look)
 	atoms -= victim
 	log_game("[key_name(user)] raised [key_name(victim)] as a [soulless ? "soulless " : ""]voiceless dead.")
@@ -347,7 +371,7 @@
 	details = list(
 		"Улучшения: 2 / 3 / 4 ушиба и столько же тиков кровотечения за удар.",
 		"Кровь течёт дольше, но не быстрее; бескровные тела получают прямой урон.",
-		"Удар по сбитой или удержанной слугой цели срезает лоскут: +1 биомасса, не чаще раза в 20 секунд.",
+		"Удар по сбитой или удержанной слугой цели срезает лоскут: +1 биомасса, не чаще раза в 20 секунд, у Мясника - в 10.",
 	)
 	role = HERETIC_ROLE_PASSIVE
 	gain_text = "Маршал показал мне разницу между раной и разрезом."
@@ -376,7 +400,7 @@
 		return FALSE
 	if(!heretic_capture_downed(victim) && !victim.has_status_effect(/datum/status_effect/heretic_flesh_latch))
 		return FALSE
-	COOLDOWN_START(src, flay_cooldown, HERETIC_FLESH_FLAY_COOLDOWN)
+	COOLDOWN_START(src, flay_cooldown, subpath_is(HERETIC_SUBPATH_FLESH_BUTCHER) ? HERETIC_FLESH_BUTCHER_FLAY_COOLDOWN : HERETIC_FLESH_FLAY_COOLDOWN)
 	path.gain_combat_resource()
 	heretic_vfx_stream(victim, user, /particles/heretic_ascension/flesh/flay)
 	playsound(victim, 'modular_bluemoon/sound/heretic/flesh_excise.ogg', HERETIC_FLESH_FLAY_VOLUME, TRUE)
@@ -390,11 +414,14 @@
 		"Пророк видит сквозь стены и дальше обычного, клубком жил проползает сквозь стены на 7,5 секунды.",
 		"Связь Мансуса подключает к мысленной речи живых без щита разума и защиты от магии.",
 		"Пророк умеет ослеплять врагов и говорить мысленно.",
-		"Без призрака-добровольца пророк встаёт пустым: идёт за вами и бьёт цель шва. Таких слуг держится до 2.",
+		"Без призрака-добровольца пророк встаёт пустым и вдвое слабее: идёт за вами и бьёт цель шва; таких до 2.",
+		"Ступень открывает процессию: Свора - большая свита, Мясник - путь одиночки, Ловчий - дальняя хватка слуг.",
 	)
 	ritual_hints = list(
 		"После обряда Мансус зовёт игрока-призрака стать вашим слугой.",
-		"Если никто не откликнется, слуга встаёт пустым: идёт за вами и бьёт цель Живого шва и тех, кто ранит вас.",
+		"Если никто не откликнется, слуга встаёт пустым и вдвое слабее: идёт за вами и бьёт цель Живого шва.",
+		"Призрак, вселившийся в пустого слугу позже, вернёт ему полную силу.",
+		"Ушёл игрок из слуги - тот снова пустой и вдвое слабее, а призраков зовут вселиться.",
 		"Учитываются предел этого призыва и общий предел свиты.",
 	)
 	role = HERETIC_ROLE_RITUAL
@@ -410,17 +437,22 @@
 /datum/eldritch_knowledge/summon/raw_prophet/summon_soulless(mob/living/user, list/atoms, loc, mob/living/summoned)
 	return raise_soulless_summon(user, atoms, loc, summoned)
 
+/datum/eldritch_knowledge/summon/raw_prophet/summon_ensouled(mob/living/summoned, datum/antagonist/heretic/heretic)
+	heretic_flesh_bind_servant(summoned, heretic)
+
 /datum/eldritch_knowledge/summon/stalker
 	name = "Одинокий ритуал"
 	summary = "Нож, свеча, ручка и бумага призывают преследователя на 300 здоровья."
 	details = list(
 		"Преследователь бьёт на 15-20, клубком жил проползает сквозь стены и меняет облик.",
 		"Его импульс ЭМИ выводит из строя технику вокруг.",
-		"Без призрака-добровольца преследователь встаёт пустым: идёт за вами и бьёт цель шва; держится до 2.",
+		"Без призрака преследователь встаёт пустым и вдвое слабее: идёт за вами и бьёт цель шва; держится до 2.",
 	)
 	ritual_hints = list(
 		"После обряда Мансус зовёт игрока-призрака стать вашим слугой.",
-		"Если никто не откликнется, слуга встаёт пустым: идёт за вами и бьёт цель Живого шва и тех, кто ранит вас.",
+		"Если никто не откликнется, слуга встаёт пустым и вдвое слабее: идёт за вами и бьёт цель Живого шва.",
+		"Призрак, вселившийся в пустого слугу позже, вернёт ему полную силу.",
+		"Ушёл игрок из слуги - тот снова пустой и вдвое слабее, а призраков зовут вселиться.",
 		"Учитываются предел этого призыва и общий предел свиты.",
 	)
 	role = HERETIC_ROLE_RITUAL
@@ -436,9 +468,15 @@
 /datum/eldritch_knowledge/summon/stalker/summon_soulless(mob/living/user, list/atoms, loc, mob/living/summoned)
 	return raise_soulless_summon(user, atoms, loc, summoned)
 
+/datum/eldritch_knowledge/summon/stalker/summon_ensouled(mob/living/summoned, datum/antagonist/heretic/heretic)
+	heretic_flesh_bind_servant(summoned, heretic)
+
 /// Призыв без отклика: тело остаётся пустым слугой, если руна и свита всё ещё позволяют.
 /datum/eldritch_knowledge/summon/proc/summon_soulless(mob/living/user, list/atoms, loc, mob/living/summoned)
 	return FALSE
+
+/datum/eldritch_knowledge/summon/proc/summon_ensouled(mob/living/summoned, datum/antagonist/heretic/heretic)
+	return
 
 /datum/eldritch_knowledge/summon/proc/raise_soulless_summon(mob/living/user, list/atoms, loc, mob/living/summoned)
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(user)
@@ -454,7 +492,7 @@
 	summoned.mind.add_antag_datum(servant)
 	track_flesh_servant(servant)
 	heretic_flesh_make_puppet(summoned, heretic)
-	to_chat(user, span_notice("Ни одна душа не вселилась: [summoned.name] встаёт пустым и пойдёт за вами, бить цель Живого шва."))
+	to_chat(user, span_notice("Ни одна душа не вселилась: [summoned.name] встаёт пустым и вдвое слабее и пойдёт за вами бить цель Живого шва."))
 	log_game("[key_name(user)] призвал пустого [summoned.type] в [AREACOORD(summoned)].")
 	return TRUE
 
@@ -475,7 +513,7 @@
 	name = "Ржавый ритуал"
 	summary = "Рвота, отрубленная голова и книга призывают ржавого ходока на 200 здоровья."
 	details = list(
-		"Ходок бьёт на 25-35, ржавит всё вокруг и стреляет зарядами ржавчины на 7 клеток.",
+		"Ходок бьёт на 25-35, ржавит всё вокруг и стреляет зарядами ржавчины на 7 клеток; мех от заряда замирает.",
 		"Вся свита - не больше 4 слуг, после вознесения Плоти - 8.",
 		"Нужен призрак-доброволец, без него компоненты сохранятся; таких слуг держится до 2.",
 	)
@@ -534,11 +572,11 @@
 	summary = "Касание валит на 3 секунды, а ваш слуга рядом вцепляется в цель и держит её до 10 секунд."
 	details = list(
 		"Коснитесь врага: он падает на 3 секунды, 20 секунд путается в шагах и 5 минут страдает фобией.",
-		"Свой гуль, мертвец или ползун в 3 клетках от цели бросается на неё и держит в сухожилиях до 10 секунд.",
+		"Свой гуль, мертвец или ползун в 3 клетках от цели бросается на неё и держит до 10 секунд; у Ловчего - с 5 клеток, до 14.",
 		"Удержанная цель не двигается, тянуть её может только слуга; готовую цель уводите в изнанку из 7 клеток.",
 		"Хватку рвут: сбитый, скованный или оттащенный слуга, нулевой жезл, острое на «Помощи» и «растолкать» за 2 секунды.",
-		"Повторное касание продлевает фобию, а не даёт новую; лекарства от травм мозга снимают её раньше.",
-		"Защита от магии отражает касание. Перезарядка 45 секунд, сорванная хватка вернёт касание через 10 секунд.",
+		"Фобию раньше снимают лекарства от травм мозга.",
+		"Защита от магии отражает касание. Перезарядка 45 секунд (у Ловчего 35), сорванная хватка вернёт его через 10 секунд.",
 	)
 	role = HERETIC_ROLE_CAPTURE
 	gain_text = "Мой голод смотрит на них изнутри."
@@ -551,10 +589,9 @@
 	summary = "Облик Повелителя Ночи: червь пожирает трупы и растёт, а свита вырастает до 8."
 	details = list(
 		"Нужны 3 назначенные души и 3 человеческих трупа на руне станции; станция узнаёт место и 30 секунд может помешать.",
-		"Человек получает общую стойкость вознесения; «Сбросить облик» меняет его на червя, перезарядка 10 секунд.",
+		"«Сбросить облик» превращает вас в червя и обратно, перезарядка 10 секунд; гулей и мертвецов - до 4 каждого.",
 		"Голова червя за 3 секунды пожирает труп: +100 здоровья и сегмент, до 16 сегментов.",
 		"Вещи и органы съеденного, включая мозг, падают; еретиков, слуг и трупы в шкафах и мешках червь не ест.",
-		"Гулей и Безмолвных мертвецов - до 4 каждого вида, всей свиты - до 8.",
 		"Убитый червь выбрасывает вас человеком; облик вернётся через 2 минуты с половиной здоровья.",
 		"Слабость: червь огромен, сегменты рубятся по одному; трапеза срывается, если червя ранят, он шагнёт или сдвинут труп.",
 	)

@@ -87,6 +87,7 @@
 ////////////////////////////////////////////////TOAST////////////////////////////////////////////////
 
 /datum/crafting_recipe/food/butteredtoast
+	cooking_method = NONE
 	name = "Buttered Toast"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/breadslice/plain = 1,
@@ -96,6 +97,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/slimetoast
+	cooking_method = NONE
 	name = "Slime toast"
 	reqs = list(
 		/datum/reagent/toxin/slimejelly = 5,
@@ -105,6 +107,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/jelliedtoast
+	cooking_method = NONE
 	name = "Jellied toast"
 	reqs = list(
 		/datum/reagent/consumable/cherryjelly = 5,
@@ -114,6 +117,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/peanutbuttertoast
+	cooking_method = NONE
 	name = "Peanut butter toast"
 	reqs = list(
 		/datum/reagent/consumable/peanut_butter = 5,
@@ -154,6 +158,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/butterdog
+	cooking_method = NONE
 	name = "Butterdog"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/bun = 1,
@@ -163,6 +168,7 @@
 	subcategory = CAT_BREAD
 
 /datum/crafting_recipe/food/twobread
+	cooking_method = NONE
 	name = "Two bread"
 	reqs = list(
 		/datum/reagent/consumable/ethanol/wine = 5,

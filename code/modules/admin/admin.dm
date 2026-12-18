@@ -87,7 +87,7 @@
 			else
 				for(var/datum/news/feed_channel/CHANNEL in GLOB.news_network.network_channels)
 					if(CHANNEL.is_admin_channel)
-						dat+="<B><FONT style='BACKGROUND-COLOR: LightGreen'><A href='?src=[REF(src)];ac_show_channel=[REF(CHANNEL)]'>[CHANNEL.channel_name]</A></FONT></B><BR>"
+						dat+="<B><FONT style='BACKGROUND-COLOR: LightGreen'><A href='?src=[REF(src)];[HrefToken()];ac_show_channel=[REF(CHANNEL)]'>[CHANNEL.channel_name]</A></FONT></B><BR>"
 					else
 						dat+="<B><A href='?src=[REF(src)];[HrefToken()];ac_show_channel=[REF(CHANNEL)]'>[CHANNEL.channel_name]</A> [(CHANNEL.censored) ? ("<FONT COLOR='red'>***</FONT>") : ""]<BR></B>"
 			dat+="<BR><HR><A href='?src=[REF(src)];[HrefToken()];ac_refresh=1'>Refresh</A>"
@@ -280,6 +280,7 @@
 	dat += {"
 		<BR>
 		<A href='?src=[REF(src)];[HrefToken()];spawn_panel=1'>Spawn Panel</A><br>
+		<A href='?src=[REF(src)];[HrefToken()];portals_panel=1'>Portals</A><br>
 		"}
 
 	if(marked_datum && istype(marked_datum, /atom))
@@ -363,17 +364,21 @@
 /datum/admins/proc/announce()
 	set category = "Special Verbs"
 	set name = "Announce"
-	set desc="Announce your desires to the world"
+	set desc = "Отправить глобальное объявление"
 	if(!check_rights(0))
 		return
 
-	var/message = input("Global message to send:", "Admin Announce", null, null)  as message
-	if(message)
-		if(!check_rights(R_SERVER,0))
-			message = adminscrub(message,500)
-		to_chat(world, "<span class='adminnotice'><b>[usr.client.holder.fakekey ? "Administrator" : usr.key] Announces:</b></span>\n \t [message]", confidential = TRUE)
-		log_admin("Announce: [key_name(usr)] : [message]")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Announce") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+	var/message = tgui_input_text(usr, "Введите текст объявления. Для вложений можно использовать теги <img> и <video>.", "Глобальное объявление", multiline = TRUE)
+	if(message && check_rights(0))
+		var/message_html = sanitize_announcement_media(message)
+		var/allow_announcement_media = !isnull(message_html)
+		if(!allow_announcement_media)
+			message_html = check_rights(R_SERVER, FALSE) ? message : adminscrub(message, 500)
+		if(length(message_html))
+			var/sender = usr.client.holder.fakekey ? "Администратор" : usr.key
+			to_chat(world, "[span_adminnotice("<b>[sender] объявляет:</b>")]\n \t [message_html]", confidential = TRUE, allow_announcement_media = allow_announcement_media)
+			log_admin("Announce: [key_name(usr)] : [message_html]")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Announce")
 
 /datum/admins/proc/set_admin_notice()
 	set category = "Special Verbs"

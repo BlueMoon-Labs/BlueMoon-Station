@@ -19,16 +19,22 @@
 	screen_loc = "NORTH,WEST"
 
 /atom/movable/screen/buildmode/mode/Click(location, control, params)
+	if(QDELETED(bd) || QDELETED(bd.mode))
+		return
 	var/list/pa = params2list(params)
 
 	if(pa.Find("left"))
 		bd.toggle_modeswitch()
 	else if(pa.Find("right"))
 		bd.mode.change_settings(usr.client)
+	if(QDELETED(src) || QDELETED(bd) || QDELETED(bd.mode))
+		return
 	update_icon()
 	return TRUE
 
 /atom/movable/screen/buildmode/mode/update_icon_state()
+	if(QDELETED(bd) || QDELETED(bd.mode))
+		return
 	var/icon/I = bd.mode.get_button_icon()
 	if(I)
 		icon = I

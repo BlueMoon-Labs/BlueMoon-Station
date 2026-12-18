@@ -215,9 +215,62 @@ export const parseRules = css => {
 // считает всех соседей, а не только S: в тестовой разметке это одно и то же.
 const NTH_OF = /:nth-(last-)?child\(([^()]*?) of ([^()]*)\)/g;
 
-const matches = (node, selector) => node.matches(selector
-  .replace(NTH_OF, (all, last, nth, of) => ':is(' + of + '):nth-'
-    + (last || '') + 'child(' + nth + ')'));
+// Начало последнего составного селектора (после комбинатора верхнего уровня).
+const subjectStart = selector => {
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < selector.length; i++) {
+    const ch = selector[i];
+    if (ch === '\\') {
+      i++;
+    }
+    else if (ch === '(' || ch === '[') {
+      depth++;
+    }
+    else if (ch === ')' || ch === ']') {
+      depth--;
+    }
+    else if (depth === 0 && /[\s>+~]/.test(ch)) {
+      start = i + 1;
+    }
+  }
+  return start;
+};
+
+// jsdom не понимает :not() со списком сложных селекторов, а браузер панели
+// понимает: такие :not() у самого узла снимаются и проверяются по частям.
+const splitComplexNots = selector => {
+  const subject = subjectStart(selector);
+  const compound = selector.slice(subject);
+  const nots = [];
+  let out = '';
+  let i = 0;
+  while (i < compound.length) {
+    const at = compound.indexOf(':not(', i);
+    if (at < 0) {
+      out += compound.slice(i);
+      break;
+    }
+    const end = closing(compound, at + 4);
+    const args = splitTop(compound.slice(at + 5, end), ',');
+    if (args.some(arg => subjectStart(arg) > 0)) {
+      nots.push(...args);
+      out += compound.slice(i, at);
+    }
+    else {
+      out += compound.slice(i, end + 1);
+    }
+    i = end + 1;
+  }
+  return { base: selector.slice(0, subject) + (out || '*'), nots };
+};
+
+const matches = (node, selector) => {
+  const { base, nots } = splitComplexNots(selector
+    .replace(NTH_OF, (all, last, nth, of) => ':is(' + of + '):nth-'
+      + (last || '') + 'child(' + nth + ')'));
+  return node.matches(base) && !nots.some(arg => matches(node, arg));
+};
 
 // Сокращения, которые тоже задают свойство.
 const SHORTHANDS = {

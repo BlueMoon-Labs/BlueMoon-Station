@@ -27,7 +27,7 @@
 	name = "MOPP gloves"
 	desc = "Mission Oriented Protective Posture. Thick black gloves design for working in hazardous combat environments. Still not shock proof"
 //	icon_state = "combat" // BLUEMOON COMMENTED OUT using own states in module
-	armor_type = /datum/armor/cbrn_mopp
+	armor_type = /datum/armor/suit_mopp
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL
 
 /obj/item/clothing/gloves/cbrn/mopp/advance

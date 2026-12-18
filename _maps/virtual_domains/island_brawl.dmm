@@ -167,7 +167,6 @@
 /turf/open/floor/plating,
 /area/virtual_domain)
 "cg" = (
-/obj/machinery/sleeper,
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "ch" = (
@@ -271,7 +270,6 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "cW" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/carpet/cyan,
 /area/virtual_domain)
 "db" = (
@@ -850,7 +848,6 @@
 /turf/open/floor/wood/large,
 /area/virtual_domain)
 "jL" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
 "jP" = (
@@ -900,7 +897,6 @@
 /area/virtual_domain/fullbright)
 "kN" = (
 /obj/effect/turf_decal/sand/plating,
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "lc" = (
@@ -1063,7 +1059,6 @@
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "mV" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/wood/large,
 /area/virtual_domain/fullbright)
 "mW" = (
@@ -1626,7 +1621,6 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/wood,
 /area/virtual_domain/fullbright)
 "uu" = (
@@ -1906,7 +1900,6 @@
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "yy" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/fullbright)
 "yz" = (
@@ -2142,7 +2135,6 @@
 /turf/open/water/beach,
 /area/virtual_domain/fullbright)
 "AK" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plasteel,
 /area/virtual_domain)
 "AX" = (
@@ -2440,7 +2432,6 @@
 	},
 /obj/structure/sink/directional/west,
 /obj/machinery/light/small/directional/west,
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /obj/effect/baseturf_helper/virtual_domain,
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
@@ -2513,7 +2504,6 @@
 /turf/open/floor/wood/large,
 /area/virtual_domain/fullbright)
 "FB" = (
-/obj/machinery/sleeper,
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
 "FE" = (
@@ -2588,7 +2578,6 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "GK" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/wood/large,
 /area/virtual_domain)
 "GQ" = (
@@ -2683,7 +2672,6 @@
 /area/virtual_domain)
 "HR" = (
 /obj/structure/sign/poster/official/tactical_game_cards/directional/west,
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/eighties,
 /area/virtual_domain)
 "HT" = (
@@ -2843,7 +2831,6 @@
 /obj/item/reagent_containers/food/drinks/soda_cans/starkist{
 	pixel_x = -6
 	},
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "Jw" = (
@@ -2961,7 +2948,6 @@
 /turf/open/floor/wood,
 /area/virtual_domain)
 "KT" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain)
 "KZ" = (
@@ -3010,7 +2996,6 @@
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
 "LN" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/carpet/blue,
 /area/virtual_domain/fullbright)
 "LR" = (
@@ -3364,7 +3349,6 @@
 /turf/open/floor/wood/large,
 /area/virtual_domain)
 "Qj" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plasteel/freezer,
 /area/virtual_domain)
 "Qk" = (
@@ -3380,7 +3364,6 @@
 	},
 /obj/structure/sink/directional/west,
 /obj/machinery/light/small/directional/west,
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
 "Qm" = (
@@ -3443,7 +3426,6 @@
 /turf/open/floor/wood,
 /area/virtual_domain)
 "QI" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "QN" = (
@@ -3480,7 +3462,6 @@
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
 "Rd" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/carpet,
 /area/virtual_domain)
 "Re" = (
@@ -4117,7 +4098,6 @@
 /turf/open/floor/plasteel/white,
 /area/virtual_domain)
 "YM" = (
-/obj/effect/mob_spawn/human/virtual_domain/islander,
 /turf/open/floor/wood,
 /area/virtual_domain)
 "YN" = (
@@ -4270,6 +4250,282 @@
 	},
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ab" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ad" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"ae" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"af" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ag" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ah" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"ai" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"aj" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/plating/beach/sand,
+/area/virtual_domain/fullbright)
+"ak" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"am" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"an" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ao" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ap" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"aq" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ar" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"at" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet/red,
+/area/virtual_domain/fullbright)
+"au" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"av" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/plasteel/white,
+/area/virtual_domain)
+"ax" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"ay" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"az" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet/blue,
+/area/virtual_domain/fullbright)
+"aB" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aC" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/structure/sign/poster/official/tactical_game_cards/directional/west,
+/turf/open/floor/eighties,
+/area/virtual_domain)
+"aF" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aG" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/plasteel/dark,
+/area/virtual_domain)
+"aH" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aI" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/plasteel,
+/area/virtual_domain)
+"aJ" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aK" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aL" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aM" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aN" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood/large,
+/area/virtual_domain)
+"aO" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/effect/turf_decal/sand/plating,
+/turf/open/floor/plating/beach/sand,
+/area/virtual_domain/fullbright)
+"aP" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aR" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/effect/turf_decal/sand,
+/obj/machinery/button/door/directional/east{
+	id = "toilet2beach";
+	name = "restroom lock";
+	normaldoorcontrol = 1;
+	specialfunctions = 4
+	},
+/obj/structure/toilet{
+	pixel_y = 8
+	},
+/obj/structure/sink/directional/west,
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/plasteel/white,
+/area/virtual_domain)
+"aS" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aT" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aU" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aV" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aW" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"aX" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/wood,
+/area/virtual_domain/fullbright)
+"bc" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bd" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet/blue,
+/area/virtual_domain/fullbright)
+"be" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bf" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bg" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bh" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bi" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bj" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bk" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bl" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/item/reagent_containers/food/drinks/soda_cans/starkist{
+	pixel_x = -6
+	},
+/turf/open/floor/plating/beach/sand,
+/area/virtual_domain/fullbright)
+"bm" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/plasteel/freezer,
+/area/virtual_domain)
+"bn" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/item/reagent_containers/food/drinks/soda_cans/starkist{
+	pixel_x = -6
+	},
+/turf/open/floor/plating/beach/sand,
+/area/virtual_domain/fullbright)
+"bo" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bq" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/item/reagent_containers/food/drinks/soda_cans/starkist{
+	pixel_x = -6
+	},
+/turf/open/floor/plating/beach/sand,
+/area/virtual_domain/fullbright)
+"br" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/carpet,
+/area/virtual_domain)
+"bs" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/turf/open/floor/wood,
+/area/virtual_domain)
+"bt" = (
+/obj/effect/mob_spawn/human/virtual_domain/islander,
+/obj/effect/turf_decal/sand,
+/obj/machinery/button/door/directional/east{
+	id = "toiletfarbeach";
+	name = "restroom lock";
+	normaldoorcontrol = 1;
+	specialfunctions = 4
+	},
+/obj/structure/toilet{
+	pixel_y = 8
+	},
+/obj/structure/sink/directional/west,
+/obj/machinery/light/small/directional/west,
+/obj/effect/baseturf_helper/virtual_domain,
+/turf/open/floor/plasteel/white,
+/area/virtual_domain)
 
 (1,1,1) = {"
 SR
@@ -5185,7 +5441,7 @@ cO
 cO
 eK
 cB
-Rd
+aa
 bE
 db
 Mb
@@ -5195,7 +5451,7 @@ cW
 aQ
 Bq
 jw
-Rd
+ab
 bE
 Su
 Mb
@@ -5267,7 +5523,7 @@ cO
 cO
 eK
 yI
-gK
+ad
 rE
 Bq
 Mb
@@ -5277,7 +5533,7 @@ ch
 Xe
 Bq
 wO
-gK
+ae
 rw
 Bq
 Mb
@@ -5683,7 +5939,7 @@ Bq
 Mb
 HO
 bE
-Rd
+af
 La
 Bq
 Ae
@@ -5693,7 +5949,7 @@ sW
 Mb
 Bk
 bE
-Rd
+ag
 La
 eK
 eH
@@ -5765,7 +6021,7 @@ Bq
 Mb
 Bq
 ik
-gK
+ah
 ZX
 Bq
 yI
@@ -5775,13 +6031,13 @@ Bq
 Mb
 Bq
 ik
-gK
+ai
 ZX
 eK
 tk
 CV
 wZ
-QI
+aj
 gI
 ka
 nc
@@ -5841,7 +6097,7 @@ cO
 KZ
 AZ
 pz
-Rd
+ak
 bE
 JJ
 Mb
@@ -5923,7 +6179,7 @@ cO
 xR
 AZ
 BW
-gK
+am
 st
 Bq
 Mb
@@ -5948,7 +6204,7 @@ ka
 ka
 ka
 ka
-rD
+an
 cE
 cO
 cO
@@ -6025,7 +6281,7 @@ Bq
 Bq
 eK
 NB
-rD
+ao
 ka
 ka
 ka
@@ -6169,7 +6425,7 @@ cO
 cO
 eK
 tf
-GK
+ap
 XP
 Bq
 pv
@@ -6179,7 +6435,7 @@ cW
 La
 Bq
 PE
-Rd
+aq
 La
 Bq
 Mb
@@ -6261,7 +6517,7 @@ Om
 gc
 Bq
 yI
-gK
+ar
 ZX
 Bq
 pE
@@ -6365,7 +6621,7 @@ ka
 sz
 ka
 ka
-yy
+at
 ka
 ka
 ka
@@ -6451,7 +6707,7 @@ BB
 ka
 ka
 ka
-rD
+au
 ka
 ka
 ka
@@ -6670,7 +6926,7 @@ Qu
 Bq
 lF
 bx
-jL
+av
 qH
 gP
 FB
@@ -6694,7 +6950,7 @@ JN
 ka
 ka
 ka
-rD
+ax
 ka
 ka
 ka
@@ -6791,10 +7047,10 @@ BM
 gs
 Bq
 eK
-rD
+ay
 ka
 DR
-LN
+az
 ka
 ka
 cE
@@ -6844,7 +7100,7 @@ Ml
 Xt
 Bq
 uY
-Rd
+aB
 ZE
 uY
 uY
@@ -6868,7 +7124,7 @@ en
 ty
 Yb
 en
-HR
+aC
 gi
 Ai
 Ga
@@ -6958,7 +7214,7 @@ AZ
 ka
 ka
 ka
-rD
+aF
 ka
 cE
 cO
@@ -6991,7 +7247,7 @@ eK
 Bq
 lW
 lW
-KT
+aG
 DA
 In
 Bq
@@ -7022,7 +7278,7 @@ Ty
 ka
 ka
 ka
-rD
+aH
 ka
 ka
 sz
@@ -7167,7 +7423,7 @@ eK
 AZ
 Bq
 Ml
-AK
+aI
 Xt
 Xt
 Xt
@@ -7345,7 +7601,7 @@ Tt
 AZ
 Er
 JN
-rD
+aJ
 ka
 ka
 Ty
@@ -7354,7 +7610,7 @@ Ty
 ka
 ka
 ka
-rD
+aK
 ka
 JN
 JN
@@ -7585,7 +7841,7 @@ Gx
 Bq
 eK
 eK
-rD
+aL
 ka
 ka
 ka
@@ -7677,7 +7933,7 @@ ka
 ka
 ka
 ka
-rD
+aM
 JN
 JN
 JN
@@ -7851,7 +8107,7 @@ ka
 JN
 mL
 Mb
-GK
+aN
 Se
 vU
 Mb
@@ -7916,7 +8172,7 @@ oa
 zq
 Yo
 bX
-kN
+aO
 bX
 ev
 ka
@@ -8008,7 +8264,7 @@ YI
 LD
 JN
 JN
-rD
+aP
 ka
 ka
 ka
@@ -8168,7 +8424,7 @@ ka
 ka
 ka
 Bq
-Qk
+aR
 Uf
 JN
 JN
@@ -8325,7 +8581,7 @@ cO
 oa
 ka
 ka
-rD
+aS
 ka
 ka
 ka
@@ -8420,7 +8676,7 @@ JN
 JN
 ka
 ka
-rD
+aT
 ka
 eK
 xT
@@ -8591,7 +8847,7 @@ os
 ka
 eM
 ka
-rD
+aU
 ka
 ka
 ka
@@ -8738,7 +8994,7 @@ Rc
 Of
 ka
 ka
-rD
+aV
 ka
 ka
 ka
@@ -8835,12 +9091,12 @@ qZ
 ka
 ka
 ka
-rD
+aW
 ka
 ka
 ka
 iy
-ut
+aX
 OM
 ka
 ka
@@ -9008,7 +9264,7 @@ ka
 ka
 ka
 ka
-rD
+bc
 ka
 cE
 cO
@@ -9067,7 +9323,7 @@ bY
 CR
 ka
 zH
-LN
+bd
 DR
 ka
 ka
@@ -9079,7 +9335,7 @@ eh
 ze
 mv
 ka
-rD
+be
 ka
 ka
 th
@@ -9560,7 +9816,7 @@ cO
 cO
 cO
 oa
-rD
+bf
 ka
 ka
 JN
@@ -9808,7 +10064,7 @@ eH
 Ko
 ka
 ka
-rD
+bg
 JN
 JN
 ka
@@ -9982,7 +10238,7 @@ ka
 ka
 ka
 ka
-rD
+bh
 FO
 FO
 dG
@@ -10308,7 +10564,7 @@ TC
 ka
 ka
 ka
-rD
+bi
 ka
 ka
 ka
@@ -10395,13 +10651,13 @@ ka
 ka
 ka
 ka
-rD
+bj
 ka
 ka
 ka
 ka
 ka
-rD
+bk
 ka
 FO
 ka
@@ -10621,12 +10877,12 @@ oa
 ka
 ka
 eK
-jV
+bl
 dR
 Bq
 KH
 uu
-Qj
+bm
 Bq
 Sx
 sI
@@ -10649,7 +10905,7 @@ ka
 ka
 sR
 ka
-Jv
+bn
 ka
 cE
 cO
@@ -10717,7 +10973,7 @@ vM
 VD
 ka
 ka
-rD
+bo
 ka
 ka
 ka
@@ -10868,7 +11124,7 @@ MT
 ka
 eK
 eK
-jV
+bq
 ke
 Bq
 aE
@@ -10976,7 +11232,7 @@ ka
 ka
 ka
 Zj
-rD
+br
 gL
 VL
 cO
@@ -11212,7 +11468,7 @@ Rf
 eK
 Bq
 RP
-YM
+bs
 Ub
 Mj
 sV
@@ -11363,7 +11619,7 @@ wb
 MT
 ka
 eK
-EA
+bt
 xe
 ka
 ka

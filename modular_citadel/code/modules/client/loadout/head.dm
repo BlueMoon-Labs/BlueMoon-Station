@@ -132,7 +132,7 @@
 // orvilike "original" kepi
 /datum/gear/head/orvkepicom
 	name = "Federation Kepi, command"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi/command
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Heads of Staff"
@@ -140,7 +140,7 @@
 
 /datum/gear/head/orvkepieng
 	name = "Federation Kepi, eng"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi/eng
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Engineering"
@@ -148,7 +148,7 @@
 
 /datum/gear/head/orvkepisec
 	name = "Federation Kepi, sec"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi/sec
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Security"
@@ -156,7 +156,7 @@
 
 /datum/gear/head/sallet
 	name = "Helmet with visor"
-	description = "Standard helmet with a protective visor. When girls want to save face!"
+	description = "Стандартный шлем с защитным козырьком. Когда девушки хотят сохранить лицо!"
 	path = /obj/item/clothing/head/helmet/sec/sallet
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Security"
@@ -164,7 +164,7 @@
 
 /datum/gear/head/officer_hat
 	name = "Officer’s beret"
-	description = "Want to stand out from the crowd? Grab this beret off an officer’s corpse!"
+	description = "Хочешь выделиться из толпы? Сними этот берет с трупа офицера!"
 	path = /obj/item/clothing/head/helmet/sec/officer_hat
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Capitan, Head of Security and Nanotrasen Representative"
@@ -172,7 +172,7 @@
 
 /datum/gear/head/orvkepimedsci
 	name = "Federation Kepi, medsci"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi/medsci
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Medical and Science"
@@ -180,7 +180,7 @@
 
 /datum/gear/head/orvkepisrv
 	name = "Federation Kepi, service"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi/service
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_desc = "Service, Cargo and Civilian, barring Clown, Mime and Internal Affairs Agent"
@@ -188,7 +188,7 @@
 
 /datum/gear/head/orvkepiass
 	name = "Federation Kepi, assistant"
-	description = "A visored cap. Intended to be used with ORV uniform."
+	description = "Фуражка с козырьком. Предназначена для формы ORV."
 	path = /obj/item/clothing/head/kepi/orvi
 	subcategory = LOADOUT_SUBCATEGORY_HEAD_JOBS
 	restricted_roles = list("Assistant", "Stowaway")

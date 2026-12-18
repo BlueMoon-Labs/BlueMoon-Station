@@ -262,6 +262,41 @@ test('старт предлагает комплект и упражнение �
   ]);
 });
 
+test('кнопка урока пути видна только с уроком и запускает его по id', () => {
+  const plain = setup();
+  expect(plain.queryByText('Урок Стекла')).toBeNull();
+  plain.unmount();
+  for (const lesson of [
+    { id: 'glass', name: 'Урок Стекла', icon: 'border-all' },
+    { id: 'tide', name: 'Урок Пучины', icon: 'water' },
+    { id: 'wax', name: 'Урок Воска', icon: 'fire-flame-simple' },
+    { id: 'blood', name: 'Урок Крови', icon: 'droplet' },
+  ]) {
+    const ui = setup({ path_lesson: lesson });
+    fireEvent.click(ui.getByText(lesson.name));
+    expect(ui.topic.mock.calls.map(([message]) => [message.type, JSON.parse(message.payload)])).toEqual([['act/practice', { id: lesson.id }]]);
+    ui.unmount();
+  }
+});
+
+test('кнопка урока Песка видна на пути Песка и запускает урок', () => {
+  const plain = setup();
+  expect(plain.queryByText('Урок Песка')).toBeNull();
+  plain.unmount();
+  const ui = setup({ sand_lesson: 1 });
+  fireEvent.click(ui.getByText('Урок Песка'));
+  expect(ui.topic.mock.calls.map(([message]) => [message.type, JSON.parse(message.payload)])).toEqual([['act/practice', { id: 'sand' }]]);
+});
+
+test('кнопка урока Свинца видна на пути Свинца и запускает урок', () => {
+  const plain = setup();
+  expect(plain.queryByText('Урок Свинца')).toBeNull();
+  plain.unmount();
+  const ui = setup({ lead_lesson: 1 });
+  fireEvent.click(ui.getByText('Урок Свинца'));
+  expect(ui.topic.mock.calls.map(([message]) => [message.type, JSON.parse(message.payload)])).toEqual([['act/practice', { id: 'lead' }]]);
+});
+
 test('готовый предмет и компоненты используют конкретный изученный рецепт', () => {
   const ui = setup({ recipes: [{ id: 'recipe', name: 'Принцип поединка', ingredients: 'Нож, металл', hint: '', components: 1, result: 1 }] });
   fireEvent.click(ui.getByText('Путь и рецепты еретика'));
@@ -338,6 +373,19 @@ test('у человеческой цели нельзя включить ИИ', 
   fireEvent.click(ui.getByText('Создать'));
   const call = ui.topic.mock.calls.find(([message]) => message.type === 'act/spawn');
   expect(JSON.parse(call[0].payload).active).toBe(false);
+});
+
+test('у человека с пистолетом галочка включает стрельбу учебными пулями', () => {
+  const ui = setup({ creatures: [...fixture.creatures, { id: 'armed', name: 'Человек с пистолетом' }] });
+  fireEvent.click(ui.getByText('Цели'));
+  fireEvent.click(ui.container.querySelector('.Dropdown__control'));
+  fireEvent.click(ui.getByText('Человек с пистолетом'));
+  expect(ui.queryByText('Активный ИИ')).toBeNull();
+  fireEvent.click(ui.getByText('Стреляет'));
+  fireEvent.click(ui.getByText('Создать'));
+  const call = ui.topic.mock.calls.find(([message]) => message.type === 'act/spawn');
+  expect(JSON.parse(call[0].payload)).toEqual({ id: 'armed', zone: 'pve', active: true });
+  expect(ui.container.textContent).toContain('учебными пулями');
 });
 
 test('поиск фильтрует выдачу сразу при вводе', () => {
@@ -503,6 +551,25 @@ test('цель-предмет показывает прочность без у�
   card.querySelectorAll('.Button').forEach((button) => fireEvent.click(button));
   const sent = ui.topic.mock.calls.map(([message]) => message.type).filter((type) => type.startsWith('act/'));
   expect(sent).toEqual(['act/target_delete']);
+});
+
+test('полный лимит называет причину, а кнопка убирает свои мёртвые цели', () => {
+  const ui = setup({ targets: [{ ...patient, dead: 1 }], target_limit: 1, target_room: 0, dead_mine: 1, dead_target_grace: 2 });
+  fireEvent.click(ui.getByText('Цели'));
+  expect(ui.getByText(/новую не создать/).textContent).toContain('через 2 мин');
+  expect(ui.getByText('Создать').closest('.Button')?.className).toContain('Button--disabled');
+  fireEvent.click(ui.getByText('Убрать моих мёртвых (1)'));
+  expect(ui.topic.mock.calls.some(([message]) => message.type === 'act/target_clear_dead')).toBe(true);
+});
+
+test('место уступают залежавшиеся трупы: создать можно и при полном списке', () => {
+  const ui = setup({ targets: [{ ...patient, dead: 1, where: '5 кл. на север' }], target_limit: 1, target_room: 1, dead_mine: 0 });
+  fireEvent.click(ui.getByText('Цели'));
+  expect(ui.getByText('Лаборатория, 5 кл. на север')).toBeTruthy();
+  expect(ui.queryByText(/новую не создать/)).toBeNull();
+  expect(ui.queryByText(/Убрать моих мёртвых/)).toBeNull();
+  fireEvent.click(ui.getByText('Создать'));
+  expect(ui.topic.mock.calls.some(([message]) => message.type === 'act/spawn')).toBe(true);
 });
 
 test('без кнопки цели у программы карточка цели её не показывает', () => {

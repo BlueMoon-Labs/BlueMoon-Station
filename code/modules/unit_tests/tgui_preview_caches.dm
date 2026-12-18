@@ -1,31 +1,34 @@
 // Кадры для tgui, которые раньше собирались на каждый ui_data: превью конструктора
-// IPC (полный манекен + getFlatIcon + icon2base64, 130-250 мс), кадры Color Mate (два
+// синтетиков (полный манекен + getFlatIcon + icon2base64), кадры Color Mate (два
 // getFlatIcon + два icon2base64) и фото записей персонала (icon2base64 на каждую
-// запись списка). Все три теперь живут в кэше с подписью входов; тесты проверяют
+// запись списка). Все теперь живут в кэше с подписью входов; тесты проверяют
 // сам контракт кэша: повторный запрос с теми же входами не пересобирает кадр, а смена
 // входа - пересобирает. "Не пересобирает" доказывается подменой кэша сторожевым
 // значением: пересборка его затёрла бы.
 
 #define PREVIEW_CACHE_SENTINEL "sentinel-preview"
 
-/// Конструктор IPC: та же подпись - кадр из кэша, другой размер тела - новый кадр.
-/datum/unit_test/ipc_constructor_preview_cache/Run()
-	var/obj/machinery/ipc_constructor/constructor = allocate(/obj/machinery/ipc_constructor, run_loc_floor_bottom_left)
+/// Конструктор синтетиков: та же подпись - кадр из кэша, смена размера, причёски
+/// или конечности - новая сборка манекена.
+/datum/unit_test/synth_constructor_preview_cache/Run()
+	var/obj/machinery/synth_constructor/constructor = allocate(/obj/machinery/synth_constructor, run_loc_floor_bottom_left)
 	var/first = constructor.get_preview_icon_base64()
 	TEST_ASSERT_NOTNULL(first, "первый запрос превью должен собрать кадр")
 	TEST_ASSERT_NOTNULL(constructor.preview_cache_signature, "после сборки кэш должен запомнить подпись входов")
 
 	constructor.preview_cache_base64 = PREVIEW_CACHE_SENTINEL
-	TEST_ASSERT_EQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "повторный запрос с теми же входами должен отдавать кэш, а не пересобирать манекен")
+	TEST_ASSERT_EQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "повторный запрос с теми же входами должен отдавать кэш")
 
 	constructor.selected_body_size = constructor.selected_body_size + 0.25
-	var/resized = constructor.get_preview_icon_base64()
-	TEST_ASSERT_NOTEQUAL(resized, PREVIEW_CACHE_SENTINEL, "смена размера тела должна сбросить кэш и пересобрать кадр")
-	TEST_ASSERT_NOTNULL(resized, "пересобранный кадр должен быть непустым")
+	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "смена размера тела должна пересобрать кадр")
+
+	constructor.preview_cache_base64 = PREVIEW_CACHE_SENTINEL
+	constructor.selected_hair_style = "Bedhead"
+	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "смена причёски должна пересобрать кадр")
 
 	constructor.preview_cache_base64 = PREVIEW_CACHE_SENTINEL
 	constructor.head_part = allocate(/obj/item/bodypart/head/robot/ipc)
-	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "установка конечности должна сбросить кэш")
+	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "установка конечности должна пересобрать кадр")
 	constructor.head_part = null
 
 /// Color Mate: кадр предмета зависит от предмета и его цвета, кадр превью - ещё и от

@@ -350,7 +350,7 @@
 	desc = "Федерация Космических Магов запатентовала Ядерные Бомбы ещё задолго до их появления среди так называемых технологий. И мы с лёгкостью это докажем!"
 	item_path = /obj/item/gun/magic/wand/nuclear
 	dynamic_requirement = 80
-	cost = 8
+	cost = 5
 
 /datum/spellbook_entry/item/staffnuclear/Buy(mob/living/carbon/human/user,obj/item/spellbook/book)
 	. =..()
@@ -498,13 +498,6 @@
 	limit = 1
 	cost = 3
 	category = SPELL_CATEGORY_DEFEND
-
-/datum/spellbook_entry/item/battlemage_charge
-	name = "Battlemage Armour Charges"
-	desc = "A powerful defensive rune, it will grant eight additional charges to a suit of battlemage armour."
-	item_path = /obj/item/wizard_armour_charge
-	category = SPELL_CATEGORY_DEFEND
-	cost = 1
 
 /datum/spellbook_entry/item/warpwhistle
 	name = "Warp Whistle"
@@ -826,6 +819,34 @@
 			tab = sanitize(href_list["page"])
 	attack_self(H)
 	return
+
+// Особый гримуар для магов ковена (командный динамик): шесть очков, без маг-ивентов,
+// призыва демона/клоун-демона, посоха превращения и ядерного посоха.
+/obj/item/spellbook/wizard_team_based
+	name = "Гримуар ковена"
+	desc = "Сжатая магическая книга магов ковена: шесть очков на заклинания. Маг-ивенты, призыв демона и клоун-демона, посох превращения и ядерный посох недоступны."
+	uses = 6
+	var/list/team_closed_entries = list(
+		/datum/spellbook_entry/summon/events,
+		/datum/spellbook_entry/item/bloodbottle,
+		/datum/spellbook_entry/item/hugbottle,
+		/datum/spellbook_entry/item/staffchange,
+		/datum/spellbook_entry/item/staffnuclear,
+		/datum/spellbook_entry/item/master_spark,
+	)
+
+/obj/item/spellbook/wizard_team_based/prepare_spells()
+	var/entry_types = subtypesof(/datum/spellbook_entry) - /datum/spellbook_entry/item - /datum/spellbook_entry/summon
+	for(var/T in entry_types)
+		if(T in team_closed_entries)
+			continue
+		var/datum/spellbook_entry/E = new T
+		if(E.IsAvailible())
+			entries |= E
+			categories |= E.category
+		else
+			qdel(E)
+	tab = categories[1]
 
 #undef SPELL_CATEGORY_OFFENSIVE
 #undef SPELL_CATEGORY_DEFEND

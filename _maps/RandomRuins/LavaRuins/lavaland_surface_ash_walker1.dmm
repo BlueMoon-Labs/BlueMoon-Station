@@ -242,8 +242,8 @@
 /obj/item/storage/firstaid/regular,
 /obj/item/storage/firstaid/ancient,
 /obj/item/reagent_containers/blood/random,
-/obj/item/reagent_containers/blood/lizard,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABMinus,
+/obj/item/reagent_containers/blood/ABPlus,
 /obj/item/stack/sheet/cloth/ten,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)

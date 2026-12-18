@@ -231,12 +231,15 @@ Burning extracts:
 
 /obj/item/slimecross/burning/gold/do_effect(mob/user)
 	user.visible_message("<span class='danger'>[src] shudders violently, and summons an army for [user]!</span>")
+	var/spawned_count = 0
 	for(var/i in 1 to 3) //Less than gold normally does, since it's safer and faster.
 		var/mob/living/simple_animal/S = create_random_mob(get_turf(user), HOSTILE_SPAWN)
 		S.faction |= "[REF(user)]"
+		spawned_count++
 		if(prob(50))
 			for(var/j = 1, j <= rand(1, 3), j++)
 				step(S, pick(NORTH,SOUTH,EAST,WEST))
+	log_grief("Burning Gold crossbreed by [key_name(user)] spawned [spawned_count] hostile mobs at [AREACOORD(user)]")
 	..()
 
 /obj/item/slimecross/burning/oil
@@ -294,7 +297,7 @@ Burning extracts:
 //Rewind camera - I'm already Burning Sepia
 /obj/item/camera/rewind
 	name = "sepia-tinted camera"
-	desc = "They say a picture is like a moment stopped in time."
+	desc = "Говорят, фотография останавливает мгновение."
 	pictures_left = 1
 	pictures_max = 1
 	can_customise = FALSE
@@ -347,11 +350,11 @@ Burning extracts:
 		return
 	if(!used)//selfie time
 		if(user == target)
-			to_chat(user, "<span class=notice>You take a selfie!</span>")
+			to_chat(user, span_notice("Вы делаете селфи!"))
 		else
-			to_chat(user, "<span class=notice>You take a photo with [target]!</span>")
-			to_chat(target, "<span class=notice>[user] takes a photo with you!</span>")
-		to_chat(target, "<span class=notice>You'll remember this moment forever!</span>")
+			to_chat(user, span_notice("Вы делаете совместный снимок с [target]!"))
+			to_chat(target, span_notice("[user] делает совместный снимок с вами!"))
+		to_chat(target, span_notice("Вы запомните этот момент навсегда!"))
 
 		used = TRUE
 		target.AddComponent(/datum/component/dejavu, 2)
@@ -360,7 +363,7 @@ Burning extracts:
 //Timefreeze camera - Old Burning Sepia result. Kept in case admins want to spawn it
 /obj/item/camera/timefreeze
 	name = "sepia-tinted camera"
-	desc = "They say a picture is like a moment stopped in time."
+	desc = "Говорят, фотография останавливает мгновение."
 	pictures_left = 1
 	pictures_max = 1
 	var/used = FALSE
@@ -371,7 +374,7 @@ Burning extracts:
 	if(!used) //refilling the film does not refill the timestop
 		new /obj/effect/timestop(get_turf(target), 2, 50, list(user))
 		used = TRUE
-		desc = "This camera has seen better days."
+		desc = "Этот фотоаппарат знавал лучшие времена."
 	return ..()
 
 /obj/item/slimepotion/extract_cloner

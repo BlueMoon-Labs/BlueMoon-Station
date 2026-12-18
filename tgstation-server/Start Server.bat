@@ -3,6 +3,21 @@
 call config.bat
 call bin\findbyond.bat
 
+REM Incremental jukebox metadata refresh on every server launch.
+REM New tracks are analysed once; unchanged files are reused by sha256.
+REM If Python/deps are missing we only print a warning and start anyway.
+if exist gamefolder\tools\jukebox_metadata\analyzer.py (
+	echo Updating jukebox metadata...
+	pushd gamefolder
+	if exist tools\bootstrap\python.bat (
+		call tools\bootstrap\python.bat tools\jukebox_metadata\analyzer.py --update
+	) else (
+		python tools\jukebox_metadata\analyzer.py --update
+	)
+	if errorlevel 1 echo WARNING: jukebox metadata update failed; using existing metadata.
+	popd
+)
+
 echo Welcome to the start server watch dog script, This will start the server and make sure it stays running. To continue, press any key or wait 60 seconds.
 timeout 60
 

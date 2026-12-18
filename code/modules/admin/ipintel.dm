@@ -39,7 +39,7 @@
 				SELECT date, intel, TIMESTAMPDIFF(MINUTE,date,NOW())
 				FROM [format_table_name("ipintel")]
 				WHERE
-					ip = INET_ATON(':ip')
+					ip = INET_ATON(:ip)
 					AND ((
 							intel < :rating_bad
 							AND
@@ -84,28 +84,25 @@
 	if (!SSipintel.enabled)
 		return
 
-	var/datum/http_response/response = world_safe_http_get("http://[CONFIG_GET(string/ipintel_domain)]/check.php?ip=[ip]&contact=[CONFIG_GET(string/ipintel_email)]&format=json&flags=f")
+	var/domain = CONFIG_GET(string/ipintel_domain)
+	var/contact = CONFIG_GET(string/ipintel_email)
+	var/url = ip_intel_url(domain, ip, contact)
+	if(!url)
+		log_ipintel("Invalid IP or contact address; no request sent.")
+		return
+	var/datum/http_response/response = world_safe_http_get(url)
 
 	if (response && !response.errored)
 		var/status = response.status_code
 
 		if (status == 200)
-			var/list/parsed = json_decode(response.body)
-			if (parsed)
-				if (parsed["status"] == "success")
-					var/intelnum = text2num(parsed["result"])
-					if (isnum(intelnum))
-						return text2num(parsed["result"])
-					else
-						ipintel_handle_error("Bad intel from server: [parsed["result"]].", ip, retryed)
-						if (!retryed)
-							sleep(25)
-							return .(ip, 1)
-				else
-					ipintel_handle_error("Bad response from server: [parsed["status"]].", ip, retryed)
-					if (!retryed)
-						sleep(25)
-						return .(ip, 1)
+			var/intel = ip_intel_result(response.body)
+			if(!isnull(intel))
+				return intel
+			ipintel_handle_error("Invalid IPIntel response.", ip, retryed)
+			if(!retryed)
+				sleep(25)
+				return .(ip, 1)
 
 		else if (status == 429)
 			ipintel_handle_error("Error #429: We have exceeded the rate limit.", ip, 1)
@@ -120,7 +117,30 @@
 		if (!retryed)
 			sleep(25)
 			return .(ip, 1)
+/proc/ip_intel_url(domain, ip, contact)
+	// GetIPIntel requires raw parameters. Reject query delimiters instead of encoding them.
+	var/static/regex/ip_pattern = regex("^\[0-9a-fA-F:.]+$")
+	var/static/regex/contact_pattern = regex("^\[a-zA-Z0-9._-]+@\[a-zA-Z0-9.-]+$")
+	// BYOND does not support the \z anchor; a full-match check also rejects a trailing newline.
+	if(!istext(ip) || !ip_pattern.Find(ip) || ip_pattern.match != ip || !istext(contact) || !contact_pattern.Find(contact) || contact_pattern.match != contact)
+		return null
+	return "https://[domain]/check.php?ip=[ip]&contact=[contact]&format=json&flags=f"
 
+/// Return null for malformed replies; zero is a valid risk score.
+/proc/ip_intel_result(body)
+	var/list/result
+	try
+		result = json_decode(body)
+	catch
+		return null
+	if(!islist(result) || result["status"] != "success")
+		return null
+	var/score = result["result"]
+	if(istext(score))
+		score = text2num(score)
+	if(!isnum(score) || !(score >= 0 && score <= 1))
+		return null
+	return score
 
 /proc/ipintel_handle_error(error, ip, retryed)
 	if (retryed)

@@ -67,6 +67,10 @@ LOG_HFR
 ## Log economy-related actions
 LOG_ECON
 
+## Log uplink purchases and grief-related actions; both are enabled by default.
+#LOG_UPLINK 1
+#LOG_GRIEF 1
+
 ## Log per-reagent metabolism events (MOB ADD/DELETE/TRANSFER) into reagents.log.
 ## Отладочный лог: курительная химия пересоздаёт датум реагента каждый тик метаболизма,
 ## и на полном раунде это полтора мегабайта пар add/delete. Включать под задачу.
@@ -90,6 +94,9 @@ LOG_VIRUS
 
 ## Log all raw hrefs of tgui, rather than letting tgui logging handle it. KEEP THIS OFF UNLESS YOU KNOW WHAT YOU ARE DOING.
 # EMERGENCY_TGUI_LOGGING
+
+## Diagnostic option: mirror tgui updates to the alternate browser output channel.
+#EMERGENCY_TGUI_MIRROR_OUTPUT 0
 
 ## Cooldown time for each occurance of a unique runtime in deciseconds
 ERROR_COOLDOWN 600

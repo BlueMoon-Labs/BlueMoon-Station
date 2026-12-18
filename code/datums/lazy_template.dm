@@ -82,6 +82,10 @@ GLOBAL_VAR_INIT(lazy_template_atoms_initializing, FALSE)
 
 	var/list/reserved_coords = reservation.bottom_left_coords
 	var/turf/bottom_left = locate(reserved_coords[1], reserved_coords[2], reserved_coords[3])
+	var/queue_map_modules = GLOB.map_modules_loaded && !GLOB.lazy_template_atoms_initializing
+	if(queue_map_modules)
+		GLOB.lazy_template_atoms_initializing = TRUE
+
 	load_map(
 		file(load_path),
 		bottom_left.x,
@@ -116,11 +120,24 @@ GLOBAL_VAR_INIT(lazy_template_atoms_initializing, FALSE)
 
 	SSatoms.InitializeAtoms(loaded_areas + loaded_atom_movables + loaded_turfs)
 
-	if(GLOB.lazy_template_atoms_initializing)
+	if(queue_map_modules)
 		GLOB.lazy_template_atoms_initializing = FALSE
 		// Грузим модули сейфхауса синхронно после инициализации атомов,
 		// чтобы их ландмарки выхода и кэша успели зарегистрироваться.
 		load_queued_map_modules()
+
+	for(var/turf/turf as anything in reservation.reserved_turfs)
+		if(QDELETED(turf))
+			continue
+		var/area/turf_area = get_area(turf)
+		if(!turf_area)
+			continue
+		if(IS_DYNAMIC_LIGHTING(turf_area))
+			turf.lighting_build_overlay()
+		else
+			turf.lighting_clear_overlay()
+		turf.update_fullbright_overlay(turf_area)
+		CHECK_TICK
 
 	// Домены грузятся на зарезервированный z-уровень. Некоторые турфы
 	// (например /turf/open/water) несут атмосферу Лаваленда и иначе

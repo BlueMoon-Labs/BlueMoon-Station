@@ -4,8 +4,10 @@
  */
 
 GLOBAL_VAR_INIT(midround_recorded, FALSE)
-/// Онлайн и час при сборке бюллетеня прошли порог ротации: серия режимов применяется, тип раунда идёт в историю
+/// Онлайн и час при сборке бюллетеня прошли порог ротации: серия режимов применяется при выборе следующего режима
 GLOBAL_VAR_INIT(round_counts_for_rotation, FALSE)
+/// На момент выбора режима час был вне ночного окна; онлайн для истории ротации проверяется уже в конце раунда
+GLOBAL_VAR_INIT(round_rotation_hour_ok, FALSE)
 
 /datum/controller/subsystem/ticker/proc/midround_record_check()
 	if(GLOB.midround_recorded)
@@ -17,7 +19,7 @@ GLOBAL_VAR_INIT(round_counts_for_rotation, FALSE)
 	var/message = "Час пробил."
 	message += " [SSmapping.config.map_name] отжила своё."
 	var/combo = SSvote.check_combo()
-	var/rotation_condition = ", если онлайн будет не меньше [CONFIG_GET(number/roundtype_rotation_min_players)] и раунд начнётся не ночью..."
+	var/rotation_condition = ", если к концу раунда онлайн будет не меньше [CONFIG_GET(number/roundtype_rotation_min_players)] и раунд начнётся не ночью..."
 	if(combo == ROUNDTYPE_ROTATION_HEAVY)
 		message += " Экста грядёт[rotation_condition]"
 	else if(combo == ROUNDTYPE_ROTATION_LIGHT)

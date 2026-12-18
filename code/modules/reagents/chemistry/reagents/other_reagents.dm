@@ -49,8 +49,8 @@
 		var/mob/living/carbon/C = L
 		var/blood_id = C.get_blood_id()
 		if((HAS_TRAIT(C, TRAIT_NOMARROW) || blood_id == /datum/reagent/blood || blood_id == /datum/reagent/blood/jellyblood) && (method == INJECT || (method == INGEST && C.dna && C.dna.species && (DRINKSBLOOD in C.dna.species.species_traits))))
-			C.adjust_integration_blood(round(reac_volume, 0.1))
-			// we don't care about bloodtype here, we're just refilling the mob
+			if(method != INJECT || can_integrate_transfused_blood(data?["blood_type"], C.dna?.blood_type))
+				C.adjust_integration_blood(round(reac_volume, 0.1))
 
 	if(reac_volume >= 10 && istype(L) && (method != INJECT && method != INGEST))
 		L.add_blood_DNA(list(data["blood_DNA"] = data["blood_type"]))
@@ -80,6 +80,7 @@
 	var/obj/effect/decal/cleanable/blood/B = locate() in T //find some blood here
 	if(!B)
 		B = new(T)
+	B.add_nebula_nausea(data?["viruses"])
 	if(data["blood_DNA"])
 		B.blood_DNA[data["blood_DNA"]] = data["blood_type"]
 		if(!B.blood_DNA["color"])
@@ -115,11 +116,6 @@
 			name = "Insect Blood"
 			taste_description = "grease"
 			pH = 7.25
-
-		if(data["blood_type"] == "L")
-			name = "Lizard Blood"
-			taste_description = "something spicy"
-			pH = 6.85
 
 /datum/reagent/blood/on_merge(list/mix_data)
 	if(data && mix_data)
@@ -504,7 +500,7 @@
 		if(LAZYLEN(heretic?.summon_items))
 			to_chat(M, span_userdanger("Скрытые вещи вырываются из вас, вытесненные святой водой!"))
 			playsound(M, 'sound/magic/Mutate.ogg', 75, FALSE)
-			M.vomit(5, FALSE, TRUE, force = TRUE)
+			M.vomit(5, vomit_type = VOMIT_PURPLE, force = TRUE)
 			M.blur_eyes(5)
 			M.Dizzy(5)
 			var/turf/turf_target = get_turf(M)
@@ -2285,9 +2281,8 @@
 		if(M && ishuman(M))
 			var/mob/living/carbon/human/H = M
 			var/datum/sprite_accessory/hair/picked_hair = pick(GLOB.hair_styles_list)
-			var/datum/sprite_accessory/facial_hair/picked_beard = pick(GLOB.facial_hair_styles_list)
 			H.hair_style = picked_hair
-			H.facial_hair_style = picked_beard
+			H.facial_hair_style = random_facial_hair_style(NEUTER, H.dna?.species?.id) // Bluemoon EDIT
 			H.update_hair()
 
 /datum/reagent/concentrated_barbers_aid
@@ -2779,7 +2774,7 @@
 		var/datum/dna/new_dna = data["desired_dna"]
 		new_dna.transfer_identity(C, TRUE)
 		C.real_name = new_dna.real_name
-		C.updateappearance(mutcolor_update = TRUE)
+		C.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 		C.domutcheck()
 	..()
 
@@ -2787,7 +2782,7 @@
 	if(original_dna)
 		original_dna.transfer_identity(C, TRUE)
 		C.real_name = original_dna.real_name
-		C.updateappearance(mutcolor_update = TRUE)
+		C.updateappearance(mutcolor_update = TRUE, restore_hair_paint = TRUE)
 		C.domutcheck()
 	..()
 
@@ -2979,6 +2974,8 @@
 	. = ..()
 	if(!.)
 		return
+	if(reac_volume > 0 && (method == TOUCH || method == VAPOR))
+		handle_nebula_nausea(data, M, method)
 	if(LAZYLEN(desc_on_traits))
 		for(var/trait in desc_on_traits)
 			var/phrase = desc_on_traits[trait] // Может быть листом
@@ -2996,11 +2993,16 @@
 
 /datum/reagent/consumable/semen/on_merge(data, amount, mob/living/carbon/M, purity) //when we add more through ERP panel
 	. = ..()
+	handle_nebula_nausea(data, M)
 	if(!iscarbon(M))
 		return
 	if(HAS_TRAIT(M,TRAIT_DUMB_CUM) && !istype(src, /datum/reagent/consumable/semen/femcum))
 		var/datum/quirk/dumb4cum/quirk_target = locate() in M.roundstart_quirks
 		quirk_target.uncrave()
+
+/datum/reagent/consumable/semen/on_new(data)
+	. = ..()
+	handle_nebula_nausea(data, holder?.my_atom)
 
 /datum/reagent/consumable/semen/on_mob_life(mob/living/carbon/M)
 	. = ..()

@@ -381,10 +381,16 @@
 	if(eyes_covered && mouth_covered)
 		return
 
-	var/can_scream = !HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM)
+	// Туман Самосбора наследует реакцию, но не оставляет перцовую смесь на оптике.
+	var/robotic = isrobotic(victim)
+	if(robotic && type == /datum/reagent/consumable/condensedcapsaicin)
+		if(!eyes_covered && !victim.fullscreens[/atom/movable/screen/fullscreen/scaled/pepper_residue])
+			victim.overlay_fullscreen(null, /atom/movable/screen/fullscreen/scaled/pepper_residue, 1)
+			to_chat(victim, span_warning("Перцовая смесь залепила оптику! Выберите голову и умойтесь у раковины или примите душ."))
+		return
 
 	if(mouth_covered) // Eyes exposed — searing pain
-		if(can_scream)
+		if(!robotic)
 			victim.emote("realagony")
 		victim.blur_eyes(12)
 		victim.blind_eyes(8)
@@ -405,7 +411,7 @@
 		victim.add_movespeed_modifier(/datum/movespeed_modifier/reagent/pepperspray)
 		addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/reagent/pepperspray), 20 SECONDS)
 	else // Full face hit
-		if(can_scream)
+		if(!robotic)
 			victim.emote("realagony")
 		victim.emote("cough")
 		victim.blur_eyes(18)
@@ -420,6 +426,8 @@
 	victim.update_damage_hud()
 
 /datum/reagent/consumable/condensedcapsaicin/on_mob_life(mob/living/carbon/M)
+	if(type == /datum/reagent/consumable/condensedcapsaicin && isrobotic(M))
+		return ..()
 	if(prob(22))
 		M.emote("cough")
 	if(prob(10))

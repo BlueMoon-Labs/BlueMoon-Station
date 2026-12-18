@@ -25,6 +25,8 @@
 			user = client.mob
 		else
 			return
+	if (QDELETED(user) || !user.client)
+		return
 	/// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_input_mode && !strict_modern)
 		var/mob/prompt_mob = begin_native_prompt(user)
@@ -45,6 +47,8 @@
  * a message and shows a list of selectable options
  */
 /datum/tgui_list_input
+	/// Interface used to display the available choices.
+	var/ui_interface = "ListInputModal"
 	/// The title of the TGUI window
 	var/title
 	/// The textual body of the TGUI window
@@ -115,7 +119,7 @@
 /datum/tgui_list_input/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "ListInputModal")
+		ui = new(user, src, ui_interface)
 		if(!ui.open())
 			qdel(ui)
 			ui_close(user)
@@ -190,6 +194,8 @@
 			user = client.mob
 		else
 			return
+	if (QDELETED(user) || !user.client)
+		return
 	var/datum/tgui_list_input/async/input = new(user, message, title, items, default, callback, timeout)
 	input.ui_interact(user)
 

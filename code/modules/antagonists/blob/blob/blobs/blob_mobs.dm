@@ -59,7 +59,7 @@
 
 /mob/living/simple_animal/hostile/blob/proc/blob_chat(msg)
 	var/spanned_message = say_quote(msg)
-	var/rendered = "<font color=\"#EE4000\"><b>\[Blob Telepathy\] [real_name]</b> [spanned_message]</font>"
+	var/rendered = "<font color=\"#EE4000\"><b>\[Телепатия блоба\] [span_speech_name(real_name)]</b> [spanned_message]</font>"
 	for(var/mob/M as anything in GLOB.mob_list)
 		if((isovermind(M) || istype(M, /mob/living/simple_animal/hostile/blob)) && M.training_origin == training_origin)
 			to_chat(M, rendered)
@@ -216,7 +216,7 @@
 	damage_coeff = list(BRUTE = 0.5, BURN = 1, TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1)
 	melee_damage_lower = 40
 	melee_damage_upper = 60
-	armour_penetration = 55
+	armour_penetration = 25
 	obj_damage = 120
 	attack_verb_continuous = "slams"
 	attack_verb_simple = "slam"

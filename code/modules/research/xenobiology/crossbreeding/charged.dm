@@ -187,8 +187,9 @@ Charged extracts:
 	visible_message("<span class='warning'>[src] lets off a spark, and produces a living creature!</span>")
 	new /obj/effect/particle_effect/sparks(get_turf(src))
 	playsound(get_turf(src), "sparks", 50, 1)
-	create_random_mob(get_turf(src), HOSTILE_SPAWN)
+	var/mob/living/simple_animal/S = create_random_mob(get_turf(src), HOSTILE_SPAWN)
 	spawned++
+	log_grief("Charged Gold crossbreed spawned [S] hostile mob at [AREACOORD(src)] ([spawned]/[max_spawn])")
 	if(spawned >= max_spawn)
 		visible_message("<span class='warning'>[src] collapses into a puddle of goo.</span>")
 		qdel(src)
@@ -300,13 +301,6 @@ Charged extracts:
 	to_chat(user, "<span class='notice'>You feed the slime the omnistabilizer. It will not mutate this cycle!</span>")
 	M.mutation_chance = 0
 	qdel(src)
-
-/obj/item/stock_parts/cell/high/slime/hypercharged
-	name = "hypercharged slime core"
-	desc = "A charged yellow slime extract, infused with even more plasma. It almost hurts to touch."
-	rating = 7 //Roughly 1.5 times the original.
-	maxcharge = 50000 //2 times the normal one.
-	chargerate = 250 //1.5 times the normal rate.
 
 /obj/item/slimepotion/spaceproof
 	name = "slime pressurization potion"

@@ -13,6 +13,9 @@
 	if(!ispath(hoodtype, /obj/item/clothing/head))
 		stack_trace("[type]: hoodtype [hoodtype] не является предметом головы")
 	hood = MakeHelmet()
+	if(istype(src, /obj/item/clothing/suit/hooded/cbrn))
+		new /datum/action/item_action/rig_hardlight(src)
+		new /datum/action/item_action/rig_hardlight_style(src)
 
 /obj/item/clothing/suit/hooded/Destroy()
 	if(hood)
@@ -135,8 +138,12 @@
 /obj/item/clothing/suit/space/hardsuit/Initialize(mapload)
 	. = ..()
 	helmet = MakeHelmet()
+	if(helmettype)
+		new /datum/action/item_action/rig_hardlight(src)
+		new /datum/action/item_action/rig_hardlight_style(src)
 
 /obj/item/clothing/suit/space/hardsuit/Destroy()
+	clear_rig_support()
 	if(helmet)
 		helmet.suit = null
 		QDEL_NULL(helmet)

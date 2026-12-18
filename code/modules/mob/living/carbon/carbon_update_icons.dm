@@ -130,21 +130,18 @@
 
 /mob/living/carbon/update_damage_overlays()
 	remove_overlay(DAMAGE_LAYER)
-	var/dam_colors = get_wound_color()
-
-	var/mutable_appearance/damage_overlay = mutable_appearance('icons/mob/dam_mob.dmi', "blank", -DAMAGE_LAYER, color = dam_colors)
-	overlays_standing[DAMAGE_LAYER] = damage_overlay
-
-	for(var/X in bodyparts)
-		var/obj/item/bodypart/BP = X
-		if(arms_bound_behind_back && (BP.body_part & ARMS))
+	var/list/images = list()
+	var/list/blood_tint = wound_color_matrix(get_wound_color())
+	var/hidden_parts = hidden_injury_parts()
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		if(!part.dmg_overlay_type || (part.body_part & hidden_parts))
 			continue
-		if(BP.dmg_overlay_type)
-			if(BP.brutestate)
-				damage_overlay.add_overlay("[BP.dmg_overlay_type]_[BP.body_zone]_[BP.brutestate]0")	//we're adding icon_states of the base image as overlays
-			if(BP.burnstate)
-				damage_overlay.add_overlay("[BP.dmg_overlay_type]_[BP.body_zone]_0[BP.burnstate]")
-
+		if(!part.brutestate && !part.burnstate && !part.trauma_state && !part.wound_burn_stage)
+			continue
+		part.add_damage_images(images, blood_tint)
+	if(!length(images))
+		return
+	overlays_standing[DAMAGE_LAYER] = images
 	apply_overlay(DAMAGE_LAYER)
 
 /// Returns blood color used for wound bleeding overlays and brute damage overlays
@@ -165,13 +162,15 @@
 
 	var/mutable_appearance/wound_overlay
 	var/wound_color = get_wound_color()
+	var/hidden_parts = hidden_injury_parts()
 	for(var/obj/item/bodypart/iter_part as anything in bodyparts)
-		if(arms_bound_behind_back && (iter_part.body_part & ARMS))
+		if(iter_part.body_part & hidden_parts)
 			continue
 		if(iter_part.bleed_overlay_icon)
 			wound_overlay ||= mutable_appearance('icons/mob/effects/bleed_overlays.dmi', "blank", -WOUND_LAYER, appearance_flags = KEEP_TOGETHER)
 			wound_overlay.color = wound_color
-			wound_overlay.add_overlay(iter_part.bleed_overlay_icon)
+			var/prefix = (iter_part.dmg_overlay_type in list("teshari", "vox", MONKEY_BODYPART)) ? "[iter_part.dmg_overlay_type]_" : ""
+			wound_overlay.add_overlay("[prefix][iter_part.bleed_overlay_icon]")
 
 	if(isnull(wound_overlay))
 		return
@@ -181,11 +180,13 @@
 
 /// Handles gauze and splint overlays on limbs
 /mob/living/carbon/proc/update_bandage_overlays()
+	update_surgery_overlays()
 	remove_overlay(MEDICINE_LAYER)
 
 	var/mutable_appearance/bandage_overlay
+	var/hidden_parts = hidden_injury_parts()
 	for(var/obj/item/bodypart/bodypart as anything in bodyparts)
-		if(arms_bound_behind_back && (bodypart.body_part & ARMS))
+		if(bodypart.body_part & hidden_parts)
 			continue
 		if(istype(bodypart, /obj/item/bodypart/l_leg/naga_tail))
 			continue

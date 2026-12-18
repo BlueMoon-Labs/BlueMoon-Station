@@ -6,9 +6,12 @@
 	var/anonymous = FALSE
 
 	var/list/required_params = list()
+	var/list/list_params = list()
 	var/statuscode
 	var/response
 	var/data
+	/// Opt in only before a mutation attempt; failed writes may have taken effect.
+	var/retry_safe = FALSE
 
 /datum/world_topic/proc/CheckParams(list/params)
 	var/list/missing_params = list()
@@ -24,6 +27,53 @@
 		response = "Bad Request - Missing parameters"
 		data = missing_params
 		return errorcount
+	for(var/param in required_params)
+		var/value = params[param]
+		if((param in list_params) ? !islist(value) : (!istext(value) || length(value) > TOPIC_PARAM_MAX_LENGTH))
+			statuscode = 400
+			response = "Bad Request - Invalid [param]"
+			return TRUE
+	if(("discord_id" in required_params) && !topic_valid_discord_id(params["discord_id"]))
+		statuscode = 400
+		response = "Bad Request - Invalid Discord ID"
+		return TRUE
+
+/proc/topic_valid_discord_id(value)
+	if(!istext(value) || !length(value) || length(value) > TOPIC_DISCORD_ID_MAX_LENGTH || copytext(value, 1, 2) == "0")
+		return FALSE
+	var/static/regex/non_decimal = regex(@"[^0-9]")
+	if(non_decimal.Find(value))
+		return FALSE
+	// The current schema stores snowflakes in signed BIGINT. Compare decimal
+	// digits to its limit without rounding the ID through a BYOND float.
+	var/max_id = TOPIC_DISCORD_ID_MAX_VALUE
+	if(length(value) > length(max_id))
+		return FALSE
+	if(length(value) == length(max_id))
+		for(var/i in 1 to length(max_id))
+			var/difference = text2ascii(value, i) - text2ascii(max_id, i)
+			if(difference)
+				return difference < 0
+	return TRUE
+
+/// Serialize link mutations across their SQL waits, including the read/delete pair.
+/// The pool cannot pin a transaction to a connection; never issue BEGIN on it.
+/datum/world_topic/proc/Execute(list/input)
+	var/static/discord_links_busy = FALSE
+	if(!(key in list("certify", "certify_ckey", "decertify_ckey", "decertify_discord_id")))
+		return Run(input)
+	if(discord_links_busy)
+		retry_safe = TRUE
+		statuscode = 503
+		response = "Discord links are being updated. Retry later."
+		return
+	discord_links_busy = TRUE
+	try
+		. = Run(input)
+	catch(var/exception/error)
+		discord_links_busy = FALSE
+		throw error
+	discord_links_busy = FALSE
 
 /datum/world_topic/proc/Run(list/input)
 	// Always returns true; actual details in statuscode, response and data variables
@@ -117,12 +167,13 @@
 	required_params = list("identifier", "discord_id")
 
 /datum/world_topic/certify/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/discord_id = text2num(input["discord_id"])
+	var/discord_id = input["discord_id"]
 
 	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_token(input["identifier"])
 	if(!player_link)
@@ -148,11 +199,20 @@
 		return
 
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE one_time_token = :token",
-		list("discord_id" = discord_id, "token" = input["identifier"])
+		"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE one_time_token = :token AND ckey = :ckey AND discord_id IS NULL AND timestamp >= NOW() - INTERVAL 4 HOUR",
+		list("discord_id" = discord_id, "token" = input["identifier"], "ckey" = player_link_timebound.ckey)
 	)
-	query.Execute()
+	retry_safe = FALSE
+	var/success = query.Execute()
+	var/updated = query.affected
 	qdel(query)
+	if(!success)
+		response = "Database query failed"
+		return
+	if(!updated)
+		statuscode = 409
+		response = "Authentication token expired or already used."
+		return
 
 	statuscode = 200
 	response = "Successfully certified."
@@ -162,14 +222,15 @@
 	required_params = list("ckey", "discord_id")
 
 /datum/world_topic/certify_by_ckey/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/discord_id = text2num(input["discord_id"])
+	var/discord_id = input["discord_id"]
 
-	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_token(input["ckey"])
+	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_ckey(input["ckey"])
 	if(player_link && player_link.discord_id)
 		statuscode = 503
 		response = "Player already authenticated."
@@ -184,7 +245,7 @@
 	var/datum/db_query/query
 	if(player_link)
 		query = SSdbcore.NewQuery(
-			"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE ckey = :ckey",
+			"UPDATE [format_table_name("discord_links")] SET valid = 1, discord_id = :discord_id WHERE ckey = :ckey AND discord_id IS NULL",
 			list("discord_id" = discord_id, "ckey" = input["ckey"])
 		)
 	else
@@ -193,8 +254,17 @@
 			list("ckey" = input["ckey"], "discord_id" = discord_id)
 		)
 
-	query.Execute()
+	retry_safe = FALSE
+	var/success = query.Execute()
+	var/updated = query.affected
 	qdel(query)
+	if(!success)
+		response = "Database query failed"
+		return
+	if(!updated)
+		statuscode = 409
+		response = "Player already authenticated."
+		return
 
 	statuscode = 200
 	response = "Successfully certified."
@@ -204,31 +274,49 @@
 	required_params = list("ckey")
 
 /datum/world_topic/decertify_by_ckey/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_ckey(input["ckey"])
-	if(!player_link)
-		statuscode = 500
+	var/datum/db_query/lookup = SSdbcore.NewQuery(
+		"SELECT CAST(discord_id AS CHAR(25)), ckey FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id IS NOT NULL ORDER BY timestamp DESC",
+		list("ckey" = input["ckey"])
+	)
+	if(!lookup.Execute())
+		qdel(lookup)
 		response = "Database lookup failed."
 		return
-
-	if(!player_link.discord_id)
+	if(!lookup.NextRow())
+		qdel(lookup)
 		statuscode = 501
 		response = "No linked Discord."
 		return
+	var/discord_id = lookup.item[1]
+	var/player_ckey = lookup.item[2]
+	qdel(lookup)
 
+	// Execute holds the mutation lock: a new confirmed link cannot appear here.
+	// Leave unconfirmed tokens alone, including ones created while the SELECT slept.
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"DELETE [format_table_name("discord_links")] WHERE ckey = :ckey",
-		list("ckey" = player_link.ckey)
+		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id IS NOT NULL",
+		list("ckey" = player_ckey)
 	)
-	query.Execute()
+	retry_safe = FALSE
+	var/success = query.Execute()
+	var/removed = query.affected
 	qdel(query)
+	if(!success)
+		response = "Database query failed"
+		return
+	if(!removed)
+		statuscode = 409
+		response = "Discord link changed during decertification."
+		return
 
-	data["discord_id"] = player_link.discord_id
-	data["ckey"] = player_link.ckey
+	data["discord_id"] = discord_id
+	data["ckey"] = player_ckey
 	statuscode = 200
 	response = "Decertification successful."
 
@@ -237,12 +325,13 @@
 	required_params = list("discord_id")
 
 /datum/world_topic/decertify_by_discord_id/Run(list/input)
+	retry_safe = TRUE
 	data = list()
 
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/discord_id = text2num(input["discord_id"])
+	var/discord_id = input["discord_id"]
 
 	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_discord_id(discord_id)
 	if(!player_link)
@@ -251,11 +340,20 @@
 		return
 
 	var/datum/db_query/query = SSdbcore.NewQuery(
-		"DELETE [format_table_name("discord_links")] WHERE ckey = :ckey",
-		list("ckey" = player_link.ckey)
+		"DELETE FROM [format_table_name("discord_links")] WHERE ckey = :ckey AND discord_id = :discord_id",
+		list("ckey" = player_link.ckey, "discord_id" = discord_id)
 	)
-	query.Execute()
+	retry_safe = FALSE
+	var/success = query.Execute()
+	var/removed = query.affected
 	qdel(query)
+	if(!success)
+		response = "Database query failed"
+		return
+	if(!removed)
+		statuscode = 409
+		response = "Discord link changed during decertification."
+		return
 
 	data["discord_id"] = player_link.discord_id
 	data["ckey"] = player_link.ckey
@@ -272,7 +370,7 @@
 	statuscode = 500
 	response = "Something went wrong, address issues."
 
-	var/discord_id = text2num(input["discord_id"])
+	var/discord_id = input["discord_id"]
 
 	var/datum/discord_link_record/player_link = SSdiscord.find_discord_link_by_discord_id(discord_id)
 	if(!player_link)
@@ -290,10 +388,43 @@
 /datum/world_topic/ban
 	key = "ban_ckey"
 	required_params = list("ckey", "ban_data")
+	list_params = list("ban_data")
 	var/datum/admins/our_solution
 
 /datum/world_topic/ban/New()
 	our_solution = new (forced_holder = TRUE)
+
+/datum/world_topic/ban/Destroy()
+	QDEL_NULL(our_solution)
+	return ..()
+
+/datum/world_topic/ban/CheckParams(list/params)
+	if(..())
+		return TRUE
+	var/list/ban_data = params["ban_data"]
+	var/valid = istext(ban_data["ckey"]) && length(ban_data["ckey"]) && length(ban_data["ckey"]) <= TOPIC_CKEY_MAX_LENGTH && ban_data["ckey"] == ckey(ban_data["ckey"]) && ban_data["ckey"] == params["ckey"]
+	valid = valid && istext(ban_data["reason"]) && length(ban_data["reason"]) && length(ban_data["reason"]) <= TOPIC_REASON_MAX_LENGTH
+	valid = valid && topic_valid_discord_id(ban_data["admin_id"])
+	for(var/field in list("bantype", "duration"))
+		var/value = ban_data[field]
+		if(istext(value) && length(value) <= TOPIC_NUMBER_MAX_LENGTH)
+			value = text2num(value)
+		if(!isnum(value) || !IS_FINITE(value))
+			valid = FALSE
+	if(!isnull(ban_data["severity"]) && !(ban_data["severity"] in list("None", "Minor", "Medium", "High")))
+		valid = FALSE
+	if(!isnull(ban_data["job"]))
+		var/list/jobs = ban_data["job"]
+		if(!islist(jobs) || length(jobs) > TOPIC_JOBS_MAX_COUNT)
+			valid = FALSE
+		else
+			for(var/job in jobs)
+				if(!istext(job) || !length(job) || length(job) > TOPIC_JOB_MAX_LENGTH)
+					valid = FALSE
+	if(!valid)
+		statuscode = 400
+		response = "Bad Request - Invalid ban data"
+		return TRUE
 
 /datum/world_topic/ban/Run(list/input)
 	data = list()
@@ -302,9 +433,16 @@
 	response = "Something went wrong, address issues."
 
 	var/list/ban_data = input["ban_data"]
+	if(!islist(ban_data))
+		statuscode = 400
+		response = "Bad Request - Invalid ban data"
+		return
 	// Make sure we got NUMBERS
-	ban_data["bantype"] = text2num(ban_data["bantype"])
-	ban_data["duration"] = text2num(ban_data["duration"])
+	ban_data = ban_data.Copy()
+	if(istext(ban_data["bantype"]))
+		ban_data["bantype"] = text2num(ban_data["bantype"])
+	if(istext(ban_data["duration"]))
+		ban_data["duration"] = text2num(ban_data["duration"])
 	var/mob/playermob
 	for(var/mob/M in GLOB.player_list)
 		if(M.ckey == ban_data["ckey"])
@@ -372,10 +510,11 @@
 			else
 				msg += ", [job]"
 		create_message("note", ban_data["ckey"], null, "Banned  from [msg] - [ban_data["reason"]]", null, null, 0, 0, null, 0, ban_data["severity"] || "None", dont_announce_to_events = TRUE)
-		message_admins("<span class='adminnotice'>[ban_data["admin_id"]] (DISCORD ID) banned [ban_data["ckey"]] from [msg] [ban_time_text].</span>")
+		var/safe_jobs = html_encode(msg)
+		message_admins("<span class='adminnotice'>[ban_data["admin_id"]] (DISCORD ID) banned [ban_data["ckey"]] from [safe_jobs] [ban_time_text].</span>")
 		if(playermob)
-			to_chat(playermob, "<span class='boldannounce'><BIG>You have been jobbanned by [ban_data["admin_id"]] (DISCORD ID) from: [msg]\n[ban_time_text].</BIG></span>")
-			to_chat(playermob, "<span class='boldannounce'>The reason is: [ban_data["reason"]]</span>")
+			to_chat(playermob, "<span class='boldannounce'><BIG>You have been jobbanned by [ban_data["admin_id"]] (DISCORD ID) from: [safe_jobs]\n[ban_time_text].</BIG></span>")
+			to_chat(playermob, "<span class='boldannounce'>The reason is: [html_encode(ban_data["reason"])]</span>")
 
 		GLOB.bot_event_sending_que += list(list(
 			"type" = "ban_a",
@@ -539,6 +678,32 @@ GLOBAL_LIST_EMPTY(jobban_bot_batch_global)
 /datum/world_topic/send_info
 	key = "send_info"
 	required_params = list("data")
+	list_params = list("data")
+
+/datum/world_topic/send_info/CheckParams(list/params)
+	if(..())
+		return TRUE
+	var/list/bot_data = params["data"]
+	for(var/channel in list("ooc", "admin"))
+		if(isnull(bot_data[channel]))
+			continue
+		var/list/messages = bot_data[channel]
+		if(!islist(messages) || length(messages) > TOPIC_MESSAGES_MAX_COUNT)
+			statuscode = 400
+			response = "Bad Request - Invalid message channel"
+			return TRUE
+		for(var/list/message as anything in messages)
+			if(!islist(message) || !istext(message["author"]) || !length(message["author"]) || length(message["author"]) > TOPIC_AUTHOR_MAX_LENGTH || !istext(message["message"]) || length(message["message"]) > TOPIC_MESSAGE_MAX_LENGTH)
+				statuscode = 400
+				response = "Bad Request - Invalid message"
+				return TRUE
+
+/proc/topic_bot_chat_line(list/message, admin = FALSE)
+	var/author = html_encode(message["author"])
+	var/text = sanitize(message["message"])
+	if(admin)
+		return "<span class='adminsay'><span class='prefix'>DISCORD ADMIN:</span> <EM>[author]</EM>: <span class='message linkify'>[text]</span></span>"
+	return "<span class='ooc'><span class='prefix'>DISCORD OOC:</span> <EM>[author]:</EM> <span class='message linkify'>[text]</span></span>"
 
 /datum/world_topic/send_info/Run(list/input)
 	data = list()
@@ -551,14 +716,14 @@ GLOBAL_LIST_EMPTY(jobban_bot_batch_global)
 
 	if(bot_data["ooc"])
 		for(var/list/data in bot_data["ooc"])
-			var/msg = sanitize(data["message"])
+			var/msg = topic_bot_chat_line(data)
 			for(var/client/C in GLOB.clients)
 				if(C.prefs.chat_toggles & CHAT_OOC)
-					to_chat(C, "<span class='ooc'><span class='prefix'>DISCORD OOC:</span> <EM>[data["author"]]:</EM> <span class='message linkify'>[msg]</span></span>")
+					to_chat(C, msg)
 
 	if(bot_data["admin"])
 		for(var/list/data in bot_data["admin"])
-			to_chat(GLOB.admins, "<span class='adminsay'><span class='prefix'>DISCORD ADMIN:</span> <EM>[data["author"]]</EM>: <span class='message linkify'>[sanitize(data["message"])]</span></span>", confidential = TRUE)
+			to_chat(GLOB.admins, topic_bot_chat_line(data, TRUE), confidential = TRUE)
 
 	statuscode = 200
 	response = "Events received."

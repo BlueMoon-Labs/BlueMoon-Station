@@ -37,6 +37,12 @@
 	path = /obj/item/storage/backpack/duffelbag/syndie
 	cost = 6
 
+/datum/gear/donator/t2/syndicate_duffel/vox // Bluemoon ADD
+	name = "Syndicate Duffel Bag (Vox)"
+	path = /obj/item/storage/backpack/duffelbag/syndie/vox
+	restricted_species = list(SPECIES_VOX)
+	restricted_desc = "Только для расы Vox."
+
 /datum/gear/donator/t2/foam_lmg
 	name = "Foam LMG"
 	slot = ITEM_SLOT_BACKPACK
@@ -56,7 +62,7 @@
 
 /datum/gear/donator/t2/chameleon_kit
 	name = "Chameleon Box"
-	path = /obj/item/storage/box/syndie_kit/chameleon
+	path = /obj/item/storage/box/syndie_kit/chameleon/donate
 	cost = 8
 	description = "Хамелеон-набор с именным разрешением на владение и использование."
 	handle_post_equip = TRUE

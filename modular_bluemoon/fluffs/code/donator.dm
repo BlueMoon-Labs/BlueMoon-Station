@@ -76,7 +76,7 @@
 	name = "horns of blue flame"
 	slot = ITEM_SLOT_HEAD
 	path = /obj/item/clothing/head/donator/bm/blueflame
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/gorka
 	name = "Gorka"
@@ -94,7 +94,7 @@
 	name = "lightning holo-cloak"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/lightning_holocloak
-	ckeywhitelist = list("weirdbutton", "xaeshkavd")
+	ckeywhitelist = list("weirdbutton", "xaeshkavd", "smol42")
 
 /datum/gear/donator/bm/modern_suit
 	name = "Modern Suit"
@@ -118,7 +118,7 @@
 	name = "Kukri Kit"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/kukri_kit
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "kingdeaths", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "kingdeaths", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "alexsandoor")
 
 /datum/gear/donator/bm/Advanced_Tracksuit
 	name = "Advanced Tracksuit"
@@ -220,7 +220,7 @@
 	name = "Syndicate Admiral's Cloak"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/cloak/syndieadm
-	ckeywhitelist = list("architect0r", "fanlexa", "enc1:ZSm5SLVs22RzJuB72CoClG1zO2svXDvNskZVzg7u5HC4qAvivk2TLg", "enc1:5RF1peUXV44QSOj8ZcdUrCvi0QUYOWVI7EdOr8M-0c-S3EOJ")
+	ckeywhitelist = list("architect0r", "fanlexa", "enc1:ZSm5SLVs22RzJuB72CoClG1zO2svXDvNskZVzg7u5HC4qAvivk2TLg", "enc1:5RF1peUXV44QSOj8ZcdUrCvi0QUYOWVI7EdOr8M-0c-S3EOJ", "enc1:hewTHiJmGi_GnlbLuilHi1rJ2FpYQVBgfCIs68qkAP9Firg")
 
 /datum/gear/donator/bm/sencloak
 	name = "Senior Commander's Trenchcloak"
@@ -635,7 +635,7 @@
 	name = "Upgraded Size Tool"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/melee/sizetool/upgraded
-	ckeywhitelist = list("enc1:0ZhIqEqjyfOXkmvUajQcLIbzJoOQ5CV8L8y4w26sqNGICe0Xv4o", "enc1:3FOMDCsG1QwEcOrt3lTBkSHXj0lAYTWXHCevAVV9wSjlmyYzKu1L3A", "enc1:6QnjOcQBWtFGfgFF1hqMR8ktwXMX03_XC8LkmrKtyjOa0SIz", "thevelocipony")
+	ckeywhitelist = list("enc1:0ZhIqEqjyfOXkmvUajQcLIbzJoOQ5CV8L8y4w26sqNGICe0Xv4o", "enc1:3FOMDCsG1QwEcOrt3lTBkSHXj0lAYTWXHCevAVV9wSjlmyYzKu1L3A", "enc1:6QnjOcQBWtFGfgFF1hqMR8ktwXMX03_XC8LkmrKtyjOa0SIz", "enc1:EZ_Lwpc5Ejb-IaL_JpbOt7C3BTdBjI3gtWZQuA4wjWMLoHo", "thevelocipony")
 
 /datum/gear/donator/bm/pet_alta
 	name = "Alta Cat"
@@ -659,19 +659,19 @@
 	name = "Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/hateredsoul_dogtag_nt
 	name = "NT Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag/nt
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/hateredsoul_dogtag_syndie
 	name = "Syndie Combat Dogtag"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/accessory/hateredsoul_dogtag/syndie
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "foxrtotlimda", "devildeadspace", "silyamg", "hartty", "dalphy12", "alexsandoor")
 
 /datum/gear/donator/bm/paws_patch
 	name = "PAWS Patch"
@@ -683,7 +683,7 @@
 	name = "Black coat"
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/tie/h_soul_coat
-	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "moun4l", "foxrtotlimda", "hartty", "dalphy12", "sawwarrr", "tecouwu")
+	ckeywhitelist = list("hateredsoul", "ggishka", "arion1234", "swgitty", "sw00ty", "sierraiv", "ordinarylife", "milidead", "blatoff", "angelnedemon", "moun4l", "foxrtotlimda", "hartty", "dalphy12", "sawwarrr", "tecouwu", "alexsandoor")
 
 /datum/gear/donator/bm/tricorne
 	name = "Tricorne"
@@ -731,7 +731,7 @@
 	name = "Acrador kit"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/storage/box/acrador_kit
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/goal
 	name = "Goal mask"
@@ -743,7 +743,7 @@
 	name = "Rohai Infantry helmet"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/head/helmet/sec/rohai_helmet
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -751,7 +751,7 @@
 	name = "Rohai Infantry Armor"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/suit/armor/rohai_armor
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -759,25 +759,25 @@
 	name = "Banner of the Irellia"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/irellia
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/rohai
 	name = "Banner of the Rohai empire"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/rohai
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/norn
 	name = "Banner of kingdom Norn"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/banner/norn
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 
 /datum/gear/donator/bm/rhsa12
 	name = "R-HSA-12"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/head/helmet/sec/rhsa12
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -785,7 +785,7 @@
 	name = "R-SA-12"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/suit/armor/rsa12
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -793,7 +793,7 @@
 	name = "Underarmor suit"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/under/rank/security/officer/acradorsuit
-	ckeywhitelist = list("someoldvg", "enigma418", "flippingtable", "allazarius", "trora", "siamant", "mihana964", "wangig", "omantis", "sc1de", "kladmenuwu", "manafluff", "hardbass228", "flaffug")
+	ckeywhitelist = list(DONATE_CKEYS_SOMEOLDVG)
 	restricted_desc = "Head of Security, Warden, Detective, Security Officer, Brig Physician, Peacekeeper, Blueshield."
 	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Brig Physician", "Peacekeeper", "Blueshield")
 
@@ -1069,7 +1069,7 @@
 
 /datum/gear/donator/bm/kladmen_bra
 	name = "Bra - A bra"
-	slot = ITEM_SLOT_OCLOTHING
+	slot = ITEM_SLOT_TOP
 	path = /obj/item/clothing/underwear/shirt/bra/kladmen_bra
 	ckeywhitelist = list("kladmenuwu", "scramblescream")
 
@@ -1087,7 +1087,7 @@
 
 /datum/gear/donator/bm/troubleneko_bra
 	name = "Laced lingerie bra"
-	slot = ITEM_SLOT_OCLOTHING
+	slot = ITEM_SLOT_TOP
 	path = /obj/item/clothing/underwear/shirt/bra/troubleneko_bra
 	ckeywhitelist = list("troubleneko17th", "tblkba")
 
@@ -1474,13 +1474,13 @@
 	name = "Lissara plush"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/lissara
-	ckeywhitelist = list("enc1:HfL74qz9SYsWj1sl3G7cmRAA-TJsUjaLbqENaxODVwkrYOBAHDc6lw", "enc1:hGA4yPBBCnkiBPggAzGU0OlnwdSbTou7AaKvQJ3CXGhAMH53")
+	ckeywhitelist = list("enc1:HfL74qz9SYsWj1sl3G7cmRAA-TJsUjaLbqENaxODVwkrYOBAHDc6lw", "enc1:hGA4yPBBCnkiBPggAzGU0OlnwdSbTou7AaKvQJ3CXGhAMH53", "enc1:WsWEKWixKQ-8pBlQU5U8WhLMGq5PQTXUTRTiL83ApO8l-tQ")
 
 /datum/gear/donator/bm/araminta_plush
 	name = "Araminta plush"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/araminta
-	ckeywhitelist = list("enc1:hMWYWPkGFVRawiIkNDxMaEfrYRdTUwosBftTUJPqpjCOJjNP8ZVwSg", "enc1:biIANg5mBQNChLoydOEFmKJjTyub1DZfq4rTACAfeV6yqnLX")
+	ckeywhitelist = list("enc1:hMWYWPkGFVRawiIkNDxMaEfrYRdTUwosBftTUJPqpjCOJjNP8ZVwSg", "enc1:biIANg5mBQNChLoydOEFmKJjTyub1DZfq4rTACAfeV6yqnLX", "enc1:IeYyqbiIemFkUfYuSeHBUiz1KQDuZklloeqHdFUNy_H98uc")
 
 /datum/gear/donator/bm/dilivery_bag
 	name = "Delivery Bag"
@@ -1603,13 +1603,13 @@
 	name = "A diamond ring"
 	path = /obj/item/clothing/accessory/ring/diamond
 	slot = ITEM_SLOT_ACCESSORY
-	ckeywhitelist = list("enc1:9a_7wwtg3FGNvdmGjwfh_3E0vuLoztjlunQttIbCQgKrxoZuf4Y22Q", "enc1:wjCE29ihhHhkiF8eSq5OSvomLGfmkncpfi08cJalqnsar1xR")
+	ckeywhitelist = list("enc1:9a_7wwtg3FGNvdmGjwfh_3E0vuLoztjlunQttIbCQgKrxoZuf4Y22Q", "enc1:wjCE29ihhHhkiF8eSq5OSvomLGfmkncpfi08cJalqnsar1xR", "enc1:G3wyqaPALZq47whGQpoJb_4cyApaE52HDpRr-lR4MobHnkw")
 
 /datum/gear/donator/bm/cybersun_cloak
 	name = "Cybersun Cloak"
 	path = /obj/item/clothing/neck/cloak/cybersun/civil
 	slot = ITEM_SLOT_NECK
-	ckeywhitelist = list("enc1:0VJlsOQoD7-7axhvl2k7IwGh_k9-GsKrXERto7YOL2V9SZHubh66Ew", "enc1:HP390l2garT2JwvNwjxJyX6wPuosjwnf125AwXCMvZhQgLPI", "sheya")
+	ckeywhitelist = list("enc1:0VJlsOQoD7-7axhvl2k7IwGh_k9-GsKrXERto7YOL2V9SZHubh66Ew", "enc1:HP390l2garT2JwvNwjxJyX6wPuosjwnf125AwXCMvZhQgLPI", "enc1:WAh4FSjxxafqDOaKXwvmeK0toyIPHQYYUJI1TAOso23WzFY", "sheya")
 
 /datum/gear/donator/bm/toggles_combat_maid_civil
 	name = "Combat Maid Sleeves"
@@ -1627,13 +1627,13 @@
 	name = "Long Winter Coat"
 	path = /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat
 	slot = ITEM_SLOT_OCLOTHING
-	ckeywhitelist = list("enc1:rozpGAp0vjEPGcxZ55baKOJibncZ8aD6-a10tseFS7NoTbTB6RI2oQ", "enc1:UAq_ejnBwTuhvSfsC5wBissC0hOHpWPWyify8o7LVuGDCVWl")
+	ckeywhitelist = list("enc1:rozpGAp0vjEPGcxZ55baKOJibncZ8aD6-a10tseFS7NoTbTB6RI2oQ", "enc1:UAq_ejnBwTuhvSfsC5wBissC0hOHpWPWyify8o7LVuGDCVWl", "enc1:Hm0W77NQ84bL-xJwlQ1T6lGZgfyTN1nF9k1THWOOaHDrBfg")
 
 /datum/gear/donator/bm/wardrobe_box
 	name = "Wardrobe Box"
 	path = /obj/item/storage/box/wardrobe_box
 	slot = ITEM_SLOT_BACKPACK
-	ckeywhitelist = list("enc1:vRA_b0DHwCYJDDhET4zVt_kb2WZygOOhwBFcvSRZ-6jYgEGwv5_OvA", "enc1:X98CCFEfpaxjOlQ4zQbTQjBReTyCR8tHWgjpppkgH53IOKXI")
+	ckeywhitelist = list("enc1:vRA_b0DHwCYJDDhET4zVt_kb2WZygOOhwBFcvSRZ-6jYgEGwv5_OvA", "enc1:X98CCFEfpaxjOlQ4zQbTQjBReTyCR8tHWgjpppkgH53IOKXI", "enc1:d9shMsLYqpC1s8kJvGaOpzaim45SUKwUDJuMXWAFClci7UY")
 
 /datum/gear/donator/bm/toggles_poly_evening
 	name = "Polychromic evening gloves"
@@ -1641,13 +1641,13 @@
 	slot = ITEM_SLOT_GLOVES
 	loadout_flags = LOADOUT_CAN_NAME_DESC_POLY
 	loadout_initial_colors = list("#FEFEFE")
-	ckeywhitelist = list("enc1:FcB3klMqU5S5TexFTJxWjWE66IBn9yTi-GZiVecDZjFdpYfmNQGRoQ")
+	ckeywhitelist = list("enc1:FcB3klMqU5S5TexFTJxWjWE66IBn9yTi-GZiVecDZjFdpYfmNQGRoQ", "enc1:KxbkXS4L7oPyq9iN4TSGW7PEfeoRNwCJ3WaZOoDW6uIPM5I")
 
 /datum/gear/donator/bm/moonflower
 	name = "Moonflower"
 	path = /obj/item/reagent_containers/food/snacks/grown/moonflower
 	slot = ITEM_SLOT_HEAD
-	ckeywhitelist = list("enc1:S3sZH1l3C4vLhYdSWAw9t6Er_RbmUa3_cmZF09vPCGSgttcBa-ITXQ")
+	ckeywhitelist = list("enc1:S3sZH1l3C4vLhYdSWAw9t6Er_RbmUa3_cmZF09vPCGSgttcBa-ITXQ", "enc1:bC0Kf2bRbFGR6_tcytQMGEUcnUEPh3uV9zmZ1XStP3_ZGse0", "enc1:MzP2vDgsT-uu5oeYOTtw7rKqtoHNyvYi9y_OPbVg-2gO9V8")
 
 /datum/gear/donator/bm/saareuni
 	name = "SAARE BDU G3"
@@ -1665,7 +1665,7 @@
 	name = "SFP Armpatch"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/armband/sfparmband
-	ckeywhitelist = list("pingvas", "ordinarylife", "leony24", "kennedykiller", "theatlasplay", "ninjapikachushka", "devildeadspace", "trustmeimengineer", "izakfromrus", "silyamg")
+	ckeywhitelist = list("pingvas", "ordinarylife", "leony24", "kennedykiller", "theatlasplay", "ninjapikachushka", "devildeadspace", "trustmeimengineer", "izakfromrus", "silyamg", "hartty")
 
 /datum/gear/donator/bm/bongepop_boxers
 	name = "Bongepop Boxers"
@@ -1966,7 +1966,7 @@
 	name = "Invisible Belt Kit"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/invis_belt
-	ckeywhitelist = list("enc1:D5TDsqpqFc0DDW2927vJnDyLXpoEZJ07NBHp64oPeZQZoPxSbNoOhg", "enc1:owrU4CHVDDC6Ef2XlHdwNlhpjuutJJ-2X_hJvwoJ9ded8NQG")
+	ckeywhitelist = list("enc1:D5TDsqpqFc0DDW2927vJnDyLXpoEZJ07NBHp64oPeZQZoPxSbNoOhg", "enc1:owrU4CHVDDC6Ef2XlHdwNlhpjuutJJ-2X_hJvwoJ9ded8NQG", "enc1:-DpnFSrFiwy3z7mPRxQ7BlF2etgwNRrJPqyPSkxTDxl0qUg")
 
 /datum/gear/donator/bm/verdant_suit
 	name = "Verdant Tactical Suit"
@@ -2176,13 +2176,13 @@
 	name = "BEAR Patch"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/bear_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/usec_patch
 	name = "USEC Patch"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/usec_patch
-	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife")
+	ckeywhitelist = list("hihitect", "hateredsoul", "hellsinggc", "silyamg", "dimofon", "xaeshkavd", "hartty", "ordinarylife", "spoopyman228")
 
 /datum/gear/donator/bm/transparent_gloves
 	name = "Transparent Gloves"
@@ -2473,7 +2473,7 @@
 	name = "Personal Ward Box"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/storage/box/donator/bm/personal_ward
-	ckeywhitelist = list("shizalrp", "krasler101", "kingdeaths", "vlonger")
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
 
 /datum/gear/donator/bm/kila_mask
 	name = "Mask-1Щ 'Killa edition'"
@@ -2485,25 +2485,25 @@
 	name = "PMC jeans"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/h_pmc_jeans
-	ckeywhitelist = list("hateredsoul")
+	ckeywhitelist = list("hateredsoul", "alexsandoor")
 
 /datum/gear/donator/bm/h_thin_tshirt
 	name = "Thin T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/shirt/h_thin_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/h_slim_tshirt
 	name = "Slim T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/briefs/h_thin_slim_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/h_eslim_tshirt
 	name = "EXTRA slim T-shirt"
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/underwear/briefs/h_thin_eslim_tshirt
-	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur")
+	ckeywhitelist = list("hateredsoul", "angelnedemon", "dregendur", "alexsandoor")
 
 /datum/gear/donator/bm/scream_knife_kit
 	name = "Scream Knife Kit"
@@ -2557,7 +2557,7 @@
 	name = "Skull mask"
 	slot = ITEM_SLOT_MASK
 	path = /obj/item/clothing/mask/gas/syndicate/pmc_skull_mask
-	ckeywhitelist = list("hateredsoul", "hartty")
+	ckeywhitelist = list("hateredsoul", "hartty", "alexsandoor")
 
 /datum/gear/donator/bm/sc_winter_coat
 	name = "Security winter coat"
@@ -2633,7 +2633,7 @@
 	name = "Long Shirt"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih")
+	ckeywhitelist = list("lindaastereih", "heathkit1")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
@@ -2807,7 +2807,7 @@
 	name = "Mall Cop Chic"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/mall_cop_chic
-	ckeywhitelist = list("sawwarrr", "boroven")
+	ckeywhitelist = list("sawwarrr", "boroven", "hartty")
 
 /datum/gear/donator/bm/arsmaid_suit
 	name = "Maid Suit"
@@ -2844,3 +2844,101 @@
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/br_pilotjacket_s5
 	ckeywhitelist = list("hateredsoul", "angelnedemon")
+
+/datum/gear/donator/bm/ataraxia_mask
+	name = "Ataraxia Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/silver_cuffs
+	name = "Silver Cuffs"
+	slot = ITEM_SLOT_EARS_RIGHT
+	path = /obj/item/clothing/ears/earring/silver_cuffs
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/grindelpuh_beacon
+	name = "Маяк призыва Гриндельпуха"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/pet/grindelpuh
+	ckeywhitelist = list("enc1:6iIDvCtxZ7D6SDqt3k32Th-tfYLQv95mHr30L8Z6wvFU2fTXGcjA7A", "enc1:anDQmgGe9cHZGHPRj2M6wC6mHS2NtMmx82Ona68fLI71lfua", "enc1:bdPsdWb4E_x68ASxvUWM815lKqAhNxB5bWBIsp5w4rwHRQs")
+
+/datum/gear/donator/bm/b56_at
+	name = "Hardsuit B56-At"
+	description = "Набор для переделки хардсьюта Службы безопасности или Синего Щита в Hardsuit B56-At."
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/b56_at
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/trauma_team_patch
+	name = "Trauma Team International"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/clothing/accessory/trauma_team_patch
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/dh_18
+	name = "DH-18 Modkit"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/dh_18
+	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
+
+/datum/gear/donator/bm/orbital_hospitaller_mask
+	name = "Orbital Hospitaller's pulse mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_coat
+	name = "Orbital Hospitaller's winter coat"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/wintercoat/bm/donator/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_gloves
+	name = "Orbital Hospitaller's gloves"
+	slot = ITEM_SLOT_GLOVES
+	path = /obj/item/clothing/gloves/color/latex/nitrile/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_hospitaller_cloak
+	name = "Orbital Hospitaller's cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/orbital_hospitaller
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/orbital_crossbow
+	name = "Orbital Crossbow ModKit"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/orbital_crossbow
+	ckeywhitelist = list("pe4henika")
+
+/datum/gear/donator/bm/officer_syndicate_mask
+	name = "Officer Syndicate Mask"
+	slot = ITEM_SLOT_MASK
+	path = /obj/item/clothing/mask/gas/syndicate/officer
+	ckeywhitelist = list("enc1:l-71YgDIigcrRTNWuWsjX9zQhneA_F9aCBBdlX_0ODUyyu6cPicd4w", "enc1:t2-43MdlrCVOnJKKpBNJHbOJCDCczCalqpXY4sUG81qlVnbW", "enc1:NZvDI5C7vZ9QqH2edgRxgNnf39Ac47mmtJ1WwcR6D9qJGfE")
+
+/datum/gear/donator/bm/crimson_circuit
+	name = "Crimson Circuit Suit"
+	slot = ITEM_SLOT_OCLOTHING
+	path = /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
+	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")
+
+/datum/gear/donator/bm/cybersun_officer_cloak
+	name = "Cybersun Officer Cloak"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/cloak/cybersun/civil/officer
+	ckeywhitelist = list("enc1:3v7JnHUthgoR9ZOfAQw5RmMUvLrkm002wHyleLErReakybTNcwbF5Q", "enc1:RCcUFgLpx8dSqmUPoksWLu6VALcVZmaB7FrX0nUiZCMUjJKy", "enc1:ITtYNtuASw_0HXgoFwemYkiIpiW7TNe7YsgeCOop_cwRkjs")
+
+/datum/gear/donator/bm/npc_label_hat
+	name = "NPC label hat"
+	slot = ITEM_SLOT_HEAD
+	path = /obj/item/clothing/head/donator/bm/npc_label_hat
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/black_fox_plush
+	name = "Плюшевый Кицуне"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/toy/plush/bm/black_fox
+	ckeywhitelist = list("kigachan", "dagran")
+	donator_group_id = null

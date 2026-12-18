@@ -43,22 +43,15 @@
  * Is currently only useful for detecting ban evasion attempts.
  */
 /datum/tgui_panel/proc/analyze_telemetry(payload)
+	if(isnull(telemetry_requested_at) || !isnull(telemetry_analyzed_at))
+		return
+	telemetry_analyzed_at = world.time
 	if(world.time > telemetry_requested_at + TGUI_TELEMETRY_RESPONSE_WINDOW)
 		message_admins("[key_name(client)] sent telemetry outside of the allocated time window.")
 		return
-	if(telemetry_analyzed_at)
-		message_admins("[key_name(client)] sent telemetry more than once.")
-		return
-	telemetry_analyzed_at = world.time
-	if(!payload)
-		return
-	telemetry_connections = payload["connections"]
+	telemetry_connections = tgui_telemetry_connections(payload)
 	var/len = length(telemetry_connections)
 	if(len == 0)
-		return
-	if(len > TGUI_TELEMETRY_MAX_CONNECTIONS)
-		message_admins("[key_name(client)] was kicked for sending a huge telemetry payload")
-		qdel(client)
 		return
 	var/list/found
 	for(var/i in 1 to len)
@@ -82,3 +75,18 @@
 			log_admin_private(msg)
 			log_suspicious_login(msg, access_log_mirror = FALSE)
 	// BLUEMOON EDIT END: Telemetry
+
+/// Validate the entire untrusted history before calling world.IsBanned.
+/proc/tgui_telemetry_connections(payload)
+	if(!islist(payload) || !islist(payload["connections"]))
+		return
+	var/list/connections = payload["connections"]
+	if(length(connections) > TGUI_TELEMETRY_MAX_CONNECTIONS)
+		return
+	for(var/list/row as anything in connections)
+		if(!islist(row))
+			return
+		for(var/field in list("ckey", "address", "computer_id"))
+			if(!istext(row[field]) || !length(row[field]) || length(row[field]) > 256)
+				return
+	return connections

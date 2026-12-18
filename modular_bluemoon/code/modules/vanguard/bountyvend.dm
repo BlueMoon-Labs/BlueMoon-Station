@@ -22,6 +22,8 @@
 	и хирургическими инструментами.</div>"
 	. += "<div style='margin-top:4px;'>• <b>[span_red("Штурмовик")]</b> – специалист по убийству всего движущегося; с двумя пистолетами, отлаженных под огонь \
 	по-македонски, набором метательных ножей и подсумком с медикаментами.</div>"
+	. += "<div style='margin-top:4px;'>• <b>[span_blueteamradio("Снайпер")]</b> – прикрывает эскадрон на дальних дистанциях. \
+	Получает винтовку MCR-01 Lance с прицелом, запасную ячейку Advanced и бинокль.</div>"
 
 /obj/item/vanguard_voucher_suit
 	name = "vanguard suit voucher"
@@ -81,6 +83,8 @@
 		new /datum/data/mining_equipment("Ammunitions datadisk",      	/obj/item/disk/ammo_workbench/advanced,                     		1000, 	"Ammo"),
 		new /datum/data/mining_equipment("Empty Vanguard belt",			/obj/item/storage/belt/avangard_belt/empty,							1500,	"Ammo"),
 		new /datum/data/mining_equipment("Military belt",				/obj/item/storage/belt/military/green,								2500,	"Ammo"),
+		new /datum/data/mining_equipment("9mm ammo box",				/obj/item/ammo_box/c9mm,											750,	"Ammo"),
+		new /datum/data/mining_equipment("Empty ammo pouch",			/obj/item/storage/bag/ammo,											1500,	"Ammo"),
 
 		// ============ ОРУЖИЕ БЛИЖНЕГО БОЯ ============
 		new /datum/data/mining_equipment("Combat knife",				/obj/item/kitchen/knife/combat,					        			100,	"Melee"),
@@ -143,15 +147,16 @@
 		new /datum/data/mining_equipment("Illegal technology disk",			/obj/item/disk/tech_disk/illegal,								100000,	"Misc"),
 
 		// ============ ЭЛИТНОЕ СНАРЯЖЕНИЕ =========
-		new /datum/data/mining_equipment("ACR-5m26 spare mag (empty)",		/obj/item/ammo_box/magazine/acr5m30/empty,						2500,		"Elite"),
+		new /datum/data/mining_equipment("WT-550 spare mag (hunting)",		/obj/item/ammo_box/magazine/wt550m9/wthunt,						1000,		"Elite"),
 		new /datum/data/mining_equipment("С-02 Permit",						/obj/item/clothing/accessory/permit/special/c_02,				5000,		"Elite"),
 		new /datum/data/mining_equipment("Budget tactical first aid",		/obj/item/storage/firstaid/tactical/vanguard,					10000,		"Elite"),
-		new /datum/data/mining_equipment("ACR-5m26",						/obj/item/gun/ballistic/automatic/acr5m30/pinvanguard,			20000,		"Elite"),
+		new /datum/data/mining_equipment("WT-550 PDW",						/obj/item/gun/ballistic/automatic/wt550/vanguard,				12000,		"Elite"),
 		new /datum/data/mining_equipment("Department Prototlathe beacon",	/obj/item/choice_beacon/departmental_protholate,				20000,		"Elite"),
-		new /datum/data/mining_equipment("Hoshi modular laser",				/obj/item/gun/energy/modular_laser_rifle/carbine/pinvanguard,	25000,		"Elite"),
+		new /datum/data/mining_equipment("Vanguard AEG",					/obj/item/gun/energy/e_gun/nuclear/vanguard,					25000,		"Elite"),
 		new /datum/data/mining_equipment("Civillian Syndicate ID card",		/obj/item/card/id/syndicate/one_access_copy,					25000,		"Elite"),
 //		new /datum/data/mining_equipment("ERT MOD Suit",					/obj/item/mod/control/pre_equipped/responsory,					50000,		"Elite"),
 //		new /datum/data/mining_equipment("Medbeam Gun",						/obj/item/gun/medbeam,											60000,		"Elite"),
+		new /datum/data/mining_equipment("Civilian Medbeam Gun",			/obj/item/gun/medbeam/weak,										30000,		"Elite"),
 		new /datum/data/mining_equipment("Syndicate Baloon",				/obj/item/toy/syndicateballoon,									1000000,	"Elite"),
 
 	)
@@ -180,7 +185,8 @@
 	var/items = list(
 		"Гренадёр" = image(icon = 'modular_bluemoon/icons/obj/guns/energy.dmi', icon_state = "flashgun"),
 		"Фельдшер" = image(icon = 'icons/obj/stack_objects.dmi', icon_state = "cms"),
-		"Штурмовик" = image(icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi', icon_state = "sauer")
+		"Штурмовик" = image(icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi', icon_state = "sauer"),
+		"Снайпер" = image(icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_gun40x32.dmi', icon_state = "mcr01"),
 	)
 	var/selection = show_radial_menu(redeemer, src, items, require_near = TRUE, tooltips = TRUE)
 	if(!selection || !Adjacent(redeemer) || QDELETED(voucher) || voucher.loc != redeemer)
@@ -212,6 +218,9 @@
 			new /obj/item/clothing/glasses/night(drop_location)
 			new /obj/item/clothing/gloves/color/black(drop_location)
 			new /obj/item/card_sticker/vanguard/shocktrooper(drop_location)
+		if("Снайпер")
+			new /obj/item/storage/secure/briefcase/vanguard/sniper(drop_location)
+			new /obj/item/card_sticker/vanguard/sniper(drop_location)
 	playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE, extrarange = -3)
 	SSblackbox.record_feedback("tally", "vanguard_voucher_redeemed", 1, selection)
 	qdel(voucher)

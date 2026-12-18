@@ -55,6 +55,7 @@ GLOBAL_LIST_EMPTY(ipc_antennas_list)
 	//Genitals and Arousal Lists
 GLOBAL_LIST_EMPTY(genitals_list)
 GLOBAL_LIST_EMPTY(cock_shapes_list)
+GLOBAL_LIST_INIT(cock_sprite_sizes, list(COCK_SPRITE_SIZE_AUTO, "1", "2", "3", "4", "5", "6", "7"))
 GLOBAL_LIST_EMPTY(balls_shapes_list)
 GLOBAL_LIST_EMPTY(butt_shapes_list)
 GLOBAL_LIST_EMPTY(breasts_shapes_list)
@@ -148,6 +149,8 @@ GLOBAL_VAR_INIT(miscreants_allowed, FALSE)
 		L = get_equipped_items()
 	for(var/A in L)
 		var/obj/item/I = A
+		if(astype(I, /obj/item/clothing)?.transparent)
+			continue
 		if(istype(I) && (I.body_parts_covered & GROIN))
 			return FALSE
 	return TRUE
@@ -157,6 +160,8 @@ GLOBAL_VAR_INIT(miscreants_allowed, FALSE)
 		L = get_equipped_items()
 	for(var/A in L)
 		var/obj/item/I = A
+		if(astype(I, /obj/item/clothing)?.transparent)
+			continue
 		if(I.body_parts_covered & CHEST)
 			return FALSE
 	return TRUE

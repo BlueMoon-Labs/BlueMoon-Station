@@ -2,6 +2,7 @@ function getTabOrder(name) {
 	if (name === "Status") return 1;
 	if (name === "MC") return 2;
 	if (name === "Избранное") return 3;
+	if (name === STATPANEL_EMOTES_TAB) name = "Say";
 	return 100 + name.charCodeAt(0);
 }
 
@@ -35,6 +36,11 @@ function createStatusTab(name) {
 		tabBar.insertBefore(btn, spacerEl);
 	} else {
 		tabBar.appendChild(btn);
+	}
+	if (display === "Say" || display === STATPANEL_EMOTES_TAB) {
+		var sayTab = document.getElementById("tab-Say");
+		var emotesTab = document.getElementById("tab-" + STATPANEL_EMOTES_TAB);
+		if (sayTab && emotesTab) sayTab.after(emotesTab);
 	}
 	SendTabToByond(display);
 	spacer.style.height = tabBar.offsetHeight + "px";
@@ -81,14 +87,25 @@ function checkStatusTab() {
 var _tabScrollPositions = {};
 
 function tab_change(tab) {
+	if (tab === State.currentTab) {
+		if (_settingsActive) {
+			_settingsActive = false;
+			renderCurrentTab();
+		}
+		return;
+	}
 	_settingsActive = false;
-	if (tab === State.currentTab) return;
+	if (State.currentTab === STATPANEL_EMOTES_TAB) {
+		finishEmoteDrag();
+		State.emotePanel = null;
+	}
 	if (State.currentTab && statcontent) {
 		_tabScrollPositions[State.currentTab] = statcontent.scrollTop;
 	}
 	var oldBtn = document.getElementById("tab-" + State.currentTab);
 	if (oldBtn) oldBtn.classList.remove("active");
 	State.currentTab = tab;
+	if (tab !== State.turfName) State.lastNonTurfTab = tab;
 	set_byond_tab(tab);
 	var newBtn = document.getElementById("tab-" + tab);
 	if (newBtn) newBtn.classList.add("active");

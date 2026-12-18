@@ -29,6 +29,9 @@
 	dir = 1
 	},
 /obj/structure/table/wood,
+/obj/machinery/recharger{
+	pixel_x = -8
+	},
 /obj/item/gun/energy/laser/musket{
 	pixel_y = 7
 	},
@@ -43,7 +46,8 @@
 "cr" = (
 /obj/item/stack/cannonball/shellball{
 	pixel_x = 13;
-	pixel_y = 11
+	pixel_y = 11;
+	amount = 5
 	},
 /obj/item/stack/cannonball{
 	pixel_x = 9;
@@ -192,7 +196,7 @@
 /area/virtual_domain/fullbright)
 "lF" = (
 /obj/structure/table/wood,
-/obj/item/melee{
+/obj/item/melee/energy/sword/pirate{
 	pixel_y = 10
 	},
 /obj/item/clothing/mask/cigarette/cigar{
@@ -206,6 +210,9 @@
 /turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "lK" = (
+/obj/item/stack/cannonball/shellball{
+	amount = 5
+	},
 /obj/item/stack/cannonball{
 	pixel_x = 7;
 	pixel_y = 8
@@ -226,14 +233,13 @@
 	},
 /area/virtual_domain/fullbright)
 "nb" = (
-/obj/structure/fermenting_barrel{
+/obj/structure/reagent_dispensers/blackpowder{
 	pixel_x = 6;
 	pixel_y = 11
 	},
 /obj/effect/turf_decal/weather/sand{
 	dir = 9
 	},
-/obj/effect/mob_spawn/human/virtual_domain/pirate,
 /turf/open/floor/wood{
 	icon_state = "wood_large"
 	},
@@ -693,7 +699,7 @@
 /turf/open/misc/grass,
 /area/virtual_domain/fullbright)
 "LK" = (
-/obj/structure/fermenting_barrel{
+/obj/structure/reagent_dispensers/blackpowder{
 	pixel_x = -4;
 	pixel_y = 17
 	},
@@ -924,12 +930,15 @@
 /turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "Wu" = (
-/obj/structure/fermenting_barrel{
+/obj/structure/reagent_dispensers/blackpowder{
 	pixel_x = -4;
 	pixel_y = 17
 	},
-/obj/structure/fermenting_barrel{
+/obj/structure/reagent_dispensers/blackpowder{
 	pixel_x = 4
+	},
+/obj/item/stack/cannonball/shellball{
+	amount = 5
 	},
 /obj/item/stack/cannonball/four{
 	pixel_x = -9;
@@ -1020,6 +1029,19 @@
 	pixel_x = 8
 	},
 /turf/open/floor/wood,
+/area/virtual_domain/fullbright)
+"aa" = (
+/obj/effect/mob_spawn/human/virtual_domain/pirate,
+/obj/structure/reagent_dispensers/blackpowder{
+	pixel_x = 6;
+	pixel_y = 11
+	},
+/obj/effect/turf_decal/weather/sand{
+	dir = 9
+	},
+/turf/open/floor/wood{
+	icon_state = "wood_large"
+	},
 /area/virtual_domain/fullbright)
 
 (1,1,1) = {"
@@ -1779,7 +1801,7 @@ BU
 td
 Ul
 Ci
-nb
+aa
 Mf
 gx
 tQ

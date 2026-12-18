@@ -32,6 +32,19 @@
 		return FALSE
 	D.try_infect(src)
 
+/// Bonus to the resistance roll against ordinary viral exposure, in percentage points.
+/mob/living/proc/get_blood_virus_resistance(datum/disease/disease)
+	return 0
+
+/mob/living/carbon/human/get_blood_virus_resistance(datum/disease/disease)
+	if(dna?.blood_type != "A-" && dna?.blood_type != "A+")
+		return 0
+	if(disease.bypasses_immunity || !dna.species?.can_choose_blood_type())
+		return 0
+	if(disease.form == "Virus" || istype(disease, /datum/disease/advance))
+		return BLOOD_TYPE_A_VIRUS_RESISTANCE
+	return 0
+
 
 /mob/living/carbon/ContactContractDisease(datum/disease/D, target_zone)
 	if(!CanContractDisease(D))
@@ -45,7 +58,7 @@
 	var/hands_ch = 35
 	var/feet_ch = 15
 
-	if(prob(15/D.permeability_mod))
+	if(prob(15 / D.permeability_mod + get_blood_virus_resistance(D)))
 		return
 
 	if(satiety>0 && prob(satiety/10)) // positive satiety makes it harder to contract the disease.
@@ -107,7 +120,7 @@
 		D.try_infect(src)
 
 /mob/living/proc/AirborneContractDisease(datum/disease/D, force_spread)
-	if( ((D.spread_flags & DISEASE_SPREAD_AIRBORNE) || force_spread) && prob((50*D.permeability_mod) - 1))
+	if(((D.spread_flags & DISEASE_SPREAD_AIRBORNE) || force_spread) && prob(50 * D.permeability_mod - 1 - get_blood_virus_resistance(D)))
 		ForceContractDisease(D)
 
 /mob/living/carbon/AirborneContractDisease(datum/disease/D, force_spread)

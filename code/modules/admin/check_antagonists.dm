@@ -301,6 +301,8 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 		return
 	if(!usr?.client)
 		return
+	var/client/action_client = usr.client
+	var/datum/admins/action_holder = action_client.holder
 
 	switch(action)
 		if("call_shuttle")
@@ -330,10 +332,14 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 				return
 			if(!SSshuttle.emergency || EMERGENCY_IDLE_OR_RECALLED)
 				return
-			var/timer = tgui_input_number(usr, "Введите новое время до прибытия шаттла (секунды):", "Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft(), round_value = TRUE)
+			var/obj/docking_port/mobile/emergency/shuttle = SSshuttle.emergency
+			var/shuttle_mode = shuttle.mode
+			var/timer = tgui_input_number(usr, "Введите новое время до прибытия шаттла (секунды):", "Edit Shuttle Timeleft", shuttle.timeLeft(), round_value = TRUE)
 			if(isnull(timer) || timer <= 0)
 				return
-			SSshuttle.emergency.setTimer(timer * 10)
+			if(!action_holder?.can_continue_admin_action(action_client, R_SERVER) || QDELETED(shuttle) || SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode)
+				return
+			shuttle.setTimer(timer * 10)
 			log_admin("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.")
 			minor_announce("Шаттл эвакуации прибудет через [round(timer / 60)] минут.")
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the Emergency Shuttle's timeleft to [timer] seconds.</span>")
@@ -361,6 +367,8 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 			var/timer = tgui_input_number(usr, "Новый максимум времени появления антагониста (минут):", "Midround Antag Time Limit", CONFIG_GET(number/midround_antag_time_check), round_value = TRUE)
 			if(isnull(timer) || timer <= 0)
 				return
+			if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+				return
 			CONFIG_SET(number/midround_antag_time_check, timer)
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the maximum midround antagonist time to [timer] minutes.</span>")
 			return TRUE
@@ -370,6 +378,8 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 				return
 			var/ratio = tgui_input_number(usr, "Необходимый процент живого экипажа:", "Midround Antag Life Limit", CONFIG_GET(number/midround_antag_life_check) * 100, max_value = 100, min_value = 1, round_value = TRUE)
 			if(isnull(ratio) || !ratio)
+				return
+			if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 				return
 			CONFIG_SET(number/midround_antag_life_check, ratio / 100)
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] edited the midround antagonist living crew ratio to [ratio]% alive.</span>")
@@ -385,13 +395,16 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 		if("delay_round_end")
 			if(!check_rights(R_SERVER))
 				return
-			if(!SSticker.delay_end)
-				SSticker.admin_delay_notice = tgui_input_text(usr, "Причина задержки конца раунда:", "Round Delay Reason", multiline = TRUE)
-				if(isnull(SSticker.admin_delay_notice))
+			var/was_delayed = SSticker.delay_end
+			var/delay_revision = SSticker.delay_end_revision
+			var/delay_notice
+			if(!was_delayed)
+				delay_notice = tgui_input_text(usr, "Причина задержки конца раунда:", "Round Delay Reason", multiline = TRUE)
+				if(isnull(delay_notice))
 					return
-			else
-				SSticker.admin_delay_notice = null
-			SSticker.delay_end = !SSticker.delay_end
+			if(!action_holder?.can_continue_admin_action(action_client, R_SERVER) || !SSticker.round_end_delay_current(was_delayed, delay_revision))
+				return
+			SSticker.set_round_end_delay(!was_delayed, delay_notice)
 			var/reason = SSticker.delay_end ? "for reason: [SSticker.admin_delay_notice]" : "."
 			var/msg = "[SSticker.delay_end ? "delayed" : "undelayed"] the round end [reason]"
 			log_admin("[key_name(usr)] [msg]")
@@ -406,7 +419,11 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] is considering ending the round.</span>")
 			if(tgui_alert(usr, "Это завершит раунд. Вы УВЕРЕНЫ?", "Подтверждение", list("Да", "Нет")) != "Да")
 				return
+			if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
+				return
 			if(tgui_alert(usr, "Окончательное подтверждение: завершить раунд СЕЙЧАС?", "Подтверждение", list("Да", "Нет")) != "Да")
+				return
+			if(!action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 				return
 			message_admins("<span class='adminnotice'>[key_name_admin(usr)] has ended the round.</span>")
 			log_admin("[key_name(usr)] ended the round.")

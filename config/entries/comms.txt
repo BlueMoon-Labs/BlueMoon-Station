@@ -14,5 +14,8 @@
 ## Leaving this commented will allow all messages through, regardless of network.
 #CROSS_COMMS_NETWORK default_network
 
-## CITADEL CONFIG: List of cross server URLs, same as CROSS_SERVER, to send bunker override messages for
-## Format is the same as CROSS_SERVER.
+## Servers to receive outgoing panic bunker override requests. Use + for spaces in names.
+#CROSS_SERVER_BUNKER_OVERRIDE Other+Server byond://127.0.0.1:2506
+
+## Accept incoming bunker override requests authenticated with COMMS_KEY.
+#ALLOW_CROSS_SERVER_BUNKER_OVERRIDE 0

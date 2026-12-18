@@ -1,0 +1,239 @@
+/**
+ * Раскладка окна настроек чата: колонка вкладок, сетка
+ * «галка или подпись - её параметры», плашки слов подсветки.
+ */
+
+.SettingsPanel__tabs {
+  flex-shrink: 0;
+  width: 8.5em;
+}
+
+.SettingsPanel__tabs .Tabs__Tab {
+  white-space: normal;
+}
+
+// Длинные подписи и списки шириной 12em не раздвигают узкую панель:
+// список сжимается, а не уезжает за край.
+.SettingsPanel__content .LabeledList .Dropdown__control {
+  max-width: 100%;
+}
+
+.SettingsPanel__content {
+  container-type: inline-size;
+}
+
+// На узкой панели длинные подписи переносятся, а не раздвигают её.
+@container (max-width: 30em) {
+  .LabeledList__label {
+    white-space: normal;
+  }
+}
+
+// Две колонки: слева галка или подпись, справа её параметры. Подписи
+// и поля всех строк выровнены, узкая панель переносит кнопки внутри
+// правой колонки, а не всю строку.
+.SettingsGrid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35em 0.75em;
+  align-items: center;
+}
+
+.SettingsGrid > .Button {
+  justify-self: start;
+  margin-right: 0;
+}
+
+.SettingsGrid__wide {
+  grid-column: 1 / -1;
+}
+
+.SettingsGrid__label {
+  align-self: start;
+  padding-top: 0.3em;
+  opacity: 0.7;
+}
+
+// Параметр галки над ним: под текстом галки, а не под квадратиком.
+.SettingsGrid__label--sub {
+  padding-left: 1.75em;
+}
+
+.SettingsGrid__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em;
+  min-width: 0;
+}
+
+.SettingsGrid__control > .Button {
+  margin: 0;
+}
+
+.SettingsGrid__hint {
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.SettingsNote {
+  opacity: 0.75;
+  line-height: 1.35;
+}
+
+// Набор подсветки: галка и цвет слева, слова и их опции в одной
+// колонке, кнопки порядка справа.
+.HighlightSet {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0 0.5em;
+  padding: 0.4em 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.HighlightSet:first-of-type {
+  border-top: 0;
+}
+
+.HighlightSet--off .HighlightSet__body {
+  opacity: 0.55;
+}
+
+.HighlightSet__side {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  align-self: start;
+  padding-top: 1px;
+}
+
+.HighlightSet__side > .Button,
+.HighlightSet__actions > .Button {
+  margin: 0;
+}
+
+.HighlightSet__actions {
+  display: flex;
+  gap: 2px;
+  align-self: start;
+}
+
+.TermEditor__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25em;
+  margin-top: 0.25em;
+}
+
+.TermEditor__footer > .Button {
+  margin: 0;
+}
+
+.TermEditor__footer > .TermEditor__count {
+  margin-left: auto;
+}
+
+.TermEditor .TermEditor__field.Input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  min-height: 1.8em;
+  margin-right: 0;
+  padding: 2px 3px;
+  line-height: 1.4;
+  cursor: text;
+}
+
+.TermEditor .TermEditor__field--over.Input {
+  border-color: #db2828;
+}
+
+.TermEditor__term {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 3px;
+  border-left: 3px solid var(--term-color, rgba(128, 128, 128, 0.8));
+  background-color: rgba(128, 128, 128, 0.2);
+  // Цвет набора лёгкой заливкой: читается и в светлой, и в тёмной теме.
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--term-color, transparent) 22%, transparent),
+    color-mix(in srgb, var(--term-color, transparent) 22%, transparent));
+  white-space: nowrap;
+}
+
+.TermEditor__term--short {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.TermEditor__text {
+  padding: 0 0.3em 0 0.35em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.TermEditor__remove {
+  padding: 0 0.35em;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.TermEditor__remove:hover {
+  opacity: 1;
+  color: #db2828;
+}
+
+.TermEditor__input {
+  flex: 1 0 3em;
+  min-width: 3em;
+  border: 0;
+  outline: 0;
+  padding: 0 0.2em;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+}
+
+.TermEditor__input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.TermEditor__count {
+  font-size: 0.85em;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.TermEditor__count--over {
+  opacity: 1;
+  color: #db2828;
+}
+
+// Цвет, начертание, размер и анимация стиля текста: ровная сетка,
+// на узкой панели два на два, а не лесенкой.
+.SettingsStyleControls {
+  display: grid;
+  grid-template-columns: max-content minmax(6em, 1fr) 5.5em minmax(6em, 1fr);
+  gap: 0.25em 0.5em;
+  align-items: center;
+}
+
+@container (max-width: 34em) {
+  .SettingsStyleControls {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
+
+.SettingsStyleControls .Dropdown__control,
+.SettingsStyleControls .NumberInput {
+  margin-right: 0;
+}

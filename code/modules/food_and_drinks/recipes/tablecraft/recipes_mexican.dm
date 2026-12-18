@@ -22,6 +22,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/enchiladas
+	cooking_method = COOK_OVEN
 	name = "Enchiladas"
 	reqs = list(
 		/obj/item/reagent_containers/food/snacks/meat/cutlet = 2,
@@ -73,6 +74,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/nachos
+	cooking_method = COOK_FRYER
 	name ="Nachos"
 	reqs = list(
 		/datum/reagent/consumable/sodiumchloride = 1,
@@ -82,6 +84,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/cheesynachos
+	cooking_method = COOK_FRYER
 	name ="Cheesy nachos"
 	reqs = list(
 		/datum/reagent/consumable/sodiumchloride = 1,
@@ -92,6 +95,7 @@
 	subcategory = CAT_MEXICAN
 
 /datum/crafting_recipe/food/cubannachos
+	cooking_method = COOK_FRYER
 	name ="Cuban nachos"
 	reqs = list(
 		/datum/reagent/consumable/ketchup = 5,

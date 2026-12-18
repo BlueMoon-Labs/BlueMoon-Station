@@ -71132,7 +71132,7 @@
 /area/science/storage)
 "iQk" = (
 /obj/effect/turf_decal/tile/dark/diagonal_centre,
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -87206,7 +87206,7 @@
 /obj/item/reagent_containers/blood/BMinus,
 /obj/item/reagent_containers/blood/APlus,
 /obj/item/reagent_containers/blood/AMinus,
-/obj/item/reagent_containers/blood/lizard,
+/obj/item/reagent_containers/blood/ABPlus,
 /obj/item/reagent_containers/blood{
 	name = "blood pack - LE";
 	labelled = 1;
@@ -115195,35 +115195,6 @@
 	dir = 1
 	},
 /obj/structure/safe/floor/syndi/armory,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/storage/firstaid/brute,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/regular,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/rglass/fifty,
 /turf/open/floor/plasteel/dark/textured,
 /area/ai_monitored/security/armory)
 "osg" = (
@@ -160919,7 +160890,7 @@
 /area/cargo/lobby)
 "tWU" = (
 /obj/effect/turf_decal/tile/dark/diagonal_centre,
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/white/smooth/diagonal,
 /area/service/kitchen)
 "tXb" = (
@@ -326029,3 +326000,4 @@ kpy
 kpy
 kpy
 "}
+

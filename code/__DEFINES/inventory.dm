@@ -54,15 +54,17 @@
 /// Wrist slot
 #define ITEM_SLOT_WRISTS (1<<22)
 // -- End edit --
-/// Handcuff slot
-#define ITEM_SLOT_HANDCUFFED (1<<23)
+/// Top and bra slot, worn underneath shirts. Keep wearable slots within DM's 24-bit masks.
+#define ITEM_SLOT_TOP (1<<23)
 /// Legcuff slot (bolas, beartraps)
 #define ITEM_SLOT_LEGCUFFED (1<<24)
 /// To attach to a jumpsuit
 #define ITEM_SLOT_ACCESSORY (1<<25)
+/// Handcuff slot ID, compared directly rather than used in slot_flags. Do not bit-shift beyond bit 23.
+#define ITEM_SLOT_HANDCUFFED (2**26)
 
 /// Total amount of slots
-#define SLOTS_AMT 26 // Keep this up to date!
+#define SLOTS_AMT 27 // Keep this up to date!
 
 //SLOT GROUP HELPERS
 #define ITEM_SLOT_POCKETS (ITEM_SLOT_LPOCKET|ITEM_SLOT_RPOCKET)
@@ -194,6 +196,7 @@ GLOBAL_LIST_INIT(detective_vest_allowed, typecacheof(list(
 	/obj/item/taperecorder,
 	/obj/item/gun/ballistic,
 	/obj/item/gun/energy,
+	/obj/item/gun/microfusion,
 	/obj/item/lighter,
 	/obj/item/melee/baton,
 	/obj/item/electrostaff,
@@ -211,6 +214,7 @@ GLOBAL_LIST_INIT(security_vest_allowed, typecacheof(list(
 	/obj/item/flashlight,
 	/obj/item/gun/ballistic,
 	/obj/item/gun/energy,
+	/obj/item/gun/microfusion,
 	/obj/item/kitchen/knife/combat,
 	/obj/item/melee/baton,
 	/obj/item/melee/classic_baton/telescopic,
@@ -230,6 +234,7 @@ GLOBAL_LIST_INIT(security_wintercoat_allowed, typecacheof(list(
 	/obj/item/storage/fancy/cigarettes,
 	/obj/item/gun/ballistic,
 	/obj/item/gun/energy,
+	/obj/item/gun/microfusion,
 	/obj/item/electrostaff,
 	/obj/item/lighter,
 	/obj/item/melee/baton,

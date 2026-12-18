@@ -1,2 +1,5 @@
+## Chance, in percent, for a random plushie to use the custom plushie pool.
+#SNOWFLAKE_PLUSHIE_PROB 50
+
 # EXAMPLE
 # SNOWFLAKE_PLUSHIES example {"name":"example","desc":"thanks, coders.","icon_state":"","attack_verb":["thumped","whomped","bumped"],"squeak_override":{"sound/weapons/magout.ogg":1}}

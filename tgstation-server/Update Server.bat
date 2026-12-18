@@ -53,6 +53,18 @@ call bin\findab.bat
 
 call bin\copyfromgit.bat
 
+echo Updating jukebox metadata...
+pushd gamecode\%AB%
+if exist tools\jukebox_metadata\analyzer.py (
+	if exist tools\bootstrap\python.bat (
+		call tools\bootstrap\python.bat tools\jukebox_metadata\analyzer.py --update
+	) else (
+		python tools\jukebox_metadata\analyzer.py --update
+	)
+	if errorlevel 1 echo WARNING: jukebox metadata update failed; using existing metadata.
+)
+popd
+
 
 
 if not defined PUSHCHANGELOGTOGIT (

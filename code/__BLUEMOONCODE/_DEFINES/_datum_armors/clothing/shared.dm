@@ -1,41 +1,54 @@
 /datum/armor/cbrn
-	melee = 5
-	bullet = 0
-	laser = 5
-	energy = 5
-	bomb = 0
+	melee = 15
+	bullet = 15
+	laser = 15
+	energy = 15
+	bomb = 25
 	bio = 100
 	rad = 100
-	fire = 40
+	fire = 50
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
 
 /datum/armor/cbrn_engineering
-	melee = 5
-	bullet = 0
-	laser = 5
-	energy = 5
-	bomb = 0
+	melee = 15
+	bullet = 15
+	laser = 15
+	energy = 15
+	bomb = 25
 	bio = 100
 	rad = 100
 	fire = 100
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
 
-/datum/armor/cbrn_mopp
-	melee = 10
-	bullet = 0
-	laser = 10
-	energy = 10
-	bomb = 10
+/datum/armor/suit_mopp
+	melee = 35
+	bullet = 35
+	laser = 35
+	energy = 25
+	bomb = 25
 	bio = 100
 	rad = 100
-	fire = 40
+	fire = 50
 	acid = 100
 	magic = 0
-	wound = 0
+	wound = 25
+
+/datum/armor/suit_advance
+	melee = 45
+	bullet = 35
+	laser = 50
+	energy = 50
+	bomb = 50
+	bio = 100
+	rad = 100
+	fire = 100
+	acid = 100
+	magic = 0
+	wound = 50
 
 /datum/armor/centcom_winter
 	melee = 40
@@ -103,16 +116,16 @@
 	wound = 0
 
 /datum/armor/cult_berserker
-	melee = -50
-	bullet = -50
-	laser = -50
-	energy = -50
-	bomb = -50
-	bio = -50
-	rad = -50
-	fire = 0
-	acid = 0
-	magic = 0
+	melee = 0
+	bullet = 0
+	laser = 0
+	energy = 0
+	bomb = 0
+	bio = 0
+	rad = 0
+	fire = 100
+	acid = 100
+	magic = 75
 	wound = 0
 
 /datum/armor/cult_shield
@@ -121,12 +134,12 @@
 	laser = 50
 	energy = 50
 	bomb = 50
-	bio = 100
-	rad = 100
+	bio = 50
+	rad = 50
 	fire = 100
 	acid = 100
 	magic = 75
-	wound = 0
+	wound = 75
 
 /datum/armor/bio100
 	melee = 0
@@ -246,17 +259,17 @@
 	wound = 0
 
 /datum/armor/cultrobes
-	melee = 40
+	melee = 30
 	bullet = 30
-	laser = 40
-	energy = 20
-	bomb = 65
-	bio = 10
+	laser = 30
+	energy = 25
+	bomb = 50
+	bio = 25
 	rad = 0
-	fire = 10
-	acid = 10
-	magic = 0
-	wound = 0
+	fire = 50
+	acid = 50
+	magic = 25
+	wound = 25
 
 /datum/armor/fire
 	melee = 15
@@ -268,32 +281,6 @@
 	rad = 20
 	fire = 100
 	acid = 50
-	magic = 0
-	wound = 0
-
-/datum/armor/cargo
-	melee = 5
-	bullet = 5
-	laser = 5
-	energy = 5
-	bomb = 10
-	bio = 100
-	rad = 100
-	fire = 100
-	acid = 100
-	magic = 0
-	wound = 0
-
-/datum/armor/science
-	melee = 5
-	bullet = 0
-	laser = 5
-	energy = 5
-	bomb = 20
-	bio = 100
-	rad = 100
-	fire = 40
-	acid = 100
 	magic = 0
 	wound = 0
 
@@ -376,9 +363,9 @@
 	wound = 0
 
 /datum/armor/military
-	melee = 20
-	bullet = 40
-	laser = 40
+	melee = 30
+	bullet = 60
+	laser = 60
 	energy = 50
 	bomb = 25
 	bio = 0

@@ -28,7 +28,7 @@ SUBSYSTEM_DEF(security_level)
 		return null
 	return emergency_shuttle
 
-/datum/controller/subsystem/security_level/proc/set_level(new_level, secret_variant_override, bypass_keycard_lock = FALSE)
+/datum/controller/subsystem/security_level/proc/set_level(new_level, secret_variant_override, bypass_keycard_lock = FALSE, silent_delta = FALSE) // Bluemoon EDIT
 	if(!isnum(new_level))
 		new_level = SECLEVEL2NUM(new_level)
 
@@ -212,7 +212,7 @@ SUBSYSTEM_DEF(security_level)
 
 			if(SEC_LEVEL_DELTA)
 				set_stationwide_emergency_lighting()
-				addtimer(CALLBACK(src, PROC_REF(delta_process), secret_variant_override), 10 SECONDS)
+				addtimer(CALLBACK(src, PROC_REF(delta_process), secret_variant_override, silent_delta), 10 SECONDS) // Bluemoon EDIT
 				SSblackbox.record_feedback("tally", "security_level_changes", 1, NUM2SECLEVEL(GLOB.security_level))
 
 		SEND_SIGNAL(src, COMSIG_SECURITY_LEVEL_CHANGED, new_level)
@@ -362,19 +362,19 @@ SUBSYSTEM_DEF(security_level)
 	if(C)
 		C.post_status("alert", "epsilonalert")
 
-/datum/controller/subsystem/security_level/proc/delta_process(secret_variant_override)
+/datum/controller/subsystem/security_level/proc/delta_process(secret_variant_override, silent = FALSE) // Bluemoon EDIT
 	GLOB.security_level = SEC_LEVEL_DELTA
 	SSmarket?.station_event("delta_alert")
 	SEND_SIGNAL(SSsecurity_level, COMSIG_SECURITY_LEVEL_CHANGED)
-	announce_security_level_change(SEC_LEVEL_DELTA, CONFIG_GET(string/alert_delta), TRUE)
+	// Bluemoon EDIT START
+	if(!silent)
+		announce_security_level_change(SEC_LEVEL_DELTA, CONFIG_GET(string/alert_delta), TRUE)
 	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
 	var/use_secret = pick_secret_alert_variant(secret_variant_override)
-	if(use_secret)
-		C?.post_status("alert", "deltaalert_secret")
-		sound_to_playing_players('sound/misc/alerts/delta_secret.ogg', sound_id = "announcements")
-	else
-		C?.post_status("alert", "deltaalert")
-		sound_to_playing_players('sound/misc/alerts/delta.ogg', sound_id = "announcements")
+	C?.post_status("alert", use_secret ? "deltaalert_secret" : "deltaalert")
+	if(!silent)
+		sound_to_playing_players(use_secret ? 'sound/misc/alerts/delta_secret.ogg' : 'sound/misc/alerts/delta.ogg', sound_id = "announcements")
+	// Bluemoon EDIT END
 
 	SSnightshift.check_nightshift()
 	for(var/obj/machinery/firealarm/FA in GLOB.machines)

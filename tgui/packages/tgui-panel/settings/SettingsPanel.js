@@ -7,19 +7,24 @@
 import { toFixed } from 'common/math';
 import { useDispatch, useSelector } from 'common/redux';
 import { useState } from 'react';
-import { Box, Button, ColorPicker, Divider, Dropdown, Flex, Icon, Input, LabeledList, NumberInput, Section, Stack, Tabs, TextArea, Tooltip } from 'tgui/components';
+import { Box, Button, ColorPicker, Divider, Dropdown, Icon, Input, LabeledList, NoticeBox, NumberInput, Section, Stack, Tabs, TextArea, Tooltip } from 'tgui/components';
 
 import { ChatPageSettings } from '../chat';
 import { clearChat, rebuildChat, saveChatToDisk } from '../chat/actions';
+import { PANEL_STATE_MAX_BYTES } from '../serverState';
 import { THEMES } from '../themes';
 import { changeSettingsTab, updateSettings } from './actions';
 import { decodeAppearance, encodeAppearance } from './appearanceCode';
+import { AppearancePresets } from './AppearancePresets';
 import { ChatPreview } from './ChatPreview';
 import { CHAT_ANIM_SPEEDS, CHAT_ANIMATIONS, CHAT_BG_ANIMATIONS, CHAT_STYLES, FONTS, MESSAGE_LIMITS, MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLE_FONTS, MESSAGE_STYLES, SETTINGS_TABS, TEXT_GLOW_OPTIONS, TIME_DIVIDER_INTERVALS, TIMESTAMP_FORMATS } from './constants';
-import { selectActiveTab, selectSettings } from './selectors';
+import { selectActiveTab, selectServerSaveError, selectSettings } from './selectors';
 import { SettingsChannels } from './SettingsChannels';
+import { SettingsCombine } from './SettingsCombine';
 import { SettingsEffects } from './SettingsEffects';
+import { SettingsFilters } from './SettingsFilters';
 import { SettingsRadioJobs } from './SettingsRadioJobs';
+import { addPresetFromCode, readPresets } from './userPresets';
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
@@ -133,12 +138,26 @@ export const ColorInput = (props) => {
   );
 };
 
+const ServerSaveError = () => {
+  const size = useSelector(selectServerSaveError);
+  if (!size) {
+    return null;
+  }
+  return (
+    <NoticeBox danger mb={1}>
+      Настройки чата не сохранились на сервере: слишком много данных
+      {' '}- {size} из {PANEL_STATE_MAX_BYTES} байт. Удалите лишние пресеты,
+      наборы подсветки или вкладки.
+    </NoticeBox>
+  );
+};
+
 export const SettingsPanel = (props) => {
   const activeTab = useSelector(selectActiveTab);
   const dispatch = useDispatch();
   return (
     <Stack fill>
-      <Stack.Item overflowY="auto" maxWidth="9em">
+      <Stack.Item className="SettingsPanel__tabs" overflowY="auto">
         <Section fitted fill>
           <Tabs vertical>
             {SETTINGS_TABS.map(tab => (
@@ -156,11 +175,16 @@ export const SettingsPanel = (props) => {
       </Stack.Item>
       <Stack.Item
         key={activeTab}
+        className="SettingsPanel__content"
         grow={1}
         basis={0}
         overflowY="auto">
+        <ServerSaveError />
         {activeTab === 'general' && (
           <SettingsGeneral />
+        )}
+        {activeTab === 'filters' && (
+          <SettingsFilters />
         )}
         {activeTab === 'appearance' && (
           <SettingsAppearance />
@@ -188,11 +212,6 @@ export const SettingsGeneral = (props) => {
     fontFamily,
     fontSize,
     lineHeight,
-    highlightText,
-    highlightColor,
-    highlightSoundEnabled,
-    matchWord,
-    matchCase,
     enableTimestamps,
     timestampFormat,
     enableTimeDividers,
@@ -209,21 +228,23 @@ export const SettingsGeneral = (props) => {
   const selectedLimit = MESSAGE_LIMITS.find(
     l => l.id === visibleMessageLimit) || MESSAGE_LIMITS.at(-1);
   return (
-    <Section>
-      <LabeledList>
-        <LabeledList.Item label="Тема">
-          <Dropdown
-            selected={theme}
-            options={THEMES}
-            onSelected={value => dispatch(updateSettings({
-              theme: value,
-            }))} />
-        </LabeledList.Item>
-        <LabeledList.Item label="Шрифт">
-          <Stack inline align="baseline">
-            <Stack.Item>
+    <>
+      <Section title="Вид">
+        <LabeledList>
+          <LabeledList.Item label="Тема">
+            <Dropdown
+              width="12em"
+              selected={theme}
+              options={THEMES}
+              onSelected={value => dispatch(updateSettings({
+                theme: value,
+              }))} />
+          </LabeledList.Item>
+          <LabeledList.Item label="Шрифт">
+            <Box className="SettingsGrid__control">
               {!freeFont && (
                 <Dropdown
+                  width="12em"
                   selected={fontFamily}
                   options={FONTS}
                   onSelected={value => dispatch(updateSettings({
@@ -231,131 +252,84 @@ export const SettingsGeneral = (props) => {
                   }))} />
               ) || (
                 <Input
+                  width="12em"
                   value={fontFamily}
                   onChange={(e, value) => dispatch(updateSettings({
                     fontFamily: value,
                   }))}
                 />
               )}
-            </Stack.Item>
-            <Stack.Item>
               <Button
-                content="Свой шрифт"
-                icon={freeFont? "lock-open" : "lock"}
-                color={freeFont? "good" : "bad"}
-                ml={1}
-                onClick={() => {
-                  setFreeFont(!freeFont);
-                }}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledList.Item>
-        <LabeledList.Item label="Размер шрифта">
-          <NumberInput
-            width="4em"
-            step={1}
-            stepPixelSize={10}
-            minValue={8}
-            maxValue={32}
-            value={fontSize}
-            unit="px"
-            format={value => toFixed(value)}
-            onChange={(e, value) => dispatch(updateSettings({
-              fontSize: value,
-            }))} />
-        </LabeledList.Item>
-        <LabeledList.Item label="Высота строки">
-          <NumberInput
-            width="4em"
-            step={0.01}
-            stepPixelSize={2}
-            minValue={0.8}
-            maxValue={5}
-            value={lineHeight}
-            format={value => toFixed(value, 2)}
-            onDrag={(e, value) => dispatch(updateSettings({
-              lineHeight: value,
-            }))} />
-        </LabeledList.Item>
-        <LabeledList.Item label="Лимит чата">
-          <Tooltip
-            content={'Сколько последних сообщений держать на экране.'
-              + ' Если чат тормозит, поставьте меньше.'}>
-            <Dropdown
-              selected={selectedLimit.name}
-              options={MESSAGE_LIMITS.map(l => l.name)}
-              onSelected={value => dispatch(updateSettings({
-                visibleMessageLimit: MESSAGE_LIMITS.find(
-                  l => l.name === value).id,
+                icon={freeFont ? 'list' : 'pen'}
+                selected={freeFont}
+                tooltip={freeFont
+                  ? 'Вернуться к списку шрифтов'
+                  : 'Вписать любой шрифт, установленный у вас'}
+                onClick={() => setFreeFont(!freeFont)}>
+                Свой
+              </Button>
+            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="Размер шрифта">
+            <NumberInput
+              width="4em"
+              step={1}
+              stepPixelSize={10}
+              minValue={8}
+              maxValue={32}
+              value={fontSize}
+              unit="px"
+              format={value => toFixed(value)}
+              onChange={(e, value) => dispatch(updateSettings({
+                fontSize: value,
               }))} />
-          </Tooltip>
-        </LabeledList.Item>
-      </LabeledList>
-      <Divider />
-      <Box>
-        <Flex mb={1} color="label" align="baseline">
-          <Flex.Item grow={1}>
-            Подсветка текста (через запятую):
-          </Flex.Item>
-          <Flex.Item shrink={0}>
-            <ColorInput
-              value={highlightColor}
-              defaultColor="#ffdd44"
-              placeholder="#ffdd44"
-              onChange={v => dispatch(updateSettings({
-                highlightColor: v,
-              }))}
-            />
-          </Flex.Item>
-        </Flex>
-        <TextArea
-          height="3em"
-          scrollbar
-          value={highlightText}
-          onInput={(e, value) => dispatch(updateSettings({
-            highlightText: value,
-          }))} />
-        <Button.Checkbox
-          checked={highlightSoundEnabled}
-          onClick={() => dispatch(updateSettings({
-            highlightSoundEnabled: !highlightSoundEnabled,
-          }))}>
-          Звук при подсветке
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={matchWord}
-          tooltipPosition="bottom-start"
-          tooltip="Не совместимо с пунктуацией."
-          onClick={() => dispatch(updateSettings({
-            matchWord: !matchWord,
-          }))}>
-          Целое слово
-        </Button.Checkbox>
-        <Button.Checkbox
-          checked={matchCase}
-          onClick={() => dispatch(updateSettings({
-            matchCase: !matchCase,
-          }))}>
-          Учитывать регистр
-        </Button.Checkbox>
-      </Box>
-      <Divider />
-      <Button.Checkbox
-        checked={enableTimestamps}
-        onClick={() => {
-          dispatch(updateSettings({
-            enableTimestamps: !enableTimestamps,
-          }));
-          dispatch(rebuildChat());
-        }}>
-        Время сообщений
-      </Button.Checkbox>
-      {enableTimestamps && (
-        <Box ml={2.5} mb={0.5}>
-          <LabeledList>
-            <LabeledList.Item label="Формат">
+          </LabeledList.Item>
+          <LabeledList.Item label="Высота строки">
+            <NumberInput
+              width="4em"
+              step={0.01}
+              stepPixelSize={2}
+              minValue={0.8}
+              maxValue={5}
+              value={lineHeight}
+              format={value => toFixed(value, 2)}
+              onDrag={(e, value) => dispatch(updateSettings({
+                lineHeight: value,
+              }))} />
+          </LabeledList.Item>
+          <LabeledList.Item label="Лимит чата">
+            <Tooltip
+              content={'Сколько последних сообщений держать на экране.'
+                + ' Если чат тормозит, поставьте меньше.'}>
               <Dropdown
+                width="12em"
+                selected={selectedLimit.name}
+                options={MESSAGE_LIMITS.map(l => l.name)}
+                onSelected={value => dispatch(updateSettings({
+                  visibleMessageLimit: MESSAGE_LIMITS.find(
+                    l => l.name === value).id,
+                }))} />
+            </Tooltip>
+          </LabeledList.Item>
+        </LabeledList>
+      </Section>
+      <Section title="Время">
+        <div className="SettingsGrid">
+          <Button.Checkbox
+            checked={enableTimestamps}
+            tooltip="Время прихода перед каждым сообщением."
+            onClick={() => {
+              dispatch(updateSettings({
+                enableTimestamps: !enableTimestamps,
+              }));
+              dispatch(rebuildChat());
+            }}>
+            Время сообщений
+          </Button.Checkbox>
+          <div className="SettingsGrid__control">
+            {enableTimestamps && (
+              <Dropdown
+                width="8em"
                 selected={selectedTsFormat?.name
                   || TIMESTAMP_FORMATS[0].name}
                 options={TIMESTAMP_FORMATS.map(f => f.name)}
@@ -368,25 +342,23 @@ export const SettingsGeneral = (props) => {
                   dispatch(rebuildChat());
                 }}
               />
-            </LabeledList.Item>
-          </LabeledList>
-        </Box>
-      )}
-      <Button.Checkbox
-        checked={enableTimeDividers}
-        onClick={() => {
-          dispatch(updateSettings({
-            enableTimeDividers: !enableTimeDividers,
-          }));
-          dispatch(rebuildChat());
-        }}>
-        Разделители по времени
-      </Button.Checkbox>
-      {enableTimeDividers && (
-        <Box ml={2.5} mb={0.5}>
-          <LabeledList>
-            <LabeledList.Item label="Интервал">
+            )}
+          </div>
+          <Button.Checkbox
+            checked={enableTimeDividers}
+            tooltip="Строка со временем между сообщениями через заданный промежуток."
+            onClick={() => {
+              dispatch(updateSettings({
+                enableTimeDividers: !enableTimeDividers,
+              }));
+              dispatch(rebuildChat());
+            }}>
+            Разделители по времени
+          </Button.Checkbox>
+          <div className="SettingsGrid__control">
+            {enableTimeDividers && (
               <Dropdown
+                width="8em"
                 selected={selectedDivInterval?.name
                   || TIME_DIVIDER_INTERVALS[1].name}
                 options={TIME_DIVIDER_INTERVALS.map(i => i.name)}
@@ -399,48 +371,48 @@ export const SettingsGeneral = (props) => {
                   dispatch(rebuildChat());
                 }}
               />
-            </LabeledList.Item>
-          </LabeledList>
-        </Box>
-      )}
-      <Button.Checkbox
-        checked={newMessagesMarker !== false}
-        tooltipPosition="bottom-start"
-        tooltip={'Пока вы читаете историю выше, первое пришедшее'
-          + ' сообщение отделяется линией, а на кнопке прокрутки'
-          + ' вниз виден счётчик новых.'}
-        onClick={() => dispatch(updateSettings({
-          newMessagesMarker: newMessagesMarker === false,
-        }))}>
-        Отмечать новые сообщения
-      </Button.Checkbox>
-      <Divider />
+            )}
+          </div>
+          <Button.Checkbox
+            className="SettingsGrid__wide"
+            checked={newMessagesMarker !== false}
+            tooltipPosition="bottom-start"
+            tooltip={'Пока вы читаете историю выше, первое пришедшее'
+              + ' сообщение отделяется линией, а на кнопке прокрутки'
+              + ' вниз виден счётчик новых.'}
+            onClick={() => dispatch(updateSettings({
+              newMessagesMarker: newMessagesMarker === false,
+            }))}>
+            Отмечать новые сообщения
+          </Button.Checkbox>
+        </div>
+      </Section>
+      <SettingsCombine />
       <SettingsRadioJobs />
-      <Divider />
-      <Box>
-        <Button
-          icon="check"
-          onClick={() => dispatch(rebuildChat())}>
-          Применить
-        </Button>
-        <Box inline fontSize="0.9em" ml={1} color="label">
-          Может подвесить чат на некоторое время.
+      <Section title="История чата">
+        <Box className="SettingsGrid__control">
+          <Button
+            icon="sync"
+            tooltip={'Перерисовать чат с текущими настройками.'
+              + ' Может подвесить чат на некоторое время.'}
+            onClick={() => dispatch(rebuildChat())}>
+            Применить
+          </Button>
+          <Button
+            icon="save"
+            onClick={() => dispatch(saveChatToDisk())}>
+            Сохранить лог чата
+          </Button>
+          <Button.Confirm
+            icon="trash"
+            content="Очистить чат"
+            confirmContent="Точно очистить?"
+            tooltip={'Убирает все сообщения из чата и сохранённой истории,'
+              + ' после перезахода они не вернутся.'}
+            onClick={() => dispatch(clearChat())} />
         </Box>
-      </Box>
-      <Divider />
-      <Button
-        icon="save"
-        onClick={() => dispatch(saveChatToDisk())}>
-        Сохранить лог чата
-      </Button>
-      <Button.Confirm
-        icon="trash"
-        content="Очистить чат"
-        confirmContent="Точно очистить?"
-        tooltip={'Убирает все сообщения из чата и сохранённой истории,'
-          + ' после перезахода они не вернутся.'}
-        onClick={() => dispatch(clearChat())} />
-    </Section>
+      </Section>
+    </>
   );
 };
 
@@ -524,8 +496,8 @@ const MessageStyleRow = (props) => {
         </Stack.Item>
       </Stack>
       {!override.disabled && (
-        <Flex wrap align="center">
-          <Flex.Item mr={1} mb={0.5}>
+        <div className="SettingsStyleControls">
+          <div>
             <ColorInput
               value={override.color || ''}
               placeholder="авто"
@@ -536,10 +508,10 @@ const MessageStyleRow = (props) => {
                 color: '',
               })}
             />
-          </Flex.Item>
-          <Flex.Item mr={1} mb={0.5}>
+          </div>
+          <div>
             <Dropdown
-              width="8em"
+              width="100%"
               selected={selectedFont?.name || MESSAGE_STYLE_FONTS[0].name}
               options={MESSAGE_STYLE_FONTS.map(f => f.name)}
               onSelected={value => {
@@ -549,10 +521,10 @@ const MessageStyleRow = (props) => {
                 });
               }}
             />
-          </Flex.Item>
-          <Flex.Item mr={1} mb={0.5}>
+          </div>
+          <div>
             <NumberInput
-              width="5.5em"
+              width="100%"
               step={5}
               stepPixelSize={4}
               minValue={50}
@@ -564,10 +536,10 @@ const MessageStyleRow = (props) => {
                 size: value,
               })}
             />
-          </Flex.Item>
-          <Flex.Item mb={0.5}>
+          </div>
+          <div>
             <Dropdown
-              width="8em"
+              width="100%"
               selected={selectedAnim?.name || MESSAGE_STYLE_ANIMATIONS[0].name}
               options={MESSAGE_STYLE_ANIMATIONS.map(a => a.name)}
               onSelected={value => {
@@ -578,8 +550,8 @@ const MessageStyleRow = (props) => {
                 });
               }}
             />
-          </Flex.Item>
-        </Flex>
+          </div>
+        </div>
       )}
     </Box>
   );
@@ -659,6 +631,17 @@ export const AppearanceCode = (props) => {
     setInput('');
     setStatus({ color: 'good', text: 'Оформление применено.' });
   };
+  const saveAsPreset = () => {
+    const result = addPresetFromCode(readPresets(settings), input, 'Из кода');
+    if (result.error) {
+      setStatus({ color: 'bad', text: result.error });
+      return;
+    }
+    dispatch(updateSettings({ appearancePresets: result.presets }));
+    setInput('');
+    setStatus({ color: 'good',
+      text: `Код сохранён в «Мои пресеты»: ${result.preset.name}.` });
+  };
   return (
     <Box>
       <Box color="label" mb={0.5}>
@@ -701,6 +684,14 @@ export const AppearanceCode = (props) => {
         onClick={apply}>
         Применить код
       </Button>
+      <Button
+        mt={0.5}
+        icon="folder-plus"
+        disabled={!input.trim()}
+        tooltip="Не применяя, сохранить код в «Мои пресеты»"
+        onClick={saveAsPreset}>
+        В мои пресеты
+      </Button>
       {status && (
         <Box color={status.color} mt={0.5}>
           {status.text}
@@ -709,6 +700,9 @@ export const AppearanceCode = (props) => {
     </Box>
   );
 };
+
+// С яркости 0.65 фон спорит с текстом без подложки (0.62: шаг 0.05 копит погрешность).
+const BRIGHT_BG_OPACITY = 0.62;
 
 export const SettingsAppearance = (props) => {
   const {
@@ -728,6 +722,7 @@ export const SettingsAppearance = (props) => {
     fontWeight,
     letterSpacing,
     borderRadius,
+    messageBacking,
   } = useSelector(selectSettings);
   const dispatch = useDispatch();
   const selectedStyle = CHAT_STYLES.find(s => s.id === chatStyle);
@@ -741,6 +736,7 @@ export const SettingsAppearance = (props) => {
       <LabeledList>
         <LabeledList.Item label="Стиль чата">
           <Dropdown
+            width="12em"
             selected={selectedStyle?.name || CHAT_STYLES[0].name}
             options={CHAT_STYLES.map(s => s.name)}
             onSelected={value => {
@@ -753,6 +749,7 @@ export const SettingsAppearance = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Анимация сообщений">
           <Dropdown
+            width="12em"
             selected={selectedAnim?.name || CHAT_ANIMATIONS[0].name}
             options={CHAT_ANIMATIONS.map(a => a.name)}
             onSelected={value => {
@@ -765,6 +762,7 @@ export const SettingsAppearance = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Скорость анимации">
           <Dropdown
+            width="12em"
             selected={selectedSpeed?.name || CHAT_ANIM_SPEEDS[1].name}
             options={CHAT_ANIM_SPEEDS.map(s => s.name)}
             onSelected={value => {
@@ -777,6 +775,7 @@ export const SettingsAppearance = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Анимация фона">
           <Dropdown
+            width="12em"
             selected={selectedBgAnim?.name || CHAT_BG_ANIMATIONS[0].name}
             options={CHAT_BG_ANIMATIONS.map(a => a.name)}
             onSelected={value => {
@@ -801,13 +800,17 @@ export const SettingsAppearance = (props) => {
                 chatBgAnimOpacity: value,
               }))}
             />
+            {chatBgAnimOpacity > BRIGHT_BG_OPACITY && !messageBacking && (
+              <Box inline color="label" ml={1}>
+                Текст плохо читается? Добавьте подложку сообщений.
+              </Box>
+            )}
           </LabeledList.Item>
         )}
-      </LabeledList>
-      <Divider />
-      <LabeledList>
+        <LabeledList.Divider />
         <LabeledList.Item label="Свечение текста">
           <Dropdown
+            width="12em"
             selected={selectedGlow?.name || TEXT_GLOW_OPTIONS[0].name}
             options={TEXT_GLOW_OPTIONS.map(g => g.name)}
             onSelected={value => {
@@ -833,9 +836,7 @@ export const SettingsAppearance = (props) => {
             />
           </LabeledList.Item>
         )}
-      </LabeledList>
-      <Divider />
-      <LabeledList>
+        <LabeledList.Divider />
         <LabeledList.Item label="Цвет фона">
           <ColorInput
             value={chatBgColor}
@@ -875,9 +876,7 @@ export const SettingsAppearance = (props) => {
             }))}
           />
         </LabeledList.Item>
-      </LabeledList>
-      <Divider />
-      <LabeledList>
+        <LabeledList.Divider />
         <LabeledList.Item label="Отступы сообщений">
           <NumberInput
             width="4em"
@@ -937,6 +936,25 @@ export const SettingsAppearance = (props) => {
             }))}
           />
         </LabeledList.Item>
+        <LabeledList.Item label="Подложка сообщений">
+          <Tooltip
+            content={'Закрывает фон и его анимацию под каждым сообщением'
+              + ' цветом фона чата. Чем больше, тем плотнее.'}>
+            <NumberInput
+              width="4em"
+              step={5}
+              stepPixelSize={8}
+              minValue={0}
+              maxValue={80}
+              value={messageBacking}
+              unit="%"
+              format={value => toFixed(value)}
+              onChange={(e, value) => dispatch(updateSettings({
+                messageBacking: value,
+              }))}
+            />
+          </Tooltip>
+        </LabeledList.Item>
       </LabeledList>
       <Divider />
       <Button.Checkbox
@@ -955,6 +973,8 @@ export const SettingsAppearance = (props) => {
       </Button.Checkbox>
       <Divider />
       <ChatPreview />
+      <Divider />
+      <AppearancePresets />
       <Divider />
       <AppearanceCode />
       <Divider />
@@ -977,6 +997,7 @@ export const SettingsAppearance = (props) => {
           fontWeight: 400,
           letterSpacing: 0,
           borderRadius: 8,
+          messageBacking: 0,
         }))}>
         Сбросить оформление
       </Button>

@@ -79,13 +79,13 @@
 
 /datum/gear/head/deckers
 	name = "Decker Headphones"
-	description = "A sweet pair of headphones."
+	description = "Сладкая пара наушников."
 	cost = 2
 	path = /obj/item/clothing/head/deckers
 
 /datum/gear/head/invisihat
 	name = "invisifiber hat"
-	description = "A hat made of transparent fibers, often used with reinforcement kits."
+	description = "Шляпа из прозрачных волокон, часто используется с комплектами усиления."
 	path = /obj/item/clothing/head/invisihat
 
 /datum/gear/head/clussy_wig
@@ -125,3 +125,15 @@
     path = /obj/item/clothing/head/npc_questhey_hat
 
 //BM add end
+
+/datum/gear/head/hair_tie
+	name = "Hair Tie"
+	path = /obj/item/clothing/head/hair_tie
+
+/datum/gear/head/hair_tie_scrunchie
+	name = "Scrunchie"
+	path = /obj/item/clothing/head/hair_tie/scrunchie
+
+/datum/gear/head/hair_tie_plastic_beads
+	name = "Colorful Hair Tie"
+	path = /obj/item/clothing/head/hair_tie/plastic_beads

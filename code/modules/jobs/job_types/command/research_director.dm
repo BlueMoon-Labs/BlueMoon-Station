@@ -25,6 +25,10 @@
 		"Chief Science Officer",
 		"Head of Research",
 		"Lead Researcher",
+		"Master of Paw Research",
+		"Paw-Licking Research Director",
+		"Paw-Slut Research Director",
+		"Paw Slave Research Director",
 		"Research Manager",
 		"Research Overseer",
 		"Research Supervisor",
@@ -79,7 +83,7 @@
 	suit = /obj/item/clothing/suit/toggle/labcoat/rd
 	l_hand = /obj/item/clipboard
 	r_pocket = /obj/item/folder/biscuit/confidential/spare_id_safe_code
-	backpack_contents = list(/obj/item/melee/classic_baton/telescopic=1, /obj/item/modular_computer/tablet/preset/advanced/command=1, /obj/item/laser_pointer)
+	backpack_contents = list(/obj/item/melee/classic_baton/telescopic=1, /obj/item/modular_computer/tablet/preset/advanced/command=1, /obj/item/laser_pointer, /obj/item/paper/guides/economy/budget = 1)
 	accessory = list(/obj/item/clothing/accessory/permit/special/research_director)
 
 	backpack = /obj/item/storage/backpack/science

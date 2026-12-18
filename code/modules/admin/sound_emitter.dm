@@ -72,26 +72,32 @@
 	popup.set_content(dat)
 	popup.open()
 
+/obj/effect/sound_emitter/proc/can_edit_emitter(mob/user, client/requester)
+	if(QDELETED(src) || QDELETED(user) || !requester || user.client != requester)
+		return FALSE
+	return check_rights_for(requester, R_SOUNDS)
+
 /obj/effect/sound_emitter/Topic(href, href_list)
 	..()
 	if(!ismob(usr) || !usr.client || !check_rights_for(usr.client, R_SOUNDS))
 		return
 	var/mob/user = usr
+	var/client/requester = user.client
 	if(href_list["edit_label"])
 		var/new_label = stripped_input(user, "Choose a new label.", "Sound Emitter")
-		if(!new_label)
+		if(!new_label || !can_edit_emitter(user, requester))
 			return
 		maptext = MAPTEXT(new_label)
 		to_chat(user, "<span class='notice'>Label set to [maptext].</span>", confidential = TRUE)
 	if(href_list["edit_sound_file"])
 		var/new_file = input(user, "Choose a sound file.", "Sound Emitter") as null|sound
-		if(!new_file)
+		if(!new_file || !can_edit_emitter(user, requester))
 			return
 		sound_file = new_file
 		to_chat(user, "<span class='notice'>New sound file set to [sound_file].</span>", confidential = TRUE)
 	if(href_list["edit_volume"])
 		var/new_volume = input(user, "Choose a volume.", "Sound Emitter", sound_volume) as null|num
-		if(isnull(new_volume))
+		if(isnull(new_volume) || !can_edit_emitter(user, requester))
 			return
 		new_volume = clamp(new_volume, 0, 100)
 		sound_volume = new_volume
@@ -100,7 +106,7 @@
 		var/new_mode
 		var/mode_list = list("Local (normal sound)" = SOUND_EMITTER_LOCAL, "Direct (not affected by environment/location)" = SOUND_EMITTER_DIRECT)
 		new_mode = input(user, "Choose a new mode.", "Sound Emitter") as null|anything in mode_list
-		if(!new_mode)
+		if(!new_mode || !can_edit_emitter(user, requester))
 			return
 		motus_operandi = mode_list[new_mode]
 		to_chat(user, "<span class='notice'>Mode set to [motus_operandi].</span>", confidential = TRUE)
@@ -108,17 +114,19 @@
 		var/new_range
 		var/range_list = list("Radius (all mobs within a radius)" = SOUND_EMITTER_RADIUS, "Z-Level (all mobs on the same z)" = SOUND_EMITTER_ZLEVEL, "Global (all players)" = SOUND_EMITTER_GLOBAL)
 		new_range = input(user, "Choose a new range.", "Sound Emitter") as null|anything in range_list
-		if(!new_range)
+		if(!new_range || !can_edit_emitter(user, requester))
 			return
 		emitter_range = range_list[new_range]
 		to_chat(user, "<span class='notice'>Range set to [emitter_range].</span>", confidential = TRUE)
 	if(href_list["edit_radius"])
 		var/new_radius = input(user, "Choose a radius.", "Sound Emitter", sound_volume) as null|num
-		if(isnull(new_radius))
+		if(isnull(new_radius) || !can_edit_emitter(user, requester))
 			return
 		new_radius = clamp(new_radius, 0, 127)
 		play_radius = new_radius
 		to_chat(user, "<span class='notice'>Audible radius set to [play_radius].</span>", confidential = TRUE)
+	if(!can_edit_emitter(user, requester))
+		return
 	if(href_list["play"])
 		activate(user)
 	edit_emitter(user) //Refresh the UI to see our changes

@@ -14,6 +14,12 @@
 	update_fire()
 
 	SEND_SIGNAL(src, COMSIG_ROBOT_UPDATE_ICONS)
+	update_shell_connection_indicator()
+
+/// Пересобираем оверлеи с явными плоскостями (глаза, лампа) при переходе между этажами multiz.
+/mob/living/silicon/robot/set_plane_offset(new_offset)
+	. = ..()
+	update_icons()
 
 /// Sets the base icon file, icon_state and any module-defined transform.
 /mob/living/silicon/robot/proc/update_base_icon()
@@ -69,7 +75,8 @@
 			eye_lights = new()
 		eye_lights.icon_state = "[light_key]_l_[resting_state]"
 		eye_lights.color = lamp_doom ? COLOR_RED : lamp_color
-		eye_lights.plane = 19 // glowy eyes
+		// Плоскость оверлея смещаем на этаж носителя, иначе на нижних уровнях multiz глаза и лампа скрываются.
+		SET_PLANE_EXPLICIT(eye_lights, CAMERA_STATIC_PLANE, src)
 	else
 		if(IsStun() || IsParalyzed())
 			return
@@ -78,11 +85,11 @@
 		if(glowing)
 			eye_lights.icon_state = "[light_key]_l"
 			eye_lights.color = lamp_doom ? COLOR_RED : lamp_color
-			eye_lights.plane = 19 // glowy eyes
+			SET_PLANE_EXPLICIT(eye_lights, CAMERA_STATIC_PLANE, src)
 		else
 			eye_lights.icon_state = "[light_key]_e[is_servant_of_ratvar(src) ? "_r" : ""]"
 			eye_lights.color = COLOR_WHITE
-			eye_lights.plane = -1
+			SET_PLANE_EXPLICIT(eye_lights, CHAT_PLANE, src)
 
 	eye_lights.icon = icon
 	add_overlay(eye_lights)

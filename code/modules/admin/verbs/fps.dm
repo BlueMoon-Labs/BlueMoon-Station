@@ -43,9 +43,12 @@
 
 	if(!check_rights(R_DEBUG))
 		return
+	var/datum/admins/action_holder = holder
 
 	var/cfg_fps = CONFIG_GET(number/fps)
 	var/new_fps = round(input("Sets game frames-per-second. Can potentially break the game (default: [cfg_fps])","FPS", world.fps) as num|null)
+	if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
+		return
 
 	if(new_fps <= 0)
 		to_chat(src, "<span class='danger'>Error: set_server_fps(): Invalid world.fps value. No changes made.</span>")
@@ -53,6 +56,8 @@
 	if(new_fps > cfg_fps * 1.5)
 		if(alert(src, "You are setting fps to a high value:\n\t[new_fps] frames-per-second\n\tconfig.fps = [cfg_fps]","Warning!","Confirm","ABORT-ABORT-ABORT") != "Confirm")
 			return
+	if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
+		return
 
 	var/msg = "[key_name(src)] has modified world.fps to [new_fps]"
 	log_admin(msg, 0)

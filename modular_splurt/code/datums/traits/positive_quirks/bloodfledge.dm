@@ -601,8 +601,7 @@
 		var/blood_transfer = FALSE
 
 		// Name of blood volume to be taken
-		// Action owner assumes blood until after drinking
-		var/blood_name = "blood"
+		var/blood_name = islizard(bite_target) ? "reptilian blood" : "blood"
 
 		// Check if target has exotic blood
 		if(bite_target.dna?.species?.exotic_bloodtype)
@@ -685,11 +684,6 @@
 
 						// Cause negative mood
 						SEND_SIGNAL(action_owner, COMSIG_ADD_MOOD_EVENT, "bloodfledge_drank_xeno", /datum/mood_event/drankblood_xeno)
-
-				// Lizard blood
-				if("L")
-					// Set blood type name
-					blood_name = "reptilian blood"
 
 		// End of exotic blood checks
 

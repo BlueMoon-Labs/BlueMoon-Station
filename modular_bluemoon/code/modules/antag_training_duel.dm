@@ -34,12 +34,30 @@
 	START_PROCESSING(SSprocessing, src)
 	opponent.practice_message("[challenger.current_body.real_name] приглашает на дуэль [to_death ? "до смерти" : "до крита"]. Примите вызов в пульте: используются ваши текущие вещи и способности, лечение кнопкой завершает бой.")
 	if(IS_HERETIC(challenger.current_body) && IS_HERETIC(opponent.current_body))
-		var/notice = "Оба участника — еретики: их магия защищает друг от друга даже в дуэли. Для проверки урона по экипажу один участник должен выбрать роль «Снаряжение и бой»."
+		var/notice = "Оба участника — еретики: с команды «Бой» до конца дуэли защита Мансуса между вами снята, способности бьют друг друга."
 		challenger.practice_message(notice)
 		opponent.practice_message(notice)
 
 /datum/antag_training_duel/proc/includes(datum/antag_training_session/member)
 	return member == challenger || member == opponent
+
+/// Оба - тела участников одной идущей дуэли полигона.
+/proc/antag_training_duel_rivals(atom/first, atom/second)
+	if(!ismob(first) || !ismob(second) || first == second)
+		return FALSE
+	var/mob/first_mob = first
+	var/datum/antag_training_arena/arena = first_mob.training_origin?.resolve()
+	var/datum/antag_training_duel/duel = arena?.duel
+	if(duel?.phase != "active")
+		return FALSE
+	var/mob/challenger_body = duel.challenger?.current_body
+	var/mob/opponent_body = duel.opponent?.current_body
+	return (first == challenger_body && second == opponent_body) || (first == opponent_body && second == challenger_body)
+
+/// Сеанс полигона, чьё тело сейчас user, или null.
+/proc/antag_training_body_session(mob/user)
+	var/datum/antag_training_arena/arena = user?.training_origin?.resolve()
+	return arena?.session_of(user)
 
 /datum/antag_training_duel/proc/accept(datum/antag_training_session/member)
 	if(phase != "invite" || member != opponent || world.time >= deadline || arena.resetting || challenger.preparing || opponent.preparing)

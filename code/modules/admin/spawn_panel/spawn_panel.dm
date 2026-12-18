@@ -105,7 +105,7 @@
 		if("update-settings")
 			if(!isnull(params["where_target_type"]))
 				where_target_type = params["where_target_type"]
-				if(precise_mode != PRECISE_MODE_OFF && !(where_target_type in list(WHERE_TARGETED_LOCATION, WHERE_TARGETED_LOCATION_POD, WHERE_TARGETED_MOB_HAND, WHERE_TARGETED_MOB_BAG)))
+				if(precise_mode != PRECISE_MODE_OFF && !(where_target_type in list(WHERE_TARGETED_LOCATION, WHERE_TARGETED_LOCATION_POD, WHERE_TARGETED_LOCATION_PORTAL, WHERE_TARGETED_MOB_HAND, WHERE_TARGETED_MOB_BAG)))
 					toggle_precise_mode(PRECISE_MODE_OFF, ui.user)
 			if(!isnull(params["atom_amount"]))
 				atom_amount = clamp(text2num(params["atom_amount"]) || 1, 1, ADMIN_SPAWN_CAP)

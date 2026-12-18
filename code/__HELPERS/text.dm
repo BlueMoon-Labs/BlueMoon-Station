@@ -14,14 +14,27 @@
  */
 
 /proc/format_table_name(table as text)
-	return CONFIG_GET(string/feedback_database) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database), "[CONFIG_GET(string/feedback_tableprefix)][table]")
 
 /proc/format_table_name_whitelist(table as text)
-	return CONFIG_GET(string/feedback_database_whitelist) + "." + CONFIG_GET(string/feedback_tableprefix) + table
+	return format_qualified_sql_table(CONFIG_GET(string/feedback_database_whitelist), "[CONFIG_GET(string/feedback_tableprefix)][table]", legacy_quoted_database = TRUE)
+
+/// Database and table are separate MariaDB identifiers. A literal backtick is doubled inside each one.
+/proc/format_qualified_sql_table(database, table, legacy_quoted_database = FALSE)
+	if(legacy_quoted_database)
+		// The whitelist database is SQL-only; existing installs could supply one already quoted name.
+		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`\\z")
+		if(quoted_identifier.Find(database))
+			database = replacetextEx(copytext(database, 2, length(database)), "``", "`")
+	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
 /*
  * Text sanitization
  */
+
+/// Truncate the user's text before generating HTML entities.
+/proc/html_encode_limited(text, max_characters)
+	return html_encode(copytext_char(text, 1, max_characters + 1))
 
 //Simply removes < and > and limits the length of the message
 /proc/strip_html_simple(t,limit=MAX_MESSAGE_LEN)
@@ -134,6 +147,13 @@
 		cleaned += char
 	return jointext(cleaned, "")
 
+/// Only web URLs are handed off to BYOND's external link handler by browser windows.
+/proc/is_browser_web_link(url)
+	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
+		return FALSE
+	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*\\z", "i")
+	return web_url.Find(url) == 1
+
 /// Rebuilds a flat associative list with control characters stripped from every
 /// text key, so saved data keyed by user text cannot be made permanently
 /// unmatchable/undeletable by a control character that breaks the DM<->TGUI or
@@ -159,6 +179,15 @@
 /// user-entered text displayed in chat, names, flavor descriptions, etc.
 /proc/html_encode_readable(t)
 	return readd_quotes(html_encode(t))
+
+// Записи персонажа хранятся экранированными. Ограничиваем длину до кодирования.
+/proc/encode_character_record(text)
+	if(!istext(text))
+		return ""
+	return html_encode_readable(strip_control_chars(copytext_char(text, 1, MAX_FLAVOR_LEN)))
+
+/proc/normalize_character_record(text)
+	return istext(text) ? encode_character_record(html_decode(text)) : ""
 
 /// Shared finalizer for stripped_* input procs: sanitize then bound to max_length.
 /// Returns null on null input so callers can distinguish Cancel from empty text.
@@ -578,9 +607,14 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 		t = replacetext(t, "\\))", "$8")
 		t = replacetext(t, "\\|", "$9")
 		t = replacetext(t, "\\%", "$0")
+		t = replacetext(t, "\\!", "$a")
 
-	// Escape  single characters that will be used
+		// Разбираем !текст! до того, как разметка из звёздочек использует ! как служебный маркер.
+		if(findtextEx(t, "!"))
+			var/static/regex/bold_exclamation = regex(@"!(?!\s)([^!\r\n]+?)(?<!\s)!", "g")
+			t = replacetext(t, bold_exclamation, "<b>$1</b>")
 
+	// Сохраняем обычные восклицательные знаки.
 	t = replacetext(t, "!", "$a")
 
 	// Parse colour (Twilight Axis style: -=RRGGBB text =- )
@@ -1035,6 +1069,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_parse_zone(zone)	// Именительный
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвост", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правая кисть",
 		BODY_ZONE_PRECISE_L_HAND = "левая кисть",
 		BODY_ZONE_L_ARM = "левая рука",
@@ -1053,6 +1088,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_kogo_zone(zone)	// Винительный
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвост", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правую кисть",
 		BODY_ZONE_PRECISE_L_HAND = "левую кисть",
 		BODY_ZONE_L_ARM = "левую руку",
@@ -1070,6 +1106,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_gde_zone(zone)	// Дательный // Я поменял значения как у ru_parse_zone(), чтобы можно было использовать в коде.
 	var/static/list/zone_names = list(
+		BODY_ZONE_TAIL = "хвосте", // Bluemoon ADD
 		BODY_ZONE_PRECISE_R_HAND = "правой кисти",
 		BODY_ZONE_PRECISE_L_HAND = "левой кисти",
 		BODY_ZONE_L_ARM = "левой руке",
@@ -1087,6 +1124,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /proc/ru_otkuda_zone(zone)	// Родительный
 	var/static/list/zone_names = list(
+		"хвост" = "хвоста", // Bluemoon ADD
 		"правая кисть" = "правой кисти",
 		"левая кисть" = "левой кисти",
 		"левая рука" = "левой руки",

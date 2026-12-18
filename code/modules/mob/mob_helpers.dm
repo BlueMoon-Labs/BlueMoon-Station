@@ -714,8 +714,6 @@ GLOBAL_LIST(unit_test_ghost_notifications)
 			. = BLOOD_COLOR_UNIVERSAL
 		if("SY")//Synthetics blood; blue
 			. = BLOOD_COLOR_SYNTHETIC
-		if("L")//lizard, a bit pink/purple
-			. = BLOOD_COLOR_LIZARD
 		if("X*")//xeno blood; greenish yellow
 			. = BLOOD_COLOR_XENO
 		if("HF")// Oil/Hydraulic blood. something something why not. reee

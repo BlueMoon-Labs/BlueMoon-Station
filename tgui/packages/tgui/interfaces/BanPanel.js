@@ -940,6 +940,7 @@ const BanEntry = (props) => {
           style={{
             borderTop: '1px solid rgba(255,255,255,0.05)',
             background: 'rgba(255,255,255,0.02)',
+            whiteSpace: 'pre-wrap',
           }}>
           <b>Edits:</b> {ban.edits}
         </Box>

@@ -283,16 +283,17 @@
 		return ..()
 
 /obj/structure/table/proc/PutItemOnTable(obj/item/I, mob/living/user, params)
-	if(user.transferItemToLoc(I, drop_location()))
-		var/list/click_params = params2list(params)
-		//Center the icon where the user clicked.
-		if(!click_params || !click_params["icon-x"] || !click_params["icon-y"])
-			return
+	if(!user.transferItemToLoc(I, drop_location(), animated = FALSE))
+		return FALSE
+	var/list/click_params = params2list(params)
+	//Center the icon where the user clicked.
+	if(click_params && click_params["icon-x"] && click_params["icon-y"])
 		//Clamp it so that the icon never moves more than 16 pixels in either direction (thus leaving the table turf)
 		I.pixel_x = I.base_pixel_x + clamp(text2num(click_params["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2)
 		I.pixel_y = I.base_pixel_y + clamp(text2num(click_params["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2)
-		AfterPutItemOnTable(I, user)
-		return TRUE
+	I.do_drop_animation(user)
+	AfterPutItemOnTable(I, user)
+	return TRUE
 
 /obj/structure/table/proc/AfterPutItemOnTable(obj/item/I, mob/living/user)
 	return

@@ -1,0 +1,224 @@
+.MetadollarShop {
+  --shop-panel: #172637;
+  --shop-card: #121e2c;
+  --shop-border: #334a60;
+  --shop-accent: #8bd4f5;
+  --shop-muted: #b7c7d6;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.Window .Layout__content.MetadollarShop {
+  background-image: none;
+}
+
+.theme-inteq .MetadollarShop {
+  --shop-panel: #372817;
+  --shop-card: #291f15;
+  --shop-border: #694b2b;
+  --shop-accent: #ffd090;
+  --shop-muted: #dec9b0;
+}
+
+.MetadollarShop__header {
+  flex: 0 0 auto;
+  padding: 1rem 1rem 0.75rem;
+}
+
+.MetadollarShop__balanceBar,
+.MetadollarShop__toolbar,
+.MetadollarShop__cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.MetadollarShop__balanceBar {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--shop-border);
+  border-left: 0.25rem solid var(--shop-accent);
+  border-radius: 0.5rem;
+  background: var(--shop-panel);
+}
+
+.MetadollarShop__balance {
+  color: var(--shop-muted);
+
+  strong {
+    display: block;
+    color: var(--shop-accent);
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+}
+
+.MetadollarShop__actions,
+.MetadollarShop__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.MetadollarShop .Button {
+  margin: 0;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.3rem;
+}
+
+.MetadollarShop__catalogBar {
+  margin: 0.8rem 0;
+}
+
+.MetadollarShop__tabs .Button--selected {
+  box-shadow: inset 0 -0.2rem var(--shop-accent);
+}
+
+.MetadollarShop__delivery {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.5rem 0 0;
+  color: var(--shop-muted);
+}
+
+.MetadollarShop__search {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--shop-border);
+  border-radius: 0.3rem;
+  background: var(--shop-card);
+  color: var(--shop-muted);
+
+  &:focus-within {
+    border-color: var(--shop-accent);
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.55rem 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    color-scheme: dark;
+    font: inherit;
+  }
+}
+
+.MetadollarShop__count,
+.MetadollarShop__requirement {
+  color: var(--shop-muted);
+}
+
+.MetadollarShop .Section.MetadollarShop__results {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: transparent;
+}
+
+.MetadollarShop__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.65rem;
+  padding: 0 1rem 1rem;
+}
+
+.MetadollarShop__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--shop-border);
+  border-radius: 0.5rem;
+  background: var(--shop-card);
+}
+
+.MetadollarShop__product {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+  overflow-wrap: anywhere;
+
+  h3 {
+    padding: 0;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--shop-muted);
+    line-height: 1.35;
+  }
+}
+
+.MetadollarShop__preview {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  min-height: 4rem;
+  border: 1px solid var(--shop-border);
+  border-radius: 0.4rem;
+  background: var(--shop-panel);
+  color: var(--shop-accent);
+  font-size: 1.5rem;
+  image-rendering: pixelated;
+}
+
+.MetadollarShop__requirement,
+.MetadollarShop__blocked {
+  margin-top: 0.35rem;
+}
+
+.MetadollarShop__blocked {
+  color: #ffb190;
+}
+
+.MetadollarShop__cardFooter {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--shop-border);
+}
+
+.MetadollarShop__price {
+  color: var(--shop-accent);
+  font-size: 1.16rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.MetadollarShop__empty {
+  padding: 2rem 1rem;
+  color: var(--shop-muted);
+  text-align: center;
+}
+
+.MetadollarShop .MetadollarShop__leaderboard {
+  width: min(28rem, calc(100vw - 2rem));
+  border: 1px solid var(--shop-border);
+  border-radius: 0.5rem;
+  background: var(--shop-panel);
+
+  ol {
+    padding-left: 1.8rem;
+  }
+
+  li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--shop-border);
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    margin-left: 0.75rem;
+    color: var(--shop-accent);
+    white-space: nowrap;
+  }
+}

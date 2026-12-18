@@ -40,21 +40,23 @@
 	priority_announce("На [station_name()] зафиксирован разрыв в пространстве на [ANOMALY_ANNOUNCE_DANGEROUS_TEXT] [impact_area.name]. Приготовьтесь к столкновению с угрозами из иных планов.", "Центральное Командование, Отдел Работы с Реальностью", triggersound)
 
 /datum/round_event/spawners/start()
-    var/turf/T
-    if(spawn_location)
-        impact_area = get_area(spawn_location)
-        T = spawn_location
-    else
-        impact_area = placer.findValidArea()
-        T = placer.findValidTurf(impact_area)
+	var/turf/T
+	if(spawn_location)
+		impact_area = get_area(spawn_location)
+		T = spawn_location
+	else
+		impact_area = placer.findValidArea()
+		T = placer.findValidTurf(impact_area)
 
-    if(!T)
-        return
+	if(!T)
+		return
 
-    . = new spawner_path(T)
-    if(.)
-        apply_spawner_properties(.)
-        announce_to_ghosts(.)
+	. = new spawner_path(T)
+	if(.)
+		if(GLOB.security_level == SEC_LEVEL_GREEN)
+			SSsecurity_level.set_level(SEC_LEVEL_ORANGE)
+		apply_spawner_properties(.)
+		announce_to_ghosts(.)
 
 /// Make any further post-creation modifications to the anomaly
 /datum/round_event/spawners/proc/apply_spawner_properties(obj/effect/anomaly/new_anomaly)

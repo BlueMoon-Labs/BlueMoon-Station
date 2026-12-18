@@ -32,7 +32,7 @@
 		saved_modes[3] = saved_modes[2]
 		saved_modes[2] = saved_modes[1]
 		saved_modes[1] = SSticker.mode.config_tag
-		RecordRecentRoundType(GLOB.round_type, GLOB.round_counts_for_rotation)
+		RecordRecentRoundType(GLOB.round_type, SSvote.round_counts_for_rotation_at_round_end())
 		json_file = file("data/RecentModes.json")
 		file_data["data"] = saved_modes
 		fdel(json_file)

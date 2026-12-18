@@ -101,11 +101,10 @@
 //Proc redirects:
 //Passing procs onto the fake_species, to ensure we look as much like them as possible
 
-/datum/species/synth/handle_hair(mob/living/carbon/human/H, forced_colour)
+/datum/species/synth/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE)
 	if(fake_species)
-		fake_species.handle_hair(H, forced_colour)
-	else
-		return ..()
+		return fake_species.get_hair_overlays(H, forced_colour, editable, facial)
+	return ..()
 
 /datum/species/synth/handle_body(mob/living/carbon/human/H)
 	if(fake_species)
@@ -113,8 +112,10 @@
 	else
 		return ..()
 
-/datum/species/synth/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour)
+/datum/species/synth/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour, block_recursive_calls = FALSE, edit_part, list/editable)
 	if(fake_species)
+		if(editable)
+			return fake_species.handle_mutant_bodyparts(H, forced_colour, block_recursive_calls, edit_part, editable)
 		fake_species.handle_body(H,forced_colour)
 	else
 		return ..()

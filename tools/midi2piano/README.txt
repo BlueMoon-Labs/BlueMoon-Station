@@ -31,3 +31,8 @@ This tool is considered final.
 
 Made by EditorRUS/Delta Epsilon from Animus Station, ss13.ru
 Contact me in Discord if you find any major issues: DeltaEpsilon#7787
+
+Security note: the bundled EasyGUI EgStore now stores settings as UTF-8 JSON
+(up to 1 MiB). Existing pickle settings are ignored and defaults are used;
+they are never deserialized or automatically migrated. Store JSON-compatible
+values only. EgStore does not load a filename from the settings document.

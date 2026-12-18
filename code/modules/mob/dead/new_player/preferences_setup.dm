@@ -1,7 +1,7 @@
 #define PREVIEW_RENDER_DEFER_TRAIT "preview_render_defer"
 
 	//The mob should have a gender you want before running this proc. Will run fine without H
-/datum/preferences/proc/random_character(gender_override)
+/datum/preferences/proc/random_character(gender_override, preserve_height = TRUE)
 	if(gender_override)
 		gender = gender_override
 	else
@@ -15,7 +15,7 @@
 	use_custom_skin_tone = FALSE
 	skin_tone = random_skin_tone()
 	hair_style = random_hair_style(gender)
-	facial_hair_style = random_facial_hair_style(gender)
+	facial_hair_style = random_facial_hair_style(gender, pref_species?.id) // Bluemoon EDIT
 	hair_color = random_short_color()
 	facial_hair_color = random_short_color()
 	var/random_eye_color = random_eye_color()
@@ -24,7 +24,10 @@
 	if(!pref_species)
 		var/rando_race = pick(GLOB.roundstart_races)
 		pref_species = new rando_race()
-	features = random_features(pref_species?.id, gender)
+	var/list/randomized_features = random_features(pref_species?.id, gender)
+	if(preserve_height)
+		randomized_features["character_height"] = sanitize_inlist(features?["character_height"], GLOB.character_height_presets, CHARACTER_HEIGHT_AVERAGE)
+	features = randomized_features
 	bark_id = pick(GLOB.bark_random_list)
 	bark_pitch = BARK_PITCH_RAND(gender)
 	bark_variance = BARK_VARIANCE_RAND
@@ -70,16 +73,7 @@
 		if(!preview_build_yield(mannequin))
 			return null
 
-		// Органы манекена переиспользуются: каждый кадр явно задаёт выбранную позу,
-		// независимо от прошлого превью и игровых ограничений возбуждения.
-		for(var/obj/item/organ/genital/genital in mannequin.internal_organs)
-			if(CHECK_BITFIELD(genital.genital_flags, GENITAL_CAN_AROUSE))
-				genital.aroused_state = aroused_preview
-				if(istype(genital, /obj/item/organ/genital/penis))
-					var/obj/item/organ/genital/penis/penis = genital
-					if(penis.dynamic_size)
-						penis.apply_dynamic_size()
-				genital.update_appearance()
+		mannequin.set_preview_genital_pose(aroused_preview)
 
 		REMOVE_TRAIT(mannequin, TRAIT_HUMAN_NO_RENDER, PREVIEW_RENDER_DEFER_TRAIT)
 
@@ -96,6 +90,18 @@
 		throw error
 	release_preview_mannequin(mannequin)
 	return result
+
+// Манекены переиспользуются, поэтому для каждого предпросмотра явно задаём позу и размер.
+/mob/living/carbon/human/dummy/proc/set_preview_genital_pose(aroused_preview)
+	for(var/obj/item/organ/genital/genital in internal_organs)
+		if(!CHECK_BITFIELD(genital.genital_flags, GENITAL_CAN_AROUSE))
+			continue
+		genital.aroused_state = aroused_preview
+		if(istype(genital, /obj/item/organ/genital/penis))
+			var/obj/item/organ/genital/penis/penis = genital
+			if(penis.dynamic_size)
+				penis.apply_dynamic_size()
+		genital.update_appearance()
 
 /// Сборка манекена одним куском стоила 30-50 мс, то есть целый тик сервера (прод 10645/10646: Timer 70-98% тика). Между этапами отдаём тик; FALSE - манекен удалили, пока ждали.
 /datum/preferences/proc/preview_build_yield(mob/living/carbon/human/dummy/mannequin)

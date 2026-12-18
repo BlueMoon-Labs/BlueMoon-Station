@@ -8,7 +8,7 @@ import { storage } from 'common/storage';
 import DOMPurify from 'dompurify';
 
 import { flushSaveToServer, getLastSavedAt, scheduleSaveToServer } from '../serverState';
-import { loadSettings, updateSettings } from '../settings/actions';
+import { loadSettings, setServerSaveError, updateSettings } from '../settings/actions';
 import { MESSAGE_STYLES } from '../settings/constants';
 import { RADIO_JOB_DEFAULTS } from '../settings/radioJobs';
 import { selectSettings } from '../settings/selectors';
@@ -21,12 +21,28 @@ import { chatRenderer } from './renderer';
 import { getChatCustomProps } from './rootAppearance';
 import { selectChat, selectCurrentChatPage } from './selectors';
 
-// List of blacklisted tags
-const FORBID_TAGS = [
-  'iframe',
-  'link',
-  'video',
-];
+const ANNOUNCEMENT_HTML_OPTIONS = {
+  USE_PROFILES: { html: true },
+  FORBID_TAGS: ['iframe', 'link', 'style'],
+};
+const CHAT_HTML_OPTIONS = {
+  ...ANNOUNCEMENT_HTML_OPTIONS,
+  FORBID_TAGS: [...ANNOUNCEMENT_HTML_OPTIONS.FORBID_TAGS, 'video'],
+};
+const ANNOUNCEMENT_HISTORY_HTML_OPTIONS = {
+  ...ANNOUNCEMENT_HTML_OPTIONS,
+  FORBID_ATTR: ['autoplay'],
+};
+const chatSanitizer = DOMPurify(window);
+if (chatSanitizer.isSupported) {
+  chatSanitizer.addHook('uponSanitizeAttribute', (node, data) => {
+    // Сохраняем протокол BYOND только у ссылок, по которым кликает игрок.
+    if (node.localName === 'a' && data.attrName === 'href'
+      && /^byond:\/\/\S+$/i.test(data.attrValue)) {
+      data.forceKeepAttr = true;
+    }
+  });
+}
 
 export const chatHistory = new ChatHistory(storage, {
   segmentSize: HISTORY_SEGMENT_SIZE,
@@ -49,13 +65,26 @@ const saveChatToStorage = async (state, savedAt) => {
   }
 };
 
-const sanitizeStoredMessages = messages => {
+// Фильтруем разметку до передачи сообщений рендереру и записи в историю.
+const sanitizeChatMessages = (messages, fromHistory = false) => {
   for (const message of messages) {
-    if (message.html) {
-      message.html = DOMPurify.sanitize(message.html, {
-        FORBID_TAGS,
-      });
+    const html = message?.html;
+    if (typeof html !== 'string' || !html.includes('<')) {
+      continue;
     }
+    if (!chatSanitizer.isSupported) {
+      message.text ||= html;
+      delete message.html;
+      continue;
+    }
+    // Сервер помечает только объявления, прошедшие отдельную фильтрацию.
+    let options = CHAT_HTML_OPTIONS;
+    if (message.allowAnnouncementMedia) {
+      options = fromHistory
+        ? ANNOUNCEMENT_HISTORY_HTML_OPTIONS
+        : ANNOUNCEMENT_HTML_OPTIONS;
+    }
+    message.html = chatSanitizer.sanitize(html, options);
   }
   return messages;
 };
@@ -88,7 +117,7 @@ export const loadOlderChatHistory = () => {
         const messages = await chatHistory.load(HISTORY_LOAD_STEP,
           getOldestLogId());
         if (messages.length) {
-          chatRenderer.prependHistory(sanitizeStoredMessages(messages));
+          chatRenderer.prependHistory(sanitizeChatMessages(messages, true));
         }
         return messages.length;
       }
@@ -171,7 +200,7 @@ const loadChatFromStorage = async store => {
   }
   // Always try to restore messages from browser storage (not server-persisted)
   if (messages.length) {
-    sanitizeStoredMessages(messages);
+    sanitizeChatMessages(messages, true);
     const batch = [
       ...messages,
       createMessage({
@@ -227,16 +256,12 @@ const createApplySettings = () => {
   return (settings) => {
     const prev = lastAppliedSettings;
 
-    if (anyChanged(prev, settings,
-      ['highlightText', 'highlightColor', 'matchWord', 'matchCase'])) {
-      chatRenderer.setHighlight(
-        settings.highlightText,
-        settings.highlightColor,
-        settings.matchWord,
-        settings.matchCase);
+    if (anyChanged(prev, settings, ['highlightSets'])) {
+      chatRenderer.setHighlightSets(settings.highlightSets);
     }
-    if (anyChanged(prev, settings, ['highlightSoundEnabled'])) {
-      chatRenderer.setHighlightSound(settings.highlightSoundEnabled);
+    if (anyChanged(prev, settings,
+      ['filterWords', 'filterNames', 'filterMode'])) {
+      chatRenderer.setMessageFilter(settings);
     }
 
     if (anyChanged(prev, settings,
@@ -298,6 +323,13 @@ const createApplySettings = () => {
     }
     if (anyChanged(prev, settings, ['settleOldAnimations'])) {
       chatRenderer.setSettleOld(settings.settleOldAnimations !== false);
+    }
+    if (anyChanged(prev, settings,
+      ['combineMessages', 'combineScope', 'combineWindow'])) {
+      chatRenderer.setCombine(
+        settings.combineMessages,
+        settings.combineScope,
+        settings.combineWindow);
     }
 
     const nextCustomProps = getChatCustomProps(settings);
@@ -407,12 +439,13 @@ export const chatMiddleware = store => {
         payload?.reason,
         'size:',
         payload?.size);
+      store.dispatch(setServerSaveError(Number(payload?.size) || 1));
       return next(action);
     }
     if (type === 'chat/message') {
       // Normalize the payload
       const batch = Array.isArray(payload) ? payload : [payload];
-      chatRenderer.processBatch(batch);
+      chatRenderer.processBatch(sanitizeChatMessages(batch));
       return;
     }
     if (type === loadChat.type) {

@@ -16,6 +16,13 @@ namespace SetupProgram
 	{
 		public static async Task<int> Main()
 		{
+			var adminPassword = Environment.GetEnvironmentVariable("TGS_ADMIN_PASSWORD");
+			if (String.IsNullOrWhiteSpace(adminPassword) || adminPassword.Length < 15 || adminPassword == User.DefaultAdminPassword)
+			{
+				Console.WriteLine("ERROR: Set TGS_ADMIN_PASSWORD to a private password of at least 15 characters.");
+				return 4;
+			}
+
 			var repo = Environment.GetEnvironmentVariable("TGS_REPO")?.Trim();
 			if (String.IsNullOrWhiteSpace(repo))
 			{
@@ -45,7 +52,23 @@ namespace SetupProgram
 				{
 					try
 					{
-						serverClient = await clientFactory.CreateServerClient(new Uri("http://tgs:80"), User.AdminName, User.DefaultAdminPassword, default, default);
+						try
+						{
+							serverClient = await clientFactory.CreateFromLogin(new Uri("http://tgs:80"), User.AdminName, adminPassword, default, default, default, default);
+						}
+						catch (UnauthorizedException)
+						{
+							// A new TGS database starts with the factory password. Replace it
+							// before creating instances or deploying any repository code.
+							var bootstrapClient = await clientFactory.CreateFromLogin(new Uri("http://tgs:80"), User.AdminName, User.DefaultAdminPassword, default, default, default, default);
+							var adminUser = await bootstrapClient.Users.Read(default);
+							await bootstrapClient.Users.Update(new UserUpdate
+							{
+								Id = adminUser.Id,
+								Password = adminPassword
+							}, default);
+							serverClient = await clientFactory.CreateFromLogin(new Uri("http://tgs:80"), User.AdminName, adminPassword, default, default, default, default);
+						}
 						if (instance != null)
 							CreateInstanceClient();
 						break;

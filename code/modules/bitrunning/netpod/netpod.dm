@@ -1,4 +1,4 @@
-#define BASE_DISCONNECT_DAMAGE 40
+#define BASE_DISCONNECT_DAMAGE 20
 #define SCANNING_TOGGLE_COOLDOWN 5
 
 GLOBAL_LIST_INIT(netpod_outfit_sets, list(
@@ -53,10 +53,14 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	var/list/cached_outfits = list()
 	var/copy_body = FALSE
 	var/scanning_can_toggle = 0
+	var/stored_sensor_mode
+	var/stored_has_sensor
+	var/datum/weakref/stored_uniform_ref
 
 /obj/machinery/netpod/Initialize()
 	. = ..()
 
+	cached_outfits = list()
 	disconnect_damage = BASE_DISCONNECT_DAMAGE
 	find_server()
 
@@ -71,6 +75,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	. = ..()
 
 	cached_outfits.Cut()
+	stored_uniform_ref = null
 
 /obj/machinery/netpod/add_context(atom/source, list/context, obj/item/held_item, mob/user)
 	. = ..()
@@ -197,6 +202,15 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	open_machine()
 
 /obj/machinery/netpod/open_machine(drop = TRUE, density_to_set = FALSE)
+	if(!isnull(stored_has_sensor))
+		var/obj/item/clothing/under/stored_uniform = stored_uniform_ref?.resolve()
+		if(istype(stored_uniform))
+			stored_uniform.has_sensor = stored_has_sensor
+			stored_uniform.sensor_mode = stored_sensor_mode
+		stored_uniform_ref = null
+		stored_has_sensor = null
+		stored_sensor_mode = null
+
 	if(!state_open)
 		playsound(src, 'sound/machines/AirlockOpen.ogg', 60, TRUE, frequency = 65000)
 		flick("[base_icon_state]_opening", src)
@@ -216,6 +230,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	enter_matrix()
 
 /obj/machinery/netpod/default_pry_open(obj/item/crowbar, mob/living/pryer)
+	if(isnull(pryer))
+		pryer = usr
 	if(isnull(occupant) || !iscarbon(occupant))
 		if(!state_open)
 			if(panel_open)
@@ -289,8 +305,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	if(isnull(occupant) || !connected)
 		return
 
-	var/total = max_integrity - damage_amount
-	var/integrity = (obj_integrity / total) * 100
+	var/projected_integrity = max(0, obj_integrity - damage_amount)
+	var/integrity = (projected_integrity / max_integrity) * 100
 	if(integrity > 50)
 		return
 
@@ -315,9 +331,15 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	SIGNAL_HANDLER
 
 	var/mob/avatar = avatar_ref?.resolve()
+	avatar_ref = null
+	connected = FALSE
 	if(isnull(avatar))
+		if(!isnull(occupant))
+			disconnect_occupant()
 		return
 
+	if(!QDELETED(avatar) && !avatar.GetComponent(/datum/component/avatar_connection))
+		disconnect_occupant()
 	QDEL_NULL(avatar)
 
 /obj/machinery/netpod/proc/on_power_loss(datum/source)
@@ -405,7 +427,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	use_power = ACTIVE_POWER_USE
 
 /obj/machinery/netpod/proc/auto_disconnect()
-	if(isnull(occupant) || state_open || connected)
+	if(QDELETED(src) || isnull(occupant) || state_open || connected)
 		return
 
 	var/mob/player = occupant
@@ -439,8 +461,10 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		return
 
 	mob_occupant.flash_act(override_blindness_check = 1, visual = 1)
-	mob_occupant.adjustOrganLoss(ORGAN_SLOT_BRAIN, disconnect_damage)
-	INVOKE_ASYNC(mob_occupant, TYPE_PROC_REF(/mob/living, emote), "scream")
+	var/brain_damage = max(0, disconnect_damage)
+	mob_occupant.adjustOrganLoss(ORGAN_SLOT_BRAIN, brain_damage)
+	if(brain_damage > 0)
+		INVOKE_ASYNC(mob_occupant, TYPE_PROC_REF(/mob/living, emote), "scream")
 	to_chat(mob_occupant, span_danger("Вас насильно отключили от аватара! Мысли путаются!"))
 
 // Подключение игрока к аватару.
@@ -458,7 +482,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		return
 
 	var/datum/lazy_template/virtual_domain/generated_domain = server.generated_domain
-	if(isnull(generated_domain) || !server.is_ready)
+	if(isnull(generated_domain) || !server.is_ready || !server.is_operational)
 		balloon_alert(neo, "ничего не загружено!")
 		open_machine()
 		return
@@ -475,22 +499,29 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		open_machine()
 		return
 
+	generated_domain = server.generated_domain
+	if(isnull(generated_domain) || !server.is_ready || !server.is_operational)
+		balloon_alert(neo, "ничего не загружено!")
+		open_machine()
+		return
+
 	var/mob/living/carbon/current_avatar = avatar_ref?.resolve()
+	var/created_avatar = FALSE
 	if(isnull(current_avatar) || current_avatar.stat != CONSCIOUS)
 		current_avatar = server.start_new_connection(neo, netsuit)
 		if(isnull(current_avatar))
 			balloon_alert(neo, "недостаточно пропускной способности!")
 			open_machine()
 			return
-
-	neo.set_blurriness(4)
-	add_healing(occupant)
+		created_avatar = TRUE
 
 	if(!validate_entry(neo, current_avatar))
+		if(created_avatar && !QDELETED(current_avatar))
+			qdel(current_avatar)
 		open_machine()
 		return
 
-	current_avatar.AddComponent( \
+	var/datum/component/avatar_connection/connection = current_avatar.AddComponent( \
 		/datum/component/avatar_connection, \
 		old_mind = neo.mind, \
 		old_body = neo, \
@@ -500,7 +531,26 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		copy_body = copy_body, \
 	)
 
+	if(isnull(connection))
+		if(created_avatar && !QDELETED(current_avatar))
+			qdel(current_avatar)
+		open_machine()
+		return
+
+	neo.set_blurriness(4)
+	add_healing(occupant)
 	server.stock_gear(current_avatar, neo, generated_domain)
+
+	stored_uniform_ref = null
+	stored_sensor_mode = null
+	stored_has_sensor = null
+	var/obj/item/clothing/under/host_uniform = neo.w_uniform
+	if(istype(host_uniform))
+		stored_uniform_ref = WEAKREF(host_uniform)
+		stored_sensor_mode = host_uniform.sensor_mode
+		stored_has_sensor = host_uniform.has_sensor
+		host_uniform.sensor_mode = SENSOR_OFF
+		host_uniform.has_sensor = NO_SENSORS
 
 	connected = TRUE
 
@@ -522,9 +572,11 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 
 /obj/machinery/netpod/proc/sever_connection()
 	if(isnull(occupant) || !connected)
+		connected = FALSE
 		return
 
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_NETPOD_SEVER)
+	connected = FALSE
 
 /obj/machinery/netpod/proc/validate_entry(mob/living/neo, mob/living/avatar)
 	if(QDELETED(neo) || QDELETED(avatar) || QDELETED(src) || !is_operational)

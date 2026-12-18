@@ -109,7 +109,7 @@ SUBSYSTEM_DEF(tetris_weekly_rewards)
 /datum/controller/subsystem/tetris_weekly_rewards/proc/collect_tetris_entries()
 	var/list/entries = list()
 	var/datum/db_query/Q = SSdbcore.NewQuery(
-		"SELECT ckey,value FROM [format_table_name("achievements")] WHERE achievement_key = :achievement_key ORDER BY value DESC",
+		"SELECT ckey,value FROM [format_table_name("achievements")] WHERE achievement_key = :achievement_key ORDER BY CAST(value AS SIGNED) DESC",
 		list("achievement_key" = TETRIS_SCORE)
 	)
 	if(!Q.warn_execute())

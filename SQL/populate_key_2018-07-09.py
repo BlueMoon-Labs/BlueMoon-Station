@@ -27,6 +27,14 @@ import sys
 from urllib.request import urlopen
 from datetime import datetime
 
+def quote_table_name(name):
+    """Quote a table name supplied on the command line for MySQL."""
+    if not isinstance(name, str) or not name or "\x00" in name:
+        raise ValueError("Table name must be a non-empty string without NUL bytes.")
+    # MySQLdb uses percent-formatting for parameters, so escape literal percent
+    # characters as well as quoting identifier delimiters.
+    return "`{0}`".format(name.replace("`", "``").replace("%", "%%"))
+
 if sys.version_info[0] < 3:
     raise Exception("Python must be at least version 3 for this script.")
 query_values = ""
@@ -49,8 +57,8 @@ if args.onlyckeymatch:
     where = " WHERE byond_key = ckey"
 db=MySQLdb.connect(host=args.address, user=args.username, passwd=args.password, db=args.database)
 cursor=db.cursor()
-player_table = args.playertable
-cursor.execute("SELECT ckey FROM {0}{1}".format(player_table, where))
+player_table = quote_table_name(args.playertable)
+cursor.execute("SELECT ckey FROM {0}{1}".format(player_table, where), ())
 ckey_list = cursor.fetchall()
 failed_ckeys = []
 start_time = datetime.now()

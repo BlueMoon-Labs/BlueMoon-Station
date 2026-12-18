@@ -1,16 +1,16 @@
 /datum/gear/uniform/tunic
 	name = "Tunic"
-	description = "A simple tunic."
+	description = "Простая туника."
 	path = /obj/item/clothing/under/tunic
 
 /datum/gear/uniform/raccveralls_alt
 	name = "Loose Overalls"
-	description = "A not-so-tight, and definitely not form fitting pair of overalls."
+	description = "Не такой уже тесный и точно не облегающий комбинезон."
 	path = /obj/item/clothing/under/raccveralls_alt
 
 /datum/gear/uniform/lumberjack
 	name = "Lumberjack Outfit"
-	description = "Makes you want to pull a genocide on trees."
+	description = "Хочется устроить геноцид деревьям."
 	path = /obj/item/clothing/under/lumberjack
 
 /datum/gear/uniform/halfsuit

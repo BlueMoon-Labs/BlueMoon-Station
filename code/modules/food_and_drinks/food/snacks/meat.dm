@@ -61,7 +61,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/cooking_oil = 3)
 	filling_color = "#EAD079"
 	tastes = list("raw crab" = 1)
-	foodtype = RAW | MEAT
+	foodtype = RAW | MEAT | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/meat/crab
 	name = "crab meat"
@@ -367,7 +367,8 @@
 
 /obj/item/reagent_containers/food/snacks/meat/steak/fish
 	name = "fish fillet"
-	icon_state = "grilled_carp_slice"
+	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
+	icon_state = "fishfry_carp"
 	tastes = list("charred sushi" = 1)
 	cooked_type = /obj/item/reagent_containers/food/snacks/dried_fish
 

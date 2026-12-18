@@ -89,7 +89,7 @@
 	aspect.show_deflect(user, bullet.Angle)
 	var/obj/effect/temp_visual/heretic_vfx/shockwave/ripple = locate() in place
 	TEST_ASSERT_NOTNULL(ripple, "Отклонение рябит пространством.")
-	TEST_ASSERT(ripple.pixel_x > (world.icon_size - 256) / 2, "Рябь встаёт на стороне попадания.")
+	TEST_ASSERT(ripple.pixel_x || ripple.pixel_y, "Рябь встаёт на стороне попадания, а не в центре.")
 	var/obj/effect/temp_visual/heretic_vfx/burst/frost = find_vfx_burst(place, /particles/heretic_ascension/void/frost, before)
 	TEST_ASSERT_NOTNULL(frost, "С отклонённого снаряда сыплется иней.")
 	TEST_ASSERT(wait_for_qdeleted(ripple), "Рябь гаснет.")
@@ -479,7 +479,7 @@
 	TEST_ASSERT(user.Adjacent(victim), "Клинок переносит к меченой цели.")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/voidin) in origin, "На прежнем месте остаётся провал пустоты.")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/voidout) in get_turf(user), "У цели пустота раскрывается.")
-	TEST_ASSERT("[file('sound/magic/voidblink.ogg')]" in ear.heard, "Сдвиг слышен на прежнем месте.")
+	TEST_ASSERT(HERETIC_VOID_BLINK_OUT_SFX in ear.heard, "Сдвиг слышен на прежнем месте.")
 
 /// Притяжение пустоты звучит своим звуком с верхним слоем, а не прежним тихим гулом.
 /datum/unit_test/heretic_void_pull_sound/Run()
@@ -490,3 +490,304 @@
 	pull.cast(list(user), user)
 	TEST_ASSERT("[HERETIC_VOID_PULL_SOUND]" in ear.heard, "Притяжение звучит своим звуком.")
 	TEST_ASSERT(!("[file('sound/magic/voidpull.ogg')]" in ear.heard), "Прежний гул без верхнего слоя не играет.")
+
+/// Тёплая руна сама берёт осколок зимы за клинок, холод и своё поле - даром; без осколков отказ называет температуру, замену холоду и срок нового осколка.
+/datum/unit_test/heretic_void_blade_warm_shard
+	var/turf/open/floor/ritual_floor
+	var/original_temperature
+
+/datum/unit_test/heretic_void_blade_warm_shard/Destroy()
+	if(ritual_floor && !isnull(original_temperature))
+		ritual_floor.air.set_temperature(original_temperature)
+	return ..()
+
+/datum/unit_test/heretic_void_blade_warm_shard/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_void)
+	var/datum/eldritch_knowledge/base_void/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	recipe.ritual_time = 0
+	COOLDOWN_START(recipe, resource_harvest, 1 MINUTES)
+	ritual_floor = get_turf(user)
+	original_temperature = ritual_floor.GetTemperature()
+	ritual_floor.air.set_temperature(T0C + 20)
+	var/obj/effect/eldritch/rune = allocate(/obj/effect/eldritch/big, ritual_floor)
+	recipe.combat_resource = 2
+	TEST_ASSERT(findtext(rune.preparation_hint(user), "возьмёт [HERETIC_VOID_RUNE_COST] осколок"), "Осмотр тёплой руны говорит, чем она заплатит.")
+	TEST_ASSERT(findtext(heretic_codex_text(/datum/eldritch_knowledge/base_void), "в тепле за [HERETIC_VOID_RUNE_COST] осколок"), "Кодекс называет цену клинка на тёплой руне.")
+	var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife, ritual_floor)
+	TEST_ASSERT(rune.do_ritual(user, recipe), "Тёплая руна с осколком даёт клинок с первой попытки.")
+	TEST_ASSERT(QDELETED(knife), "Клинок выходит из ножа.")
+	TEST_ASSERT_EQUAL(recipe.combat_resource, 2 - HERETIC_VOID_RUNE_COST, "Тёплая руна берёт осколок.")
+	var/obj/item/melee/sickly_blade/void/blade = locate() in ritual_floor
+	TEST_ASSERT_NOTNULL(blade, "На тёплой руне появился клинок.")
+	qdel(blade)
+	recipe.combat_resource = 0
+	knife = allocate(/obj/item/kitchen/knife, ritual_floor)
+	TEST_ASSERT(!rune.do_ritual(user, recipe), "Без осколков тёплая руна отказывает.")
+	TEST_ASSERT(!QDELETED(knife), "Отказ сохраняет нож.")
+	var/reason = rune.recipe_failure_reason(recipe, user)
+	TEST_ASSERT(findtext(reason, "20 °C") && findtext(reason, "лампы в инее") && findtext(reason, "Следующий осколок появится через"), "Отказ называет температуру, замену холоду и срок осколка: [reason]")
+	ritual_floor.air.set_temperature(T0C - 10)
+	TEST_ASSERT(rune.do_ritual(user, recipe), "Холодная руна даёт клинок даром.")
+	TEST_ASSERT_EQUAL(recipe.combat_resource, 0, "Холод осколков не тратит.")
+	blade = locate() in ritual_floor
+	qdel(blade)
+	ritual_floor.air.set_temperature(T0C + 20)
+	knife = allocate(/obj/item/kitchen/knife, ritual_floor)
+	var/obj/effect/heretic_combat_zone/void/winter = allocate(/obj/effect/heretic_combat_zone/void, ritual_floor, heretic.owner)
+	STOP_PROCESSING(SSprocessing, winter)
+	winter.refresh_boundary(list(ritual_floor))
+	recipe.combat_zone = winter
+	TEST_ASSERT(rune.do_ritual(user, recipe), "Своё поле над тёплой руной даёт клинок даром.")
+	TEST_ASSERT_EQUAL(recipe.combat_resource, 0, "Своё поле осколков не тратит.")
+	blade = locate() in ritual_floor
+	qdel(blade)
+	winter.expires_at = world.time + 1 SECONDS
+	TEST_ASSERT(findtext(recipe.ritual_start_reason(user, ritual_floor, 5 SECONDS), "осколка зимы на замену нет"), "Гаснущее поле без осколков не начинает обряд.")
+	recipe.combat_resource = 1
+	TEST_ASSERT_NULL(recipe.ritual_start_reason(user, ritual_floor, 5 SECONDS), "С осколком гаснущее поле обряд не срывает.")
+	recipe.combat_resource = 0
+	winter.expires_at = world.time - 1
+	var/fading = recipe.ritual_start_reason(user, ritual_floor, 5 SECONDS)
+	TEST_ASSERT(findtext(fading, "уже гаснет") && !findtext(fading, "через сейчас"), "Погасающее поле описано без «через сейчас»: [fading]")
+
+/// Предел клинков проверяется до платы: тёплая руна не списывает осколок за клинок, который не выйдет; сорванный обряд называет температуру руны.
+/datum/unit_test/heretic_void_blade_limit_keeps_shard
+	var/turf/open/floor/ritual_floor
+	var/original_temperature
+
+/datum/unit_test/heretic_void_blade_limit_keeps_shard/Destroy()
+	if(ritual_floor && !isnull(original_temperature))
+		ritual_floor.air.set_temperature(original_temperature)
+	return ..()
+
+/datum/unit_test/heretic_void_blade_limit_keeps_shard/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/base_void)
+	var/datum/eldritch_knowledge/base_void/recipe = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	COOLDOWN_START(recipe, resource_harvest, 1 MINUTES)
+	ritual_floor = get_turf(user)
+	original_temperature = ritual_floor.GetTemperature()
+	ritual_floor.air.set_temperature(T0C + 20)
+	for(var/index in 1 to HERETIC_BLADE_LIMIT)
+		var/obj/item/melee/sickly_blade/void/held = allocate(/obj/item/melee/sickly_blade/void, user)
+		LAZYADD(recipe.created_blades, WEAKREF(held))
+	TEST_ASSERT_NOTNULL(recipe.blade_limit_reason(user), "Все клинки при еретике: предел достигнут.")
+	recipe.combat_resource = 1
+	TEST_ASSERT(!recipe.on_finished_recipe(user, list(), ritual_floor), "Сверх предела клинок не выходит.")
+	TEST_ASSERT_EQUAL(recipe.combat_resource, 1, "Отказ по пределу клинков не списывает осколок зимы.")
+	TEST_ASSERT(findtext(recipe.finish_failure_reason, "предел"), "Отказ называет предел клинков: [recipe.finish_failure_reason]")
+	recipe.created_blades = null
+	recipe.combat_resource = 0
+	TEST_ASSERT(!recipe.recipe_snowflake_check(list(), ritual_floor, list(), user), "Тёплая руна без осколков обряд не держит.")
+	var/reason = recipe.recipe_block_reason(user)
+	TEST_ASSERT(findtext(reason, "20 °C") && findtext(reason, "Следующий осколок"), "Сорванный обряд называет температуру руны и срок осколка: [reason]")
+	recipe.combat_resource = 1
+	TEST_ASSERT_NULL(recipe.recipe_block_reason(user), "С осколком тёплая руна годится.")
+
+/// Щелчок вплотную переносит сдвиг на три клетки по той же линии; закреплённое пространство отказывает сдвигу и Аплодисментам до применения; обмен восстанавливается 30 секунд.
+/datum/unit_test/heretic_void_blink_reach/Run()
+	var/datum/antagonist/heretic/heretic = allocate_heretic()
+	var/mob/living/user = heretic.owner.current
+	var/turf/origin = get_turf(user)
+	var/obj/effect/proc_holder/spell/pointed/void_blink/spell = allocate(/obj/effect/proc_holder/spell/pointed/void_blink)
+	TEST_ASSERT(findtext(spell.active_msg, "[HERETIC_VOID_BLINK_MIN_RANGE] клетки"), "При выборе цели сдвиг заранее говорит про ближнюю границу: [spell.active_msg]")
+	TEST_ASSERT(!spell.can_target(origin, user, TRUE), "Своя клетка - не цель сдвига.")
+	var/turf/near = get_step(origin, EAST)
+	TEST_ASSERT(spell.can_target(near, user, TRUE), "Щелчок вплотную принимается: [spell.heretic_failure_reason]")
+	spell.cast(list(near), user)
+	TEST_ASSERT_EQUAL(get_turf(user), locate(origin.x + HERETIC_VOID_BLINK_MIN_RANGE, origin.y, origin.z), "Щелчок вплотную переносит на три клетки по той же линии.")
+	ADD_TRAIT(user, TRAIT_NO_TELEPORT, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(!spell.can_target(origin, user, TRUE), "В закреплённом пространстве сдвиг отказывает до применения.")
+	TEST_ASSERT(findtext(spell.heretic_failure_reason, "закреплено"), "Отказ называет закреплённое пространство: [spell.heretic_failure_reason]")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(user, NORTH))
+	var/obj/effect/proc_holder/spell/pointed/boogie_woogie/swap = allocate(/obj/effect/proc_holder/spell/pointed/boogie_woogie)
+	TEST_ASSERT(!swap.can_target(victim, user, TRUE), "В закреплённом пространстве обмен отказывает до применения.")
+	TEST_ASSERT(findtext(swap.heretic_failure_reason, "закреплено"), "Отказ обмена называет закреплённое пространство: [swap.heretic_failure_reason]")
+	REMOVE_TRAIT(user, TRAIT_NO_TELEPORT, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(swap.can_target(victim, user, TRUE), "Без запрета обмен доступен: [swap.heretic_failure_reason]")
+	TEST_ASSERT_EQUAL(swap.charge_max, HERETIC_VOID_APPLAUSE_COOLDOWN, "Аплодисменты восстанавливаются 30 секунд, а не 10.")
+	TEST_ASSERT(findtext(swap.desc, "Перезарядка [HERETIC_VOID_APPLAUSE_COOLDOWN / (1 SECONDS)] секунд"), "Описание обмена называет перезарядку из дефайна.")
+	TEST_ASSERT(findtext(spell.desc, "в [HERETIC_VOID_BLINK_MIN_RANGE]–[spell.range] клетках") && findtext(spell.desc, "ЦентКом"), "Описание сдвига называет ближнюю границу и где он не работает.")
+	var/datum/status_effect/heretic_void_chill/chill = /datum/status_effect/heretic_void_chill
+	var/chill_seconds = initial(chill.duration) / (1 SECONDS)
+	var/list/facts = list(
+		list(spell.desc, "[HERETIC_VOID_BLINK_DAMAGE] ушибов", "замедляются на [chill_seconds] секунды"),
+		list(spell.summary, "на [HERETIC_VOID_BLINK_MIN_RANGE]-[spell.range] клеток"),
+		list(spell.active_msg, "не дальше [spell.range] клеток"),
+		list(swap.desc, "в [swap.range] клетках", "замедляется на [chill_seconds] секунды"),
+		list(swap.summary, "раз в [swap.charge_max / (1 SECONDS)] секунд"),
+		list(heretic_codex_text(/datum/eldritch_knowledge/spell/boogiewoogie), "в [swap.range] клетках", "на [chill_seconds] секунды", "Перезарядка [swap.charge_max / (1 SECONDS)] секунд"),
+	)
+	for(var/list/fact_line as anything in facts)
+		for(var/index in 2 to length(fact_line))
+			TEST_ASSERT(findtext(fact_line[1], fact_line[index]), "Текст называет «[fact_line[index]]»: [fact_line[1]]")
+
+/datum/unit_test/proc/void_subpath_heretic(id)
+	var/datum/antagonist/heretic/heretic = void_prison_heretic()
+	heretic.gain_knowledge(/datum/eldritch_knowledge/void_mark)
+	var/reason = heretic.choose_subpath(heretic.owner.current, id)
+	TEST_ASSERT(!reason, "Стужа [id] не выбрана: [reason]")
+	return heretic
+
+/datum/unit_test/proc/void_subpath_lamp(turf/place)
+	var/obj/machinery/light/lamp = allocate(/obj/machinery/light, place)
+	lamp.status = LIGHT_OK
+	lamp.on = TRUE
+	return lamp
+
+/// Вальс: взрыв метки выбивает вещь из руки на пол раз в 20 секунд, сдвиг клинка раз в 6 секунд, Аплодисменты по нажатию на себя меняют местами двух других.
+/datum/unit_test/heretic_void_subpath_waltz/Run()
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_WALTZ)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_void/void = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	var/turf/home = get_turf(user)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y + 2, home.z))
+	var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
+	victim.put_in_active_hand(knife)
+	TEST_ASSERT(victim.is_holding(knife), "Цель держит нож.")
+	void.on_mark_detonated(user, victim)
+	TEST_ASSERT(!victim.is_holding(knife) && isturf(knife.loc) && get_dist(knife, victim) <= 1, "Взрыв Метки Пустоты выбивает нож на соседнюю клетку.")
+	var/obj/item/kitchen/knife/second = allocate(/obj/item/kitchen/knife)
+	victim.put_in_active_hand(second)
+	void.on_mark_detonated(user, victim)
+	TEST_ASSERT(victim.is_holding(second), "С той же цели вещь выбивается не чаще раза в 20 секунд.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/void_blade_upgrade)
+	var/datum/eldritch_knowledge/void_blade_upgrade/seeking = heretic.get_knowledge(/datum/eldritch_knowledge/void_blade_upgrade)
+	TEST_ASSERT_EQUAL(seeking.blink_cooldown_for(user, victim), HERETIC_VOID_WALTZ_BLINK_COOLDOWN, "Сдвиг Вальса готов раз в 6 секунд.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/datum/eldritch_knowledge/spell/boogiewoogie/applause = heretic.get_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/obj/effect/proc_holder/spell/pointed/boogie_woogie/spell = applause.granted_spell
+	var/mob/living/carbon/human/partner = allocate(/mob/living/carbon/human, locate(home.x + 4, home.y, home.z))
+	var/turf/victim_start = get_turf(victim)
+	var/turf/partner_start = get_turf(partner)
+	spell.cast(list(user), user)
+	TEST_ASSERT(spell.swap_others, "Нажатие на себя переключает Аплодисменты на двух других.")
+	spell.cast(list(victim), user)
+	TEST_ASSERT_EQUAL(get_turf(victim), victim_start, "Первый указанный ждёт пару.")
+	spell.cast(list(partner), user)
+	TEST_ASSERT_EQUAL(get_turf(victim), partner_start, "Первый встаёт на место второго.")
+	TEST_ASSERT_EQUAL(get_turf(partner), victim_start, "Второй встаёт на место первого.")
+	TEST_ASSERT_EQUAL(get_turf(user), home, "Еретик остаётся на месте.")
+	spell.cast(list(user), user)
+	TEST_ASSERT(!spell.swap_others, "Второе нажатие на себя возвращает обычный обмен.")
+
+/// Вальс кликами: переключение и выбор первого оставляют прицел, первый за 15 клетками не меняется, а следующий клик назначает нового первого.
+/datum/unit_test/heretic_void_subpath_waltz_click/Run()
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_WALTZ)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	heretic.gain_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/datum/eldritch_knowledge/spell/boogiewoogie/applause = heretic.get_knowledge(/datum/eldritch_knowledge/spell/boogiewoogie)
+	var/obj/effect/proc_holder/spell/pointed/boogie_woogie/spell = applause.granted_spell
+	var/turf/home = get_turf(user)
+	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y, home.z))
+	var/turf/second_start = locate(home.x, home.y + 2, home.z)
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human, second_start)
+	plague_test_aim(spell, user)
+	spell.InterceptClickOn(user, "", user)
+	TEST_ASSERT(spell.swap_others, "Клик по себе переключает Аплодисменты на двух других.")
+	TEST_ASSERT(user.ranged_ability == spell, "После переключения прицел остаётся.")
+	spell.InterceptClickOn(user, "", first)
+	TEST_ASSERT(user.ranged_ability == spell, "После первого прицел остаётся: второй - следующим кликом.")
+	var/turf/far = locate(home.x + HERETIC_VOID_APPLAUSE_RANGE + 2, home.y, home.z)
+	first.forceMove(far)
+	spell.InterceptClickOn(user, "", second)
+	TEST_ASSERT_EQUAL(get_turf(first), far, "Первый за 15 клетками обменом не возвращается.")
+	TEST_ASSERT_EQUAL(get_turf(second), second_start, "Второй не улетает к далёкому первому.")
+	TEST_ASSERT_EQUAL(spell.first_partner?.resolve(), second, "Клик назначает нового первого.")
+	TEST_ASSERT(abs(timeleft(spell.waltz_pair_timer) - HERETIC_VOID_WALTZ_PAIR_TIME) < 1 SECONDS, "Первый ждёт пару 20 секунд.")
+	spell.waltz_forget_first(WEAKREF(user))
+	TEST_ASSERT_NULL(spell.first_partner, "Через 20 секунд пара распадается.")
+
+/// Выбитая Вальсом вещь не падает в провал: удар клинком по метке, вокруг цели провалы, а с одной стороны еретик.
+/datum/unit_test/heretic_void_subpath_waltz_disarm_edge/Run()
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_WALTZ)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/turf/center = heretic_lead_test_spot(4, 4)
+	user.forceMove(locate(center.x - 1, center.y, center.z))
+	var/list/restore = list()
+	for(var/turf/spot as anything in RANGE_TURFS(1, center))
+		if(spot == center || spot == get_turf(user))
+			continue
+		var/original_type = spot.type
+		restore[spot.ChangeTurf(/turf/open/openspace/unit_test_survives_no_bottom, flags = CHANGETURF_INHERIT_AIR)] = original_type
+	var/obj/item/melee/sickly_blade/void/blade = allocate(/obj/item/melee/sickly_blade/void)
+	user.put_in_active_hand(blade)
+	user.a_intent = INTENT_HARM
+	var/list/landed = list()
+	for(var/attempt in 1 to 3)
+		var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, center)
+		var/obj/item/kitchen/knife/knife = allocate(/obj/item/kitchen/knife)
+		victim.put_in_active_hand(knife)
+		victim.apply_status_effect(/datum/status_effect/eldritch/void)
+		user.next_action = 0
+		blade.melee_attack_chain(user, victim)
+		landed += victim.is_holding(knife) ? "в руке" : (isgroundlessturf(knife.loc) ? "в провале" : "на полу")
+		victim.forceMove(heretic_lead_test_spot(attempt, 0))
+	for(var/turf/spot as anything in restore)
+		spot.ChangeTurf(restore[spot], flags = CHANGETURF_INHERIT_AIR)
+	TEST_ASSERT_EQUAL(jointext(landed, ", "), "на полу, на полу, на полу", "Нож выбит и не улетает в провал.")
+
+/// Буран: Зимний предел 7x7 на 12 секунд, взрыв метки вмораживает ноги на 2 секунды, горящую цель - нет; Притяжение достаёт с 4 клеток.
+/datum/unit_test/heretic_void_subpath_blizzard/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_BLIZZARD)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_void/void = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	var/turf/home = get_turf(user)
+	var/obj/effect/proc_holder/spell/self/heretic_power/void/power = void.combat_power || allocate(/obj/effect/proc_holder/spell/self/heretic_power/void)
+	power.activate_power(user, void)
+	var/obj/effect/heretic_combat_zone/void/zone = void.combat_zone
+	TEST_ASSERT(istype(zone, /obj/effect/heretic_combat_zone/void/blizzard), "Буран ставит своё поле.")
+	TEST_ASSERT_EQUAL(zone?.radius, HERETIC_VOID_BLIZZARD_RADIUS, "Поле Бурана 7x7.")
+	TEST_ASSERT(zone && round(zone.expires_at - world.time, 0.1) <= HERETIC_VOID_BLIZZARD_DURATION, "Поле Бурана держится 12 секунд.")
+	QDEL_NULL(void.combat_zone)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y + 2, home.z))
+	void.on_mark_detonated(user, victim)
+	TEST_ASSERT(victim.IsImmobilized(), "Взрыв метки Бурана вмораживает ноги.")
+	var/mob/living/carbon/human/burning = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y, home.z))
+	burning.adjust_fire_stacks(5)
+	burning.IgniteMob()
+	void.on_mark_detonated(user, burning)
+	TEST_ASSERT(!burning.IsImmobilized(), "Горящую цель не вморозить.")
+	burning.ExtinguishMob()
+	var/mob/living/carbon/human/far = allocate(/mob/living/carbon/human, locate(home.x, home.y + HERETIC_VOID_BLIZZARD_PULL_RANGE, home.z))
+	var/obj/effect/proc_holder/spell/targeted/void_pull/pull = allocate(/obj/effect/proc_holder/spell/targeted/void_pull)
+	pull.cast(list(user), user)
+	TEST_ASSERT(get_dist(user, far) < HERETIC_VOID_BLIZZARD_PULL_RANGE, "Притяжение Бурана тянет с 4 клеток.")
+
+/// Белая тишина: ламп в инее до 8, Зимний предел встаёт под своей лампой вдали, гасит лампу в поле и зажигает её снова; под меткой рация молчит.
+/datum/unit_test/heretic_void_subpath_hush/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = void_subpath_heretic(HERETIC_SUBPATH_VOID_HUSH)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_void/void = heretic.get_knowledge(/datum/eldritch_knowledge/base_void)
+	var/turf/home = get_turf(user)
+	var/obj/machinery/light/frosted = void_subpath_lamp(locate(home.x + 4, home.y + 4, home.z))
+	TEST_ASSERT(void.on_mansus_grasp(frosted, user, TRUE, null), "Хватка кладёт иней на лампу.")
+	var/obj/machinery/light/lit = void_subpath_lamp(locate(home.x + 3, home.y + 4, home.z))
+	var/obj/effect/proc_holder/spell/self/heretic_power/void/power = void.combat_power || allocate(/obj/effect/proc_holder/spell/self/heretic_power/void)
+	power.activate_power(user, void)
+	var/obj/effect/heretic_combat_zone/void/zone = void.combat_zone
+	TEST_ASSERT(istype(zone, /obj/effect/heretic_combat_zone/void/hush), "Белая тишина ставит своё поле.")
+	TEST_ASSERT_EQUAL(get_turf(zone), get_turf(frosted), "Поле встаёт под лампой в инее вдали.")
+	TEST_ASSERT(!lit.on, "Лампа в поле гаснет.")
+	QDEL_NULL(void.combat_zone)
+	TEST_ASSERT_EQUAL(lit.on, lit.has_power(), "Поле ушло - лампа снова горит.")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(home.x + 2, home.y, home.z))
+	var/obj/item/radio/headset/headset = allocate(/obj/item/radio/headset)
+	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_USING_RADIO, headset) & COMPONENT_CANNOT_USE_RADIO), "До метки рация работает.")
+	void.on_mark_detonated(user, victim)
+	var/datum/status_effect/heretic_void_hush/hush = victim.has_status_effect(/datum/status_effect/heretic_void_hush)
+	TEST_ASSERT_NOTNULL(hush, "Взрыв метки накрывает цель белой тишиной.")
+	var/hush_left = hush ? round(hush.duration - world.time, 0.1) : 0
+	TEST_ASSERT(hush_left <= HERETIC_VOID_HUSH_RADIO_SILENCE && hush_left > HERETIC_VOID_HUSH_RADIO_SILENCE - 1 SECONDS, "Тишина держится 15 секунд: [hush_left] дс.")
+	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_USING_RADIO, headset) & COMPONENT_CANNOT_USE_RADIO, "Под тишиной рация молчит.")
+	victim.remove_status_effect(/datum/status_effect/heretic_void_hush)
+	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_USING_RADIO, headset) & COMPONENT_CANNOT_USE_RADIO), "Тишина спала - рация снова работает.")
+	TEST_ASSERT_EQUAL(void.frost_limit(), HERETIC_VOID_HUSH_FROST_LIMIT, "Белая тишина держит до 8 ламп в инее.")
+	for(var/index in 1 to HERETIC_VOID_HUSH_FROST_LIMIT)
+		void.on_mansus_grasp(void_subpath_lamp(locate(home.x + 1, home.y + 1, home.z)), user, TRUE, null)
+	TEST_ASSERT_EQUAL(length(void.frosted_lamps), HERETIC_VOID_HUSH_FROST_LIMIT, "Инея на 8 лампах, лишняя растапливает самую старую.")

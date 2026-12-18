@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "ru"
-tone_instructions: "18+ adult project: do not flag adult content. English is normal for name/desc, technical terms, command parodies, reagent names, and game mechanic identifiers."
+tone_instructions: "Review in Russian. Adult content is intentional. Preserve the original language of name values and keep protocol identifiers intact. New or edited player-facing text, including desc, should be in Russian."
 early_access: false
 
 reviews:
@@ -10,7 +10,6 @@ reviews:
   poem: false
   review_status: true
   collapse_walkthrough: false
-
   path_filters:
     - "!icons/**"
     - "!sound/**"
@@ -51,6 +50,11 @@ reviews:
         Adult, sexual, and erotic content in code, text, and comments is intentional and expected.
         Do NOT flag, warn about, or suggest removing such content.
         Focus code review on code quality, bugs, and security — not content appropriateness.
+        New or edited code comments should be in Russian. Use // instead of /// where supported.
+        Prefer extending existing core code, sprites, sounds and other resources. Fix existing modules in place.
+        Reserve separate modules for large independent systems. Reuse existing macros and helpers.
+        CI tests may be added or changed. Only request new non-CI unit tests when the user asked for them.
+        Update outdated expectations only when they contradict the agreed behavior. Preserve regression coverage.
     - path: "**/*.dm"
       instructions: |
         This is DreamMaker (DM) code for a Space Station 13 server (BYOND 516 engine).
@@ -59,7 +63,12 @@ reviews:
         - Absolute type paths only (/datum/thing, never relative)
         - snake_case for paths and variables
         - Tabs for indentation, never spaces
-        - No dynamic member access via : operator (obj:var, obj:proc()) — cast to proper type instead. Note: ?: (null-coalescing) and ?. (null-conditional) are different operators and ARE allowed
+        - Cast to the appropriate type instead of using dynamic obj:var or obj:proc() access. Distinguish ?. and ?: from dynamic access and check their DM semantics
+        - Order fields as name, desc, icons and related settings, other overrides, then var/ declarations. Append new overrides and variables to their respective groups
+        - Check all overrides, including modular ones, for matching parameter names and order. Named calls may fail at runtime. Use ..() or . = ..() unless deliberately changing arguments
+        - Prefer span_...() over inline HTML spans and tgui_input_* over native prompts. Preserve input validation and cancellation handling
+        - Avoid unnecessary allocations, scans and updates in movement, mouse, HUD, Life and processing code. Prefer events and existing indexes. Check cache invalidation
+        - When migrating saved preferences, bump SAVEFILE_VERSION_MAX and gate update_preferences() or update_character() on the old version. Preserve player choices on subsequent loads
         - Early return over deep nesting
         - No magic numbers — use #define constants
         - Descriptive variable names (user not M, target not A)
@@ -71,21 +80,18 @@ reviews:
         - No getter procs — access variables directly or use macros
 
         === LOCALIZATION ===
-        - English is expected and correct for: name, technical terms, programming references, Linux command parodies, chemical names
-        - Do NOT suggest translating these to Russian — they follow SS13 conventions
-        - All player-visible text should be in Russian unless covered by the exceptions above.
-        - Flag any English text in user-facing chat messages, UI labels, or other player-visible text that is not covered by the exceptions above
+        - New or edited player-facing text, including desc, chat messages and UI labels, should be in Russian
+        - Preserve the original language of all name values, including set name, unless explicitly requested otherwise. Keep protocol keys, action IDs, type paths and icon states intact
 
         === GARBAGE COLLECTION ===
         - Always use qdel(obj) to delete objects, NEVER use del(obj) or del obj
-        - Destroy() must call parent and return a QDEL_HINT: QDEL_HINT_QUEUE (default), QDEL_HINT_LETMELIVE, QDEL_HINT_IWILLGC, QDEL_HINT_HARDDEL
-        - Destroy() must null out all references to other datums to allow GC (circular refs prevent collection)
-        - Use QDEL_NULL(item) to qdel and null in one call
-        - Use QDEL_LIST(L) / QDEL_LIST_ASSOC(L) to clean up lists of objects
-        - Use QDEL_IN(item, delay) for deferred deletion; if delay > 5 MINUTES, it auto-uses WEAKREF to avoid holding hard ref
+        - Destroy() should return ..() by default. Check special QDEL_HINT_* choices against code/__DEFINES/qdel.dm
+        - Release external registrations and references on completion, cancellation, owner or HUD changes, disconnect and deletion. Check processing, client.screen and pending callbacks
+        - Use QDEL_NULL(item) or QDEL_LIST(L) only for owned objects. QDEL_LIST_ASSOC(L) deletes keys and values. Use QDEL_LIST_ASSOC_VAL(L) when only values are owned
+        - QDEL_IN(item, delay) uses WEAKREF when delay > GC_FILTER_QUEUE. Use QDEL_IN_STOPPABLE for cancellable deletion
         - Use WEAKREF(datum) to get a weak reference that won't prevent GC — critical for long-lived caches/timers
-        - Check QDELETED(X) (null or destroyed) or QDELING(X) (destroyed) before using references that might be stale
-        - Clean up registered signals, timers (active_timers), and components in Destroy()
+        - Use QDELETED(X) for potentially stale nullable references. QDELING(X) requires a non-null object
+        - Base /datum/Destroy() handles standard timers, signals and components. Check additional registrations and preserve parent cleanup
         - Never store strong references to objects in global/static lists without cleanup — use weakrefs or register for COMSIG_PARENT_QDELETING
 
         === ASYNC & TIMERS ===
@@ -108,7 +114,6 @@ reviews:
 
         === BYOND 516 FEATURES ===
         - astype(val, /type) is preferred over (istype(val, /type) ? val : null) — it's faster and supports ?. chaining: astype(x, /mob)?.proc()
-        - Null-conditional operators ?. and ?: are available — use them for safe access chains
         - The <=> spaceship operator returns -1/0/1 for comparisons — use in sort procs
         - ||= and &&= compound assignment operators are available
         - alist() is an associative-only list with better performance than list() for key-value data — no random access, no duplicate keys, numbers allowed as keys
@@ -120,21 +125,19 @@ reviews:
         - world.Export() supports POST and HTTPS requests
         - WebView2 replaces old IE browser — target ES2020 JavaScript, use BYOND.winset/winget JS API
         - DM uses 32-bit floats — watch for precision loss with large numbers (>7 significant digits)
-        - world.Profile() can return the STRING "over" for overflowed values — always check isnum() before numeric comparisons
+        - world.Profile() returns profile data or null. In the default flat proc profile, "over" is a column header. Skip the six headers, extract the desired column from each six-value row and check isnum() before comparing. Decode JSON output first. The sendmaps format differs
     - path: "tgui/**/*.{ts,tsx,js,jsx}"
       instructions: |
-        TGUI code uses Inferno framework (NOT React).
-        - No useMemo or useCallback (don't exist in Inferno)
-        - useLocalState setter triggers synchronous re-render — NEVER call during render body (causes infinite loop crash)
+        TGUI uses React 19 and React DOM.
+        - Prefer useState for local state. Use useMemo and useCallback when justified. Avoid setters or act() during render. useLocalState dispatches to a shared store
+        - BYOND flags may be numeric 0 or 1. Use !!flag or a ternary with null in JSX and explicit comparisons for counts to avoid rendering a stray 0
+        - Check map gestures and tooltips at DPR 2 with TGUI zoom at 50% and 100%. Keep tooltips under the same CSS zoom as their anchors. Convert screen deltas using the rendered width divided by clientWidth, without extra DPR scaling
+        - Use pointer capture, update both axes together and persist the offset once when the gesture ends, including cancellation and lost capture
         - DM uses 32-bit floats — values from act() lose precision above ~7 significant digits
-        - User-facing UI labels, descriptions, and messages should be in Russian
-        - English is expected and correct for: name, technical terms, programming references, Linux command parodies, chemical names
-        - Do NOT suggest translating these to Russian — they follow SS13 conventions
-        - All player-visible text should be in Russian unless covered by the exceptions above.
-        - Flag any English text in user-facing chat messages, UI labels, or other player-visible text that is not covered by the exceptions above
+        - New or edited UI labels, descriptions, tooltips and messages should be in Russian. Preserve the original language of name values unless explicitly requested otherwise. Keep interface IDs, action IDs and data keys intact
     - path: "modular_bluemoon/**"
       instructions: |
-        BlueMoon-specific modular content. Preferred location for new custom features.
+        Extend existing BlueMoon modules in place. Prefer existing core files for small additions to core behavior and resources. Create separate modules for large independent systems.
     - path: "code/__DEFINES/**"
       instructions: |
         Global constants, macros, bitflags. Changes affect entire codebase.
@@ -168,3 +171,4 @@ knowledge_base:
     enabled: true
   learnings:
     scope: "local"
+

@@ -39,7 +39,10 @@ interface GeneralData {
   hideCkey: boolean;
   customBloodColor: boolean;
   bloodColor: string;
-  hardsuitWithTail: boolean;
+  bloodType: string;
+  canSelectBloodType: boolean;
+  // Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+  // hardsuitWithTail: boolean;
   secDept: string;
   aiCoreDisplay: string;
   pdaColor: string;
@@ -58,6 +61,7 @@ interface GeneralData {
 }
 
 interface GeneralOptions {
+  bloodTypes: { label: string; value: string; description: string }[];
   securityDepts: string[];
   aiCoreScreens: string[];
   pdaStyles: string[];
@@ -190,6 +194,8 @@ export const GeneralTab = () => {
 
   const values = appearance?.values || {};
   const field = (key: string) => renderFeatureField(fields, values, key);
+  const bloodTypes = options.bloodTypes || [];
+  const bloodType = bloodTypes.find((option) => option.value === general.bloodType);
 
   const antag = appearance?.antagOptIn;
   const currentLevel = asArray(antag?.levels).find(
@@ -229,6 +235,28 @@ export const GeneralTab = () => {
             value={general.hideCkey}
             action="toggle_hide_ckey"
           />
+          {general.canSelectBloodType ? (
+            <>
+              <SelectRow
+                label="Группа крови"
+                tooltip={bloodTypes
+                  .map((option) => `${option.label}: ${option.description}`)
+                  .join('\n')}
+                value={general.bloodType}
+                options={bloodTypes}
+                action="set_blood_type"
+              />
+              {bloodType && (
+                <Box color="label" mb={1}>
+                  {bloodType.description}
+                </Box>
+              )}
+            </>
+          ) : (
+            <FieldRow label="Группа крови">
+              <Box color="label">У этого вида нельзя выбрать группу крови.</Box>
+            </FieldRow>
+          )}
           <ToggleRow
             label="Свой цвет крови"
             value={general.customBloodColor}
@@ -241,12 +269,14 @@ export const GeneralTab = () => {
               action="set_blood_color"
             />
           )}
+          {/* Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
           <ToggleRow
             label="Скафандры имеют хвост"
             tooltip="Хвост остаётся виден поверх надетого скафандра."
             value={general.hardsuitWithTail}
             action="toggle_hardsuit_with_tail"
           />
+          */}
         </SettingsSection>
 
         <SettingsSection title="Профессии" icon="briefcase">

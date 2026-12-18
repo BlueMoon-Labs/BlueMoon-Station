@@ -121,6 +121,8 @@
 	var/alerttooltipstyle = ""
 	var/override_alerts = FALSE //If it is overriding other alerts of the same type
 	var/mob/owner //Alert owner
+	/// Встаёт после остальных предупреждений и не вытесняет их из пяти слотов.
+	var/low_priority = FALSE
 
 	/// Boolean. If TRUE, the Click() proc will attempt to Click() on the master first if there is a master.
 	var/click_master = TRUE
@@ -1198,18 +1200,30 @@ so as to remain in compliance with the most up-to-date laws."
 
 // PRIVATE = only edit, use, or override these if you're editing the system as a whole
 
+/// Предупреждения в порядке слотов: сначала обычные по времени появления, затем low_priority.
+/mob/proc/get_alerts_in_order()
+	. = list()
+	var/list/deferred = list()
+	for(var/category in alerts)
+		var/atom/movable/screen/alert/alert = alerts[category]
+		if(alert.low_priority)
+			deferred += alert
+		else
+			. += alert
+	. += deferred
+
 // Re-render all alerts - also called in /datum/hud/show_hud() because it's needed there
 /datum/hud/proc/reorganize_alerts(mob/viewmob)
 	var/mob/screenmob = viewmob || mymob
 	if(!screenmob.client)
 		return
-	var/list/alerts = mymob.alerts
+	var/list/alerts = mymob.get_alerts_in_order()
 	if(!hud_shown)
-		for(var/i = 1, i <= alerts.len, i++)
-			screenmob.client.screen -= alerts[alerts[i]]
+		for(var/alert in alerts)
+			screenmob.client.screen -= alert
 		return TRUE
 	for(var/i = 1, i <= alerts.len, i++)
-		var/atom/movable/screen/alert/alert = alerts[alerts[i]]
+		var/atom/movable/screen/alert/alert = alerts[i]
 		if(alert.icon_state == "template")
 			alert.icon = ui_style
 		switch(i)

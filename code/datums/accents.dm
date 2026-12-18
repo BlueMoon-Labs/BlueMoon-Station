@@ -12,6 +12,14 @@
 	message = trim(message)
 	return message
 
+/datum/accent/proc/applyAccentToSpeech(message, list/replacements)
+	var/custom_say_delimiter = findtext_char(message, "*")
+	if(!custom_say_delimiter)
+		return applyAccent(message, replacements)
+	var/custom_say_prefix = copytext_char(message, 1, custom_say_delimiter + 1)
+	var/spoken_message = copytext_char(message, custom_say_delimiter + 1)
+	return "[custom_say_prefix][applyAccent(spoken_message, replacements)]"
+
 /datum/accent/lizard
 	var/static/list/replacements = list(
 		new /regex("s+", "g") = "sss",
@@ -33,7 +41,7 @@
 /datum/accent/lizard/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/canine
@@ -47,7 +55,7 @@
 /datum/accent/canine/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/feline
@@ -63,7 +71,7 @@
 /datum/accent/feline/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/bird
@@ -79,7 +87,7 @@
 /datum/accent/bird/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/fly
@@ -95,7 +103,7 @@
 /datum/accent/fly/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/abductor/modify_speech(list/speech_args, datum/source)
@@ -160,7 +168,7 @@
 /datum/accent/fluffy/modify_speech(list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(length(message) && message[1] != "*" && message[1] != "!")
-		speech_args[SPEECH_MESSAGE] = applyAccent(message,replacements)
+		speech_args[SPEECH_MESSAGE] = applyAccentToSpeech(message,replacements)
 	return speech_args
 
 /datum/accent/span

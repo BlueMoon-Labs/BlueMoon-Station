@@ -10,6 +10,8 @@ SUBSYSTEM_DEF(ticker)
 
 	var/current_state = GAME_STATE_STARTUP	//state of current round (used by process()) Use the defines GAME_STATE_* !
 	var/force_ending = 0					//Round was ended by admin intervention
+	/// До этого момента сценарный финал откладывает обычные проверки конца раунда.
+	var/scheduled_round_end_at = 0 // Bluemoon ADD
 	// If true, there is no lobby phase, the game starts immediately.
 	var/start_immediately = FALSE
 	var/setup_done = FALSE //All game setup done including mode post setup and
@@ -33,6 +35,7 @@ SUBSYSTEM_DEF(ticker)
 	SCRIPTURE_APPLICATION = FALSE) //list of clockcult scripture states for announcements
 
 	var/delay_end = 0						//if set true, the round will not restart on it's own
+	var/delay_end_revision = 0
 	var/admin_delay_notice = ""				//a message to display to anyone who tries to restart the world after a delay
 	var/ready_for_reboot = FALSE			//all roundend preparation done with, all that's left is reboot
 
@@ -87,6 +90,15 @@ SUBSYSTEM_DEF(ticker)
 	var/graceful_ending_unrecoreded = FALSE
 
 	// BLUEMOON ADD END
+
+/// Reject even an on/off cycle that restored the boolean while a dialog was open.
+/datum/controller/subsystem/ticker/proc/round_end_delay_current(expected_delay, expected_revision)
+	return delay_end == expected_delay && delay_end_revision == expected_revision
+
+/datum/controller/subsystem/ticker/proc/set_round_end_delay(delayed, notice)
+	delay_end_revision++
+	admin_delay_notice = notice
+	delay_end = delayed
 
 /datum/controller/subsystem/ticker/Initialize(timeofday)
 	load_mode()
@@ -281,7 +293,13 @@ SUBSYSTEM_DEF(ticker)
 			scripture_states = scripture_unlock_alert(scripture_states)
 			//SSshuttle.autoEnd()
 
-			if(!roundend_check_paused && mode.check_finished(force_ending) || force_ending)
+			// Bluemoon ADD START
+			var/waiting_for_round_end = scheduled_round_end_at > world.time
+			if(scheduled_round_end_at && !waiting_for_round_end)
+				force_ending = TRUE
+			// Bluemoon ADD END
+			if((!roundend_check_paused && !waiting_for_round_end && mode.check_finished(force_ending)) || force_ending) // Bluemoon EDIT
+				scheduled_round_end_at = 0 // Bluemoon ADD
 				current_state = GAME_STATE_FINISHED
 				toggle_ooc(TRUE) // Turn it on
 				toggle_aooc(TRUE) // Turn it on
@@ -296,6 +314,7 @@ SUBSYSTEM_DEF(ticker)
 	var/init_start = world.timeofday
 	if(emergency_swap >= 10)
 		force_gamemode("Extended")	// If everything fails extended does not have hard requirements for starting, could be changed if needed.
+	sync_round_type_from_master_mode()
 	mode = config.pick_mode(GLOB.master_mode)
 	if(!mode.can_start())
 		to_chat(world, "<B>Unable to start [mode.name].</B> Not enough players, [mode.required_players] players and [mode.required_enemies] eligible antagonists needed. Reverting to pre-game lobby.")
@@ -342,6 +361,8 @@ SUBSYSTEM_DEF(ticker)
 
 	CHECK_TICK
 	GLOB.start_landmarks_list = shuffle(GLOB.start_landmarks_list) //Shuffle the order of spawn points so they dont always predictably spawn bottom-up and right-to-left
+	if(CONFIG_GET(flag/allow_ai))
+		setup_station_ai_infrastructure()
 	// Порядок стадий менять нельзя: экипировка ждёт созданных персонажей, манифест -
 	// экипированных, перенос ключей - записанных в манифест. Уступать тик между
 	// стадиями и внутри них - можно, каждая стадия сама по себе атомарной не является.
@@ -408,6 +429,18 @@ SUBSYSTEM_DEF(ticker)
 	SSshuttle.realtimeofstart = world.realtime
 
 	return TRUE
+
+/// Синхронизирует GLOB.round_type с сохранённым/выставленным GLOB.master_mode.
+/// Нужно на старте сервера: load_mode() берёт master_mode с диска, а round_type
+/// остаётся инициализированным Medium или от прошлого раунда.
+/datum/controller/subsystem/ticker/proc/sync_round_type_from_master_mode()
+	switch(GLOB.master_mode)
+		if(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_LIGHT)
+			GLOB.round_type = GLOB.master_mode
+		if(ROUNDTYPE_DYNAMIC, ROUNDTYPE_DYNAMIC_MEDIUM)
+			GLOB.round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+		if(ROUNDTYPE_EXTENDED)
+			GLOB.round_type = ROUNDTYPE_EXTENDED
 
 /datum/controller/subsystem/ticker/proc/force_gamemode(gamemode)
 	if(gamemode)
@@ -509,7 +542,6 @@ SUBSYSTEM_DEF(ticker)
 		player.create_character(FALSE)
 		if(player.new_character && player.client && player.client.prefs) // we cannot afford a runtime, ever
 			.++
-			LAZYOR(player.client.prefs.slots_joined_as, player.client.prefs.default_slot)
 			LAZYOR(player.client.prefs.characters_joined_as, player.new_character.real_name)
 		else
 			stack_trace("WARNING: Either a player did not have a new_character, did not have a client, or did not have preferences. This is VERY bad.")
@@ -697,6 +729,7 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/Recover()
 	current_state = SSticker.current_state
 	force_ending = SSticker.force_ending
+	scheduled_round_end_at = SSticker.scheduled_round_end_at // Bluemoon ADD
 	hide_mode = SSticker.hide_mode
 	mode = SSticker.mode
 	event_time = SSticker.event_time
@@ -712,6 +745,7 @@ SUBSYSTEM_DEF(ticker)
 	availablefactions = SSticker.availablefactions
 
 	delay_end = SSticker.delay_end
+	delay_end_revision = SSticker.delay_end_revision + 1
 
 	triai = SSticker.triai
 	tipped = SSticker.tipped

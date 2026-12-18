@@ -26,6 +26,7 @@
 	reminded_times_left = 2 // BLUEMOON ADD
 
 /datum/antagonist/heretic/admin_add(datum/mind/new_owner,mob/admin)
+	warn_admin_about_heretic_count(admin)
 	give_equipment = TRUE
 	new_owner.add_antag_datum(src)
 	message_admins("[key_name_admin(admin)] has heresized [key_name_admin(new_owner)].")
@@ -34,16 +35,18 @@
 /datum/antagonist/heretic/greet()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/ambience/antag/ecult_op.ogg', 100, FALSE, pressure_affected = FALSE)
 	to_chat(owner, span_eldritch_big("Вы — еретик!"))
-	to_chat(owner, span_eldritch("Кнопка «Призвать кодекс» кладёт книгу в руку, Z открывает её. Выберите путь - выбор необратим. Первые шаги по порядку - в кодексе, глава «Помощь», раздел «Начало»."))
+	to_chat(owner, span_eldritch("Кнопка «Призвать кодекс» кладёт книгу в руку, Z открывает её. Выберите путь: сменить его можно один раз, в первые [DisplayTimeText(HERETIC_PATH_RESET_WINDOW)] после выбора и до первой жертвы. Первые шаги по порядку - в кодексе, глава «Помощь», раздел «Начало»."))
+	to_chat(owner, span_notice("Не хотите играть еретиком? В первые [DisplayTimeText(HERETIC_ROLE_ABANDON_WINDOW)] и до первой жертвы от роли можно отказаться в кодексе, глава «Помощь», раздел «Начало»."))
 	var/hotkey_help = html_encode(format_ability_hotkey_help(owner.current.client?.prefs))
 	to_chat(owner, span_notice(hotkey_help))
-	to_chat(owner, span_notice("Мансус защищает еретиков и их слуг от боевой магии друг друга независимо от наличия кодекса. Обычный физический урон эта защита не останавливает. Еретики и их слуги не подходят для подношений. Чужое вознесение не закрывает ваш путь к вознесению."))
+	to_chat(owner, span_notice("Мансус защищает еретиков и их слуг от боевой магии друг друга независимо от наличия кодекса. Обычный физический урон эта защита не останавливает, а на полигоне её снимает дуэль. Еретики и их слуги не подходят для подношений. Чужое вознесение не закрывает ваш путь к вознесению."))
 	to_chat(owner, span_notice("На старте у вас [HERETIC_STARTING_KNOWLEDGE] очка знаний для развития пути и [HERETIC_STARTING_SIDE_KNOWLEDGE] побочных — для общих знаний и улучшений. Побочных очков хватает на рецепты мантии и глаз после первой платной ступени. Каждый разлом доступен каждому еретику отдельно: чужое исследование не забирает ваши очки."))
 	to_chat(owner, span_notice("Начальное число разломов на станции: [HERETIC_INFLUENCE_INITIAL_COUNT]. Затем появляется ещё один каждые [DisplayTimeText(HERETIC_INFLUENCE_INTERVAL)]. Лимит исследований за раунд: [HERETIC_INFLUENCE_LIMIT]. Чередуйте поиск с охотой: живое сердце назначает и отслеживает цель. Охоте годятся только согласные на неё: у их ног слева синее кольцо (только живым), оранжевый прицел или красный круг.Обезвредьте её: свяжите наручниками, оглушите или сбейте с ног. Цель в крите принимается без наручников. Коснитесь её живым сердцем, и круг проступит прямо под телом, или положите сердце рядом с ней на руне и начните Обряд возвращения. Круг удержит жертву на время 8-секундного канала; после Мансуса она вернётся живой, а вы получите два очка знаний и одно побочное. Труп назначенной цели, согласной быть целью убийства, тоже засчитывается, но даёт только одно очко знаний и остаётся на месте. Каждая душа принимается только один раз. У каждого пути есть своё дело вне боя: оно описано в кодексе, даёт очки знаний и пополняет запас силы."))
 	owner.announce_objectives()
 
 /datum/antagonist/heretic/on_gain()
 	var/mob/living/current = owner.current
+	role_gained_at = world.time
 	owner.teach_crafting_recipe(/datum/crafting_recipe/heretic/codex)
 	owner.special_role = ROLE_HERETIC
 	if(ishuman(current))
@@ -76,6 +79,7 @@
 		return
 	role_removed = TRUE
 	clear_combat_resource_alert()
+	clear_evolution()
 	if(innate_body)
 		remove_innate_effects(innate_body)
 	STOP_PROCESSING(SSprocessing, src)
@@ -84,6 +88,7 @@
 			GLOB.reality_smash_track.RemoveMind(owner)
 		if(owner.special_role == ROLE_HERETIC)
 			owner.special_role = null
+	drop_subpath(owner?.current)
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_lose(owner?.current)
@@ -107,11 +112,14 @@
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_body_lose(old_body)
 		knowledge.innate?.unbind()
+	var/datum/heretic_subpath/chosen = subpath_datum()
+	chosen?.on_body_lose(src, old_body)
 	. = ..()
 	for(var/knowledge_type in researched_knowledge)
 		var/datum/eldritch_knowledge/knowledge = researched_knowledge[knowledge_type]
 		knowledge.on_body_gain(new_body)
 		knowledge.bind_innate(new_body)
+	chosen?.on_body_gain(src, new_body)
 	update_combat_resource_alert(FALSE, new_body)
 
 /datum/antagonist/heretic/proc/equip_cultist()
@@ -232,6 +240,7 @@
 	RegisterSignal(current, COMSIG_MOB_ITEM_AFTERATTACK, PROC_REF(on_item_afterattack))
 	update_combat_resource_alert(FALSE, current)
 	update_codex_alert(current)
+	heretic_lead_refresh_patina(current)
 
 /datum/antagonist/heretic/remove_innate_effects(mob/living/mob_override)
 	. = ..()
@@ -248,6 +257,7 @@
 		handle_clown_mutation(current, removing = FALSE)
 	current.faction -= "heretics"
 	UnregisterSignal(current, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, COMSIG_MOB_ITEM_AFTERATTACK))
+	heretic_lead_refresh_patina_later(current)
 
 /datum/antagonist/heretic/proc/on_innate_body_deleted(mob/living/source)
 	SIGNAL_HANDLER
@@ -272,6 +282,7 @@
 /datum/antagonist/heretic/get_admin_commands()
 	. = ..()
 	.["Equip"] = CALLBACK(src,PROC_REF(equip_cultist))
+	.["Сбросить путь"] = CALLBACK(src, PROC_REF(admin_reset_path))
 
 /datum/antagonist/heretic/roundend_report()
 	var/list/parts = list()
@@ -340,6 +351,7 @@
 	researched_knowledge[initialized_knowledge.type] = initialized_knowledge
 	initialized_knowledge.combat_resource_owner = WEAKREF(src)
 	initialized_knowledge.on_gain(owner?.current)
+	refresh_subpath_power()
 	update_combat_resource_alert()
 	return TRUE
 
@@ -360,6 +372,9 @@
 /datum/antagonist/heretic/antag_panel()
 	var/list/parts = list()
 	parts += ..()
+	var/datum/heretic_path/path = GLOB.heretic_paths[selected_path]
+	var/datum/heretic_subpath/chosen = subpath_datum()
+	parts += "<b>Путь:</b> [path ? path.name : "не выбран"][chosen ? ", [path.subpath_title]: [chosen.name]" : ""]"
 	parts += "<b>Текущие цели живого сердца:</b>"
 	if(!hunt_target)
 		parts += "Отсутствует."

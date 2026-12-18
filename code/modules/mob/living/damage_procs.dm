@@ -1,4 +1,9 @@
 
+/mob/living
+	/// Счётчик aegis-щита от ксено-пилонов Black Mesa (/obj/structure/xen_pylon/nihilanth).
+	/// Пока > 0, apply_damage полностью блокируется - аналог shielded у /blackmesa/xen мобов.
+	var/xen_aegis = 0
+
 /**
   * Applies damage to this mob
   *
@@ -15,6 +20,9 @@
   * Returns TRUE if damage applied
   */
 /mob/living/proc/apply_damage(damage = 0,damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE)
+	if(xen_aegis > 0 && !forced)
+		balloon_alert_to_viewers("ineffective!")
+		return FALSE
 	SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMAGE, damage, damagetype, def_zone, blocked, forced, spread_damage, wound_bonus, bare_wound_bonus, sharpness)
 	var/hit_percent = (100-blocked)/100
 	if(!damage || (hit_percent <= 0))
@@ -25,9 +33,6 @@
 			adjustBruteLoss(damage_amount, forced = forced)
 		if(BURN)
 			adjustFireLoss(damage_amount, forced = forced)
-			// Энергетическое оружие (и любой ожог) выжигает кровь: 20 урона = 20 крови
-			if(damage_amount > 0 && iscarbon(src))
-				src.blood_volume = max(src.blood_volume - round(damage_amount * 1), 0)
 		if(TOX)
 			adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
@@ -70,6 +75,9 @@
 
 
 /mob/living/proc/apply_damages(brute = 0, burn = 0, tox = 0, oxy = 0, clone = 0, def_zone = null, blocked = FALSE, stamina = 0, brain = 0)
+	if(xen_aegis > 0)
+		balloon_alert_to_viewers("ineffective!")
+		return FALSE
 	if(blocked >= 100)
 		return FALSE
 	if(brute)

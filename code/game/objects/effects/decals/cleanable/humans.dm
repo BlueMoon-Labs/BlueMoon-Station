@@ -19,7 +19,7 @@
 		qdel(C)
 		return FALSE
 	if (C.blood_DNA)
-		blood_DNA |= C.blood_DNA
+		transfer_blood_dna(C.blood_DNA)
 	qdel(C)
 	update_icon()
 	return FALSE
@@ -28,8 +28,9 @@
 	..()
 	update_icon()
 
-/obj/effect/decal/cleanable/blood/transfer_mob_blood_dna()
+/obj/effect/decal/cleanable/blood/transfer_mob_blood_dna(mob/living/L)
 	. = ..()
+	add_nebula_nausea(L.diseases)
 	update_icon()
 
 /obj/effect/decal/cleanable/blood/update_icon()

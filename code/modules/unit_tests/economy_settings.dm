@@ -1,11 +1,21 @@
 /// economy.json из репозитория грузится без ошибок и задаёт ненулевые основные числа.
 /datum/unit_test/economy_settings_repo_config/Run()
 	var/datum/economy_settings/settings = new
-	var/list/errors = settings.load(ECONOMY_CONFIG_PATH)
+	var/list/errors = settings.load(ECONOMY_REPO_CONFIG_PATH)
 	TEST_ASSERT(!length(errors), "economy.json: [jointext(errors, "; ")]")
 	TEST_ASSERT(settings.wage_floor > 0, "wage_floor не задан")
 	TEST_ASSERT_EQUAL(length(settings.wages), 6, "Шесть грейдов зарплаты")
 	TEST_ASSERT(islist(settings.raw), "Сырой JSON сохранён для секций рынка")
+
+/// Числа секции market в economy.json из репозитория совпадают с дефолтами кода: без файла в папке конфига рынок играет по тем же числам.
+/datum/unit_test/economy_settings_repo_market_matches_defaults/Run()
+	var/datum/economy_settings/loaded = new
+	TEST_ASSERT(!length(loaded.load(ECONOMY_REPO_CONFIG_PATH)), "economy.json грузится без ошибок")
+	var/list/market = loaded.raw["market"]
+	TEST_ASSERT(islist(market), "В economy.json есть секция market")
+	for(var/key in market)
+		if(!ECON_CONFIG_COMMENT_KEY(key) && isnum(market[key]) && (key in SSmarket.vars))
+			TEST_ASSERT_EQUAL(market[key], initial(SSmarket.vars[key]), "market.[key] в economy.json расходится с дефолтом кода")
 
 /// Неверный тип и неизвестный ключ отвергаются, дефолт остаётся.
 /datum/unit_test/economy_settings_rejects_bad_keys/Run()
@@ -50,7 +60,6 @@
 	section["saving_goal_minutes"] = 45
 	section["slot_house_edge"] = 12
 	section["slot_card_deposit_max"] = 2000
-	section["lottery_house_share"] = 20
 	section["vend_premium_sink_share"] = 70
 	section["grant_payroll_share"] = 90
 	section["contract_work_mult"] = 0.8
@@ -70,7 +79,6 @@
 	TEST_ASSERT_EQUAL(settings.saving_goal_minutes, 45, "saving_goal_minutes")
 	TEST_ASSERT_EQUAL(settings.slot_house_edge, 12, "slot_house_edge")
 	TEST_ASSERT_EQUAL(settings.slot_card_deposit_max, 2000, "slot_card_deposit_max")
-	TEST_ASSERT_EQUAL(settings.lottery_house_share, 20, "lottery_house_share")
 	TEST_ASSERT_EQUAL(settings.vend_premium_sink_share, 70, "vend_premium_sink_share")
 	TEST_ASSERT_EQUAL(settings.grant_payroll_share, 90, "grant_payroll_share")
 	TEST_ASSERT(abs(settings.contract_work_mult - 0.8) < 0.001, "contract_work_mult")

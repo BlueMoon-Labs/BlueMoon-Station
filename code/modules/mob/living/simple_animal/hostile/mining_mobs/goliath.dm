@@ -32,6 +32,7 @@
 	obj_damage = 100
 	melee_damage_lower = 18
 	melee_damage_upper = 18
+	armour_penetration = 15
 	melee_telegraph_duration = 0.4 SECONDS
 	attack_verb_continuous = "pulverizes"
 	attack_verb_simple = "pulverize"

@@ -104,3 +104,27 @@
 	build_path = /obj/item/circuitboard/machine/processor
 	category = list ("Culinary Machinery")
 	departmental_flags =  DEPARTMENTAL_FLAG_SERVICE | DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/board/griddle
+	name = "Machine Design (Griddle Board)"
+	desc = "The circuit board for a griddle."
+	id = "griddle"
+	build_path = /obj/item/circuitboard/machine/griddle
+	category = list("Culinary Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SERVICE | DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/board/cooking_range
+	name = "Machine Design (Cooking Range Board)"
+	desc = "The circuit board for a combined oven and stove."
+	id = "cooking_range"
+	build_path = /obj/item/circuitboard/machine/oven/range
+	category = list("Culinary Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SERVICE | DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/board/oven
+	name = "Machine Design (Oven Board)"
+	desc = "The circuit board for an oven."
+	id = "oven"
+	build_path = /obj/item/circuitboard/machine/oven
+	category = list("Culinary Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SERVICE | DEPARTMENTAL_FLAG_SCIENCE

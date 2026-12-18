@@ -53,7 +53,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq
 	name = "Suspicious Looking Duffel Bag"
-	desc = "A large duffel bag for holding extra tactical supplies."
+	desc = "Вместительная сумка-баул для хранения и транспортировки тактического снаряжения. Продуманный объем позволяет легко разместить всю необходимую экипировку, а фирменные литые шевроны ИнтеКью по бокам подчеркивают надежность и стиль изделия."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/backpack.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/backpack.dmi'
 	icon_state = "duffel-inteq"

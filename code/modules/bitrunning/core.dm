@@ -28,7 +28,7 @@
 	. = ..()
 	name = "Open Domain Information"
 
-/datum/action/avatar_domain_info/Trigger(mob/clicker, trigger_flags)
+/datum/action/avatar_domain_info/Trigger(trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -39,8 +39,10 @@
 	name = "Emergency Disconnect"
 	icon_icon = 'icons/mob/actions/actions.dmi'
 	button_icon_state = "mech_eject"
+	required_mobility_flags = NONE
+	check_flags = AB_CHECK_ALIVE
 
-/datum/action/bitrunning_emergency_disconnect/Trigger(mob/clicker, trigger_flags)
+/datum/action/bitrunning_emergency_disconnect/Trigger(trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -78,10 +80,28 @@
 	if(tgui_alert(living_owner, "Безопасно отключиться?", "Сообщение сервера", list("Выйти", "Остаться"), 10 SECONDS) == "Выйти")
 		SEND_SIGNAL(living_owner, COMSIG_BITRUNNER_ALERT_SEVER)
 
+/atom/movable/screen/alert/bitrunning/hostile_spawn_cancel
+	name = "Отменить выбор места"
+	desc = "Вернуться в призраки."
+	icon_state = "template"
+	timeout = null
+	clickable_glow = TRUE
+	click_master = FALSE
+
+/atom/movable/screen/alert/bitrunning/hostile_spawn_cancel/Click()
+	. = ..()
+	if(!.)
+		return
+
+	var/mob/camera/hostile_domain_spawn/camera = owner
+	if(istype(camera))
+		camera.cancel_selection()
+
 /area/virtual_domain
 	name = "Virtual Domain Ruins"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	has_gravity = STANDARD_GRAVITY
 
 /area/virtual_domain/fullbright
@@ -91,6 +111,7 @@
 	name = "Virtual Domain Safehouse"
 	area_flags = UNIQUE_AREA | VIRTUAL_AREA | VIRTUAL_SAFE_AREA | RADIO_BLACKOUT | NO_ALERTS
 	requires_power = FALSE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 	sound_environment = SOUND_ENVIRONMENT_ROOM
 
 // Домены загружаются на отдельный z-уровень и не наследуют погоду Лаваленда.
@@ -99,32 +120,103 @@
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	outdoors = FALSE
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 	luminosity = 1
 
 /area/icemoon/underground/explored/virtual_domain
 	name = "Virtual Domain Ice Ruins"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 	luminosity = 1
 
 /area/ruin/space/virtual_domain
 	name = "Virtual Domain Unexplored Location"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 
 /area/space/virtual_domain
 	name = "Virtual Domain Space"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
+	requires_power = FALSE
+	always_unpowered = FALSE
 
 /area/virtual_domain/protected_space
 	name = "Virtual Domain Safe Zone"
 	area_flags = UNIQUE_AREA | VIRTUAL_AREA | VIRTUAL_SAFE_AREA | RADIO_BLACKOUT | NO_ALERTS
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 
 /area/virtual_domain/protected_space/fullbright
 	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 
+GLOBAL_LIST_EMPTY(virtual_domain_z_levels)
+
+/proc/is_virtual_domain(atom/A)
+	var/turf/T = get_turf(A)
+	return T && ("[T.z]" in GLOB.virtual_domain_z_levels)
+
 GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
+
+/proc/get_nearest_non_safe_turf(turf/start, max_distance = 12)
+	if(isnull(start))
+		return null
+
+	var/list/turf/queue = list(start)
+	var/list/turf/seen = list(start)
+	var/queue_index = 1
+	while(queue_index <= length(queue))
+		var/turf/current = queue[queue_index]
+		queue_index += 1
+		var/area/current_area = get_area(current)
+		if(isnull(current_area) || !(current_area.area_flags & VIRTUAL_AREA))
+			continue
+		if(!(current_area.area_flags & VIRTUAL_SAFE_AREA) && !current.is_blocked_turf(TRUE))
+			return current
+		if(get_dist(start, current) >= max_distance)
+			continue
+		for(var/direction in GLOB.alldirs)
+			var/turf/next = get_step(current, direction)
+			if(isnull(next) || (next in seen))
+				continue
+			seen += next
+			queue += next
+	return null
+
+/proc/eject_virtual_intruder(atom/movable/intruder, atom/old_loc)
+	if(!isliving(intruder))
+		return
+	var/mob/living/living_intruder = intruder
+	if(isobserver(living_intruder) || HAS_TRAIT(living_intruder, TRAIT_TEMPORARY_BODY) || living_intruder.GetComponent(/datum/component/avatar_connection))
+		return
+
+	var/turf/destination
+	var/area/old_area = old_loc ? get_area(old_loc) : null
+	if(old_loc && (!old_area || !(old_area.area_flags & VIRTUAL_SAFE_AREA)))
+		destination = get_turf(old_loc)
+	else
+		destination = get_nearest_non_safe_turf(get_turf(living_intruder))
+	if(destination)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(finish_eject_virtual_intruder), living_intruder, destination), 0)
+
+/proc/finish_eject_virtual_intruder(mob/living/intruder, turf/destination)
+	if(QDELETED(intruder) || QDELETED(destination))
+		return
+	var/area/current_area = get_area(intruder)
+	if(current_area && (current_area.area_flags & VIRTUAL_SAFE_AREA))
+		intruder.forceMove(destination)
+
+/area/virtual_domain/safehouse/Entered(atom/movable/AM, atom/old_loc)
+	. = ..()
+	eject_virtual_intruder(AM, old_loc)
+
+/area/virtual_domain/protected_space/Entered(atom/movable/AM, atom/old_loc)
+	. = ..()
+	eject_virtual_intruder(AM, old_loc)
 
 /proc/populate_virtual_areas()
 	var/list/virtual_areas = list()
@@ -138,6 +230,8 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(isnull(icon_file))
 		return list()
 	var/icon/icon_datum = icon(icon_file)
+	if(isnull(icon_datum))
+		return list()
 	var/width = icon_datum.Width()
 	var/height = icon_datum.Height()
 	if(!width || !height)
@@ -150,15 +244,32 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /obj/machinery/conveyor/auto
 	var/inverted = FALSE
 
+/obj/machinery/conveyor/auto/inverted
+	verted = -1
+	icon_state = "conveyor_map_inverted"
+
 /obj/effect/mapping_helpers/atom_injector/obj_flag
 	var/inject_flags = NONE
 	var/target_type = null
+
+/obj/effect/mapping_helpers/atom_injector/obj_flag/Initialize(mapload)
+	. = ..()
+	if(target_type && inject_flags && loc)
+		for(var/obj/target as anything in loc)
+			if(target != src && istype(target, target_type))
+				target.obj_flags |= inject_flags
+	return INITIALIZE_HINT_QDEL
 
 /mob/living/basic/alien/queen/large
 	var/can_plant_weeds = FALSE
 
 /obj/machinery/biogenerator/food_replicator
 	var/biomass = 0
+
+/obj/machinery/biogenerator/food_replicator/Initialize(mapload)
+	. = ..()
+	if(biomass > 0)
+		points += biomass
 
 /turf/closed/indestructible/rock/snow/ice/ore
 	icon = 'icons/turf/walls.dmi'
@@ -186,7 +297,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	animate(src, alpha = 0, time = fade_time, flags = ANIMATION_PARALLEL)
 
 /mob/proc/get_faction()
-	return faction
+	return faction?.Copy()
 
 /mob/proc/add_faction(factions)
 	if(isnull(factions))
@@ -211,11 +322,18 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		/datum/event_admin_setup/listed_options/bitrunning_glitch,
 	)
 	category = EVENT_CATEGORY_INVASION
+	severity = DIRECTOR_SEVERITY_GHOST // поллит призраков - гост-пул, а не общий MAJOR
+	cost = 10
+	intensity = 15
 	description = "Вызывает кратковременного антагониста в виртуальном домене."
 	min_players = 1
 	max_occurrences = 0
 	typepath = /datum/round_event/ghost_role/bitrunning_glitch
-	weight = 100
+	weight = 10
+	// Мутирует члена экипажа в боевого антагониста - не лёгкий и не фоновый профиль.
+	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
+	director_ghost_jobban = ROLE_GLITCH
+	director_ghost_preference = ROLE_GLITCH
 	var/list/datum/weakref/active_servers = list()
 
 /datum/round_event_control/bitrunning_glitch/can_fire(datum/director_signals/signals)
@@ -230,7 +348,12 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /datum/round_event_control/bitrunning_glitch/proc/validate_servers()
 	active_servers.Cut()
 	for(var/obj/machinery/quantum_server/server in SSmachines.get_machines_by_type(/obj/machinery/quantum_server))
-		if(server.validate_mutation_candidates() && server.generated_domain.difficulty != BITRUNNER_DIFFICULTY_NONE)
+		if(QDELETED(server) || !server.is_ready || !server.is_operational || server.domain_completed)
+			continue
+		var/datum/lazy_template/virtual_domain/domain = server.generated_domain
+		if(isnull(domain) || domain.difficulty == BITRUNNER_DIFFICULTY_NONE)
+			continue
+		if(server.validate_mutation_candidates())
 			active_servers.Add(WEAKREF(server))
 
 	return length(active_servers) > 0
@@ -279,22 +402,23 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(!length(cyber_control.active_servers))
 		return WAITING_FOR_SOMETHING
 
-	var/datum/weakref/server_ref = pick(cyber_control.active_servers)
-	var/obj/machinery/quantum_server/unlucky_server = server_ref?.resolve()
-	if(isnull(unlucky_server))
-		return WAITING_FOR_SOMETHING
+	var/list/datum/weakref/candidates = cyber_control.active_servers.Copy()
+	while(length(candidates))
+		var/datum/weakref/server_ref = pick_n_take(candidates)
+		var/obj/machinery/quantum_server/unlucky_server = server_ref?.resolve()
+		if(isnull(unlucky_server) || QDELETED(unlucky_server) || !unlucky_server.is_ready || !unlucky_server.is_operational || unlucky_server.domain_completed)
+			continue
+		if(!unlucky_server.validate_mutation_candidates())
+			continue
 
-	cyber_control.active_servers.Cut()
-	if(!unlucky_server.validate_mutation_candidates())
-		return WAITING_FOR_SOMETHING
+		var/mob/spawned = unlucky_server.setup_glitch(forced_role)
+		if(isnull(spawned))
+			continue
 
-	var/mob/spawned = unlucky_server.setup_glitch(forced_role)
-	if(isnull(spawned))
-		return  WAITING_FOR_SOMETHING
+		spawned_mobs += spawned
+		return SUCCESSFUL_SPAWN
 
-	spawned_mobs += spawned
-
-	return SUCCESSFUL_SPAWN
+	return WAITING_FOR_SOMETHING
 
 /datum/outfit/echolocator
 	name = "Bitrunning Echolocator"
@@ -346,19 +470,59 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 	var/choice = rand(1, length(ranged_weaps))
 	var/weapon = ranged_weaps[choice]
-	bum.put_in_active_hand(new weapon)
+	var/obj/item/weapon_item = new weapon
+	if(!bum.put_in_active_hand(weapon_item))
+		bum.put_in_hands(weapon_item)
 
 	var/ammo = corresponding_ammo[choice]
 	var/obj/item/ammo1 = new ammo
 	var/obj/item/ammo2 = new ammo
 
-	if(!bum.equip_to_slot_if_possible(new ammo, ITEM_SLOT_LPOCKET))
+	if(!bum.equip_to_slot_if_possible(ammo1, ITEM_SLOT_LPOCKET))
 		ammo1.forceMove(get_turf(bum))
-	if(!bum.equip_to_slot_if_possible(new ammo, ITEM_SLOT_RPOCKET))
+	if(!bum.equip_to_slot_if_possible(ammo2, ITEM_SLOT_RPOCKET))
 		ammo2.forceMove(get_turf(bum))
 
 	if(prob(50))
 		bum.equip_to_slot_if_possible(new /obj/item/clothing/glasses/sunglasses, ITEM_SLOT_EYES)
+
+/proc/grant_virtual_domain_access(mob/living/carbon/human/player)
+	if(!ishuman(player))
+		return
+
+	var/obj/item/id_slot = player.wear_id
+	var/obj/item/card/id/id_card = id_slot?.GetID()
+	if(isnull(id_card) && istype(id_slot, /obj/item/card/id))
+		id_card = id_slot
+	if(isnull(id_card))
+		id_card = new /obj/item/card/id/advanced(player)
+		if(id_slot)
+			if(!id_slot.InsertID(id_card))
+				player.put_in_hands(id_card)
+		else
+			// Обходим проверку "нужен комбинезон": у части виртуальных ролей его может не быть.
+			player.equip_to_slot(id_card, ITEM_SLOT_ID)
+
+	if(isnull(id_card))
+		return
+
+	id_card.access = get_all_accesses() + get_all_centcom_access() + get_all_ghost_access() + list(ACCESS_SYNDICATE, ACCESS_SYNDICATE_LEADER)
+	id_card.registered_name = player.real_name
+	id_card.virtual_ghost_owned = TRUE
+	id_card.update_label()
+	start_virtual_ambience(player)
+
+/proc/start_virtual_ambience(mob/living/player)
+	if(!isliving(player) || !player.client)
+		return
+	if(!(player.client.prefs?.toggles & SOUND_AMBIENCE))
+		return
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(update_virtual_ambience), player), 2)
+
+/proc/update_virtual_ambience(mob/living/player)
+	if(QDELETED(player) || isnull(player.client))
+		return
+	player.client.update_ambience()
 
 // Ghost-роли виртуальных доменов на старой базе используют mob_spawn.
 /obj/effect/mob_spawn/human/virtual_domain
@@ -376,12 +540,103 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	roundstart = FALSE
 	instant = FALSE
 	ghost_usable = TRUE
+	skip_reentry_check = TRUE
 	invisibility = INVISIBILITY_ABSTRACT
 	density = FALSE
-	permanent = TRUE
-	uses = -1
+	permanent = FALSE
+	uses = 1
 	can_load_appearance = FALSE
 	var/antag = TRUE
+	var/dynamic_domain_spawn = FALSE
+	var/obj/machinery/quantum_server/dynamic_server
+	var/datum/lazy_template/virtual_domain/dynamic_domain
+	var/turf/dynamic_spawn_turf
+
+/obj/effect/mob_spawn/human/virtual_domain/attack_ghost(mob/user, latejoinercalling)
+	if(dynamic_domain_spawn)
+		if(!dynamic_server || QDELETED(dynamic_server) || !dynamic_server.generated_domain)
+			return
+		if(dynamic_server.hostile_ghost_spawns_left <= 0)
+			return
+		if(istype(user, /mob/dead/observer))
+			return dynamic_server.begin_hostile_ghost_spawn_selection(user, src)
+	return ..()
+
+/obj/effect/mob_spawn/human/virtual_domain/create_body(mob_path)
+	if(dynamic_domain_spawn && dynamic_spawn_turf)
+		return new mob_path(dynamic_spawn_turf)
+	return ..()
+
+/obj/effect/mob_spawn/human/virtual_domain/create(ckey, name, load_character, spawn_type, reserved = FALSE)
+	if(dynamic_domain_spawn)
+		if(!dynamic_server || QDELETED(dynamic_server))
+			return
+		if(!reserved)
+			if(!dynamic_server.take_hostile_ghost_spawn_slot())
+				return
+			reserved = TRUE
+		if(!dynamic_spawn_turf || (!reserved && !dynamic_server.is_hostile_ghost_spawn_turf_valid(dynamic_spawn_turf)))
+			dynamic_spawn_turf = dynamic_server.get_hostile_ghost_spawn_turf()
+		if(!dynamic_spawn_turf)
+			if(reserved)
+				dynamic_server.release_hostile_ghost_spawn_slot()
+			return
+	var/obj/machinery/quantum_server/server = dynamic_server
+	var/turf/chosen_turf = dynamic_spawn_turf
+	var/mob/living/spawned = ..()
+	if(dynamic_domain_spawn)
+		dynamic_spawn_turf = null
+		if(!QDELETED(server))
+			if(!QDELETED(spawned))
+				if(chosen_turf && get_turf(spawned) != chosen_turf)
+					spawned.forceMove(chosen_turf)
+				server.sync_hostile_ghost_spawner_uses()
+				server.hostile_ghost_spawns_exhausted()
+			else if(reserved)
+				server.release_hostile_ghost_spawn_slot()
+	return spawned
+
+/obj/effect/mob_spawn/human/virtual_domain/proc/spawn_ghost_at(mob/user, turf/T)
+	if(QDELETED(src) || QDELETED(user) || !T)
+		return FALSE
+	if(!dynamic_domain_spawn || !dynamic_server || QDELETED(dynamic_server))
+		to_chat(user, span_warning("Домен больше недоступен."))
+		return FALSE
+	if(dynamic_server.hostile_ghost_spawns_left <= 0)
+		to_chat(user, span_warning("Все доступные роли уже заняты."))
+		return FALSE
+	if(!dynamic_server.is_hostile_ghost_spawn_turf_valid(T))
+		to_chat(user, span_warning("Это место больше не подходит: [dynamic_server.get_hostile_ghost_spawn_error(T)]."))
+		return FALSE
+	if(jobban_isbanned(user, banType))
+		to_chat(user, span_warning("Вы забанены на эту роль."))
+		return FALSE
+	if(QDELETED(user) || !user.ckey)
+		return FALSE
+	if(!allow_spawn(user, silent = FALSE))
+		return FALSE
+	if(QDELETED(user) || !user.ckey)
+		return FALSE
+	if(QDELETED(src) || !dynamic_server || QDELETED(dynamic_server) || !dynamic_server.generated_domain)
+		return FALSE
+
+	if(!dynamic_server.take_hostile_ghost_spawn_slot())
+		to_chat(user, span_warning("Все доступные роли уже заняты."))
+		return FALSE
+
+	dynamic_spawn_turf = T
+	var/obj/machinery/quantum_server/server = dynamic_server
+	var/mob/living/spawned = create(ckey = user.ckey, load_character = can_load_appearance, reserved = TRUE)
+	if(QDELETED(spawned))
+		to_chat(user, span_warning("Не удалось создать роль. Попробуйте другое место или сообщите кодору."))
+		return FALSE
+	if(QDELETED(server))
+		qdel(spawned)
+		return FALSE
+	if(get_turf(spawned) != T)
+		spawned.forceMove(T)
+	server.materialize_hostile_ghost(spawned)
+	return TRUE
 
 /obj/effect/mob_spawn/human/virtual_domain/special(mob/living/spawned_mob)
 	. = ..()
@@ -395,10 +650,21 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 		spawned_mob.mind.add_antag_datum(/datum/antagonist/domain_ghost_actor)
 		spawned_mob.mind.assigned_role = ROLE_GLITCH
 
-	SEND_SIGNAL(src, COMSIG_GHOSTROLE_SPAWNED, spawned_mob)
+	if(ishuman(spawned_mob))
+		var/mob/living/carbon/human/spawned_human = spawned_mob
+		var/obj/item/clothing/under/ghost_uniform = spawned_human.w_uniform
+		if(istype(ghost_uniform))
+			ghost_uniform.has_sensor = NO_SENSORS
+			ghost_uniform.sensor_mode = SENSOR_OFF
+			ghost_uniform.sensor_mode_intended = SENSOR_OFF
 
-/obj/effect/mob_spawn/human/virtual_domain/proc/artificial_spawn(mob/living/runner)
-	SEND_SIGNAL(src, COMSIG_BITRUNNER_SPAWNED, runner)
+		grant_virtual_domain_access(spawned_human)
+		var/obj/item/card/id/id_card = spawned_human.wear_id
+		if(id_card)
+			id_card.assignment = assignedrole
+			id_card.update_label()
+
+	SEND_SIGNAL(src, COMSIG_GHOSTROLE_SPAWNED, spawned_mob)
 
 /obj/effect/mob_spawn/human/virtual_domain/beach
 	name = "virtual beach bum sleeper"
@@ -454,7 +720,8 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	glasses = /obj/item/clothing/glasses/sunglasses
 
 /obj/effect/mob_spawn/human/virtual_domain/pirate
-	name = "Virtual Pirate Remains"
+	name = "Virtual Pirate"
+	job_description = "Virtual Pirate"
 	desc = "Какие-то неодушевлённые кости. Кажется, они вот-вот оживут!"
 	density = FALSE
 	icon = 'icons/effects/blood.dmi'
@@ -479,9 +746,17 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /obj/effect/mob_spawn/human/virtual_domain/pirate/special(mob/living/spawned_mob)
 	. = ..()
 	spawned_mob.fully_replace_character_name(spawned_mob.real_name, "[pick(strings(PIRATE_NAMES_FILE, "beginnings"))][pick(strings(PIRATE_NAMES_FILE, "endings"))]")
+	var/obj/item/card/id/id_card
+	if(ishuman(spawned_mob))
+		var/mob/living/carbon/human/spawned_human = spawned_mob
+		id_card = spawned_human.wear_id
+	if(id_card)
+		id_card.registered_name = spawned_mob.real_name
+		id_card.update_label()
 
 /obj/effect/mob_spawn/human/virtual_domain/syndie
 	name = "Virtual Syndicate Sleeper"
+	job_description = "Virtual Syndicate Operative"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper_s"
 	mob_name = "a virtual syndicate operative"
@@ -498,9 +773,127 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	gloves = /obj/item/clothing/gloves/combat
 	shoes = /obj/item/clothing/shoes/combat
 	mask = /obj/item/clothing/mask/balaclava
+	implants = list(/obj/item/implant/weapons_auth)
 
 /datum/outfit/virtual_syndicate/post_equip(mob/living/carbon/human/user, visuals_only)
 	user.add_faction(ROLE_SYNDICATE)
+
+/mob/camera/hostile_domain_spawn
+	name = "Virtual Domain Spawn Camera"
+	real_name = "Virtual Domain Spawn Camera"
+	icon = 'icons/mob/cameramob.dmi'
+	icon_state = "marker"
+	invisibility = INVISIBILITY_ABSTRACT
+	layer = FLY_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	sight = SEE_TURFS | SEE_MOBS | SEE_OBJS | SEE_SELF
+	see_in_dark = 100
+	see_invisible = SEE_INVISIBLE_OBSERVER
+	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
+
+	var/mob/dead/observer/original_ghost
+	var/obj/machinery/quantum_server/server
+	var/obj/effect/mob_spawn/human/virtual_domain/spawner
+	var/domain_z
+	var/spawning = FALSE
+	var/selection_finished = FALSE
+
+/mob/camera/hostile_domain_spawn/Initialize(mapload, obj/machinery/quantum_server/server, obj/effect/mob_spawn/human/virtual_domain/spawner)
+	. = ..()
+	src.server = server
+	src.spawner = spawner
+	domain_z = z
+
+/mob/camera/hostile_domain_spawn/Move(atom/NewLoc, Dir = 0, glide_size_override = 0)
+	var/turf/T = get_turf(NewLoc)
+	if(!T || QDELETED(T) || T.z != domain_z)
+		return FALSE
+	if(!server || QDELETED(server) || !server.is_turf_in_domain(T))
+		return FALSE
+	if(server.generated_domain && server.generated_domain.ghost_spawn_zone_restricted)
+		var/area/turf_area = get_area(T)
+		if(!turf_area || !(turf_area.area_flags & VIRTUAL_GHOST_SPAWN_ALLOWED))
+			return FALSE
+	forceMove(T)
+	return TRUE
+
+/mob/camera/hostile_domain_spawn/ClickOn(atom/A, params)
+	if(!server || QDELETED(server) || !spawner || QDELETED(spawner) || selection_finished || spawning)
+		return
+	var/turf/T = get_turf(A)
+	if(!T || T.z != domain_z)
+		return
+	var/spawn_error = server.get_hostile_ghost_spawn_error(T)
+	if(spawn_error)
+		to_chat(src, span_warning("Здесь нельзя появиться: [spawn_error]."))
+		return
+	spawning = TRUE
+	if(!spawner.spawn_ghost_at(src, T))
+		spawning = FALSE
+		if(!server || QDELETED(server) || !spawner || QDELETED(spawner) || server.hostile_ghost_spawns_left <= 0)
+			cancel_selection()
+			return
+		return
+	finish_selection()
+
+/mob/camera/hostile_domain_spawn/proc/cancel_selection()
+	if(selection_finished)
+		return
+	selection_finished = TRUE
+	if(server && !QDELETED(server))
+		server.hostile_spawn_cameras -= src
+	clear_alert("hostile_spawn_cancel", TRUE)
+	var/mob/dead/observer/G = original_ghost
+	original_ghost = null
+	if(ckey)
+		if(!G || QDELETED(G))
+			var/turf/return_turf
+			if(!QDELETED(server))
+				return_turf = get_turf(server)
+			return_turf = return_turf || get_turf(src)
+			G = new /mob/dead/observer(return_turf)
+		transfer_ckey(G)
+		qdel(src)
+		return
+	if(G && !QDELETED(G))
+		qdel(G)
+	qdel(src)
+
+/mob/camera/hostile_domain_spawn/proc/finish_selection()
+	if(selection_finished)
+		return
+	selection_finished = TRUE
+	if(server && !QDELETED(server))
+		server.hostile_spawn_cameras -= src
+	clear_alert("hostile_spawn_cancel", TRUE)
+	if(original_ghost && !QDELETED(original_ghost))
+		qdel(original_ghost)
+	original_ghost = null
+	qdel(src)
+
+/mob/camera/hostile_domain_spawn/Destroy()
+	if(server && !QDELETED(server))
+		server.hostile_spawn_cameras -= src
+	if(!selection_finished)
+		clear_alert("hostile_spawn_cancel", TRUE)
+		if(ckey)
+			var/mob/dead/observer/G = original_ghost
+			original_ghost = null
+			if(!G || QDELETED(G))
+				G = new /mob/dead/observer(get_turf(src) || get_turf(server))
+			transfer_ckey(G)
+		else if(original_ghost && !QDELETED(original_ghost))
+			qdel(original_ghost)
+	original_ghost = null
+	server = null
+	spawner = null
+	return ..()
+
+/mob/camera/hostile_domain_spawn/verb/cancel_hostile_spawn()
+	set name = "Cancel Spawn Selection"
+	set category = "Ghost"
+	set src = usr
+	cancel_selection()
 
 #define REDACTED "???"
 
@@ -544,6 +937,8 @@ SUBSYSTEM_DEF(bitrunning)
 
 /datum/controller/subsystem/bitrunning/proc/pick_secondary_loot(completed_domain)
 	var/datum/lazy_template/virtual_domain/domain = completed_domain
+	if(!domain || QDELETED(domain))
+		return /obj/item/paper/paperslip/bitrunning_error
 	var/choice
 
 	if(counterlist_sum(domain.secondary_loot))
@@ -551,7 +946,7 @@ SUBSYSTEM_DEF(bitrunning)
 		domain.secondary_loot[choice] -= 1
 	else
 		choice = /obj/item/paper/paperslip/bitrunning_error
-		CRASH("Виртуальный домен [domain.name] попытался выбрать добычу за дополнительную цель, но список secondary_loot пуст.")
+		stack_trace("Виртуальный домен [domain.name] попытался выбрать добычу за дополнительную цель, но список secondary_loot пуст.")
 	return choice
 
 /obj/item/paper/paperslip/bitrunning_error
@@ -565,8 +960,6 @@ SUBSYSTEM_DEF(bitrunning)
 #undef REDACTED
 
 /turf/open/indestructible/bitrunning_transport
-	name = "схемный пол"
-	desc = "Выглядит сложно. Сквозь пол видны бегущие схемы."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "floor"
 

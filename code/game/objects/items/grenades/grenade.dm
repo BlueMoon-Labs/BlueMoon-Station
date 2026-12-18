@@ -43,7 +43,6 @@
 		shrapnel_initialized = TRUE
 		AddComponent(/datum/component/pellet_cloud, projectile_type=shrapnel_type, magnitude=shrapnel_radius)
 	playsound(src, 'sound/items/eatfood.ogg', 50, 1)
-	SEND_SIGNAL(src, COMSIG_GRENADE_ARMED, det_time)
 	preprime(user, det_time)
 	user.transferItemToLoc(src, user, TRUE)//>eat a grenade set to 5 seconds >rush captain
 	sleep(det_time)//so you dont die instantly
@@ -94,7 +93,7 @@
 			preprime(user)
 
 /obj/item/grenade/proc/log_grenade(mob/user, turf/T)
-	log_game("[key_name(user)] has primed \a [src] for detonation at [AREACOORD(T)].")
+	log_grief("[key_name(user)] has primed \a [src] for detonation at [AREACOORD(T)].")
 	if(is_antag_training_atom(src))
 		return
 	var/message = "[ADMIN_LOOKUPFLW(user)]) has primed \a [src] for detonation at [ADMIN_VERBOSEJMP(T)]"
@@ -115,11 +114,14 @@
 	playsound(src, 'sound/weapons/armbomb.ogg', volume, 1)
 	active = TRUE
 	icon_state = initial(icon_state) + "_active"
-	addtimer(CALLBACK(src, PROC_REF(prime)), isnull(delayoverride)? det_time : delayoverride)
+	var/fuse = isnull(delayoverride) ? det_time : delayoverride
+	addtimer(CALLBACK(src, PROC_REF(prime)), fuse)
+	SEND_SIGNAL(src, COMSIG_GRENADE_ARMED, fuse)
+	GLOB.ai_hazards.add_hazard(src, fuse, ai_hazard_radius())
 
 /obj/item/grenade/proc/prime(mob/living/lanced_by)
 	var/turf/T = get_turf(src)
-	log_game("Grenade detonation at [AREACOORD(T)], location <b>[loc]</b>")
+	log_grief("Grenade detonation at [AREACOORD(T)], location=[loc]")
 
 	if(shrapnel_type && shrapnel_radius && !shrapnel_initialized) // add a second check for adding the component in case whatever triggered the grenade went straight to prime (badminnery for example)
 		shrapnel_initialized = TRUE

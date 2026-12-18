@@ -46,7 +46,7 @@
 
 /obj/item/reagent_containers/blood/random/Initialize(mapload)
 	icon_state = "bloodpack"
-	blood_type = pick("A+", "A-", "B+", "B-", "O+", "O-", "L", "SY", "GEL", "BUG") // BLUEMOON EDIT - убрано "HF"
+	blood_type = pick(GLOB.regular_bloods + list("SY", "GEL", "BUG"))
 	return ..()
 
 /obj/item/reagent_containers/blood/APlus
@@ -61,14 +61,17 @@
 /obj/item/reagent_containers/blood/BMinus
 	blood_type = "B-"
 
+/obj/item/reagent_containers/blood/ABPlus
+	blood_type = "AB+"
+
+/obj/item/reagent_containers/blood/ABMinus
+	blood_type = "AB-"
+
 /obj/item/reagent_containers/blood/OPlus
 	blood_type = "O+"
 
 /obj/item/reagent_containers/blood/OMinus
 	blood_type = "O-"
-
-/obj/item/reagent_containers/blood/lizard
-	blood_type = "L"
 
 /obj/item/reagent_containers/blood/universal
 	blood_type = "U"

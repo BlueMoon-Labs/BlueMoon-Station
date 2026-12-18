@@ -185,13 +185,15 @@
 	var/leftover_keys = length(prefs.pending_single_prefs)
 	var/leftover_timer = prefs.single_pref_queue
 
-	var/savefile/readback = new /savefile(prefs.path)
+	var/savefile/readback = prefs.open_player_save()
 	readback.cd = "/"
 	var/written_theme
 	var/written_state
 	READ_FILE(readback["tgui_panel_theme"], written_theme)
 	READ_FILE(readback["tgui_panel_state"], written_state)
 	readback = null
+	fdel("[prefs.path].json")
+	fdel("[prefs.path].json.recovery")
 	fdel(prefs.path)
 	qdel(prefs)
 
@@ -214,12 +216,11 @@
 	prefs.save_character(bypass_cooldown = TRUE, silent = TRUE, update_active_preset = FALSE)
 	var/leftover_keys = length(prefs.pending_single_prefs)
 
-	var/savefile/readback = new /savefile(prefs.path)
-	readback.cd = "/"
-	var/written_pool
-	READ_FILE(readback["metadollar_minute_pool"], written_pool)
-	readback = null
-	fdel(prefs.path)
+	var/datum/player_save_json/account/reader = new(prefs.path)
+	var/datum/player_save_document/readback = reader.snapshot(null, FALSE)
+	var/written_pool = readback?.read("metadollar_minute_pool")
+	fdel(copytext(prefs.path, 1, findlasttext(prefs.path, "/") + 1))
+	prefs.path = null
 	qdel(prefs)
 
 	TEST_ASSERT_EQUAL(kept_on_export, 42, "экспорт персонажа забрал буфер одиночных ключей")
@@ -250,7 +251,7 @@
 	var/buffered_keys = length(prefs.pending_single_prefs)
 	prefs.flush_single_prefs()
 
-	var/savefile/readback = new /savefile(prefs.path)
+	var/savefile/readback = prefs.open_player_save()
 	readback.cd = "/"
 	var/buffered_fancy
 	var/buffered_length
@@ -266,7 +267,7 @@
 
 	prefs.save_preferences(bypass_cooldown = TRUE, silent = TRUE)
 
-	var/savefile/after_full = new /savefile(prefs.path)
+	var/savefile/after_full = prefs.open_player_save()
 	after_full.cd = "/"
 	var/full_fancy
 	var/full_length
@@ -281,6 +282,8 @@
 	after_full = null
 
 	var/leftover_keys = length(prefs.pending_single_prefs)
+	fdel("[prefs.path].json")
+	fdel("[prefs.path].json.recovery")
 	fdel(prefs.path)
 	qdel(prefs)
 
@@ -308,7 +311,7 @@
 	prefs.load_path("unit_test_single_pref_stale")
 	var/savefile/seed = new /savefile(prefs.path)
 	seed.cd = "/"
-	WRITE_FILE(seed["version"], 0)
+	WRITE_FILE(seed["version"], 79)
 	seed = null
 
 	prefs.clientfps = 77
@@ -316,7 +319,7 @@
 	prefs.save_pref_var("max_chat_length")
 	prefs.flush_single_prefs()
 
-	var/savefile/readback = new /savefile(prefs.path)
+	var/savefile/readback = prefs.open_player_save()
 	readback.cd = "/"
 	var/version_after
 	var/unbuffered_after
@@ -325,10 +328,12 @@
 	READ_FILE(readback["clientfps"], unbuffered_after)
 	READ_FILE(readback["max_chat_length"], buffered_after)
 	readback = null
+	fdel("[prefs.path].json")
+	fdel("[prefs.path].json.recovery")
 	fdel(prefs.path)
 	qdel(prefs)
 
-	TEST_ASSERT(version_after > 0, "сброс буфера в файл нулевой версии обязан уходить полной записью и поднимать версию")
+	TEST_ASSERT(version_after > 0, "сброс буфера в файл поддерживаемой старой версии обязан уходить полной записью и поднимать версию")
 	TEST_ASSERT_EQUAL(unbuffered_after, 77, "полная запись из сброса обязана положить и небуферизованные ключи")
 	TEST_ASSERT_EQUAL(buffered_after, 321, "буферизованный ключ обязан дойти до файла и через полную запись")
 
@@ -364,10 +369,10 @@
 /datum/unit_test/preferences_single_pref_keys_match_full_save/Run()
 	var/list/buffered_keys = list(
 		"toggles", "mentor_toggles", "chat_toggles", "cit_toggles", "deadmin", "hotkeys",
-		"ambientocclusion", "widescreenpref", "fullscreen", "auto_fit_viewport", "outline_enabled",
+		"ambientocclusion", "ash_storm_particles", "widescreenpref", "fullscreen", "auto_fit_viewport", "outline_enabled",
 		"screentip_pref", "screentip_images", "tgui_fancy", "tgui_lock", "chat_on_map", "chat_on_map_looc",
 		"see_chat_non_mob", "see_chat_emotes", "hud_toggle_flash", "mood_vignette", "view_pixelshift",
-		"parallax", "clientfps", "runechat_anim", "windowflash", "windownoise", "examine_headshots", "auto_capitalize_enabled",
+		"parallax", "clientfps", "runechat_anim", "runechat_speech_fx", "runechat_lifespan_percent", "runechat_text_size", "runechat_font", "runechat_backdrop", "runechat_outline", "runechat_outline_color", "runechat_opacity", "runechat_color_mode", "runechat_custom_color", "runechat_width", "runechat_exit", "runechat_stack_limit", "runechat_show_whisper", "runechat_show_self", "runechat_show_icons", "windowflash", "windownoise", "examine_headshots", "auto_capitalize_enabled",
 		"action_buttons_hide_on_spawn", "autostand", "long_strip_menu", "shift_invites", "disable_combat_cursor",
 		"disable_combat_mouse_lock", "ticket_nickname", "adminhelp_windowflash",
 		"screenshake", "damagescreenshake", "recoil_screenshake",
@@ -375,12 +380,12 @@
 		"preferred_chaos_level", "tgui_input_mode", "tgui_input_verbs", "UI_style",
 		"ghost_form", "ghost_orbit", "ghost_accs", "ghost_others", "ooccolor", "aooccolor", "custom_colors",
 		"arousable", "sexknotting",
-		"sound_volume_midi", "sound_volume_ambience", "sound_volume_ship_ambience", "sound_volume_announcements",
+		"sound_reverb", "sound_volume_master", "sound_volume_buttons", "sound_volume_midi", "sound_volume_ambience", "sound_volume_ship_ambience", "sound_volume_announcements",
 		"sound_volume_bark", "sound_volume_prayers", "sound_volume_adminhelp", "sound_volume_instruments",
 		"sound_volume_jukeboxes", "sound_volume_personal_jukeboxes", "sound_volume_emote", "sound_volume_heretic_dance", "sound_volume_heretic_sky",
 		"sound_volume_mentorhelp", "sound_volume_fax",
 		"modern_button_shape", "modern_ui_language", "ui_decoration_level", "collapse_empty_character_slots",
-		"enable_tips", "tip_delay", "lastchangelog", "lastchangelog_date",
+		"enable_tips", "tip_delay", "lastchangelog", "lastchangelog_date", "menuoptions", "inquisitive_ghost",
 		"chem_dispenser_classic_view", "chem_dispenser_use_reagent_color", "chem_dispenser_show_icons",
 		"chem_dispenser_alphabetical_sort",
 		"tgui_panel_state", "tgui_panel_theme",
@@ -393,10 +398,12 @@
 	prefs.load_path("unit_test_single_pref_keys")
 	prefs.save_preferences(bypass_cooldown = TRUE, silent = TRUE)
 
-	var/savefile/written = new /savefile(prefs.path)
+	var/savefile/written = prefs.open_player_save()
 	written.cd = "/"
 	var/list/root_keys = written.dir.Copy()
 	written = null
+	fdel("[prefs.path].json")
+	fdel("[prefs.path].json.recovery")
 	fdel(prefs.path)
 	qdel(prefs)
 
@@ -445,10 +452,19 @@
 			for(var/slot in 1 to 2)
 				writer.default_slot = slot
 				writer.save_character(bypass_cooldown = TRUE, silent = TRUE, update_active_preset = FALSE)
+			// Новые сейвы пишутся в JSON; старый .sav для миграции собираем из того же дерева.
+			var/savefile/written = writer.open_player_save()
+			TEST_ASSERT(written, "Не прочитан записанный JSON")
+			var/legacy_text = written.ExportText("/")
+			written = null
+			writer.path = null
 			qdel(writer)
 			writer = null
+			for(var/suffix in list("", ".json", ".json.recovery", ".json.d/"))
+				fdel("[test_path][suffix]")
 
 			var/savefile/seed = new /savefile(test_path)
+			seed.ImportText("/", legacy_text)
 			seed.cd = "/"
 			var/current_version
 			seed["version"] >> current_version
@@ -463,9 +479,9 @@
 				var/datum/preferences/reader = new
 				reader.path = test_path
 				var/loaded = reader.load_preferences(bypass_cooldown = TRUE)
-				if(!istype(loaded, /savefile))
+				if(!loaded)
 					TEST_FAIL("Не загрузились преференсы версии [old_version], вход [login].")
-				var/savefile/readback = new /savefile(test_path)
+				var/savefile/readback = reader.open_player_save()
 				readback.cd = "/"
 				for(var/key in expected)
 					var/expected_json = json_encode(expected[key])
@@ -481,7 +497,8 @@
 					TEST_FAIL("Версия [old_version] не обновилась до [current_version].")
 				readback = null
 				loaded = null
+				reader.path = null
 				qdel(reader)
 				reader = null
-			fdel(test_path)
-			fdel("[test_path].updatebac")
+			for(var/suffix in list("", ".json", ".json.recovery", ".json.d/", ".updatebac"))
+				fdel("[test_path][suffix]")

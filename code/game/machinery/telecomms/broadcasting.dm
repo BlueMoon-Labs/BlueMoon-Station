@@ -97,6 +97,7 @@
 	var/datum/language/language
 	/// Сигнал с тренировочного полигона слышат только радио полигона, сигнал со станции - только радио вне его.
 	var/from_antag_training = FALSE
+	var/datum/polly_speech/polly_speech
 
 /datum/signal/subspace/vocal/New(
 	obj/source,  // the originating radio
@@ -110,6 +111,9 @@
 	src.frequency = frequency
 	src.language = language
 	virt = speaker
+	var/mob/living/simple_animal/parrot/Polly/bird = speaker?.source
+	if(istype(bird))
+		polly_speech = bird.current_speech
 	var/datum/language/lang_instance = language ? GLOB.language_datum_instances[language] : null
 	data = list(
 		"name" = speaker?.name,
@@ -129,6 +133,7 @@
 	copy.data = data.Copy()
 	copy.levels = levels
 	copy.from_antag_training = from_antag_training
+	copy.polly_speech = polly_speech
 	return copy
 
 /// Спаны вещания: при сжатии сигнала добавляет помехи, исходный список не мутирует.
@@ -208,8 +213,28 @@
 				kept_radios += radio
 		radios = kept_radios
 
-	// From the list of radios, find all mobs who can hear those.
-	var/list/receive = get_mobs_in_radio_ranges(radios)
+	// Крупный текст получает только владелец гарнитуры, через которую пришёл сигнал.
+	var/list/receive = list()
+	var/list/amplified_receivers
+	for(var/obj/item/radio/radio in radios)
+		var/list/radio_hearers = get_hearers_in_view(radio.canhear_range, radio)
+		receive |= radio_hearers
+		var/obj/item/radio/headset/headset = radio
+		if(istype(headset) && headset.amplified_frequencies && (frequency in headset.amplified_frequencies) && ismob(headset.loc) && (headset.loc in radio_hearers))
+			LAZYOR(amplified_receivers, headset.loc)
+
+	// Воображаемый друг слышит гарнитуру владельца: у гарнитуры canhear_range = 0,
+	// и на её тайле друг обычно не стоит, хотя сидит буквально в голове владельца.
+	var/list/friend_hearers
+	for(var/mob/hearer in receive)
+		if(!iscarbon(hearer))
+			continue
+		var/mob/living/carbon/carbon_hearer = hearer
+		var/datum/brain_trauma/special/imaginary_friend/trauma = carbon_hearer.has_trauma_type(/datum/brain_trauma/special/imaginary_friend, TRAUMA_RESILIENCE_ABSOLUTE)
+		if(trauma?.friend && !QDELETED(trauma.friend))
+			LAZYADD(friend_hearers, trauma.friend)
+	if(friend_hearers)
+		receive |= friend_hearers
 
 	// Cut out mobs with clients who are admins and have radio chatter disabled.
 	for(var/mob/R in receive)
@@ -223,10 +248,25 @@
 
 	// Render the message and have everybody hear it.
 	// Always call this on the virtualspeaker to avoid issues.
-	var/spans = radio_broadcast_spans(data["spans"], compression)
+	var/list/spans = radio_broadcast_spans(data["spans"], compression)
 	var/rendered = virt.compose_message(virt, language, message, frequency, spans)
+	var/list/amplified_spans
+	var/amplified_rendered
 	for(var/atom/movable/hearer in receive)
-		hearer.Hear(rendered, virt, language, message, frequency, spans)
+		if(amplified_receivers && (hearer in amplified_receivers))
+			if(!amplified_spans)
+				amplified_spans = spans ? spans.Copy() : list()
+				amplify_radio_spans(amplified_spans)
+				amplified_rendered = virt.compose_message(virt, language, message, frequency, amplified_spans)
+			hearer.Hear(amplified_rendered, virt, language, message, frequency, amplified_spans)
+		else
+			hearer.Hear(rendered, virt, language, message, frequency, spans)
+
+	// Не раскрываем исходную фразу, если в эфир попал искажённый текст или шёпот со звёздочками.
+	if(polly_speech && !compression && message == polly_speech.message && language == polly_speech.language)
+		var/mob/living/simple_animal/parrot/Polly/bird = virt.source
+		if(istype(bird))
+			bird.queue_polly_voice(polly_speech, receive, TRUE)
 
 	// This following recording is intended for research and feedback in the use of department radio channels
 	if(length(receive))

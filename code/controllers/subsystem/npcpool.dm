@@ -58,7 +58,7 @@ SUBSYSTEM_DEF(npcpool)
 
 /datum/controller/subsystem/npcpool/proc/invoke_process(mob/living/simple_animal/SA)
 	if(!SA.ckey && !SA.mob_transforming)
-		if(!SA.has_nearby_player())
+		if(!SA.active_without_players && !SA.has_nearby_player())
 			//пул обслуживает мирных simple animals и ботов: боевые hostile
 			//живут на адаптер-контроллерах и сюда не зачисляются
 			if(istype(SA, /mob/living/simple_animal/bot))

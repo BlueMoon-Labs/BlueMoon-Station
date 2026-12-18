@@ -8,8 +8,8 @@
 /datum/keybinding/human/quick_equipbelt
 	hotkey_keys = list("ShiftE")
 	name = "quick_equipbelt"
-	full_name = "Quick equip belt"
-	description = "Put held thing in belt or take out most recent thing from belt"
+	full_name = "Быстро: пояс"
+	description = "Надеть/положить предмет в пояс или достать из пояса последний добавленный в него предмет"
 
 /datum/keybinding/human/quick_equipbelt/down(client/user)
 	var/mob/living/carbon/human/H = user.mob
@@ -19,8 +19,8 @@
 /datum/keybinding/human/bag_equip
 	hotkey_keys = list("ShiftB")
 	name = "bag_equip"
-	full_name = "Bag equip"
-	description = "Put held thing in backpack or take out most recent thing from backpack"
+	full_name = "Быстро: рюкзак"
+	description = "Надеть/положить предмет в рюкзак или достать из рюкзака последний добавленный в него предмет"
 
 /datum/keybinding/human/bag_equip/down(client/user)
 	var/mob/living/carbon/human/H = user.mob

@@ -33,23 +33,29 @@
 /mob/living/proc/create_navigation()
 	//два нажатия в пределах одного world.tick_lag ставят два таймера разом: флаг
 	//взводит первый из них, второй разворачиваем уже здесь
-	if(navigate_choosing_destination)
+	if(navigate_choosing_destination || !client || incapacitated())
 		return
 	var/list/destination_list = get_navigation_destinations()
 	if(!length(destination_list))
-		balloon_alert(src, "no navigation signals!")
+		balloon_alert(src, "нет точек навигации!")
 		return
 
 	navigate_choosing_destination = TRUE
-	var/destination_id = tgui_input_list(src, "Select a location", "Navigate", sort_list(destination_list))
+	var/destination_id
+	if(client.prefs.tgui_input_mode)
+		var/datum/tgui_list_input/station_navigation/picker = new(src, destination_list)
+		picker.ui_interact(src)
+		picker.wait()
+		destination_id = picker.choice
+		qdel(picker)
+	else
+		destination_id = tgui_input_list(src, "Выберите точку назначения", "Навигатор станции", sort_list(destination_list))
 	navigate_choosing_destination = FALSE
-	if(QDELETED(src))
+	if(QDELETED(src) || !client || isnull(destination_id) || incapacitated())
 		return
 	var/navigate_target = destination_list[destination_id]
 
 	if(isnull(navigate_target))
-		return
-	if(incapacitated())
 		return
 	COOLDOWN_START(src, navigate_cooldown, 15 SECONDS)
 
@@ -68,7 +74,7 @@
 
 	var/list/path = get_path_to(src, navigate_target, MAX_NAVIGATE_RANGE, mintargetdist = 1, id = get_idcard(), skip_first = FALSE)
 	if(!length(path))
-		balloon_alert(src, "no valid path with current access!")
+		balloon_alert(src, "нет маршрута с текущим доступом!")
 		return
 	//поиск пути тоже спит: картинки маршрута живут на клиенте, и рисовать их
 	//разлогинившемуся уже некуда
@@ -104,7 +110,7 @@
 	RegisterSignal(src, COMSIG_MOB_DEATH, PROC_REF(cut_navigation))
 	if(vertical_dir)
 		RegisterSignal(src, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(cut_navigation))
-	balloon_alert(src, vertical_dir ? "маршрут до лестницы" : "navigation path created")
+	balloon_alert(src, vertical_dir ? "маршрут до лестницы" : "маршрут построен")
 
 /// Точки навигации со всей связки этажей по имени; у точек с других этажей в имени этаж.
 /mob/living/proc/get_navigation_destinations()
@@ -193,5 +199,38 @@
 			target = entrance
 
 	return target
+
+/datum/tgui_list_input/station_navigation
+	ui_interface = "StationNavigation"
+	/// The route targets that were available when the player opened the navigator.
+	var/list/destinations
+
+/datum/tgui_list_input/station_navigation/New(mob/living/navigator, list/destinations)
+	..(navigator, null, "Навигатор станции", destinations)
+	src.destinations = destinations
+
+/datum/tgui_list_input/station_navigation/Destroy(force, ...)
+	destinations = null
+	return ..()
+
+/datum/tgui_list_input/station_navigation/ui_static_data(mob/living/navigator)
+	var/list/locations = list()
+	for(var/entry in items)
+		var/destination_name = items_map[entry]
+		var/target = destinations[destination_name]
+		var/is_stairway = target == UP || target == DOWN
+		var/direction = is_stairway ? target : navigator.navigation_vertical_dir(target)
+		locations += list(list(
+			"entry" = entry,
+			"name" = is_stairway ? destination_name : (GLOB.navigate_destinations[target] || destination_name),
+			"floor" = direction == UP ? "up" : (direction == DOWN ? "down" : "same"),
+			"stairway" = is_stairway,
+		))
+	return list(
+		"title" = title,
+		"locations" = locations,
+		"large_buttons" = navigator.client.prefs.tgui_large_buttons,
+		"swapped_buttons" = !navigator.client.prefs.tgui_swapped_buttons,
+	)
 
 #undef MAX_NAVIGATE_RANGE

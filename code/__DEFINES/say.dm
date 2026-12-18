@@ -3,6 +3,18 @@
 	Currently contains speech spans and message modes
 */
 
+// Для нового файла спрайтов пузырьков добавь дефайн и внеси его в список фильтра фотографий.
+#define SPEECH_BUBBLE_ICON 'icons/mob/talk.dmi'
+#define SPEECH_BUBBLE_ICON_64X64 'icons/mob/talk_64x64.dmi'
+#define SPEECH_BUBBLE_ICON_DOGBORG 'modular_sand/icons/mob/talk.dmi'
+
+GLOBAL_LIST_INIT(speech_bubble_icons, list(
+	SPEECH_BUBBLE_ICON,
+	SPEECH_BUBBLE_ICON_64X64,
+	SPEECH_BUBBLE_ICON_DOGBORG,
+))
+GLOBAL_PROTECT(speech_bubble_icons)
+
 //Message modes. Each one defines a radio channel, more or less.
 #define MODE_HEADSET "headset"
 #define MODE_ROBOT "robot"
@@ -90,12 +102,31 @@
 #define SPAN_SHIVER "shiver"
 #define SPAN_MUFFLED "muffled_speech"
 #define SPAN_RADIO_STATIC "radio_static"
+// Состояния, которые видны в речи.
+#define SPAN_PANT "pant_speech"
+#define SPAN_PAINED "pained_speech"
+#define SPAN_SLEEPY "sleepy_speech"
+// Манеры речи без игрового состояния - их выбирает сам игрок для отыгрыша.
+#define SPAN_SULTRY "sultry_speech"
+#define SPAN_ANGRY "angry_speech"
+#define SPAN_SAD "sad_speech"
+#define SPAN_COLD "cold_speech"
+#define SPAN_CHEERFUL "cheerful_speech"
+#define SPAN_EERIE "eerie_speech"
+#define SPAN_HOARSE "hoarse_speech"
+#define SPAN_MONOTONE "monotone_speech"
 
 #define SPEECH_FX_JITTER_MIN 100
-#define SPEECH_FX_DRUNK_MIN 30
+/// С того же порога, где опьянение начинает шатать персонажа (Dizzy в life.dm); до него речь только заплетается.
+#define SPEECH_FX_DRUNK_MIN 41
 /// Как у "I can't breathe!" в vocal_cords.dm; при 50 carbon уже без сознания и не говорит.
 #define SPEECH_FX_OXY_MIN 25
 #define SPEECH_FX_DIZZY_MIN 100
+/// Стамина как у замедления от усталости (с 40) с запасом: запыхался, но ещё не валится с ног (140).
+#define SPEECH_FX_STAMINA_MIN 80
+/// Ушибы и ожоги, при которых больно говорить, если тело чувствует боль в полную силу.
+#define SPEECH_FX_PAIN_MIN 50
+#define SPEECH_FX_DROWSY_MIN 5
 /// Ниже этого давления у говорящего его речь пишется курсивом.
 #define SPEECH_THIN_AIR_PRESSURE (ONE_ATMOSPHERE * 0.4)
 #define HEARING_FX_HALLUCINATION_CHANCE 25
@@ -107,6 +138,7 @@
 
 //Eavesdropping
 #define EAVESDROP_EXTRA_RANGE 1 //how much past the specified message_range does the message get starred, whispering only
+#define TESHARI_WHISPER_BONUS 2
 
 // A link given to ghost alice to follow bob
 #define FOLLOW_LINK(alice, bob) "<a href=?src=[REF(alice)];[follow_href_params(bob)]>(F)</a>"
@@ -155,6 +187,8 @@
 #define BARK_SPEED_BASELINE 4 //Used to calculate delay between barks, any bark speeds below this feature higher bark density, any speeds above feature lower bark density. Keeps barking length consistent
 
 #define BARK_MAX_BARKS 128
+#define BARK_YELL_RANGE_MULTIPLIER 4
+#define BARK_YELL_VOLUME_MULTIPLIER 1.5
 #define BARK_MAX_TIME (10 SECONDS) // More or less the amount of time the above takes to process through with a bark speed of 2.
 
 #define BARK_PITCH_RAND(gend) ((gend == MALE ? rand(60, 120) : (gend == FEMALE ? rand(80, 140) : rand(60,140))) / 100) //Macro for determining random pitch based off gender

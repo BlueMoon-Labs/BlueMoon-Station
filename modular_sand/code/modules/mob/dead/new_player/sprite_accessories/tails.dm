@@ -26,20 +26,6 @@
 	color_src = MATRIXED
 	matrixed_sections = MATRIX_RED_GREEN
 
-/datum/sprite_accessory/tails/human/fennecdown //Ported from ARFS-Coyote
-	name = "Downward Fennec Tail"
-	icon_state = "downwardfennec"
-	icon = 'modular_sand/icons/mob/mam_tails.dmi'
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_RED_GREEN
-
-/datum/sprite_accessory/tails_animated/human/fennecdown //Ported from ARFS-Coyote
-	name = "Downward Fennec Tail"
-	icon_state = "downwardfennec"
-	icon = 'modular_sand/icons/mob/mam_tails.dmi'
-	color_src = MATRIXED
-	matrixed_sections = MATRIX_RED_GREEN
-
 /datum/sprite_accessory/tails/mam_tails/blade //Ported from Vorestation
 	name = "Blade"
 	icon_state = "blade"

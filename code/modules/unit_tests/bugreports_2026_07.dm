@@ -83,6 +83,41 @@
 
 	qdel(prefs)
 
+/datum/unit_test/antag_preferences_match_bluemoon_roles/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.toggles &= ~NO_ANTAG
+	prefs.be_special = list(ROLE_INTERNAL_AFFAIRS = ANTAG_PRIORITY_HIGH, ROLE_FAMILIES = ANTAG_PRIORITY_LOW)
+	var/list/data = prefs.build_antag_preferences_data(null)
+	var/list/roles = data["antag_roles"]
+	var/list/traitor_card = roles[ROLE_TRAITOR]
+	TEST_ASSERT_EQUAL(traitor_card["name"], "Агент InteQ", "Карточка предателя должна указывать фракцию BlueMoon")
+	TEST_ASSERT(!(ROLE_INTERNAL_AFFAIRS in roles), "АВД станции не должен отображаться как антагонист")
+	TEST_ASSERT(!(ROLE_SYNDICATE in roles), "Идентификатор фракции не является настройкой антагониста")
+	TEST_ASSERT(!(ROLE_FAMILIES in roles), "Режим семей не учитывает это согласие при подборе")
+	TEST_ASSERT(!antag_opt_in_prefs_force_minimum(prefs), "Устаревшие галочки не должны поднимать порог согласия")
+	var/list/midround_roles = GLOB.antag_preference_groups["В ходе раунда"]
+	TEST_ASSERT((ROLE_BROTHER in midround_roles), "У Кровных братьев есть мидраунд-рулсет")
+	TEST_ASSERT((ROLE_NIGHTMARE in midround_roles) && (ROLE_FUGITIVE in midround_roles) && (ROLE_SWARMER in midround_roles), "Гост-роли с событиями должны быть в группе мидраунда")
+	TEST_ASSERT(ROLE_GLITCH in midround_roles, "Полиция битрана может появиться при загрузке виртуального домена в ходе раунда")
+	TEST_ASSERT(ROLE_MASS_SHOOTER in midround_roles, "Массовый стрелок должен отображаться среди мидраунд-ролей")
+	var/datum/dynamic_ruleset/midround/from_ghosts/hatred/hatred = allocate(/datum/dynamic_ruleset/midround/from_ghosts/hatred)
+	TEST_ASSERT(!hatred.admin_only && (ROUNDTYPE_DYNAMIC_MEDIUM in hatred.required_round_type), "Директор должен иметь возможность выбрать стрелка в Dynamic Medium")
+	TEST_ASSERT_EQUAL(hatred.additional_jobban, "pacifist", "Автоматический опрос на стрелка должен учитывать бан pacifist")
+	TEST_ASSERT_EQUAL(hatred.antag_flag_override, ROLE_MASS_SHOOTER, "Автоматический опрос должен учитывать и запрет роли стрелка")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_NIGHTMARE, list(ROLE_ALIEN)), "Кошмар должен учитывать бан ксеноморфа")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_SWARMER, list(ROLE_ALIEN)), "Свармер должен учитывать бан ксеноморфа")
+	TEST_ASSERT(prefs.antag_preference_banned(ROLE_FUGITIVE, list(ROLE_TRAITOR)), "Беглец должен учитывать бан агента InteQ")
+	var/datum/dynamic_ruleset/midround/from_ghosts/nightmare/nightmare = allocate(/datum/dynamic_ruleset/midround/from_ghosts/nightmare)
+	TEST_ASSERT_EQUAL(DYNAMIC_ANTAG_PREFERENCE(nightmare), ROLE_NIGHTMARE, "Рулсет Кошмара должен учитывать отдельное предпочтение")
+	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
+	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
+	for(var/role in roles)
+		var/list/card = roles[role]
+		TEST_ASSERT(card["sprite"] in portrait_states, "У карточки [role] должен быть портрет")
+	for(var/list/group as anything in data["antag_groups"])
+		for(var/role in group["roles"])
+			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")
+
 // "Экстрактики не кормятся" - репродуктивный экстракт нельзя было накормить
 // кубиком из био-мешка: компонент хранилища перехватывал pre_attack и уходил
 // подбирать экстракт с пола, так что attackby() экстракта не вызывался вовсе.

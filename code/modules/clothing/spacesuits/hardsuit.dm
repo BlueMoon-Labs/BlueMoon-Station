@@ -123,6 +123,13 @@
 	var/helmettype = /obj/item/clothing/head/helmet/space/hardsuit
 	var/obj/item/tank/jetpack/suit/jetpack = null
 	var/hardsuit_type
+	/// Negative means no assisted pull. Nonnegative is the weight slowdown for a superheavy target.
+	var/rig_superheavy_pull_slowdown = -1
+	/// No pull modifiers for one passively grabbed living patient, never for a chain or aggressive grab.
+	var/rig_patient_transport = FALSE
+	var/rig_bulwark = FALSE
+	var/rig_water_grip = FALSE
+	var/mob/living/carbon/human/rig_support_wearer
 	brc_mitigation_bonus = 0  // BLUEMOON ADD - BRC бонус брони хардсьюта
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_ALL_TAURIC //bluemood add
 
@@ -163,6 +170,10 @@
 
 /obj/item/clothing/suit/space/hardsuit/equipped(mob/user, slot)
 	..()
+	if(slot == ITEM_SLOT_OCLOTHING && ishuman(user))
+		apply_rig_support(user)
+	else if(rig_support_wearer)
+		clear_rig_support()
 	// BLUEMOON ADD START
 	if(slot == ITEM_SLOT_OCLOTHING && brc_mitigation_bonus > 0 && isliving(user))
 		user.brc_mitigation += brc_mitigation_bonus
@@ -175,6 +186,7 @@
 				A.Grant(user)
 
 /obj/item/clothing/suit/space/hardsuit/dropped(mob/user)
+	clear_rig_support()
 	..()
 	// BLUEMOON ADD START
 	if(brc_worn && isliving(user))
@@ -185,6 +197,43 @@
 		for(var/X in jetpack.actions)
 			var/datum/action/A = X
 			A.Remove(user)
+
+/obj/item/clothing/suit/space/hardsuit/proc/apply_rig_support(mob/living/carbon/human/user)
+	if(QDELETED(user) || user.wear_suit != src || loc != user || rig_support_wearer == user)
+		return
+	clear_rig_support()
+	if(!rig_bulwark && !rig_water_grip && rig_superheavy_pull_slowdown < 0 && !rig_patient_transport)
+		return
+	rig_support_wearer = user
+	if(rig_bulwark)
+		apply_bulwark_protection(user)
+	if(rig_water_grip)
+		ADD_TRAIT(user, TRAIT_NOSLIPWATER, REF(src))
+	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(on_rig_support_moved), override = TRUE)
+	user.update_pull_movespeed()
+
+/obj/item/clothing/suit/space/hardsuit/proc/on_rig_support_moved(datum/source)
+	SIGNAL_HANDLER
+	if(rig_support_wearer && loc != rig_support_wearer)
+		clear_rig_support()
+
+/obj/item/clothing/suit/space/hardsuit/proc/clear_rig_support()
+	var/mob/living/carbon/human/user = rig_support_wearer
+	if(!user)
+		return
+	rig_support_wearer = null
+	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+	if(QDELETED(user))
+		return
+	if(rig_bulwark)
+		remove_bulwark_protection(user)
+	if(rig_water_grip)
+		REMOVE_TRAIT(user, TRAIT_NOSLIPWATER, REF(src))
+	var/mob/target = user.pulling
+	if(rig_superheavy_pull_slowdown >= 0 && ismob(target) && target.mob_weight > MOB_WEIGHT_HEAVY && !user.can_pull_superheavy_mob())
+		user.stop_pulling()
+	else
+		user.update_pull_movespeed()
 
 /obj/item/clothing/suit/space/hardsuit/item_action_slot_check(slot, mob/user, datum/action/A)
 	if(slot == ITEM_SLOT_OCLOTHING) //we only give the mob the ability to toggle the helmet if he's wearing the hardsuit.
@@ -202,13 +251,14 @@
 
 /obj/item/clothing/suit/space/hardsuit/engine
 	name = "engineering hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has radiation shielding."
+	desc = "A lightweight suit that protects against hazardous, low pressure environments. Has radiation shielding and tool mounts."
 	icon_state = "hardsuit-engineering"
 	item_state = "eng_hardsuit"
 	tail_state = "engineer"
 	slowdown = 0.25
 	armor_type = /datum/armor/engine
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/engine
+	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/t_scanner, /obj/item/construction/rcd, /obj/item/pipe_dispenser, /obj/item/multitool, /obj/item/weldingtool, /obj/item/analyzer)
 	resistance_flags = FIRE_PROOF
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_ALL_TAURIC
 
@@ -220,24 +270,30 @@
 	item_state = "atmo_helm"
 	hardsuit_type = "atmospherics"
 	armor_type = /datum/armor/hardsuit_atmos
-	heat_protection = HEAD												//Uncomment to enable firesuit protection
+	heat_protection = HEAD
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
+	resistance_flags = FIRE_PROOF | ACID_PROOF
 
 /obj/item/clothing/suit/space/hardsuit/engine/atmos
+	resistance_flags = FIRE_PROOF | ACID_PROOF
+	rig_water_grip = TRUE
 	name = "atmospherics hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has thermal shielding."
+	desc = "A special suit that protects against hazardous, low pressure environments. Has thermal shielding, an acid-resistant shell and non-slip soles."
 	icon_state = "hardsuit-atmospherics"
 	item_state = "atmo_hardsuit"
 	tail_state = "atmos"
 	armor_type = /datum/armor/hardsuit_atmos
-	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS					//Uncomment to enable firesuit protection
+	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/engine/atmos
 
 	//Chief Engineer's hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/engine/elite
+	brightness_on = 7
+	resistance_flags = FIRE_PROOF | ACID_PROOF
+	var/mob/living/carbon/human/meson_wearer
 	name = "advanced hardsuit helmet"
-	desc = "An advanced helmet designed for work in a hazardous, low pressure environment. Shines with a high polish."
+	desc = "An advanced helmet designed for work in a hazardous, low pressure environment. Shines with a high polish. Features meson optics and a powerful lamp."
 	icon_state = "hardsuit0-white"
 	item_state = "ce_helm"
 	hardsuit_type = "white"
@@ -245,10 +301,44 @@
 	heat_protection = HEAD
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 
+/obj/item/clothing/head/helmet/space/hardsuit/engine/elite/equipped(mob/user, slot)
+	clear_rig_mesons()
+	. = ..()
+	if(slot == ITEM_SLOT_HEAD && ishuman(user))
+		meson_wearer = user
+		ADD_TRAIT(user, TRAIT_MESON_VISION, REF(src))
+		RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(on_meson_helmet_moved), override = TRUE)
+		user.update_sight()
+
+/obj/item/clothing/head/helmet/space/hardsuit/engine/elite/dropped(mob/user)
+	clear_rig_mesons()
+	return ..()
+
+/obj/item/clothing/head/helmet/space/hardsuit/engine/elite/Destroy()
+	clear_rig_mesons()
+	return ..()
+
+/obj/item/clothing/head/helmet/space/hardsuit/engine/elite/proc/on_meson_helmet_moved(datum/source)
+	SIGNAL_HANDLER
+	if(meson_wearer && loc != meson_wearer)
+		clear_rig_mesons()
+
+/obj/item/clothing/head/helmet/space/hardsuit/engine/elite/proc/clear_rig_mesons()
+	var/mob/living/carbon/human/user = meson_wearer
+	if(!user)
+		return
+	meson_wearer = null
+	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+	if(!QDELETED(user))
+		REMOVE_TRAIT(user, TRAIT_MESON_VISION, REF(src))
+		user.update_sight()
+
 /obj/item/clothing/suit/space/hardsuit/engine/elite
+	resistance_flags = FIRE_PROOF | ACID_PROOF
+	rig_superheavy_pull_slowdown = 1.5
 	icon_state = "hardsuit-white"
 	name = "advanced hardsuit"
-	desc = "An advanced suit that protects against hazardous, low pressure environments. Shines with a high polish."
+	desc = "An advanced suit that protects against hazardous, low pressure environments. Shines with a high polish. Its reinforced frame assists with heavy rescues."
 	item_state = "ce_hardsuit"
 	tail_state = "ce"
 	slowdown = 0
@@ -265,7 +355,6 @@
 	icon_state = "hardsuit0-mining"
 	item_state = "mining_helm"
 	hardsuit_type = "mining"
-	slowdown = 0.25
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	resistance_flags = FIRE_PROOF
 	heat_protection = HEAD
@@ -295,10 +384,11 @@
 /obj/item/clothing/suit/space/hardsuit/mining
 	icon_state = "hardsuit-mining"
 	name = "mining hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has reinforced plating for wildlife encounters."
+	desc = "A lightweight suit that protects against hazardous, low pressure environments. Has reinforced plating for wildlife encounters, further reinforced with goliath hides if needed."
 	item_state = "mining_hardsuit"
 	hardsuit_type = "mining"
 	tail_state = "engineer"
+	slowdown = 0.25
 	flags_inv = HIDEGLOVES | HIDEJUMPSUIT | HIDESHOES | HIDETAUR | HIDETAIL
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	resistance_flags = FIRE_PROOF
@@ -338,7 +428,9 @@
 	item_state = "syndie_helm"
 	hardsuit_type = "syndi"
 	armor_type = /datum/armor/hardsuit_syndi
-	on = FALSE
+	on = TRUE
+	/// Whether the EVA penalty is already included in this helmet and its linked suit.
+	var/eva_armor_penalty_applied = FALSE
 	var/obj/item/clothing/suit/space/hardsuit/syndi/linkedsuit = null
 	actions_types = list(/datum/action/item_action/toggle_helmet_mode)
 	visor_flags_inv = HIDEMASK|HIDEEYES|HIDEFACE|HIDEFACIALHAIR
@@ -352,6 +444,7 @@
 	. = ..()
 	if(istype(loc, /obj/item/clothing/suit/space/hardsuit/syndi))
 		linkedsuit = loc
+	update_mode_armor()
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/Destroy()
 	linkedsuit = null
@@ -363,7 +456,7 @@
 		return
 	on = !on
 	if(on || force)
-		to_chat(user, "<span class='notice'>You switch your hardsuit to EVA mode, sacrificing speed for space protection.</span>")
+		to_chat(user, "<span class='notice'>You switch your hardsuit to EVA mode, sacrificing speed and 20 points of bullet armor for space protection.</span>")
 		name = initial(name)
 		desc = initial(desc)
 		set_light(brightness_on)
@@ -372,7 +465,7 @@
 		flags_inv |= visor_flags_inv
 		cold_protection |= HEAD
 	else
-		to_chat(user, "<span class='notice'>You switch your hardsuit to combat mode and can now run at full speed.</span>")
+		to_chat(user, "<span class='notice'>You switch your hardsuit to combat mode, restoring full bullet armor and movement speed.</span>")
 		name += " (combat)"
 		desc = alt_desc
 		set_light(0)
@@ -392,6 +485,7 @@
 		A.UpdateButtons()
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/proc/toggle_hardsuit_mode(mob/user) //Helmet Toggles Suit Mode
+	update_mode_armor()
 	if(linkedsuit)
 		if(on)
 			linkedsuit.name = initial(linkedsuit.name)
@@ -412,6 +506,15 @@
 		user.update_inv_w_uniform()
 		user.update_equipment_speed_mods()
 
+/obj/item/clothing/head/helmet/space/hardsuit/syndi/proc/update_mode_armor()
+	if(on == eva_armor_penalty_applied)
+		return
+	var/bullet_modifier = on ? -20 : 20
+	normal_set_armor(armor.modifyRating(bullet = bullet_modifier))
+	if(linkedsuit)
+		linkedsuit.normal_set_armor(linkedsuit.armor.modifyRating(bullet = bullet_modifier))
+	eva_armor_penalty_applied = on
+
 /obj/item/clothing/suit/space/hardsuit/syndi
 	name = "blood-red hardsuit"
 	desc = "A dual-mode advanced hardsuit designed for work in special operations. It is in EVA mode. Property of Gorlex Marauders."
@@ -420,6 +523,7 @@
 	item_state = "syndie_hardsuit"
 	tail_state = "syndicate-blood"
 	hardsuit_type = "syndi"
+	slowdown = 0.5
 	w_class = WEIGHT_CLASS_NORMAL
 	armor_type = /datum/armor/hardsuit_syndi
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
@@ -435,7 +539,7 @@
 	alt_desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit0-syndielite"
 	hardsuit_type = "syndielite"
-	armor_type = /datum/armor/carp_and_syndicate_elite
+	armor_type = /datum/armor/syndicate_elite
 	heat_protection = HEAD
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -454,7 +558,7 @@
 	tail_state = "syndicate-elite"
 	hardsuit_type = "syndielite"
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite
-	armor_type = /datum/armor/carp_and_syndicate_elite
+	armor_type = /datum/armor/syndicate_elite
 	brc_mitigation_bonus = 20  // BLUEMOON ADD
 	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
@@ -544,14 +648,14 @@
 /obj/item/clothing/suit/space/hardsuit/wizard
 	icon_state = "hardsuit-wiz"
 	name = "gem-encrusted hardsuit"
-	desc = "A bizarre gem-encrusted suit that radiates magical energies."
+	desc = "A bizarre gem-encrusted suit that radiates magical energies. Enchanted fastenings hold a spellbook or wand close at hand."
 	item_state = "wiz_hardsuit"
 	tail_state = "wizard"
 	slowdown = -0.5
 	w_class = WEIGHT_CLASS_NORMAL
 	armor_type = /datum/armor/wizard
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
-	allowed = list(/obj/item/teleportation_scroll, /obj/item/tank/internals)
+	allowed = list(/obj/item/teleportation_scroll, /obj/item/tank/internals, /obj/item/spellbook, /obj/item/gun/magic/wand)
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/wizard
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_ALL_TAURIC
 	var/magic_flags = SPELL_WIZARD_ROBE|SPELL_CULT_ARMOR
@@ -567,6 +671,7 @@
 
 	//Medical hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/medical
+	equip_delay_other = 3 SECONDS
 	name = "medical hardsuit helmet"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Built with lightweight materials for extra comfort, but does not protect the eyes from intense light."
 	icon_state = "hardsuit0-medical"
@@ -590,9 +695,12 @@
 		DHUD.remove_hud_from(user)
 
 /obj/item/clothing/suit/space/hardsuit/medical
+	rig_superheavy_pull_slowdown = 5
+	rig_patient_transport = TRUE
+	equip_delay_other = 3 SECONDS
 	icon_state = "hardsuit-medical"
 	name = "medical hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Built with lightweight materials for easier movement."
+	desc = "A special suit that protects against hazardous, low pressure environments. Built with lightweight materials, quick-fit fastenings and servos to move even the heaviest patients with ease."
 	item_state = "medical_hardsuit"
 	tail_state = "syndicate-winter"
 	slowdown = 0.25
@@ -637,7 +745,7 @@
 /obj/item/clothing/suit/space/hardsuit/rd
 	icon_state = "hardsuit-rd"
 	name = "prototype hardsuit"
-	desc = "A prototype suit that protects against hazardous, low pressure environments. Fitted with extensive plating for handling explosives and dangerous research materials."
+	desc = "A lightweight prototype suit that protects against hazardous, low pressure environments. Fitted with extensive plating for handling explosives and dangerous research materials."
 	item_state = "hardsuit-rd"
 	tail_state = "rd"
 	slowdown = 0.25
@@ -659,8 +767,10 @@
 	unique_reskin = null
 
 /obj/item/clothing/suit/space/hardsuit/blue_shield
+	rig_bulwark = TRUE
+	rig_superheavy_pull_slowdown = 0.75
 	name = "Blue Shield hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Made from light matrials with layer of armor"
+	desc = "A special suit that protects against hazardous, low pressure environments. Made from light materials with a layer of armor and a stabilizing frame for evacuations."
 	icon_state = "hardsuit-blueshield"
 	item_state = "hardsuit-blueshield"
 	hardsuit_type = "blueshield"
@@ -705,7 +815,7 @@
 /obj/item/clothing/suit/space/hardsuit/security
 	icon_state = "hardsuit-sec"
 	name = "security hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
+	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor and a stabilizing frame for handling heavy detainees."
 	item_state = "sec_hardsuit"
 	tail_state = "sec"
 	armor_type = /datum/armor/hardsuit_security
@@ -717,6 +827,8 @@
 		"Alt" = list(RESKIN_ICON_STATE = "hardsuit-sec2"),
 		"Blue Variation" = list(RESKIN_ICON_STATE = "hardsuit-sec3")
 	)
+	rig_bulwark = TRUE
+	rig_superheavy_pull_slowdown = 1.5
 
 /obj/item/clothing/suit/space/hardsuit/security/reskin_obj(mob/user)
 	if(current_skin == "Alt")
@@ -746,11 +858,10 @@
 	icon_state = "hardsuit0-hos"
 	hardsuit_type = "hos"
 	armor_type = /datum/armor/hardsuit_ert_and_hos
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/suit/space/hardsuit/security/hos
 	name = "Head of Security's Hardsuit"
-	desc = "A special bulky suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
+	desc = "A special bulky suit that protects against hazardous, low pressure environments. Has an additional layer of armor and a reinforced stabilizing frame for handling heavy detainees."
 	icon_state = "hardsuit-hos"
 	tail_state = "hos"
 	armor_type = /datum/armor/hardsuit_ert_and_hos
@@ -761,6 +872,7 @@
 		"Standart Variation" = list(RESKIN_ICON_STATE = "hardsuit-hos"),
 		"OTA Variation" = list(RESKIN_ICON_STATE = "hardsuit-alliance")
 	)
+	rig_superheavy_pull_slowdown = 0.75
 
 /obj/item/clothing/suit/space/hardsuit/security/hos/reskin_obj(mob/user)
 	if(current_skin == "OTA Variation")
@@ -796,7 +908,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/captain
 	name = "captain's SWAT suit"
-	desc = "A MK.II SWAT suit with streamlined joints and armor made out of superior materials, insulated against intense heat. The most advanced tactical armor available Usually reserved for heavy hitter corporate security, this one has a regal finish in Nanotrasen company colors. Better not let the assistants get a hold of it."
+	desc = "A MK.II SWAT suit with streamlined joints and armor made out of superior materials, insulated against intense heat. The most advanced tactical armor available Usually reserved for heavy hitter corporate security, this one has a regal finish in Nanotrasen company colors. Better not let the assistants get a hold of it. Its articulated joints allow greater freedom of movement."
 	icon_state = "caparmor"
 	item_state = "capspacesuit"
 	tail_state = "captain"
@@ -850,8 +962,9 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/clothing/suit/space/hardsuit/ancient
+	rig_superheavy_pull_slowdown = 1.5
 	name = "prototype RIG hardsuit"
-	desc = "Prototype powered RIG hardsuit. Provides excellent protection from the elements of space while being comfortable to move around in, thanks to the powered locomotives. Remains very bulky however."
+	desc = "Prototype powered RIG hardsuit. Provides excellent protection from the elements of space while being comfortable to move around in, thanks to the powered locomotives, which also assist in moving heavy casualties. Remains very bulky however."
 	icon_state = "hardsuit-ancient"
 	item_state = "anc_hardsuit"
 	tail_state = "atmos"
@@ -864,8 +977,10 @@
 	var/mob/listeningTo
 
 /obj/item/clothing/suit/space/hardsuit/ancient/mason
+	rig_superheavy_pull_slowdown = 0.75
+	rig_bulwark = TRUE
 	name = "M.A.S.O.N RIG"
-	desc = "The Multi-Augmented Severe Operations Networked Resource Integration Gear is an man-portable tank designed for extreme environmental situations. It is excessively bulky, but rated for all but the most atomic of hazards. The specialized armor is surprisingly weak to conventional weaponry. The exo slot can attach most storage bags on to the suit."
+	desc = "The Multi-Augmented Severe Operations Networked Resource Integration Gear is an man-portable tank designed for extreme environmental situations. Its reinforced frame steadies the wearer and assists with heavy rescues. It is excessively bulky, but rated for all but the most atomic of hazards. The specialized armor is surprisingly weak to conventional weaponry. The exo slot can attach most storage bags on to the suit."
 	icon_state = "hardsuit-ancient"
 	item_state = "anc_hardsuit"
 	tail_state = "atmos"
@@ -1094,7 +1209,7 @@
 	hardsuit_type = "syndi"
 	max_charges = 4
 	recharge_delay = 15
-	armor_type = /datum/armor/deathsquad_and_shielded
+	armor_type = /datum/armor/deathsquad_and_officer
 	brc_mitigation_bonus = 25  // BLUEMOON ADD
 	strip_delay = 130
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
@@ -1107,7 +1222,7 @@
 	icon_state = "deathsquad"
 	item_state = "deathsquad"
 	hardsuit_type = "syndi"
-	armor_type = /datum/armor/deathsquad_and_shielded
+	armor_type = /datum/armor/deathsquad_and_officer
 	strip_delay = 130
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	actions_types = list()
@@ -1130,7 +1245,7 @@
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/resonator, /obj/item/mining_scanner, /obj/item/t_scanner/adv_mining_scanner, /obj/item/gun/energy/kinetic_accelerator)
 	var/energy_color = "#35FFF0"
 	var/obj/item/clothing/suit/space/hardsuit/lavaknight/linkedsuit = null
-	mutantrace_variation = NONE
+	mutantrace_variation = STYLE_MUZZLE
 
 /obj/item/clothing/head/helmet/space/hardsuit/lavaknight/Initialize(mapload)
 	. = ..()
@@ -1223,3 +1338,272 @@
 /obj/item/clothing/suit/space/hardsuit/lavaknight/examine(mob/user)
 	. = ..()
 	. += "<span class='notice'>Alt-click to recolor it.</span>"
+
+// Cosmetic Hardlight for sealed RIG and CBRN/MOPP equipment.
+// No alteration of protection, movement, pressure, temperature, coverage or damage.
+// Bypass item_action/Trigger's ui_action_click: this action must never toggle the helmet.
+/datum/action/item_action/clothing_hardlight_action/Trigger(trigger_flags)
+	if(!IsAvailable())
+		return FALSE
+	if(SEND_SIGNAL(src, COMSIG_ACTION_TRIGGER, target, owner) & COMPONENT_ACTION_BLOCK_TRIGGER)
+		return FALSE
+	return TRUE
+
+/datum/action/item_action/rig_hardlight
+	parent_type = /datum/action/item_action/clothing_hardlight_action
+	name = "Activate Hardlight field"
+	desc = "ЛКМ — выбор частей тела, ПКМ — все проекции или отключение. Работает только при надетом родном шлеме."
+	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
+	button_icon_state = "open"
+	// Start with standard accessory projections. Full body layers remain opt-in.
+	var/list/selected_layers = list("ears", "snout", "tail", "taur", "horns", "insect_wings", "deco_wings", "ipc_antenna", "xenodorsal", "spines")
+	var/datum/overlay_effect/hardlight_effect
+	var/obj/item/clothing/head/watched_helmet
+	var/datum/mod_hardlight_editor/editor
+	var/head_confirmed = FALSE
+	var/session_serial = 0
+
+/datum/action/item_action/rig_hardlight/New(Target)
+	. = ..()
+	hardlight_effect = new /datum/overlay_effect/mod_effect
+	hardlight_effect.apply_color("#1ad1ff")
+
+/datum/action/item_action/rig_hardlight/proc/get_native_head()
+	if(istype(target, /obj/item/clothing/suit/space/hardsuit))
+		var/obj/item/clothing/suit/space/hardsuit/rig = target
+		return rig.helmet
+	if(istype(target, /obj/item/clothing/suit/hooded/cbrn))
+		var/obj/item/clothing/suit/hooded/cbrn/suit = target
+		return suit.hood
+
+/datum/action/item_action/rig_hardlight/proc/get_wearer()
+	var/obj/item/clothing/suit/suit = target
+	if(QDELETED(suit) || !ishuman(owner) || QDELETED(owner))
+		return null
+	var/mob/living/carbon/human/human = owner
+	if(suit.loc == human && human.wear_suit == suit)
+		return human
+
+/datum/action/item_action/rig_hardlight/proc/get_sealed_wearer()
+	var/mob/living/carbon/human/human = get_wearer()
+	if(!human || !head_confirmed || QDELETED(watched_helmet))
+		return null
+	if(human.head == watched_helmet && watched_helmet.loc == human && watched_helmet == get_native_head())
+		return human
+
+/datum/action/item_action/rig_hardlight/proc/watch_head(obj/item/clothing/head/new_head)
+	if(watched_helmet == new_head)
+		return
+	if(watched_helmet)
+		UnregisterSignal(watched_helmet, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING))
+	watched_helmet = null
+	if(QDELETED(new_head))
+		return
+	watched_helmet = new_head
+	RegisterSignal(new_head, COMSIG_ITEM_EQUIPPED, PROC_REF(on_helmet_equipped))
+	RegisterSignal(new_head, COMSIG_ITEM_DROPPED, PROC_REF(on_helmet_removed))
+	RegisterSignal(new_head, COMSIG_MOVABLE_MOVED, PROC_REF(on_helmet_moved))
+	RegisterSignal(new_head, COMSIG_PARENT_QDELETING, PROC_REF(on_helmet_deleted))
+
+/datum/action/item_action/rig_hardlight/Grant(mob/user)
+	var/obj/item/clothing/suit/suit = target
+	if(!ishuman(user) || QDELETED(suit) || QDELETED(user))
+		return
+	var/mob/living/carbon/human/human = user
+	if(human.wear_suit != suit || suit.loc != human)
+		return
+	if(owner == user)
+		return
+	. = ..()
+	RegisterSignal(suit, COMSIG_MOVABLE_MOVED, PROC_REF(on_suit_moved))
+	RegisterSignal(suit, COMSIG_SUIT_MADE_HELMET, PROC_REF(on_head_created))
+	RegisterSignal(suit, COMSIG_ITEM_EQUIPPED, PROC_REF(on_suit_equipped))
+	watch_head(get_native_head())
+	head_confirmed = !QDELETED(watched_helmet) && human.head == watched_helmet && watched_helmet.loc == human
+	refresh_hardlight()
+
+/datum/action/item_action/rig_hardlight/proc/unseal()
+	head_confirmed = FALSE
+	session_serial++
+	QDEL_NULL(editor)
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human = owner
+		human.clear_rig_hardlight(hardlight_effect)
+
+/datum/action/item_action/rig_hardlight/Remove(mob/user)
+	if(owner && owner == user)
+		unseal()
+		if(target)
+			UnregisterSignal(target, list(COMSIG_MOVABLE_MOVED, COMSIG_SUIT_MADE_HELMET, COMSIG_ITEM_EQUIPPED))
+		watch_head(null)
+	return ..()
+
+/datum/action/item_action/rig_hardlight/Destroy()
+	if(owner)
+		Remove(owner)
+	watch_head(null)
+	QDEL_NULL(editor)
+	QDEL_NULL(hardlight_effect)
+	return ..()
+
+/datum/action/item_action/rig_hardlight/proc/detach_from_wearer()
+	if(!owner)
+		return
+	var/obj/item/clothing/suit/suit = target
+	if(!QDELETED(suit))
+		var/datum/action/item_action/rig_hardlight_style/style = locate(/datum/action/item_action/rig_hardlight_style) in suit.actions
+		if(style && style.owner == owner)
+			style.Remove(owner)
+	Remove(owner)
+
+/datum/action/item_action/rig_hardlight/proc/on_suit_moved(datum/source)
+	SIGNAL_HANDLER
+	if(owner && !get_wearer())
+		detach_from_wearer()
+
+/datum/action/item_action/rig_hardlight/proc/on_suit_equipped(datum/source, mob/user, slot)
+	SIGNAL_HANDLER
+	if(owner && (user != owner || slot != ITEM_SLOT_OCLOTHING || !get_wearer()))
+		detach_from_wearer()
+
+/datum/action/item_action/rig_hardlight/proc/on_head_created(datum/source, obj/item/clothing/head/new_head)
+	SIGNAL_HANDLER
+	// MakeHelmet emits before the caller assigns suit.helmet/hood. Never activate here.
+	unseal()
+	watch_head(new_head)
+
+/datum/action/item_action/rig_hardlight/proc/on_helmet_equipped(datum/source, mob/user, slot)
+	SIGNAL_HANDLER
+	if(source != watched_helmet || slot != ITEM_SLOT_HEAD || user != owner)
+		unseal()
+		return
+	// Human.equip_to_slot has already assigned human.head before item.equipped.
+	head_confirmed = TRUE
+	if(!get_sealed_wearer())
+		unseal()
+		return
+	refresh_hardlight()
+
+/datum/action/item_action/rig_hardlight/proc/on_helmet_removed(datum/source)
+	SIGNAL_HANDLER
+	// Clear even if the old slot is still set during a forced unequip.
+	unseal()
+
+/datum/action/item_action/rig_hardlight/proc/on_helmet_moved(datum/source)
+	SIGNAL_HANDLER
+	// Movement alone cannot re-arm a previously removed helmet.
+	if(head_confirmed && !get_sealed_wearer())
+		unseal()
+
+/datum/action/item_action/rig_hardlight/proc/on_helmet_deleted(datum/source)
+	SIGNAL_HANDLER
+	unseal()
+	watch_head(null)
+
+/datum/action/item_action/rig_hardlight/proc/refresh_hardlight()
+	var/mob/living/carbon/human/human = get_sealed_wearer()
+	if(!human || QDELETED(hardlight_effect))
+		if(ishuman(owner))
+			var/mob/living/carbon/human/old_wearer = owner
+			old_wearer.clear_rig_hardlight(hardlight_effect)
+		return
+	if(!length(selected_layers))
+		human.clear_rig_hardlight(hardlight_effect)
+		return
+	human.set_rig_hardlight(selected_layers, hardlight_effect)
+
+/datum/action/item_action/rig_hardlight/proc/set_hardlight_style(new_color, effect_type)
+	if(!get_sealed_wearer() || QDELETED(hardlight_effect) || !valid_mod_hardlight_style(new_color, effect_type))
+		return FALSE
+	if(hardlight_effect.type == effect_type && hardlight_effect.color == new_color)
+		return TRUE
+	var/datum/overlay_effect/old_effect = hardlight_effect
+	hardlight_effect = new effect_type()
+	hardlight_effect.apply_color(new_color)
+	refresh_hardlight()
+	qdel(old_effect)
+	return TRUE
+
+/datum/action/item_action/rig_hardlight/proc/get_radial_menu_choices(mob/living/carbon/human/human)
+	var/list/choices = list(
+		"ears" = new /image(icon_icon, "ears"),
+		"snout" = new /image(icon_icon, "snout"),
+		"tail" = new /image(icon_icon, "tail"),
+		"taur" = new /image(icon_icon, "taur"),
+		"horns" = new /image(icon_icon, "horns"),
+		"insect_wings" = new /image(icon_icon, "some_wings"),
+		"insect_fluff" = new /image(icon_icon, "some_wings"),
+		"deco_wings" = new /image(icon_icon, "deco_wings"),
+		"ipc_antenna" = new /image(icon_icon, "ipc_antenna"),
+		"xenodorsal" = new /image(icon_icon, "xenodorsal"),
+		"spines" = new /image(icon_icon, "spines"),
+		"breasts" = new /image(icon_icon, "breasts"),
+		"penis" = new /image(icon_icon, "penis"),
+		"testicles" = new /image(icon_icon, "testicles"),
+		"vagina" = new /image(icon_icon, "vagina"),
+		"butt" = new /image(icon_icon, "butt"),
+		"belly" = new /image(icon_icon, "belly"),
+	)
+	var/image/hair_preview = image(null)
+	hair_preview.overlays = human.overlays_standing[HAIR_LAYER]
+	choices["hair"] = hair_preview
+	for(var/obj/item/bodypart/part as anything in human.bodyparts)
+		var/image/preview = image(null)
+		preview.overlays = part.get_limb_icon()
+		choices[part.body_zone] = preview
+	return choices
+
+
+/datum/action/item_action/rig_hardlight/Trigger(trigger_flags)
+	var/mob/living/carbon/human/human = get_sealed_wearer()
+	if(!human || !..() || QDELETED(src) || get_sealed_wearer() != human)
+		return FALSE
+	var/list/choices = get_radial_menu_choices(human)
+	if(CHECK_BITFIELD(trigger_flags, TRIGGER_RIGHT_CLICK))
+		QDEL_NULL(editor)
+		if(length(selected_layers))
+			selected_layers = list()
+		else
+			for(var/key in choices)
+				selected_layers += key
+		refresh_hardlight()
+		return TRUE
+	var/open_serial = session_serial
+	var/choice = show_radial_menu(human, human, choices)
+	if(!choice || QDELETED(src) || session_serial != open_serial || get_sealed_wearer() != human || !IsAvailable() || !(choice in choices))
+		return FALSE
+	QDEL_NULL(editor)
+	if(choice in selected_layers)
+		selected_layers -= choice
+	else
+		selected_layers += choice
+	refresh_hardlight()
+	return TRUE
+
+/datum/action/item_action/rig_hardlight_style
+	parent_type = /datum/action/item_action/clothing_hardlight_action
+	name = "Choice hardlight color"
+	desc = "Настройка цвета и эффекта Hardlight с предпросмотром."
+	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
+	button_icon_state = "color"
+
+/datum/action/item_action/rig_hardlight_style/Grant(mob/user)
+	var/obj/item/clothing/suit/suit = target
+	if(!ishuman(user) || QDELETED(suit) || QDELETED(user))
+		return
+	var/mob/living/carbon/human/human = user
+	if(human.wear_suit != suit || suit.loc != human)
+		return
+	return ..()
+
+/datum/action/item_action/rig_hardlight_style/Trigger(trigger_flags)
+	var/obj/item/clothing/suit/suit = target
+	if(QDELETED(suit) || !IsAvailable())
+		return FALSE
+	var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in suit.actions
+	if(QDELETED(field) || !field.get_sealed_wearer() || field.get_sealed_wearer() != owner || !..() || QDELETED(src) || QDELETED(field) || field.get_sealed_wearer() != owner)
+		return FALSE
+	if(!field.editor)
+		field.editor = new /datum/mod_hardlight_editor(field)
+	field.editor.ui_interact(owner)
+	return TRUE

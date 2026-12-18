@@ -6034,7 +6034,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
-/obj/machinery/microwave,
+/obj/machinery/oven/range,
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen)
 "alW" = (
@@ -18597,7 +18597,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
-/obj/machinery/grill,
+/obj/machinery/griddle,
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen)
 "aKU" = (
@@ -22794,6 +22794,7 @@
 /turf/open/floor/plasteel/showroomfloor,
 /area/medical/medbay/central)
 "aTj" = (
+/obj/machinery/bloodbankgen,
 /obj/effect/turf_decal/siding/blue/corner{
 	dir = 4
 	},
@@ -24731,7 +24732,6 @@
 	},
 /obj/effect/turf_decal/tile/yellow,
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted,
-/obj/machinery/bloodbankgen,
 /turf/open/floor/plasteel/showroomfloor,
 /area/medical/medbay/central)
 "aWF" = (
@@ -25668,6 +25668,14 @@
 /obj/structure/mirror/directional/south,
 /obj/item/mod/module/holster,
 /obj/item/mod/module/flashlight,
+/obj/item/storage/box/donkpockets{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/storage/box/donkpockets{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
@@ -46652,10 +46660,8 @@
 /obj/effect/turf_decal/delivery,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
-/obj/machinery/door/airlock/security{
-	name = "Armoury"
-	},
 /obj/effect/mapping_helpers/airlock/access/all/security/armory,
+/obj/machinery/door/poddoor/shutters/window/armory/officers,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "bPJ" = (
@@ -53746,6 +53752,11 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/stripes/yellow/line,
+/obj/machinery/button/door/armory/officers{
+	pixel_x = -24;
+	pixel_y = -24;
+	dir = 1
+	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/security/office)
 "ceb" = (
@@ -54991,6 +55002,10 @@
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
+/obj/machinery/button/door/armory/officers{
+	pixel_x = -24;
+	pixel_y = 24
+	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/ai_monitored/security/armory)
 "cgu" = (
@@ -56083,16 +56098,7 @@
 /area/security/execution/transfer)
 "cih" = (
 /obj/effect/turf_decal/delivery,
-/obj/machinery/door/poddoor/shutters{
-	dir = 4;
-	id = "sidearmory";
-	name = "Side Armoury Shutter"
-	},
-/obj/machinery/button/door/directional/south{
-	id = "sidearmory";
-	name = "Armoury Shutter Toggle";
-	req_access_txt = "3"
-	},
+/obj/machinery/door/poddoor/shutters/window/armory/warden,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "cii" = (
@@ -65594,13 +65600,11 @@
 /area/security/execution/transfer)
 "cDH" = (
 /obj/effect/turf_decal/delivery,
-/obj/machinery/door/airlock/security{
-	name = "Armoury"
-	},
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/armory,
+/obj/machinery/door/poddoor/shutters/window/armory/officers,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "cDI" = (
@@ -74421,9 +74425,6 @@
 /obj/item/gun/energy/e_gun,
 /obj/item/gun/energy/e_gun,
 /obj/item/gun/energy/e_gun,
-/obj/item/gun/energy/laser,
-/obj/item/gun/energy/laser,
-/obj/item/gun/energy/laser,
 /turf/open/floor/plasteel/showroomfloor,
 /area/ai_monitored/security/armory)
 "htM" = (
@@ -74993,6 +74994,11 @@
 	},
 /obj/item/gun/grenadelauncher{
 	pixel_y = -3
+	},
+/obj/machinery/button/door/armory/warden{
+	dir = 8;
+	pixel_x = 24;
+	pixel_y = 10
 	},
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
@@ -75886,16 +75892,6 @@
 	name = "Armoury"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/hos,
-/obj/machinery/door/poddoor/shutters{
-	dir = 8;
-	id = "frontarmory";
-	name = "Front Armoury Shutter"
-	},
-/obj/machinery/button/door/directional/north{
-	id = "frontarmory";
-	name = "Armoury Shutter Toggle";
-	req_access_txt = "3"
-	},
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "iAW" = (
@@ -83681,9 +83677,15 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/tile/neutral/anticorner/contrasted,
-/obj/item/gun/energy/disabler,
-/obj/item/gun/energy/disabler,
-/obj/item/gun/energy/disabler,
+/obj/item/gun/microfusion/mcr01{
+	pixel_y = 6;
+	pixel_x = -6
+	},
+/obj/item/gun/microfusion/mcr01,
+/obj/item/gun/microfusion/mcr01{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/ai_monitored/security/armory)
 "oXQ" = (
@@ -84265,6 +84267,11 @@
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
+	},
+/obj/machinery/button/door/armory/warden{
+	dir = 4;
+	pixel_x = -24;
+	pixel_y = 10
 	},
 /turf/open/floor/plasteel/dark,
 /area/security/lockers)
@@ -86101,35 +86108,6 @@
 	dir = 1
 	},
 /obj/structure/safe/floor/syndi/armory,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9/wtap,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/ammo_box/magazine/wt550m9,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/ballistic/automatic/wt550,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/gun/energy/modular_laser_rifle/carbine,
-/obj/item/storage/firstaid/brute,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/regular,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/ammo_box/magazine/wt550m9/wttx,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/plasteel/fifty,
-/obj/item/stack/sheet/rglass/fifty,
-/obj/item/stack/sheet/rglass/fifty,
 /turf/open/floor/plasteel/showroomfloor,
 /area/ai_monitored/security/armory)
 "qUq" = (
@@ -89070,6 +89048,9 @@
 /obj/item/ammo_box/magazine/wt550m9/wtap,
 /obj/item/ammo_box/magazine/wt550m9/wtap,
 /obj/item/ammo_box/magazine/wt550m9/wtap,
+/obj/item/microfusion_gun_attachment/barrel/repeater,
+/obj/item/microfusion_gun_attachment/barrel/scatter,
+/obj/item/microfusion_gun_attachment/barrel/lance,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "tpC" = (
@@ -94505,24 +94486,31 @@
 /area/science/research)
 "xTv" = (
 /obj/structure/closet/secure_closet{
-	name = "shotgun rubber rounds locker";
-	req_access_txt = "3"
+	name = "nonlethal ammunition";
+	req_access = "list(1)"
 	},
-/obj/effect/turf_decal/bot,
-/obj/effect/decal/cleanable/dirt,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/storage/box/rubbershot,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/ammo_box/magazine/wt550m9/wtrubber,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
+/obj/item/microfusion_gun_attachment/barrel/disabler,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
-/obj/effect/spawner/lootdrop{
-	lootcount = 3;
-	fan_out_items = 1;
-	loot = list(/obj/item/storage/box/rubbershot = 1)
-	},
-/obj/effect/spawner/lootdrop{
-	lootcount = 3;
-	fan_out_items = 1;
-	loot = list(/obj/item/storage/box/rubbershot = 1)
-	},
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/security/armory)
 "xTB" = (

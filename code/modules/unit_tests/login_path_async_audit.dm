@@ -44,6 +44,14 @@
 	TEST_ASSERT(!findtext(body, "world.Export("), "/client/proc/validate_key_in_db must not call world.Export() — it freezes the entire world for the whole HTTP round-trip")
 	TEST_ASSERT(findtext(body, "world_safe_http_get("), "/client/proc/validate_key_in_db must fetch byond.com via world_safe_http_get() (rustg async)")
 
+/datum/unit_test/login_profile_role_requires_debug/Run()
+	var/source = read_source_file("code/modules/client/client_procs.dm")
+	var/body = _extract_proc_body(source, "/client/New(TopicData)", "\n/client/")
+	TEST_ASSERT_NOTNULL(body, "The normal login implementation must be readable")
+	TEST_ASSERT_EQUAL(_count_occurrences(body, "sync_admin_debug_access()"), 1, "Login must synchronize the engine role once after resolving the staff rank")
+	var/role_write = findtext(body, "sync_admin_debug_access()")
+	TEST_ASSERT(role_write > findtext(body, "holder.auto_deadmin()") && role_write > findtext(body, "new /datum/admins(localhost_rank"), "Engine access must reflect the final rank, including automatic deadmin and localhost login")
+
 /datum/unit_test/login_findjoindate_no_world_export/Run()
 	var/source = read_source_file("code/modules/client/client_procs.dm")
 	TEST_ASSERT(length(source) > 1000, "client_procs.dm must be readable (got [length(source)] chars)")
@@ -67,6 +75,25 @@
 	TEST_ASSERT(!findtext(body, "world.Export("), "/proc/ip_intel_query must not call world.Export() — it runs on the client login path")
 	TEST_ASSERT(findtext(body, "world_safe_http_get("), "/proc/ip_intel_query must query ipintel via world_safe_http_get() (rustg async)")
 
+/datum/unit_test/ipintel_https_and_score/Run()
+	var/ip = "2001:db8::5"
+	var/contact = "contact.test@example.invalid"
+	var/url = ip_intel_url("ipintel.example.invalid", ip, contact)
+	TEST_ASSERT_EQUAL(url, "https://ipintel.example.invalid/check.php?ip=[ip]&contact=[contact]&format=json&flags=f", "IP and contact must follow the provider's unencoded HTTPS format")
+	for(var/invalid_contact in list("ops@example.org&flags=b", "ops@example.org#fragment", "ops%40example.org", "ops+test@example.org", "ops@example.org\n"))
+		TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", ip, invalid_contact), "A raw contact must not alter the query or decode to a different address")
+	TEST_ASSERT_NULL(ip_intel_url("ipintel.example.invalid", "127.0.0.1&flags=b", contact), "A raw IP must not add query parameters")
+	TEST_ASSERT_EQUAL(ip_intel_result("{\"status\":\"success\",\"result\":\"0\"}"), 0, "Zero is a valid score")
+	TEST_ASSERT_EQUAL(ip_intel_result("{\"status\":\"success\",\"result\":1}"), 1, "Numeric scores are supported")
+	for(var/body in list("{", "null", "1", "{\"status\":\"error\",\"result\":0.5}", "{\"status\":\"success\",\"result\":\"text\"}", "{\"status\":\"success\",\"result\":2}"))
+		TEST_ASSERT_NULL(ip_intel_result(body), "Invalid provider responses must not produce a score")
+
+/datum/unit_test/ipintel_cache_uses_bound_ip/Run()
+	var/source = read_source_file("code/modules/admin/ipintel.dm")
+	var/body = _extract_proc_body(source, "/proc/get_ip_intel(", "\n/proc/")
+	TEST_ASSERT_NOTNULL(body, "The IPIntel cache lookup must be readable")
+	TEST_ASSERT(findtext(body, "ip = INET_ATON(:ip)"), "The lookup must bind the address as a value instead of matching a SQL string literal")
+
 /datum/unit_test/redbot_no_world_export/Run()
 	var/source = read_source_file("modular_splurt/code/controllers/subsystem/redbot.dm")
 	TEST_ASSERT(length(source) > 200, "redbot.dm must be readable (got [length(source)] chars)")
@@ -88,3 +115,12 @@
 	// those round-trips into one freeze. Role pings must go out as ONE message.
 	var/send_count = _count_occurrences(body, "send2chat(")
 	TEST_ASSERT(send_count <= 1, "PostSetup must send at most one send2chat message — each call is a blocking TGS bridge round-trip at roundstart (found [send_count])")
+
+/datum/unit_test/login_memos_keep_staff_session/Run()
+	var/source = read_source_file("code/modules/client/client_procs.dm")
+	var/body = _extract_proc_body(source, "/client/New(", "\n/client/")
+	var/snapshot = findtext(body, "var/datum/admins/memo_holder = holder")
+	var/read = findtext(body, "var/admin_memo_note = get_message_output(\"memo\")")
+	var/guard = findtext(body, "if(admin_memo_note && !QDELETED(src) && !QDELETED(memo_holder) && !QDELETED(memo_holder.rank) && holder == memo_holder && memo_holder.owner == src)", read)
+	var/notice = findtext(body, "to_chat(src, admin_memo_note)")
+	TEST_ASSERT(snapshot && read > snapshot && guard > read && notice > guard, "Login memos must only reach the original client with its original current live staff holder after the SQL read")

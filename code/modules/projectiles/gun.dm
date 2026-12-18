@@ -22,12 +22,16 @@
 	var/ranged_attack_speed = CLICK_CD_RANGE
 	var/melee_attack_speed = CLICK_CD_MELEE
 
-	var/gun_flags = NONE
+	var/gun_flags = GUN_SMOKE_PARTICLES
 	var/fire_sound = "gunshot"
+	var/fire_sound_volume = 50
+	var/empty_chamber_sound = "gun_dry_fire"
 	var/suppressed = null					//whether or not a message is displayed when fired
 	var/can_suppress = FALSE
 	var/can_unsuppress = TRUE
 	var/recoil = 0						//boom boom shake the room
+	/// Сила отбрасывания цели при выстреле в упор, в тайлах
+	var/pb_knockback = 0
 	var/clumsy_check = TRUE
 	var/obj/item/ammo_casing/chambered = null
 	trigger_guard = TRIGGER_GUARD_NORMAL	//trigger guard on the weapon, hulks can't fire them with their big meaty fingers
@@ -90,8 +94,7 @@
 	//Zooming
 	var/zoomable = FALSE //whether the gun generates a Zoom action on creation
 	var/zoomed = FALSE //Zoom toggle
-	var/zoom_amt = 3 //Distance in TURFs to move the user's screen forward (the "zoom" effect)
-	var/zoom_out_amt = 0
+	var/scope_range = 2
 	var/datum/action/item_action/toggle_scope_zoom/azoom
 
 	//Firemodes
@@ -109,12 +112,14 @@
 	/// Just 'slightly' snowflakey way to modify projectile damage for projectiles fired from this gun.
 	var/projectile_damage_multiplier = 1
 
+	/// Множитель урона по симпл-мобам без разума (ИИ); не применяется к симпл-мобам, занятым игроками
 	var/projectile_simple_mob_damage_multiplier = 1
 
 	/// directional recoil multiplier
 	var/dir_recoil_amp = 10
 
 	var/can_shoot_yourself = TRUE
+	var/mouth_shot_time_multiplier = 1
 
 /obj/item/gun/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/toggle_firemode))
@@ -137,6 +142,7 @@
 
 	if(zoomable)
 		azoom = new (src)
+		AddComponent(/datum/component/scope, range_modifier = scope_range, category = "scope_gun", severity = 1)
 
 	if(burst_size > 1 && !(SELECT_BURST_SHOT in fire_select_modes))
 		fire_select_modes.Add(SELECT_BURST_SHOT)
@@ -282,7 +288,7 @@
 
 /obj/item/gun/proc/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	to_chat(user, "<span class='danger'>*щёлк*</span>")
-	playsound(src, "gun_dry_fire", 30, 1)
+	playsound(src, empty_chamber_sound, 30, TRUE)
 	balloon_alert(user, "Щёлк!")
 
 /obj/item/gun/proc/shoot_live_shot(mob/living/user, pointblank = FALSE, mob/pbtarget, message = 1, stam_cost = 0)
@@ -296,7 +302,7 @@
 	if(suppressed)
 		playsound(user, fire_sound, 10, TRUE, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(user, fire_sound, 50, 1)
+		playsound(user, fire_sound, fire_sound_volume, TRUE)
 		//громкий выстрел игрока поднимает AI-мобов поблизости на разведку точки;
 		//глушитель честно скрывает, пальба самих мобов шум не рассылает
 		if(user?.client)
@@ -306,6 +312,53 @@
 				user.visible_message("<span class='danger'>[user] стреляет из [src] в упор по [pbtarget]!</span>", null, null, COMBAT_MESSAGE_RANGE)
 			else
 				user.visible_message("<span class='danger'>[user] стреляет из [src]!</span>", null, null, COMBAT_MESSAGE_RANGE)
+
+	if(pointblank && isliving(pbtarget))
+		apply_pointblank_knockback(pbtarget, user)
+
+	muzzle_smoke_fx(user, pbtarget)
+
+/obj/item/gun/proc/apply_pointblank_knockback(mob/living/victim, mob/living/user)
+	if(pb_knockback <= 0 || QDELETED(victim) || !isturf(victim.loc))
+		return
+	var/obj/item/ammo_casing/casing = chambered
+	// Отбрасывают только дробовые патроны с несколькими пулями, одиночные слаги не откидывают
+	if(!casing || casing.pellets <= 1)
+		return
+	var/knockback_dir = user ? get_dir(user, victim) : 0
+	if(!knockback_dir)
+		knockback_dir = user?.dir || victim.dir
+	if(!knockback_dir)
+		return
+	var/atom/throw_target = get_edge_target_turf(victim, knockback_dir)
+	if(!throw_target)
+		return
+	RegisterSignal(victim, COMSIG_MOVABLE_IMPACT, PROC_REF(on_pointblank_wall_impact))
+	if(!victim.safe_throw_at(throw_target, pb_knockback, 2))
+		UnregisterSignal(victim, COMSIG_MOVABLE_IMPACT)
+
+/obj/item/gun/proc/on_pointblank_wall_impact(mob/living/source, atom/hit_atom, datum/thrownthing/throwingdatum)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_MOVABLE_IMPACT)
+	if(!QDELETED(source) && hit_atom?.density && isturf(hit_atom))
+		source.Stun(1 SECONDS)
+
+/obj/item/gun/proc/muzzle_smoke_fx(mob/living/user, mob/pbtarget)
+	if(!(gun_flags & GUN_SMOKE_PARTICLES))
+		return
+	var/smoke_angle
+	if(pbtarget)
+		smoke_angle = Get_Angle(user || src, pbtarget)
+	else
+		smoke_angle = dir2angle(user?.dir || src.dir)
+	var/turf/smoke_turf = get_turf(src)
+	if(smoke_turf)
+		var/obj/effect/firing_smoke/smoke = new(smoke_turf)
+		smoke.particles.velocity = list(sin(smoke_angle) * 40, cos(smoke_angle) * 40, 0)
+		// Visible powder sparks spraying from the muzzle, offset toward the target.
+		var/muzzle_px = clamp(16 + sin(smoke_angle) * 10, 4, BOUNCE_SPARK_TILE_X - 4)
+		var/muzzle_py = clamp(16 - cos(smoke_angle) * 10, 4, BOUNCE_SPARK_TILE_Y - 4)
+		new /obj/effect/bullet_spark_burst(smoke_turf, smoke_angle, muzzle_px, muzzle_py, TRUE)
 
 /obj/item/gun/emp_act(severity)
 	. = ..()
@@ -334,6 +387,14 @@
 	. = ..()
 	if(!CheckAttackCooldown(user, target, TRUE))
 		return
+	if(zoomable && target)
+		var/datum/component/scope/scope = GetComponent(/datum/component/scope)
+		if(scope?.tracker)
+			var/turf/scope_turf = scope.get_target_turf()
+			if(scope_turf)
+				target = scope.get_target(scope_turf)
+				params = null
+				flag = FALSE
 	if (user.zone_selected == BODY_ZONE_PRECISE_GROIN && user.a_intent == INTENT_HELP)
 		do_eblya(target, user)
 	process_afterattack(target, user, flag, params)
@@ -513,16 +574,28 @@
 /obj/item/gun/proc/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, stam_cost = 0)
 	if(user && !CHECK_MOBILITY(user, MOBILITY_USE))
 		return FALSE
+	if(zoomable)
+		var/datum/component/scope/scope = GetComponent(/datum/component/scope)
+		if(scope?.tracker)
+			var/turf/scope_turf = scope.get_target_turf()
+			if(scope_turf)
+				target = scope.get_target(scope_turf)
+				params = null
 	add_fingerprint(user)
 
 	if(on_cooldown())
 		return
+	if(SEND_SIGNAL(src, COMSIG_GUN_TRY_FIRE, user, target) & COMPONENT_CANCEL_GUN_FIRE)
+		return FALSE
 	if(user && HAS_TRAIT(user, TRAIT_HERETIC_LUNATIC))
 		bonus_spread += HERETIC_MOON_LUNATIC_SPREAD
+	var/fired_type = chambered?.BB?.type
 	firing = TRUE
 	. = do_fire(target, user, message, params, zone_override, bonus_spread, stam_cost)
 	firing = FALSE
 	last_fire = world.time
+	if(.)
+		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_GUN_FIRED, src, user, target, fired_type)
 
 	if(user)
 		user.update_inv_hands()
@@ -868,7 +941,7 @@
 
 	busy_action = TRUE
 
-	if(!bypass_timer && (!do_mob(user, target, time_to_kill) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
+	if(!bypass_timer && (!do_mob(user, target, time_to_kill * mouth_shot_time_multiplier) || user.zone_selected != BODY_ZONE_PRECISE_MOUTH))
 		if(user)
 			if(user == target)
 				user.visible_message(span_notice("[user] решил[user.ru_a()] не стрелять."))
@@ -883,11 +956,22 @@
 
 	playsound('sound/weapons/dink.ogg', 30, 1)
 
-	if(chambered && chambered.BB)
-		chambered.BB.damage *= 10
-		. = TRUE
+	return process_boosted_fire(target, user, 10, null, params, BODY_ZONE_HEAD, getstamcost(user))
 
-	process_fire(target, user, TRUE, params, BODY_ZONE_HEAD, stam_cost = getstamcost(user))
+/// Выстрел разогнанной пулей. Если курок не сработал (осечка, откат, заговор), пуля в патроннике
+/// возвращает исходный урон: иначе разгон переживал отменённый выстрел и копился до следующего.
+/obj/item/gun/proc/process_boosted_fire(atom/target, mob/living/user, damage_mult = 1, wound_bonus = null, params = null, zone_override = "", stam_cost = 0)
+	var/obj/item/projectile/shot = chambered?.BB
+	var/base_damage = shot?.damage
+	var/base_wound_bonus = shot?.wound_bonus
+	if(shot)
+		shot.damage *= damage_mult
+		if(!isnull(wound_bonus))
+			shot.wound_bonus = wound_bonus
+	. = process_fire(target, user, TRUE, params, zone_override, stam_cost = stam_cost)
+	if(!. && !QDELETED(shot) && chambered?.BB == shot)
+		shot.damage = base_damage
+		shot.wound_bonus = base_wound_bonus
 
 // BLUEMOON ADD START
 /obj/item/gun/proc/shoot_balls(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -940,15 +1024,12 @@
 
 	playsound('sound/weapons/dink.ogg', 30, 1)
 
-	var/chambered_damage_type
-	var/chambered_damage = 0
 	var/const/balls_explode_damage = 20
-	if(chambered?.BB)
-		chambered.BB.damage *= 3
-		chambered_damage = chambered.BB.damage
-		chambered_damage_type = chambered.BB.damage_type
-		chambered.BB.wound_bonus = CANT_WOUND
-	process_fire(target, user, TRUE, zone_override = BODY_ZONE_PRECISE_GROIN, stam_cost = getstamcost(user))
+	var/obj/item/projectile/shot = chambered?.BB
+	var/chambered_damage_type = shot?.damage_type
+	var/chambered_damage = shot ? shot.damage * 3 : 0
+	if(!process_boosted_fire(target, user, 3, CANT_WOUND, null, BODY_ZONE_PRECISE_GROIN, getstamcost(user)))
+		return FALSE
 	if(chambered_damage_type == BRUTE)
 		target.emote("realagony")
 		target.say("А-А-А-А-А-А!!!", forced = "shoot_balls")
@@ -1032,11 +1113,6 @@
 		gun.firemode_action = null
 	return ..()
 
-/obj/item/gun/proc/rotate(atom/thing, old_dir, new_dir)
-	if(ismob(thing))
-		var/mob/lad = thing
-		lad.client.view_size.zoomOut(zoom_out_amt, zoom_amt, new_dir)
-
 /obj/item/gun/proc/zoom(mob/living/user, direct, forced_zoom)
 	if(!(user?.client))
 		return
@@ -1054,12 +1130,15 @@
 	else
 		zoomed = !zoomed
 
+	var/datum/component/scope/scope = GetComponent(/datum/component/scope)
+	if(!scope)
+		return
+
 	if(zoomed)
-		RegisterSignal(user, COMSIG_ATOM_DIR_CHANGE, PROC_REF(rotate))
-		user.client.view_size.zoomOut(zoom_out_amt, zoom_amt, direct)
+		if(!scope.zoom(user))
+			zoomed = FALSE
 	else
-		UnregisterSignal(user, COMSIG_ATOM_DIR_CHANGE)
-		user.client.view_size.zoomIn()
+		scope.stop_zooming(user)
 
 /obj/item/gun/handle_atom_del(atom/A)
 	if(A == pin)

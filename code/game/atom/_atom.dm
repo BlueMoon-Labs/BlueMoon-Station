@@ -35,6 +35,10 @@
 	var/atom/atom_to_create = chosen_option[TOOL_PROCESSING_RESULT]
 	var/list/atom/created_atoms = list()
 	var/amount_to_create = chosen_option[TOOL_PROCESSING_AMOUNT]
+	// Snapshot the share before the first portion removes any reagents.
+	// Processing recipes can be reused, so keep this per-operation data in a copy.
+	chosen_option = chosen_option.Copy()
+	chosen_option[TOOL_PROCESSING_REAGENTS_PER_RESULT] = reagents?.total_volume / amount_to_create
 	for(var/i = 1 to amount_to_create)
 		var/atom/created_atom = new atom_to_create(drop_location())
 		created_atom.OnCreatedFromProcessing(user, process_item, chosen_option, src)

@@ -78,6 +78,21 @@ test('samples carry the root and block classes of the real chat', () => {
   expect(root.querySelector('.ChatMessage--fx-sway .hear_dizzy')).toBeTruthy();
 });
 
+test('states and roleplay manners are listed in their own groups', () => {
+  const { container } = renderWith({ gameEffects: {} });
+  const text = sampleRoot(container).textContent;
+  const states = text.indexOf('Состояния');
+  const manners = text.indexOf('Манеры отыгрыша');
+  expect(states).toBeGreaterThan(-1);
+  expect(manners).toBeGreaterThan(states);
+  for (const effect of GAME_EFFECTS) {
+    const at = text.indexOf(effect.name);
+    expect([effect.id, at > manners]).toEqual([effect.id, !!effect.manner]);
+  }
+  expect(sampleRoot(container).querySelector(
+    '.ChatMessage--fx-hop .cheerful_speech')).toBeTruthy();
+});
+
 test('master toggle turns all effects off and locks their checkboxes', () => {
   const on = renderWith({ gameEffectsEnabled: true, gameEffects: {} });
   click(buttonOf(on.container, 'Игровые эффекты текста'));
@@ -122,4 +137,62 @@ test('reset restores the defaults', () => {
     settleOldAnimations: defaults.settleOldAnimations,
   });
   expect(dispatched[0].payload.settleOldAnimations).toBe(true);
+});
+
+test('clicking a sample plays it again', () => {
+  const { container, dispatched } = renderWith({ gameEffects: {} });
+  const samples = () => sampleRoot(container).querySelectorAll('.ChatMessage');
+  const index = GAME_EFFECTS.findIndex(effect => effect.id === 'pained');
+  const before = samples()[index];
+  const neighbour = samples()[index + 1];
+  click(before);
+  expect(samples()[index]).not.toBe(before);
+  expect(samples()[index].innerHTML).toBe(before.innerHTML);
+  expect(samples()[index + 1]).toBe(neighbour);
+  expect(dispatched).toHaveLength(0);
+});
+
+describe('manners group checkbox', () => {
+  const MANNERS = GAME_EFFECTS.filter(effect => effect.manner)
+    .map(effect => effect.id);
+  const allOff = Object.fromEntries(MANNERS.map(id => [id, false]));
+  test('turns every manner off and keeps the states', () => {
+    const { container, dispatched } = renderWith({
+      gameEffects: { tremble: false },
+    });
+    const group = buttonOf(container, 'Манеры отыгрыша');
+    expect(group.querySelector('.fa-check-square')).toBeTruthy();
+    click(group);
+    expect(dispatched[0].payload)
+      .toEqual({ gameEffects: { tremble: false, ...allOff } });
+  });
+  test('turns them all back on when any is off', () => {
+    for (const gameEffects of [{ tremble: false, ...allOff },
+      { tremble: false, sad: false }]) {
+      const { container, dispatched } = renderWith({ gameEffects });
+      click(buttonOf(container, 'Манеры отыгрыша'));
+      expect(dispatched[0].payload).toEqual({ gameEffects: { tremble: false } });
+    }
+  });
+  test('locks with the master toggle', () => {
+    const { container, dispatched } = renderWith({
+      gameEffectsEnabled: false, gameEffects: {},
+    });
+    const group = buttonOf(container, 'Манеры отыгрыша');
+    expect(group.classList.contains('Button--disabled')).toBe(true);
+    click(group);
+    expect(dispatched).toHaveLength(0);
+  });
+});
+
+test('sample is a native button that replays its animation', () => {
+  const { container, dispatched } = renderWith({ gameEffects: {} });
+  const sample = sampleRoot(container).querySelector('.ChatMessage');
+  expect(sample.tagName).toBe('BUTTON');
+  expect(sample.getAttribute('type')).toBe('button');
+  click(sample);
+  const replayed = sampleRoot(container).querySelector('.ChatMessage');
+  expect(replayed).not.toBe(sample);
+  expect(replayed.innerHTML).toBe(sample.innerHTML);
+  expect(dispatched).toHaveLength(0);
 });

@@ -1,294 +1,313 @@
-// ============================================================================
-// БАЗОВЫЙ НОЖ С КОГТЯМИ (для квирка)
-// ============================================================================
-#define ADD_AMBIDEXTRIA AddElement(/datum/element/ambidextria_attack, list(/obj/item/kitchen/knife/claws, /obj/item/kitchen/knife/razor_claws))
-#define CLAW_FORCE 12
-#define CLAW_WOUND_BONUS 5
-#define CLAW_BARE_WOUND_BONUS 5
+#define NATURAL_CLAW_FORCE 11
+#define NATURAL_CLAW_MIN_FORCE 6
+#define NATURAL_CLAW_DULL_OBJECT_CHANCE 30
+#define NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE 25
+#define NATURAL_CLAW_DULL_NAKED_CHANCE 0
+#define NATURAL_CLAW_DULL_THICK_SUIT_CHANCE 50
+#define NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE 0
+#define NATURAL_CLAW_WOUND_BONUS CANT_WOUND
+#define NATURAL_CLAW_BARE_WOUND_BONUS CANT_WOUND
+#define RAZOR_CLAW_FORCE 15
+#define RAZOR_CLAW_WOUND_BONUS 5
+#define RAZOR_CLAW_BARE_WOUND_BONUS 5
 
+// Общий тип для врождённых и имплантированных когтей.
 /obj/item/kitchen/knife/claws
 	name = "Claws"
-	desc = "У вас есть острые когти, они втягиваются и вытягиваются на ваших кончиках пальцев с помощью ваших же мышц. Довольно опасные если еще и заточить их."
+	desc = "Выдвижные когти с боевым и точным режимами."
 	icon = 'modular_bluemoon/icons/mob/actions/razorclaws.dmi'
 	icon_state = "wolverine"
 	item_state = "wolverine"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/razorclaws_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/razorclaws_righthand.dmi'
-
-	flags_1 = CONDUCT_1
-	force = CLAW_FORCE
-	throwforce = 10
-	throw_speed = 3
-	throw_range = 6
-
-	hitsound = 'sound/weapons/bladeslice.ogg'
+	flags_1 = NONE
+	force = NATURAL_CLAW_FORCE
 	attack_verb = list("slashed", "sliced", "cut", "clawed", "ripped")
 	sharpness = SHARP_EDGED
 	armor_type = /datum/armor/fireproof_and_acidproof_misc
-
-	wound_bonus = CLAW_WOUND_BONUS
-	bare_wound_bonus = CLAW_BARE_WOUND_BONUS
-
-	tool_behaviour = TOOL_KNIFE
+	wound_bonus = NATURAL_CLAW_WOUND_BONUS
+	bare_wound_bonus = NATURAL_CLAW_BARE_WOUND_BONUS
 	toolspeed = 1
 
-	bayonet = FALSE
-
-	// Внутренние переменные для переключения режимов
 	var/knife_mode = TRUE
-	var/knife_force = CLAW_FORCE
-	var/knife_wound_bonus = CLAW_WOUND_BONUS
-	var/knife_bare_wound_bonus = CLAW_BARE_WOUND_BONUS
-
-	var/cutter_force = 5
-	var/cutter_wound_bonus = 0
-	var/cutter_bare_wound_bonus = 0
-
-	// Переменные для емага
-	var/emag_force = 25
-
-#undef CLAW_FORCE
-#undef CLAW_WOUND_BONUS
-#undef CLAW_BARE_WOUND_BONUS
+	var/knife_force = NATURAL_CLAW_FORCE
+	var/knife_wound_bonus = NATURAL_CLAW_WOUND_BONUS
+	var/knife_bare_wound_bonus = NATURAL_CLAW_BARE_WOUND_BONUS
 
 /obj/item/kitchen/knife/claws/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/butchering, 80 - force, 100, force - 10)
-	ADD_AMBIDEXTRIA
+	AddElement(/datum/element/ambidextria_attack, /obj/item/kitchen/knife/claws)
 
 /obj/item/kitchen/knife/claws/attack_self(mob/user)
-	if(obj_flags & EMAGGED)
-		to_chat(user, "<span class='warning'>Протоколы взломаны и режим заблокирован в режиме нарезки!</span>")
-		return
+	set_knife_mode(!knife_mode)
 
-	playsound(get_turf(user), 'sound/items/unsheath.ogg', 10, TRUE)
+/obj/item/kitchen/knife/claws/proc/set_knife_mode(new_knife_mode)
+	knife_mode = new_knife_mode
+	tool_behaviour = knife_mode ? TOOL_KNIFE : TOOL_WIRECUTTER
+	icon_state = knife_mode ? initial(icon_state) : "precision_[initial(icon_state)]"
+	item_state = knife_mode ? initial(item_state) : "precision_[initial(item_state)]"
+
+	if(ismob(loc))
+		var/mob/holder = loc
+		holder.update_inv_hands()
+
+/obj/item/kitchen/knife/claws/attackby(obj/item/weapon, mob/user, params)
+	if(!istype(weapon, /obj/item/sharpener))
+		return ..()
+
+	var/obj/item/sharpener/whetstone = weapon
+	if(whetstone.used)
+		to_chat(user, span_warning("Точильный камень слишком изношен для повторного использования!"))
+		return TRUE
+
+	if(knife_force > initial(knife_force))
+		to_chat(user, span_warning("[capitalize(src.name)] уже затачивались ранее. Дальнейшая заточка невозможна!"))
+		return TRUE
+
+	if(knife_force >= whetstone.max)
+		to_chat(user, span_warning("[capitalize(src.name)] слишком мощные для дальнейшей заточки!"))
+		return TRUE
+
+	knife_force = clamp(knife_force + whetstone.increment, 0, whetstone.max)
+	if(knife_wound_bonus != CANT_WOUND)
+		knife_wound_bonus += whetstone.increment
+	if(knife_bare_wound_bonus != CANT_WOUND)
+		knife_bare_wound_bonus += whetstone.increment
+	armour_penetration = max(armour_penetration, MELEE_AP_COMBAT)
 
 	if(knife_mode)
-		// Переключаемся в режим кусачек
-		knife_mode = FALSE
-		tool_behaviour = TOOL_WIRECUTTER
-		to_chat(user, "<span class='notice'>Вы втягиваете [src] в более точную позицию, что позволяет вам обрезать проводку.</span>")
-
-		icon_state = "precision_wolverine"
-		item_state = "precision_wolverine"
-		force = cutter_force
-		wound_bonus = cutter_wound_bonus
-		bare_wound_bonus = cutter_bare_wound_bonus
-		sharpness = SHARP_NONE
-		hitsound = 'sound/items/wirecutter.ogg'
-		attack_verb = list("pinched", "nipped")
-	else
-		// Переключаемся в режим ножа
-		knife_mode = TRUE
-		tool_behaviour = TOOL_KNIFE
-		to_chat(user, "<span class='notice'>Вы вытягиваете [src] на полную, чтобы резать.</span>")
-
-		icon_state = "wolverine"
-		item_state = "wolverine"
 		force = knife_force
 		wound_bonus = knife_wound_bonus
 		bare_wound_bonus = knife_bare_wound_bonus
-		sharpness = SHARP_EDGED
-		hitsound = 'sound/weapons/bladeslice.ogg'
-		attack_verb = list("slashed", "sliced", "cut", "clawed", "ripped")
 
-	if(ismob(loc))
-		var/mob/M = loc
-		M.update_inv_hands()
+	name = "[whetstone.prefix] [initial(name)]"
+	desc += "\n\n" + span_warning("После заточки когти стали ещё опаснее.")
 
-/obj/item/kitchen/knife/claws/attackby(obj/item/weapon, mob/user, params)
-	// Поддержка точильных камней
-	if(istype(weapon, /obj/item/sharpener))
-		if(obj_flags & EMAGGED)
-			to_chat(user, "<span class='warning'>Протоколы безопасности уже взломаны!</span>")
-			return TRUE
+	user.visible_message(
+		span_notice("[user] затачивает [src] с помощью [whetstone]!"),
+		span_notice("Вы затачиваете [src], делая их намного более смертоносными, чем раньше.")
+	)
 
-		var/obj/item/sharpener/whetstone = weapon
+	playsound(src, 'sound/items/unsheath.ogg', 25, TRUE)
 
-		if(whetstone.used)
-			to_chat(user, "<span class='warning'>Точильный камень слишком изношен для повторного использования!</span>")
-			return TRUE
+	whetstone.name = "worn out [initial(whetstone.name)]"
+	whetstone.desc = "[initial(whetstone.desc)] Теперь камень изношен."
+	whetstone.used = 1
+	whetstone.update_icon()
 
-		if(knife_force > initial(knife_force))
-			to_chat(user, "<span class='warning'>[capitalize(src.name)] уже затачивались ранее. Дальнейшая заточка невозможна!</span>")
-			return TRUE
-
-		if(knife_force >= whetstone.max)
-			to_chat(user, "<span class='warning'>[capitalize(src.name)] слишком мощные для дальнейшей заточки!</span>")
-			return TRUE
-
-		knife_force = clamp(knife_force + whetstone.increment, 0, whetstone.max)
-		knife_wound_bonus += whetstone.increment
-		knife_bare_wound_bonus += whetstone.increment
-		armour_penetration = max(armour_penetration, MELEE_AP_COMBAT)
-
-		if(knife_mode)
-			force = knife_force
-			wound_bonus = knife_wound_bonus
-			bare_wound_bonus = knife_bare_wound_bonus
-
-		name = "[whetstone.prefix] [initial(name)]"
-		desc += "<span class='warning'>\n\nОни прошли специальный процесс заточки; теперь они убивают людей ещё быстрее, чем раньше.</span>"
-
-		user.visible_message(
-			"<span class='notice'>[user] затачивает [src] с помощью [whetstone]!</span>",
-			"<span class='notice'>Вы затачиваете [src], делая их намного более смертоносными, чем раньше.</span>"
-		)
-
-		playsound(src, 'sound/items/unsheath.ogg', 25, TRUE)
-
-		whetstone.name = "worn out [initial(whetstone.name)]"
-		whetstone.desc = "[initial(whetstone.desc)] At least, it used to."
-		whetstone.used = 1
-		whetstone.update_icon()
-
-		return TRUE
-
-	return ..()
-
-/obj/item/kitchen/knife/claws/emag_act()
-	. = ..()
-	if(obj_flags & EMAGGED || !(flags_1 & CONDUCT_1))
-		return
-
-	obj_flags |= EMAGGED
-	knife_mode = TRUE
-	tool_behaviour = TOOL_KNIFE
-
-	// Устанавливаем параметры как у энергомеча
-	knife_force = emag_force
-	force = emag_force
-	knife_wound_bonus = 15
-	wound_bonus = 15
-	knife_bare_wound_bonus = 15
-	bare_wound_bonus = 15
-	armour_penetration = MELEE_AP_COMBAT
-
-	icon_state = "wolverine_emag"
-	item_state = "wolverine_emag"
-
-	name = "взломанные [initial(name)]"
-	desc = "[initial(desc)] <span class='warning'>Они излучают опасную энергию!</span>"
-
-	var/mob/user = usr
-	if(user)
-		to_chat(user, "<span class='warning'>Вы подключаете провода к плате когтей! Защитные протоколы отключены!</span>")
-		log_admin("[key_name(user)] emagged [src] at [AREACOORD(src)]")
-
-	if(ismob(loc))
-		var/mob/M = loc
-		M.update_inv_hands()
-
-/obj/item/kitchen/knife/claws/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(user.zone_selected == BODY_ZONE_PRECISE_EYES)
-		return eyestab(M, user)
-	else
-		return ..()
+	return TRUE
 
 /obj/item/kitchen/knife/claws/suicide_act(mob/user)
-	user.visible_message("<span class='suicide'>[user] разрезает [user.ru_ego()] горло с помощью [src]! Похоже, [user.p_theyre()] пытается совершить самоубийство.</span>")
+	user.visible_message(span_suicide("[user] разрезает [user.ru_ego()] горло с помощью [src]! Похоже, [user.p_theyre()] пытается совершить самоубийство."))
 	return BRUTELOSS
 
-// Натуральные когти для квирка (без механических звуков)
+// ============================================================================
+// НАТУРАЛЬНЫЕ КОГТИ (для квирка)
+// ============================================================================
+
 /obj/item/kitchen/knife/claws/natural
 	name = "Retractable claws"
 	desc = "У вас есть острые когти, они втягиваются и вытягиваются на ваших кончиках пальцев с помощью ваших же мышц. Довольно опасные если еще и заточить их."
 	icon_state = "claw"
 	item_state = "claw"
-	flags_1 = NONE
+
+	var/dullness = 0
+	var/being_filed = FALSE
+
+/obj/item/kitchen/knife/claws/natural/ComponentInitialize()
+	. = ..()
+	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
+	RegisterSignal(src, COMSIG_ITEM_SHARPEN_ACT, PROC_REF(on_whetstone_sharpen))
+
+/obj/item/kitchen/knife/claws/natural/Destroy()
+	if(is_fully_dull())
+		var/mob/living/carbon/owner = get_claw_owner()
+		owner?.update_dull_claws_mood()
+	return ..()
+
+/obj/item/kitchen/knife/claws/natural/examine(mob/user)
+	. = ..()
+	var/wear_range = force + dullness - NATURAL_CLAW_MIN_FORCE
+	var/dullness_percent = is_fully_dull() ? 100 : round(100 * dullness / wear_range)
+	. += span_boldwarning("Степень затупления когтей: [dullness_percent]%.")
 
 /obj/item/kitchen/knife/claws/natural/attack_self(mob/user)
-	// Квирковые когти не имеют звуков и не меняют визуал
-	if(knife_mode)
-		knife_mode = FALSE
-		icon_state = "precision_claw"
-		item_state = "precision_claw"
-		tool_behaviour = TOOL_WIRECUTTER
-		to_chat(user, "<span class='notice'>Вы втягиваете когти для более точной работы.</span>")
+	if(knife_mode && is_fully_dull())
+		to_chat(user, span_warning("Когти слишком тупые, чтобы переключиться в режим кусачек."))
+		return
+	..()
+	to_chat(user, span_notice(knife_mode ? "Вы выпускаете когти для боя." : "Вы втягиваете когти для более точной работы."))
+
+/obj/item/kitchen/knife/claws/natural/attackby(obj/item/weapon, mob/user, params)
+	if(!istype(weapon, /obj/item/sharpener))
+		return ..()
+
+	var/previous_knife_force = knife_force
+	var/was_fully_dull = is_fully_dull()
+	. = ..()
+	if(knife_force != previous_knife_force)
+		wound_bonus = knife_wound_bonus
+		bare_wound_bonus = knife_bare_wound_bonus
+		restore_claw_sharpness(was_fully_dull)
+
+/obj/item/kitchen/knife/claws/natural/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(iscarbon(user) && is_fully_dull() && !HAS_TRAIT_FROM(src, TRAIT_NODROP, IMPLANT_NODROP))
+		var/mob/living/carbon/holder = user
+		holder.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/dropped(mob/user, silent = FALSE)
+	. = ..()
+	if(iscarbon(user) && is_fully_dull() && !HAS_TRAIT_FROM(src, TRAIT_NODROP, IMPLANT_NODROP))
+		var/mob/living/carbon/holder = user
+		holder.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/proc/is_fully_dull()
+	return force <= NATURAL_CLAW_MIN_FORCE
+
+/obj/item/kitchen/knife/claws/natural/proc/get_claw_owner()
+	if(iscarbon(loc))
+		return loc
+	var/obj/item/organ/cyberimp/arm/claws/implant = loc
+	if(istype(implant))
+		return implant.owner
+
+/obj/item/kitchen/knife/claws/natural/proc/change_dullness(amount)
+	var/previous_force = force
+	force = max(NATURAL_CLAW_MIN_FORCE, force - amount)
+	dullness = max(0, dullness + previous_force - force)
+	update_dull_claw_state(previous_force <= NATURAL_CLAW_MIN_FORCE)
+
+/obj/item/kitchen/knife/claws/natural/proc/restore_claw_sharpness(was_fully_dull)
+	dullness = 0
+	force = knife_force
+	update_dull_claw_state(was_fully_dull)
+
+/obj/item/kitchen/knife/claws/natural/proc/update_dull_claw_state(was_fully_dull)
+	var/fully_dull = is_fully_dull()
+	if(was_fully_dull == fully_dull)
+		return
+	if(fully_dull && !knife_mode)
+		set_knife_mode(TRUE)
+	var/mob/living/carbon/owner = get_claw_owner()
+	owner?.update_dull_claws_mood()
+
+/obj/item/kitchen/knife/claws/natural/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
+	SIGNAL_HANDLER
+	if(is_fully_dull())
+		return
+
+	var/dull_chance
+	if(iscarbon(target))
+		var/mob/living/carbon/C = target
+		var/obj/item/clothing/suit = astype(C.get_item_by_slot(ITEM_SLOT_OCLOTHING))
+		if(suit && (suit.clothing_flags & THICKMATERIAL))
+			dull_chance = NATURAL_CLAW_DULL_THICK_SUIT_CHANCE
+		else if(suit || C.get_item_by_slot(ITEM_SLOT_ICLOTHING))
+			dull_chance = NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE
+		else
+			dull_chance = NATURAL_CLAW_DULL_NAKED_CHANCE
+	else if(isanimal(target))
+		dull_chance = NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE
 	else
-		knife_mode = TRUE
-		icon_state = "claw"
-		item_state = "claw"
-		tool_behaviour = TOOL_KNIFE
-		to_chat(user, "<span class='notice'>Вы выпускаете когти для боя.</span>")
+		dull_chance = NATURAL_CLAW_DULL_OBJECT_CHANCE
 
+	if(dull_chance && prob(dull_chance))
+		var/was_cutting = !knife_mode
+		change_dullness(1)
+		if(was_cutting && knife_mode)
+			to_chat(user, span_boldwarning("Ваши когти слишком затупились!"))
+		else
+			to_chat(user, span_warning("Ваши когти затупились!"))
 
+/obj/item/kitchen/knife/claws/natural/proc/on_whetstone_sharpen(datum/source, amount, maximum)
+	SIGNAL_HANDLER
+	if(knife_force > initial(knife_force))
+		return COMPONENT_BLOCK_SHARPEN_ALREADY
+	if(knife_force >= maximum)
+		return COMPONENT_BLOCK_SHARPEN_MAXED
+	knife_force = min(knife_force + amount, maximum)
+	restore_claw_sharpness(is_fully_dull())
+	return COMPONENT_BLOCK_SHARPEN_APPLIED
+
+/obj/item/kitchen/knife/claws/natural/proc/can_be_filed(obj/item/nail_file/file, mob/user, started_with_client)
+	if(QDELETED(src) || QDELETED(file) || QDELETED(user) || (started_with_client && !user.client))
+		return FALSE
+	if(user.get_active_held_item() != file || user.incapacitated())
+		return FALSE
 	if(ismob(loc))
-		var/mob/M = loc
-		M.update_inv_hands()
+		var/mob/holder = loc
+		return holder.is_holding(src) && (holder == user || holder.Adjacent(user))
+	return isturf(loc) && Adjacent(user)
+
+/obj/item/kitchen/knife/claws/natural/proc/file_claws(obj/item/nail_file/file, mob/user)
+	var/started_with_client = !!user?.client
+	if(!can_be_filed(file, user, started_with_client))
+		return
+	if(being_filed)
+		to_chat(user, span_warning("Эти когти уже подпиливают."))
+		return
+	if(!dullness)
+		to_chat(user, span_notice("Эти когти уже полностью заточены."))
+		return
+
+	being_filed = TRUE
+	to_chat(user, span_notice("Вы начинаете подпиливать когти."))
+	var/datum/callback/checks = CALLBACK(src, PROC_REF(can_be_filed), file, user, started_with_client)
+	while(dullness && do_after(user, 1 SECONDS, src, extra_checks = checks, progress_loc = user) && can_be_filed(file, user, started_with_client))
+		if(dullness)
+			change_dullness(-min(1, dullness))
+	qdel(checks)
+	if(QDELETED(src))
+		return
+	being_filed = FALSE
+	if(!dullness && !QDELETED(user))
+		to_chat(user, span_notice("Когти снова полностью заточены."))
+
+/mob/living/carbon/proc/update_dull_claws_mood()
+	if(QDELETED(src))
+		return
+	var/obj/item/organ/cyberimp/arm/claws/left = getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+	var/obj/item/organ/cyberimp/arm/claws/right = getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
+	if((istype(left) && left.has_dull_claws()) || (istype(right) && right.has_dull_claws()))
+		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+		return
+	for(var/obj/item/kitchen/knife/claws/natural/claws in held_items)
+		if(!QDELETED(claws) && claws.is_fully_dull())
+			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+			return
+	SEND_SIGNAL(src, COMSIG_CLEAR_MOOD_EVENT, "dull_claws")
 
 // ============================================================================
-// ИМПЛАНТ ВЕРСИЯ (для покупки в аплинке и т.д.)
+// ИМПЛАНТ ВЕРСИЯ
 // ============================================================================
 
-#define CLAW_FORCE 15
-#define CLAW_WOUND_BONUS 5
-#define CLAW_BARE_WOUND_BONUS 5
-
-/obj/item/kitchen/knife/razor_claws
+/obj/item/kitchen/knife/claws/razor
 	name = "Implanted razor claws"
 	desc = "Набор острых втягивающихся когтей, встроенных в кончики пальцев, пять обоюдоострых лезвий гарантированно превратят людей в фарш. Способны переключаться в 'Точный' режим, действуя как кусачки."
-	icon = 'modular_bluemoon/icons/mob/actions/razorclaws.dmi'
-	icon_state = "wolverine"
-	item_state = "wolverine"
-	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/razorclaws_lefthand.dmi'
-	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/razorclaws_righthand.dmi'
-
 	flags_1 = CONDUCT_1
-	force = CLAW_FORCE
-	throwforce = 10
+	force = RAZOR_CLAW_FORCE
 	w_class = WEIGHT_CLASS_HUGE
-	throw_speed = 3
-	throw_range = 6
-
-	hitsound = 'sound/weapons/bladeslice.ogg'
-	attack_verb = list("slashed", "sliced", "cut", "clawed", "ripped")
-	sharpness = SHARP_EDGED
-	armor_type = /datum/armor/fireproof_and_acidproof_misc
-
-	wound_bonus = CLAW_WOUND_BONUS
-	bare_wound_bonus = 5
-
-	tool_behaviour = TOOL_KNIFE
-	toolspeed = 1
-
+	wound_bonus = RAZOR_CLAW_WOUND_BONUS
+	bare_wound_bonus = RAZOR_CLAW_BARE_WOUND_BONUS
 	item_flags = NEEDS_PERMIT
-	bayonet = FALSE
-
-	var/knife_mode = TRUE
-	var/knife_force = CLAW_FORCE
-	var/knife_wound_bonus = CLAW_WOUND_BONUS
-	var/knife_bare_wound_bonus = CLAW_BARE_WOUND_BONUS
+	knife_force = RAZOR_CLAW_FORCE
+	knife_wound_bonus = RAZOR_CLAW_WOUND_BONUS
+	knife_bare_wound_bonus = RAZOR_CLAW_BARE_WOUND_BONUS
 
 	var/cutter_force = 5
 	var/cutter_wound_bonus = 0
 	var/cutter_bare_wound_bonus = 0
-
 	var/emag_force = 25
 
-#undef CLAW_FORCE
-#undef CLAW_WOUND_BONUS
-#undef CLAW_BARE_WOUND_BONUS
-
-/obj/item/kitchen/knife/razor_claws/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/butchering, 80 - force, 100, force - 10)
-	ADD_AMBIDEXTRIA
-
-/obj/item/kitchen/knife/razor_claws/attack_self(mob/user)
+/obj/item/kitchen/knife/claws/razor/attack_self(mob/user)
 	if(obj_flags & EMAGGED)
-		to_chat(user, "<span class='warning'>Подключаясь к карте [src], вы сломали защитные протоколы, ломая при этом режим резки проводов!</span>")
+		to_chat(user, span_warning("Защитные протоколы взломаны. Режим резки проводов недоступен!"))
 		return
 
 	playsound(get_turf(user), 'sound/items/change_drill.ogg', 50, TRUE)
 
 	if(knife_mode)
-		knife_mode = FALSE
-		tool_behaviour = TOOL_WIRECUTTER
-		to_chat(user, "<span class='notice'>Вы переключаете [src] в Точный режим для резки проводов.</span>")
-
-		icon_state = "precision_wolverine"
-		item_state = "precision_wolverine"
 		force = cutter_force
 		wound_bonus = cutter_wound_bonus
 		bare_wound_bonus = cutter_bare_wound_bonus
@@ -296,73 +315,23 @@
 		hitsound = 'sound/items/wirecutter.ogg'
 		attack_verb = list("pinched", "nipped")
 	else
-		knife_mode = TRUE
-		tool_behaviour = TOOL_KNIFE
-		to_chat(user, "<span class='notice'>Вы переключаете [src] в Боевой режим для нарезки.</span>")
-
-		icon_state = "wolverine"
-		item_state = "wolverine"
 		force = knife_force
 		wound_bonus = knife_wound_bonus
 		bare_wound_bonus = knife_bare_wound_bonus
-		sharpness = SHARP_EDGED
-		hitsound = 'sound/weapons/bladeslice.ogg'
-		attack_verb = list("slashed", "sliced", "cut", "clawed", "ripped")
+		sharpness = initial(sharpness)
+		hitsound = initial(hitsound)
+		attack_verb = initial(attack_verb)
 
-	if(ismob(loc))
-		var/mob/M = loc
-		M.update_inv_hands()
+	..()
+	to_chat(user, span_notice(knife_mode ? "Вы переключаете [src] в боевой режим." : "Вы переключаете [src] в точный режим для резки проводов."))
 
-/obj/item/kitchen/knife/razor_claws/attackby(obj/item/weapon, mob/user, params)
-	if(istype(weapon, /obj/item/sharpener))
-		if(obj_flags & EMAGGED)
-			to_chat(user, "<span class='warning'>Протоколы безопасности уже взломаны!</span>")
-			return TRUE
-
-		var/obj/item/sharpener/whetstone = weapon
-
-		if(whetstone.used)
-			to_chat(user, "<span class='warning'>Точильный камень непригоден для дальнейших заточек!</span>")
-			return TRUE
-
-		if(knife_force > initial(knife_force))
-			to_chat(user, "<span class='warning'>[capitalize(src.name)] уже затачивались, дополнительная заточка не требуется!</span>")
-			return TRUE
-
-		if(knife_force >= whetstone.max)
-			to_chat(user, "<span class='warning'>[capitalize(src.name)] и так достаточно мощные, заточка невозможна!</span>")
-			return TRUE
-
-		knife_force = clamp(knife_force + whetstone.increment, 0, whetstone.max)
-		knife_wound_bonus += whetstone.increment
-		knife_bare_wound_bonus += whetstone.increment
-		armour_penetration = max(armour_penetration, MELEE_AP_COMBAT)
-
-		if(knife_mode)
-			force = knife_force
-			wound_bonus = knife_wound_bonus
-			bare_wound_bonus = knife_bare_wound_bonus
-
-		name = "[whetstone.prefix] [initial(name)]"
-		desc += "<span class='warning'>\n\nОни прошли специальный процесс заточки; теперь они убивают людей ещё быстрее.</span>"
-
-		user.visible_message(
-			"<span class='notice'>[user] точит [src] с помощью [whetstone]!</span>",
-			"<span class='notice'>Вы затачиваете [src], делая их намного смертоноснее, чем сейчас.</span>"
-		)
-
-		playsound(src, 'sound/items/unsheath.ogg', 25, TRUE)
-
-		whetstone.name = "worn out [initial(whetstone.name)]"
-		whetstone.desc = "[initial(whetstone.desc)] At least, it used to."
-		whetstone.used = 1
-		whetstone.update_icon()
-
+/obj/item/kitchen/knife/claws/razor/attackby(obj/item/weapon, mob/user, params)
+	if((obj_flags & EMAGGED) && istype(weapon, /obj/item/sharpener))
+		to_chat(user, span_warning("Протоколы безопасности уже взломаны!"))
 		return TRUE
-
 	return ..()
 
-/obj/item/kitchen/knife/razor_claws/emag_act()
+/obj/item/kitchen/knife/claws/razor/emag_act()
 	. = ..()
 	if(obj_flags & EMAGGED)
 		return
@@ -370,7 +339,6 @@
 	obj_flags |= EMAGGED
 	knife_mode = TRUE
 	tool_behaviour = TOOL_KNIFE
-
 	knife_force = emag_force
 	force = emag_force
 	knife_wound_bonus = 15
@@ -383,31 +351,36 @@
 	item_state = "wolverine_emag"
 
 	name = "Перегруженные [initial(name)]"
-	desc = "[initial(desc)] <span class='warning'>Они потрескивают от опасной энергии!</span>"
+	desc = "[initial(desc)] " + span_warning("Они потрескивают от опасной энергии!")
 
 	var/mob/user = usr
 	if(user)
-		to_chat(user, "<span class='warning'>Вы перегружаете [src]! Защитные ограничители отключены!</span>")
+		to_chat(user, span_warning("Вы перегружаете [src]! Защитные ограничители отключены!"))
 		log_admin("[key_name(user)] emagged [src] at [AREACOORD(src)]")
 
 	if(ismob(loc))
-		var/mob/M = loc
-		M.update_inv_hands()
+		var/mob/holder = loc
+		holder.update_inv_hands()
 
-/obj/item/kitchen/knife/razor_claws/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(user.zone_selected == BODY_ZONE_PRECISE_EYES)
-		return eyestab(M, user)
-	else
-		return ..()
+#undef NATURAL_CLAW_FORCE
+#undef NATURAL_CLAW_MIN_FORCE
+#undef NATURAL_CLAW_DULL_OBJECT_CHANCE
+#undef NATURAL_CLAW_DULL_DRESSED_CARBON_CHANCE
+#undef NATURAL_CLAW_DULL_NAKED_CHANCE
+#undef NATURAL_CLAW_DULL_THICK_SUIT_CHANCE
+#undef NATURAL_CLAW_DULL_SIMPLE_MOB_CHANCE
+#undef NATURAL_CLAW_WOUND_BONUS
+#undef NATURAL_CLAW_BARE_WOUND_BONUS
+#undef RAZOR_CLAW_FORCE
+#undef RAZOR_CLAW_WOUND_BONUS
+#undef RAZOR_CLAW_BARE_WOUND_BONUS
 
-/obj/item/kitchen/knife/razor_claws/suicide_act(mob/user)
-	user.visible_message("<span class='suicide'>[user] разрезает [user.ru_ego()] горло с помощью [src]! Похоже, [user.p_theyre()] пытается совершить самоубийство.</span>")
-	return BRUTELOSS
 
-#undef ADD_AMBIDEXTRIA
+
+
 
 // ============================================================================
-// ИМПЛАНТЫ
+//								 ИМПЛАНТЫ
 // ============================================================================
 
 /obj/item/organ/cyberimp/arm/razor_claws
@@ -416,7 +389,7 @@
 	icon = 'modular_bluemoon/icons/mob/actions/razorclaws.dmi'
 	icon_state = "wolverine"
 	zone = BODY_ZONE_R_ARM
-	holder = /obj/item/kitchen/knife/razor_claws
+	holder = /obj/item/kitchen/knife/claws/razor
 	// Однорукий имплант: сам по себе не забирает оба слота рук.
 	// Редактор персонажа ставит пару — /razor_claws и /razor_claws/left.
 	occupies_both_arms = FALSE
@@ -457,53 +430,6 @@
 	zone = BODY_ZONE_L_ARM
 
 // ============================================================================
-// КВИРК
-// ============================================================================
-
-/datum/quirk/retractable_claws
-	name = "Когтистые ручки"
-	desc = "У вас врождённые, а может мутировавшие пальчики, что имеют острые когти. Всё довольно просто. Достаточно острые, чтобы что-то перерезать или оставить на врагах раны. Не забудьте поточить их, если каким-то чудом найдёте точильный камень."
-	value = 1
-	mob_trait = TRAIT_RETRACTABLE_CLAWS
-	gain_text = "<span class='notice'>Ваши пальчики ощущают когти внутри...</span>"
-	lose_text = "<span class='notice'>Ваши пальцы снова кажутся обычными.</span>"
-	medical_record_text = "Пациент имеет органические острые и длинные когти."
-
-/datum/quirk/retractable_claws/add()
-	var/mob/living/carbon/human/H = quirk_holder
-
-	var/arm = H.get_bodypart(BODY_ZONE_L_ARM)
-	if(arm)
-		var/impl = H.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
-		if(!impl)
-			// Создаем имплант для ЛЕВОЙ руки
-			var/obj/item/organ/cyberimp/arm/claws/left/L = new()
-			L.Insert(H)
-
-	arm = H.get_bodypart(BODY_ZONE_R_ARM)
-	if(arm)
-		var/impl = H.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
-		if(!impl)
-			// Создаем имплант для ПРАВОЙ руки
-			var/obj/item/organ/cyberimp/arm/claws/R = new()
-			R.Insert(H)
-
-/datum/quirk/retractable_claws/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-
-	// Удаляем имплант из ЛЕВОЙ руки
-	var/obj/item/organ/cyberimp/arm/claws/L = H.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
-	if(istype(L))
-		L.Remove(H)
-		qdel(L)
-
-	// Удаляем имплант из ПРАВОЙ руки
-	var/obj/item/organ/cyberimp/arm/claws/R = H.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
-	if(istype(R))
-		R.Remove(H)
-		qdel(R)
-
-// ============================================================================
 // ИМПЛАНТЫ ДЛЯ КВИРКА (используют натуральные когти)
 // ============================================================================
 
@@ -519,6 +445,22 @@
 	// Как и боевые когти, органические однорукие: квирк ставит отдельно левую и правую руки.
 	occupies_both_arms = FALSE
 
+/obj/item/organ/cyberimp/arm/claws/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(owner && owner == M && has_dull_claws())
+		M.update_dull_claws_mood()
+
+/obj/item/organ/cyberimp/arm/claws/Remove(special = FALSE)
+	var/mob/living/carbon/previous_owner = owner
+	. = ..()
+	previous_owner?.update_dull_claws_mood()
+
+/obj/item/organ/cyberimp/arm/claws/proc/has_dull_claws()
+	for(var/obj/item/kitchen/knife/claws/natural/claws in items_list)
+		if(!QDELETED(claws) && claws.is_fully_dull())
+			return TRUE
+	return FALSE
+
 /obj/item/organ/cyberimp/arm/claws/emp_act(severity)
 	return
 
@@ -532,3 +474,34 @@
 
 /obj/item/organ/cyberimp/arm/claws/left
 	zone = BODY_ZONE_L_ARM
+
+// ============================================================================
+// 							Пилочка для ногтей
+// ============================================================================
+
+/obj/item/nail_file
+	name = "nail file"
+	desc = "Пилка для заточки когтей. Держите свои коготочки в порядке."
+	icon = 'icons/obj/nail_file.dmi'
+	icon_state = "purple"
+	w_class = WEIGHT_CLASS_TINY
+	item_flags = NOBLUDGEON
+	custom_materials = list(/datum/material/iron = 30)
+
+/obj/item/nail_file/Initialize(mapload)
+	icon_state = pick(cached_icon_states(icon))
+	return ..()
+
+/obj/item/nail_file/attack_self(mob/user)
+	var/obj/item/kitchen/knife/claws/natural/claws = user.get_inactive_held_item()
+	if(!istype(claws))
+		to_chat(user, span_notice("Выпустите когти на другой руке, чтобы подпилить их."))
+		return
+	claws.file_claws(src, user)
+
+/obj/item/nail_file/pre_attack(atom/A, mob/living/user, params, attackchain_flags, damage_multiplier)
+	var/obj/item/kitchen/knife/claws/natural/claws = A
+	if(!istype(claws))
+		return ..()
+	claws.file_claws(src, user)
+	return STOP_ATTACK_PROC_CHAIN

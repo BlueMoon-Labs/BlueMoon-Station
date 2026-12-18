@@ -1,4 +1,3 @@
-#define ROLE_SWARMER "swarmer"
 #define TRAIT_HEALS_FROM_SWARMER_CORES "swarmer_core_healing"
 #define COMSIG_SWARMER_CORE_DAMAGED "swarmer_core_damaged"
 #define is_basicswarmer(target) istype(target, /mob/living/simple_animal/hostile/swarmer/basic)

@@ -144,6 +144,9 @@ Difficulty: Medium
 		return FALSE
 	return ..()
 
+/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/can_ai_controller_move()
+	return !dashing
+
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/ex_act(severity, target, origin)
 	if(dash())
 		return
@@ -189,8 +192,12 @@ Difficulty: Medium
 		wander = TRUE
 
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/proc/dash_attack()
-	INVOKE_ASYNC(src, PROC_REF(dash), target)
-	shoot_ka()
+	INVOKE_ASYNC(src, PROC_REF(dash_then_shoot), target)
+
+///Выстрел - с места приземления: до рывка цель дальше дальности кинетика
+/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/proc/dash_then_shoot(atom/dash_target)
+	if(dash(dash_target) && target == dash_target)
+		shoot_ka()
 
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/proc/shoot_ka()
 	if(ranged_cooldown <= world.time && get_dist(src, target) <= MINER_DASH_RANGE && !Adjacent(target) && !CheckFriendlyFire(target))

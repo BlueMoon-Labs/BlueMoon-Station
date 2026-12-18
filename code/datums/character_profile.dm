@@ -243,8 +243,8 @@ GLOBAL_LIST_EMPTY(cached_previews)
 		else
 			data["erp_verbs"] = "Text Only"
 	if (isobserver(user))
-		data["security_records"] = format_text("security_records", M?.client?.prefs.security_records) //BLUEMOON ADD - призраки видят базы данных в описании персонажей
-		data["medical_records"] = format_text("medical_records", M?.client?.prefs.medical_records) //BLUEMOON ADD - призраки видят базы данных в описании персонажей
+		data["security_records"] = format_text("security_records", html_decode(M?.client?.prefs.security_records)) // Призраки видят записи в профиле персонажа.
+		data["medical_records"] = format_text("medical_records", html_decode(M?.client?.prefs.medical_records))
 	// BLUEMOON EDIT END
 	data["vore_tag"] = M?.client?.prefs?.vorepref || "No"
 	data["erp_tag"] = M?.client?.prefs?.erppref || "No"
@@ -268,11 +268,15 @@ GLOBAL_LIST_EMPTY(cached_previews)
 /proc/format_flavor_for_tgui(text)
 	if(!text)
 		return ""
-	// html_encode + markdown + цвет -=RRGGBB=- + \n -> <br> (ссылки отключены)
 	var/encoded = html_encode(text)
 	var/parsed = parsemarkdown_basic(encoded, hyperlink = FALSE)
-	parsed = replacetext(parsed, "\n", "<br>")
-	return parsed
+	// Заголовки, разделители и списки уже имеют отступы. Сохраняем переносы внутри обычного текста.
+	var/static/regex/before_block = regex(@"\n{1,2}(?=<(?:h[2-5]|hr|ul|/ul|li)>)", "g")
+	var/static/regex/after_block = regex(@"(</h[2-5]>|<hr>|</ul>)\n{1,2}", "g")
+	parsed = replacetext(parsed, before_block, "")
+	parsed = replacetext(parsed, after_block, "$1")
+	parsed = replacetext(parsed, "</center>\n", "</center>")
+	return replacetext(parsed, "\n", "<br>")
 
 /datum/description_profile/proc/format_text(field, text)
 	if(!text)
@@ -396,13 +400,24 @@ GLOBAL_LIST_EMPTY(cached_previews)
 
 /datum/description_profile/robot/ui_static_data(mob/user, datum/tgui/ui, datum/ui_state/state)
 	var/data[0]
+	data["auto_headshot_url"] = null
 	var/mob/living/M = host.resolve()
 	if(!M || !istype(M))
 		return
 	if(M.mind)
 		data["silicon_flavor_text"] = format_text("silicon_flavor_text", M.mind.silicon_flavor_text)
 		data["oocnotes"] = format_text("oocnotes", M.mind.ooc_notes)
-		data["headshot_links"] = M.mind.headshot_links.Copy() || list()
+		var/list/headshot_links
+		if(M.mind.auto_borg_headshot)
+			headshot_links = list()
+			if(user?.client)
+				var/auto_headshot = costly_icon2html(M, user.client, sourceonly = TRUE)
+				if(auto_headshot)
+					headshot_links += auto_headshot
+					data["auto_headshot_url"] = auto_headshot
+		else
+			headshot_links = M.mind.headshot_links.Copy() || list()
+		data["headshot_links"] = headshot_links
 	if(M.client?.prefs)
 		var/datum/preferences/prefs = M.client.prefs
 		data["vore_tag"] = prefs.vorepref

@@ -137,7 +137,7 @@
 		shrapnel_radius = effects[/obj/item/shard]
 	//. = ..()
 	var/turf/T = get_turf(src)
-	log_game("Grenade detonation at [AREACOORD(T)], location <b>[loc]</b>")
+	log_grief("Pipebomb/IED detonation at [AREACOORD(T)], location=[loc]")
 
 	if(shrapnel_type && shrapnel_radius && !shrapnel_initialized) // add a second check for adding the component in case whatever triggered the grenade went straight to prime (badminnery for example)
 		shrapnel_initialized = TRUE

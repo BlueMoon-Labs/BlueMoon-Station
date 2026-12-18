@@ -81,7 +81,7 @@
 
 /datum/antagonist/ert/engineer
 	role = "Инженер"
-	outfit = /datum/outfit/ert/engineer/green
+	outfit = /datum/outfit/ert/engineer
 	skill_modifiers = list(/datum/skill_modifier/job/level/wiring)
 
 /datum/antagonist/ert/engineer/green

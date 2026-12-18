@@ -244,3 +244,51 @@
 //	E.implant(H)
 //	H.update_icons()
 
+
+/datum/quirk/retractable_claws
+	name = "Когтистые ручки"
+	desc = "У вас врождённые, а может мутировавшие пальчики, что имеют острые когти. Всё довольно просто. Достаточно острые, чтобы перерезать провод или оставить на врагах раны. Не забывайте регулярно точить их пилочкой после использования!"
+	value = 1
+	mob_trait = TRAIT_RETRACTABLE_CLAWS
+	gain_text = "<span class='notice'>Ваши пальчики ощущают когти внутри...</span>"
+	lose_text = "<span class='notice'>Ваши пальцы снова кажутся обычными.</span>"
+	medical_record_text = "Пациент имеет органические острые и длинные когти."
+
+/datum/quirk/retractable_claws/add()
+	var/mob/living/carbon/human/H = quirk_holder
+
+	var/arm = H.get_bodypart(BODY_ZONE_L_ARM)
+	if(arm)
+		var/impl = H.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+		if(!impl)
+			// Создаем имплант для ЛЕВОЙ руки
+			var/obj/item/organ/cyberimp/arm/claws/left/L = new()
+			L.Insert(H)
+
+	arm = H.get_bodypart(BODY_ZONE_R_ARM)
+	if(arm)
+		var/impl = H.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
+		if(!impl)
+			// Создаем имплант для ПРАВОЙ руки
+			var/obj/item/organ/cyberimp/arm/claws/R = new()
+			R.Insert(H)
+
+/datum/quirk/retractable_claws/on_spawn()
+	if(!spawn_items)
+		return
+	give_item(/obj/item/nail_file, quirk_holder)
+
+/datum/quirk/retractable_claws/remove()
+	var/mob/living/carbon/human/H = quirk_holder
+
+	// Удаляем имплант из ЛЕВОЙ руки
+	var/obj/item/organ/cyberimp/arm/claws/L = H.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+	if(istype(L))
+		L.Remove(H)
+		qdel(L)
+
+	// Удаляем имплант из ПРАВОЙ руки
+	var/obj/item/organ/cyberimp/arm/claws/R = H.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
+	if(istype(R))
+		R.Remove(H)
+		qdel(R)

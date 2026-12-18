@@ -7,6 +7,9 @@
 #define HERETIC_ASCENSION_TURN_TIME (0.15 SECONDS)
 #define HERETIC_ASCENSION_MANIFEST_TIME (1.5 SECONDS)
 #define HERETIC_ASCENSION_RISE 8
+#define HERETIC_ASCENSION_ECHO_RISE 12
+#define HERETIC_ASCENSION_ECHO_SCALE 2
+#define HERETIC_ASCENSION_ECHO_TIME (3 SECONDS)
 #define HERETIC_ASCENSION_CLIMAX_RADIUS 7
 #define HERETIC_ASCENSION_CLIMAX_FLASH_POWER 3
 #define HERETIC_ASCENSION_CLIMAX_FLASH_TIME (0.6 SECONDS)
@@ -37,7 +40,6 @@
 #define HERETIC_WALTZ_CIRCLE_FADE (0.6 SECONDS)
 #define HERETIC_WALTZ_SHIMMER_LOW 90
 #define HERETIC_WALTZ_SHIMMER_PERIOD (1.6 SECONDS)
-#define HERETIC_WALTZ_MATRIX_ALPHA 16
 
 /datum/heretic_path
 	var/ascension_title
@@ -241,13 +243,23 @@
 	heretic.announce_threat()
 	if(world.time < heretic.ascension_ready_at)
 		return FALSE
-	COOLDOWN_START(src, ascension_warning, HERETIC_ASCENSION_WARNING_COOLDOWN)
+	// Пауза между попытками бережёт станцию от повторных объявлений; учебному обряду объявлять некому.
+	if(!heretic.simulated)
+		COOLDOWN_START(src, ascension_warning, HERETIC_ASCENSION_WARNING_COOLDOWN)
 	GLOB.heretic_sky.begin(src, get_turf(rune), ritual_time * user.cached_multiplicative_actions_slowdown)
 	if(heretic.simulated)
 		to_chat(user, span_notice("Учебный обряд вознесения начался. Удерживайте позицию до его завершения."))
 		return TRUE
 	priority_announce("В секторе «[get_area(rune)]» начался обряд пути [path.name]. До разрыва завесы — [DisplayTimeText(ritual_time * user.cached_multiplicative_actions_slowdown)]. Обряд можно прервать: не дайте заклинателю закончить или унесите тела с руны.", "Разрыв завесы — начало обряда", 'sound/misc/notice1.ogg')
 	return TRUE
+
+/// Почему обряд вознесения сейчас не начать: предупреждение станции или пауза после прошлой попытки, с остатком ожидания.
+/datum/eldritch_knowledge/final_eldritch/proc/ascension_retry_reason(datum/antagonist/heretic/heretic)
+	if(heretic && world.time < heretic.ascension_ready_at)
+		return "Завеса ещё укреплена после предупреждения станции. До начала вознесения: [DisplayTimeText(heretic.ascension_ready_at - world.time)]."
+	if(!COOLDOWN_FINISHED(src, ascension_warning))
+		return "Завеса ещё не успокоилась после прошлой попытки. До новой: [DisplayTimeText(COOLDOWN_TIMELEFT(src, ascension_warning))]."
+	return "Обряд вознесения сейчас не начать."
 
 /datum/eldritch_knowledge/final_eldritch/proc/abort_ascension_ritual(area/ritual_area, ritual_elapsed)
 	GLOB.heretic_sky.abort(src)
@@ -288,8 +300,11 @@
 	if(!path || !center)
 		return
 	ascension_climax_at = world.time
-	heretic_vfx_flash(center, path.book_ink, HERETIC_ASCENSION_CLIMAX_RADIUS, HERETIC_ASCENSION_CLIMAX_FLASH_POWER, HERETIC_ASCENSION_CLIMAX_FLASH_TIME)
-	heretic_vfx_shockwave(center, path.book_ink, HERETIC_ASCENSION_CLIMAX_RADIUS, HERETIC_ASCENSION_CLIMAX_WAVE_TIME)
+	heretic_vfx_flash(center, path.climax_ink || path.book_ink, HERETIC_ASCENSION_CLIMAX_RADIUS, HERETIC_ASCENSION_CLIMAX_FLASH_POWER, HERETIC_ASCENSION_CLIMAX_FLASH_TIME)
+	if(path.wave_type)
+		new path.wave_type(center)
+	else
+		heretic_vfx_shockwave(center, path.book_ink, HERETIC_ASCENSION_CLIMAX_RADIUS, HERETIC_ASCENSION_CLIMAX_WAVE_TIME)
 	heretic_vfx_burst(center, path.vfx_particles)
 	heretic_vfx_rays(user, path.book_ink, HERETIC_ASCENSION_CLIMAX_RAYS_TIME)
 	heretic_vfx_quake(center, HERETIC_ASCENSION_CLIMAX_RADIUS, HERETIC_ASCENSION_CLIMAX_QUAKE, HERETIC_ASCENSION_CLIMAX_QUAKE_TIME)
@@ -417,10 +432,11 @@
 	animate(src, transform = matrix(0.1, 0, 0, 0, 1, 0), time = HERETIC_ASCENSION_TURN_TIME, easing = SINE_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
 	animate(transform = target, time = HERETIC_ASCENSION_TURN_TIME, easing = SINE_EASING | EASE_OUT)
 
+/// Знамение вознесения: нимб пути вдвое ровно, без сглаживания, вспыхивает за спинами и уходит вверх, не закрывая людей.
 /obj/effect/temp_visual/heretic_ascension_echo
-	layer = ABOVE_MOB_LAYER
+	layer = BELOW_MOB_LAYER
 	appearance_flags = TILE_BOUND | PIXEL_SCALE
-	duration = 3 SECONDS
+	duration = HERETIC_ASCENSION_ECHO_TIME
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/temp_visual/heretic_ascension_echo/Initialize(mapload, path_id)
@@ -434,7 +450,8 @@
 	add_overlay(emissive_appearance(icon, "[path.ascension_aura_state]_glow", offset_spokesman = src))
 	pixel_x = (world.icon_size - HERETIC_ASCENSION_ICON_SIZE) / 2
 	pixel_y = pixel_x
-	animate(src, transform = matrix(3, 0, 0, 0, 3, 0), alpha = 0, pixel_y = pixel_y + 12, time = duration, easing = CUBIC_EASING | EASE_OUT)
+	transform = matrix(HERETIC_ASCENSION_ECHO_SCALE, 0, 0, 0, HERETIC_ASCENSION_ECHO_SCALE, 0)
+	animate(src, alpha = 0, pixel_y = pixel_y + HERETIC_ASCENSION_ECHO_RISE, time = duration, easing = CUBIC_EASING | EASE_OUT)
 
 /// Потерянный нимб оседает в пол и гаснет на месте тела.
 /obj/effect/temp_visual/heretic_ascension_fade
@@ -486,11 +503,11 @@
 	to_chat(owner, span_eldritch(path.ascension_omen))
 	owner.playsound_local(get_turf(owner), omen_sound, HERETIC_ASCENSION_OMEN_VOLUME, FALSE)
 	var/atom/movable/screen/fullscreen/surge = owner.overlay_fullscreen(surge_key, /atom/movable/screen/fullscreen/scaled/heretic_omen_surge)
-	surge.color = heretic_vfx_ink_fill(path.book_ink)
+	surge.color = heretic_vfx_ink_fill(path.climax_ink || path.book_ink)
 	animate(surge, alpha = HERETIC_ASCENSION_SURGE_ALPHA, time = HERETIC_ASCENSION_SURGE_RISE, easing = SINE_EASING | EASE_OUT)
 	animate(alpha = 0, time = HERETIC_ASCENSION_SURGE_FALL, easing = SINE_EASING | EASE_IN)
 	var/atom/movable/screen/fullscreen/omen = owner.overlay_fullscreen(fullscreen_key, /atom/movable/screen/fullscreen/heretic_omen)
-	omen.color = path.book_ink
+	omen.color = path.climax_ink || path.book_ink
 	animate(omen, alpha = 0, time = HERETIC_ASCENSION_SURGE_RISE)
 	animate(alpha = 35, time = 4 SECONDS)
 	animate(alpha = 20, time = 18 SECONDS)
@@ -502,18 +519,19 @@
 	if(owner.client && owner.stat != DEAD)
 		echo_viewer_ref = REF(owner.client)
 		owner.client.images += build_echo()
-		animate(personal_echo, transform = matrix(3, 0, 0, 0, 3, 0), alpha = 0, pixel_y = personal_echo.pixel_y + 12, time = 3 SECONDS)
 
 /datum/status_effect/heretic_ascension_omen/proc/build_echo()
 	var/datum/heretic_path/path = GLOB.heretic_paths[path_id]
 	echo_anchor ||= heretic_vfx_image_anchor(owner)
-	personal_echo = image(path.ascension_aura_icon, echo_anchor, "[path.ascension_aura_state]_back", ABOVE_MOB_LAYER)
+	personal_echo = image(path.ascension_aura_icon, echo_anchor, "[path.ascension_aura_state]_back", BELOW_MOB_LAYER)
 	personal_echo.overlays += mutable_appearance(path.ascension_aura_icon, "[path.ascension_aura_state]_front")
 	personal_echo.overlays += emissive_appearance(path.ascension_aura_icon, "[path.ascension_aura_state]_glow", offset_spokesman = owner)
 	personal_echo.appearance_flags = PIXEL_SCALE | RESET_COLOR
 	personal_echo.pixel_x = (world.icon_size - HERETIC_ASCENSION_ICON_SIZE) / 2
 	personal_echo.pixel_y = personal_echo.pixel_x
 	personal_echo.alpha = 200
+	personal_echo.transform = matrix(HERETIC_ASCENSION_ECHO_SCALE, 0, 0, 0, HERETIC_ASCENSION_ECHO_SCALE, 0)
+	animate(personal_echo, alpha = 0, pixel_y = personal_echo.pixel_y + HERETIC_ASCENSION_ECHO_RISE, time = HERETIC_ASCENSION_ECHO_TIME, easing = CUBIC_EASING | EASE_OUT)
 	return personal_echo
 
 /datum/status_effect/heretic_ascension_omen/proc/clear_echo()
@@ -628,36 +646,42 @@
 	animate(src, alpha = rest_alpha, time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_PARALLEL)
 	addtimer(CALLBACK(src, PROC_REF(fade_out)), max(0, duration - HERETIC_WALTZ_CIRCLE_FADE))
 
-/// Мерцание идёт по alpha края, а проявление и угасание - по доле прозрачности в его цвете, чтобы не сбивать мерцание.
+/// Прозрачность края живёт в его матрице цвета, поэтому матрица ставится раз и навсегда, а проявление, мерцание и угасание идут по alpha по очереди.
 /obj/effect/heretic_combat_zone/void/last_waltz/style_edge(obj/effect/heretic_field_edge/edge, reused = FALSE)
 	if(reused)
 		return
+	edge.color = edge_tint()
+	edge.alpha = 0
 	if(fading)
-		edge.color = edge_tint(0)
 		return
-	var/high = initial(edge.alpha)
-	var/rising = ISEVEN(edge.x + edge.y)
-	edge.alpha = rising ? HERETIC_WALTZ_SHIMMER_LOW : high
-	animate(edge, alpha = rising ? high : HERETIC_WALTZ_SHIMMER_LOW, time = HERETIC_WALTZ_SHIMMER_PERIOD / 2, easing = SINE_EASING, loop = -1)
-	animate(alpha = rising ? HERETIC_WALTZ_SHIMMER_LOW : high, time = HERETIC_WALTZ_SHIMMER_PERIOD / 2, easing = SINE_EASING)
-	edge.color = edge_tint(0)
-	animate(edge, color = edge_tint(1), time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_PARALLEL)
+	animate(edge, alpha = shimmer_start(edge), time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_OUT)
+	addtimer(CALLBACK(src, PROC_REF(shimmer_edge), edge), HERETIC_WALTZ_CIRCLE_FADE)
+
+/// Соседние клетки края мерцают в противофазе.
+/obj/effect/heretic_combat_zone/void/last_waltz/proc/shimmer_start(obj/effect/heretic_field_edge/edge)
+	return ISEVEN(edge.x + edge.y) ? HERETIC_WALTZ_SHIMMER_LOW : initial(edge.alpha)
+
+/obj/effect/heretic_combat_zone/void/last_waltz/proc/shimmer_edge(obj/effect/heretic_field_edge/edge)
+	if(fading || QDELETED(edge))
+		return
+	var/from = shimmer_start(edge)
+	var/to_alpha = from == HERETIC_WALTZ_SHIMMER_LOW ? initial(edge.alpha) : HERETIC_WALTZ_SHIMMER_LOW
+	animate(edge, alpha = to_alpha, time = HERETIC_WALTZ_SHIMMER_PERIOD / 2, easing = SINE_EASING, loop = -1)
+	animate(alpha = from, time = HERETIC_WALTZ_SHIMMER_PERIOD / 2, easing = SINE_EASING)
 
 /// Поворот печати сейчас: вращение идёт против часовой с момента появления.
 /obj/effect/heretic_combat_zone/void/last_waltz/proc/spin_angle()
 	var/turns = (world.time - spin_started_at) / HERETIC_WALTZ_CIRCLE_SPIN
 	return -360 * (turns - round(turns))
 
-/obj/effect/heretic_combat_zone/void/last_waltz/proc/edge_tint(opacity)
-	var/list/tint = color_matrix_multiply(color_matrix_saturation(0), color_hex2color_matrix(boundary_color))
-	tint[HERETIC_WALTZ_MATRIX_ALPHA] = opacity
-	return tint
+/obj/effect/heretic_combat_zone/void/last_waltz/proc/edge_tint()
+	return color_matrix_multiply(color_matrix_saturation(0), color_hex2color_matrix(boundary_color))
 
 /obj/effect/heretic_combat_zone/void/last_waltz/proc/fade_out()
 	fading = TRUE
 	animate(src, alpha = 0, time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
 	for(var/obj/effect/heretic_field_edge/edge as anything in boundary)
-		animate(edge, color = edge_tint(0), time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+		animate(edge, alpha = 0, time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_IN)
 
 /// Снятый раньше срока круг не пропадает разом: печать и граница гаснут на месте.
 /obj/effect/heretic_combat_zone/void/last_waltz/Destroy()
@@ -666,7 +690,7 @@
 		if(place)
 			new /obj/effect/temp_visual/heretic_waltz_fade(place, src, spin_angle())
 		for(var/obj/effect/heretic_field_edge/edge as anything in boundary)
-			animate(edge, color = edge_tint(0), time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+			animate(edge, alpha = 0, time = HERETIC_WALTZ_CIRCLE_FADE, easing = SINE_EASING | EASE_IN)
 			QDEL_IN(edge, HERETIC_WALTZ_CIRCLE_FADE)
 		boundary.Cut()
 	return ..()
@@ -707,6 +731,9 @@
 #undef HERETIC_ASCENSION_TURN_TIME
 #undef HERETIC_ASCENSION_MANIFEST_TIME
 #undef HERETIC_ASCENSION_RISE
+#undef HERETIC_ASCENSION_ECHO_RISE
+#undef HERETIC_ASCENSION_ECHO_SCALE
+#undef HERETIC_ASCENSION_ECHO_TIME
 #undef HERETIC_ASCENSION_CLIMAX_RADIUS
 #undef HERETIC_ASCENSION_CLIMAX_FLASH_POWER
 #undef HERETIC_ASCENSION_CLIMAX_FLASH_TIME
@@ -737,4 +764,3 @@
 #undef HERETIC_WALTZ_CIRCLE_FADE
 #undef HERETIC_WALTZ_SHIMMER_LOW
 #undef HERETIC_WALTZ_SHIMMER_PERIOD
-#undef HERETIC_WALTZ_MATRIX_ALPHA

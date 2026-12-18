@@ -9,15 +9,15 @@
 
 /datum/eldritch_knowledge/rust_regen
 	passive_values = list(1, 1.25, 1.5)
-	passive_desc = "Лечение Ржавой поступи 100 / 125 / 150%. Второй уровень на ржавчине останавливает кровотечение и раз в 10 секунд закрывает рану, третий заживляет органы и раз в 30 секунд отращивает конечность. Работает только на ржавом полу."
+	passive_desc = "Лечение Ржавой поступи 100 / 125 / 150%; второй уровень закрывает раны, третий заживляет органы и отращивает конечности. Только на ржавом полу."
 
 /datum/eldritch_knowledge/flesh_blade_upgrade
 	passive_values = list(2, 3, 4)
-	passive_desc = "Иссекающая сталь наносит 2 / 3 / 4 дополнительных ушиба и поддерживает кровотечение на 2 / 3 / 4 тика. Продление кровотечения не увеличивает скорость потери крови; прямой урон действует и на бескровные тела."
+	passive_desc = "Иссекающая сталь наносит 2 / 3 / 4 дополнительных ушиба и поддерживает кровотечение на 2 / 3 / 4 тика."
 
 /datum/eldritch_knowledge/void_grasp
 	passive_values = list(30, 40, 50)
-	passive_desc = "Хватка Пустоты снижает температуру тела врага на 30 / 40 / 50 градусов. На втором и третьем уровнях хватка по уже скованной Пустотой цели также наносит 5 / 10 ожогов. На всех уровнях замедление длится 4 секунды; молчание не усиливается."
+	passive_desc = "Хватка Пустоты снижает температуру тела врага на 30 / 40 / 50 градусов. На втором и третьем уровнях хватка по уже скованной Пустотой цели также наносит 5 / 10 ожогов."
 
 /datum/eldritch_knowledge/blade_guard
 	passive_values = list(10, 15, 20)
@@ -25,11 +25,11 @@
 
 /datum/eldritch_knowledge/moon_shroud
 	passive_values = list(60 SECONDS, 75 SECONDS, 90 SECONDS)
-	passive_desc = "Новые отражения живут 60 / 75 / 90 секунд, уже созданные копии сохраняют прежний срок. На любом уровне держится до трёх отражений, а новые копии выдерживают 40 урона."
+	passive_desc = "Новые отражения живут 60 / 75 / 90 секунд, уже созданные копии сохраняют прежний срок. Держится до трёх отражений (с Полнолунием до четырёх), новые копии выдерживают 40 урона."
 
 /datum/eldritch_knowledge/cosmic_resonance
 	passive_values = list(70, 85, 100)
-	passive_desc = "Прочность звёзд составляет 70 / 85 / 100. Улучшение усиливает и существующие звёзды, сохраняя полученный ими урон."
+	passive_desc = "Прочность звёзд 70 / 85 / 100; улучшение крепит и уже горящие звёзды."
 
 /datum/eldritch_knowledge/proc/on_passive_upgrade(mob/living/user)
 	return
@@ -58,7 +58,7 @@
 	return null
 
 /datum/antagonist/heretic/proc/upgrade_passive(knowledge_type, mob/living/user, expected_level)
-	if(!user || user.mind != owner || IS_HERETIC(user) != src || user.incapacitated())
+	if(!user || user.mind != owner || IS_HERETIC(user) != src || heretic_incapacitated(user))
 		return FALSE
 	var/error_message = passive_upgrade_error(knowledge_type)
 	if(error_message)
@@ -70,6 +70,8 @@
 	var/side_payment = min(side_knowledge_points, knowledge.passive_level)
 	side_knowledge_points -= side_payment
 	knowledge_points -= knowledge.passive_level - side_payment
+	path_spent_side += side_payment
+	path_spent_knowledge += knowledge.passive_level - side_payment
 	knowledge.passive_level++
 	knowledge.on_passive_upgrade(user)
 	refresh_book_ui()

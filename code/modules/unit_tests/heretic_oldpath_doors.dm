@@ -387,6 +387,10 @@
 		/obj/effect/proc_holder/spell/targeted/shed_human_form,
 		/obj/effect/proc_holder/spell/self/heretic_last_waltz,
 	)
+	// Возрождению нужен горящий враг рядом, иначе оно не начинается и без оглушения.
+	var/mob/living/carbon/human/burning = allocate(/mob/living/carbon/human, get_step(user, WEST))
+	burning.adjust_fire_stacks(20)
+	burning.IgniteMob()
 	var/list/spells = list()
 	var/list/all_spells = list()
 	for(var/spell_type in spell_types + ascension_types)

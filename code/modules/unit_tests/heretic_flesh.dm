@@ -421,3 +421,352 @@
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, place)
 	heretic_flesh_expel_fx(body, list())
 	TEST_ASSERT("[file('modular_bluemoon/sound/heretic/flesh_expel.ogg')]" in ear.heard, "Выплюнутое тело слышно вокруг.")
+
+/// Пустой гуль и пророк вдвое слабее и зовут призраков; вселившаяся душа возвращает слуге полную силу, а ушедшая - снова делает его пустым.
+/datum/unit_test/heretic_flesh_hollow_servant/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/ghost_poll_probe/probe = allocate(/datum/eldritch_knowledge/flesh_grasp/ghost_poll_probe)
+	heretic.researched_knowledge[probe.type] = probe
+	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	corpse.death()
+	flesh.combat_resource = 2
+	var/list/saved_notes = GLOB.unit_test_ghost_notifications
+	GLOB.unit_test_ghost_notifications = list()
+	var/raised = probe.on_mansus_grasp(corpse, user, TRUE)
+	var/list/notes = GLOB.unit_test_ghost_notifications
+	GLOB.unit_test_ghost_notifications = saved_notes
+	TEST_ASSERT(raised, "Хватка поднимает пустого гуля.")
+	allocated += corpse.mind
+	var/datum/antagonist/heretic_monster/ghoul/role = corpse.mind.has_antag_datum(/datum/antagonist/heretic_monster/ghoul)
+	var/datum/component/heretic_flesh_puppet/puppet = corpse.GetComponent(/datum/component/heretic_flesh_puppet)
+	TEST_ASSERT_NOTNULL(puppet, "Гуль без души пустой.")
+	STOP_PROCESSING(SSfastprocess, puppet)
+	TEST_ASSERT_EQUAL(corpse.maxHealth, round(role.health_cap * HERETIC_FLESH_HOLLOW_RATIO), "Пустой гуль вдвое слабее гуля с душой.")
+	TEST_ASSERT(length(notes) == 1 && findtext(notes[1], "пустой слуга"), "Призраков зовут вселиться в пустого слугу: [english_list(notes)]")
+	TEST_ASSERT(!role.show_in_roundend, "Пустой гуль не числится игроком.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGIN)
+	TEST_ASSERT(!QDELETED(puppet) && !puppet.hollow, "Вошедшая душа отпускает голод, но тело ещё помнит хозяина.")
+	TEST_ASSERT_EQUAL(corpse.maxHealth, role.health_cap, "Гуль с душой встаёт в полную силу.")
+	TEST_ASSERT(role.show_in_roundend, "Гуль с душой числится игроком.")
+	TEST_ASSERT(!findtext(jointext(corpse.examine(user), " "), "Пустой слуга"), "Слуга с душой не выглядит пустым.")
+	corpse.key = "unit_test_flesh_servant"
+	GLOB.unit_test_ghost_notifications = list()
+	var/mob/dead/observer/ghost = corpse.ghostize(TRUE)
+	TEST_ASSERT(!puppet.hollow && puppet.abandon_timer, "Тело проверяют после ответа игрока, а не в момент сигнала.")
+	deltimer(puppet.abandon_timer)
+	puppet.left_body()
+	notes = GLOB.unit_test_ghost_notifications
+	GLOB.unit_test_ghost_notifications = saved_notes
+	if(ghost)
+		ghost.key = null
+		allocated += ghost
+	STOP_PROCESSING(SSfastprocess, puppet)
+	TEST_ASSERT(puppet.hollow, "Душа вышла из слуги: голод снова правит телом.")
+	TEST_ASSERT_EQUAL(corpse.maxHealth, round(role.health_cap * HERETIC_FLESH_HOLLOW_RATIO), "Брошенный слуга снова вдвое слабее.")
+	TEST_ASSERT(length(notes) == 1 && findtext(notes[1], "пустой слуга"), "Призраков снова зовут в брошенного слугу: [english_list(notes)]")
+	corpse.key = "unit_test_flesh_servant"
+	TEST_ASSERT(puppet.body_free(), "Ключ отключившегося игрока не мешает призраку вселиться.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGIN)
+	TEST_ASSERT(!puppet.hollow, "Вернувшаяся душа снова поднимает слугу в полную силу.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGOUT)
+	TEST_ASSERT(!puppet.hollow && puppet.abandon_timer, "Отключившемуся игроку дают время вернуться.")
+	puppet.left_body()
+	STOP_PROCESSING(SSfastprocess, puppet)
+	TEST_ASSERT(puppet.hollow, "Не вернулся - слуга снова пустой.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGIN)
+	probe.release_flesh_servants()
+	corpse.key = "unit_test_flesh_servant"
+	ghost = corpse.ghostize(TRUE)
+	corpse.key = null
+	deltimer(puppet.abandon_timer)
+	puppet.left_body()
+	if(ghost)
+		ghost.key = null
+		allocated += ghost
+	TEST_ASSERT(QDELETED(puppet), "Отпущенный из свиты слуга не становится пустым снова.")
+	heretic.researched_knowledge -= probe.type
+	var/datum/eldritch_knowledge/summon/raw_prophet/ghost_poll_probe/summon = allocate(/datum/eldritch_knowledge/summon/raw_prophet/ghost_poll_probe)
+	heretic.researched_knowledge[summon.type] = summon
+	var/turf/rune_turf = get_step(user, NORTH)
+	var/obj/effect/eldritch/rune = allocate(/obj/effect/eldritch, rune_turf)
+	var/obj/item/paper/ingredient = allocate(/obj/item/paper, rune_turf)
+	flesh_rune_reserve(rune, ingredient)
+	TEST_ASSERT(summon.on_finished_recipe(user, list(ingredient), rune_turf), "Пророк встаёт пустым.")
+	var/mob/living/simple_animal/hostile/eldritch/raw_prophet/prophet = locate() in rune_turf
+	allocated += prophet
+	var/datum/component/heretic_flesh_puppet/prophet_puppet = prophet.GetComponent(/datum/component/heretic_flesh_puppet)
+	STOP_PROCESSING(SSfastprocess, prophet_puppet)
+	TEST_ASSERT_EQUAL(prophet.maxHealth, round(initial(prophet.maxHealth) * HERETIC_FLESH_HOLLOW_RATIO), "Пустой пророк вдвое слабее.")
+	TEST_ASSERT_EQUAL(prophet.melee_damage_upper, round(initial(prophet.melee_damage_upper) * HERETIC_FLESH_HOLLOW_RATIO), "Пустой пророк бьёт вдвое слабее.")
+	SEND_SIGNAL(prophet, COMSIG_MOB_LOGIN)
+	TEST_ASSERT(!prophet_puppet.hollow, "Душа отпускает пустого пророка.")
+	TEST_ASSERT_EQUAL(prophet.maxHealth, initial(prophet.maxHealth), "Пророк с душой в полную силу.")
+	TEST_ASSERT_EQUAL(prophet.melee_damage_upper, initial(prophet.melee_damage_upper), "Пророк с душой бьёт в полную силу.")
+	heretic.researched_knowledge -= summon.type
+
+/// Слуга с душой под присмотром голода: отменённый «Ghost» и админский призрак его не пустят, ушедший игрок оставляет пустого, а раненое тело от пустоты не падает.
+/datum/unit_test/heretic_flesh_servant_soul_leaves/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, get_step(user, EAST))
+	corpse.death()
+	corpse.mind_initialize()
+	allocated += corpse.mind
+	corpse.mock_client = new /datum/client_interface()
+	corpse.key = "unit_test_flesh_soul"
+	flesh.combat_resource = 1
+	TEST_ASSERT(grasp.raise_ghoul(user, corpse), "Гуль встаёт с душой.")
+	var/datum/antagonist/heretic_monster/ghoul/role = corpse.mind.has_antag_datum(/datum/antagonist/heretic_monster/ghoul)
+	var/datum/component/heretic_flesh_puppet/puppet = corpse.GetComponent(/datum/component/heretic_flesh_puppet)
+	TEST_ASSERT_NOTNULL(puppet, "Гуль с душой тоже опустеет, если игрок уйдёт.")
+	TEST_ASSERT(!puppet.hollow && !(puppet in SSfastprocess.processing), "Пока в теле игрок, голод им не водит.")
+	TEST_ASSERT_EQUAL(corpse.maxHealth, role.health_cap, "Гуль с душой в полную силу.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_GHOSTIZE, FALSE, FALSE, 0, FALSE)
+	TEST_ASSERT(!puppet.hollow, "Нажатый «Ghost» не пустит слугу до ответа игрока.")
+	deltimer(puppet.abandon_timer)
+	puppet.left_body()
+	TEST_ASSERT(!puppet.hollow, "Игрок отменил выход и остался в полном теле.")
+	corpse.mock_client = null
+	corpse.key = "@unit_test_flesh_soul"
+	SEND_SIGNAL(corpse, COMSIG_MOB_GHOSTIZE, TRUE, FALSE, FALSE)
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGOUT)
+	deltimer(puppet.abandon_timer)
+	puppet.left_body()
+	TEST_ASSERT(!puppet.hollow && !puppet.body_free(), "Тело вышедшего призраком администратора не отдают духам.")
+	corpse.key = "unit_test_flesh_soul"
+	corpse.adjustBruteLoss(role.health_cap * 0.6)
+	var/damage = corpse.maxHealth - corpse.health
+	puppet.left_body()
+	STOP_PROCESSING(SSfastprocess, puppet)
+	corpse.key = null
+	TEST_ASSERT(puppet.hollow, "Ушедший игрок оставляет пустого слугу.")
+	TEST_ASSERT(corpse.stat != DEAD && corpse.health > HEALTH_THRESHOLD_CRIT, "Раненый слуга не падает от пустоты: [corpse.health] из [corpse.maxHealth] при [damage] урона.")
+	TEST_ASSERT_EQUAL(corpse.maxHealth, CEILING(damage, 1) + 1, "Предел здоровья опустевшего слуги чуть выше полученного урона.")
+	SEND_SIGNAL(corpse, COMSIG_MOB_LOGIN)
+	TEST_ASSERT_EQUAL(corpse.maxHealth, role.health_cap, "Вернувшаяся душа возвращает полную силу.")
+	var/datum/eldritch_knowledge/summon/raw_prophet/summon = allocate(/datum/eldritch_knowledge/summon/raw_prophet)
+	var/mob/living/simple_animal/hostile/eldritch/raw_prophet/prophet = allocate(/mob/living/simple_animal/hostile/eldritch/raw_prophet, get_step(user, NORTH))
+	summon.summon_ensouled(prophet, heretic)
+	var/datum/component/heretic_flesh_puppet/prophet_puppet = prophet.GetComponent(/datum/component/heretic_flesh_puppet)
+	TEST_ASSERT(prophet_puppet && !prophet_puppet.hollow, "Призванный с душой пророк тоже под присмотром голода.")
+	TEST_ASSERT_EQUAL(prophet.maxHealth, initial(prophet.maxHealth), "Пророк с душой в полную силу.")
+
+/// Сбросить кожу: за биомассу и секунду еретик меняется местами со слугой даже из чужой хватки, оставляя кожу со своей кровью; оглушение срывает уход.
+/datum/unit_test/heretic_flesh_shed_skin/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/obj/effect/proc_holder/spell/pointed/heretic_flesh_shed/shed = flesh.shed_spell
+	TEST_ASSERT_NOTNULL(shed, "У Плоти свой уход.")
+	TEST_ASSERT(shed in user.mind.spell_list, "Уход выдан еретику.")
+	for(var/fact in list("в [HERETIC_FLESH_SHED_RANGE] клетках", "За [HERETIC_FLESH_SHED_COST] биомассу", "Перезарядка [HERETIC_FLESH_SHED_COOLDOWN / (1 SECONDS)] секунд"))
+		TEST_ASSERT(findtext(shed.desc, fact), "Описание ухода называет «[fact]».")
+	var/turf/origin = get_turf(user)
+	var/mob/living/carbon/human/ghoul = oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, locate(origin.x + 3, origin.y + 2, origin.z))
+	var/turf/ghoul_spot = get_turf(ghoul)
+	flesh.combat_resource = 0
+	TEST_ASSERT(!shed.can_target(ghoul, user, TRUE), "Без биомассы кожу не сбросить.")
+	flesh.combat_resource = HERETIC_FLESH_SHED_COST
+	TEST_ASSERT(shed.can_target(ghoul, user, TRUE), "Слуга в пределах досягаем.")
+	oldpath_door_cuff(ghoul)
+	TEST_ASSERT(!shed.can_target(ghoul, user, TRUE), "В скованного слугу не уйти.")
+	ghoul.uncuff()
+	oldpath_door_cuff(user)
+	TEST_ASSERT(!shed.can_target(user, user, TRUE), "В наручниках кожу не сбросить.")
+	user.uncuff()
+	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, get_step(origin, NORTH))
+	crew.start_pulling(user)
+	TEST_ASSERT_EQUAL(user.pulledby, crew, "Экипаж держит еретика.")
+	user.ranged_ability = shed
+	user.click_intercept = shed
+	shed.ranged_ability_user = user
+	shed.active = TRUE
+	var/started = world.time
+	shed.InterceptClickOn(user, "", user)
+	TEST_ASSERT(world.time - started >= HERETIC_FLESH_SHED_CHANNEL - 1, "Уход занимает секунду: [world.time - started] дс.")
+	TEST_ASSERT_EQUAL(get_turf(user), ghoul_spot, "Указав на себя, еретик уходит в своего слугу.")
+	TEST_ASSERT_EQUAL(get_turf(ghoul), origin, "Слуга встаёт на место еретика.")
+	TEST_ASSERT(crew.pulling != user, "Хватка экипажа остаётся с пустой кожей.")
+	var/obj/effect/decal/cleanable/heretic_flesh_skin/skin = locate() in origin
+	TEST_ASSERT_NOTNULL(skin, "На старом месте лежит сброшенная кожа.")
+	TEST_ASSERT(skin?.icon_state in icon_states(skin?.icon), "Кожа нарисована.")
+	TEST_ASSERT(skin?.blood_DNA?[user.dna.unique_enzymes], "Кровь на коже выдаёт еретика криминалисту.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, 0, "Уход стоит биомассу.")
+	TEST_ASSERT(shed.charge_counter < shed.charge_max, "Уход уходит на перезарядку.")
+	flesh.combat_resource = HERETIC_FLESH_SHED_COST
+	var/turf/second_origin = get_turf(user)
+	INVOKE_ASYNC(flesh, TYPE_PROC_REF(/datum/eldritch_knowledge/base_flesh, shed_skin), user, ghoul)
+	user.Paralyze(3 SECONDS)
+	var/list/budget = new_wait_budget(HERETIC_FLESH_SHED_CHANNEL + 1 SECONDS, "сорванный уход")
+	while(!flesh.shed_failure)
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_EQUAL(get_turf(user), second_origin, "Оглушённый еретик остаётся на месте.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, HERETIC_FLESH_SHED_COST, "Сорванный уход не тратит биомассу.")
+	TEST_ASSERT(findtext(flesh.shed_failure, "оглушени"), "Отказ объясняет причину: [flesh.shed_failure]")
+
+/// Значок биомассы называет, что хватка сделает на текущем намерении; значок свиты считает слуг и пропадает без них.
+/datum/unit_test/heretic_flesh_intent_and_retinue/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	user.a_intent = INTENT_DISARM
+	flesh.on_life(user)
+	var/atom/movable/screen/alert/resource = user.alerts["heretic_path_resource"]
+	TEST_ASSERT_NOTNULL(resource, "Значок биомассы показан.")
+	TEST_ASSERT(findtext(resource?.name, "вскрывает"), "На «Разоружении» значок говорит о вскрытии: [resource?.name]")
+	TEST_ASSERT(findtext(resource?.desc, "шьёт ползуна"), "На «Разоружении» описание говорит о ползуне: [resource?.desc]")
+	user.a_intent = INTENT_HELP
+	flesh.on_life(user)
+	TEST_ASSERT(findtext(resource?.name, "поднимает"), "Смена намерения меняет подпись: [resource?.name]")
+	TEST_ASSERT(findtext(resource?.desc, "поднимает гуля"), "На «Помощи» описание говорит о гуле: [resource?.desc]")
+	TEST_ASSERT_NULL(user.alerts[HERETIC_FLESH_RETINUE_ALERT], "Без слуг значка свиты нет.")
+	var/mob/living/carbon/human/ghoul = oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, get_step(user, EAST))
+	var/atom/movable/screen/alert/heretic_flesh_retinue/retinue = user.alerts[HERETIC_FLESH_RETINUE_ALERT]
+	TEST_ASSERT_NOTNULL(retinue, "Новый слуга показывает значок свиты.")
+	TEST_ASSERT(findtext(retinue?.maptext, "1/[heretic.servant_limit()]"), "Значок считает слуг: [retinue?.maptext]")
+	TEST_ASSERT(retinue?.icon_state in icon_states(retinue?.icon), "Значок свиты нарисован.")
+	TEST_ASSERT(findtext(retinue?.desc, ghoul.name), "Описание свиты называет слугу: [retinue?.desc]")
+	ghoul.death()
+	var/list/budget = new_wait_budget(2 SECONDS, "значок свиты после смерти слуги")
+	while(user.alerts[HERETIC_FLESH_RETINUE_ALERT])
+		if(!wait_budget_tick(budget))
+			break
+	TEST_ASSERT_NULL(user.alerts[HERETIC_FLESH_RETINUE_ALERT], "Без живых слуг значок свиты пропадает.")
+
+/datum/unit_test/proc/flesh_subpath_heretic(id)
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	heretic.gain_knowledge(/datum/eldritch_knowledge/summon/raw_prophet)
+	var/reason = heretic.choose_subpath(heretic.owner.current, id)
+	TEST_ASSERT(!reason, "Процессия [id] не выбрана: [reason]")
+	return heretic
+
+/// Свора: свита до 5, ползун живёт 150 секунд и отходит на 12 клеток, взрыв Метки Плоти бросает ползуна на цель; без Своры взрыв слуг не трогает.
+/datum/unit_test/heretic_flesh_subpath_pack/Run()
+	var/datum/antagonist/heretic/plain = flesh_latch_heretic()
+	var/mob/living/carbon/human/plain_user = plain.owner.current
+	var/datum/eldritch_knowledge/base_flesh/plain_flesh = plain.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/turf/spot = locate(plain_user.x + 2, plain_user.y, plain_user.z)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(plain_user.x, plain_user.y + 2, plain_user.z))
+	var/mob/living/simple_animal/heretic_fleshling/plain_crawler = allocate(/mob/living/simple_animal/heretic_fleshling, spot, plain, plain.get_knowledge(/datum/eldritch_knowledge/flesh_grasp))
+	plain_flesh.fleshling = plain_crawler
+	TEST_ASSERT_EQUAL(plain.servant_limit(), 4, "Без процессии свита до 4.")
+	TEST_ASSERT_EQUAL(plain_crawler.lifetime, 90 SECONDS, "Без Своры ползун живёт 90 секунд.")
+	plain_flesh.on_mark_detonated(plain_user, victim)
+	TEST_ASSERT_NULL(plain_crawler.prey_ref?.resolve(), "Без Своры взрыв метки не натравливает ползуна.")
+	plain_flesh.fleshling = null
+	qdel(plain_crawler)
+
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_PACK)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), HERETIC_FLESH_PACK_SERVANT_LIMIT, "Свора держит до 5 слуг.")
+	var/mob/living/simple_animal/heretic_fleshling/crawler = allocate(/mob/living/simple_animal/heretic_fleshling, spot, heretic, heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp))
+	flesh.fleshling = crawler
+	TEST_ASSERT_EQUAL(crawler.lifetime, HERETIC_FLESH_PACK_FLESHLING_LIFETIME, "Ползун Своры живёт 150 секунд.")
+	TEST_ASSERT_EQUAL(crawler.leash, HERETIC_FLESH_PACK_FLESHLING_LEASH, "Ползун Своры отходит до 12 клеток.")
+	TEST_ASSERT(findtext(crawler.desc, "[HERETIC_FLESH_PACK_FLESHLING_LEASH] клеток"), "Описание ползуна называет поводок: [crawler.desc]")
+	TEST_ASSERT(crawler.expires_at - world.time > 120 SECONDS, "Срок ползуна считается от 150 секунд.")
+	flesh.combat_resource = 0
+	flesh.on_mark_detonated(user, victim)
+	TEST_ASSERT_EQUAL(crawler.prey_ref?.resolve(), victim, "Взрыв Метки Плоти бросает ползуна на цель.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, 1, "Взрыв по-прежнему даёт биомассу.")
+	flesh.fleshling = null
+
+/// Мясник: свита до 2, биомассы до 6, Сшивание лечит 20 и закрывает рану, кожа уходит в чужой труп в 5 клетках - еретик там, труп на его месте.
+/datum/unit_test/heretic_flesh_subpath_butcher/Run()
+	var/datum/antagonist/heretic/heretic = flesh_latch_heretic()
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/turf/origin = get_turf(user)
+	var/turf/corpse_spot = locate(origin.x + 5, origin.y, origin.z)
+	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, corpse_spot)
+	corpse.death()
+	flesh.combat_resource = HERETIC_FLESH_SHED_COST
+	TEST_ASSERT_NULL(flesh.shed_target(user, corpse), "Без Мясника в чужой труп не уйти.")
+	heretic.gain_knowledge(/datum/eldritch_knowledge/summon/raw_prophet)
+	TEST_ASSERT_NULL(heretic.choose_subpath(user, HERETIC_SUBPATH_FLESH_BUTCHER), "Мясник выбирается.")
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), HERETIC_FLESH_BUTCHER_SERVANT_LIMIT, "Мясник держит до 2 слуг.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource_max, HERETIC_FLESH_BUTCHER_RESOURCE_MAX, "Биомассы до 6.")
+	var/datum/wound/slash/moderate/wound = new
+	wound.apply_wound(user.get_bodypart(BODY_ZONE_CHEST), silent = TRUE)
+	TEST_ASSERT(length(user.all_wounds), "Еретик ранен.")
+	user.adjustBruteLoss(30)
+	var/brute_before = user.getBruteLoss()
+	var/obj/effect/proc_holder/spell/self/heretic_power/flesh/mend = flesh.combat_power || allocate(/obj/effect/proc_holder/spell/self/heretic_power/flesh)
+	mend.activate_power(user, flesh)
+	TEST_ASSERT_EQUAL(user.getBruteLoss(), brute_before - HERETIC_FLESH_BUTCHER_MEND_HEAL, "Сшивание Мясника лечит 20 ушибов.")
+	TEST_ASSERT(!length(user.all_wounds), "Сшивание Мясника закрывает худшую рану.")
+	TEST_ASSERT_EQUAL(flesh.shed_target(user, corpse), corpse, "Мясник уходит в чужой труп в 5 клетках.")
+	TEST_ASSERT_EQUAL(flesh.shed_target(user, user), corpse, "Указав на себя, Мясник уходит в дальний труп.")
+	TEST_ASSERT(flesh.shed_skin(user, corpse), "Кожа сброшена в труп.")
+	TEST_ASSERT_EQUAL(get_turf(user), corpse_spot, "Еретик вылезает из трупа.")
+	TEST_ASSERT_EQUAL(get_turf(corpse), origin, "Труп лежит на месте еретика.")
+	TEST_ASSERT_NOTNULL(locate(/obj/effect/decal/cleanable/heretic_flesh_skin) in origin, "Кожа-улика остаётся.")
+	TEST_ASSERT_EQUAL(flesh.combat_resource, 0, "Уход стоит биомассу.")
+	heretic.release_path(user)
+	TEST_ASSERT_EQUAL(heretic.servant_limit(), 4, "Сброс пути возвращает свиту до 4.")
+
+/// Ловчий: Касание перезаряжается 35 секунд, слуга в 5 клетках вцепляется и держит 14 секунд, Живой шов подтаскивает пойманного со слугой на 2 клетки, хватка держится.
+/datum/unit_test/heretic_flesh_subpath_hunter/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_HUNTER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/base_flesh/flesh = heretic.get_knowledge(/datum/eldritch_knowledge/base_flesh)
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/datum/eldritch_knowledge/spell/touch_of_madness/madness = heretic.get_knowledge(/datum/eldritch_knowledge/spell/touch_of_madness)
+	TEST_ASSERT_EQUAL(madness.granted_spell.charge_max, HERETIC_FLESH_HUNTER_MADNESS_COOLDOWN, "Касание Ловчего перезаряжается 35 секунд.")
+	TEST_ASSERT_EQUAL(flesh.door_range(), HERETIC_FLESH_HUNTER_DOOR_RANGE, "Ловчий уводит из 9 клеток.")
+	var/turf/home = get_turf(user)
+	var/turf/spot = locate(home.x, home.y + 1, home.z)
+	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, spot)
+	var/mob/living/carbon/human/ghoul = oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, locate(spot.x + HERETIC_FLESH_HUNTER_LATCH_REACH, spot.y, spot.z))
+	flesh_touch(madness.granted_spell, user, victim)
+	var/datum/status_effect/heretic_flesh_latch/latch = await_flesh_latch(victim)
+	TEST_ASSERT_NOTNULL(latch, "Слуга в 5 клетках вцепляется в цель Ловчего.")
+	TEST_ASSERT_EQUAL(latch?.servant, ghoul, "Держит именно гуль.")
+	var/remaining = round(latch.duration - world.time, 0.1)
+	TEST_ASSERT(remaining > HERETIC_FLESH_HUNTER_LATCH_DURATION - 1 SECONDS && remaining <= HERETIC_FLESH_HUNTER_LATCH_DURATION, "Хватка Ловчего держит 14 секунд: осталось [remaining] дс.")
+	user.forceMove(locate(spot.x, spot.y + 4, spot.z))
+	var/distance_before = get_dist(user, victim)
+	var/obj/effect/proc_holder/spell/pointed/heretic_flesh_stitch/stitch = grasp.granted_spell
+	stitch.cast(list(victim), user)
+	TEST_ASSERT_EQUAL(get_dist(user, victim), distance_before - HERETIC_FLESH_HUNTER_DRAG_STEPS, "Живой шов подтаскивает пойманного на 2 клетки.")
+	TEST_ASSERT(!QDELETED(latch) && victim.has_status_effect(/datum/status_effect/heretic_flesh_latch) == latch, "Хватка после подтягивания держится.")
+	TEST_ASSERT(get_dist(ghoul, victim) <= 1, "Слуга идёт за пойманным.")
+	var/datum/heretic_subpath/flesh/hunter/option = heretic_subpath_datum(HERETIC_SUBPATH_FLESH_HUNTER)
+	option.on_lost(heretic, user)
+	TEST_ASSERT_EQUAL(madness.granted_spell.charge_max, HERETIC_FLESH_MADNESS_COOLDOWN, "Снятый Ловчий возвращает перезарядку Касания.")
+
+/// Живой шов Ловчего по клику не тащит пойманного в провал: пойманный стоит у края, хватка цела.
+/datum/unit_test/heretic_flesh_subpath_hunter_hazard/Run()
+	allocated += new /datum/heretic_test_station_level(run_loc_floor_bottom_left.z)
+	var/datum/antagonist/heretic/heretic = flesh_subpath_heretic(HERETIC_SUBPATH_FLESH_HUNTER)
+	var/mob/living/carbon/human/user = heretic.owner.current
+	var/datum/eldritch_knowledge/flesh_grasp/grasp = heretic.get_knowledge(/datum/eldritch_knowledge/flesh_grasp)
+	var/datum/eldritch_knowledge/spell/touch_of_madness/madness = heretic.get_knowledge(/datum/eldritch_knowledge/spell/touch_of_madness)
+	var/turf/home = get_turf(user)
+	var/turf/spot = locate(home.x, home.y + 1, home.z)
+	var/mob/living/carbon/human/victim = allocate_hunt_victim(heretic, spot)
+	oldpath_servant(heretic, grasp, /datum/antagonist/heretic_monster/ghoul, locate(spot.x + HERETIC_FLESH_HUNTER_LATCH_REACH, spot.y, spot.z))
+	flesh_touch(madness.granted_spell, user, victim)
+	var/datum/status_effect/heretic_flesh_latch/latch = await_flesh_latch(victim)
+	TEST_ASSERT_NOTNULL(latch, "Слуга вцепляется в цель Ловчего.")
+	user.forceMove(locate(spot.x, spot.y + 3, spot.z))
+	var/turf/gap = locate(spot.x, spot.y + 1, spot.z)
+	var/original_type = gap.type
+	gap = gap.ChangeTurf(/turf/open/openspace/unit_test_survives_no_bottom, flags = CHANGETURF_INHERIT_AIR)
+	var/obj/effect/proc_holder/spell/pointed/heretic_flesh_stitch/stitch = grasp.granted_spell
+	plague_test_aim(stitch, user)
+	stitch.InterceptClickOn(user, "", victim)
+	var/turf/victim_turf = get_turf(victim)
+	var/latch_kept = !QDELETED(latch) && victim.has_status_effect(/datum/status_effect/heretic_flesh_latch) == latch
+	gap.ChangeTurf(original_type, flags = CHANGETURF_INHERIT_AIR)
+	TEST_ASSERT_EQUAL(victim_turf, spot, "Живой шов не тащит пойманного в провал.")
+	TEST_ASSERT(latch_kept, "Хватка у края провала держится.")

@@ -170,7 +170,9 @@
 		mobility_flags &= ~(MOBILITY_USE)
 
 	//Handle update-effects.
-	if(!CHECK_MOBILITY(src, MOBILITY_HOLD))
+	// BLUEMOON EDIT - флаг mesa_no_disarm запрещает выбивание предметов из рук
+	// при потере MOBILITY_HOLD (удар/камень танка Мезы: стан есть, оружие остаётся).
+	if(!CHECK_MOBILITY(src, MOBILITY_HOLD) && !mesa_no_disarm)
 		drop_all_held_items()
 	if(!CHECK_MOBILITY(src, MOBILITY_PULL))
 		if(pulling)

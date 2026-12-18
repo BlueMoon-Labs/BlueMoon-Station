@@ -10,6 +10,10 @@
 # Ignore compiled linux libs in the root folder, e.g. librust_g.so
 /*.so
 
+# Downloaded and checksum-verified by the build on first run.
+/rust_g.dll
+/rust_g.dll.*.download
+
 #Ignore compiled files and other files generated during compilation.
 *.mdme
 *.mdme.*

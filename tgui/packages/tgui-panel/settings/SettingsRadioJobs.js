@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'common/redux';
 import { useRef, useState } from 'react';
-import { Box, Button, LabeledList, Stack } from 'tgui/components';
+import { Box, Button, Section, Stack } from 'tgui/components';
 
 import { getRadioJobRoot } from '../chat/rootAppearance';
 import { getPaneTheme } from '../themes';
@@ -50,7 +50,7 @@ const SampleTag = props => {
 const ChoiceRow = props => {
   const { options, selected, onSelect } = props;
   return (
-    <Box>
+    <div className="SettingsGrid__control">
       {options.map(option => (
         <Button
           key={option.id}
@@ -60,7 +60,7 @@ const ChoiceRow = props => {
           {option.name}
         </Button>
       ))}
-    </Box>
+    </div>
   );
 };
 
@@ -93,46 +93,40 @@ export const SettingsRadioJobs = props => {
   const customCount = Object.keys(radioJobColors).length;
   const isLight = getPaneTheme(settings.theme) === 'light';
   return (
-    <Box>
-      <Button.Checkbox
-        checked={showRadioJobs !== false}
-        tooltip="Тег должности перед именем говорящего в рации."
-        onClick={() => dispatch(updateSettings({
-          showRadioJobs: showRadioJobs === false,
-        }))}>
-        Должности в рации
-      </Button.Checkbox>
-      <Button.Checkbox
-        checked={radioJobIcons !== false}
-        tooltip={ICONS_TOOLTIP}
-        onClick={() => dispatch(updateSettings({
-          radioJobIcons: radioJobIcons === false,
-        }))}>
-        Значок профессии
-      </Button.Checkbox>
-      <Box ml={2.5} mt={0.5}>
-        <LabeledList>
-          <LabeledList.Item label="Цвет">
-            <ChoiceRow
-              options={RADIO_JOB_COLOR_MODES}
-              selected={radioJobColorMode || 'department'}
-              onSelect={id => dispatch(updateSettings({
-                radioJobColorMode: id,
-              }))}
-            />
-          </LabeledList.Item>
-          <LabeledList.Item label="Главы">
-            <ChoiceRow
-              options={RADIO_JOB_HEAD_MARKS}
-              selected={radioJobHeadMark || 'icon'}
-              onSelect={id => dispatch(updateSettings({
-                radioJobHeadMark: id,
-              }))}
-            />
-          </LabeledList.Item>
-        </LabeledList>
+    <Section
+      title="Рация"
+      buttons={(
+        <Button
+          icon="undo"
+          tooltip="Вернуть все настройки должностей по умолчанию."
+          onClick={() => dispatch(updateSettings({
+            ...RADIO_JOB_DEFAULTS,
+            showRadioJobs: true,
+          }))}>
+          Сбросить должности
+        </Button>
+      )}>
+      <div className="SettingsGrid">
         <Button.Checkbox
-          mt={0.5}
+          className="SettingsGrid__wide"
+          checked={showRadioJobs !== false}
+          tooltip="Тег должности перед именем говорящего в рации."
+          onClick={() => dispatch(updateSettings({
+            showRadioJobs: showRadioJobs === false,
+          }))}>
+          Должности в рации
+        </Button.Checkbox>
+        <Button.Checkbox
+          className="SettingsGrid__wide"
+          checked={radioJobIcons !== false}
+          tooltip={ICONS_TOOLTIP}
+          onClick={() => dispatch(updateSettings({
+            radioJobIcons: radioJobIcons === false,
+          }))}>
+          Значок профессии
+        </Button.Checkbox>
+        <Button.Checkbox
+          className="SettingsGrid__wide"
           checked={!!radioJobColorNames}
           tooltip={NAMES_TOOLTIP}
           onClick={() => dispatch(updateSettings({
@@ -140,7 +134,24 @@ export const SettingsRadioJobs = props => {
           }))}>
           Имя в цвет отдела
         </Button.Checkbox>
-        <Box mt={0.5}>
+        <div className="SettingsGrid__label">Цвет тега</div>
+        <ChoiceRow
+          options={RADIO_JOB_COLOR_MODES}
+          selected={radioJobColorMode || 'department'}
+          onSelect={id => dispatch(updateSettings({
+            radioJobColorMode: id,
+          }))}
+        />
+        <div className="SettingsGrid__label">Главы</div>
+        <ChoiceRow
+          options={RADIO_JOB_HEAD_MARKS}
+          selected={radioJobHeadMark || 'icon'}
+          onSelect={id => dispatch(updateSettings({
+            radioJobHeadMark: id,
+          }))}
+        />
+        <div className="SettingsGrid__label">Отделы</div>
+        <div className="SettingsGrid__control">
           <Button
             icon={colorsShown ? 'chevron-down' : 'chevron-right'}
             onClick={() => setColorsShown(!colorsShown)}>
@@ -153,11 +164,11 @@ export const SettingsRadioJobs = props => {
             onClick={() => colors.update(() => ({}))}>
             Сбросить цвета
           </Button>
-        </Box>
+        </div>
         {colorsShown && (
           <div
-            className={['Chat', 'SettingsRadioJobs__colors', ...classes]
-              .join(' ')}
+            className={['Chat', 'SettingsRadioJobs__colors',
+              'SettingsGrid__wide', ...classes].join(' ')}
             style={rootStyle}>
             {RADIO_JOB_GROUPS.map(group => (
               <Box key={group.name} mt={0.5}>
@@ -193,16 +204,7 @@ export const SettingsRadioJobs = props => {
             ))}
           </div>
         )}
-        <Button
-          mt={0.5}
-          icon="undo"
-          onClick={() => dispatch(updateSettings({
-            ...RADIO_JOB_DEFAULTS,
-            showRadioJobs: true,
-          }))}>
-          Сбросить должности
-        </Button>
-      </Box>
-    </Box>
+      </div>
+    </Section>
   );
 };

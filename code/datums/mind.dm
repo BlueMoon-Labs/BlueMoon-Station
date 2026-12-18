@@ -105,6 +105,11 @@
 
 	///Weakref to the character we spawned in as- either at roundstart or latejoin, so we know for persistent scars if we ended as the same person or not
 	var/datum/weakref/original_character
+	var/syndimatic_profile_id
+	var/syndimatic_owner_ckey
+	var/syndimatic_character_name
+	var/syndimatic_first_portrait
+	var/syndimatic_notifications = FALSE
 
 	/// A lazy list of statuses to add next to this mind in the traitor panel
 	var/list/special_statuses
@@ -131,8 +136,13 @@
 	var/ooc_notes
 	var/flavor_text
 	var/silicon_flavor_text
+	var/auto_borg_headshot = TRUE
 	var/list/headshot_links = list()
 	var/list/headshot_naked_links = list()
+	var/syndimatic_owner_account
+	var/syndimatic_character_id
+	var/list/syndimatic_owner_link
+	var/syndimatic_shared_post_limit
 
 /datum/mind/New(key)
 	skill_holder = new(src)
@@ -142,6 +152,7 @@
 
 /datum/mind/Destroy()
 	SSticker.minds -= src
+	SSpersistence?.syndimatic_subscribers?.Remove(weak_reference)
 	QDEL_NULL(tgui_panel)
 	// Снятие последней роли обнуляет antag_datums внутри Destroy антагониста.
 	for(var/datum/antagonist/antagonist as anything in antag_datums?.Copy())
@@ -207,6 +218,8 @@
 		set_naga_locomotion(HAS_TRAIT(original_human, TRAIT_NAGA_ANATOMY))
 
 /datum/mind/proc/transfer_to(mob/new_character, var/force_key_move = 0)
+	if(!ismob(new_character) || QDELETED(new_character))
+		return FALSE
 	if(current && new_character && current.training_origin != new_character.training_origin)
 		if(current.training_origin || new_character.training_origin)
 			return FALSE
@@ -272,6 +285,11 @@
 	if(isnewplayer(old_character) && isliving(new_character))
 		apply_antag_opt_in_prefs(GLOB.preferences_datums[ckey(key)])
 
+	if(isliving(old_current) && old_current != new_character)
+		old_current.drop_speech_manner()
+	if(isliving(new_character))
+		var/mob/living/living_character = new_character
+		living_character.check_speech_manner_owner(key ? ckey(key) : null)
 	SEND_SIGNAL(src, COMSIG_MIND_TRANSFER, new_character, old_character)
 	SEND_SIGNAL(new_character, COMSIG_MOB_ON_NEW_MIND)
 	if(update_naga_mobility)
@@ -465,8 +483,9 @@
  * arguments:
  * * silent: if this should send a message to the mind getting the uplink. traitors do not use this silence, but the silence var on their antag datum.
  * * antag_datum: the antag datum of the uplink owner, for storing it in antag memory. optional!
+ * * starting_tc: optional class budget, including for implanted uplinks.
  */
-/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum)
+/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum, starting_tc = null)
 	if(!current)
 		return
 	var/mob/living/carbon/human/traitor_mob = current
@@ -510,14 +529,18 @@
 
 	if(implant)
 		var/obj/item/implant/uplink/starting/new_implant = new(traitor_mob)
+		if(!isnull(starting_tc))
+			var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
+			implant_uplink.telecrystals = starting_tc
 		new_implant.implant(traitor_mob, null, silent = TRUE)
 		if(!silent)
-			to_chat(traitor_mob, span_boldnotice("Your Uplink has been cunningly implanted in you, for a small CR fee. Simply trigger the uplink to access it."))
+			var/fee_text = isnull(starting_tc) ? ", for a small CR fee" : ""
+			to_chat(traitor_mob, span_boldnotice("Your Uplink has been cunningly implanted in you[fee_text]. Simply trigger the uplink to access it."))
 		return new_implant
 
 	. = uplink_loc
 	var/unlock_text
-	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key)
+	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key, TRUE, FALSE, UPLINK_TRAITORS, isnull(starting_tc) ? TELECRYSTALS_DEFAULT : starting_tc)
 	if(!new_uplink)
 		CRASH("Uplink creation failed.")
 	new_uplink.setup_unlock_code()
@@ -782,6 +805,8 @@ GLOBAL_LIST(objective_choices)
 	for(var/t in allowed_types)
 		var/datum/objective/type_cast = t
 		GLOB.objective_choices[initial(type_cast.name)] = t
+	for(var/datum/objective/economy/economic as anything in subtypesof(/datum/objective/economy))
+		GLOB.objective_choices["economy: [initial(economic.name)]"] = economic
 
 
 /datum/mind/proc/on_objectives_request_cd_end(datum/source)
@@ -1386,6 +1411,8 @@ GLOBAL_LIST(objective_choices)
 					request_target.explanation_text = requested_obj_change["text"]
 				else
 					request_target.admin_edit(usr)
+				if(QDELETED(request_target))
+					return
 				antag_datum.objectives += request_target
 				message_admins("[key_name_admin(usr)] approved a requested objective from [current]: [request_target.explanation_text]")
 				log_admin("[key_name(usr)] approved a requested objective from [current]: [request_target.explanation_text]")
@@ -1611,6 +1638,8 @@ GLOBAL_LIST(objective_choices)
 			new_objective = new selected_type
 			new_objective.owner = src
 			new_objective.admin_edit(usr)
+			if(QDELETED(new_objective))
+				return
 			target_antag.objectives += new_objective
 
 			message_admins("[key_name_admin(usr)] added a new objective for [current]: [new_objective.explanation_text]")
@@ -1619,12 +1648,16 @@ GLOBAL_LIST(objective_choices)
 			if(old_objective.type == selected_type)
 				//Edit the old
 				old_objective.admin_edit(usr)
+				if(QDELETED(old_objective))
+					return
 				new_objective = old_objective
 			else
 				//Replace the old
 				new_objective = new selected_type
 				new_objective.owner = src
 				new_objective.admin_edit(usr)
+				if(QDELETED(new_objective))
+					return
 				target_antag.objectives -= old_objective
 				target_antag.objectives.Insert(objective_pos, new_objective)
 			message_admins("[key_name_admin(usr)] edited [current]'s objective to [new_objective.explanation_text]")
@@ -2004,6 +2037,7 @@ GLOBAL_LIST(objective_choices)
 		mind.ooc_notes = client?.prefs.features["ooc_notes"]
 		mind.flavor_text = client?.prefs.features["flavor_text"]
 		mind.silicon_flavor_text = client?.prefs.features["silicon_flavor_text"]
+		mind.auto_borg_headshot = !!client?.prefs.features["auto_borg_headshot"]
 
 		var/list/temp = client?.prefs.features["headshot_links"]
 		mind.headshot_links = LAZYCOPY(temp)

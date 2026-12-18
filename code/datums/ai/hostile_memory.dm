@@ -72,6 +72,7 @@
 	var/datum/weakref/previous_ref = blackboard[BB_AI_TARGET_HEALTH_REF]
 	blackboard[BB_AI_TARGET_HEALTH] = target.health
 	blackboard[BB_AI_TARGET_HEALTH_REF] = target_ref
+	blackboard[BB_AI_TARGET_HEALTH_AT] = world.time
 	//сменилась цель или это первый удар по ней - сравнивать не с чем
 	if(previous_ref?.resolve() != target || isnull(previous_health))
 		blackboard[BB_AI_FUTILE_HITS] = 0
@@ -296,6 +297,10 @@
 ///   минуты у стеклянного стола), не давая мобу ни стоять осмысленно, ни бить
 ///   преграду. Осаду разыгрывает hostile_fsm/plan_siege.
 /datum/ai_controller/hostile_adapter/on_pathing_attempts_exhausted()
+	//не дошёл до своих - сорван отход (pack_morale.dm), а не цель
+	if(pack_morale_broken() && blackboard_key_exists(BB_AI_MORALE_RALLY))
+		abandon_morale_rally("маршрут исчерпан")
+		return
 	if(!blackboard_key_exists(BB_AI_CURRENT_TARGET))
 		return
 	if(!isnull(blackboard[BB_AI_FLANK_TILE]))

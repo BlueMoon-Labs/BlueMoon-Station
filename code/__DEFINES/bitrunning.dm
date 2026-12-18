@@ -15,6 +15,10 @@
 /// Максимальная награда.
 #define BITRUNNER_REWARD_EXTREME 6
 
+#define BITRUNNER_CARGO_BUDGET_LOW 2500
+#define BITRUNNER_CARGO_BUDGET_MEDIUM 5000
+#define BITRUNNER_CARGO_BUDGET_HIGH 7500
+
 /// Синий: угроза только от ghost-ролей.
 #define BITRUNNER_DIFFICULTY_NONE 0
 /// Жёлтый: мобы слабые и легко обходятся.
@@ -46,7 +50,6 @@
 #define ALERT_BITRUNNER_COMPLETED "bitrunning_complete"
 #define ALERT_BITRUNNER_INTEGRITY "bitrunning_integrity"
 #define ALERT_BITRUNNER_SHUTDOWN "bitrunning_shutdown"
-#define ALERT_BITRUNNER_RESET "bitrunning_reset"
 #define ALERT_BITRUNNER_THREAT "bitrunning_threat"
 #define ALERT_BITRUNNER_BREACH "bitrunning_breach"
 #define ALERT_BITRUNNER_GLITCH "bitrunning_glitch"
@@ -102,10 +105,8 @@
 #define ROLE_CYBER_POLICE "Cyber Police"
 #define ROLE_CYBER_TAC "Cyber Tac"
 #define ROLE_NETGUARDIAN "Netguardian"
-#define ROLE_GHOST_ROLE "Ghost Role"
 #define ANTAG_GROUP_GLITCH "glitch"
 #define POLL_IGNORE_GLITCH "poll_ignore_glitch"
-#define POLL_IGNORE_SHUTTLE_DENIZENS "poll_ignore_shuttle_denizens"
 
 #define FACTION_BOSS "boss"
 #define FACTION_CARP "carp"

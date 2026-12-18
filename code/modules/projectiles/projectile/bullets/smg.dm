@@ -54,6 +54,10 @@
 					SEND_SIGNAL(cleaned_human.w_shirt, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
 					cleaned_human.w_shirt.clean_blood()
 					cleaned_human.update_inv_w_shirt()
+				else if(cleaned_human.w_top)
+					SEND_SIGNAL(cleaned_human.w_top, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
+					cleaned_human.w_top.clean_blood()
+					cleaned_human.update_inv_w_top()
 				else if(cleaned_human.wrists)
 					SEND_SIGNAL(cleaned_human.wrists, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
 					cleaned_human.wrists.clean_blood()
@@ -76,11 +80,10 @@
 	bare_wound_bonus = 10
 	embed_falloff_tile = -1
 
-/obj/item/projectile/bullet/c46x30mm_ap
+/obj/item/projectile/bullet/c46x30mm/ap
 	name = "4.6x30mm armor-piercing bullet"
 	damage = 15
 	armour_penetration = BULLET_BR8
-	wound_bonus = -2
 	embedding = null
 
 /obj/item/projectile/bullet/incendiary/c46x30mm

@@ -223,6 +223,7 @@
 		/obj/item/clothing/head/hardhat = 5,
 		/obj/item/clothing/mask/balaclava/breath/redscarf/yellowscarf = 4,
 		/obj/item/clothing/head/hardhat/weldhat = 3,
+		/obj/item/storage/bag/construction = 3,
 	)
 	refill_canister = /obj/item/vending_refill/wardrobe/engi_wardrobe
 	payment_department = ACCOUNT_ENG

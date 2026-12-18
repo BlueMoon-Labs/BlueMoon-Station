@@ -22,6 +22,7 @@
 
 /atom/movable/screen/movable/action_button/Destroy()
 	if(our_hud)
+		our_hud.pinned_action_buttons -= src
 		if(our_hud.dragged_action_button == src)
 			our_hud.hide_landings()
 		var/mob/viewer = our_hud.mymob
@@ -39,6 +40,8 @@
 
 /atom/movable/screen/movable/action_button/proc/can_use(mob/user)
 	if(!user)
+		return FALSE
+	if(our_hud && (our_hud != user.hud_used || our_hud.mymob != user))
 		return FALSE
 	if(isobserver(user))
 		var/mob/dead/observer/dead_mob = user
@@ -61,6 +64,14 @@
 	if(!can_use(user))
 		return
 	var/list/modifiers = params2list(params)
+	if(LAZYACCESS(modifiers, CTRL_CLICK) && LAZYACCESS(modifiers, RIGHT_CLICK))
+		if(!our_hud || (linked_action && linked_action.owner != user))
+			return
+		set_pinned(!pinned)
+		if(!QDELETED(src))
+			to_chat(user, span_notice("Кнопка «[name]» [pinned ? "закреплена" : "откреплена"]."))
+		closeToolTip(user)
+		return TRUE
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		var/datum/hud/our_hud = user.hud_used
 		if(!our_hud)
@@ -75,24 +86,28 @@
 		var/datum/hud/our_hud = user.hud_used
 		if(!our_hud)
 			return
+		if(pinned && !linked_action)
+			dump_save()
+		set_pinned(FALSE)
+		if(QDELETED(src))
+			return TRUE
 		our_hud.position_action(src, SCRN_OBJ_DEFAULT)
 		return TRUE
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		begin_creating_bind(user)
 		return TRUE
+	if(!linked_action)
+		return TRUE
 	if(!user.CheckActionCooldown())
 		return
 	user.DelayNextAction(1)
-	if(!linked_action)
-		return
 	var/trigger_flags = NONE
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		TOGGLE_BITFIELD(trigger_flags, TRIGGER_RIGHT_CLICK)
 
 	// SFX
 	if(user.client)
-		if(CHECK_BITFIELD(user.client.prefs.sound_toggles, SOUND_BUTTONS))
-			SEND_SOUND(user, sound(get_sfx(SFX_REMOTE_ACTION) || get_sfx(SFX_TERMINAL_TYPE), volume = 60))
+		user.playsound_local(user, get_sfx(SFX_REMOTE_ACTION) || get_sfx(SFX_TERMINAL_TYPE), 60, FALSE, sound_id = "buttons")
 		transform = turn(matrix() * 0.9, pick(-8, 8))
 		alpha = 200
 		animate(src, transform = matrix(), time = 0.4 SECONDS, alpha = 255)
@@ -108,8 +123,12 @@
 		linked_action.full_key = null
 		linked_action.update_button_status(src)
 		return
-	linked_action.full_key = input(user, "What keybind do you want to set this action button to? You can use non-single keys, but they must be in the correct case, f.e. \"Space\" or \"CtrlE\"") as text
-	linked_action.update_button_status(src)
+	var/datum/action/action = linked_action
+	var/new_key = input(user, "Введите клавишу или сочетание для этого действия с учётом регистра, например Space или CtrlE.") as text
+	if(QDELETED(src) || QDELETED(action) || linked_action != action || !can_use(user))
+		return
+	action.full_key = new_key
+	action.update_button_status(src)
 
 // Entered and Exited won't fire while you're dragging something, because you're still "holding" it
 // Very much byond logic, but I want nice behavior, so we fake it with drag
@@ -145,8 +164,12 @@
 		usr.client.show_popup_menus = FALSE
 	if(!QDELETED(src))
 		var/extra_desc = desc || ""
-		var/ctrl_hint = (src.location == SCRN_OBJ_IN_PALETTE) ? "<br><b>Ctrl-click</b> to restore to hotbar" : "<br><b>Ctrl-click</b> to hide in Show Buttons"
+		var/ctrl_hint = (src.location == SCRN_OBJ_IN_PALETTE) ? "<br><b>Ctrl+ЛКМ</b> — вернуть на панель" : "<br><b>Ctrl+ЛКМ</b> — скрыть в палитре"
 		extra_desc = "[extra_desc][ctrl_hint]"
+		if(pinned || (linked_action && our_hud && linked_action.owner == our_hud.mymob))
+			extra_desc += "<br><b>Ctrl+ПКМ</b> — [pinned ? "открепить кнопку" : "закрепить кнопку при потере действия"]"
+		if(pinned && !linked_action)
+			extra_desc += "<br>Действие недоступно. Кнопка снова заработает, когда способность или предмет вернётся."
 		var/tooltip = linked_action ? linked_action.format_tooltip(usr, extra_desc) : extra_desc
 		openToolTip(usr, src, params, title = name, content = tooltip, theme = actiontooltipstyle)
 
@@ -280,12 +303,13 @@
 			client.screen += button
 
 	if(reload_screen)
+		client.screen |= hud_used.pinned_action_buttons
 		hud_used.update_our_owner()
 	// This holds the logic for the palette buttons
 	hud_used.palette_actions.refresh_actions()
 
 /atom/movable/screen/button_palette
-	desc = "<b>Drag</b> buttons to move them<br><b>Shift-click</b> any button to reset it<br><b>Ctrl-click</b> button to hide/show in palette<br><b>Alt-click</b> this to reset all buttons"
+	desc = "<b>Перетащите</b> кнопку, чтобы переместить её<br><b>Shift+ЛКМ</b> — сбросить позицию и закрепление кнопки<br><b>Ctrl+ЛКМ</b> — скрыть или показать кнопку в палитре<br><b>Ctrl+ПКМ</b> — закрепить или открепить кнопку при потере действия<br><b>Alt+ЛКМ</b> по палитре — сбросить все кнопки и закрепления"
 	icon = 'icons/hud/64x16_actions.dmi'
 	icon_state = "screen_gen_palette"
 	screen_loc = ui_action_palette
@@ -376,11 +400,15 @@ GLOBAL_LIST_INIT(palette_removed_matrix, list(1.4,0,0,0, 0.7,0.4,0,0, 0.4,0,0.6,
 	var/list/modifiers = params2list(params)
 
 	if(LAZYACCESS(modifiers, ALT_CLICK))
+		for(var/atom/movable/screen/movable/action_button/pinned_button as anything in usr.hud_used.pinned_action_buttons.Copy())
+			if(!pinned_button.linked_action)
+				pinned_button.dump_save()
+			pinned_button.set_pinned(FALSE)
 		for(var/datum/action/action as anything in usr.actions) // Reset action positions to default
 			for(var/datum/hud/hud as anything in action.viewers)
 				var/atom/movable/screen/movable/action_button/button = action.viewers[hud]
 				hud.position_action(button, SCRN_OBJ_DEFAULT)
-		to_chat(usr, span_notice("Action button positions have been reset."))
+		to_chat(usr, span_notice("Позиции и закрепления кнопок действий сброшены."))
 		return TRUE
 
 	set_expanded(!expanded)

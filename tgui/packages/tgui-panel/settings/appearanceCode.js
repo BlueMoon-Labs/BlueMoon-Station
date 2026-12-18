@@ -115,6 +115,7 @@ const VALUE_CHECKS = {
   fontWeight: inRange(100, 900),
   letterSpacing: inRange(-0.5, 3),
   borderRadius: inRange(0, 16),
+  messageBacking: inRange(0, 80),
   spanAnimations: isBool,
   gameEffectsEnabled: isBool,
   settleOldAnimations: isBool,
@@ -142,7 +143,8 @@ export const APPEARANCE_KEYS = [
   'chatBgColor', 'chatTextColor', 'chatAccentColor',
   'smoothScroll', 'hoverEffect', 'chatBgAnimation', 'chatBgAnimOpacity',
   'textGlow', 'textGlowColor', 'messageSpacing', 'fontWeight',
-  'letterSpacing', 'borderRadius', 'styleOverrides', 'spanAnimations',
+  'letterSpacing', 'borderRadius', 'messageBacking', 'styleOverrides',
+  'spanAnimations',
   'typeOverrides', 'gameEffectsEnabled', 'gameEffects',
   'settleOldAnimations', 'showRadioJobs', 'radioJobColorMode',
   'radioJobHeadMark', 'radioJobColorNames', 'radioJobIcons', 'radioJobColors',
@@ -165,7 +167,7 @@ export const encodeAppearance = settings => {
   return PREFIX + toBase64(JSON.stringify(picked));
 };
 
-const sanitize = data => {
+export const sanitizeAppearance = data => {
   const settings = {};
   for (const key of APPEARANCE_KEYS) {
     const value = own(data, key);
@@ -206,5 +208,5 @@ export const decodeAppearance = code => {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     return { ok: false, error: BROKEN_CODE };
   }
-  return { ok: true, settings: sanitize(data) };
+  return { ok: true, settings: sanitizeAppearance(data) };
 };
