@@ -55,6 +55,17 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 	"Дополнительные роли призраков" = list(ROLE_SENTIENCE),
 ))
 
+// Группа меню -> этап выдачи (ANTAG_STAGE_*). Одна роль может входить в
+// несколько групп с разными этапами: её карточки тогда независимы, а классические
+// режимы отбираются в лобби на старте раунда, гост-роли - в ходе раунда.
+GLOBAL_LIST_INIT(antag_preference_group_stages, list(
+	"Начало раунда" = ANTAG_STAGE_ROUNDSTART,
+	"В ходе раунда" = ANTAG_STAGE_MIDROUND,
+	"Позднее прибытие" = ANTAG_STAGE_LATEJOIN,
+	"Классические режимы" = ANTAG_STAGE_ROUNDSTART,
+	"Дополнительные роли призраков" = ANTAG_STAGE_MIDROUND,
+))
+
 /datum/asset/spritesheet_batched/antag_preferences
 	name = "antagprefs"
 
@@ -133,12 +144,103 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		)
 	var/list/groups = list()
 	for(var/group_name in GLOB.antag_preference_groups)
-		groups += list(list("name" = group_name, "roles" = GLOB.antag_preference_groups[group_name]))
+		var/stage = GLOB.antag_preference_group_stages[group_name]
+		var/list/priorities = list()
+		for(var/role in GLOB.antag_preference_groups[group_name])
+			priorities[role] = antag_preference_priority_for_stage(role, stage)
+		groups += list(list(
+			"name" = group_name,
+			"stage" = stage,
+			"roles" = GLOB.antag_preference_groups[group_name],
+			"priorities" = priorities,
+		))
 	return list(
 		"antag_roles" = roles,
 		"antag_groups" = groups,
 		"antag_ban_status" = ban_status,
 	)
+
+/// Этапы выдачи, на которых роль встречается в меню. Нужен, чтобы понять,
+/// когда поэтапное выключение исчерпало все карточки роли и её можно снимать
+/// из общего be_special.
+/datum/preferences/proc/antag_role_stages(role)
+	var/list/stages = list()
+	for(var/group_name in GLOB.antag_preference_groups)
+		if(role in GLOB.antag_preference_groups[group_name])
+			var/stage = GLOB.antag_preference_group_stages[group_name]
+			if(!(stage in stages))
+				stages += stage
+	return stages
+
+/// Включена ли роль именно на этом этапе (ANTAG_STAGE_*), без проверки общего
+/// NO_ANTAG. Этап null - только общий список be_special, как раньше.
+/datum/preferences/proc/antag_preference_enabled_for_stage(role, stage)
+	if(!(role in be_special))
+		return FALSE
+	if(!stage)
+		return TRUE
+	var/list/disabled_stages = be_special_stage_disabled[role]
+	return !(islist(disabled_stages) && (stage in disabled_stages))
+
+/// Согласие на роль с учётом общего запрета антагонистов и этапа выдачи.
+/datum/preferences/proc/has_antag_preference(role, stage)
+	if(toggles & NO_ANTAG)
+		return FALSE
+	return antag_preference_enabled_for_stage(role, stage)
+
+/// Приоритет карточки на этапе в виде UI: выключенная на этапе роль
+/// отчитывается как DISABLED, даже если в общем списке она ещё есть.
+/datum/preferences/proc/antag_preference_priority_for_stage(role, stage)
+	if(!antag_preference_enabled_for_stage(role, stage))
+		return ANTAG_PRIORITY_DISABLED
+	return be_special[role] == ANTAG_PRIORITY_HIGH && !isnull(be_special[role]) ? ANTAG_PRIORITY_HIGH : ANTAG_PRIORITY_LOW
+
+/// Выставить настройку роли на одном этапе, не трогая остальные карточки той
+/// же роли. Отрицательный приоритет - выключить только этот этап; роль
+/// целиком уходит из be_special лишь когда выключены все её этапы.
+/datum/preferences/proc/set_antag_preference_for_stage(role, stage, priority)
+	if(!(role in GLOB.special_roles) || !(stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN)))
+		return FALSE
+	if(priority < 0)
+		if(!antag_preference_enabled_for_stage(role, stage))
+			return FALSE
+		var/list/disabled_stages = be_special_stage_disabled[role]
+		if(!islist(disabled_stages))
+			disabled_stages = list()
+			be_special_stage_disabled[role] = disabled_stages
+		disabled_stages |= stage
+		var/all_disabled = TRUE
+		for(var/relevant_stage in antag_role_stages(role))
+			if(!(relevant_stage in disabled_stages))
+				all_disabled = FALSE
+				break
+		if(all_disabled)
+			while(role in be_special)
+				be_special -= role
+			be_special_stage_disabled -= role
+		return TRUE
+	var/changed = FALSE
+	var/was_in_be_special = (role in be_special)
+	if(!was_in_be_special || be_special[role] != priority)
+		be_special[role] = priority
+		changed = TRUE
+	var/list/disabled_stages = be_special_stage_disabled[role]
+	if(!islist(disabled_stages))
+		disabled_stages = list()
+		be_special_stage_disabled[role] = disabled_stages
+	if(stage in disabled_stages)
+		disabled_stages -= stage
+		changed = TRUE
+	if(!was_in_be_special)
+		// Роль включают с нуля именно на этом этапе: остальные её этапы
+		// остаются выключенными, иначе клик по одной карточке включил бы все.
+		for(var/relevant_stage in antag_role_stages(role))
+			if(relevant_stage != stage && !(relevant_stage in disabled_stages))
+				disabled_stages |= relevant_stage
+				changed = TRUE
+	if(!length(disabled_stages))
+		be_special_stage_disabled -= role
+	return changed
 
 /datum/preferences/proc/antag_ban_status(client/player_client)
 	if(!CONFIG_GET(flag/sql_enabled))
@@ -169,7 +271,10 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		if("set_antags")
 			var/list/roles = params["roles"]
 			var/enabled = params["enabled"]
+			var/stage = params["stage"]
 			if(!islist(roles) || !length(roles) || length(roles) > length(GLOB.special_roles) || !isnum(enabled) || !(enabled in list(TRUE, FALSE)))
+				return FALSE
+			if(!(stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN)))
 				return FALSE
 			if(enabled && ban_status != "ready")
 				return FALSE
@@ -177,9 +282,15 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 			for(var/role in roles)
 				if(!istext(role) || !(role in GLOB.antag_preference_cards))
 					continue
-				if(enabled && ((role in be_special) || antag_preference_banned(role, bans)))
+				// Этап обязан быть этапом именно этой роли в меню: клиент не
+				// должен выключать этап, которого у роли нет.
+				if(!(stage in antag_role_stages(role)))
 					continue
-				if(set_antag_preference(role, enabled ? ANTAG_PRIORITY_HIGH : ANTAG_PRIORITY_DISABLED))
+				if(enabled && antag_preference_enabled_for_stage(role, stage))
+					continue
+				if(enabled && antag_preference_banned(role, bans))
+					continue
+				if(set_antag_preference_for_stage(role, stage, enabled ? ANTAG_PRIORITY_HIGH : ANTAG_PRIORITY_DISABLED))
 					changed = TRUE
 			if(!changed)
 				return FALSE
@@ -188,11 +299,14 @@ GLOBAL_LIST_INIT(antag_preference_groups, list(
 		if("set_antag_priority")
 			var/role = params["role"]
 			var/priority = params["value"]
+			var/stage = params["stage"]
 			if(!istext(role) || !isnum(priority) || !(priority in list(ANTAG_PRIORITY_HIGH, ANTAG_PRIORITY_LOW)))
 				return FALSE
-			if(ban_status != "ready" || !(role in GLOB.antag_preference_cards) || !(role in be_special) || antag_preference_banned(role, bans))
+			if(!(stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN)))
 				return FALSE
-			if(!set_antag_preference(role, priority))
+			if(ban_status != "ready" || !(role in GLOB.antag_preference_cards) || !antag_preference_enabled_for_stage(role, stage) || antag_preference_banned(role, bans))
+				return FALSE
+			if(!set_antag_preference_for_stage(role, stage, priority))
 				return FALSE
 			save_preferences(silent = TRUE)
 			return TRUE

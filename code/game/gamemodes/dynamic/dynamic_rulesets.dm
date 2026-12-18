@@ -276,7 +276,15 @@
 	if(!candidate_client)
 		return FALSE
 	var/role_preference = DYNAMIC_ANTAG_PREFERENCE(src)
-	return HAS_ANTAG_PREF(candidate_client, role_preference)
+	// Согласие учитывается на этапе самого рулсета: выключенная в мидраунде
+	// роль не мешает старту раунда, и наоборот.
+	var/stage = ANTAG_STAGE_MIDROUND
+	switch(ruletype)
+		if("Roundstart")
+			stage = ANTAG_STAGE_ROUNDSTART
+		if("Latejoin")
+			stage = ANTAG_STAGE_LATEJOIN
+	return candidate_client.prefs.has_antag_preference(role_preference, stage)
 
 /// Set mode result and news report here.
 /// Only called if ruleset is flagged as HIGH_IMPACT_RULESET
