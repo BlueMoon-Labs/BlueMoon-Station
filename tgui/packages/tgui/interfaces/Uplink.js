@@ -77,9 +77,44 @@ const PerkRow = ({ icon, title, children }) => (
   </Box>
 );
 
+const ABILITY_BRANCH_LABELS = {
+  stealth: 'Скрытность',
+  deception: 'Афера',
+  assault: 'Штурм',
+};
+
+const FINAL_MISSION_TYPE_LABELS = {
+  reinforcement: 'Подкрепление',
+  crystal: 'Каскад',
+  heads: 'Коллекция',
+  hijack: 'Захват',
+  nuclear_finale: 'Ядерный финал',
+};
+
+const ABILITY_BRANCH_ICONS = {
+  stealth: 'eye-slash',
+  deception: 'user-secret',
+  assault: 'bolt',
+};
+
+const ABILITY_BRANCH_ACCENTS = {
+  stealth: 'rgba(94, 200, 220, 0.7)',
+  deception: 'rgba(220, 180, 50, 0.7)',
+  assault: 'rgba(220, 80, 80, 0.7)',
+};
+
+const THREAT_LEVEL_COLORS = {
+  neutral: 'label',
+  caution: 'average',
+  warning: 'orange',
+  high_alert: 'bad',
+  critical: 'red',
+};
+
 const ReputationPerks = (props) => {
   const { profile, act } = props;
   const perks = profile?.perks || {};
+  const grantedAbilities = profile?.granted_abilities || [];
   const perkCooldowns = profile?.perk_cooldowns || {};
   const recruitCandidates = profile?.recruit_candidates || [];
   const nearbyRecruitCandidates = recruitCandidates.filter(c => c.nearby);
@@ -93,6 +128,29 @@ const ReputationPerks = (props) => {
 
   return (
     <Box>
+      <PerkRow icon="bolt" title="Полученные способности">
+        {grantedAbilities.length === 0 ? (
+          <Box color="label" fontSize="11px">
+            Пока ни одной. Достигайте порогов репутации 150, 300, 600 и 1000 — на каждом в каждой ветке случайно открывается одна способность из пары.
+          </Box>
+        ) : (
+          grantedAbilities.map(ability => (
+            <Box
+              key={`${ability.branch}-${ability.threshold}`}
+              fontSize="11px"
+              mb={0.75}
+              pl={1}
+              style={{
+                borderLeft: `2px solid ${ABILITY_BRANCH_ACCENTS[ability.branch] || 'rgba(91, 170, 216, 0.4)'}`,
+              }}>
+              <Icon name={ABILITY_BRANCH_ICONS[ability.branch] || 'bolt'} mr={0.5} />
+              <Box inline bold>{ability.name}</Box>
+              {' · '}{ABILITY_BRANCH_LABELS[ability.branch] || ability.branch}
+              {' · порог '}{ability.threshold}
+            </Box>
+          ))
+        )}
+      </PerkRow>
       {!!perks.comms_blackout && (
         <PerkRow icon="tower-broadcast" title="Отключение связи">
           <Stack align="center">
@@ -213,25 +271,109 @@ const FinalMissionTab = (props) => {
 };
 
 const FinalMissionPanel = (props) => {
-  const { unlocked, selected, mission } = props;
+  const { unlocked, selected, mission, missionType, blockedMedium, activated } = props;
   if (!unlocked || !selected) {
     return null;
   }
+  const typeLabel = FINAL_MISSION_TYPE_LABELS[missionType];
+  const stampText = blockedMedium
+    ? 'ДОСТУП ОГРАНИЧЕН · ТРЕБУЕТСЯ КРИТИЧЕСКИЙ УРОВЕНЬ УГРОЗЫ'
+    : activated
+      ? 'ИСПЫТАНИЕ АКТИВИРОВАНО · КОМАНДОВАНИЕ УВЕДОМЛЕНО'
+      : 'ДОСЬЕ РАССЕКРЕЧЕНО · ДОСТУП ПОДТВЕРЖДЁН';
   return (
     <Section title="Последняя миссия">
-      <Box className="UplinkFinalMission" p={1}>
-        <Box className="UplinkFinalMission__stamp">ДОСЬЕ РАССЕКРЕЧЕНО · ДОСТУП ПОДТВЕРЖДЁН</Box>
+      {!!blockedMedium && (
+        <NoticeBox>
+          Испытание не санкционировано: уровень угрозы станции недостаточен. Центральное командование одобрит операцию только при подтверждённой критической угрозе.
+        </NoticeBox>
+      )}
+      <Box
+        className={`UplinkFinalMission${blockedMedium ? ' UplinkFinalMission--blocked' : ''}`}
+        p={1}>
+        <Box className="UplinkFinalMission__stamp">{stampText}</Box>
         {mission ? (
           <>
             <Box className="UplinkFinalMission__title" bold fontSize="14px" mb={0.5}>
               {mission.title}
             </Box>
+            {!!typeLabel && (
+              <Box color="label" mb={0.5}>
+                <Icon name="flag" /> Тип испытания: {typeLabel}
+              </Box>
+            )}
             <Box color="label">{mission.description}</Box>
+            {blockedMedium ? (
+              <Box color="average" mt={0.5}>
+                <Icon name="lock" /> Операция останется закрытой, пока командование не подтвердит критический уровень угрозы.
+              </Box>
+            ) : activated ? (
+              <Box color="bad" mt={0.5}>
+                <Icon name="triangle-exclamation" /> Испытание активировано. Центральное командование уведомлено, ход операции фиксируется.
+              </Box>
+            ) : (
+              <Box color="average" mt={0.5}>
+                <Icon name="check" /> Испытание санкционировано командованием и открыто к выполнению.
+              </Box>
+            )}
           </>
         ) : (
           <NoticeBox>Финальное задание ещё не назначено.</NoticeBox>
         )}
       </Box>
+    </Section>
+  );
+};
+
+const ReputationHeader = (props) => {
+  const { profile, reputationProgress, reputation, nextThreshold } = props;
+  const qualityScore = profile?.quality_score || 0;
+  return (
+    <Section>
+      <Stack align="center">
+        <Stack.Item>
+          <Icon name="user-secret" size={2} color="teal" mr={1} />
+        </Stack.Item>
+        <Stack.Item grow>
+          <Box color="label" fontSize="9px" style={{ letterSpacing: '0.18em' }}>
+            INTEQ // ДОСЬЕ АГЕНТА
+          </Box>
+          <Box fontSize="16px" bold>{profile?.name || 'Агент'}</Box>
+          <Box color={THREAT_LEVEL_COLORS[profile?.threat_level] || 'teal'} fontSize="11px">
+            <Icon name="shield-halved" mr={0.5} />
+            {profile?.threat_label || 'Нет подтверждённых признаков'}
+          </Box>
+        </Stack.Item>
+        <Stack.Item>
+          <Stack>
+            <Stack.Item>
+              <Box textAlign="center" color="label" fontSize="10px">Выполнено</Box>
+              <Box textAlign="center" bold fontSize="15px">{profile?.completed_goals || 0}</Box>
+            </Stack.Item>
+            <Stack.Item ml={1}>
+              <Box textAlign="center" color="label" fontSize="10px">Получено CR</Box>
+              <Box textAlign="center" bold color="good" fontSize="15px">{profile?.earned_tc || 0}</Box>
+            </Stack.Item>
+            <Stack.Item ml={1}>
+              <Box textAlign="center" color="label" fontSize="10px">Доступно CR</Box>
+              <Box textAlign="center" bold color="good" fontSize="15px">{profile?.available_tc || 0}</Box>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+      </Stack>
+      <ProgressBar value={reputationProgress} color="teal" mt={1}>
+        {nextThreshold
+          ? `Репутация ${reputation} / ${nextThreshold} · осталось ${Math.max(nextThreshold - reputation, 0)}`
+          : `Максимальная репутация · ${reputation}`}
+      </ProgressBar>
+      {qualityScore > 0 && (
+        <ProgressBar
+          value={qualityScore / 100}
+          color={qualityScore >= 85 ? 'good' : 'teal'}
+          mt={0.5}>
+          Качество: {qualityScore}/100 · оценено заданий: {profile?.quality_contracts || 0}
+        </ProgressBar>
+      )}
     </Section>
   );
 };
@@ -248,7 +390,6 @@ const ReputationDossier = (props) => {
   const reputationProgress = nextThreshold
     ? Math.min(Math.max((reputation - currentThreshold) / (nextThreshold - currentThreshold), 0), 1)
     : 1;
-  const qualityScore = profile?.quality_score || 0;
   const [tab, setTab] = useState('contracts');
 
   const activeActionContracts = contracts.filter(c =>
@@ -268,50 +409,11 @@ const ReputationDossier = (props) => {
 
   return (
     <Stack vertical fill>
-      {/* Шапка */}
-      <Section>
-        <Stack align="center">
-          <Stack.Item>
-            <Icon name="user-secret" size={2} color="teal" mr={1} />
-          </Stack.Item>
-          <Stack.Item grow>
-            <Box fontSize="16px" bold>{profile?.name || 'Агент'}</Box>
-            <Box color="teal" fontSize="11px">
-              <Icon name="shield-halved" mr={0.5} />
-              {profile?.threat_label || 'Нет подтверждённых признаков'}
-            </Box>
-          </Stack.Item>
-          <Stack.Item>
-            <Stack>
-              <Stack.Item>
-                <Box textAlign="center" color="label" fontSize="10px">Выполнено</Box>
-                <Box textAlign="center" bold fontSize="15px">{profile?.completed_goals || 0}</Box>
-              </Stack.Item>
-              <Stack.Item ml={1}>
-                <Box textAlign="center" color="label" fontSize="10px">Получено CR</Box>
-                <Box textAlign="center" bold color="good" fontSize="15px">{profile?.earned_tc || 0}</Box>
-              </Stack.Item>
-              <Stack.Item ml={1}>
-                <Box textAlign="center" color="label" fontSize="10px">Доступно CR</Box>
-                <Box textAlign="center" bold color="good" fontSize="15px">{profile?.available_tc || 0}</Box>
-              </Stack.Item>
-            </Stack>
-          </Stack.Item>
-        </Stack>
-        <ProgressBar value={reputationProgress} color="teal" mt={1}>
-          {nextThreshold
-            ? `Репутация ${reputation} / ${nextThreshold} · осталось ${Math.max(nextThreshold - reputation, 0)}`
-            : `Максимальная репутация · ${reputation}`}
-        </ProgressBar>
-        {qualityScore > 0 && (
-          <ProgressBar
-            value={qualityScore / 100}
-            color={qualityScore >= 85 ? 'good' : 'teal'}
-            mt={0.5}>
-            Качество: {qualityScore}/100 · оценено заданий: {profile?.quality_contracts || 0}
-          </ProgressBar>
-        )}
-      </Section>
+      <ReputationHeader
+        profile={profile}
+        reputationProgress={reputationProgress}
+        reputation={reputation}
+        nextThreshold={nextThreshold} />
 
       {/* Вкладки */}
       <Stack mb={1}>
@@ -546,7 +648,10 @@ const ReputationDossier = (props) => {
       <FinalMissionPanel
         unlocked={finalMissionUnlocked}
         selected={tab === 'final'}
-        mission={finalMission} />
+        mission={finalMission}
+        missionType={profile?.final_mission_type}
+        blockedMedium={!!profile?.final_mission_blocked_medium}
+        activated={!!profile?.final_mission_activated} />
     </Stack>
   );
 };

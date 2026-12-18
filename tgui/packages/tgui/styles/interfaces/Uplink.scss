@@ -58,6 +58,11 @@
   }
 }
 
+.UplinkFinalMission--blocked {
+  border-color: rgba(255, 102, 102, 0.45);
+  filter: saturate(0.45);
+}
+
 .UplinkFinalMission__stamp {
   margin-bottom: 6px;
   color: #75eed8;

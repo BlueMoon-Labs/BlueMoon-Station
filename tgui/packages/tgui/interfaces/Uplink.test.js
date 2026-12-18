@@ -59,3 +59,26 @@ test('досье показывает одну выпавшую последню
     .map(([message]) => JSON.parse(message.payload));
   expect(activationActions).toContainEqual({ subaction: 'activate_final_mission' });
 });
+
+test('вкладка способностей показывает полученные способности', () => {
+  setup({
+    ...profile,
+    granted_abilities: [
+      { name: 'Отключение АПЦ', branch: 'stealth', threshold: 150 },
+      { name: 'Клинок богомола', branch: 'assault', threshold: 600 },
+    ],
+  });
+  fireEvent.click(screen.getByText('Досье Renegade'));
+  fireEvent.click(screen.getByText('Способности'));
+  expect(screen.getByText('Отключение АПЦ')).toBeTruthy();
+  expect(screen.getByText('Клинок богомола')).toBeTruthy();
+  expect(screen.getByText(/Скрытность/)).toBeTruthy();
+});
+
+test('последняя миссия без санкции командования помечена закрытой', () => {
+  setup({ ...profile, final_mission_blocked_medium: 1, final_mission_type: 'crystal' });
+  fireEvent.click(screen.getByText('Досье Renegade'));
+  fireEvent.click(screen.getByText('Последняя миссия'));
+  expect(screen.getByText(/уровень угрозы станции недостаточен/)).toBeTruthy();
+  expect(screen.getByText(/Тип испытания: Каскад/)).toBeTruthy();
+});
