@@ -184,6 +184,7 @@ GLOBAL_LIST_INIT(sound_category_toggles, list(
 	"ambience" = list("flag" = SOUND_AMBIENCE, "field" = "toggles"),
 	"ship_ambience" = list("flag" = SOUND_SHIP_AMBIENCE, "field" = "toggles"),
 	"bark" = list("flag" = SOUND_BARK, "field" = "toggles"),
+	"tts" = list("flag" = SOUND_TTS, "field" = "toggles"),
 	"emote" = list("flag" = SOUND_EMOTE, "field" = "toggles"),
 	"instruments" = list("flag" = SOUND_INSTRUMENTS, "field" = "toggles"),
 	"jukeboxes" = list("flag" = SOUND_JUKEBOXES, "field" = "toggles"),

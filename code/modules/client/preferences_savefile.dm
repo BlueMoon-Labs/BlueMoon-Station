@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	93
+#define SAVEFILE_VERSION_MAX	94
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -188,6 +188,9 @@
 
 	if(current_version < 93 && isnull(show_in_who))
 		show_in_who = TRUE
+
+	if(current_version < 94) // Bitflag toggles don't set their defaults when they're added, always defaulting to off instead.
+		toggles |= SOUND_TTS
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
