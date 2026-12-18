@@ -16,6 +16,41 @@
 	clawfootstep = FOOTSTEP_WATER
 	heavyfootstep = FOOTSTEP_WATER
 
+	// Прозрачность маски погружения.
+	var/immerse_overlay_alpha = 180
+	// Состояние иконки маски погружения.
+	var/immerse_overlay = "immerse"
+	// Элемент погружения уже добавлен этому турфу.
+	var/immerse_added = FALSE
+
+/turf/open/water/ComponentInitialize()
+	. = ..()
+	if(!immerse_added)
+		RegisterSignal(src, COMSIG_ATOM_CREATED, PROC_REF(on_atom_created))
+
+/turf/open/water/Destroy()
+	UnregisterSignal(src, COMSIG_ATOM_CREATED)
+	return ..()
+
+/turf/open/water/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	make_immersed(arrived)
+
+/turf/open/water/proc/on_atom_created(datum/source, atom/created_atom)
+	SIGNAL_HANDLER
+	if(!ismovable(created_atom) || QDELETED(created_atom))
+		return
+	make_immersed(created_atom)
+
+// Лениво подключает элемент погружения при первом подходящем содержимом.
+/turf/open/water/proc/make_immersed(atom/movable/triggering_atom)
+	if(immerse_added || QDELETED(triggering_atom) || is_type_in_typecache(triggering_atom, GLOB.immerse_ignored_movable))
+		return FALSE
+	immerse_added = TRUE
+	UnregisterSignal(src, COMSIG_ATOM_CREATED)
+	AddElement(/datum/element/immerse, immerse_overlay, immerse_overlay_alpha)
+	return TRUE
+
 /turf/open/water/safe
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	planetary_atmos = FALSE

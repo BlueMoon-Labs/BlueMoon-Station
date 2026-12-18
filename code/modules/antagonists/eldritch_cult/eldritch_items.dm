@@ -180,7 +180,7 @@
 		landed_damage += damage
 
 /obj/item/melee/sickly_blade/attack(mob/living/target, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1)
-	if(!(IS_HERETIC(user) || IS_HERETIC_MONSTER(user)))
+	if(!(IS_HERETIC(user) || IS_HERETIC_MONSTER(user) || HAS_TRAIT(user, TRAIT_ACT_AS_HERETIC)))
 		to_chat(user,"<span class='danger'>Чужая воля пронзает ваш разум!</span>")
 		user.DefaultCombatKnockdown(100)
 		user.dropItemToGround(src, TRUE)
@@ -230,7 +230,7 @@
 /obj/item/melee/sickly_blade/proc/shatter_escape(mob/user)
 	if(QDELETED(src) || QDELETED(user) || escape_in_progress)
 		return
-	if(IS_HERETIC(user) || IS_HERETIC_MONSTER(user))
+	if(IS_HERETIC(user) || IS_HERETIC_MONSTER(user) || HAS_TRAIT(user, TRAIT_ACT_AS_HERETIC))
 		var/turf/origin = get_turf(user)
 		if(!origin)
 			return
@@ -261,7 +261,7 @@
 		if(QDELETED(src))
 			return
 		var/turf/current_turf = get_turf(user)
-		if(QDELETED(user) || current_turf?.z != origin.z || !(src in user.held_items) || user.incapacitated() || !(IS_HERETIC(user) || IS_HERETIC_MONSTER(user)))
+		if(QDELETED(user) || current_turf?.z != origin.z || !(src in user.held_items) || user.incapacitated() || !(IS_HERETIC(user) || IS_HERETIC_MONSTER(user) || HAS_TRAIT(user, TRAIT_ACT_AS_HERETIC)))
 			escape_in_progress = FALSE
 			if(!QDELETED(user))
 				escape_failure(user, "Побег прерван: вы потеряли [escape_noun], возможность действовать или покинули уровень.")
@@ -305,7 +305,7 @@
 
 /obj/item/melee/sickly_blade/examine(mob/user)
 	. = ..()
-	if(IS_HERETIC(user) || IS_HERETIC_MONSTER(user))
+	if(IS_HERETIC(user) || IS_HERETIC_MONSTER(user) || HAS_TRAIT(user, TRAIT_ACT_AS_HERETIC))
 		. += span_notice(escape_examine())
 
 /obj/item/melee/sickly_blade/proc/escape_examine()
