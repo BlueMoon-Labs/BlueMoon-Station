@@ -2262,10 +2262,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
 		if(contract.contract_id != contract_id || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item"))
 			continue
-		if(contract.delivery_received)
+		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
+		if(contract.delivery_received && pod)
 			to_chat(user, span_warning("Груз уже принят; отменить контракт нельзя."))
 			return FALSE
-		var/obj/structure/closet/supplypod/extractionpod/inteq/pod = contract.delivery_pod_ref?.resolve()
 		if(!pod)
 			// Без действующей капсулы снимаем контракт, в том числе если предмет утрачен.
 			active_contracts -= contract
@@ -3446,8 +3446,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/contract_was_active = system && contract && (contract in system.active_contracts)
 	var/contract_was_linked = IS_WEAKREF_OF(src, contract?.delivery_pod_ref)
 	if(contract_was_linked)
-		if(delivery_recovered)
-			contract.delivery_received = FALSE
+		// Рейс окончен в любом случае: сбрасываем признак принятого груза,
+		// иначе контракт навсегда останется без капсулы и без отмены.
+		contract.delivery_received = FALSE
 		contract.delivery_pod_ref = null
 		contract.delivery_item_ref = null
 	if(contract_was_active && contract_was_linked && !delivery_recovered)

@@ -204,6 +204,14 @@ GLOBAL_LIST_EMPTY(uplinks)
 	if(active)
 		if(I.GetComponent(/datum/component/uplink))
 			var/datum/component/uplink/hidden_uplink = I.GetComponent(/datum/component/uplink)
+			if(!hidden_uplink.active)
+				return
+			if(is_syndicate != hidden_uplink.is_syndicate)
+				user.balloon_alert(user, "Аплинк не принимает валюту враждебной организации!")
+				return
+			if((requires_renegade || hidden_uplink.requires_renegade) && !user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				user.balloon_alert(user, "Доступ к валюте ограничен.")
+				return
 			var/amt = hidden_uplink.telecrystals
 			hidden_uplink.telecrystals -= amt
 			src.telecrystals += amt
@@ -286,7 +294,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 		data["reputationProfile"] = renegade.reputation_system.build_tgui_payload(telecrystals, user)
 	return data
 
-/// Попадает ли товар в текущее окно ротации каталога Renegade. Без системы репутации ротации нет.
+// Попадает ли товар в текущее окно ротации каталога Renegade. Без системы репутации ротации нет.
 /datum/component/uplink/proc/is_uplink_item_in_rotation(mob/user, datum/uplink_item/I)
 	var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
 	if(!renegade?.reputation_system)
