@@ -320,6 +320,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	return ability
 
 /datum/antagonist/inteq_renegade/greet()
+	// Интро Renegade: короткий фрагмент «Perturbator — Future Club», локальный файл из загрузок.
+	owner.current.playsound_local(get_turf(owner.current), 'sound/ambience/antag/inteq_renegade.ogg', 100, FALSE, pressure_affected = FALSE)
 	to_chat(owner.current, span_big("Вы — оперативник InteQ Renegade."))
 	to_chat(owner.current, span_notice("Работайте самостоятельно: выполняйте контракты, повышайте личную репутацию и используйте её для доступа к снаряжению и способностям."))
 	owner.announce_objectives()
