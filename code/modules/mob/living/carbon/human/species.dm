@@ -239,6 +239,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/override_bp_icon
 	//the icon state of the eyes this species has
 	var/eye_type = "normal"
+	/// Стили моргания, доступные расе; null - все из GLOB.blink_styles.
+	var/list/allowed_blink_styles
+	/// Стиль моргания, который раса выбирает по умолчанию.
+	var/default_blink_style = BLINK_STYLE_NORMAL
 
 	///For custom overrides for species ass images
 	var/icon/ass_image
@@ -933,6 +937,14 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			standing += gradient_overlay
 	return standing
 
+/// Разрешён ли расе выбранный стиль моргания.
+/datum/species/proc/can_blink_style(style)
+	if(!style)
+		return FALSE
+	if(!allowed_blink_styles)
+		return (style in GLOB.blink_styles)
+	return (style in allowed_blink_styles)
+
 /datum/species/proc/handle_body(mob/living/carbon/human/H, block_recursive_calls = FALSE)
 	H.remove_overlay(BODY_LAYER)
 
@@ -955,7 +967,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 		// eyes
 		if(!(NOEYES in species_traits))
-			var/has_eyes = H.getorganslot(ORGAN_SLOT_EYES) || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
+			var/obj/item/organ/eyes/eyes_organ = H.getorganslot(ORGAN_SLOT_EYES)
+			var/has_eyes = eyes_organ || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
 			if(!has_eyes)
 				standing += mutable_appearance('icons/mob/eyes.dmi', "eyes_missing", -BODY_LAYER)
 			else
@@ -978,7 +991,19 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
 				left_eye.category = "HEAD"
 				right_eye.category = "HEAD"
-				if((EYECOLOR in species_traits) && has_eyes)
+				var/eyelid_color = eyes_organ?.eyelid_color
+				if(length(eyelid_color))
+					eyelid_color = "#[eyelid_color]"
+				else
+					eyelid_color = HD.get_eyelid_color()
+				// Глаза закрыты, когда носитель без сознания или мёртв.
+				var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && !IS_ROBOTIC_ORGAN(eyes_organ) && H.stat >= UNCONSCIOUS
+				if(eyes_closed)
+					// Затемнённый цвет кожи читается как опущенное веко.
+					var/list/closed_color = rgb2num(eyelid_color)
+					left_eye.color = rgb(closed_color[1] * 0.85, closed_color[2] * 0.85, closed_color[3] * 0.85)
+					right_eye.color = left_eye.color
+				else if((EYECOLOR in species_traits) && has_eyes)
 					left_eye.color = "#[H.left_eye_color]"
 					right_eye.color = "#[H.right_eye_color]"
 				if(OFFSET_EYES in offset_features)
@@ -988,9 +1013,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 					right_eye.pixel_y += offset_features[OFFSET_EYES][2]
 				standing += left_eye
 				standing += right_eye
+				if(eyes_organ && !eyes_closed)
+					var/list/eyelids = eyes_organ.get_eyelid_overlays(H, left_eye, right_eye, eyelid_color)
+					if(LAZYLEN(eyelids))
+						standing += eyelids
+				else if(eyes_organ)
+					eyes_organ.stop_blinking()
 				// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
 				// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
-				if(has_emissive_part(H.dna?.features, "eyes"))
+				if(!eyes_closed && has_emissive_part(H.dna?.features, "eyes"))
 					standing += emissive_copy(left_eye, offset_spokesman = H)
 					standing += emissive_copy(right_eye, offset_spokesman = H)
 

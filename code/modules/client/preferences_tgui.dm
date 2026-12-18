@@ -84,6 +84,7 @@
 
 	// Graphics toggles
 	.["parallax"] = parallax
+	.["blink_display"] = blink_display
 	.["ambient_occlusion"] = ambientocclusion
 	.["ash_storm_particles"] = ash_storm_particles
 	.["multiz_parallax"] = multiz_parallax
@@ -382,6 +383,17 @@
 			var/flag = params["flag"]
 			var/dirty_var
 			switch(flag)
+				if("blink_display")
+					blink_display = !blink_display
+					dirty_var = "blink_display"
+					if(ishuman(user))
+						var/mob/living/carbon/human/human = user
+						var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+						if(eyes)
+							if(blink_display)
+								eyes.ensure_blinking(human)
+							else
+								eyes.stop_blinking()
 				if("ambient_occlusion")
 					ambientocclusion = !ambientocclusion
 					dirty_var = "ambientocclusion"

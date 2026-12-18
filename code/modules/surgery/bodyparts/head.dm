@@ -260,6 +260,15 @@
 			var/eyes_overlay = image('icons/mob/hair.dmi', "eyes_missing", -BODY_LAYER, SOUTH)
 			. += eyes_overlay
 
+/// Цвет век: тот же цвет, которым окрашивается голова.
+/obj/item/bodypart/head/proc/get_eyelid_color()
+	var/draw_color = mutation_color || species_color
+	if(draw_color)
+		return "#[draw_color]"
+	if(skin_tone)
+		return SKINTONE2HEX(skin_tone)
+	return null
+
 /obj/item/bodypart/head/monkey
 	icon = 'icons/mob/animal_parts.dmi'
 	icon_state = "default_monkey_head"
