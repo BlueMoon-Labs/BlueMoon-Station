@@ -1131,7 +1131,6 @@
 
 /datum/outfit/solfed_bitrun/pre_equip(mob/living/carbon/human/user, visuals_only)
 	// generate_avatar() обнуляет glasses до вызова equipOutfit(), поэтому ПНВ выдаём здесь.
-	back = pick_ancient_milsim_backpack()
 	glasses = /obj/item/clothing/glasses/night
 
 /datum/outfit/solfed_bitrun/post_equip(mob/living/carbon/human/user, visuals_only)
@@ -1142,7 +1141,7 @@
 		id_card.update_label()
 /area/virtual_domain/ancient_milsim
 	name = "intro_2"
-	icon_state = "unknown"
+	icon_state = "bit_ruin"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS | VIRTUAL_GHOST_SPAWN_ALLOWED
 
 /area/virtual_domain/ancient_milsim/entrance

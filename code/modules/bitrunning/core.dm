@@ -99,6 +99,7 @@
 
 /area/virtual_domain
 	name = "Virtual Domain Ruins"
+	icon_state = "bit_ruin"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	requires_power = FALSE
 	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
@@ -109,6 +110,7 @@
 
 /area/virtual_domain/safehouse
 	name = "Virtual Domain Safehouse"
+	icon_state = "bit_safe"
 	area_flags = UNIQUE_AREA | VIRTUAL_AREA | VIRTUAL_SAFE_AREA | RADIO_BLACKOUT | NO_ALERTS
 	requires_power = FALSE
 	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
@@ -117,6 +119,7 @@
 // Домены загружаются на отдельный z-уровень и не наследуют погоду Лаваленда.
 /area/lavaland/surface/outdoors/virtual_domain
 	name = "Virtual Domain Lava Ruins"
+	icon_state = "bit_ruin"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	outdoors = FALSE
 	has_gravity = STANDARD_GRAVITY
@@ -126,6 +129,7 @@
 
 /area/icemoon/underground/explored/virtual_domain
 	name = "Virtual Domain Ice Ruins"
+	icon_state = "bit_ice"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
 	requires_power = FALSE
@@ -134,6 +138,7 @@
 
 /area/ruin/space/virtual_domain
 	name = "Virtual Domain Unexplored Location"
+	icon_state = "bit_ruin"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
 	requires_power = FALSE
@@ -141,6 +146,7 @@
 
 /area/space/virtual_domain
 	name = "Virtual Domain Space"
+	icon_state = "bit_space"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS
 	has_gravity = STANDARD_GRAVITY
 	requires_power = FALSE
@@ -148,6 +154,7 @@
 
 /area/virtual_domain/protected_space
 	name = "Virtual Domain Safe Zone"
+	icon_state = "bit_safe"
 	area_flags = UNIQUE_AREA | VIRTUAL_AREA | VIRTUAL_SAFE_AREA | RADIO_BLACKOUT | NO_ALERTS
 	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 
@@ -556,7 +563,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(dynamic_domain_spawn)
 		if(!dynamic_server || QDELETED(dynamic_server) || !dynamic_server.generated_domain)
 			return
-		if(dynamic_server.hostile_ghost_spawns_left <= 0)
+		if(dynamic_server.hostile_ghost_spawns_left <= 0 || uses <= 0)
 			return
 		if(istype(user, /mob/dead/observer))
 			return dynamic_server.begin_hostile_ghost_spawn_selection(user, src)
@@ -602,7 +609,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 	if(!dynamic_domain_spawn || !dynamic_server || QDELETED(dynamic_server))
 		to_chat(user, span_warning("Домен больше недоступен."))
 		return FALSE
-	if(dynamic_server.hostile_ghost_spawns_left <= 0)
+	if(dynamic_server.hostile_ghost_spawns_left <= 0 || uses <= 0)
 		to_chat(user, span_warning("Все доступные роли уже заняты."))
 		return FALSE
 	if(!dynamic_server.is_hostile_ghost_spawn_turf_valid(T))
