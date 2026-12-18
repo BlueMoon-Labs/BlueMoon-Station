@@ -60,6 +60,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	//Antag preferences
 	var/list/be_special = list(ROLE_SWARMER = ANTAG_PRIORITY_HIGH, ROLE_GLITCH = ANTAG_PRIORITY_HIGH)
+	// Этапы (ANTAG_STAGE_*), на которых роль из be_special выключена отдельно:
+	// ключ - роль, значение - список этапов. Пустой список у роли и отсутствие
+	// ключа означают одно и то же: роль включена на всех своих этапах.
+	var/list/be_special_stage_disabled = list()
 	var/tmp/old_be_special = 0			//Bitflag version of be_special, used to update old savefiles and nothing more
 										//If it's 0, that's good, if it's anything but 0, the owner of this prefs file's antag choices were,
 										//autocorrected this round, not that you'd need to check that.

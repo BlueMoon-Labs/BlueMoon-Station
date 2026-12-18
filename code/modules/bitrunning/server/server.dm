@@ -823,7 +823,7 @@
 		return FALSE
 	if(!generated_domain || !generated_domain.announce_to_ghosts)
 		return FALSE
-	if(hostile_ghost_spawns_left <= 0)
+	if(hostile_ghost_spawns_left <= 0 || spawner.uses <= 0)
 		return FALSE
 
 	var/turf/start_turf = get_hostile_ghost_spawn_turf()
@@ -861,7 +861,7 @@
 		cancel_alert.cut_overlays()
 		cancel_alert.add_overlay(alert_overlay)
 
-	to_chat(camera, span_notice("Выбери место появления. Двигай камеру и кликни по свободному полу вне безопасной зоны, цели, выхода и груза и не ближе 12 тайлов к живым игрокам. Красная иконка справа сверху отменяет выбор."))
+	to_chat(camera, span_notice("Выбери место появления. Двигай камеру и кликни по свободному полу вне безопасной зоны, цели, выхода и груза и не ближе 6 тайлов к живым игрокам. Красная иконка справа сверху отменяет выбор."))
 	return TRUE
 
 /obj/machinery/quantum_server/proc/clear_hostile_ghost_spawner()
@@ -1032,7 +1032,7 @@
 			continue
 		if(player.z != candidate.z)
 			continue
-		if(get_dist(candidate, player) <= 12)
+		if(get_dist(candidate, player) <= 6)
 			return "слишком близко к живому игроку"
 
 	return null
@@ -1185,7 +1185,7 @@
 	var/obj/item/storage/backpack/bag = avatar.back
 	if(istype(bag))
 		new /obj/item/storage/box/survival(bag)
-		new /obj/item/storage/firstaid/regular(bag)
+		new /obj/item/stack/medical/mesa_tactical(bag)
 		new /obj/item/flashlight(bag)
 		if(!istype(avatar.belt, /obj/item/bitrunning_host_monitor))
 			new /obj/item/bitrunning_host_monitor(bag)
