@@ -85,6 +85,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	ADD_TRAIT(owner, trait, "inteq_renegade_ability")
 	return TRUE
 
+// Применение пассивной способности как постоянного эффекта без кнопки действия.
+/datum/action/innate/inteq_renegade_ability/proc/apply_passive(mob/living/carbon/owner_mob)
+
 // Снятие эффектов при переносе тела или снятии роли: базовый вариант ничего не делает.
 /datum/action/innate/inteq_renegade_ability/proc/cleanup_effects(mob/living/carbon/owner_mob)
 
@@ -811,6 +814,44 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		stored_item.forceMove(get_turf(owner_mob))
 		stored_item = null
 
+// Пассивные способности работают как постоянные баффы с момента выбора и не занимают кнопку действия.
+/datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/apply_passive(mob/living/carbon/owner_mob)
+	ADD_TRAIT(owner_mob, TRAIT_SILENT_FOOTSTEPS, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/apply_passive(mob/living/carbon/owner_mob)
+	if(!active_thermal)
+		prev_see_infrared = owner_mob.see_infrared
+		owner_mob.see_infrared = TRUE
+		active_thermal = TRUE
+
+/datum/action/innate/inteq_renegade_ability/stealth/xray_vision/apply_passive(mob/living/carbon/owner_mob)
+	ADD_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/apply_passive(mob/living/carbon/owner_mob)
+	if(!active_suite)
+		prev_see_in_dark = owner_mob.see_in_dark
+		prev_see_infrared = owner_mob.see_infrared
+		prev_see_turfs = !!(owner_mob.sight & SEE_TURFS)
+		owner_mob.see_in_dark = 8
+		owner_mob.see_infrared = TRUE
+		owner_mob.sight |= SEE_TURFS
+		active_suite = TRUE
+
+/datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/apply_passive(mob/living/carbon/owner_mob)
+	ADD_TRAIT(owner_mob, TRAIT_FAKE_MINDSHIELD, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/apply_passive(mob/living/carbon/owner_mob)
+	if(!active_biomorphed && ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.tox_mod = 0.15
+		active_biomorphed = TRUE
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/apply_passive(mob/living/carbon/owner_mob)
+	if(!active_biomorphed && ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.oxy_mod = 0.15
+		active_biomorphed = TRUE
+
 /datum/antagonist/inteq_renegade
 	name = "InteQ Renegade"
 	roundend_category = "InteQ Renegades"
@@ -907,7 +948,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!(ability_type in ability_stub_types) || !owner?.current)
 		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/ability = new ability_type()
-	ability.Grant(owner.current)
+	if(ability.ability_kind == "passive")
+		// Пассивные способности — постоянные баффы без кнопки действия: применяем эффект сразу, иконка не нужна.
+		ability.apply_passive(owner.current)
+	else
+		ability.Grant(owner.current)
 	if(reputation_system)
 		reputation_system.granted_ability_datums += ability
 	return ability
