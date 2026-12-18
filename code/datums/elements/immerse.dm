@@ -191,29 +191,20 @@ GLOBAL_LIST_INIT(immerse_ignored_movable, typecacheof(list(
 	if(target_mask)
 		return target_mask
 
-	var/icon/immerse_icon = null
-	if(width == icon_size && height == icon_size)
-		immerse_icon = generate_immerse_depth_icon(icon_size)
-	else
-		var/icon/column_icon = icon('icons/effects/effects.dmi', mask_icon)
-		var/y_tiles = 1
-		if(height != icon_size)
-			column_icon.Crop(1, 1, icon_size, icon_size)
-			y_tiles = ceil((height / icon_size - 1) / 2) + 1
-			column_icon.Scale(icon_size, y_tiles * icon_size)
-			var/icon/effect_icon = icon('icons/effects/effects.dmi', mask_icon)
-			var/icon/fill_icon = icon('icons/effects/alphacolors.dmi')
-			for(var/y_tile in 1 to y_tiles - 1)
-				column_icon.Blend(fill_icon, ICON_OVERLAY, 1, 1 + (y_tile - 1) * icon_size)
-			column_icon.Blend(effect_icon, ICON_OVERLAY, 1, 1 + (y_tiles - 1) * icon_size)
-		if(width == icon_size)
-			immerse_icon = column_icon
-		else
-			immerse_icon = icon('icons/effects/effects.dmi', mask_icon)
-			immerse_icon.Crop(1, 1, icon_size, icon_size)
-			immerse_icon.Scale(ceil(width / icon_size) * icon_size, ceil(height / icon_size) * icon_size)
-			for(var/x_tile in 1 to ceil(width / icon_size))
-				immerse_icon.Blend(column_icon, ICON_OVERLAY, 1 + (x_tile - 1) * icon_size, 1)
+	var/icon/immerse_icon = generate_immerse_depth_icon(icon_size)
+	if(height > icon_size)
+		var/fill_tiles = ceil((height / icon_size - 1) / 2)
+		immerse_icon.Crop(1, 1 - fill_tiles * icon_size, icon_size, icon_size)
+		var/icon/fill_icon = icon('icons/effects/alphacolors.dmi')
+		for(var/y_tile in 1 to fill_tiles)
+			immerse_icon.Blend(fill_icon, ICON_OVERLAY, 1, 1 + (y_tile - 1) * icon_size)
+
+	// Повторяем готовую маску по ширине, сохраняя глубину и размер волн.
+	if(width > icon_size)
+		var/icon/column_icon = new(immerse_icon)
+		immerse_icon.Crop(1, 1, width, column_icon.Height())
+		for(var/x_tile in 2 to (width / icon_size))
+			immerse_icon.Blend(column_icon, ICON_OVERLAY, 1 + (x_tile - 1) * icon_size, 1)
 	immerse_icon.ChangeOpacity(alpha / 255)
 	immersion_masks[mask_key] = immerse_icon
 	return immerse_icon
@@ -241,6 +232,12 @@ GLOBAL_LIST_INIT(immerse_ignored_movable, typecacheof(list(
 	var/list/dimensions = get_movable_icon_dimensions(movable)
 	var/movable_width = dimensions[1]
 	var/movable_height = dimensions[2]
+	// Тело тавра центрируется поверх базовой иконки и выступает за неё с обеих сторон.
+	if(ishuman(movable))
+		var/mob/living/carbon/human/human = movable
+		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[human.dna?.features["taur"]]
+		if(taur)
+			movable_width = max(movable_width, taur.dimension_x)
 	var/target_height = max(world.icon_size - movable.pixel_z, world.icon_size)
 	var/icon/immerse_mask = generate_immerse_mask(movable_width, target_height)
 	if(!immerse_mask)
