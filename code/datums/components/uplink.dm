@@ -220,6 +220,13 @@ GLOBAL_LIST_EMPTY(uplinks)
 			SStgui.update_uis(hidden_uplink)
 		else
 			return
+	// Товар, купленный со скидкой, нельзя вернуть через обычную запись каталога по полной цене.
+	for(var/discount_category in list("Discounted Gear", "Discounted Team Gear", "Limited Stock Team Gear"))
+		for(var/discount_name in uplink_items[discount_category])
+			var/datum/uplink_item/discount_entry = uplink_items[discount_category][discount_name]
+			if(discount_entry?.item == I.type)
+				to_chat(user, span_warning("Товар, купленный со скидкой, возврату не подлежит."))
+				return
 	for(var/category in uplink_items)
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/UI = uplink_items[category][item]
@@ -411,6 +418,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 				reputation_system.activate_evac_priority(usr)
 			if("choose_ability")
 				reputation_system.choose_granted_ability(usr, params["threshold"], params["ability_type"])
+			if("cancel_ability")
+				reputation_system.cancel_granted_ability(usr, params["threshold"])
 		SStgui.update_uis(src)
 		return TRUE
 	switch(action)

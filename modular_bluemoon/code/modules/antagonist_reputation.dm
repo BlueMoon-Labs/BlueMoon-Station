@@ -1476,6 +1476,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/ability_unlocks_done = list()
 	// Открытые выбором игрока пороги: unlock_key -> list("branch", "threshold"). Выдача abilities только после выбора в досье.
 	var/list/pending_ability_choices = list()
+	var/list/ability_choice_history = list()
 	var/current_tier_index = 0
 	var/static/list/final_mission_templates = list(
 		list("type" = "reinforcement", "title" = "Операция «Подкрепление»", "description" = "Организуйте прибытие ядерных оперативников на станцию."),
@@ -1807,14 +1808,64 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/chosen_type = text2path(ability_type_text)
 	if(!(chosen_type in pending_choice["candidates"]))
 		return FALSE
+	if(chosen_type in granted_ability_types)
+		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/granted = owner.grant_ability_stub(chosen_type)
 	if(!granted)
 		return FALSE
 	granted_ability_types += chosen_type
-	granted_abilities_ui += list(list("name" = granted.name, "branch" = granted.ability_branch, "threshold" = threshold))
+	for(var/entry_index in granted_abilities_ui.len down to 1)
+		var/list/existing_entry = granted_abilities_ui[entry_index]
+		if(existing_entry["threshold"] == threshold)
+			granted_abilities_ui.Cut(entry_index, entry_index + 1)
+	granted_abilities_ui += list(list("name" = granted.name, "branch" = granted.ability_branch, "threshold" = threshold, "type" = "[chosen_type]"))
+	ability_choice_history[unlock_key] = pending_choice["candidates"]
 	pending_ability_choices.Remove(unlock_key)
 	ability_unlocks_done += unlock_key
 	to_chat(user, span_notice("Выбрана способность «[granted.name]» (ветка «[get_ability_branch_label(granted.ability_branch)]», порог [threshold]). Способность добавлена в панель действий."))
+	if(owner.uplink)
+		SStgui.update_uis(owner.uplink)
+	return TRUE
+
+// Отмена сделанного выбора способности за штраф репутации: способность снимается,
+// карточки порога возвращаются в досье с тем же роллом.
+/datum/traitor_reputation_system/proc/cancel_granted_ability(mob/user, threshold)
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	if(!owner || !user || !owner_mind || user.mind != owner_mind || owner_mind.current != user || !iscarbon(user))
+		return FALSE
+	if(!isnum(threshold))
+		return FALSE
+	threshold = round(threshold)
+	var/unlock_key = "[threshold]"
+	var/list/granted_entry
+	var/entry_index_to_remove = 0
+	for(var/entry_index in 1 to length(granted_abilities_ui))
+		var/list/candidate_entry = granted_abilities_ui[entry_index]
+		if(candidate_entry["threshold"] == threshold)
+			granted_entry = candidate_entry
+			entry_index_to_remove = entry_index
+			break
+	if(!granted_entry)
+		return FALSE
+	var/chosen_type = text2path(granted_entry["type"])
+	if(iscarbon(user))
+		var/mob/living/carbon/owner_carbon = user
+		for(var/datum/action/innate/inteq_renegade_ability/granted_datum in granted_ability_datums.Copy())
+			if(granted_datum.type == chosen_type)
+				granted_datum.cleanup_effects(owner_carbon)
+				granted_datum.Remove(owner_carbon)
+				granted_ability_datums -= granted_datum
+				qdel(granted_datum)
+	granted_ability_types -= chosen_type
+	granted_abilities_ui.Cut(entry_index_to_remove, entry_index_to_remove + 1)
+	var/cancel_penalty = 50
+	reputation = max(0, reputation - cancel_penalty)
+	update_threat_level()
+	if(unlock_key in ability_choice_history)
+		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = ability_choice_history[unlock_key])
+		ability_unlocks_done -= unlock_key
+	to_chat(user, span_warning("Выбор способности порога [threshold] отменён. Штраф: −[cancel_penalty] репутации."))
 	if(owner.uplink)
 		SStgui.update_uis(owner.uplink)
 	return TRUE

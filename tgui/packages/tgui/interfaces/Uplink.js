@@ -111,8 +111,10 @@ const THREAT_LEVEL_COLORS = {
   critical: 'red',
 };
 
+const ABILITY_CANCEL_PENALTY = 50;
+
 const ReputationPerks = (props) => {
-  const { profile, act, perkCooldowns } = props;
+  const { profile, act, perkCooldowns, submittedChoices, setSubmittedChoices } = props;
   const perks = profile?.perks || {};
   const grantedAbilities = profile?.granted_abilities || [];
   const pendingChoices = profile?.pending_ability_choices || [];
@@ -126,7 +128,6 @@ const ReputationPerks = (props) => {
     ? selectedRecruit
     : candidatesInScope[0]?.ref;
   const [choicesCollapsed, setChoicesCollapsed] = useState(false);
-  const [submittedChoices, setSubmittedChoices] = useState({});
 
   return (
     <Box>
@@ -273,19 +274,35 @@ const ReputationPerks = (props) => {
           </Box>
         ) : (
           grantedAbilities.map(ability => (
-            <Box
+            <Stack
               key={`${ability.branch}-${ability.threshold}`}
-              fontSize="11px"
+              align="center"
               mb={0.75}
               pl={1}
               style={{
                 borderLeft: `2px solid ${ABILITY_BRANCH_ACCENTS[ability.branch] || 'rgba(91, 170, 216, 0.4)'}`,
               }}>
-              <Icon name={ABILITY_BRANCH_ICONS[ability.branch] || 'bolt'} mr={0.5} />
-              <Box inline bold>{ability.name}</Box>
-              {' · '}{ABILITY_BRANCH_LABELS[ability.branch] || ability.branch}
-              {' · порог '}{ability.threshold}
-            </Box>
+              <Stack.Item grow>
+                <Box fontSize="11px">
+                  <Icon name={ABILITY_BRANCH_ICONS[ability.branch] || 'bolt'} mr={0.5} />
+                  <Box inline bold>{ability.name}</Box>
+                  {' · '}{ABILITY_BRANCH_LABELS[ability.branch] || ability.branch}
+                  {' · порог '}{ability.threshold}
+                </Box>
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="xmark"
+                  color="bad"
+                  disabled={(profile?.reputation || 0) < ABILITY_CANCEL_PENALTY}
+                  tooltip={`Отменить выбор: −${ABILITY_CANCEL_PENALTY} репутации, карточки порога вернутся в выбор`}
+                  onClick={() => act('traitor_reputation_action', {
+                    subaction: 'cancel_ability',
+                    threshold: ability.threshold,
+                  })}
+                  content="Отменить" />
+              </Stack.Item>
+            </Stack>
           ))
         )}
       </PerkRow>
@@ -576,6 +593,7 @@ const ReputationDossier = (props) => {
   const rerollReady = !!profile?.reroll_ready || rerollCountdown <= 0;
   const serverPerkCooldowns = profile?.perk_cooldowns || {};
   const [perkCooldowns, setPerkCooldowns] = useState(serverPerkCooldowns);
+  const [submittedChoices, setSubmittedChoices] = useState({});
   useEffect(() => {
     setPerkCooldowns(serverPerkCooldowns);
   }, [profile?.perk_cooldowns]);
@@ -832,7 +850,7 @@ const ReputationDossier = (props) => {
       {/* Вкладка: Способности */}
       {tab === 'perks' && (
         <Section title="Способности Renegade">
-          <ReputationPerks profile={profile} act={act} perkCooldowns={perkCooldowns} />
+          <ReputationPerks profile={profile} act={act} perkCooldowns={perkCooldowns} submittedChoices={submittedChoices} setSubmittedChoices={setSubmittedChoices} />
         </Section>
       )}
       <FinalMissionPanel
