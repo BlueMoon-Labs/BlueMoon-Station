@@ -195,6 +195,8 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	//For making hugbox supermatters
 	///Disables all methods of taking damage
 	var/takes_damage = TRUE
+	// Идёт ли детонация каскада: взрыв каскада не должен повторно запускать локальную деламинацию.
+	var/cascade_detonating = FALSE
 	///Disables the production of gas, and pretty much any handling of it we do.
 	var/produces_gas = TRUE
 	///Disables power changes
@@ -1040,7 +1042,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 /// through to the base behavior, which is a no-op thanks to INDESTRUCTIBLE.
 /// Decorative props (hugbox/fakecrystal) keep their takes_damage = FALSE and stay inert.
 /obj/machinery/power/supermatter_crystal/ex_act(severity, target, origin)
-	if(severity == EXPLODE_DEVASTATE && takes_damage)
+	if(severity == EXPLODE_DEVASTATE && takes_damage && !cascade_detonating)
 		explode()
 		return
 	..()

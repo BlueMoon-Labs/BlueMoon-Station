@@ -115,7 +115,21 @@ const ReputationPerks = (props) => {
   const { profile, act } = props;
   const perks = profile?.perks || {};
   const grantedAbilities = profile?.granted_abilities || [];
-  const perkCooldowns = profile?.perk_cooldowns || {};
+  const serverPerkCooldowns = profile?.perk_cooldowns || {};
+  const [perkCooldowns, setPerkCooldowns] = useState(serverPerkCooldowns);
+  useEffect(() => {
+    setPerkCooldowns(serverPerkCooldowns);
+  }, [profile?.perk_cooldowns]);
+  useEffect(() => {
+    const hasActiveCooldown = Object.values(perkCooldowns).some(value => value > 0);
+    if (!hasActiveCooldown) return;
+    const timer = setTimeout(() => {
+      setPerkCooldowns(current => Object.fromEntries(
+        Object.entries(current).map(([name, value]) => [name, Math.max(0, value - 1)]),
+      ));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [perkCooldowns]);
   const recruitCandidates = profile?.recruit_candidates || [];
   const nearbyRecruitCandidates = recruitCandidates.filter(c => c.nearby);
   const recruitOfferUsed = !!profile?.recruit_offer_used;
@@ -173,7 +187,17 @@ const ReputationPerks = (props) => {
             <Box color="average" mb={0.5} fontSize="11px">Предложение уже отправлено в этом раунде.</Box>
           )}
           {recruitCandidates.length === 0 ? (
-            <Box color="label" fontSize="11px">Подходящих кандидатов нет.</Box>
+            <Stack align="center">
+              <Stack.Item grow>
+                <Box color="label" fontSize="11px">Подходящих кандидатов нет.</Box>
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="rotate"
+                  onClick={() => act('traitor_reputation_action', { subaction: 'refresh_recruit_candidates' })}
+                  content="Обновить" />
+              </Stack.Item>
+            </Stack>
           ) : (
             <Stack align="center">
               <Stack.Item>
@@ -271,7 +295,7 @@ const FinalMissionTab = (props) => {
 };
 
 const FinalMissionPanel = (props) => {
-  const { unlocked, selected, mission, missionType, blockedMedium, activated } = props;
+  const { unlocked, selected, mission, missionType, blockedMedium, activated, onActivate } = props;
   if (!unlocked || !selected) {
     return null;
   }
@@ -313,7 +337,16 @@ const FinalMissionPanel = (props) => {
               </Box>
             ) : (
               <Box color="average" mt={0.5}>
-                <Icon name="check" /> Испытание санкционировано командованием и открыто к выполнению.
+                <Icon name="check" /> Испытание санкционировано командованием. Активация уведомит Центральное командование и запишет ход операции.
+              </Box>
+            )}
+            {!blockedMedium && !activated && (
+              <Box mt={1}>
+                <Button
+                  icon="triangle-exclamation"
+                  color="bad"
+                  onClick={onActivate}
+                  content="Активировать испытание" />
               </Box>
             )}
           </>
@@ -406,6 +439,17 @@ const ReputationDossier = (props) => {
     return () => clearTimeout(timer);
   }, [actionCooldown]);
   const actionContractBlocked = activeActionContracts >= 1 || actionCooldown > 0;
+  const rerollReadyIn = profile?.reroll_ready_in || 0;
+  const [rerollCountdown, setRerollCountdown] = useState(rerollReadyIn);
+  useEffect(() => {
+    setRerollCountdown(rerollReadyIn);
+  }, [rerollReadyIn]);
+  useEffect(() => {
+    if (rerollCountdown <= 0) return;
+    const timer = setTimeout(() => setRerollCountdown(c => Math.max(0, c - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [rerollCountdown]);
+  const rerollReady = !!profile?.reroll_ready || rerollCountdown <= 0;
 
   return (
     <Stack vertical fill>
@@ -441,10 +485,7 @@ const ReputationDossier = (props) => {
         <FinalMissionTab
           unlocked={finalMissionUnlocked}
           selected={tab === 'final'}
-          onSelect={() => {
-            act('traitor_reputation_action', { subaction: 'activate_final_mission' });
-            setTab('final');
-          }} />
+          onSelect={() => setTab('final')} />
       </Stack>
 
       {/* Вкладка: Контракты */}
@@ -465,7 +506,7 @@ const ReputationDossier = (props) => {
                 <Stack.Item>
                   <Button
                     icon="rotate"
-                    disabled={!profile?.reroll_ready || activeActionContracts >= 1}
+                    disabled={!rerollReady || activeActionContracts >= 1}
                     tooltip="Обновить поставочный контракт"
                     onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
                     content="Обновить" />
@@ -515,7 +556,7 @@ const ReputationDossier = (props) => {
                         <Stack.Item>
                           <Button
                             icon="box"
-                            disabled={!contract.can_call_drop_pod || contract.delivery_pending}
+                            disabled={contract.delivery_pending || contract.delivery_received}
                             onClick={() => act('traitor_reputation_action', {
                               subaction: 'call_drop_pod',
                               contract_id: contract.contract_id,
@@ -541,6 +582,16 @@ const ReputationDossier = (props) => {
                           </Stack.Item>
                         )}
                       </Stack>
+                    ) : (contract.contract_type === 'injure_zone' || contract.contract_type === 'knock_out') ? (
+                      <Button
+                        icon="xmark"
+                        color="bad"
+                        tooltip="Отказаться от контракта"
+                        onClick={() => act('traitor_reputation_action', {
+                          subaction: 'decline_delivery',
+                          contract_id: contract.contract_id,
+                        })}
+                        content="Отказаться" />
                     ) : (
                       <Button
                         icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
@@ -586,7 +637,7 @@ const ReputationDossier = (props) => {
           buttons={
             <Button
               icon="rotate"
-              disabled={!profile?.reroll_ready || activeActionContracts >= 1}
+              disabled={!rerollReady || activeActionContracts >= 1}
               onClick={() => act('traitor_reputation_action', { subaction: 'reroll_contract' })}
               content="Обновить пул" />
           }>
@@ -651,7 +702,8 @@ const ReputationDossier = (props) => {
         mission={finalMission}
         missionType={profile?.final_mission_type}
         blockedMedium={!!profile?.final_mission_blocked_medium}
-        activated={!!profile?.final_mission_activated} />
+        activated={!!profile?.final_mission_activated}
+        onActivate={() => act('traitor_reputation_action', { subaction: 'activate_final_mission' })} />
     </Stack>
   );
 };

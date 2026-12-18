@@ -116,7 +116,12 @@ GLOBAL_LIST_EMPTY(uplinks)
 		return
 	for (var/category in discount_categories) // Makes sure discounted items aren't renewed or replaced
 		if (uplink_items[category] != null && updated_items[category] != null)
-			updated_items[category] = uplink_items[category]
+			// Сохраняем скидки только для товаров, проходящих действующую политику каталога.
+			var/list/preserved_items = list()
+			for(var/item_name in uplink_items[category])
+				if(item_name in updated_items[category])
+					preserved_items[item_name] = uplink_items[category][item_name]
+			updated_items[category] = preserved_items
 
 /// Matches purchase rules for /datum/uplink_item/var/hijack_only (nuke op, hijack, or martyr objective).
 /datum/component/uplink/proc/can_access_hijack_uplink_items(mob/user)
@@ -273,6 +278,26 @@ GLOBAL_LIST_EMPTY(uplinks)
 		data["reputationProfile"] = renegade.reputation_system.build_tgui_payload(telecrystals, user)
 	return data
 
+/// Попадает ли товар в текущее окно ротации каталога Renegade. Без системы репутации ротации нет.
+/datum/component/uplink/proc/is_uplink_item_in_rotation(mob/user, datum/uplink_item/I)
+	var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	if(!renegade?.reputation_system)
+		return TRUE
+	var/item_cost = get_purchase_cost(I)
+	var/catalog_chance = 100
+	if(item_cost >= 30)
+		catalog_chance = 35
+	else if(item_cost >= 20)
+		catalog_chance = 50
+	else if(item_cost >= 10)
+		catalog_chance = 65
+	if(catalog_chance >= 100)
+		return TRUE
+	var/rotation_window = round(world.time / (TRAITOR_REPUTATION_CATALOG_ROTATION))
+	var/catalog_hash = md5("[uplink_catalog_seed]|[I.type]|[rotation_window]")
+	var/catalog_rotation = text2num(copytext(catalog_hash, 1, 7), 16)
+	return (catalog_rotation % 100) < catalog_chance
+
 /// Список категорий для TGUI: без позиций, недоступных из‑за hijack_only, blocked_round_types, роли и вида.
 /datum/component/uplink/proc/build_uplink_shop_categories(mob/user)
 	var/list/out = list()
@@ -301,18 +326,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 						))
 						has_locked_item = TRUE
 					continue
-				var/item_cost = get_purchase_cost(I)
-				var/rotation_window = round(world.time / TRAITOR_REPUTATION_CATALOG_ROTATION)
-				var/catalog_hash = md5("[uplink_catalog_seed]|[I.type]|[rotation_window]")
-				var/catalog_rotation = text2num(copytext(catalog_hash, 1, 7), 16)
-				var/catalog_chance = 100
-				if(item_cost >= 30)
-					catalog_chance = 35
-				else if(item_cost >= 20)
-					catalog_chance = 50
-				else if(item_cost >= 10)
-					catalog_chance = 65
-				if((catalog_rotation % 100) >= catalog_chance)
+				if(!is_uplink_item_in_rotation(user, I))
 					continue
 			else if(recruit && (I.purchasable_from & UPLINK_TRAITORS) && initial(I.cost) >= 5)
 				if(!has_locked_item)
@@ -395,9 +409,15 @@ GLOBAL_LIST_EMPTY(uplinks)
 		if("buy_raw_tc")
 			if(telecrystals <= 0)
 				return
+			if(requires_renegade && !usr?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				to_chat(usr, span_warning("Снятие валюты доступно только оперативникам InteQ Renegade."))
+				return TRUE
 			var/desired_amount = tgui_input_number(usr, "Сколько валюты снять?", "Снятие ТК-валюты", default = telecrystals, max_value = telecrystals)
 			if(!desired_amount || desired_amount < 1 || isnan(desired_amount) || !isnum(desired_amount))
 				return
+			if(requires_renegade && !usr?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				to_chat(usr, span_warning("Снятие валюты доступно только оперативникам InteQ Renegade."))
+				return TRUE
 			purchase_raw_tc(usr, desired_amount)
 			return TRUE
 		if("buy")
@@ -430,6 +450,9 @@ GLOBAL_LIST_EMPTY(uplinks)
 		to_chat(user, span_warning("[U.name] is incompatible with previous purchases from this uplink."))
 		return
 	if(!is_uplink_item_visible_to_user(user, U))
+		return
+	if(!is_uplink_item_in_rotation(user, U))
+		to_chat(user, span_warning("[U.name] недоступен в текущем окне ротации каталога."))
 		return
 	if(refuse_purchase(user, U))
 		return
@@ -465,7 +488,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 			var/datum/uplink_item/candidate = uplink_items[category][item_name]
 			if(candidate == random_item || !candidate.item || istype(candidate, /datum/uplink_item/bundles_tc/reroll))
 				continue
-			if(telecrystals < candidate.cost || !is_uplink_item_visible_to_user(user, candidate))
+			if(telecrystals < candidate.cost || !is_uplink_item_visible_to_user(user, candidate) || !is_uplink_item_in_rotation(user, candidate))
 				continue
 			. += candidate
 

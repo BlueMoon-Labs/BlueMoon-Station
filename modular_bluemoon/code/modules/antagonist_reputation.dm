@@ -76,11 +76,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	next_activation = world.time + delay
 
 /datum/action/innate/inteq_renegade_ability/proc/toggle_owner_trait(trait)
-	if(HAS_TRAIT(owner, trait))
+	if(HAS_TRAIT_FROM(owner, trait, "inteq_renegade_ability"))
 		REMOVE_TRAIT(owner, trait, "inteq_renegade_ability")
 		return FALSE
 	ADD_TRAIT(owner, trait, "inteq_renegade_ability")
 	return TRUE
+
+// Снятие эффектов при переносе тела или снятии роли: базовый вариант ничего не делает.
+/datum/action/innate/inteq_renegade_ability/proc/cleanup_effects(mob/living/carbon/owner_mob)
 
 /datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown
 	name = "Отключение АПЦ"
@@ -261,8 +264,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	var/obj/machinery/power/apc/target_apc
 	var/best_dist = 8
-	for(var/obj/machinery/power/apc/apc as anything in orange(7, owner_mob))
-		if(!apc.operating || !apc.is_operational())
+	for(var/obj/machinery/power/apc/apc in orange(7, owner_mob))
+		if(!apc.operating || !apc.is_operational() || apc.failure_timer)
 			continue
 		var/dist = get_dist(owner_mob, apc)
 		if(dist < best_dist)
@@ -272,6 +275,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		to_chat(owner_mob, span_warning("Рядом нет работающего АПЦ."))
 		return
 	target_apc.toggle_breaker(owner_mob)
+	if(target_apc.operating)
+		to_chat(owner_mob, span_warning("Не удалось отключить АПЦ."))
+		return
 	to_chat(owner_mob, span_notice("АПЦ выведен из строя."))
 	begin_cooldown(30 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(restore_apc), WEAKREF(target_apc)), 60 SECONDS)
@@ -291,7 +297,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!owner_area)
 		return
 	var/list/obj/machinery/light/affected = list()
-	for(var/obj/machinery/light/light as anything in GLOB.machines)
+	for(var/obj/machinery/light/light in GLOB.machines)
 		if(get_area(light) == owner_area && light.on)
 			affected += light
 			light.seton(FALSE)
@@ -303,7 +309,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	addtimer(CALLBACK(src, PROC_REF(restore_lights), affected.Copy()), 30 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/stealth/area_blackout/proc/restore_lights(list/lights)
-	for(var/obj/machinery/light/light as anything in lights)
+	for(var/obj/machinery/light/light in lights)
 		if(!QDELETED(light))
 			light.seton(TRUE)
 
@@ -316,12 +322,28 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	else
 		to_chat(owner_mob, span_notice("Шаги снова слышны."))
 
+/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision
+	var/active_thermal = FALSE
+	var/prev_see_infrared = FALSE
+
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob)
 		return
-	owner_mob.see_infrared = !owner_mob.see_infrared
-	to_chat(owner_mob, span_notice("Тепловое зрение [owner_mob.see_infrared ? "включено" : "выключено"]."))
+	if(active_thermal)
+		owner_mob.see_infrared = prev_see_infrared
+		active_thermal = FALSE
+		to_chat(owner_mob, span_notice("Тепловое зрение выключено."))
+		return
+	prev_see_infrared = owner_mob.see_infrared
+	owner_mob.see_infrared = TRUE
+	active_thermal = TRUE
+	to_chat(owner_mob, span_notice("Тепловое зрение включено."))
+
+/datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/cleanup_effects(mob/living/carbon/owner_mob)
+	if(active_thermal)
+		owner_mob.see_infrared = prev_see_infrared
+		active_thermal = FALSE
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	var/prev_invisibility = 0
@@ -371,24 +393,37 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite
 	var/active_suite = FALSE
 	var/prev_see_in_dark = 0
+	var/prev_see_infrared = FALSE
+	var/prev_see_turfs = FALSE
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob)
 		return
 	if(active_suite)
-		owner_mob.see_in_dark = prev_see_in_dark
-		owner_mob.see_infrared = FALSE
-		owner_mob.sight &= ~SEE_TURFS
-		active_suite = FALSE
+		deactivate_suite(owner_mob)
 		to_chat(owner_mob, span_notice("Оптический комплекс выключен."))
 		return
 	prev_see_in_dark = owner_mob.see_in_dark
+	prev_see_infrared = owner_mob.see_infrared
+	prev_see_turfs = !!(owner_mob.sight & SEE_TURFS)
 	owner_mob.see_in_dark = 8
 	owner_mob.see_infrared = TRUE
 	owner_mob.sight |= SEE_TURFS
 	active_suite = TRUE
 	to_chat(owner_mob, span_notice("Оптический комплекс включён: темнота, инфракрасное зрение и мезоны."))
+
+// Снимаем только те эффекты зрения, которые добавил сам комплекс.
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/proc/deactivate_suite(mob/living/carbon/owner_mob)
+	owner_mob.see_in_dark = prev_see_in_dark
+	owner_mob.see_infrared = prev_see_infrared
+	if(!prev_see_turfs)
+		owner_mob.sight &= ~SEE_TURFS
+	active_suite = FALSE
+
+/datum/action/innate/inteq_renegade_ability/stealth/optical_suite/cleanup_effects(mob/living/carbon/owner_mob)
+	if(active_suite)
+		deactivate_suite(owner_mob)
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -405,8 +440,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	var/obj/machinery/door/airlock/target_door
 	var/best_dist = 8
-	for(var/obj/machinery/door/airlock/door as anything in orange(7, owner_mob))
-		if(!door.density)
+	for(var/obj/machinery/door/airlock/door in orange(7, owner_mob))
+		if(!door.density || door.operating)
 			continue
 		var/dist = get_dist(owner_mob, door)
 		if(dist < best_dist)
@@ -415,15 +450,23 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!target_door)
 		to_chat(owner_mob, span_warning("Рядом нет закрытой двери."))
 		return
-	target_door.open_sesame()
 	to_chat(owner_mob, span_notice("Дверь открыта в обход проверки доступа."))
 	begin_cooldown(20 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(close_door), WEAKREF(target_door)), 6 SECONDS)
+	INVOKE_ASYNC(src, PROC_REF(open_door_temporary), WEAKREF(target_door))
+
+// Временное открытие без постоянных эффектов emag: open_sesame вешает EMAGGED и блокировку навсегда.
+/datum/action/innate/inteq_renegade_ability/deception/door_access/proc/open_door_temporary(datum/weakref/door_ref)
+	set waitfor = FALSE
+	var/obj/machinery/door/airlock/door = door_ref?.resolve()
+	if(!door || QDELETED(door))
+		return
+	if(door.open())
+		addtimer(CALLBACK(src, PROC_REF(close_door), door_ref), 6 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access/proc/close_door(datum/weakref/door_ref)
+	set waitfor = FALSE
 	var/obj/machinery/door/airlock/door = door_ref?.resolve()
 	if(door && !QDELETED(door) && !door.density)
-		door.operating = TRUE
 		door.close()
 
 /datum/action/innate/inteq_renegade_ability/deception/freedom_pulse/Activate()
@@ -465,7 +508,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
 		return
-	var/obj/item/encryptionkey/syndicate/key = new(get_turf(owner_mob))
+	var/obj/item/encryptionkey/inteq/key = new(get_turf(owner_mob))
 	if(!owner_mob.put_in_hand(key))
 		qdel(key)
 		to_chat(owner_mob, span_warning("Руки заняты, ключ не помещается."))
@@ -494,7 +537,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/turf/death_turf = get_turf(source)
 	var/mob/dead_mob = source
 	var/death_message = "Сигнал агента InteQ: [dead_mob?.real_name || "неизвестный"] погиб в [get_area_name(death_turf)] ([death_turf.x], [death_turf.y], [death_turf.z])."
-	for(var/mob/player_mob as anything in GLOB.player_list)
+	for(var/mob/player_mob in GLOB.player_list)
 		var/datum/mind/candidate_mind = player_mob.mind
 		if(candidate_mind?.current && candidate_mind.current != source && candidate_mind.has_antag_datum(/datum/antagonist/inteq_renegade))
 			to_chat(candidate_mind.current, span_danger(death_message))
@@ -541,7 +584,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!target_turf)
 		return
 	var/fired = FALSE
-	for(var/obj/item/held_item as anything in list(owner_mob.get_active_held_item(), owner_mob.get_inactive_held_item()))
+	for(var/obj/item/held_item in list(owner_mob.get_active_held_item(), owner_mob.get_inactive_held_item()))
 		if(!istype(held_item, /obj/item/gun))
 			continue
 		var/obj/item/gun/gun = held_item
@@ -660,7 +703,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!owner_mob || on_cooldown())
 		return
 	var/reloaded = FALSE
-	for(var/obj/item/held_item as anything in owner_mob.held_items.Copy())
+	for(var/obj/item/held_item in owner_mob.held_items.Copy())
 		if(!istype(held_item, /obj/item/gun/ballistic))
 			continue
 		var/obj/item/gun/ballistic/gun = held_item
@@ -675,6 +718,47 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return
 	to_chat(owner_mob, span_notice("Баллистический процессор мгновенно перезарядил оружие."))
 	begin_cooldown(30 SECONDS)
+
+// Очистка эффектов переключаемых способностей при переносе тела и снятии роли.
+/datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/cleanup_effects(mob/living/carbon/owner_mob)
+	REMOVE_TRAIT(owner_mob, TRAIT_SILENT_FOOTSTEPS, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/stealth/xray_vision/cleanup_effects(mob/living/carbon/owner_mob)
+	REMOVE_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/cleanup_effects(mob/living/carbon/owner_mob)
+	REMOVE_TRAIT(owner_mob, TRAIT_FAKE_MINDSHIELD, "inteq_renegade_ability")
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/cleanup_effects(mob/living/carbon/owner_mob)
+	if(active_biomorphed && ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.tox_mod = 1
+		active_biomorphed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/cleanup_effects(mob/living/carbon/owner_mob)
+	if(active_biomorphed && ishuman(owner_mob))
+		var/mob/living/carbon/human/human_owner = owner_mob
+		human_owner.physiology.oxy_mod = 1
+		active_biomorphed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/assault/berserker/cleanup_effects(mob/living/carbon/owner_mob)
+	if(active_berserk)
+		owner_mob.remove_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
+		if(ishuman(owner_mob))
+			var/mob/living/carbon/human/human_owner = owner_mob
+			human_owner.physiology.brute_mod = 1
+			human_owner.physiology.burn_mod = 1
+		active_berserk = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal/cleanup_effects(mob/living/carbon/owner_mob)
+	if(armed)
+		UnregisterSignal(owner_mob, COMSIG_LIVING_DEATH)
+		armed = FALSE
+
+/datum/action/innate/inteq_renegade_ability/deception/hidden_storage/cleanup_effects(mob/living/carbon/owner_mob)
+	if(stored_item && !QDELETED(stored_item))
+		stored_item.forceMove(get_turf(owner_mob))
+		stored_item = null
 
 /datum/antagonist/inteq_renegade
 	name = "InteQ Renegade"
@@ -723,8 +807,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	reputation_system = new(src)
 	forge_objectives()
 	if(should_equip && ishuman(owner.current))
-		owner.equip_traitor(silent, src, 10, UPLINK_NUKE_OPS, FALSE, TRUE)
-		uplink = owner.find_syndicate_uplink()
+		// Имплант-аплинк не виден find_syndicate_uplink() (он не в contents): берём компонент из результата equip_traitor.
+		var/atom/movable/uplink_holder = owner.equip_traitor(silent, src, 10, UPLINK_NUKE_OPS, FALSE, TRUE)
+		uplink = uplink_holder?.GetComponent(/datum/component/uplink)
 	return ..()
 
 /datum/antagonist/inteq_renegade/proc/forge_objectives()
@@ -772,6 +857,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/ability = new ability_type()
 	ability.Grant(owner.current)
+	if(reputation_system)
+		reputation_system.granted_ability_datums += ability
 	return ability
 
 /datum/antagonist/inteq_renegade/greet()
@@ -973,7 +1060,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/objective/inteq/final_mission_base/final_heads/proc/snapshot_command_heads()
 	target_refs.Cut()
-	for(var/mob/player_mob as anything in GLOB.player_list)
+	for(var/mob/player_mob in GLOB.player_list)
 		var/datum/mind/candidate_mind = player_mob.mind
 		if(!candidate_mind || candidate_mind == owner)
 			continue
@@ -987,7 +1074,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(!isliving(owner_mob))
 		return FALSE
 	var/list/obj/item/bodypart/head/carried_heads = list()
-	for(var/obj/item/bodypart/head/head as anything in owner_mob.GetAllContents())
+	for(var/obj/item/bodypart/head/head in owner_mob.GetAllContents())
 		carried_heads += head
 	var/list/obj/item/bodypart/head/matched_heads = list()
 	for(var/datum/weakref/target_ref in target_refs)
@@ -1000,14 +1087,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			if(target_human.get_bodypart(BODY_ZONE_HEAD))
 				return FALSE
 		var/obj/item/bodypart/head/matched_head
-		for(var/obj/item/bodypart/head/head as anything in carried_heads)
+		for(var/obj/item/bodypart/head/head in carried_heads)
 			if(head in matched_heads)
 				continue
 			if(head.real_name && target_mob.real_name && head.real_name == target_mob.real_name)
 				matched_head = head
 				break
 		if(!matched_head)
-			for(var/obj/item/bodypart/head/head as anything in carried_heads)
+			for(var/obj/item/bodypart/head/head in carried_heads)
 				if(!(head in matched_heads))
 					matched_head = head
 					break
@@ -1022,7 +1109,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = get_reputation_system()
 	if(!system?.final_mission_activated)
 		return FALSE
-	for(var/mob/player_mob as anything in GLOB.player_list)
+	for(var/mob/player_mob in GLOB.player_list)
 		var/datum/mind/candidate_mind = player_mob.mind
 		if(!candidate_mind)
 			continue
@@ -1063,13 +1150,19 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	to_chat(user, span_warning("Вы начинаете прикреплять [src] к суперматерии..."))
 	if(!do_after(user, 3 SECONDS, sm))
 		return FALSE
+	if(!sm || QDELETED(sm) || !sm.is_main_engine || sm.get_integrity() < SUPERMATTER_CASCADE_PERCENT)
+		to_chat(user, span_warning("Суперматерия больше не подходит для дестабилизации."))
+		return FALSE
+	var/datum/antagonist/inteq_renegade/renegade = user.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	var/datum/traitor_reputation_system/system = renegade?.reputation_system
+	if(!system?.final_mission_activated || system.final_mission_type != "crystal" || GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD)
+		to_chat(user, span_warning("Командование InteQ не разрешало запуск каскада."))
+		return FALSE
 	message_admins("[key_name_admin(user)] прикрепил [src] к суперматерии в [ADMIN_VERBOSEJMP(sm)].")
 	user.log_message("прикрепил [src] к суперматерии", LOG_GAME)
 	user.investigate_log("прикрепил [src] к суперматерии.", INVESTIGATE_SUPERMATTER)
 	to_chat(user, span_danger("[src] щёлкает и прилипает к суперматерии."))
-	var/datum/antagonist/inteq_renegade/renegade = user.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
-	if(renegade?.reputation_system)
-		renegade.reputation_system.cascade_started = TRUE
+	system.cascade_started = TRUE
 	var/datum/sm_delam/cascade/cascade = new
 	cascade.delaminate(sm)
 	qdel(src)
@@ -1082,6 +1175,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/turf/sm_turf = get_turf(sm)
 	message_admins("[ADMIN_VERBOSEJMP(sm)] запустил резонансный каскад.")
 	sm.investigate_log("запустил резонансный каскад.", INVESTIGATE_SUPERMATTER)
+	sm.cascade_detonating = TRUE
 	effect_explosion(sm)
 	effect_emergency_state(sm)
 	effect_cascade_demoralize()
@@ -1113,7 +1207,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			light_to_break.break_light_tube()
 
 /datum/sm_delam/cascade/proc/effect_cascade_demoralize()
-	for(var/mob/player as anything in GLOB.player_list)
+	for(var/mob/player in GLOB.player_list)
 		if(!isdead(player))
 			to_chat(player, span_bolddanger("Всё вокруг вас резонирует с мощной энергией. Это не к добру."))
 			SEND_SIGNAL(player, COMSIG_ADD_MOOD_EVENT, "delam", /datum/mood_event/delam)
@@ -1291,11 +1385,16 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /obj/cascade_portal/proc/consume(atom/movable/consumed_object)
 	if(isliving(consumed_object))
-		consumed_object.visible_message(span_danger("[consumed_object] входит в [src]... Ослепительный свет накрывает тело [consumed_object.p_their()], а затем полностью исчезает!"), span_userdanger("Вы входите в [src], и ваше тело омывает мощный синий свет. Вы размышляете об этом решении, прежде чем оказаться лицом на холодном твёрдом полу."), span_hear("Вы слышите громкий треск, когда мимо проходит искажение."))
 		var/turf/arrival_turf
+		var/attempts = 0
 		do
 			arrival_turf = get_random_station_turf()
-		while(!arrival_turf || !is_safe_turf(arrival_turf))
+			attempts++
+		while((!arrival_turf || !is_safe_turf(arrival_turf)) && attempts < 50)
+		if(!arrival_turf || !is_safe_turf(arrival_turf))
+			to_chat(consumed_object, span_warning("Разлом нестабилен: безопасной точки выхода не нашлось, переход не состоялся."))
+			return
+		consumed_object.visible_message(span_danger("[consumed_object] входит в [src]... Ослепительный свет накрывает тело [consumed_object.p_their()], а затем полностью исчезает!"), span_userdanger("Вы входите в [src], и ваше тело омывает мощный синий свет. Вы размышляете об этом решении, прежде чем оказаться лицом на холодном твёрдом полу."), span_hear("Вы слышите громкий треск, когда мимо проходит искажение."))
 		var/mob/living/consumed_mob = consumed_object
 		message_admins("[key_name_admin(consumed_mob)] вошёл в [src] [ADMIN_VERBOSEJMP(src)].")
 		investigate_log("вошёл в разлом ([key_name(consumed_mob)]).", INVESTIGATE_SUPERMATTER)
@@ -1345,6 +1444,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/final_mission_type = ""
 	var/cascade_started = FALSE
 	var/list/granted_ability_types = list()
+	var/list/granted_ability_datums = list()
+	var/list/claimed_tier_thresholds = list()
 	var/list/granted_abilities_ui = list()
 	var/list/ability_unlocks_done = list()
 	var/current_tier_index = 0
@@ -1424,6 +1525,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	schedule_passive_reputation()
 
 /datum/traitor_reputation_system/Destroy()
+	cleanup_granted_abilities(owner_mob_ref?.resolve())
 	if(passive_reputation_timer)
 		deltimer(passive_reputation_timer)
 		passive_reputation_timer = null
@@ -1461,6 +1563,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	SIGNAL_HANDLER
 	set_owner_mob_watch(new_character)
 	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	cleanup_granted_abilities(old_character)
 	if(owner)
 		for(var/ability_type in granted_ability_types)
 			owner.grant_ability_stub(ability_type)
@@ -1526,7 +1629,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 /datum/traitor_reputation_system/proc/add_reputation(amount)
 	if(amount < 0)
 		CRASH("Reputation gain must be non-negative.")
-	var/old_reputation = reputation
 	reputation += amount
 	update_threat_level()
 	var/datum/antagonist/inteq_renegade/owner = get_owner()
@@ -1534,8 +1636,11 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		SStgui.update_uis(owner.uplink)
 	for(var/list/tier as anything in reputation_tiers)
 		var/threshold = tier["threshold"]
-		if(old_reputation >= threshold || reputation < threshold)
+		// Одноразовые награды и объявления выдаются только при первом достижении порога:
+		// репутация может упасть и снова пересечь порог, повторной выдачи быть не должно.
+		if(reputation < threshold || (threshold in claimed_tier_thresholds))
 			continue
+		claimed_tier_thresholds += threshold
 		var/datum/antagonist/inteq_renegade/tier_owner = get_owner()
 		if(tier_owner?.uplink)
 			tier_owner.uplink.telecrystals += tier["bonus_tc"]
@@ -1633,6 +1738,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			ability_unlocks_done += unlock_key
 			to_chat(owner.owner.current, span_notice("Доступна способность «[granted.name]» (ветка «[branch]», порог [threshold]). Способность добавлена в панель действий."))
 
+// Снимает выданные способности с тела и удаляет датумы действий: при переносе разума и при снятии роли.
+/datum/traitor_reputation_system/proc/cleanup_granted_abilities(mob/living/carbon/mob_to_clean)
+	for(var/datum/action/innate/inteq_renegade_ability/ability in granted_ability_datums.Copy())
+		if(mob_to_clean)
+			ability.cleanup_effects(mob_to_clean)
+		ability.Remove(mob_to_clean)
+		qdel(ability)
+	granted_ability_datums.Cut()
+
 /datum/traitor_reputation_system/proc/roll_final_mission()
 	if(final_mission)
 		return final_mission
@@ -1647,7 +1761,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			mission = new /datum/objective/inteq/final_mission_base/final_reinforcement
 		if("crystal")
 			mission = new /datum/objective/inteq/final_mission_base/final_crystal
-			grant_destabilizing_crystal(renegade)
 		if("heads")
 			var/datum/objective/inteq/final_mission_base/final_heads/heads_mission = new
 			heads_mission.snapshot_command_heads()
@@ -1676,7 +1789,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		SStgui.update_uis(renegade.uplink)
 	return final_mission
 
-// Кристалл выдаётся на руки при ролле миссии «Особый кристалл».
+// Кристалл выдаётся на руки при активации миссии «Особый кристалл» в Dynamic Hard.
 /datum/traitor_reputation_system/proc/grant_destabilizing_crystal(datum/antagonist/inteq_renegade/renegade)
 	var/mob/living/carbon/owner_mob = renegade.owner?.current
 	var/obj/item/destabilizing_crystal/crystal = new(get_turf(owner_mob))
@@ -1698,6 +1811,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	message_admins("WARNING: Player [key_name_admin(user)] activated The Last Mission.")
 	log_admin("Player [key_name(user)] activated The Last Mission.")
 	to_chat(user, span_warning("ВНИМАНИЕ: вы активировали последнюю миссию InteQ — «[final_mission.name]»."))
+	if(final_mission_type == "crystal")
+		grant_destabilizing_crystal(renegade)
 	return TRUE
 
 /datum/traitor_reputation_system/proc/update_threat_level()
@@ -1707,9 +1822,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 
 /datum/traitor_reputation_system/proc/has_perk(perk_name)
 	switch(perk_name)
-		if("agent_chat")
-			return FALSE
-		if("comms_blackout", "crew_recruit")
+		if("agent_chat", "comms_blackout", "crew_recruit")
 			return reputation >= 300
 		if("false_alert")
 			return reputation >= 600
@@ -2124,6 +2237,21 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(!owner || owner.owner?.current != user)
 		return FALSE
+	// Силовые заказы можно отменить: цель могла уйти, а слот занят до конца.
+	for(var/datum/traitor_reputation_contract/action_contract as anything in active_contracts)
+		if(action_contract.contract_id != contract_id || (action_contract.contract_type != "injure_zone" && action_contract.contract_type != "knock_out"))
+			continue
+		active_contracts -= action_contract
+		var/datum/action_tracker = action_contract.tracker_ref?.resolve()
+		if(action_tracker)
+			qdel(action_tracker)
+		action_contract.tracker_ref = null
+		qdel(action_contract)
+		next_action_contract = world.time + TRAITOR_REPUTATION_ACTION_CONTRACT_COOLDOWN
+		to_chat(user, span_notice("Силовой контракт отменён."))
+		if(owner.uplink)
+			SStgui.update_uis(owner.uplink)
+		return TRUE
 	for(var/datum/traitor_reputation_contract/contract as anything in active_contracts)
 		if(contract.contract_id != contract_id || (contract.contract_type != "item_retrieval" && contract.contract_type != "steal_item"))
 			continue
@@ -2734,6 +2862,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"contracts" = contracts,
 		"contract_pool" = contract_pool,
 		"reroll_ready" = world.time >= next_reroll,
+		"reroll_ready_in" = next_reroll > world.time ? round((next_reroll - world.time) / (1 SECONDS)) : 0,
 		"next_item_contract_in" = next_item_contract > world.time ? round((next_item_contract - world.time) / (1 SECONDS)) : 0,
 		"next_action_contract_in" = next_action_contract > world.time ? round((next_action_contract - world.time) / (1 SECONDS)) : 0,
 		"pvp_enabled" = pvp_events_enabled(),
@@ -3097,7 +3226,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			var/datum/job/user_job = SSjob.GetJob(human_user.mind?.assigned_role)
 			if(user_job && (ACCESS_SECURITY in user_job.access || ACCESS_FORENSICS_LOCKERS in user_job.access))
 				if(SSeconomy.record_work(ACCOUNT_SEC, WORK_SEC_CONTRABAND, 2, user, "Анализ улики InteQ"))
-					to_chat(user, span_notice("За анализ улики начислена премия."))
+					// record_work возвращает выплату отделу, а не личную премию: лимит в час может быть исчерпан.
+					to_chat(user, span_notice("За анализ улики начислена выплата отделу безопасности."))
 		
 		for(var/mob/living/carbon/human/sec_officer in GLOB.human_list)
 			if(sec_officer.stat == DEAD || !sec_officer.client || sec_officer == user)
@@ -3395,8 +3525,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 			system.active_contracts -= contract
 			contract.tracker_ref = null
 			qdel(contract)
+			// Назначаем следующую поставку с обычной паузой, но без награды за утрату.
+			if(system.next_item_contract_timer)
+				deltimer(system.next_item_contract_timer)
+			system.next_item_contract = world.time + TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN
+			system.next_item_contract_timer = addtimer(CALLBACK(system, PROC_REF(generate_next_item_contract)), TRAITOR_REPUTATION_CONTRACT_REROLL_COOLDOWN, TIMER_STOPPABLE)
 		if(owner_mob?.ckey == owner_ckey)
 			to_chat(owner_mob, span_warning("Груз не обнаружен в капсуле при возврате. Контракт снят без награды."))
+		if(owner?.uplink)
+			SStgui.update_uis(owner.uplink)
 		return
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
@@ -3603,7 +3740,6 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/mob/living/agent = agent_ref?.resolve()
 	var/obj/item/traitor_reputation_evidence/evidence = new(spawn_turf)
-	// ������� ����������� ����� ��� ������ ��������� � �� ��� �����.
 	if(system)
 		evidence.system_ref = WEAKREF(system)
 	if(agent)

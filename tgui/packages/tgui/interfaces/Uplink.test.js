@@ -54,6 +54,11 @@ test('досье показывает одну выпавшую последню
   fireEvent.click(screen.getByText('Последняя миссия'));
   expect(screen.getByText('Операция «Перехват»')).toBeTruthy();
   expect(screen.getByText('Не допустите эвакуации руководителей.')).toBeTruthy();
+  const actionsBeforeActivation = global.Byond.topic.mock.calls
+    .filter(([message]) => message.type === 'act/traitor_reputation_action')
+    .map(([message]) => JSON.parse(message.payload));
+  expect(actionsBeforeActivation).not.toContainEqual({ subaction: 'activate_final_mission' });
+  fireEvent.click(screen.getByText('Активировать испытание'));
   const activationActions = global.Byond.topic.mock.calls
     .filter(([message]) => message.type === 'act/traitor_reputation_action')
     .map(([message]) => JSON.parse(message.payload));
