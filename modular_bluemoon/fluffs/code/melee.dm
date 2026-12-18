@@ -12,8 +12,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/my_
 	вместо DONATE_ITEM_TOOLTIP_PARENT используйте DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK
 */
 
-// Электрическая плеть — персональный рескин BDSM-плети: рукоять и светящийся контур во включённом состоянии
-/obj/item/bdsm_whip/electric
+// Электрическая плеть — персональный рескин станбатона: рукоять и светящийся контур во включённом состоянии
+/obj/item/melee/baton/loaded/electric_whip
 	name = "electric whip"
 	desc = "При включении появляется электрическая плеть. Кто-то явно получает удовольствие от ролевой игры."
 	icon = 'modular_bluemoon/fluffs/icons/obj/energy_whip.dmi'
@@ -23,22 +23,12 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/my_
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/energy_whip_righthand.dmi'
 	// В icons/mob/clothing/belt.dmi нет стейтов energy_whip0/1, поэтому поясничный слой и suit storage берут спрайт отсюда
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/obj/energy_whip.dmi'
-	var/active = FALSE
-	var/energy_hitsound = 'modular_bluemoon/fluffs/sound/weapon/electric_whip_hit.ogg'
+	hit_sound = 'modular_bluemoon/fluffs/sound/weapon/electric_whip_hit.ogg'
 
-/obj/item/bdsm_whip/electric/attack_self(mob/user)
-	. = ..()
-	active = !active
-	icon_state = "energy_whip[active]"
+/obj/item/melee/baton/loaded/electric_whip/update_icon_state()
+	icon_state = turned_on ? "energy_whip1" : "energy_whip0"
 	item_state = icon_state
-	hitsound = active ? energy_hitsound : 'sound/weapons/whip.ogg'
-	to_chat(user, span_notice("Электрическая плеть [active ? "включается — между зубцами пробегает синяя дуга" : "выключается, остаётся только рукоять"]."))
-	playsound(user, active ? 'sound/weapons/saberon.ogg' : 'sound/weapons/saberoff.ogg', 35, TRUE)
-	update_icon()
-	var/mob/living/carbon/human/wearer = loc
-	if(istype(wearer))
-		wearer.update_inv_hands()
-DONATE_ITEM_TOOLTIP_PARENT(/obj/item/bdsm_whip/electric)
+DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/loaded/electric_whip)
 
 /obj/item/modkit/shigu_kit
 	name = "Butcher Knife Kit"
