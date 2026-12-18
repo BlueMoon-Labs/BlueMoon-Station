@@ -193,20 +193,28 @@ export function GhostMenu(props) {
                 <Box color="label">No ghost roles to choose from.</Box>
               )}
               <Stack wrap>
-                {data.notification_entries.map((entry) => (
-                  <Stack.Item key={entry.key}>
-                    <Button
-                      icon={entry.enabled ? 'bell' : 'bell-slash'}
-                      color={entry.enabled ? 'good' : 'bad'}
-                      tooltip={entry.desc}
-                      onClick={() =>
-                        act('toggle_notification', { key: entry.key })
-                      }
-                    >
-                      {entry.desc}
-                    </Button>
-                  </Stack.Item>
-                ))}
+                {data.notification_entries.map((entry) => {
+                  // The backend's `enabled` is membership in GLOB.poll_ignore,
+                  // i.e. notifications are being ignored. Show the opposite:
+                  // a bell means this role can still notify the ghost.
+                  const notifyOn = !entry.enabled;
+                  return (
+                    <Stack.Item key={entry.key}>
+                      <Button
+                        icon={notifyOn ? 'bell' : 'bell-slash'}
+                        color={notifyOn ? 'good' : 'bad'}
+                        tooltip={`${entry.desc} — notifications ${
+                          notifyOn ? 'on' : 'ignored'
+                        }`}
+                        onClick={() =>
+                          act('toggle_notification', { key: entry.key })
+                        }
+                      >
+                        {entry.desc}
+                      </Button>
+                    </Stack.Item>
+                  );
+                })}
               </Stack>
             </Section>
           </Stack.Item>

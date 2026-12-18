@@ -148,10 +148,11 @@ GLOBAL_LIST_INIT(ghost_lightings, list(
 		return
 	switch(action)
 		if("mafia")
-			if(!GLOB.mafia_game)
-				create_mafia_game()
-			else
-				to_chat(dead_user, span_notice("A mafia game is already running."))
+			// The signup proc owns the whole flow: it creates a controller when
+			// none exists and opens that controller's registration window either
+			// way. An existing controller is a reason to open its signup, not a
+			// reason to refuse the click.
+			dead_user.mafia_signup()
 			return TRUE
 		if("deathmatch")
 			open_deathmatch_browser(dead_user)

@@ -46,7 +46,7 @@ type PanelData = {
   lobbies?: LobbyRow[];
   can_create_lobby: BooleanLike;
   in_lobby: BooleanLike;
-  lobby_map: string;
+  lobby_id: string;
   lobby_name: string;
   lobby_running: BooleanLike;
   lobby_is_host: BooleanLike;
@@ -55,9 +55,10 @@ type PanelData = {
   modes?: ModeRow[];
 };
 
-// [map, display name, description, host, running, players, spectators, max, min,
-//  joinable, free to join something, stake M$]
+// [lobby id, map, display name, description, host, running, players, spectators,
+//  max, min, joinable, free to join something, stake M$]
 type LobbyRow = [
+  string,
   string,
   string,
   string,
@@ -75,16 +76,19 @@ type LobbyRow = [
 // [name, display name, description, min players, max players]
 type ModeRow = [string, string, string, number, number];
 
-const MAP = 0;
-const DISPLAY_NAME = 1;
-const HOST = 3;
-const RUNNING = 4;
-const PLAYERS = 5;
-const SPECTATORS = 6;
-const MAX = 7;
-const JOINABLE = 9;
-const FREE_TO_JOIN = 10;
-const STAKE = 11;
+const LOBBY_ID = 0;
+const MAP = 1;
+const DISPLAY_NAME = 2;
+const DESCRIPTION = 3;
+const HOST = 4;
+const RUNNING = 5;
+const PLAYERS = 6;
+const SPECTATORS = 7;
+const MAX = 8;
+const MIN = 9;
+const JOINABLE = 10;
+const FREE_TO_JOIN = 11;
+const STAKE = 12;
 
 const MODE_NAME = 0;
 const MODE_DISPLAY = 1;
@@ -270,7 +274,7 @@ function LobbyPane(props) {
         )}
 
         {lobbies.map((lobby, index) => (
-          <LobbyDisplay key={lobby[MAP] || index} lobby={lobby} />
+          <LobbyDisplay key={lobby[LOBBY_ID] || index} lobby={lobby} />
         ))}
       </Table>
     </Section>
@@ -280,13 +284,13 @@ function LobbyPane(props) {
 function LobbyDisplay(props) {
   const { act, data } = useBackend<PanelData>();
   const { lobby } = props;
-  const { in_lobby, lobby_map, your_balance = 0 } = data;
+  const { in_lobby, lobby_id, your_balance = 0 } = data;
 
-  const map = lobby[MAP];
+  const lobbyId = lobby[LOBBY_ID];
   // Already in this one: the button becomes View rather than being greyed out,
   // because "I am in this game" and "there is a game I could join" are different
   // questions and the panel has to answer both.
-  const isThis = lobby_map === map;
+  const isThis = !!lobby_id && lobby_id === lobbyId;
   const blocked = !!in_lobby && !isThis;
   // A competitive lobby costs stake M$ to enter. The server does the real check on
   // join; this just tells the player why the button is dead before they click.
@@ -305,7 +309,7 @@ function LobbyDisplay(props) {
         color="average"
         width="100%"
         textAlign="center"
-        onClick={() => act('view_lobby', { map })}
+        onClick={() => act('view_lobby', { id: lobbyId })}
       >
         View
       </Button>
@@ -326,7 +330,7 @@ function LobbyDisplay(props) {
           color="average"
           width="100%"
           textAlign="center"
-          onClick={() => act('spectate_lobby', { map })}
+          onClick={() => act('spectate_lobby', { id: lobbyId })}
         >
           Spectate
         </Button>
@@ -339,7 +343,7 @@ function LobbyDisplay(props) {
           color="good"
           width="100%"
           textAlign="center"
-          onClick={() => act('join_lobby', { map })}
+          onClick={() => act('join_lobby', { id: lobbyId })}
         >
           Join
         </Button>
@@ -347,7 +351,7 @@ function LobbyDisplay(props) {
           color="average"
           width="100%"
           textAlign="center"
-          onClick={() => act('spectate_lobby', { map })}
+          onClick={() => act('spectate_lobby', { id: lobbyId })}
         >
           Spectate
         </Button>
@@ -361,7 +365,7 @@ function LobbyDisplay(props) {
           width="100%"
           textAlign="center"
           disabled
-          onClick={() => act('join_lobby', { map })}
+          onClick={() => act('join_lobby', { id: lobbyId })}
         >
           {lobby[RUNNING] ? 'Started' : 'Full'}
         </Button>
@@ -369,7 +373,7 @@ function LobbyDisplay(props) {
           color="average"
           width="100%"
           textAlign="center"
-          onClick={() => act('spectate_lobby', { map })}
+          onClick={() => act('spectate_lobby', { id: lobbyId })}
         >
           Spectate
         </Button>
@@ -382,7 +386,7 @@ function LobbyDisplay(props) {
         width="100%"
         textAlign="center"
         disabled
-        onClick={() => act('view_lobby', { map })}
+        onClick={() => act('view_lobby', { id: lobbyId })}
       >
         In a game
       </Button>

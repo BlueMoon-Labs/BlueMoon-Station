@@ -23,10 +23,9 @@ export function MinigamesMenu(props) {
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                disabled={!!data.mafia_running}
                 tooltip={
                   data.mafia_running
-                    ? 'A mafia game is already running.'
+                    ? 'A game is running — open its signup to join or watch.'
                     : 'Start or join a game of Mafia.'
                 }
                 onClick={() => act('mafia')}

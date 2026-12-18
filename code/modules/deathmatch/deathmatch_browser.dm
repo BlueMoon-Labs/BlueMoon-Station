@@ -117,6 +117,9 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
  * wants to look at, and the Join button on that row greys itself out through
  * `joinable` rather than by the row being quietly missing.
  *
+ * Row 0 is the lobby instance ID, not the map: Join/Spectate/View and the React
+ * key all use it, while the map name is only what create_lobby takes.
+ *
  * Rows are plain lists built with UNTYPED_LIST_ADD, so the top level has to be an
  * assignment - the macro is `list += ...` and would wrap the whole thing. The index
  * constants in DeathmatchPanel.tsx are the contract; if this row is reordered, they
@@ -134,6 +137,7 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 		if(QDELETED(lobby) || lobby.is_finished())
 			continue
 		var/list/row = list()
+		UNTYPED_LIST_ADD(row, lobby.instance_id)
 		UNTYPED_LIST_ADD(row, lobby.template?.name)
 		UNTYPED_LIST_ADD(row, lobby.template?.display_name)
 		UNTYPED_LIST_ADD(row, lobby.template?.description)
@@ -159,7 +163,7 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 	data["lobbies"] = get_deathmatch_lobby_rows(user)
 	var/datum/deathmatch_lobby/mine = get_deathmatch_lobby_of(user?.ckey)
 	data["in_lobby"] = !isnull(mine)
-	data["lobby_map"] = mine?.template?.name
+	data["lobby_id"] = mine?.instance_id
 	data["lobby_name"] = mine?.template?.display_name
 	data["lobby_running"] = mine?.state == DM_LOBBY_RUNNING
 	data["lobby_is_host"] = mine?.is_host(user?.ckey) || FALSE
@@ -195,7 +199,10 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 /proc/handle_deathmatch_browser_act(list/notices, action, list/params, mob/user)
 	switch(action)
 		if("join_lobby")
-			var/datum/deathmatch_lobby/lobby = get_deathmatch_lobby_of_mode(params["map"])
+			if(!isnull(get_deathmatch_lobby_of(user?.ckey)))
+				deathmatch_browser_feedback(notices, user, span_warning("You are already in a deathmatch lobby."))
+				return TRUE
+			var/datum/deathmatch_lobby/lobby = get_deathmatch_lobby_by_id(params["id"])
 			if(isnull(lobby))
 				deathmatch_browser_feedback(notices, user, span_warning("That lobby is gone."))
 				return TRUE
@@ -208,10 +215,10 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 				deathmatch_browser_feedback(notices, user, span_warning("[lobby.template.display_name] would not take you. The chat says why."))
 			return TRUE
 		if("spectate_lobby")
-			// Any lobby for the mode, waiting or running: watching a game that has
-			// already started is the normal thing to want, and get_deathmatch_lobby_of_mode()
-			// only reports the ones still recruiting.
-			var/datum/deathmatch_lobby/lobby = get_open_deathmatch_lobby(params["map"])
+			// Any lobby with this ID, waiting or running: watching a game that has
+			// already started is the normal thing to want, and the join-only lookup
+			// refuses one that is already recruiting but full or running.
+			var/datum/deathmatch_lobby/lobby = get_deathmatch_lobby_by_any_id(params["id"])
 			if(isnull(lobby))
 				deathmatch_browser_feedback(notices, user, span_warning("That lobby is gone."))
 				return TRUE
@@ -227,7 +234,7 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 			// Looking does not join. The lobby window opens on the roster, and its state
 			// proc closes it again for anybody not at the table, so "View" on somebody
 			// else's game shows a roster for as long as the window is open and no longer.
-			var/datum/deathmatch_lobby/lobby = get_open_deathmatch_lobby(params["map"])
+			var/datum/deathmatch_lobby/lobby = get_deathmatch_lobby_by_any_id(params["id"])
 			if(isnull(lobby))
 				deathmatch_browser_feedback(notices, user, span_warning("That lobby is gone."))
 				return TRUE

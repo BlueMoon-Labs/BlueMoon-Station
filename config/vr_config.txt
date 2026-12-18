@@ -12,4 +12,6 @@
 #_maps/RandomZLevels/VR/snowdin_VR.dmm
 #_maps/RandomZLevels/VR/syndicate_trainer.dmm
 
-#Старые VR-арены удалены. Новые minigame-карты (детматч-арена) добавляются здесь же.
+#Deathmatch arenas are not VR z-levels and do not belong in this list.
+#Register them as /datum/map_template/deathmatch subtypes with a mappath in
+#code/modules/deathmatch/deathmatch_maps.dm; they are loaded on demand by the arena.

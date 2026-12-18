@@ -235,8 +235,9 @@
 		return found
 	for(var/datum/turf_reservation/reserved as anything in reservations)
 		for(var/turf/arena_turf as anything in reserved.reserved_turfs)
-			for(var/mob/living/mob_in_arena in arena_turf)
-				found += mob_in_arena
+			for(var/mob/living/mob_in_arena in arena_turf.GetAllContents())
+				if(!(mob_in_arena in found))
+					found += mob_in_arena
 	return found
 
 /**

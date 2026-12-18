@@ -16,9 +16,20 @@
  *
  * Always use this instead of touching GLOB.deathmatch_maps directly.
  */
+// Single-owner init state for the template catalog. Prevents publishing a
+// partial list to concurrent callers; reset on failure so a later call can retry.
+GLOBAL_VAR_INIT(deathmatch_maps_init_state, 0) // 0 = not started, 1 = building, 2 = ready
+
 /proc/get_deathmatch_templates()
-	if(length(GLOB.deathmatch_maps))
+	if(GLOB.deathmatch_maps_init_state == 2 && length(GLOB.deathmatch_maps))
 		return GLOB.deathmatch_maps
+	// Another caller owns the build. Never hand out the half-filled list it is
+	// working on; let it publish the complete catalog when it is done.
+	if(GLOB.deathmatch_maps_init_state == 1)
+		return list()
+	GLOB.deathmatch_maps_init_state = 1
+	var/list/built = list()
+	var/ok = TRUE
 	for(var/item in subtypesof(/datum/map_template/deathmatch))
 		var/datum/map_template/deathmatch/arena_type = item
 		if(!(initial(arena_type.mappath)))
@@ -32,6 +43,18 @@
 		var/datum/map_template/deathmatch/arena_map = new arena_type()
 		if(isnull(arena_map))
 			log_game("Deathmatch: could not instantiate the arena map [item].")
+			ok = FALSE
+			continue
+		built += arena_map
+	if(!ok)
+		// Any failure means an incomplete catalog. Publish nothing and let a
+		// later request build the whole thing again.
+		GLOB.deathmatch_maps = list()
+		GLOB.deathmatch_maps_init_state = 0
+		return GLOB.deathmatch_maps
+	// Publish atomically (assign full list) only after a complete build.
+	GLOB.deathmatch_maps = built
+	GLOB.deathmatch_maps_init_state = 2
 	return GLOB.deathmatch_maps
 
 /**
@@ -187,10 +210,9 @@
 
 /datum/map_template/deathmatch/New(path = null, rename = null, cache = FALSE)
 	. = ..()
-	// Guarded because get_deathmatch_templates() can be reached from several
-	// places at once, and a second copy would be a second map to keep in sync.
-	if(!(src in GLOB.deathmatch_maps))
-		LAZYADD(GLOB.deathmatch_maps, src)
+	// Registration belongs to get_deathmatch_templates(), which builds the whole
+	// catalog locally and publishes it in one assignment. Adding each instance here
+	// would expose a partial list to callers arriving mid-build.
 
 /datum/map_template/deathmatch/secu_ring
 	name = "Deathmatch - SecuRing"

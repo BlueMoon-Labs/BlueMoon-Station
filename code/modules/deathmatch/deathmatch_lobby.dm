@@ -57,8 +57,18 @@
 	/// The stake this fighter actually paid, captured at join time so a refund
 	/// after the host changes the lobby stake still returns the right amount.
 	var/paid_stake = 0
+	/// TRUE if this session raised keep_while_keyless on the player's real
+	/// observer body so the ghost is not qdel'd during key transfer. Cleared on
+	/// every exit path (successful return, failed connect, seating exception).
+	var/kept_ghost_while_keyless = FALSE
+	/// Lobby-local identifier for host actions (not a ckey). Stable for this
+	/// player datum within the lobby.
+	var/id
 
 /datum/deathmatch_lobby
+	/// Lobby instance ID, used by the browser and every host action. Two lobbies
+	/// on the same arena must stay addressable separately.
+	var/instance_id
 	/// ckey of the player who opened this lobby. Key into GLOB.deathmatch_lobbies.
 	var/host_key
 	/// The host's real mob, so start() does not have to find them again.
@@ -86,6 +96,9 @@
 	/// Total metadollars currently in the pot (sum of all paid stakes).
 	/// Reset to 0 once the pot is paid out or refunded.
 	var/pot = 0
+	/// Actual paid stakes, keyed by ckey, independent of the players list so
+	/// dead/removed fighters are still refunded or accounted for on settlement.
+	var/list/stake_ledger = list()
 	/// Minimum / maximum stake the host may set. Step is 5 M$.
 	var/static/const/DM_MIN_STAKE = 10
 	var/static/const/DM_MAX_STAKE = 1000
@@ -98,6 +111,7 @@
 	// through SStgui.get_open_ui(user, src), which is keyed on both.
 
 /datum/deathmatch_lobby/New(datum/map_template/deathmatch/map, mob/host, loadout = null)
+	src.instance_id = "[REF(src)]"
 	src.template = map
 	src.loadout = loadout || map?.loadout
 	src.arena = new(map)
@@ -170,8 +184,8 @@
 			continue
 		if(!isnull(player.vr_body) && !QDELETED(player.vr_body))
 			return player.vr_body.name
-		return player.display_name || host_key
-	return host_key || "unknown"
+		return player.display_name || "the host"
+	return "the host"
 
 /**
  * Opens the lobby: registers it, seats the host as its first player and tells
@@ -330,8 +344,14 @@
 			to_chat(real_body, span_danger("Entry to [template.display_name] costs [stake] M$. You have [balance] M$."))
 			return FALSE
 		SSmetadollars.metadollar_adjust(-stake, player_key, real_body.key)
+		// The adjust proc has no return value; a failed read means no debit
+		// happened, and a player must not be seated as having paid.
+		if(SSmetadollars.get_metadollars(player_key) != balance - stake)
+			to_chat(real_body, span_danger("Could not take the entry stake. Please try again."))
+			return FALSE
 
 	var/datum/deathmatch_player/player = new()
+	player.id = "[REF(player)]"
 	player.ckey = player_key
 	player.real_body = real_body
 	player.is_host = is_host
@@ -340,10 +360,11 @@
 	player.paid_stake = player.bet_paid ? stake : 0
 	if(player.bet_paid)
 		pot += stake
+		stake_ledger[player.ckey] = player.paid_stake
 	// NULL means "whatever the mode came with", resolved here so the TGUI can
 	// show the player what they will actually spawn with.
 	player.loadout = loadout || src.loadout
-	player.display_name = (real_body.real_name || real_body.name) || player_key || "Guest"
+	player.display_name = (real_body.real_name || real_body.name) || "Guest"
 	players += player
 
 	if(observe)
@@ -425,11 +446,11 @@
 		log_game("Deathmatch: [to_string()] could not seat [player.ckey]: arena is not loaded.")
 		to_chat(real_body, span_danger("The arena is not loaded."))
 		return FALSE
-	// Observers arrive as ghosts, usually, and are simply walked into the arena.
-	// No mind transfer and no avatar means nothing here that can strand a ckey on
-	// a body about to be deleted, and nothing for evict_body() to give back - only
-	// the landmark, which is handled on the shared path below.
-	if(player.is_observer)
+	// Observers: ghosts can be walked into the arena directly (no mind transfer,
+	// no avatar) since moving a ghost body is safe. Living players must NOT have
+	// their real body forceMoved; they get a separate VR observer avatar instead,
+	// so they return through the normal VR quit path.
+	if(player.is_observer && isobserver(real_body))
 		// Claimed once: get_spawn_point() reserves the landmark it returns, so
 		// calling it twice for the same player would strand two.
 		var/obj/effect/landmark/deathmatch_player_spawn/observe_landmark = arena.get_spawn_point()
@@ -498,25 +519,41 @@
 		if(isobserver(real_body))
 			var/mob/dead/observer/ghost_body = real_body
 			ghost_body.keep_while_keyless = TRUE
+			player.kept_ghost_while_keyless = TRUE
 		if(!VR.connect(real_body))
 			log_game("Deathmatch: [to_string()] could not seat [player.ckey]: virtual_reality.connect() refused.")
 			// quit(cleanup = TRUE) hands the half finished session back before
 			// deleting the body, so the ckey is not left on a mob about to be qdel'd.
 			VR.quit(FALSE, TRUE)
 			QDEL_NULL(vr_body)
-			if(isobserver(real_body))
+			if(player.kept_ghost_while_keyless && isobserver(real_body))
 				var/mob/dead/observer/ghost_body = real_body
 				ghost_body.keep_while_keyless = FALSE
+				player.kept_ghost_while_keyless = FALSE
 			to_chat(real_body, span_danger("Transfer to [template.display_name] failed."))
 			return FALSE
 	catch(var/exception/seating_error)
 		log_game("Deathmatch: [to_string()] could not seat [player.ckey]: runtime while seating them - [seating_error.name] / [seating_error.desc]")
+		if(player.kept_ghost_while_keyless)
+			var/mob/real = player.real_body
+			if(isobserver(real))
+				var/mob/dead/observer/ghost_body = real
+				ghost_body.keep_while_keyless = FALSE
+			player.kept_ghost_while_keyless = FALSE
 		if(!isnull(vr_body) && !QDELETED(vr_body))
 			QDEL_NULL(vr_body)
 		to_chat(real_body, span_danger("An error stopped you being put into [template.display_name]. Tell an admin."))
 		return FALSE
 
 	player.vr_body = vr_body
+	if(player.is_observer)
+		// Living observer gets a separate VR observer body (not their real body).
+		// Make it non-combat and mobile for spectating.
+		vr_body.status_flags |= GODMODE
+		ADD_TRAIT(vr_body, TRAIT_NO_MIDROUND_ANTAG, VIRTUAL_REALITY_TRAIT)
+		vr_body.name = "[player.display_name] (Observer)"
+		to_chat(vr_body, span_notice("The game is running with [combatant_count()] fighter(s). You are watching."))
+		return TRUE
 	// Per-player modifiers, applied once the body is real so that a body which
 	// failed to build is not left carrying a health change nobody can see. A
 	// modifier that throws here is logged and skipped rather than taking the game
@@ -549,6 +586,7 @@
 	if(player.ckey)
 		SSmetadollars.metadollar_adjust(player.paid_stake, player.ckey, player.real_body?.key)
 		to_chat(player.real_body, span_notice("Your [player.paid_stake] M$ entry stake has been refunded."))
+		stake_ledger -= player.ckey
 	pot = max(0, pot - player.paid_stake)
 	player.bet_paid = FALSE
 	player.paid_stake = 0
@@ -605,27 +643,38 @@
 		return FALSE
 	var/mob/living/vr_body = player.vr_body
 	player.vr_body = null
+	// Remember whether the lobby actually placed this observer ghost in the arena
+	// (no VR body, real ghost body was forceMoved in). Only in that case may we
+	// move real_body back. Never forceMove a living real_body.
+	var/placed_observer = player.is_observer && !isnull(player.spawn_landmark) && isnull(vr_body) && isobserver(player.real_body)
 	// Handed back before the qdel() so a player leaving mid game does not keep
 	// their landmark claimed against the people still arriving.
 	if(!isnull(arena))
 		arena.release_spawn_point(player.spawn_landmark)
 		player.spawn_landmark = null
-	// Observers are parked inside the arena with nothing but the mob they walked
-	// in on, so they have to be walked back out: end_lobby() unloads the map right
+	// Observers the lobby placed (ghost body walked in) are parked inside the
+	// arena, so they have to be walked back out: end_lobby() unloads the map right
 	// after this, and whatever is standing on it when that happens goes with it.
-	if(player.is_observer && !isnull(player.real_body) && !QDELETED(player.real_body))
+	// Never forceMove a living real_body here.
+	if(placed_observer && !isnull(player.real_body) && !QDELETED(player.real_body))
 		var/turf/safe_turf = get_deathmatch_return_turf()
 		if(!isnull(safe_turf))
 			player.real_body.forceMove(safe_turf)
+		if(!isnull(message))
+			to_chat(player.real_body, span_notice(message))
+		if(player.kept_ghost_while_keyless)
+			var/mob/dead/observer/ghost_body2 = player.real_body
+			ghost_body2.keep_while_keyless = FALSE
+			player.kept_ghost_while_keyless = FALSE
 		return TRUE
 	if(isnull(vr_body) || QDELETED(vr_body))
-		// Even without a VR body, if the real body is an observer, park it at the
-		// station ghost spawn so it does not linger wherever the player happened
-		// to be when the game was torn down.
-		if(!isnull(player.real_body) && !QDELETED(player.real_body) && isobserver(player.real_body))
-			var/turf/safe_turf = get_deathmatch_return_turf()
-			if(!isnull(safe_turf))
-				player.real_body.forceMove(safe_turf)
+		// No VR body to return through. If the lobby previously raised the
+		// keep_while_keyless guard on a ghost real body, clear it now so we never
+		// leak the flag on any exit path.
+		if(player.kept_ghost_while_keyless && isobserver(player.real_body))
+			var/mob/dead/observer/ghost_body = player.real_body
+			ghost_body.keep_while_keyless = FALSE
+		player.kept_ghost_while_keyless = FALSE
 		return FALSE
 
 	var/datum/component/virtual_reality/VR = vr_body.GetComponent(/datum/component/virtual_reality)
@@ -633,17 +682,21 @@
 		VR.quit(FALSE, FALSE)
 		if(!isnull(message) && !isnull(player.real_body))
 			to_chat(player.real_body, span_notice(message))
-		// Fighters who died mid-match are back in their real body by now, which is
-		// an observer. Park it at the station ghost spawn instead of wherever it
-		// was before the game started, and lift the deletion guard spawn_player()
-		// put up for the session: the ghost is a real body again the moment its
-		// key comes back, and should live and die as any other ghost would.
-		if(!isnull(player.real_body) && !QDELETED(player.real_body) && isobserver(player.real_body))
-			var/mob/dead/observer/ghost_body = player.real_body
-			ghost_body.keep_while_keyless = FALSE
-			var/turf/safe_turf = get_deathmatch_return_turf()
-			if(!isnull(safe_turf))
-				player.real_body.forceMove(safe_turf)
+	else
+		// No VR component: we still must not leak keep_while_keyless on the
+		// ghost, and we still need to deliver the message.
+		if(!isnull(message) && !isnull(player.real_body))
+			to_chat(player.real_body, span_notice(message))
+	// Fighters who died mid-match are back in their real body by now, which is
+	// an observer. Lift the deletion guard the session raised for the ghost,
+	// regardless of VR component presence/state, so no exit path leaks it.
+	if(player.kept_ghost_while_keyless && isobserver(player.real_body))
+		var/mob/dead/observer/ghost_body = player.real_body
+		ghost_body.keep_while_keyless = FALSE
+		var/turf/safe_turf = get_deathmatch_return_turf()
+		if(!isnull(safe_turf))
+			player.real_body.forceMove(safe_turf)
+	player.kept_ghost_while_keyless = FALSE
 	qdel(vr_body)
 	return TRUE
 
@@ -662,6 +715,16 @@
 /datum/deathmatch_lobby/proc/reap_bodies()
 	if(is_finished())
 		return
+	// WAITING/LOADING: no arena bodies yet, but participants may have disconnected.
+	// Check client presence by stored ckey and remove them through the normal path
+	// so waiting fighters get their stake refunded and a host leaving ends the lobby.
+	if(state == DM_LOBBY_WAITING || state == DM_LOBBY_LOADING)
+		for(var/datum/deathmatch_player/player as anything in players.Copy())
+			if(isnull(player))
+				continue
+			var/client/C = player.ckey ? GLOB.directory[player.ckey] : null
+			if(isnull(C))
+				remove_player(player, "you disconnected")
 	// Players on the waiting roster have no arena body yet, so there is nothing
 	// to sweep: only a running game leaves husks behind.
 	if(state == DM_LOBBY_RUNNING)
@@ -670,8 +733,10 @@
 			// All that can happen to one is their client leaving, which is the same
 			// thing that would be swept for a fighter.
 			if(player.is_observer)
-				if(isnull(player.real_body) || QDELETED(player.real_body) || !player.real_body.key)
+				var/client/C = player.ckey ? GLOB.directory[player.ckey] : null
+				if(isnull(player.real_body) || QDELETED(player.real_body) || isnull(C))
 					players -= player
+					evict_body(player)
 				continue
 			var/mob/living/vr_body = player.vr_body
 			if(isnull(vr_body) || QDELETED(vr_body))
@@ -687,10 +752,8 @@
 				players -= player
 				evict_body(player, "You left [template.display_name].")
 				continue
-	// Everybody is gone, host included. reap_bodies() strips players straight out
-	// of the list instead of going through remove_player(), so the host leaving
-	// never reaches that proc's end_lobby(), and the game would sit in
-	// GLOB.deathmatch_lobbies forever, locking the host out of starting the next.
+	// Everybody is gone, host included. reap_bodies() may strip players out of the
+	// list directly in running state, so ensure an empty lobby still ends.
 	if(!players.len)
 		end_lobby(reason = "everybody left")
 		return
@@ -735,13 +798,13 @@
 /datum/deathmatch_lobby/proc/announce_start()
 	priority_announce("[template.display_name] has begun with [player_count()] player(s)!", "Deathmatch")
 
-/// A player's name for a chat message: their character name, their ckey, or a
-/// marker, in that order. A dead or disconnected player has no arena body left to
-/// read a name off, so this never depends on one.
+/// A player's name for a public chat message: their picked character name or a
+/// marker. Ckeys are deliberately never broadcast here; a dead or disconnected
+/// player has no arena body left to read a name off either.
 /datum/deathmatch_lobby/proc/winner_name(datum/deathmatch_player/player)
 	if(isnull(player))
 		return "somebody"
-	return player.display_name || player.ckey || "somebody"
+	return player.display_name || "somebody"
 
 /**
  * The last one standing.
@@ -768,6 +831,10 @@
 	if(pot > 0)
 		var/payout = pot
 		pot = 0
+		stake_ledger = list()
+		for(var/datum/deathmatch_player/player as anything in players)
+			player.bet_paid = FALSE
+			player.paid_stake = 0
 		if(winner.ckey)
 			SSmetadollars.metadollar_adjust(payout, winner.ckey, winner.real_body?.key)
 			to_chat(world, span_boldnotice("[who] takes the [payout] M$ pot!"))
@@ -775,22 +842,32 @@
 			to_chat(world, span_boldnotice("The [payout] M$ pot evaporated: the winner has no ckey."))
 
 /**
- * Refunds every fighter who is still holding a paid stake.
+ * Refunds every paid stake recorded in the ledger.
  *
  * Used when a game ends with no winner and when the host changes the stake.
- * Already-dead fighters were reaped out of the players list before this runs,
- * so their stake stays in the pot and is not refunded here: they died, the
- * remaining players are playing for it.
+ * The ledger is independent of the players list so removed/dead fighters are
+ * refunded too (their stake was already paid in).
  */
 /datum/deathmatch_lobby/proc/refund_all_bets()
-	if(pot <= 0)
+	if(!length(stake_ledger) && pot <= 0)
 		return
 	var/refunded = 0
-	for(var/datum/deathmatch_player/player as anything in players)
-		if(!player.bet_paid || player.paid_stake <= 0)
+	for(var/ckey_key as anything in stake_ledger)
+		var/amount = stake_ledger[ckey_key]
+		if(amount <= 0)
 			continue
-		refund_bet(player)
+		SSmetadollars.metadollar_adjust(amount, ckey_key)
 		refunded++
+		// notify if player record still exists
+		for(var/datum/deathmatch_player/player as anything in players)
+			if(player?.ckey == ckey_key && !isnull(player.real_body))
+				to_chat(player.real_body, span_notice("Your [amount] M$ entry stake has been refunded."))
+				break
+	for(var/datum/deathmatch_player/player as anything in players)
+		player.bet_paid = FALSE
+		player.paid_stake = 0
+	stake_ledger = list()
+	pot = 0
 	if(refunded)
 		to_chat(world, span_notice("The [refunded] entry stake(s) for [template.display_name] have been refunded."))
 
@@ -848,7 +925,7 @@
 	if(lobby.host_key != ckey)
 		to_chat(src, span_danger("Only the host can end this game."))
 		return
-	to_chat(world, span_boldnotice("[lobby.template.display_name] was ended early by [ckey]."))
+	to_chat(world, span_boldnotice("[lobby.template.display_name] was ended early by the host."))
 	lobby.end_lobby(reason = "the host ended the game")
 
 /// Getting out of a game without waiting for the host to end it.
@@ -917,9 +994,8 @@
 		return null
 	return lobby
 
-/// The open lobby for a mode, if somebody is already recruiting for it. This is
-/// what lets the second person through the door join the first person's game
-/// instead of opening a rival lobby for the same map.
+/// The open lobby recruiting for a map. Only create_lobby uses this: a map name
+/// is not a lobby identity once two games on the same arena can coexist.
 /proc/get_deathmatch_lobby_of_mode(mode)
 	if(!mode)
 		return null
@@ -933,17 +1009,33 @@
 			return lobby
 	return null
 
+/// The open lobby with this instance ID, if it is still recruiting. This is
+/// what lets the second person through the door join the first person's game
+/// instead of opening a rival lobby. Addressing it by ID rather than by map name
+/// keeps two games on the same arena separate.
+/proc/get_deathmatch_lobby_by_id(id)
+	if(!id)
+		return null
+	for(var/lobby_ref as anything in GLOB.deathmatch_lobbies)
+		if(!istype(lobby_ref, /datum/deathmatch_lobby))
+			continue
+		var/datum/deathmatch_lobby/lobby = lobby_ref
+		if(QDELETED(lobby) || lobby.state != DM_LOBBY_WAITING || lobby.is_full())
+			continue
+		if(lobby.instance_id == id)
+			return lobby
+	return null
+
 /**
  * Any open lobby for a mode, running or not.
  *
- * get_deathmatch_lobby_of_mode() only reports lobbies that are still recruiting, so
- * it is the right one for Join and for "somebody is already opening this" - a full
- * or running game must not be walked into by accident. The browser's View button
- * wants the opposite: a running game's roster is the most interesting thing on the
- * panel, and joining it is a separate button that says so.
+ * get_deathmatch_lobby_by_id() only reports lobbies that are still recruiting, so
+ * it is the right one for Join - a full or running game must not be walked into by
+ * accident. The browser's View button wants the opposite: a running game's roster
+ * is the most interesting thing on the panel, and joining it is a separate button.
  */
-/proc/get_open_deathmatch_lobby(mode)
-	if(!mode)
+/proc/get_deathmatch_lobby_by_any_id(id)
+	if(!id)
 		return null
 	for(var/lobby_ref as anything in GLOB.deathmatch_lobbies)
 		if(!istype(lobby_ref, /datum/deathmatch_lobby))
@@ -951,7 +1043,7 @@
 		var/datum/deathmatch_lobby/lobby = lobby_ref
 		if(QDELETED(lobby) || lobby.is_finished())
 			continue
-		if(lobby.template?.name == mode)
+		if(lobby.instance_id == id)
 			return lobby
 	return null
 
@@ -1034,13 +1126,11 @@
 /proc/close_sleeper_panels(mob/user)
 	if(isnull(user))
 		return
-	// Standing next to a machine. A fixed radius, because that is what they can click
-	// one from. Not a restriction on joining - only on which of the two browser
-	// windows is the one in front of them.
-	for(var/atom/A as anything in view(7, user))
-		if(istype(A, /obj/machinery/vr_sleeper))
-			A.ui_close(user)
-			break
+	// Close the specific sleeper TGUI this user has open (not the first sleeper in
+	// view, which may belong to someone else / be a different machine).
+	for(var/datum/tgui/ui as anything in SStgui.open_uis.Copy())
+		if(ui.user == user && istype(ui.src_object, /obj/machinery/vr_sleeper))
+			ui.close(can_be_suspended = FALSE)
 	var/datum/tgui/browser_ui = SStgui.get_open_ui(user, GLOB.deathmatch_browser)
 	if(!isnull(browser_ui))
 		browser_ui.close(can_be_suspended = FALSE)
@@ -1056,6 +1146,15 @@
 		return null
 	for(var/datum/deathmatch_player/player as anything in players)
 		if(player?.ckey == ckey)
+			return player
+	return null
+
+/// Resolve a player by lobby-local id (used for host actions from UI).
+/datum/deathmatch_lobby/proc/player_by_id(id)
+	if(!id)
+		return null
+	for(var/datum/deathmatch_player/player as anything in players)
+		if(player?.id == id)
 			return player
 	return null
 
@@ -1283,6 +1382,17 @@
 		return FALSE
 	selected_modifiers -= modifier_type
 	modifier.on_unselect(src)
+	// If any_loadout was disabled, some players may now hold a kit not allowed
+	// by the current map. Revalidate and fall back to the map default.
+	if(modifier_type == /datum/deathmatch_modifier/any_loadout)
+		var/list/allowed = available_loadouts()
+		for(var/datum/deathmatch_player/player as anything in players)
+			if(isnull(player) || (player.loadout in allowed) || isnull(player.loadout))
+				continue
+			var/rejected = player.loadout
+			player.loadout = loadout
+			if(!player.is_observer && !isnull(player.real_body) && !QDELETED(player.real_body))
+				to_chat(player.real_body, span_notice("[template.display_name] does not allow [loadout_name(rejected)] now, so you are on the default."))
 	return TRUE
 
 /// Why the Start button is disabled, in words the host can act on. Empty means it
@@ -1391,7 +1501,7 @@
 	var/list/rows = list()
 	for(var/datum/deathmatch_player/player as anything in players)
 		var/list/row = list()
-		UNTYPED_LIST_ADD(row, player.ckey)
+		UNTYPED_LIST_ADD(row, player.id) // lobby-local id, not ckey
 		UNTYPED_LIST_ADD(row, player.display_name)
 		UNTYPED_LIST_ADD(row, player.is_host)
 		UNTYPED_LIST_ADD(row, player.is_ready)
@@ -1485,7 +1595,7 @@
 			// this one must not be reachable by anybody who is not the host.
 			if(!hosting || state != DM_LOBBY_WAITING)
 				return FALSE
-			var/datum/deathmatch_player/target = player_of(params["ckey"])
+			var/datum/deathmatch_player/target = player_by_id(params["id"])
 			if(isnull(target) || target.is_host)
 				return FALSE
 			set_observer(target, !target.is_observer)
@@ -1504,12 +1614,12 @@
 			end_lobby(reason = "the host ended the game")
 
 		if("kick_player")
-			kick_player(player_of(params["ckey"]), your_ckey)
+			kick_player(player_by_id(params["id"]), your_ckey)
 
 		if("transfer_host")
 			if(!hosting)
 				return FALSE
-			transfer_host(player_of(params["ckey"]))
+			transfer_host(player_by_id(params["id"]))
 
 		if("change_map")
 			if(!hosting)
@@ -1548,9 +1658,44 @@
 				new_stake = clamp(round(new_stake / DM_STAKE_STEP) * DM_STAKE_STEP, DM_MIN_STAKE, DM_MAX_STAKE)
 			if(new_stake == stake)
 				return FALSE
-			// Changing the stake refunds everybody who already paid at the old
-			// rate, so the new number applies cleanly to the next fighter in.
-			refund_all_bets()
+			// Recalculate the host's own contribution on the same terms as a guest:
+			// the host pays too once a stake exists, and gets the difference back
+			// when it goes down or disappears. If the debit cannot be confirmed,
+			// neither the stake nor any contribution changes.
+			var/datum/deathmatch_player/host_player = you
+			var/host_key = host_player?.ckey
+			var/old_host_stake = host_player?.paid_stake || 0
+			var/diff = new_stake - old_host_stake
+			if(diff > 0)
+				var/balance = host_key ? SSmetadollars.get_metadollars(host_key) : 0
+				if(balance < diff)
+					to_chat(user, span_danger("You need [diff] M$ more to set the stake to [new_stake] M$."))
+					return FALSE
+				SSmetadollars.metadollar_adjust(-diff, host_key, host_player.real_body?.key)
+				// metadollar_adjust() has no return value: confirm the debit landed
+				// by reading the balance back before committing anything.
+				if(SSmetadollars.get_metadollars(host_key) != balance - diff)
+					SSmetadollars.metadollar_adjust(diff, host_key, host_player.real_body?.key)
+					to_chat(user, span_danger("Could not debit your stake. Nothing was changed."))
+					return FALSE
+				pot += diff
+				if(host_key)
+					stake_ledger[host_key] = new_stake
+				if(host_player)
+					host_player.paid_stake = new_stake
+					host_player.bet_paid = TRUE
+			else if(diff < 0)
+				var/refund = -diff
+				if(host_key)
+					SSmetadollars.metadollar_adjust(refund, host_key, host_player.real_body?.key)
+					stake_ledger[host_key] = new_stake
+				if(new_stake <= 0)
+					stake_ledger -= host_key
+					if(host_player)
+						host_player.bet_paid = FALSE
+				if(host_player)
+					host_player.paid_stake = new_stake
+				pot = max(0, pot - refund)
 			stake = new_stake
 			if(stake > 0)
 				to_chat(world, span_notice("[host_display_name()] set the [template.display_name] entry stake to [stake] M$."))

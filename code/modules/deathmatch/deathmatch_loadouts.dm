@@ -592,6 +592,11 @@
 	if(!ishuman(user) || QDELETED(user))
 		return
 	var/mob/living/carbon/human/wielder = user
+	// Another deathmatch knife may still be in hand; only remove the boost when
+	// this was the last such knife held.
+	for(var/obj/item/kitchen/knife/combat/deathmatch/other in wielder.held_items)
+		if(other != src)
+			return
 	wielder.remove_movespeed_modifier(/datum/movespeed_modifier/deathmatch_knife)
 
 /**
@@ -707,6 +712,7 @@
 	name = "TDM Desert Eagles (Terrorist)"
 	display_name = "Terrorist Desert Eagles"
 	desc = "A gold Desert Eagle, a green belt with two spare magazines and a combat knife."
+	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/pants/camo
 	shirt = /obj/item/clothing/underwear/shirt/deathmatch_terror
 	belt = /obj/item/storage/belt/military/green/deathmatch_deagle
@@ -723,6 +729,7 @@
 	name = "TDM Desert Eagles (Counter-Terrorist)"
 	display_name = "Counter-Terrorist Desert Eagles"
 	desc = "A camo Desert Eagle, a chest rig with two spare magazines and a combat knife."
+	tdm_only = TRUE
 	uniform = /obj/item/clothing/under/rank/security/officer/tacticool/deathmatch_blue
 	belt = /obj/item/storage/belt/military/deathmatch_deagle
 	gloves = /obj/item/clothing/gloves/combat

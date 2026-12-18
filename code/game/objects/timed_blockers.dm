@@ -115,7 +115,7 @@ GLOBAL_LIST_EMPTY(trespass_warns) // to avoid spamming the bandit's chat
 /obj/structure/shield/bloodward
 	name = "Blood Shield"
 	desc = "Густой, плотный, энергетический щит алого оттенка. Плетения Кровавого Геометра без присмотра живых культистов быстро тают."
-	icon_state = "shield-cult"
+	icon_state = "shield_cult"
 	antag_type = /datum/antagonist/cult/neutered/ghost_role
 
 /obj/structure/shield/clockward

@@ -265,7 +265,7 @@ GLOBAL_DATUM_INIT(sleeper_guest_state, /datum/ui_state/sleeper_guest_state, new)
 			// state proc closes it again for anybody not at the table, so "View" on
 			// somebody else's game shows a roster for as long as the window is open and
 			// no longer.
-			var/datum/deathmatch_lobby/lobby = get_open_deathmatch_lobby(params["map"])
+			var/datum/deathmatch_lobby/lobby = get_deathmatch_lobby_by_any_id(params["id"])
 			if(isnull(lobby))
 				feedback(usr, span_warning("That lobby is gone."))
 				return TRUE

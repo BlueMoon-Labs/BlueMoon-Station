@@ -6,7 +6,7 @@
 
 /obj/item/deathmatch_c4
 	name = "C4"
-	desc = "A Team Deathmatch bomb. Use it in your hand while standing in plant_a or plant_b to plant it."
+	desc = "A Team Deathmatch bomb. It is not used in this mode."
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "plastic-explosive0"
 	item_state = "plastic-explosive"
@@ -54,7 +54,7 @@
 	if(planted && !resolved && detonation_ends_at)
 		. += span_userdanger("До взрыва: [DisplayTimeText(max(0, detonation_ends_at - world.time))].")
 	else if(!planted)
-		. += span_notice("Используйте C4 в руке, стоя в зоне plant_a или plant_b.")
+		. += span_notice("В этом режиме C4 не используется.")
 
 /// Returns the callout letter only when the turf belongs to a designated plant
 /// area. Painting more plant_a/plant_b areas on a TDM map needs no code changes.

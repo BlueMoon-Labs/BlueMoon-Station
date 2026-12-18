@@ -14,19 +14,23 @@ paints with the deathmatch areas and decorates with the team spawn landmarks:
 
 Run from the repository root:
 
-    python tools/build_de_dust2.py path/to/dd2v03.dmm
+    python tools/build_de_dust2.py path/to/dd2v03.dmm output.dmm
+    python tools/build_de_dust2.py path/to/dd2v03.dmm --force
 
-The result is written to _maps/TDM/de_dust2/de_dust2.dmm in TGM format. Keep the
-coordinate constants below in sync with the source map if it is ever replaced:
-they are the only thing tying the script to that particular layout.
+The committed _maps/TDM/de_dust2/de_dust2.dmm is the checked-in result, not a build
+artifact. Give an output path to write somewhere else; writing to the committed
+path needs --force. Keep the coordinate constants below in sync with the source
+map if it is ever replaced: they are the only thing tying the script to that
+particular layout.
 """
 
+import argparse
 import re
-import sys
 from pathlib import Path
 from string import ascii_letters
 
-OUT = Path(__file__).resolve().parent.parent / "_maps" / "TDM" / "de_dust2" / "de_dust2.dmm"
+# Historical location of the checked-in arena. Never overwritten implicitly.
+DEFAULT_OUT = Path(__file__).resolve().parent.parent / "_maps" / "TDM" / "de_dust2" / "de_dust2.dmm"
 
 ARENA_AREA = "/area/deathmatch/tdm/de_dust2"
 PLANT_A_AREA = "/area/deathmatch/tdm/plant_a"
@@ -164,7 +168,7 @@ def paint(grid):
     assert not leftovers, leftovers
 
 
-def write_map(grid, width, height, depth):
+def write_map(grid, width, height, depth, out):
     # Two character keys are plenty for a map with a few dozen distinct tiles,
     # and .dmm requires one uniform key length across the whole file.
     alphabet = ascii_letters
@@ -187,18 +191,42 @@ def write_map(grid, width, height, depth):
                 out.append(keys[tuple(grid[(x, y, z)])])
             out.append('"}')
 
-    with open(OUT, "w", encoding="utf-8", newline="\n") as handle:
+    with open(out, "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n".join(out) + "\n")
 
 
-def main(argv):
-    if len(argv) != 2:
-        raise SystemExit("usage: python tools/build_de_dust2.py path/to/dd2v03.dmm")
-    grid, width, height, depth = read_source(Path(argv[1]))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("source", type=Path, help="dmm2tgm export to convert")
+    parser.add_argument(
+        "output",
+        type=Path,
+        nargs="?",
+        default=DEFAULT_OUT,
+        help="where to write the converted .dmm (default: committed de_dust2.dmm)",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="allow overwriting the committed de_dust2.dmm",
+    )
+    args = parser.parse_args(argv)
+
+    out = args.output
+    if out.resolve() == DEFAULT_OUT.resolve() and not args.force:
+        raise SystemExit(
+            "refusing to overwrite the committed arena without --force; "
+            "pass a different output path or add --force"
+        )
+    grid, width, height, depth = read_source(args.source)
     paint(grid)
-    write_map(grid, width, height, depth)
-    print(f"wrote {OUT} ({width}x{height}x{depth}, {len(T_SPAWNS)} T spawns, {len(CT_SPAWNS)} CT spawns)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_map(grid, width, height, depth, out)
+    print(
+        f"wrote {out} ({width}x{height}x{depth}, "
+        f"{len(T_SPAWNS)} T spawns, {len(CT_SPAWNS)} CT spawns)"
+    )
 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    main()

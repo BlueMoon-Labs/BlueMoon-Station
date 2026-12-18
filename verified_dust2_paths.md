@@ -135,7 +135,7 @@ Verified to exist (definitions found):
   - Also `tools/build/` scripts, `tools/ci/`, etc. No `dmm2tgm.py` in top-level `tools/` in the listing, but maps carry the header `//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE` — that suggests the conversion tool name is historical/known; `mapmerge2` is the modern tool used here for map handling.
 - Language/toolchain assumed by repo tooling:
   - BYOND (DreamMaker/DreamDaemon) — primary: `.dm`, `.dme`, `.dmm`, `Build.bat`/`Build.sh`, `tgstation.dmb`, SpacemanDMM.toml present.
-  - Python 3 for tools (mapmerge2, various scripts). `tools/requirements.txt` shows `pygit2==1.19.0`, `bidict==0.22.1`, `Pillow==10.3.0`, `PyYaml==6.0.1`, `beautifulsoup4==4.9.3`, `mysql-connector-python==8.0.33`, `numpy==1.26.0`.
+  - Python 3 for tools (mapmerge2, various scripts). Pinned versions live in `tools/requirements.txt`; use that file as the source of truth instead of duplicating the list here.
   - Node.js for TGUI/tgui (has `tgui/`, `node_modules/`, references in CI/scripts).
   - Also Rust/C/C++ bits present (`auxmos.dll/.so`, `rust_g.dll`, etc.) for auxiliary libraries.
 - Recommended mapping tool mentioned in README: StrongDMM (external) and map merging tools at tg wiki; in-repo tooling is mapmerge2 + SpacemanDMM.
