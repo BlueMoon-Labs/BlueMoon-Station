@@ -115,6 +115,7 @@ const ReputationPerks = (props) => {
   const { profile, act, perkCooldowns } = props;
   const perks = profile?.perks || {};
   const grantedAbilities = profile?.granted_abilities || [];
+  const pendingChoices = profile?.pending_ability_choices || [];
   const recruitCandidates = profile?.recruit_candidates || [];
   const nearbyRecruitCandidates = recruitCandidates.filter(c => c.nearby);
   const recruitOfferUsed = !!profile?.recruit_offer_used;
@@ -124,13 +125,151 @@ const ReputationPerks = (props) => {
   const selectedRecruitRef = candidatesInScope.some(c => c.ref === selectedRecruit)
     ? selectedRecruit
     : candidatesInScope[0]?.ref;
+  const [choicesCollapsed, setChoicesCollapsed] = useState(false);
+  const [submittedChoices, setSubmittedChoices] = useState({});
 
   return (
     <Box>
+      {pendingChoices.length > 0 && (choicesCollapsed ? (
+        <Box mb={1}>
+          <Button
+            icon="check"
+            onClick={() => setChoicesCollapsed(false)}
+            content={`Выбор способности (${pendingChoices.length})`} />
+        </Box>
+      ) : (
+        <Box
+          mb={1}
+          style={{
+            border: '1px solid rgba(255, 255, 255, 0.25)',
+            borderRadius: '3px',
+          }}>
+          <Stack
+            align="center"
+            p={1}
+            style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.15)' }}>
+            <Stack.Item grow>
+              <Box
+                bold
+                fontSize="12px"
+                style={{ letterSpacing: '0.12em' }}>
+                ВЫБОР СПОСОБНОСТИ
+              </Box>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="xmark"
+                tooltip="Свернуть"
+                onClick={() => setChoicesCollapsed(true)} />
+            </Stack.Item>
+          </Stack>
+          {pendingChoices.map(choice => (
+            <Box
+              key={`choice-${choice.threshold}`}
+              p={1}>
+              <Box bold fontSize="11px" mb={0.5}>
+                {'Порог '}{choice.threshold}
+                {' · выберите одну из '}{(choice.candidates || []).length}
+                {' — остальные сгорят'}
+              </Box>
+              <Stack>
+                {(choice.candidates || []).map(candidate => (
+                  <Stack.Item
+                    key={candidate.type}
+                    grow={1}>
+                    <Box
+                      style={{
+                        border: '1px solid rgba(255, 255, 255, 0.35)',
+                        borderRadius: '3px',
+                        height: '100%',
+                        margin: '0 4px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                      }}>
+                      <Box
+                        style={{
+                          height: '12px',
+                          borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                          background: ABILITY_BRANCH_ACCENTS[candidate.branch] || 'rgba(255, 255, 255, 0.05)',
+                          opacity: 0.35,
+                        }} />
+                      <Box textAlign="center" mt={1}>
+                        <Box
+                          style={{
+                            width: '64px',
+                            height: '64px',
+                            margin: '0 auto',
+                            border: '1px solid rgba(255, 255, 255, 0.35)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}>
+                          <Icon
+                            name={ABILITY_BRANCH_ICONS[candidate.branch] || 'bolt'}
+                            size={3}
+                            color="teal" />
+                        </Box>
+                      </Box>
+                      <Box bold textAlign="center" mt={0.5} px={0.5}>
+                        {candidate.name}
+                      </Box>
+                      <Box
+                        textAlign="center"
+                        fontSize="11px"
+                        mt={0.25}
+                        style={{
+                          color: ABILITY_BRANCH_ACCENTS[candidate.branch] || 'rgba(255, 255, 255, 0.6)',
+                        }}>
+                        {ABILITY_BRANCH_LABELS[candidate.branch] || candidate.branch}
+                      </Box>
+                      <Box
+                        textAlign="center"
+                        fontSize="11px"
+                        mt={0.25}
+                        color={candidate.kind === 'passive' ? 'label' : 'orange'}>
+                        {candidate.kind === 'passive' ? 'ПАССИВНАЯ' : 'АКТИВНАЯ'}
+                        {candidate.kind !== 'passive' && (candidate.cooldown_seconds || 0) > 0
+                          ? ` · ${candidate.cooldown_seconds}с`
+                          : ''}
+                      </Box>
+                      {!!candidate.desc && (
+                        <Box
+                          color="label"
+                          fontSize="11px"
+                          textAlign="center"
+                          p={1}
+                          style={{ flexGrow: 1 }}>
+                          {candidate.desc}
+                        </Box>
+                      )}
+                      <Box p={1} pt={0}>
+                        <Button
+                          fluid
+                          icon="check"
+                          disabled={(profile?.reputation || 0) < choice.threshold || !!submittedChoices[choice.threshold]}
+                          tooltip={candidate.desc}
+                          onClick={() => {
+                            setSubmittedChoices(prev => ({ ...prev, [choice.threshold]: true }));
+                            act('traitor_reputation_action', {
+                              subaction: 'choose_ability',
+                              threshold: choice.threshold,
+                              ability_type: candidate.type,
+                            });
+                          }}
+                          content={submittedChoices[choice.threshold] ? 'Выбрано' : 'Выбрать'} />
+                      </Box>
+                    </Box>
+                  </Stack.Item>
+                ))}
+              </Stack>
+            </Box>
+          ))}
+        </Box>
+      ))}
       <PerkRow icon="bolt" title="Полученные способности">
         {grantedAbilities.length === 0 ? (
           <Box color="label" fontSize="11px">
-            Пока ни одной. Достигайте порогов репутации 150, 300, 600 и 1000 — на каждом в каждой ветке случайно открывается одна способность из пары.
+            Пока ни одной. Достигайте порогов репутации 150, 300, 600 и 1000 — на каждом доступно выбрать одну из трёх случайных способностей разных веток: выбор появится в блоке «Выбор способности» выше.
           </Box>
         ) : (
           grantedAbilities.map(ability => (

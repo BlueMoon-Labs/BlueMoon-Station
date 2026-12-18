@@ -409,6 +409,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 					return TRUE
 			if("evac_priority")
 				reputation_system.activate_evac_priority(usr)
+			if("choose_ability")
+				reputation_system.choose_granted_ability(usr, params["threshold"], params["ability_type"])
 		SStgui.update_uis(src)
 		return TRUE
 	switch(action)

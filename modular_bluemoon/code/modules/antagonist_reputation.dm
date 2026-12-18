@@ -54,6 +54,9 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	icon_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	var/ability_branch
 	var/ability_threshold = 150
+	// Тип и перезарядка для карточки выбора в досье: kind — "active"/"passive", cooldown — основная задержка активации в секундах.
+	var/ability_kind = "active"
+	var/ability_cooldown_seconds = 0
 	var/next_activation = 0
 
 /datum/action/innate/inteq_renegade_ability/Activate()
@@ -90,6 +93,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	desc = "Способность ветки «Скрытность»: временно отключает выбранный АПЦ."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
+	ability_cooldown_seconds = 30
 
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps
 	name = "Бесшумный шаг"
@@ -97,6 +101,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 300
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision
 	name = "Тепловое зрение"
@@ -104,12 +109,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 300
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/stealth/area_blackout
 	name = "Затемнение зоны"
 	desc = "Способность ветки «Скрытность»: временно отключает свет в выбранной зоне."
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
+	ability_cooldown_seconds = 90
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	name = "Камуфляжный кокон"
@@ -117,6 +124,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 600
+	ability_cooldown_seconds = 90
 
 /datum/action/innate/inteq_renegade_ability/stealth/warp_recall
 	name = "Возвратный скачок"
@@ -124,6 +132,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 600
+	ability_cooldown_seconds = 60
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision
 	name = "Рентгеновское зрение"
@@ -131,6 +140,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 1000
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite
 	name = "Оптический комплекс"
@@ -138,12 +148,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "ash_shift"
 	ability_branch = "stealth"
 	ability_threshold = 1000
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield
 	name = "Поддельный майндшилд"
 	desc = "Способность ветки «Афера»: временно имитирует наличие майндшилда."
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/deception/freedom_pulse
 	name = "Срыв захвата"
@@ -151,6 +163,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 300
+	ability_cooldown_seconds = 60
 
 /datum/action/innate/inteq_renegade_ability/deception/hidden_storage
 	name = "Скрытое хранилище"
@@ -158,12 +171,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 300
+	ability_cooldown_seconds = 2
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access
 	name = "Обход проверки доступа"
 	desc = "Способность ветки «Афера»: открывает соседнюю дверь без проверки доступа."
 	button_icon_state = "rune_shatter"
 	ability_branch = "deception"
+	ability_cooldown_seconds = 20
 
 /datum/action/innate/inteq_renegade_ability/deception/internal_radio
 	name = "Внутреннее радио"
@@ -171,6 +186,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 600
+	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal
 	name = "Сигнал напарнику"
@@ -185,6 +201,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 1000
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
 	name = "Биоморфные лёгкие"
@@ -192,12 +209,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "mansus_speech"
 	ability_branch = "deception"
 	ability_threshold = 1000
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/assault/dual_wield
 	name = "Одновременный выстрел"
 	desc = "Способность ветки «Штурм»: одновременно стреляет из двух одноручных стволов."
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
+	ability_cooldown_seconds = 10
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
 	name = "Адреналиновый рывок"
@@ -205,6 +224,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 300
+	ability_cooldown_seconds = 90
 
 /datum/action/innate/inteq_renegade_ability/assault/reinforced_jump
 	name = "Усиленный прыжок"
@@ -212,12 +232,14 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 300
+	ability_cooldown_seconds = 15
 
 /datum/action/innate/inteq_renegade_ability/assault/combat_stimulant
 	name = "Боевой стимулятор"
 	desc = "Способность ветки «Штурм»: постепенно восстанавливает здоровье и выносливость."
 	button_icon_state = "mansus_speech"
 	ability_branch = "assault"
+	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/assault/mantis_blade
 	name = "Клинок богомола"
@@ -225,6 +247,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 600
+	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/assault/monowire
 	name = "Мономолекулярная струна"
@@ -232,6 +255,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 600
+	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker
 	name = "Режим берсерка"
@@ -239,6 +263,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 1000
+	ability_kind = "passive"
 
 /datum/action/innate/inteq_renegade_ability/assault/ballistic_processor
 	name = "Баллистический процессор"
@@ -246,6 +271,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	button_icon_state = "rune_shatter"
 	ability_branch = "assault"
 	ability_threshold = 1000
+	ability_cooldown_seconds = 30
 
 // Реализации способностей Renegade. Все эффекты построены на механиках форка: трейты, реагенты, APC, двери, физиология.
 
@@ -1448,6 +1474,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/claimed_tier_thresholds = list()
 	var/list/granted_abilities_ui = list()
 	var/list/ability_unlocks_done = list()
+	// Открытые выбором игрока пороги: unlock_key -> list("branch", "threshold"). Выдача abilities только после выбора в досье.
+	var/list/pending_ability_choices = list()
 	var/current_tier_index = 0
 	var/static/list/final_mission_templates = list(
 		list("type" = "reinforcement", "title" = "Операция «Подкрепление»", "description" = "Организуйте прибытие ядерных оперативников на станцию."),
@@ -1709,34 +1737,87 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	check_ability_unlocks()
 	return reputation
 
-// На каждом пороге репутации в каждой ветке случайным образом выдаётся одна
-// способность из пары с этим порогом. Выдача повторяется при переносе тела.
-/datum/traitor_reputation_system/proc/check_ability_unlocks()
+// Метки веток для сообщений игроку: ключи веток — программные идентификаторы.
+/datum/traitor_reputation_system/proc/get_ability_branch_label(branch)
+	switch(branch)
+		if("stealth")
+			return "Скрытность"
+		if("deception")
+			return "Афера"
+		if("assault")
+			return "Штурм"
+	return branch
+
+// Кандидаты одной ветки и порога: пара способностей, из которой выбирает игрок.
+/datum/traitor_reputation_system/proc/get_ability_candidates(branch, threshold)
+	var/list/candidates = list()
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	if(!owner)
+		return candidates
+	for(var/datum/action/innate/inteq_renegade_ability/ability_type as anything in owner.ability_stub_types)
+		if(initial(ability_type.ability_branch) == branch && initial(ability_type.ability_threshold) == threshold)
+			candidates += ability_type
+	return candidates
+
+// На каждом пороге репутации открывается ОДИН выбор из трёх карточек: по одной случайной
+// способности каждой ветки. Игрок выбирает ровно одну, остальные сгорают; ролл фиксируется
+// в pending_ability_choices и не перебрасывается при повторном открытии досье.
+// Выдача выбранной способности происходит в choose_granted_ability() и повторяется
+// при переносе тела через granted_ability_types.
+/datum/traitor_reputation_system/proc/check_ability_unlocks(silent = FALSE)
 	var/datum/antagonist/inteq_renegade/owner = get_owner()
 	if(!owner?.owner?.current)
 		return
-	for(var/branch in list("stealth", "deception", "assault"))
-		for(var/threshold in list(150, 300, 600, 1000))
-			if(reputation < threshold)
-				continue
-			var/unlock_key = "[branch]_[threshold]"
-			if(unlock_key in ability_unlocks_done)
-				continue
-			var/list/candidates = list()
-			for(var/datum/action/innate/inteq_renegade_ability/ability_type in owner.ability_stub_types)
-				if(initial(ability_type.ability_branch) == branch && initial(ability_type.ability_threshold) == threshold)
-					candidates += ability_type
-			if(!length(candidates))
-				ability_unlocks_done += unlock_key
-				continue
-			var/picked_type = pick(candidates)
-			var/datum/action/innate/inteq_renegade_ability/granted = owner.grant_ability_stub(picked_type)
-			if(!granted)
-				continue
-			granted_ability_types += picked_type
-			granted_abilities_ui += list(list("name" = granted.name, "branch" = branch, "threshold" = threshold))
+	for(var/threshold in list(150, 300, 600, 1000))
+		if(reputation < threshold)
+			continue
+		var/unlock_key = "[threshold]"
+		if(unlock_key in ability_unlocks_done || unlock_key in pending_ability_choices)
+			continue
+		var/list/rolled_candidates = list()
+		for(var/branch in list("stealth", "deception", "assault"))
+			var/list/branch_candidates = get_ability_candidates(branch, threshold)
+			if(length(branch_candidates))
+				rolled_candidates += pick(branch_candidates)
+		if(!length(rolled_candidates))
 			ability_unlocks_done += unlock_key
-			to_chat(owner.owner.current, span_notice("Доступна способность «[granted.name]» (ветка «[branch]», порог [threshold]). Способность добавлена в панель действий."))
+			continue
+		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = rolled_candidates)
+		if(!silent)
+			to_chat(owner.owner.current, span_notice("Доступен выбор способности (порог [threshold]): три случайные способности разных веток ждут в досье Renegade во вкладке «Способности» — выбрать можно только одну."))
+			if(owner.uplink)
+				SStgui.update_uis(owner.uplink)
+
+// Выдаёт выбранную игроком способность из ролла порога. Все параметры от клиента перепроверяются по серверному списку rolled-кандидатов этого порога.
+/datum/traitor_reputation_system/proc/choose_granted_ability(mob/user, threshold, ability_type_text)
+	var/datum/antagonist/inteq_renegade/owner = get_owner()
+	var/datum/mind/owner_mind = owner?.owner
+	if(!owner || !user || !owner_mind || user.mind != owner_mind || owner_mind.current != user || !iscarbon(user))
+		return FALSE
+	if(!isnum(threshold) || !istext(ability_type_text))
+		return FALSE
+	threshold = round(threshold)
+	var/unlock_key = "[threshold]"
+	if(!(unlock_key in pending_ability_choices))
+		return FALSE
+	if(reputation < threshold)
+		to_chat(user, span_warning("Репутация ниже порога [threshold]: выбор способности пока недоступен."))
+		return FALSE
+	var/list/pending_choice = pending_ability_choices[unlock_key]
+	var/chosen_type = text2path(ability_type_text)
+	if(!(chosen_type in pending_choice["candidates"]))
+		return FALSE
+	var/datum/action/innate/inteq_renegade_ability/granted = owner.grant_ability_stub(chosen_type)
+	if(!granted)
+		return FALSE
+	granted_ability_types += chosen_type
+	granted_abilities_ui += list(list("name" = granted.name, "branch" = granted.ability_branch, "threshold" = threshold))
+	pending_ability_choices.Remove(unlock_key)
+	ability_unlocks_done += unlock_key
+	to_chat(user, span_notice("Выбрана способность «[granted.name]» (ветка «[get_ability_branch_label(granted.ability_branch)]», порог [threshold]). Способность добавлена в панель действий."))
+	if(owner.uplink)
+		SStgui.update_uis(owner.uplink)
+	return TRUE
 
 // Снимает выданные способности с тела и удаляет датумы действий: при переносе разума и при снятии роли.
 /datum/traitor_reputation_system/proc/cleanup_granted_abilities(mob/living/carbon/mob_to_clean)
@@ -2843,6 +2924,25 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	if(owner)
 		if(owner_mind)
 			owner_name = owner_mind.name
+	// Лениво открываем выборы по текущей репутации: прямой прирост репутации в обход add_reputation() не должен терять способности.
+	check_ability_unlocks(TRUE)
+	var/list/pending_ability_choices_ui = list()
+	for(var/unlock_key in pending_ability_choices)
+		var/list/pending_choice = pending_ability_choices[unlock_key]
+		var/list/candidates_ui = list()
+		for(var/datum/action/innate/inteq_renegade_ability/candidate_type as anything in pending_choice["candidates"])
+			candidates_ui += list(list(
+				"name" = initial(candidate_type.name),
+				"desc" = initial(candidate_type.desc),
+				"type" = "[candidate_type]",
+				"branch" = initial(candidate_type.ability_branch),
+				"kind" = initial(candidate_type.ability_kind),
+				"cooldown_seconds" = initial(candidate_type.ability_cooldown_seconds),
+			))
+		pending_ability_choices_ui += list(list(
+			"threshold" = pending_choice["threshold"],
+			"candidates" = candidates_ui,
+		))
 	return list(
 		"name" = owner_name,
 		"author" = author,
@@ -2858,6 +2958,7 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		"current_threshold" = current_tier ? current_tier["threshold"] : 0,
 		"next_threshold" = next_tier ? next_tier["threshold"] : 0,
 		"granted_abilities" = granted_abilities_ui,
+		"pending_ability_choices" = pending_ability_choices_ui,
 		"final_mission_unlocked" = reputation >= 1000,
 		"final_mission_blocked_medium" = GLOB.round_type != ROUNDTYPE_DYNAMIC_HARD,
 		"final_mission_activated" = final_mission_activated,
