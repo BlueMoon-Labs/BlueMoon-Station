@@ -552,6 +552,10 @@ GLOBAL_LIST_EMPTY(uplinks)
 /datum/component/uplink/proc/new_implant(datum/source, datum/component/uplink/uplink)
 	SIGNAL_HANDLER
 
+	// Защищённый баланс Renegade и разные валюты в обычный аплинк не сливаем:
+	// новый имплант остаётся отдельным носителем со своими ограничениями вместо слияния в старый.
+	if(requires_renegade || uplink.requires_renegade || is_syndicate != uplink.is_syndicate)
+		return
 	uplink.telecrystals += telecrystals
 	return COMPONENT_DELETE_NEW_IMPLANT
 

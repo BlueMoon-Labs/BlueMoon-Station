@@ -2193,22 +2193,36 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	UnregisterSignal(source, list(COMSIG_MESSAGE_SERVER_PROCESS_FAILURE, COMSIG_TELECOMMS_MANUAL_TOGGLE))
 
 /datum/traitor_reputation_system/proc/restore_comms()
+	var/list/still_disabled = list()
 	for(var/machine_entry as anything in disabled_comms_machines)
 		if(!istype(machine_entry, /obj/machinery/telecomms))
 			continue
 		var/obj/machinery/telecomms/machine = machine_entry
 		if(QDELETED(machine))
 			continue
+		if(machine.machine_stat & BROKEN)
+			UnregisterSignal(machine, list(
+				COMSIG_TELECOMMS_MANUAL_TOGGLE,
+				COMSIG_MESSAGE_SERVER_PROCESS_FAILURE,
+			))
+			continue
+		if(machine.machine_stat & NOPOWER)
+			// Питания ещё нет: сохраняем намерение включить узел и повторяем позже.
+			// update_power() сам не восстанавливает toggled при возврате питания.
+			still_disabled += machine
+			continue
 		UnregisterSignal(machine, list(
 			COMSIG_TELECOMMS_MANUAL_TOGGLE,
 			COMSIG_MESSAGE_SERVER_PROCESS_FAILURE,
 		))
-		if(machine.machine_stat & (BROKEN|NOPOWER))
-			continue
 		machine.toggled = TRUE
 		machine.update_power()
-	disabled_comms_machines = null
-	comms_restore_timer = null
+	disabled_comms_machines = still_disabled
+	if(length(still_disabled))
+		comms_restore_timer = addtimer(CALLBACK(src, PROC_REF(restore_comms)), 10 SECONDS, TIMER_STOPPABLE)
+	else
+		disabled_comms_machines = null
+		comms_restore_timer = null
 
 /datum/traitor_reputation_system/proc/send_false_head_alert(mob/living/user)
 	if(!has_perk("false_alert"))
