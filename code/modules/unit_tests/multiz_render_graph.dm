@@ -408,4 +408,50 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
+// Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
+/datum/unit_test/visibility_fade_follows_eye/Run()
+	if(!SSmapping.max_plane_offset)
+		multiz_ai_floor_test_levels()
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/preferences/prefs = new
+	allocated += prefs
+	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client.prefs = prefs
+	var/atom/movable/screen/plane_master/mask = group.get_plane(BLACKNESS_PLANE)
+	TEST_ASSERT_NOTNULL(mask, "У нулевой плоскости BYOND нет мастера черноты")
+	prefs.visibility_fade = VISIBILITY_FADE_MAX
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Движок не рисует скрытые тайлы на нулевой плоскости")
+	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_blur"), "На плоскости BYOND нет размытия")
+	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_alpha"), "Не усилена непрозрачность черноты")
+	viewer.update_sight()
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Пересчёт зрения сбросил черноту")
+	viewer.sight |= SEE_MOBS
+	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
+	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота закрывает термальное зрение")
+	viewer.update_sight()
+
+	for(var/eye_offset in list(0, SSmapping.max_plane_offset, 0))
+		group.apply_viewer_offset(eye_offset, SSmapping.max_plane_offset, MULTIZ_PERFORMANCE_DISABLE, 1)
+		var/world_plane = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, eye_offset)
+		var/atom/movable/screen/render_plane_relay/shadow = mask.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(shadow, "Затемнение не дошло до этажа [eye_offset]")
+		TEST_ASSERT_EQUAL(shadow.render_source, mask.render_target, "Для тени нужен вывод нулевой плоскости")
+		TEST_ASSERT_EQUAL(length(mask.relays), 1, "Затемнение осталось на нескольких этажах")
+		TEST_ASSERT_EQUAL(shadow.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Тень перехватывает клики")
+		var/atom/movable/screen/plane_master/chat = group.get_plane(GET_NEW_PLANE(CHAT_PLANE, eye_offset))
+		var/atom/movable/screen/render_plane_relay/chat_relay = chat.get_relay_to(world_plane)
+		TEST_ASSERT(shadow.layer < chat_relay.layer, "Тень закрывает реплики")
+		var/list/problems = group.audit_render_graph()
+		TEST_ASSERT(!length(problems), "Ошибка графа при затемнении границ [problems.Join("\n")]")
+
+	prefs.visibility_fade = 0
+	mask.refresh_backdrop(viewer)
+	viewer.update_sight()
+	viewer.mock_client = null
+	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")
+	TEST_ASSERT_NULL(mask.get_filter("visibility_blur"), "При отключении осталось размытие")
+	TEST_ASSERT_EQUAL(length(mask.relays), 0, "После отключения осталось реле тени")
+
 #undef RENDER_GRAPH_TEST_KEY

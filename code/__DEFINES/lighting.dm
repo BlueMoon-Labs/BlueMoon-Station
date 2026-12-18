@@ -95,6 +95,10 @@ GLOBAL_VAR_INIT(lighting_falloff_mode, LIGHTING_FALLOFF_MODE) // Runtime falloff
 #define LIGHTING_BLUR_MULTIPLIER 2 // Edge softening: level * this = blur px (2/4/6/8)
 #define LIGHTING_BLUR_EDGE_ALPHA_GAIN 255 // Any non-zero alpha after the blur becomes opaque, zero alpha stays transparent
 
+#define VISIBILITY_FADE_MAX 4
+#define VISIBILITY_FADE_DEFAULT 3
+#define VISIBILITY_FADE_RADIUS_STEP 4
+
 #define LIGHTING_BRIGHTNESS_MIN 0
 #define LIGHTING_BRIGHTNESS_MAX 100
 #define LIGHTING_BRIGHTNESS_DEFAULT 50
