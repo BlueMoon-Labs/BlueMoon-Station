@@ -1846,6 +1846,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 		var/unlock_key = "[threshold]"
 		if(unlock_key in ability_unlocks_done || unlock_key in pending_ability_choices)
 			continue
+		// Страховка от пересоздания карточек, если ключ анлока потерян: уже выбранная способность порога видна в списке выданных.
+		var/threshold_already_granted = FALSE
+		for(var/list/granted_entry in granted_abilities_ui)
+			if(granted_entry["threshold"] == threshold)
+				threshold_already_granted = TRUE
+				break
+		if(threshold_already_granted)
+			ability_unlocks_done += unlock_key
+			continue
 		var/list/rolled_candidates = list()
 		for(var/branch in list("stealth", "deception", "assault"))
 			var/list/branch_candidates = get_ability_candidates(branch, threshold)
@@ -1866,11 +1875,15 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/mind/owner_mind = owner?.owner
 	if(!owner || !user || !owner_mind || user.mind != owner_mind || owner_mind.current != user || !iscarbon(user))
 		return FALSE
+	if(istext(threshold))
+		threshold = text2num(threshold)
 	if(!isnum(threshold) || !istext(ability_type_text))
+		to_chat(user, span_warning("Некорректный запрос выбора способности."))
 		return FALSE
 	threshold = round(threshold)
 	var/unlock_key = "[threshold]"
 	if(!(unlock_key in pending_ability_choices))
+		to_chat(user, span_warning("Выбор для порога [threshold] больше недоступен."))
 		return FALSE
 	if(reputation < threshold)
 		to_chat(user, span_warning("Репутация ниже порога [threshold]: выбор способности пока недоступен."))
@@ -1878,8 +1891,10 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/list/pending_choice = pending_ability_choices[unlock_key]
 	var/chosen_type = text2path(ability_type_text)
 	if(!(chosen_type in pending_choice["candidates"]))
+		to_chat(user, span_warning("Эта способность недоступна в текущем выборе."))
 		return FALSE
 	if(chosen_type in granted_ability_types)
+		to_chat(user, span_warning("Способность уже выбрана."))
 		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/granted = owner.grant_ability_stub(chosen_type)
 	if(!granted)
@@ -1905,6 +1920,8 @@ GLOBAL_VAR_INIT(traitor_reputation_dropoff_area, null)
 	var/datum/mind/owner_mind = owner?.owner
 	if(!owner || !user || !owner_mind || user.mind != owner_mind || owner_mind.current != user || !iscarbon(user))
 		return FALSE
+	if(istext(threshold))
+		threshold = text2num(threshold)
 	if(!isnum(threshold))
 		return FALSE
 	threshold = round(threshold)
