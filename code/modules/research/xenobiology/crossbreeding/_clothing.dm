@@ -18,7 +18,6 @@ Slimecrossing Armor
 	visor_flags_cover = MASKCOVERSMOUTH
 	resistance_flags = NONE
 	actions_types = list(/datum/action/item_action/adjust)
-	mutantrace_variation = STYLE_MUZZLE
 
 /obj/item/clothing/mask/nobreath/attack_self(mob/user)
 	adjustmask(user)

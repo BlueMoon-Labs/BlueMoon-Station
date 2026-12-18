@@ -115,6 +115,15 @@ GLOBAL_LIST_INIT(special_roles, list(
 #define ANTAG_PRIORITY_HIGH		0
 #define ANTAG_PRIORITY_LOW		1
 
+// Этапы выдачи роли: одна и та же роль может быть выбрана на старте раунда,
+// в его ходе или при позднем прибытии. Карточки в разных группах меню
+// независимы: выключение роли на одном этапе не трогает остальные (см.
+// prefs.be_special_stage_disabled), be_special при этом остаётся общим
+// списком включённых ролей и их приоритета.
+#define ANTAG_STAGE_ROUNDSTART	"roundstart"
+#define ANTAG_STAGE_MIDROUND	"midround"
+#define ANTAG_STAGE_LATEJOIN	"latejoin"
+
 //Job defines for what happens when you fail to qualify for any job during job selection
 #define BEOVERFLOW 	1
 #define BERANDOMJOB 	2

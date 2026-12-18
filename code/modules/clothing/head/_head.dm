@@ -4,9 +4,6 @@
 	icon_state = "top_hat"
 	item_state = "that"
 	body_parts_covered = HEAD
-	// По умолчанию шапки используют отдельный слой для персонажей с длинной мордой.
-	// Если подходящего спрайта нет, update_inv_head() откатывается на обычный.
-	mutantrace_variation = STYLE_MUZZLE
 	slot_flags = ITEM_SLOT_HEAD
 	var/blockTracking = 0 //For AI tracking
 	dynamic_hair_suffix = ""

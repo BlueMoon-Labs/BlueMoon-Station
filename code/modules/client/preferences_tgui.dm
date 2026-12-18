@@ -19,8 +19,12 @@
 		//чистим до конца: старые сейвы могли накопить дубли ключа
 		while(role in be_special)
 			be_special -= role
+		// Глобальное выключение снимает и поэтапные отметки: роль не включена.
+		be_special_stage_disabled -= role
 		return TRUE
 	be_special[role] = priority
+	// Глобальное включение включает роль на всех этапах.
+	be_special_stage_disabled -= role
 	return TRUE
 
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)

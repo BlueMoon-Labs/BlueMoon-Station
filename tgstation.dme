@@ -2905,7 +2905,6 @@
 #include "code\modules\events\stray_cargo.dm"
 #include "code\modules\events\supermatter_surge.dm"
 #include "code\modules\events\supernova.dm"
-#include "code\modules\events\travelling_trader.dm"
 #include "code\modules\events\untie_shoes.dm"
 #include "code\modules\events\vermin_infestation.dm"
 #include "code\modules\events\wire_feast.dm"
