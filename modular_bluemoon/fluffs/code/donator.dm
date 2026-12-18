@@ -2947,5 +2947,5 @@
 	name = "electric whip"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/bdsm_whip/electric
-	ckeywhitelist = list("wardbox", "avencores")
+	ckeywhitelist = list("shizalrp", "avencores")
 	donator_group_id = null
