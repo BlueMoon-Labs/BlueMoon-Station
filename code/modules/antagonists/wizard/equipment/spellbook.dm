@@ -413,6 +413,7 @@
 	item_path = /obj/item/storage/belt/wands/full
 	category = SPELL_CATEGORY_DEFEND
 	dynamic_requirement = 60
+	cost = 3
 
 /datum/spellbook_entry/item/armor
 	name = "Mastercrafted Armor Set"
