@@ -1,3 +1,7 @@
+/datum/config_entry/flag/log_replay
+	protection = CONFIG_ENTRY_LOCKED
+	default = FALSE
+
 /// log OOC channel
 /datum/config_entry/flag/log_ooc
 	default = TRUE

@@ -683,7 +683,7 @@ GLOBAL_LIST(unit_test_ghost_notifications)
 		client.player_details.logging[smessage_type] += list(entry)
 		trim_individual_log(client.player_details.logging[smessage_type])
 
-	..(message, message_type, color, log_globally)
+	..(message, message_type, color, log_globally, target)
 
 /**
  * Держит индивидуальный лог в границах: старые записи вытесняются пачкой.

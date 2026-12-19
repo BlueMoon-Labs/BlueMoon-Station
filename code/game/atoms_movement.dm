@@ -196,6 +196,9 @@
 	SHOULD_CALL_PARENT(TRUE)
 	if(plane_offset_stale && isturf(loc))
 		update_plane_offset(null, loc.z)
+	if(SSreplay?.recording)
+		SSreplay.capture(src, defer_sprite = TRUE)
+		SSreplay.record_step(src, Forced)
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, OldLoc, Dir, Forced)
 
 	//спатиал-грид: перекладываем содержимое наших каналов при пересечении
@@ -383,6 +386,8 @@
 			if(old_area)
 				old_area.Exited(src, null)
 			loc = null
+			if(SSreplay?.recording && !QDELETED(src))
+				SSreplay.forget(src)
 			if(old_turf)
 				onEnteredNullspace(old_turf.z)
 
