@@ -387,6 +387,9 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	return TRUE
 
 /datum/action/item_action/polychromic/circuit/proc/build_tint_matrix()
+	return build_circuit_tint(selected_color)
+
+/proc/build_circuit_tint(selected_color, preserve_alpha = FALSE)
 	if(selected_color == COLOR_RED)
 		return null
 	var/list/channels = ReadRGB(selected_color)
@@ -396,6 +399,15 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	var/red = (channels[1] + offset) / 255
 	var/green = (channels[2] + offset) / 255
 	var/blue = (channels[3] + offset) / 255
+	// У полупрозрачного следа светоцикла собственная альфа, перекрашиваем его целиком.
+	if(preserve_alpha)
+		return list(
+			red, green, blue, 0,
+			1 - red, 1 - green, 1 - blue, 0,
+			0, 0, 0, 0,
+			0, 0, 0, 1,
+			0, 0, 0, 0,
+		)
 	// На втором слое G задаёт белый блик, а разность R и G задаёт насыщенность.
 	// При R - G до 1 корпус и дым остаются нетронутыми, от 6 перекраска полная.
 	// Учитываем исходную альфу, так как прозрачный фон маски содержит розовый RGB.

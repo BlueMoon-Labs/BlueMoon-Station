@@ -898,6 +898,47 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/open/indestructible/white
 	icon_state = "white"
 
+/turf/open/indestructible/basalt
+	name = "volcanic floor"
+	icon = 'icons/turf/floors.dmi'
+	icon_state = "basalt"
+	base_icon_state = "basalt"
+	footstep = FOOTSTEP_SAND
+	barefootstep = FOOTSTEP_SAND
+	clawfootstep = FOOTSTEP_SAND
+	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
+	planetary_atmos = TRUE
+	baseturfs = /turf/open/indestructible/basalt
+	var/floor_variance = 15
+
+/turf/open/indestructible/basalt/Initialize(mapload)
+	. = ..()
+	if(prob(floor_variance))
+		icon_state = "[base_icon_state][rand(0,12)]"
+	switch(icon_state)
+		if("basalt1", "basalt2", "basalt3")
+			set_light(2, 0.6, LIGHT_COLOR_LAVA)
+		if("basalt5", "basalt9")
+			set_light(1.4, 0.6, LIGHT_COLOR_LAVA)
+
+/turf/open/indestructible/snow
+	name = "snow"
+	desc = "Выглядит холодным."
+	icon = 'icons/turf/snow.dmi'
+	icon_state = "snow"
+	base_icon_state = "snow"
+	footstep = FOOTSTEP_SAND
+	barefootstep = FOOTSTEP_SAND
+	clawfootstep = FOOTSTEP_SAND
+	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
+	planetary_atmos = TRUE
+	slowdown = 0
+	bullet_bounce_sound = null
+	flags_1 = NONE
+	baseturfs = /turf/open/indestructible/snow
+
 /turf/open/space/basic
 
 /turf/open/water/beach

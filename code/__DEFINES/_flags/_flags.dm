@@ -153,6 +153,8 @@ GLOBAL_LIST_INIT(bitflags, list(
 #define PHASING				(1<<4)
 ///Applied if you're crawling around on the ground/resting.
 #define CRAWLING			(1<<5)
+///Движение не касается земли.
+#define MOVETYPES_NOT_TOUCHING_GROUND (FLYING|FLOATING)
 
 //Fire and Acid stuff, for resistance_flags
 #define LAVA_PROOF		(1<<0)

@@ -12,21 +12,136 @@
 		P.hearted = FALSE
 		P.hearted_until = 0
 
+// Иконки, доступные донатерам в профиле OOC.
+GLOBAL_LIST_INIT(ooc_profile_icons, list(
+	"nuke" = "Ядерная игрушка",
+	"cat" = "Космический кот",
+	"bee" = "Плюшевая пчела",
+	"slime" = "Слайм",
+	"teddy" = "Мишка",
+	"ninja" = "Синий ниндзя",
+	"carp" = "Космический карп",
+	"nar" = "Нарси",
+	"snake" = "Змея",
+	"lizard" = "Ящерица",
+	"sus" = "Подозрительный товарищ",
+	"minisus" = "Маленький подозрительный товарищ",
+	"awwman" = "Милый человек",
+	"awake" = "Бодрый товарищ",
+	"securityk9" = "Служебная собака",
+	"drake" = "Дракон",
+	"kobold" = "Кобольд",
+	"lamp" = "Лампа",
+	"medihound" = "Медицинский пёс",
+	"scrubpuppy" = "Щенок-уборщик",
+	"mr_buckety" = "Мистер Ведёрко",
+	"dr_scanny" = "Доктор Сканни",
+	"fermis" = "Ферми",
+	"moff" = "Моль",
+	"spacelizard" = "Космическая ящерица",
+	"malfai" = "Малф-ИИ",
+	"corgi" = "Корги",
+	"girlycorgi" = "Милый корги",
+	"fox" = "Лис",
+	"deer" = "Олень",
+	"xeno" = "Ксеноморф",
+	"gondola" = "Гондола",
+	"crab" = "Краб",
+	"pupdozer" = "Щенок-бульдозер",
+	"bird" = "Птица",
+	"sergal" = "Сергал",
+	"abductor" = "Абдуктор",
+	"wrench" = "Гаечный ключ",
+	"crowbar" = "Лом",
+	"welder" = "Сварочный аппарат",
+	"drill_screw" = "Дрель",
+	"jaws_cutter" = "Гидравлические ножницы",
+	"saw" = "Пила",
+	"adv_multitool" = "Продвинутый мультитул",
+	"adv_wrench" = "Продвинутый гаечный ключ",
+	"adv_welder" = "Продвинутый сварочный аппарат",
+	"analyzer" = "Анализатор схем",
+	"debugger" = "Отладчик схем",
+	"circuit_printer" = "Принтер схем",
+	"upgrade_disk" = "Диск улучшения",
+	"gavelhammer" = "Судейский молоток",
+	"toyhammer" = "Игрушечный молоток",
+	"camera" = "Фотоаппарат",
+	"binoculars" = "Бинокль",
+	"umbrella_closed" = "Зонт",
+	"skateboard" = "Скейтборд",
+	"punching_glove" = "Боксёрская перчатка",
+	"blueprints" = "Чертежи",
+	"donkpocket" = "Донк-покет",
+	"waffles" = "Вафли",
+	"chocolatebar" = "Шоколадка",
+	"fortune_cookie" = "Печенье с предсказанием",
+	"hotdog" = "Хот-дог",
+	"taco" = "Тако",
+	"flux" = "Энергетический поток",
+	"pride" = "Радужный символ",
+	"rosary" = "Чётки",
+	"paint_red" = "Красная краска",
+	"latexballon" = "Воздушный шарик",
+	"banner" = "Знамя",
+))
+
+// Эффекты имени открываются по уровням подписки.
+GLOBAL_LIST_INIT(ooc_profile_effects, list(
+	"none" = "Без эффекта",
+	"metallic" = "Металлик",
+	"glowing" = "Сияние",
+	"rainbow" = "Радуга",
+	"neon" = "Неон",
+	"pulse" = "Пульсация",
+))
+
 /// Formats a player's OOC display name, including heart and BYOND member badges.
 /proc/get_ooc_keyname(client/C)
 	if(!C)
 		return "Unknown"
-	var/keyname = C.key
+	var/keyname = html_encode(C.key)
 	var/datum/asset/spritesheet_batched/chat/sheet = get_asset_datum(/datum/asset/spritesheet_batched/chat)
 	var/heart_suffix = ""
 	if(client_has_active_heart(C))
 		var/heart_tag = sheet?.icon_tag("emoji-heart")
 		if(heart_tag)
 			heart_suffix = " [heart_tag]"
+	var/show_public_profile = C.prefs?.toggles & MEMBER_PUBLIC
+	if(show_public_profile && IS_CKEY_DONATOR_GROUP(C.key, DONATOR_GROUP_TIER_1))
+		var/profile_icon = sanitize_inlist(C.prefs.ooc_icon, GLOB.ooc_profile_icons, OOC_PROFILE_DEFAULT_ICON)
+		var/profile_name = html_encode(C.key)
+		var/profile_icon_tag = sheet?.icon_tag("ooc-profile-[profile_icon]") || ""
+		var/profile_effect = sanitize_inlist(C.prefs.ooc_effect, GLOB.ooc_profile_effects, "none")
+		if(!ooc_profile_effect_is_unlocked(C, profile_effect))
+			profile_effect = "none"
+		var/profile_color = C.prefs.ooccolor && (C.prefs.custom_colors & CUSTOM_OOC) ? C.prefs.ooccolor : GLOB.normal_ooc_colour
+		var/profile_class = "ooc-profile-name"
+		if(profile_effect != "none")
+			profile_class = "[profile_class] ooc-profile-name--[profile_effect]"
+		var/profile_badge = profile_icon_tag ? "<span class='ooc-profile-badge'>[profile_icon_tag]</span>" : ""
+		var/profile_markup = "[profile_badge]<span class='[profile_class]' style='--ooc-profile-color: [profile_color]'>[profile_name]</span>[heart_suffix]"
+		return "<font color='[profile_color]'>[profile_markup]</font>"
 	keyname = "[keyname][heart_suffix]"
-	if(C.prefs?.unlock_content && (C.prefs.toggles & MEMBER_PUBLIC))
+	if(C.prefs?.unlock_content && show_public_profile)
 		keyname = "<font color='[C.prefs.ooccolor && (C.prefs.custom_colors & CUSTOM_OOC) ? C.prefs.ooccolor : GLOB.normal_ooc_colour]'>[sheet?.icon_tag("member-ooc")][keyname]</font>"
 	return keyname
+
+// Проверяет доступ к визуальному эффекту независимо от данных, пришедших из UI или сейва.
+/proc/ooc_profile_effect_is_unlocked(client/C, effect_id)
+	if(effect_id == "none")
+		return TRUE
+	return IS_CKEY_DONATOR_GROUP(C.key, DONATOR_GROUP_TIER_2)
+
+// Ограничивает длину ника после удаления служебных и HTML-разделителей, не обрезая UTF-8 по байтам.
+/proc/sanitize_ooc_profile_nickname(nickname)
+	if(!istext(nickname))
+		return ""
+	nickname = strip_control_chars(nickname)
+	nickname = sanitize_simple(nickname, list("\n" = " ", "\t" = " ", ascii2text(13) = " "))
+	var/static/regex/html_delimiters = regex(@"[<>]", "g")
+	nickname = html_delimiters.Replace(nickname, "")
+	return copytext_char(trimtext(nickname), 1, OOC_PROFILE_NICKNAME_MAX_LENGTH + 1)
 
 /// ckey() drops every non-ASCII letter, so Cyrillic names need their own key.
 /proc/heart_name_key(text)

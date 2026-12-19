@@ -85,6 +85,17 @@
 	path = /obj/item/personal_music_box
 	cost = 4
 
+// Одноразовые маяки пацифицированной фауны: существо ручное, без урона, без людей и боссов
+/datum/gear/donator/t2/fauna_space_summon_beacon
+	name = "Маяк призыва: фауна космоса"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/space
+
+/datum/gear/donator/t2/fauna_lavaland_summon_beacon
+	name = "Маяк призыва: фауна Лавленда"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/lavaland
+
 ////////////////////////////////////////////////////////////////////////
 
 

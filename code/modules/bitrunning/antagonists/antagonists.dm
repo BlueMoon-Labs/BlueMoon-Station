@@ -114,11 +114,17 @@
 
 /datum/outfit/cyber_police
 	name = ROLE_CYBER_POLICE
-	glasses = /obj/item/clothing/glasses/sunglasses
+	glasses = /obj/item/clothing/glasses/night
 	gloves = /obj/item/clothing/gloves/color/black
 	id = /obj/item/card/id/advanced
 	shoes = /obj/item/clothing/shoes/laceup
 	uniform = /obj/item/clothing/under/suit/black_really
+	back = /obj/item/storage/backpack/security
+	backpack_contents = list(
+		/obj/item/gun/ballistic/automatic/pistol = 1,
+		/obj/item/ammo_box/magazine/m10mm = 1,
+	)
+	l_hand = /obj/item/gun/ballistic/automatic/wt550/standart
 
 /datum/outfit/cyber_police/pre_equip(mob/living/carbon/human/user, visuals_only)
 	if(!visuals_only)
@@ -155,6 +161,7 @@
 /datum/outfit/cyber_police/tactical
 	name = ROLE_CYBER_TAC
 	back = /obj/item/mod/control/pre_equipped/elite
+	backpack_contents = null
 	l_hand = /obj/item/gun/ballistic/automatic/m90
 	l_pocket = /obj/item/ammo_box/magazine/m556
 	r_pocket = /obj/item/ammo_box/magazine/m556

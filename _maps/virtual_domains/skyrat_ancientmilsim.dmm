@@ -1,23 +1,31 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim{
+	ghost_usable = 0
+	},
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "ab" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim{
+	ghost_usable = 0
+	},
 /obj/structure/toilet,
 /obj/machinery/light/small/dim/directional/north,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_toilet)
 "ac" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim{
+	ghost_usable = 0
+	},
 /obj/structure/chair{
 	dir = 1
 	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_cafe)
 "ad" = (
-/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim,
+/obj/effect/mob_spawn/human/virtual_domain/ancient_milsim{
+	ghost_usable = 0
+	},
 /obj/structure/chair/stool/bar/directional/south,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
@@ -653,7 +661,19 @@
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_cafe)
 "sa" = (
-/obj/machinery/door/airlock/public/glass,
+/obj/machinery/door/keycard{
+	name = "yellow keycard door";
+	desc = "Дверь нижнего входа, запертая на жёлтую ключ-карту.";
+	puzzle_id = "milsim_yellow"
+	},
+/turf/open/floor/plasteel,
+/area/virtual_domain/ancient_milsim/snpc_exit)
+"ae" = (
+/obj/machinery/door/keycard{
+	name = "blue keycard door";
+	desc = "Дверь нижнего входа, запертая на синюю ключ-карту.";
+	puzzle_id = "milsim_blue"
+	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_exit)
 "ss" = (
@@ -1145,6 +1165,11 @@
 /obj/machinery/light/small/dim/directional/south,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_reward)
+"DN" = (
+/obj/structure/flora/bush/ferny/style_random,
+/obj/machinery/power/floodlight/urbanismlight/mesamisc,
+/turf/open/floor/grass,
+/area/virtual_domain/ancient_milsim/loot_camp)
 "DO" = (
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/atrium)
@@ -1187,7 +1212,12 @@
 	},
 /area/virtual_domain/ancient_milsim/atrium)
 "El" = (
-/obj/item/keycard,
+/obj/item/keycard{
+	name = "yellow military keycard";
+	desc = "Карта доступа к жёлтой двери нижнего входа.";
+	puzzle_id = "milsim_yellow";
+	color = "#f0da12"
+	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/atrium)
 "Ey" = (
@@ -1200,8 +1230,12 @@
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/carrier)
 "ED" = (
-/obj/structure/closet/crate/secure,
-/obj/item/keycard,
+/obj/item/keycard{
+	name = "blue military keycard";
+	desc = "Карта доступа к синей двери нижнего входа.";
+	puzzle_id = "milsim_blue";
+	color = "#3bbbdb"
+	},
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/snpc_cave)
 "EE" = (
@@ -1487,8 +1521,12 @@
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/snpc_cave)
 "MQ" = (
-/obj/item/keycard,
-/obj/effect/landmark/bitrunning/mob_segment,
+/obj/item/keycard{
+	name = "yellow military keycard";
+	desc = "Карта доступа к жёлтой двери нижнего входа.";
+	puzzle_id = "milsim_yellow";
+	color = "#f0da12"
+	},
 /turf/open/floor/plating,
 /area/virtual_domain/ancient_milsim/janitor)
 "MU" = (
@@ -1519,6 +1557,10 @@
 /obj/structure/table/wood,
 /turf/open/floor/carpet/red,
 /area/virtual_domain/ancient_milsim/snpc_bar)
+"NC" = (
+/obj/machinery/power/floodlight/urbanismlight/mesamisc,
+/turf/open/floor/grass,
+/area/virtual_domain/ancient_milsim/snpc_ground)
 "NJ" = (
 /obj/effect/baseturf_helper/virtual_domain,
 /turf/open/floor/grass,
@@ -1707,7 +1749,7 @@
 /area/virtual_domain/ancient_milsim/snpc_bar)
 "RP" = (
 /obj/effect/mapping_helpers,
-/obj/vehicle/sealed/mecha/combat/gygax,
+/obj/vehicle/sealed/mecha/combat/gygax/loaded,
 /turf/open/floor/plasteel/dark,
 /area/virtual_domain/ancient_milsim/carrier)
 "RU" = (
@@ -1854,11 +1896,12 @@
 	},
 /area/virtual_domain/ancient_milsim/atrium)
 "VC" = (
-/obj/machinery/dryer{
-	pixel_y = -26;
-	dir = 1
+/obj/item/keycard{
+	name = "blue military keycard";
+	desc = "Карта доступа к синей двери нижнего входа.";
+	puzzle_id = "milsim_blue";
+	color = "#3bbbdb"
 	},
-/obj/item/keycard,
 /turf/open/floor/plasteel,
 /area/virtual_domain/ancient_milsim/snpc_toilet)
 "VO" = (
@@ -1977,6 +2020,10 @@
 /obj/effect/landmark/bitrunning/mob_segment,
 /turf/open/floor/plating/dirt,
 /area/virtual_domain/ancient_milsim/loot_camp)
+"ZN" = (
+/obj/structure/bonfire/prelit,
+/turf/open/floor/plating/dirt,
+/area/virtual_domain/ancient_milsim/snpc_ground)
 "ZQ" = (
 /obj/structure/sign/flag/hc/directional/east,
 /turf/open/floor/carpet/red,
@@ -2245,7 +2292,7 @@ JG
 Wr
 Cd
 Cd
-Cd
+NC
 Cd
 Cd
 eF
@@ -2284,7 +2331,7 @@ nu
 nu
 Uz
 qn
-qn
+ZN
 JG
 qn
 qn
@@ -2897,8 +2944,8 @@ wr
 cF
 ob
 uZ
-jS
 Zd
+jS
 rT
 sX
 sX
@@ -2987,7 +3034,7 @@ Cd
 Cd
 Cd
 Cd
-Cd
+NC
 Cd
 Cd
 Cd
@@ -3673,7 +3720,7 @@ Uz
 Vl
 Vl
 Vl
-qC
+DN
 Vl
 Vl
 QP
@@ -3706,9 +3753,9 @@ Hd
 Hd
 Hd
 Hd
-Yl
-qZ
 Hd
+Hd
+qZ
 Hd
 sY
 PS
@@ -3946,7 +3993,7 @@ sY
 PS
 Sl
 uz
-sa
+ae
 uz
 er
 er
@@ -3993,7 +4040,7 @@ wh
 go
 Pt
 Hd
-Hd
+Yl
 Hd
 Hd
 Hd
@@ -4166,8 +4213,8 @@ pY
 go
 go
 oe
-Ek
 Jj
+Ek
 KN
 Ku
 Ku
@@ -4688,8 +4735,8 @@ dd
 dd
 Ku
 ba
-CJ
 OZ
+CJ
 VO
 Ku
 Ku

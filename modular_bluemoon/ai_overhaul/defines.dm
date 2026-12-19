@@ -54,6 +54,13 @@ GLOBAL_LIST_INIT(ai_project_categories, list(
 
 #define AI_BRIDGE_ALIGNMENT_TOLERANCE 20
 
+// Визуал ядра GLaDOS (используется и в AI-overhaul, и в portal-модуле).
+#define APERTURE_GLADOS_ICON 'modular_bluemoon/icons/mob/glados.dmi'
+#define APERTURE_GLADOS_ICON_STATE "Glados"
+#define APERTURE_GLADOS_ICON_WIGGLE "GladosWiggle"
+#define APERTURE_GLADOS_ICON_LOOK_LEFT "GladosLookingLeft"
+#define APERTURE_GLADOS_ICON_LOOK_RIGHT "GladosLookingRig"
+
 #define AI_CABLE_NORTHEAST (1<<4)
 #define AI_CABLE_SOUTHEAST (1<<5)
 #define AI_CABLE_NORTHWEST (1<<6)

@@ -30,6 +30,11 @@ type ChatData = {
   tgui_input_verbs: boolean;
   max_chat_length: number;
   auto_capitalize_enabled: boolean;
+  ooc_profile_access?: boolean;
+  ooc_icon?: string;
+  ooc_effect?: string;
+  ooc_icon_options?: { value: string; label: string }[];
+  ooc_effect_options?: { value: string; label: string }[];
 };
 
 const GHOST_FORM_OPTIONS = [
@@ -169,7 +174,7 @@ const dropdownRow = (label: string, options: any[], selected: string | number, o
           options={options.map(o => typeof o === 'string' ? o : o.label)}
           selected={typeof selected === 'number'
             ? options.find(o => o.value === selected)?.label
-            : selected}
+            : options.find(o => typeof o !== 'string' && o.value === selected)?.label || selected}
           onSelected={value => {
             const opt = options.find(o => (typeof o === 'string' ? o : o.label) === value);
             onSelected(typeof opt === 'string' ? opt : opt.value);
@@ -179,6 +184,28 @@ const dropdownRow = (label: string, options: any[], selected: string | number, o
     </Stack>
   </Stack.Item>
 );
+
+const OOC_PROFILE = (data: ChatData, act: Function) => {
+  if (!data.ooc_profile_access) {
+    return null;
+  }
+
+  return (
+    <>
+      <Stack.Divider />
+      <Stack.Item>
+        <div className="GamePreferences__label" style={{ opacity: 0.65, fontSize: '0.85em', marginBottom: '0.25rem' }}>
+          Профиль донатера в OOC
+        </div>
+        <div className="GamePreferences__hint">Профиль виден другим игрокам при включённой публичности участника.</div>
+      </Stack.Item>
+      {dropdownRow('Иконка', data.ooc_icon_options || [], data.ooc_icon || 'nuke',
+        value => act('set_ooc_profile', { flag: 'icon', value }))}
+      {dropdownRow('Эффект имени', data.ooc_effect_options || [], data.ooc_effect || 'none',
+        value => act('set_ooc_profile', { flag: 'effect', value }))}
+    </>
+  );
+};
 
 export const ChatSection = (props) => {
   const { act, data } = useBackend<ChatData>();
@@ -213,6 +240,7 @@ export const ChatSection = (props) => {
             value => act('set_ui_pref', { flag: 'ghost_others', value }),
             'Как отображать призраков других игроков')}
           {OOC_COLORS(data, act)}
+          {OOC_PROFILE(data, act)}
         </Stack>
       </Stack.Item>
       <Stack.Item basis="50%">
