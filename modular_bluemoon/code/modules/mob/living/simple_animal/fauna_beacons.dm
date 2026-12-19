@@ -87,4 +87,3 @@
 		"Ледяной демон" = /mob/living/simple_animal/hostile/asteroid/ice_demon,
 		"Вумборианская фугу" = /mob/living/simple_animal/hostile/asteroid/fugu,
 		"Бес" = /mob/living/simple_animal/hostile/asteroid/imp)
-

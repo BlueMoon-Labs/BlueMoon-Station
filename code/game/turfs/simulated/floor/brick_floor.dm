@@ -111,4 +111,3 @@
 
 /turf/open/floor/brick/dark/pattern11
 	icon_state = "dark_pattern_11"
-

@@ -1,5 +1,9 @@
 /mob/dead/observer/Logout()
 	update_z(null)
+	if(ghost_t_ray_timer)
+		deltimer(ghost_t_ray_timer)
+		ghost_t_ray_timer = null
+	ghost_t_ray = FALSE
 	if (client)
 		switch(lastsetting)
 			if(GHOST_OTHERS_DEFAULT_SPRITE)
@@ -17,5 +21,5 @@
 			observetarget = null
 	..()
 	mind?.current?.loc?.on_log(FALSE)
-	if(!QDELING(src) && !key)
+	if(!QDELING(src) && !key && !keep_while_keyless)
 		qdel(src)
