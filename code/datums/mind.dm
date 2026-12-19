@@ -1575,6 +1575,9 @@ GLOBAL_LIST(objective_choices)
 		if (!new_role)
 			return
 		assigned_role = new_role
+		dismissed_role = null
+		dismissed_role_rehire_blocked = FALSE
+		employment_version++
 
 	else if (href_list["memory_edit"])
 		var/new_memo = stripped_multiline_input(usr, "Write new memory", "Memory", memory, MAX_MESSAGE_LEN)
