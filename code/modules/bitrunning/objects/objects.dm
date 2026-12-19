@@ -287,10 +287,10 @@
 	)
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/dragon/bitrunning
-	die_with_shapeshifted_form = FALSE
+	die_with_shapeshifted_form = TRUE
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/polar_bear/bitrunning
-	die_with_shapeshifted_form = FALSE
+	die_with_shapeshifted_form = TRUE
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/cheese
 	name = "Summon Cheese"
