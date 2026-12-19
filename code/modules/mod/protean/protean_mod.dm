@@ -376,14 +376,6 @@
 	if(servo?.active)
 		servo.on_deactivation()
 
-/obj/item/mod/module/proc/drain_power(amount)
-	if(!check_power(amount))
-		return FALSE
-	return mod.subtract_charge(amount * (mod?.get_module_power_factor() || 1))
-
-/obj/item/mod/module/proc/check_power(amount)
-	return mod?.check_charge(amount * (mod?.get_module_power_factor() || 1))
-
 /obj/item/modular_computer/pda/protean
 	name = "protean integrated PDA"
 	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
@@ -404,8 +396,14 @@
 	return suit?.get_protean()?.stat != DEAD
 
 /obj/item/modular_computer/pda/protean/ui_state(mob/user)
-	var/obj/item/mod/core/protean/core = loc
+	return GLOB.protean_pda_state
+
+GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+
+/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
+	var/obj/item/modular_computer/pda/protean/pda = src_object
+	var/obj/item/mod/core/protean/core = pda?.loc
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	if(user == suit?.get_protean() && user.loc == suit)
-		return GLOB.contained_state
-	return ..()
+	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+		return UI_CLOSE
+	return user.shared_ui_interaction(src_object)

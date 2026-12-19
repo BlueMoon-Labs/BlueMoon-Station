@@ -133,7 +133,7 @@
 
 /mob/living/carbon/proc/do_protean_pda()
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
-	suit?.integrated_pda?.ui_interact(src)
+	suit?.integrated_pda?.interact(src)
 
 /mob/living/carbon/proc/protean_heal()
 	set name = "Восстановить органы и конечности"

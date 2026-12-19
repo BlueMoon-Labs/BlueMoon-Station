@@ -179,6 +179,8 @@
 		if(holder.wear_suit) // мыться в костюме нельзя
 			if(!protean_suit || holder.wear_suit != protean_suit.get_chestplate())
 				return
+		if(protean_suit?.get_chestplate()?.overslot)
+			return
 
 		if(!get_location_accessible(holder, BODY_ZONE_HEAD)) // мыться в шапочке нельзя
 			return

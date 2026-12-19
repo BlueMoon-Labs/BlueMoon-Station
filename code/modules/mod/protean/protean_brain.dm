@@ -20,6 +20,7 @@
 	var/transform_animation = 1.2 SECONDS
 	var/rebuild_time = 30 SECONDS
 	var/rebuilding = FALSE
+	var/rebuild_cycle = 0
 
 	var/revive_timer_id
 	var/revive_check_timer_id
@@ -361,9 +362,12 @@
 		to_chat(body, span_notice("Your body does not need repairs."))
 		return FALSE
 	rebuilding = TRUE
+	rebuild_cycle++
+	var/rebuild_id = rebuild_cycle
 	var/cycle = transform_cycle
 	var/ready = do_after(body, rebuild_time, suit, IGNORE_INCAPACITATED, progress_loc = body)
-	rebuilding = FALSE
+	if(rebuild_id == rebuild_cycle)
+		rebuilding = FALSE
 	if(cycle != transform_cycle)
 		return FALSE
 	if(!ready || QDELETED(src) || owner != body || QDELETED(suit) || get_protean_modsuit(body) != suit || body.loc != suit || dead)
@@ -380,6 +384,9 @@
 /obj/item/organ/brain/protean/proc/has_repairable_damage(mob/living/carbon/body)
 	for(var/obj/item/bodypart/limb as anything in body.bodyparts)
 		if(limb.brute_dam > 0 || limb.burn_dam > 0 || limb.stamina_dam > 0)
+			return TRUE
+	for(var/zone in limb_cache)
+		if(!body.get_bodypart(zone))
 			return TRUE
 	var/static/list/organ_types = list(
 		ORGAN_SLOT_EYES = /obj/item/organ/eyes/protean,
