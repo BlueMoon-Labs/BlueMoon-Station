@@ -1187,9 +1187,7 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
 		if(vox_model != "BlueMoon")
 			. += "-vox-model=[vox_model]"
-			if(vox_model == "Paradise") // Bluemoon ADD
-				. += "-vox-tone=[resolve_vox_paradise_skin_tone(dna.features["vox_paradise_skin_tone"])]"
-		else
+		if(can_dye_vox_body(dna.species, vox_model))
 			var/vox_dye = get_vox_body_dye(dna.features) // Bluemoon ADD
 			if(vox_dye)
 				. += "-vox-dye=[vox_dye]"

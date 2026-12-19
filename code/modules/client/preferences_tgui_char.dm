@@ -492,9 +492,8 @@
 
 	fields += list(color_ff("mcolor", "Основной цвет тела", FEATURE_COLOR_MUTANT))
 	var/list/vox_color = color_ff("vox_body_color", "Цвет чешуи", FEATURE_COLOR_PLAIN) // Bluemoon ADD
-	vox_color["hint"] = "Цвет модели BlueMoon. Естественная окраска — #[VOX_BODY_COLOR_DEFAULT]."
+	vox_color["hint"] = "Цвет чешуи и хвоста моделей BlueMoon и Paradise. Значение по умолчанию возвращает естественную окраску модели."
 	fields += list(vox_color)
-	fields += list(list_ff("vox_paradise_skin_tone", "Тон кожи Paradise", get_vox_paradise_skin_tone_options(), hint = "Готовые оттенки модели Paradise. Стиль хвоста выбирается отдельно.")) // Bluemoon ADD
 	fields += list(color_ff("mcolor2", "Вторичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
@@ -781,7 +780,6 @@
 	data["skinToneCustom"] = !!CONFIG_GET(flag/allow_custom_skintones)
 	data["hasMutantColors"] = (MUTCOLORS in species.species_traits) || (MUTCOLORS_PARTSONLY in species.species_traits)
 	data["canChangeVoxBodyColor"] = can_dye_vox_body(species, prefs.features["vox_body_model"]) // Bluemoon ADD
-	data["canChangeVoxParadiseSkinTone"] = can_choose_vox_paradise_skin_tone(species, prefs.features["vox_body_model"]) // Bluemoon ADD
 	data["canChangeBodySize"] = data["hasMutantColors"] || species.allow_custom_body_size // Bluemoon ADD
 
 	data["hasEyes"] = !(NOEYES in species.species_traits)
@@ -851,6 +849,8 @@
 			return null
 		return raw * (field["scale"] || 1)
 	if(field["type"] == FEATURE_COLOR)
+		if(key == "vox_body_color") // Bluemoon ADD: Show the current model's natural colour until a custom shade is chosen.
+			return color_to_ui(get_vox_tail_color(prefs.features, FALSE))
 		return color_to_ui(raw)
 	if(field["type"] == FEATURE_REAGENT)
 		return "[raw]"
@@ -2438,12 +2438,15 @@
 	var/primary = "[mutant_string]_primary"
 	var/secondary = "[mutant_string]_secondary"
 	var/tertiary = "[mutant_string]_tertiary"
+	var/vox_tail = (part == "mam_tail" && istype(prefs.pref_species, /datum/species/mammal/vox)) // Bluemoon ADD
 	if(!feats[primary])
-		feats[primary] = feats["mcolor"]
+		feats[primary] = vox_tail ? get_vox_tail_color(feats, FALSE) : feats["mcolor"]
 	if(!feats[secondary])
 		feats[secondary] = feats["mcolor2"]
 	if(!feats[tertiary])
 		feats[tertiary] = feats["mcolor3"]
+	if(vox_tail && (feats[primary] == "F8F8F8" || feats[primary] == "FFFFFF")) // Bluemoon ADD: Old Vox defaults follow the scale colour again.
+		feats[primary] = get_vox_tail_color(feats, FALSE)
 
 	var/matrixed_sections = accessory.matrixed_sections
 	if(accessory.color_src == MATRIXED && !matrixed_sections)
@@ -2577,8 +2580,6 @@
 	if(!istext(key))
 		return
 	if(key == "vox_body_color" && !can_dye_vox_body(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
-		return
-	if(key == "vox_paradise_skin_tone" && !can_choose_vox_paradise_skin_tone(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
 		return
 	var/list/field
 	for(var/list/candidate in get_feature_fields())

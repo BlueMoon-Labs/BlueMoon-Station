@@ -142,3 +142,36 @@
 	TEST_ASSERT(!has_tail_state(vox, BODY_FRONT_LAYER, "m_tailwag_primalis_albino_FRONT"), "An amputated Bubber tail stops rendering.")
 	TEST_ASSERT(tail.attach_limb(vox, special = TRUE), "The limb can be attached again.")
 	TEST_ASSERT(has_tail_state(vox, BODY_BEHIND_LAYER, "m_tail_primalis_albino_BEHIND"), "Reattachment restores the same style at rest.")
+
+/datum/unit_test/vox_tail_recolor/Run() // Bluemoon ADD
+	var/datum/species/species = new /datum/species/mammal/vox
+	var/list/features = list(
+		"vox_body_model" = "Paradise",
+		"vox_body_color" = VOX_BODY_COLOR_DEFAULT,
+	)
+	TEST_ASSERT(can_dye_vox_body(species, "Paradise"), "Модель Paradise окрашивается цветом чешуи.")
+	TEST_ASSERT(can_dye_vox_body(species, "BlueMoon"), "Модель BlueMoon сохраняет окраску цветом чешуи.")
+	TEST_ASSERT(!can_dye_vox_body(species, "Bubber Station"), "У модели Bubber остаётся запечённая палитра.")
+	TEST_ASSERT_NULL(get_vox_body_dye(features), "Цвет по умолчанию оставляет оригинальную палитру Paradise.")
+	TEST_ASSERT("vox_chest_m" in icon_states('modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi'), "У маски Paradise есть состояния тела.")
+	TEST_ASSERT("vox_digitigrade_1_l_leg_behind" in icon_states('modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi'), "У маски Paradise есть состояния ног.")
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "808D11", "Хвост Paradise по умолчанию совпадает с естественной окраской тела.")
+	features["vox_body_color"] = "C94A6E"
+	TEST_ASSERT_EQUAL(get_vox_body_dye(features), "C94A6E", "Пользовательский цвет уходит в краситель чешуи.")
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "C94A6E", "Хвост следует пользовательскому цвету чешуи.")
+	features["tail_primary"] = "112233"
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, TRUE), "112233", "Продвинутая раскраска задаёт хвосту отдельный цвет.")
+	features["vox_body_model"] = "BlueMoon"
+	features["vox_body_color"] = VOX_BODY_COLOR_DEFAULT
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), VOX_BODY_COLOR_DEFAULT, "Хвост BlueMoon по умолчанию совпадает с естественной окраской тела.")
+
+	var/datum/sprite_accessory/tails/mam_tails/vox/resting_tail = GLOB.mam_tails_list["Vox"]
+	var/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/animated_tail = GLOB.mam_tails_animated_list["Vox"]
+	TEST_ASSERT(resting_tail?.do_colouration && resting_tail.color_src == MUTCOLORS, "Неподвижный хвост Vox перекрашивается.")
+	TEST_ASSERT(animated_tail?.do_colouration && animated_tail.color_src == MUTCOLORS, "Анимация хвоста Vox перекрашивается.")
+	var/datum/sprite_accessory/tails/mam_tails/vox/bubber/bubber_tail = GLOB.mam_tails_list["Vox (Bubber)"]
+	var/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/bubber_animated = GLOB.mam_tails_animated_list["Vox (Bubber)"]
+	TEST_ASSERT(bubber_tail?.do_colouration && bubber_tail.color_src == MUTCOLORS, "Серый хвост Vox (Bubber) тоже перекрашивается.")
+	TEST_ASSERT(bubber_animated?.do_colouration && bubber_animated.color_src == MUTCOLORS, "Анимация Vox (Bubber) тоже перекрашивается.")
+	var/datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/primalis_tail = GLOB.mam_tails_list["Vox Primalis Tail"]
+	TEST_ASSERT(primalis_tail?.color_src == NONE, "Запечённые хвосты Primalis не перекрашиваются.")
