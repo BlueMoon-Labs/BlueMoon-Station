@@ -357,24 +357,44 @@
 	if(!istype(stomach) || stomach.metal < PROTEAN_REBUILD_COST)
 		to_chat(body, span_warning("Not enough metal to heal body!"))
 		return FALSE
+	if(!has_repairable_damage(body))
+		to_chat(body, span_notice("Your body does not need repairs."))
+		return FALSE
 	rebuilding = TRUE
 	var/cycle = transform_cycle
 	var/ready = do_after(body, rebuild_time, suit, IGNORE_INCAPACITATED, progress_loc = body)
+	rebuilding = FALSE
 	if(cycle != transform_cycle)
 		return FALSE
-	rebuilding = FALSE
 	if(!ready || QDELETED(src) || owner != body || QDELETED(suit) || get_protean_modsuit(body) != suit || body.loc != suit || dead)
 		return FALSE
 	if(QDELETED(stomach) || body.getorganslot(ORGAN_SLOT_STOMACH) != stomach || stomach.metal < PROTEAN_REBUILD_COST)
+		return FALSE
+	if(!has_repairable_damage(body))
 		return FALSE
 	stomach.metal -= PROTEAN_REBUILD_COST
 	rebuild_limbs(body)
 	rebuild_organs(body)
 	return TRUE
 
+/obj/item/organ/brain/protean/proc/has_repairable_damage(mob/living/carbon/body)
+	for(var/obj/item/bodypart/limb as anything in body.bodyparts)
+		if(limb.brute_dam > 0 || limb.burn_dam > 0 || limb.stamina_dam > 0)
+			return TRUE
+	var/static/list/organ_types = list(
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes/protean,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/cybernetic/protean,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears/protean,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver/protean)
+	for(var/organ_slot in organ_types)
+		var/obj/item/organ/organ = body.getorganslot(organ_slot)
+		if(!organ || organ.damage > 0 || !istype(organ, organ_types[organ_slot]))
+			return TRUE
+	return FALSE
+
 /obj/item/organ/brain/protean/proc/rebuild_limbs(mob/living/carbon/body)
 	for(var/obj/item/bodypart/existing as anything in body.bodyparts)
-		existing.heal_damage(existing.brute_dam, existing.burn_dam)
+		existing.heal_damage(existing.brute_dam, existing.burn_dam, existing.stamina_dam)
 	for(var/zone in limb_cache)
 		if(body.get_bodypart(zone))
 			continue
@@ -402,12 +422,15 @@
 		ORGAN_SLOT_LIVER = /obj/item/organ/liver/protean)
 	for(var/slot in organ_types)
 		var/obj/item/organ/organ = body.getorganslot(slot)
+		var/organ_type = organ_types[slot]
+		if(organ && !istype(organ, organ_type))
+			organ.Remove(TRUE)
+			qdel(organ)
+			organ = null
 		if(!organ)
-			var/organ_type = organ_types[slot]
 			organ = new organ_type()
 			organ.Insert(body, special = TRUE)
-			continue
-		if(organ.organ_flags & ORGAN_NANOMACHINE)
+		else
 			organ.setOrganDamage(0)
 
 /obj/item/organ/brain/protean/proc/revive()
