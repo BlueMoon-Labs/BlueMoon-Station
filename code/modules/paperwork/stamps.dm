@@ -13,6 +13,9 @@
 	attack_verb = list("stamped")
 
 	var/on_paper_icon_state = "stamp-ok"
+	/// Стабильный идентификатор печати (по умолчанию путь типа). Нужен документам,
+	/// которые проверяют, чьими печатями они подписаны, - внешний вид подделать проще.
+	var/stamp_id
 
 /obj/item/stamp/suicide_act(mob/user)
 	user.visible_message("<span class='suicide'>[user] stamps 'VOID' on [user.ru_ego()] forehead, then promptly falls over, dead.</span>")
@@ -23,7 +26,8 @@
 	return list(
 		interaction_mode = MODE_STAMPING,
 		stamp_icon_state = icon_state,
-		stamp_class = sheet.icon_class_name(on_paper_icon_state)
+		stamp_class = sheet.icon_class_name(on_paper_icon_state),
+		stamp_id = stamp_id || "[type]"
 	)
 
 /obj/item/stamp/qm

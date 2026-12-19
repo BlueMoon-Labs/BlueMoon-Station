@@ -34,8 +34,9 @@
 		P.name = paper_title
 	P.update_appearance()
 	stored_paper--
-	P = null
-	return TRUE
+	// Возвращаем сам лист: вызывающий код по-прежнему проверяет результат на истинность,
+	// но теперь может и удержать напечатанный документ (например, для сверки серийного номера).
+	return P
 
 /obj/item/computer_hardware/printer/proc/do_after_bin_checks(mob/user, obj/item/paper_bin/bin)
 	return !QDELETED(bin) && bin.total_paper >= 1 && Adjacent(user) && stored_paper < max_paper

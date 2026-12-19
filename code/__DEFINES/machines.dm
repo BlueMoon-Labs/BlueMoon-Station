@@ -53,6 +53,7 @@
 #define MC_AI "AI"
 #define MC_SENSORS "SENSORS"
 #define MC_SIGNALER "SIGNALER"
+#define MC_PAPER_SCAN "PAPER_SCAN" // BLUEMOON ADD - модуль сканера документов для модульных консолей
 
 //NTNet stuff, for modular computers
 									// NTNet module-configuration values. Do not change these. If you need to add another use larger number (5..6..7 etc)

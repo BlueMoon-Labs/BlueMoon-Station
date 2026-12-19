@@ -9,6 +9,14 @@
 /datum/computer_file/program/proc/event_idinsert(is_background, obj/item/card/id/id_card, device_type)
 	return
 
+// Called when a paper is inserted into a document scanner module. Paper is inserted BEFORE this proc.
+/datum/computer_file/program/proc/event_paperinsert(is_background, obj/item/paper/paper, device_type)
+	return
+
+// Called when a paper is removed from a document scanner module. Paper is removed BEFORE this proc.
+/datum/computer_file/program/proc/event_paperremoved(is_background, obj/item/paper/paper, device_type)
+	return
+
 // Called when the computer fails due to power loss. Override when program wants to specifically react to power loss.
 /datum/computer_file/program/proc/event_powerfailure(background)
 	kill_program(forced = TRUE)
