@@ -85,9 +85,6 @@
 	)
 	if(ishuman(user))
 		var/mob/living/carbon/human/human = user
-		var/image/hair_preview = image(null)
-		hair_preview.overlays = human.overlays_standing[HAIR_LAYER]
-		standart_overlay_choices["hair"] = hair_preview
 		if(mod.theme.body_hardlight)
 			for(var/obj/item/bodypart/part as anything in human.bodyparts)
 				var/image/preview = image(null)
@@ -104,6 +101,11 @@
 
 /datum/action/item_action/mod/hardlight_deploy/proc/get_radial_menu_choices()
 	var/list/choices = standart_overlay_choices.Copy()
+	if(ishuman(mod?.wearer))
+		var/mob/living/carbon/human/human = mod.wearer
+		var/image/hair_preview = image(null)
+		hair_preview.overlays = human.get_hardlight_hair_overlays()
+		choices["hair"] = hair_preview
 	if(mod.allowed_genital_overlays)
 		for(var/key in genital_overlay_choices)
 			choices[key] = genital_overlay_choices[key]

@@ -733,7 +733,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	H.apply_overlay(HAIR_LAYER)
 
 /// The editor requests the selected, unpainted layers from the same renderer used in the world.
-/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE)
+/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE, hardlight_projection = FALSE)
 	var/obj/item/bodypart/head/HD = H.get_bodypart(BODY_ZONE_HEAD)
 	if(!HD) //Decapitated
 		return
@@ -768,7 +768,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEFACIALHAIR)
 			facialhair_hidden = TRUE
 
-	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix))
+	// Скрытые волосы строим отдельно для проекции, не меняя флаги одежды.
+	if(hardlight_projection && facialhair_hidden)
+		dynamic_fhair_suffix = ""
+	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix || hardlight_projection))
 		S = GLOB.facial_hair_styles_list[H.facial_hair_style]
 		if(S && facial_hair_matches_species(H.facial_hair_style, id)) // Bluemoon EDIT
 			//List of all valid dynamic_fhair_suffixes
@@ -831,13 +834,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEHAIR)
 			hair_hidden = TRUE
 
-	if(!hair_hidden || dynamic_hair_suffix)
+	if(hardlight_projection && hair_hidden)
+		dynamic_hair_suffix = ""
+	if(!hair_hidden || dynamic_hair_suffix || hardlight_projection)
 		var/mutable_appearance/hair_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		hair_overlay.category = "HEAD"
 		var/mutable_appearance/gradient_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		gradient_overlay.category = "HEAD"
-		if(!hair_hidden && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) //Applies the debrained overlay if there is no brain (ignore if they are dullahan)
-			if(!(NOBLOOD in species_traits))
+		if((!hair_hidden || hardlight_projection) && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) // Без мозга в обычном рендере показываем соответствующий спрайт.
+			if(!hardlight_projection && !(NOBLOOD in species_traits))
 				hair_overlay.icon = 'icons/mob/human_parts.dmi'
 				hair_overlay.icon_state = "debrained"
 
@@ -908,7 +913,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 									temp = note_icon_alloc_failure("градиент волос [gradient.icon_state] поверх [hair_state]", icon_error)
 							gradient_overlay.icon = temp
 							gradient_overlay.color = "#" + grad_color
-						else if(!editable)
+						else if(!editable && !hardlight_projection)
 							grad_style = null
 							H.grad_style = null
 
