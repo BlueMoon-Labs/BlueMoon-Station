@@ -316,7 +316,7 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/soap_foam
-	name = "мыльная пена"
+	name = "soap foam"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "foam"
 	layer = ABOVE_MOB_LAYER
