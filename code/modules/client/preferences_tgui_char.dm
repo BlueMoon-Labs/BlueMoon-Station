@@ -3225,7 +3225,7 @@
 	data["bloodColor"] = prefs.blood_color
 	data["bloodType"] = prefs.blood_type
 	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
-	// Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+	// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
 	// data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
 	data["hardsuitWithTail"] = FALSE // Compatibility with cached old TGUI clients.
 
@@ -4239,7 +4239,7 @@
 			prefs.custom_blood_color = TRUE
 			return TRUE
 
-		// Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+		// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
 		// if("toggle_hardsuit_with_tail")
 		// 	prefs.features["hardsuit_with_tail"] = !prefs.features["hardsuit_with_tail"]
 		// 	preview_dirty = TRUE

@@ -1289,16 +1289,15 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
 	},
-/obj/structure/chair/office/dark{
-	dir = 8
-	},
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "bcp" = (
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/power/apc/auto_name/north,
+/obj/machinery/power/apc/auto_name/north{
+	req_access = list()
+	},
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
@@ -3223,6 +3222,8 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
 	},
+/obj/structure/table/optable,
+/obj/machinery/defibrillator_mount/directional/south,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "cXK" = (
@@ -4748,6 +4749,13 @@
 	dir = 9
 	},
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/machinery/power/rtg/advanced,
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "egc" = (
@@ -6542,13 +6550,13 @@
 /turf/open/floor/plasteel,
 /area/awaymission/complex/security)
 "fEr" = (
-/obj/structure/closet/secure,
-/obj/effect/turf_decal/tile/purple{
-	dir = 8
+/obj/structure/fence,
+/turf/open/floor/plating/asteroid/snow/complex{
+	slowdown = 1;
+	icon_state = "snow_dug";
+	floor_variance = 0
 	},
-/obj/effect/turf_decal/tile/purple,
-/turf/open/floor/plasteel/white,
-/area/awaymission/complex/facilityresearch)
+/area/awaymission/complex/exterior)
 "fEx" = (
 /obj/structure/table,
 /obj/item/stack/sheet/metal/fifty,
@@ -7460,6 +7468,12 @@
 	},
 /turf/open/floor/plasteel,
 /area/awaymission/complex/mainfacility)
+"gpn" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating,
+/area/awaymission/complex/research)
 "gpD" = (
 /obj/structure/barricade/sandbags,
 /obj/structure/cable{
@@ -7891,6 +7905,12 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating,
 /area/awaymission/complex/engineering)
+"gKJ" = (
+/obj/structure/chair/office/dark{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white,
+/area/awaymission/complex/research)
 "gLm" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/crate,
@@ -8075,11 +8095,12 @@
 /turf/open/floor/wood,
 /area/awaymission/complex/security)
 "gSy" = (
+/obj/structure/lattice/catwalk,
 /obj/structure/cable{
-	icon_state = "2-4"
+	icon_state = "1-4"
 	},
-/turf/closed/wall,
-/area/awaymission/complex/gateway)
+/turf/open/floor/plating,
+/area/awaymission/complex/research)
 "gSH" = (
 /mob/living/simple_animal/hostile/clockwork/marauder,
 /turf/open/floor/plating/asteroid/snow/complex{
@@ -8942,6 +8963,8 @@
 /obj/structure/table,
 /obj/item/storage/box/syringes,
 /obj/item/storage/box/beakers,
+/obj/item/wallframe/camera,
+/obj/item/storage/briefcase/medical,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "hDj" = (
@@ -9676,22 +9699,21 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/chem_dispenser/apothecary,
+/obj/structure/table,
+/obj/machinery/reagentgrinder/constructed,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "iia" = (
+/obj/structure/closet/secure_closet/medical1{
+	req_access = list()
+	},
+/obj/item/reagent_containers/glass/bottle/kelotane,
+/obj/item/reagent_containers/glass/bottle/kelotane,
+/obj/item/reagent_containers/glass/bottle/bicaridine,
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/blue,
-/obj/machinery/chem_heater,
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "iik" = (
@@ -9943,8 +9965,8 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/delivery,
-/obj/item/circuitboard/machine/pacman,
-/obj/structure/closet/crate/engineering,
+/obj/structure/cable,
+/obj/machinery/power/rtg/advanced,
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "ivV" = (
@@ -10335,14 +10357,9 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/blue,
-/obj/machinery/chem_master,
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
+/obj/structure/closet/secure_closet/medical1{
+	req_access = list()
 	},
-/obj/effect/turf_decal/tile/blue{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "iPa" = (
@@ -10874,13 +10891,9 @@
 /area/awaymission/complex/logistics)
 "jmS" = (
 /obj/structure/cable{
-	icon_state = "0-8"
+	icon_state = "4-8"
 	},
-/turf/open/floor/plating/asteroid/snow/complex{
-	slowdown = 1;
-	icon_state = "snow_dug";
-	floor_variance = 0
-	},
+/turf/open/floor/plating,
 /area/awaymission/complex/research)
 "jna" = (
 /turf/closed/wall/rust,
@@ -10910,7 +10923,7 @@
 /area/awaymission/complex/facilityresearch)
 "jpX" = (
 /obj/structure/cable{
-	icon_state = "1-8"
+	icon_state = "1-2"
 	},
 /turf/closed/wall,
 /area/awaymission/complex/gateway)
@@ -12427,8 +12440,6 @@
 /area/awaymission/complex/cultholdout)
 "kxK" = (
 /obj/effect/turf_decal/tile/blue,
-/obj/structure/bed,
-/obj/item/bedsheet/blue,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "kyc" = (
@@ -13078,7 +13089,12 @@
 /turf/open/floor/plasteel,
 /area/awaymission/complex/facilityresearch)
 "lfn" = (
-/obj/effect/turf_decal/loading_area,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/power/terminal{
+	dir = 4
+	},
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "lfx" = (
@@ -14472,6 +14488,13 @@
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/clockwork,
 /area/awaymission/complex/cultfacility)
+"mBc" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/cable{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating,
+/area/awaymission/complex/research)
 "mBw" = (
 /obj/structure/chair{
 	dir = 4
@@ -15774,7 +15797,7 @@
 /area/awaymission/complex/prison)
 "nBY" = (
 /obj/structure/fence/corner{
-	dir = 9
+	dir = 10
 	},
 /turf/open/floor/plating/asteroid/snow/complex{
 	slowdown = 1;
@@ -16907,9 +16930,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
 	},
-/obj/structure/table,
-/obj/item/reagent_containers/dropper,
-/obj/item/storage/firstaid/emergency,
+/obj/structure/closet/crate/freezer/blood,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "oFd" = (
@@ -17322,6 +17343,9 @@
 "oZz" = (
 /obj/structure/fence/door,
 /obj/structure/lattice/catwalk,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "oZD" = (
@@ -17381,7 +17405,7 @@
 /turf/open/floor/wood/damturf/broken5,
 /area/awaymission/complex/command)
 "pbG" = (
-/obj/structure/closet/crate/freezer,
+/obj/structure/closet/crate/freezer/blood,
 /turf/open/floor/plasteel/showroomfloor,
 /area/awaymission/complex/medical)
 "pbT" = (
@@ -19538,14 +19562,12 @@
 /turf/open/floor/plating/snowed/smoothed/warmer,
 /area/awaymission/complex/security)
 "qXU" = (
-/obj/structure/closet/secure_closet/medical1,
-/obj/effect/turf_decal/stripes/yellow/box,
-/obj/item/reagent_containers/glass/bottle/kelotane,
-/obj/item/reagent_containers/glass/bottle/kelotane,
-/obj/item/reagent_containers/glass/bottle/bicaridine,
-/obj/item/reagent_containers/glass/bottle/bicaridine,
-/obj/item/storage/pill_bottle/epinephrine,
-/turf/open/floor/plating,
+/obj/effect/turf_decal/tile/blue/fourcorners,
+/obj/machinery/computer/operating{
+	dir = 1;
+	name = "Robotics Operating Computer"
+	},
+/turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "qYC" = (
 /obj/item/grenade/plastic/c4,
@@ -20496,7 +20518,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
-/obj/structure/closet/secure_closet/medical1,
+/obj/machinery/chem_dispenser,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "rDV" = (
@@ -20925,6 +20947,9 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating,
 /area/awaymission/complex/gateway)
 "rUi" = (
@@ -21172,9 +21197,12 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/awaymission/complex/thewall)
 "sdS" = (
-/obj/machinery/door/airlock/medical,
-/turf/open/floor/plasteel/white,
-/area/awaymission/complex/medical)
+/obj/structure/lattice/catwalk,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating,
+/area/awaymission/complex/research)
 "seW" = (
 /obj/structure/rack,
 /obj/item/electropack,
@@ -22839,10 +22867,10 @@
 /turf/open/floor/plating,
 /area/awaymission/complex/medical)
 "tEy" = (
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
 /obj/structure/lattice/catwalk,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "tED" = (
@@ -22941,8 +22969,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
-/obj/structure/table,
-/obj/item/wallframe/camera,
+/obj/machinery/chem_master,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "tIV" = (
@@ -23052,7 +23079,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
-/obj/structure/table,
+/obj/machinery/chem_heater,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "tMK" = (
@@ -23775,7 +23802,13 @@
 	dir = 5
 	},
 /obj/effect/turf_decal/bot/yellow,
-/obj/structure/frame/machine,
+/obj/structure/cable{
+	dir = 1
+	},
+/obj/machinery/power/smes/engineering{
+	charge = 4.5e+006;
+	input_level = 150000
+	},
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "upC" = (
@@ -25147,6 +25180,12 @@
 /obj/item/cultivator,
 /turf/open/floor/plasteel,
 /area/awaymission/complex/hydroponics)
+"vvH" = (
+/obj/effect/turf_decal/tile/blue/fourcorners,
+/obj/structure/table/glass,
+/obj/item/storage/backpack/duffelbag/med/surgery,
+/turf/open/floor/plasteel/white,
+/area/awaymission/complex/research)
 "vvJ" = (
 /obj/structure/table,
 /obj/item/storage/fancy/cigarettes/cigars,
@@ -28067,6 +28106,11 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/power/rtg/advanced,
 /turf/open/floor/plating,
 /area/awaymission/complex/research)
 "yiz" = (
@@ -28669,7 +28713,7 @@ fsY
 mDe
 rHV
 hFF
-gSy
+mlD
 ufj
 hGm
 juZ
@@ -49628,7 +49672,7 @@ adD
 iBW
 iBW
 iBW
-fEr
+rtY
 xms
 wCW
 miW
@@ -49885,7 +49929,7 @@ qIJ
 vlU
 pyP
 iBW
-fEr
+rtY
 xms
 btT
 rlL
@@ -62218,7 +62262,7 @@ gIA
 nfI
 pbG
 myg
-sdS
+sxl
 kBw
 kBw
 kVK
@@ -87976,12 +88020,12 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
-wmI
-wmI
-wmI
-wmI
+sFr
+sFr
+sFr
+fEr
+fEr
+fEr
 nBY
 dfP
 aHk
@@ -88228,14 +88272,14 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
-wmI
-wmI
-wmI
-wmI
-wmI
-wmI
+sFr
+sFr
+sFr
+sFr
+sFr
+sFr
+sFr
+sFr
 wmI
 wmI
 wmI
@@ -88249,7 +88293,7 @@ swG
 dfP
 aHk
 dfP
-lfn
+jmS
 dfP
 dfP
 sFr
@@ -88483,9 +88527,9 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
-swG
+sFr
+sFr
+mwq
 dum
 dum
 dum
@@ -88501,12 +88545,12 @@ bcp
 sYu
 tEy
 oZz
-aHk
-aHk
-aHk
-aHk
+tEy
+tEy
+tEy
+gSy
 dfP
-lfn
+jmS
 dfP
 kxm
 vel
@@ -88740,7 +88784,7 @@ sFr
 sFr
 sFr
 sFr
-wmI
+sFr
 vel
 dum
 dum
@@ -88756,12 +88800,12 @@ sLg
 dum
 swG
 luW
-jmS
+swG
 plz
 edA
 swG
 dfP
-aHk
+sdS
 dfP
 lfn
 dfP
@@ -88997,12 +89041,12 @@ sFr
 sFr
 sFr
 sFr
-wmI
+sFr
 vel
 rDO
 gRg
 gdW
-kpH
+gKJ
 bbZ
 xma
 fxn
@@ -89018,8 +89062,8 @@ hpw
 swG
 swG
 dfP
-aHk
-dfP
+mBc
+gpn
 upq
 pWs
 sFr
@@ -89253,8 +89297,8 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
+sFr
+sFr
 aYE
 tIS
 kpH
@@ -89510,8 +89554,8 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
+sFr
+sFr
 vel
 tMu
 kpH
@@ -89767,8 +89811,8 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
+sFr
+sFr
 vel
 ihK
 iOP
@@ -90024,13 +90068,13 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
+sFr
+sFr
 vel
 dum
 dum
 dum
-dum
+vvH
 qXU
 dum
 vhE
@@ -90281,12 +90325,12 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
-wmI
-dum
+sFr
+sFr
+vel
 pwH
 sgr
+dum
 dum
 dum
 dum
@@ -90538,12 +90582,12 @@ sFr
 sFr
 sFr
 sFr
-wmI
-wmI
-wmI
-dum
+sFr
+sFr
+vel
 tmw
-wOW
+tmw
+dum
 dum
 sfF
 uwS
@@ -90796,7 +90840,7 @@ sFr
 sFr
 sFr
 sFr
-wmI
+sFr
 dum
 dum
 nxx
@@ -91053,7 +91097,7 @@ sFr
 sFr
 sFr
 sFr
-wmI
+sFr
 dum
 fPk
 xYR

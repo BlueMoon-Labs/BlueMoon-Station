@@ -52,6 +52,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_colors = TOGGLES_DEFAULT_CUSTOM_COLORS
 	var/ooccolor = "#c43b23"
 	var/aooccolor = "#ce254f"
+	var/ooc_nickname = ""
+	var/ooc_icon = OOC_PROFILE_DEFAULT_ICON
+	var/ooc_effect = "none"
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
@@ -130,7 +133,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
-	var/sound_toggles = SOUND_BUTTONS
+	var/sound_toggles = (SOUND_BUTTONS|SOUND_TTS)
 	/// A separate variable for deadmin toggles, only deals with those.
 	var/deadmin = DEADMIN_AUTODMENTOR
 	var/mentor_toggles = SOUND_MENTORHELP
@@ -489,6 +492,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/belly_prefs = list()
 	var/vore_taste = ""
 	var/vore_smell = ""
+	var/eating_privacy_global = FALSE
 	var/toggleeatingnoise = TRUE
 	var/toggledigestionnoise = TRUE
 	var/hound_sleeper = TRUE
@@ -1480,6 +1484,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.socks_color = socks_color
 	character.taste_desc = vore_taste
 	character.smell_desc = vore_smell
+	character.eating_privacy_global = eating_privacy_global
 
 	var/datum/species/chosen_species
 	if(!roundstart_checks || (pref_species.id in GLOB.roundstart_races))

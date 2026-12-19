@@ -34,6 +34,12 @@
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_ui)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
 
+/datum/action/protean/pda
+	name = "Встроенный ПДА"
+	desc = "Открыть встроенный ПДА Protean."
+	button_icon_state = "panel"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_pda)
+
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
 	desc = "Восстановить органы и конечности внутри MOD за 6 единиц металла."
@@ -118,6 +124,16 @@
 /mob/living/carbon/proc/do_protean_ui()
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
 	suit?.ui_interact(src)
+
+/mob/living/carbon/proc/protean_pda()
+	set name = "Встроенный ПДА"
+	set category = "Protean"
+	var/datum/action/protean/pda/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_pda()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	suit?.integrated_pda?.interact(src)
 
 /mob/living/carbon/proc/protean_heal()
 	set name = "Восстановить органы и конечности"

@@ -501,10 +501,14 @@
 			if(kill_objective && !(locate(/datum/objective/escape) in objectives) && escape_objective_possible && prob(50))
 				var/datum/objective/escape/escape_with_identity/identity_theft = new
 				identity_theft.owner = owner
-				identity_theft.target = kill_objective.target
-				identity_theft.update_explanation_text()
-				objectives += identity_theft
-				escape_objective_possible = FALSE
+				// Генокрад не может поглотить ДНК синтетика: такая кража личности невыполнима.
+				if(identity_theft.target_candidate_valid(kill_objective.target))
+					identity_theft.target = kill_objective.target
+					identity_theft.update_explanation_text()
+					objectives += identity_theft
+					escape_objective_possible = FALSE
+				else
+					qdel(identity_theft)
 
 	if (!(locate(/datum/objective/escape) in objectives) && escape_objective_possible)
 		if(prob(50))

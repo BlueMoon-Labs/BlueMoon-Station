@@ -141,6 +141,8 @@
 		to_chat(user, span_alertwarning("Для завершения модуля брони вам нужно добавить в него материал. Для просмотра рецепта осмотрите сам модуль дважды"))
 
 /obj/item/mod/control/proc/check_max_count_armor(armor_by_type_num, obj/item/mod/module/armor/armor_module, user)
+	if(!istype(armor_module, /obj/item/mod/module/armor))
+		return FALSE
 	if(armor_by_type_num >= max_armor_module_count)
 		if(user)
 			balloon_alert(user, "Превышен лимит модулей брони [armor_module.armor_module_type] типа!")
@@ -149,8 +151,7 @@
 	return TRUE
 
 /obj/item/mod/module/proc/is_armor_module()
-	if(module_type == MODULE_ARMOR)
-		return TRUE
+	return istype(src, /obj/item/mod/module/armor)
 
 /obj/item/mod/control/proc/check_modules_in_restricted_list(obj/item/mod/module/old_module, obj/item/mod/module/new_module, obj/item/mod/module/module, user)
 	if(is_type_in_list(new_module, old_module.incompatible_modules) || is_type_in_list(old_module, new_module.incompatible_modules) || is_type_in_list(module, theme.module_blacklist))

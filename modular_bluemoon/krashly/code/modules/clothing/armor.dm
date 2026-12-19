@@ -194,7 +194,7 @@
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	hardsuit_type = "inteqe"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 //Suit_ELITE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/inteq
 	name = "InteQ elite hardsuit"
@@ -230,7 +230,7 @@
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	hardsuit_type = "inteq"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 //Suit_STANDART
 /obj/item/clothing/suit/space/hardsuit/syndi/inteq
 	name = "InteQ hardsuit"
@@ -255,7 +255,7 @@
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	hardsuit_type = "alliance"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 //Suit_ALLIANCE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/alliance
 	name = "OTA Hardsuit"
@@ -278,7 +278,7 @@
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	hardsuit_type = "inteq"
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 //Suit_SHIELDED
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi/inteq
 	name = "InteQ shielded hardsuit"
@@ -319,7 +319,7 @@
 	item_state = "space-inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 
 /obj/item/clothing/suit/space/syndicate/inteq
 	name = "brown space suit"

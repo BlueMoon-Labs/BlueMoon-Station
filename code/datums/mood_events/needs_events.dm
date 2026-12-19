@@ -107,3 +107,11 @@
 	. = ..()
 	var/mob/living/carbon/human/owner_mob = owner_mob()
 	description = "<span class='nicegreen'>Я недавно сходил[owner_mob.ru_a()] в душ.</span>\n"
+
+/datum/mood_event/bath_whisk
+	mood_change = 2
+	timeout = 3 MINUTES
+
+/datum/mood_event/bath_whisk/add_effects(param)
+	. = ..()
+	description = "<span class='nicegreen'>Меня как следует отхлестали банным веником — тепло и бодро.</span>\n"

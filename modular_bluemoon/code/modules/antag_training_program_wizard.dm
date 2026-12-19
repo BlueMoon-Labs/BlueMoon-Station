@@ -15,6 +15,7 @@ GLOBAL_LIST_INIT(antag_training_closed_spellbook_entries, list(
 	/datum/spellbook_entry/item/bloodbottle = "демона играет призрак",
 	/datum/spellbook_entry/item/hugbottle = "демона играет призрак",
 	/datum/spellbook_entry/item/staffnuclear = "покупка объявляется станции",
+	/datum/spellbook_entry/item/master_spark = "покупка объявляется станции",
 	/datum/spellbook_entry/item/staffchange = "превращение даёт киборга с бинарным каналом станции или ксеноморфа в улье раунда",
 	/datum/spellbook_entry/item/staffchaos = "посох стреляет и превращениями",
 	/datum/spellbook_entry/item/wands = "в наборе жезл превращения",

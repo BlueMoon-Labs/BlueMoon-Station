@@ -3,7 +3,6 @@
 	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match. This one seems to have a strange look in its eyes.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
-	var/voremode = FALSE // Fixes runtime when grabbing victim
 	gold_core_spawnable = NO_SPAWN // Admin only
 	werewolf_mode = "rape"
 
@@ -249,7 +248,6 @@
 	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match. This one seems to have a strange look in its eyes.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
-	var/voremode = FALSE // Fixes runtime when grabbing victim
 	gold_core_spawnable = NO_SPAWN // Admin only
 	werewolf_mode = "rape"
 
@@ -484,7 +482,6 @@
 	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match. This one seems to have a strange look in its eyes.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
-	var/voremode = FALSE // Fixes runtime when grabbing victim
 	gold_core_spawnable = NO_SPAWN // Admin only
 	werewolf_mode = "rape"
 
@@ -719,7 +716,6 @@
 	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match. This one seems to have a strange look in its eyes.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
-	var/voremode = FALSE // Fixes runtime when grabbing victim
 	gold_core_spawnable = NO_SPAWN // Admin only
 	werewolf_mode = "rape"
 

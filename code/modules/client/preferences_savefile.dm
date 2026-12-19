@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	94
+#define SAVEFILE_VERSION_MAX	95
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -189,8 +189,19 @@
 	if(current_version < 93 && isnull(show_in_who))
 		show_in_who = TRUE
 
-	if(current_version < 94) // Bitflag toggles don't set their defaults when they're added, always defaulting to off instead.
-		toggles |= SOUND_TTS
+	if(current_version < 94)
+		// Миграция старой версии: TTS включён по умолчанию, но флаг живёт в sound_toggles.
+		sound_toggles |= SOUND_TTS
+
+	if(current_version < 95)
+		// SOUND_TTS ранее ошибочно жил в toggles как 1<<24; это переполняло 24-битную мантиссу DM float.
+		// Переносим выбор игрока в sound_toggles и снимаем старый бит из toggles.
+		var/legacy_tts_enabled = current_version < 94 || !!(toggles & 16777216)
+		if(legacy_tts_enabled)
+			sound_toggles |= SOUND_TTS
+		else
+			sound_toggles &= ~SOUND_TTS
+		toggles &= ~16777216
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -639,6 +650,9 @@
 	//general preferences
 	READ_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	READ_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
+	READ_PLAYER_SAVE(S, document, "ooc_nickname", ooc_nickname)
+	READ_PLAYER_SAVE(S, document, "ooc_icon", ooc_icon)
+	READ_PLAYER_SAVE(S, document, "ooc_effect", ooc_effect)
 	READ_PLAYER_SAVE(S, document, "lastchangelog", lastchangelog)
 	READ_PLAYER_SAVE(S, document, "lastchangelog_date", lastchangelog_date)
 	READ_PLAYER_SAVE(S, document, "UI_style", UI_style)
@@ -851,6 +865,9 @@
 	//Sanitize
 	ooccolor = sanitize_ooccolor(sanitize_hexcolor(ooccolor, 6, 1, initial(ooccolor)))
 	aooccolor = sanitize_ooccolor(sanitize_hexcolor(aooccolor, 6, 1, initial(aooccolor)))
+	ooc_nickname = sanitize_ooc_profile_nickname(ooc_nickname)
+	ooc_icon = sanitize_inlist(ooc_icon, GLOB.ooc_profile_icons, OOC_PROFILE_DEFAULT_ICON)
+	ooc_effect = sanitize_inlist(ooc_effect, GLOB.ooc_profile_effects, "none")
 	outline_color = sanitize_hexcolor(outline_color, 6, 1, initial(outline_color))
 	outline_enabled = sanitize_integer(outline_enabled, 0, 1, initial(outline_enabled))
 	lastchangelog = sanitize_text(lastchangelog, initial(lastchangelog))
@@ -1435,6 +1452,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	WRITE_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
+	WRITE_PLAYER_SAVE(S, document, "ooc_nickname", ooc_nickname)
+	WRITE_PLAYER_SAVE(S, document, "ooc_icon", ooc_icon)
+	WRITE_PLAYER_SAVE(S, document, "ooc_effect", ooc_effect)
 	WRITE_PLAYER_SAVE(S, document, "lastchangelog", lastchangelog)
 	WRITE_PLAYER_SAVE(S, document, "lastchangelog_date", lastchangelog_date)
 	WRITE_PLAYER_SAVE(S, document, "UI_style", UI_style)
@@ -2184,6 +2204,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "vore_flags", vore_flags)
 	READ_PLAYER_SAVE(S, document, "vore_taste", vore_taste)
 	READ_PLAYER_SAVE(S, document, "vore_smell", vore_smell)
+	READ_PLAYER_SAVE(S, document, "eating_privacy_global", eating_privacy_global)
 
 	READ_PLAYER_SAVE(S, document, "feature_breasts_stuffing", features["breasts_stuffing"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_stuffing", features["cock_stuffing"])
@@ -2651,6 +2672,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	vore_flags = sanitize_integer(vore_flags, 0, MAX_VORE_FLAG, 0)
 	vore_taste = copytext(vore_taste, 1, MAX_TASTE_LEN)
 	vore_smell = copytext(vore_smell, 1, MAX_TASTE_LEN)
+	eating_privacy_global = eating_privacy_global ? TRUE : FALSE
 	belly_prefs = SANITIZE_LIST(belly_prefs)
 
 	//SPLURT EDIT BEGIN - gregnancy
@@ -3138,10 +3160,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "language"			, language)
 	//
 
-	WRITE_PLAYER_SAVE(S, document, "vore_flags"			, vore_flags)
-	WRITE_PLAYER_SAVE(S, document, "vore_taste"			, vore_taste)
-	WRITE_PLAYER_SAVE(S, document, "vore_smell"			, vore_smell)
-	WRITE_PLAYER_SAVE(S, document, "belly_prefs", belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "vore_flags"				, vore_flags)
+	WRITE_PLAYER_SAVE(S, document, "vore_taste"				, vore_taste)
+	WRITE_PLAYER_SAVE(S, document, "vore_smell"				, vore_smell)
+	WRITE_PLAYER_SAVE(S, document, "belly_prefs"			, belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "eating_privacy_global"	, eating_privacy_global)
 
 	WRITE_PLAYER_SAVE(S, document, "persistent_scars"			, persistent_scars)
 	WRITE_PLAYER_SAVE(S, document, "scars1"						, scars_list["1"])

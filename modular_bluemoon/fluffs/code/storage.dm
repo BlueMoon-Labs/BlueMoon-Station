@@ -467,7 +467,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 ///////////////////////////////////////////
 
-#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt, /obj/item/clothing/mask/gas/syndicate/officer, /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit, /obj/item/clothing/neck/cloak/cybersun/civil/officer
+#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt, /obj/item/clothing/mask/gas/syndicate/officer, /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit, /obj/item/clothing/neck/cloak/cybersun/civil/officer, /obj/item/choice_beacon/pet/grindelpuh, /obj/item/light_cycle_baton
 
 /obj/item/storage/box/wardrobe_box
 	name = "Wardrobe Box"
