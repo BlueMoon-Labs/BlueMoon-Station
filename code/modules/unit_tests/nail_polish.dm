@@ -148,6 +148,41 @@
 	TEST_ASSERT_EQUAL(arm.writtentext, "", "test premise: мытьё руки должно завершиться")
 	TEST_ASSERT_EQUAL(painted.nail_style, "nails", "мыло не должно оттирать лак сквозь надетые по ходу перчатки")
 
+/// Мытьё мылом и шампунем покрывает куклу пеной, душ с моющим средством в руке пенится, но лак не смывает, а банный веник даёт настроение.
+/datum/unit_test/soap_foam_and_bath_whisk
+
+/datum/unit_test/soap_foam_and_bath_whisk/Run()
+	var/mob/living/carbon/human/washed = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/turf/wash_turf = get_turf(washed)
+	var/obj/item/soap/shampoo/shampoo = allocate(/obj/item/soap/shampoo)
+
+	washed.zone_selected = BODY_ZONE_CHEST
+	shampoo.clean_human(washed, washed)
+	var/foam_count = 0
+	for(var/obj/effect/soap_foam/foam in wash_turf)
+		foam_count++
+	TEST_ASSERT(foam_count >= 2, "намыливание шампунем должно поднять пену и пузыри вокруг куклы")
+
+	for(var/obj/effect/soap_foam/old_foam in wash_turf)
+		qdel(old_foam)
+	TEST_ASSERT(!locate(/obj/effect/soap_foam) in wash_turf, "test premise: старая пена должна убираться")
+
+	var/obj/item/nailpolish/red/polish = allocate(/obj/item/nailpolish/red)
+	polish.attack(washed, washed)
+	TEST_ASSERT(washed.put_in_hands(shampoo), "test premise: шампунь должен лечь в руку")
+	var/obj/machinery/shower/shower = allocate(/obj/machinery/shower, wash_turf)
+	shower.wash_mob(washed)
+	TEST_ASSERT(locate(/obj/effect/soap_foam) in wash_turf, "душ с шампунем в руке должен покрывать пеной")
+	TEST_ASSERT_EQUAL(washed.nail_style, "nails", "душ с шампунем в руке не должен смывать лак как мыло по руке")
+
+	var/obj/item/bath_whisk/whisk = allocate(/obj/item/bath_whisk)
+	INVOKE_ASYNC(whisk, TYPE_PROC_REF(/obj/item/bath_whisk, attack), washed, washed)
+	var/deadline = world.time + 15 SECONDS
+	UNTIL(!LAZYLEN(washed.do_afters) || world.time > deadline)
+	var/datum/component/mood/mood = washed.GetComponent(/datum/component/mood)
+	TEST_ASSERT_NOTNULL(mood, "test premise: у человека должен быть компонент настроения")
+	TEST_ASSERT_NOTNULL(LAZYACCESS(mood.mood_events, "bath_whisk"), "банный веник должен давать настроение после парения")
+
 /// Без рук ногтей нет: лак не наносится и не рисуется.
 /datum/unit_test/nail_polish_needs_arms
 
