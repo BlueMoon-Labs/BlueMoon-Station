@@ -1356,7 +1356,7 @@
 	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
 	button_icon_state = "open"
 	// Проекции частей тела включаются только после явного выбора игрока.
-	var/list/selected_layers = list()
+	var/list/selected_layers = list("tail", "ears")
 	var/datum/overlay_effect/hardlight_effect
 	var/obj/item/clothing/head/watched_helmet
 	var/datum/mod_hardlight_editor/editor
