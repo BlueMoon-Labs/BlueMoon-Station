@@ -2960,5 +2960,5 @@
 	name = "electric whip"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/modkit/electric_whip
-	ckeywhitelist = list("shizalrp", "avencores")
+	ckeywhitelist = list("shizalrp", "avencores", "krasler101", "ingvar3312")
 	donator_group_id = null
