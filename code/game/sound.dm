@@ -390,6 +390,7 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 	var/static/list/dry = list(0, null, -10000, -10000, null, null, null, null, null, null, null, null, null, 1, 1, 1, null, null)
 	return dry
 
+// Возвращает TRUE только при отправке звука собственному клиенту этого моба.
 /mob/proc/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/S, max_distance,
 	falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = SOUND_DEFAULT_DISTANCE_MULTIPLIER, envwet = -10000, envdry = 0, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners,
 	use_reverb = TRUE, sound_id = null)
@@ -498,6 +499,7 @@ GLOBAL_LIST_INIT(sound_reverb_profiles, alist(
 				quirk_target.do_awoo()
 
 	SEND_SOUND(src, S)
+	return TRUE
 
 /proc/sound_to_playing_players(soundin, volume = 100, vary = FALSE, frequency = 0, channel = 0, pressure_affected = FALSE, sound/S, sound_id)
 	if(!S)

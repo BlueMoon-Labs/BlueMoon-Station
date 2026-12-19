@@ -189,9 +189,9 @@
 		else
 			engine.status = 0
 			restart_at = now + clip_length
-		current[listener_ref] = restart_at
 		// На max_distance громкость уже нулевая. Третий тайл должен оставаться слышимым.
-		listener.playsound_local(origin, soundfile, volume, FALSE, channel = channel, S = engine, max_distance = idle ? hearing_range + 1 : hearing_range, distance_multiplier = 1)
+		if(listener.playsound_local(origin, soundfile, volume, FALSE, channel = channel, S = engine, max_distance = idle ? hearing_range + 1 : hearing_range, distance_multiplier = 1))
+			current[listener_ref] = restart_at
 	update_listeners(current)
 
 /datum/looping_sound/light_cycle/proc/update_listeners(list/current)
@@ -405,6 +405,9 @@
 		return
 	var/mob/living/driver = buckled_mobs[1]
 	COOLDOWN_START(src, crash_cooldown, LIGHT_CYCLE_CRASH_TIME)
+	// После удара на первом шаге диагонали запрещаем Move() пробовать обход сбоку.
+	if(moving_diagonally == FIRST_DIAG_STEP)
+		moving_diagonally = 0
 	clear_trail()
 	// При ударе во время превращения его таймер не должен сложить светоцикл под водителем.
 	if(transform_timer)
