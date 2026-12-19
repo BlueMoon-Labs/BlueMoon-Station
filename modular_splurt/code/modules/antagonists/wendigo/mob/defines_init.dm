@@ -104,10 +104,6 @@
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision/qareen(null))
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/telepathy/qareen(null))
 	START_PROCESSING(SSobj, src)
-	// Хук living_new обычно выдаёт панель, но страхуемся явно: у женской
-	// вендиго панели не было, а дубликат в verbs нам не нужен.
-	if(!(/mob/living/proc/insidePanel in verbs))
-		add_verb(src, /mob/living/proc/insidePanel)
 
 // Теневая невидимость, как у простого вендиго
 /mob/living/carbon/wendigo/process(delta_time)

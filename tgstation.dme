@@ -4724,6 +4724,7 @@
 #include "code\modules\vore\trycatch.dm"
 #include "code\modules\vore\eating\belly_dat_vr.dm"
 #include "code\modules\vore\eating\belly_obj.dm"
+#include "code\modules\vore\eating\belly_obj_vfx.dm"
 #include "code\modules\vore\eating\bellymodes.dm"
 #include "code\modules\vore\eating\digest_act.dm"
 #include "code\modules\vore\eating\living.dm"
