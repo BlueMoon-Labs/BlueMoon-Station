@@ -189,22 +189,6 @@
 					qdel(src)
 				return
 
-		if(istype(S, /obj/item/stack/sheet/mineral/titanium))
-			if(state == GIRDER_REINF)
-				if(S.get_amount() < 2)
-					return
-				to_chat(user, "<span class='notice'>Вы начинаете укреплять титановую стену...</span>")
-				if(do_after(user, 60 * platingmodifier, target = src))
-					if(S.get_amount() < 2)
-						return
-					S.use(2)
-					to_chat(user, "<span class='notice'>Вы укрепляете стену титаном.</span>")
-					var/turf/T = get_turf(src)
-					T.PlaceOnTop(/turf/closed/wall/r_wall/titanium)
-					transfer_fingerprints_to(T)
-					qdel(src)
-				return
-
 		if(S.sheettype != "runed")
 			var/M = S.sheettype
 			if(state == GIRDER_DISPLACED)
