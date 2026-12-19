@@ -1,6 +1,6 @@
-// Сообщения вне окна свежих: анимации погашены целиком.
+// У старых сообщений гасим игровые эффекты и появление, но не оформление ника OOC.
 .Chat:not(.Chat--noSettle) .ChatMessage--settled,
-.Chat:not(.Chat--noSettle) .ChatMessage--settled *,
+.Chat:not(.Chat--noSettle) .ChatMessage--settled :not(.ooc-profile-name),
 .Chat:not(.Chat--noSettle) .ChatMessage--settled::before,
 .Chat:not(.Chat--noSettle) .ChatMessage--settled::after {
   animation: none !important;

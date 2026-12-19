@@ -11,7 +11,7 @@
 
 // Ограничение и значения по умолчанию для донатерского профиля OOC.
 #define OOC_PROFILE_NICKNAME_MAX_LENGTH 32
-#define OOC_PROFILE_DEFAULT_ICON "nuke"
+#define OOC_PROFILE_DEFAULT_ICON "plushie_nuke"
 
 /// Рост без изменения пропорций спрайта.
 #define CHARACTER_HEIGHT_AVERAGE "Average"
