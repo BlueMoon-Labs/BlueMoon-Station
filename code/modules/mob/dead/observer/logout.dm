@@ -3,6 +3,7 @@
 	if(ghost_t_ray_timer)
 		deltimer(ghost_t_ray_timer)
 		ghost_t_ray_timer = null
+	ghost_t_ray = FALSE
 	if (client)
 		switch(lastsetting)
 			if(GHOST_OTHERS_DEFAULT_SPRITE)

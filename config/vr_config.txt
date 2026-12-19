@@ -2,7 +2,8 @@
 
 #Maps must be the full path to them
 #Maps should be 255x255 or smaller and be bounded.  Falling off the edge of the map will result in undefined behavior.
-#SPECIFYING AN INVALID MAP WILL RESULT IN RUNTIMES ON GAME START
+#Отсутствующие файлы, включая удалённые встроенные карты, пропускаются.
+#Пустой список допустим; для пользовательских карт укажите существующий путь.
 
 #!!IMPORTANT NOTES FOR HOSTING VR MAPS!!:
 #Do NOT tick the maps during compile -- the game uses this list to decide which map to load. Ticking the maps will result in them ALL being loaded at once.

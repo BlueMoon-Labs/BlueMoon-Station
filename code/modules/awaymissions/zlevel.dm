@@ -18,6 +18,9 @@
 		stack_trace("[name] level already generated.")
 		return
 	if(!length(potential_levels))
+		if(name == VIRT_REALITY_NAME)
+			log_world("VR: нет доступных карт для загрузки.")
+			return
 		stack_trace("No potential [name] level to load has been found.")
 		return
 
@@ -92,7 +95,7 @@
 			continue
 		GD.wait = wait
 
-/proc/generateMapList(filename)
+/proc/generateMapList(filename, skip_missing = FALSE)
 	. = list()
 	var/list/Lines = world.file2list(filename)
 
@@ -120,4 +123,9 @@
 		if (!name)
 			continue
 
+		// Старые vr_config могут ссылаться на удалённые встроенные карты.
+		// Не фильтруем по каталогу: существующие пользовательские карты допустимы.
+		if(skip_missing && !fexists(t))
+			log_world("Пропущена отсутствующая карта из [filename]: [t]")
+			continue
 		. += t

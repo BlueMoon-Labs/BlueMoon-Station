@@ -1226,8 +1226,12 @@
 			to_chat(player.real_body, span_danger("Entry to [template.display_name] costs [stake] M$. You have [balance] M$."))
 			return FALSE
 		SSmetadollars.metadollar_adjust(-stake, player.ckey, player.real_body?.key)
+		if(SSmetadollars.get_metadollars(player.ckey) != balance - stake)
+			to_chat(player.real_body, span_danger("Не удалось списать ставку. Попробуйте ещё раз."))
+			return FALSE
 		player.bet_paid = TRUE
 		player.paid_stake = stake
+		stake_ledger[player.ckey] = player.paid_stake
 		pot += stake
 	player.is_observer = observe
 	// Ready is a promise to fight. Handing it back on the way out means a
@@ -1317,6 +1321,9 @@
 	// Cast. The guard above proves what this is but does not narrow it, and every
 	// read of it below is a template var.
 	var/datum/map_template/deathmatch/new_map = new_template
+	if(new_map.lobby_type != type)
+		to_chat(host_body, span_danger("Эта карта несовместима с типом текущего лобби."))
+		return FALSE
 	if(state != DM_LOBBY_WAITING)
 		to_chat(host_body, span_danger("The map cannot be changed once the game has started."))
 		return FALSE
@@ -1428,6 +1435,8 @@
 	var/list/modes = list()
 	for(var/mode_path as anything in get_deathmatch_templates())
 		var/datum/map_template/deathmatch/mode = mode_path
+		if(mode.lobby_type != type)
+			continue
 		var/list/modes_row = list()
 		UNTYPED_LIST_ADD(modes_row, mode.name)
 		UNTYPED_LIST_ADD(modes_row, mode.display_name)

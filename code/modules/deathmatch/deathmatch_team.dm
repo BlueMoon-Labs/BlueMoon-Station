@@ -227,6 +227,16 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		to_chat(player.real_body, span_notice("You are on [team_name(player.team)]."))
 	return player
 
+/datum/deathmatch_lobby/team_deathmatch/set_observer(datum/deathmatch_player/player, observe)
+	. = ..()
+	if(!. || player.is_observer)
+		return
+	// Оба UI-действия проходят здесь; отказ родителя не меняет команду и комплект.
+	player.team = 0
+	player.team = pick_team()
+	player.loadout = get_round_loadout(team = player.team)
+	to_chat(player.real_body, span_notice("Ваша команда: [team_name(player.team)]. Комплект: [loadout_name(player.loadout)]."))
+
 //
 // Round start and loadouts.
 //
@@ -407,7 +417,12 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		player.is_eliminated = FALSE
 
 	for(var/datum/deathmatch_player/player as anything in players.Copy())
-		if(isnull(player) || player.is_observer)
+		if(isnull(player))
+			continue
+		if(player.is_observer)
+			// Ожидающих зрителей размещаем только при первом старте арены.
+			if(round_number == 1 && !spawn_player(player))
+				remove_player(player, "Не удалось разместить зрителя на арене.")
 			continue
 		if(spawn_player(player))
 			apply_round_perks(player)
@@ -463,23 +478,26 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	var/mob/living/body = player?.vr_body
 	if(isnull(body))
 		return FALSE
-	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_MOB_APPLY_DAMAGE))
+	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_HUMAN_APPLIED_DAMAGE))
 	RegisterSignal(body, COMSIG_LIVING_HIT_BY_PROJECTILE, PROC_REF(on_round_projectile_hit))
 	RegisterSignal(body, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_round_attacker_set))
-	RegisterSignal(body, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_round_damage))
+	RegisterSignal(body, COMSIG_HUMAN_APPLIED_DAMAGE, PROC_REF(on_round_damage))
 	return TRUE
 
 /// Stops tracking a body before it is deleted between rounds.
 /datum/deathmatch_lobby/team_deathmatch/proc/unregister_round_damage_tracking(mob/living/body)
 	if(isnull(body))
 		return
-	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_MOB_APPLY_DAMAGE))
+	UnregisterSignal(body, list(COMSIG_LIVING_HIT_BY_PROJECTILE, COMSIG_LIVING_ATTACKER_SET, COMSIG_HUMAN_APPLIED_DAMAGE))
 	pending_damage_attacker -= REF(body)
 
 /// Remembers who to credit for the next damage event on a body. Only an enemy
 /// avatar in this same lobby counts; everything else is ignored.
 /datum/deathmatch_lobby/team_deathmatch/proc/note_round_attacker(mob/living/victim, mob/attacker)
-	if(!round_live || !istype(victim) || !istype(attacker))
+	if(!round_live || !istype(victim))
+		return
+	pending_damage_attacker -= REF(victim)
+	if(!istype(attacker))
 		return
 	var/datum/deathmatch_player/victim_player = player_of(victim.ckey)
 	var/datum/deathmatch_player/attacker_player = player_of(attacker.ckey)
@@ -499,12 +517,11 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	SIGNAL_HANDLER
 	note_round_attacker(victim, attacker)
 
-/// Credits the pending enemy attacker with the raw damage about to be applied.
-/// Stamina is deliberately excluded: it is a knockdown meter, not damage that
-/// should decide a round on the clock.
-/datum/deathmatch_lobby/team_deathmatch/proc/on_round_damage(mob/living/victim, damage, damage_type, def_zone, ...)
+// Начисляем только прирост урона после защиты, сопротивлений и ограничений тела.
+// Выносливость не влияет на победу по урону.
+/datum/deathmatch_lobby/team_deathmatch/proc/on_round_damage(mob/living/victim, damage, damage_type)
 	SIGNAL_HANDLER
-	if(!round_live || damage <= 0 || damage_type == STAMINA)
+	if(!round_live || damage_type == STAMINA)
 		return
 	var/victim_key = REF(victim)
 	var/list/pending = pending_damage_attacker[victim_key]
@@ -512,7 +529,14 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		return
 	var/datum/deathmatch_player/attacker_player = pending[1]
 	pending_damage_attacker -= victim_key
-	var/datum/deathmatch_player/victim_player = player_of(victim?.ckey)
+	if(damage <= 0)
+		return
+	// Смертельный удар уже мог вернуть ключ в реальное тело.
+	var/datum/deathmatch_player/victim_player
+	for(var/datum/deathmatch_player/player as anything in players)
+		if(player.vr_body == victim)
+			victim_player = player
+			break
 	if(isnull(victim_player) || isnull(attacker_player) || victim_player.vr_body != victim)
 		return
 	if(attacker_player.team == victim_player.team)
@@ -669,7 +693,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		return
 	var/list/winners = list()
 	for(var/datum/deathmatch_player/player as anything in players)
-		if(isnull(player) || player.is_observer || player.team != winner_team)
+		if(isnull(player) || player.is_observer || player.team != winner_team || !player.ckey)
 			continue
 		winners += player
 	if(!length(winners))
@@ -677,14 +701,20 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		return
 	var/payout = pot
 	pot = 0
-	var/share = round(payout / length(winners))
-	if(share <= 0)
-		refund_all_bets()
-		return
+	stake_ledger = list()
+	for(var/datum/deathmatch_player/player as anything in players)
+		player.bet_paid = FALSE
+		player.paid_stake = 0
+	var/share = FLOOR(payout / length(winners), 1)
+	var/remainder = payout - share * length(winners)
 	for(var/datum/deathmatch_player/player as anything in winners)
-		if(!player.ckey)
-			continue
-		SSmetadollars.metadollar_adjust(share, player.ckey, player.real_body?.key)
+		// Порядок состава стабилен; первые участники получают остаток по 1 M$.
+		var/player_share = share
+		if(remainder > 0)
+			player_share++
+			remainder--
+		if(player_share > 0)
+			SSmetadollars.metadollar_adjust(player_share, player.ckey, player.real_body?.key)
 	to_chat(world, span_boldnotice("[payout] M$ goes to [team_name(winner_team)]."))
 
 //
@@ -698,31 +728,37 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 /datum/deathmatch_lobby/team_deathmatch/reap_bodies()
 	if(is_finished())
 		return
+	if(state != DM_LOBBY_RUNNING)
+		return ..()
 	if(state == DM_LOBBY_RUNNING)
 		for(var/datum/deathmatch_player/player as anything in players.Copy())
 			if(isnull(player))
 				players -= player
 				continue
-			if(player.is_observer)
-				if(isnull(player.real_body) || QDELETED(player.real_body) || !player.real_body.key)
-					players -= player
+			var/client/connection = player.ckey ? GLOB.directory[player.ckey] : null
+			if(isnull(connection))
+				remove_player(player, "Соединение потеряно.")
+				if(is_finished())
+					return
 				continue
-			// The real body is where the ckey goes back after a round death, so
-			// it has to exist even when the avatar does not.
-			if(isnull(player.real_body) || QDELETED(player.real_body))
-				if(isnull(player.vr_body) || QDELETED(player.vr_body))
-					players -= player
-					continue
+			if(player.is_observer)
+				continue
 			var/mob/living/vr_body = player.vr_body
 			if(isnull(vr_body) || QDELETED(vr_body) || vr_body.stat == DEAD)
+				if(QDELETED(player.real_body) || !player.real_body.client)
+					remove_player(player, "Игрок покинул матч.")
+					if(is_finished())
+						return
+					continue
 				player.is_eliminated = TRUE
 				continue
 			// Alive and no ckey: virtual_reality has taken the player back to
 			// their real body, either through the Quit VR action or a
 			// disconnect. Neither leaves them able to come back this round.
-			if(!vr_body.key)
-				players -= player
-				evict_body(player, "You left [template.display_name].")
+			if(!vr_body.client)
+				remove_player(player, "Игрок вышел из VR.")
+				if(is_finished())
+					return
 				continue
 		if(round_live)
 			check_round_end()
@@ -789,7 +825,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		if(isnull(player))
 			continue
 		var/mob/target = player.vr_body
-		if(isnull(target) || QDELETED(target))
+		if(isnull(target) || QDELETED(target) || !target.client)
 			target = player.real_body
 		if(isnull(target) || QDELETED(target))
 			continue

@@ -201,8 +201,8 @@ GLOBAL_LIST_INIT(deathmatch_modifiers, list())
 	var/list/pool = list()
 	for(var/modifier_path as anything in get_deathmatch_modifiers())
 		var/datum/deathmatch_modifier/modifier = get_deathmatch_modifier_instance(modifier_path)
-		// Never roll another randomiser: that is a loop, not a surprise.
-		if(modifier?.type == /datum/deathmatch_modifier/random)
+		// Модификаторы всего лобби, включая рандомизатор, выбирает только ведущий.
+		if(isnull(modifier) || modifier.lobby_wide)
 			continue
 		// Already on, so rolling it again changes nothing and wastes a slot.
 		if(modifier_path in lobby.selected_modifiers)

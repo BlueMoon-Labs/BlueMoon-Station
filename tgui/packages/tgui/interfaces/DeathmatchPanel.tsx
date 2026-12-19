@@ -202,39 +202,39 @@ function MachinePane(props) {
               {vr_avatar.maxhealth}
             </Box>
           )}
-          <Stack mt="2" justify="flex-end">
-            <Stack.Item>
-              <Button
-                icon="trash"
-                color="bad"
-                disabled={!can_delete_avatar}
-                onClick={() => act('delete_avatar')}
-              >
-                Delete avatar
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                icon="play"
-                color="good"
-                disabled={!isoccupant || !can_delete_avatar}
-                onClick={() => act('vr_connect')}
-              >
-                Connect
-              </Button>
-            </Stack.Item>
-          </Stack>
         </Box>
       ) : (
-        <Box color="average">No virtual avatar.</Box>
+        <Box color="average">Нет виртуального аватара.</Box>
       )}
+      <Stack mt="2" justify="flex-end">
+        <Stack.Item>
+          <Button
+            icon="trash"
+            color="bad"
+            disabled={!vr_avatar || !can_delete_avatar}
+            onClick={() => act('delete_avatar')}
+          >
+            Удалить аватара
+          </Button>
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            icon="play"
+            color="good"
+            disabled={!isoccupant}
+            onClick={() => act('vr_connect')}
+          >
+            Подключиться
+          </Button>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 }
 
 function LobbyPane(props) {
   const { data } = useBackend<PanelData>();
-  const { lobbies = [], your_balance = 0 } = data;
+  const { lobbies = [], your_balance = 0, has_machine, can_create_lobby } = data;
 
   return (
     <Section
@@ -267,14 +267,16 @@ function LobbyPane(props) {
           <Table.Row>
             <Table.Cell colSpan={4}>
               <NoticeBox textAlign="center">
-                No lobbies are open. Open one below.
+                {has_machine && can_create_lobby
+                  ? 'Нет открытых лобби. Откройте своё ниже.'
+                  : 'Нет открытых лобби. Дождитесь ведущего.'}
               </NoticeBox>
             </Table.Cell>
           </Table.Row>
         )}
 
-        {lobbies.map((lobby, index) => (
-          <LobbyDisplay key={lobby[LOBBY_ID] || index} lobby={lobby} />
+        {lobbies.map((lobby) => (
+          <LobbyDisplay key={lobby[LOBBY_ID]} lobby={lobby} />
         ))}
       </Table>
     </Section>

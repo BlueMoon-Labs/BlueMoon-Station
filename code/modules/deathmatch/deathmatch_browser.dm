@@ -183,7 +183,7 @@ GLOBAL_DATUM_INIT(deathmatch_browser_state, /datum/ui_state/deathmatch_browser_s
 		return
 	to_chat(user, message)
 	if(!isnull(notices))
-		notices[user.ckey] = message
+		notices[user.ckey] = html_decode(strip_html_tags(message))
 
 /**
  * Join, Spectate and View, shared by the machine panel and the standalone browser.

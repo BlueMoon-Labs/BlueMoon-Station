@@ -32,7 +32,7 @@ import { Window } from '../layouts';
  * reordered there, it moves here too.
  */
 type PlayerRow = [
-  string, // ckey
+  string, // ID участника в лобби
   string, // display name
   BooleanLike, // host
   BooleanLike, // ready
@@ -101,7 +101,7 @@ type Data = {
   team_deathmatch?: TeamDeathmatchData;
 };
 
-const CKEY = 0;
+const PLAYER_ID = 0;
 const DISPLAY_NAME = 1;
 const IS_HOST = 2;
 const IS_READY = 3;
@@ -314,7 +314,7 @@ function PlayerColumn(props) {
 
         {fighters.map((player) => (
           <FighterRow
-            key={player[CKEY]}
+            key={player[PLAYER_ID]}
             player={player}
             isHost={!!is_host}
             running={running}
@@ -325,7 +325,7 @@ function PlayerColumn(props) {
 
         {spectators.map((player) => (
           <SpectatorRow
-            key={player[CKEY]}
+            key={player[PLAYER_ID]}
             player={player}
             isHost={!!is_host}
           />
@@ -391,7 +391,7 @@ function FighterRow(props) {
                 {eliminated ? ' (out)' : ''}
               </Box>
             ) : (
-              <AdminDropdown player={player[CKEY]} host={host} />
+              <AdminDropdown player={player[PLAYER_ID]} host={host} />
             )}
           </Stack.Item>
         </Stack>
@@ -444,7 +444,7 @@ function SpectatorRow(props) {
       </Table.Cell>
       <Table.Cell verticalAlign="top">
         {canAdmin ? (
-          <AdminDropdown player={player[CKEY]} host={false} />
+          <AdminDropdown player={player[PLAYER_ID]} host={false} />
         ) : (
           <Box color="label">{player[DISPLAY_NAME]}</Box>
         )}
@@ -474,9 +474,9 @@ function AdminDropdown(props) {
   const { host, player } = props;
 
   const actions = {
-    Kick: () => act('kick_player', { ckey: player }),
-    'Transfer host': () => act('transfer_host', { ckey: player }),
-    'Toggle observe': () => act('host_toggle_observe', { ckey: player }),
+    Kick: () => act('kick_player', { id: player }),
+    'Transfer host': () => act('transfer_host', { id: player }),
+    'Toggle observe': () => act('host_toggle_observe', { id: player }),
   };
 
   return (
@@ -618,10 +618,7 @@ function SideColumn(props) {
                 color={stakeInput > 0 ? 'caution' : 'green'}
                 disabled={!!stake_locked}
                 tooltip={stake_locked ? 'Locked while other players are seated.' : null}
-                onClick={() => {
-                  act('set_stake', { stake: stakeInput });
-                  setStakeInput(0);
-                }}
+                onClick={() => act('set_stake', { stake: stakeInput })}
               >
                 Set
               </Button>
@@ -686,6 +683,7 @@ const ModSelector = (props) => {
 function MapInfo(props) {
   const { act, data } = useBackend<Data>();
   const { map_display_name, map_description, map_name, state } = data;
+  // Сервер присылает только карты текущего типа лобби и повторяет проверку при смене.
   const { modes = [] } = data;
 
   // Read only for anybody who is not the host, which includes whoever opened this

@@ -155,9 +155,12 @@ SUBSYSTEM_DEF(mapping)
 
 	// Load the virtual reality hub
 	if(CONFIG_GET(flag/roundstart_vr))
-		to_chat(world, "<span class='boldannounce'>Loading virtual reality...</span>")
-		createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels)
-		to_chat(world, "<span class='boldannounce'>Virtual reality loaded.</span>")
+		if(length(GLOB.potential_vr_levels))
+			to_chat(world, span_boldannounce("Загрузка виртуальной реальности..."))
+			if(createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels))
+				to_chat(world, span_boldannounce("Виртуальная реальность загружена."))
+		else
+			log_world("Загрузка VR пропущена: в vr_config нет доступных карт.")
 
 	// Generate mining ruins
 	loading_ruins = TRUE
@@ -595,7 +598,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 	var/list/ztraits
 	switch(choice)
 		if(VIRT_REALITY_NAME)
-			possible_options = GLOB.potential_vr_levels
+			possible_options = GLOB.potential_vr_levels.Copy()
 			ztraits = list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE)
 		if(AWAY_MISSION_NAME)
 			if(!GLOB.the_gateway)

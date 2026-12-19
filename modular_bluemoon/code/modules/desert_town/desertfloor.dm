@@ -1,3 +1,15 @@
+// В desertfloor.dmi и temple.dmi нет спрайтов повреждения. Сохраняем текущий
+// вариант покрытия, но оставляем родителю установку флагов broken/burnt.
+/turf/open/floor/rogue/break_tile()
+	var/previous_icon_state = icon_state
+	. = ..()
+	icon_state = previous_icon_state
+
+/turf/open/floor/rogue/burn_tile()
+	var/previous_icon_state = icon_state
+	. = ..()
+	icon_state = previous_icon_state
+
 /turf/open/floor/rogue/dunes
 	name = "sand"
 	desc = "It's coarse and rough, and it gets everywhere."
@@ -142,6 +154,17 @@
 	icon = 'modular_bluemoon/icons/obj/desert_town/desertfloor.dmi'
 	icon_state = "digstone"
 	base_icon_state = "digstone"
+
+// Этот тип наследуется непосредственно от plating, а не от rogue.
+/turf/open/floor/rogue/naturalstone/sandstone/break_tile()
+	var/previous_icon_state = icon_state
+	. = ..()
+	icon_state = previous_icon_state
+
+/turf/open/floor/rogue/naturalstone/sandstone/burn_tile()
+	var/previous_icon_state = icon_state
+	. = ..()
+	icon_state = previous_icon_state
 
 /turf/open/floor/rogue/deserttempletile
 	name = "temple floor"

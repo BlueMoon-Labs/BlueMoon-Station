@@ -69,10 +69,7 @@ GLOBAL_DATUM_INIT(sleeper_guest_state, /datum/ui_state/sleeper_guest_state, new)
 /// Says the same thing to a player in chat and in the panel, so a refusal or a
 /// result cannot be missed by somebody looking straight at the button they pressed.
 /obj/machinery/vr_sleeper/proc/feedback(mob/user, message)
-	if(isnull(user))
-		return
-	to_chat(user, message)
-	sleeper_notices[user.ckey] = message
+	deathmatch_browser_feedback(sleeper_notices, user, message)
 
 /obj/machinery/vr_sleeper/Initialize(mapload)
 	. = ..()

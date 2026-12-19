@@ -1,11 +1,10 @@
 GLOBAL_DATUM_INIT(ghost_menu, /datum/ghost_menu, new)
 GLOBAL_DATUM_INIT(minigames_menu, /datum/minigames_menu, new)
 
-/// Darkness levels a ghost can pick between, keyed by display name.
-/// Maps to LIGHTING_CUTOFF_* defines. Higher number = darker.
+// Уровни ночного зрения: больший cutoff делает изображение светлее.
 GLOBAL_LIST_INIT(ghost_lightings, list(
 	"Normal" = LIGHTING_CUTOFF_VISIBLE,
-	"Darker" = LIGHTING_CUTOFF_LOW,
+	"Слабое ночное зрение" = LIGHTING_CUTOFF_LOW,
 	"Night Vision" = LIGHTING_CUTOFF_HIGH,
 	"Fullbright" = LIGHTING_CUTOFF_FULLBRIGHT,
 ))
