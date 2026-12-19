@@ -94,6 +94,10 @@
 	default = 2
 	min_val = 0
 
+/datum/config_entry/number/inteq_renegade_objectives_amount
+	default = 4
+	min_val = 4
+
 /datum/config_entry/flag/protect_roles_from_antagonist	//If security and such can be traitor/cult/other
 
 /datum/config_entry/flag/protect_assistant_from_antagonist	//If assistants can be traitor/cult/other

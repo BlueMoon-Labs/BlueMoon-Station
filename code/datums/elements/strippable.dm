@@ -310,6 +310,7 @@
 	if (!item.doStrip(user, source))
 		return FALSE
 
+	SEND_SIGNAL(item, COMSIG_ITEM_STRIPPED, source, user)
 	user.log_message("[key_name(source)] has been stripped of [item] by [key_name(user)]", LOG_ATTACK, color="red", target = source)
 	source.log_message("[key_name(source)] has been stripped of [item] by [key_name(user)]", LOG_VICTIM, color="red", log_globally=FALSE, target = user)
 

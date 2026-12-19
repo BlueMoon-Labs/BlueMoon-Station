@@ -224,7 +224,7 @@
 	var/turf/return_turf = locate(reverse_dropoff_coords[1], reverse_dropoff_coords[2], reverse_dropoff_coords[3])
 	new /obj/effect/pod_landingzone(return_turf, src)
 
-/obj/structure/closet/supplypod/proc/preOpen() //Called before the open_pod() proc. Handles anything that occurs right as the pod lands.
+/obj/structure/closet/supplypod/proc/preOpen(landing_zone_id) //Called before the open_pod() proc. Handles anything that occurs right as the pod lands.
 	var/turf/turf_underneath = get_turf(src)
 	var/list/B = explosionSize //Mostly because B is more readable than explosionSize :p
 	density = TRUE //Density is originally false so the pod doesn't block anything while it's still falling through the air
@@ -279,13 +279,13 @@
 		var/mob/living/simple_animal/pet/gondola/gondolapod/benis = new(turf_underneath, src)
 		benis.contents |= contents //Move the contents of this supplypod into the gondolapod mob.
 		moveToNullspace()
-		addtimer(CALLBACK(src, PROC_REF(open_pod), benis), delays[POD_OPENING]) //After the opening delay passes, we use the open proc from this supplyprod while referencing the contents of the "holder", in this case the gondolapod mob
+		addtimer(CALLBACK(src, PROC_REF(open_pod), benis, FALSE, FALSE, landing_zone_id), delays[POD_OPENING]) //After the opening delay passes, we use the open proc from this supplyprod while referencing the contents of the "holder", in this case the gondolapod mob
 	else if (style == STYLE_SEETHROUGH)
-		open_pod(src)
+		open_pod(src, FALSE, FALSE, landing_zone_id)
 	else
-		addtimer(CALLBACK(src, PROC_REF(open_pod), src), delays[POD_OPENING]) //After the opening delay passes, we use the open proc from this supplypod, while referencing this supplypod's contents
+		addtimer(CALLBACK(src, PROC_REF(open_pod), src, FALSE, FALSE, landing_zone_id), delays[POD_OPENING]) //After the opening delay passes, we use the open proc from this supplypod, while referencing this supplypod's contents
 
-/obj/structure/closet/supplypod/proc/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE) //The holder var represents an atom whose contents we will be working with
+/obj/structure/closet/supplypod/proc/open_pod(atom/movable/holder, broken = FALSE, forced = FALSE, landing_zone_id = null) //The holder var represents an atom whose contents we will be working with
 	if (!holder)
 		return
 	if (opened) //This is to ensure we don't open something that has already been opened
@@ -581,6 +581,10 @@
 	var/obj/structure/closet/supplypod/pod //The supplyPod that will be landing ontop of this pod_landingzone
 	var/obj/effect/pod_landingzone_effect/helper
 	var/list/smoke_effects = new /list(13)
+	var/transit_timer
+	var/falling_sound_timer
+	var/end_launch_timer
+	var/cancelled = FALSE
 
 /obj/effect/pod_landingzone/Initialize(mapload, podParam, single_order = null, clientman)
 	. = ..()
@@ -614,19 +618,53 @@
 	if (soundStartTime < 0)
 		soundStartTime = 1
 	if (!pod.effectQuiet && !(pod.pod_flags & FIRST_SOUNDS))
-		addtimer(CALLBACK(src, PROC_REF(playFallingSound)), soundStartTime)
-	addtimer(CALLBACK(src, PROC_REF(beginLaunch), pod.effectCircle), pod.delays[POD_TRANSIT])
+		falling_sound_timer = addtimer(CALLBACK(src, PROC_REF(playFallingSound)), soundStartTime, TIMER_STOPPABLE)
+	transit_timer = addtimer(CALLBACK(src, PROC_REF(beginLaunch), pod.effectCircle), pod.delays[POD_TRANSIT], TIMER_STOPPABLE)
 
 /obj/effect/pod_landingzone/Destroy()
+	cancel_launch_timers()
+	if(pod && !QDELETED(pod))
+		for(var/mob/living/mob_in_pod in pod)
+			mob_in_pod.reset_perspective(null)
+	QDEL_NULL(helper)
 	for(var/obj/effect/supplypod_smoke/smoke_part in smoke_effects)
 		smoke_part.zone = null
+		if(cancelled)
+			qdel(smoke_part)
 	smoke_effects = null
+	pod = null
 	return ..()
 
+/obj/effect/pod_landingzone/proc/cancel_launch_timers()
+	if(transit_timer)
+		deltimer(transit_timer)
+		transit_timer = null
+	if(falling_sound_timer)
+		deltimer(falling_sound_timer)
+		falling_sound_timer = null
+	if(end_launch_timer)
+		deltimer(end_launch_timer)
+		end_launch_timer = null
+
+/obj/effect/pod_landingzone/proc/cancel_launch()
+	cancelled = TRUE
+	cancel_launch_timers()
+	if(pod && !QDELETED(pod))
+		for(var/mob/living/mob_in_pod in pod)
+			mob_in_pod.reset_perspective(null)
+	QDEL_NULL(helper)
+	for(var/obj/effect/supplypod_smoke/smoke_part in smoke_effects)
+		smoke_part.zone = null
+		qdel(smoke_part)
+	smoke_effects = null
+	qdel(src)
+
 /obj/effect/pod_landingzone/proc/playFallingSound()
+	falling_sound_timer = null
 	playsound(src, pod.fallingSound, pod.soundVolume, TRUE, 6)
 
 /obj/effect/pod_landingzone/proc/beginLaunch(effectCircle) //Begin the animation for the pod falling. The effectCircle param determines whether the pod gets to come in from any descent angle
+	transit_timer = null
 	pod.addGlow()
 	pod.update_icon()
 	if (pod.style != STYLE_INVISIBLE)
@@ -644,7 +682,7 @@
 	if (pod.style != STYLE_INVISIBLE)
 		animate(pod.get_filter("motionblur"), y = 0, time = pod.delays[POD_FALLING], flags = ANIMATION_PARALLEL)
 		animate(pod, pixel_z = -1 * abs(sin(rotation))*4, pixel_x = SUPPLYPOD_X_OFFSET + (sin(rotation) * 20), time = pod.delays[POD_FALLING], easing = LINEAR_EASING, flags = ANIMATION_PARALLEL) //Make the pod fall! At an angle!
-	addtimer(CALLBACK(src, PROC_REF(endLaunch)), pod.delays[POD_FALLING], TIMER_CLIENT_TIME) //Go onto the last step after a very short falling animation
+	end_launch_timer = addtimer(CALLBACK(src, PROC_REF(endLaunch)), pod.delays[POD_FALLING], TIMER_CLIENT_TIME | TIMER_STOPPABLE) //Go onto the last step after a very short falling animation
 
 /obj/effect/pod_landingzone/proc/setupSmoke(rotation)
 	if (pod.style == STYLE_INVISIBLE || pod.style == STYLE_SEETHROUGH)
@@ -672,11 +710,12 @@
 		animate(smoke_part.get_filter("smoke_blur"), size = 6, time = 15, easing = CUBIC_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
 
 /obj/effect/pod_landingzone/proc/endLaunch()
+	end_launch_timer = null
 	pod.tryMakeRubble(drop_location())
 	pod.layer = initial(pod.layer)
 	pod.endGlow()
 	QDEL_NULL(helper)
-	pod.preOpen() //Begin supplypod open procedures. Here effects like explosions, damage, and other dangerous (and potentially admin-caused, if the centcom_podlauncher datum was used) memes will take place
+	pod.preOpen(REF(src)) //Begin supplypod open procedures. Here effects like explosions, damage, and other dangerous (and potentially admin-caused, if the centcom_podlauncher datum was used) memes will take place
 	drawSmoke()
 	qdel(src) //The pod_landingzone's purpose is complete. It can rest easy now
 

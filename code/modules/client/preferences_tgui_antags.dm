@@ -2,6 +2,7 @@
 // A card can use another role's job ban without sharing its preference.
 GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_TRAITOR = list("Агент InteQ", "Получает тайные задания InteQ и может заказать снаряжение через аплинк."),
+	ROLE_INTEQ = list("InteQ Renegade", "Отдельный оперативник InteQ: личные контракты, репутация и доступ к снаряжению по её уровню. Финальное испытание — только при критической угрозе станции."),
 	ROLE_BROTHER = list("Кровный брат", "Выполняет общие задания вместе с другим членом братства."),
 	ROLE_OPERATIVE = list("Ядерный оперативник", "Участвует в операции InteQ. Эта настройка также используется для клоунов-оперативников, одиночек и защитников ядерного диска."),
 	ROLE_SLAVER = list("Работорговец", "В начале раунда можно попасть в команду работорговцев; в ходе раунда эта настройка также используется при наборе киборгов команды."),
@@ -38,7 +39,7 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 
 GLOBAL_LIST_INIT(antag_preference_groups, list(
 	"Начало раунда" = list(
-		ROLE_TRAITOR, ROLE_BROTHER, ROLE_OPERATIVE, ROLE_SLAVER, ROLE_CHANGELING, ROLE_WIZARD,
+		ROLE_TRAITOR, ROLE_INTEQ, ROLE_BROTHER, ROLE_OPERATIVE, ROLE_SLAVER, ROLE_CHANGELING, ROLE_WIZARD,
 		ROLE_MALF, ROLE_REV, ROLE_CULTIST, ROLE_MONKEY, ROLE_SERVANT_OF_RATVAR,
 		ROLE_HERETIC, ROLE_BLOB, ROLE_ALIEN, ROLE_ABDUCTOR,
 	),
@@ -77,7 +78,9 @@ GLOBAL_LIST_INIT(antag_preference_group_stages, list(
 	// Voidwalker portrait: NovaSector, CC BY-SA 3.0; see the voidwalker module README.
 	for(var/role in GLOB.antag_preference_cards)
 		var/sprite_key = ckey(role)
-		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', sprite_key))
+		// Временно: собственного портрета InteQ в dmi пока нет — используем портрет трейтора.
+		var/icon_key = (role == ROLE_INTEQ) ? "traitor" : sprite_key
+		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', icon_key))
 
 /datum/preferences
 	var/tmp/list/antag_role_bans

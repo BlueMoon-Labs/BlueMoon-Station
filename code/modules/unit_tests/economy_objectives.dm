@@ -371,8 +371,29 @@
 	SSmarket.refund_auction_bid(lot)
 	TEST_ASSERT_EQUAL(objective.drained, 800, "Перебитая ставка самого главы сняла выкачанное антагонистом")
 
-/// Задания предателя: при шансе 100 в Лайте только мирные экономические цели без повторов, в Харде выпадают и остальные, при шансе 0 - ни одной.
+/datum/unit_test/economy_objectives/forge
+	var/list/saved_traitor_class_weights
+	var/saved_antag_opt_in_command_min
+	var/datum/mind/forged_traitor_mind
+	var/datum/antagonist/inteq_renegade/forged_antag
+
+/datum/unit_test/economy_objectives/forge/Destroy()
+	if(!QDELETED(forged_traitor_mind) && forged_antag && forged_antag in forged_traitor_mind.antag_datums)
+		forged_traitor_mind.remove_antag_datum(/datum/antagonist/inteq_renegade)
+	restore_traitor_class_weights()
+	if(!isnull(saved_antag_opt_in_command_min))
+		CONFIG_SET(number/antag_opt_in_command_min, saved_antag_opt_in_command_min)
+	return ..()
+
+/datum/unit_test/economy_objectives/forge/proc/restore_traitor_class_weights()
+	for(var/kind in saved_traitor_class_weights)
+		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
+		if(class)
+			class.weight = saved_traitor_class_weights[kind]
+
+/// Renegade получает задания InteQ; обычные цели предателя проверяются отдельно ниже.
 /datum/unit_test/economy_objectives/forge/Run()
+	saved_antag_opt_in_command_min = CONFIG_GET(number/antag_opt_in_command_min)
 	var/datum/antag_opt_in_test_world/world_state = allocate(/datum/antag_opt_in_test_world)
 	world_state.set_hard_round(src)
 	CONFIG_SET(number/antag_opt_in_command_min, ANTAG_OPT_IN_NOT_TARGET)
@@ -383,38 +404,100 @@
 	head_body.account_id = head_account.account_id
 	world_state.set_crew(list(traitor.mind, head))
 	traitor.mind.assigned_role = "Cargo Technician"
+	var/list/inteq_objective_types = list(
+		/datum/objective/inteq/recruit_agent,
+		/datum/objective/inteq/complete_contracts,
+		/datum/objective/inteq/item_deliveries,
+		/datum/objective/inteq/theft_contract,
+		/datum/objective/inteq/action_contracts,
+		/datum/objective/inteq/pvp_contract,
+		/datum/objective/inteq/reputation,
+		/datum/objective/inteq/quality,
+	)
 	var/list/light_types = list(/datum/objective/economy/hoard, /datum/objective/economy/stock_profit)
 	SSeconomy.settings.traitor_econ_objective_chance = 100
 	GLOB.round_type = ROUNDTYPE_DYNAMIC_LIGHT
-	var/datum/antagonist/traitor/antag = new
-	var/datum/traitor_class/human/subterfuge = GLOB.traitor_classes[/datum/traitor_class/human/subterfuge]
-	var/datum/traitor_class/human/human_class = GLOB.traitor_classes[/datum/traitor_class/human]
-	var/list/saved_weights = list()
+	forged_antag = new
+	saved_traitor_class_weights = list()
 	for(var/kind in GLOB.traitor_classes)
 		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
-		saved_weights[kind] = class.weight
+		saved_traitor_class_weights[kind] = class.weight
+	var/datum/antagonist/inteq_renegade/antag = forged_antag
+	forged_traitor_mind = traitor.mind
+	var/datum/traitor_class/human/subterfuge = GLOB.traitor_classes[/datum/traitor_class/human/subterfuge]
+	var/datum/traitor_class/human/human_class = GLOB.traitor_classes[/datum/traitor_class/human]
 	antag.should_equip = FALSE
 	antag.silent = TRUE
 	traitor.mind.add_antag_datum(antag)
-	antag.set_traitor_kind(/datum/traitor_class/human/subterfuge)
 	var/list/forged = list()
 	for(var/datum/objective/objective as anything in antag.objectives)
 		if(istype(objective, /datum/objective/escape))
 			continue
-		TEST_ASSERT(objective.type in light_types, "В Лайте выдано [objective.type]")
+		TEST_ASSERT(objective.type in inteq_objective_types, "В Лайте выдано стандартное задание [objective.type]")
 		TEST_ASSERT(!(objective.type in forged), "Повтор цели [objective.type]")
 		TEST_ASSERT(length(objective.explanation_text), "Цель без текста")
 		forged += objective.type
-	TEST_ASSERT_EQUAL(length(forged), min(CONFIG_GET(number/traitor_objectives_amount), length(light_types)), "Задания не экономические")
-	var/with_progress = 0
-	for(var/list/entry as anything in antag.get_objectives())
-		with_progress += !!findtext(entry["explanation"], "Сейчас:")
-	TEST_ASSERT_EQUAL(with_progress, length(forged), "Окно антага не показывает прогресс экономических целей")
+	TEST_ASSERT(!(/datum/objective/inteq/pvp_contract in forged), "В Лайте выдана цель на PVP-досье")
+	TEST_ASSERT(locate(/datum/objective/escape) in antag.objectives, "Стандартная цель выхода не выдана")
+	var/datum/objective/inteq/complete_contracts/contracts_objective = locate(/datum/objective/inteq/complete_contracts) in antag.objectives
+	var/datum/objective/inteq/recruit_agent/recruit_objective = locate(/datum/objective/inteq/recruit_agent) in antag.objectives
+	TEST_ASSERT(contracts_objective, "Основная цель на выполнение контрактов не выдана")
+	TEST_ASSERT(recruit_objective, "Основная цель на вербовку не выдана")
+	if(contracts_objective)
+		TEST_ASSERT(contracts_objective.target_amount >= 10 && contracts_objective.target_amount <= 20, "Случайная цель вышла за диапазон 10-20")
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано заранее")
+		antag.reputation_system.completed_goals = contracts_objective.target_amount - 1
+		TEST_ASSERT(!contracts_objective.check_completion(), "Задание засчитано раньше заданного числа контрактов")
+		antag.reputation_system.completed_goals = contracts_objective.target_amount
+		TEST_ASSERT(contracts_objective.check_completion(), "Задание не засчитано после нужного числа контрактов")
+		antag.reputation_system.completed_goals = 0
+	if(recruit_objective)
+		TEST_ASSERT(!recruit_objective.check_completion(), "Задание на привлечение агента засчитано заранее")
+		antag.reputation_system.recruited_agents = 1
+		TEST_ASSERT(recruit_objective.check_completion(), "Задание не засчитано после привлечения агента")
+		antag.reputation_system.recruited_agents = 0
+	var/datum/objective/inteq/item_deliveries/item_objective = allocate(/datum/objective/inteq/item_deliveries)
+	var/datum/objective/inteq/theft_contract/theft_objective = allocate(/datum/objective/inteq/theft_contract)
+	var/datum/objective/inteq/action_contracts/action_objective = allocate(/datum/objective/inteq/action_contracts)
+	var/datum/objective/inteq/pvp_contract/pvp_objective = allocate(/datum/objective/inteq/pvp_contract)
+	var/datum/objective/inteq/reputation/reputation_objective = allocate(/datum/objective/inteq/reputation)
+	var/datum/objective/inteq/quality/quality_objective = allocate(/datum/objective/inteq/quality)
+	var/list/optional_objectives = list(item_objective, theft_objective, action_objective, pvp_objective, reputation_objective, quality_objective)
+	for(var/datum/objective/inteq/optional_objective as anything in optional_objectives)
+		optional_objective.owner = traitor.mind
+	antag.reputation_system.completed_item_contracts = 2
+	TEST_ASSERT(!item_objective.check_completion(), "Передача предметов засчитана раньше срока")
+	antag.reputation_system.completed_item_contracts = 3
+	TEST_ASSERT(item_objective.check_completion(), "Передача трёх предметов не засчитана")
+	antag.reputation_system.completed_theft_contracts = 1
+	TEST_ASSERT(theft_objective.check_completion(), "Завершённое изъятие не засчитано")
+	antag.reputation_system.completed_action_contracts = 3
+	TEST_ASSERT(action_objective.check_completion(), "Силовые поручения не засчитаны")
+	antag.reputation_system.completed_pvp_contracts = 1
+	TEST_ASSERT(pvp_objective.check_completion(), "Выполненный заказ на устранение не засчитан")
+	antag.reputation_system.reputation = 599
+	TEST_ASSERT(!reputation_objective.check_completion(), "Репутация засчитана до порога")
+	antag.reputation_system.reputation = 600
+	TEST_ASSERT(reputation_objective.check_completion(), "Достигнутый порог репутации не засчитан")
+	antag.reputation_system.quality_contracts = 3
+	antag.reputation_system.quality_score = 84 * 3
+	TEST_ASSERT(!quality_objective.check_completion(), "Недостаточная оценка засчитана")
+	antag.reputation_system.quality_score = 85 * 3
+	TEST_ASSERT(quality_objective.check_completion(), "Достаточная оценка не засчитана")
+	antag.reputation_system.reputation = 0
+	antag.reputation_system.quality_contracts = 0
+	antag.reputation_system.quality_score = 0
+	antag.reputation_system.completed_item_contracts = 0
+	antag.reputation_system.completed_theft_contracts = 0
+	antag.reputation_system.completed_action_contracts = 0
+	antag.reputation_system.completed_pvp_contracts = 0
+	var/available_objective_types = length(inteq_objective_types)
+	if(!(GLOB.round_type in list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)))
+		available_objective_types--
+	TEST_ASSERT_EQUAL(length(forged), min(max(CONFIG_GET(number/inteq_renegade_objectives_amount), 4), available_objective_types), "Не выдано нужное число заданий InteQ")
 	QDEL_LIST(antag.objectives)
-	traitor.mind.remove_antag_datum(/datum/antagonist/traitor)
-	for(var/kind in saved_weights)
-		var/datum/traitor_class/class = GLOB.traitor_classes[kind]
-		class.weight = saved_weights[kind]
+	traitor.mind.remove_antag_datum(/datum/antagonist/inteq_renegade)
+	restore_traitor_class_weights()
 
 	var/datum/antagonist/traitor/holder = new
 	allocated += holder

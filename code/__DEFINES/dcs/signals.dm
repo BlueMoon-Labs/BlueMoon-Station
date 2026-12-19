@@ -535,6 +535,10 @@
 #define COMSIG_MACHINERY_POWER_RESTORED "machinery_power_restored"
 ///from /obj/machinery/obj_break(damage_flag): (damage_flag)
 #define COMSIG_MACHINERY_BROKEN "machinery_broken"
+// При ручном переключении телекоммуникационной машины: (mob/user, new_state)
+#define COMSIG_TELECOMMS_MANUAL_TOGGLE "telecomms_manual_toggle"
+/// При обработке сервера сообщений обнаружена поломка или потеря питания.
+#define COMSIG_MESSAGE_SERVER_PROCESS_FAILURE "message_server_process_failure"
 ///from /obj/machinery/door/airlock/proc/unbolt(): ()
 #define COMSIG_AIRLOCK_UNBOLTED "airlock_unbolted"
 
@@ -567,6 +571,7 @@
 	// relocated, tell inventory procs if those called this that the item isn't available anymore.
 	#define COMPONENT_DROPPED_RELOCATION 1
 #define COMSIG_ITEM_PICKUP "item_pickup"						//from base of obj/item/pickup(): (/mob/taker)
+#define COMSIG_ITEM_STRIPPED "item_stripped"					// finish_unequip_mob(): предмет снят, но не гарантируется, что он оказался в руке снимающего: (/mob/previous_owner, /mob/stripper)
 #define COMSIG_ITEM_ATTACK_ZONE "item_attack_zone"				//from base of mob/living/carbon/attacked_by(): (mob/living/carbon/target, mob/living/user, hit_zone)
 #define COMSIG_ITEM_IMBUE_SOUL "item_imbue_soul" 				//return a truthy value to prevent ensouling, checked in /obj/effect/proc_holder/spell/targeted/lichdom/cast(): (mob/user)
 #define COMSIG_ITEM_HIT_REACT "item_hit_react"					//from base of obj/item/hit_reaction(): (list/args)

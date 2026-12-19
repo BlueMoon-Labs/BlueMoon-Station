@@ -153,9 +153,12 @@ ABDUCTOR_SCALING_COEFF 15
 ## Set to 0 to disable scaling and use default numbers instead.
 SECURITY_SCALING_COEFF 8
 
-## The number of objectives traitors get.
-## Not including escaping/hijacking.
+## Число целей обычных предателей.
+## Цели на побег и угон шаттла не учитываются.
 TRAITOR_OBJECTIVES_AMOUNT 2
+
+## Число целей, выдаваемых каждому Renegade InteQ.
+INTEQ_RENEGADE_OBJECTIVES_AMOUNT 4
 
 ## Antag opt-in: how far a character agrees to be an antagonist objective target.
 ## 0 - not a target, 1 - temporary inconvenience, 2 - can be killed, 3 - can be removed from the round.

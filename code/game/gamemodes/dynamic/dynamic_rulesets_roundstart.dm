@@ -31,12 +31,46 @@
 		message_admins("Рулсет [name] не был активирован по причине отсутствия кандидатов.")
 		return FALSE
 	// BLUEMOON ADD END
-	var/num_traitors = get_antag_cap(population) * (scaled_times + 1)
+	var/num_traitors = min(get_antag_cap(population) * (scaled_times + 1), candidates.len)
 	for (var/i = 1 to num_traitors)
 		var/mob/M = pick_n_take(candidates)
 		assigned += M?.mind
 		M.mind.special_role = ROLE_TRAITOR
 		M.mind.restricted_roles = restricted_roles
+	return TRUE
+
+/datum/dynamic_ruleset/roundstart/inteq_renegade
+	name = "InteQ Renegades"
+	antag_flag = ROLE_TRAITOR
+	antag_preference_override = ROLE_INTEQ
+	antag_datum = /datum/antagonist/inteq_renegade
+	minimum_required_age = 0
+	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Security Officer", "Blueshield", "Peacekeeper", "Brig Physician", "Warden", "Detective", "Head of Security", "Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")
+	restricted_roles = list("AI", "Cyborg", "Positronic Brain")
+	required_candidates = 1
+	weight = 8
+	cost = 8
+	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM)
+	requirements = list(101, 10, 10, 10, 10, 10, 10, 10, 10, 10)
+	antag_cap = 1
+
+/datum/dynamic_ruleset/roundstart/inteq_renegade/pre_execute(population)
+	. = ..()
+	if(!.)
+		return FALSE
+	var/renegade_count = GLOB.round_type == ROUNDTYPE_DYNAMIC_HARD ? 2 : 1
+	if(candidates.len < renegade_count)
+		return FALSE
+	var/list/selected_candidates = list()
+	for(var/i in 1 to renegade_count)
+		var/mob/candidate = pick_n_take(candidates)
+		if(!candidate?.mind)
+			return FALSE
+		selected_candidates += candidate
+	for(var/mob/selected_candidate as anything in selected_candidates)
+		assigned += selected_candidate.mind
+		selected_candidate.mind.special_role = ROLE_INTEQ
+		selected_candidate.mind.restricted_roles = restricted_roles
 	return TRUE
 
 // Самоспавн слиперов из roundstart-трейтора удалён: InteQ Sleeper Agent теперь обычный

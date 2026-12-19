@@ -484,8 +484,11 @@
  * * silent: if this should send a message to the mind getting the uplink. traitors do not use this silence, but the silence var on their antag datum.
  * * antag_datum: the antag datum of the uplink owner, for storing it in antag memory. optional!
  * * starting_tc: optional class budget, including for implanted uplinks.
+ * * uplink_flag: catalog to use for the uplink.
+ * * allow_restricted: whether restricted catalog items are available.
+ * * requires_renegade: whether access is limited to InteQ Renegades.
  */
-/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum, starting_tc = null)
+/datum/mind/proc/equip_traitor(silent = FALSE, datum/antagonist/antag_datum, starting_tc = null, uplink_flag = UPLINK_TRAITORS, allow_restricted = TRUE, requires_renegade = FALSE)
 	if(!current)
 		return
 	var/mob/living/carbon/human/traitor_mob = current
@@ -529,8 +532,14 @@
 
 	if(implant)
 		var/obj/item/implant/uplink/starting/new_implant = new(traitor_mob)
+		var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
+		if(!implant_uplink)
+			CRASH("Implanted uplink creation failed.")
+		implant_uplink.uplink_flag = uplink_flag
+		implant_uplink.allow_restricted = allow_restricted
+		implant_uplink.requires_renegade = requires_renegade
+		implant_uplink.update_items()
 		if(!isnull(starting_tc))
-			var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
 			implant_uplink.telecrystals = starting_tc
 		new_implant.implant(traitor_mob, null, silent = TRUE)
 		if(!silent)
@@ -540,16 +549,25 @@
 
 	. = uplink_loc
 	var/unlock_text
-	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key, TRUE, FALSE, UPLINK_TRAITORS, isnull(starting_tc) ? TELECRYSTALS_DEFAULT : starting_tc)
+	var/datum/component/uplink/new_uplink = uplink_loc.AddComponent(/datum/component/uplink, traitor_mob.key, TRUE, FALSE, uplink_flag, isnull(starting_tc) ? TELECRYSTALS_DEFAULT : starting_tc, FALSE, allow_restricted, requires_renegade)
 	if(!new_uplink)
 		CRASH("Uplink creation failed.")
 	new_uplink.setup_unlock_code()
 	if(uplink_loc == R)
-		unlock_text = "Your Uplink is cunningly disguised as your [R.name]. Simply dial the frequency [format_frequency(new_uplink.unlock_code)] to unlock its hidden features."
+		if(requires_renegade)
+			unlock_text = "Аплинк замаскирован под вашу гарнитуру [R.name]. Введите частоту [format_frequency(new_uplink.unlock_code)], чтобы открыть его."
+		else
+			unlock_text = "Your Uplink is cunningly disguised as your [R.name]. Simply dial the frequency [format_frequency(new_uplink.unlock_code)] to unlock its hidden features."
 	else if(uplink_loc == PDA)
-		unlock_text = "Your Uplink is cunningly disguised as your [PDA.name]. Simply enter the code \"[new_uplink.unlock_code]\" into the ringtone select to unlock its hidden features."
+		if(requires_renegade)
+			unlock_text = "Аплинк замаскирован под ваш КПК. Введите код «[new_uplink.unlock_code]» в выборе мелодии звонка, чтобы открыть его."
+		else
+			unlock_text = "Your Uplink is cunningly disguised as your [PDA.name]. Simply enter the code \"[new_uplink.unlock_code]\" into the ringtone select to unlock its hidden features."
 	else if(uplink_loc == P)
-		unlock_text = "Your Uplink is cunningly disguised as your [P.name]. Simply twist the top of the pen [english_list(new_uplink.unlock_code)] from its starting position to unlock its hidden features."
+		if(requires_renegade)
+			unlock_text = "Аплинк замаскирован под вашу ручку [P.name]. Поверните верх ручки на [english_list(new_uplink.unlock_code)] делений, чтобы открыть его."
+		else
+			unlock_text = "Your Uplink is cunningly disguised as your [P.name]. Simply twist the top of the pen [english_list(new_uplink.unlock_code)] from its starting position to unlock its hidden features."
 	new_uplink.unlock_text = unlock_text
 	if(!silent)
 		to_chat(traitor_mob, span_boldnotice(unlock_text))

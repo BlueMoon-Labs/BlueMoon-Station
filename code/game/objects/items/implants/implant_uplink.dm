@@ -11,7 +11,7 @@
 
 /obj/item/implant/uplink/Initialize(mapload, _owner)
 	. = ..()
-	AddComponent(uplink_type, _owner, TRUE, FALSE, null, starting_tc)
+	AddComponent(uplink_type, _owner, TRUE, FALSE, uplink_flag || UPLINK_TRAITORS, starting_tc, syndicate = ispath(uplink_type, /datum/component/uplink/syndicate))
 
 /obj/item/implanter/uplink
 	name = "Implanter (uplink)"
@@ -30,7 +30,4 @@
 /obj/item/implant/uplink/syndicate
 	name = "Syndicate Uplink Implant"
 	uplink_flag = UPLINK_SYNDICATE
-
-/obj/item/implant/uplink/syndicate/Initialize(mapload, _owner)
-	. = ..()
-	AddComponent(/datum/component/uplink/syndicate, _owner, TRUE, FALSE, uplink_flag, starting_tc, syndicate = TRUE)
+	uplink_type = /datum/component/uplink/syndicate

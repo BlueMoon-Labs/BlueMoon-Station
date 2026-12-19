@@ -76,3 +76,8 @@ test('после вызова шаттла кнопка видна, но не р
   expect(screen.queryByText('Новое случайное, назад нельзя. Точно?')).toBeNull();
   expect(sent(topic, 'swap_economy_objective')).toEqual([]);
 });
+
+test('для роли без кодовых слов соответствующий раздел скрыт', () => {
+  setup({ show_codewords: false });
+  expect(screen.queryByText('Кодовые слова')).toBeNull();
+});

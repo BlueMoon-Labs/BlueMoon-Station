@@ -15,6 +15,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	var/lockable = TRUE
 	var/locked = TRUE
 	var/allow_restricted = TRUE
+	var/requires_renegade = FALSE
 	var/telecrystals
 	var/selected_cat
 	var/owner = null
@@ -27,6 +28,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	var/failsafe_code
 	var/compact_mode = FALSE
 	var/debug = FALSE
+	var/uplink_catalog_seed = 0
 	/// Traitor contract rerolls used this round; first is free, then 1 TC each.
 	var/traitor_contract_rerolls = 0
 	///Instructions on how to access the uplink based on location
@@ -37,10 +39,11 @@ GLOBAL_LIST_EMPTY(uplinks)
 	var/list/blocked_uplink_items = list()
 	var/uplink_theme = null
 
-/datum/component/uplink/Initialize(_owner, _lockable = TRUE, _enabled = FALSE, uplink_flag = UPLINK_TRAITORS, starting_tc = TELECRYSTALS_DEFAULT, syndicate = FALSE)
+/datum/component/uplink/Initialize(_owner, _lockable = TRUE, _enabled = FALSE, uplink_flag = UPLINK_TRAITORS, starting_tc = TELECRYSTALS_DEFAULT, syndicate = FALSE, _allow_restricted = TRUE, _requires_renegade = FALSE)
 	is_syndicate = syndicate
 	if(!isitem(parent))
 		return COMPONENT_INCOMPATIBLE
+	uplink_catalog_seed = rand(1, 999999)
 
 
 	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(OnAttackBy))
@@ -70,6 +73,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 			purchase_log = new(owner, src)
 	lockable = _lockable
 	active = _enabled
+	allow_restricted = _allow_restricted
+	requires_renegade = _requires_renegade
 	src.uplink_flag = uplink_flag
 	update_items()
 	telecrystals = starting_tc
@@ -83,6 +88,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 	lockable |= U.lockable
 	active |= U.active
 	uplink_flag |= U.uplink_flag
+	requires_renegade |= U.requires_renegade
 	if((is_syndicate && istype(U.telecrystals, /obj/item/stack/telecrystal/inteq)) || (!is_syndicate && !istype(U.telecrystals, /obj/item/stack/telecrystal/inteq)))
 		return
 	telecrystals += U.telecrystals
@@ -110,7 +116,20 @@ GLOBAL_LIST_EMPTY(uplinks)
 		return
 	for (var/category in discount_categories) // Makes sure discounted items aren't renewed or replaced
 		if (uplink_items[category] != null && updated_items[category] != null)
-			updated_items[category] = uplink_items[category]
+			// Имена скидок случайны и содержат процент: проверяем допустимость по базовому типу товара
+			// в действующем каталоге, а не по случайному имени новой выборки.
+			var/list/allowed_base_types = list()
+			for(var/updated_category in updated_items)
+				for(var/updated_name in updated_items[updated_category])
+					var/datum/uplink_item/updated_item = updated_items[updated_category][updated_name]
+					if(updated_item?.item)
+						allowed_base_types[updated_item.item] = TRUE
+			var/list/preserved_items = list()
+			for(var/item_name in uplink_items[category])
+				var/datum/uplink_item/old_item = uplink_items[category][item_name]
+				if(old_item?.item && allowed_base_types[old_item.item])
+					preserved_items[item_name] = old_item
+			updated_items[category] = preserved_items
 
 /// Matches purchase rules for /datum/uplink_item/var/hijack_only (nuke op, hijack, or martyr objective).
 /datum/component/uplink/proc/can_access_hijack_uplink_items(mob/user)
@@ -125,8 +144,10 @@ GLOBAL_LIST_EMPTY(uplinks)
 	return FALSE
 
 /// Те же условия, что и для строки в каталоге (hijack_only, blocked_round_types, роль, вид). Нужен для Random Item и защиты покупки.
-/datum/component/uplink/proc/is_uplink_item_visible_to_user(mob/user, datum/uplink_item/I)
+/datum/component/uplink/proc/is_uplink_item_visible_to_user(mob/user, datum/uplink_item/I, check_reputation = TRUE)
 	if(!I || I.limited_stock == 0 || (I.type in blocked_uplink_items))
+		return FALSE
+	if(requires_renegade && !user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
 		return FALSE
 	if(I.hijack_only && !can_access_hijack_uplink_items(user))
 		return FALSE
@@ -144,6 +165,18 @@ GLOBAL_LIST_EMPTY(uplinks)
 					is_inaccessible = FALSE
 					break
 			if(is_inaccessible)
+				return FALSE
+	if(check_reputation)
+		var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+		var/datum/traitor_reputation_system/reputation_system = renegade?.reputation_system
+		if(reputation_system)
+			var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
+			if(reputation_system.reputation < minimum_reputation)
+				return FALSE
+		var/datum/antagonist/inteq_recruit/recruit = user?.mind?.has_antag_datum(/datum/antagonist/inteq_recruit)
+		if(recruit && (I.purchasable_from & UPLINK_TRAITORS))
+			var/item_cost = initial(I.cost)
+			if(item_cost >= 5)
 				return FALSE
 	return TRUE
 
@@ -171,6 +204,14 @@ GLOBAL_LIST_EMPTY(uplinks)
 	if(active)
 		if(I.GetComponent(/datum/component/uplink))
 			var/datum/component/uplink/hidden_uplink = I.GetComponent(/datum/component/uplink)
+			if(!hidden_uplink.active)
+				return
+			if(is_syndicate != hidden_uplink.is_syndicate)
+				user.balloon_alert(user, "Аплинк не принимает валюту враждебной организации!")
+				return
+			if((requires_renegade || hidden_uplink.requires_renegade) && !user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				user.balloon_alert(user, "Доступ к валюте ограничен.")
+				return
 			var/amt = hidden_uplink.telecrystals
 			hidden_uplink.telecrystals -= amt
 			src.telecrystals += amt
@@ -179,6 +220,13 @@ GLOBAL_LIST_EMPTY(uplinks)
 			SStgui.update_uis(hidden_uplink)
 		else
 			return
+	// Товар, купленный со скидкой, нельзя вернуть через обычную запись каталога по полной цене.
+	for(var/discount_category in list("Discounted Gear", "Discounted Team Gear", "Limited Stock Team Gear"))
+		for(var/discount_name in uplink_items[discount_category])
+			var/datum/uplink_item/discount_entry = uplink_items[discount_category][discount_name]
+			if(discount_entry?.item == I.type)
+				to_chat(user, span_warning("Товар, купленный со скидкой, возврату не подлежит."))
+				return
 	for(var/category in uplink_items)
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/UI = uplink_items[category][item]
@@ -248,24 +296,78 @@ GLOBAL_LIST_EMPTY(uplinks)
 	data["theme"] = uplink_theme || (is_syndicate ? "syndicate" : "inteq")
 	data["currencySymbol"] = is_syndicate ? "TC" : "CR"
 	data["categories"] = build_uplink_shop_categories(user)
+	var/datum/antagonist/inteq_renegade/renegade = user.mind.has_antag_datum(/datum/antagonist/inteq_renegade)
+	if(renegade?.reputation_system)
+		data["reputationProfile"] = renegade.reputation_system.build_tgui_payload(telecrystals, user)
 	return data
+
+// Попадает ли товар в текущее окно ротации каталога Renegade. Без системы репутации ротации нет.
+/datum/component/uplink/proc/is_uplink_item_in_rotation(mob/user, datum/uplink_item/I)
+	var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	if(!renegade?.reputation_system)
+		return TRUE
+	var/item_cost = get_purchase_cost(I)
+	var/catalog_chance = 100
+	if(item_cost >= 30)
+		catalog_chance = 35
+	else if(item_cost >= 20)
+		catalog_chance = 50
+	else if(item_cost >= 10)
+		catalog_chance = 65
+	if(catalog_chance >= 100)
+		return TRUE
+	var/rotation_window = round(world.time / (TRAITOR_REPUTATION_CATALOG_ROTATION))
+	var/catalog_hash = md5("[uplink_catalog_seed]|[I.type]|[rotation_window]")
+	var/catalog_rotation = text2num(copytext(catalog_hash, 1, 7), 16)
+	return (catalog_rotation % 100) < catalog_chance
 
 /// Список категорий для TGUI: без позиций, недоступных из‑за hijack_only, blocked_round_types, роли и вида.
 /datum/component/uplink/proc/build_uplink_shop_categories(mob/user)
 	var/list/out = list()
+	var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	var/datum/traitor_reputation_system/reputation_system = renegade?.reputation_system
+	var/datum/antagonist/inteq_recruit/recruit = user?.mind?.has_antag_datum(/datum/antagonist/inteq_recruit)
 	for(var/category in uplink_items)
 		var/list/cat = list(
 			"name" = category,
 			"items" = (category == selected_cat ? list() : null))
+		var/has_locked_item = FALSE
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/I = uplink_items[category][item]
-			if(!is_uplink_item_visible_to_user(user, I))
+			if(!is_uplink_item_visible_to_user(user, I, FALSE))
+				continue
+			if(reputation_system)
+				var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
+				if(reputation_system.reputation < minimum_reputation)
+					if(!has_locked_item)
+						cat["items"] += list(list(
+							"name" = "Зашифрованная позиция",
+							"cost" = 0,
+							"desc" = "Сигнал ненадёжен. Требуется репутация: [minimum_reputation].",
+							"icon" = null,
+							"locked" = TRUE,
+						))
+						has_locked_item = TRUE
+					continue
+				if(!is_uplink_item_in_rotation(user, I))
+					continue
+			else if(recruit && (I.purchasable_from & UPLINK_TRAITORS) && initial(I.cost) >= 5)
+				if(!has_locked_item)
+					cat["items"] += list(list(
+						"name" = "Недоступная позиция",
+						"cost" = 0,
+						"desc" = "Эта позиция недоступна завербованным агентам.",
+						"icon" = null,
+						"locked" = TRUE,
+					))
+					has_locked_item = TRUE
 				continue
 			cat["items"] += list(list(
 				"name" = I.name,
 				"cost" = get_purchase_cost(I),
 				"desc" = I.desc,
 				"icon" = get_item_icon(I.icon_state_override || I.item),
+				"locked" = FALSE,
 			))
 		out += list(cat)
 	return out
@@ -277,6 +379,49 @@ GLOBAL_LIST_EMPTY(uplinks)
 	. = ..()
 	if(.)
 		return
+	if(action == "traitor_reputation_action")
+		var/datum/antagonist/inteq_renegade/renegade = usr?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+		var/datum/traitor_reputation_system/reputation_system = renegade?.reputation_system
+		if(!reputation_system)
+			return TRUE
+		switch(params["subaction"])
+			if("call_drop_pod")
+				reputation_system.call_delivery_pod(usr, params["contract_id"])
+			if("decline_delivery")
+				reputation_system.decline_delivery(usr, params["contract_id"])
+			if("reroll_contract")
+				reputation_system.reroll_contract()
+				usr?.playsound_local(usr, 'sound/machines/terminal_off.ogg', 50, FALSE)
+			if("activate_contract")
+				reputation_system.activate_contract(params["contract_id"])
+			if("spawn_pvp_contract")
+				reputation_system.spawn_pvp_contract()
+				return TRUE
+			if("menu_dossier")
+				usr?.playsound_local(usr, 'sound/machines/uplinkpurchase.ogg', 35, FALSE)
+			if("menu_category")
+				usr?.playsound_local(usr, 'sound/machines/twobeep.ogg', 25, FALSE)
+			if("activate_final_mission")
+				reputation_system.activate_final_mission(usr)
+			if("open_agent_chat")
+				reputation_system.open_agent_chat(usr)
+			if("comms_blackout")
+				reputation_system.activate_comms_blackout(usr)
+			if("false_alert")
+				reputation_system.send_false_head_alert(usr)
+			if("crew_recruit")
+				reputation_system.recruit_crew(usr, params["target_ref"])
+			if("refresh_recruit_candidates")
+				if(!reputation_system.has_perk("crew_recruit"))
+					return TRUE
+			if("evac_priority")
+				reputation_system.activate_evac_priority(usr)
+			if("choose_ability")
+				reputation_system.choose_granted_ability(usr, params["threshold"], params["ability_type"])
+			if("cancel_ability")
+				reputation_system.cancel_granted_ability(usr, params["threshold"])
+		SStgui.update_uis(src)
+		return TRUE
 	switch(action)
 		if("lock")
 			active = FALSE
@@ -291,9 +436,15 @@ GLOBAL_LIST_EMPTY(uplinks)
 		if("buy_raw_tc")
 			if(telecrystals <= 0)
 				return
+			if(requires_renegade && !usr?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				to_chat(usr, span_warning("Снятие валюты доступно только оперативникам InteQ Renegade."))
+				return TRUE
 			var/desired_amount = tgui_input_number(usr, "Сколько валюты снять?", "Снятие ТК-валюты", default = telecrystals, max_value = telecrystals)
 			if(!desired_amount || desired_amount < 1 || isnan(desired_amount) || !isnum(desired_amount))
 				return
+			if(requires_renegade && !usr?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade))
+				to_chat(usr, span_warning("Снятие валюты доступно только оперативникам InteQ Renegade."))
+				return TRUE
 			purchase_raw_tc(usr, desired_amount)
 			return TRUE
 		if("buy")
@@ -327,6 +478,9 @@ GLOBAL_LIST_EMPTY(uplinks)
 		return
 	if(!is_uplink_item_visible_to_user(user, U))
 		return
+	if(!is_uplink_item_in_rotation(user, U))
+		to_chat(user, span_warning("[U.name] недоступен в текущем окне ротации каталога."))
+		return
 	if(refuse_purchase(user, U))
 		return
 
@@ -337,6 +491,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 
 	U.purchase(user, src)
 	record_purchase(U, purchase_cost)
+	var/datum/antagonist/inteq_renegade/renegade = user?.mind?.has_antag_datum(/datum/antagonist/inteq_renegade)
+	renegade?.reputation_system?.record_purchase(purchase_cost)
 	return TRUE
 
 /// Счётчик рероллов, остаток лимита и статистика раунда после покупки.
@@ -359,7 +515,7 @@ GLOBAL_LIST_EMPTY(uplinks)
 			var/datum/uplink_item/candidate = uplink_items[category][item_name]
 			if(candidate == random_item || !candidate.item || istype(candidate, /datum/uplink_item/bundles_tc/reroll))
 				continue
-			if(telecrystals < candidate.cost || !is_uplink_item_visible_to_user(user, candidate))
+			if(telecrystals < candidate.cost || !is_uplink_item_visible_to_user(user, candidate) || !is_uplink_item_in_rotation(user, candidate))
 				continue
 			. += candidate
 
@@ -396,6 +552,10 @@ GLOBAL_LIST_EMPTY(uplinks)
 /datum/component/uplink/proc/new_implant(datum/source, datum/component/uplink/uplink)
 	SIGNAL_HANDLER
 
+	// Защищённый баланс Renegade и разные валюты в обычный аплинк не сливаем:
+	// новый имплант остаётся отдельным носителем со своими ограничениями вместо слияния в старый.
+	if(requires_renegade || uplink.requires_renegade || is_syndicate != uplink.is_syndicate)
+		return
 	uplink.telecrystals += telecrystals
 	return COMPONENT_DELETE_NEW_IMPLANT
 

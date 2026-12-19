@@ -11,8 +11,8 @@ const base: EvidenceLockerData = {
   catalog_ready: 1,
   count: 2,
   items: [
-    { ref: '[0x2001]', name: 'agent card', value: 300 },
-    { ref: '[0x2002]', name: 'emag', value: 900 },
+    { ref: '[0x2001]', name: 'agent card', value: 300, is_investigative_evidence: 0 },
+    { ref: '[0x2002]', name: 'emag', value: 900, is_investigative_evidence: 0 },
   ],
   per_tc: 150,
   default_value: 300,
@@ -54,6 +54,18 @@ test('СБ передаёт улику NT и забирает её по ref, у�
   fireEvent.click(getAllByText('Забрать')[1]);
   expect(sent(topic, 'hand_over')).toEqual([{ ref: '[0x2001]' }]);
   expect(sent(topic, 'eject')).toEqual([{ ref: '[0x2002]' }]);
+});
+
+test('следственную улику нельзя передать NT, но можно забрать из хранилища', () => {
+  const { getByText, container, topic } = setup({
+    count: 1,
+    items: [{ ref: '[0x2003]', name: 'следственная улика', value: 0, is_investigative_evidence: 1 }],
+  });
+  expect(text(container)).toContain('Следственная улика');
+  expect(container.textContent).not.toContain('Передать NT');
+  fireEvent.click(getByText('Забрать'));
+  expect(sent(topic, 'hand_over')).toEqual([]);
+  expect(sent(topic, 'eject')).toEqual([{ ref: '[0x2003]' }]);
 });
 
 test('правила выплат: курс по рынку, премия и потолки из настроек', () => {

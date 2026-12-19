@@ -98,6 +98,7 @@
 	switch(action)
 		if("toggle")
 			toggled = !toggled
+			SEND_SIGNAL(src, COMSIG_TELECOMMS_MANUAL_TOGGLE, usr, toggled)
 			temp = "-% [src.name] has been [toggled ? "activated" : "deactivated"]. %-"
 			update_power()
 			return

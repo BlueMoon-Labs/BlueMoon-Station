@@ -195,6 +195,8 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	//For making hugbox supermatters
 	///Disables all methods of taking damage
 	var/takes_damage = TRUE
+	// Идёт ли детонация каскада: взрыв каскада не должен повторно запускать локальную деламинацию.
+	var/cascade_detonating = FALSE
 	///Disables the production of gas, and pretty much any handling of it we do.
 	var/produces_gas = TRUE
 	///Disables power changes
@@ -958,6 +960,11 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 /obj/machinery/power/supermatter_crystal/attackby(obj/item/W, mob/living/user, params)
 	if(!istype(W) || (W.item_flags & ABSTRACT) || !istype(user))
 		return
+	// BLUEMOON ADD: дестабилизирующий кристалл InteQ запускает каскад суперматерии (порт с /tg).
+	if(istype(W, /obj/item/destabilizing_crystal))
+		var/obj/item/destabilizing_crystal/crystal = W
+		crystal.use_on_supermatter(src, user)
+		return COMPONENT_CANCEL_ATTACK_CHAIN
 	if(istype(W, /obj/item/melee/roastingstick))
 		return ..()
 	if(istype(W, /obj/item/clothing/mask/cigarette))
@@ -1035,7 +1042,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 /// through to the base behavior, which is a no-op thanks to INDESTRUCTIBLE.
 /// Decorative props (hugbox/fakecrystal) keep their takes_damage = FALSE and stay inert.
 /obj/machinery/power/supermatter_crystal/ex_act(severity, target, origin)
-	if(severity == EXPLODE_DEVASTATE && takes_damage)
+	if(severity == EXPLODE_DEVASTATE && takes_damage && !cascade_detonating)
 		explode()
 		return
 	..()

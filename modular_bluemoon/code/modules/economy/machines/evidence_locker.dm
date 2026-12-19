@@ -54,7 +54,7 @@
 /obj/machinery/evidence_locker/attackby(obj/item/thing, mob/living/user, params)
 	if(user.a_intent == INTENT_HARM)
 		return ..()
-	if(!econ_is_contraband(thing) && (thing.tool_behaviour || istype(thing, /obj/item/storage/part_replacer)))
+	if(!econ_is_contraband(thing) && !istype(thing, /obj/item/traitor_reputation_evidence) && (thing.tool_behaviour || istype(thing, /obj/item/storage/part_replacer)))
 		return ..()
 	if(store(thing, user))
 		return TRUE
@@ -88,6 +88,18 @@
 	if(!allowed(user))
 		deny(user)
 		return FALSE
+	if(istype(thing, /obj/item/traitor_reputation_evidence))
+		if(!user.transferItemToLoc(thing, src))
+			return FALSE
+		stored += thing
+		locker_feedback("locker_accept", 'sound/economy/locker_confirm.ogg')
+		to_chat(user, span_notice("Следственная улика помещена в хранилище и отмечена для сопоставления отпечатков."))
+		log_game("[key_name(user)] поместил следственную улику ([thing.type]) в хранилище улик в [AREACOORD(src)]")
+		// Сдача в хранилище запускает криминалистический анализ — агент получает штраф репутации
+		var/obj/item/traitor_reputation_evidence/evidence = thing
+		if(!evidence.analyzed)
+			evidence.analyze_evidence(user)
+		return TRUE
 	if(!GLOB.econ_contraband_built)
 		to_chat(user, span_warning("[src] ещё сверяет каталог NT, попробуйте позже."))
 		return FALSE
@@ -109,6 +121,9 @@
 /// Передаёт улику NT: предмет уничтожается, СБ получает оплату работы. Возвращает выплату отделу.
 /obj/machinery/evidence_locker/proc/hand_over(obj/item/thing, mob/living/user)
 	if(!(thing in stored) || !allowed(user))
+		return 0
+	if(istype(thing, /obj/item/traitor_reputation_evidence))
+		to_chat(user, span_warning("Следственные улики нельзя передать NT; их можно только забрать из хранилища."))
 		return 0
 	if(!pays_here())
 		to_chat(user, span_warning("Вне станции NT улики не принимает."))
@@ -152,9 +167,15 @@
 			COOLDOWN_START(src, value_cache_cooldown, EVIDENCE_VALUE_CACHE)
 			value_cache.Cut()
 		for(var/obj/item/thing as anything in stored)
-			if(isnull(value_cache[thing]))
+			var/is_investigative_evidence = istype(thing, /obj/item/traitor_reputation_evidence)
+			if(!is_investigative_evidence && isnull(value_cache[thing]))
 				value_cache[thing] = payout_for(thing)
-			items += list(list("ref" = REF(thing), "name" = thing.name, "value" = value_cache[thing]))
+			items += list(list(
+				"ref" = REF(thing),
+				"name" = thing.name,
+				"value" = is_investigative_evidence ? 0 : value_cache[thing],
+				"is_investigative_evidence" = is_investigative_evidence,
+			))
 	return list(
 		"can_use" = can_use,
 		"pays_here" = pays_here(),
