@@ -476,8 +476,11 @@
 
 	fields += list(color_ff("mcolor", "Основной цвет тела", FEATURE_COLOR_MUTANT))
 	var/list/vox_color = color_ff("vox_body_color", "Цвет чешуи", FEATURE_COLOR_PLAIN) // Bluemoon ADD
-	vox_color["hint"] = "Цвет чешуи и хвоста моделей BlueMoon и Paradise. Значение по умолчанию возвращает естественную окраску модели."
+	vox_color["hint"] = "Цвет чешуи моделей BlueMoon и Paradise. Значение по умолчанию возвращает естественную окраску модели; хвост окрашивается отдельно."
 	fields += list(vox_color)
+	var/list/vox_tail_color = color_ff("vox_tail_color", "Цвет хвоста", FEATURE_COLOR_PLAIN) // Bluemoon ADD
+	vox_tail_color["hint"] = "Отдельный цвет хвоста вокса. Не зависит от цвета чешуи и модели тела."
+	fields += list(vox_tail_color)
 	fields += list(color_ff("mcolor2", "Вторичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
@@ -748,6 +751,7 @@
 	data["skinToneCustom"] = !!CONFIG_GET(flag/allow_custom_skintones)
 	data["hasMutantColors"] = (MUTCOLORS in species.species_traits) || (MUTCOLORS_PARTSONLY in species.species_traits)
 	data["canChangeVoxBodyColor"] = can_dye_vox_body(species, prefs.features["vox_body_model"]) // Bluemoon ADD
+	data["canChangeVoxTailColor"] = can_dye_vox_tail(species) // Bluemoon ADD
 	data["canChangeBodySize"] = data["hasMutantColors"] || species.allow_custom_body_size // Bluemoon ADD
 
 	data["hasEyes"] = !(NOEYES in species.species_traits)
@@ -794,6 +798,10 @@
 
 /datum/character_setup/proc/read_feature_value(list/field)
 	var/key = field["key"]
+	if(field["type"] == FEATURE_COLOR && key == "vox_body_color") // Bluemoon ADD: Show the current model's natural colour until a custom shade is chosen.
+		return color_to_ui(get_vox_body_display_color(prefs.features))
+	if(field["type"] == FEATURE_COLOR && key == "vox_tail_color") // Bluemoon ADD: The tail colour is independent from the body dye.
+		return color_to_ui(get_vox_tail_color(prefs.features, FALSE))
 	var/raw
 	if(field["scope"] == FEATURE_SCOPE_PREF)
 		if(!(key in prefs.vars))
@@ -810,8 +818,6 @@
 			return null
 		return raw * (field["scale"] || 1)
 	if(field["type"] == FEATURE_COLOR)
-		if(key == "vox_body_color") // Bluemoon ADD: Show the current model's natural colour until a custom shade is chosen.
-			return color_to_ui(get_vox_tail_color(prefs.features, FALSE))
 		return color_to_ui(raw)
 	if(field["type"] == FEATURE_REAGENT)
 		return "[raw]"
@@ -2383,6 +2389,8 @@
 
 	if(feats["color_scheme"] != ADVANCED_CHARACTER_COLORING)
 		return rows
+	if(part == "mam_tail" && istype(prefs.pref_species, /datum/species/mammal/vox)) // Bluemoon ADD: Vox tails use the dedicated tail colour field.
+		return rows
 	var/part_value = feats[part] || (species_parts ? species_parts[part] : null)
 	var/list/reference = GLOB.mutant_reference_list[part]
 	if(!part_value || part_value == "None" || !reference)
@@ -2540,6 +2548,8 @@
 		return
 	if(key == "vox_body_color" && !can_dye_vox_body(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
 		return
+	if(key == "vox_tail_color" && !can_dye_vox_tail(prefs.pref_species)) // Bluemoon ADD
+		return
 	var/list/field
 	for(var/list/candidate in get_feature_fields())
 		if(candidate["key"] == key)
@@ -2633,6 +2643,8 @@
 				return
 			if(key == "vox_body_color") // Bluemoon ADD
 				new_color = sanitize_vox_body_color(new_color)
+			if(key == "vox_tail_color") // Bluemoon ADD
+				new_color = sanitize_vox_tail_color(new_color)
 			write_feature(key, new_color, scope)
 
 		if(FEATURE_CYCLE)

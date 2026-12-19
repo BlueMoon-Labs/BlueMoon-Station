@@ -15,8 +15,14 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 /proc/can_dye_vox_body(datum/species/species, model) // Bluemoon ADD
 	return istype(species, /datum/species/mammal/vox) && (resolve_vox_body_model(model) in list("BlueMoon", "Paradise"))
 
+/proc/can_dye_vox_tail(datum/species/species) // Bluemoon ADD
+	return istype(species, /datum/species/mammal/vox)
+
 /proc/sanitize_vox_body_color(raw_color) // Bluemoon ADD
 	return uppertext(sanitize_hexcolor(raw_color, 6, FALSE, VOX_BODY_COLOR_DEFAULT))
+
+/proc/sanitize_vox_tail_color(raw_color) // Bluemoon ADD
+	return uppertext(sanitize_hexcolor(raw_color, 6, FALSE, VOX_TAIL_COLOR_DEFAULT))
 
 /proc/get_vox_body_color(list/features) // Bluemoon ADD
 	return sanitize_vox_body_color(features?["vox_body_color"])
@@ -48,18 +54,23 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 			return "1F5B55"
 	return null
 
-/// Native Vox tails reuse the scale colour; advanced coloring can override the tail separately.
-/proc/get_vox_tail_color(list/features, advanced_color_system) // Bluemoon ADD
-	if(advanced_color_system)
-		var/tail_color = features?["tail_primary"]
-		if(istext(tail_color) && tail_color != "FFFFFF" && tail_color != "F8F8F8")
-			var/sanitized = uppertext(sanitize_hexcolor(tail_color, 6, FALSE, VOX_BODY_COLOR_DEFAULT))
-			if(sanitized != "FFFFFF" && sanitized != "F8F8F8")
-				return sanitized
+/proc/get_vox_body_display_color(list/features) // Bluemoon ADD: Show the current model's natural colour until a custom shade is chosen.
 	var/color = get_vox_body_color(features)
-	if(color == VOX_BODY_COLOR_DEFAULT)
-		return get_vox_body_natural_color(features)
-	return color
+	return color == VOX_BODY_COLOR_DEFAULT ? get_vox_body_natural_color(features) : color
+
+/// Vox tails have their own colour, independent of the body plumage. Legacy saves may only have tail_primary.
+/proc/get_vox_tail_color(list/features, advanced_color_system) // Bluemoon ADD
+	if(features && ("vox_tail_color" in features))
+		var/sanitized = sanitize_vox_tail_color(features["vox_tail_color"])
+		if(sanitized != VOX_TAIL_COLOR_DEFAULT)
+			return sanitized
+	else
+		var/legacy_color = features?["tail_primary"]
+		if(istext(legacy_color) && legacy_color != "FFFFFF" && legacy_color != "F8F8F8")
+			var/sanitized = sanitize_vox_tail_color(legacy_color)
+			if(sanitized != VOX_TAIL_COLOR_DEFAULT)
+				return sanitized
+	return get_vox_body_natural_color(features)
 
 /obj/item/bodypart/proc/get_vox_body_tint_icon() // Bluemoon ADD
 	return is_paradise_vox_body_model_icon(base_bp_icon) ? 'modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi' : 'modular_bluemoon/icons/mob/human/vox_body_tint.dmi'
