@@ -38,8 +38,11 @@ SUBSYSTEM_DEF(replay)
 	var/crypto_offset = 1
 
 /datum/controller/subsystem/replay/Initialize(start_timeofday)
-	if(!CONFIG_GET(flag/log_replay) || !GLOB.log_directory)
+	if(!CONFIG_GET(flag/log_replay))
 		can_fire = FALSE
+		return ..()
+	if(!GLOB.log_directory)
+		report_creation_failure("не задан каталог логов")
 		return ..()
 	output_path = "[GLOB.log_directory]/replay.bmr"
 	var/part = 1
@@ -55,23 +58,20 @@ SUBSYSTEM_DEF(replay)
 		else
 			access_config = list("server" = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32), "administrators" = list())
 	catch
-		log_game("Запись реплея отключена: некорректная конфигурация доступа")
-		can_fire = FALSE
+		report_creation_failure("некорректная конфигурация доступа")
 		return ..()
 	if(!islist(trusted) || !length(trusted) || length(trusted) > 128 || !islist(access_config) || !islist(access_config["administrators"]))
-		log_game("Запись реплея отключена: нужны от 1 до 128 доверенных ckey и корректное хранилище ключей")
-		can_fire = FALSE
+		report_creation_failure("нужны от 1 до 128 доверенных ckey и корректное хранилище ключей")
 		return ..()
 	crypto_server = access_config["server"]
 	if(!valid_crypto_hex(crypto_server, 64))
-		log_game("Запись реплея отключена: неверный идентификатор сервера")
-		can_fire = FALSE
+		report_creation_failure("неверный идентификатор сервера в хранилище ключей")
 		return ..()
 	access_keys = access_config["administrators"]
 	var/list/administrators = list()
 	for(var/admin_ckey in trusted)
 		if(!istext(admin_ckey) || !length(admin_ckey) || length(admin_ckey) > 64 || admin_ckey != ckey(admin_ckey))
-			can_fire = FALSE
+			report_creation_failure("replay_trusted.json содержит некорректный ckey")
 			return ..()
 		var/datum/admins/holder = GLOB.admin_datums[admin_ckey]
 		if(!holder)
@@ -81,40 +81,37 @@ SUBSYSTEM_DEF(replay)
 			if(isnull(access_keys[admin_ckey]))
 				access_keys[admin_ckey] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 			if(!valid_crypto_hex(access_keys[admin_ckey], 64))
-				can_fire = FALSE
+				report_creation_failure("некорректный ключ администратора в хранилище доступа")
 				return ..()
 			administrators += admin_ckey
 	if(!length(administrators))
-		log_game("Запись реплея отключена: нет ключей администраторов с R_ADMIN и R_SENSITIVE")
-		can_fire = FALSE
+		report_creation_failure("ни у одного доверенного администратора нет одновременно прав R_ADMIN и R_SENSITIVE")
 		return ..()
 	// Копию открытых событий на диск не пишем. Сохраняем только секретный конфиг.
 	rustg_file_write(json_encode(access_config), "[global.config.directory]/replay_access.json")
 	if(file2text("[global.config.directory]/replay_access.json") != json_encode(access_config))
-		log_game("Запись реплея отключена: не удалось сохранить ключи доступа")
-		can_fire = FALSE
+		report_creation_failure("не удалось сохранить ключи доступа в replay_access.json")
 		return ..()
 	crypto_id = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 	crypto_secret = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 	if(!valid_crypto_hex(crypto_id, 64) || !valid_crypto_hex(crypto_secret, 64))
-		can_fire = FALSE
+		report_creation_failure("генератор случайных чисел вернул некорректный ключ")
 		return ..()
 	var/list/wrapped = list()
 	try
 		for(var/admin_ckey in administrators)
 			wrapped[admin_ckey] = crypt_text(crypto_secret, "BlueMoonReplayWrap/[access_keys[admin_ckey]]/[crypto_id]/[admin_ckey]")
 	catch
-		log_game("Запись реплея отключена: не удалось защитить ключ раунда")
-		can_fire = FALSE
+		report_creation_failure("не удалось защитить ключ раунда")
 		return ..()
 	var/wrapped_json = json_encode(wrapped)
 	var/signature = crypto_tag("BMRSEC02/[crypto_id]/[crypto_server]/[wrapped_json]", "header")
 	if(!valid_crypto_hex(signature, 32))
-		can_fire = FALSE
+		report_creation_failure("не удалось сформировать подпись заголовка")
 		return ..()
 	crypto_previous = rustg_hash_string(RUSTG_HASH_SHA256, signature)
 	if(!text2file(json_encode(list("BMRSEC02", crypto_id, crypto_server, wrapped_json, signature)), output_path))
-		can_fire = FALSE
+		report_creation_failure("не удалось создать файл [output_path]")
 		return ..()
 	write_record(list("BMR", GLOB.round_id, world.maxx, world.maxy, world.maxz, world.icon_size))
 	// Начальный снимок выполняется до запуска игры. Время снимка всегда нулевое.
@@ -132,6 +129,12 @@ SUBSYSTEM_DEF(replay)
 		drain_crypto()
 		CHECK_TICK
 	return ..()
+
+/datum/controller/subsystem/replay/proc/report_creation_failure(reason)
+	can_fire = FALSE
+	var/message = "Реплей не создан: [reason] (раунд [GLOB.round_id])."
+	log_game(message)
+	message_admins(message)
 
 /datum/controller/subsystem/replay/Recover()
 	. = ..()
@@ -278,6 +281,8 @@ SUBSYSTEM_DEF(replay)
 		stop_recording("ошибка шифрования или записи блока")
 
 /datum/controller/subsystem/replay/proc/stop_recording(reason)
+	if(!recording && !can_fire)
+		return
 	recording = FALSE
 	can_fire = FALSE
 	buffer.Cut()
@@ -291,7 +296,9 @@ SUBSYSTEM_DEF(replay)
 	crypto_queued_size = 0
 	crypto_offset = 1
 	crypto_secret = null
-	log_game("Запись реплея остановлена: [reason]")
+	var/message = "Запись реплея остановлена: [reason] (раунд [GLOB.round_id])."
+	log_game(message)
+	message_admins(message)
 
 /datum/controller/subsystem/replay/proc/write_record(list/record)
 	if(!can_fire)
@@ -501,7 +508,9 @@ SUBSYSTEM_DEF(replay)
 			CHECK_TICK
 		if(length(crypto_queue))
 			can_fire = FALSE
-			log_game("Реплей остался незавершённым: шифрование не успело обработать очередь при остановке")
+			var/message = "Реплей остался незавершённым: шифрование не успело обработать очередь при остановке (раунд [GLOB.round_id])."
+			log_game(message)
+			message_admins(message)
 		write_crypto_block("", 1)
 		crypto_queue.Cut()
 		crypto_queued_size = 0
