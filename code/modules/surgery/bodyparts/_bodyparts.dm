@@ -822,7 +822,7 @@
 				var/model_icon = get_vox_body_model_icon(H)
 				if(model_icon)
 					base_bp_icon = model_icon
-				else if(base_bp_icon == DEFAULT_BODYPART_ICON_ORGANIC && isvox(H)) // Bluemoon ADD: Only the native BlueMoon artwork has a scale dye mask.
+				if(isvox(H) && can_dye_vox_body(H.dna.species, H.dna.features["vox_body_model"])) // Bluemoon ADD: BlueMoon and Paradise share the scale dye.
 					vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)

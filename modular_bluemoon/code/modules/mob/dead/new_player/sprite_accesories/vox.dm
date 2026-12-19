@@ -39,7 +39,8 @@
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
 	gender_specific = TRUE
-	do_colouration = FALSE // The Vox torso already has its own shaded palette.
+	color_src = MUTCOLORS // Bluemoon EDIT: Grayscale tail follows the scale dye (or the advanced per-tail color).
+	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER) // Bluemoon EDIT: Show the resting tail above the body when facing north.
 
@@ -47,7 +48,8 @@
 	name = "Vox"
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
-	do_colouration = FALSE
+	color_src = MUTCOLORS // Bluemoon EDIT: Animated tail is tinted with the same color as the resting one.
+	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 
 // Bluemoon ADD: Bubber/Skyrat's classic tail and wag cycle, and five Better Vox
@@ -58,12 +60,14 @@
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
 	gender_specific = FALSE
-	color_src = NONE
+	color_src = MUTCOLORS // Bluemoon EDIT: The classic Bubber sheet is grayscale and follows the scale dye.
+	do_colouration = TRUE
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
+	color_src = NONE // Bluemoon ADD: Primalis variants keep their baked palettes.
 
 /datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/albino
 	name = "Vox Primalis Albino Tail"
@@ -85,11 +89,13 @@
 	name = "Vox (Bubber)"
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
-	color_src = NONE
+	color_src = MUTCOLORS // Bluemoon EDIT: Matches the resting Bubber tail.
+	do_colouration = TRUE
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
+	color_src = NONE // Bluemoon ADD: Primalis variants keep their baked palettes.
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/albino
 	name = "Vox Primalis Albino Tail"
