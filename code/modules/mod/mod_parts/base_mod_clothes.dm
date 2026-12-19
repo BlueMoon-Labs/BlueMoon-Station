@@ -32,6 +32,23 @@
 	icon_state = "[get_visual_skin()]-[initial(icon_state)][sealed_suffix]"
 	item_state = "[get_visual_skin()]-[initial(item_state)][sealed_suffix]"
 
+/obj/item/clothing/mod_part/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(isinhands || !mod || istype(src, /obj/item/clothing/mod_part/head))
+		return
+	var/tier = mod.get_armor_visual_tier()
+	if(!tier)
+		return
+	// У тауров нижняя часть силуэта другая: ботинкам пластины не по размеру,
+	// нагруднику оставляем только верх (лёгкий комплект).
+	if(style_flags & STYLE_ALL_TAURIC)
+		if(istype(src, /obj/item/clothing/mod_part/shoes))
+			return
+		if(istype(src, /obj/item/clothing/mod_part/suit))
+			tier = min(tier, 1)
+	var/use_anthro_overlay = icon_file == anthro_mob_worn_overlay
+	. += mod.get_armor_plate_overlays(initial(icon_state), tier, use_anthro_overlay, get_visual_skin())
+
 /obj/item/clothing/mod_part/proc/restore_normal_features()
 	return
 

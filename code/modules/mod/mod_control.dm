@@ -414,6 +414,8 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 
 /obj/item/mod/control/worn_overlays(isinhands = FALSE, icon_file)
 	. = ..()
+	if(!isinhands)
+		. += get_armor_plate_overlays("control", get_armor_visual_tier(), FALSE, get_visual_skin())
 	if(!is_active())
 		return
 	if(get_visual_skin() == "luna")
