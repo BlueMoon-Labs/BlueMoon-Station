@@ -10,7 +10,7 @@
 	if(istype(product, /obj/item/mining_scanner/prospector))
 		var/obj/item/mining_scanner/prospector/scanner = product
 		scanner.set_custom_materials(forge_materials)
-		scanner.color = material.color
+		scanner.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 		scanner.range = 2 + max(0, q)
 		scanner.cooldown = q > 0 ? 100 / q : initial(scanner.cooldown)
 		scanner.name = "[forge_quality_item_name(q)] [material.item_prefix] prospector's pickaxe"
@@ -20,7 +20,7 @@
 	if(istype(product, /obj/item/melee/baton/stunsword/smithed))
 		var/obj/item/melee/baton/stunsword/smithed/stunsword = product
 		stunsword.set_custom_materials(forge_materials)
-		stunsword.color = material.color
+		stunsword.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 		stunsword.force = max(1, round(initial(stunsword.force) * material.damage_mult + q * 1.5))
 		stunsword.stamina_loss_amount += q
 		stunsword.name = "[forge_quality_item_name(q)] [material.item_prefix] stundildo"
@@ -30,7 +30,7 @@
 	if(istype(product, /obj/item/melee/smith/coiled_sword))
 		var/obj/item/melee/smith/coiled_sword/coiled = product
 		coiled.set_custom_materials(forge_materials)
-		coiled.color = material.color
+		coiled.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 		coiled.quality = q
 		coiled.force = max(1, round(initial(coiled.force) * material.damage_mult + q * 1.5))
 		coiled.armour_penetration = max(0, round(initial(coiled.armour_penetration) * material.penetration_mult + q * 1.5))

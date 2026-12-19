@@ -6,7 +6,7 @@
 	weapon.forge_material = src
 	weapon.quality = quality
 	if(!weapon.unique_item)
-		weapon.color = color
+		weapon.add_atom_colour(color, FIXED_COLOUR_PRIORITY)
 	var/list/weapon_materials = list()
 	weapon_materials[material_path] = FORGE_ITEM_MATERIAL_AMOUNT
 	weapon.set_custom_materials(weapon_materials)
@@ -45,7 +45,7 @@
 
 	armor.forge_material = src
 	armor.forge_quality = quality
-	armor.color = color
+	armor.add_atom_colour(color, FIXED_COLOUR_PRIORITY)
 	var/list/armor_materials = list()
 	armor_materials[material_path] = FORGE_ITEM_MATERIAL_AMOUNT
 	armor.set_custom_materials(armor_materials)
@@ -481,7 +481,7 @@
 		return
 	forge_material = material
 	forge_quality = clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX)
-	color = material.color
+	add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 	name = "[forge_quality_item_name(forge_quality)] [material.item_prefix] pickaxe"
 	desc = "Кирка из [material.genitive]. Качество: [forge_quality_name(forge_quality)]."
 	toolspeed = clamp(initial(toolspeed) - forge_quality * 0.12, 0.45, 1.2)
@@ -499,7 +499,7 @@
 		return
 	forge_material = material
 	forge_quality = clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX)
-	color = material.color
+	add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 	name = "[forge_quality_item_name(forge_quality)] [material.item_prefix] shovel"
 	desc = "Лопата из [material.genitive]. Качество: [forge_quality_name(forge_quality)]."
 	toolspeed = clamp(initial(toolspeed) - forge_quality * 0.012, 0.04, 0.12)
@@ -791,7 +791,7 @@
 	. = ..()
 	name = "spore-bearing helmet"
 	desc = "Шлем, выращенный вокруг фрагмента ядра блоба. Распыляет лечебные споры при ношении."
-	color = "#7fd67f"
+	add_atom_colour("#7fd67f", FIXED_COLOUR_PRIORITY)
 
 /obj/item/clothing/suit/armor/forge
 	name = "monolithic chestplate"

@@ -25,7 +25,7 @@
 	if(!forge_material)
 		return
 	icon_state = blank_form == "ingot" ? "ingot_[clamp(forge_material.tier + 1, 1, 5)]" : blank_form
-	color = forge_material.color
+	add_atom_colour(forge_material.color, FIXED_COLOUR_PRIORITY)
 	var/list/ingot_materials = list()
 	ingot_materials[forge_material.material_path] = FORGE_ITEM_MATERIAL_AMOUNT
 	set_custom_materials(ingot_materials)
