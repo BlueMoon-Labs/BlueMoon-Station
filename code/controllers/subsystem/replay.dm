@@ -60,14 +60,15 @@ SUBSYSTEM_DEF(replay)
 	catch
 		report_creation_failure("некорректная конфигурация доступа")
 		return ..()
-	if(!islist(trusted) || !length(trusted) || length(trusted) > 128 || !islist(access_config) || !islist(access_config["administrators"]))
-		report_creation_failure("нужны от 1 до 128 доверенных ckey и корректное хранилище ключей")
+	if(!islist(trusted) || length(trusted) > 128 || !islist(access_config) || !islist(access_config["administrators"]))
+		report_creation_failure("нужен корректный список доверенных ckey (не более 128) и хранилище ключей")
 		return ..()
 	crypto_server = access_config["server"]
 	if(!valid_crypto_hex(crypto_server, 64))
 		report_creation_failure("неверный идентификатор сервера в хранилище ключей")
 		return ..()
-	access_keys = access_config["administrators"]
+	var/list/stored_access_keys = access_config["administrators"]
+	access_keys = list()
 	var/list/administrators = list()
 	for(var/admin_ckey in trusted)
 		if(!istext(admin_ckey) || !length(admin_ckey) || length(admin_ckey) > 64 || admin_ckey != ckey(admin_ckey))
@@ -78,15 +79,17 @@ SUBSYSTEM_DEF(replay)
 			holder = GLOB.deadmins[admin_ckey]
 		var/required_rights = R_ADMIN | R_SENSITIVE
 		if(holder?.rank && (holder.rank.rights & required_rights) == required_rights)
-			if(isnull(access_keys[admin_ckey]))
-				access_keys[admin_ckey] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
-			if(!valid_crypto_hex(access_keys[admin_ckey], 64))
+			if(isnull(stored_access_keys[admin_ckey]))
+				stored_access_keys[admin_ckey] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
+			if(!valid_crypto_hex(stored_access_keys[admin_ckey], 64))
 				report_creation_failure("некорректный ключ администратора в хранилище доступа")
 				return ..()
 			administrators += admin_ckey
+			access_keys[admin_ckey] = stored_access_keys[admin_ckey]
 	if(!length(administrators))
-		report_creation_failure("ни у одного доверенного администратора нет одновременно прав R_ADMIN и R_SENSITIVE")
-		return ..()
+		var/message = "Реплей будет записываться, но доступ к просмотру не получит ни один администратор: список доверенных пуст или ни у кого нет одновременно прав R_ADMIN и R_SENSITIVE (раунд [GLOB.round_id])."
+		log_game(message)
+		message_admins(message)
 	// Копию открытых событий на диск не пишем. Сохраняем только секретный конфиг.
 	rustg_file_write(json_encode(access_config), "[global.config.directory]/replay_access.json")
 	if(file2text("[global.config.directory]/replay_access.json") != json_encode(access_config))
@@ -104,7 +107,7 @@ SUBSYSTEM_DEF(replay)
 	catch
 		report_creation_failure("не удалось защитить ключ раунда")
 		return ..()
-	var/wrapped_json = json_encode(wrapped)
+	var/wrapped_json = length(wrapped) ? json_encode(wrapped) : "{}"
 	var/signature = crypto_tag("BMRSEC02/[crypto_id]/[crypto_server]/[wrapped_json]", "header")
 	if(!valid_crypto_hex(signature, 32))
 		report_creation_failure("не удалось сформировать подпись заголовка")
