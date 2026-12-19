@@ -250,7 +250,7 @@
 			name = replacetext(name, "folded ", "", 1)
 		icon_state = "spear_b"
 		item_state = "spear_b"
-		reach = 1
+		reach = 2
 		w_class = WEIGHT_CLASS_BULKY
 		slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
 	else
@@ -546,6 +546,7 @@
 	force = 18
 	throwforce = 22
 	armour_penetration = 12
+	reach = 2
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
 	sharpness = SHARP_POINTY
