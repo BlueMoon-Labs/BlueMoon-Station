@@ -45,6 +45,7 @@
 	pull_force = MOVE_FORCE_VERY_STRONG
 	// ручного голиафа (инжектор Лазаря, пацифицированная фауна) можно оседлать
 	can_buckle = TRUE
+	max_buckled_mobs = 1
 	var/pre_attack = 0
 	var/pre_attack_icon = "Goliath_preattack"
 	loot = list(/obj/item/stack/sheet/animalhide/goliath_hide)
@@ -78,22 +79,27 @@
 	// ручная тварь щупальцами не бьёт - ни по седоку, ни по кому-либо ещё
 	if(is_tame_for_riding())
 		return
-	var/turf/tturf = get_turf(target)
-	if(!isturf(tturf))
-		return
-	if(get_dist(src, target) > GOLIATH_TENTACLE_RANGE)//Screen range check, so you can't get tentacle'd offscreen
-		return
-	//Щупальце вырастает прямо под целью, поэтому голиаф обязан её видеть.
-	//Своей геометрии у этой способности нет: гейт линии огня пропускает
-	//всё без projectiletype, а стратегию ignore_sight голиаф получает лишь
-	//за ENVIRONMENT_SMASH_WALLS - право ломиться сквозь стену, не бить сквозь неё.
-	if(!can_see(src, target, GOLIATH_TENTACLE_RANGE))
-		return
-	visible_message("<span class='warning'>[src] digs its tentacles under [target]!</span>")
-	new /obj/effect/temp_visual/goliath_tentacle/original(tturf, src)
+	use_tentacles(target)
+
+/mob/living/simple_animal/hostile/asteroid/goliath/proc/use_tentacles(atom/target_atom, allow_tame = FALSE)
+	if(is_tame_for_riding() && !allow_tame)
+		return FALSE
+	var/turf/target_turf = get_turf(target_atom)
+	if(!isturf(target_turf))
+		return FALSE
+	if(target_turf == get_turf(src))
+		return FALSE
+	if(get_dist(src, target_atom) > GOLIATH_TENTACLE_RANGE)
+		return FALSE
+	// Щупальце вырастает прямо под целью, поэтому голиаф обязан её видеть.
+	if(!can_see(src, target_atom, GOLIATH_TENTACLE_RANGE))
+		return FALSE
+	visible_message(span_warning("[src] выпускает щупальца под [target_atom]!"))
+	new /obj/effect/temp_visual/goliath_tentacle/original(target_turf, src)
 	ranged_cooldown = world.time + ranged_cooldown_time
 	icon_state = icon_aggro
 	pre_attack = 0
+	return TRUE
 
 /mob/living/simple_animal/hostile/asteroid/goliath/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
 	. = ..()

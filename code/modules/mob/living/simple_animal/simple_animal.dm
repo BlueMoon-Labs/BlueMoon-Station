@@ -864,6 +864,8 @@
 /// Скакуном считается ручной зверь (tame: питомец, воскрешённый инжектором
 /// Лазаря), а также нейтральный зверь - дикие враждебные твари сюда не попадают.
 /mob/living/simple_animal/proc/is_tame_for_riding()
+	if(stat == DEAD)
+		return FALSE
 	if(tame)
 		return TRUE
 	if(faction && ("neutral" in faction))
