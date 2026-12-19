@@ -1355,8 +1355,8 @@
 	desc = "ЛКМ — выбор частей тела, ПКМ — все проекции или отключение. Работает только при надетом родном шлеме."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
 	button_icon_state = "open"
-	// Start with standard accessory projections. Full body layers remain opt-in.
-	var/list/selected_layers = list("ears", "snout", "tail", "taur", "horns", "insect_wings", "deco_wings", "ipc_antenna", "xenodorsal", "spines")
+	// Проекции частей тела включаются только после явного выбора игрока.
+	var/list/selected_layers = list()
 	var/datum/overlay_effect/hardlight_effect
 	var/obj/item/clothing/head/watched_helmet
 	var/datum/mod_hardlight_editor/editor
