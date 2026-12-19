@@ -39,6 +39,8 @@
 
 /mob/living/simple_animal/hostile/asteroid/goliath
 	var/datum/action/cooldown/goliath_tentacles/goliath_tentacle_action
+	// Перезарядка седока не сбрасывается при спешивании и не сокращается от урона по голиафу.
+	var/rider_tentacle_next_use_time = 0
 
 /mob/living/simple_animal/hostile/asteroid/goliath/post_buckle_mob(mob/living/rider)
 	. = ..()
@@ -47,6 +49,7 @@
 	QDEL_NULL(goliath_tentacle_action)
 	goliath_tentacle_action = new
 	goliath_tentacle_action.mount = src
+	goliath_tentacle_action.next_use_time = rider_tentacle_next_use_time
 	goliath_tentacle_action.Grant(rider)
 
 /mob/living/simple_animal/hostile/asteroid/goliath/post_unbuckle_mob(mob/living/rider)
@@ -66,8 +69,18 @@
 	cooldown_time = 10 SECONDS
 	var/mob/living/simple_animal/hostile/asteroid/goliath/mount
 
+/datum/action/cooldown/goliath_tentacles/Destroy()
+	STOP_PROCESSING(SSfastprocess, src)
+	mount = null
+	return ..()
+
+/datum/action/cooldown/goliath_tentacles/Remove(mob/remove_from)
+	if(remove_from?.click_intercept == src)
+		remove_from.click_intercept = null
+	return ..()
+
 /datum/action/cooldown/goliath_tentacles/IsAvailable(silent = FALSE)
-	return ..() && mount && mount.buckled_mobs && (owner in mount.buckled_mobs)
+	return ..() && !QDELETED(mount) && mount.is_tame_for_riding() && mount.buckled_mobs && (owner in mount.buckled_mobs)
 
 /datum/action/cooldown/goliath_tentacles/Activate(atom/target)
 	if(!IsAvailable())
@@ -75,6 +88,7 @@
 	if(!mount.use_tentacles(target, TRUE))
 		return FALSE
 	StartCooldown()
+	mount.rider_tentacle_next_use_time = next_use_time
 	return TRUE
 
 /// Одноразовый маяк призыва пацифицированной фауны: выбор существа, спавн рядом

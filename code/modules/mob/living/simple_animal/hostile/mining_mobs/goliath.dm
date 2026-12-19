@@ -82,6 +82,8 @@
 	use_tentacles(target)
 
 /mob/living/simple_animal/hostile/asteroid/goliath/proc/use_tentacles(atom/target_atom, allow_tame = FALSE)
+	if(rider_tentacle_next_use_time > world.time)
+		return FALSE
 	if(is_tame_for_riding() && !allow_tame)
 		return FALSE
 	var/turf/target_turf = get_turf(target_atom)
@@ -207,6 +209,8 @@
 	var/grab_stun_armored = 2.5 SECONDS
 	///Захват через одежду с GOLIATH_WEAKNESS (HEVA): дольше всех, но не бесконечно
 	var/grab_stun_vulnerable = 8.5 SECONDS
+	// Сохраняем пацифизм даже после удаления источника щупалец.
+	var/pacifist = FALSE
 
 /obj/effect/temp_visual/goliath_tentacle/proc/get_spawner()
 	return spawner_ref?.resolve()
@@ -218,6 +222,7 @@
 			return INITIALIZE_HINT_QDEL
 	if(!QDELETED(new_spawner))
 		spawner_ref = WEAKREF(new_spawner)
+		pacifist = HAS_TRAIT(new_spawner, TRAIT_PACIFISM)
 	if(ismineralturf(loc))
 		var/turf/closed/mineral/M = loc
 		M.gets_drilled()
@@ -242,6 +247,7 @@
 /obj/effect/temp_visual/goliath_tentacle/proc/trip()
 	var/latched = FALSE
 	var/mob/living/spawner = get_spawner()
+	var/deals_damage = !pacifist && !(spawner && HAS_TRAIT(spawner, TRAIT_PACIFISM))
 	for(var/mob/living/L in loc)
 		if((spawner && spawner.faction_check_mob(L)) || L.stat == DEAD)
 			continue
@@ -253,10 +259,12 @@
 			L.Stun(grab_stun_vulnerable)
 		else
 			L.Stun(grab_stun)
-		L.adjustBruteLoss(rand(15,20)) // Less stun more harm
+		if(deals_damage)
+			L.adjustBruteLoss(rand(15,20))
 		latched = TRUE
-	for(var/obj/vehicle/sealed/mecha/M in loc)
-		M.take_damage(20, BRUTE, null, null, null, 25)
+	if(deals_damage)
+		for(var/obj/vehicle/sealed/mecha/M in loc)
+			M.take_damage(20, BRUTE, null, null, null, 25)
 	if(!latched)
 		retract()
 	else

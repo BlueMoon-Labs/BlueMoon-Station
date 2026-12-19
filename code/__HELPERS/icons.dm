@@ -947,7 +947,9 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				if(!current)
 					continue
 				if(current.plane != FLOAT_PLANE && current.plane != A.plane)
-					continue
+					// На фото сохраняем цвет надсветовых деталей, но не их служебные эмиссивные копии.
+					if(!photo_transform || PLANE_TO_TRUE(current.plane) != ABOVE_LIGHTING_PLANE)
+						continue
 				var/current_layer = current.layer
 				if(current_layer < 0)
 					if(current_layer <= -1000)
