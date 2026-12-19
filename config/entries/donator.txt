@@ -15,8 +15,6 @@
 
 #Specify group followed by ckey for each ckey.
 
-TIER_1_DONATORS Pe4henika
-TIER_2_DONATORS Pe4henika
 #TIER_1_DONATORS SmiLeYcom
 
 #TIER_2_DONATORS SmiLeYcom
