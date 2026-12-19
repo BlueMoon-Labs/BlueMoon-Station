@@ -58,7 +58,7 @@
 	cleanspeed = 10 //much faster than mop so it is useful for traitors who want to clean crime scenes
 
 /obj/item/soap/shampoo
-	name = "шампунь"
+	name = "shampoo"
 	desc = "Бутылка шампуня. Намыливает волосы куда пышнее обычного мыла — вокруг головы поднимается целый облачный венок из пены и пузырей."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle"
@@ -67,7 +67,7 @@
 	foam_bubbles = 6
 
 /obj/item/soap/shower_gel
-	name = "гель для душа"
+	name = "shower gel"
 	desc = "Бутылка геля для душа. Мягко очищает кожу и даёт густую приятную пену при мытье под душем."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle"
@@ -76,7 +76,7 @@
 	foam_bubbles = 5
 
 /obj/item/bath_whisk
-	name = "банный веник"
+	name = "bath whisk"
 	desc = "Веник из берёзовых ветвей для парной. Попарьте им человека — поднимется жаркий пар, кожа покраснеет, а настроение заметно улучшится."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "broom0"
