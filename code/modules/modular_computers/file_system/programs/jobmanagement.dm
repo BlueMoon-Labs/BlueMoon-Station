@@ -15,6 +15,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 /datum/mind
 	var/dismissed_role
 	var/dismissed_role_rehire_blocked = FALSE
+	var/employment_version = 0
 
 /datum/computer_file/program/job_management
 	filename = "plexagoncore"
@@ -157,7 +158,10 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 /datum/computer_file/program/job_management/proc/get_employee_id(mob/living/carbon/human/employee)
 	if(!istype(employee))
 		return
-	return employee.get_idcard(FALSE)
+	var/obj/item/card/id/employee_id = employee.get_idcard(FALSE)
+	if(employee_id?.registered_name != employee.real_name)
+		return
+	return employee_id
 
 /datum/computer_file/program/job_management/proc/set_employee_id_job(mob/living/carbon/human/employee, job_title)
 	var/obj/item/card/id/employee_id = get_employee_id(employee)
@@ -174,10 +178,9 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 	employee_id.update_label()
 	employee_id.update_manifest()
 
-	if(istype(employee.wear_id, /obj/item/modular_computer/pda))
-		var/obj/item/modular_computer/pda/pda = employee.wear_id
-		if(pda.stored_id == employee_id)
-			pda.update_label(employee_id.registered_name, employee_id.get_assignment_name())
+	var/obj/item/modular_computer/pda/pda = astype(employee_id.loc, /obj/item/modular_computer/pda)
+	if(pda?.stored_id == employee_id)
+		pda.update_label(employee_id.registered_name, employee_id.get_assignment_name())
 	return TRUE
 
 /datum/computer_file/program/job_management/proc/change_employee_role(mob/living/carbon/human/employee, new_role)
@@ -187,15 +190,17 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 
 	var/old_role = employee.mind.assigned_role
 	if(old_role == new_role)
-		set_employee_id_job(employee, new_role)
-		return TRUE
+		return set_employee_id_job(employee, new_role)
+
+	if(!set_employee_id_job(employee, new_role))
+		return FALSE
 
 	if(old_role)
 		SSjob.FreeRole(old_role)
 	new_job.current_positions++
 	employee.mind.assigned_role = new_role
 	employee.job = new_role
-	set_employee_id_job(employee, new_role)
+	employee.mind.employment_version++
 	return TRUE
 
 /datum/computer_file/program/job_management/proc/put_employee_on_leave(mob/living/carbon/human/employee, permanent = FALSE)
@@ -211,17 +216,17 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 	if(is_head)
 		permanent = TRUE
 
-	employee.mind.dismissed_role = permanent ? null : old_role
-	employee.mind.dismissed_role_rehire_blocked = is_head || permanent
 	if(!change_employee_role(employee, "Assistant"))
 		return FALSE
+	employee.mind.dismissed_role = permanent ? null : old_role
+	employee.mind.dismissed_role_rehire_blocked = is_head || permanent
 
 	var/message = is_head ? "Вы больше не занимаете командную должность и не сможете вернуться на неё в этой смене." : (permanent ? "Вы уволены с должности [old_role]." : "Вы временно сняты с должности [old_role]. Должность можно восстановить, пока на неё есть свободный слот.")
 	to_chat(employee, span_warning(message))
 	return TRUE
 
 /datum/computer_file/program/job_management/proc/restore_employee(mob/living/carbon/human/employee)
-	if(!istype(employee) || !employee.mind || !employee.mind.dismissed_role || employee.mind.dismissed_role_rehire_blocked)
+	if(!istype(employee) || !employee.mind || employee.mind.assigned_role != "Assistant" || !employee.mind.dismissed_role || employee.mind.dismissed_role_rehire_blocked)
 		return FALSE
 
 	var/old_role = employee.mind.dismissed_role
@@ -229,9 +234,11 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 	if(!old_job || !old_job.is_position_available())
 		return FALSE
 
+	if(!change_employee_role(employee, old_role))
+		return FALSE
 	employee.mind.dismissed_role = null
 	employee.mind.dismissed_role_rehire_blocked = FALSE
-	return change_employee_role(employee, old_role)
+	return TRUE
 
 /datum/computer_file/program/job_management/proc/get_employee_by_ref(target_ref)
 	var/mob/living/carbon/human/employee = locate(target_ref)
@@ -241,6 +248,9 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 
 /datum/computer_file/program/job_management/proc/is_self_user(mob/user, obj/item/card/id/user_id)
 	return istype(user, /mob/living/carbon/human) && user.mind && user_id?.registered_name == user.real_name
+
+/datum/computer_file/program/job_management/proc/is_current_employment(datum/mind/employee_mind, list/params)
+	return employee_mind && isnum(params["employment_version"]) && params["employment_version"] == employee_mind.employment_version && params["assigned_role"] == employee_mind.assigned_role
 
 /datum/computer_file/program/job_management/ui_act(action, params, datum/tgui/ui)
 	. = ..()
@@ -253,7 +263,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 
 	switch(action)
 		if("PRG_self_leave", "PRG_self_resign")
-			if(!is_self_user(user, user_id) || !user.mind || !GLOB.all_jobs_lookup[user.mind.assigned_role])
+			if(!is_self_user(user, user_id) || !is_current_employment(user.mind, params) || !GLOB.all_jobs_lookup[user.mind.assigned_role])
 				return
 			var/old_role = user.mind.assigned_role
 			if(!put_employee_on_leave(user, action == "PRG_self_resign"))
@@ -263,7 +273,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 			playsound(computer, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
 			return TRUE
 		if("PRG_self_return")
-			if(!is_self_user(user, user_id) || !restore_employee(user))
+			if(!is_self_user(user, user_id) || !is_current_employment(user.mind, params) || !restore_employee(user))
 				playsound(computer, 'sound/machines/terminal_error.ogg', 50, FALSE)
 				return
 			log_game("[key_name(user)] восстановил должность [user.mind.assigned_role] через кадровое приложение.")
@@ -274,13 +284,16 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 			if(!authed)
 				return
 			var/mob/living/carbon/human/employee = get_employee_by_ref(params["target"])
-			if(!employee || employee == user || !employee.mind)
+			if(!employee || employee == user || !is_current_employment(employee.mind, params))
 				return
-			var/target_role = employee.mind.dismissed_role || employee.mind.assigned_role
-			if(!can_manage_job(target_role))
+			var/target_role = action == "PRG_restore" ? employee.mind.dismissed_role : employee.mind.assigned_role
+			if(!GLOB.all_jobs_lookup[target_role] || !can_manage_job(target_role))
 				playsound(computer, 'sound/machines/terminal_error.ogg', 50, FALSE)
 				return
 			if(action == "PRG_fire")
+				if((target_role in GLOB.command_positions) && !(ACCESS_CAPTAIN in user_id?.access))
+					playsound(computer, 'sound/machines/terminal_error.ogg', 50, FALSE)
+					return
 				if(!put_employee_on_leave(employee))
 					return
 				log_game("[key_name(user)] временно снял [key_name(employee)] с должности [target_role] через кадровое приложение.")
@@ -298,7 +311,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 				return
 			var/edit_job_target = params["target"]
 			var/datum/job/j = SSjob.GetJob(edit_job_target)
-			if(!j || !can_open_job(j))
+			if(!j || !can_manage_job(j.title) || !can_open_job(j))
 				return
 			if(opened_positions[edit_job_target] >= 0)
 				GLOB.time_last_changed_position = world.time / 10
@@ -312,7 +325,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 				return
 			var/edit_job_target = params["target"]
 			var/datum/job/j = SSjob.GetJob(edit_job_target)
-			if(!j || !can_close_job(j))
+			if(!j || !can_manage_job(j.title) || !can_close_job(j))
 				return
 			//Allow instant closing without cooldown if a position has been opened before
 			if(opened_positions[edit_job_target] <= 0)
@@ -327,7 +340,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 				return
 			var/priority_target = params["target"]
 			var/datum/job/j = SSjob.GetJob(priority_target)
-			if(!j || (j?.title in blacklisted))
+			if(!j || !can_manage_job(j.title) || (j.title in blacklisted))
 				return
 			if(j.total_positions <= j.current_positions)
 				return
@@ -347,19 +360,22 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 	. = data
 
 	update_authentication()
+	var/obj/item/card/id/user_id = computer?.GetID()
 
 	data["authed"] = authed
 	data["self"] = list()
 	if(istype(user, /mob/living/carbon/human) && user.mind)
-		var/obj/item/card/id/user_id = computer?.GetID()
 		if(is_self_user(user, user_id))
+			var/on_leave = user.mind.assigned_role == "Assistant" && !!user.mind.dismissed_role
 			data["self"] = list(
 				"name" = user.real_name,
 				"job" = user.mind.assigned_role,
-				"return_role" = user.mind.dismissed_role,
+				"employment_version" = user.mind.employment_version,
+				"assigned_role" = user.mind.assigned_role,
+				"return_role" = on_leave ? user.mind.dismissed_role : null,
 				"is_head" = (user.mind.assigned_role in GLOB.command_positions),
 				"can_leave" = !!GLOB.all_jobs_lookup[user.mind.assigned_role] && user.mind.assigned_role != "Assistant",
-				"can_return" = !!user.mind.dismissed_role && !user.mind.dismissed_role_rehire_blocked,
+				"can_return" = on_leave && !user.mind.dismissed_role_rehire_blocked && !!SSjob.GetJob(user.mind.dismissed_role)?.is_position_available(),
 			)
 
 	data["employees"] = list()
@@ -367,17 +383,20 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 		return
 
 	for(var/mob/living/carbon/human/employee in GLOB.player_list)
-		if(employee == user || !employee.mind || employee.mind.has_antag_datum(/datum/antagonist))
+		if(employee == user || !employee.mind)
 			continue
-		var/employee_role = employee.mind.dismissed_role || employee.mind.assigned_role
-		if(!can_manage_job(employee_role))
+		var/on_leave = employee.mind.assigned_role == "Assistant" && !!employee.mind.dismissed_role
+		var/employee_role = on_leave ? employee.mind.dismissed_role : employee.mind.assigned_role
+		if(!GLOB.all_jobs_lookup[employee_role] || !can_manage_job(employee_role))
 			continue
 		data["employees"] += list(list(
 			"ref" = REF(employee),
 			"name" = employee.real_name,
-			"job" = employee.mind.dismissed_role ? "Уволен: [employee.mind.dismissed_role]" : employee.mind.assigned_role,
-			"can_fire" = !employee.mind.dismissed_role,
-			"can_restore" = !!employee.mind.dismissed_role && !employee.mind.dismissed_role_rehire_blocked,
+			"employment_version" = employee.mind.employment_version,
+			"assigned_role" = employee.mind.assigned_role,
+			"job" = on_leave ? "Уволен: [employee.mind.dismissed_role]" : employee.mind.assigned_role,
+			"can_fire" = !on_leave && (!(employee_role in GLOB.command_positions) || (ACCESS_CAPTAIN in user_id?.access)),
+			"can_restore" = on_leave && !employee.mind.dismissed_role_rehire_blocked && !!SSjob.GetJob(employee.mind.dismissed_role)?.is_position_available(),
 		))
 
 	var/list/pos = list()

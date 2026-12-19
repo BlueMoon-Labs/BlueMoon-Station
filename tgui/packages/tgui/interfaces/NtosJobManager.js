@@ -87,7 +87,9 @@ export const NtosJobManagerContent = (props) => {
   return (
     <>
       {!!self.name && (
-        <Section title="Моя должность">
+        <Section
+          key={`${self.employment_version}-${self.assigned_role}`}
+          title="Моя должность">
           <Box>
             {self.name}: <b>{self.job || 'Без должности'}</b>
           </Box>
@@ -103,13 +105,19 @@ export const NtosJobManagerContent = (props) => {
                   content={self.is_head ? 'Уволиться с поста' : 'Уйти в отпуск'}
                   confirmContent="Подтвердить"
                   color="bad"
-                  onClick={() => act(self.is_head ? 'PRG_self_resign' : 'PRG_self_leave')} />
+                  onClick={() => act(self.is_head ? 'PRG_self_resign' : 'PRG_self_leave', {
+                    employment_version: self.employment_version,
+                    assigned_role: self.assigned_role,
+                  })} />
                 {!self.is_head && (
                   <Button.Confirm
                     content="Уволиться окончательно"
                     confirmContent="Подтвердить"
                     color="bad"
-                    onClick={() => act('PRG_self_resign')} />
+                    onClick={() => act('PRG_self_resign', {
+                      employment_version: self.employment_version,
+                      assigned_role: self.assigned_role,
+                    })} />
                 )}
               </>
             )}
@@ -117,7 +125,10 @@ export const NtosJobManagerContent = (props) => {
               <Button
                 content="Вернуться в должность"
                 color="good"
-                onClick={() => act('PRG_self_return')} />
+                onClick={() => act('PRG_self_return', {
+                  employment_version: self.employment_version,
+                  assigned_role: self.assigned_role,
+                })} />
             )}
           </Box>
           {!!self.is_head && (
@@ -139,7 +150,9 @@ export const NtosJobManagerContent = (props) => {
                   <Table.Cell collapsing>Действие</Table.Cell>
                 </Table.Row>
                 {employees.map(employee => (
-                  <Table.Row key={employee.ref} className="candystripe">
+                  <Table.Row
+                    key={`${employee.ref}-${employee.employment_version}-${employee.assigned_role}`}
+                    className="candystripe">
                     <Table.Cell>{employee.name}</Table.Cell>
                     <Table.Cell>{employee.job}</Table.Cell>
                     <Table.Cell collapsing>
@@ -148,13 +161,21 @@ export const NtosJobManagerContent = (props) => {
                           content="Уволить"
                           confirmContent="Подтвердить"
                           color="bad"
-                          onClick={() => act('PRG_fire', { target: employee.ref })} />
+                          onClick={() => act('PRG_fire', {
+                            target: employee.ref,
+                            employment_version: employee.employment_version,
+                            assigned_role: employee.assigned_role,
+                          })} />
                       )}
                       {!!employee.can_restore && (
                         <Button
                           content="Восстановить"
                           color="good"
-                          onClick={() => act('PRG_restore', { target: employee.ref })} />
+                          onClick={() => act('PRG_restore', {
+                            target: employee.ref,
+                            employment_version: employee.employment_version,
+                            assigned_role: employee.assigned_role,
+                          })} />
                       )}
                     </Table.Cell>
                   </Table.Row>
