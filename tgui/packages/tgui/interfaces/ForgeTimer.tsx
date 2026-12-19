@@ -14,7 +14,30 @@ type ForgeTimerProps = {
   className?: string;
 };
 
+type TimerCorrection = {
+  offset: number;
+  at: number;
+};
+
 const clampPct = (value: number) => Math.max(0, Math.min(100, value || 0));
+const TIMER_CORRECTION_MS = 140;
+const TIMER_RENDER_INTERVAL_MS = 33;
+
+const correctionAt = (
+  correction: { current: TimerCorrection },
+  at: number,
+) => {
+  const current = correction.current;
+  if (!current.offset) {
+    return 0;
+  }
+  const progress = (at - current.at) / TIMER_CORRECTION_MS;
+  if (progress >= 1) {
+    correction.current = { offset: 0, at };
+    return 0;
+  }
+  return current.offset * (1 - Math.max(0, progress));
+};
 
 export const ForgeTimer = ({
   source,
@@ -23,10 +46,14 @@ export const ForgeTimer = ({
 }: ForgeTimerProps) => {
   const initial = Math.max(0, source.current.timeLeft || 0);
   const [display, setDisplay] = useState(initial);
-  const anchor = useRef({ value: initial, at: source.current.snapshotAt, running: initial > 0 });
+  const anchor = useRef({
+    value: initial,
+    at: source.current.snapshotAt,
+    running: initial > 0,
+  });
+  const correction = useRef<TimerCorrection>({ offset: 0, at: -Infinity });
   const lastSnapshot = useRef(source.current.snapshotAt);
   const lastReset = useRef(source.current.resetKey);
-  const lastServer = useRef(initial);
 
   useEffect(() => {
     let frame = 0;
@@ -38,39 +65,41 @@ export const ForgeTimer = ({
       const isNewSnapshot = snapshot.snapshotAt !== lastSnapshot.current;
       const isNewStage = snapshot.resetKey !== lastReset.current;
 
-      if (isNewStage) {
-        lastReset.current = snapshot.resetKey;
-        lastServer.current = left;
-        anchor.current = { value: left, at: snapshot.snapshotAt, running: left > 0 };
-      } else if (isNewSnapshot) {
-        const delta = lastServer.current - left;
-        const restarted = delta < -0.05;
-        lastServer.current = left;
-        anchor.current = {
-          value: left,
-          at: snapshot.snapshotAt,
-          running: (restarted || delta > 0.05) && left > 0,
-        };
-      }
-      if (isNewSnapshot) {
+      if (isNewSnapshot || isNewStage) {
+        if (isNewStage || left <= 0) {
+          anchor.current = { value: left, at: snapshot.snapshotAt, running: false };
+          correction.current = { offset: 0, at: snapshot.snapshotAt };
+        } else {
+          const elapsed = anchor.current.running
+            ? Math.max(0, (snapshot.snapshotAt - anchor.current.at) / 1000)
+            : 0;
+          const predicted =
+            anchor.current.value - elapsed + correctionAt(correction, snapshot.snapshotAt);
+          const offset = left - predicted;
+          if (!anchor.current.running || Math.abs(offset) > 1) {
+            correction.current = { offset: 0, at: snapshot.snapshotAt };
+          } else {
+            correction.current = { offset, at: snapshot.snapshotAt };
+          }
+          anchor.current = { value: left, at: snapshot.snapshotAt, running: true };
+        }
         lastSnapshot.current = snapshot.snapshotAt;
+        lastReset.current = snapshot.resetKey;
       }
 
       const state = anchor.current;
-      let next = state.value;
+      let remaining = state.value;
       if (state.running) {
-        const remaining = state.value - (now - state.at) / 1000;
+        remaining = Math.max(0, state.value - Math.max(0, (now - state.at) / 1000));
         if (remaining <= 0) {
           state.value = 0;
           state.at = now;
           state.running = false;
-          next = 0;
-        } else {
-          next = remaining;
         }
       }
+      const next = Math.max(0, remaining + correctionAt(correction, now));
 
-      if (now - lastRender >= 33) {
+      if (now - lastRender >= TIMER_RENDER_INTERVAL_MS) {
         lastRender = now;
         setDisplay(next);
       }

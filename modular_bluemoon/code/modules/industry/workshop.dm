@@ -60,16 +60,21 @@
 /obj/structure/forge_grindstone/proc/get_grind_zone()
 	var/skill = get_forge_user_skill(operator)
 	var/half_width = clamp(4 + skill * 0.6 + (upgrade_precision * 1.5), 4, 20)
+	var/amplitude = 34 - half_width
 	var/center = 50
-	if(grind_active && grind_zone_started_at)
-		var/amplitude = 34 - half_width
-		var/phase = ((world.time - grind_zone_started_at) * 2.2) % 360
+	var/phase = 0
+	var/moving = grind_active && grind_zone_started_at
+	if(moving)
+		phase = ((world.time - grind_zone_started_at) * 2.2) % 360
 		center += sin(phase) * amplitude
 	return list(
 		"min" = clamp(center - half_width, 0, 100),
 		"max" = clamp(center + half_width, 0, 100),
 		"center" = center,
 		"half_width" = half_width,
+		"amplitude" = amplitude,
+		"phase" = phase,
+		"moving" = moving,
 	)
 
 /obj/structure/forge_grindstone/proc/reset_grind()
@@ -342,6 +347,15 @@
 	var/list/zone = get_grind_zone()
 	.["target_min"] = round(zone["min"], 0.1)
 	.["target_max"] = round(zone["max"], 0.1)
+	.["zone"] = list(
+		"center" = 50,
+		"amplitude" = zone["amplitude"],
+		"half_width" = zone["half_width"],
+		"phase" = zone["phase"],
+		"speed" = 22,
+		"moving" = zone["moving"],
+		"run" = grind_zone_started_at,
+	)
 	.["skill"] = get_forge_user_skill(user)
 	.["message"] = last_message
 	.["finished"] = finished
@@ -392,3 +406,38 @@
 			return TRUE
 	SStgui.update_uis(src)
 	return TRUE
+
+/obj/item/forge_grindstone_kit
+	name = "pedal grindstone assembly kit"
+	desc = "Разобранный педальный точильный станок. Используйте в руке или на свободной клетке рядом, чтобы установить его."
+	icon = 'modular_bluemoon/icons/obj/machines/forge_grindstone.dmi'
+	icon_state = "grindstone"
+	w_class = WEIGHT_CLASS_BULKY
+
+/obj/item/forge_grindstone_kit/proc/try_deploy(mob/living/user, turf/target)
+	if(!target || !user)
+		return FALSE
+	if(target.is_blocked_turf(exclude_mobs = TRUE, source_atom = src))
+		to_chat(user, span_warning("Здесь не хватает места для установки [src]."))
+		return FALSE
+	var/obj/structure/forge_grindstone/grindstone = new(target)
+	if(!grindstone)
+		to_chat(user, span_warning("Не удалось установить [src]."))
+		return FALSE
+	user.visible_message(span_notice("[user] устанавливает [src]."), span_notice("Вы устанавливаете [src] на место."))
+	playsound(target, 'sound/items/deconstruct.ogg', 30, TRUE)
+	qdel(src)
+	return TRUE
+
+/obj/item/forge_grindstone_kit/attack_self(mob/user)
+	. = ..()
+	if(.)
+		return
+	try_deploy(user, get_step(user, user.dir) || get_turf(user))
+	return TRUE
+
+/obj/item/forge_grindstone_kit/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	. = ..()
+	if(!proximity_flag || !isturf(target))
+		return
+	try_deploy(user, target)

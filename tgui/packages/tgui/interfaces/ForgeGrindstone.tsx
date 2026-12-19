@@ -1,7 +1,7 @@
 import './ForgeGrindstone.scss';
 
 import { useDispatch } from 'common/redux';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, MutableRefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import { backendSuspendStart, useBackend } from '../backend';
@@ -143,6 +143,132 @@ const GrindstoneArt = ({ angle, active }: { angle: number; active: boolean }) =>
   );
 };
 
+type GrindZoneSource = {
+  active: boolean;
+  moving: boolean;
+  center: number;
+  amplitude: number;
+  halfWidth: number;
+  phase: number;
+  speed: number;
+  run?: number | string;
+  snapshotAt: number;
+};
+
+type GrindZoneCorrection = {
+  offset: number;
+  at: number;
+};
+
+const GRIND_ZONE_CORRECTION_MS = 140;
+const GRIND_ZONE_RENDER_INTERVAL_MS = 16;
+const GRIND_ZONE_SNAP_DEGREES = 60;
+
+const wrapDegrees = (value: number) => ((value % 360) + 360) % 360;
+
+const wrapDegreeDelta = (value: number) => {
+  const wrapped = wrapDegrees(value);
+  return wrapped > 180 ? wrapped - 360 : wrapped;
+};
+
+const correctionDegreesAt = (
+  correction: { current: GrindZoneCorrection },
+  at: number,
+) => {
+  const current = correction.current;
+  if (!current.offset) {
+    return 0;
+  }
+  const progress = (at - current.at) / GRIND_ZONE_CORRECTION_MS;
+  if (progress >= 1) {
+    correction.current = { offset: 0, at };
+    return 0;
+  }
+  return current.offset * (1 - Math.max(0, progress));
+};
+
+const useLiveGrindZone = (
+  source: MutableRefObject<GrindZoneSource>,
+  initialMin: number,
+  initialMax: number,
+) => {
+  const [bounds, setBounds] = useState({ min: initialMin, max: initialMax });
+  const rendered = useRef({ min: initialMin, max: initialMax });
+  const anchor = useRef({
+    phase: source.current.phase,
+    at: source.current.snapshotAt,
+    speed: source.current.speed,
+    snapshotAt: source.current.snapshotAt,
+    active: source.current.active,
+    moving: source.current.moving,
+    run: source.current.run,
+  });
+  const correction = useRef<GrindZoneCorrection>({ offset: 0, at: -Infinity });
+
+  useEffect(() => {
+    let frame = 0;
+    let lastRender = 0;
+    const tick = (now: number) => {
+      const snapshot = source.current;
+      if (snapshot.snapshotAt !== anchor.current.snapshotAt) {
+        const restarted =
+          !snapshot.active ||
+          !snapshot.moving ||
+          !anchor.current.active ||
+          !anchor.current.moving ||
+          snapshot.run !== anchor.current.run;
+        const elapsed = Math.max(0, (snapshot.snapshotAt - anchor.current.at) / 1000);
+        const predicted =
+          anchor.current.phase +
+          anchor.current.speed * elapsed +
+          correctionDegreesAt(correction, snapshot.snapshotAt);
+        const offset = wrapDegreeDelta(snapshot.phase - predicted);
+        if (restarted || Math.abs(offset) > GRIND_ZONE_SNAP_DEGREES) {
+          correction.current = { offset: 0, at: snapshot.snapshotAt };
+        } else {
+          correction.current = { offset, at: snapshot.snapshotAt };
+        }
+        anchor.current = {
+          phase: snapshot.phase,
+          at: snapshot.snapshotAt,
+          speed: snapshot.moving ? snapshot.speed : 0,
+          snapshotAt: snapshot.snapshotAt,
+          active: snapshot.active,
+          moving: snapshot.moving,
+          run: snapshot.run,
+        };
+      }
+
+      let center = snapshot.center;
+      if (snapshot.active && snapshot.moving) {
+        const phase =
+          anchor.current.phase +
+          anchor.current.speed * Math.max(0, (now - anchor.current.at) / 1000) +
+          correctionDegreesAt(correction, now);
+        center += Math.sin((phase * Math.PI) / 180) * snapshot.amplitude;
+      }
+      const next = {
+        min: clamp(center - snapshot.halfWidth, 0, 100),
+        max: clamp(center + snapshot.halfWidth, 0, 100),
+      };
+      if (now - lastRender >= GRIND_ZONE_RENDER_INTERVAL_MS) {
+        lastRender = now;
+        if (
+          Math.abs(next.min - rendered.current.min) > 0.02 ||
+          Math.abs(next.max - rendered.current.max) > 0.02
+        ) {
+          rendered.current = next;
+          setBounds(next);
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [source]);
+
+  return bounds;
+};
 
 export const ForgeGrindstone = () => {
   const { act, data } = useBackend<any>();
@@ -160,6 +286,7 @@ export const ForgeGrindstone = () => {
     last_result = 0,
     accuracy = 0,
     weapon = null,
+    zone = null,
     can_operate = true,
   } = data;
 
@@ -168,6 +295,34 @@ export const ForgeGrindstone = () => {
   const angleRef = useRef(50);
   const lastPointerMove = useRef(0);
   const hasWeapon = Boolean(weapon);
+  const dataRef = useRef(data);
+  const snapshotAt = useRef(performance.now());
+  if (dataRef.current !== data) {
+    dataRef.current = data;
+    snapshotAt.current = performance.now();
+  }
+  const zoneSource = useRef<GrindZoneSource>({
+    active: false,
+    moving: false,
+    center: 50,
+    amplitude: 0,
+    halfWidth: (target_max - target_min) / 2,
+    phase: 0,
+    speed: 22,
+    snapshotAt: snapshotAt.current,
+  });
+  zoneSource.current = {
+    active: !!active,
+    moving: !!zone?.moving,
+    center: zone?.center ?? 50,
+    amplitude: zone?.amplitude ?? 0,
+    halfWidth: zone?.half_width ?? Math.max(0, (target_max - target_min) / 2),
+    phase: zone?.phase ?? 0,
+    speed: zone?.speed ?? 22,
+    run: zone?.run,
+    snapshotAt: snapshotAt.current,
+  };
+  const displayZone = useLiveGrindZone(zoneSource, target_min, target_max);
 
   useEffect(() => {
     if (!holding) {
@@ -240,11 +395,11 @@ export const ForgeGrindstone = () => {
     }
   };
 
-  const targetHeight = Math.max(0, target_max - target_min);
-  const targetTop = 100 - target_max;
+  const targetHeight = Math.max(0, displayZone.max - displayZone.min);
+  const targetTop = 100 - displayZone.max;
   const angleDegrees = Math.round(20 + (angle / 100) * 50);
-  const targetDegreesMin = Math.round(20 + (target_min / 100) * 50);
-  const targetDegreesMax = Math.round(20 + (target_max / 100) * 50);
+  const targetDegreesMin = Math.round(20 + (displayZone.min / 100) * 50);
+  const targetDegreesMax = Math.round(20 + (displayZone.max / 100) * 50);
 
   return (
     <Window width={880} height={600} theme="ntos">

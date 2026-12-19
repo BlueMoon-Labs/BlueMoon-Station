@@ -51,6 +51,7 @@
 	var/quench_direction = 1
 	var/quench_speed = 70
 	var/quench_started_at = 0
+	var/quench_run_id = 0
 	var/quench_target_min = 38
 	var/quench_target_max = 62
 	var/quench_deadline = 0
@@ -286,6 +287,7 @@
 	return ..()
 
 /obj/machinery/forge_machine/universal_forge/process(seconds_per_tick)
+	refill_gas_from_pipes()
 	bill_processing_power()
 	if(active && is_operational())
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
@@ -751,6 +753,7 @@
 	quench_position = 0
 	quench_direction = 1
 	quench_started_at = world.time
+	quench_run_id++
 	var/skill = get_forge_user_skill(operator)
 	var/half_width = clamp(5 - (recipe.difficulty * 0.8) + (skill * 0.5) + round(part_precision / 2) + round(get_forge_precision_bonus(operator) / 2), 4, 20)
 	var/center = rand(30, 70)
@@ -967,6 +970,7 @@
 			last_product_affix_desc = affix.desc
 			last_product_affix_color = affix.color
 			last_product_stats += list(list("label" = "Руна", "value" = affix.name))
+		mark_fresh_forge_product(product)
 		var/icon/flat = getFlatIcon(product, no_anim = TRUE)
 		if(flat)
 			last_product_icon = icon2base64_scaled(flat, 2)
@@ -993,6 +997,28 @@
 		grant_forge_xp(operator, round(recipe.xp * quality_multiplier))
 
 	reset_after_minigame()
+
+/obj/machinery/forge_machine/universal_forge/proc/mark_fresh_forge_product(obj/item/product)
+	if(!product)
+		return
+	product.add_filter(FORGE_FRESH_OUTLINE_FILTER, 1, outline_filter(1, FORGE_FRESH_OUTLINE_COLOR))
+	RegisterSignal(product, COMSIG_ITEM_PICKUP, PROC_REF(on_fresh_forge_product_picked_up))
+	RegisterSignal(product, COMSIG_MOVABLE_MOVED, PROC_REF(on_fresh_forge_product_moved))
+
+/obj/machinery/forge_machine/universal_forge/proc/on_fresh_forge_product_picked_up(obj/item/product, mob/taker)
+	SIGNAL_HANDLER
+	clear_fresh_forge_outline(product)
+
+/obj/machinery/forge_machine/universal_forge/proc/on_fresh_forge_product_moved(obj/item/product, atom/old_loc, movement_dir, forced)
+	SIGNAL_HANDLER
+	if(!isturf(product.loc))
+		clear_fresh_forge_outline(product)
+
+/obj/machinery/forge_machine/universal_forge/proc/clear_fresh_forge_outline(obj/item/product)
+	if(QDELETED(product))
+		return
+	product.remove_filter(FORGE_FRESH_OUTLINE_FILTER)
+	UnregisterSignal(product, list(COMSIG_ITEM_PICKUP, COMSIG_MOVABLE_MOVED))
 
 /obj/machinery/forge_machine/universal_forge/proc/reset_after_minigame()
 	minigame_active = FALSE
@@ -1061,6 +1087,7 @@
 	to_chat(user, span_notice("Вы выгружаете компоненты, материалы и сливаете реагенты из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/ui_interact(mob/user, datum/tgui/ui)
+	refill_gas_from_pipes()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		play_forge_ambience()
@@ -1068,6 +1095,7 @@
 		ui.open()
 
 /obj/machinery/forge_machine/universal_forge/ui_data(mob/user)
+	refill_gas_from_pipes()
 	. = list()
 	var/datum/forge_codex/codex = get_forge_codex(user)
 	.["active"] = active
@@ -1187,11 +1215,13 @@
 			"name" = assembly_parts[index],
 			"is_target" = (index == assembly_target),
 		))
+	var/list/live_quench = (quench_active && is_operational()) ? get_live_quench() : list("position" = quench_position, "direction" = quench_direction)
 	.["quench"] = list(
 		"active" = quench_active,
-		"position" = round(quench_position, 0.1),
+		"position" = round(live_quench["position"], 0.1),
 		"speed" = quench_speed,
-		"direction" = quench_direction,
+		"direction" = live_quench["direction"],
+		"run" = quench_run_id,
 		"target_min" = quench_target_min,
 		"target_max" = quench_target_max,
 		"time_left" = quench_active ? max(0, round((quench_deadline - world.time) / 10, 0.1)) : 0,

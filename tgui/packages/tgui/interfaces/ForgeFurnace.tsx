@@ -298,10 +298,11 @@ export const ForgeFurnace = () => {
   const heatBandLeft = Math.max(0, ((target_temperature - good_heat) / 1200) * 100);
   const heatBandWidth = Math.min(100 - heatBandLeft, ((good_heat * 2) / 1200) * 100);
   const fuelPct = max_fuel ? Math.max(0, Math.min(100, (fuel / max_fuel) * 100)) : 0;
+  const pourRunKey = `pour-${pour.stage || 0}-${pour.run || 0}`;
   timerSource.current = {
     timeLeft: pour.time_left || 0,
     timeTotal: pour.time_total || 1,
-    resetKey: `pour-${pour.stage || 0}`,
+    resetKey: pourRunKey,
     snapshotAt: snapshotAt.current,
   };
   pourNeedle.current = {
@@ -309,6 +310,7 @@ export const ForgeFurnace = () => {
     active: !!pour.active,
     speed: pour.speed || 50,
     direction: pour.direction || 1,
+    resetKey: pourRunKey,
     snapshotAt: snapshotAt.current,
   };
   const qualityStars = '★'.repeat(Math.max(0, last_quality_value || 0));

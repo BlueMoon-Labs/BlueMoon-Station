@@ -19,6 +19,7 @@
 	var/pour_target_min = 40
 	var/pour_target_max = 60
 	var/pour_stage = 0
+	var/pour_run_id = 0
 	var/list/pour_results = list()
 	var/temperature = 20
 	var/target_temperature = 800
@@ -161,10 +162,11 @@
 	START_PROCESSING(SSfastprocess, src)
 
 /obj/machinery/forge_machine/forge_furnace/proc/stop_processing_if_idle()
-	if(!active && pour_state != FORGE_POUR_ACTIVE)
+	if(!active && pour_state != FORGE_POUR_ACTIVE && temperature <= 20)
 		STOP_PROCESSING(SSfastprocess, src)
 
 /obj/machinery/forge_machine/forge_furnace/process(seconds_per_tick)
+	refill_gas_from_pipes()
 	bill_processing_power()
 	if(active && is_operational())
 		var/fuel_quality = smelt_fuel_quality
@@ -175,6 +177,8 @@
 			finish_smelt()
 	else if(active)
 		last_message = "Плавка приостановлена: нет питания."
+	else if(temperature > 20)
+		temperature = max(20, temperature - FORGE_FURNACE_IDLE_COOLING * seconds_per_tick)
 
 	if(pour_state == FORGE_POUR_ACTIVE)
 		if(is_operational())
@@ -188,6 +192,8 @@
 			pause_pour_clock()
 			last_message = "Разлив приостановлен: нет питания."
 
+	if(!active && temperature <= 20)
+		last_ui_update = 0
 	update_forge_maptext()
 	var/ui_interval = 2
 	if(world.time >= last_ui_update + ui_interval)
@@ -287,6 +293,7 @@
 		consume_gas(recipe.fuel_type, recipe.fuel_amount)
 
 /obj/machinery/forge_machine/forge_furnace/proc/start_smelt(mob/user)
+	refill_gas_from_pipes()
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!can_run_recipe(recipe, user, TRUE))
 		return FALSE
@@ -360,6 +367,7 @@
 	pour_target_min = clamp(center - half_width, 0, 100)
 	pour_target_max = clamp(center + half_width, 0, 100)
 	pour_speed = clamp(34 + (recipe.difficulty * 7) - (skill * 1.8) + mold["speed"], 10, 110)
+	pour_run_id++
 	pour_position = 0
 	pour_active_elapsed = 0
 	pour_active_since = world.time
@@ -506,6 +514,7 @@
 	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/forge_furnace/ui_interact(mob/user, datum/tgui/ui)
+	refill_gas_from_pipes()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		play_forge_ambience()
@@ -513,6 +522,7 @@
 		ui.open()
 
 /obj/machinery/forge_machine/forge_furnace/ui_data(mob/user)
+	refill_gas_from_pipes()
 	. = list()
 	.["active"] = active
 	.["progress"] = round(progress, 0.1)
@@ -556,6 +566,7 @@
 		"position" = (pour_state == FORGE_POUR_ACTIVE) ? round(get_live_pour(), 0.1) : round(pour_position, 0.1),
 		"speed" = pour_speed,
 		"direction" = get_live_pour_direction(),
+		"run" = pour_run_id,
 		"target_min" = pour_target_min,
 		"target_max" = pour_target_max,
 		"time_left" = (pour_state == FORGE_POUR_ACTIVE) ? max(0, round((FORGE_POUR_TIMEOUT - get_pour_elapsed()) / 10, 0.1)) : 0,

@@ -1525,7 +1525,7 @@ const getTimerSource = (
     return {
       timeLeft: quench.time_left || 0,
       timeTotal: quench.time_total || 1,
-      resetKey: 'quench',
+      resetKey: `quench-${quench.run || 0}`,
       snapshotAt,
     };
   }
@@ -1698,6 +1698,7 @@ export const UniversalForge = () => {
     active: !!quench.active,
     speed: quench.speed || 70,
     direction: quench.direction || 1,
+    resetKey: `quench-${quench.run || 0}`,
     snapshotAt: snapshotAt.current,
   };
   const {

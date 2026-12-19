@@ -96,6 +96,8 @@
 	armour_penetration = 5
 	attack_verb = list("рубит", "режет", "ударяет")
 	hitsound = 'sound/weapons/blade1.ogg'
+	item_flags = ITEM_CAN_PARRY
+	block_parry_data = /datum/block_parry_data/forge_weapon
 
 	var/base_name = "forged weapon"
 	var/datum/forge_material/forge_material
@@ -361,6 +363,31 @@
 	sharpness = SHARP_EDGED
 	attack_verb = list("режет", "рубит", "рассекает")
 
+/datum/block_parry_data/forge_weapon
+	can_block_directions = BLOCK_DIR_NORTH | BLOCK_DIR_NORTHEAST | BLOCK_DIR_NORTHWEST | BLOCK_DIR_WEST | BLOCK_DIR_EAST
+	block_damage_absorption = 5
+	block_damage_multiplier = 0.2
+	block_start_delay = 0
+	block_stamina_cost_per_second = 2.5
+	block_stamina_efficiency = 2.5
+	block_lock_sprinting = TRUE
+	block_projectile_mitigation = 75
+	parry_stamina_cost = 7
+	parry_time_windup = 0
+	parry_time_active = 8
+	parry_time_spindown = 0
+	parry_time_windup_visual_override = 1
+	parry_time_active_visual_override = 3
+	parry_time_spindown_visual_override = 4
+	parry_time_perfect = 2
+	parry_time_perfect_leeway = 1
+	parry_imperfect_falloff_percent = 12
+	parry_efficiency_considered_successful = 50
+	parry_efficiency_perfect = 115
+	parry_failed_stagger_duration = 3 SECONDS
+	parry_flags = PARRY_DEFAULT_HANDLE_FEEDBACK
+	parry_data = list(PARRY_COUNTERATTACK_MELEE_ATTACK_CHAIN = 1.8)
+
 /obj/item/melee/forge/rapier
 	name = "forged rapier"
 	base_name = "rapier"
@@ -376,6 +403,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT
 	sharpness = SHARP_POINTY
+	block_parry_data = /datum/block_parry_data/smithrapier
 	attack_verb = list("колет", "пронзает")
 
 /obj/item/melee/forge/maul

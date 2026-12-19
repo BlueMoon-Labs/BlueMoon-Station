@@ -8,6 +8,19 @@ import { backendSuspendStart, useBackend } from '../backend';
 import { Button } from '../components';
 import { dragStartHandler } from '../drag';
 import { Window } from '../layouts';
+import { useSmoothedValue } from './useSmoothedValue';
+
+const clampPct = (value: number) => Math.max(0, Math.min(100, value || 0));
+
+const WasherNeedle = ({ pressure }: { pressure: number }) => {
+  const displayPressure = useSmoothedValue(pressure);
+  const needleAngle = -120 + (clampPct(displayPressure) / 100) * 240;
+  return (
+    <g transform={`rotate(${needleAngle} 526 260)`}>
+      <path d="M526 260 526 224" stroke="#ffd98b" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  );
+};
 
 const WasherArt = ({
   active,
@@ -22,8 +35,6 @@ const WasherArt = ({
   targetMin: number;
   targetMax: number;
 }) => {
-  const clampPct = (value: number) => Math.max(0, Math.min(100, value));
-  const needleAngle = -120 + (clampPct(pressure) / 100) * 240;
   const waterLevel = 42 + (clampPct(progress) / 100) * 18;
   const targetStartAngle = -120 + (clampPct(targetMin) / 100) * 240;
   const targetEndAngle = -120 + (clampPct(targetMax) / 100) * 240;
@@ -140,9 +151,7 @@ const WasherArt = ({
           strokeWidth="7"
           strokeLinecap="round"
         />
-        <g transform={`rotate(${needleAngle} 526 260)`}>
-          <path d="M526 260 526 224" stroke="#ffd98b" strokeWidth="5" strokeLinecap="round" />
-        </g>
+        <WasherNeedle pressure={pressure} />
         <circle cx="526" cy="260" r="7" fill="#e6c37b" />
       </g>
 

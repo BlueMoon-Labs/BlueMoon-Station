@@ -255,7 +255,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	tier_label = "I"
 	skill_required = 2
 	stacks = list(
-		/obj/item/stack/sheet/plasteel = 6,
+		/obj/item/stack/sheet/mineral/gold = 6,
 		/obj/item/stack/sheet/mineral/diamond = 1,
 	)
 	fuel_type = "any"
