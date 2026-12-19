@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	94
+#define SAVEFILE_VERSION_MAX	95
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -189,8 +189,19 @@
 	if(current_version < 93 && isnull(show_in_who))
 		show_in_who = TRUE
 
-	if(current_version < 94) // Bitflag toggles don't set their defaults when they're added, always defaulting to off instead.
-		toggles |= SOUND_TTS
+	if(current_version < 94)
+		// Миграция старой версии: TTS включён по умолчанию, но флаг живёт в sound_toggles.
+		sound_toggles |= SOUND_TTS
+
+	if(current_version < 95)
+		// SOUND_TTS ранее ошибочно жил в toggles как 1<<24; это переполняло 24-битную мантиссу DM float.
+		// Переносим выбор игрока в sound_toggles и снимаем старый бит из toggles.
+		var/legacy_tts_enabled = current_version < 94 || !!(toggles & 16777216)
+		if(legacy_tts_enabled)
+			sound_toggles |= SOUND_TTS
+		else
+			sound_toggles &= ~SOUND_TTS
+		toggles &= ~16777216
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)

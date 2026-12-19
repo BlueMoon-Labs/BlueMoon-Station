@@ -38,7 +38,7 @@
 	var/lighting_cutoff = null
 	var/list/color_cutoffs = null
 	var/eye_damaged	= FALSE	//indicates that our eyes are undergoing some level of negative effect
-	/// Могут ли эти глаза моргать вообще (у роботических век нет).
+	/// Могут ли эти глаза моргать вообще; отключается только у типов без век.
 	var/blink_animation = TRUE
 	/// Включено ли моргание в настройках персонажа.
 	var/blink_enabled = TRUE
@@ -682,9 +682,23 @@
 			animate(time = duration)
 			animate(alpha = 0, time = 0)
 
+// Скрывают ли глаза надетые вещи с флагом HIDEEYES (шлем скафандра, маска, костюм с капюшоном).
+// Иначе веко видно прямо на визоре скафандра поверх него.
+/obj/item/organ/eyes/proc/clothing_hides_eyes()
+	if(!ishuman(owner))
+		return FALSE
+	var/mob/living/carbon/human/H = owner
+	if(H.head && (H.head.flags_inv & HIDEEYES))
+		return TRUE
+	if(H.wear_mask && (H.wear_mask.flags_inv & HIDEEYES))
+		return TRUE
+	if(H.wear_suit && (H.wear_suit.flags_inv & HIDEEYES))
+		return TRUE
+	return FALSE
+
 /// Моргает по текущим настройкам стиля.
 /obj/item/organ/eyes/proc/blink(duration = BLINK_DURATION)
-	if(!blink_enabled || !blink_animation || !client_allows_blinking() || isnull(eyelid_left) || isnull(eyelid_right))
+	if(!blink_enabled || !blink_animation || !client_allows_blinking() || clothing_hides_eyes() || isnull(eyelid_left) || isnull(eyelid_right))
 		return
 	var/brain_loss = owner?.getOrganLoss(ORGAN_SLOT_BRAIN) || 0
 	var/sync_blinking = synchronized_blinking && (brain_loss < BRAIN_DAMAGE_ASYNC_BLINKING)
@@ -711,7 +725,7 @@
 
 /// Готовит веки под текущий спрайт глаз и возвращает два relay-оверлея для слоя тела.
 /obj/item/organ/eyes/proc/get_eyelid_overlays(mob/living/carbon/human/parent, mutable_appearance/eye_left, mutable_appearance/eye_right, lid_color)
-	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled || IS_ROBOTIC_ORGAN(src))
+	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled)
 		clear_eyelids(parent)
 		return
 
