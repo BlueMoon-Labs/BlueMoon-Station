@@ -187,6 +187,7 @@ export const ForgeWasher = () => {
     points = 0,
     message,
     water = 0,
+    beer = 0,
     water_max = 0,
     purity = 0,
     max_purity = 2,
@@ -207,7 +208,8 @@ export const ForgeWasher = () => {
     dragStartHandler(event);
   };
 
-  const waterPct = water_max ? Math.max(0, Math.min(100, (water / water_max) * 100)) : 0;
+  const liquid = water + beer;
+  const liquidPct = water_max ? Math.max(0, Math.min(100, (liquid / water_max) * 100)) : 0;
   const purityStars = '◆'.repeat(Math.max(0, Math.min(max_purity, purity)));
   const allClean = ingots.length > 0 && ingots.every((ingot: any) => ingot.purity >= max_purity);
 
@@ -237,14 +239,14 @@ export const ForgeWasher = () => {
                   <small> / 20</small>
                 </b>
               </i>
-              <i>
-                <span>ВОДА</span>
+              <i title={`Вода: ${Math.round(water)} · Пиво: ${Math.round(beer)}`}>
+                <span>ЖИДКОСТЬ</span>
                 <b>
-                  {water}
+                  {Math.round(liquid)}
                   <small> / {water_max}</small>
                 </b>
                 <em>
-                  <u style={{ width: `${waterPct}%` }} />
+                  <u style={{ width: `${liquidPct}%` }} />
                 </em>
               </i>
               <i>
@@ -325,7 +327,7 @@ export const ForgeWasher = () => {
                   <div className="ForgeWasher__guide">
                     <ol>
                       <li>Загрузите слитки и залейте воду.</li>
-                      <li>Запустите ванну и качайте воду.</li>
+                      <li>Запустите ванну и качайте насос.</li>
                       <li>Держите давление в зелёной зоне, пока шкала очистки не заполнится.</li>
                       <li>5 ед. моющего средства ускоряют очистку на 25%.</li>
                     </ol>
@@ -362,7 +364,7 @@ export const ForgeWasher = () => {
                   icon="eject"
                   content="СНЯТЬ СЛИТКИ"
                   onClick={() => act('eject')}
-                  disabled={active || (!ingots.length && !water)}
+                  disabled={active || !ingots.length}
                 />
               </div>
             </aside>

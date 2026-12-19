@@ -1,6 +1,6 @@
 #define FORGE_WASH_VAT_BASE_VOLUME 600
 #define FORGE_WASH_VAT_MAX_INGOTS 3
-#define FORGE_WASH_VAT_WATER_PER_INGOT 20
+#define FORGE_WASH_VAT_LIQUID_PER_INGOT 20
 #define FORGE_WASH_VAT_CLEANER_COST 5
 #define FORGE_WASH_VAT_PUMP_COOLDOWN (0.2 SECONDS)
 
@@ -21,13 +21,17 @@
 	var/wash_progress = 0
 	var/wash_cleaner_active = FALSE
 	var/last_pump_at = 0
-	var/last_message = "Ванна пуста. Загрузите слитки и залейте воду."
+	var/last_message = "Ванна пуста. Загрузите слитки и залейте воду или пиво."
 
 /obj/machinery/forge_machine/wash_vat/Initialize(mapload)
 	. = ..()
 	if(reagents)
 		reagents.maximum_volume = FORGE_WASH_VAT_BASE_VOLUME + part_capacity
 	last_ui_update = world.time
+	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = list(
+		INTENT_HELP = "Открыть панель",
+		INTENT_GRAB = "Слить жидкость и выгрузить слитки",
+	))
 	update_appearance()
 
 /obj/machinery/forge_machine/wash_vat/RefreshParts()
@@ -54,8 +58,9 @@
 /obj/machinery/forge_machine/wash_vat/examine(mob/user)
 	. = ..()
 	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b> / [FORGE_WASH_VAT_MAX_INGOTS].")
-	. += span_notice("Вода: <b>[reagents ? round(reagents.get_reagent_amount(/datum/reagent/water)) : 0]</b> / [reagents ? reagents.maximum_volume : 0] ед.")
-	. += span_notice("Промывка требует воды и давления в зелёной зоне. Клик открывает панель ванны.")
+	. += span_notice("Жидкость: <b>[get_wash_liquid_amount()]</b> / [reagents ? reagents.maximum_volume : 0] ед. (вода: [get_wash_liquid_amount(/datum/reagent/water)], пиво: [get_wash_liquid_amount(/datum/reagent/consumable/ethanol/beer)]).")
+	. += span_notice("Для промывки подходит вода или пиво. Промывка требует давления в зелёной зоне.")
+	. += span_notice("Клик открывает панель ванны. Клик пустой рукой с интентом «Захват» сливает жидкость и выгружает слитки.")
 
 /obj/machinery/forge_machine/wash_vat/proc/get_forge_user_skill(mob/user)
 	if(!user?.mind)
@@ -80,8 +85,48 @@
 		"cleaner" = use_cleaner,
 	)
 
-/obj/machinery/forge_machine/wash_vat/proc/get_water_cost()
-	return loaded_ingots.len * FORGE_WASH_VAT_WATER_PER_INGOT
+/obj/machinery/forge_machine/wash_vat/proc/is_wash_liquid(datum/reagent/reagent)
+	if(!reagent)
+		return FALSE
+	return istype(reagent, /datum/reagent/water) || istype(reagent, /datum/reagent/consumable/ethanol/beer)
+
+/obj/machinery/forge_machine/wash_vat/proc/is_allowed_vat_reagent(datum/reagent/reagent)
+	if(!reagent)
+		return FALSE
+	return is_wash_liquid(reagent) || istype(reagent, /datum/reagent/space_cleaner)
+
+/obj/machinery/forge_machine/wash_vat/proc/get_wash_liquid_amount(reagent_filter = null)
+	if(!reagents)
+		return 0
+	var/amount = 0
+	for(var/datum/reagent/reagent as anything in reagents.reagent_list)
+		if(!is_wash_liquid(reagent))
+			continue
+		if(reagent_filter && !istype(reagent, reagent_filter))
+			continue
+		amount += reagent.volume
+	return round(amount, 0.1)
+
+/obj/machinery/forge_machine/wash_vat/proc/consume_wash_liquid(amount)
+	if(!reagents || amount <= 0)
+		return 0
+	var/remaining = amount
+	var/removed = 0
+	for(var/datum/reagent/reagent as anything in reagents.reagent_list.Copy())
+		if(remaining <= 0)
+			break
+		if(!is_wash_liquid(reagent))
+			continue
+		var/take = min(remaining, reagent.volume)
+		if(take <= 0)
+			continue
+		reagents.remove_reagent(reagent.type, take)
+		remaining -= take
+		removed += take
+	return removed
+
+/obj/machinery/forge_machine/wash_vat/proc/get_wash_liquid_cost()
+	return loaded_ingots.len * FORGE_WASH_VAT_LIQUID_PER_INGOT
 
 /obj/machinery/forge_machine/wash_vat/proc/get_loaded_purity()
 	if(!loaded_ingots.len)
@@ -109,8 +154,8 @@
 	if(!loaded_ingots.len)
 		last_message = "Сначала загрузите слитки в ванну."
 		return FALSE
-	if(!reagents || !reagents.has_reagent(/datum/reagent/water, get_water_cost()))
-		last_message = "Недостаточно воды: нужно [get_water_cost()] ед."
+	if(get_wash_liquid_amount() < get_wash_liquid_cost())
+		last_message = "Недостаточно воды или пива: нужно [get_wash_liquid_cost()] ед."
 		return FALSE
 	var/purity_total = 0
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
@@ -138,8 +183,8 @@
 /obj/machinery/forge_machine/wash_vat/insert_item(obj/item/I, mob/user)
 	if(I.reagents?.total_volume)
 		for(var/datum/reagent/reagent as anything in I.reagents.reagent_list)
-			if(!istype(reagent, /datum/reagent/water) && !istype(reagent, /datum/reagent/space_cleaner))
-				to_chat(user, span_warning("В ванну можно заливать только воду и моющее средство."))
+			if(!is_allowed_vat_reagent(reagent))
+				to_chat(user, span_warning("В ванну можно заливать только воду, пиво и моющее средство."))
 				return TRUE
 	return ..()
 
@@ -155,6 +200,9 @@
 	return ..()
 
 /obj/machinery/forge_machine/wash_vat/attack_hand(mob/user)
+	if(user?.a_intent == INTENT_GRAB)
+		eject_ingots(user, TRUE)
+		return TRUE
 	ui_interact(user)
 	return TRUE
 
@@ -164,18 +212,37 @@
 	eject_ingots(user)
 	return TRUE
 
-/obj/machinery/forge_machine/wash_vat/proc/eject_ingots(mob/user)
+/obj/machinery/forge_machine/wash_vat/proc/eject_ingots(mob/user, drain_reagents = FALSE)
 	if(wash_active)
-		to_chat(user, span_warning("Нельзя выгрузить слитки во время промывки."))
+		if(user)
+			to_chat(user, span_warning(drain_reagents ? "Нельзя слить жидкость во время промывки." : "Нельзя выгрузить слитки во время промывки."))
 		return
+	if(!loaded_ingots.len && !(drain_reagents && reagents?.total_volume))
+		last_message = drain_reagents ? "В ванне нет жидкости и слитков." : "В ванне нет слитков."
+		if(user)
+			to_chat(user, span_warning(last_message))
+		SStgui.update_uis(src)
+		return
+	var/ejected_ingots = loaded_ingots.len
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		if(user && user.put_in_hands(ingot))
 			continue
 		ingot.forceMove(get_turf(src) || src)
 	loaded_ingots.Cut()
-	if(reagents?.total_volume)
+	var/had_liquid = reagents?.total_volume
+	if(drain_reagents && had_liquid)
 		reagents.clear_reagents()
-	last_message = "Слитки и жидкость выгружены из ванны."
+	if(drain_reagents)
+		if(ejected_ingots && had_liquid)
+			last_message = "Слитки выгружены, жидкость слита из ванны."
+		else if(ejected_ingots)
+			last_message = "Слитки выгружены из ванны."
+		else
+			last_message = "Жидкость слита из ванны."
+	else
+		last_message = "Слитки выгружены из ванны. Жидкость осталась в ванне."
+	if(user)
+		to_chat(user, span_notice(last_message))
 	SStgui.update_uis(src)
 
 /obj/machinery/forge_machine/wash_vat/proc/start_wash(mob/user)
@@ -187,7 +254,7 @@
 		return FALSE
 	var/list/stats = get_wash_stats(user)
 	var/used_cleaner = stats["cleaner"]
-	reagents.remove_reagent(/datum/reagent/water, get_water_cost())
+	consume_wash_liquid(get_wash_liquid_cost())
 	if(used_cleaner)
 		reagents.remove_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	operator = user
@@ -198,7 +265,7 @@
 	last_pump_at = 0
 	wash_target_min = clamp(stats["center"] - stats["half_width"], 0, 100)
 	wash_target_max = clamp(stats["center"] + stats["half_width"], 0, 100)
-	last_message = "Промывка началась. Качайте воду и держите давление в зелёной зоне."
+	last_message = "Промывка началась. Качайте насос и держите давление в зелёной зоне."
 	if(used_cleaner)
 		last_message += " Моющее средство ускоряет очистку."
 	use_power = ACTIVE_POWER_USE
@@ -289,9 +356,10 @@
 	var/datum/forge_codex/forge_codex = get_forge_codex(user)
 	.["points"] = forge_codex ? forge_codex.forge_points : 0
 	.["message"] = last_message
-	.["water"] = reagents ? round(reagents.get_reagent_amount(/datum/reagent/water)) : 0
+	.["water"] = get_wash_liquid_amount(/datum/reagent/water)
+	.["beer"] = get_wash_liquid_amount(/datum/reagent/consumable/ethanol/beer)
 	.["water_max"] = reagents ? reagents.maximum_volume : 0
-	.["water_cost"] = get_water_cost()
+	.["liquid_cost"] = get_wash_liquid_cost()
 	.["cleaner"] = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	.["purity"] = get_loaded_purity()
 	.["max_purity"] = FORGE_PURITY_MAX
