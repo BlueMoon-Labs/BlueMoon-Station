@@ -22,7 +22,8 @@
 
 /obj/item/light_cycle_baton/examine(mob/user)
 	. = ..()
-	. += span_notice("В инвентаре нажмите <b>Ctrl</b> и щёлкните по жезлу, чтобы [glow_enabled ? "выключить" : "включить"] подсветку. <b>Alt-клик</b> меняет цвет полос жезла и светоцикла.")
+	. += span_notice("<b>Ctrl-клик</b>, чтобы [glow_enabled ? "выключить" : "включить"] подсветку.")
+	. += span_notice("<b>Alt-клик</b> для смены цвета полос жезла и светоцикла.")
 
 /obj/item/light_cycle_baton/proc/can_configure(mob/user)
 	return isliving(user) && user.client && get_atom_on_turf(src, /mob) == user && user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE)
