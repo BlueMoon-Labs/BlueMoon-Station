@@ -40,6 +40,8 @@
 
 // sound_toggles
 #define SOUND_BUTTONS               (1<<0)
+// Не переносить в toggles: DM хранит числа в 32-битном float, бит 24 срезает младшие флаги.
+#define SOUND_TTS					(1<<1) // синтез речи (TTS), например голос Поли
 
 // mentor_toggles
 #define SOUND_MENTORHELP			(1<<0)

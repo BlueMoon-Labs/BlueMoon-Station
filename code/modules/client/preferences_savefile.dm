@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	93
+#define SAVEFILE_VERSION_MAX	95
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -188,6 +188,20 @@
 
 	if(current_version < 93 && isnull(show_in_who))
 		show_in_who = TRUE
+
+	if(current_version < 94)
+		// Миграция старой версии: TTS включён по умолчанию, но флаг живёт в sound_toggles.
+		sound_toggles |= SOUND_TTS
+
+	if(current_version < 95)
+		// SOUND_TTS ранее ошибочно жил в toggles как 1<<24; это переполняло 24-битную мантиссу DM float.
+		// Переносим выбор игрока в sound_toggles и снимаем старый бит из toggles.
+		var/legacy_tts_enabled = current_version < 94 || !!(toggles & 16777216)
+		if(legacy_tts_enabled)
+			sound_toggles |= SOUND_TTS
+		else
+			sound_toggles &= ~SOUND_TTS
+		toggles &= ~16777216
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -694,6 +708,7 @@
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
 	READ_PLAYER_SAVE(S, document, "be_special", be_special)
+	READ_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	var/ghost_antag_preferences_initialized
 	READ_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", ghost_antag_preferences_initialized)
 	READ_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
@@ -754,6 +769,7 @@
 	READ_PLAYER_SAVE(S, document, "sound_volume_fax", sound_volume_fax)
 	READ_PLAYER_SAVE(S, document, "mentor_toggles", mentor_toggles)
 	READ_PLAYER_SAVE(S, document, "parallax", parallax)
+	READ_PLAYER_SAVE(S, document, "blink_display", blink_display)
 	READ_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
 	READ_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	READ_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
@@ -941,6 +957,7 @@
 	mentor_toggles = sanitize_integer(mentor_toggles, 0, 16777215, initial(mentor_toggles))
 	preferred_chaos_level = sanitize_integer(preferred_chaos_level, 0, 3, 2)
 	parallax = sanitize_integer(parallax, PARALLAX_DISABLE, PARALLAX_INSANE, null)
+	blink_display = sanitize_integer(blink_display, FALSE, TRUE, TRUE)
 	ambientocclusion = sanitize_integer(ambientocclusion, 0, 1, initial(ambientocclusion))
 	ash_storm_particles = sanitize_integer(ash_storm_particles, FALSE, TRUE, initial(ash_storm_particles))
 	lighting_blur = sanitize_integer(lighting_blur, LIGHTING_BLUR_MIN, LIGHTING_BLUR_MAX, LIGHTING_BLUR_DEFAULT)
@@ -973,6 +990,22 @@
 	ghost_others = sanitize_inlist(ghost_others, GLOB.ghost_others_options, GHOST_OTHERS_DEFAULT_OPTION)
 	menuoptions = SANITIZE_LIST(menuoptions)
 	be_special = SANITIZE_LIST(be_special)
+	// Поэтапные выключения: только известные роли и этапы, без дублей и пустых
+	// списков. У старых сейвов поля ещё нет - тогда роль включена на всех этапах.
+	be_special_stage_disabled = SANITIZE_LIST(be_special_stage_disabled)
+	for(var/disabled_role in be_special_stage_disabled.Copy())
+		var/list/disabled_stages = be_special_stage_disabled[disabled_role]
+		if(!(disabled_role in GLOB.special_roles) || !islist(disabled_stages))
+			be_special_stage_disabled -= disabled_role
+			continue
+		var/list/valid_stages = list()
+		for(var/disabled_stage in disabled_stages)
+			if(disabled_stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN) && !(disabled_stage in valid_stages))
+				valid_stages += disabled_stage
+		if(length(valid_stages))
+			be_special_stage_disabled[disabled_role] = valid_stages
+		else
+			be_special_stage_disabled -= disabled_role
 	if(!ghost_antag_preferences_initialized)
 		// Keep old accounts eligible for the same ghost polls on their first load.
 		if(ROLE_ALIEN in be_special)
@@ -1467,6 +1500,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Одиночный путь кладёт в буфер уже санитизированный список - пишем тем же видом.
 	WRITE_PLAYER_SAVE(S, document, "action_buttons_screen_locs", sanitize_action_button_positions(action_buttons_screen_locs))
 	WRITE_PLAYER_SAVE(S, document, "be_special", be_special)
+	WRITE_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	WRITE_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", TRUE)
 	WRITE_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "default_slot", default_slot)
@@ -1517,6 +1551,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_fax", sound_volume_fax)
 	WRITE_PLAYER_SAVE(S, document, "mentor_toggles", mentor_toggles)
 	WRITE_PLAYER_SAVE(S, document, "parallax", parallax)
+	WRITE_PLAYER_SAVE(S, document, "blink_display", blink_display)
 	WRITE_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
 	WRITE_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	WRITE_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
@@ -1879,6 +1914,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "eye_type", eye_type)
 	READ_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	READ_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
+	READ_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
+	READ_PLAYER_SAVE(S, document, "blink_style", blink_style)
+	READ_PLAYER_SAVE(S, document, "blink_speed", blink_speed)
+	READ_PLAYER_SAVE(S, document, "eyelid_color", eyelid_color)
 	READ_PLAYER_SAVE(S, document, "use_custom_skin_tone", use_custom_skin_tone)
 	READ_PLAYER_SAVE(S, document, "skin_tone", skin_tone)
 	READ_PLAYER_SAVE(S, document, "hair_style_name", hair_style)
@@ -2363,6 +2402,13 @@ GLOBAL_VAR(player_save_migration_timer)
 		phobia_type = SStraumas.sanitize_phobia_type(phobia_type)
 	left_eye_color = sanitize_hexcolor(left_eye_color, 6, FALSE)
 	right_eye_color = sanitize_hexcolor(right_eye_color, 6, FALSE)
+	blink_enabled = sanitize_integer(blink_enabled, FALSE, TRUE, TRUE)
+	blink_style = sanitize_inlist(blink_style, GLOB.blink_styles, BLINK_STYLE_NORMAL)
+	blink_speed = sanitize_integer(blink_speed, BLINK_SPEED_MIN, BLINK_SPEED_MAX, BLINK_SPEED_NORMAL)
+	if(length(eyelid_color))
+		eyelid_color = sanitize_hexcolor(eyelid_color, 6, FALSE)
+	else
+		eyelid_color = ""
 
 	var/static/allow_custom_skintones
 	if(isnull(allow_custom_skintones))
@@ -2882,6 +2928,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
 	WRITE_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
+	WRITE_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
+	WRITE_PLAYER_SAVE(S, document, "blink_style", blink_style)
+	WRITE_PLAYER_SAVE(S, document, "blink_speed", blink_speed)
+	WRITE_PLAYER_SAVE(S, document, "eyelid_color", eyelid_color)
 	WRITE_PLAYER_SAVE(S, document, "use_custom_skin_tone", use_custom_skin_tone)
 	WRITE_PLAYER_SAVE(S, document, "pda_ringtone", pda_ringtone)
 	WRITE_PLAYER_SAVE(S, document, "pda_theme", pda_theme)

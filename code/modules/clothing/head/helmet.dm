@@ -501,7 +501,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 	actions_types = list(/datum/action/item_action/toggle)
 	can_toggle = TRUE
 	active_sound = 'sound/machines/closet_open.ogg'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	mutantrace_variation = STYLE_MUZZLE
 	unique_reskin = list(
 		"Black Variant" = list(
 			RESKIN_ICON_STATE = "altyn_black"

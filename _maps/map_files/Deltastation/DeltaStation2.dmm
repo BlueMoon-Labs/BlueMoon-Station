@@ -18642,7 +18642,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark/textured/edge,
+/turf/open/floor/plasteel/dark/smooth/edge,
 /area/station/cargo/bitrunning)
 "cFV" = (
 /obj/machinery/airalarm{
@@ -20783,7 +20783,7 @@
 	circuit = /obj/item/circuitboard/machine/quantum_server/upgraded
 	},
 /obj/effect/turf_decal/box/yellow,
-/turf/open/floor/plasteel/dark/textured/large,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/station/cargo/bitrunning)
 "cRC" = (
 /obj/effect/decal/cleanable/dirt,
@@ -22728,7 +22728,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 9
 	},
-/turf/open/floor/plasteel/dark/textured/corner,
+/turf/open/floor/plasteel/dark/smooth/corner,
 /area/station/cargo/bitrunning)
 "cZF" = (
 /obj/machinery/light{
@@ -40615,7 +40615,7 @@
 /obj/machinery/computer/order_console/bitrunning{
 	connectable = 0
 	},
-/turf/open/floor/plasteel/dark/textured/large,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/station/cargo/bitrunning)
 "fea" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -43400,7 +43400,7 @@
 /obj/machinery/camera/autoname{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark/textured/corner{
+/turf/open/floor/plasteel/dark/smooth/corner{
 	dir = 8
 	},
 /area/station/cargo/bitrunning)
@@ -62958,7 +62958,7 @@
 /area/service/electronic_marketing_den)
 "jTD" = (
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark/textured/edge{
+/turf/open/floor/plasteel/dark/smooth/edge{
 	dir = 1
 	},
 /area/station/cargo/bitrunning)
@@ -69919,7 +69919,7 @@
 	pixel_y = 5;
 	pixel_x = 2
 	},
-/turf/open/floor/plasteel/dark/textured/large,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/station/cargo/bitrunning)
 "ltD" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -74794,7 +74794,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark/textured/edge,
+/turf/open/floor/plasteel/dark/smooth/edge,
 /area/station/cargo/bitrunning)
 "mrI" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -95229,7 +95229,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 10
 	},
-/turf/open/floor/plasteel/dark/textured/corner{
+/turf/open/floor/plasteel/dark/smooth/corner{
 	dir = 4
 	},
 /area/station/cargo/bitrunning)
@@ -96066,7 +96066,7 @@
 /obj/machinery/byteforge{
 	circuit = /obj/item/circuitboard/machine/byteforge/upgraded
 	},
-/turf/open/floor/plasteel/dark/textured/large,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/station/cargo/bitrunning)
 "qRS" = (
 /obj/machinery/door/airlock/maintenance_hatch/abandoned{
@@ -105667,7 +105667,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark/textured/edge,
+/turf/open/floor/plasteel/dark/smooth/edge,
 /area/station/cargo/bitrunning)
 "sPM" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -112032,7 +112032,7 @@
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/plasteel/dark/textured/corner{
+/turf/open/floor/plasteel/dark/smooth/corner{
 	dir = 1
 	},
 /area/station/cargo/bitrunning)
@@ -123035,7 +123035,7 @@
 	connectable = 0
 	},
 /obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/dark/textured/large,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/station/cargo/bitrunning)
 "wvC" = (
 /obj/machinery/door/airlock/maintenance_hatch{
@@ -127144,7 +127144,7 @@
 "xtz" = (
 /obj/effect/turf_decal/caution,
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark/textured/edge{
+/turf/open/floor/plasteel/dark/smooth/edge{
 	dir = 1
 	},
 /area/station/cargo/bitrunning)

@@ -62,6 +62,9 @@
 
 /mob/living/simple_animal/hostile/asteroid/fugu/Aggro()
 	..()
+	// пацифицированная фугу не раздувается и урона не набирает
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return
 	E.Activate()
 
 /datum/action/innate/fugu

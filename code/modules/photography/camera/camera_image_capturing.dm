@@ -27,9 +27,12 @@
 	var/pixel_left
 	var/pixel_bottom
 	var/render_plane
+	var/list/immersion
 
 /datum/camera_frame_entry/New(atom/subject, tile_left, tile_bottom, image/attached_visual)
 	visual = attached_visual || subject.appearance
+	if(!attached_visual && subject.get_filter(IMMERSE_MASK_FILTER))
+		immersion = subject.filter_data[IMMERSE_MASK_FILTER]
 	pixel_left = tile_left + subject.pixel_x + subject.pixel_w
 	pixel_bottom = tile_bottom + subject.pixel_y + subject.pixel_z
 	if(ismovable(subject))
@@ -56,11 +59,31 @@
 				light_mask.MapColors(arglist(light_color))
 			rendered["icon"] = light_mask
 		else
-			rendered["icon"] = getFlatIcon(visual, no_anim = TRUE, icon_offsets = rendered, photo_transform = GLOBAL_PROC_REF(transform_camera_icon))
+			rendered["icon"] = getFlatIcon(visual, no_anim = TRUE, icon_offsets = rendered, photo_transform = GLOBAL_PROC_REF(transform_camera_icon), photo_immersion = immersion)
 		flat_icon_cache[appearance_key] = rendered
 	var/icon/flattened = rendered["icon"]
 	if(flattened)
 		frame.blend_camera_layer(flattened, blend_mode, pixel_left - rendered["x"], pixel_bottom - rendered["y"])
+
+// Центр фильтра привязан к базовой иконке. Поля от хвоста и других слоёв смещают её внутри снимка.
+/icon/proc/apply_camera_immersion(list/immersion, list/offsets, pivot_x, pivot_y, matrix/layer_pose, pixel_scale, photo_transform)
+	var/icon/mask = icon(immersion["icon"], "", SOUTH, 1)
+	var/left = round(pivot_x - mask.Width() / 2)
+	var/bottom = round(pivot_y - mask.Height() / 2) + immersion["y"]
+	if(layer_pose)
+		// При RESET_TRANSFORM камера уже применила матрицу к отдельным слоям.
+		var/list/mask_offsets = list("x" = -left, "y" = -bottom)
+		mask = call(photo_transform)(mask, layer_pose, mask_offsets, pivot_x, pivot_y, pixel_scale)
+		if(!mask)
+			return
+		left = -mask_offsets["x"]
+		bottom = -mask_offsets["y"]
+	var/x = left + offsets["x"]
+	var/y = bottom + offsets["y"]
+	mask.Crop(1 - x, 1 - y, Width() - x, Height() - y)
+	if(immersion["flags"] & MASK_INVERSE)
+		mask.invert_immersion_alpha()
+	Blend(mask, ICON_MULTIPLY)
 
 /proc/cmp_camera_frame_entry(datum/camera_frame_entry/left, datum/camera_frame_entry/right)
 	if(left.render_plane != right.render_plane)

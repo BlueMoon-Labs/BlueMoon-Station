@@ -1306,6 +1306,12 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
+"ano" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
+	},
+/turf/open/floor/engine,
+/area/science/xenobiology)
 "anp" = (
 /obj/item/clipboard,
 /obj/item/cartridge/quartermaster,
@@ -45094,11 +45100,11 @@
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 4
 	},
+/obj/structure/fans/tiny,
 /obj/machinery/door/airlock/external{
 	name = "Supply Dock Airlock";
-	req_access_txt = "31"
+	req_one_access_txt = "31;84"
 	},
-/obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/cargo/storage)
 "gJi" = (
@@ -63643,7 +63649,7 @@
 	},
 /obj/machinery/door/airlock/external{
 	name = "Supply Dock Airlock";
-	req_access_txt = "31"
+	req_one_access_txt = "31;84"
 	},
 /turf/open/floor/plating,
 /area/cargo/storage)
@@ -134026,7 +134032,7 @@ oPz
 bPJ
 bDb
 bEm
-apb
+ano
 bRU
 bDb
 bEm

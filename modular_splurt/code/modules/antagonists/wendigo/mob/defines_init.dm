@@ -21,6 +21,22 @@
 	var/fake_breast_size = 5	//She doesn't actually have the organ, but we cache her breast size for rp reasons
 	var/fake_penis_size = 8
 
+	// Гениталии по умолчанию: раньше has_*() были захардкожены в TRUE,
+	// а has_vagina() вообще не переопределялся и всегда был FALSE.
+	// Теперь значения живут в vars и меняются вербом switch_gender.
+	has_penis = TRUE
+	has_balls = TRUE
+	has_vagina = TRUE
+	has_breasts = TRUE
+	has_butt = TRUE
+
+	// Как у прочих хищников (simplemob_vore_values): без этих флагов
+	// init_vore()/_copy_from_prefs может оставить моба без возможности вора.
+	vore_flags = DEVOURABLE | DIGESTABLE | FEEDING
+
+	// Вендиго растворяется в тени, как простой вендиго
+	var/shadow_hidden = FALSE
+
 	//Equipment slots
 	var/obj/item/wear_suit = null
 	var/obj/item/w_uniform = null
@@ -41,6 +57,8 @@
 /mob/living/carbon/wendigo/man
 	icon_state = "werefox"
 	gender = MALE
+	has_vagina = FALSE
+	has_breasts = FALSE
 
 /mob/living/carbon/wendigo/Initialize()
 	/*		//TODO: Uncomment when objectives + forest get finished
@@ -81,8 +99,31 @@
 	add_verb(src, /mob/living/proc/mob_sleep)
 	add_verb(src, /mob/living/proc/lay_down)
 	. = ..()
+	// Механики простого вендиго (/mob/living/simple_animal/wendigo):
+	// заклинания Карен, теневая невидимость и панель вора.
+	AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision/qareen(null))
+	AddSpell(new /obj/effect/proc_holder/spell/targeted/telepathy/qareen(null))
+	START_PROCESSING(SSobj, src)
+	// Хук living_new обычно выдаёт панель, но страхуемся явно: у женской
+	// вендиго панели не было, а дубликат в verbs нам не нужен.
+	if(!(/mob/living/proc/insidePanel in verbs))
+		add_verb(src, /mob/living/proc/insidePanel)
+
+// Теневая невидимость, как у простого вендиго
+/mob/living/carbon/wendigo/process(delta_time)
+	var/turf/T = get_turf(src)
+	if(!istype(T))
+		return
+	var/light_amount = T.get_lumcount()
+	if(light_amount < 0.3 && !shadow_hidden)
+		shadow_hidden = TRUE
+		animate(src, alpha = 0, time = 10)
+	else if(light_amount >= 0.3 && shadow_hidden)
+		shadow_hidden = FALSE
+		animate(src, alpha = 255, time = 30)
 
 /mob/living/carbon/wendigo/Destroy()
+	STOP_PROCESSING(SSobj, src)
 	QDEL_NULL(physiology)
 	slaves.Cut()
 	return ..()

@@ -564,7 +564,7 @@
 
 /datum/dynamic_ruleset/roundstart/cultwar/has_required_antag_preference(client/candidate_client)
 	// Подходит и оптик под культ, и под Ратвара - правило выдаёт роли обоих типов.
-	if(HAS_ANTAG_PREF(candidate_client, ROLE_CULTIST) || HAS_ANTAG_PREF(candidate_client, ROLE_SERVANT_OF_RATVAR))
+	if(candidate_client.prefs.has_antag_preference(ROLE_CULTIST, ANTAG_STAGE_ROUNDSTART) || candidate_client.prefs.has_antag_preference(ROLE_SERVANT_OF_RATVAR, ANTAG_STAGE_ROUNDSTART))
 		return TRUE
 	return ..()
 

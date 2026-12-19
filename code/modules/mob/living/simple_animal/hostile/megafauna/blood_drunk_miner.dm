@@ -29,6 +29,7 @@ Difficulty: Medium
 	speak_emote = list("roars")
 	speed = 1
 	move_to_delay = 2
+	aggro_vision_range = 50
 	projectiletype = /obj/item/projectile/kinetic/miner
 	projectilesound = 'sound/weapons/kenetic_accel.ogg'
 	ranged = TRUE

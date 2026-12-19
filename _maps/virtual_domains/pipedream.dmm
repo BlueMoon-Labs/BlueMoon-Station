@@ -1,4 +1,25 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/structure/table/reinforced,
+/obj/item/gun/ballistic/shotgun/lethal,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/gun/ballistic/automatic/pistol,
+/obj/item/ammo_box/magazine/m10mm,
+/obj/item/ammo_box/magazine/m10mm,
+/obj/item/storage/belt/security/full,
+/obj/item/clothing/suit/armor/vest,
+/obj/item/clothing/head/helmet,
+/turf/template_noop,
+/area/virtual_domain/safehouse)
+"ab" = (
+/obj/machinery/button/door{
+	id = "factorylockdown";
+	name = "Factory Lockdown";
+	pixel_y = 26
+	},
+/turf/open/floor/plating,
+/area/virtual_domain)
 "af" = (
 /obj/structure/chair/plastic{
 	dir = 4
@@ -50,8 +71,7 @@
 "bx" = (
 /obj/structure/frame/computer,
 /obj/item/shard,
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "bA" = (
 /obj/structure/chair/plastic,
@@ -274,9 +294,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/virtual_domain)
-"iz" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "iI" = (
 /obj/effect/turf_decal/trimline/yellow/corner{
 	dir = 8
@@ -322,12 +339,6 @@
 /obj/effect/decal/cleanable/generic,
 /turf/open/floor/plating,
 /area/virtual_domain)
-"kh" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plasteel,
-/area/virtual_domain)
 "ki" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/bitrunning/cache_spawn,
@@ -348,9 +359,6 @@
 	dir = 4;
 	id = "factorylockdown"
 	},
-/turf/open/floor/plating,
-/area/virtual_domain)
-"kU" = (
 /turf/open/floor/plating,
 /area/virtual_domain)
 "lp" = (
@@ -379,9 +387,6 @@
 /obj/machinery/door/airlock/glass,
 /turf/open/floor/plasteel,
 /area/virtual_domain)
-"lI" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "lN" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel,
@@ -390,9 +395,6 @@
 /obj/structure/disposalpipe/sorting{
 	dir = 8
 	},
-/turf/open/floor/plating,
-/area/virtual_domain)
-"mh" = (
 /turf/open/floor/plating,
 /area/virtual_domain)
 "mu" = (
@@ -421,12 +423,6 @@
 	},
 /obj/structure/sign/poster/official/safety_internals/directional/south,
 /turf/open/floor/plasteel,
-/area/virtual_domain)
-"nz" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plating,
 /area/virtual_domain)
 "nD" = (
 /obj/structure/disposalpipe/trunk/multiz,
@@ -458,17 +454,11 @@
 /obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/plating,
 /area/virtual_domain)
-"oX" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "pa" = (
 /obj/machinery/light/small/red/dim{
 	dir = 1
 	},
 /turf/open/floor/carpet/orange,
-/area/virtual_domain)
-"pb" = (
-/turf/open/floor/plating,
 /area/virtual_domain)
 "pf" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -484,18 +474,12 @@
 /obj/effect/spawner/lootdrop/crate_spawner,
 /turf/open/floor/plasteel,
 /area/virtual_domain)
-"pv" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "pI" = (
 /obj/effect/turf_decal/tile/yellow/fourcorners,
 /obj/machinery/light/small/red/dim{
 	dir = 4
 	},
 /turf/open/floor/plasteel,
-/area/virtual_domain)
-"pJ" = (
-/turf/open/floor/plating,
 /area/virtual_domain)
 "qc" = (
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{
@@ -514,6 +498,11 @@
 "qK" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/sign/warning/secure_area/directional/north,
+/obj/machinery/button/door{
+	id = "factorylockdown";
+	name = "Factory Lockdown";
+	pixel_y = 26
+	},
 /turf/open/floor/plating,
 /area/virtual_domain)
 "qN" = (
@@ -580,10 +569,6 @@
 "rO" = (
 /turf/closed/mineral,
 /area/virtual_domain)
-"sn" = (
-/turf/open/floor/carpet/blue{
-	},
-/area/virtual_domain)
 "sB" = (
 /obj/machinery/light/broken{
 	dir = 8
@@ -625,8 +610,7 @@
 /area/virtual_domain)
 "ud" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "uk" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -656,13 +640,6 @@
 "uF" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating,
-/area/virtual_domain)
-"uP" = (
-/turf/open/floor/carpet/blue{
-	},
-/area/virtual_domain)
-"uU" = (
 /turf/open/floor/plating,
 /area/virtual_domain)
 "vb" = (
@@ -697,9 +674,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/virtual_domain)
-"vU" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain)
 "wg" = (
 /obj/machinery/light/small/red/dim{
 	dir = 4
@@ -710,8 +684,7 @@
 /area/virtual_domain)
 "wh" = (
 /obj/structure/table/wood,
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "wl" = (
 /obj/item/shard,
@@ -730,8 +703,7 @@
 	name = "Cargo Bay Lockdown";
 	id = "factorylockdown"
 	},
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "ws" = (
 /obj/effect/turf_decal/trimline/yellow/corner{
@@ -896,9 +868,6 @@
 /obj/item/ammo_casing/shotgun/buckshot,
 /turf/open/floor/plasteel,
 /area/virtual_domain)
-"Bh" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "Bx" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
@@ -906,9 +875,6 @@
 	desc = "No longer cooks and boils stuff."
 	},
 /turf/open/floor/plasteel,
-/area/virtual_domain)
-"BA" = (
-/turf/open/floor/plating,
 /area/virtual_domain)
 "BI" = (
 /obj/machinery/door/airlock/command/glass{
@@ -959,14 +925,7 @@
 /obj/structure/chair/office{
 	dir = 8
 	},
-/turf/open/floor/carpet/blue{
-	},
-/area/virtual_domain)
-"CA" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plating,
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "CQ" = (
 /obj/effect/spawner/lootdrop/trashbin,
@@ -1004,8 +963,7 @@
 /area/virtual_domain)
 "Ex" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "Ez" = (
 /obj/structure/flora/rock,
@@ -1057,22 +1015,11 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/grass,
 /area/virtual_domain)
-"FK" = (
-/turf/open/floor/plasteel,
-/area/virtual_domain)
-"FP" = (
-/turf/open/floor/carpet/blue{
-	},
-/area/virtual_domain)
 "Gb" = (
 /obj/effect/turf_decal/stripes{
 	dir = 4
 	},
 /turf/open/floor/plasteel,
-/area/virtual_domain)
-"Ge" = (
-/turf/open/floor/carpet/blue{
-	},
 /area/virtual_domain)
 "Gh" = (
 /obj/machinery/door/airlock/maintenance,
@@ -1119,9 +1066,6 @@
 /area/virtual_domain)
 "Hn" = (
 /turf/open/floor/plasteel/cafeteria,
-/area/virtual_domain)
-"HI" = (
-/turf/open/floor/plating,
 /area/virtual_domain)
 "Ib" = (
 /obj/structure/chair/sofa/corp/left{
@@ -1197,18 +1141,10 @@
 /obj/effect/spawner/lootdrop/trashbin,
 /turf/open/chasm,
 /area/virtual_domain)
-"Kb" = (
-/obj/effect/mob_spawn/human/corpse,
-/turf/open/floor/plating,
-/area/virtual_domain)
 "Kt" = (
 /obj/structure/disposalpipe/segment{
 	dir = 6
 	},
-/turf/open/floor/plating,
-/area/virtual_domain)
-"KO" = (
-/obj/machinery/light/small/red/dim,
 /turf/open/floor/plating,
 /area/virtual_domain)
 "KX" = (
@@ -1290,10 +1226,6 @@
 	dir = 8
 	},
 /turf/open/floor/plating,
-/area/virtual_domain)
-"MI" = (
-/turf/open/floor/carpet/blue{
-	},
 /area/virtual_domain)
 "MN" = (
 /obj/effect/turf_decal/tile/dark,
@@ -1578,9 +1510,6 @@
 	},
 /turf/open/floor/plating,
 /area/virtual_domain)
-"UO" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "UV" = (
 /obj/effect/turf_decal/trimline/yellow/line{
 	dir = 1
@@ -1624,10 +1553,6 @@
 "Vh" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/plasteel/cafeteria,
-/area/virtual_domain)
-"Vy" = (
-/obj/effect/mob_spawn/human/corpse,
-/turf/open/floor/plating,
 /area/virtual_domain)
 "VA" = (
 /obj/machinery/light/small/red/dim{
@@ -1761,9 +1686,6 @@
 /obj/item/gun/ballistic/revolver,
 /turf/open/floor/plating,
 /area/virtual_domain)
-"Yl" = (
-/turf/open/floor/plating,
-/area/virtual_domain)
 "Ym" = (
 /mob/living/simple_animal/pet/cat/space,
 /obj/structure/bed/dogbed{
@@ -1811,44 +1733,18 @@
 /turf/open/floor/plating,
 /area/virtual_domain)
 "Zg" = (
-/turf/open/floor/carpet/blue{
-	},
+/turf/open/floor/carpet/blue,
 /area/virtual_domain)
 "Zy" = (
 /obj/structure/table,
 /obj/item/flashlight/lantern,
 /turf/open/floor/plating,
 /area/virtual_domain)
-"ZI" = (
-/turf/open/floor/carpet/blue{
-	},
-/area/virtual_domain)
 "ZP" = (
 /obj/structure/railing,
 /turf/open/floor/plasteel/stairs/right{
 	dir = 8
 	},
-/area/virtual_domain)
-"aa" = (
-/obj/structure/table/reinforced,
-/obj/item/gun/ballistic/shotgun/lethal,
-/obj/item/ammo_box/shotgun/loaded/buckshot,
-/obj/item/ammo_box/shotgun/loaded/buckshot,
-/obj/item/gun/ballistic/automatic/pistol,
-/obj/item/ammo_box/magazine/m10mm,
-/obj/item/ammo_box/magazine/m10mm,
-/obj/item/storage/belt/security/full,
-/obj/item/clothing/suit/armor/vest,
-/obj/item/clothing/head/helmet,
-/turf/template_noop,
-/area/virtual_domain/safehouse)
-"ab" = (
-/obj/machinery/button/door{
-	id = "factorylockdown";
-	name = "Factory Lockdown";
-	pixel_y = 26
-	},
-/turf/open/floor/plating,
 /area/virtual_domain)
 
 (1,1,1) = {"
@@ -2137,7 +2033,7 @@ fK
 Hn
 lC
 hi
-FK
+hi
 eY
 eY
 rO
@@ -2174,8 +2070,8 @@ RJ
 eg
 jQ
 lW
-kU
-vU
+VJ
+hi
 lN
 eg
 RJ
@@ -2222,10 +2118,10 @@ yQ
 yQ
 RJ
 eg
-uU
+VJ
 gj
 lt
-pb
+VJ
 OR
 eg
 RJ
@@ -2274,19 +2170,19 @@ RJ
 eg
 ki
 gj
-kU
-kU
-kU
+VJ
+VJ
+VJ
 eg
 RJ
 eg
-kU
-kU
+VJ
+VJ
 nD
 nS
-kU
+VJ
 Qj
-FK
+hi
 nc
 eY
 aK
@@ -2375,13 +2271,13 @@ eg
 JE
 gj
 pi
-kU
+VJ
 VL
 eg
 eg
 eg
 VO
-kU
+VJ
 Fr
 jw
 qk
@@ -2431,11 +2327,11 @@ Qh
 mu
 Yz
 xl
-HI
-kU
-Bh
-Kb
-kU
+VJ
+VJ
+VJ
+Mi
+VJ
 hi
 CX
 eY
@@ -2463,12 +2359,12 @@ eg
 VA
 bA
 eg
-kU
+VJ
 sB
 WT
-mh
-kU
-pv
+VJ
+VJ
+VJ
 AP
 IZ
 Aw
@@ -2481,12 +2377,12 @@ xT
 hi
 tl
 IF
-kU
+VJ
 hi
 Yc
-kU
-kU
-vU
+VJ
+VJ
+hi
 lB
 XL
 eg
@@ -2508,10 +2404,10 @@ yQ
 yQ
 yQ
 RJ
-kU
-kU
+VJ
+VJ
 Zy
-kU
+VJ
 Gh
 Kt
 mu
@@ -2532,8 +2428,8 @@ mu
 Yz
 lW
 pi
-kU
-kU
+VJ
+VJ
 nL
 BW
 hi
@@ -2559,14 +2455,14 @@ RJ
 RJ
 RJ
 RJ
-kU
+VJ
 QP
-kU
+VJ
 eg
 qT
 Gb
 Uw
-iz
+VJ
 jS
 gj
 rJ
@@ -2578,14 +2474,14 @@ lN
 XO
 gj
 DE
-kU
+VJ
 tl
 qk
 mu
 mu
 xl
-kU
-oX
+VJ
+VJ
 hi
 cF
 cw
@@ -2617,7 +2513,7 @@ Xb
 yB
 eg
 eg
-kU
+VJ
 qk
 PH
 dA
@@ -2625,18 +2521,18 @@ Po
 Jn
 aw
 OJ
-CA
+gj
 QN
-kU
+VJ
 Uw
 tl
-kU
+VJ
 Mc
-kU
-kh
+VJ
+iw
 fj
-kU
-FK
+VJ
+hi
 CX
 eY
 eY
@@ -2664,7 +2560,7 @@ eg
 QW
 My
 Qy
-kU
+VJ
 po
 eg
 tr
@@ -2673,20 +2569,20 @@ tr
 eg
 eg
 eg
-kU
+VJ
 pi
-kU
-lI
+VJ
+VJ
 YF
 eg
 eg
 op
-kU
-BA
+VJ
+VJ
 iw
-kU
-kU
-FK
+VJ
+VJ
+hi
 rz
 eY
 aK
@@ -2732,10 +2628,10 @@ eg
 eg
 ab
 Zb
-kU
+VJ
 Yt
-kU
-UO
+VJ
+VJ
 hi
 CX
 eY
@@ -2765,7 +2661,7 @@ ve
 Tt
 Xo
 DE
-oX
+VJ
 eg
 Sl
 gV
@@ -2774,18 +2670,18 @@ eg
 uC
 eg
 qK
-mh
-kU
-kU
+VJ
+VJ
+VJ
 Qj
 VJ
 eg
-kU
-kU
-kU
+VJ
+VJ
+VJ
 gj
-kU
-kU
+VJ
+VJ
 hi
 Ok
 eY
@@ -2814,20 +2710,20 @@ tr
 uz
 Mh
 EJ
-kU
-kU
+VJ
+VJ
 mE
 Mu
-Yl
-pJ
+VJ
+VJ
 eg
 kn
-pb
-ab
+VJ
+VJ
 lt
-kU
+VJ
 Fa
-kU
+VJ
 YF
 eg
 eg
@@ -2861,7 +2757,7 @@ aK
 Av
 BN
 tr
-kU
+VJ
 ei
 WV
 pi
@@ -2913,7 +2809,7 @@ AU
 eg
 eg
 wg
-uU
+VJ
 lN
 uz
 eg
@@ -2923,11 +2819,11 @@ rG
 eg
 xT
 Uw
-kU
-kU
+VJ
+VJ
 On
 pi
-kU
+VJ
 rO
 eg
 wm
@@ -2967,7 +2863,7 @@ rO
 rO
 eY
 eY
-UO
+VJ
 jH
 Nu
 eg
@@ -3014,7 +2910,7 @@ rO
 RJ
 rO
 rO
-Vy
+Mi
 hi
 eY
 CX
@@ -3072,9 +2968,9 @@ hi
 dx
 pf
 UV
-sn
-uP
-Ge
+Zg
+Zg
+Zg
 vb
 eg
 RJ
@@ -3116,13 +3012,13 @@ eY
 Bd
 vL
 hi
-vU
+hi
 sW
 hi
 SR
 SU
 CX
-FP
+Zg
 wh
 Zg
 Nu
@@ -3215,14 +3111,14 @@ RJ
 eY
 NW
 UY
-KO
+YF
 eY
 fl
 jH
 Nu
 uk
 CX
-FP
+Zg
 wq
 Zg
 Nu
@@ -3272,8 +3168,8 @@ jH
 Nu
 pf
 Xw
-MI
-ZI
+Zg
+Zg
 Ex
 xE
 eg
@@ -3418,7 +3314,7 @@ yQ
 RJ
 eg
 Ok
-nz
+gj
 IK
 eg
 RJ

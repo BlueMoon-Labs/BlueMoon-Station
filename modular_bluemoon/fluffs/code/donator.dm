@@ -2160,6 +2160,19 @@
 	ckeywhitelist = list("freakowo")
 	handle_post_equip = TRUE
 
+// Одноразовые маяки пацифицированной фауны: существо ручное, без урона, без людей и боссов
+/datum/gear/donator/bm/fauna_space_summon_beacon
+	name = "Маяк призыва: фауна космоса (одноразовый)"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/space
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/fauna_lavaland_summon_beacon
+	name = "Маяк призыва: фауна Лавленда (одноразовый)"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/lavaland
+	ckeywhitelist = list("freakowo")
+
 /datum/gear/donator/bm/fire_blossom
 	name = "Fire blossom"
 	slot = ITEM_SLOT_HEAD
@@ -2941,4 +2954,11 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/toy/plush/bm/black_fox
 	ckeywhitelist = list("kigachan", "dagran")
+	donator_group_id = null
+
+/datum/gear/donator/bm/electric_whip
+	name = "electric whip"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/electric_whip
+	ckeywhitelist = list("shizalrp", "avencores")
 	donator_group_id = null

@@ -32,7 +32,6 @@
 	hardsuit_type = "clown"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/suit.dmi'
-	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/clown
 
 	//Helmet_SHIELDED
@@ -45,6 +44,7 @@
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/head_muzzled.dmi'
 	hardsuit_type = "clown"
+
 //Suit_SHIELDED
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi/clown
 	name = "HONK shielded hardsuit"

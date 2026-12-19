@@ -19,8 +19,12 @@
 		//чистим до конца: старые сейвы могли накопить дубли ключа
 		while(role in be_special)
 			be_special -= role
+		// Глобальное выключение снимает и поэтапные отметки: роль не включена.
+		be_special_stage_disabled -= role
 		return TRUE
 	be_special[role] = priority
+	// Глобальное включение включает роль на всех этапах.
+	be_special_stage_disabled -= role
 	return TRUE
 
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
@@ -55,6 +59,7 @@
 	.["sound_ship_ambience"] = !!(toggles & SOUND_SHIP_AMBIENCE)
 	.["sound_announcements"] = !!(toggles & SOUND_ANNOUNCEMENTS)
 	.["sound_bark"] = !!(toggles & SOUND_BARK)
+	.["sound_tts"] = !!(sound_toggles & SOUND_TTS)
 	.["sound_emote"] = !!(toggles & SOUND_EMOTE)
 	.["sound_prayers"] = !!(toggles & SOUND_PRAYERS)
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
@@ -84,6 +89,7 @@
 
 	// Graphics toggles
 	.["parallax"] = parallax
+	.["blink_display"] = blink_display
 	.["ambient_occlusion"] = ambientocclusion
 	.["ash_storm_particles"] = ash_storm_particles
 	.["multiz_parallax"] = multiz_parallax
@@ -346,6 +352,9 @@
 					toggles ^= SOUND_ANNOUNCEMENTS
 				if("sound_bark")
 					toggles ^= SOUND_BARK
+				if("sound_tts")
+					sound_toggles ^= SOUND_TTS
+					dirty_var = "sound_toggles"
 				if("sound_emote")
 					toggles ^= SOUND_EMOTE
 				if("sound_prayers")
@@ -382,6 +391,17 @@
 			var/flag = params["flag"]
 			var/dirty_var
 			switch(flag)
+				if("blink_display")
+					blink_display = !blink_display
+					dirty_var = "blink_display"
+					if(ishuman(user))
+						var/mob/living/carbon/human/human = user
+						var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+						if(eyes)
+							if(blink_display)
+								eyes.ensure_blinking(human)
+							else
+								eyes.stop_blinking()
 				if("ambient_occlusion")
 					ambientocclusion = !ambientocclusion
 					dirty_var = "ambientocclusion"

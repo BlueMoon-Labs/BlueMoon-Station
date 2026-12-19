@@ -168,6 +168,41 @@
 	slowdown = 2
 	baseturfs = /turf/open/floor/plating/beach/water
 
+	// Прозрачность маски погружения.
+	var/immerse_overlay_alpha = 180
+	// Состояние иконки маски погружения.
+	var/immerse_overlay = "immerse"
+	// Элемент погружения уже добавлен этому турфу.
+	var/immerse_added = FALSE
+
+/turf/open/floor/plating/beach/water/ComponentInitialize()
+	. = ..()
+	if(!immerse_added)
+		RegisterSignal(src, COMSIG_ATOM_CREATED, PROC_REF(on_atom_created))
+
+/turf/open/floor/plating/beach/water/Destroy()
+	UnregisterSignal(src, COMSIG_ATOM_CREATED)
+	return ..()
+
+/turf/open/floor/plating/beach/water/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	make_immersed(arrived)
+
+/turf/open/floor/plating/beach/water/proc/on_atom_created(datum/source, atom/created_atom)
+	SIGNAL_HANDLER
+	if(!ismovable(created_atom) || QDELETED(created_atom))
+		return
+	make_immersed(created_atom)
+
+// Лениво подключает элемент погружения при первом подходящем содержимом.
+/turf/open/floor/plating/beach/water/proc/make_immersed(atom/movable/triggering_atom)
+	if(immerse_added || QDELETED(triggering_atom) || is_type_in_typecache(triggering_atom, GLOB.immerse_ignored_movable))
+		return FALSE
+	immerse_added = TRUE
+	UnregisterSignal(src, COMSIG_ATOM_CREATED)
+	AddElement(/datum/element/immerse, immerse_overlay, immerse_overlay_alpha)
+	return TRUE
+
 /turf/open/floor/plating/beach/coastline_t/sandwater_inner
 	icon_state = "beach-corner"
 	base_icon_state = "beach-corner"

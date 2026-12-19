@@ -30,6 +30,10 @@
 					to_chat(user, span_warning("Сознание цели недоступно для реанимации."))
 					return
 				M.faction = list("neutral")
+				// воскрешённая тварь ручная: на ней можно кататься (например, на голиафе);
+				// anchored у голиафа после revive иначе не даст седоку его сдвинуть
+				M.tame = TRUE
+				M.anchored = FALSE
 				M.revive(full_heal = TRUE, admin_revive = TRUE, medical_revive = TRUE)
 				if(ishostile(target))
 					var/mob/living/simple_animal/hostile/H = M

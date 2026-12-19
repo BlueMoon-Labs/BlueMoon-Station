@@ -75,6 +75,13 @@ interface AppearanceData {
   eyeType: string;
   eyeTypes: string[];
   eyesGlow: boolean;
+  blinkEnabled: boolean;
+  blinkStyle: string;
+  blinkStyles: { value: string; label: string }[];
+  blinkSpeed: number;
+  blinkSpeeds: { value: number; label: string }[];
+  eyelidColor: string;
+  eyelidColorAuto: boolean;
 
   hasHair: boolean;
   hairStyle: string;
@@ -419,6 +426,42 @@ export const AppearanceTab = () => {
                 action="toggle_emissive_part"
                 params={{ part: 'eyes' }}
               />
+              <ToggleRow
+                label="Моргание и продвинутые настройки"
+                value={appearance.blinkEnabled}
+                action="toggle_blinking"
+              />
+              {!!appearance.blinkEnabled && (
+                <>
+                  <SelectRow
+                    label="Тип моргания"
+                    value={appearance.blinkStyle}
+                    options={appearance.blinkStyles || []}
+                    action="set_blink_style"
+                    onCycle={(dir) => act('set_blink_style', { dir })}
+                  />
+                  <SelectRow
+                    label="Скорость моргания"
+                    value={appearance.blinkSpeed}
+                    options={appearance.blinkSpeeds || []}
+                    action="set_blink_speed"
+                    onCycle={(dir) => act('set_blink_speed', { dir })}
+                  />
+                  <ColorField
+                    label="Цвет век"
+                    value={appearance.eyelidColor}
+                    action="set_eyelid_color"
+                  >
+                    {!appearance.eyelidColorAuto && (
+                      <Button
+                        icon="undo"
+                        tooltip="Вернуть цвет кожи"
+                        onClick={() => act('reset_eyelid_color')}
+                      />
+                    )}
+                  </ColorField>
+                </>
+              )}
               {!!appearance.hasEyecolor &&
                 (values.split_eye_colors ? (
                   <>

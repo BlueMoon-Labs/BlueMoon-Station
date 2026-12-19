@@ -30,8 +30,19 @@ function renderAntags({ banStatus = 'ready', wizardPriority = -1 } = {}) {
         wizard: { name: 'Волшебник', sprite: 'wizard', priority: wizardPriority, banned: true },
       },
       antag_groups: [
-        { name: 'Начало раунда', roles: ['traitor', 'brother', 'wizard'] },
-        { name: 'Позднее прибытие', roles: ['traitor'] },
+        {
+          name: 'Начало раунда',
+          stage: 'roundstart',
+          roles: ['traitor', 'brother', 'wizard'],
+          priorities: { traitor: 1, brother: -1, wizard: wizardPriority },
+        },
+        {
+          name: 'Позднее прибытие',
+          stage: 'latejoin',
+          roles: ['traitor'],
+          // Роль выключена именно при позднем прибытии, но включена на старте.
+          priorities: { traitor: -1 },
+        },
       ],
       antag_ban_status: banStatus,
       no_antag: 0,
@@ -63,11 +74,11 @@ test('стиль заданий показывает описание выбра
   expect(payloads('set_antag_objective_style')).toEqual([{ value: 'violent' }]);
 });
 
-test('карточки используют общий ключ роли, блокируют бан и отправляют групповые действия', () => {
+test('карточки одной роли в разных группах независимы, блокируют бан и отправляют этап', () => {
   const payloads = renderAntags();
   const traitorCards = screen.getAllByRole('button', { name: 'Предатель' });
 
-  expect(traitorCards.map((card) => card.getAttribute('aria-pressed'))).toEqual(['true', 'true']);
+  expect(traitorCards.map((card) => card.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
   fireEvent.click(traitorCards[1]);
   fireEvent.click(screen.getByRole('button', { name: 'Волшебник' }));
   fireEvent.click(screen.getAllByRole('button', { name: 'Включить все' })[0]);
@@ -75,17 +86,17 @@ test('карточки используют общий ключ роли, бло
   fireEvent.click(screen.getAllByRole('button', { name: 'Приоритет: Предатель' })[0]);
 
   expect(payloads('set_antags')).toEqual([
-    { roles: ['traitor'], enabled: false },
-    { roles: ['traitor', 'brother', 'wizard'], enabled: true },
-    { roles: ['traitor', 'brother', 'wizard'], enabled: false },
+    { roles: ['traitor'], enabled: true, stage: 'latejoin' },
+    { roles: ['traitor', 'brother', 'wizard'], enabled: true, stage: 'roundstart' },
+    { roles: ['traitor', 'brother', 'wizard'], enabled: false, stage: 'roundstart' },
   ]);
-  expect(payloads('set_antag_priority')).toEqual([{ role: 'traitor', value: 0 }]);
+  expect(payloads('set_antag_priority')).toEqual([{ role: 'traitor', value: 0, stage: 'roundstart' }]);
 });
 
 test('ранее выбранную заблокированную роль можно отключить отдельно', () => {
   const payloads = renderAntags({ wizardPriority: 0 });
   fireEvent.click(screen.getByRole('button', { name: 'Волшебник' }));
-  expect(payloads('set_antags')).toEqual([{ roles: ['wizard'], enabled: false }]);
+  expect(payloads('set_antags')).toEqual([{ roles: ['wizard'], enabled: false, stage: 'roundstart' }]);
 });
 
 test.each(['loading', 'unavailable'])('проверка банов: состояние %s блокирует только включение и смену приоритета', (banStatus) => {
@@ -100,7 +111,7 @@ test.each(['loading', 'unavailable'])('проверка банов: состоя
   fireEvent.click(priority);
   fireEvent.click(screen.getAllByRole('button', { name: 'Предатель' })[0]);
 
-  expect(payloads('set_antags')).toEqual([{ roles: ['traitor'], enabled: false }]);
+  expect(payloads('set_antags')).toEqual([{ roles: ['traitor'], enabled: false, stage: 'roundstart' }]);
   expect(payloads('set_antag_priority')).toEqual([]);
   if (banStatus === 'unavailable') {
     fireEvent.click(screen.getByRole('button', { name: 'Повторить проверку' }));
