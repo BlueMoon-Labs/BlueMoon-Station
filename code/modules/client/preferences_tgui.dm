@@ -141,6 +141,21 @@
 	.["chat_bankcard"] = !!(chat_toggles & CHAT_BANKCARD)
 	.["chat_ghosthuds"] = !!(chat_toggles & CHAT_GHOSTHUDS)
 	.["chat_ping_hint"] = !(chat_toggles & CHAT_NO_PING_HINT)
+	var/ooc_profile_access = user?.client?.prefs == src && IS_CKEY_DONATOR_GROUP(user.client.key, DONATOR_GROUP_TIER_1)
+	.["ooc_profile_access"] = ooc_profile_access
+	if(ooc_profile_access)
+		.["ooc_icon"] = ooc_icon
+		.["ooc_effect"] = ooc_effect
+		var/list/ooc_icon_options = list()
+		for(var/icon_id in GLOB.ooc_profile_icons)
+			ooc_icon_options += list(list("value" = icon_id, "label" = GLOB.ooc_profile_icons[icon_id]))
+		.["ooc_icon_options"] = ooc_icon_options
+		var/list/ooc_effect_options = list()
+		for(var/effect_id in GLOB.ooc_profile_effects)
+			if(!ooc_profile_effect_is_unlocked(user.client, effect_id))
+				continue
+			ooc_effect_options += list(list("value" = effect_id, "label" = GLOB.ooc_profile_effects[effect_id]))
+		.["ooc_effect_options"] = ooc_effect_options
 	.["windowflashing"] = windowflashing
 	.["adminhelp_windowflash"] = adminhelp_windowflash
 	.["windownoise"] = windownoise
@@ -876,6 +891,27 @@
 						custom_colors &= ~CUSTOM_AOOC
 					dirty_var = "custom_colors"
 			save_pref_var(dirty_var)
+
+		if("set_ooc_profile")
+			if(user.client.prefs != src || !IS_CKEY_DONATOR_GROUP(user.client.key, DONATOR_GROUP_TIER_1))
+				return TRUE
+			var/flag = params["flag"]
+			var/value = params["value"]
+			var/dirty_var
+			switch(flag)
+				if("icon")
+					if(!istext(value))
+						return TRUE
+					ooc_icon = sanitize_inlist(value, GLOB.ooc_profile_icons, OOC_PROFILE_DEFAULT_ICON)
+					dirty_var = "ooc_icon"
+				if("effect")
+					if(!istext(value) || !(value in GLOB.ooc_profile_effects) || !ooc_profile_effect_is_unlocked(user.client, value))
+						return TRUE
+					ooc_effect = value
+					dirty_var = "ooc_effect"
+			if(dirty_var)
+				save_pref_var(dirty_var)
+			return TRUE
 
 	// Content toggles
 		if("pref")

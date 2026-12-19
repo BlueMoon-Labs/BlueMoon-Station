@@ -9,6 +9,10 @@
 /// Метка частичной копии старого .sav, которую нельзя записывать.
 #define PLAYER_SAVE_LEGACY_VIEW_KEY "__legacy_view"
 
+// Ограничение и значения по умолчанию для донатерского профиля OOC.
+#define OOC_PROFILE_NICKNAME_MAX_LENGTH 32
+#define OOC_PROFILE_DEFAULT_ICON "nuke"
+
 /// Рост без изменения пропорций спрайта.
 #define CHARACTER_HEIGHT_AVERAGE "Average"
 

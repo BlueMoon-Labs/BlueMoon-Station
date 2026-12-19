@@ -52,6 +52,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_colors = TOGGLES_DEFAULT_CUSTOM_COLORS
 	var/ooccolor = "#c43b23"
 	var/aooccolor = "#ce254f"
+	var/ooc_nickname = ""
+	var/ooc_icon = OOC_PROFILE_DEFAULT_ICON
+	var/ooc_effect = "none"
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
