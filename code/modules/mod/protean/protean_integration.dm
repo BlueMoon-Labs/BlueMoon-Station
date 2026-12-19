@@ -1,6 +1,18 @@
 /obj/item/mod/control/pre_equipped/protean/canStrip(mob/stripper, mob/owner)
 	return TRUE
 
+/mob/living/carbon/human/update_robotic_screenhud()
+	. = ..()
+	if(!isprotean(src) || !hud_used)
+		return
+	// Protean использует обычный индикатор здоровья вместо синтетических показателей батареи и охлаждения.
+	hud_used.hunger.invisibility = INVISIBILITY_ABSTRACT
+	hud_used.thirst.invisibility = INVISIBILITY_ABSTRACT
+	hud_used.healths.invisibility = 0
+	hud_used.charge.invisibility = INVISIBILITY_ABSTRACT
+	hud_used.healths_synth.invisibility = INVISIBILITY_ABSTRACT
+	hud_used.coolant_display.invisibility = INVISIBILITY_ABSTRACT
+
 /obj/item/mod/control/pre_equipped/protean/doStrip(mob/living/stripper, mob/owner)
 	if(owner != get_protean())
 		REMOVE_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
