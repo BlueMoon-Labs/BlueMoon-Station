@@ -210,8 +210,111 @@ function bm_update_counts(p1, p2, p3, p4, p5) {
 }
 
 var _bm_is_admin = false;
+var _bm_is_fun = false;
 function bm_set_admin(val) {
   _bm_is_admin = !!Number(val);
+}
+function bm_set_fun(val) {
+  _bm_is_fun = !!Number(val);
+}
+
+var _bm_bg_progress_val = 0;
+var _bm_bg_progress_delay = null;
+var _bm_bg_progress_iv = null;
+var _bm_bg_progress_hide = null;
+function _bm_bg_progress_render() {
+  var bar = document.getElementById('bm-progress-bar');
+  if (bar) bar.style.width = Math.round(_bm_bg_progress_val) + '%';
+}
+function _bm_bg_progress_show() {
+  var wrap = document.getElementById('bm-progress-wrap');
+  if (!wrap) return;
+  if (_bm_bg_progress_hide) {
+    clearTimeout(_bm_bg_progress_hide);
+    _bm_bg_progress_hide = null;
+  }
+  wrap.classList.remove('finishing');
+  wrap.style.display = 'block';
+  _bm_bg_progress_val = 6;
+  _bm_bg_progress_render();
+  if (_bm_bg_progress_iv) clearInterval(_bm_bg_progress_iv);
+  _bm_bg_progress_iv = setInterval(function() {
+    if (_bm_bg_progress_val < 90) {
+      _bm_bg_progress_val += Math.max(0.5, (90 - _bm_bg_progress_val) * 0.08);
+      _bm_bg_progress_render();
+    }
+  }, 120);
+}
+function _bm_bg_progress_start() {
+  if (_bm_bg_progress_delay) {
+    clearTimeout(_bm_bg_progress_delay);
+    _bm_bg_progress_delay = null;
+  }
+  var wrap = document.getElementById('bm-progress-wrap');
+  if (!wrap) return;
+  if (wrap.style.display === 'block') {
+    _bm_bg_progress_show();
+    return;
+  }
+  _bm_bg_progress_delay = setTimeout(function() {
+    _bm_bg_progress_delay = null;
+    _bm_bg_progress_show();
+  }, 120);
+}
+function _bm_bg_progress_finish() {
+  if (_bm_bg_progress_delay) {
+    clearTimeout(_bm_bg_progress_delay);
+    _bm_bg_progress_delay = null;
+  }
+  if (_bm_bg_progress_iv) {
+    clearInterval(_bm_bg_progress_iv);
+    _bm_bg_progress_iv = null;
+  }
+  var wrap = document.getElementById('bm-progress-wrap');
+  if (!wrap || wrap.style.display !== 'block') return;
+  _bm_bg_progress_val = 100;
+  _bm_bg_progress_render();
+  wrap.classList.add('finishing');
+  if (_bm_bg_progress_hide) clearTimeout(_bm_bg_progress_hide);
+  _bm_bg_progress_hide = setTimeout(function() {
+    _bm_bg_progress_hide = null;
+    var w = document.getElementById('bm-progress-wrap');
+    if (w) {
+      w.style.display = 'none';
+      w.classList.remove('finishing');
+    }
+  }, 650);
+}
+function _bm_bg_progress_cancel() {
+  if (_bm_bg_progress_delay) {
+    clearTimeout(_bm_bg_progress_delay);
+    _bm_bg_progress_delay = null;
+  }
+  if (_bm_bg_progress_iv) {
+    clearInterval(_bm_bg_progress_iv);
+    _bm_bg_progress_iv = null;
+  }
+  if (_bm_bg_progress_hide) {
+    clearTimeout(_bm_bg_progress_hide);
+    _bm_bg_progress_hide = null;
+  }
+  var wrap = document.getElementById('bm-progress-wrap');
+  if (wrap) {
+    wrap.style.display = 'none';
+    wrap.classList.remove('finishing');
+  }
+  _bm_bg_progress_val = 0;
+  _bm_bg_progress_render();
+}
+function _bm_bg_track_image(img) {
+  if (!img) return;
+  _bm_bg_progress_start();
+  img.onload = function() {
+    if (document.getElementById('bm-bg') === img) _bm_bg_progress_finish();
+  };
+  img.onerror = function() {
+    if (document.getElementById('bm-bg') === img) _bm_bg_progress_finish();
+  };
 }
 
 function bm_show_notice(text, type) {
@@ -238,6 +341,7 @@ function bm_clear_admin_media() {
     var img = document.createElement('img');
     img.id = 'bm-bg'; img.className = 'bg'; img.alt = '';
     bg.parentNode.replaceChild(img, bg);
+    _bm_bg_progress_cancel();
     bm_show_volume_panel(null);
     _bm_video_confirm_dismiss();
   }
@@ -261,14 +365,22 @@ function bm_set_background(data) {
     url = 'https://www.youtube.com/embed/' + url + '?autoplay=1&mute=1&loop=1&playlist=' + url + '&enablejsapi=1';
   }
   if (type === 'image') {
+    if (bg.tagName === 'IMG' && (bg.getAttribute('src') || '') === url) {
+      bm_show_volume_panel(null);
+      return;
+    }
+    var target = bg;
     if (bg.tagName !== 'IMG') {
-      var img = document.createElement('img');
-      img.id = 'bm-bg'; img.className = 'bg'; img.src = url;
-      bg.parentNode.replaceChild(img, bg);
-    } else { bg.src = url; }
+      target = document.createElement('img');
+      target.id = 'bm-bg'; target.className = 'bg'; target.alt = '';
+      bg.parentNode.replaceChild(target, bg);
+    }
+    _bm_bg_track_image(target);
+    target.src = url;
     bm_show_volume_panel(null);
   } else if (type === 'video') {
     if (bg.tagName === 'VIDEO' && bg.getAttribute('data-bm-src') === url) return;
+    _bm_bg_progress_cancel();
     var vid = document.createElement('video');
     vid.id = 'bm-bg'; vid.className = 'bg-video';
     vid.src = url; vid.autoplay = true; vid.loop = true; vid.muted = true;
@@ -278,6 +390,7 @@ function bm_set_background(data) {
     bm_show_volume_panel('video');
   } else if (type === 'iframe') {
     if (bg.tagName === 'IFRAME' && bg.getAttribute('data-bm-src') === url) return;
+    _bm_bg_progress_cancel();
     var fr = document.createElement('iframe');
     fr.id = 'bm-bg';
     fr.className = 'bg-video';
@@ -306,7 +419,7 @@ function bm_set_background(data) {
     bg.parentNode.replaceChild(fr, bg);
     bm_show_volume_panel('iframe');
     // Показываем диалог подтверждения сразу только для админов
-    if (_bm_is_admin) _bm_video_confirm_show(function() {
+    if (_bm_is_admin || _bm_is_fun) _bm_video_confirm_show(function() {
       // Сервер сам разошлёт подходящий фон каждому игроку.
       if (document.getElementById('bm-bg') !== fr) return;
       location.href = '?src=' + (window._BM_SRC || '') + ';bm_lobby_action=video_reject';
@@ -486,3 +599,8 @@ function bmShowDisclaimer() {
   if (!src) return;
   location.href = '?src=' + src + ';bm_lobby_action=show_disclaimer';
 }
+
+(function() {
+  var bg = document.getElementById('bm-bg');
+  if (bg && bg.tagName === 'IMG' && !bg.complete) _bm_bg_track_image(bg);
+})();

@@ -22,6 +22,7 @@ SUBSYSTEM_DEF(title_bm)
 	var/title_music_meta_loaded = FALSE
 	var/list/image_cache_names = list()
 	var/list/lobby_bg_queue = list()
+	var/list/lobby_bg_fast_queue = list()
 	var/list/lobby_show_queue = list()
 	var/list/lobby_music_queue = list()
 	var/lobby_notice_pending = FALSE
@@ -44,13 +45,19 @@ SUBSYSTEM_DEF(title_bm)
 		|| SStime_track.time_dilation_avg_fast >= BM_LOBBY_OVERLOAD_TD_AVG_FAST
 
 /datum/controller/subsystem/title_bm/proc/_has_pending_lobby_work()
-	return length(lobby_show_queue) || length(lobby_bg_queue) || length(lobby_music_queue) \
+	return length(lobby_show_queue) || length(lobby_bg_queue) || length(lobby_bg_fast_queue) || length(lobby_music_queue) \
 		|| lobby_notice_pending || lobby_counts_pending || lobby_html_reload_pending
 
 /datum/controller/subsystem/title_bm/proc/_schedule_lobby_work()
 	if(QDELETED(src) || lobby_bg_queue_timer || !_has_pending_lobby_work())
 		return
-	var/delay = is_lobby_overloaded() ? BM_LOBBY_OVERLOAD_RETRY_INTERVAL : BM_LOBBY_BG_QUEUE_INTERVAL
+	var/delay
+	if(is_lobby_overloaded())
+		delay = BM_LOBBY_OVERLOAD_RETRY_INTERVAL
+	else if(length(lobby_bg_fast_queue))
+		delay = BM_LOBBY_ADMIN_BG_QUEUE_INTERVAL
+	else
+		delay = BM_LOBBY_BG_QUEUE_INTERVAL
 	lobby_bg_queue_timer = addtimer(CALLBACK(src, PROC_REF(_process_lobby_bg_queue)), delay, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /datum/controller/subsystem/title_bm/proc/queue_lobby_show(mob/dead/new_player/player)
@@ -59,10 +66,23 @@ SUBSYSTEM_DEF(title_bm)
 	lobby_show_queue += player
 	_schedule_lobby_work()
 
-/datum/controller/subsystem/title_bm/proc/queue_lobby_bg_refresh(mob/dead/new_player/player)
-	if(QDELETED(player) || !islist(lobby_bg_queue) || (player in lobby_bg_queue))
+/datum/controller/subsystem/title_bm/proc/queue_lobby_bg_refresh(mob/dead/new_player/player, fast = FALSE)
+	if(QDELETED(player))
 		return
-	lobby_bg_queue += player
+	if(fast)
+		if(!islist(lobby_bg_fast_queue))
+			return
+		if(islist(lobby_bg_queue) && (player in lobby_bg_queue))
+			lobby_bg_queue -= player
+		if(player in lobby_bg_fast_queue)
+			return
+		lobby_bg_fast_queue += player
+	else
+		if(!islist(lobby_bg_queue) || (player in lobby_bg_queue))
+			return
+		if(islist(lobby_bg_fast_queue) && (player in lobby_bg_fast_queue))
+			return
+		lobby_bg_queue += player
 	_schedule_lobby_work()
 
 /datum/controller/subsystem/title_bm/proc/queue_lobby_music(client/C)
@@ -154,21 +174,18 @@ SUBSYSTEM_DEF(title_bm)
 		// Админское медиа остаётся на экране; игроки с отключённым медиа видят ротацию.
 		var/show_nsfw = player.client.prefs?.bm_lobby_show_nsfw || FALSE
 		var/show_admin_bg = !player.client.prefs || player.client.prefs.bm_lobby_show_admin_bg
+		if(show_admin_bg && (current_video_payload || current_image))
+			continue
 		if(player.bm_lobby_image)
 			player.bm_lobby_image = get_next_image_for_player(show_nsfw, player.bm_lobby_image)
-		else if(show_admin_bg && (current_video_payload || can_show_admin_image(show_nsfw)))
-			continue
 		push_players += player
 	_queue_lobby_bg_pushes(push_players)
 
-/datum/controller/subsystem/title_bm/proc/_queue_lobby_bg_pushes(list/players)
+/datum/controller/subsystem/title_bm/proc/_queue_lobby_bg_pushes(list/players, fast = FALSE)
 	if(!LAZYLEN(players) || !islist(lobby_bg_queue))
 		return
 	for(var/mob/dead/new_player/player as anything in players)
-		if(QDELETED(player) || (player in lobby_bg_queue))
-			continue
-		lobby_bg_queue += player
-	_schedule_lobby_work()
+		queue_lobby_bg_refresh(player, fast)
 
 /datum/controller/subsystem/title_bm/proc/_prune_lobby_queues()
 	if(islist(lobby_show_queue))
@@ -181,6 +198,11 @@ SUBSYSTEM_DEF(title_bm)
 			var/mob/dead/new_player/player = lobby_bg_queue[i]
 			if(QDELETED(player) || !player.client || player.client.mob != player)
 				lobby_bg_queue.Cut(i, i + 1)
+	if(islist(lobby_bg_fast_queue))
+		for(var/i = length(lobby_bg_fast_queue), i >= 1, i--)
+			var/mob/dead/new_player/player = lobby_bg_fast_queue[i]
+			if(QDELETED(player) || !player.client || player.client.mob != player)
+				lobby_bg_fast_queue.Cut(i, i + 1)
 	if(islist(lobby_music_queue))
 		for(var/i = length(lobby_music_queue), i >= 1, i--)
 			var/client/C = lobby_music_queue[i]
@@ -196,14 +218,25 @@ SUBSYSTEM_DEF(title_bm)
 		_schedule_lobby_work()
 		return
 	var/did_work = FALSE
-	while(length(lobby_show_queue))
-		var/mob/dead/new_player/player = lobby_show_queue[1]
-		lobby_show_queue.Cut(1, 2)
-		if(QDELETED(player) || !player.client || player.client.mob != player)
-			continue
-		player.bm_show_lobby()
-		did_work = TRUE
-		break
+	if(length(lobby_bg_fast_queue))
+		var/fast_sent = 0
+		while(length(lobby_bg_fast_queue) && fast_sent < BM_LOBBY_ADMIN_BG_QUEUE_BATCH)
+			var/mob/dead/new_player/player = lobby_bg_fast_queue[1]
+			lobby_bg_fast_queue.Cut(1, 2)
+			fast_sent++
+			if(QDELETED(player) || !player.bm_can_receive_lobby_updates())
+				continue
+			player.bm_push_background()
+			did_work = TRUE
+	if(!did_work)
+		while(length(lobby_show_queue))
+			var/mob/dead/new_player/player = lobby_show_queue[1]
+			lobby_show_queue.Cut(1, 2)
+			if(QDELETED(player) || !player.client || player.client.mob != player)
+				continue
+			player.bm_show_lobby()
+			did_work = TRUE
+			break
 	if(!did_work)
 		while(length(lobby_bg_queue))
 			var/mob/dead/new_player/player = lobby_bg_queue[1]
@@ -249,6 +282,7 @@ SUBSYSTEM_DEF(title_bm)
 	nsfw_images = null
 	image_cache_names = null
 	lobby_bg_queue = null
+	lobby_bg_fast_queue = null
 	lobby_show_queue = null
 	lobby_music_queue = null
 	lobby_notice_pending = FALSE
@@ -410,6 +444,12 @@ SUBSYSTEM_DEF(title_bm)
 	var/list/candidates = images - previous_image
 	return length(candidates) ? pick(candidates) : images[1]
 
+/datum/controller/subsystem/title_bm/proc/_clear_admin_media_on_clients()
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		if(!player.bm_can_receive_lobby_updates())
+			continue
+		player.client << output("1", "bm_lobby_browser:bm_clear_admin_media")
+
 /datum/controller/subsystem/title_bm/proc/set_video(payload)
 	current_video_payload = payload
 	current_image = null
@@ -424,14 +464,17 @@ SUBSYSTEM_DEF(title_bm)
 			pending_players += player
 		else
 			player.client << output(payload, "bm_lobby_browser:bm_set_background")
-	_queue_lobby_bg_pushes(pending_players)
+	_queue_lobby_bg_pushes(pending_players, TRUE)
 
 /datum/controller/subsystem/title_bm/proc/change_image(file_or_icon)
+	var/had_video = !!current_video_payload
 	current_video_payload = null
 	if(file_or_icon)
 		current_image = file_or_icon
 	else
 		current_image = null
+	if(had_video)
+		_clear_admin_media_on_clients()
 
 	// Готовым — только меняем картинку через JS (без перезагрузки HTML → музыка не прерывается)
 	// Не готовым — полный показ лобби с нуля
@@ -443,7 +486,7 @@ SUBSYSTEM_DEF(title_bm)
 			push_players += player
 		else
 			INVOKE_ASYNC(player, TYPE_PROC_REF(/mob/dead/new_player, bm_show_lobby))
-	_queue_lobby_bg_pushes(push_players)
+	_queue_lobby_bg_pushes(push_players, TRUE)
 
 /datum/controller/subsystem/title_bm/proc/show_to_all()
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)

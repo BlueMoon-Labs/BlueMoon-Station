@@ -23,6 +23,8 @@
 /// Сколько клиентов получают новый фон за один шаг очереди, чтобы не забивать канал всем сразу.
 #define BM_LOBBY_BG_QUEUE_BATCH 1
 #define BM_LOBBY_BG_QUEUE_INTERVAL (0.5 SECONDS)
+#define BM_LOBBY_ADMIN_BG_QUEUE_BATCH 3
+#define BM_LOBBY_ADMIN_BG_QUEUE_INTERVAL (0.25 SECONDS)
 
 /// Пороги перегрузки, при которых лобби временно не шлёт ничего клиентам.
 #define BM_LOBBY_OVERLOAD_TD_CURRENT 35
