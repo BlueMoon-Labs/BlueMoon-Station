@@ -378,8 +378,8 @@ export const AppearanceTab = () => {
             'genitals_use_skintone'
           )}
           {field('character_height')}
-          {fieldIf(appearance.hasMutantColors, 'body_size')}
-          {fieldIf(appearance.hasMutantColors, 'normalized_size')}
+          {fieldIf(appearance.canChangeBodySize, 'body_size')}
+          {fieldIf(appearance.canChangeBodySize, 'normalized_size')}
           {fieldIf(appearance.hasMutantColors, 'fuzzy')}
           {!!appearance.hasMutantColors && (
             <>
