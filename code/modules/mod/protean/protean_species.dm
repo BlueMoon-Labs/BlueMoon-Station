@@ -5,6 +5,7 @@
 	limbs_id = SPECIES_MAMMAL
 	species_category = SPECIES_CATEGORY_ROBOT
 	species_language_holder = /datum/language_holder/protean
+	languagewhitelist = list("Encoded Audio Language")
 	siemens_coeff = 1.5
 	exotic_bloodtype = "FE"
 	exotic_blood = /datum/reagent/iron
@@ -23,8 +24,9 @@
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	inherent_traits = list(TRAIT_NOBREATH, TRAIT_NOHUNGER, TRAIT_NOTHIRST, TRAIT_STABLEHEART, TRAIT_LIMBATTACHMENT,
 		TRAIT_GENELESS, TRAIT_TOXIMMUNE, TRAIT_NEVER_WOUNDED, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
-		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
+		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
 		CAN_BE_OPERATED_WITHOUT_PAIN)
+	mutant_organs = list(/obj/item/organ/synthetic_radio)
 	var/list/abilities = list()
 	var/list/form_abilities = list()
 	// Косметика: скин встроенного МОДа под профессию (темы suit storage юнитов), без изменения темы и характеристик.
@@ -59,6 +61,7 @@
 	var/datum/action/protean/busy_action
 	var/static/list/protean_verbs = list(
 		/mob/living/carbon/proc/protean_ui,
+		/mob/living/carbon/proc/protean_pda,
 		/mob/living/carbon/proc/protean_heal,
 		/mob/living/carbon/proc/protean_lock,
 		/mob/living/carbon/proc/protean_transform,

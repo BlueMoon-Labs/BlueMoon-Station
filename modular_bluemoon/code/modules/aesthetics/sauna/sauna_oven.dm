@@ -21,6 +21,23 @@
 	. += span_notice("Камни выглядят [water_amount ? "влажными" : "суховатыми"].")
 	. += span_notice("Вы наблюдаете [fuel_amount ? "горящие материалы" : "кучу тлеющей золы"] внутри топки печи.")
 
+/obj/structure/sauna_oven/Initialize(mapload)
+	. = ..()
+	if(!mapload)
+		return
+	// У печи в бане всегда лежат свежие веники
+	var/spawned = 0
+	for(var/direction in GLOB.cardinals)
+		if(spawned >= 2)
+			break
+		var/turf/next_turf = get_step(src, direction)
+		if(next_turf && !next_turf.density)
+			new /obj/item/bath_whisk(next_turf)
+			spawned++
+	if(!spawned)
+		new /obj/item/bath_whisk(get_turf(src))
+		new /obj/item/bath_whisk(get_turf(src))
+
 /obj/structure/sauna_oven/Destroy()
 	if(lit)
 		STOP_PROCESSING(SSobj, src)

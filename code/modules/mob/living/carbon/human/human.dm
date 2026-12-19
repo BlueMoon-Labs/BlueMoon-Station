@@ -1697,13 +1697,15 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 
 
 /mob/living/carbon/human/proc/handle_synth_battery_interaction(obj/item/I, mob/user)
-	if(!isrobotic(src) || !I)
+	if((!isrobotic(src) && !synth_radio) || !I)
 		return FALSE
 	if(lying && surgeries.len)
 		return FALSE
 
 	if(I.tool_behaviour == TOOL_SCREWDRIVER)
 		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		if(!open_head && !isrobotic(src))
+			return FALSE
 		var/panel_zone = open_head ? BODY_ZONE_HEAD : BODY_ZONE_CHEST
 		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
 		if(!target_open && open_head && !synth_radio)
@@ -1714,9 +1716,11 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 			return TRUE
 		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
 			return TRUE
-		if(QDELETED(src) || QDELETED(user) || !isrobotic(src) || (lying && surgeries.len))
+		if(QDELETED(src) || QDELETED(user) || ((!isrobotic(src) && !synth_radio)) || (lying && surgeries.len))
 			return TRUE
 		if(target_open != (open_head ? synth_head_panel_open : battery_panel_open))
+			return TRUE
+		if(!open_head && !isrobotic(src))
 			return TRUE
 		if(!target_open && open_head && !synth_radio)
 			return TRUE
@@ -1752,7 +1756,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		install_synth_head_key(I, user)
 		return TRUE
 
-	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open)
+	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open && isrobotic(src))
 		if(user == src)
 			to_chat(user, span_warning("Вы не можете заменить батарею в себе - нужна помощь другого персонажа."))
 			return TRUE
@@ -1786,9 +1790,9 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	return ..()
 
 /mob/living/carbon/human/proc/handle_synth_alt_extraction(mob/user)
-	if(!isrobotic(src) || !user)
+	if((!isrobotic(src) && !synth_radio) || !user)
 		return FALSE
-	if(battery_panel_open && synth_battery)
+	if(isrobotic(src) && battery_panel_open && synth_battery)
 		if(user == src)
 			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
 			return TRUE

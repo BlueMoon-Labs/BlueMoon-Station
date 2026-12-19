@@ -1,6 +1,7 @@
 /datum/mod_theme/protean
 	name = "protean"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+	module_blacklist = list(/obj/item/mod/module/reagent_scanner)
 
 /obj/item/mod/control/pre_equipped/protean
 	name = "MOD control unit"
@@ -17,14 +18,17 @@
 	var/list/native_modules = list()
 	var/datum/mod_theme/stored_theme
 	var/stored_skin
+	var/obj/item/modular_computer/pda/protean/integrated_pda
 
 /obj/item/mod/control/pre_equipped/protean/Initialize(mapload, new_theme, new_skin)
 	. = ..()
 	resistance_flags |= INDESTRUCTIBLE // тема перезаписывает флаги при setup_theme, возвращаем защиту корпуса
 	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 	AddElement(/datum/element/strippable/protean, GLOB.strippable_human_items)
+	integrated_pda = new /obj/item/modular_computer/pda/protean(core)
 
 /obj/item/mod/control/pre_equipped/protean/Destroy()
+	QDEL_NULL(integrated_pda)
 	var/obj/item/mod/core/protean/protean_core = core
 	var/mob/living/carbon/human/human = protean_core?.linked_protean
 	if(human)
@@ -72,6 +76,15 @@
 
 /obj/item/mod/control/pre_equipped/protean/can_replace_cell()
 	return FALSE
+
+/obj/item/mod/control/proc/get_module_power_factor()
+	return 1
+
+/obj/item/mod/control/pre_equipped/protean/get_module_power_factor()
+	return PROTEAN_MODULE_POWER_FACTOR
+
+/obj/item/mod/control/pre_equipped/protean/update_cell_alert()
+	wearer?.clear_alert("mod_charge")
 
 /obj/item/mod/control/pre_equipped/protean/emag_act(mob/user, obj/item/card/emag/emag_card)
 	return FALSE
@@ -362,3 +375,35 @@
 	var/obj/item/mod/module/protean_servo/servo = locate() in modules
 	if(servo?.active)
 		servo.on_deactivation()
+
+/obj/item/modular_computer/pda/protean
+	name = "protean integrated PDA"
+	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
+	parent_type = /obj/item/modular_computer/pda
+	cell = null
+	has_light = FALSE
+	comp_light_luminosity = 0
+	has_pda_programs = FALSE
+	starting_programs = list(/datum/computer_file/program/messenger)
+
+/obj/item/modular_computer/pda/protean/Initialize(mapload)
+	. = ..()
+	QDEL_NULL(cell)
+
+/obj/item/modular_computer/pda/protean/use_power(amount = 0)
+	var/obj/item/mod/core/protean/core = loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	return suit?.get_protean()?.stat != DEAD
+
+/obj/item/modular_computer/pda/protean/ui_state(mob/user)
+	return GLOB.protean_pda_state
+
+GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+
+/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
+	var/obj/item/modular_computer/pda/protean/pda = src_object
+	var/obj/item/mod/core/protean/core = pda?.loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+		return UI_CLOSE
+	return user.shared_ui_interaction(src_object)
