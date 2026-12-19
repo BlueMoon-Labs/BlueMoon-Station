@@ -20,6 +20,14 @@
 		if(!I.admin_only)
 			. += I.id
 
+/proc/get_allowed_instrument_ids_by_category(category)
+	. = list()
+	for(var/id in SSinstruments.instrument_data)
+		var/datum/instrument/I = SSinstruments.instrument_data[id]
+		if(I.admin_only || I.category != category)
+			continue
+		. += I.id
+
 /datum/instrument
 	/// Name of the instrument
 	var/name = "Generic instrument"

@@ -74,7 +74,10 @@
 	try
 		return prepare_preview(target_ref.resolve()) && ui_status(user) == UI_INTERACTIVE && character_unchanged()
 	catch(var/exception/error)
-		note_icon_alloc_failure("предпросмотр раскраски волос", error)
+		if(is_icon_alloc_failure(error))
+			note_icon_alloc_failure("предпросмотр раскраски волос", error)
+		else
+			stack_trace("Ошибка предпросмотра раскраски волос: [error]")
 		return FALSE
 
 /datum/hair_paint_editor/in_round/save_paint(list/paint, mob/user)

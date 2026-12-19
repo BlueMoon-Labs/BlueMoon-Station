@@ -9,6 +9,10 @@
 /// Метка частичной копии старого .sav, которую нельзя записывать.
 #define PLAYER_SAVE_LEGACY_VIEW_KEY "__legacy_view"
 
+// Ограничение и значения по умолчанию для донатерского профиля OOC.
+#define OOC_PROFILE_NICKNAME_MAX_LENGTH 32
+#define OOC_PROFILE_DEFAULT_ICON "nuke"
+
 /// Рост без изменения пропорций спрайта.
 #define CHARACTER_HEIGHT_AVERAGE "Average"
 
@@ -37,10 +41,11 @@
 #define RANGED_VERBS_CONSENT	    (1<<21) // BLUEMOON ADD интеракты с расстояния
 #define SOUND_PERSONAL_JUKEBOXES	(1<<22)
 #define SOUND_EMOTE					(1<<23) // maximum
-#define SOUND_TTS					(1<<24) // синтез речи (TTS), например голос Поли
 
 // sound_toggles
 #define SOUND_BUTTONS               (1<<0)
+// Не переносить в toggles: DM хранит числа в 32-битном float, бит 24 срезает младшие флаги.
+#define SOUND_TTS					(1<<1) // синтез речи (TTS), например голос Поли
 
 // mentor_toggles
 #define SOUND_MENTORHELP			(1<<0)
@@ -54,7 +59,7 @@
 #define DEADMIN_ONLOGIN				(1<<5)
 #define DEADMIN_AUTODMENTOR			(1<<6)
 
-#define TOGGLES_DEFAULT (SOUND_ADMINHELP|SOUND_MIDI|SOUND_AMBIENCE|SOUND_LOBBY|MEMBER_PUBLIC|INTENT_STYLE|MIDROUND_ANTAG|SOUND_INSTRUMENTS|SOUND_JUKEBOXES|SOUND_PERSONAL_JUKEBOXES|SOUND_SHIP_AMBIENCE|SOUND_PRAYERS|SOUND_ANNOUNCEMENTS|SOUND_BARK|SOUND_EMOTE|SOUND_FAX|SOUND_TTS)
+#define TOGGLES_DEFAULT (SOUND_ADMINHELP|SOUND_MIDI|SOUND_AMBIENCE|SOUND_LOBBY|MEMBER_PUBLIC|INTENT_STYLE|MIDROUND_ANTAG|SOUND_INSTRUMENTS|SOUND_JUKEBOXES|SOUND_PERSONAL_JUKEBOXES|SOUND_SHIP_AMBIENCE|SOUND_PRAYERS|SOUND_ANNOUNCEMENTS|SOUND_BARK|SOUND_EMOTE|SOUND_FAX)
 
 //Chat toggles
 #define CHAT_OOC			(1<<0)

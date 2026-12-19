@@ -16,6 +16,8 @@
 	insert_icon("member-ooc", ooc_badge.scale(16, 16))
 	var/datum/universal_icon/aooc_badge = uni_icon('icons/member_content.dmi', "blag")
 	insert_icon("member-aooc", aooc_badge.scale(16, 16))
+	// Иконки персонального значка в профиле OOC.
+	insert_all_icons("ooc-profile", 'icons/ui_icons/chat/ooc_profile_icons.dmi')
 	// Значки профессий перед тегом должности в рации (say.dm), HUD-значки 8x8 вдвое.
 	for(var/job_state in icon_states('icons/ui_icons/tgui/jobs.dmi'))
 		var/datum/universal_icon/job_badge = uni_icon('icons/ui_icons/tgui/jobs.dmi', job_state)

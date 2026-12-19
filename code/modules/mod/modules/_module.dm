@@ -317,10 +317,10 @@
 /obj/item/mod/module/proc/drain_power(amount)
 	if(!check_power(amount))
 		return FALSE
-	return mod.subtract_charge(amount)
+	return mod.subtract_charge(amount * (mod?.get_module_power_factor() || 1))
 
 /obj/item/mod/module/proc/check_power(amount)
-	return mod?.check_charge(amount)
+	return mod?.check_charge(amount * (mod?.get_module_power_factor() || 1))
 
 /// Adds additional things to the MODsuit ui_data()
 /obj/item/mod/module/proc/add_ui_data()

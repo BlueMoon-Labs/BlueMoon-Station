@@ -125,7 +125,10 @@
 		H.pain_emote()
 		return ..()
 	to_chat(H, span_userdanger("МОЙ СКЕЛЕТ, ААААААААА!!!"))
+	perform_skeleton_rip(H, user)
+	return ..()
 
+/proc/perform_skeleton_rip(mob/living/carbon/human/H, mob/living/user)
 	var/is_robot = HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM)
 	var/turf/T = get_turf(H)
 	// Отрываем конечности
@@ -149,7 +152,7 @@
 		H.pain_emote(PAIN_FULL, realagony = TRUE)
 
 	// Позволим игроку умереть и полетать в гостах
-	INVOKE_ASYNC(src, PROC_REF(death_call), H)
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(skeleton_rip_death_prompt), H)
 
 	// Создаем скелета
 	var/mob/living/simple_animal/hostile/skeleton/alive_bones/skelet = new(T)
@@ -159,9 +162,7 @@
 		skelet.add_atom_colour("#404040", FIXED_COLOUR_PRIORITY)
 		skelet.name = "metal " + skelet.name
 
-	return ..()
-
-/obj/item/melee/touch_attack/alive_bones/proc/death_call(mob/living/carbon/human/H)
+/proc/skeleton_rip_death_prompt(mob/living/carbon/human/H)
 	if(QDELETED(H) || !H.client || H.stat == DEAD)
 		return
 	if(tgui_alert(H, "Из вас вырвали скелет, оставили без рук и ног. Некромантия искушает вас уйти за грань. Желаете поддаться ей?", "Жить или умереть?", list("Жить", "Умереть"), 15 SECONDS) == "Умереть")

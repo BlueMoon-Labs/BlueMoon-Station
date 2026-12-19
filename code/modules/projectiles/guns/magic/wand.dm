@@ -241,3 +241,20 @@
 	max_charges = 1
 	recharge_rate = 120
 	can_charge = 1
+
+/////////////////////////////////////
+//SKELETON
+/////////////////////////////////////
+
+/obj/item/gun/magic/wand/skeleton
+	name = "Staff of Skeleton Touch"
+	desc = "Посох, пропитанный некромантией. Его заряд вырывает скелет из жертвы и поднимает его на службу владельцу."
+	fire_sound = 'sound/magic/short_alert.ogg'
+	ammo_type = /obj/item/ammo_casing/magic/skeleton_touch
+	icon_state = "skeletonwand"
+	item_state = "wand"
+	w_class = WEIGHT_CLASS_HUGE
+	slot_flags = ITEM_SLOT_BACK
+	max_charges = 1
+	recharge_rate = 120
+	can_charge = 1

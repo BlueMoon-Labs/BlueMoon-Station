@@ -594,8 +594,6 @@
 	icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit.dmi'
 	icon_state = "nanohelmet"
 	item_state = "nanohelmet"
-	mutantrace_variation = STYLE_NO_ANTHRO_ICON
-	//item_color = "nano"
 	siemens_coefficient = 0
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/nano

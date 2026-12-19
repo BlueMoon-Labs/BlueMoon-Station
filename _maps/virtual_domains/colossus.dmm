@@ -1,37 +1,37 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "c" = (
 /obj/structure/marker_beacon/olive,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "e" = (
 /obj/structure/marker_beacon/bronze,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "j" = (
 /obj/structure/marker_beacon/cerulean,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "k" = (
-/turf/closed/mineral/volcanic/lava_land_surface,
+/turf/closed/mineral/volcanic/lava_land_surface/virtual_domain,
 /area/lavaland/surface/outdoors/virtual_domain)
 "l" = (
 /obj/structure/marker_beacon/lime,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "m" = (
 /obj/structure/marker_beacon/violet,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "o" = (
 /obj/effect/mob_spawn/human/corpse,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "p" = (
 /mob/living/simple_animal/hostile/megafauna/colossus,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "q" = (
 /turf/closed/indestructible/binary,
@@ -39,30 +39,30 @@
 "r" = (
 /obj/machinery/light/small/blacklight/directional/south,
 /obj/effect/baseturf_helper/virtual_domain,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/virtual_domain)
 "s" = (
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors/virtual_domain)
 "t" = (
 /obj/effect/baseturf_helper/virtual_domain,
-/turf/closed/mineral/volcanic/lava_land_surface,
+/turf/closed/mineral/volcanic/lava_land_surface/virtual_domain,
 /area/lavaland/surface/outdoors/virtual_domain)
 "u" = (
 /obj/structure/marker_beacon/indigo,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "x" = (
 /obj/structure/marker_beacon/purple,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "z" = (
 /obj/structure/marker_beacon/jade,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "B" = (
 /obj/structure/marker_beacon/teal,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "D" = (
 /obj/effect/baseturf_helper/virtual_domain,
@@ -70,7 +70,7 @@
 /area/virtual_domain/safehouse)
 "L" = (
 /obj/structure/marker_beacon/yellow,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "N" = (
 /obj/modular_map_root/safehouse{
@@ -80,14 +80,14 @@
 /area/virtual_domain/safehouse)
 "T" = (
 /obj/structure/marker_beacon/burgundy,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 "U" = (
 /turf/template_noop,
 /area/virtual_domain/safehouse)
 "W" = (
 /obj/structure/marker_beacon/fuchsia,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/open/indestructible/basalt,
 /area/lavaland/surface/outdoors/virtual_domain)
 
 (1,1,1) = {"

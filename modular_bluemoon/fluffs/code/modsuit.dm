@@ -77,6 +77,8 @@
 	return TRUE
 
 /obj/item/modsuit_modkit/armolex/proc/check_armor(obj/item/mod/control/modsuit, obj/item/mod/module/armor/plate, list/planned, mob/user)
+	if(!istype(plate, /obj/item/mod/module/armor))
+		return FALSE
 	if(!modsuit.check_compatible_theme_with_armor(user) || (locate(/obj/item/mod/module/stealth/wraith) in planned))
 		return FALSE
 	var/count = 0

@@ -986,6 +986,8 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 	return FALSE
 
 /mob/proc/faction_check_mob(mob/target, exact_match)
+	if(!exact_match && !isnull(target) && HAS_TRAIT(target, TRAIT_NPC_FRIENDLY))
+		return TRUE
 	if(exact_match) //if we need an exact match, we need to do some bullfuckery.
 		var/list/faction_src = faction.Copy()
 		var/list/faction_target = target.faction.Copy()

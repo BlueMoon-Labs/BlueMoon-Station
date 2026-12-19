@@ -68,10 +68,19 @@
 /turf/open/floor/plating/smooth/grass/lavaland_jungle,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "acX" = (
-/obj/structure/flora/junglebush/b,
-/turf/open/floor/plating/smooth/grass/lavaland_jungle{
-	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15"
+/obj/structure/sign/painting/library{
+	pixel_x = 32
 	},
+/obj/effect/turf_decal/siding/wideplating_new/dark/end{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/end{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "adQ" = (
 /obj/effect/turf_decal/stripes/yellow/corner{
@@ -162,16 +171,16 @@
 /turf/open/floor/carpet/royalblack,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "aft" = (
-/obj/machinery/vending/hydroseeds{
-	onstation = 0;
-	extended_inventory = 1;
-	shut_up = 1
-	},
-/obj/effect/turf_decal/bot/yellow,
 /obj/effect/turf_decal/siding/dark{
-	dir = 6
+	dir = 5
 	},
-/turf/open/floor/plasteel/dark,
+/obj/machinery/vending/dinnerware{
+	onstation = 0
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "agi" = (
 /obj/structure/stone_tile,
@@ -292,11 +301,11 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "aks" = (
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/hydroponics/constructable/automagic,
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/machinery/light,
-/turf/open/floor/plasteel/smooth/diagonal,
+/obj/structure/chair/stool/bar/directional/south,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "akt" = (
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -539,7 +548,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "are" = (
 /obj/effect/decal/cleanable/blood,
@@ -593,12 +602,6 @@
 /turf/open/floor/plasteel/smooth/edge,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "asG" = (
-/obj/machinery/door/airlock{
-	id_tag = "ds1dormfirst";
-	name = "Cabin 4";
-	req_access_txt = "150"
-	},
-/obj/machinery/door/firedoor,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -608,7 +611,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
-/turf/open/floor/plasteel,
+/turf/closed/wall/r_wall/syndicate/nodiagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "asO" = (
 /obj/machinery/rnd/production/circuit_imprinter/department/science,
@@ -827,8 +830,7 @@
 	},
 /area/mine/laborcamp)
 "aBg" = (
-/obj/machinery/light,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/machinery/door/airlock/public/glass,
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "aBi" = (
@@ -854,13 +856,11 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
 	},
-/obj/structure/disposalpipe/junction{
-	dir = 1
-	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "aCk" = (
@@ -912,22 +912,17 @@
 	},
 /area/mine/laborcamp/maintenance/south)
 "aCV" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 8
-	},
-/obj/structure/closet/secure_closet/ds2atmos{
-	anchorable = 0;
-	anchored = 1
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 10
+/obj/machinery/portable_atmospherics/canister,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
 	},
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "aDe" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/yellow/auto,
@@ -944,19 +939,13 @@
 	color = "#ad7617";
 	name = "disposal marker"
 	},
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/anticorner,
+/turf/open/floor/plasteel/white/textured/corner{
+	dir = 1
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "aEJ" = (
 /obj/structure/railing{
@@ -1128,15 +1117,17 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "aIz" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
+/obj/structure/decorative/fluff{
+	icon = 'icons/turf/floors.dmi';
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-m";
+	anchored = 1;
+	name = "staircase";
+	desc = "A small step for the humanity, and so is for you.";
+	color = "#474747"
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/machinery/power/rtg/advanced,
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/dark/smooth/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "aJb" = (
 /obj/structure/stone_tile/surrounding_tile,
 /obj/structure/stone_tile/surrounding_tile{
@@ -1438,14 +1429,15 @@
 /turf/open/floor/plating,
 /area/mine/engineering)
 "aVl" = (
-/obj/machinery/airalarm/directional/south{
-	req_access = list(150)
+/obj/machinery/airalarm/directional/south,
+/obj/structure/railing{
+	color = "#36373a"
 	},
-/obj/machinery/light,
 /obj/machinery/jukebox{
-	req_one_access = null
+	req_one_access = null;
+	pixel_x = -1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "aVX" = (
 /obj/structure/stone_tile/cracked{
@@ -1475,7 +1467,7 @@
 /obj/effect/turf_decal/bot/white{
 	name = "storage marker"
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "aWN" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
@@ -1618,7 +1610,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "bbx" = (
 /obj/effect/turf_decal/stripes/yellow,
@@ -1640,12 +1632,10 @@
 	},
 /area/mine/laborcamp)
 "bbC" = (
-/obj/structure/chair/sofa/right{
-	color = "#800000";
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plasteel/dark/side{
 	dir = 1
 	},
-/obj/structure/railing,
-/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bbR" = (
 /obj/machinery/hydroponics/constructable,
@@ -1667,9 +1657,28 @@
 /turf/open/floor/circuit/red,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "bcg" = (
-/obj/structure/cable/yellow,
-/obj/machinery/power/rtg/advanced,
-/turf/open/floor/catwalk_floor,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/obj/effect/turf_decal/trimline/yellow/end{
+	dir = 1
+	},
+/obj/machinery/door/firedoor,
+/obj/structure/fans/tiny,
+/obj/machinery/atmospherics/pipe/simple/brown/visible{
+	dir = 8
+	},
+/obj/machinery/door/airlock/hatch,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "bcz" = (
 /obj/structure/cable/yellow{
@@ -1695,9 +1704,11 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/mine/production)
 "bdc" = (
-/obj/structure/dresser,
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/machinery/light/floor,
+/turf/open/floor/plasteel/dark/side{
+	dir = 10
+	},
+/area/ruin/lavaland/unpowered/deepspaceone/main)
 "bdi" = (
 /obj/structure/chair/sofa/corp/corner{
 	dir = 4
@@ -1756,9 +1767,6 @@
 	dir = 1;
 	req_access_txt = "150"
 	},
-/obj/machinery/door/window/survival_pod{
-	req_access_txt = "150"
-	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bfx" = (
@@ -1775,20 +1783,11 @@
 	},
 /area/mine/engineering/maintenance)
 "bgj" = (
-/obj/effect/turf_decal/tile/red{
+/obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 8
 	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/components/trinary/filter/layer4{
-	dir = 4
-	},
-/obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/dark/side{
-	dir = 1
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/grass,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bgl" = (
 /obj/structure/disposalpipe/segment{
 	dir = 5
@@ -1885,11 +1884,14 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "biz" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
+/obj/machinery/door/airlock/public/glass{
+	name = "Hydroponics";
+	req_access_txt = "150"
 	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/machinery/door/firedoor,
+/obj/machinery/door/firedoor,
+/turf/open/floor/plasteel/dark,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "biO" = (
 /obj/structure/stone_tile/center,
 /obj/structure/stone_tile/surrounding_tile,
@@ -1912,9 +1914,11 @@
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "bjF" = (
-/obj/structure/chair/sofa/bench/left,
-/turf/open/floor/plasteel/elevatorshaft,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/machinery/light/directional/west,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bjJ" = (
 /obj/structure/stone_tile/cracked{
 	dir = 8
@@ -1980,7 +1984,7 @@
 	req_access_txt = null
 	},
 /turf/open/floor/plasteel/white/smooth/small,
-/area/ruin/lavaland/unpowered/deepspaceone/reactor)
+/area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms/fitness_shower)
 "bkT" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/yellow/auto,
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/supply/hidden/layer2,
@@ -2013,11 +2017,14 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
 "blo" = (
-/obj/structure/chair/comfy{
-	color = "#800000";
-	dir = 4
+/obj/effect/turf_decal/siding/wood/corner,
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
 	},
-/turf/open/floor/plasteel/dark,
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "blB" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
@@ -2438,16 +2445,10 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "bxf" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 9
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
+	dir = 4
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/junction/flip{
-	dir = 1
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/grass,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bxk" = (
 /obj/effect/turf_decal/siding/wood{
@@ -2471,10 +2472,16 @@
 	},
 /area/mine/laborcamp/security)
 "bxN" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
+/obj/structure/table,
+/obj/machinery/reagentgrinder,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 1
 	},
-/turf/open/floor/plasteel,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4;
+	pixel_x = 5
+	},
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bxX" = (
 /obj/machinery/camera/xray/directional/west{
@@ -2486,7 +2493,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "byb" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -2553,10 +2560,12 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/storage)
 "bAu" = (
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/processor,
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/machinery/atmospherics/components/binary/pump/on{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "bAT" = (
 /obj/effect/turf_decal/stripes/yellow/corner,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -2732,20 +2741,11 @@
 /turf/closed/mineral/random/labormineral/volcanic,
 /area/lavaland/surface/outdoors/unexplored)
 "bHW" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 5
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 4
 	},
-/obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/west{
-	req_access_txt = "150";
-	req_access = list(150)
-	},
-/obj/machinery/light{
-	dir = 8;
-	light_color = "#e8eaff"
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/grass/grass3,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bIb" = (
 /obj/structure/chair/sofa/bench/left{
 	dir = 8
@@ -2993,11 +2993,13 @@
 /turf/open/floor/plasteel/textured/large,
 /area/mine/laborcamp)
 "bPI" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 10
+/obj/structure/disposalpipe/segment{
+	dir = 1
 	},
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/plasteel/dark/side{
+	dir = 1
+	},
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bPL" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -3087,25 +3089,16 @@
 /turf/open/floor/plating,
 /area/mine/common/maintenance/south)
 "bSh" = (
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
-	},
-/obj/effect/turf_decal/trimline/yellow/end{
-	dir = 1
-	},
-/obj/machinery/door/firedoor,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/fans/tiny,
-/obj/machinery/atmospherics/pipe/simple/brown/visible{
-	dir = 8
+/obj/machinery/atmospherics/components/trinary/mixer{
+	dir = 4
 	},
-/obj/machinery/door/airlock/hatch,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "bSz" = (
 /obj/item/kirbyplants/random,
@@ -3269,9 +3262,10 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/machinery/atmospherics/components/trinary/mixer{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/brown/visible{
+	dir = 6
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "bWo" = (
@@ -3322,7 +3316,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "bXE" = (
 /obj/structure/dresser,
@@ -3410,14 +3404,13 @@
 /turf/open/floor/catwalk_floor,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "bYY" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden{
-	dir = 4
+/obj/effect/turf_decal/siding/dark/corner{
+	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "bZH" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -3544,7 +3537,7 @@
 "cdx" = (
 /obj/effect/turf_decal/stripes/yellow/corner,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "cdO" = (
 /obj/structure/stone_tile/cracked,
@@ -3609,13 +3602,11 @@
 /turf/open/floor/plasteel/textured,
 /area/mine/common/upper)
 "cfE" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/cable/yellow{
-	icon_state = "1-2"
+	icon_state = "0-1"
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 1
+/obj/machinery/power/apc/auto_name/directional/south{
+	req_access = list(150)
 	},
 /turf/open/floor/plasteel/dark/side{
 	dir = 1
@@ -3687,7 +3678,6 @@
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/crowbar/red/sec,
 /obj/item/gun_voucher/syndicate,
-/obj/item/gun_voucher/syndicate,
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "chw" = (
@@ -3729,18 +3719,12 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "chO" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
-/obj/machinery/recharge_station,
-/obj/machinery/atmospherics/pipe/simple/brown/visible{
-	dir = 6
-	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 5
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/grass/grass2,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "chW" = (
 /obj/structure/table/abductor,
 /turf/open/floor/plating/abductor,
@@ -3751,18 +3735,10 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "ciA" = (
-/obj/structure/table/reinforced,
-/obj/machinery/smartfridge/disks{
-	pixel_y = 2
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
 	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 8
-	},
-/obj/item/storage/box/disks_plantgene{
-	pixel_x = 7
-	},
-/obj/item/seeds/gatfruit,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/grass/grass3,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "ciU" = (
 /obj/structure/closet/secure_closet/personal,
@@ -3825,21 +3801,9 @@
 /turf/open/floor/plating,
 /area/mine/engineering/maintenance)
 "clc" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/machinery/power/rtg/advanced,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/area/ruin/lavaland/unpowered)
 "cls" = (
 /obj/effect/turf_decal/lunar_sand/plating,
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
@@ -3851,10 +3815,21 @@
 /turf/open/floor/plating,
 /area/lavaland/surface/outdoors)
 "clu" = (
-/obj/structure/railing{
-	dir = 4
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 10
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "clI" = (
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -3948,8 +3923,10 @@
 /turf/open/floor/catwalk_floor/iron_white,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "cop" = (
-/obj/structure/railing/corner,
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 4
+	},
+/turf/open/floor/grass/grass2,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cpd" = (
 /obj/machinery/light/floor,
@@ -3958,11 +3935,14 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "cpr" = (
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
 	},
-/obj/item/ashtray,
-/turf/open/floor/plasteel/dark,
+/obj/structure/chair/sofa/middle{
+	color = "#800000"
+	},
+/obj/machinery/light/directional/north,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cqn" = (
 /obj/structure/deployable_barricade/wooden,
@@ -4008,7 +3988,7 @@
 /obj/effect/turf_decal/stripes/yellow/corner{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "crM" = (
 /obj/machinery/porta_turret/syndicate{
@@ -4134,16 +4114,6 @@
 	},
 /turf/open/floor/wood/wood_large,
 /area/mine/common/sauna)
-"cwy" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden{
-	dir = 1
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cxf" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
@@ -4154,12 +4124,13 @@
 /turf/open/floor/plasteel/dark/corner,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cxo" = (
-/obj/machinery/smartfridge/food,
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/grass,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cyr" = (
 /obj/effect/turf_decal/tile/brown/full,
@@ -4240,15 +4211,23 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "cAE" = (
-/obj/structure/table/wood,
-/obj/item/clipboard,
-/obj/item/toy/figure/mime,
-/obj/item/storage/box/syndie_kit/mimery,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/brown/visible{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
 	dir = 1
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 6
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "cAO" = (
 /obj/structure/stone_tile/block{
 	dir = 4
@@ -4344,7 +4323,7 @@
 	},
 /obj/machinery/button/door{
 	pixel_y = -26;
-	id = "кто-прочитал-тот-гей"
+	id = "ds1dockshut"
 	},
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
@@ -4523,10 +4502,10 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "cLr" = (
-/obj/structure/flora/grass/jungle,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible{
 	dir = 4
 	},
+/obj/structure/flora/grass/jungle,
 /turf/open/floor/plating/smooth/grass/lavaland_jungle,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "cLw" = (
@@ -4614,11 +4593,13 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "cPe" = (
-/obj/machinery/griddle,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 4
+/obj/structure/chair/comfy/black{
+	dir = 1
 	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/effect/turf_decal/siding/dark{
+	dir = 6
+	},
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cPo" = (
 /obj/machinery/light{
@@ -4765,10 +4746,10 @@
 /turf/open/floor/plasteel/textured,
 /area/mine/common/lower)
 "cUZ" = (
-/obj/structure/railing/corner{
-	dir = 4
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "cVf" = (
 /obj/machinery/power/apc/auto_name/north{
@@ -4795,11 +4776,14 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/biolab)
 "cVx" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
+/obj/structure/bookcase/random{
+	pixel_x = 3
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -4983,8 +4967,21 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/maintenance/south)
 "cZV" = (
-/obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 5
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dac" = (
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -5278,10 +5275,11 @@
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "dlR" = (
-/obj/structure/closet/secure_closet/freezer/meat{
-	req_access_txt = "150"
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4;
+	pixel_x = 4
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/carpet/monochrome,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dmA" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -5311,43 +5309,46 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/laborcamp/entry)
 "dnk" = (
-/obj/machinery/light{
-	dir = 4
+/obj/machinery/vending/hydroseeds{
+	can_astar_pass = 1;
+	all_products_free = 1
 	},
-/obj/structure/extinguisher_cabinet/directional/east,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dnl" = (
 /obj/machinery/light/floor,
 /obj/machinery/airalarm/directional/west,
-/turf/open/floor/plasteel/dark/corner,
+/turf/open/floor/plasteel/dark/side{
+	dir = 9
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "dnp" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 1
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden{
-	dir = 1
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
 	},
 /obj/structure/cable/yellow{
-	icon_state = "2-4"
+	icon_state = "2-8"
 	},
-/obj/structure/disposalpipe/junction{
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dnJ" = (
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+/obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden{
+/obj/structure/chair/sofa/left{
+	color = "#800000";
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dnR" = (
 /obj/structure/stone_tile{
@@ -5497,11 +5498,11 @@
 /turf/open/floor/plasteel/dark/telecomms,
 /area/mine/engineering/telecomms_floor2)
 "dtU" = (
-/obj/structure/table/reinforced,
-/obj/machinery/reagentgrinder{
-	pixel_y = 10
+/obj/effect/turf_decal/siding/wood/end{
+	dir = 4
 	},
-/turf/open/floor/plasteel,
+/obj/structure/extinguisher_cabinet/directional/south,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "due" = (
 /obj/effect/turf_decal/stripes/blue,
@@ -5526,14 +5527,16 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "duy" = (
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/hydroponics/constructable/automagic,
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
+/obj/effect/turf_decal/bot/white{
+	pixel_x = -3
 	},
-/turf/open/floor/plasteel/smooth/diagonal,
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/obj/machinery/icecream_vat{
+	pixel_x = -3
+	},
+/turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dvs" = (
 /obj/structure/stone_tile/slab,
@@ -5794,27 +5797,13 @@
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "dDP" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/plantgenes{
+	pixel_y = 6
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/portable_atmospherics/canister,
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
-	},
-/obj/machinery/power/apc/auto_name/north{
-	req_access = list(150)
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/plasteel/dark/side,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/item/seeds/gatfruit,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dDQ" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 8
@@ -6064,10 +6053,16 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "dKW" = (
-/obj/structure/railing{
-	dir = 8
+/obj/structure/cable{
+	icon_state = "2-4"
 	},
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/turf/open/floor/catwalk_floor,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "dLs" = (
 /obj/effect/turf_decal/siding/white{
@@ -6285,7 +6280,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "dTO" = (
 /obj/machinery/chem_heater,
@@ -6346,10 +6341,10 @@
 /turf/open/floor/carpet/royalblack,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "dUL" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "dUZ" = (
@@ -6603,22 +6598,19 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "dZU" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/machinery/atmospherics/pipe/simple/brown/visible{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 10
+/obj/structure/cable{
+	icon_state = "1-4"
 	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "eak" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -6649,12 +6641,16 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers)
 "eaY" = (
-/obj/structure/disposalpipe/segment,
-/obj/structure/chair/comfy{
-	color = "#800000";
-	dir = 1
+/obj/machinery/holopad,
+/obj/effect/turf_decal/box/white{
+	color = "#FF3B3B"
 	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/bot_white{
+	color = "#FF3B3B"
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/wood/large,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "eaZ" = (
 /turf/closed/indestructible/riveted/boss,
@@ -6712,19 +6708,16 @@
 /turf/closed/wall/r_wall/syndicate,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "edD" = (
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
 /obj/machinery/vending/syndichem,
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/anticorner{
+	dir = 4
+	},
+/turf/open/floor/plasteel/white/textured/corner{
+	dir = 8
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "edH" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners{
@@ -6845,11 +6838,9 @@
 	dir = 8
 	},
 /obj/machinery/light/directional/north,
-/obj/item/circuitboard/machine/mining_equipment_vendor/golem,
-/obj/structure/frame/machine{
-	anchored = 1;
-	state = 2;
-	icon_state = "box_1"
+/obj/machinery/equipment_vendor/golem{
+	pixel_x = 3;
+	pixel_y = 2
 	},
 /turf/open/floor/plasteel/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
@@ -6882,13 +6873,21 @@
 /area/ruin/lavaland/unpowered/deepspaceone/virology)
 "ejY" = (
 /obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/effect/spawner/structure/window/plastitanium,
-/turf/open/floor/plating,
+/obj/effect/turf_decal/trimline/yellow,
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/obj/machinery/door/firedoor,
+/obj/structure/fans/tiny,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/door/airlock/hatch/syndicate{
+	name = "engineering storage"
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "ekQ" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
@@ -6963,7 +6962,7 @@
 /obj/item/storage/box/syringes{
 	pixel_y = 3
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "enk" = (
 /turf/open/floor/plating{
@@ -7017,7 +7016,7 @@
 "epO" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "epV" = (
 /obj/structure/cable{
@@ -7385,10 +7384,7 @@
 /turf/open/floor/plasteel/white/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "eBb" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "eBd" = (
 /obj/machinery/atmospherics/components/unary/thermomachine/heater/on{
@@ -7645,7 +7641,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "eGV" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/yellow/auto,
@@ -8102,10 +8098,12 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "eUL" = (
-/obj/structure/disposalpipe/junction{
-	dir = 8
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/reagent_containers/food/drinks/shaker{
+	pixel_x = 9;
+	pixel_y = 2
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "eUQ" = (
 /obj/structure/frame/machine{
@@ -8133,7 +8131,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "eWW" = (
 /obj/structure/table/wood/fancy/blackred,
@@ -8186,7 +8184,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "eYV" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -8339,15 +8337,24 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "fbX" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
+/obj/structure/closet/secure_closet/freezer/meat{
+	req_access_txt = "150";
+	pixel_x = 3;
+	pixel_y = 0
 	},
-/turf/open/floor/plasteel,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/item/reagent_containers/food/snacks/meat/slab/monkey,
+/obj/effect/turf_decal/bot/white{
+	pixel_x = 3
+	},
+/turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "fbY" = (
 /obj/structure/stone_tile/block/burnt{
@@ -8436,22 +8443,30 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/mine/medical)
 "ffd" = (
-/obj/structure/railing{
-	dir = 8
+/obj/machinery/light{
+	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+/obj/structure/cable{
+	icon_state = "0-2"
 	},
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/machinery/power/rtg/advanced/fullupgrade,
+/turf/open/floor/catwalk_floor,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "ffE" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/visible{
-	dir = 1
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
 	},
-/turf/open/floor/catwalk_floor/iron_dark,
+/obj/machinery/portable_atmospherics/canister,
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "ffM" = (
 /obj/effect/turf_decal/tile/dark/opposingcorners,
@@ -8500,12 +8515,16 @@
 /turf/open/floor/plating,
 /area/mine/engineering)
 "fgI" = (
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/grass,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "fgL" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 5
+	},
+/obj/structure/chair/sofa/corner/maroon{
+	color = "#800000"
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "fgX" = (
 /obj/effect/turf_decal/bot,
@@ -8541,11 +8560,9 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "fhH" = (
-/obj/structure/disposalpipe/segment{
-	dir = 5
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
+/obj/machinery/door/airlock/public/glass{
+	name = "Hydroponics";
+	req_access_txt = "150"
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -9005,16 +9022,16 @@
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "fwJ" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
-	},
-/obj/machinery/disposal/bin,
-/obj/effect/turf_decal/bot/yellow,
-/obj/structure/disposalpipe/trunk{
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s";
 	dir = 8
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/plasteel,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "fwK" = (
 /obj/structure/stone_tile/slab,
 /turf/open/lava/smooth{
@@ -9023,11 +9040,10 @@
 /area/ruin/lavaland/unpowered/ash_walkers)
 "fwT" = (
 /obj/machinery/monkey_recycler,
-/turf/open/floor/catwalk_floor/iron,
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "fxa" = (
 /obj/structure/filingcabinet,
-/obj/item/folder/syndicate/mining,
 /obj/effect/turf_decal/bot/white,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
@@ -9273,8 +9289,10 @@
 /turf/open/floor/catwalk_floor,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "fEQ" = (
-/obj/machinery/holopad,
-/turf/open/floor/plasteel,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "fEU" = (
 /obj/structure/cable/yellow{
@@ -9282,6 +9300,9 @@
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
+	},
+/obj/structure/bookcase/random{
+	pixel_x = 3
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -9468,11 +9489,9 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "fIp" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
+/obj/machinery/atmospherics/components/unary/passive_vent/layer4,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
-/area/ruin/lavaland/unpowered/deepspaceone/reactor)
+/area/ruin/lavaland/unpowered)
 "fIQ" = (
 /obj/item/relic,
 /obj/effect/decal/cleanable/cobweb,
@@ -9542,6 +9561,9 @@
 /area/mine/common)
 "fKu" = (
 /obj/structure/flora/tree/spookytime,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "fKG" = (
@@ -9725,7 +9747,7 @@
 	name = "xenobiology management console";
 	networks = list("ds1xenobio")
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "fQh" = (
 /obj/machinery/door/airlock/external{
@@ -9983,13 +10005,13 @@
 /turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "gaB" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/neutral/filled/warning{
 	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel/dark/side,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gaP" = (
@@ -10028,13 +10050,11 @@
 	pixel_y = 0
 	},
 /obj/structure/rack/shelf,
-/obj/item/gun/energy/ionrifle{
-	pixel_x = 1;
-	pixel_y = 7
+/obj/item/gun/grenadelauncher{
+	pixel_y = -6
 	},
-/obj/item/gun/ballistic/shotgun/eshotgun{
-	pixel_x = 1;
-	pixel_y = -5
+/obj/item/gun/grenadelauncher{
+	pixel_y = 5
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
@@ -10107,15 +10127,15 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "gfJ" = (
-/obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/light{
+/obj/structure/marker_beacon/burgundy,
+/obj/structure/table/wood/fancy/red,
+/obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/cafeteria,
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gfK" = (
 /obj/structure/stone_tile/block/cracked,
@@ -10209,26 +10229,45 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "gij" = (
-/obj/structure/closet/secure_closet/personal/cabinet,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/structure/hedge,
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s";
 	dir = 8
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/plasteel/dark,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "giZ" = (
-/obj/structure/rack/shelf,
-/obj/item/crowbar/power/syndicate{
-	pixel_y = -8
-	},
-/obj/item/crowbar/power/syndicate{
-	pixel_y = 7
-	},
-/obj/item/crowbar/power/syndicate{
-	pixel_y = -1
-	},
 /obj/effect/turf_decal/siding/dark,
 /obj/effect/turf_decal/siding/dark{
 	dir = 10
+	},
+/obj/structure/closet/secure_closet{
+	anchored = 1;
+	icon = 'icons/obj/closet.dmi';
+	icon_state = "riot";
+	name = "armory gear locker";
+	req_access_txt = "151"
+	},
+/obj/item/gun/energy/e_gun/dragnet/snare,
+/obj/item/storage/box/flashbangs{
+	pixel_x = -3
+	},
+/obj/item/gun/energy/e_gun/dragnet/snare,
+/obj/item/storage/box/pinpointer_pairs,
+/obj/item/storage/box/pinpointer_pairs,
+/obj/item/grenade/barrier{
+	pixel_y = 2
+	},
+/obj/item/grenade/barrier{
+	pixel_y = 2
+	},
+/obj/item/grenade/barrier{
+	pixel_y = 2
+	},
+/obj/item/grenade/barrier{
+	pixel_y = 2
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
@@ -10319,15 +10358,15 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
 	dir = 4
 	},
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/half{
+	dir = 4
+	},
+/turf/open/floor/plasteel/white/textured/half{
+	dir = 8
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "gnC" = (
 /obj/effect/turf_decal/siding/purple/corner{
@@ -10459,10 +10498,15 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "gsF" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gsM" = (
 /obj/structure/stone_tile/slab,
@@ -10549,26 +10593,23 @@
 	},
 /area/mine/laborcamp)
 "gux" = (
-/obj/machinery/light{
-	dir = 4
+/obj/structure/frame/machine{
+	anchored = 1;
+	icon_state = "box_1";
+	state = 2
 	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "guy" = (
-/obj/machinery/door/airlock{
-	name = "Disposals";
-	req_access_txt = "150"
+/obj/structure/closet/secure_closet/personal{
+	icon_state = "cabinet"
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4;
+	pixel_x = 4
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/carpet/monochrome,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "guC" = (
 /obj/structure/barricade/wooden/shadow,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -10755,10 +10796,12 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "gBE" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
 	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/firedoor,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gBN" = (
 /obj/effect/turf_decal/bot/white,
@@ -10934,10 +10977,15 @@
 /turf/open/indestructible/necropolis,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "gHr" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
-/obj/machinery/portable_atmospherics/scrubber,
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/machinery/light/floor{
+	brightness = 7.5;
+	pixel_y = 15
+	},
+/obj/effect/turf_decal/trimline/neutral{
+	pixel_y = 15
+	},
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gHw" = (
 /obj/effect/turf_decal/trimline/purple/warning{
 	dir = 1
@@ -11014,20 +11062,27 @@
 	},
 /area/mine/laborcamp/security)
 "gIR" = (
-/obj/machinery/light{
-	dir = 8;
-	light_color = "#e8eaff"
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gIS" = (
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/airalarm/directional/south{
-	req_access = list(150)
+/obj/structure/closet/secure_closet/freezer/kitchen{
+	req_access = null;
+	req_access_txt = "150"
 	},
-/obj/machinery/hydroponics/constructable/automagic,
-/turf/open/floor/plasteel/smooth/diagonal,
+/obj/item/reagent_containers/food/condiment/milk,
+/obj/item/reagent_containers/food/condiment/soymilk,
+/obj/item/storage/fancy/egg_box,
+/obj/machinery/light/dim/directional/south,
+/obj/item/storage/fancy/egg_box,
+/obj/item/reagent_containers/food/condiment/soymilk,
+/obj/item/reagent_containers/food/condiment/milk,
+/obj/item/reagent_containers/food/condiment/flour,
+/obj/item/reagent_containers/food/condiment/flour,
+/obj/item/reagent_containers/food/condiment/flour,
+/obj/item/reagent_containers/food/condiment/rice,
+/obj/item/reagent_containers/food/condiment/sugar,
+/obj/effect/turf_decal/bot/white,
+/turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gIZ" = (
 /obj/structure/reagent_dispensers/watertank/high,
@@ -11066,7 +11121,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "gJC" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -11389,31 +11444,42 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "gTv" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
 /obj/structure/closet/secure_closet{
 	anchored = 1;
 	icon = 'icons/obj/closet.dmi';
 	icon_state = "riot";
-	name = "armory munitions locker";
+	name = "armory gear locker";
 	req_access_txt = "151"
 	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 1
-	},
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
+/obj/item/ammo_box/magazine/acr5m30/ap,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
 /obj/item/ammo_box/shotgun/loaded/buckshot,
-/obj/item/ammo_box/shotgun/loaded/stunslug,
-/obj/item/ammo_box/shotgun/loaded/stunslug,
-/obj/item/ammo_box/shotgun/loaded/stunslug,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
-/obj/item/ammo_box/magazine/m556/ap,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
+/obj/item/ammo_box/shotgun/loaded/buckshot,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
 "gTy" = (
@@ -11434,12 +11500,6 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "gUv" = (
-/obj/machinery/door/airlock{
-	id_tag = "ds1dormfirst";
-	name = "Cabin 3";
-	req_access_txt = "150"
-	},
-/obj/machinery/door/firedoor,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -11449,6 +11509,12 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
+/obj/machinery/door/airlock{
+	id_tag = "ds1dormfirst";
+	name = "Cabin 3";
+	req_access_txt = "150"
+	},
+/obj/machinery/door/firedoor,
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "gUB" = (
@@ -11531,9 +11597,6 @@
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "gYh" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
@@ -11682,12 +11745,8 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "hdj" = (
-/obj/machinery/door/airlock/public/glass{
-	name = "Diner"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/dark,
+/obj/machinery/chem_dispenser/mutagensaltpeter,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "hdu" = (
 /obj/machinery/conveyor_switch/oneway{
@@ -11772,15 +11831,17 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "hhl" = (
-/obj/effect/turf_decal/stripes/blue{
-	dir = 1
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock{
+	id_tag = "ds1dormfirst";
+	name = "Cabin 4";
+	req_access_txt = "150"
 	},
-/obj/effect/turf_decal/bot/white,
-/turf/open/floor/plasteel/white/smooth/large,
-/area/ruin/lavaland/unpowered/deepspaceone/chemistry)
+/turf/open/floor/plasteel,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "hhq" = (
 /obj/effect/turf_decal/big_sign/syndicate/bottom/left,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "hhv" = (
 /obj/effect/spawner/structure/window/plastitanium,
@@ -11793,7 +11854,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "hhL" = (
 /obj/machinery/atmospherics/components/binary/pump/off{
@@ -11818,10 +11879,13 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/maintenance)
 "hiZ" = (
-/obj/structure/flora/tree/jungle,
-/obj/structure/flora/junglebush/c,
-/turf/open/floor/plating/smooth/grass/lavaland_jungle,
-/area/lavaland/surface/outdoors)
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/chem_dispenser/drinks/beer/fullupgrade{
+	dir = 1
+	},
+/obj/machinery/light_switch/directional/south,
+/turf/open/floor/wood/wood_parquet,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "hjH" = (
 /obj/machinery/shower{
 	dir = 8;
@@ -11857,10 +11921,10 @@
 /turf/open/floor/plating,
 /area/mine/storage)
 "hmn" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /obj/machinery/door/poddoor/shutters/window/preopen{
 	id = "syndicatedunereactorshutters"
 	},
@@ -11921,6 +11985,9 @@
 /obj/item/xenoarch/help/cargo/ds,
 /obj/item/xenoarch/help/cargo/ds,
 /obj/structure/table/reinforced/plastitaniumglass,
+/obj/structure/railing{
+	dir = 1
+	},
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "hoe" = (
@@ -12004,7 +12071,7 @@
 "hqw" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "hqV" = (
 /obj/structure/curtain/goliath,
@@ -12021,13 +12088,20 @@
 /turf/open/floor/wood/wood_large,
 /area/mine/common/atrium)
 "hrC" = (
-/obj/machinery/light{
-	dir = 8;
-	light_color = "#e8eaff"
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/brown/visible{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 9
+	},
+/turf/open/floor/plasteel/elevatorshaft,
+/area/ruin/lavaland/unpowered)
 "hrT" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -12752,14 +12826,10 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/effect/turf_decal/tile/blue{
+/obj/effect/turf_decal/tile/blue/half{
 	dir = 1
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
-/turf/open/floor/plasteel/white/textured/large,
+/turf/open/floor/plasteel/white/textured/half,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "hNa" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -13048,14 +13118,6 @@
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/supply/hidden/layer2,
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/production)
-"hVA" = (
-/obj/machinery/disposal/bin,
-/obj/effect/turf_decal/bot/yellow,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "hVB" = (
 /obj/effect/decal/cleanable/blood{
 	icon_state = "gib3"
@@ -13090,7 +13152,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/catwalk_floor/iron_dark,
+/turf/open/floor/catwalk_floor/iron,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "hXm" = (
 /obj/structure/table,
@@ -13100,7 +13162,11 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "hXt" = (
-/turf/open/floor/plasteel/dark,
+/obj/structure/chair/stool/bar/directional/south,
+/obj/item/toy/plush/mothplushie/reskin/firewatch{
+	pixel_y = 3
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "hYb" = (
 /obj/structure/stone_tile/slab/cracked,
@@ -13220,21 +13286,15 @@
 /turf/open/floor/plasteel/textured/edge,
 /area/mine/laborcamp)
 "ice" = (
-/obj/machinery/door/airlock/grunge{
-	name = "Bar";
-	req_access_txt = "150"
-	},
-/obj/effect/turf_decal/siding/thinplating/dark/corner{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/turf_decal/tile{
+/obj/structure/hedge,
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s";
 	dir = 8
-	},
-/obj/effect/turf_decal/tile{
-	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -13260,7 +13320,7 @@
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "idw" = (
 /obj/machinery/recharge_station,
@@ -13414,12 +13474,18 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "iht" = (
+/obj/machinery/atmospherics/components/trinary/filter/layer4{
+	dir = 4
+	},
+/obj/effect/turf_decal/bot/yellow,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "iiG" = (
 /obj/structure/sign/poster/contraband/energy_swords{
 	pixel_y = 32
@@ -13494,7 +13560,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "ikG" = (
 /obj/machinery/button/door{
@@ -13609,7 +13675,7 @@
 /area/lavaland/necropolis)
 "ioO" = (
 /obj/effect/turf_decal/big_sign/syndicate/middle/right,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "ipb" = (
 /obj/structure/bonfire,
@@ -13686,7 +13752,7 @@
 "iqY" = (
 /obj/effect/turf_decal/big_sign/syndicate/bottom/left,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "irf" = (
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/supply/hidden/layer2,
@@ -13796,17 +13862,19 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "iur" = (
-/obj/machinery/vending/dinnerware{
-	extended_inventory = 1;
-	shut_up = 1
+/obj/structure/chair/comfy/black{
+	dir = 1
 	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iuM" = (
-/obj/structure/cable{
+/obj/structure/flora/tree/spookybranch,
+/obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/structure/flora/tree/spookybranch,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "iuR" = (
@@ -13915,13 +13983,10 @@
 /turf/open/floor/carpet/royalblack,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "ixQ" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 4
 	},
-/obj/machinery/hydroponics/constructable/automagic,
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/smooth/diagonal,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iyn" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
@@ -14163,15 +14228,10 @@
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "iEC" = (
-/obj/structure/table,
-/obj/machinery/chem_dispenser/drinks/beer/fullupgrade{
-	dir = 1;
-	flags_1 = 2
-	},
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 1
-	},
-/turf/open/floor/plasteel,
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/coffeemaker,
+/obj/machinery/firealarm/directional/west,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iEQ" = (
 /obj/structure/stone_tile/cracked{
@@ -14283,10 +14343,9 @@
 /turf/open/floor/plating,
 /area/mine/common/upper)
 "iJP" = (
-/obj/structure/table/wood/fancy/black,
-/obj/item/pen,
-/obj/item/paper_bin,
-/obj/item/pen,
+/obj/structure/table/wood/fancy/monochrome,
+/obj/item/storage/box/syndie_kit/mimery,
+/obj/item/toy/figure/mime,
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iKn" = (
@@ -14339,6 +14398,29 @@
 /obj/structure/fans/tiny/invisible,
 /turf/open/floor/plating,
 /area/mine/common/upper)
+"iOv" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
+	},
+/turf/open/floor/wood/wood_parquet,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iOH" = (
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 8
@@ -14384,7 +14466,7 @@
 /area/ruin/lavaland/unpowered/deepspaceone/virology)
 "iPu" = (
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/catwalk_floor/iron_dark,
+/turf/open/floor/catwalk_floor/iron,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "iQs" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -14401,13 +14483,9 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/maintenance/west)
 "iRp" = (
-/obj/structure/chair/office/light{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 6
-	},
-/turf/open/floor/plasteel,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "iRE" = (
 /obj/effect/turf_decal/siding/blue{
@@ -14598,7 +14676,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "iYL" = (
 /obj/machinery/atmospherics/components/unary/tank/air{
@@ -14637,20 +14715,13 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "jaG" = (
-/obj/effect/turf_decal/tile/red{
+/obj/structure/stone_tile/block{
 	dir = 8
 	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/light,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 1
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/machinery/hydroponics/constructable,
+/obj/machinery/light/directional/east,
+/turf/open/floor/grass/grass0,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "jaI" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/plasteel/dark{
@@ -14748,7 +14819,7 @@
 /area/lavaland/surface/outdoors)
 "jeB" = (
 /obj/effect/turf_decal/big_sign/syndicate/middle/left,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "jeE" = (
 /obj/structure/stone_tile/block{
@@ -15042,7 +15113,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "jmn" = (
 /turf/closed/wall,
@@ -15097,7 +15168,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "jnu" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -15360,7 +15431,7 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "jud" = (
-/obj/structure/cable{
+/obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/elevatorshaft,
@@ -15574,16 +15645,13 @@
 	},
 /area/mine/laborcamp/security/maintetance)
 "jBO" = (
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
 /obj/machinery/chem_heater,
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/anticorner{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white/textured/corner{
+	dir = 4
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "jBP" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
@@ -15726,7 +15794,7 @@
 /area/lavaland/surface/outdoors)
 "jFn" = (
 /obj/structure/reagent_dispensers/watertank/high,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "jFv" = (
 /obj/structure/flora/biolumi/lamp,
@@ -15750,12 +15818,11 @@
 /turf/open/floor/plasteel/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "jFQ" = (
-/obj/machinery/door/poddoor/preopen{
-	id = "Cafeteria";
-	name = "test chamber blast door"
+/obj/machinery/door/airlock/public/glass,
+/obj/structure/disposalpipe/segment{
+	dir = 1
 	},
-/obj/effect/spawner/structure/window/plastitanium,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "jGj" = (
 /obj/effect/turf_decal/trimline/green/filled/corner{
@@ -15883,24 +15950,17 @@
 	},
 /area/mine/lobby)
 "jKI" = (
-/obj/structure/disposalpipe/segment{
-	dir = 6
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
 	},
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
 	},
-/obj/effect/spawner/lootdrop/three_course_meal{
-	pixel_y = 3
-	},
-/obj/item/reagent_containers/food/condiment/saltshaker{
-	pixel_x = 6;
-	pixel_y = -7
-	},
-/obj/item/reagent_containers/food/condiment/peppermill{
-	pixel_x = 11;
-	pixel_y = -7
-	},
-/turf/open/floor/plasteel/dark,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "jLb" = (
 /obj/structure/stone_tile/block/cracked{
@@ -15912,6 +15972,16 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"jLc" = (
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s"
+	},
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/structure/hedge,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plasteel/dark,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "jLh" = (
 /obj/machinery/light{
 	dir = 4
@@ -15952,9 +16022,11 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/common/maintenance/south)
 "jLO" = (
-/obj/machinery/holopad,
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "jMh" = (
 /obj/structure/chair/office/dark{
 	dir = 1
@@ -16059,15 +16131,13 @@
 	},
 /area/mine/mechbay)
 "jPS" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
+	dir = 8
 	},
-/obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
-	dir = 4;
-	name = "Acid-Proof disposal pipe"
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "jQw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -16300,13 +16370,16 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 1
 	},
-/turf/open/floor/catwalk_floor/iron,
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "jWi" = (
 /turf/closed/wall,
 /area/mine/medical)
 "jWn" = (
 /obj/structure/flora/rock/pile,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "jWp" = (
@@ -16314,7 +16387,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "jWD" = (
 /obj/machinery/door/poddoor/preopen{
@@ -16443,7 +16516,7 @@
 /obj/structure/chair/office/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "kei" = (
 /obj/machinery/rnd/destructive_analyzer,
@@ -16708,7 +16781,7 @@
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "kky" = (
 /obj/effect/turf_decal/big_sign/syndicate/bottom/middle,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "kkz" = (
 /obj/machinery/door/poddoor/preopen{
@@ -16803,11 +16876,12 @@
 	},
 /area/mine/common/upper)
 "kmm" = (
-/obj/machinery/atmospherics/components/unary/passive_vent/layer4{
-	dir = 4
+/obj/structure/cable{
+	icon_state = "0-2"
 	},
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
+/obj/machinery/power/rtg/advanced/fullupgrade,
+/turf/open/floor/catwalk_floor,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "kmF" = (
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 1
@@ -16870,6 +16944,15 @@
 /turf/open/floor/plasteel/dark/telecomms,
 /area/mine/engineering/telecomms_floor1)
 "koY" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
 /obj/machinery/light{
 	dir = 1
 	},
@@ -16881,14 +16964,11 @@
 	pixel_y = 34;
 	specialfunctions = 4
 	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+/obj/machinery/button/door{
+	dir = 8;
+	id = "ds1dormfirstwindow";
+	name = "Dorm Window Control";
+	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -16960,7 +17040,7 @@
 "kqB" = (
 /obj/effect/turf_decal/big_sign/syndicate/middle/left,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "kqU" = (
 /obj/structure/stone_tile/block{
@@ -17054,12 +17134,12 @@
 /turf/open/floor/plating,
 /area/mine/common/maintenance/north)
 "kuC" = (
-/obj/machinery/power/apc/auto_name/north{
-	req_access = list(150)
-	},
 /obj/structure/cable{
 	icon_state = "0-2";
 	pixel_y = 0
+	},
+/obj/machinery/power/apc/auto_name/north{
+	req_access = list(150)
 	},
 /obj/effect/turf_decal/bot,
 /obj/machinery/portable_atmospherics/canister/nitrogen,
@@ -17186,7 +17266,7 @@
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "kxS" = (
 /obj/effect/turf_decal/big_sign/syndicate/middle/middle,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "kyk" = (
 /obj/structure/disposalpipe/segment{
@@ -17195,8 +17275,8 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/manifold4w/supply,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kyx" = (
@@ -17344,7 +17424,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "kEx" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -17369,27 +17449,11 @@
 /turf/open/floor/plasteel/textured,
 /area/mine/laborcamp)
 "kET" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
+/obj/structure/chair/comfy/black,
+/obj/effect/turf_decal/siding/dark{
+	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/door/window/survival_pod{
-	dir = 4;
-	req_access_txt = "151"
-	},
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
-	},
-/obj/structure/table/reinforced,
-/obj/item/ashtray/plastic,
-/obj/machinery/door/poddoor/preopen{
-	id = "Cafeteria";
-	name = "test chamber blast door"
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kFa" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -17421,6 +17485,10 @@
 	dir = 1
 	},
 /area/mine/common/dorm1)
+"kFo" = (
+/obj/machinery/chem_master,
+/turf/open/floor/wood/wood_parquet,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kFq" = (
 /obj/structure/stone_tile/surrounding_tile/cracked,
 /obj/structure/stone_tile{
@@ -17454,14 +17522,11 @@
 /turf/open/floor/wood/wood_diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "kFJ" = (
-/obj/structure/closet/secure_closet/freezer/kitchen{
-	req_access = null;
-	req_access_txt = "150"
+/obj/structure/stone_tile/block{
+	dir = 8
 	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/plasteel,
+/obj/machinery/hydroponics/constructable,
+/turf/open/floor/grass/grass0,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kFU" = (
 /obj/item/folder/white,
@@ -17483,7 +17548,11 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "kGd" = (
-/obj/structure/frame/machine,
+/obj/structure/frame/machine{
+	anchored = 1;
+	state = 2;
+	icon_state = "box_1"
+	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "kGh" = (
@@ -17617,12 +17686,6 @@
 /turf/open/floor/wood/wood_large,
 /area/ruin/lavaland/unpowered/deepspaceone/comms_officer)
 "kJK" = (
-/obj/machinery/door/airlock{
-	id_tag = "ds1dormsecond";
-	name = "Cabin 3";
-	req_access_txt = "150"
-	},
-/obj/machinery/door/firedoor,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -17632,6 +17695,12 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
+/obj/machinery/door/airlock{
+	id_tag = "ds1dormsecond";
+	name = "Cabin 3";
+	req_access_txt = "150"
+	},
+/obj/machinery/door/firedoor,
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kKC" = (
@@ -17715,11 +17784,11 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/structure/fans/tiny,
-/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/disposalpipe/segment{
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 4
 	},
 /obj/machinery/door/airlock/hatch,
@@ -17733,10 +17802,16 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "kMq" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "kMC" = (
 /turf/open/floor/plasteel/stairs/medium,
@@ -17930,7 +18005,7 @@
 /area/ruin/lavaland/unpowered/ash_walkers)
 "kSS" = (
 /obj/machinery/smartfridge/extract/preloaded,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "kSW" = (
 /obj/effect/decal/cleanable/plasma,
@@ -18056,11 +18131,17 @@
 /turf/open/indestructible/necropolis,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "kXG" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 9
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/brown/visible{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "kXR" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/machinery/door/airlock/external{
@@ -18096,12 +18177,12 @@
 /turf/open/floor/plasteel/elevatorshaft,
 /area/lavaland/surface/outdoors)
 "kZg" = (
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
 /obj/effect/decal/cleanable/oil,
 /obj/structure/disposaloutlet{
 	dir = 1
-	},
-/obj/structure/disposalpipe/trunk{
-	dir = 8
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -18378,7 +18459,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "ljA" = (
 /obj/structure/stone_tile/block/cracked{
@@ -18426,7 +18507,7 @@
 /obj/machinery/atmospherics/components/binary/volume_pump{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "lkb" = (
 /obj/effect/turf_decal/stripes{
@@ -18436,13 +18517,11 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "lke" = (
-/obj/machinery/door/firedoor,
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/machinery/atmospherics/pipe/manifold/supply/visible{
+	dir = 1
 	},
-/obj/item/ashtray,
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "lkG" = (
 /turf/closed/wall/r_wall,
 /area/mine/laborcamp/security/maintetance)
@@ -18678,16 +18757,11 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "lqs" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/cable/yellow{
-	icon_state = "1-2"
+	icon_state = "1-8"
 	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/turf/closed/wall/r_wall/syndicate/nodiagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "lqF" = (
 /obj/machinery/atmospherics/pipe/simple/general/hidden/layer4,
 /obj/effect/spawner/structure/window/plastitanium,
@@ -18824,14 +18898,19 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "lwE" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/chair/comfy{
-	color = "#800000";
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "lwM" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -18964,7 +19043,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "lzC" = (
 /turf/closed/mineral/random/volcanic,
@@ -19013,14 +19092,12 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "lBB" = (
-/obj/structure/table/reinforced,
-/obj/item/gun/energy/floragun,
-/obj/effect/turf_decal/siding/dark{
-	dir = 8
+/obj/structure/stone_tile/block{
+	dir = 4
 	},
-/obj/effect/turf_decal/siding/dark,
-/obj/item/construction/plumbing,
-/turf/open/floor/plasteel/dark,
+/obj/machinery/hydroponics/constructable,
+/obj/machinery/light/directional/west,
+/turf/open/floor/grass/grass0,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "lBF" = (
 /obj/structure/railing{
@@ -19377,13 +19454,16 @@
 /area/mine/production)
 "lLV" = (
 /obj/structure/rack/shelf,
-/obj/item/storage/toolbox/infiltrator{
-	pixel_y = -6
-	},
-/obj/item/storage/toolbox/infiltrator{
-	pixel_y = 6
-	},
 /obj/effect/turf_decal/siding/dark,
+/obj/item/crowbar/power/syndicate{
+	pixel_y = -8
+	},
+/obj/item/crowbar/power/syndicate{
+	pixel_y = -1
+	},
+/obj/item/crowbar/power/syndicate{
+	pixel_y = 7
+	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
 "lMd" = (
@@ -19449,7 +19529,7 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "lOa" = (
 /obj/structure/flora/biolumi/flower,
@@ -19458,13 +19538,7 @@
 	},
 /area/mine/common)
 "lOc" = (
-/obj/structure/chair/sofa/right{
-	color = "#800000"
-	},
-/obj/structure/railing{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "lOn" = (
 /obj/structure/frame/machine{
@@ -19488,11 +19562,11 @@
 /turf/open/floor/plasteel/showroomfloor,
 /area/ruin/lavaland/unpowered/deepspaceone/main_shower)
 "lOE" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -19523,7 +19597,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "lQE" = (
 /obj/structure/cable/yellow{
@@ -19567,12 +19641,12 @@
 	},
 /area/mine/common)
 "lSy" = (
-/obj/structure/cable/yellow,
-/obj/machinery/power/port_gen/pacman/super,
-/obj/item/stack/sheet/mineral/uranium/five,
-/obj/item/stack/sheet/mineral/uranium/five,
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/structure/stone_tile/block{
+	dir = 8
+	},
+/obj/machinery/hydroponics/constructable,
+/turf/open/floor/grass/grass3,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "lSL" = (
 /obj/structure/chair/sofa/corner/maroon{
 	pixel_y = null
@@ -19890,12 +19964,8 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "mcM" = (
-/obj/effect/turf_decal/stripes/yellow/line{
-	dir = 9
-	},
-/obj/machinery/light,
-/turf/open/floor/engine,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/grass/grass3,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mcN" = (
 /obj/effect/turf_decal/box/red/corners{
 	dir = 1
@@ -20421,25 +20491,14 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "mpc" = (
-/obj/machinery/light{
-	dir = 8;
-	light_color = "#e8eaff"
+/obj/structure/chair/sofa/corner/maroon{
+	dir = 4;
+	color = "#800000"
 	},
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 9
 	},
-/obj/effect/spawner/lootdrop/three_course_meal{
-	pixel_y = 3
-	},
-/obj/item/reagent_containers/food/condiment/saltshaker{
-	pixel_x = 6;
-	pixel_y = -7
-	},
-/obj/item/reagent_containers/food/condiment/peppermill{
-	pixel_x = 11;
-	pixel_y = -7
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mpv" = (
 /obj/structure/stone_tile/center,
@@ -20497,13 +20556,8 @@
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "mql" = (
-/obj/machinery/door/firedoor,
-/obj/structure/table/reinforced,
-/obj/machinery/door/window/survival_pod{
-	dir = 4;
-	req_access_txt = "150"
-	},
-/turf/open/floor/plasteel/dark,
+/obj/machinery/griddle,
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mqr" = (
 /obj/effect/turf_decal/stripes/red{
@@ -20627,17 +20681,11 @@
 /turf/open/floor/plating,
 /area/lavaland/surface/outdoors)
 "mtB" = (
-/obj/structure/table/reinforced,
-/obj/machinery/plantgenes{
-	pixel_y = 6
+/obj/machinery/vending/hydronutrients{
+	can_astar_pass = 1;
+	all_products_free = 1
 	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mtW" = (
 /obj/machinery/light{
@@ -20669,9 +20717,11 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/mine/common/dorm1)
 "mux" = (
-/obj/structure/flora/tree/spookybranch,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/turf/open/floor/grass,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "muB" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -20773,6 +20823,9 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "myb" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
 /obj/structure/closet/secure_closet{
 	anchored = 1;
 	icon = 'icons/obj/closet.dmi';
@@ -20780,30 +20833,16 @@
 	name = "armory gear locker";
 	req_access_txt = "151"
 	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 9
-	},
-/obj/item/disk/design_disk/adv/ammo/bulldog,
-/obj/item/grenade/barrier{
-	pixel_y = 2
-	},
-/obj/item/grenade/barrier{
-	pixel_y = 2
-	},
-/obj/item/grenade/barrier{
-	pixel_y = 2
-	},
-/obj/item/grenade/barrier{
-	pixel_y = 2
-	},
-/obj/item/storage/box/pinpointer_pairs,
-/obj/item/storage/box/pinpointer_pairs,
-/obj/item/gun/energy/e_gun/dragnet/snare,
-/obj/item/gun/energy/e_gun/dragnet/snare,
-/obj/item/storage/box/flashbangs{
-	pixel_x = -3
-	},
-/obj/item/disk/design_disk/ammo/m90,
+/obj/item/gun/ballistic/automatic/m16a4/stock,
+/obj/item/ammo_box/magazine/m16,
+/obj/item/ammo_box/magazine/m16,
+/obj/item/ammo_box/magazine/m16,
+/obj/item/ammo_box/magazine/m16/ap,
+/obj/item/ammo_box/magazine/m16/ap,
+/obj/item/ammo_box/magazine/m16/ap,
+/obj/item/ammo_box/magazine/m16/rubber,
+/obj/item/ammo_box/magazine/m16/rubber,
+/obj/item/ammo_box/magazine/m16/rubber,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
 "myC" = (
@@ -20820,7 +20859,7 @@
 /area/mine/common/maintenance/north)
 "myI" = (
 /obj/effect/turf_decal/big_sign/syndicate/bottom/right,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "mzl" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -20936,19 +20975,10 @@
 /turf/open/floor/wood,
 /area/mine/common)
 "mBx" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/components/binary/pump/on{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 8
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/structure/cable,
+/obj/machinery/power/rtg/advanced/fullupgrade,
+/turf/open/floor/catwalk_floor,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "mBB" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/supply/hidden/layer2,
@@ -21129,16 +21159,10 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mEH" = (
-/obj/machinery/light{
-	dir = 4
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
 	},
-/obj/structure/chair/sofa/left{
-	color = "#800000"
-	},
-/obj/structure/railing{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mEU" = (
 /obj/effect/spawner/lootdrop/maintenance,
@@ -21184,7 +21208,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/dark/corner,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "mGx" = (
 /obj/structure/cable{
@@ -21196,7 +21220,7 @@
 /obj/machinery/atmospherics/pipe/simple/brown/visible{
 	dir = 8
 	},
-/obj/structure/cable{
+/obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
 /turf/open/floor/plasteel/elevatorshaft,
@@ -21267,22 +21291,11 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/security/maintetance)
 "mJp" = (
-/obj/effect/turf_decal/tile/red{
+/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
 	dir = 8
 	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/components/trinary/filter/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/visible{
-	dir = 4
-	},
-/obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/dark/side{
-	dir = 1
-	},
+/obj/machinery/light,
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "mJq" = (
 /obj/structure/stone_tile/slab,
@@ -21296,18 +21309,12 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "mJx" = (
-/obj/structure/cable{
-	icon_state = "4-8"
+/obj/machinery/portable_atmospherics/scrubber,
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
 	},
-/obj/machinery/atmospherics/pipe/simple/brown/visible{
-	dir = 8
-	},
-/obj/structure/marker_beacon/bronze,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plasteel/elevatorshaft,
-/area/ruin/lavaland/unpowered)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "mJy" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/tile/blue/full,
@@ -21336,12 +21343,10 @@
 	},
 /area/lavaland/surface/outdoors)
 "mKi" = (
-/obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
-	dir = 10;
-	name = "Acid-Proof disposal pipe"
+/obj/structure/stone_tile/block{
+	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/grass/grass0,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mKn" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -21655,12 +21660,11 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "mSY" = (
-/obj/machinery/vending/boozeomat/syndicate_access{
-	onstation = 0;
-	shut_up = 1;
-	extended_inventory = 1
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/clothing/glasses/sunglasses/reagent{
+	pixel_y = 6
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "mTe" = (
 /obj/structure/stone_tile/block/cracked{
@@ -21716,24 +21720,15 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "mUV" = (
-/obj/effect/turf_decal/tile/red{
+/obj/machinery/light,
+/obj/machinery/firealarm/directional/south,
+/obj/machinery/atmospherics/components/binary/pump/on{
 	dir = 4
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/light_switch/directional/north,
-/obj/machinery/portable_atmospherics/canister,
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plasteel/dark/side,
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "mUW" = (
 /obj/structure/stone_tile{
@@ -22105,14 +22100,13 @@
 /turf/open/floor/plating/rust,
 /area/mine/engineering/maintenance)
 "ndP" = (
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/structure/chair/sofa/corner/maroon{
+	color = "#800000"
 	},
-/obj/item/storage/fancy/cigarettes/cigpack_syndicate{
-	pixel_x = 3;
-	pixel_y = 6
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 5
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "ndS" = (
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
@@ -22161,12 +22155,18 @@
 /turf/open/floor/wood/wood_large,
 /area/mine/common/sauna)
 "neD" = (
-/obj/machinery/door/firedoor,
-/obj/item/reagent_containers/food/drinks/beer,
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/storage/fancy/donut_box{
+	pixel_x = -3;
+	pixel_y = 4
 	},
-/turf/open/floor/plasteel,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nfp" = (
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
@@ -22192,27 +22192,8 @@
 /turf/open/floor/plasteel/rivets/large,
 /area/mine/laborcamp)
 "ngg" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/airalarm/directional/north{
-	req_access = list(150)
-	},
-/obj/structure/rack,
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
-	},
-/obj/item/inducer/syndicate,
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/belt/utility/full,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark/side,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "ngk" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
@@ -22368,11 +22349,17 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/engineering/maintenance)
 "nkC" = (
-/obj/structure/disposalpipe/segment{
+/obj/machinery/disposal/bin,
+/obj/machinery/camera/xray/directional/west{
+	c_tag = "DS-1 Diner";
+	network = list("ds1");
+	pixel_x = null;
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/obj/structure/disposalpipe/trunk{
+	dir = 4
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nkT" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -22518,9 +22505,13 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "nol" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/structure/stone_tile/block{
+	dir = 8
+	},
+/obj/machinery/hydroponics/constructable,
+/obj/machinery/light/directional/east,
+/turf/open/floor/grass/grass3,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "noo" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -22567,8 +22558,12 @@
 /turf/open/floor/clockwork/reebe,
 /area/lavaland/necropolis)
 "npA" = (
-/obj/machinery/light,
-/turf/open/floor/plasteel/dark,
+/obj/machinery/oven/range,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4;
+	pixel_x = 5
+	},
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "npC" = (
 /obj/item/kirbyplants/random,
@@ -22604,13 +22599,9 @@
 	},
 /area/mine/laborcamp/mining)
 "nrB" = (
-/obj/structure/table/wood,
-/obj/item/reagent_containers/food/snacks/baguette,
-/obj/item/toy/crayon/spraycan/mimecan{
-	charges = 5
-	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/structure/flora/junglebush/c,
+/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "nrC" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -22808,8 +22799,8 @@
 /area/mine/common/medical)
 "nyj" = (
 /obj/machinery/light/floor,
-/turf/open/floor/plasteel/dark/corner{
-	dir = 8
+/turf/open/floor/plasteel/dark/side{
+	dir = 5
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "nyn" = (
@@ -22837,7 +22828,7 @@
 "nyK" = (
 /obj/effect/turf_decal/big_sign/syndicate/top/left,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "nzb" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -22888,7 +22879,11 @@
 /turf/open/floor/plating/dirt/dark/jungle,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "nzT" = (
-/turf/open/floor/plasteel,
+/obj/structure/chair/stool/bar/directional/south,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nAh" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
@@ -22926,8 +22921,11 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "nAR" = (
+/obj/machinery/door/firedoor,
+/obj/structure/table/reinforced/plastitanium,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nBb" = (
 /obj/machinery/conveyor{
@@ -22937,12 +22935,9 @@
 /turf/open/floor/plating,
 /area/mine/production)
 "nBi" = (
-/obj/structure/chair/sofa/left{
-	color = "#800000";
-	dir = 1
-	},
-/obj/structure/railing,
-/turf/open/floor/plasteel/dark,
+/obj/structure/marker_beacon/burgundy,
+/obj/structure/table/wood/fancy/red,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nBl" = (
 /obj/structure/railing{
@@ -23057,12 +23052,11 @@
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "nEJ" = (
-/obj/machinery/vending/autodrobe{
-	shut_up = 1;
-	extended_inventory = 1
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 4
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/grass/grass0,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nES" = (
 /turf/open/openspace,
 /area/lavaland/surface/outdoors)
@@ -23073,11 +23067,11 @@
 /turf/open/floor/plasteel/dark/textured/edge,
 /area/mine/common/eva)
 "nFj" = (
-/obj/machinery/disposal/bin{
-	name = "spent fuel disposal unit"
-	},
 /obj/structure/disposalpipe/trunk{
 	dir = 1
+	},
+/obj/machinery/disposal/bin{
+	name = "spent fuel disposal unit"
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/plasteel/dark,
@@ -23303,11 +23297,11 @@
 /turf/open/floor/plating,
 /area/mine/common/maintenance/south)
 "nLc" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible{
-	dir = 6
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible{
+	dir = 6
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -23354,12 +23348,11 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "nMv" = (
-/obj/structure/chair/sofa/middle{
-	color = "#800000";
-	dir = 1
+/obj/structure/chair/stool/bar/directional/south,
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
 	},
-/obj/structure/railing,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "nMz" = (
 /obj/effect/turf_decal/trimline/purple/corner{
@@ -23380,7 +23373,7 @@
 /obj/structure/table/glass,
 /obj/item/storage/bag/bio,
 /obj/item/storage/bag/bio,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "nMT" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -23399,7 +23392,7 @@
 /area/lavaland/surface/outdoors)
 "nNJ" = (
 /obj/effect/turf_decal/stripes/yellow/line,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "nOj" = (
 /obj/structure/transport/linear,
@@ -23535,6 +23528,14 @@
 	},
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
+"nQP" = (
+/obj/structure/extinguisher_cabinet/directional/north,
+/obj/machinery/space_heater,
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "nRa" = (
 /obj/item/storage/firstaid/toxin{
 	pixel_x = 3;
@@ -23686,7 +23687,9 @@
 /obj/structure/fans/tiny{
 	dir = 4
 	},
-/obj/machinery/door/poddoor/preopen,
+/obj/machinery/door/poddoor/preopen{
+	id = "ds1dockshut"
+	},
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "nVr" = (
@@ -23774,7 +23777,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "nXr" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -23992,14 +23995,14 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/manifold4w/supply,
-/obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
 	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "ocU" = (
@@ -24093,11 +24096,14 @@
 /turf/open/floor/plasteel/white/smooth/corner,
 /area/ruin/lavaland/unpowered/deepspaceone/biolab)
 "oeK" = (
-/obj/machinery/atmospherics/pipe/simple/brown/visible{
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
 	dir = 8
 	},
-/turf/open/floor/plating,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/turf/open/floor/grass,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oeL" = (
 /obj/machinery/door/window/survival_pod{
 	dir = 4;
@@ -24219,9 +24225,8 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "ogM" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/plasteel/dark/smooth/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "ohf" = (
 /obj/effect/turf_decal/box/red/corners{
 	dir = 1
@@ -24380,18 +24385,11 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/maintenance)
 "olb" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 5
-	},
+/obj/structure/chair/stool/bar/directional/south,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 5
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/carpet/red,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "old" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 10
@@ -24410,16 +24408,15 @@
 /turf/open/floor/plasteel/dark/side,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "olx" = (
-/obj/machinery/power/smes/engineering{
-	charge = 4.5e+006;
-	input_level = 150000
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
 	},
-/obj/structure/cable{
-	icon_state = "0-2";
-	pixel_y = 0
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 5
 	},
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/kitchen/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "olF" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/yellow/auto,
 /obj/effect/turf_decal/lunar_sand/plating,
@@ -24626,10 +24623,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "orG" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "orM" = (
 /obj/structure/flora/ausbushes/fullgrass,
@@ -24767,9 +24761,6 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/unexplored/danger)
 "ouG" = (
-/obj/structure/railing{
-	pixel_y = -2
-	},
 /obj/structure/marker_beacon/bronze,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
@@ -24870,10 +24861,15 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "oxr" = (
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/hydroponics/constructable/automagic,
-/turf/open/floor/plasteel/smooth/diagonal,
+/obj/machinery/door/firedoor,
+/obj/structure/table/reinforced/plastitanium,
+/obj/item/storage/bag/tray{
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/snacks/pizza/mothic_margherita{
+	pixel_y = 7
+	},
+/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oxx" = (
 /obj/structure/lattice/catwalk,
@@ -24916,10 +24912,15 @@
 	},
 /area/mine/common)
 "oyP" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/obj/machinery/vending/autodrobe{
+	shut_up = 1;
+	extended_inventory = 1;
+	pixel_x = 3
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oyY" = (
 /obj/effect/decal/cleanable/glass,
@@ -24936,17 +24937,10 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "ozf" = (
-/obj/effect/turf_decal/tile/bar{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/bar{
+/obj/structure/disposalpipe/segment{
 	dir = 8
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "ozi" = (
 /obj/machinery/light{
@@ -25115,7 +25109,7 @@
 /obj/item/storage/box/monkeycubes{
 	pixel_y = 3
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "oCn" = (
 /obj/structure/stone_tile/slab,
@@ -25200,13 +25194,8 @@
 /obj/structure/sign/flag/syndicate{
 	pixel_y = -30
 	},
-/obj/structure/table/wood/fancy/blackred,
-/obj/item/flashlight/lamp/green{
-	pixel_x = -4;
-	pixel_y = 2
-	},
-/obj/item/choice_beacon/box/plushie,
-/turf/open/floor/wood/wood_parquet,
+/obj/structure/dresser,
+/turf/open/floor/carpet/monochrome,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oEJ" = (
 /obj/machinery/light/small{
@@ -25365,16 +25354,8 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oIM" = (
-/obj/effect/turf_decal/tile/bar{
-	dir = 1
-	},
-/obj/machinery/door/window/survival_pod{
-	dir = 1;
-	name = "Diner";
-	req_access_txt = "150"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/obj/machinery/smartfridge/drinks,
+/turf/open/floor/wood/wood_1,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oJK" = (
 /turf/open/floor/catwalk_floor,
@@ -25408,27 +25389,17 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "oKY" = (
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 5
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/visible/layer4{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 5
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 6
-	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "oLp" = (
 /obj/structure/stone_tile{
@@ -25499,11 +25470,12 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "oNB" = (
-/obj/machinery/oven/range,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+/obj/structure/marker_beacon/burgundy,
+/obj/structure/table/wood/fancy/red,
+/obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel/cafeteria,
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "oNE" = (
 /obj/machinery/door/airlock/maintenance{
@@ -25985,10 +25957,13 @@
 /turf/open/floor/plating,
 /area/mine/lobby)
 "pdD" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
+/obj/machinery/atmospherics/pipe/manifold/supply/visible{
+	dir = 8
 	},
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "pdM" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -26108,7 +26083,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "phJ" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
@@ -26418,12 +26393,14 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "prM" = (
-/obj/machinery/disposal/bin,
-/obj/effect/turf_decal/bot/yellow,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 9
 	},
-/turf/open/floor/plasteel/dark,
+/obj/structure/chair/sofa/corner/maroon{
+	dir = 4;
+	color = "#800000"
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "prU" = (
 /obj/effect/turf_decal/trimline/brown/filled/corner{
@@ -26684,21 +26661,13 @@
 /turf/open/floor/plasteel/textured/large,
 /area/mine/common/lower)
 "pAD" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/supply/visible{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark/side{
+/obj/machinery/atmospherics/components/binary/pump/off{
 	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "pAO" = (
 /obj/structure/necropolis_gate/legion_gate,
@@ -26762,10 +26731,10 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "pDl" = (
-/obj/structure/marker_beacon/burgundy,
 /obj/structure/disposalpipe/segment{
 	dir = 2
 	},
+/obj/structure/marker_beacon/burgundy,
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "pDw" = (
@@ -26864,12 +26833,20 @@
 /turf/open/floor/circuit/telecomms,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "pHi" = (
-/obj/structure/table,
-/obj/machinery/chem_dispenser/drinks/fullupgrade{
-	dir = 1;
-	flags_1 = 2
+/obj/effect/turf_decal/siding/dark,
+/obj/structure/table/reinforced/rglass,
+/obj/item/kitchen/rollingpin,
+/obj/item/kitchen/knife{
+	pixel_x = -9;
+	pixel_y = 3
 	},
-/turf/open/floor/plasteel,
+/obj/item/reagent_containers/food/condiment/saltshaker{
+	pixel_y = -4
+	},
+/obj/item/reagent_containers/food/condiment/peppermill{
+	pixel_x = 6
+	},
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "pHj" = (
 /obj/structure/table/reinforced/brass,
@@ -26884,6 +26861,22 @@
 /obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden/layer5,
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
+"pHz" = (
+/obj/structure/decorative/fluff{
+	icon = 'icons/turf/floors.dmi';
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-l";
+	anchored = 1;
+	name = "staircase";
+	desc = "A small step for the humanity, and so is for you.";
+	color = "#474747"
+	},
+/obj/structure/railing{
+	color = "#36373a";
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark/smooth/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "pHN" = (
 /obj/machinery/light{
 	dir = 8;
@@ -26977,6 +26970,13 @@
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "pJt" = (
+/obj/structure/cable{
+	icon_state = "2-8";
+	cable_color = "yellow"
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /obj/structure/table/reinforced,
 /obj/item/holosign_creator/atmos{
 	pixel_x = 2;
@@ -26991,13 +26991,6 @@
 	pixel_x = -5
 	},
 /obj/item/reagent_containers/food/snacks/syndicake,
-/obj/structure/cable{
-	icon_state = "2-8";
-	cable_color = "yellow"
-	},
-/obj/structure/cable{
-	icon_state = "1-8"
-	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "pJP" = (
@@ -27009,11 +27002,11 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "pKI" = (
-/obj/structure/sign/warning/radiation/rad_area{
-	pixel_x = -32
-	},
 /obj/structure/cable{
 	icon_state = "2-4"
+	},
+/obj/structure/sign/warning/radiation/rad_area{
+	pixel_x = -32
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -27049,9 +27042,11 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "pMo" = (
-/obj/structure/chair/stool/bar,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel/dark,
+/obj/structure/chair/stool/bar/directional/south,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "pMU" = (
 /obj/structure/stone_tile/block/cracked{
@@ -27432,15 +27427,13 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "pZN" = (
-/obj/machinery/button/door{
-	dir = 4;
-	id = "Cafeteria";
-	pixel_x = -32
+/obj/effect/turf_decal/siding/wideplating_new/dark/end{
+	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 6
+/obj/effect/turf_decal/siding/wood/end{
+	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qaf" = (
 /obj/structure/stone_tile/surrounding/cracked,
@@ -27450,7 +27443,7 @@
 "qaz" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "qaA" = (
 /obj/structure/sink/directional/north{
@@ -27483,7 +27476,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "qcc" = (
 /obj/structure/flora/junglebush/c,
@@ -27557,13 +27550,13 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers)
 "qeC" = (
-/obj/structure/chair/sofa/middle{
-	color = "#800000"
+/obj/structure/sign/painting/library{
+	pixel_x = 32
 	},
-/obj/structure/railing{
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qfn" = (
 /obj/effect/turf_decal/lunar_sand/plating,
@@ -27617,13 +27610,12 @@
 	},
 /area/mine/laborcamp/security/maintetance)
 "qgq" = (
-/obj/machinery/door/airlock/hatch,
-/obj/structure/cable{
-	icon_state = "4-8"
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
+	dir = 1
 	},
-/obj/structure/fans/tiny,
-/turf/open/floor/plating,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/dark/smooth/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qgr" = (
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 1
@@ -27756,30 +27748,16 @@
 /turf/open/floor/plating/smooth/grass/lavaland_jungle,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "qju" = (
-/obj/structure/cable/yellow,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner,
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
 	},
-/obj/machinery/power/rtg/advanced,
-/obj/machinery/camera/xray/directional/west{
-	c_tag = "DS-1 RTG";
-	network = list("ds1");
-	pixel_x = null;
-	dir = 4
-	},
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/grass,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qkc" = (
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/hydroponics/constructable/automagic,
-/obj/machinery/camera/xray/directional/west{
-	c_tag = "DS-1 Hydroponics";
-	network = list("ds1");
-	pixel_x = null;
-	dir = 4
-	},
-/turf/open/floor/plasteel/smooth/diagonal,
+/obj/effect/turf_decal/siding/dark,
+/obj/structure/table/reinforced/rglass,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qkh" = (
 /turf/closed/indestructible/abductor,
@@ -27933,14 +27911,14 @@
 /turf/open/floor/plasteel/white/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "qnZ" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/effect/turf_decal/trimline/dark_red{
 	color = "#DE3A3A"
 	},
 /obj/machinery/door/airlock/hatch/syndicate,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 8
@@ -28037,9 +28015,12 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "qqn" = (
-/obj/structure/chair/sofa/bench,
-/turf/open/floor/plasteel/elevatorshaft,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/obj/structure/table/reinforced/rglass,
+/turf/open/floor/plasteel/kitchen/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qqt" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 8
@@ -28121,7 +28102,7 @@
 "qso" = (
 /obj/effect/turf_decal/big_sign/syndicate/middle/middle,
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "qsH" = (
 /obj/structure/flora/rock/jungle,
@@ -28219,10 +28200,10 @@
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "quw" = (
-/obj/machinery/atmospherics/pipe/simple/brown/visible,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/brown/visible,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "quG" = (
@@ -28317,8 +28298,11 @@
 /turf/open/floor/plasteel/textured,
 /area/mine/common/upper)
 "qxK" = (
-/obj/structure/chair/stool/bar,
-/turf/open/floor/plasteel/dark,
+/obj/structure/chair/stool/bar/directional/south,
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qxN" = (
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -28328,7 +28312,10 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/lobby)
 "qyq" = (
-/turf/open/floor/plasteel/cafeteria,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qyw" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
@@ -28585,16 +28572,18 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "qFF" = (
-/obj/structure/sink/kitchen{
-	dir = 8;
-	pixel_x = 12
+/obj/effect/turf_decal/stripes/yellow/line{
+	dir = 1
 	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 26
+/obj/machinery/power/smes/engineering{
+	charge = 4.5e+006;
+	input_level = 150000
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/engine,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "qFH" = (
 /obj/structure/stone_tile/surrounding/burnt,
 /obj/structure/stone_tile/center/burnt,
@@ -28627,13 +28616,8 @@
 	},
 /area/mine/laborcamp)
 "qGn" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-1"
-	},
-/obj/machinery/power/apc/auto_name/south,
-/turf/open/floor/plasteel/dark/side{
-	dir = 1
-	},
+/obj/machinery/smartfridge/food,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qGU" = (
 /obj/effect/turf_decal/lunar_sand/plating,
@@ -28721,16 +28705,16 @@
 /turf/open/floor/plating/smooth/grass/lavaland_jungle,
 /area/lavaland/surface/outdoors)
 "qIq" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
 	},
 /obj/effect/turf_decal/trimline/neutral/filled/corner{
 	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/dark/side,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -28766,23 +28750,14 @@
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "qJs" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
 	},
-/obj/effect/turf_decal/tile/red{
+/obj/machinery/atmospherics/components/trinary/filter/layer4{
 	dir = 4
 	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/components/trinary/mixer/airmix/flipped/inverse,
 /obj/effect/turf_decal/bot/yellow,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark/corner{
-	dir = 1
-	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "qJx" = (
 /obj/structure/stone_tile/slab/burnt,
@@ -28914,9 +28889,13 @@
 /turf/open/floor/plating,
 /area/mine/engineering/maintenance)
 "qNx" = (
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s";
+	dir = 8
 	},
+/obj/structure/hedge,
+/obj/effect/spawner/structure/window/plastitanium,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qNG" = (
@@ -28948,10 +28927,8 @@
 	},
 /area/mine/laborcamp/mining)
 "qOm" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 6
-	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/machinery/light/directional/west,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "qOx" = (
 /obj/structure/stone_tile/block/burnt{
@@ -29178,10 +29155,11 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
 "qUv" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/machinery/power/rtg/advanced/fullupgrade,
+/turf/open/floor/catwalk_floor,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "qUQ" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/yellow/auto,
@@ -29269,11 +29247,11 @@
 /turf/open/floor/wood,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "qXt" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 1
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 8
 	},
 /turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
@@ -29281,7 +29259,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "qXx" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -29290,16 +29268,16 @@
 /turf/open/floor/circuit/green,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "qXG" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
 /obj/effect/turf_decal/trimline/neutral/filled/warning{
 	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -29311,8 +29289,8 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "qYb" = (
-/obj/machinery/light/small,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible,
+/obj/machinery/light/small,
 /obj/machinery/camera/xray/directional/west{
 	c_tag = "DS-1 RBMK2";
 	network = list("ds1");
@@ -29340,24 +29318,11 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "qYR" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/structure/table,
-/obj/effect/spawner/lootdrop/high_tools,
-/obj/machinery/cell_charger,
-/obj/item/stock_parts/cell/hyper,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
+/obj/machinery/light/floor,
+/turf/open/floor/plasteel/dark/side{
 	dir = 6
 	},
-/obj/structure/sign/poster/official/mothdelamination{
-	pixel_y = 32
-	},
-/turf/open/floor/plasteel/dark/side,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/area/ruin/lavaland/unpowered/deepspaceone/main)
 "qYW" = (
 /obj/structure/marker_beacon/burgundy,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -29441,13 +29406,11 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "rcw" = (
-/obj/structure/flora/biolumi/mine{
-	pixel_x = 19
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
 	},
-/obj/structure/flora/junglebush/c,
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/plating/smooth/grass/lavaland_jungle,
-/area/lavaland/surface/outdoors)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "rcJ" = (
 /obj/machinery/computer/camera_advanced,
 /obj/item/paper/monitorkey,
@@ -29605,14 +29568,16 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "rgn" = (
-/obj/machinery/button/door{
-	dir = 8;
-	id = "ds1dormfirstwindow";
-	name = "Dorm Window Control";
-	pixel_x = 32
+/obj/effect/turf_decal/tile/red{
+	dir = 8
 	},
-/turf/open/floor/wood/wood_parquet,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/machinery/atmospherics/components/trinary/mixer/airmix/flipped/inverse,
+/obj/effect/turf_decal/bot/yellow,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 9
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "rgo" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
 /obj/effect/decal/cleanable/insectguts,
@@ -29639,12 +29604,16 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/mine/eva)
 "rhg" = (
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/seed_extractor,
-/obj/effect/turf_decal/siding/dark{
-	dir = 5
+/obj/effect/mob_spawn/human/lavaland_syndicate/Mime{
+	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/obj/structure/bed{
+	dir = 1
+	},
+/obj/item/bedsheet/mime{
+	dir = 8
+	},
+/turf/open/floor/carpet/monochrome,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rhk" = (
 /obj/effect/mapping_helpers/network_builder/power_cable/red/auto,
@@ -29834,11 +29803,20 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/virology)
 "rlU" = (
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/structure/decorative/fluff{
+	icon = 'icons/turf/floors.dmi';
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-r";
+	anchored = 1;
+	name = "staircase";
+	desc = "A small step for the humanity, and so is for you.";
+	color = "#474747"
 	},
-/obj/machinery/door/firedoor,
-/turf/open/floor/plasteel/dark,
+/obj/structure/railing{
+	color = "#36373a";
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rmc" = (
 /obj/machinery/door/poddoor/preopen{
@@ -29956,20 +29934,29 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "rpP" = (
-/mob/living/simple_animal/hostile/syndicate{
-	desc = "It's HIM.";
-	name = "John Syndicate";
-	environment_smash = 0
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
 	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/structure/disposalpipe/junction{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rpV" = (
-/obj/machinery/door/firedoor,
-/obj/structure/table/reinforced{
-	color = "#777777"
+/obj/structure/desk_bell{
+	pixel_x = 7
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel,
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rqd" = (
 /obj/structure/stone_tile{
@@ -30054,16 +30041,11 @@
 /turf/open/floor/plating,
 /area/mine/lobby)
 "rrQ" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/general/hidden/layer4,
+/obj/effect/spawner/structure/window/plastitanium,
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "rrV" = (
 /obj/structure/stone_tile/block/cracked{
 	dir = 4
@@ -30096,8 +30078,13 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/structure/dresser,
-/turf/open/floor/carpet/blackred,
+/obj/structure/table/wood/fancy/monochrome,
+/obj/item/flashlight/lamp/green{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/obj/item/choice_beacon/box/plushie,
+/turf/open/floor/carpet/monochrome,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rsz" = (
 /obj/structure/railing{
@@ -30299,17 +30286,10 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "rzH" = (
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 4
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rzV" = (
 /obj/effect/turf_decal/trimline/green/filled/line,
@@ -30378,10 +30358,10 @@
 /turf/open/openspace,
 /area/lavaland/surface/outdoors)
 "rBm" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible,
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "rBu" = (
@@ -30579,12 +30559,24 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "rHx" = (
-/obj/structure/chair/comfy{
-	color = "#800000";
-	dir = 8
+/obj/machinery/camera/xray/directional/west{
+	c_tag = "DS-1 RTG";
+	network = list("ds1");
+	pixel_x = null;
+	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/power/rtg/advanced/fullupgrade,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/turf/open/floor/catwalk_floor,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "rHO" = (
 /obj/machinery/door/airlock/hatch/syndicate{
 	req_access_txt = "150"
@@ -30607,8 +30599,8 @@
 /turf/open/floor/plating/smooth/grass/lavaland_jungle,
 /area/lavaland/surface/outdoors)
 "rIV" = (
-/obj/structure/cable{
-	icon_state = "1-8"
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -30753,7 +30745,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "rMS" = (
 /obj/machinery/atmospherics/components/unary/tank/air{
@@ -30762,13 +30754,20 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/security/maintetance)
 "rMZ" = (
-/obj/machinery/power/terminal,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
 	},
-/obj/machinery/power/rtg/advanced,
-/turf/open/floor/catwalk_floor,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/wood_parquet,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rNv" = (
 /obj/structure/railing{
 	dir = 1
@@ -30984,14 +30983,14 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "rSC" = (
-/obj/machinery/door/airlock/grunge{
-	name = "Kitchen";
-	req_access_txt = "150"
+/obj/structure/table,
+/obj/machinery/microwave{
+	pixel_y = 5
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 4
+/obj/structure/window/reinforced/survival_pod{
+	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rSF" = (
 /obj/structure/stone_tile/block{
@@ -31039,29 +31038,21 @@
 /turf/open/floor/wood/wood_large,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rUh" = (
-/obj/structure/disposalpipe/segment{
+/obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/obj/machinery/door/firedoor,
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rVU" = (
-/obj/effect/turf_decal/tile/bar{
-	dir = 4
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/light/directional/east,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
 	},
-/obj/machinery/smartfridge/food,
-/obj/machinery/door/firedoor,
-/obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel,
+/obj/item/ashtray{
+	pixel_x = 4
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "rWa" = (
 /obj/effect/turf_decal/tile/dark/opposingcorners,
@@ -31205,11 +31196,17 @@
 	},
 /area/mine/laborcamp/entry)
 "rZe" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+/obj/machinery/atmospherics/pipe/simple/brown/visible,
+/obj/machinery/firealarm/directional/west,
+/obj/machinery/camera/xray/directional/west{
+	c_tag = "DS-1 Wiretapping";
+	network = list("ds1");
+	pixel_x = null;
+	dir = 4
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "rZq" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
@@ -31256,11 +31253,13 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "sbF" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/dark/side{
+/obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/obj/machinery/door/firedoor,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "sca" = (
 /obj/machinery/photocopier,
@@ -31302,14 +31301,7 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/laborcamp/maintenance/south)
 "seH" = (
-/obj/structure/window/reinforced/survival_pod{
-	dir = 4;
-	pixel_x = 4
-	},
-/obj/structure/closet/secure_closet/personal{
-	icon_state = "cabinet"
-	},
-/turf/open/floor/carpet/blackred,
+/turf/open/floor/carpet/monochrome,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "seV" = (
 /obj/item/kirbyplants/hedge{
@@ -31433,11 +31425,17 @@
 /turf/open/floor/plasteel/dark/telecomms,
 /area/mine/engineering/telecomms_floor2)
 "sim" = (
-/obj/effect/turf_decal/tile/bar{
-	dir = 8
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/storage/fancy/coffee_cart_rack{
+	pixel_x = -9;
+	pixel_y = -1
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
+/obj/item/storage/fancy/coffee_condi_display{
+	pixel_x = 4;
+	pixel_y = 2
+	},
+/obj/machinery/light/directional/west,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "sio" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -31639,7 +31637,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "spB" = (
 /obj/structure/stone_tile,
@@ -31683,11 +31681,17 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "srm" = (
-/obj/structure/table/reinforced,
-/obj/effect/spawner/lootdrop/pizzaparty,
-/obj/effect/spawner/lootdrop/pizzaparty,
-/obj/effect/spawner/lootdrop/pizzaparty,
-/turf/open/floor/plasteel,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "srV" = (
 /obj/machinery/smartfridge/food,
@@ -31940,11 +31944,8 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "sys" = (
-/obj/machinery/biogenerator,
-/obj/effect/turf_decal/bot/yellow,
-/obj/effect/turf_decal/siding/dark{
-	dir = 9
-	},
+/obj/machinery/door/firedoor,
+/obj/structure/table/reinforced/plastitanium,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "syx" = (
@@ -32201,12 +32202,15 @@
 /turf/open/floor/plasteel/dark/textured,
 /area/mine/common/eva)
 "sEf" = (
-/obj/structure/table/reinforced,
-/obj/machinery/microwave{
-	pixel_y = 9
+/obj/structure/closet/secure_closet/ds2atmos{
+	anchorable = 0;
+	anchored = 1
 	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "sEo" = (
 /obj/machinery/computer/mech_bay_power_console,
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -32401,7 +32405,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "sMv" = (
 /obj/structure/sign/poster/contraband/stockings,
@@ -32439,25 +32443,12 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/mechbay)
 "sNE" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
+/obj/machinery/seed_extractor{
+	pixel_x = 3;
+	pixel_y = 2
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
-/obj/machinery/atmospherics/pipe/simple/brown/visible,
-/obj/machinery/firealarm/directional/west,
-/obj/machinery/camera/xray/directional/west{
-	c_tag = "DS-1 Wiretapping";
-	network = list("ds1");
-	pixel_x = null;
-	dir = 4
-	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 4
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "sNK" = (
 /obj/machinery/door/airlock/medical/glass{
 	name = "Infirmary"
@@ -32475,9 +32466,13 @@
 	},
 /area/mine/laborcamp/mining)
 "sOj" = (
-/obj/structure/chair/sofa/bench/right,
-/turf/open/floor/plasteel/elevatorshaft,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/machinery/door/airlock/hatch,
+/obj/structure/fans/tiny,
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "sOn" = (
 /obj/effect/spawner/lootdrop/maintenance{
 	lootcount = 2;
@@ -32518,8 +32513,8 @@
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "sPy" = (
-/obj/structure/fans/tiny,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible,
+/obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/effect/turf_decal/delivery/white,
 /obj/machinery/door/airlock/hatch/syndicate,
@@ -32547,10 +32542,10 @@
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/necropolis)
 "sQE" = (
-/obj/machinery/atmospherics/pipe/manifold/cyan/visible,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/manifold/cyan/visible,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "sRP" = (
@@ -32790,11 +32785,17 @@
 	dir = 1
 	},
 /obj/structure/rack/shelf,
-/obj/item/gun/energy/lasercannon{
-	pixel_y = 6
+/obj/item/gun/ballistic/automatic/acr5m30{
+	pin = /obj/item/firing_pin/implant/pindicate;
+	pixel_x = -1
 	},
-/obj/item/gun/energy/lasercannon{
-	pixel_y = -7
+/obj/item/gun/ballistic/automatic/acr5m30{
+	pixel_y = -10;
+	pin = /obj/item/firing_pin/implant/pindicate
+	},
+/obj/item/gun/ballistic/automatic/acr5m30{
+	pixel_y = 9;
+	pin = /obj/item/firing_pin/implant/pindicate
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
@@ -32840,11 +32841,11 @@
 	},
 /area/mine/laborcamp)
 "tcn" = (
-/obj/machinery/power/terminal{
-	dir = 4
-	},
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
+	},
+/obj/machinery/power/terminal{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -33019,11 +33020,20 @@
 	},
 /area/mine/laborcamp)
 "tfT" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/bag/tray,
-/obj/item/kitchen/rollingpin,
-/obj/item/kitchen/knife,
-/turf/open/floor/plasteel,
+/obj/machinery/door/airlock/grunge{
+	name = "Bar";
+	req_access_txt = "150"
+	},
+/obj/effect/turf_decal/siding/thinplating/dark/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tgw" = (
 /obj/structure/cable{
@@ -33078,18 +33088,11 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/virology)
 "tiL" = (
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/deepfryer,
-/obj/machinery/light{
-	dir = 8
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/chem_dispenser/drinks/fullupgrade{
+	dir = 1
 	},
-/obj/machinery/camera/xray/directional/west{
-	c_tag = "DS-1 Kitchen";
-	network = list("ds1");
-	pixel_x = null;
-	dir = 4
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tiN" = (
 /obj/machinery/light{
@@ -33106,6 +33109,12 @@
 	initial_gas_mix = "o2=14;n2=23;TEMP=300"
 	},
 /area/ruin/lavaland/unpowered/ash_walkers)
+"tjm" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "tjA" = (
 /obj/effect/turf_decal/bot/white/left,
 /obj/structure/window/reinforced/survival_pod{
@@ -33216,11 +33225,11 @@
 	dir = 1
 	},
 /obj/structure/rack/shelf,
-/obj/item/gun/grenadelauncher{
-	pixel_y = 5
+/obj/item/gun/ballistic/shotgun/automatic/combat{
+	pixel_y = 3
 	},
-/obj/item/gun/grenadelauncher{
-	pixel_y = -6
+/obj/item/gun/ballistic/shotgun/automatic/combat{
+	pixel_y = -5
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/armory)
@@ -33355,13 +33364,13 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold4w/supply,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "trp" = (
@@ -33453,6 +33462,16 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
+"ttX" = (
+/obj/structure/hedge,
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s";
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tue" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 8
@@ -33539,7 +33558,11 @@
 /obj/structure/disposalpipe/segment{
 	dir = 10
 	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/structure/chair/comfy/black,
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "txF" = (
 /obj/structure/lattice/catwalk,
@@ -33557,11 +33580,11 @@
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "tyU" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
 	},
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/grass/grass2,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tAm" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer5{
 	dir = 1
@@ -33683,19 +33706,10 @@
 /area/lavaland/necropolis)
 "tDP" = (
 /obj/machinery/chem_master,
-/obj/effect/turf_decal/bot/yellow,
-/obj/effect/turf_decal/tile/blue{
+/obj/effect/turf_decal/tile/blue/anticorner{
 	dir = 1
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
-/turf/open/floor/plasteel/white/textured/large,
+/turf/open/floor/plasteel/white/textured/corner,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "tDQ" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -34110,7 +34124,11 @@
 	pixel_x = null;
 	dir = 5
 	},
-/obj/structure/frame/machine,
+/obj/structure/frame/machine{
+	anchored = 1;
+	state = 2;
+	icon_state = "box_1"
+	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "tNG" = (
@@ -34424,12 +34442,18 @@
 /turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "tXS" = (
-/obj/structure/flora/junglebush/large{
-	pixel_y = -5
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
 	},
-/turf/open/floor/plating/smooth/grass/lavaland_jungle{
-	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15"
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tYd" = (
 /obj/effect/turf_decal/bot/white,
@@ -34439,7 +34463,10 @@
 	pixel_x = null;
 	dir = 4
 	},
-/obj/item/toy/plush/mothplushie/reskin/bluespace,
+/obj/structure/safe,
+/obj/item/folder/syndicate/red,
+/obj/item/storage/bag/money/c5000,
+/obj/item/storage/bag/money/c5000,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "tYe" = (
@@ -34510,16 +34537,11 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "tZp" = (
-/obj/machinery/airalarm/directional/south{
-	req_access = list(150)
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
 	},
-/obj/structure/table,
-/obj/machinery/reagentgrinder,
-/obj/item/reagent_containers/food/drinks/shaker{
-	pixel_x = -8
-	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "tZA" = (
 /obj/effect/turf_decal/lunar_sand/plating,
 /turf/open/floor/plating{
@@ -34537,19 +34559,9 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "uaq" = (
-/obj/structure/table/wood,
-/obj/item/lipstick/random{
-	pixel_x = -3;
-	pixel_y = -3
-	},
-/obj/item/lipstick/random{
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/obj/item/lipstick/random,
-/obj/item/camera,
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/plasteel/dark/smooth/small,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uas" = (
 /turf/closed/wall,
 /area/mine/common/upper)
@@ -34784,12 +34796,11 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "uht" = (
-/obj/structure/flora/tree/jungle/small{
-	pixel_x = -11;
-	pixel_y = -17
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
 	},
-/turf/open/floor/plating/smooth/grass/lavaland_jungle,
-/area/lavaland/surface/outdoors)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "uhy" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 4
@@ -35004,16 +35015,10 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "umn" = (
-/obj/effect/turf_decal/tile/bar{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/bar{
-	dir = 8
-	},
 /obj/structure/disposalpipe/segment{
-	dir = 4
+	dir = 9
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "umo" = (
 /obj/structure/curtain/goliath,
@@ -35174,15 +35179,10 @@
 /area/mine/common/upper)
 "uqA" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/effect/turf_decal/tile/blue{
+/obj/effect/turf_decal/tile/blue/half{
 	dir = 1
 	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 4;
-	color = "#ffc986"
-	},
-/obj/effect/turf_decal/bot/yellow,
-/turf/open/floor/plasteel/white/textured/large,
+/turf/open/floor/plasteel/white/textured/half,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "uqT" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
@@ -35260,30 +35260,8 @@
 	},
 /area/mine/laborcamp/security)
 "usS" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/box/donkpockets{
-	pixel_x = -5;
-	pixel_y = 9
-	},
-/obj/item/storage/box/donkpockets{
-	pixel_x = 6;
-	pixel_y = 9
-	},
-/obj/effect/spawner/lootdrop/mre{
-	pixel_x = -6;
-	pixel_y = -6
-	},
-/obj/effect/spawner/lootdrop/mre{
-	pixel_y = -6
-	},
-/obj/effect/spawner/lootdrop/mre{
-	pixel_x = 6;
-	pixel_y = -6
-	},
-/obj/machinery/airalarm/directional/west{
-	req_access = list(150)
-	},
-/turf/open/floor/plasteel/cafeteria,
+/obj/machinery/deepfryer,
+/turf/open/floor/plasteel/white/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "utn" = (
 /obj/machinery/door/firedoor,
@@ -35420,12 +35398,12 @@
 /turf/open/indestructible/boss,
 /area/ruin/lavaland/unpowered/ash_walkers)
 "uwM" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
 /obj/machinery/firealarm{
 	dir = 1;
 	pixel_y = -26
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -35543,7 +35521,11 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/laborcamp/security/outdoors_maintetance)
 "uCt" = (
-/obj/structure/table/wood/fancy/black,
+/obj/structure/table/wood/fancy/monochrome,
+/obj/item/reagent_containers/food/snacks/baguette,
+/obj/item/toy/crayon/spraycan/mimecan{
+	charges = 5
+	},
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uCD" = (
@@ -35563,17 +35545,17 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "uCL" = (
-/obj/machinery/light{
+/obj/structure/stone_tile/block{
 	dir = 4
 	},
-/obj/structure/table/reinforced,
-/obj/item/shovel/spade,
-/obj/item/plant_analyzer,
-/obj/item/cultivator,
-/obj/effect/turf_decal/siding/dark{
-	dir = 8
+/obj/machinery/hydroponics/constructable,
+/obj/machinery/camera/xray/directional/west{
+	c_tag = "DS-1 Hydroponics";
+	network = list("ds1");
+	pixel_x = null;
+	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/grass,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uCS" = (
 /obj/structure/fence{
@@ -35639,25 +35621,12 @@
 /turf/open/floor/plating/abductor,
 /area/lavaland/surface/outdoors)
 "uEF" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
+/obj/machinery/biogenerator{
+	pixel_x = 2;
+	pixel_y = 3
 	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 5
-	},
-/obj/machinery/atmospherics/components/binary/pump/off{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark/corner{
-	dir = 4
-	},
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uEN" = (
 /obj/structure/stone_tile/surrounding_tile/burnt,
 /obj/structure/stone_tile/surrounding_tile{
@@ -35735,7 +35704,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/dark/corner,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "uHZ" = (
 /obj/machinery/door/poddoor/preopen{
@@ -35827,7 +35796,11 @@
 /area/mine/common/maintenance/north)
 "uLn" = (
 /obj/machinery/light/floor,
-/obj/structure/frame/machine,
+/obj/structure/frame/machine{
+	anchored = 1;
+	icon_state = "box_1";
+	state = 2
+	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/testlab)
 "uLH" = (
@@ -36021,21 +35994,31 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/mechbay)
 "uSb" = (
-/obj/structure/table,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
+/obj/effect/turf_decal/trimline/dark{
+	alpha = 255;
+	color = "#36373a"
+	},
+/obj/machinery/light/floor{
+	brightness = 7.5
+	},
+/obj/structure/stone_tile/surrounding_tile,
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 4
+	},
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 10;
+	pixel_y = 2
+	},
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 5;
+	pixel_x = 8;
+	pixel_y = 14
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
-/obj/item/storage/box/drinkingglasses{
-	pixel_x = -5
-	},
-/obj/item/kitchen/knife{
-	pixel_x = 6
-	},
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
-	},
-/turf/open/floor/plasteel,
+/turf/open/floor/grass/grass2,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uSk" = (
 /obj/machinery/power/deck_relay,
@@ -36078,11 +36061,14 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "uSU" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 6
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Bar Shutters";
+	id = "dauntbar_s"
 	},
-/turf/closed/wall/r_wall/syndicate/nodiagonal,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/structure/hedge,
+/turf/open/floor/plasteel/dark,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uTZ" = (
 /obj/structure/table/wood/shadow,
 /obj/item/bokken_blade,
@@ -36115,11 +36101,13 @@
 /turf/open/water/safe/cooling_luiquid,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "uVb" = (
-/obj/machinery/light/directional/west{
-	dir = 4
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/reagentgrinder{
+	pixel_x = -1;
+	pixel_y = 10
 	},
-/turf/open/floor/plasteel/white/textured/large,
-/area/ruin/lavaland/unpowered/deepspaceone/medbay)
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uVg" = (
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/railing{
@@ -36221,7 +36209,7 @@
 /area/mine/common)
 "uXn" = (
 /obj/effect/turf_decal/siding/dark,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "uXr" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer1{
@@ -36263,7 +36251,7 @@
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 8
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "uYr" = (
 /obj/structure/stone_tile/block{
@@ -36363,7 +36351,7 @@
 	dir = 4
 	},
 /turf/open/floor/plasteel/white/smooth/small,
-/area/ruin/lavaland/unpowered/deepspaceone/reactor)
+/area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms/fitness_shower)
 "vbY" = (
 /obj/effect/turf_decal/tile/dark/opposingcorners,
 /obj/structure/chair/stool,
@@ -36451,11 +36439,14 @@
 	},
 /area/mine/storage)
 "veR" = (
-/obj/structure/railing{
-	dir = 8
+/obj/effect/turf_decal/stripes/yellow/line{
+	dir = 9
 	},
-/obj/structure/marker_beacon/burgundy,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/machinery/light,
+/obj/machinery/power/port_gen/pacman/super,
+/obj/item/stack/sheet/mineral/uranium/five,
+/obj/structure/cable,
+/turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "vfa" = (
 /obj/structure/lattice/catwalk,
@@ -36591,23 +36582,11 @@
 /turf/closed/wall,
 /area/mine/laborcamp/mining)
 "vij" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/light,
-/obj/machinery/firealarm/directional/south,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/components/binary/pump/on{
+/obj/machinery/atmospherics/components/trinary/filter/layer4{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark/side{
-	dir = 1
-	},
+/obj/effect/turf_decal/bot/yellow,
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "vil" = (
 /obj/machinery/door/airlock/virology/glass{
@@ -37103,8 +37082,11 @@
 	},
 /area/lavaland/surface/outdoors)
 "vxk" = (
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 8
+	},
+/turf/open/floor/grass/grass0,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "vxo" = (
 /obj/structure/stone_tile/cracked{
 	dir = 8
@@ -37259,7 +37241,7 @@
 	pixel_x = -26
 	},
 /turf/open/floor/plasteel/dark/side{
-	dir = 4
+	dir = 8
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "vBn" = (
@@ -37354,14 +37336,22 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/virology)
 "vEX" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible{
-	dir = 10
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible{
+	dir = 10
+	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
+"vFa" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/lava/smooth/lava_land_surface,
+/area/ruin/lavaland/unpowered)
 "vFH" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -37382,6 +37372,9 @@
 	},
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/railing{
+	dir = 1
+	},
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "vGa" = (
@@ -37467,14 +37460,14 @@
 	},
 /area/ruin/lavaland/unpowered/ash_walkers)
 "vJv" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/visible{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/structure/cable{
 	icon_state = "1-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/visible{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
@@ -37549,7 +37542,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "vMD" = (
 /obj/machinery/button/door{
@@ -37576,13 +37569,13 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "vMJ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/neutral/filled/warning{
 	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /turf/open/floor/plasteel/dark/side,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "vND" = (
@@ -37733,13 +37726,10 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "vSP" = (
-/obj/effect/turf_decal/tile/green/diagonal_centre,
-/obj/effect/turf_decal/bot/yellow,
-/obj/machinery/light{
-	dir = 8
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
 	},
-/obj/machinery/hydroponics/constructable/automagic,
-/turf/open/floor/plasteel/smooth/diagonal,
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "vTa" = (
 /obj/effect/turf_decal/siding/wood{
@@ -37787,9 +37777,6 @@
 	},
 /obj/structure/disposalpipe/junction/flip{
 	dir = 4
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -38034,6 +38021,12 @@
 /obj/structure/bookcase,
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
+"wcY" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
+	dir = 1
+	},
+/turf/open/floor/grass/grass0,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "wdd" = (
 /obj/item/stack/packageWrap,
 /obj/item/hand_labeler,
@@ -38095,29 +38088,23 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "wel" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/structure/extinguisher_cabinet/directional/north,
-/obj/machinery/space_heater,
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden{
-	dir = 10
-	},
 /obj/structure/disposalpipe/segment{
 	dir = 10
 	},
-/turf/open/floor/plasteel/dark/corner{
-	dir = 8
+/obj/machinery/portable_atmospherics/canister,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 4
 	},
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
+	},
+/obj/machinery/power/apc/auto_name/north{
+	req_access = list(150)
+	},
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "wep" = (
 /obj/machinery/door/airlock/maintenance{
@@ -38307,7 +38294,7 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "wlR" = (
 /obj/structure/stone_tile/cracked{
@@ -38325,12 +38312,15 @@
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/lavaland/unpowered/ash_walkers/female)
 "wmz" = (
-/obj/machinery/holopad,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
+	dir = 1
 	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "wmY" = (
 /obj/structure/stone_tile/block/cracked{
@@ -38459,11 +38449,6 @@
 /turf/closed/indestructible/rock/ash,
 /area/lavaland/surface/jungles)
 "wsv" = (
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
 	pixel_y = 8
@@ -38471,22 +38456,19 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/half,
+/turf/open/floor/plasteel/white/textured/half,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "wsB" = (
 /obj/machinery/atmospherics/pipe/manifold/general/visible,
 /turf/open/floor/plasteel/dark/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "wsL" = (
-/obj/machinery/light{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/supply/hidden{
+	dir = 10
 	},
-/obj/structure/table/reinforced{
-	color = "#777777"
-	},
-/obj/item/ashtray,
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "wuF" = (
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
@@ -39045,20 +39027,14 @@
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "wKQ" = (
-/obj/structure/chair/comfy{
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
+	},
+/obj/structure/chair/sofa/right{
 	color = "#800000";
-	dir = 1
-	},
-/obj/structure/transmitter/mounted/syndicate{
-	pixel_x = -20
-	},
-/obj/machinery/camera/xray/directional/west{
-	c_tag = "DS-1 Diner";
-	network = list("ds1");
-	pixel_x = null;
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "wLd" = (
 /obj/structure/extinguisher_cabinet/directional{
@@ -39111,13 +39087,12 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "wMT" = (
-/obj/structure/bed,
-/obj/item/bedsheet/mime,
-/obj/effect/mob_spawn/human/lavaland_syndicate/Mime{
-	dir = 8
+/obj/machinery/power/terminal,
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
-/turf/open/floor/plasteel/cafeteria,
-/area/ruin/lavaland/unpowered/deepspaceone/general_staff)
+/turf/open/floor/catwalk_floor,
+/area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "wNb" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 6
@@ -39134,19 +39109,16 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/effect/turf_decal/bot/yellow,
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/chem_dispenser/fullupgrade,
-/turf/open/floor/plasteel/white/textured/large,
+/obj/machinery/chem_dispenser,
+/obj/effect/turf_decal/tile/blue/half{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white/textured/half{
+	dir = 8
+	},
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "wNv" = (
 /obj/structure/disposalpipe/segment{
@@ -39357,10 +39329,10 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/structure/disposalpipe/junction/yjunction,
 /obj/machinery/atmospherics/pipe/simple/brown/visible{
 	dir = 8
 	},
-/obj/structure/disposalpipe/junction/yjunction,
 /turf/open/floor/plasteel/elevatorshaft,
 /area/ruin/lavaland/unpowered)
 "wUm" = (
@@ -39612,10 +39584,11 @@
 /turf/open/indestructible/boss,
 /area/lavaland/necropolis)
 "xbc" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/floor/plating/smooth/grass/lavaland_jungle{
-	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15"
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
 	},
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/carpet/red,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xbG" = (
 /obj/effect/turf_decal/siding/dark{
@@ -39831,7 +39804,7 @@
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "xim" = (
 /obj/machinery/processor/slime,
-/turf/open/floor/catwalk_floor/iron,
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "xiA" = (
 /obj/effect/decal/cleanable/blood{
@@ -39928,17 +39901,12 @@
 "xlh" = (
 /obj/effect/turf_decal/big_sign/syndicate/bottom/middle,
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "xlx" = (
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/obj/effect/turf_decal/stripes/yellow/line{
-	dir = 1
-	},
-/turf/open/floor/engine,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/structure/reagent_dispensers/watertank/high,
+/turf/open/floor/plasteel/dark/smooth/herringbone,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xlB" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -39971,12 +39939,12 @@
 	},
 /area/mine/common/lower)
 "xmK" = (
-/obj/machinery/disposal/bin,
-/obj/effect/turf_decal/bot/yellow,
-/obj/effect/turf_decal/tile/dark,
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/machinery/disposal/bin,
+/obj/effect/turf_decal/bot/yellow,
+/obj/effect/turf_decal/tile/dark,
 /turf/open/floor/plasteel/dark/corner{
 	dir = 4
 	},
@@ -40029,17 +39997,24 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "xoj" = (
-/obj/effect/turf_decal/trimline/yellow,
-/obj/effect/turf_decal/bot/white{
-	name = "storage marker"
+/obj/machinery/button/door/directional/north{
+	id = "dauntbar_s";
+	name = "Bar Shutters";
+	pixel_x = -24;
+	pixel_y = 8
 	},
-/obj/machinery/door/firedoor,
-/obj/machinery/door/airlock/hatch/syndicate{
-	name = "engineering storage"
+/obj/structure/sink/kitchen/directional/east,
+/obj/effect/turf_decal/siding/wood/end{
+	dir = 8
 	},
-/obj/structure/fans/tiny,
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/ruin/lavaland/unpowered/deepspaceone/engineering)
+/obj/item/radio/intercom/directional/south{
+	name = "two-way prisoner intercom";
+	freerange = 1;
+	freqlock = 1;
+	frequency = 1245
+	},
+/turf/open/floor/plasteel/dark/smooth/diagonal,
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xoI" = (
 /obj/structure/disposalpipe/segment,
 /turf/closed/wall/r_wall/syndicate/nodiagonal,
@@ -40098,7 +40073,6 @@
 /obj/item/storage/belt/military,
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/crowbar/red/sec,
-/obj/item/gun_voucher/syndicate,
 /obj/item/gun_voucher/syndicate,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/mineral/plastitanium,
@@ -40159,7 +40133,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "xrj" = (
 /obj/structure/lattice/catwalk,
@@ -40512,9 +40486,6 @@
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "xBt" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
 	dir = 8
 	},
@@ -40523,6 +40494,9 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/junction{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -40536,11 +40510,11 @@
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "xCe" = (
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/structure/cable{
 	dir = 1
+	},
+/obj/machinery/light{
+	dir = 4
 	},
 /obj/machinery/power/smes/engineering{
 	charge = 4.5e+006;
@@ -40567,7 +40541,7 @@
 /obj/structure/sign/xenobio_guide{
 	pixel_y = -32
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "xCN" = (
 /obj/machinery/computer/robotics,
@@ -40606,7 +40580,7 @@
 /area/ruin/lavaland/unpowered/deepspaceone/main_shower)
 "xEG" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/turf/open/floor/catwalk_floor/iron_dark,
+/turf/open/floor/catwalk_floor/iron,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "xEL" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -40627,16 +40601,11 @@
 /turf/open/floor/plasteel/white/textured/large,
 /area/ruin/lavaland/unpowered/deepspaceone/medbay)
 "xFc" = (
-/obj/machinery/vending/hydronutrients{
-	onstation = 0;
-	extended_inventory = 1;
-	shut_up = 1
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner{
+	dir = 4
 	},
-/obj/effect/turf_decal/bot/yellow,
-/obj/effect/turf_decal/siding/dark{
-	dir = 10
-	},
-/turf/open/floor/plasteel/dark,
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner,
+/turf/open/floor/grass/grass2,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xFf" = (
 /obj/structure/table/wood/fancy/black,
@@ -40645,13 +40614,12 @@
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xFj" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/machinery/portable_atmospherics/pump,
+/obj/effect/turf_decal/bot/white{
+	name = "storage marker"
 	},
-/turf/open/floor/plasteel,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "xFr" = (
 /obj/structure/stone_tile/block{
 	dir = 4
@@ -40722,21 +40690,18 @@
 /turf/open/openspace,
 /area/lavaland/surface/outdoors)
 "xIy" = (
-/obj/effect/turf_decal/tile/bar,
-/obj/structure/sink/kitchen{
-	dir = 8;
-	pixel_x = 12
+/obj/machinery/vending/boozeomat{
+	all_products_free = 1
 	},
-/turf/open/floor/plasteel,
+/turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xIA" = (
-/obj/structure/railing{
-	dir = 8;
-	layer = 4.72
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden,
+/turf/open/floor/plasteel/dark/side{
+	dir = 1
 	},
-/obj/structure/lattice/catwalk,
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
-/area/ruin/lavaland/unpowered)
+/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xIE" = (
 /obj/item/crusher_trophy/legion_skull{
 	pixel_y = 17
@@ -40933,12 +40898,8 @@
 /turf/open/floor/engine,
 /area/ruin/lavaland/unpowered/deepspaceone/cargo)
 "xOy" = (
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/yellow{
-	dir = 8;
-	color = "#ffc986"
-	},
-/turf/open/floor/plasteel/white/textured/large,
+/obj/effect/turf_decal/tile/blue/half,
+/turf/open/floor/plasteel/white/textured/half,
 /area/ruin/lavaland/unpowered/deepspaceone/chemistry)
 "xOF" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -41032,10 +40993,22 @@
 /turf/open/floor/plasteel/dark/textured/large,
 /area/mine/mechbay)
 "xRb" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
+/obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/turf/open/floor/plasteel,
+/obj/structure/table/reinforced/rglass,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
+	},
+/obj/machinery/light/directional/east,
+/obj/item/choice_beacon/ingredients{
+	pixel_y = 7;
+	pixel_x = 3
+	},
+/obj/item/choice_beacon/ingredients{
+	pixel_x = -3
+	},
+/turf/open/floor/plasteel/kitchen/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "xRo" = (
 /obj/effect/turf_decal/trimline/neutral/filled/warning,
@@ -41199,12 +41172,10 @@
 /turf/open/floor/plating,
 /area/mine/common/upper)
 "xYE" = (
-/obj/structure/sink/kitchen{
-	dir = 8;
-	pixel_x = 12
-	},
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
+/obj/effect/spawner/structure/window/plastitanium,
+/obj/machinery/door/firedoor,
+/turf/open/floor/plating,
+/area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "xYF" = (
 /obj/structure/stone_tile/block/cracked,
 /obj/structure/stone_tile{
@@ -41302,11 +41273,7 @@
 	},
 /area/ruin/lavaland/unpowered/deepspaceone/telecomms)
 "ybH" = (
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/closed/wall/r_wall/syndicate/nodiagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
 "ybS" = (
 /obj/structure/stone_tile/block/cracked{
@@ -41459,7 +41426,7 @@
 "yeV" = (
 /obj/effect/turf_decal/big_sign/syndicate/top/middle,
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel,
+/turf/open/floor/plasteel/smooth/large,
 /area/ruin/lavaland/unpowered/deepspaceone/main)
 "yfq" = (
 /obj/structure/stone_tile/cracked,
@@ -41523,18 +41490,7 @@
 /turf/open/floor/catwalk_floor,
 /area/mine/maintenance)
 "yhg" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/door/airlock/public/glass{
-	name = "Hydroponics";
-	req_access_txt = "150"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor,
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "yhE" = (
 /obj/structure/closet/crate,
@@ -41610,23 +41566,16 @@
 	dir = 10;
 	network = list("ds1xenobio")
 	},
-/turf/open/floor/plasteel/dark,
+/turf/open/floor/plasteel/dark/smooth/diagonal,
 /area/ruin/lavaland/unpowered/deepspaceone/circuits)
 "ykH" = (
-/obj/effect/turf_decal/tile/red{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/yellow{
-	color = "#EFB348"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
-/obj/machinery/portable_atmospherics/pump,
-/turf/open/floor/plasteel/dark/side{
-	dir = 8
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
+/turf/open/floor/plating,
 /area/ruin/lavaland/unpowered/deepspaceone/engineering)
 "ykV" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -53307,7 +53256,7 @@ jXV
 tbi
 opx
 sRP
-kGd
+gux
 cWj
 nJq
 hFP
@@ -53330,7 +53279,7 @@ kBm
 sxL
 kKG
 rsn
-kBm
+rhg
 oEz
 kKG
 gIl
@@ -53586,9 +53535,9 @@ ear
 oKc
 qHq
 kKG
-oKc
-qHq
+guy
 seH
+dlR
 gVx
 gIl
 gIl
@@ -53845,7 +53794,7 @@ ikG
 kKG
 cVx
 jyh
-dul
+oyP
 gVx
 rIT
 gIl
@@ -54615,7 +54564,7 @@ mAZ
 qPc
 kKG
 koY
-rgn
+qPc
 pWH
 hyK
 bml
@@ -54872,7 +54821,7 @@ gUv
 kKG
 kKG
 asG
-kKG
+hhl
 kKG
 xjv
 rIT
@@ -55123,7 +55072,7 @@ cxf
 dll
 vWk
 dll
-dll
+bjF
 dll
 vWk
 dll
@@ -55392,7 +55341,7 @@ mOM
 sOv
 sOv
 gIl
-gIl
+vAU
 vAU
 vAU
 vAU
@@ -55637,7 +55586,7 @@ aJu
 oQS
 mZX
 mEv
-qOz
+mEv
 dGF
 mEv
 cCp
@@ -55646,9 +55595,9 @@ gYh
 gZF
 euz
 mOM
-eiK
+rIT
 mab
-mux
+gIl
 gIl
 vAU
 vAU
@@ -55891,20 +55840,20 @@ kKG
 kKG
 kKG
 pbo
-rUh
+wZH
 utn
 kKG
+gij
+gij
+gij
 kKG
 kKG
 kKG
 kKG
-kKG
-kET
 kKG
 kKG
 kKG
 rIT
-uht
 rIT
 gIl
 gIl
@@ -56150,17 +56099,17 @@ xeW
 aJu
 oQS
 oYi
-jFQ
+kKG
 mpc
 wKQ
 pZN
-hrC
+kKG
 oIM
 nkC
 sim
 iEC
+xoj
 kKG
-rIT
 rIT
 rIT
 gIl
@@ -56407,17 +56356,17 @@ xzD
 lYk
 oQS
 oYi
-jFQ
-rHx
-oyP
-gsF
-qxK
-lke
-umn
-nzT
-pHi
 kKG
-sOv
+cpr
+nBi
+gsF
+qOm
+qPc
+ozf
+qPc
+qPc
+dtU
+kKG
 sOv
 bkw
 rIT
@@ -56663,20 +56612,20 @@ oIG
 qXG
 qIq
 ocz
-sbF
-hdj
+oYi
+kKG
 fgL
 dnJ
 wmz
 pMo
 rpV
 ozf
-aBg
-uSb
+qPc
+qPc
+hiZ
 kKG
 rIT
-rIT
-eiK
+wSO
 rIT
 gIl
 gIl
@@ -56889,8 +56838,8 @@ tBn
 sph
 qaz
 nMM
-dNv
-dNv
+ogM
+ogM
 ykt
 kHe
 kHe
@@ -56920,18 +56869,18 @@ kKG
 kKG
 vPe
 xBt
-oYi
+bPI
 jFQ
 blo
 kMq
-hXt
+srm
 qxK
 neD
 umn
-nzT
-tZp
+qPc
+qPc
+tiL
 kKG
-rIT
 rIT
 rIT
 tSD
@@ -57144,10 +57093,10 @@ kHe
 dHI
 pQf
 aWK
-dNv
-dNv
+ogM
+ogM
 kdR
-dNv
+ogM
 xCC
 kHe
 kHe
@@ -57177,18 +57126,18 @@ kKG
 seV
 vMJ
 trk
-oYi
-jFQ
+xIA
+fwJ
 jKI
 eaY
 cZV
-cZV
+nMv
 rVU
 eUL
 xIy
 mSY
+kFo
 kKG
-mab
 anr
 sOv
 sOv
@@ -57435,18 +57384,18 @@ oIv
 aJu
 oQS
 oYi
-jFQ
+aBg
 lwE
-hXt
-hXt
+rMZ
+iOv
 aVl
 kKG
 ice
+ttX
+ttX
 kKG
 kKG
-kKG
-kKG
-xjv
+rIT
 rIT
 qnN
 rIT
@@ -57692,20 +57641,20 @@ wJU
 gaB
 iWG
 oYi
-jFQ
+kKG
 prM
-cop
+wKQ
 clu
 cUZ
-srV
+pHz
 txC
 gfJ
 iur
-usS
-sEf
 kKG
-kKG
-xjv
+rIT
+rIT
+wSO
+rIT
 gIl
 gIl
 vAU
@@ -57913,7 +57862,7 @@ dDM
 nUY
 dnl
 vBl
-cpd
+bdc
 hKw
 uHw
 kEp
@@ -57949,20 +57898,20 @@ kKG
 pbo
 wZH
 utn
-jFQ
+kKG
 cpr
 nBi
 tXS
 lOc
-rlU
+aIz
 qyq
-qyq
-qyq
-qyq
-tfT
-tiL
-bAu
+yhg
+uaq
 kKG
+rIT
+rIT
+sOv
+rIT
 gIl
 vAU
 vAU
@@ -58168,9 +58117,9 @@ cCk
 cCk
 xwH
 rHO
-jQw
-xEG
 oNb
+xEG
+jQw
 ngO
 epO
 nyK
@@ -58206,21 +58155,21 @@ eMc
 idR
 oQS
 oYi
-jFQ
+kKG
 ndP
-nMv
+dnJ
 acX
 qeC
 rlU
-qyq
+kET
 oNB
 cPe
-jLO
-rpP
-qyq
-nzT
 kKG
-vAU
+rIT
+rIT
+sOv
+rIT
+gIl
 vAU
 vAU
 vAU
@@ -58425,9 +58374,9 @@ gTu
 mZa
 bek
 wNp
-ngq
-iPu
 iTY
+iPu
+ngq
 xoI
 hqw
 yeV
@@ -58463,20 +58412,20 @@ dNT
 gEv
 hxb
 nXP
-jFQ
-qNx
-nMv
-xbc
-qeC
-rlU
-qOm
-iht
-kXG
-qyq
-srm
-kFJ
-dlR
 kKG
+qNx
+qNx
+kKG
+tfT
+kKG
+kKG
+kKG
+kKG
+xjv
+rIT
+wSO
+rIT
+sOv
 gIl
 vAU
 vAU
@@ -58682,9 +58631,9 @@ xrw
 jTo
 mkr
 yel
-xnr
-hWE
 enP
+hWE
+xnr
 gEj
 bXv
 iXL
@@ -58720,20 +58669,20 @@ oXK
 chF
 iWG
 oYi
-jFQ
-wsL
-bbC
-acX
+uSU
+lOc
+lOc
+srV
 mEH
-rlU
-gBE
-rZe
-qyq
-qFF
-dtU
+qqn
+rSC
+eBb
+usS
 kKG
-kKG
-xdv
+rIT
+rIT
+rIT
+nrB
 gIl
 gIl
 vAU
@@ -58940,8 +58889,8 @@ kft
 ehx
 nUY
 nyj
-qll
-ssG
+wfg
+qYR
 hKw
 rMH
 qXu
@@ -58978,22 +58927,22 @@ njI
 wZH
 utn
 kKG
-kKG
-kKG
-kKG
-kKG
-kKG
+xbc
+aks
+sys
+vSP
+pHi
 rSC
-cxo
+eBb
 mql
-kKG
-kKG
-xdv
+hhv
 rIT
-hiZ
-sOv
+rIT
 gIl
 gIl
+vAU
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -59234,7 +59183,7 @@ rsk
 sZA
 oQS
 oYi
-hhv
+gBE
 gIR
 hXt
 oxr
@@ -59243,14 +59192,14 @@ qkc
 bxN
 eBb
 npA
-fgI
-fgI
-fgI
-fgI
-bPI
-rcw
+hhv
+rIT
 rIT
 gIl
+vAU
+vAU
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -59490,24 +59439,24 @@ pVX
 gJC
 fBc
 kyk
-oYi
-bey
+xIA
+sbF
 iRp
+olb
 nAR
-nAR
-nAR
-nAR
-cwy
+olx
+bYY
+rzH
 rzH
 fbX
-guy
-olb
-bHW
-nEJ
-fgI
+kKG
 rIT
 rIT
 gIl
+vAU
+vAU
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -59748,23 +59697,23 @@ mLr
 sZA
 oQS
 oYi
-hhv
+kKG
 ixQ
 nzT
 sys
-xFc
-fEQ
 jPS
+fEQ
+orG
 orG
 gIS
-fgI
-fwJ
-biz
-cAE
-fgI
-mab
+kKG
+rIT
+rIT
 gIl
-gIl
+vAU
+vAU
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -60003,24 +59952,24 @@ qwv
 jvP
 rTY
 sZA
-oQS
-oYi
-hhv
-ixQ
-nzT
-rhg
+rpP
+bbC
+jLc
+qgq
+lOc
+kKG
 aft
 xRb
-jPS
-orG
+rUh
+rUh
 duy
-fgI
-gij
-vxk
-uaq
-fgI
+xdv
+rIT
 gIl
 gIl
+vAU
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -60262,20 +60211,20 @@ lyT
 sZA
 dnp
 cfE
-yhg
-lqs
-rrQ
-xFj
-xFj
-bYY
-bxf
+kKG
+qNx
+qNx
+kKG
+kKG
+kKG
+qGn
 fhH
-aks
-fgI
-bdc
-vxk
-nrB
-fgI
+kKG
+kKG
+kKG
+gIl
+gIl
+vAU
 vAU
 vAU
 vAU
@@ -60525,14 +60474,14 @@ mtB
 ciA
 uCL
 lBB
-xYE
 mKi
-hVA
+mKi
+lBB
 fgI
-wMT
-gux
-ogM
-fgI
+kKG
+gIl
+gIl
+vAU
 vAU
 vAU
 vAU
@@ -60775,21 +60724,21 @@ jvP
 quU
 rJP
 vUr
-qGn
-jyz
-jyz
-jyz
-jyz
-jyz
-jyz
-jyz
-jyz
-jyz
-jyz
-fgI
-fgI
-fgI
-uSU
+oYi
+bey
+ngg
+ngg
+qju
+nEJ
+bHW
+xFc
+cop
+cop
+bxf
+kKG
+gIl
+vAU
+vAU
 vAU
 vAU
 vAU
@@ -61033,18 +60982,18 @@ kTt
 sZA
 nnv
 oYi
-jyz
-qYR
+hhv
+ngg
 gHr
 chO
 sNE
 uEF
-hZC
-rej
-rzu
-jyz
-vAU
-vAU
+uSb
+hdj
+xlx
+mux
+kKG
+gIl
 vAU
 vAU
 vAU
@@ -61290,18 +61239,18 @@ hlj
 kfc
 uja
 oYi
-jyz
+biz
 ngg
-izm
+ngg
 oeK
-izm
+vxk
 bgj
-lqF
-mlI
-mYr
-jyz
-vAU
-vAU
+cxo
+vxk
+vxk
+wcY
+kKG
+gIl
 vAU
 vAU
 vAU
@@ -61547,18 +61496,18 @@ atH
 sZA
 xna
 oYi
-jyz
+hhv
 dDP
-izm
-oeK
-izm
+uVb
+tyU
+kFJ
 jaG
-jyz
-jyz
-jyz
-jyz
-vAU
-vAU
+lSy
+lSy
+nol
+mcM
+kKG
+gIl
 vAU
 vAU
 vAU
@@ -61805,19 +61754,19 @@ sZA
 oYp
 xxm
 jyz
-mUV
-izm
-oeK
-izm
-bgj
-lqF
-weg
-dzo
 jyz
-vAU
-vAU
-vAU
-vAU
+jyz
+jyz
+jyz
+jyz
+jyz
+jyz
+jyz
+jyz
+ybH
+ybH
+ybH
+ybH
 vAU
 vAU
 vAU
@@ -62065,16 +62014,16 @@ ejY
 oKY
 qXt
 bWm
-hhL
+rZe
 pAD
 hZC
-lnw
-fGK
+rej
+rzu
 jyz
 kmm
-vAU
-vAU
-vAU
+rHx
+mBx
+ybH
 wDS
 qJQ
 ttl
@@ -62318,20 +62267,20 @@ hsH
 sZA
 fCP
 oYi
-xoj
+xYE
 ffE
-eRV
+rcw
 mjV
 izm
 vij
-jyz
-jyz
-jyz
+lqF
+mlI
+mYr
 jyz
 ffd
 dKW
 veR
-dKW
+ybH
 mgL
 mbr
 mgL
@@ -62575,20 +62524,20 @@ guT
 lKk
 ovy
 euz
-kxp
+xYE
 aCV
 izm
 mjV
 izm
 mJp
-auv
-weg
-aoq
+jyz
+jyz
+jyz
 jyz
 qUv
-mbr
-mbr
-fKu
+wMT
+qFF
+ybH
 mbr
 mbr
 mbr
@@ -62836,16 +62785,16 @@ jyz
 wel
 ykH
 dZU
-mBx
+izm
 qJs
-hZC
-lnw
-gxd
+rrQ
+weg
+dzo
 jyz
 ybH
-mbr
-mbr
-mbr
+sOj
+lqs
+ybH
 mbr
 mbr
 hhM
@@ -63089,25 +63038,25 @@ buW
 buW
 xFR
 pko
-jyz
-jyz
-kxp
+xFj
+uht
+izm
 bSh
-bqL
+hhL
 pdD
-nol
-nol
-nol
-nol
-tyU
+hZC
+lnw
+fGK
+jyz
 mbr
-lLj
-lLj
-lLj
-lLj
-lLj
-lLj
-lLj
+jLO
+mbr
+mbr
+mbr
+hhM
+hhM
+hhM
+hhM
 hhM
 hhM
 urK
@@ -63346,24 +63295,24 @@ bOy
 bOy
 aea
 pko
-tfw
-tfw
-sLv
-enH
-oxx
+mJx
+lke
+eRV
+kXG
+izm
+mUV
 jyz
-aIz
-qju
-lSy
 jyz
-sOj
+jyz
+jyz
 mbr
+jLO
 lLj
-mDo
-ixO
 lLj
-gtF
-lQQ
+lLj
+lLj
+lLj
+lLj
 lLj
 ceM
 ceM
@@ -63588,7 +63537,7 @@ jhT
 pkr
 mvN
 bNg
-uVb
+reP
 dcb
 pkr
 mPW
@@ -63603,24 +63552,24 @@ bOy
 bOy
 aea
 tOe
-tfw
-tfw
-iWs
-enH
-oxx
+sEf
+uht
+izm
+kXG
+izm
+iht
+auv
+weg
+aoq
 jyz
-clc
-bcg
-mcM
-jyz
-qqn
 mbr
+jLO
 lLj
-aLB
-fhd
-ooD
-qUn
-qUn
+mDo
+ixO
+lLj
+gtF
+lQQ
 lLj
 hhM
 ceM
@@ -63860,22 +63809,22 @@ bOy
 bOy
 aea
 pko
-tfw
-tfw
-iWs
-epV
-oxx
+nQP
+wsL
+tjm
+cAE
+bAu
+rgn
+hZC
+lnw
+gxd
 jyz
-rMZ
-olx
-xlx
-jyz
-bjF
 mbr
+jLO
 lLj
-mdZ
-faU
-lLj
+aLB
+fhd
+ooD
 qUn
 qUn
 lLj
@@ -64117,21 +64066,21 @@ bOy
 bOy
 aea
 pko
-tfw
-tfw
-iWs
-enH
-oxx
+jyz
+jyz
+kxp
+bcg
+bqL
 jyz
 jyz
 jyz
-qgq
 jyz
 jyz
 mbr
+jLO
 lLj
-lLj
-lLj
+mdZ
+faU
 lLj
 qUn
 qUn
@@ -64374,22 +64323,22 @@ bOy
 bOy
 aea
 pko
-tfw
-tfw
-iWs
-enH
-cMu
-xIA
-xIA
-qYW
 fIp
+clc
+vFa
+hrC
+cMu
+txF
+txF
+mbr
+mbr
 mbr
 mbr
 jWn
 lLj
-ezA
-nDB
-oPi
+lLj
+lLj
+lLj
 qUn
 qUn
 lLj
@@ -64622,7 +64571,7 @@ nIi
 aMz
 reP
 ylo
-hhl
+tqJ
 igB
 bOy
 bOy
@@ -64631,7 +64580,7 @@ bOy
 bOy
 aea
 pko
-tfw
+scW
 tfw
 sLv
 mGx
@@ -64641,12 +64590,12 @@ jud
 iuM
 rIV
 fKu
-mbr
-mbr
+rIV
+tZp
 lLj
-svt
-aeU
-sKv
+ezA
+nDB
+oPi
 qUn
 qUn
 lLj
@@ -64901,12 +64850,12 @@ mbr
 mbr
 mbr
 lLj
-sPF
+svt
 aeU
-rsE
+sKv
 qUn
-pDy
-qXk
+qUn
+lLj
 hhM
 hhM
 hhM
@@ -65158,11 +65107,11 @@ tqO
 mbr
 mbr
 lLj
-bSz
-brg
-lmN
+sPF
+aeU
+rsE
 qUn
-feU
+pDy
 qXk
 hhM
 hhM
@@ -65415,12 +65364,12 @@ tqO
 mbr
 mbr
 lLj
-lLj
-lLj
-lLj
-mYk
-lLj
-lLj
+bSz
+brg
+lmN
+qUn
+feU
+qXk
 ceM
 ceM
 hhM
@@ -65662,7 +65611,7 @@ tOe
 tfw
 tfw
 iWs
-mJx
+epV
 tqO
 efZ
 lOn
@@ -65671,13 +65620,13 @@ cSD
 tqO
 mbr
 mbr
-mbr
-mbr
-hhM
-hhM
-hhM
-hhM
-hhM
+lLj
+lLj
+lLj
+lLj
+mYk
+lLj
+lLj
 imC
 hhM
 hhM
