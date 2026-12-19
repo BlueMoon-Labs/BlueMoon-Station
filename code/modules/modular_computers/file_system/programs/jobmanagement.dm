@@ -207,7 +207,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 	if(!old_job || old_role == "Assistant")
 		return FALSE
 
-	var/is_head = old_role in GLOB.command_positions
+	var/is_head = (old_role in GLOB.command_positions)
 	if(is_head)
 		permanent = TRUE
 
@@ -357,7 +357,7 @@ GLOBAL_VAR_INIT(time_last_changed_position, 0)
 				"name" = user.real_name,
 				"job" = user.mind.assigned_role,
 				"return_role" = user.mind.dismissed_role,
-				"is_head" = user.mind.assigned_role in GLOB.command_positions,
+				"is_head" = (user.mind.assigned_role in GLOB.command_positions),
 				"can_leave" = !!GLOB.all_jobs_lookup[user.mind.assigned_role] && user.mind.assigned_role != "Assistant",
 				"can_return" = !!user.mind.dismissed_role && !user.mind.dismissed_role_rehire_blocked,
 			)
