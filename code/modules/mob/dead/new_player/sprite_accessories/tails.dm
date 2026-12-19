@@ -4,7 +4,7 @@
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/tails/is_not_visible(var/mob/living/carbon/human/H, var/tauric)
-	return ((H.wear_suit && (H.wear_suit.flags_inv & HIDETAIL)) || tauric)
+	return (H.worn_suit_hides_tail() || tauric)
 
 /datum/sprite_accessory/tails_animated
 	icon = 'icons/mob/mutant_bodyparts.dmi'
@@ -16,7 +16,7 @@
 *******************************************/
 
 /datum/sprite_accessory/tails_animated/lizard/is_not_visible(var/mob/living/carbon/human/H, var/tauric)
-	return (((H.wear_suit && (H.wear_suit.flags_inv & HIDETAIL)) || tauric) || H.dna.species.mutant_bodyparts["tail_lizard"])
+	return ((H.worn_suit_hides_tail() || tauric) || H.dna.species.mutant_bodyparts["tail_lizard"])
 
 //this goes first regardless of alphabetical order
 /datum/sprite_accessory/tails/lizard/none
@@ -111,7 +111,7 @@
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/is_not_visible(var/mob/living/carbon/human/H, var/tauric)
-	return (((H.wear_suit && (H.wear_suit.flags_inv & HIDETAIL)) || tauric) || H.dna.species.mutant_bodyparts["mam_tail"])
+	return ((H.worn_suit_hides_tail() || tauric) || H.dna.species.mutant_bodyparts["mam_tail"])
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/none
 	name = "None"
