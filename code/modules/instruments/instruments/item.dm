@@ -10,10 +10,19 @@
 	var/datum/song/handheld/song
 	var/list/allowed_instrument_ids
 	var/tune_time_left = 0
+	var/synth_instrument_category
 
 /obj/item/instrument/Initialize(mapload)
 	. = ..()
-	song = new(src, allowed_instrument_ids)
+	var/list/song_instrument_ids
+	if(islist(allowed_instrument_ids))
+		song_instrument_ids = allowed_instrument_ids.Copy()
+	else if(allowed_instrument_ids)
+		song_instrument_ids = list(allowed_instrument_ids)
+	if(synth_instrument_category)
+		song_instrument_ids ||= list()
+		song_instrument_ids |= get_allowed_instrument_ids_by_category(synth_instrument_category)
+	song = new(src, song_instrument_ids)
 	allowed_instrument_ids = null			//We don't need this clogging memory after it's used.
 
 /obj/item/instrument/Destroy()
@@ -88,6 +97,7 @@
 	item_state = "violin"
 	hitsound = "swing_hit"
 	allowed_instrument_ids = "violin"
+	synth_instrument_category = "Guitar"
 
 /obj/item/instrument/violin/golden
 	name = "golden violin"
@@ -115,6 +125,7 @@
 	attack_verb = list("played metal on", "serenaded", "crashed", "smashed")
 	hitsound = 'sound/weapons/stringsmash.ogg'
 	allowed_instrument_ids = "guitar"
+	synth_instrument_category = "Guitar"
 
 /obj/item/instrument/eguitar
 	name = "electric guitar"
@@ -125,6 +136,7 @@
 	attack_verb = list("played metal on", "shredded", "crashed", "smashed")
 	hitsound = 'sound/weapons/stringsmash.ogg'
 	allowed_instrument_ids = "eguitar"
+	synth_instrument_category = "Guitar"
 
 /obj/item/instrument/glockenspiel
 	name = "glockenspiel"
@@ -132,6 +144,7 @@
 	icon_state = "glockenspiel"
 	item_state = "glockenspiel"
 	allowed_instrument_ids = "glockenspiel"
+	synth_instrument_category = "Chromatic percussion"
 
 /obj/item/instrument/accordion
 	name = "accordion"
@@ -139,6 +152,7 @@
 	icon_state = "accordion"
 	item_state = "accordion"
 	allowed_instrument_ids = "accordion"
+	synth_instrument_category = "Organ"
 
 /obj/item/instrument/trumpet
 	name = "trumpet"
@@ -146,6 +160,7 @@
 	icon_state = "trumpet"
 	item_state = "trombone"
 	allowed_instrument_ids = "trombone"
+	synth_instrument_category = "Brass"
 
 /obj/item/instrument/trumpet/spectral
 	name = "spectral trumpet"
@@ -169,6 +184,7 @@
 	icon_state = "saxophone"
 	item_state = "saxophone"
 	allowed_instrument_ids = "saxophone"
+	synth_instrument_category = "Brass"
 
 /obj/item/instrument/saxophone/spectral
 	name = "spectral saxophone"
@@ -192,6 +208,7 @@
 	icon_state = "trombone"
 	item_state = "trombone"
 	allowed_instrument_ids = "trombone"
+	synth_instrument_category = "Brass"
 
 /obj/item/instrument/trombone/spectral
 	name = "spectral trombone"
@@ -216,6 +233,7 @@
 	icon_state = "recorder"
 	item_state = "recorder"
 	allowed_instrument_ids = "recorder"
+	synth_instrument_category = "Brass"
 
 /obj/item/instrument/harmonica
 	name = "harmonica"
@@ -223,6 +241,7 @@
 	icon_state = "harmonica"
 	item_state = "harmonica"
 	allowed_instrument_ids = "harmonica"
+	synth_instrument_category = "Organ"
 	slot_flags = ITEM_SLOT_MASK
 	force = 5
 	w_class = WEIGHT_CLASS_SMALL
@@ -250,6 +269,7 @@
 	righthand_file = 'icons/mob/inhands/equipment/horns_righthand.dmi'
 	attack_verb = list("beautifully honks")
 	allowed_instrument_ids = "bikehorn"
+	synth_instrument_category = "Fun"
 	w_class = WEIGHT_CLASS_TINY
 	force = 0
 	throw_speed = 3
@@ -264,6 +284,7 @@
 	attack_verb = list("scruggs-styled", "hum-diggitied", "shin-digged", "clawhammered")
 	hitsound = 'sound/weapons/banjoslap.ogg'
 	allowed_instrument_ids = "banjo"
+	synth_instrument_category = "Guitar"
 
 /obj/item/musicaltuner
 	name = "musical tuner"
