@@ -1,6 +1,6 @@
 /datum/component/riding
-	var/last_vehicle_move = 0 //used for move delays
-	var/last_move_diagonal = FALSE
+	// Дробную часть интервала переносим между последовательными шагами, как у пешехода.
+	var/datum/fractional_movement_schedule/ride_schedule
 	var/vehicle_move_delay = 2 //tick delay between movements, lower = faster, higher = slower
 	var/keytype
 
@@ -25,10 +25,15 @@
 /datum/component/riding/Initialize()
 	if(!ismovable(parent))
 		return COMPONENT_INCOMPATIBLE
+	vehicle_move_delay = CONFIG_GET(number/movedelay/run_delay)
 	RegisterSignal(parent, COMSIG_MOVABLE_BUCKLE, PROC_REF(vehicle_mob_buckle))
 	RegisterSignal(parent, COMSIG_MOVABLE_UNBUCKLE, PROC_REF(vehicle_mob_unbuckle))
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(vehicle_moved))
 	RegisterSignal(parent, COMSIG_ATOM_DIR_AFTER_CHANGE, PROC_REF(update_dir))
+
+/datum/component/riding/Destroy(force = FALSE, silent = FALSE)
+	QDEL_NULL(ride_schedule)
+	return ..()
 
 /datum/component/riding/proc/vehicle_mob_unbuckle(datum/source, mob/living/M, force = FALSE)
 	SIGNAL_HANDLER
@@ -42,8 +47,15 @@
 /datum/component/riding/proc/vehicle_mob_buckle(datum/source, mob/living/M, force)
 	SIGNAL_HANDLER
 
-	handle_vehicle_offsets(M.buckled?.dir)
-	handle_vehicle_layer(M.buckled?.dir)
+	var/atom/movable/vehicle = parent
+	if(M.buckled != vehicle)
+		return
+	// При посадке на своём тайле нет forceMove. Если glide транспорта уже
+	// выставлен, set_glide_size на нём пропустит нового седока до смены скорости.
+	M.client?.fractional_movement?.invalidate()
+	M.set_glide_size(vehicle.glide_size)
+	handle_vehicle_offsets(vehicle.dir)
+	handle_vehicle_layer(vehicle.dir)
 
 /datum/component/riding/proc/update_dir(mob/source, dir, newdir)
 	SIGNAL_HANDLER
@@ -75,9 +87,9 @@
 	var/sprite_dir = move_dir_for_riding_sprite(dir)
 	if(!sprite_dir)
 		sprite_dir = AM.dir
-	// Диагональ у транспорта стоит вдвое. Ход не от handle_ride() - буксировка, толчок, бросок -
-	// приходит только сюда, и glide по прямой цене оставлял бы спрайт стоять полпути.
-	AM.set_glide_size(DELAY_TO_GLIDE_SIZE(get_step_cost(ISDIAGONALDIR(dir))), FALSE)
+	// При буксировке или толчке отдельной оплаты шага в handle_ride нет.
+	if(!ride_schedule?.in_step)
+		AM.set_glide_size(DELAY_TO_GLIDE_SIZE(movement_quantize_delay(get_step_cost(ISDIAGONALDIR(dir)), world.tick_lag)), FALSE)
 	for(var/i in AM.buckled_mobs)
 		ride_check(i)
 	handle_vehicle_offsets(sprite_dir)
@@ -219,23 +231,26 @@
 		return EAST
 	return WEST
 
-/// Цена шага транспорта, выровненная по тику.
-///
-/// Диагональ у транспорта стоит вдвое, а не в SQRT_2, как обычный шаг - это его
-/// собственная механика, и трогать её здесь незачем. А вот выровнять итог по
-/// тику надо: шаг проверяется на кулдауне, который опрашивается только на тике,
-/// поэтому дробная цена даёт не дробный интервал, а гуляющий.
+// До целых тиков округляем только интервал в plan_step, сохраняя остаток.
 /datum/component/riding/proc/get_step_cost(diagonal)
-	return movement_quantize_delay(vehicle_move_delay * (diagonal ? 2 : 1), world.tick_lag)
+	return max(world.tick_lag, vehicle_move_delay * (diagonal ? SQRT_2 : 1))
 
 /datum/component/riding/proc/handle_ride(mob/user, direction)
 	var/atom/movable/AM = parent
 	if(user && user.incapacitated())
-		Unbuckle(user)
+		// Ввод во время оглушения не должен отстёгивать водителя от транспорта.
+		if(!istype(AM, /obj/vehicle))
+			Unbuckle(user)
 		return
-	if(world.time < last_vehicle_move + get_step_cost(last_move_diagonal))
+	if(!ride_schedule)
+		ride_schedule = new
+	if(world.time < ride_schedule.next_target || ride_schedule.in_step)
 		return
-	last_vehicle_move = world.time
+	if(world.time != ride_schedule.next_target || ride_schedule.last_tick_lag != world.tick_lag)
+		ride_schedule.remainder = 0
+	ride_schedule.last_tick_lag = world.tick_lag
+	// Ограничиваем и неудачные попытки движения.
+	ride_schedule.next_target = world.time + movement_quantize_delay(vehicle_move_delay, world.tick_lag)
 
 	if(keycheck(user))
 		direction = clamp_riding_move_direction(direction)
@@ -250,23 +265,22 @@
 			return
 		if(!Process_Spacemove(direction) || !isturf(AM.loc))
 			return
+		ride_schedule.in_step = TRUE
 		step(AM, direction)
+		if(QDELETED(src))
+			return
+		ride_schedule.in_step = FALSE
+		if(QDELETED(AM))
+			return
+		// После столкновения может состояться только одна половина диагонали.
+		var/diagonal = ISDIAGONALDIR(direction) && AM.loc == next
+		if(AM.loc == current)
+			ride_schedule.remainder = 0
+		ride_schedule.plan_step(get_step_cost(diagonal), world.time, 0, world.tick_lag)
+		AM.set_glide_size(DELAY_TO_GLIDE_SIZE(ride_schedule.step_interval))
 
-		if((direction & (direction - 1)) && (AM.loc == next))		//moved diagonally
-			last_move_diagonal = TRUE
-		else
-			last_move_diagonal = FALSE
-
-		// glide обязан покрывать тот интервал, который реально пройдёт. Диагональ
-		// у транспорта стоит вдвое, а glide ставился по прямому ходу - спрайт
-		// доезжал до тайла за половину пути и вторую половину стоял, ожидая
-		// разрешения. На диагональной езде это видно как шаг через раз.
-		//
-		// Ставим после того, как диагональ стала известна: vehicle_moved() успел
-		// отработать внутри step() выше и знал только про прошлый шаг.
-		AM.set_glide_size(DELAY_TO_GLIDE_SIZE(get_step_cost(last_move_diagonal)))
-
-		var/sprite_dir = move_dir_for_riding_sprite(direction)
+		// После двух подшагов посадка должна совпадать с фактическим направлением спрайта.
+		var/sprite_dir = move_dir_for_riding_sprite(AM.dir)
 		handle_vehicle_offsets(sprite_dir)
 		handle_vehicle_layer(sprite_dir)
 	else
