@@ -204,7 +204,6 @@
 		. += span_notice("Привод: <b>[upgrade_speed]</b> · Стабилизатор: <b>[upgrade_precision]</b> · Резервуар: <b>[upgrade_capacity]</b>.")
 	else
 		. += span_notice("Можно установить до <b>[max_forge_upgrades]</b> кузнечных модулей.")
-	. += span_notice("Газопровод: [get_forge_pipe_status()]. Приёмный контур: до [FORGE_PIPE_GAS_CAP] моль.")
 
 /obj/machinery/forge_machine/proc/install_forge_upgrade(obj/item/forge_upgrade/module, mob/user)
 	if(!module)
@@ -380,93 +379,3 @@
 		return FALSE
 	gas_contents.adjust_moles(gas_id, -moles)
 	return TRUE
-
-/proc/forge_pipe_gas_types()
-	var/static/list/gas_types
-	if(isnull(gas_types))
-		gas_types = list()
-		for(var/recipe_id in GLOB.forge_recipes)
-			var/datum/forge_recipe/recipe = GLOB.forge_recipes[recipe_id]
-			if(recipe.fuel_type && recipe.fuel_type != "any" && recipe.fuel_type != "none" && !(recipe.fuel_type in gas_types))
-				gas_types += recipe.fuel_type
-			for(var/gas_id in recipe.gases)
-				if(!(gas_id in gas_types))
-					gas_types += gas_id
-	return gas_types
-
-/obj/machinery/forge_machine/proc/find_connected_gas_pipes()
-	. = list()
-	var/turf/base_turf = get_turf(src)
-	if(!base_turf)
-		return
-	var/list/checked_turfs = list(base_turf)
-	for(var/direction in GLOB.cardinals)
-		var/turf/neighbor = get_step(base_turf, direction)
-		if(neighbor)
-			checked_turfs += neighbor
-	for(var/turf/check_turf in checked_turfs)
-		for(var/obj/machinery/atmospherics/pipe/pipe in check_turf)
-			if(pipe.parent?.air)
-				. += pipe
-
-/obj/machinery/forge_machine/proc/refill_gas_from_pipes()
-	if(!gas_contents)
-		return 0
-	var/list/gas_types = forge_pipe_gas_types()
-	if(!length(gas_types))
-		return 0
-	var/space = FORGE_PIPE_GAS_CAP - gas_contents.total_moles()
-	if(space <= 0)
-		return 0
-	var/moved_total = 0
-	for(var/obj/machinery/atmospherics/pipe/pipe in find_connected_gas_pipes())
-		if(space <= 0)
-			break
-		var/datum/pipeline/pipeline = pipe.parent
-		var/datum/gas_mixture/pipe_air = pipeline?.air
-		if(!pipe_air)
-			continue
-		var/moved_pipe = 0
-		for(var/gas_id in gas_types)
-			if(space <= 0)
-				break
-			var/available = pipe_air.get_moles(gas_id)
-			if(available <= 0)
-				continue
-			var/take = min(available, space)
-			if(take <= 0)
-				continue
-			pipe_air.adjust_moles(gas_id, -take)
-			gas_contents.adjust_moles(gas_id, take)
-			space -= take
-			moved_pipe += take
-			moved_total += take
-		if(moved_pipe > 0)
-			pipeline.mark_dirty()
-	return moved_total
-
-/obj/machinery/forge_machine/proc/get_forge_pipe_status()
-	var/list/pipes = find_connected_gas_pipes()
-	if(!length(pipes))
-		return "не подключён (нужна труба в клетке машины или по соседству)"
-	var/list/gas_types = forge_pipe_gas_types()
-	var/list/amounts = list()
-	var/list/seen_pipelines = list()
-	for(var/obj/machinery/atmospherics/pipe/pipe in pipes)
-		var/datum/pipeline/pipeline = pipe.parent
-		if(!pipeline || (pipeline in seen_pipelines))
-			continue
-		seen_pipelines += pipeline
-		var/datum/gas_mixture/pipe_air = pipeline.air
-		if(!pipe_air)
-			continue
-		for(var/gas_id in gas_types)
-			amounts[gas_id] = (amounts[gas_id] || 0) + pipe_air.get_moles(gas_id)
-	var/list/supply = list()
-	for(var/gas_id in gas_types)
-		var/amount = amounts[gas_id] || 0
-		if(amount > 0.01)
-			supply += "[forge_gas_name(gas_id)] [round(amount, 0.1)] моль"
-	if(!length(supply))
-		return "подключён, но нужного газа в сети нет"
-	return "подключён ([jointext(supply, ", ")])"

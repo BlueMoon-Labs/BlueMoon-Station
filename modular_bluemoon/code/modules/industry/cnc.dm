@@ -287,7 +287,6 @@
 	return ..()
 
 /obj/machinery/forge_machine/universal_forge/process(seconds_per_tick)
-	refill_gas_from_pipes()
 	bill_processing_power()
 	if(active && is_operational())
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
@@ -1087,7 +1086,6 @@
 	to_chat(user, span_notice("Вы выгружаете компоненты, материалы и сливаете реагенты из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/ui_interact(mob/user, datum/tgui/ui)
-	refill_gas_from_pipes()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		play_forge_ambience()
@@ -1095,7 +1093,6 @@
 		ui.open()
 
 /obj/machinery/forge_machine/universal_forge/ui_data(mob/user)
-	refill_gas_from_pipes()
 	. = list()
 	var/datum/forge_codex/codex = get_forge_codex(user)
 	.["active"] = active
