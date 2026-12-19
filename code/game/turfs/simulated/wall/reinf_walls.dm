@@ -285,6 +285,30 @@
 	smooth = SMOOTH_MORE
 	canSmoothWith = list(/turf/closed/wall/r_wall/r_plastitanium, /turf/closed/wall/r_wall/syndicate, /turf/closed/wall/mineral/plastitanium, /obj/structure/window/plastitanium, /obj/structure/shuttle/engine, /obj/structure/falsewall/plastitanium)
 
+/turf/closed/wall/r_wall/titanium
+	name = "reinforced titanium wall"
+	desc = "Массивная укреплённая титановая конструкция, отделяющая помещения друг от друга."
+	icon = 'icons/turf/walls/reinforced_titanium_wall.dmi'
+	icon_state = "map-shuttle"
+	explosion_block = 3
+	sheet_type = /obj/item/stack/sheet/mineral/titanium
+	sheet_amount = 2
+	smooth = SMOOTH_MORE
+	canSmoothWith = list(/turf/closed/wall/r_wall/titanium, /turf/closed/wall/mineral/titanium, /obj/machinery/door/airlock/shuttle, /obj/machinery/door/airlock, /obj/structure/window/shuttle, /obj/structure/shuttle/engine/heater, /obj/structure/falsewall/titanium)
+
+/turf/closed/wall/r_wall/titanium/diagonal
+	smooth = SMOOTH_MORE|SMOOTH_DIAGONAL
+	icon_state = "map-shuttle_nd"
+
+/turf/closed/wall/r_wall/titanium/nosmooth
+	icon = 'icons/turf/shuttle.dmi'
+	icon_state = "wall"
+	smooth = SMOOTH_FALSE
+
+/turf/closed/wall/r_wall/titanium/overspace
+	icon_state = "map-overspace"
+	fixed_underlay = list("space"=1)
+
 /turf/closed/wall/r_wall/r_plastitanium/diagonal
 	smooth = SMOOTH_MORE|SMOOTH_DIAGONAL
 	icon_state = "map-shuttle_nd"
