@@ -19,8 +19,12 @@
 		//чистим до конца: старые сейвы могли накопить дубли ключа
 		while(role in be_special)
 			be_special -= role
+		// Глобальное выключение снимает и поэтапные отметки: роль не включена.
+		be_special_stage_disabled -= role
 		return TRUE
 	be_special[role] = priority
+	// Глобальное включение включает роль на всех этапах.
+	be_special_stage_disabled -= role
 	return TRUE
 
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
@@ -55,6 +59,7 @@
 	.["sound_ship_ambience"] = !!(toggles & SOUND_SHIP_AMBIENCE)
 	.["sound_announcements"] = !!(toggles & SOUND_ANNOUNCEMENTS)
 	.["sound_bark"] = !!(toggles & SOUND_BARK)
+	.["sound_tts"] = !!(sound_toggles & SOUND_TTS)
 	.["sound_emote"] = !!(toggles & SOUND_EMOTE)
 	.["sound_prayers"] = !!(toggles & SOUND_PRAYERS)
 	.["sound_adminhelp"] = !!(toggles & SOUND_ADMINHELP)
@@ -84,7 +89,9 @@
 
 	// Graphics toggles
 	.["parallax"] = parallax
+	.["blink_display"] = blink_display
 	.["ambient_occlusion"] = ambientocclusion
+	.["ash_storm_particles"] = ash_storm_particles
 	.["multiz_parallax"] = multiz_parallax
 	.["widescreen"] = widescreenpref
 	.["fullscreen"] = fullscreen
@@ -134,6 +141,21 @@
 	.["chat_bankcard"] = !!(chat_toggles & CHAT_BANKCARD)
 	.["chat_ghosthuds"] = !!(chat_toggles & CHAT_GHOSTHUDS)
 	.["chat_ping_hint"] = !(chat_toggles & CHAT_NO_PING_HINT)
+	var/ooc_profile_access = user?.client?.prefs == src && IS_CKEY_DONATOR_GROUP(user.client.key, DONATOR_GROUP_TIER_1)
+	.["ooc_profile_access"] = ooc_profile_access
+	if(ooc_profile_access)
+		.["ooc_icon"] = ooc_icon
+		.["ooc_effect"] = ooc_effect
+		var/list/ooc_icon_options = list()
+		for(var/icon_id in GLOB.ooc_profile_icons)
+			ooc_icon_options += list(list("value" = icon_id, "label" = GLOB.ooc_profile_icons[icon_id]))
+		.["ooc_icon_options"] = ooc_icon_options
+		var/list/ooc_effect_options = list()
+		for(var/effect_id in GLOB.ooc_profile_effects)
+			if(!ooc_profile_effect_is_unlocked(user.client, effect_id))
+				continue
+			ooc_effect_options += list(list("value" = effect_id, "label" = GLOB.ooc_profile_effects[effect_id]))
+		.["ooc_effect_options"] = ooc_effect_options
 	.["windowflashing"] = windowflashing
 	.["adminhelp_windowflash"] = adminhelp_windowflash
 	.["windownoise"] = windownoise
@@ -345,6 +367,9 @@
 					toggles ^= SOUND_ANNOUNCEMENTS
 				if("sound_bark")
 					toggles ^= SOUND_BARK
+				if("sound_tts")
+					sound_toggles ^= SOUND_TTS
+					dirty_var = "sound_toggles"
 				if("sound_emote")
 					toggles ^= SOUND_EMOTE
 				if("sound_prayers")
@@ -381,12 +406,29 @@
 			var/flag = params["flag"]
 			var/dirty_var
 			switch(flag)
+				if("blink_display")
+					blink_display = !blink_display
+					dirty_var = "blink_display"
+					if(ishuman(user))
+						var/mob/living/carbon/human/human = user
+						var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
+						if(eyes)
+							if(blink_display)
+								eyes.ensure_blinking(human)
+							else
+								eyes.stop_blinking()
 				if("ambient_occlusion")
 					ambientocclusion = !ambientocclusion
 					dirty_var = "ambientocclusion"
 					if(user?.hud_used)
 						var/datum/hud/H = user.hud_used
 						H.refresh_plane_backdrops(user, list(GAME_PLANE, ABOVE_WALL_PLANE, WALL_PLANE, FLOOR_PLANE, LIGHTING_PLANE, CHAT_PLANE))
+				if("ash_storm_particles")
+					ash_storm_particles = !ash_storm_particles
+					dirty_var = "ash_storm_particles"
+					// Вид пересобирается сразу: настройка меняет только частицы, урон бури остаётся.
+					for(var/datum/weather/ash_storm/storm in SSweather.processing)
+						storm.update_particle_viewer(user.client)
 				if("multiz_parallax")
 					multiz_parallax = !multiz_parallax
 					rebuild_multiz_planes(user)
@@ -849,6 +891,27 @@
 						custom_colors &= ~CUSTOM_AOOC
 					dirty_var = "custom_colors"
 			save_pref_var(dirty_var)
+
+		if("set_ooc_profile")
+			if(user.client.prefs != src || !IS_CKEY_DONATOR_GROUP(user.client.key, DONATOR_GROUP_TIER_1))
+				return TRUE
+			var/flag = params["flag"]
+			var/value = params["value"]
+			var/dirty_var
+			switch(flag)
+				if("icon")
+					if(!istext(value))
+						return TRUE
+					ooc_icon = sanitize_inlist(value, GLOB.ooc_profile_icons, OOC_PROFILE_DEFAULT_ICON)
+					dirty_var = "ooc_icon"
+				if("effect")
+					if(!istext(value) || !(value in GLOB.ooc_profile_effects) || !ooc_profile_effect_is_unlocked(user.client, value))
+						return TRUE
+					ooc_effect = value
+					dirty_var = "ooc_effect"
+			if(dirty_var)
+				save_pref_var(dirty_var)
+			return TRUE
 
 	// Content toggles
 		if("pref")

@@ -82,7 +82,7 @@
 	var/obj/item/radio/used_radio = astype(ears, /obj/item/radio)
 	if(!used_radio)
 		used_radio = astype(ears_extra, /obj/item/radio)
-	if(!used_radio && isrobotic(src))
+	if(!used_radio && (isrobotic(src) || synth_radio))
 		used_radio = synth_radio
 
 	switch(message_mode)

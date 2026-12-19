@@ -244,6 +244,9 @@
 	if(w_socks)
 		if(w_socks.max_heat_protection_temperature && w_socks.max_heat_protection_temperature >= temperature)
 			thermal_protection_flags |= w_socks.heat_protection
+	if(w_top)
+		if(w_top.max_heat_protection_temperature && w_top.max_heat_protection_temperature >= temperature)
+			thermal_protection_flags |= w_top.heat_protection
 	if(w_shirt)
 		if(w_shirt.max_heat_protection_temperature && w_shirt.max_heat_protection_temperature >= temperature)
 			thermal_protection_flags |= w_shirt.heat_protection

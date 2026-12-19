@@ -39,6 +39,114 @@ img.icon {
   vertical-align: bottom;
 }
 
+.ooc-profile-badge {
+  display: inline-block;
+  margin-right: 0.2em;
+  vertical-align: text-top;
+}
+
+.ooc-profile-name--metallic {
+  background-image: linear-gradient(
+    110deg,
+    var(--ooc-profile-color) 0%,
+    #fff 48%,
+    var(--ooc-profile-color) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  color: transparent !important;
+  animation: ooc-profile-metallic 5s linear infinite;
+}
+
+.ooc-profile-name--glowing {
+  animation: ooc-profile-glow 2s ease-in-out infinite alternate;
+}
+
+.ooc-profile-name--rainbow {
+  background: linear-gradient(
+    90deg,
+    #ff5f6d,
+    #ffc371,
+    #f9f871,
+    #6decb9,
+    #5fc9f3,
+    #a66cff,
+    #ff5f6d
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent !important;
+  animation: ooc-profile-rainbow 6s linear infinite;
+}
+
+.ooc-profile-name--neon {
+  animation: ooc-profile-neon 1.8s ease-in-out infinite alternate;
+}
+
+.ooc-profile-name--pulse {
+  animation: ooc-profile-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ooc-profile-metallic {
+  from {
+    background-position: 100% 50%;
+  }
+
+  to {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes ooc-profile-glow {
+  from {
+    text-shadow: 0 0 0.25em var(--ooc-profile-color);
+  }
+
+  to {
+    text-shadow: 0 0 0.75em var(--ooc-profile-color);
+  }
+}
+
+@keyframes ooc-profile-rainbow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ooc-profile-neon {
+  from {
+    text-shadow: 0 0 0.15em var(--ooc-profile-color), 0 0 0.35em var(--ooc-profile-color);
+  }
+
+  to {
+    text-shadow: 0 0 0.35em var(--ooc-profile-color), 0 0 0.9em var(--ooc-profile-color);
+  }
+}
+
+@keyframes ooc-profile-pulse {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ooc-profile-name--metallic,
+  .ooc-profile-name--glowing,
+  .ooc-profile-name--rainbow,
+  .ooc-profile-name--neon,
+  .ooc-profile-name--pulse {
+    animation: none;
+  }
+}
+
 a {
   color: #0000ff;
 }

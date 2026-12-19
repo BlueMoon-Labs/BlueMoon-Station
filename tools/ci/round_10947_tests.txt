@@ -1,0 +1,8 @@
+/datum/unit_test/testing_build_keeps_proccall_protection
+/datum/unit_test/candle_background_ignition
+/datum/unit_test/empty_recorder_fire
+/datum/unit_test/mind_transfer_missing_destination
+/datum/unit_test/extended_config_keys
+/datum/unit_test/sql_failure_cooldown
+/datum/unit_test/temporary_body_missing_original
+/datum/unit_test/bitrunning_avatar_lethal_hit_defers_delete

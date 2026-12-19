@@ -9,17 +9,20 @@ import {
 } from '../../../components';
 import { TabDataMissing, TextAreaRow } from '../components';
 
-interface BackgroundData {
+interface FormattedFields {
   flavorText: string;
   nakedFlavorText: string;
   siliconFlavorText: string;
-  tasteText: string;
-  smellText: string;
   speciesLore: string;
   oocNotes: string;
-  deathgasp: string;
   securityRecords: string;
   medicalRecords: string;
+}
+
+interface BackgroundData extends FormattedFields {
+  tasteText: string;
+  smellText: string;
+  deathgasp: string;
   headshots: (string | null)[];
   nakedHeadshots: (string | null)[];
   autoBorgHeadshot: boolean;
@@ -92,6 +95,12 @@ export const BackgroundTab = () => {
 
   const flavorLen = background.flavorMaxLen || 4096;
   const tasteLen = background.tasteMaxLen || 4096;
+  const formattedField = (field: keyof FormattedFields) => ({
+    value: background[field],
+    tooltip: FORMAT_HINT,
+    maxLength: flavorLen,
+    preview: true,
+  });
 
   return (
     <Stack fill>
@@ -106,29 +115,23 @@ export const BackgroundTab = () => {
           />
           <TextAreaRow
             label="Описание при осмотре"
-            tooltip={FORMAT_HINT}
-            value={background.flavorText}
+            {...formattedField('flavorText')}
             action="set_flavor_text"
-            maxLength={flavorLen}
             height="150px"
             placeholder="Что видно, когда на персонажа смотрят"
             editField="flavor_text"
           />
           <TextAreaRow
             label="Описание без одежды"
-            tooltip={FORMAT_HINT}
-            value={background.nakedFlavorText}
+            {...formattedField('nakedFlavorText')}
             action="set_naked_flavor_text"
-            maxLength={flavorLen}
             placeholder="Текст поверх обнажённого персонажа"
             editField="naked_flavor_text"
           />
           <TextAreaRow
             label="Описание силикона"
-            tooltip={FORMAT_HINT}
-            value={background.siliconFlavorText}
+            {...formattedField('siliconFlavorText')}
             action="set_silicon_flavor_text"
-            maxLength={flavorLen}
             placeholder="Особенности корпуса борга"
             editField="silicon_flavor_text"
           />
@@ -162,19 +165,15 @@ export const BackgroundTab = () => {
           />
           <TextAreaRow
             label="Предыстория вида"
-            tooltip={FORMAT_HINT}
-            value={background.speciesLore}
+            {...formattedField('speciesLore')}
             action="set_species_lore"
-            maxLength={flavorLen}
             placeholder="История и культура вашего вида"
             editField="species_lore"
           />
           <TextAreaRow
             label="OOC-заметки"
-            tooltip={FORMAT_HINT}
-            value={background.oocNotes}
+            {...formattedField('oocNotes')}
             action="set_ooc_notes"
-            maxLength={flavorLen}
             placeholder="Всегда видимые заметки о предпочтениях"
             editField="ooc_notes"
           />
@@ -189,20 +188,16 @@ export const BackgroundTab = () => {
           />
           <TextAreaRow
             label="Охранные записи"
-            tooltip={FORMAT_HINT}
-            value={background.securityRecords}
+            {...formattedField('securityRecords')}
             action="set_security_records"
-            maxLength={flavorLen}
             height="90px"
             placeholder="Что найдёт служба безопасности"
             editField="security_records"
           />
           <TextAreaRow
             label="Медицинские записи"
-            tooltip={FORMAT_HINT}
-            value={background.medicalRecords}
+            {...formattedField('medicalRecords')}
             action="set_medical_records"
-            maxLength={flavorLen}
             height="90px"
             placeholder="Что найдёт медслужба"
             editField="medical_records"

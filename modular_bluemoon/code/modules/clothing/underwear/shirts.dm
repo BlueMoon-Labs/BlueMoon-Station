@@ -52,6 +52,7 @@
 	item_state = "shoulderless_shirt"
 
 /obj/item/clothing/underwear/shirt/garland_bra
+	slot_flags = ITEM_SLOT_TOP
 	name = "garland bra"
 	desc = "X-mas garland bra."
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
@@ -61,6 +62,7 @@
 	item_state = "garland_shirt"
 
 /obj/item/clothing/underwear/shirt/cheese
+	slot_flags = ITEM_SLOT_TOP
 	name = "cheese-kini bra"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -85,7 +87,7 @@
 	icon_state = "longsleeve_croptop"
 	under_type = /obj/item/clothing/underwear/shirt
 	body_parts_covered = CHEST | ARMS
-	slot_flags = ITEM_SLOT_SHIRT
+	slot_flags = ITEM_SLOT_TOP
 
 /obj/item/clothing/underwear/shirt/longsleeve_croptop_female
 	name = "feminie longsleeve croptop"
@@ -95,7 +97,7 @@
 	icon_state = "longsleeve_croptop_female"
 	under_type = /obj/item/clothing/underwear/shirt
 	body_parts_covered = CHEST | ARMS
-	slot_flags = ITEM_SLOT_SHIRT
+	slot_flags = ITEM_SLOT_TOP
 	fitted = NO_FEMALE_UNIFORM
 
 /obj/item/clothing/underwear/shirt/formalshirt
@@ -143,6 +145,7 @@
 	body_parts_covered = CHEST
 
 /obj/item/clothing/underwear/shirt/transparent_top
+	slot_flags = ITEM_SLOT_TOP
 	name = "transparent top"
 	desc = "A transparent top, made for concubines and belly dancers!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -151,6 +154,7 @@
 	body_parts_covered = CHEST
 
 /obj/item/clothing/underwear/shirt/poly_corset
+	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic corset"
 	desc = "A polychromic corset. Nanotrasen is not resposible for any organ damage."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -174,6 +178,7 @@
 	fitted = NO_FEMALE_UNIFORM
 
 /obj/item/clothing/underwear/shirt/poly_shortertop
+	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic short top"
 	desc = "A short polychromic top."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -196,6 +201,7 @@
 	body_parts_covered = CHEST | ARMS
 
 /obj/item/clothing/underwear/shirt/poly_mesh
+	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic mesh top"
 	desc = "A transparent polychromic top made for those, who love to reveal their chest with style. Great with pantyhose!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'

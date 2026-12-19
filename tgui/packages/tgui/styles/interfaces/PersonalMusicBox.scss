@@ -1,0 +1,31 @@
+.PersonalMusicBox {
+  container-type: inline-size;
+  min-height: 35rem;
+
+  &__panes {
+    display: grid;
+    height: 100%;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.5em;
+  }
+
+  @container (max-width: 48rem) {
+    &__panes {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(26rem, 1fr) 21rem;
+    }
+
+    &__editor {
+      grid-row: 1;
+    }
+
+    &__panes--library-first {
+      grid-template-rows: minmax(20rem, 1fr) auto;
+    }
+
+    &__panes--library-first &__editor {
+      grid-row: 2;
+    }
+  }
+}

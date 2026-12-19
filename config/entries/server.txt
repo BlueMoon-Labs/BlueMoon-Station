@@ -27,8 +27,8 @@ STATIONNAME Space Station 13
 #HUB
 
 ## Defines the ticklimit for subsystem initialization (In percents of a byond tick). Lower makes world start smoother. Higher makes it faster.
-##This is currently a testing optimized setting. A good value for production would be 98.
-TICK_LIMIT_MC_INIT 500
+## Production default. Higher values make initialization faster but can stall clients.
+TICK_LIMIT_MC_INIT 98
 
 ## Сколько процентов тика фоновые подсистемы (атмос, обработка и т.п.) вместе занимают за один тик, пока в раунде есть игроки.
 ## Меньше - ровнее пинг, но под нагрузкой фоновая работа идёт медленнее. 0 - без потолка.

@@ -276,6 +276,7 @@
 	subcategory = CAT_SOUP
 
 /datum/crafting_recipe/food/wishsoup
+	allow_extra_cooking_reagents = FALSE
 	name = "Wish soup"
 	reqs = list(
 		/datum/reagent/water = 20,

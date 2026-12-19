@@ -315,6 +315,29 @@
 	anchored = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
+/obj/effect/soap_foam
+	name = "soap foam"
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "foam"
+	layer = ABOVE_MOB_LAYER
+	anchored = TRUE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	animate_movement = NO_STEPS
+
+/// Вокруг цели появляется пена у ног и пузыри на разной высоте; чисто визуальный эффект без химии и скольжения.
+/proc/spawn_soap_foam(atom/movable/target_atom, duration = 4 SECONDS, bubbles = 3)
+	var/turf/target_turf = get_turf(target_atom)
+	if(!target_turf)
+		return
+	var/obj/effect/soap_foam/base_foam = new(target_turf)
+	QDEL_IN(base_foam, duration)
+	for(var/i in 1 to bubbles)
+		var/obj/effect/soap_foam/bubble = new(target_turf)
+		bubble.pixel_x = rand(-10, 10)
+		bubble.pixel_y = rand(-4, 8)
+		bubble.pixel_z = rand(4, 26)
+		QDEL_IN(bubble, duration)
+
 /obj/machinery/shower/interact(mob/M)
 	on = !on
 	update_icon()
@@ -417,8 +440,27 @@
 			if(is_cleanable(E))
 				qdel(E)
 
+/mob/living/carbon/proc/wash_pepper_residue()
+	if(!fullscreens[/atom/movable/screen/fullscreen/scaled/pepper_residue])
+		return
+	clear_fullscreen(/atom/movable/screen/fullscreen/scaled/pepper_residue, 0.5 SECONDS)
+	to_chat(src, span_notice("Вы смыли перцовую смесь. Оптика снова чистая."))
+
 /obj/machinery/shower/proc/wash_mob(mob/living/L)
-	SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
+	// С мылом, шампунем или гелем в руке душ моет полноценно и покрывает пеной; одна вода только ополаскивает.
+	var/soapy = FALSE
+	if(iscarbon(L))
+		var/mob/living/carbon/carbon_mob = L
+		for(var/obj/item/held_item in carbon_mob.held_items)
+			if(istype(held_item, /obj/item/soap))
+				soapy = TRUE
+				break
+	if(soapy)
+		SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+		if(!locate(/obj/effect/soap_foam) in get_turf(L))
+			spawn_soap_foam(L, 3 SECONDS, 4)
+	else
+		SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
 	L.clear_fingerprints()
 	L.wash_cream()
 	L.ExtinguishMob()
@@ -427,6 +469,7 @@
 	SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "shower", /datum/mood_event/nice_shower)
 	if(iscarbon(L))
 		var/mob/living/carbon/M = L
+		M.wash_pepper_residue()
 		. = TRUE
 		check_heat(M)
 		for(var/obj/item/I in M.held_items)
@@ -496,6 +539,8 @@
 				H.update_inv_w_socks()
 			else if(H.w_underwear && wash_obj(H.w_shirt))
 				H.update_inv_w_shirt()
+			else if(H.w_top && wash_obj(H.w_top))
+				H.update_inv_w_top()
 			//
 			if(washgloves)
 				H.clean_blood()
@@ -644,6 +689,8 @@
 	user.visible_message("<span class='notice'>[user] washes [user.ru_ego()] [washing_face ? "face" : "hands"] using [src].</span>", \
 						"<span class='notice'>You wash your [washing_face ? "face" : "hands"] using [src].</span>")
 	if(washing_face)
+		var/mob/living/carbon/washed_user = user
+		washed_user.wash_pepper_residue()
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
 			H.clean_lips() //Washes off lipstick

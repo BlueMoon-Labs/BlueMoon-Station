@@ -127,6 +127,7 @@
 	earliest_start = 120 MINUTES
 	category = EVENT_CATEGORY_SPACE
 	intensity = 60
+	required_round_type = list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT)
 
 /datum/round_event/meteor_wave/catastrophic
 	wave_name = "catastrophic"

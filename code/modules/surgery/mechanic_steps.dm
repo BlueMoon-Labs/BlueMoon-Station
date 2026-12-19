@@ -180,26 +180,49 @@
 /datum/surgery_step/replace_wires
 	name = "Заменить проводку"
 	implements = list(/obj/item/stack/cable_coil = 100)
-	time = 24
+	stop_implements = TRUE
+	time = 2.4 SECONDS
 	var/cableamount = 5
 
 /datum/surgery_step/replace_wires/tool_check(mob/user, obj/item/tool)
 	var/obj/item/stack/cable_coil/coil = tool
 	if(coil.get_amount() < cableamount)
-		to_chat(user, "<span class='warning'>Not enough cable!</span>")
+		to_chat(user, span_warning("Для замены проводки нужно [cableamount] ед. кабеля."))
 		return FALSE
 	return TRUE
 
 /datum/surgery_step/replace_wires/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(QDELETED(surgery) || surgery.target != target || user.get_active_held_item() != tool)
+		return FALSE
+	var/obj/item/bodypart/limb = surgery.operated_bodypart
+	if(QDELETED(limb) || limb.owner != target || surgery.get_target_bodypart(target, target_zone) != limb || !limb.is_robotic_limb())
+		return FALSE
+	// За время операции ожог мог усилиться, и replace_wound() заменил исходную рану.
+	var/datum/wound/burn/wiring = limb.get_wound_type(/datum/wound/burn)
+	if(QDELETED(wiring) || !wiring.synthetic_mode || wiring.nanogel_active)
+		to_chat(user, span_notice("Замена проводки больше не требуется. Закройте панель."))
+		return TRUE
+	if(wiring != surgery.operated_wound)
+		if(surgery.operated_wound?.attached_surgery == surgery)
+			surgery.operated_wound.attached_surgery = null
+		surgery.operated_wound = wiring
+		wiring.attached_surgery = surgery
 	var/obj/item/stack/cable_coil/coil = tool
-	if(coil && !(coil.get_amount()<cableamount)) //failproof
-		coil.use(cableamount)
+	if(QDELETED(coil) || !istype(coil) || !coil.use(cableamount))
+		to_chat(user, span_warning("Для замены проводки нужно [cableamount] ед. кабеля."))
+		return FALSE
+	display_results(user, target, span_notice("Вы заменили проводку и восстановили внутренние цепи ([limb.ru_name])."),
+		span_notice("[user] заменяет проводку у [target] ([limb.ru_name])."),
+		span_notice("[user] заканчивает замену проводки у [target]."))
+	limb.repair_burn_with_cable(cableamount, surgical = TRUE)
+	wiring.attached_surgery = null
+	QDEL_NULL(surgery.operated_wound)
 	return TRUE
 
 /datum/surgery_step/replace_wires/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	display_results(user, target, "<span class='notice'>You begin to replace [target]'s [parse_zone(target_zone)] wiring...</span>",
-			"[user] begins to replace [target]'s [parse_zone(target_zone)] wiring.",
-			"[user] begins to replace [target]'s [parse_zone(target_zone)] wiring.")
+	display_results(user, target, span_notice("Вы начинаете замену проводки. Потребуется [cableamount] ед. кабеля."),
+		span_notice("[user] начинает замену проводки у [target] ([surgery.operated_bodypart?.ru_name])."),
+		span_notice("[user] начинает замену проводки у [target]."))
 
 //add plating
 /datum/surgery_step/add_plating

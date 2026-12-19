@@ -104,9 +104,19 @@
 	if(H.get_num_supporting_limbs(FALSE)) // Сначала расходуется нижняя опора, включая опорный хвост, затем руки.
 		limbs_to_consume -= list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM)
 	consumed_limb = H.get_bodypart(pick(limbs_to_consume))
-	consumed_limb.drop_limb()
+	consumed_limb.drop_limb(voluntary = TRUE)
 	to_chat(H, span_userdanger("Ваш[HAS_TRAIT(H, TRAIT_NAGA_ANATOMY) && consumed_limb.body_zone == BODY_ZONE_L_LEG ? " опорный хвост втягивается" : "а [consumed_limb.ru_name] втягивается"] в тело, не в силах сохранять форму!"))
-	qdel(consumed_limb)
+	// Импланты и застрявшие предметы не должны исчезать вместе с втянутой конечностью.
+	if(!QDELETED(consumed_limb))
+		var/turf/limb_turf = get_turf(consumed_limb)
+		var/list/spilled_contents = consumed_limb.contents.Copy()
+		if(limb_turf)
+			for(var/obj/item/spilled in spilled_contents)
+				spilled.forceMove(limb_turf)
+				spilled.randomize_pixel_position(H)
+			if(length(spilled_contents))
+				H.visible_message(span_warning("Импланты и предметы вываливаются из втянувшейся конечности!"), span_warning("Импланты и предметы вываливаются из вашей втянувшейся конечности!"))
+		qdel(consumed_limb)
 	H.blood_volume += 20
 
 ////////////////////////////////////////////////////////SLIMEPEOPLE///////////////////////////////////////////////////////////////////

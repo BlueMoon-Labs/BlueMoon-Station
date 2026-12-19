@@ -783,8 +783,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 				send2tgs_adminless_only("New-user", "[key_name(src)] is connecting for the first time!")
 	else if (isnum(cached_player_age) && cached_player_age < nnpa)
 		message_admins("New user: [key_name_admin(src)] just connected with an age of [cached_player_age] day[(player_age==1?"":"s")]")
-	if(CONFIG_GET(flag/use_account_age_for_jobs) && account_age >= 0)
-		player_age = account_age
+	apply_job_age(player_age)
 	if(account_age >= 0 && account_age < nnpa)
 		message_admins("[key_name_admin(src)] (IP: [address], ID: [computer_id]) is a new BYOND account [account_age] day[(account_age==1?"":"s")] old, created on [account_join_date].")
 		if (CONFIG_GET(flag/irc_first_connection_alert))
@@ -1354,6 +1353,12 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 	parts += "моб [mob ? "[mob.type]" : "нет"]"
 	parts += "инициатор: [disconnect_reason || "клиент/сеть"]"
 	return parts.Join(" | ")
+
+// После переноса первый вход на сервер может быть раньше регистрации нового аккаунта BYOND.
+/client/proc/apply_job_age(server_days)
+	player_age = server_days
+	if(CONFIG_GET(flag/use_account_age_for_jobs) && account_age >= 0)
+		player_age = max(server_days, account_age)
 
 /client/proc/set_client_age_from_db(connectiontopic)
 	if (IsGuestKey(src.key))

@@ -87,15 +87,18 @@
 		var/turf/old_turf = my_turf
 		UnregisterSignal(my_turf, list(COMSIG_ATOM_ENTERED, COMSIG_TURF_MOB_FALL, COMSIG_PARENT_EXAMINE, COMSIG_TURF_MAKE_DRY))
 		UnregisterSignal(src, COMSIG_ATOM_EXPOSE_REAGENTS)
-		if(my_turf.lgroup)
+		if(my_turf?.lgroup)
 			my_turf.lgroup.remove_from_group(my_turf)
 		if(SSliquids.evaporation_queue[my_turf])
 			SSliquids.evaporation_queue -= my_turf
 		if(SSliquids.processing_fire[my_turf])
 			SSliquids.processing_fire -= my_turf
 		//Is added because it could invoke a change to neighboring liquids
-		SSliquids.add_active_turf(my_turf)
-		my_turf.liquids = null
+		if(my_turf)
+			SSliquids.add_active_turf(my_turf)
+		if(my_turf?.liquids == src)
+			my_turf.liquids = null
+			my_turf.update_liquid_immersion()
 		my_turf = null
 		queue_smooth_neighbors(old_turf)
 	else
@@ -308,23 +311,6 @@
 	SET_PLANE_W_SCALAR(overlay, overlay_plane, GET_TURF_PLANE_OFFSET(src))
 	return overlay
 
-/**
- * Returns a list of over and underlays for different liquid states.
- *
- * Arguments:
- * * state - the stage number.
- * * has_top - if this stage has a top.
- */
-/obj/effect/abstract/liquid_turf/proc/make_state_layer(state, has_top)
-	PRIVATE_PROC(TRUE)
-
-	. = list(make_liquid_overlay("stage[state]_bottom", ABOVE_MOB_LAYER, GAME_PLANE))
-
-	if(!has_top)
-		return
-
-	. += make_liquid_overlay("stage[state]_top", TABLE_LAYER + 0.05, GAME_PLANE)
-
 /obj/effect/abstract/liquid_turf/proc/set_new_liquid_state(new_state)
 	liquid_state = new_state
 	if(!isnull(my_turf))
@@ -384,15 +370,8 @@
 		return
 
 	if(liquid_state > LIQUID_STATE_PUDDLE)
-		switch(liquid_state)
-			if(LIQUID_STATE_ANKLES)
-				. += make_state_layer(1, has_top = TRUE)
-			if(LIQUID_STATE_WAIST)
-				. += make_state_layer(2, has_top = TRUE)
-			if(LIQUID_STATE_SHOULDERS)
-				. += make_state_layer(3, has_top = TRUE)
-			else // LIQUID_STATE_FULLTILE
-				. += make_state_layer(4, has_top = FALSE)
+		// Вся поверхность жидкости рисуется под мобами; обрезку персонажа делает immersion-маска.
+		. += make_liquid_overlay("surface", TABLE_LAYER + 0.05, GAME_PLANE)
 
 	var/mutable_appearance/shine = mutable_appearance(icon, "shine", alpha = 32, appearance_flags = RESET_COLOR|RESET_ALPHA)
 	if(shine)
@@ -764,9 +743,11 @@
 		SSliquids.processing_fire -= my_turf
 		SSliquids.processing_fire[NewT] = TRUE
 	my_turf.liquids = null
+	old_turf.update_liquid_immersion()
 	lose_cleanbot_targetable() //Unregister from the old turf before we move
 	my_turf = NewT
 	NewT.liquids = src
+	NewT.update_liquid_immersion()
 	loc = NewT
 	update_cleanbot_targetability() //Re-register on the new turf if it's still a puddle
 	RegisterSignal(my_turf, COMSIG_ATOM_ENTERED, PROC_REF(movable_entered))
@@ -867,6 +848,7 @@
 /obj/effect/abstract/liquid_turf/proc/add_turf(turf/T)
 	T.liquids = src
 	T.vis_contents += src
+	T.update_liquid_immersion()
 	SSliquids.active_immutables[T] = TRUE
 	RegisterSignal(T, COMSIG_ATOM_ENTERED, PROC_REF(movable_entered))
 	RegisterSignal(T, COMSIG_TURF_MOB_FALL, PROC_REF(mob_fall))
@@ -875,6 +857,7 @@
 	SSliquids.active_immutables -= T
 	T.liquids = null
 	T.vis_contents -= src
+	T.update_liquid_immersion()
 	UnregisterSignal(T, list(COMSIG_ATOM_ENTERED, COMSIG_TURF_MOB_FALL))
 
 /obj/effect/abstract/liquid_turf/immutable/Initialize(mapload, plane_offset)

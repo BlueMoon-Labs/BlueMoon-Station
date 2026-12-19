@@ -54,9 +54,14 @@
 	var/list/winter = get_holiday_decoration_types(list(NEW_YEAR))
 	var/list/overlapping_winter = get_holiday_decoration_types(list(NEW_YEAR, CHRISTMAS, FESTIVE_SEASON))
 	TEST_ASSERT(length(winter) && length(winter) == length(overlapping_winter), "Overlapping winter holidays should not duplicate decorations.")
-	TEST_ASSERT(/obj/item/decoration/snowflake in winter, "Winter holidays should include snowflakes.")
+	TEST_ASSERT_EQUAL(length(winter), 1, "Winter holidays should use only garlands or only tinsel for the whole round.")
+	var/winter_decoration = winter[1]
+	TEST_ASSERT(winter_decoration in list(/obj/item/decoration/garland/new_year, /obj/item/decoration/tinsel/new_year), "Winter holidays selected an unrelated decoration.")
+	TEST_ASSERT_EQUAL(overlapping_winter[1], winter_decoration, "Repeated calls should preserve the round's decoration choice.")
 	var/list/halloween = get_holiday_decoration_types(list(HALLOWEEN))
-	TEST_ASSERT(/obj/item/decoration/garland/halloween in halloween, "Halloween should include its garlands.")
+	TEST_ASSERT_EQUAL(length(halloween), 1, "Halloween should use only one decoration family.")
+	var/halloween_decoration = halloween[1]
+	TEST_ASSERT_EQUAL(ispath(halloween_decoration, /obj/item/decoration/garland), ispath(winter_decoration, /obj/item/decoration/garland), "All holidays should share the round's garland-or-tinsel choice.")
 	TEST_ASSERT(!(/obj/item/decoration/snowflake in halloween), "Halloween should not spawn winter decorations.")
 	var/list/maslenitsa = get_holiday_decoration_types(list(MASLENITSA))
 	TEST_ASSERT_EQUAL(length(maslenitsa), 1, "Maslenitsa should only spawn its flags.")

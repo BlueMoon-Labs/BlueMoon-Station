@@ -32,6 +32,7 @@
 	var/list/liquids = list()
 	var/list/instances = list()
 	var/exact_matches = 0
+	var/reagent_volume = 0
 	for(var/requirement in cooking_requirements)
 		if(in_pot && requirement == /obj/item/reagent_containers/glass/bowl)
 			continue // Supplied when the soup is ladled out.
@@ -44,6 +45,7 @@
 					var/taken = min(needed, chemical.volume - liquids[chemical])
 					if(taken > 0)
 						liquids[chemical] += taken
+						reagent_volume += taken
 						needed -= taken
 						if(chemical.type == requirement)
 							exact_matches++
@@ -56,6 +58,10 @@
 			for(var/obj/item/ingredient in available_items)
 				if(QDELING(ingredient) || !istype(ingredient, requirement) || (ingredient.type in blacklist))
 					continue
+				if(isliving(ingredient.loc) && !isstack(ingredient))
+					var/mob/living/holder = ingredient.loc
+					if(!holder.canUnEquip(ingredient))
+						continue
 				var/available = 1
 				if(isstack(ingredient))
 					var/obj/item/stack/ingredient_stack = ingredient
@@ -79,10 +85,10 @@
 		for(var/obj/item/stack/stack in available_items)
 			if(items[stack] != stack.get_amount())
 				return null
-	if(in_pot && !allow_extra && !length(items))
+	if(in_pot && !allow_extra && !allow_extra_cooking_reagents)
 		var/datum/reagents/pot_liquids = liquid_sources[1]
 		if(length(liquids) != length(pot_liquids.reagent_list))
-			return null // A liquid-only recipe must account for every kind of liquid in the pot.
+			return null // Wish soup must not consume an incomplete liquid recipe.
 	for(var/catalyst in chem_catalysts)
 		var/available = 0
 		for(var/datum/reagents/holder as anything in liquid_sources)
@@ -93,7 +99,7 @@
 			return null
 	if(!check_requirements(cook, instances))
 		return null
-	return list("items" = items, "liquids" = liquids, "exact_matches" = exact_matches)
+	return list("items" = items, "liquids" = liquids, "exact_matches" = exact_matches, "reagent_volume" = reagent_volume)
 
 /// Consume the reservation synchronously. Solid parts go through the usual snack CheckParts path.
 /datum/crafting_recipe/food/proc/take_cooking_ingredients(list/plan, atom/location)

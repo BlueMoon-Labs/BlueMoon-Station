@@ -14,7 +14,7 @@
 /// Usage for dodging/deflecting a projectile via martial arts
 #define STAMINA_COST_DODGE_PROJECTILE	5
 /// Chance for martial art projectile dodges/deflections to work against laser/energy projectiles
-#define STAMINA_DODGE_LASER_CHANCE		75
+#define STAMINA_DODGE_LASER_CHANCE		50
 /// Usage for shoving yourself off the ground instantly
 //#define STAMINA_COST_SHOVE_UP			15 //BLUEMOON REMOVAL
 

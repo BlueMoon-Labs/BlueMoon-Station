@@ -8,13 +8,73 @@
  * Gifts
  */
 
+// Список предметов, которые не должны попадаться в подарках «что угодно»:
+// служебные и отладочные вещи, антагонистическое снаряжение и слишком сильные предметы.
 GLOBAL_LIST_INIT(gift_item_blacklist, typecacheof(list(
 	/obj/effect,
 	/obj/belly,
 	/obj/mafia_game_board,
 	/obj/docking_port,
 	/obj/shapeshift_holder,
-	/atom/movable/screen
+	/atom/movable/screen,
+	// Отладочные предметы
+	/obj/item/debug,
+	/obj/item/uplink,
+	/obj/item/card/id/debug,
+	/obj/item/storage/box/debugtools,
+	/obj/item/bitrunning_debug,
+	/obj/item/gps/visible_debug,
+	/obj/item/multitool/field_debug,
+	/obj/item/clothing/glasses/debug,
+	/obj/item/clothing/shoes/combat/debug,
+	/obj/item/clothing/shoes/magboots/advance/debug,
+	/obj/item/clothing/suit/armor/vest/darkcarapace/debug,
+	/obj/item/mod/control/pre_equipped/debug,
+	/obj/item/disk/tech_disk/debug,
+	/obj/item/disk/surgery/debug,
+	/obj/item/melee/bokken/debug,
+	/obj/item/melee/smith/hammer/debug,
+	/obj/item/coin/gold/debug,
+	/obj/item/airlock_painter/decal/debug,
+	/obj/item/clockwork/slab/debug,
+	/obj/item/clockwork/replica_fabricator/scarab/debug,
+	/obj/item/integrated_circuit_printer/debug,
+	/obj/item/integrated_circuit_printer/debug_clone,
+	/obj/item/gun/energy/beam_rifle/debug,
+	/obj/item/gun/blastcannon/debug,
+	/obj/item/gun/energy/taser/debug,
+	/obj/item/gun/ballistic/rocketlauncher/security/debug,
+	/obj/item/gun/magic/wand/death/debug,
+	/obj/item/gun/magic/wand/dust/debug,
+	/obj/item/gun/magic/wand/resurrection/debug,
+	/obj/item/ammo_casing/energy/electrode/debug,
+	/obj/item/storage/backpack/holding/duffel/debug,
+	/obj/item/storage/belt/military/abductor/full/debug,
+	/obj/item/borg/projectile_dampen/debug,
+	/obj/item/flashlight/emp/debug,
+	// Слишком сильные скафандры и броня
+	/obj/item/clothing/suit/space/hardsuit/deathsquad,
+	/obj/item/clothing/head/helmet/space/hardsuit/deathsquad,
+	/obj/item/clothing/suit/space/hardsuit/teslapa,
+	/obj/item/clothing/head/helmet/space/hardsuit/teslapahelmet,
+	/obj/item/clothing/suit/space/hardsuit/ert,
+	/obj/item/clothing/head/helmet/space/hardsuit/ert,
+	/obj/item/clothing/suit/space/hardsuit/shielded/wizard,
+	/obj/item/clothing/head/helmet/space/hardsuit/shielded/wizard,
+	// Слишком сильное оружие
+	/obj/item/melee/supermatter_sword,
+	/obj/item/singularityhammer,
+	/obj/item/mjollnir,
+	/obj/item/gun/energy/laser/instakill,
+	// Антагонистические и особо опасные вещи
+	/obj/item/spellbook,
+	/obj/item/tome,
+	/obj/item/voodoo,
+	/obj/item/warpwhistle,
+	/obj/item/guardiancreator,
+	/obj/item/antag_spawner,
+	/obj/item/disk/nuclear,
+	/obj/item/pinpointer/nuke,
 	)))
 
 GLOBAL_LIST_EMPTY(possible_gifts)

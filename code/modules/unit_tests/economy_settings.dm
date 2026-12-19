@@ -60,7 +60,6 @@
 	section["saving_goal_minutes"] = 45
 	section["slot_house_edge"] = 12
 	section["slot_card_deposit_max"] = 2000
-	section["lottery_house_share"] = 20
 	section["vend_premium_sink_share"] = 70
 	section["grant_payroll_share"] = 90
 	section["contract_work_mult"] = 0.8
@@ -80,7 +79,6 @@
 	TEST_ASSERT_EQUAL(settings.saving_goal_minutes, 45, "saving_goal_minutes")
 	TEST_ASSERT_EQUAL(settings.slot_house_edge, 12, "slot_house_edge")
 	TEST_ASSERT_EQUAL(settings.slot_card_deposit_max, 2000, "slot_card_deposit_max")
-	TEST_ASSERT_EQUAL(settings.lottery_house_share, 20, "lottery_house_share")
 	TEST_ASSERT_EQUAL(settings.vend_premium_sink_share, 70, "vend_premium_sink_share")
 	TEST_ASSERT_EQUAL(settings.grant_payroll_share, 90, "grant_payroll_share")
 	TEST_ASSERT(abs(settings.contract_work_mult - 0.8) < 0.001, "contract_work_mult")

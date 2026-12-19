@@ -51,7 +51,7 @@
 	desc = "Для тех, кто хочет заявить о своём причастии к InteQ: Бесполезный оранжевый шар с логотипом ЧВК. \
 			Может подорвать даже самое идеальное прикрытие. Серьёзно, это бесполезный шарик."
 	item = /obj/item/toy/inteqballoon
-	cost = 30
+	cost = 20
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
 
 /datum/uplink_item/badass/syndiecash

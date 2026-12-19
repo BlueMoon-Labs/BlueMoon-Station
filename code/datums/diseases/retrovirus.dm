@@ -3,7 +3,7 @@
 	max_stages = 4
 	spread_text = "Контакт"
 	spread_flags = DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_SKIN | DISEASE_SPREAD_CONTACT_FLUIDS
-	cure_text = "Отдых или инъекция мутадона"
+	cure_text = "Rest or an injection of Mutadone"
 	cure_chance = 6
 	agent = ""
 	viable_mobtypes = list(/mob/living/carbon/human)

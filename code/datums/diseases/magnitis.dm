@@ -2,7 +2,7 @@
 	name = "Magnitis"
 	max_stages = 4
 	spread_text = "Воздушно-капельный"
-	cure_text = "Железо"
+	cure_text = "Iron"
 	cures = list(/datum/reagent/iron)
 	agent = "Fukkos Miracos"
 	viable_mobtypes = list(/mob/living/carbon/human)

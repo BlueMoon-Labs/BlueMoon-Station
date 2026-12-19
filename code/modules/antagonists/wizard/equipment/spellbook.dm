@@ -350,7 +350,7 @@
 	desc = "Федерация Космических Магов запатентовала Ядерные Бомбы ещё задолго до их появления среди так называемых технологий. И мы с лёгкостью это докажем!"
 	item_path = /obj/item/gun/magic/wand/nuclear
 	dynamic_requirement = 80
-	cost = 8
+	cost = 5
 
 /datum/spellbook_entry/item/staffnuclear/Buy(mob/living/carbon/human/user,obj/item/spellbook/book)
 	. =..()
@@ -413,6 +413,7 @@
 	item_path = /obj/item/storage/belt/wands/full
 	category = SPELL_CATEGORY_DEFEND
 	dynamic_requirement = 60
+	cost = 3
 
 /datum/spellbook_entry/item/armor
 	name = "Mastercrafted Armor Set"
@@ -498,13 +499,6 @@
 	limit = 1
 	cost = 3
 	category = SPELL_CATEGORY_DEFEND
-
-/datum/spellbook_entry/item/battlemage_charge
-	name = "Battlemage Armour Charges"
-	desc = "A powerful defensive rune, it will grant eight additional charges to a suit of battlemage armour."
-	item_path = /obj/item/wizard_armour_charge
-	category = SPELL_CATEGORY_DEFEND
-	cost = 1
 
 /datum/spellbook_entry/item/warpwhistle
 	name = "Warp Whistle"
@@ -839,6 +833,7 @@
 		/datum/spellbook_entry/item/hugbottle,
 		/datum/spellbook_entry/item/staffchange,
 		/datum/spellbook_entry/item/staffnuclear,
+		/datum/spellbook_entry/item/master_spark,
 	)
 
 /obj/item/spellbook/wizard_team_based/prepare_spells()

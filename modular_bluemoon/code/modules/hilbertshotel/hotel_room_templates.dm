@@ -5,6 +5,7 @@
 #define GHC_STATION "Station"
 #define GHC_WINTER "Winter"
 #define GHC_SPECIAL "Special"
+#define GHC_DONATOR "Donator"
 
 /datum/map_template/hilbertshotel
 	name = "Hotel Room"
@@ -155,7 +156,23 @@
 	mappath = '_maps/templates/hilbertshotel/stationside.dmm'
 	landingZoneRelativeX = 2
 	landingZoneRelativeY = 2
-	category = GHC_STATION	
+	category = GHC_STATION
+
+/datum/map_template/hilbertshotel/apartment/donator_holiday
+	name = "Apartment-Holiday"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_holiday.dmm'
+	landingZoneRelativeX = 15
+	landingZoneRelativeY = 2
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
+
+/datum/map_template/hilbertshotel/apartment/donator_longe
+	name = "Apartment-Lounge"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
+	landingZoneRelativeX = 16
+	landingZoneRelativeY = 29
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
@@ -163,3 +180,4 @@
 #undef GHC_STATION
 #undef GHC_WINTER
 #undef GHC_SPECIAL
+#undef GHC_DONATOR

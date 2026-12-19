@@ -411,7 +411,7 @@
 
 /datum/supply_pack/misc/shower
 	name = "Shower Supplies"
-	desc = "Каждому нужно немного R&R. Убедитесь, что вы можете получить свое, заказав этот ящик, наполненный полотенцами, резиновыми уточками и небольшим количеством мыла!"
+	desc = "Каждому нужно немного R&R. Убедитесь, что вы можете получить свое, заказав этот ящик, наполненный полотенцами, резиновыми уточками, мылом, шампунем, гелем для душа и банным веником!"
 	cost = 1000
 	contains = list(/obj/item/reagent_containers/rag/towel,
 					/obj/item/reagent_containers/rag/towel,
@@ -421,7 +421,10 @@
 					/obj/item/reagent_containers/rag/towel,
 					/obj/item/bikehorn/rubberducky,
 					/obj/item/bikehorn/rubberducky,
-					/obj/item/soap/nanotrasen)
+					/obj/item/soap/nanotrasen,
+					/obj/item/soap/shampoo,
+					/obj/item/soap/shower_gel,
+					/obj/item/bath_whisk)
 	crate_name = "shower crate"
 
 //////////////////////////////////////////////////////////////////////////////

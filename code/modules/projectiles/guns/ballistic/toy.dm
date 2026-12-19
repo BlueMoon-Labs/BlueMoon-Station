@@ -77,6 +77,7 @@
 	casing_ejector = FALSE
 	can_suppress = FALSE
 	weapon_weight = WEAPON_MEDIUM
+	pb_knockback = 0
 	gun_flags = 0 //пенные дротики не дымят порохом
 
 /obj/item/gun/ballistic/shotgun/toy/process_chamber(mob/living/user, empty_chamber = 0)

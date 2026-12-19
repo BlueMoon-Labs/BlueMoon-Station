@@ -20,6 +20,37 @@
 			return BULLET_ACT_BLOCK
 		M.death(FALSE)
 
+/obj/item/projectile/magic/skeleton_touch
+	name = "bolt of necromancy"
+	icon_state = "pulse1_bl"
+
+/obj/item/projectile/magic/skeleton_touch/on_hit(target)
+	. = ..()
+	if(!ishuman(target))
+		return
+	var/mob/living/carbon/human/H = target
+	if(H.anti_magic_check())
+		H.visible_message(span_warning("[src] рассеивается при контакте с [H]!"))
+		return BULLET_ACT_BLOCK
+	// Проверяем, достаточно ли у цели конечностей для создания скелета.
+	var/static/list/bodyparts_check = list(BODY_ZONE_L_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_ARM, BODY_ZONE_R_LEG)
+	var/bodyparts_count = 0
+	for(var/zone in bodyparts_check)
+		if(!H.get_bodypart(zone))
+			continue
+		bodyparts_count++
+	if(bodyparts_count <= 1)
+		if(firer)
+			to_chat(firer, span_warning("У [H] недостаточно конечностей, чтобы создать скелета!"))
+		H.visible_message(span_warning("[src] слабо ударяет [H], но не находит достаточно костей!"))
+		return BULLET_ACT_HIT
+	do_sparks(4, FALSE, H.loc)
+	for(var/mob/living/L in view(src, 7))
+		if(L != firer)
+			L.flash_act(affect_silicon = FALSE)
+	to_chat(H, span_userdanger("МОЙ СКЕЛЕТ, ААААААААА!!!"))
+	perform_skeleton_rip(H, firer)
+
 /obj/item/projectile/magic/dust
 	name = "bolt of dust"
 	icon_state = "pulse1_bl"
@@ -340,10 +371,10 @@
 /obj/item/projectile/magic/arcane_barrage
 	name = "arcane bolt"
 	icon_state = "arcane_barrage"
-	damage = 30
+	damage = 50
 	damage_type = BURN
 	nodamage = 0
-	armour_penetration = 30
+	armour_penetration = 10
 	flag = MAGIC
 	hitsound = 'sound/weapons/barragespellhit.ogg'
 

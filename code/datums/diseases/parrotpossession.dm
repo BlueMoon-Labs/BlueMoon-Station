@@ -4,7 +4,7 @@
 	spread_text = "Паранормальное"
 	spread_flags = DISEASE_SPREAD_SPECIAL
 	disease_flags = CURABLE
-	cure_text = "Святая вода."
+	cure_text = "Holy Water."
 	cures = list(/datum/reagent/water/holywater)
 	cure_chance = 20
 	agent = "Птичья месть"

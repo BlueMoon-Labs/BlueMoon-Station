@@ -425,7 +425,7 @@
 	SSeconomy.lottery = saved_lottery
 	return ..()
 
-/// Событие лотереи открывает продажу и пишет в "Сводку сектора"; билеты из "Кошелька" уходят в банк лотереи, лимит на счёт держится, розыгрыш сжигает долю NT, остальное - победителю, ничего не создаётся.
+/// Билеты из "Кошелька" уходят в банк лотереи, вся выручка - победителю; без участников на смене билеты возвращаются, деньги не создаются и не сгорают.
 /datum/unit_test/economy_ui_wallet/lottery/Run()
 	var/datum/round_event/money_lottery/event = new(FALSE)
 	event.start()
@@ -456,14 +456,31 @@
 	var/list/data = first_wallet.wallet_data(first)
 	TEST_ASSERT_EQUAL(data["lottery"]["mine"], 3, "Окно показывает свои билеты")
 	var/sales = 4 * settings.lottery_ticket_price
-	var/cut = round(sales * settings.lottery_house_share / 100)
+	TEST_ASSERT_EQUAL(data["lottery"]["prize"], sales, "Выигрыш равен всей выручке")
 	lottery.draw()
 	TEST_ASSERT_NULL(SSeconomy.lottery, "Лотерея закрылась")
-	TEST_ASSERT_EQUAL(SSeconomy.ledger.burned - burned_before, cut, "NT забрала свою долю")
-	TEST_ASSERT_EQUAL(first_account.account_balance + second_account.account_balance, 4000 - cut, "Остальное ушло победителю")
+	TEST_ASSERT_EQUAL(SSeconomy.ledger.burned, burned_before, "Лотерея ничего не сожгла")
+	TEST_ASSERT_EQUAL(first_account.account_balance + second_account.account_balance, 4000, "Вся выручка вернулась игрокам")
+	TEST_ASSERT(first_account.account_balance == 2000 - 3 * settings.lottery_ticket_price + sales || second_account.account_balance == 2000 - settings.lottery_ticket_price + sales, "Победитель получил всю выручку")
 	TEST_ASSERT_EQUAL(SSeconomy.ledger.minted, minted_before, "Лотерея ничего не создала")
 	var/datum/news/feed_message/result = channel.messages[length(channel.messages)]
 	TEST_ASSERT(findtext(result.returnBody(-1), "получает"), "Сводка сектора назвала победителя")
+
+	var/first_before = first_account.account_balance
+	var/second_before = second_account.account_balance
+	lottery = SSeconomy.start_lottery()
+	press(first, "lottery_buy", list("count" = 3))
+	press(second, "lottery_buy", list("count" = 1))
+	first_account.state = ACCOUNT_DORMANT
+	second_account.state = ACCOUNT_DORMANT
+	lottery.draw()
+	first_account.state = ACCOUNT_ACTIVE
+	second_account.state = ACCOUNT_ACTIVE
+	TEST_ASSERT_NULL(SSeconomy.lottery, "Лотерея без участников на смене закрылась")
+	TEST_ASSERT_EQUAL(first_account.account_balance, first_before, "Первому вернули стоимость билетов")
+	TEST_ASSERT_EQUAL(second_account.account_balance, second_before, "Второму вернули стоимость билетов")
+	TEST_ASSERT_EQUAL(SSeconomy.ledger.burned, burned_before, "Без победителя деньги не сгорели")
+	TEST_ASSERT_EQUAL(SSeconomy.ledger.minted, minted_before, "Возврат билетов ничего не создал")
 
 /// Грант покрывает оклады сотрудников на смене без надбавок; базовая часть - только отделу с каталогом, у гражданских её нет.
 /datum/unit_test/economy_department_grant_rule/Run()

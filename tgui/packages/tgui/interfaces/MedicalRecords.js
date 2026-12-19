@@ -5,6 +5,7 @@ import { useBackend } from "../backend";
 import { Box, Button, Collapsible, Flex, Icon, Input, LabeledList, Section, Table, Tabs } from "../components";
 import { ComplexModal, modalOpen, modalRegisterBodyOverride } from "../interfaces/common/ComplexModal";
 import { Window } from "../layouts";
+import { FlavorText } from './common/FlavorText';
 import { LoginInfo } from './common/LoginInfo';
 import { LoginScreen } from './common/LoginScreen';
 import { TemporaryNotice } from './common/TemporaryNotice';
@@ -102,7 +103,7 @@ export const MedicalRecords = (_properties) => {
         <LoginInfo />
         <TemporaryNotice />
         <MedicalRecordsNavigation />
-        <Section flexGrow="1">
+        <Section style={{ flexGrow: 1 }}>
           {body}
         </Section>
       </Window.Content>
@@ -315,13 +316,17 @@ const MedicalRecordsViewMedical = (_properties) => {
           <LabeledList.Item
             key={i}
             label={field.field}>
-            <Box display="inline" verticalAlign="middle">
-              {field.value}
-            </Box>
+            {field.edit === 'notes' ? (
+              <FlavorText html={field.value} />
+            ) : (
+              <Box display="inline" verticalAlign="middle">
+                {field.value}
+              </Box>
+            )}
             <Button
               icon="pen"
               ml="0.5rem"
-              onClick={() => doEdit(field)}
+              onClick={() => field.edit === 'notes' ? act('edit_notes') : doEdit(field)}
             />
             {!!field.line_break && <Box mb="0.5rem" />}
           </LabeledList.Item>

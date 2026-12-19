@@ -15,6 +15,13 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	screen_loc = "CENTER,CENTER"
 	plane = FULLSCREEN_PLANE
 	layer = FULLSCREEN_LAYER
+	clear_with_screen = FALSE
+	/// Клиент, на экране которого висит якорь: моб мог смениться, а снимать надо с него.
+	var/client/owner_client
+
+/atom/movable/screen/weather_holder/Destroy()
+	owner_client = null
+	return ..()
 
 /obj/effect/abstract/weather_holder
 	icon = null
@@ -39,7 +46,7 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	var/last_severity_tick = 0
 	var/wind_sign = 0
 
-	/// assoc list: mob client => list of /atom/movable/screen/weather_holder
+	/// assoc list: моб => список /atom/movable/screen/weather_holder (якорь и его держатели)
 	var/list/particle_viewers = list()
 	/// TIMER_LOOP id for particle_tick; null when inactive
 	var/particle_timer_id
@@ -78,12 +85,18 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	var/new_severity = severity
 	switch(stage)
 		if(STARTUP_STAGE)
-			new_severity += rand() * severity_variation * (1 - severity / min_severity)
+			// Плавный разгон к нижней границе силы: частицы появляются сразу, но не
+			// на полной плотности, а к основной фазе буря подходит уже на минимуме.
+			// Прежняя формула при severity не ниже min_severity давала ОТРИЦАТЕЛЬНУЮ
+			// добавку, и сила бури на старте сама себя придавливала в ноль.
+			new_severity = LERP(severity, min_severity, 1 / 3)
 		if(MAIN_STAGE)
 			var/low = -severity_variation * clamp(INVERSE_LERP(min_severity, optimal_severity, severity), 0, 1)
 			var/high = severity_variation * clamp(INVERSE_LERP(max_severity, optimal_severity, severity), 0, 1)
 			new_severity += LERP(low, high, rand())
-			new_severity = clamp(new_severity, min(new_severity, min_severity), max_severity)
+			// Нижняя граница - именно min_severity: прежний вариант ограничивал её
+			// собственным значением и не держал заявленный минимум силы бури.
+			new_severity = clamp(new_severity, min_severity, max_severity)
 		if(WIND_DOWN_STAGE)
 			new_severity += rand() * -severity_variation * 4 * max(severity / min_severity, 1)
 	animate_severity(new_severity)
@@ -92,12 +105,20 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	if(!wind_sign)
 		wind_sign = pick(-1, 1)
 	severity = clamp(new_severity, 0, max_severity)
+	for(var/mob/viewer as anything in particle_viewers)
+		apply_particle_severity(particle_viewers[viewer])
+
+/// Раздаёт текущую силу бури всем эффектам одной связки: [1] - экранный якорь,
+/// остальные - держатели частиц в его vis_contents.
+/datum/weather/particle/proc/apply_particle_severity(list/viewer_objects)
+	if(isnull(viewer_objects) || !max_severity)
+		return
 	var/normalized_severity = severity / max_severity
-	for(var/viewer as anything in particle_viewers)
-		for(var/atom/movable/holder as anything in particle_viewers[viewer])
-			var/particles/weather/particle_effect = holder.particles
-			if(!isnull(particle_effect))
-				particle_effect.animate_severity(normalized_severity, wind_sign)
+	for(var/index in 2 to viewer_objects.len)
+		var/obj/effect/abstract/weather_holder/holder = viewer_objects[index]
+		var/particles/weather/particle_effect = holder.particles
+		if(!isnull(particle_effect))
+			particle_effect.animate_severity(normalized_severity, wind_sign)
 
 // ---- viewer management ----------------------------------------------------
 
@@ -105,26 +126,40 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	if(stage == END_STAGE)
 		remove_all_particle_viewers()
 		return
-	// Build set of wanted viewers (clients on impacted z-levels, inside an affected area.
-	// This keeps the storm visuals confined to the outdoors / lavaland territory instead
-	// of blanketing every player on the whole z-level including inside sheltered ruins.)
+	// Собираем зрителей, чья точка обзора стоит на открытой площадке затронутого
+	// z-уровня. Пепел в помещении не рисуется: укрытие закрывает обзор, а сам пепел
+	// снаружи виден через окна оверлеем тех турфов, а не экранными частицами.
+	// Камеры и гость получают их там, куда действительно смотрят.
 	var/list/wanted_viewers = list()
 	for(var/mob/possible_viewer as anything in GLOB.player_list)
-		if(isnull(possible_viewer.client))
-			continue
-		var/turf/possible_turf = get_turf(possible_viewer)
-		if(isnull(possible_turf))
-			continue
-		if((possible_turf.z in impacted_z_levels) && (possible_turf.loc in impacted_areas))
+		if(can_show_particles(possible_viewer))
 			wanted_viewers += possible_viewer
-	// Remove stale viewers
+	// Снимаем тех, кто вышел из бури, закрыл обзор или отключил частицы.
 	for(var/mob/old_viewer as anything in particle_viewers)
 		if(!(old_viewer in wanted_viewers))
 			remove_particle_viewer(old_viewer)
-	// Add new viewers
+	// Добавляем новых зрителей.
 	for(var/mob/new_viewer as anything in wanted_viewers)
 		if(!(new_viewer in particle_viewers))
 			add_particle_viewer(new_viewer)
+
+/// Показывать ли частицы этому мобу: игрок не отключил их в префах, а точка
+/// обзора (глаз клиента - тело, госта или камера) стоит на открытой площадке,
+/// которую буря действительно задевает. Укрытие частицы не пропускает: область
+/// проверяется та же, что и у урона, поэтому пепел не сыплется поверх интерьера.
+/datum/weather/particle/proc/can_show_particles(mob/viewer)
+	var/client/viewer_client = viewer?.client
+	if(isnull(viewer_client))
+		return FALSE
+	// Преф гасит только визуал: урон, звуки и предупреждения бури остаются.
+	if(!viewer_client.prefs?.ash_storm_particles)
+		return FALSE
+	var/turf/viewer_turf = get_turf(viewer_client.eye || viewer)
+	if(isnull(viewer_turf))
+		return FALSE
+	if(!(viewer_turf.z in impacted_z_levels))
+		return FALSE
+	return viewer_turf.loc in impacted_areas
 
 /datum/weather/particle/proc/add_particle_viewer(mob/viewer)
 	if(isnull(viewer?.client))
@@ -146,7 +181,22 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 		anchor.vis_contents += holder
 		viewer_objects += holder
 	viewer.client.screen += anchor
+	anchor.owner_client = viewer.client
 	particle_viewers[viewer] = viewer_objects
+	// Новый зритель обязан увидеть бурю сразу, а не ждать следующего пересчёта силы.
+	apply_particle_severity(viewer_objects)
+
+/// Пересобирает частицы у одного клиента: после смены префа, глаза или стадии бури.
+/datum/weather/particle/proc/update_particle_viewer(client/viewer_client)
+	if(isnull(viewer_client))
+		return
+	var/mob/viewer = viewer_client.mob
+	if(!isnull(viewer))
+		remove_particle_viewer(viewer)
+	if(stage == END_STAGE || isnull(viewer))
+		return
+	if(can_show_particles(viewer))
+		add_particle_viewer(viewer)
 
 /datum/weather/particle/proc/remove_particle_viewer(mob/viewer)
 	var/list/viewer_objects = particle_viewers[viewer]
@@ -158,8 +208,9 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 		if(anchor)
 			anchor.vis_contents -= holder
 		qdel(holder)
-	if(viewer?.client && anchor)
-		viewer.client.screen -= anchor
+	// Якорь снимаем с того клиента, которому его выдали: моб мог смениться или уйти в логаут.
+	if(anchor?.owner_client)
+		anchor.owner_client.screen -= anchor
 	if(anchor)
 		qdel(anchor)
 	particle_viewers -= viewer
@@ -278,9 +329,9 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	end_duration = 300
 	end_overlay = "light_ash"
 
-	// The storm only hits areas inside impacted_areas (all outdoors turfs on the
-	// impacted z-level). Shelters, ruins and other indoors areas are excluded.
-	// Particles are additionally gated in update_particle_viewers() the same way.
+	// Урон бури получают только турфы из impacted_areas (открытые площадки на
+	// затронутом z): укрытия, руины и прочие помещения защищают. Экранные частицы
+	// живут по тому же правилу и в помещении не рисуются - укрытие их гасит.
 	area_type = /area
 	protect_indoors = TRUE
 	target_trait = ZTRAIT_ASHSTORM

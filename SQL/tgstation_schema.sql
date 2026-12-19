@@ -464,6 +464,8 @@ CREATE TABLE `schema_revision` (
   PRIMARY KEY (`major`, `minor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+INSERT INTO `schema_revision` (`major`, `minor`) VALUES (5, 14);
+
 --
 -- Table structure for table `stickyban`
 --
@@ -520,7 +522,7 @@ DROP TABLE IF EXISTS `achievements`;
 CREATE TABLE `achievements` (
 	`ckey` VARCHAR(32) NOT NULL,
 	`achievement_key` VARCHAR(32) NOT NULL,
-	`value` INT NULL,
+	`value` MEDIUMTEXT NULL,
 	`last_updated` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`ckey`,`achievement_key`)
 ) ENGINE=InnoDB;

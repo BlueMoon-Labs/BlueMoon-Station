@@ -291,6 +291,8 @@
 							<br>
 							<b>Дрон InteQ</b>: Поздравляем, ведь в своё пользование вы получили максимально удобную для использования машинку со своеобразным радиоуправлением. Постарайтесь обойтись с ней как можно более аккуратно, ибо дрона легко уничтожить.<br>
 							<br>
+							Пульт из комплекта показывает направление, район и координаты связанного дрона, включая отключённый корпус. Кнопка «Камера дрона» включает и выключает изображение; движение оператора или потеря пульта прерывают просмотр.<br>
+							Отключённого дрона можно перезапустить отвёрткой, если его сознание доступно. Кнопка «Водокалиевая пушка» выдвигает и убирает встроенный гранатомёт. Для выстрела выберите его в манипуляторе и нажмите на цель. Внутри одна граната с задержкой взрыва 1,5 секунды, которая восстанавливается через минуту после выстрела; взрыв опасен и для союзников.<br>
 						"}
 
 /mob/living/proc/hasenslaved()
@@ -344,17 +346,20 @@
 	D.flags_1 |= (flags_1 & ADMIN_SPAWNED_1)
 	D.key = key
 	D.mind.enslave_mind_to_creator(user)
+	var/obj/item/pinpointer/inteq_drone/controller = new(get_turf(user))
+	controller.set_target(D)
+	user.put_in_hands(controller)
 	if(!locate(/datum/action/innate/inteq_drone_comm) in user.actions)
 		var/datum/action/innate/inteq_drone_comm/comm_action = new(user)
 		comm_action.Grant(user)
 	log_game("[key_name(user)] призвал [key_name(D)] — дрона InteQ.")
-	to_chat(user, "<span class='holoparasite'><b>[D.real_name]</b> активирован! Используй кнопку «Связаться с дроном» для связи.</span>")
+	to_chat(user, "<span class='holoparasite'><b>[D.real_name]</b> активирован! Используй кнопку «Связаться с дроном» для связи и выданный пульт для поиска дрона и просмотра его камеры.</span>")
 	to_chat(D, "<span class='holoparasite'>Ты — <b>[D.real_name]</b>, связанный с [user.real_name]. [user.real_name] — твой Мастер. Используй кнопку «Связаться с Мастером» для связи.</span>")
 	qdel(src)
 
 /datum/uplink_item/bundles_tc/inteq_drone
 	name = "InteQ Drone Kit"
-	desc = "Боевой дрон ИнтеКью. Шестнадцать кредитов в его личном Аплинке. При активации предложит гостам заселиться в дрона с миндальной связью с вами."
+	desc = "Боевой дрон ИнтеКью со встроенным водокалиевым гранатомётом (одна граната, восстановление через минуту после выстрела) и шестнадцатью кредитами в личном аплинке. При активации предложит гостам заселиться в связанного с вами дрона и выдаст пульт с локатором и камерой. Локатор позволяет найти отключённый корпус для перезапуска отвёрткой."
 	item = /obj/item/storage/box/inteq_kit/inteq_drone
 	cost = 15
 	purchasable_from = UPLINK_TRAITORS
@@ -378,6 +383,7 @@
 	radio = /obj/item/radio/borg/inteq
 	uplink_type = /datum/component/uplink
 	implant_type = /obj/item/implant/uplink
+	var/obj/item/gun/grenadelauncher/inteq_drone/cannon
 	laws = \
 	"1. Слава ИнтеКью! Оперативник ИнтеКью является твоим Мастером. Оперативником ИнтеКью является активировавший тебя Агент.\n"+\
 	"2. Ты не можешь причинить вред Мастеру или своим бездействием допустить, чтобы Мастеру был причинён вред.\n"+\
@@ -389,8 +395,17 @@
 	. = ..()
 	var/datum/action/innate/inteq_drone_communicate/comm_action = new(src)
 	comm_action.Grant(src)
+	cannon = new(src)
+	var/datum/action/innate/inteq_drone_cannon/cannon_action = new(cannon)
+	cannon_action.Grant(src)
+
+/mob/living/simple_animal/drone/syndrone/badass/inteq/Destroy()
+	QDEL_NULL(cannon)
+	return ..()
 
 /mob/living/simple_animal/drone/syndrone/badass/inteq/death(gibbed)
+	if(is_holding(cannon))
+		transferItemToLoc(cannon, src, force = TRUE)
 	var/mob/living/master = mind?.enslaved_to
 	var/area_name = get_area_name(src, TRUE)
 	var/turf/T = get_turf(src)

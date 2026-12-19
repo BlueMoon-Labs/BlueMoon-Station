@@ -39,7 +39,7 @@ GLOBAL_LIST_INIT(emissive_parts_list, list(
 GLOBAL_LIST_INIT(emissive_blocked_layers, list(
 	BODYPARTS_LAYER, BODY_BEHIND_LAYER, BODY_ADJ_LAYER, BODY_ADJ_UPPER_LAYER, BODY_FRONT_LAYER, HORNS_LAYER,
 	HAIR_LAYER, HEAD_LAYER, FACEMASK_LAYER, GLASSES_LAYER, NECK_LAYER,
-	UNIFORM_LAYER, DRESS_LAYER, SHIRT_LAYER, SHOES_LAYER,
+	UNIFORM_LAYER, DRESS_LAYER, SHIRT_LAYER, TOP_LAYER, SHOES_LAYER,
 	UNDERWEAR_LAYER, SOCKS_LAYER, GLOVES_LAYER, SUIT_LAYER, BELT_LAYER, BACK_LAYER
 ))
 
@@ -60,10 +60,57 @@ GLOBAL_LIST_INIT(emissive_blocked_layers, list(
 	emissive.appearance_flags = (emissive.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
 	return emissive
 
+// Координаты надетой вещи становятся известны только после центрирования и смещений вида.
+/mutable_appearance/emissive_clothing
+	var/glow_icon
+	var/glow_state
+
+// В руках и вне слоёв одежды нет отдельного блокера, к которому можно привязать свечение.
+#define WORN_GLOW_LAYER_OFFSET 0.05
+
+/obj/item/proc/with_worn_glow(mutable_appearance/worn, glow_icon, glow_state, slot_layer)
+	if(!icon_exists(glow_icon, glow_state))
+		return worn
+	// Блокер хранится по слою слота, даже когда предмет рисуется на другом слое.
+	if(!iscarbon(loc) || !(slot_layer in GLOB.emissive_blocked_layers))
+		worn.overlays += emissive_appearance(glow_icon, glow_state, layer = worn.layer + WORN_GLOW_LAYER_OFFSET, appearance_flags = PIXEL_SCALE, offset_spokesman = src)
+		return worn
+	var/mutable_appearance/emissive_clothing/lit = new(worn)
+	lit.glow_icon = glow_icon
+	lit.glow_state = glow_state
+	return lit
+
+#undef WORN_GLOW_LAYER_OFFSET
+
+// Сначала совмещаем силуэт и свет в координатах тела. Готовая группа поворачивается
+// вокруг центра тайла вместе с носителем, в том числе для спрайтов тавров шириной 64 пикселя.
+/mutable_appearance/emissive_clothing/proc/build_emissive_group(atom/wearer)
+	var/mutable_appearance/group = mutable_appearance('icons/effects/effects.dmi', "nothing", layer, EMISSIVE_PLANE, alpha, appearance_flags = EMISSIVE_APPEARANCE_FLAGS | TILE_BOUND | PIXEL_SCALE)
+	SET_PLANE_EXPLICIT(group, EMISSIVE_PLANE, wearer)
+	var/mutable_appearance/silhouette = new(src)
+	silhouette.overlays = null
+	silhouette.underlays = null
+	silhouette.appearance_flags = NONE
+	silhouette.plane = FLOAT_PLANE
+	silhouette.alpha = 255
+	silhouette.layer = FLOAT_LAYER
+	silhouette.color = GLOB.em_block_color
+	var/mutable_appearance/glow = new(silhouette)
+	glow.icon = glow_icon
+	glow.icon_state = glow_state
+	glow.color = GLOB.emissive_color
+	// Силуэт уже учитывает скрытые рукава и отсутствующий хвост наги.
+	glow.blend_mode = BLEND_INSET_OVERLAY
+	group.overlays = list(silhouette, glow)
+	return group
+
 /// Blocker counterpart of [proc/emissive_copy]: the same icon on the same layer, painted in the
 /// blocking color so it erases the glow drawn below it on the emissive plane. Callers must place
 /// the blocker in front of the glow it protects (see `/mob/living/carbon/apply_overlay`).
 /proc/emissive_blocker_copy(image/source, atom/offset_spokesman)
+	if(istype(source, /mutable_appearance/emissive_clothing))
+		var/mutable_appearance/emissive_clothing/worn = source
+		return worn.build_emissive_group(offset_spokesman)
 	if(!source?.icon || !source.icon_state)
 		return null
 	var/mutable_appearance/blocker = new /mutable_appearance(source)

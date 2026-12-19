@@ -172,6 +172,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 		for(var/mob/dead/observer/observe in mymob.observers)
 			observe.reset_perspective(null)
 
+	QDEL_LIST(pinned_action_buttons)
 	QDEL_NULL(toggle_palette)
 	QDEL_NULL(palette_down)
 	QDEL_NULL(palette_up)
@@ -592,7 +593,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	switch(position)
 		if(SCRN_OBJ_DEFAULT) // Reset to the default
 			button.dump_save() // Nuke any existing saves
-			position_action(button, button.linked_action.default_button_position)
+			position_action(button, button.linked_action?.default_button_position || button.pinned_default_position)
 			return
 		if(SCRN_OBJ_IN_LIST)
 			listed_actions.insert_action(button)
@@ -620,7 +621,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 			floating_actions += button
 			var/client/our_client = mymob.client
 			if(!our_client)
-				position_action(button, button.linked_action.default_button_position)
+				position_action(button, button.linked_action?.default_button_position || button.pinned_default_position)
 				return
 			button.screen_loc = get_valid_screen_location(relative_to.screen_loc, world.icon_size, our_client.view_size.getView()) // Asks for a location adjacent to our button that won't overflow the map
 
@@ -947,7 +948,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	north_offset = initial(north_offset) + actions_above
 
 	palette.screen_loc = ui_action_palette_offset(actions_above)
-	var/action_count = length(owner?.mymob?.actions)
+	var/action_count = length(owner?.mymob?.actions) + length(owner.pinned_action_buttons)
 	var/our_row_count = round((length(actions) - 1) / column_max)
 	if(!action_count)
 		palette.screen_loc = null

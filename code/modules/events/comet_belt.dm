@@ -32,7 +32,7 @@
 	var/list/saved_parallax = list()
 	var/list/saved_ambience_clients = list()
 	var/list/all_overlay_objects = list()
-	var/list/pacif_mobs = list()
+	var/datum/station_event_pacifism/pacifism
 	var/finale_announced = FALSE
 	var/ambient_comets_active = FALSE
 
@@ -97,11 +97,7 @@
 			M.playsound_local(M, 'sound/ambience/star.ogg', 100, FALSE, channel = CHANNEL_EVENT_MUSIC, pressure_affected = FALSE)
 
 /datum/round_event/comet_belt/start()
-	for(var/V in GLOB.player_list)
-		var/mob/M = V
-		if(is_station_level(M.z))
-			ADD_TRAIT(M, TRAIT_PACIFISM, TRAIT_SOURCE)
-			pacif_mobs += M
+	pacifism = new(TRAIT_SOURCE)
 	for(var/client/C in GLOB.clients)
 		if(!C.mob || !is_station_level(C.mob.z))
 			continue
@@ -109,6 +105,7 @@
 	transition_to_phase(1)
 
 /datum/round_event/comet_belt/tick()
+	pacifism?.sync_mobs()
 	if(!music_start_time)
 		return
 
@@ -179,9 +176,7 @@
 	last_music_sec = music_sec
 
 /datum/round_event/comet_belt/end()
-	for(var/mob/M in pacif_mobs)
-		REMOVE_TRAIT(M, TRAIT_PACIFISM, TRAIT_SOURCE)
-	pacif_mobs.Cut()
+	QDEL_NULL(pacifism)
 
 	for(var/client/C in saved_ambience_clients)
 		if(!C?.mob)
@@ -201,6 +196,14 @@
 	fade_space_glow()
 	// Очистка с задержкой, чтобы fade-анимации успели отыграть
 	addtimer(CALLBACK(src, PROC_REF(comet_final_cleanup)), 100)
+
+/datum/round_event/comet_belt/kill()
+	QDEL_NULL(pacifism)
+	return ..()
+
+/datum/round_event/comet_belt/Destroy()
+	QDEL_NULL(pacifism)
+	return ..()
 
 // ═══════════════════ ФАЗЫ ═══════════════════
 
@@ -250,8 +253,6 @@
 			C.parallax_holder.Apply()
 	add_comet_overlays(C)
 	RegisterSignal(C, COMSIG_PARENT_QDELETING, PROC_REF(on_client_deleted), override = TRUE)
-	pacif_mobs |= C.mob
-	ADD_TRAIT(C.mob, TRAIT_PACIFISM, TRAIT_SOURCE)
 	apply_current_state_to_client(C)
 
 /// Ушедший клиент не держится в списках события (иначе BYOND искал бы его обходом мира), а префы получают свой параллакс назад.

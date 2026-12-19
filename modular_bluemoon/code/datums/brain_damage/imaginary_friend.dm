@@ -31,6 +31,12 @@
 	friend.reset_perspective(owner)
 	QDEL_NULL(src)
 
+/obj/effect/mob_spawn/imaginary_friend/Destroy()
+	friend = null
+	trauma = null
+	owner = null
+	return ..()
+
 /mob/camera/imaginary_friend/reset_perspective(atom/A)
 	if(!client)
 		return

@@ -891,6 +891,7 @@ export const CommunicationsConsole = (props) => {
     canLogOut,
     emagged,
     hasConnection,
+    canIssueAiControlCode,
     page,
     canRequestSafeCode,
     safeCodeDeliveryWait,
@@ -912,6 +913,16 @@ export const CommunicationsConsole = (props) => {
               content={authenticated ? `Отключиться${authorizeName ? ` (${authorizeName})` : ""}` : "Подключиться"}
               color={authenticated ? "bad" : "good"}
               onClick={() => act("toggleAuthentication")}
+            />
+          </Section>
+        )}
+
+        {!!canIssueAiControlCode && (
+          <Section title="Управление ИИ">
+            <Button
+              icon="key"
+              content="Распечатать аварийный код ИИ"
+              onClick={() => act("requestAiControlCode")}
             />
           </Section>
         )}

@@ -204,3 +204,22 @@
 	TEST_ASSERT(!destination.Enter(walker, origin, TRUE), "A silent probe of a blocked turf must still refuse")
 	TEST_ASSERT_EQUAL(blocker.consulted, 1, "The blocker must still be consulted")
 	TEST_ASSERT_EQUAL(blocker.bumps, 0, "A silent probe must not bump anything")
+
+/// Заблокированный путь от двери не должен запускать throw_at рекурсивно из Bump.
+/datum/unit_test/cult_airlock_repulsion/Run()
+	var/turf/origin = get_step(run_loc_floor_bottom_left, EAST)
+	var/turf/destination = get_step(origin, EAST)
+	var/obj/machinery/door/airlock/cult/glass/door = allocate(/obj/machinery/door/airlock/cult/glass, destination)
+	var/mob/living/simple_animal/hostile/russian/remnant/walker = allocate(/mob/living/simple_animal/hostile/russian/remnant, origin)
+	walker.toggle_ai(AI_OFF)
+	var/obj/structure/enter_probe/blocker = allocate(/obj/structure/enter_probe, get_step(origin, WEST))
+
+	TEST_ASSERT(!walker.Move(destination, EAST), "Дверь культа не пропускает постороннего NPC.")
+	TEST_ASSERT_EQUAL(walker.loc, origin, "Отбрасывание не шагает внутри текущего столкновения.")
+	var/datum/thrownthing/repulsion = walker.throwing
+	TEST_ASSERT_NOTNULL(repulsion, "Дверь должна запланировать отбрасывание.")
+	TEST_ASSERT_EQUAL(repulsion.init_dir, WEST, "Направление отбрасывания идёт от двери даже при преграде позади.")
+	repulsion.tick()
+	TEST_ASSERT_EQUAL(blocker.bumps, 1, "Преграда позади получает одно столкновение.")
+	TEST_ASSERT_NULL(walker.throwing, "Столкновение завершает отбрасывание.")
+	TEST_ASSERT(door.density, "Отбрасывание не открывает дверь постороннему.")

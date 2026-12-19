@@ -426,10 +426,12 @@ export const recallWindowGeometry = async (options = {}) => {
       // бессмысленно - в проде 100% записей уходили в timeout при resizeEvents = 0, и каждое
       // переиспользование окна стоило лишних двух секунд пустого экрана. Отсутствие событий
       // ресайза считаем "наблюдать нечем", а не "размер не применился".
-      geometryReadyForReveal =
-        sizeApplyResult.matched || sizeApplyResult.resizeEvents === 0;
+      // Windows ограничивает размер рабочей областью с учётом рамки окна.
+      // Несовпадение размеров не должно навсегда блокировать показ интерфейса.
+      geometryReadyForReveal = true;
       if (!sizeApplyResult.matched && sizeApplyResult.resizeEvents > 0) {
         logger.warn('window size was not applied before reveal gate timeout', sizeApplyResult);
+        size = sizeApplyResult.endSize;
       }
     }
     else {

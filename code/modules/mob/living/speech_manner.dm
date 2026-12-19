@@ -294,7 +294,12 @@ GLOBAL_LIST_INIT(speech_manners, init_speech_manners())
 			to_chat(src, span_notice("Следующую реплику вы скажете так: [speech_manner_lowercase_first(manner.name)]."))
 		else
 			to_chat(src, span_notice("Теперь вы говорите так: [speech_manner_lowercase_first(manner.name)]."))
-	SStgui.update_uis(GLOB.speech_manner_panel)
+	var/datum/tgui/ui = SStgui.get_open_ui(src, GLOB.speech_manner_panel)
+	ui?.send_update()
+
+// Повторное нажатие на панели эмоций или горячей клавиши возвращает обычную речь.
+/mob/living/proc/toggle_speech_manner(datum/speech_manner/manner)
+	set_speech_manner(speech_manner == manner ? null : manner)
 
 /mob/living/proc/drop_speech_manner()
 	if(speech_manner)

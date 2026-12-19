@@ -1,0 +1,78 @@
+/// A dead drone remains recoverable with its original controller; deleting it releases the link.
+/datum/unit_test/inteq_drone_controller_lifecycle/Run()
+	var/mob/living/carbon/human/operator = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human)
+	var/mob/living/simple_animal/drone/syndrone/badass/inteq/drone = allocate(/mob/living/simple_animal/drone/syndrone/badass/inteq)
+	drone.mind_initialize()
+	drone.mind.enslaved_to = operator
+	var/obj/item/pinpointer/inteq_drone/controller = allocate(/obj/item/pinpointer/inteq_drone, operator)
+	controller.set_target(drone)
+	TEST_ASSERT(controller.is_operator(operator), "The summoner can use the controller.")
+	TEST_ASSERT(!controller.is_operator(stranger), "Other agents cannot use a controller linked to someone else's drone.")
+	controller.attack_self(operator)
+	TEST_ASSERT(controller.active, "The locator switches on.")
+	drone.death()
+	controller.process()
+	TEST_ASSERT_EQUAL(controller.target, drone, "The locator must retain the disabled body.")
+	controller.attack_self(operator)
+	TEST_ASSERT(!controller.active, "The locator switches off.")
+	TEST_ASSERT_EQUAL(controller.target, drone, "Switching off must not erase the recovery target.")
+	TEST_ASSERT(drone.revive(full_heal = TRUE), "The test drone revives.")
+	TEST_ASSERT(controller.is_operator(operator), "The operator retains access after revival.")
+	qdel(drone)
+	TEST_ASSERT_NULL(controller.target, "Deleting the drone must clear the target.")
+	controller.stop_camera()
+	TEST_ASSERT(!controller.is_operator(operator), "A deleted drone cannot authorize camera access.")
+
+/// The launcher fires a real grenade and regenerates exactly one round without bypasses.
+/datum/unit_test/inteq_drone_cannon_reload/Run()
+	var/mob/living/simple_animal/drone/syndrone/badass/inteq/drone = allocate(/mob/living/simple_animal/drone/syndrone/badass/inteq)
+	var/obj/item/gun/grenadelauncher/inteq_drone/cannon = drone.cannon
+	var/datum/action/innate/inteq_drone_cannon/deploy = locate() in drone.actions
+	TEST_ASSERT_NOTNULL(cannon, "The drone has a built-in grenade launcher.")
+	TEST_ASSERT_NOTNULL(deploy, "The drone can deploy and retract its launcher.")
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 1, "The launcher starts with one grenade.")
+	TEST_ASSERT(deploy.Activate() && drone.is_holding(cannon), "Deploying puts the launcher in a manipulator.")
+	TEST_ASSERT(!drone.dropItemToGround(cannon), "The built-in launcher cannot be dropped.")
+	TEST_ASSERT(!cannon.process_fire(null, drone), "A missing target does not fire the launcher.")
+	var/turf/aim = get_step(get_step(drone, EAST), EAST)
+	ADD_TRAIT(drone, TRAIT_PACIFISM, TRAIT_GENERIC)
+	TEST_ASSERT(!cannon.process_fire(aim, drone), "Pacifism prevents firing an explosive grenade.")
+	REMOVE_TRAIT(drone, TRAIT_PACIFISM, TRAIT_GENERIC)
+	var/obj/item/grenade/chem_grenade/inteq_drone/grenade = cannon.grenades[1]
+	TEST_ASSERT_EQUAL(length(grenade.beakers), 2, "The water and potassium are held in separate beakers.")
+	var/fired = cannon.process_fire(aim, drone)
+	var/was_armed = grenade.active
+	var/mob/living/shot_firer = grenade.primed_by
+	var/left_launcher = grenade.loc != cannon
+	// Delete the launched grenade before its normal 1.5-second fuse expires.
+	qdel(grenade)
+	TEST_ASSERT(fired && was_armed && left_launcher, "Firing launches and arms a real grenade.")
+	TEST_ASSERT_EQUAL(shot_firer, drone, "The grenade is attributed to its drone.")
+	var/reload_end = cannon.next_grenade_time
+	TEST_ASSERT_EQUAL(reload_end, world.time + 1 MINUTES, "Regeneration is scheduled one minute after the shot.")
+	TEST_ASSERT(!cannon.can_shoot(), "The launcher is empty after firing.")
+	TEST_ASSERT(!cannon.process_fire(aim, drone), "An empty launcher cannot fire a second grenade.")
+	var/obj/item/grenade/spare = allocate(/obj/item/grenade)
+	drone.put_in_hands(spare)
+	cannon.attackby(spare, drone)
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 0, "Manual loading cannot bypass regeneration while the launcher is empty.")
+	TEST_ASSERT(drone.is_holding(spare), "The manually supplied grenade is not consumed.")
+	drone.dropItemToGround(spare)
+	cannon.regenerate_grenade()
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 0, "Regeneration cannot complete early.")
+	TEST_ASSERT(deploy.Activate() && !drone.is_holding(cannon), "The launcher can be retracted while regenerating.")
+	TEST_ASSERT(deploy.Activate() && drone.is_holding(cannon), "The same launcher can be deployed again.")
+	TEST_ASSERT_EQUAL(cannon.next_grenade_time, reload_end, "Retracting and deploying do not reset regeneration.")
+	drone.death()
+	TEST_ASSERT(drone.revive(full_heal = TRUE), "The test drone revives.")
+	TEST_ASSERT_EQUAL(drone.cannon, cannon, "Reactivation preserves the built-in launcher.")
+	TEST_ASSERT_EQUAL(cannon.next_grenade_time, reload_end, "Reactivation must preserve the regeneration deadline.")
+	TEST_ASSERT(!cannon.can_shoot(), "Reactivation must not regenerate ammunition early.")
+	cannon.next_grenade_time = world.time
+	cannon.regenerate_grenade()
+	cannon.regenerate_grenade()
+	TEST_ASSERT_EQUAL(length(cannon.grenades), 1, "Regeneration creates exactly one grenade, even if called twice.")
+	var/obj/item/grenade/regenerated = cannon.grenades[1]
+	qdel(drone)
+	TEST_ASSERT(QDELETED(cannon) && QDELETED(regenerated), "Deleting the drone cleans up its launcher and remaining ammunition.")

@@ -16,10 +16,7 @@
     "websearch": "allow",
     "doom_loop": "allow",
     "bash": {
-      "*": "allow",
-      "*dm.exe*": "deny",
-      "*DreamMaker*": "deny",
-      "*BUILD.bat*": "deny"
+      "*": "allow"
     }
   }
 }

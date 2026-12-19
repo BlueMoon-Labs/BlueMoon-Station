@@ -1,6 +1,7 @@
 /datum/mod_theme/protean
 	name = "protean"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+	module_blacklist = list(/obj/item/mod/module/reagent_scanner)
 
 /obj/item/mod/control/pre_equipped/protean
 	name = "MOD control unit"
@@ -8,6 +9,7 @@
 	theme = /datum/mod_theme/protean
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo)
 	var/modlocked = FALSE
 	COOLDOWN_DECLARE(movement_cooldown)
@@ -16,25 +18,42 @@
 	var/list/native_modules = list()
 	var/datum/mod_theme/stored_theme
 	var/stored_skin
+	var/obj/item/modular_computer/pda/protean/integrated_pda
 
 /obj/item/mod/control/pre_equipped/protean/Initialize(mapload, new_theme, new_skin)
 	. = ..()
+	resistance_flags |= INDESTRUCTIBLE // тема перезаписывает флаги при setup_theme, возвращаем защиту корпуса
 	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 	AddElement(/datum/element/strippable/protean, GLOB.strippable_human_items)
+	integrated_pda = new /obj/item/modular_computer/pda/protean(core)
 
 /obj/item/mod/control/pre_equipped/protean/Destroy()
+	QDEL_NULL(integrated_pda)
 	var/obj/item/mod/core/protean/protean_core = core
 	var/mob/living/carbon/human/human = protean_core?.linked_protean
 	if(human)
 		if(human.remote_control == src)
 			human.remote_control = null
 		if(human.loc == src)
-			human.forceMove(drop_location())
-			human.SetStun(0)
 			var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 			if(istype(brain))
 				brain.set_transform_traits(FALSE)
+			human.forceMove(drop_location())
+			human.SetStun(0)
+			// Свёрнутый Protean не переживает уничтожение своего корпуса:
+			// наниты внутри разлетаются вместе с костюмом, а не выбрасываются живыми.
+			if(istype(brain) && !brain.dead)
+				brain.dead = TRUE
+				qdel(human.getorganslot(ORGAN_SLOT_STOMACH))
+				human.visible_message(span_warning("[human] разлетается облаком нанитов вместе с уничтоженным корпусом!"))
+				human.death()
 		set_protean_modsuit(human, null)
+		// Живой Protean вне костюма восстанавливает корпус из наномассы:
+		// МОД нельзя навсегда потерять уничтожением слота сумки.
+		var/obj/item/organ/brain/protean/live_brain = human.getorganslot(ORGAN_SLOT_BRAIN)
+		if(!QDELING(human) && human.stat != DEAD && isprotean(human) && istype(live_brain) && !live_brain.dead)
+			var/datum/species/protean/species = human.dna?.species
+			species?.equip_modsuit(human)
 	var/obj/item/mod/control/other = release_stored_modsuit()
 	other?.forceMove(drop_location())
 	for(var/obj/item/mod/module/module in take_cached_modules())
@@ -57,6 +76,15 @@
 
 /obj/item/mod/control/pre_equipped/protean/can_replace_cell()
 	return FALSE
+
+/obj/item/mod/control/proc/get_module_power_factor()
+	return 1
+
+/obj/item/mod/control/pre_equipped/protean/get_module_power_factor()
+	return PROTEAN_MODULE_POWER_FACTOR
+
+/obj/item/mod/control/pre_equipped/protean/update_cell_alert()
+	wearer?.clear_alert("mod_charge")
 
 /obj/item/mod/control/pre_equipped/protean/emag_act(mob/user, obj/item/card/emag/emag_card)
 	return FALSE
@@ -181,7 +209,9 @@
 	remove_hardlight()
 	QDEL_NULL(hardlight_effect)
 	theme = new_theme
+	visual_skin = null // косметический скин профессии не должен перекрывать новую тему
 	theme.setup_theme(src, new_skin)
+	resistance_flags |= INDESTRUCTIBLE // смена темы снова перезаписала флаги частей
 	for(var/obj/item/mod/module/armor/plate in armor_modules)
 		if(theme.compatible_with_armor_modules)
 			install(plate)
@@ -345,3 +375,35 @@
 	var/obj/item/mod/module/protean_servo/servo = locate() in modules
 	if(servo?.active)
 		servo.on_deactivation()
+
+/obj/item/modular_computer/pda/protean
+	name = "protean integrated PDA"
+	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
+	parent_type = /obj/item/modular_computer/pda
+	cell = null
+	has_light = FALSE
+	comp_light_luminosity = 0
+	has_pda_programs = FALSE
+	starting_programs = list(/datum/computer_file/program/messenger)
+
+/obj/item/modular_computer/pda/protean/Initialize(mapload)
+	. = ..()
+	QDEL_NULL(cell)
+
+/obj/item/modular_computer/pda/protean/use_power(amount = 0)
+	var/obj/item/mod/core/protean/core = loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	return suit?.get_protean()?.stat != DEAD
+
+/obj/item/modular_computer/pda/protean/ui_state(mob/user)
+	return GLOB.protean_pda_state
+
+GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+
+/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
+	var/obj/item/modular_computer/pda/protean/pda = src_object
+	var/obj/item/mod/core/protean/core = pda?.loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+		return UI_CLOSE
+	return user.shared_ui_interaction(src_object)

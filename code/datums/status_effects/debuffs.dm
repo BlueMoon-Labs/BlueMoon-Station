@@ -827,7 +827,7 @@
 	var/chance = rand(0,100)
 	switch(chance)
 		if(0 to 19)
-			H.vomit()
+			H.vomit(vomit_type = VOMIT_PURPLE)
 		if(20 to 29)
 			H.Dizzy(10)
 		if(30 to 39)

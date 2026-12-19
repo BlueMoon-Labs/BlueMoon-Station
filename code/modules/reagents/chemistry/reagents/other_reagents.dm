@@ -80,6 +80,7 @@
 	var/obj/effect/decal/cleanable/blood/B = locate() in T //find some blood here
 	if(!B)
 		B = new(T)
+	B.add_nebula_nausea(data?["viruses"])
 	if(data["blood_DNA"])
 		B.blood_DNA[data["blood_DNA"]] = data["blood_type"]
 		if(!B.blood_DNA["color"])
@@ -499,7 +500,7 @@
 		if(LAZYLEN(heretic?.summon_items))
 			to_chat(M, span_userdanger("Скрытые вещи вырываются из вас, вытесненные святой водой!"))
 			playsound(M, 'sound/magic/Mutate.ogg', 75, FALSE)
-			M.vomit(5, FALSE, TRUE, force = TRUE)
+			M.vomit(5, vomit_type = VOMIT_PURPLE, force = TRUE)
 			M.blur_eyes(5)
 			M.Dizzy(5)
 			var/turf/turf_target = get_turf(M)
@@ -2973,6 +2974,8 @@
 	. = ..()
 	if(!.)
 		return
+	if(reac_volume > 0 && (method == TOUCH || method == VAPOR))
+		handle_nebula_nausea(data, M, method)
 	if(LAZYLEN(desc_on_traits))
 		for(var/trait in desc_on_traits)
 			var/phrase = desc_on_traits[trait] // Может быть листом
@@ -2990,11 +2993,16 @@
 
 /datum/reagent/consumable/semen/on_merge(data, amount, mob/living/carbon/M, purity) //when we add more through ERP panel
 	. = ..()
+	handle_nebula_nausea(data, M)
 	if(!iscarbon(M))
 		return
 	if(HAS_TRAIT(M,TRAIT_DUMB_CUM) && !istype(src, /datum/reagent/consumable/semen/femcum))
 		var/datum/quirk/dumb4cum/quirk_target = locate() in M.roundstart_quirks
 		quirk_target.uncrave()
+
+/datum/reagent/consumable/semen/on_new(data)
+	. = ..()
+	handle_nebula_nausea(data, holder?.my_atom)
 
 /datum/reagent/consumable/semen/on_mob_life(mob/living/carbon/M)
 	. = ..()

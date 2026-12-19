@@ -46,6 +46,8 @@
 	operated_wound = null
 	if(target)
 		target.surgeries -= src
+		if(incision_stage && !QDELETED(target))
+			target.update_surgery_overlays()
 	target = null
 	operated_bodypart = null
 	return ..()

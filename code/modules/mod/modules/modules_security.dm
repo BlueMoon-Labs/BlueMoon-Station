@@ -272,7 +272,7 @@
 	if(attack_type & ATTACK_TYPE_MELEE)
 		ap_for_drain *= MOD_SHIELD_MELEE_AP_MULTIPLIER
 	var/charge_drain = (damage * ap_for_drain) * used_modificator
-	mod.subtract_charge(charge_drain)
+	mod.subtract_charge(charge_drain * (mod.get_module_power_factor() || 1))
 
 /obj/item/mod/module/energy_shield/on_activation()
 	. = ..()

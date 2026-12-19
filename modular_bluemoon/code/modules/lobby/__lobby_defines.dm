@@ -11,10 +11,26 @@
 
 #define BM_LOBBY_DEFAULT_IMAGE 'icons/runtime/default_title.dmi'
 
-#define BM_LOBBY_LOADING_GIF "config/title_screens/cyberpunk_cityscape.gif"
+#define BM_TITLE_MUSIC_METADATA "config/title_music/metadata.json"
+
+#define BM_TITLE_MUSIC_COVERS "config/title_music/covers/"
+
+#define BM_LOBBY_LOADING_GIF "config/title_screens/loading/cyberpunk_cityscape.gif"
 
 /// Интервал автоматической смены фоновых изображений лобби.
 #define BM_LOBBY_IMAGE_ROTATION_INTERVAL (5 MINUTES)
+
+/// Сколько клиентов получают новый фон за один шаг очереди, чтобы не забивать канал всем сразу.
+#define BM_LOBBY_BG_QUEUE_BATCH 1
+#define BM_LOBBY_BG_QUEUE_INTERVAL (0.5 SECONDS)
+
+/// Пороги перегрузки, при которых лобби временно не шлёт ничего клиентам.
+#define BM_LOBBY_OVERLOAD_TD_CURRENT 35
+#define BM_LOBBY_OVERLOAD_TD_AVG_FAST 20
+/// Как часто проверять снятие перегрузки, пока отложенные обновления ждут отправки.
+#define BM_LOBBY_OVERLOAD_RETRY_INTERVAL (2 SECONDS)
+/// Не учитываем нагрузку первых секунд раунда
+#define BM_LOBBY_OVERLOAD_ROUND_START_GRACE (1 MINUTES)
 
 /// Потолок веса картинки лобби. Фон уходит `browse()`-ом по игровому соединению отдельной
 /// копией каждому клиенту, поэтому 25-мегабайтный `cyberpunk_cityscape.gif`, который лежал

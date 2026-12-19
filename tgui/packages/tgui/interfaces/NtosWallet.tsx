@@ -42,7 +42,6 @@ type Wage = {
 
 type Lottery = {
   price: number;
-  house_share: number;
   per_account: number;
   sold: number;
   prize: number;
@@ -403,8 +402,7 @@ const LotterySection = () => {
         <LabeledList.Item label="Розыгрыш">через {lottery.minutes_left} мин.</LabeledList.Item>
       </LabeledList>
       <Box color="label" my={1}>
-        Один билет выигрывает {100 - lottery.house_share}% всех продаж, {lottery.house_share}% забирает NT. Шанс
-        растёт с числом ваших билетов.
+        Один билет выигрывает 100% всех продаж. Шанс растёт с числом ваших билетов.
       </Box>
       <Button icon="ticket-alt" disabled={left < 1} onClick={() => act('lottery_buy', { count: 1 })}>
         Купить билет

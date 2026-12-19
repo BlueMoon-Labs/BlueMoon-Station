@@ -1,3 +1,14 @@
+/obj/item/clothing/mask/gas/orbital_hospitaller
+	name = "Orbital Hospitaller's pulse mask"
+	desc = "Полнолицевая маска бригмедика «Полярис». За тёмным стеклом визора пульсирует алая звезда. От золотой оправы поднимаются и гаснут крошечные искры."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	icon_state = "orbital_hospitaller_mask"
+	item_state = "orbital_hospitaller_mask"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 /obj/item/clothing/mask/magickitsune
 	name = "Magical Kitsune Mask"
 	desc = "An oriental styled porcelain mask, this one is white and red. You can feel ancient power emitting from it!"
@@ -60,7 +71,7 @@
 	icon_state = "ataraxia_mask"
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/maskhalt)
+	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'sound/voice/complionator/justice.ogg',
 		'sound/voice/complionator/halt.ogg',
@@ -68,7 +79,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ataraxia_mask/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/maskhalt))
-		use_hailer(user)
+		return use_hailer(user)
 	return ..()
 
 /obj/item/clothing/mask/gas/syndicate/ataraxia_mask/verb/maskhalt()
@@ -240,7 +251,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	icon_state = "hahun_mask"
 	item_state = "hahun_mask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/masktakedown)
+	actions_types = list(/datum/action/item_action/masktakedown, /datum/action/item_action/adjust)
 	var/static/list/halt_sounds = list(
 		'modular_bluemoon/sound/effects/hahun_halt.ogg',
 		'modular_bluemoon/sound/effects/hahun_dontmove.ogg',
@@ -250,7 +261,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/masktakedown))
-		masktakedown()
+		return masktakedown()
+	return ..()
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/verb/masktakedown()
 	set category = "Object"
@@ -351,3 +363,183 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	icon_state = "wypmcgasmask"
 	item_state = "wypmcgasmask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
+/datum/action/item_action/polychromic/circuit
+	name = "Цвет полос"
+	desc = "Изменить цвет полос и огоньков на костюме и капюшоне."
+	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUN|AB_CHECK_CONSCIOUS
+	var/selected_color = COLOR_RED
+
+/datum/action/item_action/polychromic/circuit/visor
+	name = "Цвет визора"
+	desc = "Изменить цвет визора и световых вставок маски."
+
+/datum/action/item_action/polychromic/circuit/proc/choose_color(mob/user)
+	var/obj/item/clothing/garment = target
+	if(!user?.client || owner != user || !istype(garment) || garment.loc != user)
+		return FALSE
+	var/choice = tgui_input_color(user, "Чтобы вернуть исходную палитру, выберите [COLOR_RED].", name, selected_color)
+	if(!choice || QDELETED(src) || QDELETED(garment) || choice == selected_color)
+		return FALSE
+	if(!user?.client || owner != user || target != garment || garment.loc != user || !IsAvailable())
+		return FALSE
+	selected_color = choice
+	return TRUE
+
+/datum/action/item_action/polychromic/circuit/proc/build_tint_matrix()
+	return build_circuit_tint(selected_color)
+
+/proc/build_circuit_tint(selected_color, preserve_alpha = FALSE)
+	if(selected_color == COLOR_RED)
+		return null
+	var/list/channels = ReadRGB(selected_color)
+	// У чёрного и белого оставляем запас яркости для движения блика.
+	var/const/shading_margin = 0.125
+	var/offset = (255 - max(channels) - min(channels)) * shading_margin
+	var/red = (channels[1] + offset) / 255
+	var/green = (channels[2] + offset) / 255
+	var/blue = (channels[3] + offset) / 255
+	// У полупрозрачного следа светоцикла собственная альфа, перекрашиваем его целиком.
+	if(preserve_alpha)
+		return list(
+			red, green, blue, 0,
+			1 - red, 1 - green, 1 - blue, 0,
+			0, 0, 0, 0,
+			0, 0, 0, 1,
+			0, 0, 0, 0,
+		)
+	// На втором слое G задаёт белый блик, а разность R и G задаёт насыщенность.
+	// При R - G до 1 корпус и дым остаются нетронутыми, от 6 перекраска полная.
+	// Учитываем исходную альфу, так как прозрачный фон маски содержит розовый RGB.
+	var/const/contrast = 64
+	return list(
+		red, green, blue, contrast,
+		1 - red, 1 - green, 1 - blue, -contrast,
+		0, 0, 0, 0,
+		0, 0, 0, contrast,
+		0, 0, 0, -contrast - 0.5,
+	)
+
+// Берём уже обрезанный спрайт и кладём цвет под повреждения, кровь и аксессуары.
+/mutable_appearance/proc/add_circuit_tint(list/tint)
+	var/mutable_appearance/accent = mutable_appearance(icon, icon_state, color = tint)
+	if(length(overlays))
+		overlays = list(accent) + overlays
+	else
+		overlays += accent
+
+/obj/item/clothing/mask/gas/syndicate/officer
+	name = "Officer Syndicate Mask"
+	desc = "Тактическая маска офицеров Синдиката. Под чёрной оправой пульсирует красный свет визора. Маска плотно прилегает к лицу и подключается к баллону. Нижнюю секцию можно сдвинуть, чтобы сделать глоток, не снимая маску."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
+	icon_state = "syndicate_officer"
+	item_state = null
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"Officer" = list(RESKIN_ICON_STATE = "syndicate_officer"),
+		"Heavy" = list(RESKIN_ICON_STATE = "syndicate_officer_heavy"),
+		"Agent" = list(RESKIN_ICON_STATE = "syndicate_officer_agent"),
+		"Cyber Circle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_circle"),
+		"Cyber Triangle" = list(RESKIN_ICON_STATE = "syndicate_officer_cyber_triangle")
+	)
+	actions_types = list(/datum/action/item_action/adjust, /datum/action/item_action/polychromic/circuit/visor)
+	var/glow_enabled = TRUE
+	var/list/visor_tint
+
+/obj/item/clothing/mask/gas/syndicate/officer/Initialize(mapload)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/mask/gas/syndicate/officer/examine(mob/user)
+	. = ..()
+	. += span_notice("Ctrl-клик по маске в инвентаре, чтобы [glow_enabled ? "выключить" : "включить"] подсветку и анимацию.")
+
+/obj/item/clothing/mask/gas/syndicate/officer/CtrlClick(mob/user)
+	if(isturf(loc))
+		return ..()
+	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
+		return
+	var/atom/movable/holder = get_atom_on_turf(src, /mob)
+	if(holder != user && (ismob(holder) || !user.CanReach(src)))
+		return
+	glow_enabled = !glow_enabled
+	update_circuit()
+	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку маски."))
+	return TRUE
+
+/obj/item/clothing/mask/gas/syndicate/officer/ui_action_click(mob/user, action)
+	var/datum/action/item_action/polychromic/circuit/visor/picker = action
+	if(!istype(picker))
+		return ..()
+	if(!picker.choose_color(user))
+		return
+	visor_tint = picker.build_tint_matrix()
+	update_circuit()
+
+/obj/item/clothing/mask/gas/syndicate/officer/proc/update_circuit(refresh_slot = TRUE)
+	icon_state = current_skin ? unique_reskin[current_skin][RESKIN_ICON_STATE] : initial(icon_state)
+	if(!glow_enabled)
+		icon_state = "[icon_state]_off"
+	// Родитель при открытии маски добавляет _up в конец имени.
+	if(mask_adjusted)
+		icon_state = "[icon_state]_up"
+	update_icon(UPDATE_OVERLAYS)
+	update_action_buttons()
+	var/mob/holder = astype(loc, /mob)
+	if(holder?.is_holding(src))
+		holder.update_inv_hands()
+	else if(refresh_slot)
+		update_slot_icon()
+
+/obj/item/clothing/mask/gas/syndicate/officer/update_overlays()
+	. = ..()
+	if(visor_tint)
+		. += mutable_appearance(icon, icon_state, color = visor_tint)
+	if(!glow_enabled)
+		return
+	var/glow_state = visor_glow_state(icon_state)
+	if(icon_exists(icon, glow_state))
+		. += emissive_appearance(icon, glow_state, offset_spokesman = src)
+
+/obj/item/clothing/mask/gas/syndicate/officer/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	var/mutable_appearance/worn = .
+	if(!worn?.icon_state)
+		return
+	if(visor_tint)
+		worn.add_circuit_tint(visor_tint)
+	if(glow_enabled)
+		return with_worn_glow(worn, worn.icon, visor_glow_state(worn.icon_state), default_layer)
+
+/obj/item/clothing/mask/gas/syndicate/officer/proc/visor_glow_state(used_state)
+	// У обоих положений общий цикл блика. В паузах кадры свечения прозрачны.
+	return "[replacetext(used_state, "_up", "")]_emissive"
+
+/obj/item/clothing/mask/gas/syndicate/officer/adjustmask(mob/living/user)
+	. = ..()
+	if(!.)
+		return
+	// При закрытии родитель восстанавливает исходное состояние выбранного скина.
+	if(!glow_enabled && !mask_adjusted)
+		update_circuit()
+	else
+		update_icon(UPDATE_OVERLAYS)
+
+/obj/item/clothing/mask/gas/syndicate/officer/reskin_obj(mob/user)
+	. = ..()
+	update_circuit(refresh_slot = FALSE)
+
+// На лице плоскость обновляет блокер маски, в руках пересобираем вложенный блик.
+/obj/item/clothing/mask/gas/syndicate/officer/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || !glow_enabled)
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()

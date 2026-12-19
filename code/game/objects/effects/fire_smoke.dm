@@ -89,17 +89,15 @@
 	qdel(src)
 
 /obj/effect/abstract/fire_smoke_holder/proc/detach()
-	if(host && !QDELETED(host))
-		UnregisterSignal(host, COMSIG_PARENT_QDELETING)
-		host.vis_contents -= src
-	host = null
-	particles = null
 	qdel(src)
 
 /obj/effect/abstract/fire_smoke_holder/Destroy()
-	if(host && !QDELETED(host))
+	if(host)
 		UnregisterSignal(host, COMSIG_PARENT_QDELETING)
 		host.vis_contents -= src
+		if(host.fire_smoke_holder == src)
+			host.fire_smoke_holder = null
+	host = null
 	particles = null
 	return ..()
 

@@ -246,3 +246,4 @@
 	//for set_activity
 	var/activity = ""
 	var/tempflavor = "" // BLUEMOON ADD - перенос темпфлавора на хардкод (увы)
+	var/active_without_players = FALSE

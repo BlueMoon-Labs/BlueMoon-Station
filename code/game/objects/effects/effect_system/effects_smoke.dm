@@ -71,6 +71,9 @@
 	if(C)
 		C.smoke_delay = 0
 
+/obj/effect/particle_effect/smoke/proc/can_spread_to(turf/target)
+	return TRUE
+
 /obj/effect/particle_effect/smoke/proc/spread_smoke()
 	var/turf/t_loc = get_turf(src)
 	if(!t_loc)
@@ -78,7 +81,7 @@
 	var/list/newsmokes = list()
 	for(var/turf/T in t_loc.GetAtmosAdjacentTurfs())
 		var/obj/effect/particle_effect/smoke/foundsmoke = locate() in T //Don't spread smoke where there's already smoke!
-		if(foundsmoke)
+		if(foundsmoke || !can_spread_to(T))
 			continue
 		for(var/mob/living/L in T)
 			smoke_mob(L)

@@ -18,8 +18,8 @@
 	var/datum/weakref/mod_ref
 	var/atom/movable/screen/map_view/mod_hardlight/preview
 
-/datum/mod_hardlight_editor/New(obj/item/mod/control/mod)
-	mod_ref = WEAKREF(mod)
+/datum/mod_hardlight_editor/New(datum/source)
+	mod_ref = WEAKREF(source)
 	return ..()
 
 /datum/mod_hardlight_editor/Destroy()
@@ -28,12 +28,39 @@
 	mod_ref = null
 	return ..()
 
+/datum/mod_hardlight_editor/proc/get_hardlight_wearer()
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.wearer
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.get_sealed_wearer()
+
+/datum/mod_hardlight_editor/proc/get_hardlight_effect()
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.hardlight_effect
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.hardlight_effect
+
+/datum/mod_hardlight_editor/proc/apply_hardlight_style(new_color, effect_type)
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.set_hardlight_style(new_color, effect_type)
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.set_hardlight_style(new_color, effect_type)
+	return FALSE
+
 /datum/mod_hardlight_editor/ui_state(mob/user)
 	return GLOB.conscious_state
 
 /datum/mod_hardlight_editor/ui_status(mob/user, datum/ui_state/state)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	if(!mod?.wearer || user != mod.wearer)
+	if(user != get_hardlight_wearer() || !get_hardlight_effect())
 		return UI_CLOSE
 	return GLOB.conscious_state.can_use_topic(src, user)
 
@@ -42,11 +69,14 @@
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		var/obj/item/mod/control/mod = mod_ref.resolve()
+		var/mob/living/carbon/human/wearer = get_hardlight_wearer()
+		var/datum/overlay_effect/effect = get_hardlight_effect()
+		if(!wearer || !effect)
+			return
 		QDEL_NULL(preview)
 		preview = new()
 		preview.generate_view("mod_hardlight_[REF(src)]")
-		preview.snapshot(mod.wearer, mod.hardlight_effect)
+		preview.snapshot(wearer, effect)
 		ui = new(user, src, "MODHardlight", "Настройка hardlight")
 		ui.set_autoupdate(FALSE)
 		ui.open()
@@ -57,12 +87,11 @@
 	return ..()
 
 /datum/mod_hardlight_editor/ui_data(mob/user)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	return list("color" = mod?.hardlight_effect?.color, "effect" = "[mod?.hardlight_effect?.type]")
+	var/datum/overlay_effect/effect = get_hardlight_effect()
+	return list("color" = effect?.color, "effect" = "[effect?.type]")
 
 /datum/mod_hardlight_editor/ui_static_data(mob/user)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	if(!mod?.wearer || user != mod.wearer)
+	if(user != get_hardlight_wearer() || !get_hardlight_effect())
 		return list()
 	var/list/effects = list()
 	for(var/effect_type in typesof(/datum/overlay_effect))
@@ -72,17 +101,20 @@
 /datum/mod_hardlight_editor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..() || ui_status(usr) != UI_INTERACTIVE)
 		return FALSE
-	var/obj/item/mod/control/mod = mod_ref.resolve()
+	var/mob/living/carbon/human/wearer = get_hardlight_wearer()
+	if(!wearer)
+		return FALSE
 	switch(action)
 		if("apply")
-			return mod.set_hardlight_style(params["color"], text2path(params["effect"]))
+			return apply_hardlight_style(params["color"], text2path(params["effect"]))
 		if("preview")
-			preview?.update_preview(mod.wearer, params["color"], text2path(params["effect"]), params["direction"], params["zoom"])
+			preview?.update_preview(wearer, params["color"], text2path(params["effect"]), params["direction"], params["zoom"])
 	return FALSE
 
 /atom/movable/screen/map_view/mod_hardlight
 	name = "hardlight preview"
 	var/mutable_appearance/body
+	var/matrix/body_transform
 	var/list/base_overlays
 	var/list/sources
 	var/list/styles = list()
@@ -93,6 +125,7 @@
 
 /atom/movable/screen/map_view/mod_hardlight/Destroy()
 	body = null
+	body_transform = null
 	base_overlays = null
 	sources = null
 	styles = null
@@ -113,6 +146,7 @@
 /atom/movable/screen/map_view/mod_hardlight/proc/snapshot(mob/living/carbon/human/human, datum/overlay_effect/effect)
 	body = new()
 	body.appearance = human.appearance
+	body_transform = matrix(human.transform)
 	body.pixel_x = 0
 	body.pixel_y = 0
 	base_overlays = human.get_overlays_copy(list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
@@ -138,7 +172,7 @@
 
 /atom/movable/screen/map_view/mod_hardlight/proc/set_view(direction, zoom)
 	body.setDir(direction)
-	body.transform = matrix().Scale(zoom)
+	body.transform = matrix(body_transform).Scale(zoom)
 	overlays = list(body)
 
 /atom/movable/screen/map_view/mod_hardlight/proc/update_preview(mob/living/carbon/human/human, new_color, effect_type, direction, zoom)
@@ -158,6 +192,7 @@
 		body.overlays = base_overlays + colored
 		current_effect = effect_type
 		current_color = new_color
+	body_transform = matrix(human.transform)
 	set_view(direction, clamp(zoom, MOD_HARDLIGHT_PREVIEW_MIN_ZOOM, MOD_HARDLIGHT_PREVIEW_MAX_ZOOM))
 	return TRUE
 

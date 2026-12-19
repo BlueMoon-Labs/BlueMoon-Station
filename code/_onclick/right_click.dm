@@ -49,6 +49,8 @@
 		if(W)
 			return W.rightclick_melee_attack_chain(src, A, params)
 		else
+			if(try_disconnect_neural_law_upload(src, A))
+				return
 			if(!AltUnarmedAttack(A, TRUE))
 				. = UnarmedAttack(A, TRUE, a_intent)
 				if(!(. & NO_AUTO_CLICKDELAY_HANDLING) && ismob(A))

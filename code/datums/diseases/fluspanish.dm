@@ -2,7 +2,7 @@
 	name = "Spanish inquisition Flu"
 	max_stages = 3
 	spread_text = "Воздушно-капельный"
-	cure_text = "Спейсациллин и антитела к обычному гриппу"
+	cure_text = "Spaceacillin & Anti-bodies to the common flu"
 	cures = list(/datum/reagent/medicine/spaceacillin)
 	cure_chance = 10
 	agent = "1nqu1s1t10n flu virion"

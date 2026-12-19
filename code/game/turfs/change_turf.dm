@@ -186,6 +186,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 					old_liquids.remove_turf(src)
 				else
 					qdel(old_liquids, TRUE)
+	W.update_liquid_immersion()
 
 	// dynamic_lumcount переносится безусловно (не только при SSlighting.initialized):
 	// оверлейный свет живёт поверх корнер-системы и может гореть до её инициализации.

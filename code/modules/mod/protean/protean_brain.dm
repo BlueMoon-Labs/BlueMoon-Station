@@ -20,8 +20,10 @@
 	var/transform_animation = 1.2 SECONDS
 	var/rebuild_time = 30 SECONDS
 	var/rebuilding = FALSE
+	var/rebuild_cycle = 0
 
 	var/revive_timer_id
+	var/revive_check_timer_id
 
 	var/retreat_timer_id
 
@@ -34,6 +36,7 @@
 	end_transform()
 	set_transform_traits(FALSE)
 	deltimer(revive_timer_id)
+	deltimer(revive_check_timer_id)
 	deltimer(retreat_timer_id)
 	limb_cache = null
 	return ..()
@@ -47,6 +50,7 @@
 		return
 	receiver.SetStun(0)
 	RegisterSignal(receiver, COMSIG_LIVING_DEATH, PROC_REF(on_owner_death))
+	RegisterSignal(receiver, COMSIG_LIVING_REVIVE, PROC_REF(on_owner_revive))
 	RegisterSignal(receiver, COMSIG_MOVABLE_MOVED, PROC_REF(on_owner_moved))
 	RegisterSignal(receiver, COMSIG_PROTEAN_LIMB_ATTACHED, PROC_REF(on_limb_attached))
 	RegisterSignal(receiver, COMSIG_MOB_GHOSTIZE, PROC_REF(on_owner_dnr))
@@ -70,8 +74,10 @@
 	if(istype(brain_owner?.loc, /obj/item/mod/control/pre_equipped/protean))
 		UnregisterSignal(brain_owner.loc, COMSIG_MOVABLE_MOVED)
 	deltimer(revive_timer_id)
+	deltimer(revive_check_timer_id)
 	deltimer(retreat_timer_id)
 	revive_timer_id = null
+	revive_check_timer_id = null
 	retreat_timer_id = null
 	. = ..()
 	if(!brain_owner)
@@ -80,7 +86,7 @@
 		brain_owner.remote_control = null
 	if(isprotean(brain_owner) && !QDELING(brain_owner) && !special)
 		brain_owner.Stun(INFINITY, ignore_canstun = TRUE)
-	UnregisterSignal(brain_owner, list(COMSIG_LIVING_DEATH, COMSIG_MOVABLE_MOVED, COMSIG_PROTEAN_LIMB_ATTACHED, COMSIG_MOB_GHOSTIZE))
+	UnregisterSignal(brain_owner, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_REVIVE, COMSIG_MOVABLE_MOVED, COMSIG_PROTEAN_LIMB_ATTACHED, COMSIG_MOB_GHOSTIZE))
 
 /obj/item/organ/brain/protean/proc/on_owner_dnr(mob/living/source, can_reenter)
 	SIGNAL_HANDLER
@@ -118,6 +124,25 @@
 		var/list/value = limb.vars[visual_var]
 		data[visual_var] = islist(value) ? value.Copy() : value
 	return data
+
+// Обычный revive (дефибриллятор, админское оживление) не знает про кастомный флаг dead.
+// Сигнал приходит до проверки успеха: откладываем сброс на следующий тик, чтобы неудачная
+// попытка (например, Revival при здоровье ниже -100) не делала мозг «живым» у мёртвого тела.
+/obj/item/organ/brain/protean/proc/on_owner_revive(mob/living/source)
+	SIGNAL_HANDLER
+	if(!dead || revive_check_timer_id)
+		return
+	revive_check_timer_id = addtimer(CALLBACK(src, PROC_REF(finish_owner_revive), source), 0, TIMER_STOPPABLE)
+
+/obj/item/organ/brain/protean/proc/finish_owner_revive(mob/living/source)
+	revive_check_timer_id = null
+	if(QDELETED(src) || QDELETED(source) || source != owner || !dead || source.stat == DEAD)
+		return
+	dead = FALSE
+	deltimer(revive_timer_id)
+	revive_timer_id = null
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	suit?.set_distress_signal(FALSE)
 
 /obj/item/organ/brain/protean/proc/on_owner_death(mob/living/source, gibbed)
 	SIGNAL_HANDLER
@@ -238,6 +263,7 @@
 	body.Stun(INFINITY, ignore_canstun = TRUE)
 	set_transform_traits(TRUE)
 	body.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
+	suit.retract_parts()
 	suit.drop_suit()
 	body.forceMove(suit)
 	sleep(transform_animation)
@@ -292,6 +318,10 @@
 	if(dead || body.loc != suit || !get_turf(suit))
 		end_transform(cycle)
 		return FALSE
+	// Части костюма убираем синхронно ДО дропа с носителя: отложенный
+	// conceal из dropped() зависит от wearer, который к тому моменту уже
+	// обнулён, и развёрнутые части остаются на бывшем носителе.
+	suit.retract_parts()
 	suit.drop_suit()
 	var/datum/component/storage/storage = suit.loc?.GetComponent(/datum/component/storage)
 	storage?.remove_from_storage(suit, get_turf(suit))
@@ -328,24 +358,50 @@
 	if(!istype(stomach) || stomach.metal < PROTEAN_REBUILD_COST)
 		to_chat(body, span_warning("Not enough metal to heal body!"))
 		return FALSE
+	if(!has_repairable_damage(body))
+		to_chat(body, span_notice("Your body does not need repairs."))
+		return FALSE
 	rebuilding = TRUE
+	rebuild_cycle++
+	var/rebuild_id = rebuild_cycle
 	var/cycle = transform_cycle
 	var/ready = do_after(body, rebuild_time, suit, IGNORE_INCAPACITATED, progress_loc = body)
+	if(rebuild_id == rebuild_cycle)
+		rebuilding = FALSE
 	if(cycle != transform_cycle)
 		return FALSE
-	rebuilding = FALSE
 	if(!ready || QDELETED(src) || owner != body || QDELETED(suit) || get_protean_modsuit(body) != suit || body.loc != suit || dead)
 		return FALSE
 	if(QDELETED(stomach) || body.getorganslot(ORGAN_SLOT_STOMACH) != stomach || stomach.metal < PROTEAN_REBUILD_COST)
+		return FALSE
+	if(!has_repairable_damage(body))
 		return FALSE
 	stomach.metal -= PROTEAN_REBUILD_COST
 	rebuild_limbs(body)
 	rebuild_organs(body)
 	return TRUE
 
+/obj/item/organ/brain/protean/proc/has_repairable_damage(mob/living/carbon/body)
+	for(var/obj/item/bodypart/limb as anything in body.bodyparts)
+		if(limb.brute_dam > 0 || limb.burn_dam > 0 || limb.stamina_dam > 0)
+			return TRUE
+	for(var/zone in limb_cache)
+		if(!body.get_bodypart(zone))
+			return TRUE
+	var/static/list/organ_types = list(
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes/protean,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/cybernetic/protean,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears/protean,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver/protean)
+	for(var/organ_slot in organ_types)
+		var/obj/item/organ/organ = body.getorganslot(organ_slot)
+		if(!organ || organ.damage > 0 || !istype(organ, organ_types[organ_slot]))
+			return TRUE
+	return FALSE
+
 /obj/item/organ/brain/protean/proc/rebuild_limbs(mob/living/carbon/body)
 	for(var/obj/item/bodypart/existing as anything in body.bodyparts)
-		existing.heal_damage(existing.brute_dam, existing.burn_dam)
+		existing.heal_damage(existing.brute_dam, existing.burn_dam, existing.stamina_dam)
 	for(var/zone in limb_cache)
 		if(body.get_bodypart(zone))
 			continue
@@ -373,12 +429,15 @@
 		ORGAN_SLOT_LIVER = /obj/item/organ/liver/protean)
 	for(var/slot in organ_types)
 		var/obj/item/organ/organ = body.getorganslot(slot)
+		var/organ_type = organ_types[slot]
+		if(organ && !istype(organ, organ_type))
+			organ.Remove(TRUE)
+			qdel(organ)
+			organ = null
 		if(!organ)
-			var/organ_type = organ_types[slot]
 			organ = new organ_type()
 			organ.Insert(body, special = TRUE)
-			continue
-		if(organ.organ_flags & ORGAN_NANOMACHINE)
+		else
 			organ.setOrganDamage(0)
 
 /obj/item/organ/brain/protean/proc/revive()

@@ -485,6 +485,14 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	for(var/datum/brain_trauma/trauma as anything in get_traumas())
 		trauma.mark_heard_text(hearing_args)
 
+// Радиус, в котором слушателю доступны и полный текст шёпота, и его озвучка.
+/proc/clear_whisper_range(atom/movable/listener, message_range)
+	if(ishuman(listener))
+		var/mob/living/carbon/human/human = listener
+		if(human.dna?.species?.id == SPECIES_TESHARI)
+			return message_range + TESHARI_WHISPER_BONUS
+	return message_range
+
 /mob/living/send_speech(message, message_range = 6, obj/source = src, bubble_type = bubble_icon, list/spans, datum/language/message_language=null, message_mode)
 	SEND_SIGNAL(src, COMSIG_LIVING_SEND_SPEECH, message, message_range, source, bubble_type, spans, message_language, message_mode)
 	var/static/list/eavesdropping_modes = list(MODE_WHISPER = TRUE, MODE_WHISPER_CRIT = TRUE)
@@ -501,7 +509,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	// ТЕШАРИ - улучшенный слух (слышат шёпот на +2 клетки дальше)
 	if(eavesdropping_modes[message_mode] && !is_visual)
-		for(var/mob/living/carbon/human/H in range(message_range + eavesdrop_range + 2, source))
+		for(var/mob/living/carbon/human/H in range(message_range + eavesdrop_range + TESHARI_WHISPER_BONUS, source))
 			if(H in listening)
 				continue
 			if(!H.client)
@@ -559,22 +567,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 					Сейчас если написать предложение и воткнуть звездочку, оно сломается, к счастью косметически.
 				*/
 
-		// ПАТЧ ТЕШАРИ - проверяем дистанцию для чёткого слуха
-		var/is_teshari_listener = FALSE
-		if(ishuman(AM))
-			var/mob/living/carbon/human/H = AM
-			if(H.dna?.species?.id == SPECIES_TESHARI)
-				is_teshari_listener = TRUE
-
-		var/actual_dist = get_dist(source, AM)
-		var/should_hear_clearly = (actual_dist <= message_range)
-
-		// Тешари слышат шёпот ЧЁТКО на дистанции до 3 клеток (1 + 2 бонус)
-		if(is_teshari_listener && eavesdropping_modes[message_mode])
-			if(actual_dist <= (message_range + 2)) // 1 + 2 = 3 клетки чёткого слуха
-				should_hear_clearly = TRUE
-
-		if(eavesdrop_range && !should_hear_clearly && !(the_dead[AM]))
+		if(eavesdrop_range && !the_dead[AM] && get_dist(source, AM) > clear_whisper_range(AM, message_range))
 			AM.Hear(eavesrendered, src, message_language, eavesdropping, null, spans, message_mode, source)
 		else
 			AM.Hear(rendered, src, message_language, message, null, spans, message_mode, source)
@@ -623,7 +616,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		for(var/i in 1 to barks)
 			if(total_delay > BARK_MAX_TIME)
 				break
-			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, bark), listening, (message_range * (is_yell ? 4 : 1)), (vocal_volume * (is_yell ? 1.5 : 1)), BARK_DO_VARY(vocal_pitch, vocal_pitch_range), vocal_current_bark), total_delay)
+			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, bark), listening, (message_range * (is_yell ? BARK_YELL_RANGE_MULTIPLIER : 1)), (vocal_volume * (is_yell ? BARK_YELL_VOLUME_MULTIPLIER : 1)), BARK_DO_VARY(vocal_pitch, vocal_pitch_range), vocal_current_bark), total_delay)
 			total_delay += rand(DS2TICKS(vocal_speed / BARK_SPEED_BASELINE), DS2TICKS(vocal_speed / BARK_SPEED_BASELINE) + DS2TICKS((vocal_speed / BARK_SPEED_BASELINE) * (is_yell ? 0.5 : 1))) TICKS
 
 

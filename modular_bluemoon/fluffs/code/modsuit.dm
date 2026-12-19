@@ -77,6 +77,8 @@
 	return TRUE
 
 /obj/item/modsuit_modkit/armolex/proc/check_armor(obj/item/mod/control/modsuit, obj/item/mod/module/armor/plate, list/planned, mob/user)
+	if(!istype(plate, /obj/item/mod/module/armor))
+		return FALSE
 	if(!modsuit.check_compatible_theme_with_armor(user) || (locate(/obj/item/mod/module/stealth/wraith) in planned))
 		return FALSE
 	var/count = 0
@@ -301,17 +303,17 @@
 #undef ARMOLEX_HUD_TITLE
 #undef ARMOLEX_HUD_CHARGE
 
-/obj/item/mod/control/pre_equipped/mining/anomalous_archeotech
+/obj/item/mod/control/pre_equipped/research/anomalous_archeotech
 	desc = "Высокотехнологичный MOD костюм, который встраивается напрямую в тело, невидимое энергетическое поле, защищает владельца от давления извне. \
 	Управление происходит через специальный интерфейс мозг компьютер, который подключается не инвазивно. \
 	Встроенные ядра аномалий, обеспечивают стабильность работы и работу энергетического поля"
 	alternate_worn_layer = BACK_LAYER
-	theme = /datum/mod_theme/cargo_default/mining/anomalous_archeotech
+	theme = /datum/mod_theme/research/anomalous_archeotech
 
 /obj/item/mod/construction/armor/anomalous_archeotech
-	theme = /datum/mod_theme/cargo_default/mining/anomalous_archeotech
+	theme = /datum/mod_theme/research/anomalous_archeotech
 
-/datum/mod_theme/cargo_default/mining/anomalous_archeotech
+/datum/mod_theme/research/anomalous_archeotech
 	name = "anomalous archeotech"
 	default_skin = "anom_arch"
 	ui_theme = "hackerman"
