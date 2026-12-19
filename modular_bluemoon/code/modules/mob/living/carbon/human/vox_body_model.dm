@@ -7,6 +7,26 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 	"Paradise" = 'modular_bluemoon/icons/mob/human/vox_model_paradise.dmi',
 ))
 
+// Bluemoon ADD: запечённые палитры r_vox* из SS220 Paradise (470d7ffd2a, CC BY-SA 3.0).
+GLOBAL_LIST_INIT(vox_paradise_skin_tones, list(
+	VOX_PARADISE_SKIN_TONE_DEFAULT = list("label" = "Зелёный (по умолчанию)", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise.dmi'),
+	"dark_green" = list("label" = "Тёмно-зелёный", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise_dark_green.dmi'),
+	"brown" = list("label" = "Коричневый", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise_brown.dmi'),
+	"grey" = list("label" = "Серый", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise_grey.dmi'),
+	"emerald" = list("label" = "Изумрудный", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise_emerald.dmi'),
+	"azure" = list("label" = "Лазурный", "icon" = 'modular_bluemoon/icons/mob/human/vox_model_paradise_azure.dmi'),
+))
+
+/proc/resolve_vox_paradise_skin_tone(tone) // Bluemoon ADD
+	return (istext(tone) && (tone in GLOB.vox_paradise_skin_tones)) ? tone : VOX_PARADISE_SKIN_TONE_DEFAULT
+
+/proc/get_vox_paradise_skin_tone_options() // Bluemoon ADD
+	var/list/options = list()
+	for(var/tone in GLOB.vox_paradise_skin_tones)
+		var/list/palette = GLOB.vox_paradise_skin_tones[tone]
+		options[tone] = palette["label"]
+	return options
+
 /proc/resolve_vox_body_model(model)
 	if(istext(model) && (model in GLOB.vox_body_models))
 		return model
@@ -15,8 +35,17 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 /proc/can_dye_vox_body(datum/species/species, model) // Bluemoon ADD
 	return istype(species, /datum/species/mammal/vox) && (resolve_vox_body_model(model) in list("BlueMoon", "Paradise"))
 
+/proc/can_dye_vox_tail(datum/species/species) // Bluemoon ADD
+	return istype(species, /datum/species/mammal/vox)
+
+/proc/can_choose_vox_paradise_skin_tone(datum/species/species, model) // Bluemoon ADD
+	return istype(species, /datum/species/mammal/vox) && resolve_vox_body_model(model) == "Paradise"
+
 /proc/sanitize_vox_body_color(raw_color) // Bluemoon ADD
 	return uppertext(sanitize_hexcolor(raw_color, 6, FALSE, VOX_BODY_COLOR_DEFAULT))
+
+/proc/sanitize_vox_tail_color(raw_color) // Bluemoon ADD
+	return uppertext(sanitize_hexcolor(raw_color, 6, FALSE, VOX_TAIL_COLOR_DEFAULT))
 
 /proc/get_vox_body_color(list/features) // Bluemoon ADD
 	return sanitize_vox_body_color(features?["vox_body_color"])
@@ -25,7 +54,7 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 	var/color = get_vox_body_color(features)
 	return color == VOX_BODY_COLOR_DEFAULT ? null : color
 
-/proc/get_vox_body_natural_color(list/features) // Bluemoon ADD: Brightest scale colour of each baked model.
+/proc/get_vox_body_natural_color(list/features) // Bluemoon ADD: Самый светлый цвет чешуи каждой запечённой модели.
 	switch(resolve_vox_body_model(features?["vox_body_model"]))
 		if("Paradise")
 			return "808D11"
@@ -33,7 +62,7 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 			return "87B367"
 	return VOX_BODY_COLOR_DEFAULT
 
-/// Removed baked Paradise presets are migrated to equivalent scale colours.
+// Удалённые запечённые оттенки Paradise переносятся в эквивалентные цвета чешуи.
 /proc/get_legacy_vox_paradise_tone_color(tone) // Bluemoon ADD
 	switch(tone)
 		if("dark_green")
@@ -48,18 +77,23 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 			return "1F5B55"
 	return null
 
-/// Native Vox tails reuse the scale colour; advanced coloring can override the tail separately.
-/proc/get_vox_tail_color(list/features, advanced_color_system) // Bluemoon ADD
-	if(advanced_color_system)
-		var/tail_color = features?["tail_primary"]
-		if(istext(tail_color) && tail_color != "FFFFFF" && tail_color != "F8F8F8")
-			var/sanitized = uppertext(sanitize_hexcolor(tail_color, 6, FALSE, VOX_BODY_COLOR_DEFAULT))
-			if(sanitized != "FFFFFF" && sanitized != "F8F8F8")
-				return sanitized
+/proc/get_vox_body_display_color(list/features) // Bluemoon ADD: Показывать естественный цвет текущей модели, пока не выбран свой оттенок.
 	var/color = get_vox_body_color(features)
-	if(color == VOX_BODY_COLOR_DEFAULT)
-		return get_vox_body_natural_color(features)
-	return color
+	return color == VOX_BODY_COLOR_DEFAULT ? get_vox_body_natural_color(features) : color
+
+// У хвоста вокса свой цвет, независимый от оперения тела. В старых сохранениях мог быть только tail_primary.
+/proc/get_vox_tail_color(list/features, advanced_color_system) // Bluemoon ADD
+	if(features && ("vox_tail_color" in features))
+		var/sanitized = sanitize_vox_tail_color(features["vox_tail_color"])
+		if(sanitized != VOX_TAIL_COLOR_DEFAULT)
+			return sanitized
+	else
+		var/legacy_color = features?["tail_primary"]
+		if(istext(legacy_color) && legacy_color != "FFFFFF" && legacy_color != "F8F8F8")
+			var/sanitized = sanitize_vox_tail_color(legacy_color)
+			if(sanitized != VOX_TAIL_COLOR_DEFAULT)
+				return sanitized
+	return get_vox_body_natural_color(features)
 
 /obj/item/bodypart/proc/get_vox_body_tint_icon() // Bluemoon ADD
 	return is_paradise_vox_body_model_icon(base_bp_icon) ? 'modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi' : 'modular_bluemoon/icons/mob/human/vox_body_tint.dmi'
@@ -82,10 +116,23 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 /proc/get_vox_body_model_icon(mob/living/carbon/character)
 	if(!isvox(character))
 		return null
-	return GLOB.vox_body_models[resolve_vox_body_model(character.dna.features["vox_body_model"])]
+	var/model = resolve_vox_body_model(character.dna.features["vox_body_model"])
+	if(model == "Paradise") // Bluemoon ADD
+		var/tone = resolve_vox_paradise_skin_tone(character.dna.features["vox_paradise_skin_tone"])
+		var/list/palette = GLOB.vox_paradise_skin_tones[tone]
+		return palette["icon"]
+	return GLOB.vox_body_models[model]
 
 /proc/is_paradise_vox_body_model_icon(icon_file) // Bluemoon ADD
-	return icon_file && icon_file == GLOB.vox_body_models["Paradise"]
+	if(!icon_file)
+		return FALSE
+	var/static/list/paradise_icons
+	if(!paradise_icons)
+		paradise_icons = list()
+		for(var/tone in GLOB.vox_paradise_skin_tones)
+			var/list/palette = GLOB.vox_paradise_skin_tones[tone]
+			paradise_icons += palette["icon"]
+	return icon_file in paradise_icons
 
 /proc/is_vox_body_model_icon(icon_file)
 	return icon_file && (icon_file == GLOB.vox_body_models["Bubber Station"] || is_paradise_vox_body_model_icon(icon_file)) // Bluemoon EDIT
@@ -119,7 +166,7 @@ GLOBAL_LIST_INIT(vox_body_models, list(
 	if(mark.icon != 'modular_bluemoon/icons/mob/body_markings/vox.dmi')
 		return
 	if(is_vox_body_model_icon(model_icon))
-		// Paradise has its own fitted marking sheet.
+		// Все оттенки Paradise имеют одинаковый силуэт и используют исходный лист маркингов.
 		mark.icon = is_paradise_vox_body_model_icon(model_icon) ? GLOB.vox_body_models["Paradise"] : model_icon // Bluemoon EDIT
 		mark.icon_state = "mark_[mark.icon_state]"
 	else if(chest)

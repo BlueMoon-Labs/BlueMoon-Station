@@ -148,22 +148,29 @@
 	var/list/features = list(
 		"vox_body_model" = "Paradise",
 		"vox_body_color" = VOX_BODY_COLOR_DEFAULT,
+		"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT,
 	)
 	TEST_ASSERT(can_dye_vox_body(species, "Paradise"), "Модель Paradise окрашивается цветом чешуи.")
 	TEST_ASSERT(can_dye_vox_body(species, "BlueMoon"), "Модель BlueMoon сохраняет окраску цветом чешуи.")
 	TEST_ASSERT(!can_dye_vox_body(species, "Bubber Station"), "У модели Bubber остаётся запечённая палитра.")
+	TEST_ASSERT(can_dye_vox_tail(species), "Хвост вокса перекрашивается независимо от модели тела.")
 	TEST_ASSERT_NULL(get_vox_body_dye(features), "Цвет по умолчанию оставляет оригинальную палитру Paradise.")
 	TEST_ASSERT("vox_chest_m" in icon_states('modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi'), "У маски Paradise есть состояния тела.")
 	TEST_ASSERT("vox_digitigrade_1_l_leg_behind" in icon_states('modular_bluemoon/icons/mob/human/vox_model_paradise_tint.dmi'), "У маски Paradise есть состояния ног.")
-	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "808D11", "Хвост Paradise по умолчанию совпадает с естественной окраской тела.")
+	TEST_ASSERT_EQUAL(get_vox_body_display_color(features), "808D11", "Поле чешуи показывает естественный цвет модели Paradise.")
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "808D11", "Хвост Paradise по умолчанию совпадает с естественной окраской модели.")
 	features["vox_body_color"] = "C94A6E"
 	TEST_ASSERT_EQUAL(get_vox_body_dye(features), "C94A6E", "Пользовательский цвет уходит в краситель чешуи.")
-	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "C94A6E", "Хвост следует пользовательскому цвету чешуи.")
-	features["tail_primary"] = "112233"
-	TEST_ASSERT_EQUAL(get_vox_tail_color(features, TRUE), "112233", "Продвинутая раскраска задаёт хвосту отдельный цвет.")
-	features["vox_body_model"] = "BlueMoon"
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "808D11", "Цвет чешуи не перекрашивает хвост.")
+	features["vox_tail_color"] = "112233"
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "112233", "Хвост перекрашивается своим цветом без продвинутой раскраски.")
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, TRUE), "112233", "Продвинутая раскраска использует тот же цвет хвоста.")
 	features["vox_body_color"] = VOX_BODY_COLOR_DEFAULT
-	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), VOX_BODY_COLOR_DEFAULT, "Хвост BlueMoon по умолчанию совпадает с естественной окраской тела.")
+	features["vox_body_model"] = "BlueMoon"
+	TEST_ASSERT_EQUAL(get_vox_body_display_color(features), VOX_BODY_COLOR_DEFAULT, "Поле чешуи показывает естественный цвет BlueMoon.")
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), "112233", "Хвост остаётся своего цвета при смене модели и чешуи.")
+	features["vox_tail_color"] = VOX_TAIL_COLOR_DEFAULT
+	TEST_ASSERT_EQUAL(get_vox_tail_color(features, FALSE), VOX_BODY_COLOR_DEFAULT, "Сброс цвета возвращает естественную окраску хвоста.")
 
 	var/datum/sprite_accessory/tails/mam_tails/vox/resting_tail = GLOB.mam_tails_list["Vox"]
 	var/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/animated_tail = GLOB.mam_tails_animated_list["Vox"]

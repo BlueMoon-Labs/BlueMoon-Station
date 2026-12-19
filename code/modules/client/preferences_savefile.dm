@@ -1864,6 +1864,8 @@ GLOBAL_VAR(player_save_migration_timer)
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
+"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
@@ -1908,8 +1910,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	READ_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD: Retain the old save key for existing Vox selections.
 	READ_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
-	var/legacy_vox_paradise_tone
-	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", legacy_vox_paradise_tone) // Bluemoon legacy: migrated to vox_body_color below.
+	var/saved_vox_tail_color = PLAYER_SAVE_VALUE(S, document, "feature_vox_tail_color") // Bluemoon ADD
+	var/had_saved_vox_tail_color = !isnull(saved_vox_tail_color) && saved_vox_tail_color != ""
+	if(had_saved_vox_tail_color)
+		READ_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"])
+	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	READ_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
@@ -2372,10 +2377,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["body_model"] = sanitize_gender(features["body_model"], FALSE, FALSE, gender == FEMALE ? FEMALE : MALE)
 	features["vox_body_model"] = resolve_vox_body_model(features["vox_body_model"]) // Bluemoon ADD
 	features["vox_body_color"] = sanitize_vox_body_color(features["vox_body_color"]) // Bluemoon ADD
-	if(features["vox_body_model"] == "Paradise" && features["vox_body_color"] == VOX_BODY_COLOR_DEFAULT) // Bluemoon ADD: Keep the look of old baked Paradise presets.
-		var/legacy_vox_color = get_legacy_vox_paradise_tone_color(legacy_vox_paradise_tone)
-		if(legacy_vox_color)
-			features["vox_body_color"] = legacy_vox_color
+	features["vox_tail_color"] = sanitize_vox_tail_color(features["vox_tail_color"]) // Bluemoon ADD
+	features["vox_paradise_skin_tone"] = resolve_vox_paradise_skin_tone(features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	if(!real_name)
 		real_name = random_unique_name(gender)
 	custom_species = reject_bad_name(custom_species, TRUE)
@@ -2607,6 +2610,21 @@ GLOBAL_VAR(player_save_migration_timer)
 						READ_PLAYER_SAVE(S, document, "feature_[secondary_string]", features[secondary_string])
 					if(PLAYER_SAVE_VALUE(S, document, "feature_[tertiary_string]"))
 						READ_PLAYER_SAVE(S, document, "feature_[tertiary_string]", features[tertiary_string])
+
+	// Bluemoon ADD: старые хвосты вокса следовали цвету чешуи или продвинутой раскраске; сохраняем окрас после выделения отдельного цвета хвоста.
+	if(istype(pref_species, /datum/species/mammal/vox) && !had_saved_vox_tail_color)
+		var/legacy_tail_color
+		if(features["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+			var/advanced_tail = features["tail_primary"]
+			if(istext(advanced_tail) && advanced_tail != "FFFFFF" && advanced_tail != "F8F8F8")
+				legacy_tail_color = sanitize_vox_tail_color(advanced_tail)
+		if(!legacy_tail_color)
+			var/legacy_body_color = get_vox_body_color(features)
+			if(legacy_body_color != VOX_BODY_COLOR_DEFAULT)
+				legacy_tail_color = legacy_body_color
+		if(legacy_tail_color)
+			features["vox_tail_color"] = legacy_tail_color
+		features -= "tail_primary"
 
 	persistent_scars = sanitize_integer(persistent_scars)
 	scars_list["1"] = sanitize_text(scars_list["1"])
@@ -2924,6 +2942,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	WRITE_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])

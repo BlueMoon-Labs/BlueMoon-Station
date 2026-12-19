@@ -829,7 +829,7 @@
 				var/model_icon = get_vox_body_model_icon(H)
 				if(model_icon)
 					base_bp_icon = model_icon
-				if(isvox(H) && can_dye_vox_body(H.dna.species, H.dna.features["vox_body_model"])) // Bluemoon ADD: BlueMoon and Paradise share the scale dye.
+				if(isvox(H) && can_dye_vox_body(H.dna.species, H.dna.features["vox_body_model"])) // Bluemoon ADD: BlueMoon и Paradise используют общий краситель чешуи.
 					vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)

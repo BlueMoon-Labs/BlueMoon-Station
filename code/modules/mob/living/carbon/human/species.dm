@@ -1162,7 +1162,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/tertiary_string = advanced_color_system ? "[mutant_string]_tertiary" : "mcolor3"
 			//failsafe: if there's no value for any of these, set it to white
 			if(!H.dna.features[primary_string])
-				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Vox tails inherit the scale color by default.
+				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют отдельный цвет хвоста.
 					H.dna.features[primary_string] = get_vox_tail_color(H.dna.features, FALSE)
 				else
 					H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
@@ -1179,7 +1179,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						if(MUTCOLORS)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
-							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Vox tails follow the scale dye and per-tail advanced color.
+							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют свой цвет, независимый от красителя тела.
 								accessory_overlay.color = "#[get_vox_tail_color(H.dna.features, advanced_color_system)]"
 							else
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"

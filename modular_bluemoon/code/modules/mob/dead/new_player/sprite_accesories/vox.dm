@@ -39,7 +39,7 @@
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
 	gender_specific = TRUE
-	color_src = MUTCOLORS // Bluemoon EDIT: Grayscale tail follows the scale dye (or the advanced per-tail color).
+	color_src = MUTCOLORS // Bluemoon EDIT: Серый хвост следует цвету хвоста (или продвинутой раскраске).
 	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER) // Bluemoon EDIT: Show the resting tail above the body when facing north.
@@ -48,7 +48,7 @@
 	name = "Vox"
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
-	color_src = MUTCOLORS // Bluemoon EDIT: Animated tail is tinted with the same color as the resting one.
+	color_src = MUTCOLORS // Bluemoon EDIT: Анимация хвоста окрашивается тем же цветом, что и неподвижный хвост.
 	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 
@@ -60,14 +60,14 @@
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
 	gender_specific = FALSE
-	color_src = MUTCOLORS // Bluemoon EDIT: The classic Bubber sheet is grayscale and follows the scale dye.
+	color_src = MUTCOLORS // Bluemoon EDIT: Классический лист Bubber серый и следует цвету хвоста.
 	do_colouration = TRUE
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
-	color_src = NONE // Bluemoon ADD: Primalis variants keep their baked palettes.
+	color_src = NONE // Bluemoon ADD: Варианты Primalis сохраняют запечённые палитры.
 
 /datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/albino
 	name = "Vox Primalis Albino Tail"
@@ -89,13 +89,13 @@
 	name = "Vox (Bubber)"
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
-	color_src = MUTCOLORS // Bluemoon EDIT: Matches the resting Bubber tail.
+	color_src = MUTCOLORS // Bluemoon EDIT: Совпадает с неподвижным хвостом Bubber.
 	do_colouration = TRUE
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
-	color_src = NONE // Bluemoon ADD: Primalis variants keep their baked palettes.
+	color_src = NONE // Bluemoon ADD: Варианты Primalis сохраняют запечённые палитры.
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/albino
 	name = "Vox Primalis Albino Tail"
