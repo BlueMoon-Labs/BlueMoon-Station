@@ -485,7 +485,8 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 			var/obj/machinery/firealarm/alarm = source
 			if(alarm.triggered)
 				alarm.triggered = FALSE
-				triggered_firealarms -= 1
+				triggered_firealarms = max(0, triggered_firealarms - 1)
+				alarm.update_icon()
 		if(triggered_firealarms > 0)
 			should_reset_alarms = FALSE
 		should_reset_alarms = should_reset_alarms & power_environ //No resetting if there's no power

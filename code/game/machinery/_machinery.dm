@@ -251,6 +251,14 @@ Class Procs:
 	if(power_change_area == old_area)
 		register_power_change_area(null)
 
+/obj/machinery/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	. = ..()
+	if(!.)
+		return
+	var/area/current_area = get_area(src)
+	if(current_area && current_area != power_change_area)
+		on_enter_area(src, current_area)
+
 ///Signal wrapper: power_change() returns TRUE on a state flip, which must not leak into the signal's return bitfield.
 ///APC щёлкает каналами по одному, а сигнал слышит вся область: машина, которой щелчок ничего не меняет, его пропускает.
 /obj/machinery/proc/on_area_power_change(datum/source)

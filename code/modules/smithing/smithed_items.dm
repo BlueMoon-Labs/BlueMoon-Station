@@ -100,6 +100,30 @@
 /obj/item/smithing/proc/startfinish()
 	dofinish()
 
+GLOBAL_LIST_INIT(smithing_material_damage, list(
+	/datum/material/iron = 0.9,
+	/datum/material/bone = 1.05,
+	/datum/material/diamond = 1.2,
+	/datum/material/uranium = 1.0,
+	/datum/material/plasma = 0.7,
+	/datum/material/gold = 1.0,
+	/datum/material/silver = 1.0,
+	/datum/material/bananium = 0.5,
+	/datum/material/titanium = 1.1,
+	/datum/material/adamantine = 1.3,
+	/datum/material/runedmetal = 1.2,
+	/datum/material/bronze = 1.1,
+	/datum/material/brass = 1.3,
+))
+
+/proc/smithing_material_damage_mult(material)
+	if(istype(material, /datum/material))
+		var/datum/material/mat = material
+		return GLOB.smithing_material_damage[mat.type] || mat.strength_modifier || 1
+	if(ispath(material, /datum/material))
+		return GLOB.smithing_material_damage[material] || 1
+	return 1
+
 /obj/item/smithing/proc/dofinish()
 	var/qualname
 	switch(quality)
@@ -122,7 +146,42 @@
 		if(0 to 3.5)
 			qualname = "above-average"
 	var/datum/material/mat = custom_materials[1]
+	var/pre_material_force = finalitem.force
+	var/pre_material_throwforce = finalitem.throwforce
+	var/pre_material_ap = finalitem.armour_penetration
 	finalitem.set_custom_materials(custom_materials)
+	var/damage_mult = min(smithing_material_damage_mult(mat), 1.1)
+	var/anvil_penalty = 0.8
+	if(pre_material_force > 0)
+		finalitem.force = clamp(round(pre_material_force * damage_mult * anvil_penalty), 1, 20)
+	if(pre_material_throwforce > 0)
+		finalitem.throwforce = clamp(round(pre_material_throwforce * damage_mult * anvil_penalty), 1, 16)
+	if(pre_material_ap > 0)
+		finalitem.armour_penetration = clamp(round(pre_material_ap * anvil_penalty), 0, 14)
+	if(istype(finalitem, /obj/item/melee/smith/twohand))
+		var/obj/item/melee/smith/twohand/two = finalitem
+		two.wield_force = min(28, round(two.force * two.wielded_mult))
+		var/datum/component/two_handed/grip = finalitem.GetComponent(/datum/component/two_handed)
+		if(grip)
+			grip.force_unwielded = two.force
+			grip.force_wielded = two.wield_force
+	if(istype(finalitem, /obj/item/pickaxe/smithed))
+		var/obj/item/pickaxe/smithed/pickaxe = finalitem
+		pickaxe.toolspeed = max(0.45, pickaxe.toolspeed)
+		pickaxe.digrange = min(pickaxe.digrange, 2)
+	if(istype(finalitem, /obj/item/shovel/smithed))
+		var/obj/item/shovel/smithed/shovel = finalitem
+		shovel.toolspeed = max(0.45, shovel.toolspeed)
+	if(istype(finalitem, /obj/item/mining_scanner/prospector))
+		var/obj/item/mining_scanner/prospector/prospector = finalitem
+		prospector.range = min(prospector.range, 3)
+		prospector.cooldown = max(prospector.cooldown, 25)
+	if(istype(finalitem, /obj/item/melee/baton/stunsword/smithed))
+		var/obj/item/melee/baton/stunsword/smithed/stunsword = finalitem
+		stunsword.stamina_loss_amount = min(stunsword.stamina_loss_amount, initial(stunsword.stamina_loss_amount) + 5)
+	if(istype(finalitem, /obj/item/melee/smith/coiled_sword))
+		var/obj/item/melee/smith/coiled_sword/coiled = finalitem
+		coiled.flame_power = min(coiled.flame_power, 4)
 	mat = mat.name
 	if(artifact)
 		dwarfyartifact(finalitem, mat)
