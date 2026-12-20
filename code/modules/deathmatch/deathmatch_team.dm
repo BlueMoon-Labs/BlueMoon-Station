@@ -304,6 +304,8 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	var/mob/living/carbon/human/body = player?.vr_body
 	if(!istype(body) || isnull(body.mind))
 		return FALSE
+	// Бойцы TDM не получают раны, кровотечения и переломы от урона.
+	ADD_TRAIT(body, TRAIT_NEVER_WOUNDED, "team_deathmatch")
 	if(!istype(body.mind.martial_art, /datum/martial_art/deathmatch_reflex))
 		var/datum/martial_art/deathmatch_reflex/reflexes = new
 		reflexes.teach(body)
