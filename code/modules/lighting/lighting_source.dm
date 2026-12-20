@@ -598,6 +598,7 @@
 	if(needs_update == LIGHTING_VIS_UPDATE || needs_update == LIGHTING_FORCE_UPDATE)
 		moved = TRUE
 
+	SETUP_CORNERS_REMOVAL_CACHE(src)
 	// FAST PATH: position/range/visibility unchanged — skip expensive view() + list diffs
 	if(!moved && effect_str)
 		if(range_shrunk)

@@ -457,7 +457,7 @@ GLOBAL_LIST_EMPTY(explosions)
 				affTurfLen = length(affected_turfs)
 				expBlockLen = length(cached_exp_block)
 
-			var/circumference = (PI * (init_dist + 4) * 2) //+4 to radius to prevent shit gaps
+			var/circumference = (PI * (cheap_hypotenuse(T.x, T.y, x0, y0) + 4) * 2) //+4 to radius to prevent shit gaps
 			if(exploded_this_tick.len > circumference)	//only do this every revolution
 				for(var/Unexplode in exploded_this_tick)
 					var/turf/UnexplodeT = Unexplode
