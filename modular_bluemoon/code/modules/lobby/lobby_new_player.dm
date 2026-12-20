@@ -205,7 +205,6 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	parts += SStitle_bm?.lobby_html || BM_DEFAULT_LOBBY_HTML_PREAMBLE
 
 	parts += {"<img id="bm-bg" class="bg" src="[background_file]" alt="">"}
-	parts += {"<div id=\"bm-progress-wrap\"><div id=\"bm-progress-bar\"></div></div>"}
 	// статические части (overlay, toasts, toggle-btn) из кеша подсистемы
 	if(SStitle_bm?.cached_static_html != "")
 		parts += SStitle_bm.cached_static_html
@@ -283,7 +282,6 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	var/show_admin_bg = !client?.prefs || client.prefs.bm_lobby_show_admin_bg
 	var/notice_js = SStitle_bm?.cached_notice_js || ""
 	var/admin_js = "bm_set_admin([check_rights_for(client, R_SERVER) ? 1 : 0]);"
-	var/fun_js = "bm_set_fun([check_rights_for(client, R_FUN) ? 1 : 0]);"
 	var/registered_js = "bm_set_registered([(!is_guest_key(src.key) && client?.prefs) ? 1 : 0]);"
 	var/antag_js = "_bm_antag_state=[!(client?.prefs?.toggles & NO_ANTAG) ? 1 : 0];"
 
@@ -303,7 +301,6 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
     window._BM_SRC=_src;
     bm_update_admin_bg_indicator([show_admin_bg ? 1 : 0]);
     [admin_js]
-    [fun_js]
     [registered_js]
     [antag_js]
     [notice_js]
@@ -556,7 +553,7 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 			return
 
 		if("video_reject")
-			if(!check_rights_for(client, R_FUN) && !check_rights_for(client, R_SERVER))
+			if(!check_rights_for(client, R_FUN))
 				return
 			if(!SStitle_bm?.current_video_payload)
 				return
