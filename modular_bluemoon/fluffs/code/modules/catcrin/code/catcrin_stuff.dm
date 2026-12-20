@@ -646,14 +646,17 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////Слот масок.
 
-/obj/item/clothing/mask/gas/syndicate/cool_version
+/obj/item/clothing/mask/gas/catcrin_version
 	name = "Tactical Catcrin Gasmask"
 	desc = "A mask with a red visor and special filters. It seems to have a kind of cat whiskers on it."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "syndicate_cool"
+	strip_delay = 60
+	w_class = WEIGHT_CLASS_SMALL
+	visor_flags_cover = MASKCOVERSMOUTH
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
+	actions_types = list(/datum/action/item_action/maskhalt)
 	var/static/list/halt_sounds = list(
 		'modular_bluemoon/fluffs/code/modules/catcrin/sounds/misc/catcrin_halt0.ogg',
 		'modular_bluemoon/fluffs/code/modules/catcrin/sounds/misc/catcrin_halt1.ogg',
@@ -661,12 +664,12 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 		'modular_bluemoon/fluffs/code/modules/catcrin/sounds/misc/catcrin_halt3.ogg'
 	)
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/ui_action_click(mob/user, action)
+/obj/item/clothing/mask/gas/catcrin_version/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/maskhalt))
 		return maskhalt()
 	return ..()
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/verb/maskhalt()
+/obj/item/clothing/mask/gas/catcrin_version/verb/maskhalt()
 	set category = "Object"
 	set name = "HALT!"
 	set src in usr
@@ -688,7 +691,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 ///////////////////////////////////////////////////
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_one
+/obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_one
 	name = "Tactical combat Catcrin gasmask"
 	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
@@ -696,7 +699,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	icon_state = "catcrin_one"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_two
+/obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_two
 	name = "Tactical combat Catcrin gasmask"
 	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
@@ -704,7 +707,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	icon_state = "catcrin_two"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_three
+/obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_three
 	name = "Tactical combat Catcrin gasmask"
 	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
@@ -781,19 +784,19 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 /datum/gear/donator/bm/catcrin_combatmask_one
 	name = "First Catcrin's tactical gasmask"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_one
+	path = /obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_one
 	ckeywhitelist = list(CATCRIN_GANG, "borisovych")
 
 /datum/gear/donator/bm/catcrin_combatmask_two
 	name = "Second Catcrin's tactical gasmask"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_two
+	path = /obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_two
 	ckeywhitelist = list(CATCRIN_GANG, "ghos7ik", "borisovych")
 
 /datum/gear/donator/bm/catcrin_combatmask_tree
 	name = "Thrid Catcrin's tactical gasmask"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_three
+	path = /obj/item/clothing/mask/gas/catcrin_version/catcrin_combatmask_three
 	ckeywhitelist = list(CATCRIN_GANG, "borisovych")
 
 /datum/gear/donator/bm/catcrin_kit
