@@ -84,12 +84,15 @@
 	add_verb(human, protean_verbs)
 	grant_abilities(human)
 	grant_forms(human)
+	// Встроенное радио Protean управляется через системный монитор синтетиков.
+	give_synth_system(human)
 
 /datum/species/protean/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	UnregisterSignal(human, list(COMSIG_PROTEAN_ORGAN_INSERTED, COMSIG_PROTEAN_LIMB_ATTACHED))
 	remove_verb(human, protean_verbs)
 	clear_abilities()
 	clear_forms()
+	clear_synth_system(human)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/reform)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
