@@ -376,6 +376,43 @@
 	if(servo?.active)
 		servo.on_deactivation()
 
+/obj/item/mod/control/pre_equipped/protean/proc/toggle_corpse_mount(mob/living/carbon/human/protean)
+	if(protean != get_protean() || protean.loc != src || is_active() || is_activating())
+		return FALSE
+	if(wearer?.stat == DEAD)
+		if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+			return FALSE
+		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
+			return FALSE
+		drop_suit()
+		return TRUE
+	if(wearer || !isturf(loc))
+		return FALSE
+	var/mob/living/carbon/human/corpse
+	for(var/mob/living/carbon/human/candidate in range(1, src))
+		if(candidate == protean || candidate.stat != DEAD || candidate.get_item_by_slot(ITEM_SLOT_BACK))
+			continue
+		var/mob/dead/observer/candidate_ghost = candidate.get_ghost(TRUE)
+		if(candidate_ghost?.can_reenter_corpse)
+			continue
+		corpse = candidate
+		break
+	if(!corpse)
+		balloon_alert(protean, "рядом нет подходящего трупа")
+		return FALSE
+	visible_message(span_notice("[src] начинает прикрепляться к [corpse]..."))
+	if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+		return FALSE
+	if(QDELETED(src) || QDELETED(protean) || QDELETED(corpse) || get_protean() != protean || protean.loc != src || wearer || corpse.stat != DEAD || !Adjacent(corpse) || corpse.get_item_by_slot(ITEM_SLOT_BACK))
+		return FALSE
+	var/mob/dead/observer/corpse_ghost = corpse.get_ghost(TRUE)
+	if(corpse_ghost?.can_reenter_corpse)
+		return FALSE
+	if(!corpse.equip_to_slot_if_possible(src, ITEM_SLOT_BACK, qdel_on_fail = FALSE, disable_warning = TRUE))
+		return FALSE
+	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
+	return TRUE
+
 /obj/item/modular_computer/pda/protean
 	name = "protean integrated PDA"
 	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
@@ -406,4 +443,8 @@ GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
 	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
 		return UI_CLOSE
-	return user.shared_ui_interaction(src_object)
+	if(!user.client)
+		return UI_CLOSE
+	if(user.stat)
+		return UI_DISABLED
+	return UI_INTERACTIVE
