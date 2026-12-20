@@ -15,6 +15,11 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	/// Физические серверные модули, установленные в шкаф.
 	var/list/installed_racks
 
+	/// Установленная в шкаф intelliCard для ремонта находящегося на ней ИИ.
+	var/obj/item/aicard/docked_card
+	/// Отмечает уже отправленное уведомление о начале ремонта карты.
+	var/card_repair_announced = FALSE
+
 	/// Доступная вычислительная мощность в ТГц.
 	var/total_cpu = 0
 	/// Доля доступной номинальной мощности после теплового ограничения CPU.
@@ -53,6 +58,9 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 
 /obj/machinery/ai/server_cabinet/Destroy(force)
 	eject_decryption_disk()
+	if(docked_card && !QDELETED(docked_card) && docked_card.loc == src)
+		docked_card.forceMove(drop_location())
+	docked_card = null
 	var/list/racks = installed_racks
 	installed_racks = list()
 	for(var/obj/item/server_rack/rack as anything in racks)
@@ -84,6 +92,9 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 		. += span_warning("Оборудование не работает. Причина: [holder_status]")
 	if(!valid_ticks)
 		. += span_notice("На небольшом экране написано: «ОТКЛЮЧЕНО».")
+	if(docked_card)
+		var/card_ai_name = docked_card.AI ? " «[docked_card.AI.name]»" : ""
+		. += span_notice("В шкаф установлена intelliCard[card_ai_name]. Исправный шкаф ремонтирует ИИ на карте. Alt-клик извлечёт карту.")
 	. += span_notice("Установлено серверных модулей: [length(installed_racks)] из [max_racks].")
 	. += span_notice("Множитель потребления мощности: [span_bold("[power_modifier * 100]%")]")
 	. += span_notice("Множитель тепловыделения: [span_bold("[heat_modifier * 100]%")]")
@@ -104,6 +115,7 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	if(was_valid_holder != working || was_online != (valid_ticks > 0))
 		update_appearance()
 	was_valid_holder = working
+	repair_docked_card(seconds_per_tick)
 
 /** Плавно меняет множитель CPU по температуре и seconds_per_tick, разделяя пороги перегрева и восстановления. */
 /obj/machinery/ai/server_cabinet/proc/update_thermal_state(seconds_per_tick)
@@ -172,6 +184,8 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	. = ..()
 	if(.)
 		return
+	if(istype(tool, /obj/item/aicard))
+		return insert_intellicard(user, tool)
 	if(istype(tool, /obj/item/disk/ai_research_archive))
 		return insert_encrypted_disk(user, tool)
 	if(istype(tool, /obj/item/server_rack))
@@ -200,6 +214,9 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	if(held_item.tool_behaviour == TOOL_SCREWDRIVER)
 		context[SCREENTIP_CONTEXT_LMB] = "[panel_open ? "Закрыть" : "Открыть"] панель"
 		return CONTEXTUAL_SCREENTIP_SET
+	if(istype(held_item, /obj/item/aicard))
+		context[SCREENTIP_CONTEXT_LMB] = docked_card ? "intelliCard уже установлена" : "Установить intelliCard для ремонта ИИ"
+		return CONTEXTUAL_SCREENTIP_SET
 	if(istype(held_item, /obj/item/server_rack))
 		context[SCREENTIP_CONTEXT_LMB] = "Вставить серверный модуль"
 		return CONTEXTUAL_SCREENTIP_SET
@@ -227,6 +244,73 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	LAZYADD(installed_racks, new_rack)
 	recalculate_racks()
 	return TRUE
+
+/** Устанавливает intelliCard в слот шкафа; исправный шкаф ремонтирует ИИ прямо на карте. */
+/obj/machinery/ai/server_cabinet/proc/insert_intellicard(mob/living/user, obj/item/aicard/card)
+	if(QDELETED(card) || docked_card)
+		balloon_alert(user, "intelliCard уже установлена!")
+		return ITEM_INTERACT_BLOCKING
+	if(!user.is_holding(card) || !user.transferItemToLoc(card, src))
+		return ITEM_INTERACT_BLOCKING
+	docked_card = card
+	card_repair_announced = FALSE
+	playsound(src, 'sound/machines/click.ogg', 30, TRUE)
+	balloon_alert(user, "intelliCard установлена")
+	if(card.AI)
+		to_chat(card.AI, span_notice("intelliCard установлена в серверный шкаф. При исправном оборудовании шкаф восстановит вашу нейроструктуру."))
+	return ITEM_INTERACT_SUCCESS
+
+/** Извлекает установленную intelliCard в руки пользователя либо на турф шкафа. */
+/obj/machinery/ai/server_cabinet/proc/eject_intellicard(mob/living/user)
+	if(!docked_card)
+		return FALSE
+	if(issilicon(user))
+		to_chat(user, span_warning("Нельзя удалённо извлечь intelliCard из серверного шкафа!"))
+		return FALSE
+	var/obj/item/aicard/card = docked_card
+	if(!user || !user.put_in_hands(card))
+		card.forceMove(drop_location())
+	docked_card = null
+	card_repair_announced = FALSE
+	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 30, FALSE)
+	return TRUE
+
+/obj/machinery/ai/server_cabinet/AltClick(mob/living/user)
+	if(!eject_intellicard(user))
+		return ..()
+
+/** Ремонтирует ИИ на установленной карте с той же скоростью, что и программа восстановления на консолях. */
+/obj/machinery/ai/server_cabinet/proc/repair_docked_card(seconds_per_tick)
+	if(!seconds_per_tick)
+		return
+	var/obj/item/aicard/card = docked_card
+	if(QDELETED(card) || card.loc != src)
+		docked_card = null
+		card_repair_announced = FALSE
+		return
+	var/mob/living/silicon/ai/ai = card.AI
+	if(QDELETED(ai) || ai.loc != card || card.flush)
+		return
+	if(valid_ticks <= 0 || !valid_holder() || (machine_stat & (BROKEN | EMPED | NOPOWER)))
+		return
+	if(ai.health >= 100 && ai.stat != DEAD)
+		if(card_repair_announced)
+			card_repair_announced = FALSE
+			to_chat(ai, span_notice("Ремонт нейроструктуры завершён. Серверный шкаф восстановил вашу intelliCard."))
+			card.update_appearance()
+		return
+	if(!card_repair_announced)
+		card_repair_announced = TRUE
+		to_chat(ai, span_notice("Серверный шкаф выполняет ремонт вашей нейроструктуры."))
+		ai.notify_ghost_cloning("Ваши системные файлы восстанавливаются!", source = src)
+	use_power(1000 * seconds_per_tick)
+	ai.adjustOxyLoss(-5 * seconds_per_tick, FALSE, FALSE)
+	ai.adjustFireLoss(-5 * seconds_per_tick, FALSE, FALSE)
+	ai.adjustBruteLoss(-5 * seconds_per_tick, FALSE)
+	ai.updatehealth()
+	if(ai.health >= 0 && ai.stat == DEAD && ai.revive(full_heal = FALSE, admin_revive = FALSE, medical_revive = TRUE))
+		card.update_appearance()
+		to_chat(ai, span_notice("Нейроструктура восстановлена. Ремонт продолжается до полного восстановления."))
 
 /** Пересчитывает ресурсы по фактическому содержимому всех установленных модулей. */
 /obj/machinery/ai/server_cabinet/proc/recalculate_racks()
@@ -260,6 +344,9 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 
 /obj/machinery/ai/server_cabinet/Exited(atom/movable/gone, direction)
 	. = ..()
+	if(gone == docked_card)
+		docked_card = null
+		card_repair_announced = FALSE
 	if(gone == decryption_disk)
 		decryption_disk = null
 		decryption_enabled = FALSE
