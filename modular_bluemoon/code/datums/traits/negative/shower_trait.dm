@@ -94,15 +94,18 @@
 				to_chat(quirk_holder, span_notice("Мне не помешает сходить в душ..."))
 				warning_level = 1
 		if(DIRTY to VERY_DIRTY)
-			SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/dirty)
+			if(!(locate(/datum/quirk/deviant_tastes) in human_owner.roundstart_quirks))
+				SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/dirty)
 			if(warning_level < 2)
 				to_chat(quirk_holder, span_phobia("Мне нужно сходить в душ."))
 				warning_level = 2
 		if(VERY_DIRTY to INFINITY)
 			if(hide_visual_effect)
-				SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/very_dirty_catastrophic)
+				if(!(locate(/datum/quirk/deviant_tastes) in human_owner.roundstart_quirks))
+					SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/very_dirty_catastrophic)
 			else
-				SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/very_dirty)
+				if(!(locate(/datum/quirk/deviant_tastes) in human_owner.roundstart_quirks))
+					SEND_SIGNAL(quirk_holder, COMSIG_ADD_MOOD_EVENT, "need_shower", /datum/mood_event/need_shower/very_dirty)
 			if(warning_level < 3)
 				if(!hide_visual_effect)
 					human_owner.add_overlay(stink_overlay)
