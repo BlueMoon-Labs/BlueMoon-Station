@@ -19,7 +19,14 @@ afterEach(() => {
 // Правила чат-листа, как их пишет generate_css() в batched_spritesheet.dm.
 const SPRITESHEET_CSS = '\n.chat16x16{display:inline-block;width:16px;'
   + 'height:16px;background-repeat:no-repeat;}'
-  + '\n.chat16x16.job-syndicate{background-position:-16px 0;}';
+  + '\n.chat16x16.job-syndicate{background-position:-16px 0;}'
+  + '\n.chat32x32{display:inline-block;width:32px;height:32px;'
+  + 'background-repeat:no-repeat;}'
+  + '\n.chat28x28{display:inline-block;width:28px;height:28px;'
+  + 'background-repeat:no-repeat;}'
+  + '\n.chat32x32.member-ooc{background-position:-64px 0;}'
+  + '\n.chat28x28.member-aooc{background-position:-28px 0;}'
+  + '\n.chat32x32.ooc-profile-plushie_nuke{background-position:-96px 0;}';
 
 // Подложка панели вокруг чата: base.scss тёмной темы и светлой.
 const PANEL_BG = { dark: '#202020', light: '#eeeeee' };
@@ -39,6 +46,98 @@ const resolved = (rules, node, property, pseudo) => {
   const decl = winningDeclaration(rules, node, property, pseudo);
   return decl ? resolveVars(rules, node, decl.value) : null;
 };
+
+describe.each(['dark', 'light'])('%s member badges', theme => {
+  test.each([
+    ['member-ooc', 32, '-64px 0'],
+    ['member-aooc', 28, '-28px 0'],
+  ])('%s fits a 20px box without cropping the source sprite',
+    (badge, sourceSize, position) => {
+      const { message } = mount(theme, '', '');
+      message.innerHTML = '<span class="ooc"><em><span class="chat'
+        + sourceSize + 'x' + sourceSize + ' ' + badge
+        + '"></span>Player</em></span>';
+      const icon = message.querySelector('.' + badge);
+      // Лист приходит после бандла и не должен отменять масштаб и выравнивание.
+      const rules = rulesWith({}, SPRITESHEET_CSS);
+      const zoom = Number(resolved(rules, icon, 'zoom'));
+      for (const dimension of ['width', 'height']) {
+        const pixels = parseFloat(resolved(rules, icon, dimension));
+        expect(pixels).toBe(sourceSize);
+        expect(pixels * zoom).toBeCloseTo(20);
+      }
+      expect(resolved(rules, icon, 'vertical-align')).toBe('middle');
+      expect(resolved(rules, icon, 'image-rendering')).toBe('auto');
+      expect(resolved(rules, icon, 'background-position')).toBe(position);
+    });
+
+  test('member scaling leaves emoji and radio icons unchanged', () => {
+    const { message } = mount(theme, '', '');
+    message.innerHTML = '<span class="chat32x32 emoji-heart"></span>'
+      + '<span class="radiojob-icon chat16x16 job-syndicate"></span>';
+    const rules = rulesWith({}, SPRITESHEET_CSS);
+    for (const icon of message.children) {
+      expect(resolved(rules, icon, 'zoom')).toBeNull();
+    }
+    expect(resolved(rules, message.firstChild, 'width')).toBe('32px');
+    expect(resolved(rules, message.lastChild, 'width')).toBe('16px');
+  });
+
+  test('donator badge scales its full source and aligns with the nickname', () => {
+    const { message } = mount(theme, '', '');
+    message.innerHTML = '<span class="ooc-profile-badge">'
+      + '<span class="chat32x32 ooc-profile-plushie_nuke"></span></span>'
+      + '<span class="ooc-profile-name">Player</span>';
+    const rules = rulesWith({}, SPRITESHEET_CSS);
+    const badge = message.firstChild;
+    const icon = badge.firstChild;
+    const zoom = Number(resolved(rules, icon, 'zoom'));
+    expect(parseFloat(resolved(rules, icon, 'width')) * zoom).toBe(20);
+    expect(parseFloat(resolved(rules, icon, 'height')) * zoom).toBe(20);
+    expect(resolved(rules, icon, 'background-position')).toBe('-96px 0');
+    expect(resolved(rules, badge, 'vertical-align')).toBe('middle');
+    expect(resolved(rules, badge, 'line-height')).toBe('0');
+  });
+});
+
+describe.each(['dark', 'light'])('%s OOC profile animations', theme => {
+  const effects = ['metallic', 'glowing', 'rainbow', 'neon', 'pulse'];
+  const line = effect => {
+    const { message } = mount(theme, '', 'ChatMessage--anim-fadein');
+    message.innerHTML = '<span class="ooc-profile-name ooc-profile-name--'
+      + effect + '">Player</span><span class="tremble">message</span>';
+    return { message, name: message.firstChild, speech: message.lastChild };
+  };
+
+  test.each(effects)('%s keeps the same animation when the message settles', effect => {
+    const { message, name, speech } = line(effect);
+    const rules = rulesWith({});
+    const animation = resolved(rules, name, 'animation');
+    expect(animation).toContain('infinite');
+    message.classList.add('ChatMessage--settled');
+    expect(resolved(rules, name, 'animation')).toBe(animation);
+    expect(resolved(rules, message, 'animation')).toBe('none');
+    expect(resolved(rules, speech, 'animation')).toBe('none');
+  });
+
+  test.each(['metallic', 'rainbow'])('%s reverses smoothly instead of jumping back', effect => {
+    const { name } = line(effect);
+    expect(resolved(rulesWith({}), name, 'animation'))
+      .toContain('ease-in-out infinite alternate');
+  });
+
+  test.each(effects)('%s still respects reduced motion in fresh and old messages', effect => {
+    const { message, name } = line(effect);
+    const rules = rulesWith({}).map(rule => ({
+      ...rule,
+      media: rule.media?.includes('(prefers-reduced-motion: reduce)')
+        ? null : rule.media,
+    }));
+    expect(resolved(rules, name, 'animation')).toBe('none');
+    message.classList.add('ChatMessage--settled');
+    expect(resolved(rules, name, 'animation')).toBe('none');
+  });
+});
 
 describe.each(['dark', 'light'])('%s examine layout', theme => {
   test('portrait placeholder follows the chat theme', () => {

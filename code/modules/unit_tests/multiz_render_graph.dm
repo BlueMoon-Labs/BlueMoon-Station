@@ -408,4 +408,179 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
+// Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
+/datum/unit_test/visibility_fade_follows_eye/Run()
+	if(!SSmapping.max_plane_offset)
+		multiz_ai_floor_test_levels()
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/preferences/prefs = new
+	allocated += prefs
+	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client.prefs = prefs
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
+	TEST_ASSERT_NOTNULL(mask, "У нулевой плоскости BYOND нет мастера черноты")
+	prefs.visibility_fade = VISIBILITY_FADE_MAX
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Движок не рисует скрытые тайлы на нулевой плоскости")
+	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_blur"), "На плоскости BYOND нет размытия")
+	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_alpha"), "Не усилена непрозрачность черноты")
+	viewer.update_sight()
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Пересчёт зрения сбросил черноту")
+	viewer.sight |= SEE_MOBS
+	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
+	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота закрывает термальное зрение")
+	viewer.update_sight()
+
+	prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	mask.refresh_backdrop(viewer)
+	for(var/eye_offset in list(0, SSmapping.max_plane_offset, 0))
+		group.apply_viewer_offset(eye_offset, SSmapping.max_plane_offset, MULTIZ_PERFORMANCE_DISABLE, 1)
+		var/world_plane = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, eye_offset)
+		var/atom/movable/screen/render_plane_relay/shadow = mask.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(shadow, "Затемнение не дошло до этажа [eye_offset]")
+		TEST_ASSERT_EQUAL(shadow.render_source, mask.render_target, "Для тени нужен вывод нулевой плоскости")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_step"], "На новом этаже отсутствует переход")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_blur"], "Переход отключил размытие")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_cover"], "Переход не закрывает скрытые движком тайлы")
+		TEST_ASSERT_EQUAL(length(mask.relays), 1, "Затемнение осталось на нескольких этажах")
+		TEST_ASSERT_EQUAL(shadow.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Тень перехватывает клики")
+		var/atom/movable/screen/plane_master/chat = group.get_plane(GET_NEW_PLANE(CHAT_PLANE, eye_offset))
+		var/atom/movable/screen/render_plane_relay/chat_relay = chat.get_relay_to(world_plane)
+		TEST_ASSERT(shadow.layer < chat_relay.layer, "Тень закрывает реплики")
+		var/list/problems = group.audit_render_graph()
+		TEST_ASSERT(!length(problems), "Ошибка графа при затемнении границ [problems.Join("\n")]")
+
+	prefs.visibility_fade = 0
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Отключение размытия выключило анимацию")
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/finish = get_step(start, NORTH)
+	allocate(/obj/effect/ai_unit_test_opaque_blocker, get_step(start, EAST))
+	// Видим за углом даже на тёмном уровне резервации.
+	var/obj/item/organ/eyes/eyes = viewer.getorganslot(ORGAN_SLOT_EYES)
+	eyes.see_in_dark = 8
+	viewer.update_sight()
+	viewer.forceMove(start)
+	viewer.forceMove(finish)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	var/image/first_mask = mask.step_mask
+	TEST_ASSERT_NOTNULL(first_mask, "Шаг у стены не вызвал переход")
+	TEST_ASSERT(length(first_mask.overlays), "Маска шага у стены пуста")
+	TEST_ASSERT_EQUAL(first_mask.plane, VISIBILITY_TRANSITION_PLANE, "Маска шага попала на карту")
+	var/list/opened = list()
+	for(var/mutable_appearance/patch as anything in first_mask.overlays)
+		if(patch.color == COLOR_BLACK)
+			opened += locate(finish.x + patch.pixel_x / PIXELS, finish.y + patch.pixel_y / PIXELS, finish.z)
+	TEST_ASSERT(length(opened), "За углом не открылись новые тайлы")
+	viewer.forceMove(start)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
+	TEST_ASSERT_EQUAL(mask.step_mask, first_mask, "Для каждого шага создаётся новый объект")
+	TEST_ASSERT_EQUAL(mask.step_mask.loc, start, "После возврата осталась маска прошлого шага")
+	for(var/mutable_appearance/patch as anything in mask.step_mask.overlays)
+		if(patch.color != COLOR_BLACK)
+			opened -= locate(start.x + patch.pixel_x / PIXELS, start.y + patch.pixel_y / PIXELS, start.z)
+	TEST_ASSERT(!length(opened), "Обратный шаг не затемнил открывшиеся тайлы")
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT_NULL(mask.step_mask, "Не убрана маска движения")
+	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
+	TEST_ASSERT_NULL(mask.last_cell_revisions, "Отключённый переход удерживает ячейки обзора")
+	viewer.forceMove(finish)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	TEST_ASSERT_NULL(mask.step_mask, "Отключённый переход обрабатывает шаги")
+	viewer.update_sight()
+	viewer.mock_client = null
+	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")
+	TEST_ASSERT_NULL(mask.get_filter("visibility_blur"), "При отключении осталось размытие")
+	TEST_ASSERT_EQUAL(length(mask.relays), 0, "После отключения осталось реле тени")
+
+/datum/unit_test/visibility_transition_cache
+	var/ride_steps = 0
+	var/turf/ride_origin
+
+/datum/unit_test/visibility_transition_cache/proc/count_ride(mob/passenger, turf/old_loc)
+	SIGNAL_HANDLER
+	ride_steps++
+	ride_origin = old_loc
+
+/datum/unit_test/visibility_transition_cache/Run()
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/finish = get_step(start, NORTH)
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, start)
+	var/datum/preferences/prefs = new
+	allocated += prefs
+	prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client.prefs = prefs
+	mask.refresh_backdrop(viewer)
+
+	// Проверяем обе точки с разной дальностью зрения. Возвращаем свет до любого выхода из теста.
+	var/turf/target = locate(start.x + 3, start.y, start.z)
+	var/area/arena = get_area(target)
+	var/old_area_light = arena.luminosity
+	var/old_tile_light = target.luminosity
+	arena.luminosity = 0
+	target.set_lighting_luminosity(0)
+	viewer.see_in_dark = 2
+	var/list/normal = mask.visible_tiles(viewer, start, viewer.mock_client.view)
+	var/list/normal_previous = mask.visible_tiles(viewer, finish, viewer.mock_client.view)
+	viewer.see_in_dark = 8
+	var/list/night = mask.visible_tiles(viewer, start, viewer.mock_client.view)
+	var/list/night_previous = mask.visible_tiles(viewer, finish, viewer.mock_client.view)
+	target.set_lighting_luminosity(old_tile_light)
+	arena.luminosity = old_area_light
+	TEST_ASSERT(!normal[target] && !normal_previous[target], "Обычное зрение увидело удалённый тёмный тайл")
+	TEST_ASSERT(night[target] && night_previous[target], "Ночное зрение не сработало в одной из позиций")
+
+	var/obj/item/organ/eyes/eyes = viewer.getorganslot(ORGAN_SLOT_EYES)
+	eyes.see_in_dark = 8
+	viewer.update_sight()
+	var/obj/effect/ai_unit_test_opaque_blocker/door = allocate(/obj/effect/ai_unit_test_opaque_blocker, get_step(start, EAST))
+	var/obj/vehicle/ridden/wheelchair/seat = allocate(/obj/vehicle/ridden/wheelchair, start)
+	TEST_ASSERT(seat.buckle_mob(viewer, force = TRUE), "Не удалось пристегнуть пассажира")
+	RegisterSignal(viewer, COMSIG_MOB_BUCKLED_MOVED, PROC_REF(count_ride))
+	step(seat, NORTH)
+	TEST_ASSERT_EQUAL(viewer.loc, finish, "Коляска не увезла пассажира")
+	TEST_ASSERT_EQUAL(mask.last_origin, finish, "Поездка не обновила кэш пассажира")
+	TEST_ASSERT_NOTNULL(mask.step_mask, "У пассажира не появилась маска у стены")
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, finish), "Свежий кэш не переиспользуется")
+
+	var/far_x = finish.x + 2 * SPATIAL_GRID_CELLSIZE
+	if(far_x > world.maxx)
+		far_x = finish.x - 2 * SPATIAL_GRID_CELLSIZE
+	var/turf/far_tile = locate(far_x, finish.y, finish.z)
+	TEST_ASSERT_NOTNULL(far_tile, "Нет удалённой ячейки для проверки кэша")
+	far_tile.reconsider_lights()
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, finish), "Далёкая дверь сбросила локальный кэш")
+	door.set_opacity(FALSE)
+	TEST_ASSERT(!mask.can_reuse_tiles(viewer, finish), "Открытие двери не сбросило кэш в том же тике")
+	step(seat, SOUTH)
+	TEST_ASSERT(mask.last_visible[target], "После открытия двери осталась старая тень")
+	door.set_opacity(TRUE)
+	TEST_ASSERT(!mask.can_reuse_tiles(viewer, start), "Закрытие двери не сбросило кэш")
+	step(seat, NORTHWEST)
+	TEST_ASSERT_EQUAL(viewer.loc, get_step(start, NORTHWEST), "Не пройдена диагональ")
+	TEST_ASSERT_EQUAL(ride_origin, start, "Диагональ отсчитана с промежуточного тайла")
+	TEST_ASSERT_EQUAL(ride_steps, 3, "Диагональная поездка посчитана дважды")
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После диагонали кэш устарел")
+	target.set_lighting_luminosity(!old_tile_light)
+	var/reused_after_light = mask.can_reuse_tiles(viewer, viewer.loc)
+	target.set_lighting_luminosity(old_tile_light)
+	TEST_ASSERT(!reused_after_light, "Смена освещённости не сбросила кэш")
+	step(seat, EAST)
+	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После пересчёта света кэш не восстановился")
+	viewer.see_in_dark = 2
+	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
+	TEST_ASSERT_NULL(mask.last_visible, "Смена дальности зрения оставила старый кэш")
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	step(seat, SOUTH)
+	TEST_ASSERT_NULL(mask.last_origin, "Отключённая анимация обрабатывает поездки")
+	seat.unbuckle_mob(viewer, force = TRUE)
+	viewer.mock_client = null
+
 #undef RENDER_GRAPH_TEST_KEY

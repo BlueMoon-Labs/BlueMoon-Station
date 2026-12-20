@@ -357,7 +357,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
-"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
@@ -448,6 +449,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/ambientocclusion = TRUE
 	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
+	var/visibility_fade = VISIBILITY_FADE_DEFAULT
+	var/visibility_transition = VISIBILITY_TRANSITION_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
 	var/lighting_brightness = LIGHTING_BRIGHTNESS_DEFAULT

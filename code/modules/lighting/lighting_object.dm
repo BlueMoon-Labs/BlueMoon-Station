@@ -77,7 +77,7 @@
 		stack_trace("a lighting object was assigned to a turf that already had a lighting object!")
 
 	affected_turf.lighting_object = src
-	affected_turf.luminosity = 0
+	affected_turf.set_lighting_luminosity(0)
 
 	if(SSlighting.init_in_progress)
 		// During init, collect space turfs for batch processing (deduped via assoc list)
@@ -108,7 +108,7 @@
 		// affected_turf уже занят свежим оверлеем нового жильца - гасить его состояние нельзя
 		if (affected_turf.lighting_object == src)
 			affected_turf.lighting_object = null
-			affected_turf.luminosity = 1
+			affected_turf.set_lighting_luminosity(1)
 	affected_turf = null
 	// Cancel any in-progress animation to release BYOND's internal reference that prevents GC.
 	// ANIMATION_END_NOW alone is a no-op — BYOND only runs the "end current" path when there is a
@@ -317,8 +317,8 @@
 	var/set_luminosity = max > 1e-6
 	#endif
 
-	// Luminosity is a cheap boolean — always update
-	affected_turf.luminosity = set_luminosity
+	if(affected_turf.luminosity != set_luminosity)
+		affected_turf.set_lighting_luminosity(set_luminosity)
 	prev_was_dark = !set_luminosity
 
 	affected_turf.cached_lumcount = null

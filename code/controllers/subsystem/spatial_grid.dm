@@ -26,6 +26,8 @@
 	var/list/ai_target_contents
 	///все доступные service-bot уборочные цели в ячейке
 	var/list/cleanbot_target_contents
+	// Меняется при смене непрозрачности или переходе тайла через порог темноты.
+	var/visibility_revision = 0
 
 /datum/spatial_grid_cell/New(cell_x, cell_y, cell_z)
 	. = ..()
@@ -96,6 +98,8 @@ SUBSYSTEM_DEF(spatial_grid)
 	var/list/mob/oranges_ear/pregenerated_oranges_ears = list()
 	///размер пула ушей; в норме никогда не растёт после инита
 	var/number_of_oranges_ears = NUMBER_OF_PREGENERATED_ORANGES_EARS
+	// До первого шага и после истечения всех снимков можно не искать ячейку на каждое изменение света.
+	var/visibility_cache_until = -1
 
 /datum/controller/subsystem/spatial_grid/Initialize(start_timeofday)
 	cells_on_x_axis = SPATIAL_GRID_CELLS_PER_SIDE(world.maxx)
@@ -238,6 +242,14 @@ SUBSYSTEM_DEF(spatial_grid)
 		return
 
 	return grids_by_z_level[target_turf.z][GET_SPATIAL_INDEX(target_turf.y)][GET_SPATIAL_INDEX(target_turf.x)]
+
+// Счётчик различает и несколько изменений за один тик. Обходить зрителей не нужно.
+/datum/controller/subsystem/spatial_grid/proc/mark_visibility_changed(turf/tile)
+	if(world.time > visibility_cache_until)
+		return
+	var/datum/spatial_grid_cell/cell = get_cell_of(tile)
+	if(cell)
+		cell.visibility_revision = (cell.visibility_revision + 1) % SHORT_REAL_LIMIT
 
 ///все ячейки, пересекающие квадрат со стороной 2*range вокруг center
 /datum/controller/subsystem/spatial_grid/proc/get_cells_in_range(atom/center, range)
