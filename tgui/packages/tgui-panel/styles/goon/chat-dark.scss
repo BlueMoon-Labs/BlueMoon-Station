@@ -38,7 +38,7 @@ img.icon {
   background-size: 220% 100%;
   background-clip: text;
   color: transparent !important;
-  animation: ooc-profile-metallic 5s linear infinite;
+  animation: ooc-profile-metallic 5s ease-in-out infinite alternate;
 }
 
 .ooc-profile-name--glowing {
@@ -59,7 +59,7 @@ img.icon {
   background-size: 300% 100%;
   background-clip: text;
   color: transparent !important;
-  animation: ooc-profile-rainbow 6s linear infinite;
+  animation: ooc-profile-rainbow 6s ease-in-out infinite alternate;
 }
 
 .ooc-profile-name--neon {
@@ -76,7 +76,7 @@ img.icon {
   }
 
   to {
-    background-position: -120% 50%;
+    background-position: 0% 50%;
   }
 }
 

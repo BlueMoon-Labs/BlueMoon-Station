@@ -10,6 +10,7 @@
 
 $text-color: #abc6ec !default;
 $color-bg-section: base.$color-bg-section !default;
+$member-badge-size: 20px;
 
 // Thinner scrollbar with transparent track for the chat panel,
 // so it doesn't create a visible gap on the right side.
@@ -27,6 +28,29 @@ $color-bg-section: base.$color-bg-section !default;
 
 .Chat {
   color: $text-color;
+}
+
+// Уменьшаем весь спрайт вместе с координатами фона, а не обрезаем его ячейку.
+// zoom учитывается в строке: значок не наезжает на ник и не оставляет место под исходный размер.
+@each $badge, $source-size in ('ooc': 32, 'aooc': 28) {
+  .Chat .chat#{$source-size}x#{$source-size}.member-#{$badge} {
+    zoom: math.div($member-badge-size, $source-size * 1px);
+    vertical-align: middle;
+    margin-right: 0.2em;
+    image-rendering: auto;
+  }
+}
+
+.Chat .ooc-profile-badge {
+  vertical-align: middle;
+  line-height: 0;
+}
+
+// Правило размера и координаты фона остаются от чат-листа, масштабируется весь значок.
+.Chat .ooc-profile-badge > .chat32x32 {
+  zoom: math.div($member-badge-size, 32px);
+  vertical-align: middle;
+  image-rendering: auto;
 }
 
 .Chat__badge {
