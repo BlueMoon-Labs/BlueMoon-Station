@@ -72,6 +72,8 @@
 	return
 
 /turf/closed/wall/proc/dismantle_wall(devastated=0, explode=0, silent = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	if(devastated)
 		devastate_wall()
 	else
@@ -99,6 +101,8 @@
 		new /obj/item/stack/sheet/metal(src)
 
 /turf/closed/wall/ex_act(severity, target, origin)
+	if(in_virtual_safe_zone(src))
+		return
 	if(target == src)
 		dismantle_wall(1,1)
 		return
@@ -120,6 +124,8 @@
 		..()
 
 /turf/closed/wall/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	if(in_virtual_safe_zone(src))
+		return 0
 	. = ..()
 	var/resultant_power = power * explosion.wall_destroy_mod
 	if(resultant_power >= explosion_power_to_scrape)
@@ -128,6 +134,8 @@
 		dismantle_wall(prob((resultant_power - explosion_power_to_dismantle)/(explosion_power_to_scrape - explosion_power_to_dismantle)), TRUE)
 
 /turf/closed/wall/blob_act(obj/structure/blob/B)
+	if(in_virtual_safe_zone(src))
+		return
 	if(prob(50))
 		dismantle_wall()
 	else
@@ -139,6 +147,8 @@
 ///Удар моба-ломателя: стена копит урон и рушится, только когда исчерпан запас.
 ///Возвращает TRUE, если стена этот удар не пережила.
 /turf/closed/wall/proc/take_mob_smash_damage(mob/living/simple_animal/smasher)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	mob_damage_taken += max(smasher.obj_damage, smasher.melee_damage_upper, 1)
 	if(mob_damage_taken < mob_damage_cap)
 		add_dent(WALL_DENT_HIT)
@@ -158,6 +168,8 @@
 		return
 
 /turf/closed/wall/attack_hulk(mob/living/carbon/user)
+	if(in_virtual_safe_zone(src))
+		return TRUE
 	..()
 	var/obj/item/bodypart/arm = user.hand_bodyparts[user.active_hand_index]
 	if(!arm)
@@ -202,6 +214,8 @@
 	add_fingerprint(user)
 
 /turf/closed/wall/attackby(obj/item/W, mob/user, params)
+	if(in_virtual_safe_zone(src))
+		return TRUE
 	if(!user.CheckActionCooldown(CLICK_CD_MELEE))
 		return
 	if (!user.IsAdvancedToolUser())
@@ -315,6 +329,8 @@
 		playsound(src, 'sound/alien/Effects/bang7.ogg', 100, 1)
 
 /turf/closed/wall/singularity_pull(S, current_size)
+	if(in_virtual_safe_zone(src))
+		return
 	..()
 	if(current_size >= STAGE_FIVE)
 		if(prob(50))
@@ -326,11 +342,15 @@
 			return TRUE
 
 /turf/closed/wall/narsie_act(force, ignore_mobs, probability = 20)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	. = ..()
 	if(.)
 		ChangeTurf(/turf/closed/wall/mineral/cult)
 
 /turf/closed/wall/ratvar_act(force, ignore_mobs)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	. = ..()
 	if(.)
 		ChangeTurf(/turf/closed/wall/clockwork)
@@ -339,11 +359,15 @@
 	return null
 
 /turf/closed/wall/acid_act(acidpwr, acid_volume)
+	if(in_virtual_safe_zone(src))
+		return 0
 	if(explosion_block >= 2)
 		acidpwr = min(acidpwr, 50) //we reduce the power so strong walls never get melted.
 	. = ..()
 
 /turf/closed/wall/acid_melt()
+	if(in_virtual_safe_zone(src))
+		return
 	dismantle_wall(1)
 
 /turf/closed/wall/rcd_vals(mob/user, obj/item/construction/rcd/the_rcd)
@@ -353,6 +377,8 @@
 	return FALSE
 
 /turf/closed/wall/rcd_act(mob/user, obj/item/construction/rcd/the_rcd, passed_mode)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	switch(passed_mode)
 		if(RCD_DECONSTRUCT)
 			to_chat(user, span_notice("Вы разбираете стену."))
@@ -383,6 +409,8 @@
 	add_overlay(dent_decals)
 
 /turf/closed/wall/rust_heretic_act()
+	if(in_virtual_safe_zone(src))
+		return
 	if(prob(70))
 		new /obj/effect/temp_visual/glowing_rune(src)
 	var/turf/after = ChangeTurf(/turf/closed/wall/rust)

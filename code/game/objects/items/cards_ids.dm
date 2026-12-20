@@ -96,6 +96,8 @@
 		return
 	if(istype(A, /obj/item/storage) && !(istype(A, /obj/item/storage/lockbox) || istype(A, /obj/item/storage/pod) || istype(A, /obj/item/storage/pod_luxury)))
 		return
+	if(in_virtual_safe_zone(A))
+		return
 	if(!uses)
 		user.visible_message(span_warning("[src] вспыхивает с небольшой искрой. Карта сожжена!"))
 		playsound(src, 'sound/effects/light_flicker.ogg', 100, 1)
