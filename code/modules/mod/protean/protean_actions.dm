@@ -41,6 +41,11 @@
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_pda)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
 
+/datum/action/protean/pda/IsAvailable(silent = FALSE)
+	if(!..())
+		return FALSE
+	return owner.loc == get_protean_modsuit(owner)
+
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
 	desc = "Восстановить органы и конечности внутри MOD за 6 единиц металла."
