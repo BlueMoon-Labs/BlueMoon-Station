@@ -10,7 +10,7 @@
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
-	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo)
+	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo, /obj/item/mod/module/protean_kinetic_recharger, /obj/item/mod/module/protean_paint)
 	var/modlocked = FALSE
 	COOLDOWN_DECLARE(movement_cooldown)
 	var/obj/item/mod/control/stored_modsuit
