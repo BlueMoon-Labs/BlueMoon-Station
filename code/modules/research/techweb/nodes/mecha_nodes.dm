@@ -21,7 +21,7 @@
 /datum/techweb_node/adv_mecha
 	id = "adv_mecha"
 	display_name = "Advanced Exosuits"
-	description = "Для тех случаев, когда вы ещё недостаточно Гандам."
+	description = "Для тех случаев, когда вам просто не хватает Гандама."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("adv_robotics")
 	design_ids = list("mech_repair_droid")
