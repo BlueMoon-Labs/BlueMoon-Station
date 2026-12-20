@@ -449,6 +449,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/ambientocclusion = TRUE
 	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
+	var/visibility_fade = VISIBILITY_FADE_DEFAULT
+	var/visibility_transition = VISIBILITY_TRANSITION_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
 	var/lighting_brightness = LIGHTING_BRIGHTNESS_DEFAULT

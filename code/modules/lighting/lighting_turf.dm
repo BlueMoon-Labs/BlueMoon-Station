@@ -19,9 +19,18 @@
 // counterclockwisse 0 to 360
 #define PROC_ON_CORNERS(operation) lc_topright?.##operation;lc_bottomright?.##operation;lc_bottomleft?.##operation;lc_topleft?.##operation
 
+// Только постоянный свет тайла. Временная подсветка для расчёта источников не меняет обзор игрока.
+/turf/proc/set_lighting_luminosity(new_luminosity)
+	if(luminosity == new_luminosity)
+		return
+	luminosity = new_luminosity
+	SSspatial_grid.mark_visibility_changed(src)
+
 // Causes any affecting light sources to be queued for a visibility update, for example a door got opened.
 // Derives the set of affecting lights from corner data instead of maintaining a per-turf list.
 /turf/proc/reconsider_lights()
+	// Дверь меняет линию обзора даже в комнате без источников света.
+	SSspatial_grid.mark_visibility_changed(src)
 	var/list/done = list()
 	#define _RECONSIDER_CORNER(corner) \
 		if(corner) { \
@@ -87,7 +96,7 @@
 /turf/proc/carry_lighting_object_to(turf/new_turf)
 	var/atom/movable/lighting_object/carried = lighting_object
 	lighting_object = null
-	luminosity = 1
+	set_lighting_luminosity(1)
 	PROC_ON_CORNERS(update_active())
 
 	if(new_turf.lighting_object)
@@ -97,7 +106,7 @@
 	carried.loc = new_turf
 	carried.affected_turf = new_turf
 	new_turf.lighting_object = carried
-	new_turf.luminosity = 0
+	new_turf.set_lighting_luminosity(0)
 	if(GLOB.lighting_defer_active)
 		GLOB.lighting_deferred_starlight += new_turf
 	else
