@@ -94,6 +94,10 @@ jobs:
       - name: Lint and test TGUI
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/build/build --ci lint
+      - name: Test runtime WebView
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        working-directory: tgui
+        run: node .yarn/releases/yarn-4.18.1.cjs exec node --test ../html/admin/runtime_viewer.test.cjs
       - name: Audit TGUI dependencies
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         working-directory: tgui

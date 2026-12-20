@@ -1,0 +1,40 @@
+<header class="runtime-heading">
+	<div><span class="runtime-eyebrow">ОТЛАДКА / ЖУРНАЛ ОШИБОК</span><h1>Рантаймы</h1><p id="runtime-context"></p></div>
+	<button type="button" id="runtime-export" class="runtime-primary">Экспорт…</button>
+</header>
+<section class="runtime-stats" aria-label="Статистика раунда">
+	<div><span>Всего рантаймов</span><strong id="runtime-total">—</strong></div>
+	<div><span>Подавлено повторов</span><strong id="runtime-skipped">—</strong></div>
+	<div><span>Источников в снимке</span><strong id="runtime-sources">—</strong></div>
+	<div><span>Записей в снимке</span><strong id="runtime-cached">—</strong></div>
+</section>
+<details class="runtime-note"><summary>О кэше, счётчиках и приватности экспорта</summary><p id="runtime-cache-note"></p></details>
+<section class="runtime-toolbar" aria-label="Поиск и фильтры">
+	<label class="runtime-search">Поиск по файлу, сообщению и стеку<input id="runtime-search" type="search" placeholder="Например: null, Life(), machinery…" autocomplete="off"></label>
+	<label>Тип записей<select id="runtime-kind"><option value="all">Все записи</option><option value="logged">Со стеком</option><option value="skipped">Подавленные повторы</option></select></label>
+	<label>Порядок<select id="runtime-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="count">Больше повторов</option><option value="file">По файлу и строке</option></select></label>
+	<button type="button" id="runtime-reset">Сбросить</button>
+</section>
+<div class="runtime-results-bar">
+	<div class="runtime-tabs" role="group" aria-label="Представление"><button type="button" id="runtime-grouped" aria-pressed="true">По источникам</button><button type="button" id="runtime-timeline" aria-pressed="false">Хронология</button></div>
+	<span id="runtime-result-count" role="status"></span>
+</div>
+<section id="runtime-results" aria-label="Результаты"><p class="runtime-empty">Загрузка снимка…</p></section>
+<footer class="runtime-pagination"><button type="button" id="runtime-prev">← Назад</button><span id="runtime-page"></span><button type="button" id="runtime-next">Далее →</button></footer>
+<p id="runtime-status" role="status" aria-live="polite"></p>
+<dialog id="runtime-export-dialog" aria-labelledby="runtime-export-title">
+	<form method="dialog" class="runtime-dialog-heading"><h2 id="runtime-export-title">Экспорт для анализа</h2><button type="submit" aria-label="Закрыть экспорт">Закрыть ×</button></form>
+	<p>Экспорт не содержит административных ссылок и токенов. Стек может содержать данные игроков — проверьте его перед публикацией.</p>
+	<div class="runtime-export-controls">
+		<label>Выборка<select id="runtime-export-scope"><option value="filtered">С учётом поиска и фильтров</option><option value="all">Весь текущий снимок</option><option value="entry" hidden>Только эта запись</option></select></label>
+		<label>Вариант TXT-отчёта<select id="runtime-export-profile"><option value="simple">Простой список</option><option value="detailed" selected>Подробный разбор</option></select></label>
+		<button type="button" id="runtime-copy">Копировать</button><button type="button" id="runtime-save">Скачать выборку</button>
+	</div>
+	<p id="runtime-export-description"></p>
+	<p id="runtime-export-count"></p>
+	<textarea id="runtime-export-text" readonly spellcheck="false" aria-label="Содержимое экспорта"></textarea>
+	<p>Формат всегда TXT. Выборка включает все подходящие записи независимо от страницы. Если WebView блокирует скачивание, скопируйте текст или скачайте через BYOND новый снимок текущего раздела целиком, без поиска и фильтров:</p>
+	<div class="runtime-export-controls"><a id="runtime-download-txt">Скачать TXT через BYOND</a></div>
+	<p id="runtime-copy-status" role="status" aria-live="polite"></p>
+</dialog>
+<noscript>Для просмотра нужен JavaScript. Экспорт доступен через административное меню рантаймов.</noscript>

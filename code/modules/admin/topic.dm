@@ -2949,7 +2949,12 @@
 	else if(href_list["viewruntime"])
 		var/datum/error_viewer/error_viewer = locate(href_list["viewruntime"])
 		if(!istype(error_viewer))
-			to_chat(usr, "<span class='warning'>That runtime viewer no longer exists.</span>")
+			to_chat(usr, span_warning("Эта запись рантайма больше не существует."))
+			return
+		if(href_list["viewruntime_export"])
+			if(href_list["viewruntime_export"] != "txt")
+				return
+			error_viewer.export_to(owner, href_list["viewruntime_export_mode"] || "detailed")
 			return
 
 		if(href_list["viewruntime_backto"])
