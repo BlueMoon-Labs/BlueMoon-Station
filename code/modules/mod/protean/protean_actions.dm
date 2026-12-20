@@ -46,6 +46,19 @@
 		return FALSE
 	return owner.loc == get_protean_modsuit(owner)
 
+/datum/action/protean/paint
+	name = "Покраска MOD"
+	desc = "Открыть встроенный редактор окраски и скина MOD."
+	button_icon_state = "panel"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_paint)
+	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/paint/IsAvailable(silent = FALSE)
+	if(!..())
+		return FALSE
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	return owner.loc == suit && locate(/obj/item/mod/module/protean_paint) in suit.modules
+
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
 	desc = "Восстановить органы и конечности внутри MOD за 6 единиц металла."
@@ -140,6 +153,17 @@
 /mob/living/carbon/proc/do_protean_pda()
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
 	suit?.integrated_pda?.interact(src)
+
+/mob/living/carbon/proc/protean_paint()
+	set name = "Покраска MOD"
+	set category = "Protean"
+	var/datum/action/protean/paint/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_paint()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	var/obj/item/mod/module/protean_paint/paint_module = locate() in suit?.modules
+	paint_module?.open_editor(src)
 
 /mob/living/carbon/proc/protean_heal()
 	set name = "Восстановить органы и конечности"
@@ -295,6 +319,74 @@
 	module_type = MODULE_TOGGLE
 	var/list/servo_actions = list()
 	var/datum/weakref/servo_wearer_ref
+
+/obj/item/mod/module/protean_kinetic_recharger
+	name = "protean kinetic recovery module"
+	desc = "Встроенный рекуператор возвращает небольшое количество энергии при ходьбе Protean в разложенном MOD."
+	icon_state = "power"
+	removable = FALSE
+	module_type = MODULE_PASSIVE
+	complexity = 0
+	var/charge_per_step = 0.1
+	var/recharge_delay = 1 SECONDS
+	var/atom/movable/listening_wearer
+	COOLDOWN_DECLARE(recharge_cooldown)
+
+/obj/item/mod/module/protean_kinetic_recharger/on_equip()
+	. = ..()
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = mod
+	if(mod?.wearer && protean_mod?.get_protean())
+		listening_wearer = mod.wearer
+		RegisterSignal(listening_wearer, COMSIG_MOVABLE_MOVED, PROC_REF(on_protean_moved))
+
+/obj/item/mod/module/protean_kinetic_recharger/on_unequip()
+	. = ..()
+	stop_listening()
+
+/obj/item/mod/module/protean_kinetic_recharger/on_uninstall(deleting, user)
+	stop_listening()
+	return ..()
+
+/obj/item/mod/module/protean_kinetic_recharger/proc/stop_listening()
+	if(listening_wearer)
+		UnregisterSignal(listening_wearer, COMSIG_MOVABLE_MOVED)
+		listening_wearer = null
+
+/obj/item/mod/module/protean_kinetic_recharger/proc/on_protean_moved(atom/movable/source, atom/old_loc, direction, forced)
+	SIGNAL_HANDLER
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = mod
+	if(source != listening_wearer || forced || !isturf(old_loc) || get_turf(source) == old_loc || !mod?.is_active() || !protean_mod?.get_protean() || !COOLDOWN_FINISHED(src, recharge_cooldown))
+		return
+	if(mod.core?.add_charge(charge_per_step))
+		COOLDOWN_START(src, recharge_cooldown, recharge_delay)
+
+/obj/item/mod/module/protean_paint
+	name = "protean integrated paint module"
+	desc = "Встроенный редактор меняет цвет и скин собственного MOD, как набор для покраски."
+	icon_state = "module"
+	removable = FALSE
+	complexity = 0
+	var/datum/mod_paint_editor/editor
+
+/obj/item/mod/module/protean_paint/Destroy()
+	QDEL_NULL(editor)
+	return ..()
+
+/obj/item/mod/module/protean_paint/proc/open_editor(mob/living/carbon/human/user)
+	var/obj/item/mod/control/pre_equipped/protean/suit = mod
+	if(!istype(suit) || user != suit.get_protean() || user.loc != suit || suit.is_active() || suit.is_activating())
+		return FALSE
+	if(editor?.can_edit(user))
+		editor.ui_interact(user)
+		return TRUE
+	QDEL_NULL(editor)
+	editor = new(src, suit, suit, user)
+	editor.ui_interact(user)
+	return TRUE
+
+/obj/item/mod/module/protean_paint/proc/clear_editor(datum/mod_paint_editor/paint_editor)
+	if(editor == paint_editor)
+		editor = null
 
 /obj/item/mod/module/protean_servo/Initialize(mapload)
 	. = ..()

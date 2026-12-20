@@ -35,15 +35,15 @@
 	return STOP_ATTACK_PROC_CHAIN
 
 /datum/mod_paint_editor
-	var/datum/weakref/kit_ref
+	var/datum/weakref/source_ref
 	var/datum/weakref/mod_ref
 	var/datum/weakref/target_ref
 	var/datum/weakref/user_ref
 	var/list/skins
 	var/message
 
-/datum/mod_paint_editor/New(obj/item/mod/paint/kit, obj/item/mod/control/mod, obj/item/target, mob/user)
-	kit_ref = WEAKREF(kit)
+/datum/mod_paint_editor/New(datum/source, obj/item/mod/control/mod, obj/item/target, mob/user)
+	source_ref = WEAKREF(source)
 	mod_ref = WEAKREF(mod)
 	target_ref = WEAKREF(target)
 	user_ref = WEAKREF(user)
@@ -56,10 +56,15 @@
 
 /datum/mod_paint_editor/Destroy()
 	SStgui.close_uis(src)
-	var/obj/item/mod/paint/kit = kit_ref?.resolve()
-	if(kit?.editor == src)
-		kit.editor = null
-	kit_ref = null
+	var/datum/source = source_ref?.resolve()
+	if(istype(source, /obj/item/mod/paint))
+		var/obj/item/mod/paint/kit = source
+		if(kit.editor == src)
+			kit.editor = null
+	else if(istype(source, /obj/item/mod/module/protean_paint))
+		var/obj/item/mod/module/protean_paint/paint_module = source
+		paint_module.clear_editor(src)
+	source_ref = null
 	mod_ref = null
 	target_ref = null
 	user_ref = null
@@ -75,20 +80,27 @@
 	return target_ref?.resolve()
 
 /datum/mod_paint_editor/proc/can_edit(mob/user)
-	var/obj/item/mod/paint/kit = kit_ref?.resolve()
+	var/datum/source = source_ref?.resolve()
 	var/obj/item/mod/control/mod = get_mod()
 	var/obj/item/target = get_target()
-	if(!user || user != user_ref?.resolve() || QDELETED(kit) || QDELETED(mod) || QDELETED(target))
+	if(!user || user != user_ref?.resolve() || QDELETED(source) || QDELETED(mod) || QDELETED(target))
 		return FALSE
-	if(user.incapacitated() || !user.is_holding(kit) || !user.CanReach(target) || mod.is_active() || mod.is_activating())
+	var/obj/item/mod/module/protean_paint/paint_module = astype(source, /obj/item/mod/module/protean_paint)
+	var/obj/item/mod/paint/kit = astype(source, /obj/item/mod/paint)
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(mod, /obj/item/mod/control/pre_equipped/protean)
+	var/is_inbuilt_editor = paint_module && paint_module.mod == mod && user == protean_mod?.get_protean() && user.loc == mod
+	if(user.incapacitated() || (!is_inbuilt_editor && (!kit || !user.is_holding(kit) || !user.CanReach(target))) || mod.is_active() || mod.is_activating())
 		return FALSE
 	return target == mod || (target in mod.get_mod_parts(include_cell = FALSE))
 
 /datum/mod_paint_editor/ui_state(mob/user)
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(get_mod(), /obj/item/mod/control/pre_equipped/protean)
+	if(protean_mod && user == protean_mod.get_protean() && user.loc == protean_mod)
+		return GLOB.contained_state
 	return GLOB.conscious_state
 
 /datum/mod_paint_editor/ui_status(mob/user, datum/ui_state/state)
-	return can_edit(user) ? GLOB.conscious_state.can_use_topic(src, user) : UI_CLOSE
+	return can_edit(user) ? state.can_use_topic(src, user) : UI_CLOSE
 
 /datum/mod_paint_editor/ui_host()
 	return get_target()
