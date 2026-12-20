@@ -48,21 +48,42 @@ SUBSYSTEM_DEF(replay)
 	var/part = 1
 	while(fexists(output_path))
 		output_path = "[GLOB.log_directory]/replay-[++part].bmr"
-	// Список доверенных задаёт оператор. Секреты создаются существующим rust-g.
-	var/list/trusted
+	// Ошибки списка доверенных ограничивают выдачу доступа, но не запись раунда.
+	var/list/trusted_config
+	var/list/trusted = list()
 	var/list/access_config
 	try
-		trusted = read_access_config("[global.config.directory]/replay_trusted.json", "\[")
+		trusted_config = read_access_config("[global.config.directory]/replay_trusted.json", "\[")
+	catch
+		log_game("Не удалось прочитать replay_trusted.json; реплей будет записан без доверенных администраторов (раунд [GLOB.round_id]).")
+	if(islist(trusted_config))
+		for(var/entry in trusted_config)
+			if(!istext(entry))
+				log_game("replay_trusted.json: пропущена запись, не являющаяся строкой (раунд [GLOB.round_id]).")
+				continue
+			var/admin_ckey = ckey(entry)
+			if(!length(admin_ckey) || length(admin_ckey) > 64)
+				log_game("replay_trusted.json: пропущена запись с пустым или слишком длинным ckey (раунд [GLOB.round_id]).")
+				continue
+			if(!(admin_ckey in trusted))
+				trusted += admin_ckey
+			if(length(trusted) >= 128)
+				break
+	else
+		log_game("replay_trusted.json отсутствует или некорректен; реплей будет записан без доверенных администраторов (раунд [GLOB.round_id]).")
+	try
 		if(fexists("[global.config.directory]/replay_access.json"))
 			access_config = read_access_config("[global.config.directory]/replay_access.json", "{")
 		else
 			access_config = list("server" = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32), "administrators" = list())
 	catch
-		report_creation_failure("некорректная конфигурация доступа")
-		return ..()
-	if(!islist(trusted) || length(trusted) > 128 || !islist(access_config) || !islist(access_config["administrators"]))
-		report_creation_failure("нужен корректный список доверенных ckey (не более 128) и хранилище ключей")
-		return ..()
+		log_game("Не удалось прочитать replay_access.json; хранилище ключей будет создано заново (раунд [GLOB.round_id]).")
+	if(!islist(access_config))
+		access_config = list("server" = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32), "administrators" = list())
+	if(!islist(access_config["administrators"]))
+		access_config["administrators"] = list()
+	if(!valid_crypto_hex(access_config["server"], 64))
+		access_config["server"] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 	crypto_server = access_config["server"]
 	if(!valid_crypto_hex(crypto_server, 64))
 		report_creation_failure("неверный идентификатор сервера в хранилище ключей")
@@ -71,19 +92,16 @@ SUBSYSTEM_DEF(replay)
 	access_keys = list()
 	var/list/administrators = list()
 	for(var/admin_ckey in trusted)
-		if(!istext(admin_ckey) || !length(admin_ckey) || length(admin_ckey) > 64 || admin_ckey != ckey(admin_ckey))
-			report_creation_failure("replay_trusted.json содержит некорректный ckey")
-			return ..()
 		var/datum/admins/holder = GLOB.admin_datums[admin_ckey]
 		if(!holder)
 			holder = GLOB.deadmins[admin_ckey]
 		var/required_rights = R_ADMIN | R_SENSITIVE
 		if(holder?.rank && (holder.rank.rights & required_rights) == required_rights)
-			if(isnull(stored_access_keys[admin_ckey]))
+			if(!valid_crypto_hex(stored_access_keys[admin_ckey], 64))
 				stored_access_keys[admin_ckey] = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 			if(!valid_crypto_hex(stored_access_keys[admin_ckey], 64))
-				report_creation_failure("некорректный ключ администратора в хранилище доступа")
-				return ..()
+				log_game("Не удалось подготовить ключ доступа администратора; запись реплея продолжится без него (раунд [GLOB.round_id]).")
+				continue
 			administrators += admin_ckey
 			access_keys[admin_ckey] = stored_access_keys[admin_ckey]
 	if(!length(administrators))
@@ -93,8 +111,7 @@ SUBSYSTEM_DEF(replay)
 	// Копию открытых событий на диск не пишем. Сохраняем только секретный конфиг.
 	rustg_file_write(json_encode(access_config), "[global.config.directory]/replay_access.json")
 	if(file2text("[global.config.directory]/replay_access.json") != json_encode(access_config))
-		report_creation_failure("не удалось сохранить ключи доступа в replay_access.json")
-		return ..()
+		log_game("Не удалось сохранить replay_access.json; запись реплея продолжится, но новые ключи доступа могут быть недоступны после перезапуска (раунд [GLOB.round_id]).")
 	crypto_id = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 	crypto_secret = rustg_csprng_chacha20(RUSTG_RNG_FORMAT_HEX, 32)
 	if(!valid_crypto_hex(crypto_id, 64) || !valid_crypto_hex(crypto_secret, 64))
@@ -552,7 +569,12 @@ SUBSYSTEM_DEF(replay)
 	var/list/trusted = read_access_config("[global.config.directory]/replay_trusted.json", "\[")
 	if(!islist(trusted))
 		return "список доверенных недоступен или некорректен"
-	if(!(user.ckey in trusted))
+	var/is_trusted = FALSE
+	for(var/entry in trusted)
+		if(istext(entry) && ckey(entry) == user.ckey)
+			is_trusted = TRUE
+			break
+	if(!is_trusted)
 		return "ckey отсутствует в списке доверенных"
 	if(!valid_crypto_hex(access_keys[user.ckey], 64) || !valid_crypto_hex(crypto_server, 64))
 		return "ключ доступа ещё не подготовлен; обратитесь к оператору и начните новый раунд"
