@@ -4186,7 +4186,9 @@
 			if(!viewer_screen.set_viewport_size(width, height))
 				return
 			if(!was_ready)
-				// Первый замер приходит после winset из ByondUi: перерисовываем кадр с учётом его сторон.
+				// Первый замер может прийти раньше сигнала видимости окна: повторно регистрируем карту у клиента.
+				viewer_screen.display_to_client(usr.client)
+				// Перерисовываем кадр с учётом сторон нативного контрола.
 				push_preview_update()
 			schedule_preview_update()
 			return FALSE
@@ -5002,6 +5004,9 @@ GLOBAL_LIST_EMPTY(character_preview_backgrounds)
 /atom/movable/screen/map_view/character_setup_screen/display_to_client(client/show_to)
 	. = ..()
 	apply_native_camera()
+	// Контрол карты может появиться раньше регистрации экрана; повторяем кадр после подключения клиента.
+	if(cached_source)
+		update_character(cached_source, cached_background_state, cached_auto_fit, cached_single_view, cached_direction, cached_zoom, cached_reference, cached_background_style)
 
 /atom/movable/screen/map_view/character_setup_screen/hide_from(mob/hide_from)
 	. = ..()
