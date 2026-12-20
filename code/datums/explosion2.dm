@@ -237,11 +237,9 @@
 		return TRUE
 	// Set up variables
 	var/turf/T
-	var/turf/expanding
 	var/power
 	var/returned
 	var/blocked
-	var/dir
 	// insanity define to explode a turf with a certain amount of power, direction, and set returned.
 #define WEX_ACT(_T, _P, _D)  \
 	returned = max(0, _T.wave_explode(_P, src, _D)); \
@@ -263,100 +261,62 @@
 	var/list/turf/edges = src.edges
 	var/list/turf/powers = src.powers
 	var/list/turf/exploded_last = src.exploded_last
+	var/z_level = null
+	var/list/edge_data = list()
+	var/list/exploded_last_data = list()
+	var/list/cardinal_results = list()
+	for(var/i in edges)
+		T = i
+		z_level = T.z
+		edge_data += list(list("x" = T.x, "y" = T.y, "dirs" = edges[T], "power" = powers[T]))
+	for(var/turf/exploded_turf as anything in exploded_last)
+		exploded_last_data += list(list("x" = exploded_turf.x, "y" = exploded_turf.y))
 
-	// prepare expansions
-	var/list/turf/edges_next = list()
-	var/list/turf/powers_next = list()
-	var/list/turf/powers_returned = list()
-	var/list/turf/diagonals = list()
-	var/list/turf/diagonal_powers = list()
-	var/list/turf/diagonal_powers_max = list()
-
-	// to_chat(world, "DEBUG: cycle start edges [english_list_assoc(edges)]")
-
-	// Process cardinals:
-	// Explode all cardinals and expand in directions, gathering all cardinals it should go to.
-	// Power for when things meet in the middle should be the greatest of the two.
+	// Обрабатываем текущие кардинальные турфы в DM, а распространение границ считает Rust.
 	for(var/i in edges)
 		T = i
 		power = powers[T]
-		dir = edges[T]
-		WEX_ACT(T, power, dir)
-		if(returned < power_considered_dead)
+		WEX_ACT(T, power, edges[T])
+		cardinal_results += list(list("x" = T.x, "y" = T.y, "returned" = returned))
+
+	var/list/prepared = json_decode(rustg_wave_explosion_prepare(json_encode(list(
+		"edges" = edge_data,
+		"results" = cardinal_results,
+		"exploded_last" = exploded_last_data,
+		"dead_power" = power_considered_dead,
+	))))
+	var/list/diagonals = list()
+	var/list/diagonal_powers = list()
+	for(var/list/diagonal_data as anything in prepared?["diagonals"])
+		var/turf/diagonal_turf = locate(diagonal_data["x"], diagonal_data["y"], z_level)
+		if(!isturf(diagonal_turf))
 			continue
-		powers_returned[T] = returned
-	// diagonal power calc when multiple things hit one diagonal
-#define CALCULATE_DIAGONAL_POWER(existing, adding, maximum) min(maximum, existing + adding)
-	// diagonal hitting cardinal expansion
-#define CALCULATE_DIAGONAL_CROSS_POWER(existing, adding) max(existing, adding)
-	// insanity define to mark the next set of cardinals.
-#define CARDINAL_MARK(ndir, cdir, edir) \
-	if(edir & cdir) { \
-		expanding = get_step(T,ndir); \
-		if(expanding && !exploded_last[expanding] && !edges[expanding]) { \
-			powers_next[expanding] = max(powers_next[expanding], returned); \
-			edges_next[expanding] = (cdir | edges_next[expanding]); \
-		}; \
-	};
+		diagonals[diagonal_turf] = diagonal_data["dirs"]
+		diagonal_powers[diagonal_turf] = diagonal_data["power"]
 
-	// insanity define to do diagonal marking as 2 substeps
-#define DIAGONAL_SUBSTEP(ndir, cdir, edir) \
-	expanding = get_step(T,ndir); \
-	if(expanding && !exploded_last[expanding] && !edges[expanding]) { \
-		if(!edges_next[expanding]) { \
-			diagonal_powers_max[expanding] = max(diagonal_powers_max[expanding], returned, powers[T]); \
-			diagonal_powers[expanding] = CALCULATE_DIAGONAL_POWER(diagonal_powers[expanding], returned, diagonal_powers_max[expanding]); \
-			diagonals[expanding] = (cdir | diagonals[expanding]); \
-		}; \
-		else { \
-			powers_next[expanding] = CALCULATE_DIAGONAL_CROSS_POWER(powers_next[expanding], returned); \
-		}; \
-	};
-
-	// insanity define to mark the diagonals that would otherwise be missed
-	// this only works because right now, WEX_DIR_X is the same as a byond dir
-	// and we know we're only passing in one dir at a time.
-	// if this ever stops being the case, and explosions break when you touch this, now you know why.
-#define DIAGONAL_MARK(ndir, cdir, edir) \
-	if(edir & cdir) { \
-		DIAGONAL_SUBSTEP(turn(ndir, 90), turn(cdir, 90), edir); \
-		DIAGONAL_SUBSTEP(turn(ndir, -90), turn(cdir, -90), edir); \
-	};
-
-		CARDINAL_MARK(NORTH, WEX_DIR_NORTH, dir)
-		CARDINAL_MARK(SOUTH, WEX_DIR_SOUTH, dir)
-		CARDINAL_MARK(EAST, WEX_DIR_EAST, dir)
-		CARDINAL_MARK(WEST, WEX_DIR_WEST, dir)
-
-	// to_chat(world, "DEBUG: cycle mid edges_next [english_list_assoc(edges_next)]")
-
-	// Sweep after cardinals for diagonals
-	for(var/i in edges)
-		T = i
-		power = powers[T]
-		dir = edges[T]
-		returned = powers_returned[T]
-		DIAGONAL_MARK(NORTH, WEX_DIR_NORTH, dir)
-		DIAGONAL_MARK(SOUTH, WEX_DIR_SOUTH, dir)
-		DIAGONAL_MARK(EAST, WEX_DIR_EAST, dir)
-		DIAGONAL_MARK(WEST, WEX_DIR_WEST, dir)
-
-	// to_chat(world, "DEBUG: cycle mid diagonals [english_list_assoc(diagonals)]")
-
-	// Process diagonals:
+	var/list/diagonal_results = list()
 	for(var/i in diagonals)
 		T = i
 		power = diagonal_powers[T]
-		dir = diagonals[T]
-		WEX_ACT(T, power, dir)
-		if(returned < power_considered_dead)
-			continue
-		CARDINAL_MARK(NORTH, WEX_DIR_NORTH, dir)
-		CARDINAL_MARK(SOUTH, WEX_DIR_SOUTH, dir)
-		CARDINAL_MARK(EAST, WEX_DIR_EAST, dir)
-		CARDINAL_MARK(WEST, WEX_DIR_WEST, dir)
+		WEX_ACT(T, power, diagonals[T])
+		diagonal_results += list(list("x" = T.x, "y" = T.y, "returned" = returned))
 
-	// to_chat(world, "DEBUG: cycle end edges_next [english_list_assoc(edges_next)]")
+	var/list/final_edges = json_decode(rustg_wave_explosion_finish(json_encode(list(
+		"edges_next" = prepared?["edges_next"],
+		"diagonals" = prepared?["diagonals"],
+		"results" = diagonal_results,
+		"current_edges" = edge_data,
+		"exploded_last" = exploded_last_data,
+		"dead_power" = power_considered_dead,
+	))))
+	var/list/turf/edges_next = list()
+	var/list/turf/powers_next = list()
+	for(var/list/edge_data_entry as anything in final_edges)
+		var/turf/edge_turf = locate(edge_data_entry["x"], edge_data_entry["y"], z_level)
+		if(!isturf(edge_turf))
+			continue
+		edges_next[edge_turf] = edge_data_entry["dirs"]
+		powers_next[edge_turf] = edge_data_entry["power"]
 
 	// flush lists - reuse exploded_last list instead of creating new one
 	exploded_last.Cut()
@@ -370,10 +330,3 @@
 #undef SHOULD_SUSPEND
 
 #undef WEX_ACT
-
-#undef CALCULATE_DIAGONAL_POWER
-#undef CALCULATE_DIAGONAL_CROSS_POWER
-
-#undef DIAGONAL_SUBSTEP
-#undef DIAGONAL_MARK
-#undef CARDINAL_MARK

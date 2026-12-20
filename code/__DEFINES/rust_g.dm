@@ -592,3 +592,14 @@
 /// See https://github.com/paralleldrive/cuid2 for specifics on version 2 CUIDs.
 #define rustg_generate_cuid2_length(length) RUSTG_CALL(RUST_G, "cuid2_len")("[length]")
 
+// Подготавливает геометрию обычного взрыва и возвращает JSON с расстояниями и уровнями воздействия.
+#define rustg_explosion_prepare(json) RUSTG_CALL(RUST_G, "rustg_explosion_prepare")(json)
+// Выполняет кардинальную и диагональную часть распространения волнового взрыва.
+#define rustg_wave_explosion_prepare(json) RUSTG_CALL(RUST_G, "rustg_wave_explosion_prepare")(json)
+// Завершает распространение волнового взрыва после обработки диагональных турфов.
+#define rustg_wave_explosion_finish(json) RUSTG_CALL(RUST_G, "rustg_wave_explosion_finish")(json)
+// Пакетно рассчитывает вклады источника света в углы.
+#define rustg_lighting_source_contributions(json) RUSTG_CALL(RUST_G, "rustg_lighting_source_contributions")(json)
+// Рассчитывает числовую матрицу освещения для одного объекта.
+#define rustg_lighting_matrix(json) RUSTG_CALL(RUST_G, "rustg_lighting_matrix")(json)
+
