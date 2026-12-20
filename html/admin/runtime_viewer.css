@@ -1,0 +1,84 @@
+body {
+	margin: 0;
+	background: #101820;
+	color: #dfe7ef;
+	font: 14px/1.5 "Segoe UI", sans-serif;
+}
+.runtime-viewer { --runtime-border: #304253; --runtime-muted: #a6b6c5; padding: 20px 24px; }
+.runtime-viewer *, #runtime-export-dialog * { box-sizing: border-box; }
+.runtime-viewer h1 { padding: 0; margin: 2px 0; color: #f3f7fa; font-size: 30px; font-weight: 650; }
+.runtime-viewer p { margin: 8px 0; }
+.runtime-viewer button, .runtime-viewer a, .runtime-viewer a:visited, .runtime-viewer a:link {
+	border: 1px solid var(--runtime-border);
+	border-radius: 5px;
+	background: #213344;
+	color: #e4edf5;
+	padding: 7px 12px;
+	margin: 0;
+	font: inherit;
+	cursor: pointer;
+	text-decoration: none;
+}
+.runtime-viewer button:hover, .runtime-viewer a:hover { background: #304b61; color: #fff; }
+.runtime-viewer button:disabled { opacity: .4; cursor: default; }
+.runtime-viewer :focus-visible { outline: 2px solid #73d5d9; outline-offset: 3px; }
+.runtime-viewer .runtime-primary, .runtime-viewer button[aria-pressed="true"] { background: #135d68; border-color: #318993; color: #f1ffff; }
+.runtime-nav, .runtime-heading, .runtime-results-bar, .runtime-tabs, .runtime-pagination, .runtime-export-controls, .runtime-dialog-heading { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.runtime-nav { margin-bottom: 18px; }
+.runtime-heading, .runtime-results-bar, .runtime-dialog-heading { justify-content: space-between; }
+.runtime-heading { margin-bottom: 20px; }
+.runtime-heading p, .runtime-eyebrow, #runtime-result-count, #runtime-export-count, #runtime-context { color: var(--runtime-muted); }
+.runtime-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.6px; }
+.runtime-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.runtime-stats > div { background: #1b2a37; border: 1px solid var(--runtime-border); border-radius: 7px; padding: 12px 16px; }
+.runtime-stats span { color: var(--runtime-muted); font-size: 12px; display: block; }
+.runtime-stats strong { font-size: 28px; display: block; color: #8ed8de; font-weight: 600; }
+.runtime-stats > div:nth-child(2) strong { color: #edbc79; }
+.runtime-note { color: var(--runtime-muted); padding: 8px 0; font-size: 12px; }
+.runtime-note summary { cursor: pointer; }
+.runtime-toolbar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; background: #172430; padding: 14px; margin: 12px 0 18px; border-radius: 7px; }
+.runtime-viewer label { display: flex; flex-direction: column; gap: 5px; color: var(--runtime-muted); font-size: 12px; }
+.runtime-search { flex: 1; min-width: 220px; }
+.runtime-viewer input, .runtime-viewer select, .runtime-viewer textarea {
+	border: 1px solid #40576a;
+	border-radius: 4px;
+	padding: 8px;
+	background: #0f1b25;
+	color: #e4edf5;
+	font: 14px "Segoe UI", sans-serif;
+}
+.runtime-results-bar { margin-bottom: 12px; }
+.runtime-table-wrap { overflow-x: auto; border: 1px solid var(--runtime-border); border-radius: 6px; }
+.runtime-viewer table { border-collapse: collapse; width: 100%; table-layout: auto; }
+.runtime-viewer th { text-align: left; background: #213344; color: var(--runtime-muted); font-size: 12px; white-space: nowrap; padding: 10px 12px; }
+.runtime-viewer td { padding: 12px; border-top: 1px solid var(--runtime-border); vertical-align: top; }
+.runtime-viewer tbody tr:nth-child(even) { background: #16232f; }
+.runtime-viewer tbody tr:hover { background: #1c2f3e; }
+.runtime-file { font: 12px/1.6 Consolas, monospace; color: #8ed8de; overflow-wrap: anywhere; }
+.runtime-message { margin-top: 4px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.runtime-time { white-space: nowrap; font: 12px/1.7 Consolas, monospace; color: var(--runtime-muted); }
+.runtime-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.runtime-skip { color: #edbc79; }
+.runtime-table-wrap a { display: inline-block; white-space: nowrap; }
+.runtime-entry { background: #182735; border: 1px solid var(--runtime-border); border-radius: 6px; margin: 8px 0; }
+.runtime-entry > summary { padding: 12px 14px; cursor: pointer; overflow-wrap: anywhere; }
+.runtime-entry > summary > span { margin-right: 12px; }
+.runtime-entry > summary .runtime-message { display: block; margin-left: 18px; }
+.runtime-entry-body { padding: 0 14px 14px; }
+.runtime-entry-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.runtime-viewer pre { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; background: #0d1720; border: 1px solid var(--runtime-border); border-radius: 4px; padding: 14px; font: 13px/1.6 Consolas, monospace; user-select: text; }
+.runtime-empty { padding: 36px 20px; text-align: center; border: 1px dashed var(--runtime-border); border-radius: 6px; color: var(--runtime-muted); }
+.runtime-pagination { justify-content: center; padding-top: 18px; }
+#runtime-status, #runtime-copy-status { min-height: 1.5em; color: #8ed8de; }
+#runtime-export-dialog { width: min(940px, 95vw); max-height: 92vh; overflow: auto; background: #182735; color: #e4edf5; border: 1px solid #547086; border-radius: 8px; padding: 20px; }
+#runtime-export-dialog::backdrop { background: #000b; }
+#runtime-export-dialog h2 { padding: 0; color: #edf5fb; font-size: 20px; }
+#runtime-export-dialog p { color: #b8c8d5; font-size: 12px; }
+.runtime-export-controls { align-items: end; }
+#runtime-export-text { width: 100%; height: 38vh; resize: vertical; font: 12px/1.5 Consolas, monospace; }
+@media (max-width: 720px) {
+	.runtime-viewer { padding: 12px; }
+	.runtime-stats { grid-template-columns: repeat(2, 1fr); }
+	.runtime-heading h1 { font-size: 25px; }
+	.runtime-toolbar label { flex: 1; }
+}
