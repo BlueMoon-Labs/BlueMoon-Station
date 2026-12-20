@@ -3,19 +3,24 @@
 	being_pollinated = FALSE
 	if(!myseed || dead || plant_health <= 0 || !isturf(loc))
 		return
-	for(var/obj/machinery/hydroponics/neighbor in oview(1, src))
-		var/obj/item/seeds/recipient = neighbor.myseed
-		if(!recipient || neighbor.dead || neighbor.plant_health <= 0 || !Adjacent(neighbor))
+	// Обходим только восемь соседних клеток, не создавая полный список объектов через oview().
+	for(var/direction in GLOB.alldirs)
+		var/turf/neighbor_turf = get_step(src, direction)
+		if(!neighbor_turf)
 			continue
-		being_pollinated = TRUE
-		if(myseed.potency >= 0)
-			recipient.set_potency(round(recipient.potency + (myseed.potency - recipient.potency) * 0.1))
-		if(myseed.instability >= 0 && !recipient.get_gene(/datum/plant_gene/trait/safe_instability))
-			recipient.set_instability(round(recipient.instability + (myseed.instability - recipient.instability) * 0.1))
-		if(myseed.yield >= 0)
-			recipient.set_yield(round((recipient.yield + myseed.yield) * 0.5))
-		if(recipient.instability >= 20 && prob(70))
-			recipient.accept_pollen(myseed)
+		for(var/obj/machinery/hydroponics/neighbor as anything in neighbor_turf)
+			var/obj/item/seeds/recipient = neighbor.myseed
+			if(!recipient || neighbor.dead || neighbor.plant_health <= 0 || !Adjacent(neighbor))
+				continue
+			being_pollinated = TRUE
+			if(myseed.potency >= 0)
+				recipient.set_potency(round(recipient.potency + (myseed.potency - recipient.potency) * 0.1))
+			if(myseed.instability >= 0 && !recipient.get_gene(/datum/plant_gene/trait/safe_instability))
+				recipient.set_instability(round(recipient.instability + (myseed.instability - recipient.instability) * 0.1))
+			if(myseed.yield >= 0)
+				recipient.set_yield(round((recipient.yield + myseed.yield) * 0.5))
+			if(recipient.instability >= 20 && prob(70))
+				recipient.accept_pollen(myseed)
 
 /obj/machinery/hydroponics/proc/lock_mutation(obj/item/gun/energy/floragun/flowergun, mob/user)
 	var/obj/item/seeds/plant = myseed
