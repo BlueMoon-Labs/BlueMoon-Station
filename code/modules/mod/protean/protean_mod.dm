@@ -443,4 +443,8 @@ GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
 	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
 		return UI_CLOSE
-	return user.shared_ui_interaction(src_object)
+	if(!user.client)
+		return UI_CLOSE
+	if(user.stat)
+		return UI_DISABLED
+	return UI_INTERACTIVE
