@@ -5311,7 +5311,6 @@
 "dnk" = (
 /obj/machinery/vending/hydroseeds{
 	can_astar_pass = 1;
-	all_products_free = 1
 	},
 /turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -20683,7 +20682,6 @@
 "mtB" = (
 /obj/machinery/vending/hydronutrients{
 	can_astar_pass = 1;
-	all_products_free = 1
 	},
 /turf/open/floor/plasteel/dark/smooth/herringbone,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -40691,7 +40689,6 @@
 /area/lavaland/surface/outdoors)
 "xIy" = (
 /obj/machinery/vending/boozeomat{
-	all_products_free = 1
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)

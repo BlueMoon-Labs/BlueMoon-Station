@@ -153,10 +153,10 @@
 	to_chat(human, span_notice("Your nanomass assimilates the foreign organ."))
 
 /datum/species/protean/apply_damage(damage, damagetype = BRUTE, def_zone, blocked, mob/living/carbon/human/H, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, can_dismember = TRUE)
-	if(!forced && H.loc == get_protean_modsuit(H))
+	if(H && !forced && H.loc == get_protean_modsuit(H))
 		return FALSE
 	. = ..()
-	if(!.)
+	if(!. || !H)
 		return
 	var/obj/item/organ/stomach/protean/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
 	if(istype(stomach))

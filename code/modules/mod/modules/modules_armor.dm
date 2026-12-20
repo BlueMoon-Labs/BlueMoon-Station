@@ -58,7 +58,10 @@
 
 /obj/item/mod/control/proc/get_armor_visual_tier()
 	var/armor_count = 0
-	for(var/obj/item/mod/module/armor/armor_module as anything in modules)
+	for(var/obj/item/mod/module/module as anything in modules)
+		if(!istype(module, /obj/item/mod/module/armor))
+			continue
+		var/obj/item/mod/module/armor/armor_module = module
 		if(armor_module.armor_module_type)
 			armor_count++
 			if(armor_count >= 2)

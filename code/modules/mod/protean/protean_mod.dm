@@ -64,7 +64,7 @@
 	stored_skin = null
 	return ..()
 
-/obj/item/mod/control/pre_equipped/protean/proc/get_protean()
+/obj/item/mod/control/pre_equipped/protean/proc/get_protean() as /mob/living/carbon/human
 	var/obj/item/mod/core/protean/protean_core = core
 	return protean_core?.linked_protean
 
