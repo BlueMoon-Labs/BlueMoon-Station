@@ -8,7 +8,7 @@
 		var/turf/neighbor_turf = get_step(src, direction)
 		if(!neighbor_turf)
 			continue
-		for(var/obj/machinery/hydroponics/neighbor as anything in neighbor_turf)
+		for(var/obj/machinery/hydroponics/neighbor in neighbor_turf)
 			var/obj/item/seeds/recipient = neighbor.myseed
 			if(!recipient || neighbor.dead || neighbor.plant_health <= 0 || !Adjacent(neighbor))
 				continue
