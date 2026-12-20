@@ -117,7 +117,8 @@
 /datum/species/protean/proc/equip_modsuit(mob/living/carbon/human/human)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	if(!suit)
-		suit = new(human.drop_location())
+		// Встроенный MOD создаётся до выбора стартовой точки, поэтому не кладём его на тайл лобби.
+		suit = new()
 		set_protean_modsuit(human, suit)
 	var/obj/item/mod/core/protean/core = suit.core
 	core.set_linked_protean(human)
