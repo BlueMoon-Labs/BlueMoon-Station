@@ -59,7 +59,7 @@
 	name = "The paper mask"
 	alternate_worn_layer = BACK_LAYER
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
+/obj/item/clothing/mask/gas/catcrin_version/mihana_mask
 	name = "Andromeda Mask"
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
 	icon_state = "mihana_mask"
@@ -145,7 +145,7 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
+/obj/item/clothing/mask/gas/catcrin_version/winter_mask
 	name = "Ami's Winter Mask"
 	desc = "If you look closely, the owner's name, Ami'Ira Vel'Ssaran, is written on the inside of the mask. On the outside, it's a regular white military-style mask."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
