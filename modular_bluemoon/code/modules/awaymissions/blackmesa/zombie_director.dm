@@ -3,6 +3,8 @@
 	var/min_wave_interval = 1800
 	var/max_wave_interval = 6000
 	var/max_zombies_per_wave = 40
+	// Ограничивает общий живой состав, чтобы волны не накапливались весь раунд.
+	var/max_active_zombies = 100
 	var/horde_size_multiplier = 1.0
 	var/special_infected_interval = 10 MINUTES
 	var/next_special_infected_time = 0
@@ -152,6 +154,14 @@
 			specials += Z
 	return specials
 
+/datum/ai_director/zombie_mission/proc/count_active_zombies()
+	var/count = 0
+	for(var/mob/living/simple_animal/hostile/infected/Z as anything in active_zombies)
+		if(!Z || QDELETED(Z) || Z.stat == DEAD)
+			continue
+		count++
+	return count
+
 /datum/ai_director/zombie_mission/proc/has_special_type(list/alive_specials, mob_type)
 	for(var/mob/living/simple_animal/hostile/infected/Z in alive_specials)
 		if(Z.type == mob_type)
@@ -181,6 +191,8 @@
 	if(!players || !players.len)
 		return
 	if(is_generator_horde_active(TRUE))
+		return
+	if(count_active_zombies() >= max_active_zombies)
 		return
 	if(world.time - last_special_event_time < min_special_event_interval)
 		return
@@ -343,7 +355,10 @@
 		return FALSE
 
 	var/wave_size_bonus = (difficulty_level >= 6) ? 5 : 0
-	var/zombies_to_spawn = max(1, round(min(threat_level + wave_size_bonus, max_zombies_per_wave) * horde_size_multiplier))
+	var/available_zombie_slots = max_active_zombies - count_active_zombies()
+	if(available_zombie_slots <= 0)
+		return FALSE
+	var/zombies_to_spawn = min(available_zombie_slots, max(1, round(min(threat_level + wave_size_bonus, max_zombies_per_wave) * horde_size_multiplier)))
 	if(zombies_to_spawn < threat_level)
 		log_world("[src] Reducing wave from [threat_level] to [zombies_to_spawn] zombies (wave=[current_wave_number + 1], multiplier=[horde_size_multiplier], cap=[max_zombies_per_wave])")
 
@@ -475,7 +490,7 @@
 	var/batch = min(wave_batch_size, min(wave_zombies_remaining, wave_spawn_turfs.len))
 	var/attempts = 0
 
-	while(wave_zombies_remaining > 0 && attempts < batch && wave_spawn_turfs.len)
+	while(wave_zombies_remaining > 0 && attempts < batch && wave_spawn_turfs.len && count_active_zombies() < max_active_zombies)
 		attempts++
 		var/turf/spawn_turf = pick(wave_spawn_turfs)
 		if(!spawn_turf)
@@ -515,8 +530,12 @@
 			log_world("[src] Failed to spawn zombie at [spawn_turf]")
 
 	if(wave_zombies_remaining > 0 && wave_spawn_turfs.len)
-		addtimer(CALLBACK(src, PROC_REF(spawn_wave_step)), 2 SECONDS)
-		return
+		if(count_active_zombies() >= max_active_zombies)
+			log_world("[src] Stopping wave spawn at active zombie cap ([max_active_zombies])")
+			wave_zombies_remaining = 0
+		else
+			addtimer(CALLBACK(src, PROC_REF(spawn_wave_step)), 2 SECONDS)
+			return
 
 	var/wave_size = wave_spawned_zombies.len
 	log_world("[src] Wave complete: intended=[wave_intended], spawned=[wave_size], failed=[wave_failed_spawns]")
@@ -804,6 +823,9 @@
 		return FALSE
 	if(!pulse_size || pulse_size < 1)
 		pulse_size = 5
+	pulse_size = min(pulse_size, max_active_zombies - count_active_zombies())
+	if(pulse_size <= 0)
+		return FALSE
 
 	var/list/spawn_turfs = list()
 	for(var/turf/candidate in range(9, T))
