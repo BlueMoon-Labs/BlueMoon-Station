@@ -56,6 +56,13 @@
 /obj/effect/projector/skyscraper/height
 	projection_icon = 'modular_bluemoon/icons/projection/skyscraper_height.dmi'
 
+/obj/effect/projector/pomoyka
+	anchored = TRUE
+	color = null
+	projection_icon = 'modular_bluemoon/icons/projection/pomoyka.dmi'
+	projection_icon_state = "window"
+	projection_state = null
+
 /area/hilbertshotel
 	var/list/projectors = list()
 

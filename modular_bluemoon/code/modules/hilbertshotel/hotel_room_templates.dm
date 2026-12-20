@@ -174,6 +174,13 @@
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
 
+/datum/map_template/hilbertshotel/apartment/pomoyka
+	name = "Donator-Pomoyka"
+	mappath = '_maps/templates/hilbertshotel/pomoyka.dmm'
+	landingZoneRelativeX = 9
+	landingZoneRelativeY = 4
+	category = GHC_DONATOR
+
 #undef GHC_MISC
 #undef GHC_APARTMENT
 #undef GHC_BEACH
