@@ -627,9 +627,6 @@
 		else if(!geometry_changed && applied_power)
 			// FASTEST: only color/power changed — derive raw falloff from effect_str, skip ALL cone math
 			// Typical for wall lights toggling power states or changing color
-			var/_applied_lum_r = applied_lum_r
-			var/_applied_lum_g = applied_lum_g
-			var/_applied_lum_b = applied_lum_b
 			var/_lum_r = lum_r
 			var/_lum_g = lum_g
 			var/_lum_b = lum_b
