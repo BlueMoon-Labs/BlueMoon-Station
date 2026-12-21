@@ -773,6 +773,8 @@
 /obj/effect/abstract/eyelid_effect
 	name = "eyelid"
 	layer = -1000
+	// Глаза открыты с момента появления, даже если таймер моргания не запустится.
+	alpha = 0
 	vis_flags = VIS_INHERIT_DIR | VIS_INHERIT_PLANE | VIS_INHERIT_ID
 
 /// Блокер свечения на эмиссивной плоскости: наследует прозрачность века,

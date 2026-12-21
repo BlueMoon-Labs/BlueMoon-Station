@@ -1993,6 +1993,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD - форма рассыпания для Одной Жизни
 	READ_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	READ_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	var/list/saved_hardlight_layers
+	READ_PLAYER_SAVE(S, document, "rig_hardlight_layers", saved_hardlight_layers)
+	rig_hardlight_layers = list()
+	if(islist(saved_hardlight_layers))
+		for(var/layer_key in GLOB.rig_hardlight_options)
+			if(layer_key in saved_hardlight_layers)
+				rig_hardlight_layers += layer_key
 	READ_PLAYER_SAVE(S, document, "persistent_scars", persistent_scars)
 	READ_PLAYER_SAVE(S, document, "scars1", scars_list["1"])
 	READ_PLAYER_SAVE(S, document, "scars2", scars_list["2"])
@@ -2979,6 +2986,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	WRITE_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	WRITE_PLAYER_SAVE(S, document, "rig_hardlight_layers", rig_hardlight_layers)
 	WRITE_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)

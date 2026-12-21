@@ -1341,6 +1341,33 @@
 
 // Косметический Hardlight герметизированных RIG и CBRN/MOPP.
 // Защита, скорость, давление, температура, покрытие и урон не меняются.
+GLOBAL_LIST_INIT(rig_hardlight_options, list(
+	"ears" = "Уши",
+	"snout" = "Морда",
+	"tail" = "Хвост",
+	"taur" = "Тело тавра",
+	"horns" = "Рога",
+	"insect_wings" = "Крылья насекомого",
+	"insect_fluff" = "Пушок насекомого",
+	"deco_wings" = "Декоративные крылья",
+	"ipc_antenna" = "Антенна КПБ",
+	"xenodorsal" = "Спинные отростки ксеноморфа",
+	"spines" = "Шипы",
+	"breasts" = "Грудь",
+	"penis" = "Пенис",
+	"testicles" = "Яички",
+	"vagina" = "Вагина",
+	"butt" = "Ягодицы",
+	"belly" = "Живот",
+	"hair" = "Волосы",
+	BODY_ZONE_HEAD = "Голова",
+	BODY_ZONE_CHEST = "Туловище",
+	BODY_ZONE_L_ARM = "Левая рука",
+	BODY_ZONE_R_ARM = "Правая рука",
+	BODY_ZONE_L_LEG = "Левая нога",
+	BODY_ZONE_R_LEG = "Правая нога",
+))
+
 // Обходим ui_action_click: кнопка Hardlight не должна переключать шлем.
 /datum/action/item_action/clothing_hardlight_action/Trigger(trigger_flags)
 	if(!IsAvailable())
@@ -1355,13 +1382,14 @@
 	desc = "ЛКМ — выбор частей тела, ПКМ — все проекции или отключение. Работает только при надетом родном шлеме."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
 	button_icon_state = "open"
-	// Морда и проекции тела включаются только по выбору игрока.
-	var/list/selected_layers = list("ears", "tail", "taur", "horns", "insect_wings", "deco_wings", "ipc_antenna", "xenodorsal", "spines")
+	var/list/selected_layers = list()
 	var/datum/overlay_effect/hardlight_effect
 	var/obj/item/clothing/head/watched_helmet
 	var/datum/mod_hardlight_editor/editor
 	var/head_confirmed = FALSE
 	var/session_serial = 0
+	// У каждого экземпляра костюма свой выбор для каждого игрока, включая пустой список.
+	var/list/layers_by_wearer
 
 /datum/action/item_action/rig_hardlight/New(Target)
 	. = ..()
@@ -1427,12 +1455,32 @@
 	if(owner == user)
 		return
 	. = ..()
+	select_wearer_layers(human.client?.player_details || human, human.client?.prefs?.rig_hardlight_layers)
+	RegisterSignal(human, COMSIG_MOB_CLIENT_LOGIN, PROC_REF(on_wearer_login))
 	RegisterSignal(suit, COMSIG_MOVABLE_MOVED, PROC_REF(on_suit_moved))
 	RegisterSignal(suit, COMSIG_SUIT_MADE_HELMET, PROC_REF(on_head_created))
 	RegisterSignal(suit, COMSIG_ITEM_EQUIPPED, PROC_REF(on_suit_equipped))
 	watch_head(get_native_head())
 	head_confirmed = !QDELETED(watched_helmet) && human.head == watched_helmet && watched_helmet.loc == human
 	refresh_hardlight(refresh_tail = TRUE)
+
+// player_details сохраняется при переподключении. Для мобов без клиента используем само тело.
+/datum/action/item_action/rig_hardlight/proc/select_wearer_layers(datum/identity, list/default_layers)
+	var/datum/weakref/wearer_key = WEAKREF(identity)
+	LAZYINITLIST(layers_by_wearer)
+	if(!(wearer_key in layers_by_wearer))
+		layers_by_wearer[wearer_key] = default_layers?.Copy() || list()
+	selected_layers = layers_by_wearer[wearer_key]
+
+// Экипировка может быть выдана до входа игрока в тело.
+/datum/action/item_action/rig_hardlight/proc/on_wearer_login(mob/living/carbon/human/human, client/player)
+	SIGNAL_HANDLER
+	if(get_wearer() != human || !player || human.client != player)
+		return
+	session_serial++
+	QDEL_NULL(editor)
+	select_wearer_layers(player.player_details || human, player.prefs?.rig_hardlight_layers)
+	refresh_hardlight()
 
 /datum/action/item_action/rig_hardlight/proc/unseal()
 	var/refresh_tail = head_confirmed && istype(target, /obj/item/clothing/suit/space/hardsuit)
@@ -1446,6 +1494,7 @@
 
 /datum/action/item_action/rig_hardlight/Remove(mob/user)
 	if(owner && owner == user)
+		UnregisterSignal(user, COMSIG_MOB_CLIENT_LOGIN)
 		unseal()
 		if(target)
 			UnregisterSignal(target, list(COMSIG_MOVABLE_MOVED, COMSIG_SUIT_MADE_HELMET, COMSIG_ITEM_EQUIPPED))
@@ -1458,6 +1507,8 @@
 	watch_head(null)
 	QDEL_NULL(editor)
 	QDEL_NULL(hardlight_effect)
+	selected_layers = null
+	layers_by_wearer = null
 	return ..()
 
 /datum/action/item_action/rig_hardlight/proc/detach_from_wearer()
@@ -1541,25 +1592,12 @@
 	return TRUE
 
 /datum/action/item_action/rig_hardlight/proc/get_radial_menu_choices(mob/living/carbon/human/human)
-	var/list/choices = list(
-		"ears" = new /image(icon_icon, "ears"),
-		"snout" = new /image(icon_icon, "snout"),
-		"tail" = new /image(icon_icon, "tail"),
-		"taur" = new /image(icon_icon, "taur"),
-		"horns" = new /image(icon_icon, "horns"),
-		"insect_wings" = new /image(icon_icon, "some_wings"),
-		"insect_fluff" = new /image(icon_icon, "some_wings"),
-		"deco_wings" = new /image(icon_icon, "deco_wings"),
-		"ipc_antenna" = new /image(icon_icon, "ipc_antenna"),
-		"xenodorsal" = new /image(icon_icon, "xenodorsal"),
-		"spines" = new /image(icon_icon, "spines"),
-		"breasts" = new /image(icon_icon, "breasts"),
-		"penis" = new /image(icon_icon, "penis"),
-		"testicles" = new /image(icon_icon, "testicles"),
-		"vagina" = new /image(icon_icon, "vagina"),
-		"butt" = new /image(icon_icon, "butt"),
-		"belly" = new /image(icon_icon, "belly"),
-	)
+	var/list/choices = list()
+	for(var/key in GLOB.rig_hardlight_options)
+		if(key == "hair" || (key in GLOB.body_hardlight_layers))
+			continue
+		var/state = (key == "insect_wings" || key == "insect_fluff") ? "some_wings" : key
+		choices[key] = new /image(icon_icon, state)
 	var/image/hair_preview = image(null)
 	hair_preview.overlays = human.get_hardlight_hair_overlays()
 	choices["hair"] = hair_preview
@@ -1578,7 +1616,7 @@
 	if(CHECK_BITFIELD(trigger_flags, TRIGGER_RIGHT_CLICK))
 		QDEL_NULL(editor)
 		if(length(selected_layers))
-			selected_layers = list()
+			selected_layers.Cut()
 		else
 			for(var/key in choices)
 				selected_layers += key

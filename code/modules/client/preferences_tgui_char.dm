@@ -86,7 +86,7 @@
 	var/static/list/keys = list(
 		"real_name", "character_slot_name", "nameless", "age", "gender", "custom_species", "custom_names", "be_random_name",
 		"hide_ckey", "custom_blood_color", "blood_color", "blood_type", "prefered_security_department", "preferred_ai_core_display",
-		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style",
+		"pda_color", "pda_style", "pda_skin", "pda_ringtone", "pda_theme", "silicon_lawset", "jumpsuit_style", "rig_hardlight_layers",
 		"features", "skin_tone", "use_custom_skin_tone", "eye_type", "split_eye_colors", "left_eye_color", "right_eye_color",
 		"blink_enabled", "blink_style", "blink_speed", "eyelid_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
@@ -3113,6 +3113,7 @@
 
 	options_cache = list(
 		"bloodTypes" = blood_type_options,
+		"rigHardlightOptions" = GLOB.rig_hardlight_options,
 		"securityDepts" = GLOB.security_depts_prefs,
 		"aiCoreScreens" = GLOB.ai_core_display_screens,
 		"pdaStyles" = GLOB.pda_styles,
@@ -3242,9 +3243,8 @@
 	data["bloodColor"] = prefs.blood_color
 	data["bloodType"] = prefs.blood_type
 	data["canSelectBloodType"] = prefs.pref_species.can_choose_blood_type()
-	// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
-	// data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
-	data["hardsuitWithTail"] = FALSE // Compatibility with cached old TGUI clients.
+	data["hardsuitWithTail"] = !!prefs.features["hardsuit_with_tail"]
+	data["rigHardlightLayers"] = prefs.rig_hardlight_layers
 
 	data["secDept"] = prefs.prefered_security_department
 	data["aiCoreDisplay"] = prefs.preferred_ai_core_display
@@ -4256,13 +4256,20 @@
 			prefs.custom_blood_color = TRUE
 			return TRUE
 
-		// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
-		// if("toggle_hardsuit_with_tail")
-		// 	prefs.features["hardsuit_with_tail"] = !prefs.features["hardsuit_with_tail"]
-		// 	preview_dirty = TRUE
-		// 	return TRUE
 		if("toggle_hardsuit_with_tail")
-			return FALSE // Ignore stale TGUI actions without changing saved preferences.
+			prefs.features["hardsuit_with_tail"] = !prefs.features["hardsuit_with_tail"]
+			preview_dirty = TRUE
+			return TRUE
+
+		if("toggle_rig_hardlight_layer")
+			var/layer_key = params["key"]
+			if(!istext(layer_key) || !(layer_key in GLOB.rig_hardlight_options))
+				return FALSE
+			if(layer_key in prefs.rig_hardlight_layers)
+				prefs.rig_hardlight_layers -= layer_key
+			else
+				prefs.rig_hardlight_layers += layer_key
+			return TRUE
 
 		if("set_sec_dept")
 			var/new_dept = params["value"]
