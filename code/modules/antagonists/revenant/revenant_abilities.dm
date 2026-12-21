@@ -182,7 +182,7 @@
 //Overload Light: Breaks a light that's online and sends out lightning bolts to all nearby people.
 /obj/effect/proc_holder/spell/aoe_turf/revenant/overload
 	name = "Overload Lights"
-	desc = "Directs a large amount of essence into nearby electrical lights, causing lights to shock those nearby."
+	desc = "Направляет большое количество сущности в ближайшие лампы, заставляя их бить током находящихся рядом."
 	charge_max = 200
 	range = 5
 	stun = 30
@@ -224,7 +224,7 @@
 //Defile: Corrupts nearby stuff, unblesses floor tiles.
 /obj/effect/proc_holder/spell/aoe_turf/revenant/defile
 	name = "Defile"
-	desc = "Twists and corrupts the nearby area as well as dispelling holy auras on floors."
+	desc = "Искажает и оскверняет окружающую местность, а также рассеивает священные ауры с полов."
 	charge_max = 150
 	range = 4
 	stun = 20
@@ -276,7 +276,7 @@
 //Malfunction: Makes bad stuff happen to robots and machines.
 /obj/effect/proc_holder/spell/aoe_turf/revenant/malfunction
 	name = "Malfunction"
-	desc = "Corrupts and damages nearby machines and mechanical objects."
+	desc = "Оскверняет и повреждает ближайшие машины и механизмы."
 	charge_max = 200
 	range = 4
 	cast_amount = 60
@@ -323,7 +323,7 @@
 //Blight: Infects nearby humans and in general messes living stuff up.
 /obj/effect/proc_holder/spell/aoe_turf/revenant/blight
 	name = "Blight"
-	desc = "Causes nearby living things to waste away."
+	desc = "Заставляет живых существ поблизости увядать."
 	charge_max = 200
 	range = 3
 	cast_amount = 50

@@ -13,7 +13,7 @@
 
 /datum/action/innate/cult/comm
 	name = "Communion"
-	desc = "Whispered words that all cultists can hear.<br><b>Warning:</b>Nearby non-cultists can still hear you."
+	desc = "Шёпот, который слышат все культисты.<br><b>Внимание:</b> находящиеся рядом не-культисты тоже могут вас услышать."
 	button_icon_state = "cult_comms"
 
 /datum/action/innate/cult/comm/Activate()
@@ -51,7 +51,7 @@
 
 /datum/action/innate/cult/comm/spirit
 	name = "Spiritual Communion"
-	desc = "Conveys a message from the spirit realm that all cultists can hear."
+	desc = "Передаёт весть из мира духов, которую слышат все культисты."
 
 /datum/action/innate/cult/comm/spirit/IsAvailable(silent = FALSE)
 	if(iscultist(owner.mind.current))
@@ -151,7 +151,7 @@
 
 /datum/action/innate/cult/master/finalreck
 	name = "Final Reckoning"
-	desc = "A single-use spell that brings the entire cult to the master's location."
+	desc = "Одноразовое заклинание, призывающее весь культ к мастеру."
 	button_icon_state = "sintouch"
 
 /datum/action/innate/cult/master/finalreck/Activate()
@@ -219,7 +219,7 @@
 
 /datum/action/innate/cult/master/cultmark
 	name = "Mark Target"
-	desc = "Marks a target for the cult."
+	desc = "Помечает цель для культа."
 	button_icon_state = "cult_mark"
 	var/obj/effect/proc_holder/cultmark/CM
 	var/cooldown = 0
@@ -321,7 +321,7 @@
 
 /datum/action/innate/cult/master/cultmark/ghost
 	name = "Mark a Blood Target for the Cult"
-	desc = "Marks a target for the entire cult to track."
+	desc = "Помечает цель, чтобы весь культ мог её отслеживать."
 
 /datum/action/innate/cult/master/cultmark/ghost/IsAvailable(silent = FALSE)
 	if(istype(owner, /mob/dead/observer) && iscultist(owner.mind.current))
@@ -331,7 +331,7 @@
 
 /datum/action/innate/cult/ghostmark //Ghost version
 	name = "Blood Mark your Target"
-	desc = "Marks whatever you are orbitting - for the entire cult to track."
+	desc = "Помечает объект, вокруг которого вы вращаетесь, чтобы весь культ мог его отслеживать."
 	button_icon_state = "cult_mark"
 	var/tracking = FALSE
 	var/cooldown = 0
@@ -346,7 +346,7 @@
 /datum/action/innate/cult/ghostmark/proc/reset_button()
 	if(owner)
 		name = "Blood Mark your Target"
-		desc = "Marks whatever you are orbitting - for the entire cult to track."
+		desc = "Помечает объект, вокруг которого вы вращаетесь, чтобы весь культ мог его отслеживать."
 		button_icon_state = "cult_mark"
 		owner.update_action_buttons_icon()
 		SEND_SOUND(owner, 'sound/magic/enter_blood.ogg')
@@ -392,7 +392,7 @@
 			C.cult_team.track_blood_target_recipient(B.current.client)
 	to_chat(owner,"<span class='cultbold'>You have marked the [target] for the cult! It will last for [DisplayTimeText(base_cooldown)].</span>")
 	name = "Clear the Blood Mark"
-	desc = "Remove the Blood Mark you previously set."
+	desc = "Снимает ранее поставленную кровавую метку."
 	button_icon_state = "emp"
 	owner.update_action_buttons_icon()
 	C.cult_team.blood_target_reset_timer = addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(reset_blood_target),C.cult_team), base_cooldown, TIMER_STOPPABLE)
@@ -405,7 +405,7 @@
 
 /datum/action/innate/cult/master/pulse
 	name = "Eldritch Pulse"
-	desc = "Seize upon a fellow cultist or cult structure and teleport it to a nearby location."
+	desc = "Захватите союзного культиста или сооружение культа и телепортируйте его в соседнее место."
 	icon_icon = 'icons/mob/actions/actions_spells.dmi'
 	button_icon_state = "arcane_barrage"
 	var/obj/effect/proc_holder/pulse/PM
