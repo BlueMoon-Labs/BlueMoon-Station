@@ -21,6 +21,7 @@ type RoomsData = {
   active_rooms: any[];
   conservated_rooms: any[];
   hotel_map_list: any[];
+  nv_block: boolean;
 };
 
 /*
@@ -190,7 +191,22 @@ const RoomCheckIn = ({
 }) => {
   const { current_room = 1, selected_template = 'Standard' } = data;
   return (
-    <Section title="Room Check-In">
+    <Section
+      title="Room Check-In"
+      buttons={
+        <Button
+          icon={data.nv_block ? 'moon' : 'sun'}
+          color={data.nv_block ? 'red' : 'green'}
+          tooltip={
+            data.nv_block
+              ? 'Ночное зрение принудительно отключено в комнатах'
+              : 'Ночное зрение работает в обычном режиме'
+          }
+          content={data.nv_block ? 'Ночное зрение: ВЫКЛ' : 'Ночное зрение: ВКЛ'}
+          onClick={() => act('toggle_night_vision')}
+        />
+      }
+    >
       <Stack>
         <Stack.Item grow>
           <Tabs style={{ display: 'flex' }}>

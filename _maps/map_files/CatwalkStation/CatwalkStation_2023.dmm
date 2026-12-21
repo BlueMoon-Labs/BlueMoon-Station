@@ -27899,7 +27899,7 @@
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
-/area/command/heads_quarters/ntr)
+/area/security/interrogation)
 "fVu" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -62923,6 +62923,10 @@
 	pixel_y = -1
 	},
 /obj/structure/disposalpipe/segment,
+/obj/machinery/camera{
+	c_tag = "NTR Office";
+	dir = 8
+	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
 "nkw" = (
@@ -206077,13 +206081,13 @@ heS
 xka
 eIV
 gDF
-eXy
+eES
 fVn
-eXy
-eXy
-eXy
-eXy
-eXy
+eES
+eES
+eES
+eES
+eES
 fTy
 sJI
 fTy

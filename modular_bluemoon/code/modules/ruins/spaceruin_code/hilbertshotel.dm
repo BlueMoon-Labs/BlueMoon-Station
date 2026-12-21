@@ -56,6 +56,27 @@
 /obj/effect/projector/skyscraper/height
 	projection_icon = 'modular_bluemoon/icons/projection/skyscraper_height.dmi'
 
+/obj/effect/projector/pomoyka
+	anchored = TRUE
+	color = null
+	projection_icon = 'modular_bluemoon/icons/projection/pomoyka.dmi'
+	projection_icon_state = "pomoyka"
+	projection_state = null
+
+/obj/effect/projector/pomoyka/rain
+	projection_icon = 'modular_bluemoon/icons/projection/pomoyka_rain.dmi'
+	projection_icon_state = "rain"
+	alpha = 100
+
+/obj/effect/projector/pomoyka/update_overlays()
+	. = ..()
+	projection.plane = -7
+
+/obj/effect/projector/pomoyka/rain/update_overlays()
+	. = ..()
+	projection.plane = -2
+
+
 /area/hilbertshotel
 	var/list/projectors = list()
 
@@ -123,6 +144,11 @@
 		for(var/obj/effect/projector/P in projectors)
 			P.RegisterSignal(L, COMSIG_MOB_CLIENT_LOGIN, TYPE_PROC_REF(/obj/effect/projector, on_mob_login))
 			P.AddProjection(L, TRUE)
+	//дает игроку эмбиент от шаблона hotel_room_templates.dm
+	if(istype(L) && L.client && L.client.prefs.toggles & SOUND_AMBIENCE)
+		for(var/list/track as anything in hotel_ambience_tracks)
+			SEND_SOUND(L, sound(track["file"], repeat = TRUE, volume = track["volume"], channel = track["channel"]))
+
 
 /area/hilbertshotel/Exited(mob/living/L)
 	. = ..()
@@ -133,7 +159,8 @@
 			for(var/obj/effect/projector/P in projectors)
 				P.RemoveProjection(L)
 		L.client?.stop_ambience_channels()
-
+		for(var/list/track as anything in hotel_ambience_tracks) // гасит канал эмбиента
+			SEND_SOUND(L, sound(null, channel = track["channel"]))
 
 // Indestructible away mission ladders which link based on a mapped ID and height value rather than X/Y/Z.
 /obj/hotel_things/train/fake_door
