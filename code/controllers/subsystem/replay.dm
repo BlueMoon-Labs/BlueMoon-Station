@@ -156,6 +156,27 @@ SUBSYSTEM_DEF(replay)
 	log_game(message)
 	message_admins(message)
 
+/client/proc/retry_replay_creation()
+	set name = "Перезагрузить реплей"
+	set category = "Debug"
+	set desc = "Повторить попытку создания файла реплея, если он не был создан."
+	if(!check_rights(R_SERVER))
+		return
+	if(SSreplay.recording || SSreplay.can_fire)
+		to_chat(src, span_warning("Запись реплея уже активна или ещё не завершилась ошибкой."))
+		return
+	if(SSreplay.output_path && fexists(SSreplay.output_path))
+		to_chat(src, span_warning("Файл реплея уже существует: [SSreplay.output_path]. Повторная попытка отменена."))
+		return
+	log_admin("[key_name(src)] повторно запустил создание реплея (раунд [GLOB.round_id]).")
+	message_admins("[key_name_admin(src)] повторно запускает создание реплея.")
+	SSreplay.can_fire = TRUE
+	SSreplay.Initialize(world.time)
+	if(SSreplay.recording)
+		to_chat(src, span_notice("Запись реплея запущена: [SSreplay.output_path]."))
+	else
+		to_chat(src, span_warning("Повторная попытка создания реплея не удалась. Проверьте игровой лог."))
+
 /datum/controller/subsystem/replay/Recover()
 	. = ..()
 	recording = SSreplay.recording
