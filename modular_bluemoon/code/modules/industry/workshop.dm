@@ -128,6 +128,9 @@
 		if("capacity")
 			to_chat(user, span_warning("Модуль резервуара не подходит к точильному станку."))
 			return TRUE
+		if("heating")
+			to_chat(user, span_warning("Стабилизатор нагрева не подходит к точильному станку."))
+			return TRUE
 		else
 			return FALSE
 	var/module_name = module.name

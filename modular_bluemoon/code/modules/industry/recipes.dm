@@ -525,6 +525,19 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	xp = 280
 	difficulty = 1
 
+/datum/forge_recipe/tool/forge_sheath
+	id = "forge_sheath"
+	name = "Универсальные ножны"
+	desc = "Кованые ножны для мечей из выбранного сплава. Вмещают мечи до двуручных; крупное оружие крепится в слот хранения надетой брони, куртки или скафандра."
+	category = FORGE_CATEGORY_TOOL
+	product_type = /obj/item/storage/belt/sabre/forge
+	tier_label = "II"
+	skill_required = 3
+	stacks = list(/obj/item/stack/rods = 1, /obj/item/stack/sheet/leather = 3)
+	time = 22 SECONDS
+	xp = 520
+	difficulty = 2
+
 /datum/forge_recipe/armor/monoforged_helmet
 	id = "monoforged_helmet"
 	name = "Монолитный шлем"
@@ -990,6 +1003,22 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	ingot_cost = 1
 	stacks = list(/obj/item/stack/sheet/metal = 2)
 	components = list(/obj/item/stock_parts/matter_bin = 1)
+	time = 22 SECONDS
+	xp = 600
+	difficulty = 2
+
+/datum/forge_recipe/upgrade_heating
+	id = "forge_upgrade_heating"
+	name = "Стабилизатор нагрева"
+	desc = "Термостабилизатор печи. Запускает плавку с 500°C, усиливает поддув горна и замедляет остывание."
+	category = FORGE_CATEGORY_TOOL
+	product_type = /obj/item/forge_upgrade/heating
+	required_form = "ingot"
+	tier_label = "II"
+	skill_required = 4
+	ingot_cost = 1
+	stacks = list(/obj/item/stack/sheet/metal = 2)
+	components = list(/obj/item/stock_parts/capacitor = 1)
 	time = 22 SECONDS
 	xp = 600
 	difficulty = 2

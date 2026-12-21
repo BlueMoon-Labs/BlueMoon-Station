@@ -27,6 +27,24 @@
 		stunsword.desc = "Кованое изделие из [material.genitive]. Качество: [forge_quality_name(q)]."
 		return TRUE
 
+	if(istype(product, /obj/item/storage/belt/sabre/forge))
+		var/obj/item/storage/belt/sabre/forge/sheath = product
+		sheath.set_custom_materials(forge_materials)
+		sheath.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
+		sheath.name = "[forge_quality_item_name(q)] [material.item_prefix] sword sheath"
+		sheath.desc = "Универсальные ножны из [material.genitive] для мечей. Качество: [forge_quality_name(q)]."
+		return TRUE
+
+	if(istype(product, /obj/item/smithing/coiled_sword))
+		var/obj/item/smithing/coiled_sword/blank = product
+		blank.set_custom_materials(forge_materials)
+		blank.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
+		blank.quality = q
+		blank.forge_material = material
+		blank.name = "[forge_quality_item_name(q)] [material.item_prefix] raw coiled sword"
+		blank.desc = "Сырая заготовка витого меча из [material.genitive]. Качество: [forge_quality_name(q)]. Окуните её в лаву, затем покройте базальтовым пеплом."
+		return TRUE
+
 	if(istype(product, /obj/item/melee/smith/coiled_sword))
 		var/obj/item/melee/smith/coiled_sword/coiled = product
 		coiled.set_custom_materials(forge_materials)

@@ -173,6 +173,8 @@ GLOBAL_LIST_INIT(advanced_hardsuit_allowed, typecacheof(list(
 	/obj/item/restraints/handcuffs,
 	/obj/item/electrostaff,
 	/obj/item/device/cooler, //BLUEMOON ADD - ПОУ для бронежилетов СБ,
+	/obj/item/melee/forge,
+	/obj/item/melee/smith,
 	/obj/item/tank/internals)))
 
 GLOBAL_LIST_INIT(security_hardsuit_allowed, typecacheof(list(
@@ -186,6 +188,8 @@ GLOBAL_LIST_INIT(security_hardsuit_allowed, typecacheof(list(
 	/obj/item/electrostaff,
 	/obj/item/restraints/handcuffs,
 	/obj/item/device/cooler, //BLUEMOON ADD - ПОУ для бронежилетов СБ,
+	/obj/item/melee/forge,
+	/obj/item/melee/smith,
 	/obj/item/tank/internals)))
 
 GLOBAL_LIST_INIT(detective_vest_allowed, typecacheof(list(
@@ -205,6 +209,8 @@ GLOBAL_LIST_INIT(detective_vest_allowed, typecacheof(list(
 	/obj/item/restraints/handcuffs,
 	/obj/item/storage/fancy/cigarettes,
 	/obj/item/device/cooler, //BLUEMOON ADD - ПОУ для бронежилетов СБ,
+	/obj/item/melee/forge,
+	/obj/item/melee/smith,
 	/obj/item/tank/internals/emergency_oxygen,
 	/obj/item/tank/internals/plasmaman)))
 
@@ -225,6 +231,8 @@ GLOBAL_LIST_INIT(security_vest_allowed, typecacheof(list(
 	/obj/item/melee/classic_baton, //BLUEMOON ADD
 	/obj/item/device/cooler, //BLUEMOON ADD - ПОУ для бронежилетов СБ,
 	/obj/item/spear/electrospear, //BLUEMOON ADD тестовый вариант
+	/obj/item/melee/forge,
+	/obj/item/melee/smith,
 	/obj/item/tank/internals/plasmaman)))
 
 GLOBAL_LIST_INIT(security_wintercoat_allowed, typecacheof(list(
@@ -242,6 +250,8 @@ GLOBAL_LIST_INIT(security_wintercoat_allowed, typecacheof(list(
 	/obj/item/reagent_containers/spray/pepper,
 	/obj/item/restraints/handcuffs,
 	/obj/item/device/cooler, //BLUEMOON ADD - ПОУ для бронежилетов СБ,
+	/obj/item/melee/forge,
+	/obj/item/melee/smith,
 	/obj/item/tank/internals/emergency_oxygen,
 	/obj/item/tank/internals/plasmaman,
 	/obj/item/toy)))

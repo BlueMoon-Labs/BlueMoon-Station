@@ -24,6 +24,12 @@
 	icon_state = "matter_bin"
 	upgrade_stat = "capacity"
 
+/obj/item/forge_upgrade/heating
+	name = "forge module: heating stabilizer"
+	desc = "Термостабилизатор горна. Запускает плавку с 500°C, усиливает поддув и замедляет остывание печи."
+	icon_state = "capacitor"
+	upgrade_stat = "heating"
+
 /obj/item
 	var/forge_tool_upgrade = FALSE
 

@@ -2,32 +2,80 @@
 /obj/item/melee/smith
 	name = "base class obj/item/melee/smith" //tin. handles overlay and quality and shit.
 	desc = "cringe"
-	icon = 'icons/obj/smith.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "claymore"
-	item_state = "claymore"
 	material_flags = MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS
 	total_mass = TOTAL_MASS_MEDIEVAL_WEAPON //yeah ok
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	obj_flags = UNIQUE_RENAME
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 6
-	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_righthand.dmi'
+	lefthand_behind_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_lefthand_behind.dmi'
+	righthand_behind_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_righthand_behind.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/forge_smith_back.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+	always_reskinnable = TRUE
 	var/quality
-	var/overlay_state = "stick"
-	var/mutable_appearance/overlay
+	var/overlay_state = null
 	var/wielded_mult = 1
 	var/wield_force = 15
+	var/legacy_state
+	var/legacy_icon
+	var/legacy_icon_state
+
+/obj/item/melee/smith/ComponentInitialize()
+	if(legacy_state)
+		unique_reskin = list(
+			"Redmoon" = list(
+				RESKIN_ICON_STATE_FILE = icon,
+				RESKIN_ICON_STATE = icon_state,
+				RESKIN_ITEM_STATE = item_state,
+				"lefthand_file" = lefthand_file,
+				"righthand_file" = righthand_file,
+				"lefthand_behind_file" = lefthand_behind_file,
+				"righthand_behind_file" = righthand_behind_file,
+				RESKIN_WORN_STATE_FILE = mob_overlay_icon
+			),
+			"Старый BlueMoon" = list(
+				RESKIN_ICON_STATE_FILE = legacy_icon,
+				RESKIN_ICON_STATE = legacy_icon_state || icon_state,
+				RESKIN_ITEM_STATE = legacy_state,
+				"lefthand_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_lefthand.dmi',
+				"righthand_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand.dmi',
+				"lefthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_lefthand_behind.dmi',
+				"righthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand_behind.dmi',
+				RESKIN_WORN_STATE_FILE = 'modular_bluemoon/icons/mob/clothing/legacy_forge_smith_back.dmi'
+			)
+		)
+	return ..()
+
+/obj/item/melee/smith/reskin_obj(mob/user)
+	update_appearance()
+	if(ishuman(loc))
+		var/mob/living/carbon/human/human_owner = loc
+		if(human_owner.get_item_by_slot(ITEM_SLOT_SUITSTORE) == src)
+			human_owner.update_inv_s_store()
+		human_owner.update_inv_hands()
 
 /obj/item/melee/smith/Initialize(mapload)
 	. = ..()
 	if(desc == "cringe")
 		desc = "A handmade [name]."
-	overlay = mutable_appearance(icon, overlay_state)
-	overlay.appearance_flags = RESET_COLOR
-	add_overlay(overlay)
+	if(overlay_state)
+		var/mutable_appearance/overlay = mutable_appearance(icon, overlay_state)
+		overlay.appearance_flags = RESET_COLOR
+		add_overlay(overlay)
 	if(force < 0)
 		force = 0
+
+/obj/item/melee/smith/examine(mob/user)
+	. = ..()
+	. += span_notice(forge_weapon_damage_text(src))
 
 
 /obj/item/melee/smith/twohand
@@ -37,6 +85,7 @@
 	force = 10
 	wielded_mult = 1.75
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_SUITSTORE
 
 /obj/item/melee/smith/twohand/ComponentInitialize()
 	. = ..()
@@ -114,9 +163,10 @@
 /obj/item/melee/smith/twohand/halberd
 	name = "halberd"
 	icon_state = "halberd"
+	legacy_state = "legacy_smith_halberd"
+	legacy_icon = 'icons/obj/smith.dmi'
 	w_class = WEIGHT_CLASS_HUGE
-	overlay_state = "spearhandle"
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	wielded_mult = 2.5
 
 /obj/item/melee/smith/twohand/halberd/ComponentInitialize()
@@ -126,9 +176,10 @@
 /obj/item/melee/smith/twohand/javelin
 	name = "javelin"
 	icon_state = "javelin"
-	overlay_state = "longhandle"
+	legacy_state = "legacy_smith_javelin"
+	legacy_icon = 'icons/obj/smith.dmi'
 	wielded_mult = 1.5
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_POINTY
 
 
@@ -139,8 +190,9 @@
 /obj/item/melee/smith/twohand/glaive
 	name = "glaive"
 	icon_state = "glaive"
-	overlay_state = "longhandle"
-	slot_flags = ITEM_SLOT_BACK
+	legacy_state = "legacy_smith_glaive"
+	legacy_icon = 'icons/obj/smith.dmi'
+	slot_flags = ITEM_SLOT_SUITSTORE
 	wielded_mult = 2
 
 /obj/item/melee/smith/twohand/glaive/ComponentInitialize()
@@ -151,10 +203,11 @@
 /obj/item/melee/smith/twohand/pike
 	name = "pike"
 	icon_state = "pike"
+	legacy_state = "legacy_smith_pike"
+	legacy_icon = 'icons/obj/smith.dmi'
 	w_class = WEIGHT_CLASS_HUGE
-	overlay_state = "longhandle"
 	reach = 2 //yeah ok
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_POINTY
 
 //////////////////////////
@@ -164,8 +217,10 @@
 
 /obj/item/melee/smith/hammer//blacksmithing, not warhammer.
 	name = "hammer"
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "hammer"
-	overlay_state = "hammerhandle"
+	legacy_state = "legacy_smith_hammer"
+	legacy_icon = 'icons/obj/smith.dmi'
 	var/qualitymod = 0
 
 /obj/item/scythe/smithed //we need to inherit scythecode, but that's about it.
@@ -174,23 +229,28 @@
 
 /obj/item/melee/smith/cogheadclub
 	name = "coghead club"
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "coghead"
+	legacy_state = "legacy_smith_coghead"
+	legacy_icon = 'icons/obj/smith.dmi'
 	item_flags = NEEDS_PERMIT
-	overlay_state = "stick"
 
 /obj/item/melee/smith/shortsword
 	name = "gladius"
 	force = 9
 	item_flags = NEEDS_PERMIT
 	sharpness = SHARP_EDGED
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "gladius"
-	overlay_state = "gladiushilt"
+	legacy_state = "legacy_smith_shortsword"
+	legacy_icon = 'icons/obj/smith.dmi'
 
 /obj/item/melee/smith/shortsword/scimitar
 	name = "scimitar"
 	sharpness = SHARP_EDGED
 	icon_state = "scimitar"
-	overlay_state = "scimitarhilt"
+	legacy_state = "legacy_smith_scimitar"
+	legacy_icon = 'icons/obj/smith.dmi'
 
 /obj/item/melee/smith/wakizashi
 	name = "wakizashi"
@@ -198,8 +258,10 @@
 	force = 7
 	item_flags = NEEDS_PERMIT | ITEM_CAN_PARRY
 	obj_flags = UNIQUE_RENAME
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "waki"
-	overlay_state = "wakihilt"
+	legacy_state = "legacy_smith_wakizashi"
+	legacy_icon = 'icons/obj/smith.dmi'
 	block_parry_data = /datum/block_parry_data/waki
 
 /datum/block_parry_data/waki //like longbokken but worse reflect
@@ -219,21 +281,26 @@
 /obj/item/melee/smith/twohand/broadsword
 	name = "broadsword"
 	icon_state = "broadsword"
-	overlay_state = "broadhilt"
+	legacy_state = "legacy_smith_broadsword"
+	legacy_icon = 'icons/obj/smith.dmi'
 	wielded_mult = 1.8
 
 /obj/item/melee/smith/twohand/zweihander
 	name = "zweihander"
 	icon_state = "zwei"
-	overlay_state = "zweihilt"
+	legacy_state = "legacy_smith_zweihander"
+	legacy_icon = 'icons/obj/smith.dmi'
 	total_mass = TOTAL_MASS_MEDIEVAL_WEAPON * 2
 	force = 4
 	wielded_mult = 3 //affected more by quality. a -1 is 25% less damage, a +1 is 25% more. These bonuses are tripled when wielded.
+	w_class = WEIGHT_CLASS_HUGE
 
 /obj/item/melee/smith/twohand/katana
 	name = "katana"
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "katana-s"
-	overlay_state = "katanahilt"
+	legacy_state = "legacy_smith_katana"
+	legacy_icon = 'icons/obj/smith.dmi'
 	force = 7
 	wielded_mult = 2
 	item_flags = ITEM_CAN_PARRY | NEEDS_PERMIT //want to name your katana "DEMON BLADE" or some shit? go ahead, idiot.
@@ -242,9 +309,11 @@
 
 /obj/item/melee/smith/sabre
 	name = "sabre"
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "sabre"
+	legacy_state = "legacy_smith_sabre"
+	legacy_icon = 'icons/obj/smith.dmi'
 	sharpness = SHARP_EDGED
-	overlay_state = "sabrehilt"
 	armour_penetration = MELEE_AP_COMBAT
 	force = 9
 	hitsound = 'sound/weapons/rapierhit.ogg'
@@ -254,8 +323,9 @@
 /obj/item/melee/smith/sabre/rapier
 	name = "rapier"
 	icon_state = "rapier"
+	legacy_state = "legacy_smith_rapier"
+	legacy_icon = 'icons/obj/smith.dmi'
 	sharpness = SHARP_EDGED
-	overlay_state = "rapierhilt"
 	force = 6 //less force, stronger parry
 	sharpness = SHARP_POINTY
 	armour_penetration = MELEE_AP_ANTAGONIST
@@ -282,8 +352,12 @@
 	name = "toolbox hammer"
 	desc = "A metal filled toolbox on a stick. Useable as a really shitty hammer."
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_SUITSTORE
+	icon = 'icons/obj/smith.dmi'
 	icon_state = "toolbox"
 	overlay_state = "hammerhandle"
+	legacy_state = null
+	legacy_icon = null
 	qualitymod = -2
 
 /obj/item/melee/smith/hammer/narsie

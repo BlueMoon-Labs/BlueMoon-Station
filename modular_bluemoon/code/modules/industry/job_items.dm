@@ -20,6 +20,7 @@
 	desc = "Тяжёлый кожаный фартук с латунной наковальней. Защищает от искр и горячей стружки."
 	icon_state = "blacksmith_apron"
 	item_state = "apron"
+	allowed = list(/obj/item/melee/forge, /obj/item/melee/smith)
 
 /obj/item/choice_beacon/forge_machine
 	name = "forge machine delivery beacon"

@@ -24,6 +24,7 @@
 	var/upgrade_speed = 0
 	var/upgrade_precision = 0
 	var/upgrade_capacity = 0
+	var/upgrade_heating = 0
 	var/forge_upgrade_count = 0
 	var/max_forge_upgrades = 3
 	var/next_power_bill = 0
@@ -201,7 +202,7 @@
 	. = ..()
 	if(forge_upgrade_count)
 		. += span_notice("Кузнечные модули: <b>[forge_upgrade_count]/[max_forge_upgrades]</b>.")
-		. += span_notice("Привод: <b>[upgrade_speed]</b> · Стабилизатор: <b>[upgrade_precision]</b> · Резервуар: <b>[upgrade_capacity]</b>.")
+		. += span_notice("Привод: <b>[upgrade_speed]</b> · Стабилизатор: <b>[upgrade_precision]</b> · Резервуар: <b>[upgrade_capacity]</b> · Нагрев: <b>[upgrade_heating]</b>.")
 	else
 		. += span_notice("Можно установить до <b>[max_forge_upgrades]</b> кузнечных модулей.")
 
@@ -214,6 +215,12 @@
 	if(forge_upgrade_count >= max_forge_upgrades)
 		to_chat(user, span_warning("В [src] уже установлен максимум кузнечных модулей."))
 		return TRUE
+	if(module.upgrade_stat == "heating" && !istype(src, /obj/machinery/forge_machine/forge_furnace))
+		to_chat(user, span_warning("Стабилизатор нагрева подходит только для кузнечной печи."))
+		return TRUE
+	if(module.upgrade_stat == "heating" && upgrade_heating > 0)
+		to_chat(user, span_warning("В [src] уже установлен стабилизатор нагрева."))
+		return TRUE
 	var/module_name = module.name
 	switch(module.upgrade_stat)
 		if("speed")
@@ -222,6 +229,8 @@
 			upgrade_precision++
 		if("capacity")
 			upgrade_capacity++
+		if("heating")
+			upgrade_heating++
 		else
 			return FALSE
 	forge_upgrade_count++

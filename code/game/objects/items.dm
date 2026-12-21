@@ -39,6 +39,9 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	var/lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
 	///Icon file for right inhand overlays
 	var/righthand_file = 'icons/mob/inhands/items_righthand.dmi'
+	// Тыльные части спрайтов в руках для направлений, где предмет должен скрываться за телом.
+	var/lefthand_behind_file = null
+	var/righthand_behind_file = null
 
 	/// Угол иконки для колющих и режущих анимаций атаки, по часовой от спрайта, смотрящего на восток
 	var/icon_angle = 0

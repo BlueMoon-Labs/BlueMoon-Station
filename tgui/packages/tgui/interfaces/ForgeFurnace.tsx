@@ -283,10 +283,17 @@ export const ForgeFurnace = () => {
   const isPouring = phase === 'pouring';
   const color = selectedRecipe?.color || '#cf9654';
   const heldLabel = held ? `В руке: ${held}` : 'В руке: пусто';
-  const upgradeLabel =
-    upgrades.speed || upgrades.precision
-      ? `Апгрейды: +${upgrades.speed || 0}% скорость · +${upgrades.precision || 0} точность`
-      : '';
+  const upgradeParts: string[] = [];
+  if (upgrades.speed) {
+    upgradeParts.push(`+${upgrades.speed}% скорость`);
+  }
+  if (upgrades.precision) {
+    upgradeParts.push(`+${upgrades.precision} точность`);
+  }
+  if (upgrades.heating) {
+    upgradeParts.push(`+${upgrades.heating} нагрев`);
+  }
+  const upgradeLabel = upgradeParts.length ? `Апгрейды: ${upgradeParts.join(' · ')}` : '';
   const targetWidth = Math.max(0, (pour.target_max || 0) - (pour.target_min || 0));
   const targetCenter = ((pour.target_min || 0) + (pour.target_max || 0)) / 2;
   const perfectWidth = targetWidth * 0.35;

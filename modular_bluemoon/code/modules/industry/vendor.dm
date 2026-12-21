@@ -31,6 +31,7 @@
 		list("name" = "Модуль привода", "desc" = "Ускоряет работу кузнечного оборудования.", "path" = /obj/item/forge_upgrade/speed, "amount" = 1, "price" = 45, "stock" = 2, "category" = "Special"),
 		list("name" = "Модуль стабилизатора", "desc" = "Расширяет точные зоны оборудования.", "path" = /obj/item/forge_upgrade/precision, "amount" = 1, "price" = 45, "stock" = 2, "category" = "Special"),
 		list("name" = "Модуль резервуара", "desc" = "Увеличивает запасы топлива, реагентов и воды.", "path" = /obj/item/forge_upgrade/capacity, "amount" = 1, "price" = 45, "stock" = 2, "category" = "Special"),
+		list("name" = "Модуль нагрева", "desc" = "Нагревает печь с 500°C и усиливает поддув горна.", "path" = /obj/item/forge_upgrade/heating, "amount" = 1, "price" = 45, "stock" = 2, "category" = "Special"),
 	)
 
 	var/list/forge_category_order = list("Consumables", "Parts", "Special")

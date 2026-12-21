@@ -954,7 +954,10 @@
 		last_product_desc = product.desc
 		last_product_stats = list()
 		if(product.force > 0)
-			last_product_stats += list(list("label" = "Сила", "value" = product.force))
+			last_product_stats += list(list("label" = "Урон", "value" = round(product.force)))
+			var/datum/component/two_handed/grip = product.GetComponent(/datum/component/two_handed)
+			if(grip?.force_wielded)
+				last_product_stats += list(list("label" = "Урон (2 руки)", "value" = round(grip.force_wielded)))
 		if(istype(product, /obj/item/pickaxe) || istype(product, /obj/item/shovel) || istype(product, /obj/item/melee/forge/hammer_axe))
 			last_product_stats += list(list("label" = "Скорость", "value" = "x[product.toolspeed]"))
 		if(product.throwforce > 0)

@@ -114,7 +114,8 @@
 		return FALSE
 	next_stoke = world.time + 1.2 SECONDS
 	draft = min(2, draft + 1)
-	temperature = min(1200, temperature + 24)
+	var/stoke_heat = upgrade_heating > 0 ? FORGE_FURNACE_STABILIZED_STOKE_HEAT : FORGE_FURNACE_STOKE_HEAT
+	temperature = min(1200, temperature + stoke_heat)
 	playsound(src, pick(FORGE_SFX_BELLOWS, FORGE_SFX_STOKE), 38, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.9, 1.12))
 	visible_message(span_notice("[user] поддаёт воздух в горн [src]."))
 	update_forge_maptext()
@@ -179,7 +180,10 @@
 	else if(active)
 		last_message = "Плавка приостановлена: нет питания."
 	else if(temperature > 20)
-		temperature = max(20, temperature - FORGE_FURNACE_IDLE_COOLING * seconds_per_tick)
+		var/idle_cooling = FORGE_FURNACE_IDLE_COOLING
+		if(upgrade_heating > 0)
+			idle_cooling *= FORGE_FURNACE_STABILIZED_IDLE_COOLING_MULT
+		temperature = max(20, temperature - idle_cooling * seconds_per_tick)
 
 	if(pour_state == FORGE_POUR_ACTIVE)
 		if(is_operational())
@@ -196,7 +200,7 @@
 	if(!active && temperature <= 20)
 		last_ui_update = 0
 	update_forge_maptext()
-	var/ui_interval = 2
+	var/ui_interval = 10
 	if(world.time >= last_ui_update + ui_interval)
 		last_ui_update = world.time
 		SStgui.update_uis(src)
@@ -304,7 +308,8 @@
 	progress = 0
 	smelt_fuel_quality = batch_fuel_quality
 	cycle_time = max(5, recipe.time / 20) * part_speed * (1 - (smelt_fuel_quality * 0.08))
-	temperature = max(temperature, 250)
+	var/start_temperature = upgrade_heating > 0 ? FORGE_FURNACE_STABILIZED_START_TEMPERATURE : FORGE_FURNACE_START_TEMPERATURE
+	temperature = max(temperature, start_temperature)
 	target_temperature = 680 + (recipe.difficulty * 60)
 	draft = 1
 	thermal_quality = 0
@@ -552,6 +557,7 @@
 		"speed" = round((1 - part_speed) * 100),
 		"precision" = part_precision,
 		"capacity" = part_capacity,
+		"heating" = upgrade_heating,
 	)
 	.["mold"] = mold_form
 	.["molds"] = get_mold_forms()

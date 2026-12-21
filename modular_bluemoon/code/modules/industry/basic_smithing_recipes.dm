@@ -231,7 +231,7 @@
 	name = "Витой меч"
 	desc = "Странный клинок из витого металла. Раскрывает силу в лаве и вулканическом пепле."
 	category = FORGE_CATEGORY_UNIQUE
-	product_type = /obj/item/melee/smith/coiled_sword
+	product_type = /obj/item/smithing/coiled_sword
 	required_form = "blade"
 	forbid_stamina_only = TRUE
 	tier_label = "IV"

@@ -1,4 +1,42 @@
 
+GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
+	/obj/item/melee/forge/bastard_sword,
+	/obj/item/melee/forge/falchion,
+	/obj/item/melee/forge/katana,
+	/obj/item/melee/forge/rapier,
+	/obj/item/melee/forge/gladius,
+	/obj/item/melee/forge/scimitar,
+	/obj/item/melee/forge/wakizashi,
+	/obj/item/melee/forge/sabre,
+	/obj/item/melee/forge/broadsword,
+	/obj/item/melee/forge/nodachi,
+	/obj/item/melee/forge/zweihander,
+	/obj/item/melee/forge/star_breaker,
+	/obj/item/melee/forge/living_sword,
+	/obj/item/melee/forge/phase_blade,
+	/obj/item/melee/smith/shortsword,
+	/obj/item/melee/smith/wakizashi,
+	/obj/item/melee/smith/sabre,
+	/obj/item/melee/smith/twohand/broadsword,
+	/obj/item/melee/smith/twohand/katana,
+	/obj/item/melee/smith/twohand/zweihander,
+	/obj/item/melee/smith/coiled_sword,
+	/obj/item/melee/sabre,
+	/obj/item/melee/rapier,
+	/obj/item/melee/baton/stunsword,
+	/obj/item/katana,
+	/obj/item/melee/bokken,
+)))
+
+/proc/forge_sword_sheath_overlay_state(obj/item/I)
+	if(!I)
+		return "sabre"
+	if(istype(I, /obj/item/melee/forge/rapier) || istype(I, /obj/item/melee/smith/sabre/rapier) || istype(I, /obj/item/melee/rapier))
+		return "rapier"
+	if(istype(I, /obj/item/melee/baton/stunsword))
+		return "stunsword"
+	return "sabre"
+
 /datum/forge_material/proc/apply_to_weapon(obj/item/melee/forge/weapon, quality)
 	if(!weapon)
 		return
@@ -82,15 +120,22 @@
 /obj/item/melee/forge
 	name = "forged weapon"
 	desc = "Оружие, выкованное на универсальном станке."
-	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
-	icon_state = "sword_b"
-	item_state = "sword_b"
-	lefthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
-	righthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
+	icon_state = "gladius"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_righthand.dmi'
+	lefthand_behind_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_lefthand_behind.dmi'
+	righthand_behind_file = 'modular_bluemoon/icons/mob/inhands/weapons/forge_smith_righthand_behind.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/forge_smith_back.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	worn_x_dimension = 64
+	worn_y_dimension = 64
 	material_flags = NONE
 	sharpness = SHARP_EDGED
 	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
+	always_reskinnable = TRUE
 	force = 12
 	throwforce = 8
 	armour_penetration = 5
@@ -105,10 +150,64 @@
 	var/quality = 0
 	var/unique_item = FALSE
 	var/edge_sharpened = FALSE
-	var/forge_overlay_state
+	var/legacy_state
+	var/legacy_icon
+	var/legacy_icon_state
+
+/obj/item/melee/forge/ComponentInitialize()
+	if(legacy_state)
+		unique_reskin = list(
+			"Redmoon" = list(
+				RESKIN_ICON_STATE_FILE = icon,
+				RESKIN_ICON_STATE = icon_state,
+				RESKIN_ITEM_STATE = item_state,
+				"lefthand_file" = lefthand_file,
+				"righthand_file" = righthand_file,
+				"lefthand_behind_file" = lefthand_behind_file,
+				"righthand_behind_file" = righthand_behind_file,
+				RESKIN_WORN_STATE_FILE = mob_overlay_icon
+			),
+			"Старый BlueMoon" = list(
+				RESKIN_ICON_STATE_FILE = legacy_icon,
+				RESKIN_ICON_STATE = legacy_icon_state || icon_state,
+				RESKIN_ITEM_STATE = legacy_state,
+				"lefthand_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_lefthand.dmi',
+				"righthand_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand.dmi',
+				"lefthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_lefthand_behind.dmi',
+				"righthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand_behind.dmi',
+				RESKIN_WORN_STATE_FILE = 'modular_bluemoon/icons/mob/clothing/legacy_forge_smith_back.dmi'
+			)
+		)
+	return ..()
+
+/obj/item/melee/forge/reskin_obj(mob/user)
+	update_appearance()
+	if(ishuman(loc))
+		var/mob/living/carbon/human/human_owner = loc
+		if(human_owner.get_item_by_slot(ITEM_SLOT_SUITSTORE) == src)
+			human_owner.update_inv_s_store()
+		human_owner.update_inv_hands()
+
+/proc/forge_weapon_damage_text(obj/item/weapon)
+	if(!weapon)
+		return ""
+	var/one_hand = max(1, round(weapon.force))
+	var/two_hand = 0
+	var/datum/component/two_handed/grip = weapon.GetComponent(/datum/component/two_handed)
+	if(grip?.force_wielded)
+		two_hand = max(1, round(grip.force_wielded))
+		one_hand = max(1, round(grip.force_unwielded || one_hand))
+	var/ap = max(0, round(weapon.armour_penetration))
+	. = "Урон: <b>[one_hand]</b>"
+	if(two_hand && two_hand != one_hand)
+		. += " одной рукой, <b>[two_hand]</b> двумя"
+	. += ". Пробитие брони: <b>[ap]%</b>."
+	if(weapon.throwforce > 0)
+		. += " Бросок: <b>[max(1, round(weapon.throwforce))]</b>."
 
 /obj/item/melee/forge/examine(mob/user)
 	. = ..()
+	. += span_notice(forge_weapon_damage_text(src))
 	if(!forge_material)
 		return
 	. += span_notice("Материал: <b>[forge_material.name]</b> (тир [forge_material.tier_label]).")
@@ -120,14 +219,10 @@
 	var/skill = user?.mind ? user.mind.get_skill_level(FORGE_SKILL) : 0
 	var/professional = skill >= 5 || (user?.mind?.assigned_role in list("Captain", "Warden", "Blacksmith"))
 	if(professional)
-		. += span_notice("Проф. оценка: сила <b>[force]</b>, бросок <b>[throwforce]</b>, пробитие <b>[armour_penetration]</b>, бонус к травмам <b>+[wound_bonus]</b>.")
+		. += span_notice("Проф. оценка: бонус к травмам <b>+[wound_bonus]</b>, без брони <b>+[bare_wound_bonus]</b>.")
 
 /obj/item/melee/forge/Initialize(mapload)
 	. = ..()
-	if(forge_overlay_state)
-		var/mutable_appearance/forge_overlay = mutable_appearance(icon, forge_overlay_state)
-		forge_overlay.appearance_flags = RESET_COLOR
-		add_overlay(forge_overlay)
 	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
 
 /obj/item/melee/forge/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
@@ -158,6 +253,28 @@
 	if(material)
 		material.apply_to_weapon(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX))
 
+/obj/item/melee/forge/on_enter_storage(datum/component/storage/S)
+	var/obj/item/storage/belt/sabre/B = S.parent
+	if(istype(B))
+		playsound(B, 'sound/items/sheath.ogg', 25, 1)
+	. = ..()
+
+/obj/item/melee/forge/on_exit_storage(datum/component/storage/S)
+	var/obj/item/storage/belt/sabre/B = S.parent
+	if(istype(B))
+		playsound(B, 'sound/items/unsheath.ogg', 25, 1)
+	. = ..()
+
+/obj/item/melee/forge/get_belt_overlay()
+	if(!is_type_in_typecache(src, GLOB.forge_sword_sheath_types))
+		return ..()
+	return mutable_appearance('icons/obj/clothing/belt_overlays.dmi', forge_sword_sheath_overlay_state(src))
+
+/obj/item/melee/forge/get_worn_belt_overlay(icon_file)
+	if(!is_type_in_typecache(src, GLOB.forge_sword_sheath_types))
+		return ..()
+	return mutable_appearance(icon_file, "-[forge_sword_sheath_overlay_state(src)]")
+
 
 /proc/forge_is_occult_target(mob/living/victim)
 	if(!victim?.mind)
@@ -172,13 +289,14 @@
 /obj/item/melee/forge/bastard_sword
 	name = "bastard sword"
 	base_name = "bastard sword"
-	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "longsword_b"
-	item_state = "longsword_b"
+	legacy_state = "legacy_bastard_sword"
+	legacy_icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
 	force = 15
 	armour_penetration = 8
 	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 
 /obj/item/melee/forge/bastard_sword/ComponentInitialize()
 	. = ..()
@@ -188,10 +306,11 @@
 	name = "falchion"
 	base_name = "falchion"
 	icon_state = "machete_b"
-	item_state = "machete_b"
+	legacy_state = "legacy_falchion"
+	legacy_icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
 	force = 18
 	armour_penetration = 12
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 
 /obj/item/melee/forge/falchion/ComponentInitialize()
 	. = ..()
@@ -201,15 +320,15 @@
 	name = "folded telescopic spear"
 	base_name = "telescopic spear"
 	desc = "Складное копьё с телескопическим древком. Активируйте в руке, чтобы развернуть."
+	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
 	icon_state = "folded_spear_b"
-	item_state = "folded_spear_b"
 	force = 10
 	throwforce = 10
 	armour_penetration = 8
 	reach = 1
 	w_class = WEIGHT_CLASS_NORMAL
 	sharpness = SHARP_POINTY
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	var/extended = FALSE
 	var/extension_force_delta = 8
 	var/extension_throwforce_delta = 8
@@ -249,10 +368,9 @@
 		if(findtext(name, "folded "))
 			name = replacetext(name, "folded ", "", 1)
 		icon_state = "spear_b"
-		item_state = "spear_b"
 		reach = 2
 		w_class = WEIGHT_CLASS_BULKY
-		slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_BELT
+		slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 	else
 		force = max(1, force - extension_force_delta)
 		throwforce = max(1, throwforce - extension_throwforce_delta)
@@ -260,10 +378,9 @@
 		if(!findtext(name, "folded "))
 			name = "folded [name]"
 		icon_state = "folded_spear_b"
-		item_state = "folded_spear_b"
 		reach = 1
 		w_class = WEIGHT_CLASS_NORMAL
-		slot_flags = ITEM_SLOT_BELT
+		slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	playsound(src, 'sound/weapons/batonextend.ogg', 45, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.92, 1.08))
 	user.update_inv_hands()
 	update_appearance()
@@ -273,14 +390,15 @@
 /obj/item/melee/forge/hammer_axe
 	name = "hammer-axe"
 	base_name = "hammer-axe"
-	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "axe_b"
-	item_state = "axe_b"
+	legacy_state = "legacy_hammer_axe"
+	legacy_icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
 	force = 8
 	throwforce = 10
 	armour_penetration = 10
 	w_class = WEIGHT_CLASS_HUGE
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	toolspeed = 1
 	usesound = 'sound/items/crowbar.ogg'
 	var/wielded = FALSE
@@ -337,29 +455,29 @@
 /obj/item/melee/forge/knife
 	name = "forged knife"
 	base_name = "forged knife"
-	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "knife_b"
-	item_state = "knife_b"
+	legacy_state = "legacy_forge_knife"
+	legacy_icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
 	force = 10
 	armour_penetration = 10
 	w_class = WEIGHT_CLASS_SMALL
 	sharpness = SHARP_POINTY
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 
 /obj/item/melee/forge/katana
 	name = "forged katana"
 	base_name = "katana"
 	desc = "Изогнутый кованый клинок с длинной рукоятью. Быстрый и хорошо пробивает броню."
-	icon = 'icons/obj/weapons/sword.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "katana"
-	item_state = "katana"
-	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
+	legacy_state = "legacy_forge_katana"
+	legacy_icon = 'icons/obj/weapons/sword.dmi'
 	force = 14
 	throwforce = 8
 	armour_penetration = 14
 	w_class = WEIGHT_CLASS_NORMAL
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_EDGED
 	attack_verb = list("режет", "рубит", "рассекает")
 
@@ -392,16 +510,15 @@
 	name = "forged rapier"
 	base_name = "rapier"
 	desc = "Тонкий кованый клинок для точных уколов. Почти не встречает брони."
-	icon = 'icons/obj/items_and_weapons.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "rapier"
-	item_state = "rapier"
-	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
+	legacy_state = "legacy_forge_rapier"
+	legacy_icon = 'icons/obj/items_and_weapons.dmi'
 	force = 10
 	throwforce = 6
 	armour_penetration = 22
 	w_class = WEIGHT_CLASS_NORMAL
-	slot_flags = ITEM_SLOT_BELT
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_POINTY
 	block_parry_data = /datum/block_parry_data/smithrapier
 	attack_verb = list("колет", "пронзает")
@@ -410,17 +527,16 @@
 	name = "forged maul"
 	base_name = "maul"
 	desc = "Тяжёлая кузнечная кувалда. В двух руках дробит броню и кости."
-	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "sledgehammer"
-	item_state = "sledgehammer"
-	lefthand_file = 'modular_bluemoon/kovac_shitcode/icons/mob/weapons/weapons_l.dmi'
-	righthand_file = 'modular_bluemoon/kovac_shitcode/icons/mob/weapons/weapons_r.dmi'
+	legacy_state = "legacy_maul"
+	legacy_icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
 	force = 10
 	throwforce = 8
 	armour_penetration = 12
 	wound_bonus = 10
 	w_class = WEIGHT_CLASS_HUGE
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	attack_speed = CLICK_CD_MELEE * 1.2
 	sharpness = SHARP_NONE
 	hitsound = 'sound/weapons/genhit.ogg'
@@ -445,15 +561,12 @@
 	desc = "Длинная коса с усиленным лезвием. В двух руках оставляет глубокие раны."
 	icon = 'modular_bluemoon/icons/obj/weapons/scythe.dmi'
 	icon_state = "scythe_t1"
-	item_state = "scythe_t1"
-	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/scythe/scythe_lefthand.dmi'
-	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/scythe/scythe_righthand.dmi'
 	force = 12
 	throwforce = 6
 	armour_penetration = 12
 	wound_bonus = 15
 	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_EDGED
 	attack_verb = list("косит", "режет", "потрошит")
 
@@ -542,13 +655,12 @@
 	desc = "Длинный гарпун с обломанным наконечником, восстановленным кузнецом."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_trophies.dmi'
 	icon_state = "restored_harpoon"
-	item_state = "spear"
 	force = 18
 	throwforce = 22
 	armour_penetration = 12
 	reach = 2
 	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	sharpness = SHARP_POINTY
 	unique_item = TRUE
 
@@ -558,9 +670,9 @@
 	desc = "Клинок бесконечности. Пространство вокруг него слегка смещается."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique.dmi'
 	icon_state = "star_breaker"
-	item_state = "longsword"
 	force = 30
 	armour_penetration = 40
+	slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 	unique_item = TRUE
 	light_color = LIGHT_COLOR_BLUE
 	light_range = 2
@@ -581,13 +693,12 @@
 	desc = "Тяжёлый молот с осколком суперматерии в сердцевине."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique48.dmi'
 	icon_state = "supermatter_hammer"
-	item_state = "supermatter_hammer"
-	lefthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
-	righthand_file = 'modular_bluemoon/icons/obj/smith/forge_inhand.dmi'
 	force = 28
 	armour_penetration = 20
 	wound_bonus = 15
 	bare_wound_bonus = 20
+	w_class = WEIGHT_CLASS_HUGE
+	slot_flags = ITEM_SLOT_SUITSTORE
 	unique_item = TRUE
 
 /obj/item/mod/module/jetpack/forge_dragon
@@ -608,9 +719,9 @@
 	desc = "Клинок обвит разумными спорами; кажется, он слегка подрагивает в руке."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique.dmi'
 	icon_state = "living_sword"
-	item_state = "sword"
 	force = 20
 	armour_penetration = 12
+	slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 	unique_item = TRUE
 
 /obj/item/melee/forge/living_sword/apply_hit_effects(mob/living/victim, mob/living/user)
@@ -625,11 +736,12 @@
 	base_name = "Komar's finka"
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique.dmi'
 	icon_state = "komar_knife"
-	item_state = "knife"
 	force = 18
 	armour_penetration = 18
+	w_class = WEIGHT_CLASS_SMALL
 	wound_bonus = 10
 	bare_wound_bonus = 15
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	unique_item = TRUE
 
 /obj/item/melee/forge/phase_blade
@@ -637,9 +749,9 @@
 	base_name = "anomaly-touched blade"
 	icon = 'modular_bluemoon/icons/obj/smith/forge_unique.dmi'
 	icon_state = "phase_blade"
-	item_state = "sword"
 	force = 22
 	armour_penetration = 20
+	slot_flags = ITEM_SLOT_SUITSTORE|ITEM_SLOT_BELT
 	unique_item = TRUE
 
 /obj/item/melee/forge/phase_blade/apply_hit_effects(mob/living/victim, mob/living/user)
@@ -663,16 +775,13 @@
 	desc = "Кузнечный шедевр: кувалда с осколком суперматерии в сердечнике. Пространство вокруг головы слегка прогибается."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "singularity_hammer0"
-	item_state = "singularity_hammer0"
-	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
 	force = 20
 	throwforce = 10
 	armour_penetration = 20
 	wound_bonus = 15
 	bare_wound_bonus = 20
 	w_class = WEIGHT_CLASS_HUGE
-	slot_flags = ITEM_SLOT_BACK
+	slot_flags = ITEM_SLOT_SUITSTORE
 	unique_item = TRUE
 	sharpness = SHARP_NONE
 	hitsound = 'sound/weapons/genhit.ogg'
@@ -1033,3 +1142,35 @@
 
 /obj/item/forge_handbook/ui_data(mob/user)
 	return list()
+
+/obj/item/storage/belt/sabre/forge
+	name = "forged sword sheath"
+	desc = "Универсальные ножны, сшитые и окованные под клинковое оружие. Вмещают мечи вплоть до двуручных; крупное оружие помещается в слот хранения снаряжения."
+	icon_state = "sheath"
+	item_state = "sheath"
+	w_class = WEIGHT_CLASS_BULKY
+	content_overlays = FALSE
+	onmob_overlays = FALSE
+	starting_sword = null
+	fitting_swords = list()
+
+/obj/item/storage/belt/sabre/forge/ComponentInitialize()
+	. = ..()
+	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
+	STR.max_items = 1
+	STR.max_w_class = WEIGHT_CLASS_HUGE
+	STR.max_combined_w_class = WEIGHT_CLASS_HUGE
+	STR.rustle_sound = FALSE
+	STR.can_hold = GLOB.forge_sword_sheath_types
+	STR.quickdraw = TRUE
+	AddElement(/datum/element/update_icon_updates_onmob)
+
+/obj/item/storage/belt/sabre/forge/update_overlays()
+	. = ..()
+	if(length(contents))
+		. += mutable_appearance('icons/obj/clothing/belt_overlays.dmi', forge_sword_sheath_overlay_state(contents[1]))
+
+/obj/item/storage/belt/sabre/forge/worn_overlays(isinhands, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(!isinhands && icon_file && length(contents))
+		. += mutable_appearance(icon_file, "-[forge_sword_sheath_overlay_state(contents[1])]")
