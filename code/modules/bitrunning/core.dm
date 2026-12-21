@@ -167,6 +167,15 @@ GLOBAL_LIST_EMPTY(virtual_domain_z_levels)
 	var/turf/T = get_turf(A)
 	return T && ("[T.z]" in GLOB.virtual_domain_z_levels)
 
+/proc/in_virtual_safe_zone(atom/thing)
+	if(isnull(thing))
+		return FALSE
+	var/area/thing_area = get_area(thing)
+	return !isnull(thing_area) && (thing_area.area_flags & VIRTUAL_SAFE_AREA)
+
+/proc/is_bitrunner_avatar(mob/user)
+	return isliving(user) && !isnull(user.GetComponent(/datum/component/avatar_connection))
+
 GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 /proc/get_nearest_non_safe_turf(turf/start, max_distance = 12)
