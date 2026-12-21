@@ -408,6 +408,21 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
+// Передний край кучи рисуется поверх моба, но по-прежнему освещается вместе с подушкой.
+/datum/unit_test/pillow_overlay_plane/Run()
+	for(var/pillow_type in list(/obj/structure/bed/pillow_tiny, /obj/structure/chair/pillow_small, /obj/structure/bed/pillow_large))
+		var/obj/structure/pillow = allocate(pillow_type, run_loc_floor_bottom_left)
+		TEST_ASSERT_EQUAL(pillow.plane, GET_NEW_PLANE(GAME_PLANE, GET_Z_PLANE_OFFSET(pillow.z)), "Подушка [pillow_type] оказалась вне игровой плоскости")
+		var/found_armrest = FALSE
+		for(var/mutable_appearance/part as anything in pillow.update_overlays())
+			if(part.icon_state != "[pillow.icon_state]_armrest")
+				continue
+			found_armrest = TRUE
+			TEST_ASSERT_EQUAL(part.plane, FLOAT_PLANE, "Передний край [pillow_type] не наследует плоскость подушки")
+			TEST_ASSERT_EQUAL(part.layer, ABOVE_MOB_LAYER, "Передний край [pillow_type] не закрывает моба")
+		if(pillow_type != /obj/structure/bed/pillow_tiny)
+			TEST_ASSERT(found_armrest, "У кучи [pillow_type] пропал передний край")
+
 // Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
 /datum/unit_test/visibility_fade_follows_eye/Run()
 	if(!SSmapping.max_plane_offset)
@@ -474,21 +489,30 @@
 		if(patch.color == COLOR_BLACK)
 			opened += locate(finish.x + patch.pixel_x / PIXELS, finish.y + patch.pixel_y / PIXELS, finish.z)
 	TEST_ASSERT(length(opened), "За углом не открылись новые тайлы")
+	// Разворачиваемся через 100 мс при выбранных 200 мс, без ожидания реальных тиков.
+	mask.transition_started -= 0.1 SECONDS
 	viewer.forceMove(start)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
 	TEST_ASSERT_EQUAL(mask.step_mask, first_mask, "Для каждого шага создаётся новый объект")
 	TEST_ASSERT_EQUAL(mask.step_mask.loc, start, "После возврата осталась маска прошлого шага")
 	for(var/mutable_appearance/patch as anything in mask.step_mask.overlays)
 		if(patch.color != COLOR_BLACK)
+			TEST_ASSERT(patch.alpha == 127 || patch.alpha == 128, "Разворот на середине перехода сбросил прозрачность до [patch.alpha]")
 			opened -= locate(start.x + patch.pixel_x / PIXELS, start.y + patch.pixel_y / PIXELS, start.z)
 	TEST_ASSERT(!length(opened), "Обратный шаг не затемнил открывшиеся тайлы")
+	viewer.forceMove(finish)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	TEST_ASSERT(length(mask.step_mask.overlays), "При повторном развороте пропала маска")
+	for(var/mutable_appearance/patch as anything in mask.step_mask.overlays)
+		TEST_ASSERT(patch.alpha == 127 || patch.alpha == 128, "Повторный разворот в том же тике вызвал скачок до [patch.alpha]")
 	prefs.visibility_transition = 0
 	mask.refresh_backdrop(viewer)
 	TEST_ASSERT_NULL(mask.step_mask, "Не убрана маска движения")
 	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
+	TEST_ASSERT_NULL(mask.transition_tiles, "Отключённый переход удерживает незавершённую анимацию")
 	TEST_ASSERT_NULL(mask.last_cell_revisions, "Отключённый переход удерживает ячейки обзора")
-	viewer.forceMove(finish)
-	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
+	viewer.forceMove(start)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
 	TEST_ASSERT_NULL(mask.step_mask, "Отключённый переход обрабатывает шаги")
 	viewer.update_sight()
 	viewer.mock_client = null
@@ -499,11 +523,17 @@
 /datum/unit_test/visibility_transition_cache
 	var/ride_steps = 0
 	var/turf/ride_origin
+	var/turf/redirect_to
 
 /datum/unit_test/visibility_transition_cache/proc/count_ride(mob/passenger, turf/old_loc)
 	SIGNAL_HANDLER
 	ride_steps++
 	ride_origin = old_loc
+
+/datum/unit_test/visibility_transition_cache/proc/interrupt_ride(turf/trigger, atom/movable/mover)
+	SIGNAL_HANDLER
+	if(istype(mover, /obj/vehicle/ridden/wheelchair))
+		mover.forceMove(redirect_to)
 
 /datum/unit_test/visibility_transition_cache/Run()
 	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
@@ -573,6 +603,26 @@
 	TEST_ASSERT(!reused_after_light, "Смена освещённости не сбросила кэш")
 	step(seat, EAST)
 	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После пересчёта света кэш не восстановился")
+
+	// Один и тот же турф проезжаем сначала первой, затем второй половиной диагонали.
+	var/turf/trigger = get_step(finish, NORTH)
+	var/turf/east = get_step(finish, EAST)
+	var/before_interrupt = ride_steps
+	redirect_to = east
+	RegisterSignal(trigger, COMSIG_ATOM_ENTERED, PROC_REF(interrupt_ride))
+	step(seat, NORTHEAST)
+	UnregisterSignal(trigger, COMSIG_ATOM_ENTERED)
+	TEST_ASSERT_EQUAL(viewer.loc, east, "Прерывание первой половины диагонали не увезло пассажира")
+	TEST_ASSERT_EQUAL(ride_origin, finish, "Потеряно начало прерванной первой половины диагонали")
+	TEST_ASSERT_EQUAL(ride_steps, before_interrupt + 1, "Неверное число сигналов при прерывании первой половины диагонали")
+	redirect_to = finish
+	RegisterSignal(trigger, COMSIG_ATOM_ENTERED, PROC_REF(interrupt_ride))
+	step(seat, NORTHWEST)
+	UnregisterSignal(trigger, COMSIG_ATOM_ENTERED)
+	TEST_ASSERT_EQUAL(viewer.loc, finish, "Прерывание второй половины диагонали не увезло пассажира")
+	TEST_ASSERT_EQUAL(ride_origin, east, "Сигнал прерванной диагонали пришёл с промежуточного тайла")
+	TEST_ASSERT_EQUAL(ride_steps, before_interrupt + 2, "Неверное число сигналов при прерывании второй половины диагонали")
+	TEST_ASSERT_EQUAL(mask.last_origin, finish, "После прерванной диагонали не обновился кэш пассажира")
 	viewer.see_in_dark = 2
 	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
 	TEST_ASSERT_NULL(mask.last_visible, "Смена дальности зрения оставила старый кэш")

@@ -88,6 +88,9 @@
 	var/last_dark_range
 	var/last_see_invisible
 	var/last_see_infrared
+	var/list/transition_tiles
+	var/transition_started
+	var/transition_duration
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/backdrop(mob/mymob)
 	if(!home?.use_render_plates || !isliving(mymob))
@@ -148,7 +151,7 @@
 	if(fade_level)
 		effects += filter(type = "blur", name = "visibility_blur", size = fade_level * VISIBILITY_FADE_RADIUS_STEP)
 		effects += filter(type = "color", color = shadow_gain())
-	effects += filter(type = "layer", name = "visibility_cover", render_source = render_target, blend_mode = BLEND_OVERLAY)
+	effects += filter(type = "layer", name = "visibility_cover", render_source = render_target, color = COLOR_BLACK, blend_mode = BLEND_OVERLAY)
 	shadow.filters = effects
 
 // Ограничиваем стоимость зума и размер общего кэша смещений. Обычный обзор меньше.
@@ -204,16 +207,16 @@
 	return TRUE
 
 // Сигнал клиента приходит один раз и для диагонали. Не обходим карту на тиках без шага.
-/atom/movable/screen/plane_master/rendering_plate/visibility/proc/on_step(mob/viewer, client/player, direction, destination, atom/old_loc, step_delay)
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/on_step(mob/viewer, client/player, direction, destination, atom/old_loc)
 	SIGNAL_HANDLER
 	if(!viewer.buckled)
-		update_transition(viewer, old_loc, step_delay)
+		update_transition(viewer, old_loc)
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/on_ride(mob/viewer, atom/old_loc)
 	SIGNAL_HANDLER
 	update_transition(viewer, old_loc)
 
-/atom/movable/screen/plane_master/rendering_plate/visibility/proc/update_transition(mob/viewer, atom/old_loc, step_delay = 0)
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/update_transition(mob/viewer, atom/old_loc)
 	var/client/player = viewer.client
 	if(!transition_level || !(viewer.sight & SEE_BLACKNESS) || viewer.loc == old_loc || viewer.stat == DEAD || (player?.eye && player.eye != viewer))
 		return
@@ -251,23 +254,54 @@
 	last_step_time = world.time
 	SSspatial_grid.visibility_cache_until = world.time + VISIBILITY_MASK_CACHE_TIME
 
-	// Две общие палитры маленьких одноцветных тайлов. В них нет ссылок на карту или игрока.
+	// Доля предыдущей маски, которую клиент ещё рисует с LINEAR_EASING.
+	var/remaining = 0
+	if(reuse && transition_tiles)
+		remaining = max(0, 1 - (world.time - transition_started) / transition_duration)
+	var/list/next_tiles
+	for(var/turf/tile as anything in (previous ^ last_visible))
+		// Вход и выход из прямоугольника экрана сами по себе не меняют линию обзора.
+		if(abs(tile.x - origin.x) > view_radius_x || abs(tile.y - origin.y) > view_radius_y || abs(tile.x - old_loc.x) > view_radius_x || abs(tile.y - old_loc.y) > view_radius_y)
+			continue
+		// При развороте чёрная и белая маски меняются местами. Сохраняем текущую тень.
+		var/strength = 255
+		if(remaining && transition_tiles[tile])
+			strength -= round(transition_tiles[tile] * remaining, 1)
+		LAZYSET(next_tiles, tile, strength)
+	if(!next_tiles)
+		if(!remaining && transition_tiles)
+			transition_tiles = null
+			if(world.time < transition_started + transition_duration)
+				animate(step_mask, alpha = 0, time = 0, flags = ANIMATION_END_NOW)
+		return
+
+	// При частичном изменении обзора сохраняем ещё не погасшие участки старого края.
+	if(remaining)
+		for(var/turf/tile as anything in transition_tiles)
+			if(!isnull(next_tiles[tile]) || abs(tile.x - origin.x) > view_radius_x || abs(tile.y - origin.y) > view_radius_y)
+				continue
+			var/strength = round(transition_tiles[tile] * remaining)
+			if(strength)
+				next_tiles[tile] = strength
+	transition_tiles = next_tiles
+	transition_started = world.time
+	transition_duration = transition_level * VISIBILITY_TRANSITION_STEP
+
+	// Палитры общие. В маску игрока кладём снимок с его текущей прозрачностью.
 	var/static/list/opening[VISIBILITY_MASK_WIDTH * VISIBILITY_MASK_WIDTH]
 	var/static/list/closing[VISIBILITY_MASK_WIDTH * VISIBILITY_MASK_WIDTH]
-	var/list/changes
-	for(var/turf/tile as anything in (previous ^ last_visible))
+	var/list/changes = list()
+	for(var/turf/tile as anything in transition_tiles)
 		var/dx = tile.x - origin.x
 		var/dy = tile.y - origin.y
-		// Вход и выход из прямоугольника экрана сами по себе не меняют линию обзора.
-		if(abs(dx) > view_radius_x || abs(dy) > view_radius_y || abs(tile.x - old_loc.x) > view_radius_x || abs(tile.y - old_loc.y) > view_radius_y)
-			continue
 		var/index = (dy + VISIBILITY_MASK_RADIUS) * VISIBILITY_MASK_WIDTH + dx + VISIBILITY_MASK_RADIUS + 1
-		var/list/palette = previous[tile] ? closing : opening
-		if(!palette[index])
-			palette[index] = mutable_appearance('icons/effects/alphacolors.dmi', "", color = previous[tile] ? COLOR_WHITE : COLOR_BLACK, pixel_x = dx * PIXELS, pixel_y = dy * PIXELS)
-		LAZYADD(changes, palette[index])
-	if(!length(changes))
-		return
+		var/list/palette = last_visible[tile] ? opening : closing
+		var/mutable_appearance/patch = palette[index]
+		if(!patch)
+			patch = mutable_appearance('icons/effects/alphacolors.dmi', "", color = last_visible[tile] ? COLOR_BLACK : COLOR_WHITE, pixel_x = dx * PIXELS, pixel_y = dy * PIXELS)
+			palette[index] = patch
+		patch.alpha = transition_tiles[tile]
+		changes += patch.appearance
 
 	// Привязка к турфу сохраняет положение маски при скольжении камеры.
 	if(!step_mask)
@@ -280,11 +314,8 @@
 	else
 		step_mask.loc = origin
 	step_mask.overlays = changes
-	var/duration = transition_level * VISIBILITY_TRANSITION_STEP
-	if(step_delay > 0)
-		duration = min(duration, step_delay)
 	animate(step_mask, alpha = 255, time = 0, flags = ANIMATION_END_NOW)
-	animate(alpha = 0, time = duration, easing = SINE_EASING)
+	animate(alpha = 0, time = transition_duration, easing = LINEAR_EASING)
 
 #undef VISIBILITY_MASK_RADIUS
 #undef VISIBILITY_MASK_WIDTH
@@ -295,6 +326,7 @@
 	last_visible = null
 	last_origin = null
 	last_cell_revisions = null
+	transition_tiles = null
 	if(step_mask && viewer?.client)
 		viewer.client.images -= step_mask
 	QDEL_NULL(step_mask)

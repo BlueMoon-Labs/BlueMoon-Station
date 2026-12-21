@@ -463,7 +463,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/chair/pillow_small/update_overlays()
 	. = ..()
-	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, src, appearance_flags = KEEP_APART)
+	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, appearance_flags = KEEP_APART)
 
 /obj/structure/chair/pillow_small/AltClick(mob/user)
 	. = ..()
@@ -519,7 +519,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/bed/pillow_large/update_overlays()
 	. = ..()
-	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, src, appearance_flags = KEEP_APART)
+	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, appearance_flags = KEEP_APART)
 
 /obj/structure/bed/pillow_large/AltClick(mob/user)
 	. = ..()
