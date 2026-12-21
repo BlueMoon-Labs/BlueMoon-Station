@@ -92,9 +92,6 @@ GENETICS SCANNER
 	var/printing = FALSE
 	var/scan_number = 0
 	var/last_death_report = ""
-	var/datum/weakref/tracked_patient_ref
-	var/datum/weakref/scan_viewer_ref
-	var/scan_refresh_timer = TIMER_ID_NULL
 
 /obj/item/healthanalyzer/Initialize(mapload)
 	. = ..()
@@ -162,45 +159,6 @@ GENETICS SCANNER
 		ui = new(user, src, "Healthanalyzer", "Анализатор здоровья")
 		ui.set_autoupdate(FALSE)
 		ui.open()
-	if(tracked_patient_ref)
-		scan_viewer_ref = WEAKREF(user)
-		schedule_scan_refresh()
-
-/obj/item/healthanalyzer/ui_close(mob/user, datum/tgui/ui)
-	. = ..()
-	if(scan_viewer_ref?.resolve() != user)
-		return
-	if(scan_refresh_timer != TIMER_ID_NULL)
-		deltimer(scan_refresh_timer)
-		scan_refresh_timer = TIMER_ID_NULL
-	scan_viewer_ref = null
-
-/obj/item/healthanalyzer/proc/schedule_scan_refresh()
-	if(scan_refresh_timer != TIMER_ID_NULL)
-		return
-	scan_refresh_timer = addtimer(CALLBACK(src, PROC_REF(refresh_tracked_scan)), 2 SECONDS, TIMER_STOPPABLE)
-
-/obj/item/healthanalyzer/proc/refresh_tracked_scan()
-	scan_refresh_timer = TIMER_ID_NULL
-	var/mob/user = scan_viewer_ref?.resolve()
-	var/mob/living/patient = tracked_patient_ref?.resolve()
-	if(!user || !user.client || !user.can_read_medical_display() || !patient || QDELETED(patient) || !SStgui.get_open_ui(user, src))
-		scan_viewer_ref = null
-		return
-	if(get_dist(user, patient) <= 1)
-		var/list/data = medical_scan_results(user, patient, advanced, include_chemistry = TRUE)
-		if(length(data))
-			scan_number++
-			last_msg = data["report"]
-			last_death_report = data["deathReport"] || ""
-			last_recipient_name = data["patientRealName"] || "Неизвестный"
-			data.Remove("report")
-			data.Remove("deathReport")
-			data.Remove("patientRealName")
-			scan_data = data
-			last_scan_time = data["scanTime"]
-			SStgui.update_uis(src)
-	schedule_scan_refresh()
 
 /obj/item/healthanalyzer/ui_data(mob/user)
 	if(!user.can_read_medical_display())
@@ -247,7 +205,6 @@ GENETICS SCANNER
 	data.Remove("patientRealName")
 	scan_data = data
 	last_scan_time = data["scanTime"]
-	tracked_patient_ref = patient ? WEAKREF(patient) : null
 	SStgui.update_uis(src)
 	show_results(user)
 	econ_auto_discharge(user, patient)
