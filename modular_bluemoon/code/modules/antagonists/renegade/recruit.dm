@@ -91,6 +91,8 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			continue
 		if(LAZYLEN(candidate.mind.antag_datums) || renegade_candidate_is_protected(candidate.mind, protected_jobs))
 			continue
+		if(QDELETED(candidate) || candidate.stat == DEAD || !candidate.client || !candidate.mind || LAZYLEN(candidate.mind.antag_datums))
+			continue
 		var/datum/job/candidate_job = candidate.mind.assigned_role ? SSjob.GetJob(candidate.mind.assigned_role) : null
 		var/portrait = get_renegade_recruit_portrait(candidate)
 		current_candidate_refs += REF(candidate)
@@ -156,7 +158,14 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	recruited_agent.recruiter_ref = WEAKREF(recruiter_mind)
 	if(recruited_agent.is_banned(target))
 		qdel(recruited_agent)
-		to_chat(target, span_warning("Вы не можете принять роль InteQ из-за действующего запрета."))
+		if(!QDELETED(target))
+			to_chat(target, span_warning("Вы не можете принять роль InteQ из-за действующего запрета."))
+		return
+	if(!recruited_agent.can_be_owned(invitee_mind))
+		qdel(recruited_agent)
+		return
+	if(QDELETED(src) || QDELETED(user) || QDELETED(target) || resolve_mind() != recruiter_mind || recruiter_mind.current != user || user.mind != recruiter_mind || user.stat == DEAD || !user.client || !recruiter_mind.has_antag_datum(/datum/antagonist/renegade) || !has_perk("crew_recruit") || target.mind != invitee_mind || QDELETED(invitee_mind) || invitee_mind.current != target || !target.client || ckey(target.ckey) != invitee_ckey || ckey(invitee_mind.key) != invitee_ckey || target.stat == DEAD || LAZYLEN(invitee_mind.antag_datums))
+		qdel(recruited_agent)
 		return
 	recruited_agent = invitee_mind.add_antag_datum(recruited_agent)
 	if(!recruited_agent)
@@ -180,9 +189,17 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	if(!.)
 		return FALSE
 	var/datum/mind/candidate_mind = new_owner || owner
-	if(!ishuman(candidate_mind?.current))
+	var/mob/living/carbon/human/candidate = candidate_mind?.current
+	if(!ishuman(candidate) || QDELETED(candidate) || candidate.stat == DEAD || !candidate.client)
 		return FALSE
-	return !renegade_candidate_is_protected(candidate_mind, renegade_traitor_mode_protected_jobs())
+	if(renegade_candidate_is_protected(candidate_mind, renegade_traitor_mode_protected_jobs()))
+		return FALSE
+	if(QDELETED(candidate) || candidate_mind.current != candidate || candidate.stat == DEAD || !candidate.client || LAZYLEN(candidate_mind.antag_datums))
+		return FALSE
+	var/datum/mind/recruiter_mind = recruiter_ref?.resolve()
+	if(recruiter_mind && (!recruiter_mind.current || recruiter_mind.current.stat == DEAD || !recruiter_mind.current.client || !recruiter_mind.has_antag_datum(/datum/antagonist/renegade)))
+		return FALSE
+	return TRUE
 
 /datum/antagonist/inteq_recruit/on_gain()
 	owner.special_role = job_rank
@@ -194,8 +211,12 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 				preexisting_uplinks |= existing_uplink
 		var/atom/movable/uplink_holder = owner.equip_traitor(TRUE, src, RENEGADE_RECRUIT_START_TC)
 		uplink = uplink_holder?.GetComponent(/datum/component/uplink)
+		if(!uplink)
+			uplink = owner.find_syndicate_uplink()
 		if(uplink)
 			recruit_created_uplink = !(uplink in preexisting_uplinks)
+			if(!recruit_created_uplink)
+				uplink.telecrystals += RENEGADE_RECRUIT_START_TC
 			uplink.uplink_flag = UPLINK_TRAITORS
 			uplink.allow_restricted = FALSE
 			uplink.update_items()

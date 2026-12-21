@@ -122,7 +122,6 @@ GLOBAL_LIST_EMPTY(uplinks)
 		for(var/datum/objective/objective as anything in antag.objectives)
 			if(istype(objective, /datum/objective/renegade/final_operation/hijack))
 				return TRUE
-		return FALSE
 	for(var/datum/antagonist/antag as anything in user.mind.antag_datums)
 		if(istype(antag, /datum/antagonist/nukeop))
 			return TRUE

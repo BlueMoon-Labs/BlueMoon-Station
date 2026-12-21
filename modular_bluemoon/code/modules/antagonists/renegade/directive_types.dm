@@ -514,8 +514,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_directives)
 	if(!taker?.mind)
 		return
 	if(taker.mind == target_owner_mind)
-		grant_universal_victory()
-		finish()
+		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
 
 /datum/priority_directive/steal/is_completed()
 	// Запасной путь: предмет или альтернатива уже в инвентаре владельца.
@@ -684,8 +683,7 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 	if(!taker?.mind)
 		return
 	if(taker.mind == target_owner_mind)
-		grant_universal_victory()
-		finish()
+		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
 
 /datum/priority_directive/item_retrieval/is_completed()
 	var/datum/mind/owner_mind = target_owner_mind
@@ -777,8 +775,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_item_directives)
 	if(!taker?.mind)
 		return
 	if(taker.mind == target_owner_mind)
-		grant_universal_victory()
-		finish()
+		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
 
 /datum/priority_directive/steal_item/is_completed()
 	var/datum/mind/owner_mind = target_owner_mind

@@ -88,9 +88,12 @@
 
 /datum/component/uplink/renegade/implanting(datum/source, list/arguments)
 	..()
-	var/mob/living/target = arguments[1]
-	if(target?.mind)
-		attach_to_mind(target.mind)
+
+/obj/item/implant/uplink/renegade/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+	. = ..()
+	if(. && target?.mind)
+		var/datum/component/uplink/renegade/uplink = GetComponent(/datum/component/uplink/renegade)
+		uplink?.attach_to_mind(target.mind)
 
 /datum/component/uplink/renegade/new_implant(datum/source, datum/component/uplink/uplink)
 	SIGNAL_HANDLER
@@ -251,7 +254,7 @@
 	return TRUE
 
 /datum/component/uplink/renegade/ui_interact(mob/user, datum/tgui/ui)
-	if(!user?.mind || user.mind != resolve_mind())
+	if(!user?.mind || user.mind != resolve_mind() || !user.mind.has_antag_datum(/datum/antagonist/renegade))
 		return
 	active = TRUE
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -266,7 +269,7 @@
 	. += get_asset_datum(/datum/asset/simple/radar_assets)
 
 /datum/component/uplink/renegade/ui_data(mob/user)
-	if(!user?.mind || user.mind != resolve_mind())
+	if(!user?.mind || user.mind != resolve_mind() || !user.mind.has_antag_datum(/datum/antagonist/renegade))
 		return list()
 	. = ..()
 	if(!islist(.))
@@ -312,7 +315,7 @@
 
 /datum/component/uplink/renegade/ui_act(action, params)
 	var/mob/living/user = usr
-	if(!user?.mind || user.mind != resolve_mind())
+	if(!user?.mind || user.mind != resolve_mind() || !user.mind.has_antag_datum(/datum/antagonist/renegade))
 		return
 	. = ..()
 	if(.)

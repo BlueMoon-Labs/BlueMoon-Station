@@ -101,7 +101,10 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 			A bonus bundle of telecrystals has been granted to your team. Great things await you if you complete the mission.")
 
 	distribute_tc(bonus_team)
-	CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), CHALLENGE_SHUTTLE_DELAY))
+	var/shuttle_delay = CHALLENGE_SHUTTLE_DELAY
+	if(istype(src, /obj/item/nuclear_challenge/renegade))
+		shuttle_delay += world.time - SSticker.round_start_time
+	CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), shuttle_delay))
 	SSblackbox.record_feedback("amount", "nuclear_challenge_mode", 1)
 
 	for(var/obj/item/circuitboard/computer/syndicate_shuttle/board as anything in GLOB.syndicate_shuttle_boards)
@@ -109,6 +112,8 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		board.challenge_start_time = world.time
 
 	for(var/obj/machinery/computer/camera_advanced/shuttle_docker/dock as anything in GLOB.jam_on_wardec)
+		if(istype(src, /obj/item/nuclear_challenge/renegade) && !istype(dock, /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate))
+			continue
 		dock.jammed = TRUE
 
 	// Science bonus - emergency research data from "Nanotrasen R&D"

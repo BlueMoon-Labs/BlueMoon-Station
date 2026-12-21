@@ -437,9 +437,7 @@
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite
 	var/active_suite = FALSE
-	var/prev_see_in_dark = 0
 	var/prev_see_infrared = FALSE
-	var/prev_see_turfs = FALSE
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -449,20 +447,26 @@
 		deactivate_suite(owner_mob)
 		to_chat(owner_mob, span_notice("Оптический комплекс выключен."))
 		return
-	prev_see_in_dark = owner_mob.see_in_dark
-	prev_see_infrared = owner_mob.see_infrared
-	prev_see_turfs = !!(owner_mob.sight & SEE_TURFS)
-	owner_mob.see_in_dark = 8
-	owner_mob.see_infrared = TRUE
-	owner_mob.sight |= SEE_TURFS
+	var/datum/component/uplink/renegade/system = get_reputation_system()
+	if(system)
+		system.capture_see_infrared_baseline(owner_mob)
+	else
+		prev_see_infrared = owner_mob.see_infrared
+	ADD_TRAIT(owner_mob, TRAIT_NIGHT_VISION, "inteq_optical_suite")
+	ADD_TRAIT(owner_mob, TRAIT_MESON_VISION, "inteq_optical_suite")
+	owner_mob.update_sight()
 	active_suite = TRUE
+	if(system)
+		system.refresh_see_infrared(owner_mob)
+	else
+		owner_mob.see_infrared = TRUE
 	to_chat(owner_mob, span_notice("Оптический комплекс включён: темнота, инфракрасное зрение и мезоны."))
 
 // Снимаем только те эффекты зрения, которые добавил сам комплекс.
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/proc/deactivate_suite(mob/living/carbon/owner_mob)
-	owner_mob.see_in_dark = prev_see_in_dark
-	if(!prev_see_turfs)
-		owner_mob.sight &= ~SEE_TURFS
+	REMOVE_TRAIT(owner_mob, TRAIT_NIGHT_VISION, "inteq_optical_suite")
+	REMOVE_TRAIT(owner_mob, TRAIT_MESON_VISION, "inteq_optical_suite")
+	owner_mob.update_sight()
 	active_suite = FALSE
 	var/datum/component/uplink/renegade/system = get_reputation_system()
 	if(system)
@@ -499,8 +503,6 @@
 	if(!target_door)
 		to_chat(owner_mob, span_warning("Рядом нет закрытой двери."))
 		return
-	to_chat(owner_mob, span_notice("Дверь открыта в обход проверки доступа."))
-	begin_cooldown(20 SECONDS)
 	INVOKE_ASYNC(src, PROC_REF(open_door_temporary), WEAKREF(target_door))
 
 // Временное открытие без постоянных эффектов emag: open_sesame вешает EMAGGED и блокировку навсегда.
@@ -510,7 +512,15 @@
 	if(!door || QDELETED(door))
 		return
 	if(door.open())
+		var/mob/living/carbon/owner_mob = get_carbon_owner()
+		if(owner_mob)
+			to_chat(owner_mob, span_notice("Дверь открыта в обход проверки доступа."))
+			begin_cooldown(20 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(close_door), door_ref), 6 SECONDS)
+	else
+		var/mob/living/carbon/owner_mob = get_carbon_owner()
+		if(owner_mob)
+			to_chat(owner_mob, span_warning("Не удалось открыть дверь: проверьте, не мешают ли этому болты или сварка."))
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access/proc/close_door(datum/weakref/door_ref)
 	set waitfor = FALSE
@@ -866,10 +876,9 @@
 			system.capture_see_infrared_baseline(owner_mob)
 		else
 			prev_see_infrared = owner_mob.see_infrared
-		prev_see_in_dark = owner_mob.see_in_dark
-		prev_see_turfs = !!(owner_mob.sight & SEE_TURFS)
-		owner_mob.see_in_dark = 8
-		owner_mob.sight |= SEE_TURFS
+		ADD_TRAIT(owner_mob, TRAIT_NIGHT_VISION, "inteq_optical_suite")
+		ADD_TRAIT(owner_mob, TRAIT_MESON_VISION, "inteq_optical_suite")
+		owner_mob.update_sight()
 		active_suite = TRUE
 		if(system)
 			system.refresh_see_infrared(owner_mob)

@@ -187,15 +187,24 @@
 /datum/priority_directive/proc/grant_victory(datum/directive_team/victor_team)
 	log_directive("Priority directive: [objective_explanation]. Directive Completed")
 	victor_team?.grant_reward(src, tc_reward, reputation_reward)
-	if(victor_team != null)
-		for(var/datum/directive_team/team in teams)
-			if(team == victor_team)
-				continue
-			team.grant_punishment(reputation_loss)
+	for(var/datum/directive_team/team in teams)
+		if(team == victor_team)
+			continue
+		team.grant_punishment(reputation_loss)
 
 /datum/priority_directive/proc/grant_universal_victory()
+	if(is_timed_out())
+		grant_timeout_punishment()
+		return
 	for(var/datum/directive_team/team in teams)
 		team.grant_reward(src, tc_reward, reputation_reward)
+
+/datum/priority_directive/proc/confirm_inventory_pickup(datum/weakref/picker_mind_ref)
+	var/datum/mind/picker_mind = picker_mind_ref?.resolve()
+	if(!picker_mind || QDELETED(src) || !is_completed())
+		return
+	grant_universal_victory()
+	finish()
 
 // Подсистема выдаёт один цикл личных или общих директив по общему расписанию.
 SUBSYSTEM_DEF(directives)
@@ -228,7 +237,7 @@ SUBSYSTEM_DEF(directives)
 			if(QDELETED(uplink))
 				continue
 			var/datum/mind/owner_mind = uplink.resolve_mind()
-			if(owner_mind?.current && owner_mind.current.stat != DEAD)
+			if(owner_mind?.current && owner_mind.current.stat != DEAD && owner_mind.has_antag_datum(/datum/antagonist/renegade))
 				uplink.add_reputation(RENEGADE_PASSIVE_REPUTATION_GAIN)
 	// Активные директивы: завершение или таймаут.
 	for(var/datum/priority_directive/active_directive as anything in active_directives.Copy())
@@ -261,7 +270,7 @@ SUBSYSTEM_DEF(directives)
 		if(QDELETED(uplink))
 			continue
 		var/datum/mind/owner_mind = uplink.resolve_mind()
-		if(!owner_mind?.current || owner_mind.current.stat == DEAD)
+		if(!owner_mind?.current || owner_mind.current.stat == DEAD || !owner_mind.has_antag_datum(/datum/antagonist/renegade))
 			continue
 		if(!(uplink.directive_flags & DIRECTIVE_FLAG_COMPETITIVE))
 			continue
@@ -318,7 +327,7 @@ SUBSYSTEM_DEF(directives)
 			uplink.next_personal_objective_time = world.time + get_random_directive_delay()
 			continue
 		var/datum/mind/owner_mind = uplink.resolve_mind()
-		if(!owner_mind?.current || owner_mind.current.stat == DEAD)
+		if(!owner_mind?.current || owner_mind.current.stat == DEAD || !owner_mind.has_antag_datum(/datum/antagonist/renegade))
 			continue
 		give_personal_objective(player_minds, uplink)
 
@@ -366,7 +375,7 @@ SUBSYSTEM_DEF(directives)
 		data["pos_z"] = uplink_turf?.z
 	// Владелец известен только ренегатам: финальные цели берём из нашего антагониста.
 	var/datum/mind/owner_mind = uplink.resolve_mind()
-	if(owner_mind)
+	if(owner_mind?.has_antag_datum(/datum/antagonist/renegade))
 		var/list/known_objectives = list()
 		var/datum/antagonist/renegade/renegade = owner_mind.has_antag_datum(/datum/antagonist/renegade)
 		if(renegade)
@@ -401,6 +410,9 @@ SUBSYSTEM_DEF(directives)
 	return data
 
 /datum/controller/subsystem/directives/proc/directive_action(datum/component/uplink/renegade/uplink, mob/living/user, directive_ref)
+	var/datum/mind/owner_mind = uplink?.resolve_mind()
+	if(!owner_mind?.has_antag_datum(/datum/antagonist/renegade) || user?.mind != owner_mind)
+		return
 	for(var/datum/priority_directive/directive as anything in active_directives)
 		if(QDELETED(directive) || REF(directive) != directive_ref || !directive.get_team(uplink))
 			continue

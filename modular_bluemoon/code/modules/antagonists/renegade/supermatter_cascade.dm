@@ -10,6 +10,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 /datum/renegade_supermatter_cascade
 	var/active = FALSE
 	var/datum/weakref/evacuation_rift_ref
+	var/datum/weakref/emergency_shuttle_ref
 	var/emergency_shuttle_mode
 	var/emergency_shuttle_time_remaining = 0
 	var/emergency_shuttle_last_timer_length = 0
@@ -49,6 +50,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	if(QDELETED(src) || !active)
 		return
 	emergency_shuttle_mode = SSshuttle.emergency.mode
+	emergency_shuttle_ref = WEAKREF(SSshuttle.emergency)
 	emergency_shuttle_had_timer = !!SSshuttle.emergency.timer
 	emergency_shuttle_time_remaining = emergency_shuttle_had_timer ? max(0, SSshuttle.emergency.timer - world.time) : 0
 	emergency_shuttle_last_timer_length = SSshuttle.emergency.last_timer_length
@@ -138,7 +140,8 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	if(!SSshuttle)
 		return
 	var/was_hostile_environment = src in SSshuttle.hostileEnvironments
-	if(changed_emergency_shuttle_state)
+	var/obj/docking_port/mobile/emergency/original_shuttle = emergency_shuttle_ref?.resolve()
+	if(changed_emergency_shuttle_state && original_shuttle && SSshuttle.emergency == original_shuttle)
 		SSshuttle.emergency.mode = emergency_shuttle_mode
 		if(emergency_shuttle_had_timer)
 			SSshuttle.emergency.setTimer(emergency_shuttle_time_remaining)
@@ -153,6 +156,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	emergency_shuttle_had_timer = FALSE
 	emergency_shuttle_time_remaining = 0
 	emergency_shuttle_last_timer_length = 0
+	emergency_shuttle_ref = null
 
 /datum/renegade_supermatter_cascade/Destroy()
 	var/obj/cascade_portal/rift = evacuation_rift_ref?.resolve()
