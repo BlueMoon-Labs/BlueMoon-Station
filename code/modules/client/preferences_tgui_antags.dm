@@ -77,7 +77,9 @@ GLOBAL_LIST_INIT(antag_preference_group_stages, list(
 	// WhiteMoon's finish_preview_icon framing (115px, west 8px, south 30px, 96px crop).
 	// Voidwalker portrait: NovaSector, CC BY-SA 3.0; see the voidwalker module README.
 	for(var/role in GLOB.antag_preference_cards)
-		var/sprite_key = role == ROLE_RENEGADE ? ckey(ROLE_TRAITOR) : ckey(role)
+		if(role == ROLE_RENEGADE)
+			continue
+		var/sprite_key = ckey(role)
 		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', sprite_key))
 
 /datum/preferences

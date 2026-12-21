@@ -17,7 +17,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	active = TRUE
 	SSsecurity_level.set_level(SEC_LEVEL_DELTA)
 	make_maint_all_access()
-	for(var/obj/machinery/light/light as anything in GLOB.machines)
+	for(var/obj/machinery/light/light in GLOB.machines)
 		if(!is_station_level(light.z))
 			continue
 		if(prob(35))
@@ -84,7 +84,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 
 /datum/renegade_supermatter_cascade/proc/on_rift_deleting(obj/cascade_portal/source)
 	SIGNAL_HANDLER
-	if(evacuation_rift_ref?.resolve() != source)
+	if(evacuation_rift_ref != source.weak_reference)
 		return
 	evacuation_rift_ref = null
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/datum/renegade_supermatter_cascade, end_cascade))

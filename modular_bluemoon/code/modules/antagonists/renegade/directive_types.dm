@@ -153,7 +153,6 @@
 
 /datum/priority_directive/deploy_beacon/proc/complete(channel)
 	deployed_beacon = null
-	finish()
 	var/datum/directive_team/winner = null
 	for(var/datum/directive_team/team in teams)
 		if(team.data["code"] == channel)
@@ -162,6 +161,7 @@
 		else
 			team.send_message("Вы не смогли установить маяк на своём канале. Задание провалено.")
 	grant_victory(winner)
+	finish()
 
 /// Secure Deaddrop из Bee: трекаемый ящик в плоской сумке, вскрывается в finish().
 /datum/priority_directive/deaddrop
@@ -204,19 +204,22 @@
 	return tc_count
 
 /datum/priority_directive/deaddrop/finish()
-	. = ..()
 	if(target && !QDELETED(target))
 		target.unlock()
-		var/atom/current = target
-		while(current && !ismob(current) && !isturf(current))
-			current = current.loc
-		tc_reward = 0
-		if(ismob(current))
-			var/mob/living/living_holder = current
-			var/datum/component/uplink/renegade/uplink = get_renegade_uplink_for_mind(living_holder.mind)
-			grant_victory(uplink ? get_team(uplink) : null)
-		else
-			grant_victory(null)
+	return ..()
+
+/datum/priority_directive/deaddrop/get_timeout_winner()
+	tc_reward = 0
+	if(!target || QDELETED(target))
+		return null
+	var/atom/current = target
+	while(current && !ismob(current) && !isturf(current))
+		current = current.loc
+	if(!ismob(current))
+		return null
+	var/mob/living/living_holder = current
+	var/datum/component/uplink/renegade/uplink = get_renegade_uplink_for_mind(living_holder.mind)
+	return uplink ? get_team(uplink) : null
 
 /datum/priority_directive/deaddrop/get_track_atom(turf/origin, datum/component/uplink/renegade/tracker)
 	return target
@@ -415,27 +418,11 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 		return
 	target_item_ref = WEAKREF(target)
 	// Эффект: следующий, кто поднимет предмет голыми руками, получит токсин.
-	RegisterSignal(target, COMSIG_ITEM_PICKUP, PROC_REF(on_poisoned_pickup))
+	target.AddComponent(/datum/component/renegade_poisoned_item)
 	grant_universal_victory()
 	finish()
 
-/datum/priority_directive/poison/proc/on_poisoned_pickup(datum/source, mob/taker)
-	SIGNAL_HANDLER
-	UnregisterSignal(source, COMSIG_ITEM_PICKUP)
-	var/mob/living/carbon/picker = taker
-	if(!picker || !isliving(picker))
-		return
-	var/obj/item/clothing/gloves/worn_gloves = picker.get_item_by_slot(ITEM_SLOT_GLOVES)
-	if(worn_gloves)
-		return
-	if(picker.reagents)
-		picker.reagents.add_reagent(/datum/reagent/toxin/cyanide, 15)
-	to_chat(picker, span_danger("Что-то жжёт кожу после прикосновения к [source]!"))
-
 /datum/priority_directive/poison/finish()
-	var/obj/item/target_item = target_item_ref?.resolve()
-	if(target_item && !QDELETED(target_item))
-		UnregisterSignal(target_item, COMSIG_ITEM_PICKUP)
 	return ..()
 
 /// Кража предмета из пула objective_item/steal: конкретный экземпляр, трекинг, подбор завершает директиву.
@@ -497,7 +484,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_directives)
 			found |= I
 		if(length(found))
 			target_type = S.targetitem
-			alt_types = S.altitems.Copy()
+			alt_types = islist(S.altitems) ? S.altitems.Copy() : S.altitems ? list(S.altitems) : list()
 			target_name = S.name
 			return pick(found)
 	return null
@@ -828,7 +815,7 @@ GLOBAL_LIST_EMPTY(renegade_injure_directives)
 		return null
 	if(required_damage_type == STAMINA)
 		return body.getStaminaLoss()
-	var/obj/item/bodypart/part = body.get_bodypart(required_zone)
+	var/obj/item/bodypart/part = body.get_bodypart(check_zone(required_zone))
 	if(!part)
 		return null
 	switch(required_damage_type)
@@ -955,7 +942,7 @@ GLOBAL_LIST_EMPTY(renegade_knockout_directives)
 		if(!candidate || candidate == owner_mind)
 			continue
 		var/mob/living/carbon/human/body = candidate.current
-		if(!ishuman(body) || body.stat == DEAD)
+		if(!ishuman(body) || body.stat != CONSCIOUS)
 			continue
 		var/turf/T = get_turf(body)
 		if(!T || !is_station_level(T.z))

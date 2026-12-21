@@ -108,8 +108,10 @@ const RadarMap = (props) => {
       if (!containerRef.current) {
         return;
       }
-      const rect = containerRef.current.getBoundingClientRect();
-      setSize({ width: rect.width, height: rect.height });
+      setSize({
+        width: containerRef.current.clientWidth,
+        height: containerRef.current.clientHeight,
+      });
     };
     updateDimensions();
     window.addEventListener('resize', updateDimensions);
@@ -475,9 +477,13 @@ const Directives = () => {
     time,
     objectives,
   } = data;
-  const [selected, setSelected] = useState(0);
+  const [selectedRef, setSelectedRef] = useState(null);
   const objectiveList = Array.isArray(objectives) ? objectives : [];
-  const selectedObjective = objectiveList[selected] || objectiveList[0];
+  const getObjectiveId = (objective) => objective.ref || `final:${objective.name}`;
+  const selectedObjective = objectiveList.find(
+    (objective) => getObjectiveId(objective) === selectedRef,
+  ) || objectiveList[0];
+  const selectedObjectiveId = selectedObjective && getObjectiveId(selectedObjective);
 
   if (!objectiveList.length) {
     return (
@@ -529,12 +535,12 @@ const Directives = () => {
             style={{
               overflowY: 'scroll',
             }}>
-            {objectiveList.map((objective, index) => (
+            {objectiveList.map((objective) => (
               <ObjectiveCard
-                key={objective.ref || index}
-                selected={selected === index}
+                key={getObjectiveId(objective)}
+                selected={selectedObjectiveId === getObjectiveId(objective)}
                 onClick={() => {
-                  setSelected(index);
+                  setSelectedRef(getObjectiveId(objective));
                 }}
                 objective_info={{
                   name: objective.name,
@@ -644,7 +650,9 @@ const Directives = () => {
                     content={action || 'Получить награду'}
                     disabled={!action}
                     icon="hands-helping"
-                    onClick={() => act('directive_action')}
+                    onClick={() => act('directive_action', {
+                      directive_ref: selectedObjective.ref,
+                    })}
                   />
                 </Flex.Item>
               </div>

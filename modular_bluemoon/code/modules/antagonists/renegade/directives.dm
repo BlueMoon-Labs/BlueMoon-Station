@@ -400,9 +400,9 @@ SUBSYSTEM_DEF(directives)
 		data["objectives"] = known_objectives
 	return data
 
-/datum/controller/subsystem/directives/proc/directive_action(datum/component/uplink/renegade/uplink, mob/living/user)
+/datum/controller/subsystem/directives/proc/directive_action(datum/component/uplink/renegade/uplink, mob/living/user, directive_ref)
 	for(var/datum/priority_directive/directive as anything in active_directives)
-		if(QDELETED(directive) || !directive.get_team(uplink))
+		if(QDELETED(directive) || REF(directive) != directive_ref || !directive.get_team(uplink))
 			continue
 		directive.perform_special_action(uplink, user)
 

@@ -275,6 +275,19 @@
 
 // Реализации способностей Renegade. Все эффекты построены на механиках форка: трейты, реагенты, APC, двери, физиология.
 
+/proc/renegade_restore_apc(datum/weakref/apc_ref)
+	var/obj/machinery/power/apc/apc = apc_ref?.resolve()
+	if(apc && !apc.operating)
+		apc.operating = TRUE
+		apc.update()
+		apc.update_appearance()
+
+/proc/renegade_restore_lights(list/light_refs)
+	for(var/datum/weakref/light_ref as anything in light_refs)
+		var/obj/machinery/light/light = light_ref?.resolve()
+		if(light)
+			light.seton(TRUE)
+
 /datum/movespeed_modifier/inteq_berserker
 	multiplicative_slowdown = -0.25
 
@@ -300,14 +313,7 @@
 		return
 	to_chat(owner_mob, span_notice("АПЦ выведен из строя."))
 	begin_cooldown(30 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(restore_apc), WEAKREF(target_apc)), 60 SECONDS)
-
-/datum/action/innate/inteq_renegade_ability/stealth/apc_shutdown/proc/restore_apc(datum/weakref/apc_ref)
-	var/obj/machinery/power/apc/apc = apc_ref?.resolve()
-	if(apc && !apc.operating)
-		apc.operating = TRUE
-		apc.update()
-		apc.update_appearance()
+	addtimer(CALLBACK(GLOBAL_PROC_REF(renegade_restore_apc), WEAKREF(target_apc)), 60 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/stealth/area_blackout/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -316,22 +322,17 @@
 	var/area/owner_area = get_area(owner_mob)
 	if(!owner_area)
 		return
-	var/list/obj/machinery/light/affected = list()
+	var/list/affected_light_refs = list()
 	for(var/obj/machinery/light/light in GLOB.machines)
 		if(get_area(light) == owner_area && light.on)
-			affected += light
+			affected_light_refs += WEAKREF(light)
 			light.seton(FALSE)
-	if(!length(affected))
+	if(!length(affected_light_refs))
 		to_chat(owner_mob, span_warning("В этой зоне нет включённого света."))
 		return
 	to_chat(owner_mob, span_notice("Свет в зоне погас."))
 	begin_cooldown(90 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(restore_lights), affected.Copy()), 30 SECONDS)
-
-/datum/action/innate/inteq_renegade_ability/stealth/area_blackout/proc/restore_lights(list/lights)
-	for(var/obj/machinery/light/light in lights)
-		if(!QDELETED(light))
-			light.seton(TRUE)
+	addtimer(CALLBACK(GLOBAL_PROC_REF(renegade_restore_lights), affected_light_refs), 30 SECONDS)
 
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -800,9 +801,11 @@
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision/cleanup_effects(mob/living/carbon/owner_mob)
 	REMOVE_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
+	owner_mob.update_sight()
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/cleanup_effects(mob/living/carbon/owner_mob)
 	REMOVE_TRAIT(owner_mob, TRAIT_FAKE_MINDSHIELD, "inteq_renegade_ability")
+	owner_mob.sec_hud_set_implants()
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_biomorphed && ishuman(owner_mob))
@@ -854,6 +857,7 @@
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision/apply_passive(mob/living/carbon/owner_mob)
 	ADD_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
+	owner_mob.update_sight()
 
 /datum/action/innate/inteq_renegade_ability/stealth/optical_suite/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_suite)
@@ -874,6 +878,7 @@
 
 /datum/action/innate/inteq_renegade_ability/deception/fake_mindshield/apply_passive(mob/living/carbon/owner_mob)
 	ADD_TRAIT(owner_mob, TRAIT_FAKE_MINDSHIELD, "inteq_renegade_ability")
+	owner_mob.sec_hud_set_implants()
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_biomorphed && ishuman(owner_mob))

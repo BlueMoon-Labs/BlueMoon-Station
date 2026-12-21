@@ -124,6 +124,9 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	var/list/protected_jobs = renegade_traitor_mode_protected_jobs()
 	if(renegade_candidate_is_protected(target.mind, protected_jobs))
 		return FALSE
+	if(renegade_recruitment_offer_used(recruiter_ckey))
+		to_chat(user, span_warning("Предложение о вербовке уже отправлено в этом раунде."))
+		return FALSE
 	mark_renegade_recruitment_offer(recruiter_ckey)
 	INVOKE_ASYNC(src, PROC_REF(offer_recruitment), user, target)
 	return TRUE
@@ -139,12 +142,13 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	var/list/protected_jobs = renegade_traitor_mode_protected_jobs()
 	if(renegade_candidate_is_protected(invitee_mind, protected_jobs))
 		return
-	to_chat(target, span_warning("Вам поступило предложение скрытого сотрудничества с InteQ."))
-	if(tgui_alert(target, "Присоединиться к агентам InteQ?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
+	to_chat(target, span_warning("Оперативник InteQ [user.real_name] предлагает вам скрытое сотрудничество."))
+	if(tgui_alert(target, "Принять предложение оперативника InteQ [user.real_name]?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
 		return
 	if(QDELETED(src) || QDELETED(user) || QDELETED(target) || resolve_mind() != recruiter_mind || recruiter_mind.current != user || user.mind != recruiter_mind || user.stat == DEAD || !user.client || !recruiter_mind.has_antag_datum(/datum/antagonist/renegade) || !has_perk("crew_recruit") || target.mind != invitee_mind || QDELETED(invitee_mind) || invitee_mind.current != target || !target.client || ckey(target.ckey) != invitee_ckey || ckey(invitee_mind.key) != invitee_ckey || target.stat == DEAD || LAZYLEN(invitee_mind.antag_datums) || renegade_candidate_is_protected(invitee_mind, protected_jobs))
 		return
 	var/datum/antagonist/inteq_recruit/recruited_agent = new
+	recruited_agent.recruiter_ref = WEAKREF(recruiter_mind)
 	if(recruited_agent.is_banned(target))
 		qdel(recruited_agent)
 		to_chat(target, span_warning("Вы не можете принять роль InteQ из-за действующего запрета."))
@@ -163,6 +167,7 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	roundend_category = "InteQ Recruits"
 	job_rank = ROLE_INTEQ
 	var/datum/component/uplink/uplink
+	var/datum/weakref/recruiter_ref
 
 /datum/antagonist/inteq_recruit/can_be_owned(datum/mind/new_owner)
 	. = ..()
@@ -184,14 +189,25 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			uplink.update_items()
 	var/datum/objective/renegade_recruit_support/support_objective = new
 	support_objective.owner = owner
+	var/datum/mind/recruiter_mind = recruiter_ref?.resolve()
+	var/recruiter_name = recruiter_mind?.current?.real_name || recruiter_mind?.name || "неизвестному оперативнику"
+	support_objective.explanation_text = "Ролевая задача: помогайте оперативнику InteQ [recruiter_name] выполнять его цели."
 	objectives += support_objective
 	return ..()
 
 /datum/antagonist/inteq_recruit/greet()
 	if(!owner?.current)
 		return
-	to_chat(owner.current, span_notice("Вы завербованы оперативником InteQ. Скрытый аплинк активируется штатным способом и содержит [RENEGADE_RECRUIT_START_TC] CR. Помогайте своему нанимателю; отдельные репутация и досье вам недоступны."))
+	var/datum/mind/recruiter_mind = recruiter_ref?.resolve()
+	var/recruiter_name = recruiter_mind?.current?.real_name || recruiter_mind?.name || "неизвестному оперативнику"
+	to_chat(owner.current, span_notice("Вы завербованы оперативником InteQ [recruiter_name]. Скрытый аплинк активируется штатным способом и содержит [RENEGADE_RECRUIT_START_TC] CR. Помогайте нанимателю выполнять цели; отдельные репутация и досье вам недоступны."))
 	owner.announce_objectives()
+
+/datum/antagonist/inteq_recruit/on_removal()
+	if(owner?.special_role == job_rank)
+		owner.special_role = null
+	recruiter_ref = null
+	return ..()
 
 /datum/objective/renegade_recruit_support
 	name = "recruit_support"

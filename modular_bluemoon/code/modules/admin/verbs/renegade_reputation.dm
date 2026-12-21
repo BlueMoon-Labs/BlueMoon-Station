@@ -10,7 +10,7 @@
 		return
 	var/list/renegade_choices = list()
 	var/list/uplinks_by_label = list()
-	for(var/datum/component/uplink/renegade/uplink as anything in GLOB.uplinks)
+	for(var/datum/component/uplink/renegade/uplink in GLOB.uplinks)
 		if(QDELETED(uplink))
 			continue
 		var/datum/mind/target_mind = uplink.resolve_mind()
@@ -38,9 +38,14 @@
 	selected_mind = selected_uplink.resolve_mind()
 	if(!selected_mind?.current || !selected_mind.has_antag_datum(/datum/antagonist/renegade))
 		return
+	var/old_reputation = selected_uplink.reputation
 	selected_uplink.add_reputation(amount)
-	var/admin_log = "[key_name(src)] выдал [amount] репутации Renegade игроку [key_name(selected_mind.current)] (итого: [selected_uplink.reputation])."
+	var/actual_amount = selected_uplink.reputation - old_reputation
+	if(!actual_amount)
+		to_chat(admin_mob, span_warning("Счёт уже достиг максимума репутации."))
+		return
+	var/admin_log = "[key_name(src)] выдал [actual_amount] репутации Renegade игроку [key_name(selected_mind.current)] (итого: [selected_uplink.reputation])."
 	log_admin(admin_log)
 	message_admins(span_adminnotice(admin_log))
-	to_chat(admin_mob, span_notice("Выдано [amount] репутации. Текущий счёт: [selected_uplink.reputation]."))
+	to_chat(admin_mob, span_notice("Выдано [actual_amount] репутации. Текущий счёт: [selected_uplink.reputation]."))
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Renegade Reputation")

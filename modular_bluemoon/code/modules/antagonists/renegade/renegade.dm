@@ -159,6 +159,7 @@
 		return null
 	var/datum/action/innate/inteq_renegade_ability/ability = new ability_type
 	if(ability.ability_kind == "passive")
+		ability.owner = owner.current
 		ability.apply_passive(owner.current)
 	else
 		ability.Grant(owner.current)
@@ -214,7 +215,10 @@
 		granted_ability_datums -= ability
 		qdel(ability)
 	granted_ability_types -= chosen_type
-	granted_abilities_ui -= granted_entry
+	for(var/index in 1 to length(granted_abilities_ui))
+		if(granted_abilities_ui[index] == granted_entry)
+			granted_abilities_ui.Cut(index, index + 1)
+			break
 	uplink.add_reputation(-50)
 	if(ability_choice_history[unlock_key])
 		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = ability_choice_history[unlock_key])
@@ -296,6 +300,7 @@
 	// Пассивные способности включаются постоянно, активные возвращаются на панель нового тела.
 	for(var/datum/action/innate/inteq_renegade_ability/ability as anything in granted_ability_datums)
 		if(ability.ability_kind == "passive")
+			ability.owner = mob
 			ability.apply_passive(mob)
 		else
 			ability.Grant(mob)
@@ -475,7 +480,7 @@
 		target_body_refs[key] = WEAKREF(head_body)
 		RegisterSignal(head_body, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_head_removed))
 		target_names += "[head_body.real_name] ([head_mind.assigned_role])"
-	explanation_text = "ФИНАЛЬНАЯ ОПЕРАЦИЯ: убейте и обезглавьте: [jointext(target_names, "; ")]."
+	explanation_text = "ФИНАЛЬНАЯ ОПЕРАЦИЯ: убейте всех перечисленных глав отделов, отрубите им головы и сохраните головы у себя: [jointext(target_names, "; ")]."
 
 /datum/objective/renegade/final_operation/heads/proc/on_head_removed(mob/living/carbon/source, obj/item/bodypart/removed_limb, dismembered)
 	SIGNAL_HANDLER

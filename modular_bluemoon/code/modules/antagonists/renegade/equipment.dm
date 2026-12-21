@@ -89,6 +89,11 @@
 	if(target?.mind)
 		attach_to_mind(target.mind)
 
+/datum/component/uplink/renegade/new_implant(datum/source, datum/component/uplink/uplink)
+	SIGNAL_HANDLER
+	// Обычный аплинк не должен удалять отдельный имплант Renegade.
+	return
+
 /datum/component/uplink/renegade/proc/add_reputation(amount)
 	var/old_reputation = reputation
 	reputation = clamp(reputation + amount, RENEGADE_REPUTATION_EXCOMMUNICATED, RENEGADE_REPUTATION_MAX)
@@ -253,6 +258,10 @@
 		ui.set_autoupdate(TRUE)
 		ui.open()
 
+/datum/component/uplink/renegade/ui_assets(mob/user)
+	. = ..()
+	. += get_asset_datum(/datum/asset/simple/radar_assets)
+
 /datum/component/uplink/renegade/ui_data(mob/user)
 	if(!user?.mind || user.mind != resolve_mind())
 		return list()
@@ -309,8 +318,7 @@
 		return
 	switch(action)
 		if("directive_action")
-			// Как в Bee: подсистема сама находит активную директиву этого аплинка.
-			SSdirectives.directive_action(src, usr)
+			SSdirectives.directive_action(src, usr, params["directive_ref"])
 			SStgui.update_uis(src)
 			return TRUE
 		if("recruit_action")
@@ -576,8 +584,14 @@ GLOBAL_LIST_EMPTY(renegade_beacons)
 		qdel(src)
 		return PROCESS_KILL
 	if(time_left <= 0)
-		establish_connection()
-		directive.complete(current_frequency)
+		var/datum/priority_directive/deploy_beacon/completed_directive = directive
+		var/completed_frequency = current_frequency
+		if(completed_directive && !QDELETED(completed_directive))
+			completed_directive.complete(completed_frequency)
+		if(!QDELETED(src))
+			establish_connection()
+			if(!QDELETED(src))
+				qdel(src)
 		return PROCESS_KILL
 	time_left -= delta_time * 1 SECONDS
 	directive.update_time(time_left)
@@ -593,7 +607,15 @@ GLOBAL_LIST_EMPTY(renegade_beacons)
 	if(spam_cooldown > world.time)
 		to_chat(user, span_warning("Маяку нужно ещё [DisplayTimeText(spam_cooldown - world.time)] перед сменой частоты."))
 		return
-	var/new_num = tgui_input_number(user, "Частота маяка (0-8)", "Маяк ренегата", current_frequency, 0, 8)
+	var/new_num = tgui_input_number(user, "Частота маяка (0-8)", "Маяк ренегата", current_frequency, 8, 0)
+	if(QDELETED(src) || time_left <= 0 || QDELETED(user) || !user?.mind || !Adjacent(user))
+		return
+	uplink = get_renegade_uplink_for_mind(user.mind)
+	if(!uplink || uplink.resolve_mind() != user.mind || !directive || QDELETED(directive) || !directive.get_team(uplink))
+		return
+	if(spam_cooldown > world.time)
+		to_chat(user, span_warning("Маяку нужно ещё [DisplayTimeText(spam_cooldown - world.time)] перед сменой частоты."))
+		return
 	if(isnull(new_num))
 		return
 	new_num = round(clamp(new_num, 0, 8))
@@ -629,7 +651,6 @@ GLOBAL_LIST_EMPTY(renegade_beacons)
 	balloon_alert_to_viewers("Маяк устанавливает соединение и запускает самоликвидацию!")
 	playsound(src, 'sound/items/timer.ogg', 100)
 	explosion(src, 0, 0, 4, 6)
-	qdel(src)
 
 /obj/structure/renegade_beacon/Destroy()
 	GLOB.renegade_beacons -= src
@@ -659,6 +680,32 @@ GLOBAL_LIST_EMPTY(renegade_beacons)
 		STR.locked = FALSE
 	obj_flags &= ~INDESTRUCTIBLE
 	playsound(src, 'sound/machines/boltsup.ogg', 40, extrarange = -SOUND_RANGE + 3)
+
+/datum/component/renegade_poisoned_item
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+
+/datum/component/renegade_poisoned_item/Initialize()
+	. = ..()
+	if(!isitem(parent))
+		return COMPONENT_INCOMPATIBLE
+	RegisterSignal(parent, COMSIG_ITEM_PICKUP, PROC_REF(on_pickup))
+
+/datum/component/renegade_poisoned_item/proc/on_pickup(obj/item/source, mob/taker)
+	SIGNAL_HANDLER
+	var/mob/living/carbon/picker = taker
+	if(!picker || !isliving(picker))
+		return
+	if(picker.get_item_by_slot(ITEM_SLOT_GLOVES))
+		return
+	if(picker.reagents)
+		picker.reagents.add_reagent(/datum/reagent/toxin/cyanide, 15)
+		to_chat(picker, span_danger("Что-то жжёт кожу после прикосновения к [source]!"))
+	qdel(src)
+
+/datum/component/renegade_poisoned_item/Destroy()
+	if(parent && !QDELETED(parent))
+		UnregisterSignal(parent, COMSIG_ITEM_PICKUP)
+	return ..()
 
 /obj/item/poison_paper
 	name = "poison-soaked paper"
