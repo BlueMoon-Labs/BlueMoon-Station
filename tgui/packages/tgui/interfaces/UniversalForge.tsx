@@ -257,78 +257,41 @@ const RecipeGlyph = ({ category, unique }: { category: string; unique?: boolean 
   );
 };
 
-const getForgeMonitorState = (
-  phase: string,
-  progress: number,
-  minigame: any,
-  assembly: any,
-  quench: any,
-  targetPart: any,
-  selectedRecipe: any,
-  ingots: any[],
-  loadedMaterial?: string,
-): {
-  title: string;
-  detail: string;
-  footer: string;
-  progress: number;
-  color: string;
-  targetMin?: number;
-  targetMax?: number;
-} => {
-  if (phase === 'processing') {
-    const percent = Math.max(0, Math.min(100, Math.round(progress || 0)));
-    return {
-      title: 'ПОДГОТОВКА',
-      detail: selectedRecipe?.name || 'ЗАГОТОВКА',
-      footer: `ОБРАБОТКА ${percent}%`,
-      progress: percent,
-      color: '#e7ca7b',
-    };
+const areIngotsEqual = (a: any[] = [], b: any[] = []) => {
+  if (a === b) {
+    return true;
   }
-  if (phase === 'forging') {
-    const totalTime = Math.max(1, minigame.time_total || 1);
-    const timeLeft = Math.max(0, minigame.time_left || 0);
-    return {
-      title: `ФОРМОВКА ${minigame.stage || 1}/${minigame.total || 1}`,
-      detail: minigame.stage_name || 'УДАР ПО ЗАГОТОВКЕ',
-      footer: `ОСТАЛОСЬ ${Math.ceil(timeLeft)} С`,
-      progress: Math.max(0, Math.min(100, ((totalTime - timeLeft) / totalTime) * 100)),
-      color: '#ffd27c',
-    };
+  if (!a || !b || a.length !== b.length) {
+    return false;
   }
-  if (phase === 'assembly') {
-    const total = Math.max(1, assembly.total || 1);
-    const timeTotal = Math.max(1, assembly.time_total || 1);
-    const timeLeft = Math.max(0, assembly.time_left || 0);
-    const stepProgress = (timeTotal - timeLeft) / timeTotal;
-    return {
-      title: `СБОРКА ${assembly.step || 1}/${total}`,
-      detail: targetPart?.name || 'СБОРКА УЗЛА',
-      footer: `СЕРИЯ x${assembly.combo || 0}`,
-      progress: Math.max(0, Math.min(100, (((assembly.step || 1) - 1 + stepProgress) / total) * 100)),
-      color: '#a9d887',
-    };
+  for (let i = 0; i < a.length; i++) {
+    const left = a[i];
+    const right = b[i];
+    if (
+      left.name !== right.name ||
+      left.material !== right.material ||
+      left.material_color !== right.material_color ||
+      left.tier !== right.tier ||
+      left.quality !== right.quality ||
+      left.quality_color !== right.quality_color ||
+      left.form !== right.form ||
+      left.purity !== right.purity ||
+      left.purity_name !== right.purity_name ||
+      left.purity_max !== right.purity_max
+    ) {
+      return false;
+    }
   }
-  if (phase === 'quenching') {
-    return {
-      title: 'ЗАКАЛКА',
-      detail: `ПОЗИЦИЯ ${Math.round(quench.position || 0)}%`,
-      footer: `ЦЕЛЬ ${quench.target_min || 0}–${quench.target_max || 0}%`,
-      progress: Math.max(0, Math.min(100, quench.position || 0)),
-      targetMin: Math.max(0, Math.min(100, quench.target_min || 0)),
-      targetMax: Math.max(0, Math.min(100, quench.target_max || 0)),
-      color: '#8ddde0',
-    };
-  }
-  return {
-    title: 'СИСТЕМА ГОТОВА',
-    detail: loadedMaterial || (ingots.length ? 'СМЕШАННЫЙ МЕТАЛЛ' : 'ОЖИДАНИЕ ЗАГРУЗКИ'),
-    footer: `ЛОТОК ${ingots.length}/3`,
-    progress: (ingots.length / 3) * 100,
-    color: '#9acb78',
-  };
+  return true;
 };
+
+const arePressArtPropsEqual = (prev: any, next: any) =>
+  prev.phase === next.phase &&
+  prev.color === next.color &&
+  prev.striking === next.striking &&
+  prev.stage === next.stage &&
+  prev.hasMiss === next.hasMiss &&
+  areIngotsEqual(prev.ingots || [], next.ingots || []);
 
 const PressArt = memo(({
   phase,
@@ -337,13 +300,6 @@ const PressArt = memo(({
   stage = 0,
   hasMiss = false,
   ingots = [],
-  progress = 0,
-  minigame = {},
-  assembly = {},
-  quench = {},
-  targetPart,
-  selectedRecipe,
-  loadedMaterial,
 }: {
   phase: string;
   color: string;
@@ -351,18 +307,9 @@ const PressArt = memo(({
   stage?: number;
   hasMiss?: boolean;
   ingots?: any[];
-  progress?: number;
-  minigame?: any;
-  assembly?: any;
-  quench?: any;
-  targetPart?: any;
-  selectedRecipe?: any;
-  loadedMaterial?: string;
 }) => {
   const active = phase !== 'idle';
   const showWorkpiece = phase !== 'idle';
-  const monitor = getForgeMonitorState(phase, progress, minigame, assembly, quench, targetPart, selectedRecipe, ingots, loadedMaterial);
-  const monitorBarWidth = 126 * (monitor.progress / 100);
   return (
     <svg
       className={`ForgeWorkbench__art is-${phase} ${striking ? 'is-striking' : ''}`}
@@ -396,39 +343,27 @@ const PressArt = memo(({
         height="640"
         preserveAspectRatio="xMidYMid meet"
       />
-      <g className={`ForgeWorkbench__statusScreen is-${phase} ${active ? 'is-active' : ''}`} shapeRendering="crispEdges">
-        <circle cx="352" cy="193" r="4" fill={monitor.color} />
-        <text className="ForgeWorkbench__screenTitle" x="362" y="197" fill={monitor.color}>
-          {monitor.title.slice(0, 17)}
-        </text>
-        <text className="ForgeWorkbench__screenReadout" x="350" y="216">
-          {monitor.detail.slice(0, 21)}
-        </text>
-        <rect x="350" y="225" width="126" height="9" fill="#10231d" opacity=".82" />
-        {phase === 'quenching' ? (
-          <>
-            <rect
-              x={350 + 1.26 * (monitor.targetMin || 0)}
-              y="227"
-              width={1.26 * ((monitor.targetMax || 0) - (monitor.targetMin || 0))}
-              height="5"
-              fill="#68b8bd"
-              opacity=".8"
-            />
-            <path
-              d={`M${350 + 1.26 * monitor.progress} 222v15`}
-              stroke={monitor.color}
-              strokeWidth="3"
-            />
-          </>
-        ) : (
-          <rect x="350" y="225" width={Math.max(0, Math.min(126, monitorBarWidth))} height="9" fill={monitor.color} />
-        )}
-        <text className="ForgeWorkbench__screenReadout" x="350" y="253">
-          {monitor.footer.slice(0, 21)}
-        </text>
-        <path d="M350 264h126" stroke={monitor.color} strokeWidth="2" opacity=".5" />
-      </g>
+      {active ? (
+        <image
+          className="ForgeWorkbench__dmiOverlay"
+          href={resolveAsset('forge_monitor_on.webp')}
+          x="356"
+          y="198"
+          width="118"
+          height="102"
+          preserveAspectRatio="none"
+        />
+      ) : ingots.length > 0 ? (
+        <image
+          className="ForgeWorkbench__dmiOverlay"
+          href={resolveAsset('forge_load.webp')}
+          x="190"
+          y="60"
+          width="640"
+          height="480"
+          preserveAspectRatio="none"
+        />
+      ) : null}
       <ellipse className="ForgeWorkbench__ambientGlow" cx="591" cy="337" rx="112" ry="74" fill="url(#ufGlow)" opacity={active ? 0.42 : 0.12} />
       <ellipse className="ForgeWorkbench__floorGlow" cx="576" cy="504" rx="160" ry="25" fill="url(#ufGlow)" opacity={active ? 0.14 : 0.05} />
       <g className="ForgeWorkbench__hammer" shapeRendering="crispEdges" transform="translate(0 8)">
@@ -489,35 +424,46 @@ const PressArt = memo(({
         <circle cx="667" cy="323" r="5" fill="#c5cfc4" />
         <circle cx="638" cy="311" r="4" fill="#9faca2" />
       </g>
+      {active && (
+        <image
+          className="ForgeWorkbench__dmiOverlay"
+          href={resolveAsset('forge_welding.webp')}
+          x="220"
+          y="-10"
+          width="640"
+          height="480"
+          preserveAspectRatio="none"
+          transform="translate(10 60) rotate(30 680 225)"
+        />
+      )}
     </svg>
   );
-});
+}, arePressArtPropsEqual);
 
-const LoadedIngots = ({ ingots }: { ingots: any[] }) => {
+const TrayStrip = memo(({ ingots }: { ingots: any[] }) => {
   if (!ingots.length) {
     return null;
   }
   return (
-    <div className="ForgeWorkbench__ingotTray" aria-label="Слитки, загруженные на стол">
-      <div className="ForgeWorkbench__ingotTrayHead">
-        <b>СЛИТКИ НА СТОЛЕ</b>
-        <span>{ingots.length}</span>
-      </div>
+    <div className="ForgeWorkbench__trayStrip">
       {ingots.map((ingot, index) => (
-        <div className="ForgeWorkbench__ingot" key={`${ingot.name}-${index}`}>
-          <i style={{ backgroundColor: ingot.material_color || ingot.quality_color || '#878687' }} />
-          <span>
-            <b title={ingot.name}>{ingot.name}</b>
-            <small>
-              {[ingot.material, ingot.form, ingot.quality].filter(Boolean).join(' · ')}
-              {ingot.purity_name ? ` · Чистота: ${ingot.purity_name}` : ''}
-            </small>
-          </span>
+        <div
+          key={`${ingot.name}-${index}`}
+          className="ForgeWorkbench__ingot is-loaded"
+          style={{
+            borderColor: ingot.quality_color,
+            boxShadow: `inset 0 0 18px ${ingot.quality_color}33`,
+          }}>
+          <b>{ingot.material}</b>
+          <small>{ingot.quality}</small>
+          <em title={`Чистота: ${ingot.purity_name}`}>
+            {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
+          </em>
         </div>
       ))}
     </div>
   );
-};
+}, (prev, next) => areIngotsEqual(prev.ingots, next.ingots));
 
 type ResultFeedback = {
   text: string;
@@ -1576,6 +1522,8 @@ const getPressStage = (minigame: any, assembly: any, quench: any) =>
 
 const hasAnvilMiss = (minigame: any) => (minigame.results || []).includes(-1);
 
+const EMPTY_RECIPES: any[] = [];
+
 export const UniversalForge = () => {
   const { act, data } = useBackend<any>();
   const dispatch = useDispatch();
@@ -1596,7 +1544,9 @@ export const UniversalForge = () => {
     upgrades = {},
     minigame = {},
     assembly = {},
-    recipes = [],
+    recipe_defs = EMPTY_RECIPES,
+    recipe_status = EMPTY_RECIPES,
+    recipes: legacy_recipes = EMPTY_RECIPES,
     last_product = {},
     material_info,
     product_fresh = false,
@@ -1635,6 +1585,14 @@ export const UniversalForge = () => {
     snapshotAt: snapshotAt.current,
   });
 
+  useEffect(() => {
+    return () => {
+      if (strikeTimer.current !== null) {
+        window.clearTimeout(strikeTimer.current);
+      }
+    };
+  }, []);
+
   const beginWindowDrag = useCallback((event: MouseEvent<HTMLElement>) => {
     if (event.button !== 0) {
       return;
@@ -1653,7 +1611,10 @@ export const UniversalForge = () => {
       if (strikeTimer.current !== null) {
         window.clearTimeout(strikeTimer.current);
       }
-      strikeTimer.current = window.setTimeout(() => setStriking(false), 220);
+      strikeTimer.current = window.setTimeout(() => {
+        strikeTimer.current = null;
+        setStriking(false);
+      }, 220);
     },
     [act, minigame.stage],
   );
@@ -1674,6 +1635,19 @@ export const UniversalForge = () => {
   const assemblyFeedback = useResultFeedback(assembly.results, assemblyResultLabel);
 
   const phase = getForgePhase(data, minigame, assembly, quench);
+  const recipes = useMemo(() => {
+    if (!recipe_defs.length) {
+      return legacy_recipes;
+    }
+    const statusById = new Map<any, any>();
+    for (const status of recipe_status) {
+      statusById.set(status.id, status);
+    }
+    return recipe_defs.map((def: any) => ({
+      ...def,
+      ...(statusById.get(def.id) || {}),
+    }));
+  }, [recipe_defs, recipe_status, legacy_recipes]);
   const selectedRecipe = useMemo(
     () => recipes.find((recipe) => recipe.id === selected),
     [recipes, selected],
@@ -1754,15 +1728,8 @@ export const UniversalForge = () => {
                   stage={getPressStage(minigame, assembly, quench)}
                   hasMiss={hasAnvilMiss(minigame)}
                   ingots={ingots}
-                  progress={data.progress || 0}
-                  minigame={minigame}
-                  assembly={assembly}
-                  quench={quench}
-                  targetPart={targetPart}
-                  selectedRecipe={selectedRecipe}
-                  loadedMaterial={loaded_material}
                 />
-                <LoadedIngots ingots={ingots} />
+                <TrayStrip ingots={ingots} />
                 <div className={`ForgeWorkbench__impact ${striking ? 'is-active' : ''}`} />
 
                 {!!minigame.active && (

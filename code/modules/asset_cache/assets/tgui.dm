@@ -8,6 +8,9 @@
 /datum/asset/simple/tgui_forge
 	assets = list(
 		"forge_stage.webp" = 'tgui/packages/tgui/assets/forge_stage.webp',
+		"forge_monitor_on.webp" = 'tgui/packages/tgui/assets/forge_monitor_on.webp',
+		"forge_load.webp" = 'tgui/packages/tgui/assets/forge_load.webp',
+		"forge_welding.webp" = 'tgui/packages/tgui/assets/forge_welding.webp',
 	)
 
 GLOBAL_LIST_EMPTY(tgui_lazy_assets)

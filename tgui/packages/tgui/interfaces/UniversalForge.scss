@@ -294,19 +294,9 @@
   pointer-events: none;
 }
 
-.ForgeWorkbench__screenTitle {
-  font: 700 9px/1 monospace;
-  letter-spacing: 0.4px;
-}
-
-.ForgeWorkbench__screenReadout {
-  fill: #c1d0ad;
-  font: 8px/1 monospace;
-  letter-spacing: 0.2px;
-}
-
-.ForgeWorkbench__statusScreen.is-active .ForgeWorkbench__screenTitle {
-  filter: drop-shadow(0 0 3px currentColor);
+.ForgeWorkbench__dmiOverlay {
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .ForgeWorkbench__ambientGlow {
@@ -415,72 +405,64 @@
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7));
 }
 
-.ForgeWorkbench__ingotTray {
+.ForgeWorkbench__trayStrip {
   position: absolute;
   z-index: 4;
-  top: 13px;
-  left: 13px;
-  width: min(270px, 42%);
-  border: 1px solid rgba(213, 184, 114, 0.46);
-  padding: 8px 10px;
-  background: rgba(8, 12, 12, 0.9);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
-}
-
-.ForgeWorkbench__ingotTrayHead {
+  top: 78%;
+  left: 25%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 5px;
-  color: #e8c98d;
-  font: 700 10px Arial, sans-serif;
-  letter-spacing: 1px;
-}
-
-.ForgeWorkbench__ingotTrayHead span {
-  color: #fff0c8;
+  gap: 5px;
+  width: 49%;
+  pointer-events: none;
 }
 
 .ForgeWorkbench__ingot {
   display: flex;
+  height: 34px;
   min-width: 0;
-  align-items: center;
-  gap: 7px;
-  border-top: 1px solid rgba(213, 184, 114, 0.14);
-  padding-top: 5px;
-}
-
-.ForgeWorkbench__ingot + .ForgeWorkbench__ingot {
-  margin-top: 5px;
-}
-
-.ForgeWorkbench__ingot > i {
-  width: 9px;
-  height: 24px;
-  flex: 0 0 9px;
-  border: 1px solid rgba(255, 242, 210, 0.42);
-  box-shadow: inset 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-.ForgeWorkbench__ingot > span {
-  display: flex;
-  min-width: 0;
+  flex: 1;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 2px;
+  border: 1px dashed rgba(143, 174, 160, 0.3);
+  background: rgba(8, 14, 15, 0.72);
+  color: #75817b;
+}
+
+.ForgeWorkbench__ingot.is-loaded {
+  border-style: solid;
+  background: rgba(17, 28, 27, 0.86);
 }
 
 .ForgeWorkbench__ingot b {
   overflow: hidden;
-  color: #f0e2c2;
-  font: 600 11px/1.2 Arial, sans-serif;
+  max-width: 100%;
+  padding: 0 3px;
+  color: #8e9d92;
+  font: 600 10px Arial, sans-serif;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
+.ForgeWorkbench__ingot.is-loaded b {
+  color: #e1dfba;
+}
+
 .ForgeWorkbench__ingot small {
+  color: #89968d;
+  font: 9px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.ForgeWorkbench__ingot em {
   overflow: hidden;
-  color: #a99a7e;
-  font: 10px/1.2 Arial, sans-serif;
+  max-width: 100%;
+  padding: 0 3px;
+  color: #b8cfa9;
+  font: 9px Arial, sans-serif;
+  font-style: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

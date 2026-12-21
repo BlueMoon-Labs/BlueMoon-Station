@@ -338,7 +338,7 @@
 			last_message = "Закалка приостановлена: нет питания."
 
 	update_forge_maptext()
-	var/ui_interval = 5
+	var/ui_interval = 10
 	if(world.time >= last_ui_update + ui_interval)
 		last_ui_update = world.time
 		SStgui.update_uis(src)
@@ -1116,6 +1116,25 @@
 		ui = new(user, src, "UniversalForge", "Универсальный станок")
 		ui.open()
 
+/obj/machinery/forge_machine/universal_forge/ui_static_data(mob/user)
+	. = list()
+	.["recipe_defs"] = list()
+	for(var/recipe_id in GLOB.forge_recipes)
+		var/datum/forge_recipe/recipe = GLOB.forge_recipes[recipe_id]
+		if(recipe.category == FORGE_CATEGORY_INGOT)
+			continue
+		.["recipe_defs"] += list(list(
+			"id" = recipe.id,
+			"name" = recipe.name,
+			"desc" = recipe.desc,
+			"category" = recipe.category,
+			"unique" = recipe.unique,
+			"ingot_cost" = recipe.ingot_cost,
+			"form" = recipe.get_required_form() ? forge_form_title(recipe.get_required_form()) : null,
+			"tech" = recipe.tech_label,
+		))
+	return .
+
 /obj/machinery/forge_machine/universal_forge/ui_data(mob/user)
 	. = list()
 	var/datum/forge_codex/codex = get_forge_codex(user)
@@ -1250,25 +1269,17 @@
 		"result" = quench_result,
 		"bonus" = quench_bonus,
 	)
-	.["recipes"] = list()
+	.["recipe_status"] = list()
 	for(var/recipe_id in GLOB.forge_recipes)
 		var/datum/forge_recipe/recipe = GLOB.forge_recipes[recipe_id]
 		if(recipe.category == FORGE_CATEGORY_INGOT)
 			continue
 		var/recipe_available = can_run_recipe(recipe, user)
-		.["recipes"] += list(list(
+		.["recipe_status"] += list(list(
 			"id" = recipe.id,
-			"name" = recipe.name,
-			"desc" = recipe.desc,
-			"category" = recipe.category,
-			"unique" = recipe.unique,
-			"ingot_cost" = recipe.ingot_cost,
-			"form" = recipe.get_required_form() ? forge_form_title(recipe.get_required_form()) : null,
-			"requirements" = recipe.get_requirement_lines(),
 			"requirement_status" = get_requirement_status(recipe, user),
 			"available" = recipe_available,
 			"blocked" = recipe_available ? "" : get_blocked_reason(recipe, user),
-			"tech" = recipe.tech_label,
 			"tech_ready" = recipe.tech_unlocked(),
 		))
 	return .

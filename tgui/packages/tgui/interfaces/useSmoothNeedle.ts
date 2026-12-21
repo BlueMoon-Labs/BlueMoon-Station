@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 const clampPct = (value: number) => Math.max(0, Math.min(100, value || 0));
 const NEEDLE_PERIOD = 200;
 const NEEDLE_HALF = 100;
-const NEEDLE_RENDER_INTERVAL_MS = 16;
+const NEEDLE_RENDER_INTERVAL_MS = 33;
 const NEEDLE_CORRECTION_MS = 140;
 const NEEDLE_SNAP_DELTA = 45;
 
