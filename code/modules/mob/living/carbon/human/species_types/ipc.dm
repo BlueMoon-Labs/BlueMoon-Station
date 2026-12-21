@@ -428,6 +428,10 @@
 	. = ..()
 	if(owner_mob)
 		forceMove(owner_mob)
+	var/obj/item/computer_hardware/sensorpackage/sensors = new(src)
+	sensors.holder = src
+	sensors.forceMove(src)
+	all_components[MC_SENSORS] = sensors
 
 /obj/item/modular_computer/synth_internal/Destroy()
 	synth_owner = null
