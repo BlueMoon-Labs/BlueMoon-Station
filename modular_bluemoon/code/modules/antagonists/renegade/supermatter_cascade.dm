@@ -87,7 +87,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	if(evacuation_rift_ref?.resolve() != source)
 		return
 	evacuation_rift_ref = null
-	INVOKE_ASYNC(src, PROC_REF/end_cascade)
+	INVOKE_ASYNC(src, TYPE_PROC_REF(/datum/renegade_supermatter_cascade, end_cascade))
 
 /datum/renegade_supermatter_cascade/proc/end_cascade()
 	SSshuttle.clearHostileEnvironment(src)
@@ -148,7 +148,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 			arrival_turfs += arrival_turf
 	message_admins("Разлом СМ создан в районе [get_area_name(src)].")
 	log_game("Разлом резонансного каскада создан в районе [get_area_name(src)].")
-	investigate_log("Разлом резонансного каскада создан.", INVESTIGATE_ENGINE)
+	investigate_log("Разлом резонансного каскада создан.", INVESTIGATE_SUPERMATTER)
 
 /obj/cascade_portal/Bumped(atom/movable/hit_object)
 	if(!QDELETED(hit_object))
@@ -176,10 +176,10 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 			return FALSE
 		var/mob/living/evacuee = consumed_object
 		message_admins("[key_name_admin(evacuee)] эвакуирован через разлом СМ в [ADMIN_VERBOSEJMP(src)].")
-		investigate_log("[key_name(evacuee)] эвакуирован через разлом.", INVESTIGATE_ENGINE)
+		investigate_log("[key_name(evacuee)] эвакуирован через разлом.", INVESTIGATE_SUPERMATTER)
 		evacuee.forceMove(arrival_turf)
 		evacuee.Paralyze(10 SECONDS)
-		evacuee.adjust_brute_loss(30)
+		evacuee.adjustBruteLoss(30)
 		evacuee.flash_act(1, TRUE, TRUE)
 		new /obj/effect/particle_effect/sparks(arrival_turf)
 		playsound(arrival_turf, 'sound/effects/sparks1.ogg', 50, TRUE)
@@ -250,7 +250,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	var/mob/living/carbon/telekinetic = user
 	to_chat(telekinetic, span_userdanger("Масса слишком плотная для телекинеза."))
 	telekinetic.ghostize()
-	var/obj/item/organ/brain/brain = locate(/obj/item/organ/brain) in telekinetic.organs
+	var/obj/item/organ/brain/brain = locate(/obj/item/organ/brain) in telekinetic.internal_organs
 	if(brain)
 		brain.Remove(telekinetic)
 		qdel(brain)
