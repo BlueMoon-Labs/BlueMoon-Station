@@ -337,6 +337,7 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 	var/steal_target_path = null
 	var/target_name = "неизвестно"
 	var/datum/weakref/target_item_ref
+	var/list/tracked_target_refs_by_z = list()
 
 /datum/priority_directive/poison/allocate_teams(list/uplinks, list/player_minds, force = FALSE)
 	if(!length(uplinks) && !force)
@@ -379,6 +380,15 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 	var/obj/item/target_item = target_item_ref?.resolve()
 	if(target_item && !QDELETED(target_item))
 		return target_item
+	if(!origin)
+		return null
+	var/origin_z = origin.z
+	var/datum/weakref/cached_target_ref = tracked_target_refs_by_z[origin_z]
+	if(cached_target_ref)
+		var/obj/item/cached_target = cached_target_ref.resolve()
+		if(cached_target && !QDELETED(cached_target) && get_turf(cached_target)?.z == origin_z)
+			return cached_target
+		tracked_target_refs_by_z -= origin_z
 	// Ближайший экземпляр предмета цели на том же уровне.
 	var/closest = INFINITY
 	var/atom/tracked = null
@@ -392,7 +402,14 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 		if(dist < closest)
 			closest = dist
 			tracked = target
+	if(tracked)
+		tracked_target_refs_by_z[origin_z] = WEAKREF(tracked)
 	return tracked
+
+/datum/priority_directive/poison/Destroy()
+	target_item_ref = null
+	tracked_target_refs_by_z.Cut()
+	return ..()
 
 /datum/priority_directive/poison/get_special_action(datum/component/uplink/renegade/uplink)
 	return new /datum/directive_special_action("Получить оборудование")
