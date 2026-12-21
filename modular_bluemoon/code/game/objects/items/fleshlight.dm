@@ -316,6 +316,14 @@ GLOBAL_LIST_EMPTY(public_portal_panties)
 	message = null
 	mob_type_blacklist_typecache = list(/mob/living/brain)
 
+/datum/emote/sound/human/fleshlight/can_run_emote(mob/living/user, status_check = TRUE, intentional = FALSE)
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(user)
+	if(!suit || user.loc != suit)
+		return ..()
+	if(status_check && !is_type_in_typecache(user, mob_type_ignore_stat_typecache) && (user.stat > stat_allowed || (restraint_check && user.restrained())))
+		return FALSE
+	return ..(user, FALSE, intentional)
+
 /datum/emote/sound/human/fleshlight/proc/check_invalid(mob/user, input)
 	if(stop_bad_mime.Find(input, 1, 1))
 		to_chat(user, "<span class='danger'>Некорректный эмоут.</span>")
@@ -1089,6 +1097,25 @@ GLOBAL_LIST_EMPTY(public_portal_panties)
 				return FALSE
 			PP.ui_interact(usr)
 			return TRUE
+
+/datum/genitals_menu/ui_state(mob/user)
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(user)
+	if(target == user && isprotean(user) && suit && user.loc == suit)
+		return GLOB.protean_genitals_state
+	return ..()
+
+GLOBAL_DATUM_INIT(protean_genitals_state, /datum/ui_state/protean_genitals_state, new)
+
+/datum/ui_state/protean_genitals_state/can_use_topic(atom/src_object, mob/user)
+	var/datum/genitals_menu/menu = src_object
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(user)
+	if(!istype(menu) || menu.target != user || !isprotean(user) || !suit || user.loc != suit)
+		return UI_CLOSE
+	if(!user.client)
+		return UI_CLOSE
+	if(user.stat)
+		return UI_DISABLED
+	return UI_INTERACTIVE
 
 // BLUEMOON ADD: Enhanced interaction messages when devices are inserted
 /obj/item/clothing/underwear/briefs/panties/portalpanties/proc/get_insertion_location_text()

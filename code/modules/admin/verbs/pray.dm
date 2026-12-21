@@ -67,7 +67,7 @@
 	log_command_message(msg, sender, FALSE)
 	msg = "<span class='adminnotice'><b><font color=orange>CENTCOM:</font>[ADMIN_FULLMONTY(sender)] [ADMIN_CENTCOM_REPLY(sender)]:</b> [msg]</span>"
 	to_chat(GLOB.admins, msg, confidential = TRUE)
-	for(var/obj/machinery/computer/communications/console in GLOB.machines)
+	for(var/obj/machinery/computer/communications/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications))
 		console.override_cooldown()
 
 /// Used by communications consoles to message the Syndicate
@@ -76,7 +76,7 @@
 	log_command_message(msg, sender, TRUE)
 	msg = "<span class='adminnotice'><b><font color=crimson>SYNDICATE:</font>[ADMIN_FULLMONTY(sender)] [ADMIN_SYNDICATE_REPLY(sender)]:</b> [msg]</span>"
 	to_chat(GLOB.admins, msg, confidential = TRUE)
-	for(var/obj/machinery/computer/communications/console in GLOB.machines)
+	for(var/obj/machinery/computer/communications/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications))
 		console.override_cooldown()
 
 /// Used by communications consoles to message the Syndicate
@@ -85,7 +85,7 @@
 	log_command_message(msg, sender, TRUE)
 	msg = "<span class='adminnotice'><b><font color=brown>INTEQ:</font>[ADMIN_FULLMONTY(sender)] [ADMIN_INTEQ_REPLY(sender)]:</b> [msg]</span>"
 	to_chat(GLOB.admins, msg, confidential = TRUE)
-	for(var/obj/machinery/computer/communications/console in GLOB.machines)
+	for(var/obj/machinery/computer/communications/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications))
 		console.override_cooldown()
 
 /// Used by communications consoles to request the nuclear launch codes
@@ -93,5 +93,5 @@
 	var/msg = copytext_char(sanitize(text), 1, MAX_MESSAGE_LEN)
 	msg = "<span class='adminnotice'><b><font color=orange>NUKE CODE REQUEST:</font>[ADMIN_FULLMONTY(sender)] [ADMIN_CENTCOM_REPLY(sender)] [ADMIN_SET_SD_CODE]:</b> [msg]</span>"
 	to_chat(GLOB.admins, msg, confidential = TRUE)
-	for(var/obj/machinery/computer/communications/console in GLOB.machines)
+	for(var/obj/machinery/computer/communications/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications))
 		console.override_cooldown()

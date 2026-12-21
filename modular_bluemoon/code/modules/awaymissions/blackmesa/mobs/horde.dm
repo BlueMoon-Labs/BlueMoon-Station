@@ -924,12 +924,15 @@
 		if(A.density)
 			return
 
+	var/datum/ai_director/zombie_mission/director = GLOB.zombie_director
+	if(director && director.count_active_zombies() >= director.max_active_zombies)
+		return
+
 	var/list/current_spawn_types = spawn_mob_types
-	if(GLOB.zombie_director)
-		var/datum/ai_director/zombie_mission/D = GLOB.zombie_director
-		if(D && D.difficulty_level >= 5)
+	if(director)
+		if(director.difficulty_level >= 5)
 			current_spawn_types = spawn_mob_types_diff5
-		else if(D && D.difficulty_level >= 4)
+		else if(director.difficulty_level >= 4)
 			current_spawn_types = spawn_mob_types_diff4
 
 	var/mob_type = pickweight(current_spawn_types)
@@ -938,14 +941,12 @@
 
 	var/mob/living/simple_animal/hostile/infected/Z = new mob_type(spawn_turf)
 	if(Z)
-
-		if(GLOB.zombie_director)
-			var/datum/ai_director/zombie_mission/D = GLOB.zombie_director
-			if(D && D.zombie_hp_multiplier > 1.0)
-				Z.maxHealth = round(Z.maxHealth * D.zombie_hp_multiplier)
+		if(director)
+			if(director.zombie_hp_multiplier > 1.0)
+				Z.maxHealth = round(Z.maxHealth * director.zombie_hp_multiplier)
 				Z.health = Z.maxHealth
 
-			D.active_zombies += Z
+			director.active_zombies += Z
 
 /mob/living/simple_animal/hostile/infected/tank
 	name = "tank infected"

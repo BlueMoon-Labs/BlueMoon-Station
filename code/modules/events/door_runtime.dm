@@ -84,7 +84,7 @@
 		station_doors += door
 	door_runtime_set_lockdown(station_doors, TRUE)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), duration)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "lockdown")
 

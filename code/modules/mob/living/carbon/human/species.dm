@@ -1162,7 +1162,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/tertiary_string = advanced_color_system ? "[mutant_string]_tertiary" : "mcolor3"
 			//failsafe: if there's no value for any of these, set it to white
 			if(!H.dna.features[primary_string])
-				H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
+				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют отдельный цвет хвоста.
+					H.dna.features[primary_string] = get_vox_tail_color(H.dna.features, FALSE)
+				else
+					H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
 			if(!H.dna.features[secondary_string])
 				H.dna.features[secondary_string] = advanced_color_system ? H.dna.features["mcolor2"] : "FFFFFF"
 			if(!H.dna.features[tertiary_string])
@@ -1176,6 +1179,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						if(MUTCOLORS)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
+							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют свой цвет, независимый от красителя тела.
+								accessory_overlay.color = "#[get_vox_tail_color(H.dna.features, advanced_color_system)]"
 							else
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 						if(MUTCOLORS2)
@@ -1420,7 +1425,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	return
 
 /datum/species/proc/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE, clothing_check = FALSE, list/return_warning)
-	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && isrobotic(H) && !H.synth_outfit_equipping)
+	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && (isrobotic(H) || H.synth_radio) && !H.synth_outfit_equipping)
 		if(return_warning)
 			return_warning[1] = span_warning("Синтетики используют встроенную радиосистему, гарнитура им не нужна.")
 		return FALSE

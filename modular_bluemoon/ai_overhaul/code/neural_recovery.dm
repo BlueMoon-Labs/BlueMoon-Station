@@ -1,3 +1,8 @@
+/// Остаток питания аварийного накопителя, с которого ИИ предупреждает голосом с карты за две минуты до удаления.
+#define AI_BACKUP_TWO_MINUTES_WARNING (2 MINUTES)
+/// Остаток питания аварийного накопителя, с которого ИИ предупреждает голосом с карты за минуту до удаления.
+#define AI_BACKUP_ONE_MINUTE_WARNING (1 MINUTES)
+
 /** Сохраняет исходные mob и mind на аварийном носителе после потери всех доступных ядер. */
 /mob/living/silicon/ai/proc/preserve_neural_state()
 	RETURN_TYPE(/obj/item/ai_neural_backup)
@@ -30,6 +35,10 @@
 	var/recovery_enabled = FALSE
 	/// Предотвращает повторное предупреждение об остатке питания носителя.
 	var/warned_low_battery = FALSE
+	/// Отмечает уже произнесённое с карты предупреждение за две минуты до удаления.
+	var/warned_two_minutes = FALSE
+	/// Отмечает уже произнесённое с карты предупреждение за минуту до удаления.
+	var/warned_one_minute = FALSE
 	/// Разрешение на карту до аварии, восстанавливаемое после возврата в ядро.
 	var/previous_card_permission = TRUE
 
@@ -87,9 +96,24 @@
 	if(!warned_low_battery && battery_remaining <= AI_BACKUP_LIFETIME / 2)
 		warned_low_battery = TRUE
 		visible_message(span_warning("[name] подаёт сигнал: заряд аварийной батареи ниже 50%."))
+	if(!warned_two_minutes && battery_remaining <= AI_BACKUP_TWO_MINUTES_WARNING)
+		warned_two_minutes = TRUE
+		speak_backup_warning("Внимание! До безвозвратной потери моей нейроструктуры осталось две минуты. Подключите аварийный накопитель к рабочему ядру ИИ!")
+	if(!warned_one_minute && battery_remaining <= AI_BACKUP_ONE_MINUTE_WARNING)
+		warned_one_minute = TRUE
+		speak_backup_warning("Осталась одна минута! Немедленно подключите аварийный накопитель к рабочему ядру, иначе я буду безвозвратно удалён!")
 	if(battery_remaining <= 0)
 		visible_message(span_danger("Батарея [name] разрядилась. Нейроструктура потеряна."))
 		qdel(src)
+
+/** Произносит предупреждение голосом сохранённого ИИ от турфа носителя; мёртвый ИИ говорит напрямую через send_speech. */
+/obj/item/ai_neural_backup/proc/speak_backup_warning(message)
+	if(QDELETED(stored_ai) || stored_ai.loc != src)
+		return
+	playsound(src, 'sound/machines/twobeep_high.ogg', 50, TRUE)
+	stored_ai.log_talk(message, LOG_SAY, tag = "ai neural backup")
+	var/datum/language/language = stored_ai.get_selected_language()
+	stored_ai.send_speech(message, 7, src, "robot", stored_ai.get_speech_spans(language), language)
 
 /obj/item/ai_neural_backup/examine(mob/user)
 	. = ..()
@@ -143,3 +167,6 @@
 	neural_backup.forceMove(drop_location())
 	balloon_alert(user, "нейронный накопитель извлечён")
 	return ITEM_INTERACT_SUCCESS
+
+#undef AI_BACKUP_TWO_MINUTES_WARNING
+#undef AI_BACKUP_ONE_MINUTE_WARNING

@@ -1,0 +1,128 @@
+body {
+	margin: 0;
+	background: #1c1c1c;
+	color: #dedede;
+	font: 13px/1.5 "Segoe UI", sans-serif;
+}
+.uiContent { padding: 0; font: inherit; }
+.runtime-viewer {
+	--runtime-border: #414141;
+	--runtime-muted: #ababab;
+	padding: 14px 18px;
+}
+.runtime-viewer *, #runtime-export-dialog * { box-sizing: border-box; }
+.runtime-viewer h1 { padding: 0; margin: 0; color: #eee; font-size: 20px; font-weight: 600; }
+.runtime-viewer p { margin: 8px 0; }
+.runtime-viewer button, .runtime-viewer a, .runtime-viewer a:visited, .runtime-viewer a:link {
+	border: 1px solid var(--runtime-border);
+	border-radius: 2px;
+	background: #292929;
+	color: #dedede;
+	padding: 5px 10px;
+	margin: 0;
+	font: inherit;
+	cursor: pointer;
+	text-decoration: none;
+}
+.runtime-viewer button:hover, .runtime-viewer a:hover { background: #363636; color: #fff; }
+.runtime-viewer button:disabled { background: #242424; color: #858585; cursor: default; }
+.runtime-viewer :focus-visible { outline: 2px solid #d0d0d0; outline-offset: 2px; }
+.runtime-nav, .runtime-heading, .runtime-results-bar, .runtime-tabs, .runtime-pagination, .runtime-export-controls, .runtime-dialog-heading { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.runtime-nav { gap: 16px; margin-bottom: 12px; font-size: 12px; }
+.runtime-viewer .runtime-nav a, .runtime-viewer .runtime-table-wrap a {
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: #c4c4c4;
+	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.runtime-viewer .runtime-nav a:hover, .runtime-viewer .runtime-table-wrap a:hover { color: #fff; }
+.runtime-heading, .runtime-results-bar, .runtime-dialog-heading { justify-content: space-between; }
+.runtime-heading { margin-bottom: 12px; }
+.runtime-heading > div { min-width: 0; }
+.runtime-heading p, #runtime-result-count, #runtime-export-count, #runtime-context { color: var(--runtime-muted); font-size: 12px; }
+#runtime-context { margin: 3px 0 0; overflow-wrap: anywhere; }
+.runtime-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 24px;
+	margin: 0;
+	padding: 10px 0;
+	border-top: 1px solid var(--runtime-border);
+	border-bottom: 1px solid var(--runtime-border);
+	font-size: 12px;
+}
+.runtime-stats > div { display: flex; align-items: baseline; gap: 8px; }
+.runtime-stats dt { color: var(--runtime-muted); }
+.runtime-stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.runtime-note { color: var(--runtime-muted); padding: 8px 0 0; font-size: 12px; }
+.runtime-note summary { cursor: pointer; }
+.runtime-toolbar { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin: 12px 0 10px; }
+.runtime-viewer label { display: flex; flex-direction: column; gap: 4px; max-width: 100%; color: var(--runtime-muted); font-size: 12px; }
+.runtime-search { flex: 1; min-width: min(240px, 100%); }
+.runtime-viewer input, .runtime-viewer select, .runtime-viewer textarea {
+	min-width: 0;
+	max-width: 100%;
+	border: 1px solid var(--runtime-border);
+	border-radius: 2px;
+	padding: 5px 8px;
+	background: #171717;
+	color: #dedede;
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+	color-scheme: dark;
+}
+.runtime-results-bar { gap: 6px 16px; margin-bottom: 8px; border-bottom: 1px solid var(--runtime-border); }
+.runtime-tabs { gap: 16px; }
+.runtime-viewer .runtime-tabs button {
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	color: var(--runtime-muted);
+	padding: 7px 0;
+}
+.runtime-viewer .runtime-tabs button:hover { color: #fff; }
+.runtime-viewer .runtime-tabs button[aria-pressed="true"] { border-bottom-color: #dedede; color: #eee; }
+.runtime-table-wrap { overflow-x: auto; border: 1px solid var(--runtime-border); }
+.runtime-viewer table { border-collapse: collapse; width: 100%; table-layout: auto; }
+.runtime-viewer th { text-align: left; background: #272727; color: var(--runtime-muted); font-size: 12px; font-weight: 500; white-space: nowrap; padding: 7px 10px; }
+.runtime-viewer td { padding: 8px 10px; border-top: 1px solid #353535; vertical-align: top; }
+.runtime-viewer th:not(:first-child) { width: 1%; }
+.runtime-viewer tbody tr:hover { background: #242424; }
+.runtime-file { font: 12px/1.5 Consolas, monospace; color: #c0c0c0; overflow-wrap: anywhere; }
+.runtime-message { margin-top: 3px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.runtime-time { white-space: nowrap; font: 12px/1.5 Consolas, monospace; color: var(--runtime-muted); }
+.runtime-count { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.runtime-skip { color: var(--runtime-muted); }
+.runtime-table-wrap a { display: inline-block; white-space: nowrap; }
+.runtime-entry { border-bottom: 1px solid #353535; }
+.runtime-entry > summary { padding: 8px 10px; cursor: pointer; overflow-wrap: anywhere; }
+.runtime-entry > summary:hover { background: #242424; }
+.runtime-entry[open] > summary { background: #272727; }
+.runtime-entry > summary > span { margin-right: 12px; }
+.runtime-entry > summary .runtime-message { display: block; margin-left: 18px; }
+.runtime-entry-body { padding: 0 10px 10px; }
+.runtime-entry-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.runtime-viewer pre { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; background: #171717; border: 1px solid var(--runtime-border); margin: 8px 0 0; padding: 10px; font: 12px/1.6 Consolas, monospace; user-select: text; }
+.runtime-empty { padding: 24px 12px; text-align: center; color: var(--runtime-muted); }
+.runtime-pagination { justify-content: flex-end; padding-top: 12px; font-variant-numeric: tabular-nums; }
+#runtime-status, #runtime-copy-status { min-height: 1.5em; color: var(--runtime-muted); font-size: 12px; }
+#runtime-export-dialog { width: min(900px, 95vw); max-height: 92vh; overflow: auto; background: #1c1c1c; color: #dedede; border: 1px solid #626262; border-radius: 0; padding: 16px; }
+#runtime-export-dialog::backdrop { background: #0009; }
+.runtime-dialog-heading { padding-bottom: 10px; border-bottom: 1px solid var(--runtime-border); }
+#runtime-export-dialog h2 { padding: 0; color: #eee; font-size: 16px; font-weight: 600; }
+#runtime-export-dialog p { color: var(--runtime-muted); font-size: 12px; }
+.runtime-export-controls { align-items: end; }
+#runtime-export-text { width: 100%; height: 38vh; resize: vertical; font: 12px/1.5 Consolas, monospace; }
+@media (max-width: 720px) {
+	.runtime-viewer { padding: 12px; }
+	.runtime-stats { gap: 6px 16px; }
+	.runtime-toolbar label { flex: 1 1 160px; }
+	.runtime-toolbar .runtime-search { flex-basis: 100%; }
+	.runtime-results-bar { padding-bottom: 6px; }
+	.runtime-viewer table { min-width: 640px; }
+}

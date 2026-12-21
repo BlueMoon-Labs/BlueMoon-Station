@@ -21231,14 +21231,19 @@
 /turf/open/floor/plating,
 /area/maintenance/starboard)
 "brJ" = (
+/obj/machinery/door/airlock/external{
+	name = "Supply Dock Airlock";
+	req_access_txt = 0;
+	dir = 2;
+	cyclelinkeddir = 4;
+	req_access = null;
+	req_one_access = null;
+	req_one_access_txt = 31;84
+	},
+/obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 4
 	},
-/obj/machinery/door/airlock/external{
-	name = "Supply Dock Airlock";
-	req_access_txt = "31"
-	},
-/obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/cargo/storage)
 "brK" = (
@@ -40417,12 +40422,17 @@
 /turf/open/floor/plating/rust,
 /area/maintenance/port/fore)
 "cyD" = (
-/obj/effect/mapping_helpers/airlock/cyclelink_helper{
-	dir = 8
-	},
 /obj/machinery/door/airlock/external{
 	name = "Supply Dock Airlock";
-	req_access_txt = "31"
+	req_access_txt = 0;
+	dir = 2;
+	cyclelinkeddir = 8;
+	req_access = null;
+	req_one_access = null;
+	req_one_access_txt = 31;84
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 8
 	},
 /turf/open/floor/plating,
 /area/cargo/storage)

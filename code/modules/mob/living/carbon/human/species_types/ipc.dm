@@ -428,6 +428,10 @@
 	. = ..()
 	if(owner_mob)
 		forceMove(owner_mob)
+	var/obj/item/computer_hardware/sensorpackage/sensors = new(src)
+	sensors.holder = src
+	sensors.forceMove(src)
+	all_components[MC_SENSORS] = sensors
 
 /obj/item/modular_computer/synth_internal/Destroy()
 	synth_owner = null
@@ -440,6 +444,9 @@
 /obj/item/modular_computer/synth_internal/use_power(amount = 0)
 	if(!synth_owner || synth_owner.stat == DEAD)
 		return FALSE
+	// У Protean нет батареи синтетика: вычислитель питается от его наномассы, как встроенный ПДА.
+	if(isprotean(synth_owner))
+		return TRUE
 	if(synth_owner.nutrition > 0.1)
 		synth_owner.nutrition -= 0.1
 		return TRUE
@@ -485,7 +492,8 @@
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
-	if(!isrobotic(H))
+	// Protean не имеет TRAIT_ROBOTIC_ORGANISM, но получил радиомодуль синтетиков: ему тоже нужен системный монитор.
+	if(!isrobotic(H) && !H.synth_radio)
 		return
 	for(var/datum/action/innate/synth_system/existing in H.actions)
 		return

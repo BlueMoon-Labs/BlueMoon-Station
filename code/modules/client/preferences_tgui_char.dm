@@ -492,9 +492,11 @@
 
 	fields += list(color_ff("mcolor", "Основной цвет тела", FEATURE_COLOR_MUTANT))
 	var/list/vox_color = color_ff("vox_body_color", "Цвет чешуи", FEATURE_COLOR_PLAIN) // Bluemoon ADD
-	vox_color["hint"] = "Цвет модели BlueMoon. Естественная окраска — #[VOX_BODY_COLOR_DEFAULT]."
+	vox_color["hint"] = "Цвет чешуи моделей BlueMoon и Paradise. Значение по умолчанию возвращает естественную окраску модели; конечности и хвост окрашиваются отдельно."
 	fields += list(vox_color)
-	fields += list(list_ff("vox_paradise_skin_tone", "Тон кожи Paradise", get_vox_paradise_skin_tone_options(), hint = "Готовые оттенки модели Paradise. Стиль хвоста выбирается отдельно.")) // Bluemoon ADD
+	var/list/vox_limb_color = color_ff("vox_limb_color", "Цвет конечностей", FEATURE_COLOR_PLAIN) // Bluemoon ADD
+	vox_limb_color["hint"] = "Цвет рук и ног модели Paradise. Значение по умолчанию возвращает оригинальную окраску конечностей."
+	fields += list(vox_limb_color)
 	fields += list(color_ff("mcolor2", "Вторичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(color_ff("mcolor3", "Третичный цвет тела", FEATURE_COLOR_MUTANT))
 	fields += list(ff("genitals_use_skintone", "Гениталии в цвет кожи", FEATURE_BOOL))
@@ -781,7 +783,7 @@
 	data["skinToneCustom"] = !!CONFIG_GET(flag/allow_custom_skintones)
 	data["hasMutantColors"] = (MUTCOLORS in species.species_traits) || (MUTCOLORS_PARTSONLY in species.species_traits)
 	data["canChangeVoxBodyColor"] = can_dye_vox_body(species, prefs.features["vox_body_model"]) // Bluemoon ADD
-	data["canChangeVoxParadiseSkinTone"] = can_choose_vox_paradise_skin_tone(species, prefs.features["vox_body_model"]) // Bluemoon ADD
+	data["canChangeVoxLimbColor"] = can_dye_vox_limbs(species, prefs.features["vox_body_model"]) // Bluemoon ADD
 	data["canChangeBodySize"] = data["hasMutantColors"] || species.allow_custom_body_size // Bluemoon ADD
 
 	data["hasEyes"] = !(NOEYES in species.species_traits)
@@ -835,6 +837,10 @@
 
 /datum/character_setup/proc/read_feature_value(list/field)
 	var/key = field["key"]
+	if(field["type"] == FEATURE_COLOR && key == "vox_body_color") // Bluemoon ADD: Показывать естественный цвет текущей модели, пока не выбран свой оттенок.
+		return color_to_ui(get_vox_body_display_color(prefs.features))
+	if(field["type"] == FEATURE_COLOR && key == "vox_limb_color") // Bluemoon ADD: Показывать естественный цвет конечностей, пока не выбран свой оттенок.
+		return color_to_ui(get_vox_limb_display_color(prefs.features))
 	var/raw
 	if(field["scope"] == FEATURE_SCOPE_PREF)
 		if(!(key in prefs.vars))
@@ -2422,6 +2428,9 @@
 			rows += list(part_color_row("Третичный цвет", tertiary_extra, feats[tertiary_extra]))
 		return rows
 
+	if(part == "mam_tail" && istype(prefs.pref_species, /datum/species/mammal/vox)) // Bluemoon ADD: Хвост вокса перекрашивается в своей карточке в разделе «Части тела».
+		rows += list(part_color_row("Цвет", "vox_tail_color", get_vox_tail_color(feats, FALSE)))
+		return rows
 	if(feats["color_scheme"] != ADVANCED_CHARACTER_COLORING)
 		return rows
 	var/part_value = feats[part] || (species_parts ? species_parts[part] : null)
@@ -2489,6 +2498,8 @@
 			return FEATURE_COLOR_RESET
 		if("mcolor", "mcolor2", "mcolor3")
 			return FEATURE_COLOR_MUTANT
+		if("vox_body_color", "vox_limb_color", "vox_tail_color")
+			return FEATURE_COLOR_PLAIN
 	return FEATURE_COLOR_LIMITED
 
 /datum/character_setup/proc/mutant_color_black_reset(key)
@@ -2578,7 +2589,7 @@
 		return
 	if(key == "vox_body_color" && !can_dye_vox_body(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
 		return
-	if(key == "vox_paradise_skin_tone" && !can_choose_vox_paradise_skin_tone(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
+	if(key == "vox_limb_color" && !can_dye_vox_limbs(prefs.pref_species, prefs.features["vox_body_model"])) // Bluemoon ADD
 		return
 	var/list/field
 	for(var/list/candidate in get_feature_fields())
@@ -2673,6 +2684,8 @@
 				return
 			if(key == "vox_body_color") // Bluemoon ADD
 				new_color = sanitize_vox_body_color(new_color)
+			if(key == "vox_limb_color") // Bluemoon ADD
+				new_color = sanitize_vox_limb_color(new_color)
 			write_feature(key, new_color, scope)
 
 		if(FEATURE_CYCLE)
@@ -2764,9 +2777,13 @@
 			break
 	if(!row)
 		return
+	if(key == "vox_tail_color" && !can_dye_vox_tail(prefs.pref_species)) // Bluemoon ADD
+		return
 	var/new_color = sanitize_color_value(params["color"], row["colorCheck"], row["blackReset"], prefs.features[key])
 	if(isnull(new_color))
 		return
+	if(key == "vox_tail_color") // Bluemoon ADD
+		new_color = sanitize_vox_tail_color(new_color)
 	prefs.features[key] = new_color
 	preview_dirty = TRUE
 

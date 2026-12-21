@@ -933,11 +933,14 @@
 /client/proc/view_runtimes()
 	set category = "Debug.1) Logs"
 	set name = "View Runtimes"
-	set desc = "Open the runtime Viewer"
+	set desc = "Просмотр, поиск и экспорт рантаймов текущего раунда."
 
 	if(!holder)
 		return
 
+	if(!GLOB.error_cache)
+		to_chat(src, span_warning("Сбор рантаймов недоступен в этой сборке."))
+		return
 	GLOB.error_cache.show_to(src)
 
 /client/proc/view_gc_failures()
