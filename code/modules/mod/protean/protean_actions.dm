@@ -29,7 +29,7 @@
 
 /datum/action/protean/ui
 	name = "Интерфейс MOD"
-	desc = "Открыть интерфейс встроенного MOD."
+	desc = "Открыть интерфейс встроенного MOD, включая управление носителем через сервомодуль."
 	button_icon_state = "panel"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_ui)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
@@ -77,6 +77,19 @@
 	button_icon_state = "deploy"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_transform)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/corpse_mount
+	name = "Надеть MOD на труп"
+	desc = "Надеть встроенный MOD на соседний труп или снять его. Сервомодуль позволит двигать труп, но не управлять его руками."
+	button_icon_state = "deploy"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_corpse_mount)
+	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/corpse_mount/IsAvailable(silent = FALSE)
+	if(!..())
+		return FALSE
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	return owner.loc == suit && !suit.is_active() && !suit.is_activating()
 
 /datum/action/protean/remove_suit
 	name = "Извлечь поглощённый MOD"
@@ -205,6 +218,16 @@
 	else if(isturf(loc) && !incapacitated())
 		brain.go_into_suit()
 
+/mob/living/carbon/proc/protean_corpse_mount()
+	set name = "Надеть MOD на труп"
+	set category = "Protean"
+	var/datum/action/protean/corpse_mount/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_corpse_mount()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	suit?.toggle_corpse_mount(src)
+
 /mob/living/carbon/proc/protean_remove_suit()
 	set name = "Извлечь поглощённый MOD"
 	set category = "Protean"
@@ -312,11 +335,13 @@
 
 /obj/item/mod/module/protean_servo
 	name = "protean MOD servo module"
-	desc = "Свёрнутый Protean может помогать второму носителю с перемещением, медициной или строительством. С активным сервомодулем Protean также может вести тело носителя, пока тот надет."
+	desc = "Свёрнутый Protean может помогать носителю с перемещением, медициной или строительством. Активный сервомодуль позволяет Protean вести надетый MOD, включая MOD на трупе; каждый шаг расходует заряд."
 	icon_state = "no_baton"
 	complexity = 0
 	use_power_cost = DEFAULT_CHARGE_DRAIN
 	module_type = MODULE_TOGGLE
+	allowed_inactive = TRUE
+	var/movement_power_cost = DEFAULT_CHARGE_DRAIN * 2.5
 	var/list/servo_actions = list()
 	var/datum/weakref/servo_wearer_ref
 
@@ -465,7 +490,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/mod/module/protean_servo/module = target
-	return module?.active && module.get_protean() == owner && !module.activation_error()
+	return module?.active && module.get_protean() == owner && module.mod.wearer?.stat != DEAD && !module.activation_error()
 
 /datum/action/cooldown/protean_servo/Activate(atom/clicked)
 	if(!IsAvailable())
