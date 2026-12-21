@@ -30,7 +30,7 @@
 		uplink.completed_directive_names |= directive.objective_explanation
 	for(var/datum/component/uplink/renegade/uplink in uplinks)
 		if(!QDELETED(uplink))
-		send_uplink_message_to(uplink, "[ceil(tc_amount * uplink.directive_tc_multiplier)] CR и [reputation_amount] репутации авторизовано для вашего использования.")
+			send_uplink_message_to(uplink, "[ceil(tc_amount * uplink.directive_tc_multiplier)] CR и [reputation_amount] репутации авторизовано для вашего использования.")
 
 /datum/directive_team/proc/grant_punishment(loss_amount)
 	for(var/datum/component/uplink/renegade/uplink in uplinks)
