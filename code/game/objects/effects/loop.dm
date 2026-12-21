@@ -17,3 +17,13 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	resistance_flags = INDESTRUCTIBLE
 	alpha = 48
+//дождь
+/obj/effect/rain_visual
+	name = "Rain"
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "rain"
+	anchored = TRUE
+	layer = FLY_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	resistance_flags = INDESTRUCTIBLE
+	alpha = 100
