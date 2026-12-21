@@ -68,8 +68,19 @@
 
 /obj/machinery/forge_machine/universal_forge/Initialize(mapload)
 	. = ..()
+	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = list(
+		INTENT_HELP = "Открыть панель",
+		INTENT_GRAB = "Слить жидкость",
+	))
 	update_machine_icon()
 	update_forge_maptext()
+
+/obj/machinery/forge_machine/universal_forge/attack_hand(mob/user)
+	if(user?.a_intent == INTENT_GRAB)
+		drain_reagents(user)
+		return TRUE
+	ui_interact(user)
+	return TRUE
 
 /obj/machinery/forge_machine/universal_forge/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
@@ -89,7 +100,7 @@
 		var/datum/forge_material/material = get_loaded_material()
 		. += span_notice("Материал: <b>[material ? material.name : "смешанный"]</b>.")
 	. += span_notice("Кузнечное дело: [get_forge_user_skill(user)].")
-	. += span_notice("Клик по станку открывает панель с лотком, чертежами и ковкой. Alt+ЛКМ: выгрузить лоток и компоненты.")
+	. += span_notice("Клик по станку открывает панель с лотком, чертежами и ковкой. Alt+ЛКМ выгружает слитки и компоненты, а пустая рука с интентом «Захват» сливает жидкость.")
 
 /obj/machinery/forge_machine/universal_forge/proc/get_forge_user_skill(mob/user)
 	if(!user?.mind)
@@ -1065,11 +1076,9 @@
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		ingot.forceMove(get_turf(src))
 	loaded_ingots.Cut()
-	if(reagents?.total_volume)
-		reagents.clear_reagents()
 	update_machine_icon()
 	update_forge_maptext()
-	to_chat(user, span_notice("Вы выгружаете слитки и сливаете реагенты из [src]."))
+	to_chat(user, span_notice("Вы выгружаете слитки из [src]."))
 
 /obj/machinery/forge_machine/universal_forge/proc/eject_components(mob/user)
 	if(is_forge_busy())
@@ -1081,9 +1090,24 @@
 	for(var/obj/item/stack/stack in stored_stacks)
 		stack.forceMove(get_turf(src))
 	stored_stacks.Cut()
-	if(reagents?.total_volume)
-		reagents.clear_reagents()
-	to_chat(user, span_notice("Вы выгружаете компоненты, материалы и сливаете реагенты из [src]."))
+	to_chat(user, span_notice("Вы выгружаете компоненты и материалы из [src]."))
+
+/obj/machinery/forge_machine/universal_forge/proc/drain_reagents(mob/user)
+	if(is_forge_busy())
+		to_chat(user, span_warning("Нельзя слить жидкость во время работы."))
+		return
+	if(!reagents?.total_volume)
+		to_chat(user, span_warning("В [src] нет жидкости."))
+		return
+	var/drained_volume = reagents.total_volume
+	reagents.clear_reagents()
+	last_message = "Жидкость слита из [src]."
+	to_chat(user, span_notice("Вы сливаете [drained_volume] ед. жидкости из [src]."))
+	SStgui.update_uis(src)
+
+/obj/machinery/forge_machine/universal_forge/ui_assets(mob/user)
+	. = ..() || list()
+	. += get_asset_datum(/datum/asset/simple/tgui_forge)
 
 /obj/machinery/forge_machine/universal_forge/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -1115,7 +1139,6 @@
 		"affix_color" = last_product_affix_color,
 	)
 	.["codex"] = codex ? codex.get_ui_data() : null
-	.["tutorial"] = codex ? codex.total_crafts == 0 : TRUE
 	.["product_fresh"] = (last_product_icon && (world.time - last_product_at <= 30)) ? TRUE : FALSE
 	var/obj/item/held_item = user?.get_active_held_item()
 	.["held"] = held_item ? held_item.name : null
@@ -1124,6 +1147,7 @@
 		.["ingots"] += list(list(
 			"name" = ingot.name,
 			"material" = ingot.forge_material?.name,
+			"material_color" = ingot.forge_material?.color,
 			"tier" = ingot.forge_material?.tier_label,
 			"quality" = forge_quality_name(ingot.quality),
 			"quality_color" = forge_quality_color(ingot.quality),

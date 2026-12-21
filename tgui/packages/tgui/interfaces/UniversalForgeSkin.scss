@@ -215,6 +215,30 @@
   content: '';
 }
 
+.ForgeWorkbench__ingotTray {
+  border-color: rgba(192, 153, 93, 0.52);
+  background: rgba(13, 14, 12, 0.92);
+}
+
+.ForgeWorkbench__ingotTrayHead {
+  color: #e2c58c;
+  font-family: Georgia, serif;
+}
+
+.ForgeWorkbench__ingot {
+  border-top-color: rgba(192, 153, 93, 0.2);
+}
+
+.ForgeWorkbench__ingot b {
+  color: #ead8b0;
+  font-family: Georgia, serif;
+}
+
+.ForgeWorkbench__ingot small {
+  color: #a39680;
+  font-family: Georgia, serif;
+}
+
 .ForgeWorkbench__steps {
   gap: 0;
   border-bottom: 1px solid var(--line);
@@ -272,60 +296,7 @@
 }
 
 .ForgeWorkbench__canvas::after {
-  background:
-    radial-gradient(ellipse at 48% 44%, transparent 45%, rgba(0, 0, 0, 0.5) 100%),
-    linear-gradient(180deg, rgba(6, 8, 7, 0.22), transparent 17%, transparent 79%, rgba(6, 8, 7, 0.36));
-}
-
-.ForgeWorkbench__zone {
-  border: 1px solid #7d5b35;
-  border-radius: 2px;
-  padding: 8px 10px;
-  background: rgba(17, 13, 9, 0.84);
-  color: #e7d1a8;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 235, 190, 0.04);
-}
-
-.ForgeWorkbench__zone:hover:not(:disabled) {
-  border-color: #c39a5d;
-  background: rgba(43, 31, 19, 0.94);
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.4);
-  transform: translateY(-1px);
-}
-
-.ForgeWorkbench__zone span {
-  color: #ead6b0;
-  font: 600 12.5px/1.1 Georgia, serif;
-  letter-spacing: 0.8px;
-}
-
-.ForgeWorkbench__zone small {
-  color: #a2937c;
-  font: italic 11.5px/1.2 Georgia, serif;
-}
-
-.ForgeWorkbench__trayStrip {
-  top: 80%;
-}
-
-.ForgeWorkbench__ingot {
-  height: 32px;
-  border: 1px dashed rgba(192, 153, 93, 0.28);
-  border-radius: 2px;
-  background: rgba(17, 13, 9, 0.72);
-}
-
-.ForgeWorkbench__ingot.is-loaded {
-  background: rgba(37, 27, 17, 0.9);
-}
-
-.ForgeWorkbench__ingot b {
-  color: #b9a581;
-  font: 600 9.5px Georgia, serif;
-}
-
-.ForgeWorkbench__ingot.is-loaded b {
-  color: #ead6ad;
+  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.28) 100%);
 }
 
 .ForgeWorkbench__hud {
@@ -1356,31 +1327,6 @@
   max-height: none;
 }
 
-.ForgeWorkbench__zone {
-  min-width: 104px;
-  padding: 6px 8px;
-}
-
-.ForgeWorkbench__zone span {
-  font-size: 12px;
-}
-
-.ForgeWorkbench__zone small {
-  font-size: 10.5px;
-}
-
-.ForgeWorkbench__ingot {
-  height: 30px;
-}
-
-.ForgeWorkbench__ingot em {
-  overflow: hidden;
-  max-width: 100%;
-  color: #9d8b6c;
-  font: italic 9px Georgia, serif;
-  white-space: nowrap;
-}
-
 .ForgeWorkbench__hud {
   right: 2%;
   bottom: 8px;
@@ -1610,6 +1556,17 @@
   min-width: 196px;
   min-height: 38px;
   height: 38px;
+}
+
+.ForgeWorkbench__loadButton.Button {
+  min-width: 96px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 9px;
+}
+
+.ForgeWorkbench__consoleActions {
+  gap: 6px;
 }
 
 .ForgeWorkbench__ghost.Button {
@@ -2006,21 +1963,4 @@
   font: 600 10px Georgia, serif;
   font-style: normal;
   text-align: right;
-}
-.ForgeWorkbench__ingot {
-  height: 46px;
-  gap: 1px;
-  justify-content: center;
-}
-
-.ForgeWorkbench__ingot b {
-  line-height: 1.1;
-}
-
-.ForgeWorkbench__ingot small {
-  line-height: 1.1;
-}
-
-.ForgeWorkbench__ingot em {
-  line-height: 1.1;
 }

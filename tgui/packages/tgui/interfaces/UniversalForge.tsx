@@ -5,6 +5,7 @@ import { useDispatch } from 'common/redux';
 import type { MouseEvent, MutableRefObject } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { resolveAsset } from '../assets';
 import { backendSuspendStart, useBackend } from '../backend';
 import { Button, Icon, Tooltip } from '../components';
 import { dragStartHandler } from '../drag';
@@ -256,45 +257,124 @@ const RecipeGlyph = ({ category, unique }: { category: string; unique?: boolean 
   );
 };
 
+const getForgeMonitorState = (
+  phase: string,
+  progress: number,
+  minigame: any,
+  assembly: any,
+  quench: any,
+  targetPart: any,
+  selectedRecipe: any,
+  ingots: any[],
+  loadedMaterial?: string,
+): {
+  title: string;
+  detail: string;
+  footer: string;
+  progress: number;
+  color: string;
+  targetMin?: number;
+  targetMax?: number;
+} => {
+  if (phase === 'processing') {
+    const percent = Math.max(0, Math.min(100, Math.round(progress || 0)));
+    return {
+      title: 'ПОДГОТОВКА',
+      detail: selectedRecipe?.name || 'ЗАГОТОВКА',
+      footer: `ОБРАБОТКА ${percent}%`,
+      progress: percent,
+      color: '#e7ca7b',
+    };
+  }
+  if (phase === 'forging') {
+    const totalTime = Math.max(1, minigame.time_total || 1);
+    const timeLeft = Math.max(0, minigame.time_left || 0);
+    return {
+      title: `ФОРМОВКА ${minigame.stage || 1}/${minigame.total || 1}`,
+      detail: minigame.stage_name || 'УДАР ПО ЗАГОТОВКЕ',
+      footer: `ОСТАЛОСЬ ${Math.ceil(timeLeft)} С`,
+      progress: Math.max(0, Math.min(100, ((totalTime - timeLeft) / totalTime) * 100)),
+      color: '#ffd27c',
+    };
+  }
+  if (phase === 'assembly') {
+    const total = Math.max(1, assembly.total || 1);
+    const timeTotal = Math.max(1, assembly.time_total || 1);
+    const timeLeft = Math.max(0, assembly.time_left || 0);
+    const stepProgress = (timeTotal - timeLeft) / timeTotal;
+    return {
+      title: `СБОРКА ${assembly.step || 1}/${total}`,
+      detail: targetPart?.name || 'СБОРКА УЗЛА',
+      footer: `СЕРИЯ x${assembly.combo || 0}`,
+      progress: Math.max(0, Math.min(100, (((assembly.step || 1) - 1 + stepProgress) / total) * 100)),
+      color: '#a9d887',
+    };
+  }
+  if (phase === 'quenching') {
+    return {
+      title: 'ЗАКАЛКА',
+      detail: `ПОЗИЦИЯ ${Math.round(quench.position || 0)}%`,
+      footer: `ЦЕЛЬ ${quench.target_min || 0}–${quench.target_max || 0}%`,
+      progress: Math.max(0, Math.min(100, quench.position || 0)),
+      targetMin: Math.max(0, Math.min(100, quench.target_min || 0)),
+      targetMax: Math.max(0, Math.min(100, quench.target_max || 0)),
+      color: '#8ddde0',
+    };
+  }
+  return {
+    title: 'СИСТЕМА ГОТОВА',
+    detail: loadedMaterial || (ingots.length ? 'СМЕШАННЫЙ МЕТАЛЛ' : 'ОЖИДАНИЕ ЗАГРУЗКИ'),
+    footer: `ЛОТОК ${ingots.length}/3`,
+    progress: (ingots.length / 3) * 100,
+    color: '#9acb78',
+  };
+};
+
 const PressArt = memo(({
   phase,
   color,
   striking,
   stage = 0,
   hasMiss = false,
+  ingots = [],
+  progress = 0,
+  minigame = {},
+  assembly = {},
+  quench = {},
+  targetPart,
+  selectedRecipe,
+  loadedMaterial,
 }: {
   phase: string;
   color: string;
   striking: boolean;
   stage?: number;
   hasMiss?: boolean;
+  ingots?: any[];
+  progress?: number;
+  minigame?: any;
+  assembly?: any;
+  quench?: any;
+  targetPart?: any;
+  selectedRecipe?: any;
+  loadedMaterial?: string;
 }) => {
-  const active = phase === 'forging' || phase === 'processing';
+  const active = phase !== 'idle';
+  const showWorkpiece = phase !== 'idle';
+  const monitor = getForgeMonitorState(phase, progress, minigame, assembly, quench, targetPart, selectedRecipe, ingots, loadedMaterial);
+  const monitorBarWidth = 126 * (monitor.progress / 100);
   return (
     <svg
       className={`ForgeWorkbench__art is-${phase} ${striking ? 'is-striking' : ''}`}
       viewBox="0 0 1000 640"
+      preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label="Кузнечный станок">
       <defs>
-        <linearGradient id="ufWall" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#283334" />
-          <stop offset=".56" stopColor="#172022" />
-          <stop offset="1" stopColor="#0a0f11" />
-        </linearGradient>
         <linearGradient id="ufSteel" x1="0" x2=".8" y1="0" y2="1">
           <stop stopColor="#aab7b2" />
           <stop offset=".4" stopColor="#576866" />
           <stop offset="1" stopColor="#1c292b" />
-        </linearGradient>
-        <linearGradient id="ufDark" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#3b4849" />
-          <stop offset="1" stopColor="#0e1517" />
-        </linearGradient>
-        <linearGradient id="ufBrass" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#e6bd78" />
-          <stop offset=".55" stopColor="#aa7639" />
-          <stop offset="1" stopColor="#5c3a23" />
         </linearGradient>
         <linearGradient id="ufHot" x1="0" x2="1" y1="0" y2="1">
           <stop stopColor={color || '#d6a25e'} />
@@ -302,149 +382,142 @@ const PressArt = memo(({
           <stop offset="1" stopColor="#fff0b4" />
         </linearGradient>
         <radialGradient id="ufGlow">
-          <stop stopColor="#ffad55" stopOpacity=".72" />
-          <stop offset=".4" stopColor="#ed6f2c" stopOpacity=".24" />
+          <stop stopColor="#ffad55" stopOpacity=".42" />
+          <stop offset=".42" stopColor="#ed6f2c" stopOpacity=".14" />
           <stop offset="1" stopColor="#d34b19" stopOpacity="0" />
         </radialGradient>
-        <filter id="ufSoft" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
-        <pattern id="ufGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M48 0H0v48" fill="none" stroke="#8da3a0" strokeWidth="1" opacity=".08" />
-        </pattern>
       </defs>
-
-      <rect width="1000" height="640" fill="url(#ufWall)" />
-      <rect width="1000" height="640" fill="url(#ufGrid)" />
-      <path d="M0 522 1000 506v134H0Z" fill="#0e1617" />
-      <path d="M0 552h1000M0 588h1000" stroke="#3a4745" strokeWidth="2" opacity=".5" />
-
-      <g className="ForgeWorkbench__backProps" opacity=".86">
-        <path d="M30 106h280v12H30zM58 66h226v40H58Z" fill="#1a2324" stroke="#66563d" strokeWidth="4" />
-        <path d="M74 76h18v20H74zm30 0h18v20h-18zm30 0h18v20h-18zm30 0h18v20h-18zm30 0h18v20h-18zm30 0h18v20h-18z" fill="#899791" opacity=".66" />
-        <path d="M706 74h246v12H706zM742 86v84m56-84v84m56-84v84" stroke="#5c675f" strokeWidth="7" />
-        <path d="M722 150h202v86H722Z" fill="#182221" stroke="#6f5c3f" strokeWidth="4" />
-        <path d="M736 165h56v22h-56zm72 0h56v22h-56zm-72 34h56v22h-56zm72 0h56v22h-56z" fill="#52615b" opacity=".72" />
-        <path d="M804 244v52m20-52v52m-52-70 32 70m-10-70-32 70" stroke="#68756d" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="804" cy="296" r="14" fill="none" stroke="#8f774d" strokeWidth="4" />
-        <circle cx="824" cy="296" r="14" fill="none" stroke="#8f774d" strokeWidth="4" />
+      <image
+        className="ForgeWorkbench__stageArt"
+        href={resolveAsset('forge_stage.webp')}
+        x="0"
+        y="0"
+        width="1000"
+        height="640"
+        preserveAspectRatio="xMidYMid meet"
+      />
+      <g className={`ForgeWorkbench__statusScreen is-${phase} ${active ? 'is-active' : ''}`} shapeRendering="crispEdges">
+        <circle cx="352" cy="193" r="4" fill={monitor.color} />
+        <text className="ForgeWorkbench__screenTitle" x="362" y="197" fill={monitor.color}>
+          {monitor.title.slice(0, 17)}
+        </text>
+        <text className="ForgeWorkbench__screenReadout" x="350" y="216">
+          {monitor.detail.slice(0, 21)}
+        </text>
+        <rect x="350" y="225" width="126" height="9" fill="#10231d" opacity=".82" />
+        {phase === 'quenching' ? (
+          <>
+            <rect
+              x={350 + 1.26 * (monitor.targetMin || 0)}
+              y="227"
+              width={1.26 * ((monitor.targetMax || 0) - (monitor.targetMin || 0))}
+              height="5"
+              fill="#68b8bd"
+              opacity=".8"
+            />
+            <path
+              d={`M${350 + 1.26 * monitor.progress} 222v15`}
+              stroke={monitor.color}
+              strokeWidth="3"
+            />
+          </>
+        ) : (
+          <rect x="350" y="225" width={Math.max(0, Math.min(126, monitorBarWidth))} height="9" fill={monitor.color} />
+        )}
+        <text className="ForgeWorkbench__screenReadout" x="350" y="253">
+          {monitor.footer.slice(0, 21)}
+        </text>
+        <path d="M350 264h126" stroke={monitor.color} strokeWidth="2" opacity=".5" />
       </g>
-
-      <ellipse className="ForgeWorkbench__ambientGlow" cx="400" cy="340" rx="310" ry="220" fill="url(#ufGlow)" opacity={active ? 0.72 : 0.22} filter="url(#ufSoft)" />
-      <ellipse className="ForgeWorkbench__floorGlow" cx="432" cy="510" rx="270" ry="48" fill="url(#ufGlow)" opacity={active ? 0.3 : 0.1} />
-
-      <g className="ForgeWorkbench__press">
-        <path d="M116 168 178 92h366l62 76v342l-56 44H172l-56-44Z" fill="url(#ufDark)" stroke="#786440" strokeWidth="7" />
-        <path d="M150 180 202 122h318l50 58v218H150Z" fill="#121a1c" stroke="#52625f" strokeWidth="5" />
-        <path d="M152 198h420v16H152zm0 132h420v14H152z" fill="#77837e" opacity=".4" />
-        <path d="M258 92V44h206v48M294 44V16h134v28" fill="none" stroke="#697672" strokeWidth="17" />
-        <path d="M294 16h134v16H294z" fill="url(#ufBrass)" />
-        <path d="M318 176h88v32h-88z" fill="#222c2c" stroke="#a4814b" strokeWidth="4" />
-        <path d="M344 208h36v62h-36z" fill="url(#ufSteel)" stroke="#b08b50" strokeWidth="3" />
-        <path d="M326 270h72v18h-72z" fill="#8d7249" stroke="#d0ab68" strokeWidth="3" />
-        <circle cx="488" cy="266" r="34" fill="#182121" stroke="#9a7b49" strokeWidth="5" />
-        <circle cx="488" cy="266" r="23" fill="none" stroke="#4b5c58" strokeWidth="4" strokeDasharray="5 5" />
-        <path d="M488 266 508 246" stroke="#e4b466" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="488" cy="266" r="5" fill="#f2cd87" />
-        <path d="M170 348h64v126h-64z" fill="#1a2425" stroke="#6e5b3d" strokeWidth="4" />
-        <path d="M182 362h40v14h-40zm0 26h40v14h-40zm0 26h40v14h-40zm0 26h40v14h-40z" fill="#64736c" opacity=".66" />
-        <path d="M494 348h62v126h-62z" fill="#1a2425" stroke="#6e5b3d" strokeWidth="4" />
-        <path d="M506 362h38v14h-38zm0 26h38v14h-38zm0 26h38v14h-38zm0 26h38v14h-38z" fill="#64736c" opacity=".66" />
-        <path d="M152 474h414v20H152z" fill="#1b2323" stroke="#9c7d4c" strokeWidth="4" />
-        <path d="M180 494h360v14H180z" fill="#9c7d4c" opacity=".45" />
-        <g transform="translate(-370 0)">
-          <g className="ForgeWorkbench__gear">
-            <circle cx="590" cy="196" r="27" fill="#1a2424" stroke="#8d7448" strokeWidth="5" />
-            <path d="M590 160v10m0 52v10m-36-36h10m52 0h10m-58-25 7 7m42 42 7 7m0-56-7 7m-42 42-7 7" stroke="#8d7448" strokeWidth="4" />
-          </g>
-        </g>
+      <ellipse className="ForgeWorkbench__ambientGlow" cx="591" cy="337" rx="112" ry="74" fill="url(#ufGlow)" opacity={active ? 0.42 : 0.12} />
+      <ellipse className="ForgeWorkbench__floorGlow" cx="576" cy="504" rx="160" ry="25" fill="url(#ufGlow)" opacity={active ? 0.14 : 0.05} />
+      <g className="ForgeWorkbench__hammer" shapeRendering="crispEdges" transform="translate(0 8)">
+        <path d="M560 153h66v113h-66z" fill="url(#ufSteel)" stroke="#263536" strokeWidth="4" />
+        <path d="M569 160h13v96h-13z" fill="#c0cbc0" opacity=".52" />
+        <path d="M603 158h10v101h-10z" fill="#263535" opacity=".66" />
+        <path d="M555 261h76v14h-76z" fill="#4a5550" stroke="#b08b50" strokeWidth="3" />
+        <path d="M547 273h92v25h-92z" fill="url(#ufSteel)" stroke="#b08b50" strokeWidth="4" />
+        <path d="M553 277h80v5h-80z" fill="#d2af70" opacity=".72" />
+        <path d="M557 288h72v6h-72z" fill="#273536" />
+        <path d="M561 298h64v9h-64z" fill="#687974" stroke="#293738" strokeWidth="2" />
+        <path d="M566 300h54" stroke="#d2d7c6" strokeWidth="2" opacity=".62" />
+        <path d="M562 270v23m62-23v23" stroke="#253233" strokeWidth="3" />
+        <circle cx="563" cy="270" r="3" fill="#e1bd7c" />
+        <circle cx="625" cy="270" r="3" fill="#e1bd7c" />
       </g>
-
-      <g className="ForgeWorkbench__hammer">
-        <path d="M350 112h62l-10 114h-42Z" fill="url(#ufSteel)" stroke="#b08b50" strokeWidth="4" />
-        <path d="M314 218h134v25H314z" fill="url(#ufBrass)" stroke="#d3ab65" strokeWidth="3" />
-        <path d="M366 242v52" stroke="#d2ab68" strokeWidth="9" />
-      </g>
-
-      <path d="M264 360h284v20H264z" fill="#25302f" stroke="#9b7d4c" strokeWidth="4" />
-      <path d="M304 380h204v46H304z" fill="url(#ufSteel)" stroke="#c09a5c" strokeWidth="5" />
       <g className={`ForgeWorkbench__workpiece is-stage-${Math.min(3, Math.max(0, stage))}`}>
-        <path
-          className={`ForgeWorkbench__workpieceShape ${stage <= 1 ? 'is-on' : ''}`}
-          d="M282 334h246l10 15-10 15H282Z"
-          fill="url(#ufHot)"
-        />
-        <path
-          className={`ForgeWorkbench__workpieceShape ${stage === 2 ? 'is-on' : ''}`}
-          d="M280 336h132l124 10-124 14H280Z"
-          fill="url(#ufHot)"
-        />
-        <path
-          className={`ForgeWorkbench__workpieceShape ${stage >= 3 ? 'is-on' : ''}`}
-          d="M278 342h148l114 3-114 7H278Z"
-          fill="url(#ufHot)"
-        />
-        {stage >= 3 && (
-          <path className="ForgeWorkbench__workpieceEdge" d="M282 344h144l102 3" fill="none" />
-        )}
-        {hasMiss && (
-          <path className="ForgeWorkbench__workpieceCrack" d="M356 340l7 10 6-6 8 12M438 342l-5 9" fill="none" />
-        )}
+        <path className={`ForgeWorkbench__workpieceShape ${showWorkpiece && stage <= 1 ? 'is-on' : ''}`} d="M511 347h128l16 12-12 14H512l-14-13Z" fill="url(#ufHot)" stroke="#754322" strokeWidth="4" />
+        <path className={`ForgeWorkbench__workpieceShape ${showWorkpiece && stage === 2 ? 'is-on' : ''}`} d="M511 349h77l68 10-68 13h-77l-13-12Z" fill="url(#ufHot)" stroke="#754322" strokeWidth="4" />
+        <path className={`ForgeWorkbench__workpieceShape ${showWorkpiece && stage >= 3 ? 'is-on' : ''}`} d="M516 352h80l59 7-59 9h-80l-11-8Z" fill="url(#ufHot)" stroke="#754322" strokeWidth="3" />
+        {stage >= 3 && <path className="ForgeWorkbench__workpieceEdge" d="M516 354h80l52 5" fill="none" />}
+        {phase === 'forging' && hasMiss && <path className="ForgeWorkbench__workpieceCrack" d="M541 350l6 8-5 5 7 8M603 351l-4 8" fill="none" />}
       </g>
-      <path d="M250 438h318v20H250zM278 458h262v14H278z" fill="#1c2322" stroke="#a48350" strokeWidth="4" />
-      <path d="M278 426h262v12H278z" fill="#3f4b47" stroke="#796443" strokeWidth="3" />
-
-      {phase === 'assembly' && (
-        <g className="ForgeWorkbench__looseParts">
-          <path d="M276 396h92v12H276z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
-          <path d="M388 390h17v24h-17zM376 398h41v10h-41z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
-          <path d="M442 392h38v17h-38z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
-          <path d="M484 394h11v13h-11z" fill="#74817a" />
+      {phase === 'idle' && ingots.length > 0 && (
+        <g className="ForgeWorkbench__loadedIngots" shapeRendering="crispEdges">
+          {ingots.slice(0, 3).map((ingot, index) => {
+            const x = 492 + index * 51;
+            const y = 353 + (index % 2) * 3;
+            const ingotColor = ingot.material_color || ingot.quality_color || '#878687';
+            return (
+              <g key={`${ingot.name}-${index}`} transform={`translate(${x} ${y})`}>
+                <path d="M0 1h42l8 5-6 12H5L0 12Z" fill={ingotColor} stroke="#352a22" strokeWidth="3" />
+                <path d="M4 4h35l5 3H5Z" fill="#fff3d4" opacity=".28" />
+                <path d="M6 15h38" stroke="#1b2020" strokeWidth="2" opacity=".58" />
+              </g>
+            );
+          })}
         </g>
       )}
-
-      <g className="ForgeWorkbench__tray">
-        <path d="M58 458h180v18H58z" fill="#202a29" stroke="#96794a" strokeWidth="4" />
-        <path d="M70 476h156v70H70z" fill="#151e1e" stroke="#5e6c64" strokeWidth="4" />
-        <path d="M82 490h132v12H82zm0 26h132v12H82z" fill="#4f5c56" opacity=".58" />
-        <path d="M84 556h130v14H84z" fill="#2a3330" />
-      </g>
-
-      <g className="ForgeWorkbench__assemblyBench">
-        <path d="M698 398h246v18H698z" fill="#232d2c" stroke="#9a7b4a" strokeWidth="4" />
-        <path d="M718 416h206v98H718z" fill="#141c1c" stroke="#5f6d64" strokeWidth="4" />
-        <path d="M732 430h178v14H732zm0 28h178v14H732zm0 28h178v14H732z" fill="#55645d" opacity=".6" />
-        <path d="M728 360h18v46h-18zM900 348h14v58h-14z" stroke="#6e5b3d" strokeWidth="4" />
-        <path d="M736 372h160v18H736z" fill="#222b2a" stroke="#8e7449" strokeWidth="3" />
-        <path d="M760 334h20v38h-20zM792 340h14v32h-14zM818 330h22v42h-22z" fill="url(#ufSteel)" stroke="#a98854" strokeWidth="2" />
-        <circle cx="868" cy="352" r="12" fill="none" stroke="#b28c53" strokeWidth="4" />
-      </g>
-
+      {phase === 'assembly' && (
+        <g className="ForgeWorkbench__looseParts" shapeRendering="crispEdges">
+          <path d="M469 378h72v10h-72z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
+          <path d="M551 373h16v22h-16zM540 380h38v9h-38z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
+          <path d="M601 376h34v15h-34z" fill="url(#ufSteel)" stroke="#d3a961" strokeWidth="2" />
+          <path d="M640 378h10v12h-10z" fill="#74817a" />
+        </g>
+      )}
       <g className="ForgeWorkbench__sparks">
-        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--one" cx="318" cy="310" r="4.5" fill="#ffe6a2" />
-        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--two" cx="494" cy="292" r="3.5" fill="#ffc364" />
-        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--three" cx="566" cy="448" r="3" fill="#fff1bb" />
-        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--four" cx="418" cy="274" r="2.6" fill="#ffd47e" />
-        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--five" cx="248" cy="444" r="2.4" fill="#ffd47e" />
+        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--one" cx="534" cy="344" r="4.5" fill="#ffe6a2" />
+        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--two" cx="625" cy="340" r="3.5" fill="#ffc364" />
+        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--three" cx="659" cy="362" r="3" fill="#fff1bb" />
+        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--four" cx="569" cy="327" r="2.6" fill="#ffd47e" />
+        <circle className="ForgeWorkbench__spark ForgeWorkbench__spark--five" cx="503" cy="362" r="2.4" fill="#ffd47e" />
       </g>
-
-      <g className="ForgeWorkbench__quenchTank">
-        <path d="M874 344h76v60h-76z" fill="#1a2729" stroke="#7e8c80" strokeWidth="4" />
-        <ellipse cx="912" cy="344" rx="38" ry="10" fill="#2f5053" stroke="#8aa19b" strokeWidth="3" />
-        <ellipse className="ForgeWorkbench__quenchWater" cx="912" cy="344" rx="28" ry="6" fill="#4c858a" opacity=".82" />
-        <path d="M884 360h56m-56 16h56" stroke="#596b64" strokeWidth="3" opacity=".7" />
-      </g>
-
+      <ellipse className="ForgeWorkbench__quenchWater" cx="661" cy="371" rx="30" ry="7" fill="#4c858a" opacity=".82" />
       <g className="ForgeWorkbench__steam" opacity=".55">
-        <circle cx="926" cy="306" r="8" fill="#aebbb0" />
-        <circle cx="942" cy="284" r="5" fill="#c5cfc4" />
-        <circle cx="914" cy="268" r="4" fill="#9faca2" />
+        <circle cx="650" cy="343" r="8" fill="#aebbb0" />
+        <circle cx="667" cy="323" r="5" fill="#c5cfc4" />
+        <circle cx="638" cy="311" r="4" fill="#9faca2" />
       </g>
-
-      <path d="M0 620h1000" stroke="#7e6745" strokeWidth="2" opacity=".28" />
     </svg>
   );
 });
+
+const LoadedIngots = ({ ingots }: { ingots: any[] }) => {
+  if (!ingots.length) {
+    return null;
+  }
+  return (
+    <div className="ForgeWorkbench__ingotTray" aria-label="Слитки, загруженные на стол">
+      <div className="ForgeWorkbench__ingotTrayHead">
+        <b>СЛИТКИ НА СТОЛЕ</b>
+        <span>{ingots.length}</span>
+      </div>
+      {ingots.map((ingot, index) => (
+        <div className="ForgeWorkbench__ingot" key={`${ingot.name}-${index}`}>
+          <i style={{ backgroundColor: ingot.material_color || ingot.quality_color || '#878687' }} />
+          <span>
+            <b title={ingot.name}>{ingot.name}</b>
+            <small>
+              {[ingot.material, ingot.form, ingot.quality].filter(Boolean).join(' · ')}
+              {ingot.purity_name ? ` · Чистота: ${ingot.purity_name}` : ''}
+            </small>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 type ResultFeedback = {
   text: string;
@@ -497,6 +570,7 @@ const ForgeHeader = ({
   qualityCapName,
   materialTitle,
   loadedMaterial,
+  loadedIngotCount,
   mixed,
   hasMaterialInfo,
   materialDamage,
@@ -513,6 +587,7 @@ const ForgeHeader = ({
   qualityCapName?: string;
   materialTitle?: string;
   loadedMaterial?: string;
+  loadedIngotCount: number;
   mixed?: boolean;
   hasMaterialInfo?: boolean;
   materialDamage?: number | string;
@@ -550,7 +625,7 @@ const ForgeHeader = ({
           <small>Потолок: {qualityCapName || '—'}</small>
         </div>
         <div className="ForgeWorkbench__gaugeCell ForgeWorkbench__gaugeCell--material" title={materialTitle}>
-          <span>МАТЕРИАЛ</span>
+          <span>МАТЕРИАЛ · СЛИТКИ {loadedIngotCount}</span>
           <b>{loadedMaterial || (mixed ? 'СМЕШАН' : '—')}</b>
           <small>
             {hasMaterialInfo
@@ -876,26 +951,6 @@ const ResultReveal = ({
   </div>
 );
 
-const TrayStrip = ({ ingots }: { ingots: any[] }) => (
-  <div className="ForgeWorkbench__trayStrip">
-    {ingots.map((ingot: any, index: number) => (
-      <div
-        key={index}
-        className="ForgeWorkbench__ingot is-loaded"
-        style={{
-          borderColor: ingot.quality_color,
-          boxShadow: `inset 0 0 18px ${ingot.quality_color}33`,
-        }}>
-        <b>{ingot.material}</b>
-        <small>{ingot.quality}</small>
-        <em title={`Чистота: ${ingot.purity_name}`}>
-          {ingot.form} · Ч{ingot.purity}/{ingot.purity_max}
-        </em>
-      </div>
-    ))}
-  </div>
-);
-
 const ForgeConsole = ({
   message,
   heldLabel,
@@ -904,6 +959,9 @@ const ForgeConsole = ({
   phase,
   canStart,
   primaryHint,
+  hasHeld,
+  onLoadIngot,
+  onLoadComponent,
   onEject,
   onStart,
 }: {
@@ -914,6 +972,9 @@ const ForgeConsole = ({
   phase: string;
   canStart: boolean;
   primaryHint: string;
+  hasHeld: boolean;
+  onLoadIngot: () => void;
+  onLoadComponent: () => void;
   onEject: () => void;
   onStart: () => void;
 }) => (
@@ -928,7 +989,31 @@ const ForgeConsole = ({
     </div>
     <div className="ForgeWorkbench__consoleActions">
       {phase === 'idle' && (
-        <Button className="ForgeWorkbench__ghost" icon="eject" content="Выгрузить" onClick={onEject} />
+        <Button
+          className={`ForgeWorkbench__loadButton ${hasHeld ? 'is-ready' : ''}`}
+          icon="cube"
+          content="СЛИТОК"
+          tooltip="Загрузить выплавленный слиток из руки"
+          onClick={onLoadIngot}
+        />
+      )}
+      {phase === 'idle' && (
+        <Button
+          className={`ForgeWorkbench__loadButton ${hasHeld ? 'is-ready' : ''}`}
+          icon="gears"
+          content="ДЕТАЛИ"
+          tooltip="Загрузить деталь, ткань, реагент или газ из руки"
+          onClick={onLoadComponent}
+        />
+      )}
+      {phase === 'idle' && (
+        <Button
+          className="ForgeWorkbench__ghost"
+          icon="eject"
+          content="Выгрузить"
+          tooltip="Выгрузить слитки; жидкость останется в резервуаре"
+          onClick={onEject}
+        />
       )}
       {phase === 'idle' && (
         <Button
@@ -1178,31 +1263,6 @@ const areProductsEqual = (a: any, b: any) => {
   return true;
 };
 
-const areIngotsEqual = (a: any[], b: any[]) => {
-  if (a === b) {
-    return true;
-  }
-  if (!a || !b || a.length !== b.length) {
-    return false;
-  }
-  for (let i = 0; i < a.length; i++) {
-    const left = a[i];
-    const right = b[i];
-    if (
-      left.material !== right.material ||
-      left.quality !== right.quality ||
-      left.form !== right.form ||
-      left.purity !== right.purity ||
-      left.purity_max !== right.purity_max ||
-      left.purity_name !== right.purity_name ||
-      left.quality_color !== right.quality_color
-    ) {
-      return false;
-    }
-  }
-  return true;
-};
-
 const areRecipeBookPropsEqual = (prev: any, next: any) => {
   if (
     prev.tab !== next.tab ||
@@ -1362,7 +1422,6 @@ const MemoResultReveal = memo(
     prev.stars === next.stars &&
     areProductsEqual(prev.product, next.product),
 );
-const MemoTrayStrip = memo(TrayStrip, (prev, next) => areIngotsEqual(prev.ingots, next.ingots));
 const MemoForgeConsole = memo(ForgeConsole);
 const MemoRecipeBook = memo(RecipeBook, areRecipeBookPropsEqual);
 
@@ -1391,46 +1450,6 @@ const getMaterialTitle = (materialInfo: any) => {
   ]
     .filter(Boolean)
     .join(' · ');
-};
-
-const getForgeGuide = (
-  phase: string,
-  ingotCount: number,
-  selectedRecipe: any,
-  missingRequirements: any[],
-  canStart: boolean,
-) => {
-  if (phase === 'processing') {
-    return { text: 'Идёт подготовка заготовки. Дождитесь окончания обработки.', ready: false };
-  }
-  if (phase === 'forging') {
-    return { text: 'Повторите показанную последовательность ударов по наковальне.', ready: false };
-  }
-  if (phase === 'assembly') {
-    return { text: 'Установите подсвеченную деталь. Неправильная деталь снижает качество.', ready: false };
-  }
-  if (phase === 'quenching') {
-    return { text: 'Окуните изделие, когда указатель окажется в яркой зоне.', ready: false };
-  }
-  if (!ingotCount) {
-    return { text: '1. Загрузите выплавленный слиток в лоток.', ready: false };
-  }
-  if (!selectedRecipe) {
-    return { text: '2. Выберите чертёж справа.', ready: false };
-  }
-  if (missingRequirements.length) {
-    return {
-      text: `3. Не хватает: ${missingRequirements
-        .slice(0, 3)
-        .map((requirement: any) => requirement.text)
-        .join(' · ')}`,
-      ready: false,
-    };
-  }
-  if (canStart) {
-    return { text: '4. Всё готово. Нажмите «НАЧАТЬ КОВКУ».', ready: true };
-  }
-  return { text: selectedRecipe.blocked || 'Проверьте требования к рецепту.', ready: false };
 };
 
 const getPrimaryHint = (
@@ -1539,8 +1558,8 @@ const getQuenchGeometry = (quench: any) => {
   return { width, perfectLeft: center - perfectWidth / 2, perfectWidth };
 };
 
-const getRootClass = (striking: boolean, held: any) =>
-  `ForgeWorkbench ${striking ? 'is-striking' : ''} ${held ? 'has-held' : ''}`;
+const getRootClass = (striking: boolean) =>
+  `ForgeWorkbench ${striking ? 'is-striking' : ''}`;
 
 const canStartRecipe = (selectedRecipe: any, phase: string) =>
   !!selectedRecipe?.available && phase === 'idle';
@@ -1583,7 +1602,6 @@ export const UniversalForge = () => {
     product_fresh = false,
     quench = {},
     codex = null,
-    tutorial = false,
     combo = 0,
     best_combo = 0,
     combo_bonus = 0,
@@ -1675,19 +1693,7 @@ export const UniversalForge = () => {
   const anvilActions = getAnvilActions(minigame);
   const anvilSequence = getAnvilSequence(minigame);
   const canStart = canStartRecipe(selectedRecipe, phase);
-  const ingotCount = ingots.length;
   const selectedRequirements = getRecipeRequirements(selectedRecipe);
-  const missingRequirements = useMemo(
-    () => selectedRequirements.filter((requirement: any) => requirement.missing),
-    [selectedRequirements],
-  );
-  const { text: guideText, ready: guideReady } = getForgeGuide(
-    phase,
-    ingotCount,
-    selectedRecipe,
-    missingRequirements,
-    canStart,
-  );
   const heldLabel = getHeldLabel(held);
   const upgradeLabel = getUpgradeLabel(upgrades);
   const qualityStars = getQualityStars(last_product);
@@ -1719,12 +1725,13 @@ export const UniversalForge = () => {
   return (
     <Window width={1200} height={760} theme="ntos">
       <Window.Content fitted scrollable={false}>
-        <div className={getRootClass(striking, held)}>
+        <div className={getRootClass(striking)}>
           <MemoForgeHeader
             skill={skill}
             qualityCapName={quality_cap_name}
             materialTitle={materialTitle}
             loadedMaterial={loaded_material}
+            loadedIngotCount={ingots.length}
             mixed={mixed}
             hasMaterialInfo={!!material_info}
             materialDamage={material_info?.damage}
@@ -1737,13 +1744,6 @@ export const UniversalForge = () => {
             onMouseDown={beginWindowDrag}
             onClose={closeForge}
           />
-
-          {!!tutorial && (
-            <div className={`ForgeWorkbench__guide ${guideReady ? 'is-ready' : ''}`}>
-              {guideText}
-            </div>
-          )}
-
           <main className="ForgeWorkbench__layout">
             <section className="ForgeWorkbench__stage">
               <div className="ForgeWorkbench__canvas">
@@ -1753,29 +1753,17 @@ export const UniversalForge = () => {
                   striking={striking}
                   stage={getPressStage(minigame, assembly, quench)}
                   hasMiss={hasAnvilMiss(minigame)}
+                  ingots={ingots}
+                  progress={data.progress || 0}
+                  minigame={minigame}
+                  assembly={assembly}
+                  quench={quench}
+                  targetPart={targetPart}
+                  selectedRecipe={selectedRecipe}
+                  loadedMaterial={loaded_material}
                 />
+                <LoadedIngots ingots={ingots} />
                 <div className={`ForgeWorkbench__impact ${striking ? 'is-active' : ''}`} />
-
-                <button
-                  type="button"
-                  className="ForgeWorkbench__zone ForgeWorkbench__zone--tray"
-                  title="Лоток: только выплавленные слитки"
-                  onClick={loadIngot}
-                  disabled={phase !== 'idle'}>
-                  <span>ЛОТОК</span>
-                  <small>положить заготовку</small>
-                </button>
-                <button
-                  type="button"
-                  className="ForgeWorkbench__zone ForgeWorkbench__zone--component"
-                  title="Детали: компоненты, ткань, реагенты и газ"
-                  onClick={loadComponent}
-                  disabled={phase !== 'idle'}>
-                  <span>ДЕТАЛИ</span>
-                  <small>загрузить компонент</small>
-                </button>
-
-                {!!ingots.length && <MemoTrayStrip ingots={ingots} />}
 
                 {!!minigame.active && (
                   <MemoAnvilHud
@@ -1841,6 +1829,9 @@ export const UniversalForge = () => {
                 phase={phase}
                 canStart={canStart}
                 primaryHint={primaryHint}
+                hasHeld={!!held}
+                onLoadIngot={loadIngot}
+                onLoadComponent={loadComponent}
                 onEject={ejectForge}
                 onStart={startForge}
               />

@@ -5,6 +5,11 @@
 		"tgui.bundle.css" = file("tgui/public/tgui.bundle.css"),
 	)
 
+/datum/asset/simple/tgui_forge
+	assets = list(
+		"forge_stage.webp" = 'tgui/packages/tgui/assets/forge_stage.webp',
+	)
+
 GLOBAL_LIST_EMPTY(tgui_lazy_assets)
 
 /datum/asset/simple/tgui_lazy
