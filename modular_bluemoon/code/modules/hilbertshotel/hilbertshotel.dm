@@ -32,6 +32,10 @@
 	light_color = "#5692d6"
 	light_range = 5
 	light_power = 3
+	/// По стандарту отключает квирк на ночное зрение
+	var/disable_night_vision = TRUE
+	/// У кого снимаем квирк ночного зрения
+	var/list/nv_blocked_mobs = list()
 
 /obj/item/hilbertshotel/ghostdojo
 	name = "Infinite Dormitories"
@@ -115,6 +119,7 @@
 	data["selected_template"] = SShilbertshotel.user_data[user.ckey]["template"]
 	data["user_donator_tier"] = SShilbertshotel.user_data[user.ckey]["donator_tier"]
 	data["user_ckey"] = user.ckey
+	data["nv_block"] = disable_night_vision
 
 
 	data["active_rooms"] = list()
@@ -232,6 +237,15 @@
 				user = istype(loc, /mob/living) ? loc : user
 			if(!promptAndCheckIn(user, user, room_number, template))
 				SShilbertshotel.user_data[user.ckey]["status"] = STATUS_IDLE
+			return TRUE
+
+		if("toggle_night_vision")
+			disable_night_vision = !disable_night_vision
+			if(!disable_night_vision)
+				for(var/mob/living/L in nv_blocked_mobs)
+					if(!QDELETED(L) && !L.has_quirk(/datum/quirk/night_vision))
+						L.add_quirk(/datum/quirk/night_vision, FALSE)
+				nv_blocked_mobs.Cut()
 			return TRUE
 
 /obj/item/hilbertshotel/proc/check_user(mob/user, pulled = FALSE)
@@ -882,6 +896,13 @@
 		if(parentSphere == H)
 			relocate(H)
 
+	//отбираение квирка внутри комнат
+	if(parentSphere?.disable_night_vision && istype(AM, /mob/living))
+		var/mob/living/L = AM
+		if(L.has_quirk(/datum/quirk/night_vision))
+			parentSphere.nv_blocked_mobs[L] = TRUE
+			L.remove_quirk(/datum/quirk/night_vision)
+
 /area/hilbertshotel/proc/relocate(obj/item/hilbertshotel/H)
 	if(prob(0.135685)) //Because screw you
 		qdel(H)
@@ -906,6 +927,12 @@
 		return
 	var/mob/M = AM
 	parentSphere?.checked_in_ckeys -= M.ckey
+	// возврат квирка тем, у кого отнимали
+	if(parentSphere?.disable_night_vision && isliving(M))
+		var/mob/living/L = M
+		if(L in parentSphere.nv_blocked_mobs)
+			parentSphere.nv_blocked_mobs -= L
+			L.add_quirk(/datum/quirk/night_vision, FALSE)
 	if(!M.mind || !reservation || !parentSphere)
 		return
 	var/area/hilbertshotel/transfer_area = parentSphere.transfer_target
