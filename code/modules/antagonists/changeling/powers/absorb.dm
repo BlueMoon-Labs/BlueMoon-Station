@@ -1,6 +1,6 @@
 /datum/action/changeling/absorbDNA
 	name = "Absorb DNA"
-	desc = "Absorb the DNA of our victim. Requires us to strangle them."
+	desc = "Поглотите ДНК жертвы. Для этого нужно её душить."
 	button_icon_state = "absorb_dna"
 	dna_cost = 0
 	req_human = TRUE
