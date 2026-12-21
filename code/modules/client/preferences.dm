@@ -665,6 +665,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_emote_sync = FALSE
 	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
 	var/character_setup_appearance_split_view = TRUE
+	var/list/rig_hardlight_layers = list()
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"

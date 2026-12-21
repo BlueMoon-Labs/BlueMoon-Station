@@ -220,6 +220,7 @@
 		"pregnancy_inflation" = "scalar",
 		"real_name" = "name",
 		"right_eye_color" = "scalar",
+		"rig_hardlight_layers" = "list",
 		"security_records" = "encoded",
 		"sexual_potency" = "scalar",
 		"shirt_color" = "scalar",
