@@ -15,6 +15,8 @@
 	if(linked_protean)
 		UnregisterSignal(linked_protean, COMSIG_PARENT_QDELETING)
 	linked_protean = human
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(mod, /obj/item/mod/control/pre_equipped/protean)
+	suit?.integrated_pda?.update_id_imprint(human?.real_name, human?.mind?.assigned_role)
 	if(human)
 		RegisterSignal(human, COMSIG_PARENT_QDELETING, PROC_REF(on_protean_deleted))
 

@@ -97,8 +97,8 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	if(effect_datum.icon) //Может накладывать любой эффект по форме спрайта
 		var/icon/alpha_mask = effect_datum.pre_build_icon
 		var/icon/M = new(alpha_mask)
-		// Never shrink the mask: PR #4605's Scale() causes incomplete projections.
-		// Preserve the original texture and animation; repeat it only for oversized sprites.
+		// Не сжимаем маску: Scale() из PR #4605 обрезает проекции.
+		// Сохраняем исходную текстуру и анимацию; повторяем маску только для крупных спрайтов.
 		var/source_width = flat_icon.Width()
 		var/source_height = flat_icon.Height()
 		var/mask_width = M.Width()
@@ -110,7 +110,7 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 				for(var/y = 1, y <= source_height, y += mask_height)
 					if(x == 1 && y == 1)
 						continue
-					// OR preserves pixels already drawn in the other tiles.
+					// OR сохраняет пиксели уже заполненных участков.
 					M.Blend(tile, ICON_OR, x, y)
 		flat_icon.Blend(M, ICON_ADD)
 	return flat_icon
@@ -143,6 +143,7 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	overlay_MA.name = "[layer_name]_[accessory_overlay.icon_state]"
 	overlay_MA.hardlight_icon = accessory_overlay.icon
 	overlay_MA.hardlight_state = accessory_overlay.icon_state
+	overlay_MA.used_effect_datum = effect_datum
 
 	if(isnull(target_index))
 		target_index = (layer_name in GLOB.mutant_overlay_genital_layers) ? GENITAL_EFFECT_LAYER : BODYPART_EFFECT_LAYER
@@ -191,11 +192,14 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	add_hair_hardlight()
 	apply_overlay(BODY_HARDLIGHT_LAYER)
 
+/mob/living/carbon/human/proc/get_hardlight_hair_overlays()
+	return dna?.species?.get_hair_overlays(src, hardlight_projection = TRUE)
+
 /mob/living/carbon/human/proc/add_hair_hardlight()
 	var/list/params = get_bodypart_effect_params(HAIR_APPEARANCE)
 	if(!params)
 		return
-	for(var/mutable_appearance/hair as anything in overlays_standing[HAIR_LAYER])
+	for(var/mutable_appearance/hair as anything in get_hardlight_hair_overlays())
 		if(!hair.icon || !hair.alpha)
 			continue
 		var/mutable_appearance/base = new /mutable_appearance(hair)
@@ -244,17 +248,35 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 /mob/living/carbon/human/proc/remove_overlay_by_bodypart_key(key, need_update_body)
 	return clear_bodypart_overlays(need_update_body, key)
 
-// Sealed clothing fields use a separate channel. Existing MOD overlay APIs retain their semantics.
+/// Только визуальная проверка хвоста: открытый RIG не скрывает обычный хвост.
+/// Флаги одежды и поведение остальных костюмов не меняются.
+/mob/living/carbon/human/proc/worn_suit_hides_tail(hide_flag = HIDETAIL)
+	if(!wear_suit || !(wear_suit.flags_inv & hide_flag))
+		return FALSE
+	if(istype(wear_suit, /obj/item/clothing/suit/space/hardsuit))
+		if(wear_suit.loc != src)
+			return FALSE
+		var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in wear_suit.actions
+		if(!QDELETED(field))
+			return !!field.get_sealed_wearer()
+	return TRUE
+
+// Поля герметичной одежды используют отдельный канал; семантика MOD сохраняется.
 /mob/living/carbon/human/proc/get_bodypart_effect_params(key)
+	if(key == "tailwag")
+		key = TAIL_APPEARANCE
 	var/list/params = layers_for_apply_effect[key]
 	if(params)
 		return params
 	return rig_bodypart_effect_layers[key]
 
-/mob/living/carbon/human/proc/set_rig_hardlight(list/layers, datum/overlay_effect/effect_datum)
+/mob/living/carbon/human/proc/set_rig_hardlight(list/layers, datum/overlay_effect/effect_datum, refresh_tail = FALSE)
 	if(QDELETED(src) || QDELETED(effect_datum))
 		return
 	var/list/changed_layers = rig_bodypart_effect_layers.Copy() | layers
+	// Герметизация меняет видимость хвоста даже без выбранных проекций.
+	if(refresh_tail)
+		changed_layers |= list(TAIL_APPEARANCE)
 	rig_bodypart_effect_layers = list()
 	rig_hardlight_source = length(layers) ? effect_datum : null
 	for(var/key in layers)
@@ -262,10 +284,14 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 	if(length(changed_layers))
 		update_overlayed_parts(changed_layers)
 
-/mob/living/carbon/human/proc/clear_rig_hardlight(datum/overlay_effect/effect_datum)
+/mob/living/carbon/human/proc/clear_rig_hardlight(datum/overlay_effect/effect_datum, refresh_tail = FALSE)
 	if(!effect_datum || rig_hardlight_source != effect_datum)
+		if(refresh_tail && !QDELETED(src))
+			update_overlayed_parts(list(TAIL_APPEARANCE))
 		return
 	var/list/changed_layers = rig_bodypart_effect_layers.Copy()
+	if(refresh_tail)
+		changed_layers |= list(TAIL_APPEARANCE)
 	rig_bodypart_effect_layers = list()
 	rig_hardlight_source = null
 	if(!QDELETED(src) && length(changed_layers))

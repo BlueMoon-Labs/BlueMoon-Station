@@ -355,7 +355,7 @@
 
 			message_admins("[ADMIN_LOOKUPFLW(usr)] toggled Syndicate Displays")
 			priority_announce("Синдикат берёт Космическую Станцию в свою ответственность.", null, 'sound/machines/AISyndiHack.ogg')
-			var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+			var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 			if(C)
 				C.post_status("alert", "synd")
 			for(var/mob/living/silicon/silicon as anything in GLOB.silicon_mobs)
@@ -378,7 +378,7 @@
 
 			message_admins("[ADMIN_LOOKUPFLW(usr)] toggled InteQ Displays")
 			priority_announce("InteQ открыто объявляет притязание на [station_name()].", null, 'sound/announcer/classic/_admin_war_pizdec.ogg')
-			var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+			var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 			if(C)
 				C.post_status("alert", "inteq")
 			for(var/mob/living/silicon/silicon as anything in GLOB.silicon_mobs)

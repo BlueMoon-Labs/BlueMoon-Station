@@ -36,7 +36,7 @@
 /datum/techweb_node/bepis_miscellaneous
 	id = "bepis_miscellaneous"
 	display_name = "Miscellaneous B.E.P.I.S. Technology"
-	description = "Набор брошенных технологий, которые могли никогда не увидеть свет."
+	description = "Набор брошенных технологий, которые могли так и не увидеть свет."
 	informing_radio_channels = list(RADIO_CHANNEL_SERVICE, RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("base")
 	design_ids = list("rolling_table","mauna_mug")

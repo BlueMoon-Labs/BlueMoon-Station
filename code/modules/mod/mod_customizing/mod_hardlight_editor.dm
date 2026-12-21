@@ -117,6 +117,7 @@
 	var/matrix/body_transform
 	var/list/base_overlays
 	var/list/sources
+	var/list/source_positions
 	var/list/styles = list()
 	var/current_effect
 	var/current_color
@@ -128,6 +129,7 @@
 	body_transform = null
 	base_overlays = null
 	sources = null
+	source_positions = null
 	styles = null
 	QDEL_NULL(background)
 	return ..()
@@ -149,17 +151,22 @@
 	body_transform = matrix(human.transform)
 	body.pixel_x = 0
 	body.pixel_y = 0
-	base_overlays = human.get_overlays_copy(list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
+	// Сохраняем порядок всех слоёв, заменяем только проекции этого источника.
+	base_overlays = human.get_overlays_copy()
 	sources = list()
-	for(var/layer in list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
-		for(var/mutable_appearance/projection as anything in human.overlays_standing[layer])
-			var/mutable_appearance/copy = new()
-			copy.appearance = projection.appearance
-			copy.name = projection.name
-			copy.hardlight_icon = projection.hardlight_icon
-			copy.hardlight_state = projection.hardlight_state
-			sources += copy
-	body.overlays = base_overlays + sources
+	source_positions = list()
+	for(var/index in 1 to length(base_overlays))
+		var/mutable_appearance/projection = base_overlays[index]
+		if(!istype(projection) || projection.used_effect_datum != effect || !projection.hardlight_icon)
+			continue
+		var/mutable_appearance/copy = new()
+		copy.appearance = projection.appearance
+		copy.name = projection.name
+		copy.hardlight_icon = projection.hardlight_icon
+		copy.hardlight_state = projection.hardlight_state
+		sources += copy
+		source_positions += index
+	body.overlays = base_overlays
 	current_effect = effect.type
 	current_color = effect.color
 	shown_offset = PLANE_TO_OFFSET(human.plane)
@@ -183,13 +190,14 @@
 		if(!style)
 			style = build_style(human, effect_type)
 			styles["[effect_type]"] = style
-		var/list/colored = list()
-		for(var/mutable_appearance/layer as anything in style)
+		var/list/colored = base_overlays.Copy()
+		for(var/index in 1 to length(style))
+			var/mutable_appearance/layer = style[index]
 			var/mutable_appearance/copy = new()
 			copy.appearance = layer.appearance
 			copy.color = new_color
-			colored += copy
-		body.overlays = base_overlays + colored
+			colored[source_positions[index]] = copy
+		body.overlays = colored
 		current_effect = effect_type
 		current_color = new_color
 	body_transform = matrix(human.transform)

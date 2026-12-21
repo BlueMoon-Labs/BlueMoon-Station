@@ -165,7 +165,7 @@
 /datum/gear/donator/bm/oni_mask
 	name = "Tactical Gasmask"
 	slot = ITEM_SLOT_MASK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version
+	path = /obj/item/clothing/mask/gas/catcrin_version
 	ckeywhitelist = list("oni3288", "smileycom", "shizalrp", "lindaastereih", "silverfoxpaws")
 
 /datum/gear/donator/bm/blackcool_mask
@@ -896,7 +896,7 @@
 /datum/gear/donator/bm/mihana_mask
 	name = "Andromeda mask"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
+	path = /obj/item/clothing/mask/gas/catcrin_version/mihana_mask
 	ckeywhitelist = list("mihana964", "wangig", "devildeadspace")
 
 /datum/gear/donator/bm/tagilla_modkit
@@ -2160,19 +2160,6 @@
 	ckeywhitelist = list("freakowo")
 	handle_post_equip = TRUE
 
-// Одноразовые маяки пацифицированной фауны: существо ручное, без урона, без людей и боссов
-/datum/gear/donator/bm/fauna_space_summon_beacon
-	name = "Маяк призыва: фауна космоса (одноразовый)"
-	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/choice_beacon/fauna/space
-	ckeywhitelist = list("freakowo")
-
-/datum/gear/donator/bm/fauna_lavaland_summon_beacon
-	name = "Маяк призыва: фауна Лавленда (одноразовый)"
-	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/choice_beacon/fauna/lavaland
-	ckeywhitelist = list("freakowo")
-
 /datum/gear/donator/bm/fire_blossom
 	name = "Fire blossom"
 	slot = ITEM_SLOT_HEAD
@@ -2206,7 +2193,7 @@
 /datum/gear/donator/bm/winter_mask
 	name = "Ami's Winter Mask"
 	slot = ITEM_SLOT_MASK
-	path = /obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
+	path = /obj/item/clothing/mask/gas/catcrin_version/winter_mask
 	ckeywhitelist = list("lindaastereih")
 
 /datum/gear/donator/bm/p226_syndicate
@@ -2937,6 +2924,13 @@
 	path = /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit
 	ckeywhitelist = list("enc1:hOb3RsHgmc5BCvfEIs_Lltfk4IMcg2UV_gbI_llmb30bu8LDaN5PAA", "enc1:4ZimowauEMt4fry0C58_FvmBp1d2dO61nixPX6AWVsZr4gNz", "enc1:TrveA1jmuZz1TO5jqQyYjmA4nlhd0hX9zDJoqny9AiOGvps")
 
+/datum/gear/donator/bm/light_cycle
+	name = "Light Cycle Baton"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/light_cycle_baton
+	donator_group_id = DONATOR_GROUP_TIER_2 // Только для спонсоров
+	ckeywhitelist = list("enc1:kAl8a4ftJh113C1FBEoCDqRDvTf12MQ6_1x-7ey3hfHUNQOyvTPrEQ", "enc1:R5YDRQSJ365hYAH3cdRjsNNwAvEn1ZyYW8N_ZvHeNJ_puMgr", "enc1:K0nUEcN3tZI2dT4myGI6dIZH8B-zk6rYDnR4Hm7RmYELjxA")
+
 /datum/gear/donator/bm/cybersun_officer_cloak
 	name = "Cybersun Officer Cloak"
 	slot = ITEM_SLOT_NECK
@@ -2959,6 +2953,6 @@
 /datum/gear/donator/bm/electric_whip
 	name = "electric whip"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/bdsm_whip/electric
-	ckeywhitelist = list("shizalrp", "avencores")
+	path = /obj/item/modkit/electric_whip
+	ckeywhitelist = list("shizalrp", "avencores", "krasler101", "ingvar3312")
 	donator_group_id = null

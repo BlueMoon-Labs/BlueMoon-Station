@@ -729,8 +729,11 @@ There are several things that need to be remembered:
 			else if(dna.species.mutant_bodyparts["snout"] && dna.features["snout"] != "None" && dna.features["mam_snouts"] != "Vox")
 				muzzled = TRUE
 			if(muzzled && H.mutantrace_variation & STYLE_MUZZLE && !(H.mutantrace_variation & STYLE_NO_ANTHRO_ICON))
-				alt_icon = H.anthro_mob_worn_overlay || 'icons/mob/clothing/head_muzzled.dmi'
-				variation_flag |= STYLE_MUZZLE
+				var/muzzle_icon = H.anthro_mob_worn_overlay || 'icons/mob/clothing/head_muzzled.dmi'
+				// Не оставляем персонажа без головного убора, если для предмета ещё не нарисован спрайт с мордой.
+				if(icon_exists(muzzle_icon, H.icon_state))
+					alt_icon = muzzle_icon
+					variation_flag |= STYLE_MUZZLE
 
 			overlays_standing[HEAD_LAYER] = H.build_worn_icon(HEAD_LAYER, alt_icon, FALSE, NO_FEMALE_UNIFORM, H.icon_state, variation_flag, FALSE)
 			var/mutable_appearance/head_overlay = overlays_standing[HEAD_LAYER]
@@ -954,8 +957,11 @@ There are several things that need to be remembered:
 			else if(dna.species.mutant_bodyparts["snout"] && dna.features["snout"] != "None" && dna.features["mam_snouts"] != "Vox")
 				muzzled = TRUE
 			if(muzzled && M.mutantrace_variation & STYLE_MUZZLE && !(M.mutantrace_variation & STYLE_NO_ANTHRO_ICON))
-				alt_icon = M.anthro_mob_worn_overlay || 'icons/mob/clothing/mask_muzzled.dmi'
-				variation_flag |= STYLE_MUZZLE
+				var/muzzle_icon = M.anthro_mob_worn_overlay || 'icons/mob/clothing/mask_muzzled.dmi'
+				// Не оставляем персонажа без маски, если для предмета ещё не нарисован спрайт с мордой.
+				if(icon_exists(muzzle_icon, M.icon_state))
+					alt_icon = muzzle_icon
+					variation_flag |= STYLE_MUZZLE
 
 			var/mutable_appearance/mask_overlay = M.build_worn_icon(FACEMASK_LAYER, alt_icon, FALSE, NO_FEMALE_UNIFORM, wear_mask.icon_state, variation_flag, FALSE)
 
@@ -1181,12 +1187,14 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
 		if(vox_model != "BlueMoon")
 			. += "-vox-model=[vox_model]"
-			if(vox_model == "Paradise") // Bluemoon ADD
-				. += "-vox-tone=[resolve_vox_paradise_skin_tone(dna.features["vox_paradise_skin_tone"])]"
-		else
+		if(can_dye_vox_body(dna.species, vox_model))
 			var/vox_dye = get_vox_body_dye(dna.features) // Bluemoon ADD
 			if(vox_dye)
 				. += "-vox-dye=[vox_dye]"
+			if(can_dye_vox_limbs(dna.species, vox_model))
+				var/vox_limb_dye = get_vox_limb_dye(dna.features)
+				if(vox_limb_dye)
+					. += "-vox-limb-dye=[vox_limb_dye]"
 	if(arms_bound_behind_back)
 		. += "-arms-bound"
 	if(plane_offset)

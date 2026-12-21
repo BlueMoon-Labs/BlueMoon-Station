@@ -849,6 +849,8 @@
 //ANIMAL RIDING
 
 /mob/living/simple_animal/user_buckle_mob(mob/living/M, mob/user, check_loc)
+	if(!is_tame_for_riding())
+		return FALSE
 	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
 	if(riding_datum)
 		if(user.incapacitated())
@@ -864,6 +866,8 @@
 /// Скакуном считается ручной зверь (tame: питомец, воскрешённый инжектором
 /// Лазаря), а также нейтральный зверь - дикие враждебные твари сюда не попадают.
 /mob/living/simple_animal/proc/is_tame_for_riding()
+	if(stat == DEAD)
+		return FALSE
 	if(tame)
 		return TRUE
 	if(faction && ("neutral" in faction))

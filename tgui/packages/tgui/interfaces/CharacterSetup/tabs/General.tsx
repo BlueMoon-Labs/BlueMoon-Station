@@ -41,7 +41,7 @@ interface GeneralData {
   bloodColor: string;
   bloodType: string;
   canSelectBloodType: boolean;
-  // Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+  // Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
   // hardsuitWithTail: boolean;
   secDept: string;
   aiCoreDisplay: string;
@@ -269,7 +269,7 @@ export const GeneralTab = () => {
               action="set_blood_color"
             />
           )}
-          {/* Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+          {/* Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
           <ToggleRow
             label="Скафандры имеют хвост"
             tooltip="Хвост остаётся виден поверх надетого скафандра."

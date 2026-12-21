@@ -39,7 +39,7 @@
 
 /datum/round_event/faulty_lighting/start()
 	var/list/obj/machinery/light/candidates = list()
-	for(var/obj/machinery/light/fixture in GLOB.machines)
+	for(var/obj/machinery/light/fixture as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		var/turf/fixture_turf = get_turf(fixture)
 		if(!fixture_turf || !is_station_level(fixture_turf.z))
 			continue
@@ -81,7 +81,7 @@
 /datum/round_event/faulty_lighting/area_wide/start()
 	// Один проход по машинам: лампы раскладываются по зонам, зоны без живого освещения не годятся.
 	var/list/lights_by_area = list()
-	for(var/obj/machinery/light/fixture in GLOB.machines)
+	for(var/obj/machinery/light/fixture as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		if(!fixture.on)
 			continue
 		var/turf/fixture_turf = get_turf(fixture)

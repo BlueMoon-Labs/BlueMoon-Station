@@ -733,7 +733,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	H.apply_overlay(HAIR_LAYER)
 
 /// The editor requests the selected, unpainted layers from the same renderer used in the world.
-/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE)
+/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE, hardlight_projection = FALSE)
 	var/obj/item/bodypart/head/HD = H.get_bodypart(BODY_ZONE_HEAD)
 	if(!HD) //Decapitated
 		return
@@ -768,7 +768,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEFACIALHAIR)
 			facialhair_hidden = TRUE
 
-	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix))
+	// Скрытые волосы строим отдельно для проекции, не меняя флаги одежды.
+	if(hardlight_projection && facialhair_hidden)
+		dynamic_fhair_suffix = ""
+	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix || hardlight_projection))
 		S = GLOB.facial_hair_styles_list[H.facial_hair_style]
 		if(S && facial_hair_matches_species(H.facial_hair_style, id)) // Bluemoon EDIT
 			//List of all valid dynamic_fhair_suffixes
@@ -831,13 +834,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEHAIR)
 			hair_hidden = TRUE
 
-	if(!hair_hidden || dynamic_hair_suffix)
+	if(hardlight_projection && hair_hidden)
+		dynamic_hair_suffix = ""
+	if(!hair_hidden || dynamic_hair_suffix || hardlight_projection)
 		var/mutable_appearance/hair_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		hair_overlay.category = "HEAD"
 		var/mutable_appearance/gradient_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		gradient_overlay.category = "HEAD"
-		if(!hair_hidden && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) //Applies the debrained overlay if there is no brain (ignore if they are dullahan)
-			if(!(NOBLOOD in species_traits))
+		if((!hair_hidden || hardlight_projection) && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) // Без мозга в обычном рендере показываем соответствующий спрайт.
+			if(!hardlight_projection && !(NOBLOOD in species_traits))
 				hair_overlay.icon = 'icons/mob/human_parts.dmi'
 				hair_overlay.icon_state = "debrained"
 
@@ -908,7 +913,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 									temp = note_icon_alloc_failure("градиент волос [gradient.icon_state] поверх [hair_state]", icon_error)
 							gradient_overlay.icon = temp
 							gradient_overlay.color = "#" + grad_color
-						else if(!editable)
+						else if(!editable && !hardlight_projection)
 							grad_style = null
 							H.grad_style = null
 
@@ -966,64 +971,72 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			standing += lip_overlay
 
 		// eyes
-		if(!(NOEYES in species_traits))
-			var/obj/item/organ/eyes/eyes_organ = H.getorganslot(ORGAN_SLOT_EYES)
-			var/has_eyes = eyes_organ || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
-			if(!has_eyes)
+		// У видов с NOEYES глаза нарисованы прямо в спрайте головы, но веки для моргания всё равно нужны.
+		var/hide_eye_overlay = (NOEYES in species_traits)
+		var/obj/item/organ/eyes/eyes_organ = H.getorganslot(ORGAN_SLOT_EYES)
+		var/has_eyes = eyes_organ || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
+		if(!has_eyes)
+			if(!hide_eye_overlay)
 				standing += mutable_appearance('icons/mob/eyes.dmi', "eyes_missing", -BODY_LAYER)
+		else
+			var/left_state = DEFAULT_LEFT_EYE_STATE
+			var/right_state = DEFAULT_RIGHT_EYE_STATE
+			if(eye_type in GLOB.eye_types)
+				left_state = "[eye_type]_left_eye"
+				right_state = "[eye_type]_right_eye"
+			/*BLUEMOON REMOVAL START - EYES
+			var/mutable_appearance/left_eye = mutable_appearance('icons/mob/eyes.dmi', left_state, -BODY_LAYER)
+			var/mutable_appearance/right_eye = mutable_appearance('icons/mob/eyes.dmi', right_state, -BODY_LAYER)
+			BLUEMOON REMOVAL END - EYES*/
+			//BLUEMON ADD - EYES. Это грубый костыль, чтобы не нужно было изменять оригинальный dmi файл
+			var/eye_icon = 'modular_bluemoon/icons/mob/eyes.dmi' // Bluemoon EDIT
+			if(eye_type == "vox") // Bluemoon ADD: Donor eye sockets use their own positions; the colors remain editable.
+				eye_icon = get_vox_body_model_eye_icon(H, HD) || eye_icon
+			var/mutable_appearance/left_eye = mutable_appearance(eye_icon, left_state, -BODY_LAYER)
+			var/mutable_appearance/right_eye = mutable_appearance(eye_icon, right_state, -BODY_LAYER)
+			//BLUEMON END - EYES. Туда скопированы оригинальные глаза. Если сплюрт добавит новые, нужно добавить их и сюда.
+			//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
+			left_eye.category = "HEAD"
+			right_eye.category = "HEAD"
+			var/eyelid_color = eyes_organ?.eyelid_color
+			if(length(eyelid_color))
+				eyelid_color = "#[eyelid_color]"
 			else
-				var/left_state = DEFAULT_LEFT_EYE_STATE
-				var/right_state = DEFAULT_RIGHT_EYE_STATE
-				if(eye_type in GLOB.eye_types)
-					left_state = "[eye_type]_left_eye"
-					right_state = "[eye_type]_right_eye"
-				/*BLUEMOON REMOVAL START - EYES
-				var/mutable_appearance/left_eye = mutable_appearance('icons/mob/eyes.dmi', left_state, -BODY_LAYER)
-				var/mutable_appearance/right_eye = mutable_appearance('icons/mob/eyes.dmi', right_state, -BODY_LAYER)
-				BLUEMOON REMOVAL END - EYES*/
-				//BLUEMON ADD - EYES. Это грубый костыль, чтобы не нужно было изменять оригинальный dmi файл
-				var/eye_icon = 'modular_bluemoon/icons/mob/eyes.dmi' // Bluemoon EDIT
-				if(eye_type == "vox") // Bluemoon ADD: Donor eye sockets use their own positions; the colors remain editable.
-					eye_icon = get_vox_body_model_eye_icon(H, HD) || eye_icon
-				var/mutable_appearance/left_eye = mutable_appearance(eye_icon, left_state, -BODY_LAYER)
-				var/mutable_appearance/right_eye = mutable_appearance(eye_icon, right_state, -BODY_LAYER)
-				//BLUEMON END - EYES. Туда скопированы оригинальные глаза. Если сплюрт добавит новые, нужно добавить их и сюда.
-				//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
-				left_eye.category = "HEAD"
-				right_eye.category = "HEAD"
-				var/eyelid_color = eyes_organ?.eyelid_color
-				if(length(eyelid_color))
-					eyelid_color = "#[eyelid_color]"
-				else
-					eyelid_color = HD.get_eyelid_color()
-				// Глаза закрыты, когда носитель без сознания или мёртв.
-				var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && !IS_ROBOTIC_ORGAN(eyes_organ) && H.stat >= UNCONSCIOUS
-				if(eyes_closed)
-					// Затемнённый цвет кожи читается как опущенное веко.
-					var/list/closed_color = rgb2num(eyelid_color)
-					left_eye.color = rgb(closed_color[1] * 0.85, closed_color[2] * 0.85, closed_color[3] * 0.85)
-					right_eye.color = left_eye.color
-				else if((EYECOLOR in species_traits) && has_eyes)
-					left_eye.color = "#[H.left_eye_color]"
-					right_eye.color = "#[H.right_eye_color]"
-				if(OFFSET_EYES in offset_features)
-					left_eye.pixel_x += offset_features[OFFSET_EYES][1]
-					left_eye.pixel_y += offset_features[OFFSET_EYES][2]
-					right_eye.pixel_x += offset_features[OFFSET_EYES][1]
-					right_eye.pixel_y += offset_features[OFFSET_EYES][2]
+				eyelid_color = HD.get_eyelid_color()
+			if(!length(eyelid_color))
+				// У синтетиков и видов без тона кожи цвет век всё равно нужен, иначе моргание молча отключается.
+				eyelid_color = SKINTONE2HEX(H.skin_tone)
+			if(!length(eyelid_color))
+				eyelid_color = "#ffffff"
+			// Глаза закрыты, когда носитель без сознания или мёртв.
+			var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && H.stat >= UNCONSCIOUS
+			if(eyes_closed)
+				// Затемнённый цвет кожи читается как опущенное веко.
+				var/list/closed_color = rgb2num(eyelid_color)
+				left_eye.color = rgb(closed_color[1] * 0.85, closed_color[2] * 0.85, closed_color[3] * 0.85)
+				right_eye.color = left_eye.color
+			else if((EYECOLOR in species_traits) && has_eyes)
+				left_eye.color = "#[H.left_eye_color]"
+				right_eye.color = "#[H.right_eye_color]"
+			if(OFFSET_EYES in offset_features)
+				left_eye.pixel_x += offset_features[OFFSET_EYES][1]
+				left_eye.pixel_y += offset_features[OFFSET_EYES][2]
+				right_eye.pixel_x += offset_features[OFFSET_EYES][1]
+				right_eye.pixel_y += offset_features[OFFSET_EYES][2]
+			if(!hide_eye_overlay)
 				standing += left_eye
 				standing += right_eye
-				if(eyes_organ && !eyes_closed)
-					var/list/eyelids = eyes_organ.get_eyelid_overlays(H, left_eye, right_eye, eyelid_color)
-					if(LAZYLEN(eyelids))
-						standing += eyelids
-				else if(eyes_organ)
-					eyes_organ.stop_blinking()
-				// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
-				// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
-				if(!eyes_closed && has_emissive_part(H.dna?.features, "eyes"))
-					standing += emissive_copy(left_eye, offset_spokesman = H)
-					standing += emissive_copy(right_eye, offset_spokesman = H)
+			if(eyes_organ && !eyes_closed)
+				var/list/eyelids = eyes_organ.get_eyelid_overlays(H, left_eye, right_eye, eyelid_color)
+				if(LAZYLEN(eyelids))
+					standing += eyelids
+			else if(eyes_organ)
+				eyes_organ.stop_blinking()
+			// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
+			// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
+			if(!hide_eye_overlay && !eyes_closed && has_emissive_part(H.dna?.features, "eyes"))
+				standing += emissive_copy(left_eye, offset_spokesman = H)
+				standing += emissive_copy(right_eye, offset_spokesman = H)
 
 	if(H.nail_style && H.get_num_arms(FALSE))
 		var/mutable_appearance/nail_overlay = mutable_appearance('modular_splurt/icons/mobs/nails.dmi', "nails", -NAIL_POLISH_LAYER)
@@ -1149,7 +1162,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/tertiary_string = advanced_color_system ? "[mutant_string]_tertiary" : "mcolor3"
 			//failsafe: if there's no value for any of these, set it to white
 			if(!H.dna.features[primary_string])
-				H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
+				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют отдельный цвет хвоста.
+					H.dna.features[primary_string] = get_vox_tail_color(H.dna.features, FALSE)
+				else
+					H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
 			if(!H.dna.features[secondary_string])
 				H.dna.features[secondary_string] = advanced_color_system ? H.dna.features["mcolor2"] : "FFFFFF"
 			if(!H.dna.features[tertiary_string])
@@ -1163,6 +1179,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						if(MUTCOLORS)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
+							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют свой цвет, независимый от красителя тела.
+								accessory_overlay.color = "#[get_vox_tail_color(H.dna.features, advanced_color_system)]"
 							else
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 						if(MUTCOLORS2)
@@ -1407,7 +1425,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	return
 
 /datum/species/proc/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE, clothing_check = FALSE, list/return_warning)
-	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && isrobotic(H) && !H.synth_outfit_equipping)
+	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && (isrobotic(H) || H.synth_radio) && !H.synth_outfit_equipping)
 		if(return_warning)
 			return_warning[1] = span_warning("Синтетики используют встроенную радиосистему, гарнитура им не нужна.")
 		return FALSE

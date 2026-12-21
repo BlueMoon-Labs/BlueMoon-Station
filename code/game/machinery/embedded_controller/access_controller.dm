@@ -52,11 +52,11 @@
 	var/busy
 
 /obj/machinery/doorButtons/access_button/findObjsByTag()
-	for(var/obj/machinery/doorButtons/airlock_controller/A in GLOB.machines)
+	for(var/obj/machinery/doorButtons/airlock_controller/A as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/doorButtons/airlock_controller))
 		if(A.idSelf == idSelf)
 			controller = A
 			break
-	for(var/obj/machinery/door/airlock/I in GLOB.machines)
+	for(var/obj/machinery/door/airlock/I as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/airlock))
 		if(I.id_tag == idDoor)
 			door = I
 			break
@@ -124,7 +124,7 @@
 		exteriorAirlock = null
 
 /obj/machinery/doorButtons/airlock_controller/Destroy()
-	for(var/obj/machinery/doorButtons/access_button/A in GLOB.machines)
+	for(var/obj/machinery/doorButtons/access_button/A as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/doorButtons/access_button))
 		if(A.controller == src)
 			A.controller = null
 	return ..()
@@ -245,7 +245,7 @@
 	update_icon()
 
 /obj/machinery/doorButtons/airlock_controller/findObjsByTag()
-	for(var/obj/machinery/door/airlock/A in GLOB.machines)
+	for(var/obj/machinery/door/airlock/A as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/airlock))
 		if(A.id_tag == idInterior)
 			interiorAirlock = A
 		else if(A.id_tag == idExterior)

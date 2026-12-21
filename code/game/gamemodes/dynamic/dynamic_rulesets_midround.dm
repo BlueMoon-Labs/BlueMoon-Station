@@ -1184,7 +1184,7 @@
 /datum/dynamic_ruleset/midround/from_ghosts/terror_spiders/execute()
 	spider_type = rand(1,4)
 	required_candidates = spider_types[spider_type]
-	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
 		if(QDELETED(temp_vent))
 			continue
 		if(is_station_level(temp_vent.loc.z) && !temp_vent.welded)

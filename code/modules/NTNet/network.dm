@@ -251,6 +251,6 @@
 	network_id = "SS13-NTNET"
 
 /datum/ntnet/station/proc/register_map_supremecy()					//called at map init to make this what station networks use.
-	for(var/obj/machinery/ntnet_relay/R in GLOB.machines)
+	for(var/obj/machinery/ntnet_relay/R as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/ntnet_relay))
 		relays.Add(R)
 		R.NTNet = src

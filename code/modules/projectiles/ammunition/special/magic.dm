@@ -56,6 +56,9 @@
 /obj/item/ammo_casing/magic/nuclear
 	projectile_type = /obj/item/projectile/magic/aoe/nuclear
 
+/obj/item/ammo_casing/magic/skeleton_touch
+	projectile_type = /obj/item/projectile/magic/skeleton_touch
+
 //Spell book ammo casing
 /obj/item/ammo_casing/magic/book
 	projectile_type = /obj/item/projectile/magic/spellcard/book

@@ -927,19 +927,16 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 		return
 	. += label_appearances(icon_file, state)
 
-// Обычная надпись на игровом плане плюс её светящиеся копии. Эмиссивная копия вырезает тьму
-// и даёт блум, а копия на надсветовой плоскости рисуется настоящим цветом поверх всех объектов
-// игрового плана, поэтому надпись не гаснет в темноте и не проваливается под цветы и растения.
-// Слои копий выше блокеров головы на эмиссивном плане и свечения флоры на надсветовом.
-// Собирает все три копии надписи в цвете display_color на этаже носителя src.
+// Эмиссивная копия вырезает тьму и даёт блум, а копия на надсветовой плоскости рисуется
+// настоящим цветом поверх всех объектов игрового плана, поэтому надпись не гаснет в
+// темноте и не проваливается под цветы и растения. Обычная копия не нужна: она
+// дублировала надпись на надсветовой плоскости.
 /obj/item/clothing/head/donator/bm/npc_label_hat/proc/label_appearances(icon_file, label_state)
-	var/mutable_appearance/label = mutable_appearance(icon_file, label_state)
-	label.color = display_color
 	var/mutable_appearance/glow = emissive_appearance(icon_file, label_state, layer = EMISSIVE_LAYER, appearance_flags = PIXEL_SCALE, offset_spokesman = src)
 	var/mutable_appearance/above = mutable_appearance(icon_file, label_state, ABOVE_LIGHTING_LAYER + 0.5, ABOVE_LIGHTING_PLANE, appearance_flags = KEEP_APART | PIXEL_SCALE)
 	SET_PLANE_EXPLICIT(above, ABOVE_LIGHTING_PLANE, src)
 	above.color = display_color
-	return list(label, glow, above)
+	return list(glow, above)
 
 /obj/item/clothing/head/donator/bm/npc_label_hat/proc/update_hat_icons()
 	update_icon()

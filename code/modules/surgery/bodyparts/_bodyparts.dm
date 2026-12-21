@@ -829,8 +829,11 @@
 				var/model_icon = get_vox_body_model_icon(H)
 				if(model_icon)
 					base_bp_icon = model_icon
-				else if(base_bp_icon == DEFAULT_BODYPART_ICON_ORGANIC && isvox(H)) // Bluemoon ADD: Only the native BlueMoon artwork has a scale dye mask.
-					vox_body_dye = get_vox_body_dye(H.dna.features)
+				if(isvox(H) && can_dye_vox_body(H.dna.species, H.dna.features["vox_body_model"])) // Bluemoon ADD: BlueMoon и Paradise используют общий краситель чешуи.
+					if(can_dye_vox_limbs(H.dna.species, H.dna.features["vox_body_model"]) && is_vox_limb_zone(body_zone))
+						vox_body_dye = get_vox_limb_dye(H.dna.features)
+					else
+						vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)
 				color_src = mut_colors ? MUTCOLORS : ((H.dna.skin_tone_override && S.use_skintones == USE_SKINTONES_GRAYSCALE_CUSTOM) ? CUSTOM_SKINTONE : SKINTONE)

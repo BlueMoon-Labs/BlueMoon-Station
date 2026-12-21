@@ -3,12 +3,11 @@
 "aG" = (/obj/structure/flora/rock/pile,/turf/open/water/beach,/area/hilbertshotel)
 "bu" = (/obj/structure/railing/corner{color = "#683d21"},/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood{dir = 1},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "bx" = (/obj/effect/turf_decal/weather/dirt/corner{dir = 1},/obj/effect/turf_decal/weather/dirt{dir = 1},/turf/open/water/beach,/area/hilbertshotel)
-"bE" = (/obj/effect/turf_decal/weather/sand{dir = 1},/turf/open/water/beach{density = 1},/area/hilbertshotel)
 "bT" = (/obj/structure/flora/rock/jungle,/obj/effect/turf_decal/weather/dirt/corner{dir = 8},/turf/open/water/beach,/area/hilbertshotel)
 "cA" = (/obj/structure/chair/wood,/turf/open/floor/carpet/royalblack,/area/hilbertshotel)
 "cD" = (/obj/effect/turf_decal/siding/wideplating/dark{dir = 6},/obj/effect/turf_decal/siding/yellow/corner{dir = 1},/turf/open/floor/carpet/black,/area/hilbertshotel)
 "cK" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/structure/chair/sofa/right{dir = 1; color = "#20582f"},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
-"cM" = (/obj/structure/flora/rock,/obj/effect/turf_decal/weather/sand{dir = 1},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"cM" = (/turf/open/floor/plating/beach/coastline_t,/area/hilbertshotel)
 "cN" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/structure/chair/sofa/middle{dir = 1; color = "#20582f"},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 2},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "dj" = (/obj/effect/turf_decal/siding/wood/end{dir = 8},/obj/structure/railing{dir = 10; color = "#683d21"; disable_south_layer = 1},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "dv" = (/obj/effect/turf_decal/weather/dirt{dir = 10},/obj/effect/turf_decal/weather/dirt{dir = 6},/obj/structure/fans/tiny/invisible,/turf/open/lava/smooth/lava_land_surface,/area/hilbertshotel)
@@ -31,12 +30,12 @@
 "hV" = (/obj/structure/railing{dir = 1; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood/corner{dir = 8},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "is" = (/obj/effect/turf_decal/siding/wideplating/dark{dir = 5},/obj/effect/turf_decal/siding/yellow{layer = 2.03},/turf/open/floor/carpet/black,/area/hilbertshotel)
 "iC" = (/obj/effect/turf_decal/weather/dirt/corner,/turf/open/water/beach,/area/hilbertshotel)
-"iK" = (/obj/effect/turf_decal/weather/sand{dir = 5},/obj/effect/turf_decal/weather/dirt/corner{dir = 1},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"iK" = (/obj/effect/turf_decal/weather/dirt/corner{dir = 1},/turf/open/floor/plating/beach/coastline_t/sandwater_inner{dir = 1},/area/hilbertshotel)
 "iM" = (/obj/structure/railing/corner{dir = 1; color = "#683d21"; layer = 4.8; pixel_y = -3; pixel_x = -1},/turf/open/floor/plasteel/stairs/left,/area/hilbertshotel)
 "jc" = (/obj/effect/turf_decal/weather/dirt{dir = 8},/turf/closed/indestructible/sandstone{icon = 'modular_bluemoon/icons/turf/floors/beach.dmi'; icon_state = "water"; color = "DDDDDD"; name = "water"},/area/hilbertshotel)
 "jj" = (/obj/effect/turf_decal/siding/wood/corner{dir = 8},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "jn" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood{dir = 1},/obj/structure/railing{color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"jF" = (/obj/effect/turf_decal/weather/dirt{dir = 1},/obj/effect/turf_decal/weather/sand{dir = 8},/obj/effect/turf_decal/weather/dirt/corner{dir = 4; pixel_x = -26},/turf/open/water/beach,/area/hilbertshotel)
+"jF" = (/obj/effect/turf_decal/weather/dirt{dir = 1},/turf/open/floor/plating/beach/coastline_t{dir = 4},/area/hilbertshotel)
 "jY" = (/obj/effect/turf_decal/siding/dark{dir = 1},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "ki" = (/obj/effect/turf_decal/siding/dark{dir = 6},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "kn" = (/obj/structure/railing{dir = 1; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood/corner{dir = 8},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
@@ -52,24 +51,24 @@
 "nQ" = (/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "nU" = (/turf/closed/indestructible/sandstone{icon = 'modular_bluemoon/icons/turf/floors/beach.dmi'; icon_state = "water"; color = "DDDDDD"; name = "water"},/area/hilbertshotel)
 "nW" = (/obj/structure/flora/rock/pile{icon_state = "lavarocks1"},/turf/open/water/beach,/area/hilbertshotel)
-"od" = (/obj/effect/turf_decal/weather/sand/corner{dir = 8},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"od" = (/turf/open/floor/plating/beach/coastline_t{dir = 5},/area/hilbertshotel)
 "oh" = (/obj/effect/light_emitter/podbay{light_color = "#0099FF"; light_range = 5},/turf/open/floor/plating/cobblestone/alleyway,/area/hilbertshotel)
 "oS" = (/obj/structure/table/wood,/obj/item/reagent_containers/food/drinks/bottle/gin{pixel_y = 10; pixel_x = -6},/obj/effect/turf_decal/siding/thinplating/dark/end{dir = 1},/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{pixel_x = 4},/turf/open/floor/plating/cobblestone,/area/hilbertshotel)
 "pb" = (/obj/structure/chair/stool/bar/directional/west,/obj/effect/turf_decal/siding/wood{dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"pf" = (/obj/effect/turf_decal/weather/sand{dir = 10},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"pf" = (/turf/open/floor/plating/beach/coastline_t/sandwater_inner{dir = 8},/area/hilbertshotel)
 "py" = (/obj/structure/flora/rock/jungle,/turf/open/water/beach,/area/hilbertshotel)
-"pD" = (/obj/effect/turf_decal/weather/sand{dir = 6},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"pD" = (/turf/open/floor/plating/beach/coastline_t/sandwater_inner{dir = 4},/area/hilbertshotel)
 "pN" = (/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "pT" = (/turf/open/floor/catwalk_floor,/area/hilbertshotel)
 "pV" = (/obj/structure/flora/rock/pile{icon_state = "lavarocks1"},/obj/effect/turf_decal/weather/dirt{dir = 4},/turf/open/water/beach,/area/hilbertshotel)
 "qd" = (/obj/item/toy/plush{name = "3VeZd4"; icon_state = "ych"; desc = "Когда накодят нормальную воду - убрать density с тайлов."; anchored = 1},/turf/open/floor/catwalk_floor,/area/hilbertshotel)
-"qt" = (/obj/effect/turf_decal/weather/sand/corner{dir = 1},/turf/open/water/beach,/area/hilbertshotel)
+"qt" = (/obj/effect/turf_decal/weather/dirt{dir = 1},/turf/open/floor/plating/beach/coastline_t{dir = 10},/area/hilbertshotel)
 "qO" = (/obj/effect/turf_decal/siding/dark{dir = 8},/obj/effect/turf_decal/siding/wood/corner,/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "rq" = (/obj/structure/railing{dir = 6; color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood/end{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "rr" = (/obj/effect/turf_decal/weather/dirt{dir = 4},/turf/open/water/beach,/area/hilbertshotel)
 "rR" = (/obj/effect/turf_decal/weather/dirt{dir = 5},/obj/effect/turf_decal/weather/dirt{dir = 6},/obj/structure/fans/tiny/invisible,/turf/open/lava/smooth/lava_land_surface,/area/hilbertshotel)
 "sv" = (/obj/structure/flora/rock,/obj/effect/turf_decal/weather/dirt/corner,/turf/open/water/beach,/area/hilbertshotel)
-"th" = (/obj/structure/flora/rock/pile{icon_state = "lavarocks2"},/obj/effect/turf_decal/weather/sand/corner{dir = 4},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"th" = (/turf/open/floor/plating/beach/coastline_t{dir = 10},/area/hilbertshotel)
 "tl" = (/obj/effect/turf_decal/siding/dark/corner{dir = 8},/obj/effect/turf_decal/siding/wood{dir = 4},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/effect/turf_decal/siding/wood/corner,/obj/item/flashlight/flare/torch{icon_state = "torch-on"; pixel_y = 10; pixel_x = 8; dir = 8},/obj/structure/railing/corner{dir = 4; color = "#455449"; layer = 4.3; pixel_y = -25},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "to" = (/turf/closed/indestructible/rock,/area/hilbertshotel)
 "tp" = (/obj/item/reagent_containers/food/snacks/grown/coconut{icon_state = "coconut_chopped_straw"},/turf/open/floor/plating/beach/sand,/area/hilbertshotel)
@@ -77,7 +76,6 @@
 "uT" = (/turf/open/floor/wood/wood_11,/area/hilbertshotel)
 "uY" = (/obj/structure/flora/rock,/turf/open/water/beach,/area/hilbertshotel)
 "vN" = (/obj/effect/turf_decal/siding/wood{dir = 10},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/structure/railing{dir = 10; color = "#683d21"; disable_south_layer = 1},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"vO" = (/turf/open/water/beach{density = 1},/area/hilbertshotel)
 "vZ" = (/obj/machinery/telecomms/relay/preset/auto,/turf/open/floor/catwalk_floor,/area/hilbertshotel)
 "wk" = (/obj/effect/turf_decal/weather/dirt{dir = 9},/turf/open/water/beach,/area/hilbertshotel)
 "ws" = (/obj/effect/turf_decal/weather/dirt{dir = 9},/obj/effect/turf_decal/weather/dirt/corner,/obj/structure/fans/tiny/invisible,/turf/open/lava/smooth/lava_land_surface,/area/hilbertshotel)
@@ -90,7 +88,7 @@
 "xS" = (/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/structure/railing/corner{dir = 8; color = "#683d21"},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_11,/area/hilbertshotel)
 "yC" = (/obj/structure/fluff/beach_umbrella/syndi{pixel_y = 7; pixel_x = 9},/obj/item/reagent_containers/rag/towel{icon_state = "towel_flat"; layer = 2.8; anchored = 1},/turf/open/floor/plating/beach/sand,/area/hilbertshotel)
 "zg" = (/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/structure/railing/corner{dir = 1; color = "#683d21"; layer = 4.8},/obj/effect/turf_decal/siding/wood{dir = 6},/obj/structure/railing/corner{dir = 4; color = "#455449"; layer = 4.3; pixel_y = -25},/obj/item/flashlight/flare/torch{icon_state = "torch-on"; pixel_y = 10; pixel_x = 8; dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
-"zh" = (/obj/effect/turf_decal/weather/sand{dir = 5},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"zh" = (/turf/open/floor/plating/beach/coastline_t/sandwater_inner{dir = 1},/area/hilbertshotel)
 "zn" = (/obj/structure/flora/rock,/obj/effect/turf_decal/weather/dirt{dir = 4},/turf/open/water/beach,/area/hilbertshotel)
 "zq" = (/obj/effect/turf_decal/siding/wideplating/dark/corner,/obj/effect/turf_decal/siding/yellow{dir = 8},/obj/effect/turf_decal/siding/yellow/corner{dir = 4},/turf/open/floor/carpet/black,/area/hilbertshotel)
 "zy" = (/obj/structure/window{dir = 4},/obj/structure/window{dir = 1},/obj/structure/window{dir = 8},/obj/effect/turf_decal/siding/dark/corner{dir = 4},/obj/structure/flora/junglebush/large{pixel_y = -10},/turf/open/floor/grass,/area/hilbertshotel)
@@ -127,9 +125,9 @@
 "Fv" = (/obj/structure/railing{dir = 9; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 9},/obj/effect/turf_decal/siding/wood/corner,/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "Fw" = (/obj/structure/railing/corner{dir = 8; color = "#683d21"},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/effect/turf_decal/siding/wood{dir = 5},/obj/structure/railing/corner{dir = 4; color = "#455449"; layer = 4.3; pixel_y = -25},/obj/item/flashlight/flare/torch{icon_state = "torch-on"; pixel_y = 10; pixel_x = 8; dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/turf/open/floor/wood/wood_11,/area/hilbertshotel)
 "FQ" = (/obj/structure/railing{dir = 4; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"FU" = (/obj/effect/turf_decal/weather/sand/corner{dir = 1},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"FU" = (/turf/open/floor/plating/beach/coastline_t{dir = 6},/area/hilbertshotel)
 "Gm" = (/obj/structure/falsewall/wood,/turf/open/floor/wood/wood_large,/area/hilbertshotel)
-"Gn" = (/obj/effect/turf_decal/weather/sand{dir = 4},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"Gn" = (/turf/open/floor/plating/beach/coastline_t{dir = 8},/area/hilbertshotel)
 "GE" = (/obj/structure/railing{dir = 8; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 8},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "GI" = (/obj/effect/turf_decal/siding/wideplating/dark{dir = 6},/obj/effect/turf_decal/siding/yellow{dir = 1; layer = 2.03},/turf/open/floor/carpet/black,/area/hilbertshotel)
 "GM" = (/turf/closed/indestructible/wood,/area/hilbertshotel)
@@ -137,7 +135,7 @@
 "Hq" = (/obj/structure/railing/corner{dir = 8; color = "#683d21"},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/effect/turf_decal/siding/wood{dir = 1},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "HB" = (/obj/structure/flora/rock,/obj/effect/turf_decal/weather/dirt{dir = 1},/turf/open/water/beach,/area/hilbertshotel)
 "HQ" = (/obj/structure/railing{dir = 1; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 6},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
-"HV" = (/obj/effect/turf_decal/weather/sand{dir = 8},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"HV" = (/turf/open/floor/plating/beach/coastline_t{dir = 4},/area/hilbertshotel)
 "Ic" = (/obj/effect/turf_decal/siding/wideplating/dark,/obj/effect/turf_decal/siding/yellow{dir = 1},/turf/open/floor/carpet/black,/area/hilbertshotel)
 "Id" = (/obj/item/fishing_lure/lucky_coin{pixel_x = 13; pixel_y = 5; anchored = 1},/obj/structure/decorative/fluff{icon_state = "coin_heads"; icon = 'icons/obj/economy.dmi'; name = "coin"; desc = "Shiny!"; pixel_x = 3; anchored = 1; color = "#edbf4a"; pixel_y = -9},/obj/structure/decorative/fluff{icon_state = "coin_heads"; icon = 'icons/obj/economy.dmi'; name = "coin"; desc = "Shiny!"; pixel_x = -34; anchored = 1; color = "#edbf4a"; pixel_y = 9},/obj/effect/turf_decal/weather/dirt{dir = 5},/obj/effect/turf_decal/weather/dirt{dir = 6},/obj/structure/fans/tiny/invisible,/turf/open/floor/plating/asteroid/basalt/lava,/area/hilbertshotel)
 "Il" = (/obj/effect/turf_decal/weather/dirt,/turf/open/water/beach,/area/hilbertshotel)
@@ -146,7 +144,6 @@
 "IJ" = (/obj/effect/turf_decal/siding/dark{dir = 10},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "IP" = (/obj/structure/flora/rock/pile{icon_state = "lavarocks2"},/turf/open/water/beach,/area/hilbertshotel)
 "IQ" = (/obj/structure/railing/corner{dir = 4; color = "#683d21"; layer = 4.8},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"Jd" = (/obj/structure/flora/rock,/obj/effect/turf_decal/weather/dirt/corner{dir = 8},/turf/open/water/beach,/area/hilbertshotel)
 "Ko" = (/obj/structure/table/wood,/obj/effect/turf_decal/siding/thinplating/dark/end,/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{pixel_y = 9; pixel_x = 8},/turf/open/floor/plating/cobblestone,/area/hilbertshotel)
 "KE" = (/obj/structure/railing{dir = 4; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 4},/obj/effect/turf_decal/siding/wood{dir = 1},/obj/structure/fermenting_barrel{layer = 4.67; pixel_y = -11; pixel_x = -4},/obj/structure/fermenting_barrel{layer = 4.66; pixel_y = 2; pixel_x = 2},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "LY" = (/obj/effect/turf_decal/siding/wood/end{dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/effect/turf_decal/siding/wood/corner,/obj/machinery/vending/kink{density = 0; pixel_y = -32},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
@@ -178,10 +175,10 @@
 "QF" = (/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "QH" = (/obj/structure/railing{dir = 8; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 8},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
 "QL" = (/obj/structure/railing{dir = 1; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 1},/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood/corner,/obj/effect/turf_decal/siding/wood/corner{dir = 8},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"QU" = (/obj/effect/turf_decal/weather/sand,/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"QU" = (/turf/open/floor/plating/beach/coastline_t{dir = 1},/area/hilbertshotel)
 "Ry" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood{dir = 1},/obj/structure/railing{color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_10,/area/hilbertshotel)
 "SB" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood{dir = 1},/obj/structure/railing{color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_large,/area/hilbertshotel)
-"ST" = (/obj/effect/turf_decal/weather/sand{dir = 9},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"ST" = (/turf/open/floor/plating/beach/coastline_t/sandwater_inner,/area/hilbertshotel)
 "Ta" = (/obj/effect/turf_decal/siding/wood/corner,/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 6},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
 "Tb" = (/obj/effect/turf_decal/weather/dirt{dir = 5},/obj/effect/turf_decal/weather/dirt/corner{dir = 8},/obj/structure/fans/tiny/invisible,/turf/open/lava/smooth/lava_land_surface,/area/hilbertshotel)
 "Tg" = (/obj/effect/turf_decal/weather/dirt/corner{dir = 8},/turf/open/water/beach,/area/hilbertshotel)
@@ -195,14 +192,14 @@
 "WE" = (/obj/structure/railing{dir = 9; color = "#683d21"},/obj/effect/turf_decal/siding/wood{dir = 9},/obj/effect/turf_decal/siding/wood/corner,/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 6},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "WM" = (/obj/item/wallframe/fish{pixel_x = -32},/obj/item/fish/jumpercable{pixel_x = -32; anchored = 1; layer = 3.1},/obj/effect/turf_decal/siding/wood{dir = 9},/obj/effect/turf_decal/siding/wood/corner{dir = 8},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/machinery/jukebox{req_one_access = null},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "WZ" = (/obj/item/katana/goldbrand{anchored = 1},/obj/structure/decorative/fluff{icon_state = "coin_heads"; icon = 'icons/obj/economy.dmi'; name = "coin"; desc = "Shiny!"; pixel_x = 24; anchored = 1; color = "#edbf4a"; pixel_y = 1},/obj/effect/turf_decal/weather/dirt{dir = 9},/obj/effect/turf_decal/weather/dirt/corner,/obj/structure/decorative/fluff{icon_state = "coin_heads"; icon = 'icons/obj/economy.dmi'; name = "coin"; desc = "Shiny!"; pixel_x = 11; anchored = 1; color = "#edbf4a"; pixel_y = -6},/obj/structure/fans/tiny/invisible,/turf/open/floor/plating/asteroid/basalt/lava,/area/hilbertshotel)
-"Xr" = (/obj/effect/turf_decal/weather/sand/corner,/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"Xr" = (/turf/open/floor/plating/beach/coastline_t{dir = 9},/area/hilbertshotel)
 "Xt" = (/obj/effect/turf_decal/weather/dirt{dir = 10},/turf/open/water/beach,/area/hilbertshotel)
 "Xx" = (/obj/effect/turf_decal/siding/yellow{dir = 8},/obj/effect/turf_decal/siding/yellow/corner,/obj/structure/table/wood/fancy/red,/turf/open/floor/carpet/black,/area/hilbertshotel)
 "XJ" = (/obj/structure/falsewall/wood,/turf/open/floor/plating/cobblestone/alleyway,/area/hilbertshotel)
 "XN" = (/obj/structure/flora/rock/pile{icon_state = "lavarocks1"},/obj/effect/turf_decal/weather/dirt,/turf/open/water/beach,/area/hilbertshotel)
 "XR" = (/obj/effect/turf_decal/siding/yellow{dir = 1},/obj/structure/table/wood/fancy/red,/turf/open/floor/carpet/black,/area/hilbertshotel)
 "XX" = (/obj/effect/turf_decal/siding/wood{dir = 10},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/obj/structure/railing{dir = 10; color = "#683d21"; disable_south_layer = 1},/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#FA9632"; light_range = 6},/turf/open/floor/wood/wood_parquet,/area/hilbertshotel)
-"Yf" = (/obj/effect/turf_decal/weather/sand/corner{dir = 4},/turf/open/water/beach{density = 1},/area/hilbertshotel)
+"Yf" = (/obj/effect/turf_decal/weather/dirt/corner{dir = 8},/obj/structure/flora/rock/pile{icon_state = "lavarocks2"},/turf/open/water/beach,/area/hilbertshotel)
 "YD" = (/obj/effect/turf_decal/siding/dark{dir = 9},/obj/effect/turf_decal/siding/wood/corner,/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "YU" = (/obj/structure/railing{dir = 6; color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood{dir = 6},/obj/structure/table/wood,/obj/structure/bedsheetbin/towel,/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
 "Za" = (/obj/effect/turf_decal/siding/wood,/obj/effect/turf_decal/siding/wood{dir = 1},/obj/structure/railing{color = "#683d21"; disable_south_layer = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 1},/obj/effect/turf_decal/siding/wood/corner{dir = 4},/turf/open/floor/wood/wood_tiled,/area/hilbertshotel)
@@ -214,7 +211,7 @@
 AIAIAIAIAIAIAIAIAIAIAIAIAItototototototototototoAIAIAIAIAIAIAIAI
 AIAIAIAIAIAIAIAIAIAItotototototoTpTptotototototototoAIAIAIAIAIAI
 AIAIAIAIAIAItototototototototodjHqburqjFbxfntotototototoAIAIAIAI
-AIAItotototototototototowkeTeTiKIHFQSTqtpylgeTfntototototoAIAIAI
+AIAItotototototototototowkeTqtiKIHFQSTFUpylgeTfntototototoAIAIAI
 AIAItotototototowkeTeTHBuyCXCXGnIHBjHVuYCXCXCXlgeTfntotototoAIAI
 AItotototowkeTeTuyCXCXCXCXCXaGGnNsFQHVCXCXCXCXCXCXlgfntototototo
 AItototowkafCXCXCXOJCXCXuYCXCXGnGEGNHVnWCXCXOJCXCXCXlgfntotototo
@@ -229,12 +226,12 @@ tototoBqOJGnELGmLYmVnQQFZmCkxCnDPPPPzqGIqOOlHVCXCXlgeTuyuYrrtoto
 tototoBqCXGnELGmGMQdcNcKNOzyDnQeIcIccDYDxgGmHVCXCXCXCXCXCXpVtoto
 AItotoBqCXGnvNFwGMGMGMGMGMGMxvjYjYBgjYDMGmGmHVCXOJCXCXCXCXrrtoto
 AItotoBqCXthzhXXZaSBjnRySBhpedjjuTpNTaxSKESTFUCXCXCXCXCXsvnKtoto
-AItotoXtTgCXYfbEbEcMbEbEzhkHYUiMxpxpANdNONHVCXCXnWCXnWCXrrtototo
-AItototoBqCXCXCXCXCXCXCXYfzhlylylylylylylyHVuYCXCXCXCXiCnKtototo
-AItototoXtTgCXCXnWCXpyCXCXGnlyBrfolyyCgBSTFUCXCXpyCXiCnKtototoAI
-AIAItototoBqCXCXCXCXCXCXCXYfzhOBlyAOtpSTFUCXCXCXCXiCBctotototoAI
-AIAItototoXtJdCXCXCXCXCXCXCXYfbEbEbEbEFUCXCXCXIPiCnKtotototoAIAI
-AIAIAItototoXtIlIlbTCXCXCXCXCXOJCXvOCXCXCXCXiCIlnKtotototoAIAIAI
+AItotoXtYfCXthcMcMcMcMcMzhkHYUiMxpxpANdNONHVCXCXnWCXnWCXrrtototo
+AItototoBqCXuYCXCXCXCXCXthzhlylylylylylylyHVuYCXCXCXCXiCnKtototo
+AItototoXtTgCXCXCXpyCXCXCXGnlyBrfolyyCgBSTFUCXCXpyCXiCnKtototoAI
+AIAItototoBqCXCXCXCXCXuYCXthzhOBlyAOtpSTFUCXCXCXCXiCBctotototoAI
+AIAItototoXtTgnWCXCXCXCXCXCXthcMcMcMcMFUCXCXCXIPiCnKtotototoAIAI
+AIAIAItototoXtIlIlbTCXCXCXCXCXOJCXCXCXCXCXCXiCIlnKtotototoAIAIAI
 AIAIAItotototototoXtTgCXCXEECXCXCXCXiCXNIlIlnKtototototoAIAIAIAI
 AIAIAIAItotototototoXtIlIlIlIlTgnWCXrrtotototototototoAIAIAIAIAI
 AIAIAIAIAIAIAItotototototototoBqCXCXrrtotototototoAIAIAIAIAIAIAI
