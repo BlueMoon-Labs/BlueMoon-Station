@@ -517,9 +517,9 @@ const Directives = () => {
         rotate_angle: angle,
         arrowstyle: 'ntosradarpointer.png',
         pointer_z:
-          track_z && pos_z > track_z
+          track_z && track_z > pos_z
             ? 'caret-up'
-            : track_z && pos_z < track_z
+            : track_z && track_z < pos_z
               ? 'caret-down'
               : undefined,
         locz_string: '',
@@ -867,7 +867,18 @@ const RecruitPanel = () => {
                   key={candidate.ref}
                   onClick={() => setSelectedCandidate(candidate.ref)}>
                   {candidate.portrait ? (
-                    <img className="renegade-recruit-portrait" src={candidate.portrait} />
+                    /\.(webm|mp4)(?:[?#]|$)/i.test(candidate.portrait) ? (
+                      <video
+                        className="renegade-recruit-portrait"
+                        src={candidate.portrait}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : (
+                      <img className="renegade-recruit-portrait" src={candidate.portrait} />
+                    )
                   ) : (
                     <div className="renegade-recruit-portrait placeholder">
                       <Icon name="user" />

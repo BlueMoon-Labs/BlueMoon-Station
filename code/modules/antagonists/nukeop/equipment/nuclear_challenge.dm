@@ -82,6 +82,10 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	war_was_declared(memo = war_declaration)
 
 /obj/item/nuclear_challenge/proc/war_was_declared(mob/living/user, memo)
+	var/datum/team/nuclear/bonus_team
+	if(istype(src, /obj/item/nuclear_challenge/renegade) && user?.mind)
+		var/datum/antagonist/nukeop/renegade_commander = user.mind.has_antag_datum(/datum/antagonist/nukeop)
+		bonus_team = renegade_commander?.nuke_team
 	priority_announce(
 		memo,
 		"Объявление Войны",
@@ -94,7 +98,7 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		to_chat(user, "You've attracted the attention of powerful forces within the InteQ. \
 			A bonus bundle of telecrystals has been granted to your team. Great things await you if you complete the mission.")
 
-	distribute_tc()
+	distribute_tc(bonus_team)
 	CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), CHALLENGE_SHUTTLE_DELAY))
 	SSblackbox.record_feedback("amount", "nuclear_challenge_mode", 1)
 
@@ -118,11 +122,14 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 
 	qdel(src)
 
-/obj/item/nuclear_challenge/proc/distribute_tc()
+/obj/item/nuclear_challenge/proc/distribute_tc(datum/team/nuclear/target_team = null)
 	var/list/orphans = list()
 	var/list/datum/component/uplink/uplinks = list()
 
 	for(var/datum/mind/M in get_antag_minds(/datum/antagonist/nukeop))
+		var/datum/antagonist/nukeop/operative = M.has_antag_datum(/datum/antagonist/nukeop)
+		if(target_team && operative?.nuke_team != target_team)
+			continue
 		if(iscyborg(M.current))
 			continue
 		var/datum/component/uplink/uplink = M.find_syndicate_uplink()

@@ -88,7 +88,7 @@
 		if(uplink.reputation < threshold)
 			continue
 		var/unlock_key = "[threshold]"
-		if(unlock_key in ability_unlocks_done || unlock_key in pending_ability_choices)
+		if((unlock_key in ability_unlocks_done) || (unlock_key in pending_ability_choices))
 			continue
 		var/list/candidates = list()
 		for(var/branch in list("stealth", "deception", "assault"))

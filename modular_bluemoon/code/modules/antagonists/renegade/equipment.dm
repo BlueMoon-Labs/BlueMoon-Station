@@ -57,6 +57,9 @@
 		return
 	if(old_mind && old_mind != new_mind)
 		UnregisterSignal(old_mind, list(COMSIG_MIND_TRANSFER, COMSIG_PARENT_QDELETING))
+		for(var/datum/priority_directive/directive as anything in SSdirectives.active_directives)
+			if(!QDELETED(directive))
+				directive.remove_uplink_from_teams(src)
 	mind_ref = WEAKREF(new_mind)
 	RegisterSignal(new_mind, COMSIG_MIND_TRANSFER, PROC_REF(on_mind_transfer), override = TRUE)
 	RegisterSignal(new_mind, COMSIG_PARENT_QDELETING, PROC_REF(on_mind_deleting), override = TRUE)

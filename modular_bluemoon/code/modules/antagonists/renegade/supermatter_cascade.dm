@@ -10,6 +10,9 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 /datum/renegade_supermatter_cascade
 	var/active = FALSE
 	var/datum/weakref/evacuation_rift_ref
+	var/emergency_shuttle_mode
+	var/emergency_shuttle_timer
+	var/changed_emergency_shuttle_state = FALSE
 
 /datum/renegade_supermatter_cascade/proc/start(turf/crystal_turf)
 	if(active || !crystal_turf || !is_station_level(crystal_turf.z))
@@ -43,8 +46,11 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	sleep(RENEGADE_CASCADE_SHUTTLE_DELAY)
 	if(QDELETED(src) || !active)
 		return
+	emergency_shuttle_mode = SSshuttle.emergency.mode
+	emergency_shuttle_timer = SSshuttle.emergency.timer
+	changed_emergency_shuttle_state = emergency_shuttle_mode != SHUTTLE_ESCAPE && emergency_shuttle_mode != SHUTTLE_ENDGAME
 	SSshuttle.registerHostileEnvironment(src)
-	if(SSshuttle.emergency.mode != SHUTTLE_ESCAPE && SSshuttle.emergency.mode != SHUTTLE_ENDGAME)
+	if(changed_emergency_shuttle_state)
 		SSshuttle.emergency.mode = SHUTTLE_STRANDED
 		SSshuttle.emergency.timer = null
 	priority_announce(
@@ -61,7 +67,10 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 		var/turf/spawn_turf = get_turf(spawn_point)
 		if(spawn_turf && is_station_level(spawn_turf.z) && !spawn_turf.density)
 			rift_spawn_turfs += spawn_turf
-	var/turf/rift_turf = length(rift_spawn_turfs) ? pick(rift_spawn_turfs) : crystal_turf
+	var/turf/rift_turf = length(rift_spawn_turfs) ? pick(rift_spawn_turfs) : get_safe_rift_fallback(crystal_turf)
+	if(!rift_turf)
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/datum/renegade_supermatter_cascade, end_cascade))
+		return
 	var/obj/cascade_portal/rift = new(rift_turf)
 	evacuation_rift_ref = WEAKREF(rift)
 	RegisterSignal(rift, COMSIG_PARENT_QDELETING, PROC_REF(on_rift_deleting))
@@ -89,8 +98,19 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	evacuation_rift_ref = null
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/datum/renegade_supermatter_cascade, end_cascade))
 
+/datum/renegade_supermatter_cascade/proc/get_safe_rift_fallback(turf/crystal_turf)
+	for(var/turf/candidate in orange(1, crystal_turf))
+		if(candidate.density || locate(/obj/crystal_mass) in candidate || locate(/obj/cascade_portal) in candidate)
+			continue
+		return candidate
+	return null
+
 /datum/renegade_supermatter_cascade/proc/end_cascade()
-	SSshuttle.clearHostileEnvironment(src)
+	SSshuttle.clearHostileEnvironment(src, preserve_emergency_state = TRUE)
+	if(changed_emergency_shuttle_state && !SSshuttle.emergencyNoEscape)
+		SSshuttle.emergency.mode = emergency_shuttle_mode
+		SSshuttle.emergency.timer = emergency_shuttle_timer
+	changed_emergency_shuttle_state = FALSE
 	priority_announce(
 		"Разлом эвакуации разрушен. Спасательная операция больше невозможна.",
 		"Аварийный протокол СМ",
@@ -120,7 +140,11 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 		UnregisterSignal(rift, COMSIG_PARENT_QDELETING)
 	evacuation_rift_ref = null
 	if(SSshuttle && src in SSshuttle.hostileEnvironments)
-		SSshuttle.clearHostileEnvironment(src)
+		SSshuttle.clearHostileEnvironment(src, preserve_emergency_state = TRUE)
+		if(changed_emergency_shuttle_state && !SSshuttle.emergencyNoEscape)
+			SSshuttle.emergency.mode = emergency_shuttle_mode
+			SSshuttle.emergency.timer = emergency_shuttle_timer
+		changed_emergency_shuttle_state = FALSE
 	return ..()
 
 /obj/cascade_portal
@@ -252,7 +276,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	telekinetic.ghostize()
 	var/obj/item/organ/brain/brain = locate(/obj/item/organ/brain) in telekinetic.internal_organs
 	if(brain)
-		brain.Remove(telekinetic)
+		brain.Remove()
 		qdel(brain)
 	return COMPONENT_CANCEL_ATTACK_CHAIN
 

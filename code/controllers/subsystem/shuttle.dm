@@ -392,9 +392,9 @@ SUBSYSTEM_DEF(shuttle)
 	hostileEnvironments[bad] = TRUE
 	checkHostileEnvironment()
 
-/datum/controller/subsystem/shuttle/proc/clearHostileEnvironment(datum/bad)
+/datum/controller/subsystem/shuttle/proc/clearHostileEnvironment(datum/bad, preserve_emergency_state = FALSE)
 	hostileEnvironments -= bad
-	checkHostileEnvironment()
+	checkHostileEnvironment(preserve_emergency_state)
 
 
 /datum/controller/subsystem/shuttle/proc/registerTradeBlockade(datum/bad)
@@ -432,7 +432,7 @@ SUBSYSTEM_DEF(shuttle)
 		return M.living_revolutionary_on_emergency_shuttle()
 	return TRUE
 
-/datum/controller/subsystem/shuttle/proc/checkHostileEnvironment()
+/datum/controller/subsystem/shuttle/proc/checkHostileEnvironment(preserve_emergency_state = FALSE)
 	for(var/datum/d in hostileEnvironments)
 		if(!istype(d) || QDELETED(d))
 			hostileEnvironments -= d
@@ -448,7 +448,7 @@ SUBSYSTEM_DEF(shuttle)
 		emergency.timer = null
 		emergency.sound_played = FALSE
 		priority_announce("На станции обнаружено особо враждебное присутствие. Отлет отложен на неопределенный срок до разрешения конфликта.", null, 'sound/misc/notice1.ogg', "Priority")
-	if(!emergencyNoEscape && (emergency.mode == SHUTTLE_STRANDED))
+	if(!preserve_emergency_state && !emergencyNoEscape && (emergency.mode == SHUTTLE_STRANDED))
 		emergency.mode = SHUTTLE_DOCKED
 		var/boarding_time = EMERGENCY_BOARDING_TIME(emergency)
 		emergency.setTimer(boarding_time)

@@ -19,8 +19,6 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			portrait = "data:image/png;base64,[portrait_data]"
 	if(portrait)
 		GLOB.renegade_recruit_portrait_cache[cache_key] = portrait
-		if(length(GLOB.renegade_recruit_portrait_cache) > 128)
-			GLOB.renegade_recruit_portrait_cache.Cut(1, 33)
 	return portrait
 
 /proc/renegade_reset_recruitment_offers_if_needed()
@@ -87,6 +85,7 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			nearby_candidates[nearby_candidate] = TRUE
 	var/list/protected_jobs = renegade_traitor_mode_protected_jobs()
 	var/list/candidates = list()
+	var/list/current_candidate_refs = list()
 	for(var/mob/living/carbon/human/candidate as anything in GLOB.human_list)
 		if(QDELETED(candidate) || candidate.stat == DEAD || !candidate.mind || !candidate.client)
 			continue
@@ -94,6 +93,7 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			continue
 		var/datum/job/candidate_job = candidate.mind.assigned_role ? SSjob.GetJob(candidate.mind.assigned_role) : null
 		var/portrait = get_renegade_recruit_portrait(candidate)
+		current_candidate_refs += REF(candidate)
 		candidates += list(list(
 			"ref" = REF(candidate),
 			"name" = candidate.real_name,
@@ -101,6 +101,9 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 			"nearby" = !!nearby_candidates[candidate],
 			"portrait" = portrait,
 		))
+	for(var/cache_key, cached_portrait in GLOB.renegade_recruit_portrait_cache.Copy())
+		if(isnull(cached_portrait) || !(cache_key in current_candidate_refs))
+			GLOB.renegade_recruit_portrait_cache -= cache_key
 	return candidates
 
 /datum/component/uplink/renegade/proc/recruit_crew(mob/living/user, target_ref)
@@ -127,7 +130,6 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	if(renegade_recruitment_offer_used(recruiter_ckey))
 		to_chat(user, span_warning("Предложение о вербовке уже отправлено в этом раунде."))
 		return FALSE
-	mark_renegade_recruitment_offer(recruiter_ckey)
 	INVOKE_ASYNC(src, PROC_REF(offer_recruitment), user, target)
 	return TRUE
 
@@ -142,6 +144,9 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	var/list/protected_jobs = renegade_traitor_mode_protected_jobs()
 	if(renegade_candidate_is_protected(invitee_mind, protected_jobs))
 		return
+	if(renegade_recruitment_offer_used(ckey(recruiter_mind.key)))
+		return
+	mark_renegade_recruitment_offer(ckey(recruiter_mind.key))
 	to_chat(target, span_warning("Оперативник InteQ [user.real_name] предлагает вам скрытое сотрудничество."))
 	if(tgui_alert(target, "Принять предложение оперативника InteQ [user.real_name]?", "Канал InteQ", list("Принять", "Отказаться")) != "Принять")
 		return
@@ -168,6 +173,7 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	job_rank = ROLE_INTEQ
 	var/datum/component/uplink/uplink
 	var/datum/weakref/recruiter_ref
+	var/recruit_created_uplink = FALSE
 
 /datum/antagonist/inteq_recruit/can_be_owned(datum/mind/new_owner)
 	. = ..()
@@ -181,9 +187,15 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 /datum/antagonist/inteq_recruit/on_gain()
 	owner.special_role = job_rank
 	if(ishuman(owner.current))
+		var/list/preexisting_uplinks = list()
+		for(var/obj/item/item as anything in owner.current.GetAllContents())
+			var/datum/component/uplink/existing_uplink = item.GetComponent(/datum/component/uplink)
+			if(existing_uplink)
+				preexisting_uplinks |= existing_uplink
 		var/atom/movable/uplink_holder = owner.equip_traitor(TRUE, src, RENEGADE_RECRUIT_START_TC)
 		uplink = uplink_holder?.GetComponent(/datum/component/uplink)
 		if(uplink)
+			recruit_created_uplink = !(uplink in preexisting_uplinks)
 			uplink.uplink_flag = UPLINK_TRAITORS
 			uplink.allow_restricted = FALSE
 			uplink.update_items()
@@ -212,6 +224,14 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 				break
 	if(owner?.special_role == job_rank && !another_antag_uses_job_rank)
 		owner.special_role = null
+	if(recruit_created_uplink && uplink && !QDELETED(uplink))
+		var/atom/uplink_parent = uplink.parent
+		if(istype(uplink_parent, /obj/item/implant))
+			qdel(uplink_parent)
+		else
+			qdel(uplink)
+	uplink = null
+	recruit_created_uplink = FALSE
 	recruiter_ref = null
 	return ..()
 
