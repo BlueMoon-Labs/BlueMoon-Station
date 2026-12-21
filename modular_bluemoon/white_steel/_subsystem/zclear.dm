@@ -545,7 +545,7 @@ SUBSYSTEM_DEF(zclear)
 		if(!D)
 			continue
 		// Не отправляем атомы на уровни временных миссий: их позже удалит zclear.
-		if(D in free_levels || D in pending_tracking_levels || D in autowipe)
+		if((D in free_levels) || (D in pending_tracking_levels) || (D in autowipe))
 			continue
 		var/is_being_wiped = FALSE
 		for(var/datum/zclear_data/clear_data as() in processing_levels)

@@ -128,6 +128,8 @@
 
 ///Check for the three states of open access. Emergency, Unrestricted, and Code Override
 /obj/machinery/door/airlock/allowed(mob/user)
+	if(in_virtual_safe_zone(src))
+		return is_bitrunner_avatar(user)
 	if(emergency)
 		return TRUE
 

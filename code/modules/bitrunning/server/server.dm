@@ -103,7 +103,7 @@
 		upgraded = TRUE
 
 	if(servo_bonus > 0.2)
-		. += span_infoplain("- Манипуляторы увеличивают награду в [servo_bonus] раз.")
+		. += span_infoplain("- Манипуляторы увеличивают награду на [servo_bonus * 100]%.")
 		. += span_infoplain("- Травмы при аварийном отключении снижены на [servo_bonus * 100]%.")
 		upgraded = TRUE
 

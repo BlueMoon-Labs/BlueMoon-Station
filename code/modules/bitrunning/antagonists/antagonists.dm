@@ -107,10 +107,20 @@
 		stack_trace("на эту роль допускаются только люди")
 		return
 
+	var/mob/living/carbon/human/player = owner.current
+	var/bundle = pick("Оружие", "Спящий Карп")
+
+	if(bundle == "Спящий Карп")
+		preview_outfit = /datum/outfit/cyber_police/carp
+
 	convert_agent()
 
-	var/datum/martial_art/the_sleeping_carp/carp = new(src)
-	carp.teach(owner.current)
+	if(bundle == "Спящий Карп")
+		var/datum/martial_art/the_sleeping_carp/carp = new(src)
+		carp.teach(player)
+		to_chat(player, span_notice("Вас обучили тайному мастерству 'Карп' перед загрузкой."))
+	else
+		to_chat(player, span_notice("Оружие уже в рюкзаке, накажите их."))
 
 /datum/outfit/cyber_police
 	name = ROLE_CYBER_POLICE
@@ -125,6 +135,10 @@
 		/obj/item/ammo_box/magazine/m10mm = 1,
 	)
 	l_hand = /obj/item/gun/ballistic/automatic/wt550/standart
+
+/datum/outfit/cyber_police/carp
+	backpack_contents = null
+	l_hand = null
 
 /datum/outfit/cyber_police/pre_equip(mob/living/carbon/human/user, visuals_only)
 	if(!visuals_only)
