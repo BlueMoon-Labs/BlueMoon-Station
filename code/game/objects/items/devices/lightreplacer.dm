@@ -272,6 +272,10 @@
 	icon_state = "lightreplacer_blue"
 	bluespace_toggle = TRUE
 
+/obj/item/lightreplacer/blue/update_icon_state()
+	. = ..()
+	icon_state = "lightreplacer_blue"
+
 /obj/item/lightreplacer/blue/emag_act()
 	return  // balancing against longrange explosions
 
