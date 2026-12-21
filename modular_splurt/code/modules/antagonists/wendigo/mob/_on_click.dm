@@ -6,6 +6,17 @@
 	else
 		A.attack_hand(src)
 
+/mob/living/carbon/wendigo/verb/wendigo_nom(mob/living/target in oview(1))
+	set name = "Eat Mob"
+	set category = "Vore"
+	set desc = "Позволяет съесть кого-нибудь рядом."
+
+	if(stat != CONSCIOUS)
+		return
+	if(!(target.vore_flags & DEVOURABLE))
+		return
+	return vore_attack(src, target, src)
+
 /mob/living/carbon/wendigo/proc/try_open_airlock(obj/machinery/door/airlock/D)
 	if(D.operating)
 		return
