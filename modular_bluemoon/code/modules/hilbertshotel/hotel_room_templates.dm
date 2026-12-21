@@ -165,7 +165,7 @@
 	landingZoneRelativeX = 15
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	//donator_tier = DONATOR_GROUP_TIER_1
+	donator_tier = DONATOR_GROUP_TIER_1
 	ambience_tracks = list(
 		list("file" = 'modular_bluemoon/sound/ambience/winter.ogg', "channel" = CHANNEL_HOTEL_SNOW, "volume" = 5)
 	)
@@ -184,7 +184,7 @@
 	landingZoneRelativeX = 8
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	//donator_tier = DONATOR_GROUP_TIER_1
+	donator_tier = DONATOR_GROUP_TIER_1
 	ambience_tracks = list(
 		list("file" = 'modular_bluemoon/sound/ambience/rain.ogg', "channel" = CHANNEL_HOTEL_RAIN, "volume" = 40)
 	)
