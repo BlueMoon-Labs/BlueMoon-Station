@@ -380,7 +380,7 @@
 	if(protean != get_protean() || protean.loc != src || is_active() || is_activating())
 		return FALSE
 	if(wearer?.stat == DEAD)
-		if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+		if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
 			return FALSE
 		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
 			return FALSE
@@ -401,7 +401,7 @@
 		balloon_alert(protean, "рядом нет подходящего трупа")
 		return FALSE
 	visible_message(span_notice("[src] начинает прикрепляться к [corpse]..."))
-	if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+	if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
 		return FALSE
 	if(QDELETED(src) || QDELETED(protean) || QDELETED(corpse) || get_protean() != protean || protean.loc != src || wearer || corpse.stat != DEAD || !Adjacent(corpse) || corpse.get_item_by_slot(ITEM_SLOT_BACK))
 		return FALSE
