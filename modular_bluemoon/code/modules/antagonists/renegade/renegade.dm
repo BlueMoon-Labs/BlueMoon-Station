@@ -105,8 +105,8 @@
 		grant_final_operation()
 
 /datum/antagonist/renegade/proc/grant_final_operation()
-	for(var/datum/objective/renegade/final_operation/final_objective as anything in objectives)
-		if(!QDELETED(final_objective))
+	for(var/datum/objective/objective as anything in objectives)
+		if(istype(objective, /datum/objective/renegade/final_operation) && !QDELETED(objective))
 			return
 	var/list/final_operation_types = list(
 		/datum/objective/renegade/final_operation/hijack,
@@ -121,10 +121,11 @@
 	var/datum/objective/renegade/final_operation/selected = new selected_type
 	selected.owner = owner
 	objectives += selected
-	// Эвакуация на ЦК несовместима с финалами захвата и уничтожения станции.
-	for(var/datum/objective/escape/escape_objective in objectives.Copy())
-		objectives -= escape_objective
-		qdel(escape_objective)
+	// Эвакуация несовместима с захватом шаттла и уничтожением станции.
+	if(istype(selected, /datum/objective/renegade/final_operation/hijack) || istype(selected, /datum/objective/renegade/final_operation/nuclear) || istype(selected, /datum/objective/renegade/final_operation/crystal))
+		for(var/datum/objective/escape/escape_objective in objectives.Copy())
+			objectives -= escape_objective
+			qdel(escape_objective)
 	selected.prepare_operation()
 	to_chat(owner.current, span_boldnotice("Предельная репутация достигнута. Командование InteQ передало финальную операцию: [selected.explanation_text]"))
 	owner.announce_objectives()
@@ -495,7 +496,7 @@
 		var/datum/mind/target_mind = mind_ref.resolve()
 		var/mob/living/carbon/human/target_body = body_ref.resolve()
 		var/obj/item/bodypart/head/severed_head = head_ref?.resolve()
-		if(!target_body || target_body.stat != DEAD || target_body.get_bodypart(BODY_ZONE_HEAD) || !severed_head || severed_head.owner)
+		if(!target_body || target_body.stat != DEAD || target_body.get_bodypart(BODY_ZONE_HEAD) || !severed_head || severed_head.owner || !owner?.current?.contains_atom(severed_head))
 			return FALSE
 		if(target_mind?.current && target_mind.current.stat != DEAD)
 			return FALSE

@@ -19,13 +19,15 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	var/declaring_war = FALSE
 	var/uplink_type = /obj/item/inteq/uplink/radio/nuclear
 	var/announcement_sound = 'sound/machines/alarm.ogg'
+	var/war_declaration_time_limit = CHALLENGE_TIME_LIMIT
 
 /obj/item/nuclear_challenge/attack_self(mob/living/user)
 	if(!check_allowed(user))
 		return
 
 	declaring_war = TRUE
-	var/are_you_sure = tgui_alert(user, "Consult your team carefully before you declare war on [station_name()]. Are you sure you want to alert the enemy crew? You have [DisplayTimeText(CHALLENGE_TIME_LIMIT - (world.time - SSticker.round_start_time))] to decide.", "Declare war?", list("Yes", "No"))
+	var/time_to_decide = war_declaration_time_limit == INFINITY ? "без ограничения по времени" : "[DisplayTimeText(war_declaration_time_limit - (world.time - SSticker.round_start_time))]"
+	var/are_you_sure = tgui_alert(user, "Consult your team carefully before you declare war on [station_name()]. Are you sure you want to alert the enemy crew? You have [time_to_decide] to decide.", "Declare war?", list("Yes", "No"))
 	declaring_war = FALSE
 
 	if(!check_allowed(user))
@@ -158,7 +160,7 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		to_chat(user, span_boldwarning("You have to be at your base to use this."))
 		return FALSE
 
-	if(world.time - SSticker.round_start_time > CHALLENGE_TIME_LIMIT)
+	if(world.time - SSticker.round_start_time > war_declaration_time_limit)
 		to_chat(user, span_boldwarning("It's too late to declare hostilities. Your benefactors are already busy with other schemes. You'll have to make do with what you have on hand."))
 		return FALSE
 

@@ -92,7 +92,7 @@
 /datum/component/uplink/renegade/proc/add_reputation(amount)
 	var/old_reputation = reputation
 	reputation = clamp(reputation + amount, RENEGADE_REPUTATION_EXCOMMUNICATED, RENEGADE_REPUTATION_MAX)
-	for(var/threshold in list(RENEGADE_REPUTATION_STANDARD, RENEGADE_REPUTATION_GOOD, RENEGADE_REPUTATION_EXCELLENT, RENEGADE_REPUTATION_ELITE, RENEGADE_REPUTATION_MAX))
+	for(var/threshold in list(RENEGADE_REPUTATION_LOW, RENEGADE_REPUTATION_STANDARD, RENEGADE_REPUTATION_GOOD, RENEGADE_REPUTATION_EXCELLENT, RENEGADE_REPUTATION_ELITE, RENEGADE_REPUTATION_MAX))
 		if(old_reputation < threshold && reputation >= threshold && !(threshold in announced_reputation_thresholds))
 			announced_reputation_thresholds += threshold
 			announce_reputation_threshold(threshold)
@@ -107,27 +107,82 @@
 		return
 	var/datum/job/agent_job = agent.mind?.assigned_role ? SSjob.GetJob(agent.mind.assigned_role) : null
 	var/agent_name = agent.real_name || "личность не установлена"
-	var/agent_role = agent.mind?.assigned_role || "должность не установлена"
+	var/agent_role = "должность не установлена"
 	var/agent_species = agent.dna?.species?.name || "вид не установлен"
-	var/agent_gender = agent.gender || "пол не установлен"
-	var/agent_department = "отдел не установлен"
+	var/agent_gender = agent.gender == MALE ? "мужского" : agent.gender == FEMALE ? "женского" : "неопределённого"
+	var/agent_department = "неизвестного отдела"
 	if(agent_job)
 		if(agent_job.departments & DEPARTMENT_BITFLAG_COMMAND)
-			agent_department = "командование"
+			agent_department = "командования"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_SECURITY)
-			agent_department = "служба безопасности"
+			agent_department = "службы безопасности"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_ENGINEERING)
-			agent_department = "инженерный отдел"
+			agent_department = "инженерного отдела"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_MEDICAL)
-			agent_department = "медицинский отдел"
+			agent_department = "медицинского отдела"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_SCIENCE)
-			agent_department = "научный отдел"
+			agent_department = "научного отдела"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_SUPPLY)
-			agent_department = "отдел снабжения"
+			agent_department = "отдела снабжения"
 		else if(agent_job.departments & DEPARTMENT_BITFLAG_SERVICE)
-			agent_department = "сервисный отдел"
-	var/announcement = "Оперативник InteQ обнаружен: [agent_name], должность «[agent_role]», вид «[agent_species]», пол «[agent_gender]», [agent_department]."
-	priority_announce(announcement, "Центральное командование", has_important_message = TRUE)
+			agent_department = "сервисного отдела"
+	switch(agent.mind?.assigned_role)
+		if("Assistant")
+			agent_role = "помощник"
+		if("Cargo Technician")
+			agent_role = "техник снабжения"
+		if("Shaft Miner")
+			agent_role = "шахтёр"
+		if("Quartermaster")
+			agent_role = "квартирмейстер"
+		if("Station Engineer")
+			agent_role = "инженер станции"
+		if("Atmospheric Technician")
+			agent_role = "атмосферный техник"
+		if("Scientist")
+			agent_role = "учёный"
+		if("Roboticist")
+			agent_role = "робототехник"
+		if("Medical Doctor")
+			agent_role = "врач"
+		if("Chemist")
+			agent_role = "химик"
+		if("Paramedic")
+			agent_role = "парамедик"
+		if("Janitor")
+			agent_role = "уборщик"
+		if("Chef", "Cook")
+			agent_role = "повар"
+		if("Bartender")
+			agent_role = "бармен"
+		if("Botanist")
+			agent_role = "ботаник"
+		if("Curator")
+			agent_role = "куратор"
+		if("Chaplain")
+			agent_role = "капеллан"
+		if("Mime")
+			agent_role = "мим"
+		if("Clown")
+			agent_role = "клоун"
+		if("Musician")
+			agent_role = "музыкант"
+	var/announcement
+	switch(threshold)
+		if(RENEGADE_REPUTATION_LOW)
+			announcement = "Уважаемый персонал! ЦК получило сведения о враждебной активности на станции. Нарушитель может быть сотрудником [agent_department]. Проверьте личный состав отдела и сообщайте о подозрительной активности."
+		if(RENEGADE_REPUTATION_STANDARD)
+			announcement = "Внимание, персонал! Угроза подтверждена. По данным расследования, агент — сотрудник [agent_department], [agent_gender] пола. Службе безопасности следует проверить персонал по этим признакам."
+		if(RENEGADE_REPUTATION_GOOD)
+			announcement = "Расследование продвигается: разыскивается сотрудник [agent_department], [agent_gender] пола, вида «[agent_species]». Продолжайте проверку и сообщайте ЦК о подозрительных лицах."
+		if(RENEGADE_REPUTATION_EXCELLENT)
+			announcement = "Режим повышенной угрозы. Агент InteQ предположительно занимает должность «[agent_role]», имеет вид «[agent_species]» и относится к [agent_department]. Усильте патрулирование."
+		if(RENEGADE_REPUTATION_ELITE)
+			announcement = "ЦК установило личность оперативника InteQ: [agent_name], должность «[agent_role]», вид «[agent_species]», [agent_gender] пол, [agent_department]. Задержание подозреваемого — приоритетная задача."
+		if(RENEGADE_REPUTATION_MAX)
+			announcement = "КРИТИЧЕСКАЯ УГРОЗА. Оперативник InteQ [agent_name] подтверждён: должность «[agent_role]», вид «[agent_species]», [agent_gender] пол, [agent_department]. Центральное командование требует немедленной изоляции и задержания агента."
+	if(announcement)
+		priority_announce(announcement, "Центральное командование", has_important_message = TRUE)
 
 // Baseline инфракрасного зрения для теплового зрения/оптики (способности PR #4659).
 /datum/component/uplink/renegade/proc/capture_see_infrared_baseline(mob/living/carbon/owner_mob)
@@ -199,6 +254,8 @@
 		ui.open()
 
 /datum/component/uplink/renegade/ui_data(mob/user)
+	if(!user?.mind || user.mind != resolve_mind())
+		return list()
 	. = ..()
 	if(!islist(.))
 		return
@@ -335,15 +392,106 @@
 	qdel(src)
 
 // Одноразовый вызов подкрепления InteQ на финальной операции.
+/datum/antagonist/nukeop/leader/renegade
+	nukeop_outfit = /datum/outfit/inteq/leader/renegade
+
+/datum/outfit/inteq/leader/renegade
+	r_hand = /obj/item/nuclear_challenge/renegade
+
+/obj/item/nuclear_challenge/renegade
+	desc = "Позволяет командиру отряда InteQ объявить войну станции с оперативной базы."
+	war_declaration_time_limit = INFINITY
+
+/obj/item/nuclear_challenge/renegade/check_allowed(mob/living/user)
+	if(!user?.mind)
+		return FALSE
+	if(!user.mind.has_antag_datum(/datum/antagonist/nukeop/leader/renegade))
+		to_chat(user, span_warning("Объявить войну может только командир отряда InteQ."))
+		return FALSE
+	return ..()
+
 /obj/item/antag_spawner/nuke_ops/renegade
 	name = "InteQ reinforcement beacon"
-	desc = "Одноразовый маяк для вызова оперативника InteQ из резервного подразделения."
+	desc = "Одноразовый маяк для вызова отряда из пяти оперативников InteQ."
+	var/is_polling = FALSE
+
+/obj/item/antag_spawner/nuke_ops/renegade/attack_self(mob/user)
+	if(!check_renegade_usability(user))
+		return
+	is_polling = TRUE
+	to_chat(user, span_notice("Маяк активирован. Ищем пятерых добровольцев среди призраков..."))
+	var/datum/game_mode/nuclear/nuclear_mode = new
+	var/list/candidates = pollGhostCandidates(
+		"Желаете войти в отряд подкрепления ядерных оперативников InteQ?",
+		ROLE_OPERATIVE,
+		nuclear_mode,
+		ROLE_OPERATIVE,
+		RENEGADE_REINFORCEMENT_POLL_TIME,
+		POLL_IGNORE_SYNDICATE,
+		minimum_required = RENEGADE_REINFORCEMENT_OPERATIVE_COUNT,
+	)
+	qdel(nuclear_mode)
+	if(QDELETED(src))
+		return
+	is_polling = FALSE
+	if(!check_renegade_usability(user))
+		return
+	var/list/chosen_candidates = list()
+	shuffle_inplace(candidates)
+	for(var/mob/dead/observer/candidate in candidates)
+		if(QDELETED(candidate) || !candidate.client || !candidate.mind || LAZYLEN(candidate.mind.antag_datums))
+			continue
+		chosen_candidates += candidate
+		if(length(chosen_candidates) >= RENEGADE_REINFORCEMENT_OPERATIVE_COUNT)
+			break
+	if(length(chosen_candidates) < RENEGADE_REINFORCEMENT_OPERATIVE_COUNT)
+		to_chat(user, span_warning("Не набралось пяти доступных добровольцев. Маяк можно использовать позже."))
+		return
+	used = TRUE
+	var/turf/spawn_turf = get_turf(src)
+	var/datum/team/nuclear/reinforcement_team
+	var/list/datum/mind/spawned_minds = list()
+	for(var/index in 1 to RENEGADE_REINFORCEMENT_OPERATIVE_COUNT)
+		var/mob/dead/observer/candidate = chosen_candidates[index]
+		if(QDELETED(candidate) || !candidate.client)
+			continue
+		var/mob/living/carbon/human/reinforcement = new(spawn_turf)
+		candidate.client.prefs.copy_to(reinforcement)
+		reinforcement.key = candidate.key
+		reinforcement.mind.assigned_role = ROLE_OPERATIVE
+		var/datum/antagonist/nukeop/reinforcement_role
+		if(!reinforcement_team)
+			reinforcement_role = new /datum/antagonist/nukeop/leader/renegade
+		else
+			reinforcement_role = new
+		var/datum/antagonist/nukeop/added_role = reinforcement.mind.add_antag_datum(reinforcement_role, reinforcement_team)
+		if(!added_role)
+			qdel(reinforcement_role)
+			qdel(reinforcement)
+			continue
+		if(!reinforcement_team)
+			reinforcement_team = added_role.nuke_team
+		spawned_minds += reinforcement.mind
+	if(length(spawned_minds) != RENEGADE_REINFORCEMENT_OPERATIVE_COUNT)
+		message_admins("Финальное подкрепление InteQ создало [length(spawned_minds)] из [RENEGADE_REINFORCEMENT_OPERATIVE_COUNT] оперативников.")
+		return
+	var/datum/antagonist/renegade/renegade = user.mind.has_antag_datum(/datum/antagonist/renegade)
+	if(renegade)
+		renegade.renegade_nuke_reinforcements_called = TRUE
+	to_chat(user, span_notice("На оперативную базу прибыл отряд InteQ из пяти нуклеопсов. Командир может объявить войну."))
+	do_sparks(4, TRUE, src)
+	qdel(src)
 
 /obj/item/antag_spawner/nuke_ops/renegade/proc/check_renegade_usability(mob/user)
-	if(used)
-		to_chat(user, span_warning("Маяк уже использован."))
+	if(!user?.mind)
 		return FALSE
-	if(!user?.mind || !user.mind.has_antag_datum(/datum/antagonist/renegade))
+	if(!user.onSyndieBase() || !onSyndieBase())
+		to_chat(user, span_warning("Маяк вызова подкрепления работает только на оперативной базе InteQ."))
+		return FALSE
+	if(used || is_polling)
+		to_chat(user, span_warning("Маяк уже активен или использован."))
+		return FALSE
+	if(!user.mind.has_antag_datum(/datum/antagonist/renegade))
 		to_chat(user, span_warning("СБОЙ АУТЕНТИФИКАЦИИ. ДОСТУП ЗАПРЕЩЁН."))
 		return FALSE
 	if(!has_renegade_final_operation(user.mind, /datum/objective/renegade/final_operation/reinforcement))
@@ -353,22 +501,6 @@
 
 /obj/item/antag_spawner/nuke_ops/renegade/check_usability(mob/user)
 	return check_renegade_usability(user)
-
-/obj/item/antag_spawner/nuke_ops/renegade/spawn_antag(client/ghost_client, turf/spawn_turf, kind, datum/mind/user_mind)
-	if(!ghost_client || !user_mind)
-		return
-	var/datum/antagonist/renegade/renegade = user_mind.has_antag_datum(/datum/antagonist/renegade)
-	if(!renegade || renegade.renegade_nuke_reinforcements_called)
-		return
-	var/mob/living/carbon/human/reinforcement = new(spawn_turf)
-	ghost_client.prefs.copy_to(reinforcement)
-	reinforcement.key = ghost_client.key
-	var/datum/antagonist/nukeop/reinforcement_role = new
-	if(!reinforcement.mind.add_antag_datum(reinforcement_role))
-		qdel(reinforcement)
-		return
-	renegade.renegade_nuke_reinforcements_called = TRUE
-	to_chat(user_mind.current, span_notice("Резервный оперативник InteQ прибыл на станцию."))
 
 /obj/item/renegade_beacon
 	name = "renegade beacon"

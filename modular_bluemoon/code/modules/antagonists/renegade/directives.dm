@@ -197,18 +197,16 @@
 	for(var/datum/directive_team/team in teams)
 		team.grant_reward(src, tc_reward, reputation_reward)
 
-// Подсистема выдачи директив: портированная логика Bee (shared по таймеру, personal по cooldown).
+// Подсистема выдаёт один цикл личных или общих директив по общему расписанию.
 SUBSYSTEM_DEF(directives)
 	name = "Priority Directives"
 	wait = 10 SECONDS
 	/// Активные директивы (shared и персональные).
 	var/list/datum/priority_directive/active_directives = list()
-	/// Время следующей shared-директивы.
+	/// Время следующего цикла выдачи директив.
 	var/next_directive_time
 	/// Типы директив (только пути, экземпляры создаются при проверке).
 	var/list/directive_types = list()
-	/// Следующее время выдачи персональных директив пакетом.
-	var/personal_objectives_time = null
 	/// Время следующего пассивного начисления репутации.
 	var/next_passive_reputation_time
 	var/first_directive_types = list(
@@ -232,13 +230,6 @@ SUBSYSTEM_DEF(directives)
 			var/datum/mind/owner_mind = uplink.resolve_mind()
 			if(owner_mind?.current && owner_mind.current.stat != DEAD)
 				uplink.add_reputation(RENEGADE_PASSIVE_REPUTATION_GAIN)
-	// Все разумы живых людей на станции.
-	var/list/player_minds = list()
-	for(var/datum/mind/player_mind in SSticker.minds)
-		if(!ishuman(player_mind.current) || !is_station_level(player_mind.current.z))
-			continue
-		player_minds += player_mind
-	check_personal_directives(player_minds)
 	// Активные директивы: завершение или таймаут.
 	for(var/datum/priority_directive/active_directive as anything in active_directives.Copy())
 		if(QDELETED(active_directive))
@@ -254,9 +245,15 @@ SUBSYSTEM_DEF(directives)
 			else
 				active_directive.grant_timeout_punishment()
 			active_directive.finish()
-	// Время следующей shared-директивы.
+	// Время следующего цикла выдачи директив.
 	if(world.time < next_directive_time)
 		return
+	// Все разумы живых людей на станции нужны только при выборе следующего цикла.
+	var/list/player_minds = list()
+	for(var/datum/mind/player_mind in SSticker.minds)
+		if(!ishuman(player_mind.current) || !is_station_level(player_mind.current.z))
+			continue
+		player_minds += player_mind
 	// Для первой директивы каждому ренегату сначала выдаётся личная кража/доставка предмета.
 	// Общие директивы допускаются только после этой первой задачи и по истечении личного cooldown.
 	var/list/filtered_uplinks = list()
@@ -288,8 +285,7 @@ SUBSYSTEM_DEF(directives)
 		valid_directives += instance
 	// 30% шанс персональных директив вместо командных.
 	if(!length(valid_directives) || prob(30))
-		for(var/datum/component/uplink/renegade/uplink in filtered_uplinks)
-			give_personal_objective(player_minds, uplink)
+		check_personal_directives(player_minds)
 		next_directive_time = world.time + get_random_directive_delay()
 		return
 	var/datum/priority_directive/selected = pick(valid_directives)
@@ -417,7 +413,7 @@ SUBSYSTEM_DEF(directives)
 	return world.time + get_random_directive_delay()
 
 /datum/controller/subsystem/directives/proc/get_random_directive_delay()
-	return rand(RENEGADE_DIRECTIVE_MIN_DELAY, RENEGADE_DIRECTIVE_MAX_DELAY)
+	return RENEGADE_DIRECTIVE_INTERVAL
 
 /datum/controller/subsystem/directives/proc/count_active_directives_for_uplink(datum/component/uplink/renegade/uplink)
 	var/active_count = 0
@@ -440,7 +436,7 @@ SUBSYSTEM_DEF(directives)
 			return "Специалист"
 		if(RENEGADE_REPUTATION_LOW to RENEGADE_REPUTATION_STANDARD)
 			return "Рекрут"
-	return "Изгой"
+	return "Новичок"
 
 /proc/get_renegade_uplink_for_mind(datum/mind/mind)
 	if(!mind)
