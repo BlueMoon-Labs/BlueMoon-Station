@@ -35,8 +35,10 @@
 		if(!ishuman(loc))
 			return
 		if(tail_state && tail_state != "none" && M.dna?.features["hardsuit_with_tail"] && !M.get_bodypart_effect_params("tail"))
-			// В открытом RIG уже виден собственный хвост персонажа.
-			if(!istype(src, /obj/item/clothing/suit/space/hardsuit) || M.worn_suit_hides_tail())
+			// Для некоторых костюмов заявлена поддержка тавров, но в DMI нет нужного спрайта.
+			var/has_taur_sprite = (style_flags & STYLE_ALL_TAURIC) && icon_exists(icon_file, used_state)
+			var/open_rig = istype(src, /obj/item/clothing/suit/space/hardsuit) && !M.worn_suit_hides_tail()
+			if(!has_taur_sprite && !open_rig)
 				var/tail_icon = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'
 				. += mutable_appearance(tail_icon, tail_state)
 		var/obj/item/clothing/under/U = M.w_uniform

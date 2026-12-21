@@ -541,6 +541,14 @@
 	user.update_inv_wear_suit()
 	TEST_ASSERT(has_suit_tail(user), "Хвост должен работать и у скафандра без Hardlight")
 
+	user.dna.features["taur"] = /datum/sprite_accessory/taur/naga::name
+	user.dna.species.mutant_bodyparts["taur"] = user.dna.features["taur"]
+	user.update_inv_wear_suit()
+	TEST_ASSERT(!has_suit_tail(user), "Поверх спрайта скафандра для наги не должен появляться отдельный хвост")
+	ordinary_suit.mutantrace_variation = STYLE_DIGITIGRADE
+	user.update_inv_wear_suit()
+	TEST_ASSERT(has_suit_tail(user), "Без спрайта для наги скафандр должен снова показывать выбранный хвост")
+
 /datum/unit_test/rig_hardlight_tail_visibility/proc/has_suit_tail(mob/living/carbon/human/user)
 	var/mutable_appearance/suit = user.overlays_standing[SUIT_LAYER]
 	for(var/mutable_appearance/part as anything in suit.overlays)
