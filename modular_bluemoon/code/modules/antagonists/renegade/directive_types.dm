@@ -383,11 +383,14 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 	if(!origin)
 		return null
 	var/cache_key = "[origin.z]"
-	var/datum/weakref/cached_target_ref = tracked_target_refs_by_z[cache_key]
-	if(cached_target_ref)
-		var/obj/item/cached_target = cached_target_ref.resolve()
+	var/list/cached_target_entry = tracked_target_refs_by_z[cache_key]
+	if(cached_target_entry && cached_target_entry["origin_x"] == origin.x && cached_target_entry["origin_y"] == origin.y)
+		var/datum/weakref/cached_target_ref = cached_target_entry["target_ref"]
+		var/obj/item/cached_target = cached_target_ref?.resolve()
 		if(cached_target && !QDELETED(cached_target) && get_turf(cached_target)?.z == origin.z)
 			return cached_target
+		tracked_target_refs_by_z -= cache_key
+	else if(cached_target_entry)
 		tracked_target_refs_by_z -= cache_key
 	// Ближайший экземпляр предмета цели на том же уровне.
 	var/closest = INFINITY
@@ -403,7 +406,11 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 			closest = dist
 			tracked = target
 	if(tracked)
-		tracked_target_refs_by_z[cache_key] = WEAKREF(tracked)
+		tracked_target_refs_by_z[cache_key] = list(
+			"origin_x" = origin.x,
+			"origin_y" = origin.y,
+			"target_ref" = WEAKREF(tracked),
+		)
 	return tracked
 
 /datum/priority_directive/poison/Destroy()
