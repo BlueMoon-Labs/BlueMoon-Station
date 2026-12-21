@@ -82,3 +82,33 @@
 	if(!islist(matrix))
 		return plane.alpha
 	return round(matrix[16] * 255, 1)
+
+// Метка за непрозрачной стеной должна оставаться на жиле после шага шахтёра.
+/datum/unit_test/meson_buried_ore/Run()
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/wall = get_step(start, EAST)
+	allocate(/obj/effect/ai_unit_test_opaque_blocker, wall)
+	var/turf/rock = get_step(wall, EAST)
+	var/turf/closed/mineral/iron/ore = rock.ChangeTurf(/turf/closed/mineral/iron)
+	var/mob/living/carbon/human/miner = allocate(/mob/living/carbon/human, start)
+	var/datum/client_interface/holder_viewer/recipient = new
+	miner.mock_client = recipient
+	var/obj/item/clothing/glasses/meson/mesons = allocate(/obj/item/clothing/glasses/meson)
+	TEST_ASSERT(miner.equip_to_slot_if_possible(mesons, ITEM_SLOT_EYES), "Не удалось надеть мезоны")
+	miner.update_sight()
+	mineral_scan_pulse(start, 2, miner)
+	TEST_ASSERT_EQUAL(length(recipient.images), 1, "Мезоны должны показать одну метку за стеной")
+	var/image/marker = recipient.images[1]
+	var/obj/effect/temp_visual/mining_overlay/overlay = locate() in ore
+	TEST_ASSERT_NOTNULL(overlay, "Сканер не создал метку на жиле")
+	TEST_ASSERT_EQUAL(marker.icon_state, ore.scan_state, "Метка показывает другую руду")
+	TEST_ASSERT_EQUAL(marker.plane, HIGH_GAME_PLANE, "Метка попала под затемнение")
+	miner.forceMove(get_step(start, NORTH))
+	TEST_ASSERT_EQUAL(marker.loc, start, "Метка зависит от видимости скалы или движется за шахтёром")
+	TEST_ASSERT_EQUAL(marker.pixel_x, overlay.pixel_x + 2 * world.icon_size, "Метка сместилась по горизонтали")
+	TEST_ASSERT_EQUAL(marker.pixel_y, overlay.pixel_y, "Метка сместилась по вертикали")
+	miner.dropItemToGround(mesons)
+	miner.update_sight()
+	mineral_scan_pulse(start, 2, miner)
+	TEST_ASSERT_EQUAL(length(recipient.images), 0, "После снятия мезонов повторный импульс оставил личную метку")
+	miner.mock_client = null

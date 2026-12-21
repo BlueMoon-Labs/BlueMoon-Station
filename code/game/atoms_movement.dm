@@ -79,6 +79,8 @@
 	if(!loc || !newloc)
 		return FALSE
 	var/atom/oldloc = loc
+	// forceMove в Entered или Crossed может сбросить флаг до конца вложенного шага.
+	var/diagonal_part = moving_diagonally
 	//Early override for some cases like diagonal movement
 	if(glide_size_override)
 		set_glide_size(glide_size_override, FALSE)
@@ -137,9 +139,9 @@
 				else if (!inertia_moving)
 					inertia_next_move = world.time + inertia_move_delay
 					newtonian_move(direct)
-				if(length(buckled_mobs) && loc != oldloc)
-					notify_buckled_movement(oldloc)
 			moving_diagonally = 0
+			if(length(buckled_mobs) && loc != oldloc)
+				notify_buckled_movement(oldloc)
 			return
 
 	if(!loc || (loc == oldloc && oldloc != newloc))
@@ -175,7 +177,7 @@
 			if(currently_z_moving)
 				set_currently_z_moving(FALSE, TRUE)
 			return FALSE
-		if(!moving_diagonally)
+		if(!diagonal_part)
 			notify_buckled_movement(oldloc)
 
 	// Флаг взводит Enter() у openspace, а роняем уже здесь: падать можно только после состоявшегося шага.
