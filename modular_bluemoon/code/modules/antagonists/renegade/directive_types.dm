@@ -337,7 +337,8 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 	var/steal_target_path = null
 	var/target_name = "неизвестно"
 	var/datum/weakref/target_item_ref
-	var/list/tracked_target_refs_by_z = list()
+	var/list/tracked_target_candidates = list()
+	var/next_candidate_refresh = 0
 
 /datum/priority_directive/poison/allocate_teams(list/uplinks, list/player_minds, force = FALSE)
 	if(!length(uplinks) && !force)
@@ -382,40 +383,32 @@ GLOBAL_LIST_EMPTY(renegade_poison_directives)
 		return target_item
 	if(!origin)
 		return null
-	var/cache_key = "[origin.z]"
-	var/list/cached_target_entry = tracked_target_refs_by_z[cache_key]
-	if(cached_target_entry && cached_target_entry["origin_x"] == origin.x && cached_target_entry["origin_y"] == origin.y)
-		var/datum/weakref/cached_target_ref = cached_target_entry["target_ref"]
-		var/obj/item/cached_target = cached_target_ref?.resolve()
-		if(cached_target && !QDELETED(cached_target) && get_turf(cached_target)?.z == origin.z)
-			return cached_target
-		tracked_target_refs_by_z -= cache_key
-	else if(cached_target_entry)
-		tracked_target_refs_by_z -= cache_key
-	// Ближайший экземпляр предмета цели на том же уровне.
+	if(world.time >= next_candidate_refresh)
+		tracked_target_candidates.Cut()
+		for(var/obj/item/target in world)
+			if(target.type != steal_target_path || !get_turf(target))
+				continue
+			tracked_target_candidates += WEAKREF(target)
+		next_candidate_refresh = world.time + 10 SECONDS
+	// Состав кандидатов обновляется редко; ближайшая цель пересчитывается для позиции аплинка.
 	var/closest = INFINITY
 	var/atom/tracked = null
-	for(var/obj/item/target in world)
-		if(target.type != steal_target_path)
+	for(var/datum/weakref/target_ref as anything in tracked_target_candidates)
+		var/obj/item/target = target_ref?.resolve()
+		if(!target || QDELETED(target))
 			continue
 		var/turf/target_turf = get_turf(target)
-		if(!target_turf || (origin && origin.z != target_turf.z))
+		if(!target_turf || target.type != steal_target_path || origin.z != target_turf.z)
 			continue
-		var/dist = get_dist(target, origin) + abs(origin.z - target_turf.z) * 1000
+		var/dist = get_dist(target, origin)
 		if(dist < closest)
 			closest = dist
 			tracked = target
-	if(tracked)
-		tracked_target_refs_by_z[cache_key] = list(
-			"origin_x" = origin.x,
-			"origin_y" = origin.y,
-			"target_ref" = WEAKREF(tracked),
-		)
 	return tracked
 
 /datum/priority_directive/poison/Destroy()
 	target_item_ref = null
-	tracked_target_refs_by_z.Cut()
+	tracked_target_candidates.Cut()
 	return ..()
 
 /datum/priority_directive/poison/get_special_action(datum/component/uplink/renegade/uplink)
