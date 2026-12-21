@@ -158,12 +158,12 @@
 	if(!(ability_type in ability_types) || !owner?.current || !iscarbon(owner.current))
 		return null
 	var/datum/action/innate/inteq_renegade_ability/ability = new ability_type
+	granted_ability_datums += ability
 	if(ability.ability_kind == "passive")
 		ability.owner = owner.current
 		ability.apply_passive(owner.current)
 	else
 		ability.Grant(owner.current)
-	granted_ability_datums += ability
 	return ability
 
 /datum/antagonist/renegade/proc/choose_granted_ability(mob/user, threshold, ability_type_text)
