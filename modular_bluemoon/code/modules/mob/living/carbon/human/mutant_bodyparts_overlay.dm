@@ -158,12 +158,16 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 
 //Обновляем только те проходы, которых коснулась правка. null = оба.
 /mob/living/carbon/human/proc/update_overlayed_parts(list/changed_layers)
-	if(!changed_layers || (HAIR_APPEARANCE in changed_layers))
-		update_hair()
-	else if(has_common_layer(changed_layers, GLOB.body_hardlight_layers))
-		update_body_hardlight()
-	if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_layers) || has_common_layer(changed_layers, list("ipc_antenna", "xenodorsal", "spines", "deco_wings")))
-		update_mutant_bodyparts()
+	if((!changed_layers || (TAIL_APPEARANCE in changed_layers)) && wear_suit?.tail_state && dna?.features["hardsuit_with_tail"])
+		// Хвост костюма входит в слой одежды. Его обновление также пересобирает волосы и мутантные части.
+		update_inv_wear_suit()
+	else
+		if(!changed_layers || (HAIR_APPEARANCE in changed_layers))
+			update_hair()
+		else if(has_common_layer(changed_layers, GLOB.body_hardlight_layers))
+			update_body_hardlight()
+		if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_layers) || has_common_layer(changed_layers, list("ipc_antenna", "xenodorsal", "spines", "deco_wings")))
+			update_mutant_bodyparts()
 	if(!changed_layers || has_common_layer(changed_layers, GLOB.mutant_overlay_genital_layers))
 		update_genitals()
 
