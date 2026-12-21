@@ -27,28 +27,28 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 
 	declaring_war = TRUE
 	var/time_to_decide = war_declaration_time_limit == INFINITY ? "без ограничения по времени" : "[DisplayTimeText(war_declaration_time_limit - (world.time - SSticker.round_start_time))]"
-	var/are_you_sure = tgui_alert(user, "Consult your team carefully before you declare war on [station_name()]. Are you sure you want to alert the enemy crew? You have [time_to_decide] to decide.", "Declare war?", list("Yes", "No"))
+	var/are_you_sure = tgui_alert(user, "Обсудите решение с командой. Вы уверены, что хотите предупредить экипаж станции [station_name()]? На принятие решения: [time_to_decide].", "Объявить войну?", list("Да", "Нет"))
 	declaring_war = FALSE
 
 	if(!check_allowed(user))
 		return
 
-	if(are_you_sure != "Yes")
-		to_chat(user, span_notice("On second thought, the element of surprise isn't so bad after all."))
+	if(are_you_sure != "Да")
+		to_chat(user, span_notice("Внезапность — тоже неплохой план."))
 		return
 
 	var/war_declaration = "Местная вооружённая группа Головорезов InteQ заявила о своем намерении полностью уничтожить [station_name()] с помощью Ядерной Боеголовки и предлагает Экипажу попробовать их остановить."
 
 	declaring_war = TRUE
-	var/custom_threat = tgui_alert(user, "Do you want to customize your declaration?", "Customize?", list("Yes", "No"))
+	var/custom_threat = tgui_alert(user, "Хотите изменить текст объявления?", "Изменить объявление?", list("Да", "Нет"))
 	declaring_war = FALSE
 
 	if(!check_allowed(user))
 		return
 
-	if(custom_threat == "Yes")
+	if(custom_threat == "Да")
 		declaring_war = TRUE
-		war_declaration = tgui_input_text(user, "Insert your custom declaration", "Declaration", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
+		war_declaration = tgui_input_text(user, "Введите текст объявления", "Объявление", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
 		declaring_war = FALSE
 
 	if(!check_allowed(user) || !war_declaration)
@@ -58,25 +58,25 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 
 /// Admin only proc to bypass checks and force a war declaration. Callable from antag panel.
 /obj/item/nuclear_challenge/proc/force_war()
-	var/are_you_sure = tgui_alert(usr, "Are you sure you wish to force a war declaration?[GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Note, the player count is under the required limit." : ""]", "Declare war?", list("Yes", "No"))
+	var/are_you_sure = tgui_alert(usr, "Вы уверены, что хотите принудительно объявить войну?[GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Число игроков ниже установленного минимума." : ""]", "Объявить войну?", list("Да", "Нет"))
 
-	if(are_you_sure != "Yes")
+	if(are_you_sure != "Да")
 		return
 
 	var/war_declaration = "Местная вооружённая группа Головорезов InteQ заявила о своем намерении полностью уничтожить [station_name()] с помощью Ядерной Боеголовки и предлагает Экипажу попробовать их остановить."
 
-	var/custom_threat = tgui_alert(usr, "Do you want to customize the declaration?", "Customize?", list("Yes", "No"))
+	var/custom_threat = tgui_alert(usr, "Хотите изменить текст объявления?", "Изменить объявление?", list("Да", "Нет"))
 
-	if(custom_threat == "Yes")
-		war_declaration = tgui_input_text(usr, "Insert your custom declaration", "Declaration", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
+	if(custom_threat == "Да")
+		war_declaration = tgui_input_text(usr, "Введите текст объявления", "Объявление", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
 
 	if(!war_declaration)
-		tgui_alert(usr, "Invalid war declaration.", "Poor Choice of Words")
+		tgui_alert(usr, "Текст объявления не может быть пустым.", "Некорректное объявление")
 		return
 
 	for(var/obj/item/circuitboard/computer/syndicate_shuttle/board as anything in GLOB.syndicate_shuttle_boards)
 		if(board.challenge_start_time)
-			tgui_alert(usr, "War has already been declared!", "War Was Declared")
+			tgui_alert(usr, "Война уже объявлена.", "Объявление войны")
 			return
 
 	war_was_declared(memo = war_declaration)

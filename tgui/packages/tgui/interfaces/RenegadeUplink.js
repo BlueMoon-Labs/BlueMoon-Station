@@ -875,7 +875,7 @@ const RecruitPanel = () => {
                   )}
                   <b>{candidate.name}</b>
                   <span>{candidate.role}</span>
-                  {candidate.nearby && <small>Рядом</small>}
+                  {!!candidate.nearby && <small>Рядом</small>}
                 </button>
               ))}
             </div>

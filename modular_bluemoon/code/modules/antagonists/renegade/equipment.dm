@@ -538,7 +538,7 @@
 		to_chat(user, span_warning("Маяк уже активен. Найдите его и смените частоту взаимодействия."))
 		return
 	var/turf/place = get_turf(user)
-	if(!place || !directive.center_turf || get_dist(place, directive.center_turf) > 5)
+	if(!place || !directive.center_turf || place.z != directive.center_turf.z || get_dist(place, directive.center_turf) > 5)
 		to_chat(user, span_warning("Слишком далеко от места установки. Проверьте метку в аплинке."))
 		return
 	var/obj/structure/renegade_beacon/beacon = new(place, directive)

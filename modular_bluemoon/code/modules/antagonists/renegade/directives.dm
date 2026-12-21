@@ -131,7 +131,7 @@
 	for(var/datum/component/uplink/renegade/uplink in uplinks)
 		var/datum/mind/owner_mind = uplink.resolve_mind()
 		log_directive("Priority directive: [objective_explanation]. Assigned: [owner_mind ? key_name(owner_mind.current) : "Unknown"].")
-	mission_update("New priority directive relayed to available uplinks. [objective_explanation]", prefix = "")
+	mission_update("Новая приоритетная директива передана доступным аплинкам. [objective_explanation]", prefix = "")
 
 /datum/priority_directive/proc/add_antagonist_team(list/uplinks_input, list/data_input = null)
 	SHOULD_NOT_OVERRIDE(TRUE)
@@ -170,7 +170,7 @@
 /datum/priority_directive/proc/get_details(datum/component/uplink/renegade/uplink)
 	return details
 
-/datum/priority_directive/proc/mission_update(message, prefix = "IMPORTANT MISSION CRITICAL NOTIFICATION: ")
+/datum/priority_directive/proc/mission_update(message, prefix = "ВАЖНОЕ СООБЩЕНИЕ ПО ЗАДАНИЮ: ")
 	PROTECTED_PROC(TRUE)
 	for(var/datum/directive_team/team in teams)
 		team.send_message("[prefix][uppertext(message)]")
