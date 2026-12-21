@@ -34,11 +34,13 @@
 		var/mob/living/carbon/human/M = loc
 		if(!ishuman(loc))
 			return
-		// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
-		// var/datum/dna/D = M.dna
-		// if(D.features["hardsuit_with_tail"])
-		// 	var/tail_under_suit = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'
-		// 	. += mutable_appearance(tail_under_suit, tail_state)
+		if(tail_state && tail_state != "none" && M.dna?.features["hardsuit_with_tail"] && !M.get_bodypart_effect_params("tail"))
+			// Для некоторых костюмов заявлена поддержка тавров, но в DMI нет нужного спрайта.
+			var/has_taur_sprite = (style_flags & STYLE_ALL_TAURIC) && icon_exists(icon_file, used_state)
+			var/open_rig = istype(src, /obj/item/clothing/suit/space/hardsuit) && !M.worn_suit_hides_tail()
+			if(!has_taur_sprite && !open_rig)
+				var/tail_icon = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'
+				. += mutable_appearance(tail_icon, tail_state)
 		var/obj/item/clothing/under/U = M.w_uniform
 		//SANDSTORM EDIT
 		if(istype(U) && !CHECK_BITFIELD(U.flags_inv, HIDEACCESSORY))
