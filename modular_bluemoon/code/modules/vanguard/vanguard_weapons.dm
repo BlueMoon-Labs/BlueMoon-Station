@@ -17,7 +17,7 @@
 	name = "Vanguard miniature energy gun"
 	desc = "Modernized version of standart miniature energy gun with a built-in flashlight and changebale cell, usable by Vanguard squadrons. Seemes like switch is stuck in kill mode"
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
-	icon_state = "laspistol"
+	icon_state = "flashgun"
 	item_state = "gun"
 	mag_type = /obj/item/ammo_box/magazine/recharge/vanguard
 	automatic_burst_overlay = FALSE

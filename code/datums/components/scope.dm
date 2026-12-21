@@ -10,7 +10,6 @@
 	var/last_y
 	var/first_pan = TRUE
 	var/activation_mouse_params
-	var/previous_hud_version
 
 /datum/component/scope/Initialize(range_modifier = 1, category = "scope", severity = 1)
 	if(!isitem(parent))
@@ -62,9 +61,6 @@
 	if(!tracker)
 		return FALSE
 	owner = user
-	if(user.hud_used)
-		previous_hud_version = user.hud_used.hud_version
-		user.hud_used.show_hud(HUD_STYLE_NOHUD)
 	RegisterSignal(user, COMSIG_MOB_CLIENT_LOGOUT, PROC_REF(on_user_logout))
 	RegisterSignal(user, COMSIG_LIVING_DEATH, PROC_REF(on_user_death))
 	RegisterSignal(user, COMSIG_MOB_SWAP_HANDS, PROC_REF(on_user_swap_hands))
@@ -76,7 +72,7 @@
 	return TRUE
 
 /datum/component/scope/proc/stop_zooming(mob/user = owner)
-	if(!tracker && !owner)
+	if(!tracker)
 		return FALSE
 	STOP_PROCESSING(SSprojectiles, src)
 	if(owner)
@@ -85,9 +81,6 @@
 			animate(owner.client, 0.2 SECONDS, pixel_x = 0, pixel_y = 0)
 		if(owner.fullscreens[category] == tracker)
 			owner.clear_fullscreen(category, 0)
-		if(!isnull(previous_hud_version) && owner.hud_used?.hud_version == HUD_STYLE_NOHUD)
-			owner.hud_used.show_hud(previous_hud_version)
-	previous_hud_version = null
 	tracker = null
 	owner = null
 	last_x = null

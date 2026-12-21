@@ -32,8 +32,6 @@ SUBSYSTEM_DEF(zclear)
 
 	//List of free, empty z-levels.
 	var/list/datum/space_level/free_levels
-	//Уровни из пула, уже выданные генератору, но ещё не начавшие отслеживаться.
-	var/list/datum/space_level/pending_tracking_levels
 
 	//WHITE-STEEL FIX: количество готовых z-уровней, создаваемых в пул на старте раунда.
 	var/seeded_pool_levels = ZCLEAR_SEEDED_POOL_LEVELS
@@ -258,7 +256,6 @@ SUBSYSTEM_DEF(zclear)
 	while(LAZYLEN(free_levels))
 		var/datum/space_level/picked_level = pick(free_levels)
 		LAZYREMOVE(free_levels, picked_level)
-		LAZYADD(pending_tracking_levels, picked_level)
 		//In 1 minute we will begine tracking when all mobs have left the z-level.
 		//Begin tracking. In the rare case that someone got into a free z-level then just allow them to float there with no ruins. Space is pretty empty you know.
 		addtimer(CALLBACK(src, .proc/begin_tracking, picked_level), 60 SECONDS)
@@ -280,7 +277,6 @@ SUBSYSTEM_DEF(zclear)
 	if(dynamic_levels_created < max_dynamic_levels)
 		dynamic_levels_created++
 		var/datum/space_level/picked_level = SSmapping.add_new_zlevel("Dynamic free level [seeded_pool_levels + dynamic_levels_created]", ZTRAITS_SPACE, orbital_body_type = null)
-		LAZYADD(pending_tracking_levels, picked_level)
 		//Новый уровень BYOND заполнен world.turf (/turf/open/space/basic) без Initialize - вокруг
 		//руины оставался «мёртвый» космос без параллакса. Заменяем на полноценный /turf/open/space.
 		initialize_space_level(picked_level.z_value)
@@ -309,7 +305,6 @@ SUBSYSTEM_DEF(zclear)
 		CHECK_TICK
 
 /datum/controller/subsystem/zclear/proc/begin_tracking(datum/space_level/sl)
-	LAZYREMOVE(pending_tracking_levels, sl)
 	LAZYOR(autowipe, sl)
 
 
@@ -543,16 +538,6 @@ SUBSYSTEM_DEF(zclear)
 	var/list/possible_transtitons = list()
 	for(var/datum/space_level/D as() in SSmapping.z_list)
 		if(!D)
-			continue
-		// Не отправляем атомы на уровни временных миссий: их позже удалит zclear.
-		if(D in free_levels || D in pending_tracking_levels || D in autowipe)
-			continue
-		var/is_being_wiped = FALSE
-		for(var/datum/zclear_data/clear_data as() in processing_levels)
-			if(clear_data.zvalue == D.z_value)
-				is_being_wiped = TRUE
-				break
-		if(is_being_wiped)
 			continue
 		if (D.linkage == CROSSLINKED)
 			possible_transtitons += D.z_value

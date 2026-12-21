@@ -1,7 +1,6 @@
 //WHITE-STEEL FIX: сколько подряд на руине не должно быть живых игроков, прежде чем
 //экспедиционный шаттл уедет сам. Защита от транзитного сбоя проверки.
 #define MISSION_SHUTTLE_EMPTY_GRACE (30 SECONDS)
-#define ORBITAL_OBJECTIVE_PAYOUT_CAP 10000
 
 /datum/orbital_objective
 	var/name = "Null Objective"
@@ -86,7 +85,7 @@
 	qdel(target)
 
 /datum/orbital_objective/proc/generate_payout()
-	payout = rand(min(min_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP), min(max_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP))
+	payout = rand(min_payout, max_payout)
 
 /datum/orbital_objective/proc/generate_attached_beacon()
 	linked_beacon = new
@@ -530,5 +529,3 @@
 	log_econ("Орбитальное задание \"[name]\" выполнено: награда [payout] кр., оплачено [paid] кр., рейнджерам [length(ranger_accounts)] x [ranger_share], экипажу [length(crew_accounts)] x [crew_share], снабжению [cargo_dep ? cargo_money : 0]")
 	//Delete
 	QDEL_NULL(SSorbits.current_objective)
-
-#undef ORBITAL_OBJECTIVE_PAYOUT_CAP
