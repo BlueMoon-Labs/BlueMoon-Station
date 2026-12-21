@@ -5,6 +5,7 @@
 	limbs_id = SPECIES_MAMMAL
 	species_category = SPECIES_CATEGORY_ROBOT
 	species_language_holder = /datum/language_holder/protean
+	languagewhitelist = list("Encoded Audio Language")
 	siemens_coeff = 1.5
 	exotic_bloodtype = "FE"
 	exotic_blood = /datum/reagent/iron
@@ -23,8 +24,9 @@
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	inherent_traits = list(TRAIT_NOBREATH, TRAIT_NOHUNGER, TRAIT_NOTHIRST, TRAIT_STABLEHEART, TRAIT_LIMBATTACHMENT,
 		TRAIT_GENELESS, TRAIT_TOXIMMUNE, TRAIT_NEVER_WOUNDED, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
-		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
+		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
 		CAN_BE_OPERATED_WITHOUT_PAIN)
+	mutant_organs = list(/obj/item/organ/synthetic_radio)
 	var/list/abilities = list()
 	var/list/form_abilities = list()
 	// Косметика: скин встроенного МОДа под профессию (темы suit storage юнитов), без изменения темы и характеристик.
@@ -59,6 +61,7 @@
 	var/datum/action/protean/busy_action
 	var/static/list/protean_verbs = list(
 		/mob/living/carbon/proc/protean_ui,
+		/mob/living/carbon/proc/protean_pda,
 		/mob/living/carbon/proc/protean_heal,
 		/mob/living/carbon/proc/protean_lock,
 		/mob/living/carbon/proc/protean_transform,
@@ -81,12 +84,15 @@
 	add_verb(human, protean_verbs)
 	grant_abilities(human)
 	grant_forms(human)
+	// Встроенное радио Protean управляется через системный монитор синтетиков.
+	give_synth_system(human)
 
 /datum/species/protean/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	UnregisterSignal(human, list(COMSIG_PROTEAN_ORGAN_INSERTED, COMSIG_PROTEAN_LIMB_ATTACHED))
 	remove_verb(human, protean_verbs)
 	clear_abilities()
 	clear_forms()
+	clear_synth_system(human)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/reform)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
@@ -114,7 +120,8 @@
 /datum/species/protean/proc/equip_modsuit(mob/living/carbon/human/human)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	if(!suit)
-		suit = new(human.drop_location())
+		// Встроенный MOD создаётся до выбора стартовой точки, поэтому не кладём его на тайл лобби.
+		suit = new()
 		set_protean_modsuit(human, suit)
 	var/obj/item/mod/core/protean/core = suit.core
 	core.set_linked_protean(human)
@@ -146,10 +153,10 @@
 	to_chat(human, span_notice("Your nanomass assimilates the foreign organ."))
 
 /datum/species/protean/apply_damage(damage, damagetype = BRUTE, def_zone, blocked, mob/living/carbon/human/H, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, can_dismember = TRUE)
-	if(!forced && H.loc == get_protean_modsuit(H))
+	if(H && !forced && H.loc == get_protean_modsuit(H))
 		return FALSE
 	. = ..()
-	if(!.)
+	if(!. || !H)
 		return
 	var/obj/item/organ/stomach/protean/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
 	if(istype(stomach))

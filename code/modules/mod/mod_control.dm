@@ -414,6 +414,8 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 
 /obj/item/mod/control/worn_overlays(isinhands = FALSE, icon_file)
 	. = ..()
+	if(!isinhands)
+		. += get_armor_plate_overlays("control", get_armor_visual_tier(), FALSE, get_visual_skin())
 	if(!is_active())
 		return
 	if(get_visual_skin() == "luna")
@@ -611,6 +613,8 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 	old_module.mod = null
 
 /obj/item/mod/control/proc/can_install_armor(obj/item/mod/module/armor/module, mob/user)
+	if(!istype(module, /obj/item/mod/module/armor))
+		return FALSE
 	if(locate(/obj/item/mod/module/stealth/wraith) in modules)
 		if(user)
 			balloon_alert(user, "несовместимо с Wraith")

@@ -150,7 +150,7 @@
 /datum/techweb_node/exp_surgery
 	id = "exp_surgery"
 	display_name = "Experimental Surgery"
-	description = "Когда эволюции недостаточно быстро."
+	description = "Когда эволюция недостаточно быстра."
 	informing_radio_channels = list(RADIO_CHANNEL_MEDICAL)
 	prereq_ids = list("adv_surgery")
 	design_ids = list("surgery_pacify","surgery_vein_thread","surgery_muscled_veins","surgery_nerve_splice","surgery_nerve_ground","surgery_ligament_hook","surgery_ligament_reinforcement","surgery_viral_bond", "surgery_exp_dissection","surgery_heal_robo_upgrade_femto","surgery_heal_combo_upgrade")
@@ -159,7 +159,7 @@
 /datum/techweb_node/alien_surgery
 	id = "alien_surgery"
 	display_name = "Alien Surgery"
-	description = "Похитители ничего не нарушили."
+	description = "Абдукторы ничего плохого не сделали."
 	informing_radio_channels = list(RADIO_CHANNEL_MEDICAL)
 	prereq_ids = list("exp_surgery", "alientech")
 	design_ids = list("surgery_brainwashing", "surgery_robot_brainwashing", "surgery_zombie", "surgery_ext_dissection", "surgery_heal_combo_upgrade_femto")

@@ -137,6 +137,8 @@
 				else if (!inertia_moving)
 					inertia_next_move = world.time + inertia_move_delay
 					newtonian_move(direct)
+				if(length(buckled_mobs) && loc != oldloc)
+					notify_buckled_movement(oldloc)
 			moving_diagonally = 0
 			return
 
@@ -168,10 +170,13 @@
 		set_glide_size(glide_size_override, FALSE)
 
 	last_move = direct
-	if(. && has_buckled_mobs() && !handle_buckled_mob_movement(loc, direct, glide_size_override)) //movement failed due to buckled mob(s)
-		if(currently_z_moving)
-			set_currently_z_moving(FALSE, TRUE)
-		return FALSE
+	if(. && has_buckled_mobs())
+		if(!handle_buckled_mob_movement(loc, direct, glide_size_override))
+			if(currently_z_moving)
+				set_currently_z_moving(FALSE, TRUE)
+			return FALSE
+		if(!moving_diagonally)
+			notify_buckled_movement(oldloc)
 
 	// Флаг взводит Enter() у openspace, а роняем уже здесь: падать можно только после состоявшегося шага.
 	if(currently_z_moving)
@@ -180,6 +185,12 @@
 			pitfall?.zFall(src, falling_from_move = TRUE)
 		else
 			set_currently_z_moving(FALSE, TRUE)
+
+// Moved() пассажира приходит на каждую половину диагонали. Здесь уже известен итог шага.
+/atom/movable/proc/notify_buckled_movement(atom/old_loc)
+	SHOULD_CALL_PARENT(TRUE)
+	for(var/mob/living/passenger as anything in buckled_mobs)
+		SEND_SIGNAL(passenger, COMSIG_MOB_BUCKLED_MOVED, old_loc)
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	for(var/mob/living/buckled_mob as anything in buckled_mobs)

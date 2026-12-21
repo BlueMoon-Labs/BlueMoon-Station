@@ -376,7 +376,7 @@
 		"action_buttons_hide_on_spawn", "autostand", "long_strip_menu", "shift_invites", "disable_combat_cursor",
 		"disable_combat_mouse_lock", "ticket_nickname", "adminhelp_windowflash",
 		"screenshake", "damagescreenshake", "recoil_screenshake",
-		"outline_color", "screentip_color", "hud_toggle_color", "max_chat_length", "lighting_blur",
+		"outline_color", "screentip_color", "hud_toggle_color", "max_chat_length", "lighting_blur", "visibility_fade", "visibility_transition",
 		"preferred_chaos_level", "tgui_input_mode", "tgui_input_verbs", "UI_style",
 		"ghost_form", "ghost_orbit", "ghost_accs", "ghost_others", "ooccolor", "aooccolor", "custom_colors",
 		"arousable", "sexknotting",

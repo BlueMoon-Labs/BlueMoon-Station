@@ -1,6 +1,7 @@
 /datum/mod_theme/protean
 	name = "protean"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+	module_blacklist = list(/obj/item/mod/module/reagent_scanner)
 
 /obj/item/mod/control/pre_equipped/protean
 	name = "MOD control unit"
@@ -9,7 +10,7 @@
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
-	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo)
+	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo, /obj/item/mod/module/protean_kinetic_recharger, /obj/item/mod/module/protean_paint)
 	var/modlocked = FALSE
 	COOLDOWN_DECLARE(movement_cooldown)
 	var/obj/item/mod/control/stored_modsuit
@@ -17,14 +18,17 @@
 	var/list/native_modules = list()
 	var/datum/mod_theme/stored_theme
 	var/stored_skin
+	var/obj/item/modular_computer/pda/protean/integrated_pda
 
 /obj/item/mod/control/pre_equipped/protean/Initialize(mapload, new_theme, new_skin)
 	. = ..()
 	resistance_flags |= INDESTRUCTIBLE // тема перезаписывает флаги при setup_theme, возвращаем защиту корпуса
 	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 	AddElement(/datum/element/strippable/protean, GLOB.strippable_human_items)
+	integrated_pda = new /obj/item/modular_computer/pda/protean(core)
 
 /obj/item/mod/control/pre_equipped/protean/Destroy()
+	QDEL_NULL(integrated_pda)
 	var/obj/item/mod/core/protean/protean_core = core
 	var/mob/living/carbon/human/human = protean_core?.linked_protean
 	if(human)
@@ -60,7 +64,7 @@
 	stored_skin = null
 	return ..()
 
-/obj/item/mod/control/pre_equipped/protean/proc/get_protean()
+/obj/item/mod/control/pre_equipped/protean/proc/get_protean() as /mob/living/carbon/human
 	var/obj/item/mod/core/protean/protean_core = core
 	return protean_core?.linked_protean
 
@@ -72,6 +76,15 @@
 
 /obj/item/mod/control/pre_equipped/protean/can_replace_cell()
 	return FALSE
+
+/obj/item/mod/control/proc/get_module_power_factor()
+	return 1
+
+/obj/item/mod/control/pre_equipped/protean/get_module_power_factor()
+	return PROTEAN_MODULE_POWER_FACTOR
+
+/obj/item/mod/control/pre_equipped/protean/update_cell_alert()
+	wearer?.clear_alert("mod_charge")
 
 /obj/item/mod/control/pre_equipped/protean/emag_act(mob/user, obj/item/card/emag/emag_card)
 	return FALSE
@@ -362,3 +375,76 @@
 	var/obj/item/mod/module/protean_servo/servo = locate() in modules
 	if(servo?.active)
 		servo.on_deactivation()
+
+/obj/item/mod/control/pre_equipped/protean/proc/toggle_corpse_mount(mob/living/carbon/human/protean)
+	if(protean != get_protean() || protean.loc != src || is_active() || is_activating())
+		return FALSE
+	if(wearer?.stat == DEAD)
+		if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+			return FALSE
+		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
+			return FALSE
+		drop_suit()
+		return TRUE
+	if(wearer || !isturf(loc))
+		return FALSE
+	var/mob/living/carbon/human/corpse
+	for(var/mob/living/carbon/human/candidate in range(1, src))
+		if(candidate == protean || candidate.stat != DEAD || candidate.get_item_by_slot(ITEM_SLOT_BACK))
+			continue
+		var/mob/dead/observer/candidate_ghost = candidate.get_ghost(TRUE)
+		if(candidate_ghost?.can_reenter_corpse)
+			continue
+		corpse = candidate
+		break
+	if(!corpse)
+		balloon_alert(protean, "рядом нет подходящего трупа")
+		return FALSE
+	visible_message(span_notice("[src] начинает прикрепляться к [corpse]..."))
+	if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+		return FALSE
+	if(QDELETED(src) || QDELETED(protean) || QDELETED(corpse) || get_protean() != protean || protean.loc != src || wearer || corpse.stat != DEAD || !Adjacent(corpse) || corpse.get_item_by_slot(ITEM_SLOT_BACK))
+		return FALSE
+	var/mob/dead/observer/corpse_ghost = corpse.get_ghost(TRUE)
+	if(corpse_ghost?.can_reenter_corpse)
+		return FALSE
+	if(!corpse.equip_to_slot_if_possible(src, ITEM_SLOT_BACK, qdel_on_fail = FALSE, disable_warning = TRUE))
+		return FALSE
+	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
+	return TRUE
+
+/obj/item/modular_computer/pda/protean
+	name = "protean integrated PDA"
+	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
+	parent_type = /obj/item/modular_computer/pda
+	cell = null
+	has_light = FALSE
+	comp_light_luminosity = 0
+	has_pda_programs = FALSE
+	starting_programs = list(/datum/computer_file/program/messenger)
+
+/obj/item/modular_computer/pda/protean/Initialize(mapload)
+	. = ..()
+	QDEL_NULL(cell)
+
+/obj/item/modular_computer/pda/protean/use_power(amount = 0)
+	var/obj/item/mod/core/protean/core = loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	return suit?.get_protean()?.stat != DEAD
+
+/obj/item/modular_computer/pda/protean/ui_state(mob/user)
+	return GLOB.protean_pda_state
+
+GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+
+/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
+	var/obj/item/modular_computer/pda/protean/pda = src_object
+	var/obj/item/mod/core/protean/core = pda?.loc
+	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
+	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+		return UI_CLOSE
+	if(!user.client)
+		return UI_CLOSE
+	if(user.stat)
+		return UI_DISABLED
+	return UI_INTERACTIVE

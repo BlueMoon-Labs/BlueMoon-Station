@@ -26,7 +26,7 @@
 
 /datum/round_event/space_cleaner_spill/setup()
 	// Собираем скрубберы
-	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_scrubber))
 		var/turf/vent_turf = get_turf(temp_vent)
 		if(!vent_turf)
 			continue
@@ -37,7 +37,7 @@
 		atmos_devices += temp_vent
 
 	// Собираем вентили (vent_pump)
-	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
 		var/turf/vent_turf = get_turf(temp_vent)
 		if(!vent_turf)
 			continue
@@ -54,12 +54,12 @@
 	. = ..()
 	if(!.)
 		return
-	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_scrubber))
 		var/turf/vent_turf = get_turf(temp_vent)
 		if(!vent_turf || !is_station_level(vent_turf.z) || temp_vent.welded)
 			continue
 		return TRUE
-	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
 		var/turf/vent_turf = get_turf(temp_vent)
 		if(!vent_turf || !is_station_level(vent_turf.z) || temp_vent.welded)
 			continue

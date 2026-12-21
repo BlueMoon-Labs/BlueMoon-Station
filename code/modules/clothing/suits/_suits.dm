@@ -34,7 +34,7 @@
 		var/mob/living/carbon/human/M = loc
 		if(!ishuman(loc))
 			return
-		// Legacy suit tail disabled for cosmetic Hardlight; retained for restoration.
+		// Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
 		// var/datum/dna/D = M.dna
 		// if(D.features["hardsuit_with_tail"])
 		// 	var/tail_under_suit = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'

@@ -39,7 +39,8 @@
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
 	gender_specific = TRUE
-	do_colouration = FALSE // The Vox torso already has its own shaded palette.
+	color_src = MUTCOLORS // Bluemoon EDIT: Серый хвост следует отдельному цвету хвоста.
+	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER) // Bluemoon EDIT: Show the resting tail above the body when facing north.
 
@@ -47,70 +48,49 @@
 	name = "Vox"
 	icon_state = "vox_tail"
 	icon = 'modular_bluemoon/icons/mob/vox_tail.dmi'
-	do_colouration = FALSE
+	color_src = MUTCOLORS // Bluemoon EDIT: Анимация хвоста окрашивается тем же цветом, что и неподвижный хвост.
+	do_colouration = TRUE
 	recommended_species = list(SPECIES_VOX)
 
-// Bluemoon ADD: Bubber/Skyrat's classic tail and wag cycle, and five Better Vox
-// Primalis tails (TauCeti, modified by CandleJaxx), from Scrubby (CC BY-SA 3.0).
+// Bluemoon ADD: Bubber/Skyrat's classic tail and wag cycle, and the recolourable
+// Better Vox Primalis tail (TauCeti, modified by CandleJaxx), from Scrubby (CC BY-SA 3.0).
 // Primalis gets its own cycle so the longer outline and forked tip do not change when it wags.
 /datum/sprite_accessory/tails/mam_tails/vox/bubber
 	name = "Vox (Bubber)"
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
 	gender_specific = FALSE
-	color_src = NONE
+	color_src = MUTCOLORS // Bluemoon EDIT: Классический лист Bubber серый и следует цвету хвоста.
+	do_colouration = TRUE
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
-
-/datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/albino
-	name = "Vox Primalis Albino Tail"
-	icon_state = "primalis_albino"
-
-/datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/brown
-	name = "Vox Primalis Brown Tail"
-	icon_state = "primalis_brown"
-
-/datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/darkteal
-	name = "Vox Primalis Darkteal Tail"
-	icon_state = "primalis_darkteal"
-
-/datum/sprite_accessory/tails/mam_tails/vox/bubber/primalis/yellow
-	name = "Vox Primalis Yellow Tail"
-	icon_state = "primalis_yellow"
+	color_src = MUTCOLORS // Bluemoon EDIT: Лист Primalis серый и перекрашивается отдельно от тела.
+	do_colouration = TRUE
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber
 	name = "Vox (Bubber)"
 	icon_state = "bubber_vox"
 	icon = 'modular_bluemoon/icons/mob/vox_tails_bubber.dmi'
-	color_src = NONE
+	color_src = MUTCOLORS // Bluemoon EDIT: Совпадает с неподвижным хвостом Bubber.
+	do_colouration = TRUE
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis
 	name = "Vox Primalis Tail"
 	icon_state = "primalis"
+	color_src = MUTCOLORS // Bluemoon EDIT: Совпадает с неподвижным хвостом Primalis.
+	do_colouration = TRUE
 
-/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/albino
-	name = "Vox Primalis Albino Tail"
-	icon_state = "primalis_albino"
-
-/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/brown
-	name = "Vox Primalis Brown Tail"
-	icon_state = "primalis_brown"
-
-/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/darkteal
-	name = "Vox Primalis Darkteal Tail"
-	icon_state = "primalis_darkteal"
-
-/datum/sprite_accessory/tails_animated/mam_tails_animated/vox/bubber/primalis/yellow
-	name = "Vox Primalis Yellow Tail"
-	icon_state = "primalis_yellow"
-
-/// Keep a selected Vox variant; older characters and unsupported styles use the original tail.
-/proc/resolve_vox_tail_style(style) // Bluemoon ADD
-	if(istext(style) && istype(GLOB.mam_tails_list[style], /datum/sprite_accessory/tails/mam_tails/vox))
-		return style
+// Bluemoon ADD: старые варианты Primalis переносятся на перекрашиваемый хвост.
+/proc/resolve_vox_tail_style(style)
+	if(istext(style))
+		switch(style)
+			if("Vox Primalis Albino Tail", "Vox Primalis Brown Tail", "Vox Primalis Darkteal Tail", "Vox Primalis Yellow Tail")
+				return "Vox Primalis Tail"
+		if(istype(GLOB.mam_tails_list[style], /datum/sprite_accessory/tails/mam_tails/vox))
+			return style
 	return "Vox"
 
 // Bluemoon ADD: Vox facial hair sprites (CC BY-SA 3.0).

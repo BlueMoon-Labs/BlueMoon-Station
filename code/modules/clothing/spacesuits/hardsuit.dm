@@ -1339,9 +1339,9 @@
 	. = ..()
 	. += "<span class='notice'>Alt-click to recolor it.</span>"
 
-// Cosmetic Hardlight for sealed RIG and CBRN/MOPP equipment.
-// No alteration of protection, movement, pressure, temperature, coverage or damage.
-// Bypass item_action/Trigger's ui_action_click: this action must never toggle the helmet.
+// Косметический Hardlight герметизированных RIG и CBRN/MOPP.
+// Защита, скорость, давление, температура, покрытие и урон не меняются.
+// Обходим ui_action_click: кнопка Hardlight не должна переключать шлем.
 /datum/action/item_action/clothing_hardlight_action/Trigger(trigger_flags)
 	if(!IsAvailable())
 		return FALSE
@@ -1355,8 +1355,8 @@
 	desc = "ЛКМ — выбор частей тела, ПКМ — все проекции или отключение. Работает только при надетом родном шлеме."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/mod_radial.dmi'
 	button_icon_state = "open"
-	// Start with standard accessory projections. Full body layers remain opt-in.
-	var/list/selected_layers = list("ears", "snout", "tail", "taur", "horns", "insect_wings", "deco_wings", "ipc_antenna", "xenodorsal", "spines")
+	// Морда и проекции тела включаются только по выбору игрока.
+	var/list/selected_layers = list("ears", "tail", "taur", "horns", "insect_wings", "deco_wings", "ipc_antenna", "xenodorsal", "spines")
 	var/datum/overlay_effect/hardlight_effect
 	var/obj/item/clothing/head/watched_helmet
 	var/datum/mod_hardlight_editor/editor
@@ -1391,6 +1391,18 @@
 	if(human.head == watched_helmet && watched_helmet.loc == human && watched_helmet == get_native_head())
 		return human
 
+/datum/action/item_action/rig_hardlight/IsAvailable(silent = FALSE)
+	return !!get_sealed_wearer() && ..()
+
+/// Обновляем обе кнопки при изменении герметизации.
+/datum/action/item_action/rig_hardlight/proc/update_hardlight_buttons()
+	UpdateButtons(status_only = TRUE)
+	var/obj/item/clothing/suit/suit = target
+	if(!QDELETED(suit))
+		var/datum/action/item_action/rig_hardlight_style/style = locate(/datum/action/item_action/rig_hardlight_style) in suit.actions
+		if(!QDELETED(style) && style.owner == owner)
+			style.UpdateButtons(status_only = TRUE)
+
 /datum/action/item_action/rig_hardlight/proc/watch_head(obj/item/clothing/head/new_head)
 	if(watched_helmet == new_head)
 		return
@@ -1420,15 +1432,17 @@
 	RegisterSignal(suit, COMSIG_ITEM_EQUIPPED, PROC_REF(on_suit_equipped))
 	watch_head(get_native_head())
 	head_confirmed = !QDELETED(watched_helmet) && human.head == watched_helmet && watched_helmet.loc == human
-	refresh_hardlight()
+	refresh_hardlight(refresh_tail = TRUE)
 
 /datum/action/item_action/rig_hardlight/proc/unseal()
+	var/refresh_tail = head_confirmed && istype(target, /obj/item/clothing/suit/space/hardsuit)
 	head_confirmed = FALSE
 	session_serial++
 	QDEL_NULL(editor)
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human = owner
-		human.clear_rig_hardlight(hardlight_effect)
+		human.clear_rig_hardlight(hardlight_effect, refresh_tail = refresh_tail)
+	update_hardlight_buttons()
 
 /datum/action/item_action/rig_hardlight/Remove(mob/user)
 	if(owner && owner == user)
@@ -1468,7 +1482,7 @@
 
 /datum/action/item_action/rig_hardlight/proc/on_head_created(datum/source, obj/item/clothing/head/new_head)
 	SIGNAL_HANDLER
-	// MakeHelmet emits before the caller assigns suit.helmet/hood. Never activate here.
+	// MakeHelmet отправляет сигнал до присваивания suit.helmet/hood. Здесь не активируем поле.
 	unseal()
 	watch_head(new_head)
 
@@ -1477,21 +1491,21 @@
 	if(source != watched_helmet || slot != ITEM_SLOT_HEAD || user != owner)
 		unseal()
 		return
-	// Human.equip_to_slot has already assigned human.head before item.equipped.
+	// Human.equip_to_slot присваивает human.head до вызова item.equipped.
 	head_confirmed = TRUE
 	if(!get_sealed_wearer())
 		unseal()
 		return
-	refresh_hardlight()
+	refresh_hardlight(refresh_tail = TRUE)
 
 /datum/action/item_action/rig_hardlight/proc/on_helmet_removed(datum/source)
 	SIGNAL_HANDLER
-	// Clear even if the old slot is still set during a forced unequip.
+	// Очищаем поле даже при принудительном снятии, пока старый слот ещё заполнен.
 	unseal()
 
 /datum/action/item_action/rig_hardlight/proc/on_helmet_moved(datum/source)
 	SIGNAL_HANDLER
-	// Movement alone cannot re-arm a previously removed helmet.
+	// Перемещение само по себе не герметизирует ранее снятый шлем.
 	if(head_confirmed && !get_sealed_wearer())
 		unseal()
 
@@ -1500,17 +1514,19 @@
 	unseal()
 	watch_head(null)
 
-/datum/action/item_action/rig_hardlight/proc/refresh_hardlight()
+/datum/action/item_action/rig_hardlight/proc/refresh_hardlight(refresh_tail = FALSE)
+	refresh_tail = refresh_tail && istype(target, /obj/item/clothing/suit/space/hardsuit)
+	update_hardlight_buttons()
 	var/mob/living/carbon/human/human = get_sealed_wearer()
 	if(!human || QDELETED(hardlight_effect))
 		if(ishuman(owner))
 			var/mob/living/carbon/human/old_wearer = owner
-			old_wearer.clear_rig_hardlight(hardlight_effect)
+			old_wearer.clear_rig_hardlight(hardlight_effect, refresh_tail = refresh_tail)
 		return
 	if(!length(selected_layers))
-		human.clear_rig_hardlight(hardlight_effect)
+		human.clear_rig_hardlight(hardlight_effect, refresh_tail = refresh_tail)
 		return
-	human.set_rig_hardlight(selected_layers, hardlight_effect)
+	human.set_rig_hardlight(selected_layers, hardlight_effect, refresh_tail = refresh_tail)
 
 /datum/action/item_action/rig_hardlight/proc/set_hardlight_style(new_color, effect_type)
 	if(!get_sealed_wearer() || QDELETED(hardlight_effect) || !valid_mod_hardlight_style(new_color, effect_type))
@@ -1545,7 +1561,7 @@
 		"belly" = new /image(icon_icon, "belly"),
 	)
 	var/image/hair_preview = image(null)
-	hair_preview.overlays = human.overlays_standing[HAIR_LAYER]
+	hair_preview.overlays = human.get_hardlight_hair_overlays()
 	choices["hair"] = hair_preview
 	for(var/obj/item/bodypart/part as anything in human.bodyparts)
 		var/image/preview = image(null)
@@ -1595,6 +1611,13 @@
 	if(human.wear_suit != suit || suit.loc != human)
 		return
 	return ..()
+
+/datum/action/item_action/rig_hardlight_style/IsAvailable(silent = FALSE)
+	var/obj/item/clothing/suit/suit = target
+	if(QDELETED(suit) || !owner)
+		return FALSE
+	var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in suit.actions
+	return !QDELETED(field) && field.get_sealed_wearer() == owner && ..()
 
 /datum/action/item_action/rig_hardlight_style/Trigger(trigger_flags)
 	var/obj/item/clothing/suit/suit = target

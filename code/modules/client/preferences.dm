@@ -52,6 +52,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_colors = TOGGLES_DEFAULT_CUSTOM_COLORS
 	var/ooccolor = "#c43b23"
 	var/aooccolor = "#ce254f"
+	var/ooc_nickname = ""
+	var/ooc_icon = OOC_PROFILE_DEFAULT_ICON
+	var/ooc_effect = "none"
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
@@ -354,7 +357,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
-"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
@@ -445,6 +449,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/ambientocclusion = TRUE
 	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
+	var/visibility_fade = VISIBILITY_FADE_DEFAULT
+	var/visibility_transition = VISIBILITY_TRANSITION_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
 	var/lighting_brightness = LIGHTING_BRIGHTNESS_DEFAULT
@@ -489,6 +495,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/belly_prefs = list()
 	var/vore_taste = ""
 	var/vore_smell = ""
+	var/eating_privacy_global = FALSE
 	var/toggleeatingnoise = TRUE
 	var/toggledigestionnoise = TRUE
 	var/hound_sleeper = TRUE
@@ -1480,6 +1487,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.socks_color = socks_color
 	character.taste_desc = vore_taste
 	character.smell_desc = vore_smell
+	character.eating_privacy_global = eating_privacy_global
 
 	var/datum/species/chosen_species
 	if(!roundstart_checks || (pref_species.id in GLOB.roundstart_races))

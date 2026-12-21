@@ -59,7 +59,7 @@
 	name = "The paper mask"
 	alternate_worn_layer = BACK_LAYER
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
+/obj/item/clothing/mask/gas/catcrin_version/mihana_mask
 	name = "Andromeda Mask"
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
 	icon_state = "mihana_mask"
@@ -145,7 +145,7 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 
-/obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
+/obj/item/clothing/mask/gas/catcrin_version/winter_mask
 	name = "Ami's Winter Mask"
 	desc = "If you look closely, the owner's name, Ami'Ira Vel'Ssaran, is written on the inside of the mask. On the outside, it's a regular white military-style mask."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
@@ -387,6 +387,9 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	return TRUE
 
 /datum/action/item_action/polychromic/circuit/proc/build_tint_matrix()
+	return build_circuit_tint(selected_color)
+
+/proc/build_circuit_tint(selected_color, preserve_alpha = FALSE)
 	if(selected_color == COLOR_RED)
 		return null
 	var/list/channels = ReadRGB(selected_color)
@@ -396,6 +399,15 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	var/red = (channels[1] + offset) / 255
 	var/green = (channels[2] + offset) / 255
 	var/blue = (channels[3] + offset) / 255
+	// У полупрозрачного следа светоцикла собственная альфа, перекрашиваем его целиком.
+	if(preserve_alpha)
+		return list(
+			red, green, blue, 0,
+			1 - red, 1 - green, 1 - blue, 0,
+			0, 0, 0, 0,
+			0, 0, 0, 1,
+			0, 0, 0, 0,
+		)
 	// На втором слое G задаёт белый блик, а разность R и G задаёт насыщенность.
 	// При R - G до 1 корпус и дым остаются нетронутыми, от 6 перекраска полная.
 	// Учитываем исходную альфу, так как прозрачный фон маски содержит розовый RGB.

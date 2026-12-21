@@ -128,15 +128,15 @@
 	for(var/index in 1 to length(expected_values))
 		TEST_ASSERT_EQUAL(actual_values[index], expected_values[index], "Превью сохранило устаревший элемент [index] матрицы позы")
 
-/// Two separated pixels must survive in all four directions, including a 32px sprite.
-/// A repeated mask must cover both sides of a wide/tall sprite, without changing its dimensions.
+/// Два отдельных пикселя сохраняются при всех четырёх направлениях, включая спрайты 32px.
+/// Маска покрывает широкий или высокий спрайт без изменения его размеров.
 /datum/unit_test/hardlight_mask_tiled_coverage/Run()
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
 	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
 	var/icon/mask = icon('icons/effects/effects.dmi', "nothing")
 	mask.Scale(64, 64)
 	mask.DrawBox("#ffffff", 1, 1, 64, 64)
-	// A distinctive pixel also checks that the second tile is repeated, not stretched.
+	// Отличающийся пиксель проверяет повторение маски без растягивания.
 	mask.DrawBox("#000000", 2, 2)
 	effect.pre_build_icon = mask
 	for(var/list/dims as anything in list(list(32, 32), list(64, 64), list(96, 32), list(32, 96), list(96, 96), list(128, 64)))
@@ -168,3 +168,70 @@
 	TEST_ASSERT_EQUAL(mask.Width(), 64, "Shared mask was resized")
 	TEST_ASSERT_EQUAL(mask.Height(), 64, "Shared mask was resized")
 	TEST_ASSERT_EQUAL(mask.GetPixel(2, 2), "#000000", "Shared mask was modified")
+
+/// При одинаковом визуальном слое передняя часть рисуется после груди и живота.
+/datum/unit_test/hardlight_genital_layer_order/Run()
+	TEST_ASSERT(PENIS_LAYER_INDEX > BREASTS_LAYER_INDEX && PENIS_LAYER_INDEX > BELLY_LAYER_INDEX, "Передний слой должен идти после груди и живота")
+	TEST_ASSERT_EQUAL(GENITAL_LAYER_INDEX_LENGTH, 8, "Перестановка не должна менять длину массива")
+
+/datum/unit_test/hardlight_preview_source_isolation/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/rig_effect = allocate(/datum/overlay_effect)
+	var/datum/overlay_effect/mod_effect = allocate(/datum/overlay_effect)
+	rig_effect.apply_color("#ff0000")
+	mod_effect.apply_color("#00ff00")
+	human.set_rig_hardlight(list(BODY_ZONE_L_ARM), rig_effect)
+	human.apply_bodypart_overlays(list(BODY_ZONE_R_ARM), effect_datum = mod_effect)
+	var/atom/movable/screen/map_view/mod_hardlight/preview = allocate(/atom/movable/screen/map_view/mod_hardlight)
+	preview.snapshot(human, rig_effect)
+	var/own_count = 0
+	var/foreign_count = 0
+	for(var/index in 1 to length(preview.base_overlays))
+		var/mutable_appearance/projection = preview.base_overlays[index]
+		if(!istype(projection))
+			continue
+		if(projection.used_effect_datum == rig_effect)
+			own_count++
+			TEST_ASSERT(index in preview.source_positions, "Предпросмотр должен изменять проекции RIG")
+		else if(projection.used_effect_datum == mod_effect)
+			foreign_count++
+			TEST_ASSERT(!(index in preview.source_positions), "Проекция MOD не должна перекрашиваться редактором RIG")
+	TEST_ASSERT(own_count && foreign_count, "Предпросмотр должен содержать оба источника")
+	TEST_ASSERT_EQUAL(length(preview.sources), own_count, "Редактор должен менять только собственные проекции")
+	TEST_ASSERT(preview.update_preview(human, "#0000ff", rig_effect.type, SOUTH, 1), "Не удалось обновить цвет предпросмотра")
+	TEST_ASSERT_EQUAL(mod_effect.color, "#00ff00", "Редактор RIG не должен менять эффект MOD")
+	human.clear_rig_hardlight(rig_effect)
+	human.clear_bodypart_overlays()
+
+/datum/unit_test/hardlight_hidden_hair/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	human.hair_style = "Afro"
+	var/obj/item/clothing/head/helmet/space/hardsuit/captain/helmet = allocate(/obj/item/clothing/head/helmet/space/hardsuit/captain)
+	TEST_ASSERT(human.equip_to_slot_if_possible(helmet, ITEM_SLOT_HEAD, disable_warning = TRUE, bypass_equip_delay_self = TRUE), "Шлем должен надеваться")
+	var/datum/overlay_effect/effect = allocate(/datum/overlay_effect)
+	human.set_rig_hardlight(list("hair"), effect)
+	var/found = FALSE
+	for(var/mutable_appearance/projection as anything in human.overlays_standing[BODY_HARDLIGHT_LAYER])
+		if(projection.used_effect_datum == effect && projection.hardlight_state == "hair_afro")
+			found = TRUE
+	TEST_ASSERT(found, "Закрытый шлем не должен скрывать проекцию причёски")
+	for(var/mutable_appearance/hair as anything in human.overlays_standing[HAIR_LAYER])
+		TEST_ASSERT(hair.icon_state != "hair_afro", "Обычные волосы не должны пробиваться через шлем")
+	TEST_ASSERT(helmet.flags_inv & HIDEHAIR, "Проекция не должна менять флаги одежды")
+	human.clear_rig_hardlight(effect)
+
+/// Приоритет MOD в совпадающих полях сохраняется и при анимации хвоста.
+/datum/unit_test/hardlight_wagging_tail_key/Run()
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	var/datum/overlay_effect/rig_effect = allocate(/datum/overlay_effect)
+	var/datum/overlay_effect/mod_effect = allocate(/datum/overlay_effect)
+	human.set_rig_hardlight(list("tail"), rig_effect)
+	var/list/params = human.get_bodypart_effect_params("tailwag")
+	TEST_ASSERT_NOTNULL(params, "Анимированный хвост должен использовать поле RIG")
+	TEST_ASSERT_EQUAL(params[3], rig_effect, "Анимированный хвост должен использовать эффект RIG")
+	human.apply_bodypart_overlays(list("tail"), effect_datum = mod_effect)
+	params = human.get_bodypart_effect_params("tailwag")
+	TEST_ASSERT_NOTNULL(params, "Анимированный хвост должен использовать поле MOD")
+	TEST_ASSERT_EQUAL(params[3], mod_effect, "MOD сохраняет приоритет для анимированного хвоста")
+	human.clear_bodypart_overlays()
+	human.clear_rig_hardlight(rig_effect)

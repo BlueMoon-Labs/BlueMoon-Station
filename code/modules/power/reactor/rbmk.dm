@@ -362,7 +362,7 @@ BLUEMOON REMOVAL END */
 	radiation_pulse(get_turf(src), temperature*radioactivity_spice_multiplier) // BLUEMOON CHANGES - более безопасная проверка на src.loc
 	if(power >= 93 && world.time >= next_flicker) //You're overloading the reactor. Give a more subtle warning that power is getting out of control.
 		next_flicker = world.time + 2 MINUTES
-		for(var/obj/machinery/light/L in GLOB.machines)
+		for(var/obj/machinery/light/L as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 			if(prob(25) && L.z == z) //If youre running the reactor cold though, no need to flicker the lights.
 				L.flicker()
 		investigate_log("Reactor overloading at [power]% power", INVESTIGATE_SINGULO)

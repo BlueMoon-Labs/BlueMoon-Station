@@ -161,7 +161,7 @@
 
 /datum/action/innate/ability/protean_beastform
 	name = "Форма зверя"
-	desc = "Выбрать спрайт зверя вместо лужи нанитов, как у ПАИ, или вернуться в лужу. Зверь быстрее лужи, но получает на 25% больше входящего урона и расходует металл в полтора раза быстрее."
+	desc = "Выбрать спрайт зверя вместо лужи нанитов, как у ПАИ, или вернуться в лужу. Зверь движется с обычной скоростью гуманоида, получает на 25% больше входящего урона и расходует металл в полтора раза быстрее."
 	background_icon_state = "bg_tech_blue"
 	var/static/list/beast_choices = list(
 		"Лужа нанитов" = null,
@@ -245,11 +245,15 @@
 	COOLDOWN_START(src, movement_cooldown, PROTEAN_MOD_MOVE_DELAY)
 	if(wearer)
 		// Контроль тела: с активным сервомодулем Protean внутри костюма
-		// ведёт тело носителя, как встроенный ИИ МОДа.
+		// ведёт тело носителя, как встроенный ИИ МОДа. Режим ограничен
+		// перемещением и оплачивает каждый шаг зарядом ядра.
 		var/obj/item/mod/module/protean_servo/servo = locate() in modules
-		if(!servo?.active || wearer.pulledby?.grab_state > GRAB_PASSIVE || !wearer.Process_Spacemove(direction))
+		if(!servo?.active || wearer.pulledby?.grab_state > GRAB_PASSIVE || !servo.check_power(servo.movement_power_cost) || !wearer.Process_Spacemove(direction))
 			return FALSE
-		return step(wearer, direction)
+		if(!step(wearer, direction))
+			return FALSE
+		servo.drain_power(servo.movement_power_cost)
+		return TRUE
 	return step(src, direction)
 
 /datum/action/innate/ability/humanoid_customization/protean/Destroy()

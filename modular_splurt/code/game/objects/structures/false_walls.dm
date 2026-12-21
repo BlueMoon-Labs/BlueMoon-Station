@@ -11,8 +11,8 @@
 /obj/structure/falsewall/wood/mushroom
 	name = "mushroom wall"
 	desc = "A wall with mushroom plating."
-	icon = 'modular_splurt/icons/turf/walls/wall_shadow.dmi'
-	icon_state = "shadow"
+	icon = 'modular_splurt/icons/turf/walls/wall_mushwood.dmi'
+	icon_state = "mushwood"
 	mineral = /obj/item/stack/sheet/mineral/wood/mushroom
 	walltype = /turf/closed/wall/mineral/wood/mushroom
 	canSmoothWith = list(/turf/closed/wall/mineral/wood/mushroom, /obj/structure/falsewall/wood/mushroom, /turf/closed/wall/mineral/wood/mushroom/nonmetal)
