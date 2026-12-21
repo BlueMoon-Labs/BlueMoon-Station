@@ -111,8 +111,9 @@
 	var/list/final_operation_types = list(
 		/datum/objective/renegade/final_operation/hijack,
 		/datum/objective/renegade/final_operation/nuclear,
-		/datum/objective/renegade/final_operation/reinforcement,
 	)
+	if(owner.current?.onSyndieBase())
+		final_operation_types += /datum/objective/renegade/final_operation/reinforcement
 	if(GLOB.main_supermatter_engine && !QDELETED(GLOB.main_supermatter_engine))
 		final_operation_types += /datum/objective/renegade/final_operation/crystal
 	if(length(SSjob.get_living_heads()))
@@ -440,7 +441,7 @@
 
 /datum/objective/renegade/final_operation/reinforcement
 	name = "renegade_final_reinforcement"
-	explanation_text = "ФИНАЛЬНАЯ ОПЕРАЦИЯ: вызовите ядерных оперативников InteQ."
+	explanation_text = "ФИНАЛЬНАЯ ОПЕРАЦИЯ: вызовите ядерных оперативников InteQ с базы."
 
 /datum/objective/renegade/final_operation/reinforcement/prepare_operation()
 	var/obj/item/antag_spawner/nuke_ops/renegade/beacon = new(get_turf(owner.current))
