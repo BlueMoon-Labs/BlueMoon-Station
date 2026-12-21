@@ -329,7 +329,11 @@
 
 /obj/item/storage/box/ammo/wt
 	name = "box of WT ammo"
-	ammo = /obj/item/ammo_box/magazine/wt550m9
+	ammo = /obj/item/ammo_box/magazine/wt550m9/wtap
+
+/obj/item/storage/box/ammo/acr
+	name = "box of ACR ammo"
+	ammo = /obj/item/ammo_box/magazine/acr5m30/ap
 
 /obj/item/storage/box/ammo/m10mm
 	name = "box of M10mm ammo"
