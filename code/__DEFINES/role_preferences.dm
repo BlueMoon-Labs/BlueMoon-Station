@@ -8,6 +8,7 @@
 //then you MUST update the database!
 #define ROLE_INTEQ					"InteQ"
 #define ROLE_TRAITOR				"traitor"
+#define ROLE_RENEGADE				"renegade"
 #define ROLE_OPERATIVE				"operative"
 #define ROLE_CHANGELING				"changeling"
 #define ROLE_CHANGELING_MIDROUND	"Changeling (Meteor)"
@@ -70,6 +71,7 @@
 //(in game days played) to play that role
 GLOBAL_LIST_INIT(special_roles, list(
 	ROLE_TRAITOR = /datum/game_mode/traitor,
+	ROLE_RENEGADE,
 	ROLE_BROTHER,
 	ROLE_OPERATIVE = /datum/game_mode/nuclear,
 	ROLE_SLAVER,

@@ -2,6 +2,7 @@
 // A card can use another role's job ban without sharing its preference.
 GLOBAL_LIST_INIT(antag_preference_cards, list(
 	ROLE_TRAITOR = list("Агент InteQ", "Получает тайные задания InteQ и может заказать снаряжение через аплинк."),
+	ROLE_RENEGADE = list("Ренегат", "Выполняет приоритетные директивы InteQ, получает репутацию и отдельный аплинк."),
 	ROLE_BROTHER = list("Кровный брат", "Выполняет общие задания вместе с другим членом братства."),
 	ROLE_OPERATIVE = list("Ядерный оперативник", "Участвует в операции InteQ. Эта настройка также используется для клоунов-оперативников, одиночек и защитников ядерного диска."),
 	ROLE_SLAVER = list("Работорговец", "В начале раунда можно попасть в команду работорговцев; в ходе раунда эта настройка также используется при наборе киборгов команды."),
@@ -38,7 +39,7 @@ GLOBAL_LIST_INIT(antag_preference_cards, list(
 
 GLOBAL_LIST_INIT(antag_preference_groups, list(
 	"Начало раунда" = list(
-		ROLE_TRAITOR, ROLE_BROTHER, ROLE_OPERATIVE, ROLE_SLAVER, ROLE_CHANGELING, ROLE_WIZARD,
+		ROLE_TRAITOR, ROLE_RENEGADE, ROLE_BROTHER, ROLE_OPERATIVE, ROLE_SLAVER, ROLE_CHANGELING, ROLE_WIZARD,
 		ROLE_MALF, ROLE_REV, ROLE_CULTIST, ROLE_MONKEY, ROLE_SERVANT_OF_RATVAR,
 		ROLE_HERETIC, ROLE_BLOB, ROLE_ALIEN, ROLE_ABDUCTOR,
 	),
@@ -76,7 +77,7 @@ GLOBAL_LIST_INIT(antag_preference_group_stages, list(
 	// WhiteMoon's finish_preview_icon framing (115px, west 8px, south 30px, 96px crop).
 	// Voidwalker portrait: NovaSector, CC BY-SA 3.0; see the voidwalker module README.
 	for(var/role in GLOB.antag_preference_cards)
-		var/sprite_key = ckey(role)
+		var/sprite_key = role == ROLE_RENEGADE ? ckey(ROLE_TRAITOR) : ckey(role)
 		insert_icon(sprite_key, uni_icon('icons/ui_icons/tgui/antag_preferences.dmi', sprite_key))
 
 /datum/preferences
@@ -138,7 +139,7 @@ GLOBAL_LIST_INIT(antag_preference_group_stages, list(
 		roles[role] = list(
 			"name" = card[1],
 			"description" = card[2],
-			"sprite" = ckey(role),
+			"sprite" = role == ROLE_RENEGADE ? ckey(ROLE_TRAITOR) : ckey(role),
 			"priority" = enabled ? (be_special[role] == ANTAG_PRIORITY_HIGH && !isnull(be_special[role]) ? ANTAG_PRIORITY_HIGH : ANTAG_PRIORITY_LOW) : ANTAG_PRIORITY_DISABLED,
 			"banned" = !!antag_preference_banned(role, bans),
 		)

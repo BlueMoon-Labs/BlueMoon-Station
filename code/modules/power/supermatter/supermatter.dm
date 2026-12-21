@@ -206,6 +206,8 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	var/holiday_lights = FALSE
 	/// Emitters whose beam struck this crystal (emitter -> world.time of last hit).
 	var/list/emitter_beam_active = list()
+	// Операция, для которой на этот СМ установлен особый кристалл InteQ.
+	var/datum/weakref/renegade_crystal_operation_ref
 
 /obj/machinery/power/supermatter_crystal/Initialize(mapload)
 	. = ..()
@@ -239,6 +241,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	if(is_main_engine && GLOB.main_supermatter_engine == src)
 		GLOB.main_supermatter_engine = null
 	QDEL_NULL(soundloop)
+	renegade_crystal_operation_ref = null
 	return ..()
 
 /obj/machinery/power/supermatter_crystal/examine(mob/user)
@@ -388,6 +391,11 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	explode()
 
 /obj/machinery/power/supermatter_crystal/proc/explode()
+	// Установка предмета и отменённый отсчёт не засчитывают деламинацию.
+	var/datum/objective/renegade/final_operation/crystal/operation = renegade_crystal_operation_ref?.resolve()
+	if(operation && is_main_engine && is_station_level(z))
+		operation.cascade_started = TRUE
+	renegade_crystal_operation_ref = null
 	if(is_station_level(z))
 		SSmarket?.station_event("sm_delam")
 	for(var/mob in GLOB.alive_mob_list)
@@ -957,6 +965,10 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 
 /obj/machinery/power/supermatter_crystal/attackby(obj/item/W, mob/living/user, params)
 	if(!istype(W) || (W.item_flags & ABSTRACT) || !istype(user))
+		return
+	if(istype(W, /obj/item/destabilizing_crystal))
+		var/obj/item/destabilizing_crystal/crystal = W
+		crystal.install_on(src, user)
 		return
 	if(istype(W, /obj/item/melee/roastingstick))
 		return ..()
