@@ -204,7 +204,13 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	owner.announce_objectives()
 
 /datum/antagonist/inteq_recruit/on_removal()
+	var/another_antag_uses_job_rank = FALSE
 	if(owner?.special_role == job_rank)
+		for(var/datum/antagonist/other_antag as anything in owner.antag_datums)
+			if(other_antag != src && other_antag.job_rank == job_rank)
+				another_antag_uses_job_rank = TRUE
+				break
+	if(owner?.special_role == job_rank && !another_antag_uses_job_rank)
 		owner.special_role = null
 	recruiter_ref = null
 	return ..()
