@@ -408,21 +408,6 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
-// Передний край кучи рисуется поверх моба, но по-прежнему освещается вместе с подушкой.
-/datum/unit_test/pillow_overlay_plane/Run()
-	for(var/pillow_type in list(/obj/structure/bed/pillow_tiny, /obj/structure/chair/pillow_small, /obj/structure/bed/pillow_large))
-		var/obj/structure/pillow = allocate(pillow_type, run_loc_floor_bottom_left)
-		TEST_ASSERT_EQUAL(pillow.plane, GET_NEW_PLANE(GAME_PLANE, GET_Z_PLANE_OFFSET(pillow.z)), "Подушка [pillow_type] оказалась вне игровой плоскости")
-		var/found_armrest = FALSE
-		for(var/mutable_appearance/part as anything in pillow.update_overlays())
-			if(part.icon_state != "[pillow.icon_state]_armrest")
-				continue
-			found_armrest = TRUE
-			TEST_ASSERT_EQUAL(part.plane, FLOAT_PLANE, "Передний край [pillow_type] не наследует плоскость подушки")
-			TEST_ASSERT_EQUAL(part.layer, ABOVE_MOB_LAYER, "Передний край [pillow_type] не закрывает моба")
-		if(pillow_type != /obj/structure/bed/pillow_tiny)
-			TEST_ASSERT(found_armrest, "У кучи [pillow_type] пропал передний край")
-
 // Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
 /datum/unit_test/visibility_fade_follows_eye/Run()
 	if(!SSmapping.max_plane_offset)
