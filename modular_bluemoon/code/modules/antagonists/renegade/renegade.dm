@@ -88,7 +88,7 @@
 		if(uplink.reputation < threshold)
 			continue
 		var/unlock_key = "[threshold]"
-		if((unlock_key in ability_unlocks_done) || (unlock_key in pending_ability_choices))
+		if(ability_unlocks_done[unlock_key] || pending_ability_choices[unlock_key])
 			continue
 		var/list/candidates = list()
 		for(var/branch in list("stealth", "deception", "assault"))
@@ -96,7 +96,7 @@
 			if(length(branch_candidates))
 				candidates += pick(branch_candidates)
 		if(!length(candidates))
-			ability_unlocks_done += unlock_key
+			ability_unlocks_done[unlock_key] = TRUE
 			continue
 		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = candidates)
 		to_chat(owner.current, span_notice("Открыт рынок имплантов: выберите одну способность за порог репутации [threshold] в аплинке."))
@@ -187,8 +187,7 @@
 	granted_abilities_ui += list(list("name" = ability.name, "branch" = ability.ability_branch, "threshold" = threshold, "type" = "[ability_type]"))
 	ability_choice_history[unlock_key] = pending["candidates"].Copy()
 	pending_ability_choices.Remove(unlock_key)
-	ability_unlocks_done += unlock_key
-	SStgui.update_uis(uplink)
+	ability_unlocks_done[unlock_key] = TRUE
 	return TRUE
 
 /datum/antagonist/renegade/proc/cancel_granted_ability(mob/user, threshold)
@@ -224,7 +223,6 @@
 	if(ability_choice_history[unlock_key])
 		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = ability_choice_history[unlock_key])
 		ability_unlocks_done -= unlock_key
-	SStgui.update_uis(uplink)
 	return TRUE
 
 /datum/antagonist/renegade/proc/cleanup_granted_abilities(mob/living/carbon/mob_to_clean)

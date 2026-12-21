@@ -335,9 +335,14 @@
 			var/datum/antagonist/renegade/renegade = resolve_mind()?.has_antag_datum(/datum/antagonist/renegade)
 			if(!renegade)
 				return FALSE
+			var/success
 			if(action == "choose_ability")
-				return renegade.choose_granted_ability(user, params["threshold"], params["type"])
-			return renegade.cancel_granted_ability(user, params["threshold"])
+				success = renegade.choose_granted_ability(user, params["threshold"], params["type"])
+			else
+				success = renegade.cancel_granted_ability(user, params["threshold"])
+			if(success)
+				SStgui.update_uis(src)
+			return success
 
 /obj/item/implant/uplink/renegade
 	name = "renegade uplink implant"
