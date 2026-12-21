@@ -393,8 +393,6 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 /obj/machinery/power/supermatter_crystal/proc/explode()
 	// Установка предмета и отменённый отсчёт не засчитывают деламинацию.
 	var/datum/objective/renegade/final_operation/crystal/operation = renegade_crystal_operation_ref?.resolve()
-	if(operation && is_main_engine && is_station_level(z))
-		operation.cascade_started = TRUE
 	renegade_crystal_operation_ref = null
 	if(is_station_level(z))
 		SSmarket?.station_event("sm_delam")
@@ -409,6 +407,13 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 			L.rad_act(rads)
 
 	var/turf/T = get_turf(src)
+	if(operation && is_main_engine && is_station_level(z) && GLOB.renegade_supermatter_cascade.start(T))
+		operation.cascade_started = TRUE
+		investigate_log("has initiated an InteQ resonance cascade.", INVESTIGATE_SUPERMATTER)
+		if(T)
+			explosion(T, explosion_power * max(gasmix_power_ratio, 0.205) * 0.5, explosion_power * max(gasmix_power_ratio, 0.205) + 2, explosion_power * max(gasmix_power_ratio, 0.205) + 4, explosion_power * max(gasmix_power_ratio, 0.205) + 6, 1, 1)
+		qdel(src)
+		return
 	for(var/mob/M in GLOB.player_list)
 		if(M.z == z)
 			SEND_SOUND(M, 'sound/magic/charge.ogg')

@@ -5286,6 +5286,7 @@
 #include "modular_bluemoon\code\modules\antagonists\renegade\equipment.dm"
 #include "modular_bluemoon\code\modules\antagonists\renegade\recruit.dm"
 #include "modular_bluemoon\code\modules\antagonists\renegade\renegade.dm"
+#include "modular_bluemoon\code\modules\antagonists\renegade\supermatter_cascade.dm"
 #include "modular_bluemoon\code\modules\antagonists\ships\solfed_ships.dm"
 #include "modular_bluemoon\code\modules\antagonists\ships\syndicate_ships.dm"
 #include "modular_bluemoon\code\modules\antagonists\voidwalker\voidwalker.dm"
