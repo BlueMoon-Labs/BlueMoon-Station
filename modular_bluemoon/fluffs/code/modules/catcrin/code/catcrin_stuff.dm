@@ -652,7 +652,6 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "syndicate_cool"
-	allows_food = TRUE
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	actions_types = list(/datum/action/item_action/maskhalt)
 	var/static/list/halt_sounds = list(
