@@ -317,8 +317,8 @@
 
 /obj/effect/soap_foam
 	name = "soap foam"
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "foam"
+	icon = 'modular_bluemoon/icons/effects/shower_effects.dmi'
+	icon_state = "soap_bubble"
 	layer = ABOVE_MOB_LAYER
 	anchored = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -330,13 +330,115 @@
 	if(!target_turf)
 		return
 	var/obj/effect/soap_foam/base_foam = new(target_turf)
+	base_foam.icon_state = "soap_foam"
+	base_foam.pixel_y = -8
 	QDEL_IN(base_foam, duration)
 	for(var/i in 1 to bubbles)
 		var/obj/effect/soap_foam/bubble = new(target_turf)
+		bubble.icon_state = "soap_bubble"
 		bubble.pixel_x = rand(-10, 10)
 		bubble.pixel_y = rand(-4, 8)
 		bubble.pixel_z = rand(4, 26)
 		QDEL_IN(bubble, duration)
+
+#define SHOWER_WET_DURATION (3 MINUTES)
+#define SHOWER_TOWEL_WET_DURATION (10 SECONDS)
+#define SHOWER_FOAM_DURATION (3 SECONDS)
+
+/atom/movable/screen/alert/status_effect/shower_wet
+	name = "Мокрый"
+	desc = "После душа с вас ещё капает вода."
+	icon = 'modular_bluemoon/icons/effects/shower_effects.dmi'
+	icon_state = "wet_drip"
+
+/datum/status_effect/shower_foam
+	id = "shower_foam"
+	duration = SHOWER_FOAM_DURATION
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = null
+	var/image/chest_foam
+	var/image/groin_foam
+	var/image/head_bubbles
+
+/datum/status_effect/shower_foam/on_apply()
+	. = ..()
+	if(!.)
+		return
+	var/effect_icon = 'modular_bluemoon/icons/effects/shower_effects.dmi'
+	chest_foam = image(icon = effect_icon, loc = owner, icon_state = "soap_foam", layer = ABOVE_MOB_LAYER, pixel_y = 9)
+	groin_foam = image(icon = effect_icon, loc = owner, icon_state = "soap_foam", layer = ABOVE_MOB_LAYER, pixel_y = 1)
+	head_bubbles = image(icon = effect_icon, loc = owner, icon_state = "soap_bubble", layer = ABOVE_MOB_LAYER)
+	var/chest_scale_x = 1
+	var/chest_scale_y = 1
+	var/groin_scale_x = 1.2
+	var/groin_scale_y = 1.35
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		var/obj/item/organ/genital/breasts/breasts = human_owner.getorganslot(ORGAN_SLOT_BREASTS)
+		if(breasts)
+			var/base_breast_size = GLOB.breast_values[BREASTS_SIZE_DEF]
+			var/current_breast_size = GLOB.breast_values[breasts.size_to_state()]
+			var/breast_size_steps = clamp(current_breast_size - base_breast_size, 0, 3)
+			chest_scale_x = 1 + breast_size_steps * 0.16
+			chest_scale_y = 1 + breast_size_steps * 0.3
+		var/obj/item/organ/genital/butt/butt = human_owner.getorganslot(ORGAN_SLOT_BUTT)
+		if(butt)
+			var/butt_scale = clamp(butt.size / BUTT_SIZE_MAX, 0, 1)
+			groin_scale_x = max(groin_scale_x, 1.2 + butt_scale * 0.35)
+			groin_scale_y = max(groin_scale_y, 1.35 + butt_scale * 0.25)
+		var/obj/item/organ/genital/penis/penis = human_owner.getorganslot(ORGAN_SLOT_PENIS)
+		if(penis)
+			groin_scale_x = max(groin_scale_x, clamp(penis.diameter / initial(penis.diameter), 1.2, 2))
+			groin_scale_y = max(groin_scale_y, clamp(penis.length / COCK_SIZE_DEF, 1.35, 2.5))
+		var/obj/item/organ/genital/testicles/testicles = human_owner.getorganslot(ORGAN_SLOT_TESTICLES)
+		if(testicles)
+			var/testicle_size = clamp((testicles.size - BALLS_SIZE_MIN) / (BALLS_SIZE_MAX - BALLS_SIZE_MIN), 0, 1)
+			groin_scale_x = max(groin_scale_x, 1.2 + testicle_size * 0.4)
+			groin_scale_y = max(groin_scale_y, 1.35 + testicle_size * 0.3)
+	var/matrix/chest_transform = matrix()
+	chest_transform.Scale(chest_scale_x, chest_scale_y)
+	chest_foam.transform = chest_transform
+	var/matrix/groin_transform = matrix()
+	groin_transform.Scale(groin_scale_x, groin_scale_y)
+	groin_foam.transform = groin_transform
+	owner.add_overlay(chest_foam)
+	owner.add_overlay(groin_foam)
+	owner.add_overlay(head_bubbles)
+
+/datum/status_effect/shower_foam/on_remove()
+	owner.cut_overlay(chest_foam)
+	owner.cut_overlay(groin_foam)
+	owner.cut_overlay(head_bubbles)
+	chest_foam = null
+	groin_foam = null
+	head_bubbles = null
+	return ..()
+
+/datum/status_effect/shower_wet
+	id = "shower_wet"
+	duration = SHOWER_WET_DURATION
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = /atom/movable/screen/alert/status_effect/shower_wet
+	var/image/wet_overlay
+
+/datum/status_effect/shower_wet/on_creation(mob/living/new_owner, wet_duration = SHOWER_WET_DURATION)
+	duration = wet_duration
+	return ..()
+
+/datum/status_effect/shower_wet/on_apply()
+	. = ..()
+	if(!.)
+		return
+	wet_overlay = image(icon = 'modular_bluemoon/icons/effects/shower_effects.dmi', loc = owner, icon_state = "wet_drip", layer = ABOVE_MOB_LAYER)
+	owner.add_overlay(wet_overlay)
+
+/datum/status_effect/shower_wet/on_remove()
+	owner.cut_overlay(wet_overlay)
+	wet_overlay = null
+	return ..()
+
+/datum/status_effect/shower_wet/refresh(effect, wet_duration = SHOWER_WET_DURATION)
+	duration = world.time + wet_duration
 
 /obj/machinery/shower/interact(mob/M)
 	on = !on
@@ -447,6 +549,17 @@
 	to_chat(src, span_notice("Вы смыли перцовую смесь. Оптика снова чистая."))
 
 /obj/machinery/shower/proc/wash_mob(mob/living/L)
+	var/wet_duration = SHOWER_WET_DURATION
+	if(ishuman(L))
+		var/mob/living/carbon/human/human = L
+		var/wearing_towel = istype(human.head, /obj/item/reagent_containers/rag/towel)
+		if(!wearing_towel)
+			wearing_towel = istype(human.wear_suit, /obj/item/reagent_containers/rag/towel)
+		if(!wearing_towel)
+			wearing_towel = istype(human.belt, /obj/item/reagent_containers/rag/towel)
+		if(wearing_towel)
+			wet_duration = SHOWER_TOWEL_WET_DURATION
+	L.apply_status_effect(/datum/status_effect/shower_wet, wet_duration)
 	// С мылом, шампунем или гелем в руке душ моет полноценно и покрывает пеной; одна вода только ополаскивает.
 	var/soapy = FALSE
 	if(iscarbon(L))
@@ -457,8 +570,7 @@
 				break
 	if(soapy)
 		SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
-		if(!locate(/obj/effect/soap_foam) in get_turf(L))
-			spawn_soap_foam(L, 3 SECONDS, 4)
+		L.apply_status_effect(/datum/status_effect/shower_foam)
 	else
 		SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK)
 	L.clear_fingerprints()
@@ -569,6 +681,10 @@
 	else
 		L.clean_blood()
 //		SEND_SIGNAL(L, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_WEAK) // BLUEMOON REMOVAL - убираем дубликат сигнала помывки
+
+#undef SHOWER_WET_DURATION
+#undef SHOWER_TOWEL_WET_DURATION
+#undef SHOWER_FOAM_DURATION
 
 /obj/machinery/shower/proc/contamination_cleanse(atom/movable/thing)
 	var/datum/component/radioactive/healthy_green_glow = thing.GetComponent(/datum/component/radioactive)
