@@ -178,7 +178,7 @@
 	var/unlock_key = "[threshold]"
 	var/list/pending = pending_ability_choices[unlock_key]
 	var/ability_type = text2path(ability_type_text)
-	if(!pending || !uplink || uplink.reputation < threshold || !(ability_type in pending["candidates"]) || ability_type in granted_ability_types)
+	if(!pending || !uplink || uplink.reputation < threshold || !(ability_type in pending["candidates"]) || (ability_type in granted_ability_types))
 		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/ability = grant_ability_stub(ability_type)
 	if(!ability)

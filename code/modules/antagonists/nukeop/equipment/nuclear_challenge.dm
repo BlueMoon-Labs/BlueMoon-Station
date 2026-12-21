@@ -57,7 +57,7 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	war_was_declared(user, memo = war_declaration)
 
 /// Admin only proc to bypass checks and force a war declaration. Callable from antag panel.
-/obj/item/nuclear_challenge/proc/force_war()
+/obj/item/nuclear_challenge/proc/force_war(datum/team/nuclear/declaring_team = null)
 	var/are_you_sure = tgui_alert(usr, "Вы уверены, что хотите принудительно объявить войну?[GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Число игроков ниже установленного минимума." : ""]", "Объявить войну?", list("Да", "Нет"))
 
 	if(are_you_sure != "Да")
@@ -79,13 +79,15 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 			tgui_alert(usr, "Война уже объявлена.", "Объявление войны")
 			return
 
-	war_was_declared(memo = war_declaration)
+	war_was_declared(memo = war_declaration, declaring_team = declaring_team)
 
-/obj/item/nuclear_challenge/proc/war_was_declared(mob/living/user, memo)
+/obj/item/nuclear_challenge/proc/war_was_declared(mob/living/user, memo, datum/team/nuclear/declaring_team = null)
 	var/datum/team/nuclear/bonus_team
-	if(istype(src, /obj/item/nuclear_challenge/renegade) && user?.mind)
-		var/datum/antagonist/nukeop/renegade_commander = user.mind.has_antag_datum(/datum/antagonist/nukeop)
-		bonus_team = renegade_commander?.nuke_team
+	if(istype(src, /obj/item/nuclear_challenge/renegade))
+		bonus_team = declaring_team
+		if(!bonus_team && user?.mind)
+			var/datum/antagonist/nukeop/renegade_commander = user.mind.has_antag_datum(/datum/antagonist/nukeop)
+			bonus_team = renegade_commander?.nuke_team
 	priority_announce(
 		memo,
 		"Объявление Войны",

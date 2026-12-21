@@ -59,9 +59,9 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	var/mob/living/current = candidate_mind.current
 	if(!current || jobban_isbanned(current, ROLE_TRAITOR) || jobban_isbanned(current, ROLE_INTEQ))
 		return TRUE
-	if(candidate_mind.assigned_role in GLOB.command_positions || candidate_mind.assigned_role in GLOB.security_positions)
+	if((candidate_mind.assigned_role in GLOB.command_positions) || (candidate_mind.assigned_role in GLOB.security_positions))
 		return TRUE
-	if(candidate_mind.assigned_role in protected_jobs || candidate_mind.unconvertable || candidate_mind.is_ghost_role())
+	if((candidate_mind.assigned_role in protected_jobs) || candidate_mind.unconvertable || candidate_mind.is_ghost_role())
 		return TRUE
 	return HAS_TRAIT(current, TRAIT_MINDSHIELD)
 

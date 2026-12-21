@@ -11,7 +11,8 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	var/active = FALSE
 	var/datum/weakref/evacuation_rift_ref
 	var/emergency_shuttle_mode
-	var/emergency_shuttle_timer
+	var/emergency_shuttle_time_remaining = 0
+	var/emergency_shuttle_had_timer = FALSE
 	var/changed_emergency_shuttle_state = FALSE
 
 /datum/renegade_supermatter_cascade/proc/start(turf/crystal_turf)
@@ -47,7 +48,8 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	if(QDELETED(src) || !active)
 		return
 	emergency_shuttle_mode = SSshuttle.emergency.mode
-	emergency_shuttle_timer = SSshuttle.emergency.timer
+	emergency_shuttle_had_timer = !!SSshuttle.emergency.timer
+	emergency_shuttle_time_remaining = emergency_shuttle_had_timer ? max(0, SSshuttle.emergency.timer - world.time) : 0
 	changed_emergency_shuttle_state = emergency_shuttle_mode != SHUTTLE_ESCAPE && emergency_shuttle_mode != SHUTTLE_ENDGAME
 	SSshuttle.registerHostileEnvironment(src)
 	if(changed_emergency_shuttle_state)
@@ -106,11 +108,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	return null
 
 /datum/renegade_supermatter_cascade/proc/end_cascade()
-	SSshuttle.clearHostileEnvironment(src, preserve_emergency_state = TRUE)
-	if(changed_emergency_shuttle_state && !SSshuttle.emergencyNoEscape)
-		SSshuttle.emergency.mode = emergency_shuttle_mode
-		SSshuttle.emergency.timer = emergency_shuttle_timer
-	changed_emergency_shuttle_state = FALSE
+	restore_emergency_shuttle_state()
 	priority_announce(
 		"Разлом эвакуации разрушен. Спасательная операция больше невозможна.",
 		"Аварийный протокол СМ",
@@ -134,17 +132,30 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	SSticker.news_report = SUPERMATTER_CASCADE
 	SSticker.force_ending = TRUE
 
+/datum/renegade_supermatter_cascade/proc/restore_emergency_shuttle_state()
+	if(!SSshuttle)
+		return
+	var/was_hostile_environment = src in SSshuttle.hostileEnvironments
+	if(changed_emergency_shuttle_state)
+		SSshuttle.emergency.mode = emergency_shuttle_mode
+		if(emergency_shuttle_had_timer)
+			SSshuttle.emergency.setTimer(emergency_shuttle_time_remaining)
+		else
+			SSshuttle.emergency.timer = null
+	if(was_hostile_environment)
+		SSshuttle.clearHostileEnvironment(src)
+	else
+		SSshuttle.checkHostileEnvironment()
+	changed_emergency_shuttle_state = FALSE
+	emergency_shuttle_had_timer = FALSE
+	emergency_shuttle_time_remaining = 0
+
 /datum/renegade_supermatter_cascade/Destroy()
 	var/obj/cascade_portal/rift = evacuation_rift_ref?.resolve()
 	if(rift && !QDELETED(rift))
 		UnregisterSignal(rift, COMSIG_PARENT_QDELETING)
 	evacuation_rift_ref = null
-	if(SSshuttle && src in SSshuttle.hostileEnvironments)
-		SSshuttle.clearHostileEnvironment(src, preserve_emergency_state = TRUE)
-		if(changed_emergency_shuttle_state && !SSshuttle.emergencyNoEscape)
-			SSshuttle.emergency.mode = emergency_shuttle_mode
-			SSshuttle.emergency.timer = emergency_shuttle_timer
-		changed_emergency_shuttle_state = FALSE
+	restore_emergency_shuttle_state()
 	return ..()
 
 /obj/cascade_portal
