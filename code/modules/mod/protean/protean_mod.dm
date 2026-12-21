@@ -445,6 +445,6 @@ GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
 		return UI_CLOSE
 	if(!user.client)
 		return UI_CLOSE
-	if(user.stat)
+	if(user.stat || (user.loc != suit && user.incapacitated()))
 		return UI_DISABLED
 	return UI_INTERACTIVE
