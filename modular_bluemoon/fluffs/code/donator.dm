@@ -2943,6 +2943,19 @@
 	path = /obj/item/clothing/head/donator/bm/npc_label_hat
 	ckeywhitelist = list("freakowo")
 
+// Одноразовые маяки пацифицированной фауны для Freakowo.
+/datum/gear/donator/bm/fauna_space_summon_beacon
+	name = "Маяк призыва: фауна космоса"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/space
+	ckeywhitelist = list("freakowo")
+
+/datum/gear/donator/bm/fauna_lavaland_summon_beacon
+	name = "Маяк призыва: фауна Лавленда"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/choice_beacon/fauna/lavaland
+	ckeywhitelist = list("freakowo")
+
 /datum/gear/donator/bm/black_fox_plush
 	name = "Плюшевый Кицуне"
 	slot = ITEM_SLOT_BACKPACK
