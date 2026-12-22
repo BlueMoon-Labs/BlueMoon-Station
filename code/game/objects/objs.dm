@@ -78,6 +78,10 @@
 
 	. = ..() //Do this after, else mat datums is mad.
 
+	if(in_virtual_safe_zone(src))
+		resistance_flags |= INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+		flags_1 |= NODECONSTRUCT_1
+
 	if (set_obj_flags)
 		var/flagslist = splittext(set_obj_flags,";")
 		var/list/string_to_objflag = GLOB.bitfields["obj_flags"]

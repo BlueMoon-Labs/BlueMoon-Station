@@ -5,7 +5,7 @@
 
 /mob/living/carbon/true_devil
 	name = "True Devil"
-	desc = "A pile of infernal energy, taking a vaguely humanoid form."
+	desc = "Сгусток адской энергии, принявший смутно гуманоидную форму."
 	icon = 'icons/mob/32x64.dmi'
 	icon_state = "true_devil"
 	gender = NEUTER

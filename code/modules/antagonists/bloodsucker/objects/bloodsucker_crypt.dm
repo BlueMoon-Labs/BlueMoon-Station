@@ -69,27 +69,27 @@
 /*
 /obj/structure/bloodsucker/bloodthrone
 	name = "wicked throne"
-	desc = "Twisted metal shards jut from the arm rests. Very uncomfortable looking. It would take a sadistic sort to sit on this jagged piece of furniture."
+	desc = "Из подлокотников торчат скрученные металлические шипы. Выглядит крайне неудобно. Только садист решится сесть на этот предмет мебели."
 
 /obj/structure/bloodsucker/bloodaltar
 	name = "bloody altar"
-	desc = "It is marble, lined with basalt, and radiates an unnerving chill that puts your skin on edge."
+	desc = "Мрамор, облицованный базальтом. От него исходит тревожный холод, от которого мурашки бегут по коже."
 
 /obj/structure/bloodsucker/bloodstatue
 	name = "bloody countenance"
-	desc = "It looks upsettingly familiar..."
+	desc = "Выглядит тревожно знакомо..."
 
 /obj/structure/bloodsucker/bloodportrait
 	name = "oil portrait"
-	desc = "A disturbingly familiar face stares back at you. On second thought, the reds don't seem to be painted in oil..."
+	desc = "На вас смотрит пугающе знакомое лицо. Хотя, если присмотреться, красный цвет нанесён не масляной краской..."
 
 /obj/structure/bloodsucker/bloodbrazer
 	name = "lit brazer"
-	desc = "It burns slowly, but doesn't radiate any heat."
+	desc = "Горит медленно, но не излучает тепла."
 
 /obj/structure/bloodsucker/bloodmirror
 	name = "faded mirror"
-	desc = "You get the sense that the foggy reflection looking back at you has an alien intelligence to it."
+	desc = "Кажется, туманное отражение, глядящее на вас, обладает чуждым разумом."
 */
 
 

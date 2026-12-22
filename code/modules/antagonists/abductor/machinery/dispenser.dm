@@ -1,6 +1,6 @@
 /obj/machinery/abductor/gland_dispenser
 	name = "replacement organ storage"
-	desc = "A tank filled with replacement organs."
+	desc = "Ёмкость с органами на замену."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "dispenser"
 	density = TRUE

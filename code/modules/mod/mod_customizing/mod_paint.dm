@@ -88,7 +88,7 @@
 	var/obj/item/mod/module/protean_paint/paint_module = astype(source, /obj/item/mod/module/protean_paint)
 	var/obj/item/mod/paint/kit = astype(source, /obj/item/mod/paint)
 	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(mod, /obj/item/mod/control/pre_equipped/protean)
-	var/is_inbuilt_editor = paint_module && paint_module.mod == mod && user == protean_mod?.get_protean() && user.loc == mod
+	var/is_inbuilt_editor = paint_module && paint_module.mod == mod && user == protean_mod?.get_protean() && (user.loc == mod || protean_mod.wearer == user)
 	if(user.incapacitated() || (!is_inbuilt_editor && (!kit || !user.is_holding(kit) || !user.CanReach(target))) || mod.is_active() || mod.is_activating())
 		return FALSE
 	return target == mod || (target in mod.get_mod_parts(include_cell = FALSE))

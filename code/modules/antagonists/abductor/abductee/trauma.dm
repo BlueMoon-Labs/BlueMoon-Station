@@ -1,6 +1,6 @@
 /datum/brain_trauma/abductee
 	name = "abductee mindsnapped"
-	desc = "The patient's brain has been scrambled by experimental procedures."
+	desc = "Мозг пациента повреждён экспериментальными процедурами."
 	scan_desc = "brain scrambling"
 	gain_text = "<span class='danger'>Your mind snaps.. you feel fragmented.</span>"
 	lose_text = "<span class='boldnotice'>Your mind heals itself and you feel whole again.</span>"

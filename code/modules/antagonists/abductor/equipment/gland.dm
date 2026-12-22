@@ -1,6 +1,6 @@
 /obj/item/organ/heart/gland
 	name = "fleshy mass"
-	desc = "A nausea-inducing hunk of twisting flesh and metal."
+	desc = "Вызывающий тошноту комок перекрученной плоти и металла."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "gland"
 	status = ORGAN_ROBOTIC

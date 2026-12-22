@@ -42,9 +42,7 @@
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
 
 /datum/action/protean/pda/IsAvailable(silent = FALSE)
-	if(!..())
-		return FALSE
-	return owner.loc == get_protean_modsuit(owner)
+	return ..()
 
 /datum/action/protean/paint
 	name = "Покраска MOD"
@@ -57,7 +55,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
-	return owner.loc == suit && locate(/obj/item/mod/module/protean_paint) in suit.modules
+	return (owner.loc == suit || suit.wearer == owner) && !suit.is_active() && !suit.is_activating() && locate(/obj/item/mod/module/protean_paint) in suit.modules
 
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
@@ -399,7 +397,7 @@
 
 /obj/item/mod/module/protean_paint/proc/open_editor(mob/living/carbon/human/user)
 	var/obj/item/mod/control/pre_equipped/protean/suit = mod
-	if(!istype(suit) || user != suit.get_protean() || user.loc != suit || suit.is_active() || suit.is_activating())
+	if(!istype(suit) || user != suit.get_protean() || (user.loc != suit && suit.wearer != user) || suit.is_active() || suit.is_activating())
 		return FALSE
 	if(editor?.can_edit(user))
 		editor.ui_interact(user)

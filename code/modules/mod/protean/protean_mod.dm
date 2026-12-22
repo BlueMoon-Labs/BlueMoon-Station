@@ -441,10 +441,10 @@ GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
 	var/obj/item/modular_computer/pda/protean/pda = src_object
 	var/obj/item/mod/core/protean/core = pda?.loc
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || (user.loc != suit && suit.wearer != user))
 		return UI_CLOSE
 	if(!user.client)
 		return UI_CLOSE
-	if(user.stat)
+	if(user.stat || (user.loc != suit && user.incapacitated()))
 		return UI_DISABLED
 	return UI_INTERACTIVE

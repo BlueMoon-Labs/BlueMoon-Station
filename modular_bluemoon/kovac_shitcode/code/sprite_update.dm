@@ -633,6 +633,32 @@
 	see_in_dark = 10
 	gender = FEMALE
 	icon = 'modular_bluemoon/kovac_shitcode/icons/animals.dmi'
+	var/icon/held_head_icon = 'modular_bluemoon/kovac_shitcode/icons/em_onhead.dmi'
+	var/icon/held_neck_icon = 'modular_bluemoon/kovac_shitcode/icons/em_onshoulders.dmi'
+
+/mob/living/simple_animal/pet/fox/emma/ComponentInitialize()
+	. = ..()
+	var/holder_slots = mob_size <= MOB_SIZE_SMALL ? (ITEM_SLOT_HEAD | ITEM_SLOT_NECK) : NONE
+	RemoveElement(/datum/element/mob_holder, held_icon, inv_slots = holder_slots)
+	AddElement(/datum/element/mob_holder, held_icon, inv_slots = holder_slots, proctype = TYPE_PROC_REF(/datum/element/mob_holder, configure_emma_holder))
+
+/datum/element/mob_holder/proc/configure_emma_holder(mob/living/simple_animal/pet/fox/emma/source, obj/item/clothing/head/mob_holder/holder, mob/user)
+	source.RegisterSignal(holder, COMSIG_ITEM_EQUIPPED, TYPE_PROC_REF(/mob/living/simple_animal/pet/fox/emma, update_held_icon))
+
+/mob/living/simple_animal/pet/fox/emma/proc/update_held_icon(obj/item/clothing/head/mob_holder/holder, mob/user, slot)
+	SIGNAL_HANDLER
+	if(holder.held_mob != src || !ishuman(user))
+		return
+	var/mob/living/carbon/human/wearer = user
+	switch(slot)
+		if(ITEM_SLOT_HEAD)
+			holder.mob_overlay_icon = held_head_icon
+			holder.icon_state = "emma_onhead"
+			wearer.update_inv_head()
+		if(ITEM_SLOT_NECK)
+			holder.mob_overlay_icon = held_neck_icon
+			holder.icon_state = "emma_onshoulders"
+			wearer.update_inv_neck()
 
 /mob/living/simple_animal/pet/cat/jruttie
 	name = "Jruttie"

@@ -2,7 +2,7 @@
 	name = "blob core"
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blank_blob"
-	desc = "A huge, pulsating yellow mass."
+	desc = "Огромная пульсирующая жёлтая масса."
 	max_integrity = 400
 	armor_type = /datum/armor/core
 	explosion_block = 6

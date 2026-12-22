@@ -66,6 +66,20 @@
 	appearance_flags = PLANE_MASTER | NO_CLIENT_COLOR
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
+// Источники храним у зрителя, чтобы замена HUD не теряла уже показанные проекции.
+/mob/var/tmp/list/projection_mask_sources
+
+/mob/proc/set_projection_mask_source(atom/source, enabled)
+	var/was_active = !!LAZYLEN(projection_mask_sources)
+	if(enabled)
+		LAZYOR(projection_mask_sources, REF(source))
+	else
+		LAZYREMOVE(projection_mask_sources, REF(source))
+	if(was_active == !!LAZYLEN(projection_mask_sources))
+		return
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/visibility = hud_used?.get_plane_master(BLACKNESS_PLANE)
+	visibility?.set_projection_mask(enabled)
+
 // BYOND рисует скрытые тайлы с SEE_BLACKNESS на нулевой плоскости независимо от этажа.
 /atom/movable/screen/plane_master/rendering_plate/visibility
 	name = "blackness plane master"
@@ -88,6 +102,7 @@
 	var/last_dark_range
 	var/last_see_invisible
 	var/last_see_infrared
+	var/use_projection_mask = FALSE
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/backdrop(mob/mymob)
 	if(!home?.use_render_plates || !isliving(mymob))
@@ -114,7 +129,9 @@
 		stop_transition(mymob)
 	sync_blackness(mymob)
 	if(fade_level == level && transition_level == transition)
+		set_projection_mask(!!LAZYLEN(mymob.projection_mask_sources))
 		return
+	use_projection_mask = !!LAZYLEN(mymob.projection_mask_sources)
 	fade_level = level
 	transition_level = transition
 	// Без анимации оставляем прежнюю обработку прямо на плоскости BYOND.
@@ -133,11 +150,20 @@
 	var/gain = 2 + fade_level * 0.5
 	return list(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,gain, 0,0,0,0)
 
-// Реле читает исходную черноту дважды. Сначала восстанавливает прошлый край,
-// а в конце безусловно закрывает всё, что уже не видно за стеной.
+/atom/movable/screen/plane_master/rendering_plate/visibility/proc/set_projection_mask(enabled)
+	if(use_projection_mask == enabled)
+		return
+	use_projection_mask = enabled
+	if(length(relays))
+		apply_shadow_filters(relays[1])
+
+// Маску применяем последней, иначе visibility_cover снова закроет проекцию.
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/apply_shadow_filters(atom/movable/screen/render_plane_relay/shadow)
+	var/projection_mask
+	if(use_projection_mask)
+		projection_mask = filter(type = "alpha", name = "visibility_projection", render_source = OFFSET_RENDER_TARGET(PROJECTION_RENDER_TARGET, PLANE_TO_OFFSET(shadow.plane)), flags = MASK_INVERSE)
 	if(!transition_level)
-		shadow.filters = null
+		shadow.filters = projection_mask ? list(projection_mask) : null
 		return
 	// Чёрный возвращает тень на открывшиеся тайлы, белый вычитает её на закрывшихся.
 	// По мере исчезновения маски результат A - R сходится к текущей черноте BYOND.
@@ -149,6 +175,8 @@
 		effects += filter(type = "blur", name = "visibility_blur", size = fade_level * VISIBILITY_FADE_RADIUS_STEP)
 		effects += filter(type = "color", color = shadow_gain())
 	effects += filter(type = "layer", name = "visibility_cover", render_source = render_target, color = COLOR_BLACK, blend_mode = BLEND_OVERLAY)
+	if(projection_mask)
+		effects += projection_mask
 	shadow.filters = effects
 
 // Ограничиваем стоимость зума и размер общего кэша смещений. Обычный обзор меньше.
@@ -377,6 +405,7 @@
 	SIGNAL_HANDLER
 	UnregisterSignal(viewer, list(COMSIG_MOB_UPDATE_SIGHT, COMSIG_MOB_CLIENT_LOGOUT))
 	stop_transition(viewer)
+	set_projection_mask(FALSE)
 	viewer.sight &= ~SEE_BLACKNESS
 
 /atom/movable/screen/plane_master/rendering_plate/visibility/hide_from(mob/oldmob)

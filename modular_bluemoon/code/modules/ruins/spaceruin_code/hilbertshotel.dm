@@ -1,11 +1,10 @@
-// Train appartment stuff
-// Не код, а пиздец полнейший, перепишу как будет настроение, благо работает и не лагает
 /obj/effect/projector
 	name = "fake window projector"
 	icon = 'icons/turf/decals.dmi'
 	icon_state = "arrows_red"
-	invisibility = 100					// показывваем только избранным
+	invisibility = 100					// Показываем только выбранным зрителям.
 	flags_1 = NO_SCREENTIPS_1|BLOCK_FACE_ATOM_1
+	color = "#524b7a"
 	var/image/projection
 	var/projection_state = "stand"		// если null (ну или FALSE), то принимается название для спрайта без приписки и лишних _
 	var/list/viewers = list()			// зрители проекции
@@ -15,7 +14,8 @@
 	var/projection_icon = 'modular_bluemoon/icons/projection/grass.dmi'
 	var/projection_icon_state = "grass"
 	var/area/hilbertshotel/own_area
-	color = "#524b7a"
+	// Для освещаемого фона с маской укажите PROJECTION_PLANE.
+	var/projection_plane = EMISSIVE_BLOCKER_PLANE
 
 /obj/effect/projector/head
 	projection_icon = 'modular_bluemoon/icons/projection/rails.dmi'
@@ -31,19 +31,29 @@
 
 /obj/effect/projector/update_overlays()
 	. = ..()
-	projection = image(projection_icon, src, "[projection_icon_state][projection_state ? "_[projection_state]" : ""]", ABOVE_MOB_LAYER)
-	projection.plane =	EMISSIVE_BLOCKER_PLANE
+	// Обновляем ту же картинку в client.images, в том числе при смене состояния поезда.
+	if(!projection)
+		projection = image(projection_icon, src, layer = ABOVE_MOB_LAYER)
+	var/was_masked = PLANE_TO_TRUE(projection.plane) == PROJECTION_PLANE
+	projection.icon = projection_icon
+	projection.icon_state = "[projection_icon_state][projection_state ? "_[projection_state]" : ""]"
+	SET_PLANE(projection, projection_plane, src)
+	if(was_masked != (projection_plane == PROJECTION_PLANE))
+		for(var/mob/viewer as anything in viewers)
+			var/client/recipient = GET_CLIENT(viewer)
+			if(recipient && (projection in recipient.images))
+				viewer.set_projection_mask_source(src, projection_plane == PROJECTION_PLANE)
 	projection.color = color
 	projection.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	projection.pixel_x = projection_pixel_x_offset
+	projection.pixel_y = projection_pixel_y_offset
 	switch(dir)
 		if(NORTH)
-			projection.pixel_y = 64
-			projection.pixel_x = -352
+			projection.pixel_y += 64
+			projection.pixel_x -= 352
 		if(SOUTH)
-			projection.pixel_y = -224
-			projection.pixel_x = -352
-	projection.pixel_y += projection_pixel_y_offset
-	projection.pixel_x += projection_pixel_x_offset
+			projection.pixel_y -= 224
+			projection.pixel_x -= 352
 	. += projection
 
 /obj/effect/projector/skyscraper
@@ -62,61 +72,65 @@
 	projection_icon = 'modular_bluemoon/icons/projection/pomoyka.dmi'
 	projection_icon_state = "pomoyka"
 	projection_state = null
+	projection_plane = PROJECTION_PLANE
 
 /obj/effect/projector/pomoyka/rain
 	projection_icon = 'modular_bluemoon/icons/projection/pomoyka_rain.dmi'
 	projection_icon_state = "rain"
 	alpha = 100
-
-/obj/effect/projector/pomoyka/update_overlays()
-	. = ..()
-	projection.plane = -7
-
-/obj/effect/projector/pomoyka/rain/update_overlays()
-	. = ..()
-	projection.plane = -2
-
+	projection_plane = AREA_PLANE
 
 /area/hilbertshotel
 	var/list/projectors = list()
 
-/obj/effect/projector/proc/on_mob_login(mob/viewer)
+/obj/effect/projector/proc/on_mob_login(mob/viewer, client/recipient)
 	SIGNAL_HANDLER
-	AddProjection(viewer, FALSE)
+	if(!recipient || !projection)
+		return
+	recipient.images |= projection
+	if(PLANE_TO_TRUE(projection.plane) == PROJECTION_PLANE)
+		viewer.set_projection_mask_source(src, TRUE)
 
-///Makes the mind able to see this effect
-/obj/effect/projector/proc/AddProjection(mob/viewer, add_to_viewers)
+/obj/effect/projector/proc/on_mob_logout(mob/viewer, client/recipient)
+	SIGNAL_HANDLER
+	recipient?.images -= projection
+	if(viewer.projection_mask_sources)
+		viewer.set_projection_mask_source(src, FALSE)
+
+/obj/effect/projector/proc/AddProjection(mob/viewer)
+	if(viewer in viewers)
+		return
 	if(!projection)
 		update_icon(UPDATE_OVERLAYS)
-	if(add_to_viewers)
-		viewers += viewer
-	if(viewer.client)
-		viewer.client.images += projection
+	viewers += viewer
+	RegisterSignal(viewer, COMSIG_MOB_CLIENT_LOGIN, PROC_REF(on_mob_login))
+	RegisterSignal(viewer, COMSIG_MOB_CLIENT_LOGOUT, PROC_REF(on_mob_logout))
+	RegisterSignal(viewer, COMSIG_PARENT_QDELETING, PROC_REF(RemoveProjection))
+	on_mob_login(viewer, GET_CLIENT(viewer))
 
-///Makes the mind not able to see this effect
 /obj/effect/projector/proc/RemoveProjection(mob/viewer)
-	if(viewer in viewers)
-		viewers -= viewer
-		UnregisterSignal(viewer, COMSIG_MOB_CLIENT_LOGIN)
-	if(viewer.client)
-		viewer.client.images -= projection
+	SIGNAL_HANDLER
+	if(!(viewer in viewers))
+		return
+	viewers -= viewer
+	UnregisterSignal(viewer, list(COMSIG_MOB_CLIENT_LOGIN, COMSIG_MOB_CLIENT_LOGOUT, COMSIG_PARENT_QDELETING))
+	on_mob_logout(viewer, GET_CLIENT(viewer))
 
 /obj/effect/projector/proc/UpdateProjection()
-	for(var/mob/viewer in viewers)
-		viewer.client?.images -= projection
 	update_icon(UPDATE_OVERLAYS)
-	for(var/mob/viewer in viewers)
-		viewer.client?.images += projection
 
-/obj/effect/projector/Destroy()
-	for(var/mob/M in viewers)
-		RemoveProjection(M)
-
-	viewers = null	// проверяем дважды, да
-	projection = null
+/obj/effect/projector/proc/leave_area()
+	for(var/mob/viewer as anything in viewers)
+		RemoveProjection(viewer)
 	if(own_area)
 		own_area.projectors -= src
-	. = ..()
+		own_area = null
+
+/obj/effect/projector/Destroy()
+	leave_area()
+	viewers = null
+	projection = null
+	return ..()
 
 /obj/effect/projector/forceMove(atom/destination)
 	. = ..()
@@ -124,14 +138,13 @@
 	if(current_area == own_area)
 		return
 
+	leave_area()
 	if(istype(current_area))
 		own_area = current_area
 		current_area.projectors += src
 		return
 
-	if(current_area.type in valid_area)
-		for(var/mob/viewer in viewers)
-			UnregisterSignal(viewer, COMSIG_MOB_CLIENT_LOGIN)
+	if(current_area?.type in valid_area)
 		return
 	// Значит мы не в допустимой для проектора зоне, **ВЗРЫВ**
 	qdel(src)
@@ -141,9 +154,8 @@
 	if(projectors && projectors.len && istype(L))
 		if(!L.mind)
 			return
-		for(var/obj/effect/projector/P in projectors)
-			P.RegisterSignal(L, COMSIG_MOB_CLIENT_LOGIN, TYPE_PROC_REF(/obj/effect/projector, on_mob_login))
-			P.AddProjection(L, TRUE)
+		for(var/obj/effect/projector/projector as anything in projectors)
+			projector.AddProjection(L)
 	//дает игроку эмбиент от шаблона hotel_room_templates.dm
 	if(istype(L) && L.client && L.client.prefs.toggles & SOUND_AMBIENCE)
 		for(var/list/track as anything in hotel_ambience_tracks)
@@ -153,11 +165,10 @@
 /area/hilbertshotel/Exited(mob/living/L)
 	. = ..()
 	if(istype(L))
+		for(var/obj/effect/projector/projector as anything in projectors)
+			projector.RemoveProjection(L)
 		if(!L.mind)
 			return
-		if(projectors && projectors.len)
-			for(var/obj/effect/projector/P in projectors)
-				P.RemoveProjection(L)
 		L.client?.stop_ambience_channels()
 		for(var/list/track as anything in hotel_ambience_tracks) // гасит канал эмбиента
 			SEND_SOUND(L, sound(null, channel = track["channel"]))

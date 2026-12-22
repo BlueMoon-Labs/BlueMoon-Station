@@ -1,6 +1,6 @@
 /datum/action/changeling/fakedeath
 	name = "Reviving Stasis"
-	desc = "We fall into a stasis, allowing us to regenerate and trick our enemies. Costs 15 chemicals."
+	desc = "Погружаемся в стазис, чтобы восстановиться и обмануть врагов. Стоимость: 15 ед. химикатов."
 	button_icon_state = "fake_death"
 	chemical_cost = 15
 	dna_cost = 0
@@ -42,7 +42,7 @@
 	user.regenerate_organs()
 	revive_ready = FALSE
 	name = "Reviving Stasis"
-	desc = "We fall into a stasis, allowing us to regenerate and trick our enemies. Costs 15 chemicals."
+	desc = "Погружаемся в стазис, чтобы восстановиться и обмануть врагов. Стоимость: 15 ед. химикатов."
 	button_icon_state = "fake_death"
 	UpdateButtons()
 	chemical_cost = 15
@@ -54,7 +54,7 @@
 		if(C && C.purchasedpowers)
 			to_chat(user, "<span class='notice'>We are ready to revive.</span>")
 			name = "Revive"
-			desc = "We arise once more."
+			desc = "Мы возвращаемся к жизни."
 			button_icon_state = "revive"
 			UpdateButtons()
 			chemical_cost = 0

@@ -381,6 +381,8 @@
 	..()
 
 /obj/machinery/door/airlock/proc/try_bump_open(mob/living/user)
+	if(in_virtual_safe_zone(src) && !is_bitrunner_avatar(user))
+		return FALSE
 	if(!density || operating || welded || locked || hasPower() || (src in user.do_afters))
 		return FALSE
 	if(try_mecha_bump_open(user))
@@ -941,6 +943,8 @@
 
 
 /obj/machinery/door/airlock/attackby(obj/item/C, mob/user, params)
+	if(in_virtual_safe_zone(src) && (!is_bitrunner_avatar(user) || C.tool_behaviour || istype(C, /obj/item/access_key) || user.a_intent == INTENT_HARM))
+		return TRUE
 	if(!issilicon(user) && !IsAdminGhost(user))
 		if(isElectrified())
 			if(shock(user, 75))
@@ -1151,6 +1155,8 @@
 
 
 /obj/machinery/door/airlock/try_to_weld(obj/item/W, mob/user)
+	if(in_virtual_safe_zone(src) && !is_bitrunner_avatar(user))
+		return
 	if(!W.tool_behaviour == TOOL_WELDER)
 		return
 	if(!operating && density)
@@ -1212,6 +1218,8 @@
 	return TRUE
 
 /obj/machinery/door/airlock/try_to_crowbar(obj/item/I, mob/living/user)
+	if(in_virtual_safe_zone(src) && !is_bitrunner_avatar(user))
+		return
 	var/beingcrowbarred = null
 	if(I.tool_behaviour == TOOL_CROWBAR)
 		beingcrowbarred = 1
@@ -1497,6 +1505,8 @@
 	return !density || (!locked && !welded && hasPower() && (emergency || (unres_sides & to_dir) || check_access(ID)))
 
 /obj/machinery/door/airlock/emag_act(mob/user)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	. = ..()
 
 	if(operating || !density || !hasPower() || obj_flags & EMAGGED)
@@ -1521,6 +1531,8 @@
 
 /obj/machinery/door/airlock/attack_alien(mob/living/carbon/alien/humanoid/user)
 	add_fingerprint(user)
+	if(in_virtual_safe_zone(src) && !is_bitrunner_avatar(user))
+		return
 	if(isElectrified())
 		shock(user, 100) //Mmm, fried xeno!
 		return
@@ -1615,6 +1627,8 @@
 	assembly.update_appearance()
 
 /obj/machinery/door/airlock/deconstruct(disassembled = TRUE, mob/user)
+	if(in_virtual_safe_zone(src))
+		return
 	if(!(flags_1 & NODECONSTRUCT_1))
 		var/obj/structure/door_assembly/A
 		if(assemblytype)
@@ -1659,6 +1673,8 @@
 	return FALSE
 
 /obj/machinery/door/airlock/rcd_act(mob/user, obj/item/construction/rcd/the_rcd, passed_mode)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	switch(passed_mode)
 		if(RCD_DECONSTRUCT)
 			to_chat(user, span_notice("Вы разбираете шлюз."))

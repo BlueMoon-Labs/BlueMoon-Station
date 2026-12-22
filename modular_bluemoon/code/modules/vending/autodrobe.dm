@@ -145,6 +145,7 @@ GLOBAL_LIST_INIT(autodrobe_fancy_items, list(
 	/obj/item/clothing/suit/poncho/green = 1,
 	/obj/item/clothing/suit/poncho/red = 1,
 	/obj/item/cane = 3,
+	/obj/item/cane/tactile = 1,
 	/obj/item/clothing/under/dress/sundress = 3,
 	/obj/item/clothing/mask/balaclava/breath/hijab = 4,
 	/obj/item/clothing/head/turban = 4,
