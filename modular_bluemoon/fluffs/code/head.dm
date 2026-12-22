@@ -1030,3 +1030,11 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 		choose_color(user)
 		return
 	return ..()
+
+/obj/item/clothing/head/donator/bm/husky_hat
+	name = "Husky ice cap"
+	desc = "Created by the paws of Ivy the Husky, this New Year’s hat conjures snowflakes around its wearer—without actually making them cold."
+	icon_state = "husky_hat"
+	item_state = "husky_hat"
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
