@@ -70,11 +70,12 @@
 
 /obj/effect/projector/pomoyka/update_overlays()
 	. = ..()
-	projection.plane = -7
+	SET_PLANE(projection, PROJECTION_PLANE, src)
 
 /obj/effect/projector/pomoyka/rain/update_overlays()
 	. = ..()
-	projection.plane = -2
+	// Дождь освещается вместе с улицей и не участвует в маске фасада.
+	SET_PLANE(projection, AREA_PLANE, src)
 
 
 /area/hilbertshotel

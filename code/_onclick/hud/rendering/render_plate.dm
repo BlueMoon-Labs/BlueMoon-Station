@@ -133,11 +133,11 @@
 	var/gain = 2 + fade_level * 0.5
 	return list(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,gain, 0,0,0,0)
 
-// Реле читает исходную черноту дважды. Сначала восстанавливает прошлый край,
-// а в конце безусловно закрывает всё, что уже не видно за стеной.
+// Маску фасада применяем последней, иначе visibility_cover снова закроет проекцию.
 /atom/movable/screen/plane_master/rendering_plate/visibility/proc/apply_shadow_filters(atom/movable/screen/render_plane_relay/shadow)
+	var/projection_mask = filter(type = "alpha", name = "visibility_projection", render_source = OFFSET_RENDER_TARGET(PROJECTION_RENDER_TARGET, PLANE_TO_OFFSET(shadow.plane)), flags = MASK_INVERSE)
 	if(!transition_level)
-		shadow.filters = null
+		shadow.filters = list(projection_mask)
 		return
 	// Чёрный возвращает тень на открывшиеся тайлы, белый вычитает её на закрывшихся.
 	// По мере исчезновения маски результат A - R сходится к текущей черноте BYOND.
@@ -149,6 +149,7 @@
 		effects += filter(type = "blur", name = "visibility_blur", size = fade_level * VISIBILITY_FADE_RADIUS_STEP)
 		effects += filter(type = "color", color = shadow_gain())
 	effects += filter(type = "layer", name = "visibility_cover", render_source = render_target, color = COLOR_BLACK, blend_mode = BLEND_OVERLAY)
+	effects += projection_mask
 	shadow.filters = effects
 
 // Ограничиваем стоимость зума и размер общего кэша смещений. Обычный обзор меньше.
