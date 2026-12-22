@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 			return "Чистовая заточка"
 
 /proc/forge_anvil_actions()
-	return list(
+	var/static/list/actions = list(
 		list("id" = "draw", "name" = "РАСКАТ", "desc" = "Вытянуть металл"),
 		list("id" = "fold", "name" = "СЛОЖИТЬ", "desc" = "Сложить слои"),
 		list("id" = "shrink", "name" = "СЖАТЬ", "desc" = "Уплотнить кромку"),
@@ -66,6 +66,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 		list("id" = "punch", "name" = "ПРОБИТЬ", "desc" = "Пробить отверстие"),
 		list("id" = "upset", "name" = "ОСАДИТЬ", "desc" = "Осадить торец"),
 	)
+	return actions
 
 /proc/forge_assembly_parts(datum/forge_recipe/recipe)
 	if(recipe?.category == FORGE_CATEGORY_ARMOR)

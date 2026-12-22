@@ -21,6 +21,8 @@
 	var/forge_points = 0
 	var/last_points_earned = 0
 	var/best_quality
+	var/list/ui_cache
+	var/ui_cache_key
 
 /datum/forge_codex/proc/get_completed_milestones()
 	. = list()
@@ -113,6 +115,12 @@
 	return "Ученик"
 
 /datum/forge_codex/proc/get_ui_data()
+	var/seen_total = 0
+	for(var/affix_id in affixes_seen)
+		seen_total += affixes_seen[affix_id] || 0
+	var/cache_key = "[total_crafts]|[masterworks]|[forge_points]|[recipes.len]|[blueprints.len]|[affixes_seen.len]|[seen_total]|[best_quality]"
+	if(ui_cache && ui_cache_key == cache_key)
+		return ui_cache
 	var/list/entries = list()
 	var/unlocked = 0
 	var/unique_discovered = 0
@@ -192,7 +200,8 @@
 			"reward" = "Титул «Легенда кузницы»",
 		),
 	)
-	return list(
+	ui_cache_key = cache_key
+	ui_cache = list(
 		"title" = get_title(),
 		"total" = GLOB.forge_recipes.len,
 		"unlocked" = unlocked,
@@ -209,3 +218,4 @@
 		"affixes" = affix_entries,
 		"milestones" = milestones,
 	)
+	return ui_cache

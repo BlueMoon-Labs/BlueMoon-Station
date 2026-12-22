@@ -1643,14 +1643,16 @@ export const UniversalForge = () => {
 
   const phase = getForgePhase(data, minigame, assembly, quench);
   const recipes = useMemo(() => {
-    if (!recipe_defs.length) {
-      return legacy_recipes;
+    const defs = Array.isArray(recipe_defs) ? recipe_defs : EMPTY_RECIPES;
+    if (!defs.length) {
+      return Array.isArray(legacy_recipes) ? legacy_recipes : EMPTY_RECIPES;
     }
+    const statusList = Array.isArray(recipe_status) ? recipe_status : EMPTY_RECIPES;
     const statusById = new Map<any, any>();
-    for (const status of recipe_status) {
+    for (const status of statusList) {
       statusById.set(status.id, status);
     }
-    return recipe_defs.map((def: any) => ({
+    return defs.map((def: any) => ({
       ...def,
       ...(statusById.get(def.id) || {}),
     }));

@@ -26,6 +26,7 @@
 	name = "forge machine delivery beacon"
 	desc = "Орбитальный маячок доставки машинерии кузницы."
 	icon_state = "gangtool-blue"
+	item_state = "bomb_beacon"
 	w_class = WEIGHT_CLASS_SMALL
 	var/machine_type
 

@@ -65,6 +65,8 @@
 	var/datum/forge_material/current_material
 	var/current_quality = 0
 	var/current_purity = 0
+	var/recipe_status_cache_key
+	var/list/recipe_status_cache = list()
 
 /obj/machinery/forge_machine/universal_forge/Initialize(mapload)
 	. = ..()
@@ -220,6 +222,146 @@
 		return null
 	return get_forge_recipe(selected_recipe_id)
 
+/obj/machinery/forge_machine/universal_forge/proc/get_recipe_status_cache_key(mob/user, datum/forge_codex/codex)
+	var/user_key = user ? "[REF(user)]" : "null"
+	var/blueprint_count = 0
+	if(codex)
+		blueprint_count = length(codex.blueprints)
+	var/tech_count = 0
+	if(SSresearch?.science_tech)
+		tech_count = length(SSresearch.science_tech.researched_nodes)
+	var/list/parts = list(user_key, "[blueprint_count]", "[get_forge_user_skill(user)]", "[is_operational()]", "[is_forge_busy()]", "[tech_count]", "[reagents?.total_volume || 0]")
+	if(gas_contents)
+		// Рецепты проверяют моли конкретного газа, поэтому одной суммы молей мало.
+		for(var/gas_id in gas_contents.get_gases())
+			parts += "[gas_id]:[gas_contents.get_moles(gas_id)]"
+	for(var/obj/item/ingot/forged/ingot as anything in loaded_ingots)
+		parts += "[REF(ingot)]:[ingot.blank_form]:[ingot.purity]:[ingot.quality]:[ingot.forge_material?.id]"
+	for(var/obj/item/stack/stack as anything in stored_stacks)
+		parts += "[REF(stack)]x[stack.amount]"
+	for(var/obj/item/component as anything in stored_components)
+		parts += "[REF(component)]"
+	if(reagents)
+		for(var/datum/reagent/reagent as anything in reagents.reagent_list)
+			parts += "[REF(reagent)]:[reagent.volume]"
+	return parts.Join("|")
+
+/obj/machinery/forge_machine/universal_forge/proc/get_recipe_ui_status(datum/forge_recipe/recipe, datum/forge_codex/codex, skill, operational, busy)
+	var/tech_ready = recipe.tech_unlocked()
+	var/valid_product = ispath(recipe.product_type, /obj/item)
+	var/blueprint_ok = TRUE
+	if(recipe.blueprint_required)
+		blueprint_ok = codex ? codex.knows_blueprint(recipe.id) : FALSE
+	var/list/requirements = list()
+	if(recipe.skill_required > 0)
+		requirements += list(list(
+			"text" = "Навык: [recipe.skill_required]",
+			"missing" = skill < recipe.skill_required,
+		))
+	if(recipe.tech_required)
+		requirements += list(list(
+			"text" = "Исследование: [recipe.tech_label || recipe.tech_required]",
+			"missing" = !tech_ready,
+		))
+	if(recipe.blueprint_required)
+		requirements += list(list(
+			"text" = "Чертёж мастера",
+			"missing" = !blueprint_ok,
+		))
+	var/ingots_ready = TRUE
+	if(recipe.ingot_cost > 0)
+		var/required_form = recipe.get_required_form()
+		var/form_name = required_form ? forge_form_title(required_form) : "слиток"
+		var/material_name = ""
+		if(recipe.required_material_id)
+			var/datum/forge_material/required_material = get_forge_material(recipe.required_material_id)
+			material_name = required_material ? " ([required_material.name])" : ""
+		ingots_ready = get_recipe_ingots(recipe).len >= recipe.ingot_cost
+		requirements += list(list(
+			"text" = "x[recipe.ingot_cost] [form_name][material_name]",
+			"missing" = !ingots_ready,
+		))
+		var/purity_needed = recipe.get_purity_required()
+		if(purity_needed > 0)
+			requirements += list(list(
+				"text" = "Очистка: [purity_needed]/[FORGE_PURITY_MAX]",
+				"missing" = !ingots_ready,
+			))
+	var/blocked = ""
+	if(!valid_product)
+		blocked = "Рецепт не настроен: отсутствует предмет-результат."
+	else if(!operational)
+		blocked = "Нет питания."
+	else if(busy)
+		blocked = "Станок занят."
+	else if(skill < recipe.skill_required)
+		blocked = "Нужен навык [recipe.skill_required]."
+	else if(!tech_ready)
+		blocked = "Нужно исследование РНД: [recipe.tech_label || recipe.tech_required]."
+	else if(!blueprint_ok)
+		blocked = "Нужен чертёж мастера."
+	else if(loaded_ingots.len < recipe.ingot_cost)
+		blocked = "Нужно слитков: [recipe.ingot_cost]."
+	else if(!ingots_ready)
+		blocked = "Нет подходящих слитков: проверьте форму, материал и чистоту."
+	for(var/stack_path in recipe.stacks)
+		var/amount = recipe.stacks[stack_path]
+		var/have_amount = get_stack_amount(stack_path)
+		requirements += list(list(
+			"text" = "x[amount] [forge_stack_name(stack_path)]",
+			"missing" = have_amount < amount,
+		))
+		if(!blocked && have_amount < amount)
+			blocked = "Не хватает: [forge_stack_name(stack_path)]."
+	for(var/reagent_path in recipe.reagents)
+		var/amount = recipe.reagents[reagent_path]
+		var/has_amount = has_reagent(reagent_path, amount)
+		requirements += list(list(
+			"text" = "x[amount] ед. [forge_reagent_name(reagent_path)]",
+			"missing" = !has_amount,
+		))
+		if(!blocked && !has_amount)
+			blocked = "Не хватает реагента: [forge_reagent_name(reagent_path)]."
+	for(var/gas_id in recipe.gases)
+		var/amount = recipe.gases[gas_id]
+		var/has_amount = has_gas(gas_id, amount)
+		requirements += list(list(
+			"text" = "x[amount] моль [forge_gas_name(gas_id)]",
+			"missing" = !has_amount,
+		))
+		if(!blocked && !has_amount)
+			blocked = "Не хватает газа: [forge_gas_name(gas_id)]."
+	for(var/component_path in recipe.components)
+		var/amount = recipe.components[component_path]
+		var/has_amount = get_component_amount(component_path) >= amount
+		var/obj/item/component_type = component_path
+		requirements += list(list(
+			"text" = "x[amount] [initial(component_type.name)]",
+			"missing" = !has_amount,
+		))
+		if(!blocked && !has_amount)
+			blocked = "Не хватает компонента: [initial(component_type.name)]."
+	return list(
+		"id" = recipe.id,
+		"requirement_status" = requirements,
+		"available" = !length(blocked),
+		"blocked" = blocked,
+		"tech_ready" = tech_ready,
+	)
+
+/obj/machinery/forge_machine/universal_forge/proc/build_recipe_status(mob/user)
+	var/datum/forge_codex/codex = get_forge_codex(user)
+	var/skill = get_forge_user_skill(user)
+	var/operational = is_operational()
+	var/busy = is_forge_busy()
+	var/list/result = list()
+	for(var/recipe_id in GLOB.forge_recipes)
+		var/datum/forge_recipe/recipe = GLOB.forge_recipes[recipe_id]
+		if(recipe.category == FORGE_CATEGORY_INGOT)
+			continue
+		result += list(get_recipe_ui_status(recipe, codex, skill, operational, busy))
+	return result
+
 /obj/machinery/forge_machine/universal_forge/proc/maybe_play_ready_sound(mob/user)
 	if(!user || !prob(1))
 		return
@@ -340,10 +482,8 @@
 			last_message = "Закалка приостановлена: нет питания."
 
 	update_forge_maptext()
-	var/ui_interval = 10
-	if(world.time >= last_ui_update + ui_interval)
-		last_ui_update = world.time
-		SStgui.update_uis(src)
+	// SStgui сам обновляет открытый интерфейс раз в свой проход; частый вызов
+	// update_uis из process() только дублировал сборку ui_data.
 	stop_processing_if_idle()
 
 /obj/machinery/forge_machine/universal_forge/proc/can_run_recipe(datum/forge_recipe/recipe, mob/user, announce = FALSE)
@@ -1166,11 +1306,12 @@
 /obj/machinery/forge_machine/universal_forge/ui_data(mob/user)
 	. = list()
 	var/datum/forge_codex/codex = get_forge_codex(user)
+	var/forge_skill = get_forge_user_skill(user)
 	.["active"] = active
 	.["progress"] = round(progress, 0.1)
 	.["selected"] = selected_recipe_id
-	.["skill"] = get_forge_user_skill(user)
-	.["quality_cap_name"] = forge_quality_cap_name(get_forge_user_skill(user))
+	.["skill"] = forge_skill
+	.["quality_cap_name"] = forge_quality_cap_name(forge_skill)
 	.["points"] = codex ? codex.forge_points : 0
 	.["message"] = last_message
 	.["last_product"] = list(
@@ -1262,7 +1403,7 @@
 				projected_used += projected_ingots[i]
 			projected_blank = get_ingot_list_quality(projected_used)
 			projected_purity = get_ingot_list_purity(projected_used)
-	var/projected_quality = forge_product_quality(get_forge_user_skill(user), projected_blank + projected_purity, stage_score, assembly_score, projected_combo_bonus, quench_bonus)
+	var/projected_quality = forge_product_quality(forge_skill, projected_blank + projected_purity, stage_score, assembly_score, projected_combo_bonus, quench_bonus)
 	.["projected_quality"] = forge_quality_name(projected_quality)
 	.["projected_quality_color"] = forge_quality_color(projected_quality)
 	var/assembly_target = get_assembly_target()
@@ -1299,18 +1440,11 @@
 		"running" = quench_active && is_operational(),
 	)
 	.["recipe_status"] = list()
-	for(var/recipe_id in GLOB.forge_recipes)
-		var/datum/forge_recipe/recipe = GLOB.forge_recipes[recipe_id]
-		if(recipe.category == FORGE_CATEGORY_INGOT)
-			continue
-		var/recipe_available = can_run_recipe(recipe, user)
-		.["recipe_status"] += list(list(
-			"id" = recipe.id,
-			"requirement_status" = get_requirement_status(recipe, user),
-			"available" = recipe_available,
-			"blocked" = recipe_available ? "" : get_blocked_reason(recipe, user),
-			"tech_ready" = recipe.tech_unlocked(),
-		))
+	var/status_key = get_recipe_status_cache_key(user, codex)
+	if(!length(recipe_status_cache) || status_key != recipe_status_cache_key)
+		recipe_status_cache = build_recipe_status(user)
+		recipe_status_cache_key = status_key
+	.["recipe_status"] = recipe_status_cache
 	return .
 
 /obj/machinery/forge_machine/universal_forge/ui_act(action, params)
