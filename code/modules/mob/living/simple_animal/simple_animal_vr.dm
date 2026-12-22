@@ -51,7 +51,7 @@
 
 // Simple animals have only one belly.  This creates it (if it isn't already set up)
 /mob/living/simple_animal/init_vore()
-	vore_flags |= VORE_INIT
+	. = ..()
 	if((flags_1 & HOLOGRAM_1))
 		return
 	if(!vore_active || (vore_flags & NO_VORE)) //If it can't vore, let's not give it a stomach.

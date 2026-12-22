@@ -58,8 +58,8 @@
 						visible_message("<span class='danger'>[user] has attempted to disarm [src]!</span>",\
 							"<span class='userdanger'>[user] has attempted to disarm [src]!</span>", null, COMBAT_MESSAGE_RANGE)
 		if(INTENT_GRAB)
-			if(grab_state >= GRAB_AGGRESSIVE && isliving(pulling) && user.voremode)
-				vore_attack(user, pulling, src)
+			if(user.grab_state >= GRAB_AGGRESSIVE && isliving(user.pulling) && user.voremode)
+				vore_attack(user, user.pulling, src)
 			else
 				grabbedby(user)
 
