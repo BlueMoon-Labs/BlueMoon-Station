@@ -29,7 +29,7 @@
 /datum/bounty/item/forge/econ_available()
 	var/has_furnace = FALSE
 	var/has_forge = FALSE
-	for(var/obj/machinery/forge_machine/machine in GLOB.machines)
+	for(var/obj/machinery/forge_machine/machine in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/forge_machine))
 		if(!is_station_level(machine.z))
 			continue
 		if(istype(machine, /obj/machinery/forge_machine/forge_furnace))
