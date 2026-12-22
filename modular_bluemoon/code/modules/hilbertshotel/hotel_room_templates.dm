@@ -165,18 +165,15 @@
 	landingZoneRelativeX = 15
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	donator_tier = DONATOR_GROUP_TIER_1
-	ambience_tracks = list(
-		list("file" = 'modular_bluemoon/sound/ambience/winter.ogg', "channel" = CHANNEL_HOTEL_SNOW, "volume" = 5)
-	)
+	///donator_tier = DONATOR_GROUP_TIER_1
 
-/datum/map_template/hilbertshotel/apartment/donator_longe
-	name = "Donator-Lounge"
-	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
+/datum/map_template/hilbertshotel/apartment/donator_cave
+	name = "Donator-Cave"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_cave.dmm'
 	landingZoneRelativeX = 16
 	landingZoneRelativeY = 29
 	category = GHC_DONATOR
-	donator_tier = DONATOR_GROUP_TIER_1
+	///donator_tier = DONATOR_GROUP_TIER_1
 
 /datum/map_template/hilbertshotel/apartment/pomoyka
 	name = "Donator-Pomoyka"
@@ -184,10 +181,7 @@
 	landingZoneRelativeX = 8
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	donator_tier = DONATOR_GROUP_TIER_1
-	ambience_tracks = list(
-		list("file" = 'modular_bluemoon/sound/ambience/rain.ogg', "channel" = CHANNEL_HOTEL_RAIN, "volume" = 40)
-	)
+	///donator_tier = DONATOR_GROUP_TIER_1
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
