@@ -4,13 +4,14 @@
 #define REPLAY_CRYPTO_MAX_SEQUENCE 16777215
 #define REPLAY_CRYPTO_QUEUE_LIMIT 16777216
 #define REPLAY_SPRITE_RETRY_LIMIT 3
+#define REPLAY_SPRITE_RETRY_SLOT 4
 #define REPLAY_SHUTDOWN_TIMEOUT (10 SECONDS)
 // У клетки постоянный адрес. Мобильные объекты могут повторно получить адрес удалённого объекта.
 #define REPLAY_ID(A) (ismovable(A) ? A.UID() : "\ref[A]")
 
 SUBSYSTEM_DEF(replay)
 	name = "Round Replay"
-	init_order = INIT_ORDER_STATPANELS
+	init_order = INIT_ORDER_REPLAY
 	runlevels = RUNLEVELS_DEFAULT | RUNLEVEL_LOBBY
 	wait = 1
 	flags = SS_BACKGROUND
@@ -40,6 +41,7 @@ SUBSYSTEM_DEF(replay)
 /datum/controller/subsystem/replay/Initialize(start_timeofday)
 	if(!CONFIG_GET(flag/log_replay))
 		can_fire = FALSE
+		log_game("Запись реплея отключена настройкой LOG_REPLAY (раунд [GLOB.round_id]).")
 		return ..()
 	if(!GLOB.log_directory)
 		report_creation_failure("не задан каталог логов")
@@ -135,6 +137,7 @@ SUBSYSTEM_DEF(replay)
 		return ..()
 	write_record(list("BMR", GLOB.round_id, world.maxx, world.maxy, world.maxz, world.icon_size))
 	// Начальный снимок выполняется до запуска игры. Время снимка всегда нулевое.
+	log_game("Начат начальный снимок реплея: [output_path] (раунд [GLOB.round_id]).")
 	recording = TRUE
 	for(var/atom/entry in world)
 		if(!recording)
@@ -142,12 +145,16 @@ SUBSYSTEM_DEF(replay)
 		capture(entry)
 		drain_crypto()
 		CHECK_TICK
+	if(!recording)
+		return ..()
 	start_time = world.time
 	write_record(list("ready", 0))
 	flush_records()
 	while(length(crypto_queue) && can_fire)
 		drain_crypto()
 		CHECK_TICK
+	if(recording)
+		log_game("Начальный снимок реплея завершён, запись запущена: [output_path] (раунд [GLOB.round_id]).")
 	return ..()
 
 /datum/controller/subsystem/replay/proc/report_creation_failure(reason)
@@ -486,8 +493,10 @@ SUBSYSTEM_DEF(replay)
 	catch(var/exception/problem)
 		failure = problem
 	if(failure)
-		cached[4] = (isnum(cached[4]) ? cached[4] : 0) + 1
-		if(cached[4] <= REPLAY_SPRITE_RETRY_LIMIT)
+		// Кэш создаётся из трёх полей; добавляем слот до чтения счётчика повторов.
+		cached.len = max(length(cached), REPLAY_SPRITE_RETRY_SLOT)
+		cached[REPLAY_SPRITE_RETRY_SLOT] = (isnum(cached[REPLAY_SPRITE_RETRY_SLOT]) ? cached[REPLAY_SPRITE_RETRY_SLOT] : 0) + 1
+		if(cached[REPLAY_SPRITE_RETRY_SLOT] <= REPLAY_SPRITE_RETRY_LIMIT)
 			// ID уже мог попасть в записанные ссылки: успешный повтор даст им PNG.
 			sprite_retries += list(cached)
 			return
@@ -568,6 +577,7 @@ SUBSYSTEM_DEF(replay)
 #undef REPLAY_CRYPTO_MAX_SEQUENCE
 #undef REPLAY_CRYPTO_QUEUE_LIMIT
 #undef REPLAY_SPRITE_RETRY_LIMIT
+#undef REPLAY_SPRITE_RETRY_SLOT
 #undef REPLAY_SHUTDOWN_TIMEOUT
 #undef REPLAY_ID
 
