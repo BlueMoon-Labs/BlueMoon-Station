@@ -599,14 +599,6 @@
 /obj/structure/curtain_static/plastic{
 	invisibility = 100
 	},
-/obj/structure/decorative{
-	layer = 3;
-	icon = 'modular_bluemoon/icons/obj/stone_arch.dmi';
-	icon_state = "stone_arch";
-	color = "#9a8076";
-	anchored = 1;
-	pixel_x = -32
-	},
 /turf/open/floor/brick/dark/pattern9,
 /area/hilbertshotel)
 "xZ" = (
