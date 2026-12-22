@@ -63,7 +63,7 @@
 		return 0
 	return user.mind.get_skill_level(FORGE_SKILL)
 
-/obj/machinery/forge_machine/forge_furnace/proc/get_selected_recipe()
+/obj/machinery/forge_machine/forge_furnace/proc/get_selected_recipe() as /datum/forge_recipe
 	if(!selected_recipe_id)
 		return null
 	return get_forge_recipe(selected_recipe_id)

@@ -215,7 +215,7 @@
 		amount = loaded_ingots.len
 	return get_ingot_list_purity(get_best_ingots(min(amount, loaded_ingots.len), TRUE))
 
-/obj/machinery/forge_machine/universal_forge/proc/get_selected_recipe()
+/obj/machinery/forge_machine/universal_forge/proc/get_selected_recipe() as /datum/forge_recipe
 	if(!selected_recipe_id)
 		return null
 	return get_forge_recipe(selected_recipe_id)
@@ -1030,8 +1030,8 @@
 		return
 	for(var/i = length(fresh_product_refs) to 1 step -1)
 		var/datum/weakref/product_ref = fresh_product_refs[i]
-		var/resolved = product_ref?.resolve()
-		if(!resolved || QDELETED(resolved))
+		var/datum/resolved = product_ref?.resolve()
+		if(isnull(resolved) || QDELETED(resolved))
 			fresh_product_refs.Cut(i, i + 1)
 	fresh_product_refs += WEAKREF(product)
 	product.add_filter(FORGE_FRESH_OUTLINE_FILTER, 1, outline_filter(1, FORGE_FRESH_OUTLINE_COLOR))
@@ -1054,8 +1054,8 @@
 	UnregisterSignal(product, list(COMSIG_ITEM_PICKUP, COMSIG_MOVABLE_MOVED))
 	for(var/i = length(fresh_product_refs) to 1 step -1)
 		var/datum/weakref/product_ref = fresh_product_refs[i]
-		var/resolved = product_ref?.resolve()
-		if(!resolved || QDELETED(resolved) || resolved == product)
+		var/datum/resolved = product_ref?.resolve()
+		if(isnull(resolved) || QDELETED(resolved) || resolved == product)
 			fresh_product_refs.Cut(i, i + 1)
 
 /obj/machinery/forge_machine/universal_forge/proc/reset_after_minigame()
