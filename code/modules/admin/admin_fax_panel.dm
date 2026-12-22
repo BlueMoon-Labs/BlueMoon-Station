@@ -36,7 +36,7 @@
 		var/obj/item/stamp/real_stamp = new stamp()
 		if(!istype(real_stamp, /obj/item/stamp/chameleon) && !istype(real_stamp, /obj/item/stamp/mod))
 			var/stamp_detail = real_stamp.get_writing_implement_details()
-			stamp_list += list(list(real_stamp.name, real_stamp.icon_state, stamp_detail["stamp_class"]))
+			stamp_list += list(list(real_stamp.name, real_stamp.icon_state, stamp_detail["stamp_class"], stamp_detail["stamp_id"]))
 
 	//Give our paper special status, to read everywhere.
 	fax_paper.request_state = TRUE
@@ -116,18 +116,20 @@
 			fax_paper.clear_paper()
 			var/stamp
 			var/stamp_class
+			var/stamp_id
 
 			for(var/needed_stamp in stamp_list)
 				if(needed_stamp[1] == params["stamp"])
 					stamp = needed_stamp[2]
 					stamp_class = needed_stamp[3]
+					stamp_id = needed_stamp[4]
 					break
 
 			fax_paper.name = "paper — [default_paper_name]"
 			fax_paper.add_raw_text(params["rawText"], advanced_html = TRUE)
 
 			if(stamp)
-				fax_paper.add_stamp(stamp_class, params["stampX"], params["stampY"], params["stampAngle"], stamp)
+				fax_paper.add_stamp(stamp_class, params["stampX"], params["stampY"], params["stampAngle"], stamp, stamp_id)
 
 			fax_paper.update_static_data(usr) // OK, it's work, and update UI.
 

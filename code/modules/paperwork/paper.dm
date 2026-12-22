@@ -291,9 +291,12 @@
  * * stamp_y - Y coordinate to render the stamp in tgui.
  * * rotation - Degrees of rotation for the stamp to be rendered with in tgui.
  * * stamp_icon_state - Icon state for the stamp as part of overlay rendering.
+ * * stamp_id - Stable identifier of the stamp, used by documents that verify their signatures.
+ * * stamped_by - ckey of the mob that physically applied the stamp.
+ * * stamped_by_name - Displayed name of that mob at the moment of stamping.
  */
-/obj/item/paper/proc/add_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_icon_state)
-	var/new_stamp_datum = new /datum/paper_stamp(stamp_class, stamp_x, stamp_y, rotation)
+/obj/item/paper/proc/add_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_icon_state, stamp_id = null, stamped_by = null, stamped_by_name = null)
+	var/new_stamp_datum = new /datum/paper_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_id, stamped_by, stamped_by_name)
 	LAZYADD(raw_stamp_data, new_stamp_datum);
 
 	if(LAZYLEN(stamp_cache) > MAX_PAPER_STAMPS_OVERLAYS)
@@ -482,7 +485,7 @@
 	if(writing_stats["interaction_mode"] == MODE_STAMPING)
 		if(!user.can_read(src) || user.is_blind())
 			//The paper's stampable window area is assumed approx 400x500
-			add_stamp(writing_stats["stamp_class"], rand(0, 400), rand(0, 500), rand(0, 360), writing_stats["stamp_icon_state"])
+			add_stamp(writing_stats["stamp_class"], rand(0, 400), rand(0, 500), rand(0, 360), writing_stats["stamp_icon_state"], writing_stats["stamp_id"], user?.ckey, user?.real_name)
 			user.visible_message(span_notice("[user] blindly stamps [src] with \the [attacking_item]!"))
 			to_chat(user, span_notice("You stamp [src] with \the [attacking_item] the best you can!"))
 			playsound(src, 'sound/items/handling/standard_stamp.ogg', 50, vary = TRUE)
@@ -616,12 +619,13 @@
 			var/stamp_y = text2num(params["y"])
 			var/stamp_rotation = text2num(params["rotation"])
 			var/stamp_icon_state = stamp_info["stamp_icon_state"]
+			var/stamp_id = stamp_info["stamp_id"]
 
 			if (LAZYLEN(raw_stamp_data) >= MAX_PAPER_STAMPS)
 				to_chat(usr, pick("You try to stamp but you miss!", "There is no where else you can stamp!"))
 				return TRUE
 
-			add_stamp(stamp_class, stamp_x, stamp_y, stamp_rotation, stamp_icon_state)
+			add_stamp(stamp_class, stamp_x, stamp_y, stamp_rotation, stamp_icon_state, stamp_id, user?.ckey, user?.real_name)
 			user.visible_message(span_notice("[user] stamps [src] with \the [holding.name]!"), span_notice("You stamp [src] with \the [holding.name]!"))
 			playsound(src, 'sound/items/handling/standard_stamp.ogg', 50, vary = TRUE)
 
@@ -899,15 +903,24 @@
 	var/stamp_y = 0
 	/// Rotation of stamp in degrees. 0 to 359.
 	var/rotation = 0
+	/// Stable identifier of the stamp that made this mark, if known.
+	var/stamp_id = null
+	/// ckey of the mob that physically applied this stamp, if known.
+	var/stamped_by = null
+	/// Displayed name of that mob at the moment of stamping.
+	var/stamped_by_name = null
 
-/datum/paper_stamp/New(_class, _stamp_x, _stamp_y, _rotation)
+/datum/paper_stamp/New(_class, _stamp_x, _stamp_y, _rotation, _stamp_id = null, _stamped_by = null, _stamped_by_name = null)
 	class = _class
 	stamp_x = _stamp_x
 	stamp_y = _stamp_y
 	rotation = _rotation
+	stamp_id = _stamp_id
+	stamped_by = _stamped_by
+	stamped_by_name = _stamped_by_name
 
 /datum/paper_stamp/proc/make_copy()
-	return new /datum/paper_stamp(class, stamp_x, stamp_y, rotation)
+	return new /datum/paper_stamp(class, stamp_x, stamp_y, rotation, stamp_id, stamped_by, stamped_by_name)
 
 /datum/paper_stamp/proc/to_list()
 	return list(
@@ -915,6 +928,7 @@
 		x = stamp_x,
 		y = stamp_y,
 		rotation = rotation,
+		stamp_id = stamp_id,
 	)
 
 /// A reference to some data that replaces a modifiable input field at some given index in paper raw input parsing.
