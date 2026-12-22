@@ -54,7 +54,6 @@
 					/obj/item/clothing/glasses/monocle =1,
 					/obj/item/clothing/head/bowler = 1,
 					/obj/item/cane = 1,
-					/obj/item/cane/tactile = 1,
 					/obj/item/clothing/under/rank/civilian/victorian_redsleeves = 1,
 					/obj/item/clothing/under/rank/civilian/victorian_redvest = 1,
 					/obj/item/clothing/under/rank/civilian/victorian_vest = 1,
