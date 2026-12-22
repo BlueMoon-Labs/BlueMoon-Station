@@ -16,8 +16,8 @@
 //Parent to shields and blades because muh copypasted code.
 /datum/action/changeling/weapon
 	name = "Organic Weapon"
-	desc = "Go tell a coder if you see this"
-	helptext = "Yell at Miauw and/or Perakp"
+	desc = "Неиспользуемая способность. Сообщите разработчикам, если видите её в игре."
+	helptext = "Эта способность не должна появляться в меню."
 	chemical_cost = 1000
 
 	gamemode_restriction_type = ANTAG_DYNAMIC
@@ -76,8 +76,8 @@
 //Parent to space suits and armor.
 /datum/action/changeling/suit
 	name = "Organic Suit"
-	desc = "Go tell a coder if you see this"
-	helptext = "Yell at Miauw and/or Perakp"
+	desc = "Неиспользуемая способность. Сообщите разработчикам, если видите её в игре."
+	helptext = "Эта способность не должна появляться в меню."
 	chemical_cost = 1000
 
 	var/helmet_type = null
@@ -155,8 +155,8 @@
 \***************************************/
 /datum/action/changeling/weapon/arm_blade
 	name = "Arm Blade"
-	desc = "We reform one of our arms into a deadly blade. Costs 5 chemicals."
-	helptext = "We may retract our armblade in the same manner as we form it. Cannot be used while in lesser form. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Превращаем одну руку в смертоносный клинок. Стоимость: 5 ед. химикатов."
+	helptext = "Клинок можно втянуть тем же способом, которым он был создан. Нельзя использовать в малой форме. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "armblade"
 	chemical_cost = 5
 	dna_cost = 2
@@ -168,7 +168,7 @@
 
 /obj/item/melee/arm_blade
 	name = "arm blade"
-	desc = "A grotesque blade made out of bone and flesh that cleaves through people as a hot knife through butter."
+	desc = "Отвратительный клинок из костей и плоти, рассекающий людей словно горячий нож масло."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "arm_blade"
 	item_state = "arm_blade"
@@ -229,11 +229,8 @@
 
 /datum/action/changeling/weapon/tentacle
 	name = "Tentacle"
-	desc = "We ready a tentacle to grab items or victims with. Costs 10 chemicals."
-	helptext = "We can use it once to retrieve a distant item. If used on living creatures, the effect depends on the intent: \
-	Help will simply drag them closer, Disarm will grab whatever they're holding instead of them, Grab will put the victim in our hold after catching it, \
-	and Harm will stun it, and stab it if we're also holding a sharp weapon. Cannot be used while in lesser form.\
-	This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Готовим щупальце, чтобы хватать предметы или жертв. Стоимость: 10 ед. химикатов."
+	helptext = "Щупальце можно выстрелить один раз, чтобы притянуть далёкий предмет. При попадании в живое существо эффект зависит от намерения: «Помощь» притянет его; «Разоружить» вырвет предмет из рук; «Захват» схватит цель; «Вред» оглушит её, а при наличии острого оружия ещё и ударит. Нельзя использовать в малой форме. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "tentacle"
 	chemical_cost = 10
 	dna_cost = 2
@@ -245,7 +242,7 @@
 
 /obj/item/gun/magic/tentacle
 	name = "tentacle"
-	desc = "A fleshy tentacle that can stretch out and grab things or people."
+	desc = "Плотяное щупальце, способное вытягиваться и хватать предметы или людей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "tentacle"
 	item_state = "tentacle"
@@ -289,7 +286,7 @@
 
 /obj/item/ammo_casing/magic/tentacle
 	name = "tentacle"
-	desc = "A tentacle."
+	desc = "Щупальце."
 	projectile_type = /obj/item/projectile/tentacle
 	caliber = "tentacle"
 	icon_state = "tentacle_end"
@@ -413,8 +410,8 @@
 \***************************************/
 /datum/action/changeling/weapon/shield
 	name = "Organic Shield"
-	desc = "We reform one of our arms into a hard shield. Costs 20 chemicals."
-	helptext = "Organic tissue cannot resist damage forever; the shield will break after it is hit too much. The more genomes we absorb, the stronger it is. Cannot be used while in lesser form. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Превращаем одну руку в прочный щит. Стоимость: 20 ед. химикатов."
+	helptext = "Органическая ткань не выдержит бесконечного урона: после нескольких сильных ударов щит сломается. Чем больше геномов поглощено, тем он прочнее. Нельзя использовать в малой форме. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "organic_shield"
 	chemical_cost = 20
 	dna_cost = 2
@@ -437,7 +434,7 @@
 
 /obj/item/shield/changeling
 	name = "shield-like mass"
-	desc = "A mass of tough, boney tissue. You can still see the fingers as a twisted pattern in the shield."
+	desc = "Масса прочной костной ткани. На щите всё ещё виден причудливый узор из пальцев."
 	item_flags = ABSTRACT | DROPDEL | ITEM_CAN_BLOCK
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "ling_shield"
@@ -476,8 +473,8 @@
 \***************************************/
 /datum/action/changeling/suit/organic_space_suit
 	name = "Organic Space Suit"
-	desc = "We grow an organic suit to protect ourselves from space exposure. Costs 20 chemicals."
-	helptext = "We must constantly repair our form to make it space-proof, reducing chemical production while we are protected. Cannot be used in lesser form. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Выращиваем органический костюм, защищающий от космоса. Стоимость: 20 ед. химикатов."
+	helptext = "Чтобы сохранять защиту от космоса, нам нужно постоянно восстанавливать костюм, что замедляет выработку химикатов. Нельзя использовать в малой форме. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "organic_suit"
 	chemical_cost = 20
 	dna_cost = 2
@@ -494,7 +491,7 @@
 /obj/item/clothing/suit/space/changeling
 	name = "flesh mass"
 	icon_state = "lingspacesuit"
-	desc = "A huge, bulky mass of pressure and temperature-resistant organic tissue, evolved to facilitate space travel."
+	desc = "Огромная громоздкая масса органической ткани, устойчивой к давлению и перепадам температур, приспособленная для путешествий в космосе."
 	item_flags = DROPDEL
 	clothing_flags = STOPSPRESSUREDAMAGE //Not THICKMATERIAL because it's organic tissue, so if somebody tries to inject something into it, it still ends up in your blood. (also balance but muh fluff)
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/oxygen)
@@ -516,7 +513,7 @@
 /obj/item/clothing/head/helmet/space/changeling
 	name = "flesh mass"
 	icon_state = "lingspacehelmet"
-	desc = "A covering of pressure and temperature-resistant organic tissue with a glass-like chitin front."
+	desc = "Покрытие из органической ткани, устойчивой к давлению и перепадам температур, с прозрачной хитиновой пластиной спереди."
 	item_flags = DROPDEL
 	clothing_flags = STOPSPRESSUREDAMAGE
 	armor_type = /datum/armor/spacesuit_changeling
@@ -531,8 +528,8 @@
 \***************************************/
 /datum/action/changeling/suit/armor
 	name = "Chitinous Armor"
-	desc = "We turn our skin into tough chitin to protect us from damage. Costs 10 chemicals."
-	helptext = "Upkeep of the armor requires a constant expenditure of chemicals, resulting in a reduced chemical generation. The armor is strong against brute force, but does not provide much protection from lasers. Cannot be used in lesser form. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Преобразуем кожу в прочный хитин, защищающий от урона. Стоимость: 10 ед. химикатов."
+	helptext = "Поддержание брони постоянно расходует химикаты и снижает их выработку. Броня хорошо защищает от физических атак, но почти не помогает против лазеров. Нельзя использовать в малой форме. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "chitinous_armor"
 	chemical_cost = 10
 	dna_cost = 1
@@ -546,7 +543,7 @@
 
 /obj/item/clothing/suit/armor/changeling
 	name = "chitinous mass"
-	desc = "A tough, hard covering of black chitin."
+	desc = "Прочное твёрдое покрытие из чёрного хитина."
 	icon = 'icons/mob/clothing/suit.dmi' // Плейсхолдер: спрайта нет
 	icon_state = "lingarmor"
 	tail_state = "lingarmor"
@@ -566,7 +563,7 @@
 
 /obj/item/clothing/head/helmet/changeling
 	name = "chitinous mass"
-	desc = "A tough, hard covering of black chitin with transparent chitin in front."
+	desc = "Прочное твёрдое покрытие из чёрного хитина с прозрачной хитиновой пластиной спереди."
 	icon_state = "lingarmorhelmet"
 	item_flags = DROPDEL
 	armor_type = /datum/armor/clothing_changeling
@@ -584,8 +581,8 @@
 
 /datum/action/changeling/gloves
 	name = "Mangled Claws"
-	desc = "Go tell a coder if you see this"
-	helptext = "Yell at Hatterhat, for fucking up Miauw and/or Perakp's work"
+	desc = "Неиспользуемая способность. Сообщите разработчикам, если видите её в игре."
+	helptext = "Эта способность не должна появляться в меню."
 	button_icon_state = "gauntlets"
 	chemical_cost = 1000
 
@@ -640,7 +637,7 @@
 
 /obj/item/clothing/gloves/claws
 	name = "claws of doing nothing"
-	desc = "These shouldn't be here."
+	desc = "Этого здесь быть не должно."
 	icon_state = "bracers"
 	item_state = "bracers"
 	transfer_prints = TRUE
@@ -656,13 +653,13 @@
 
 /obj/item/clothing/gloves/claws/vulture // prying shit off dead/soon to be dead dudes!
 	name = "jagged claws"
-	desc = "Good for prying things off of people and looking incredibly creepy."
+	desc = "Удобны, чтобы срывать вещи с людей и выглядеть особенно жутко."
 	strip_mod = 2
 
 /datum/action/changeling/gloves/gauntlets
 	name = "Bone Gauntlets"
-	desc = "We turn our hands into solid bone and chitin, sacrificing dexterity for raw strength. Costs 5 chemicals."
-	helptext = "These grotesque, bone-and-chitin gauntlets are remarkably good at beating victims senseless, and cannot be used in lesser form. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Преобразуем кисти в сплошные кость и хитин, жертвуя ловкостью ради грубой силы. Стоимость: 5 ед. химикатов."
+	helptext = "Эти жуткие костяные и хитиновые перчатки отлично подходят, чтобы избивать жертв до потери сознания. Нельзя использовать в малой форме. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "gauntlets"
 	chemical_cost = 5 // same cost as armblade because its a sidegrade (sacrifice utility for punching people violently)
 	dna_cost = 2
@@ -684,7 +681,7 @@
 	name = "hewn bone gauntlets"
 	icon_state = "ling_gauntlets"
 	item_state = "ling_gauntlets"
-	desc = "Rough bone and chitin, pulsing with an abomination barely called \"life\". Good for punching people, not so much for firearms."
+	desc = "Грубые кость и хитин, пульсирующие подобием жизни. Отлично подходят для ударов, но не для стрельбы."
 	transfer_prints = TRUE
 	item_flags = DROPDEL // whoops
 	body_parts_covered = ARMS|HANDS
