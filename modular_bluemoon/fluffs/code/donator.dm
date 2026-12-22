@@ -165,7 +165,7 @@
 /datum/gear/donator/bm/oni_mask
 	name = "Tactical Gasmask"
 	slot = ITEM_SLOT_MASK
-	path = /obj/item/clothing/mask/gas/catcrin_version
+	path = /obj/item/clothing/mask/gas/syndicate/cool_version
 	ckeywhitelist = list("oni3288", "smileycom", "shizalrp", "lindaastereih", "silverfoxpaws")
 
 /datum/gear/donator/bm/blackcool_mask
@@ -896,7 +896,7 @@
 /datum/gear/donator/bm/mihana_mask
 	name = "Andromeda mask"
 	slot = ITEM_SLOT_BACKPACK
-	path = /obj/item/clothing/mask/gas/catcrin_version/mihana_mask
+	path = /obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
 	ckeywhitelist = list("mihana964", "wangig", "devildeadspace")
 
 /datum/gear/donator/bm/tagilla_modkit
@@ -2193,7 +2193,7 @@
 /datum/gear/donator/bm/winter_mask
 	name = "Ami's Winter Mask"
 	slot = ITEM_SLOT_MASK
-	path = /obj/item/clothing/mask/gas/catcrin_version/winter_mask
+	path = /obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
 	ckeywhitelist = list("lindaastereih")
 
 /datum/gear/donator/bm/p226_syndicate

@@ -2,7 +2,7 @@
 	name = "strong blob"
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blob_shield"
-	desc = "A solid wall of slightly twitching tendrils."
+	desc = "Прочная стена из слегка подрагивающих щупалец."
 	var/damaged_desc = "A wall of twitching tendrils."
 	max_integrity = 150
 	brute_resist = 0.25
@@ -66,7 +66,7 @@
 
 /obj/structure/blob/shield/reflective
 	name = "reflective blob"
-	desc = "A solid wall of slightly twitching tendrils with a reflective glow."
+	desc = "Прочная стена из слегка подрагивающих щупалец с отражающим сиянием."
 	damaged_desc = "A wall of twitching tendrils with a reflective glow."
 	icon_state = "blob_glow"
 	flags_1 = DEFAULT_RICOCHET_1

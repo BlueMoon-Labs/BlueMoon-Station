@@ -686,7 +686,11 @@
 	desc = "Акула с глупой мордой"
 	icon_state = "chellicoll"
 	attack_verb = list("Rawrs")
-	squeak_override = list('modular_bluemoon/sound/voice/rawr.ogg' = 1)
+	squeak_override = list(
+		'modular_bluemoon/sound/voice/rawr.ogg' = 1,
+		'modular_bluemoon/sound/voice/ilove_milf.ogg' = 1,
+		'modular_bluemoon/sound/voice/sweet.ogg' = 1
+	)
 
 /obj/item/toy/plush/bm/fred
 	name = "Fred"

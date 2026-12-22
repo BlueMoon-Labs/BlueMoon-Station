@@ -1747,6 +1747,7 @@
 	name = "Одна Жизнь"
 	desc = "С вас буквально сыпется песок. И... кажется если вы погибнете - никто этот песок собрать воедино больше не сможет."
 	mob_trait = TRAIT_ONELIFE
+	random_mutation = FALSE
 	quality = NEGATIVE
 	difficulty = 8
 	instability = -60

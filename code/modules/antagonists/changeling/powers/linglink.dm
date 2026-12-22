@@ -1,7 +1,7 @@
 /datum/action/changeling/linglink
 	name = "Hivemind Link"
-	desc = "We link our victim's mind into the hivemind for personal interrogation."
-	helptext = "If we find a human mad enough to support our cause, this can be a helpful tool to stay in touch."
+	desc = "Подключаем разум жертвы к коллективному разуму, чтобы лично её допросить."
+	helptext = "Если найдём человека, достаточно безумного, чтобы поддержать наше дело, связь поможет оставаться на контакте."
 	button_icon_state = "hivemind_link"
 	chemical_cost = 0
 	req_human = TRUE

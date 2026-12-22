@@ -1,7 +1,7 @@
 /datum/action/changeling/resonant_shriek
 	name = "Resonant Shriek"
-	desc = "Our lungs and vocal cords shift, allowing us to briefly emit a noise that deafens and confuses the weak-minded. Costs 20 chemicals."
-	helptext = "Emits a high-frequency sound that confuses and deafens humans, blows out nearby lights and overloads cyborg sensors. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Лёгкие и голосовые связки меняются, позволяя издать короткий звук, оглушающий и сбивающий с толку слабовольных. Стоимость: 20 ед. химикатов."
+	helptext = "Издаёт высокочастотный звук, который сбивает с толку и оглушает людей, гасит ближайшее освещение и перегружает сенсоры киборгов. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "resonant_shriek"
 	chemical_cost = 20
 	dna_cost = 2
@@ -36,8 +36,8 @@
 
 /datum/action/changeling/dissonant_shriek
 	name = "Dissonant Shriek"
-	desc = "We shift our vocal cords to release a high-frequency sound that overloads nearby electronics. Costs 20 chemicals."
-	helptext = "Emits a high-frequency sound that overloads nearby electronics. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Изменяем голосовые связки, чтобы издать высокочастотный звук и перегрузить ближайшую электронику. Стоимость: 20 ед. химикатов."
+	helptext = "Издаёт высокочастотный звук, перегружающий ближайшую электронику. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "dissonant_shriek"
 	chemical_cost = 20
 	dna_cost = 2

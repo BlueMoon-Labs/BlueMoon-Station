@@ -1,7 +1,7 @@
 /datum/action/changeling/spiders
 	name = "Spread Infestation"
-	desc = "Our form divides, creating arachnids which will grow into deadly beasts. Costs 45 chemicals."
-	helptext = "The spiders are thoughtless creatures, and may attack their creators when fully grown. Requires at least 3 DNA gained through Absorb (regardless of current amount), and not through DNA sting. This ability is very loud, and will guarantee that our blood will react violently to heat."
+	desc = "Наше тело разделяется, порождая пауков, которые вырастут в смертоносных чудовищ. Стоимость: 45 ед. химикатов."
+	helptext = "Пауки неразумны и по достижении зрелости могут напасть на создателя. Требуется поглотить как минимум 3 образца ДНК способностью «Поглощение»; уколы ДНК не учитываются. Применение очень заметно и гарантированно сделает нашу кровь опасно чувствительной к нагреву."
 	button_icon_state = "spread_infestation"
 	chemical_cost = 45
 	dna_cost = 1

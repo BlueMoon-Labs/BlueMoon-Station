@@ -52,7 +52,7 @@
 //Non-overminds get this on blob antag assignment
 /datum/action/innate/blobpop
 	name = "Pop"
-	desc = "Unleash the blob"
+	desc = "Выпустить блоб"
 	icon_icon = 'icons/mob/blob.dmi'
 	button_icon_state = "blob"
 	/// The time taken before this ability is automatically activated.

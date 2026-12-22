@@ -5,7 +5,7 @@
 
 /obj/item/veilrender
 	name = "veil render"
-	desc = "A wicked curved blade of alien origin, recovered from the ruins of a vast city."
+	desc = "Зловеще изогнутый клинок инопланетного происхождения, найденный среди руин огромного города."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "render"
 	item_state = "knife"
@@ -19,7 +19,7 @@
 	var/spawn_type = /obj/singularity/wizard
 	var/spawn_amt = 1
 	var/activate_descriptor = "reality"
-	var/rend_desc = "You should run now."
+	var/rend_desc = "Вам лучше бежать."
 	var/spawn_fast = 0 //if 1, ignores checking for mobs on loc before spawning
 
 /obj/item/veilrender/attack_self(mob/user)
@@ -32,7 +32,7 @@
 
 /obj/effect/rend
 	name = "tear in the fabric of reality"
-	desc = "You should run now."
+	desc = "Вам лучше бежать."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "rift"
 	density = TRUE
@@ -74,7 +74,7 @@
 
 /obj/item/veilrender/vealrender
 	name = "veal render"
-	desc = "A wicked curved blade of alien origin, recovered from the ruins of a vast farm."
+	desc = "Зловеще изогнутый клинок инопланетного происхождения, найденный среди руин огромной фермы."
 	spawn_type = /mob/living/simple_animal/cow
 	spawn_amt = 20
 	activate_descriptor = "hunger"
@@ -82,7 +82,7 @@
 
 /obj/item/veilrender/honkrender
 	name = "honk render"
-	desc = "A wicked curved blade of alien origin, recovered from the ruins of a vast circus."
+	desc = "Зловеще изогнутый клинок инопланетного происхождения, найденный среди руин огромного цирка."
 	spawn_type = /mob/living/simple_animal/hostile/retaliate/clown
 	spawn_amt = 10
 	activate_descriptor = "depression"
@@ -93,7 +93,7 @@
 
 /obj/singularity/wizard
 	name = "tear in the fabric of reality"
-	desc = "This isn't right."
+	desc = "Что-то здесь не так."
 	icon = 'icons/effects/224x224.dmi'
 	icon_state = "reality"
 	pixel_x = -96
@@ -136,7 +136,7 @@
 
 /obj/item/scrying
 	name = "scrying orb"
-	desc = "An incandescent orb of otherworldly energy, staring into it gives you vision beyond mortal means."
+	desc = "Раскалённая сфера потусторонней энергии. Взгляд в неё дарует зрение, недоступное смертным."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state ="bluespace"
 	throw_speed = 3
@@ -165,7 +165,7 @@
 
 /obj/item/necromantic_stone
 	name = "necromantic stone"
-	desc = "A shard capable of resurrecting humans as skeleton thralls."
+	desc = "Осколок, способный воскресить людей в виде скелетов-прислужников."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "necrostone"
 	item_state = "electronic"
@@ -206,7 +206,7 @@
 
 	equip_roman_skeleton(M)
 
-	desc = "A shard capable of resurrecting humans as skeleton thralls[unlimited ? "." : ", [spooky_scaries.len]/3 active thralls."]"
+	desc = "Осколок, способный воскресить людей в виде скелетов-прислужников[unlimited ? "." : ", активных прислужников: [spooky_scaries.len]/3."]"
 
 /obj/item/necromantic_stone/proc/check_spooky()
 	if(unlimited) //no point, the list isn't used.
@@ -239,7 +239,7 @@
 
 /obj/item/voodoo
 	name = "wicker doll"
-	desc = "Something creepy about it."
+	desc = "В нём есть что-то жуткое."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "voodoo"
 	item_state = "electronic"
@@ -362,7 +362,7 @@
 
 /obj/item/warpwhistle
 	name = "warp whistle"
-	desc = "One toot on this whistle will send you to a far away land!"
+	desc = "Один свист — и вас унесёт в далёкие края!"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "whistle"
 	var/on_cooldown = 0 //0: usable, 1: in use, 2: on cooldown
@@ -438,7 +438,7 @@
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "tornado"
 	name = "tornado"
-	desc = "This thing sucks!"
+	desc = "Эта штука засасывает!"
 	layer = FLY_LAYER
 	randomdir = 0
 	duration = 40
