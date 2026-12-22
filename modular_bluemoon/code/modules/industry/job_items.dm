@@ -10,7 +10,7 @@
 
 /obj/item/clothing/under/rank/cargo/blacksmith
 	name = "blacksmith's jumpsuit"
-	desc = "Плотный рабочий комбинезон кузнеца с кожаными вставками и латунной эмблемой наковальни."
+	desc = "Длинный рабочий комбинезон кузнеца. Плотная ткань и прочные брюки защищают ноги от жара и искр."
 	icon_state = "blacksmith"
 	item_state = "lb_suit"
 	can_adjust = FALSE

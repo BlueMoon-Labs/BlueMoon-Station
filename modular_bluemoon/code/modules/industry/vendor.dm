@@ -308,7 +308,7 @@
 
 /obj/item/vending_refill/forge_vendor
 	machine_name = "Forge Supply Terminal"
-	icon_state = "refill_parts"
+	icon_state = "refill_forge"
 	desc = "Заказной набор пополнения для кузнечного терминала снабжения. Вставьте его в открытую панель терминала, чтобы восстановить ассортимент."
 
 /obj/item/vending_refill/forge_vendor/get_part_rating()
