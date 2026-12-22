@@ -1,0 +1,10 @@
+author: Felix_Ruin
+delete-after: true
+changes:
+  - rscadd: Добавлена возможность для Vore у Woman Wendigo и Wendigo
+  - rscadd: Кнопка открытия воре меню для любых простых мобов (впрочем нужно только
+      дракону и вендиго)
+  - bugfix: кнопка Animal Nom (pull target) выбирала любую цель, а не таскаемую
+  - bugfix: Animal Nom (pull target) и подраздел Vore в таб меню не отображалось до
+      обновления таб меню иными способами
+  - bugfix: Animal Nom (pull target) не оповещал если цель нельзя съесть
