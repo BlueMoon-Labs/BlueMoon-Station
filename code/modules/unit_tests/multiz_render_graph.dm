@@ -408,6 +408,81 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
+/datum/unit_test/pomoyka_projection_order/Run()
+	var/turf/origin = multiz_test_lower_turf() || run_loc_floor_bottom_left
+	var/obj/effect/projector/pomoyka/scenery = allocate(/obj/effect/projector/pomoyka, origin)
+	var/obj/effect/projector/pomoyka/rain/rain_projector = allocate(/obj/effect/projector/pomoyka/rain, origin)
+	var/offset = GET_Z_PLANE_OFFSET(origin.z)
+	TEST_ASSERT_EQUAL(scenery.projection.plane, GET_NEW_PLANE(PROJECTION_PLANE, offset), "Фон должен попасть на плоскость проекций своего этажа")
+	TEST_ASSERT_EQUAL(rain_projector.projection.plane, GET_NEW_PLANE(AREA_PLANE, offset), "Дождь должен освещаться отдельно от маски фасада")
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	group.ensure_depth(offset)
+	var/world_plane = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, offset)
+	// Декорации и фонари перед фасадом, дождь поверх улицы, освещение поверх всей сцены.
+	var/previous_layer = 0
+	for(var/base_plane in list(WALL_PLANE, PROJECTION_PLANE, ABOVE_WALL_PLANE, GAME_PLANE, AREA_PLANE, LIGHTING_PLANE))
+		var/atom/movable/screen/plane_master/master = group.get_plane(GET_NEW_PLANE(base_plane, offset))
+		var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(relay, "У плоскости [base_plane] нет реле на этаж [offset]")
+		TEST_ASSERT(relay.layer > previous_layer, "Нарушен порядок отрисовки улицы на плоскости [base_plane]")
+		previous_layer = relay.layer
+
+/datum/unit_test/projection_mask_viewers/Run()
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new viewer.hud_type(viewer)
+	viewer.set_hud_used(hud)
+	var/datum/client_interface/holder_viewer/recipient = new
+	recipient.prefs = new /datum/preferences()
+	allocated += recipient.prefs
+	recipient.prefs.visibility_fade = VISIBILITY_FADE_MAX
+	recipient.prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	viewer.mock_client = recipient
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = hud.get_plane_master(BLACKNESS_PLANE)
+	mask.refresh_backdrop(viewer)
+	var/atom/movable/screen/render_plane_relay/shadow = mask.get_relay_to(RENDER_PLANE_GAME_WORLD)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "У зрителя без проекций появилась маска")
+	for(var/projector_type in list(/obj/effect/projector, /obj/effect/projector/head, /obj/effect/projector/skyscraper, /obj/effect/projector/skyscraper/height))
+		var/obj/effect/projector/legacy = allocate(projector_type)
+		legacy.AddProjection(viewer)
+		TEST_ASSERT_EQUAL(legacy.projection.plane, EMISSIVE_BLOCKER_PLANE, "Изменилась плоскость [projector_type]")
+		TEST_ASSERT(legacy.projection in recipient.images, "Зритель не получил [projector_type]")
+		TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "Старая проекция [projector_type] включила маску")
+		if(projector_type == /obj/effect/projector)
+			var/initial_x = legacy.projection.pixel_x
+			var/initial_y = legacy.projection.pixel_y
+			legacy.projection_state = "moving"
+			legacy.UpdateProjection()
+			TEST_ASSERT(legacy.projection in recipient.images, "При запуске поезда зритель потерял проекцию")
+			TEST_ASSERT_EQUAL(legacy.projection.icon_state, "grass_moving", "Поезд не сменил состояние фона")
+			TEST_ASSERT(legacy.projection.pixel_x == initial_x && legacy.projection.pixel_y == initial_y, "При запуске поезда сместился фон")
+		legacy.RemoveProjection(viewer)
+
+	var/obj/effect/projector/pomoyka/rain/rain = allocate(/obj/effect/projector/pomoyka/rain)
+	rain.AddProjection(viewer)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "Дождь включил маску фона")
+	var/obj/effect/projector/pomoyka/first = allocate(/obj/effect/projector/pomoyka)
+	var/obj/effect/projector/second = allocate(/obj/effect/projector)
+	first.AddProjection(viewer)
+	first.AddProjection(viewer)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Первый фон не включил маску")
+	second.AddProjection(viewer)
+	TEST_ASSERT_EQUAL(length(recipient.images), 3, "Повторный показ дублирует изображение")
+	second.projection_plane = PROJECTION_PLANE
+	second.UpdateProjection()
+	first.RemoveProjection(viewer)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Второй фон остался без маски")
+	second.on_mob_logout(viewer, recipient)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "После отключения осталась маска")
+	second.on_mob_login(viewer, recipient)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "При переподключении не восстановилась маска")
+	qdel(second)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "После удаления последнего фона осталась маска")
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_step"], "Удаление фона отключило анимацию видимости")
+	rain.RemoveProjection(viewer)
+	TEST_ASSERT_EQUAL(length(recipient.images), 0, "После снятия проекций остались изображения")
+	viewer.mock_client = null
+	qdel(hud)
+
 // Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
 /datum/unit_test/visibility_fade_follows_eye/Run()
 	if(!SSmapping.max_plane_offset)
@@ -416,8 +491,10 @@
 	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/datum/preferences/prefs = new
 	allocated += prefs
-	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client = new /datum/client_interface/holder_viewer()
 	viewer.mock_client.prefs = prefs
+	var/obj/effect/projector/pomoyka/scenery = allocate(/obj/effect/projector/pomoyka)
+	scenery.AddProjection(viewer)
 	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
 	TEST_ASSERT_NOTNULL(mask, "У нулевой плоскости BYOND нет мастера черноты")
 	prefs.visibility_fade = VISIBILITY_FADE_MAX
@@ -426,6 +503,8 @@
 	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Движок не рисует скрытые тайлы на нулевой плоскости")
 	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_blur"), "На плоскости BYOND нет размытия")
 	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_alpha"), "Не усилена непрозрачность черноты")
+	var/atom/movable/screen/render_plane_relay/static_shadow = mask.get_relay_to(RENDER_PLANE_GAME_WORLD)
+	TEST_ASSERT_NOTNULL(static_shadow.filters["visibility_projection"], "Затемнение без анимации закрывает фасад")
 	viewer.update_sight()
 	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Пересчёт зрения сбросил черноту")
 	viewer.sight |= SEE_MOBS
@@ -449,6 +528,12 @@
 		var/atom/movable/screen/plane_master/chat = group.get_plane(GET_NEW_PLANE(CHAT_PLANE, eye_offset))
 		var/atom/movable/screen/render_plane_relay/chat_relay = chat.get_relay_to(world_plane)
 		TEST_ASSERT(shadow.layer < chat_relay.layer, "Тень закрывает реплики")
+		var/atom/movable/screen/plane_master/projection = group.get_plane(GET_NEW_PLANE(PROJECTION_PLANE, eye_offset))
+		var/atom/movable/screen/render_plane_relay/projection_relay = projection?.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(projection_relay, "Проекции не попали на плиту этажа [eye_offset]")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Переход закрывает фасад на этаже [eye_offset]")
+		TEST_ASSERT_EQUAL(projection_relay.render_source, OFFSET_RENDER_TARGET(PROJECTION_RENDER_TARGET, eye_offset), "Маска фасада читает другую плоскость на этаже [eye_offset]")
+		TEST_ASSERT_EQUAL(projection_relay.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Проекции перехватывают клики")
 		var/list/problems = group.audit_render_graph()
 		TEST_ASSERT(!length(problems), "Ошибка графа при затемнении границ [problems.Join("\n")]")
 
@@ -503,6 +588,7 @@
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
 	TEST_ASSERT_NULL(mask.step_masks, "Отключённый переход обрабатывает шаги")
 	viewer.update_sight()
+	scenery.RemoveProjection(viewer)
 	viewer.mock_client = null
 	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")
 	TEST_ASSERT_NULL(mask.get_filter("visibility_blur"), "При отключении осталось размытие")
