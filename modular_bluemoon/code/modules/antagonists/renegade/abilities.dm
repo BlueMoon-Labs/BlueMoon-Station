@@ -165,6 +165,7 @@
 	ability_branch = "deception"
 	ability_threshold = 300
 	ability_cooldown_seconds = 20
+	var/operation_in_progress = FALSE
 
 /datum/action/innate/inteq_renegade_ability/deception/internal_radio
 	name = "Внутреннее радио"
@@ -489,7 +490,7 @@
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
-	if(!owner_mob || on_cooldown())
+	if(!owner_mob || on_cooldown() || operation_in_progress)
 		return
 	var/obj/machinery/door/airlock/target_door
 	var/best_dist = 8
@@ -503,6 +504,7 @@
 	if(!target_door)
 		to_chat(owner_mob, span_warning("Рядом нет закрытой двери."))
 		return
+	operation_in_progress = TRUE
 	INVOKE_ASYNC(src, PROC_REF(open_door_temporary), WEAKREF(target_door))
 
 // Временное открытие без постоянных эффектов emag: open_sesame вешает EMAGGED и блокировку навсегда.
@@ -510,6 +512,7 @@
 	set waitfor = FALSE
 	var/obj/machinery/door/airlock/door = door_ref?.resolve()
 	if(!door || QDELETED(door))
+		operation_in_progress = FALSE
 		return
 	if(door.open())
 		var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -521,6 +524,7 @@
 		var/mob/living/carbon/owner_mob = get_carbon_owner()
 		if(owner_mob)
 			to_chat(owner_mob, span_warning("Не удалось открыть дверь: проверьте, не мешают ли этому болты или сварка."))
+	operation_in_progress = FALSE
 
 /datum/action/innate/inteq_renegade_ability/deception/door_access/proc/close_door(datum/weakref/door_ref)
 	set waitfor = FALSE

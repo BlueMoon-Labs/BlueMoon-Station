@@ -139,7 +139,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 /datum/renegade_supermatter_cascade/proc/restore_emergency_shuttle_state()
 	if(!SSshuttle)
 		return
-	var/was_hostile_environment = src in SSshuttle.hostileEnvironments
+	var/was_hostile_environment = !!SSshuttle.hostileEnvironments[src]
 	var/obj/docking_port/mobile/emergency/original_shuttle = emergency_shuttle_ref?.resolve()
 	if(changed_emergency_shuttle_state && original_shuttle && SSshuttle.emergency == original_shuttle)
 		SSshuttle.emergency.mode = emergency_shuttle_mode

@@ -204,19 +204,37 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 /datum/antagonist/inteq_recruit/on_gain()
 	owner.special_role = job_rank
 	if(ishuman(owner.current))
+		var/mob/living/carbon/human/recruit = owner.current
 		var/list/preexisting_uplinks = list()
 		for(var/obj/item/item as anything in owner.current.GetAllContents())
 			var/datum/component/uplink/existing_uplink = item.GetComponent(/datum/component/uplink)
 			if(existing_uplink)
 				preexisting_uplinks |= existing_uplink
-		var/atom/movable/uplink_holder = owner.equip_traitor(TRUE, src, RENEGADE_RECRUIT_START_TC)
-		uplink = uplink_holder?.GetComponent(/datum/component/uplink)
+		for(var/obj/item/implant/implant as anything in recruit.implants)
+			var/datum/component/uplink/existing_uplink = implant.GetComponent(/datum/component/uplink)
+			if(existing_uplink)
+				preexisting_uplinks |= existing_uplink
+		// Начисляем бюджет после выдачи, чтобы слияние имплантов не дублировало CR.
+		var/atom/movable/uplink_holder = owner.equip_traitor(TRUE, src, 0)
+		if(!QDELETED(uplink_holder))
+			uplink = uplink_holder.GetComponent(/datum/component/uplink)
+		else
+			for(var/obj/item/implant/implant as anything in recruit.implants)
+				var/datum/component/uplink/implant_uplink = implant.GetComponent(/datum/component/uplink)
+				if(!implant_uplink || istype(implant_uplink, /datum/component/uplink/renegade))
+					continue
+				uplink = implant_uplink
+				break
 		if(!uplink)
-			uplink = owner.find_syndicate_uplink()
+			for(var/obj/item/item as anything in recruit.GetAllContents())
+				var/datum/component/uplink/item_uplink = item.GetComponent(/datum/component/uplink)
+				if(!item_uplink || istype(item_uplink, /datum/component/uplink/renegade))
+					continue
+				uplink = item_uplink
+				break
 		if(uplink)
 			recruit_created_uplink = !(uplink in preexisting_uplinks)
-			if(!recruit_created_uplink)
-				uplink.telecrystals += RENEGADE_RECRUIT_START_TC
+			uplink.telecrystals += RENEGADE_RECRUIT_START_TC
 			uplink.uplink_flag = UPLINK_TRAITORS
 			uplink.allow_restricted = FALSE
 			uplink.update_items()

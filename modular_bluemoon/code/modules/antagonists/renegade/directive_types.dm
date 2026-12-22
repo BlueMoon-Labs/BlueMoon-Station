@@ -469,7 +469,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_directives)
 		reject()
 		return
 	target_item_ref = WEAKREF(target)
-	RegisterSignal(target, COMSIG_ITEM_PICKUP, PROC_REF(on_target_pickup))
+	RegisterSignal(target, COMSIG_ITEM_EQUIPPED, PROC_REF(on_target_equipped))
 	add_antagonist_team(uplinks)
 
 /datum/priority_directive/steal/proc/find_target(datum/mind/owner_mind)
@@ -509,12 +509,12 @@ GLOBAL_LIST_EMPTY(renegade_steal_directives)
 /datum/priority_directive/steal/generate(list/teams)
 	return rand(4, 8)
 
-/datum/priority_directive/steal/proc/on_target_pickup(datum/source, mob/taker)
+/datum/priority_directive/steal/proc/on_target_equipped(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER
-	if(!taker?.mind)
+	if(slot != ITEM_SLOT_HANDS || !equipper?.mind)
 		return
-	if(taker.mind == target_owner_mind)
-		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
+	if(equipper.mind == target_owner_mind)
+		confirm_inventory_pickup(WEAKREF(equipper.mind))
 
 /datum/priority_directive/steal/is_completed()
 	// Запасной путь: предмет или альтернатива уже в инвентаре владельца.
@@ -543,7 +543,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_directives)
 /datum/priority_directive/steal/finish()
 	var/obj/item/target_item = target_item_ref?.resolve()
 	if(target_item && !QDELETED(target_item))
-		UnregisterSignal(target_item, COMSIG_ITEM_PICKUP)
+		UnregisterSignal(target_item, COMSIG_ITEM_EQUIPPED)
 	return ..()
 
 /// Item Retrieval из PR #4659: шаблоны предметов по тирам репутации.
@@ -672,18 +672,18 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 	target_type = template["item"]
 	target_name = target.name
 	target_item_ref = WEAKREF(target)
-	RegisterSignal(target, COMSIG_ITEM_PICKUP, PROC_REF(on_target_pickup))
+	RegisterSignal(target, COMSIG_ITEM_EQUIPPED, PROC_REF(on_target_equipped))
 	add_antagonist_team(uplinks)
 
 /datum/priority_directive/item_retrieval/generate(list/teams)
 	return template_tc
 
-/datum/priority_directive/item_retrieval/proc/on_target_pickup(datum/source, mob/taker)
+/datum/priority_directive/item_retrieval/proc/on_target_equipped(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER
-	if(!taker?.mind)
+	if(slot != ITEM_SLOT_HANDS || !equipper?.mind)
 		return
-	if(taker.mind == target_owner_mind)
-		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
+	if(equipper.mind == target_owner_mind)
+		confirm_inventory_pickup(WEAKREF(equipper.mind))
 
 /datum/priority_directive/item_retrieval/is_completed()
 	var/datum/mind/owner_mind = target_owner_mind
@@ -708,7 +708,7 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 /datum/priority_directive/item_retrieval/finish()
 	var/obj/item/target_item = target_item_ref?.resolve()
 	if(target_item && !QDELETED(target_item))
-		UnregisterSignal(target_item, COMSIG_ITEM_PICKUP)
+		UnregisterSignal(target_item, COMSIG_ITEM_EQUIPPED)
 	return ..()
 
 /// Steal Item у человека из PR #4659: забрать конкретный предмет из инвентаря цели.
@@ -764,18 +764,18 @@ GLOBAL_LIST_EMPTY(renegade_steal_item_directives)
 	target_name = target.real_name || "неизвестно"
 	item_name = item.name
 	item_ref = WEAKREF(item)
-	RegisterSignal(item, COMSIG_ITEM_PICKUP, PROC_REF(on_item_pickup))
+	RegisterSignal(item, COMSIG_ITEM_EQUIPPED, PROC_REF(on_item_equipped))
 	add_antagonist_team(uplinks)
 
 /datum/priority_directive/steal_item/generate(list/teams)
 	return 3
 
-/datum/priority_directive/steal_item/proc/on_item_pickup(datum/source, mob/taker)
+/datum/priority_directive/steal_item/proc/on_item_equipped(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER
-	if(!taker?.mind)
+	if(slot != ITEM_SLOT_HANDS || !equipper?.mind)
 		return
-	if(taker.mind == target_owner_mind)
-		addtimer(CALLBACK(src, PROC_REF(confirm_inventory_pickup), WEAKREF(taker.mind)), 1)
+	if(equipper.mind == target_owner_mind)
+		confirm_inventory_pickup(WEAKREF(equipper.mind))
 
 /datum/priority_directive/steal_item/is_completed()
 	var/datum/mind/owner_mind = target_owner_mind
@@ -798,7 +798,7 @@ GLOBAL_LIST_EMPTY(renegade_steal_item_directives)
 /datum/priority_directive/steal_item/finish()
 	var/obj/item/item = item_ref?.resolve()
 	if(item && !QDELETED(item))
-		UnregisterSignal(item, COMSIG_ITEM_PICKUP)
+		UnregisterSignal(item, COMSIG_ITEM_EQUIPPED)
 	return ..()
 
 /// Injure Zone из PR #4659: заданный урон в заданную зону тела цели.

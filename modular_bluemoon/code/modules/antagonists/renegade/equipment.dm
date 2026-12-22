@@ -427,6 +427,9 @@
 	if(!user.mind.has_antag_datum(/datum/antagonist/nukeop/leader/renegade))
 		to_chat(user, span_warning("Объявить войну может только командир отряда InteQ."))
 		return FALSE
+	if(SSshuttle.emergency && !EMERGENCY_IDLE_OR_RECALLED)
+		to_chat(user, span_warning("Нельзя объявить войну при начавшейся эвакуации. Сначала необходимо отозвать эвакуационный шаттл."))
+		return FALSE
 	return ..()
 
 /obj/item/antag_spawner/nuke_ops/renegade

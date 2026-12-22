@@ -112,7 +112,7 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		board.challenge_start_time = world.time
 
 	for(var/obj/machinery/computer/camera_advanced/shuttle_docker/dock as anything in GLOB.jam_on_wardec)
-		if(istype(src, /obj/item/nuclear_challenge/renegade) && !istype(dock, /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate))
+		if(istype(src, /obj/item/nuclear_challenge/renegade) && dock.shuttleId != "syndicate")
 			continue
 		dock.jammed = TRUE
 
