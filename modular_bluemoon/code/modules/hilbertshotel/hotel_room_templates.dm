@@ -15,7 +15,6 @@
 	var/category = GHC_MISC //Room categorizing
 	var/donator_tier = DONATOR_GROUP_NONE //For donator rooms
 	var/list/ckeywhitelist = list() // Original keys, normalized ckeys and enc1 IDs; empty allows everyone.
-	var/list/ambience_tracks = list()
 
 /datum/map_template/hilbertshotel/proc/is_allowed_for(user_key)
 	return is_key_in_whitelist(user_key, ckeywhitelist)
@@ -166,13 +165,10 @@
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
-	ambience_tracks = list(
-		list("file" = 'modular_bluemoon/sound/ambience/winter.ogg', "channel" = CHANNEL_HOTEL_SNOW, "volume" = 5)
-	)
 
-/datum/map_template/hilbertshotel/apartment/donator_longe
-	name = "Donator-Lounge"
-	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
+/datum/map_template/hilbertshotel/apartment/donator_cave
+	name = "Donator-Cave"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_cave.dmm'
 	landingZoneRelativeX = 16
 	landingZoneRelativeY = 29
 	category = GHC_DONATOR
@@ -185,9 +181,6 @@
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
-	ambience_tracks = list(
-		list("file" = 'modular_bluemoon/sound/ambience/rain.ogg', "channel" = CHANNEL_HOTEL_RAIN, "volume" = 40)
-	)
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
