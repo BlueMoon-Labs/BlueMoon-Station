@@ -38,7 +38,7 @@
 	var/datum/objective/kidnap/kidnap_objective_additional = new
 
 	getbooty.team = src
-	for(var/obj/machinery/computer/piratepad_control/P in GLOB.machines)
+	for(var/obj/machinery/computer/piratepad_control/P in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/piratepad_control))
 		var/area/A = get_area(P)
 		if(istype(A,/area/shuttle/inteq/collosus))
 			getbooty.cargo_hold = P

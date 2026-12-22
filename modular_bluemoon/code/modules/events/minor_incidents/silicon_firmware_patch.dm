@@ -96,7 +96,7 @@
 		borgs++
 		watch(silicon)
 		to_chat(silicon, span_notice("<b>Входящий пакет: патч прошивки от ЦК.</b> Подпись не прошла проверку: установка начнётся после подтверждения ИИ или робототехника. Затем займите зарядную станцию на [FIRMWARE_PATCH_INSTALL_SECONDS] секунд. После установки расход энергии снизится на [FIRMWARE_PATCH_SAVING_PERCENT]%, а зарядка ускорится на [FIRMWARE_PATCH_CHARGE_PERCENT]%. Окно установки - [FIRMWARE_PATCH_WINDOW_MINUTES] минут."))
-	for(var/obj/machinery/computer/robotics/console in GLOB.machines)
+	for(var/obj/machinery/computer/robotics/console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/robotics))
 		watch(console)
 	log_game("DIRECTOR: Silicon Firmware Patch, рассылка: киборгов [borgs], ИИ [ais].")
 

@@ -267,8 +267,8 @@
 			if(!stuffed)
 				to_chat(user, "<span class='warning'>You already murdered it!</span>")
 				return
-			user.visible_message("<span class='notice'>[user] tears out the stuffing from [src]!</span>", "<span class='notice'>You rip a bunch of the stuffing from [src]. Murderer.</span>")
-			I.play_tool_sound(src)
+			user.visible_message(span_notice("[user] вырывает набивку из [src]!"), span_notice("Вы вырываете набивку из [src]. Убийца."))
+			playsound(src, 'sound/items/poster_ripped.ogg', 50, TRUE)
 			stuffed = FALSE
 			SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT,"plushjack", /datum/mood_event/plushjack)
 		else

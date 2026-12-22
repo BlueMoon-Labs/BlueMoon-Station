@@ -28,7 +28,7 @@
 
 	if(!home)
 		var/list/consoles = list()
-		for(var/obj/machinery/abductor/console/C in GLOB.machines)
+		for(var/obj/machinery/abductor/console/C in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/abductor/console))
 			if(is_antag_training_atom(C) == is_antag_training_atom(target))
 				consoles += C
 		if(!length(consoles))

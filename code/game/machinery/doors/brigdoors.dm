@@ -141,7 +141,7 @@
 		if(cell_airlock.id == id)
 			targets |= cell_airlock
 
-	for(var/obj/machinery/flasher/F in GLOB.machines)
+	for(var/obj/machinery/flasher/F in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/flasher))
 		if(F.id == id)
 			targets |= F
 
@@ -151,7 +151,7 @@
 		if(C.id == id)
 			targets |= C
 
-	for(var/obj/machinery/treadmill_monitor/T in GLOB.machines)
+	for(var/obj/machinery/treadmill_monitor/T in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/treadmill_monitor))
 		if(T.id == id)
 			targets |= T
 

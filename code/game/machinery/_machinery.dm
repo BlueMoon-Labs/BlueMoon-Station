@@ -171,7 +171,6 @@ Class Procs:
 	. = ..()
 	set_is_operational(!(machine_stat & (NOPOWER|BROKEN|MAINT)))
 	SSmachines.register_machine(src)
-	GLOB.machines += src
 
 	check_on_table()
 
@@ -198,7 +197,6 @@ Class Procs:
 
 /obj/machinery/Destroy()
 	SSmachines.unregister_machine(src)
-	GLOB.machines.Remove(src)
 	register_power_change_area(null)
 	if(machine_sleeping)
 		machine_sleeping = FALSE

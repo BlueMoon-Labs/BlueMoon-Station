@@ -34,7 +34,7 @@
 
 /datum/round_event/disposals_clog/start()
 	var/list/obj/machinery/disposal/bin/candidates = list()
-	for(var/obj/machinery/disposal/bin/unit in GLOB.machines)
+	for(var/obj/machinery/disposal/bin/unit in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/disposal/bin))
 		var/turf/unit_turf = get_turf(unit)
 		if(!unit_turf || !is_station_level(unit_turf.z))
 			continue

@@ -32,7 +32,7 @@
 
 /datum/computer_file/program/supermatter_monitor/run_program(mob/living/user)
 	. = ..(user)
-	if(!(active in GLOB.machines))
+	if(QDELETED(active))
 		active = null
 	refresh()
 

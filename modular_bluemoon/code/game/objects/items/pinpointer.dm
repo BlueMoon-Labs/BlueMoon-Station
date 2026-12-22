@@ -114,6 +114,8 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 	LAZYADD(design_ids, extra_designs)
 	. = ..()
 
+#define ADVPINPOINTER_ITEM_SEARCH_INTERVAL (5 SECONDS)
+
 /obj/item/pinpointer/adv
 	name = "Advanced Pinpointer"
 	desc = "Усовершенствованный трекер с квантовым детектором сигнатур. \
@@ -125,6 +127,9 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 	var/mode = ADVPINPOINTER_MODE_PERSON
 	var/datum/objective_item/search_item_datum
 	var/imprecise_person_range = 8
+	var/item_search_in_progress = FALSE
+	COOLDOWN_DECLARE(item_search_cooldown)
+	var/target_selection_in_progress = FALSE
 
 /obj/item/pinpointer/adv/Initialize(mapload)
 	. = ..()
@@ -174,7 +179,17 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 /obj/item/pinpointer/adv/attack_self(mob/living/user)
 	if(active)
 		return ..()
-	if(!pick_target(user))
+	if(target_selection_in_progress)
+		return
+	target_selection_in_progress = TRUE
+	var/target_picked
+	try
+		target_picked = pick_target(user)
+	catch(var/exception/search_error)
+		target_selection_in_progress = FALSE
+		throw search_error
+	target_selection_in_progress = FALSE
+	if(!target_picked)
 		return
 	return ..()
 
@@ -246,15 +261,22 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 		item_names += steal_item.name
 		item_datums[steal_item.name] = steal_item
 	var/choice = tgui_input_list(user, "Какой предмет искать?", "Продвинутый пинпоинтер", item_names)
-	if(!choice || QDELETED(src) || !user || !user.is_holding(src) || user.incapacitated())
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.is_holding(src) || user.incapacitated() || mode != ADVPINPOINTER_MODE_ITEM)
 		return FALSE
-	search_item_datum = item_datums[choice]
-	var/obj/item/found = find_closest_steal_item(search_item_datum)
-	if(!found)
-		to_chat(user, "<span class='warning'>Не удалось найти «[search_item_datum.name]» на станции.</span>")
+	var/datum/objective_item/selected_item = item_datums[choice]
+	if(QDELETED(selected_item))
+		return FALSE
+	search_item_datum = selected_item
+	var/obj/item/found = find_closest_steal_item(selected_item)
+	// Обход мира уступает тик: за это время режим, предмет или владелец могли измениться.
+	if(QDELETED(src) || QDELETED(user) || !user.is_holding(src) || user.incapacitated() || mode != ADVPINPOINTER_MODE_ITEM || search_item_datum != selected_item)
+		return FALSE
+	if(QDELETED(found))
+		to_chat(user, span_warning("Не удалось найти «[selected_item.name]» на станции."))
 		return FALSE
 	set_target(found)
-	to_chat(user, "<span class='notice'>Сигнатура «[search_item_datum.name]» захвачена.</span>")
+	COOLDOWN_START(src, item_search_cooldown, ADVPINPOINTER_ITEM_SEARCH_INTERVAL)
+	to_chat(user, span_notice("Сигнатура «[selected_item.name]» захвачена."))
 	return TRUE
 
 /obj/item/pinpointer/adv/proc/adv_trackable_human(mob/living/carbon/human/H, turf/here)
@@ -264,23 +286,22 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 	return there && here && there.z == here.z
 
 /obj/item/pinpointer/adv/proc/find_closest_steal_item(datum/objective_item/item_info)
-	if(!item_info)
+	if(QDELETED(item_info))
 		return null
 	var/turf/here = get_turf(src)
+	if(!here)
+		return null
 	var/obj/item/best_same_z
 	var/best_same_dist = INFINITY
 	var/obj/item/best_other_z
 	var/best_other_dist = INFINITY
-	var/list/candidates = get_all_of_type(item_info.targetitem, subtypes = TRUE)
-	for(var/obj/item/candidate in candidates)
-		if(!istype(candidate, item_info.targetitem))
-			var/valid_alt = FALSE
-			for(var/alt_path in item_info.altitems)
-				if(istype(candidate, alt_path))
-					valid_alt = TRUE
-					break
-			if(!valid_alt)
-				continue
+	var/list/candidate_types = typecacheof(list(item_info.targetitem) + item_info.altitems)
+	for(var/obj/item/candidate in world)
+		CHECK_TICK
+		if(QDELETED(src) || QDELETED(item_info))
+			return null
+		if(QDELETED(candidate) || !is_type_in_typecache(candidate, candidate_types))
+			continue
 		if(!item_info.check_special_completion(candidate))
 			continue
 		var/turf/there = get_turf(candidate)
@@ -295,6 +316,26 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 			best_other_dist = dist
 			best_other_z = candidate
 	return best_same_z || best_other_z
+
+/obj/item/pinpointer/adv/proc/refresh_item_target()
+	if(item_search_in_progress)
+		return
+	item_search_in_progress = TRUE
+	COOLDOWN_START(src, item_search_cooldown, ADVPINPOINTER_ITEM_SEARCH_INTERVAL)
+	var/datum/objective_item/selected_item = search_item_datum
+	var/obj/item/found
+	try
+		found = find_closest_steal_item(selected_item)
+	catch(var/exception/search_error)
+		item_search_in_progress = FALSE
+		throw search_error
+	item_search_in_progress = FALSE
+	if(QDELETED(src) || !active || mode != ADVPINPOINTER_MODE_ITEM || search_item_datum != selected_item)
+		return
+	if(QDELETED(found))
+		unset_target()
+	else if(found != target)
+		set_target(found)
 
 /obj/item/pinpointer/adv/scan_for_target()
 	if(!active)
@@ -314,10 +355,9 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 			else if(target)
 				unset_target()
 		if(ADVPINPOINTER_MODE_ITEM)
-			if(search_item_datum)
-				var/obj/item/found = find_closest_steal_item(search_item_datum)
-				if(found)
-					set_target(found)
-				else
-					unset_target()
+			if(search_item_datum && !item_search_in_progress && COOLDOWN_FINISHED(src, item_search_cooldown))
+				// Поиск по всему миру не должен задерживать остальную Fast Processing.
+				INVOKE_ASYNC(src, PROC_REF(refresh_item_target))
 	..()
+
+#undef ADVPINPOINTER_ITEM_SEARCH_INTERVAL

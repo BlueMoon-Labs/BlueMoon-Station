@@ -194,7 +194,7 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	balloon_alert_to_viewers("разборка...")
 	if(!tool.use_tool(src, user, 4 SECONDS))
 		return .
-	default_deconstruction_crowbar(user, tool)
+	default_deconstruction_crowbar(tool)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/ai/data_core/wrench_act(mob/living/user, obj/item/tool)

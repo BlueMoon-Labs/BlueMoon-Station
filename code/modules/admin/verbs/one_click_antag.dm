@@ -428,6 +428,8 @@
 	unset_busy_human_dummy(DUMMY_HUMAN_SLOT_ADMIN)
 	return preview_icon
 
+#define ERT_ANTAG_EXPERIENCE_WEIGHT 10
+
 /datum/admins/proc/makeEmergencyresponseteam(var/datum/ert/ertemplate = null)
 	if (ertemplate)
 		ertemplate = new ertemplate
@@ -482,6 +484,10 @@
 			priority_announce("Внимание, [station_name()]. Мы формируем [ertemplate.polldesc] для отправки на станцию. Ожидайте.", "Инициализирован протокол ОБР", 'modular_bluemoon/sound/ert/ert_send.ogg') //BlueMoon sound
 
 		var/list/mob/candidates = pollGhostCandidates("Do you wish to be considered for [ertemplate.polldesc]?", "Deathsquad", null, minimum_required = ertemplate.teamsize, poll_header = "[ertemplate.polldesc]", poll_alert_pic = /obj/item/card/id/centcom)
+		for(var/candidate_index = length(candidates), candidate_index >= 1, candidate_index--)
+			var/mob/candidate = candidates[candidate_index]
+			if(QDELETED(candidate) || !candidate.key || !candidate.client?.prefs)
+				candidates.Cut(candidate_index, candidate_index + 1)
 		var/team_name = ertemplate.polldesc || ertemplate.rename_team || ertemplate.code
 		message_admins("Выбрано игроков: [candidates.len], для [team_name], минимум: [ertemplate.teamsize], максимум: [ertemplate.maxteamsize]")
 		var/teamSpawned = FALSE
@@ -521,46 +527,49 @@
 
 			var/list/sorted_candidates = candidates.Copy()
 
+			// Спавн офицера мог забрать клиента у одного из опрошенных кандидатов.
+			for(var/candidate_index = sorted_candidates.len, candidate_index >= 1, candidate_index--)
+				var/mob/candidate = sorted_candidates[candidate_index]
+				if(QDELETED(candidate) || !candidate.key || !candidate.client?.prefs)
+					sorted_candidates.Cut(candidate_index, candidate_index + 1)
 
-			var/mob/living/carbon/human/candidate0
-			var/mob/living/carbon/human/candidate1
-			var/mob/living/carbon/human/candidate_max
-			var/imax
-			var/exp0
-			var/exp1
-			for (var/i = 1, i <= sorted_candidates.len, i++)
-				candidate0 = sorted_candidates[i]
-				exp0 = candidate0.client.prefs.exp[EXP_TYPE_ANTAG] * 10 + candidate0.client.prefs.exp[EXP_TYPE_SECURITY]
-				imax = i
-				for (var/j = i, j <= sorted_candidates.len, j++)
-					candidate1 = sorted_candidates[j]
-					exp1 = candidate1.client.prefs.exp[EXP_TYPE_ANTAG] * 10 + candidate1.client.prefs.exp[EXP_TYPE_SECURITY]
-					if (exp0 < exp1)
-						imax = j
-						candidate_max = candidate1
-				if (imax != i)
-					sorted_candidates[imax] = candidate0
-					sorted_candidates[i] = candidate_max
+			for(var/candidate_index = 1, candidate_index <= sorted_candidates.len, candidate_index++)
+				var/mob/candidate = sorted_candidates[candidate_index]
+				var/highest_experience = LAZYACCESS(candidate.client.prefs.exp, EXP_TYPE_ANTAG) * ERT_ANTAG_EXPERIENCE_WEIGHT + LAZYACCESS(candidate.client.prefs.exp, EXP_TYPE_SECURITY)
+				var/highest_index = candidate_index
+				for(var/other_index = candidate_index + 1, other_index <= sorted_candidates.len, other_index++)
+					var/mob/other_candidate = sorted_candidates[other_index]
+					var/other_experience = LAZYACCESS(other_candidate.client.prefs.exp, EXP_TYPE_ANTAG) * ERT_ANTAG_EXPERIENCE_WEIGHT + LAZYACCESS(other_candidate.client.prefs.exp, EXP_TYPE_SECURITY)
+					if(highest_experience < other_experience)
+						highest_experience = other_experience
+						highest_index = other_index
+				if(highest_index != candidate_index)
+					sorted_candidates.Swap(candidate_index, highest_index)
 
-			var/candidate_id = 1
-			while(numagents && candidates.len)
+			var/candidate_id = 0
+			while(numagents && candidate_id < sorted_candidates.len)
 				if (numagents > spawnpoints.len)
 					numagents--
 					continue // This guy's unlucky, not enough spawn points, we skip him.
 				var/spawnloc = spawnpoints[numagents]
 
-				// выбираем кандидата ?
-				//var/mob/chosen_candidate = pick(candidates)
-				var/mob/chosen_candidate = sorted_candidates[candidate_id]
+				// Продвигаем очередь до проверок, чтобы отключившийся кандидат не зациклил спавн.
+				var/mob/chosen_candidate = sorted_candidates[++candidate_id]
 
 				candidates -= chosen_candidate
-				if(!chosen_candidate.key)
+				if(QDELETED(chosen_candidate) || !chosen_candidate.key || !chosen_candidate.client?.prefs)
 					continue
 
-				//Spawn the body
+				var/client/candidate_client = chosen_candidate.client
+				// Создание и настройка тела могут передать управление другим процедурам.
 				var/mob/living/carbon/human/ERTOperative = new ertemplate.mobtype(spawnloc)
-				chosen_candidate.client.prefs.copy_to(ERTOperative)
-				chosen_candidate.transfer_ckey(ERTOperative)
+				if(QDELETED(chosen_candidate) || !chosen_candidate.key || chosen_candidate.client != candidate_client || !candidate_client?.prefs)
+					qdel(ERTOperative)
+					continue
+				candidate_client.prefs.copy_to(ERTOperative)
+				if(QDELETED(chosen_candidate) || !chosen_candidate.key || chosen_candidate.client != candidate_client || !chosen_candidate.transfer_ckey(ERTOperative))
+					qdel(ERTOperative)
+					continue
 
 				if(ertemplate.enforce_human || ERTOperative.dna.species.dangerous_existence) // Don't want any exploding plasmemes
 					ERTOperative.set_species(/datum/species/human)
@@ -568,7 +577,7 @@
 				//Give antag datum
 				var/datum/antagonist/ert/ert_antag
 
-				if(candidate_id == 1)
+				if(!teamSpawned)
 					ert_antag = new ertemplate.leader_role
 				else
 					ert_antag = ertemplate.roles[WRAP(numagents,1,length(ertemplate.roles) + 1)]
@@ -581,14 +590,18 @@
 				log_game("[key_name(ERTOperative)] has been selected as an [ert_antag.name]")
 				numagents--
 				teamSpawned++
-				candidate_id++
 
-			if (teamSpawned)
-				message_admins("[ertemplate.polldesc] были отправлены на станцию со следующей миссией: [ertemplate.mission]")
-				if(ertemplate.notify_players)
-					priority_announce("Внимание, [station_name()]. Мы отправляем поздразделение - [ertemplate.polldesc]. Вам следует приготовиться.", "Подготовка Отряда Быстрого Реагирования", ertemplate.ertphrase) //BlueMoon sound
-				if(ertemplate.code == "EPSILON")
-					set_security_level(SEC_LEVEL_EPSILON)
+			if(!teamSpawned)
+				qdel(missionobj)
+				qdel(ert_team)
+				message_admins("Не удалось создать ОБР: не осталось доступных кандидатов или точек появления.")
+				return FALSE
+
+			message_admins("[ertemplate.polldesc] были отправлены на станцию со следующей миссией: [ertemplate.mission]")
+			if(ertemplate.notify_players)
+				priority_announce("Внимание, [station_name()]. Мы отправляем поздразделение - [ertemplate.polldesc]. Вам следует приготовиться.", "Подготовка Отряда Быстрого Реагирования", ertemplate.ertphrase) //BlueMoon sound
+			if(ertemplate.code == "EPSILON")
+				set_security_level(SEC_LEVEL_EPSILON)
 
 			//Open the Armory doors
 			if(ertemplate.opendoors)
@@ -602,6 +615,8 @@
 			return FALSE
 
 	return
+
+#undef ERT_ANTAG_EXPERIENCE_WEIGHT
 
 //Abductors
 /datum/admins/proc/makeAbductorTeam()

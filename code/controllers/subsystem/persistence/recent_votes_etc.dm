@@ -9,6 +9,8 @@
 	var/average_threat = 50
 	var/list/saved_maps
 	var/last_dynamic_gamemode = "" //BLUEMOON ADDITION
+	// Режим предыдущего запуска: выбор режима в текущем лобби не должен менять этот снимок.
+	var/previous_round_type = ""
 
 /datum/controller/subsystem/persistence/SaveServerPersistence()
 	. = ..()
@@ -29,6 +31,7 @@
 	var/json_file = null
 	var/list/file_data = list()
 	if(!GLOB.midround_recorded)
+		RecordDynamicType(GLOB.round_type)
 		saved_modes[3] = saved_modes[2]
 		saved_modes[2] = saved_modes[1]
 		saved_modes[1] = SSticker.mode.config_tag
@@ -64,7 +67,7 @@
 	WRITE_FILE(json_file, json_encode(file_data))
 
 //BLUEMOON ADDITION START
-/datum/controller/subsystem/persistence/proc/RecordDynamicType(var/type)
+/datum/controller/subsystem/persistence/proc/RecordDynamicType(var/type = GLOB.round_type)
 	if(GLOB.midround_recorded)
 		message_admins("Тип динамика был записан посреди раунда через midround_record, и по окончанию раунда записан не будет.")
 		return
@@ -108,6 +111,7 @@
 	if(!json)
 		return
 	last_dynamic_gamemode = json["data"]
+	previous_round_type = last_dynamic_gamemode
 //BLUEMOON ADDITION END
 
 /datum/controller/subsystem/persistence/proc/LoadRecentModes()

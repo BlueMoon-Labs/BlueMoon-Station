@@ -1631,7 +1631,7 @@ GLOBAL_LIST_EMPTY(possible_sabotages)
 		if(genpop_locker.locked && genpop_locker.registered_id && genpop_locker.registered_id.registered_name == target_name)
 			return TRUE
 	// 3) Гулаг: цель отправлена через трудовой телепорт
-	for(var/obj/machinery/gulag_teleporter/gulag_teleporter_machine in GLOB.machines)
+	for(var/obj/machinery/gulag_teleporter/gulag_teleporter_machine in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/gulag_teleporter))
 		if(gulag_teleporter_machine.last_sent_prisoner == target)
 			return TRUE
 	return FALSE

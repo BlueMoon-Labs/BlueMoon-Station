@@ -102,6 +102,7 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 		INSTABILITY_LIST_ADD(50, 20, "inst2", "#c51e1e"),
 		INSTABILITY_LIST_ADD(10, 50, "inst3", "#c51e1e"),
 	)
+	var/obj/item/radio/alert_radio
 
 #undef INSTABILITY_LIST_ADD
 
@@ -178,6 +179,7 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 
 /obj/machinery/mineral/bluespace_miner/Destroy()
 	materials = null
+	QDEL_NULL(alert_radio)
 	if(registered_z)
 		SSmachines.bluespaceminer_by_zlevel[registered_z] -= src
 	QDEL_NULL(bs_core)
@@ -470,19 +472,23 @@ GLOBAL_VAR_INIT(bsminers_lock, FALSE)
 /obj/machinery/mineral/bluespace_miner/proc/bsm_radio_science(message)
 	if(!message)
 		return
-	var/obj/item/radio/R = new(null)
-	R.set_frequency(FREQ_SCIENCE)
-	R.talk_into(src, message, FREQ_SCIENCE)
-	qdel(R)
+	if(QDELETED(alert_radio))
+		alert_radio = new(src)
+		alert_radio.listening = FALSE
+		alert_radio.broadcasting = FALSE
+	alert_radio.set_frequency(FREQ_SCIENCE)
+	alert_radio.talk_into(src, message)
 
 /// Общий канал (Common), крупный текст — как экстренное оповещение суперматерии (`SPAN_YELL`).
 /obj/machinery/mineral/bluespace_miner/proc/bsm_radio_common_loud(message)
 	if(!message)
 		return
-	var/obj/item/radio/R = new(null)
-	R.set_frequency(FREQ_COMMON)
-	R.talk_into(src, message, FREQ_COMMON, list(SPAN_YELL))
-	qdel(R)
+	if(QDELETED(alert_radio))
+		alert_radio = new(src)
+		alert_radio.listening = FALSE
+		alert_radio.broadcasting = FALSE
+	alert_radio.set_frequency(FREQ_COMMON)
+	alert_radio.talk_into(src, message, spans = list(SPAN_YELL))
 
 /obj/machinery/mineral/bluespace_miner/proc/on_hold()
 	return GLOB.bsminers_lock && z_check(TRUE)

@@ -166,7 +166,7 @@
 		qdel(landing_zone)
 		return
 
-	for(var/obj/machinery/computer/shuttle/S in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle/S in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle))
 		if(S.shuttleId == shuttle_id)
 			if(!S.possible_destinations)
 				S.possible_destinations = ""

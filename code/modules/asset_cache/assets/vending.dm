@@ -21,7 +21,7 @@ GLOBAL_LIST_INIT(vending_products_from_map_varedits, list(
 			CHECK_TICK
 		if(skip_vendor_types && (vendor_type in skip_vendor_types))
 			continue
-		var/machines_before = length(GLOB.machines)
+		var/machines_before = SSmachines.get_machine_count()
 		var/obj/machinery/vending/vendor = new vendor_type(null)
 		// Вендомат-подменыш (cola/random) в Initialize() создаёт случайного брата и удаляет себя:
 		// читать с него нечего, а брата надо убрать из нулевого пространства.
@@ -44,7 +44,7 @@ GLOBAL_LIST_INIT(vending_products_from_map_varedits, list(
 	for(var/vendor_type in typesof(/obj/machinery/equipment_vendor))
 		if(check_tick)
 			CHECK_TICK
-		var/machines_before = length(GLOB.machines)
+		var/machines_before = SSmachines.get_machine_count()
 		var/obj/machinery/equipment_vendor/vendor = new vendor_type(null)
 		if(!QDELETED(vendor))
 			for(var/datum/data/mining_equipment/prize as anything in vendor.prize_list)
@@ -55,15 +55,17 @@ GLOBAL_LIST_INIT(vending_products_from_map_varedits, list(
 
 	return product_types
 
-/// Снимает машины, созданные чужим Initialize() поверх временной. Индексы собираются в
-/// отдельный лист: qdel вычёркивает машину из GLOB.machines прямо в Destroy().
+// Снимает машины, созданные чужим Initialize() поверх временной. Снимок сохраняет порядок регистрации
+// и не меняется, когда qdel вычёркивает машину из реестра SSmachines.
 /proc/qdel_vending_enumeration_strays(machines_before)
-	if(length(GLOB.machines) <= machines_before)
+	if(SSmachines.get_machine_count() <= machines_before)
 		return
-	var/list/strays = list()
-	for(var/index = length(GLOB.machines), index > machines_before, index--)
-		strays += GLOB.machines[index]
-	for(var/obj/machinery/stray as anything in strays)
+	var/list/strays = SSmachines.get_all_machines()
+	strays.Cut(1, machines_before + 1)
+	for(var/index = length(strays), index >= 1, index--)
+		var/obj/machinery/stray = strays[index]
+		if(QDELETED(stray))
+			continue
 		if(!isnull(stray.loc))
 			log_asset("spritesheet vending: обход ассортимента принял за подменыша машину с карты и не тронул её: [stray] ([stray.type]) на [COORD(stray)]")
 			continue
