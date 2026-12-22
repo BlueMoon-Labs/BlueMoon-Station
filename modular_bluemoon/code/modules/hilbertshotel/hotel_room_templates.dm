@@ -165,7 +165,7 @@
 	landingZoneRelativeX = 15
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	///donator_tier = DONATOR_GROUP_TIER_1
+	donator_tier = DONATOR_GROUP_TIER_1
 
 /datum/map_template/hilbertshotel/apartment/donator_cave
 	name = "Donator-Cave"
@@ -173,7 +173,7 @@
 	landingZoneRelativeX = 16
 	landingZoneRelativeY = 29
 	category = GHC_DONATOR
-	///donator_tier = DONATOR_GROUP_TIER_1
+	donator_tier = DONATOR_GROUP_TIER_1
 
 /datum/map_template/hilbertshotel/apartment/pomoyka
 	name = "Donator-Pomoyka"
@@ -181,7 +181,7 @@
 	landingZoneRelativeX = 8
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
-	///donator_tier = DONATOR_GROUP_TIER_1
+	donator_tier = DONATOR_GROUP_TIER_1
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
