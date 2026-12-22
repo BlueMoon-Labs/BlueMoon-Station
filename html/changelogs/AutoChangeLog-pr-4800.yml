@@ -1,0 +1,4 @@
+author: Felix Ruin
+delete-after: true
+changes:
+  - rscdel: самые большие воре анимации были порезаны ради оптимизации билда
