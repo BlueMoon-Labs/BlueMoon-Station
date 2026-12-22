@@ -196,6 +196,18 @@
 	tastes = list("рис" = 2, "мясо тешари" = 2, "грибы" = 1, "лук" = 1)
 	foodtype = MEAT | GRAIN | VEGETABLES
 
+/obj/item/reagent_containers/food/snacks/teshari_thanksgiving_turkey
+	name = "teshari thanksgiving turkey"
+	desc = "Пышно запечённая тешари с картофелем, кукурузой и травами к праздничному столу."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "teshari_thanksgiving_turkey"
+	slice_path = null
+	slices_num = 0
+	list_reagents = list(/datum/reagent/consumable/nutriment = 16, /datum/reagent/consumable/nutriment/protein = 9)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3)
+	tastes = list("запечённое мясо тешари" = 3, "картофель" = 2, "кукуруза" = 1, "травы" = 1)
+	foodtype = MEAT | VEGETABLES
+
 /obj/item/reagent_containers/food/snacks/salad/crew_hearth_stew
 	name = "crew hearth stew"
 	desc = "Сытное рагу из человеческого мяса, картофеля и грибов."

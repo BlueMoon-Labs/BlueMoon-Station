@@ -157,6 +157,19 @@
 	subcategory = CAT_MEAT
 	cooking_method = COOK_STOVE
 
+/datum/crafting_recipe/food/teshari_thanksgiving_turkey
+	name = "Teshari thanksgiving turkey"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/teshari = 2,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 2,
+		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+		/datum/reagent/consumable/sodiumchloride = 3,
+	)
+	result = /obj/item/reagent_containers/food/snacks/teshari_thanksgiving_turkey
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
 /datum/crafting_recipe/food/crew_hearth_stew
 	name = "Crew hearth stew"
 	reqs = list(
