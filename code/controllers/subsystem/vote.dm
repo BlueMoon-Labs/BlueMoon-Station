@@ -191,6 +191,8 @@ SUBSYSTEM_DEF(vote)
 	var/votes = choices[option]
 	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_LIGHT)
 		votes *= CONFIG_GET(number/dynamic_light_vote_multiplier)
+	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_TEAMBASED)
+		votes *= CONFIG_GET(number/dynamic_teambased_vote_multiplier)
 	if(mode == "map")
 		var/datum/map_config/MC = config.maplist[option]
 		if(MC && MC.voteweight > 0)
