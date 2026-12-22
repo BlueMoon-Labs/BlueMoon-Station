@@ -641,7 +641,7 @@ GLOBAL_LIST_INIT(hk_contract_clients, list(
 	return TRUE
 
 /datum/antagonist/hk47/proc/sabotage_pool()
-	return GLOB.machines
+	return SSmachines.get_all_machines()
 
 /datum/antagonist/hk47/proc/sabotage_targets()
 	var/static/list/sabotage_types = typecacheof(HK47_SABOTAGE_TYPES)

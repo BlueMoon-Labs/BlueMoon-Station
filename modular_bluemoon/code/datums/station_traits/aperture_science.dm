@@ -26,7 +26,7 @@
 
 /datum/station_trait/aperture_science/on_round_start()
 	. = ..()
-	for(var/obj/machinery/porta_turret/turret in GLOB.machines)
+	for(var/obj/machinery/porta_turret/turret in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/porta_turret))
 		apply_aperture_turret_skin(turret)
 	var/obj/machinery/ai/data_core/core = GLOB.primary_data_core
 	if(QDELETED(core))

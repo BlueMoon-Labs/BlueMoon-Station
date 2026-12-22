@@ -829,6 +829,9 @@
 	var/turf/starting = get_turf(src)
 	if(!starting)
 		starting = get_turf(fired_from)
+	if(!starting || QDELETED(src))
+		qdel(src)
+		return
 	if(isnull(Angle))	//Try to resolve through offsets if there's no angle set.
 		if(isnull(xo) || isnull(yo))
 			stack_trace("WARNING: Projectile [type] deleted due to being unable to resolve a target after angle was null!")
@@ -1129,15 +1132,14 @@
 /obj/item/projectile/proc/preparePixelProjectile(atom/target, atom/source, params, spread = 0)
 	var/turf/curloc = get_turf(source)
 	var/turf/targloc = get_turf(target)
+	if(!curloc)
+		qdel(src)
+		return
 	trajectory_ignore_forcemove = TRUE
-	forceMove(get_turf(source))
+	forceMove(curloc)
 	trajectory_ignore_forcemove = FALSE
-	starting = get_turf(source)
+	starting = curloc
 	original = target
-	if(targloc || !params)
-		yo = targloc.y - curloc.y
-		xo = targloc.x - curloc.x
-		setAngle(get_projectile_angle(src, targloc) + spread)
 
 	if(isliving(source) && params)
 		var/list/calculated = calculate_projectile_angle_and_pixel_offsets(source, params)

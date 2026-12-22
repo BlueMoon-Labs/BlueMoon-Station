@@ -16,7 +16,7 @@
 		else
 			msg = "Its tracking indicator is blank."
 	. += msg
-	for(var/obj/machinery/nuclearbomb/bomb in GLOB.machines)
+	for(var/obj/machinery/nuclearbomb/bomb in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb))
 		if(bomb.timing && is_antag_training_atom(bomb) == is_antag_training_atom(src))
 			. += "Extreme danger. Arming signal detected. Time remaining: [bomb.get_time_left()]."
 

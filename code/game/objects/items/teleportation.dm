@@ -143,7 +143,7 @@
 		to_chat(user, "<span class='notice'>\The [src] is malfunctioning.</span>")
 		return
 	var/list/L = list(  )
-	for(var/obj/machinery/computer/teleporter/com in GLOB.machines)
+	for(var/obj/machinery/computer/teleporter/com in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/teleporter))
 		if(com.target)
 			var/area/A = get_area(com.target)
 			if(!A || (A.area_flags & NOTELEPORT))

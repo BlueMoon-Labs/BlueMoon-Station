@@ -330,7 +330,7 @@
 			cyclelinkedairlock.cyclelinkedairlock = null
 		cyclelinkedairlock = null
 	if(id_tag)
-		for(var/obj/machinery/doorButtons/D in GLOB.machines)
+		for(var/obj/machinery/doorButtons/D in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/doorButtons))
 			D.removeMe(src)
 	if(electrochromatic_status != NOT_ELECTROCHROMATIC)
 		new /obj/item/electronics/electrochromatic_kit(drop_location())

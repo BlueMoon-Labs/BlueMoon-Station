@@ -340,7 +340,7 @@
 
 //WHITE-STEEL PORT: тайл мостика экспедиционного шаттла (по консоли полёта).
 /datum/orbital_objective/proc/get_exploration_bridge_turf()
-	for(var/obj/machinery/computer/shuttle_flight/exploration/flight_console in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle_flight/exploration/flight_console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle_flight/exploration))
 		var/turf/T = get_turf(flight_console)
 		if(T)
 			return T
@@ -365,7 +365,7 @@
 
 //WHITE-STEEL PORT: сообщение в общий канал от консоли шаттла при авто-возврате.
 /datum/orbital_objective/proc/broadcast_auto_return()
-	for(var/obj/machinery/computer/shuttle_flight/exploration/console in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle_flight/exploration/console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle_flight/exploration))
 		console.speak_common("Потеряна связь с датчиками экспедиции, возвращаюсь на станцию.")
 		break
 

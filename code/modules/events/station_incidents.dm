@@ -74,7 +74,7 @@
 			if(length(result))
 				return result
 		return result
-	var/list/source = ispath(target_type, /mob) ? GLOB.human_list : GLOB.machines
+	var/list/source = ispath(target_type, /mob) ? GLOB.human_list : SSmachines.get_machines_by_type_and_subtypes(target_type)
 	for(var/atom/target as anything in source)
 		if(valid_target(target))
 			result += target

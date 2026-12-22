@@ -37,7 +37,7 @@
 
 	var/obj/machinery/malf_drone_factory/nearest_factory
 	var/nearest_distance = 7
-	for(var/obj/machinery/malf_drone_factory/factory in GLOB.machines)
+	for(var/obj/machinery/malf_drone_factory/factory in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/malf_drone_factory))
 		if(QDELETED(factory) || factory.owner_AI != owner_AI || factory.machine_stat & BROKEN)
 			continue
 		var/turf/candidate_factory_turf = get_turf(factory)

@@ -256,7 +256,7 @@
 
 //interrupt_research
 /obj/machinery/shuttle_scrambler/proc/interrupt_research()
-	for(var/obj/machinery/rnd/server/S in GLOB.machines)
+	for(var/obj/machinery/rnd/server/S in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
 		if(S.machine_stat & (NOPOWER|BROKEN))
 			continue
 		S.emp_act(80)
@@ -472,7 +472,7 @@
 /obj/machinery/computer/piratepad_control/LateInitialize()
 	. = ..()
 	if(cargo_hold_id)
-		for(var/obj/machinery/piratepad/P in GLOB.machines)
+		for(var/obj/machinery/piratepad/P in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/piratepad))
 			if(P.cargo_hold_id == cargo_hold_id)
 				pad_ref = WEAKREF(P)
 				return

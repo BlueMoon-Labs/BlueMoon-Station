@@ -166,7 +166,7 @@
 	if(.) // Orange eye; updates but is not interactive
 		return
 
-	if(!usr.ckey)
+	if(QDELETED(usr) || !usr.ckey)
 		return
 	var/mob/living/user = usr
 
@@ -184,9 +184,7 @@
 	switch(action)
 		if("update_room")
 			var/new_room = params["room"]
-			if(!new_room)
-				return FALSE
-			if(new_room < 1)
+			if(!isnum(new_room) || new_room < 1 || new_room > SHORT_REAL_LIMIT || new_room != round(new_room))
 				return FALSE
 			SShilbertshotel.user_data[user.ckey]["room_number"] = new_room
 			return TRUE
@@ -207,6 +205,8 @@
 			return TRUE
 
 		if("checkin")
+			// Заселение может передать клиент другому телу: статус принадлежит исходному ckey.
+			var/list/checkin_data = SShilbertshotel.user_data[user.ckey]
 			// Статус протухает: если прошлый чек-ин умер с рантаймом, вечный "enter"
 			// молча блокировал бы игроку все инфинити до конца раунда
 			if(SShilbertshotel.user_data[user.ckey]["status"] == STATUS_ENTERING_ROOM \
@@ -219,9 +219,10 @@
 			var/room_number = params["room"]
 			if(!isnum(room_number))
 				room_number = SShilbertshotel.user_data[user.ckey]["room_number"]
-			else
-				SShilbertshotel.user_data[user.ckey]["room_number"] = room_number
-			if(!room_number || !template || !(template in SShilbertshotel.hotel_map_list))
+			if(!isnum(room_number) || room_number < 1 || room_number > SHORT_REAL_LIMIT || room_number != round(room_number))
+				return FALSE
+			checkin_data["room_number"] = room_number
+			if(!template || !(template in SShilbertshotel.hotel_map_list))
 				return FALSE
 			var/datum/map_template/hilbertshotel/room_template = SShilbertshotel.hotel_map_list[template]
 			if(!room_template.is_allowed_for(user.key))
@@ -235,8 +236,12 @@
 			SShilbertshotel.user_data[user.ckey]["entering_since"] = world.time
 			if(type == /obj/item/hilbertshotel)
 				user = istype(loc, /mob/living) ? loc : user
-			if(!promptAndCheckIn(user, user, room_number, template))
-				SShilbertshotel.user_data[user.ckey]["status"] = STATUS_IDLE
+			try
+				promptAndCheckIn(user, user, room_number, template)
+			catch(var/exception/checkin_error)
+				checkin_data["status"] = STATUS_IDLE
+				throw checkin_error
+			checkin_data["status"] = STATUS_IDLE
 			return TRUE
 
 		if("toggle_night_vision")

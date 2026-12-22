@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	95
+#define SAVEFILE_VERSION_MAX	96
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -202,6 +202,10 @@
 		else
 			sound_toggles &= ~SOUND_TTS
 		toggles &= ~16777216
+
+	if(current_version < 96)
+		// Однократно включаем TTS в существующих профилях; последующее отключение игроком сохраняется.
+		sound_toggles |= SOUND_TTS
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)

@@ -1,3 +1,18 @@
+// Удаление конструкции должно сохранить GC-hint родителя и освободить прикреплённые предметы.
+/datum/unit_test/gloryhole_destroy_preserves_gc_hint/Run()
+	var/obj/structure/chair/gloryhole/structure = allocate(/obj/structure/chair/gloryhole, run_loc_floor_bottom_left)
+	var/obj/item/paper/letter = allocate(/obj/item/paper)
+	var/obj/item/photo/picture = allocate(/obj/item/photo)
+	structure.letter = letter
+	structure.picture = picture
+	var/datum/qdel_item/statistics = SSgarbage.GetOrCreateItem(structure.type)
+	var/no_hint_before = statistics.no_hint
+	qdel(structure)
+	TEST_ASSERT_EQUAL(statistics.no_hint, no_hint_before, "Destroy() потерял GC-hint родителя")
+	TEST_ASSERT(QDELETED(letter) && QDELETED(picture), "Удаление конструкции не освободило прикреплённые предметы")
+	TEST_ASSERT_NULL(structure.letter, "Осталась ссылка на удалённое письмо")
+	TEST_ASSERT_NULL(structure.picture, "Осталась ссылка на удалённую фотографию")
+
 /// set_armor должен сохранять общие tag-кэшированные armor и удалять заменённые приватные.
 /datum/unit_test/set_armor_ownership/Run()
 	var/obj/effect/first = allocate(/obj/effect)

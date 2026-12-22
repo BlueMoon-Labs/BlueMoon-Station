@@ -247,7 +247,7 @@
 	var/turf/spawn_turf = get_turf(new_spawn)
 	if(!spawn_turf)
 		return FALSE
-	for(var/obj/machinery/computer/cargo/express/console in GLOB.machines)
+	for(var/obj/machinery/computer/cargo/express/console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/cargo/express))
 		if(console.department_account == account_id && console.z == spawn_turf.z)
 			to_chat(new_spawn, span_notice("Деньги в [econ_budget_name(SSeconomy.get_dep_account(account_id))] приносит сканер продажи: находки он продаёт на рынок, а заказы аванпоста и спецзаказы партнёров сдаёт с долей награды лично тебе. Что сейчас просят - в окне экспресс-консоли аванпоста, с неё же бюджет тратится на заказы."))
 			return TRUE

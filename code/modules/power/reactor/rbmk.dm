@@ -618,7 +618,7 @@ BLUEMOON REMOVAL END */
 	return FALSE
 
 /obj/machinery/computer/reactor/proc/link_to_reactor()
-	for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/asdf in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/asdf in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/trinary/nuclear_reactor))
 		if(asdf.id && asdf.id == id)
 			reactor = asdf
 			return TRUE
@@ -892,7 +892,7 @@ BLUEMOON REMOVAL END */
 	. = ..(user)
 	//No reactor? Go find one then.
 	if(!reactor)
-		for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/R in GLOB.machines)
+		for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/R in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/trinary/nuclear_reactor))
 			if(R.z == usr.z)
 				reactor = R
 				break
@@ -921,7 +921,7 @@ BLUEMOON REMOVAL END */
 	switch(action)
 		if("swap_reactor")
 			var/list/choices = list()
-			for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/R in GLOB.machines)
+			for(var/obj/machinery/atmospherics/components/trinary/nuclear_reactor/R in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/trinary/nuclear_reactor))
 				if(R.z != usr.z)
 					continue
 				choices += R

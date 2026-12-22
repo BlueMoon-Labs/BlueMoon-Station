@@ -321,7 +321,7 @@ GLOBAL_LIST_INIT(econ_bounty_unobtainable, typecacheof(list(
 
 /// Номера штампует только пресс, а его плату не напечатать.
 /datum/bounty/item/security/plates/econ_available()
-	for(var/obj/machinery/plate_press/press in GLOB.machines)
+	for(var/obj/machinery/plate_press/press in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/plate_press))
 		if(is_station_level(press.z))
 			return TRUE
 	return FALSE

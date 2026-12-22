@@ -163,7 +163,7 @@
 /obj/machinery/modular_computer/console/preset/cargochat/cargo/LateInitialize()
 	. = ..()
 	var/datum/ntnet_conversation/cargochat = SSnetworks.station_network.get_chat_channel_by_id(chatprogram.active_channel)
-	for(var/obj/machinery/modular_computer/console/preset/cargochat/cargochat_console in GLOB.machines)
+	for(var/obj/machinery/modular_computer/console/preset/cargochat/cargochat_console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/modular_computer/console/preset/cargochat))
 		if(cargochat_console == src)
 			continue
 		cargochat_console.chatprogram.active_channel = chatprogram.active_channel

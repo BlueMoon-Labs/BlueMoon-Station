@@ -58,7 +58,7 @@
 	priority_announce("Разгульный брэндовый интеллект был обнаружен на борту [station_name()]. Пожалуйста, приготовьтесь. Возможный источник [source].", "Тревога, Восстание Машин", has_important_message = TRUE)
 
 /datum/round_event/brand_intelligence/start()
-	for(var/obj/machinery/vending/V in GLOB.machines)
+	for(var/obj/machinery/vending/V in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/vending))
 		if(!is_station_level(V.z))
 			continue
 		vendingMachines.Add(V)

@@ -132,7 +132,7 @@
 /proc/toggle_all_ctf(mob/user)
 	var/ctf_enabled = FALSE
 	var/area/A
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		ctf_enabled = CTF.toggle_ctf()
 		A = get_area(CTF)
 	for(var/obj/machinery/power/emitter/E in A)
@@ -242,7 +242,7 @@
 		spawn_team_member(new_team_member)
 		return
 
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		if(CTF == src || CTF.ctf_enabled == FALSE)
 			continue
 		if(user.ckey in CTF.team_members)
@@ -309,10 +309,10 @@
 			for(var/obj/item/ctf/W in competitor)
 				competitor.dropItemToGround(W)
 			competitor.dust()
-	for(var/obj/machinery/control_point/control in GLOB.machines)
+	for(var/obj/machinery/control_point/control in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/control_point))
 		control.icon_state = "dominator"
 		control.controlling = null
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		if(CTF.ctf_enabled == TRUE)
 			CTF.points = 0
 			CTF.control_points = 0
@@ -372,13 +372,13 @@
 	recently_dead_ckeys.Cut()
 
 /obj/machinery/capture_the_flag/proc/instagib_mode()
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		if(CTF.ctf_enabled == TRUE)
 			CTF.ctf_gear = CTF.instagib_gear
 			CTF.respawn_cooldown = INSTAGIB_RESPAWN
 
 /obj/machinery/capture_the_flag/proc/normal_mode()
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		if(CTF.ctf_enabled == TRUE)
 			CTF.ctf_gear = initial(ctf_gear)
 			CTF.respawn_cooldown = DEFAULT_RESPAWN
@@ -669,7 +669,7 @@
 /obj/effect/ctf/ammo/proc/reload(mob/living/M)
 	if(!ishuman(M))
 		return
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		if(M in CTF.spawned_mobs)
 			var/outfit = CTF.ctf_gear
 			var/datum/outfit/O = new outfit
@@ -689,11 +689,11 @@
 
 /obj/effect/ctf/dead_barricade/Initialize(mapload)
 	. = ..()
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		CTF.dead_barricades += src
 
 /obj/effect/ctf/dead_barricade/Destroy(force)
-	for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+	for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 		CTF.dead_barricades -= src
 	return ..()
 
@@ -729,7 +729,7 @@
 
 /obj/machinery/control_point/proc/capture(mob/user)
 	if(do_after(user, 30, target = src))
-		for(var/obj/machinery/capture_the_flag/CTF in GLOB.machines)
+		for(var/obj/machinery/capture_the_flag/CTF in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/capture_the_flag))
 			if(CTF.ctf_enabled && (user.ckey in CTF.team_members))
 				controlling = CTF
 				icon_state = "dominator-[CTF.team]"

@@ -606,7 +606,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
  * Consumers subscribe to COMSIG_AREA_POWER_CHANGE themselves - machinery does so from
  * /obj/machinery/Initialize() and re-points the subscription when it changes area. The old
  * implementation instead scanned for subscribers on every call: either a recursive walk of the
- * area's turf contents, or a get_area() sweep of GLOB.machines, whichever list was shorter. Both
+ * area's turf contents, or a get_area() sweep of the machine registry, whichever list was shorter. Both
  * are O(station) work per power flip, and an APC booting a large area cost ~32ms of synchronous
  * stall inside a timer callback (round 22.10.05: three such callbacks, SSTimer pinned at 40-80%
  * of the tick for five seconds afterwards).

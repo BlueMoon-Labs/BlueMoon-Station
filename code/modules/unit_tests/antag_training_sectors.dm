@@ -632,7 +632,7 @@
 /// В Гост-Кафе на карте ЦК ровно две свободные капсулы полигона рядом со спавнерами посетителей.
 /datum/unit_test/antag_training_cafe_pods_on_centcom/Run()
 	var/list/cafe_pods = list()
-	for(var/obj/machinery/antag_training_pod/pod in GLOB.machines)
+	for(var/obj/machinery/antag_training_pod/pod in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/antag_training_pod))
 		var/area/pod_area = get_area(pod)
 		if(pod_area?.type == /area/centcom/holding)
 			cafe_pods += pod

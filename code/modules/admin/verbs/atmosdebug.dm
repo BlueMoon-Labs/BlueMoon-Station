@@ -7,17 +7,17 @@
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Check Plumbing") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 	//all plumbing - yes, some things might get stated twice, doesn't matter.
-	for (var/obj/machinery/atmospherics/plumbing in GLOB.machines)
+	for (var/obj/machinery/atmospherics/plumbing in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics))
 		if (plumbing.nodealert)
 			to_chat(usr, "Unconnected [plumbing.name] located at [ADMIN_VERBOSEJMP(plumbing)]")
 
 	//Manifolds
-	for (var/obj/machinery/atmospherics/pipe/manifold/pipe in GLOB.machines)
+	for (var/obj/machinery/atmospherics/pipe/manifold/pipe in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/pipe/manifold))
 		if (!pipe.nodes[1] || !pipe.nodes[2] || !pipe.nodes[3])
 			to_chat(usr, "Unconnected [pipe.name] located at [ADMIN_VERBOSEJMP(pipe)]")
 
 	//Pipes
-	for (var/obj/machinery/atmospherics/pipe/simple/pipe in GLOB.machines)
+	for (var/obj/machinery/atmospherics/pipe/simple/pipe in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/pipe/simple))
 		if (!pipe.nodes[1] || !pipe.nodes[2])
 			to_chat(usr, "Unconnected [pipe.name] located at [ADMIN_VERBOSEJMP(pipe)]")
 

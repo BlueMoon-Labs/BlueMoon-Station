@@ -77,6 +77,6 @@
 	refresh_vendor_prices()
 
 /datum/round_event/market_crash/proc/refresh_vendor_prices()
-	for(var/obj/machinery/vending/vendor in GLOB.machines)
+	for(var/obj/machinery/vending/vendor in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/vending))
 		vendor.refresh_prices()
 		CHECK_TICK

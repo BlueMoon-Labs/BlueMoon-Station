@@ -535,7 +535,7 @@
 /obj/item/syndicatedetonator/attack_self(mob/user)
 	if(timer < world.time)
 		var/in_training = is_antag_training_atom(user)
-		for(var/obj/machinery/syndicatebomb/B in GLOB.machines)
+		for(var/obj/machinery/syndicatebomb/B in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/syndicatebomb))
 			if(is_antag_training_atom(B) != in_training)
 				continue
 			if(B.active)

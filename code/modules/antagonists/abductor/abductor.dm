@@ -181,7 +181,7 @@
 	explanation_text = "Проведите эксперименты над репродуктивной системой [target_amount] сотрудников Космической Станции. Быть может, нас заинтересуют и иные органы! Отталкиваемся от ситуации."
 
 /datum/objective/experiment/check_completion()
-	for(var/obj/machinery/abductor/experiment/E in GLOB.machines)
+	for(var/obj/machinery/abductor/experiment/E in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/abductor/experiment))
 		if(!istype(team, /datum/team/abductor_team))
 			return FALSE
 		var/datum/team/abductor_team/T = team
