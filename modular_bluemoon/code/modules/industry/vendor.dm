@@ -133,13 +133,19 @@
 
 /obj/machinery/forge_vendor/ui_act(action, params, datum/tgui/ui, datum/ui_state/state)
 	if(action != "purchase")
-		return ..(action, params)
+		return ..()
+	if(!ui || ui.status != UI_INTERACTIVE)
+		return TRUE
+	SEND_SIGNAL(src, COMSIG_UI_ACT, usr, action)
 	var/mob/user = usr
 	if(!user)
 		return TRUE
 	if(ui_status(user, state) != UI_INTERACTIVE)
 		return TRUE
 	add_fingerprint(user)
+	if(!istext(params["ref"]))
+		flick(icon_deny, src)
+		return TRUE
 	var/datum/data/mining_equipment/prize = locate(params["ref"]) in prize_list
 	if(!prize)
 		flick(icon_deny, src)

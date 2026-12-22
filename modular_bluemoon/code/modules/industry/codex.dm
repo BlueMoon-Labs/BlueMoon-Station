@@ -2,7 +2,7 @@
 	var/datum/forge_codex/forge_codex
 
 /proc/get_forge_codex(mob/user)
-	if(!user?.mind)
+	if(!user || QDELETED(user) || !user.mind)
 		return null
 	if(!user.mind.forge_codex)
 		user.mind.forge_codex = new /datum/forge_codex()
@@ -89,13 +89,6 @@
 
 /datum/forge_codex/proc/get_affix_bonus()
 	return total_crafts >= FORGE_CODEX_CRAFTS_RUNE ? 5 : 0
-
-/datum/forge_codex/proc/get_unlocked_count()
-	var/count = 0
-	for(var/recipe_id in GLOB.forge_recipes)
-		if(recipes[recipe_id] || blueprints[recipe_id])
-			count++
-	return count
 
 /datum/forge_codex/proc/get_unique_progress()
 	var/discovered = 0

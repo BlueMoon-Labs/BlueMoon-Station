@@ -145,7 +145,10 @@ GLOBAL_LIST_INIT(smithing_material_damage, list(
 			qualname = "good"
 		if(0 to 3.5)
 			qualname = "above-average"
-	var/datum/material/mat = custom_materials[1]
+	var/datum/material/mat
+	for(var/material_ref in custom_materials)
+		mat = SSmaterials.GetMaterialRef(material_ref)
+		break
 	var/pre_material_force = finalitem.force
 	var/pre_material_throwforce = finalitem.throwforce
 	var/pre_material_ap = finalitem.armour_penetration
@@ -182,11 +185,11 @@ GLOBAL_LIST_INIT(smithing_material_damage, list(
 	if(istype(finalitem, /obj/item/melee/smith/coiled_sword))
 		var/obj/item/melee/smith/coiled_sword/coiled = finalitem
 		coiled.flame_power = min(coiled.flame_power, 4)
-	mat = mat.name
+	var/mat_name = mat ? mat.name : "unknown material"
 	if(artifact)
-		dwarfyartifact(finalitem, mat)
+		dwarfyartifact(finalitem, mat_name)
 	else
-		finalitem.name = "[qualname] [mat] [initial(finalitem.name)]"
+		finalitem.name = "[qualname] [mat_name] [initial(finalitem.name)]"
 		finalitem.desc = "A [qualname] [initial(finalitem.name)]. Its quality is [quality]."
 	finalitem.forceMove(get_turf(src))
 	qdel(src)

@@ -51,5 +51,4 @@
 #define FORGE_SFX_STOKE 'sound/bluemoon/forge/stoke.ogg'
 #define FORGE_SFX_IGNITION 'sound/bluemoon/forge/ignition.ogg'
 #define FORGE_SFX_FORGE_LOOP 'sound/bluemoon/forge/forge_loop.ogg'
-#define FORGE_SFX_QUENCH 'sound/bluemoon/forge/quench.ogg'
 #define FORGE_SFX_GRIND 'sound/bluemoon/forge/grind.ogg'

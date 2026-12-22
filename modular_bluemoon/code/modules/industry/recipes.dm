@@ -67,12 +67,6 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 		list("id" = "upset", "name" = "ОСАДИТЬ", "desc" = "Осадить торец"),
 	)
 
-/proc/forge_anvil_action(action_id)
-	for(var/list/action in forge_anvil_actions())
-		if(action["id"] == action_id)
-			return action
-	return null
-
 /proc/forge_assembly_parts(datum/forge_recipe/recipe)
 	if(recipe?.category == FORGE_CATEGORY_ARMOR)
 		return list("ПЛАСТИНА", "ЗАКЛЁПКИ", "РЕМНИ")
@@ -164,9 +158,6 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	if(purity_needed > 0)
 		. += "Очистка слитков: [purity_needed]/[FORGE_PURITY_MAX]"
 	cached_requirements = .
-
-/datum/forge_recipe/proc/get_cost_text()
-	return ""
 
 /datum/forge_recipe/proc/tech_unlocked()
 	if(!tech_required)

@@ -7,15 +7,20 @@ export const useSmoothedValue = (target: number, rate = 14) => {
   const targetRef = useRef(target);
   const displayRef = useRef(target);
   const lastRender = useRef(0);
+  const startLoop = useRef<() => void>(() => {});
 
   useEffect(() => {
     targetRef.current = target;
+    if (target !== displayRef.current) {
+      startLoop.current();
+    }
   }, [target]);
 
   useEffect(() => {
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
+      frame = 0;
       const delta = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
       const current = displayRef.current;
@@ -31,10 +36,25 @@ export const useSmoothedValue = (target: number, rate = 14) => {
         displayRef.current = value;
         setDisplay(value);
       }
-      frame = requestAnimationFrame(tick);
+      if (displayRef.current !== targetRef.current) {
+        frame = requestAnimationFrame(tick);
+      }
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const start = () => {
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    startLoop.current = start;
+    if (displayRef.current !== targetRef.current) {
+      start();
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      startLoop.current = () => {};
+    };
   }, [rate]);
 
   return display;

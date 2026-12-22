@@ -70,7 +70,8 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 	if(weapon.unique_item)
 		weapon.name = weapon.base_name
-		weapon.desc = "[weapon.base_name]. Материал: [name]. Качество: [forge_quality_name(quality)]."
+		var/original_desc = initial(weapon.desc)
+		weapon.desc = "[original_desc ? original_desc : weapon.base_name] Материал: [name]. Качество: [forge_quality_name(quality)]."
 	else
 		weapon.name = "[forge_quality_item_name(quality)] [item_prefix] [weapon.base_name]"
 		weapon.desc = "Он сделан из [genitive]. Его качество вы оцениваете как [forge_quality_name(quality)]."
@@ -83,7 +84,13 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 	armor.forge_material = src
 	armor.forge_quality = quality
-	armor.add_atom_colour(color, FIXED_COLOUR_PRIORITY)
+	var/armor_state = armor.icon_state
+	if(armor_state && armor.mob_overlay_icon && icon_exists(armor.icon, "[armor_state]-a") && icon_exists(armor.icon, "[armor_state]-l") && icon_exists(armor.mob_overlay_icon, "[armor_state]-a"))
+		// Слои брони: металл получает цвет материала, кожа остаётся исходной.
+		armor.forge_layer_state = armor_state
+	else
+		armor.forge_layer_state = null
+		armor.add_atom_colour(color, FIXED_COLOUR_PRIORITY)
 	var/list/armor_materials = list()
 	armor_materials[material_path] = FORGE_ITEM_MATERIAL_AMOUNT
 	armor.set_custom_materials(armor_materials)
@@ -115,6 +122,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	var/datum/forge_material/forge_material
 	var/forge_quality = 0
 	var/datum/forge_affix/forge_affix
+	var/forge_layer_state
 
 
 /obj/item/melee/forge
@@ -1003,24 +1011,48 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 			tackle_speed = source_tackler.tackle_speed
 			tackle_skill_mod = source_tackler.skill_mod
 
-/obj/item/clothing/gloves/forge/equipped(mob/user, slot)
-	. = ..()
-	if(!tackler_enabled || slot != ITEM_SLOT_GLOVES || !ishuman(user))
+/obj/item/clothing/gloves/forge/proc/set_tackler_component(datum/component/new_tackler)
+	if(tackler_component == new_tackler)
 		return
 	if(tackler_component)
+		UnregisterSignal(tackler_component, COMSIG_PARENT_QDELETING)
+	tackler_component = new_tackler
+	if(tackler_component)
+		RegisterSignal(tackler_component, COMSIG_PARENT_QDELETING, PROC_REF(on_tackler_qdeleting))
+
+/obj/item/clothing/gloves/forge/proc/clear_tackler_component(release_component = FALSE)
+	var/datum/component/tackler/old_tackler = tackler_component
+	set_tackler_component(null)
+	if(release_component && old_tackler && !QDELETED(old_tackler))
+		old_tackler.release_tackle_equipment(src)
+
+/obj/item/clothing/gloves/forge/proc/on_tackler_qdeleting(datum/source)
+	SIGNAL_HANDLER
+	if(source == tackler_component)
+		tackler_component = null
+
+/obj/item/clothing/gloves/forge/equipped(mob/user, slot)
+	. = ..()
+	if(!ishuman(user) || slot != ITEM_SLOT_GLOVES || !tackler_enabled)
+		clear_tackler_component(TRUE)
 		return
 	var/mob/living/carbon/human/wearer = user
 	if(wearer.GetComponent(/datum/component/tackler))
+		if(tackler_component && QDELETED(tackler_component))
+			tackler_component = null
 		return
-	tackler_component = wearer.AddComponent(/datum/component/tackler, stamina_cost = tackle_stam_cost, base_knockdown = tackle_base_knockdown, range = tackle_range, speed = tackle_speed, skill_mod = tackle_skill_mod, min_distance = tackle_min_distance)
+	var/datum/component/tackler/granted = wearer.LoadComponent(/datum/component/tackler, tackle_stam_cost, tackle_base_knockdown, tackle_range, tackle_speed, tackle_skill_mod, tackle_min_distance)
+	if(granted)
+		granted.tackle_equipment = src
+	set_tackler_component(granted)
 
 /obj/item/clothing/gloves/forge/Destroy()
-	QDEL_NULL(tackler_component)
+	clear_tackler_component(TRUE)
 	return ..()
 
 /obj/item/clothing/gloves/forge/dropped(mob/user)
 	. = ..()
-	QDEL_NULL(tackler_component)
+	clear_tackler_component(TRUE)
 
 /obj/item/clothing/gloves/forge/crusader
 	name = "crusader gauntlets"

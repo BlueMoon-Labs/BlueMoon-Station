@@ -97,15 +97,6 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 		else
 			return "ingot"
 
-/proc/forge_form_name(form)
-	switch(form)
-		if("billet")
-			return "брусок"
-		if("blade")
-			return "клинок"
-		else
-			return "слиток"
-
 /proc/forge_form_title(form)
 	switch(form)
 		if("billet")

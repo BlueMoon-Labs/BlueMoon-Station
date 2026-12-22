@@ -250,62 +250,6 @@
   font-style: normal;
 }
 
-.ForgeWorkbench__steps {
-  gap: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0 16px;
-  background: none;
-}
-
-.ForgeWorkbench__step {
-  flex: 0 0 auto;
-  gap: 6px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  padding: 9px 14px;
-  color: #8f816b;
-  background: none;
-  font: italic 12.5px Georgia, serif;
-  letter-spacing: 0.2px;
-}
-
-.ForgeWorkbench__step + .ForgeWorkbench__step {
-  border-left: 1px solid rgba(192, 153, 93, 0.09);
-}
-
-.ForgeWorkbench__step i {
-  display: block;
-  width: auto;
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  color: #a27f4d;
-  background: none;
-  font: 600 12px Georgia, serif;
-}
-
-.ForgeWorkbench__step.is-active {
-  border-bottom-color: #b98a4d;
-  color: #e8d3aa;
-  background: none;
-}
-
-.ForgeWorkbench__step.is-active i {
-  border: 0;
-  color: #e1bd7e;
-}
-
-.ForgeWorkbench__step.is-done {
-  border-bottom-color: transparent;
-  color: #8d9b84;
-  background: none;
-}
-
-.ForgeWorkbench__step.is-done i {
-  border: 0;
-  color: #93ad8a;
-}
-
 .ForgeWorkbench__canvas::after {
   background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.28) 100%);
 }
@@ -658,28 +602,6 @@
   box-shadow: inset 0 0 0 2px rgba(255, 235, 200, 0.14);
 }
 
-.ForgeWorkbench__filter {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: #7d6545;
-  font: italic 11px Georgia, serif;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ForgeWorkbench__filter:hover {
-  border: 0;
-  background: none;
-  color: #4f381f;
-}
-
-.ForgeWorkbench__filter.is-active {
-  border: 0;
-  background: none;
-  color: #712f25;
-}
-
 .ForgeWorkbench__tabs {
   gap: 3px;
   border-bottom: 1px solid rgba(70, 50, 28, 0.28);
@@ -792,11 +714,6 @@
 .ForgeWorkbench__recipeCost small {
   color: #8f7856;
   font: 9px Georgia, serif;
-}
-
-.ForgeWorkbench__techLock {
-  color: #8b4d36;
-  font: italic 10.5px Georgia, serif;
 }
 
 .ForgeWorkbench__empty {
@@ -1290,46 +1207,6 @@
   border-width: 3px;
 }
 
-.ForgeWorkbench__steps {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  padding: 0 10px;
-}
-
-.ForgeWorkbench__step {
-  flex: 0 0 auto;
-  padding: 6px 10px;
-  font-size: 12.5px;
-}
-
-.ForgeWorkbench__phase {
-  margin-left: auto;
-  border: 1px solid rgba(192, 153, 93, 0.46);
-  padding: 4px 9px;
-  color: #e0bf87;
-  background: rgba(111, 48, 37, 0.16);
-  font: 600 11px Georgia, serif;
-  font-style: normal;
-  letter-spacing: 0.8px;
-}
-
-.ForgeWorkbench__phase.is-forging,
-.ForgeWorkbench__phase.is-processing {
-  border-color: #c99b57;
-  color: #f4d486;
-}
-
-.ForgeWorkbench__phase.is-assembly {
-  border-color: #d8bd72;
-  color: #f6dc92;
-}
-
-.ForgeWorkbench__phase.is-quenching {
-  border-color: #82bdc3;
-  color: #b9e8ec;
-}
-
 .ForgeWorkbench__canvas {
   min-height: 0;
 }
@@ -1461,16 +1338,6 @@
   font-size: 10.5px;
 }
 
-.ForgeWorkbench__formChip {
-  align-self: flex-start;
-  margin-top: 1px;
-  border: 1px solid rgba(126, 86, 39, 0.34);
-  padding: 0 4px;
-  color: #7c5524;
-  font: 600 9.5px Georgia, serif;
-  letter-spacing: 0.4px;
-}
-
 .ForgeWorkbench__result {
   flex: 0 0 auto;
   gap: 8px;
@@ -1512,14 +1379,6 @@
 
 .ForgeWorkbench__recipeCopy em {
   font-size: 11.5px;
-}
-
-.ForgeWorkbench__formChip {
-  font-size: 10.5px;
-}
-
-.ForgeWorkbench__techLock {
-  font-size: 11px;
 }
 
 .ForgeWorkbench__codexStats i,

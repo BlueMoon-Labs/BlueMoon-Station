@@ -3,6 +3,7 @@
 #define FORGE_WASH_VAT_LIQUID_PER_INGOT 20
 #define FORGE_WASH_VAT_CLEANER_COST 5
 #define FORGE_WASH_VAT_PUMP_COOLDOWN (0.2 SECONDS)
+#define FORGE_WASH_VAT_UI_INTERVAL (0.4 SECONDS)
 
 /obj/machinery/forge_machine/wash_vat
 	name = "forge wash vat"
@@ -63,7 +64,7 @@
 	. += span_notice("Клик открывает панель ванны. Клик пустой рукой с интентом «Захват» сливает жидкость и выгружает слитки.")
 
 /obj/machinery/forge_machine/wash_vat/proc/get_forge_user_skill(mob/user)
-	if(!user?.mind)
+	if(!user || QDELETED(user) || !user.mind)
 		return 0
 	return user.mind.get_skill_level(FORGE_SKILL)
 
@@ -145,23 +146,27 @@
 		return FALSE
 	return in_range(src, operator)
 
-/obj/machinery/forge_machine/wash_vat/proc/can_start_wash(mob/user)
+/obj/machinery/forge_machine/wash_vat/proc/can_start_wash(mob/user, set_message = TRUE)
 	if(wash_active)
 		return FALSE
 	if(!is_operational())
-		last_message = "Ванна обесточена: промывка недоступна."
+		if(set_message)
+			last_message = "Ванна обесточена: промывка недоступна."
 		return FALSE
 	if(!loaded_ingots.len)
-		last_message = "Сначала загрузите слитки в ванну."
+		if(set_message)
+			last_message = "Сначала загрузите слитки в ванну."
 		return FALSE
 	if(get_wash_liquid_amount() < get_wash_liquid_cost())
-		last_message = "Недостаточно воды или пива: нужно [get_wash_liquid_cost()] ед."
+		if(set_message)
+			last_message = "Недостаточно воды или пива: нужно [get_wash_liquid_cost()] ед."
 		return FALSE
 	var/purity_total = 0
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		purity_total += ingot.purity
 	if(purity_total >= loaded_ingots.len * FORGE_PURITY_MAX)
-		last_message = "Все слитки уже очищены до предела."
+		if(set_message)
+			last_message = "Все слитки уже очищены до предела."
 		return FALSE
 	return TRUE
 
@@ -320,6 +325,8 @@
 
 /obj/machinery/forge_machine/wash_vat/process(seconds_per_tick)
 	bill_processing_power()
+	if(operator && QDELETED(operator))
+		operator = null
 	if(!wash_active)
 		STOP_PROCESSING(SSfastprocess, src)
 		return
@@ -335,7 +342,7 @@
 		if(wash_progress >= 100)
 			finish_wash()
 			return
-		if(world.time >= last_ui_update + 1)
+		if(world.time >= last_ui_update + FORGE_WASH_VAT_UI_INTERVAL)
 			last_ui_update = world.time
 			SStgui.update_uis(src)
 
@@ -347,6 +354,8 @@
 
 /obj/machinery/forge_machine/wash_vat/ui_data(mob/user)
 	. = list()
+	if(operator && QDELETED(operator))
+		operator = null
 	.["active"] = wash_active
 	.["pressure"] = round(wash_pressure, 0.1)
 	.["target_min"] = round(wash_target_min, 0.1)
@@ -363,7 +372,7 @@
 	.["cleaner"] = wash_active ? wash_cleaner_active : reagents?.has_reagent(/datum/reagent/space_cleaner, FORGE_WASH_VAT_CLEANER_COST)
 	.["purity"] = get_loaded_purity()
 	.["max_purity"] = FORGE_PURITY_MAX
-	.["can_start"] = can_start_wash(user)
+	.["can_start"] = can_start_wash(user, FALSE)
 	.["ingots"] = list()
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		.["ingots"] += list(list(

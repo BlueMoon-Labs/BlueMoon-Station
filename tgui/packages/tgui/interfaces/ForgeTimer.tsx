@@ -39,6 +39,9 @@ const correctionAt = (
   return current.offset * (1 - Math.max(0, progress));
 };
 
+const timerSignature = (snapshot: ForgeTimerSource) =>
+  `${snapshot.snapshotAt}|${snapshot.resetKey}|${snapshot.timeLeft}|${snapshot.timeTotal}`;
+
 export const ForgeTimer = ({
   source,
   lowAt = 3,
@@ -46,6 +49,7 @@ export const ForgeTimer = ({
 }: ForgeTimerProps) => {
   const initial = Math.max(0, source.current.timeLeft || 0);
   const [display, setDisplay] = useState(initial);
+  const rendered = useRef(initial);
   const anchor = useRef({
     value: initial,
     at: source.current.snapshotAt,
@@ -54,12 +58,15 @@ export const ForgeTimer = ({
   const correction = useRef<TimerCorrection>({ offset: 0, at: -Infinity });
   const lastSnapshot = useRef(source.current.snapshotAt);
   const lastReset = useRef(source.current.resetKey);
+  const startLoop = useRef<() => void>(() => {});
+  const idleSignature = useRef<string | null>(null);
 
   useEffect(() => {
     let frame = 0;
     let lastRender = 0;
 
     const tick = (now: number) => {
+      frame = 0;
       const snapshot = source.current;
       const left = Math.max(0, snapshot.timeLeft || 0);
       const isNewSnapshot = snapshot.snapshotAt !== lastSnapshot.current;
@@ -99,17 +106,41 @@ export const ForgeTimer = ({
       }
       const next = Math.max(0, remaining + correctionAt(correction, now));
 
-      if (now - lastRender >= TIMER_RENDER_INTERVAL_MS) {
+      if (
+        now - lastRender >= TIMER_RENDER_INTERVAL_MS &&
+        next !== rendered.current
+      ) {
         lastRender = now;
+        rendered.current = next;
         setDisplay(next);
       }
 
-      frame = requestAnimationFrame(tick);
+      const pendingRender = next !== rendered.current;
+      if (state.running || correction.current.offset || pendingRender) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        idleSignature.current = timerSignature(snapshot);
+      }
     };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const start = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    startLoop.current = start;
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      startLoop.current = () => {};
+    };
   }, [source]);
+
+  useEffect(() => {
+    if (timerSignature(source.current) !== idleSignature.current) {
+      startLoop.current();
+    }
+  });
 
   const total = Math.max(0.001, source.current.timeTotal || 0);
   const pct = clampPct((display / total) * 100);

@@ -187,6 +187,9 @@ const correctionDegreesAt = (
   return current.offset * (1 - Math.max(0, progress));
 };
 
+const grindZoneSignature = (snapshot: GrindZoneSource) =>
+  `${snapshot.snapshotAt}|${snapshot.active ? 1 : 0}|${snapshot.moving ? 1 : 0}|${snapshot.run ?? ''}|${snapshot.center}|${snapshot.amplitude}|${snapshot.halfWidth}|${snapshot.phase}|${snapshot.speed}`;
+
 const useLiveGrindZone = (
   source: MutableRefObject<GrindZoneSource>,
   initialMin: number,
@@ -204,11 +207,14 @@ const useLiveGrindZone = (
     run: source.current.run,
   });
   const correction = useRef<GrindZoneCorrection>({ offset: 0, at: -Infinity });
+  const startLoop = useRef<() => void>(() => {});
+  const idleSignature = useRef<string | null>(null);
 
   useEffect(() => {
     let frame = 0;
     let lastRender = 0;
     const tick = (now: number) => {
+      frame = 0;
       const snapshot = source.current;
       if (snapshot.snapshotAt !== anchor.current.snapshotAt) {
         const restarted =
@@ -261,11 +267,39 @@ const useLiveGrindZone = (
           setBounds(next);
         }
       }
-      frame = requestAnimationFrame(tick);
+      const animating =
+        snapshot.active &&
+        snapshot.moving &&
+        snapshot.amplitude !== 0 &&
+        (anchor.current.speed !== 0 || Boolean(correction.current.offset));
+      const pendingRender =
+        Math.abs(next.min - rendered.current.min) > 0.02 ||
+        Math.abs(next.max - rendered.current.max) > 0.02;
+      if (animating || pendingRender) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        idleSignature.current = grindZoneSignature(snapshot);
+      }
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const start = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    startLoop.current = start;
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      startLoop.current = () => {};
+    };
   }, [source]);
+
+  useEffect(() => {
+    if (grindZoneSignature(source.current) !== idleSignature.current) {
+      startLoop.current();
+    }
+  });
 
   return bounds;
 };
@@ -293,6 +327,8 @@ export const ForgeGrindstone = () => {
   const [angle, setAngle] = useState(50);
   const [holding, setHolding] = useState(false);
   const angleRef = useRef(50);
+  const activeRef = useRef(false);
+  activeRef.current = !!active;
   const lastPointerMove = useRef(0);
   const hasWeapon = Boolean(weapon);
   const dataRef = useRef(data);
@@ -333,18 +369,20 @@ export const ForgeGrindstone = () => {
       return;
     }
     const timer = window.setInterval(() => {
-      act('start');
+      if (!activeRef.current) {
+        act('start');
+      }
       act('grind', { angle: Math.round(angleRef.current) });
     }, 250);
     return () => window.clearInterval(timer);
   }, [holding, can_operate]);
 
   useEffect(() => {
-    if (holding && (finished || weapon?.sharpened)) {
+    if (holding && (!weapon || finished || weapon?.sharpened)) {
       setHolding(false);
       act('stop');
     }
-  }, [holding, finished, weapon?.sharpened]);
+  }, [holding, weapon, finished]);
 
   useEffect(() => {
     const release = () => {

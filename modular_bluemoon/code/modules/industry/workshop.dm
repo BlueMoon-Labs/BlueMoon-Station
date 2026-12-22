@@ -42,7 +42,8 @@
 /obj/structure/forge_grindstone/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
 	if(stored_weapon)
-		stored_weapon.forceMove(get_turf(src) || src)
+		if(!QDELETED(stored_weapon))
+			stored_weapon.forceMove(get_turf(src) || src)
 		stored_weapon = null
 	operator = null
 	operator_ui_ref = null
@@ -53,7 +54,7 @@
 	return ..()
 
 /obj/structure/forge_grindstone/proc/get_forge_user_skill(mob/user)
-	if(!user?.mind)
+	if(!user || QDELETED(user) || !user.mind)
 		return 0
 	return user.mind.get_skill_level(FORGE_SKILL)
 
@@ -176,7 +177,7 @@
 /obj/structure/forge_grindstone/AltClick(mob/user)
 	if(!Adjacent(user))
 		return ..()
-	if(operator && operator != user)
+	if(operator && !QDELETED(operator) && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return TRUE
 	eject_weapon(user)
@@ -191,22 +192,23 @@
 	operator = null
 	operator_ui_ref = null
 	reset_grind()
-	if(user)
-		if(!user.put_in_hands(weapon))
+	if(weapon && !QDELETED(weapon))
+		if(user)
+			if(!user.put_in_hands(weapon))
+				weapon.forceMove(get_turf(src))
+		else
 			weapon.forceMove(get_turf(src))
-	else
-		weapon.forceMove(get_turf(src))
 	last_message = "Клинок снят со станка."
 	SStgui.update_uis(src)
 
 /obj/structure/forge_grindstone/proc/start_grind(mob/user)
-	if(!stored_weapon || grind_active)
+	if(!stored_weapon || QDELETED(stored_weapon) || grind_active)
 		return
 	if(stored_weapon.edge_sharpened)
 		last_message = "Кромка уже доведена. Заберите клинок."
 		SStgui.update_uis(src)
 		return
-	if(operator && operator != user)
+	if(operator && !QDELETED(operator) && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return
 	grind_active = TRUE
@@ -229,7 +231,7 @@
 	SStgui.update_uis(src)
 
 /obj/structure/forge_grindstone/proc/grind_tick(angle)
-	if(!grind_active || !stored_weapon)
+	if(!grind_active || !stored_weapon || QDELETED(stored_weapon))
 		return
 	if(world.time > grind_hold_until + 3)
 		stop_grind()
@@ -273,7 +275,7 @@
 		playsound(src, 'sound/machines/chime.ogg', 22, TRUE)
 
 /obj/structure/forge_grindstone/proc/finish_grind()
-	if(!stored_weapon)
+	if(!stored_weapon || QDELETED(stored_weapon))
 		return
 	var/obj/item/melee/forge/weapon = stored_weapon
 	var/accuracy = grind_ticks ? clamp(grind_accuracy / grind_ticks, -0.2, 1) : 0
@@ -314,7 +316,7 @@
 /obj/structure/forge_grindstone/process(seconds_per_tick)
 	if(grind_active && world.time > grind_hold_until + 3)
 		stop_grind()
-	if(world.time >= last_ui_update + (grind_active ? 1 : 2))
+	if(world.time >= last_ui_update + 10)
 		last_ui_update = world.time
 		SStgui.update_uis(src)
 
@@ -333,7 +335,7 @@
 	var/closed_operator_ui = operator_ui && operator_ui == ui
 	if(closed_operator_ui)
 		operator_ui_ref = null
-	if(operator && operator != user)
+	if(operator && !QDELETED(operator) && operator != user)
 		if(!closed_operator_ui)
 			return
 		INVOKE_ASYNC(src, PROC_REF(eject_weapon), null)
@@ -364,9 +366,9 @@
 	.["finished"] = finished
 	.["last_result"] = last_result
 	.["accuracy"] = grind_ticks ? clamp(round((grind_accuracy / grind_ticks) * 100), 0, 100) : 0
-	.["can_operate"] = !operator || operator == user
+	.["can_operate"] = !operator || QDELETED(operator) || operator == user
 	.["weapon"] = null
-	if(stored_weapon)
+	if(stored_weapon && !QDELETED(stored_weapon))
 		.["weapon"] = list(
 			"name" = stored_weapon.name,
 			"force" = stored_weapon.force,
@@ -383,7 +385,7 @@
 	var/mob/user = usr
 	if(!user)
 		return TRUE
-	if(operator && operator != user && (action in list("start", "grind", "stop", "eject")))
+	if(operator && !QDELETED(operator) && operator != user && (action in list("start", "grind", "stop", "eject")))
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return TRUE
 	switch(action)
@@ -395,13 +397,16 @@
 				angle_value = text2num(angle_value)
 			if(isnum(angle_value))
 				grind_tick(angle_value)
+			// Клиент сам двигает зону между снимками; частые ответы на каждый тик не нужны.
+			// Завершение и остановка отправляют обновление явно.
+			return FALSE
 		if("stop")
 			stop_grind()
 		if("eject")
 			eject_weapon(user)
 			return TRUE
 		if("close")
-			if(operator && operator != user)
+			if(operator && !QDELETED(operator) && operator != user)
 				SStgui.close_user_uis(user, src)
 				return TRUE
 			eject_weapon(user)

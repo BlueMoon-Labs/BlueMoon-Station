@@ -14,9 +14,6 @@ GLOBAL_LIST_INIT(forge_affixes, init_forge_affixes())
 		if(affix.id)
 			.[affix.id] = affix
 
-/proc/get_forge_affix(affix_id)
-	return GLOB.forge_affixes[affix_id]
-
 /proc/roll_forge_affix(quality, best_combo, quench_bonus, kind, obj/item/product, mob/user)
 	if(!product)
 		return null

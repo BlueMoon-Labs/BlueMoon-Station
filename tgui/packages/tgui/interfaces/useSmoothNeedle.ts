@@ -49,6 +49,9 @@ const phaseFromSnapshot = (snapshot: SmoothNeedleSource) => {
   return (snapshot.direction ?? 1) < 0 ? NEEDLE_PERIOD - marker : marker;
 };
 
+const snapshotSignature = (snapshot: SmoothNeedleSource) =>
+  `${snapshot.snapshotAt}|${snapshot.active ? 1 : 0}|${snapshot.resetKey ?? ''}|${snapshot.marker}|${snapshot.speed ?? ''}|${snapshot.direction ?? ''}`;
+
 const correctionAt = (
   correction: { current: NeedleCorrection },
   at: number,
@@ -80,11 +83,14 @@ export const useLiveSmoothNeedle = (source: MutableRefObject<SmoothNeedleSource>
     resetKey: source.current.resetKey,
   });
   const correction = useRef<NeedleCorrection>({ offset: 0, at: -Infinity });
+  const startLoop = useRef<() => void>(() => {});
+  const idleSignature = useRef<string | null>(null);
 
   useEffect(() => {
     let frame = 0;
     let lastRender = 0;
     const tick = (now: number) => {
+      frame = 0;
       const snapshot = source.current;
       const active = !!snapshot.active;
       const speed = Math.abs(snapshot.speed || 0);
@@ -135,11 +141,35 @@ export const useLiveSmoothNeedle = (source: MutableRefObject<SmoothNeedleSource>
           setDisplay(position);
         }
       }
-      frame = requestAnimationFrame(tick);
+      const moving =
+        active &&
+        (anchor.current.speed !== 0 || Boolean(correction.current.offset));
+      const pendingRender = Math.abs(position - rendered.current) > 0.01;
+      if (moving || pendingRender) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        idleSignature.current = snapshotSignature(snapshot);
+      }
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const start = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    startLoop.current = start;
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      startLoop.current = () => {};
+    };
   }, [source]);
+
+  useEffect(() => {
+    if (snapshotSignature(source.current) !== idleSignature.current) {
+      startLoop.current();
+    }
+  });
 
   return display;
 };

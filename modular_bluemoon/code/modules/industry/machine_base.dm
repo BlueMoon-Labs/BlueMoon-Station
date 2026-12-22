@@ -120,7 +120,7 @@
 	return TRUE
 
 /obj/machinery/forge_machine/proc/grant_forge_xp(mob/living/user, amount)
-	if(!user?.mind || amount <= 0)
+	if(!user || QDELETED(user) || !user.mind || amount <= 0)
 		return
 	var/datum/skill/level/forge_skill = GLOB.skill_datums[FORGE_SKILL]
 	if(!forge_skill)

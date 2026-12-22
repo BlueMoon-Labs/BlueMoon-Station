@@ -264,61 +264,6 @@
   filter: drop-shadow(0 0 14px rgba(116, 206, 205, 0.25));
 }
 
-.ForgeWasher__status {
-  position: absolute;
-  z-index: 4;
-  top: 12px;
-  left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-left: 2px solid #79c4c0;
-  padding: 4px 9px;
-  background: rgba(7, 14, 14, 0.74);
-  pointer-events: none;
-}
-
-.ForgeWasher__status span {
-  color: #a9c4bb;
-  font: 700 11px 'Arial Narrow', Arial, sans-serif;
-  letter-spacing: 1.1px;
-}
-
-.ForgeWasher__status b {
-  color: #b9ebe5;
-  font: 700 16px Georgia, serif;
-}
-
-.ForgeWasher__readout {
-  position: absolute;
-  z-index: 4;
-  right: 14px;
-  bottom: 82px;
-  display: flex;
-  min-width: 96px;
-  flex-direction: column;
-  border-right: 2px solid #b8874a;
-  padding-right: 8px;
-  text-align: right;
-  pointer-events: none;
-}
-
-.ForgeWasher__readout span {
-  color: #9aa79d;
-  font: 700 11px 'Arial Narrow', Arial, sans-serif;
-  letter-spacing: 1.1px;
-}
-
-.ForgeWasher__readout b {
-  color: #f1dca5;
-  font: 700 26px Georgia, serif;
-}
-
-.ForgeWasher__readout small {
-  color: #87998f;
-  font: 10.5px Arial, sans-serif;
-}
-
 .ForgeWasher__progress {
   position: absolute;
   z-index: 4;

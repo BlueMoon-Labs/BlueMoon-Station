@@ -203,7 +203,7 @@
 	fire_stream()
 
 /mob/living/simple_animal/hostile/space_dragon/death(gibbed)
-	if(!gibbed && !forge_scales_dropped)
+	if(!gibbed && !forge_scales_dropped && !(flags_1 & ADMIN_SPAWNED_1))
 		forge_scales_dropped = TRUE
 		var/turf/drop_turf = drop_location()
 		if(drop_turf)

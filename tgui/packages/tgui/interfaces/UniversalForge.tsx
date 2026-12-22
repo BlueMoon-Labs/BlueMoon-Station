@@ -491,7 +491,14 @@ const useResultFeedback = (
 
   useEffect(() => {
     const list = resultsRef.current || [];
-    if (list.length > count.current && list.length) {
+    if (!list.length) {
+      count.current = 0;
+      setFeedback((previous) => (
+        previous.text ? { ...previous, text: '' } : previous
+      ));
+      return undefined;
+    }
+    if (list.length > count.current) {
       const result = list[list.length - 1];
       setFeedback((previous) => ({
         text: labelRef.current(result),
@@ -1675,7 +1682,7 @@ export const UniversalForge = () => {
   timerSource.current = getTimerSource(phase, minigame, assembly, quench, snapshotAt.current);
   quenchNeedle.current = {
     marker: quench.position || 0,
-    active: !!quench.active,
+    active: !!quench.active && quench.running !== false,
     speed: quench.speed || 70,
     direction: quench.direction || 1,
     resetKey: `quench-${quench.run || 0}`,

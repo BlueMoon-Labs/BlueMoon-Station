@@ -6,7 +6,6 @@
 	circuit = /obj/item/circuitboard/machine/forge_furnace
 
 	var/selected_recipe_id
-	var/datum/forge_recipe/selected_recipe
 	var/active = FALSE
 	var/progress = 0
 	var/cycle_time = 0
@@ -32,6 +31,7 @@
 	var/last_result_at = 0
 	var/last_result_name = ""
 	var/last_message = "Печь готова к работе."
+	var/next_gas_refill = 0
 
 /obj/machinery/forge_machine/forge_furnace/Initialize(mapload)
 	. = ..()
@@ -59,7 +59,7 @@
 	. += span_notice("Топливо и шихта загружаются из рук через панель.")
 
 /obj/machinery/forge_machine/forge_furnace/proc/get_forge_user_skill(mob/user)
-	if(!user?.mind)
+	if(!user || QDELETED(user) || !user.mind)
 		return 0
 	return user.mind.get_skill_level(FORGE_SKILL)
 
@@ -127,7 +127,6 @@
 	if(is_forge_busy())
 		to_chat(user, span_warning("Печь занята. Дождитесь окончания разлива."))
 		return TRUE
-	selected_recipe = null
 	selected_recipe_id = null
 	eject_storage(user)
 	update_forge_maptext()
@@ -153,7 +152,7 @@
 		icon_state = "on"
 		add_overlay(mutable_appearance(icon, "crucible_on"))
 		add_overlay(mutable_appearance(icon, "handle_on"))
-		var/lava_state = (selected_recipe?.fuel_type == GAS_PLASMA) ? "lava_plasma" : "lava"
+		var/lava_state = (get_selected_recipe()?.fuel_type == GAS_PLASMA) ? "lava_plasma" : "lava"
 		add_overlay(mutable_appearance(icon, lava_state))
 		add_overlay(mutable_appearance(icon, "effect"))
 		return
@@ -168,7 +167,11 @@
 		STOP_PROCESSING(SSfastprocess, src)
 
 /obj/machinery/forge_machine/forge_furnace/process(seconds_per_tick)
-	refill_gas_from_pipes()
+	if(pour_user && QDELETED(pour_user))
+		pour_user = null
+	if(world.time >= next_gas_refill)
+		next_gas_refill = world.time + 1 SECONDS
+		refill_gas_from_pipes()
 	bill_processing_power()
 	if(active && is_operational())
 		var/fuel_quality = smelt_fuel_quality
@@ -324,9 +327,12 @@
 	return TRUE
 
 /obj/machinery/forge_machine/forge_furnace/proc/finish_smelt()
+	if(pour_user && QDELETED(pour_user))
+		pour_user = null
 	var/datum/forge_recipe/recipe = get_selected_recipe()
 	if(!recipe)
 		active = FALSE
+		use_power = IDLE_POWER_USE
 		return
 	active = FALSE
 	progress = 100
@@ -361,7 +367,7 @@
 	playsound(src, FORGE_SFX_ANVIL_MUTED, 38, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.9, 1.12))
 	start_processing_if_needed()
 	SStgui.update_uis(src)
-	if(pour_user)
+	if(pour_user && !QDELETED(pour_user))
 		to_chat(pour_user, span_notice("Металл пошёл. Нажмите «Перекрыть струю», когда указатель в зелёной зоне формы; яркая полоса — идеальный разлив."))
 
 /obj/machinery/forge_machine/forge_furnace/proc/prepare_pour_stage()
@@ -477,6 +483,8 @@
 	do_sparks(3, FALSE, src)
 
 	var/mob/living/actual_user = user || pour_user
+	if(QDELETED(actual_user))
+		actual_user = null
 	var/datum/forge_codex/codex = get_forge_codex(actual_user)
 	if(codex)
 		var/list/new_milestones = codex.record_craft(recipe, quality, null)
@@ -528,6 +536,8 @@
 		ui.open()
 
 /obj/machinery/forge_machine/forge_furnace/ui_data(mob/user)
+	if(pour_user && QDELETED(pour_user))
+		pour_user = null
 	refill_gas_from_pipes()
 	. = list()
 	.["active"] = active
@@ -636,7 +646,6 @@
 			else
 				var/datum/forge_recipe/recipe = get_forge_recipe(params["id"])
 				if(recipe && recipe.category == FORGE_CATEGORY_INGOT)
-					selected_recipe = recipe
 					selected_recipe_id = recipe.id
 					last_message = "Выбран [recipe.name]."
 					playsound(src, 'sound/effects/clangsmall1.ogg', 25, TRUE)
@@ -681,7 +690,7 @@
 				to_chat(user, span_warning("Сначала завершите плавку."))
 		if("pour")
 			if(pour_state == FORGE_POUR_ACTIVE)
-				if(pour_user && user != pour_user)
+				if(pour_user && !QDELETED(pour_user) && user != pour_user)
 					to_chat(user, span_warning("Разлив контролирует тот, кто запустил плавку."))
 					return TRUE
 				if(isnull(params["stage"]))
@@ -742,11 +751,11 @@
 /obj/machinery/forge_machine/forge_furnace/proc/refill_gas_from_pipes()
 	if(!gas_contents)
 		return 0
-	var/list/gas_types = forge_pipe_gas_types()
-	if(!length(gas_types))
-		return 0
 	var/space = FORGE_PIPE_GAS_CAP - gas_contents.total_moles()
 	if(space <= 0)
+		return 0
+	var/list/gas_types = forge_pipe_gas_types()
+	if(!length(gas_types))
 		return 0
 	var/moved_total = 0
 	for(var/obj/machinery/atmospherics/pipe/pipe in find_connected_gas_pipes())

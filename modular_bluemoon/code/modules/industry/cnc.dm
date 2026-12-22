@@ -9,7 +9,6 @@
 	var/list/loaded_ingots = list()
 	var/max_ingots = 3
 	var/selected_recipe_id
-	var/datum/forge_recipe/selected_recipe
 	var/active = FALSE
 	var/progress = 0
 	var/cycle_time = 0
@@ -34,6 +33,7 @@
 	var/last_product_affix_name
 	var/last_product_affix_desc
 	var/last_product_affix_color
+	var/list/fresh_product_refs = list()
 
 	var/assembly_active = FALSE
 	var/assembly_step = 0
@@ -87,6 +87,11 @@
 	for(var/obj/item/ingot/forged/ingot in loaded_ingots)
 		ingot.forceMove(get_turf(src) || src)
 	loaded_ingots.Cut()
+	for(var/datum/weakref/product_ref in fresh_product_refs)
+		var/obj/item/product = product_ref?.resolve()
+		if(product && !QDELETED(product))
+			product.remove_filter(FORGE_FRESH_OUTLINE_FILTER)
+	fresh_product_refs.Cut()
 	operator = null
 	return ..()
 
@@ -103,7 +108,7 @@
 	. += span_notice("Клик по станку открывает панель с лотком, чертежами и ковкой. Alt+ЛКМ выгружает слитки и компоненты, а пустая рука с интентом «Захват» сливает жидкость.")
 
 /obj/machinery/forge_machine/universal_forge/proc/get_forge_user_skill(mob/user)
-	if(!user?.mind)
+	if(!user || QDELETED(user) || !user.mind)
 		return 0
 	return user.mind.get_skill_level(FORGE_SKILL)
 
@@ -203,13 +208,6 @@
 		candidates.Cut(best_index, best_index + 1)
 	return result
 
-/obj/machinery/forge_machine/universal_forge/proc/get_loaded_quality(amount = 0)
-	if(!loaded_ingots.len)
-		return 0
-	if(!amount)
-		amount = loaded_ingots.len
-	return get_ingot_list_quality(get_best_ingots(min(amount, loaded_ingots.len)))
-
 /obj/machinery/forge_machine/universal_forge/proc/get_loaded_purity(amount = 0)
 	if(!loaded_ingots.len)
 		return 0
@@ -238,11 +236,11 @@
 	if(is_forge_busy())
 		to_chat(user, span_warning("Станок занят."))
 		return TRUE
-	selected_recipe = null
 	selected_recipe_id = null
 	eject_ingots(user)
 	eject_components(user)
 	update_forge_maptext()
+	SStgui.update_uis(src)
 	return TRUE
 
 /obj/machinery/forge_machine/universal_forge/proc/update_machine_icon()
@@ -285,12 +283,14 @@
 /obj/machinery/forge_machine/universal_forge/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/ingot/forged))
 		insert_ingot(I, user)
+		SStgui.update_uis(src)
 		return TRUE
 	if(is_loadable_item(I))
 		if(!insert_item(I, user))
 			ui_interact(user)
 		else
 			maybe_play_ready_sound(user)
+			SStgui.update_uis(src)
 		return TRUE
 	if(istype(I, /obj/item/ingot))
 		to_chat(user, span_warning("Станок принимает только слитки, выплавленные в кузнечной печи."))
@@ -299,6 +299,8 @@
 
 /obj/machinery/forge_machine/universal_forge/process(seconds_per_tick)
 	bill_processing_power()
+	if(operator && QDELETED(operator))
+		operator = null
 	if(active && is_operational())
 		progress = min(100, progress + (seconds_per_tick * 100 / max(1, cycle_time)))
 		if(progress >= 100)
@@ -379,6 +381,13 @@
 			return FALSE
 	for(var/reagent_path in recipe.reagents)
 		if(!has_reagent(reagent_path, recipe.reagents[reagent_path]))
+			if(announce)
+				to_chat(user, span_warning("Не хватает реагента: [forge_reagent_name(reagent_path)]."))
+			return FALSE
+	for(var/gas_id in recipe.gases)
+		if(!has_gas(gas_id, recipe.gases[gas_id]))
+			if(announce)
+				to_chat(user, span_warning("Не хватает газа: [forge_gas_name(gas_id)] ([recipe.gases[gas_id]] моль)."))
 			return FALSE
 	for(var/component_path in recipe.components)
 		if(get_component_amount(component_path) < recipe.components[component_path])
@@ -412,6 +421,9 @@
 	for(var/reagent_path in recipe.reagents)
 		if(!has_reagent(reagent_path, recipe.reagents[reagent_path]))
 			return "Не хватает реагента: [forge_reagent_name(reagent_path)]."
+	for(var/gas_id in recipe.gases)
+		if(!has_gas(gas_id, recipe.gases[gas_id]))
+			return "Не хватает газа: [forge_gas_name(gas_id)]."
 	for(var/component_path in recipe.components)
 		if(get_component_amount(component_path) < recipe.components[component_path])
 			var/obj/item/component_type = component_path
@@ -560,6 +572,8 @@
 		consume_stack(stack_path, recipe.stacks[stack_path])
 	for(var/reagent_path in recipe.reagents)
 		consume_reagent(reagent_path, recipe.reagents[reagent_path])
+	for(var/gas_id in recipe.gases)
+		consume_gas(gas_id, recipe.gases[gas_id])
 	for(var/component_path in recipe.components)
 		var/obj/item/component = find_component(component_path)
 		if(component)
@@ -710,7 +724,7 @@
 	if(!is_operational())
 		to_chat(user, span_warning("Станок обесточен. Сборка приостановлена."))
 		return FALSE
-	if(operator && operator != user)
+	if(operator && !QDELETED(operator) && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return FALSE
 	if(isnull(request_stage))
@@ -718,8 +732,8 @@
 	var/requested_stage = isnum(request_stage) ? request_stage : text2num(request_stage)
 	if(requested_stage != assembly_step)
 		return FALSE
-	part_index = text2num(part_index)
-	if(!part_index || part_index < 1 || part_index > assembly_parts.len)
+	part_index = isnum(part_index) ? part_index : text2num(part_index)
+	if(!isnum(part_index) || part_index < 1 || part_index > assembly_parts.len)
 		return FALSE
 	var/target = get_assembly_target()
 	if(part_index == target)
@@ -822,7 +836,7 @@
 	if(!is_operational())
 		to_chat(user, span_warning("Станок обесточен. Формовка приостановлена."))
 		return FALSE
-	if(operator && operator != user)
+	if(operator && !QDELETED(operator) && operator != user)
 		to_chat(user, span_warning("Станком управляет другой кузнец."))
 		return FALSE
 	if(isnull(request_stage))
@@ -1014,6 +1028,12 @@
 /obj/machinery/forge_machine/universal_forge/proc/mark_fresh_forge_product(obj/item/product)
 	if(!product)
 		return
+	for(var/i = length(fresh_product_refs) to 1 step -1)
+		var/datum/weakref/product_ref = fresh_product_refs[i]
+		var/resolved = product_ref?.resolve()
+		if(!resolved || QDELETED(resolved))
+			fresh_product_refs.Cut(i, i + 1)
+	fresh_product_refs += WEAKREF(product)
 	product.add_filter(FORGE_FRESH_OUTLINE_FILTER, 1, outline_filter(1, FORGE_FRESH_OUTLINE_COLOR))
 	RegisterSignal(product, COMSIG_ITEM_PICKUP, PROC_REF(on_fresh_forge_product_picked_up))
 	RegisterSignal(product, COMSIG_MOVABLE_MOVED, PROC_REF(on_fresh_forge_product_moved))
@@ -1032,6 +1052,11 @@
 		return
 	product.remove_filter(FORGE_FRESH_OUTLINE_FILTER)
 	UnregisterSignal(product, list(COMSIG_ITEM_PICKUP, COMSIG_MOVABLE_MOVED))
+	for(var/i = length(fresh_product_refs) to 1 step -1)
+		var/datum/weakref/product_ref = fresh_product_refs[i]
+		var/resolved = product_ref?.resolve()
+		if(!resolved || QDELETED(resolved) || resolved == product)
+			fresh_product_refs.Cut(i, i + 1)
 
 /obj/machinery/forge_machine/universal_forge/proc/reset_after_minigame()
 	minigame_active = FALSE
@@ -1271,6 +1296,7 @@
 		"time_total" = 7,
 		"result" = quench_result,
 		"bonus" = quench_bonus,
+		"running" = quench_active && is_operational(),
 	)
 	.["recipe_status"] = list()
 	for(var/recipe_id in GLOB.forge_recipes)
@@ -1302,7 +1328,6 @@
 			else
 				var/datum/forge_recipe/recipe = get_forge_recipe(params["id"])
 				if(recipe && recipe.category != FORGE_CATEGORY_INGOT)
-					selected_recipe = recipe
 					selected_recipe_id = recipe.id
 					last_message = "Выбран чертёж: [recipe.name]."
 					playsound(src, 'sound/effects/clangsmall1.ogg', 25, TRUE)
@@ -1320,7 +1345,7 @@
 		if("quench")
 			if(!quench_active)
 				to_chat(user, span_warning("Сначала завершите сборку изделия."))
-			else if(operator && operator != user)
+			else if(operator && !QDELETED(operator) && operator != user)
 				to_chat(user, span_warning("Станком управляет другой кузнец."))
 			else
 				finish_quench()
