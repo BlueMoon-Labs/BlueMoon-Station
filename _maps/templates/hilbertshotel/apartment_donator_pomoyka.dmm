@@ -1,118 +1,1699 @@
-"ab" = (/obj/structure/table/wood,/obj/item/genital_equipment/condom{pixel_y = 4; pixel_x = 3},/obj/effect/turf_decal/siding/dark_green{dir = 6},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"aU" = (/obj/effect/turf_decal/siding/wideplating_new/dark/corner{dir = 1},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"bd" = (/obj/effect/turf_decal/siding/dark_green{dir = 8},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"bC" = (/obj/effect/projector/pomoyka{dir = 1; projection_icon_state = "pomoyka"; projection_pixel_x_offset = 192},/obj/item/reagent_containers/food/drinks/beer{layer = 2.7; pixel_y = 54; pixel_x = -15; color = "#9c9898"},/obj/item/reagent_containers/food/drinks/beer{layer = 2.8; pixel_y = 43; pixel_x = -12; color = "#9c9898"},/obj/effect/projector/pomoyka/rain{dir = 1; projection_pixel_x_offset = 192; projection_pixel_y_offset = -128},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"bD" = (/obj/effect/turf_decal/siding/wideplating_new/dark,/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"ce" = (/obj/structure/table/reinforced/plasmarglass,/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar"; name = "cash"; pixel_y = 10; pixel_x = -5},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"cj" = (/obj/structure/pole,/obj/structure/marker_beacon/violet{dir = 1; light_color = "#623770"; light_range = 5},/obj/structure/table/reinforced/plasmarglass,/turf/open/floor/carpet/red,/area/hilbertshotel)
-"cM" = (/obj/structure/curtain/bounty{dir = 8},/obj/structure/fans/tiny/invisible,/turf/open/floor/plasteel/stairs/medium{color = "#5d341f"; dir = 4},/area/hilbertshotel)
-"cW" = (/obj/effect/turf_decal/siding/dark_green,/turf/open/floor/carpet/green,/area/hilbertshotel)
-"dt" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{icon = 'icons/effects/effects.dmi'; icon_state = "shadow_telegraph"; layer = 3.1; anchored = 1; pixel_y = 7},/obj/machinery/power/floodlight/lamppost/sidewalk{pixel_y = 10},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"dF" = (/obj/effect/turf_decal/siding/dark{dir = 10},/obj/effect/turf_decal/siding/purple/corner{dir = 4},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"dV" = (/obj/structure/chair/sofa/corp/right{color = "#DE3A3A"; pixel_y = 6},/obj/effect/turf_decal/siding/dark_red{dir = 4},/obj/effect/turf_decal/siding/dark_red/corner{dir = 1},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.2; dir = 2; pixel_x = -5; pixel_y = 16; armrest_overlay_enabled = 0},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"ed" = (/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; dir = 4; pixel_y = 6},/obj/effect/turf_decal/siding/dark_red{dir = 9},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.2; dir = 2; pixel_x = 9; pixel_y = 15; armrest_overlay_enabled = 0},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.1; dir = 4; pixel_x = -13; pixel_y = -1; armrest_overlay_enabled = 0},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"ef" = (/obj/effect/turf_decal/siding/dark_red{dir = 10},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"ew" = (/obj/effect/turf_decal/siding/wideplating_new{dir = 8},/obj/effect/turf_decal/siding/white{dir = 8},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"ey" = (/obj/structure/chair/sofa/corp{color = "#DE3A3A"; dir = 4; layer = 3.1},/obj/effect/turf_decal/siding/dark_red{dir = 8},/obj/structure/chair/sofa/corp{color = "#DE3A3A"; dir = 4; pixel_y = 6},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.2; dir = 4; pixel_x = -15; pixel_y = 9; armrest_overlay_enabled = 0},/obj/structure/marker_beacon/fuchsia{dir = 4; light_color = "#572020"; light_range = 3; invisibility = 60},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"hl" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 4},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = 28; density = 1; pixel_x = 10; layer = 3; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"hN" = (/obj/structure/table/reinforced/plasmarglass,/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar50"; name = "cash"; pixel_x = 5; pixel_y = 19},/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar10"; name = "cash"; pixel_y = -31; pixel_x = 7},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"hX" = (/obj/machinery/vending/boozeomat{density = 0; shut_up = 1; pixel_y = 32; light_on = 0},/obj/effect/turf_decal/siding/wideplating_new{dir = 1},/obj/effect/turf_decal/siding/white{dir = 1},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"if" = (/obj/effect/turf_decal/siding/wideplating_new{dir = 2},/obj/structure/table/reinforced/plasmarglass{invisibility = 60; density = 0},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3; icon_state = "bar_sit"; layer = 5},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3},/obj/effect/turf_decal/siding/white,/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"ij" = (/obj/machinery/chem_dispenser/drinks{pixel_y = 27; light_on = 0},/obj/effect/turf_decal/siding/wideplating_new{dir = 1},/obj/effect/turf_decal/siding/white{dir = 1},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"iu" = (/obj/effect/turf_decal/siding/wideplating_new/dark/corner{dir = 4},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"jd" = (/obj/machinery/telecomms/relay/preset/auto,/turf/open/floor/catwalk_floor,/area/hilbertshotel)
-"kx" = (/obj/effect/turf_decal/siding/dark{dir = 9},/obj/effect/turf_decal/siding/purple/corner,/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"kI" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"le" = (/obj/structure/decorative/shelf/alcohol_small{pixel_y = 32},/obj/effect/turf_decal/siding/wideplating_new{dir = 9},/obj/effect/turf_decal/siding/white{dir = 9},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"lD" = (/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; dir = 8},/obj/effect/turf_decal/siding/dark_red{dir = 6},/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; dir = 8; icon_state = "corp_sofacorner_armrest"; layer = 4.6},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"mA" = (/obj/effect/turf_decal/siding/dark{dir = 5},/obj/effect/turf_decal/siding/purple/corner{dir = 8},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"mD" = (/obj/item/flashlight/lantern{on = 1; pixel_y = 196; layer = 2; dir = 8; light_range = 1; plane = -10},/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/machinery/power/floodlight/lamppost/sidewalk{pixel_y = 10},/obj/structure/decorative{icon = 'icons/effects/effects.dmi'; icon_state = "shadow_telegraph"; layer = 2.6; anchored = 1; pixel_y = 7},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"mN" = (/obj/structure/marker_beacon/cerulean{light_color = "#262057"; light_range = 4; invisibility = 60},/turf/closed/wall/mineral/silver{color = "#9a8076"},/area/hilbertshotel)
-"nq" = (/obj/structure/curtain_static/plastic{invisibility = 100},/turf/open/floor/plasteel/stairs/medium{color = "#9a8076"},/area/hilbertshotel)
-"nV" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 10},/obj/structure/hellgate_large/wide/filtration_machine_A_1{dir = 4; pixel_y = 5; color = "#9c9898"},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"oA" = (/obj/effect/turf_decal/siding/wideplating_new/dark,/obj/structure/hellgate_power_transformer{layer = 3; pixel_x = -7; pixel_y = 7; color = "#9c9898"},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"oD" = (/obj/structure/table/reinforced/plasmarglass,/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar10"; name = "cash"; pixel_y = 6; pixel_x = -22},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"oJ" = (/turf/open/floor/carpet/green,/area/hilbertshotel)
-"pM" = (/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"rA" = (/obj/effect/turf_decal/siding/dark{dir = 6},/obj/effect/turf_decal/siding/purple/corner{dir = 1},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"rC" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 6},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = 28; density = 1; pixel_x = 10; layer = 3; anchored = 1; color = "#9c9898"; name = "fence"},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = -4; density = 1; pixel_x = 10; layer = 3; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"rH" = (/obj/structure/table/wood,/obj/item/reagent_containers/food/drinks/bottle/orangejuice{pixel_x = 15; pixel_y = 7},/obj/structure/railing{invisibility = 60},/obj/effect/turf_decal/siding/dark,/obj/effect/turf_decal/siding/dark{dir = 1},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"rN" = (/turf/closed/wall/mineral/silver{color = "#9a8076"},/area/hilbertshotel)
-"sg" = (/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; layer = 3.1},/obj/effect/turf_decal/siding/dark_red{dir = 5},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"sy" = (/obj/machinery/jukebox{req_one_access = null},/obj/effect/turf_decal/siding/dark_red/end{dir = 1},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"sX" = (/obj/effect/turf_decal/siding/dark{dir = 4},/obj/effect/turf_decal/siding/purple{dir = 8},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"tI" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 2},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"up" = (/obj/effect/turf_decal/siding/wideplating_new/dark,/obj/structure/hellgate_power_transformer{layer = 3; pixel_x = 7; pixel_y = 7; color = "#9c9898"},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = -3; pixel_x = -17; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"wm" = (/obj/item/toy/plush{name = "3VeZd4"; icon_state = "ych"; desc = "Костыльная карта. 05 07, 07 05, 12 05 - координаты ламп"; anchored = 1},/turf/open/floor/catwalk_floor,/area/hilbertshotel)
-"wv" = (/obj/effect/turf_decal/siding/dark_red{dir = 8},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"xl" = (/turf/closed/indestructible/hoteldoor{icon_state = "door_closed"; icon = 'icons/obj/doors/puzzledoor/default.dmi'},/area/hilbertshotel/ambience)
-"xm" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{icon = 'icons/turf/floors.dmi'; icon_state = "stairs-m"; pixel_y = 16; anchored = 1; plane = -8; layer = 1; color = "#9a8076"},/obj/structure/curtain_static/plastic{invisibility = 100},/obj/structure/decorative{layer = 3; icon = 'modular_bluemoon/icons/obj/stone_arch.dmi'; icon_state = "stone_arch"; color = "#9a8076"; anchored = 1; pixel_x = -32},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"xZ" = (/obj/structure/chair/sofa/corp{color = "#DE3A3A"},/obj/effect/turf_decal/siding/dark_red{dir = 1},/obj/structure/decorative{icon = 'icons\obj\art\artstuff_64x64.dmi'; icon_state = "36x24frame_silver"; pixel_y = 32; pixel_x = -16},/obj/structure/decorative{icon = 'icons\obj\art\artstuff_64x64.dmi'; icon_state = "36x24_art_3"; pixel_x = -2; layer = 2.8; pixel_y = 36; name = "picture"},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"zD" = (/obj/structure/chair/sofa/corp{color = "#DE3A3A"; dir = 8},/obj/effect/turf_decal/siding/dark_red{dir = 4},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"zR" = (/obj/structure/chair/sofa/corp/left{color = "#DE3A3A"; dir = 1; layer = 4.6},/obj/effect/turf_decal/siding/dark_red,/turf/open/floor/carpet/red,/area/hilbertshotel)
-"Ay" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 5},/obj/structure/decorative{icon = 'icons/turf/floors.dmi'; icon_state = "stairs-m"; pixel_y = 16; anchored = 1; plane = -8; layer = 1; color = "#9a8076"},/obj/structure/curtain_static/plastic{invisibility = 100},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"AL" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{icon = 'icons/obj/crates.dmi'; icon_state = "trash"; name = "trash cart"; desc = "A heavy, metal trashcart with wheels."; dir = 1; pixel_y = 13; color = "#9c9898"; layer = 3.1; anchored = 1},/obj/item/trash/sfseeds{layer = 2.7; pixel_y = 2; pixel_x = 8; color = "#9c9898"},/obj/item/trash/energybar{layer = 2.7; pixel_y = -22; pixel_x = -39; color = "#9c9898"},/obj/item/storage/bag/trash/cyborg{icon_state = "trashbag3"; color = "#9c9898"; pixel_y = 29; layer = 3.2},/obj/structure/decorative{icon = 'icons/effects/effects.dmi'; icon_state = "shadow_telegraph"; layer = 2.6; anchored = 1; pixel_y = 7; pixel_x = -1},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"Bh" = (/obj/structure/decorative/shelf/alcohol{pixel_y = 32},/obj/effect/turf_decal/siding/wideplating_new{dir = 1},/obj/effect/turf_decal/siding/white{dir = 1},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"BZ" = (/obj/structure/curtain/bounty{dir = 8},/turf/open/floor/plasteel/stairs/medium{color = "#5d341f"; dir = 4},/area/hilbertshotel)
-"Cm" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; pixel_x = -32; pixel_y = -21; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"CJ" = (/obj/structure/marker_beacon/violet{dir = 1; light_color = "#623770"; plane = -9},/turf/closed/wall/mineral/silver{color = "#9a8076"},/area/hilbertshotel)
-"Dr" = (/obj/structure/table/wood,/obj/effect/turf_decal/siding/dark_red/end,/obj/structure/hookah{pixel_y = 16; layer = 4.7; pixel_x = -6},/obj/item/lighter{pixel_x = 8; pixel_y = 6},/obj/item/toy/cards/deck{pixel_x = 5},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"DB" = (/obj/structure/chair/sofa/corp/right{color = "#DE3A3A"; dir = 1; layer = 4.6},/obj/effect/turf_decal/siding/dark_red{dir = 4},/obj/effect/turf_decal/siding/dark_red/corner{dir = 8},/obj/structure/chair/pillow_small{color = "#DE3A3A"; pixel_y = 9; pixel_x = -3; layer = 4.5},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"DD" = (/obj/structure/table/wood{dir = 1},/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{pixel_y = 9; pixel_x = 8},/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{pixel_x = -1; pixel_y = 8},/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{pixel_x = 4},/obj/effect/turf_decal/siding/wideplating_new{dir = 4},/obj/structure/railing{invisibility = 60},/obj/effect/turf_decal/siding/white{dir = 4},/obj/effect/turf_decal/siding/dark/end{dir = 4},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"EP" = (/turf/open/space/bluespace,/area/hilbertshotel)
-"Fg" = (/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = -3; pixel_x = -17; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"FW" = (/obj/structure/chair/comfy/black{dir = 4},/obj/effect/turf_decal/siding/dark_green{dir = 9},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"HQ" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 9},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"JR" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 8},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"Ka" = (/obj/structure/table/reinforced/plasmarglass,/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar"; name = "cash"; pixel_y = -28; pixel_x = 20},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"KR" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 2},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"Lj" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 5},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; pixel_x = -34; pixel_y = -21; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; pixel_x = -2; pixel_y = -21; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"LE" = (/obj/structure/table/plasmaglass,/obj/effect/turf_decal/siding/dark_red{dir = 4},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"NN" = (/obj/effect/turf_decal/siding/wideplating_new,/obj/structure/table/reinforced/plasmarglass{invisibility = 60; density = 0},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3; icon_state = "bar_sit"; layer = 5},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3},/obj/effect/turf_decal/siding/white,/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"Oj" = (/obj/effect/turf_decal/siding/dark{dir = 1},/obj/effect/turf_decal/siding/purple,/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"ON" = (/obj/effect/light_emitter/podbay{color = "#3e3a57"; light_color = "#5b92b3"; light_range = 6},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"Pb" = (/obj/structure/closet/cabinet,/obj/effect/turf_decal/siding/dark_green{dir = 10},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"Pu" = (/obj/structure/chair/sofa/corp{color = "#DE3A3A"; dir = 4},/obj/effect/turf_decal/siding/dark_red{dir = 8},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.2; dir = 4; pixel_x = -12; pixel_y = 20; armrest_overlay_enabled = 0},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.1; dir = 4; pixel_x = -10; pixel_y = -13; armrest_overlay_enabled = 0},/obj/structure/chair/pillow_small{color = "#DE3A3A"; layer = 3.1; dir = 4; pixel_x = -15; pixel_y = 7; armrest_overlay_enabled = 0},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"St" = (/obj/structure/table/reinforced/plasmarglass,/turf/open/floor/carpet/red,/area/hilbertshotel)
-"Sv" = (/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; dir = 1; layer = 3.1},/obj/effect/turf_decal/siding/dark_red{dir = 10},/obj/structure/chair/sofa/corp/corner{color = "#DE3A3A"; dir = 1; icon_state = "corp_sofacorner_armrest"; layer = 4.6},/obj/structure/chair/pillow_small{color = "#DE3A3A"; pixel_y = 5; pixel_x = 7; layer = 4.5},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"Sx" = (/obj/item/flashlight/lantern{on = 1; pixel_y = 196; layer = 2; dir = 8; light_range = 1; plane = -10},/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."; icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi'; icon_state = "hugefence"; dir = 4; pixel_y = -3; pixel_x = -17; density = 1; anchored = 1; color = "#9c9898"; name = "fence"},/obj/item/flashlight/lantern{on = 1; pixel_y = 66; layer = 2; dir = 8; light_range = 1; plane = -10},/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"SF" = (/obj/structure/table/wood{dir = 1},/obj/item/reagent_containers/food/drinks/bottle/rum{pixel_x = 15; pixel_y = 16},/obj/item/reagent_containers/food/drinks/bottle/absinthe{pixel_x = -1; pixel_y = 10},/obj/structure/railing{invisibility = 60},/obj/effect/turf_decal/siding/dark,/obj/effect/turf_decal/siding/dark{dir = 1},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"SN" = (/obj/structure/table/reinforced/plasmarglass,/obj/structure/decorative{dir = 8; icon = 'icons/obj/economy.dmi'; icon_state = "metadollar200"; name = "cash"; pixel_y = -3; pixel_x = -8},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"ST" = (/obj/machinery/vending/kink{density = 0; shut_up = 1; light_on = 0},/obj/effect/turf_decal/siding/dark_green{dir = 5},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"Tb" = (/obj/structure/decorative/shelf/alcohol_assortment{pixel_y = 32},/obj/machinery/chem_dispenser/drinks/beer{dir = 8; pixel_y = 0; pixel_x = 20; light_on = 0},/obj/effect/turf_decal/siding/wideplating_new{dir = 5},/obj/effect/turf_decal/siding/white{dir = 5},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"Ty" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 9},/obj/structure/decorative{icon = 'icons/turf/floors.dmi'; icon_state = "stairs-m"; pixel_y = 16; anchored = 1; plane = -8; layer = 1; color = "#9a8076"},/obj/structure/curtain_static/plastic{invisibility = 100},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"Uj" = (/turf/open/floor/brick/dark/pattern9{density = 1},/area/hilbertshotel/ambience)
-"Vc" = (/obj/effect/turf_decal/siding/wideplating_new{dir = 10},/obj/effect/turf_decal/siding/white{dir = 10},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"Vy" = (/obj/effect/turf_decal/siding/dark{dir = 8},/obj/effect/turf_decal/siding/purple{dir = 4},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"VR" = (/obj/structure/chair/pillow_small{color = "#64e3a1"; pixel_x = -10; pixel_y = 17; armrest_overlay_enabled = 0},/obj/structure/chair/pillow_small{color = "#64e3a1"; pixel_x = 5; pixel_y = 16; armrest_overlay_enabled = 0},/obj/structure/chair/pillow_small{color = "#64e3a1"; pixel_x = -6; pixel_y = 1; armrest_overlay_enabled = 0; layer = 4},/obj/effect/turf_decal/siding/dark_green{dir = 1},/obj/structure/decorative{icon = 'icons\obj\art\artstuff_64x64.dmi'; icon_state = "36x24frame_silver"; pixel_y = 37; pixel_x = -16},/obj/structure/decorative{icon = 'icons\obj\art\artstuff_64x64.dmi'; icon_state = "36x24_art_4"; pixel_x = -2; layer = 2.8; pixel_y = 41; name = "picture"},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"VT" = (/obj/item/trash/candy{pixel_y = 13; pixel_x = 24; color = "#9c9898"},/obj/structure/urbanismcars{pixel_y = -29; color = "#9c9898"; density = 0},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"Wv" = (/obj/structure/table/wood,/obj/structure/railing{invisibility = 60},/obj/effect/turf_decal/siding/dark/end{dir = 8},/obj/item/pizzabox/meat{pixel_x = 7; pixel_y = 8},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"Wz" = (/obj/effect/turf_decal/siding/wideplating_new/dark{dir = 1},/obj/structure/decorative{icon = 'icons/obj/crates.dmi'; icon_state = "trash"; name = "trash cart"; desc = "A heavy, metal trashcart with wheels."; dir = 1; pixel_y = 13; color = "#9c9898"; layer = 3.1; anchored = 1},/obj/item/trash/chips{pixel_y = 1; layer = 2.7; color = "#9c9898"},/obj/item/trash/fried_vox{layer = 2.7; pixel_y = 19; pixel_x = -25; color = "#9c9898"},/obj/item/flashlight/lantern{on = 1; pixel_y = 59; layer = 2; dir = 8; light_range = 1; plane = -10},/obj/structure/decorative{icon = 'icons/effects/effects.dmi'; icon_state = "shadow_telegraph"; layer = 2.6; anchored = 1; pixel_y = 7},/turf/open/floor/brick/dark/pattern9,/area/hilbertshotel/ambience)
-"WB" = (/obj/effect/turf_decal/siding/wideplating_new{dir = 6},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3},/obj/structure/chair/stool/bar/directional/north{pixel_y = 3; icon_state = "bar_sit"; layer = 5},/obj/structure/table/reinforced/plasmarglass{invisibility = 60; density = 0},/obj/effect/turf_decal/siding/white{dir = 6},/turf/open/floor/brick/steel/pattern4,/area/hilbertshotel)
-"WE" = (/obj/effect/turf_decal/siding/dark,/obj/effect/turf_decal/siding/purple{dir = 1},/turf/open/floor/carpet/blackred,/area/hilbertshotel)
-"WQ" = (/obj/effect/turf_decal/siding/dark_red{dir = 9},/obj/structure/chair/sofa/corp/left{color = "#DE3A3A"; dir = 2},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"WU" = (/obj/structure/marker_beacon/fuchsia{dir = 2; light_color = "#572020"; light_range = 3; invisibility = 60},/obj/structure/table/plasmaglass,/obj/structure/hookah{pixel_y = 14; layer = 3.1; pixel_x = 4},/obj/item/lighter{pixel_x = -6; pixel_y = 4},/turf/open/floor/carpet/red,/area/hilbertshotel)
-"XY" = (/obj/structure/marker_beacon/olive{light_color = "#335c32"; light_range = 3; invisibility = 60},/obj/structure/bed/double,/obj/item/bedsheet/hos/double,/obj/effect/turf_decal/siding/dark_green{dir = 4},/turf/open/floor/carpet/green,/area/hilbertshotel)
-"YU" = (/turf/closed/wall/mineral/silver{color = "#9a8076"},/area/hilbertshotel/ambience)
-"ZK" = (/obj/structure/table/plasmaglass,/obj/effect/turf_decal/siding/dark_red{dir = 4},/obj/item/reagent_containers/food/drinks/bottle/whiskey{dir = 8; name = "Whiskey"; desc = "Alcohol, ready to be exported"; icon_state = "whiskeysodaglass"; pixel_x = 6; pixel_y = 4},/obj/item/reagent_containers/food/drinks/bottle/whiskey{dir = 8; name = "Whiskey"; desc = "Alcohol, ready to be exported"; icon_state = "whiskeysodaglass"; pixel_x = -5; pixel_y = -10},/turf/open/floor/carpet/red,/area/hilbertshotel)
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ab" = (
+/obj/structure/table/wood,
+/obj/item/genital_equipment/condom{
+	pixel_y = 4;
+	pixel_x = 3
+	},
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 6
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"aU" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
+	dir = 1
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"bd" = (
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 8
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"bC" = (
+/obj/effect/projector/pomoyka{
+	dir = 1;
+	projection_icon_state = "pomoyka";
+	projection_pixel_x_offset = 192
+	},
+/obj/item/reagent_containers/food/drinks/beer{
+	layer = 2.7;
+	pixel_y = 54;
+	pixel_x = -15;
+	color = "#9c9898"
+	},
+/obj/item/reagent_containers/food/drinks/beer{
+	layer = 2.8;
+	pixel_y = 43;
+	pixel_x = -12;
+	color = "#9c9898"
+	},
+/obj/effect/projector/pomoyka/rain{
+	dir = 1;
+	projection_pixel_x_offset = 192;
+	projection_pixel_y_offset = -128
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"bD" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"ce" = (
+/obj/structure/table/reinforced/plasmarglass,
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar";
+	name = "cash";
+	pixel_y = 10;
+	pixel_x = -5
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"cj" = (
+/obj/structure/pole,
+/obj/structure/marker_beacon/violet{
+	dir = 1;
+	light_color = "#623770";
+	light_range = 5
+	},
+/obj/structure/table/reinforced/plasmarglass,
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"cM" = (
+/obj/structure/curtain/bounty{
+	dir = 8
+	},
+/obj/structure/fans/tiny/invisible,
+/turf/open/floor/plasteel/stairs/medium{
+	color = "#5d341f";
+	dir = 4
+	},
+/area/hilbertshotel)
+"cW" = (
+/obj/effect/turf_decal/siding/dark_green,
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"dt" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons/effects/effects.dmi';
+	icon_state = "shadow_telegraph";
+	layer = 3.1;
+	anchored = 1;
+	pixel_y = 7
+	},
+/obj/machinery/power/floodlight/lamppost/sidewalk{
+	pixel_y = 10
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"dF" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding/purple/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"dV" = (
+/obj/structure/chair/sofa/corp/right{
+	color = "#DE3A3A";
+	pixel_y = 6
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark_red/corner{
+	dir = 1
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.2;
+	dir = 2;
+	pixel_x = -5;
+	pixel_y = 16;
+	armrest_overlay_enabled = 0
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"ed" = (
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	dir = 4;
+	pixel_y = 6
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 9
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.2;
+	dir = 2;
+	pixel_x = 9;
+	pixel_y = 15;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.1;
+	dir = 4;
+	pixel_x = -13;
+	pixel_y = -1;
+	armrest_overlay_enabled = 0
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"ef" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 10
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"ew" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"ey" = (
+/obj/structure/chair/sofa/corp{
+	color = "#DE3A3A";
+	dir = 4;
+	layer = 3.1
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
+	},
+/obj/structure/chair/sofa/corp{
+	color = "#DE3A3A";
+	dir = 4;
+	pixel_y = 6
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.2;
+	dir = 4;
+	pixel_x = -15;
+	pixel_y = 9;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/marker_beacon/fuchsia{
+	dir = 4;
+	light_color = "#572020";
+	light_range = 3;
+	invisibility = 60
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"hl" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 4
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = 28;
+	density = 1;
+	pixel_x = 10;
+	layer = 3;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"hN" = (
+/obj/structure/table/reinforced/plasmarglass,
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar50";
+	name = "cash";
+	pixel_x = 5;
+	pixel_y = 19
+	},
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar10";
+	name = "cash";
+	pixel_y = -31;
+	pixel_x = 7
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"hX" = (
+/obj/machinery/vending/boozeomat{
+	density = 0;
+	shut_up = 1;
+	pixel_y = 32;
+	light_on = 0
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"if" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 2
+	},
+/obj/structure/table/reinforced/plasmarglass{
+	invisibility = 60;
+	density = 0
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3;
+	icon_state = "bar_sit";
+	layer = 5
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3
+	},
+/obj/effect/turf_decal/siding/white,
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"ij" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/machinery/chem_dispenser/drinks{
+	pixel_y = 27;
+	light_on = 0;
+	density = 0
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"iu" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark/corner{
+	dir = 4
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"jd" = (
+/obj/machinery/telecomms/relay/preset/auto,
+/turf/open/floor/catwalk_floor,
+/area/hilbertshotel)
+"kx" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/obj/effect/turf_decal/siding/purple/corner,
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"kI" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"le" = (
+/obj/structure/decorative/shelf/alcohol_small{
+	pixel_y = 32
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 9
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"lD" = (
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 6
+	},
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	dir = 8;
+	icon_state = "corp_sofacorner_armrest";
+	layer = 4.6
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"mA" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/purple/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"mD" = (
+/obj/item/flashlight/lantern{
+	on = 1;
+	pixel_y = 196;
+	layer = 2;
+	dir = 8;
+	light_range = 1;
+	plane = -10
+	},
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/machinery/power/floodlight/lamppost/sidewalk{
+	pixel_y = 10
+	},
+/obj/structure/decorative{
+	icon = 'icons/effects/effects.dmi';
+	icon_state = "shadow_telegraph";
+	layer = 2.6;
+	anchored = 1;
+	pixel_y = 7
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"mN" = (
+/obj/structure/marker_beacon/cerulean{
+	light_color = "#262057";
+	light_range = 4;
+	invisibility = 60
+	},
+/turf/closed/wall/mineral/silver{
+	color = "#9a8076"
+	},
+/area/hilbertshotel)
+"nq" = (
+/obj/structure/curtain_static/plastic{
+	invisibility = 100
+	},
+/turf/open/floor/plasteel/stairs/medium{
+	color = "#9a8076"
+	},
+/area/hilbertshotel)
+"nV" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 10
+	},
+/obj/structure/hellgate_large/wide/filtration_machine_A_1{
+	dir = 4;
+	pixel_y = 5;
+	color = "#9c9898"
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"oA" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/structure/hellgate_power_transformer{
+	layer = 3;
+	pixel_x = -7;
+	pixel_y = 7;
+	color = "#9c9898"
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"oD" = (
+/obj/structure/table/reinforced/plasmarglass,
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar10";
+	name = "cash";
+	pixel_y = 6;
+	pixel_x = -22
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"oJ" = (
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"pM" = (
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"rA" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 6
+	},
+/obj/effect/turf_decal/siding/purple/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"rC" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 6
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = 28;
+	density = 1;
+	pixel_x = 10;
+	layer = 3;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = -4;
+	density = 1;
+	pixel_x = 10;
+	layer = 3;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"rH" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/food/drinks/bottle/orangejuice{
+	pixel_x = 15;
+	pixel_y = 7
+	},
+/obj/structure/railing{
+	invisibility = 60
+	},
+/obj/effect/turf_decal/siding/dark,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"rN" = (
+/turf/closed/wall/mineral/silver{
+	color = "#9a8076"
+	},
+/area/hilbertshotel)
+"sg" = (
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	layer = 3.1
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 5
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"sy" = (
+/obj/machinery/jukebox{
+	req_one_access = null
+	},
+/obj/effect/turf_decal/siding/dark_red/end{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"sX" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/purple{
+	dir = 8
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"tI" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 2
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"up" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/structure/hellgate_power_transformer{
+	layer = 3;
+	pixel_x = 7;
+	pixel_y = 7;
+	color = "#9c9898"
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = -3;
+	pixel_x = -17;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"wm" = (
+/obj/item/toy/plush{
+	name = "3VeZd4";
+	icon_state = "ych";
+	desc = "Костыльная карта. 05 07, 07 05, 12 05 - координаты ламп";
+	anchored = 1
+	},
+/turf/open/floor/catwalk_floor,
+/area/hilbertshotel)
+"wv" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"xl" = (
+/turf/closed/indestructible/hoteldoor{
+	icon_state = "door_closed";
+	icon = 'icons/obj/doors/puzzledoor/default.dmi'
+	},
+/area/hilbertshotel)
+"xm" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "stairs-m";
+	pixel_y = 16;
+	anchored = 1;
+	plane = -8;
+	layer = 1;
+	color = "#9a8076"
+	},
+/obj/structure/curtain_static/plastic{
+	invisibility = 100
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"xZ" = (
+/obj/structure/chair/sofa/corp{
+	color = "#DE3A3A"
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon_state = "36x24frame_silver";
+	pixel_y = 32;
+	pixel_x = -16
+	},
+/obj/structure/decorative{
+	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon_state = "36x24_art_3";
+	pixel_x = -2;
+	layer = 2.8;
+	pixel_y = 36;
+	name = "picture"
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"zD" = (
+/obj/structure/chair/sofa/corp{
+	color = "#DE3A3A";
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"zR" = (
+/obj/structure/chair/sofa/corp/left{
+	color = "#DE3A3A";
+	dir = 1;
+	layer = 4.6
+	},
+/obj/effect/turf_decal/siding/dark_red,
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"Ay" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 5
+	},
+/obj/structure/decorative{
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "stairs-m";
+	pixel_y = 16;
+	anchored = 1;
+	plane = -8;
+	layer = 1;
+	color = "#9a8076"
+	},
+/obj/structure/curtain_static/plastic{
+	invisibility = 100
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"AL" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons/obj/crates.dmi';
+	icon_state = "trash";
+	name = "trash cart";
+	desc = "A heavy, metal trashcart with wheels.";
+	dir = 1;
+	pixel_y = 13;
+	color = "#9c9898";
+	layer = 3.1;
+	anchored = 1
+	},
+/obj/item/trash/sfseeds{
+	layer = 2.7;
+	pixel_y = 2;
+	pixel_x = 8;
+	color = "#9c9898"
+	},
+/obj/item/trash/energybar{
+	layer = 2.7;
+	pixel_y = -22;
+	pixel_x = -39;
+	color = "#9c9898"
+	},
+/obj/item/storage/bag/trash/cyborg{
+	icon_state = "trashbag3";
+	color = "#9c9898";
+	pixel_y = 29;
+	layer = 3.2
+	},
+/obj/structure/decorative{
+	icon = 'icons/effects/effects.dmi';
+	icon_state = "shadow_telegraph";
+	layer = 2.6;
+	anchored = 1;
+	pixel_y = 7;
+	pixel_x = -1
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"Bh" = (
+/obj/structure/decorative/shelf/alcohol{
+	pixel_y = 32
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"BZ" = (
+/obj/structure/curtain/bounty{
+	dir = 8
+	},
+/turf/open/floor/plasteel/stairs/medium{
+	color = "#5d341f";
+	dir = 4
+	},
+/area/hilbertshotel)
+"Cm" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	pixel_x = -32;
+	pixel_y = -21;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"CJ" = (
+/obj/structure/marker_beacon/violet{
+	dir = 1;
+	light_color = "#623770";
+	plane = -9
+	},
+/turf/closed/wall/mineral/silver{
+	color = "#9a8076"
+	},
+/area/hilbertshotel)
+"Dr" = (
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/dark_red/end,
+/obj/structure/hookah{
+	pixel_y = 16;
+	layer = 4.7;
+	pixel_x = -6
+	},
+/obj/item/lighter{
+	pixel_x = 8;
+	pixel_y = 6
+	},
+/obj/item/toy/cards/deck{
+	pixel_x = 5
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"DB" = (
+/obj/structure/chair/sofa/corp/right{
+	color = "#DE3A3A";
+	dir = 1;
+	layer = 4.6
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark_red/corner{
+	dir = 8
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	pixel_y = 9;
+	pixel_x = -3;
+	layer = 4.5
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"DD" = (
+/obj/structure/table/wood{
+	dir = 1
+	},
+/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
+	pixel_y = 9;
+	pixel_x = 8
+	},
+/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
+	pixel_x = -1;
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
+	pixel_x = 4
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 4
+	},
+/obj/structure/railing{
+	invisibility = 60
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark/end{
+	dir = 4
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"EP" = (
+/turf/open/space/bluespace,
+/area/hilbertshotel)
+"Fg" = (
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = -3;
+	pixel_x = -17;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"FW" = (
+/obj/structure/chair/comfy/black{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 9
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"HQ" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 9
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"JR" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 8
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"Ka" = (
+/obj/structure/table/reinforced/plasmarglass,
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar";
+	name = "cash";
+	pixel_y = -28;
+	pixel_x = 20
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"KR" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 2
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"Lj" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 5
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	pixel_x = -34;
+	pixel_y = -21;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	pixel_x = -2;
+	pixel_y = -21;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"LE" = (
+/obj/structure/table/plasmaglass,
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"NN" = (
+/obj/effect/turf_decal/siding/wideplating_new,
+/obj/structure/table/reinforced/plasmarglass{
+	invisibility = 60;
+	density = 0
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3;
+	icon_state = "bar_sit";
+	layer = 5
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3
+	},
+/obj/effect/turf_decal/siding/white,
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"Oj" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/purple,
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"ON" = (
+/obj/effect/light_emitter/podbay{
+	color = "#3e3a57";
+	light_color = "#5b92b3";
+	light_range = 6
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"Pb" = (
+/obj/structure/closet/cabinet,
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 10
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"Pu" = (
+/obj/structure/chair/sofa/corp{
+	color = "#DE3A3A";
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.2;
+	dir = 4;
+	pixel_x = -12;
+	pixel_y = 20;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.1;
+	dir = 4;
+	pixel_x = -10;
+	pixel_y = -13;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	layer = 3.1;
+	dir = 4;
+	pixel_x = -15;
+	pixel_y = 7;
+	armrest_overlay_enabled = 0
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"St" = (
+/obj/structure/table/reinforced/plasmarglass,
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"Sv" = (
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	dir = 1;
+	layer = 3.1
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 10
+	},
+/obj/structure/chair/sofa/corp/corner{
+	color = "#DE3A3A";
+	dir = 1;
+	icon_state = "corp_sofacorner_armrest";
+	layer = 4.6
+	},
+/obj/structure/chair/pillow_small{
+	color = "#DE3A3A";
+	pixel_y = 5;
+	pixel_x = 7;
+	layer = 4.5
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"Sx" = (
+/obj/item/flashlight/lantern{
+	on = 1;
+	pixel_y = 196;
+	layer = 2;
+	dir = 8;
+	light_range = 1;
+	plane = -10
+	},
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon_state = "hugefence";
+	dir = 4;
+	pixel_y = -3;
+	pixel_x = -17;
+	density = 1;
+	anchored = 1;
+	color = "#9c9898";
+	name = "fence"
+	},
+/obj/item/flashlight/lantern{
+	on = 1;
+	pixel_y = 66;
+	layer = 2;
+	dir = 8;
+	light_range = 1;
+	plane = -10
+	},
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"SF" = (
+/obj/structure/table/wood{
+	dir = 1
+	},
+/obj/item/reagent_containers/food/drinks/bottle/rum{
+	pixel_x = 15;
+	pixel_y = 16
+	},
+/obj/item/reagent_containers/food/drinks/bottle/absinthe{
+	pixel_x = -1;
+	pixel_y = 10
+	},
+/obj/structure/railing{
+	invisibility = 60
+	},
+/obj/effect/turf_decal/siding/dark,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"SN" = (
+/obj/structure/table/reinforced/plasmarglass,
+/obj/structure/decorative{
+	dir = 8;
+	icon = 'icons/obj/economy.dmi';
+	icon_state = "metadollar200";
+	name = "cash";
+	pixel_y = -3;
+	pixel_x = -8
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"ST" = (
+/obj/machinery/vending/kink{
+	density = 0;
+	shut_up = 1;
+	light_on = 0
+	},
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 5
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"Tb" = (
+/obj/structure/decorative/shelf/alcohol_assortment{
+	pixel_y = 32
+	},
+/obj/machinery/chem_dispenser/drinks/beer{
+	dir = 8;
+	pixel_y = 0;
+	pixel_x = 20;
+	light_on = 0;
+	density = 0
+	},
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 5
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"Ty" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 9
+	},
+/obj/structure/decorative{
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "stairs-m";
+	pixel_y = 16;
+	anchored = 1;
+	plane = -8;
+	layer = 1;
+	color = "#9a8076"
+	},
+/obj/structure/curtain_static/plastic{
+	invisibility = 100
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"Uj" = (
+/turf/open/floor/brick/dark/pattern9{
+	density = 1
+	},
+/area/hilbertshotel)
+"Vc" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"Vy" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/purple{
+	dir = 4
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"VR" = (
+/obj/structure/chair/pillow_small{
+	color = "#64e3a1";
+	pixel_x = -10;
+	pixel_y = 17;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/chair/pillow_small{
+	color = "#64e3a1";
+	pixel_x = 5;
+	pixel_y = 16;
+	armrest_overlay_enabled = 0
+	},
+/obj/structure/chair/pillow_small{
+	color = "#64e3a1";
+	pixel_x = -6;
+	pixel_y = 1;
+	armrest_overlay_enabled = 0;
+	layer = 4
+	},
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon_state = "36x24frame_silver";
+	pixel_y = 37;
+	pixel_x = -16
+	},
+/obj/structure/decorative{
+	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon_state = "36x24_art_4";
+	pixel_x = -2;
+	layer = 2.8;
+	pixel_y = 41;
+	name = "picture"
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"VT" = (
+/obj/item/trash/candy{
+	pixel_y = 13;
+	pixel_x = 24;
+	color = "#9c9898"
+	},
+/obj/structure/urbanismcars{
+	pixel_y = -29;
+	color = "#9c9898";
+	density = 0
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"Wv" = (
+/obj/structure/table/wood,
+/obj/structure/railing{
+	invisibility = 60
+	},
+/obj/effect/turf_decal/siding/dark/end{
+	dir = 8
+	},
+/obj/item/pizzabox/meat{
+	pixel_x = 7;
+	pixel_y = 8
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"Wz" = (
+/obj/effect/turf_decal/siding/wideplating_new/dark{
+	dir = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons/obj/crates.dmi';
+	icon_state = "trash";
+	name = "trash cart";
+	desc = "A heavy, metal trashcart with wheels.";
+	dir = 1;
+	pixel_y = 13;
+	color = "#9c9898";
+	layer = 3.1;
+	anchored = 1
+	},
+/obj/item/trash/chips{
+	pixel_y = 1;
+	layer = 2.7;
+	color = "#9c9898"
+	},
+/obj/item/trash/fried_vox{
+	layer = 2.7;
+	pixel_y = 19;
+	pixel_x = -25;
+	color = "#9c9898"
+	},
+/obj/item/flashlight/lantern{
+	on = 1;
+	pixel_y = 59;
+	layer = 2;
+	dir = 8;
+	light_range = 1;
+	plane = -10
+	},
+/obj/structure/decorative{
+	icon = 'icons/effects/effects.dmi';
+	icon_state = "shadow_telegraph";
+	layer = 2.6;
+	anchored = 1;
+	pixel_y = 7
+	},
+/turf/open/floor/brick/dark/pattern9,
+/area/hilbertshotel)
+"WB" = (
+/obj/effect/turf_decal/siding/wideplating_new{
+	dir = 6
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3
+	},
+/obj/structure/chair/stool/bar/directional/north{
+	pixel_y = 3;
+	icon_state = "bar_sit";
+	layer = 5
+	},
+/obj/structure/table/reinforced/plasmarglass{
+	invisibility = 60;
+	density = 0
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/turf/open/floor/brick/steel/pattern4,
+/area/hilbertshotel)
+"WE" = (
+/obj/effect/turf_decal/siding/dark,
+/obj/effect/turf_decal/siding/purple{
+	dir = 1
+	},
+/turf/open/floor/carpet/blackred,
+/area/hilbertshotel)
+"WQ" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 9
+	},
+/obj/structure/chair/sofa/corp/left{
+	color = "#DE3A3A";
+	dir = 2
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"WU" = (
+/obj/structure/marker_beacon/fuchsia{
+	dir = 2;
+	light_color = "#572020";
+	light_range = 3;
+	invisibility = 60
+	},
+/obj/structure/table/plasmaglass,
+/obj/structure/hookah{
+	pixel_y = 14;
+	layer = 3.1;
+	pixel_x = 4
+	},
+/obj/item/lighter{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
+"XY" = (
+/obj/structure/marker_beacon/olive{
+	light_color = "#335c32";
+	light_range = 3;
+	invisibility = 60
+	},
+/obj/structure/bed/double,
+/obj/item/bedsheet/hos/double,
+/obj/effect/turf_decal/siding/dark_green{
+	dir = 4
+	},
+/turf/open/floor/carpet/green,
+/area/hilbertshotel)
+"ZK" = (
+/obj/structure/table/plasmaglass,
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
+	},
+/obj/item/reagent_containers/food/drinks/bottle/whiskey{
+	dir = 8;
+	name = "Whiskey";
+	desc = "Alcohol, ready to be exported";
+	icon_state = "whiskeysodaglass";
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/bottle/whiskey{
+	dir = 8;
+	name = "Whiskey";
+	desc = "Alcohol, ready to be exported";
+	icon_state = "whiskeysodaglass";
+	pixel_x = -5;
+	pixel_y = -10
+	},
+/turf/open/floor/carpet/red,
+/area/hilbertshotel)
 
 (1,1,1) = {"
-EPEPEPEPrNrNrNrNrNrNrNrNrNEPEPEPEP
-EPEPEPEPrNrNrNmNrNmNrNrNrNEPEPEPEP
-EPEPEPEPrNrNlehXBhijTbrNrNrNrNrNrN
-EPEPEPrNrNrNewWvrHSFDDrNrNrNrNrNrN
-EPEPrNrNrNrNVcifNNNNWBrNFWVRSTrNrN
-EPEPrNrNrNsykxOjOjOjmABZbdoJXYrNrN
-EPEPrNrNeddVVyStStoDsXrNPbcWabrNrN
-EPEPrNrNeyZKVyhNcjcesXrNrNrNrNrNrN
-EPEPrNrNPuLEVyKaStSNsXrNWQxZsgrNrN
-EPjdrNrNSvDBVyStStStsXcMwvWUzDrNrN
-EPwmrNrNrNDrdFWEWEWErAcMefzRlDrNrN
-rNrNrNrNrNrNCJnqnqnqCJrNrNrNrNrNrN
-YUYUYUYUYUYUYUTyxmAyYUYUYUYUYUYUYU
-YUYUHQkIWzALmDaUpMiudtSxCmCmLjYUYU
-YUYUJRUjVTONbCpMONpMONFgUjUjhlYUYU
-YUYUnVKRKRKRKRtItItItIupbDoArCYUYU
-YUYUYUYUYUYUYUYUxlYUYUYUYUYUYUYUYU
-YUYUYUYUYUYUYUYUYUYUYUYUYUYUYUYUYU
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+"}
+(2,1,1) = {"
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+EP
+jd
+wm
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+"}
+(3,1,1) = {"
+EP
+EP
+EP
+EP
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+HQ
+JR
+nV
+rN
+rN
+"}
+(4,1,1) = {"
+EP
+EP
+EP
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+kI
+Uj
+KR
+rN
+rN
+"}
+(5,1,1) = {"
+rN
+rN
+rN
+rN
+rN
+rN
+ed
+ey
+Pu
+Sv
+rN
+rN
+rN
+Wz
+VT
+KR
+rN
+rN
+"}
+(6,1,1) = {"
+rN
+rN
+rN
+rN
+rN
+sy
+dV
+ZK
+LE
+DB
+Dr
+rN
+rN
+AL
+ON
+KR
+rN
+rN
+"}
+(7,1,1) = {"
+rN
+rN
+le
+ew
+Vc
+kx
+Vy
+Vy
+Vy
+Vy
+dF
+CJ
+rN
+mD
+bC
+KR
+rN
+rN
+"}
+(8,1,1) = {"
+rN
+mN
+hX
+Wv
+if
+Oj
+St
+hN
+Ka
+St
+WE
+nq
+Ty
+aU
+pM
+tI
+rN
+rN
+"}
+(9,1,1) = {"
+rN
+rN
+Bh
+rH
+NN
+Oj
+St
+cj
+St
+St
+WE
+nq
+xm
+pM
+ON
+tI
+xl
+rN
+"}
+(10,1,1) = {"
+rN
+mN
+ij
+SF
+NN
+Oj
+oD
+ce
+SN
+St
+WE
+nq
+Ay
+iu
+pM
+tI
+rN
+rN
+"}
+(11,1,1) = {"
+rN
+rN
+Tb
+DD
+WB
+mA
+sX
+sX
+sX
+sX
+rA
+CJ
+rN
+dt
+ON
+tI
+rN
+rN
+"}
+(12,1,1) = {"
+rN
+rN
+rN
+rN
+rN
+BZ
+rN
+rN
+rN
+cM
+cM
+rN
+rN
+Sx
+Fg
+up
+rN
+rN
+"}
+(13,1,1) = {"
+rN
+rN
+rN
+rN
+FW
+bd
+Pb
+rN
+WQ
+wv
+ef
+rN
+rN
+Cm
+Uj
+bD
+rN
+rN
+"}
+(14,1,1) = {"
+EP
+EP
+rN
+rN
+VR
+oJ
+cW
+rN
+xZ
+WU
+zR
+rN
+rN
+Cm
+Uj
+oA
+rN
+rN
+"}
+(15,1,1) = {"
+EP
+EP
+rN
+rN
+ST
+XY
+ab
+rN
+sg
+zD
+lD
+rN
+rN
+Lj
+hl
+rC
+rN
+rN
+"}
+(16,1,1) = {"
+EP
+EP
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+"}
+(17,1,1) = {"
+EP
+EP
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
+rN
 "}

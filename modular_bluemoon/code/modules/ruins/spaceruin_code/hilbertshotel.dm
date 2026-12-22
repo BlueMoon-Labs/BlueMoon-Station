@@ -156,11 +156,6 @@
 			return
 		for(var/obj/effect/projector/projector as anything in projectors)
 			projector.AddProjection(L)
-	//дает игроку эмбиент от шаблона hotel_room_templates.dm
-	if(istype(L) && L.client && L.client.prefs.toggles & SOUND_AMBIENCE)
-		for(var/list/track as anything in hotel_ambience_tracks)
-			SEND_SOUND(L, sound(track["file"], repeat = TRUE, volume = track["volume"], channel = track["channel"]))
-
 
 /area/hilbertshotel/Exited(mob/living/L)
 	. = ..()
@@ -170,8 +165,6 @@
 		if(!L.mind)
 			return
 		L.client?.stop_ambience_channels()
-		for(var/list/track as anything in hotel_ambience_tracks) // гасит канал эмбиента
-			SEND_SOUND(L, sound(null, channel = track["channel"]))
 
 // Indestructible away mission ladders which link based on a mapped ID and height value rather than X/Y/Z.
 /obj/hotel_things/train/fake_door

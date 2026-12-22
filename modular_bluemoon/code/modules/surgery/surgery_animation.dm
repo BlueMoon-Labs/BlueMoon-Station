@@ -1,5 +1,3 @@
-#define SURGERY_MOTION_FRAMES 8
-
 // Анимация привязана к пациенту и видна всем, кто его видит во время шага.
 /datum/surgery_animation
 	var/obj/effect/overlay/vis/instrument
@@ -18,16 +16,15 @@
 		RegisterSignal(patient, COMSIG_PARENT_QDELETING, PROC_REF(stop_motion))
 	RegisterSignal(operation, COMSIG_PARENT_QDELETING, PROC_REF(stop_motion))
 	var/site = "[operation.surgery_silhouette()]_[operation.surgery_site()]"
-	var/frame_time = duration / SURGERY_MOTION_FRAMES
 	var/access = operation.access_animation(step.incision_stage)
 	if(access)
 		var/list/tint = operation.uses_service_panel() ? null : wound_color_matrix(patient.get_wound_color())
-		cut = play_frames(patient, operation.access_sprite_file(), "[site]_[access]", frame_time, -LOWER_MEDICINE_LAYER, tint)
+		cut = play_animation(patient, operation.access_sprite_file(), "[site]_[access]", -LOWER_MEDICINE_LAYER, tint)
 	var/action = instrument_action(step, tool)
 	var/sprite_file = 'modular_bluemoon/icons/mob/human/surgery_tools.dmi'
 	if(action in list(TOOL_SCREWDRIVER, TOOL_WRENCH, TOOL_CROWBAR, TOOL_WIRECUTTER, TOOL_MULTITOOL, TOOL_WELDER, "cable", "plate", "nanogel", "hatch"))
 		sprite_file = 'modular_bluemoon/icons/mob/human/service_tools.dmi'
-	instrument = play_frames(patient, sprite_file, "[site]_[action]", frame_time, ABOVE_MOB_LAYER)
+	instrument = play_animation(patient, sprite_file, "[site]_[action]", ABOVE_MOB_LAYER)
 
 /datum/surgery_animation/proc/instrument_action(datum/surgery_step/step, obj/item/tool)
 	if(!tool)
@@ -57,20 +54,17 @@
 		return TOOL_SAW
 	return "implant"
 
-/datum/surgery_animation/proc/play_frames(mob/living/carbon/patient, sprite_file, prefix, frame_time, draw_layer, tint)
+/datum/surgery_animation/proc/play_animation(mob/living/carbon/patient, sprite_file, sprite_state, draw_layer, tint)
 	var/obj/effect/overlay/vis/effect = new(null)
 	effect.icon = sprite_file
-	effect.icon_state = "[prefix]_0"
+	effect.icon_state = sprite_state
 	effect.layer = draw_layer
 	effect.vis_flags = VIS_INHERIT_DIR | VIS_INHERIT_PLANE
 	effect.appearance_flags = RESET_COLOR | PIXEL_SCALE
 	if(tint)
 		effect.color = tint
 	patient.vis_contents += effect
-	animate(effect, time = frame_time)
-	for(var/frame in 1 to SURGERY_MOTION_FRAMES - 1)
-		animate(icon_state = "[prefix]_[frame]", time = 0)
-		animate(time = frame_time)
+	flick(sprite_state, effect)
 	return effect
 
 /datum/surgery_animation/proc/stop_motion()
@@ -81,5 +75,3 @@
 	QDEL_NULL(instrument)
 	QDEL_NULL(cut)
 	return ..()
-
-#undef SURGERY_MOTION_FRAMES
