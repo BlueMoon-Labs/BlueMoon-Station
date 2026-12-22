@@ -10,7 +10,7 @@ Passive gate is similar to the regular pump except:
 	icon_state = "passgate_map-3"
 
 	name = "passive gate"
-	desc = "A one-way air valve that does not require power."
+	desc = "Односторонний газовый клапан, не требующий электропитания."
 
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE

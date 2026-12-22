@@ -1,6 +1,6 @@
 /obj/singularity/narsie //Moving narsie to a child object of the singularity so it can be made to function differently. --NEO
 	name = "Nar'Sie's Avatar"
-	desc = "Your mind begins to bubble and ooze as it tries to comprehend what it sees."
+	desc = "Ваш разум начинает пузыриться и растекаться, пытаясь осмыслить увиденное."
 	icon = 'icons/obj/magic_terror.dmi'
 	pixel_x = -89
 	pixel_y = -85

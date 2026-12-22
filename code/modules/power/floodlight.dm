@@ -1,7 +1,7 @@
 
 /obj/structure/floodlight_frame
 	name = "floodlight frame"
-	desc = "A bare metal frame looking vaguely like a floodlight. Requires wrenching down."
+	desc = "Голый металлический каркас, отдалённо напоминающий прожектор. Нужно закрепить гаечным ключом."
 	max_integrity = 100
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "floodlight_c1"
@@ -13,12 +13,12 @@
 		to_chat(user, "<span class='notice'>You secure [src].</span>")
 		anchored = TRUE
 		state = FLOODLIGHT_NEEDS_WIRES
-		desc = "A bare metal frame looking vaguely like a floodlight. Requires wiring."
+		desc = "Голый металлический каркас, отдалённо напоминающий прожектор. Нужно проложить проводку."
 	else if(istype(O, /obj/item/stack/cable_coil) && (state == FLOODLIGHT_NEEDS_WIRES))
 		if(O.use_tool(src, user, 0, 5))
 			to_chat(user, "<span class='notice'>You wire [src].</span>")
 			name = "wired [name]"
-			desc = "A bare metal frame looking vaguely like a floodlight. Requires securing with a screwdriver."
+			desc = "Голый металлический каркас, отдалённо напоминающий прожектор. Нужно закрепить отвёрткой."
 			icon_state = "floodlight_c2"
 			state = FLOODLIGHT_NEEDS_SECURING
 	else if(istype(O, /obj/item/light/tube) && (state == FLOODLIGHT_NEEDS_LIGHTS))
@@ -29,7 +29,7 @@
 	else if(O.tool_behaviour == TOOL_SCREWDRIVER && (state == FLOODLIGHT_NEEDS_SECURING))
 		to_chat(user, "<span class='notice'>You fasten the wiring and electronics in [src].</span>")
 		name = "secured [name]"
-		desc = "A bare metal frame that looks like a floodlight. Requires light tubes."
+		desc = "Голый металлический каркас прожектора. Нужно установить лампы-трубки."
 		icon_state = "floodlight_c3"
 		state = FLOODLIGHT_NEEDS_LIGHTS
 	else
@@ -37,7 +37,7 @@
 
 /obj/machinery/power/floodlight
 	name = "floodlight"
-	desc = "A pole with powerful mounted lights on it. Due to its high power draw, it must be powered by a direct connection to a wire node."
+	desc = "Стойка с мощными светильниками. Из-за высокого энергопотребления требует прямого подключения к кабельному узлу."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "floodlight"
 	density = TRUE

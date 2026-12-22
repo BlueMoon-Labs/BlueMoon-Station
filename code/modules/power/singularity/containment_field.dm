@@ -2,7 +2,7 @@
 
 /obj/machinery/field/containment
 	name = "containment field"
-	desc = "An energy field."
+	desc = "Энергетическое поле."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "Contain_F"
 	density = FALSE

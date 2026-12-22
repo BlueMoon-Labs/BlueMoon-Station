@@ -8,7 +8,7 @@
 	icon = 'icons/obj/pipes_n_cables/atmos.dmi'
 	icon_state = "electrolyzer-off"
 	name = "space electrolyzer"
-	desc = "Thanks to the fast and dynamic response of our electrolyzers, on-site hydrogen production is guaranteed. Warranty void if used by clowns."
+	desc = "Благодаря быстрому и динамичному отклику наших электролизёров производство водорода на месте гарантировано. При использовании клоунами гарантия аннулируется."
 	max_integrity = 250
 	armor_type = /datum/armor/electrolyzer
 	circuit = /obj/item/circuitboard/machine/electrolyzer

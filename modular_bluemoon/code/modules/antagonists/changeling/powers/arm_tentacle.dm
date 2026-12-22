@@ -1,7 +1,7 @@
 /datum/action/changeling/weapon/arm_tentacle
 	name = "Arm Tentacle"
-	desc = "We reform one of our arms into a pleasing tentacle. Costs no chemicals."
-	helptext = "We may retract our arm tentacle in the same manner as we form it. Cannot be used while in lesser form."
+	desc = "Превращаем одну из наших рук в приятное щупальце. Не расходует химикаты."
+	helptext = "Щупальце можно втянуть тем же способом, которым оно было создано. Нельзя использовать в малой форме."
 	button_icon_state = "arm_tentacle"
 	chemical_cost = 0
 	dna_cost = 2
@@ -16,7 +16,7 @@
 
 /obj/item/arm_tentacle
 	name = "tentacle arm"
-	desc = "It wiggles and pulses!"
+	desc = "Извивается и пульсирует!"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "arm_tentacle"
 	item_state = "arm_tentacle"

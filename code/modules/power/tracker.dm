@@ -5,7 +5,7 @@
 
 /obj/machinery/power/tracker
 	name = "solar tracker"
-	desc = "A solar directional tracker."
+	desc = "Устройство для отслеживания положения солнца."
 	icon = 'goon/icons/obj/power.dmi'
 	icon_state = "tracker"
 	density = TRUE

@@ -2,7 +2,7 @@
 
 /obj/machinery/portable_atmospherics/canister
 	name = "canister"
-	desc = "A canister for the storage of gas."
+	desc = "Канистра для хранения газа."
 	icon_state = "yellow"
 	density = TRUE
 	volume = 1000
@@ -89,166 +89,166 @@
 
 /obj/machinery/portable_atmospherics/canister/nitrogen
 	name = "n2 canister"
-	desc = "Nitrogen. Reportedly useful for something."
+	desc = "Азот. Говорят, для чего-то полезен."
 	icon_state = "red"
 	gas_type = GAS_N2
 
 /obj/machinery/portable_atmospherics/canister/oxygen
 	name = "o2 canister"
-	desc = "Oxygen. Necessary for human life."
+	desc = "Кислород. Необходим для жизни человека."
 	icon_state = "blue"
 	gas_type = GAS_O2
 
 /obj/machinery/portable_atmospherics/canister/carbon_dioxide
 	name = "co2 canister"
-	desc = "Carbon dioxide. What the fuck is carbon dioxide?"
+	desc = "Углекислый газ. Что, блядь, такое углекислый газ?"
 	icon_state = "black"
 	gas_type = GAS_CO2
 
 /obj/machinery/portable_atmospherics/canister/toxins
 	name = "plasma canister"
-	desc = "Plasma. The reason YOU are here. Highly toxic."
+	desc = "Плазма. Причина, по которой ВЫ здесь. Крайне токсична."
 	icon_state = "orange"
 	gas_type = GAS_PLASMA
 
 /obj/machinery/portable_atmospherics/canister/bz
 	name = "\improper BZ canister"
-	desc = "BZ. A powerful hallucinogenic nerve agent."
+	desc = "BZ. Мощный нервно-паралитический галлюциноген."
 	icon_state = "purple"
 	gas_type = GAS_BZ
 
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide
 	name = "n2o canister"
-	desc = "Nitrous oxide. Known to cause drowsiness."
+	desc = "Закись азота. Вызывает сонливость."
 	icon_state = "redws"
 	gas_type = GAS_NITROUS
 
 /obj/machinery/portable_atmospherics/canister/air
 	name = "air canister"
-	desc = "Pre-mixed air."
+	desc = "Готовая воздушная смесь."
 	icon_state = "grey"
 
 /obj/machinery/portable_atmospherics/canister/tritium
 	name = "tritium canister"
-	desc = "Tritium. Inhalation might cause irradiation."
+	desc = "Тритий. Вдыхание может привести к облучению."
 	icon_state = "green"
 	gas_type = GAS_TRITIUM
 
 /obj/machinery/portable_atmospherics/canister/nob
 	name = "hyper-noblium canister"
-	desc = "Hyper-Noblium. More noble than all other gases."
+	desc = "Гиперноблиум. Благороднее всех прочих газов."
 	icon_state = "freon"
 	gas_type = GAS_HYPERNOB
 
 /obj/machinery/portable_atmospherics/canister/nitryl
 	name = "nitryl canister"
-	desc = "Nitryl. Feels great 'til the acid eats your lungs."
+	desc = "Нитрил. Самочувствие отличное, пока кислота не разъест вам лёгкие."
 	icon_state = "brown"
 	gas_type = GAS_NITRYL
 
 // Убраны из label2types (не заказываются), но оставлены для совместимости с картами (Academy, ihategordon, undergroundoutpost45)
 /obj/machinery/portable_atmospherics/canister/stimulum
 	name = "stimulum canister"
-	desc = "Stimulum. High energy gas, high energy people."
+	desc = "Стимулум. Энергичный газ для энергичных людей."
 	icon_state = "darkpurple"
 	gas_type = GAS_STIMULUM
 
 /obj/machinery/portable_atmospherics/canister/pluoxium
 	name = "pluoxium canister"
-	desc = "Pluoxium. Like oxygen, but more bang for your buck."
+	desc = "Плуоксий. Как кислород, только выгоднее."
 	icon_state = "pluoxium"
 	gas_type = GAS_PLUOXIUM
 
 /obj/machinery/portable_atmospherics/canister/water_vapor
 	name = "water vapor canister"
-	desc = "Water vapor. We get it, you vape."
+	desc = "Водяной пар. Да поняли мы, ты паришь."
 	icon_state = "water_vapor"
 	gas_type = GAS_H2O
 	filled = 1
 
 /obj/machinery/portable_atmospherics/canister/miasma
 	name = "miasma canister"
-	desc = "Miasma. Makes you wish your nose were blocked."
+	desc = "Миазмы. Заставляют мечтать о заложенном носе."
 	icon_state = "miasma"
 	gas_type = GAS_MIASMA
 	filled = 1
 
 /obj/machinery/portable_atmospherics/canister/methane
 	name = "methane canister"
-	desc = "Methane. The simplest of hydrocarbons. Non-toxic but highly flammable."
+	desc = "Метан. Простейший углеводород. Нетоксичен, но легко воспламеняется."
 	icon_state = "greyblackred"
 	gas_type = GAS_METHANE
 
 // Убраны из label2types (не заказываются), оставлены для совместимости с картами (undergroundoutpost45)
 /obj/machinery/portable_atmospherics/canister/methyl_bromide
 	name = "methyl bromide canister"
-	desc = "Methyl bromide. A potent toxin to most, essential for the Kharmaan to live."
+	desc = "Бромметан. Для большинства — сильный яд, а для хармаан — жизненная необходимость."
 	icon_state = "purplecyan"
 	gas_type = GAS_METHYL_BROMIDE
 
 /obj/machinery/portable_atmospherics/canister/hydrogen
 	name = "hydrogen canister"
-	desc = "Hydrogen. Flammable and used in fusion. Ionizing radiation converts it into tritium."
+	desc = "Водород. Горючий газ, используемый в термоядерном синтезе. Ионизирующее излучение превращает его в тритий."
 	icon_state = "hydrogen"
 	gas_type = GAS_HYDROGEN
 
 /obj/machinery/portable_atmospherics/canister/helium
 	name = "helium canister"
-	desc = "Helium. Inert gas, byproduct of fusion."
+	desc = "Гелий. Инертный газ, побочный продукт термоядерного синтеза."
 	icon_state = "helium"
 	gas_type = GAS_HELIUM
 
 /obj/machinery/portable_atmospherics/canister/freon
 	name = "freon canister"
-	desc = "Freon. Coolant gas. Breathing causes burn damage and slowdown."
+	desc = "Фреон. Газообразный хладагент. При вдыхании вызывает ожоги и замедление."
 	icon_state = "darkblue"
 	gas_type = GAS_FREON
 
 /obj/machinery/portable_atmospherics/canister/halon
 	name = "halon canister"
-	desc = "Halon. Fire suppressant. Heavy slowdown and heat proof when inhaled."
+	desc = "Галон. Средство пожаротушения. При вдыхании сильно замедляет и защищает от жара."
 	icon_state = "halon"
 	gas_type = GAS_HALON
 
 /obj/machinery/portable_atmospherics/canister/antinoblium
 	name = "antinoblium canister"
-	desc = "Antinoblium. Rare fuel for fusion, replicates by consuming other gases."
+	desc = "Антиноблий. Редкое топливо для термоядерного синтеза. Размножается, поглощая другие газы."
 	icon_state = "antinoblium"
 	gas_type = GAS_ANTINOBLIUM
 
 /obj/machinery/portable_atmospherics/canister/proto_nitrate
 	name = "proto nitrate canister"
-	desc = "Proto nitrate. Highly reactive gas, catalyst for many reactions."
+	desc = "Прото-нитрат. Высокореактивный газ, катализатор множества реакций."
 	icon_state = "proto_nitrate"
 	gas_type = GAS_PROTO_NITRATE
 
 /obj/machinery/portable_atmospherics/canister/zauker
 	name = "zauker canister"
-	desc = "Zauker. Incredibly deadly if inhaled."
+	desc = "Заукер. Невероятно смертоносен при вдыхании."
 	icon_state = "zauker"
 	gas_type = GAS_ZAUKER
 
 /obj/machinery/portable_atmospherics/canister/healium
 	name = "healium canister"
-	desc = "Healium. Healing gas, stronger sleeping agent than N2O."
+	desc = "Хилий. Лечебный газ с более сильным снотворным действием, чем у N2O."
 	icon_state = "healium"
 	gas_type = GAS_HEALIUM
 
 /obj/machinery/portable_atmospherics/canister/nitrium
 	name = "nitrium canister"
-	desc = "Nitrium. Gaseous stimulant, enhances speed and endurance."
+	desc = "Нитрий. Газообразный стимулятор, повышающий скорость и выносливость."
 	icon_state = "nitrium"
 	gas_type = GAS_NITRIUM
 
 /obj/machinery/portable_atmospherics/canister/pyronite
 	name = "pyronite canister"
-	desc = "Pyronite. High pressure fuel; burns twice as hot as plasma."
+	desc = "Пиронит. Топливо высокого давления. Горит при вдвое большей температуре, чем плазма."
 	icon_state = "whiters"
 	gas_type = GAS_PYRONITE
 
 /obj/machinery/portable_atmospherics/canister/fluxin
 	name = "fluxin canister"
-	desc = "Fluxin. Catalyst; widens the temperature window of the deeper syntheses."
+	desc = "Флюксин. Катализатор, расширяющий температурное окно сложных реакций синтеза."
 	// Свой спрайт, а не общий с метилбромидом: канистры игрок различает в первую
 	// очередь по цвету, и две одинаковых с разным содержимым - это ошибка,
 	// которую замечают уже после того, как открыли не ту.
@@ -304,7 +304,7 @@
 
 /obj/machinery/portable_atmospherics/canister/proto/default
 	name = "prototype canister"
-	desc = "The best way to fix an atmospheric emergency... or the best way to introduce one."
+	desc = "Лучший способ устранить аварию в системе атмосферики... или устроить её."
 	icon_state = "proto"
 	volume = 5000
 	max_integrity = 300
@@ -315,7 +315,7 @@
 
 /obj/machinery/portable_atmospherics/canister/proto/default/oxygen
 	name = "prototype canister"
-	desc = "A prototype canister for a prototype bike, what could go wrong?"
+	desc = "Прототип канистры для прототипа мотоцикла. Что может пойти не так?"
 	icon_state = "proto"
 	gas_type = GAS_O2
 	filled = 1

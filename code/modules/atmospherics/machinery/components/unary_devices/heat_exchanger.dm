@@ -3,7 +3,7 @@
 	icon_state = "he1"
 
 	name = "heat exchanger"
-	desc = "Exchanges heat between two input gases. Set up for fast heat transfer."
+	desc = "Обменивает тепло между двумя поступающими газами. Настроен на быструю теплопередачу."
 
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE // not really used

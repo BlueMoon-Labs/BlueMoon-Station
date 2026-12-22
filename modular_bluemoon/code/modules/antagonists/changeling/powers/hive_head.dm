@@ -2,8 +2,8 @@
 
 /datum/action/changeling/suit/hive_head
 	name = "Hive Head"
-	desc = "We coat our head in a waxy secretion that can spawn hostile bees. Reagents poured into the hive are injected by bee stings."
-	helptext = "Does not replace real armor. Bees consider everyone hostile except you. Cooldown between releases."
+	desc = "Покрываем голову восковым секретом, способным порождать враждебных пчёл. Реагенты, залитые в улей, вводятся при пчелиных укусах."
+	helptext = "Не заменяет настоящую броню. Пчёлы считают врагами всех, кроме вас. Между выпусками роя требуется перерыв."
 	button_icon_state = "spread_infestation"
 	chemical_cost = 15
 	dna_cost = 2
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/head/helmet/changeling_hivehead
 	name = "hive head"
-	desc = "Waxy, twitching plates covering your skull. You hear buzzing inside."
+	desc = "Восковые подёргивающиеся пластины, покрывающие ваш череп. Изнутри слышится жужжание."
 	icon = 'icons/obj/clothing/hats.dmi'
 	icon_state = "beekeeper_hat"
 	item_state = "beekeeper_hat"

@@ -58,7 +58,7 @@
 /// remaining port may independently collect one gas or remain unused.
 /obj/machinery/atmospherics/components/quaternary/omni_filter
 	name = "omni gas filter"
-	desc = "A four-port filter with a configurable role for every side."
+	desc = "Четырёхпортовый фильтр с настраиваемой ролью каждой стороны."
 	icon_state = "map_filter"
 	center_glyph = "filter"
 	pipe_state = "omni_filter"
@@ -216,7 +216,7 @@
 /// with an adjustable fraction or may be disabled.
 /obj/machinery/atmospherics/components/quaternary/omni_mixer
 	name = "omni gas mixer"
-	desc = "A four-port mixer with configurable inputs, output, and blend ratios."
+	desc = "Четырёхпортовый смеситель с настраиваемыми входами, выходом и пропорциями смеси."
 	icon_state = "map_mixer"
 	center_glyph = "mixer"
 	pipe_state = "omni_mixer"

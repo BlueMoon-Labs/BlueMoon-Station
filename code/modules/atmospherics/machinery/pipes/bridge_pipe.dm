@@ -4,7 +4,7 @@
 	icon = 'icons/obj/atmospherics/pipes/bridge_pipe.dmi'
 	icon_state = "bridge_map-3"
 	name = "bridge pipe"
-	desc = "A raised pipe for crossing a perpendicular pipenet without connecting to it."
+	desc = "Приподнятая труба для пересечения перпендикулярного трубопровода без соединения с ним."
 	dir = SOUTH
 	// Above every other pipe element: a bridge that draws in the shared pipe
 	// layer loses to the pipe it crosses on an arbitrary tie-break, and the
