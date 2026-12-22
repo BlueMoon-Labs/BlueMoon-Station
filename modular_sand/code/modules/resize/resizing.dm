@@ -1,3 +1,6 @@
+/mob/living/var/next_superheavy_stomp = 0
+/mob/living/var/next_superheavy_unarmed = 0
+
 //handle the big steppy, except nice
 /mob/living/proc/handle_micro_bump_helping(mob/living/target)
 	if(ishuman(src))
@@ -105,6 +108,12 @@
 					return TRUE
 
 			if(user.a_intent == "harm" && CHECK_MOBILITY(user, MOBILITY_MOVE) && !user.buckled && can_harm)
+				if(user.mob_weight == MOB_WEIGHT_HEAVY_SUPER)
+					var/stomp_delay = 1 SECONDS * clamp(get_size(user), 1, SUPERHEAVY_ATTACK_SCALE_MAX)
+					if(world.time < user.next_superheavy_stomp)
+						return TRUE
+					user.next_superheavy_stomp = world.time + stomp_delay
+					user.DelayNextAction(stomp_delay, flush = TRUE)
 				now_pushing = 0
 				//user.forceMove(target.loc) BLUEMOON REMOVAL - пересено в micro_move_to_target_turf
 				micro_move_to_target_turf(target) // BLUEMOON ADD
@@ -116,7 +125,7 @@
 				// BLUEMOON ADDITION START - тяжёлые персонажи наносят больше урона и на дольше станят, но сами получают стан
 				switch(user.mob_weight)
 					if(MOB_WEIGHT_HEAVY_SUPER)
-						user.Immobilize(1 SECONDS)
+						user.Immobilize(1 SECONDS * clamp(get_size(user), 1, SUPERHEAVY_ATTACK_SCALE_MAX))
 					if(MOB_WEIGHT_HEAVY)
 						user.Immobilize(0.5 SECONDS)
 				// BLUEMOON ADDITION END
@@ -162,7 +171,7 @@
 
 /// Давит вес, а без гравитации, в полёте или в парении веса нет.
 /mob/living/proc/is_weightless_over(mob/living/target)
-	if(movement_type & (FLYING|FLOATING))
+	if(throwing || movement_type & (FLYING|FLOATING))
 		return TRUE
 	return !has_gravity(get_turf(target))
 

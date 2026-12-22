@@ -416,6 +416,12 @@
 			return FALSE
 		var/mob/living/carbon/human/H = user
 		H.dna.species.grab(H, src, H.mind.martial_art)
+		if(H.mob_weight == MOB_WEIGHT_HEAVY_SUPER && H.pulling == src && H.a_intent != INTENT_HELP && H.a_intent != INTENT_DISARM)
+			// Жёлтый интент сразу фиксирует цель; красный сначала фиксирует,
+			// затем с обычной задержкой повышает захват до удушающего.
+			src.grippedby(H, instant = TRUE)
+			if(H.a_intent == INTENT_HARM && H.pulling == src)
+				src.grippedby(H)
 		H.DelayNextAction(CLICK_CD_MELEE)
 		return TRUE
 	else
