@@ -451,6 +451,16 @@ SUBSYSTEM_DEF(vote)
 				if(SSticker.current_state > GAME_STATE_PREGAME)
 					return message_admins("A vote has tried to change the gamemode, but the game has already started. Aborting.")
 
+				var/forced_roundtype = forced_roundtype_after_previous_round()
+				if(forced_roundtype)
+					. = forced_roundtype
+					SSpersistence.RecordDynamicType(.)
+					GLOB.round_type = .
+					GLOB.master_mode = .
+					log_vote("После [SSpersistence.previous_round_type] принудительно назначен [.].")
+					reset()
+					return .
+
 				if(roundtype_prime_runoff_ballot)
 					var/winner_pick = .
 					roundtype_prime_runoff_ballot = FALSE
@@ -879,7 +889,17 @@ SUBSYSTEM_DEF(vote)
 		player_count = get_total_player_count()
 	return player_count >= CONFIG_GET(number/roundtype_rotation_min_players)
 
+// После Харда или Тим-Базы следующий раунд всегда Медиум, независимо от обычной ротации.
+/datum/controller/subsystem/vote/proc/forced_roundtype_after_previous_round()
+	switch(SSpersistence.previous_round_type)
+		if(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
+			return ROUNDTYPE_DYNAMIC_MEDIUM
+	return null
+
 /datum/controller/subsystem/vote/proc/roundtype_ballot_choices(combo, rotation_applies)
+	var/forced_roundtype = forced_roundtype_after_previous_round()
+	if(forced_roundtype)
+		return list(forced_roundtype)
 	var/secondary_roundtype = use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_EXTENDED : get_roundtype_vote_secondary_choice()
 	if(rotation_applies)
 		if(combo == ROUNDTYPE_ROTATION_HEAVY)
@@ -889,6 +909,9 @@ SUBSYSTEM_DEF(vote)
 	return list(ROUNDTYPE_DYNAMIC, secondary_roundtype)
 
 /datum/controller/subsystem/vote/proc/pick_roundtype_without_votes()
+	var/forced_roundtype = forced_roundtype_after_previous_round()
+	if(forced_roundtype)
+		return forced_roundtype
 	if(GLOB.round_counts_for_rotation)
 		switch(check_combo())
 			if(ROUNDTYPE_ROTATION_HEAVY)
