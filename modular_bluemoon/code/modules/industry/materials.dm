@@ -254,7 +254,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	item_name = "Uranium"
 	item_prefix = "Uranium"
 	genitive = "урана"
-	desc = "Тяжёлый, мутный брусок, постоянно излучающий радиацию. При ударе впрыскивает уран."
+	desc = "Тяжёлый, мутный брусок, постоянно излучающий радиацию. При ударе впрыскивает уран и облучает цель."
 	tier = 1
 	tier_label = "I"
 	material_path = /datum/material/uranium
@@ -321,7 +321,7 @@ GLOBAL_LIST_INIT(forge_materials, init_forge_materials())
 	item_name = "Stabilized Bluespace"
 	item_prefix = "Bluespace"
 	genitive = "стабилизированного блюспейса"
-	desc = "Дыра в кармане реальности, залатанная при помощи другой аномалии."
+	desc = "Дыра в кармане реальности, залатанная кристаллами блюспейса. Телепортирует цель при ударе."
 	tier = 6
 	tier_label = "VI"
 	material_path = /datum/material/bluespace

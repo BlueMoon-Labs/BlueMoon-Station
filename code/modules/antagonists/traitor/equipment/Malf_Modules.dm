@@ -964,7 +964,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	adjust_uses(-1)
 	if(QDELETED(src) || uses) //Not sure if not having src here would cause a runtime, so it's here to be safe
 		return
-		desc = "[initial(desc)] Осталось применений: [uses]."
+	desc = "[initial(desc)] Осталось применений: [uses]."
 	UpdateButtons()
 
 //Disable Emergency Lights
@@ -1035,7 +1035,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	adjust_uses(0, TRUE) //Checks the uses remaining
 	if(QDELETED(src) || !uses) //Not sure if not having src here would cause a runtime, so it's here to be safe
 		return
-		desc = "[initial(desc)] Осталось применений: [uses]."
+	desc = "[initial(desc)] Осталось применений: [uses]."
 	UpdateButtons()
 
 //Upgrade Camera Network: EMP-proofs all cameras, in addition to giving them X-ray vision.

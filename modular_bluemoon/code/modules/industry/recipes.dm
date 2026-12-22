@@ -350,16 +350,15 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 /datum/forge_recipe/ingot/bluespace
 	id = "bluespace_ingot"
 	name = "Стабилизированный блюспейс-слиток"
-	desc = "Дыра в кармане реальности, залатанная другой аномалией. Телепортирует цель при ударе."
+	desc = "Сплав, удерживающий разрыв пространства кристаллами блюспейса. Телепортирует цель при ударе."
 	category = FORGE_CATEGORY_INGOT
 	material_id = "bluespace"
 	tier_label = "VI"
 	skill_required = 6
-	stacks = list(/obj/item/stack/sheet/bluespace_crystal = 10)
-	reagents = list(/datum/reagent/bluespace = 200)
-	components = list(/obj/item/assembly/signaler/anomaly/bluespace = 1)
+	stacks = list(/obj/item/stack/sheet/bluespace_crystal = 4)
+	reagents = list(/datum/reagent/bluespace = 60)
 	fuel_type = GAS_PLASMA
-	fuel_amount = 30
+	fuel_amount = 20
 	time = 30 SECONDS
 	xp = 900
 	difficulty = 4
@@ -493,7 +492,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 /datum/forge_recipe/tool/forge_pickaxe
 	id = "forge_pickaxe"
 	name = "Кованая кирка"
-	desc = "Шахтёрская кирка из выбранного сплава. Качество ускоряет работу."
+	desc = "Шахтёрская кирка из выбранного сплава. Качество ускоряет работу и расширяет захват вплоть до экскаватора."
 	category = FORGE_CATEGORY_TOOL
 	product_type = /obj/item/pickaxe/forge
 	tier_label = "I"
@@ -766,7 +765,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	id = "star_breaker"
 	name = "Star Breaker"
 	blueprint_required = TRUE
-	desc = "Клинок бесконечности. Требует неактивированный кристалл Колосса, стабилизированное ядро блюспейс-аномалии и блюспейс-слиток."
+	desc = "Клинок бесконечности. Требует неактивированный кристалл Колосса, стабилизированное ядро блюспейс-аномалии и блюспейс-клинок."
 	category = FORGE_CATEGORY_UNIQUE
 	product_type = /obj/item/melee/forge/star_breaker
 	required_material_id = "bluespace"
@@ -774,7 +773,7 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 	tech_required = "advanced_metallurgy"
 	tech_label = "Продвинутая металлургия"
 	skill_required = 8
-	reagents = list(/datum/reagent/bluespace = 100)
+	reagents = list(/datum/reagent/bluespace = 50)
 	components = list(
 		/obj/item/forge_component/colossus_crystal = 1,
 		/obj/item/assembly/signaler/anomaly/bluespace = 1,

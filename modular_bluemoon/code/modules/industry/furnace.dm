@@ -68,6 +68,11 @@
 		return null
 	return get_forge_recipe(selected_recipe_id)
 
+/obj/machinery/forge_machine/forge_furnace/proc/get_recipe_target_temperature(datum/forge_recipe/recipe)
+	if(!recipe)
+		return 800
+	return 680 + (recipe.difficulty * 60)
+
 /obj/machinery/forge_machine/forge_furnace/proc/get_mold_forms()
 	return list(
 		list(
@@ -110,14 +115,18 @@
 	if(!is_operational())
 		to_chat(user, span_warning("Печь обесточена: горн не работает."))
 		return FALSE
-	if(world.time < next_stoke)
+	if(pour_state != FORGE_POUR_IDLE)
+		if(user)
+			to_chat(user, span_warning("Нельзя поддувать в горн во время разлива."))
 		return FALSE
-	next_stoke = world.time + 1.2 SECONDS
 	draft = min(2, draft + 1)
 	var/stoke_heat = upgrade_heating > 0 ? FORGE_FURNACE_STABILIZED_STOKE_HEAT : FORGE_FURNACE_STOKE_HEAT
 	temperature = min(1200, temperature + stoke_heat)
-	playsound(src, pick(FORGE_SFX_BELLOWS, FORGE_SFX_STOKE), 38, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.9, 1.12))
-	visible_message(span_notice("[user] поддаёт воздух в горн [src]."))
+	start_processing_if_needed()
+	if(world.time >= next_stoke)
+		next_stoke = world.time + 1.2 SECONDS
+		playsound(src, pick(FORGE_SFX_BELLOWS, FORGE_SFX_STOKE), 38, TRUE, 2, SOUND_FALLOFF_EXPONENT, rand(0.9, 1.12))
+		visible_message(span_notice("[user] поддаёт воздух в горн [src]."))
 	update_forge_maptext()
 	return TRUE
 
@@ -128,6 +137,7 @@
 		to_chat(user, span_warning("Печь занята. Дождитесь окончания разлива."))
 		return TRUE
 	selected_recipe_id = null
+	target_temperature = get_recipe_target_temperature(null)
 	eject_storage(user)
 	update_forge_maptext()
 	return TRUE
@@ -313,7 +323,7 @@
 	cycle_time = max(5, recipe.time / 20) * part_speed * (1 - (smelt_fuel_quality * 0.08))
 	var/start_temperature = upgrade_heating > 0 ? FORGE_FURNACE_STABILIZED_START_TEMPERATURE : FORGE_FURNACE_START_TEMPERATURE
 	temperature = max(temperature, start_temperature)
-	target_temperature = 680 + (recipe.difficulty * 60)
+	target_temperature = get_recipe_target_temperature(recipe)
 	draft = 1
 	thermal_quality = 0
 	pour_user = user
@@ -553,7 +563,9 @@
 	.["fuel_quality"] = round(fuel_quality_value, 0.1)
 	.["fuel_quality_name"] = (active || pour_state != FORGE_POUR_IDLE || fuel_units > 0) ? forge_fuel_quality_name(fuel_quality_value) : "—"
 	.["temperature"] = round(temperature)
-	.["target_temperature"] = target_temperature
+	var/datum/forge_recipe/selected = get_selected_recipe()
+	var/display_target = (!active && pour_state == FORGE_POUR_IDLE && selected) ? get_recipe_target_temperature(selected) : target_temperature
+	.["target_temperature"] = display_target
 	.["good_heat"] = round(80 + fuel_quality_value * 15)
 	.["bad_heat"] = round(180 + fuel_quality_value * 15)
 	.["draft"] = draft
@@ -589,7 +601,6 @@
 		"time_left" = (pour_state == FORGE_POUR_ACTIVE) ? max(0, round((FORGE_POUR_TIMEOUT - get_pour_elapsed()) / 10, 0.1)) : 0,
 		"time_total" = FORGE_POUR_TIMEOUT / 10,
 	)
-	var/datum/forge_recipe/selected = get_selected_recipe()
 	.["selected_available"] = selected ? can_run_recipe(selected, user) : FALSE
 	.["selected_blocked"] = selected ? get_blocked_reason(selected, user) : "Сначала выберите сплав."
 	.["stored"] = list(
@@ -647,6 +658,7 @@
 				var/datum/forge_recipe/recipe = get_forge_recipe(params["id"])
 				if(recipe && recipe.category == FORGE_CATEGORY_INGOT)
 					selected_recipe_id = recipe.id
+					target_temperature = get_recipe_target_temperature(recipe)
 					last_message = "Выбран [recipe.name]."
 					playsound(src, 'sound/effects/clangsmall1.ogg', 25, TRUE)
 					update_forge_maptext()
@@ -676,6 +688,8 @@
 						playsound(src, 'sound/items/Ratchet.ogg', 28, TRUE)
 						playsound(src, 'sound/effects/clangsmall1.ogg', 18, TRUE)
 						break
+		if("stoke")
+			stoke_furnace(user)
 		if("heat")
 			if(active)
 				stoke_furnace(user)

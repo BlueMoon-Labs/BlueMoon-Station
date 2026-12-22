@@ -8,6 +8,7 @@
 	icon_state = "hammer"
 	legacy_state = "legacy_forge_smith_hammer"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "hammerhandle"
 	force = 8
 	throwforce = 6
 	armour_penetration = 4
@@ -25,6 +26,7 @@
 	icon_state = "coghead"
 	legacy_state = "legacy_forge_coghead_club"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "stick"
 	force = 12
 	throwforce = 8
 	armour_penetration = 6
@@ -42,6 +44,7 @@
 	icon_state = "gladius"
 	legacy_state = "legacy_forge_gladius"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "gladiushilt"
 	force = 10
 	throwforce = 6
 	armour_penetration = 8
@@ -58,6 +61,7 @@
 	icon_state = "scimitar"
 	legacy_state = "legacy_forge_scimitar"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "scimitarhilt"
 	force = 11
 	throwforce = 6
 	armour_penetration = 8
@@ -74,6 +78,7 @@
 	icon_state = "waki"
 	legacy_state = "legacy_forge_wakizashi"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "wakihilt"
 	force = 9
 	throwforce = 6
 	armour_penetration = 10
@@ -92,6 +97,7 @@
 	icon_state = "sabre"
 	legacy_state = "legacy_forge_sabre"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "sabrehilt"
 	force = 11
 	throwforce = 6
 	armour_penetration = 9
@@ -111,6 +117,7 @@
 	icon_state = "dagger"
 	legacy_state = "legacy_forge_dagger"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "daggerhilt"
 	force = 7
 	throwforce = 7
 	armour_penetration = 10
@@ -127,6 +134,7 @@
 	icon_state = "broadsword"
 	legacy_state = "legacy_forge_broadsword"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "broadhilt"
 	force = 12
 	throwforce = 6
 	armour_penetration = 8
@@ -157,6 +165,7 @@
 	icon_state = "nodachi"
 	legacy_state = "legacy_forge_nodachi"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "katanahilt"
 	legacy_icon_state = "katana-s"
 	force = 11
 	throwforce = 6
@@ -190,6 +199,7 @@
 	icon_state = "zwei"
 	legacy_state = "legacy_forge_zweihander"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "zweihilt"
 	force = 10
 	throwforce = 5
 	armour_penetration = 6
@@ -220,6 +230,7 @@
 	icon_state = "javelin"
 	legacy_state = "legacy_forge_javelin"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "longhandle"
 	force = 10
 	throwforce = 20
 	armour_penetration = 8
@@ -252,6 +263,7 @@
 	icon_state = "pike"
 	legacy_state = "legacy_forge_pike"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "longhandle"
 	force = 10
 	throwforce = 2
 	armour_penetration = 10
@@ -283,6 +295,7 @@
 	icon_state = "halberd"
 	legacy_state = "legacy_forge_halberd"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "spearhandle"
 	force = 12
 	throwforce = 4
 	armour_penetration = 12
@@ -315,6 +328,7 @@
 	icon_state = "glaive"
 	legacy_state = "legacy_forge_glaive"
 	legacy_icon = 'icons/obj/smith.dmi'
+	legacy_overlay_state = "longhandle"
 	force = 12
 	throwforce = 8
 	armour_penetration = 10

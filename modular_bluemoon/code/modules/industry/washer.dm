@@ -5,6 +5,27 @@
 #define FORGE_WASH_VAT_PUMP_COOLDOWN (0.2 SECONDS)
 #define FORGE_WASH_VAT_UI_INTERVAL (0.4 SECONDS)
 
+/datum/component/plumbing/simple_demand/all_dirs/wash_vat/send_request(dir)
+	var/obj/machinery/forge_machine/wash_vat/vat = parent
+	if(!istype(vat))
+		return
+	var/datum/ductnet/net = ducts[num2text(dir)]
+	if(!net)
+		return
+	var/list/allowed_reagent_types = list()
+	for(var/A in net.suppliers)
+		var/datum/component/plumbing/supplier = A
+		if(!supplier?.reagents)
+			continue
+		for(var/datum/reagent/reagent as anything in supplier.reagents.reagent_list)
+			if(vat.is_allowed_vat_reagent(reagent))
+				allowed_reagent_types |= reagent.type
+	if(!length(allowed_reagent_types))
+		return
+	var/amount = MACHINE_REAGENT_TRANSFER / length(allowed_reagent_types)
+	for(var/reagent_type in allowed_reagent_types)
+		process_request(amount, reagent_type, dir)
+
 /obj/machinery/forge_machine/wash_vat
 	name = "forge wash vat"
 	desc = "Чугунная ванна с мешалкой и сливным краном. Вымывает шлак и углеродную взвесь из горячих слитков перед ковкой."
@@ -28,6 +49,7 @@
 	. = ..()
 	if(reagents)
 		reagents.maximum_volume = FORGE_WASH_VAT_BASE_VOLUME + part_capacity
+	AddComponent(/datum/component/plumbing/simple_demand/all_dirs/wash_vat, anchored)
 	last_ui_update = world.time
 	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = list(
 		INTENT_HELP = "Открыть панель",
@@ -61,6 +83,7 @@
 	. += span_notice("Загружено слитков: <b>[loaded_ingots.len]</b> / [FORGE_WASH_VAT_MAX_INGOTS].")
 	. += span_notice("Жидкость: <b>[get_wash_liquid_amount()]</b> / [reagents ? reagents.maximum_volume : 0] ед. (вода: [get_wash_liquid_amount(/datum/reagent/water)], пиво: [get_wash_liquid_amount(/datum/reagent/consumable/ethanol/beer)]).")
 	. += span_notice("Для промывки подходит вода или пиво. Промывка требует давления в зелёной зоне.")
+	. += span_notice("К ванне можно подключить жидкостные трубки: из сети она автоматически набирает воду, пиво и моющее средство. Откручивание ванны ключом отключает трубки.")
 	. += span_notice("Клик открывает панель ванны. Клик пустой рукой с интентом «Захват» сливает жидкость и выгружает слитки.")
 
 /obj/machinery/forge_machine/wash_vat/proc/get_forge_user_skill(mob/user)

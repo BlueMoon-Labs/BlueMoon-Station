@@ -694,7 +694,8 @@ There are several things that need to be remembered:
 
 			var/icon_chosen = dna.species.species_worn_icon(dna.species.icon_belt, t_state) || 'icons/mob/clothing/belt_mirror.dmi'
 
-			var/mutable_appearance/s_store_overlay = mutable_appearance(((s_store.mob_overlay_icon) ? s_store.mob_overlay_icon : icon_chosen), t_state, -SUIT_STORE_LAYER)
+			var/s_store_layer = s_store.get_s_store_overlay_layer(src)
+			var/mutable_appearance/s_store_overlay = mutable_appearance(((s_store.mob_overlay_icon) ? s_store.mob_overlay_icon : icon_chosen), t_state, -s_store_layer)
 			s_store_overlay = center_image(s_store_overlay, s_store.worn_x_dimension, s_store.worn_y_dimension)
 			s_store_overlay.color = s_store.color
 			overlays_standing[SUIT_STORE_LAYER] = s_store_overlay
@@ -703,6 +704,20 @@ There are several things that need to be remembered:
 				s_store_overlay.pixel_y += dna.species.offset_features[OFFSET_S_STORE][2]
 			overlays_standing[SUIT_STORE_LAYER] = s_store_overlay
 		apply_overlay(SUIT_STORE_LAYER)
+	if(s_store && s_store.s_store_overlay_layer_follows_dir())
+		RegisterSignal(src, COMSIG_ATOM_DIR_AFTER_CHANGE, PROC_REF(on_s_store_dir_changed), override = TRUE)
+	else
+		UnregisterSignal(src, COMSIG_ATOM_DIR_AFTER_CHANGE)
+
+/mob/living/carbon/human/proc/on_s_store_dir_changed(datum/source)
+	SIGNAL_HANDLER
+	if(!s_store || !s_store.s_store_overlay_layer_follows_dir())
+		UnregisterSignal(src, COMSIG_ATOM_DIR_AFTER_CHANGE)
+		return
+	var/mutable_appearance/current_overlay = overlays_standing[SUIT_STORE_LAYER]
+	if(current_overlay && current_overlay.layer == -s_store.get_s_store_overlay_layer(src))
+		return
+	update_inv_s_store()
 
 /mob/living/carbon/human/update_inv_head(block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))

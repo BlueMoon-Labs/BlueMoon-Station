@@ -333,7 +333,13 @@ export const ForgeFurnace = () => {
       : phase === 'smelting'
         ? 'ПОДДУТЬ В ГОРН'
         : 'РАЗЖЕЧЬ ПЕЧЬ';
-  const primaryAction = isPouring ? 'pour' : phase === 'ready' ? 'gate' : 'heat';
+  const primaryAction = isPouring
+    ? 'pour'
+    : phase === 'ready'
+      ? 'gate'
+      : phase === 'smelting'
+        ? 'stoke'
+        : 'heat';
   const primaryDisabled = phase === 'idle' && (!selectedRecipe || !selected_available);
   const primaryHint = isPouring
     ? 'Остановите металл в зелёной зоне формы'
@@ -448,8 +454,8 @@ export const ForgeFurnace = () => {
                 <button
                   type="button"
                   className="ForgeScene__zone ForgeScene__zone--fire"
-                  title="Разжечь горн или поддуть"
-                  onClick={() => act('heat')}
+                  title="Поддуть в горн"
+                  onClick={() => act('stoke')}
                   disabled={phase === 'pouring' || phase === 'ready'}>
                   <span>ГОРН</span>
                 </button>
@@ -549,6 +555,19 @@ export const ForgeFurnace = () => {
                   </em>
                 </div>
                 <div className="ForgeScene__consoleActions">
+                  {phase === 'idle' && (
+                    <Button
+                      className="ForgeScene__ghost"
+                      icon="fire"
+                      content="ПОДДУТЬ В ГОРН"
+                      onClick={() => act('stoke')}
+                      tooltip={
+                        selectedRecipe
+                          ? 'Подогреть горн до цели выбранного сплава'
+                          : 'Подогреть горн'
+                      }
+                    />
+                  )}
                   {!isBusy && (
                     <Button
                       className="ForgeScene__ghost"

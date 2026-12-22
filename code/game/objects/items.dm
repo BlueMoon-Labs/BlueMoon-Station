@@ -660,6 +660,12 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	. = list()
 	SEND_SIGNAL(src, COMSIG_ITEM_WORN_OVERLAYS, isinhands, icon_file, used_state, style_flags, .)
 
+/obj/item/proc/get_s_store_overlay_layer(mob/living/carbon/human/wearer)
+	return SUIT_STORE_LAYER
+
+/obj/item/proc/s_store_overlay_layer_follows_dir()
+	return FALSE
+
 //sometimes we only want to grant the item's action if it's equipped in a specific slot.
 /obj/item/proc/item_action_slot_check(slot, mob/user, datum/action/A)
 	if(slot == ITEM_SLOT_BACKPACK || slot == ITEM_SLOT_LEGCUFFED) //these aren't true slots, so avoid granting actions there

@@ -161,6 +161,8 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	var/legacy_state
 	var/legacy_icon
 	var/legacy_icon_state
+	var/legacy_overlay_state
+	var/overlay_state = null
 
 /obj/item/melee/forge/ComponentInitialize()
 	if(legacy_state)
@@ -173,9 +175,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 				"righthand_file" = righthand_file,
 				"lefthand_behind_file" = lefthand_behind_file,
 				"righthand_behind_file" = righthand_behind_file,
-				RESKIN_WORN_STATE_FILE = mob_overlay_icon
+				RESKIN_WORN_STATE_FILE = mob_overlay_icon,
+				"overlay_state" = null
 			),
-			"Старый BlueMoon" = list(
+			"AnPrim" = list(
 				RESKIN_ICON_STATE_FILE = legacy_icon,
 				RESKIN_ICON_STATE = legacy_icon_state || icon_state,
 				RESKIN_ITEM_STATE = legacy_state,
@@ -183,10 +186,18 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 				"righthand_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand.dmi',
 				"lefthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_lefthand_behind.dmi',
 				"righthand_behind_file" = 'modular_bluemoon/icons/mob/inhands/weapons/legacy_forge_smith_righthand_behind.dmi',
-				RESKIN_WORN_STATE_FILE = 'modular_bluemoon/icons/mob/clothing/legacy_forge_smith_back.dmi'
+				RESKIN_WORN_STATE_FILE = 'modular_bluemoon/icons/mob/clothing/legacy_forge_smith_back.dmi',
+				"overlay_state" = legacy_overlay_state
 			)
 		)
 	return ..()
+
+/obj/item/melee/forge/update_overlays()
+	. = ..()
+	if(overlay_state)
+		var/mutable_appearance/overlay = mutable_appearance(icon, overlay_state)
+		overlay.appearance_flags = RESET_COLOR
+		. += overlay
 
 /obj/item/melee/forge/reskin_obj(mob/user)
 	update_appearance()
@@ -234,24 +245,52 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	RegisterSignal(src, COMSIG_ITEM_MELEE_IMPACT, PROC_REF(on_melee_impact))
 
 /obj/item/melee/forge/proc/on_melee_impact(datum/source, atom/target, mob/living/user)
-	if(isliving(target))
-		apply_hit_effects(target, user)
+	SIGNAL_HANDLER
+	if(!isliving(target))
+		return
+	var/mob/living/victim = target
+	if(QDELETED(victim))
+		return
+	apply_hit_effects(victim, user)
+
+/obj/item/melee/forge/proc/get_bluespace_teleport_turf(turf/origin, radius = 4, min_distance = 2)
+	if(!origin)
+		return null
+	var/list/valid_turfs = list()
+	for(var/turf/open/candidate in range(radius, origin))
+		if(candidate == origin || candidate.is_transition_turf() || candidate.is_blocked_turf(TRUE))
+			continue
+		if(isspaceturf(candidate) || isopenspaceturf(candidate) || isgroundlessturf(candidate))
+			continue
+		if(min_distance > 1 && get_dist(origin, candidate) < min_distance)
+			continue
+		var/area/candidate_area = candidate.loc
+		if(candidate_area && (candidate_area.area_flags & NOTELEPORT))
+			continue
+		valid_turfs += candidate
+	if(!valid_turfs.len)
+		return null
+	return pick(valid_turfs)
 
 /obj/item/melee/forge/proc/apply_hit_effects(mob/living/victim, mob/living/user)
 	if(forge_affix)
 		forge_affix.on_hit(src, victim, user)
-	if(!forge_material || unique_item)
+	if(!forge_material || unique_item || QDELETED(victim) || victim.stat == DEAD)
 		return
 	switch(forge_material.special)
 		if("uranium")
 			victim.reagents?.add_reagent(/datum/reagent/uranium, 10)
+			victim.apply_effect(10, EFFECT_IRRADIATE, 0)
 		if("bananium")
-			if(prob(15))
-				victim.Knockdown(1 SECONDS)
-				playsound(src, 'sound/items/bikehorn.ogg', 40, TRUE)
+			if(prob(20))
+				victim.Knockdown(2 SECONDS, ignore_canstun = TRUE)
+				victim.Stun(1 SECONDS, ignore_canstun = TRUE)
+				playsound(src, 'sound/items/bikehorn.ogg', 50, TRUE)
 		if("bluespace")
-			if(prob(15))
-				do_teleport(victim, get_turf(victim), 3, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
+			if(!prob(20))
+				return
+			var/turf/destination = get_bluespace_teleport_turf(get_turf(victim), 4, 2)
+			if(destination && do_teleport(victim, destination, 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE))
 				victim.adjustOrganLoss(ORGAN_SLOT_BRAIN, 10)
 		if("occult")
 			if(forge_is_occult_target(victim))
@@ -260,6 +299,15 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/proc/configure(datum/forge_material/material, new_quality = 0)
 	if(material)
 		material.apply_to_weapon(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX))
+
+// В виде спереди ножны и клинок за спиной остаются за телом персонажа.
+/obj/item/melee/forge/get_s_store_overlay_layer(mob/living/carbon/human/wearer)
+	if(wearer?.dir == SOUTH)
+		return BODY_BEHIND_LAYER
+	return ..()
+
+/obj/item/melee/forge/s_store_overlay_layer_follows_dir()
+	return TRUE
 
 /obj/item/melee/forge/on_enter_storage(datum/component/storage/S)
 	var/obj/item/storage/belt/sabre/B = S.parent
@@ -596,6 +644,8 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	desc = "Кирка, выкованная из универсального слитка."
 	var/datum/forge_material/forge_material
 	var/forge_quality = 0
+	var/configured_digrange = 1
+	var/configured_toolspeed = 1
 
 /obj/item/pickaxe/forge/proc/configure(datum/forge_material/material, new_quality = 0)
 	if(!material)
@@ -603,11 +653,24 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	forge_material = material
 	forge_quality = clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX)
 	add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
+	configured_digrange = max(1, forge_quality)
+	configured_toolspeed = clamp(initial(toolspeed) - forge_quality * 0.2, 0.2, 1.2)
+	digrange = configured_digrange
+	toolspeed = configured_toolspeed
 	name = "[forge_quality_item_name(forge_quality)] [material.item_prefix] pickaxe"
-	desc = "Кирка из [material.genitive]. Качество: [forge_quality_name(forge_quality)]."
-	toolspeed = clamp(initial(toolspeed) - forge_quality * 0.12, 0.45, 1.2)
+	desc = "Кирка из [material.genitive]. Качество: [forge_quality_name(forge_quality)]. Захват: [configured_digrange]."
 	force = max(1, round(initial(force) * material.damage_mult * (1 + forge_quality * 0.08)))
 	update_appearance()
+
+/obj/item/pickaxe/forge/attack_self(mob/user)
+	if(digrange > 0)
+		digrange = 0
+		toolspeed = configured_toolspeed / 2
+		to_chat(user, span_notice("Кирка переведена в точечный режим: добывается только выбранная порода, скорость выше."))
+	else
+		digrange = configured_digrange
+		toolspeed = configured_toolspeed
+		to_chat(user, span_notice("Кирка переведена в широкий режим: захват [configured_digrange], обычная скорость."))
 
 /obj/item/shovel/forge
 	name = "forged shovel"
@@ -638,7 +701,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	..()
 	if(!material)
 		return
-	toolspeed = clamp(0.65 - (forge_quality * 0.08), 0.3, 0.8)
+	configured_digrange = 1
+	digrange = 1
+	configured_toolspeed = clamp(0.65 - (forge_quality * 0.08), 0.3, 0.8)
+	toolspeed = configured_toolspeed
 	name = "relic [material.item_prefix] pickaxe"
 	desc = "Древняя кирка, восстановленная из расколотой головки. Материал: [material.name]. Качество: [forge_quality_name(forge_quality)]."
 
@@ -691,8 +757,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 /obj/item/melee/forge/star_breaker/apply_hit_effects(mob/living/victim, mob/living/user)
 	. = ..()
-	if(prob(20))
-		do_teleport(victim, get_turf(victim), 4, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
+	if(QDELETED(victim) || victim.stat == DEAD || !prob(25))
+		return
+	var/turf/destination = get_bluespace_teleport_turf(get_turf(victim), 5, 2)
+	if(destination && do_teleport(victim, destination, 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE))
 		victim.adjustOrganLoss(ORGAN_SLOT_BRAIN, 10)
 
 /obj/item/melee/forge/supermatter_hammer
@@ -764,17 +832,11 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 /obj/item/melee/forge/phase_blade/apply_hit_effects(mob/living/victim, mob/living/user)
 	. = ..()
-	if(!prob(12))
+	if(QDELETED(victim) || victim.stat == DEAD || !prob(12))
 		return
-	var/list/valid_turfs = list()
-	for(var/turf/open/target_turf in range(3, get_turf(victim)))
-		if(target_turf == get_turf(victim) || target_turf.density || isspaceturf(target_turf))
-			continue
-		if(locate(/obj) in target_turf)
-			continue
-		valid_turfs += target_turf
-	if(valid_turfs.len)
-		do_teleport(victim, pick(valid_turfs), 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
+	var/turf/destination = get_bluespace_teleport_turf(get_turf(victim), 3, 1)
+	if(destination)
+		do_teleport(victim, destination, 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
 
 
 /obj/item/melee/forge/molot_maul

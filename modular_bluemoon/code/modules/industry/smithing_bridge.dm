@@ -11,10 +11,27 @@
 		var/obj/item/mining_scanner/prospector/scanner = product
 		scanner.set_custom_materials(forge_materials)
 		scanner.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
-		scanner.range = 2 + max(0, q)
-		scanner.cooldown = q > 0 ? 100 / q : initial(scanner.cooldown)
+		switch(q)
+			if(FORGE_QUALITY_MAX to INFINITY)
+				scanner.range = 12
+				scanner.cooldown = 10
+			if(3)
+				scanner.range = 9
+				scanner.cooldown = 15
+			if(2)
+				scanner.range = 7
+				scanner.cooldown = 20
+			if(1)
+				scanner.range = 5
+				scanner.cooldown = 25
+			if(0)
+				scanner.range = 3
+				scanner.cooldown = 35
+			else
+				scanner.range = 2
+				scanner.cooldown = 50
 		scanner.name = "[forge_quality_item_name(q)] [material.item_prefix] prospector's pickaxe"
-		scanner.desc = "Кованый шахтёрский инструмент из [material.genitive]. Качество: [forge_quality_name(q)]."
+		scanner.desc = "Кованый шахтёрский инструмент из [material.genitive]. Качество: [forge_quality_name(q)]. Радиус сканирования: [scanner.range], задержка: [round(scanner.cooldown / 10, 0.1)] с."
 		return TRUE
 
 	if(istype(product, /obj/item/melee/baton/stunsword/smithed))
