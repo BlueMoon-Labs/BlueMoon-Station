@@ -52,7 +52,8 @@
 	ai.initialize_decentralized_ai()
 	AI_REVIEW_ASSERT(!ai.decentralized && !ai.dashboard, "Неудачный первый перенос не должен оставлять ИИ частично инициализированным.")
 	core.valid_ticks = MAX_AI_DATA_CORE_TICKS
-	AI_REVIEW_ASSERT(core.transfer_AI(ai) && ai.in_network_core() && ai.dashboard && ai.decentralized, "После восстановления ядра прямой повторный перенос должен создать личную панель ИИ.")
+	ai.process_decentralized_ai(1)
+	AI_REVIEW_ASSERT(ai.in_network_core() && ai.dashboard && ai.decentralized, "После восстановления ядра автоматическая повторная инициализация должна создать личную панель ИИ.")
 
 /** Проверяет зарядку батареи киборга и невозможность разблокировки с перерезанным проводом. */
 /datum/unit_test/ai_review_borg_service
