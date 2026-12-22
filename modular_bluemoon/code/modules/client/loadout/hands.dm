@@ -53,3 +53,7 @@
 	path = /obj/item/storage/briefcase/lawyer/family/loadout
 	slot = ITEM_SLOT_HANDS
 	cost = 3
+
+/datum/gear/hands/tactile_cane
+	name = "Tactile cane"
+	path = /obj/item/cane/tactile
