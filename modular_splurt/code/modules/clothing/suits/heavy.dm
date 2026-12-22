@@ -302,7 +302,7 @@
 
 /datum/design/cbrn/plasmatank
 	name = "Double Plasma Tank"
-	desc = "Капюшон химической, биологической, радиационной и ядерной защиты."
+	desc = "Сдвоенный плазменный баллон."
 	id = "cbrn_plasma"
 	build_type = PROTOLATHE
 	materials = list( /datum/material/plasma = 200, /datum/material/iron = 200)

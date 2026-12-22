@@ -45,7 +45,7 @@
 
 /obj/item/ammo_box/magazine/e45/trac
 	name = "Enforcer magazine (.45 Tracking)"
-	desc = "Магазин для Mk. 58 с патронами, внедряющими отслеживающий имплант."
+	desc = "Магазин для Mk. 58 с патронами, внедряющими GPS-маячок."
 	ammo_type = /obj/item/ammo_casing/c45/trac
 
 /obj/item/ammo_box/magazine/e45/hotshot
